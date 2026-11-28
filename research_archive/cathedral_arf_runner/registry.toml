@@ -4259,3 +4259,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; exact unit-scaled collision and replay"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-theta-spread-20261128"
+question = "Theta RUN116: in a single authenticated extended compact workspace, replay accepted freeness and mass sources, compile the exact conditional spread, original-statement wrapper and row-positivity replacement; five-root constructor-inclusive union, exact axiom and dependency guards, bounded scan/prune. Do not repeat the prior four-root mass graph or claim terminal deletion."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN116_SPREAD_AUTHENTICATED_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT theta lane; 28 November dynamic URT directive"
+claim = "independent"
