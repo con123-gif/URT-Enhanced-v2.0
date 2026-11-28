@@ -60,7 +60,14 @@
       "proof_merge_commit": "9963fed42849f09dd6436b4ffcee9c78e4da06c2",
       "proof_merged_at": "2026-11-27T17:13:14Z",
       "genuine_open_status": "unconfirmed_elementary_consequence_of_prior_formulas",
-      "novelty_note": "Source marks exact recurrence conjectural, but it follows by routine elimination from long-known published defining formulas; no first-ever theorem claim."
+      "novelty_note": "Source marks exact recurrence conjectural, but it follows by routine elimination from long-known published defining formulas; no first-ever theorem claim.",
+      "current_foreign_improvement": {
+        "pr": 31094,
+        "merged_at": "2026-11-28T16:42:23Z",
+        "main_blob": "7aec3d18263a9d7ab9241d4316174db2977d3748",
+        "counted_chars": 187,
+        "first_solve_credit_preserved": true
+      }
     },
     {
       "problem_id": "oeis-a158960",
@@ -119,6 +126,24 @@
         "fixture_commit": "04853d46e3da8eed186c1d2cc8dc19049667a02b",
         "verdict": "unobserved",
         "disposition": "withhold_shorter_competitor"
+      },
+      "independent_determinant_compression": {
+        "status": "candidate_not_fresh_lean_verified_not_submitted",
+        "archive": "IMPROVEMENTS/mo-290383.determinant_compression_20261128.lean",
+        "archive_commit": "433c648e35166d88d5338dd7687944f075d56293",
+        "blob": "1693d2a44d90395f631902f1f6dabb23e22c63fc",
+        "exact_statement_blob": "60d9adb6b7ac3b1fcc933bb39a565b6a80a56d99",
+        "canonical_counted_chars": 832,
+        "candidate_counted_chars": 472,
+        "main_counted_chars": 1070,
+        "pending_competitor_pr": 33341,
+        "pending_competitor_counted_chars": 698,
+        "incumbent_pr": 28848,
+        "incumbent_author": "ivillar",
+        "identity_symbolically_checked": "det(I+Q)-det(Q)=1+Q(0,0)+Q(1,1)",
+        "fixture_commit": "52f1d743717044d2025dc4b13751c3f3d7482ad6",
+        "fixture_blob": "f72ea21e39a1239880fd3f7026a522d5bdb0db86",
+        "actual_all_event_head_sha_run_count": 0
       }
     },
     {
@@ -191,6 +216,16 @@
         "main_blob": "2a3dba4c4bb5de2aa0e66de2e28cf7b6f87432b8",
         "main_equals_pr_head": true,
         "public_credit": "unobserved"
+      },
+      "current_foreign_improvement": {
+        "pr": 30804,
+        "merged_at": "2026-11-28T16:32:21Z",
+        "main_blob": "17bccc93f1ff2906442aee2dfd3ca3dd348e662b",
+        "counted_chars": 421,
+        "own_historical_improvement_pr": 22494,
+        "own_historical_merge_preserved": true,
+        "own_shortest_currently": false,
+        "own_checker_unconfirmed": true
       }
     },
     {
@@ -938,6 +973,13 @@
         "path": "campaign/proofs/mo-474511.lean",
         "actual_verdict": "not_observed",
         "readback_exact": true
+      },
+      "latest_competing_full_pr": {
+        "pr": 35734,
+        "author": "MMexicann",
+        "state": "open",
+        "full_proof_path_confirmed": true,
+        "checker_verdict_not_observed": true
       }
     },
     {
@@ -1485,6 +1527,13 @@
         "path": "campaign/proofs/oeis-a385478.lean",
         "actual_verdict": "not_observed",
         "readback_exact": true
+      },
+      "latest_competing_full_pr": {
+        "pr": 35630,
+        "author": "eliayousf",
+        "state": "open",
+        "full_proof_path_confirmed": true,
+        "checker_verdict_not_observed": true
       }
     }
   ],
@@ -1582,27 +1631,36 @@
     "own_unmerged_checker_accepted": 0,
     "own_unmerged_checker_cancelled": 0,
     "without_own_full_submission": 30,
-    "foreign_full_pr_pending": 4,
+    "foreign_full_pr_pending": 6,
     "incumbent_shorter_than_canonical_or_adapter": 17,
     "registration_pending": 0,
     "known_prior_hold": 1,
     "numerical_improvement_candidates": 9,
     "submitted_improvements": 2,
-    "unverified_new_improvement_candidates": 3,
+    "unverified_new_improvement_candidates": 4,
     "confirmed_original_discoveries": 0,
-    "checkpoint": "HOURLY_1624_BACKLOG_FINAL_REGISTRATIONS_MERGED.md",
-    "checkpoint_commit": "dea8f934c791020d8a3206e558f55416e06b1064",
-    "note": "Final two pending registrations merged; exact imported proof fixtures read back. A390583 new numerical improvement; A193282 now outcompeted. MO466218 competing full PR open. Seven historical merges, six actual checker acceptances, four public credits; zero original discoveries.",
-    "pending_shorter_competitor_hold": 2,
+    "checkpoint": "HOURLY_1724_BACKLOG_PUSH_RUN_DIAGNOSIS_AND_MO290383_COMPRESSION.md",
+    "checkpoint_commit": "b8fc03018680c2b1c988e84c38b6017443c5abe8",
+    "note": "All-event Actions API confirms no fork runs since 00:01 UTC, not just PR-filtered wrapper; MO290383 independently reduced to 472 chars, candidate exact fixture uploaded but no run; competing A385478 and MO474511 full PRs now pending; A081670 historical improvement surpassed. Permission lookup remains 403, no bypass.",
+    "pending_shorter_competitor_hold": 1,
     "pr_permission_denial_hold": 0,
-    "new_exact_check_permission_hold": 3,
+    "new_exact_check_permission_hold": 4,
     "own_repository_confirmed_merges": 7,
     "own_public_credit_confirmed": 4,
-    "own_improvement_merge_public_credit_unverified": 1,
-    "new_registered_exact_check_permission_hold": 3,
+    "own_improvement_merge_public_credit_unverified": 2,
+    "new_registered_exact_check_permission_hold": 1,
     "previously_verified_improvement_with_shorter_competitor": 1,
-    "historical_improvement_merge_now_surpassed": 1,
+    "historical_improvement_merge_now_surpassed": 2,
     "current_shortest_improvement_records_confirmed": 0,
-    "newly_registered_exact_check_permission_hold": 3
+    "newly_registered_exact_check_permission_hold": 1,
+    "push_run_diagnosis": {
+      "historical_push_runs": 152,
+      "latest_run": 46085414165,
+      "latest_run_started": "2026-11-27T23:59:00Z",
+      "latest_run_completed": "2026-11-28T00:00:56Z",
+      "all_events_created_since_2026_11_28_0001_utc": 0,
+      "workflow_blob": "fb85dd8b2d8c10cfacec33d3b6788191ba509b4c",
+      "cause_unknown": true
+    }
   }
 }
