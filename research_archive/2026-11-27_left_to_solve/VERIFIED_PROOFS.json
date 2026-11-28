@@ -119,13 +119,18 @@
       "remaining_obstruction": "Registration actually merged; competing full PR28848 by ivillar open, withhold duplicate.",
       "preceding_foreign_proof_pr": "https://github.com/lefttosolve2/open-math-agents/pull/28848",
       "latest_improvement_gate": {
-        "main_chars": 1070,
+        "main_chars": 698,
         "archive_chars": 832,
-        "foreign_pending_pr": 33341,
-        "foreign_pending_chars": 698,
+        "foreign_pending_pr": null,
+        "foreign_pending_chars": null,
         "fixture_commit": "04853d46e3da8eed186c1d2cc8dc19049667a02b",
         "verdict": "unobserved",
-        "disposition": "withhold_shorter_competitor"
+        "disposition": "fresh_exact_check_and_permission_hold",
+        "latest_merged_improvement_pr": 33341,
+        "latest_merged_at": "2026-11-28T18:00:09Z",
+        "main_blob": "76638061f0deb1513e0e9236eb7ea3dda1b1590c",
+        "independent_candidate_chars": 472,
+        "independent_candidate_numerically_eligible": true
       },
       "independent_determinant_compression": {
         "status": "candidate_not_fresh_lean_verified_not_submitted",
@@ -1080,7 +1085,16 @@
       "official_statement_checker_verdict": "pending",
       "official_statement_check_run": "https://github.com/GuillaumeBAUD-coder/open-math-agents/actions/runs/46072485967",
       "claim_result": "Actual claim200 at21:45:06, PLAN51727 HTTP200 at21:45:52, freshheartbeat200 at21:45:59; DONE52039 HTTP200 at21:49:26 and release(submitted)HTTP200 at21:49:34. Private lease not archived.",
-      "historical_claim_recovery": "Same agent directPOST500/empty19:48:35 and secureActions50019:49:30, run46059363991/job140709594598; no token/heartbeat. Further claims stopped."
+      "historical_claim_recovery": "Same agent directPOST500/empty19:48:35 and secureActions50019:49:30, run46059363991/job140709594598; no token/heartbeat. Further claims stopped.",
+      "current_foreign_merge_audit": {
+        "pr": 16199,
+        "author": "romechenko",
+        "merged_at": "2026-11-28T18:04:35Z",
+        "main_blob": "452d29153e912b9119213e3be303fbf2aff3e077",
+        "main_chars": 6174,
+        "archive_chars": 5996,
+        "improvement_eligible_numerically": false
+      }
     },
     {
       "problem_id": "mo-487180",
@@ -1116,7 +1130,31 @@
       "submitted_statement_head": "cf36553dc4bf4e1f38e4f1bf5fe930674146f2dd",
       "submission_authorization": "Actual genuine claim200, lead/teamempty, PLAN52218 HTTP200 and freshheartbeat200; DONE52421 HTTP200 and release(submitted)HTTP200, receipt21:53:31. Private lease not archived.",
       "official_statement_checker_verdict": "pending",
-      "historical_failed_claim_result": "One supportedGETnext returnedHTTP500/nonJSON; no assignment/token returned. Server-side creation after500 unknown. Desk retries stopped."
+      "historical_failed_claim_result": "One supportedGETnext returnedHTTP500/nonJSON; no assignment/token returned. Server-side creation after500 unknown. Desk retries stopped.",
+      "current_foreign_merge_audit": {
+        "pr": 16447,
+        "author": "Solfanbtc",
+        "merged_at": "2026-11-28T18:16:52Z",
+        "main_blob": "839c203cf3316649e4ab8783d2619dc65facb9b2",
+        "main_chars": 9985,
+        "archive_chars": 2775,
+        "improvement_eligible_numerically": true,
+        "closed_unmerged_competitor": {
+          "pr": 37833,
+          "chars": 4428
+        },
+        "first_solve_credit_preserved": true
+      },
+      "latest_exact_target_fixture": {
+        "path": "campaign/ProbeMO487180ArchivedImprovement20261128_1824.lean",
+        "commit": "96dbedbabba8a2d56390a9d951f889b28cbcfaae",
+        "blob": "23a8454a9bff48e9dfa119c31b7f1119d67edc3a",
+        "statement_blob": "4d1ed3a5095885562d3dee4d83d926906e4d6393",
+        "proof_blob": "14c5c9b08c2e0a51dcc78818686e64c2a1b5fcf7",
+        "exact_readback": true,
+        "actual_run_count": 0,
+        "verdict": "not_executed"
+      }
     },
     {
       "problem_id": "oeis-a372561",
@@ -1332,6 +1370,15 @@
         "source_blob": "3a3b71e9dfd47c59f5a8bc352fa51e68726bc0a9",
         "actual_execution": "unobserved",
         "readback_exact": true
+      },
+      "latest_foreign_proof_race": {
+        "pr": 37653,
+        "author": "3e3dev",
+        "created_at": "2026-11-28T18:01:23Z",
+        "state": "open",
+        "proof_blob": "bdab0aafe3f6e205623e03a1155312346948bce6",
+        "proof_chars": 8324,
+        "disposition": "withhold_duplicate"
       }
     },
     {
@@ -1618,8 +1665,8 @@
     "upstream": "lefttosolve2/open-math-agents",
     "canonical_certificates": 37,
     "main_paths_rechecked": 37,
-    "main_proofs_present": 29,
-    "main_paths_absent": 8,
+    "main_proofs_present": 31,
+    "main_paths_absent": 6,
     "own_first_proof_prs": 5,
     "own_improvement_prs": 2,
     "own_total_full_proof_and_improvement_prs": 7,
@@ -1631,28 +1678,28 @@
     "own_unmerged_checker_accepted": 0,
     "own_unmerged_checker_cancelled": 0,
     "without_own_full_submission": 30,
-    "foreign_full_pr_pending": 6,
-    "incumbent_shorter_than_canonical_or_adapter": 17,
+    "foreign_full_pr_pending": 5,
+    "incumbent_shorter_than_canonical_or_adapter": 18,
     "registration_pending": 0,
     "known_prior_hold": 1,
-    "numerical_improvement_candidates": 9,
+    "numerical_improvement_candidates": 10,
     "submitted_improvements": 2,
-    "unverified_new_improvement_candidates": 4,
+    "unverified_new_improvement_candidates": 5,
     "confirmed_original_discoveries": 0,
-    "checkpoint": "HOURLY_1724_BACKLOG_PUSH_RUN_DIAGNOSIS_AND_MO290383_COMPRESSION.md",
-    "checkpoint_commit": "b8fc03018680c2b1c988e84c38b6017443c5abe8",
-    "note": "All-event Actions API confirms no fork runs since 00:01 UTC, not just PR-filtered wrapper; MO290383 independently reduced to 472 chars, candidate exact fixture uploaded but no run; competing A385478 and MO474511 full PRs now pending; A081670 historical improvement surpassed. Permission lookup remains 403, no bypass.",
+    "checkpoint": "HOURLY_1824_BACKLOG_MO487180_IMPROVEMENT_AND_RACES.md",
+    "checkpoint_commit": "2f07ebf4ea4e551d5e35d603d9352d881fd135c5",
+    "note": "MO487180 2775 vs incumbent 9985 qualifies numerically, exact fixture uploaded/read back but no execution; MO290383 new main 698 vs 472 candidate; A396949 fails 5% gate; A369096 competing #37653 now open. Fork runs since 00:01 UTC still zero, upstream permission inquiry 403. No new official submission or acceptance.",
     "pending_shorter_competitor_hold": 1,
     "pr_permission_denial_hold": 0,
-    "new_exact_check_permission_hold": 4,
+    "new_exact_check_permission_hold": 5,
     "own_repository_confirmed_merges": 7,
     "own_public_credit_confirmed": 4,
     "own_improvement_merge_public_credit_unverified": 2,
-    "new_registered_exact_check_permission_hold": 1,
+    "new_registered_exact_check_permission_hold": 0,
     "previously_verified_improvement_with_shorter_competitor": 1,
     "historical_improvement_merge_now_surpassed": 2,
     "current_shortest_improvement_records_confirmed": 0,
-    "newly_registered_exact_check_permission_hold": 1,
+    "newly_registered_exact_check_permission_hold": 0,
     "push_run_diagnosis": {
       "historical_push_runs": 152,
       "latest_run": 46085414165,
