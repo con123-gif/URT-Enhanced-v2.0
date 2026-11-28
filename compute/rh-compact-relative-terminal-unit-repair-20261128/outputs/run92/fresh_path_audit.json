@@ -1,0 +1,18 @@
+{
+  "raw": "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/build/lib/lean:/tmp/c2-94-kupck4qo/lean-4.35.0-linux/lib/lean",
+  "retained": [
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean",
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean",
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean",
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean",
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/build/lib/lean",
+    "/tmp/c2-94-kupck4qo/lean-4.35.0-linux/lib/lean"
+  ],
+  "skipped": [
+    "/tmp/c2-94-kupck4qo/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean"
+  ]
+}
