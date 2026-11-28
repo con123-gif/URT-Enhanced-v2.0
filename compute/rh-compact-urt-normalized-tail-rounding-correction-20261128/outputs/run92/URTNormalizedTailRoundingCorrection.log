@@ -1,0 +1,5 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTNormalizedTailRoundingCorrection/URTNormalizedTailRoundingCorrection.lean:66:34: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTNormalizedTailRoundingCorrection/URTNormalizedTailRoundingCorrection.lean:73:0: error: RUN120 unexpected axiom Data.urt_level_normalized_tail_rounding_bounds
+'urt_floor_four_sub_ceil_three_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_normalized_tail_rounding_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_level_normalized_tail_rounding_bounds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

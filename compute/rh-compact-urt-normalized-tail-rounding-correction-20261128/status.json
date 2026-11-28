@@ -1,0 +1,162 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: first failed phase: run92",
+  "returncode": 1,
+  "wall_s": 128.97,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN120_URT_NORMALIZED_TAIL_ROUNDING_CORRECTION.py\", line 71, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN120_URT_NORMALIZED_TAIL_ROUNDING_CORRECTION.py\", line 68, in main\n    q.main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN108_URT_NATIVE_ENDPOINT_JOIN.py\", line 174, in main\n    exec(outer,{\"__name__\":\"__main__\",\"__file__\":str(OUTER),\"JOIN_DRIVER\":Path(__file__).resolve()})\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 180, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 166, in main\n    run(\"run92\",[sys.executable,DRIVER,\"--artifact\",art,\"--compact-root\",root,\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 125, in run\n    require(rc==0, \"first failed phase: \"+label)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 61, in require\n    raise RuntimeError(msg)\nRuntimeError: first failed phase: run92\n",
+  "id": "rh-compact-urt-normalized-tail-rounding-correction-20261128",
+  "question": "RUN120 source-faithful correction to the normalized level tail: preserve accepted RUN119, prove M-2 < floor(4M)-ceil(3M) <= M, then prove positivity and J-M <= J-(floor(4M)-ceil(3M)) < J-M+2 under 4M<J, and specialize to compact M=mfb, J=(varrho+2)fa. This replaces the peer audit false exact j_N=J-M and does not import a=xb. Check three roots, direct RUN119 dependency, standard axioms, graph closure and RH-shortcut absence. No determinant retirement or RH closure claim.",
+  "requested_by": "GPT MATH lane; dynamic URT exact normalized-tail rounding correction",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN120_URT_NORMALIZED_TAIL_ROUNDING_CORRECTION.py --out {out}",
+  "utc": "2026-11-28T22:47:24Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "a2df7d3dd2153d6185a36430b203683f8947eb9f",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46198160433",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 1250,
+      "sha256": "046d3e3679ab230c9aed59b7ae721e3b37d03004db5184db7d6f812a75f82605"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 938,
+      "sha256": "cdf2423eeee18a0a70fed49399ef1d582d9267aeffaf61247a79e408a75796d4"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 7194,
+      "sha256": "8a3c4edd275738f206eff5432f4cc814f7060a795af8386a47db0a653226acd3"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.lean",
+      "bytes": 14337,
+      "sha256": "716a223d2f68fd339a1109ca77d12e9655096d0a87db0084278a0094ad088be7"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.olean",
+      "bytes": 1095520,
+      "sha256": "43b73705c4daa31ccad233793dcd94a0df73ba09ad8f36633f325ea7e6d9bc93"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/URTNormalizedTailRoundingCorrection/URTNormalizedTailRoundingCorrection.lean",
+      "bytes": 4469,
+      "sha256": "4bc5220324c5c65b53de6dcb5403e711fff65ee5a7188c77e2b74b7f026f5595"
+    },
+    {
+      "path": "run92/URTNormalizedTailRoundingCorrection.log",
+      "bytes": 818,
+      "sha256": "2bf354cd860c9b3308a7eb27a263ac3ac2899f6358edf1e39749bb866cd8ee96"
+    },
+    {
+      "path": "run92/URTUniformScalarBudgetObstruction/URTUniformScalarBudgetObstruction.lean",
+      "bytes": 4279,
+      "sha256": "7418e954ec870e92dabafe33e6ca17598aabd369acb27b556bba4dd2ca6f0dba"
+    },
+    {
+      "path": "run92/URTUniformScalarBudgetObstruction/URTUniformScalarBudgetObstruction.olean",
+      "bytes": 192952,
+      "sha256": "3ad85cdb5086e7595dfc350e895e3186ac0560c3e5cbfc3c28307f7969bfcf0c"
+    },
+    {
+      "path": "run92/URTUniformScalarBudgetObstruction.log",
+      "bytes": 272,
+      "sha256": "2a4a74d98433238711f321bf382203367feaa86245cd9062dfdd6d0bcf7afb2d"
+    },
+    {
+      "path": "run92/extension_download.log",
+      "bytes": 1094,
+      "sha256": "eedc675478dee8e9a671fbbbd0caee27c47d20360f056be8da42c260c62a1f8f"
+    },
+    {
+      "path": "run92/extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "run92/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "e7a0fcebe0ca7cc61a488a4788fe0ed61d782d49fdbcfea2169f02353d4f09b5"
+    },
+    {
+      "path": "run92/fresh_path_audit.json",
+      "bytes": 1801,
+      "sha256": "0a8d3da3fdeeefdaf7e4c65a8a9731bc74a30820900696d39426db5320260828"
+    },
+    {
+      "path": "run92/graph_permission_audit.json",
+      "bytes": 168,
+      "sha256": "76fc5315e9553941fccafa446ba3abac79103645d2fbfa3c5bde17300be7b33d"
+    },
+    {
+      "path": "run92/pre_extension_path_audit.json",
+      "bytes": 1801,
+      "sha256": "0a8d3da3fdeeefdaf7e4c65a8a9731bc74a30820900696d39426db5320260828"
+    },
+    {
+      "path": "run92/previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "run92/previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run92/run92_squared_star_results.json",
+      "bytes": 27355,
+      "sha256": "440bc339620fe8592e5df2918c8273548883f1fda66654915ab57677e4ff3a42"
+    },
+    {
+      "path": "run92.log",
+      "bytes": 1917,
+      "sha256": "b908b3a604ea23a1358553380130f362200179fda976312a037a5db242faf0a4"
+    },
+    {
+      "path": "run94.json",
+      "bytes": 1612,
+      "sha256": "af0665a4b0b4eaf00995ac114da6cce3db59824675b0a690bf5c802dce4ddb73"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}
