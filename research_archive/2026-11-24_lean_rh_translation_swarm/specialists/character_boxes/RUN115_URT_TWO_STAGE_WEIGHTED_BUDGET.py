@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RUN115: exact weighted aggregation for the two-stage index bypass.
 
-Prepared, not executed.  Reuse the authenticated RUN108 retained compact
+Diagnostic repair after Actions run 46182713630. Reuse the authenticated RUN108 retained compact
 workspace and strict multi-root graph.  This is only the scalar-budget join;
 it neither repairs RUN112 nor asserts the hybrid family or RH closure.
 """
@@ -16,7 +16,7 @@ def main():
         path="math/2026-11-28_RUN115_TWO_STAGE_WEIGHTED_BUDGET.lean",
         module="URTMathRun115TwoStageBudget",
         guard="RUN115_TWO_STAGE_BUDGET_GUARDS_OK",
-        sha="e37201c4bd5fb98735006a272b9af12308337d62",
+        sha="691d98ffdba8a66d3aa5dcb4f3a169169138d4c0",
         probes=[
             "RHMathRun115TwoStageBudget.weighted_cap_on",
             "RHMathRun115TwoStageBudget.weighted_cap_all",

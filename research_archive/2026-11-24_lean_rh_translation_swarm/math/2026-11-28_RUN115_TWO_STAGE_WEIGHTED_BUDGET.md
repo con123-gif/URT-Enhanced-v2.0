@@ -15,7 +15,7 @@
 1. The modular orbit-rank route was not reopened: peer work has a lower-resistance two-stage bypass, keeping the existing determinant prefix and paying a scalar tail.
 2. RUN111 is actually accepted: `compute/rh-compact-urt-finite-nonzero-join-20261128/status.json` is `pass` for Actions run 46180107827.
 3. RUN112 was not accepted despite a green wrapper. Its actual status is `error` for Actions run 46181377505: the pointwise scalar module has an unsolved finite-product identity, a scalar/mulVec normalization mismatch and therefore `sorryAx` in the failed declarations. This checkpoint does not claim or repair that supplier.
-4. RUN113 is running independently. It proves the generic block-index junction with the scalar supplier left as an explicit premise.
+4. RUN113 also failed at the actual compiler stage (Actions run 46182273174): its block-matrix rewrite, factor order and `det_smul` qualification need repair. Its generic statement remains a candidate, not an accepted supplier.
 5. Recomputed least resistance selected the missing shared arithmetic consumer: aggregate any future pointwise cap against the already available nonnegative prime weights, then cancel `k*x` before the final norm/budget estimate. This state is merged only for identical hypotheses; no source branch is retired.
 
 ## Exact derivation
@@ -58,6 +58,7 @@ showing that negative weights invalidate the first inequality.
 
 - `verify_run115_two_stage_budget.py`: exact `Fraction` arithmetic, seed 20261128, 1,200 weighted trials, 1,200 combined trials, and the negative-weight control; actual local output was `status=PASS`.
 - This is arithmetic regression only. No local Lean executable was available.
+- The first native RUN115 attempt, Actions run 46182713630, reached the exact source but failed before the two-stage declarations: `prefix` is reserved Lean syntax. The two weighted lemmas and the negative control elaborated and printed only `propext`, `Classical.choice`, `Quot.sound`. The diagnostic is preserved; the replay changes only the binder names to `prefixCost`, `tailCost`, `totalCost`.
 - `2026-11-28_RUN115_TWO_STAGE_WEIGHTED_BUDGET.lean` and the authenticated RUN115 queue driver are prepared for the compact native environment. Do not report a Lean pass until the recorded job has `status=pass`, all theorem probes compile, the standard-axiom guard passes, and the terminal dependency mask contains the two advertised helpers while excluding RH shortcuts.
 
 ## Surviving obligations
@@ -69,6 +70,6 @@ showing that negative weights invalidate the first inequality.
 
 ## RESUME HERE
 
-Inspect `compute/rh-compact-urt-two-stage-weighted-budget-20261128/status.json`. If it fails, repair the first actual Lean diagnostic without changing the statement. If it passes, combine its exact theorem with an accepted repaired RUN112 declaration and RUN113's exact scalar premise, then audit the resulting caller; do not reopen the modular orbit-rank branch and do not claim RH closure.
+Inspect `compute/rh-compact-urt-two-stage-weighted-budget-repair-20261128/status.json`. If it fails, repair the first actual Lean diagnostic without changing the statement. If it passes, combine its exact theorem with accepted repaired RUN112 and RUN113 declarations, then audit the resulting caller; do not reopen the modular orbit-rank branch and do not claim RH closure.
 
 Credit: Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude for the compact source and prior derivations; Cornelius Lytollis (@con123-gif), assisted by ChatGPT/Codex, for this checkpoint.

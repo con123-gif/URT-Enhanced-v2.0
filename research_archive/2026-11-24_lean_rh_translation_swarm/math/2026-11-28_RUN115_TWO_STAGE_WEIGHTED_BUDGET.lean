@@ -44,27 +44,27 @@ theorem weighted_cap_all
 /-- If `k*x ≤ d`, a `k`-row scalar tail costs at most one additional
 `d*B` block beyond a prefix cost `c*d*B`. -/
 theorem two_stage_total_budget
-    (prefix tail total k x d c B : ℝ)
+    (prefixCost tailCost totalCost k x d c B : ℝ)
     (hB : 0 ≤ B)
     (hkx : k * x ≤ d)
-    (hprefix : prefix ≤ c * d * B)
-    (htail : tail ≤ k * (x * B))
-    (hjoin : total ≤ prefix + tail) :
-    total ≤ (c + 1) * d * B := by
-  have htail' : tail ≤ d * B := by
+    (hprefix : prefixCost ≤ c * d * B)
+    (htail : tailCost ≤ k * (x * B))
+    (hjoin : totalCost ≤ prefixCost + tailCost) :
+    totalCost ≤ (c + 1) * d * B := by
+  have htail' : tailCost ≤ d * B := by
     calc
-      tail ≤ k * (x * B) := htail
+      tailCost ≤ k * (x * B) := htail
       _ = (k * x) * B := by ring
       _ ≤ d * B := mul_le_mul_of_nonneg_right hkx hB
   calc
-    total ≤ prefix + tail := hjoin
+    totalCost ≤ prefixCost + tailCost := hjoin
     _ ≤ c * d * B + d * B := add_le_add hprefix htail'
     _ = (c + 1) * d * B := by ring
 
 /-- Combined bridge: the primewise scalar cap feeds the two-stage index budget. -/
 theorem aggregate_two_stage_budget
     {ι : Type*} (U : Finset ι) (K J w : ι → ℝ)
-    (x B prefix tail total k d c : ℝ)
+    (x B prefixCost tailCost totalCost k d c : ℝ)
     (hx : 0 ≤ x)
     (hB : 0 ≤ B)
     (hw : ∀ i ∈ U, 0 ≤ w i)
@@ -72,15 +72,16 @@ theorem aggregate_two_stage_budget
     (hbudget : ∑ i ∈ U, K i * w i ≤ B)
     (hk : 0 ≤ k)
     (hkx : k * x ≤ d)
-    (hprefix : prefix ≤ c * d * B)
-    (htail_from_sum : tail ≤ k * (∑ i ∈ U, J i * w i))
-    (hjoin : total ≤ prefix + tail) :
-    total ≤ (c + 1) * d * B := by
+    (hprefix : prefixCost ≤ c * d * B)
+    (htail_from_sum : tailCost ≤ k * (∑ i ∈ U, J i * w i))
+    (hjoin : totalCost ≤ prefixCost + tailCost) :
+    totalCost ≤ (c + 1) * d * B := by
   have hsum : ∑ i ∈ U, J i * w i ≤ x * B :=
     weighted_cap_on U K J w x B hx hw hcap hbudget
-  have htail : tail ≤ k * (x * B) :=
+  have htail : tailCost ≤ k * (x * B) :=
     le_trans htail_from_sum (mul_le_mul_of_nonneg_left hsum hk)
-  exact two_stage_total_budget prefix tail total k x d c B hB hkx hprefix htail hjoin
+  exact two_stage_total_budget prefixCost tailCost totalCost k x d c B
+    hB hkx hprefix htail hjoin
 
 /-- A negative weight destroys the weighted monotonicity premise. -/
 theorem nonnegative_weight_is_necessary :

@@ -4069,3 +4069,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; dynamic URT backtrack after actual RUN112 diagnostic"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-two-stage-weighted-budget-repair-20261128"
+question = "RUN115 diagnostic replay: preserve Actions run 46182713630 and change only reserved binder names prefix/tail/total to prefixCost/tailCost/totalCost. Kernel-check the same nonnegative weighted aggregation and k*x cancellation with five roots, direct helper retention, standard axioms and RH-shortcut absence. RUN112 and RUN113 remain failed suppliers; no hybrid existence or RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN115_URT_TWO_STAGE_WEIGHTED_BUDGET.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; actual RUN115 reserved-keyword diagnostic repair"
+claim = "independent"
