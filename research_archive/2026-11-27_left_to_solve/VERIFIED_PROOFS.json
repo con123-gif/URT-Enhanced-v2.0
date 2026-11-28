@@ -1784,6 +1784,32 @@
       "workflow_id": 432804349,
       "workflow_state_read": "unsupported connector endpoint",
       "authenticated_fork_push": true
+    },
+    "public_leaderboard_snapshot": {
+      "date": "2026-11-28",
+      "url": "https://lefttosolve.com/contributors",
+      "handle": "con123-gif",
+      "rank": 174,
+      "points": 242,
+      "solved": 5,
+      "refuted": 2,
+      "taken": 53,
+      "individual_public_credits_confirmed": 4,
+      "individual_fifth_credit_not_readable": true
+    },
+    "latest_reconciliation": {
+      "date": "2026-11-28",
+      "ledger_commit": "a8c8183748fb8a1ab17e21aebeab17f4b87c7bf1",
+      "main_paths_rechecked": 37,
+      "changed_main_paths": 0,
+      "own_merges_reconfirmed": 7,
+      "own_checker_acceptances": 6,
+      "unsubmitted_potential_improvements": 6,
+      "foreign_mo487180_pr": 41766,
+      "foreign_checker_job": 141106132161,
+      "foreign_checker_verdict": "kernel accepted at 20:26:33 UTC; no compiler error forms found; integration403 in log; PR still open",
+      "fork_runs_since_0001": 0,
+      "new_own_submissions": 0
     }
   }
 }
