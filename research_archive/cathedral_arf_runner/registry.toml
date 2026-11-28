@@ -4120,3 +4120,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT positivity geometry lane; actual RUN110 compiler diagnostics"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-level-scalar-norm-repair-20261128"
+question = "RUN118 diagnostic replay after audit run 46188869067: preserve its actual compiler failure and replace only unknown norm_apply_le_norm by the available Pi supremum theorem norm_le_pi_norm at the same vector and coordinate. Preserve all five statements, the repaired gauge body, six-root graph, old determinant control and RH-shortcut exclusions. Local scalar cap only; no hybrid existence or RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN118_URT_LEVEL_SCALAR_NORM_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; exact RUN117 coordinate-norm diagnostic repair"
+claim = "independent"
