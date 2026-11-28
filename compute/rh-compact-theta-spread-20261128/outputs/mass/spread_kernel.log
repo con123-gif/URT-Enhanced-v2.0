@@ -1,0 +1,26 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:79:52: error: Type mismatch
+  ↑c • D.ramifyingOp Finset.univ
+has type
+  End ℂ (SubmoduleElem D.Column)
+but is expected to have type
+  ?m.82 →ₗ[ℂ] SubmoduleElem D.Column
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:100:52: error: Type mismatch
+  ↑c • D.ramifyingOp Finset.univ
+has type
+  End ℂ (SubmoduleElem D.Column)
+but is expected to have type
+  ?m.61 →ₗ[ℂ] SubmoduleElem D.Column
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:106:76: error(lean.invalidField): Invalid field `ramifiedColumns_fill_rows_run115`: The environment does not contain `Data.ramifiedColumns_fill_rows_run115`, so it is not possible to project the field `ramifiedColumns_fill_rows_run115` from an expression
+  D
+of type `Data P`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:113:35: error(lean.unknownIdentifier): Unknown constant `Data.ramifiedColumns_fill_rows_of_mass_run115`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:123:45: error(lean.unknownIdentifier): Unknown constant `Data.ramifiedColumns_fill_rows_run115`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:124:11: error(lean.unknownIdentifier): Unknown constant `Data.ramifiedColumns_fill_rows_of_mass_run115`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:126:11: error(lean.unknownIdentifier): Unknown constant `Data.ramifiedColumns_fill_rows_run115`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:140:49: error(lean.unknownIdentifier): Unknown constant `Data.ramifiedColumns_fill_rows_of_mass_run115`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:141:15: error(lean.unknownIdentifier): Unknown constant `Data.ramifiedColumns_fill_rows_run115`
+'Data.ramifiedColumns_fill_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:148:14: error(lean.unknownIdentifier): Unknown constant `Data.ramifiedColumns_fill_rows_of_mass_run115`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:149:14: error(lean.unknownIdentifier): Unknown constant `Data.ramifiedColumns_fill_rows_run115`
+'Data.finrank_rows_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.finrank_rows_ne_zero_run115' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

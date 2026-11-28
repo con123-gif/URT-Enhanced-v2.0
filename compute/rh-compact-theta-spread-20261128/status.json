@@ -1,0 +1,152 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: first failed phase: mass",
+  "returncode": 1,
+  "wall_s": 164.48,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN116_SPREAD_AUTHENTICATED_QUEUE.py\", line 143, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN116_SPREAD_AUTHENTICATED_QUEUE.py\", line 140, in main\n    bootstrap.main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN114_REFERENCE_MASS_AUTHENTICATED_QUEUE.py\", line 231, in main\n    exec(compiled, {\"__file__\":str(OUTER), \"__name__\":\"__main__\", \"native_stage\":native_stage})\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 164, in <module>\n    # The immutable adapter validates every retained module and receipt,\n^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 156, in main\n    require(subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],cwd=repo,text=True).strip()==PIN,\"wrong source pin\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN116_SPREAD_AUTHENTICATED_QUEUE.py\", line 131, in stage\n    return original_stage(root,out,env,w,art,redirected,state,save)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN114_REFERENCE_MASS_AUTHENTICATED_QUEUE.py\", line 193, in native_stage\n    run(\"mass\", [sys.executable, SELF, \"--mass-inner\", fresh,\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN116_SPREAD_AUTHENTICATED_QUEUE.py\", line 130, in redirected\n    return run(label,argv,cwd,seconds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 125, in run\n    require(rc==0, \"first failed phase: \"+label)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 61, in require\n    raise RuntimeError(msg)\nRuntimeError: first failed phase: mass\n",
+  "id": "rh-compact-theta-spread-20261128",
+  "question": "Theta RUN116: in a single authenticated extended compact workspace, replay accepted freeness and mass sources, compile the exact conditional spread, original-statement wrapper and row-positivity replacement; five-root constructor-inclusive union, exact axiom and dependency guards, bounded scan/prune. Do not repeat the prior four-root mass graph or claim terminal deletion.",
+  "requested_by": "GPT theta lane; 28 November dynamic URT directive",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN116_SPREAD_AUTHENTICATED_QUEUE.py --out {out}",
+  "utc": "2026-11-28T23:31:52Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "3a3012e61ffbc53957a3b1b65576828e64aac0f7",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46201663981",
+  "outputs_committed": [
+    {
+      "path": "extension_download.log",
+      "bytes": 2654,
+      "sha256": "16270802d2661cd40a26881b44cbb70377cf9c34463d0213580a0deb879654bf"
+    },
+    {
+      "path": "extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "leaf/ThetaLeafRun92.lean",
+      "bytes": 11781,
+      "sha256": "3e076bc4fa2169cb75c727d5231673e2913a46a50ecff0cb8260789ad9c6a618"
+    },
+    {
+      "path": "leaf/ThetaLeafRun92.olean",
+      "bytes": 580736,
+      "sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb"
+    },
+    {
+      "path": "leaf/prior_leaf_receipt.json",
+      "bytes": 1428,
+      "sha256": "92f58acc860267e4609b833c0394d3b4b812920795fb6fb381ffc2601cb23496"
+    },
+    {
+      "path": "leaf_download.log",
+      "bytes": 860,
+      "sha256": "d241194032fdd47c006bec94a80a5a247a1719e7f87724519880111de278fb47"
+    },
+    {
+      "path": "leaf_recompile.log",
+      "bytes": 127971,
+      "sha256": "de37cacda327361cdf808072ad9b2fdbd2650717de5fae5b7e3df3f1c81d58eb"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 860,
+      "sha256": "c44e7e659f6456edb5f9ec17b55d7a5a08e5482399c790159d34feff893dd07b"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mass/ThetaLeafRun92.olean",
+      "bytes": 580736,
+      "sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb"
+    },
+    {
+      "path": "mass/ThetaReferenceMassRun113.lean",
+      "bytes": 9597,
+      "sha256": "724237008fa5fd56fa23fce84b6bf943f260960d5848fe8e0b5c488825a902c9"
+    },
+    {
+      "path": "mass/ThetaReferenceMassRun113.olean",
+      "bytes": 286712,
+      "sha256": "eb93e8817101a3c829794c4887a772cea5171312a73ab0a097f1a52da3f13970"
+    },
+    {
+      "path": "mass/ThetaSpreadRun115.lean",
+      "bytes": 9200,
+      "sha256": "e5476a671446f7c14066b02de2ece474bff58b593c613f8f47a33f0097d5bb2f"
+    },
+    {
+      "path": "mass/kernel.log",
+      "bytes": 455,
+      "sha256": "54d52342b370223253a0762c7327e355c4103c37a5f625831ffa8f1ca21c88ca"
+    },
+    {
+      "path": "mass/run113.json",
+      "bytes": 866,
+      "sha256": "83fb757df513f110ac83175dd36b7bb7e259aef6c10705a74f01b7b9ae1f1114"
+    },
+    {
+      "path": "mass/spread_kernel.log",
+      "bytes": 2843,
+      "sha256": "ea271534eba6ddc0944503ad4fac2fc68e86b94698baea5693c72a6f1a72e37d"
+    },
+    {
+      "path": "mass.log",
+      "bytes": 1211,
+      "sha256": "19f34db1c0c01cc095957f5110ad4979ecb43b6f583633439a204f0b427338f6"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 10071,
+      "sha256": "72ef6d2ed8ef9b0696201919358353a38e345c42f0f4d1790dd58e7a264a3a83"
+    },
+    {
+      "path": "previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "restore_extended.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run116_queue.json",
+      "bytes": 2315,
+      "sha256": "3d5d3c1a88ae495f553a498918f8ff9e5ec231c5a768ea7dc4aa28f925087a87"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}
