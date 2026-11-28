@@ -1,0 +1,194 @@
+{
+  "compact": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_blob": "94435b3fe839120b7ad832417c2c291de116cbbe",
+  "new_Lean_execution": true,
+  "all_requested_checks_ok": true,
+  "full_RH_replay": false,
+  "human_assembly_verified": false,
+  "roots": [
+    "IntegralPlace.IsStdLevel.lintegral_shells_le",
+    "IntegralPlace.IsStdLevel.lintegral_shells_le_budgeted",
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term",
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_budgeted",
+    "LandauRun100.bottomBudget_of_rank"
+  ],
+  "accepted_source_replay": {
+    "returncode": 0,
+    "seconds": 8.04,
+    "log": "RHRun85.log",
+    "axioms": {
+      "Gauge.lintegral_floorWeight_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Gauge.lintegral_floorWeight_le_directChart_bridge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Gauge.lintegral_selfNorm_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Gauge.lintegral_selfNorm_le_via_directChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Gauge.lintegral_positions_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Gauge.lintegral_positions_le_via_directChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true,
+    "marker_ok": true,
+    "object_sha256": "902f57571e47bc7c2a78e1de44514f4d7a59122238ca6728472fdf62803f10c3"
+  },
+  "budget_compile": {
+    "returncode": 0,
+    "seconds": 13.96,
+    "log": "RHRun100Budget.log",
+    "axioms": {
+      "IntegralPlace.IsStdLevel.lintegral_shells_le_budgeted": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_budgeted": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LandauRun100.bottomBudget_of_rank": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true,
+    "marker_ok": true,
+    "object_sha256": "ffc379f17e22e5b1527497ab3b713115cdaabf80a89a0349b1835db9534865e7"
+  },
+  "graph": {
+    "returncode": 0,
+    "seconds": 31.96,
+    "log": "graph.log",
+    "axioms": {
+      "IntegralPlace.IsStdLevel.lintegral_shells_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.lintegral_shells_le_budgeted": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_budgeted": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LandauRun100.bottomBudget_of_rank": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true
+  },
+  "root_masks": {
+    "Gauge.parseval_heisenbergMeasure_of_box": 15,
+    "Gauge.formMajorant_sq_le": 15,
+    "Gauge.lintegral_floorWeight_le": 5,
+    "Gauge.lintegral_selfNorm_le": 5,
+    "Gauge.lintegral_mul_invWeight_le": 15,
+    "Gauge.lintegral_positions_le": 5,
+    "IntegralPlace.IsStdLevel.lintegral_shells_le": 5,
+    "Gauge.com": 15,
+    "Gauge.lintegral_selfNorm_le_via_directChart": 10,
+    "Gauge.lintegral_floorWeight_le_directChart_bridge": 10,
+    "Gauge.lintegral_positions_le_via_directChart": 10,
+    "IntegralPlace.IsStdLevel.lintegral_shells_le_budgeted": 10,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": 4,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_budgeted": 8,
+    "LandauRun100.bottomBudget_of_rank": 16
+  },
+  "reachability_guards": {
+    "budgeted_bottom_uses_new_shell": true,
+    "old_shell_absent_new_bottom": true,
+    "old_bottom_absent_new_bottom": true,
+    "direct_chart_positions_retained": true,
+    "gauge_majorant_retained": true,
+    "old_positions_absent_new_shell_bottom": true
+  },
+  "graph_summary": {
+    "roots": [
+      "IntegralPlace.IsStdLevel.lintegral_shells_le",
+      "IntegralPlace.IsStdLevel.lintegral_shells_le_budgeted",
+      "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term",
+      "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_budgeted",
+      "LandauRun100.bottomBudget_of_rank"
+    ],
+    "nodes": 45026,
+    "edges": 1042574,
+    "missing": 0,
+    "mask_histogram": {
+      "15": 43100,
+      "31": 1833,
+      "5": 21,
+      "10": 25,
+      "12": 28,
+      "4": 9,
+      "8": 8,
+      "16": 2
+    },
+    "per_root": {
+      "IntegralPlace.IsStdLevel.lintegral_shells_le": {
+        "exit": 0,
+        "nodes": 44954,
+        "missing": 0,
+        "log": "audit-0.json"
+      },
+      "IntegralPlace.IsStdLevel.lintegral_shells_le_budgeted": {
+        "exit": 0,
+        "nodes": 44958,
+        "missing": 0,
+        "log": "audit-1.json"
+      },
+      "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": {
+        "exit": 0,
+        "nodes": 44991,
+        "missing": 0,
+        "log": "audit-2.json"
+      },
+      "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_budgeted": {
+        "exit": 0,
+        "nodes": 44994,
+        "missing": 0,
+        "log": "audit-3.json"
+      },
+      "LandauRun100.bottomBudget_of_rank": {
+        "exit": 0,
+        "nodes": 1835,
+        "missing": 0,
+        "log": "audit-4.json"
+      }
+    },
+    "naive_repeated_nodes": 181732
+  },
+  "graph_sha256": "06d236528aac7ecb75e5f0b4edcc4554f5cac5c3f5aa8dfb04592a32ee70f18e",
+  "graph_source_blob": "93dccc04c595102c453b377ebb33b90c3b88f304"
+}

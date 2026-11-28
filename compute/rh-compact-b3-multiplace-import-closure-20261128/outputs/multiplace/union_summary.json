@@ -1,0 +1,64 @@
+{
+  "roots": [
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth",
+    "Filling.IsFillingLevel.exists_finite_sieveSystem",
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth",
+    "Filling.energy_fixingSet_le",
+    "Filling.energy_fixingSet_le_restricted_depth"
+  ],
+  "nodes": 120317,
+  "edges": 3994306,
+  "missing": 0,
+  "mask_histogram": {
+    "63": 84220,
+    "21": 17,
+    "53": 3,
+    "42": 22,
+    "60": 554,
+    "20": 3,
+    "40": 3,
+    "48": 35493,
+    "16": 1,
+    "32": 1
+  },
+  "per_root": {
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines": {
+      "exit": 0,
+      "nodes": 84240,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth": {
+      "exit": 0,
+      "nodes": 84242,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Filling.IsFillingLevel.exists_finite_sieveSystem": {
+      "exit": 0,
+      "nodes": 84797,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth": {
+      "exit": 0,
+      "nodes": 84799,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Filling.energy_fixingSet_le": {
+      "exit": 0,
+      "nodes": 120291,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Filling.energy_fixingSet_le_restricted_depth": {
+      "exit": 0,
+      "nodes": 120296,
+      "missing": 0,
+      "log": "audit-5.json"
+    }
+  },
+  "naive_repeated_nodes": 578665
+}

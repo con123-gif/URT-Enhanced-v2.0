@@ -1,0 +1,26 @@
+{
+  "old_build": [
+    "lake",
+    "build",
+    "+New.Filling.Moments:olean"
+  ],
+  "repaired_build": [
+    "lake",
+    "build",
+    "+New.Filling.Moments:olean",
+    "+New.RealPlace.ComplexShells:olean",
+    "+New.Filling.TopFloor:olean",
+    "+New.Filling.FixedLines:olean"
+  ],
+  "build_returncode": 0,
+  "original_objects_present": {
+    "New.Filling.Moments": true,
+    "New.RealPlace.ComplexShells": true,
+    "New.Filling.TopFloor": true,
+    "New.Filling.FixedLines": true,
+    "New.RealPlace.LocalTheorem": true,
+    "New.Filling.StandardLevel": true
+  },
+  "replacement_compile_verified": false,
+  "full_RH_replay": false
+}

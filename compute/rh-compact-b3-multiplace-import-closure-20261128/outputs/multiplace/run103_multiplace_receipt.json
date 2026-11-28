@@ -1,0 +1,231 @@
+{
+  "compact": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_blob": "6f0486deeb74109c944648e4d9d68ffe73dc48f2",
+  "roots": [
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth",
+    "Filling.IsFillingLevel.exists_finite_sieveSystem",
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth",
+    "Filling.energy_fixingSet_le",
+    "Filling.energy_fixingSet_le_restricted_depth"
+  ],
+  "all_requested_checks_ok": true,
+  "new_Lean_execution": true,
+  "full_RH_replay": false,
+  "human_assembly_verified": false,
+  "prior_receipt_sha256": "fd49f2a96f59389b62759d3cc2aac5f8f6bc6cd0c2769476830ba5032037c133",
+  "accepted_objects": {
+    "RHRun85": "902f57571e47bc7c2a78e1de44514f4d7a59122238ca6728472fdf62803f10c3",
+    "RHRun90Shells": "ff60aeb9ba8de9a11f291e8f0384182c2b56330ed52e901ede6e8c4035bcfa7b",
+    "RHRun92Callers": "9015f1b4cb15d8d39283e3d954e2da43cea55974b089285d9b6a4bf1743b37af",
+    "RHRun101Fixed": "e8e310f43b34887ee390debbb09b0e47655a462a290b38040d7ef6daefec9a1a"
+  },
+  "compile": {
+    "returncode": 0,
+    "seconds": 14.65,
+    "log": "RHRun102System.log",
+    "axioms": {
+      "Filling.IsFillingLevel.exists_intermediateGroup_lines": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.IsFillingLevel.exists_finite_sieveSystem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.energy_fixingSet_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.energy_fixingSet_le_restricted_depth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true,
+    "markers": {
+      "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth": true,
+      "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth": true,
+      "Filling.energy_fixingSet_le_restricted_depth": true
+    }
+  },
+  "object_sha256": "5c606796e067c8484c2bc7fa138cf790146108ba0376d6018c60eddd457dcdb6",
+  "graph": {
+    "returncode": 0,
+    "seconds": 76.08,
+    "log": "graph.log",
+    "axioms": {
+      "Filling.IsFillingLevel.exists_intermediateGroup_lines": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.IsFillingLevel.exists_finite_sieveSystem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.energy_fixingSet_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.energy_fixingSet_le_restricted_depth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true
+  },
+  "root_masks": {
+    "Gauge.parseval_heisenbergMeasure_of_box": 63,
+    "Gauge.lintegral_floorWeight_le": 21,
+    "Gauge.lintegral_selfNorm_le": 21,
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines": 21,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": 21,
+    "Filling.IsFillingLevel.exists_intermediateGroup_one_prime": 21,
+    "Gauge.com": 63,
+    "Gauge.formMajorant_sq_le": 63,
+    "Gauge.lintegral_mul_invWeight_le": 63,
+    "Gauge.lintegral_positions_le": 21,
+    "IntegralPlace.IsStdLevel.lintegral_shells_le": 21,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_via_directChart": 42,
+    "Gauge.lintegral_floorWeight_le_directChart_bridge": 42,
+    "IntegralPlace.IsStdLevel.lintegral_shells_le_via_directChart": 42,
+    "Filling.IsFillingLevel.exists_intermediateGroup_one_prime_restricted_depth": 42,
+    "Gauge.lintegral_positions_le_via_directChart": 42,
+    "Gauge.lintegral_selfNorm_le_via_directChart": 42,
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth": 42,
+    "Level.enorm_floorForm_le": 60,
+    "IntegralPlace.IsStdLevel.enorm_floorForm_le": 20,
+    "IntegralPlace.IsStdLevel.lintegral_formMajorant_ne_top": 20,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem": 20,
+    "IntegralPlace.IsStdLevel.enorm_floorForm_le_via_directChart": 40,
+    "IntegralPlace.IsStdLevel.lintegral_formMajorant_ne_top_via_directChart": 40,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth": 40,
+    "Filling.energy_fixingSet_le": 16,
+    "Filling.energy_fixingSet_le_restricted_depth": 32
+  },
+  "reachability_guards": {
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth:exact_direct_delta": true,
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth:no_old_caller": true,
+    "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth:Filling.IsFillingLevel.exists_intermediateGroup_one_prime_restricted_depth:reach": true,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth:exact_direct_delta": true,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth:no_old_caller": true,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth:Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth:reach": true,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth:IntegralPlace.IsStdLevel.enorm_floorForm_le_via_directChart:reach": true,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth:IntegralPlace.IsStdLevel.lintegral_formMajorant_ne_top_via_directChart:reach": true,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth:IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_via_directChart:reach": true,
+    "Filling.energy_fixingSet_le_restricted_depth:exact_direct_delta": true,
+    "Filling.energy_fixingSet_le_restricted_depth:no_old_caller": true,
+    "Filling.energy_fixingSet_le_restricted_depth:Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth:reach": true,
+    "new_product_old_oneprime_absent": true,
+    "new_sieve_old_product_absent": true,
+    "new_moment_old_sieve_absent": true,
+    "sieve_generic_floor_retained": true
+  },
+  "indirect_old_masks": {
+    "Gauge.lintegral_floorWeight_le": 0,
+    "Gauge.lintegral_selfNorm_le": 0,
+    "Gauge.lintegral_positions_le": 0,
+    "IsCutBessel.formConst_mul_lintegral_le": 0,
+    "IntegralPlace.IsStdLevel.lintegral_shells_le": 0,
+    "IsCutBessel.lintegral_formMajorant_ne_top": 0,
+    "IntegralPlace.IsStdLevel.lintegral_formMajorant_ne_top": 0,
+    "IsCutBessel.norm_floorForm_le": 0,
+    "IntegralPlace.IsStdLevel.enorm_floorForm_le": 0,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": 0
+  },
+  "graph_summary": {
+    "roots": [
+      "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+      "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth",
+      "Filling.IsFillingLevel.exists_finite_sieveSystem",
+      "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth",
+      "Filling.energy_fixingSet_le",
+      "Filling.energy_fixingSet_le_restricted_depth"
+    ],
+    "nodes": 120317,
+    "edges": 3994306,
+    "missing": 0,
+    "mask_histogram": {
+      "63": 84220,
+      "21": 17,
+      "53": 3,
+      "42": 22,
+      "60": 554,
+      "20": 3,
+      "40": 3,
+      "48": 35493,
+      "16": 1,
+      "32": 1
+    },
+    "per_root": {
+      "Filling.IsFillingLevel.exists_intermediateGroup_lines": {
+        "exit": 0,
+        "nodes": 84240,
+        "missing": 0,
+        "log": "audit-0.json"
+      },
+      "Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth": {
+        "exit": 0,
+        "nodes": 84242,
+        "missing": 0,
+        "log": "audit-1.json"
+      },
+      "Filling.IsFillingLevel.exists_finite_sieveSystem": {
+        "exit": 0,
+        "nodes": 84797,
+        "missing": 0,
+        "log": "audit-2.json"
+      },
+      "Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth": {
+        "exit": 0,
+        "nodes": 84799,
+        "missing": 0,
+        "log": "audit-3.json"
+      },
+      "Filling.energy_fixingSet_le": {
+        "exit": 0,
+        "nodes": 120291,
+        "missing": 0,
+        "log": "audit-4.json"
+      },
+      "Filling.energy_fixingSet_le_restricted_depth": {
+        "exit": 0,
+        "nodes": 120296,
+        "missing": 0,
+        "log": "audit-5.json"
+      }
+    },
+    "naive_repeated_nodes": 578665
+  },
+  "graph_sha256": "f3ba6859d5f2d1a4baeb31e250f799fc3ff9f3af7708fa81d92f7a27f835a909",
+  "graph_source_blob": "02d3cd8cfb59f37c1b12ffcb59b106d2c4fe5b9a"
+}

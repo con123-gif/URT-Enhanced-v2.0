@@ -1,0 +1,51 @@
+RUN107 command-selection controls only; no Lean execution
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100   9482 100   9482   0      0  66160      0                              0
+100   9482 100   9482   0      0  66132      0                              0
+100   9482 100   9482   0      0  66108      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100   5775 100   5775   0      0  43515      0                              0
+100   5775 100   5775   0      0  43487      0                              0
+100   5775 100   5775   0      0  43467      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100   5704 100   5704   0      0  43288      0                              0
+100   5704 100   5704   0      0  43262      0                              0
+100   5704 100   5704   0      0  43239      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  3.66M 100  3.66M   0      0  6.32M      0                              0
+100  3.66M 100  3.66M   0      0  6.32M      0                              0
+100  3.66M 100  3.66M   0      0  6.32M      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  4.07M 100  4.07M   0      0 15.77M      0                              0
+100  4.07M 100  4.07M   0      0 15.77M      0                              0
+100  4.07M 100  4.07M   0      0 15.77M      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  3.28M 100  3.28M   0      0 14.37M      0                              0
+100  3.28M 100  3.28M   0      0 14.36M      0                              0
+100  3.28M 100  3.28M   0      0 14.36M      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  1.21M 100  1.21M   0      0  5.80M      0                              0
+100  1.21M 100  1.21M   0      0  5.80M      0                              0
+100  1.21M 100  1.21M   0      0  5.80M      0                              0
+{"new_helper_theorems": 8, "original_caller_axiom_probes": 3, "negative_control_rejected": true, "caller_replacements_checked": false, "human_assembly_verified": false, "full_RH_replay": false}

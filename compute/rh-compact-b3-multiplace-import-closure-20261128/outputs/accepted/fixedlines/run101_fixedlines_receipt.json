@@ -1,0 +1,196 @@
+{
+  "source_blob": "a9305a4f1db1dc1cc9861ce3abe53a8a6331fdc9",
+  "generated_blob": "738d9921370c2a31258a2cdfcf57a9eda10ba06d",
+  "new_Lean_execution": true,
+  "all_requested_checks_ok": true,
+  "full_RH_replay": false,
+  "build": {
+    "returncode": 0,
+    "seconds": 512.62,
+    "log": "build.log"
+  },
+  "accepted_shell_source": {
+    "returncode": 0,
+    "seconds": 4.23,
+    "log": "RHRun90Shells.log",
+    "axioms": {
+      "IsCutBessel.formConst_mul_lintegral_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IsCutBessel.formConst_mul_lintegral_le_via_directChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.lintegral_shells_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.lintegral_shells_le_via_directChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true,
+    "marker_ok": true,
+    "object_sha256": "ff60aeb9ba8de9a11f291e8f0384182c2b56330ed52e901ede6e8c4035bcfa7b"
+  },
+  "accepted_caller_source": {
+    "returncode": 0,
+    "seconds": 3.62,
+    "log": "RHRun92Callers.log",
+    "axioms": {
+      "IsCutBessel.lintegral_formMajorant_ne_top": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IsCutBessel.lintegral_formMajorant_ne_top_via_directChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.lintegral_formMajorant_ne_top": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.lintegral_formMajorant_ne_top_via_directChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IsCutBessel.norm_floorForm_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IsCutBessel.norm_floorForm_le_via_directChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.enorm_floorForm_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.enorm_floorForm_le_via_directChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_via_directChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true,
+    "marker_ok": true,
+    "object_sha256": "9015f1b4cb15d8d39283e3d954e2da43cea55974b089285d9b6a4bf1743b37af"
+  },
+  "fixed_compile": {
+    "returncode": 0,
+    "seconds": 11.65,
+    "log": "RHRun101Fixed.log",
+    "axioms": {
+      "Filling.IsFillingLevel.exists_intermediateGroup_one_prime": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.IsFillingLevel.exists_intermediateGroup_one_prime_restricted_depth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true,
+    "marker_ok": true,
+    "object_sha256": "e8e310f43b34887ee390debbb09b0e47655a462a290b38040d7ef6daefec9a1a"
+  },
+  "graph": {
+    "returncode": 0,
+    "seconds": 53.62,
+    "log": "graph.log",
+    "axioms": {
+      "Filling.IsFillingLevel.exists_intermediateGroup_one_prime": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Filling.IsFillingLevel.exists_intermediateGroup_one_prime_restricted_depth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true
+  },
+  "root_masks": {
+    "Gauge.parseval_heisenbergMeasure_of_box": 3,
+    "Gauge.formMajorant_sq_le": 3,
+    "Gauge.lintegral_floorWeight_le": 1,
+    "Gauge.lintegral_selfNorm_le": 1,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": 1,
+    "Gauge.lintegral_mul_invWeight_le": 3,
+    "Filling.IsFillingLevel.exists_intermediateGroup_one_prime": 1,
+    "Gauge.lintegral_positions_le": 1,
+    "IntegralPlace.IsStdLevel.lintegral_shells_le": 1,
+    "Gauge.com": 3,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_via_directChart": 2,
+    "Gauge.lintegral_selfNorm_le_via_directChart": 2,
+    "Gauge.lintegral_floorWeight_le_directChart_bridge": 2,
+    "IntegralPlace.IsStdLevel.lintegral_shells_le_via_directChart": 2,
+    "Filling.IsFillingLevel.exists_intermediateGroup_one_prime_restricted_depth": 2,
+    "Gauge.lintegral_positions_le_via_directChart": 2
+  },
+  "reachability_guards": {
+    "direct_old": true,
+    "direct_new": true,
+    "no_old_direct": true,
+    "old_bottom_absent": true,
+    "new_bottom_reachable": true
+  },
+  "graph_summary": {
+    "roots": [
+      "Filling.IsFillingLevel.exists_intermediateGroup_one_prime",
+      "Filling.IsFillingLevel.exists_intermediateGroup_one_prime_restricted_depth"
+    ],
+    "nodes": 75204,
+    "edges": 2052429,
+    "missing": 0,
+    "mask_histogram": {
+      "3": 75164,
+      "1": 19,
+      "2": 21
+    },
+    "per_root": {
+      "Filling.IsFillingLevel.exists_intermediateGroup_one_prime": {
+        "exit": 0,
+        "nodes": 75183,
+        "missing": 0,
+        "log": "audit-0.json"
+      },
+      "Filling.IsFillingLevel.exists_intermediateGroup_one_prime_restricted_depth": {
+        "exit": 0,
+        "nodes": 75185,
+        "missing": 0,
+        "log": "audit-1.json"
+      }
+    },
+    "naive_repeated_nodes": 150368
+  },
+  "graph_sha256": "4f838a261036ee41caaef03a2d6aa5503b1718bdc2f8d6be44018ee9aa282477",
+  "graph_source_blob": "3ba107cb5f7393fca6baea8e3f7a01bc7238d9eb"
+}

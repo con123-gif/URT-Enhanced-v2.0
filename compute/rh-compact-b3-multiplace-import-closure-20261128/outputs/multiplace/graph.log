@@ -1,0 +1,10 @@
+'Filling.IsFillingLevel.exists_intermediateGroup_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.IsFillingLevel.exists_intermediateGroup_lines_restricted_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Filling.IsFillingLevel.exists_finite_sieveSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Filling.energy_fixingSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.energy_fixingSet_le_restricted_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
