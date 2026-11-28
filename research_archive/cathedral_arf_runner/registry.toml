@@ -4267,3 +4267,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT theta lane; 28 November dynamic URT directive"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-galois-different-contraction-20261128"
+question = "Galois RUN113: authenticate retained compact workspace and compile the nonzero base-ideal degree contraction using pinned different trace and fractional ideal extension APIs, standard axioms and single-root constructor-inclusive graph, excluding original Selmer theorem and RH shortcuts. Preserve RUN112 and terminal baseline. Local supplier only; no Selmer replacement or human RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN113_DIFFERENT_CONTRACTION_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT Galois lane; dynamic URT generalized trace-ideal contraction"
+claim = "independent"
