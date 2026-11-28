@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "PolyRep.run111_ext_weylEval_zero:present": true,
+    "run111_span_isShort_eq_top:present": true,
+    "Data.run111_span_short_ramifiedColumns:present": true,
+    "Data.run111_short_forms:present": true,
+    "linearIndependent_nablaBasis:present": true,
+    "Data.heightPerRow_le:present": true,
+    "Data.ramifyingOp_finrank_comap_and_short:present": true,
+    "Data.short_forms:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "span_isShort_eq_top:root": true,
+    "Data.span_short_ramifiedColumns:root": true,
+    "Data.short_forms:root": true,
+    "PolyRep.run111_ext_weylEval_zero:root": true,
+    "run111_span_isShort_eq_top:root": true,
+    "Data.run111_span_short_ramifiedColumns:root": true,
+    "Data.run111_short_forms:root": true
+  },
+  "masks": {
+    "Data.run111_short_forms": 64,
+    "run111_span_isShort_eq_top": 112,
+    "riemannHypothesis": 0,
+    "span_isShort_eq_top": 7,
+    "Data.span_short_ramifiedColumns": 6,
+    "Data.heightPerRow_le": 68,
+    "PolyRep.run111_ext_weylEval_zero": 120,
+    "Data.short_forms": 4,
+    "linearIndependent_nablaBasis": 127,
+    "New.grh": 0,
+    "Data.ramifyingOp_finrank_comap_and_short": 102,
+    "Data.run111_span_short_ramifiedColumns": 96
+  },
+  "scope": "A2 short_forms local caller only; original quantitative suppliers retained; no terminal or human closure",
+  "human_assembly_verified": false
+}

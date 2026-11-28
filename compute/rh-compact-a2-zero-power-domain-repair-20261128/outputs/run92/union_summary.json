@@ -1,0 +1,75 @@
+{
+  "roots": [
+    "span_isShort_eq_top",
+    "Data.span_short_ramifiedColumns",
+    "Data.short_forms",
+    "PolyRep.run111_ext_weylEval_zero",
+    "run111_span_isShort_eq_top",
+    "Data.run111_span_short_ramifiedColumns",
+    "Data.run111_short_forms"
+  ],
+  "nodes": 152750,
+  "edges": 5737984,
+  "missing": 0,
+  "mask_histogram": {
+    "127": 23697,
+    "119": 57301,
+    "103": 12,
+    "7": 8,
+    "102": 42735,
+    "118": 1385,
+    "6": 3,
+    "68": 24415,
+    "116": 3165,
+    "4": 8,
+    "120": 2,
+    "112": 8,
+    "96": 3,
+    "64": 8
+  },
+  "per_root": {
+    "span_isShort_eq_top": {
+      "exit": 0,
+      "nodes": 81018,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.span_short_ramifiedColumns": {
+      "exit": 0,
+      "nodes": 125141,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.short_forms": {
+      "exit": 0,
+      "nodes": 152729,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "PolyRep.run111_ext_weylEval_zero": {
+      "exit": 0,
+      "nodes": 23699,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "run111_span_isShort_eq_top": {
+      "exit": 0,
+      "nodes": 85558,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Data.run111_span_short_ramifiedColumns": {
+      "exit": 0,
+      "nodes": 128308,
+      "missing": 0,
+      "log": "audit-5.json"
+    },
+    "Data.run111_short_forms": {
+      "exit": 0,
+      "nodes": 152731,
+      "missing": 0,
+      "log": "audit-6.json"
+    }
+  },
+  "naive_repeated_nodes": 749184
+}
