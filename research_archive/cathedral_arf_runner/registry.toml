@@ -4250,3 +4250,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencie
 timeout_minutes = 320
 requested_by = "GPT dependency lane; actual native conductor normalization repair"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-prime-unit-collision-helper-replay-20261128"
+question = "Prime RUN115: source-matched Hermite orientation repair, unit-scaled adjugate collision transport; six helper axiom guards and bounded scan/prune of original of_pairing plus helper roots using authenticated A1 cache. Preserve original graph and no replacement/terminal closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; exact unit-scaled collision and replay"
+claim = "independent"
