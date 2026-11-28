@@ -4155,3 +4155,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencie
 timeout_minutes = 320
 requested_by = "GPT dependency lane; authenticated relative-height terminal replay"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-theta-reference-mass-20261128"
+question = "Theta RUN114: use the single authenticated extended compact cache, replay the exact previously accepted freeness source in that build, then run unchanged RUN113 four-root reference-mass and native-rank bridge checks, axiom audit and bounded scan/prune. Refuse missing original RowDimension; no cold project build, no mixed original caches, no terminal deletion or independent human RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN114_REFERENCE_MASS_AUTHENTICATED_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT theta lane; 28 November dynamic URT directive"
+claim = "independent"
