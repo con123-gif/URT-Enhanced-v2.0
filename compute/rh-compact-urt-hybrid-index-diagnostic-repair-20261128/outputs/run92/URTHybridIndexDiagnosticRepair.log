@@ -1,0 +1,55 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTHybridIndexDiagnosticRepair/URTHybridIndexDiagnosticRepair.lean:42:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?x * ?y)
+in the target expression
+  rexp (-(e l + f l)) ≤ ‖PadicPlace.ιₚ ↑(u.det * v.det)‖
+
+P : Parameters
+D : Data P
+n k : ℕ
+y : Fin n → SubmoduleElem D.rows
+z : Fin k → SubmoduleElem D.rows
+a b : ℝ
+e : ℕ → ℝ
+he : ∀ (U : Finset ℕ), ∑ l ∈ U, e l ≤ a
+H :
+  ∀ (l : ℕ) [inst : Fact (Nat.Prime l)] (ι : PadicPlace l) (ϑ : D.MFoldTwist),
+    l.Coprime ϑ.levelNorm →
+      ∃ u,
+        rexp (-e l) ≤ ‖PadicPlace.ιₚ ↑u.det‖ ∧
+          ∀ (i : Fin n), (D.Θ ϑ) (∑ k, u i k • y k) ∈ LevelPlaces.LevelForm.integralForms ι
+f : ℕ → ℝ
+hf : ∀ (U : Finset ℕ), ∑ l ∈ U, f l ≤ b
+K :
+  ∀ (l : ℕ) [inst : Fact (Nat.Prime l)] (ι : PadicPlace l) (ϑ : D.MFoldTwist),
+    l.Coprime ϑ.levelNorm →
+      ∃ u,
+        rexp (-f l) ≤ ‖PadicPlace.ιₚ ↑u.det‖ ∧
+          ∀ (i : Fin k), (D.Θ ϑ) (∑ k, u i k • z k) ∈ LevelPlaces.LevelForm.integralForms ι
+l : ℕ
+inst✝ : Fact (Nat.Prime l)
+ι : PadicPlace l
+ϑ : D.MFoldTwist
+hc : l.Coprime ϑ.levelNorm
+u : Matrix (Fin n) (Fin n) ↥embValRing
+hu : rexp (-e l) ≤ ‖PadicPlace.ιₚ ↑u.det‖
+uI : ∀ (i : Fin n), (D.Θ ϑ) (∑ k, u i k • y k) ∈ LevelPlaces.LevelForm.integralForms ι
+v : Matrix (Fin k) (Fin k) ↥embValRing
+hv : rexp (-f l) ≤ ‖PadicPlace.ιₚ ↑v.det‖
+vI : ∀ (i : Fin k), (D.Θ ϑ) (∑ k, v i k • z k) ∈ LevelPlaces.LevelForm.integralForms ι
+E : Fin n ⊕ Fin k ≃ Fin (n + k) := finSumFinEquiv
+A : Matrix (Fin n ⊕ Fin k) (Fin n ⊕ Fin k) ↥embValRing := Matrix.fromBlocks u 0 0 v
+W : Matrix (Fin (n + k)) (Fin (n + k)) ↥embValRing := A.submatrix ⇑E.symm ⇑E.symm
+hdet : W.det = u.det * v.det
+⊢ rexp (-(e l + f l)) ≤ ‖PadicPlace.ιₚ ↑(u.det * v.det)‖
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTHybridIndexDiagnosticRepair/URTHybridIndexDiagnosticRepair.lean:40:16: warning: This simp argument is unused:
+  det_fromBlocks_zero₂₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [W, A]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTHybridIndexDiagnosticRepair/URTHybridIndexDiagnosticRepair.lean:126:0: error: RUN116 unexpected axiom Data.urt_indexLe_join
+'Data.urt_indexLe_join' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.urt_indexLe_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_indexLe_two_stage' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.urt_star_from_index_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
