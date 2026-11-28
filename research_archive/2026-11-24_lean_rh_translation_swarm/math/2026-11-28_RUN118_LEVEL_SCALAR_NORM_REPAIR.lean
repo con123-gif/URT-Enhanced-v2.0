@@ -214,4 +214,3 @@ run_cmd do
 #print axioms Data.urt_scalar_diag_integral
 #print axioms Data.urt_fourier_integral_move
 #print axioms Data.urt_fourier_scalar_cap
-

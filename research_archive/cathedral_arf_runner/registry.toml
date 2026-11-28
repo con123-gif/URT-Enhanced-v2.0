@@ -4137,3 +4137,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT acceleration lane; actual A2 caller replay"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-level-scalar-norm-repair2-20261128"
+question = "RUN118 second replay after run 46190096680: preserve the source-drift guard failure and remove only one trailing blank line that lay beyond the final unchanged theorem body. The mathematical diagnostic repair remains exactly norm_apply_le_norm to norm_le_pi_norm inside urt_scalar_diag_gauge. Recheck five statements, six roots, old determinant control, standard axioms and RH-shortcut absence; no hybrid or RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN118_URT_LEVEL_SCALAR_NORM_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; exact RUN118 source-guard diagnostic repair"
+claim = "independent"

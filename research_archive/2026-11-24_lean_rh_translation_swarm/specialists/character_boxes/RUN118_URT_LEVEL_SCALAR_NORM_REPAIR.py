@@ -34,7 +34,7 @@ def compare_sources():
     old = SWARM / "integration/2026-11-28_URT_LEVEL_SCALAR_CAP.lean"
     new = SWARM / "math/2026-11-28_RUN118_LEVEL_SCALAR_NORM_REPAIR.lean"
     q.req(q.queue.blob(old) == "478c61a953575c497ee5a241b1379c678118cc59", "changed original")
-    q.req(q.queue.blob(new) == "44acc87d057702f4b57b4ac1ecfe06f6becaa389", "changed repair")
+    q.req(q.queue.blob(new) == "001b342b3e7b40156ae21fa129ee5fa96d66371e", "changed repair")
     def check(a,b):
         marker = "set_option debug.skipKernelTC"
         a,b = a[a.index(marker):],b[b.index(marker):]
@@ -58,7 +58,7 @@ def main():
     q.req(q.queue.blob(Path(q.__file__)) == "5628d69064cde65ee22e5aa043714237c9fee5fc", "changed RUN108")
     q.STAGES = [dict(path="math/2026-11-28_RUN118_LEVEL_SCALAR_NORM_REPAIR.lean",
         module="URTLevelScalarNormRepair", guard="URT_SCALAR_LEVEL_GUARDS_OK",
-        sha="44acc87d057702f4b57b4ac1ecfe06f6becaa389",
+        sha="001b342b3e7b40156ae21fa129ee5fa96d66371e",
         probes=["Data.urt_tableau_weight_sum_le","Data.urt_scalar_diag_gauge",
                 "Data.urt_scalar_diag_integral","Data.urt_fourier_integral_move",
                 "Data.urt_fourier_scalar_cap"])]
