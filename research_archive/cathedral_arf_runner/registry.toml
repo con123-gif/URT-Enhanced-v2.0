@@ -4173,3 +4173,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; dynamic URT exact budget-obstruction backtrack"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-uniform-scalar-budget-obstruction-repair-20261128"
+question = "RUN119 diagnostic repair after Actions 46193063822: preserve its actual type and unavailable-identity failures, replace the false compact a=xb premise by the source-faithful rounded inequality xb<=a from Data.roundUp_mem_Icc, and keep b and allowedLoss real. Compile the same strict uniform-scalar budget obstruction and its negated budget consequence; audit exact m identity, rounded-scale dependency, standard axioms and RH-shortcut absence. No determinant retirement or RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN119_URT_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; exact RUN119 compact rounded-scale diagnostic repair"
+claim = "independent"
