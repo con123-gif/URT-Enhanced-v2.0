@@ -4242,3 +4242,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT acceleration lane; actual native diagnostic"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-relative-terminal-unit-repair-20261128"
+question = "Dependency RUN99: RUN98 actual Dep94 pass and Dep95 two diagnostics 46195576630. Normalize identity conductor and prove mapped inverse-square conductor unit before product simp, unchanged exact statements. Reuse authenticated runner, nine probes and six-root comparison. Preserve failed receipts and all open human suppliers."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/compact/RUN99_RELATIVE_TERMINAL_UNIT_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT dependency lane; actual native conductor normalization repair"
+claim = "independent"
