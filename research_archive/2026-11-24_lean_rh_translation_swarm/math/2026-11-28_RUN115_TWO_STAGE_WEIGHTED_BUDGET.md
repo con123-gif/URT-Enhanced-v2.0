@@ -1,6 +1,6 @@
 # RUN115 — two-stage weighted scalar budget
 
-28 November 2026, MATH lane. **Derived and executable; native Lean result pending. RH remains open.**
+28 November 2026, MATH lane. **Native Lean and five-root dependency audit PASS. The arithmetic bridge is replayed, not integrated; RH remains open.**
 
 ## Exact live inputs
 
@@ -57,9 +57,12 @@ showing that negative weights invalidate the first inequality.
 ## Reproducible evidence
 
 - `verify_run115_two_stage_budget.py`: exact `Fraction` arithmetic, seed 20261128, 1,200 weighted trials, 1,200 combined trials, and the negative-weight control; actual local output was `status=PASS`.
-- This is arithmetic regression only. No local Lean executable was available.
+- The arithmetic script is regression evidence only; no local Lean executable was available.
 - The first native RUN115 attempt, Actions run 46182713630, reached the exact source but failed before the two-stage declarations: `prefix` is reserved Lean syntax. The two weighted lemmas and the negative control elaborated and printed only `propext`, `Classical.choice`, `Quot.sound`. The diagnostic is preserved; the replay changes only the binder names to `prefixCost`, `tailCost`, `totalCost`.
-- `2026-11-28_RUN115_TWO_STAGE_WEIGHTED_BUDGET.lean` and the authenticated RUN115 queue driver are prepared for the compact native environment. Do not report a Lean pass until the recorded job has `status=pass`, all theorem probes compile, the standard-axiom guard passes, and the terminal dependency mask contains the two advertised helpers while excluding RH shortcuts.
+- Diagnostic replay [Actions run 46183189242](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46183189242), source commit `437acb0b549d2fe9ea1b46942a29035cde27746c`, is actual `status=pass`, return code 0, wall 148.77 s. The exact Lean source SHA-256 is `eb6c98c7dadafac2debce90380bf25ca7b581f8c70f395d0b9d5684e7d0f98ea`; compiled object SHA-256 is `f4c0bbdce531b783180fed01fb89d350fb3b5e2ee13bff8037539b207d419884`.
+- All five declarations compiled and the guard was observed. Every compiler and graph axiom report is exactly `propext`, `Classical.choice`, `Quot.sound`.
+- Constructor-inclusive union: five roots, 7,579 nodes, 121,930 edges, zero missing; every per-root audit exited 0. The terminal aggregate mask contains `weighted_cap_on` and `two_stage_total_budget`; `New.grh`, `star_inequality`, and `riemannHypothesis` have mask zero.
+- Exact recorded evidence: `compute/rh-compact-urt-two-stage-weighted-budget-repair-20261128/{status.json,outputs/run92/run92_squared_star_results.json,outputs/run92/six_root_comparison.json,outputs/run92/union_summary.json}` on `cathedral-research-state`.
 
 ## Surviving obligations
 
@@ -70,6 +73,6 @@ showing that negative weights invalidate the first inequality.
 
 ## RESUME HERE
 
-Inspect `compute/rh-compact-urt-two-stage-weighted-budget-repair-20261128/status.json`. If it fails, repair the first actual Lean diagnostic without changing the statement. If it passes, combine its exact theorem with accepted repaired RUN112 and RUN113 declarations, then audit the resulting caller; do not reopen the modular orbit-rank branch and do not claim RH closure.
+After checking for a peer repair, fix RUN112's first actual obligation: prove the finite product-of-powers identity used by `Data.urt_scalar_diag_gauge` without `sorryAx`, then replay that declaration unchanged. Do not yet merge RUN115 into the failed RUN113 caller, do not reopen the modular orbit-rank branch, and do not claim RH closure.
 
 Credit: Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude for the compact source and prior derivations; Cornelius Lytollis (@con123-gif), assisted by ChatGPT/Codex, for this checkpoint.
