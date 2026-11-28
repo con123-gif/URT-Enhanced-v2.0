@@ -1,0 +1,107 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: full jet proof failed; inspect compiler and helper receipts",
+  "returncode": 1,
+  "wall_s": 124.33,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN89_A1_SINGLE_OPEN_JET_REPLAY.py\", line 131, in <module>\n    exec(compile(modified,__file__,\"exec\"),globals())\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN89_A1_SINGLE_OPEN_JET_REPLAY.py\", line 259, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN89_A1_SINGLE_OPEN_JET_REPLAY.py\", line 202, in main\nRuntimeError: full jet proof failed; inspect compiler and helper receipts\n",
+  "id": "rh-compact-a1-single-open-jet-replay-20261128",
+  "question": "RUN89 replay immutable RUN88 single-open jet candidate using authenticated original A1 cache; five exact statement guards, seven axiom checks, ten paired constructor-inclusive roots and bounded native scan/prune. On actual compiler error isolate two helper proofs; retain original graphs and Fourier approximation. No global deletion or RH closure.",
+  "requested_by": "GPT kernel lane; dynamic URT RUN88 replay and diagnostic backtracking",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN89_A1_SINGLE_OPEN_JET_REPLAY.py --out {out}",
+  "utc": "2026-11-28T23:11:22Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "eb0c5a2423740a5cb3c619632a04a9bb2f8be523",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46200132289",
+  "outputs_committed": [
+    {
+      "path": "Run88Jet.lean",
+      "bytes": 12950,
+      "sha256": "a1066fc5447a1c01330449ddf766997699938f1654f1780aa3396a1eb6aa4445"
+    },
+    {
+      "path": "Run89JetHelpers.lean",
+      "bytes": 4513,
+      "sha256": "ec14a064d8c604fa8655898b1e05bfc86377114c9e6975433524bf246cb8a99d"
+    },
+    {
+      "path": "artifact_download.log",
+      "bytes": 1172,
+      "sha256": "22841e8c500985599f498bf314ff64e79f1410b9349f2dbee2bd38efd1a318ee"
+    },
+    {
+      "path": "intake.json",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "intake.log",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "jet_compile.log",
+      "bytes": 4802,
+      "sha256": "3890bcc6c92cf5a393601947b294be9f523a502de0cd08aa17786020897d7318"
+    },
+    {
+      "path": "jet_helper.log",
+      "bytes": 193,
+      "sha256": "d3c7de6fb5b605b13b28e6fe452a619f32130672d52a53d96f02beda0fdd5180"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 938,
+      "sha256": "0357c20a685118d2eeb0ca2bd80964f9583e04c8534325237497ee5ae09cb1d0"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 7935,
+      "sha256": "ab6427b168c06d2063dcc37c7e51fc8b93993f42c517c8f5f610b9a0ab8e4a72"
+    },
+    {
+      "path": "restore_original_cache.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run71.json",
+      "bytes": 2178,
+      "sha256": "2fefed23b2de16c0258f4941710a47a64ffc3d09f83e11275724353c3e5c32ed"
+    },
+    {
+      "path": "run89_jet.json",
+      "bytes": 227,
+      "sha256": "738c13b1915ea5913f9dd5d9111e40f71374fb3ce1ba5a13cf60eca04c6683a9"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

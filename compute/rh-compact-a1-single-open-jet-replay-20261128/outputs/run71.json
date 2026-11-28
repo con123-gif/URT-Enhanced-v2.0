@@ -1,0 +1,65 @@
+{
+  "scope": "RUN89 cached single-open jet replay",
+  "native_verified": false,
+  "graph_and_prune_complete": false,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "22841e8c500985599f498bf314ff64e79f1410b9349f2dbee2bd38efd1a318ee"
+    },
+    "intake": {
+      "returncode": 0,
+      "log": "intake.log",
+      "log_sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "0357c20a685118d2eeb0ca2bd80964f9583e04c8534325237497ee5ae09cb1d0"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "ab6427b168c06d2063dcc37c7e51fc8b93993f42c517c8f5f610b9a0ab8e4a72"
+    },
+    "restore_original_cache": {
+      "returncode": 0,
+      "log": "restore_original_cache.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "jet_compile": {
+      "returncode": 1,
+      "log": "jet_compile.log",
+      "log_sha256": "3890bcc6c92cf5a393601947b294be9f523a502de0cd08aa17786020897d7318"
+    },
+    "jet_helper": {
+      "returncode": 0,
+      "log": "jet_helper.log",
+      "log_sha256": "d3c7de6fb5b605b13b28e6fe452a619f32130672d52a53d96f02beda0fdd5180"
+    }
+  },
+  "artifact_verified": true,
+  "error": "full jet proof failed; inspect compiler and helper receipts"
+}

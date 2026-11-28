@@ -1,0 +1,83 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run88Jet.lean:99:56: error: unsolved goals
+P : Parameters
+s : ℕ
+n n' : Type
+inst✝³ : Fintype n
+inst✝² : Fintype n'
+κ : NumberField.InfinitePlace (P.E s) → ℕ → ℕ
+e ea eb : NumberField.InfinitePlace (P.E s) → ℤ
+c : ℂ
+K : Subgroup (Gf (P.E s) n)
+a b : AutChar (P.E s)
+ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ
+ha : a.HasWeight ea ψ
+hb : b.HasWeight eb ψ'
+p : ℕ
+inst✝¹ : Fact (Nat.Prime p)
+inst✝ : PadicPlace p
+hκ : IsLiftWeight n n' κ eb e
+Ψ : SubmoduleElem ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).finitePart
+δ : NumberField.RingOfIntegers ↥P.K
+hΦ : ↑Ψ ∈ standardData ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) δ
+x d y : Gf (P.E s) n'
+hx : x ∈ integralAbove n' p
+hy : y ∈ integralAbove n' p
+u : NumberField.InfinitePlace (P.E s) → n' → ℂ_[p]
+hu : ∀ (τ : NumberField.InfinitePlace (P.E s)), (↑↑d).map ⇑(adeleExtension (weightEmbedding ιₚ τ)) = diagonal (u τ)
+B : ℝ
+g : Gf (P.E s) n
+g' : Gf (P.E s) n'
+ξ : WeylIndex n κ → ℂ
+γ : ↥(U (stdSpace (P.E s) n).J)
+ε : ↥(U (stdSpace (P.E s) n').J)
+h :
+  ∀ f ∈ standardData ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) δ,
+    ∀ (i' : WeylIndexFam (fun τ ↦ n') κ) (i : WeylIndexFam (fun τ ↦ n) κ),
+      ((∏ x, (∏ b, ‖u x b‖) ^ ea x) * ∏ x, ∏ x_1, ∏ x_2, ∏ x_3, ‖u x (↑(i' x) x_1 x_2 x_3)‖) *
+          ‖ιₚ ((schurJet κ) ((((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).jetSeries c) f) i' i)‖ ≤
+        B
+k : (stdSpace (P.E s) n).embFin γ * g ∈ integralAbove n p
+hd : d * (stdSpace (P.E s) n').embFin ε * g' * x ∈ integralAbove n' p
+⊢ ‖((∏ x, (∏ i, u x i) ^ ea x) •
+          ((diagonal fun i ↦ ∏ τ, ∏ h, ∏ j, ∏ s_1, u τ (↑(i τ) h j s_1)) *
+            ((schurJet κ)
+                  ((((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).jetSeries c)
+                    (((pairWeil (stdSpace (P.E s) n) (stdSpace (P.E s) n') a b)
+                        ((1, stdEmbFin γ * g), 1, stdEmbFin ε * g' * x * d * y))
+                      ↑Ψ))).map
+              ⇑ιₚ)) *ᵥ
+        fun x ↦ ιₚ (((weightRep κ e (stdSpace (P.E s) n)) γ) ξ x)‖ ≤
+    max B 0 * ‖fun x ↦ ιₚ (((weightRep κ e (stdSpace (P.E s) n)) γ) ξ x)‖
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run88Jet.lean:105:47: warning: This simp argument is unused:
+  norm_mulVec_le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all (maxDischargeDepth := 4) [-smul_mulVec, thetaKernel, rep_apply_apply, ιₚ.map_mulVec, ← mul_assoc,
+    weylGauge, comp_def, weylRep, Units.smul_def, mul_mem, schur_diagonal_eq_prod, pairWeil_mem_standardData ha hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run88Jet.lean:105:79: warning: This simp argument is unused:
+  mul_mem
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all (maxDischargeDepth := 4) [-smul_mulVec, thetaKernel, rep_apply_apply, ιₚ.map_mulVec, ← mul_assoc,
+    weylGauge, comp_def, weylRep, norm_mulVec_le, Units.smul_def, schur_diagonal_eq_prod,
+    pairWeil_mem_standardData ha hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run88Jet.lean:106:28: warning: This simp argument is unused:
+  pairWeil_mem_standardData ha hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all (maxDischargeDepth := 4) [-smul_mulVec, thetaKernel, rep_apply_apply, ιₚ.map_mulVec, ← mul_assoc,
+    weylGauge, comp_def, weylRep, norm_mulVec_le, Units.smul_def, mul_mem, schur_diagonal_eq_prod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run88Jet.lean:173:0: error: RUN88 unexpected axiom Parameters.kernelRun88_mem_raises_of_jet_bound
+'kernelRun88_conj_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'kernelRun88_integral_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'kernelRun88_exists_reps_integralAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parameters.kernelRun88_mem_raises_of_jet_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Parameters.kernelRun88_mem_raises_of_standardData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.IsGoodDatum.kernelRun88_mem_raises' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.IsGoodDatum.kernelRun88_gaugeLe_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
