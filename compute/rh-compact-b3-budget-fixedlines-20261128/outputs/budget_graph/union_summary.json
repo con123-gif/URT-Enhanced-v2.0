@@ -1,0 +1,55 @@
+{
+  "roots": [
+    "IntegralPlace.IsStdLevel.lintegral_shells_le",
+    "IntegralPlace.IsStdLevel.lintegral_shells_le_budgeted",
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term",
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_budgeted",
+    "LandauRun100.bottomBudget_of_rank"
+  ],
+  "nodes": 45026,
+  "edges": 1042574,
+  "missing": 0,
+  "mask_histogram": {
+    "15": 43100,
+    "31": 1833,
+    "5": 21,
+    "10": 25,
+    "12": 28,
+    "4": 9,
+    "8": 8,
+    "16": 2
+  },
+  "per_root": {
+    "IntegralPlace.IsStdLevel.lintegral_shells_le": {
+      "exit": 0,
+      "nodes": 44954,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "IntegralPlace.IsStdLevel.lintegral_shells_le_budgeted": {
+      "exit": 0,
+      "nodes": 44958,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": {
+      "exit": 0,
+      "nodes": 44991,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_budgeted": {
+      "exit": 0,
+      "nodes": 44994,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "LandauRun100.bottomBudget_of_rank": {
+      "exit": 0,
+      "nodes": 1835,
+      "missing": 0,
+      "log": "audit-4.json"
+    }
+  },
+  "naive_repeated_nodes": 181732
+}

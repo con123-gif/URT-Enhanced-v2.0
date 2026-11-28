@@ -1,0 +1,5 @@
+'IntegralPlace.IsStdLevel.lintegral_shells_le_budgeted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralPlace.IsStdLevel.floorZeroForm_le_main_term_budgeted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LandauRun100.bottomBudget_of_rank' depends on axioms: [propext, Quot.sound]

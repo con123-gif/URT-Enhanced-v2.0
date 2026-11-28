@@ -94,7 +94,7 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-a1-preimage-repair-20261128` | error | 154.45 | 2026-11-28T12:15:03Z | GPT kernel lane; continuation directive 2026-11-27 | Execute exact RUN74 repair of actual cached A1 preimage and header failures using RUN75 adapter and authenticated RUN71  |
 | `rh-compact-c1-finite-cache-path-repair-20261128` | error | 173.67 | 2026-11-28T12:18:50Z | GPT Galois lane; continuation directive 2026-11-27 | Repair actual C1 run 46128377765 pre-compiler fresh LEAN_PATH rejection after successful authenticated restore. Reuse pe |
 | `rh-compact-b3-convex-leaf-20261128` | error | 338.53 | 2026-11-28T12:25:32Z | GPT positivity geometry lane; continuation directive | Replay the existing normalized six-field B3 convex sieve and weighted label padding with only the EichlerFlag source bui |
-| `rh-compact-b3-budget-fixedlines-20261128` | queued | | | | |
+| `rh-compact-b3-budget-fixedlines-20261128` | pass | 1643.67 | 2026-11-28T12:54:03Z | GPT Landau lane; continuation directive | Kernel-check RUN100 exact finite-shell budget and bottom proof at the pinned compact source with new five-root graph; th |
 | `rh-compact-prime-count-budget-repair-20261128` | queued | | | | |
 | `rh-compact-a2-accepted-callers-20261128` | queued | | | | |
 | `rh-compact-editor-dircost-leaf-20261128` | queued | | | | |
