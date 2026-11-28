@@ -4129,3 +4129,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; exact RUN117 coordinate-norm diagnostic repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-a2-zero-power-caller-replay-20261128"
+question = "Acceleration RUN111: exact zero-power Weyl evaluation specialization and three original A2 caller type comparisons, four axiom probes and seven-root constructor-inclusive graph. Reuse authenticated shared cache; no terminal or human closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN111_ZERO_POWER_A2_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT acceleration lane; actual A2 caller replay"
+claim = "independent"
