@@ -71,3 +71,11 @@ RUN109 [actual Actions run](https://github.com/con123-gif/URT-Enhanced-v2.0/acti
 ## RESUME HERE — integration, 28 November
 
 Inspect the existing eleven-root C1/C2 joint replay `compute/rh-compact-c1-c2-eleven-root-joint-20261128/status.json` and its `outputs/run92/eleven_root_comparison.json` for actual caller replacement; as of this integration it returned 404. Do not duplicate the job. The C1/B4 generic trace sign is independently kernel-checked (e6f4d2d9) but its actual callers are not yet accepted. The explicit Mathlib bridge is prepared by audit, not replayed. Keep all human A1–C3 suppliers open and the original proof graph preserved.
+
+## Accepted joined terminal replacement — 28 November
+
+RUN111 [actual Actions run 46180107827](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46180107827) kernel-checked five exact proof-only transports joining finite C1/C2 and direct chain nonvanishing: urt_finite_nonzero_zeta_line has the original complete endpoint type and only standard axioms. [Terminal audit](https://github.com/con123-gif/URT-Enhanced-v2.0/blob/cathedral-research-state/compute/rh-compact-urt-finite-nonzero-join-20261128/outputs/run92/audit-5.json) 207835 nodes, 8749037 edges, zero missing; [masks](https://github.com/con123-gif/URT-Enhanced-v2.0/blob/cathedral-research-state/compute/rh-compact-urt-finite-nonzero-join-20261128/outputs/run92/six_root_comparison.json) all 42 guards independently reconciled. Baseline RUN109 preserved. Actual baseline→joined reachability: 22 old declarations absent, 32 new reachable, 207803 shared (net +10, not graph compression); both signed heights and quantitative volume factorization retained. The new native terminal is preferred for joint simplification testing; the human proof remains incomplete. [Integration reconciliation](integration/2026-11-28_RUN111_JOINED_TERMINAL_RECONCILIATION.md).
+
+## Current RESUME HERE — integration
+
+The earlier eleven-root C1/C2 pending replay is superseded by accepted RUN111; do not duplicate terminal transport. RUN112 and RUN113 failed; RUN115 weighted scalar budget passed only its own five-root audit. Next inspect peer repair of RUN113 block-join diagnostics and replay the exact unchanged statement; keep RUN112 scalar cap separate, all original graphs and all human A1–C3 obligations open.
