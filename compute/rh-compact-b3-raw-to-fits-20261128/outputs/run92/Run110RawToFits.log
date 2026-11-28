@@ -1,0 +1,116 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run110RawToFits/Run110RawToFits.lean:155:70: warning: This simp argument is unused:
+  prod_eq_zero_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [frameScaleSq.eq_1 S _ 𝔰.ϱ, div_pow, div_mul_eq_mul_div, div_sub_one, -one_div, hk, mul_add, unitOrOne,
+    ↓Fin.prod_univ_castSucc, mul_pow, abs_of_pos, pow_add, Fin.rev_castSucc, padTuple, prod_pow, prod_range,
+    (S.frameScaleSq_pos ..).ne', Level.headDensity, P.md_evalPlaces_rpow_half (h₀ _ (p _).2), @prod_comm (Fin 𝔰.ϱ),
+    field]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run110RawToFits/Run110RawToFits.lean:172:8: error(lean.unknownIdentifier): Unknown identifier `tsum_comp_le_tsum_of_injective`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run110RawToFits/Run110RawToFits.lean:187:7: error: Tactic `grewrite` failed: Did not find a rewrite with
+  Filling.energy (S.amplitudeSum ?m.370) ?m.369 ≤ _
+in the target expression
+  Filling.energy (S.amplitudeSum Set.univ) (Filling.fixingSet Sg D) ≤
+    (1 - (S.b ^ 4)⁻¹) * ((1 + 9 / S.b ^ 4) * S.mainEnergy * y)
+
+Use the command `set_option trace.Meta.grewrite true` to inspect this.
+
+E : Type
+inst✝³ : Field E
+inst✝² : CMType E
+inst✝¹ : WeilData E
+𝔰 : Shape
+S : Filling E 𝔰
+inst✝ : S.IsAdmissible
+Sg : Finset ↑(S.chosenPlaces 0)
+D : (x : ↑(S.chosenPlaces 0)) → Bool × { v // v ≠ 0 }
+a✝¹⁰ : 2 ≤ S.g
+a✝⁹ : 2 ≤ S.tailScale
+a✝⁸ : 1000 ≤ S.b
+a✝⁷ : 2 ≤ S.b
+a✝⁶ : 0 ≤ S.besselEnergy
+a✝⁵ : 0 ≤ S.mainEnergy
+a✝⁴ : 0 < S.N
+a✝³ : 0 < S.unipCovolume
+a✝² : 0 < S.b
+a✝¹ : 1 ≤ S.b
+a✝ : 0 < Nat.card ↥(S.reducedImage Shape.Form.besselS)
+y : ℝ := (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg
+a : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k
+c : #Sg ≤ numInfPlaces E
+x : ℝ
+u : 0 ≤ x
+e : 1000 + x = S.b
+hy : S.tailScale ^ 20 * S.besselEnergy ≤ y * S.mainEnergy
+⊢ Filling.energy (S.amplitudeSum Set.univ) (Filling.fixingSet Sg D) ≤
+    (1 - (S.b ^ 4)⁻¹) * ((1 + 9 / S.b ^ 4) * S.mainEnergy * y)
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run110RawToFits/Run110RawToFits.lean:202:83: warning: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run110RawToFits/Run110RawToFits.lean:206:7: error: Tactic `grewrite` failed: Did not find a rewrite with
+  _ ≤ Filling.energy (S.amplitudeSum Set.univ) ?Ω
+in the target expression
+  (1 - (S.b ^ 4)⁻¹) * ∑ s, Θ s ≤ Filling.energy (S.amplitudeSum Set.univ) (Filling.fixingSet A D)
+
+Use the command `set_option trace.Meta.grewrite true` to inspect this.
+
+E : Type
+inst✝⁴ : Field E
+inst✝³ : CMType E
+𝔰 : Shape
+S : Filling E 𝔰
+ok : S.IsAdmissible
+inst✝² : WeilData E
+A : Finset ↑(S.chosenPlaces 0)
+ih :
+  ∀ (y : Finset ↑(S.chosenPlaces 0)),
+    A ⊂ y →
+      ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] {Θ : S.GRes → ℝ},
+        (∀ (s : S.GRes), 0 ≤ Θ s) →
+          ∀ (u : S.GRes → V),
+            (∀ (a b : S.GRes), ⟪u a, u b⟫_ℂ = ↑(Θ (a⁻¹ * b))) →
+              ∀ (D : (x : ↑(S.chosenPlaces 0)) → Bool × { v // v ≠ 0 }),
+                (∀ (Ω : Set S.GRes), ∑ s with s ∈ Ω, Θ s ≤ Filling.energy (S.amplitudeSum Set.univ) Ω) →
+                  (∀ (s : S.GRes), Θ s ≠ 0 → ∀ w ∈ y, s ∈ Filling.vectorFixer w (D w)) →
+                    ∑ s, Θ s ≤ (1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #y
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℂ V
+Θ : S.GRes → ℝ
+h0 : ∀ (s : S.GRes), 0 ≤ Θ s
+u : S.GRes → V
+hu : ∀ (a b : S.GRes), ⟪u a, u b⟫_ℂ = ↑(Θ (a⁻¹ * b))
+D : (x : ↑(S.chosenPlaces 0)) → Bool × { v // v ≠ 0 }
+hB : ∀ (Ω : Set S.GRes), ∑ s with s ∈ Ω, Θ s ≤ Filling.energy (S.amplitudeSum Set.univ) Ω
+hA : ∀ (s : S.GRes), Θ s ≠ 0 → ∀ w ∈ A, s ∈ Filling.vectorFixer w (D w)
+hq : ↑(S.levelPrime 0) ≤ S.b ^ 11
+q : S.b ^ 10 ≤ ↑(S.levelPrime 0)
+x✝² : 1000 ≤ S.b
+x✝¹ : 0 ≤ ∑ i, Θ i
+x✝ : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k
+hK : (1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #A < ∑ s, Θ s
+⊢ (1 - (S.b ^ 4)⁻¹) * ∑ s, Θ s ≤ Filling.energy (S.amplitudeSum Set.univ) (Filling.fixingSet A D)
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run110RawToFits/Run110RawToFits.lean:267:17: warning: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run110RawToFits/Run110RawToFits.lean:280:0: error: RUN110 changed complete original statement Filling.energy_fixingSet_le
+'Filling.linkEnergy_mono_group_run110' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Filling.raw_linkEnergy_fixingSet_run110' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.energy_fixingSet_le_run110' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Filling.sum_le_of_positive_type_run110' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Filling.Fits.exists_translate_finrank_comap_le_run110' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
