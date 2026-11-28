@@ -1,0 +1,92 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: leaf failed",
+  "returncode": 1,
+  "wall_s": 3893.95,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN_NATIVE_DIRCOST_LEAF_QUEUE.py\", line 197, in <module>\n    exec(code,{\"__file__\":str(BOOT),\"__name__\":\"__main__\",\"editor_stage\":editor_stage})\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN93_QUEUE_REPAIR.py\", line 209, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN93_QUEUE_REPAIR.py\", line 140, in main\n    # Keep both stages even when one fails. RUN89 owns its detailed receipt.\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN_NATIVE_DIRCOST_LEAF_QUEUE.py\", line 154, in editor_stage\n    run(\"leaf\",[\"lean\",\"--tstack=400000\",\"-Dpp.fullNames=true\",\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN_NATIVE_DIRCOST_LEAF_QUEUE.py\", line 141, in run\n    graph.require(state[label][\"returncode\"]==0,label+\" failed\")\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/RUN26_COMPACT_GRAPH.py\", line 25, in require\n    if not ok: raise RuntimeError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: leaf failed\n",
+  "id": "rh-compact-editor-dircost-leaf-20261128",
+  "question": "Independently replay the exact existing sign derivation at the dirCost leaf, before the mainHeight multiplication, using only the pinned size/weight/prime source closure. Require two native axiom reports, direct supplier guards and two constructor-inclusive graph roots. Preserve all original signed-star and failed evidence; no LongForms, Main, A/B/C assembly, or RH closure.",
+  "requested_by": "GPT proof editor; continuation directive 2026-11-27",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN_NATIVE_DIRCOST_LEAF_QUEUE.py --out {out}",
+  "utc": "2026-11-28T14:34:31Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "4b4f09404d6c823e1e9714f84ffb866d8fabe648",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46149809428",
+  "outputs_committed": [
+    {
+      "path": "checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "download.log",
+      "bytes": 782,
+      "sha256": "d84180796056d1a513b99f85f362cce00e0f60d3b091dde43c9b9affaa8b8403"
+    },
+    {
+      "path": "editor_dircost/EditorDirCostLeaf.lean",
+      "bytes": 5585,
+      "sha256": "cf568732d4b6b65204e87ccb7c43f130b7f619b25bdbb012cb78e9661afcbd06"
+    },
+    {
+      "path": "editor_dircost/leaf.log",
+      "bytes": 1574,
+      "sha256": "956d1ea974e6fd34c11b4ac3d98b420d41314bb67ca2c57594475641e2a34968"
+    },
+    {
+      "path": "editor_dircost/leaf_source_build.log",
+      "bytes": 68986,
+      "sha256": "d090d339b2d51fae25ac19f951a1c551b832425087801fccfdb38be3feeb2cc8"
+    },
+    {
+      "path": "editor_dircost_receipt.json",
+      "bytes": 729,
+      "sha256": "b638662d6c555a2a773c4ac2a43ca00da04587fd8b7942987242c2bf622bd86b"
+    },
+    {
+      "path": "extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8505,
+      "sha256": "9b6e911e586393023a3e3c40d75dfc7fe07633a57d62e0e101d35a727ea3c08e"
+    },
+    {
+      "path": "remote.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run91_receipt.json",
+      "bytes": 3561,
+      "sha256": "e74d76cec96a37f9441ed7b99b41928f90889a8301d9e104101177d23ca783c7"
+    },
+    {
+      "path": "version.log",
+      "bytes": 106,
+      "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    }
+  ],
+  "outputs_artifact_only": []
+}

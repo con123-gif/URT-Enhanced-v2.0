@@ -1,0 +1,27 @@
+{
+  "compact": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "roots": [
+    "Data.editor_primeSum_harmonic_le",
+    "Data.editor_dirCost_nonneg"
+  ],
+  "source_blob": "df8004136c1140907f6f15372cc3b256544e9a70",
+  "leaf_checked": false,
+  "graph_checked": false,
+  "new_Lean_execution": true,
+  "mainHeight_caller_checked": false,
+  "full_RH_replay": false,
+  "all_requested_checks_ok": false,
+  "leaf_blob": "02425417658d5154b20bd92ee5095af501fa4012",
+  "leaf_source_build": {
+    "returncode": 0,
+    "seconds": 3797.59,
+    "log": "leaf_source_build.log"
+  },
+  "leaf": {
+    "returncode": 1,
+    "seconds": 6.48,
+    "log": "leaf.log"
+  },
+  "failure": "leaf failed"
+}

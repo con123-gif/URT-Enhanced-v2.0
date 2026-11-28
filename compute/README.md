@@ -97,9 +97,10 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-b3-budget-fixedlines-20261128` | pass | 1643.67 | 2026-11-28T12:54:03Z | GPT Landau lane; continuation directive | Kernel-check RUN100 exact finite-shell budget and bottom proof at the pinned compact source with new five-root graph; th |
 | `rh-compact-prime-count-budget-repair-20261128` | error | 1828.04 | 2026-11-28T13:25:38Z | GPT prime-window lane; continuation directive | Repair actual RUN99 native failures: remove redundant exponential calc return, use exact dependency RUN86 sibling, keep  |
 | `rh-compact-a2-accepted-callers-20261128` | error | 106.09 | 2026-11-28T13:28:35Z | GPT theta lane; continuation directive | Reuse authenticated original A cache and accepted RUN102 ThetaLeafRun92 object; verify exact seven caller transports, si |
-| `rh-compact-editor-dircost-leaf-20261128` | queued | | | | |
+| `rh-compact-editor-dircost-leaf-20261128` | error | 3893.95 | 2026-11-28T14:34:31Z | GPT proof editor; continuation directive 2026-11-27 | Independently replay the exact existing sign derivation at the dirCost leaf, before the mainHeight multiplication, using |
 | `rh-compact-c1-finset-diagnostic-repair-20261128` | queued | | | | |
 | `rh-compact-c2-retained-graph-permission-20261128` | queued | | | | |
 | `rh-compact-b3-convex-diagnostic-repair-20261128` | queued | | | | |
 | `rh-compact-a1-exact-type-valuation-20261128` | queued | | | | |
 | `rh-compact-b3-exact-multiplace-20261128` | queued | | | | |
+| `rh-compact-a2-direct-cut-20261128` | queued | | | | |

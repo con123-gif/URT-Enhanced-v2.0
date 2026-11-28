@@ -1,0 +1,38 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/editor_dircost/EditorDirCostLeaf.lean:15:35: error: unsolved goals
+case h
+P : Parameters
+D : Data P
+σ : D.Φ
+y : ℝ
+hy0 : 0 ≤ y
+hy : y ≤ ↑D.a
+hx0 : 0 < D.x₁
+hx1 : 1 ≤ D.x₁
+hU : 0 ≤ D.logX₁
+hcut : ⌊D.x₁⌋₊ ≤ D.a
+hs : Finset.Icc 1 ⌊D.x₁⌋₊ ⊆ Finset.Icc 1 D.a
+hrestrict :
+  D.primeSum y σ =
+    ∑ ν ∈ Finset.Icc 1 ⌊D.x₁⌋₊, lambdaClass P.d 1 ν * (y / ↑ν - D.nominalWeight (D.placeOfInt (-↑ν) * σ))⁺
+⊢ ?m.375
+
+P : Parameters
+D : Data P
+σ : D.Φ
+y : ℝ
+hy0 : 0 ≤ y
+hy : y ≤ ↑D.a
+hx0 : 0 < D.x₁
+hx1 : 1 ≤ D.x₁
+hU : 0 ≤ D.logX₁
+hcut : ⌊D.x₁⌋₊ ≤ D.a
+hs : Finset.Icc 1 ⌊D.x₁⌋₊ ⊆ Finset.Icc 1 D.a
+hrestrict :
+  D.primeSum y σ =
+    ∑ ν ∈ Finset.Icc 1 ⌊D.x₁⌋₊, lambdaClass P.d 1 ν * (y / ↑ν - D.nominalWeight (D.placeOfInt (-↑ν) * σ))⁺
+h : ?m.375
+⊢ D.primeSum y σ ≤ y * D.logB
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/editor_dircost/EditorDirCostLeaf.lean:39:8: error: unexpected token 'λ'; expected command
+'Data.editor_primeSum_harmonic_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.editor_dirCost_nonneg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/editor_dircost/EditorDirCostLeaf.lean:103:0: error: EDITOR_DIRCOST unexpected axiom Data.editor_primeSum_harmonic_le: [propext, sorryAx, Classical.choice, Quot.sound]
