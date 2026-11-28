@@ -1,0 +1,102 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: first failed phase: run93",
+  "returncode": 1,
+  "wall_s": 173.67,
+  "tail": "2 positive controls, 5 negative controls; filesystem only, no Lean execution\nTraceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN99_C1_CACHE_PATH_REPAIR.py\", line 111, in <module>\n    if __name__=='__main__': main()\n                             ^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN99_C1_CACHE_PATH_REPAIR.py\", line 109, in main\n    boot.main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py\", line 170, in main\n    run(\"run93\",[sys.executable,DRIVER,\"--artifact\",art,\"--compact-root\",root,\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py\", line 129, in run\n    require(rc==0, \"first failed phase: \"+label)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py\", line 65, in require\n    raise RuntimeError(msg)\nRuntimeError: first failed phase: run93\n",
+  "id": "rh-compact-c1-finite-cache-path-repair-20261128",
+  "question": "Repair actual C1 run 46128377765 pre-compiler fresh LEAN_PATH rejection after successful authenticated restore. Reuse peer RUN97 normalization, retain required search roots and all original proof, axiom and five-root graph guards. Check local path controls, log absent optional directories, and replay exact RUN92 candidate. Preserve original failure; no Main, cold original build, C2 replay duplication or RH closure.",
+  "requested_by": "GPT Galois lane; continuation directive 2026-11-27",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN99_C1_CACHE_PATH_REPAIR.py --out {out}",
+  "utc": "2026-11-28T12:18:50Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "c4eb497dfe644d6231532248a7954dce976730ca",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46143730317",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 1250,
+      "sha256": "b1bdd284cdb60f5565f119c9583d1f7f552486fa4af97b343dc9c332fbadf527"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 782,
+      "sha256": "b7d8d7af25453b85e56f751e66ced483efd868f298978d6a6a8430a76042f754"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 7746,
+      "sha256": "3ec863e03ef8df82552b3e59b8833920c097b63da3bde9b9067ac3c026120f68"
+    },
+    {
+      "path": "run93/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean",
+      "bytes": 13362,
+      "sha256": "3edcf8dd8fb2e331d336a2c2384e58fa305faba91b707909c7835a0e6cc0753d"
+    },
+    {
+      "path": "run93/compile.log",
+      "bytes": 2482,
+      "sha256": "356477640cf953c24ecc610157e3e62520c204fee45646b6948db419196c8e18"
+    },
+    {
+      "path": "run93/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "77b576447b538e71a59cb32d53c220b838e16bf2eee410c20a490ee211f01d0b"
+    },
+    {
+      "path": "run93/path_repair.json",
+      "bytes": 974,
+      "sha256": "5f517e7d4941aa6ade0db166ad455527d1a0792930fa3e80956e3bb7f08a7628"
+    },
+    {
+      "path": "run93/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run93/run93_receipt.json",
+      "bytes": 759,
+      "sha256": "e5356a81bebd839422d5558c3a5ac98ee02f07e1c8439b9bc40403b2882b925a"
+    },
+    {
+      "path": "run93.log",
+      "bytes": 1707,
+      "sha256": "57ba2a51a5f355c84bc1bb881915e9d2e443af56b0026a99f592e7aac36ca203"
+    },
+    {
+      "path": "run95.json",
+      "bytes": 1623,
+      "sha256": "6ee8ec497df951676538ae6cf864d42abe0c7573a74771b8f90a5b016992c792"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

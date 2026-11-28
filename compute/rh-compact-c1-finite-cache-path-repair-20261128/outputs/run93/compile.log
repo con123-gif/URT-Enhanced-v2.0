@@ -1,0 +1,35 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run93/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean:91:8: error: Ambiguous term
+  mem_range
+Possible interpretations:
+  Finset.mem_range : ?m.76 ∈ Finset.range ?m.75 ↔ ?m.76 < ?m.75
+  
+  Multiset.mem_range : ?m.75 ∈ Multiset.range ?m.76 ↔ ?m.75 < ?m.76
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run93/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean:97:40: error: Ambiguous term
+  range
+Possible interpretations:
+  Finset.range N : Finset ℕ
+  
+  Multiset.range N : Multiset ℕ
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run93/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean:86:46: error: unsolved goals
+T : Finset ℕ
+hT : ∀ l ∈ T, Nat.Prime l
+h1 : 1 ∉ T
+N : ℕ := T.sup id + 2
+hs : Insert.insert 1 T ⊆ Finset.range N
+⊢ ∑ l ∈ T, ↑l * (1 / 2) ^ l ≤ 3 / 2
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run93/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean:147:47: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  prod_le_prod'̵
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run93/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean:135:2: warning: Unused tactic linter: `clear * - hT` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run93/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean:183:0: error: RUN92 nonstandard axiom in RHGaloisRun92.finite_prime_weighted
+'RHGaloisRun92.finite_weighted_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHGaloisRun92.finite_prime_weighted' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHGaloisRun92.log_le_half_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHGaloisRun92.finite_prime_log_tail' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'fit_budget_finite_run92' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'exists_isFitFamily_finite_late_run92' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'exists_isFitFamily_finite_fused_run92' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'c2_exists_isFitFamily' depends on axioms: [propext, Classical.choice, Quot.sound]

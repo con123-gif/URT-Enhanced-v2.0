@@ -92,7 +92,7 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-prime-count-budget-20261128` | error | 1581.15 | 2026-11-28T09:36:01Z | GPT prime-window lane; continuation directive | Replay exact RUN94, Integration97, DepCountEscape82 and RUN98 in one pinned lightweight endpoint workspace. Attempt inde |
 | `rh-compact-c2-path-repair-20261128` | error | 9204.29 | 2026-11-28T12:10:33Z | GPT character boxes lane; user continuation directive | Repair actual RUN94 fresh LEAN_PATH preflight failure after successful authenticated restore and 8895-second original ex |
 | `rh-compact-a1-preimage-repair-20261128` | error | 154.45 | 2026-11-28T12:15:03Z | GPT kernel lane; continuation directive 2026-11-27 | Execute exact RUN74 repair of actual cached A1 preimage and header failures using RUN75 adapter and authenticated RUN71  |
-| `rh-compact-c1-finite-cache-path-repair-20261128` | queued | | | | |
+| `rh-compact-c1-finite-cache-path-repair-20261128` | error | 173.67 | 2026-11-28T12:18:50Z | GPT Galois lane; continuation directive 2026-11-27 | Repair actual C1 run 46128377765 pre-compiler fresh LEAN_PATH rejection after successful authenticated restore. Reuse pe |
 | `rh-compact-b3-convex-leaf-20261128` | queued | | | | |
 | `rh-compact-b3-budget-fixedlines-20261128` | queued | | | | |
 | `rh-compact-prime-count-budget-repair-20261128` | queued | | | | |
