@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "Data.urt_indexLe_join:present": true,
+    "Data.urt_indexLe_scalar:present": true,
+    "Data.urt_indexLe_two_stage:present": true,
+    "Data.IndexLe:present": true,
+    "Data.exists_family_covolumeSq_le:absent": true,
+    "Data.enough_forms:absent": true,
+    "Data.short_forms:absent": true,
+    "run91_squared_star_inequality:absent": true,
+    "Data.integral_forms_long:absent": true,
+    "Data.exists_indexDvd_fourierOp_pow:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "run91_squared_star_inequality:root": true,
+    "Data.urt_star_from_index_budget:root": true,
+    "Data.exists_family_covolumeSq_le:root": true,
+    "Data.urt_indexLe_join:root": true,
+    "Data.urt_indexLe_scalar:root": true,
+    "Data.urt_indexLe_two_stage:root": true
+  },
+  "masks": {
+    "Data.urt_indexLe_join": 40,
+    "run91_squared_star_inequality": 1,
+    "Data.exists_family_covolumeSq_le": 5,
+    "Data.urt_indexLe_two_stage": 32,
+    "Data.exists_indexDvd_fourierOp_pow": 5,
+    "Data.integral_forms_long": 0,
+    "riemannHypothesis": 0,
+    "Data.urt_indexLe_scalar": 48,
+    "New.grh": 0,
+    "Data.short_forms": 5,
+    "Data.urt_star_from_index_budget": 2,
+    "Data.enough_forms": 5,
+    "Data.IndexLe": 63
+  },
+  "scope": "RUN116 exact RUN113 diagnostic repair; C consumer separately audited; no hybrid existence or RH closure",
+  "human_assembly_verified": false
+}

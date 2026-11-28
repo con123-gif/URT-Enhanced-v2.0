@@ -1,0 +1,12 @@
+{
+  "raw_name": "joined_root_graph.jsonl",
+  "raw_bytes": 583317377,
+  "raw_sha256": "007156420a3e5f472072ff5f75820dc136ccfbad78763ad1198f7709b657fcda",
+  "archive_name": "joined_root_graph.jsonl.gz",
+  "archive_bytes": 47887585,
+  "archive_sha256": "e7c6636fa7cbfc69008471f2b9c883cd82e7c06a39ec614dbb7dd554e5c11fff",
+  "decompressed_sha256_verified": true,
+  "raw_removed_after_verification": true,
+  "projection_input": "same bytes in read-only seekable memory; independent verifier unchanged",
+  "full_RH_replay": false
+}

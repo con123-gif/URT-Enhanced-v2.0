@@ -1,0 +1,38 @@
+{
+  "run91_squared_star_inequality": {
+    "exit": 0,
+    "nodes": 206897,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "Data.urt_star_from_index_budget": {
+    "exit": 0,
+    "nodes": 204162,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.exists_family_covolumeSq_le": {
+    "exit": 0,
+    "nodes": 198564,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "Data.urt_indexLe_join": {
+    "exit": 0,
+    "nodes": 134277,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "Data.urt_indexLe_scalar": {
+    "exit": 0,
+    "nodes": 134278,
+    "missing": 0,
+    "log": "audit-4.json"
+  },
+  "Data.urt_indexLe_two_stage": {
+    "exit": 0,
+    "nodes": 134280,
+    "missing": 0,
+    "log": "audit-5.json"
+  }
+}

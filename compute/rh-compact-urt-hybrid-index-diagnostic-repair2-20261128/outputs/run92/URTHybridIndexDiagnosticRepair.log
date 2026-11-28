@@ -1,0 +1,5 @@
+RUN116_HYBRID_INDEX_REPAIR_GUARDS_OK
+'Data.urt_indexLe_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_indexLe_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_indexLe_two_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_star_from_index_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
