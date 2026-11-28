@@ -4198,3 +4198,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT acceleration lane; actual compiler diagnostic repair"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-relative-terminal-cast-repair-20261128"
+question = "Dependency RUN98: actual RUN97 failure 46190649619 at Dep94 line 230; preserve all statements and normalize the complex cast of a real square in Dep94 and the identical Dep95 adapter. Reuse authenticated cache, all nine probes and six-root terminal graph; preserve prior failed receipt, original graphs and all human obligations. No RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/compact/RUN98_RELATIVE_TERMINAL_CAST_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT dependency lane; exact native cast diagnostic repair"
+claim = "independent"
