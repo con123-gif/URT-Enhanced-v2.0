@@ -1,0 +1,19 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:47:5: error: unexpected token 'prefix'; expected '_' or identifier
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:47:11: error: unexpected identifier; expected ':'
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:50:21: error: unexpected token '≤'; expected ':'
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:52:27: error: unexpected token '+'; expected ':'
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:60:18: error: unexpected token '+'; expected ':'
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:67:8: error: unexpected token 'prefix'; expected ')'
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:67:15: error: unexpected identifier; expected ':'
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:75:21: error: unexpected token '≤'; expected ':'
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:77:27: error: unexpected token '+'; expected ':'
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:83:37: error: unexpected identifier; expected ':'
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:100:6: error(lean.unknownIdentifier): Unknown constant `two_stage_total_budget`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:101:6: error(lean.unknownIdentifier): Unknown constant `aggregate_two_stage_budget`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:108:46: error(lean.unknownIdentifier): Unknown constant `aggregate_two_stage_budget`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:113:22: error(lean.unknownIdentifier): Unknown constant `two_stage_total_budget`
+'RHMathRun115TwoStageBudget.weighted_cap_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHMathRun115TwoStageBudget.weighted_cap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:119:14: error(lean.unknownIdentifier): Unknown constant `two_stage_total_budget`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTMathRun115TwoStageBudget/URTMathRun115TwoStageBudget.lean:120:14: error(lean.unknownIdentifier): Unknown constant `aggregate_two_stage_budget`
+'RHMathRun115TwoStageBudget.nonnegative_weight_is_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
