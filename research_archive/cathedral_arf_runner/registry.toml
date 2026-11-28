@@ -3958,3 +3958,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "Interactive RH closure-first audit"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-native-endpoint-join-20261128"
+question = "Least-resistance path: reuse authenticated extended C2 workspace; compile exact accepted star and endpoint modules in the same pinned environment, then existing native remainder junction and terminal join. Require exact statements, all standard axiom reports and six-root constructor-inclusive audit including revised star, endpoint, original A/B suppliers and absence of Main/RH/old star shortcuts. No cold build, count-escape detour or independent human proof closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN108_URT_NATIVE_ENDPOINT_JOIN.py --out {out}"
+timeout_minutes = 320
+requested_by = "Interactive URT least-resistance proof integration"
+claim = "independent"
