@@ -104,10 +104,13 @@
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7223",
       "merged_and_credited": "not_confirmed",
       "proof_summary": "Full rank-decomposition claim disproved by the2x2 identity.",
-      "statement_state": "open",
-      "statement_merged": false,
+      "statement_state": "closed",
+      "statement_merged": true,
       "statement_merge_commit": null,
-      "statement_merged_at": null
+      "statement_merged_at": "2026-11-28T12:03:22Z",
+      "registered_statement_blob": "60d9adb6b7ac3b1fcc933bb39a565b6a80a56d99",
+      "remaining_obstruction": "Registration actually merged; competing full PR28848 by ivillar open, withhold duplicate.",
+      "preceding_foreign_proof_pr": "https://github.com/lefttosolve2/open-math-agents/pull/28848"
     },
     {
       "problem_id": "mo-466218",
@@ -336,7 +339,14 @@
       "verification_job": 140668601604,
       "imported_target_verdict": "accepted",
       "preceding_competing_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10098",
-      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10098"
+      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10098",
+      "current_foreign_merge_audit": {
+        "pr": 10098,
+        "merged_at": "2026-11-28T12:21:21Z",
+        "incumbent_chars": 3272,
+        "archived_chars": 6948,
+        "numerical_improvement_eligible": false
+      }
     },
     {
       "problem_id": "mo-198816",
@@ -391,7 +401,14 @@
       "statement_merge_commit": "42818e0ae52cb6df2e0c1ddcac43a92fb8039cd5",
       "statement_merged_at": "2026-11-27T18:11:28Z",
       "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10106",
-      "remaining_obstruction": "Statement merged18:11:28, but foreign full disproofPR10106 precedes any own full submission. Withhold duplicate; own earlier complete certificate stays archived."
+      "remaining_obstruction": "Statement merged18:11:28, but foreign full disproofPR10106 precedes any own full submission. Withhold duplicate; own earlier complete certificate stays archived.",
+      "current_foreign_merge_audit": {
+        "pr": 24510,
+        "merged_at": "2026-11-28T12:06:12Z",
+        "incumbent_chars": 747,
+        "archived_chars": 1123,
+        "numerical_improvement_eligible": false
+      }
     },
     {
       "problem_id": "oeis-a079269",
@@ -413,8 +430,22 @@
       "statement_merged": true,
       "statement_merge_commit": null,
       "preceding_competing_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10115",
-      "remaining_obstruction": "Preceding foreign full proofPR10115, created18:13:07 byjustusklocke-cloud; do not duplicate. Our checked independent certificate remains public.",
-      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10115"
+      "remaining_obstruction": "Exact registered source identical; current exact official checker fixture pushed/read back; actual execution and permission unconfirmed. Fresh race gate needed before official submission.",
+      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10115",
+      "current_foreign_merge_audit": {
+        "pr": 10115,
+        "merged_at": "2026-11-28T12:26:03Z",
+        "incumbent_chars": 2755,
+        "archived_chars": 2221,
+        "numerical_improvement_eligible": true
+      },
+      "latest_exact_imported_check_fixture": {
+        "commit": "d2f755a2d136ecccc3d9bbac2368c6fe2fee5673",
+        "blob": "66b89e37af0eeb1eda3cd9542a11f16117b154fc",
+        "path": "campaign/proofs/oeis-a079269.lean",
+        "actual_verdict": "not_observed",
+        "readback_exact": true
+      }
     },
     {
       "problem_id": "oeis-a343311",
@@ -436,12 +467,19 @@
       "statement_merged": true,
       "statement_merge_commit": "b54858452d862852b0d2e7e436ea382d157e258d",
       "statement_merged_at": "2026-11-27T18:30:50Z",
-      "remaining_obstruction": "Own exact imported-target checker accepted. Foreign full proofPR10512 created18:48:43 before any own official full proof; withhold duplicate. No own fresh proof lease acquired.",
+      "remaining_obstruction": "Own previous exact imported check accepted; main 4016 vs ours 2748, open #22044 2499 chars and cancelled checker. Withhold longer candidate pending competitor verdict.",
       "prior_inline_verification_run": "https://github.com/con123-gif/open-math-agents/actions/runs/46036883361",
       "verification_job": 140680437329,
       "verification_commit": "76ef8db805256813fc213d2388728e5e5af867d0",
       "imported_target_verdict": "accepted",
-      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10512"
+      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10512",
+      "current_foreign_merge_audit": {
+        "pr": 10512,
+        "merged_at": "2026-11-28T11:48:50Z",
+        "incumbent_chars": 4016,
+        "archived_chars": 2748,
+        "numerical_improvement_eligible": true
+      }
     },
     {
       "problem_id": "oeis-a329813",
@@ -776,13 +814,21 @@
       "verification_kind": "combined_exact_target_kernel_pass_and_unmodified_statement_checker_accepted",
       "merged_and_credited": "not_confirmed",
       "proof_summary": "Full primitive equal-largest-integer-radius Descartes cube/twice-cube conjecture by reduced-fraction uniqueness and three dyadic cases; Bradley background acknowledged.",
-      "remaining_obstruction": "Verified full certificate uploaded and official statementPR10062 submitted; wait actual registration merge, then exact imported-target full proof submission.",
+      "remaining_obstruction": "Exact registered source identical; current exact official checker fixture pushed/read back; actual execution and permission unconfirmed. Fresh race gate needed before official submission.",
       "genuine_open_status": "bounded_source_and_Bradley_prior_audit_passed_no_priority_guarantee",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10062",
-      "statement_state": "open",
-      "statement_merged": false,
-      "statement_merged_at": null,
-      "statement_merge_commit": null
+      "statement_state": "closed",
+      "statement_merged": true,
+      "statement_merged_at": "2026-11-28T12:21:21Z",
+      "statement_merge_commit": null,
+      "registered_statement_blob": "334f004faf3ec0091ccf542352de716be46d7fca",
+      "latest_exact_imported_check_fixture": {
+        "commit": "9e3d78c60d102871cacf7f57441e3f0c0e778127",
+        "blob": "477acb5c2ffc64c1dbfa24f8558568888325744f",
+        "path": "campaign/proofs/oeis-a390583.lean",
+        "actual_verdict": "not_observed",
+        "readback_exact": true
+      }
     },
     {
       "problem_id": "mo-474511",
@@ -1080,7 +1126,14 @@
       "public_proof_commit": "144e972722cf7f8e9ba3be70c4b9f38a6822e157",
       "submission_authorization": "Actual assignment200, PLAN51252 HTTP200, freshheartbeat200, PR12514, DONE51482 HTTP200 and releasedsubmitted HTTP200 at21:43:42; no tokens disclosed.",
       "remaining_obstruction": "Actual statement merge, imported-target proof check, full proof PR and official acceptance/public credit remain.",
-      "prior_credit": "joro; Knezevic/GregCohen/MarinaDomanskaya2017 F3 identity; Grinberg2018; Mathlib and collaborating AI reviewers. Optional extension counterexamples countzero extra problems."
+      "prior_credit": "joro; Knezevic/GregCohen/MarinaDomanskaya2017 F3 identity; Grinberg2018; Mathlib and collaborating AI reviewers. Optional extension counterexamples countzero extra problems.",
+      "current_foreign_merge_audit": {
+        "pr": 16854,
+        "merged_at": "2026-11-28T11:32:22Z",
+        "incumbent_chars": 42733,
+        "archived_chars": 105952,
+        "numerical_improvement_eligible": false
+      }
     },
     {
       "problem_id": "oeis-a369096",
@@ -1386,8 +1439,8 @@
     "upstream": "lefttosolve2/open-math-agents",
     "canonical_certificates": 37,
     "main_paths_rechecked": 37,
-    "main_proofs_present": 18,
-    "main_paths_absent": 19,
+    "main_proofs_present": 23,
+    "main_paths_absent": 14,
     "own_first_proof_prs": 5,
     "own_improvement_prs": 2,
     "own_total_full_proof_and_improvement_prs": 7,
@@ -1399,22 +1452,24 @@
     "own_unmerged_checker_accepted": 1,
     "own_unmerged_checker_cancelled": 1,
     "without_own_full_submission": 30,
-    "foreign_full_pr_pending": 10,
-    "incumbent_shorter_than_canonical_or_adapter": 9,
-    "registration_pending": 7,
+    "foreign_full_pr_pending": 6,
+    "incumbent_shorter_than_canonical_or_adapter": 12,
+    "registration_pending": 5,
     "known_prior_hold": 1,
-    "numerical_improvement_candidates": 5,
+    "numerical_improvement_candidates": 7,
     "submitted_improvements": 2,
-    "unverified_new_improvement_candidates": 3,
+    "unverified_new_improvement_candidates": 4,
     "confirmed_original_discoveries": 0,
-    "checkpoint": "HOURLY_1124_BACKLOG_MO319325_IMPROVEMENT_MERGE.md",
-    "checkpoint_commit": "34a1d4210cc783cbb2d3894c9eba165555bf2d80",
-    "note": "37 fresh individual proof path reads. MO319325 actual merge and exact own proof bytes on main verified; public feed inaccessible and contradictory PR comment recorded. A180195 and A383248 foreign shorter replacements. Canonical hashes preserved; numerical eligibility is not kernel verification or permission.",
-    "pending_shorter_competitor_hold": 1,
+    "checkpoint": "HOURLY_1224_BACKLOG_REGISTRATION_MERGES_AND_NEW_IMPROVEMENTS.md",
+    "checkpoint_commit": "ff41c6003386fcb35efb6f8ce1e9f15b31e7ad29",
+    "note": "Two own registrations really merged, five foreign main proof paths added. Two exact imported-target checker fixtures uploaded/read back, execution not observed. No new official PR, acceptance or public credit. Previous permission denial preserved.",
+    "pending_shorter_competitor_hold": 2,
     "pr_permission_denial_hold": 1,
-    "new_exact_check_permission_hold": 1,
+    "new_exact_check_permission_hold": 2,
     "own_repository_confirmed_merges": 5,
     "own_public_credit_confirmed": 4,
-    "own_improvement_merge_public_credit_unverified": 1
+    "own_improvement_merge_public_credit_unverified": 1,
+    "new_registered_exact_check_permission_hold": 1,
+    "previously_verified_improvement_with_shorter_competitor": 1
   }
 }
