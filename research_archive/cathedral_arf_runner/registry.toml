@@ -3906,3 +3906,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT Galois lane; continuation directive 2026-11-27"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-c2-retained-graph-permission-20261128"
+question = "Use actual accepted RUN91 normal-kernel C/star receipt and exact retained extended archive 15262926063 rather than another original build. Authenticate both archives, repair only owner execute bit of already hash-checked native exporter, rerun unchanged RUN92 six-root strict graph audit and original-statement/axiom guards. Fail closed if any cache or graph guard fails. No Main import, new mathematical premises, RUN100 acceptance or RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN102_C2_RETAINED_GRAPH_PERMISSION_REPAIR.py --out {out}"
+timeout_minutes = 160
+requested_by = "GPT character boxes lane; user continuation directive"
+claim = "independent"
