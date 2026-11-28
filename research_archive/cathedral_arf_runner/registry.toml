@@ -4112,3 +4112,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/audit/RUN11
 timeout_minutes = 320
 requested_by = "GPT AUDIT lane; exact RUN112 diagnostic replay"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-b3-raw-to-fits-diagnostic-repair-20261128"
+question = "RUN118 exact diagnostic repair of RUN110: restore full energy statement and scope ENNReal injection lemma, retaining cut raw supplier. Require complete original-type comparisons, five axiom probes and six-root constructor-inclusive graph. Preserve failed run 46183811105 and terminal baselines; no human or terminal closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN118_RAW_TO_FITS_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT positivity geometry lane; actual RUN110 compiler diagnostics"
+claim = "independent"
