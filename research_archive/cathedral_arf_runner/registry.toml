@@ -4025,3 +4025,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "Interactive URT lightning; direct verified-endpoint replacement"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-a1-diagnostic-branches-20261128"
+question = "RUN85 diagnostic-driven A1 replay: exact upstream Lean options, then explicit original target instances if needed, then actual map indices if required; isolate local lemma upon failure; preserve all strict native gates."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN85_A1_DIAGNOSTIC_BRANCHES.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT kernel lane; dynamic URT actual diagnostic backtracking"
+claim = "independent"
