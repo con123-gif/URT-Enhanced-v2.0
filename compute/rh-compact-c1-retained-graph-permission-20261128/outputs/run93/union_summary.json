@@ -1,0 +1,58 @@
+{
+  "roots": [
+    "exists_isFitFamily",
+    "c2_exists_isFitFamily",
+    "fit_budget_finite_run92",
+    "exists_isFitFamily_finite_late_run92",
+    "exists_isFitFamily_finite_fused_run92"
+  ],
+  "nodes": 193394,
+  "edges": 7517646,
+  "missing": 0,
+  "mask_histogram": {
+    "27": 68703,
+    "31": 124473,
+    "3": 15,
+    "9": 103,
+    "1": 1,
+    "18": 73,
+    "2": 1,
+    "28": 13,
+    "24": 10,
+    "8": 1,
+    "16": 1
+  },
+  "per_root": {
+    "exists_isFitFamily": {
+      "exit": 0,
+      "nodes": 193295,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "c2_exists_isFitFamily": {
+      "exit": 0,
+      "nodes": 193265,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "fit_budget_finite_run92": {
+      "exit": 0,
+      "nodes": 124486,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "exists_isFitFamily_finite_late_run92": {
+      "exit": 0,
+      "nodes": 193303,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "exists_isFitFamily_finite_fused_run92": {
+      "exit": 0,
+      "nodes": 193273,
+      "missing": 0,
+      "log": "audit-4.json"
+    }
+  },
+  "naive_repeated_nodes": 897622
+}

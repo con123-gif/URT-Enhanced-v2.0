@@ -1,0 +1,226 @@
+{
+  "candidate": "1fb1b9013462ff0a8124f81b16187d8dae5f3d2d",
+  "original_candidate": "850241aa06d82ee40d67b304db42c052e22ad862",
+  "peer": "fc1b4358908e084085f15e5f1a0cd9328232ffa1",
+  "roots": [
+    "exists_isFitFamily",
+    "c2_exists_isFitFamily",
+    "fit_budget_finite_run92",
+    "exists_isFitFamily_finite_late_run92",
+    "exists_isFitFamily_finite_fused_run92"
+  ],
+  "new_Lean_execution": true,
+  "all_requested_checks_ok": true,
+  "human_assembly_verified": false,
+  "full_RH_replay": false,
+  "steps": {
+    "restore_original": {
+      "returncode": 0,
+      "seconds": 14.19,
+      "log": "restore_original.log"
+    },
+    "compile": {
+      "returncode": 0,
+      "seconds": 23.82,
+      "log": "compile.log",
+      "axioms": {
+        "RHGaloisRun92.finite_weighted_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RHGaloisRun92.finite_prime_weighted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RHGaloisRun92.log_le_half_of_two_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RHGaloisRun92.finite_prime_log_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fit_budget_finite_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exists_isFitFamily_finite_late_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exists_isFitFamily_finite_fused_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "c2_exists_isFitFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "marker_observed": true,
+      "object_sha256": "fb6567031c2be88c0b681eb930b140ae1e072023ce34f9a4958078d5c1f6badc"
+    },
+    "graph_export": {
+      "returncode": 0,
+      "seconds": 178.49,
+      "log": "graph.log",
+      "argv": [
+        "/tmp/c1-95-y1avcefy/artifact/c2_value_family/earlier/native_exporter/native_graph",
+        "/tmp/c1-95-y1avcefy/lean-4.35.0-linux",
+        "C1FiniteBudgetMinimal",
+        "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run93/five_roots.jsonl",
+        "exists_isFitFamily",
+        "c2_exists_isFitFamily",
+        "fit_budget_finite_run92",
+        "exists_isFitFamily_finite_late_run92",
+        "exists_isFitFamily_finite_fused_run92"
+      ],
+      "axioms": {
+        "exists_isFitFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "c2_exists_isFitFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fit_budget_finite_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exists_isFitFamily_finite_late_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exists_isFitFamily_finite_fused_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "native_exporter_build": {
+        "source_blob": "2268ec5a79434d124afb8470c8d17cf24f416e7a",
+        "exporter_source_blob": "ee4efebb066f6775fa551ae9104cfa973e585071",
+        "independent_verifier_blob": "2e431301970196a6b786d004fb16a4320a25fe8e",
+        "collector_adapter": "strict independent const/projection union",
+        "runtime_imports_private_bodies": true,
+        "executes_module_initializers": false,
+        "new_proof_declarations_added": false,
+        "equivalence_verified": true,
+        "adopted_for_B2_or_C2": false,
+        "full_RH_replay": false,
+        "executable_sha256": "b34ea971e9c96d3d2fcd92dabc3f56615425737a730ea7ac17c900dbdb2283a7",
+        "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+        "core_equivalence_verified": true,
+        "equivalence_scope": "Nat.le_refl only",
+        "compile_returncode": 0,
+        "link_returncode": 0
+      },
+      "native_graph_execution": true,
+      "new_Lean_execution": false,
+      "full_RH_replay": false
+    }
+  },
+  "artifact_module_objects_authenticated": 13,
+  "graph_receipt": {
+    "roots": [
+      "exists_isFitFamily",
+      "c2_exists_isFitFamily",
+      "fit_budget_finite_run92",
+      "exists_isFitFamily_finite_late_run92",
+      "exists_isFitFamily_finite_fused_run92"
+    ],
+    "nodes": 193394,
+    "edges": 7517646,
+    "missing": 0,
+    "mask_histogram": {
+      "27": 68703,
+      "31": 124473,
+      "3": 15,
+      "9": 103,
+      "1": 1,
+      "18": 73,
+      "2": 1,
+      "28": 13,
+      "24": 10,
+      "8": 1,
+      "16": 1
+    },
+    "per_root": {
+      "exists_isFitFamily": {
+        "exit": 0,
+        "nodes": 193295,
+        "missing": 0,
+        "log": "audit-0.json"
+      },
+      "c2_exists_isFitFamily": {
+        "exit": 0,
+        "nodes": 193265,
+        "missing": 0,
+        "log": "audit-1.json"
+      },
+      "fit_budget_finite_run92": {
+        "exit": 0,
+        "nodes": 124486,
+        "missing": 0,
+        "log": "audit-2.json"
+      },
+      "exists_isFitFamily_finite_late_run92": {
+        "exit": 0,
+        "nodes": 193303,
+        "missing": 0,
+        "log": "audit-3.json"
+      },
+      "exists_isFitFamily_finite_fused_run92": {
+        "exit": 0,
+        "nodes": 193273,
+        "missing": 0,
+        "log": "audit-4.json"
+      }
+    },
+    "naive_repeated_nodes": 897622
+  },
+  "guards": {
+    "root_0": true,
+    "root_1": true,
+    "root_2": true,
+    "root_3": true,
+    "root_4": true,
+    "exists_isFitFamily:direct_twist": true,
+    "exists_isFitFamily:reachable_twist": true,
+    "exists_isFitFamily:retained_denominator": true,
+    "c2_exists_isFitFamily:direct_twist": true,
+    "c2_exists_isFitFamily:reachable_twist": true,
+    "c2_exists_isFitFamily:retained_denominator": true,
+    "exists_isFitFamily_finite_late_run92:direct_twist": true,
+    "exists_isFitFamily_finite_late_run92:reachable_twist": true,
+    "exists_isFitFamily_finite_late_run92:retained_denominator": true,
+    "exists_isFitFamily_finite_fused_run92:direct_twist": true,
+    "exists_isFitFamily_finite_fused_run92:reachable_twist": true,
+    "exists_isFitFamily_finite_fused_run92:retained_denominator": true,
+    "exists_isFitFamily_finite_late_run92:direct_budget": true,
+    "exists_isFitFamily_finite_late_run92:reachable_tail": true,
+    "exists_isFitFamily_finite_fused_run92:direct_budget": true,
+    "exists_isFitFamily_finite_fused_run92:reachable_tail": true,
+    "budget:direct_tail": true,
+    "fused:no_direct_old_twist": true,
+    "late:no_direct_new_twist": true,
+    "fused:exact_direct_replacement": true,
+    "old_fit_node_count_matches_saved": true,
+    "c2_fit_node_count_matches_saved": true
+  }
+}

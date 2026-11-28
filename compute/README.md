@@ -107,5 +107,5 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-a2-adapter-name-repair-20261128` | no_result |  | 2026-11-28T16:58:43Z |  |  |
 | `rh-compact-urt-native-endpoint-join-20261128` | pass | 928.49 | 2026-11-28T17:15:03Z | Interactive URT least-resistance proof integration | Least-resistance path: reuse authenticated extended C2 workspace and checked squared star; compile only the direct origi |
 | `rh-compact-a1-explicit-complement-20261128` | error | 128.06 | 2026-11-28T17:18:24Z | GPT kernel lane; actual RUN79 terminal diagnostics | Replay actual RUN79 determinant mapMatrix and explicit WeylIndex complement diagnostics, preserve exact original theorem |
-| `rh-compact-c1-retained-graph-permission-20261128` | queued | | | | |
+| `rh-compact-c1-retained-graph-permission-20261128` | pass | 490.96 | 2026-11-28T17:27:34Z | GPT Galois lane; actual permission diagnostic | Actual RUN102 repaired C1 compiler and eight axiom reports accepted in run 46155395176; repair only authenticated native |
 | `rh-compact-b3-multiplace-import-closure-20261128` | queued | | | | |

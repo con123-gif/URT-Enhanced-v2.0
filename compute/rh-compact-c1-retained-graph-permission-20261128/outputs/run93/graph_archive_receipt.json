@@ -1,0 +1,12 @@
+{
+  "raw_name": "five_roots.jsonl",
+  "raw_bytes": 517474715,
+  "raw_sha256": "1d05caab4c8ae4cbf15b587303b9bd43cd86f2153406f7bdef432d67948dea3f",
+  "archive_name": "five_roots.jsonl.gz",
+  "archive_bytes": 41395062,
+  "archive_sha256": "4b1019003d51a706aecbc3e3805228b579123226c8a368ccb275735e0d1a8912",
+  "decompressed_sha256_verified": true,
+  "raw_removed_after_verification": true,
+  "projection_input": "same bytes in read-only seekable memory; independent verifier unchanged",
+  "full_RH_replay": false
+}

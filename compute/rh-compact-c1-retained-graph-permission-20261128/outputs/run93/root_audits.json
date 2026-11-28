@@ -1,0 +1,32 @@
+{
+  "exists_isFitFamily": {
+    "exit": 0,
+    "nodes": 193295,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "c2_exists_isFitFamily": {
+    "exit": 0,
+    "nodes": 193265,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "fit_budget_finite_run92": {
+    "exit": 0,
+    "nodes": 124486,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "exists_isFitFamily_finite_late_run92": {
+    "exit": 0,
+    "nodes": 193303,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "exists_isFitFamily_finite_fused_run92": {
+    "exit": 0,
+    "nodes": 193273,
+    "missing": 0,
+    "log": "audit-4.json"
+  }
+}

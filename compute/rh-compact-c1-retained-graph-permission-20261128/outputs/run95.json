@@ -1,0 +1,49 @@
+{
+  "scope": "C1 finite arithmetic budget and actual fit-family roots",
+  "artifact_verified": true,
+  "native_verified": true,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "54cb266a5683c8137b2993b1a130f585b2ff057a2fc67e4e80195e8339641c2d"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "909422e43f96b430397a12868a7e35eda768468dfbd2597d101112dd44ddfe5a"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "c3a0dc90f701bb4d8a958e0d8af9539f9a8f433fd8fdcf288ce47f0d9f3bd48a"
+    },
+    "run93": {
+      "returncode": 0,
+      "log": "run93.log",
+      "log_sha256": "2b4ccc8ec2df79421089c9c1cd16c618a5742e8876bea84c901e699ca65b19d3"
+    }
+  },
+  "extracted_members": 158
+}
