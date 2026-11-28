@@ -3915,3 +3915,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 160
 requested_by = "GPT character boxes lane; user continuation directive"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-b3-convex-diagnostic-repair-20261128"
+question = "Repair the two actual RUN100 convexSystem compiler failures in run 46144048467: explicit empty-finset contradiction and pointwise integral_finsetSum. Replay same EichlerFlag leaf, unchanged statements, all three helper axioms plus original probes and nonnegative-weight negative control. Preserve failed receipt and original candidate. No Main or RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN103_CONVEX_DIAGNOSTIC_REPLAY.py --out {out}"
+timeout_minutes = 185
+requested_by = "GPT positivity geometry lane; actual RUN100 diagnostic repair"
+claim = "independent"
