@@ -1,0 +1,45 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTUniformScalarBudgetObstruction/URTUniformScalarBudgetObstruction.lean:35:7: error: Type mismatch
+  4 * ↑D.m * ↑D.f * D.b
+has type
+  ℝ
+but is expected to have type
+  ℕ
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTUniformScalarBudgetObstruction/URTUniformScalarBudgetObstruction.lean:47:7: error: Type mismatch
+  4 * ↑D.m * ↑D.f * D.b
+has type
+  ℝ
+but is expected to have type
+  ℕ
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTUniformScalarBudgetObstruction/URTUniformScalarBudgetObstruction.lean:48:47: error: unsolved goals
+P : Parameters
+D : Data P
+hm : ↑D.m = 2 * ↑D.ϱ + 2
+hx : 8 ≤ D.x
+hf : 0 < ↑D.f
+hb : 0 < D.b
+hinner : 4 * ↑D.m < (↑D.ϱ + 2) * D.x
+hfb : 0 < ↑D.f * D.b
+⊢ ↑sorry = ↑D.m * ↑D.f * D.b * 4
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTUniformScalarBudgetObstruction/URTUniformScalarBudgetObstruction.lean:52:12: error(lean.invalidField): Invalid field `cast_a`: The environment does not contain `Data.cast_a`, so it is not possible to project the field `cast_a` from an expression
+  D
+of type `Data P`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTUniformScalarBudgetObstruction/URTUniformScalarBudgetObstruction.lean:51:45: error: unsolved goals
+P : Parameters
+D : Data P
+hm : ↑D.m = 2 * ↑D.ϱ + 2
+hx : 8 ≤ D.x
+hf : 0 < ↑D.f
+hb : 0 < D.b
+hinner : 4 * ↑D.m < (↑D.ϱ + 2) * D.x
+hfb : 0 < ↑D.f * D.b
+⊢ (↑D.ϱ + 2) * D.x * (↑D.f * D.b) = ↑((D.ϱ + 2) * D.f * D.a)
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTUniformScalarBudgetObstruction/URTUniformScalarBudgetObstruction.lean:59:6: warning: declaration uses `sorry`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTUniformScalarBudgetObstruction/URTUniformScalarBudgetObstruction.lean:72:26: error(lean.unknownIdentifier): Unknown constant `Data.cast_a`
+'Data.urt_uniform_scalar_exponent_gt_level_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.urt_uniform_scalar_cap_not_budget_preserving' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
