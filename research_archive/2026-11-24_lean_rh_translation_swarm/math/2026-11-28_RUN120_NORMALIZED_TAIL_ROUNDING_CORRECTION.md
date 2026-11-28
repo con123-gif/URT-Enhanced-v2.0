@@ -59,15 +59,36 @@ Exact bounded regression in connector JavaScript: rational
 `J>4M`: 400000 tail checks, 357550 strict rounding cases, zero failures.
 This is arithmetic regression only, not Lean verification.
 
+## First native replay and exact repair
+
+Actions `46198160433`, job `141144064756`, reached the new module but
+returned mathematical status `error` (workflow conclusion alone is not a
+proof result).  The two generic theorems compiled with exactly
+`propext`, `Classical.choice`, and `Quot.sound`.  The compact specialization
+failed at the attempted automatic proof of `(0 : ℝ) < D.m`, and therefore
+carried `sorryAx`; the axiom guard correctly rejected it.  Compiler log:
+`URTNormalizedTailRoundingCorrection.log`, SHA-256
+`2bf354cd860c9b3308a7eb27a263ac3ac2899f6358edf1e39749bb866cd8ee96`.
+
+The repair does not change the statement or weaken a premise.  It derives
+
+```text
+(m : R) = 2*(varrho : R)+2 > 0
+```
+
+from the source theorem `Data.m_eq_two_mul_varrho_add_two`, then reuses the
+same positive `f,b` witnesses.  This is the exact missing source dependency.
+
 ## Status
 
-**PREPARED, NOT YET NATIVE-REPLAYED.** No RH target is imported. No source
-theorem or determinant prefix is retired. The peer audit remains useful
-after replacing its exact equality and recomputing its budget.
+**FIRST REPLAY FAILED; EXACT REPAIR PREPARED.** No RH target is imported. No
+source theorem or determinant prefix is retired. The generic correction is
+compiler-accepted; the compact theorem is not counted until the repair replay
+passes its compiler and axiom guards.
 
 ## RESUME HERE
 
-Run the authenticated native replay. If accepted, substitute
+Run the authenticated repair replay. If accepted, substitute
 `J-M <= j_N < J-M+2` and `a<=xb+N1` into the weighted tail sum and test
 whether the existing budget still closes with the extra sub-two-unit
 per-level remainder. If compilation fails, repair only the observed
