@@ -103,6 +103,8 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-b3-convex-diagnostic-repair-20261128` | pass | 304.51 | 2026-11-28T14:55:17Z | GPT positivity geometry lane; actual RUN100 diagnostic repair | Repair the two actual RUN100 convexSystem compiler failures in run 46144048467: explicit empty-finset contradiction and  |
 | `rh-compact-a1-exact-type-valuation-20261128` | error | 115.55 | 2026-11-28T14:58:13Z | GPT kernel lane; actual RUN75 diagnostics | Replay actual RUN75 valuation and HasType diagnostic repair with RUN76 exact original theorem type, no reuse of original |
 | `rh-compact-b3-exact-multiplace-20261128` | error | 3908.72 | 2026-11-28T16:04:31Z | GPT Landau lane; continuation directive | Reuse the accepted RUN101 exact original-statement FixedLines and direct-chart objects; apply known command-layout repai |
-| `rh-compact-a2-direct-cut-20261128` | queued | | | | |
+| `rh-compact-a2-direct-cut-20261128` | no_result |  | 2026-11-28T16:53:21Z |  |  |
 | `rh-compact-a2-adapter-name-repair-20261128` | queued | | | | |
 | `rh-compact-urt-native-endpoint-join-20261128` | queued | | | | |
+| `rh-compact-a1-explicit-complement-20261128` | queued | | | | |
+| `rh-compact-c1-retained-graph-permission-20261128` | queued | | | | |
