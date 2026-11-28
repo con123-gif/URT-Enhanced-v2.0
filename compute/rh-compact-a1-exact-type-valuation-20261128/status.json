@@ -1,0 +1,132 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: RUN70 leaf or graph/prune incomplete",
+  "returncode": 1,
+  "wall_s": 115.55,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN79_A1_EXACT_TYPE_QUEUE.py\", line 85, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN79_A1_EXACT_TYPE_QUEUE.py\", line 82, in main\n    queue.main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN71_A1_CACHED_NATIVE_QUEUE.py\", line 167, in main\n    require(rc==0 and leaf.get(\"combined_accepted\") is True and\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN71_A1_CACHED_NATIVE_QUEUE.py\", line 66, in require\n    raise RuntimeError(msg)\nRuntimeError: RUN70 leaf or graph/prune incomplete\n",
+  "id": "rh-compact-a1-exact-type-valuation-20261128",
+  "question": "Replay actual RUN75 valuation and HasType diagnostic repair with RUN76 exact original theorem type, no reuse of original leaf proof; retain all four statement/axiom checks and eight-root graph/pruning guards; authenticate existing compact cache. No Main, cold build, or RH closure.",
+  "requested_by": "GPT kernel lane; actual RUN75 diagnostics",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN79_A1_EXACT_TYPE_QUEUE.py --out {out}",
+  "utc": "2026-11-28T14:58:13Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "7ca13866a6c1b25a9ad2ffd97de8c9248b9f853a",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46157149724",
+  "outputs_committed": [
+    {
+      "path": "a1/MarkedTransportRun57.lean",
+      "bytes": 31078,
+      "sha256": "d2bc684f094c6abce2b1ad1a13de50cfcf58da65cbc1ca2c4917eeb99dbe0abf"
+    },
+    {
+      "path": "a1/MarkedTransportRun57_failed_baseline.lean",
+      "bytes": 15788,
+      "sha256": "f92933890d0cc039de2b2138ce9d9dd04f6cd860298a9b62be1e504ed28e0d2c"
+    },
+    {
+      "path": "a1/RUN65_A1_HEADER_REPAIR.lean",
+      "bytes": 31078,
+      "sha256": "d2bc684f094c6abce2b1ad1a13de50cfcf58da65cbc1ca2c4917eeb99dbe0abf"
+    },
+    {
+      "path": "a1/a1_generate.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "a1/a1_prior_run55/MarkedCallerRun55.lean",
+      "bytes": 18109,
+      "sha256": "b981bd83d12037756d6ca5e58043d718ef2f32b6314d22dbf5039f1417c901ec"
+    },
+    {
+      "path": "a1/a1_prior_run55/preflight.json",
+      "bytes": 182,
+      "sha256": "194566f41c9848f677b4869db315a25488ecfb680336436560892caafbafc165"
+    },
+    {
+      "path": "a1/a1_transport.json",
+      "bytes": 780,
+      "sha256": "c3fd04a511b48068c2879b7c1fd3447357139f3bfc97b1279c7dfa4a393aae84"
+    },
+    {
+      "path": "a1/a1_transport.log",
+      "bytes": 6085,
+      "sha256": "4f53a1868d43652ee05badc7f9663989c527b0f1790248bbadf926606b0d9b31"
+    },
+    {
+      "path": "a1/retry_summary.json",
+      "bytes": 126,
+      "sha256": "a96500ae6ba91bc9c466310e7d6c1545566b909b63693650659c77c5c554ba32"
+    },
+    {
+      "path": "a1/run65_result.json",
+      "bytes": 380,
+      "sha256": "cf832655f4d72564b1a18626fb14cb7cccb5a45c4d39f99bc7dba42f1415e089"
+    },
+    {
+      "path": "a1_replay.log",
+      "bytes": 1281,
+      "sha256": "703c5fdb880a10840fe4be4e3531449da4d1fc34fef9a8dd88a928b8799231d9"
+    },
+    {
+      "path": "artifact_download.log",
+      "bytes": 938,
+      "sha256": "a95ad5e3aa328ff701cb30d256ec96012998dcbaec5e0200c5fbbb9b29ad050a"
+    },
+    {
+      "path": "intake.json",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "intake.log",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 860,
+      "sha256": "fa81dbc258d424f1ca2a5f8e066e449ca4bb8523a88926dfc74cf14e2018019c"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8125,
+      "sha256": "73cd62dc2787a1a3c4d1de160c675b3a61050b70110b780aa30362f093413512"
+    },
+    {
+      "path": "run71.json",
+      "bytes": 1824,
+      "sha256": "d503983c0a67f5e7cc8e1f3416589658c057c6baef07882c38b08a03c4f8577a"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

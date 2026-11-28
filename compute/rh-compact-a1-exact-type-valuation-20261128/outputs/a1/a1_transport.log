@@ -1,0 +1,96 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:264:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((RingHom.mapMatrix ?f) ?M).det
+in the target expression
+  (B.map ⇑f).det = 0
+
+E : Type u_1
+inst✝² : Field E
+inst✝¹ : NumberField E
+n : Type u_2
+inst✝ : Fintype n
+w : FinPlace E
+A d : GL n (LocField w)
+hA : A ∈ Kw n w
+f : E →+* LocField w := algebraMap E (LocField w)
+O : Subring (LocField w) := (LocInt w).toSubring
+Y : Matrix n n (LocField w) → Matrix n n (LocField w) := fun X => ↑d⁻¹ * (↑A⁻¹ * X) * ↑d
+hO : IsOpen ↑O
+OM : Set (Matrix n n (LocField w)) := (↑O).matrix
+hMat : IsOpen OM
+hOne : 1 ∈ OM
+hY : Continuous Y
+hYA : Y ↑A = 1
+hA' : (∀ (a b : n), Valued.v (↑A a b) ≤ 1) ∧ Valued.v (↑A).det = 1
+U : Set (Matrix n n (LocField w)) :=
+  OM ∩ Y ⁻¹' OM ∩ (fun X => X.det - (↑A).det) ⁻¹' {a | Valued.v a < 1} ∩
+    (fun X => (Y X).det - 1) ⁻¹' {a | Valued.v a < 1}
+hU : IsOpen U
+hAm : ↑A ∈ OM
+hAU : ↑A ∈ U
+hDense : DenseRange fun B => B.map ⇑f
+B : Matrix n n E
+hB :
+  ((B.map ⇑f ∈ OM ∧ Y (B.map ⇑f) ∈ OM) ∧ Valued.v ((B.map ⇑f).det - (↑A).det) < 1) ∧
+    Valued.v ((Y (B.map ⇑f)).det - 1) < 1
+hXclose : Valued.v ((B.map ⇑f).det - (↑A).det) < Valued.v (↑A).det
+hXdet : Valued.v (B.map ⇑f).det = 1
+hYclose : Valued.v ((Y (B.map ⇑f)).det - 1) < Valued.v 1
+hYdet : Valued.v (Y (B.map ⇑f)).det = 1
+e : B.det = 0
+⊢ (B.map ⇑f).det = 0
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:281:68: error: unexpected token 'run_cmd'; expected 'lemma'
+RUN76 original target arguments: 10
+RUN76_BINDER|P|Lean.BinderInfo.implicit|Parameters
+RUN76_BINDER|p|Lean.BinderInfo.implicit|ℕ
+RUN76_BINDER|D|Lean.BinderInfo.implicit|Data P
+RUN76_BINDER|inst|Lean.BinderInfo.instImplicit|Fact (Nat.Prime p)
+RUN76_BINDER|inst|Lean.BinderInfo.instImplicit|PadicPlace p
+RUN76_BINDER|Λ|Lean.BinderInfo.implicit|Finset (FinPlace D.E)
+RUN76_BINDER|l|Lean.BinderInfo.implicit|FinPlace D.E
+RUN76_BINDER|N|Lean.BinderInfo.implicit|ℕ
+RUN76_BINDER|W|Lean.BinderInfo.implicit|ValuationSubring D.E
+RUN76_BINDER|ℓ|Lean.BinderInfo.implicit|ℕ
+RUN76_BINDER|x|Lean.BinderInfo.implicit|ℝ
+RUN76_BINDER|y|Lean.BinderInfo.implicit|ℝ
+RUN76_BINDER|z|Lean.BinderInfo.implicit|ℝ
+RUN76_BINDER|Q|Lean.BinderInfo.implicit|D.Φ → Prop
+RUN76_BINDER|inst|Lean.BinderInfo.instImplicit|NeZero N
+RUN76_BINDER|L|Lean.BinderInfo.default|IsMarked Λ
+RUN76_BINDER|a|Lean.BinderInfo.default|l ∈ Λ
+RUN76_BINDER|hW|Lean.BinderInfo.default|W = (IsDedekindDomain.HeightOneSpectrum.valuation D.E l).valuationSubring
+RUN76_BINDER|T|Lean.BinderInfo.default|TwistingData N ↥W ↥embValRing
+RUN76_BINDER|hp|Lean.BinderInfo.default|¬IsUnit ↑T.p
+RUN76_BINDER|e|Lean.BinderInfo.default|T.p = p
+RUN76_BINDER|t|Lean.BinderInfo.default|ZMod N ≃ Subtype Q
+RUN76_BINDER|hS|Lean.BinderInfo.default|∀ (σ : D.Φ), Q σ ↔ σ ∈ D.tops ∧ (inducedPlace σ = l ∨ inducedPlace σ = star l)
+RUN76_BINDER|hc|Lean.BinderInfo.default|∀ (s : ZMod N) (x : ↥W),
+  ↑((T.ι s) x) = (if T.isEven s = true then Φ ↑(t s) else (Φ ↑(t s)).comp (starRingEnd D.E)) ↑x
+RUN76_BINDER|hA|Lean.BinderInfo.default|markExponent l = D.a * #{s | T.isEven s = true}
+RUN76_BINDER|big|Lean.BinderInfo.default|HeckeSizes T.P T.o₀ N D.k D.a (D.ceilLogM p) ℓ x y z
+RUN76_BINDER|s|Lean.BinderInfo.default|ℕ
+RUN76_HAS_TYPE_ARG|↥embValRing|Type
+RUN76_HAS_TYPE_ARG|↥D.Column|Type
+RUN76_HAS_TYPE_ARG|embValRing.instCommRingSubtypeMem|CommRing ↥embValRing
+RUN76_HAS_TYPE_ARG|D.Column.addCommGroup|AddCommGroup ↥D.Column
+RUN76_HAS_TYPE_ARG|D.Column.module'|Module ↥embValRing ↥D.Column
+RUN76_HAS_TYPE_ARG|↑T.p|↥embValRing
+RUN76_HAS_TYPE_ARG|integralColumns|Submodule ↥embValRing ↥D.Column
+RUN76_HAS_TYPE_ARG|s|ℕ
+RUN76_HAS_TYPE_ARG|L.markOperator ⟨l, a⟩|Module.End (↥embValRing) (SubmoduleElem D.Column)
+RUN76_HAS_TYPE_ARG|(z + x * ↑s + y) * ↑(Module.finrank ℂ (SubmoduleElem D.Column))|ℝ
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:55:25: error: Application type mismatch: The argument
+  Equiv.refl ?m.1421
+has type
+  ?m.1421 ≃ ?m.1421
+but is expected to have type
+  ((i : { x // ¬Q x }) → ?m.1383 ↑i) ≃ WeylIndexFam (fun τ => D.X 0) ?m.1370
+in the application
+  (t.piCongr fun s => (ψ ⋯).symm.trans ?m.1417).symm.prodCongr (Equiv.refl ?m.1421)
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:284:0: error: RUN76 forbidden direct proof reference
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:469:30: error(lean.unknownIdentifier): Unknown constant `Columns.hasType_markOperator_run55`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:478:48: error(lean.unknownIdentifier): Unknown constant `Columns.hasType_markOperator_run55`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:517:37: error(lean.unknownIdentifier): Unknown constant `Columns.hasType_markOperator_run55`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:525:14: error(lean.unknownIdentifier): Unknown constant `Columns.hasType_markOperator_run55`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:526:14: error(lean.unknownIdentifier): Unknown constant `Data.IsMarked.hasType_markOperator_run57`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:527:14: error(lean.unknownIdentifier): Unknown constant `Data.IsMarked.hasType_prod_markOperator_pow_run57`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:528:14: error(lean.unknownIdentifier): Unknown constant `Data.exists_indexDvd_Bmu_divisible_run57`

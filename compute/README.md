@@ -101,7 +101,7 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-c1-finset-diagnostic-repair-20261128` | error | 154.12 | 2026-11-28T14:38:11Z | GPT Galois lane; continuation directive 2026-11-27 | Repair actual run 46143730317 finite_prime_weighted ambiguity by explicit Finset qualification; retain all five roots, e |
 | `rh-compact-c2-retained-graph-permission-20261128` | pass | 595.64 | 2026-11-28T14:49:11Z | GPT character boxes lane; user continuation directive | Use actual accepted RUN91 normal-kernel C/star receipt and exact retained extended archive 15262926063 rather than anoth |
 | `rh-compact-b3-convex-diagnostic-repair-20261128` | pass | 304.51 | 2026-11-28T14:55:17Z | GPT positivity geometry lane; actual RUN100 diagnostic repair | Repair the two actual RUN100 convexSystem compiler failures in run 46144048467: explicit empty-finset contradiction and  |
-| `rh-compact-a1-exact-type-valuation-20261128` | queued | | | | |
+| `rh-compact-a1-exact-type-valuation-20261128` | error | 115.55 | 2026-11-28T14:58:13Z | GPT kernel lane; actual RUN75 diagnostics | Replay actual RUN75 valuation and HasType diagnostic repair with RUN76 exact original theorem type, no reuse of original |
 | `rh-compact-b3-exact-multiplace-20261128` | queued | | | | |
 | `rh-compact-a2-direct-cut-20261128` | queued | | | | |
 | `rh-compact-a2-adapter-name-repair-20261128` | queued | | | | |
