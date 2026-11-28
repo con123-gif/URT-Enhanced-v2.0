@@ -22,7 +22,7 @@ def main():
              probes=["Data.urt_chain_volume_ne_zero","Data.urt_direct_nonzero_integral_forms_long"]),
         dict(path="integration/2026-11-28_URT_NONZERO_TERMINAL_TRANSPORT.lean",
              module="URTNonzeroTerminalTransport", guard="URT_NONZERO_JOIN_GUARDS_OK",
-             sha="6f65b441ffee7ec1d509eda41531af5311f01c5f",
+             sha="ca3e813dccd3f3f294066963586facc501418298",
              probes=["urt_nonzero_star","urt_nonzero_primeError",
                      "urt_nonzero_right_half","urt_nonzero_zeta_line"])
     ]
