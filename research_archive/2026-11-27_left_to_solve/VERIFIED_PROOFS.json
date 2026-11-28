@@ -661,6 +661,15 @@
         "author": "con123-gif",
         "public_credit": "unverified; conflicting not-merged comment superseded for repository status by actual PR metadata and exact main bytes",
         "first_solver": "Git-Tim1"
+      },
+      "current_foreign_improvement": {
+        "pr": 25556,
+        "merged_at": "2026-11-28T12:40:55Z",
+        "main_blob": "b26ce03ce1d5a52d40bd1bd6f8466fbaadc024de",
+        "counted_chars": 4920,
+        "own_historical_improvement_pr": 20838,
+        "own_historical_merge_preserved": true,
+        "own_shortest_currently": false
       }
     },
     {
@@ -828,6 +837,12 @@
         "path": "campaign/proofs/oeis-a390583.lean",
         "actual_verdict": "not_observed",
         "readback_exact": true
+      },
+      "latest_foreign_full_pr": {
+        "pr": 29587,
+        "state": "open",
+        "author": "timzbinden08-afk",
+        "verdict": "unconfirmed"
       }
     },
     {
@@ -1159,7 +1174,7 @@
       "genuine_open_status": "full_source_claim_proved_no_exact_target_settlement_found_in_bounded_primary_review_classical_background_explicit",
       "prior_credit": "ClaudeH.R.Dequatre/source; classical Chebyshev/Euler/Landau semiprime counting/PNT and Crisan–Erban2021 relevant background. This is a routine consequence of known semiprime asymptotics, not a new asymptotic or worldwide-priority claim. Full direct Lean proof uses Chebyshev/Euler without assuming Landau/PNT as new hypotheses.",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/13431",
-      "statement_merged": false,
+      "statement_merged": true,
       "merged_and_credited": "not_confirmed",
       "public_statement_commit": "7805fc6685693cf69d6771ed91dd239d9e18c18a",
       "public_proof_commit": "eea53a21bff84805d3ae18dfca3df284d8ba6ff4",
@@ -1176,9 +1191,17 @@
       "verification_receipt": "A369096_FULL_VERIFICATION_RECEIPT.json",
       "source_prior_and_complete_informal_proof": "A369096_SOURCE_AND_INFORMAL_PROOF.md",
       "remaining_obstruction": "Statement PR13431 actuallysubmitted/open/unmerged; await actual review/merge, exact registered/imported-target proof check, separate full proof PR, upstream acceptance/merge/publiccredit.",
-      "statement_state": "open",
+      "statement_state": "closed",
       "submitted_statement_head": "5604c910c201ee3d32b32c065629b3126d924a8a",
-      "submission_authorization": "ActualnormalclaimHTTP20022:35:02,lead/teamempty/degradedfalse,PLAN55855/freshbeat200;exactonefilePR13431withENTIREcheckedproofbodyreadback;DONE55972HTTP200/release(submitted)HTTP20022:37:08. ZeroNumberleasesafterrelease;no privatetoken archived."
+      "submission_authorization": "ActualnormalclaimHTTP20022:35:02,lead/teamempty/degradedfalse,PLAN55855/freshbeat200;exactonefilePR13431withENTIREcheckedproofbodyreadback;DONE55972HTTP200/release(submitted)HTTP20022:37:08. ZeroNumberleasesafterrelease;no privatetoken archived.",
+      "statement_merged_at": "2026-11-28T12:47:40Z",
+      "exact_imported_target_fixture": {
+        "commit": "d6bb5db1f7373b2622cb515bd606007a97c88ce4",
+        "blob": "0358da0c69fce6f67944645905a062b66289c8e3",
+        "source_blob": "3a3b71e9dfd47c59f5a8bc352fa51e68726bc0a9",
+        "actual_execution": "unobserved",
+        "readback_exact": true
+      }
     },
     {
       "problem_id": "mo-430643",
@@ -1297,8 +1320,8 @@
         "errors": []
       },
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/14443",
-      "statement_state": "open",
-      "statement_merged": false,
+      "statement_state": "closed",
+      "statement_merged": true,
       "statement_pr_head": "8bc4b06e55ab63df2f7a028a9fe51d839e108170",
       "root_pr_exact_one_added_file_and_entire_passed_proof_body_readback": true,
       "submission_authorization": "One actual normal claim20022:46:49, lead/team0, PLAN56888 and supported normal beats; final beat20023:29:06. PR14443 actualcreated23:31:12; DONE61131 HTTP20023:32:26; release(submitted)HTTP20023:32:40. Lease ended; no token archived.",
@@ -1307,7 +1330,15 @@
       "proof_pr": null,
       "merged_and_credited": "not_confirmed",
       "official_full_proof_checker_verdict": "not_submitted",
-      "remaining_obstruction": "Statement PR14443 with ENTIRE exact checked proof is open/unmerged. Await translation review/actualmerge, exact registered-source/imported-target proof check, separate full-proof PR and actual upstream verdict/merge/publiccredit. This completed certificate does not add an accepted proof."
+      "remaining_obstruction": "Statement PR14443 with ENTIRE exact checked proof is open/unmerged. Await translation review/actualmerge, exact registered-source/imported-target proof check, separate full-proof PR and actual upstream verdict/merge/publiccredit. This completed certificate does not add an accepted proof.",
+      "statement_merged_at": "2026-11-28T12:47:59Z",
+      "latest_foreign_full_pr": {
+        "pr": 29211,
+        "state": "open",
+        "author": "iakovnv",
+        "source_exact": true,
+        "verdict": "unconfirmed"
+      }
     },
     {
       "problem_id": "oeis-a385478",
@@ -1452,17 +1483,17 @@
     "own_unmerged_checker_accepted": 1,
     "own_unmerged_checker_cancelled": 1,
     "without_own_full_submission": 30,
-    "foreign_full_pr_pending": 6,
+    "foreign_full_pr_pending": 8,
     "incumbent_shorter_than_canonical_or_adapter": 12,
-    "registration_pending": 5,
+    "registration_pending": 3,
     "known_prior_hold": 1,
     "numerical_improvement_candidates": 7,
     "submitted_improvements": 2,
     "unverified_new_improvement_candidates": 4,
     "confirmed_original_discoveries": 0,
-    "checkpoint": "HOURLY_1224_BACKLOG_REGISTRATION_MERGES_AND_NEW_IMPROVEMENTS.md",
-    "checkpoint_commit": "ff41c6003386fcb35efb6f8ce1e9f15b31e7ad29",
-    "note": "Two own registrations really merged, five foreign main proof paths added. Two exact imported-target checker fixtures uploaded/read back, execution not observed. No new official PR, acceptance or public credit. Previous permission denial preserved.",
+    "checkpoint": "HOURLY_1324_BACKLOG_TWO_REGISTRATIONS_AND_RACE_RECONCILIATION.md",
+    "checkpoint_commit": "8d13ca1a7d7fbc410b2bacbaa345323d54005c17",
+    "note": "A369096 and MO309485 exact registrations merged; A369096 full canonical exact imported-check fixture pushed/read back but execution not observed; MO309485 and A390583 have foreign full PRs, withhold duplicates. MO319325 historical own merge remains but current shortest surpassed by foreign #25556. No new official PR or verdict.",
     "pending_shorter_competitor_hold": 2,
     "pr_permission_denial_hold": 1,
     "new_exact_check_permission_hold": 2,
@@ -1470,6 +1501,8 @@
     "own_public_credit_confirmed": 4,
     "own_improvement_merge_public_credit_unverified": 1,
     "new_registered_exact_check_permission_hold": 1,
-    "previously_verified_improvement_with_shorter_competitor": 1
+    "previously_verified_improvement_with_shorter_competitor": 1,
+    "historical_improvement_merge_now_surpassed": 1,
+    "current_shortest_improvement_records_confirmed": 0
   }
 }
