@@ -3924,3 +3924,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 185
 requested_by = "GPT positivity geometry lane; actual RUN100 diagnostic repair"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-a1-exact-type-valuation-20261128"
+question = "Replay actual RUN75 valuation and HasType diagnostic repair with RUN76 exact original theorem type, no reuse of original leaf proof; retain all four statement/axiom checks and eight-root graph/pruning guards; authenticate existing compact cache. No Main, cold build, or RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN79_A1_EXACT_TYPE_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT kernel lane; actual RUN75 diagnostics"
+claim = "independent"
