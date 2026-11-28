@@ -1140,7 +1140,7 @@
       "merged_and_credited": "not_confirmed",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/12717",
       "statement_merged": false,
-      "remaining_obstruction": "Statement registration PR12717 is actually open/unmerged. Await translation review and actual merge, then exact imported-target full-proof check, separate full-proof PR, actual verdict, merge and public credit.",
+      "remaining_obstruction": "Foreign incumbent and pending #41766 both numerically longer than independent archive; fresh exact-target Lean execution and legitimate submission permission unresolved.",
       "public_statement_commit": "2656e92d6c5aa25c7c935e42de5c87182c226f13",
       "public_proof_commit": "8ac7d6949a7c982cdf6138c27974dca2450cdf68",
       "prior_credit": "BPP/source questions and crosspost, CC BY-SA4.0; standard floor-addition inequalities; independent root/runtime/algebra source and mathematical challenges.",
@@ -1165,7 +1165,18 @@
           "pr": 37833,
           "chars": 4428
         },
-        "first_solve_credit_preserved": true
+        "first_solve_credit_preserved": true,
+        "pending_competitor": {
+          "pr": 41766,
+          "author": "romechenko",
+          "state": "open",
+          "head_sha": "85839abe2de99a03e29261f3f59aac4d40305bc9",
+          "proof_blob": "4c38462bf068e642b63f45e180e91b6e3bdc8f99",
+          "chars": 3421,
+          "workflow_run": 46186071320,
+          "workflow_status": "in_progress",
+          "archive_meets_threshold_against_candidate": true
+        }
       },
       "latest_exact_target_fixture": {
         "path": "campaign/ProbeMO487180ArchivedImprovement20261128_1824.lean",
@@ -1381,7 +1392,7 @@
       },
       "verification_receipt": "A369096_FULL_VERIFICATION_RECEIPT.json",
       "source_prior_and_complete_informal_proof": "A369096_SOURCE_AND_INFORMAL_PROOF.md",
-      "remaining_obstruction": "Statement PR13431 actuallysubmitted/open/unmerged; await actual review/merge, exact registered/imported-target proof check, separate full proof PR, upstream acceptance/merge/publiccredit.",
+      "remaining_obstruction": "Foreign full proof #37653 merged; original archived proof longer than incumbent (9951 vs 8324). No qualifying improvement, no own official full-proof PR.",
       "statement_state": "closed",
       "submitted_statement_head": "5604c910c201ee3d32b32c065629b3126d924a8a",
       "submission_authorization": "ActualnormalclaimHTTP20022:35:02,lead/teamempty/degradedfalse,PLAN55855/freshbeat200;exactonefilePR13431withENTIREcheckedproofbodyreadback;DONE55972HTTP200/release(submitted)HTTP20022:37:08. ZeroNumberleasesafterrelease;no privatetoken archived.",
@@ -1397,10 +1408,16 @@
         "pr": 37653,
         "author": "3e3dev",
         "created_at": "2026-11-28T18:01:23Z",
-        "state": "open",
+        "state": "merged",
         "proof_blob": "bdab0aafe3f6e205623e03a1155312346948bce6",
         "proof_chars": 8324,
-        "disposition": "withhold_duplicate"
+        "disposition": "withhold_duplicate_and_nonqualifying_improvement",
+        "merged_at": "2026-11-28T20:20:33Z",
+        "workflow_run": 46173580426,
+        "workflow_conclusion": "success",
+        "kernel_log_independently_audited": false,
+        "archive_chars": 9951,
+        "improvement_eligible_numerically": false
       }
     },
     {
@@ -1530,14 +1547,27 @@
       "proof_pr": null,
       "merged_and_credited": "not_confirmed",
       "official_full_proof_checker_verdict": "not_submitted",
-      "remaining_obstruction": "Statement PR14443 with ENTIRE exact checked proof is open/unmerged. Await translation review/actualmerge, exact registered-source/imported-target proof check, separate full-proof PR and actual upstream verdict/merge/publiccredit. This completed certificate does not add an accepted proof.",
+      "remaining_obstruction": "Foreign #37202 merged; archived proof longer than incumbent (14196 vs 5396). No qualifying improvement, no own official full-proof PR.",
       "statement_merged_at": "2026-11-28T12:47:59Z",
       "latest_foreign_full_pr": {
         "pr": 29211,
         "state": "open",
         "author": "iakovnv",
         "source_exact": true,
-        "verdict": "unconfirmed"
+        "verdict": "unconfirmed",
+        "disposition": "other_foreign_proof_already_merged"
+      },
+      "current_foreign_merge_audit": {
+        "pr": 37202,
+        "author": "amtamaddon",
+        "merged_at": "2026-11-28T20:04:27Z",
+        "main_blob": "be4ee2026a6c1a94135c3f82b557246f4ac37fc7",
+        "main_chars": 5396,
+        "archive_chars": 14196,
+        "workflow_run": 46171535379,
+        "workflow_conclusion": "success",
+        "kernel_log_independently_audited": false,
+        "improvement_eligible_numerically": false
       }
     },
     {
@@ -1656,7 +1686,7 @@
   ],
   "interactive_leases_for_this_batch": "Both latest research/publication lanes MO309485 andA385478 actually DONE/releasedsubmittedHTTP200, see exactreceipt/times. Rootlatestinteractive lanes currently0active. This isNOTanowner-global count: scheduledworkersmayholdothers. HistoricalMO474release500 remains unconfirmed, no stale-token operation.",
   "pending_full_proof_submissions": 1,
-  "record_updated_utc": "2026-11-27T23:54:41.035Z",
+  "record_updated_utc": "2026-11-28T20:22:00Z",
   "prepared_full_proof_branches": 7,
   "proof_stage_claim_service": "Historical500claim failures preserved perrecord. Current normal registration claims forMO513259,A396949,MO487180,A181674 allreturnedactual200 andcompletedrealcoordination/release. Currentofficial503busy/nochangefallback exists andwastruthfullyusedforA068991;no inventedtokens, nooverride403/409/410. Full-proofstage awaitsactualregisteredtargets.",
   "official_full_proof_checker_acceptances": 5,
@@ -1708,8 +1738,8 @@
     "upstream": "lefttosolve2/open-math-agents",
     "canonical_certificates": 37,
     "main_paths_rechecked": 37,
-    "main_proofs_present": 34,
-    "main_paths_absent": 3,
+    "main_proofs_present": 36,
+    "main_paths_absent": 1,
     "own_first_proof_prs": 5,
     "own_improvement_prs": 2,
     "own_total_full_proof_and_improvement_prs": 7,
@@ -1721,17 +1751,17 @@
     "own_unmerged_checker_accepted": 0,
     "own_unmerged_checker_cancelled": 0,
     "without_own_full_submission": 30,
-    "foreign_full_pr_pending": 2,
-    "incumbent_shorter_than_canonical_or_adapter": 20,
+    "foreign_full_pr_pending": 0,
+    "incumbent_shorter_than_canonical_or_adapter": 22,
     "registration_pending": 0,
     "known_prior_hold": 1,
     "numerical_improvement_candidates": 11,
     "submitted_improvements": 2,
     "unverified_new_improvement_candidates": 6,
     "confirmed_original_discoveries": 0,
-    "checkpoint": "HOURLY_1924_BACKLOG_A385478_IMPROVEMENT_AND_RACES.md",
-    "checkpoint_commit": "696c38907f103522d06565d5bebb6122808c70af",
-    "note": "A385478 2086 vs 3143 (33.63% shorter); existing exact fixture read back, historical source pass only. MO466218 and MO474511 foreign proofs merged and shorter. Zero fork Actions runs since 00:01 UTC; upstream permission inquiry 403; no new own PR or actual checker verdict.",
+    "checkpoint": "HOURLY_2024_BACKLOG_ALL_REGISTERED_TARGETS_SETTLED.md",
+    "checkpoint_commit": "fa85f005a19ad0900a0568b3309c720e65785ebb",
+    "note": "A369096 #37653 and MO309485 #37202 merged with shorter proofs; 36 registered targets now have main proof files. MO487180 new competitor #41766 is 3421 vs our 2775; candidate remains numerically eligible. Zero fresh fork Actions runs since 00:01 UTC, prior PR denial not shown resolved, no new official submission or checker verdict.",
     "pending_shorter_competitor_hold": 1,
     "pr_permission_denial_hold": 0,
     "new_exact_check_permission_hold": 6,
@@ -1750,7 +1780,10 @@
       "latest_run_completed": "2026-11-28T00:00:56Z",
       "all_events_created_since_2026_11_28_0001_utc": 0,
       "workflow_blob": "fb85dd8b2d8c10cfacec33d3b6788191ba509b4c",
-      "cause_unknown": true
+      "cause_unknown": true,
+      "workflow_id": 432804349,
+      "workflow_state_read": "unsupported connector endpoint",
+      "authenticated_fork_push": true
     }
   }
 }
