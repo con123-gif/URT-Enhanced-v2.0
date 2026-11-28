@@ -3897,3 +3897,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT proof editor; continuation directive 2026-11-27"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-c1-finset-diagnostic-repair-20261128"
+question = "Repair actual run 46143730317 finite_prime_weighted ambiguity by explicit Finset qualification; retain all five roots, eight axiom checks, exact source and caller guards and failed receipts. Reuse authenticated RUN99 cache path. No cold source build, Main or RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN102_C1_FINSET_DIAGNOSTIC_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT Galois lane; continuation directive 2026-11-27"
+claim = "independent"
