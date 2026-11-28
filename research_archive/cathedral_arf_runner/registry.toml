@@ -3984,3 +3984,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 160
 requested_by = "GPT Galois lane; actual permission diagnostic"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-b3-multiplace-import-closure-20261128"
+question = "Repair actual RUN104 missing ComplexShells object by building the union of pinned original imports; reuse four authenticated replacements and unchanged six-root proof/axiom audit. No Main import or RH replay."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN107_MULTIPLACE_IMPORT_CLOSURE_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT Landau lane; actual run 46157393340 diagnostic"
+claim = "independent"
