@@ -1,0 +1,32 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run111ZeroPowerA2/Run111ZeroPowerA2.lean:70:63: error: Function expected at
+  n
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  τ
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run111ZeroPowerA2/Run111ZeroPowerA2.lean:79:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (τ : ?m.52) → Fintype (n τ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run111ZeroPowerA2/Run111ZeroPowerA2.lean:79:63: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (τ : ?m.52) → Fintype (n τ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run111ZeroPowerA2/Run111ZeroPowerA2.lean:81:2: error: No applicable extensionality theorem found for type
+  (WeylIndexFam n κ → ?m.70) →ₗ[R] M
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run111ZeroPowerA2/Run111ZeroPowerA2.lean:106:5: error(lean.unknownIdentifier): Unknown identifier `PolyRep.run111_ext_weylEval_zero`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run111ZeroPowerA2/Run111ZeroPowerA2.lean:109:2: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run111ZeroPowerA2/Run111ZeroPowerA2.lean:189:0: error: A2 supplier guard failed: run111_span_isShort_eq_top
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run111ZeroPowerA2/Run111ZeroPowerA2.lean:221:14: error(lean.unknownIdentifier): Unknown constant `PolyRep.run111_ext_weylEval_zero`
+'run111_span_isShort_eq_top' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.run111_span_short_ramifiedColumns' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.run111_short_forms' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
