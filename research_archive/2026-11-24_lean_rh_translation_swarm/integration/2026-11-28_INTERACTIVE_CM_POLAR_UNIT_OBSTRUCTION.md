@@ -1,0 +1,51 @@
+# The first-order CM polar scalar is a unit at split ordinary primes
+28 November 2026. Human mathematical derivation using pinned compact source lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, together with explicitly stated standard elliptic good-reduction facts. Not Lean replay, not an actual evaluation of native CM theta values, not RH closure. Continues 30687c8d4b702731e519be724813513170a770b9 and 8210bf998bb14edb9964d32e16651dcf34d4bb95. Credit the original authors and classical elliptic-curve divisor/CM theory for the input identities. No historical priority claim.
+
+## 1. A divisor obstruction to c_p=0
+Work at an odd split ordinary prime p of good reduction, p>=5 and p not dividing d_K, with the fixed evaluating embedding iota. Let O be the valuation ring of C_p, k its algebraically closed residue field. Use the actual normalized CMLattice theta, with single simple zero at t modulo lattice, theta(0)=1, theta even, and twisted translations U_u. Reopened compact sources:
+- CurveTheta.lean cd276f383c2768ee6039051e407ecac800a7f0d7: theta_mem, theta_zero, theta_eq_zero_iff, theta_neg, translatedWp, translatedWpDeriv, weierstrass_equation, deriv_translatedWp, deriv_translatedWpDeriv_eq, phiThetaCube_spec.
+- PadicSeriesDefs.lean 5eebedb97cff53ded1241d70add1b515300368ca: monomialSection_eq, sections_le_span_monomialSection, section_division (simple zeros).
+- IntegralParameter.lean 9dc955b1e8a0650c27c8eda49f6e4adaf94680bd: norm_disc_eq_one, norm_a1_le_one, naiveHeight_spec and norm_translate_le_naiveHeight_pow.
+- IsogenyIntegrality.lean 1b7411b4a950de12649c1f2cd171de834f8363fa: exists_eq_theta_pow_mul_of_norm_le. Its proof constructs GLOBAL integral polynomials R0,R1 in the elliptic coordinates before returning the Taylor-series statement, as explained in 30687c8d.
+- FormalHeight.lean 640cabefca81dde25d092fd6ac057c3bcdd3516e: CM theta and formal-height results. Do not claim that this compact file already exports the ordinary torsion reduction facts needed below.
+
+Standard elliptic inputs (still need compact Lean interface): the model with unit discriminant has good reduction, a split prime of CM gives ordinary reduction, and reduction on torsion is a group homomorphism, surjective onto the special-fiber geometric p-torsion at an ordinary prime. In particular there exists a characteristic-zero p-torsion point u with nonzero reduction of order p. One can alternatively obtain it from a CM endomorphism alpha with iota(alpha) a unit and v_p(Norm alpha)=1, using CRT at the two split primes, extension to the good-reduction elliptic model, preservation of its degree, and finite etaleness of the unit-differential isogeny on the special fiber. Retain these as standard facts, not as already replayed native declarations.
+
+Let F=U_u theta. Its constant coefficient is a p-adic unit because reduction of u is neither t nor infinity (p odd, t nonzero of order 2), using the torsion-value max and curve-coordinate argument of 30687c8d. As p*u is a period, F^p is in the degree-p section space with the same multiplier as theta^p (twisted translation of theta^p by a point in the dual lattice of the p-fold form). The identity-isogeny case of the native Tate local-height estimate gives |iota F(z)|<=H(z), where H is the naive height of the curve. Thus the section f=F^p satisfies the global hypothesis |iota f(z)|<=H(z)^p of the native integral-section interpolation theorem. Extract from that proof the global rational function
+    R(z) = F(z)^p/theta(z)^p = P(x(z))+y(z) Q(x(z)),
+where P,Q have integral iota coefficients, 2 deg P<=p, and 2 deg Q+3<=p (omit the bound for a zero polynomial). The degree bounds follow from the weighted monomial span, retained in the same closure induction. The coordinates x,y are the native shifted Weierstrass coordinates, so infinity is the point t, and their pole orders at t are 2,3. At z=0, R(0)=F(0)^p is a unit. Over characteristic zero R has divisor p(t-u)-p(t).
+
+## 2. Reduce the divisor, explicitly
+Write P0=t-u (a point of the elliptic curve, not the polynomial P). Its reduction is different from t and from 0, since u has reduction of order p>=5. The coordinates x,y of P0 are integral by the torsion-value max argument. The integral cubic is smooth at its reduction by the discriminant guard. Choose x-x(P0) or y-y(P0) as local parameter, according to which partial derivative of the cubic is a unit. Formal implicit recursion yields an expansion of the other coordinate with integral coefficients. The expansion of R in this parameter has its first p coefficients zero, since R vanishes to order p in characteristic zero. The same coefficients reduce to zero. Thus the reduced nonzero function bar R has a zero of multiplicity at least p at bar P0. Nonzero follows from R(0) unit. Because the weighted pole-order bounds survive reduction, bar R has no poles except at bar t of order at most p. A nonconstant rational function on a proper smooth curve has equal total degrees of zeros and poles; hence exactly
+    div(bar R) = p([bar P0]-[bar t]).
+This avoids assuming divisor specialization with no justification. Formal implicit expansion, pole-order bounds and good reduction still require Lean integration.
+
+The reduced logarithmic differential d bar R / bar R is regular: at the two divisor points its logarithmic residue term is +p or -p, which is zero in characteristic p; elsewhere it is regular. It is NOT zero. Over the perfect residue field k, the kernel of the universal derivation on the one-variable smooth function field is the pth-power subfield. If d bar R=0 then bar R=S^p for a rational function S, which would have divisor [bar P0]-[bar t]. This would make a nontrivial degree-zero point divisor principal on an elliptic curve, impossible (equivalently, a nonconstant function with a single simple pole has degree one to P^1, impossible in genus one). Thus d bar R / bar R is a nonzero regular differential; the space of such differentials on a genus-one curve is one-dimensional. Relative to the invariant differential omega=dx/(2y+a1 x)=dy/(1+3x²-a1 y), it is a NONZERO CONSTANT. In particular it is nonzero at z=0, where x=y=0 and the second expression for omega is regular. The actual native derivative with respect to z acts as D=(2y+a1 x)partial_x+(1+3x²-a1 y)partial_y, exactly the compact curve ODE. Therefore
+    iota(R'(0)/R(0)) is a p-adic UNIT.
+But R=(F/theta)^p, theta'(0)=0, so
+    R'(0)/R(0)=p*F'(0)/F(0).
+Writing lambda(u)=iota(F'(0)/F(0)), we have proved v_p(lambda(u))=-1.
+
+## 3. Consequence for the previously isolated scalar and higher depths
+The preceding conclusion did not require the additivity or CM anti-linearity of the polar class. If one uses the human additivity/anti-linearity derivation of 30687c8d, ell(Omega0*x)=[c_p iota(bar x)] with c_p integral, write u=Omega0*a/p modulo lattice with a in O_K. Since v(lambda(u))=-1, the class cannot be represented by an integral element. v(c_p)+v(iota(bar a)) must be 0, so both are zero. In particular
+    v_p(c_p)=0, c_p != 0.
+This is the unit conclusion, not an exact value of the scalar, and is contingent on formalizing the previously stated polar class formula. Even WITHOUT that formula, additivity alone proves exact depth growth: choose u_h with p^(h-1) u_h=u, of order p^h. Reduction of u_h has exact order p^h, so it lies in the theta-unit chart. Since p^(h-1) ell(u_h)=ell(u), one gets v_p(lambda(u_h))=-h. Using the centered derivative factorization of 8210bf99, F_h=exp(lambda(u_h) z) V_h, V_h has integral derivatives and V_h(0) is a unit. For every integer j>=1, the unique least-valuation term in the Leibniz expansion of F_h^(j)(0) is lambda(u_h)^j V_h(0); hence EXACTLY
+    v_p(F_h^(j)(0))=-h*j.
+This rules out a uniform depth-independent bound on all unscaled torsion translates at an ordinary split prime. In the favorable direction the earlier oriented bound remains valid. This result concerns the individual CM translate, not every native theta product and emphatically not the native coupled period. It does not show that the endpoint denominator is minimal or that the original proof cannot be compressed.
+
+## 4. Independent exact finite-field check
+Executed Python in the current turn (not a claim of native theta evaluation). For each p=5,7,11,13,17,19,23,29,31 choose a nonsingular short Weierstrass curve E/F_p of order p, so all nonzero rational points are p-torsion and the curve is ordinary. Miller recursion constructs f_{p,P} with divisor p[P]-p[O]. At test points in F_(p²) with nonrational x, compute logarithmic derivative of each line/vertical quotient under D=2y partial_x+(3x²+A)partial_y, and sum. For each nonzero multiple jP and up to 20 test points verify the value equals j times the nonzero base constant. Exact arithmetic, no floating point. Results:
+p A B c=Dlog(f_p,P) #checks
+5 3 2 1 48
+7 0 5 4 120
+11 1 5 7 200
+13 1 6 7 240
+17 1 3 2 320
+19 0 10 16 360
+23 5 3 3 440
+29 1 11 21 560
+31 1 16 29 600
+Total 2888 comparisons, zero failures. The curve samples are generic ordinary elliptic curves selected for rational p-torsion, NOT the particular complex CM curve in the compact proof. Translation by t moves the pole of the divisor in our argument to the group origin, which does not change the logarithmic differential. The general mathematical proof is the divisor argument, not extrapolation from the finite tests.
+
+## 5. Decision
+Stop trying to show c_p=0 or to remove depth loss uniformly at individual torsion translates. The viable path is actual coupled Fourier cancellation, or differential-polynomial structure in the native Schur jet that avoids the nonintegral directions; alternatively return to the original rank-filling route instead of insisting on the mixed comparator. The precise next target is the polar shift of the native Schur differential polynomials, with the correlated translation vector from 30687c8d, or cancellation of that shift under the actual coupled Fourier weights. Need prove this on native data, not merely on a toy polynomial average. Standard elliptic facts, global integral-polynomial extraction, and centered/polar lemmas must be replayed before replacing a Lean caller. No full-chain mixed comparator, no verified supplier removal, no RH closure.
