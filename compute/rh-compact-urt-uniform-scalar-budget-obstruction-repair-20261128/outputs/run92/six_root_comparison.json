@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "Data.urt_uniform_scalar_exponent_gt_level_budget:present": true,
+    "Data.urt_uniform_scalar_cap_not_budget_preserving:present": true,
+    "Data.m_eq_two_mul_varrho_add_two:present": true,
+    "Data.roundUp_mem_Icc:present": true,
+    "Data.integral_forms_long:absent": true,
+    "star_inequality:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "Data.urt_uniform_scalar_exponent_gt_level_budget:root": true,
+    "Data.urt_uniform_scalar_cap_not_budget_preserving:root": true
+  },
+  "masks": {
+    "Data.roundUp_mem_Icc": 3,
+    "Data.urt_uniform_scalar_exponent_gt_level_budget": 3,
+    "Data.integral_forms_long": 0,
+    "star_inequality": 0,
+    "Data.m_eq_two_mul_varrho_add_two": 3,
+    "Data.urt_uniform_scalar_cap_not_budget_preserving": 2,
+    "New.grh": 0,
+    "riemannHypothesis": 0
+  },
+  "scope": "uniform scalar budget obstruction only; RUN118 remains valid locally",
+  "human_assembly_verified": false
+}

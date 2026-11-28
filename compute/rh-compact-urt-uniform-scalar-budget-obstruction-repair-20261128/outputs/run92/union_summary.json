@@ -1,0 +1,28 @@
+{
+  "roots": [
+    "Data.urt_uniform_scalar_exponent_gt_level_budget",
+    "Data.urt_uniform_scalar_cap_not_budget_preserving"
+  ],
+  "nodes": 122438,
+  "edges": 3930772,
+  "missing": 0,
+  "mask_histogram": {
+    "3": 122437,
+    "2": 1
+  },
+  "per_root": {
+    "Data.urt_uniform_scalar_exponent_gt_level_budget": {
+      "exit": 0,
+      "nodes": 122437,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.urt_uniform_scalar_cap_not_budget_preserving": {
+      "exit": 0,
+      "nodes": 122438,
+      "missing": 0,
+      "log": "audit-1.json"
+    }
+  },
+  "naive_repeated_nodes": 244875
+}
