@@ -4078,3 +4078,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; actual RUN115 reserved-keyword diagnostic repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-b3-raw-to-fits-20261128"
+question = "Replay RUN110 raw cut link-energy extraction, exact original energy and positive-type wrappers and actual Fits consumer in the authenticated shared source cache. Require three complete original-type comparisons, actual five axiom reports, direct supplier guards and six-root constructor-inclusive graph comparison. Keep original arithmetic suppliers and terminal baseline, no independent RH or human proof closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN110_RAW_TO_FITS_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT positivity geometry lane; 28 November dynamic URT directive"
+claim = "independent"
