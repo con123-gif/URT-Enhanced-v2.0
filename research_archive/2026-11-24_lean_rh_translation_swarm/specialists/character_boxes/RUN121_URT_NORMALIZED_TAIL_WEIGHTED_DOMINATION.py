@@ -72,10 +72,14 @@ def main():
         ),
     ]
     q.ROOTS = roots
-    q.REQUIRED = roots + [
+    # RUN108's REQUIRED guard is evaluated in the final (aggregate) root.
+    # Data-specific dependencies are instead checked in the Lean body guard
+    # and the separately audited compact-data root.
+    q.REQUIRED = [
+        "urt_floor_four_sub_ceil_three_nonneg",
+        "urt_normalized_tail_le_unnormalized",
+        "urt_normalized_weighted_cap_on",
         "urt_normalized_tail_rounding_bounds",
-        "Data.urt_uniform_scalar_exponent_gt_level_budget",
-        "Data.le_of_hasLogBound",
         "RHMathRun115TwoStageBudget.weighted_cap_on",
         "Int.ceil_lt_add_one",
         "Int.le_floor",
