@@ -4164,3 +4164,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT theta lane; 28 November dynamic URT directive"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-uniform-scalar-budget-obstruction-20261128"
+question = "RUN119 dynamic-search backtrack certificate: compile the exact source-parameter proof that the RUN118 uniform scalar exponent at j=varrho+1 is strictly larger than the native level-prime allowedLoss budget, using m=2varrho+2, a=xb, x>=8 and positivity. Check both the real strict inequality and natural budget negation, direct identity dependencies, standard axioms and RH-shortcut absence. RUN118 remains valid locally; no IndexLe replacement, determinant retirement or RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN119_URT_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; dynamic URT exact budget-obstruction backtrack"
+claim = "independent"
