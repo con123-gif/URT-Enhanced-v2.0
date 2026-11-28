@@ -4285,3 +4285,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; dynamic URT normalized weighted domination"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-b4-enough-20261128"
+question = "Positivity RUN123: authenticated native replay of immutable RUN122 B4 enough-forms transport, reusing RUN121 core; three complete original-statement and direct supplier guards, seven axiom probes, six actual paired B4 roots, one-pass membership delta and RH-shortcut absence. Retain theta mass alternative and all original arithmetic, terminal baselines and human obligations. No terminal closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN123_B4_ENOUGH_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT positivity geometry lane; dynamic URT actual B4 caller replay"
+claim = "independent"
