@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN103_A2_ACCEPTED_CALLER_QUEUE.py", line 158, in <module>
+    if __name__=="__main__": main()
+                             ^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN103_A2_ACCEPTED_CALLER_QUEUE.py", line 156, in main
+    scope["main"]()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN97_A2_CACHED_NATIVE_QUEUE.py", line 156, in main
+    # No lake build of project modules. RUN92 authenticates exact objects,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN103_A2_ACCEPTED_CALLER_QUEUE.py", line 99, in call_stage
+    require(state["caller_replacements_checked"],"caller kernel or statement/axiom guard failed")
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN103_A2_ACCEPTED_CALLER_QUEUE.py", line 43, in require
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: caller kernel or statement/axiom guard failed

@@ -1,0 +1,102 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: caller kernel or statement/axiom guard failed",
+  "returncode": 1,
+  "wall_s": 106.09,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN103_A2_ACCEPTED_CALLER_QUEUE.py\", line 158, in <module>\n    if __name__==\"__main__\": main()\n                             ^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN103_A2_ACCEPTED_CALLER_QUEUE.py\", line 156, in main\n    scope[\"main\"]()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN97_A2_CACHED_NATIVE_QUEUE.py\", line 156, in main\n    # No lake build of project modules. RUN92 authenticates exact objects,\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN103_A2_ACCEPTED_CALLER_QUEUE.py\", line 99, in call_stage\n    require(state[\"caller_replacements_checked\"],\"caller kernel or statement/axiom guard failed\")\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN103_A2_ACCEPTED_CALLER_QUEUE.py\", line 43, in require\n    if not ok: raise RuntimeError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: caller kernel or statement/axiom guard failed\n",
+  "id": "rh-compact-a2-accepted-callers-20261128",
+  "question": "Reuse authenticated original A cache and accepted RUN102 ThetaLeafRun92 object; verify exact seven caller transports, sixteen axiom reports, fourteen constructor-inclusive original/new graph roots, old/new masks and bounded native scan/prune. Preserve prior timeout and any indirect paths. No Main, A2 or RH closure.",
+  "requested_by": "GPT theta lane; continuation directive",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN103_A2_ACCEPTED_CALLER_QUEUE.py --out {out}",
+  "utc": "2026-11-28T13:28:35Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "e7b340a0db30637e75540e47a4ecc6f439dc8710",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46149589337",
+  "outputs_committed": [
+    {
+      "path": "ThetaCallerRun102.lean",
+      "bytes": 11082,
+      "sha256": "141237505afec31cdc1a732a4f8809fa5180b32e35576fde84167049083c4187"
+    },
+    {
+      "path": "ThetaLeafRun92.olean",
+      "bytes": 580736,
+      "sha256": "09cfb2c1db343b5f6d5369927ac018c5745e9141b0e5266ae2144937c7fc15ce"
+    },
+    {
+      "path": "accepted_leaf_download.log",
+      "bytes": 782,
+      "sha256": "be8d831bf875c3dfa8734f7883bf600bd723a76db92f75d5770180bd0704ea0b"
+    },
+    {
+      "path": "artifact_download.log",
+      "bytes": 782,
+      "sha256": "0fcfa28cd15c458e0187b847a07dad00c6b7a44182e62ef69e5b400e9778c92c"
+    },
+    {
+      "path": "caller.log",
+      "bytes": 129117,
+      "sha256": "62b4e1b780152bd40b59ab409579b42d90cffc1e381a5f00f45e0ebd952d8217"
+    },
+    {
+      "path": "intake.json",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "intake.log",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 782,
+      "sha256": "05552757200944a63e737fed2f0b02e4d121549c4cf3720aeca1a9a86e8bb89e"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8196,
+      "sha256": "05f1864dfec89b7c1610b1648051c9aba6d4d243c6ac65f03e8a9569792d644f"
+    },
+    {
+      "path": "restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run103.json",
+      "bytes": 2948,
+      "sha256": "c23b9949c1e07c3ca00932803fbaa0c84254e989cf8e1dc27617edd2a79dc785"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

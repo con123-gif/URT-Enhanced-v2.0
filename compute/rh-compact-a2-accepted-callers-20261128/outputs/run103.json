@@ -1,0 +1,83 @@
+{
+  "scope": "A2 seven accepted-leaf caller transports",
+  "native_verified": false,
+  "short_native_verified": false,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "0fcfa28cd15c458e0187b847a07dad00c6b7a44182e62ef69e5b400e9778c92c"
+    },
+    "intake": {
+      "returncode": 0,
+      "log": "intake.log",
+      "log_sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "05552757200944a63e737fed2f0b02e4d121549c4cf3720aeca1a9a86e8bb89e"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "05f1864dfec89b7c1610b1648051c9aba6d4d243c6ac65f03e8a9569792d644f"
+    },
+    "restore_original": {
+      "returncode": 0,
+      "log": "restore_original.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "accepted_leaf_download": {
+      "returncode": 0,
+      "log": "accepted_leaf_download.log",
+      "log_sha256": "be8d831bf875c3dfa8734f7883bf600bd723a76db92f75d5770180bd0704ea0b"
+    },
+    "caller": {
+      "returncode": 1,
+      "log": "caller.log",
+      "log_sha256": "62b4e1b780152bd40b59ab409579b42d90cffc1e381a5f00f45e0ebd952d8217"
+    }
+  },
+  "artifact_verified": true,
+  "accepted_leaf_object_sha256": "09cfb2c1db343b5f6d5369927ac018c5745e9141b0e5266ae2144937c7fc15ce",
+  "roots": [
+    "Data.card_classAut_dvd_chosenGroupOrder",
+    "Data.card_classAut_dvd_chosenGroupOrder_run84",
+    "Data.classAut_columnLevel_eq_bot",
+    "Data.classAut_columnLevel_eq_bot_run84",
+    "Data.finrank_ker_one_sub_centralGen_le",
+    "Data.finrank_ker_one_sub_centralGen_le_run84",
+    "Data.exists_chain_eq_sum",
+    "Data.exists_chain_eq_sum_run84",
+    "Data.ramifyingOp_finrank_comap_and_short",
+    "Data.ramifyingOp_finrank_comap_and_short_run84",
+    "Data.span_short_ramifiedColumns",
+    "Data.span_short_ramifiedColumns_run84",
+    "Data.IsGoodDatum.gaugeLe_chain",
+    "Data.IsGoodDatum.gaugeLe_chain_run84"
+  ],
+  "caller_replacements_checked": false,
+  "error": "caller kernel or statement/axiom guard failed"
+}
