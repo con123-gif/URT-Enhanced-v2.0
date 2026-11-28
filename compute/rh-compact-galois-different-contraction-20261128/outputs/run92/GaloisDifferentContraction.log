@@ -1,0 +1,8 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentContraction/GaloisDifferentContraction.lean:85:5: error(lean.unknownIdentifier): Unknown identifier `IsTorsionFree`
+
+Note: It is not possible to treat `IsTorsionFree` as an implicitly bound variable here because the `autoImplicit` option is set to `Bool.false`.
+selmerZ1.finite_unramified_cocycles {K R : Type} [Field K] [EmbeddedNumberField K] [CommRing R]
+  (V : DiscreteModule R Gal(Ω/K)) [Finite V.V] {S : Set (FinPlace K)} (hS : S.Finite := by toFinite_tac) :
+  (Z1 V.ρ ⊓ Submodule.pi (inertiaAbove Sᶜ) ⊥).carrier.Finite
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentContraction/GaloisDifferentContraction.lean:122:14: error(lean.unknownIdentifier): Unknown constant `RHGaloisRun113.degree_mem_of_different_le_map`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentContraction/GaloisDifferentContraction.lean:126:13: error(lean.unknownIdentifier): Unknown constant `RHGaloisRun113.degree_mem_of_different_le_map`
