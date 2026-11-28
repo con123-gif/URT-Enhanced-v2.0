@@ -1,0 +1,32 @@
+{
+  "Filling.Fits.exists_translate_finrank_comap_le": {
+    "exit": 0,
+    "nodes": 121744,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "Filling.raw_linkEnergy_fixingSet_run110": {
+    "exit": 0,
+    "nodes": 118444,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Filling.energy_fixingSet_le_run110": {
+    "exit": 0,
+    "nodes": 120292,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "Filling.sum_le_of_positive_type_run110": {
+    "exit": 0,
+    "nodes": 120602,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "Filling.Fits.exists_translate_finrank_comap_le_run110": {
+    "exit": 0,
+    "nodes": 121745,
+    "missing": 0,
+    "log": "audit-4.json"
+  }
+}

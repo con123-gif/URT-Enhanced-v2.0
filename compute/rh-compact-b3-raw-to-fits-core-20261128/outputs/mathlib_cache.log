@@ -1,0 +1,73 @@
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision '56a005855ea17e0b0958f73ec801ae140b0a1679' from https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '56a005855ea17e0b0958f73ec801ae140b0a1679'
+info: plausible: materializing new dependency
+info: plausible: fetching revision 'dfa4f38190d07c37e315953e08b90fe2d95b3c24' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'dfa4f38190d07c37e315953e08b90fe2d95b3c24'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision 'd6b4c7be5be75ec4917c873ac50c756dc1436372' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'd6b4c7be5be75ec4917c873ac50c756dc1436372'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision 'a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision 'df72b022e558978a1c50264cfc4d7fec86fa8e04' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision 'df72b022e558978a1c50264cfc4d7fec86fa8e04'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '4a174c490d8707121c4a9290800489f105d85e07' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '4a174c490d8707121c4a9290800489f105d85e07'
+info: Qq: materializing new dependency
+info: Qq: fetching revision 'dce0ad79c486cb1fb504af04f953c3466b0c6db8' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'dce0ad79c486cb1fb504af04f953c3466b0c6db8'
+info: batteries: materializing new dependency
+info: batteries: fetching revision '66e469188fe07963e5cf666c7d4433f45b8131c5' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '66e469188fe07963e5cf666c7d4433f45b8131c5'
+info: Cli: materializing new dependency
+info: Cli: fetching revision 'c24fe6078c630e89b489bffe59b3e20ac30d12c8' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'c24fe6078c630e89b489bffe59b3e20ac30d12c8'
+✔ [1/5] Built Cache.Cli (280ms)
+✔ [4/12] Built Cache.Lean (377ms)
+✔ [5/12] Built Cache.Env (317ms)
+✔ [6/12] Built Batteries.Tactic.OpenPrivate (883ms)
+✔ [7/12] Built Cache.Infra (368ms)
+✔ [9/42] Built Cache.Location (446ms)
+✔ [10/42] Built Cache.Cli:c.o (189ms)
+✔ [11/42] Built Cache.Lean:c.o (184ms)
+✔ [12/42] Built Cache.IO (1.4s)
+✔ [13/42] Built Cache.Env:c.o (168ms)
+✔ [14/42] Built Cache.Infra:c.o (188ms)
+✔ [15/42] Built Cache.Location:c.o (249ms)
+✔ [16/42] Built Batteries.Tactic.OpenPrivate:c.o (1.2s)
+✔ [17/42] Built Cache.Hashing (592ms)
+✔ [18/42] Built Cache.Hashing:c.o (573ms)
+✔ [19/42] Built Cache.IO:c.o (1.7s)
+✔ [20/42] Built Cache.Requests (1.6s)
+✔ [21/42] Built Cache.Marker (373ms)
+✔ [22/42] Built Cache.Marker:c.o (148ms)
+✔ [23/42] Built Cache.Upload.Curl (385ms)
+✔ [24/42] Built Cache.Upload.Rclone (420ms)
+✔ [25/42] Built Cache.Query (481ms)
+✔ [26/42] Built Cache.Upload.Curl:c.o (198ms)
+✔ [27/42] Built Cache.Upload.Rclone:c.o (254ms)
+✔ [28/42] Built Cache.Query:c.o (281ms)
+✔ [29/42] Built Cache.Requests:c.o (2.7s)
+✔ [30/42] Built Cache.Upload.Azure (380ms)
+✔ [31/42] Built Cache.Upload.S3 (490ms)
+✔ [32/42] Built Cache.Upload.Azure:c.o (197ms)
+✔ [33/42] Built Cache.Warning (542ms)
+✔ [34/42] Built Cache.Upload.S3:c.o (321ms)
+✔ [35/42] Built Cache.Warning:c.o (334ms)
+✔ [36/42] Built Cache.Upload.Defs (358ms)
+✔ [37/42] Built Cache.Upload.Defs:c.o (176ms)
+✔ [38/42] Built Cache.Upload (325ms)
+✔ [39/42] Built Cache.Upload:c.o (135ms)
+✔ [40/42] Built Cache.Main (847ms)
+✔ [41/42] Built Cache.Main:c.o (991ms)
+✔ [42/42] Built cache:exe (631ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 9031 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/9031 = 0%, 73 KB/s]Downloaded: 139 file(s) [attempted 139/9031 = 1%, 3012 KB/s]Downloaded: 305 file(s) [attempted 305/9031 = 3%, 647 KB/s]Downloaded: 448 file(s) [attempted 448/9031 = 4%, 1721 KB/s]Downloaded: 631 file(s) [attempted 631/9031 = 6%, 9213 KB/s]Downloaded: 806 file(s) [attempted 806/9031 = 8%, 1579 KB/s]Downloaded: 995 file(s) [attempted 995/9031 = 11%, 2416 KB/s]Downloaded: 1159 file(s) [attempted 1159/9031 = 12%, 3431 KB/s]Downloaded: 1293 file(s) [attempted 1293/9031 = 14%, 1130 KB/s]Downloaded: 1431 file(s) [attempted 1431/9031 = 15%, 1355 KB/s]Downloaded: 1621 file(s) [attempted 1621/9031 = 17%, 531 KB/s]Downloaded: 1778 file(s) [attempted 1778/9031 = 19%, 970 KB/s]Downloaded: 1921 file(s) [attempted 1921/9031 = 21%, 2541 KB/s]Downloaded: 2078 file(s) [attempted 2078/9031 = 23%, 186 KB/s]Downloaded: 2219 file(s) [attempted 2219/9031 = 24%, 167 KB/s]Downloaded: 2367 file(s) [attempted 2367/9031 = 26%, 1013 KB/s]Downloaded: 2520 file(s) [attempted 2520/9031 = 27%, 12080 KB/s]Downloaded: 2626 file(s) [attempted 2626/9031 = 29%, 1571 KB/s]Downloaded: 2765 file(s) [attempted 2765/9031 = 30%, 1372 KB/s]Downloaded: 2943 file(s) [attempted 2943/9031 = 32%, 3767 KB/s]Downloaded: 3147 file(s) [attempted 3147/9031 = 34%, 332 KB/s]Downloaded: 3325 file(s) [attempted 3325/9031 = 36%, 1656 KB/s]Downloaded: 3489 file(s) [attempted 3489/9031 = 38%, 1769 KB/s]Downloaded: 3661 file(s) [attempted 3661/9031 = 40%, 3994 KB/s]Downloaded: 3822 file(s) [attempted 3822/9031 = 42%, 157 KB/s]Downloaded: 3950 file(s) [attempted 3950/9031 = 43%, 4193 KB/s]Downloaded: 4066 file(s) [attempted 4066/9031 = 45%, 7385 KB/s]Downloaded: 4251 file(s) [attempted 4251/9031 = 47%, 1639 KB/s]Downloaded: 4452 file(s) [attempted 4452/9031 = 49%, 4168 KB/s]Downloaded: 4615 file(s) [attempted 4615/9031 = 51%, 1702 KB/s]Downloaded: 4776 file(s) [attempted 4776/9031 = 52%, 2254 KB/s]Downloaded: 4960 file(s) [attempted 4960/9031 = 54%, 246 KB/s]Downloaded: 5147 file(s) [attempted 5147/9031 = 56%, 580 KB/s]Downloaded: 5313 file(s) [attempted 5313/9031 = 58%, 702 KB/s]Downloaded: 5450 file(s) [attempted 5450/9031 = 60%, 3256 KB/s]Downloaded: 5636 file(s) [attempted 5636/9031 = 62%, 756 KB/s]Downloaded: 5800 file(s) [attempted 5800/9031 = 64%, 1716 KB/s]Downloaded: 5968 file(s) [attempted 5968/9031 = 66%, 4386 KB/s]Downloaded: 6130 file(s) [attempted 6130/9031 = 67%, 575 KB/s]Downloaded: 6294 file(s) [attempted 6294/9031 = 69%, 379 KB/s]Downloaded: 6428 file(s) [attempted 6428/9031 = 71%, 1638 KB/s]Downloaded: 6577 file(s) [attempted 6577/9031 = 72%, 373 KB/s]Downloaded: 6750 file(s) [attempted 6750/9031 = 74%, 1161 KB/s]Downloaded: 6862 file(s) [attempted 6862/9031 = 75%, 2477 KB/s]Downloaded: 7003 file(s) [attempted 7003/9031 = 77%, 659 KB/s]Downloaded: 7158 file(s) [attempted 7158/9031 = 79%, 6479 KB/s]Downloaded: 7323 file(s) [attempted 7323/9031 = 81%, 959 KB/s]Downloaded: 7483 file(s) [attempted 7483/9031 = 82%, 1914 KB/s]Downloaded: 7649 file(s) [attempted 7649/9031 = 84%, 3556 KB/s]Downloaded: 7849 file(s) [attempted 7849/9031 = 86%, 4717 KB/s]Downloaded: 8031 file(s) [attempted 8031/9031 = 88%, 7019 KB/s]Downloaded: 8193 file(s) [attempted 8193/9031 = 90%, 2534 KB/s]Downloaded: 8325 file(s) [attempted 8325/9031 = 92%, 501 KB/s]Downloaded: 8502 file(s) [attempted 8502/9031 = 94%, 3285 KB/s]Downloaded: 8657 file(s) [attempted 8657/9031 = 95%, 555 KB/s]Downloaded: 8834 file(s) [attempted 8834/9031 = 97%, 4133 KB/s]Downloaded: 9031 file(s) [attempted 9031/9031 = 100%, 4133 KB/s]
+Still decompressing downloaded files...
+Decompressed 9031 file(s)
+Already decompressed 9031 file(s)

@@ -1,0 +1,56 @@
+{
+  "roots": [
+    "Filling.Fits.exists_translate_finrank_comap_le",
+    "Filling.raw_linkEnergy_fixingSet_run110",
+    "Filling.energy_fixingSet_le_run110",
+    "Filling.sum_le_of_positive_type_run110",
+    "Filling.Fits.exists_translate_finrank_comap_le_run110"
+  ],
+  "nodes": 121791,
+  "edges": 4053610,
+  "missing": 0,
+  "mask_histogram": {
+    "31": 118425,
+    "29": 1846,
+    "25": 293,
+    "17": 1134,
+    "1": 46,
+    "30": 19,
+    "28": 2,
+    "24": 17,
+    "16": 9
+  },
+  "per_root": {
+    "Filling.Fits.exists_translate_finrank_comap_le": {
+      "exit": 0,
+      "nodes": 121744,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Filling.raw_linkEnergy_fixingSet_run110": {
+      "exit": 0,
+      "nodes": 118444,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Filling.energy_fixingSet_le_run110": {
+      "exit": 0,
+      "nodes": 120292,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Filling.sum_le_of_positive_type_run110": {
+      "exit": 0,
+      "nodes": 120602,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Filling.Fits.exists_translate_finrank_comap_le_run110": {
+      "exit": 0,
+      "nodes": 121745,
+      "missing": 0,
+      "log": "audit-4.json"
+    }
+  },
+  "naive_repeated_nodes": 602827
+}

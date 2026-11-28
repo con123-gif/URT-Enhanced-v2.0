@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "Filling.raw_linkEnergy_fixingSet_run110:present": true,
+    "Filling.energy_fixingSet_le_run110:present": true,
+    "Filling.sum_le_of_positive_type_run110:present": true,
+    "Filling.Fits.exists_translate_finrank_comap_le_run110:present": true,
+    "Filling.sieve:present": true,
+    "Filling.IsFillingLevel.sum_blocks_le_topKernel:present": true,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem:present": true,
+    "Filling.energy_le_of_linkEnergy_le:present": true,
+    "Filling.energy_fixingSet_le:absent": true,
+    "Filling.sum_le_of_positive_type:absent": true,
+    "Filling.Fits.exists_translate_finrank_comap_le:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "Filling.Fits.exists_translate_finrank_comap_le:root": true,
+    "Filling.raw_linkEnergy_fixingSet_run110:root": true,
+    "Filling.energy_fixingSet_le_run110:root": true,
+    "Filling.sum_le_of_positive_type_run110:root": true,
+    "Filling.Fits.exists_translate_finrank_comap_le_run110:root": true
+  },
+  "masks": {
+    "Filling.IsFillingLevel.exists_finite_sieveSystem": 31,
+    "Filling.sieve": 31,
+    "Filling.energy_le_of_linkEnergy_le": 29,
+    "Filling.energy_fixingSet_le": 1,
+    "Filling.sum_le_of_positive_type": 1,
+    "Filling.raw_linkEnergy_fixingSet_run110": 30,
+    "Filling.Fits.exists_translate_finrank_comap_le": 1,
+    "New.grh": 0,
+    "Filling.energy_fixingSet_le_run110": 28,
+    "Filling.IsFillingLevel.sum_blocks_le_topKernel": 31,
+    "riemannHypothesis": 0,
+    "Filling.sum_le_of_positive_type_run110": 24,
+    "Filling.Fits.exists_translate_finrank_comap_le_run110": 16
+  },
+  "scope": "local Fits caller only; raw and crude suppliers retained, no terminal or human proof closure",
+  "human_assembly_verified": false
+}
