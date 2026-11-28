@@ -63,7 +63,11 @@ lemma Data.urt_level_normalized_tail_rounding_bounds {P} (D : Data P) :
     0 < J - s ∧ J - M ≤ J - s ∧ J - s < J - M + 2 := by
   dsimp
   apply urt_normalized_tail_rounding_bounds
-  · have hm : (0 : ℝ) < D.m := by positivity
+  · have hm_eq : (D.m : ℝ) = 2 * (D.ϱ : ℝ) + 2 := by
+      exact_mod_cast D.m_eq_two_mul_varrho_add_two
+    have hm : (0 : ℝ) < D.m := by
+      rw [hm_eq]
+      positivity
     have hf : (0 : ℝ) < D.f := HasLogBound.pos D
     have hb : (0 : ℝ) < D.b := HasLogBound.pos D
     exact mul_pos (mul_pos hm hf) hb
