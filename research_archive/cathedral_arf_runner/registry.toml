@@ -4033,3 +4033,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT kernel lane; dynamic URT actual diagnostic backtracking"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-finite-nonzero-join-20261128"
+question = "RUN111: join accepted finite C1/C2 run 46174290770 with direct nonvanishing terminal run 46177165622. Use exact accepted source blobs and retained authenticated workspace. Kernel check five proof-only edge transports through terminal, no added axioms, six-root strict graph and old/new supplier masks. Keep quantitative factorisation, original A/B and all prior receipts. No independent human RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN111_URT_FINITE_NONZERO_JOIN.py --out {out}"
+timeout_minutes = 320
+requested_by = "Interactive URT lightning; actual native joint receipts"
+claim = "independent"
