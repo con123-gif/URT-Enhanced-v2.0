@@ -1,0 +1,80 @@
+{
+  "roots": [
+    "Columns.hasType_markOperator",
+    "Columns.hasType_markOperator_run55",
+    "Data.IsMarked.hasType_markOperator",
+    "Data.IsMarked.hasType_markOperator_run57",
+    "Data.IsMarked.hasType_prod_markOperator_pow",
+    "Data.IsMarked.hasType_prod_markOperator_pow_run57",
+    "Data.exists_indexDvd_Bmu_divisible",
+    "Data.exists_indexDvd_Bmu_divisible_run57"
+  ],
+  "nodes": 131780,
+  "edges": 4476746,
+  "missing": 0,
+  "mask_histogram": {
+    "255": 126551,
+    "85": 23,
+    "170": 24,
+    "252": 163,
+    "84": 1,
+    "168": 1,
+    "240": 26,
+    "80": 1,
+    "160": 1,
+    "192": 4987,
+    "64": 1,
+    "128": 1
+  },
+  "per_root": {
+    "Columns.hasType_markOperator": {
+      "exit": 0,
+      "nodes": 126574,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Columns.hasType_markOperator_run55": {
+      "exit": 0,
+      "nodes": 126575,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.IsMarked.hasType_markOperator": {
+      "exit": 0,
+      "nodes": 126738,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.IsMarked.hasType_markOperator_run57": {
+      "exit": 0,
+      "nodes": 126739,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Data.IsMarked.hasType_prod_markOperator_pow": {
+      "exit": 0,
+      "nodes": 126765,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Data.IsMarked.hasType_prod_markOperator_pow_run57": {
+      "exit": 0,
+      "nodes": 126766,
+      "missing": 0,
+      "log": "audit-5.json"
+    },
+    "Data.exists_indexDvd_Bmu_divisible": {
+      "exit": 0,
+      "nodes": 131753,
+      "missing": 0,
+      "log": "audit-6.json"
+    },
+    "Data.exists_indexDvd_Bmu_divisible_run57": {
+      "exit": 0,
+      "nodes": 131754,
+      "missing": 0,
+      "log": "audit-7.json"
+    }
+  },
+  "naive_repeated_nodes": 1023664
+}

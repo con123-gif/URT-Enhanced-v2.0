@@ -1,0 +1,21 @@
+{
+  "original_source_blob": "ccae44b8b21d1bface80bc3c8b10370a48c8ea48",
+  "audit_blob": "cdef56739a434142ff7e986bf9f48fa7cffc9f2a",
+  "negative_controls_rejected": 14,
+  "attempts": [
+    {
+      "label": "lake_options",
+      "source_blob": "d71783e30967c3ace6f549f870e3454b793d90d3",
+      "compiler_result": {
+        "returncode": 0,
+        "seconds": 33.09,
+        "log": "run85_lake_options.log"
+      }
+    }
+  ],
+  "statement_bridge_checked": false,
+  "full_RH_replay": false,
+  "selected": "lake_options",
+  "source_blob": "d71783e30967c3ace6f549f870e3454b793d90d3",
+  "object_sha256": "38aecd141ca20ec1784f66010ececc22f60a79f6354122ab1e1bbc78736b29f9"
+}

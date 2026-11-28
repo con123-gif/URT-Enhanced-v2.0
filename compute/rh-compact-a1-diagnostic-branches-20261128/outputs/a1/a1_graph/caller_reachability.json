@@ -1,0 +1,30 @@
+{
+  "watched": {
+    "Columns.hasType_markOperator": 85,
+    "kernelRun54_local_double_integral": 170,
+    "Columns.hasType_markOperator_run55": 170,
+    "Data.IsMarked.hasType_markOperator": 84,
+    "Data.IsMarked.hasType_markOperator_run57": 168,
+    "Data.IsMarked.hasType_prod_markOperator_pow": 80,
+    "Data.IsMarked.hasType_prod_markOperator_pow_run57": 160,
+    "Data.exists_indexDvd_Bmu_divisible": 64,
+    "Data.exists_indexDvd_Bmu_divisible_run57": 128
+  },
+  "new_supplier_paths": {
+    "Columns.hasType_markOperator_run55": true,
+    "Data.IsMarked.hasType_markOperator_run57": true,
+    "Data.IsMarked.hasType_prod_markOperator_pow_run57": true,
+    "Data.exists_indexDvd_Bmu_divisible_run57": true,
+    "kernelRun54_local_double_integral": true
+  },
+  "retained_old_targets": {
+    "Columns.hasType_markOperator": [],
+    "Data.IsMarked.hasType_markOperator": [],
+    "Data.IsMarked.hasType_prod_markOperator_pow": [],
+    "Data.exists_indexDvd_Bmu_divisible": []
+  },
+  "all_new_paths_present": true,
+  "all_old_targets_absent_locally": true,
+  "global_dependency_deletion": false,
+  "full_RH_replay": false
+}

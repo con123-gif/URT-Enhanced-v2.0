@@ -1,0 +1,113 @@
+{
+  "actualRoots": [
+    {
+      "root": "Columns.hasType_markOperator",
+      "kind": "no-drop",
+      "scan": {
+        "visited": 2000,
+        "values": 1720,
+        "noValue": 280,
+        "axioms": 3,
+        "missing": 0,
+        "pending": 1061
+      },
+      "nativeGuardMarker": "no-drop"
+    },
+    {
+      "root": "Columns.hasType_markOperator_run55",
+      "kind": "no-drop",
+      "scan": {
+        "visited": 2000,
+        "values": 1720,
+        "noValue": 280,
+        "axioms": 3,
+        "missing": 0,
+        "pending": 1065
+      },
+      "nativeGuardMarker": "no-drop"
+    },
+    {
+      "root": "Data.IsMarked.hasType_markOperator",
+      "kind": "no-drop",
+      "scan": {
+        "visited": 2000,
+        "values": 1596,
+        "noValue": 404,
+        "axioms": 3,
+        "missing": 0,
+        "pending": 759
+      },
+      "nativeGuardMarker": "no-drop"
+    },
+    {
+      "root": "Data.IsMarked.hasType_markOperator_run57",
+      "kind": "no-drop",
+      "scan": {
+        "visited": 2000,
+        "values": 1596,
+        "noValue": 404,
+        "axioms": 3,
+        "missing": 0,
+        "pending": 759
+      },
+      "nativeGuardMarker": "no-drop"
+    },
+    {
+      "root": "Data.IsMarked.hasType_prod_markOperator_pow",
+      "kind": "no-drop",
+      "scan": {
+        "visited": 2000,
+        "values": 1567,
+        "noValue": 433,
+        "axioms": 3,
+        "missing": 0,
+        "pending": 498
+      },
+      "nativeGuardMarker": "no-drop"
+    },
+    {
+      "root": "Data.IsMarked.hasType_prod_markOperator_pow_run57",
+      "kind": "no-drop",
+      "scan": {
+        "visited": 2000,
+        "values": 1567,
+        "noValue": 433,
+        "axioms": 3,
+        "missing": 0,
+        "pending": 498
+      },
+      "nativeGuardMarker": "no-drop"
+    },
+    {
+      "root": "Data.exists_indexDvd_Bmu_divisible",
+      "kind": "no-drop",
+      "scan": {
+        "visited": 2000,
+        "values": 1609,
+        "noValue": 391,
+        "axioms": 3,
+        "missing": 0,
+        "pending": 577
+      },
+      "nativeGuardMarker": "no-drop"
+    },
+    {
+      "root": "Data.exists_indexDvd_Bmu_divisible_run57",
+      "kind": "no-drop",
+      "scan": {
+        "visited": 2000,
+        "values": 1609,
+        "noValue": 391,
+        "axioms": 3,
+        "missing": 0,
+        "pending": 577
+      },
+      "nativeGuardMarker": "no-drop"
+    }
+  ],
+  "completeScans": 0,
+  "guardMarkersComplete": true,
+  "logOnly": true,
+  "nativeVerified": false,
+  "fullRHReplay": false
+}

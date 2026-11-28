@@ -1,0 +1,10 @@
+{
+  "source_blob": "0b809db534349fdf6b5d179365a6045f28d7dc7c",
+  "candidate_blob": "cdef56739a434142ff7e986bf9f48fa7cffc9f2a",
+  "static_controls_rejected": 4,
+  "cache_verified": true,
+  "native_verified": true,
+  "graph_and_prune_complete": true,
+  "full_RH_replay": false,
+  "combined_accepted": true
+}

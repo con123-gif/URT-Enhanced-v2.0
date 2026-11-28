@@ -1,0 +1,11 @@
+{
+  "scope": "repaired A1 only",
+  "native_verified": true,
+  "graph_and_prune_complete": true,
+  "full_RH_replay": false,
+  "graph_step": {
+    "returncode": 0,
+    "seconds": 257.66,
+    "log": "a1_graph_driver.log"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "compact": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "roots": [
+    "Columns.hasType_markOperator",
+    "Columns.hasType_markOperator_run55",
+    "Data.IsMarked.hasType_markOperator",
+    "Data.IsMarked.hasType_markOperator_run57",
+    "Data.IsMarked.hasType_prod_markOperator_pow",
+    "Data.IsMarked.hasType_prod_markOperator_pow_run57",
+    "Data.exists_indexDvd_Bmu_divisible",
+    "Data.exists_indexDvd_Bmu_divisible_run57"
+  ],
+  "full_RH_replay": false,
+  "graph_audited": true,
+  "prune_executed": true,
+  "object_reused_from_leaf": true,
+  "object_compile": {
+    "returncode": 0,
+    "seconds": 6.88,
+    "log": "a1_transport.log"
+  },
+  "objects": [
+    {
+      "name": "MarkedTransportRun57.olean",
+      "sha256": "c5701caa56f97212904e4dd055c8c59697ba9c28bedb64bf77c0d9a70e23d499"
+    }
+  ],
+  "graph_source_blob": "64c15ee9e01e7dfd36ff9579ca75a6ee656dbac2",
+  "graph_compile": {
+    "returncode": 0,
+    "seconds": 107.5,
+    "log": "graph.log"
+  },
+  "new_paths_present": true,
+  "guard_prepare": {
+    "returncode": 0,
+    "seconds": 0.06,
+    "log": "guard_prepare.log"
+  },
+  "prune_result": {
+    "returncode": 0,
+    "seconds": 24.06,
+    "log": "scan_prune.log"
+  },
+  "guard_audit": {
+    "returncode": 0,
+    "seconds": 0.06,
+    "log": "guard_audit.json"
+  },
+  "guarded_prune_accepted": true,
+  "bounded_scan_pending": {
+    "Columns.hasType_markOperator": 1061,
+    "Columns.hasType_markOperator_run55": 1065,
+    "Data.IsMarked.hasType_markOperator": 759,
+    "Data.IsMarked.hasType_markOperator_run57": 759,
+    "Data.IsMarked.hasType_prod_markOperator_pow": 498,
+    "Data.IsMarked.hasType_prod_markOperator_pow_run57": 498,
+    "Data.exists_indexDvd_Bmu_divisible": 577,
+    "Data.exists_indexDvd_Bmu_divisible_run57": 577
+  }
+}

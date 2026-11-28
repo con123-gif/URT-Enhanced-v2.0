@@ -1,0 +1,64 @@
+PRUNED RHPruneUnused: 4 -> 2 binders; original bridge checked
+PRUNED RHPruneDependent: 3 -> 2 binders; original bridge checked
+NO_BINDER_REDUCTION RHPruneNoDrop
+ROOT_SCAN root=RHPruneUnusedReduced visited=1 values=1 noValue=0 axioms=0 missing=0 pending=0
+'RHPruneUnusedReduced' does not depend on any axioms
+'RHPruneUnusedReduced.original' does not depend on any axioms
+'RHPruneDependentReduced' does not depend on any axioms
+'RHPruneDependentReduced.original' does not depend on any axioms
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Columns.hasType_markOperator visited=2000 values=1720 noValue=280 axioms=3 missing=0 pending=1061
+NO_BINDER_REDUCTION Columns.hasType_markOperator
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Columns.hasType_markOperator_run55 visited=2000 values=1720 noValue=280 axioms=3 missing=0 pending=1065
+NO_BINDER_REDUCTION Columns.hasType_markOperator_run55
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.IsMarked.hasType_markOperator visited=2000 values=1596 noValue=404 axioms=3 missing=0 pending=759
+NO_BINDER_REDUCTION Data.IsMarked.hasType_markOperator
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.IsMarked.hasType_markOperator_run57 visited=2000 values=1596 noValue=404 axioms=3 missing=0 pending=759
+NO_BINDER_REDUCTION Data.IsMarked.hasType_markOperator_run57
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.IsMarked.hasType_prod_markOperator_pow visited=2000 values=1567 noValue=433 axioms=3 missing=0 pending=498
+NO_BINDER_REDUCTION Data.IsMarked.hasType_prod_markOperator_pow
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.IsMarked.hasType_prod_markOperator_pow_run57 visited=2000 values=1567 noValue=433 axioms=3 missing=0 pending=498
+NO_BINDER_REDUCTION Data.IsMarked.hasType_prod_markOperator_pow_run57
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.exists_indexDvd_Bmu_divisible visited=2000 values=1609 noValue=391 axioms=3 missing=0 pending=577
+NO_BINDER_REDUCTION Data.exists_indexDvd_Bmu_divisible
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.exists_indexDvd_Bmu_divisible_run57 visited=2000 values=1609 noValue=391 axioms=3 missing=0 pending=577
+NO_BINDER_REDUCTION Data.exists_indexDvd_Bmu_divisible_run57
+A1_RUN68_AXIOMS|Columns.hasType_markOperator|[propext, Classical.choice, Quot.sound]
+A1_RUN68_GUARD|Columns.hasType_markOperator|no-drop
+A1_RUN68_AXIOMS|Columns.hasType_markOperator_run55|[propext, Classical.choice, Quot.sound]
+A1_RUN68_GUARD|Columns.hasType_markOperator_run55|no-drop
+A1_RUN68_AXIOMS|Data.IsMarked.hasType_markOperator|[propext, Classical.choice, Quot.sound]
+A1_RUN68_GUARD|Data.IsMarked.hasType_markOperator|no-drop
+A1_RUN68_AXIOMS|Data.IsMarked.hasType_markOperator_run57|[propext, Classical.choice, Quot.sound]
+A1_RUN68_GUARD|Data.IsMarked.hasType_markOperator_run57|no-drop
+A1_RUN68_AXIOMS|Data.IsMarked.hasType_prod_markOperator_pow|[propext, Classical.choice, Quot.sound]
+A1_RUN68_GUARD|Data.IsMarked.hasType_prod_markOperator_pow|no-drop
+A1_RUN68_AXIOMS|Data.IsMarked.hasType_prod_markOperator_pow_run57|[propext, Classical.choice, Quot.sound]
+A1_RUN68_GUARD|Data.IsMarked.hasType_prod_markOperator_pow_run57|no-drop
+A1_RUN68_AXIOMS|Data.exists_indexDvd_Bmu_divisible|[propext, Classical.choice, Quot.sound]
+A1_RUN68_GUARD|Data.exists_indexDvd_Bmu_divisible|no-drop
+A1_RUN68_AXIOMS|Data.exists_indexDvd_Bmu_divisible_run57|[propext, Classical.choice, Quot.sound]
+A1_RUN68_GUARD|Data.exists_indexDvd_Bmu_divisible_run57|no-drop

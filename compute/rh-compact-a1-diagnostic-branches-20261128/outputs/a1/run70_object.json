@@ -1,0 +1,12 @@
+{
+  "candidate_blob": "cdef56739a434142ff7e986bf9f48fa7cffc9f2a",
+  "native_compile_returncode": 0,
+  "log_sha256": "3873749c7cda4c35117314336d3c5814f60a03236fc32e7f719c27000739aa3a",
+  "objects": {
+    "MarkedTransportRun57.olean": {
+      "sha256": "c5701caa56f97212904e4dd055c8c59697ba9c28bedb64bf77c0d9a70e23d499",
+      "bytes": 3552384
+    }
+  },
+  "full_RH_replay": false
+}

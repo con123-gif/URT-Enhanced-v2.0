@@ -1,0 +1,50 @@
+{
+  "Columns.hasType_markOperator": {
+    "exit": 0,
+    "nodes": 126574,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "Columns.hasType_markOperator_run55": {
+    "exit": 0,
+    "nodes": 126575,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.IsMarked.hasType_markOperator": {
+    "exit": 0,
+    "nodes": 126738,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "Data.IsMarked.hasType_markOperator_run57": {
+    "exit": 0,
+    "nodes": 126739,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "Data.IsMarked.hasType_prod_markOperator_pow": {
+    "exit": 0,
+    "nodes": 126765,
+    "missing": 0,
+    "log": "audit-4.json"
+  },
+  "Data.IsMarked.hasType_prod_markOperator_pow_run57": {
+    "exit": 0,
+    "nodes": 126766,
+    "missing": 0,
+    "log": "audit-5.json"
+  },
+  "Data.exists_indexDvd_Bmu_divisible": {
+    "exit": 0,
+    "nodes": 131753,
+    "missing": 0,
+    "log": "audit-6.json"
+  },
+  "Data.exists_indexDvd_Bmu_divisible_run57": {
+    "exit": 0,
+    "nodes": 131754,
+    "missing": 0,
+    "log": "audit-7.json"
+  }
+}
