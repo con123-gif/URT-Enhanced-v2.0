@@ -1,0 +1,17 @@
+{
+  "omitted_absent_package_dirs": [
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean"
+  ],
+  "retained": [
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean",
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean",
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean",
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean",
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/tmp/c1-95-ujd2si1e/grh/grh-compact/.lake/build/lib/lean",
+    "/tmp/c1-95-ujd2si1e/lean-4.35.0-linux/lib/lean"
+  ]
+}

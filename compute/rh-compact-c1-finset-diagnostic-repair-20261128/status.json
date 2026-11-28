@@ -1,0 +1,113 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: first failed phase: run93",
+  "returncode": 1,
+  "wall_s": 154.12,
+  "tail": "RUN102 three reversible qualifications, nine negative controls; repaired blob 1fb1b9013462ff0a8124f81b16187d8dae5f3d2d\n2 positive controls, 5 negative controls; filesystem only, no Lean execution\nTraceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN102_C1_FINSET_DIAGNOSTIC_REPAIR.py\", line 104, in <module>\n    if __name__=='__main__': main()\n                             ^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN102_C1_FINSET_DIAGNOSTIC_REPAIR.py\", line 102, in main\n    boot.main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py\", line 170, in main\n    run(\"run93\",[sys.executable,DRIVER,\"--artifact\",art,\"--compact-root\",root,\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py\", line 129, in run\n    require(rc==0, \"first failed phase: \"+label)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py\", line 65, in require\n    raise RuntimeError(msg)\nRuntimeError: first failed phase: run93\n",
+  "id": "rh-compact-c1-finset-diagnostic-repair-20261128",
+  "question": "Repair actual run 46143730317 finite_prime_weighted ambiguity by explicit Finset qualification; retain all five roots, eight axiom checks, exact source and caller guards and failed receipts. Reuse authenticated RUN99 cache path. No cold source build, Main or RH closure.",
+  "requested_by": "GPT Galois lane; continuation directive 2026-11-27",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN102_C1_FINSET_DIAGNOSTIC_REPAIR.py --out {out}",
+  "utc": "2026-11-28T14:38:11Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "adcaa389a6e8881ce1d92e0e3bf06e2cd5bda4c5",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46155395176",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 1874,
+      "sha256": "f4f98d8bcdb3d84c54d82d1324aa5ac669690107a911de89f0b590216c69cdd1"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 938,
+      "sha256": "812f6d4d5de0f9eac93f3c115c84b9a7a55795752c2dffb7cbd9f2e2a47686ac"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 9449,
+      "sha256": "fe6d698ed74313e43436f7af04204ec425df463e65540ea88b6c0182a5cf674b"
+    },
+    {
+      "path": "run93/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean",
+      "bytes": 13383,
+      "sha256": "e0345d1322861f2537e41beeb86d256c385646925710aeb52f9f6dd517e96ee6"
+    },
+    {
+      "path": "run93/compile.log",
+      "bytes": 1326,
+      "sha256": "c57c2ed676df4029fa1f01a428b16f7fb2915a74a6009468bcb572ba73e1050a"
+    },
+    {
+      "path": "run93/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "0242a90193b555f4db13137ea73cdff4c771deaa12f088ddccf192e2c35aec0a"
+    },
+    {
+      "path": "run93/graph.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run93/path_repair.json",
+      "bytes": 974,
+      "sha256": "2a8aeef573a959a65c1bb6617d3cccfdb560d05c6a7a3443522b901c46032866"
+    },
+    {
+      "path": "run93/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run93/run93_receipt.json",
+      "bytes": 2139,
+      "sha256": "bb91791799b646d88cbb1bc58f68a4922d0e4ce4b0ed1c261e318e8d79c926fd"
+    },
+    {
+      "path": "run93.log",
+      "bytes": 2607,
+      "sha256": "ca2c34a5a20773d8e3ee97499db0834d92ee70a505d699819e2b17853b699d71"
+    },
+    {
+      "path": "run95.json",
+      "bytes": 1623,
+      "sha256": "f209744308f62d19a6f0cac6d4801bf96b4a9aa839a8b48fdaf2936f043685b7"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": [
+    {
+      "path": "run93/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.olean",
+      "bytes": 6027912,
+      "sha256": "fb6567031c2be88c0b681eb930b140ae1e072023ce34f9a4958078d5c1f6badc"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "candidate": "1fb1b9013462ff0a8124f81b16187d8dae5f3d2d",
+  "original_candidate": "850241aa06d82ee40d67b304db42c052e22ad862",
+  "peer": "fc1b4358908e084085f15e5f1a0cd9328232ffa1",
+  "roots": [
+    "exists_isFitFamily",
+    "c2_exists_isFitFamily",
+    "fit_budget_finite_run92",
+    "exists_isFitFamily_finite_late_run92",
+    "exists_isFitFamily_finite_fused_run92"
+  ],
+  "new_Lean_execution": true,
+  "all_requested_checks_ok": false,
+  "human_assembly_verified": false,
+  "full_RH_replay": false,
+  "steps": {
+    "restore_original": {
+      "returncode": 0,
+      "seconds": 4.18,
+      "log": "restore_original.log"
+    },
+    "compile": {
+      "returncode": 0,
+      "seconds": 28.54,
+      "log": "compile.log",
+      "axioms": {
+        "RHGaloisRun92.finite_weighted_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RHGaloisRun92.finite_prime_weighted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RHGaloisRun92.log_le_half_of_two_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RHGaloisRun92.finite_prime_log_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fit_budget_finite_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exists_isFitFamily_finite_late_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exists_isFitFamily_finite_fused_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "c2_exists_isFitFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "marker_observed": true,
+      "object_sha256": "fb6567031c2be88c0b681eb930b140ae1e072023ce34f9a4958078d5c1f6badc"
+    }
+  },
+  "artifact_module_objects_authenticated": 13,
+  "failure": "[Errno 13] Permission denied: '/tmp/c1-95-ujd2si1e/artifact/c2_value_family/earlier/native_exporter/native_graph'"
+}
