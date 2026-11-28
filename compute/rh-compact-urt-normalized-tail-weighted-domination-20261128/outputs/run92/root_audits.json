@@ -1,0 +1,26 @@
+{
+  "urt_floor_four_sub_ceil_three_nonneg": {
+    "exit": 0,
+    "nodes": 7196,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "urt_normalized_tail_le_unnormalized": {
+    "exit": 0,
+    "nodes": 7316,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.urt_level_normalized_tail_le_unnormalized": {
+    "exit": 0,
+    "nodes": 122450,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "urt_normalized_weighted_cap_on": {
+    "exit": 0,
+    "nodes": 7632,
+    "missing": 0,
+    "log": "audit-3.json"
+  }
+}

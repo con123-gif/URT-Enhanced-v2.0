@@ -1,0 +1,3 @@
+RUN119_UNIFORM_SCALAR_BUDGET_OBSTRUCTION_GUARDS_OK
+'Data.urt_uniform_scalar_exponent_gt_level_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_uniform_scalar_cap_not_budget_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
