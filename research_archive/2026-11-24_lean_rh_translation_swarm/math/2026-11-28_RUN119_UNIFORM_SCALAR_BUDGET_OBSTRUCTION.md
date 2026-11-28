@@ -54,10 +54,12 @@ aggregation must remain.  No determinant prefix is retired.
 - Lean source: `2026-11-28_RUN119_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.lean`
   repaired Git blob `82583a96d6f447e5ce7f9a1375156f1f2eaced79`
   (initial failed-diagnostic blob `6c864ef9fb80a810baa77b0206fbcf08ec03343a`).
-- Runner: `RUN119_URT_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.py`
-  (Git blob `1c8481b84b67354f9a24c200b97225742ccdc94c`).
-- Queue commit: `e51ecd2db8b0302dcc56ce33dbbdc3309bd06d47`.
-- Actions run: `46193063822`, job `141128085678`.
+- Runner: `RUN119_URT_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.py`, repaired
+  Git blob `4d7ab7c27a4fc23e10ce8127355743cba7c0b903`.
+- Initial queue commit: `e51ecd2db8b0302dcc56ce33dbbdc3309bd06d47`.
+- Rounded-scale repair commit: `cec9c62b7dec80107a26085b7d5f85603730cede`;
+  replay-registration commit: `4f117cc915a09abdd3ad63b574fe8509b0605acd`.
+- Failed diagnostic replay: Actions `46193063822`, job `141128085678`.
 - First replay verdict: **ERROR, not PASS**.  Actions `46193063822`, job
   `141128085678`, reached the RUN119 compiler.  It exposed that the initial
   draft incorrectly treated real `b` as natural and imported the unavailable
@@ -65,6 +67,22 @@ aggregation must remain.  No determinant prefix is retired.
   `b7fd68881e946533cdc07136413a9074acfc1f92`.  The repair uses the actual
   compact `Data.roundUp_mem_Icc` inequality and retains the same mathematical
   obstruction.
+- Repaired replay: **PASS**, Actions `46193752550`, job `141130227928`,
+  actual job exit `0`, wall time `350.21s`, artifact `15282951932`, artifact
+  ZIP SHA-256
+  `c1fab2713e52a47cc23ce7a58e588d4278c59d5f04a51a4a49203723af9e41c5`.
+- Exact compiled object SHA-256:
+  `3ad85cdb5086e7595dfc350e895e3186ac0560c3e5cbfc3c28307f7969bfcf0c`.
+- Both selected theorems print exactly the standard axiom set
+  `propext`, `Classical.choice`, `Quot.sound`; compiler-log Git blob
+  `081b6c512f552823564370f1b62a54457f15db45`.
+- Independent constructor audits: exits `0`, `missing=0`, no `sorryAx`, no
+  unsafe/partial nodes.  The union has `122438` nodes and `3930772` edges;
+  context-bound merging reduced `244875` naive repeated nodes to `122438`.
+- Required dependencies `Data.m_eq_two_mul_varrho_add_two` and
+  `Data.roundUp_mem_Icc` are present in both root masks; `New.grh`,
+  `riemannHypothesis`, `star_inequality`, and `Data.integral_forms_long` are
+  absent.  Full RH replay and human assembly remain false.
 
 ## Failed route preserved
 
@@ -76,9 +94,9 @@ context.
 
 ## RESUME HERE
 
-Replay the source-faithful rounded-scale repair.  If accepted, record the
-exact compiler/axiom/constructor-graph receipt and backtrack to the shortest
-coordinate-sensitive aggregate adapter from
-`Data.exists_indexDvd_fourierOp_pow` into the RUN116 index interface.  If it
-fails, repair only the observed diagnostic and replay; do not weaken the
-statement or import an RH target.
+Backtrack to the shortest coordinate-sensitive aggregate adapter from
+`Data.exists_indexDvd_fourierOp_pow` into the RUN116 index interface.  Reuse
+the determinant/index tableau-weight sum already consumed by
+`Data.exists_indexDvd_Bmu_divisible`; do not rescan the now-closed uniform
+scalar state, do not weaken the native loss budget, and do not retire the
+determinant prefix until a replacement and terminal dependency audit pass.
