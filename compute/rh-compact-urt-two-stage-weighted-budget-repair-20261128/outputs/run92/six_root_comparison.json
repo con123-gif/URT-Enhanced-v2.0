@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "RHMathRun115TwoStageBudget.weighted_cap_on:present": true,
+    "RHMathRun115TwoStageBudget.two_stage_total_budget:present": true,
+    "RHMathRun115TwoStageBudget.aggregate_two_stage_budget:present": true,
+    "New.grh:absent": true,
+    "star_inequality:absent": true,
+    "riemannHypothesis:absent": true,
+    "RHMathRun115TwoStageBudget.weighted_cap_on:root": true,
+    "RHMathRun115TwoStageBudget.weighted_cap_all:root": true,
+    "RHMathRun115TwoStageBudget.two_stage_total_budget:root": true,
+    "RHMathRun115TwoStageBudget.nonnegative_weight_is_necessary:root": true,
+    "RHMathRun115TwoStageBudget.aggregate_two_stage_budget:root": true
+  },
+  "masks": {
+    "RHMathRun115TwoStageBudget.weighted_cap_on": 19,
+    "star_inequality": 0,
+    "RHMathRun115TwoStageBudget.two_stage_total_budget": 20,
+    "RHMathRun115TwoStageBudget.aggregate_two_stage_budget": 16,
+    "New.grh": 0,
+    "riemannHypothesis": 0,
+    "RHMathRun115TwoStageBudget.weighted_cap_all": 2,
+    "RHMathRun115TwoStageBudget.nonnegative_weight_is_necessary": 8
+  },
+  "scope": "weighted scalar aggregation only; RUN112 repair, hybrid existence, terminal and human RH closure remain open",
+  "human_assembly_verified": false
+}

@@ -1,0 +1,6 @@
+RUN115_TWO_STAGE_BUDGET_GUARDS_OK
+'RHMathRun115TwoStageBudget.weighted_cap_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHMathRun115TwoStageBudget.weighted_cap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHMathRun115TwoStageBudget.two_stage_total_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHMathRun115TwoStageBudget.aggregate_two_stage_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHMathRun115TwoStageBudget.nonnegative_weight_is_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

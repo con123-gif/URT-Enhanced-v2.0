@@ -1,0 +1,56 @@
+{
+  "roots": [
+    "RHMathRun115TwoStageBudget.weighted_cap_on",
+    "RHMathRun115TwoStageBudget.weighted_cap_all",
+    "RHMathRun115TwoStageBudget.two_stage_total_budget",
+    "RHMathRun115TwoStageBudget.nonnegative_weight_is_necessary",
+    "RHMathRun115TwoStageBudget.aggregate_two_stage_budget"
+  ],
+  "nodes": 7579,
+  "edges": 121930,
+  "missing": 0,
+  "mask_histogram": {
+    "31": 6139,
+    "27": 259,
+    "23": 17,
+    "19": 57,
+    "2": 1,
+    "20": 7,
+    "28": 1,
+    "8": 1097,
+    "16": 1
+  },
+  "per_root": {
+    "RHMathRun115TwoStageBudget.weighted_cap_on": {
+      "exit": 0,
+      "nodes": 6472,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "RHMathRun115TwoStageBudget.weighted_cap_all": {
+      "exit": 0,
+      "nodes": 6473,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "RHMathRun115TwoStageBudget.two_stage_total_budget": {
+      "exit": 0,
+      "nodes": 6164,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "RHMathRun115TwoStageBudget.nonnegative_weight_is_necessary": {
+      "exit": 0,
+      "nodes": 7496,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "RHMathRun115TwoStageBudget.aggregate_two_stage_budget": {
+      "exit": 0,
+      "nodes": 6481,
+      "missing": 0,
+      "log": "audit-4.json"
+    }
+  },
+  "naive_repeated_nodes": 33086
+}
