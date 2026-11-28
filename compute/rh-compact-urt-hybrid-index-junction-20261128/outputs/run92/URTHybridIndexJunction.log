@@ -1,0 +1,20 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTHybridIndexJunction/URTHybridIndexJunction.lean:43:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `W ?a✝ ?a✝¹` is a value of type
+  ↥embValRing
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTHybridIndexJunction/URTHybridIndexJunction.lean:47:4: error: Type mismatch: After simplification, term
+  mul_le_mul hu hv (Real.exp_nonneg (-f l)) (norm_nonneg (PadicPlace.ιₚ ↑u.det))
+ has type
+  rexp (-e l) * rexp (-f l) ≤ ‖PadicPlace.ιₚ ↑u.det‖ * ‖PadicPlace.ιₚ ↑v.det‖
+but is expected to have type
+  rexp (-f l) * rexp (-e l) ≤ ‖PadicPlace.ιₚ ↑u.det‖ * ‖PadicPlace.ιₚ ↑v.det‖
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTHybridIndexJunction/URTHybridIndexJunction.lean:82:11: error: Ambiguous term
+  det_smul
+Possible interpretations:
+  LinearMap.det_smul : ∀ (c : ?m.147) (f : ?m.145 →ₗ[?m.147] ?m.145),
+    LinearMap.det (c • f) = c ^ Module.finrank ?m.147 ?m.145 * LinearMap.det f
+  
+  Matrix.det_smul : ∀ (A : Matrix ?m.145 ?m.145 ?m.148) (c : ?m.148), (c • A).det = c ^ Fintype.card ?m.145 * A.det
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTHybridIndexJunction/URTHybridIndexJunction.lean:132:0: error: URT_HYBRID unexpected axiom Data.urt_indexLe_join
+'Data.urt_indexLe_join' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.urt_indexLe_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_indexLe_two_stage' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.urt_star_from_index_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
