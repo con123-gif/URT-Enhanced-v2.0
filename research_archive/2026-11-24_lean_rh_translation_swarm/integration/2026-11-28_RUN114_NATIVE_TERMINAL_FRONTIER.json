@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-28",
+  "lane": "integration",
+  "result": "Accepted alternate native terminal baseline integrated into sole live spine and ledger; human obligations preserved.",
+  "source": {
+    "pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "lean": "4.35.0",
+    "statement_blob": "1cd1bce93344065936b2b392b23306254e0785ef",
+    "main_blob": "198ed5bf26aa294898931e0649bc2b88f1389f65"
+  },
+  "receipt": {
+    "state": "8cf590a71ded71a5ebd00fbdea29d6fa45c39427",
+    "run": 46167991747,
+    "status_blob": "b79fa2f7645c9a43ba4568bea712d13dbb1a847c",
+    "result_blob": "a8b088f03046dd180861e4427697af3b38b1697a",
+    "terminal_blob": "d37774def985d483a16867f2a034044b61da829c",
+    "comparison_blob": "5bd15b64a5b166d36a60433f6058b9c767e68722",
+    "terminal_nodes": 207825,
+    "terminal_edges": 8747620,
+    "union_nodes": 207835,
+    "union_edges": 8753140,
+    "terminal_bit": 32,
+    "retained": [
+      "run91_squared_star_inequality",
+      "Data.run90_squared_witness_integral_forms_long",
+      "Data.exists_family_covolumeSq_le",
+      "Data.heightLe_volume_rows",
+      "Data.heightLe_volume_ratio_sq",
+      "Data.finrank_rows_ne_zero",
+      "Data.remainder_eq",
+      "exists_data",
+      "IsPolar.exists_window_sub_mul_le",
+      "entireL_ne_zero_of_primeError_le",
+      "urt_native_primeError",
+      "urt_native_right_half",
+      "urt_native_reflection"
+    ],
+    "excluded": [
+      "New.grh",
+      "New.zeta_zeros_on_line",
+      "star_inequality",
+      "riemannHypothesis",
+      "riemannZeta_eq_zero_re",
+      "run91_original_star_control"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "frontier": {
+    "native_terminal": "KERNEL_AND_GRAPH_ACCEPTED",
+    "human_assembly": "OPEN",
+    "original_main_replay": "NOT_PERFORMED_IN_RUN109",
+    "explicit_mathlib_bridge": "PREPARED_BY_AUDIT",
+    "human_open": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "native_suppliers": "original upstream proofs consumed; not missing Lean proofs",
+    "next_joint_replay": "404 at inspection; existing registered job, do not duplicate"
+  },
+  "peer": {
+    "audit": "894ed1b3c1bc8e8634556114525dcd46724a66cd",
+    "trace": "e6f4d2d9ab54c9180b8471b9586d4e2404a1d465",
+    "joint_queue": "b8050e53acf75e0bb44cd23b5be0aa5157b5f11f",
+    "joint_cut": "0eaa00207a47ddc527c1ad8499ac710f68c7ee53"
+  },
+  "checks": {
+    "performed": "connector JS verified exact published status, scope, terminal audit, 13 retained and 6 excluded terminal mask memberships, exact one-occurrence live text transformations",
+    "new_native_execution": false,
+    "new_raw_graph_traversal": false,
+    "new_URT_benchmark": false
+  },
+  "preserved_previous_spine_blob": "4cf51182430d4eb527a76c329ef1269d7fe6dc34",
+  "preserved_previous_ledger_blob": "579ecc1cafdb28eae7d1c97565700c571dfa7484",
+  "previous_resume": "## RESUME HERE — editor, 28 November (direct native caller)\n\nInspect actual published RUN109 receipt under compute/rh-compact-urt-native-endpoint-join-20261128/outputs/run92/ (run92_squared_star_results.json and six_root_comparison.json), including exact terminal graph masks and all original A/B/C suppliers, before claiming joined kernel/graph acceptance. If no receipt, continue with the existing shared job; do not launch a duplicate. Require absence of the original Main/RH/star roots, standard axioms, and complete constructor-inclusive graph. The human reconstruction still needs the actual A/B/C mathematical suppliers, not just successful upstream-dependent assembly; keep their ledger entries OPEN. No native rh_scan/prune/reduce/auto/frontier execution in this editorial turn; exact source comparison only. HANDOFF TO integration / kernel / audit.\n",
+  "resume_here": "Inspect existing eleven-root C1/C2 joint replay receipt; if accepted, integrate its actual changed caller reachability, otherwise repair first actual diagnostic within assigned lane."
+}
