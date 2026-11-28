@@ -25,23 +25,23 @@ run_cmd do
       `urt_native_primeError, `urt_nonzero_primeError),
     (`urt_native_zeta_line, `urt_nonzero_zeta_line,
       `urt_native_right_half, `urt_nonzero_right_half)]
-  for (old, fresh, from, to) in stages do
-    let a ← getConstInfo from
-    let b ← getConstInfo to
+  for (old, fresh, oldSupplier, newSupplier) in stages do
+    let a ← getConstInfo oldSupplier
+    let b ← getConstInfo newSupplier
     let same ← Elab.Command.liftTermElabM do Meta.isDefEq a.type b.type
     unless same && a.levelParams == b.levelParams do
-      throwError "URT_NONZERO_JOIN supplier type mismatch {from} {to}"
+      throwError "URT_NONZERO_JOIN supplier type mismatch {oldSupplier} {newSupplier}"
     let info ← getConstInfo old
     let some value := info.value? (allowOpaque := true) |
       throwError "URT_NONZERO_JOIN missing body {old}"
-    unless value.getUsedConstants.contains from do
-      throwError "URT_NONZERO_JOIN missing old edge {old} {from}"
+    unless value.getUsedConstants.contains oldSupplier do
+      throwError "URT_NONZERO_JOIN missing old edge {old} {oldSupplier}"
     let revised := value.replace fun e =>
       match e with
-      | .const n us => if n == from then some (.const to us) else none
+      | .const n us => if n == oldSupplier then some (.const newSupplier us) else none
       | _ => none
-    unless revised.getUsedConstants.contains to &&
-      !revised.getUsedConstants.contains from do
+    unless revised.getUsedConstants.contains newSupplier &&
+      !revised.getUsedConstants.contains oldSupplier do
       throwError "URT_NONZERO_JOIN edge guard failed {fresh}"
     Elab.Command.liftCoreM <| Lean.addDecl (.thmDecl {
       name := fresh, levelParams := info.levelParams, type := info.type,
