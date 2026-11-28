@@ -4060,3 +4060,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "Interactive URT lightning; common-family junction"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-two-stage-weighted-budget-20261128"
+question = "RUN115: kernel-check the exact nonnegative weighted scalar aggregation and two-stage k*x cancellation that join RUN112's pointwise premise to RUN113's block index. Preserve the actual RUN112 compiler failure and all original branches; require five roots, direct helper retention, standard axioms and RH-shortcut absence. This does not repair RUN112, prove hybrid existence, or close RH."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN115_URT_TWO_STAGE_WEIGHTED_BUDGET.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; dynamic URT backtrack after actual RUN112 diagnostic"
+claim = "independent"
