@@ -4276,3 +4276,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT Galois lane; dynamic URT generalized trace-ideal contraction"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-normalized-tail-weighted-domination-20261128"
+question = "RUN121 least-resistance scalar-budget junction: stage accepted RUN115/RUN119/RUN120 unchanged; use native M=mfb>=1 to prove floor(4M)-ceil(3M)>=0, strengthen the normalized exponent to J-s<=J, specialize at actual compact Data, and compose pointwise domination with RUN115 weighted_cap_on. Check four roots, standard axioms, context-sensitive union and RH-shortcut absence. SAME-q transport, nested family, determinant prefix and terminal remain open; no RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN121_URT_NORMALIZED_TAIL_WEIGHTED_DOMINATION.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; dynamic URT normalized weighted domination"
+claim = "independent"
