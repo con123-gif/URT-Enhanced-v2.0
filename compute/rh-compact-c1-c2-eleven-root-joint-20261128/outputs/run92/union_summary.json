@@ -1,0 +1,111 @@
+{
+  "roots": [
+    "exists_isFitFamily",
+    "c2_exists_isFitFamily",
+    "fit_budget_finite_run92",
+    "exists_isFitFamily_finite_late_run92",
+    "exists_isFitFamily_finite_fused_run92",
+    "Data.integral_forms_long",
+    "Data.run90_squared_witness_integral_forms_long",
+    "Data.run103_finite_integral_forms_long",
+    "run91_original_star_control",
+    "run91_squared_star_inequality",
+    "run103_finite_squared_star"
+  ],
+  "nodes": 206933,
+  "edges": 8699353,
+  "missing": 0,
+  "mask_histogram": {
+    "2043": 68703,
+    "2047": 124473,
+    "867": 15,
+    "2025": 100,
+    "289": 1,
+    "297": 3,
+    "1746": 73,
+    "578": 1,
+    "2044": 1,
+    "1180": 12,
+    "1176": 10,
+    "8": 1,
+    "1168": 1,
+    "2016": 10774,
+    "288": 5,
+    "1728": 7,
+    "576": 1,
+    "1152": 1,
+    "1792": 2748,
+    "256": 1,
+    "512": 1,
+    "1024": 1
+  },
+  "per_root": {
+    "exists_isFitFamily": {
+      "exit": 0,
+      "nodes": 193295,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "c2_exists_isFitFamily": {
+      "exit": 0,
+      "nodes": 193265,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "fit_budget_finite_run92": {
+      "exit": 0,
+      "nodes": 124486,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "exists_isFitFamily_finite_late_run92": {
+      "exit": 0,
+      "nodes": 193303,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "exists_isFitFamily_finite_fused_run92": {
+      "exit": 0,
+      "nodes": 193273,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Data.integral_forms_long": {
+      "exit": 0,
+      "nodes": 204075,
+      "missing": 0,
+      "log": "audit-5.json"
+    },
+    "Data.run90_squared_witness_integral_forms_long": {
+      "exit": 0,
+      "nodes": 204148,
+      "missing": 0,
+      "log": "audit-6.json"
+    },
+    "Data.run103_finite_integral_forms_long": {
+      "exit": 0,
+      "nodes": 204155,
+      "missing": 0,
+      "log": "audit-7.json"
+    },
+    "run91_original_star_control": {
+      "exit": 0,
+      "nodes": 206824,
+      "missing": 0,
+      "log": "audit-8.json"
+    },
+    "run91_squared_star_inequality": {
+      "exit": 0,
+      "nodes": 206897,
+      "missing": 0,
+      "log": "audit-9.json"
+    },
+    "run103_finite_squared_star": {
+      "exit": 0,
+      "nodes": 206904,
+      "missing": 0,
+      "log": "audit-10.json"
+    }
+  },
+  "naive_repeated_nodes": 2130625
+}

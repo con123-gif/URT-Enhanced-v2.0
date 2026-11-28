@@ -1,0 +1,12 @@
+{
+  "raw_name": "eleven_root_graph.jsonl",
+  "raw_bytes": 583796778,
+  "raw_sha256": "b6704ed99d9a9998c712131c2a4d2e390a49eee886fd99e78634646f180cc8bd",
+  "archive_name": "eleven_root_graph.jsonl.gz",
+  "archive_bytes": 47940058,
+  "archive_sha256": "17990d5cf63b29db8e8909f6e39584c2c2d7d63bfeb59562854a456b0c8d411a",
+  "decompressed_sha256_verified": true,
+  "raw_removed_after_verification": true,
+  "projection_input": "same bytes in read-only seekable memory; independent verifier unchanged",
+  "full_RH_replay": false
+}
