@@ -4095,3 +4095,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; dynamic URT actual RUN113 compiler diagnostic repair"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-hybrid-index-diagnostic-repair2-20261128"
+question = "RUN116 second diagnostic replay after Actions run 46187812941: preserve its actual error and replace the failed explicit rw of a nested coerced product by the original successful simp normalization plus mul_comm. The local-let determinant and Matrix.det_smul repairs remain unchanged. Kernel-check the same four theorem statements and six-root graph; no RUN112, hybrid existence or RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN116_URT_HYBRID_INDEX_DIAGNOSTIC_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; backtrack from actual RUN116 coerced-product diagnostic"
+claim = "independent"

@@ -16,7 +16,7 @@ def main():
         path="math/2026-11-28_RUN116_HYBRID_INDEX_DIAGNOSTIC_REPAIR.lean",
         module="URTHybridIndexDiagnosticRepair",
         guard="RUN116_HYBRID_INDEX_REPAIR_GUARDS_OK",
-        sha="a92a746380a2052686021c3074986c3207be1cb5",
+        sha="c6ca847357c5bb9db54507afaa646ea1910213b7",
         probes=["Data.urt_indexLe_join", "Data.urt_indexLe_scalar",
                 "Data.urt_indexLe_two_stage", "Data.urt_star_from_index_budget"])]
     q.ROOTS = ["run91_squared_star_inequality", "Data.urt_star_from_index_budget",

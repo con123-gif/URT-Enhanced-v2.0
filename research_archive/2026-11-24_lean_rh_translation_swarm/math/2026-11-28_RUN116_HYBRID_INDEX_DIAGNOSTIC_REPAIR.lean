@@ -37,14 +37,11 @@ lemma Data.urt_indexLe_join {P} {D : Data P} {n k : ℕ}
   let W : Matrix (Fin (n+k)) (Fin (n+k)) embValRing :=
     A.submatrix E.symm E.symm
   have hdet : W.det = u.det * v.det := by
-    simp [W, A, det_fromBlocks_zero₂₁]
+    simp [W, A]
   have hW : (- (e l + f l)).exp ≤ ‖ιₚ W.det‖ := by
-    rw [hdet, map_mul, norm_mul]
-    calc
-      (- (e l + f l)).exp = (-e l).exp * (-f l).exp := by
-        rw [neg_add, exp_add]
-      _ ≤ ‖ιₚ u.det‖ * ‖ιₚ v.det‖ :=
-        mul_le_mul hu hv (Real.exp_nonneg _) (norm_nonneg _)
+    rw [hdet]
+    simpa [neg_add, exp_add, map_mul, norm_mul, mul_comm] using
+      mul_le_mul hu hv (Real.exp_nonneg _) (norm_nonneg _)
   refine ⟨W, hW, fun i ↦ ?_⟩
   have hsum (j : Fin n ⊕ Fin k) :
       D.Θ ϑ (∑ t : Fin n ⊕ Fin k, A j t • Sum.elim y z t) ∈ integralForms ι := by
