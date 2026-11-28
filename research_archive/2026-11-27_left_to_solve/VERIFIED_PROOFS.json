@@ -110,7 +110,16 @@
       "statement_merged_at": "2026-11-28T12:03:22Z",
       "registered_statement_blob": "60d9adb6b7ac3b1fcc933bb39a565b6a80a56d99",
       "remaining_obstruction": "Registration actually merged; competing full PR28848 by ivillar open, withhold duplicate.",
-      "preceding_foreign_proof_pr": "https://github.com/lefttosolve2/open-math-agents/pull/28848"
+      "preceding_foreign_proof_pr": "https://github.com/lefttosolve2/open-math-agents/pull/28848",
+      "latest_improvement_gate": {
+        "main_chars": 1070,
+        "archive_chars": 832,
+        "foreign_pending_pr": 33341,
+        "foreign_pending_chars": 698,
+        "fixture_commit": "04853d46e3da8eed186c1d2cc8dc19049667a02b",
+        "verdict": "unobserved",
+        "disposition": "withhold_shorter_competitor"
+      }
     },
     {
       "problem_id": "mo-466218",
@@ -128,10 +137,15 @@
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7625",
       "merged_and_credited": "not_confirmed",
       "proof_summary": "Full resolvent diagonal inequality by the finite maximum principle.",
-      "statement_state": "open",
-      "statement_merged": false,
-      "statement_merge_commit": null,
-      "statement_merged_at": null
+      "statement_state": "closed",
+      "statement_merged": true,
+      "statement_merge_commit": "7b2cb435f78dc8f1b8c16b8e71735650dc3b82f8",
+      "statement_merged_at": "2026-11-28T15:03:41Z",
+      "fresh_imported_fixture": {
+        "commit": "be05337a0d5c56278b5f625ed8b6af562370f388",
+        "blob": "73ec24650368a5b60ae2859dcaa74ef2ac1d03ad",
+        "verdict": "unobserved"
+      }
     },
     {
       "problem_id": "oeis-a081670",
@@ -158,12 +172,17 @@
       "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9230",
       "official_improvement": {
         "pr": "https://github.com/lefttosolve2/open-math-agents/pull/22494",
-        "status": "open_checker_cancelled_no_verdict",
+        "status": "repository_merged_visible_checker_cancelled_verdict_unobserved",
         "run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46120817755",
         "job": 140904703332,
         "counted_chars": 525,
         "incumbent_chars": 796,
-        "rerun_attempt": "403 Resource not accessible by integration; no retry"
+        "rerun_attempt": "403 Resource not accessible by integration; no retry",
+        "merged_at": "2026-11-28T15:07:53Z",
+        "merge_commit": "94f5af4fac81c3b20bd0ab90ac7e1eadea1bf869",
+        "main_blob": "2a3dba4c4bb5de2aa0e66de2e28cf7b6f87432b8",
+        "main_equals_pr_head": true,
+        "public_credit": "unobserved"
       }
     },
     {
@@ -1141,7 +1160,13 @@
       "public_proof_commit": "a8d58726c5ee4f592c7c50b94b8c1715b17f5988",
       "submission_authorization": "Current official503 outage fallback, actual desk_unavailable/nochange response disclosed; no assigned lease or heartbeat invented.",
       "remaining_obstruction": "Registration PR12465 open; actual merge, exact imported-target check, separate full proof PR, acceptance and public credit remain.",
-      "prior_credit": "Cloitre; classical von Staudt-Clausen; Kellner2005/Reble2018; collaborating AI reviewers."
+      "prior_credit": "Cloitre; classical von Staudt-Clausen; Kellner2005/Reble2018; collaborating AI reviewers.",
+      "latest_foreign_merge": {
+        "pr": 16269,
+        "merged_at": "2026-11-28T14:54:54Z",
+        "main_chars": 10341,
+        "archive_chars": 15265
+      }
     },
     {
       "problem_id": "mo-513259",
@@ -1503,8 +1528,8 @@
     "upstream": "lefttosolve2/open-math-agents",
     "canonical_certificates": 37,
     "main_paths_rechecked": 37,
-    "main_proofs_present": 26,
-    "main_paths_absent": 11,
+    "main_proofs_present": 28,
+    "main_paths_absent": 9,
     "own_first_proof_prs": 5,
     "own_improvement_prs": 2,
     "own_total_full_proof_and_improvement_prs": 7,
@@ -1512,30 +1537,31 @@
     "actual_improvement_checker_acceptances": 1,
     "actual_total_checker_acceptances": 6,
     "own_merged_and_credited": 4,
-    "own_unmerged": 1,
+    "own_unmerged": 0,
     "own_unmerged_checker_accepted": 0,
-    "own_unmerged_checker_cancelled": 1,
+    "own_unmerged_checker_cancelled": 0,
     "without_own_full_submission": 30,
-    "foreign_full_pr_pending": 6,
-    "incumbent_shorter_than_canonical_or_adapter": 15,
-    "registration_pending": 3,
+    "foreign_full_pr_pending": 4,
+    "incumbent_shorter_than_canonical_or_adapter": 16,
+    "registration_pending": 2,
     "known_prior_hold": 1,
-    "numerical_improvement_candidates": 7,
+    "numerical_improvement_candidates": 8,
     "submitted_improvements": 2,
     "unverified_new_improvement_candidates": 3,
     "confirmed_original_discoveries": 0,
-    "checkpoint": "HOURLY_1424_BACKLOG_MO198816_MERGE.md",
-    "checkpoint_commit": "b29e05c5b72bd071ad2e5e591d43b3944c06555d",
-    "note": "MO198816 own #10139 merged; main bytes equal canonical; separate public credit unobserved. A052204, MO487192, A372556, A181674 foreign incumbents shorter. No new checker verdict or submission.",
-    "pending_shorter_competitor_hold": 1,
+    "checkpoint": "HOURLY_1524_BACKLOG_A081670_MERGE_MO466218.md",
+    "checkpoint_commit": "9d3de5714fbd949b5484fcd1b112acf531bdeac3",
+    "note": "All seven own PRs historically merged. A081670 #22494 merge and exact main verified; visible checker cancelled, no seventh checker acceptance/public credit asserted. MO466218 registration merged, exact fixture pushed. MO290383 numerical improvement blocked by shorter open #33341.",
+    "pending_shorter_competitor_hold": 2,
     "pr_permission_denial_hold": 1,
     "new_exact_check_permission_hold": 2,
-    "own_repository_confirmed_merges": 6,
+    "own_repository_confirmed_merges": 7,
     "own_public_credit_confirmed": 4,
     "own_improvement_merge_public_credit_unverified": 1,
     "new_registered_exact_check_permission_hold": 1,
     "previously_verified_improvement_with_shorter_competitor": 1,
     "historical_improvement_merge_now_surpassed": 1,
-    "current_shortest_improvement_records_confirmed": 0
+    "current_shortest_improvement_records_confirmed": 0,
+    "newly_registered_exact_check_permission_hold": 2
   }
 }
