@@ -4016,3 +4016,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT kernel lane; dynamic URT exact-context backtrack"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-direct-nonzero-terminal-20261128"
+question = "RUN110: reuse authenticated RUN109-compatible C2 workspace; kernel check direct chain-injectivity C lemma and exact four-declaration star-to-terminal proof-body transport. Audit six roots and both terminal closures; require new nonvanishing edge, old C/star/endpoint absence from revised root, and quantitative factorisation still present through reciprocal height. Compare actual dependency counts. Preserve verified RUN109 and pending C1/C2 join; no independent human RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN110_URT_NONZERO_TERMINAL.py --out {out}"
+timeout_minutes = 320
+requested_by = "Interactive URT lightning; direct verified-endpoint replacement"
+claim = "independent"
