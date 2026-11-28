@@ -4233,3 +4233,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT kernel lane; dynamic URT RUN88 replay and diagnostic backtracking"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-a2-zero-power-domain-repair-20261128"
+question = "Acceleration RUN113: explicitly type Weyl coordinate domain and set to repair actual RUN112 stuck Module R (WeylIndexFam n kappa -> ?m). Exact three original statement guards and seven-root audit unchanged; reuse authenticated cache, no cold build or terminal closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN113_ZERO_POWER_A2_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT acceleration lane; actual native diagnostic"
+claim = "independent"
