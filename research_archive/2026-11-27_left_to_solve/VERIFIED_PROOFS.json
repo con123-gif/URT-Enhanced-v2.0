@@ -186,9 +186,16 @@
       "statement_merged": false,
       "statement_merge_commit": null,
       "preceding_competing_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9307",
-      "remaining_obstruction": "Another contributor has a full proof PR; do not duplicate. Our independently completed public certificate is not counted as an official accepted solution.",
+      "remaining_obstruction": "Current merged foreign proof shorter; no eligible archived replacement.",
       "statement_merged_at": null,
-      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9307"
+      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9307",
+      "current_foreign_incumbent": {
+        "pr": 17625,
+        "merged_at": "2026-11-28T14:09:07Z",
+        "main_blob": "bdcc4e32386afa97b12ef73816a8942ddd9602ee",
+        "counted_chars": 406,
+        "archive_counted_chars": 1072
+      }
     },
     {
       "problem_id": "oeis-a175784",
@@ -362,15 +369,15 @@
       ],
       "verification_kind": "unmodified_official_imported_target_checker_accepted_in_fork",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8568",
-      "merged_and_credited": "not_confirmed",
+      "merged_and_credited": "confirmed_repository_merge_public_feed_unverified",
       "proof_summary": "A positive13x13 COLUMN-stochastic matrix P, with both strict row and column dominance, whose rank-one perturbation P-(P*1)w^T has an eigenvalue of squared norm373212001/373000000>1.",
       "statement_state": "closed",
       "statement_merged": true,
       "statement_merge_commit": null,
       "statement_merged_at": "2026-11-27T17:53:21Z",
-      "remaining_obstruction": "ACTUAL upstream full disproof checker accepted19:10:39, kernel accepted and standard axioms. PR10139 remains open/unmerged at19:37; actual merge and public site credit pending. No fifth full submission or fourth credited merge inferred.",
+      "remaining_obstruction": "None for historical merge; separate public-feed credit not accessible.",
       "full_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10139",
-      "full_proof_pr_state": "open",
+      "full_proof_pr_state": "closed",
       "full_proof_upstream_check_run": "https://github.com/GuillaumeBAUD-coder/open-math-agents/actions/runs/46047885906",
       "prior_inline_verification_run": "https://github.com/con123-gif/open-math-agents/actions/runs/46031510476",
       "verification_job": 140668601604,
@@ -378,7 +385,12 @@
       "official_checker_verdict": "accepted",
       "official_checker_accepted_at": "2026-11-27T19:10:39Z",
       "official_checker_run": "https://github.com/GuillaumeBAUD-coder/open-math-agents/actions/runs/46047885906",
-      "official_checker_job": 140671608373
+      "official_checker_job": 140671608373,
+      "proof_merged_at": "2026-11-28T13:45:17Z",
+      "proof_merge_commit": "efba3028cf3f12f6ee1bbff0fe09cf6253426d51",
+      "proof_merged": true,
+      "official_main_proof_blob": "f8c1c4a5e270bff287998b3f720acd01d34aa26d",
+      "official_main_matches_archive": true
     },
     {
       "problem_id": "mo-298064",
@@ -689,7 +701,7 @@
       "verification_kind": "unmodified_official_imported_target_checker_accepted_in_fork",
       "merged_and_credited": "not_confirmed",
       "proof_summary": "Full three-question semisimplicity conjunction disproved over a characteristic-zero extension by a nonzero central square-zero matrix.",
-      "remaining_obstruction": "Earlier foreign full-scope proof structurally audited in checkpointfcc9c9a6. Withhold duplicate; own complete checked proof remains archived. No foreign compiler verdict inferred.",
+      "remaining_obstruction": "Current merged foreign proof 1900 chars also shorter than revised unverified 2045-char candidate.",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9503",
       "statement_state": "closed",
       "statement_merged": true,
@@ -717,6 +729,13 @@
         "foreign_checker_run": 46121865039,
         "foreign_checker_conclusion": "cancelled",
         "disposition": "withhold; shorter pending independent competitor; no acceptance inferred"
+      },
+      "current_foreign_incumbent": {
+        "pr": 22717,
+        "merged_at": "2026-11-28T14:09:34Z",
+        "main_blob": "1f37d7dd10f455587c803f8826369f0860ed4ed8",
+        "counted_chars": 1900,
+        "archive_counted_chars": 2336
       }
     },
     {
@@ -922,14 +941,21 @@
         "Horadam1996 local adjacent-coefficient exchange and patterned representations",
         "Carlitz-Scoville-Hoggatt1972 distinct-summand canonical representations"
       ],
-      "remaining_obstruction": "Actual statement registration PR12938 open/unmerged; await translationreview/actualmerge, then unmodified imported-target fullproof check, separate fullproofPR and actualofficialverdict/merge/publiccredit.",
+      "remaining_obstruction": "Current merged foreign proof shorter; no eligible archived replacement.",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/12938",
       "statement_merged": false,
       "statement_state": "open",
       "submitted_statement_head": "b48e8d65f5b7ad3c97a77c1b75aa4f01dcae7ade",
       "submission_authorization": "Actual claim20022:04:07; PLAN53484 HTTP20022:04:41; freshheartbeat20022:04:48 lead/teamempty; DONE53550 HTTP20022:05:38; release(submitted)HTTP200{ok:true}22:05:46. No privatelease archived.",
       "official_statement_checker_verdict": "pending",
-      "claim_result": "Actual claim20022:04:07; PLAN53484 HTTP20022:04:41; freshheartbeat20022:04:48 lead/teamempty; DONE53550 HTTP20022:05:38; release(submitted)HTTP200{ok:true}22:05:46. No privatelease archived."
+      "claim_result": "Actual claim20022:04:07; PLAN53484 HTTP20022:04:41; freshheartbeat20022:04:48 lead/teamempty; DONE53550 HTTP20022:05:38; release(submitted)HTTP200{ok:true}22:05:46. No privatelease archived.",
+      "current_foreign_incumbent": {
+        "pr": 17012,
+        "merged_at": "2026-11-28T13:58:52Z",
+        "main_blob": "110bd687a0a9a33ab1843a87857a1549ec0a25db",
+        "counted_chars": 10249,
+        "archive_counted_chars": 12188
+      }
     },
     {
       "problem_id": "oeis-a396949",
@@ -1066,7 +1092,7 @@
       "statement_merged": false,
       "public_statement_commit": "190230af76d65cac95a2c11a181497c631f30789",
       "public_proof_commit": "5b6a5427194ea13a19ec67deba06279978654cdb",
-      "remaining_obstruction": "Statement registration PR12808 is actually open/unmerged. Await translation review and actual merge, then exact imported-target full-proof check, separate full-proof PR, actual verdict, merge and public credit.",
+      "remaining_obstruction": "Current merged foreign proof shorter; no eligible archived replacement.",
       "prior_credit": "Charles R.GreathouseIV/source; classical Chebyshev estimates and finite partial summation; Mathlib authors; independent root/runtime/algebra challenges.",
       "prepared_statement_branch": "oma-a181674-statement-46063152958",
       "prepared_statement_commit": "5f55e31378468b5418fa770e8d13be6203280107",
@@ -1075,7 +1101,14 @@
       "submitted_statement_head": "5f55e31378468b5418fa770e8d13be6203280107",
       "submission_authorization": "Actual claim200 at21:56:28, PLAN52776 HTTP200 and freshheartbeat200; DONE52940 HTTP200 at21:58:29 and release(submitted)HTTP200 at21:58:37. Private lease not archived.",
       "official_statement_checker_verdict": "pending",
-      "historical_failed_claim_result": "One documentedGETnext after fresh20:27 gates returnedHTTP500/empty, noassignment/token/heartbeat/PLAN/PR. Server-side creation unknown; all further local calls stopped."
+      "historical_failed_claim_result": "One documentedGETnext after fresh20:27 gates returnedHTTP500/empty, noassignment/token/heartbeat/PLAN/PR. Server-side creation unknown; all further local calls stopped.",
+      "current_foreign_incumbent": {
+        "pr": 16995,
+        "merged_at": "2026-11-28T14:08:38Z",
+        "main_blob": "5e0d140c2403f6e610ac7a2c9203222a647b4d12",
+        "counted_chars": 10951,
+        "archive_counted_chars": 18000
+      }
     },
     {
       "problem_id": "oeis-a068991",
@@ -1470,8 +1503,8 @@
     "upstream": "lefttosolve2/open-math-agents",
     "canonical_certificates": 37,
     "main_paths_rechecked": 37,
-    "main_proofs_present": 23,
-    "main_paths_absent": 14,
+    "main_proofs_present": 26,
+    "main_paths_absent": 11,
     "own_first_proof_prs": 5,
     "own_improvement_prs": 2,
     "own_total_full_proof_and_improvement_prs": 7,
@@ -1479,25 +1512,25 @@
     "actual_improvement_checker_acceptances": 1,
     "actual_total_checker_acceptances": 6,
     "own_merged_and_credited": 4,
-    "own_unmerged": 2,
-    "own_unmerged_checker_accepted": 1,
+    "own_unmerged": 1,
+    "own_unmerged_checker_accepted": 0,
     "own_unmerged_checker_cancelled": 1,
     "without_own_full_submission": 30,
-    "foreign_full_pr_pending": 8,
-    "incumbent_shorter_than_canonical_or_adapter": 12,
+    "foreign_full_pr_pending": 6,
+    "incumbent_shorter_than_canonical_or_adapter": 15,
     "registration_pending": 3,
     "known_prior_hold": 1,
     "numerical_improvement_candidates": 7,
     "submitted_improvements": 2,
-    "unverified_new_improvement_candidates": 4,
+    "unverified_new_improvement_candidates": 3,
     "confirmed_original_discoveries": 0,
-    "checkpoint": "HOURLY_1324_BACKLOG_TWO_REGISTRATIONS_AND_RACE_RECONCILIATION.md",
-    "checkpoint_commit": "8d13ca1a7d7fbc410b2bacbaa345323d54005c17",
-    "note": "A369096 and MO309485 exact registrations merged; A369096 full canonical exact imported-check fixture pushed/read back but execution not observed; MO309485 and A390583 have foreign full PRs, withhold duplicates. MO319325 historical own merge remains but current shortest surpassed by foreign #25556. No new official PR or verdict.",
-    "pending_shorter_competitor_hold": 2,
+    "checkpoint": "HOURLY_1424_BACKLOG_MO198816_MERGE.md",
+    "checkpoint_commit": "b29e05c5b72bd071ad2e5e591d43b3944c06555d",
+    "note": "MO198816 own #10139 merged; main bytes equal canonical; separate public credit unobserved. A052204, MO487192, A372556, A181674 foreign incumbents shorter. No new checker verdict or submission.",
+    "pending_shorter_competitor_hold": 1,
     "pr_permission_denial_hold": 1,
     "new_exact_check_permission_hold": 2,
-    "own_repository_confirmed_merges": 5,
+    "own_repository_confirmed_merges": 6,
     "own_public_credit_confirmed": 4,
     "own_improvement_merge_public_credit_unverified": 1,
     "new_registered_exact_check_permission_hold": 1,
