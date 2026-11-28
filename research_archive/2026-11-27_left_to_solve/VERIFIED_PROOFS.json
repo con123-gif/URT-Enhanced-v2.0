@@ -28,7 +28,14 @@
       "proof_merge_commit": "4c3981b3cba7fe5345bfb5343dfe75056789d645",
       "proof_merged_at": "2026-11-27T17:05:50Z",
       "genuine_open_status": "unconfirmed_elementary_consequence_of_prior_formulas",
-      "novelty_note": "Source marks exact recurrence conjectural, but it follows by routine elimination from long-known published defining formulas; no first-ever theorem claim."
+      "novelty_note": "Source marks exact recurrence conjectural, but it follows by routine elimination from long-known published defining formulas; no first-ever theorem claim.",
+      "current_foreign_improvement": {
+        "pr": 21769,
+        "merged_at": "2026-11-28T10:46:46Z",
+        "main_blob": "a6cd21c67757fde61be8a5dead9dc6cdcb614e4a",
+        "counted_chars": 323,
+        "first_solve_credit_preserved": true
+      }
     },
     {
       "problem_id": "oeis-a002538",
@@ -562,7 +569,13 @@
       "prepared_full_proof_commit": "47131c6c3c51dc7abd55c715ebde6c8f382f5c77",
       "prior_inline_verification_run": "https://github.com/con123-gif/open-math-agents/actions/runs/46039599862",
       "imported_target_verdict": "accepted",
-      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10994"
+      "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10994",
+      "current_foreign_improvement": {
+        "pr": 20960,
+        "merged_at": "2026-11-28T10:36:19Z",
+        "main_blob": "93a0c7e7a9d7cdd7a08ddcf20b26e1e882e14067",
+        "counted_chars": 2540
+      }
     },
     {
       "problem_id": "mo-319325",
@@ -594,7 +607,7 @@
       "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10756",
       "official_improvement": {
         "pr": "https://github.com/lefttosolve2/open-math-agents/pull/20838",
-        "status": "actual_upstream_kernel_accepted_unmerged",
+        "status": "actual_repository_merge_and_exact_main_bytes_confirmed_public_feed_unverified",
         "run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46112192108",
         "job": 140877978305,
         "accepted_utc": "2026-11-28T07:26:30Z",
@@ -602,7 +615,14 @@
         "incumbent_chars": 5717,
         "artifact_id": 15253294133,
         "artifact_metadata_sha256": "0ff02dbe5d647c9de0f53379ec3c571b688071ca7f9fba3550841eea0de3bd7c",
-        "artifact_bytes_independently_hashed": false
+        "artifact_bytes_independently_hashed": false,
+        "merged_at": "2026-11-28T10:33:00Z",
+        "merge_commit": "d156fbb357088d6f8484b94cab801373e02baf5e",
+        "main_blob": "28ea776ff95f5426078931f24c102eab22e7ab7c",
+        "head": "3e4b9841041b931ad1c1bede16dfe7becd1adf46",
+        "author": "con123-gif",
+        "public_credit": "unverified; conflicting not-merged comment superseded for repository status by actual PR metadata and exact main bytes",
+        "first_solver": "Git-Tim1"
       }
     },
     {
@@ -1375,8 +1395,8 @@
     "actual_improvement_checker_acceptances": 1,
     "actual_total_checker_acceptances": 6,
     "own_merged_and_credited": 4,
-    "own_unmerged": 3,
-    "own_unmerged_checker_accepted": 2,
+    "own_unmerged": 2,
+    "own_unmerged_checker_accepted": 1,
     "own_unmerged_checker_cancelled": 1,
     "without_own_full_submission": 30,
     "foreign_full_pr_pending": 10,
@@ -1387,11 +1407,14 @@
     "submitted_improvements": 2,
     "unverified_new_improvement_candidates": 3,
     "confirmed_original_discoveries": 0,
-    "checkpoint": "HOURLY_1024_BACKLOG_A372561_MERGE_AND_A175784_GCD_COMPRESSION.md",
-    "checkpoint_commit": "60e1ce02df1388a5e4d310cddc6c55e48f1f1726",
-    "note": "Current cumulative totals override older first-proof-only scalar counters. Numeric eligibility alone is not actual Lean acceptance or permission to submit. Canonical archive proof hashes unchanged.",
+    "checkpoint": "HOURLY_1124_BACKLOG_MO319325_IMPROVEMENT_MERGE.md",
+    "checkpoint_commit": "34a1d4210cc783cbb2d3894c9eba165555bf2d80",
+    "note": "37 fresh individual proof path reads. MO319325 actual merge and exact own proof bytes on main verified; public feed inaccessible and contradictory PR comment recorded. A180195 and A383248 foreign shorter replacements. Canonical hashes preserved; numerical eligibility is not kernel verification or permission.",
     "pending_shorter_competitor_hold": 1,
     "pr_permission_denial_hold": 1,
-    "new_exact_check_permission_hold": 1
+    "new_exact_check_permission_hold": 1,
+    "own_repository_confirmed_merges": 5,
+    "own_public_credit_confirmed": 4,
+    "own_improvement_merge_public_credit_unverified": 1
   }
 }
