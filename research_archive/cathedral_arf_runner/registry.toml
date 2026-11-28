@@ -3941,3 +3941,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT Landau lane; continuation directive"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-a2-direct-cut-20261128"
+question = "Distinct direct rank-argument erasure in four A/B callers and three downstream transports (RUN105), not the RUN103 original-type adapter. Reuse accepted ThetaLeafRun92 and authenticated original cache; require exact types, fourteen strict graph roots, separate old/adapter/strengthened leaf masks and native scan/prune. No Main, new axioms or RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN106_A2_DIRECT_CUT_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT theta lane; continuation directive"
+claim = "independent"
