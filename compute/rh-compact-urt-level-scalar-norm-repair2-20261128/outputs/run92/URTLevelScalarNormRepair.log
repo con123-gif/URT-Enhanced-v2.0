@@ -1,0 +1,22 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarNormRepair/URTLevelScalarNormRepair.lean:95:0: warning: automatically included section variable(s) unused in theorem `Data.urt_tableau_weight_sum_le`:
+  [PadicPlace D.N]
+  l
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [PadicPlace D.N] l in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarNormRepair/URTLevelScalarNormRepair.lean:148:10: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarNormRepair/URTLevelScalarNormRepair.lean:129:22: warning: This simp argument is unused:
+  diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, w, D.adeleExtension_map_diagN, weylRep, lastEntry, schur_diagonal, prod_pow_eq_pow_sum, apply_ite,
+    Units.val_mk0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+URT_SCALAR_LEVEL_GUARDS_OK
+'Data.urt_tableau_weight_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_scalar_diag_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_scalar_diag_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_fourier_integral_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_fourier_scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]

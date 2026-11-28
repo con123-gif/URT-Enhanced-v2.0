@@ -1,0 +1,38 @@
+{
+  "Data.exists_indexDvd_fourierOp_pow": {
+    "exit": 0,
+    "nodes": 125074,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "Data.urt_tableau_weight_sum_le": {
+    "exit": 0,
+    "nodes": 122573,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.urt_scalar_diag_gauge": {
+    "exit": 0,
+    "nodes": 123216,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "Data.urt_scalar_diag_integral": {
+    "exit": 0,
+    "nodes": 123556,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "Data.urt_fourier_integral_move": {
+    "exit": 0,
+    "nodes": 123880,
+    "missing": 0,
+    "log": "audit-4.json"
+  },
+  "Data.urt_fourier_scalar_cap": {
+    "exit": 0,
+    "nodes": 123922,
+    "missing": 0,
+    "log": "audit-5.json"
+  }
+}

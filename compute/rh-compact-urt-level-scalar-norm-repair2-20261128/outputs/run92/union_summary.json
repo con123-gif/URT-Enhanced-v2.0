@@ -1,0 +1,66 @@
+{
+  "roots": [
+    "Data.exists_indexDvd_fourierOp_pow",
+    "Data.urt_tableau_weight_sum_le",
+    "Data.urt_scalar_diag_gauge",
+    "Data.urt_scalar_diag_integral",
+    "Data.urt_fourier_integral_move",
+    "Data.urt_fourier_scalar_cap"
+  ],
+  "nodes": 125083,
+  "edges": 4063172,
+  "missing": 0,
+  "mask_histogram": {
+    "63": 122547,
+    "61": 629,
+    "1": 1161,
+    "57": 339,
+    "49": 363,
+    "45": 10,
+    "47": 25,
+    "46": 1,
+    "44": 4,
+    "40": 1,
+    "48": 2,
+    "32": 1
+  },
+  "per_root": {
+    "Data.exists_indexDvd_fourierOp_pow": {
+      "exit": 0,
+      "nodes": 125074,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.urt_tableau_weight_sum_le": {
+      "exit": 0,
+      "nodes": 122573,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.urt_scalar_diag_gauge": {
+      "exit": 0,
+      "nodes": 123216,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.urt_scalar_diag_integral": {
+      "exit": 0,
+      "nodes": 123556,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Data.urt_fourier_integral_move": {
+      "exit": 0,
+      "nodes": 123880,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Data.urt_fourier_scalar_cap": {
+      "exit": 0,
+      "nodes": 123922,
+      "missing": 0,
+      "log": "audit-5.json"
+    }
+  },
+  "naive_repeated_nodes": 742221
+}

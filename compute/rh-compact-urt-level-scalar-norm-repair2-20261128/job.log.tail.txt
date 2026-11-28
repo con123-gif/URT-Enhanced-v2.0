@@ -1,0 +1,1 @@
+5 exact source headers, 4 unchanged non-gauge bodies, 4 rejected controls

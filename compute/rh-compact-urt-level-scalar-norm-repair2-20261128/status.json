@@ -1,0 +1,218 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 388.47,
+  "tail": "5 exact source headers, 4 unchanged non-gauge bodies, 4 rejected controls\n",
+  "id": "rh-compact-urt-level-scalar-norm-repair2-20261128",
+  "question": "RUN118 second replay after run 46190096680: preserve the source-drift guard failure and remove only one trailing blank line that lay beyond the final unchanged theorem body. The mathematical diagnostic repair remains exactly norm_apply_le_norm to norm_le_pi_norm inside urt_scalar_diag_gauge. Recheck five statements, six roots, old determinant control, standard axioms and RH-shortcut absence; no hybrid or RH closure claim.",
+  "requested_by": "GPT MATH lane; exact RUN118 source-guard diagnostic repair",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN118_URT_LEVEL_SCALAR_NORM_REPAIR.py --out {out}",
+  "utc": "2026-11-28T21:21:39Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "9edd48f2a8f1c9266812d4a10310dc078baee425",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46190387839",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 1250,
+      "sha256": "8c998acb26037f216f131454c86649751befe8113a1892fdd56a61d92a86dae2"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 860,
+      "sha256": "39720c37cbf31c4bc6f1cf879d02be19357703711eda2d093f34eec2ec26a050"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 9265,
+      "sha256": "603bc8bdc0bd8d72dee187882ce76b83fb524d849049c0a6c1d5b7f2b39f11a3"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.lean",
+      "bytes": 14337,
+      "sha256": "716a223d2f68fd339a1109ca77d12e9655096d0a87db0084278a0094ad088be7"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.olean",
+      "bytes": 1095520,
+      "sha256": "43b73705c4daa31ccad233793dcd94a0df73ba09ad8f36633f325ea7e6d9bc93"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/URTLevelScalarNormRepair/URTLevelScalarNormRepair.lean",
+      "bytes": 10976,
+      "sha256": "2706a7487d316a2c8f5c694c5a0e048299cf151097991f2306f3d12d051e0142"
+    },
+    {
+      "path": "run92/URTLevelScalarNormRepair/URTLevelScalarNormRepair.olean",
+      "bytes": 767448,
+      "sha256": "d7782ed998f4e4d4e8d53dba0658770cd4d4c559a69e7bb22649437ff3c0a33d"
+    },
+    {
+      "path": "run92/URTLevelScalarNormRepair.log",
+      "bytes": 1689,
+      "sha256": "5d915b0b07c00faceefc51891041bc4f65fc144763bdb284853654b35eaf49c0"
+    },
+    {
+      "path": "run92/audit-0.json",
+      "bytes": 463,
+      "sha256": "64fcaa6a6321c2a4ed0f02f29f05abadcfef942ed1d897c5adf8282e66322393"
+    },
+    {
+      "path": "run92/audit-1.json",
+      "bytes": 463,
+      "sha256": "8fb7f12a52a3d7c774ca6e1d204565ba40843ca1bcb23204d34eded9f602ec87"
+    },
+    {
+      "path": "run92/audit-2.json",
+      "bytes": 463,
+      "sha256": "7d2a6184b32e035054fcea98ce6efb7b97378a1244ee721492bfdb7c411b81fa"
+    },
+    {
+      "path": "run92/audit-3.json",
+      "bytes": 463,
+      "sha256": "6f2fe6fd1a2c95987d7dd8bce09c371ca3fde211edf20e8340b84d5c4e80e70f"
+    },
+    {
+      "path": "run92/audit-4.json",
+      "bytes": 463,
+      "sha256": "20bcddb495d8ddf0acae7c1d84d992ce7016818ed07a5f97990c5c99b6fc235a"
+    },
+    {
+      "path": "run92/audit-5.json",
+      "bytes": 463,
+      "sha256": "036aeab090f54a07461911c11c1ce19673b26dcc0e6206d52585f1755131da0b"
+    },
+    {
+      "path": "run92/extension_download.log",
+      "bytes": 1094,
+      "sha256": "3e9f1c32a924948d44047523916f07933879412af1623c20bc5d243d19ea50c6"
+    },
+    {
+      "path": "run92/extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "run92/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "f043980a8300eb3f2ed6f35c076d20642dd3702f70b9c8c90bc762bf92738a03"
+    },
+    {
+      "path": "run92/fresh_path_audit.json",
+      "bytes": 1801,
+      "sha256": "084480a5293bbe30f151164ce7e527a2dd39867377d1b41ef3c92c48d19098e1"
+    },
+    {
+      "path": "run92/graph.log",
+      "bytes": 22,
+      "sha256": "fd37975ede54dd8e538b48914ad060253a2ea2772c723acf35fb2a0c0402c428"
+    },
+    {
+      "path": "run92/graph_archive_receipt.json",
+      "bytes": 525,
+      "sha256": "7999a9c5a4537b03623949a3032944f8ce5dfbea3b48a9e4889d6267de7389e7"
+    },
+    {
+      "path": "run92/graph_permission_audit.json",
+      "bytes": 168,
+      "sha256": "76fc5315e9553941fccafa446ba3abac79103645d2fbfa3c5bde17300be7b33d"
+    },
+    {
+      "path": "run92/pre_extension_path_audit.json",
+      "bytes": 1801,
+      "sha256": "084480a5293bbe30f151164ce7e527a2dd39867377d1b41ef3c92c48d19098e1"
+    },
+    {
+      "path": "run92/previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "run92/previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run92/root_audits.json",
+      "bytes": 737,
+      "sha256": "448ff4159be368ce9a3e237abedee1dbf5c0516aedc02328e6ec4ef540cbce5e"
+    },
+    {
+      "path": "run92/run92_squared_star_results.json",
+      "bytes": 31243,
+      "sha256": "ec65580736bc1753c6dda55512332432e7ef5a217a160ecf913fccaea4dc4c87"
+    },
+    {
+      "path": "run92/six_root_comparison.json",
+      "bytes": 1965,
+      "sha256": "a259a9f29a3651de3914c24c1a023b96f90721921e6258bc814662c1361296d5"
+    },
+    {
+      "path": "run92/union_summary.json",
+      "bytes": 1356,
+      "sha256": "2886607a6418c396ee5c8aa155a8bf934625b0a409864dca18948feff686f571"
+    },
+    {
+      "path": "run92.log",
+      "bytes": 74,
+      "sha256": "c829e9a5275e388f850cf0227f3b2ce764a86f27a8760ee886bd8b537e068c83"
+    },
+    {
+      "path": "run94.json",
+      "bytes": 1571,
+      "sha256": "14aa727778cba82656b22397989e4598b868951e10d09bfa72b6a2f154b758bc"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": [
+    {
+      "path": "run92/joined_root_graph.jsonl.gz",
+      "bytes": 22185044,
+      "sha256": "a7053ce4e27b9ff93875d6755223553cbc834985c8e6f033abb797ff869f7513"
+    },
+    {
+      "path": "run92/root_membership.jsonl",
+      "bytes": 12135959,
+      "sha256": "f452f525c5a26be4072684b795cf6793d6f7f8715958337676a71d8f435b7c58"
+    }
+  ]
+}
