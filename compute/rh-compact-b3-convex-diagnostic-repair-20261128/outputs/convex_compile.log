@@ -1,0 +1,3 @@
+'PositivityConvexSieve.norm_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositivityConvexSieve.convexSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositivityConvexSieve.commonTopLabels_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
