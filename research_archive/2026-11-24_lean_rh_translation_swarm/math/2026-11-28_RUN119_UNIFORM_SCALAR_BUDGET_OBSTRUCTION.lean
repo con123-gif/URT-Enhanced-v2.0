@@ -12,8 +12,8 @@ the scalar exponent `(j+1) * f * a` restores integrality.  The only source
 consumer uses `j = ϱ+1`, hence the uniform exponent is `(ϱ+2)fa`.  The level
 prime branch of `Data.allowedLoss` has scale `4mfb`.
 
-The admissible-data identities `m=2ϱ+2` and `a=xb`, together with `x≥8`,
-show that the former is *strictly larger* than the latter.  Therefore the
+The admissible-data identity `m=2ϱ+2`, rounded-scale inequality `xb≤a`, and
+`x≥8` show that the former is *strictly larger* than the latter.  Therefore the
 pointwise RUN118 theorem is not a budget-preserving adapter to RUN116's
 scalar `IndexLe` tail.  The determinant/elementary-divisor aggregation may
 not be retired on this route: it exploits dimension and average tableau
@@ -32,33 +32,37 @@ RUN118 is strictly larger than the complete level-prime allowance `4mfb`.
 The common positive factor `f b` is retained, so no asymptotic shorthand is
 used. -/
 lemma Data.urt_uniform_scalar_exponent_gt_level_budget {P} (D : Data P) :
-    (((4 * D.m * D.f * D.b : ℕ) : ℝ) <
-      (((D.ϱ + 2) * D.f * D.a : ℕ) : ℝ)) := by
+    4 * (D.m : ℝ) * D.f * D.b <
+      ((D.ϱ : ℝ) + 2) * D.f * D.a := by
   have hm : (D.m : ℝ) = 2 * (D.ϱ : ℝ) + 2 := by
     exact_mod_cast D.m_eq_two_mul_varrho_add_two
   have hx : (8 : ℝ) ≤ D.x := D.le_of_hasLogBound
   have hf : (0 : ℝ) < D.f := HasLogBound.pos D
   have hb : (0 : ℝ) < D.b := HasLogBound.pos D
+  have ha : D.x * D.b ≤ (D.a : ℝ) := by
+    simpa [Data.a] using
+      (D.roundUp_mem_Icc (F := D.x * D.b)).1
   have hinner : 4 * (D.m : ℝ) < ((D.ϱ : ℝ) + 2) * D.x := by
     rw [hm]
     nlinarith [show (0 : ℝ) ≤ D.ϱ by positivity]
   have hfb : (0 : ℝ) < (D.f : ℝ) * D.b := mul_pos hf hb
   calc
-    (((4 * D.m * D.f * D.b : ℕ) : ℝ)) =
-        (4 * (D.m : ℝ)) * ((D.f : ℝ) * D.b) := by push_cast; ring
+    4 * (D.m : ℝ) * D.f * D.b =
+        (4 * (D.m : ℝ)) * ((D.f : ℝ) * D.b) := by ring
     _ < (((D.ϱ : ℝ) + 2) * D.x) * ((D.f : ℝ) * D.b) :=
       mul_lt_mul_of_pos_right hinner hfb
-    _ = (((D.ϱ + 2) * D.f * D.a : ℕ) : ℝ) := by
-      rw [D.cast_a]
-      push_cast
-      ring
+    _ = (((D.ϱ : ℝ) + 2) * D.f) * (D.x * D.b) := by ring
+    _ ≤ (((D.ϱ : ℝ) + 2) * D.f) * D.a :=
+      mul_le_mul_of_nonneg_left ha (by positivity)
+    _ = ((D.ϱ : ℝ) + 2) * D.f * D.a := by ring
 
 /-- Consequently the budget inequality needed to substitute the uniform
 RUN118 scalar for the source level-prime loss is false on every admissible
 datum. -/
 lemma Data.urt_uniform_scalar_cap_not_budget_preserving {P} (D : Data P) :
-    ¬ (((D.ϱ + 2) * D.f * D.a : ℕ) ≤ 4 * D.m * D.f * D.b) := by
-  exact_mod_cast not_le_of_gt D.urt_uniform_scalar_exponent_gt_level_budget
+    ¬ (((D.ϱ : ℝ) + 2) * D.f * D.a ≤
+      4 * (D.m : ℝ) * D.f * D.b) :=
+  not_le_of_gt D.urt_uniform_scalar_exponent_gt_level_budget
 
 open Lean in
 run_cmd do
@@ -69,7 +73,7 @@ run_cmd do
     let deps := info.value.getUsedConstants
     if n == first then
       unless deps.contains ``Data.m_eq_two_mul_varrho_add_two &&
-          deps.contains ``Data.cast_a do
+          deps.contains ``Data.roundUp_mem_Icc do
         throwError "RUN119 lost exact admissible-data identities in {n}"
     else unless deps.contains first do
       throwError "RUN119 consequence lost the exact obstruction theorem"

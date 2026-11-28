@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 SWARM = HERE.parents[1]
 import RUN108_URT_NATIVE_ENDPOINT_JOIN as q
 
-SOURCE_BLOB = "6c864ef9fb80a810baa77b0206fbcf08ec03343a"
+SOURCE_BLOB = "82583a96d6f447e5ce7f9a1375156f1f2eaced79"
 
 def main():
     source = SWARM / "math/2026-11-28_RUN119_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.lean"
@@ -33,7 +33,7 @@ def main():
     q.ROOTS = probes
     q.REQUIRED = probes + [
         "Data.m_eq_two_mul_varrho_add_two",
-        "Data.cast_a",
+        "Data.roundUp_mem_Icc",
     ]
     q.BANNED = [
         "Data.integral_forms_long",
