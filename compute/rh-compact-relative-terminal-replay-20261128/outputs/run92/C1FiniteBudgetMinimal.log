@@ -1,0 +1,16 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean:147:47: warning: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  prod_le_prod'̵
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/C1FiniteBudgetMinimal/C1FiniteBudgetMinimal.lean:135:2: warning: Unused tactic linter: `clear * - hT` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RUN92_C1_MINIMAL_OK
+'RHGaloisRun92.finite_weighted_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHGaloisRun92.finite_prime_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHGaloisRun92.log_le_half_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHGaloisRun92.finite_prime_log_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fit_budget_finite_run92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_isFitFamily_finite_late_run92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_isFitFamily_finite_fused_run92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'c2_exists_isFitFamily' depends on axioms: [propext, Classical.choice, Quot.sound]

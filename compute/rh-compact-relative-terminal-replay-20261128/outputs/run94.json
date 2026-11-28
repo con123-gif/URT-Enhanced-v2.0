@@ -1,0 +1,50 @@
+{
+  "scope": "C2 squared reciprocal height and actual star",
+  "artifact_verified": true,
+  "native_verified": false,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "c11a0750e7bff99d5307a179091a71564a14a5bbb2585f1303306c89e1d292d9"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "1a2761fcdb131e6ca29d85a4b6a25a741b1764e646303095e704d7212aeb13dd"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "a3de2482cc2ca42603f6aefb41a299fe9d2dd38edcb8edce1d975c162f18f2af"
+    },
+    "run92": {
+      "returncode": 1,
+      "log": "run92.log",
+      "log_sha256": "0ad304123c1a19d75474151b315e0f7eb0f20e199fbf0be8336585a763cf39db"
+    }
+  },
+  "extracted_members": 158,
+  "error": "first failed phase: run92"
+}

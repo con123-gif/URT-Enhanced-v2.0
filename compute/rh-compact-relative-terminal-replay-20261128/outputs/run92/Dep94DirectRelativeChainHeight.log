@@ -1,0 +1,9 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep94DirectRelativeChainHeight/Dep94DirectRelativeChainHeight.lean:230:62: error: Type mismatch
+  le_rfl
+has type
+  ?m.430 ≤ ?m.430
+but is expected to have type
+  ‖x✝.snd (↑‖κ (θ x✝) / κ 1‖ ^ 2)⁻¹‖ ≤ ‖x✝.snd (↑(‖κ (θ x✝) / κ 1‖ ^ 2))⁻¹‖
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep94DirectRelativeChainHeight/Dep94DirectRelativeChainHeight.lean:235:0: error: DEP94 unexpected axiom Data.dep94_relative_height_consumer
+'Data.dep94_split_volume_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.dep94_relative_height_consumer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
