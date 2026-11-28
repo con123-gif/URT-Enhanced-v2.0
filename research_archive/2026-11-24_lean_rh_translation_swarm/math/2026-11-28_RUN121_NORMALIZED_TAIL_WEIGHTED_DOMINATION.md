@@ -77,7 +77,7 @@ banned.
 
 Runner:
 `specialists/character_boxes/RUN121_URT_NORMALIZED_TAIL_WEIGHTED_DOMINATION.py`,
-blob `894338ee589c7a29b416196088b6b7fad94d9034`; local `py_compile` exit `0`.
+repair blob `028dc26c2f989de19c3e03600f613e715046b385`; local `py_compile` exit `0`.
 
 Exact connector-JavaScript integer regression used rational `M=num/den`,
 `1<=den<=50`, `den<=num<=50den`, twelve consecutive integers `J>4M`, and
@@ -87,12 +87,25 @@ verification or an automorphic evaluation.
 
 ## Status
 
-**PREPARED, NOT NATIVE-REPLAYED.**  No RH theorem is imported.  No terminal
-or human proof assembly is claimed.
+**THEOREMS COMPILE; FIRST AGGREGATE REPLAY HAS A GRAPH-GUARD ERROR.** Actions
+`46203122745`, job `141159665778`, compiled all four new declarations; the
+module guard was observed and all four axiom reports are exactly `propext`,
+`Classical.choice`, and `Quot.sound`.  Each independent root audit exited
+`0`, with 7196, 7316, 122450, and 7632 nodes respectively, zero missing,
+zero `sorryAx`, and no unsafe/partial nodes.  The 122452-node union also has
+zero missing references.
+
+The job status is nevertheless `error`: RUN108's `REQUIRED` check is defined
+on the final aggregate root, while the runner incorrectly asked that root to
+contain the separate compact-Data theorem and its two Data-only premises.
+The masks correctly show those names in compact root bit `4`, not aggregate
+root bit `8`; the aggregate correctly contains RUN115 in bit `8`.  Repair
+only the runner's final-root list.  The Lean source and all theorem statements
+remain byte-identical.  No terminal or human proof assembly is claimed.
 
 ## RESUME HERE
 
-Run the authenticated four-root replay.  If accepted, instantiate this
+Replay after the runner-only graph correction.  If accepted, instantiate this
 pointwise domination inside the SAME-q local integrality transport in
 `integration/2026-11-28_COMMON_Q_NORMALIZATION_TRANSPORT.lean`; do not
 re-optimize RUN115 or retire the determinant prefix before the nested-family
