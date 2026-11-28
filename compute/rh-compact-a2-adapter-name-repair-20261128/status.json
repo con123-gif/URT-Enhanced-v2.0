@@ -1,0 +1,9 @@
+{
+  "id": "rh-compact-a2-adapter-name-repair-20261128",
+  "status": "no_result",
+  "detail": "run job produced no result (cancelled, timed out at the runner limit, or failed to start)",
+  "utc": "2026-11-28T16:58:43Z",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46167544199",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
