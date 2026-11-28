@@ -36,7 +36,7 @@ Filling.IsFillingLevel.exists_finite_sieveSystem_restricted_depth,
 Filling.energy_fixingSet_le_restricted_depth.
 Original and replacement types guarded, 3 markers, compile exit 0 in
 14.65 s, all six standard axiom reports; graph exit 0 in 76.08 s;
-120317 union declarations, 3994306 edges, zero missing, 15 reachability
+120317 union declarations, 3994306 edges, zero missing, 16 reachability
 guards true (count keys in reachability_guards). All old masks 0 on
 replacement-side paths as specified, generic floor supplier retained.
 Artifact-only compiled RHRun102System.olean SHA256
