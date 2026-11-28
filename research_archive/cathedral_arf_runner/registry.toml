@@ -4104,3 +4104,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; backtrack from actual RUN116 coerced-product diagnostic"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-urt-level-scalar-diagnostic-replay-20261128"
+question = "Audit RUN117: replay the exact RUN112 scalar gauge repair with original source headers and four unchanged non-gauge bodies. Authenticate cached compact workspace; require all five axiom probes and six-root graph, absence of old determinant and RH shortcuts from every scalar root. Local scalar cap only; preserve original failed receipt, RUN109/111 and all human obligations."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/audit/RUN117_LEVEL_SCALAR_DIAGNOSTIC_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT AUDIT lane; exact RUN112 diagnostic replay"
+claim = "independent"
