@@ -4146,3 +4146,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; exact RUN118 source-guard diagnostic repair"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-relative-terminal-replay-20261128"
+question = "Dependency RUN97: replay exact RUN94/95 relative-height candidates and RUN96 proof-only five-stage terminal transport against RUN109/111, with nine new axiom probes and six-root constructor-inclusive graph. Measure old factorization/cost masks, preserve both original graphs and all human gaps. No cold build or independent RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/compact/RUN97_RELATIVE_TERMINAL_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT dependency lane; authenticated relative-height terminal replay"
+claim = "independent"
