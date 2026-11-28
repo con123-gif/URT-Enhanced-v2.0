@@ -4182,3 +4182,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; exact RUN119 compact rounded-scale diagnostic repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-b3-raw-to-fits-core-20261128"
+question = "RUN121: RUN118 actual run 46189661572 reports four clean core axiom probes; optional independent monotonicity alone failed. Replay unchanged four core declarations, three exact original-type and direct supplier guards, four standard axiom checks and five-root constructor-inclusive graph; retain original baselines, no terminal or human closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN121_RAW_TO_FITS_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT positivity geometry lane; isolate RUN118 core after actual diagnostics"
+claim = "independent"
