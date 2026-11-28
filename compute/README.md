@@ -105,7 +105,7 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-b3-exact-multiplace-20261128` | error | 3908.72 | 2026-11-28T16:04:31Z | GPT Landau lane; continuation directive | Reuse the accepted RUN101 exact original-statement FixedLines and direct-chart objects; apply known command-layout repai |
 | `rh-compact-a2-direct-cut-20261128` | no_result |  | 2026-11-28T16:53:21Z |  |  |
 | `rh-compact-a2-adapter-name-repair-20261128` | no_result |  | 2026-11-28T16:58:43Z |  |  |
-| `rh-compact-urt-native-endpoint-join-20261128` | queued | | | | |
+| `rh-compact-urt-native-endpoint-join-20261128` | pass | 928.49 | 2026-11-28T17:15:03Z | Interactive URT least-resistance proof integration | Least-resistance path: reuse authenticated extended C2 workspace and checked squared star; compile only the direct origi |
 | `rh-compact-a1-explicit-complement-20261128` | queued | | | | |
 | `rh-compact-c1-retained-graph-permission-20261128` | queued | | | | |
 | `rh-compact-b3-multiplace-import-closure-20261128` | queued | | | | |

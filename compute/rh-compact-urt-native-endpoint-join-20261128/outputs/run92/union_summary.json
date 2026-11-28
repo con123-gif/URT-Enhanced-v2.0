@@ -1,0 +1,62 @@
+{
+  "roots": [
+    "Data.run90_squared_witness_integral_forms_long",
+    "run91_original_star_control",
+    "run91_squared_star_inequality",
+    "urt_native_primeError",
+    "urt_native_right_half",
+    "urt_native_zeta_line"
+  ],
+  "nodes": 207835,
+  "edges": 8753140,
+  "missing": 0,
+  "mask_histogram": {
+    "63": 204066,
+    "61": 82,
+    "62": 2748,
+    "2": 10,
+    "60": 1,
+    "56": 525,
+    "48": 392,
+    "32": 11
+  },
+  "per_root": {
+    "Data.run90_squared_witness_integral_forms_long": {
+      "exit": 0,
+      "nodes": 204148,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "run91_original_star_control": {
+      "exit": 0,
+      "nodes": 206824,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "run91_squared_star_inequality": {
+      "exit": 0,
+      "nodes": 206897,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "urt_native_primeError": {
+      "exit": 0,
+      "nodes": 207422,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "urt_native_right_half": {
+      "exit": 0,
+      "nodes": 207814,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "urt_native_zeta_line": {
+      "exit": 0,
+      "nodes": 207825,
+      "missing": 0,
+      "log": "audit-5.json"
+    }
+  },
+  "naive_repeated_nodes": 1240930
+}
