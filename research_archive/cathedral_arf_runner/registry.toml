@@ -4008,3 +4008,11 @@ run = "python3 -c 'import sys, inspect\nfrom pathlib import Path\nsys.path.inser
 timeout_minutes = 320
 requested_by = "GPT Galois lane; RUN107 actual prerequisite receipts"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-a1-exact-context-20261128"
+question = "Replay actual RUN81 f typeclass/context failure using exact upstream lexical context and two isolated modules; preserve original type, eight-root graph and guarded prune audit. No full RH claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN84_A1_EXACT_CONTEXT_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT kernel lane; dynamic URT exact-context backtrack"
+claim = "independent"
