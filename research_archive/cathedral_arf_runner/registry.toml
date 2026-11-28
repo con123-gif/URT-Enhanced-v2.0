@@ -4051,3 +4051,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "Interactive URT lightning; two-stage scalar cap"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-hybrid-index-junction-20261128"
+question = "RUN113: kernel check generic block-diagonal IndexLe concatenation, scalar tail, two-stage junction and sharpened C budget consumer with original rank/size hypotheses. Independent of pending RUN112. Reuse authenticated retained C2 workspace, compare six roots and standard axioms. No new family existence, terminal or human RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN113_URT_HYBRID_INDEX_JUNCTION.py --out {out}"
+timeout_minutes = 320
+requested_by = "Interactive URT lightning; common-family junction"
+claim = "independent"
