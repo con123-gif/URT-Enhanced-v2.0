@@ -4216,3 +4216,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; dynamic URT exact normalized-tail rounding correction"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-normalized-tail-rounding-correction-repair-20261128"
+question = "RUN120 exact repair after native run 46198160433: preserve the two compiled generic rounding theorems, derive compact m>0 from the source identity m=2*varrho+2 instead of failed automatic positivity, then replay the same native specialization, standard-axiom guards, three-root graph closure and RH-shortcut absence. No statement weakening, determinant retirement or RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN120_URT_NORMALIZED_TAIL_ROUNDING_CORRECTION.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; exact repair of observed RUN120 compact positivity diagnostic"
+claim = "independent"
