@@ -3933,3 +3933,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT kernel lane; actual RUN75 diagnostics"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-b3-exact-multiplace-20261128"
+question = "Reuse the accepted RUN101 exact original-statement FixedLines and direct-chart objects; apply known command-layout repair to RUN102 and verify the three new multi-place, sieve and fixing-mask energy callers with six-root constructor-inclusive graph. Old artifact graph preserved; no full RH replay."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN104_ACCEPTED_MULTIPLACE_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT Landau lane; continuation directive"
+claim = "independent"
