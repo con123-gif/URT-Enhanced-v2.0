@@ -1,0 +1,97 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: helper compile/guard failure",
+  "returncode": 1,
+  "wall_s": 103.61,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py\", line 51, in <module>\n    exec(compile(base[:base.index(a)]+body+base[base.index(b):],__file__,\"exec\"),globals())\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py\", line 193, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py\", line 171, in main\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py\", line 66, in require\nRuntimeError: helper compile/guard failure\n",
+  "id": "rh-compact-prime-unit-collision-helper-replay-20261128",
+  "question": "Prime RUN115: source-matched Hermite orientation repair, unit-scaled adjugate collision transport; six helper axiom guards and bounded scan/prune of original of_pairing plus helper roots using authenticated A1 cache. Preserve original graph and no replacement/terminal closure claim.",
+  "requested_by": "GPT prime lane; exact unit-scaled collision and replay",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py --out {out}",
+  "utc": "2026-11-28T23:28:00Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "b4902d4842208f6c9d2b323193a569d8db893c90",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46201414773",
+  "outputs_committed": [
+    {
+      "path": "Run115Pairing.lean",
+      "bytes": 9426,
+      "sha256": "317449ec01206f62aeadc141fcc353019425c552422a5f0e53fb0d5ccf5df23d"
+    },
+    {
+      "path": "artifact_download.log",
+      "bytes": 782,
+      "sha256": "f51aec3385a5040010f6d856c7457bf12fa4729f66a8115c7f24bca06b90f944"
+    },
+    {
+      "path": "intake.json",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "intake.log",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 782,
+      "sha256": "78614f9e886494ddb69b8d7467ed9ccc5a7b2057bc7dca504af6acaa0216964a"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8314,
+      "sha256": "f064d0623833e69eecf7fca3ad0208f933ca5bd244c56e570274d0b5ebf39834"
+    },
+    {
+      "path": "pairing_compile.log",
+      "bytes": 2516,
+      "sha256": "e3fe49b9f19ae8449d1bc2bc61b073e741faabdb91e935a650eb160331d27854"
+    },
+    {
+      "path": "restore_original_cache.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run115.json",
+      "bytes": 196,
+      "sha256": "4a87f536384e1a0d6b467e0a2ad2f4e9bf9c56bd70c21457a001e208816385a4"
+    },
+    {
+      "path": "run71.json",
+      "bytes": 1993,
+      "sha256": "5009736174aaf8cef756eea1df8261f7b79c9cd8e0bf2c4e819473723dea9848"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

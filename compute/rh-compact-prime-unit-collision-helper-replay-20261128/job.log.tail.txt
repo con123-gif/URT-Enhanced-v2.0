@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py", line 51, in <module>
+    exec(compile(base[:base.index(a)]+body+base[base.index(b):],__file__,"exec"),globals())
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py", line 193, in <module>
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py", line 171, in main
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py", line 66, in require
+RuntimeError: helper compile/guard failure

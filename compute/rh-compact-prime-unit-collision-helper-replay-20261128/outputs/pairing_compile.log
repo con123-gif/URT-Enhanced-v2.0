@@ -1,0 +1,60 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run115Pairing.lean:97:16: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Semiring.toMonoid (Matrix J J O) (@semiring J O CommRing.toCommSemiring.toSemiring inst✝³ inst✝¹)
+inferred
+  @Semiring.toMonoid (Matrix J J O) (@semiring J O CommRing.toCommSemiring.toSemiring inst✝³ (Classical.decEq J))
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run115Pairing.lean:94:31: error: unsolved goals
+O : Type u_1
+J : Type u_2
+L : Type u_3
+inst✝⁶ : CommRing O
+inst✝⁵ : IsDomain O
+inst✝⁴ : ValuationRing O
+inst✝³ : Fintype J
+inst✝² : Fintype L
+inst✝¹ : DecidableEq J
+inst✝ : DecidableEq L
+i : L ↪ J
+C : Matrix J L O
+U : GL J O
+left✝¹ : U ∈ intGL J ⊤
+D : Matrix L L O
+left✝ : D.BlockTriangular 0
+e : C = (↑U).submatrix id ⇑i * D
+right✝ : (↑U⁻¹).submatrix (⇑i) id * C = D
+⊢ ∃ F A S, C = F * A ∧ S * F = 1
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run115Pairing.lean:169:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?a - ?b) * ?c
+in the target expression
+  Q * (R * M * V) - M * V = -((1 - Q * R) * M * V)
+
+O : Type u_1
+J : Type u_2
+E : Type u_3
+L : Type u_4
+inst✝⁴ : CommRing O
+inst✝³ : Fintype J
+inst✝² : Fintype E
+inst✝¹ : Fintype L
+inst✝ : DecidableEq J
+Q M : Matrix J E O
+R : Matrix E J O
+I : Matrix E L O
+D : Matrix L J O
+C F : Matrix J L O
+a w h : O
+hC : C = (1 - Q * R) * M * I
+hCD : C * D * F = (a * h) • F
+V : Matrix E L O := -w • (I * D * F)
+hc : (1 - Q * R) * M * (I * D * F) = C * D * F
+⊢ Q * (R * M * V) - M * V = -((1 - Q * R) * M * V)
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run115Pairing.lean:174:43: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_smul, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run115Pairing.lean:177:0: error: RUN115 unexpected axiom run115_hermite_split
+'run115_hermite_split' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'run115_scaled_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run115_collision_transport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
