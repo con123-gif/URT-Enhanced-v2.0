@@ -1,0 +1,12 @@
+{
+  "old_runner_blob": "6905299fe6160eb5cc41516bed6a16843f315ecd",
+  "original_integration_blob": "ff20a7853578c8e3672914710cadf25d98766140",
+  "repaired_integration_blob": "accd934c5734f7bf06e346b236a76fd80db5142a",
+  "original_dep_blob": "edfb195d5ef76d7a46b7cadcfa64f9f9cb7c66e9",
+  "repaired_dep_blob": "9fb9d11e5503ccf222b4ad87ff3a76f9ff1e02f3",
+  "source_negative_controls": 2,
+  "axiom_rosters_and_guard_tails_unchanged": true,
+  "arithmetic_premise_proved": false,
+  "full_RH_replay": false,
+  "prior_failed_run": 46129085575
+}

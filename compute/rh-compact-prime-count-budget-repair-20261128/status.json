@@ -1,0 +1,217 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: peer compile failed; inspect both logs",
+  "returncode": 1,
+  "wall_s": 1828.04,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN102_COUNT_BUDGET_REPAIR.py\", line 114, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN102_COUNT_BUDGET_REPAIR.py\", line 111, in main\n    exec(code, {\"__file__\": str(old.prev.OLD), \"__name__\": \"__main__\", \"run95_stage\": stage})\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN93_QUEUE_REPAIR.py\", line 209, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN93_QUEUE_REPAIR.py\", line 194, in main\n    state[\"native_module_sha256\"] = {\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN102_COUNT_BUDGET_REPAIR.py\", line 109, in stage\n    old.stage(root, env, out, modules)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN99_COUNT_BUDGET_REPLAY.py\", line 161, in stage\n    graph.require(left and right,\"peer compile failed; inspect both logs\")\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/RUN26_COMPACT_GRAPH.py\", line 25, in require\n    if not ok: raise RuntimeError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: peer compile failed; inspect both logs\n",
+  "id": "rh-compact-prime-count-budget-repair-20261128",
+  "question": "Repair actual RUN99 native failures: remove redundant exponential calc return, use exact dependency RUN86 sibling, keep existing four-root graph, 15 axiom reports and negative controls. No new A/B/C build or RH closure claim.",
+  "requested_by": "GPT prime-window lane; continuation directive",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN102_COUNT_BUDGET_REPAIR.py --out {out}",
+  "utc": "2026-11-28T13:25:38Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "5dbd8f8539615d20777531c3bcc0af9ac6e5b44d",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46146956443",
+  "outputs_committed": [
+    {
+      "path": "DepCountEscape82.log",
+      "bytes": 26254,
+      "sha256": "15e2323bf46625cb1aa14e1f755ed5c034ce65ee7619d5d40adf15b49920463c"
+    },
+    {
+      "path": "IntegrationGuardedFinitePower.log",
+      "bytes": 4426,
+      "sha256": "cdc2774ff18beedaa4b81636aa98c1ecb883738fa1b2e371fa2e3219ee866537"
+    },
+    {
+      "path": "Run94StarGrid.log",
+      "bytes": 960,
+      "sha256": "8e46ff7c0d58be959b7d7e2de51611d1b519a2701059a50ed31939722e1655f2"
+    },
+    {
+      "path": "adapter.log",
+      "bytes": 23562,
+      "sha256": "8c520dc44c257932b24dbd8e0d4e99027bb66d1cf7207ded6ef818fd5ce26a3e"
+    },
+    {
+      "path": "adapter_build.log",
+      "bytes": 34039,
+      "sha256": "650ae2ce34a2ceaab7b95fe7fc108a0c995bb7eb55bbd3430808c60f6828e1ab"
+    },
+    {
+      "path": "analytic/NoGridPremise.lean",
+      "bytes": 22131,
+      "sha256": "6ea71607ea834046c6f2ef1f631d4a34797c7c12daddf3dfeb41f8f51d47c81e"
+    },
+    {
+      "path": "analytic/OriginalAnalytic.lean",
+      "bytes": 193,
+      "sha256": "fa40cddbe2f28d148d9def1ac51d63cf7d702c6b2e7ffb64d33e508edc1bb01d"
+    },
+    {
+      "path": "analytic/Run88Endpoint.lean",
+      "bytes": 22047,
+      "sha256": "505fa11078fd97086563124aa98a7a274c2860fbdab55ad35097ddb3cbb75709"
+    },
+    {
+      "path": "analytic/Run88Endpoint.olean",
+      "bytes": 2027008,
+      "sha256": "cfb59e9ec61bec0158ed1bd62c9f9bd43c6d8692eda418a685bfdd51606e86fa"
+    },
+    {
+      "path": "analytic/build.log",
+      "bytes": 2939,
+      "sha256": "5aae797fa97d8f0ef808f89f0e61d1dcdb059ff10773625a32f12d676f585b81"
+    },
+    {
+      "path": "analytic/endpoint.log",
+      "bytes": 26602,
+      "sha256": "901afe5a3c5795c500bc3b8f8ed2a3e71cd522194a354299f68a52d5b608d505"
+    },
+    {
+      "path": "analytic/endpoint_receipt.json",
+      "bytes": 3487,
+      "sha256": "0788b5ab9985717869d1dac4f2c4d467be4cb702c07f3f1ac5aec628c5a45f21"
+    },
+    {
+      "path": "analytic/negative.log",
+      "bytes": 26894,
+      "sha256": "5d3d2641b62039188a9068cbf320b8c353b2e1c5833e864e05f6262d6dfb814e"
+    },
+    {
+      "path": "analytic/originals.log",
+      "bytes": 344,
+      "sha256": "18560d3fa4b2d5249d14db3728aa93b8196f97615a376fbe0ec67176975da6e3"
+    },
+    {
+      "path": "analytic_runner.log",
+      "bytes": 64,
+      "sha256": "3a928c3dc1dc06014a90dd73d2ffe27d184e2e7d66f8a377ac2000033985f178"
+    },
+    {
+      "path": "checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "data_exist_build.log",
+      "bytes": 29459,
+      "sha256": "3ea29fbcfc2b48eaf5f0c79aa54f5c6eb491f8a50509d7ff9ebaaa55c08376fb"
+    },
+    {
+      "path": "download.log",
+      "bytes": 782,
+      "sha256": "78bf41066b515c5d8a2ab557d120d3762273689f0fa5b2a61c4dd529b4958fc1"
+    },
+    {
+      "path": "extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 7886,
+      "sha256": "e004e596bdba7d903f132eae311d3be2dfc672f75d2ad47dc9e7b964253aa10e"
+    },
+    {
+      "path": "modules/DepCountEscape82.lean",
+      "bytes": 10698,
+      "sha256": "ac85010235be0f81551c00091e31b1f6555aa89bc8296df4a1282c41c5ec2659"
+    },
+    {
+      "path": "modules/IntegrationGuardedFinitePower.lean",
+      "bytes": 13930,
+      "sha256": "1d3bc347bea34235f9778137a29bfd4edcdcdc5bc9a557d12379cde41fc38fb7"
+    },
+    {
+      "path": "modules/IntegrationGuardedFinitePower.olean",
+      "bytes": 838424,
+      "sha256": "02aa115a873b8b5574a465e1f8ab1048778e5b479c29133251f6d335c92cb270"
+    },
+    {
+      "path": "modules/Run88Endpoint.olean",
+      "bytes": 2027008,
+      "sha256": "cfb59e9ec61bec0158ed1bd62c9f9bd43c6d8692eda418a685bfdd51606e86fa"
+    },
+    {
+      "path": "modules/Run90Adapter.lean",
+      "bytes": 12818,
+      "sha256": "2cff54a61a12dcaf9bd1b99731a4e5ca5eab198cd478a7dfaae29c8cd8e1bdbd"
+    },
+    {
+      "path": "modules/Run90Adapter.olean",
+      "bytes": 1033504,
+      "sha256": "bf4908300ab47303a49144cf81ff86bbda031a4e7b7774c30e220b94e60e6ed6"
+    },
+    {
+      "path": "modules/Run91PrincipalBridge.lean",
+      "bytes": 6130,
+      "sha256": "b77e345c08f51c854437d768bed1f1bf4ea0b0175ebe4e1a18fad9063a335837"
+    },
+    {
+      "path": "modules/Run91PrincipalBridge.olean",
+      "bytes": 161000,
+      "sha256": "b116de9d8cba6a28dbe0f9fc4947e1a950697403e2cf95b8c0f4318ea4fb7ccc"
+    },
+    {
+      "path": "modules/Run94StarGrid.lean",
+      "bytes": 11594,
+      "sha256": "b2e29898bef10176e2a16c783085aa8a482ca251a005db2881ea6ad87850b358"
+    },
+    {
+      "path": "modules/Run94StarGrid.olean",
+      "bytes": 706520,
+      "sha256": "b08e8b708fedfb4de3e25dfd09c72323ecaeac8911ca313b2e3e4ec99d8f620c"
+    },
+    {
+      "path": "principal_bridge.log",
+      "bytes": 7678,
+      "sha256": "93b37c414b02f281fc83bd3a4f23145025f1ba194ee68bbcd1fad3d1b9de8f5c"
+    },
+    {
+      "path": "remote.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run102_patch_receipt.json",
+      "bytes": 536,
+      "sha256": "1e3cf524d79bf33771debca9f2cc2ae7be07aed5ea7a2b743ae159b78fc68124"
+    },
+    {
+      "path": "run91_receipt.json",
+      "bytes": 4890,
+      "sha256": "1d589d2817bab76cd295710d52c2d640aeae2ad1c3fe8c840378ede964700a72"
+    },
+    {
+      "path": "run99_count_budget_receipt.json",
+      "bytes": 3955,
+      "sha256": "c35965ba39caad8b80289e0aabb0f6f2dba28a4bc18244069c911525d3e22e60"
+    },
+    {
+      "path": "version.log",
+      "bytes": 106,
+      "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    }
+  ],
+  "outputs_artifact_only": []
+}
