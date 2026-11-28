@@ -1,0 +1,62 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarCap/URTLevelScalarCap.lean:26:0: warning: automatically included section variable(s) unused in theorem `Data.urt_tableau_weight_sum_le`:
+  [PadicPlace D.N]
+  l
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [PadicPlace D.N] l in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarCap/URTLevelScalarCap.lean:58:50: error: unsolved goals
+P : Parameters
+D : Data P
+inst✝ : PadicPlace D.N
+l : IsSplitLevel D.nonInducedPlaces D.N
+b : Finset (FinPlace D.E)
+g : Gf D.E (D.X 0)
+ξ : WeylIndex (D.X 0) D.κ → ℂ
+h : weylGauge D.κ (D.lastEntry 0) (g * (IsSplitLevel.embedGL (IsSplitLevel.diagN (D.InitIndex 0) b))⁻¹) ξ ≤ 1
+A : D.Φ → GL (D.InitIndex 0 ⊕ Unit) ℂ_[D.N] :=
+  fun τ ↦
+    (Matrix.GeneralLinearGroup.map (adeleExtension (weightEmbedding PadicPlace.ιₚ τ)))
+      ↑(IsSplitLevel.embedGL (IsSplitLevel.diagN (D.InitIndex 0) b))
+B : D.Φ → GL (D.X 0) ℂ_[D.N] :=
+  fun τ ↦ (Matrix.GeneralLinearGroup.map (adeleExtension (weightEmbedding PadicPlace.ιₚ τ))) ↑g⁻¹
+z : WeylIndexFam (fun τ ↦ D.X 0) D.κ → ℂ_[D.N] := (weylRep D.κ (D.lastEntry 0)) B *ᵥ ⇑PadicPlace.ιₚ ∘ ξ
+w : WeylIndex (D.X 0) D.κ → ℕ :=
+  fun i ↦ ∑ τ, if Star.star (Data.inducedPlace τ) ∈ b then tableauWeight i τ (Sum.inr ()) else 0
+hw : ∀ (i : WeylIndex (D.X 0) D.κ), w i ≤ D.f * D.a
+⊢ ∀ (i : WeylIndexFam (fun τ ↦ D.InitIndex 0 ⊕ Unit) D.κ),
+    (∏ x, if Star.star (Data.inducedPlace x) ∈ b then ↑D.N ^ tableauWeight i x (Sum.inr PUnit.unit) else 1) =
+      ↑D.N ^ ∑ τ, if Star.star (Data.inducedPlace τ) ∈ b then tableauWeight i τ (Sum.inr ()) else 0
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarCap/URTLevelScalarCap.lean:68:11: error: invalid 'by' tactic, expected type has not been provided
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarCap/URTLevelScalarCap.lean:73:10: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarCap/URTLevelScalarCap.lean:75:2: error: Type mismatch: After simplification, term
+  hcoord
+ has type
+  ∀ (i : WeylIndexFam (fun τ ↦ D.X 0) D.κ),
+    ‖↑D.N‖ ^ (D.f * D.a) *
+        ‖(((weylRep D.κ (D.lastEntry 0)) fun τ ↦
+                ((Matrix.GeneralLinearGroup.map (adeleExtension (weightEmbedding PadicPlace.ιₚ τ))) ↑g)⁻¹) *ᵥ
+              fun x ↦ PadicPlace.ιₚ (ξ x))
+            i‖ ≤
+      1
+but is expected to have type
+  ∀ (i : WeylIndexFam (fun τ ↦ D.X 0) D.κ),
+    ‖(((weylRep D.κ (D.lastEntry 0)) fun τ ↦
+              ((Matrix.GeneralLinearGroup.map (adeleExtension (weightEmbedding PadicPlace.ιₚ τ))) ↑g)⁻¹) *ᵥ
+            fun x ↦ ↑D.N ^ (D.f * D.a) * PadicPlace.ιₚ (ξ x))
+          i‖ ≤
+      1
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarCap/URTLevelScalarCap.lean:60:22: warning: This simp argument is unused:
+  diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, w, D.adeleExtension_map_diagN, weylRep, lastEntry, schur_diagonal, prod_pow_eq_pow_sum, apply_ite,
+    Units.val_mk0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelScalarCap/URTLevelScalarCap.lean:119:0: error: URT_SCALAR nonstandard axiom Data.urt_scalar_diag_gauge
+'Data.urt_tableau_weight_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_scalar_diag_gauge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.urt_scalar_diag_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.urt_fourier_integral_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_fourier_scalar_cap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
