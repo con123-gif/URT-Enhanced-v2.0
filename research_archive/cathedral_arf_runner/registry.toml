@@ -4303,3 +4303,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT MATH lane; exact repair of observed RUN121 final-root graph assertion"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-editor-paired-c-20261128"
+question = "Editor paired C: authenticated four-stage replay of immutable signed-eventual, fit-specific, paired local limit and actual LongForms caller candidates. Six printed axiom probes, exact original C type and local guards, four-root constructor-inclusive old/new comparisons, one-pass paired membership deltas and RH shortcut absence. Retain signed reciprocal height and quantitative factorisation; no human or terminal closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN124_PAIRED_C_CALLER_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT editor lane; dynamic URT paired C caller replay"
+claim = "independent"
