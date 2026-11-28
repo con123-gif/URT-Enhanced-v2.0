@@ -1,0 +1,3 @@
+URT_NONZERO_GUARDS_OK
+'Data.urt_chain_volume_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_direct_nonzero_integral_forms_long' depends on axioms: [propext, Classical.choice, Quot.sound]

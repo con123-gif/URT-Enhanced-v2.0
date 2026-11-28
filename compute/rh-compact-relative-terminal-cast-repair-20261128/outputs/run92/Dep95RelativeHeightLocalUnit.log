@@ -1,0 +1,76 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:134:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:134:29: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:134:33: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:157:4: error: Type mismatch: After simplification, term
+  (Z 1).right
+ has type
+  D.𝔷 1 =
+    (↑‖κ 1‖ * (↑‖q‖ * ↑(Data.Twist.toTameChar 1).levelNorm ^ l)) ^ D.rowDim * ∏ j ∈ Finset.Icc 1 D.m, D.liftVolume 1 j
+but is expected to have type
+  D.𝔷 1 = (↑‖κ 1‖ * ↑‖q‖) ^ D.rowDim * ∏ j ∈ Finset.Icc 1 D.m, D.liftVolume 1 j
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:142:98: error: unsolved goals
+P : Parameters
+D : Data P
+θ : PrimePadicIso → D.MFoldTwist
+o : D.IsFitFamily θ
+κ : D.MFoldTwist → ℂ
+K : D.CostsSquares (D.m * D.m) κ
+q : ℂ
+l : ℤ
+Z :
+  ∀ (ϑ : D.MFoldTwist),
+    D.𝔷 ϑ ≠ 0 ∧
+      D.𝔷 ϑ =
+        ↑‖κ ϑ * (q * ↑(Nat.card (D.𝔪 ϑ.toTameChar 0).ResRing) ^ l)‖ ^ D.rowDim *
+          ∏ j ∈ Finset.Icc 1 D.m, D.liftVolume ϑ j
+lifts :
+  HeightLe (↑D.rowDim * (D.logB * D.budget - D.mainHeight))
+    (∏ j ∈ Finset.Icc 1 D.m, fun ι ↦ D.liftVolume 1 j / D.liftVolume (θ ι) j)
+consts : HeightLe (2 * (D.logB * D.budget)) fun ι ↦ (↑‖κ (θ ι) / κ 1‖ ^ 2)⁻¹
+ι : PrimePadicIso
+h0 : D.𝔷 1 = (↑‖κ 1‖ * ↑‖q‖) ^ D.rowDim * ∏ j ∈ Finset.Icc 1 D.m, D.liftVolume 1 j
+h1 : D.𝔷 (θ ι) = (↑‖κ (θ ι)‖ * ↑‖q‖ * ↑(θ ι).levelNorm ^ l) ^ D.rowDim * ∏ j ∈ Finset.Icc 1 D.m, D.liftVolume (θ ι) j
+hr :
+  D.𝔷 1 ^ 2 / D.𝔷 (θ ι) ^ 2 =
+    ((↑(θ ι).levelNorm ^ l) ^ D.rowDim)⁻¹ ^ 2 *
+      (((∏ j ∈ Finset.Icc 1 D.m, D.liftVolume 1 j) / ∏ j ∈ Finset.Icc 1 D.m, D.liftVolume (θ ι) j) ^ 2 *
+        ((↑‖κ 1‖ / ↑‖κ (θ ι)‖) ^ 2) ^ D.rowDim)
+hk : (↑‖κ 1‖ / ↑‖κ (θ ι)‖) ^ 2 = (↑‖κ (θ ι) / κ 1‖ ^ 2)⁻¹
+hunit : ‖ι.snd ↑(θ ι).levelNorm‖ = 1
+⊢ ((((∏ b ∈ (θ ι).Q, ‖↑b.q‖) ^ l) ^ D.rowDim) ^ 2)⁻¹ *
+      (((∏ b ∈ Finset.Icc 1 D.m, ‖ι.snd (D.liftVolume 1 b)‖) / ∏ b ∈ Finset.Icc 1 D.m, ‖ι.snd (D.liftVolume (θ ι) b)‖) ^
+          2 *
+        (((‖ι.snd ↑‖κ (θ ι)‖‖ / ‖ι.snd ↑‖κ 1‖‖) ^ 2) ^ D.rowDim)⁻¹) ≤
+    ((∏ b ∈ Finset.Icc 1 D.m, ‖ι.snd (D.liftVolume 1 b)‖) / ∏ b ∈ Finset.Icc 1 D.m, ‖ι.snd (D.liftVolume (θ ι) b)‖) ^
+        2 *
+      (((‖ι.snd ↑‖κ (θ ι)‖‖ / ‖ι.snd ↑‖κ 1‖‖) ^ 2) ^ D.rowDim)⁻¹
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:167:10: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_pow, inv_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:171:24: warning: This simp argument is unused:
+  map_zpow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_mul, map_pow, map_inv₀, norm_mul, norm_pow, norm_zpow, norm_inv, hunit, Finset.prod_div_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:172:4: warning: This simp argument is unused:
+  hunit
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_mul, map_pow, map_zpow, map_inv₀, norm_mul, norm_pow, norm_zpow, norm_inv, Finset.prod_div_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:175:0: error: DEP95 unexpected axiom Data.dep95_heightLe_volume_ratio_sq
+'dep95_ratio_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.dep95_heightLe_volume_ratio_sq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
