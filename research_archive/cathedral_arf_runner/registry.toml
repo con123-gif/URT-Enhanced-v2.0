@@ -4042,3 +4042,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "Interactive URT lightning; actual native joint receipts"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-level-scalar-cap-20261128"
+question = "RUN112: verify the pointwise diagonal weight scalar correction and Fourier iteration at the actual level-prime lattice interface. Use authenticated retained compact workspace. Require five kernel-checked lemmas and six-root graph comparing original determinant bound with new scalar cap; verify old determinant proof absent from scalar closure. Only local scalar tail premise, not hybrid proof or RH closure. Preserve RUN111 and accepted A1."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN112_URT_LEVEL_SCALAR_CAP.py --out {out}"
+timeout_minutes = 320
+requested_by = "Interactive URT lightning; two-stage scalar cap"
+claim = "independent"
