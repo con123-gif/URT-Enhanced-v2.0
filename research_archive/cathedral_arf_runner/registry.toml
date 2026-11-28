@@ -3967,3 +3967,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "Interactive URT least-resistance proof integration"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-a1-explicit-complement-20261128"
+question = "Replay actual RUN79 determinant mapMatrix and explicit WeylIndex complement diagnostics, preserve exact original theorem type, eight-root graph/pruning and axiom guards; authenticated compact cache. No Main or full RH claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN81_A1_EXPLICIT_COMPLEMENT_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT kernel lane; actual RUN79 terminal diagnostics"
+claim = "independent"
