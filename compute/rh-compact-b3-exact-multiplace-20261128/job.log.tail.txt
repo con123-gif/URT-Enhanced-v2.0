@@ -1,0 +1,70 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100   9482 100   9482   0      0 115.2k      0                              0
+100   9482 100   9482   0      0 115.1k      0                              0
+100   9482 100   9482   0      0 115.0k      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100   5775 100   5775   0      0  85797      0                              0
+100   5775 100   5775   0      0  85720      0                              0
+100   5775 100   5775   0      0  85662      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100   5704 100   5704   0      0  87487      0                              0
+100   5704 100   5704   0      0  87390      0                              0
+100   5704 100   5704   0      0  87313      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  3.66M 100  3.66M   0      0 22.67M      0                              0
+100  3.66M 100  3.66M   0      0 22.66M      0                              0
+100  3.66M 100  3.66M   0      0 22.66M      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  4.07M 100  4.07M   0      0 25.89M      0                              0
+100  4.07M 100  4.07M   0      0 25.88M      0                              0
+100  4.07M 100  4.07M   0      0 25.87M      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  3.28M 100  3.28M   0      0 22.07M      0                              0
+100  3.28M 100  3.28M   0      0 22.06M      0                              0
+100  3.28M 100  3.28M   0      0 22.05M      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  1.21M 100  1.21M   0      0 11.16M      0                              0
+100  1.21M 100  1.21M   0      0 11.15M      0                              0
+100  1.21M 100  1.21M   0      0 11.15M      0                              0
+Traceback (most recent call last):
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN104_ACCEPTED_MULTIPLACE_QUEUE.py", line 218, in <module>
+    main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN104_ACCEPTED_MULTIPLACE_QUEUE.py", line 210, in main
+    native.main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_compact_b2_native_replay.py", line 180, in main
+    rejected = not run("negative_missing_projector_guard", ["lake", "env", "lean", bad],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_compact_b2_native_replay.py", line 105, in run
+    ans = step(argv, cwd, env, out / (label + ".log"), min(seconds, remaining - 5))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN104_ACCEPTED_MULTIPLACE_QUEUE.py", line 204, in step
+    follow(cwd,Path(lean).parent)
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN104_ACCEPTED_MULTIPLACE_QUEUE.py", line 181, in follow
+    scope["main"]()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/RUN104_DERIVED_DRIVER.py", line 179, in main
+    native.require(ans["returncode"]==0 and ans["axiom_audit_ok"] and all(ans["markers"].values()) and obj.is_file(),"RUN102 compilation failed")
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/RUN26_COMPACT_GRAPH.py", line 25, in require
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: RUN102 compilation failed

@@ -1,0 +1,79 @@
+{
+  "scope": "new peer helper replay; original caller axioms checked separately",
+  "steps": {
+    "download": {
+      "returncode": 0,
+      "seconds": 2.92,
+      "log": "download.log"
+    },
+    "extract": {
+      "returncode": 0,
+      "seconds": 5.88,
+      "log": "extract.log"
+    },
+    "version": {
+      "returncode": 0,
+      "seconds": 0.11,
+      "log": "version.log"
+    },
+    "init": {
+      "returncode": 0,
+      "seconds": 0.11,
+      "log": "init.log"
+    },
+    "remote": {
+      "returncode": 0,
+      "seconds": 0.0,
+      "log": "remote.log"
+    },
+    "fetch": {
+      "returncode": 0,
+      "seconds": 1.42,
+      "log": "fetch.log"
+    },
+    "checkout": {
+      "returncode": 0,
+      "seconds": 0.26,
+      "log": "checkout.log"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "seconds": 64.44,
+      "log": "mathlib_cache.log"
+    },
+    "b2_build": {
+      "returncode": 0,
+      "seconds": 3807.76,
+      "log": "b2_build.log"
+    },
+    "original_callers": {
+      "returncode": 0,
+      "seconds": 5.08,
+      "log": "original_callers.log",
+      "axioms": {
+        "Filling.IsFillingLevel.exists_intermediateGroup_lines": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Filling.IsFillingLevel.exists_finite_sieveSystem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Filling.energy_fixingSet_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true
+    }
+  },
+  "new_Lean_execution": true,
+  "caller_replacements_checked": false,
+  "human_assembly_verified": false,
+  "full_RH_replay": false,
+  "all_requested_checks_ok": false,
+  "failure": "RUN102 compilation failed"
+}

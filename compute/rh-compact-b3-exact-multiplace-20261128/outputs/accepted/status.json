@@ -1,0 +1,288 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 1643.67,
+  "tail": "{\"new_helper_theorems\": 8, \"original_caller_axiom_probes\": 2, \"negative_control_rejected\": true, \"caller_replacements_checked\": false, \"human_assembly_verified\": false, \"full_RH_replay\": false}\n",
+  "id": "rh-compact-b3-budget-fixedlines-20261128",
+  "question": "Kernel-check RUN100 exact finite-shell budget and bottom proof at the pinned compact source with new five-root graph; then separately check exact original-statement FixedLines one-prime caller at t=2*k/3+1 retaining b^(6*k), using accepted direct-chart source. Preserve both original and replacement graph/axiom evidence and separate receipts; no Main or RH closure.",
+  "requested_by": "GPT Landau lane; continuation directive",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN101_BUDGET_AND_FIXEDLINES_REPLAY.py --out {out}",
+  "utc": "2026-11-28T12:54:03Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "aa3258c356221ebb60ebc19777e4a9e2a682fa32",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46144613635",
+  "outputs_committed": [
+    {
+      "path": "RHRun100Budget.lean",
+      "bytes": 13687,
+      "sha256": "396c70a182a7f53b1d1f1c5564e46d40370c2b5455592f3c6c1cbfed771ab58f"
+    },
+    {
+      "path": "RHRun100Budget.log",
+      "bytes": 316,
+      "sha256": "ac01e2dc18a8e82e853a73643a63d9d62f7a227e86417939d1bf570e4768db2f"
+    },
+    {
+      "path": "RHRun100Budget.olean",
+      "bytes": 3609952,
+      "sha256": "ffc379f17e22e5b1527497ab3b713115cdaabf80a89a0349b1835db9534865e7"
+    },
+    {
+      "path": "RHRun101Fixed.lean",
+      "bytes": 4625,
+      "sha256": "b09916cf1fdbf923ae1577b634588e35655e7699c78dc94883df173497f02d6d"
+    },
+    {
+      "path": "RHRun101Fixed.log",
+      "bytes": 585,
+      "sha256": "0ab380d194d1f61a975c6d3f4e8138348d2ecbbc67c567f1ee471946d53786fb"
+    },
+    {
+      "path": "RHRun101Fixed.olean",
+      "bytes": 1278736,
+      "sha256": "e8e310f43b34887ee390debbb09b0e47655a462a290b38040d7ef6daefec9a1a"
+    },
+    {
+      "path": "RHRun85.lean",
+      "bytes": 28912,
+      "sha256": "af3fcccf028a25f1ab42451091b1e52753261e4f54be88ee1d8ccd679176dbb7"
+    },
+    {
+      "path": "RHRun85.log",
+      "bytes": 3454,
+      "sha256": "b7f2d3ee233cee1491a8529517af5629d532751ac42ac5ecafd88c87533cc0d9"
+    },
+    {
+      "path": "RHRun85.olean",
+      "bytes": 3839760,
+      "sha256": "902f57571e47bc7c2a78e1de44514f4d7a59122238ca6728472fdf62803f10c3"
+    },
+    {
+      "path": "RHRun90Shells.lean",
+      "bytes": 8371,
+      "sha256": "6c7a823af9b418b06584d141fe70ebc73340180304369f2366bb6d016a70489b"
+    },
+    {
+      "path": "RHRun90Shells.log",
+      "bytes": 684,
+      "sha256": "ff5e5b77cdcd39cbe42b48872e42b0db28c8036a0b980d5353a30c6e4ac35777"
+    },
+    {
+      "path": "RHRun90Shells.olean",
+      "bytes": 4269824,
+      "sha256": "ff60aeb9ba8de9a11f291e8f0384182c2b56330ed52e901ede6e8c4035bcfa7b"
+    },
+    {
+      "path": "RHRun92Callers.lean",
+      "bytes": 9011,
+      "sha256": "3321107d4bf2463a60b25188a5aca83612a6f6a113ed63eea721caedbbe45077"
+    },
+    {
+      "path": "RHRun92Callers.log",
+      "bytes": 1738,
+      "sha256": "7810c4062f2ef0be5d948153ab9b846ce32a089caa8d3dee61eda40031ebfcda"
+    },
+    {
+      "path": "RHRun92Callers.olean",
+      "bytes": 3443192,
+      "sha256": "9015f1b4cb15d8d39283e3d954e2da43cea55974b089285d9b6a4bf1743b37af"
+    },
+    {
+      "path": "b2_build.log",
+      "bytes": 21056,
+      "sha256": "bb2499283b3088226129c1f34e2a6f33166d4844f0cfb505a9c13eb42eaf9922"
+    },
+    {
+      "path": "b2_native_results.json",
+      "bytes": 1804,
+      "sha256": "cfd5272e7eec31321070295b221dab491dd01b963bd4c45ca1c8c820b6b79798"
+    },
+    {
+      "path": "budget_graph/Run101Graph.lean",
+      "bytes": 8257,
+      "sha256": "3a64d9f760e3341534ebeb40365451f738776a03a0bb0ea66949592f2288bf69"
+    },
+    {
+      "path": "budget_graph/audit-0.json",
+      "bytes": 460,
+      "sha256": "82e800cc1cf334eb049a38a35e54758c8f40f6d7d06793122627a284ef90c297"
+    },
+    {
+      "path": "budget_graph/audit-1.json",
+      "bytes": 460,
+      "sha256": "e95dfe357b31c9443a161f11370826f73b0974ec5d722a721788753d90142465"
+    },
+    {
+      "path": "budget_graph/audit-2.json",
+      "bytes": 460,
+      "sha256": "33435afbcfba15e8a980dec98ee8900264669ec8cfc0984e422d7be327d5b098"
+    },
+    {
+      "path": "budget_graph/audit-3.json",
+      "bytes": 460,
+      "sha256": "3b03e2888f98d80fc32bbccb34029f9e1591ec3a9caaa26d10516ae204156458"
+    },
+    {
+      "path": "budget_graph/audit-4.json",
+      "bytes": 455,
+      "sha256": "8bccdcf6ebc8bcf85229fcc0f6d3271114c80ce59544a9892d4da89a05ab2009"
+    },
+    {
+      "path": "budget_graph/graph.log",
+      "bytes": 535,
+      "sha256": "005f9840ef4d4c84ce295f1789753e995848a37bda3d7debffbdceb0174390b1"
+    },
+    {
+      "path": "budget_graph/root_audits.json",
+      "bytes": 703,
+      "sha256": "eb68b36af69e335b9f8db49623bd1c0191219aa63f3ee40e2f150477ff82b169"
+    },
+    {
+      "path": "budget_graph/root_membership.jsonl",
+      "bytes": 4052294,
+      "sha256": "ecd1d065e97c4bc1182aceefdf858074c2a9b04f225c0a165e730182cbed1154"
+    },
+    {
+      "path": "budget_graph/union_summary.json",
+      "bytes": 1306,
+      "sha256": "5094dab7557b5f7457543a0b10c4cb57152b47fecef558d34334a1f571a18de2"
+    },
+    {
+      "path": "checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "download.log",
+      "bytes": 782,
+      "sha256": "a0344ee7c4da3edecb9fe8dba823b61a916c1e03ea4c2a8506090b5064de2be2"
+    },
+    {
+      "path": "extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "fixedlines/Run101Graph.lean",
+      "bytes": 7979,
+      "sha256": "e2698086116aedeb0502ab075080e193436952820e9a591a3ef168bf3b456d65"
+    },
+    {
+      "path": "fixedlines/audit-0.json",
+      "bytes": 460,
+      "sha256": "8c624bb9eda44028706fd7172155916ca0f2d35d81504888b524d119a092d910"
+    },
+    {
+      "path": "fixedlines/audit-1.json",
+      "bytes": 460,
+      "sha256": "9107c4f85049fb3651411ca7de33bc581a5b329ee83cb2748e3a80d871bc3eb2"
+    },
+    {
+      "path": "fixedlines/build.log",
+      "bytes": 26505,
+      "sha256": "0a50e22c6e8a6f10130791395e05d816ee7d6bc71a5f4363ce34df0464d3075f"
+    },
+    {
+      "path": "fixedlines/graph.log",
+      "bytes": 257,
+      "sha256": "afc811f4c652fbb29947ec4ae5bf36ea225ebdb25bfbd9757b676192e07ae12f"
+    },
+    {
+      "path": "fixedlines/root_audits.json",
+      "bytes": 318,
+      "sha256": "57ec8ab13064e142fb68abe5dac4cc65c2275de397a26e3c9cff4f80084c1cd1"
+    },
+    {
+      "path": "fixedlines/run101_fixedlines_receipt.json",
+      "bytes": 5775,
+      "sha256": "fd49f2a96f59389b62759d3cc2aac5f8f6bc6cd0c2769476830ba5032037c133"
+    },
+    {
+      "path": "fixedlines/union_summary.json",
+      "bytes": 682,
+      "sha256": "1c6dde081853ce42d64a9e6e0beb2649d7935e97d7b85ac7fd9b398f1235a88a"
+    },
+    {
+      "path": "init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "input_manifest.json",
+      "bytes": 921,
+      "sha256": "95ecf4a57f33deddaf2713d8d8fa707930f97c679bd9547365680db5f2c393a8"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 9199,
+      "sha256": "b498e965639f53c8c36da005c0ce51efcbbec5a9f02a770b1681f3c594176d81"
+    },
+    {
+      "path": "negative_missing_projector_guard.log",
+      "bytes": 422,
+      "sha256": "9d3f8d2173b15b0eff2572f4de0fb4ee97a60d89474bddb6b247bed8800be122"
+    },
+    {
+      "path": "original_callers.log",
+      "bytes": 219,
+      "sha256": "fd28fdbbcfd08fb84a1bfea00feaa429daf24ab2abce993569d9fd7ac5e01dee"
+    },
+    {
+      "path": "pins.json",
+      "bytes": 1014,
+      "sha256": "57205606de1aac04b68e75eabd2eaae9a5d7c5acee4bf758c4465a87a7294c43"
+    },
+    {
+      "path": "remote.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "resources.json",
+      "bytes": 79,
+      "sha256": "62c7f1f309584ed0d2dafb8c77a3d7d4f84a554e174eddd7f7904802aa953a3b"
+    },
+    {
+      "path": "run101_budget_receipt.json",
+      "bytes": 5704,
+      "sha256": "1c7c48cebed16dd9e6a22f4e4650a0af581cb1554f71e7d32282714910000b0e"
+    },
+    {
+      "path": "version.log",
+      "bytes": 106,
+      "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    }
+  ],
+  "outputs_artifact_only": [
+    {
+      "path": "budget_graph/roots.jsonl",
+      "bytes": 75506401,
+      "sha256": "06d236528aac7ecb75e5f0b4edcc4554f5cac5c3f5aa8dfb04592a32ee70f18e"
+    },
+    {
+      "path": "fixedlines/root_membership.jsonl",
+      "bytes": 6917232,
+      "sha256": "0cb7d9aa28a2aad1c31e8ea69805ec3856edd23a1704fbb6c225b94eed47d7d7"
+    },
+    {
+      "path": "fixedlines/roots.jsonl",
+      "bytes": 145390020,
+      "sha256": "4f838a261036ee41caaef03a2d6aa5503b1718bdc2f8d6be44018ee9aa282477"
+    }
+  ]
+}
