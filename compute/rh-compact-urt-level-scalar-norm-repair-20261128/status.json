@@ -1,0 +1,26 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: changed non-gauge statements or bodies",
+  "returncode": 1,
+  "wall_s": 0.04,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN118_URT_LEVEL_SCALAR_NORM_REPAIR.py\", line 81, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN118_URT_LEVEL_SCALAR_NORM_REPAIR.py\", line 57, in main\n    compare_sources()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN118_URT_LEVEL_SCALAR_NORM_REPAIR.py\", line 45, in compare_sources\n    q.req(check(a,b), \"changed non-gauge statements or bodies\")\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN108_URT_NATIVE_ENDPOINT_JOIN.py\", line 104, in req\n    if not x: raise RuntimeError(m)\n              ^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: changed non-gauge statements or bodies\n",
+  "id": "rh-compact-urt-level-scalar-norm-repair-20261128",
+  "question": "RUN118 diagnostic replay after audit run 46188869067: preserve its actual compiler failure and replace only unknown norm_apply_le_norm by the available Pi supremum theorem norm_le_pi_norm at the same vector and coordinate. Preserve all five statements, the repaired gauge body, six-root graph, old determinant control and RH-shortcut exclusions. Local scalar cap only; no hybrid existence or RH closure claim.",
+  "requested_by": "GPT MATH lane; exact RUN117 coordinate-norm diagnostic repair",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN118_URT_LEVEL_SCALAR_NORM_REPAIR.py --out {out}",
+  "utc": "2026-11-28T21:10:47Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "6e37e8cbf83e9d2312cb8826ecd3d144fcf904e4",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46190096680",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
