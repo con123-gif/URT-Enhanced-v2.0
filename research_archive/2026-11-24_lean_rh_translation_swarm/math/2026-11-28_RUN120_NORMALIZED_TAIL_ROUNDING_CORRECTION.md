@@ -81,15 +81,39 @@ same positive `f,b` witnesses.  This is the exact missing source dependency.
 
 ## Status
 
-**FIRST REPLAY FAILED; EXACT REPAIR PREPARED.** No RH target is imported. No
-source theorem or determinant prefix is retired. The generic correction is
-compiler-accepted; the compact theorem is not counted until the repair replay
-passes its compiler and axiom guards.
+**NATIVE PASS for this correction only.** Repair Actions
+[`46198732737`](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46198732737),
+job `141145852720`, returned mathematical status `pass`, process exit `0`,
+and wall time `285.77s`.  The staged source SHA-256 is
+`aa4659009d6fcc6d7501c7ed4ad4ef012537e59232ab23c3b5ac13042beb479d`;
+the compiled object SHA-256 is
+`98133c5204925ce9296ba38e3328d0ea1c0f235b152db1bad1cd6a457bec6369`.
+
+All three selected roots compiled with exactly `propext`,
+`Classical.choice`, and `Quot.sound`:
+
+- `urt_floor_four_sub_ceil_three_bounds`: 7260 nodes, 0 missing;
+- `urt_normalized_tail_rounding_bounds`: 7310 nodes, 0 missing;
+- `Data.urt_level_normalized_tail_rounding_bounds`: 122445 nodes, 0 missing.
+
+The context-sensitive union has 122445 nodes and 3931423 edges, versus
+137015 nodes under naive repeated traversal.  All roots have reference
+closure and axiom agreement; `bodyMissing=0`, `collectorUnresolved=0`, no
+nonstandard axioms, no `sorryAx`, and no unsafe/partial nodes.  Dependency
+masks confirm the compact root uses both
+`Data.m_eq_two_mul_varrho_add_two` and accepted RUN119.  `New.grh`,
+`riemannHypothesis`, `star_inequality`, and `Data.integral_forms_long` are
+absent.  The archived graph SHA-256 is
+`e70ecbe8ea064cf1d68faaa1ca5b5ac159e3a0df35bde4e3192fc94c5155e86f`,
+with decompressed-byte verification true.
+
+This proves only the exact rounded-tail interval and its compact
+specialization. `full_RH_replay=false` and `human_assembly_verified=false`.
+No source theorem or determinant prefix is retired.
 
 ## RESUME HERE
 
-Run the authenticated repair replay. If accepted, substitute
-`J-M <= j_N < J-M+2` and `a<=xb+N1` into the weighted tail sum and test
-whether the existing budget still closes with the extra sub-two-unit
-per-level remainder. If compilation fails, repair only the observed
-diagnostic. Do not reopen the rejected full-lattice uniform scalar state.
+Substitute `J-M <= j_N < J-M+2` and `a<=xb+N1` into the actual weighted
+tail sum and derive one explicit total-budget inequality, retaining the
+sub-two-unit remainder at every level.  Do not reopen the rejected
+full-lattice uniform scalar state or retire the determinant prefix.
