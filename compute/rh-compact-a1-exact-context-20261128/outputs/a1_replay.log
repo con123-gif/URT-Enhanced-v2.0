@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN84_A1_EXACT_CONTEXT_QUEUE.py", line 207, in <module>
+    main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN84_A1_EXACT_CONTEXT_QUEUE.py", line 199, in main
+    single.main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN70_A1_SINGLE_PASS.py", line 184, in main
+    header.main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN65_A1_HEADER_CACHE_REPLAY.py", line 172, in main
+    accepted=retry.replay(shared,native.step,root,env,out)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN70_A1_SINGLE_PASS.py", line 176, in replay
+    accepted=previous(shared,once,cwd,env,out)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN84_A1_EXACT_CONTEXT_QUEUE.py", line 194, in replay
+    require(result["returncode"]==0,"isolated supplier failed; inspect run84_supplier.log")
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN84_A1_EXACT_CONTEXT_QUEUE.py", line 93, in require
+    raise RuntimeError(why)
+RuntimeError: isolated supplier failed; inspect run84_supplier.log

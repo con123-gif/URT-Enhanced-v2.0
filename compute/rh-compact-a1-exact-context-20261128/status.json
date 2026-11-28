@@ -1,0 +1,107 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: RUN70 leaf or graph/prune incomplete",
+  "returncode": 1,
+  "wall_s": 157.95,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN84_A1_EXACT_CONTEXT_QUEUE.py\", line 207, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN84_A1_EXACT_CONTEXT_QUEUE.py\", line 204, in main\n    queue.main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN71_A1_CACHED_NATIVE_QUEUE.py\", line 167, in main\n    require(rc==0 and leaf.get(\"combined_accepted\") is True and\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN71_A1_CACHED_NATIVE_QUEUE.py\", line 66, in require\n    raise RuntimeError(msg)\nRuntimeError: RUN70 leaf or graph/prune incomplete\n",
+  "id": "rh-compact-a1-exact-context-20261128",
+  "question": "Replay actual RUN81 f typeclass/context failure using exact upstream lexical context and two isolated modules; preserve original type, eight-root graph and guarded prune audit. No full RH claim.",
+  "requested_by": "GPT kernel lane; dynamic URT exact-context backtrack",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN84_A1_EXACT_CONTEXT_QUEUE.py --out {out}",
+  "utc": "2026-11-28T18:40:37Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "dc55e8a7e41db47b1304ebe81a41ceb5e7f98f60",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46176848127",
+  "outputs_committed": [
+    {
+      "path": "a1/A1Run84ExactContext.lean",
+      "bytes": 13572,
+      "sha256": "b60d0b52028322c16e19270cc0f800c1931e7d541abe4572e6221de1acebeb30"
+    },
+    {
+      "path": "a1/RUN65_A1_HEADER_REPAIR.lean",
+      "bytes": 4885,
+      "sha256": "7f70a42b12cd89809c71fbe2d3fa52422769d93c3d7d05dae27ad2f57506052f"
+    },
+    {
+      "path": "a1/run65_result.json",
+      "bytes": 346,
+      "sha256": "bcf5926068e85a3f0abf0916a6bbae92ae59617c91b7088acb8fea7b0acb4377"
+    },
+    {
+      "path": "a1/run84_supplier.json",
+      "bytes": 396,
+      "sha256": "6f371e7034ae06441886d96b3c71c846fd79414f9a6abf49f051de736eebfea1"
+    },
+    {
+      "path": "a1/run84_supplier.log",
+      "bytes": 698,
+      "sha256": "fb8e0568fb7dd593bb57eb13dec823b0a66f39fd3d7a7bf44a4a73a5c6fcea18"
+    },
+    {
+      "path": "a1_replay.log",
+      "bytes": 1910,
+      "sha256": "e1898f0e37aa304b565962048888e5bcde18880574a149515649d1eb69a4b55d"
+    },
+    {
+      "path": "artifact_download.log",
+      "bytes": 1172,
+      "sha256": "0bef4c7a3fcc6c85c00843e6bc5ce1e68e20c3168f31a745bedd57b2dd9735b5"
+    },
+    {
+      "path": "intake.json",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "intake.log",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 704,
+      "sha256": "5ae80103c7df2bff6498e168f2161f7793e8c6dddefcf7a7b7962853d81b27fd"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8247,
+      "sha256": "5b59132bc4a5e9441210365d967ae6edeb531f370c2a84ae0e29fc1677ae72c0"
+    },
+    {
+      "path": "run71.json",
+      "bytes": 1824,
+      "sha256": "4c69c768acad5d87891feaecd59d54252ba43a8a9564a61485801d14f7b89c5b"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

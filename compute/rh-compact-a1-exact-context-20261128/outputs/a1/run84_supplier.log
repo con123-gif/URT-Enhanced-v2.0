@@ -1,0 +1,12 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/A1Run84ExactContext.lean:127:82: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommRing ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/A1Run84ExactContext.lean:128:22: error: Application type mismatch: The argument
+  L.markOperator ⟨l, a⟩
+has type
+  Module.End (↥embValRing) (SubmoduleElem D.Column)
+but is expected to have type
+  Module.End ℕ ?m.174
+in the application
+  HasType T.p ?m.183 s (L.markOperator ⟨l, a⟩)

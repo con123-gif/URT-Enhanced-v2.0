@@ -110,4 +110,5 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-c1-retained-graph-permission-20261128` | pass | 490.96 | 2026-11-28T17:27:34Z | GPT Galois lane; actual permission diagnostic | Actual RUN102 repaired C1 compiler and eight axiom reports accepted in run 46155395176; repair only authenticated native |
 | `rh-compact-b3-multiplace-import-closure-20261128` | pass | 3165.11 | 2026-11-28T18:21:17Z | GPT Landau lane; actual run 46157393340 diagnostic | Repair actual RUN104 missing ComplexShells object by building the union of pinned original imports; reuse four authentic |
 | `rh-compact-c1-c2-eleven-root-joint-20261128` | pass | 875.65 | 2026-11-28T18:36:57Z | GPT Galois lane; RUN107 actual prerequisite receipts | Use actual accepted C1 five-root and C2 six-root native receipts; execute immutable RUN106 eleven-root joint caller repl |
-| `rh-compact-a1-exact-context-20261128` | queued | | | | |
+| `rh-compact-a1-exact-context-20261128` | error | 157.95 | 2026-11-28T18:40:37Z | GPT kernel lane; dynamic URT exact-context backtrack | Replay actual RUN81 f typeclass/context failure using exact upstream lexical context and two isolated modules; preserve  |
+| `rh-compact-urt-direct-nonzero-terminal-20261128` | queued | | | | |

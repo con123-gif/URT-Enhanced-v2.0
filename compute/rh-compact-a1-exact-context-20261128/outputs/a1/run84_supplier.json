@@ -1,0 +1,13 @@
+{
+  "source_blob": "5ee05abc0b14b6f44385232875b1da0c0aefcfdf",
+  "original_source_blob": "ccae44b8b21d1bface80bc3c8b10370a48c8ea48",
+  "audit_blob": "cdef56739a434142ff7e986bf9f48fa7cffc9f2a",
+  "negative_controls_rejected": 14,
+  "compiler_result": {
+    "returncode": 1,
+    "seconds": 9.03,
+    "log": "run84_supplier.log"
+  },
+  "statement_bridge_checked": false,
+  "full_RH_replay": false
+}
