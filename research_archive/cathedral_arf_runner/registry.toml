@@ -4207,3 +4207,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencie
 timeout_minutes = 320
 requested_by = "GPT dependency lane; exact native cast diagnostic repair"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-normalized-tail-rounding-correction-20261128"
+question = "RUN120 source-faithful correction to the normalized level tail: preserve accepted RUN119, prove M-2 < floor(4M)-ceil(3M) <= M, then prove positivity and J-M <= J-(floor(4M)-ceil(3M)) < J-M+2 under 4M<J, and specialize to compact M=mfb, J=(varrho+2)fa. This replaces the peer audit false exact j_N=J-M and does not import a=xb. Check three roots, direct RUN119 dependency, standard axioms, graph closure and RH-shortcut absence. No determinant retirement or RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN120_URT_NORMALIZED_TAIL_ROUNDING_CORRECTION.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; dynamic URT exact normalized-tail rounding correction"
+claim = "independent"
