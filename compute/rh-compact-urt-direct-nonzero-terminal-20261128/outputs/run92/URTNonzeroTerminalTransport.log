@@ -1,0 +1,5 @@
+URT_NONZERO_JOIN_GUARDS_OK
+'urt_nonzero_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_nonzero_primeError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_nonzero_right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_nonzero_zeta_line' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,38 @@
+{
+  "Data.run90_squared_witness_integral_forms_long": {
+    "exit": 0,
+    "nodes": 204148,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "Data.urt_direct_nonzero_integral_forms_long": {
+    "exit": 0,
+    "nodes": 204151,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "run91_squared_star_inequality": {
+    "exit": 0,
+    "nodes": 206897,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "urt_nonzero_star": {
+    "exit": 0,
+    "nodes": 206900,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "urt_native_zeta_line": {
+    "exit": 0,
+    "nodes": 207825,
+    "missing": 0,
+    "log": "audit-4.json"
+  },
+  "urt_nonzero_zeta_line": {
+    "exit": 0,
+    "nodes": 207828,
+    "missing": 0,
+    "log": "audit-5.json"
+  }
+}
