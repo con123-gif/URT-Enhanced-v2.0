@@ -1,0 +1,36 @@
+{
+  "roots": [
+    "urt_floor_four_sub_ceil_three_bounds",
+    "urt_normalized_tail_rounding_bounds",
+    "Data.urt_level_normalized_tail_rounding_bounds"
+  ],
+  "nodes": 122445,
+  "edges": 3931423,
+  "missing": 0,
+  "mask_histogram": {
+    "7": 7260,
+    "6": 50,
+    "4": 115135
+  },
+  "per_root": {
+    "urt_floor_four_sub_ceil_three_bounds": {
+      "exit": 0,
+      "nodes": 7260,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "urt_normalized_tail_rounding_bounds": {
+      "exit": 0,
+      "nodes": 7310,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.urt_level_normalized_tail_rounding_bounds": {
+      "exit": 0,
+      "nodes": 122445,
+      "missing": 0,
+      "log": "audit-2.json"
+    }
+  },
+  "naive_repeated_nodes": 137015
+}

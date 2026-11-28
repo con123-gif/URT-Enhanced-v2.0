@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "urt_floor_four_sub_ceil_three_bounds:present": true,
+    "urt_normalized_tail_rounding_bounds:present": true,
+    "Data.urt_level_normalized_tail_rounding_bounds:present": true,
+    "Data.urt_uniform_scalar_exponent_gt_level_budget:present": true,
+    "Data.roundUp_mem_Icc:present": true,
+    "Data.m_eq_two_mul_varrho_add_two:present": true,
+    "Int.sub_one_lt_floor:present": true,
+    "Int.ceil_lt_add_one:present": true,
+    "Data.integral_forms_long:absent": true,
+    "star_inequality:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "urt_floor_four_sub_ceil_three_bounds:root": true,
+    "urt_normalized_tail_rounding_bounds:root": true,
+    "Data.urt_level_normalized_tail_rounding_bounds:root": true
+  },
+  "masks": {
+    "Data.urt_level_normalized_tail_rounding_bounds": 4,
+    "Data.urt_uniform_scalar_exponent_gt_level_budget": 4,
+    "Data.roundUp_mem_Icc": 4,
+    "Int.ceil_lt_add_one": 7,
+    "Data.integral_forms_long": 0,
+    "star_inequality": 0,
+    "Data.m_eq_two_mul_varrho_add_two": 4,
+    "Int.sub_one_lt_floor": 7,
+    "urt_floor_four_sub_ceil_three_bounds": 7,
+    "urt_normalized_tail_rounding_bounds": 6,
+    "New.grh": 0,
+    "riemannHypothesis": 0
+  },
+  "scope": "normalized tail rounding correction only; determinant prefix retained",
+  "human_assembly_verified": false
+}

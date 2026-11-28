@@ -1,0 +1,20 @@
+{
+  "urt_floor_four_sub_ceil_three_bounds": {
+    "exit": 0,
+    "nodes": 7260,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "urt_normalized_tail_rounding_bounds": {
+    "exit": 0,
+    "nodes": 7310,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.urt_level_normalized_tail_rounding_bounds": {
+    "exit": 0,
+    "nodes": 122445,
+    "missing": 0,
+    "log": "audit-2.json"
+  }
+}
