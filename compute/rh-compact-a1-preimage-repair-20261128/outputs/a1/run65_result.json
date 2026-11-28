@@ -1,0 +1,11 @@
+{
+  "source_blob": "0b809db534349fdf6b5d179365a6045f28d7dc7c",
+  "candidate_blob": "f41c28d6e82fa8ba2aae8ca4e50f0d1ff6ddbbcf",
+  "static_controls_rejected": 4,
+  "cache_verified": true,
+  "native_verified": false,
+  "graph_and_prune_complete": false,
+  "full_RH_replay": false,
+  "combined_accepted": false,
+  "error": "RUN65 leaf/graph audit not accepted; inspect actual logs"
+}
