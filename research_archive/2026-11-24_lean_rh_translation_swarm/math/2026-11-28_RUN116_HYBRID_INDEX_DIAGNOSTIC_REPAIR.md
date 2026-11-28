@@ -60,14 +60,37 @@ For a `Data P` object, all original quantifiers and local integrality hypotheses
 - Six-root union: 206,902 nodes, 8,688,496 edges, zero missing.  Every per-root audit exited 0.  The repeated scan would visit 1,012,458 nodes; this is evidence for shared graph traversal/caching only, not an O(N) theorem about general proof discovery.
 - The terminal two-stage root contains `Data.urt_indexLe_join`, `Data.urt_indexLe_scalar`, `Data.urt_indexLe_two_stage`, and `Data.IndexLe`.  `New.grh` and `riemannHypothesis` have mask zero.  Old family suppliers are absent from the relevant repaired roots; they remain present in their own comparison root and are not deleted.
 
+## RUN118 follow-on — accepted pointwise scalar supplier
+
+After RUN116 passed, the already-prepared audit replay of RUN112 was allowed to run without duplication.  Audit run `46188869067` actually failed after 224.8 seconds at one identifier: `norm_apply_le_norm` was unavailable at the coordinate estimate in `Data.urt_scalar_diag_gauge`.  The mathematical inequality needed there is the Pi supremum projection
+
+\[
+  \lVert v_i\rVert\le \lVert v\rVert,
+\]
+
+available in the pinned environment as `norm_le_pi_norm v i`.  RUN118 changed only that identifier and preserved all five theorem statements and the other four theorem bodies.
+
+The first RUN118 queue attempt, run `46190096680`, stopped in 0.04 seconds at the source-drift guard: the locally generated file had one extra trailing blank line beyond the final unchanged theorem body.  The byte-level comparison showed identical headers, identical pre-gauge prefix and identical mathematical suffix; only that final newline differed.  Removing it produced source blob `001b342b3e7b40156ae21fa129ee5fa96d66371e`.
+
+The second replay [Actions run 46190387839](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46190387839), source commit `9edd48f2a8f1c9266812d4a10310dc078baee425`, is actual `status=pass`, return code 0, wall 388.47 seconds.  Its exact checks are:
+
+- five exact source headers, four unchanged non-gauge bodies and four rejected mutation controls;
+- all five declarations compiled: `Data.urt_tableau_weight_sum_le`, `Data.urt_scalar_diag_gauge`, `Data.urt_scalar_diag_integral`, `Data.urt_fourier_integral_move`, `Data.urt_fourier_scalar_cap`;
+- every declaration and every graph root uses exactly `propext`, `Classical.choice`, `Quot.sound`;
+- compiled object SHA-256 `d7782ed998f4e4d4e8d53dba0658770cd4d4c559a69e7bb22649437ff3c0a33d`;
+- six-root union: 125,083 nodes, 4,063,172 edges, zero missing, every per-root audit exit 0; the naive repeated scan would visit 742,221 nodes;
+- the old determinant supplier remains present in its control root but is absent from every scalar root; `one_determinant`, `integral_forms_long`, `star_inequality`, `New.grh`, and `riemannHypothesis` are absent from every scalar root.
+
+Mathematically, RUN118 now proves the exact local sequence needed by the two-stage route: each tableau coordinate weight is at most `f*a`; an inverse diagonal level shift can be repaired by the common scalar `N^(f*a)`; the repair preserves the integral lattice; the native Fourier integrality move can be iterated; and after `j` steps the single scalar `N^((j+1)f*a)` makes the whole Fourier iterate integral.  This removes the old determinant sum from the scalar tail only.  It does not delete or replace the determinant prefix.
+
 ## Still open
 
-- RUN112's pointwise scalar supplier is not accepted.  RUN116 is conditional on its explicit local scalar premise.
-- RUN115's accepted weighted aggregation has not yet been instantiated with the exact source `allowedLoss`/`log p` objects and fed into RUN116's `he` premise.
+- RUN118's pointwise scalar supplier and RUN116's generic junction have passed separately, but their exact common Fourier-tail instantiation has not yet been compiled in one environment.
+- RUN115's accepted weighted aggregation has not yet been instantiated with the exact source `allowedLoss`/`log p` objects and fed into RUN116's finite-set `he` premise.
 - Original A1--C3 human obligations, original/reduced graphs, and all terminal closure requirements remain live.  This checkpoint is not an RH proof.
 
 ## RESUME HERE
 
-Inspect the peer RUN112 repair's actual compiler receipt; if and only if its unchanged pointwise scalar declaration passes, instantiate RUN115's weighted cap with the exact source `allowedLoss` and `log p`, then feed the resulting finite-set bound into `Data.urt_indexLe_two_stage`.  Do not reopen the modular orbit-rank branch or claim terminal closure before that exact joint replay and dependency audit pass.
+Build the smallest joint module containing the accepted RUN118 scalar declarations and RUN116 junction, then prove the exact source adapter from `Data.urt_fourier_scalar_cap` to the local scalar premise of `Data.urt_indexLe_two_stage`; instantiate RUN115's weighted cap with the literal `allowedLoss` and `log p` only where the source quantifiers match.  Replay that adapter with a constructor-inclusive terminal graph.  Do not reopen the modular orbit-rank branch, retire the determinant prefix, or claim RH closure before this exact joint replay passes.
 
 Credit: Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude for the compact source and prior derivations; Cornelius Lytollis (@con123-gif), assisted by ChatGPT/Codex, for this repair and audit.
