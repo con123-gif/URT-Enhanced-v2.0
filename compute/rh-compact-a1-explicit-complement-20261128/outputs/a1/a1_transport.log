@@ -1,0 +1,77 @@
+RUN76 original target arguments: 10
+RUN76_BINDER|P|Lean.BinderInfo.implicit|Parameters
+RUN76_BINDER|p|Lean.BinderInfo.implicit|ℕ
+RUN76_BINDER|D|Lean.BinderInfo.implicit|Data P
+RUN76_BINDER|inst|Lean.BinderInfo.instImplicit|Fact (Nat.Prime p)
+RUN76_BINDER|inst|Lean.BinderInfo.instImplicit|PadicPlace p
+RUN76_BINDER|Λ|Lean.BinderInfo.implicit|Finset (FinPlace D.E)
+RUN76_BINDER|l|Lean.BinderInfo.implicit|FinPlace D.E
+RUN76_BINDER|N|Lean.BinderInfo.implicit|ℕ
+RUN76_BINDER|W|Lean.BinderInfo.implicit|ValuationSubring D.E
+RUN76_BINDER|ℓ|Lean.BinderInfo.implicit|ℕ
+RUN76_BINDER|x|Lean.BinderInfo.implicit|ℝ
+RUN76_BINDER|y|Lean.BinderInfo.implicit|ℝ
+RUN76_BINDER|z|Lean.BinderInfo.implicit|ℝ
+RUN76_BINDER|Q|Lean.BinderInfo.implicit|D.Φ → Prop
+RUN76_BINDER|inst|Lean.BinderInfo.instImplicit|NeZero N
+RUN76_BINDER|L|Lean.BinderInfo.default|IsMarked Λ
+RUN76_BINDER|a|Lean.BinderInfo.default|l ∈ Λ
+RUN76_BINDER|hW|Lean.BinderInfo.default|W = (IsDedekindDomain.HeightOneSpectrum.valuation D.E l).valuationSubring
+RUN76_BINDER|T|Lean.BinderInfo.default|TwistingData N ↥W ↥embValRing
+RUN76_BINDER|hp|Lean.BinderInfo.default|¬IsUnit ↑T.p
+RUN76_BINDER|e|Lean.BinderInfo.default|T.p = p
+RUN76_BINDER|t|Lean.BinderInfo.default|ZMod N ≃ Subtype Q
+RUN76_BINDER|hS|Lean.BinderInfo.default|∀ (σ : D.Φ), Q σ ↔ σ ∈ D.tops ∧ (inducedPlace σ = l ∨ inducedPlace σ = star l)
+RUN76_BINDER|hc|Lean.BinderInfo.default|∀ (s : ZMod N) (x : ↥W),
+  ↑((T.ι s) x) = (if T.isEven s = true then Φ ↑(t s) else (Φ ↑(t s)).comp (starRingEnd D.E)) ↑x
+RUN76_BINDER|hA|Lean.BinderInfo.default|markExponent l = D.a * #{s | T.isEven s = true}
+RUN76_BINDER|big|Lean.BinderInfo.default|HeckeSizes T.P T.o₀ N D.k D.a (D.ceilLogM p) ℓ x y z
+RUN76_BINDER|s|Lean.BinderInfo.default|ℕ
+RUN76_HAS_TYPE_ARG|↥embValRing|Type
+RUN76_HAS_TYPE_ARG|↥D.Column|Type
+RUN76_HAS_TYPE_ARG|embValRing.instCommRingSubtypeMem|CommRing ↥embValRing
+RUN76_HAS_TYPE_ARG|D.Column.addCommGroup|AddCommGroup ↥D.Column
+RUN76_HAS_TYPE_ARG|D.Column.module'|Module ↥embValRing ↥D.Column
+RUN76_HAS_TYPE_ARG|↑T.p|↥embValRing
+RUN76_HAS_TYPE_ARG|integralColumns|Submodule ↥embValRing ↥D.Column
+RUN76_HAS_TYPE_ARG|s|ℕ
+RUN76_HAS_TYPE_ARG|L.markOperator ⟨l, a⟩|Module.End (↥embValRing) (SubmoduleElem D.Column)
+RUN76_HAS_TYPE_ARG|(z + x * ↑s + y) * ↑(Module.finrank ℂ (SubmoduleElem D.Column))|ℝ
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:54:31: error: Application type mismatch: The argument
+  f
+has type
+  @LinearMap (↥embValRing) (↥embValRing) (SubsemiringClass.toCommSemiring embValRing).toSemiring
+    (SubsemiringClass.toCommSemiring embValRing).toSemiring (RingHom.id ↥embValRing)
+    (DoubleCosets (stdSpace D.E (D.X 0)).embFin.range (D.columnLevel 0) → WeylIndex (D.X 0) D.κ → ↥embValRing)
+    (SubmoduleElem D.Column) Pi.addCommMonoid D.Column.addCommMonoid
+    (Pi.Function.module (DoubleCosets (stdSpace D.E (D.X 0)).embFin.range (D.columnLevel 0)) (↥embValRing)
+      (WeylIndex (D.X 0) D.κ → ↥embValRing))
+    D.Column.module'
+but is expected to have type
+  @LinearMap (↥embValRing) (↥embValRing) CommRing.toCommSemiring.toSemiring CommRing.toCommSemiring.toSemiring
+    (RingHom.id ↥embValRing)
+    (StdClasses (D.columnLevel 0) → ((i : D.Φ) → StdTableau (D.X 0) (Fintype.card (D.X 0)) (D.κ i)) → ↥embValRing)
+    (↥(levelSpace (smoothFormRep (stdSpace D.E (D.X 0)).embFin ?m.1459) (D.columnLevel 0) ?m.1460)) Pi.addCommMonoid
+    AddCommGroup.toAddCommMonoid
+    (Pi.Function.module (StdClasses (D.columnLevel 0)) (↥embValRing)
+      (((i : D.Φ) → StdTableau (D.X 0) (Fintype.card (D.X 0)) (D.κ i)) → ↥embValRing))
+    ?m.1356
+in the application
+  @hasType_twisted_hecke N D.k D.a (↥(IsDedekindDomain.HeightOneSpectrum.valuation D.E l).valuationSubring)
+    (↥embValRing) (StdClasses (D.columnLevel 0)) (WeylIndexFam (fun τ => D.X 0) fun τ => D.κ ↑τ) a1Run76Unused14
+    (IsDedekindDomain.HeightOneSpectrum.valuation D.E l).valuationSubring.instCommRingSubtypeMem
+    (ValuationSubring.isLocalRing (IsDedekindDomain.HeightOneSpectrum.valuation D.E l).valuationSubring)
+    embValRing.instCommRingSubtypeMem (ValuationSubring.instIsDomainSubtypeMem embValRing)
+    (ValuationSubring.instValuationRingSubtypeMem embValRing) T instFintypeStdClasses
+    (SubsemiringClass.instCharZero embValRing) hp (D.ceilLogM p) ℓ x y z big
+    ((i : D.Φ) → StdTableau (D.X 0) (Fintype.card (D.X 0)) (D.κ i))
+    (↥(levelSpace (smoothFormRep (stdSpace D.E (D.X 0)).embFin ?m.1459) (D.columnLevel 0) ?m.1460)) Pi.instFintype x✝
+    Pi.instFintype ?m.1355 ?m.1356 f
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:315:0: error: RUN76 forbidden direct proof reference
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:502:30: error(lean.unknownIdentifier): Unknown constant `Columns.hasType_markOperator_run55`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:511:48: error(lean.unknownIdentifier): Unknown constant `Columns.hasType_markOperator_run55`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:550:37: error(lean.unknownIdentifier): Unknown constant `Columns.hasType_markOperator_run55`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:558:14: error(lean.unknownIdentifier): Unknown constant `Columns.hasType_markOperator_run55`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:559:14: error(lean.unknownIdentifier): Unknown constant `Data.IsMarked.hasType_markOperator_run57`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:560:14: error(lean.unknownIdentifier): Unknown constant `Data.IsMarked.hasType_prod_markOperator_pow_run57`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/a1/MarkedTransportRun57.lean:561:14: error(lean.unknownIdentifier): Unknown constant `Data.exists_indexDvd_Bmu_divisible_run57`
