@@ -1,0 +1,10 @@
+RUN103_FIT_STAR_EDGE|Data.run103_finite_integral_forms_long
+RUN103_FIT_STAR_EDGE|run103_finite_squared_star
+RUN103_ORIGINAL_INTERFACES_OK
+'exists_isFitFamily_finite_fused_run92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.integral_forms_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.run90_squared_witness_integral_forms_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.run103_finite_integral_forms_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run91_original_star_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run91_squared_star_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run103_finite_squared_star' depends on axioms: [propext, Classical.choice, Quot.sound]

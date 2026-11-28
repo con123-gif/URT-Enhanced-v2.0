@@ -1,0 +1,67 @@
+{
+  "roots": [
+    "urt_native_zeta_line",
+    "urt_nonzero_zeta_line",
+    "run103_finite_squared_star",
+    "Data.run103_finite_integral_forms_long",
+    "Data.urt_finite_nonzero_C",
+    "urt_finite_nonzero_zeta_line"
+  ],
+  "nodes": 207864,
+  "edges": 8756409,
+  "missing": 0,
+  "mask_histogram": {
+    "63": 204130,
+    "39": 2748,
+    "35": 925,
+    "3": 16,
+    "13": 1,
+    "1": 5,
+    "2": 5,
+    "50": 4,
+    "60": 23,
+    "12": 1,
+    "4": 1,
+    "48": 1,
+    "32": 4
+  },
+  "per_root": {
+    "urt_native_zeta_line": {
+      "exit": 0,
+      "nodes": 207825,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "urt_nonzero_zeta_line": {
+      "exit": 0,
+      "nodes": 207828,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "run103_finite_squared_star": {
+      "exit": 0,
+      "nodes": 206904,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.run103_finite_integral_forms_long": {
+      "exit": 0,
+      "nodes": 204155,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Data.urt_finite_nonzero_C": {
+      "exit": 0,
+      "nodes": 204158,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "urt_finite_nonzero_zeta_line": {
+      "exit": 0,
+      "nodes": 207835,
+      "missing": 0,
+      "log": "audit-5.json"
+    }
+  },
+  "naive_repeated_nodes": 1238705
+}

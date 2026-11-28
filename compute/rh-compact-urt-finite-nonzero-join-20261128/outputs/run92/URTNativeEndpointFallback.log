@@ -1,0 +1,5 @@
+URT_NATIVE_ENDPOINT_GUARDS_OK
+'urt_native_primeError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_native_right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_native_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_native_zeta_line' depends on axioms: [propext, Classical.choice, Quot.sound]
