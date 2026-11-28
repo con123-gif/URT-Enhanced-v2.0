@@ -1,0 +1,47 @@
+{
+  "roots": [
+    "Data.finrank_rows_le_mass",
+    "Data.theta_mass_native_bridge_run113",
+    "Data.theta_reference_mass_bound_run112",
+    "Data.finrank_rows_le_mass_reference_theta112"
+  ],
+  "nodes": 190853,
+  "edges": 7330723,
+  "missing": 0,
+  "mask_histogram": {
+    "3": 54512,
+    "15": 136307,
+    "1": 4,
+    "11": 2,
+    "14": 26,
+    "2": 1,
+    "10": 1
+  },
+  "per_root": {
+    "Data.finrank_rows_le_mass": {
+      "exit": 0,
+      "nodes": 190825,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.theta_mass_native_bridge_run113": {
+      "exit": 0,
+      "nodes": 190849,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.theta_reference_mass_bound_run112": {
+      "exit": 0,
+      "nodes": 136333,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.finrank_rows_le_mass_reference_theta112": {
+      "exit": 0,
+      "nodes": 136336,
+      "missing": 0,
+      "log": "audit-3.json"
+    }
+  },
+  "naive_repeated_nodes": 654343
+}

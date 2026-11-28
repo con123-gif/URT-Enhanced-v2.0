@@ -1,0 +1,37 @@
+{
+  "scope": "reference mass and native equality bridge",
+  "kernel": true,
+  "graph": true,
+  "prune": true,
+  "terminal_audit": false,
+  "full_RH_replay": false,
+  "steps": {
+    "kernel": {
+      "returncode": 0,
+      "log_sha256": "54d52342b370223253a0762c7327e355c4103c37a5f625831ffa8f1ca21c88ca"
+    },
+    "graph": {
+      "returncode": 0,
+      "log_sha256": "bcf0fed733d36d33850343536c584399464cafa2c1aa3d165643ca195d9eca15"
+    },
+    "scan_prune": {
+      "returncode": 0,
+      "log_sha256": "ccb08d130bb9071a912556a3750d0a4976d77b9777d32df47121ae62dd06e0f8"
+    }
+  },
+  "leaf_object_sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb",
+  "workspace_authentication": "caller must supply authenticated extended cache; source pins and object presence checked here",
+  "object_sha256": "eb93e8817101a3c829794c4887a772cea5171312a73ab0a097f1a52da3f13970",
+  "watched_masks": {
+    "Data.finrank_rows_le_mass": 1,
+    "Data.theta_mass_native_bridge_run113": 2,
+    "Data.theta_reference_mass_bound_run112": 14,
+    "Data.finrank_rows_le_mass_reference_theta112": 10,
+    "Data.classAut_eq_bot_of_le_chosenLevel": 15,
+    "ThetaRun82.chosenLevel_free": 14,
+    "ThetaRun82.chosenLevel_free_original": 0,
+    "Data.finrank_rows_eq_finrank_goodForms": 3,
+    "Data.trace_heckeOnGood_eq": 3,
+    "classAut_eq_bot": 15
+  }
+}

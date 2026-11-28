@@ -1,0 +1,203 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 412.82,
+  "tail": "",
+  "id": "rh-compact-theta-reference-mass-20261128",
+  "question": "Theta RUN114: use the single authenticated extended compact cache, replay the exact previously accepted freeness source in that build, then run unchanged RUN113 four-root reference-mass and native-rank bridge checks, axiom audit and bounded scan/prune. Refuse missing original RowDimension; no cold project build, no mixed original caches, no terminal deletion or independent human RH closure.",
+  "requested_by": "GPT theta lane; 28 November dynamic URT directive",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN114_REFERENCE_MASS_AUTHENTICATED_QUEUE.py --out {out}",
+  "utc": "2026-11-28T21:36:13Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "8c915a502d96dcb78d5aa0eb4bc1b71b682369c5",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46191777239",
+  "outputs_committed": [
+    {
+      "path": "extension_download.log",
+      "bytes": 1874,
+      "sha256": "6ff95065be145063a94a44b01454eb5ddef6477648bb38820c6721ab8319848a"
+    },
+    {
+      "path": "extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "leaf/ThetaLeafRun92.lean",
+      "bytes": 11781,
+      "sha256": "3e076bc4fa2169cb75c727d5231673e2913a46a50ecff0cb8260789ad9c6a618"
+    },
+    {
+      "path": "leaf/ThetaLeafRun92.olean",
+      "bytes": 580736,
+      "sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb"
+    },
+    {
+      "path": "leaf/prior_leaf_receipt.json",
+      "bytes": 1428,
+      "sha256": "92f58acc860267e4609b833c0394d3b4b812920795fb6fb381ffc2601cb23496"
+    },
+    {
+      "path": "leaf_download.log",
+      "bytes": 782,
+      "sha256": "baf11eaa2df877cd730dd5b97cd7cd67265dc57d493304c7dc3ccccccb9fc365"
+    },
+    {
+      "path": "leaf_recompile.log",
+      "bytes": 127971,
+      "sha256": "de37cacda327361cdf808072ad9b2fdbd2650717de5fae5b7e3df3f1c81d58eb"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 860,
+      "sha256": "722552d8333908bd230f6a91030c2bd17656a38d43f5c078966d269e4e2074f8"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mass/Theta113Graph.lean",
+      "bytes": 8081,
+      "sha256": "4317b57e89546e71599292e5329549b08eae77909d582c07c9416744493ce926"
+    },
+    {
+      "path": "mass/Theta113ScanPrune.lean",
+      "bytes": 7160,
+      "sha256": "dd595be90904a374b787342273b92b53e166ca7ceca93e88be3fbb5823d9c0df"
+    },
+    {
+      "path": "mass/ThetaLeafRun92.olean",
+      "bytes": 580736,
+      "sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb"
+    },
+    {
+      "path": "mass/ThetaReferenceMassRun113.lean",
+      "bytes": 9597,
+      "sha256": "724237008fa5fd56fa23fce84b6bf943f260960d5848fe8e0b5c488825a902c9"
+    },
+    {
+      "path": "mass/ThetaReferenceMassRun113.olean",
+      "bytes": 286712,
+      "sha256": "eb93e8817101a3c829794c4887a772cea5171312a73ab0a097f1a52da3f13970"
+    },
+    {
+      "path": "mass/audit-0.json",
+      "bytes": 463,
+      "sha256": "dd85188b34d6a825469f5c71822380d99f6ee50d01314092d4aa2ff0c58a88d9"
+    },
+    {
+      "path": "mass/audit-1.json",
+      "bytes": 463,
+      "sha256": "73a0d37013c60949dc7d16a10dfa28622e3480549af13ee44d651f73e6116fd7"
+    },
+    {
+      "path": "mass/audit-2.json",
+      "bytes": 463,
+      "sha256": "51dc2f98c7a7149caefd3395b808923e176cf50dca397e4435a1fc0533335bb9"
+    },
+    {
+      "path": "mass/audit-3.json",
+      "bytes": 463,
+      "sha256": "7269f0b480a45048aab658796e923bd206ae977af240ba3e8400897453dbdcfa"
+    },
+    {
+      "path": "mass/graph.log",
+      "bytes": 391,
+      "sha256": "bcf0fed733d36d33850343536c584399464cafa2c1aa3d165643ca195d9eca15"
+    },
+    {
+      "path": "mass/kernel.log",
+      "bytes": 455,
+      "sha256": "54d52342b370223253a0762c7327e355c4103c37a5f625831ffa8f1ca21c88ca"
+    },
+    {
+      "path": "mass/root_audits.json",
+      "bytes": 518,
+      "sha256": "6e50a76f663217d1af67d90ab20e183d109991c7b614ec315e883b66644445fb"
+    },
+    {
+      "path": "mass/run113.json",
+      "bytes": 1352,
+      "sha256": "e30961db40b1f97820790306abfbe50e9598cfd6f5db3e6cf839b9059c81a75b"
+    },
+    {
+      "path": "mass/scan_prune.log",
+      "bytes": 1413,
+      "sha256": "ccb08d130bb9071a912556a3750d0a4976d77b9777d32df47121ae62dd06e0f8"
+    },
+    {
+      "path": "mass/union_summary.json",
+      "bytes": 991,
+      "sha256": "55efe4da199645c8e750e4f3ca4a5a31fe503dc638a75216e25e5a3bea8d1d9b"
+    },
+    {
+      "path": "mass.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 9312,
+      "sha256": "c5a0631e88a165ba85ea7fd204b6bf5e4097656b1733208f372802cbf0d24c89"
+    },
+    {
+      "path": "previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "restore_extended.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run114_queue.json",
+      "bytes": 2296,
+      "sha256": "2b80df24e36ab944aee0880afe55ac46c342f3a94326a483c0957f8b521f49b1"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": [
+    {
+      "path": "mass/root_membership.jsonl",
+      "bytes": 18832828,
+      "sha256": "a780ac2679d5b8db16059f74e29f2dd583ab45f01e350283ea393e3d2ac966c4"
+    },
+    {
+      "path": "mass/theta113_union.jsonl",
+      "bytes": 506154509,
+      "sha256": "4936a6c08855d7b575ffe4e5f872ff51eda4e32c9b54834d6e23da26a55b9ad0"
+    }
+  ]
+}
