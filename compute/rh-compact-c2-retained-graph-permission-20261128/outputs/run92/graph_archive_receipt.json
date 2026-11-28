@@ -1,0 +1,12 @@
+{
+  "raw_name": "six_root_graph.jsonl",
+  "raw_bytes": 583493744,
+  "raw_sha256": "21f3cefa70bf7f7ddf1801de571e786a3182af3b67f4f1d96dc8632c68bff8da",
+  "archive_name": "six_root_graph.jsonl.gz",
+  "archive_bytes": 47882031,
+  "archive_sha256": "45aac2308e77f8fb256ff0ef94da32ef6cd77cb57220191e3291542a5776a5ee",
+  "decompressed_sha256_verified": true,
+  "raw_removed_after_verification": true,
+  "projection_input": "same bytes in read-only seekable memory; independent verifier unchanged",
+  "full_RH_replay": false
+}

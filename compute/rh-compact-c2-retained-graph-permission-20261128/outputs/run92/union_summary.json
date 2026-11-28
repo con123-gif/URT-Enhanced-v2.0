@@ -1,0 +1,64 @@
+{
+  "roots": [
+    "c2_isAlgebraic_of_arch",
+    "c2_heightLe_nonneg_arch",
+    "Data.integral_forms_long",
+    "Data.run90_squared_witness_integral_forms_long",
+    "run91_original_star_control",
+    "run91_squared_star_inequality"
+  ],
+  "nodes": 206907,
+  "edges": 8692855,
+  "missing": 0,
+  "mask_histogram": {
+    "63": 58240,
+    "43": 3,
+    "62": 7440,
+    "42": 4,
+    "60": 138386,
+    "20": 9,
+    "40": 75,
+    "48": 2748,
+    "16": 1,
+    "32": 1
+  },
+  "per_root": {
+    "c2_isAlgebraic_of_arch": {
+      "exit": 0,
+      "nodes": 58243,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "c2_heightLe_nonneg_arch": {
+      "exit": 0,
+      "nodes": 65687,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.integral_forms_long": {
+      "exit": 0,
+      "nodes": 204075,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.run90_squared_witness_integral_forms_long": {
+      "exit": 0,
+      "nodes": 204148,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "run91_original_star_control": {
+      "exit": 0,
+      "nodes": 206824,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "run91_squared_star_inequality": {
+      "exit": 0,
+      "nodes": 206897,
+      "missing": 0,
+      "log": "audit-5.json"
+    }
+  },
+  "naive_repeated_nodes": 945874
+}
