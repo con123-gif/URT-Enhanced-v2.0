@@ -178,12 +178,23 @@
       },
       "latest_foreign_full_pr": {
         "pr": 34735,
-        "state": "open",
+        "state": "closed",
         "author": "amtamaddon",
         "exact_file": "proofs/mo-466218.lean",
-        "verdict": "unconfirmed"
+        "verdict": "unconfirmed",
+        "merged": true,
+        "merged_at": "2026-11-28T18:55:38Z"
       },
-      "remaining_obstruction": "Competing full proof PR34735 open; withhold duplicate."
+      "remaining_obstruction": "Current foreign merged proof shorter; archived independent certificate preserved; no eligible replacement.",
+      "current_foreign_incumbent": {
+        "pr": 34735,
+        "author": "amtamaddon",
+        "merged_at": "2026-11-28T18:55:38Z",
+        "main_blob": "417c9cec523306e32f3797d6f93e100bb37fbb16",
+        "counted_chars": 2612,
+        "archive_counted_chars": 3294,
+        "archive_numerically_eligible": false
+      }
     },
     {
       "problem_id": "oeis-a081670",
@@ -965,7 +976,7 @@
       "merged_and_credited": "not_confirmed",
       "genuine_open_status": "full_unbounded_source_claim_no_exact_prior_resolution_found_in_bounded_review",
       "proof_summary": "Every continuous fixed-size real matrix curve with jointly vanishing late-time commutators has a continuous globally commuting approximating curve, with no boundedness assumption. Center reduction plus bounded cluster-span projection.",
-      "remaining_obstruction": "Official statement merged, exact source equal, proof fixture read back; actual imported-target checker verdict and authorized PR submission permissions remain outstanding. No competing full PR in current exact search.",
+      "remaining_obstruction": "Current foreign merged proof shorter; archived independent certificate preserved; no eligible replacement.",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10398",
       "statement_state": "closed",
       "statement_merged": true,
@@ -982,9 +993,20 @@
       "latest_competing_full_pr": {
         "pr": 35734,
         "author": "MMexicann",
-        "state": "open",
+        "state": "closed",
         "full_proof_path_confirmed": true,
-        "checker_verdict_not_observed": true
+        "checker_verdict_not_observed": true,
+        "merged": true,
+        "merged_at": "2026-11-28T19:21:47Z"
+      },
+      "current_foreign_incumbent": {
+        "pr": 35734,
+        "author": "MMexicann",
+        "merged_at": "2026-11-28T19:21:47Z",
+        "main_blob": "5ea93aad153f219b908d8832a20f34e6a3efa8c1",
+        "counted_chars": 6825,
+        "archive_counted_chars": 9847,
+        "archive_numerically_eligible": false
       }
     },
     {
@@ -1564,7 +1586,7 @@
       "proof_pr": null,
       "merged_and_credited": "not_confirmed",
       "official_full_proof_checker_verdict": "not_submitted",
-      "remaining_obstruction": "Official statement merged, exact source equal, proof fixture read back; actual imported-target checker verdict and authorized PR submission permissions remain outstanding. No competing full PR in current exact search.",
+      "remaining_obstruction": "Archived proof 2086 vs current 3143, 33.63% shorter; existing imported-target fixture read back exactly, fresh checker execution and submission permission outstanding.",
       "statement_merged_at": "2026-11-28T16:13:12Z",
       "statement_merge_commit": "bd331ccae2be0848f6908949f150768c891176d9",
       "registered_statement_blob": "9693c1e1cb2cb285b2ebfb3537ef8717e796fef6",
@@ -1578,9 +1600,30 @@
       "latest_competing_full_pr": {
         "pr": 35630,
         "author": "eliayousf",
-        "state": "open",
+        "state": "closed",
         "full_proof_path_confirmed": true,
-        "checker_verdict_not_observed": true
+        "checker_verdict_not_observed": true,
+        "merged": true,
+        "merged_at": "2026-11-28T19:19:48Z"
+      },
+      "current_foreign_incumbent": {
+        "pr": 35630,
+        "author": "eliayousf",
+        "merged_at": "2026-11-28T19:19:48Z",
+        "main_blob": "0a4f56a72640ad5437d2d01099645296baa58aa1",
+        "counted_chars": 3143,
+        "archive_counted_chars": 2086,
+        "archive_numerically_eligible": true
+      },
+      "latest_improvement_gate": {
+        "main_chars": 3143,
+        "archive_chars": 2086,
+        "fixture_commit": "cc49843ec3f7dd1cbd5376e3fe2f341eaca43cbf",
+        "statement_equal": true,
+        "fixture_equal": true,
+        "foreign_pending_pr": null,
+        "verdict": "unobserved",
+        "disposition": "fresh_exact_check_and_permission_hold"
       }
     }
   ],
@@ -1665,8 +1708,8 @@
     "upstream": "lefttosolve2/open-math-agents",
     "canonical_certificates": 37,
     "main_paths_rechecked": 37,
-    "main_proofs_present": 31,
-    "main_paths_absent": 6,
+    "main_proofs_present": 34,
+    "main_paths_absent": 3,
     "own_first_proof_prs": 5,
     "own_improvement_prs": 2,
     "own_total_full_proof_and_improvement_prs": 7,
@@ -1678,20 +1721,20 @@
     "own_unmerged_checker_accepted": 0,
     "own_unmerged_checker_cancelled": 0,
     "without_own_full_submission": 30,
-    "foreign_full_pr_pending": 5,
-    "incumbent_shorter_than_canonical_or_adapter": 18,
+    "foreign_full_pr_pending": 2,
+    "incumbent_shorter_than_canonical_or_adapter": 20,
     "registration_pending": 0,
     "known_prior_hold": 1,
-    "numerical_improvement_candidates": 10,
+    "numerical_improvement_candidates": 11,
     "submitted_improvements": 2,
-    "unverified_new_improvement_candidates": 5,
+    "unverified_new_improvement_candidates": 6,
     "confirmed_original_discoveries": 0,
-    "checkpoint": "HOURLY_1824_BACKLOG_MO487180_IMPROVEMENT_AND_RACES.md",
-    "checkpoint_commit": "2f07ebf4ea4e551d5e35d603d9352d881fd135c5",
-    "note": "MO487180 2775 vs incumbent 9985 qualifies numerically, exact fixture uploaded/read back but no execution; MO290383 new main 698 vs 472 candidate; A396949 fails 5% gate; A369096 competing #37653 now open. Fork runs since 00:01 UTC still zero, upstream permission inquiry 403. No new official submission or acceptance.",
+    "checkpoint": "HOURLY_1924_BACKLOG_A385478_IMPROVEMENT_AND_RACES.md",
+    "checkpoint_commit": "696c38907f103522d06565d5bebb6122808c70af",
+    "note": "A385478 2086 vs 3143 (33.63% shorter); existing exact fixture read back, historical source pass only. MO466218 and MO474511 foreign proofs merged and shorter. Zero fork Actions runs since 00:01 UTC; upstream permission inquiry 403; no new own PR or actual checker verdict.",
     "pending_shorter_competitor_hold": 1,
     "pr_permission_denial_hold": 0,
-    "new_exact_check_permission_hold": 5,
+    "new_exact_check_permission_hold": 6,
     "own_repository_confirmed_merges": 7,
     "own_public_credit_confirmed": 4,
     "own_improvement_merge_public_credit_unverified": 2,
