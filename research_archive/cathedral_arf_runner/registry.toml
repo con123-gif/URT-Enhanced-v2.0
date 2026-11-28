@@ -3975,3 +3975,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT kernel lane; actual RUN79 terminal diagnostics"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-c1-retained-graph-permission-20261128"
+question = "Actual RUN102 repaired C1 compiler and eight axiom reports accepted in run 46155395176; repair only authenticated native exporter owner execute bit and run unchanged five-root strict graph audit. Preserve all compiler receipts and source/graph guards. No cold build, Main or full RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN105_C1_RETAINED_GRAPH_PERMISSION_REPAIR.py --out {out}"
+timeout_minutes = 160
+requested_by = "GPT Galois lane; actual permission diagnostic"
+claim = "independent"
