@@ -4086,3 +4086,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT positivity geometry lane; 28 November dynamic URT directive"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-hybrid-index-diagnostic-repair-20261128"
+question = "RUN116 diagnostic replay: preserve failed RUN113 Actions run 46182273174 and its source; change only local-let determinant unfolding, exponential factor order and Matrix.det_smul qualification. Kernel-check the same four theorem statements and six-root graph with standard axioms and old-family/RH-shortcut absence. RUN112 and all human A1-C3 obligations remain open; no hybrid existence or RH closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN116_URT_HYBRID_INDEX_DIAGNOSTIC_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT MATH lane; dynamic URT actual RUN113 compiler diagnostic repair"
+claim = "independent"
