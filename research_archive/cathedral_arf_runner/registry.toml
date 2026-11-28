@@ -4190,3 +4190,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT positivity geometry lane; isolate RUN118 core after actual diagnostics"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-a2-zero-power-binder-repair-20261128"
+question = "Acceleration RUN112: repair first actual RUN111 dependent-family binder diagnostic using exact SchurMatrix parameter types. Same three original statements, four axiom probes, seven-root graph; no cold build or human closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN112_ZERO_POWER_A2_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT acceleration lane; actual compiler diagnostic repair"
+claim = "independent"
