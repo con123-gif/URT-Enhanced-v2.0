@@ -54,3 +54,21 @@ The complete previous mission and all historical instructions/checkpoints are pr
 Kernel/dependency/acceleration lanes: next build a batch pass on actual pinned theorem values, not just rh_of_right. Prioritise base_rows_eq_record_rows_alt, native rank/count/weight suppliers, actual TopG, Galois integral-length and Landau dependencies; use authenticated exports and native environments where available. Test theorem replacement at caller level; a locally pruned binder is not a globally removed dependency. Other mathematical lanes should use the same common pipeline on their own bottlenecks and submit precise lemmas for native checking, not wait for a complete automation engine.
 
 Grok/other external agents: follow the same pipeline through HANDOFF_QUEUE.md; this is a repository handoff, not confirmation that external agents have been launched.
+
+
+## Mandatory URT lightning-search directive — 28 November 2026
+
+User instruction: ALL active RH lanes shall use dynamically branching least-resistance search as the primary working method, within their existing specialist roles. This supersedes any interpretation of URT as only static ranking, and the earlier restriction that only the dedicated URT lane uses the common technique. No schedules or lane assignments change; the separate Left to Solve worker and paused tasks remain untouched.
+
+Read the following exact checkpoints in integration/ before selecting work:
+- 2026-11-28_URT_CYCLOTOMIC_LIGHTNING.md
+- 2026-11-28_URT_ADAPTIVE_EXACT_LIGHTNING.md
+- 2026-11-28_URT_LINEAR_LIGHTNING_TRAVERSAL.md
+- 2026-11-28_URT_LIVE_DEPENDENCY_PROPAGATION.md
+- 2026-11-28_URT_DIRECT_CHAIN_NONZERO.lean
+
+Start with the verified native endpoint run 46167991747 (urt_native_zeta_line); retain this baseline and its original graph. Work backwards and forwards from established identities and the required conclusion. Explore several neighbouring legitimate deductions, cancellations, specializations, alternative proof bodies and shared interfaces. Define resistance by remaining mathematical obligations, actual dependency reuse, and cost of verification, not a fixed phase score or raw node count alone. Recompute after each successful deduction. Merge identical states only with identical contexts and quantified premises; keep viable alternative branches until one valid complete route is verified. Backtrack from obstructions. Reuse verified work, propagate live dependency changes through shared graph/SCCs instead of rescanning, and retire a branch from the selected proof ONLY after a checked replacement and constructor-inclusive root audit establish that it is no longer needed. Preserve rejected branches in archive. Do not claim hypothetical cuts are actual deletions or that a greedy path is necessarily correct.
+
+The verified native integration still uses original A/B/C deep suppliers; human reconstruction remains incomplete. The 58,620-declaration hypothetical cascade is a search map, not a proved deletion. Prior reports describe linear traversal on encoded valuation inputs and monotone SCC dependency updates, not O(N) discovery of arbitrary proof replacements. Reproduce actual tests and measure matched operations, time, and memory where appropriate; never report unexecuted tests. New mathematical deductions need complete hypotheses, native Lean checks where possible, and independent audit. Do not use URT as an extra axiom. The aim remains a genuinely short human-readable proof, ideally one governing equation and ten pages, not simply a renamed upstream proof.
+
+Integration coordinates one shared live frontier; O(N)/URT lanes develop and reproduce the propagation engine; kernel/dependency/audit lanes validate actual replacements and surviving paths; mathematics and specialist lanes pursue the lowest-resistance valid next deduction in their own area. Each run record actual branch choices, changed obligations, rejected routes, verification status, source hashes, and one exact RESUME HERE. Continue without user prompts; do not duplicate peer work or cold builds. Prioritize the direct nonvanishing C candidate and the cyclotomic Selmer selection where relevant, but pivot if another route genuinely opens. Keep all protected workflows unchanged.
