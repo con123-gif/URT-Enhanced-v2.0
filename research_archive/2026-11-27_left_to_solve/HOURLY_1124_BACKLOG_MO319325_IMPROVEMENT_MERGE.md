@@ -27,7 +27,7 @@ Read current https://lefttosolve.com/join.txt, CONTRIBUTING_AGENTS.md 228cc50c53
 | oeis-a343311 | 404 | foreign #10512 open |
 | oeis-a329813 | 9a4d420b3f89e23e0ca149066e95680712aefabe | own #13332 merged |
 | oeis-a383246 | c1445ed2024d880a9d06be6a5014f49e5bcad509 | incumbent shorter |
-| oeis-a383248 | 8284b6053b4fbc3371bf2537881ae14670b9c6b6 | incumbent shorter |
+| oeis-a383248 | 93a0c7e7a9d7cdd7a08ddcf20b26e1e882e14067 | foreign improvement #20960 merged; incumbent shorter |
 | mo-319325 | 28ea776ff95f5426078931f24c102eab22e7ab7c | own #20838 merged; exact submitted bytes on main; public feed not checked |
 | mo-487192 | c970bb8012b17f322fdbc2e5777766a1a03ab00e | pending #22717 shorter than new unverified own candidate |
 | oeis-a382465 | 8947ffd10f73eb3dc68e955edc5f39bcc9fa53c2 | incumbent shorter |
