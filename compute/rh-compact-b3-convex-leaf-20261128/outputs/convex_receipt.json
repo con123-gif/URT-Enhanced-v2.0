@@ -1,0 +1,64 @@
+{
+  "candidate_blob": "2e7d8b0c0cc25ae3308674176544d8bebb418d8f",
+  "generated_blob": "de80be93b0837637ef82fffdc720a9e9c94265e6",
+  "source_blob": "3da2606a049a092719b779802cb8ead3af7141ce",
+  "compact": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proof_body_unchanged": true,
+  "new_Lean_execution": true,
+  "all_requested_checks_ok": false,
+  "full_RH_replay": false,
+  "caller_replacements_checked": false,
+  "human_assembly_verified": false,
+  "convex_compile": {
+    "axioms": {
+      "PositivityConvexSieve.norm_mix_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PositivityConvexSieve.convexSystem": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PositivityConvexSieve.commonTopLabels_weighted": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": false,
+    "no_compiler_errors": false,
+    "returncode": 1,
+    "seconds": 5.53,
+    "log": "convex_compile.log"
+  },
+  "original_probes": {
+    "axioms": {
+      "SieveSystem.pi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SieveSystem.step_sum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true,
+    "no_compiler_errors": true,
+    "returncode": 0,
+    "seconds": 5.13,
+    "log": "original_callers.log"
+  },
+  "negative_control": {
+    "returncode": 1,
+    "seconds": 5.08,
+    "log": "negative_missing_projector_guard.log",
+    "expected_rejection": true
+  },
+  "failure": "convex_compile failed"
+}

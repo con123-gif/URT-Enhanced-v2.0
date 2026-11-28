@@ -1,0 +1,44 @@
+⚠ [9047/9065] Built Lib.General.LinearAlgebra.Base (5.1s)
+warning: src/Lib/General/LinearAlgebra/Base.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9048/9065] Built Lib.General.LinearAlgebra.PartialDerivComm (13s)
+✔ [9049/9065] Built Lib.General.Analysis.ZpowSum (14s)
+✔ [9050/9065] Built Lib.General.Measure.SubgroupIntegral (5.9s)
+✔ [9051/9065] Built Lib.General.Groups.ValuationPair (13s)
+⚠ [9052/9065] Built Lib.Adelic.Hecke.HeckeBasic (7.1s)
+warning: src/Lib/Adelic/Hecke/HeckeBasic.lean:66:73: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9053/9065] Built Lib.General.LinearAlgebra.ExtendColumns (5.7s)
+✔ [9054/9065] Built Lib.General.LinearAlgebra.AdelicRingDefs (6.2s)
+✔ [9055/9065] Built Lib.Weil.GaussSum.LocalHomUnit (10s)
+⚠ [9056/9065] Built Lib.General.LinearAlgebra.ColumnLattices (14s)
+warning: src/Lib/General/LinearAlgebra/ColumnLattices.lean:156:17: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lib/General/LinearAlgebra/ColumnLattices.lean:156:42: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9057/9065] Built Lib.General.Measure.HaarModulus (15s)
+⚠ [9058/9065] Built Lib.Adelic.Witt.FrameAction (22s)
+warning: src/Lib/Adelic/Witt/FrameAction.lean:131:95: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9059/9065] Built Lib.General.Topology.LocalDefs (5.3s)
+✔ [9060/9065] Built Lib.DiscreteSeries.Bruhat.EichlerMaps (7.5s)
+✔ [9061/9065] Built Lib.DiscreteSeries.Bruhat.FloorGroups (23s)
+✔ [9062/9065] Built Lib.Adelic.Poincare.BesselSubgroup (10s)
+✔ [9063/9065] Built Lib.General.Measure.Place (32s)
+⚠ [9064/9065] Built Lib.DiscreteSeries.Bruhat.BigCell (40s)
+warning: src/Lib/DiscreteSeries/Bruhat/BigCell.lean:338:15: `measurable_pi_lambda` has been deprecated: Use `Measurable.of_eval` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵a̵s̵u̵r̵a̵b̵l̵e̵_̵p̵i̵_̵l̵a̵m̵b̵d̵a̵M̲e̲a̲s̲u̲r̲a̲b̲l̲e̲.̲o̲f̲_̲e̲v̲a̲l̲
+warning: src/Lib/DiscreteSeries/Bruhat/BigCell.lean:338:15: `measurable_pi_lambda` has been deprecated: Use `Measurable.of_eval` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵a̵s̵u̵r̵a̵b̵l̵e̵_̵p̵i̵_̵l̵a̵m̵b̵d̵a̵M̲e̲a̲s̲u̲r̲a̲b̲l̲e̲.̲o̲f̲_̲e̲v̲a̲l̲
+warning: src/Lib/DiscreteSeries/Bruhat/BigCell.lean:338:36: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9065/9065] Built New.Filling.EichlerFlag (24s)
+Build completed successfully (9065 jobs).

@@ -1,0 +1,46 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/ConvexSieve.lean:102:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/ConvexSieve.lean:103:4: error: `simp` made no progress
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/ConvexSieve.lean:119:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : C), ∑ i ∈ ?m.264, (w i • f i) a
+in the target expression
+  ∫ (c : C), ∑ j, w j • f j c = ∑ j, w j • ∫ (c : C), f j c
+
+C U I : Type
+inst✝³ : CommRing C
+inst✝² : MeasureTheory.MeasureSpace C
+inst✝¹ : TopologicalSpace U
+inst✝ : Fintype I
+u : C → U
+ι : U → C
+n : ℕ
+ψ : C → ℂ
+Λ : ℕ → (ℕ → U) → ℝ
+β : C → ℝ
+J : I → ℕ → (ℕ → U) → (ℕ → U) → ℂ
+e : I → ℝ
+K : ∀ (j : I), SieveSystem u ι n (J j) ψ (e j) Λ β
+w : I → ℝ
+hw : ∀ (j : I), 0 ≤ w j
+hs : ∑ j, w j = 1
+hn : Nonempty I
+j₀ : I := Classical.choice hn
+i : ℕ
+p q : ℕ → U
+ξ : C
+hi : i ≤ n
+f : I → C → ℂ := fun j c => ψ (ξ * c) * J j (i + 1) (Function.update p i (u c)) (Function.update q i (u c))
+hI : ∀ (j : I), MeasureTheory.Integrable (f j) MeasureTheory.MeasureSpace.volume
+hF :
+  (fun c => ψ (ξ * c) * ∑ j, w j • J j (i + 1) (Function.update p i (u c)) (Function.update q i (u c))) = fun c =>
+    ∑ j, w j • f j c
+⊢ ∫ (c : C), ∑ j, w j • f j c = ∑ j, w j • ∫ (c : C), f j c
+'PositivityConvexSieve.norm_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositivityConvexSieve.convexSystem' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PositivityConvexSieve.commonTopLabels_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,117 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: convex_compile failed",
+  "returncode": 1,
+  "wall_s": 338.53,
+  "tail": "{\"new_helper_theorems\": 8, \"original_caller_axiom_probes\": 2, \"negative_control_rejected\": true, \"caller_replacements_checked\": false, \"human_assembly_verified\": false, \"full_RH_replay\": false}\nTraceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN100_CONVEX_LEAF_REPLAY.py\", line 132, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN100_CONVEX_LEAF_REPLAY.py\", line 119, in main\n    native.require(rec[\"returncode\"]==0 and rec[\"axiom_audit_ok\"]\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/RUN26_COMPACT_GRAPH.py\", line 25, in require\n    if not ok: raise RuntimeError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: convex_compile failed\n",
+  "id": "rh-compact-b3-convex-leaf-20261128",
+  "question": "Replay the existing normalized six-field B3 convex sieve and weighted label padding with only the EichlerFlag source build, keeping the exact immutable proof body; require actual compiler exit zero, no errors and all three new axiom reports plus two original probes and nonnegative-weight negative control. Preserve original Moments import and caller graph. No Main import, B3/B4 root or RH closure.",
+  "requested_by": "GPT positivity geometry lane; continuation directive",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN100_CONVEX_LEAF_REPLAY.py --out {out}",
+  "utc": "2026-11-28T12:25:32Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "d433cf275dd9da4d6eb89490a934fdefe9270343",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46144048467",
+  "outputs_committed": [
+    {
+      "path": "ConvexSieve.lean",
+      "bytes": 8394,
+      "sha256": "f5658ec7a37815363af046a2b5e33548f3ed5a6b029733e047443498d279ad24"
+    },
+    {
+      "path": "b2_build.log",
+      "bytes": 3079,
+      "sha256": "534003af6aa0307982f0132d0e98744f2dc436309f967582f6e371314980173a"
+    },
+    {
+      "path": "b2_native_results.json",
+      "bytes": 1743,
+      "sha256": "c0b67a4be7ef3fee1ad086827113d0d3aa6f5f1381fe725bdc446c67d2b18262"
+    },
+    {
+      "path": "checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "convex_compile.log",
+      "bytes": 2096,
+      "sha256": "15a47df6e6caee6a52a9da5b28b8aa91376a6140b61cbea68b41c83fd65a7b69"
+    },
+    {
+      "path": "convex_receipt.json",
+      "bytes": 1680,
+      "sha256": "7861c76e989381b1d3906b0b8315b412ca544aa1d4211a2582ef2e398aa963fd"
+    },
+    {
+      "path": "download.log",
+      "bytes": 782,
+      "sha256": "8a9b959cd89f19376256ca0bcdecc283ff612c3e78d2f492a1281c3164b765ca"
+    },
+    {
+      "path": "extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "input_manifest.json",
+      "bytes": 449,
+      "sha256": "572f0bd97301a34cab87564f513c546ef75fa0d3a1e78ef7eb8f7de13260e75f"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8192,
+      "sha256": "89e87fc40ea3d1b8b10c48d59bb79eb2f208159fcd15c2a4792d987fc6ee6cce"
+    },
+    {
+      "path": "negative_missing_projector_guard.log",
+      "bytes": 99,
+      "sha256": "f5db8f21dd71690e726ca12c7ce8e06737e780662eda7fe506f86cb272403999"
+    },
+    {
+      "path": "original_callers.log",
+      "bytes": 158,
+      "sha256": "84e9fecf613dfc5567e909fc788e48aa9917ae1e76cda753064739e68714bb7b"
+    },
+    {
+      "path": "pins.json",
+      "bytes": 542,
+      "sha256": "97b5b98fd2b1f787e8036a3e873555ef093d1ab5ea448471fdb2e47aaccf47c9"
+    },
+    {
+      "path": "remote.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "resources.json",
+      "bytes": 79,
+      "sha256": "da6addcac1c7bfcdc3e67f3838f45389065cab2dee8394b84fb2a0775eaaa634"
+    },
+    {
+      "path": "version.log",
+      "bytes": 106,
+      "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    }
+  ],
+  "outputs_artifact_only": []
+}

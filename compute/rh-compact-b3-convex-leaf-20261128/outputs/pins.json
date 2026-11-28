@@ -1,0 +1,17 @@
+{
+  "compact": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "peers": {},
+  "source_blobs": {
+    "New/Filling/EichlerFlag.lean": "3da2606a049a092719b779802cb8ead3af7141ce"
+  },
+  "original_theorems": [
+    "SieveSystem.pi",
+    "SieveSystem.step_sum"
+  ],
+  "new_Lean_execution": false,
+  "caller_replacements_checked": false,
+  "human_assembly_verified": false,
+  "full_RH_replay": false,
+  "lean_release_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d"
+}
