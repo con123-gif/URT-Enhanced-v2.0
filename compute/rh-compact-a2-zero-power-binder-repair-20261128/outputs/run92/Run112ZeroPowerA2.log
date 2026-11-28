@@ -1,0 +1,19 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run112ZeroPowerA2/Run112ZeroPowerA2.lean:79:12: error: typeclass instance problem is stuck
+  Module R (WeylIndexFam n κ → ?m.59)
+
+Note: Lean will not try to resolve this typeclass instance problem because the second and fourth type arguments to `Module` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run112ZeroPowerA2/Run112ZeroPowerA2.lean:107:5: error(lean.unknownIdentifier): Unknown identifier `PolyRep.run111_ext_weylEval_zero`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run112ZeroPowerA2/Run112ZeroPowerA2.lean:110:2: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run112ZeroPowerA2/Run112ZeroPowerA2.lean:190:0: error: A2 supplier guard failed: run111_span_isShort_eq_top
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run112ZeroPowerA2/Run112ZeroPowerA2.lean:222:14: error(lean.unknownIdentifier): Unknown constant `PolyRep.run111_ext_weylEval_zero`
+'run111_span_isShort_eq_top' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.run111_span_short_ramifiedColumns' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.run111_short_forms' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
