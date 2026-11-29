@@ -1,0 +1,2 @@
+EDITOR_PAIRED_CALLER_GUARDS_OK
+'Data.editor_paired_fit_integral_forms_long_original_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

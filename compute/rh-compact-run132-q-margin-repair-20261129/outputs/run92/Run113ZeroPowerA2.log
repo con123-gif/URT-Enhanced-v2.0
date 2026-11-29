@@ -1,0 +1,11 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+A2_RUN111_ZERO_POWER_CALLERS_OK
+'PolyRep.run111_ext_weylEval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run111_span_isShort_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.run111_span_short_ramifiedColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.run111_short_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
