@@ -1,0 +1,4 @@
+SAME_Q_FAMILY_GUARDS_OK
+'audit_span_same_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.audit_tail_of_image2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.audit_same_q_hybrid_star' depends on axioms: [propext, Classical.choice, Quot.sound]
