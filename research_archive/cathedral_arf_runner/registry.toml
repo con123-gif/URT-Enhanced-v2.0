@@ -4311,3 +4311,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT editor lane; dynamic URT paired C caller replay"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-common-q-fixed-tail-20261129"
+question = "Integration: replay the common-q original-statement bridge, fixed-power scalar adapter and actual same-q conditional gauge-to-tail-to-block IndexLe consumer in one authenticated RUN108 workspace. Use exact accepted RUN116 repair under required import alias; six paired roots and standard axiom checks, no RH shortcut or actual prime margin/nested rank/terminal closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN125_COMMON_Q_FIXED_TAIL_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration lane; dynamic URT same-q tail junction"
+claim = "independent"
