@@ -1,0 +1,152 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: first failed phase: mass",
+  "returncode": 1,
+  "wall_s": 110.94,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN117_SPREAD_EXPLICIT_DOMAIN_QUEUE.py\", line 166, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN117_SPREAD_EXPLICIT_DOMAIN_QUEUE.py\", line 163, in main\n    bootstrap.main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN114_REFERENCE_MASS_AUTHENTICATED_QUEUE.py\", line 231, in main\n    exec(compiled, {\"__file__\":str(OUTER), \"__name__\":\"__main__\", \"native_stage\":native_stage})\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 164, in <module>\n    # The immutable adapter validates every retained module and receipt,\n^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 156, in main\n    require(subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],cwd=repo,text=True).strip()==PIN,\"wrong source pin\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN117_SPREAD_EXPLICIT_DOMAIN_QUEUE.py\", line 154, in stage\n    return original_stage(root,out,env,w,art,redirected,state,save)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN114_REFERENCE_MASS_AUTHENTICATED_QUEUE.py\", line 193, in native_stage\n    run(\"mass\", [sys.executable, SELF, \"--mass-inner\", fresh,\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN117_SPREAD_EXPLICIT_DOMAIN_QUEUE.py\", line 153, in redirected\n    return run(label,argv,cwd,seconds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 125, in run\n    require(rc==0, \"first failed phase: \"+label)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 61, in require\n    raise RuntimeError(msg)\nRuntimeError: first failed phase: mass\n",
+  "id": "rh-compact-theta-spread-domain-20261129",
+  "question": "Theta RUN117: repair actual RUN116 scalar-map domain elaboration with explicit source and composition, retain exact original types and guards; replay in authenticated extended cache, five-root graph and scan/prune.",
+  "requested_by": "GPT theta lane; 29 November actual compiler diagnostic repair",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN117_SPREAD_EXPLICIT_DOMAIN_QUEUE.py --out {out}",
+  "utc": "2026-11-29T00:54:56Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "564977afbd44fb27c3406cf145425d182d83abcd",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46208464883",
+  "outputs_committed": [
+    {
+      "path": "extension_download.log",
+      "bytes": 1172,
+      "sha256": "ff3f03e84f794591413ccb3533c104175efe5b87ceb9abe16811d780c0af4e2c"
+    },
+    {
+      "path": "extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "leaf/ThetaLeafRun92.lean",
+      "bytes": 11781,
+      "sha256": "3e076bc4fa2169cb75c727d5231673e2913a46a50ecff0cb8260789ad9c6a618"
+    },
+    {
+      "path": "leaf/ThetaLeafRun92.olean",
+      "bytes": 580736,
+      "sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb"
+    },
+    {
+      "path": "leaf/prior_leaf_receipt.json",
+      "bytes": 1428,
+      "sha256": "92f58acc860267e4609b833c0394d3b4b812920795fb6fb381ffc2601cb23496"
+    },
+    {
+      "path": "leaf_download.log",
+      "bytes": 782,
+      "sha256": "98734b08001578cb2eab80c423a0f8e3fdcef23a3a7f2967e583f03eca2fd0f0"
+    },
+    {
+      "path": "leaf_recompile.log",
+      "bytes": 127971,
+      "sha256": "de37cacda327361cdf808072ad9b2fdbd2650717de5fae5b7e3df3f1c81d58eb"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 938,
+      "sha256": "2be9e4bde16c8988a512ecc2f05edeb928d9dfb8a843c6e4afb1687476092aa6"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mass/ThetaLeafRun92.olean",
+      "bytes": 580736,
+      "sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb"
+    },
+    {
+      "path": "mass/ThetaReferenceMassRun113.lean",
+      "bytes": 9597,
+      "sha256": "724237008fa5fd56fa23fce84b6bf943f260960d5848fe8e0b5c488825a902c9"
+    },
+    {
+      "path": "mass/ThetaReferenceMassRun113.olean",
+      "bytes": 286712,
+      "sha256": "eb93e8817101a3c829794c4887a772cea5171312a73ab0a097f1a52da3f13970"
+    },
+    {
+      "path": "mass/ThetaSpreadRun115.lean",
+      "bytes": 9374,
+      "sha256": "005b941bbb65f2847df98da9b7754f4c0ed3d45681ed7bf250a7eb0fa7d68b3b"
+    },
+    {
+      "path": "mass/kernel.log",
+      "bytes": 455,
+      "sha256": "54d52342b370223253a0762c7327e355c4103c37a5f625831ffa8f1ca21c88ca"
+    },
+    {
+      "path": "mass/run113.json",
+      "bytes": 882,
+      "sha256": "f3273ec1624401cc7247fb11fcd3232755cd3c6694a278717c7a1e2391d124fb"
+    },
+    {
+      "path": "mass/spread_kernel.log",
+      "bytes": 3414,
+      "sha256": "ac956c5f7826a0d8ac108dde54b0b671a3d61ea652169683d6e9201bb404c36a"
+    },
+    {
+      "path": "mass.log",
+      "bytes": 1215,
+      "sha256": "230a3188c633d696d5188f82ca8ee557cae22ea5f9fad866bbac1949312a3b6c"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 9187,
+      "sha256": "f9a2348030439bf0eb265369cb6abd17f107e9f843fb347613d2699ede046997"
+    },
+    {
+      "path": "previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "restore_extended.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run117_queue.json",
+      "bytes": 2315,
+      "sha256": "4dd4f7d16eb9802219e703fc39f406ccd9c7515301fb124a25e0a2e1933b07b9"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

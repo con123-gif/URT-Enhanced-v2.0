@@ -1,0 +1,23 @@
+{
+  "scope": "RUN117 explicit-domain five-root spread and positivity; mass kernel replay only",
+  "kernel": false,
+  "graph": false,
+  "prune": false,
+  "terminal_audit": false,
+  "full_RH_replay": false,
+  "steps": {
+    "kernel": {
+      "returncode": 0,
+      "log_sha256": "54d52342b370223253a0762c7327e355c4103c37a5f625831ffa8f1ca21c88ca"
+    },
+    "spread_kernel": {
+      "returncode": 1,
+      "log_sha256": "ac956c5f7826a0d8ac108dde54b0b671a3d61ea652169683d6e9201bb404c36a"
+    }
+  },
+  "leaf_object_sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb",
+  "workspace_authentication": "caller must supply authenticated extended cache; source pins and object presence checked here",
+  "object_sha256": "eb93e8817101a3c829794c4887a772cea5171312a73ab0a097f1a52da3f13970",
+  "mass_kernel_replayed": true,
+  "error": "first failed phase: spread_kernel"
+}
