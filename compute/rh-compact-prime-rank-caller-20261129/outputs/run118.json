@@ -1,0 +1,11 @@
+{
+  "source_blob": "5912ed8893106a962306e1b9d5a3e28518f2714b",
+  "helpers_native_verified": true,
+  "original_of_pairing_replaced": false,
+  "terminal_audit": false,
+  "compiler_returncode": 0,
+  "object_sha256": "2aaaf9882a5c99708d4a57486778704dbe6c5f59da7b87b1cf69feffca2cf93a",
+  "rank_source_blob": "dc183f42e927d8760dabb49a053c67ea09b44bb3",
+  "rank_native_verified": false,
+  "rank_compile_returncode": 1
+}

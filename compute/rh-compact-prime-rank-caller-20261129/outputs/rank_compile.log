@@ -1,0 +1,53 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:92:19: error: Type mismatch: After simplification, term
+  hQcol j
+ has type
+  ∀ (x : X),
+    @Membership.mem ((ZMod N → Monomials (Fin k) n) → O) (Submodule O ((ZMod N → Monomials (Fin k) n) → O))
+      SetLike.instMembership (T.translatesIn n G (maximalIdeal O) B) (Q.col j ∘ fun x_1 => (x, x_1))
+but is expected to have type
+  ∀ (x : X),
+    @Membership.mem ((ZMod N → Monomials (Fin k) n) → O) (Submodule O ((ZMod N → Monomials (Fin k) n) → O))
+      SetLike.instMembership (T.translatesIn n G (maximalIdeal O) B)
+      ((Q.fromCols (h • F)).col (Sum.inl j) ∘ fun x_1 => (x, x_1))
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:93:19: error: Type mismatch: After simplification, term
+  hGcol j
+ has type
+  ∀ (x : X),
+    @Membership.mem ((ZMod N → Monomials (Fin k) n) → O) (Submodule O ((ZMod N → Monomials (Fin k) n) → O))
+      SetLike.instMembership (T.translatesIn n G (maximalIdeal O) B) ((h • F).col j ∘ fun x_1 => (x, x_1))
+but is expected to have type
+  ∀ (x : X),
+    @Membership.mem ((ZMod N → Monomials (Fin k) n) → O) (Submodule O ((ZMod N → Monomials (Fin k) n) → O))
+      SetLike.instMembership (T.translatesIn n G (maximalIdeal O) B)
+      ((Q.fromCols (h • F)).col (Sum.inr j) ∘ fun x_1 => (x, x_1))
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:72:10: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dotProduct, Pi.single_apply, Matrix.col, mul_ite, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:72:25: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, Pi.single_apply, Matrix.col, mul_ite, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:72:37: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, dotProduct, Matrix.col, mul_ite, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:72:66: warning: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, dotProduct, Pi.single_apply, Matrix.col, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:120:0: error: RUN118 unexpected axiom TwistingData.run118_rank_of_collision
+'TwistingData.run118_rank_of_collision' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TwistingData.run118_rank_of_split' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

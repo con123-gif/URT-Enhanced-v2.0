@@ -1,0 +1,112 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: rank caller compile/guard failure",
+  "returncode": 1,
+  "wall_s": 148.37,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN118_NATIVE_RANK_REPLAY.py\", line 42, in <module>\n    exec(compile(s,str(p),\"exec\"),globals())\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN116_UNIT_COLLISION_REPAIR_REPLAY.py\", line 66, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN118_NATIVE_RANK_REPLAY.py\", line 208, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN118_NATIVE_RANK_REPLAY.py\", line 189, in main\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN118_NATIVE_RANK_REPLAY.py\", line 66, in require\nRuntimeError: rank caller compile/guard failure\n",
+  "id": "rh-compact-prime-rank-caller-20261129",
+  "question": "Prime RUN118: reuse accepted RUN117 six helpers, connect exact collision witness to native card_le_finrank_translatesIn; check axiom/direct edges and bounded scan/prune. Not full of_pairing replacement.",
+  "requested_by": "GPT prime lane; actual accepted helper to rank caller",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN118_NATIVE_RANK_REPLAY.py --out {out}",
+  "utc": "2026-11-29T02:29:07Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "5fe488cc48813dbf20da85325be9bc0eee59561f",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46215755297",
+  "outputs_committed": [
+    {
+      "path": "Run115Pairing.lean",
+      "bytes": 11428,
+      "sha256": "7912270c8d3a51bb1562dd2c44f0a565ed1be69da19d17fafc0f7f9e000fbc50"
+    },
+    {
+      "path": "Run115Pairing.olean",
+      "bytes": 348264,
+      "sha256": "2aaaf9882a5c99708d4a57486778704dbe6c5f59da7b87b1cf69feffca2cf93a"
+    },
+    {
+      "path": "Run118Rank.lean",
+      "bytes": 7306,
+      "sha256": "6c63963167ebace873906b5c9c86393106512af75eab480bb4758b09ac69fa5d"
+    },
+    {
+      "path": "artifact_download.log",
+      "bytes": 860,
+      "sha256": "527348d8dee306d2abcfd9e5a00216a2c13d3658d7aa7656caa980c101652e02"
+    },
+    {
+      "path": "intake.json",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "intake.log",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 860,
+      "sha256": "ca20476467dab7190f3db959a8327ffe43a2954f879fd24e6b409876e0520b27"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 11500,
+      "sha256": "0a9dde2d134b2b7cb87c724501804c4d688757f87ed3fb4145d4b8c04b4e65c8"
+    },
+    {
+      "path": "pairing_compile.log",
+      "bytes": 1328,
+      "sha256": "253f040455666d7ac6eb445a022763fdfe8575e6f9570c995a3286bb6d62dd68"
+    },
+    {
+      "path": "rank_compile.log",
+      "bytes": 3198,
+      "sha256": "a64e4ec3ce390525d2541269626fc9d6992e0d865617ecf6731896f0faed9044"
+    },
+    {
+      "path": "restore_original_cache.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run118.json",
+      "bytes": 413,
+      "sha256": "3d152f55a679b8289861479d549216e3f8941aa38323f7a5af8c8640003e0b74"
+    },
+    {
+      "path": "run71.json",
+      "bytes": 2187,
+      "sha256": "dea7dd477dd5d9a6911b560c0788ad188848e5b655349beb0076f6b8d48d8606"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}
