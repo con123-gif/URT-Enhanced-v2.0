@@ -1,0 +1,14 @@
+# Strict URT single-path experiment — actual whole RH graph
+29 November 2026. User requested following only the URT-selected path and regarding all other mathematics as redundant. Tested that hypothesis without editing the verified proof. Credit Alpöge, Sernau and collaborators. Compact pin 72fead102f663d5c7a407964a13dc0cf9d977207.
+
+Actual graph artifact 15296324961, raw SHA256 8732f6827c048272a3d2559be442d32c8f0605a6b3ed5d179d8239c6edc5acbc. 207973 union nodes, 8773210 edges, zero unresolved names; root bit 64 exactly matched independent BFS, 207906 reachable nodes, 8758341 edges. Condensed SCC graph: 205331 union components, 205264 reachable. Used repository structure/rh_algebra_urt_read.mjs blob 563488ceb7c23a385899eb7d82de9d92eb5cbe65 recurrence A_v=1+q sum_child A_u with q=(pi/e)exp(i*2pi/phi^2), q approximately -0.8521973792797618+0.7806826075963609i, on unique SCC DAG. Scaled complex arithmetic prevents overflow; this is an adaptation of existing RH proof-read recurrence, not native 190x64x24 physics engine. Minimum and maximum magnitude branch selection are explicitly experimental choices, not a rule provided by original recurrence. Numba/SciPy local executed script urt_strict_path.py and results urt_strict_path_results.json.
+
+| Rule | Retained declarations | Omitted declarations | Required direct connections missing |
+|---|---:|---:|---:|
+| Min magnitude single path | 9 | 207897 | 32 |
+| Max magnitude single path | 300 | 207606 | 27807 |
+| Preserve all prerequisite branches | 207906 | 0 | 0 |
+
+Min path starts terminal -> RiemannZetaZerosOnLine -> Nat.cast; it omits both urt_native_reflection and run126_a2_b4_relative_right_half at root. Max path starts terminal -> right_half -> primeError -> star -> relative_C -> finite fit -> denominator budget; it still omits reflection and the endpoint type at root. Both fail structural closure; not candidate complete Lean proofs. Total measured 25.509 s including parsing and JIT. No Lean replay, no new proof or actual cut. Existing verified proof stays unchanged.
+
+Reason: a theorem application with independent premises has AND semantics, whereas multiple complete proof witnesses of the same statement have OR semantics. A path can select among OR branches only if it preserves all required AND children. Example A -> B -> A∧B needs both A and B; a graph path to one alone cannot prove conjunction. A scalar phase cancellation in an encoded graph does not prove a logical premise dispensable. This is an exact counterexample to applying a single-path deletion rule to the existing proof dependency graph, not a falsification of every possible URT proof search. Future meaningful experiment: use typed equivalent proof witnesses as OR choices and native term-level unused-binder pruning; compare complete kernel-verified proof sizes against baseline, preserve accepted receipts. Do not assume low magnitude is mathematical redundancy.
