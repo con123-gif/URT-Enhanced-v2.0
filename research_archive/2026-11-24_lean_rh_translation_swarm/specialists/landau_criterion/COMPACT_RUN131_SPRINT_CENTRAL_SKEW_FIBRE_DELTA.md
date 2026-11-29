@@ -1,0 +1,36 @@
+# RUN131 — central skew-fibre bound at the actual B3 Heisenberg caller
+29 November 2026, 16:22 GMT cycle. Manuscript-ready human derivation, source-matched, conditional on native size, Haar and chart primitives. Credit Alpöge, Sernau, Anthropic collaborators and Claude. Compact pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Manager board blob 455578652bc292b8ed757f2fcc06e302ca2f85a2 specifically assigns FlatCharts 153–173. Mission 0ff8999d0e5ed97c446c0e76828f76d4077c9502, live spine cc2c47ba6f3eaf6f28ffbf9051330ce7e6a56a19 and ledger retrieved; five URT checkpoints and RUN130 retrieved. This supplements the actual §3 B3 sliced-amplitude paragraph, not another phase proof.
+
+## Exact fibre and cancellation
+Retain every premise of Gauge.lintegral_heisenbergMeasure_le (FlatCharts 153–158): u a unit, nonnegative ENNReal functions Φ, Ψ (Ψ measurable), ∫_{size j} Ψ d floorVolume(a+1) ≤ M, and for each t=(w,β) with Φ(H(w,β))≠0 both the native exact support witness ν∈unipotentBelow a for (ν H(w,β)^(-1)-1)eStar(a)/u and the majorant Φ≤C Ψ(u^(-1) Iw). Also retain e: floorModulus(a,u) Λ^(j+2) M ≤ K. Let I be the inclusion of the horizontal floor coordinates, v=Iw, J=T.splitGram, q(v)=star(v)·Jv and B_l=Γ.ofSize(l). Write δ for the native skewUnit, with τ+star τ=1. In particular τδ^(-1)∈B_1 (LevelGauge 288–289). Let S_w={β∈skewAdjoint(A): Φ(H(w,β))≠0}. This is a fibre at FIXED w; no global uniform bound on the central coordinate is assumed.
+
+By BigCell.heisenbergElem_inv, the inverse chart is (-w, skewPart(τq(v))-β), where skewPart(x)=x-star(x). Since q(-v)=q(v), the exact support lemma FlatCharts.Size.mem_vecsOfSize_of_heisenbergElem (21–26) gives -u^(-1)v of size j and
+    E_w(β)=u^(-1)(skewPart(τq(v))-β-τq(v)) ∈ B_j
+for each β∈S_w. Sign stability yields u^(-1)v of size j on any nonempty fibre. Do not drop either quadratic term in this application. For β,β' in the SAME fibre, E_w(β')-E_w(β)=u^(-1)(β-β') exactly. Hence for p=(β1,β2), q=(β3,β4)∈S_w×S_w,
+    u^(-1)[τδ^(-1)(β1-β3)+(β2-β4)]
+      = τδ^(-1)(E_w(β3)-E_w(β1)) - (E_w(β2)-E_w(β4)) ∈ B_(j+3).
+The differences cost one size step, the first product another, the second difference is promoted from B_(j+1) to B_(j+2), then subtraction costs one step. This is precisely the sign orientation at FlatCharts 167–169. No star condition on u.
+
+Apply Place.skewMeasure_le_of_sub_mem with scaling unit u^(-1), C_set=B_(j+3) and x=md(u)^(1/2) Λ^(j+2). Its second premise follows from
+    md(u^(-1))^(-1) vol(B_(j+3))
+      ≤ md(u) Λ^(j+4) ≤ md(u) Λ^(2j+4) = x²,
+using Γ.volume_le, Λ≥2 and j≥0; md(u) positive finite for a unit. Thus ν_skew(S_w)≤md(u)^(1/2)Λ^(j+2). Empty fibres contribute zero. The bound is valid for an arbitrary support set via the native measure bound; do not require Φ measurable if its stated theorem does not.
+
+## Insert directly into the existing residual proof
+BigCell.heisenbergMeasure is the pushforward of volume × skewMeasure under H because a<ϱ. For each w use the constant majorant on its support S_w; the inner upper integral is bounded by C Ψ(u^(-1)Iw) 1_{size j}(u^(-1)Iw) md(u)^(1/2)Λ^(j+2). With empty fibre the inequality still holds. Apply the same upper-integral inequalities (lintegral_map_le, lintegral_prod_le, support and indicator) as FlatCharts 159–173, not an unqualified equality of integrals for arbitrary Φ. The horizontal scalar substitution w=u z has measure factor md(u)^d, d=card{index: a+1≤floorOf}=k+1+2(ϱ-(a+1)) by Size.card_succ_le_floorOf. The inclusion gives floorVolume(a+1). Therefore
+    ∫ Φ dη_a ≤ C md(u)^d md(u)^(1/2) Λ^(j+2) ∫_{size j} Ψ d floorVolume(a+1)
+              ≤ C floorModulus(a,u) Λ^(j+2) M ≤ C K.
+This is the exact source floorModulus (LevelGauge 89), including its half exponent. Use RUN130's exact group support witness and RUN129's amplitude at WeightPlancherel 210–212. No new q or rescaled support, no central Jacobian substituted for the horizontal one, no second Plancherel proof. The earlier exponent budget and RUN127 induction are unchanged.
+
+## Adaptive choices, evidence and limits
+Direct bounding of β separately fails to preserve j because q(v) has its own quadratic size and u is arbitrary. Translation of an absolute central ball is not justified by a bound on the real correction alone; use differences on each fixed horizontal fibre instead. Recompute remaining obligations: the central quadratic term cancels in the exact difference, so use the existing skew two-coordinate lemma and the native volume budget rather than estimating individual cross terms or invoking a general measure-disintegration result. Multiplying directly by md(u) for the skew coordinate would double its exponent; retain md(u)^(1/2). Distinct w have distinct support states; no merging across them. The source volume exponent even implies Λ^((j+4)/2), but the caller needs only Λ^(j+2); retain the latter to avoid changing downstream interfaces. No global retirement or general O(N) discovery claim.
+
+Actually executed SymPy cancellation on independent symbolic u,t,ts,h,d,b1,b2,b3,b4 (t=τ, ts=star τ, d=δ^-1). E(b)=((t-ts)*h-b-t*h)/u. sympy.cancel((t*d*(b1-b3)+(b2-b4))/u-(t*d*(E(b3)-E(b1))-(E(b2)-E(b4)))) returned 0. Reversing first difference gave nonzero symbolic residual 2*d*t*(b1-b3)/u. The exponent inequality is exactly (2j+4)-(j+4)=j≥0. This is a scalar algebra check only, not native proof verification. No Lean/rh_scan/rh_prune/rh_auto run or duplicate CI dispatch.
+
+Source blobs read at compact pin: New/RealPlace/FlatCharts.lean cc98bd4c6c1bf499ec8298a4476f0715e9c3b2f4 (21–26,153–173); New/RealPlace/WeightPlancherel.lean 65619443ca5867bf45af038448a16dc1262103fd (194–220); New/RealPlace/LevelGauge.lean 05b4a710e4192b2f3d289a8e52161a6d12a2866e (89,285–293); New/RealPlace/Size.lean 3b57ba677471f6d26fceca1a7990eaac9bffa3db (15–22,41–42,61–65); Lib/DiscreteSeries/Bruhat/BigCell.lean da06dcfda1a1401b8ad51f94649da9b760907a87 (211–213,300–303); Lib/General/Measure/Place.lean 300ee7d1e3e3d7b1d2ec8538b7f6feb365c70975 (21–30,43,174–180).
+
+Native receipt directly retrieved from cathedral-research-state compute/rh-compact-run132-rank-interface-20261129/status.json blob 025024a5c3a6bd39f0055fc94f488ddc5a389043: run 46281867550, UTC 16:19:11, status error, rc1, 878.65s, first failed phase run92. Manifest has artifact-only rank log SHA256 20c3093063c487c967cc2e0f152764c340820a8740c2a184ed756d29d8ebf937; direct log path 404, so no first compiler diagnostic inferred. Same-q accepted object hash e93ef4b3fc0e2f690a41d98eabcdbd594d962ffb73796ab8de0a1bd11a54d0fb retained in manifest. Manager/integration owns that repair. Frozen RUN109/RUN119 unchanged; no terminal acceptance or graph deletion.
+
+HANDOFF editor: add the central skew-fibre difference and horizontal/central modulus product at the existing B3 sliced Plancherel paragraph (after RUN130 phase recentering); cite the six native sources and retain their hypotheses. B3 primitive group/support and local measure estimates remain OPEN for independent human closure.
+
+RESUME HERE: unpack FlatCharts.Size.mem_vecsOfSize_of_heisenbergElem 21–26 via the exact eStar-column of eichlerMap and unipotentBelow_mulVec_apply, showing which entries give horizontal v and corrected β; no repeat skew-fibre estimate. Verify latest manager board before work.
