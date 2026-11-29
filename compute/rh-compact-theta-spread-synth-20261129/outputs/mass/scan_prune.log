@@ -1,0 +1,33 @@
+PRUNED RHPruneUnused: 4 -> 2 binders; original bridge checked
+PRUNED RHPruneDependent: 3 -> 2 binders; original bridge checked
+NO_BINDER_REDUCTION RHPruneNoDrop
+ROOT_SCAN root=RHPruneUnusedReduced visited=1 values=1 noValue=0 axioms=0 missing=0 pending=0
+'RHPruneUnusedReduced' does not depend on any axioms
+'RHPruneUnusedReduced.original' does not depend on any axioms
+'RHPruneDependentReduced' does not depend on any axioms
+'RHPruneDependentReduced.original' does not depend on any axioms
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.ramifiedColumns_fill_rows visited=2000 values=1598 noValue=402 axioms=3 missing=0 pending=680
+NO_BINDER_REDUCTION Data.ramifiedColumns_fill_rows
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.ramifiedColumns_fill_rows_of_mass_run115 visited=2000 values=1731 noValue=269 axioms=3 missing=0 pending=587
+NO_BINDER_REDUCTION Data.ramifiedColumns_fill_rows_of_mass_run115
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.ramifiedColumns_fill_rows_run115 visited=2000 values=1594 noValue=406 axioms=3 missing=0 pending=427
+NO_BINDER_REDUCTION Data.ramifiedColumns_fill_rows_run115
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.finrank_rows_ne_zero visited=2000 values=1598 noValue=402 axioms=3 missing=0 pending=743
+NO_BINDER_REDUCTION Data.finrank_rows_ne_zero
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.finrank_rows_ne_zero_run115 visited=2000 values=1594 noValue=406 axioms=3 missing=0 pending=563
+NO_BINDER_REDUCTION Data.finrank_rows_ne_zero_run115

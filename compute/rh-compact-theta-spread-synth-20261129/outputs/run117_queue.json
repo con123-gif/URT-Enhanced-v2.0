@@ -1,0 +1,65 @@
+{
+  "scope": "theta spread and positivity, retained extended workspace",
+  "artifact_verified": true,
+  "native_verified": true,
+  "full_RH_replay": false,
+  "stages": {
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "933696aebda0a233692a9d2a8a29485d833f3681153ef588562c18b9f1ab5fca"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "d3f01860c5c1d75f5d14cbb1cd7d9f99af61cc3b8757f94316c4673f3f9731ec"
+    },
+    "restore_extended": {
+      "returncode": 0,
+      "log": "restore_extended.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "leaf_download": {
+      "returncode": 0,
+      "log": "leaf_download.log",
+      "log_sha256": "30790b8fd15498b2b4ba52dc6ba6a22fc50f104b1f4e7ef33b9727c4040aaf19"
+    },
+    "leaf_recompile": {
+      "returncode": 0,
+      "log": "leaf_recompile.log",
+      "log_sha256": "de37cacda327361cdf808072ad9b2fdbd2650717de5fae5b7e3df3f1c81d58eb"
+    },
+    "mass": {
+      "returncode": 0,
+      "log": "mass.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "missing_original_modules": [],
+  "accepted_leaf_source_blob": "a8ea0f3e42fe99aabaa04e0cf675fcda8183e59e",
+  "prior_leaf_object_sha256": "09cfb2c1db343b5f6d5369927ac018c5745e9141b0e5266ae2144937c7fc15ce",
+  "fresh_leaf_checked": true,
+  "fresh_leaf_object_sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb",
+  "fresh_leaf_identical_bytes": false,
+  "local_scope_only": true
+}
