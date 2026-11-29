@@ -4336,3 +4336,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencie
 timeout_minutes = 320
 requested_by = "GPT dependency lane; actual signed-power native repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-prime-unit-collision-repair-20261129"
+question = "Prime RUN116: repair actual RUN115 Hermite DecidableEq/orientation and rectangular Matrix.sub_mul diagnostics; replay exact same six helper signatures with authenticated cache, axiom guard and bounded scan/prune. No original theorem replacement or terminal closure yet."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN116_UNIT_COLLISION_REPAIR_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; actual compiler diagnostic repair"
+claim = "independent"
