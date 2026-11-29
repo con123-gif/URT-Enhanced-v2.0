@@ -1,0 +1,44 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run122Smith.lean:106:38: error: invalid `▸` notation, expected result type of cast is 
+  W.det ∣ budget
+however, the equality 
+  hdetW
+of type 
+  W.det = (diagonal d).det
+does not contain the expected result type on either the left or the right hand side
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run122Smith.lean:91:12: warning: This simp argument is unused:
+  Matrix.diagonal_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_eq_mul, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run122Smith.lean:92:12: warning: This simp argument is unused:
+  Matrix.diagonal_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.diagonal_apply, hij, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run122Smith.lean:92:33: warning: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.diagonal_mul, hij, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run122Smith.lean:151:4: error: Type mismatch: After simplification, term
+  hv i j
+ has type
+  @Eq O ((β * M - a • 1) i j) (a * w * v i j)
+but is expected to have type
+  @Eq O ((β * M - a • 1) i j) (((a * w) • fun i j => v i j) i j)
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run122Smith.lean:157:30: error: Function expected at
+  U * β * (M * Ui) - a • 1
+but this term has type
+  ?m.525
+
+Note: Expected a function because this term is being applied to the argument
+  i
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run122Smith.lean:171:0: error: RUN122 unexpected axiom run122_index_from_diagonal
+'run122_index_from_diagonal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TwistingData.run122_rank_of_smith' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

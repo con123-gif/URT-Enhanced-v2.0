@@ -1,0 +1,142 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: Smith compile/guard failure",
+  "returncode": 1,
+  "wall_s": 148.22,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN122_SMITH_CONJUGATE_REPLAY.py\", line 38, in <module>\n    exec(compile(s,str(p),\"exec\"),globals())\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN121_BAD_BLOCK_REPAIR_REPLAY.py\", line 115, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN119_NATIVE_RANK_REPAIR_REPLAY.py\", line 53, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN116_UNIT_COLLISION_REPAIR_REPLAY.py\", line 100, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN122_SMITH_CONJUGATE_REPLAY.py\", line 242, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN122_SMITH_CONJUGATE_REPLAY.py\", line 222, in main\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN122_SMITH_CONJUGATE_REPLAY.py\", line 66, in require\nRuntimeError: Smith compile/guard failure\n",
+  "id": "rh-compact-prime-smith-conjugate-20261129",
+  "question": "Prime RUN122: accepted RUN121 bad-block rank; check original-coordinate conjugated determinant witness and Smith rank transport, with exact dependency and standard axiom guards; no terminal deletion.",
+  "requested_by": "GPT prime lane; coordinate bridge and single exact determinant witness",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN122_SMITH_CONJUGATE_REPLAY.py --out {out}",
+  "utc": "2026-11-29T06:46:51Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "c7af5b5f72dd88203f7d366c528a90c3daae9c47",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46234776842",
+  "outputs_committed": [
+    {
+      "path": "Run115Pairing.lean",
+      "bytes": 11428,
+      "sha256": "7912270c8d3a51bb1562dd2c44f0a565ed1be69da19d17fafc0f7f9e000fbc50"
+    },
+    {
+      "path": "Run115Pairing.olean",
+      "bytes": 348264,
+      "sha256": "2aaaf9882a5c99708d4a57486778704dbe6c5f59da7b87b1cf69feffca2cf93a"
+    },
+    {
+      "path": "Run118Rank.lean",
+      "bytes": 7992,
+      "sha256": "ef42847698a95bec00c04a478da35b7e71475edacd7f1a8b3289e2ba9a596150"
+    },
+    {
+      "path": "Run118Rank.olean",
+      "bytes": 361200,
+      "sha256": "09c996257ca53327f17683ed5536be0f334058aab7a72713afda016fd93f0491"
+    },
+    {
+      "path": "Run120BadBlock.lean",
+      "bytes": 7580,
+      "sha256": "84e659314ea0a688daebfecb6833854fd975849c106b605a65e83cdbf24b8357"
+    },
+    {
+      "path": "Run120BadBlock.olean",
+      "bytes": 463128,
+      "sha256": "2644d176d0725f0d7cbfad9b666ba8a1b3631c1a4f72197e148ddcf6e6757164"
+    },
+    {
+      "path": "Run122Smith.lean",
+      "bytes": 8964,
+      "sha256": "07590e7676dea247507374bbffea85ee9280c045caecf4998a32ca307a368ce8"
+    },
+    {
+      "path": "artifact_download.log",
+      "bytes": 860,
+      "sha256": "64482225ca442d6dce5c5fc17da6ed290823263ebb4261c577d23f70a21c0627"
+    },
+    {
+      "path": "bad_block_compile.log",
+      "bytes": 204,
+      "sha256": "80578e80df1ef536a084b4b25af4d329bbf5731ceec1e3d9b81e4bfcd3379280"
+    },
+    {
+      "path": "intake.json",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "intake.log",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 782,
+      "sha256": "78c642551226313cd923f108b40aa4a0ab3849baeec7f794e75da862e8ccdc68"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 7753,
+      "sha256": "3cd2841f0ee7d7e651fc65d0062be7b8ace65e963f2ce9f24edc45a93230fb68"
+    },
+    {
+      "path": "pairing_compile.log",
+      "bytes": 1328,
+      "sha256": "253f040455666d7ac6eb445a022763fdfe8575e6f9570c995a3286bb6d62dd68"
+    },
+    {
+      "path": "rank_compile.log",
+      "bytes": 1635,
+      "sha256": "3e392b4276f3eed88f2b236b875ee1548a0a59b7009084203cd48caab5554071"
+    },
+    {
+      "path": "restore_original_cache.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run122.json",
+      "bytes": 685,
+      "sha256": "a02b97b3850adbd9f3f34f2ecebf42e91dab49ff997276596cffa74caa07b6d9"
+    },
+    {
+      "path": "run71.json",
+      "bytes": 2537,
+      "sha256": "8e145dc81d2141f9b9b5a0bae9f39b4b87bc8a8da19b50f72592f384747cd882"
+    },
+    {
+      "path": "smith_compile.log",
+      "bytes": 2274,
+      "sha256": "8d7cd6309b3dee1ce4a5dc15e47bf1f82ff937d0b9b854e61c967d87158a98cf"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}
