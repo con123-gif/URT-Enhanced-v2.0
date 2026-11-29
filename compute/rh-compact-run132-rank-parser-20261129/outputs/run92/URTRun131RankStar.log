@@ -1,0 +1,5 @@
+RUN131_RANK_STAR_GUARDS_OK
+'urt_spread_weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_spread_enclosing_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_actual_nested_raw_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_run131_hybrid_star' depends on axioms: [propext, Classical.choice, Quot.sound]

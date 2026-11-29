@@ -1,0 +1,7 @@
+RUN132_TRANSPORT_OK run132_same_q_primeError
+RUN132_TRANSPORT_OK run132_same_q_right_half
+RUN132_TRANSPORT_OK run132_same_q_zeta_line
+RUN132_SAME_Q_TERMINAL_GUARDS_OK
+'run132_same_q_primeError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run132_same_q_right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run132_same_q_zeta_line' depends on axioms: [propext, Classical.choice, Quot.sound]

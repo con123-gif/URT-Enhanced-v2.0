@@ -1,0 +1,9 @@
+RUN90_EIGHT_AXIOM_FIVE_STATEMENT_GUARDS_OK
+'kernelRun90_conj_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'kernelRun90_integral_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'kernelRun90_exists_reps_integralAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parameters.kernelRun90_jet_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parameters.kernelRun90_mem_raises_of_jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parameters.kernelRun90_mem_raises_of_standardData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.IsGoodDatum.kernelRun90_mem_raises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.IsGoodDatum.kernelRun90_gaugeLe_one' depends on axioms: [propext, Classical.choice, Quot.sound]
