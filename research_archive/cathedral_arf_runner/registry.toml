@@ -4718,3 +4718,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration sprint; actual first tail budget diagnostic"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-run132-nested-universe-repair-20261129"
+question = "RUN132 actual 46265323836 tail budget accepted; nested basis failed at composition, subtype injectivity and universe. Inline pinned quotient extension at original universe; same public theorem, consumers, probes and frozen masks."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_NESTED_UNIVERSE_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration sprint; authenticated first nested diagnostic"
+claim = "independent"
