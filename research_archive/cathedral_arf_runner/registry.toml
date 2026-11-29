@@ -4736,3 +4736,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration sprint; authenticated nested parser diagnostic"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-run132-same-q-span-transport-20261129"
+question = "RUN132 actual 46275673409: nested basis and all three standard-axiom probes accepted; first failing same-q span transport at line 111:4. Fold target to same local Y before nonzero scalar cancellation. Retain all public statements, probes, frozen roots and masks."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_SAME_Q_SPAN_TRANSPORT.py --out {out}"
+timeout_minutes = 320
+requested_by = "RH manager; authenticated first same-q diagnostic"
+claim = "independent"
