@@ -4577,3 +4577,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; accepted RUN119 rank receipt and dynamic normalized caller merge"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-theta-joined-enough-20261129"
+question = "Theta RUN121: join accepted theta mass and peer B3/B4 enough in one authenticated workspace; seven-root paired audit, exact supplier guards and bounded prune. Preserve original rank equality and terminal baseline; no human closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN121_JOINED_ENOUGH_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT theta lane; dynamic URT shared supplier propagation"
+claim = "independent"
