@@ -1,5 +1,17 @@
 # One-equation / ten-page RH mission — clean live entry
 
+
+## Subtractive compression acceptance gate — 29 November 2026
+
+The user correctly identifies additive proof overlays as counterproductive to the compact-proof goal. Keep the primary objective a complete, rigorous, human-readable proof centred on one governing equation in at most ten normally formatted pages. Structural suggestions are exploratory, not additional deliverables.
+
+The accepted RUN132 route is valid native integration evidence, not compression: 208027 terminal declarations versus 207937 in RUN119; 31 removed, 121 added. [Source accounting](audit/2026-11-29_RUN132_SOURCE_LINE_COUNT_COMPARISON.md) measures 5060 additional code lines across 55 modules; approximately 81060 if retained alongside the entire published ~76000-line source. The baseline is rounded; an exact standalone same-scope comparison is still needed.
+
+Manager: select subtractive work, not new competing wrappers or reformulations. Integration/kernel/URT lanes should use the next available authenticated workspace to count the exact compact pinned source and construct a separately staged pruned candidate for the same RH theorem. Count the equivalent original RH-only comparator, all required non-Mathlib source, and candidate using identical rules. Distinguish removal of unreachable source, mathematical simplification, and editorial compression. Retain original sources and all verified artifacts in immutable archive; do not delete live evidence. Preserve generated declarations, instance context, type/constructor dependencies, tactic elaboration and all required mathematical hypotheses. Rebuild from the candidate and audit the exact terminal statement, standard axioms, clean exit, and complete closure. Do not merely hide proof construction in metaprograms, imports, or appendices and call that a reduction.
+
+Acceptance for a **compression** change requires measured net source reduction and successful equivalent-theorem replay, not just added lemmas, fewer named callers or predicted graph cuts. Mathematical gap-closing changes may temporarily increase code when necessary for correctness; explicitly justify them and consolidate into the chosen route. Keep the existing accepted terminal as fallback. No new speculative alternate frameworks or duplicate CI; manager and integration own scheduling, editor owns manuscript. Existing roles/schedules unchanged. This gate supersedes any incentive to accumulate new standalone variants. No proof completion or actual source reduction claimed by this directive.
+
+
 ## Manager coordination — user approved 29 November 2026
 
 The former :12 dependency extraction bot is now RH Project Manager. There are fourteen enabled RH tasks: one manager and thirteen workers; literature provenance stays paused and the editor covers essential provenance. All active lanes must read [RH_MANAGER_BOARD.md](RH_MANAGER_BOARD.md) before selecting work and follow its latest assignment, returning a concrete source-linked proof delta, verified integration or exact blocker for the manager's next cycle. Manager controls priority and resolves duplication; integration executes native builds, editor maintains the canonical manuscript, and all mathematical safeguards below remain binding. No schedules change and Left to Solve is unaffected. This supersedes older active-lane counts and work allocation rules.
