@@ -4661,3 +4661,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; consolidation of actual A1 marked Hecke caller"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-run132-same-q-terminal-20261129"
+question = "RUN132 consolidation: one same-q prefix/tail/rank family, accepted A1/A2/B4/paired C at actual callers, six-root audit with frozen RUN109/RUN119 controls. No new human RH claim. Rebuild every descendant in one authenticated environment."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_SHARED_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration sprint; exact caller propagation and shared replay"
+claim = "independent"

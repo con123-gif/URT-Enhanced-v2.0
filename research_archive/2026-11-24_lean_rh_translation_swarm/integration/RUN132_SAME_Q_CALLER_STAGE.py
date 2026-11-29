@@ -25,8 +25,11 @@ SOURCES = [
     ("audit/2026-11-29_COMMON_Q_SHORTNESS_PREFIX_SPLIT.lean",
      "8baecc7249749355a1d61be3a29bb2a7a1d2d090", "URTCommonQSplit",
      [("URTCommonQNormalizationTransport", "URTCommonQFixedTailHybrid"),
-      ("D.span_short_ramifiedColumns,", "D.run111_span_short_ramifiedColumns,")],
-     [("Data.span_short_ramifiedColumns","Data.run111_span_short_ramifiedColumns")]),
+      ("D.span_short_ramifiedColumns,", "D.run111_span_short_ramifiedColumns,"),
+      ("(exists_indexDvd_Bmu_divisible (Int.ceil_lt_add_one _))", "(kernelRun91_exists_indexDvd_Bmu_divisible (Int.ceil_lt_add_one _))"),
+      ("pv.getUsedConstants.contains ``Data.exists_indexDvd_Bmu_divisible &&", "pv.getUsedConstants.contains ``Data.kernelRun91_exists_indexDvd_Bmu_divisible &&\n    !pv.getUsedConstants.contains ``Data.exists_indexDvd_Bmu_divisible &&")],
+     [("Data.span_short_ramifiedColumns","Data.run111_span_short_ramifiedColumns"),
+      ("Data.exists_indexDvd_Bmu_divisible","Data.kernelRun91_exists_indexDvd_Bmu_divisible")]),
 ]
 
 def blob(b):
@@ -52,6 +55,24 @@ def type_guard(pairs, name):
         ]
     lines += [f'  logInfo "RUN132_{name}_SUPPLIER_TYPES_OK"']
     return "\n".join(lines)+"\n"
+
+DIRECT = [["URTHybridIndexJunction","Data.urt_star_from_index_budget",["Data.finrank_rows_ne_zero_run122","Data.editor128_paired_relative_C"],["Data.finrank_rows_ne_zero","Data.run90_squared_witness_integral_forms_long"]],["URTCommonQSplit","Data.audit_common_q_short_only",["Data.run111_span_short_ramifiedColumns"],["Data.span_short_ramifiedColumns","Data.exists_indexDvd_Bmu_divisible","Data.kernelRun91_exists_indexDvd_Bmu_divisible"]],["URTCommonQSplit","Data.audit_common_q_prefix",["Data.kernelRun91_exists_indexDvd_Bmu_divisible"],["Data.exists_indexDvd_Bmu_divisible"]]]
+
+def direct_guard(module):
+    lines = ["\nopen Lean in", "run_cmd do"]
+    for mod, target, yes, no in DIRECT:
+        if mod != module:
+            continue
+        lines += [
+            f"  let some v := (← getConstInfo `{target}).value? (allowOpaque := true) |",
+            f'    throwError "RUN132 missing proof: {target}"',
+            "  let ds := v.getUsedConstants",
+            "  unless " + " && ".join([f"ds.contains `{n}" for n in yes] +
+                                     [f"!ds.contains `{n}" for n in no]) + " do",
+            f'    throwError "RUN132 direct supplier mismatch: {target}"',
+        ]
+    lines += [f'  logInfo "RUN132_{module}_DIRECT_GUARDS_OK"']
+    return "\n".join(lines) + "\n"
 
 TERMINAL = r'''import URTRun131RankStar
 import Run119ConfluentA2B4PairedC
@@ -101,10 +122,7 @@ run_cmd do
 #print axioms run132_same_q_zeta_line
 '''
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, required=True)
-    out = ap.parse_args().out
+def generate(out):
     staged = {}
     for path, pin, module, edits, pairs in SOURCES:
         b = (ROOT / path).read_bytes()
@@ -114,21 +132,14 @@ def main():
         for old,new in edits:
             s = exact(s,old,new)
         # Imports precede every command; parent includes accepted A2/B4/C.
-        s = "import "+PARENT+"\n"+s+type_guard(pairs,module)
+        extra = "import Run92Transport\n" if module == "URTCommonQSplit" else ""
+        s = "import "+PARENT+"\n"+extra+s+type_guard(pairs,module)+direct_guard(module)
         staged[module+".lean"] = s
     staged["Run132SameQTerminal.lean"] = TERMINAL
     out.mkdir(parents=True,exist_ok=True)
     manifest = {"status":"PREPARED_NOT_COMPILED","parent_run":46232195227,
                 "baseline_run":46167991747,"files":{},
-                "rebuild_order":[
-                    "accepted RUN119 and RUN128 compatible shared context",
-                    "URTHybridIndexJunction (replacement)",
-                    "RUN128 downstream canonical normalization/fixed-tail stages",
-                    "URTCommonQSplit (replacement)",
-                    "URTLevelScalarNormRepair","URTLevelDirection","URTActualQMargin",
-                    "URTActualPrimeGauge","URTActualTailBudget",
-                    "URTNestedHybridFamily","URTSameQRankFamilyJunction",
-                    "URTRun131RankStar","Run132SameQTerminal"],
+                "rebuild_order":["authenticate and rebuild RUN119 parent stages","Run90Jet","Run92Transport","URTHybridIndexJunction","URTCommonQNormalizationTransport","URTFixedPowerTailIndex","URTCommonQFixedTailHybrid","URTCommonQSplit","URTCanonicalPrimeExponent","URTCanonicalHybrid","URTLevelScalarNormRepair","URTLevelDirection","URTActualQMargin","URTActualPrimeGauge","URTActualTailBudget","URTNestedHybridFamily","URTSameQRankFamilyJunction","URTRun131RankStar","Run132SameQTerminal"],
                 "terminal":"run132_same_q_zeta_line",
                 "required_audit":"kernel + standard axioms + constructor-inclusive graph; preserve RUN109 and RUN119 controls; measure surviving original paths"}
     for name,s in staged.items():
@@ -136,6 +147,12 @@ def main():
         (out/name).write_bytes(b)
         manifest["files"][name]=blob(b)
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    return manifest
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, required=True)
+    generate(ap.parse_args().out)
 
 if __name__ == "__main__":
     main()
