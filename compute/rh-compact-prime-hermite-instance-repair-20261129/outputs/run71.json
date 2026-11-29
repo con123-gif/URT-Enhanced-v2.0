@@ -1,0 +1,65 @@
+{
+  "scope": "RUN117 explicit classical J instance; six unchanged helper statements",
+  "native_verified": true,
+  "graph_and_prune_complete": false,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "bda2922068cf491e8662dc0779f595290358ca2c07c48d7f9a70ecf8ebea22b4"
+    },
+    "intake": {
+      "returncode": 0,
+      "log": "intake.log",
+      "log_sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "45b89209f5cb1534e2d73f54f25bb246289469091419c5027f5eef8337172d93"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "c980a1b86142cf7a01d91e1a44dcc83af514d085ba2ecb82f717430770e76b49"
+    },
+    "restore_original_cache": {
+      "returncode": 0,
+      "log": "restore_original_cache.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pairing_compile": {
+      "returncode": 0,
+      "log": "pairing_compile.log",
+      "log_sha256": "253f040455666d7ac6eb445a022763fdfe8575e6f9570c995a3286bb6d62dd68"
+    },
+    "pairing_scan_prune": {
+      "returncode": 0,
+      "log": "pairing_scan_prune.log",
+      "log_sha256": "08380848001ed201843166bd4742ace826a229f015b86980a2d3fe83ca4bc943"
+    }
+  },
+  "artifact_verified": true,
+  "bounded_scan_prune_verified": true
+}

@@ -1,0 +1,28 @@
+PRUNED RHPruneUnused: 4 -> 2 binders; original bridge checked
+PRUNED RHPruneDependent: 3 -> 2 binders; original bridge checked
+NO_BINDER_REDUCTION RHPruneNoDrop
+ROOT_SCAN root=RHPruneUnusedReduced visited=1 values=1 noValue=0 axioms=0 missing=0 pending=0
+'RHPruneUnusedReduced' does not depend on any axioms
+'RHPruneUnusedReduced.original' does not depend on any axioms
+'RHPruneDependentReduced' does not depend on any axioms
+'RHPruneDependentReduced.original' does not depend on any axioms
+AXIOM Classical.choice
+AXIOM propext
+AXIOM Quot.sound
+ROOT_SCAN root=TwistingData.of_pairing visited=2000 values=1728 noValue=272 axioms=3 missing=0 pending=423
+NO_BINDER_REDUCTION TwistingData.of_pairing
+AXIOM Quot.sound
+AXIOM propext
+AXIOM Classical.choice
+ROOT_SCAN root=run115_hermite_split visited=2000 values=1660 noValue=340 axioms=3 missing=0 pending=156
+PRUNED run115_hermite_split: 12 -> 11 binders; original bridge checked
+AXIOM Quot.sound
+AXIOM propext
+AXIOM Classical.choice
+ROOT_SCAN root=run115_scaled_collision visited=2000 values=1736 noValue=264 axioms=3 missing=0 pending=91
+NO_BINDER_REDUCTION run115_scaled_collision
+AXIOM Quot.sound
+AXIOM propext
+AXIOM Classical.choice
+ROOT_SCAN root=run115_collision_transport visited=2000 values=1615 noValue=385 axioms=3 missing=0 pending=44
+NO_BINDER_REDUCTION run115_collision_transport
