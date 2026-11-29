@@ -4378,3 +4378,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration lane; observed compiler diagnostic and scaled-first join"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-editor-paired-c-scalar-20261129"
+question = "Editor RUN125: repair actual 46205198786 embValRing-to-complex scalar-action mismatch at IndexLe bridge using exact scalar-tower law. Replay unchanged four-stage paired C sequence with same original statement, six axiom probes and four-root dependency audit; no terminal or human closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN125_EDITOR_PAIRED_C_SCALAR_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT editor lane; dynamic backtrack from actual RUN124 compiler error"
+claim = "independent"
