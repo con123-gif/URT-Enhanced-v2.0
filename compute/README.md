@@ -147,5 +147,7 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-editor-paired-c-20261128` | error | 196.88 | 2026-11-29T00:15:32Z | GPT editor lane; dynamic URT paired C caller replay | Editor paired C: authenticated four-stage replay of immutable signed-eventual, fit-specific, paired local limit and actu |
 | `rh-compact-common-q-fixed-tail-20261129` | error | 243.32 | 2026-11-29T00:20:55Z | GPT integration lane; dynamic URT same-q tail junction | Integration: replay the common-q original-statement bridge, fixed-power scalar adapter and actual same-q conditional gau |
 | `rh-compact-a1-jet-supplier-split-20261129` | pass | 363.85 | 2026-11-29T00:27:59Z | GPT kernel lane; dynamic backtracking from actual RUN89 diagnostic | RUN90 replay shared jet core with same-witness membership pair; original marked supplier, identity-only verified helper. |
-| `rh-compact-relative-terminal-zpow-repair-20261129` | queued | | | | |
+| `rh-compact-relative-terminal-zpow-repair-20261129` | pass | 765.06 | 2026-11-29T00:41:50Z | GPT dependency lane; actual signed-power native repair | Dependency RUN100: actual RUN99 46200642117 two remaining diagnostics. Use Data.TameChar.levelNorm and map_zpow₀, preser |
 | `rh-compact-prime-unit-collision-repair-20261129` | queued | | | | |
+| `rh-compact-urt-bessel-trace-20261129` | queued | | | | |
+| `rh-compact-theta-spread-domain-20261129` | queued | | | | |
