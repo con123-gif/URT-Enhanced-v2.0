@@ -4411,3 +4411,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT theta lane; actual RUN117 diagnostic repair"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-editor-paired-c-entry-20261129"
+question = "Editor RUN126: actual RUN125 stage 1/2 passed; stage 3 cross-Gram entry and backwards comp_apply recursion failed. Repair exact entry and determinant factorization, preserve original type and axiom guards, four-root local audit."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN126_EDITOR_PAIRED_C_ENTRY_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT editor lane; dynamic backtrack from actual stage 3 errors"
+claim = "independent"
