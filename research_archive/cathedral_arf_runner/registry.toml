@@ -4319,3 +4319,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration lane; dynamic URT same-q tail junction"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-a1-jet-supplier-split-20261129"
+question = "RUN90 replay shared jet core with same-witness membership pair; original marked supplier, identity-only verified helper. Five original statements, eight axiom checks, paired graph and bounded prune. Preserve RUN89 failures and all live approximation paths."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN90_A1_JET_SUPPLIER_SPLIT_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT kernel lane; dynamic backtracking from actual RUN89 diagnostic"
+claim = "independent"
