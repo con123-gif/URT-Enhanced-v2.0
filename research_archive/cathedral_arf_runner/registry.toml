@@ -4479,3 +4479,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT Galois lane; dynamic URT accepted contraction propagation"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-editor-paired-c-alias-20261129"
+question = "Editor RUN127: RUN126 paired local limit accepted; fourth-stage completion equality fails only on local embedding alias. Unfold j, preserve exact type, axiom and four-root graph guards."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN127_EDITOR_PAIRED_C_ALIAS_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT editor lane; actual RUN126 fourth-stage diagnostic"
+claim = "independent"
