@@ -87,26 +87,63 @@ verification or an automorphic evaluation.
 
 ## Status
 
-**THEOREMS COMPILE; FIRST AGGREGATE REPLAY HAS A GRAPH-GUARD ERROR.** Actions
-`46203122745`, job `141159665778`, compiled all four new declarations; the
-module guard was observed and all four axiom reports are exactly `propext`,
-`Classical.choice`, and `Quot.sound`.  Each independent root audit exited
-`0`, with 7196, 7316, 122450, and 7632 nodes respectively, zero missing,
-zero `sorryAx`, and no unsafe/partial nodes.  The 122452-node union also has
-zero missing references.
+**ACCEPTED.**  The runner-only guard repair passed Actions `46204095711` in
+275.41 seconds.  The status object is blob
+`b5b62e6c9367b7a3be845564d2404814c6d6084d`; the Lean source remained
+byte-identical, SHA256
+`b8367bbc5f1b06795c36091d95ebadf38b2abf985bb56b4e969bdc0c6062f64f`,
+with compiled object SHA256
+`913bec9067ffd158ebdddc1539f66b796c125dcd35e81fc394380ab05443481e`.
 
-The job status is nevertheless `error`: RUN108's `REQUIRED` check is defined
-on the final aggregate root, while the runner incorrectly asked that root to
-contain the separate compact-Data theorem and its two Data-only premises.
-The masks correctly show those names in compact root bit `4`, not aggregate
-root bit `8`; the aggregate correctly contains RUN115 in bit `8`.  Repair
-only the runner's final-root list.  The Lean source and all theorem statements
-remain byte-identical.  No terminal or human proof assembly is claimed.
+All four selected declarations report only `propext`, `Classical.choice`,
+and `Quot.sound`.  Independent root traversals found respectively 7196,
+7316, 122450, and 7632 nodes with zero missing references, zero unresolved
+collector references, zero `sorryAx`, and no unsafe or partial nodes.  The
+merged context-bound traversal has 122452 nodes and 3,932,086 edges, versus
+144594 nodes under naive repeated traversal, again with zero missing
+references.  The compressed graph archive has SHA256
+`210e9801c7628d9a3bc1951d82626451469dc4cf75cbaa7c87b3cf47041e59f9`
+and its decompressed digest was verified.  Dependency comparison confirms
+RUN120 and RUN115 are present and RH, star, and old `integral_forms`
+shortcuts are absent.  This is a verified local junction only:
+`full_RH_replay=false` and `human_assembly_verified=false`.
+
+## Next-interface source diagnosis
+
+The least-resistance successor is the peer-owned SAME-q replay
+`rh-compact-common-q-fixed-tail-20261129`.  Its first Actions run
+`46205550982` compiled the two common-q theorems and then failed in
+`Data.urt_scaled_projectedPoincare_integral`: the implicit binder `{ϑ}` was
+inferred as `D.Twist` from `Data.IsGoodDatum ϑ Ψ`, while `D.Θ ϑ`
+requires `D.MFoldTwist`.  The resulting declaration acquired `sorryAx`, so
+the terminal axiom guard correctly rejected it.
+
+The native source fixes the type unambiguously.  `Data.Θ` takes
+`D.MFoldTwist` in `New/Rows/RowVolume.lean` (blob
+`925de9c592b40763516e70ddeae48b4ad1a35b88`), while `IsGoodDatum` takes
+`D.Twist` in `New/Columns/ChainValuation.lean` (blob
+`19e853dfa8c645bfcdf3b3e21183f9b432620ef7`).  The established coercion from
+`D.MFoldTwist` to `D.Twist` is used by the native caller; compare
+`New/Seesaw/SeesawTheorem.lean` (blob
+`0e6f5541f15ddb75c30751d22163bfdbd4194d91`) and
+`New/Rows/MonomialCoefficientVector.lean` (blob
+`18eefab455e1da09f1ad14995afb31a9da4c1959`).  Therefore the exact
+source-faithful repair is only
+
+```lean
+{ϑ : D.MFoldTwist}
+```
+
+in that lemma binder.  The existing coercion then supplies the `D.Twist`
+expected by `IsGoodDatum`, and `D.Θ ϑ` is directly well typed.  This adds
+no premise and weakens no statement.  The integration lane owns the replay;
+this lane does not duplicate its edit or claim a pass before execution.
 
 ## RESUME HERE
 
-Replay after the runner-only graph correction.  If accepted, instantiate this
-pointwise domination inside the SAME-q local integrality transport in
-`integration/2026-11-28_COMMON_Q_NORMALIZATION_TRANSPORT.lean`; do not
-re-optimize RUN115 or retire the determinant prefix before the nested-family
-caller and constructor-inclusive terminal audit pass.
+Change only the failing integration lemma's implicit binder to
+`{ϑ : D.MFoldTwist}` and replay `rh-compact-common-q-fixed-tail-20261129`.
+Do not change the accepted RUN121 source, treat the preceding `ring` message
+as fatal without an actual error line, or retire the determinant prefix.  On
+an actual pass, instantiate RUN121's normalized exponent at the SAME-q
+junction and run the constructor-inclusive terminal dependency audit.
