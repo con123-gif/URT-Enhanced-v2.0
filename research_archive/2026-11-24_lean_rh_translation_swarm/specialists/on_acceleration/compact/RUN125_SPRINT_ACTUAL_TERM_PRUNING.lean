@@ -165,21 +165,35 @@ def probe (src : Name) (renames : Array (Name × Name)) :
   let some (.thmInfo t) := env.find? src | throwError "RUN125 missing {src}"
   let dst := Name.str src "run125LetPruned"
   if env.contains dst then throwError "RUN125 existing destination {dst}"
+  for (a,b) in renames do
+    let some (.thmInfo old) := env.find? a | throwError "RUN126 missing transport source {a}"
+    let some (.thmInfo fresh) := env.find? b | throwError "RUN126 missing transport target {b}"
+    unless a != b && old.type == fresh.type && old.levelParams == fresh.levelParams do
+      throwError "RUN126 incompatible transport {a} -> {b}"
   let start ← IO.monoMsNow
   let (v, dead, moved) ← rewrite t.value renames
   let stop ← IO.monoMsNow
   let before := t.value.getUsedConstants
   let after := v.getUsedConstants
   if dead == 0 && moved == 0 then
+    unless v == t.value do throwError "RUN126 unrecorded expression change {src}"
     logInfo m!"RUN125 {src} NO_LOCAL_REWRITE direct={before.size} ms={stop-start}"
     return none
   if v.hasFVar || v.hasMVar || v.hasLooseBVars then
     throwError "RUN125 replacement not closed {src}"
   if v == t.value then throwError "RUN125 rewrite counter without change {src}"
   for (a,b) in renames do
+    unless !after.contains a do
+      throwError "RUN126 old direct transport edge survived {src} -> {a}"
     if before.contains a then
-      unless after.contains b || dead > 0 do
-        throwError "RUN125 expected replacement edge {src} -> {b}"
+      if after.contains b then
+        logInfo m!"RUN126 TRANSPORT_EDGE {src} {a} -> {b}"
+      else
+        unless dead > 0 do throwError "RUN126 unexplained missing transport {src} -> {b}"
+        logInfo m!"RUN126 TRANSPORT_EDGE_ABSENT_AFTER_PRUNING {src} {a}"
+  for d in after do
+    unless before.contains d || renames.any (fun (a,b) => before.contains a && b == d) do
+      throwError "RUN126 unexpected new direct constant {src} -> {d}"
   let checkStart ← IO.monoMsNow
   Lean.addDecl (.thmDecl {
     name := dst, levelParams := t.levelParams, type := t.type, value := v })
@@ -187,12 +201,24 @@ def probe (src : Name) (renames : Array (Name × Name)) :
   let new ← getConstInfo dst
   unless new.type == t.type && new.levelParams == t.levelParams do
     throwError "RUN125 changed complete type {dst}"
+  let some stored := new.value? (allowOpaque := true) | throwError "RUN126 missing stored value {dst}"
+  unless stored == v do throwError "RUN126 stored proof differs from checked candidate {dst}"
   unless (← collectAxioms dst).all (fun a =>
     #[``propext,``Classical.choice,``Quot.sound].contains a) do
     throwError "RUN125 unexpected axiom {dst}"
   logInfo m!"RUN125 KERNEL_CHECKED {src} -> {dst} dead_events={dead} transport_events={moved} direct_before={before.size} direct_after={after.size} rewrite_ms={stop-start} kernel_ms={checkStop-checkStart}"
+  let mut removed := 0
+  let mut added := 0
   for d in before do
-    unless after.contains d do logInfo m!"RUN125 DIRECT_VALUE_EDGE_REMOVED {src} {d}"
+    unless after.contains d do
+      removed := removed + 1
+      logInfo m!"RUN125 DIRECT_VALUE_EDGE_REMOVED {src} {d}"
+  for d in after do
+    unless before.contains d do
+      added := added + 1
+      logInfo m!"RUN126 DIRECT_VALUE_EDGE_ADDED {src} {d}"
+  let kind := if dead == 0 then "TRANSPORT_ONLY" else if removed == 0 then "LET_ONLY_NO_EDGE_CUT" else "LOCAL_LET_AND_EDGE_CHANGE"
+  logInfo m!"RUN126 {src} {kind} removed={removed} added={added}; no global saving claimed"
   return some (src,dst)
 
 /-- Exact de Bruijn controls including dependent domains and cascade.
@@ -214,7 +240,16 @@ def controls : CoreM Unit := do
                  (dependent,dependent)] do
     let (got,_,_) ← rewrite a #[]
     unless got == b do throwError "RUN125 de Bruijn regression"
+  let depForall : Expr := .letE `A (mkSort (.succ .zero)) nat
+    (.forallE `x (.bvar 0) nat .default) false
+  let innerDead : Expr := .letE `x nat
+    (.letE `y nat z one false) (.bvar 0) false
+  let innerExpected : Expr := .letE `x nat one (.bvar 0) false
+  for (a,b) in #[(depForall,depForall),(innerDead,innerExpected)] do
+    let (got,_,_) ← rewrite a #[]
+    unless got == b do throwError "RUN126 dependent domain/value regression"
   logInfo "RUN125_FIVE_EXPRESSION_CONTROLS_OK"
+  logInfo "RUN126_TWO_ADDITIONAL_EXPRESSION_CONTROLS_OK"
 
 end Run125Term
 
@@ -238,3 +273,32 @@ run_cmd do
     if let some p ← liftCoreM (Run125Term.probe n renames) then
       renames := renames.push p
   logInfo m!"RUN125_TERM_PROBE_DONE checked_new_declarations={renames.size}; terminal_audit_pending"
+
+/- RUN126 bounded postcheck (29 November 2026, latest manager board).
+Actual repeated local receipt 46254891679, blob
+464740f2ac01e066a7d7cfe53c50421b4f5603c4: common-q 22.52 s and level
+99.06 s, both native PASS and same object hashes as RUN125; margin exit 1
+(9.89 s), full and human flags false. No terminal. Actual source and
+receipt checks executed; 6 unique edit anchors checked. Existing
+five expression controls plus two new controls PREPARED, not executed
+as Lean. The old edge test could waive an absent target whenever ANY
+dead let occurred; the strengthened postcheck requires old direct edges
+absent, explains every newly introduced direct constant, and distinguishes
+transport-only from local let reduction. Complete theorem type and
+universe order preserved; stored value checked. No local or global
+compression result yet. Preserve both frozen terminal roots.
+
+Actual downstream SOURCE callers (not native accepted in RUN132):
+Data.audit_same_q_hybrid_star calls short_only and prefix
+(source f548f859c87069975ad2a2aeb07da7ecdfe00782);
+Data.urt_actual_prime_gauge calls level_scaled_gauge, then
+Data.urt_integral_selected_tail and Data.urt_integral_selected_tail_budget
+propagate this one gauge. Reject old common_q_rejoin branch, no new job.
+After successful local candidate, only these actual callers eligible.
+
+RESUME HERE (integration): execute this same bounded file in the already
+authenticated shared environment as optional postcheck after critical
+q-margin replay; read RUN125_TERM_PROBE_DONE and RUN126 records.
+If zero cuts, record no-op; if verified cuts, transport at exact callers
+above and audit constructor-inclusive terminal graph. No cold queue.
+-/
