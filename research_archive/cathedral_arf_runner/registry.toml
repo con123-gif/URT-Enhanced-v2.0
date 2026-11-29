@@ -4619,3 +4619,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT theta lane; dynamic source-identical compiler context repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-galois-different-orbit-20261129"
+question = "Galois RUN119: joint replay of RUN117 orbit and RUN118 different membership with accepted RUN114/115 factor suppliers, seven-root dependency audit, no terminal replacement."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN119_DIFFERENT_ORBIT_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT Galois lane; shared dynamic URT factor orbit verification"
+claim = "independent"
