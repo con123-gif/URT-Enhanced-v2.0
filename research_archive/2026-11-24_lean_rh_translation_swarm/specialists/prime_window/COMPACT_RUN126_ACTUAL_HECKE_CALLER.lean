@@ -82,6 +82,39 @@ remaining diagnostic without revisiting accepted Run120BadBlock. Preserve
 all previous receipts, exact HasType type and terminal guard. Human A1 open.
 -/
 
+/- RUN128 manager-coordinated continuation, 29 November 2026.
+No new replay receipt for RUN127 observed in current manager/ledger; RUN126
+46251980030 still exit 1 (helpers/rank/bad-block accepted, caller false).
+Frozen RUN109 run API completed/success re-read. Preserve RUN127 typed
+IndexDvd, valuation witness and J0I0 fixes; no new build registration.
+Five unique reversible edits address independent recorded RUN126 errors:
+(1) explicit middle multiplication Si*S; remove hSSi, whose identifier
+occurs once in prior candidate and is not consumed. No global proof pruning.
+(2) use forward mulVec_mulVec for nested residue vector (pinned Mathlib
+Data/Matrix/Mul.lean: M *ᵥ N *ᵥ v = (M*N)*ᵥ v).
+(3) pinned Mathlib Data/Fintype/EquivFin.lean namespace Function.Embedding
+supplies nonempty_of_card_le, not Fintype.card_le_iff.mp.
+(4) factor determinant BEFORE simp: prod d_i = prod a * prod bad-factor;
+Finset.prod_filter and Fintype.card_subtype (pinned Mathlib
+Algebra/BigOperators/Group/Finset/Basic.lean and Data/Fintype/Card.lean)
+count exactly the SAME bad subtype, no complement subtraction. This holds
+for empty E or L and z=0, including empty product. No change to budget.
+(5) pin Ideal.mem_span_singleton at actual HasType congruence callback;
+New/TwistedHecke/TwistingData.lean defines excessCond via translatesIn
+with an Ideal, so Submodule.mem_span_singleton is not the intended lemma.
+Actual source preflight: five unique anchors, exact reverse reconstruction;
+prior source blob 144850d4fa4233d8f32a9ee59b0425d92bfdd6d1. Pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679;
+upstream 72fead102f663d5c7a407964a13dc0cf9d977207. No new native Lean
+or dependency-engine execution; all edits are PREPARED, not PASS.
+Adaptive route: no new Smith route, no heartbeat increase, use previously
+accepted rank, unchanged congruence, and factor exact product in same
+context. hSSi is unused in the prepared source only, not a graph deletion.
+RESUME HERE: manager/integration stage this exact updated existing caller
+in RUN126 authenticated replay; check first typed IndexDvd diagnostic, then
+pairing and exact HasType guards. If failure persists, repair first actual
+obstruction; do not launch duplicate job. A1 human and terminal audits OPEN.
+-/
+
 set_option debug.skipKernelTC false
 set_option Elab.async false
 set_option maxHeartbeats 400000
@@ -200,13 +233,10 @@ lemma run126_of_pairing_nonzero (a z : O) {w G B}
   let S := P.2 * K.2
   let Si := K.1 * P.1
   have hSiS : Si * S = 1 := by
-    dsimp [Si, S]
-    rw [Matrix.mul_assoc K.1 P.1, ← Matrix.mul_assoc P.1 P.2, hPP,
-      Matrix.one_mul, hKK]
-  have hSSi : S * Si = 1 := by
-    dsimp [Si, S]
-    rw [Matrix.mul_assoc P.2 K.2, ← Matrix.mul_assoc K.2 K.1, hKK',
-      Matrix.one_mul, hPP']
+    change (K.1 * P.1) * (P.2 * K.2) = 1
+    calc
+      _ = K.1 * (P.1 * P.2) * K.2 := by simp only [Matrix.mul_assoc]
+      _ = 1 := by rw [hPP, Matrix.mul_one, hKK]
   have hR1 : (Si * R) * (Q * S) = 1 := by
     calc
       _ = Si * (R * Q) * S := by simp only [Matrix.mul_assoc]
@@ -236,13 +266,13 @@ lemma run126_of_pairing_nonzero (a z : O) {w G B}
     apply Function.LeftInverse.injective (g := (R.map (residue O)).mulVecLin)
     intro v
     change (R.map (residue O)) *ᵥ ((Q.map (residue O)) *ᵥ v) = v
-    rw [← Matrix.mulVec_mulVec, hres, Matrix.one_mulVec]
+    rw [Matrix.mulVec_mulVec, hres, Matrix.one_mulVec]
   have hcard : card E ≤ card D := by
     simpa [D] using LinearMap.finrank_le_finrank_of_injective
       (f := (Q.map (residue O)).mulVecLin) hinj
   have hle : card L ≤ card D :=
     (Fintype.card_le_of_injective (fun i : L => i.val) Subtype.val_injective).trans hcard
-  let i : L ↪ D := Classical.choice (Fintype.card_le_iff.mp hle)
+  let i : L ↪ D := Classical.choice (Function.Embedding.nonempty_of_card_le hle)
   have hrank := T.run120_rank_of_bad_block (Q * S) M (Si * R) β i
     (K.1 * I0) (J0 * K.2) c ha hR1 hw hcu hJI hJQ h hn1
   -- Reuse the same L; exact consumed budget avoids good-count subtraction.
@@ -260,8 +290,20 @@ lemma run126_of_pairing_nonzero (a z : O) {w G B}
     · simp [d, tt, b, hj, ht j hj]
     · simp [d, tt, b, hj, mul_comm]
   have hdet : (diagonal d).det = a ^ card E * z ^ card L := by
+    have hcount : card L = (univ.filter (fun j : E => ¬ q j ∣ a)).card :=
+      Fintype.card_subtype (fun j : E => ¬ q j ∣ a)
+    have hbadprod : (∏ j : E, if q j ∣ a then (1 : O) else z) = z ^ card L := by
+      calc
+        _ = ∏ j ∈ univ.filter (fun j : E => ¬ q j ∣ a), z := by
+          rw [Finset.prod_filter]
+          apply Finset.prod_congr rfl
+          intro j _
+          by_cases hj : q j ∣ a <;> simp [hj]
+        _ = _ := by rw [Finset.prod_const, ← hcount]
     rw [Matrix.det_diagonal]
-    simp [d, L, Finset.prod_mul_distrib, ← Finset.prod_filter]
+    change (∏ j : E, a * (if q j ∣ a then (1 : O) else z)) =
+      a ^ card E * z ^ card L
+    rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, hbadprod]
   exact ⟨card L, hrank, run126_index_witness (β * Q) K.1 K.2 P.2
     q tt b d z _ hKK hKK' hAP hd hdet⟩
 
@@ -313,7 +355,7 @@ lemma run126_hasType_twisted_hecke (hp : ¬IsUnit (T.p : O)) {r ℓ κ y z} (big
     simp [← transpose_eq_one.2 hR', ← (_ ⊗ₖ _).mul_assoc, ← mul_kronecker_mul, w_sq,
       ← blockDiagonal_mul, mul_apply, diagonal, blockDiagonal_apply, one_apply, mul_assoc, pow_mul])
       fun v _ _ h x γ hγ β hβ e ↦ by simpa [← pow_succ, pow_dvd_pow_iff T.w_ne_zero hu, c, e,
-      mem_span_singleton, Pi.smul_comp, -mulVec] using (Set.mem_of_eq_of_mem (congr($h
+      Ideal.mem_span_singleton, Pi.smul_comp, -mulVec] using (Set.mem_of_eq_of_mem (congr($h
       ∘ (x, ·)).symm.trans (by
       rw [← mulVec_mulVec, ← (vec_bijective.2 (R'ᵀ *ᵥ _)).choose_spec, kronecker_mulVec_vec]; ext
       simp; rfl)) (sub_mem (hQ v x (by bound)) (hZ _)) γ hγ β hβ)
