@@ -4420,3 +4420,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT editor lane; dynamic backtrack from actual stage 3 errors"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-b4-star-20261129"
+question = "Positivity RUN125: authenticated native replay of immutable RUN124 B4 family and central squared-star joins using accepted B3/B4 modules. Nine axiom probes, four paired family/star roots, exact original-type/direct-edge guards, one-pass membership delta and RH-shortcut absence; observe surviving old paths. Same admissible D and A/C suppliers retained. No terminal or human closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN125_B4_STAR_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT positivity geometry lane; dynamic URT paired star caller replay"
+claim = "independent"
