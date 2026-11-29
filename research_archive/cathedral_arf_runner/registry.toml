@@ -4515,3 +4515,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration lane; actual RUN127 diagnostic and shared canonical exponent supplier"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-prime-rank-repair-20261129"
+question = "Prime RUN119: repair actual two fromCols column membership diagnostics, preserve RUN118 types and six accepted helpers; exact guard and bounded native scan/prune. Not full of_pairing replacement."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN119_NATIVE_RANK_REPAIR_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; actual RUN118 diagnostics"
+claim = "independent"
