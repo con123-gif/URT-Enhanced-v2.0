@@ -1,0 +1,130 @@
+{
+  "roots": [
+    "Data.short_forms",
+    "Data.urt_short_forms_common_q",
+    "Data.urt_short_forms_original_bridge",
+    "Data.urt_scaled_projectedPoincare_integral",
+    "Data.urt_indexLe_fixed_power_tail",
+    "Data.audit_common_q_short_only",
+    "Data.audit_common_q_prefix",
+    "Data.audit_common_q_rejoin",
+    "Data.urt_indexLe_scaled_first_hybrid",
+    "audit_native_exponent_cases",
+    "audit_q_exponent_margin",
+    "Data.audit_scaled_first_tail_of_exponents",
+    "Data.urt_canonical_exponent_hybrid"
+  ],
+  "nodes": 152763,
+  "edges": 5741626,
+  "missing": 0,
+  "mask_histogram": {
+    "6639": 14990,
+    "8191": 7308,
+    "199": 2790,
+    "6655": 117070,
+    "7679": 9861,
+    "167": 491,
+    "231": 170,
+    "7167": 15,
+    "6607": 4,
+    "1": 8,
+    "6615": 8,
+    "6647": 2,
+    "6623": 12,
+    "6": 8,
+    "4": 1,
+    "6408": 1,
+    "6416": 3,
+    "160": 4,
+    "192": 4,
+    "128": 1,
+    "6400": 2,
+    "256": 1,
+    "4352": 1,
+    "512": 5,
+    "7168": 1,
+    "6144": 1,
+    "4096": 1
+  },
+  "per_root": {
+    "Data.short_forms": {
+      "exit": 0,
+      "nodes": 152729,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.urt_short_forms_common_q": {
+      "exit": 0,
+      "nodes": 152729,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.urt_short_forms_original_bridge": {
+      "exit": 0,
+      "nodes": 152730,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.urt_scaled_projectedPoincare_integral": {
+      "exit": 0,
+      "nodes": 149261,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Data.urt_indexLe_fixed_power_tail": {
+      "exit": 0,
+      "nodes": 134279,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Data.audit_common_q_short_only": {
+      "exit": 0,
+      "nodes": 149911,
+      "missing": 0,
+      "log": "audit-5.json"
+    },
+    "Data.audit_common_q_prefix": {
+      "exit": 0,
+      "nodes": 152234,
+      "missing": 0,
+      "log": "audit-6.json"
+    },
+    "Data.audit_common_q_rejoin": {
+      "exit": 0,
+      "nodes": 152730,
+      "missing": 0,
+      "log": "audit-7.json"
+    },
+    "Data.urt_indexLe_scaled_first_hybrid": {
+      "exit": 0,
+      "nodes": 149278,
+      "missing": 0,
+      "log": "audit-8.json"
+    },
+    "audit_native_exponent_cases": {
+      "exit": 0,
+      "nodes": 7328,
+      "missing": 0,
+      "log": "audit-9.json"
+    },
+    "audit_q_exponent_margin": {
+      "exit": 0,
+      "nodes": 17170,
+      "missing": 0,
+      "log": "audit-10.json"
+    },
+    "Data.audit_scaled_first_tail_of_exponents": {
+      "exit": 0,
+      "nodes": 149278,
+      "missing": 0,
+      "log": "audit-11.json"
+    },
+    "Data.urt_canonical_exponent_hybrid": {
+      "exit": 0,
+      "nodes": 149280,
+      "missing": 0,
+      "log": "audit-12.json"
+    }
+  },
+  "naive_repeated_nodes": 1668937
+}

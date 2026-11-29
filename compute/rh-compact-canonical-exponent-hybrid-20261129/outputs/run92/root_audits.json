@@ -1,0 +1,80 @@
+{
+  "Data.short_forms": {
+    "exit": 0,
+    "nodes": 152729,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "Data.urt_short_forms_common_q": {
+    "exit": 0,
+    "nodes": 152729,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.urt_short_forms_original_bridge": {
+    "exit": 0,
+    "nodes": 152730,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "Data.urt_scaled_projectedPoincare_integral": {
+    "exit": 0,
+    "nodes": 149261,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "Data.urt_indexLe_fixed_power_tail": {
+    "exit": 0,
+    "nodes": 134279,
+    "missing": 0,
+    "log": "audit-4.json"
+  },
+  "Data.audit_common_q_short_only": {
+    "exit": 0,
+    "nodes": 149911,
+    "missing": 0,
+    "log": "audit-5.json"
+  },
+  "Data.audit_common_q_prefix": {
+    "exit": 0,
+    "nodes": 152234,
+    "missing": 0,
+    "log": "audit-6.json"
+  },
+  "Data.audit_common_q_rejoin": {
+    "exit": 0,
+    "nodes": 152730,
+    "missing": 0,
+    "log": "audit-7.json"
+  },
+  "Data.urt_indexLe_scaled_first_hybrid": {
+    "exit": 0,
+    "nodes": 149278,
+    "missing": 0,
+    "log": "audit-8.json"
+  },
+  "audit_native_exponent_cases": {
+    "exit": 0,
+    "nodes": 7328,
+    "missing": 0,
+    "log": "audit-9.json"
+  },
+  "audit_q_exponent_margin": {
+    "exit": 0,
+    "nodes": 17170,
+    "missing": 0,
+    "log": "audit-10.json"
+  },
+  "Data.audit_scaled_first_tail_of_exponents": {
+    "exit": 0,
+    "nodes": 149278,
+    "missing": 0,
+    "log": "audit-11.json"
+  },
+  "Data.urt_canonical_exponent_hybrid": {
+    "exit": 0,
+    "nodes": 149280,
+    "missing": 0,
+    "log": "audit-12.json"
+  }
+}

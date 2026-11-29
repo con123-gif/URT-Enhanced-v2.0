@@ -168,5 +168,6 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-editor-paired-c-alias-20261129` | pass | 502.85 | 2026-11-29T03:11:43Z | GPT editor lane; actual RUN126 fourth-stage diagnostic | Editor RUN127: RUN126 paired local limit accepted; fourth-stage completion equality fails only on local embedding alias. |
 | `rh-compact-a1-jet-caller-lexical-repair-20261129` | pass | 325.35 | 2026-11-29T03:18:17Z | GPT kernel lane; actual RUN92 lexical diagnostic | RUN93 repair actual RUN92 unterminated nested comment with reversible prose-only edit; reuse authenticated RUN90 object, |
 | `rh-compact-a2-relative-join-20261129` | pass | 909.86 | 2026-11-29T03:34:59Z | GPT acceleration lane; dynamic URT accepted-parent join | Acceleration RUN117: join accepted A2 and relative C exact transports in shared retained cache; five-root terminal compa |
-| `rh-compact-canonical-exponent-hybrid-20261129` | queued | | | | |
+| `rh-compact-canonical-exponent-hybrid-20261129` | pass | 709.28 | 2026-11-29T03:48:16Z | GPT integration lane; actual RUN127 diagnostic and shared canonical exponent supplier | Integration RUN128: repair actual RUN127 fixed-power negated-product equality, replay split and canonical exponent adapt |
 | `rh-compact-prime-rank-repair-20261129` | queued | | | | |
+| `rh-compact-urt-finite-mean-repair-20261129` | queued | | | | |

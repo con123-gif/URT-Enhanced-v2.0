@@ -1,0 +1,343 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 709.28,
+  "tail": "",
+  "id": "rh-compact-canonical-exponent-hybrid-20261129",
+  "question": "Integration RUN128: repair actual RUN127 fixed-power negated-product equality, replay split and canonical exponent adapter, join same-q prefix and tail in a 13-root conditional audit. Preserve native baseline; actual gauge suppliers and terminal integration open.",
+  "requested_by": "GPT integration lane; actual RUN127 diagnostic and shared canonical exponent supplier",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN128_CANONICAL_EXPONENT_REPLAY.py --out {out}",
+  "utc": "2026-11-29T03:48:16Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "cbf5a94ac6cd6cb58e19fa21c0f450975da3efd4",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46221067371",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 1172,
+      "sha256": "3e5f00b22a97fa40e35abf40a2b884c2a1febfa494823042b7a5845a218b9af9"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 860,
+      "sha256": "a64583aef0bc2f900d17fd5c5d56002da20f7ada33e500ed1ccce5f3de8baeac"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8330,
+      "sha256": "7253ae83b12940452ae8171a102f4ace3e350a6d093682bc17274bc93b26689f"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.lean",
+      "bytes": 14337,
+      "sha256": "716a223d2f68fd339a1109ca77d12e9655096d0a87db0084278a0094ad088be7"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.olean",
+      "bytes": 1095520,
+      "sha256": "43b73705c4daa31ccad233793dcd94a0df73ba09ad8f36633f325ea7e6d9bc93"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/URTCanonicalHybrid/URTCanonicalHybrid.lean",
+      "bytes": 2398,
+      "sha256": "2e1a06e3b219bce49e493f41b64449d6c125a1f6cdc400a43d4c7a07799dccd7"
+    },
+    {
+      "path": "run92/URTCanonicalHybrid/URTCanonicalHybrid.olean",
+      "bytes": 160984,
+      "sha256": "4f209e300ff394719ffd8cec55ff403126a047f350200f7f13fe5561e7228af0"
+    },
+    {
+      "path": "run92/URTCanonicalHybrid.log",
+      "bytes": 553,
+      "sha256": "d5036380bee51d39bc29d0f6a17f102c10e1375900c4bcc8f678647c40b7d3a5"
+    },
+    {
+      "path": "run92/URTCanonicalPrimeExponent/URTCanonicalPrimeExponent.lean",
+      "bytes": 10193,
+      "sha256": "01522aff3dfa39c4bf95666a6fd6c9fa30c95db0a9fad9114e77b9fcdb7cfcea"
+    },
+    {
+      "path": "run92/URTCanonicalPrimeExponent/URTCanonicalPrimeExponent.olean",
+      "bytes": 320696,
+      "sha256": "0350bbfc974d4f0fda53c085e6fcc03df0c4ccb9182ea1dadec23045b9e54ace"
+    },
+    {
+      "path": "run92/URTCanonicalPrimeExponent.log",
+      "bytes": 1655,
+      "sha256": "b4f235dbfde5f19ad97954b7f9d89b8c230767977c773637b5691787a362deb6"
+    },
+    {
+      "path": "run92/URTCommonQFixedTailHybrid/URTCommonQFixedTailHybrid.lean",
+      "bytes": 9517,
+      "sha256": "e8c7f70e54a1d345f08596e77b436b75b50bbf8ccccf9dafd6feebdb5565186f"
+    },
+    {
+      "path": "run92/URTCommonQFixedTailHybrid/URTCommonQFixedTailHybrid.olean",
+      "bytes": 525792,
+      "sha256": "571de96f2caf9552034a5bdcff57b5d606a3dff70def3089fc0a3e48bec4c3b0"
+    },
+    {
+      "path": "run92/URTCommonQFixedTailHybrid.log",
+      "bytes": 1194,
+      "sha256": "c6f60c2aa5b1e59a43725c904021dc9922b3081837a61c4cab9b471dbaf24308"
+    },
+    {
+      "path": "run92/URTCommonQNormalizationTransport/URTCommonQNormalizationTransport.lean",
+      "bytes": 9755,
+      "sha256": "726129f29aad6d8ecbdd6b1db494403697d49337272d4185d4cd9b0c5d06149b"
+    },
+    {
+      "path": "run92/URTCommonQNormalizationTransport/URTCommonQNormalizationTransport.olean",
+      "bytes": 1935376,
+      "sha256": "06dd192aaeb241919182f063cb95b4e71cacc05bb450481a006c39dfd84343bb"
+    },
+    {
+      "path": "run92/URTCommonQNormalizationTransport.log",
+      "bytes": 621,
+      "sha256": "31aa90e92d7412a88a28adada7c41eb48da1ecc40ec6dae7c6ee07def18a24da"
+    },
+    {
+      "path": "run92/URTCommonQSplit/URTCommonQSplit.lean",
+      "bytes": 10096,
+      "sha256": "9a968dd206d0a87138c3b306a86ed84e4c7325761bc008667a77d9b1bfa3251e"
+    },
+    {
+      "path": "run92/URTCommonQSplit/URTCommonQSplit.olean",
+      "bytes": 1787952,
+      "sha256": "197ecb8058ea40cb0ea0070f369c696da7ee3cf00936e0b99927a641bf86e60c"
+    },
+    {
+      "path": "run92/URTCommonQSplit.log",
+      "bytes": 592,
+      "sha256": "b3a4300059c172f9483e4826d1c13fa04bde0ae006c39f683c123a179f77428e"
+    },
+    {
+      "path": "run92/URTFixedPowerTailIndex/URTFixedPowerTailIndex.lean",
+      "bytes": 12003,
+      "sha256": "78fba299910fc4e09e7339af5e38935899c35a0805dfe92af6d5a8c84943cddd"
+    },
+    {
+      "path": "run92/URTFixedPowerTailIndex/URTFixedPowerTailIndex.olean",
+      "bytes": 241376,
+      "sha256": "a6d94b8abf0c53aa894ef11bb80acccc43f8ee410ee227d5379f39e68967fe22"
+    },
+    {
+      "path": "run92/URTFixedPowerTailIndex.log",
+      "bytes": 294,
+      "sha256": "f1fb165008f4890fd4ed88861e7456e83015c9d1de12fdeca2c8cf58f49dcfe6"
+    },
+    {
+      "path": "run92/URTHybridIndexJunction/URTHybridIndexJunction.lean",
+      "bytes": 6240,
+      "sha256": "ce0483194b3af2fa12601b1e3bc51d32bb13dbe530e14f7dd83f5118aca65eb8"
+    },
+    {
+      "path": "run92/URTHybridIndexJunction/URTHybridIndexJunction.olean",
+      "bytes": 937808,
+      "sha256": "d719ea08f6a3841f67199301a92c9f1772a02f1da329a5aa5b265299d195eb64"
+    },
+    {
+      "path": "run92/URTHybridIndexJunction.log",
+      "bytes": 386,
+      "sha256": "cfad605b41b08a43c874173f73656249adc04b3516e9ee3bd96eb3c9d9db5620"
+    },
+    {
+      "path": "run92/audit-0.json",
+      "bytes": 463,
+      "sha256": "d89b6501bcf955823f25068e6a3082f81f247f612b1925cf950313e2b24b1806"
+    },
+    {
+      "path": "run92/audit-1.json",
+      "bytes": 463,
+      "sha256": "d89b6501bcf955823f25068e6a3082f81f247f612b1925cf950313e2b24b1806"
+    },
+    {
+      "path": "run92/audit-10.json",
+      "bytes": 459,
+      "sha256": "3e1ad5720331f86509745613c9aa27bbf6a26ead3ede367d4dd8c896763ec9b1"
+    },
+    {
+      "path": "run92/audit-11.json",
+      "bytes": 463,
+      "sha256": "2113f9e877c9281662ea7b712c43049dfa070a8b1bc9592eac82119f4fee58f8"
+    },
+    {
+      "path": "run92/audit-12.json",
+      "bytes": 463,
+      "sha256": "bc5db5634b5ec2781154e7ed2e85460df69e0ab469a9f3f9df1fb10deecfce9f"
+    },
+    {
+      "path": "run92/audit-2.json",
+      "bytes": 463,
+      "sha256": "b10e01cfd23b3a1e86808a8f1810de20ad60b27d7917ffb88f157cb11279eef7"
+    },
+    {
+      "path": "run92/audit-3.json",
+      "bytes": 463,
+      "sha256": "643099e7c5e7fc04ffa7f4c4a80c08900874a59c140d5ffff3e8a29368579a7f"
+    },
+    {
+      "path": "run92/audit-4.json",
+      "bytes": 463,
+      "sha256": "3caae8a34915e1331d62abb81a5eacc870afc72f147b0075dc632f7faeb9fd0c"
+    },
+    {
+      "path": "run92/audit-5.json",
+      "bytes": 463,
+      "sha256": "736347b9aaec795f5869f4d9d12bd38ca9c7a619cd4676bdfde7dc25f72929a4"
+    },
+    {
+      "path": "run92/audit-6.json",
+      "bytes": 463,
+      "sha256": "f5ea56ff61b4bf8799266eabd6245a96e14f1905b3c7116220b66ec572258f24"
+    },
+    {
+      "path": "run92/audit-7.json",
+      "bytes": 463,
+      "sha256": "1c3628cd8ae9b13f8a305bf29813fdb7636019f6399cb30e1990a1a99335e2ac"
+    },
+    {
+      "path": "run92/audit-8.json",
+      "bytes": 463,
+      "sha256": "e355aa1cb045f1e725ac6387a3a53a3b92d8ee6ac3c101ec1a26371edd98450e"
+    },
+    {
+      "path": "run92/audit-9.json",
+      "bytes": 456,
+      "sha256": "0e7a83021a1e801640157785b92b05fdacb13fd0a1f56b03f3aaf215ffc19a52"
+    },
+    {
+      "path": "run92/extension_download.log",
+      "bytes": 1094,
+      "sha256": "90fe0c8d243c024af8ac445a0dcece423aeb829a052b160038699e0edc8e34ba"
+    },
+    {
+      "path": "run92/extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "run92/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "6600c6863444de521602c03c0c0080e2ef82348065751c117f793a40f76073af"
+    },
+    {
+      "path": "run92/fresh_path_audit.json",
+      "bytes": 1801,
+      "sha256": "1e1dd6206a15c43232add8a55863309919e73b7b80182712e07fde71d3fe6b43"
+    },
+    {
+      "path": "run92/graph.log",
+      "bytes": 22,
+      "sha256": "fd37975ede54dd8e538b48914ad060253a2ea2772c723acf35fb2a0c0402c428"
+    },
+    {
+      "path": "run92/graph_archive_receipt.json",
+      "bytes": 525,
+      "sha256": "8073b744d85d931b1a85750f19ad6e526bd9ec8495da98d908155173563f8d0d"
+    },
+    {
+      "path": "run92/graph_permission_audit.json",
+      "bytes": 168,
+      "sha256": "76fc5315e9553941fccafa446ba3abac79103645d2fbfa3c5bde17300be7b33d"
+    },
+    {
+      "path": "run92/pre_extension_path_audit.json",
+      "bytes": 1801,
+      "sha256": "1e1dd6206a15c43232add8a55863309919e73b7b80182712e07fde71d3fe6b43"
+    },
+    {
+      "path": "run92/previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "run92/previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run92/root_audits.json",
+      "bytes": 1611,
+      "sha256": "30fab3326b55a3073c49e5b4c74c538840c5d104f380b4922f20f0ee363c443b"
+    },
+    {
+      "path": "run92/run92_squared_star_results.json",
+      "bytes": 40059,
+      "sha256": "495de7d44b93e8d117d4f6d693f763f6b64a5705665b156ea07a488e66570e53"
+    },
+    {
+      "path": "run92/six_root_comparison.json",
+      "bytes": 2902,
+      "sha256": "54e9b57c6c8c4d43e0db57c591e78520b0a6d20ed8fc94fe9665ffb5427fc86c"
+    },
+    {
+      "path": "run92/union_summary.json",
+      "bytes": 2835,
+      "sha256": "38c0fa9a09700378234ec949a1dfcd63471fc6e85c331e91762a9e4dd2da60a4"
+    },
+    {
+      "path": "run92.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run94.json",
+      "bytes": 1571,
+      "sha256": "dabd714daac0021e832cc0c6047b0b4a98bde69198b8610af586ad7afd6a4b82"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": [
+    {
+      "path": "run92/joined_root_graph.jsonl.gz",
+      "bytes": 31395270,
+      "sha256": "7765696d9042aff0891c74f0ebda8361a33bd0e47a295dc29f7b0afead4df8ca"
+    },
+    {
+      "path": "run92/root_membership.jsonl",
+      "bytes": 15012769,
+      "sha256": "815788967441d78745d7d763d6d35d88ccf2f9b88abb1ad3d64eaf20ed6cb607"
+    }
+  ]
+}
