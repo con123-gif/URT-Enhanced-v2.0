@@ -4524,3 +4524,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; actual RUN118 diagnostics"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-finite-mean-repair-20261129"
+question = "URT RUN121: repair actual RUN120 classical Fin 2 decide and ambiguous norm_natCast diagnostics. Same conditional caller, central mean and pointwise support, authenticated cache, three-root graph and original floor control. Preserve hNorm as open, all terminal baselines and original suppliers."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/structure/2026-11-29_RUN121_FINITE_MEAN_REPAIR_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT URT structure lane; dynamic backtracking from actual native diagnostics"
+claim = "independent"
