@@ -132,7 +132,60 @@ Actual output:
 This is only a regression of the elementary inequality, not a universal
 proof or a Lean receipt.
 
-## 5. Consolidation decision and surviving gap
+## 5. The exact adapter target and its mathematical proof spine
+
+A fresh search of the pinned compact source identifies the missing original
+declaration: `selmerZ1.finite_unramified_cocycles`. It is used directly in
+`Lib/Cyclotomic/Kolyvagin/ComponentBound.lean` to prove
+`finite_vanishingCocycles`. That result feeds the component detector and hence
+the budget mouth ending at `exists_length_shaOdd_le`. It is also consumed by
+the compact Selmer triangle/reciprocity files. Thus RUN119 has a legitimate
+root-reachable destination, but the adapter has not been written.
+
+The shortest human proof of that adapter is the following standard affine
+action argument, with all hypotheses visible. Fix the finite discrete module
+`V`, its continuous action `rho`, and a finite set `S`. For each continuous
+cocycle `z` unramified outside `S`, let the absolute Galois group act on the
+finite affine set underlying `V` by
+
+\[
+ g\star x=\rho(g)x+z(g).
+\]
+
+The cocycle identity is exactly the equation making this an action. Its
+kernel is open and normal, so its fixed field `L_z/K` is finite Galois, and
+
+\[
+ [L_z:K]\le |\operatorname{Aff}(V)|.
+\]
+
+Continuity of the fixed finite-image linear action gives one finite set
+`R_rho` outside which inertia acts trivially on `V`. Since `z` vanishes on
+inertia outside `S`, the affine action is unramified outside the single fixed
+set `S union R_rho`. RUN119's different estimate, after the support and norm
+steps in section 3, gives a discriminant bound depending only on `K`,
+`|Aff(V)|`, and `S union R_rho`, not on `z`. Hermite therefore leaves only
+finitely many possible fields `L_z`.
+
+For a fixed such field `L`, every `z` factors through the finite group
+`Gal(L/K)` and is determined by a function
+
+\[
+ \operatorname{Gal}(L/K)\longrightarrow V.
+\]
+
+There are finitely many such functions; imposing the cocycle and inertia
+equations only takes a subset. A finite union over the Hermite list proves
+the exact original finiteness statement.
+
+This locates the genuine shared junction: the RUN111 affine-action supplier
+and RUN119 discriminant supplier must be joined at the full original type of
+`selmerZ1.finite_unramified_cocycles`, not merely at a new finiteness
+reformulation. The proof still needs authenticated implementations of the
+uniform coefficient ramification set, affine fixed-field/unramified
+transport, Hermite enumeration, and the final factor-through injection.
+
+## 6. Consolidation decision and surviving gap
 
 Dynamic resistance is now lower at the caller boundary than in another local
 different variant. Preserve RUN114–119 as a candidate local supplier, but do
@@ -140,11 +193,12 @@ not retire `sphericalCompat_std`, `local_clauses_of_trace_limit`,
 `exists_detecting_points_cocycles`, or `exists_length_shaOdd_le` on its basis.
 The precise next mathematical action is singular:
 
-**RESUME HERE:** identify the original C1 declaration on the
-`exists_isFitFamily` dependency path whose full statement is implied by the
-RUN119 different/Hermite package, or prove that no such implication is
-available. Then write one type-correct adapter preserving every hypothesis.
-Before that, integration should replay RUN117+118 and verify unramified
-support plus norm orientation; replay success alone still does not create the
-caller adapter.
+**RESUME HERE:** write one type-correct adapter to the complete original
+`selmerZ1.finite_unramified_cocycles` statement by composing the accepted
+RUN111 affine action with RUN119's candidate discriminant bound. Preserve the
+finite module, continuity, arbitrary finite `S`, and cocycle (not only
+cohomology-class) quantifiers. First replay RUN117+118 and prove unramified
+support plus norm orientation. Then audit the affine fixed field, the uniform
+ramification set of `rho`, Hermite enumeration, and the injective
+factor-through map. Replay success alone still does not create this adapter.
 
