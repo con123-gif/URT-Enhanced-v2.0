@@ -4403,3 +4403,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; actual Hermite instance diagnostic"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-theta-spread-type-20261129"
+question = "Theta RUN118: recover exact native spread proposition type without importing old proof as a supplier; replay conditional mass spread, complete type and five-root audit after RUN117 domain errors."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN118_SPREAD_NATIVE_TYPE_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT theta lane; actual RUN117 diagnostic repair"
+claim = "independent"
