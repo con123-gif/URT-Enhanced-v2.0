@@ -1,0 +1,47 @@
+{
+  "roots": [
+    "Data.exists_family_covolumeSq_le",
+    "run91_squared_star_inequality",
+    "Data.exists_family_covolumeSq_le_run124",
+    "run124_b4_squared_star"
+  ],
+  "nodes": 206960,
+  "edges": 8696640,
+  "missing": 0,
+  "mask_histogram": {
+    "15": 198503,
+    "11": 58,
+    "3": 3,
+    "10": 8332,
+    "2": 1,
+    "12": 62,
+    "8": 1
+  },
+  "per_root": {
+    "Data.exists_family_covolumeSq_le": {
+      "exit": 0,
+      "nodes": 198564,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "run91_squared_star_inequality": {
+      "exit": 0,
+      "nodes": 206897,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.exists_family_covolumeSq_le_run124": {
+      "exit": 0,
+      "nodes": 198565,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "run124_b4_squared_star": {
+      "exit": 0,
+      "nodes": 206956,
+      "missing": 0,
+      "log": "audit-3.json"
+    }
+  },
+  "naive_repeated_nodes": 810982
+}

@@ -1,0 +1,26 @@
+{
+  "Data.exists_family_covolumeSq_le": {
+    "exit": 0,
+    "nodes": 198564,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "run91_squared_star_inequality": {
+    "exit": 0,
+    "nodes": 206897,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.exists_family_covolumeSq_le_run124": {
+    "exit": 0,
+    "nodes": 198565,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "run124_b4_squared_star": {
+    "exit": 0,
+    "nodes": 206956,
+    "missing": 0,
+    "log": "audit-3.json"
+  }
+}
