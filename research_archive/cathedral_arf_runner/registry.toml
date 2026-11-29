@@ -4568,3 +4568,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencie
 timeout_minutes = 320
 requested_by = "GPT dependency lane; dynamic URT local caller replay"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-prime-bad-block-20261129"
+question = "Prime RUN120: verified RUN119 rank callers; normalize exact bad-index block, prove unit determinant and feed Hermite frame to native rank, with new-root-only bounded scan and axiom guards. Not full of_pairing replacement or terminal deletion."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN120_BAD_BLOCK_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; accepted RUN119 rank receipt and dynamic normalized caller merge"
+claim = "independent"
