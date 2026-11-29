@@ -4551,3 +4551,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT editor lane; accepted RUN127 local paired receipt and dynamic C supplier merge"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-a1-family-transport-20261129"
+question = "RUN94 transport native-verified A1 index to exact short_forms and same A/B family; reuse extended authenticated cache, six-root audit and original statement guards. No terminal deletion or RH proof claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN94_A1_FAMILY_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT kernel lane; accepted RUN93 caller index"
+claim = "independent"
