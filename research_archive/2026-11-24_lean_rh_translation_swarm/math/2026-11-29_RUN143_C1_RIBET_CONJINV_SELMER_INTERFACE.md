@@ -15,8 +15,8 @@ The two apparently separate hypotheses consumed by `ribet_columns` are one exact
 Assume `hw : IsNewPlaces ν w τ φ`, `hu : ∀ x, IsConjSelfDual t (u x)`, and the original `IsTraceIdeal` relation with modulus `p = ℓ^ν`. The `true` copy is the original relation. For the `false` copy, `withConjInv h (j,false) = (conjGal (h j))⁻¹`, and conjugate self-duality plus trace cyclicity gives, for `h = τ` or `φ`,
 
 \[
- \operatorname{tr} u_x\bigl(\operatorname{withConjInv}(h)_{j,-}^{,i}g\bigr)
- =\operatorname{cycInv}\bigl(\operatorname{withConjInv}(h)_{j,-}^{,i}g\bigr)^{t-1}
+ \operatorname{tr} u_x\bigl(\operatorname{withConjInv}(h)_{j,-}^{i}g\bigr)
+ =\operatorname{cycInv}\bigl(\operatorname{withConjInv}(h)_{j,-}^{i}g\bigr)^{t-1}
  \operatorname{tr}u_x\bigl(h_j^i(\operatorname{conjGal}g)^{-1}\bigr).
 \]
 
