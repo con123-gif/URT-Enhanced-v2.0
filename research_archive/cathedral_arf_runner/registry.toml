@@ -4610,3 +4610,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; actual RUN120 failure repair and source-matched output Smith transport"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-theta-joined-native-options-20261129"
+question = "Theta RUN122: exact peer native options for previously failed joined B3/B4 stage; preserve successful mass and spread, original seven-root audit and all axioms and premise guards. No new mathematical claims."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN122_JOINED_NATIVE_OPTIONS_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT theta lane; dynamic source-identical compiler context repair"
+claim = "independent"
