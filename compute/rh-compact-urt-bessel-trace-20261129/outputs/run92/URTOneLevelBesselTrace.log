@@ -1,0 +1,9 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTOneLevelBesselTrace/URTOneLevelBesselTrace.lean:126:96: warning: This simp argument is unused:
+  hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [*, reduction_apply_congr k, reduction_apply_congr 1, -Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+URT_ONE_LEVEL_TRACE_GUARDS_OK
+'Filling.urt_one_level_bessel_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

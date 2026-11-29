@@ -1,0 +1,29 @@
+{
+  "roots": [
+    "Filling.re_trace_besselS_le",
+    "Filling.urt_one_level_bessel_trace"
+  ],
+  "nodes": 98880,
+  "edges": 2953677,
+  "missing": 0,
+  "mask_histogram": {
+    "1": 10531,
+    "3": 88346,
+    "2": 3
+  },
+  "per_root": {
+    "Filling.re_trace_besselS_le": {
+      "exit": 0,
+      "nodes": 98877,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Filling.urt_one_level_bessel_trace": {
+      "exit": 0,
+      "nodes": 88349,
+      "missing": 0,
+      "log": "audit-1.json"
+    }
+  },
+  "naive_repeated_nodes": 187226
+}

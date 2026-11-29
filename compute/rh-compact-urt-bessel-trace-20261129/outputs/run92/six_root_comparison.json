@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "Filling.amplitudeSum_besselS_one:present": true,
+    "Filling.re_trace_besselS_le:absent": true,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "Filling.re_trace_besselS_le:root": true,
+    "Filling.urt_one_level_bessel_trace:root": true,
+    "floor_positive_control": true,
+    "amplitude_old_positive_control": true,
+    "New.grh:absent_both": true,
+    "riemannHypothesis:absent_both": true
+  },
+  "masks": {
+    "Filling.amplitudeSum_besselS_one": 3,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": 1,
+    "Filling.urt_one_level_bessel_trace": 2,
+    "New.grh": 0,
+    "riemannHypothesis": 0,
+    "Filling.re_trace_besselS_le": 1
+  },
+  "paired_counts": {
+    "shared": 88346,
+    "old_only": 10531,
+    "new_only": 3
+  },
+  "scope": "local pointwise support identity only; different statement; finite norm, original trace replacement and terminal closure open",
+  "human_assembly_verified": false
+}

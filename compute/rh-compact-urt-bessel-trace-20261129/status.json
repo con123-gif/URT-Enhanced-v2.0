@@ -1,0 +1,198 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 330.59,
+  "tail": "",
+  "id": "rh-compact-urt-bessel-trace-20261129",
+  "question": "URT RUN118: authenticate shared RUN108 workspace; compile immutable RUN117 pointwise one-level Bessel trace and audit two roots, original weighted trace vs new support identity. Guard amplitude supplier, original floor positive control, new floor and old trace absence, standard axioms and RH-shortcut absence. One-pass membership counts, not an exact statement replacement. Retain finite norm and native split-pair identification obligations, original trace and both accepted terminal baselines. No RH closure.",
+  "requested_by": "GPT URT structure lane; dynamic least-resistance pointwise support replay",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/structure/2026-11-29_RUN118_BESSEL_TRACE_REPLAY.py --out {out}",
+  "utc": "2026-11-29T00:51:58Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "306feafba9a22fc7038048e9be6a40fd84106479",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46207947833",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 1406,
+      "sha256": "b7925c7096b1e6ce077d03351ac339d48bed2b857ba399592d474de8c93ad3f5"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 938,
+      "sha256": "2237d6e56de68718a811f67d673aa317d2f9ca0a366453c0acef784a1a3b65b3"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8257,
+      "sha256": "8bb58016bc6cc1a52f5aa7884ebee6076f5a6e0d9edf63eadea3068f6b7a2538"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.lean",
+      "bytes": 14337,
+      "sha256": "716a223d2f68fd339a1109ca77d12e9655096d0a87db0084278a0094ad088be7"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.olean",
+      "bytes": 1095520,
+      "sha256": "43b73705c4daa31ccad233793dcd94a0df73ba09ad8f36633f325ea7e6d9bc93"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/URTOneLevelBesselTrace/URTOneLevelBesselTrace.lean",
+      "bytes": 8746,
+      "sha256": "65b6514bdf155c2a553ed9575861ab914e04eecb56edc352825cae2649faa828"
+    },
+    {
+      "path": "run92/URTOneLevelBesselTrace/URTOneLevelBesselTrace.olean",
+      "bytes": 1366256,
+      "sha256": "31296850cd6908a18bd543638174bc305254ad8c6ac2cec5325fa1e339f6bcf9"
+    },
+    {
+      "path": "run92/URTOneLevelBesselTrace.log",
+      "bytes": 522,
+      "sha256": "d88f2349a4b8a5a5b439f220f41b39e8be15e67f3b19765314244ff11a491216"
+    },
+    {
+      "path": "run92/audit-0.json",
+      "bytes": 461,
+      "sha256": "e8bf5b490098f188ec9329fb8cf7ba216be6bb500dc938c78c65fea3f672796b"
+    },
+    {
+      "path": "run92/audit-1.json",
+      "bytes": 461,
+      "sha256": "225e513a2f377a0e620d8509694ece735b8fab9cac8bc6b9291d51761dd12cc3"
+    },
+    {
+      "path": "run92/extension_download.log",
+      "bytes": 3200,
+      "sha256": "1ad37fb2b0e784898dd5937f6be484fd3f4cf0d6cc99f1891a70601da9697875"
+    },
+    {
+      "path": "run92/extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "run92/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "3d6333dff448423a473d2f8a78d3ffae053057ab5237e1eaab4786af747c4eb7"
+    },
+    {
+      "path": "run92/fresh_path_audit.json",
+      "bytes": 1801,
+      "sha256": "5a17e87f24505c1b04ab325b34b0283beefbe128d1a3055a039cd1e28181f808"
+    },
+    {
+      "path": "run92/graph.log",
+      "bytes": 22,
+      "sha256": "fd37975ede54dd8e538b48914ad060253a2ea2772c723acf35fb2a0c0402c428"
+    },
+    {
+      "path": "run92/graph_archive_receipt.json",
+      "bytes": 525,
+      "sha256": "90ab9226b1fc1ea4140787057f9173d58d689ed302bca36b0b33f97f026ffb6d"
+    },
+    {
+      "path": "run92/graph_permission_audit.json",
+      "bytes": 168,
+      "sha256": "76fc5315e9553941fccafa446ba3abac79103645d2fbfa3c5bde17300be7b33d"
+    },
+    {
+      "path": "run92/pre_extension_path_audit.json",
+      "bytes": 1801,
+      "sha256": "5a17e87f24505c1b04ab325b34b0283beefbe128d1a3055a039cd1e28181f808"
+    },
+    {
+      "path": "run92/previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "run92/previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run92/root_audits.json",
+      "bytes": 248,
+      "sha256": "f99701c11c951bddb1f574e7d0b3ed23db3e4161aeb47d4c78d6982fc85d71b5"
+    },
+    {
+      "path": "run92/run92_squared_star_results.json",
+      "bytes": 28856,
+      "sha256": "705ecda6a738e1579beab9d0d65b1b762e7920821b796d6d5083983838c6d9ec"
+    },
+    {
+      "path": "run92/six_root_comparison.json",
+      "bytes": 1031,
+      "sha256": "cbbd438104e697ebc55baa3ff123fcbc8703354496febacc345a9f9308bbfc72"
+    },
+    {
+      "path": "run92/union_summary.json",
+      "bytes": 544,
+      "sha256": "8b9905189f0fccfd0180ec7df687ad71306ddecab6d191b5ba27a703637cdee1"
+    },
+    {
+      "path": "run92.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run94.json",
+      "bytes": 1571,
+      "sha256": "92ea034e046a101c722d330b4fbd41dc8b6ff14499c6f832dcfccbdde6b61eb3"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": [
+    {
+      "path": "run92/joined_root_graph.jsonl.gz",
+      "bytes": 16267764,
+      "sha256": "2ef429278bbd97d116cf90b64fe02e0ea3d0c31a7d71336f8d0cddbcc670f145"
+    },
+    {
+      "path": "run92/root_membership.jsonl",
+      "bytes": 9330629,
+      "sha256": "75102ff9ed865f4726c213039142a846f8a58ef15437916a53f0b7d25cf53408"
+    }
+  ]
+}
