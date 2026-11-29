@@ -4693,3 +4693,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT interactive integration; precise first compiler diagnostic"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-run132-q-margin-repair-20261129"
+question = "RUN132 same-caller repair after actual 10:40:02 UTC missing logarithmic instance: recover nonsplit membership range and install native local upper bound. Preserve exact statement, all guards and frozen roots; no new mathematical premise or terminal claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_Q_MARGIN_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration sprint; first actual q-margin compiler blocker"
+claim = "independent"
