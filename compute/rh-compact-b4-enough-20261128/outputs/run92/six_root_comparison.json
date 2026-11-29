@@ -1,0 +1,79 @@
+{
+  "checks": {
+    "Filling.raw_linkEnergy_fixingSet_run110:present": true,
+    "Filling.energy_fixingSet_le_run110:present": true,
+    "Filling.sum_le_of_positive_type_run110:present": true,
+    "Filling.Fits.exists_translate_finrank_comap_le_run110:present": true,
+    "Data.ramifiedColumns_fill_rows_run122:present": true,
+    "Data.finrank_rows_ne_zero_run122:present": true,
+    "Data.enough_forms_run122:present": true,
+    "Data.finrank_rows_le_mass:present": true,
+    "Filling.sieve:present": true,
+    "Filling.IsFillingLevel.sum_blocks_le_topKernel:present": true,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem:present": true,
+    "Filling.energy_le_of_linkEnergy_le:present": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "Data.ramifiedColumns_fill_rows:root": true,
+    "Data.finrank_rows_ne_zero:root": true,
+    "Data.enough_forms:root": true,
+    "Data.ramifiedColumns_fill_rows_run122:root": true,
+    "Data.finrank_rows_ne_zero_run122:root": true,
+    "Data.enough_forms_run122:root": true,
+    "Filling.raw_linkEnergy_fixingSet_run110:new_B4_all": true,
+    "Filling.energy_fixingSet_le_run110:new_B4_all": true,
+    "Filling.sum_le_of_positive_type_run110:new_B4_all": true,
+    "Filling.Fits.exists_translate_finrank_comap_le_run110:new_B4_all": true,
+    "Data.ramifiedColumns_fill_rows_run122:new_B4_all": true,
+    "Data.finrank_rows_ne_zero_run122:new_positive_and_enough": true,
+    "New.grh:absent_all_roots": true,
+    "riemannHypothesis:absent_all_roots": true
+  },
+  "masks": {
+    "Filling.sieve": 63,
+    "Data.ramifiedColumns_fill_rows_run122": 56,
+    "Data.finrank_rows_ne_zero": 6,
+    "Filling.Fits.exists_translate_finrank_comap_le": 7,
+    "Filling.IsFillingLevel.sum_blocks_le_topKernel": 63,
+    "Data.ramifiedColumns_fill_rows": 7,
+    "Filling.energy_fixingSet_le": 7,
+    "Filling.sum_le_of_positive_type_run110": 56,
+    "Data.enough_forms": 4,
+    "Filling.IsFillingLevel.exists_finite_sieveSystem": 63,
+    "Data.finrank_rows_le_mass": 63,
+    "New.grh": 0,
+    "riemannHypothesis": 0,
+    "Filling.energy_le_of_linkEnergy_le": 63,
+    "Filling.sum_le_of_positive_type": 7,
+    "Filling.raw_linkEnergy_fixingSet_run110": 56,
+    "Filling.Fits.exists_translate_finrank_comap_le_run110": 56,
+    "Filling.energy_fixingSet_le_run110": 56,
+    "Data.enough_forms_run122": 32,
+    "Data.finrank_rows_ne_zero_run122": 48
+  },
+  "paired_counts": {
+    "Data.ramifiedColumns_fill_rows": {
+      "shared": 194339,
+      "old_only": 55,
+      "new_only": 56,
+      "replacement": "Data.ramifiedColumns_fill_rows_run122",
+      "net": 1
+    },
+    "Data.finrank_rows_ne_zero": {
+      "shared": 194339,
+      "old_only": 58,
+      "new_only": 59,
+      "replacement": "Data.finrank_rows_ne_zero_run122",
+      "net": 1
+    },
+    "Data.enough_forms": {
+      "shared": 195854,
+      "old_only": 60,
+      "new_only": 61,
+      "replacement": "Data.enough_forms_run122",
+      "net": 1
+    }
+  },
+  "scope": "local B4 caller transport; original mass and arithmetic suppliers retained; no terminal or human closure",
+  "human_assembly_verified": false
+}

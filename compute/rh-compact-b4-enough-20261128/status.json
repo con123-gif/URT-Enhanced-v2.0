@@ -1,0 +1,233 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 691.81,
+  "tail": "",
+  "id": "rh-compact-b4-enough-20261128",
+  "question": "Positivity RUN123: authenticated native replay of immutable RUN122 B4 enough-forms transport, reusing RUN121 core; three complete original-statement and direct supplier guards, seven axiom probes, six actual paired B4 roots, one-pass membership delta and RH-shortcut absence. Retain theta mass alternative and all original arithmetic, terminal baselines and human obligations. No terminal closure claim.",
+  "requested_by": "GPT positivity geometry lane; dynamic URT actual B4 caller replay",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN123_B4_ENOUGH_REPLAY.py --out {out}",
+  "utc": "2026-11-29T00:05:41Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "d9ed1d9cfe800fb981139ead2020463f1dde0ce0",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46203745800",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 1094,
+      "sha256": "0a7f5758f773fad41baee453a26ff9c3f6c9238f2116b4bdd38a31e27975ed25"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 860,
+      "sha256": "b3cbf076af20f29a3276bdfc7620869d3516fc7427097e39418c71fa42985847"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 9008,
+      "sha256": "4ac6cebb431f21a5c915b07ef12d5b43574907ccecdd669ff02a4b066c200bd1"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.lean",
+      "bytes": 14337,
+      "sha256": "716a223d2f68fd339a1109ca77d12e9655096d0a87db0084278a0094ad088be7"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.olean",
+      "bytes": 1095520,
+      "sha256": "43b73705c4daa31ccad233793dcd94a0df73ba09ad8f36633f325ea7e6d9bc93"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/Run121RawToFits/Run121RawToFits.lean",
+      "bytes": 23652,
+      "sha256": "6386a6c162580e02a072420d73ab147cf05729b23c59ec1c9c86565cfd1a4bf1"
+    },
+    {
+      "path": "run92/Run121RawToFits.log",
+      "bytes": 4988,
+      "sha256": "da7cb962eac15b419a334684b19c940bd2fbff6da5d1fc9380b7fd8f274d1714"
+    },
+    {
+      "path": "run92/Run122B4Enough/Run122B4Enough.lean",
+      "bytes": 8643,
+      "sha256": "4393f03fca146f3e72cee02dbd73db1c51d363082dc9769caf759177819b0206"
+    },
+    {
+      "path": "run92/Run122B4Enough/Run122B4Enough.olean",
+      "bytes": 1709136,
+      "sha256": "2e29b6dac8a00a1316e32637f5b3166476cea7744dc312cabafb9a1eee3e4381"
+    },
+    {
+      "path": "run92/Run122B4Enough.log",
+      "bytes": 306,
+      "sha256": "f553d85c6fe309b4739b1e8fac841bed783a0ac7ef1919faaae875258759d266"
+    },
+    {
+      "path": "run92/audit-0.json",
+      "bytes": 463,
+      "sha256": "9ab87ae63e3d10fbd4fbee2f79ca899586dc4f269d8eacaae3876646fb170354"
+    },
+    {
+      "path": "run92/audit-1.json",
+      "bytes": 463,
+      "sha256": "bfffd1645cafa5a8afea155f510c08d86095f7f05dfb787b97ad57c0c6b811e6"
+    },
+    {
+      "path": "run92/audit-2.json",
+      "bytes": 463,
+      "sha256": "847f294148847670a35d6629cc6f2ea173db029b64b03c20e2165f83a8b8a3df"
+    },
+    {
+      "path": "run92/audit-3.json",
+      "bytes": 463,
+      "sha256": "2a97ada73e536e3165b1d65d5a6ccf3d07fd928279ea6c5bfa14f91e2813725b"
+    },
+    {
+      "path": "run92/audit-4.json",
+      "bytes": 463,
+      "sha256": "89cb39b197451a91dd60ee43910defadf3322f4fbb8da016383f647ff8b0601f"
+    },
+    {
+      "path": "run92/audit-5.json",
+      "bytes": 463,
+      "sha256": "27e0b0750ef910e7525c3cea7dbac50acbc946bd5c34e3dc901f2a47213fc35c"
+    },
+    {
+      "path": "run92/extension_download.log",
+      "bytes": 1406,
+      "sha256": "a7f556b3342e33168c4852e401396cc49859aed7ae7696b3e115fcaeac9b9a78"
+    },
+    {
+      "path": "run92/extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "run92/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "3159d36c33c6dda4be274b3ab6f028c7e5f00db66186bdf037b86e03753462a9"
+    },
+    {
+      "path": "run92/fresh_path_audit.json",
+      "bytes": 1801,
+      "sha256": "4092868fc2e1df9c9e93dbbe645ed30160cb10ba8562e2463fbc718d52e050ff"
+    },
+    {
+      "path": "run92/graph.log",
+      "bytes": 22,
+      "sha256": "fd37975ede54dd8e538b48914ad060253a2ea2772c723acf35fb2a0c0402c428"
+    },
+    {
+      "path": "run92/graph_archive_receipt.json",
+      "bytes": 525,
+      "sha256": "b7aeb212c0df0c8f491673ec049212505de6b2a2747f93a81a862cbfc4a320b7"
+    },
+    {
+      "path": "run92/graph_permission_audit.json",
+      "bytes": 168,
+      "sha256": "76fc5315e9553941fccafa446ba3abac79103645d2fbfa3c5bde17300be7b33d"
+    },
+    {
+      "path": "run92/pre_extension_path_audit.json",
+      "bytes": 1801,
+      "sha256": "4092868fc2e1df9c9e93dbbe645ed30160cb10ba8562e2463fbc718d52e050ff"
+    },
+    {
+      "path": "run92/previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "run92/previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run92/root_audits.json",
+      "bytes": 726,
+      "sha256": "19f536d46ecd1afac1cb7157c8bb7dddd07ed6e19298fcd273e5801ffdde860c"
+    },
+    {
+      "path": "run92/run92_squared_star_results.json",
+      "bytes": 32121,
+      "sha256": "3487a09385c82329da5be641569245a2e8d6eec5d2317e024fb22a551274b4d0"
+    },
+    {
+      "path": "run92/six_root_comparison.json",
+      "bytes": 3127,
+      "sha256": "12142c26806c263f1105ff0666a5af6db29e80de95525df1552a76611a668938"
+    },
+    {
+      "path": "run92/union_summary.json",
+      "bytes": 1275,
+      "sha256": "9c16888c22ad0aea1eb5315034ebccda5aa14aeaf3b71232ceade47e7b11ddcf"
+    },
+    {
+      "path": "run92.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run94.json",
+      "bytes": 1571,
+      "sha256": "ba2c42fe861a2e6564f81e87d6a8bcd2489c1ac15ef48583fcedad7e268d2a39"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": [
+    {
+      "path": "run92/Run121RawToFits/Run121RawToFits.olean",
+      "bytes": 9436192,
+      "sha256": "c5fbc5860d1a509a9a74bc91ec9cc4ef76e23b307c3afe2585ecf801ac058d98"
+    },
+    {
+      "path": "run92/joined_root_graph.jsonl.gz",
+      "bytes": 42718798,
+      "sha256": "af5d0a196e51110f4a12c40b609ee1549eb6650a1e24c345817c27d7cebd1471"
+    },
+    {
+      "path": "run92/root_membership.jsonl",
+      "bytes": 19353152,
+      "sha256": "98d63593a0f0435616e010cdb02ebee8fa5522ca8fa08c092ff2a2638d3c81ae"
+    }
+  ]
+}
