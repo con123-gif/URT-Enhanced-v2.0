@@ -1,0 +1,16 @@
+DEP105_EDGE|Data.dep105_injectivity_simp
+DEP105_EDGE|Data.dep105_chain_volume_ne_zero
+DEP105_EDGE|Data.dep105_tidy_gridPeriod
+DEP105_EDGE|Data.dep105_crude_rows
+DEP105_EDGE|Data.dep105_heightLe_volume_rows
+DEP105_EDGE|Data.dep105_relative_C
+DEP105_EDGE|dep105_relative_star
+DEP105_EDGE|dep105_relative_primeError
+DEP105_EDGE|dep105_relative_right_half
+DEP105_EDGE|dep105_relative_zeta_line
+DEP105_LIVE_TRANSPORT_GUARDS_OK
+'Data.dep105_chain_volume_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.dep105_crude_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.dep105_heightLe_volume_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.dep105_relative_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dep105_relative_zeta_line' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,38 @@
+{
+  "Data.urt_chain_volume_ne_zero": {
+    "exit": 0,
+    "nodes": 139500,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "Data.dep105_chain_volume_ne_zero": {
+    "exit": 0,
+    "nodes": 138782,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.crude_rows": {
+    "exit": 0,
+    "nodes": 141807,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "Data.dep105_crude_rows": {
+    "exit": 0,
+    "nodes": 141778,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "dep96_relative_zeta_line": {
+    "exit": 0,
+    "nodes": 207837,
+    "missing": 0,
+    "log": "audit-4.json"
+  },
+  "dep105_relative_zeta_line": {
+    "exit": 0,
+    "nodes": 207860,
+    "missing": 0,
+    "log": "audit-5.json"
+  }
+}
