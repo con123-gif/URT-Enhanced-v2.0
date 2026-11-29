@@ -4395,3 +4395,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT acceleration lane; dynamic URT terminal integration"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-prime-hermite-instance-repair-20261129"
+question = "Prime RUN117: replay exact six RUN116 helper signatures with explicit proof-local Classical.decEq J matching Hermite unit monoid; inspect actual compiler/axiom output and bounded scan/prune. No root replacement yet."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN117_HERMITE_INSTANCE_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; actual Hermite instance diagnostic"
+claim = "independent"
