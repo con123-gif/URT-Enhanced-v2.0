@@ -4438,3 +4438,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration lane; actual lexer diagnostic and audit supplier separation"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-a1-jet-caller-transport-20261129"
+question = "RUN92 replay six A1 jet callers using authenticated RUN90 object or small replay fallback; exact types, standard axioms, actual paired final index root and masks. Keep Fourier and marked paths. No terminal closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT kernel lane; dynamic URT verified supplier propagation"
+claim = "independent"
