@@ -1,0 +1,69 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run120BadBlock.lean:68:57: error: unsolved goals
+O : Type u_1
+D : Type u_2
+E : Type u_3
+L : Type u_4
+inst✝⁷ : CommRing O
+inst✝⁶ : IsLocalRing O
+inst✝⁵ : Fintype D
+inst✝⁴ : Fintype E
+inst✝³ : Fintype L
+inst✝² : DecidableEq D
+inst✝¹ : DecidableEq E
+inst✝ : DecidableEq L
+Q M : Matrix D E O
+R β : Matrix E D O
+I : Matrix E L O
+J : Matrix L E O
+c : L → O
+W : Matrix E E O
+a w : O
+hJI : J * I = 1
+hJQ : J * (β * Q) = a • (diagonal c * J)
+hM : β * M = a • 1 + (a * w) • W
+hw : ¬IsUnit w
+hc : ∀ (l : L), ¬IsUnit (c l)
+H : Matrix L L O := 1 + w • (J * W * I) - diagonal c * (J * R * M * I)
+hfirst : J * β * M * I = a • 1 + (a * w) • (J * W * I)
+hsecond : J * β * (Q * R) * M * I = a • (diagonal c * (J * R * M * I))
+⊢ J * β * (M * I) - J * β * (Q * R * M * I) = J * β * M * I - J * β * (Q * R) * M * I
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run120BadBlock.lean:82:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  H.map ⇑(residue O)
+in the target expression
+  ((residue O).mapMatrix H).det ≠ 0
+
+O : Type u_1
+D : Type u_2
+E : Type u_3
+L : Type u_4
+inst✝⁷ : CommRing O
+inst✝⁶ : IsLocalRing O
+inst✝⁵ : Fintype D
+inst✝⁴ : Fintype E
+inst✝³ : Fintype L
+inst✝² : DecidableEq D
+inst✝¹ : DecidableEq E
+inst✝ : DecidableEq L
+Q M : Matrix D E O
+R β : Matrix E D O
+I : Matrix E L O
+J : Matrix L E O
+c : L → O
+W : Matrix E E O
+a w : O
+hJI : J * I = 1
+hJQ : J * (β * Q) = a • (diagonal c * J)
+hM : β * M = a • 1 + (a * w) • W
+hw : ¬IsUnit w
+hc : ∀ (l : L), ¬IsUnit (c l)
+H : Matrix L L O := 1 + w • (J * W * I) - diagonal c * (J * R * M * I)
+hfirst : J * β * M * I = a • 1 + (a * w) • (J * W * I)
+hsecond : J * β * (Q * R) * M * I = a • (diagonal c * (J * R * M * I))
+hKC : J * β * ((1 - Q * R) * M * I) = a • H
+hw0 : (residue O) w = 0
+hc0 : ∀ (l : L), (residue O) (c l) = 0
+hres : H.map ⇑(residue O) = 1
+⊢ ((residue O).mapMatrix H).det ≠ 0
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run120BadBlock.lean:130:0: error: RUN120 unexpected axiom run120_bad_block
+'run120_bad_block' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TwistingData.run120_rank_of_bad_block' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
