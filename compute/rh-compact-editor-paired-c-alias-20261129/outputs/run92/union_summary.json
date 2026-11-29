@@ -1,0 +1,47 @@
+{
+  "roots": [
+    "Data.heightLe_volume_rows",
+    "Data.integral_forms_long",
+    "Data.editor_paired_fit_heightLe_volume_rows",
+    "Data.editor_paired_fit_integral_forms_long_original_bridge"
+  ],
+  "nodes": 204118,
+  "edges": 8422441,
+  "missing": 0,
+  "mask_histogram": {
+    "15": 144329,
+    "11": 10,
+    "3": 8,
+    "10": 59726,
+    "2": 2,
+    "12": 17,
+    "8": 26
+  },
+  "per_root": {
+    "Data.heightLe_volume_rows": {
+      "exit": 0,
+      "nodes": 144347,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.integral_forms_long": {
+      "exit": 0,
+      "nodes": 204075,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.editor_paired_fit_heightLe_volume_rows": {
+      "exit": 0,
+      "nodes": 144346,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.editor_paired_fit_integral_forms_long_original_bridge": {
+      "exit": 0,
+      "nodes": 204108,
+      "missing": 0,
+      "log": "audit-3.json"
+    }
+  },
+  "naive_repeated_nodes": 696876
+}

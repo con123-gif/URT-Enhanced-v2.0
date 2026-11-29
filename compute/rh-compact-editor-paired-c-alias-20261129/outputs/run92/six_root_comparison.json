@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "Data.editor_paired_fit_heightLe_volume_rows:present": true,
+    "Data.editor_paired_fit_integral_forms_long:present": true,
+    "Data.editor_pairedFitDetIndex_of_fit:present": true,
+    "Data.editor_fitDetIndex_of_eventual:present": true,
+    "Data.editor_eventual_detIndex_of_index:present": true,
+    "editor_one_determinant_paired_eventual:present": true,
+    "editor_le_one_of_forall_gt:present": true,
+    "Data.crude_rows:present": true,
+    "Data.heightLe_volume_ratio_sq:present": true,
+    "Data.volume_iota_eq_prod_liftVolume:present": true,
+    "exists_isFitFamily:present": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "Data.heightLe_volume_rows:root": true,
+    "Data.integral_forms_long:root": true,
+    "Data.editor_paired_fit_heightLe_volume_rows:root": true,
+    "Data.editor_paired_fit_integral_forms_long_original_bridge:root": true,
+    "New.grh:absent_all_roots": true,
+    "riemannHypothesis:absent_all_roots": true
+  },
+  "masks": {
+    "Data.editor_pairedFitDetIndex_of_fit": 8,
+    "Data.editor_fitDetIndex_of_eventual": 8,
+    "one_determinant": 3,
+    "editor_one_determinant_eventual": 0,
+    "exists_isFitFamily": 10,
+    "Data.editor_paired_fit_heightLe_volume_rows": 12,
+    "Data.integral_forms_long": 2,
+    "Data.volume_iota_eq_prod_liftVolume": 10,
+    "New.grh": 0,
+    "riemannHypothesis": 0,
+    "editor_one_determinant_paired_eventual": 12,
+    "Data.heightLe_volume_rows": 3,
+    "Data.heightLe_volume_ratio_sq": 10,
+    "Data.editor_fit_heightLe_volume_rows": 0,
+    "Data.editor_paired_fit_integral_forms_long": 8,
+    "Data.editor_eventual_detIndex_of_index": 8,
+    "editor_le_one_of_forall_gt": 12,
+    "Data.editor_paired_fit_integral_forms_long_original_bridge": 8,
+    "Data.crude_rows": 15
+  },
+  "paired_counts": {
+    "Data.heightLe_volume_rows": {
+      "shared": 144329,
+      "old_only": 18,
+      "new_only": 17,
+      "replacement": "Data.editor_paired_fit_heightLe_volume_rows",
+      "net": -1
+    },
+    "Data.integral_forms_long": {
+      "shared": 204065,
+      "old_only": 10,
+      "new_only": 43,
+      "replacement": "Data.editor_paired_fit_integral_forms_long_original_bridge",
+      "net": 33
+    }
+  },
+  "scope": "local C caller replay only; signed height and quantitative volume factorisation retained",
+  "human_assembly_verified": false
+}
