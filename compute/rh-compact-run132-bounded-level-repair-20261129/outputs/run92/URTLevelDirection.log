@@ -1,0 +1,432 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:179:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSplitLevel D.nonInducedPlaces D.N
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:177:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSplitLevel D.nonInducedPlaces D.N
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:177:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSplitLevel D.nonInducedPlaces ?m.37
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:180:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[diag] Diagnostics
+  [reduction] unfolded declarations (max: 1981539, num: 152):
+    [reduction] Finset.univ ↦ 1981539
+    [reduction] Fintype.elems ↦ 1981539
+    [reduction] Multiset.map ↦ 1646038
+    [reduction] Finset.map ↦ 1129746
+    [reduction] Finset.image ↦ 359461
+    [reduction] Multiset.dedup ↦ 359461
+    [reduction] Multiset.toFinset ↦ 359461
+    [reduction] Quotient ↦ 52008
+    [reduction] Multiset.pmap ↦ 51990
+    [reduction] Multiset ↦ 51988
+    [reduction] Data.nonInducedPlaces ↦ 29957
+    [reduction] Multiset.attach ↦ 4918
+    [reduction] DFunLike.coe ↦ 4858
+    [reduction] Nat.rec ↦ 4612
+    [reduction] Finset.attach ↦ 4332
+    [reduction] HMul.hMul ↦ 3814
+    [reduction] Mul.mul ↦ 3446
+    [reduction] Add.add ↦ 2444
+    [reduction] HAdd.hAdd ↦ 2444
+    [reduction] Data.t ↦ 1792
+    [reduction] Matrix ↦ 1020
+    [reduction] Set ↦ 782
+    [reduction] HSub.hSub ↦ 594
+    [reduction] Sub.sub ↦ 594
+    [reduction] SetLike.coe ↦ 531
+    [reduction] Multiset.foldr ↦ 486
+    [reduction] atSplits ↦ 480
+    [reduction] IsSplitLevel.embedGL ↦ 480
+    [reduction] MonoidHom.noncommPiCoprod ↦ 480
+    [reduction] Finset.noncommProd ↦ 456
+    [reduction] Multiset.noncommFold ↦ 456
+    [reduction] Multiset.noncommFoldr ↦ 456
+    [reduction] Multiset.noncommProd ↦ 456
+    [reduction] Data.n ↦ 448
+    [reduction] MonoidHom.mk' ↦ 410
+    [reduction] Quot.lift ↦ 404
+    [reduction] Units.map ↦ 386
+    [reduction] EquivLike.coe ↦ 368
+    [reduction] Multiset.ofList ↦ 350
+    [reduction] Inv.inv ↦ 280
+    [reduction] Pow.pow ↦ 266
+    [reduction] Matrix.GeneralLinearGroup.map ↦ 262
+    [reduction] HPow.hPow ↦ 238
+    [reduction] LE.le ↦ 232
+    [reduction] Fin.foldr ↦ 224
+    [reduction] List.ofFn ↦ 224
+    [reduction] RingHom.mapMatrix ↦ 218
+    [reduction] MulEquiv.toMonoidHom ↦ 208
+    [reduction] MonoidWithZeroHom.comp ↦ 170
+    [reduction] MulEquiv.symm ↦ 156
+    [reduction] NPow.npow ↦ 152
+    [reduction] Filter.comap ↦ 140
+    [reduction] InfSet.sInf ↦ 140
+    [reduction] MonoidWithZeroHom.valueGroup ↦ 140
+    [reduction] Subgroup.closure ↦ 140
+    [reduction] Submonoid.copy ↦ 140
+    [reduction] OfNat.ofNat ↦ 135
+    [reduction] One.one ↦ 124
+    [reduction] locGL ↦ 96
+    [reduction] MonoidHom.pi ↦ 96
+    [reduction] Star.star ↦ 96
+    [reduction] Valuation.comap ↦ 86
+    [reduction] Min.min ↦ 85
+    [reduction] Finset.disjSum ↦ 84
+    [reduction] Multiset.add ↦ 84
+    [reduction] Multiset.disjSum ↦ 84
+    [reduction] WithZero.lift' ↦ 84
+    [reduction] WithZero.map' ↦ 84
+    [reduction] MonoidWithZeroHom.ValueGroup₀.embedding ↦ 84
+    [reduction] Equiv.trans ↦ 80
+    [reduction] Filter.map ↦ 80
+    [reduction] G.toUnitary ↦ 80
+    [reduction] MonoidHom.codRestrict ↦ 80
+    [reduction] MonoidHom.snd ↦ 80
+    [reduction] MulEquiv.trans ↦ 80
+    [reduction] Space.embFin ↦ 80
+    [reduction] Space.ratEmbed ↦ 80
+    [reduction] Space.toRatCoords ↦ 80
+    [reduction] U.map ↦ 80
+    [reduction] Classical.choose ↦ 78
+    [reduction] Classical.indefiniteDescription ↦ 78
+    [reduction] RingEquiv.symm ↦ 76
+    [reduction] U ↦ 74
+    [reduction] HSMul.hSMul ↦ 72
+    [reduction] SMul.smul ↦ 72
+    [reduction] IsDedekindDomain.HeightOneSpectrum.adicCompletion.equivCompletion ↦ 72
+    [reduction] SmoothForm ↦ 66
+    [reduction] RingEquiv.toRingHom ↦ 64
+    [reduction] Inter.inter ↦ 61
+    [reduction] Classical.strongIndefiniteDescription ↦ 60
+    [reduction] Append.append ↦ 56
+    [reduction] HAppend.hAppend ↦ 56
+    [reduction] MonoidWithZeroHom.valueMonoid ↦ 56
+    [reduction] Subgroup.subtype ↦ 56
+    [reduction] Valued.v ↦ 56
+    [reduction] WithVal.valuation ↦ 56
+    [reduction] IsDedekindDomain.HeightOneSpectrum.intValuation ↦ 56
+    [reduction] Data.ϱ ↦ 48
+    [reduction] Div.div ↦ 48
+    [reduction] HDiv.hDiv ↦ 48
+    [reduction] NumberField.IsCMField.complexConj ↦ 48
+    [reduction] conjWeylRep ↦ 40
+    [reduction] smoothFunctions ↦ 40
+    [reduction] AlgEquiv.ofLinearEquiv ↦ 40
+    [reduction] AlgEquiv.symm ↦ 40
+    [reduction] LinearMap.toMatrix' ↦ 40
+    [reduction] LinearMap.toMatrixAlgEquiv' ↦ 40
+    [reduction] Matrix.mulVecBilin ↦ 40
+    [reduction] Matrix.toLinAlgEquiv' ↦ 40
+    [reduction] Representation.coindV ↦ 40
+    [reduction] Space.weightRep ↦ 40
+    [reduction] Submodule.ofLinearComb ↦ 40
+    [reduction] RestrictedProduct ↦ 39
+    [reduction] IsDedekindDomain.FiniteAdeleRing ↦ 39
+    [reduction] Equiv.ofBijective ↦ 36
+    [reduction] IsSplitLevel.reduction ↦ 36
+    [reduction] IsSplitLevel.residueEquiv ↦ 36
+    [reduction] RingEquiv.ofBijective ↦ 36
+    [reduction] RingHom.pi ↦ 36
+    [reduction] ZMod.castHom ↦ 36
+    [reduction] ZMod.ringEquiv ↦ 36
+    [reduction] ZMod.ringEquivOfPrime ↦ 36
+    [reduction] Finset.sum ↦ 32
+    [reduction] Multiset.sum ↦ 30
+    [reduction] Valuation.integer ↦ 30
+    [reduction] Zero.zero ↦ 30
+    [reduction] IsUnit.liftRight ↦ 28
+    [reduction] MonoidHom.domRestrict ↦ 28
+    [reduction] RingHomClass.toRingHom ↦ 28
+    [reduction] SubmonoidClass.subtype ↦ 28
+    [reduction] Units.liftRight ↦ 28
+    [reduction] Valuation.extendToLocalization ↦ 28
+    [reduction] Valuation.extension ↦ 28
+    [reduction] WithVal.equiv ↦ 28
+    [reduction] IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ↦ 28
+    [reduction] IsDedekindDomain.HeightOneSpectrum.valuation ↦ 28
+    [reduction] Submonoid.LocalizationMap.lift ↦ 28
+    [reduction] Submonoid.LocalizationMap.sec ↦ 28
+    [reduction] IsDedekindDomain.HeightOneSpectrum.adicCompletion.equiv ↦ 28
+    [reduction] IsDedekindDomain.HeightOneSpectrum.adicCompletion.valuation ↦ 28
+    [reduction] atSplit ↦ 24
+    [reduction] Data.conjEmbedGL ↦ 24
+    [reduction] Eq.rec ↦ 24
+    [reduction] Finset.filter ↦ 24
+    [reduction] Finset.pi ↦ 24
+    [reduction] Fintype.piFinset ↦ 24
+    [reduction] MulAut.conj ↦ 24
+    [reduction] Multiset.filter ↦ 24
+    [reduction] Multiset.pi ↦ 24
+    [reduction] Multiset.rec ↦ 24
+    [reduction] Multiset.recOn ↦ 24
+    [reduction] IsDedekindDomain.instCommRingFiniteAdeleRing._aux_15 ↦ 22
+  [reduction] unfolded reducible declarations (max: 2505103, num: 88):
+    [reduction] Finset.val ↦ 2505103
+    [reduction] Quot.liftOn ↦ 2006010
+    [reduction] inferInstance ↦ 1082906
+    [reduction] Bool.casesOn ↦ 894423
+    [reduction] Eq.ndrec ↦ 52014
+    [reduction] Eq.ndrecOn ↦ 52014
+    [reduction] PSigma.fst ↦ 52014
+    [reduction] Quot.rec ↦ 52014
+    [reduction] Quot.recOn ↦ 52014
+    [reduction] Nat.casesOn ↦ 8492
+    [reduction] MonoidHom.toOneHom ↦ 4404
+    [reduction] OneHom.toFun ↦ 3850
+    [reduction] Data.r ↦ 3584
+    [reduction] Subtype.val ↦ 2062
+    [reduction] RingHom.toMonoidHom ↦ 936
+    [reduction] Units.val ↦ 888
+    [reduction] MonoidWithZeroHom.toZeroHom ↦ 802
+    [reduction] Units.inv ↦ 757
+    [reduction] Data.X ↦ 628
+    [reduction] MulEquiv.toEquiv ↦ 628
+    [reduction] Submonoid.toSubsemigroup ↦ 620
+    [reduction] Equiv.toFun ↦ 558
+    [reduction] Data.diagPointN ↦ 516
+    [reduction] ZeroHom.toFun ↦ 510
+    [reduction] FunLike ↦ 453
+    [reduction] Subgroup.toSubmonoid ↦ 448
+    [reduction] Valuation.toMonoidWithZeroHom ↦ 428
+    [reduction] LinearMap.toAddHom ↦ 416
+    [reduction] Submodule.toAddSubmonoid ↦ 367
+    [reduction] AddSubmonoid.toAddSubsemigroup ↦ 363
+    [reduction] RingEquiv.toEquiv ↦ 336
+    [reduction] Matrix.GeneralLinearGroup ↦ 322
+    [reduction] Subsemigroup.carrier ↦ 310
+    [reduction] AddHom.toFun ↦ 280
+    [reduction] Filter.sets ↦ 260
+    [reduction] Option.casesOn ↦ 252
+    [reduction] RingEquiv.toMulEquiv ↦ 240
+    [reduction] Equiv.invFun ↦ 236
+    [reduction] outParam ↦ 209
+    [reduction] WeylIndex ↦ 208
+    [reduction] WeylIndexFam ↦ 204
+    [reduction] AddSubsemigroup.carrier ↦ 191
+    [reduction] List.casesOn ↦ 190
+    [reduction] MulHom.toFun ↦ 182
+    [reduction] AlgEquiv.toEquiv ↦ 180
+    [reduction] SubmoduleElem ↦ 177
+    [reduction] Quotient.lift ↦ 168
+    [reduction] Module.End ↦ 156
+    [reduction] Prod.snd ↦ 136
+    [reduction] AlgForm ↦ 117
+    [reduction] IsSplitLevel.inclGL ↦ 96
+    [reduction] IsSplitLevel.liftGL ↦ 96
+    [reduction] Subrepresentation.toSubmodule ↦ 88
+    [reduction] Data.Stage ↦ 85
+    [reduction] Quotient.liftOn₂ ↦ 84
+    [reduction] Quotient.lift₂ ↦ 84
+    [reduction] 𝔸f ↦ 71
+    [reduction] Data.E ↦ 67
+    [reduction] Data.nonInducedRep ↦ 64
+    [reduction] Rep.of ↦ 64
+    [reduction] Subring.toSubsemiring ↦ 60
+    [reduction] Subsemiring.toSubmonoid ↦ 60
+    [reduction] ValuationSubring.toSubring ↦ 60
+    [reduction] LocField ↦ 59
+    [reduction] RingHom.toMonoidWithZeroHom ↦ 58
+    [reduction] MonoidWithZeroHom.toMonoidHom ↦ 56
+    [reduction] Exists.choose ↦ 52
+    [reduction] IsDedekindDomain.HeightOneSpectrum.adicCompletion.toCompletion ↦ 50
+    [reduction] IsSplitLevel.diagNInv ↦ 48
+    [reduction] Quot.indep ↦ 48
+    [reduction] FinPlace ↦ 46
+    [reduction] npowRecAuto ↦ 40
+    [reduction] AlgEquiv.toMulEquiv ↦ 40
+    [reduction] AlgEquiv.toRingEquiv ↦ 40
+    [reduction] LinearEquiv.invFun ↦ 40
+    [reduction] LinearEquiv.toLinearMap ↦ 40
+    [reduction] Matrix.mulVecLin ↦ 40
+    [reduction] semiOutParam ↦ 29
+    [reduction] Data.InitIndex ↦ 29
+    [reduction] MonoidWithZeroHom.ValueGroup₀ ↦ 28
+    [reduction] Prod.fst ↦ 28
+    [reduction] WithVal.ofVal ↦ 28
+    [reduction] Unit ↦ 25
+    [reduction] PSigma.snd ↦ 24
+    [reduction] Quot.hrecOn ↦ 24
+    [reduction] Quotient.hrecOn ↦ 24
+    [reduction] Rep.V ↦ 24
+    [reduction] Rep.ρ ↦ 24
+  [def_eq] heuristic for solving `f a =?= f b` (max: 187, num: 28):
+    [def_eq] dotProduct ↦ 187
+    [def_eq] Matrix.map ↦ 157
+    [def_eq] Set.iInter ↦ 140
+    [def_eq] WithZero.recZeroCoe ↦ 84
+    [def_eq] Set.Subset ↦ 70
+    [def_eq] Set.preimage ↦ 68
+    [def_eq] Matrix.conjTranspose ↦ 61
+    [def_eq] Option.map₂ ↦ 56
+    [def_eq] WithZero.coe ↦ 56
+    [def_eq] LocField ↦ 48
+    [def_eq] instHAdd ↦ 48
+    [def_eq] Matrix.add._aux_1 ↦ 48
+    [def_eq] Matrix.sub._aux_1 ↦ 48
+    [def_eq] Function.surjInv ↦ 42
+    [def_eq] WithZero.pow.match_1 ↦ 42
+    [def_eq] WithZero ↦ 28
+    [def_eq] Set.inter ↦ 28
+    [def_eq] Set.range ↦ 28
+    [def_eq] WithVal.instSMul ↦ 28
+    [def_eq] WithVal.valuation ↦ 28
+    [def_eq] IsDedekindDomain.HeightOneSpectrum.intValuationDef ↦ 28
+    [def_eq] Submonoid.LocalizationMap.sec ↦ 28
+    [def_eq] Gf ↦ 26
+    [def_eq] NumberField.IsCMField.complexConj ↦ 25
+    [def_eq] LocProd ↦ 24
+    [def_eq] IsSplitLevel.diagN ↦ 24
+    [def_eq] Matrix.diagonal ↦ 21
+    [def_eq] NumberField.IsCMField.starRing ↦ 21
+  [reduction] Axioms (possibly imported non-exposed defs) that were tried to be unfolded (max: 1082905, num: 2):
+    [reduction] Classical.choice ↦ 1082905
+    [reduction] sorryAx ↦ 867
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:179:51: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+[diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 31, num: 1):
+    [reduction] Lean.Elab.Command.CommandElabM ↦ 31
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+RUN132_LEVEL_FOURIER_BODY_ELABORATED
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:201:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:203:18: error(lean.invalidField): Invalid field `audit_level_scaled_fourier`: The environment does not contain `Data.audit_level_scaled_fourier`, so it is not possible to project the field `audit_level_scaled_fourier` from an expression
+  D
+of type `Data P`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:200:62: error: unsolved goals
+P : Parameters
+D : Data P
+inst✝¹ : Fact (Nat.Prime D.N)
+inst✝ : PadicPlace D.N
+ϑ : D.MFoldTwist
+Ψ : Data.Translations →₀ ℂ
+G : Data.IsGoodDatum ϑ.toTwist Ψ
+φ : SubmoduleElem D.ramifiedColumns
+hφ : φ ∈ D.integralRamified
+this : IsSplitLevel D.nonInducedPlaces D.N := Data.isSplitLevel_nonInducedPlaces D
+ψ : SubmoduleElem D.ramifiedColumns := ↑D.N ^ ((D.ϱ + 2) * D.f * D.a) • φ
+⊢ GaugeLe 1 (↑D.N ^ (3 * ↑D.m * ↑D.f * D.b)) ((Data.Bμ ϑ.toTameChar Ψ) (↑D.N ^ ((D.ϱ + 2) * D.f * D.a) • ↑φ))
+[diag] Diagnostics
+  [reduction] unfolded declarations (max: 486, num: 28):
+    [reduction] DFunLike.coe ↦ 486
+    [reduction] SetLike.coe ↦ 118
+    [reduction] Pow.pow ↦ 96
+    [reduction] EquivLike.coe ↦ 84
+    [reduction] HPow.hPow ↦ 84
+    [reduction] HMul.hMul ↦ 76
+    [reduction] LE.le ↦ 72
+    [reduction] MonoidWithZeroHom.comp ↦ 72
+    [reduction] Mul.mul ↦ 68
+    [reduction] InfSet.sInf ↦ 60
+    [reduction] Inv.inv ↦ 60
+    [reduction] MonoidWithZeroHom.valueGroup ↦ 60
+    [reduction] Subgroup.closure ↦ 60
+    [reduction] Submonoid.copy ↦ 60
+    [reduction] NPow.npow ↦ 48
+    [reduction] OfNat.ofNat ↦ 42
+    [reduction] One.one ↦ 42
+    [reduction] Valuation.comap ↦ 36
+    [reduction] WithZero.lift' ↦ 36
+    [reduction] WithZero.map' ↦ 36
+    [reduction] MonoidWithZeroHom.ValueGroup₀.embedding ↦ 36
+    [reduction] Matrix ↦ 27
+    [reduction] Set ↦ 26
+    [reduction] MonoidWithZeroHom.valueMonoid ↦ 24
+    [reduction] Subgroup.subtype ↦ 24
+    [reduction] Valued.v ↦ 24
+    [reduction] WithVal.valuation ↦ 24
+    [reduction] IsDedekindDomain.HeightOneSpectrum.intValuation ↦ 24
+  [reduction] unfolded reducible declarations (max: 338, num: 33):
+    [reduction] MonoidWithZeroHom.toZeroHom ↦ 338
+    [reduction] MonoidHom.toOneHom ↦ 333
+    [reduction] OneHom.toFun ↦ 270
+    [reduction] Subtype.val ↦ 264
+    [reduction] ZeroHom.toFun ↦ 216
+    [reduction] Submonoid.toSubsemigroup ↦ 204
+    [reduction] Valuation.toMonoidWithZeroHom ↦ 180
+    [reduction] Units.val ↦ 156
+    [reduction] FunLike ↦ 138
+    [reduction] outParam ↦ 137
+    [reduction] Subgroup.toSubmonoid ↦ 132
+    [reduction] SubmoduleElem ↦ 128
+    [reduction] Option.casesOn ↦ 108
+    [reduction] WeylIndexFam ↦ 107
+    [reduction] Subsemigroup.carrier ↦ 102
+    [reduction] WeylIndex ↦ 96
+    [reduction] Equiv.toFun ↦ 96
+    [reduction] RingHom.toMonoidHom ↦ 96
+    [reduction] Units.inv ↦ 96
+    [reduction] MulHom.toFun ↦ 78
+    [reduction] RingEquiv.toEquiv ↦ 48
+    [reduction] semiOutParam ↦ 42
+    [reduction] Data.Y ↦ 28
+    [reduction] MulEquiv.toEquiv ↦ 26
+    [reduction] LocField ↦ 24
+    [reduction] MonoidWithZeroHom.toMonoidHom ↦ 24
+    [reduction] Prod.snd ↦ 24
+    [reduction] RingEquiv.toMulEquiv ↦ 24
+    [reduction] RingHom.toMonoidWithZeroHom ↦ 24
+    [reduction] Subring.toSubsemiring ↦ 24
+    [reduction] Subsemiring.toSubmonoid ↦ 24
+    [reduction] ValuationSubring.toSubring ↦ 24
+    [reduction] inferInstance ↦ 21
+  [def_eq] heuristic for solving `f a =?= f b` (max: 60, num: 6):
+    [def_eq] Set.iInter ↦ 60
+    [def_eq] 𝔸f ↦ 48
+    [def_eq] WithZero.recZeroCoe ↦ 36
+    [def_eq] Set.Subset ↦ 30
+    [def_eq] Option.map₂ ↦ 24
+    [def_eq] WithZero.coe ↦ 24
+  [kernel] unfolded declarations (max: 102, num: 16):
+    [kernel] Add.add ↦ 102
+    [kernel] HAdd.hAdd ↦ 102
+    [kernel] instHAdd ↦ 55
+    [kernel] SubNegMonoid.toAddMonoid ↦ 50
+    [kernel] AddCommMonoid.toAddMonoid ↦ 46
+    [kernel] AddMonoid.toAdd ↦ 44
+    [kernel] Ring.toSemiring ↦ 42
+    [kernel] Membership.mem ↦ 40
+    [kernel] Semiring.toAddCommMonoid ↦ 40
+    [kernel] AddSemigroup.toAdd ↦ 34
+    [kernel] OfNat.ofNat ↦ 27
+    [kernel] AddCommGroup.toAddGroup ↦ 25
+    [kernel] AddGroup.toSubNegMonoid ↦ 25
+    [kernel] Complex.instAdd ↦ 24
+    [kernel] NatCast.natCast ↦ 24
+    [kernel] CommRing.toRing ↦ 23
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+[diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 31, num: 1):
+    [reduction] Lean.Elab.Command.CommandElabM ↦ 31
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+RUN132_LEVEL_GAUGE_BODY_ELABORATED
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:215:15: error(lean.unknownIdentifier): Unknown constant `Data.audit_level_scaled_fourier`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:223:30: error(lean.unknownIdentifier): Unknown constant `Data.audit_level_scaled_fourier`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:226:34: error(lean.unknownIdentifier): Unknown constant `Data.audit_level_scaled_fourier`
+[diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 146, num: 2):
+    [reduction] Lean.Elab.Command.CommandElabM ↦ 146
+    [reduction] outParam ↦ 22
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTLevelDirection/URTLevelDirection.lean:231:14: error(lean.unknownIdentifier): Unknown constant `Data.audit_level_scaled_fourier`
+'Data.audit_level_scaled_gauge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

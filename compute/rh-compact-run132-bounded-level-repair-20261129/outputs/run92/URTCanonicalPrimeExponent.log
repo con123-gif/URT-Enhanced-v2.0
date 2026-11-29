@@ -1,0 +1,22 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCanonicalPrimeExponent/URTCanonicalPrimeExponent.lean:138:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCanonicalPrimeExponent/URTCanonicalPrimeExponent.lean:142:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCanonicalPrimeExponent/URTCanonicalPrimeExponent.lean:142:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCanonicalPrimeExponent/URTCanonicalPrimeExponent.lean:164:29: warning: Variable name `ι` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ι
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CANONICAL_EXPONENT_GUARDS_OK
+'audit_native_exponent_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_q_exponent_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.audit_scaled_first_tail_of_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
