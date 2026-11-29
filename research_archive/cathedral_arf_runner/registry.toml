@@ -4559,3 +4559,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT kernel lane; accepted RUN93 caller index"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-ungraded-triangle-callers-20261129"
+question = "Dependency RUN104: authenticated RUN103 ungraded triangle local replay, exact two original caller types, four axiom probes and four-root constructor-inclusive paired graph with observed cost masks. Reuse existing generic chain injection; quantitative determinant and crude-row branches retained. No terminal deletion or human proof closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/compact/RUN104_UNGRADED_TRIANGLE_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT dependency lane; dynamic URT local caller replay"
+claim = "independent"
