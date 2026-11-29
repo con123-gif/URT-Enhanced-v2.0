@@ -1,0 +1,9 @@
+URT_JOIN_EDGE|run116_a2_relative_star
+URT_JOIN_EDGE|run116_a2_relative_primeError
+URT_JOIN_EDGE|run116_a2_relative_right_half
+URT_JOIN_EDGE|run116_a2_relative_zeta_line
+RUN116_A2_RELATIVE_JOIN_OK
+'run116_a2_relative_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run116_a2_relative_primeError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run116_a2_relative_right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run116_a2_relative_zeta_line' depends on axioms: [propext, Classical.choice, Quot.sound]
