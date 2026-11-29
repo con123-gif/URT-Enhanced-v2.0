@@ -4446,3 +4446,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT kernel lane; dynamic URT verified supplier propagation"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-prime-rank-caller-20261129"
+question = "Prime RUN118: reuse accepted RUN117 six helpers, connect exact collision witness to native card_le_finrank_translatesIn; check axiom/direct edges and bounded scan/prune. Not full of_pairing replacement."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN118_NATIVE_RANK_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; actual accepted helper to rank caller"
+claim = "independent"
