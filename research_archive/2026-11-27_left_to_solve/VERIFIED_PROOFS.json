@@ -126,7 +126,7 @@
       "statement_merge_commit": null,
       "statement_merged_at": "2026-11-28T12:03:22Z",
       "registered_statement_blob": "60d9adb6b7ac3b1fcc933bb39a565b6a80a56d99",
-      "remaining_obstruction": "Registration actually merged; competing full PR28848 by ivillar open, withhold duplicate.",
+      "remaining_obstruction": "Candidate 472 vs current main 698 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "preceding_foreign_proof_pr": "https://github.com/lefttosolve2/open-math-agents/pull/28848",
       "latest_improvement_gate": {
         "main_chars": 698,
@@ -159,6 +159,26 @@
         "fixture_commit": "52f1d743717044d2025dc4b13751c3f3d7482ad6",
         "fixture_blob": "f72ea21e39a1239880fd3f7026a522d5bdb0db86",
         "actual_all_event_head_sha_run_count": 0
+      },
+      "previous_obstruction_before_0524": "Registration actually merged; competing full PR28848 by ivillar open, withhold duplicate.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "IMPROVEMENTS/mo-290383.determinant_compression_20261128.lean",
+        "candidate_blob": "1693d2a44d90395f631902f1f6dabb23e22c63fc",
+        "registered_statement_blob": "60d9adb6b7ac3b1fcc933bb39a565b6a80a56d99",
+        "current_main_blob": "76638061f0deb1513e0e9236eb7ea3dda1b1590c",
+        "candidate_chars": 472,
+        "incumbent_chars": 698,
+        "incumbent_pr": 33341,
+        "reduction_pct": 32.37822349570201,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_mo_290383",
+        "target": "OMA.disproof",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
       }
     },
     {
@@ -305,7 +325,7 @@
       "statement_merged": false,
       "statement_merge_commit": null,
       "preceding_competing_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9408",
-      "remaining_obstruction": "Another contributor has a full proof PR; do not duplicate. Our independently completed public certificate is not counted as an official accepted solution.",
+      "remaining_obstruction": "Candidate 2499 vs current main 3074 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "statement_merged_at": null,
       "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9408",
       "latest_independent_improvement_candidate": {
@@ -321,7 +341,29 @@
         "official_pr": null,
         "probe_commit": "9bca02a537176701af3f62eef81cb3d0a3e57581",
         "probe_blob": "90ed029ad388d24c406cb2cee27826009b1e5c32",
-        "status": "candidate; no fresh kernel execution observed, no demonstrated permission restoration"
+        "status": "candidate; no fresh kernel execution observed, no demonstrated permission restoration",
+        "competing_pr_state": "closed_unmerged",
+        "competing_pr_head": "b40f2989cbd0ec7f6fd45e5c209d85489c86c65d"
+      },
+      "previous_obstruction_before_0524": "Another contributor has a full proof PR; do not duplicate. Our independently completed public certificate is not counted as an official accepted solution.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "IMPROVEMENT_CANDIDATES/oeis-a175784-gcd-final-20261128-1024.lean",
+        "candidate_blob": "27f1c917a83e6ccce937172e8cb73a72a41c11bf",
+        "registered_statement_blob": "5499b5bd75b56af7cbdfedad6799b3d56753df8c",
+        "current_main_blob": "b21393122afb857fd3d1b6a069a09c745b999170",
+        "candidate_chars": 2499,
+        "incumbent_chars": 3074,
+        "incumbent_pr": 9408,
+        "reduction_pct": 18.70527000650618,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_oeis_a175784",
+        "target": "OMA.solution",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
       }
     },
     {
@@ -507,7 +549,7 @@
       "statement_merge_commit": "42818e0ae52cb6df2e0c1ddcac43a92fb8039cd5",
       "statement_merged_at": "2026-11-27T18:11:28Z",
       "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10106",
-      "remaining_obstruction": "Statement merged18:11:28, but foreign full disproofPR10106 precedes any own full submission. Withhold duplicate; own earlier complete certificate stays archived.",
+      "remaining_obstruction": "Candidate 642 vs current main 747 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "current_foreign_merge_audit": {
         "pr": 24510,
         "merged_at": "2026-11-28T12:06:12Z",
@@ -535,6 +577,26 @@
         "official_pr": null,
         "readback_exact": true,
         "status": "Independent direct exact-target disproof candidate; fresh kernel and permission hold"
+      },
+      "previous_obstruction_before_0524": "Statement merged18:11:28, but foreign full disproofPR10106 precedes any own full submission. Withhold duplicate; own earlier complete certificate stays archived.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "IMPROVEMENTS/mo-298064.direct_rank_one_20261129.lean",
+        "candidate_blob": "4c686c0a2b2d1f86ad91ebf64d079cd53c390d81",
+        "registered_statement_blob": "9eafe0a76d8482d458cdeb3b9aa400b1418111ac",
+        "current_main_blob": "09c2ae07e147ba0e0b865e95466cc5366cf5249e",
+        "candidate_chars": 642,
+        "incumbent_chars": 747,
+        "incumbent_pr": 24510,
+        "reduction_pct": 14.056224899598394,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_mo_298064",
+        "target": "OMA.disproof",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
       }
     },
     {
@@ -557,7 +619,7 @@
       "statement_merged": true,
       "statement_merge_commit": null,
       "preceding_competing_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10115",
-      "remaining_obstruction": "Exact registered source identical; current exact official checker fixture pushed/read back; actual execution and permission unconfirmed. Fresh race gate needed before official submission.",
+      "remaining_obstruction": "Candidate 2221 vs current main 2568 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "preceding_foreign_proof_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10115",
       "current_foreign_merge_audit": {
         "pr": 54996,
@@ -605,6 +667,26 @@
         "incumbent_chars": 2755,
         "archived_chars": 2221,
         "numerical_improvement_eligible": true
+      },
+      "previous_obstruction_before_0524": "Exact registered source identical; current exact official checker fixture pushed/read back; actual execution and permission unconfirmed. Fresh race gate needed before official submission.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "PROOFS_READY/oeis-a079269.proof.lean",
+        "candidate_blob": "66b89e37af0eeb1eda3cd9542a11f16117b154fc",
+        "registered_statement_blob": "f31e637b7336c31454c0ecfcdd9d74cc583dd44e",
+        "current_main_blob": "1d49bc4c18632968d0b59547f0504e220236dfdc",
+        "candidate_chars": 2221,
+        "incumbent_chars": 2568,
+        "incumbent_pr": 54996,
+        "reduction_pct": 13.51246105919003,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_oeis_a079269",
+        "target": "OMA.solution",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
       }
     },
     {
@@ -627,7 +709,7 @@
       "statement_merged": true,
       "statement_merge_commit": "b54858452d862852b0d2e7e436ea382d157e258d",
       "statement_merged_at": "2026-11-27T18:30:50Z",
-      "remaining_obstruction": "Own previous exact imported check accepted; main 4016 vs ours 2748, open #22044 2499 chars and cancelled checker. Withhold longer candidate pending competitor verdict.",
+      "remaining_obstruction": "Candidate 2334 vs current main 4016 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "prior_inline_verification_run": "https://github.com/con123-gif/open-math-agents/actions/runs/46036883361",
       "verification_job": 140680437329,
       "verification_commit": "76ef8db805256813fc213d2388728e5e5af867d0",
@@ -659,6 +741,26 @@
         "submission": false,
         "reason": "Actions suspension and prior upstream PR creation denial not shown resolved; candidate retains all original cases and needs exact fresh Lean verification",
         "readback_exact": true
+      },
+      "previous_obstruction_before_0524": "Own previous exact imported check accepted; main 4016 vs ours 2748, open #22044 2499 chars and cancelled checker. Withhold longer candidate pending competitor verdict.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "IMPROVEMENTS/oeis-a343311.symmetry_20261129.lean",
+        "candidate_blob": "14aca02f7caeba2f148e47f438c5dadb1c36e733",
+        "registered_statement_blob": "2953a67402a025dc2c8030cc8ad3e91ba26d19ba",
+        "current_main_blob": "0c3486ff720fdfb4e1bb70bff8057ff949efd6fb",
+        "candidate_chars": 2334,
+        "incumbent_chars": 4016,
+        "incumbent_pr": 10512,
+        "reduction_pct": 41.88247011952191,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_oeis_a343311",
+        "target": "OMA.solution",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
       }
     },
     {
@@ -869,7 +971,7 @@
       "verification_kind": "unmodified_official_imported_target_checker_accepted_in_fork",
       "merged_and_credited": "not_confirmed",
       "proof_summary": "Full three-question semisimplicity conjunction disproved over a characteristic-zero extension by a nonzero central square-zero matrix.",
-      "remaining_obstruction": "Current merged foreign proof 1900 chars also shorter than revised unverified 2045-char candidate.",
+      "remaining_obstruction": "Candidate 1503 vs current main 1900 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9503",
       "statement_state": "closed",
       "statement_merged": true,
@@ -921,6 +1023,26 @@
         "fresh_kernel_verified": false,
         "all_state_race_cleared": false,
         "official_pr": null
+      },
+      "previous_obstruction_before_0524": "Current merged foreign proof 1900 chars also shorter than revised unverified 2045-char candidate.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "IMPROVEMENTS/mo-487192.two_dimensional_20261129.lean",
+        "candidate_blob": "98695645f3f15db0f57bc4d2afa51be6b440e6d3",
+        "registered_statement_blob": "9d10c39e4ec29d7623a0e3f3a9521aa50d6e7110",
+        "current_main_blob": "1f37d7dd10f455587c803f8826369f0860ed4ed8",
+        "candidate_chars": 1503,
+        "incumbent_chars": 1900,
+        "incumbent_pr": 22717,
+        "reduction_pct": 20.894736842105264,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_mo_487192",
+        "target": "OMA.disproof",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
       }
     },
     {
@@ -1027,7 +1149,7 @@
       "verification_kind": "combined_exact_target_kernel_pass_and_unmodified_statement_checker_accepted",
       "merged_and_credited": "not_confirmed",
       "proof_summary": "Full primitive equal-largest-integer-radius Descartes cube/twice-cube conjecture by reduced-fraction uniqueness and three dyadic cases; Bradley background acknowledged.",
-      "remaining_obstruction": "Numerically shorter by 552 chars (12.16%); exact checker execution and legitimate submission permission outstanding.",
+      "remaining_obstruction": "Candidate 3986 vs current main 4270 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "genuine_open_status": "bounded_source_and_Bradley_prior_audit_passed_no_priority_guarantee",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10062",
       "statement_state": "closed",
@@ -1043,19 +1165,21 @@
         "readback_exact": true
       },
       "latest_foreign_full_pr": {
-        "pr": 29587,
+        "pr": 56023,
         "state": "closed",
         "merged": true,
-        "merged_at": "2026-11-28T15:37:08Z",
-        "author": "timzbinden08-afk"
+        "merged_at": "2026-11-29T04:36:52Z",
+        "author": "usjpin",
+        "main_blob": "56b6fd8bf0a35d920fbae6962be94183db79eac9"
       },
       "latest_improvement_candidate": {
         "counted_length": 3986,
-        "incumbent_length": 4538,
-        "incumbent_pr": 29587,
+        "incumbent_length": 4270,
+        "incumbent_pr": 56023,
         "numerically_eligible": true,
         "fresh_kernel_verified": false,
-        "official_pr": null
+        "official_pr": null,
+        "own_reduction_pct": 6.6510538641686185
       },
       "latest_pending_competitor_audit": {
         "problem_id": "oeis-a390583",
@@ -1069,14 +1193,42 @@
         "own_blob": "477acb5c2ffc64c1dbfa24f8558568888325744f",
         "registered_statement_blob": "334f004faf3ec0091ccf542352de716be46d7fca",
         "workflow_run": 46217906855,
-        "state": "open",
-        "merged": false,
+        "state": "closed",
+        "merged": true,
         "workflow_conclusion": "success",
         "foreign_kernel_log_independently_audited": false,
         "own_reduction_vs_pending_pct": 6.651053864168621,
         "own_numerical_gate_against_pending": true,
         "own_fresh_kernel_verified": false,
-        "own_submission": null
+        "own_submission": null,
+        "merged_at": "2026-11-29T04:36:52Z"
+      },
+      "previous_obstruction_before_0524": "Numerically shorter by 552 chars (12.16%); exact checker execution and legitimate submission permission outstanding.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "PROOFS_READY/oeis-a390583.proof.lean",
+        "candidate_blob": "477acb5c2ffc64c1dbfa24f8558568888325744f",
+        "registered_statement_blob": "334f004faf3ec0091ccf542352de716be46d7fca",
+        "current_main_blob": "56b6fd8bf0a35d920fbae6962be94183db79eac9",
+        "candidate_chars": 3986,
+        "incumbent_chars": 4270,
+        "incumbent_pr": 56023,
+        "reduction_pct": 6.6510538641686185,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_oeis_a390583",
+        "target": "OMA.solution",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
+      },
+      "previous_foreign_merge_audit": {
+        "pr": 29587,
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-11-28T15:37:08Z",
+        "author": "timzbinden08-afk"
       }
     },
     {
@@ -1217,7 +1369,7 @@
       "merged_and_credited": "not_confirmed",
       "genuine_open_status": "full_asymptotic_source_claim_disproved_no_prior_settlement_found_in_bounded_primary_review",
       "proof_summary": "The count of n≤N with omega(n)+Omega(n)=sopf(n) is not Theta((logN)^3): distribute exponents over2,3,5,7,11 plus an unbounded primep to obtain >p^4/256 distinct members belowp*11^(p+21), whose log≤31p.",
-      "remaining_obstruction": "Statement registration PR12591 is actually open/unmerged. Await translation review and actual merge, then exact imported-target full-proof check, separate full-proof PR, actual verdict, merge and public credit.",
+      "remaining_obstruction": "Candidate 5818 vs current main 6174 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/12591",
       "statement_merged": false,
       "prior_credit": "OEIS/source authorHinakoTsutsumi fixed-support characterization; A036878 one-prime family; unique factorization and infinitude of primes are standard.",
@@ -1252,6 +1404,26 @@
         "actual_lean_pass": false,
         "official_pr": null,
         "status": "independent inequality-chain compression; archived and read back; fresh exact Lean and permission hold"
+      },
+      "previous_obstruction_before_0524": "Statement registration PR12591 is actually open/unmerged. Await translation review and actual merge, then exact imported-target full-proof check, separate full-proof PR, actual verdict, merge and public credit.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "IMPROVEMENTS/oeis-a396949.single_inequality_chain_20261129.lean",
+        "candidate_blob": "d68a733d23bc7b7b223221b26dce861959d1257b",
+        "registered_statement_blob": "bd084254ff63108d2d7b58798d00a0610cb7e79f",
+        "current_main_blob": "452d29153e912b9119213e3be303fbf2aff3e077",
+        "candidate_chars": 5818,
+        "incumbent_chars": 6174,
+        "incumbent_pr": 16199,
+        "reduction_pct": 5.766115970197603,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_oeis_a396949",
+        "target": "OMA.disproof",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
       }
     },
     {
@@ -1276,7 +1448,7 @@
       "merged_and_credited": "not_confirmed",
       "statement_pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/12717",
       "statement_merged": false,
-      "remaining_obstruction": "Foreign incumbent and pending #41766 both numerically longer than independent archive; fresh exact-target Lean execution and legitimate submission permission unresolved.",
+      "remaining_obstruction": "Candidate 2775 vs current main 3421 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "public_statement_commit": "2656e92d6c5aa25c7c935e42de5c87182c226f13",
       "public_proof_commit": "8ac7d6949a7c982cdf6138c27974dca2450cdf68",
       "prior_credit": "BPP/source questions and crosspost, CC BY-SA4.0; standard floor-addition inequalities; independent root/runtime/algebra source and mathematical challenges.",
@@ -1340,6 +1512,26 @@
           "workflow_status": "in_progress",
           "archive_meets_threshold_against_candidate": true
         }
+      },
+      "previous_obstruction_before_0524": "Foreign incumbent and pending #41766 both numerically longer than independent archive; fresh exact-target Lean execution and legitimate submission permission unresolved.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "PROOFS_READY/mo-487180.proof.lean",
+        "candidate_blob": "14c5c9b08c2e0a51dcc78818686e64c2a1b5fcf7",
+        "registered_statement_blob": "4d1ed3a5095885562d3dee4d83d926906e4d6393",
+        "current_main_blob": "4c38462bf068e642b63f45e180e91b6e3bdc8f99",
+        "candidate_chars": 2775,
+        "incumbent_chars": 3421,
+        "incumbent_pr": 41766,
+        "reduction_pct": 18.8833674364221,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_mo_487180",
+        "target": "OMA.disproof",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
       }
     },
     {
@@ -1769,7 +1961,7 @@
       "proof_pr": null,
       "merged_and_credited": "not_confirmed",
       "official_full_proof_checker_verdict": "not_submitted",
-      "remaining_obstruction": "Archived proof 2086 vs current 3143, 33.63% shorter; existing imported-target fixture read back exactly, fresh checker execution and submission permission outstanding.",
+      "remaining_obstruction": "Candidate 2086 vs current main 3143 counted chars; exact statement and target static preflight passed. Fresh full kernel verification and legitimate PR permission remain outstanding.",
       "statement_merged_at": "2026-11-28T16:13:12Z",
       "statement_merge_commit": "bd331ccae2be0848f6908949f150768c891176d9",
       "registered_statement_blob": "9693c1e1cb2cb285b2ebfb3537ef8717e796fef6",
@@ -1807,6 +1999,26 @@
         "foreign_pending_pr": null,
         "verdict": "unobserved",
         "disposition": "fresh_exact_check_and_permission_hold"
+      },
+      "previous_obstruction_before_0524": "Archived proof 2086 vs current 3143, 33.63% shorter; existing imported-target fixture read back exactly, fresh checker execution and submission permission outstanding.",
+      "latest_exact_recovery_preflight": {
+        "date": "2026-11-29",
+        "run_label_utc": "05:24",
+        "path": "PROOFS_READY/oeis-a385478.proof.lean",
+        "candidate_blob": "36fb97bd350a2f551faaf87e74b8086ea2b0622e",
+        "registered_statement_blob": "9693c1e1cb2cb285b2ebfb3537ef8717e796fef6",
+        "current_main_blob": "0a4f56a72640ad5437d2d01099645296baa58aa1",
+        "candidate_chars": 2086,
+        "incumbent_chars": 3143,
+        "incumbent_pr": 35630,
+        "reduction_pct": 33.630289532293986,
+        "official_numeric_gate": true,
+        "statement_exact_bytes": true,
+        "import": "OMAStatements.S_oeis_a385478",
+        "target": "OMA.disproof",
+        "forbidden_lexical_tokens_found": [],
+        "actual_fresh_lean_execution": false,
+        "official_submission": null
       }
     }
   ],
@@ -1839,7 +2051,7 @@
   ],
   "interactive_leases_for_this_batch": "Both latest research/publication lanes MO309485 andA385478 actually DONE/releasedsubmittedHTTP200, see exactreceipt/times. Rootlatestinteractive lanes currently0active. This isNOTanowner-global count: scheduledworkersmayholdothers. HistoricalMO474release500 remains unconfirmed, no stale-token operation.",
   "pending_full_proof_submissions": 1,
-  "record_updated_utc": "2026-11-29T04:28:50Z",
+  "record_updated_utc": "2026-11-29T05:24:00Z",
   "prepared_full_proof_branches": 7,
   "proof_stage_claim_service": "Historical500claim failures preserved perrecord. Current normal registration claims forMO513259,A396949,MO487180,A181674 allreturnedactual200 andcompletedrealcoordination/release. Currentofficial503busy/nochangefallback exists andwastruthfullyusedforA068991;no inventedtokens, nooverride403/409/410. Full-proofstage awaitsactualregisteredtargets.",
   "official_full_proof_checker_acceptances": 5,
@@ -1914,7 +2126,7 @@
     "confirmed_original_discoveries": 0,
     "checkpoint": "HOURLY_2024_BACKLOG_ALL_REGISTERED_TARGETS_SETTLED.md",
     "checkpoint_commit": "fa85f005a19ad0900a0568b3309c720e65785ebb",
-    "note": "A079269 #54996 merged; own proof remains 13.51% shorter. New independent MO298064 candidate 642 vs 747 counted chars; all ten candidates require fresh exact Lean and permission.",
+    "note": "A390583 #56023 merged; independent candidate remains 6.65% shorter. A175784 #9618 closed unmerged. All ten exact-target static preflights passed; actual fresh Lean and permission remain outstanding.",
     "pending_shorter_competitor_hold": 0,
     "pr_permission_denial_hold": 0,
     "new_exact_check_permission_hold": 10,
@@ -1948,7 +2160,7 @@
       "date": "2026-11-29",
       "url": "https://lefttosolve.com/contributors",
       "handle": "con123-gif",
-      "rank": 186,
+      "rank": 209,
       "points": 242,
       "solved": 5,
       "refuted": 2,
@@ -1958,18 +2170,19 @@
     },
     "latest_reconciliation": {
       "date": "2026-11-29",
-      "time_utc": "04:28",
-      "ledger_commit": "1b07acac8389d29f722f130ab01a75f80cfc6d98",
+      "time_utc": "05:24",
+      "ledger_commit": "93aca16d859da5706a940a67dab386074e1044dd",
       "main_paths_rechecked": 37,
       "changed_main_paths": 1,
       "own_merges_reconfirmed": 7,
       "own_checker_acceptances": 6,
       "unsubmitted_potential_improvements": 10,
+      "static_exact_target_preflight_passes": 10,
       "new_own_submissions": 0,
       "fork_actions_suspension_confirmed": true,
       "fresh_all_state_slug_search_returned_known_results": true,
-      "merged_competitor_pr": 54996,
-      "new_candidate": "mo-298064",
+      "merged_competitor_pr": 56023,
+      "closed_unmerged_competitor_pr": 9618,
       "upstream_permission_lookup_http": 403
     }
   }
