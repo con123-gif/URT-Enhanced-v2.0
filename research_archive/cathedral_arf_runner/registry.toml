@@ -4542,3 +4542,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT positivity geometry lane; dynamic accepted-parent propagation"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-editor-paired-relative-20261129"
+question = "Editor RUN128: accepted paired C first height only, retain finite-fit and relative second-height proof of accepted dep96 endpoint. Exact original-type bridge, five proof-only transports, six-root constructor-inclusive audit, measure actual mask differences."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN128_EDITOR_PAIRED_RELATIVE_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT editor lane; accepted RUN127 local paired receipt and dynamic C supplier merge"
+claim = "independent"
