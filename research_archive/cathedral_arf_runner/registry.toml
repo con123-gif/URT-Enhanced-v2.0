@@ -4463,3 +4463,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/structure/2
 timeout_minutes = 320
 requested_by = "GPT URT structure lane; dynamic propagation of accepted pointwise trace"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-theta-spread-synth-20261129"
+question = "Theta RUN119: bounded typeclass replay of actual conditional spread; restore native maxSynthPendingDepth and raise synthesis heartbeat limit after RUN118 exact proposition recovery; retain exact-type and five-root audit."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN119_SPREAD_SYNTHESIS_BUDGET_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT theta lane; actual RUN118 first diagnostic"
+claim = "independent"
