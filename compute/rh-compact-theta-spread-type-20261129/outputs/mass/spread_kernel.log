@@ -1,0 +1,22 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:101:21: error: failed to synthesize
+  Module.Finite ℂ
+    ↥(comap (D.ramifyingOp Finset.univ)
+        (comap (↑D.columnCoords)
+          (comap
+            (LinearMap.rangeRestrict ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀) ∘ₗ
+              (MonoidHom.comp (D.principalRep (D.spaceY 0)) (MonoidHom.mk' (fun x x_1 => x x_1.fst x_1.snd) ⋯)) x✝ ∘ₗ
+                ↑Fits.poincareMap)
+            F)))
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/ThetaSpreadRun115.lean:121:0: error: THETA115 unexpected axiom Data.ramifiedColumns_fill_rows_of_mass_run115
+'Data.ramifiedColumns_fill_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.ramifiedColumns_fill_rows_of_mass_run115' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.ramifiedColumns_fill_rows_run115' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Data.finrank_rows_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.finrank_rows_ne_zero_run115' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

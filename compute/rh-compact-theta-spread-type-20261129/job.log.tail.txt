@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN118_SPREAD_NATIVE_TYPE_QUEUE.py", line 88, in <module>
+    main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN118_SPREAD_NATIVE_TYPE_QUEUE.py", line 85, in main
+    prior.main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN117_SPREAD_EXPLICIT_DOMAIN_QUEUE.py", line 163, in main
+    bootstrap.main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN114_REFERENCE_MASS_AUTHENTICATED_QUEUE.py", line 231, in main
+    exec(compiled, {"__file__":str(OUTER), "__name__":"__main__", "native_stage":native_stage})
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py", line 164, in <module>
+    # The immutable adapter validates every retained module and receipt,
+^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py", line 156, in main
+    require(subprocess.check_output(["git","rev-parse","HEAD"],cwd=repo,text=True).strip()==PIN,"wrong source pin")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN117_SPREAD_EXPLICIT_DOMAIN_QUEUE.py", line 154, in stage
+    return original_stage(root,out,env,w,art,redirected,state,save)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN114_REFERENCE_MASS_AUTHENTICATED_QUEUE.py", line 193, in native_stage
+    run("mass", [sys.executable, SELF, "--mass-inner", fresh,
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN117_SPREAD_EXPLICIT_DOMAIN_QUEUE.py", line 153, in redirected
+    return run(label,argv,cwd,seconds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py", line 125, in run
+    require(rc==0, "first failed phase: "+label)
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py", line 61, in require
+    raise RuntimeError(msg)
+RuntimeError: first failed phase: mass

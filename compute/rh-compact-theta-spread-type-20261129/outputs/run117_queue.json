@@ -1,0 +1,65 @@
+{
+  "scope": "theta spread and positivity, retained extended workspace",
+  "artifact_verified": true,
+  "native_verified": false,
+  "full_RH_replay": false,
+  "stages": {
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "fb0d69a4c7455dfe33a0c040ee616ed209f7daa762d95849d094947b1828f522"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "9ad6500141a6c5601b4cb44cfd0a08f12e4b9fefe7fe60b1ca6da051b2e208b3"
+    },
+    "restore_extended": {
+      "returncode": 0,
+      "log": "restore_extended.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "leaf_download": {
+      "returncode": 0,
+      "log": "leaf_download.log",
+      "log_sha256": "4323dfb54f61a61ab8e8a877d495991a1b67f0640bde82a3c9d4ca9357e25f01"
+    },
+    "leaf_recompile": {
+      "returncode": 0,
+      "log": "leaf_recompile.log",
+      "log_sha256": "de37cacda327361cdf808072ad9b2fdbd2650717de5fae5b7e3df3f1c81d58eb"
+    },
+    "mass": {
+      "returncode": 1,
+      "log": "mass.log",
+      "log_sha256": "65e5e5a814f0cc7a6a37a5c1e9656ceafde28223af1469b17057b1bfac2fc0c8"
+    }
+  },
+  "missing_original_modules": [],
+  "accepted_leaf_source_blob": "a8ea0f3e42fe99aabaa04e0cf675fcda8183e59e",
+  "prior_leaf_object_sha256": "09cfb2c1db343b5f6d5369927ac018c5745e9141b0e5266ae2144937c7fc15ce",
+  "fresh_leaf_checked": true,
+  "fresh_leaf_object_sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb",
+  "fresh_leaf_identical_bytes": false,
+  "error": "first failed phase: mass"
+}
