@@ -1,0 +1,11 @@
+DEP96_EDGE|Data.dep96_relative_C
+DEP96_EDGE|dep96_relative_star
+DEP96_EDGE|dep96_relative_primeError
+DEP96_EDGE|dep96_relative_right_half
+DEP96_EDGE|dep96_relative_zeta_line
+DEP96_LOCAL_TRANSPORT_OK
+'Data.dep96_relative_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dep96_relative_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dep96_relative_primeError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dep96_relative_right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dep96_relative_zeta_line' depends on axioms: [propext, Classical.choice, Quot.sound]
