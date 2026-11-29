@@ -1,0 +1,140 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTActualQMargin/URTActualQMargin.lean:107:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  D.HasLogLower (↑D.f * D.logB ^ 2 * (↑D.a / ↑p)) (?m.98 x✝)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTActualQMargin/URTActualQMargin.lean:107:16: error: could not synthesize default value for parameter 'e' using tactics
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTActualQMargin/URTActualQMargin.lean:107:16: error: `grind` failed
+case grind
+P : Parameters
+D : Data P
+p : ℕ
+h : p ∈ D.nonsplitPrimes
+h_1 : ¬0 < ?m.98 ⋯
+left : 10 ^ 12 * P.c ≤ Real.log D.logB
+left_1 : 100 * Real.log D.logB ≤ D.logX
+left_2 : 10 ^ 6 * D.logX ≤ D.logX₁
+left_3 : 10 ^ 6 * D.logX₁ ≤ D.logB
+right_3 : 6 * Real.log D.logX₁ ≤ Real.log D.logB
+left_4 : 64 ≤ P.c
+left_5 : ↑P.N₀ ≤ P.c
+left_6 : ↑P.d ≤ P.c
+right_6 : ↑P.N₀.totient ≤ P.c
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] p ∈ {x ∈ Finset.range ⌈rexp D.logX₁⌉₊ | Nat.Prime x ∧ ¬(chiK P.d) ↑x = 1}
+    [prop] ¬0 < ?m.98 ⋯
+    [prop] 10 ^ 12 * P.c ≤ Real.log D.logB
+    [prop] 100 * Real.log D.logB ≤ D.logX
+    [prop] 10 ^ 6 * D.logX ≤ D.logX₁
+    [prop] 10 ^ 6 * D.logX₁ ≤ D.logB
+    [prop] 6 * Real.log D.logX₁ ≤ Real.log D.logB
+    [prop] (p ∈ {x ∈ Finset.range ⌈rexp D.logX₁⌉₊ | Nat.Prime x ∧ ¬(chiK P.d) ↑x = 1}) =
+          (p ∈ Finset.range ⌈rexp D.logX₁⌉₊ ∧ Nat.Prime p ∧ ¬(chiK P.d) ↑p = 1)
+    [prop] 64 ≤ P.c
+    [prop] ↑P.N₀ ≤ P.c
+    [prop] ↑P.d ≤ P.c
+    [prop] ↑P.N₀.totient ≤ P.c
+    [prop] 0 ≤ ↑P.N₀
+    [prop] 0 ≤ ↑P.d
+    [prop] 0 ≤ ↑P.N₀.totient
+    [prop] 0 ≤ ↑P.N₀
+    [prop] 0 ≤ ↑P.d
+    [prop] 0 ≤ ↑P.N₀.totient
+    [prop] (p ∈ Finset.range ⌈rexp D.logX₁⌉₊) = (p + 1 ≤ ⌈rexp D.logX₁⌉₊)
+  [eqc] True propositions
+    [prop] 6 * Real.log D.logX₁ ≤ Real.log D.logB
+    [prop] 100 * Real.log D.logB ≤ D.logX
+    [prop] 10 ^ 6 * D.logX ≤ D.logX₁
+    [prop] 10 ^ 6 * D.logX₁ ≤ D.logB
+    [prop] 10 ^ 12 * P.c ≤ Real.log D.logB
+    [prop] p ∈ {x ∈ Finset.range ⌈rexp D.logX₁⌉₊ | Nat.Prime x ∧ ¬(chiK P.d) ↑x = 1}
+    [prop] Fact (Nat.Prime P.d)
+    [prop] Nat.Prime p
+    [prop] ¬(chiK P.d) ↑p = 1
+    [prop] Nat.Prime p ∧ ¬(chiK P.d) ↑p = 1
+    [prop] p ∈ Finset.range ⌈rexp D.logX₁⌉₊ ∧ Nat.Prime p ∧ ¬(chiK P.d) ↑p = 1
+    [prop] (p ∈ {x ∈ Finset.range ⌈rexp D.logX₁⌉₊ | Nat.Prime x ∧ ¬(chiK P.d) ↑x = 1}) =
+          (p ∈ Finset.range ⌈rexp D.logX₁⌉₊ ∧ Nat.Prime p ∧ ¬(chiK P.d) ↑p = 1)
+    [prop] ↑P.N₀.totient ≤ P.c
+    [prop] ↑P.N₀ ≤ P.c
+    [prop] ↑P.d ≤ P.c
+    [prop] 0 ≤ ↑P.N₀.totient
+    [prop] 0 ≤ ↑P.N₀
+    [prop] 0 ≤ ↑P.d
+    [prop] 64 ≤ P.c
+    [prop] p ∈ Finset.range ⌈rexp D.logX₁⌉₊
+    [prop] (p ∈ Finset.range ⌈rexp D.logX₁⌉₊) = (p + 1 ≤ ⌈rexp D.logX₁⌉₊)
+    [prop] p + 1 ≤ ⌈rexp D.logX₁⌉₊
+  [eqc] False propositions
+    [prop] 0 < ?m.98 ⋯
+    [prop] (chiK P.d) ↑p = 1
+  [ematch] E-matching patterns
+    [thm] Inclusion.IntervalDyadicReal.mem_iff_mem_map: [@Membership.mem `[ℝ] `[Inclusion.Interval
+           Dyadic] `[Inclusion.instMembershipOfToSet] #0 #1]
+    [thm] Finset.mem_filter: [@Membership.mem #4 (Finset _) _ (@Finset.filter _ #3 #2 #1) #0]
+    [thm] Finset.mem_range: [@Membership.mem `[ℕ] `[Finset ℕ] `[SetLike.instMembership] (Finset.range #1) #0]
+    [thm] Finset.ssubset_iff_subset_ne: [@LT.lt (Finset #2) _ #1 #0]
+    [thm] Set.ssubset_def: [@LT.lt _ _ #1 #0]
+    [thm] Multiset.notMem_zero: [@Membership.mem #1 _ _ (@OfNat.ofNat _ `[0] _) #0]
+    [thm] Multiset.mem_add: [@Membership.mem #3 _ _ (@HAdd.hAdd _ _ _ _ #1 #0) #2]
+    [thm] Finset.range_subset: [@LE.le `[Finset ℕ] `[Finset.instPartialOrder.toLE] (Finset.range #1) #0]
+    [thm] Finset.subset_iff: [@LE.le (Finset #2) _ #1 #0]
+    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
+    [thm] Nat.pow_pos: [@HPow.hPow `[ℕ] `[ℕ] `[ℕ] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[ℕ] `[ℕ] `[ℕ] `[instHPow] #2 #1]
+    [thm] Data.c_ge: [Parameters.c #0]
+    [thm] natCast_apply_eq_smul: [@DFunLike.coe #7 #6 _ #5 (@NatCast.natCast _ #4 #1) #0]
+    [thm] natCast_apply_eq_const: [@DFunLike.coe #8 #7 _ #5 (@NatCast.natCast _ #4 #1) #0]
+    [thm] smul_apply: [@DFunLike.coe #9 #8 _ #6 (@HSMul.hSMul #10 _ _ _ #1 #2) #0]
+    [thm] pow_apply: [@DFunLike.coe #9 #8 _ #6 (@HPow.hPow _ #10 _ _ #2 #1) #0]
+    [thm] pow_apply_eq_iterate: [@DFunLike.coe #8 #7 _ #6 (@HPow.hPow _ `[ℕ] _ _ #2 #1) #0]
+    [thm] mul_apply_eq_comp: [@DFunLike.coe #7 #6 _ #5 (@HMul.hMul _ _ _ _ #2 #1) #0]
+    [thm] add_apply: [@DFunLike.coe #9 #8 _ #6 (@HAdd.hAdd _ _ _ _ #2 #1) #0]
+    [thm] mul_apply: [@DFunLike.coe #9 #8 _ #6 (@HMul.hMul _ _ _ _ #2 #1) #0]
+    [thm] one_apply_eq_self: [@DFunLike.coe #5 #4 _ #3 (@OfNat.ofNat _ `[1] _) #0]
+    [thm] zero_apply: [@DFunLike.coe #7 #6 _ #4 (@OfNat.ofNat _ `[0] _) #0]
+    [thm] one_apply: [@DFunLike.coe #7 #6 _ #4 (@OfNat.ofNat _ `[1] _) #0]
+    [thm] map_zsmul: [@DFunLike.coe #7 #9 _ #6 #2 (@HSMul.hSMul `[ℤ] _ _ _ #1 #0)]
+    [thm] map_zpow: [@DFunLike.coe #7 #9 _ #6 #2 (@HPow.hPow _ `[ℤ] _ _ #1 #0)]
+    [thm] map_nsmul: [@DFunLike.coe #7 #9 _ #6 #2 (@HSMul.hSMul `[ℕ] _ _ _ #1 #0)]
+    [thm] map_pow: [@DFunLike.coe #7 #9 _ #6 #2 (@HPow.hPow _ `[ℕ] _ _ #1 #0)]
+    [thm] map_add: [@DFunLike.coe #7 #9 _ #4 #2 (@HAdd.hAdd _ _ _ _ #1 #0)]
+    [thm] map_mul: [@DFunLike.coe #7 #9 _ #4 #2 (@HMul.hMul _ _ _ _ #1 #0)]
+    [thm] map_zero: [@DFunLike.coe #5 #7 _ #2 #0 (@OfNat.ofNat _ `[0] _)]
+    [thm] map_one: [@DFunLike.coe #5 #7 _ #2 #0 (@OfNat.ofNat _ `[1] _)]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] p := 0
+    [assign] ⌈rexp D.logX₁⌉₊ := 1
+    [assign] P.N₀.totient := 11
+    [assign] P.N₀ := 7
+    [assign] P.d := 3
+    [assign] (chiK P.d) ↑p := 2
+  [linarith] Linarith assignment for `ℝ`
+    [assign] ?m.98 ⋯ := -1
+    [assign] P.c := 65
+    [assign] rexp D.logX₁ := 2
+    [assign] Real.log D.logB := 65000000000001
+    [assign] Real.log D.logX₁ := 10833333333332
+    [assign] D.logB := 6500000000000101000001000001
+    [assign] D.logX := 6500000000000101
+    [assign] D.logX₁ := 6500000000000101000001
+    [assign] 「10 ^ 6」 := 22
+    [assign] 「10 ^ 12」 := 9
+[grind] Diagnostics
+  [ematch] E-matching Diagnostics
+    [thm] Theorem Instance Count
+      [thm] Data.c_ge ↦ 1
+      [thm] Finset.mem_filter ↦ 1
+      [thm] Finset.mem_range ↦ 1
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTActualQMargin/URTActualQMargin.lean:102:62: error: unsolved goals
+P : Parameters
+D : Data P
+p : ℕ
+⊢ (if p < ⌈D.x₁⌉₊ ∧ Nat.Prime p ∧ ¬(chiK P.d) ↑p = 1 then D.loss p - D.gain p
+    else if p = D.N then 3 * (↑D.m * (↑D.f * D.b)) else 0) ≤
+    ↑⌊(if p < ⌈D.x₁⌉₊ ∧ Nat.Prime p ∧ ¬(chiK P.d) ↑p = 1 then 3 * D.loss p
+          else if p = D.N then 4 * (↑D.m * (↑D.f * D.b)) else 0) -
+          if p < ⌈D.x₁⌉₊ ∧ Nat.Prime p ∧ ¬(chiK P.d) ↑p = 1 then D.gain p else 0⌋
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTActualQMargin/URTActualQMargin.lean:111:0: error: ACTUAL_Q_MARGIN missing source suppliers
+'Data.audit_actual_prime_margin_from_source' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
