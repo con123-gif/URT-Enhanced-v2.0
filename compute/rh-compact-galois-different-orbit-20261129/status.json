@@ -1,0 +1,192 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: first failed phase: run92",
+  "returncode": 1,
+  "wall_s": 224.29,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN119_DIFFERENT_ORBIT_REPLAY.py\", line 88, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN119_DIFFERENT_ORBIT_REPLAY.py\", line 85, in main\n    q.main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN108_URT_NATIVE_ENDPOINT_JOIN.py\", line 174, in main\n    exec(outer,{\"__name__\":\"__main__\",\"__file__\":str(OUTER),\"JOIN_DRIVER\":Path(__file__).resolve()})\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 180, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 166, in main\n    run(\"run92\",[sys.executable,DRIVER,\"--artifact\",art,\"--compact-root\",root,\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 125, in run\n    require(rc==0, \"first failed phase: \"+label)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 61, in require\n    raise RuntimeError(msg)\nRuntimeError: first failed phase: run92\n",
+  "id": "rh-compact-galois-different-orbit-20261129",
+  "question": "Galois RUN119: joint replay of RUN117 orbit and RUN118 different membership with accepted RUN114/115 factor suppliers, seven-root dependency audit, no terminal replacement.",
+  "requested_by": "GPT Galois lane; shared dynamic URT factor orbit verification",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN119_DIFFERENT_ORBIT_REPLAY.py --out {out}",
+  "utc": "2026-11-29T05:46:13Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "c5ec7171040597367cbbc9d88f722cf835e76242",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46229733932",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 1406,
+      "sha256": "e78fc3ad2e259e6ed506c4d08818e0a5cf6818b7b743fda79e9395ce62a8ed24"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 704,
+      "sha256": "75d8fa3a72886163c1f1b29389e2cb028f589e3d2af3b54699e13c0cdf818187"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8068,
+      "sha256": "072a92840e781d13ab9a894c66a0439b9f652a5d13208df72c703eb1ab5c6657"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.lean",
+      "bytes": 14337,
+      "sha256": "716a223d2f68fd339a1109ca77d12e9655096d0a87db0084278a0094ad088be7"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.olean",
+      "bytes": 1095520,
+      "sha256": "43b73705c4daa31ccad233793dcd94a0df73ba09ad8f36633f325ea7e6d9bc93"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/GaloisDifferentContraction/GaloisDifferentContraction.lean",
+      "bytes": 7596,
+      "sha256": "f87fe1ab2c9f5f2db2e2cbaeb60fea96ffe3b1d6a7b53a0057da6e3db2179296"
+    },
+    {
+      "path": "run92/GaloisDifferentContraction/GaloisDifferentContraction.olean",
+      "bytes": 168776,
+      "sha256": "3be4b96705b8843c5aead0cf9e50dfdde6c396896382c7b66dbfba683987d5c8"
+    },
+    {
+      "path": "run92/GaloisDifferentContraction.log",
+      "bytes": 1587,
+      "sha256": "28aad388a877968b4aca666328cbe6363c490d7e05a08ba8d22365d325f2d182"
+    },
+    {
+      "path": "run92/GaloisDifferentFactorBound/GaloisDifferentFactorBound.lean",
+      "bytes": 9179,
+      "sha256": "1e50bf6aa16e70598f61a729931b6b8801fb079dcbd233187cf772b9e6596100"
+    },
+    {
+      "path": "run92/GaloisDifferentFactorBound/GaloisDifferentFactorBound.olean",
+      "bytes": 123712,
+      "sha256": "a87b9de57237395429512a085b05b9c2c1934e06377cded0a47fc03e59854fc0"
+    },
+    {
+      "path": "run92/GaloisDifferentFactorBound.log",
+      "bytes": 1698,
+      "sha256": "e43ef4a40e65db4956e0ef3caf8cfaaaf7fbf03997e810b910b4c96ca928bd85"
+    },
+    {
+      "path": "run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean",
+      "bytes": 10273,
+      "sha256": "d6eeb884b27897e63bde4f3cbb905792b17bbf23c58b787f7f3d24214c30e7f8"
+    },
+    {
+      "path": "run92/GaloisDifferentMembershipOrbit.log",
+      "bytes": 9250,
+      "sha256": "9740d42e86ddc23c37e8ddb4768155bbfd4210d9ccba6a1ef226f1dba0e530de"
+    },
+    {
+      "path": "run92/GaloisDifferentOrbit/GaloisDifferentOrbit.lean",
+      "bytes": 8766,
+      "sha256": "90ffc24bd47c8d03225ef0106d58a7083f4552b7f67aa7c79122d194f7bd8432"
+    },
+    {
+      "path": "run92/GaloisDifferentOrbit/GaloisDifferentOrbit.olean",
+      "bytes": 140192,
+      "sha256": "6250fca6ef7c4a3a9a49a61bd5a3448f233587a98de283527d49952a84634ab4"
+    },
+    {
+      "path": "run92/GaloisDifferentOrbit.log",
+      "bytes": 1005,
+      "sha256": "6052546ffd516099f547cd4f1d63781c6b305d79fdb739f2e50455df8fe4d878"
+    },
+    {
+      "path": "run92/extension_download.log",
+      "bytes": 1484,
+      "sha256": "369120133d66cb8ebb73f079fb7e159fee6b1e07fb30dc4834e10bce5ab9373c"
+    },
+    {
+      "path": "run92/extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "run92/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "00749043c30793f30f858f0467a5c34e3e6aca458267ba758dbf8a165e12d846"
+    },
+    {
+      "path": "run92/fresh_path_audit.json",
+      "bytes": 1801,
+      "sha256": "c327c69a0287f5fdec8e5a0e795eea391987afd1434a1f677a7c917c1ded8166"
+    },
+    {
+      "path": "run92/graph_permission_audit.json",
+      "bytes": 168,
+      "sha256": "76fc5315e9553941fccafa446ba3abac79103645d2fbfa3c5bde17300be7b33d"
+    },
+    {
+      "path": "run92/pre_extension_path_audit.json",
+      "bytes": 1801,
+      "sha256": "c327c69a0287f5fdec8e5a0e795eea391987afd1434a1f677a7c917c1ded8166"
+    },
+    {
+      "path": "run92/previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "run92/previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run92/run92_squared_star_results.json",
+      "bytes": 29763,
+      "sha256": "ded0f2953b37dd7f3fb02655b1928076d520644afb1e81a6aab29e441658ccd4"
+    },
+    {
+      "path": "run92.log",
+      "bytes": 1892,
+      "sha256": "00d25320bc8060dd975192034eeec4ceb4995f135272e7384b4549d2f0234407"
+    },
+    {
+      "path": "run94.json",
+      "bytes": 1612,
+      "sha256": "4fb33d9c9c4eaaa2fc63ec284ba62e1da478dfdf8b93aaef59a7a3589512dc82"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

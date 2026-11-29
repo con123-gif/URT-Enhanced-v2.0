@@ -1,0 +1,27 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentFactorBound/GaloisDifferentFactorBound.lean:129:6: warning: Overlapping instance parameters in `RHGaloisRun115.exists_different_count_lt_of_degree_notMem`:
+
+⚠️ `[IsDomain
+   A]` and `[IsDedekindDomain
+   A]` each imply `[Nontrivial A]`, `[IsLeftCancelMulZero A]`, and `[IsRightCancelMulZero A]`.
+💡️ Of these, `[IsDomain A]` may be removed.
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentFactorBound/GaloisDifferentFactorBound.lean:158:6: warning: Overlapping instance parameters in `RHGaloisRun115.different_count_lt_of_uniform`:
+
+⚠️ `[IsDomain
+   A]` and `[IsDedekindDomain
+   A]` each imply `[Nontrivial A]`, `[IsLeftCancelMulZero A]`, and `[IsRightCancelMulZero A]`.
+💡️ Of these, `[IsDomain A]` may be removed.
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+'RHGaloisRun115.exists_different_count_lt_of_degree_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHGaloisRun115.different_count_lt_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+RUN115_DIFFERENT_FACTOR_BOUND_GUARDS_OK

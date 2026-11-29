@@ -1,0 +1,143 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:109:25: error(lean.unknownIdentifier): Unknown identifier `A`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:110:39: error(lean.unknownIdentifier): Unknown identifier `A`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:113:23: error(lean.unknownIdentifier): Unknown identifier `A`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:113:65: error(lean.unknownIdentifier): Unknown identifier `A`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:102:6: warning: Overlapping instance parameters in `RHGaloisRun118.one_mem_transport`:
+
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:121:43: error: Invalid argument name `A` for function `RHGaloisRun118.one_mem_transport`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `K`: A̵K̲
+  • `L`: A̵L̲
+  • `σ`: A̵σ̲
+  • `x`: A̵x̲
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:126:39: error: Invalid argument name `A` for function `RHGaloisRun118.one_mem_transport`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `K`: A̵K̲
+  • `L`: A̵L̲
+  • `σ`: A̵σ̲
+  • `x`: A̵x̲
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:115:6: warning: Overlapping instance parameters in `RHGaloisRun118.dual_mem_transport`:
+
+⚠️ `[IsDomain
+   A]` and `[IsDedekindDomain
+   A]` each imply `[Nontrivial A]`, `[IsLeftCancelMulZero A]`, and `[IsRightCancelMulZero A]`.
+💡️ Of these, `[IsDomain A]` may be removed.
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:130:0: warning: automatically included section variable(s) unused in theorem `RHGaloisRun118.mem_different_iff_predicate`:
+  [IsDomain B]
+  [DecidableEq (Ideal B)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain B] [DecidableEq (Ideal B)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:130:6: warning: Overlapping instance parameters in `RHGaloisRun118.mem_different_iff_predicate`:
+
+⚠️ `[IsDomain
+   A]` and `[IsDedekindDomain
+   A]` each imply `[Nontrivial A]`, `[IsLeftCancelMulZero A]`, and `[IsRightCancelMulZero A]`.
+💡️ Of these, `[IsDomain A]` may be removed.
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:151:29: error: Invalid argument name `A` for function `RHGaloisRun118.one_mem_transport`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `K`: A̵K̲
+  • `L`: A̵L̲
+  • `σ`: A̵σ̲
+  • `x`: A̵x̲
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:156:29: error: Invalid argument name `A` for function `RHGaloisRun118.one_mem_transport`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `K`: A̵K̲
+  • `L`: A̵L̲
+  • `σ`: A̵σ̲
+  • `x`: A̵x̲
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:141:6: warning: Overlapping instance parameters in `RHGaloisRun118.different_mem_transport`:
+
+⚠️ `[IsDomain
+   A]` and `[IsDedekindDomain
+   A]` each imply `[Nontrivial A]`, `[IsLeftCancelMulZero A]`, and `[IsRightCancelMulZero A]`.
+💡️ Of these, `[IsDomain A]` may be removed.
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:158:6: warning: Overlapping instance parameters in `RHGaloisRun118.map_different_fixed`:
+
+⚠️ `[IsDomain
+   A]` and `[IsDedekindDomain
+   A]` each imply `[Nontrivial A]`, `[IsLeftCancelMulZero A]`, and `[IsRightCancelMulZero A]`.
+💡️ Of these, `[IsDomain A]` may be removed.
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:170:0: warning: automatically included section variable(s) unused in theorem `RHGaloisRun118.map_base_ideal_fixed`:
+  [IsDomain A]
+  [IsDomain B]
+  [IsFractionRing B L]
+  [FiniteDimensional K L]
+  [IsDedekindDomain A]
+  [IsDedekindDomain B]
+  [Module.IsTorsionFree A B]
+  [DecidableEq (Ideal B)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  A] [IsDomain
+  B] [IsFractionRing B
+  L] [FiniteDimensional K
+  L] [IsDedekindDomain A] [IsDedekindDomain B] [Module.IsTorsionFree A B] [DecidableEq (Ideal B)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:170:6: warning: Overlapping instance parameters in `RHGaloisRun118.map_base_ideal_fixed`:
+
+⚠️ `[IsDomain
+   A]` and `[IsDedekindDomain
+   A]` each imply `[Nontrivial A]`, `[IsLeftCancelMulZero A]`, and `[IsRightCancelMulZero A]`.
+💡️ Of these, `[IsDomain A]` may be removed.
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentMembershipOrbit/GaloisDifferentMembershipOrbit.lean:178:6: warning: Overlapping instance parameters in `RHGaloisRun118.actual_galois_factor_bound`:
+
+⚠️ `[IsDomain
+   A]` and `[IsDedekindDomain
+   A]` each imply `[Nontrivial A]`, `[IsLeftCancelMulZero A]`, and `[IsRightCancelMulZero A]`.
+💡️ Of these, `[IsDomain A]` may be removed.
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+'RHGaloisRun118.one_mem_transport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHGaloisRun118.dual_mem_transport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHGaloisRun118.mem_different_iff_predicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHGaloisRun118.different_mem_transport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHGaloisRun118.map_different_fixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RHGaloisRun118.map_base_ideal_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHGaloisRun118.actual_galois_factor_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
