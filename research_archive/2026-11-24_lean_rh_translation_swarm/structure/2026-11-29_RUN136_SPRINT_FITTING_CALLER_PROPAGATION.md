@@ -1,0 +1,53 @@
+# RUN136 — C1 direct Fitting cost: propagation into the newly replayed same-q terminal
+
+29 November 2026, URT lane, manager board 18:12 GMT blob 50947d6ebe5750ca135b72e4036347058aeb2e86. Status: SOURCE-MATCHED propagation map and actual receipt intake; direct Fitting proof Lean OPEN. Compact pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src; Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Continue RUN135 66645bacc1c052cc6856612ac39f8749518133ac and translator RUN138 220cac8ca5301c45ccce3ded886bc819ec16d77c. Mission, board, spine, ledger, protocol, AGENTS and five URT checkpoints read; original directive revisions also retrieved. Preserve RUN109, RUN119 and all prior evidence.
+
+## New actual receipt — no duplicate replay
+
+At 18:24:03 GMT the persisted status of parser continuation [46292558378](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46292558378) became pass, rc0, 1485.24 s (status blob 0113addfc38a85722c7e958cffa2fbde04e62dbb, source queue b511656899d77def3ffced2dd4119595d9565080). Directly read URTRun131RankStar.log blob 571b7f84026bdfa4ae156a4481dbf6d88d4448e1: four standard-three-axiom probes and RUN131_RANK_STAR_GUARDS_OK. Run132SameQTerminal.log blob e0ca7d2851969269a64eef8cd4882be6cbec0299: three transport markers, RUN132_SAME_Q_TERMINAL_GUARDS_OK, all three endpoint probes standard axioms. graph.log fc8a3cf2d0fb62e89177af13e5a008134888c6dc contains NATIVE_GRAPH_COMPLETE. API lists artifact 15323328748, digest sha256:b71a6ae7942d5ced305ce74505821122ad4a96e7b060971e611ce1bab7dc5c68, 72837999 bytes. Direct contents requests for root_audits.json, union_summary.json, audit-5.json and run132_terminal_delta.json returned 404; I did not download/hash the ZIP or independently authenticate its masks this run. Integration/audit own that work. RUN119 persisted rc0 reconfirmed, blob 9e0f7f8ddd15c7af360d72208e82dfc23bee423b. No local Lean execution or new dispatch.
+
+**Important actual-caller distinction:** archived integration/2026-11-28_URT_HYBRID_INDEX_JUNCTION.lean (3bdaf685073ebd25d5d6459452b4a500eadccb8e) uses the old RUN90 squared C. Do NOT follow that source as the new live path. The actual persisted parser-run URTHybridIndexJunction/URTHybridIndexJunction.lean blob 8c8c8495ed42d170533148ddcd30d2b9bbd4d0e9, lines 103,115,145–163, calls Data.finrank_rows_ne_zero_run122 and Data.editor128_paired_relative_C, with explicit type and direct-edge guards rejecting the old two suppliers. Actual log b510f4f8204d81f16e8c9aa50efcc0f9167eb00f prints both RUN132 supplier-type and direct-edge guards and four standard-three-axiom probes. Therefore the earlier paired-relative fit route is shared with the newly compiled nested-rank path. This is source/guard evidence, not a new constructor-inclusive extraction.
+
+## Single local mathematical replacement, two distinct contexts
+
+Reuse RUN138's reduced proof: for each invocation separately set E=O^n, L=Phi^{-1}(N), D=L.compatibleMaps bot, H=D intersect ev^{-1}(V), M=ann(H) in E. Since H <= ann(M), finite DVR dual length and relLength_comap give length(M/L) <= relLength(formsMod Phi z N p,V). A Smith basis for L <= M gives c=prod r_j with addVal(c)=length(M/L), and existing fittingIdeal.triangle transports the multiplier. No residue field finiteness or double-annihilator equality is required. Preserve full all-Psi test, p!=0 and Phi(pE) contained in N. At the actual block line 35 use V=.pi L_detector bot and original N, and line 46 use V=torsionBy O _ C and **new** N after triangle and constant-coefficient augmentation. Recompute L,D,H,M there. Native h3 combines both separate relative costs; no new multiplier or change to final b+(#I+#s)*v(C). Reuse translator's two remaining Smith length lemma interfaces rather than duplicate the proof. The direct proof may avoid Noetherian induction, but for body-only replacement retain the full original [IsNoetherianRing R] binder in a compatibility wrapper (even if unused); do not try replacing a constant by a theorem with fewer arguments. Same universe parameter order and full original type are mandatory.
+
+## Prepared source-only propagation table
+
+Each row is (actual old caller, provisional fresh caller suffix _run136, old supplier -> previous fresh supplier). Start only after translator's full-type cost replacement is accepted; each replacement changes **all** matching constant occurrences in the proof value, preserving levels, not types. A repeated call is not a new theorem: the two block calls instantiate the same theorem in different contexts, and the two finite-fit denominator branches also instantiate one theorem differently. No rewrite of q, family, trace ideal, prime triangle, budget, row or fit witness.
+
+| Actual caller | Supplier to replace |
+|---|---|
+| exists_mem_fittingIdeal_block | fittingIdeal.exists_cost_le_relLength -> fittingIdeal.exists_cost_le_relLength_run136 |
+| ribet_first_order | exists_mem_fittingIdeal_block -> exists_mem_fittingIdeal_block_run136 |
+| ribet_columns | ribet_first_order -> ribet_first_order_run136 |
+| denominatorLe_rowBudget | ribet_columns -> ribet_columns_run136 |
+| exists_isFitFamily_finite_fused_run92 | denominatorLe_rowBudget -> denominatorLe_rowBudget_run136 |
+| Data.editor128_paired_relative_C | exists_isFitFamily_finite_fused_run92 -> exists_isFitFamily_finite_fused_run92_run136 |
+| Data.urt_star_from_index_budget | Data.editor128_paired_relative_C -> Data.editor128_paired_relative_C_run136 |
+| Data.urt_hybrid_star_of_sets | Data.urt_star_from_index_budget -> Data.urt_star_from_index_budget_run136 |
+| Data.audit_same_q_hybrid_star | Data.urt_hybrid_star_of_sets -> Data.urt_hybrid_star_of_sets_run136 |
+| urt_run131_hybrid_star | Data.audit_same_q_hybrid_star -> Data.audit_same_q_hybrid_star_run136 |
+| run132_same_q_primeError | urt_run131_hybrid_star -> urt_run131_hybrid_star_run136 |
+| run132_same_q_right_half | run132_same_q_primeError -> run132_same_q_primeError_run136 |
+| run132_same_q_zeta_line | run132_same_q_right_half -> run132_same_q_right_half_run136 |
+
+For integration, use the existing run119Replace/run119CheckPairs / editor128 transport template, not another search engine. In the authenticated RUN132 environment, for each row check old/fresh supplier Meta.isDefEq and identical universe parameters, old caller is a theorem, old supplier present in proof value and absent from its type, fresh absent. Replace every matching Expr.const keeping levels, addDecl with original type and levels, read back exact value/type and compare expected used-constant set. Count actual occurrences if desired; two source calls do not prove multiplicity in kernel values. Reject missing direct edge or type-level dependency, inspect actual auxiliaries rather than guessing. Each row's standard-axiom guard and absence of old direct supplier must pass; audit transitive dependency for cycles, sorryAx and aliases. Preserve c2_exists_mFoldTwist_selmerLengthLe, fit_budget_finite_run92, Data.dep95_heightLe_volume_ratio_sq, Data.editor_paired_first_height_bridge, rank/prefix/tail suppliers. Keep original parent graphs. For old RUN119 as a control do not alter its star; the new path is the single same-q terminal, not a separate branch rewrite. Audit latest root masks and all new edges rather than claiming removal from the union. RUN135 proves generic induction helpers have other surviving consumers, so no generic induction retirement.
+
+## Executed source checks
+
+Connector fetched ten named blobs and checked exact returned blob IDs plus 27 literal anchors (37 positive checks); for each anchor also checked a nonexistent suffixed variant (27 negative string controls). All succeeded. This is reproducible static source checking, not native validation, no proof-search engine execution. Source pins and anchors:
+- RibetFirstOrder a05cb18d1ee62520f104d41361099db4b23cbe1f: both exists_cost_le_relLength calls, block at line 195 and h3 at line 52.
+- RibetElement 188eeb68d437bfa58bcc30042d4eee66c2111e18: refine (ribet_first_order and D.chosenGroupOrder ^ 3 * d.
+- DenominatorBound 5889d96fe1a6ad7926e0df09a7d183232f91c534: fun S _ hS ↦ ribet_columns hc hq hh tri S.
+- integration/2026-11-28_C1_FINITE_BUDGET_VERIFIED_SOURCE.lean 1fb1b9013462ff0a8124f81b16187d8dae5f3d2d: good and rank-one denominator calls (172,177), fused declaration (191), preserved new twist and finite budget (188–190).
+- specialists/proof_editor/RUN128_PAIRED_RELATIVE_TERMINAL.lean 405d3368b1fe7be586615a0213f93f5d65351f34: fit, paired first-height and relative-height guards (139–148).
+- persisted URTHybridIndexJunction 8c8c8495ed42d170533148ddcd30d2b9bbd4d0e9: paired C, positive row rank replacement, old supplier rejection.
+- integration/2026-11-28_URT_NESTED_HYBRID_FAMILY.lean d0efb13078a11f5c35c8b628ef73f6fbde023416: exact Data.urt_star_from_index_budget i big I index short (117).
+- audit/2026-11-29_SAME_Q_RANK_FAMILY_JUNCTION.lean f548f859c87069975ad2a2aeb07da7ecdfe00782: exact D.urt_hybrid_star_of_sets Y Z inc rY rZ size pref, same common q and prefix.
+- integration/2026-11-29_RUN131_DIRECT_FULL_RANK_STAR.lean f212a090edb0aef061f68467c6d680295f4ea5e5: audit_same_q_hybrid_star and urt_actual_nested_raw_ranks at 199–200.
+- persisted Run132SameQTerminal 6a9ebc2826461e4872943bdce294542e05809c4a: three explicit downstream substitutions.
+
+Adaptive update: after confirming new rank replay receipt, follow its real paired C junction rather than stale RUN90 or the obsolete older fit branch. After matching both denominator calls, choose one common exact-type substitution instead of independent variants. After reading the actual C/index guard, discard separate RUN119-star rewrite for current target. Recompute next resistance: translator's two Smith-length interfaces are the only new proof construction required by this proposed cost replacement; the thirteen downstream rows are checked transport candidates, not thirteen new mathematical obligations. Retain original generic induction consumers. No proof completion, actual deletion or O(N) general proof-search claim.
+
+RESUME HERE: translator supplies the complete original-type relative-cost replacement using the two Smith-length interfaces, then integration checks the first row (both block contexts) with the existing proof-only transport guard in the authenticated RUN132 workspace; continue down the table only after actual acceptance. Manager/editor may use the manuscript paragraph; audit owns actual latest artifact masks. All independent human A1–C3 gaps remain OPEN. No duplicate dispatch or canonical edit.
