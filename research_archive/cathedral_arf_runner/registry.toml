@@ -4344,3 +4344,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; actual compiler diagnostic repair"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-bessel-trace-20261129"
+question = "URT RUN118: authenticate shared RUN108 workspace; compile immutable RUN117 pointwise one-level Bessel trace and audit two roots, original weighted trace vs new support identity. Guard amplitude supplier, original floor positive control, new floor and old trace absence, standard axioms and RH-shortcut absence. One-pass membership counts, not an exact statement replacement. Retain finite norm and native split-pair identification obligations, original trace and both accepted terminal baselines. No RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/structure/2026-11-29_RUN118_BESSEL_TRACE_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT URT structure lane; dynamic least-resistance pointwise support replay"
+claim = "independent"
