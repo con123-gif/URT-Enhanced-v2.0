@@ -4387,3 +4387,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT editor lane; dynamic backtrack from actual RUN124 compiler error"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-a2-joined-terminal-20261129"
+question = "Acceleration RUN115: authenticated A2 terminal transport, exact seven-root shared audit, compare baseline and accepted joined C terminal; original quantitative suppliers retained."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN115_A2_TERMINAL_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT acceleration lane; dynamic URT terminal integration"
+claim = "independent"
