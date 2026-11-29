@@ -1,0 +1,18 @@
+PRUNED RHPruneUnused: 4 -> 2 binders; original bridge checked
+PRUNED RHPruneDependent: 3 -> 2 binders; original bridge checked
+NO_BINDER_REDUCTION RHPruneNoDrop
+ROOT_SCAN root=RHPruneUnusedReduced visited=1 values=1 noValue=0 axioms=0 missing=0 pending=0
+'RHPruneUnusedReduced' does not depend on any axioms
+'RHPruneUnusedReduced.original' does not depend on any axioms
+'RHPruneDependentReduced' does not depend on any axioms
+'RHPruneDependentReduced.original' does not depend on any axioms
+AXIOM Classical.choice
+AXIOM propext
+AXIOM Quot.sound
+ROOT_SCAN root=run120_bad_block visited=2000 values=1633 noValue=367 axioms=3 missing=0 pending=161
+NO_BINDER_REDUCTION run120_bad_block
+AXIOM Classical.choice
+AXIOM propext
+AXIOM Quot.sound
+ROOT_SCAN root=TwistingData.run120_rank_of_bad_block visited=2000 values=1747 noValue=253 axioms=3 missing=0 pending=235
+NO_BINDER_REDUCTION TwistingData.run120_rank_of_bad_block

@@ -1,0 +1,3 @@
+RUN120_BAD_BLOCK_GUARDS_OK
+'run120_bad_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistingData.run120_rank_of_bad_block' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,31 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:77:10: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dotProduct, Pi.single_apply, Matrix.col, mul_ite, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:77:25: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, Pi.single_apply, Matrix.col, mul_ite, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:77:37: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, dotProduct, Matrix.col, mul_ite, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run118Rank.lean:77:66: warning: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, dotProduct, Pi.single_apply, Matrix.col, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RUN118_NATIVE_RANK_GUARDS_OK
+'TwistingData.run118_rank_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistingData.run118_rank_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
