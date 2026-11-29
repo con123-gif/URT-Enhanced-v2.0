@@ -1,0 +1,41 @@
+# RUN136 positivity — weighted integral at the existing sparse carrier/isolation caller
+29 November 2026. Conditional manuscript-ready delta, not a new native theorem. Compact source lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Credit Alpöge, Sernau, Anthropic collaborators and Claude. Mission 0ff8999d0e5ed97c446c0e76828f76d4077c9502, manager board eb3684a266003a2a433cd52628975fdbcacf71bf (12:13 GMT), spine 930d93b23b50dac292954de5a3c00ddc0d4d6261, ledger 63a8715b6ceba2694ad165fb4a6d1adb30ecc938; five lightning checkpoints consulted. Assigned continuation of RUN135, no new fit choice or separate determinant variant.
+
+## Insert at integral_mul_holMinorsPi_le in RUN133 / live spine §4
+Let r=card n≥1, f=numInfPlaces E≥1, 2fr³≤m≤B, B≥10^13, with the native positive-first order, signs, dominant weights w,k at each infinite place, both holomorphic gaps ≥300m and |k_tau(i)|≤B. Here m is the sparse margin parameter nStar D at the carrier, not the m-fold twist. Let A:GInf E s→C be continuous with |A(h)|≤C maxOpNorm(h)^N for all h, 0≤N≤6m (natural exponent). At identity C≥0. All Haar measures are the actual ones in the caller and their native finite product. Put c=10r³, L=2 floor(B)+r, l_{k,tau}=2k_tau+twoRho(-o) and l_{w,tau}=2w_tau+twoRho(-o) with the all-roots predicate.
+
+The native HolomorphicChamber.dsCoeff_eq_holMinors identifies both local holomorphic minors with their discrete-series coefficients, with HasLargeGap(8m): the required strict numerical hypothesis 500r³+8m+r+1<300m follows from m≥2r³ and r≥1. In particular the gap is 500r³+8m, not merely 8m. The bound on twoRho gives |l_{k,tau}(i)|≤L. The weight w needs no magnitude bound. For the k coefficients put d_tau=formalDegree(l_{k,tau})>0 by the native square-integrability and nonzero-at-identity positivity lemma. By definition and product integration,
+    J=∫ |holMinorsPi(s,k,h)|² dh=prod_tau d_tau^(-1)>0.
+This is an exact identity, not an estimate using a Weyl dimension formula.
+
+For each h=(h_tau), put u_tau=||h_tau||op≥1 and choose a maximizing place a (finite nonempty set). Since c+N≤500r³+8m, the native coefficient decay bound applies at exponent c+N at a and c at all other places. Consequently
+    |A(h) holMinorsPi(s,w,h)|
+      ≤ C (max u_tau)^N prod_tau (2/u_tau)^(c+1_{tau=a}N)
+      = C 2^N J prod_tau [d_tau (2/u_tau)^c].
+The pointwise maximizing choice has disappeared from the right side; no need for measurable selection or an extra factor f. The exact degree product cancels before integration. Each local nonnegative factor is integrable by integral_tail_le (since c>8r²), with integral bounded by 8 [2000(r+L+1)^6]^(2r²) 2^c. Thus continuous A times the product of minors is integrable by domination by an integrable finite product, and
+    |∫ A holMinorsPi(s,w)| ≤ C J 2^(N+fc+3f) [2000(r+L+1)^6]^(2fr²).
+This uses no independent carrier or formal-degree estimate.
+
+Here r+L+1≤5B by r≤B and B≥1; 12fr²≤6m, 2fr²≤m, N+fc+3f≤25m/2. Write K0=2000² 5^12 2^25=32768000000000000000000 <10^26≤B². Then the scalar loss is bounded by
+    B^(12fr²) (2000² 5^12)^(fr²) 2^(N+fc+3f)
+      ≤ B^(6m) K0^(m/2) ≤ B^(7m).
+This proves precisely the weighted integral bound of the existing caller conditional on the named representation/measure inputs. It applies at N=0 (bounded K0 of RUN133, unrelated to the scalar K0 above) and at N=6m (sparse error and isolation); the same J and Haar measures appear throughout. In the manuscript denote the scalar constant K0 by K_num to avoid collision with the test function K0.
+
+## What remains in the local discrete-series tail
+Do not treat integral_tail_le as an unconditional consequence of mere coefficient decay. For a single native parameter l=l_{k,tau} set J_l=1/d_tau, K=2000(r+L+1)^6, u(g)=||g||op≥1. TailBounds.measure_ball_le_integral_dsCoeff with the identity homomorphism and square-integrable generator gives
+    vol{u≤R} ≤ 4 J_l K^(2r²) R^(4r²), R≥1.
+The layer-cake integral (Tonelli on the native Haar measure) is then elementary:
+    ∫ u^(-c) = ∫_1^∞ c R^(-c-1) vol{u≤R} dR
+        ≤ 4 J_l K^(2r²) c/(c-4r²)
+        ≤ 8 J_l K^(2r²).
+Here c>8r², and equality of the layer formula holds even with atoms because endpoints in the real R-integral have measure zero. Multiplying by d_tau 2^c cancels J_l exactly, giving the stated native tail and integrability. Keep the underlying covering/near-identity estimate (TailBounds.norm_dsCoeff_sub_le, half_le_norm_dsCoeff, measure_ball_le_integral_dsCoeff), square-integrability, holomorphic chamber model and PsiDecay.norm_dsCoeff_le_pow as scoped native inputs; no proof of those representation/covering results is claimed here. The scalar layer integral and the entire product assembly are reconstructed. RUN133 carrier reproduction and RUN132 isolation still need the precise holomorphic reproducing and circle-mean premises; all independent C2 arithmetic gaps stay OPEN.
+
+## Adaptive route, source evidence and actual execution
+Considered direct majorization of the maximal norm by a sum over places (would introduce f), an independent upper/lower comparison of formal degrees (would reopen representation theory), and absorbing the power at the maximizing place. Chose the latter; after exact cancellation the shared local tail and one scalar comparison were the only residuals. Reopened the actual tail and derived its layer step, retaining the one common covering supplier rather than inventing a new Haar volume model. Propagate the result to the existing N=0 and N=6m callers, same hypotheses. No mathematical dependencies retired; no native engine run or general linear proof discovery claim.
+
+Pinned sources actually retrieved: New/Rows/SparseThetaSum.lean 7c3ab33ebfb2e34b81e79db63a2decc029146d53 (integral_mul_holMinorsPi_le and isolation); New/Rows/NaturalFormNear.lean 2393479c4efe2c146f1251298992c00021cba4c8 (actual H, J, key); Lib/DiscreteSeries/FlenstedJensen/TailBounds.lean 3c13565c8bfecf91497747b0fe7cd7e39e50369c; PsiDecay.lean 2ca9efe4949fe0b10512153a3562daf2b97d2edf; RepresentationDefs.lean 94fea15fbc65ed74c2a44e83dda2cd423d39fbea; Lib/DiscreteSeries/Holomorphic/HolomorphicChamber.lean 40b0c1c4f678a012baee14defd3144bcd92299fd; Lib/DiscreteSeries/CuspKernel/SchurOrthogonality.lean 7be5411c2c4c3662db6f10be4c7fda7f63c27287; Lib/Adelic/QuotientMeasure/Packing.lean 498aaa596eb8176d0ee865c61f94e8391a478f7a. Exact BigInt regression executed: 2000n**2n*5n**12n*2n**25n < 10n**26n true; for r=1..8, f=1..4, m=2fr³, c=10r³, N=6m, all 32 boundary cases satisfy the six displayed integer gap, decay and exponent constraints. Reproduce by checking 500r³+8m+r+1<300m, c>8r², c+N≤500r³+8m, 12fr²≤6m, 2fr²≤m, 2(N+fc+3f)≤25m. These regressions do not establish the universal theorem; algebra above does so conditional on the model. No new Lean replay.
+
+## Shared actual receipt, not a new job
+Run 46260554004, state compute/rh-compact-run132-q-margin-prime-context-20261129/status.json blob 80bbace5b0dde5f8ce7d28d1065dd75a7eabfd4e, published 12:18:05 UTC, exit 1, 641.55s. URTActualQMargin.log ec4c41901300baf903b2233fb0af68b5cc6a964a now shows ACTUAL_Q_MARGIN_GUARDS_OK and standard three axioms; URTActualPrimeGauge.log d14e3748fd55483142541bf751f7ae56b8c3b6eb shows ACTUAL_PRIME_GAUGE_GUARDS_OK and both probes standard. URTActualTailBudget.log 24cb4dc210529968c425b54519c87fae298985fa fails at line 123:6, simplification of hj leaves the native nonsplit conditional on both sides, with sorryAx reported on the invalid declarations. Thus the margin obstruction has moved to the actual tail caller; neither failed tail nor terminal accepted. Inform manager/integration; do not launch duplicate replay. Frozen RUN109/RUN119 unchanged.
+
+HANDOFF: editor / manager / audit — insert the exact J identity, common majorant, scalar product bound and layer calculation into the existing C2 sparse approximation paragraph; retain the representation and covering primitives. RESUME HERE: subject to next manager board, follow the precise native IsHolOfWeight.integral_mul_conj_holMinorsPi / circle_mean_holMinorsPi at RUN132 isolation, showing how the same positive J cancels at its actual caller, without redoing weighted estimates or inventing a new carrier.
