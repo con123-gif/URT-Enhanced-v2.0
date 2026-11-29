@@ -1,0 +1,8 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCanonicalHybrid/URTCanonicalHybrid.lean:29:29: warning: Variable name `ι` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ι
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CANONICAL_HYBRID_GUARDS_OK
+'Data.urt_canonical_exponent_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]

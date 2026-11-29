@@ -1,0 +1,13 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run92Transport/Run92Transport.lean:160:27: warning: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Run92Transport/Run92Transport.lean:166:4: warning: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+RUN91_SIX_STATEMENT_AXIOM_AND_DIRECT_GUARDS_OK
+'Data.IsGoodDatum.kernelRun91_exists_move_markOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.IsGoodDatum.kernelRun91_gaugeLe_markOperator_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.IsGoodDatum.kernelRun91_gaugeLe_Bmu_of_isMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.IsGoodDatum.kernelRun91_gaugeLe_collisionSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.IsGoodDatum.kernelRun91_gaugeLe_pow_jetCeil_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.kernelRun91_exists_indexDvd_Bmu_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]

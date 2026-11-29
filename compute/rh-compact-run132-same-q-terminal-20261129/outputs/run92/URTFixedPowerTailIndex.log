@@ -1,0 +1,4 @@
+FIXED_POWER_TAIL_GUARDS_OK
+'urt_fixed_level_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_fixed_collision_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_indexLe_fixed_power_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

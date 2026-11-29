@@ -1,0 +1,2118 @@
+{
+  "full_RH_replay": false,
+  "human_assembly_verified": false,
+  "all_requested_checks_ok": false,
+  "new_Lean_execution": true,
+  "steps": {
+    "restore_original": {
+      "returncode": 0,
+      "seconds": 9.06,
+      "log": "restore_original.log"
+    },
+    "C2SquaredStarMinimal": {
+      "returncode": 0,
+      "seconds": 30.64,
+      "log": "C2SquaredStarMinimal.log",
+      "axioms": {
+        "c2_isAlgebraic_of_arch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "c2_heightLe_nonneg_arch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.integral_forms_long": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.run90_squared_witness_integral_forms_long": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run91_original_star_control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run91_squared_star_inequality": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "43b73705c4daa31ccad233793dcd94a0df73ba09ad8f36633f325ea7e6d9bc93"
+    },
+    "C1FiniteBudgetMinimal": {
+      "returncode": 0,
+      "seconds": 25.98,
+      "log": "C1FiniteBudgetMinimal.log",
+      "axioms": {
+        "RHGaloisRun92.finite_weighted_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RHGaloisRun92.finite_prime_weighted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RHGaloisRun92.log_le_half_of_two_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RHGaloisRun92.finite_prime_log_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fit_budget_finite_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exists_isFitFamily_finite_late_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exists_isFitFamily_finite_fused_run92": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "c2_exists_isFitFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "c319ea5cc5d7d8fb439d2f4c1390477c08bdd358b9103460d8d7f2072a5d3d96"
+    },
+    "C1FiniteFitSquaredStar": {
+      "returncode": 0,
+      "seconds": 5.88,
+      "log": "C1FiniteFitSquaredStar.log",
+      "axioms": {
+        "Data.run103_finite_integral_forms_long": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run103_finite_squared_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "401d6e4e12432434764015ebae69e4bdc8d04010526787f87656c1ce6900c2b7"
+    },
+    "URTNativeEndpointFallback": {
+      "returncode": 0,
+      "seconds": 12.8,
+      "log": "URTNativeEndpointFallback.log",
+      "axioms": {
+        "urt_native_primeError": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_native_right_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_native_reflection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_native_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "6f6a1920cf2fcab69d1668369eeb7826f2eb2f6aa166120f11338a67bb42ed9d"
+    },
+    "URTDirectChainNonzero": {
+      "returncode": 0,
+      "seconds": 7.43,
+      "log": "URTDirectChainNonzero.log",
+      "axioms": {
+        "Data.urt_chain_volume_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_direct_nonzero_integral_forms_long": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "08a927e7d2748c2f1783b8c8287f091d7cfb55cf59d8370f2ab09449e09ffde4"
+    },
+    "URTNonzeroTerminalTransport": {
+      "returncode": 0,
+      "seconds": 6.18,
+      "log": "URTNonzeroTerminalTransport.log",
+      "axioms": {
+        "urt_nonzero_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_nonzero_primeError": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_nonzero_right_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_nonzero_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "c616c3d98d3c1d2fac8c2243f8fe965a310ed85ecfdd9c64602ac3dcc8cd98e0"
+    },
+    "URTFiniteNonzeroTerminal": {
+      "returncode": 0,
+      "seconds": 6.33,
+      "log": "URTFiniteNonzeroTerminal.log",
+      "axioms": {
+        "Data.urt_finite_nonzero_C": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_finite_nonzero_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_finite_nonzero_primeError": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_finite_nonzero_right_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_finite_nonzero_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "15c3cb04f0000675f6ffd26f4c36d3981430dfd5bb216e5373c7c9c9bafc4926"
+    },
+    "Dep94DirectRelativeChainHeight": {
+      "returncode": 0,
+      "seconds": 32.9,
+      "log": "Dep94DirectRelativeChainHeight.log",
+      "axioms": {
+        "Data.dep94_split_volume_factor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.dep94_relative_height_consumer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "9b0cd295d9a43ed2abc42ccb4e888cf08868afb1a6705ccd5c09538246940a2e"
+    },
+    "Dep95RelativeHeightLocalUnit": {
+      "returncode": 0,
+      "seconds": 8.69,
+      "log": "Dep95RelativeHeightLocalUnit.log",
+      "axioms": {
+        "dep95_ratio_cancel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.dep95_heightLe_volume_ratio_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "00e333cf42e08fbd67cd7d3f8a7a52c52b7ff91f311d677123fa9270946581b0"
+    },
+    "Dep96RelativeTerminalTransport": {
+      "returncode": 0,
+      "seconds": 6.68,
+      "log": "Dep96RelativeTerminalTransport.log",
+      "axioms": {
+        "Data.dep96_relative_C": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "dep96_relative_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "dep96_relative_primeError": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "dep96_relative_right_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "dep96_relative_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "e2be92287f2bc1009472738591d9d927380096dc53a684fb8a433907cc23a50a"
+    },
+    "Run113ZeroPowerA2": {
+      "returncode": 0,
+      "seconds": 25.88,
+      "log": "Run113ZeroPowerA2.log",
+      "axioms": {
+        "PolyRep.run111_ext_weylEval_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run111_span_isShort_eq_top": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.run111_span_short_ramifiedColumns": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.run111_short_forms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "035960e202d3b17fb16600b708065e7a7ff12375d4f87c6c96646b3c3e5209a6"
+    },
+    "Run114A2JoinedTerminal": {
+      "returncode": 0,
+      "seconds": 6.78,
+      "log": "Run114A2JoinedTerminal.log",
+      "axioms": {
+        "Data.run114_a2_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run114_a2_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run114_a2_primeError": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run114_a2_right_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run114_a2_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "69c606a7a59974aba854008b66ca6f437f047e0722500b6aea1d6452bb6eba60"
+    },
+    "Run116A2RelativeJoin": {
+      "returncode": 0,
+      "seconds": 7.08,
+      "log": "Run116A2RelativeJoin.log",
+      "axioms": {
+        "run116_a2_relative_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run116_a2_relative_primeError": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run116_a2_relative_right_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run116_a2_relative_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "0a9f6b28ed4df109946cd8479151edb4c335ca40b1c989be8ce3c63951f2a53b"
+    },
+    "Run121RawToFits": {
+      "returncode": 0,
+      "seconds": 54.55,
+      "log": "Run121RawToFits.log",
+      "axioms": {
+        "Filling.raw_linkEnergy_fixingSet_run110": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Filling.energy_fixingSet_le_run110": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Filling.sum_le_of_positive_type_run110": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Filling.Fits.exists_translate_finrank_comap_le_run110": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "c5fbc5860d1a509a9a74bc91ec9cc4ef76e23b307c3afe2585ecf801ac058d98"
+    },
+    "Run122B4Enough": {
+      "returncode": 0,
+      "seconds": 22.27,
+      "log": "Run122B4Enough.log",
+      "axioms": {
+        "Data.ramifiedColumns_fill_rows_run122": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.finrank_rows_ne_zero_run122": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.enough_forms_run122": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "2e29b6dac8a00a1316e32637f5b3166476cea7744dc312cabafb9a1eee3e4381"
+    },
+    "Run124B4Star": {
+      "returncode": 0,
+      "seconds": 7.13,
+      "log": "Run124B4Star.log",
+      "axioms": {
+        "Data.exists_family_covolumeSq_le_run124": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run124_b4_squared_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "797f795867837cc779a2d9c9c6bed792624d04e67b1ca30bfd6799e19dd98a64"
+    },
+    "Run126B4A2RelativeJoin": {
+      "returncode": 0,
+      "seconds": 7.28,
+      "log": "Run126B4A2RelativeJoin.log",
+      "axioms": {
+        "Data.run126_a2_b4_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run126_a2_b4_relative_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run126_a2_b4_relative_primeError": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run126_a2_b4_relative_right_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run126_a2_b4_relative_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "a7bd202310d20ce553b692a5e251fea069d0fa847ca14e1a52331385b4d7f67a"
+    },
+    "Run118B4AuditUmbrella": {
+      "returncode": 0,
+      "seconds": 7.18,
+      "log": "Run118B4AuditUmbrella.log",
+      "axioms": {
+        "urt_native_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_finite_nonzero_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run114_a2_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "dep96_relative_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run116_a2_relative_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run124_b4_squared_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run126_a2_b4_relative_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "732a424080227c7130e5399944ea3db2e5a2b240ea11639a540bade60299fb58"
+    },
+    "EditorSignedEventualDeterminant": {
+      "returncode": 0,
+      "seconds": 22.72,
+      "log": "EditorSignedEventualDeterminant.log",
+      "axioms": {
+        "editor_one_determinant_eventual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.editor_eventual_integral_forms_long_original_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "4b127e0e8d4b7df426f864d93a05cba528b2b55ba064feea4a023d35c50d1279"
+    },
+    "EditorJointFitPairedDeterminant": {
+      "returncode": 0,
+      "seconds": 18.31,
+      "log": "EditorJointFitPairedDeterminant.log",
+      "axioms": {
+        "Data.editor_fit_integral_forms_long_original_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "9ae28258de799b934d6fd0dfc991b30bc8c5f0eafff90ac574aa6bce6b3569df"
+    },
+    "EditorPairedDeterminantLocalLimit": {
+      "returncode": 0,
+      "seconds": 11.09,
+      "log": "EditorPairedDeterminantLocalLimit.log",
+      "axioms": {
+        "editor_one_determinant_paired_eventual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "editor_one_determinant_paired_uniform_eventual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "fd9ad660bce2a6d4e94500b57a70df55adb5c5742224ec041211111076189644"
+    },
+    "EditorPairedFitLongFormsCaller": {
+      "returncode": 0,
+      "seconds": 28.29,
+      "log": "EditorPairedFitLongFormsCaller.log",
+      "axioms": {
+        "Data.editor_paired_fit_integral_forms_long_original_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "ad6d8f94cefe66fb0a42869298801be7f121d9cbb0d64cf42cf38489efa4bd13"
+    },
+    "Editor128PairedRelativeTerminal": {
+      "returncode": 0,
+      "seconds": 8.04,
+      "log": "Editor128PairedRelativeTerminal.log",
+      "axioms": {
+        "Data.editor_paired_first_height_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.editor128_paired_relative_C": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "editor128_paired_relative_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "editor128_paired_relative_primeError": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "editor128_paired_relative_right_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "editor128_paired_relative_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "0a4bd0ca76c798c589cf7fa070d5f059d8a883eec82fa15fa6b826208b8ab19b"
+    },
+    "Run119ConfluentA2B4PairedC": {
+      "returncode": 0,
+      "seconds": 7.78,
+      "log": "Run119ConfluentA2B4PairedC.log",
+      "axioms": {
+        "run119_a2_b4_paired_relative_star": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run119_a2_b4_paired_relative_primeError": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run119_a2_b4_paired_relative_right_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "run119_a2_b4_paired_relative_zeta_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "4b9b043c7b6e1c0c0f520c45c17edc2115a73d0c02a8ca957e1a19e18ec043dc"
+    },
+    "Run90Jet": {
+      "returncode": 0,
+      "seconds": 33.4,
+      "log": "Run90Jet.log",
+      "axioms": {
+        "Parameters.kernelRun90_jet_core": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.IsGoodDatum.kernelRun90_gaugeLe_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "56b14e1398fb85f5cde20423a792f53d1197ba5d40d13ba043fb38e9182166dc"
+    },
+    "Run92Transport": {
+      "returncode": 0,
+      "seconds": 41.17,
+      "log": "Run92Transport.log",
+      "axioms": {
+        "Data.kernelRun91_exists_indexDvd_Bmu_divisible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "40c12425a31d536e02e74dfa602d99ec9e2bb4af355764f1dbc4ca493dff8dec"
+    },
+    "URTHybridIndexJunction": {
+      "returncode": 0,
+      "seconds": 17.21,
+      "log": "URTHybridIndexJunction.log",
+      "axioms": {
+        "Data.urt_indexLe_join": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_indexLe_scalar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "7f2d902b85100f3b7004378a94492c2c917eb129d305769eb0f4dc5cf2718cad"
+    },
+    "URTCommonQNormalizationTransport": {
+      "returncode": 0,
+      "seconds": 19.72,
+      "log": "URTCommonQNormalizationTransport.log",
+      "axioms": {
+        "Data.urt_short_forms_common_q": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_short_forms_original_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_scaled_projectedPoincare_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "06dd192aaeb241919182f063cb95b4e71cacc05bb450481a006c39dfd84343bb"
+    },
+    "URTFixedPowerTailIndex": {
+      "returncode": 0,
+      "seconds": 8.63,
+      "log": "URTFixedPowerTailIndex.log",
+      "axioms": {
+        "urt_fixed_level_margin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "urt_fixed_collision_margin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_indexLe_fixed_power_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "a6d94b8abf0c53aa894ef11bb80acccc43f8ee410ee227d5379f39e68967fe22"
+    },
+    "URTCommonQFixedTailHybrid": {
+      "returncode": 0,
+      "seconds": 11.09,
+      "log": "URTCommonQFixedTailHybrid.log",
+      "axioms": {
+        "Data.audit_scaled_first_q_row": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.audit_scaled_first_q_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_indexLe_scaled_first_hybrid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "571de96f2caf9552034a5bdcff57b5d606a3dff70def3089fc0a3e48bec4c3b0"
+    },
+    "URTCommonQSplit": {
+      "returncode": 0,
+      "seconds": 19.31,
+      "log": "URTCommonQSplit.log",
+      "axioms": {
+        "Data.audit_common_q_short_only": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.audit_common_q_prefix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.audit_common_q_rejoin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "ab4eb3fc106afce91682329e6fff6b4ea0483e0ec633a52ab2498d2dbf28e54a"
+    },
+    "URTCanonicalPrimeExponent": {
+      "returncode": 0,
+      "seconds": 8.79,
+      "log": "URTCanonicalPrimeExponent.log",
+      "axioms": {
+        "audit_native_exponent_cases": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "audit_q_exponent_margin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.audit_scaled_first_tail_of_exponents": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "0350bbfc974d4f0fda53c085e6fcc03df0c4ccb9182ea1dadec23045b9e54ace"
+    },
+    "URTCanonicalHybrid": {
+      "returncode": 0,
+      "seconds": 8.73,
+      "log": "URTCanonicalHybrid.log",
+      "axioms": {
+        "Data.urt_canonical_exponent_hybrid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "4f209e300ff394719ffd8cec55ff403126a047f350200f7f13fe5561e7228af0"
+    },
+    "URTLevelScalarNormRepair": {
+      "returncode": 0,
+      "seconds": 27.84,
+      "log": "URTLevelScalarNormRepair.log",
+      "axioms": {
+        "Data.urt_tableau_weight_sum_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_scalar_diag_gauge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_scalar_diag_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_fourier_integral_move": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Data.urt_fourier_scalar_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "axiom_audit_ok": true,
+      "guard_observed": true,
+      "object_sha256": "d7782ed998f4e4d4e8d53dba0658770cd4d4c559a69e7bb22649437ff3c0a33d"
+    },
+    "URTLevelDirection": {
+      "returncode": 124,
+      "seconds": 3600.25,
+      "log": "URTLevelDirection.log"
+    }
+  },
+  "input_manifest": {
+    "pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "cache_sha": "63bbe26668b47f81149ef5f5e06033168489076b68eb22509fa40bcc518a9603",
+    "cache_bytes": 792898966,
+    "base_source": "aba46120ca4118decd864f817b51bcca2bc31c19",
+    "base_module": {
+      "name": "C2Combined",
+      "artifacts": [
+        {
+          "name": "C2Combined.olean",
+          "bytes": 11035600,
+          "sha256": "4ef847efc76e509f2e1f581b38a73cc76e8c31085a031eabf68d97b09ad6c46a"
+        }
+      ]
+    },
+    "chain": [
+      {
+        "source_blob": "1b945d4df64ade81cb8ccf5f345a52668afc5f7a",
+        "compiled_module": {
+          "name": "C2StandardExchange",
+          "artifacts": [
+            {
+              "name": "C2StandardExchange.olean",
+              "bytes": 640504,
+              "sha256": "9f4256154fcef86ce5f586bcfe41b6c23a1ea741f1d75d321062beb7a82108a8"
+            }
+          ]
+        },
+        "checked_interface_dependencies": []
+      },
+      {
+        "source_blob": "052a8d386b6573cac924804cbc7640a34957b045",
+        "compiled_module": {
+          "name": "C2DeterminantLift",
+          "artifacts": [
+            {
+              "name": "C2DeterminantLift.olean",
+              "bytes": 186912,
+              "sha256": "c01028a6552e518437792dd9b0a6b2778d9cba80bceca79745093f110b2bdd1d"
+            }
+          ]
+        },
+        "checked_interface_dependencies": []
+      },
+      {
+        "source_blob": "acefc3125d97bd02906c555c35e46722d6a31a6b",
+        "compiled_module": {
+          "name": "C2DeterminantExchange",
+          "artifacts": [
+            {
+              "name": "C2DeterminantExchange.olean",
+              "bytes": 1098992,
+              "sha256": "d81b5d903e8894c3d357e538efe0b510f5a45d0898e4be698b70bd045655f28a"
+            }
+          ]
+        },
+        "checked_interface_dependencies": [
+          {
+            "source_blob": "1b945d4df64ade81cb8ccf5f345a52668afc5f7a",
+            "module": {
+              "name": "C2StandardExchange",
+              "artifacts": [
+                {
+                  "name": "C2StandardExchange.olean",
+                  "bytes": 640504,
+                  "sha256": "9f4256154fcef86ce5f586bcfe41b6c23a1ea741f1d75d321062beb7a82108a8"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "052a8d386b6573cac924804cbc7640a34957b045",
+            "module": {
+              "name": "C2DeterminantLift",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantLift.olean",
+                  "bytes": 186912,
+                  "sha256": "c01028a6552e518437792dd9b0a6b2778d9cba80bceca79745093f110b2bdd1d"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "source_blob": "45fc666e330b42e0c38605f22e190748168e3a9d",
+        "compiled_module": {
+          "name": "C2RealMatchingStandard",
+          "artifacts": [
+            {
+              "name": "C2RealMatchingStandard.olean",
+              "bytes": 236832,
+              "sha256": "9876af8036a8b57c3c059e9132b741a5034ebf73bda85def79a66e6886dc77af"
+            }
+          ]
+        },
+        "checked_interface_dependencies": []
+      },
+      {
+        "source_blob": "67473a75e141e04e3bed87f97e57cb5979c7bce1",
+        "compiled_module": {
+          "name": "C2DeterminantClassSum",
+          "artifacts": [
+            {
+              "name": "C2DeterminantClassSum.olean",
+              "bytes": 2026936,
+              "sha256": "15b315021a15c21c085511f70e95da388b1212219a27eac965a99e841770f53c"
+            }
+          ]
+        },
+        "checked_interface_dependencies": [
+          {
+            "source_blob": "1b945d4df64ade81cb8ccf5f345a52668afc5f7a",
+            "module": {
+              "name": "C2StandardExchange",
+              "artifacts": [
+                {
+                  "name": "C2StandardExchange.olean",
+                  "bytes": 640504,
+                  "sha256": "9f4256154fcef86ce5f586bcfe41b6c23a1ea741f1d75d321062beb7a82108a8"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "052a8d386b6573cac924804cbc7640a34957b045",
+            "module": {
+              "name": "C2DeterminantLift",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantLift.olean",
+                  "bytes": 186912,
+                  "sha256": "c01028a6552e518437792dd9b0a6b2778d9cba80bceca79745093f110b2bdd1d"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "acefc3125d97bd02906c555c35e46722d6a31a6b",
+            "module": {
+              "name": "C2DeterminantExchange",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantExchange.olean",
+                  "bytes": 1098992,
+                  "sha256": "d81b5d903e8894c3d357e538efe0b510f5a45d0898e4be698b70bd045655f28a"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "45fc666e330b42e0c38605f22e190748168e3a9d",
+            "module": {
+              "name": "C2RealMatchingStandard",
+              "artifacts": [
+                {
+                  "name": "C2RealMatchingStandard.olean",
+                  "bytes": 236832,
+                  "sha256": "9876af8036a8b57c3c059e9132b741a5034ebf73bda85def79a66e6886dc77af"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "source_blob": "5083aea866074ba1e52b025342752df605581c78",
+        "compiled_module": {
+          "name": "C2DeterminantCarrierTransport",
+          "artifacts": [
+            {
+              "name": "C2DeterminantCarrierTransport.olean",
+              "bytes": 1493520,
+              "sha256": "57f51647df44c31eebb6e9e04a1264e1eeceba15c556657db6e13210b753bf01"
+            }
+          ]
+        },
+        "checked_interface_dependencies": [
+          {
+            "source_blob": "1b945d4df64ade81cb8ccf5f345a52668afc5f7a",
+            "module": {
+              "name": "C2StandardExchange",
+              "artifacts": [
+                {
+                  "name": "C2StandardExchange.olean",
+                  "bytes": 640504,
+                  "sha256": "9f4256154fcef86ce5f586bcfe41b6c23a1ea741f1d75d321062beb7a82108a8"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "052a8d386b6573cac924804cbc7640a34957b045",
+            "module": {
+              "name": "C2DeterminantLift",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantLift.olean",
+                  "bytes": 186912,
+                  "sha256": "c01028a6552e518437792dd9b0a6b2778d9cba80bceca79745093f110b2bdd1d"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "acefc3125d97bd02906c555c35e46722d6a31a6b",
+            "module": {
+              "name": "C2DeterminantExchange",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantExchange.olean",
+                  "bytes": 1098992,
+                  "sha256": "d81b5d903e8894c3d357e538efe0b510f5a45d0898e4be698b70bd045655f28a"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "45fc666e330b42e0c38605f22e190748168e3a9d",
+            "module": {
+              "name": "C2RealMatchingStandard",
+              "artifacts": [
+                {
+                  "name": "C2RealMatchingStandard.olean",
+                  "bytes": 236832,
+                  "sha256": "9876af8036a8b57c3c059e9132b741a5034ebf73bda85def79a66e6886dc77af"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "67473a75e141e04e3bed87f97e57cb5979c7bce1",
+            "module": {
+              "name": "C2DeterminantClassSum",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantClassSum.olean",
+                  "bytes": 2026936,
+                  "sha256": "15b315021a15c21c085511f70e95da388b1212219a27eac965a99e841770f53c"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "source_blob": "2bc7219f8db7e72f6cff11b4ac29c2f9a84ce261",
+        "compiled_module": {
+          "name": "C2DeterminantFixedLine",
+          "artifacts": [
+            {
+              "name": "C2DeterminantFixedLine.olean",
+              "bytes": 197656,
+              "sha256": "5f5a44c5bb1f0c50ab6aa36c909a03505e2f5df4c6b72b6a3fb8b3f7e1979d78"
+            }
+          ]
+        },
+        "checked_interface_dependencies": []
+      },
+      {
+        "source_blob": "3f9228248dd81112be16a0f6e1b79170715683f0",
+        "compiled_module": {
+          "name": "C2DeterminantWeilAction",
+          "artifacts": [
+            {
+              "name": "C2DeterminantWeilAction.olean",
+              "bytes": 236656,
+              "sha256": "a7e17fe3ad75baa522dac169a9304c101dbcbfa840692a4e800d4627f073f04e"
+            }
+          ]
+        },
+        "checked_interface_dependencies": []
+      },
+      {
+        "source_blob": "e70b65e517b843ab4f1ce6e438879e80463db998",
+        "compiled_module": {
+          "name": "C2DeterminantContinuousLine",
+          "artifacts": [
+            {
+              "name": "C2DeterminantContinuousLine.olean",
+              "bytes": 280968,
+              "sha256": "224a7d4afd34c960c3f7ecefdf930598bf6f08148b76acc4e646da2c25e587d1"
+            }
+          ]
+        },
+        "checked_interface_dependencies": [
+          {
+            "source_blob": "2bc7219f8db7e72f6cff11b4ac29c2f9a84ce261",
+            "module": {
+              "name": "C2DeterminantFixedLine",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantFixedLine.olean",
+                  "bytes": 197656,
+                  "sha256": "5f5a44c5bb1f0c50ab6aa36c909a03505e2f5df4c6b72b6a3fb8b3f7e1979d78"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "3f9228248dd81112be16a0f6e1b79170715683f0",
+            "module": {
+              "name": "C2DeterminantWeilAction",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantWeilAction.olean",
+                  "bytes": 236656,
+                  "sha256": "a7e17fe3ad75baa522dac169a9304c101dbcbfa840692a4e800d4627f073f04e"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "source_blob": "aaec88856a302d40e1e501395da463f7a0f28d50",
+        "compiled_module": {
+          "name": "C2DirectRealMatching",
+          "artifacts": [
+            {
+              "name": "C2DirectRealMatching.olean",
+              "bytes": 286704,
+              "sha256": "4c0b38b80b84ded660285c4f8b7a8fef9fb7c2d22f46ebe68ef6674b6d06fe6b"
+            }
+          ]
+        },
+        "checked_interface_dependencies": [
+          {
+            "source_blob": "2bc7219f8db7e72f6cff11b4ac29c2f9a84ce261",
+            "module": {
+              "name": "C2DeterminantFixedLine",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantFixedLine.olean",
+                  "bytes": 197656,
+                  "sha256": "5f5a44c5bb1f0c50ab6aa36c909a03505e2f5df4c6b72b6a3fb8b3f7e1979d78"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "3f9228248dd81112be16a0f6e1b79170715683f0",
+            "module": {
+              "name": "C2DeterminantWeilAction",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantWeilAction.olean",
+                  "bytes": 236656,
+                  "sha256": "a7e17fe3ad75baa522dac169a9304c101dbcbfa840692a4e800d4627f073f04e"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "e70b65e517b843ab4f1ce6e438879e80463db998",
+            "module": {
+              "name": "C2DeterminantContinuousLine",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantContinuousLine.olean",
+                  "bytes": 280968,
+                  "sha256": "224a7d4afd34c960c3f7ecefdf930598bf6f08148b76acc4e646da2c25e587d1"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "45fc666e330b42e0c38605f22e190748168e3a9d",
+            "module": {
+              "name": "C2RealMatchingStandard",
+              "artifacts": [
+                {
+                  "name": "C2RealMatchingStandard.olean",
+                  "bytes": 236832,
+                  "sha256": "9876af8036a8b57c3c059e9132b741a5034ebf73bda85def79a66e6886dc77af"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "source_blob": "1c1c1a5370e06e831e900cae35cdc68cb0eebd37",
+        "compiled_module": {
+          "name": "C2DirectDeterminantTransport",
+          "artifacts": [
+            {
+              "name": "C2DirectDeterminantTransport.olean",
+              "bytes": 3178704,
+              "sha256": "7fe2d3bce78da632daf4c67a5f457b0c75866722ebd4af64321b008ce301f418"
+            }
+          ]
+        },
+        "checked_interface_dependencies": [
+          {
+            "source_blob": "1b945d4df64ade81cb8ccf5f345a52668afc5f7a",
+            "module": {
+              "name": "C2StandardExchange",
+              "artifacts": [
+                {
+                  "name": "C2StandardExchange.olean",
+                  "bytes": 640504,
+                  "sha256": "9f4256154fcef86ce5f586bcfe41b6c23a1ea741f1d75d321062beb7a82108a8"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "052a8d386b6573cac924804cbc7640a34957b045",
+            "module": {
+              "name": "C2DeterminantLift",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantLift.olean",
+                  "bytes": 186912,
+                  "sha256": "c01028a6552e518437792dd9b0a6b2778d9cba80bceca79745093f110b2bdd1d"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "acefc3125d97bd02906c555c35e46722d6a31a6b",
+            "module": {
+              "name": "C2DeterminantExchange",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantExchange.olean",
+                  "bytes": 1098992,
+                  "sha256": "d81b5d903e8894c3d357e538efe0b510f5a45d0898e4be698b70bd045655f28a"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "45fc666e330b42e0c38605f22e190748168e3a9d",
+            "module": {
+              "name": "C2RealMatchingStandard",
+              "artifacts": [
+                {
+                  "name": "C2RealMatchingStandard.olean",
+                  "bytes": 236832,
+                  "sha256": "9876af8036a8b57c3c059e9132b741a5034ebf73bda85def79a66e6886dc77af"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "67473a75e141e04e3bed87f97e57cb5979c7bce1",
+            "module": {
+              "name": "C2DeterminantClassSum",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantClassSum.olean",
+                  "bytes": 2026936,
+                  "sha256": "15b315021a15c21c085511f70e95da388b1212219a27eac965a99e841770f53c"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "5083aea866074ba1e52b025342752df605581c78",
+            "module": {
+              "name": "C2DeterminantCarrierTransport",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantCarrierTransport.olean",
+                  "bytes": 1493520,
+                  "sha256": "57f51647df44c31eebb6e9e04a1264e1eeceba15c556657db6e13210b753bf01"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "2bc7219f8db7e72f6cff11b4ac29c2f9a84ce261",
+            "module": {
+              "name": "C2DeterminantFixedLine",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantFixedLine.olean",
+                  "bytes": 197656,
+                  "sha256": "5f5a44c5bb1f0c50ab6aa36c909a03505e2f5df4c6b72b6a3fb8b3f7e1979d78"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "3f9228248dd81112be16a0f6e1b79170715683f0",
+            "module": {
+              "name": "C2DeterminantWeilAction",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantWeilAction.olean",
+                  "bytes": 236656,
+                  "sha256": "a7e17fe3ad75baa522dac169a9304c101dbcbfa840692a4e800d4627f073f04e"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "e70b65e517b843ab4f1ce6e438879e80463db998",
+            "module": {
+              "name": "C2DeterminantContinuousLine",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantContinuousLine.olean",
+                  "bytes": 280968,
+                  "sha256": "224a7d4afd34c960c3f7ecefdf930598bf6f08148b76acc4e646da2c25e587d1"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "aaec88856a302d40e1e501395da463f7a0f28d50",
+            "module": {
+              "name": "C2DirectRealMatching",
+              "artifacts": [
+                {
+                  "name": "C2DirectRealMatching.olean",
+                  "bytes": 286704,
+                  "sha256": "4c0b38b80b84ded660285c4f8b7a8fef9fb7c2d22f46ebe68ef6674b6d06fe6b"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "source_blob": "7e912b212aa0a365106cca2e7a0c30a17eb65ff6",
+        "compiled_module": {
+          "name": "C2ValueFamilyTransport",
+          "artifacts": [
+            {
+              "name": "C2ValueFamilyTransport.olean",
+              "bytes": 7517784,
+              "sha256": "df09a2527a08d97db0c9ee168e5585ed30491c6bbe853ef5c4d60df0e788f2c2"
+            }
+          ]
+        },
+        "checked_interface_dependencies": [
+          {
+            "source_blob": "1b945d4df64ade81cb8ccf5f345a52668afc5f7a",
+            "module": {
+              "name": "C2StandardExchange",
+              "artifacts": [
+                {
+                  "name": "C2StandardExchange.olean",
+                  "bytes": 640504,
+                  "sha256": "9f4256154fcef86ce5f586bcfe41b6c23a1ea741f1d75d321062beb7a82108a8"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "052a8d386b6573cac924804cbc7640a34957b045",
+            "module": {
+              "name": "C2DeterminantLift",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantLift.olean",
+                  "bytes": 186912,
+                  "sha256": "c01028a6552e518437792dd9b0a6b2778d9cba80bceca79745093f110b2bdd1d"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "acefc3125d97bd02906c555c35e46722d6a31a6b",
+            "module": {
+              "name": "C2DeterminantExchange",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantExchange.olean",
+                  "bytes": 1098992,
+                  "sha256": "d81b5d903e8894c3d357e538efe0b510f5a45d0898e4be698b70bd045655f28a"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "45fc666e330b42e0c38605f22e190748168e3a9d",
+            "module": {
+              "name": "C2RealMatchingStandard",
+              "artifacts": [
+                {
+                  "name": "C2RealMatchingStandard.olean",
+                  "bytes": 236832,
+                  "sha256": "9876af8036a8b57c3c059e9132b741a5034ebf73bda85def79a66e6886dc77af"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "67473a75e141e04e3bed87f97e57cb5979c7bce1",
+            "module": {
+              "name": "C2DeterminantClassSum",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantClassSum.olean",
+                  "bytes": 2026936,
+                  "sha256": "15b315021a15c21c085511f70e95da388b1212219a27eac965a99e841770f53c"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "5083aea866074ba1e52b025342752df605581c78",
+            "module": {
+              "name": "C2DeterminantCarrierTransport",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantCarrierTransport.olean",
+                  "bytes": 1493520,
+                  "sha256": "57f51647df44c31eebb6e9e04a1264e1eeceba15c556657db6e13210b753bf01"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "2bc7219f8db7e72f6cff11b4ac29c2f9a84ce261",
+            "module": {
+              "name": "C2DeterminantFixedLine",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantFixedLine.olean",
+                  "bytes": 197656,
+                  "sha256": "5f5a44c5bb1f0c50ab6aa36c909a03505e2f5df4c6b72b6a3fb8b3f7e1979d78"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "3f9228248dd81112be16a0f6e1b79170715683f0",
+            "module": {
+              "name": "C2DeterminantWeilAction",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantWeilAction.olean",
+                  "bytes": 236656,
+                  "sha256": "a7e17fe3ad75baa522dac169a9304c101dbcbfa840692a4e800d4627f073f04e"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "e70b65e517b843ab4f1ce6e438879e80463db998",
+            "module": {
+              "name": "C2DeterminantContinuousLine",
+              "artifacts": [
+                {
+                  "name": "C2DeterminantContinuousLine.olean",
+                  "bytes": 280968,
+                  "sha256": "224a7d4afd34c960c3f7ecefdf930598bf6f08148b76acc4e646da2c25e587d1"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "aaec88856a302d40e1e501395da463f7a0f28d50",
+            "module": {
+              "name": "C2DirectRealMatching",
+              "artifacts": [
+                {
+                  "name": "C2DirectRealMatching.olean",
+                  "bytes": 286704,
+                  "sha256": "4c0b38b80b84ded660285c4f8b7a8fef9fb7c2d22f46ebe68ef6674b6d06fe6b"
+                }
+              ]
+            }
+          },
+          {
+            "source_blob": "1c1c1a5370e06e831e900cae35cdc68cb0eebd37",
+            "module": {
+              "name": "C2DirectDeterminantTransport",
+              "artifacts": [
+                {
+                  "name": "C2DirectDeterminantTransport.olean",
+                  "bytes": 3178704,
+                  "sha256": "7fe2d3bce78da632daf4c67a5f457b0c75866722ebd4af64321b008ce301f418"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "path": "specialists/character_boxes/RUN91_COMPACT_C2_SQUARED_STAR_MINIMAL.lean",
+        "module": "C2SquaredStarMinimal",
+        "guard": "RUN91_SQUARED_STAR:",
+        "sha": "1bd5f9339e7a588439173ccb8be396f208cfb120",
+        "probes": [
+          "c2_isAlgebraic_of_arch",
+          "c2_heightLe_nonneg_arch",
+          "Data.integral_forms_long",
+          "Data.run90_squared_witness_integral_forms_long",
+          "run91_original_star_control",
+          "run91_squared_star_inequality"
+        ]
+      },
+      {
+        "path": "integration/2026-11-28_C1_FINITE_BUDGET_VERIFIED_SOURCE.lean",
+        "module": "C1FiniteBudgetMinimal",
+        "guard": "RUN92_C1_MINIMAL_OK",
+        "sha": "1fb1b9013462ff0a8124f81b16187d8dae5f3d2d",
+        "probes": [
+          "RHGaloisRun92.finite_weighted_range",
+          "RHGaloisRun92.finite_prime_weighted",
+          "RHGaloisRun92.log_le_half_of_two_le",
+          "RHGaloisRun92.finite_prime_log_tail",
+          "fit_budget_finite_run92",
+          "exists_isFitFamily_finite_late_run92",
+          "exists_isFitFamily_finite_fused_run92",
+          "c2_exists_isFitFamily"
+        ]
+      },
+      {
+        "path": "specialists/galois_representations/RUN103_COMPACT_FINITE_FIT_TO_SQUARED_STAR.lean",
+        "module": "C1FiniteFitSquaredStar",
+        "guard": "RUN103_ORIGINAL_INTERFACES_OK",
+        "sha": "a5729ddf68e323d53a64910ff1f8fb5935eb886d",
+        "probes": [
+          "Data.run103_finite_integral_forms_long",
+          "run103_finite_squared_star"
+        ]
+      },
+      {
+        "path": "integration/2026-11-28_URT_NATIVE_ENDPOINT_FALLBACK.lean",
+        "module": "URTNativeEndpointFallback",
+        "guard": "URT_NATIVE_ENDPOINT_GUARDS_OK",
+        "sha": "1e2430169b5806ae30cc0758d1575b6e7ee1a730",
+        "probes": [
+          "urt_native_primeError",
+          "urt_native_right_half",
+          "urt_native_reflection",
+          "urt_native_zeta_line"
+        ]
+      },
+      {
+        "path": "integration/2026-11-28_URT_DIRECT_CHAIN_NONZERO.lean",
+        "module": "URTDirectChainNonzero",
+        "guard": "URT_NONZERO_GUARDS_OK",
+        "sha": "da755b6ca49f64b39a6c97c120ceb68b8f956cb8",
+        "probes": [
+          "Data.urt_chain_volume_ne_zero",
+          "Data.urt_direct_nonzero_integral_forms_long"
+        ]
+      },
+      {
+        "path": "integration/2026-11-28_URT_NONZERO_TERMINAL_TRANSPORT.lean",
+        "module": "URTNonzeroTerminalTransport",
+        "guard": "URT_NONZERO_JOIN_GUARDS_OK",
+        "sha": "ca3e813dccd3f3f294066963586facc501418298",
+        "probes": [
+          "urt_nonzero_star",
+          "urt_nonzero_primeError",
+          "urt_nonzero_right_half",
+          "urt_nonzero_zeta_line"
+        ]
+      },
+      {
+        "path": "integration/2026-11-28_URT_FINITE_NONZERO_TERMINAL.lean",
+        "module": "URTFiniteNonzeroTerminal",
+        "guard": "URT_FINITE_NONZERO_JOIN_OK",
+        "sha": "74625df3fb2d0f2687189c1d85448a24cdd57969",
+        "probes": [
+          "Data.urt_finite_nonzero_C",
+          "urt_finite_nonzero_star",
+          "urt_finite_nonzero_primeError",
+          "urt_finite_nonzero_right_half",
+          "urt_finite_nonzero_zeta_line"
+        ]
+      },
+      {
+        "path": "dependencies/compact/RUN98_DEP94_CAST_REPAIR.lean",
+        "module": "Dep94DirectRelativeChainHeight",
+        "guard": "DEP94_DIRECT_GUARDS_OK",
+        "sha": "ea604c61e16877a481949cc1605b48e770b1cced",
+        "probes": [
+          "Data.dep94_split_volume_factor",
+          "Data.dep94_relative_height_consumer"
+        ]
+      },
+      {
+        "path": "dependencies/compact/RUN100_DEP95_ZPOW_REPAIR.lean",
+        "module": "Dep95RelativeHeightLocalUnit",
+        "guard": "DEP95_DIRECT_GUARDS_OK",
+        "sha": "5686caabcae5eea21e201366462a65a45fd8e75c",
+        "probes": [
+          "dep95_ratio_cancel",
+          "Data.dep95_heightLe_volume_ratio_sq"
+        ]
+      },
+      {
+        "path": "dependencies/compact/RUN96_RELATIVE_TERMINAL_TRANSPORT.lean",
+        "module": "Dep96RelativeTerminalTransport",
+        "guard": "DEP96_LOCAL_TRANSPORT_OK",
+        "sha": "7317f31443d85b24124bd29b2d4f0b6aa034789d",
+        "probes": [
+          "Data.dep96_relative_C",
+          "dep96_relative_star",
+          "dep96_relative_primeError",
+          "dep96_relative_right_half",
+          "dep96_relative_zeta_line"
+        ]
+      },
+      {
+        "path": "specialists/on_acceleration/compact/RUN113_ZERO_POWER_A2_DOMAIN_REPAIR.lean",
+        "module": "Run113ZeroPowerA2",
+        "guard": "A2_RUN111_ZERO_POWER_CALLERS_OK",
+        "sha": "28f3085c45a2ee19d020566572093cafc94ddcd7",
+        "probes": [
+          "PolyRep.run111_ext_weylEval_zero",
+          "run111_span_isShort_eq_top",
+          "Data.run111_span_short_ramifiedColumns",
+          "Data.run111_short_forms"
+        ]
+      },
+      {
+        "path": "specialists/on_acceleration/compact/RUN114_A2_JOINED_TERMINAL.lean",
+        "module": "Run114A2JoinedTerminal",
+        "guard": "RUN114_A2_JOIN_GUARDS_OK",
+        "sha": "290245342d3525061a31c27c17f536f709be5a4a",
+        "probes": [
+          "Data.run114_a2_family",
+          "run114_a2_star",
+          "run114_a2_primeError",
+          "run114_a2_right_half",
+          "run114_a2_zeta_line"
+        ]
+      },
+      {
+        "path": "specialists/on_acceleration/compact/RUN116_A2_RELATIVE_JOIN.lean",
+        "module": "Run116A2RelativeJoin",
+        "guard": "RUN116_A2_RELATIVE_JOIN_OK",
+        "sha": "b4e738fd8fe8d5a77d44dbce394b5bc790b0a989",
+        "probes": [
+          "run116_a2_relative_star",
+          "run116_a2_relative_primeError",
+          "run116_a2_relative_right_half",
+          "run116_a2_relative_zeta_line"
+        ]
+      },
+      {
+        "path": "specialists/positivity_geometry/compact/RUN121_RAW_TO_FITS_CORE.lean",
+        "module": "Run121RawToFits",
+        "guard": "RUN110_B3_FITS_GUARDS_OK",
+        "sha": "4521409ef311110e88a12c7b879601cb7e0254fb",
+        "probes": [
+          "Filling.raw_linkEnergy_fixingSet_run110",
+          "Filling.energy_fixingSet_le_run110",
+          "Filling.sum_le_of_positive_type_run110",
+          "Filling.Fits.exists_translate_finrank_comap_le_run110"
+        ]
+      },
+      {
+        "path": "specialists/positivity_geometry/compact/RUN122_B4_ENOUGH_TRANSPORT.lean",
+        "module": "Run122B4Enough",
+        "guard": "RUN122_B4_ENOUGH_GUARDS_OK",
+        "sha": "f405ecd223c68f680e681875490f37a58c1ad299",
+        "probes": [
+          "Data.ramifiedColumns_fill_rows_run122",
+          "Data.finrank_rows_ne_zero_run122",
+          "Data.enough_forms_run122"
+        ]
+      },
+      {
+        "path": "specialists/positivity_geometry/compact/RUN124_B4_STAR_JOIN.lean",
+        "module": "Run124B4Star",
+        "guard": "RUN124_B4_STAR_GUARDS_OK",
+        "sha": "f9d6b68cac74b2bd93f49f91971ec3f7e229e06a",
+        "probes": [
+          "Data.exists_family_covolumeSq_le_run124",
+          "run124_b4_squared_star"
+        ]
+      },
+      {
+        "path": "specialists/positivity_geometry/compact/RUN126_B4_A2_RELATIVE_JOIN.lean",
+        "module": "Run126B4A2RelativeJoin",
+        "guard": "RUN126_A2_B4_RELATIVE_GUARDS_OK",
+        "sha": "33d5275cdf302b991f81df751e6b3df68448356e",
+        "probes": [
+          "Data.run126_a2_b4_family",
+          "run126_a2_b4_relative_star",
+          "run126_a2_b4_relative_primeError",
+          "run126_a2_b4_relative_right_half",
+          "run126_a2_b4_relative_zeta_line"
+        ]
+      },
+      {
+        "path": "specialists/on_acceleration/compact/RUN118_B4_AUDIT_UMBRELLA.lean",
+        "module": "Run118B4AuditUmbrella",
+        "guard": "RUN118_ALL_SEVEN_AUDIT_ROOTS_VISIBLE",
+        "sha": "7b0f7de84e1c8c045684f4125ca10937e8404e01",
+        "probes": [
+          "urt_native_zeta_line",
+          "urt_finite_nonzero_zeta_line",
+          "run114_a2_zeta_line",
+          "dep96_relative_zeta_line",
+          "run116_a2_relative_zeta_line",
+          "run124_b4_squared_star",
+          "run126_a2_b4_relative_zeta_line"
+        ]
+      },
+      {
+        "path": "specialists/proof_editor/2026-11-29_SIGNED_EVENTUAL_SCALAR_TOWER_REPAIR.lean",
+        "module": "EditorSignedEventualDeterminant",
+        "guard": "EDITOR_EVENTUAL_GUARDS_OK",
+        "sha": "2bf9e951a8928ac747c5386b84a803b89f368548",
+        "probes": [
+          "editor_one_determinant_eventual",
+          "Data.editor_eventual_integral_forms_long_original_bridge"
+        ]
+      },
+      {
+        "path": "specialists/proof_editor/2026-11-28_JOINT_FIT_PAIRED_DETERMINANT.lean",
+        "module": "EditorJointFitPairedDeterminant",
+        "guard": "EDITOR_FIT_GUARDS_OK",
+        "sha": "c582c7406d98842955623a172fca9e739d02151b",
+        "probes": [
+          "Data.editor_fit_integral_forms_long_original_bridge"
+        ]
+      },
+      {
+        "path": "specialists/proof_editor/2026-11-29_PAIRED_C_ENTRY_DET_REPAIR.lean",
+        "module": "EditorPairedDeterminantLocalLimit",
+        "guard": "EDITOR_PAIRED_LOCAL_LIMIT_GUARDS_OK",
+        "sha": "4699ac5ddbfc7bd7ba1c6a5b4e8e19075d72b24e",
+        "probes": [
+          "editor_one_determinant_paired_eventual",
+          "editor_one_determinant_paired_uniform_eventual"
+        ]
+      },
+      {
+        "path": "specialists/proof_editor/2026-11-29_PAIRED_C_CALLER_ALIAS_REPAIR.lean",
+        "module": "EditorPairedFitLongFormsCaller",
+        "guard": "EDITOR_PAIRED_CALLER_GUARDS_OK",
+        "sha": "fd3d545283ab85e01f9e74dbb7d5473808f87b1e",
+        "probes": [
+          "Data.editor_paired_fit_integral_forms_long_original_bridge"
+        ]
+      },
+      {
+        "path": "specialists/proof_editor/RUN128_PAIRED_RELATIVE_TERMINAL.lean",
+        "module": "Editor128PairedRelativeTerminal",
+        "guard": "EDITOR128_PAIRED_RELATIVE_GUARDS_OK",
+        "sha": "405d3368b1fe7be586615a0213f93f5d65351f34",
+        "probes": [
+          "Data.editor_paired_first_height_bridge",
+          "Data.editor128_paired_relative_C",
+          "editor128_paired_relative_star",
+          "editor128_paired_relative_primeError",
+          "editor128_paired_relative_right_half",
+          "editor128_paired_relative_zeta_line"
+        ]
+      },
+      {
+        "path": "specialists/on_acceleration/compact/RUN119_CONFLUENT_A2_B4_PAIRED_C.lean",
+        "module": "Run119ConfluentA2B4PairedC",
+        "guard": "RUN119_BOTH_ROUTES_CONFLUENT_ALL_NINE_ROOTS_VISIBLE",
+        "sha": "5299c281047529c102906b5db42687943214a31d",
+        "probes": [
+          "run119_a2_b4_paired_relative_star",
+          "run119_a2_b4_paired_relative_primeError",
+          "run119_a2_b4_paired_relative_right_half",
+          "run119_a2_b4_paired_relative_zeta_line"
+        ]
+      },
+      {
+        "path": "specialists/kernel_extractor/compact/RUN90_A1_JET_SUPPLIER_SPLIT.lean",
+        "module": "Run90Jet",
+        "guard": "RUN90_EIGHT_AXIOM_FIVE_STATEMENT_GUARDS_OK",
+        "sha": "53aae7372d9fd5c3d73add1837e13748031d896d",
+        "probes": [
+          "Parameters.kernelRun90_jet_core",
+          "Data.IsGoodDatum.kernelRun90_gaugeLe_one"
+        ]
+      },
+      {
+        "path": "specialists/kernel_extractor/compact/RUN94_AUTHENTICATED_RUN92_TRANSPORT.lean",
+        "module": "Run92Transport",
+        "guard": "RUN91_SIX_STATEMENT_AXIOM_AND_DIRECT_GUARDS_OK",
+        "sha": "4da2293d70af34879b60c202317b7dfcc8e5867a",
+        "probes": [
+          "Data.kernelRun91_exists_indexDvd_Bmu_divisible"
+        ]
+      },
+      {
+        "path": "integration/_RUN132_STAGED/URTHybridIndexJunction.lean",
+        "module": "URTHybridIndexJunction",
+        "guard": "RUN132_URTHybridIndexJunction_DIRECT_GUARDS_OK",
+        "sha": "8c8c8495ed42d170533148ddcd30d2b9bbd4d0e9",
+        "probes": [
+          "Data.urt_indexLe_join",
+          "Data.urt_indexLe_scalar"
+        ]
+      },
+      {
+        "path": "integration/2026-11-29_COMMON_Q_BINDER_REPAIR.lean",
+        "module": "URTCommonQNormalizationTransport",
+        "guard": "COMMON_Q_TRANSPORT_GUARDS_OK",
+        "sha": "46e8f1e9cb7d4db9a101b698690c79c1f5bd7e77",
+        "probes": [
+          "Data.urt_short_forms_common_q",
+          "Data.urt_short_forms_original_bridge",
+          "Data.urt_scaled_projectedPoincare_integral"
+        ]
+      },
+      {
+        "path": "integration/_RUN128_FIXED_POWER_EXP_GENERATED.lean",
+        "module": "URTFixedPowerTailIndex",
+        "guard": "FIXED_POWER_TAIL_GUARDS_OK",
+        "sha": "aa3b5ab2b4af8c5198a70c2086e098b754b7c477",
+        "probes": [
+          "urt_fixed_level_margin",
+          "urt_fixed_collision_margin",
+          "Data.urt_indexLe_fixed_power_tail"
+        ]
+      },
+      {
+        "path": "integration/2026-11-29_SCALED_FIRST_HYBRID.lean",
+        "module": "URTCommonQFixedTailHybrid",
+        "guard": "SCALED_FIRST_GUARDS_OK",
+        "sha": "ff1f856466175e312f2b419962789cc945f21895",
+        "probes": [
+          "Data.audit_scaled_first_q_row",
+          "Data.audit_scaled_first_q_tail",
+          "Data.urt_indexLe_scaled_first_hybrid"
+        ]
+      },
+      {
+        "path": "integration/_RUN132_STAGED/URTCommonQSplit.lean",
+        "module": "URTCommonQSplit",
+        "guard": "RUN132_URTCommonQSplit_DIRECT_GUARDS_OK",
+        "sha": "95dfaa000a8caa151d69ab6a3c4446ca72acda48",
+        "probes": [
+          "Data.audit_common_q_short_only",
+          "Data.audit_common_q_prefix",
+          "Data.audit_common_q_rejoin"
+        ]
+      },
+      {
+        "path": "audit/2026-11-29_CANONICAL_PRIME_EXPONENT_INTERFACE.lean",
+        "module": "URTCanonicalPrimeExponent",
+        "guard": "CANONICAL_EXPONENT_GUARDS_OK",
+        "sha": "1fbf07439dbba3fd6b6dd7c00cc2502e88fda63f",
+        "probes": [
+          "audit_native_exponent_cases",
+          "audit_q_exponent_margin",
+          "Data.audit_scaled_first_tail_of_exponents"
+        ]
+      },
+      {
+        "path": "integration/2026-11-29_CANONICAL_EXPONENT_HYBRID.lean",
+        "module": "URTCanonicalHybrid",
+        "guard": "CANONICAL_HYBRID_GUARDS_OK",
+        "sha": "1af229058d878f685da5b650c9037cadf746df89",
+        "probes": [
+          "Data.urt_canonical_exponent_hybrid"
+        ]
+      },
+      {
+        "path": "math/2026-11-28_RUN118_LEVEL_SCALAR_NORM_REPAIR.lean",
+        "module": "URTLevelScalarNormRepair",
+        "guard": "URT_SCALAR_LEVEL_GUARDS_OK",
+        "sha": "001b342b3e7b40156ae21fa129ee5fa96d66371e",
+        "probes": [
+          "Data.urt_tableau_weight_sum_le",
+          "Data.urt_scalar_diag_gauge",
+          "Data.urt_scalar_diag_integral",
+          "Data.urt_fourier_integral_move",
+          "Data.urt_fourier_scalar_cap"
+        ]
+      },
+      {
+        "path": "audit/2026-11-29_LEVEL_FOURIER_DIRECTION_AUDIT.lean",
+        "module": "URTLevelDirection",
+        "guard": "LEVEL_DIRECTION_GUARDS_OK",
+        "sha": "0a5d1bdd2bfd3a25197f5a0af91ce9783c517393",
+        "probes": [
+          "Data.audit_level_scaled_fourier",
+          "Data.audit_level_scaled_gauge"
+        ]
+      },
+      {
+        "path": "math/2026-11-29_RUN125_ACTUAL_Q_MARGIN_DISCHARGE.lean",
+        "module": "URTActualQMargin",
+        "guard": "ACTUAL_Q_MARGIN_GUARDS_OK",
+        "sha": "8920a05cf32a068522dac6d3990fa1dc9f0fd8d0",
+        "probes": [
+          "Data.audit_actual_prime_margin_from_source"
+        ]
+      },
+      {
+        "path": "integration/2026-11-29_RUN129_ACTUAL_PRIME_GAUGE_JUNCTION.lean",
+        "module": "URTActualPrimeGauge",
+        "guard": "ACTUAL_PRIME_GAUGE_GUARDS_OK",
+        "sha": "82e2ea8bad090bdb9b1794e6ab5a469a82ed6d8c",
+        "probes": [
+          "Data.urt_actual_prime_gauge",
+          "Data.urt_integral_selected_tail"
+        ]
+      },
+      {
+        "path": "integration/_RUN132_STAGED/URTActualTailBudget.lean",
+        "module": "URTActualTailBudget",
+        "guard": "RUN132_TAIL_SOURCE_LOADED",
+        "sha": "85a3d5bdd64a9a5294461c5581a0abe8c6e1a190",
+        "probes": [
+          "Data.urt_prime_J_le_x_allowedLoss",
+          "Data.urt_prime_J_weighted_budget",
+          "Data.urt_integral_selected_tail_budget"
+        ]
+      },
+      {
+        "path": "integration/2026-11-28_URT_NESTED_HYBRID_FAMILY.lean",
+        "module": "URTNestedHybridFamily",
+        "guard": "URT_HYBRID_FAMILY_GUARDS_OK",
+        "sha": "d0efb13078a11f5c35c8b628ef73f6fbde023416",
+        "probes": [
+          "urt_nested_short_basis",
+          "Data.urt_hybrid_family_of_sets",
+          "Data.urt_hybrid_star_of_sets"
+        ]
+      },
+      {
+        "path": "audit/2026-11-29_SAME_Q_RANK_FAMILY_JUNCTION.lean",
+        "module": "URTSameQRankFamilyJunction",
+        "guard": "SAME_Q_FAMILY_GUARDS_OK",
+        "sha": "f548f859c87069975ad2a2aeb07da7ecdfe00782",
+        "probes": [
+          "audit_span_same_q",
+          "Data.audit_tail_of_image2",
+          "Data.audit_same_q_hybrid_star"
+        ]
+      },
+      {
+        "path": "integration/2026-11-29_RUN131_DIRECT_FULL_RANK_STAR.lean",
+        "module": "URTRun131RankStar",
+        "guard": "RUN131_RANK_STAR_GUARDS_OK",
+        "sha": "f212a090edb0aef061f68467c6d680295f4ea5e5",
+        "probes": [
+          "urt_spread_weaken",
+          "urt_spread_enclosing_rank",
+          "Data.urt_actual_nested_raw_ranks",
+          "urt_run131_hybrid_star"
+        ]
+      },
+      {
+        "path": "integration/_RUN132_STAGED/Run132SameQTerminal.lean",
+        "module": "Run132SameQTerminal",
+        "guard": "RUN132_SAME_Q_TERMINAL_GUARDS_OK",
+        "sha": "6a9ebc2826461e4872943bdce294542e05809c4a",
+        "probes": [
+          "run132_same_q_primeError",
+          "run132_same_q_right_half",
+          "run132_same_q_zeta_line"
+        ]
+      }
+    ],
+    "roots": [
+      "urt_native_zeta_line",
+      "run119_a2_b4_paired_relative_zeta_line",
+      "Data.audit_common_q_short_only",
+      "Data.audit_common_q_prefix",
+      "urt_run131_hybrid_star",
+      "run132_same_q_zeta_line"
+    ],
+    "receipt_blobs": [
+      "2146cd28915a80aa467d64de6ecd0f659e71f389",
+      "baa074ee974e8e916d580d3386fd17b71d2af8f7",
+      "413058eacfda8683f5fb28c68148fd45d1bf1770",
+      "392d253a5f2e412aa5b741a78ee3dbec55b7c9d4"
+    ]
+  },
+  "artifact_module_objects_authenticated": 13,
+  "missing_original_modules": [],
+  "failure": "first failed phase: URTLevelDirection"
+}
