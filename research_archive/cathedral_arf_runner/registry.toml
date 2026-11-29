@@ -4601,3 +4601,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT positivity geometry lane; coordinated audit-only repair after actual native result"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-prime-bad-block-repair-20261129"
+question = "Prime RUN121: repair two actual RUN120 associativity and residue map presentation diagnostics, preserve statements, recompile accepted helpers and check new roots and axiom guards; no terminal deletion."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN121_BAD_BLOCK_REPAIR_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; actual RUN120 failure repair and source-matched output Smith transport"
+claim = "independent"
