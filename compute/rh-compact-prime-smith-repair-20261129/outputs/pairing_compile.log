@@ -1,0 +1,25 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run115Pairing.lean:129:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run115Pairing.lean:132:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [← submatrix_mul]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run115Pairing.lean:207:43: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_smul, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RUN115_SIX_HELPER_AXIOM_GUARDS_OK
+'run115_hermite_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run115_scaled_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run115_collision_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
