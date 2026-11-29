@@ -4586,3 +4586,18 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT theta lane; dynamic URT shared supplier propagation"
 claim = "independent"
+
+
+# Positivity RUN128, 29 Nov: actual RUN127 46222557162 (status e537b5c1793c8da64273dd71a9441e032e77cf2c) failed graph root visibility only.
+# Inner receipt 8009e3282ab970d17ff6b1bfaa427fefe2c15f25: 16 named stage exits 0; all stage axiom and guard checks true. Five joint transport guards in log 2e253c1d52db048e280179e03a0b0181f064267f.
+# Graph log 64d1190e4184c10391dbe2c1306ed5efefc6197e: missing run116_a2_relative_zeta_line in Run126 import environment. No complete seven-root graph yet.
+# Recompute resistance: peer RUN118 audit umbrella already exists, use it rather than duplicate it, change theorem bodies, remove a root, or reopen arithmetic. Five source blobs, both import edges, seven axiom probes and four corrupted controls checked by connector JS. No new Lean execution or general O(N) discovery claim.
+# Mission c894234c49cf82dac100631755fe71fc01127a7b; spine 7cf933971cff3eb7d48a6923e7741ccce16db415; ledger 20e7d7685c4050dfb94dcf15b1e1cd0d57acfa3a; compact 72fead102f663d5c7a407964a13dc0cf9d977207; baseline 46167991747 retained. Theta 61112b04 separately audits joined mass/spread; keep distinct. Human A1-C3 OPEN.
+# RESUME HERE: inspect compute/rh-compact-b4-a2-relative-visibility-20261129/status.json and outputs/run92/b4_surviving_paths.json; reconcile seven-root counts and actual terminal masks or repair first actual diagnostic. No retirement until complete graph. HANDOFF acceleration/integration/dependency/audit.
+[[job]]
+id = "rh-compact-b4-a2-relative-visibility-20261129"
+question = "Positivity RUN128: reuse acceleration RUN118 audit-only umbrella for actual RUN127 missing sibling root. Preserve all seven roots, accepted parent closure counts, exact checked bodies, standard axioms and constructor-inclusive reachability. No theorem changes or human closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN118_B4_GRAPH_VISIBILITY_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT positivity geometry lane; coordinated audit-only repair after actual native result"
+claim = "independent"
