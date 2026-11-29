@@ -101,9 +101,9 @@ lemma kernelRun90_mem_raises_of_standardData {Φ δ} (h0 : δ ≠ 0) (hΦ : Φ.1
   Φ ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises 1 1 ((‖ιₚ c‖ / ‖ιₚ (star ↑δ * P.d)‖) ^
   boxes κ (card n')) := by
   have := ne P.d; convert kernelRun90_jet_core hΦ (x := 1) (d := 1) (y := 1) (u := 1) _
-    _ _ fun _ hf i' i ↦ .trans _ (mul_le_of_le_one_left (a := ‖ιₚ
+    _ _ (fun _ hf i' i ↦ .trans _ (mul_le_of_le_one_left (a := ‖ιₚ
     (schurJet κ _ i' i)‖) _ (norm_jet_jetSeries_le_one h0 hf (.trans (map_schur hκ.1 (.X ⟨·, ·,
-    ·⟩) _ i' i) _))) (fun z ↦ by
+    ·⟩) _ i' i) _)))) (fun z ↦ by
       obtain ⟨γ, hγ⟩ := kernelRun90_integral_only p z
       exact ⟨γ, hγ, by simpa only [one_mul, inv_one, mul_one] using hγ⟩) <;> simp [field, *, mul_pow, div_pow, schurJet_jetSeries_eq_smul hκ (_ * _)]
 end Parameters
