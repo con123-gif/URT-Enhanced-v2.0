@@ -1,0 +1,318 @@
+import Run120BadBlock
+
+/- RUN126 sprint A1 actual caller stage — 29 Nov 2026.
+PREPARED, NOT compiled. Credit Alpöge, Sernau, Claude and collaborators.
+Compact pin 72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0,
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+Source ElementaryDivisors.lean blob 1373fd6d510b5df87bfde3b6a0d7bdce4c7ee307; ColumnLattices.lean
+4a9b69675ffb6de2569fdf497b3e585a76ba4c91; ModuleIndex.lean
+214cc116f97852925f444db42bfa36cf563af508.
+
+Read latest mission 1bcc460bf4a9049ab7897dba26b610ab463236ec, spine
+9c4e8f6d9a02b1c4a73cde02429a00f5456a6850, ledger
+b76b7a4508a3af7e67b54d734aa0f1bc97860158, five URT checkpoints,
+RUN125 and actual receipts. RUN109 still PASS (46167991747).
+RUN123 receipt e2b5dde3a42708f040ba88ad247992e767316ebd: 10 helpers
+accepted, Smith timeout 124, no original pairing replacement. Accepted
+Run120BadBlock source b6c67578c55d0c74d36f3c794fd8c70d94d942cc
+read from state branch. RUN132 actual status 0d0e63982cc5d25d85f5a9dc1f5aa4412b019b7b
+ERROR, bounded retry status e90e8727653c4211f256acc4e8c6b0c32d15f47b
+ERROR, run 46250348943; integration owns these, do not duplicate.
+
+Adaptive choice: keep original ambient Smith as fallback; reject repeating
+the timed-out transformed congruence; use RUN125's unchanged congruence
+and actual column-basis transport. After matching exact HasType consumer,
+observe it only needs a^d z^l, not stronger a^(d-l) z^l. Thus use
+d_i=a*(if bad then z else 1), t_i=a/q_i on good, zero on bad,
+b_i=a on bad, zero on good. Then diag(d)=diag(q)diag(t)+z diag(b),
+det(K diag(d) K^-1)=a^d z^l EXACTLY, avoiding complement subtraction
+and the final divisibility proof. This is a caller-specific simplification
+of RUN125, not a new index theorem variant. The same bad subtype supplies
+rank. Work over the residue field for the dimension bound from RQ=1:
+the mapped Q is injective with mapped R left inverse, hence |E|<=|D|.
+All original mathematical premises retained. Only nonzero a is needed
+at actual caller since a=T.w^e and T.w_ne_zero. No change to general
+original of_pairing or any baseline proof.
+
+The candidate below stages all these facts and copies the actual complete
+HasType body with exactly one call substitution and one nonzero proof.
+Connector source preflight: both original call anchors unique; reversal
+of the two substitutions plus theorem renaming reproduces the original
+caller byte-for-byte (after trimming terminal whitespace). No Lean run
+or new graph audit executed here. Bounded elaboration markers intended
+to identify precise remaining problems. No general O(N) proof discovery.
+-/
+set_option debug.skipKernelTC false
+set_option Elab.async false
+set_option maxHeartbeats 400000
+
+open Matrix Submodule Pointwise
+
+-- Same diagonal index witness as RUN125, now at exact consumed budget.
+theorem run126_index_witness
+    {O E : Type*} [CommRing O] [IsDomain O] [ValuationRing O]
+    [Fintype E] [DecidableEq E]
+    (A K Ki Pi : Matrix E E O) (q t b d : E → O) (z budget : O)
+    (hKi : K * Ki = 1) (hIK : Ki * K = 1)
+    (hSmith : A * Pi = K * diagonal q)
+    (hd : ∀ i, d i = q i * t i + z * b i)
+    (hdet : (diagonal d).det = budget) :
+    IndexDvd (⊤ : Submodule O (E → O))
+      (Submodule.map A.mulVecLin ⊤ ⊔ z • ⊤) budget := by
+  classical
+  let W := K * diagonal d * Ki
+  let P := Pi * diagonal t * Ki
+  let C := K * diagonal b * Ki
+  have hdmat : diagonal d = diagonal q * diagonal t + z • diagonal b := by
+    ext i j
+    by_cases hij : i = j
+    · subst j
+      simp [Matrix.diagonal_mul, smul_eq_mul, hd]
+    · simp [Matrix.diagonal_mul, Matrix.diagonal_apply, hij, smul_eq_mul]
+  have hfactor : W = A * P + z • C := by
+    dsimp [W, P, C]
+    rw [hdmat, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul,
+      Matrix.smul_mul, Matrix.smul_mul, ← hSmith]
+    simp only [Matrix.mul_assoc]
+  have hunit : K.det * Ki.det = 1 := by
+    simpa only [Matrix.det_mul, Matrix.det_one] using congrArg Matrix.det hKi
+  have hdetW : W.det = budget := by
+    dsimp [W]
+    rw [Matrix.det_mul, Matrix.det_mul]
+    calc
+      _ = (K.det * Ki.det) * (diagonal d).det := by ac_rfl
+      _ = _ := by rw [hunit, one_mul, hdet]
+  apply IndexDvd.of_det_dvd (A := W) (show W.det ∣ budget by rw [hdetW])
+  rintro _ ⟨v, _, rfl⟩
+  have hm : A *ᵥ (P *ᵥ v) ∈ Submodule.map A.mulVecLin
+      (⊤ : Submodule O (E → O)) := ⟨P *ᵥ v, by simp, rfl⟩
+  have hz : z • (C *ᵥ v) ∈ z • (⊤ : Submodule O (E → O)) :=
+    Submodule.smul_mem_pointwise_smul _ _ _ (by simp)
+  simpa only [Matrix.mulVecLin_apply, hfactor, Matrix.add_mulVec,
+    Matrix.mulVec_mulVec, Matrix.smul_mulVec] using Submodule.add_mem_sup hm hz
+
+run_cmd Lean.logInfo "RUN126_INDEX_WITNESS_DONE"
+
+namespace TwistingData
+open MvPolynomial Matrix IsLocalRing Function Module PiTensorProduct Finset Fintype Kronecker Equiv
+  ClassMean Ideal Pointwise MatMul
+variable {N k n W O X E} [NeZero N] [CommRing W] [IsLocalRing W] [CommRing O] [IsDomain O]
+  [ValuationRing O] (T : TwistingData N W O) [Fintype X] [Fintype E]
+  (Q M : Matrix (X × (ZMod N → Monomials (Fin k) n)) E O) (R β : type_of% Qᵀ)
+
+lemma run126_of_pairing_nonzero (a z : O) {w G B}
+    (ha : a ≠ 0) (hR : R * Q = 1) (hw : ¬IsUnit w)
+    (h : ∀ i j, a * w ∣ (β * M - a • 1 :) i j)
+    (hn : ∀ u v F, Q *ᵥ u - M *ᵥ v = (a * w) • F → ∀ x, F ∘ (x, ·) ∈
+      T.translatesIn n G (maximalIdeal O) B) : ∃ l, card E + l ≤
+    finrank (ResidueField O) (X → (map (residue O) T).translatesIn n G ⊥ B) ∧
+    IndexDvd ⊤ (.map (β * Q).mulVecLin ⊤ ⊔ z • ⊤) (a ^ card E * z ^ l) := by
+  classical
+  let D := X × (ZMod N → Monomials (Fin k) n)
+  obtain ⟨K, _, P, _, q, e⟩ := isValuationPair_top.smith_normal_form (β * Q)
+  let L := {i : E // ¬ q i ∣ a}
+  let I0 : Matrix E L O := fun i j => if i = j.val then 1 else 0
+  let J0 : Matrix L E O := fun i j => if i.val = j then 1 else 0
+  have hcdiv (i : L) : a ∣ q i.val := by
+    rcases ValuationRing.cond a (q i.val) with h1 | h2
+    · exact h1
+    · exact (i.property h2).elim
+  choose c hc using hcdiv
+  have hcu (i : L) : ¬IsUnit (c i) := by
+    intro hu
+    apply i.property
+    obtain ⟨u, hu⟩ := hu
+    rw [hc i, ← hu]
+    exact ⟨↑u⁻¹, by simp [mul_assoc]⟩
+  have hJ0I0 : J0 * I0 = 1 := by
+    ext i j
+    simp [I0, J0, Matrix.mul_apply, Matrix.one_apply, Subtype.ext_iff]
+  have hJ0q : J0 * diagonal q = a • (diagonal c * J0) := by
+    ext i j
+    simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.smul_apply, smul_eq_mul]
+    by_cases hij : i.val = j
+    · subst j
+      simp [J0, hc]
+    · simp [J0, hij]
+  have hKK : K.1 * K.2 = (1 : Matrix E E O) := K.3
+  have hKK' : K.2 * K.1 = (1 : Matrix E E O) := K.4
+  have hPP : P.1 * P.2 = (1 : Matrix E E O) := P.3
+  have hPP' : P.2 * P.1 = (1 : Matrix E E O) := P.4
+  have hAP : (β * Q) * P.2 = K.1 * diagonal q := by
+    rw [e, Matrix.mul_assoc, hPP, Matrix.mul_one]
+  let S := P.2 * K.2
+  let Si := K.1 * P.1
+  have hSiS : Si * S = 1 := by
+    dsimp [Si, S]
+    rw [Matrix.mul_assoc K.1 P.1, ← Matrix.mul_assoc P.1 P.2, hPP,
+      Matrix.one_mul, hKK]
+  have hSSi : S * Si = 1 := by
+    dsimp [Si, S]
+    rw [Matrix.mul_assoc P.2 K.2, ← Matrix.mul_assoc K.2 K.1, hKK',
+      Matrix.one_mul, hPP']
+  have hR1 : (Si * R) * (Q * S) = 1 := by
+    calc
+      _ = Si * (R * Q) * S := by simp only [Matrix.mul_assoc]
+      _ = _ := by rw [hR, Matrix.mul_one, hSiS]
+  have hJI : (J0 * K.2) * (K.1 * I0) = 1 := by
+    calc
+      _ = J0 * (K.2 * K.1) * I0 := by simp only [Matrix.mul_assoc]
+      _ = _ := by rw [hKK', Matrix.mul_one, hJ0I0]
+  have hJQ : (J0 * K.2) * (β * (Q * S)) =
+      a • (diagonal c * (J0 * K.2)) := by
+    calc
+      _ = J0 * K.2 * ((β * Q) * P.2) * K.2 := by
+        dsimp [S]; simp only [Matrix.mul_assoc]
+      _ = J0 * diagonal q * K.2 := by
+        rw [hAP, Matrix.mul_assoc J0 K.2, ← Matrix.mul_assoc K.2 K.1,
+          hKK', Matrix.one_mul]
+      _ = _ := by rw [hJ0q, Matrix.smul_mul, Matrix.mul_assoc]
+  have hn1 : ∀ u v F, (Q * S) *ᵥ u - M *ᵥ v = (a * w) • F →
+      ∀ x, F ∘ (x, ·) ∈ T.translatesIn n G (maximalIdeal O) B := by
+    intro u v F h1
+    exact hn (S *ᵥ u) v F (by simpa only [Matrix.mulVec_mulVec] using h1)
+  -- Finite-dimensional injection over the residue field, no assumption on residue cardinality.
+  have hres : (R.map (residue O)) * (Q.map (residue O)) = 1 := by
+    rw [← Matrix.map_mul, hR]
+    simp
+  have hinj : Function.Injective (Q.map (residue O)).mulVecLin := by
+    apply Function.LeftInverse.injective (g := (R.map (residue O)).mulVecLin)
+    intro v
+    change (R.map (residue O)) *ᵥ ((Q.map (residue O)) *ᵥ v) = v
+    rw [← Matrix.mulVec_mulVec, hres, Matrix.one_mulVec]
+  have hcard : card E ≤ card D := by
+    simpa [D] using LinearMap.finrank_le_finrank_of_injective
+      (f := (Q.map (residue O)).mulVecLin) hinj
+  have hle : card L ≤ card D :=
+    (Fintype.card_le_of_injective (fun i : L => i.val) Subtype.val_injective).trans hcard
+  let i : L ↪ D := Classical.choice (Fintype.card_le_iff.mp hle)
+  have hrank := T.run120_rank_of_bad_block (Q * S) M (Si * R) β i
+    (K.1 * I0) (J0 * K.2) c ha hR1 hw hcu hJI hJQ h hn1
+  -- Reuse the same L; exact consumed budget avoids good-count subtraction.
+  have hgood (j : E) : ∃ t : O, q j ∣ a → q j * t = a := by
+    by_cases hj : q j ∣ a
+    · obtain ⟨t, ht⟩ := hj
+      exact ⟨t, fun _ => ht.symm⟩
+    · exact ⟨0, fun h => (hj h).elim⟩
+  choose t ht using hgood
+  let tt (j : E) := if q j ∣ a then t j else 0
+  let b (j : E) := if q j ∣ a then 0 else a
+  let d (j : E) := a * (if q j ∣ a then 1 else z)
+  have hd (j : E) : d j = q j * tt j + z * b j := by
+    by_cases hj : q j ∣ a
+    · simp [d, tt, b, hj, ht j hj]
+    · simp [d, tt, b, hj, mul_comm]
+  have hdet : (diagonal d).det = a ^ card E * z ^ card L := by
+    rw [Matrix.det_diagonal]
+    simp [d, L, Finset.prod_mul_distrib, ← Finset.prod_filter]
+  exact ⟨card L, hrank, run126_index_witness (β * Q) K.1 K.2 P.2
+    q tt b d z _ hKK hKK' hAP hd hdet⟩
+
+end TwistingData
+
+run_cmd Lean.logInfo "RUN126_PAIRING_DONE"
+
+namespace TwistingData
+
+open MvPolynomial Matrix IsLocalRing Function Module PiTensorProduct Finset Fintype Kronecker Equiv
+  ClassMean Ideal Pointwise MatMul
+attribute [local simp] dotProduct prod_prod_type prod_eq_zero_iff mul_sum sum_mul vecMul
+  sum_prod_type mulVec polyOfCoeffs Matrix.map IsConcreteLE.le_iff Submodule.mem_sup_left
+attribute [local simp ←] map_mul kroneckerPi_mul Matrix.mul_apply
+attribute [-simp] Matrix.one_apply _root_.map_inv
+attribute [local grind] dvd_trans deepIndicator twoBlock pow_mul pow_dvd_pow dvd_mul_of_dvd_right
+  dvd_def
+variable {N k n W O X E H} [NeZero N] [CommRing W] [IsLocalRing W] [CommRing O] [IsDomain O]
+  [ValuationRing O] (T : TwistingData N W O) (c : ℕ) {a r : Fin k} [Fintype X]
+  [Fintype E] (Q M : Matrix (X × (ZMod N → Monomials (Fin k) n)) E O) (R β : type_of% Qᵀ)
+
+
+variable [CharZero O]
+
+lemma run126_hasType_twisted_hecke (hp : ¬IsUnit (T.p : O)) {r ℓ κ y z} (big : HeckeSizes T.P T.o₀ N k n r
+  ℓ κ y z) {I M : Type} [Fintype H] [Fintype (_ ⧸ parahoric W (twoBlock k r))] [Fintype I]
+  [AddCommGroup M] [Module O M] (f : (X → I → O) →ₗ[O] M) {Y : End O M} (src :
+  X × _ ⧸ parahoric W (twoBlock k r) → X) (g : _ → GL (Fin k) W) (u : _ → GL H O) (J : I ≃ _ × H)
+  (hs : Injective fun e ↦ ((src e, ↑(transposeGL (g e))⁻¹) : X × _ ⧸ parahoric W (twoBlock k r)))
+  (hY : ∀ F, Y (f F) = f fun c i ↦ ∑ b, ∑ j, u (c, b) (J i).2 (J j).2 * (T.letterRep n (g (c, b)) *
+  diagonal ((T.p : O) ^ T.depth k n r ·) * T.letterRep n b.out⁻¹ :) (J j).1 (J i).1 * F (src (c, b))
+  j) m : HasType ↑T.p f.range m Y ((z + κ * m + y) * (Nat.card X * Nat.card I)) := by
+  have ⟨_, _, _, _, e, h1, _⟩ := big
+  set c := 2 * _ + 2
+  let S := T.map (residue O)
+  have ha : @Fin.val k ⟨r - 1, by lia⟩ + 1 = @Fin.val k ⟨r, by lia⟩ := by lia
+  obtain ⟨hu, _, x, hm⟩ := (T.w_sq ▸ hp) ∘ .pow 2, CharP.of_eq_zero S.prime
+    ((residue_eq_zero_iff _).2 hp), Finite.exists_le (T.depth k n r)
+  obtain ⟨U, U', ⟨b, Z, hZ, hZ', hρ⟩, ⟨Q, d, R, hj, h₀, hR, hQ⟩, Q', d', R', j', h₁, hR', hQ'⟩ :=
+    S.index_mul_finrank_excessCond_le ha big, S.sum_finrank_deepForms_le big x, T.exists_projector c
+    hp ha y e h1, T.exists_depth_factorization c ha.le hm _ _ ((prodAssoc H ..).symm.surjective.comp
+    (surjective_id.prodMap hs.bijective_of_finite.2)), T.exists_depth_factorization c ha.le hm (.map
+    id (·.1)) (·.2.2.out⁻¹) (⟨prodAssoc H X _ ·, by simp⟩)
+  obtain ⟨l, L, key⟩ := T.run126_of_pairing_nonzero Q (blockDiagonal (u · |>.2) ⊗ₖ Z * R'ᵀ) R
+    (Q'ᵀ * blockDiagonal (u · |>.1) ⊗ₖ diagonal b) (T.w ^ _) (T.p ^ m) (pow_ne_zero _ T.w_ne_zero) hR hu (fun i j ↦ by
+    grw [← pow_succ, one_le_two]
+    convert univ.dvd_sum fun y _ ↦ hZ' _ (hQ' (Pi.single i 1) y (by bound)) (R' j ⟨y, ·⟩)
+    simp [← transpose_eq_one.2 hR', ← (_ ⊗ₖ _).mul_assoc, ← mul_kronecker_mul, w_sq,
+      ← blockDiagonal_mul, mul_apply, diagonal, blockDiagonal_apply, one_apply, mul_assoc, pow_mul])
+      fun v _ _ h x γ hγ β hβ e ↦ by simpa [← pow_succ, pow_dvd_pow_iff T.w_ne_zero hu, c, e,
+      mem_span_singleton, Pi.smul_comp, -mulVec] using (Set.mem_of_eq_of_mem (congr($h
+      ∘ (x, ·)).symm.trans (by
+      rw [← mulVec_mulVec, ← (vec_bijective.2 (R'ᵀ *ᵥ _)).choose_spec, kronecker_mulVec_vec]; ext
+      simp; rfl)) (sub_mem (hQ v x (by bound)) (hZ _)) γ hγ β hβ)
+  let ε := .funCongrLeft O O ((((prodComm ..).trans (J.prodCongr (.refl X))).trans
+    (prodAssoc ..)).trans (prodComm ..)) ≪≫ₗ .curry ..
+  have := (IndexDvd.of_det_dvd (d'.det_transpose ▸ h₁) le_sup_left).comp le_top
+    (key.comp le_top (.of_det_dvd h₀ le_sup_left))
+  simp_rw [mul_left_comm, ← mul_pow, ← sq, pow_mul, w_sq, ← pow_mul, ← pow_add] at this
+  refine ⟨by simp [hY], _, ?_, this.map (f ∘ₗ ε) (by simp) ?_⟩
+  grw [← (by bound : c / 2 ≤ y)]
+  simp [Subgroup.index, card_congr J, c, ← mul_sum] at L U U' ⊢; rify at L
+  linear_combination (norm := linarith!) ↑m * L + card X * card H * (↑m * U + U')
+  simp [← LinearMap.range_comp, -IsConcreteLE.le_iff]
+  refine le_sup_of_le_left fun | _, ⟨F, rfl⟩ => ⟨ε ((b ·.2) * F), ?_⟩
+  simp [hY]; erw [hj, j']; congr!
+  simp [ε, ← J.symm.sum_comp, @sum_prod_type_right _ _ H, ← mulVec_mulVec, sq,
+    mul_apply, blockDiagonal, diagonal, ← w_sq, mul_pow, ite_and]
+  congr!; rw [sum_comm_cycle]; clear * - hρ; grind
+
+end TwistingData
+
+open Lean in
+run_cmd do
+  let a ← getConstInfo ``TwistingData.hasType_twisted_hecke
+  let b ← getConstInfo ``TwistingData.run126_hasType_twisted_hecke
+  let same ← Elab.Command.liftTermElabM do Meta.isDefEq a.type b.type
+  unless same && a.levelParams == b.levelParams do
+    throwError "RUN126 changed original HasType statement"
+  let some v := b.value? (allowOpaque := true) | throwError "missing HasType body"
+  let ds := v.getUsedConstants
+  unless ds.contains ``TwistingData.run126_of_pairing_nonzero &&
+    !ds.contains ``TwistingData.of_pairing &&
+    ds.contains ``TwistingData.exists_projector &&
+    ds.contains ``TwistingData.exists_depth_factorization do
+    throwError "RUN126 actual caller guard failed"
+  let p ← getConstInfo ``TwistingData.run126_of_pairing_nonzero
+  let some pv := p.value? (allowOpaque := true) | throwError "missing pairing body"
+  unless pv.getUsedConstants.contains ``TwistingData.run120_rank_of_bad_block &&
+    pv.getUsedConstants.contains ``run126_index_witness &&
+    !pv.getUsedConstants.contains ``TwistingData.of_pairing do
+    throwError "RUN126 pairing guard failed"
+  for n in #[``run126_index_witness, ``TwistingData.run126_of_pairing_nonzero,
+      ``TwistingData.run126_hasType_twisted_hecke] do
+    let axs ← collectAxioms n
+    unless axs.all (fun x => #[``propext,``Classical.choice,``Quot.sound].contains x) do
+      throwError "RUN126 unexpected axiom {n}"
+  logInfo "RUN126_ACTUAL_CALLER_GUARDS_OK"
+
+#print axioms TwistingData.run126_hasType_twisted_hecke
+
+/- RESUME HERE: stage this file as Run126Caller.lean in the authenticated
+RUN121/RUN123 workspace (Run120BadBlock accepted source above), run lean
+with bounded per-declaration markers, inspect actual first diagnostic.
+Only after all original-type and direct guards pass, transport to
+Columns.hasType_markOperator and request constructor-inclusive audit.
+Do not use the old general pairing theorem as a shortcut. No new
+native pass, no global retirement; baseline preserved.
+HANDOFF editor/integration: RUN125 is in canonical spine; only simplify
+its index witness to the consumed budget after audit. D1/E1 unchanged.
+-/
