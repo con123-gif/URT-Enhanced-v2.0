@@ -4353,3 +4353,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/structure/2
 timeout_minutes = 320
 requested_by = "GPT URT structure lane; dynamic least-resistance pointwise support replay"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-theta-spread-domain-20261129"
+question = "Theta RUN117: repair actual RUN116 scalar-map domain elaboration with explicit source and composition, retain exact original types and guards; replay in authenticated extended cache, five-root graph and scan/prune."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN117_SPREAD_EXPLICIT_DOMAIN_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT theta lane; 29 November actual compiler diagnostic repair"
+claim = "independent"
