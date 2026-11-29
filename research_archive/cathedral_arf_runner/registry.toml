@@ -4685,3 +4685,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; consolidation actual marked Hecke caller"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-run132-fixed-instance-replay-20261129"
+question = "RUN132 exact fixed-instance header repair after actual 10:14:55 failure; retain bounded stage, native instance proof, guard, all terminal masks and frozen parents. No new premise or human proof claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_FIXED_INSTANCE_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT interactive integration; precise first compiler diagnostic"
+claim = "independent"
