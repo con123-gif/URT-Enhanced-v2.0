@@ -1,0 +1,26 @@
+{
+  "masks": {
+    "Data.enough_forms": 31,
+    "Data.finrank_rows_ne_zero": 127,
+    "Data.run114_a2_family": 20,
+    "run116_a2_relative_star": 16,
+    "run116_a2_relative_primeError": 16,
+    "run116_a2_relative_right_half": 16,
+    "run116_a2_relative_zeta_line": 16,
+    "Data.ramifiedColumns_fill_rows": 127,
+    "Filling.Fits.exists_translate_finrank_comap_le": 127,
+    "Filling.energy_fixingSet_le": 127,
+    "Filling.sum_le_of_positive_type": 127,
+    "Data.finrank_rows_le_mass": 127,
+    "Filling.sieve": 127,
+    "Data.short_forms": 43,
+    "Data.exists_family_covolumeSq_le": 11,
+    "Data.heightLe_volume_ratio_sq": 39,
+    "Data.volume_iota_eq_prod_liftVolume": 39,
+    "Data.heightLe_volume_rows": 127,
+    "Data.CostsSquares.mul": 127,
+    "Data.dep96_relative_C": 88
+  },
+  "terminal_bit": 64,
+  "human_assembly_verified": false
+}
