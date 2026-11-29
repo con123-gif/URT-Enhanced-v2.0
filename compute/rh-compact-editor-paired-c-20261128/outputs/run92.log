@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN124_PAIRED_C_CALLER_REPLAY.py", line 116, in <module>
+    main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN124_PAIRED_C_CALLER_REPLAY.py", line 113, in main
+    q.main()
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN108_URT_NATIVE_ENDPOINT_JOIN.py", line 169, in main
+    exec(inner,{"__name__":"__main__","__file__":str(OLD),
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN92_C2_SQUARED_STAR_REPLAY.py", line 192, in <module>
+    checks["new_C_in_new_star"]=reaches(5,roots[3])
+                     ^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN92_C2_SQUARED_STAR_REPLAY.py", line 139, in main
+    run["guard_observed"]=s["guard"] in (out/(module+".log")).read_text()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN92_C2_SQUARED_STAR_REPLAY.py", line 80, in step
+    return receipt
+    ^^^^^^^^^^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN89_C2_RESTORED_STAR_REPLAY.py", line 59, in need
+    if not ok: raise RuntimeError(reason)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: first failed phase: EditorSignedEventualDeterminant
