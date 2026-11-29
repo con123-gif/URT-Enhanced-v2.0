@@ -1,0 +1,75 @@
+{
+  "scope": "RUN116 diagnostic repair of six unchanged helper statements",
+  "native_verified": true,
+  "graph_and_prune_complete": false,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "fd3519caf68865228bd604a884a45f6eff8d9bb771e912ff3179fb2de44f5eab"
+    },
+    "intake": {
+      "returncode": 0,
+      "log": "intake.log",
+      "log_sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "7126b73511144608db8f8fb096c404052b87e1e175e17f660bbaa41768a4531e"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "a2d5975179b53db1c270ecc411b15852203a0de803af87058fafd8162846cfb7"
+    },
+    "restore_original_cache": {
+      "returncode": 0,
+      "log": "restore_original_cache.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pairing_compile": {
+      "returncode": 0,
+      "log": "pairing_compile.log",
+      "log_sha256": "253f040455666d7ac6eb445a022763fdfe8575e6f9570c995a3286bb6d62dd68"
+    },
+    "rank_compile": {
+      "returncode": 0,
+      "log": "rank_compile.log",
+      "log_sha256": "3e392b4276f3eed88f2b236b875ee1548a0a59b7009084203cd48caab5554071"
+    },
+    "bad_block_compile": {
+      "returncode": 0,
+      "log": "bad_block_compile.log",
+      "log_sha256": "80578e80df1ef536a084b4b25af4d329bbf5731ceec1e3d9b81e4bfcd3379280"
+    },
+    "actual_caller_compile": {
+      "returncode": 1,
+      "log": "actual_caller_compile.log",
+      "log_sha256": "518c5cb53d157af484bf3124a76406e7e31563f8592325448bd4d580b2e6d06d"
+    }
+  },
+  "artifact_verified": true,
+  "error": "actual caller compile/guard failure"
+}

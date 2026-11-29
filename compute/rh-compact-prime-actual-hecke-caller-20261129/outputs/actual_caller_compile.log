@@ -1,0 +1,913 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:61:54: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:70:12: warning: This simp argument is unused:
+  Matrix.diagonal_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_eq_mul, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:71:12: warning: This simp argument is unused:
+  Matrix.diagonal_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.diagonal_apply, hij, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:71:33: warning: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.diagonal_mul, hij, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RUN126_INDEX_WITNESS_DONE
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:117:47: error: Tactic `rcases` failed: `w✝ : O` is not an inductive datatype
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:127:30: error: unsolved goals
+N k n : ℕ
+W O : Type
+X : Type u_2
+E : Type u_1
+inst✝⁷ : NeZero N
+inst✝⁶ : CommRing W
+inst✝⁵ : IsLocalRing W
+inst✝⁴ : CommRing O
+inst✝³ : IsDomain O
+inst✝² : ValuationRing O
+T : TwistingData N W O
+inst✝¹ : Fintype X
+inst✝ : Fintype E
+Q M : Matrix (X × (ZMod N → Monomials (Fin k) n)) E O
+R β : Matrix E (X × (ZMod N → Monomials (Fin k) n)) O
+a z w : O
+G : Fin k → ℕ
+B : Set (ZMod N → Monomials (Fin k) n)
+ha : a ≠ 0
+hR : R * Q = 1
+hw : ¬IsUnit w
+h : ∀ (i j : E), a * w ∣ (β * M - a • 1) i j
+hn :
+  ∀ (u v : E → O) (F : X × (ZMod N → Monomials (Fin k) n) → O),
+    Q *ᵥ u - M *ᵥ v = (a * w) • F → ∀ (x : X), (F ∘ fun x_1 => (x, x_1)) ∈ T.translatesIn n G (maximalIdeal O) B
+D : Type (max u_2 0) := X × (ZMod N → Monomials (Fin k) n)
+K : GL E O
+left✝¹ : K ∈ intGL E ⊤
+P : GL E O
+left✝ : P ∈ intGL E ⊤
+q : E → O
+e : β * Q = ↑K * diagonal q * ↑P
+L : Type (max 0 u_1) := { i // ¬q i ∣ a }
+I0 : Matrix E L O := fun i j => if i = ↑j then 1 else 0
+J0 : Matrix L E O := fun i j => if ↑i = j then 1 else 0
+c : L → O
+hc : ∀ (i : L), q ↑i = a * c i
+hcu : ∀ (i : L), ¬IsUnit (c i)
+i j : L
+⊢ ((fun i j => if ↑i = j then 1 else 0) * fun i j => if i = ↑j then 1 else 0) i j = if i = j then 1 else 0
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:147:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑P * (P.inv * ?N)
+in the target expression
+  ↑K * (↑P * (↑P⁻¹ * ↑K⁻¹)) = 1
+
+N k n : ℕ
+W O : Type
+X : Type u_2
+E : Type u_1
+inst✝⁷ : NeZero N
+inst✝⁶ : CommRing W
+inst✝⁵ : IsLocalRing W
+inst✝⁴ : CommRing O
+inst✝³ : IsDomain O
+inst✝² : ValuationRing O
+T : TwistingData N W O
+inst✝¹ : Fintype X
+inst✝ : Fintype E
+Q M : Matrix (X × (ZMod N → Monomials (Fin k) n)) E O
+R β : Matrix E (X × (ZMod N → Monomials (Fin k) n)) O
+a z w : O
+G : Fin k → ℕ
+B : Set (ZMod N → Monomials (Fin k) n)
+ha : a ≠ 0
+hR : R * Q = 1
+hw : ¬IsUnit w
+h : ∀ (i j : E), a * w ∣ (β * M - a • 1) i j
+hn :
+  ∀ (u v : E → O) (F : X × (ZMod N → Monomials (Fin k) n) → O),
+    Q *ᵥ u - M *ᵥ v = (a * w) • F → ∀ (x : X), (F ∘ fun x_1 => (x, x_1)) ∈ T.translatesIn n G (maximalIdeal O) B
+D : Type (max u_2 0) := X × (ZMod N → Monomials (Fin k) n)
+K : GL E O
+left✝¹ : K ∈ intGL E ⊤
+P : GL E O
+left✝ : P ∈ intGL E ⊤
+q : E → O
+e : β * Q = ↑K * diagonal q * ↑P
+L : Type (max 0 u_1) := { i // ¬q i ∣ a }
+I0 : Matrix E L O := fun i j => if i = ↑j then 1 else 0
+J0 : Matrix L E O := fun i j => if ↑i = j then 1 else 0
+c : L → O
+hc : ∀ (i : L), q ↑i = a * c i
+hcu : ∀ (i : L), ¬IsUnit (c i)
+hJ0I0 : J0 * I0 = 1
+hJ0q : J0 * diagonal q = a • (diagonal c * J0)
+hKK : ↑K * K.inv = 1
+hKK' : K.inv * ↑K = 1
+hPP : ↑P * P.inv = 1
+hPP' : P.inv * ↑P = 1
+hAP : β * Q * P.inv = ↑K * diagonal q
+S : Matrix E E O := P.inv * K.inv
+Si : Matrix E E O := ↑K * ↑P
+⊢ ↑K * (↑P * (↑P⁻¹ * ↑K⁻¹)) = 1
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:151:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  P.inv * K.inv * ?N
+in the target expression
+  ↑P⁻¹ * ↑K⁻¹ * (↑K * ↑P) = 1
+
+N k n : ℕ
+W O : Type
+X : Type u_2
+E : Type u_1
+inst✝⁷ : NeZero N
+inst✝⁶ : CommRing W
+inst✝⁵ : IsLocalRing W
+inst✝⁴ : CommRing O
+inst✝³ : IsDomain O
+inst✝² : ValuationRing O
+T : TwistingData N W O
+inst✝¹ : Fintype X
+inst✝ : Fintype E
+Q M : Matrix (X × (ZMod N → Monomials (Fin k) n)) E O
+R β : Matrix E (X × (ZMod N → Monomials (Fin k) n)) O
+a z w : O
+G : Fin k → ℕ
+B : Set (ZMod N → Monomials (Fin k) n)
+ha : a ≠ 0
+hR : R * Q = 1
+hw : ¬IsUnit w
+h : ∀ (i j : E), a * w ∣ (β * M - a • 1) i j
+hn :
+  ∀ (u v : E → O) (F : X × (ZMod N → Monomials (Fin k) n) → O),
+    Q *ᵥ u - M *ᵥ v = (a * w) • F → ∀ (x : X), (F ∘ fun x_1 => (x, x_1)) ∈ T.translatesIn n G (maximalIdeal O) B
+D : Type (max u_2 0) := X × (ZMod N → Monomials (Fin k) n)
+K : GL E O
+left✝¹ : K ∈ intGL E ⊤
+P : GL E O
+left✝ : P ∈ intGL E ⊤
+q : E → O
+e : β * Q = ↑K * diagonal q * ↑P
+L : Type (max 0 u_1) := { i // ¬q i ∣ a }
+I0 : Matrix E L O := fun i j => if i = ↑j then 1 else 0
+J0 : Matrix L E O := fun i j => if ↑i = j then 1 else 0
+c : L → O
+hc : ∀ (i : L), q ↑i = a * c i
+hcu : ∀ (i : L), ¬IsUnit (c i)
+hJ0I0 : J0 * I0 = 1
+hJ0q : J0 * diagonal q = a • (diagonal c * J0)
+hKK : ↑K * K.inv = 1
+hKK' : K.inv * ↑K = 1
+hPP : ↑P * P.inv = 1
+hPP' : P.inv * ↑P = 1
+hAP : β * Q * P.inv = ↑K * diagonal q
+S : Matrix E E O := P.inv * K.inv
+Si : Matrix E E O := ↑K * ↑P
+hSiS : Si * S = 1
+⊢ ↑P⁻¹ * ↑K⁻¹ * (↑K * ↑P) = 1
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:182:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?M * ?N) *ᵥ ?v
+in the target expression
+  R.map ⇑(residue O) *ᵥ Q.map ⇑(residue O) *ᵥ v = v
+
+N k n : ℕ
+W O : Type
+X : Type u_2
+E : Type u_1
+inst✝⁷ : NeZero N
+inst✝⁶ : CommRing W
+inst✝⁵ : IsLocalRing W
+inst✝⁴ : CommRing O
+inst✝³ : IsDomain O
+inst✝² : ValuationRing O
+T : TwistingData N W O
+inst✝¹ : Fintype X
+inst✝ : Fintype E
+Q M : Matrix (X × (ZMod N → Monomials (Fin k) n)) E O
+R β : Matrix E (X × (ZMod N → Monomials (Fin k) n)) O
+a z w : O
+G : Fin k → ℕ
+B : Set (ZMod N → Monomials (Fin k) n)
+ha : a ≠ 0
+hR : R * Q = 1
+hw : ¬IsUnit w
+h : ∀ (i j : E), a * w ∣ (β * M - a • 1) i j
+hn :
+  ∀ (u v : E → O) (F : X × (ZMod N → Monomials (Fin k) n) → O),
+    Q *ᵥ u - M *ᵥ v = (a * w) • F → ∀ (x : X), (F ∘ fun x_1 => (x, x_1)) ∈ T.translatesIn n G (maximalIdeal O) B
+D : Type (max u_2 0) := X × (ZMod N → Monomials (Fin k) n)
+K : GL E O
+left✝¹ : K ∈ intGL E ⊤
+P : GL E O
+left✝ : P ∈ intGL E ⊤
+q : E → O
+e : β * Q = ↑K * diagonal q * ↑P
+L : Type (max 0 u_1) := { i // ¬q i ∣ a }
+I0 : Matrix E L O := fun i j => if i = ↑j then 1 else 0
+J0 : Matrix L E O := fun i j => if ↑i = j then 1 else 0
+c : L → O
+hc : ∀ (i : L), q ↑i = a * c i
+hcu : ∀ (i : L), ¬IsUnit (c i)
+hJ0I0 : J0 * I0 = 1
+hJ0q : J0 * diagonal q = a • (diagonal c * J0)
+hKK : ↑K * K.inv = 1
+hKK' : K.inv * ↑K = 1
+hPP : ↑P * P.inv = 1
+hPP' : P.inv * ↑P = 1
+hAP : β * Q * P.inv = ↑K * diagonal q
+S : Matrix E E O := P.inv * K.inv
+Si : Matrix E E O := ↑K * ↑P
+hSiS : Si * S = 1
+hSSi : S * Si = 1
+hR1 : Si * R * (Q * S) = 1
+hJI : J0 * K.inv * (↑K * I0) = 1
+hJQ : J0 * K.inv * (β * (Q * S)) = a • (diagonal c * (J0 * K.inv))
+hn1 :
+  ∀ (u v : E → O) (F : X × (ZMod N → Monomials (Fin k) n) → O),
+    (Q * S) *ᵥ u - M *ᵥ v = (a * w) • F → ∀ (x : X), (F ∘ fun x_1 => (x, x_1)) ∈ T.translatesIn n G (maximalIdeal O) B
+hres : R.map ⇑(residue O) * Q.map ⇑(residue O) = 1
+v : E → IsLocalRing.ResidueField O
+⊢ R.map ⇑(residue O) *ᵥ Q.map ⇑(residue O) *ᵥ v = v
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:188:37: error(lean.unknownIdentifier): Unknown constant `Fintype.card_le_iff.mp`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:205:60: error: unsolved goals
+N k n : ℕ
+W O : Type
+X : Type u_2
+E : Type u_1
+inst✝⁷ : NeZero N
+inst✝⁶ : CommRing W
+inst✝⁵ : IsLocalRing W
+inst✝⁴ : CommRing O
+inst✝³ : IsDomain O
+inst✝² : ValuationRing O
+T : TwistingData N W O
+inst✝¹ : Fintype X
+inst✝ : Fintype E
+Q M : Matrix (X × (ZMod N → Monomials (Fin k) n)) E O
+R β : Matrix E (X × (ZMod N → Monomials (Fin k) n)) O
+a z w : O
+G : Fin k → ℕ
+B : Set (ZMod N → Monomials (Fin k) n)
+ha : a ≠ 0
+hR : R * Q = 1
+hw : ¬IsUnit w
+h : ∀ (i j : E), a * w ∣ (β * M - a • 1) i j
+hn :
+  ∀ (u v : E → O) (F : X × (ZMod N → Monomials (Fin k) n) → O),
+    Q *ᵥ u - M *ᵥ v = (a * w) • F → ∀ (x : X), (F ∘ fun x_1 => (x, x_1)) ∈ T.translatesIn n G (maximalIdeal O) B
+D : Type (max u_2 0) := X × (ZMod N → Monomials (Fin k) n)
+K : GL E O
+left✝¹ : K ∈ intGL E ⊤
+P : GL E O
+left✝ : P ∈ intGL E ⊤
+q : E → O
+e : β * Q = ↑K * diagonal q * ↑P
+L : Type (max 0 u_1) := { i // ¬q i ∣ a }
+I0 : Matrix E L O := fun i j => if i = ↑j then 1 else 0
+J0 : Matrix L E O := fun i j => if ↑i = j then 1 else 0
+c : L → O
+hc : ∀ (i : L), q ↑i = a * c i
+hcu : ∀ (i : L), ¬IsUnit (c i)
+hJ0I0 : J0 * I0 = 1
+hJ0q : J0 * diagonal q = a • (diagonal c * J0)
+hKK : ↑K * K.inv = 1
+hKK' : K.inv * ↑K = 1
+hPP : ↑P * P.inv = 1
+hPP' : P.inv * ↑P = 1
+hAP : β * Q * P.inv = ↑K * diagonal q
+S : Matrix E E O := P.inv * K.inv
+Si : Matrix E E O := ↑K * ↑P
+hSiS : Si * S = 1
+hSSi : S * Si = 1
+hR1 : Si * R * (Q * S) = 1
+hJI : J0 * K.inv * (↑K * I0) = 1
+hJQ : J0 * K.inv * (β * (Q * S)) = a • (diagonal c * (J0 * K.inv))
+hn1 :
+  ∀ (u v : E → O) (F : X × (ZMod N → Monomials (Fin k) n) → O),
+    (Q * S) *ᵥ u - M *ᵥ v = (a * w) • F → ∀ (x : X), (F ∘ fun x_1 => (x, x_1)) ∈ T.translatesIn n G (maximalIdeal O) B
+hres : R.map ⇑(residue O) * Q.map ⇑(residue O) = 1
+hinj : Function.Injective ⇑(Q.map ⇑(residue O)).mulVecLin
+hcard : Fintype.card E ≤ Fintype.card D
+hle : Fintype.card L ≤ Fintype.card D
+i : L ↪ D := Classical.choice ⋯
+hrank :
+  Fintype.card E + Fintype.card L ≤
+    finrank (IsLocalRing.ResidueField O) (X → SubmoduleElem ((map (residue O) T).translatesIn n G ⊥ B))
+t : E → O
+ht : ∀ (j : E), q j ∣ a → q j * t j = a
+tt : E → O := fun j => if q j ∣ a then t j else 0
+b : E → O := fun j => if q j ∣ a then 0 else a
+d : E → O := fun j => a * if q j ∣ a then 1 else z
+hd : ∀ (j : E), d j = q j * tt j + z * b j
+⊢ (∏ j, if q j ∣ a then a else a * z) = a ^ Fintype.card E * z ^ (Fintype.card E - Fintype.card { x // q x ∣ a })
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:208:24: error(lean.unknownIdentifier): Unknown identifier `run126_index_witness`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:129:18: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [I0, J0, Matrix.one_apply, Subtype.ext_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:129:54: warning: This simp argument is unused:
+  Subtype.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [I0, J0, Matrix.mul_apply, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:207:16: warning: This simp argument is unused:
+  Finset.prod_mul_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, L, ← Finset.prod_filter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:207:41: warning: This simp argument is unused:
+  ← Finset.prod_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, L, Finset.prod_mul_distrib]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RUN126_PAIRING_DONE
+Try these:
+  [apply] [grind .] for pattern: [@Dvd.dvd #6 _ #4 #2, @Dvd.dvd _ _ #4 #3]
+  [apply] [grind →] for pattern: [@Dvd.dvd #6 _ #4 #3, @Dvd.dvd _ _ #3 #2]
+  [apply] [grind <=] for pattern: [@Dvd.dvd #6 _ #4 #2, @Dvd.dvd _ _ #3 #2]
+Try these:
+  [apply] [grind =] for pattern: [@HPow.hPow #4 `[ℕ] _ _ #2 (@HMul.hMul `[ℕ] `[ℕ] `[ℕ] `[instHMul] #1 #0)]
+  [apply] [grind =_] for pattern: [@HPow.hPow #4 `[ℕ] _ _ (@HPow.hPow _ `[ℕ] _ _ #2 #1) #0]
+Try these:
+  [apply] [grind .] for pattern: [@HPow.hPow #5 `[ℕ] _ _ #1 #3, @HPow.hPow _ `[ℕ] _ _ #1 #2]
+  [apply] [grind =>] for pattern: [@LE.le `[ℕ] `[instLENat] #3 #2, @HPow.hPow #5 `[ℕ] _ _ #1 #3]
+Try these:
+  [apply] [grind .] for pattern: [@Dvd.dvd #5 _ #3 (@HMul.hMul _ _ _ _ #0 #2)]
+  [apply] [grind =>] for pattern: [@Dvd.dvd #5 _ #3 #2, @Dvd.dvd _ _ #3 (@HMul.hMul _ _ _ _ #0 #2)]
+  [apply] [grind! =>] for pattern: [@Dvd.dvd #5 _ #3 #2, @HMul.hMul _ _ _ _ #0 #2]
+Try this:
+  [apply] [grind =] for pattern: [@Dvd.dvd #3 _ #1 #0]
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:259:6: error: Ambiguous term
+  mem_span_singleton
+Possible interpretations:
+  Ideal.mem_span_singleton : ?m.1018 ∈ Ideal.span {?m.1019} ↔ ?m.1019 ∣ ?m.1018
+  
+  Submodule.mem_span_singleton : ?m.1021 ∈ ?m.1016 ∙ ?m.1022 ↔ ∃ a, a • ?m.1022 = ?m.1021
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:258:37: error: Type mismatch: After simplification, term
+  Set.mem_of_eq_of_mem
+    (Eq.trans (Eq.symm (id (congrArg (fun x_1 => x_1 ∘ fun x_2 => (x, x_2)) h)))
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun _a =>
+              ((Q *ᵥ v - _a) ∘ fun x_1 => (x, x_1)) =
+                ((Q *ᵥ v) ∘ fun x_1 => (x, x_1)) -
+                  Z *ᵥ fun j => ((vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose * blockDiagonal fun k => (↑(u k))⁻¹ᵀ) j x)
+            (Eq.symm
+              (mulVec_mulVec x✝¹ (kroneckerMap (fun x1 x2 => x1 * x2) (blockDiagonal fun x => (u x).inv) Z) R'ᵀ))))
+        (Eq.mpr
+          (id
+            (congrArg
+              (fun _a =>
+                ((Q *ᵥ v - kroneckerMap (fun x1 x2 => x1 * x2) (blockDiagonal fun x => (u x).inv) Z *ᵥ _a) ∘ fun x_1 =>
+                    (x, x_1)) =
+                  ((Q *ᵥ v) ∘ fun x_1 => (x, x_1)) -
+                    Z *ᵥ fun j => ((vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose * blockDiagonal fun k => (↑(u k))⁻¹ᵀ) j x)
+              (Eq.symm (Exists.choose_spec (vec_bijective.right (R'ᵀ *ᵥ x✝¹))))))
+          (Eq.mpr
+            (id
+              (congrArg
+                (fun _a =>
+                  ((Q *ᵥ v - _a) ∘ fun x_1 => (x, x_1)) =
+                    ((Q *ᵥ v) ∘ fun x_1 => (x, x_1)) -
+                      Z *ᵥ fun j =>
+                        ((vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose * blockDiagonal fun k => (↑(u k))⁻¹ᵀ) j x)
+                (kronecker_mulVec_vec Z (vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose (blockDiagonal fun x => (u x).inv))))
+            (_root_.funext fun x_1 =>
+              Eq.mpr
+                (id
+                  (Eq.trans
+                    (_root_.congr
+                      (congrArg Eq
+                        (Eq.trans
+                          (congrFun'
+                            (congrFun'
+                              (congrArg Function.comp
+                                (congrArg (HSub.hSub (Q *ᵥ v))
+                                  (congrArg vec
+                                    (Eq.trans
+                                      (congrArg (HMul.hMul (Z * (vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose))
+                                        (Eq.trans
+                                          (congrArg transpose
+                                            (congrArg blockDiagonal (_root_.funext fun x => coe_units_inv (u x))))
+                                          (blockDiagonal_transpose fun x => (↑(u x))⁻¹)))
+                                      (Matrix.mul_assoc Z (vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose
+                                        (blockDiagonal fun k => (↑(u k))⁻¹ᵀ))))))
+                              fun x_2 => (x, x_2))
+                            x_1)
+                          (congrFun'
+                            (congrArg HSub.hSub
+                              (Eq.trans
+                                (Eq.trans
+                                  (Finset.sum_congr (Eq.refl univ) fun x_2 a => Eq.refl (Q (x, x_1) x_2 * v x_2))
+                                  (sum_prod_type fun x_2 => Q (x, x_1) x_2 * v x_2))
+                                (sum_prod_type fun x_2 => ∑ y, Q (x, x_1) (x_2, y) * v (x_2, y))))
+                            ((Z * ((vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose * blockDiagonal fun k => (↑(u k))⁻¹ᵀ)) x_1
+                              x))))
+                      (_root_.congr
+                        (congrArg HSub.hSub
+                          (Eq.trans
+                            (Eq.trans (Finset.sum_congr (Eq.refl univ) fun x_2 a => Eq.refl (Q (x, x_1) x_2 * v x_2))
+                              (sum_prod_type fun x_2 => Q (x, x_1) x_2 * v x_2))
+                            (sum_prod_type fun x_2 => ∑ y, Q (x, x_1) (x_2, y) * v (x_2, y))))
+                        (Finset.sum_congr (Eq.refl univ) fun x_2 a =>
+                          Eq.refl
+                            (Z x_1 x_2 *
+                              ((vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose * blockDiagonal fun k => (↑(u k))⁻¹ᵀ) x_2 x))))
+                    sub_right_inj._simp_1))
+                (Eq.refl
+                  ((Z * ((vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose * blockDiagonal fun k => (↑(u k))⁻¹ᵀ)) x_1 x)))))))
+    (sub_mem
+      (hQ v x
+        (Eq.ndrec (motive := fun {N} =>
+          ∀ [inst : NeZero N] (T : TwistingData N W O),
+            ¬IsUnit ↑T.p →
+              HeckeSizes T.P T.o₀ N k n r ℓ κ y z →
+                ∀ (J : I ≃ (ZMod N → Monomials (Fin k) n) × H),
+                  (∀ (F : X → I → O),
+                      Y (f F) =
+                        f fun c i =>
+                          ∑ b,
+                            ∑ j,
+                              ↑(u (c, b)) (J i).2 (J j).2 *
+                                  (((T.letterRep n) (g (c, b)) * diagonal fun x => ↑T.p ^ T.depth k n r x) *
+                                      (T.letterRep n) (Quotient.out b)⁻¹)
+                                    (J j).1 (J i).1 *
+                                F (src (c, b)) j) →
+                    N * (n * (k * (ℓ + 2))) + n + k < T.P ^ ℓ →
+                      let c := 2 * ((k + k ^ 2) * (T.o₀ * N) * N) + 2;
+                      6 * ↑c + 2 ≤ y ∧
+                          2 * (↑N + 2) * ↑k / y ≤ κ ∧
+                            (y + ↑N * (↑k + 1)) * ↑k * ↑T.P ^ (3 * r) + ↑k + 2 ≤ y⁻¹ * ↑n ∧
+                              ↑N * ↑n * (1 / ↑T.P ^ (2 * r) + ↑r ^ 2 / (↑k * ↑T.P)) ≤ z →
+                        let S := map (residue O) T;
+                        (IsUnit T.w → False) →
+                          CharP (IsLocalRing.ResidueField O) S.p →
+                            (∀ (i : ZMod N → Monomials (Fin k) n), T.depth k n r i ≤ x✝²) →
+                              ↑(parahoric W
+                                          (twoBlock k
+                                            ↑⟨r, run126_hasType_twisted_hecke._proof_3 left✝³ left✝²⟩)).index *
+                                    ↑(finrank (IsLocalRing.ResidueField O)
+                                        (SubmoduleElem
+                                          (S.excessCond n ⟨r - 1, run126_hasType_twisted_hecke._proof_2 left✝³ left✝²⟩
+                                            ⟨r, run126_hasType_twisted_hecke._proof_3 left✝³ left✝²⟩ ⊥ y))) ≤
+                                  (1 + κ) * ↑(Fintype.card (Monomials (Fin k) n)) ^ N →
+                                ∑ d ∈ range x✝²,
+                                      ↑(finrank (IsLocalRing.ResidueField O) (SubmoduleElem (S.deepForms k n r d))) ≤
+                                    (1 + z) * ↑(Fintype.card (Monomials (Fin k) n)) ^ N →
+                                  ∀ (b : (ZMod N → Monomials (Fin k) n) → O)
+                                    (Z : Matrix (ZMod N → Monomials (Fin k) n) (ZMod N → Monomials (Fin k) n) O),
+                                    (∀ (F : (ZMod N → Monomials (Fin k) n) → O),
+                                        Z *ᵥ F ∈
+                                          T.excessCond n ⟨r - 1, run126_hasType_twisted_hecke._proof_2 left✝³ left✝²⟩
+                                            ⟨r, run126_hasType_twisted_hecke._proof_3 left✝³ left✝²⟩
+                                            (Ideal.span {T.w ^ c}) y) →
+                                      (∀
+                                          y_1 ∈
+                                            T.excessCond n ⟨r - 1, run126_hasType_twisted_hecke._proof_2 left✝³ left✝²⟩
+                                              ⟨r, run126_hasType_twisted_hecke._proof_3 left✝³ left✝²⟩
+                                              (Ideal.span {T.w ^ c}) (y - (4 * ↑c + 2)),
+                                          ∀ (F : (ZMod N → Monomials (Fin k) n) → O),
+                                            T.w ^ c ∣
+                                              y_1 ⬝ᵥ (b * Z *ᵥ F) - ↑T.p ^ ((k + k ^ 2) * (T.o₀ * N) * N) * y_1 ⬝ᵥ F) →
+                                        (∀ (γ : GL (Fin k) W) (α β : ZMod N → Monomials (Fin k) n),
+                                            b β * (T.letterRep n) (transposeGL γ) β α = b α * (T.letterRep n) γ α β) →
+                                          ∀
+                                            (Q :
+                                              Matrix
+                                                ((H × X × GL (Fin k) W ⧸ parahoric W (twoBlock k r)) ×
+                                                  (ZMod N → Monomials (Fin k) n))
+                                                ((H × X) × (ZMod N → Monomials (Fin k) n)) O)
+                                            (d :
+                                              Matrix ((H × X) × (ZMod N → Monomials (Fin k) n))
+                                                ((H × X) × (ZMod N → Monomials (Fin k) n)) O)
+                                            (R :
+                                              Matrix ((H × X) × (ZMod N → Monomials (Fin k) n))
+                                                ((H × X × GL (Fin k) W ⧸ parahoric W (twoBlock k r)) ×
+                                                  (ZMod N → Monomials (Fin k) n))
+                                                O),
+                                            (Q * d =
+                                                of fun x x_2 =>
+                                                  match x with
+                                                  | (e, α) =>
+                                                    match x_2 with
+                                                    | (x, β) =>
+                                                      if
+                                                          ((Prod.map id (fun e => (src e, ↑(transposeGL (g e))⁻¹)) e).1,
+                                                              (Prod.map id (fun e => (src e, ↑(transposeGL (g e))⁻¹))
+                                                                    e).2.1) =
+                                                            x then
+                                                        ((diagonal fun x =>
+                                                              T.w ^
+                                                                T.depth k n
+                                                                  (↑⟨r,
+                                                                      run126_hasType_twisted_hecke._proof_3 left✝³
+                                                                        left✝²⟩)
+                                                                  x) *
+                                                            (T.letterRep n) (transposeGL (g e.2)))
+                                                          α β
+                                                      else 0) →
+                                              d.det ∣
+                                                  T.w ^
+                                                    ∑ τ ∈ range x✝²,
+                                                      finrank (IsLocalRing.ResidueField O)
+                                                        (H × X →
+                                                          SubmoduleElem
+                                                            ((map (residue O) T).deepForms k n
+                                                              (↑⟨r,
+                                                                  run126_hasType_twisted_hecke._proof_3 left✝³ left✝²⟩)
+                                                              τ)) →
+                                                R * Q = 1 →
+                                                  (∀ (j : (H × X) × (ZMod N → Monomials (Fin k) n) → O)
+                                                      (e : H × X × GL (Fin k) W ⧸ parahoric W (twoBlock k r)) {h : ℝ},
+                                                      2 * ↑c ≤ h →
+                                                        ((Q *ᵥ j) ∘ fun x => (e, x)) ∈
+                                                          T.excessCond n
+                                                            ⟨r - 1, run126_hasType_twisted_hecke._proof_2 left✝³ left✝²⟩
+                                                            ⟨r, run126_hasType_twisted_hecke._proof_3 left✝³ left✝²⟩
+                                                            (Ideal.span {T.w ^ c}) h) →
+                                                    ∀
+                                                      (Q' :
+                                                        Matrix
+                                                          ((H ×
+                                                              X ×
+                                                                GL (Fin k) W ⧸
+                                                                  parahoric W
+                                                                    (twoBlock k
+                                                                      ↑⟨r,
+                                                                          run126_hasType_twisted_hecke._proof_3 left✝³
+                                                                            left✝²⟩)) ×
+                                                            (ZMod N → Monomials (Fin k) n))
+                                                          ((H × X) × (ZMod N → Monomials (Fin k) n)) O)
+                                                      (d' :
+                                                        Matrix ((H × X) × (ZMod N → Monomials (Fin k) n))
+                                                          ((H × X) × (ZMod N → Monomials (Fin k) n)) O)
+                                                      (R' :
+                                                        Matrix ((H × X) × (ZMod N → Monomials (Fin k) n))
+                                                          ((H ×
+                                                              X ×
+                                                                GL (Fin k) W ⧸
+                                                                  parahoric W
+                                                                    (twoBlock k
+                                                                      ↑⟨r,
+                                                                          run126_hasType_twisted_hecke._proof_3 left✝³
+                                                                            left✝²⟩)) ×
+                                                            (ZMod N → Monomials (Fin k) n))
+                                                          O),
+                                                      (Q' * d' =
+                                                          of fun x x_2 =>
+                                                            match x with
+                                                            | (e, α) =>
+                                                              match x_2 with
+                                                              | (x, β) =>
+                                                                if Prod.map id (fun x => x.1) e = x then
+                                                                  ((diagonal fun x =>
+                                                                        T.w ^
+                                                                          T.depth k n
+                                                                            (↑⟨r,
+                                                                                run126_hasType_twisted_hecke._proof_3
+                                                                                  left✝³ left✝²⟩)
+                                                                            x) *
+                                                                      (T.letterRep n) (Quotient.out e.2.2)⁻¹)
+                                                                    α β
+                                                                else 0) →
+                                                        d'.det ∣
+                                                            T.w ^
+                                                              ∑ τ ∈ range x✝²,
+                                                                finrank (IsLocalRing.ResidueField O)
+                                                                  (H × X →
+                                                                    SubmoduleElem
+                                                                      ((map (residue O) T).deepForms k n
+                                                                        (↑⟨r,
+                                                                            run126_hasType_twisted_hecke._proof_3 left✝³
+                                                                              left✝²⟩)
+                                                                        τ)) →
+                                                          R' * Q' = 1 →
+                                                            (∀ (j : (H × X) × (ZMod N → Monomials (Fin k) n) → O)
+                                                                (e :
+                                                                  H ×
+                                                                    X ×
+                                                                      GL (Fin k) W ⧸
+                                                                        parahoric W
+                                                                          (twoBlock k
+                                                                            ↑⟨r,
+                                                                                run126_hasType_twisted_hecke._proof_3
+                                                                                  left✝³ left✝²⟩))
+                                                                {h : ℝ},
+                                                                2 * ↑c ≤ h →
+                                                                  ((Q' *ᵥ j) ∘ fun x => (e, x)) ∈
+                                                                    T.excessCond n
+                                                                      ⟨r - 1,
+                                                                        run126_hasType_twisted_hecke._proof_2 left✝³
+                                                                          left✝²⟩
+                                                                      ⟨r,
+                                                                        run126_hasType_twisted_hecke._proof_3 left✝³
+                                                                          left✝²⟩
+                                                                      (Ideal.span {T.w ^ c}) h) →
+                                                              ∀ (v x_3 : (H × X) × (ZMod N → Monomials (Fin k) n) → O)
+                                                                (x_4 :
+                                                                  (H × X × GL (Fin k) W ⧸ parahoric W (twoBlock k r)) ×
+                                                                      (ZMod N → Monomials (Fin k) n) →
+                                                                    O),
+                                                                Q *ᵥ v -
+                                                                      (kroneckerMap (fun x1 x2 => x1 * x2)
+                                                                            (blockDiagonal fun x => (u x).inv) Z *
+                                                                          R'ᵀ) *ᵥ
+                                                                        x_3 =
+                                                                    (T.w ^ (2 * ((k + k ^ 2) * (T.o₀ * N) * N)) * T.w) •
+                                                                      x_4 →
+                                                                  ∀
+                                                                    β ∈
+                                                                      {β |
+                                                                        ∃ i,
+                                                                          y <
+                                                                            (Finsupp.weight
+                                                                                (T.excessWeight i
+                                                                                  ⟨r - 1,
+                                                                                    run126_hasType_twisted_hecke._proof_2
+                                                                                      left✝³ left✝²⟩
+                                                                                  ⟨r,
+                                                                                    run126_hasType_twisted_hecke._proof_3
+                                                                                      left✝³ left✝²⟩))
+                                                                              (exponentOf β)},
+                                                                    IsUnit
+                                                                        (((T.letterRep n) γ *ᵥ
+                                                                            x_4 ∘ fun x_2 => (x, x_2))
+                                                                          β) →
+                                                                      2 * ↑c ≤ y)
+          (fun [NeZero (ℓ + ℓ)] T hp big J hY h1 =>
+            let c := 2 * ((k + k ^ 2) * (T.o₀ * (ℓ + ℓ)) * (ℓ + ℓ)) + 2;
+            fun right =>
+            let S := map (residue O) T;
+            fun hu x_1 hm U U' b Z hZ hZ' hρ Q d R hj h₀ hR hQ Q' d' R' j' h₁ hR' hQ' v x_3 x_4 h β hβ e =>
+            Prod.casesOn (motive := fun h => IsUnit (((T.letterRep n) γ *ᵥ x_4 ∘ fun x => (h, x)) β) → 2 * ↑c ≤ y) x
+              (fun fst snd e =>
+                And.casesOn right fun left_4 right =>
+                  Prod.casesOn (motive := fun h =>
+                    IsUnit (((T.letterRep n) γ *ᵥ x_4 ∘ fun x => ((fst, h), x)) β) → 2 * ↑c ≤ y) snd
+                    (fun fst_1 snd e =>
+                      And.casesOn right fun left_5 right =>
+                        And.casesOn right fun left_6 right =>
+                          le_of_not_gt fun a =>
+                            Mathlib.Tactic.Linarith.lt_irrefl
+                              (Eq.mp
+                                (congrArg (fun _a => _a < 0)
+                                  (Mathlib.Tactic.Ring.of_eq
+                                    (Mathlib.Tactic.Ring.Common.add_congr
+                                      (Mathlib.Tactic.Ring.Common.add_congr
+                                        (Mathlib.Tactic.Ring.Common.add_congr
+                                          (Mathlib.Tactic.Ring.Common.mul_congr
+                                            (Mathlib.Tactic.Ring.cast_pos
+                                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                                            (Mathlib.Tactic.Ring.Common.neg_congr
+                                              (Mathlib.Tactic.Ring.cast_pos
+                                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                                              (Mathlib.Tactic.Ring.Common.neg_add
+                                                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                                  (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                                    (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                                    (Eq.refl (Int.negOfNat 1))))
+                                                Mathlib.Tactic.Ring.Common.neg_zero))
+                                            (Mathlib.Tactic.Ring.Common.add_mul
+                                              (Mathlib.Tactic.Ring.Common.mul_add
+                                                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                                  (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                                    (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                                    (Eq.refl (Int.negOfNat 2))))
+                                                (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 2))
+                                                (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                                  ((Int.negOfNat 2).rawCast + 0)))
+                                              (Mathlib.Tactic.Ring.Common.zero_mul ((Int.negOfNat 1).rawCast + 0))
+                                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                                ((Int.negOfNat 2).rawCast + 0))))
+                                          (Mathlib.Tactic.Ring.Common.mul_congr
+                                            (Mathlib.Tactic.Ring.cast_pos
+                                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)))
+                                            (Mathlib.Tactic.Ring.Common.sub_congr
+                                              (Mathlib.Tactic.Ring.cast_zero
+                                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                                              (Mathlib.Tactic.Ring.Common.atom_pf (↑c) rfl
+                                                (Eq.mpr
+                                                  (id
+                                                    (congrArg
+                                                      (fun _a =>
+                                                        ↑c ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑c ^ Nat.rawCast 1 * _a)
+                                                      (Eq.symm rfl)))
+                                                  (Eq.refl (↑c ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                                              (Mathlib.Tactic.Ring.Common.sub_pf
+                                                (Mathlib.Tactic.Ring.Common.neg_add
+                                                  (Mathlib.Tactic.Ring.Common.neg_mul (↑c) (Nat.rawCast 1)
+                                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                                      (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                                        (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                          (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                                        (Eq.refl (Int.negOfNat 1)))))
+                                                  Mathlib.Tactic.Ring.Common.neg_zero)
+                                                (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                                                  (↑c ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+                                            (Mathlib.Tactic.Ring.Common.add_mul
+                                              (Mathlib.Tactic.Ring.Common.mul_add
+                                                (Mathlib.Tactic.Ring.Common.mul_pf_right (↑c) (Nat.rawCast 1)
+                                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                                      (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                        (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4))
+                                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                                      (Eq.refl (Int.negOfNat 4)))))
+                                                (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 4))
+                                                (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                                  (↑c ^ Nat.rawCast 1 * (Int.negOfNat 4).rawCast + 0)))
+                                              (Mathlib.Tactic.Ring.Common.zero_mul
+                                                (↑c ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))
+                                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                                (↑c ^ Nat.rawCast 1 * (Int.negOfNat 4).rawCast + 0))))
+                                          (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Int.negOfNat 2).rawCast
+                                            (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                                              (↑c ^ Nat.rawCast 1 * (Int.negOfNat 4).rawCast + 0))))
+                                        (Mathlib.Tactic.Ring.Common.sub_congr
+                                          (Mathlib.Tactic.Ring.Common.add_congr
+                                            (Mathlib.Tactic.Ring.Common.mul_congr
+                                              (Mathlib.Tactic.Ring.cast_pos
+                                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 6)))
+                                              (Mathlib.Tactic.Ring.Common.atom_pf (↑c) rfl
+                                                (Eq.mpr
+                                                  (id
+                                                    (congrArg
+                                                      (fun _a =>
+                                                        ↑c ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑c ^ Nat.rawCast 1 * _a)
+                                                      (Eq.symm rfl)))
+                                                  (Eq.refl (↑c ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                                              (Mathlib.Tactic.Ring.Common.add_mul
+                                                (Mathlib.Tactic.Ring.Common.mul_add
+                                                  (Mathlib.Tactic.Ring.Common.mul_pf_right (↑c) (Nat.rawCast 1)
+                                                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                                      (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                                        (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 6)
+                                                        (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Eq.refl 6))))
+                                                  (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 6))
+                                                  (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                                    (↑c ^ Nat.rawCast 1 * Nat.rawCast 6 + 0)))
+                                                (Mathlib.Tactic.Ring.Common.zero_mul
+                                                  (↑c ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                                                (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                                  (↑c ^ Nat.rawCast 1 * Nat.rawCast 6 + 0))))
+                                            (Mathlib.Tactic.Ring.cast_pos
+                                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                                            (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Nat.rawCast 2)
+                                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                                (↑c ^ Nat.rawCast 1 * Nat.rawCast 6 + 0))))
+                                          (Mathlib.Tactic.Ring.Common.atom_pf y rfl
+                                            (Eq.mpr
+                                              (id
+                                                (congrArg
+                                                  (fun _a => y ^ Nat.rawCast 1 * Nat.rawCast 1 = y ^ Nat.rawCast 1 * _a)
+                                                  (Eq.symm rfl)))
+                                              (Eq.refl (y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                                          (Mathlib.Tactic.Ring.Common.sub_pf
+                                            (Mathlib.Tactic.Ring.Common.neg_add
+                                              (Mathlib.Tactic.Ring.Common.neg_mul y (Nat.rawCast 1)
+                                                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                                  (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                                    (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                                    (Eq.refl (Int.negOfNat 1)))))
+                                              Mathlib.Tactic.Ring.Common.neg_zero)
+                                            (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 2)
+                                              (Mathlib.Tactic.Ring.Common.add_pf_add_lt
+                                                (↑c ^ Nat.rawCast 1 * Nat.rawCast 6)
+                                                (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                                                  (y ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))))
+                                        (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 2))
+                                              (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                              (Eq.refl (Int.ofNat 0))))
+                                          (Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+                                            (Mathlib.Tactic.Ring.Common.add_overlap_pf (↑c) (Nat.rawCast 1)
+                                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 4))
+                                                    (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 6))
+                                                    (Eq.refl (Int.ofNat 2))))))
+                                            (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                                              (y ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+                                      (Mathlib.Tactic.Ring.Common.sub_congr
+                                        (Mathlib.Tactic.Ring.Common.atom_pf y rfl
+                                          (Eq.mpr
+                                            (id
+                                              (congrArg
+                                                (fun _a => y ^ Nat.rawCast 1 * Nat.rawCast 1 = y ^ Nat.rawCast 1 * _a)
+                                                (Eq.symm rfl)))
+                                            (Eq.refl (y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                                        (Mathlib.Tactic.Ring.Common.mul_congr
+                                          (Mathlib.Tactic.Ring.cast_pos
+                                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                                          (Mathlib.Tactic.Ring.Common.atom_pf (↑c) rfl
+                                            (Eq.mpr
+                                              (id
+                                                (congrArg
+                                                  (fun _a =>
+                                                    ↑c ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑c ^ Nat.rawCast 1 * _a)
+                                                  (Eq.symm rfl)))
+                                              (Eq.refl (↑c ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                                          (Mathlib.Tactic.Ring.Common.add_mul
+                                            (Mathlib.Tactic.Ring.Common.mul_add
+                                              (Mathlib.Tactic.Ring.Common.mul_pf_right (↑c) (Nat.rawCast 1)
+                                                (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2)
+                                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Eq.refl 2))))
+                                              (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 2))
+                                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                                (↑c ^ Nat.rawCast 1 * Nat.rawCast 2 + 0)))
+                                            (Mathlib.Tactic.Ring.Common.zero_mul
+                                              (↑c ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                              (↑c ^ Nat.rawCast 1 * Nat.rawCast 2 + 0))))
+                                        (Mathlib.Tactic.Ring.Common.sub_pf
+                                          (Mathlib.Tactic.Ring.Common.neg_add
+                                            (Mathlib.Tactic.Ring.Common.neg_mul (↑c) (Nat.rawCast 1)
+                                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                                (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                                  (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                                  (Eq.refl (Int.negOfNat 2)))))
+                                            Mathlib.Tactic.Ring.Common.neg_zero)
+                                          (Mathlib.Tactic.Ring.Common.add_pf_add_gt
+                                            (↑c ^ Nat.rawCast 1 * (Int.negOfNat 2).rawCast)
+                                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                              (y ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                                      (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                                        (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (↑c) (Nat.rawCast 1)
+                                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                              (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 2))
+                                              (Eq.refl (Int.ofNat 0)))))
+                                        (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                                          (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero y (Nat.rawCast 1)
+                                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                                (Mathlib.Meta.NormNum.IsNat.to_isInt
+                                                  (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                                (Eq.refl (Int.ofNat 0)))))
+                                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+                                    (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+                                (Mathlib.Tactic.Linarith.add_neg
+                                  (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+                                    (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+                                      (Mathlib.Tactic.Linarith.mul_neg
+                                        (neg_neg_of_pos Mathlib.Tactic.Linarith.zero_lt_one)
+                                        (Mathlib.Meta.NormNum.isNat_lt_true
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false)))
+                                      (Mathlib.Tactic.Linarith.mul_nonpos
+                                        (Mathlib.Tactic.Linarith.sub_nonpos_of_le
+                                          (Mathlib.Tactic.Linarith.natCast_nonneg ℝ c))
+                                        (Mathlib.Meta.NormNum.isNat_lt_true
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl false))))
+                                    (Mathlib.Tactic.Linarith.sub_nonpos_of_le left_4))
+                                  (Mathlib.Tactic.Linarith.sub_neg_of_lt a))))
+                    e)
+              e)
+          e✝ T hp big J hY h1 right✝ hu x✝³ hm U U' b Z hZ hZ' hρ Q d R hj h₀ hR hQ Q' d' R' j' h₁ hR' hQ' v x✝¹ x✝ h β
+          hβ e))
+      (hZ fun j => ((vec_bijective.right (R'ᵀ *ᵥ x✝¹)).choose * blockDiagonal fun k => (↑(u k))⁻¹ᵀ) j x))
+    γ hγ β hβ
+ has type
+  T.w ^ (2 * ((k + k ^ 2) * (T.o₀ * N) * N) + 1) ∈ Ideal.span {T.w ^ (2 * ((k + k ^ 2) * (T.o₀ * N) * N) + 2)}
+but is expected to have type
+  False
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:298:35: error(lean.unknownIdentifier): Unknown constant `run126_index_witness`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/Run126Caller.lean:301:15: error(lean.unknownIdentifier): Unknown constant `run126_index_witness`
+'TwistingData.run126_hasType_twisted_hecke' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

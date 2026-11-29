@@ -1,0 +1,17 @@
+{
+  "source_blob": "5912ed8893106a962306e1b9d5a3e28518f2714b",
+  "helpers_native_verified": true,
+  "original_of_pairing_replaced": false,
+  "terminal_audit": false,
+  "compiler_returncode": 0,
+  "object_sha256": "2aaaf9882a5c99708d4a57486778704dbe6c5f59da7b87b1cf69feffca2cf93a",
+  "rank_source_blob": "09ca0b60ad9e9065927ae3881e564a9d5f5a6219",
+  "rank_native_verified": true,
+  "rank_compile_returncode": 0,
+  "bad_source_blob": "b6c67578c55d0c74d36f3c794fd8c70d94d942cc",
+  "bad_block_native_verified": true,
+  "bad_block_compile_returncode": 0,
+  "actual_caller_source_blob": "b1c2daaf171c10479bd9df41a3dfccaf32a7913b",
+  "actual_caller_native_verified": false,
+  "actual_caller_compile_returncode": 1
+}
