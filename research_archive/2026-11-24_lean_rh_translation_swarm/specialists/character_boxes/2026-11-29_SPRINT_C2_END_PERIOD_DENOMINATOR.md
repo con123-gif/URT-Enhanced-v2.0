@@ -1,0 +1,45 @@
+# C2 sprint — common end-period denominator at the actual crude-row caller
+
+29 November 2026. Human source-matched consolidation, not new native verification or a new terminal route. Pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Credit Alpöge, Sernau, Claude and collaborators. Follows 357b14ecb1c1cff570f949429ef1e5448bebfae2, and supplies the existing C2 paired first-height manuscript. Read latest mission, spine and ledger, five URT checkpoints, AGENTS and lane protocols. Keep frozen RUN109 and accepted RUN119; shared RUN132 is already registered, do not duplicate.
+
+## Manuscript delta (insert before the crude-row pairing argument)
+
+Fix the SAME D. Write G=gProd^b1, f=numInfPlaces(E), r0=2*n_m, B=b1*r^4, q=theta.levelNorm, d0=P.d, and A=G*N1. Use the native integer branching matrix T and integer vector L from endBranching, chosen before any theta or p. Its equivariance for a block diag(g,u) is multiplication by the product of det(u_tau)^L_tau; |L_tau| <= B+ceil(20 b) by boxes_endWeightData_le. Both grids have m edges; on every edge the two ranks are <=r0 and the jet box count <=B.
+
+A sufficient uniform per-edge integer is
+    nu = G^(2*f*r0^2) * (G*d0)^B.
+The source chooses its witness through a Lean metavariable (?nu); the displayed expression is an explicit sufficient choice from the exact divisibility goals, NOT a claim of inspecting the elaborated witness. On an edge of ranks a,b and box count l, norm_mul_gProd_pow_mem_modulus supplies qG in the grid modulus. The finite indicator has integral values off q. smul_vacuumDatum_mem_standardData makes G^(2*f*a*b) times its scaled vacuum standard of level G. mem_raises_of_dvd requires precisely G^(2*f*a*b)*(G*d0)^l to divide nu. It does, by a*b<=r0^2 and l<=B. Thus the nu-scaled jet preserves gauge <=1 for every prime p coprime to q, every embedding and every edge datum. This argument DOES NOT require p coprime to G, d0 or N1. A gauge-preservation statement for the unscaled kernel would not follow.
+
+By induction using linearity, the predicate at depth j is gauge(nu^j v)<=1; the input forms satisfy it at j=0 and the scaled jet proves it at j+1. At the end both vectors are scaled by nu^m. Their bilinear pairing is therefore scaled by nu^(2m), not nu^m. There is a separate block-scalar issue: the second vector is evaluated at endBlockPoint, which includes the flip scalar u=(bar a)/a of the grid modulus generator times alpha. Apply branching equivariance to the inverses of the local change-of-frame matrices in the two gauges. The g block cancels; the remaining scalar factors are products of u_tau^(+/-m L_tau) (sign depends on the inverse-frame convention). The exact source uses generator_spec, norm_mul_gProd_pow_mem_modulus, P.N1_mul_alpha_mem and P.inv_alpha_mem to show q*A*u and q*A*u^(-1) are integral adeles; conjugation exchanges the signs. As p is coprime to q, the q factor has p-adic norm one and can be removed in that local valuation. Consequently A^(m |L_tau|) times the corresponding scalar factor is integral at p. No claim that u itself is a unit at p. The integer T pairs the gauged vectors integrally, by finite sums of products. Therefore the common denominator
+    N = nu^(2*m) * product_tau A^(m |L_tau|)
+makes the final pairing integral. It is independent of p, theta, tidy order and the forms, with L chosen from the fixed D. All factors are positive integers. Its exact logarithmic budget is
+    log N = 2m[2f r0^2 log G + B log(G d0)] + m sum_tau |L_tau| log A.
+Use the native magnitude bounds (boxes_endWeightData_le, the L bound, number f of infinite places, Data.le_of_hasLogBound) to bound this by x^99 b^2. The original proof contains this numeric discharge after log_prod/log_mul; I retain the magnitude comparison rather than assert a newly kernel-checked explicit-witness inequality.
+
+Finally, use endPeriod_mem, NOT term-by-term integrality of arbitrary unnormalised Haar integrals. For fixed tidy data of order n, the equivariant short expansion and two jointly invariant chain integrations at free levels, followed by the final free class integral, express the end period in a finite additive sum of a set of scalar values whose N-multiples are integral. Each coefficient from the tidy expansion is zero or a root of unity (hence p-integral). Trivial class stabilisers and the native level-fixedness are essential: classIntegral_mem_nsmul replaces an invariant free class integral by one value per double coset, with no inverse stabiliser orders. In endPeriod_mem the set is {a: |iota_p(N a)|<=1}; it is an additive subgroup. Its nsmul set lies in itself for every natural count, including zero. Thus no class-number, tupleBound^n or tidy-order denominator enters the p-adic estimate. The very same counts do matter to the separate archimedean estimate endPeriod_le.
+
+This is exactly the interface Data.exists_mul_endPeriod_mem_embValRing needed by the delta test of Data.crude_rows. Keep N fixed across every twist and every off-conductor embedding. Insert before the hook cancellation from the previous note. No changes to the selected row basis, the common fit theta, the paired determinant, or the global budget. No new quantitative improvement claimed.
+
+## Adaptive selection and remaining premises
+
+First considered bounding each tidy summand before invariance; rejected because raw chain terms need not have the required independent right-invariance and may have stabiliser denominators. Followed endPeriod_mem instead: after the additive-subgroup observation, cardinality/tuple costs no longer live in the local integrality subgoal. Recomputed the frontier: two genuine local costs remain, scaled jet propagation and the end block scalar; neither is safely removable. Merged both grids' edge bounds with identical D and level G, not by identifying their vector spaces. Sign branches of L merge only after multiplication by A^|L|; retain both signs. Do not revisit the earlier Hecke projector variants for this caller. This is source-level premise/caller analysis, no benchmark or O(N) general proof-discovery claim.
+
+Retained primitive suppliers: standard-data integrality of scaled theta vacuum; jet raises estimate; branching pairing and generator/alpha integrality; tidy equivariance and short-sum expansion; free class-sum and jointly invariant chain theorem; native numerical magnitude comparison; and the original surjective grid-period and route identities. No dependency is retired. C2 human proof remains OPEN at these primitive suppliers and the separate all-conjugate norm estimate.
+
+## Exact source evidence (all under grh-compact/src)
+
+- New/Exchange/CrudeRows.lean e84f4b0e67ed7dbfd727f8ec2dbf05a8d1e5440c: exists_mul_endPeriod_mem_embValRing, crude_rows, endPeriod_le.
+- New/Exchange/GridFirstColumns.lean 3d2d63c9376d4b34605486faadd48ef399c39afa: endPeriod_mem.
+- New/Exchange/GridMove.lean c1cb8b1e2cf780d03ae869204320c3f25573cc02: boxes_endWeightData_le, endBranching, endPairing, endBlockPoint, endDatum and endPeriod.
+- New/Exchange/GridModuli.lean fcd137da01a82d43834ba2ac248a6049a5d569e8: gridModulus = modulus theta b1.
+- New/Rows/LineArithmetic.lean f6235933aecfcf1a1c82be94b4ad3edbe5057794: norm_mul_gProd_pow_mem_modulus.
+- New/Exchange/CrudeModularData.lean 2be49b2690280e070d21691f8a569fc81e113b2b: smul_vacuumDatum_mem_standardData.
+- New/Curve/ConjugatesOfJets.lean 8b841d76bb938d8a18fd4341aa832a20b13dd9e0: mem_raises_of_dvd.
+- New/Seesaw/PairTensorData.lean ade3783be65d0ac72f29b46220354147ffdca110: exists_branching_pairing.
+- New/Seesaw/NamesAtSplitLevel.lean f404d684189e658efb32374c500cd05900e12ba7: IsJointlyInvariant.sum_chain_mem_nsmul.
+- New/Data/AdmissibleData.lean 04208a5044bb7cf6464ef142a14d939148bed834: f and gProd definitions.
+- New/Data/Magnitudes.lean 306fe7e22378322422d11b1f8415fcdac75ffd6e: native log-magnitude system.
+
+Actual verification this run: retrieved pinned source bodies for all 11 files, traced the quantifier order and exact two scaled-chain uses. Retrieved RUN119 Actions jobs and published status blob 9e0f7f8ddd15c7af360d72208e82dfc23bee423b (pass, returncode 0) and audit-8 blob ed10e9e3e7eecc6688f223d1c909aa00b08c97b2 (207937 nodes, 8760375 edges, 0 missing, no nonstandard axioms, no sorryAx). This receipt is the existing terminal with older family assembly, NOT verification of this manuscript delta. No fresh Lean compilation, no numerical regression, no new native supplier claim. For shared replay, compare the original statement, use the actual explicit nu in the divisibility goal and the native magnitude instances, and replay original crude_rows/paired C caller before any dependency retirement.
+
+RESUME HERE: consolidate the existing endPeriod_le all-conjugate norm estimate using the SAME endPeriod_mem expansion, preserving its class counts, tidy order, common branching matrix and the primitive jet norm estimate. Handoff to editor/integration as one short paragraph adjoining this local integrality argument. No alternate endpoint.
