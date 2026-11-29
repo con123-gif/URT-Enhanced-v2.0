@@ -72,8 +72,8 @@ theorem run126_index_witness
   have hfactor : W = A * P + z • C := by
     dsimp [W, P, C]
     rw [hdmat, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul,
-      Matrix.smul_mul, Matrix.smul_mul, ← hSmith]
-    simp only [Matrix.mul_assoc]
+      Matrix.smul_mul]
+    simp only [← Matrix.mul_assoc, hSmith]
   have hunit : K.det * Ki.det = 1 := by
     simpa only [Matrix.det_mul, Matrix.det_one] using congrArg Matrix.det hKi
   have hdetW : W.det = budget := by
@@ -229,6 +229,7 @@ variable {N k n W O X E H} [NeZero N] [CommRing W] [IsLocalRing W] [CommRing O] 
 
 variable [CharZero O]
 
+set_option maxHeartbeats 2000000 in
 lemma run126_hasType_twisted_hecke (hp : ¬IsUnit (T.p : O)) {r ℓ κ y z} (big : HeckeSizes T.P T.o₀ N k n r
   ℓ κ y z) {I M : Type} [Fintype H] [Fintype (_ ⧸ parahoric W (twoBlock k r))] [Fintype I]
   [AddCommGroup M] [Module O M] (f : (X → I → O) →ₗ[O] M) {Y : End O M} (src :
