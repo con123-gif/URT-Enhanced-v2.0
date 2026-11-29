@@ -1,0 +1,63 @@
+{
+  "roots": [
+    "Data.exists_indexDvd_Bmu_divisible",
+    "Data.kernelRun91_exists_indexDvd_Bmu_divisible",
+    "Data.short_forms",
+    "Data.kernelRun94_short_forms",
+    "Data.exists_family_covolumeSq_le",
+    "Data.kernelRun94_exists_family_covolumeSq_le"
+  ],
+  "nodes": 198625,
+  "edges": 7997739,
+  "missing": 0,
+  "mask_histogram": {
+    "63": 131712,
+    "21": 41,
+    "42": 50,
+    "60": 20968,
+    "20": 8,
+    "40": 8,
+    "48": 45832,
+    "16": 3,
+    "32": 3
+  },
+  "per_root": {
+    "Data.exists_indexDvd_Bmu_divisible": {
+      "exit": 0,
+      "nodes": 131753,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.kernelRun91_exists_indexDvd_Bmu_divisible": {
+      "exit": 0,
+      "nodes": 131762,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.short_forms": {
+      "exit": 0,
+      "nodes": 152729,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.kernelRun94_short_forms": {
+      "exit": 0,
+      "nodes": 152738,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Data.exists_family_covolumeSq_le": {
+      "exit": 0,
+      "nodes": 198564,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Data.kernelRun94_exists_family_covolumeSq_le": {
+      "exit": 0,
+      "nodes": 198573,
+      "missing": 0,
+      "log": "audit-5.json"
+    }
+  },
+  "naive_repeated_nodes": 966119
+}

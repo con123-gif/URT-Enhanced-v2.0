@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "Data.kernelRun91_exists_indexDvd_Bmu_divisible:present": true,
+    "Data.kernelRun94_short_forms:present": true,
+    "Data.enough_forms:present": true,
+    "Data.exists_indexDvd_fourierOp_pow:present": true,
+    "Data.IsMarked.hasType_prod_markOperator_pow:present": true,
+    "exists_mul_mem_integralAbove:present": true,
+    "New.grh:absent": true,
+    "New.zeta_zeros_on_line:absent": true,
+    "star_inequality:absent": true,
+    "riemannHypothesis:absent": true,
+    "riemannZeta_eq_zero_re:absent": true,
+    "run91_original_star_control:absent": true,
+    "Data.exists_family_covolumeSq_le:absent": true,
+    "Data.exists_indexDvd_Bmu_divisible:root": true,
+    "Data.kernelRun91_exists_indexDvd_Bmu_divisible:root": true,
+    "Data.short_forms:root": true,
+    "Data.kernelRun94_short_forms:root": true,
+    "Data.exists_family_covolumeSq_le:root": true,
+    "Data.kernelRun94_exists_family_covolumeSq_le:root": true
+  },
+  "masks": {
+    "Data.IsMarked.hasType_prod_markOperator_pow": 63,
+    "Data.kernelRun91_exists_indexDvd_Bmu_divisible": 42,
+    "Data.exists_family_covolumeSq_le": 16,
+    "Data.kernelRun94_exists_family_covolumeSq_le": 32,
+    "Data.exists_indexDvd_fourierOp_pow": 63,
+    "Data.kernelRun94_short_forms": 40,
+    "star_inequality": 0,
+    "riemannHypothesis": 0,
+    "New.zeta_zeros_on_line": 0,
+    "riemannZeta_eq_zero_re": 0,
+    "New.grh": 0,
+    "Data.short_forms": 20,
+    "Data.enough_forms": 48,
+    "run91_original_star_control": 0,
+    "Data.exists_indexDvd_Bmu_divisible": 21,
+    "exists_mul_mem_integralAbove": 63
+  },
+  "scope": "A1 transport to same A/B family; old index/short membership reported, no terminal deletion",
+  "human_assembly_verified": false
+}

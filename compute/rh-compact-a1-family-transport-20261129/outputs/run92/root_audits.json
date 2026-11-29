@@ -1,0 +1,38 @@
+{
+  "Data.exists_indexDvd_Bmu_divisible": {
+    "exit": 0,
+    "nodes": 131753,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "Data.kernelRun91_exists_indexDvd_Bmu_divisible": {
+    "exit": 0,
+    "nodes": 131762,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.short_forms": {
+    "exit": 0,
+    "nodes": 152729,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "Data.kernelRun94_short_forms": {
+    "exit": 0,
+    "nodes": 152738,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "Data.exists_family_covolumeSq_le": {
+    "exit": 0,
+    "nodes": 198564,
+    "missing": 0,
+    "log": "audit-4.json"
+  },
+  "Data.kernelRun94_exists_family_covolumeSq_le": {
+    "exit": 0,
+    "nodes": 198573,
+    "missing": 0,
+    "log": "audit-5.json"
+  }
+}
