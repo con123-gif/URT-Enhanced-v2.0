@@ -1,0 +1,60 @@
+{
+  "scope": "RUN116 diagnostic repair of six unchanged helper statements",
+  "native_verified": false,
+  "graph_and_prune_complete": false,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "c80b835a6487acd5bbf27cf38b36b84c70195c8573c0dcb2298e715b150cae5c"
+    },
+    "intake": {
+      "returncode": 0,
+      "log": "intake.log",
+      "log_sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "fccb17a28cc5509591d33ad3c83d5e87a4ed9ef25bdf5d7d74efac6b67f0a61b"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "42867c2f9e32c5dafa32e7625930369a8bbdbaa51b745ae24617a947d540284e"
+    },
+    "restore_original_cache": {
+      "returncode": 0,
+      "log": "restore_original_cache.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pairing_compile": {
+      "returncode": 1,
+      "log": "pairing_compile.log",
+      "log_sha256": "4aaa53454cabd25d68fef88dd040a734dc016224042e9cb8f418bb1d67dbf8ab"
+    }
+  },
+  "artifact_verified": true,
+  "error": "helper compile/guard failure"
+}
