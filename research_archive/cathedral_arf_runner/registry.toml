@@ -4761,3 +4761,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration sprint; actual rank receipt and scalar scope repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-run132-rank-parser-20261129"
+question = "Actual 46287290844 four standard-axiom probes and guard printed, but rank parser failed at doc comment before local open. Apply audited one-byte comment repair only. Preserve same q, exact proof bodies, all terminal masks and frozen RUN109/RUN119. Require clean module and graph; no new human RH claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_RANK_PARSER_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration sprint; independent authenticated rank parser diagnostic"
+claim = "independent"
