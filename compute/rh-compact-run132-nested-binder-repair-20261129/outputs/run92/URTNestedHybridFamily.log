@@ -1,0 +1,4 @@
+URT_HYBRID_FAMILY_GUARDS_OK
+'urt_nested_short_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_hybrid_family_of_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_hybrid_star_of_sets' depends on axioms: [propext, Classical.choice, Quot.sound]

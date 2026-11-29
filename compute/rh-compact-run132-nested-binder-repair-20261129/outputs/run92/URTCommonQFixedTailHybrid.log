@@ -1,0 +1,16 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCommonQFixedTailHybrid/URTCommonQFixedTailHybrid.lean:119:29: warning: Variable name `ι` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ι
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCommonQFixedTailHybrid/URTCommonQFixedTailHybrid.lean:139:29: warning: Variable name `ι` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ι
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SCALED_FIRST_GUARDS_OK
+'Data.audit_scaled_first_q_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.audit_scaled_first_q_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_indexLe_scaled_first_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
