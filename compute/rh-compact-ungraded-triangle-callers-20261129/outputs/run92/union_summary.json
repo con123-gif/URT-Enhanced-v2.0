@@ -1,0 +1,51 @@
+{
+  "roots": [
+    "Data.iotaAtLevel_injective",
+    "Data.dep103_iotaAtLevel_injective",
+    "Data.gridLevelForms_eq_map_iotaPlus",
+    "Data.dep103_gridLevelForms_eq_map_iotaPlus"
+  ],
+  "nodes": 139529,
+  "edges": 4948998,
+  "missing": 0,
+  "mask_histogram": {
+    "15": 137024,
+    "5": 1012,
+    "7": 1309,
+    "3": 125,
+    "1": 1,
+    "13": 1,
+    "10": 21,
+    "2": 1,
+    "12": 23,
+    "4": 6,
+    "8": 6
+  },
+  "per_root": {
+    "Data.iotaAtLevel_injective": {
+      "exit": 0,
+      "nodes": 139472,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.dep103_iotaAtLevel_injective": {
+      "exit": 0,
+      "nodes": 138480,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.gridLevelForms_eq_map_iotaPlus": {
+      "exit": 0,
+      "nodes": 139375,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.dep103_gridLevelForms_eq_map_iotaPlus": {
+      "exit": 0,
+      "nodes": 137075,
+      "missing": 0,
+      "log": "audit-3.json"
+    }
+  },
+  "naive_repeated_nodes": 554402
+}

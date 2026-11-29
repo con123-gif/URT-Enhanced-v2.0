@@ -1,0 +1,26 @@
+{
+  "Data.iotaAtLevel_injective": {
+    "exit": 0,
+    "nodes": 139472,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "Data.dep103_iotaAtLevel_injective": {
+    "exit": 0,
+    "nodes": 138480,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Data.gridLevelForms_eq_map_iotaPlus": {
+    "exit": 0,
+    "nodes": 139375,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "Data.dep103_gridLevelForms_eq_map_iotaPlus": {
+    "exit": 0,
+    "nodes": 137075,
+    "missing": 0,
+    "log": "audit-3.json"
+  }
+}

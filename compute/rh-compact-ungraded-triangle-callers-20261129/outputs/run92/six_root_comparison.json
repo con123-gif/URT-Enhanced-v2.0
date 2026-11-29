@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "Data.iotaAtLevel_injective:root": true,
+    "Data.dep103_iotaAtLevel_injective:root": true,
+    "Data.gridLevelForms_eq_map_iotaPlus:root": true,
+    "Data.dep103_gridLevelForms_eq_map_iotaPlus:root": true,
+    "Data.dep103_exists_triangle:both_new": true,
+    "Data.dep103_isTameFor:both_new": true,
+    "old_triangle:both_old": true,
+    "generic_injectivity:all": true,
+    "riemannHypothesis:absent": true,
+    "New.grh:absent": true,
+    "pair_0:counts": true,
+    "pair_1:counts": true
+  },
+  "masks": {
+    "Data.dep103_gridLevelForms_eq_map_iotaPlus": 8,
+    "Data.dep103_iotaAtLevel_injective": 2,
+    "Data.dep103_exists_triangle": 10,
+    "Data.iotaAtLevel_injective": 1,
+    "Data.CostsSquares.mul": 5,
+    "Data.exists_isTameFor_costsSquares_one": 5,
+    "Data.dep103_isTameFor": 10,
+    "Data.gridLevelForms_eq_map_iotaPlus": 4,
+    "Data.CostsSquares.of_norm_sq_eq_mul_card_zpow": 5,
+    "IsTriangle.weightedChain_descent": 15,
+    "IsTriangle.eq_zero_of_weightedChain": 15,
+    "Data.exists_isTriangle": 5,
+    "New.grh": 0,
+    "riemannHypothesis": 0,
+    "Data.CostsSquares.one": 5
+  },
+  "roots": [
+    "Data.iotaAtLevel_injective",
+    "Data.dep103_iotaAtLevel_injective",
+    "Data.gridLevelForms_eq_map_iotaPlus",
+    "Data.dep103_gridLevelForms_eq_map_iotaPlus"
+  ],
+  "counts": [
+    139472,
+    138480,
+    139375,
+    137075
+  ],
+  "paired_local_delta": [
+    {
+      "shared": 138458,
+      "old_only": 1014,
+      "new_only": 22
+    },
+    {
+      "shared": 137048,
+      "old_only": 2327,
+      "new_only": 27
+    }
+  ],
+  "scope": "four local roots only; no terminal deletion",
+  "human_assembly_verified": false
+}

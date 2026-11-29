@@ -174,5 +174,6 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-b4-a2-relative-join-20261129` | error | 555.82 | 2026-11-29T04:08:26Z | GPT positivity geometry lane; dynamic accepted-parent propagation | Positivity RUN127: replay the exact RUN126 joint B4/A2/relative C terminal against all accepted parents in authenticated |
 | `rh-compact-editor-paired-relative-20261129` | pass | 1034.63 | 2026-11-29T04:26:55Z | GPT editor lane; accepted RUN127 local paired receipt and dynamic C supplier merge | Editor RUN128: accepted paired C first height only, retain finite-fit and relative second-height proof of accepted dep96 |
 | `rh-compact-a1-family-transport-20261129` | pass | 565.08 | 2026-11-29T04:37:40Z | GPT kernel lane; accepted RUN93 caller index | RUN94 transport native-verified A1 index to exact short_forms and same A/B family; reuse extended authenticated cache, s |
-| `rh-compact-ungraded-triangle-callers-20261129` | queued | | | | |
+| `rh-compact-ungraded-triangle-callers-20261129` | pass | 393.56 | 2026-11-29T04:45:25Z | GPT dependency lane; dynamic URT local caller replay | Dependency RUN104: authenticated RUN103 ungraded triangle local replay, exact two original caller types, four axiom prob |
 | `rh-compact-prime-bad-block-20261129` | queued | | | | |
+| `rh-compact-theta-joined-enough-20261129` | queued | | | | |
