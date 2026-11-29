@@ -1,0 +1,41 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:60:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:60:29: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:60:33: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:93:10: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_pow, inv_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:101:24: warning: This simp argument is unused:
+  map_zpow₀
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_mul, map_pow, map_inv₀, norm_mul, norm_pow, norm_zpow, norm_inv, Finset.prod_div_distrib,
+    -Nat.cast_prod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:101:61: warning: This simp argument is unused:
+  norm_zpow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_mul, map_pow, map_zpow₀, map_inv₀, norm_mul, norm_pow, norm_inv, Finset.prod_div_distrib,
+    -Nat.cast_prod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:78:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep95RelativeHeightLocalUnit/Dep95RelativeHeightLocalUnit.lean:78:38: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DEP95_DIRECT_GUARDS_OK
+'dep95_ratio_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.dep95_heightLe_volume_ratio_sq' depends on axioms: [propext, Classical.choice, Quot.sound]

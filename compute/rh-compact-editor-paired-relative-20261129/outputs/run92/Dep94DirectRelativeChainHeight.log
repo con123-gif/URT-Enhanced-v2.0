@@ -1,0 +1,9 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep94DirectRelativeChainHeight/Dep94DirectRelativeChainHeight.lean:232:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/Dep94DirectRelativeChainHeight/Dep94DirectRelativeChainHeight.lean:232:38: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DEP94_DIRECT_GUARDS_OK
+'Data.dep94_split_volume_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.dep94_relative_height_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
