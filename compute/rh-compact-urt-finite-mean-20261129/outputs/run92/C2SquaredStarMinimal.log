@@ -1,0 +1,8 @@
+RUN90_SQUARED_WITNESS: exact native C statement; signed squared cancellation; direct fit and archimedean suppliers
+RUN91_SQUARED_STAR: exact C and star statements, actual A/B/C callers, standard axioms
+'c2_isAlgebraic_of_arch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'c2_heightLe_nonneg_arch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.integral_forms_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.run90_squared_witness_integral_forms_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run91_original_star_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run91_squared_star_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]

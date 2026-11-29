@@ -1,0 +1,61 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTFiniteMeanTrace/URTFiniteMeanTrace.lean:141:44: error: Tactic `decide` failed to reduce
+  @Decidable.decide ((fun i ↦ i) ⟨0, ⋯⟩ + 1 ≠ (fun i ↦ i) ⟨0, ⋯⟩) instDecidableNot
+to `Bool.true` or `Bool.false`.
+
+After unfolding the instances `instDecidableNot`, `Classical.decEq`, and `Classical.propDecidable`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTFiniteMeanTrace/URTFiniteMeanTrace.lean:141:44: error: Tactic `decide` failed to reduce
+  @Decidable.decide ((fun i ↦ i) ⟨1, ⋯⟩ + 1 ≠ (fun i ↦ i) ⟨1, ⋯⟩) instDecidableNot
+to `Bool.true` or `Bool.false`.
+
+After unfolding the instances `instDecidableNot`, `Classical.decEq`, and `Classical.propDecidable`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTFiniteMeanTrace/URTFiniteMeanTrace.lean:169:33: error: Ambiguous term
+  norm_natCast
+Possible interpretations:
+  _root_.norm_natCast : ∀ (a : ℕ), ‖↑a‖ = ↑a
+  
+  Real.norm_natCast : ∀ (n : ℕ), ‖↑n‖ = ↑n
+  
+  Complex.norm_natCast : ∀ (n : ℕ), ‖↑n‖ = ↑n
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTFiniteMeanTrace/URTFiniteMeanTrace.lean:168:48: error: unsolved goals
+E : Type
+inst✝⁴ : Field E
+inst✝³ : CMType E
+𝔰 : Shape
+S : Filling E 𝔰
+ok : S.IsAdmissible
+inst✝² : WeilData E
+T : Finset (FinPlace E)
+inst✝¹ : T.StarStable
+P : IntegralPlace (LocProd T)
+F : Level (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)
+hF : S.IsFillingLevel T F
+inst✝ : Fact (↑S.gIdele⁻¹ ∈ integralOff T)
+i : Fin 2
+x : MonoidAlgebra ℂ ((w : ↑(S.chosenPlaces i)) → GL 𝔰.BesselIndex (ResField ↑w))
+hx : IsCentralProj x
+b : (x.coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2
+σ : ((w : ↑(S.chosenPlaces i)) → GL 𝔰.BesselIndex (ResField ↑w)) → ↥S.latStabilizer
+hσ : ∀ (s : (w : ↑(S.chosenPlaces i)) → GL 𝔰.BesselIndex (ResField ↑w)), S.reduction (σ s) = Pi.mulSingle i s
+hNorm : ∑ s, ‖finMean fun k ↦ IntegralPlace.phase F.g ((S.toPlaces T) ↑(σ (k * s * k⁻¹)))‖ ^ 2 ≤ 2
+a : ((w : ↑(S.chosenPlaces i)) → GL 𝔰.BesselIndex (ResField ↑w)) → ℂ :=
+  fun s ↦ IntegralPlace.phase F.g ((S.toPlaces T) ↑(σ s))
+A : ((w : ↑(S.chosenPlaces i)) → GL 𝔰.BesselIndex (ResField ↑w)) → ℂ := fun s ↦ finMean fun k ↦ a (k * s * k⁻¹)
+hi : i + 1 ≠ i
+h_trace :
+  ∀ (s : (w : ↑(S.chosenPlaces i)) → GL 𝔰.BesselIndex (ResField ↑w)),
+    ∑ y, (S.amplitudeSum (↑Shape.Form.besselS) y.1 (Pi.mulSingle i s)⁻¹ y.1).ofLp (y.2, y.2) / ↑S.unipCovolume =
+      ↑S.columnDim * a s
+h_mean : ∑ s, x.coeff s * a s = ∑ s, x.coeff s * A s
+h_sq : ∑ s, ‖A s‖ ^ 2 ≤ 2
+hx_sq : ∑ s, ‖x.coeff s‖ ^ 2 ≤ (S.b ^ 8)⁻¹ / 2
+h_bound : ‖∑ s, x.coeff s * A s‖ ≤ (S.b ^ 4)⁻¹
+⊢ ‖↑S.columnDim‖ * ‖∑ s, x.coeff s * A s‖ ≤ ↑S.columnDim * ‖∑ s, x.coeff s * A s‖
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTFiniteMeanTrace/URTFiniteMeanTrace.lean:176:0: error: URT finite mean trace unexpected axiom Filling.urt_re_trace_besselS_le_of_finite_norm
+'Filling.urt_sum_mul_conj_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filling.urt_re_trace_besselS_le_of_finite_norm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
