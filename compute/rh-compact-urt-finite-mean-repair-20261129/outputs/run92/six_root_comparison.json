@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "Filling.amplitudeSum_besselS_one:present": true,
+    "Filling.urt_one_level_bessel_trace:present": true,
+    "Filling.urt_sum_mul_conj_mean:present": true,
+    "Filling.re_trace_besselS_le:absent": true,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "Filling.re_trace_besselS_le:root": true,
+    "Filling.urt_one_level_bessel_trace:root": true,
+    "Filling.urt_re_trace_besselS_le_of_finite_norm:root": true,
+    "floor_positive_control": true,
+    "amplitude_all_three": true,
+    "pointwise_reused": true,
+    "New.grh:absent_all": true,
+    "riemannHypothesis:absent_all": true
+  },
+  "masks": {
+    "Filling.amplitudeSum_besselS_one": 7,
+    "IntegralPlace.IsStdLevel.floorZeroForm_le_main_term": 1,
+    "Filling.urt_one_level_bessel_trace": 6,
+    "New.grh": 0,
+    "riemannHypothesis": 0,
+    "Filling.re_trace_besselS_le": 1,
+    "Filling.urt_re_trace_besselS_le_of_finite_norm": 4,
+    "Filling.urt_sum_mul_conj_mean": 4
+  },
+  "histogram": {
+    "1": 5921,
+    "7": 88346,
+    "5": 4610,
+    "6": 3,
+    "4": 10
+  },
+  "scope": "conditional finite norm caller only; no complete statement replacement, quantitative premise and terminal audit remain open",
+  "human_assembly_verified": false
+}
