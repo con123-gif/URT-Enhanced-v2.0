@@ -1,0 +1,192 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 260.88,
+  "tail": "",
+  "id": "rh-compact-galois-different-contraction-repair-20261129",
+  "question": "Galois RUN114: repair exact RUN113 different degree contraction after actual 46202373732 unknown IsTorsionFree diagnostic. Same mathematical premises, pinned source and one-root graph guards; no Selmer replacement or terminal closure.",
+  "requested_by": "GPT Galois lane; dynamic URT compiler repair",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN114_DIFFERENT_CONTRACTION_REPLAY.py --out {out}",
+  "utc": "2026-11-29T01:00:26Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "c6bacccd8b4072d43eeeb7c262b6f94f7e9fb50b",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46208701234",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 2420,
+      "sha256": "76cc8ae64b6cfe5cb4921291804160c676c6acdf11dd39494da39fc0b497baa7"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 1016,
+      "sha256": "f2b69c8eddbb2edd55f297bc0340ee55e9f6bb673f34218d041ef006edc56eed"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8256,
+      "sha256": "004774053094d0847d7e4b0c675d8a2e2067b64ad3bbbd723688c16efaee61e4"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.lean",
+      "bytes": 14337,
+      "sha256": "716a223d2f68fd339a1109ca77d12e9655096d0a87db0084278a0094ad088be7"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.olean",
+      "bytes": 1095520,
+      "sha256": "43b73705c4daa31ccad233793dcd94a0df73ba09ad8f36633f325ea7e6d9bc93"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/GaloisDifferentContraction/GaloisDifferentContraction.lean",
+      "bytes": 7596,
+      "sha256": "f87fe1ab2c9f5f2db2e2cbaeb60fea96ffe3b1d6a7b53a0057da6e3db2179296"
+    },
+    {
+      "path": "run92/GaloisDifferentContraction/GaloisDifferentContraction.olean",
+      "bytes": 168776,
+      "sha256": "3be4b96705b8843c5aead0cf9e50dfdde6c396896382c7b66dbfba683987d5c8"
+    },
+    {
+      "path": "run92/GaloisDifferentContraction.log",
+      "bytes": 1587,
+      "sha256": "28aad388a877968b4aca666328cbe6363c490d7e05a08ba8d22365d325f2d182"
+    },
+    {
+      "path": "run92/audit-0.json",
+      "bytes": 459,
+      "sha256": "dd9bd89ca935b06ab254c256bcc33213e5a27c1c1fd289b993bfb3c97f8b3bbe"
+    },
+    {
+      "path": "run92/extension_download.log",
+      "bytes": 8270,
+      "sha256": "7b8d8a3724898ef43079d19c859c3d8c2ad3ddce4d60c7309f8c4ba057b20c82"
+    },
+    {
+      "path": "run92/extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "run92/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "9a1e8a51497f804337a4c94a4ad635394e82d343941375c13d852d064bc2036f"
+    },
+    {
+      "path": "run92/fresh_path_audit.json",
+      "bytes": 1801,
+      "sha256": "167c2a11a811571f7f28916b9e2de13d780c7bd4c33814dabf9f036a2e24f618"
+    },
+    {
+      "path": "run92/graph.log",
+      "bytes": 22,
+      "sha256": "fd37975ede54dd8e538b48914ad060253a2ea2772c723acf35fb2a0c0402c428"
+    },
+    {
+      "path": "run92/graph_archive_receipt.json",
+      "bytes": 523,
+      "sha256": "63e2c4d23f2e5aa6bd6eb2461e095ceb74185cbc6275c461603b8f72144e8686"
+    },
+    {
+      "path": "run92/graph_permission_audit.json",
+      "bytes": 168,
+      "sha256": "76fc5315e9553941fccafa446ba3abac79103645d2fbfa3c5bde17300be7b33d"
+    },
+    {
+      "path": "run92/joined_root_graph.jsonl.gz",
+      "bytes": 3339499,
+      "sha256": "557444d194a3c8399062bff1bddabeab93f0ae9af383992c02228fb909e49798"
+    },
+    {
+      "path": "run92/pre_extension_path_audit.json",
+      "bytes": 1801,
+      "sha256": "167c2a11a811571f7f28916b9e2de13d780c7bd4c33814dabf9f036a2e24f618"
+    },
+    {
+      "path": "run92/previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "run92/previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run92/root_audits.json",
+      "bytes": 140,
+      "sha256": "021909936712f7eba40fbe6eca78b062ac92a3a5f0d6f9fe00146065b99b2d83"
+    },
+    {
+      "path": "run92/root_membership.jsonl",
+      "bytes": 2583720,
+      "sha256": "5b763777a2387e9c7706fe6cfa7fcc5e79ca4afc634841e51fba4228a6b7ded3"
+    },
+    {
+      "path": "run92/run92_squared_star_results.json",
+      "bytes": 28563,
+      "sha256": "86b65048c7ec4576379031b2dba02e5551b06c09de7958fa3afabb86100aad83"
+    },
+    {
+      "path": "run92/six_root_comparison.json",
+      "bytes": 1115,
+      "sha256": "38b8068cf6abe9774d91a6fe343bbfd84b5a31fe8c34333013499bfc21931368"
+    },
+    {
+      "path": "run92/union_summary.json",
+      "bytes": 370,
+      "sha256": "410f962cfdd8a9c2bdc8112b542883d02d227116e772d8e1ce101ec7aa5e2bf5"
+    },
+    {
+      "path": "run92.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run94.json",
+      "bytes": 1571,
+      "sha256": "33769f26edeee88a5dae96d0a8604cf60c8093bcf957c44e42301bda4bf1830f"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

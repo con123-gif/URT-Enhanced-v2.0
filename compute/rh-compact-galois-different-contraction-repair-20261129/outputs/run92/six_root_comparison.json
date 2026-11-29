@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "RHGaloisRun113.degree_mem_of_different_le_map:present": true,
+    "differentialIdeal_le_iff:present": true,
+    "FractionalIdeal.coe_extendedHom_eq_span:present": true,
+    "FractionalIdeal.extendedHom_coeIdeal_eq_map:present": true,
+    "FractionalIdeal.mem_div_iff_of_ne_zero:present": true,
+    "Algebra.trace_algebraMap:present": true,
+    "selmerZ1.finite_unramified_cocycles:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "star_inequality:absent": true,
+    "RHGaloisRun113.degree_mem_of_different_le_map:root": true
+  },
+  "masks": {
+    "Algebra.trace_algebraMap": 1,
+    "FractionalIdeal.extendedHom_coeIdeal_eq_map": 1,
+    "selmerZ1.finite_unramified_cocycles": 0,
+    "star_inequality": 0,
+    "differentialIdeal_le_iff": 1,
+    "FractionalIdeal.coe_extendedHom_eq_span": 1,
+    "New.grh": 0,
+    "riemannHypothesis": 0,
+    "RHGaloisRun113.degree_mem_of_different_le_map": 1,
+    "FractionalIdeal.mem_div_iff_of_ne_zero": 1
+  },
+  "scope": "single different contraction leaf; no Selmer or RH replacement",
+  "human_assembly_verified": false
+}

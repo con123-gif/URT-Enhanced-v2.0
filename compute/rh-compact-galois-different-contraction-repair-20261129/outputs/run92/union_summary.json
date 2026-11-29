@@ -1,0 +1,20 @@
+{
+  "roots": [
+    "RHGaloisRun113.degree_mem_of_different_le_map"
+  ],
+  "nodes": 29696,
+  "edges": 627395,
+  "missing": 0,
+  "mask_histogram": {
+    "1": 29696
+  },
+  "per_root": {
+    "RHGaloisRun113.degree_mem_of_different_le_map": {
+      "exit": 0,
+      "nodes": 29696,
+      "missing": 0,
+      "log": "audit-0.json"
+    }
+  },
+  "naive_repeated_nodes": 29696
+}

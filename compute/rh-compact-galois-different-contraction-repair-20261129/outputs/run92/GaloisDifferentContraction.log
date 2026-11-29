@@ -1,0 +1,25 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentContraction/GaloisDifferentContraction.lean:92:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/GaloisDifferentContraction/GaloisDifferentContraction.lean:80:6: warning: Overlapping instance parameters in `RHGaloisRun113.degree_mem_of_different_le_map`:
+
+⚠️ `[IsDomain
+   A]` and `[IsDedekindDomain
+   A]` each imply `[Nontrivial A]`, `[IsLeftCancelMulZero A]`, and `[IsRightCancelMulZero A]`.
+💡️ Of these, `[IsDomain A]` may be removed.
+⚠️ `[IsDomain
+   B]` and `[IsDedekindDomain
+   B]` each imply `[Nontrivial B]`, `[IsLeftCancelMulZero B]`, and `[IsRightCancelMulZero B]`.
+💡️ Of these, `[IsDomain B]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+selmerZ1.finite_unramified_cocycles {K R : Type} [Field K] [EmbeddedNumberField K] [CommRing R]
+  (V : DiscreteModule R Gal(Ω/K)) [Finite V.V] {S : Set (FinPlace K)} (hS : S.Finite := by toFinite_tac) :
+  (Z1 V.ρ ⊓ Submodule.pi (inertiaAbove Sᶜ) ⊥).carrier.Finite
+'RHGaloisRun113.degree_mem_of_different_le_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+RUN114_DIFFERENT_CONTRACTION_GUARDS_OK
