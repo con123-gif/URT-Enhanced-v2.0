@@ -4627,3 +4627,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT Galois lane; shared dynamic URT factor orbit verification"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-confluent-a2-b4-paired-c-20261129"
+question = "Acceleration RUN120: exact four-step confluence of accepted B4/A2/relative and paired first-height C terminals; nine-root complete graph audit, preserve all parents and measure actual mask differences."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN120_CONFLUENT_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT acceleration lane; shared accepted-parent confluence"
+claim = "independent"
