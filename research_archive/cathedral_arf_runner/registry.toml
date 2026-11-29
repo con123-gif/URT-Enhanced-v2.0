@@ -4677,3 +4677,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration sprint; actual RUN132 timeout and peer repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-prime-actual-hecke-caller-20261129"
+question = "Prime RUN126 actual A1 caller: replay accepted RUN121 bad-block rank with unchanged congruence and exact consumed index budget; compare complete original HasType statement and direct supplier/axiom guards. Bounded elaboration; no terminal deletion or independent human RH closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN126_ACTUAL_CALLER_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; consolidation actual marked Hecke caller"
+claim = "independent"
