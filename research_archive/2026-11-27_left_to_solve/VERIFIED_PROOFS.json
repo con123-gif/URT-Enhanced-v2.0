@@ -551,6 +551,27 @@
         "path": "campaign/proofs/oeis-a079269.lean",
         "actual_verdict": "not_observed",
         "readback_exact": true
+      },
+      "latest_pending_competitor_audit": {
+        "problem_id": "oeis-a079269",
+        "pr": 54996,
+        "author": "romechenko",
+        "head": "5f6d2f127b942403d95f9a62bcb738deba6ee947",
+        "opened": "2026-11-29T02:33:09Z",
+        "proof_blob": "1d49bc4c18632968d0b59547f0504e220236dfdc",
+        "competitor_chars": 2568,
+        "own_chars": 2221,
+        "own_blob": "66b89e37af0eeb1eda3cd9542a11f16117b154fc",
+        "registered_statement_blob": "f31e637b7336c31454c0ecfcdd9d74cc583dd44e",
+        "workflow_run": 46216336648,
+        "state": "open",
+        "merged": false,
+        "workflow_conclusion": "success",
+        "foreign_kernel_log_independently_audited": false,
+        "own_reduction_vs_pending_pct": 13.512461059190029,
+        "own_numerical_gate_against_pending": true,
+        "own_fresh_kernel_verified": false,
+        "own_submission": null
       }
     },
     {
@@ -1002,6 +1023,27 @@
         "numerically_eligible": true,
         "fresh_kernel_verified": false,
         "official_pr": null
+      },
+      "latest_pending_competitor_audit": {
+        "problem_id": "oeis-a390583",
+        "pr": 56023,
+        "author": "usjpin",
+        "head": "e19eac8e70ac1c4a2e5c78f4096f0d71a5ced3e7",
+        "opened": "2026-11-29T02:54:09Z",
+        "proof_blob": "56b6fd8bf0a35d920fbae6962be94183db79eac9",
+        "competitor_chars": 4270,
+        "own_chars": 3986,
+        "own_blob": "477acb5c2ffc64c1dbfa24f8558568888325744f",
+        "registered_statement_blob": "334f004faf3ec0091ccf542352de716be46d7fca",
+        "workflow_run": 46217906855,
+        "state": "open",
+        "merged": false,
+        "workflow_conclusion": "success",
+        "foreign_kernel_log_independently_audited": false,
+        "own_reduction_vs_pending_pct": 6.651053864168621,
+        "own_numerical_gate_against_pending": true,
+        "own_fresh_kernel_verified": false,
+        "own_submission": null
       }
     },
     {
@@ -1839,7 +1881,7 @@
     "confirmed_original_discoveries": 0,
     "checkpoint": "HOURLY_2024_BACKLOG_ALL_REGISTERED_TARGETS_SETTLED.md",
     "checkpoint_commit": "fa85f005a19ad0900a0568b3309c720e65785ebb",
-    "note": "All 36 upstream main blobs unchanged. MO487192 independent 1503-char candidate vs incumbent 1900, symbolic 2x2 witness verified but no fresh Lean execution. Nine potential unsubmitted improvements all verification/permission holds.",
+    "note": "36 main proof blobs unchanged, one known-prior 404. New pending competitors for A079269 and A390583 have green official workflows, but archived own proofs are 13.51% and 6.65% shorter respectively. All nine candidates remain numerically eligible, fresh exact kernel and permission holds.",
     "pending_shorter_competitor_hold": 0,
     "pr_permission_denial_hold": 0,
     "new_exact_check_permission_hold": 9,
@@ -1873,7 +1915,7 @@
       "date": "2026-11-29",
       "url": "https://lefttosolve.com/contributors",
       "handle": "con123-gif",
-      "rank": 177,
+      "rank": 174,
       "points": 242,
       "solved": 5,
       "refuted": 2,
@@ -1883,7 +1925,8 @@
     },
     "latest_reconciliation": {
       "date": "2026-11-29",
-      "ledger_commit": "ab51f49fbeec652ce764d708a80486e0f9800297",
+      "time_utc": "03:28",
+      "ledger_commit": "7dca04007ae475ac5848fd07cd95450bcdd898dd",
       "main_paths_rechecked": 37,
       "changed_main_paths": 0,
       "own_merges_reconfirmed": 7,
@@ -1891,8 +1934,11 @@
       "unsubmitted_potential_improvements": 9,
       "new_own_submissions": 0,
       "fork_actions_suspension_confirmed": true,
-      "new_unverified_candidate": "mo-487192",
-      "fresh_all_state_race_search_reliable": false,
+      "fresh_all_state_slug_search_returned_known_results": true,
+      "new_pending_competitor_prs": [
+        54996,
+        56023
+      ],
       "upstream_permission_lookup_http": 403
     }
   }
