@@ -4652,3 +4652,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; coordinate bridge and single exact determinant witness"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-prime-smith-repair-20261129"
+question = "Prime RUN123 sprint A1: repair the three actual RUN122 compiler diagnostics in the same two coordinate/index declarations; preserve accepted rank helpers, exact original guards, and the manuscript-ready actual caller proof. No original-statement or terminal closure yet."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN123_SMITH_REPAIR_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; consolidation of actual A1 marked Hecke caller"
+claim = "independent"
