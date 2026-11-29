@@ -850,6 +850,23 @@
         "main_blob": "1f37d7dd10f455587c803f8826369f0860ed4ed8",
         "counted_chars": 1900,
         "archive_counted_chars": 2336
+      },
+      "independent_two_dimensional_candidate": {
+        "status": "unexecuted_lean_candidate_numeric_gate_only",
+        "path": "IMPROVEMENTS/mo-487192.two_dimensional_20261129.lean",
+        "archive_commit": "705d142acbccb2230e69cfb6d0b2e8050e0b6730",
+        "candidate_blob": "98695645f3f15db0f57bc4d2afa51be6b440e6d3",
+        "statement_blob": "9d10c39e4ec29d7623a0e3f3a9521aa50d6e7110",
+        "statement_equal": true,
+        "incumbent_pr": 22717,
+        "incumbent_author": "rodolfoquint",
+        "incumbent_blob": "1f37d7dd10f455587c803f8826369f0860ed4ed8",
+        "incumbent_chars": 1900,
+        "candidate_chars": 1503,
+        "exact_symbolic_matrix_check": "local SymPy actual pass N^2=0,N^T=N,det(I+N)=1,N!=0,[A,X]=[N,X]",
+        "fresh_kernel_verified": false,
+        "all_state_race_cleared": false,
+        "official_pr": null
       }
     },
     {
@@ -1747,7 +1764,7 @@
   ],
   "interactive_leases_for_this_batch": "Both latest research/publication lanes MO309485 andA385478 actually DONE/releasedsubmittedHTTP200, see exactreceipt/times. Rootlatestinteractive lanes currently0active. This isNOTanowner-global count: scheduledworkersmayholdothers. HistoricalMO474release500 remains unconfirmed, no stale-token operation.",
   "pending_full_proof_submissions": 1,
-  "record_updated_utc": "2026-11-29T00:27:32Z",
+  "record_updated_utc": "2026-11-29T02:20:20Z",
   "prepared_full_proof_branches": 7,
   "proof_stage_claim_service": "Historical500claim failures preserved perrecord. Current normal registration claims forMO513259,A396949,MO487180,A181674 allreturnedactual200 andcompletedrealcoordination/release. Currentofficial503busy/nochangefallback exists andwastruthfullyusedforA068991;no inventedtokens, nooverride403/409/410. Full-proofstage awaitsactualregisteredtargets.",
   "official_full_proof_checker_acceptances": 5,
@@ -1813,19 +1830,19 @@
     "own_unmerged_checker_cancelled": 0,
     "without_own_full_submission": 30,
     "foreign_full_pr_pending": 0,
-    "incumbent_shorter_than_canonical_or_adapter": 21,
+    "incumbent_shorter_than_canonical_or_adapter": 20,
     "registration_pending": 0,
     "known_prior_hold": 1,
-    "numerical_improvement_candidates": 12,
+    "numerical_improvement_candidates": 13,
     "submitted_improvements": 2,
-    "unverified_new_improvement_candidates": 8,
+    "unverified_new_improvement_candidates": 9,
     "confirmed_original_discoveries": 0,
     "checkpoint": "HOURLY_2024_BACKLOG_ALL_REGISTERED_TARGETS_SETTLED.md",
     "checkpoint_commit": "fa85f005a19ad0900a0568b3309c720e65785ebb",
-    "note": "36 registered main proof files unchanged. A343311 new unverified independent symmetric-factor candidate 2334 vs pending competitor 2499 and incumbent 4016; eight potential unsubmitted improvements, all blocked by fresh verification and permission requirements.",
+    "note": "All 36 upstream main blobs unchanged. MO487192 independent 1503-char candidate vs incumbent 1900, symbolic 2x2 witness verified but no fresh Lean execution. Nine potential unsubmitted improvements all verification/permission holds.",
     "pending_shorter_competitor_hold": 0,
     "pr_permission_denial_hold": 0,
-    "new_exact_check_permission_hold": 8,
+    "new_exact_check_permission_hold": 9,
     "own_repository_confirmed_merges": 7,
     "own_public_credit_confirmed": 4,
     "own_improvement_merge_public_credit_unverified": 2,
@@ -1848,7 +1865,9 @@
       "fork_actions_suspension_public_notice": "Workflows are not currently being run on this fork due to the scale of GitHub Actions usage. A repository maintainer can choose to re-enable these.",
       "public_notice_url": "https://github.com/con123-gif/open-math-agents/actions",
       "maintainer_enablement_required": true,
-      "available_connector_enable_action": false
+      "available_connector_enable_action": false,
+      "latest_all_event_query": "unavailable this run; public suspension confirmed",
+      "authenticated_fork_admin": true
     },
     "public_leaderboard_snapshot": {
       "date": "2026-11-29",
@@ -1864,15 +1883,17 @@
     },
     "latest_reconciliation": {
       "date": "2026-11-29",
-      "ledger_commit": "bc0b85aea1d5415e67e5ed423dbdf7e37fe415e3",
+      "ledger_commit": "ab51f49fbeec652ce764d708a80486e0f9800297",
       "main_paths_rechecked": 37,
       "changed_main_paths": 0,
       "own_merges_reconfirmed": 7,
       "own_checker_acceptances": 6,
-      "unsubmitted_potential_improvements": 8,
+      "unsubmitted_potential_improvements": 9,
       "new_own_submissions": 0,
       "fork_actions_suspension_confirmed": true,
-      "new_unverified_candidate": "oeis-a343311"
+      "new_unverified_candidate": "mo-487192",
+      "fresh_all_state_race_search_reliable": false,
+      "upstream_permission_lookup_http": 403
     }
   }
 }
