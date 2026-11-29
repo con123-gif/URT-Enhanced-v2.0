@@ -4769,3 +4769,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration sprint; independent authenticated rank parser diagnostic"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-subtractive-source-20261129"
+question = "User demands actual net Lean reduction. Use the original compact pinned 794-file source, not RUN132 overlay. Count exact before and after with identical code-line rules; physically delete conservative unused untagged proof declarations, retain all five original theorem statements and root source blobs, export candidate patch and source ZIP. Fresh build from reduced source with pinned Mathlib only, all five standard axiom probes and complete constructor-inclusive closure. No success without actual net reduction and native verification."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py --out {out}"
+timeout_minutes = 320
+requested_by = "User-directed subtractive compression, interactive integration"
+claim = "independent"
