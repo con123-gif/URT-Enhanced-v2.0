@@ -4429,3 +4429,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT positivity geometry lane; dynamic URT paired star caller replay"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-scaled-first-lexical-split-20261129"
+question = "Integration RUN127: repair actual RUN126 nested comment with unchanged theorem bytes; replay scaled-first hybrid and audit same-q short-only/prefix/rejoin split in one retained workspace with nine-root graph. No actual prime gauge or terminal closure claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN127_LEXICAL_SPLIT_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration lane; actual lexer diagnostic and audit supplier separation"
+claim = "independent"
