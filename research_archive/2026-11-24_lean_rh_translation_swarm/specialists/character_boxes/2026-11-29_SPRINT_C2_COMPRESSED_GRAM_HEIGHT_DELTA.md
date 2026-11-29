@@ -1,0 +1,44 @@
+# C2 sprint — per-lift compressed Gram height at the SAME fit
+29 November 2026. Manager board 19c2c018e6ba2d41db877bf2136b8b161ce088fd (14:12 GMT), mission 0ff8999d0e5ed97c446c0e76828f76d4077c9502, spine ead77c2dbae121333d6444723f8d08784284ded1 and ledger 5a734696e4e4bc3398509fe3d594f92a2b6141f7 read; five mandated URT checkpoints consulted. Compact source lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Credit Alpöge, Sernau, Anthropic collaborators and Claude. This is a conditional manuscript delta at the actual accepted C2 caller, not a new native replacement or a new fit.
+
+## Insert immediately before the reciprocal-height product
+Fix the same D, IsFitFamily proof o for θ, and one j in LiftIndex. For an individual twist v set U=D.goodForms at j, T=Tables j, u_v=D.goodLift v j and g_v=gl v from exists_comparison_forms. Its data give a single surjection A:T→U, nonzero γ_v, u_v* g_v=γ_v A and |γ_v/γ_1|²=Γ_v/Γ_1, where Γ_v=heckeValueProd j v. All twists use the same A and hook h=smallHookNumber j>0. The lift is injective by auxLift_injective and dim U=dim L_v=d=rowDim for L_v=range(u_v). Define
+    K_v=h P_{L_v} g_v g_v*|_{L_v},  D_v=det(K_v),
+    λ(v)=det(u_v* u_v).
+Here λ((θ_ι).powTwist j) is exactly liftVolume(θ_ι,j), and λ(1)=liftVolume(1,j). Treat determinants as complex scalars, not absolute values transported through arbitrary embeddings.
+
+The compressed Gram identity has a direct congruence proof: use u_v as an isomorphism U→L_v; then
+    u_v* K_v u_v=h (u_v* g_v)(u_v* g_v)*=h |γ_v|² AA*,
+    λ(v) D_v=h^d |γ_v|^(2d) det(AA*).
+In orthonormal bases the first determinant on the left is det(u_v*) det(K_v) det(u_v); hence the stated identity without choosing a common orthonormal basis across twists. This is the injective actual-caller specialization of det_compressedGramOp (not a claim about arbitrary noninjective u). Since A is surjective, A* is injective and AA* invertible. All D_v and λ(v) are nonzero, including empty dimension with determinant 1. If z∈L_v and g_v*z=0 then K_v z=0, hence z=0; separation for the compressed operator follows from the same identity, not a new estimate. For z=u_v y, g_v*z=conj(γ_v) A*y. The tested property of g_v(A*y') applies with y'=conj(γ_v)y, by complex linearity. Thus the precise tested condition for g_v g_v*z is inherited. The underlying comparison-form surjectivity and tested supplier remain premises.
+
+Now divide the identity at v by the identity at 1 BEFORE taking any local norms. Cancel h^d and det(AA*) exactly:
+    λ(1)/λ(v) = (D_v/D_1) (Γ_1/Γ_v)^d.
+The inverse Hecke ratio has exponent d, not 2d; λ already denotes the squared norm determinant. No conductor scalar is required in this last identity (the actual heightLe_of_eq_zpow_mul witness in LiftVolumeHeight is exponent 0). Do not cancel γ itself or take a complex absolute value after a p-adic embedding.
+
+For the SAME o and j, select β(p) from o.denominator_le j, so every finite set of primes has Σβ(p)≤B₀. At each ι=(p,embedding), put v=(θ_ι).powTwist j; its level is prime to p by the same native fit condition. ComparisonForms supplies the integrality condition at every PadicPlace over p, with the conjugate table evaluated at the composed place. Apply norm_det_compressedGramOp_padic_le with the inherited tested and separated subspace, yielding |ι D_v|≤exp(d r β(p)). At the trivial twist only, norm_det_compressedGramOp_arch_le and the comparison-form all-conjugate bound with parameter 2rB₀ give |σ D_1|≤exp(2drB₀) for EVERY σ∈Aut(C). We do not replace this by a single complex operator norm or suppose σ commutes with adjoints. The archimedean estimate is the native transported-star/eigenvalue bound. The local determinant estimate is the native Auerbach basis/tested-denominator bound. Both remain primitive here.
+
+By the definition of HeightLe, use the explicit nonzero scalar D_1, archimedean log budget 2drB₀, local budgets drβ(p). Then
+    HeightLe(3drB₀, ι↦D_v/D_1).
+This needs no lower bound on D_1 at any prime: the witness cancels it exactly. The finite prime budget comes directly from o, with d,r≥0, and may be signed at individual primes. Do not introduce β depending on ι at fixed p. Combine this with the SAME fit Hecke bound heightLe_inv_heckeValueProd_div o j, whose cost is 10m x^999+k(6B₀-dirCost), raised to the power d. The exact resulting cost is
+    d[3rB₀+10m x^999+k(6B₀-dirCost)].
+The retained native HasLogBound estimate used at LiftVolumeHeight:122 is
+    3rB₀+10m x^999+6kB₀ ≤ k logB B₀.
+Using it, the cost is at most d k(logB B₀-dirCost), precisely heightLe_liftVolume_ratio o j in the accepted dep95 reciprocal product. The magnitude inequality is retained from the native source; not independently reconstructed here. No second θ, j-specific alternative fit, or new normalization. The previous W product argument then applies unchanged.
+
+## Adaptive route and evidence
+Started at actual dep95_heightLe_volume_ratio_sq, which explicitly consumes heightLe_liftVolume_ratio o j (accepted Dep95RelativeHeightLocalUnit source blob 5686caabcae5eea21e201366462a65a45fd8e75c re-read). Compared (i) bounding absolute lift volumes separately (would lose the common comparison-map cancellation and not recover the signed direction cost), (ii) diagonalizing the complex Gram and transporting eigenvalues to p-adic norms (invalid without native transported-star and local tested bounds), (iii) congruence on the actual injective lift, then exact ratio. After deriving the congruence the separate nonvanishing and separation branches merge into one state at the SAME A,h,j, with surjectivity retained. Recompute: the ratio removes the common determinant and hook, leaving only D_1 as witness and the Hecke inverse height. After cancellation, split exactly into the arch/local estimates and signed Hecke cost; no duplicate reciprocal product or class-count estimate. This is human algebra under explicit premises, not proof of primitives, a general O(N) discovery claim, or a dependency deletion. No Lean/rh_scan/rh_prune/rh_reduce/rh_auto/frontier locally executed; no duplicate shared compute job.
+
+Executed pinned source hash/substring checks (6/6 hashes and 26/26 anchors):
+- New/Rows/LiftVolumeHeight.lean 87938141d4103b485fd5a7125721798f65f973f1: det_compressedGramOp, norm_det_compressedGramOp_padic_le, norm_det_compressedGramOp_arch_le, heightLe_liftVolume_ratio, O.denominator_le j, T 1 then arch bound, heightLe_inv_heckeValueProd_div O j, exponent 0 (lines 35,47,76,103,105,119,121,123).
+- New/Rows/ComparisonForms.lean 14ef893c54f5db837ea7e4f143b2b1a444b89b5a: exists_comparison_forms, Function.Surjective A, γ ratio, exp(2rB₀), comparisonForm_mem_integralForms j (200–219 and 132).
+- New/Rows/HeckeValueHeight.lean f61d2e3c521863d4f814e3338e37c4e2c2fd1f84: heightLe_inv_ratio, heightLe_inv_heckeValueProd_div, exact signed cost (154,223–224).
+- New/Rows/RowVolume.lean 925de9c592b40763516e70ddeae48b4ad1a35b88: liftVolume, normDet cast (23).
+- New/Selmer/FitTwists.lean c62935a73ccbef6c7fc42f45c83f111e811a5825: IsFitFamily, coprime, denominator_le j, finite T.sum γ ≤ B₀ (256–258).
+- New/Heights/Heights.lean a18a99e1f76a6e963113cae8f906ddc99814f518: HeightLe, mono, mul, pow (21,36,47,59).
+Reproduce using GitHub contents at the compact pin, compare returned blob SHA and check these exact named anchors. No numerical finite regression claimed; determinant congruence is an exact proof.
+
+## Actual shared replay update (separate)
+Frozen RUN109 status b79fa2f7645c9a43ba4568bea712d13dbb1a847c directly re-read: pass/rc0. Latest nested repair run 46271124743 persisted status compute/rh-compact-run132-nested-universe-repair-20261129/status.json blob 1298b0b10fc93f049adf76735464c8d6aecb285a: error/rc1, 945.28s, UTC 14:24:27, first failed phase run92. Tail object appears in artifact-only manifest (606280 bytes, SHA256 96a9cdf35e1e456ebb85548d8d46e962b4d0ac13ee1a809b3bc840f6e17cf69e), and persisted tail log blob 288352845f231c0bbb3a27d06115bffc4e9e8282 has all three standard-axiom declarations and source-loaded marker. The nested source and log are present only in the artifact manifest, no nested .olean, no terminal graph. Direct nested-log contents request returned 404; do not infer its specific error or claim repaired basis accepted. Integration owns artifact diagnosis, no new queue.
+
+RESUME HERE: audit the exact HeckeValueHeight:223–end product count and level-power unit transport at the same o,j, keeping rank-one and ramified heights as explicit primitive inputs. Editor can insert the compressed Gram identity and 3drB₀ witness paragraph directly ahead of the existing reciprocal product. Human C2 remains OPEN (comparison separation, local and all-conjugate determinant bounds, rank-one/ramified heights and native magnitude supplier). No independent RH closure or retirement.
