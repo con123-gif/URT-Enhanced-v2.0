@@ -4643,3 +4643,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencie
 timeout_minutes = 320
 requested_by = "GPT dependency lane; authenticated same-context propagation"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-prime-smith-conjugate-20261129"
+question = "Prime RUN122: accepted RUN121 bad-block rank; check original-coordinate conjugated determinant witness and Smith rank transport, with exact dependency and standard axiom guards; no terminal deletion."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN122_SMITH_CONJUGATE_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT prime lane; coordinate bridge and single exact determinant witness"
+claim = "independent"
