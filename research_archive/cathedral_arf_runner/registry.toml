@@ -4745,3 +4745,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "RH manager; authenticated first same-q diagnostic"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-run132-rank-interface-20261129"
+question = "RUN132 actual 46277799297: nested and same-q family accepted with three standard axioms each; first direct rank interface failed. Use audited Type binders, explicit map lambda and Parameters namespace, retain actual spread, exact Data headers and all guards and terminal masks. No new human RH claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_RANK_INTERFACE_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration sprint; actual same-q acceptance and audited rank interface repair"
+claim = "independent"
