@@ -4669,3 +4669,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration sprint; exact caller propagation and shared replay"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-run132-bounded-level-repair-20261129"
+question = "RUN132 bounded same-context level repair after actual exit 124; correct leading module doc, retain exact forward gauge theorem types and guard; audit 18 extra terminal masks and local prefix bit; preserve frozen parent graph controls. No new proof variant."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_BOUNDED_LEVEL_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration sprint; actual RUN132 timeout and peer repair"
+claim = "independent"
