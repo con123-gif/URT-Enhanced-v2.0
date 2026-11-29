@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py", line 122, in <module>
+    exec(compile(modified,__file__,"exec"),globals())
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py", line 246, in <module>
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py", line 190, in main
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py", line 66, in require
+    setup=subprocess.check_output(["lake","env","python3","-c","import os,json; print(json.dumps({k:os.environ[k] for k in ['LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LD_LIBRARY_PATH','PATH'] if k in os.environ}))"],cwd=root,env=env,text=True,timeout=300)
+^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: caller compile failed; retain supplier and inspect actual diagnostic

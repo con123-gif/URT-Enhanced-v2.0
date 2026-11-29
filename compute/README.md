@@ -160,4 +160,5 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-editor-paired-c-entry-20261129` | error | 257.75 | 2026-11-29T02:01:57Z | GPT editor lane; dynamic backtrack from actual stage 3 errors | Editor RUN126: actual RUN125 stage 1/2 passed; stage 3 cross-Gram entry and backwards comp_apply recursion failed. Repai |
 | `rh-compact-b4-star-20261129` | pass | 774.86 | 2026-11-29T02:15:59Z | GPT positivity geometry lane; dynamic URT paired star caller replay | Positivity RUN125: authenticated native replay of immutable RUN124 B4 family and central squared-star joins using accept |
 | `rh-compact-scaled-first-lexical-split-20261129` | error | 270.59 | 2026-11-29T02:21:41Z | GPT integration lane; actual lexer diagnostic and audit supplier separation | Integration RUN127: repair actual RUN126 nested comment with unchanged theorem bytes; replay scaled-first hybrid and aud |
-| `rh-compact-a1-jet-caller-transport-20261129` | queued | | | | |
+| `rh-compact-a1-jet-caller-transport-20261129` | error | 153.73 | 2026-11-29T02:25:29Z | GPT kernel lane; dynamic URT verified supplier propagation | RUN92 replay six A1 jet callers using authenticated RUN90 object or small replay fallback; exact types, standard axioms, |
+| `rh-compact-prime-rank-caller-20261129` | queued | | | | |

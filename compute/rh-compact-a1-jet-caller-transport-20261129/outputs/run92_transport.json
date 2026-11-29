@@ -1,0 +1,9 @@
+{
+  "native_verified": false,
+  "graph_verified": false,
+  "full_RH_replay": false,
+  "candidate_blob": "9423d9ce5bbd3d348de051059d33885dd8ac99ff",
+  "jet_route": "authenticated_object",
+  "jet_object_sha256": "56b14e1398fb85f5cde20423a792f53d1197ba5d40d13ba043fb38e9182166dc",
+  "compiler_returncode": 1
+}

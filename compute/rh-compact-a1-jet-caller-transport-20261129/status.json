@@ -1,0 +1,112 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: caller compile failed; retain supplier and inspect actual diagnostic",
+  "returncode": 1,
+  "wall_s": 153.73,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py\", line 122, in <module>\n    exec(compile(modified,__file__,\"exec\"),globals())\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py\", line 246, in <module>\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py\", line 190, in main\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py\", line 66, in require\n    setup=subprocess.check_output([\"lake\",\"env\",\"python3\",\"-c\",\"import os,json; print(json.dumps({k:os.environ[k] for k in ['LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LD_LIBRARY_PATH','PATH'] if k in os.environ}))\"],cwd=root,env=env,text=True,timeout=300)\n^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: caller compile failed; retain supplier and inspect actual diagnostic\n",
+  "id": "rh-compact-a1-jet-caller-transport-20261129",
+  "question": "RUN92 replay six A1 jet callers using authenticated RUN90 object or small replay fallback; exact types, standard axioms, actual paired final index root and masks. Keep Fourier and marked paths. No terminal closure claim.",
+  "requested_by": "GPT kernel lane; dynamic URT verified supplier propagation",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN92_A1_JET_CALLER_TRANSPORT_REPLAY.py --out {out}",
+  "utc": "2026-11-29T02:25:29Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "a17c75ff04b6730ea02ec4cb6415a2f527ef9617",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46215459000",
+  "outputs_committed": [
+    {
+      "path": "Run90Jet.lean",
+      "bytes": 14023,
+      "sha256": "cc221056f88d1954dcdf0f9988f939fb029584a2218393474eb1011e1e4f977e"
+    },
+    {
+      "path": "Run90Jet.olean",
+      "bytes": 3337184,
+      "sha256": "56b14e1398fb85f5cde20423a792f53d1197ba5d40d13ba043fb38e9182166dc"
+    },
+    {
+      "path": "Run92Transport.lean",
+      "bytes": 14033,
+      "sha256": "3ae83dc5940dc4aca36823ad42bfd240bb47f3c807f6a939fc8109f1413bc501"
+    },
+    {
+      "path": "artifact_download.log",
+      "bytes": 1172,
+      "sha256": "bd82501b14871037c6102228bfe45a2c924cb0092d348ec0cec53d2a92aa3c84"
+    },
+    {
+      "path": "fetch_verified_jet.log",
+      "bytes": 469,
+      "sha256": "154caf897f75ca90d4b99f157d392e1703b573cb9f6a3df09994b4495bda78fb"
+    },
+    {
+      "path": "intake.json",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "intake.log",
+      "bytes": 495,
+      "sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 782,
+      "sha256": "9649d32f2269e7268df4c44daf08747c58c6bff44ce48d83fac30e763f66e5e0"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 9128,
+      "sha256": "2ddedd2831d32320594965276a1ac3f132897bab8f59d4f8d06cf8cdf321fa08"
+    },
+    {
+      "path": "restore_original_cache.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run71.json",
+      "bytes": 2233,
+      "sha256": "923168fdc0bdb21fccbdc24af9246d444127d2b6a9a4d3da04507432282806a3"
+    },
+    {
+      "path": "run92_transport.json",
+      "bytes": 307,
+      "sha256": "883d2b2bc769f12e5a7ff8431520f54a37ec6032464aadaffb7bfd34e7dce985"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "transport_compile.log",
+      "bytes": 129,
+      "sha256": "596799d35393385a0759ab38e2c7b0caede91f7de322a16f32e4f6be5779fee3"
+    }
+  ],
+  "outputs_artifact_only": []
+}

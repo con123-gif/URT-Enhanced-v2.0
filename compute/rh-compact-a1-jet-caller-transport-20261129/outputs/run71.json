@@ -1,0 +1,65 @@
+{
+  "scope": "RUN92 A1 six-caller transport from verified jet split",
+  "native_verified": false,
+  "graph_and_prune_complete": false,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "bd82501b14871037c6102228bfe45a2c924cb0092d348ec0cec53d2a92aa3c84"
+    },
+    "intake": {
+      "returncode": 0,
+      "log": "intake.log",
+      "log_sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "9649d32f2269e7268df4c44daf08747c58c6bff44ce48d83fac30e763f66e5e0"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "2ddedd2831d32320594965276a1ac3f132897bab8f59d4f8d06cf8cdf321fa08"
+    },
+    "restore_original_cache": {
+      "returncode": 0,
+      "log": "restore_original_cache.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fetch_verified_jet": {
+      "returncode": 0,
+      "log": "fetch_verified_jet.log",
+      "log_sha256": "154caf897f75ca90d4b99f157d392e1703b573cb9f6a3df09994b4495bda78fb"
+    },
+    "transport_compile": {
+      "returncode": 1,
+      "log": "transport_compile.log",
+      "log_sha256": "596799d35393385a0759ab38e2c7b0caede91f7de322a16f32e4f6be5779fee3"
+    }
+  },
+  "artifact_verified": true,
+  "error": "caller compile failed; retain supplier and inspect actual diagnostic"
+}
