@@ -4361,3 +4361,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT theta lane; 29 November actual compiler diagnostic repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-galois-different-contraction-repair-20261129"
+question = "Galois RUN114: repair exact RUN113 different degree contraction after actual 46202373732 unknown IsTorsionFree diagnostic. Same mathematical premises, pinned source and one-root graph guards; no Selmer replacement or terminal closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN114_DIFFERENT_CONTRACTION_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT Galois lane; dynamic URT compiler repair"
+claim = "independent"
