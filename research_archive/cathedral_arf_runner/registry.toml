@@ -4471,3 +4471,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT theta lane; actual RUN118 first diagnostic"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-galois-different-factor-bound-20261129"
+question = "Galois RUN116: replay accepted different contraction and immutable RUN115 factor-count declarations in the authenticated shared workspace; three-root graph and forbidden Selmer/RH supplier guards. Relative degree bound, no original Selmer replacement or terminal closure."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN116_DIFFERENT_FACTOR_BOUND_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT Galois lane; dynamic URT accepted contraction propagation"
+claim = "independent"
