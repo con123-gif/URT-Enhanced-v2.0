@@ -1,0 +1,25 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/EditorPairedDeterminantLocalLimit/EditorPairedDeterminantLocalLimit.lean:194:44: warning: This simp argument is unused:
+  ← Real.exp_nsmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [j, Z, field, mul_pow, Real.exp_neg] at *
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/EditorPairedDeterminantLocalLimit/EditorPairedDeterminantLocalLimit.lean:170:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/EditorPairedDeterminantLocalLimit/EditorPairedDeterminantLocalLimit.lean:171:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/EditorPairedDeterminantLocalLimit/EditorPairedDeterminantLocalLimit.lean:170:8: warning: Unused tactic linter: `rw [← hentry] at hw` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/EditorPairedDeterminantLocalLimit/EditorPairedDeterminantLocalLimit.lean:171:8: warning: Unused tactic linter: `simpa only [Matrix.mul_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
+  Matrix.conjTranspose_apply, Pi.star_apply] using hw` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+EDITOR_PAIRED_LOCAL_LIMIT_GUARDS_OK
+'editor_one_determinant_paired_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'editor_one_determinant_paired_uniform_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
