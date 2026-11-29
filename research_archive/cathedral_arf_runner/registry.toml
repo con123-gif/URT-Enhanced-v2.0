@@ -4506,3 +4506,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT acceleration lane; dynamic URT accepted-parent join"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-canonical-exponent-hybrid-20261129"
+question = "Integration RUN128: repair actual RUN127 fixed-power negated-product equality, replay split and canonical exponent adapter, join same-q prefix and tail in a 13-root conditional audit. Preserve native baseline; actual gauge suppliers and terminal integration open."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN128_CANONICAL_EXPONENT_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration lane; actual RUN127 diagnostic and shared canonical exponent supplier"
+claim = "independent"
