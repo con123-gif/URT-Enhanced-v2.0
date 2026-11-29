@@ -1,0 +1,142 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/Run121RawToFits.lean:210:70: warning: This simp argument is unused:
+  prod_eq_zero_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [frameScaleSq.eq_1 S _ 𝔰.ϱ, div_pow, div_mul_eq_mul_div, div_sub_one, -one_div, hk, mul_add, unitOrOne,
+    ↓Fin.prod_univ_castSucc, mul_pow, abs_of_pos, pow_add, Fin.rev_castSucc, padTuple, prod_pow, prod_range,
+    (S.frameScaleSq_pos ..).ne', Level.headDensity, P.md_evalPlaces_rpow_half (h₀ _ (p _).2), @prod_comm (Fin 𝔰.ϱ),
+    field]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/Run121RawToFits.lean:246:83: warning: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/Run121RawToFits.lean:268:24: warning: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/Run121RawToFits.lean:268:24: warning: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/Run121RawToFits.lean:268:24: warning: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/Run121RawToFits.lean:268:24: warning: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/Run121RawToFits.lean:301:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ ?s, ⟪?f i, ?x⟫_?m.1019
+in the target expression
+  (∑ i,
+        ⟪dyadSum (stdOrthonormalBasis ℂ V) fun x => (ρ i ∘ₗ P) (EuclideanSpace.single x 1),
+          dyadSum (stdOrthonormalBasis ℂ V) fun x =>
+            ↑((stdOrthonormalBasis ℂ (SubmoduleElem (Submodule.map (LinearMap.range R).subtype F))) x)⟫_ℂ).re ≤
+    ∑ i, ↑S.columnDim / 2 * (1 + 9 * (S.b ^ 4)⁻¹ + φ)
+
+case refine_2
+E : Type
+inst✝⁵ : Field E
+inst✝⁴ : CMType E
+𝔰 : Shape
+S : Filling E 𝔰
+ok : S.IsAdmissible
+V : Type u_1
+inst✝³ : NormedAddCommGroup V
+inst✝² : InnerProductSpace ℂ V
+inst✝¹ : WeilData E
+g : (i : Fin 2) → MonoidAlgebra ℂ ((w : ↑(S.chosenPlaces i)) → GL 𝔰.BesselIndex (ResField ↑w))
+c : ℝ
+inst✝ : Module.Finite ℂ V
+ρ : Representation ℂ S.GRes V
+hρ : ∀ (s : S.GRes) (x y : V), ⟪(ρ s) x, (ρ s) y⟫_ℂ = ⟪x, y⟫_ℂ
+Q : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V
+hQ :
+  ∀ (s : S.GRes) (x y : S.Classes × S.BesselCoord),
+    ⟪(ρ s) (Q (EuclideanSpace.single y 1)), Q (EuclideanSpace.single x 1)⟫_ℂ =
+      ↑c * (S.amplitudeSum Set.univ x.1 s y.1).ofLp (x.2, y.2)
+hg : ∀ (i : Fin 2), IsCentralProj (g i)
+hb : ∀ (i : Fin 2), ((1 - g i).coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2
+hc : 0 < c
+R : End ℂ V := ρ.asAlgebraHom (piTensorElem g)
+hD : ↑(finrank ℂ (SubmoduleElem (LinearMap.range R))) ≤ ↑(Nat.card S.GRes) * S.besselDegree * mass E 𝔰.r
+F : Submodule ℂ ↥(LinearMap.range R)
+φ : ℝ := ↑(finrank ℂ (SubmoduleElem F)) / ↑(finrank ℂ ↥(LinearMap.range R))
+a✝¹⁰ : 2 ≤ S.g
+a✝⁹ : 2 ≤ S.tailScale
+a✝⁸ : 1000 ≤ S.b
+a✝⁷ : 2 ≤ S.b
+a✝⁶ : 0 ≤ S.besselEnergy
+a✝⁵ : 0 ≤ S.mainEnergy
+a✝⁴ : 0 < S.N
+a✝³ : 0 < S.unipCovolume
+a✝² : 0 < S.b
+a✝¹ : 1 ≤ S.b
+a✝ : 0 < Nat.card ↥(S.reducedImage besselS)
+G : IsCentralProj (piTensorElem g)
+B : S.amplitudeSum Set.univ = S.amplitudeSum (Set.univ ∩ (↑besselS)ᶜᶜ) + S.amplitudeSum (Set.univ ∩ (↑besselS)ᶜ)
+o : ∀ (x : Fin 2), IsCentralProj (1 - g x)
+t : ℝ
+ht : (c * S.unipCovolume)⁻¹ = t * t
+P : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V := t • Q
+hu :
+  ∀ (a b : S.GRes) (x y : S.Classes × S.BesselCoord),
+    ⟪(ρ b) (P (EuclideanSpace.single y 1)), (ρ a) (P (EuclideanSpace.single x 1))⟫_ℂ =
+      (S.amplitudeSum Set.univ x.1 (a⁻¹ * b) y.1).ofLp (x.2, y.2) / ↑S.unipCovolume
+pr :
+  ∀ {z : MonoidAlgebra ℂ S.GRes} (hz : IsCentralProj z) (y : V),
+    ⟪(ρ.asAlgebraHom z) y, (ρ.asAlgebraHom z) y⟫_ℂ = ⟪y, (ρ.asAlgebraHom z) y⟫_ℂ
+hb' :
+  ∀ (i : Fin 2),
+    (∑ s,
+            (1 - g i).coeff s *
+              ∑ y, (S.amplitudeSum (↑besselS) y.1 (Pi.mulSingle i s)⁻¹ y.1).ofLp (y.2, y.2) / ↑S.unipCovolume).re +
+        ∑ i_1,
+          ((WithLp.toLp 2 fun b =>
+                  ∑ t,
+                    (1 - g i).coeff t *
+                      ((S.amplitudeSum (↑besselS)ᶜ i_1.1 (Pi.mulSingle i t)⁻¹ b.1).ofLp (i_1.2, b.2) /
+                        ↑S.unipCovolume)).ofLp
+              i_1).re ≤
+      (S.b ^ 4)⁻¹ * ↑S.columnDim + (S.b ^ 4)⁻¹ * ↑S.columnDim
+⊢ (∑ i,
+        ⟪dyadSum (stdOrthonormalBasis ℂ V) fun x => (ρ i ∘ₗ P) (EuclideanSpace.single x 1),
+          dyadSum (stdOrthonormalBasis ℂ V) fun x =>
+            ↑((stdOrthonormalBasis ℂ (SubmoduleElem (Submodule.map (LinearMap.range R).subtype F))) x)⟫_ℂ).re ≤
+    ∑ i, ↑S.columnDim / 2 * (1 + 9 * (S.b ^ 4)⁻¹ + φ)
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/Run121RawToFits.lean:311:17: warning: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/mass/Run121RawToFits.lean:324:0: error: RUN110 direct supplier guard Filling.Fits.exists_translate_finrank_comap_le_run110
+'Filling.raw_linkEnergy_fixingSet_run110' depends on axioms: [propext, choice, Quot.sound]
+'Filling.energy_fixingSet_le_run110' depends on axioms: [propext, choice, Quot.sound]
+'Filling.sum_le_of_positive_type_run110' depends on axioms: [propext, choice, Quot.sound]
+'Filling.Fits.exists_translate_finrank_comap_le_run110' depends on axioms: [propext, sorryAx, choice, Quot.sound]

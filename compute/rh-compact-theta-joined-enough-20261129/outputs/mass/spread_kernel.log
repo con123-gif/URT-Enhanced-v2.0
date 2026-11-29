@@ -1,0 +1,6 @@
+THETA115_SPREAD_GUARDS_OK
+'Data.ramifiedColumns_fill_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.ramifiedColumns_fill_rows_of_mass_run115' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.ramifiedColumns_fill_rows_run115' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.finrank_rows_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.finrank_rows_ne_zero_run115' depends on axioms: [propext, Classical.choice, Quot.sound]
