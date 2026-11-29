@@ -1,0 +1,48 @@
+# RUN125 — sprint A1: connect the accepted bad-block rank to the marked Hecke budget
+
+29 November 2026. Manuscript-ready source-matched human derivation at the actual callers, not a new isolated matrix variant. Credit Alpöge, Sernau, Claude and collaborators. Compact pin 72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Current mission, five URT checkpoints, live spine/ledger, protocols, RUN123/124 and relevant integration/audit updates read. A1 remains open; do not reopen D1/E1.
+
+## 1. Instantiate RUN124 in the actual native Smith orientation
+
+Source New/TwistedHecke/ElementaryDivisors.lean 1373fd6d510b5df87bfde3b6a0d7bdce4c7ee307, of_pairing and hasType_twisted_hecke lines 217–261; Lib/General/LinearAlgebra/ColumnLattices.lean 4a9b69675ffb6de2569fdf497b3e585a76ba4c91 lines 23–24 returns **A = K.val * diagonal(q) * P.val**, not U A V = diagonal(q). Work with the same valuation domain O, A=beta Q, and the same collision premise hn, hR and h as in RUN124. Take the actual Smith units K,P, including their integral inverses. Set U=K^-1, V=P^-1, S=P^-1 K^-1. The bad subtype L consists of i with q_i not dividing a; l=card L. For a nonzero, q_i=a c_i on L by total divisibility; c_i nonunit (otherwise q_i divides a); zero q_i allowed. The actual caller uses a=w^(2A0) where A0=(k+k^2)(o0 N)N; hence a≠0 by T.w_ne_zero. No need to introduce the a=0 branch into the specialized actual caller; retain RUN123's general boundary proof if replacing the entire original declaration.
+
+Let I0 be inclusion of bad coordinate columns and J0 restriction, J0 I0=1. The embedding L into the ambient index exists because l≤card E and RQ=1 implies card E≤card ambient (over the fraction field). Use exactly
+    Q1=Q P^-1 K^-1, R1=K P R, I1=K I0, J1=J0 K^-1.
+Then R1 Q1=1, Q1 R1=QR, J1 I1=1, and
+    J1 beta Q1 = J0 K^-1 (beta Q) P^-1 K^-1
+               = J0 diag(q) K^-1 = a diag(c) J1.
+The original entrywise congruence beta M-aI divisible by aw is passed unchanged. Collision hn is used with (u,v,F)=(S u1,v1,F) by associativity of mulVec. These are exactly the premises of accepted TwistingData.run120_rank_of_bad_block (COMPACT_RUN120_BAD_BLOCK_RANK.lean, accepted repaired source b6c67578c55d0c74d36f3c794fd8c70d94d942cc), not a new rank lemma. In the actual native Smith destructuring the four inverses are K.val,K.inv,P.val,P.inv; no need to solve inverse transport again.
+
+For the same L, take t_i with q_i t_i=a on good indices and t_i=0 otherwise; b_i=1 on bad and 0 otherwise; d_i=a on good and z0 on bad (z0 is the scalar index cutoff, not the real size variable z). The RUN124 index witness is W=K diag(d_i) K^-1=(beta Q)(P^-1 diag(t_i) K^-1)+z0 K diag(b_i) K^-1. Its determinant is a^(card E-l) z0^l; hence it divides a^card E z0^l. IndexDvd.of_det_dvd applies to its image. This is the exact old requested budget, not a new quantitative improvement. Rank and index use the identical bad subtype. The local pairing proof can now be inserted at line 236 under the actual nonzero premise; no change to either downstream theorem statement.
+
+## 2. Actual downstream HasType budget (the missing caller exposition)
+
+Use the actual data of hasType_twisted_hecke, not free parameters from the generic pairing model. Write
+    A0=(k+k^2)(T.o₀ N)N,  c=2 A0+2,
+    s=|X||H|,  M0=|Monomials(Fin k,n)|^N,
+    D0=s M0=|X||I|,
+    V=Σ_{j<x} dim_kappa deepForms(k,n,r,j),
+    W0=[GL_k(W):parahoric] dim_kappa excessCond(n,r-1,r,0,y).
+Here X and H are the class/auxiliary indices of hasType_twisted_hecke, x is the native common upper bound of depths, kappa is the residue FIELD (not the real size constant κ). The equality D0=|X||I| uses exactly the input equivalence J:I≃(ZMod N→Monomials(Fin k,n))×H. These are the two numerical suppliers U and U' in the original body:
+    W0 ≤ (1+κ) M0, V ≤ (1+z) M0.
+They are Counting.lean 42f70c497698b45ac20533664cb50929222151b9, index_mul_finrank_excessCond_le lines 173–175, sum_finrank_deepForms_le lines 210–212. Their primitive flag/cone/cost estimates are retained, not proved here. The cardinal and finrank equalities are the same pi/product reindexings used by the native simp at L U U'; the rank target is the ambient class/parahoric/auxiliary product. The native source chooses the SAME y for the excess bound and projector, SAME x for both depth factorizations. Thus the pairing rank conclusion is
+    D0 + l ≤ s W0 ≤ (1+κ) D0, so l ≤ κ D0.
+This is the cancellation of the baseline dimension, not an assumption that the bad subtype itself has an independent small dimension.
+
+Each depth factorization gives an integral determinant witness with det dividing w^(s V) (use the finite product rank of deepForms across X×H). The projector gives a=p^A0=w^(2A0) because w²=p. The original pairing budget is a^D0 (p^m)^l, equivalently w^(2A0 D0) p^(ml). Write F=d'^T (beta Q) d. In ModuleIndex.lean 214cc116f97852925f444db42bfa36cf563af508, IndexDvd.comp is composition of two IndexDvd bounds with the scalar product; its endomorphism stability input is le_top in this application. First compose the pairing key with d, then d'^T with that composition, exactly as native line 249. The transpose does not change det(d'). Therefore the exact natural exponent for the composite budget is
+    E0=s V+A0 D0+m l,
+    w^(s V) w^(2A0 D0) p^(ml) w^(s V) = p^E0.
+No division by p and no rounding of y or κ are used. The two depth costs combine with w²=p, so only ONE sV remains in the p-exponent, not 2sV. With the existing HeckeSizes premise 6c+2≤y, c=2A0+2≥0, we have A0+1=c/2≤y. Hence
+    E0 ≤ (1+z)D0 + A0 D0 + m κ D0
+       ≤ (z+κ m+y) D0.
+This is precisely the native linear_combination at lines 252–255: multiply the pairing rank bound by m, the two numerical suppliers by s (and m for the excess supplier), and cancel mD0. It works for m=0 and zero-dimensional products without division. It preserves the original stated exponent rather than pursuing a stronger but unused index bound.
+
+For the actual range transport, let ε be the native reindexing and currying isomorphism, f the given linear map. The intertwining hY makes Y preserve f.range. The last membership proof of hasType_twisted_hecke uses hρ, hj,j' and hY to show f ε(F v) is in Y(f.range), with explicit preimage f ε((b·.2)*v). The projector weight b need NOT be invertible. Under the same identity the p^m-scaled part maps into p^m f.range by linearity. Thus IndexDvd.map with f∘ε (surjectivity of ε gives the image condition) transports the same integer E0 to f.range, establishing the original HasType statement. The factorization/intertwining identity and the original projector and depth premises remain essential. The caller in New/Columns/TwistedHeckeType.lean ccae44b8b21d1bface80bc3c8b10370a48c8ea48, Columns.hasType_markOperator lines 146–152 and 200–208, uses exactly this bound via its original equivalence, f.range equality and finrank_levelSpace_smoothFormRep. No change to marked local margins or common-q normalization, and no claim of proving their primitive suppliers.
+
+## 3. Evidence, adaptive branch choice, handoff
+
+Actual receipts inspected: RUN109 state status b79fa2f7645c9a43ba4568bea712d13dbb1a847c pass/exit 0, all three jobs success (46167991747); accepted confluence state status 9e0f7f8ddd15c7af360d72208e82dfc23bee423b pass/exit 0 and all three jobs success (46232195227). RUN132 job 141279176007 is in progress at last read (46241500852); state status 404. No duplicate job. RUN123 receipt e2b5dde3a42708f040ba88ad247992e767316ebd explicitly helpers/rank/bad-block true and compile exits 0; Smith return 124, smith_native_verified=false, original_of_pairing_replaced=false, terminal_audit=false. No evidence that the timed-out combined Smith module has passed. Source files ElementaryDivisors, Counting, ModuleIndex, ColumnLattices and TwistedHeckeType were retrieved directly at compact pin and declaration anchors checked. No new native Lean execution, no new finite-model regression, no new graph or retirement. Human argument above is a source-matched derivation conditional on the exact native primitive suppliers, not independently audited.
+
+Adaptive work choice: (i) repeat timed-out giant Smith module, (ii) optimize a stronger index exponent not consumed by HasType, (iii) instantiate RUN124 in actual native unit orientation and carry its unchanged original budget through the actual marked caller. Select (iii), because the existing rank receipt discharges the local rank construction and the native unit orientation avoids all beta/M congruence rebuilding; recomputed remaining work is the single native instantiation and exact caller replay, plus explicitly retained primitive suppliers. The two determinant costs share the same depth bound and the pairing rank shares the excess-count bound; do not rescan or independently choose new dimensions. Retain original proofs/failed attempts; no general O(N) proof-search claim.
+
+RESUME HERE: build the specialized nonzero replacement of of_pairing at the actual hasType_twisted_hecke invocation, with the K,P unit orientation and unchanged hn/h from §1, in the existing authenticated RUN121 workspace. Use per-declaration markers and bounded heartbeats to identify the first real diagnostic; verify original complete hasType_twisted_hecke type and Columns.hasType_markOperator caller before any constructor-inclusive terminal retirement. The old general a=0 proof remains available; no added premise at the actual HasType caller because a=w^(2A0). Do not duplicate RUN132. HANDOFF editor/integration and theta/kernel/audit: insert §2 immediately after the RUN124 pairing rank/index argument in A1, preserving OPEN primitive projector, depth/count, marked-frame and same-q local inputs.
