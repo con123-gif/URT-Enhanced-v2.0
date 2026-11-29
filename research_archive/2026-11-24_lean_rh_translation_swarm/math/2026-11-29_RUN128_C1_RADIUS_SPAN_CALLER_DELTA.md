@@ -11,34 +11,34 @@ This run obeys the 24-hour consolidation directive. It does not change the froze
 
 Fresh campaign inputs:
 
-- \`ONE_EQUATION_MISSION.md\` blob \`1bcc460bf4a9049ab7897dba26b610ab463236ec\`.
-- \`LIVE_PROOF_SPINE.md\` blob \`72fe6b20cf3fd60caaf722b3b7b8ee379e2402b5\`.
-- \`LIVE_OBLIGATIONS.md\` blob \`cf41b14c5ced2a1e2e985a2cb1f9f4e22918da96\`.
-- Parent branch head before this write: \`22680fd97c16a50b10b8fa74ddc38fe64095318e\`.
+- `ONE_EQUATION_MISSION.md` blob `1bcc460bf4a9049ab7897dba26b610ab463236ec`.
+- `LIVE_PROOF_SPINE.md` blob `72fe6b20cf3fd60caaf722b3b7b8ee379e2402b5`.
+- `LIVE_OBLIGATIONS.md` blob `cf41b14c5ced2a1e2e985a2cb1f9f4e22918da96`.
+- Parent branch head before this write: `22680fd97c16a50b10b8fa74ddc38fe64095318e`.
 
-Pinned compact source: \`lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207\`.
+Pinned compact source: `lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207`.
 
 Exact files read:
 
-- \`grh-compact/src/Lib/PadicHodge/Comparison/CrystallineLimit.lean\`, blob
-  \`e3cf139874cd85a9e5642c277e8b51b9343add9a\`: compact \`radius_lemma\`, including the
+- `grh-compact/src/Lib/PadicHodge/Comparison/CrystallineLimit.lean`, blob
+  `e3cf139874cd85a9e5642c277e8b51b9343add9a`: compact `radius_lemma`, including the
   \(p^{4\delta}\) span proof.
-- \`grh-compact/src/Lib/PadicHodge/WachKisin/FrameTheorem.lean\`, blob
-  \`57d6daa6060f9f00eb27be6525460ba942a73f08\`: exact \`frame_theorem\` caller.
-- \`grh-compact/src/Lib/PadicHodge/WachKisin/PeriodMatrixFrame.lean\`, blob
-  \`348d083320f3e9f59100db1a2f96f5a3f8e92923\`: frame data supplied to the caller.
-- \`grh-compact/src/New/Selmer/CrystallineBound.lean\`, blob
-  \`7b7ba1c2ac12f09651b5c1285109ff0435258e79\`: \`crystalline_defect_le\`.
-- \`grh-compact/src/New/Selmer/OnePlaceDefect.lean\`, blob
-  \`709e688740863f10dbbb284446ca20c0ba2a280a\`: \`block_defect_le_at_place\`.
+- `grh-compact/src/Lib/PadicHodge/WachKisin/FrameTheorem.lean`, blob
+  `57d6daa6060f9f00eb27be6525460ba942a73f08`: exact `frame_theorem` caller.
+- `grh-compact/src/Lib/PadicHodge/WachKisin/PeriodMatrixFrame.lean`, blob
+  `348d083320f3e9f59100db1a2f96f5a3f8e92923`: frame data supplied to the caller.
+- `grh-compact/src/New/Selmer/CrystallineBound.lean`, blob
+  `7b7ba1c2ac12f09651b5c1285109ff0435258e79`: `crystalline_defect_le`.
+- `grh-compact/src/New/Selmer/OnePlaceDefect.lean`, blob
+  `709e688740863f10dbbb284446ca20c0ba2a280a`: `block_defect_le_at_place`.
 
 Existing human inputs retained, not repeated:
 
-- RUN61 chart approximation, blob \`31814a19abf27cc20e998b81d9bed981227ff6bf\`.
-- RUN72 filtered coefficient lift, blob \`de9327b73cfe79745f34e37021a0a4b54e5ee135\`.
-- RUN68 cup caller/letter transport, blob \`708871f4892749cbf9eb24459faaf1782b486926\`.
+- RUN61 chart approximation, blob `31814a19abf27cc20e998b81d9bed981227ff6bf`.
+- RUN72 filtered coefficient lift, blob `de9327b73cfe79745f34e37021a0a4b54e5ee135`.
+- RUN68 cup caller/letter transport, blob `708871f4892749cbf9eb24459faaf1782b486926`.
 - RUN120 C1 finite-coordinate caller consolidation, blob
-  \`ccce0afb1b7714a1d96c049a652ce7c44a2a99b3\`.
+  `ccce0afb1b7714a1d96c049a652ce7c44a2a99b3`.
 
 ## Adaptive resistance update
 
@@ -53,7 +53,7 @@ The current C1 route is
 \]
 
 A fresh comparison with existing notes shows that another reconstruction of
-\`eventually_isBalanced\`, the outer three-case split in \`crystalline_defect_le\`, or the
+`eventually_isBalanced`, the outer three-case split in `crystalline_defect_le`, or the
 RUN72 coefficient induction would duplicate accepted human work. The least-resistance unresolved
 edge named by RUN72 is the quantitative frame clause. The compact source shows that its algebraic
 \(p^{4\delta}\)-span step has a short exact proof. This note supplies that proof and moves the
@@ -173,7 +173,7 @@ two \(2\delta\) entrywise approximation costs for \(V^{-1}\) and \(V\).
 
 ## Transport into the exact C1 caller
 
-The compact \`FrameTheorem.frame_theorem\` calls \`radius_lemma\` with the same:
+The compact `FrameTheorem.frame_theorem` calls `radius_lemma` with the same:
 
 - chart and period matrix \(Z\);
 - relation \(Z'Z=E^hI\);
@@ -184,7 +184,7 @@ The compact \`FrameTheorem.frame_theorem\` calls \`radius_lemma\` with the same:
 It then applies the radius conclusion at the caller's \(A,\delta,x\). The fixed constant matrix
 \(C\) transports the natural-congruence generators into vectors whose every invariant functional
 has Galois difference in \(\mathrm{Fil}^A\). RUN72 then projects those vectors to its exact
-\`constantsModE\` coefficient interface. Thus the derivation above is on the root-reachable
+`constantsModE` coefficient interface. Thus the derivation above is on the root-reachable
 C1/C3 path and does not introduce a detached variant.
 
 ## Verification and honest boundary
@@ -197,9 +197,9 @@ Executed locally:
   q^2x-\big((q^2I-MM')x+M(M'x)\big)=0
   \]
   was checked for a generic \(2\times2\) matrix pair with SymPy; output
-  \`matrix_cancellation_2x2=PASS\`. This is only a diagnostic of (5), not a proof of the
+  `matrix_cancellation_2x2=PASS`. This is only a diagnostic of (5), not a proof of the
   period-ring theorem.
-- \`lean\`, \`lake\`, and \`elan\` were all absent from the local PATH. No native replay was run.
+- `lean`, `lake`, and `elan` were all absent from the local PATH. No native replay was run.
   No new PASS or axiom receipt is claimed.
 
 Consequently this note closes only the **human algebraic \(p^{4\delta}\)-span subargument**,
@@ -208,7 +208,7 @@ It does not close the period-ring construction, the local cup/Ext safety endpoin
 
 ## Failed/retired routes
 
-- Re-proving \`eventually_isBalanced\`: retired as duplicate of existing source-matched audits.
+- Re-proving `eventually_isBalanced`: retired as duplicate of existing source-matched audits.
 - Treating ordinary Kisin finite-height existence as enough for (R): invalid; it supplies no
   uniform \(p^{4\delta}\) integral span.
 - Using only one approximation of \(V\): insufficient, because one must also construct an
@@ -217,7 +217,7 @@ It does not close the period-ring construction, the local cup/Ext safety endpoin
 
 ## RESUME HERE
 
-**Single next action:** at the exact compact \`frame_theorem\` call, audit and write the
+**Single next action:** at the exact compact `frame_theorem` call, audit and write the
 manuscript-ready transport from the radius factorization
 \(\varphi^l Z=\varphi^l(E)^bCV\) and the natural-congruence generators above to the assertion
 \[
