@@ -4533,3 +4533,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/structure/2
 timeout_minutes = 320
 requested_by = "GPT URT structure lane; dynamic backtracking from actual native diagnostics"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-b4-a2-relative-join-20261129"
+question = "Positivity RUN127: replay the exact RUN126 joint B4/A2/relative C terminal against all accepted parents in authenticated shared cache; seven-root graph, exact type and proof-only guards, old rank/height masks observed. Human assembly open."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN127_B4_A2_RELATIVE_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT positivity geometry lane; dynamic accepted-parent propagation"
+claim = "independent"
