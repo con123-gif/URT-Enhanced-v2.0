@@ -1,0 +1,6 @@
+THETA112_REFERENCE_MASS_GUARDS_OK
+'Data.theta_reference_mass_bound_run112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.finrank_rows_le_mass_reference_theta112' depends on axioms: [propext, Classical.choice, Quot.sound]
+THETA113_EXACT_MASS_BRIDGE_OK
+'Data.finrank_rows_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.theta_mass_native_bridge_run113' depends on axioms: [propext, Classical.choice, Quot.sound]

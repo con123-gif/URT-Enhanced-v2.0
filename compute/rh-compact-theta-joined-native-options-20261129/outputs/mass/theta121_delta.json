@@ -1,0 +1,72 @@
+{
+  "root_counts": {
+    "Data.ramifiedColumns_fill_rows": 194394,
+    "Data.finrank_rows_ne_zero": 194397,
+    "Data.enough_forms": 195914,
+    "Data.enough_forms_run122": 195915,
+    "Data.theta120_spread": 194420,
+    "Data.theta120_row_positive": 194423,
+    "Data.theta120_enough_forms": 195940
+  },
+  "comparisons": [
+    {
+      "old": "Data.ramifiedColumns_fill_rows",
+      "new": "Data.theta120_spread",
+      "shared": 194335,
+      "removed": 59,
+      "added": 85
+    },
+    {
+      "old": "Data.finrank_rows_ne_zero",
+      "new": "Data.theta120_row_positive",
+      "shared": 194335,
+      "removed": 62,
+      "added": 88
+    },
+    {
+      "old": "Data.enough_forms",
+      "new": "Data.theta120_enough_forms",
+      "shared": 195850,
+      "removed": 64,
+      "added": 90
+    },
+    {
+      "old": "Data.enough_forms_run122",
+      "new": "Data.theta120_enough_forms",
+      "shared": 195898,
+      "removed": 17,
+      "added": 42
+    }
+  ],
+  "watched_masks": {
+    "Data.ramifiedColumns_fill_rows": 7,
+    "Data.finrank_rows_ne_zero": 6,
+    "Data.enough_forms": 4,
+    "Data.enough_forms_run122": 8,
+    "Data.theta120_spread": 112,
+    "Data.theta120_row_positive": 96,
+    "Data.theta120_enough_forms": 64,
+    "Data.ramifiedColumns_fill_rows_of_mass_run115": 0,
+    "Data.ramifiedColumns_fill_rows_run115": 0,
+    "Data.finrank_rows_ne_zero_run115": 0,
+    "Data.finrank_rows_le_mass": 15,
+    "Data.theta_mass_native_bridge_run113": 112,
+    "Data.theta_reference_mass_bound_run112": 112,
+    "Data.finrank_rows_le_mass_reference_theta112": 112,
+    "Data.classAut_eq_bot_of_le_chosenLevel": 127,
+    "ThetaRun82.chosenLevel_free": 112,
+    "ThetaRun82.chosenLevel_free_original": 0,
+    "Data.finrank_rows_eq_finrank_goodForms": 127,
+    "Data.trace_heckeOnGood_eq": 127,
+    "classAut_eq_bot": 127,
+    "Data.theta120_conditional_spread": 112,
+    "Filling.Fits.exists_translate_finrank_comap_le": 7,
+    "Filling.Fits.exists_translate_finrank_comap_le_run110": 120,
+    "Data.ramifiedColumns_fill_rows_run122": 8,
+    "Data.finrank_rows_ne_zero_run122": 8,
+    "New.grh": 0,
+    "riemannHypothesis": 0
+  },
+  "human_assembly_verified": false,
+  "terminal_audit": false
+}

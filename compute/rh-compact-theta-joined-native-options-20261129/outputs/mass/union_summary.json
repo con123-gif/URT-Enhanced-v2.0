@@ -1,0 +1,73 @@
+{
+  "roots": [
+    "Data.ramifiedColumns_fill_rows",
+    "Data.finrank_rows_ne_zero",
+    "Data.enough_forms",
+    "Data.enough_forms_run122",
+    "Data.theta120_spread",
+    "Data.theta120_row_positive",
+    "Data.theta120_enough_forms"
+  ],
+  "nodes": 196017,
+  "edges": 7785947,
+  "missing": 0,
+  "mask_histogram": {
+    "127": 194335,
+    "7": 55,
+    "15": 4,
+    "6": 3,
+    "76": 1515,
+    "4": 2,
+    "120": 47,
+    "8": 13,
+    "72": 1,
+    "112": 38,
+    "96": 3,
+    "64": 1
+  },
+  "per_root": {
+    "Data.ramifiedColumns_fill_rows": {
+      "exit": 0,
+      "nodes": 194394,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.finrank_rows_ne_zero": {
+      "exit": 0,
+      "nodes": 194397,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.enough_forms": {
+      "exit": 0,
+      "nodes": 195914,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.enough_forms_run122": {
+      "exit": 0,
+      "nodes": 195915,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Data.theta120_spread": {
+      "exit": 0,
+      "nodes": 194420,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Data.theta120_row_positive": {
+      "exit": 0,
+      "nodes": 194423,
+      "missing": 0,
+      "log": "audit-5.json"
+    },
+    "Data.theta120_enough_forms": {
+      "exit": 0,
+      "nodes": 195940,
+      "missing": 0,
+      "log": "audit-6.json"
+    }
+  },
+  "naive_repeated_nodes": 1365403
+}

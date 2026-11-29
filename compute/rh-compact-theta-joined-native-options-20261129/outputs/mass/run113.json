@@ -1,0 +1,87 @@
+{
+  "scope": "RUN121 joined theta mass and B3/B4 enough; local seven-root audit",
+  "kernel": true,
+  "graph": true,
+  "prune": true,
+  "terminal_audit": false,
+  "full_RH_replay": false,
+  "steps": {
+    "kernel": {
+      "returncode": 0,
+      "log_sha256": "54d52342b370223253a0762c7327e355c4103c37a5f625831ffa8f1ca21c88ca"
+    },
+    "spread_kernel": {
+      "returncode": 0,
+      "log_sha256": "1648e79fb2ff9f65fd271587ced3adc25afaa100b2447bb3f8ebf4901678019b"
+    },
+    "Run121RawToFits": {
+      "returncode": 0,
+      "log_sha256": "489f1e6e8bbdf069ee9a42bda6ba360f5bf7fdc1001abc58a3b88ebc5e10a47c"
+    },
+    "Run122B4Enough": {
+      "returncode": 0,
+      "log_sha256": "f553d85c6fe309b4739b1e8fac841bed783a0ac7ef1919faaae875258759d266"
+    },
+    "ThetaRun120JoinedEnough": {
+      "returncode": 0,
+      "log_sha256": "1afd80ec7930e1c3995aeeb1a3c7f34d66032689f5865ab56c0cb1d766eafe9e"
+    },
+    "graph": {
+      "returncode": 0,
+      "log_sha256": "11483239f447236da9ae710f171bc855de3405863232f0498f609aec4066b449"
+    },
+    "scan_prune": {
+      "returncode": 0,
+      "log_sha256": "ce929e4bf271272f79c11aad3a030936674e999e2d35d9a6f251345ffe7aa9be"
+    }
+  },
+  "leaf_object_sha256": "974024e586851f2c0a22a8ec2f5a6200ce7da418ad87412585801c08bdbf15eb",
+  "workspace_authentication": "caller must supply authenticated extended cache; source pins and object presence checked here",
+  "object_sha256": "eb93e8817101a3c829794c4887a772cea5171312a73ab0a097f1a52da3f13970",
+  "mass_kernel_replayed": true,
+  "spread_object_sha256": "32bcf57501bf085c4a2e5548f173c20d276efb512a11d76f29224014884d639e",
+  "joined_native_options": [
+    "--tstack=400000",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-Dpp.unicode.fun=true",
+    "-DmaxHeartbeats=4000000",
+    "-Dpp.fullNames=true",
+    "-Ddebug.skipKernelTC=false",
+    "-j",
+    "2"
+  ],
+  "Run121RawToFits_sha256": "b3504486c9adccf2056813d6562f8f087311788cb0aca5d8469bd82b1d113ed1",
+  "Run122B4Enough_sha256": "2e29b6dac8a00a1316e32637f5b3166476cea7744dc312cabafb9a1eee3e4381",
+  "ThetaRun120JoinedEnough_sha256": "54072707877e12097b88df0409fddf82813ca8779f54159a26d2232a5d159155",
+  "watched_masks": {
+    "Data.ramifiedColumns_fill_rows": 7,
+    "Data.finrank_rows_ne_zero": 6,
+    "Data.enough_forms": 4,
+    "Data.enough_forms_run122": 8,
+    "Data.theta120_spread": 112,
+    "Data.theta120_row_positive": 96,
+    "Data.theta120_enough_forms": 64,
+    "Data.ramifiedColumns_fill_rows_of_mass_run115": 0,
+    "Data.ramifiedColumns_fill_rows_run115": 0,
+    "Data.finrank_rows_ne_zero_run115": 0,
+    "Data.finrank_rows_le_mass": 15,
+    "Data.theta_mass_native_bridge_run113": 112,
+    "Data.theta_reference_mass_bound_run112": 112,
+    "Data.finrank_rows_le_mass_reference_theta112": 112,
+    "Data.classAut_eq_bot_of_le_chosenLevel": 127,
+    "ThetaRun82.chosenLevel_free": 112,
+    "ThetaRun82.chosenLevel_free_original": 0,
+    "Data.finrank_rows_eq_finrank_goodForms": 127,
+    "Data.trace_heckeOnGood_eq": 127,
+    "classAut_eq_bot": 127,
+    "Data.theta120_conditional_spread": 112,
+    "Filling.Fits.exists_translate_finrank_comap_le": 7,
+    "Filling.Fits.exists_translate_finrank_comap_le_run110": 120,
+    "Data.ramifiedColumns_fill_rows_run122": 8,
+    "Data.finrank_rows_ne_zero_run122": 8,
+    "New.grh": 0,
+    "riemannHypothesis": 0
+  }
+}

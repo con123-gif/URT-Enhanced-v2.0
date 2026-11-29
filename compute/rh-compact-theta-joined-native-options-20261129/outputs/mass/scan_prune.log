@@ -1,0 +1,43 @@
+PRUNED RHPruneUnused: 4 -> 2 binders; original bridge checked
+PRUNED RHPruneDependent: 3 -> 2 binders; original bridge checked
+NO_BINDER_REDUCTION RHPruneNoDrop
+ROOT_SCAN root=RHPruneUnusedReduced visited=1 values=1 noValue=0 axioms=0 missing=0 pending=0
+'RHPruneUnusedReduced' does not depend on any axioms
+'RHPruneUnusedReduced.original' does not depend on any axioms
+'RHPruneDependentReduced' does not depend on any axioms
+'RHPruneDependentReduced.original' does not depend on any axioms
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.ramifiedColumns_fill_rows visited=2000 values=1598 noValue=402 axioms=3 missing=0 pending=680
+NO_BINDER_REDUCTION Data.ramifiedColumns_fill_rows
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.finrank_rows_ne_zero visited=2000 values=1598 noValue=402 axioms=3 missing=0 pending=743
+NO_BINDER_REDUCTION Data.finrank_rows_ne_zero
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.enough_forms visited=2000 values=1598 noValue=402 axioms=3 missing=0 pending=764
+NO_BINDER_REDUCTION Data.enough_forms
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.enough_forms_run122 visited=2000 values=1598 noValue=402 axioms=3 missing=0 pending=764
+NO_BINDER_REDUCTION Data.enough_forms_run122
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.theta120_spread visited=2000 values=1594 noValue=406 axioms=3 missing=0 pending=427
+NO_BINDER_REDUCTION Data.theta120_spread
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.theta120_row_positive visited=2000 values=1594 noValue=406 axioms=3 missing=0 pending=563
+NO_BINDER_REDUCTION Data.theta120_row_positive
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.theta120_enough_forms visited=2000 values=1594 noValue=406 axioms=3 missing=0 pending=597
+NO_BINDER_REDUCTION Data.theta120_enough_forms

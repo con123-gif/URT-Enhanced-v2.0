@@ -1,0 +1,7 @@
+'Data.ramifiedColumns_fill_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.finrank_rows_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.enough_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.enough_forms_run122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.theta120_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.theta120_row_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.theta120_enough_forms' depends on axioms: [propext, Classical.choice, Quot.sound]

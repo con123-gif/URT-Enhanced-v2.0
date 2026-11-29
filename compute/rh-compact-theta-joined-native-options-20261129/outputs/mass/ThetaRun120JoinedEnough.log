@@ -1,0 +1,9 @@
+THETA120_EDGE|Data.theta120_conditional_spread
+THETA120_EDGE|Data.theta120_spread
+THETA120_EDGE|Data.theta120_row_positive
+THETA120_EDGE|Data.theta120_enough_forms
+THETA120_JOINED_ENOUGH_GUARDS_OK
+'Data.theta120_conditional_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.theta120_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.theta120_row_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.theta120_enough_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
