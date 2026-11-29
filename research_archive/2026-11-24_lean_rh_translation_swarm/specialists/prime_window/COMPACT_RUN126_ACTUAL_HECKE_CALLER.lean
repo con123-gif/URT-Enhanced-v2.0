@@ -42,6 +42,46 @@ caller byte-for-byte (after trimming terminal whitespace). No Lean run
 or new graph audit executed here. Bounded elaboration markers intended
 to identify precise remaining problems. No general O(N) proof discovery.
 -/
+
+/-!
+RUN127 manager-coordinated A1 repair, 29 Nov 2026 11:18 GMT.
+Current mission 0ff8999d0e5ed97c446c0e76828f76d4077c9502; manager board
+cfc5bc886eebd65012297d4ae3a37c27c9881fee; spine b8b2afb75df1a135ebc0b308a5a0a83948ff35a8;
+ledger 988c99e73d30c8da4e87b468418cc86ec383961f. Read five URT checkpoints.
+Prior candidate b1c2daaf171c10479bd9df41a3dfccaf32a7913b archived at
+RUN126 commit; actual run 46251980030, compiler log 738e85f958aa2618efad94980c8202168a18c9e1,
+receipt 0f79db95895908e6d28c9d7e527a0dda74454ec8: helper/rank/bad-block true,
+actual caller false (exit 1), original pairing replacement and terminal audit false.
+RUN109 jobs re-read: three successes. No new native execution here.
+
+Adaptive route: first failure whnf at original line 61:54. Instead of
+increasing heartbeats or replacing Smith/rank, fix the module and target
+explicitly (IndexDvd O,V, typed target, separate determinant and containment
+proofs). Native ModuleIndex blob 214cc116f97852925f444db42bfa36cf563af508:
+IndexDvd.of_det_dvd takes det divisibility and map containment; no new premise.
+Use exact identity W = AP + zC before norms/indices; on v its image is
+A(Pv)+zCv, hence containment and exact consumed determinant a^d z^l.
+The receipt already identifies two independent later obstructions. Repair
+ValuationRing.cond by destructing the actual existential witness followed
+by the disjunction (pinned Mathlib ValuationRing.lean blob
+06809c58f30db819564c1619970e1752c6adb822, lines 57–67); equality orientations
+are reversed for the Dvd constructor. On the bad subtype, the second case
+is contradictory. Then prove J0 I0=1 by the singleton summand i.val;
+all other terms vanish and subtype equality is equivalent to value equality.
+This avoids blanket simp over the matrix product. Same contexts and theorem
+statements, unchanged rank supplier and downstream HasType body/guards.
+No new assumptions; no O(N) general search claim. Typed repair is prepared,
+NOT Lean verified. Other recorded errors (inverse association, residue
+mulVec direction, embedding theorem, product count, ambiguous span) remain
+in the queue; do not infer they disappeared. Recompute resistance after
+first authenticated receipt. No job registered by this lane per manager.
+RESUME HERE: integration/manager stage the revised source under existing
+RUN126 caller protocol and check first diagnostic at typed IndexDvd;
+if it succeeds check valuation witness and J0I0, then address the first
+remaining diagnostic without revisiting accepted Run120BadBlock. Preserve
+all previous receipts, exact HasType type and terminal guard. Human A1 open.
+-/
+
 set_option debug.skipKernelTC false
 set_option Elab.async false
 set_option maxHeartbeats 400000
@@ -57,8 +97,9 @@ theorem run126_index_witness
     (hSmith : A * Pi = K * diagonal q)
     (hd : ∀ i, d i = q i * t i + z * b i)
     (hdet : (diagonal d).det = budget) :
-    IndexDvd (⊤ : Submodule O (E → O))
-      (Submodule.map A.mulVecLin ⊤ ⊔ z • ⊤) budget := by
+    IndexDvd (O := O) (V := E → O) (⊤ : Submodule O (E → O))
+      ((Submodule.map A.mulVecLin (⊤ : Submodule O (E → O))) ⊔
+        (z • (⊤ : Submodule O (E → O)))) budget := by
   classical
   let W := K * diagonal d * Ki
   let P := Pi * diagonal t * Ki
@@ -82,14 +123,21 @@ theorem run126_index_witness
     calc
       _ = (K.det * Ki.det) * (diagonal d).det := by ac_rfl
       _ = _ := by rw [hunit, one_mul, hdet]
-  apply IndexDvd.of_det_dvd (A := W) (show W.det ∣ budget by rw [hdetW])
-  rintro _ ⟨v, _, rfl⟩
-  have hm : A *ᵥ (P *ᵥ v) ∈ Submodule.map A.mulVecLin
-      (⊤ : Submodule O (E → O)) := ⟨P *ᵥ v, by simp, rfl⟩
-  have hz : z • (C *ᵥ v) ∈ z • (⊤ : Submodule O (E → O)) :=
-    Submodule.smul_mem_pointwise_smul _ _ _ (by simp)
-  simpa only [Matrix.mulVecLin_apply, hfactor, Matrix.add_mulVec,
-    Matrix.mulVec_mulVec, Matrix.smul_mulVec] using Submodule.add_mem_sup hm hz
+  have hdetDvd : W.det ∣ budget := by rw [hdetW]
+  let target : Submodule O (E → O) :=
+    Submodule.map A.mulVecLin (⊤ : Submodule O (E → O)) ⊔
+      z • (⊤ : Submodule O (E → O))
+  have hcontain : Submodule.map W.mulVecLin (⊤ : Submodule O (E → O)) ≤ target := by
+    rintro _ ⟨v, _, rfl⟩
+    have hm : A *ᵥ (P *ᵥ v) ∈ Submodule.map A.mulVecLin
+        (⊤ : Submodule O (E → O)) := ⟨P *ᵥ v, by simp, rfl⟩
+    have hz : z • (C *ᵥ v) ∈ z • (⊤ : Submodule O (E → O)) :=
+      Submodule.smul_mem_pointwise_smul _ _ _ (by simp)
+    change W *ᵥ v ∈ (Submodule.map A.mulVecLin (⊤ : Submodule O (E → O)) ⊔
+      z • (⊤ : Submodule O (E → O)))
+    rw [hfactor, Matrix.add_mulVec, Matrix.smul_mulVec, ← Matrix.mulVec_mulVec]
+    exact Submodule.add_mem_sup hm hz
+  exact IndexDvd.of_det_dvd (A := W) (N := target) hdetDvd hcontain
 
 run_cmd Lean.logInfo "RUN126_INDEX_WITNESS_DONE"
 
@@ -114,9 +162,9 @@ lemma run126_of_pairing_nonzero (a z : O) {w G B}
   let I0 : Matrix E L O := fun i j => if i = j.val then 1 else 0
   let J0 : Matrix L E O := fun i j => if i.val = j then 1 else 0
   have hcdiv (i : L) : a ∣ q i.val := by
-    rcases ValuationRing.cond a (q i.val) with h1 | h2
-    · exact h1
-    · exact (i.property h2).elim
+    obtain ⟨u, hu | hu⟩ := ValuationRing.cond a (q i.val)
+    · exact ⟨u, hu.symm⟩
+    · exact (i.property ⟨u, hu.symm⟩).elim
   choose c hc using hcdiv
   have hcu (i : L) : ¬IsUnit (c i) := by
     intro hu
@@ -126,7 +174,16 @@ lemma run126_of_pairing_nonzero (a z : O) {w G B}
     exact ⟨↑u⁻¹, by simp [mul_assoc]⟩
   have hJ0I0 : J0 * I0 = 1 := by
     ext i j
-    simp [I0, J0, Matrix.mul_apply, Matrix.one_apply, Subtype.ext_iff]
+    change (∑ k : E, J0 i k * I0 k j) = (1 : Matrix L L O) i j
+    rw [Finset.sum_eq_single i.val]
+    · by_cases hij : i = j
+      · subst j
+        simp [I0, J0, Matrix.one_apply]
+      · have hv : i.val ≠ j.val := fun h => hij (Subtype.ext h)
+        simp [I0, J0, Matrix.one_apply, hij, hv]
+    · intro k _ hk
+      simp [J0, Ne.symm hk]
+    · simp
   have hJ0q : J0 * diagonal q = a • (diagonal c * J0) := by
     ext i j
     simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.smul_apply, smul_eq_mul]
