@@ -4727,3 +4727,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration sprint; authenticated first nested diagnostic"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-run132-nested-binder-repair-20261129"
+question = "RUN132 actual 46271124743: tail reconfirmed and span transport elaborated; nested line 57 mixed existential binder parser failure. Split typed binders, preserve exact public statement, all three probes, frozen roots and terminal masks. No new mathematical premise or human proof claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_NESTED_BINDER_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration sprint; authenticated nested parser diagnostic"
+claim = "independent"
