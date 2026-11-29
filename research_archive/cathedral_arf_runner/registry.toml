@@ -4777,3 +4777,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "User-directed subtractive compression, interactive integration"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-run133-corrected-selection-20261129"
+question = "RUN133 manager-assigned corrected selection-only preflight: reproduce rejected inventory and counts, retain seven primed declarations, count exact pinned full corpus and emit source manifest/candidate diff if nonempty. No Lean build or accepted deletion; graph and elaboration gates remain outstanding."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_CORRECTED_SELECTION.py --out {out}"
+timeout_minutes = 20
+requested_by = "GPT integration; manager 20:15 selection-only handoff"
+claim = "independent"
