@@ -1,0 +1,4 @@
+RUN120_NORMALIZED_TAIL_ROUNDING_CORRECTION_GUARDS_OK
+'urt_floor_four_sub_ceil_three_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_normalized_tail_rounding_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_level_normalized_tail_rounding_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

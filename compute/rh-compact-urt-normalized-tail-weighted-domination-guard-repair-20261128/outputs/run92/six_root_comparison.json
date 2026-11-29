@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "urt_floor_four_sub_ceil_three_nonneg:present": true,
+    "urt_normalized_tail_le_unnormalized:present": true,
+    "urt_normalized_weighted_cap_on:present": true,
+    "urt_normalized_tail_rounding_bounds:present": true,
+    "RHMathRun115TwoStageBudget.weighted_cap_on:present": true,
+    "Int.ceil_lt_add_one:present": true,
+    "Int.le_floor:present": true,
+    "Data.integral_forms_long:absent": true,
+    "star_inequality:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "urt_floor_four_sub_ceil_three_nonneg:root": true,
+    "urt_normalized_tail_le_unnormalized:root": true,
+    "Data.urt_level_normalized_tail_le_unnormalized:root": true,
+    "urt_normalized_weighted_cap_on:root": true
+  },
+  "masks": {
+    "urt_floor_four_sub_ceil_three_nonneg": 15,
+    "Int.ceil_lt_add_one": 15,
+    "urt_normalized_tail_le_unnormalized": 14,
+    "RHMathRun115TwoStageBudget.weighted_cap_on": 8,
+    "Int.le_floor": 15,
+    "Data.integral_forms_long": 0,
+    "star_inequality": 0,
+    "urt_normalized_weighted_cap_on": 8,
+    "urt_normalized_tail_rounding_bounds": 14,
+    "New.grh": 0,
+    "riemannHypothesis": 0,
+    "Data.urt_level_normalized_tail_le_unnormalized": 4
+  },
+  "scope": "normalized weighted domination only; SAME-q transport, nested family, determinant prefix, terminal and human closure remain open",
+  "human_assembly_verified": false
+}
