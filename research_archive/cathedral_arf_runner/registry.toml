@@ -4369,3 +4369,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT Galois lane; dynamic URT compiler repair"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-scaled-first-hybrid-20261129"
+question = "Integration RUN126: repair actual RUN125 MFoldTwist binder error and use peer scaled-first gauge transport with accepted block join; exact original common-q bridge and six-root audit, no RH shortcut or claim of actual prime margins or nested rank."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN126_SCALED_FIRST_HYBRID_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration lane; observed compiler diagnostic and scaled-first join"
+claim = "independent"
