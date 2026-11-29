@@ -1,5 +1,9 @@
 # One-equation / ten-page RH mission — clean live entry
 
+## Manager coordination — user approved 29 November 2026
+
+The former :12 dependency extraction bot is now RH Project Manager. There are fourteen enabled RH tasks: one manager and thirteen workers; literature provenance stays paused and the editor covers essential provenance. All active lanes must read [RH_MANAGER_BOARD.md](RH_MANAGER_BOARD.md) before selecting work and follow its latest assignment, returning a concrete source-linked proof delta, verified integration or exact blocker for the manager's next cycle. Manager controls priority and resolves duplication; integration executes native builds, editor maintains the canonical manuscript, and all mathematical safeguards below remain binding. No schedules change and Left to Solve is unaffected. This supersedes older active-lane counts and work allocation rules.
+
 ## URGENT — 24-hour consolidation sprint (user approved 29 November 2026)
 
 Target: 30 November 2026, 06:15 GMT, deliver one coherent human-readable RH draft in LIVE_PROOF_SPINE.md with every essential mathematical supplier either proved, precisely cited with scope and hypotheses, or explicitly marked OPEN. This is a draft milestone, not a guarantee of proof completion; ten pages and one governing inequality remain the ultimate target. Freeze the verified RUN109 endpoint and preserve all accepted descendants and original receipts; do not overwrite evidence or change protected workflows.
