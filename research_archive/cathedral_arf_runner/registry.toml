@@ -4454,3 +4454,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT prime lane; actual accepted helper to rank caller"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-urt-finite-mean-20261129"
+question = "URT RUN120: compile immutable RUN119 conditional finite mean trace with accepted RUN117 in one authenticated cache; three-root graph, exact masks and original floor positive control. Check log-free final scalar norm budget. Finite norm remains a premise; no full original theorem replacement or terminal cut."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/structure/2026-11-29_RUN120_FINITE_MEAN_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT URT structure lane; dynamic propagation of accepted pointwise trace"
+claim = "independent"
