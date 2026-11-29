@@ -4753,3 +4753,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration sprint; actual same-q acceptance and audited rank interface repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-run132-rank-scalar-20261129"
+question = "Actual 46281867550 first rank failure: elementary coefficient gap and global Data scope; use the two independently audited reversible fixes. Preserve all four probes, all terminal masks, same q and orbit, frozen RUN109/RUN119. No new independent human RH claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_RANK_SCALAR_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration sprint; actual rank receipt and scalar scope repair"
+claim = "independent"
