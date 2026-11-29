@@ -4710,3 +4710,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "GPT integration sprint; manager/URT/audit agreed exact local context repair"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-run132-tail-branch-repair-20261129"
+question = "RUN132 actual 46260554004: q margin and prime gauge passed; tail scalar level branch retained both nonsplit conditionals after p=N substitution. Explicit if_neg hs and if_pos hn in existing caller, same D/q, no new premise, all guards and frozen roots unchanged."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_TAIL_BRANCH_REPAIR.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT integration sprint; actual first tail budget diagnostic"
+claim = "independent"
