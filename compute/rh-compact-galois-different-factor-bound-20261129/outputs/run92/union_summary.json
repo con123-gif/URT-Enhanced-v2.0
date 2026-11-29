@@ -1,0 +1,36 @@
+{
+  "roots": [
+    "RHGaloisRun113.degree_mem_of_different_le_map",
+    "RHGaloisRun115.exists_different_count_lt_of_degree_notMem",
+    "RHGaloisRun115.different_count_lt_of_uniform"
+  ],
+  "nodes": 29827,
+  "edges": 630984,
+  "missing": 0,
+  "mask_histogram": {
+    "7": 29696,
+    "6": 130,
+    "4": 1
+  },
+  "per_root": {
+    "RHGaloisRun113.degree_mem_of_different_le_map": {
+      "exit": 0,
+      "nodes": 29696,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "RHGaloisRun115.exists_different_count_lt_of_degree_notMem": {
+      "exit": 0,
+      "nodes": 29826,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "RHGaloisRun115.different_count_lt_of_uniform": {
+      "exit": 0,
+      "nodes": 29827,
+      "missing": 0,
+      "log": "audit-2.json"
+    }
+  },
+  "naive_repeated_nodes": 89349
+}

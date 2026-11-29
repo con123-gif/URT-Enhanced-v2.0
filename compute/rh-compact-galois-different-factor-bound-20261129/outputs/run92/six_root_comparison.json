@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "RHGaloisRun113.degree_mem_of_different_le_map:present": true,
+    "RHGaloisRun115.exists_different_count_lt_of_degree_notMem:present": true,
+    "RHGaloisRun115.different_count_lt_of_uniform:present": true,
+    "differentialIdeal_le_iff:present": true,
+    "FractionalIdeal.mem_div_iff_of_ne_zero:present": true,
+    "Algebra.trace_algebraMap:present": true,
+    "selmerZ1.finite_unramified_cocycles:absent": true,
+    "New.grh:absent": true,
+    "riemannHypothesis:absent": true,
+    "star_inequality:absent": true,
+    "RHGaloisRun113.degree_mem_of_different_le_map:root": true,
+    "RHGaloisRun115.exists_different_count_lt_of_degree_notMem:root": true,
+    "RHGaloisRun115.different_count_lt_of_uniform:root": true
+  },
+  "masks": {
+    "Algebra.trace_algebraMap": 7,
+    "star_inequality": 0,
+    "selmerZ1.finite_unramified_cocycles": 0,
+    "differentialIdeal_le_iff": 7,
+    "New.grh": 0,
+    "RHGaloisRun115.different_count_lt_of_uniform": 4,
+    "riemannHypothesis": 0,
+    "RHGaloisRun113.degree_mem_of_different_le_map": 7,
+    "RHGaloisRun115.exists_different_count_lt_of_degree_notMem": 6,
+    "FractionalIdeal.mem_div_iff_of_ne_zero": 7
+  },
+  "scope": "three relative different factor roots; no Selmer or RH replacement",
+  "human_assembly_verified": false
+}

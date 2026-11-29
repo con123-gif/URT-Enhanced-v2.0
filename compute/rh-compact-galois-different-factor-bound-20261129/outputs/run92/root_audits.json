@@ -1,0 +1,20 @@
+{
+  "RHGaloisRun113.degree_mem_of_different_le_map": {
+    "exit": 0,
+    "nodes": 29696,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "RHGaloisRun115.exists_different_count_lt_of_degree_notMem": {
+    "exit": 0,
+    "nodes": 29826,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "RHGaloisRun115.different_count_lt_of_uniform": {
+    "exit": 0,
+    "nodes": 29827,
+    "missing": 0,
+    "log": "audit-2.json"
+  }
+}
