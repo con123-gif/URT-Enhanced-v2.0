@@ -1,0 +1,192 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: first failed phase: run92",
+  "returncode": 1,
+  "wall_s": 257.75,
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN126_EDITOR_PAIRED_C_ENTRY_REPLAY.py\", line 26, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN126_EDITOR_PAIRED_C_ENTRY_REPLAY.py\", line 24, in main\n    q.main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN108_URT_NATIVE_ENDPOINT_JOIN.py\", line 174, in main\n    exec(outer,{\"__name__\":\"__main__\",\"__file__\":str(OUTER),\"JOIN_DRIVER\":Path(__file__).resolve()})\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 180, in <module>\n    main()\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 166, in main\n    run(\"run92\",[sys.executable,DRIVER,\"--artifact\",art,\"--compact-root\",root,\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 125, in run\n    require(rc==0, \"first failed phase: \"+label)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN94_C2_AUTHENTICATED_CACHE_QUEUE.py\", line 61, in require\n    raise RuntimeError(msg)\nRuntimeError: first failed phase: run92\n",
+  "id": "rh-compact-editor-paired-c-entry-20261129",
+  "question": "Editor RUN126: actual RUN125 stage 1/2 passed; stage 3 cross-Gram entry and backwards comp_apply recursion failed. Repair exact entry and determinant factorization, preserve original type and axiom guards, four-root local audit.",
+  "requested_by": "GPT editor lane; dynamic backtrack from actual stage 3 errors",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/proof_editor/RUN126_EDITOR_PAIRED_C_ENTRY_REPLAY.py --out {out}",
+  "utc": "2026-11-29T02:01:57Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "1cb24a3506851a1602594fea491786e495927da0",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46213485174",
+  "outputs_committed": [
+    {
+      "path": "artifact_download.log",
+      "bytes": 1328,
+      "sha256": "caacc6f2c0ad3b08ed1f2f179a7ec16b5a00174a709065deab4223ff5065ef96"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 782,
+      "sha256": "f42c9fdff495c8dcfb102d8b3e025cc61854de46f6e71a98f45057b8ec4fb509"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8200,
+      "sha256": "8f33b73a0222d5429200bee9cd97f0690913437e2ec05cef702d0e6ff31f52ef"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.lean",
+      "bytes": 14337,
+      "sha256": "716a223d2f68fd339a1109ca77d12e9655096d0a87db0084278a0094ad088be7"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal/C2SquaredStarMinimal.olean",
+      "bytes": 1095520,
+      "sha256": "43b73705c4daa31ccad233793dcd94a0df73ba09ad8f36633f325ea7e6d9bc93"
+    },
+    {
+      "path": "run92/C2SquaredStarMinimal.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/EditorJointFitPairedDeterminant/EditorJointFitPairedDeterminant.lean",
+      "bytes": 11147,
+      "sha256": "6e8c8542fd028f58556c86068541dc10923c813b4b8943dae84f8e6a7e7c4515"
+    },
+    {
+      "path": "run92/EditorJointFitPairedDeterminant/EditorJointFitPairedDeterminant.olean",
+      "bytes": 1363496,
+      "sha256": "9ae28258de799b934d6fd0dfc991b30bc8c5f0eafff90ac574aa6bce6b3569df"
+    },
+    {
+      "path": "run92/EditorJointFitPairedDeterminant.log",
+      "bytes": 134,
+      "sha256": "9b0579b56da3b131b06b84ac8462e6058e558ef90776f67e20dd5f25f1284fae"
+    },
+    {
+      "path": "run92/EditorPairedDeterminantLocalLimit/EditorPairedDeterminantLocalLimit.lean",
+      "bytes": 15518,
+      "sha256": "51fc57ad756718f71b628a4aef221ba954c990b4adcbcecafc9989acb586b726"
+    },
+    {
+      "path": "run92/EditorPairedDeterminantLocalLimit/EditorPairedDeterminantLocalLimit.olean",
+      "bytes": 827912,
+      "sha256": "fd9ad660bce2a6d4e94500b57a70df55adb5c5742224ec041211111076189644"
+    },
+    {
+      "path": "run92/EditorPairedDeterminantLocalLimit.log",
+      "bytes": 2209,
+      "sha256": "db43d90eb7fc1ee5807f3b2ba6a03784cec87d2ec8fdacfcb3f81d4a7cd40987"
+    },
+    {
+      "path": "run92/EditorPairedFitLongFormsCaller/EditorPairedFitLongFormsCaller.lean",
+      "bytes": 11814,
+      "sha256": "8de27257b6d21036abc1af0ccd71df4b77dee02d0e72f95e4c0e6073c3463e63"
+    },
+    {
+      "path": "run92/EditorPairedFitLongFormsCaller.log",
+      "bytes": 3778,
+      "sha256": "e1d8a5dda545944970056683707f4f6b7d4648da8b690fadcc89f00e11d90d98"
+    },
+    {
+      "path": "run92/EditorSignedEventualDeterminant/EditorSignedEventualDeterminant.lean",
+      "bytes": 14202,
+      "sha256": "7e36f2d6123361ada4636b6415b40fa5207c1ebe4b7fcc7355771f0252082785"
+    },
+    {
+      "path": "run92/EditorSignedEventualDeterminant/EditorSignedEventualDeterminant.olean",
+      "bytes": 1917232,
+      "sha256": "4b127e0e8d4b7df426f864d93a05cba528b2b55ba064feea4a023d35c50d1279"
+    },
+    {
+      "path": "run92/EditorSignedEventualDeterminant.log",
+      "bytes": 237,
+      "sha256": "ea241093ddf9471bbb6c29060a96baf4345db5fe8abf79c37c6b942e0b25cc36"
+    },
+    {
+      "path": "run92/extension_download.log",
+      "bytes": 1484,
+      "sha256": "0280a3dccd27727ed32db3773b952a7f3a8839fd69f0b2f6e2878d6ec4bd41e3"
+    },
+    {
+      "path": "run92/extension_intake.json",
+      "bytes": 388,
+      "sha256": "5086321e9214eedee54d7243710f9bf570f5026e76878becdc2e32696850d488"
+    },
+    {
+      "path": "run92/fresh_environment.log",
+      "bytes": 4700,
+      "sha256": "641773606825cee847facbf0c6565e400249de3a7df45a1485881a682ea40db1"
+    },
+    {
+      "path": "run92/fresh_path_audit.json",
+      "bytes": 1801,
+      "sha256": "c371d2ed03036310b613ef4b510d4778eb05f9979522b8ed3c9c92c760b400e8"
+    },
+    {
+      "path": "run92/graph_permission_audit.json",
+      "bytes": 168,
+      "sha256": "76fc5315e9553941fccafa446ba3abac79103645d2fbfa3c5bde17300be7b33d"
+    },
+    {
+      "path": "run92/pre_extension_path_audit.json",
+      "bytes": 1801,
+      "sha256": "c371d2ed03036310b613ef4b510d4778eb05f9979522b8ed3c9c92c760b400e8"
+    },
+    {
+      "path": "run92/previous_checked_compile.json",
+      "bytes": 26317,
+      "sha256": "b16b981032556e44bd2490a71480dc550cd4aa04944398a5cea71da8e1df1a15"
+    },
+    {
+      "path": "run92/previous_checked_compile.log",
+      "bytes": 745,
+      "sha256": "b4ab85e5d4b5a8ef78b2a67332195c08cd1e3cd807ad9e7af5ca17b0fc476914"
+    },
+    {
+      "path": "run92/restore_original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run92/run92_squared_star_results.json",
+      "bytes": 29089,
+      "sha256": "79508f9e21f8da1efd2fdb96f6db89705eeefb0fed04e6562ac783eb04151cd7"
+    },
+    {
+      "path": "run92.log",
+      "bytes": 1923,
+      "sha256": "67792382407711b9182eca943057ca0414b4485e16c1f7e9a475833b0267c2c7"
+    },
+    {
+      "path": "run94.json",
+      "bytes": 1612,
+      "sha256": "42a9b09fcb7844b124878078c4ad7306329353471ac806ac9b4f622df3cf3bf8"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "outputs_artifact_only": []
+}

@@ -1,0 +1,73 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/EditorPairedFitLongFormsCaller/EditorPairedFitLongFormsCaller.lean:148:17: error: unsolved goals
+P : Parameters
+D : Data P
+n : ℕ
+y : Fin n → ↥D.rows
+δ V : ℝ
+i : LinearIndependent ℂ y
+hn : (1 - 4 / D.b ^ 2) * ↑D.rowDim ≤ ↑n
+hV : ∀ (σ : ℂ ≃+* ℂ), LevelPlaces.LevelForm.covolumeSq (⇑(D.Θ 1) ∘ y) σ ≤ rexp V
+θ : PrimePadicIso → D.MFoldTwist
+o : D.IsFitFamily θ
+e : ℕ → ℝ
+he : ∀ᶠ (M : ℕ) in Filter.atTop, ∑ l ∈ Finset.range M with Nat.Prime l, e l ≤ δ
+I :
+  ∀ (ι : PrimePadicIso) (t : ℝ),
+    1 < t →
+      have j := complexToCp ι.snd;
+      ∃ ml mr,
+        rexp (-2 * e ↑ι.fst) ≤ t * (‖(j.comp (starRingEnd ℂ)) ml.det‖ * ‖j mr.det‖) ∧
+          (∀ (i : Fin n),
+              (D.Θ (θ ι)) (∑ k, ml i k • y k) ∈ LevelPlaces.LevelForm.integralForms { ιₚ := j.comp (starRingEnd ℂ) }) ∧
+            ∀ (i : Fin n), (D.Θ (θ ι)) (∑ k, mr i k • y k) ∈ LevelPlaces.LevelForm.integralForms { ιₚ := j }
+γ : D.MFoldTwist → ℂˣ
+hγ : D.CostsSquares (2 * D.m * D.m) fun x ↦ ↑(γ x)
+s :
+  Submodule.span ℂ
+      {y |
+        (∀ (ϑ : D.MFoldTwist) (l : ℕ) [inst : Fact (Nat.Prime l)] (ι : PadicPlace l),
+            l.Coprime ϑ.levelNorm →
+              (↑(γ ϑ) / ↑(γ 1)) • (Data.iotaAtLevel ϑ.toTameChar) y ∈ LevelPlaces.LevelForm.integralForms ι) ∧
+          ∀ (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)),
+            weylNormSq (⇑σ ∘ ↑((Data.ι Data.TameChar.one) y) g) ≤ rexp (D.x₁ ^ 2 * D.b ^ 2)} =
+    ⊤
+k : ℕ
+z : Fin k → ↥D.rows
+J : LinearIndependent ℂ (Sum.elim y z)
+c : Module.finrank ℂ ↥D.rows = n + k
+ψ : Fin k → SubmoduleElem (D.principalForms (D.spaceY 0))
+hψ :
+  ∀ (a : Fin k),
+    ψ a ∈
+      {y |
+        (∀ (ϑ : D.MFoldTwist) (l : ℕ) [inst : Fact (Nat.Prime l)] (ι : PadicPlace l),
+            l.Coprime ϑ.levelNorm →
+              (↑(γ ϑ) / ↑(γ 1)) • (Data.iotaAtLevel ϑ.toTameChar) y ∈ LevelPlaces.LevelForm.integralForms ι) ∧
+          ∀ (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)),
+            weylNormSq (⇑σ ∘ ↑((Data.ι Data.TameChar.one) y) g) ≤ rexp (D.x₁ ^ 2 * D.b ^ 2)}
+ez : ∀ (a : Fin k), (D.goodProjTranslate 1) (ψ a) = z a
+ι : PrimePadicIso
+t : ℝ
+ht : 1 < t
+j : ℂ →+* ℂ_[↑ι.fst] := complexToCp ι.snd
+ml mr : Matrix (Fin n) (Fin n) ℂ
+hm : rexp (-2 * e ↑ι.fst) ≤ t * (‖((complexToCp ι.snd).comp (starRingEnd ℂ)) ml.det‖ * ‖(complexToCp ι.snd) mr.det‖)
+hl :
+  ∀ (i : Fin n),
+    (D.Θ (θ ι)) (∑ k, ml i k • y k) ∈
+      LevelPlaces.LevelForm.integralForms { ιₚ := (complexToCp ι.snd).comp (starRingEnd ℂ) }
+hr : ∀ (i : Fin n), (D.Θ (θ ι)) (∑ k, mr i k • y k) ∈ LevelPlaces.LevelForm.integralForms { ιₚ := complexToCp ι.snd }
+g : ℂ := ↑(γ (θ ι)) / ↑(γ 1)
+⊢ ‖j mr.det‖ *
+        ((‖j ↑(γ (θ ι))‖ / ‖j ↑(γ 1)‖) ^ k *
+          (‖j ((starRingEnd ℂ) ml.det)‖ * (‖j ((starRingEnd ℂ) ↑(γ (θ ι)))‖ / ‖j ((starRingEnd ℂ) ↑(γ 1))‖) ^ k)) =
+      ‖ι.snd mr.det‖ *
+        ((‖ι.snd ↑(γ (θ ι))‖ / ‖ι.snd ↑(γ 1)‖) ^ k *
+          (‖ι.snd ((starRingEnd ℂ) ml.det)‖ *
+            (‖ι.snd ((starRingEnd ℂ) ↑(γ (θ ι)))‖ / ‖ι.snd ((starRingEnd ℂ) ↑(γ 1))‖) ^ k)) ∨
+    t = 0
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/EditorPairedFitLongFormsCaller/EditorPairedFitLongFormsCaller.lean:181:0: error: unexpected old direct dependency sorryAx
+'Data.editor_paired_fit_integral_forms_long_original_bridge' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
