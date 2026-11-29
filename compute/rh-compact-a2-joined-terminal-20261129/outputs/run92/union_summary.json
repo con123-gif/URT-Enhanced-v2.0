@@ -1,0 +1,73 @@
+{
+  "roots": [
+    "urt_native_zeta_line",
+    "urt_finite_nonzero_zeta_line",
+    "Data.short_forms",
+    "Data.run111_short_forms",
+    "Data.exists_family_covolumeSq_le",
+    "Data.run114_a2_family",
+    "run114_a2_zeta_line"
+  ],
+  "nodes": 207883,
+  "edges": 8758502,
+  "missing": 0,
+  "mask_histogram": {
+    "115": 45834,
+    "127": 152710,
+    "67": 9239,
+    "1": 22,
+    "19": 1,
+    "87": 8,
+    "23": 11,
+    "66": 28,
+    "2": 4,
+    "104": 21,
+    "96": 1,
+    "64": 4
+  },
+  "per_root": {
+    "urt_native_zeta_line": {
+      "exit": 0,
+      "nodes": 207825,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "urt_finite_nonzero_zeta_line": {
+      "exit": 0,
+      "nodes": 207835,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Data.short_forms": {
+      "exit": 0,
+      "nodes": 152729,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Data.run111_short_forms": {
+      "exit": 0,
+      "nodes": 152731,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Data.exists_family_covolumeSq_le": {
+      "exit": 0,
+      "nodes": 198564,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Data.run114_a2_family": {
+      "exit": 0,
+      "nodes": 198566,
+      "missing": 0,
+      "log": "audit-5.json"
+    },
+    "run114_a2_zeta_line": {
+      "exit": 0,
+      "nodes": 207845,
+      "missing": 0,
+      "log": "audit-6.json"
+    }
+  },
+  "naive_repeated_nodes": 1326095
+}
