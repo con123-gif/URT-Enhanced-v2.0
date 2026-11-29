@@ -1,0 +1,58 @@
+PRUNED RHPruneUnused: 4 -> 2 binders; original bridge checked
+PRUNED RHPruneDependent: 3 -> 2 binders; original bridge checked
+NO_BINDER_REDUCTION RHPruneNoDrop
+ROOT_SCAN root=RHPruneUnusedReduced visited=1 values=1 noValue=0 axioms=0 missing=0 pending=0
+'RHPruneUnusedReduced' does not depend on any axioms
+'RHPruneUnusedReduced.original' does not depend on any axioms
+'RHPruneDependentReduced' does not depend on any axioms
+'RHPruneDependentReduced.original' does not depend on any axioms
+AXIOM Classical.choice
+AXIOM propext
+AXIOM Quot.sound
+ROOT_SCAN root=exists_reps_integralAbove visited=2000 values=1617 noValue=383 axioms=3 missing=0 pending=98
+NO_BINDER_REDUCTION exists_reps_integralAbove
+AXIOM Classical.choice
+AXIOM propext
+AXIOM Quot.sound
+ROOT_SCAN root=kernelRun90_exists_reps_integralAbove visited=2000 values=1617 noValue=383 axioms=3 missing=0 pending=98
+NO_BINDER_REDUCTION kernelRun90_exists_reps_integralAbove
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Parameters.mem_raises_of_jet_bound visited=2000 values=1592 noValue=408 axioms=3 missing=0 pending=372
+NO_BINDER_REDUCTION Parameters.mem_raises_of_jet_bound
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Parameters.kernelRun90_mem_raises_of_jet_bound visited=2000 values=1599 noValue=401 axioms=3 missing=0 pending=383
+NO_BINDER_REDUCTION Parameters.kernelRun90_mem_raises_of_jet_bound
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Parameters.mem_raises_of_standardData visited=2000 values=1699 noValue=301 axioms=3 missing=0 pending=422
+NO_BINDER_REDUCTION Parameters.mem_raises_of_standardData
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Parameters.kernelRun90_mem_raises_of_standardData visited=2000 values=1599 noValue=401 axioms=3 missing=0 pending=571
+NO_BINDER_REDUCTION Parameters.kernelRun90_mem_raises_of_standardData
+AXIOM Classical.choice
+AXIOM propext
+AXIOM Quot.sound
+ROOT_SCAN root=Data.IsGoodDatum.mem_raises visited=2000 values=1650 noValue=350 axioms=3 missing=0 pending=786
+NO_BINDER_REDUCTION Data.IsGoodDatum.mem_raises
+AXIOM Classical.choice
+AXIOM propext
+AXIOM Quot.sound
+ROOT_SCAN root=Data.IsGoodDatum.kernelRun90_mem_raises visited=2000 values=1650 noValue=350 axioms=3 missing=0 pending=786
+NO_BINDER_REDUCTION Data.IsGoodDatum.kernelRun90_mem_raises
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.IsGoodDatum.gaugeLe_one visited=2000 values=1747 noValue=253 axioms=3 missing=0 pending=524
+NO_BINDER_REDUCTION Data.IsGoodDatum.gaugeLe_one
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+ROOT_SCAN root=Data.IsGoodDatum.kernelRun90_gaugeLe_one visited=2000 values=1747 noValue=253 axioms=3 missing=0 pending=524
+NO_BINDER_REDUCTION Data.IsGoodDatum.kernelRun90_gaugeLe_one

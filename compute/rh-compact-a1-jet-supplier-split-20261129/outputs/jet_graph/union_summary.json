@@ -1,0 +1,105 @@
+{
+  "roots": [
+    "exists_reps_integralAbove",
+    "kernelRun90_exists_reps_integralAbove",
+    "Parameters.mem_raises_of_jet_bound",
+    "Parameters.kernelRun90_mem_raises_of_jet_bound",
+    "Parameters.mem_raises_of_standardData",
+    "Parameters.kernelRun90_mem_raises_of_standardData",
+    "Data.IsGoodDatum.mem_raises",
+    "Data.IsGoodDatum.kernelRun90_mem_raises",
+    "Data.IsGoodDatum.gaugeLe_one",
+    "Data.IsGoodDatum.kernelRun90_gaugeLe_one"
+  ],
+  "nodes": 128623,
+  "edges": 4279326,
+  "missing": 0,
+  "mask_histogram": {
+    "1023": 69911,
+    "477": 3,
+    "963": 16,
+    "771": 1,
+    "1021": 2,
+    "1": 1,
+    "682": 4,
+    "2": 1,
+    "1020": 54468,
+    "340": 4,
+    "680": 4,
+    "136": 1,
+    "1008": 495,
+    "816": 23,
+    "272": 2,
+    "544": 2,
+    "192": 939,
+    "960": 1620,
+    "64": 13,
+    "128": 13,
+    "768": 1098,
+    "256": 1,
+    "512": 1
+  },
+  "per_root": {
+    "exists_reps_integralAbove": {
+      "exit": 0,
+      "nodes": 69934,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "kernelRun90_exists_reps_integralAbove": {
+      "exit": 0,
+      "nodes": 69933,
+      "missing": 0,
+      "log": "audit-1.json"
+    },
+    "Parameters.mem_raises_of_jet_bound": {
+      "exit": 0,
+      "nodes": 124388,
+      "missing": 0,
+      "log": "audit-2.json"
+    },
+    "Parameters.kernelRun90_mem_raises_of_jet_bound": {
+      "exit": 0,
+      "nodes": 124393,
+      "missing": 0,
+      "log": "audit-3.json"
+    },
+    "Parameters.mem_raises_of_standardData": {
+      "exit": 0,
+      "nodes": 124908,
+      "missing": 0,
+      "log": "audit-4.json"
+    },
+    "Parameters.kernelRun90_mem_raises_of_standardData": {
+      "exit": 0,
+      "nodes": 124909,
+      "missing": 0,
+      "log": "audit-5.json"
+    },
+    "Data.IsGoodDatum.mem_raises": {
+      "exit": 0,
+      "nodes": 127471,
+      "missing": 0,
+      "log": "audit-6.json"
+    },
+    "Data.IsGoodDatum.kernelRun90_mem_raises": {
+      "exit": 0,
+      "nodes": 127476,
+      "missing": 0,
+      "log": "audit-7.json"
+    },
+    "Data.IsGoodDatum.gaugeLe_one": {
+      "exit": 0,
+      "nodes": 127644,
+      "missing": 0,
+      "log": "audit-8.json"
+    },
+    "Data.IsGoodDatum.kernelRun90_gaugeLe_one": {
+      "exit": 0,
+      "nodes": 127645,
+      "missing": 0,
+      "log": "audit-9.json"
+    }
+  },
+  "naive_repeated_nodes": 1148701
+}

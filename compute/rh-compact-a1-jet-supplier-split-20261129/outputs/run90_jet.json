@@ -1,0 +1,9 @@
+{
+  "source_blob": "53aae7372d9fd5c3d73add1837e13748031d896d",
+  "native_verified": true,
+  "graph_verified": true,
+  "full_RH_replay": false,
+  "compiler_returncode": 0,
+  "object_sha256": "56b14e1398fb85f5cde20423a792f53d1197ba5d40d13ba043fb38e9182166dc",
+  "bounded_prune_returncode": 0
+}

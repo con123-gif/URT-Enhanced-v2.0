@@ -1,0 +1,38 @@
+{
+  "masks": {
+    "exists_mul_mem_integralAbove": 477,
+    "exists_reps_integralAbove": 1,
+    "kernelRun90_integral_only": 682,
+    "kernelRun90_conj_only": 682,
+    "kernelRun90_exists_reps_integralAbove": 2,
+    "Parameters.mem_raises_of_jet_bound": 340,
+    "Parameters.kernelRun90_mem_raises_of_jet_bound": 136,
+    "Parameters.kernelRun90_jet_core": 680,
+    "Parameters.mem_raises_of_standardData": 272,
+    "Parameters.kernelRun90_mem_raises_of_standardData": 544,
+    "Data.IsGoodDatum.mem_raises": 64,
+    "Data.IsGoodDatum.kernelRun90_mem_raises": 128,
+    "Data.IsGoodDatum.gaugeLe_one": 256,
+    "Data.IsGoodDatum.kernelRun90_gaugeLe_one": 512
+  },
+  "required_paths": {
+    "kernelRun90_integral_only": true,
+    "kernelRun90_conj_only": true,
+    "Parameters.kernelRun90_jet_core": true,
+    "Parameters.kernelRun90_mem_raises_of_jet_bound": true,
+    "Parameters.kernelRun90_mem_raises_of_standardData": true,
+    "exists_mul_mem_integralAbove": true
+  },
+  "retained_originals": {
+    "exists_reps_integralAbove": [],
+    "Parameters.mem_raises_of_jet_bound": [],
+    "Parameters.mem_raises_of_standardData": [],
+    "Data.IsGoodDatum.mem_raises": [],
+    "Data.IsGoodDatum.gaugeLe_one": [],
+    "exists_mul_mem_integralAbove": [
+      "Parameters.kernelRun90_mem_raises_of_jet_bound",
+      "Data.IsGoodDatum.kernelRun90_mem_raises"
+    ]
+  },
+  "global_dependency_deletion": false
+}

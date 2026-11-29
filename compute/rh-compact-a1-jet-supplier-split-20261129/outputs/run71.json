@@ -1,0 +1,69 @@
+{
+  "scope": "RUN90 cached identity/marked jet supplier split",
+  "native_verified": true,
+  "graph_and_prune_complete": true,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "80e0e2b50b19db912a0c55762fafbb77382378142ed7891e51e8c0ad2599f9b2"
+    },
+    "intake": {
+      "returncode": 0,
+      "log": "intake.log",
+      "log_sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "106d02f5394e35e5b498f34424dfefaab7dc316f6568861088e46388824f854e"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "46f8e7aa938af30de2060289abfba721a8574f3ad4085ce3b824685a3ff67d16"
+    },
+    "restore_original_cache": {
+      "returncode": 0,
+      "log": "restore_original_cache.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "jet_compile": {
+      "returncode": 0,
+      "log": "jet_compile.log",
+      "log_sha256": "bdb0afde88773e78ada5231f9b5ba2b60a9822589fa0b970cd9d9e053529eec2"
+    },
+    "jet_graph_export": {
+      "returncode": 0,
+      "log": "jet_graph_export.log",
+      "log_sha256": "aa0faea77eacb7de5e0008a1485c34d20f91c11b5e1f469b6dd4d36449fdead2"
+    },
+    "jet_scan_prune": {
+      "returncode": 0,
+      "log": "jet_scan_prune.log",
+      "log_sha256": "841744cdcafbc503f211b0470c662b1da9480d5b5a521bddca9200f649cd32f8"
+    }
+  },
+  "artifact_verified": true
+}

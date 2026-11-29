@@ -1,0 +1,62 @@
+{
+  "exists_reps_integralAbove": {
+    "exit": 0,
+    "nodes": 69934,
+    "missing": 0,
+    "log": "audit-0.json"
+  },
+  "kernelRun90_exists_reps_integralAbove": {
+    "exit": 0,
+    "nodes": 69933,
+    "missing": 0,
+    "log": "audit-1.json"
+  },
+  "Parameters.mem_raises_of_jet_bound": {
+    "exit": 0,
+    "nodes": 124388,
+    "missing": 0,
+    "log": "audit-2.json"
+  },
+  "Parameters.kernelRun90_mem_raises_of_jet_bound": {
+    "exit": 0,
+    "nodes": 124393,
+    "missing": 0,
+    "log": "audit-3.json"
+  },
+  "Parameters.mem_raises_of_standardData": {
+    "exit": 0,
+    "nodes": 124908,
+    "missing": 0,
+    "log": "audit-4.json"
+  },
+  "Parameters.kernelRun90_mem_raises_of_standardData": {
+    "exit": 0,
+    "nodes": 124909,
+    "missing": 0,
+    "log": "audit-5.json"
+  },
+  "Data.IsGoodDatum.mem_raises": {
+    "exit": 0,
+    "nodes": 127471,
+    "missing": 0,
+    "log": "audit-6.json"
+  },
+  "Data.IsGoodDatum.kernelRun90_mem_raises": {
+    "exit": 0,
+    "nodes": 127476,
+    "missing": 0,
+    "log": "audit-7.json"
+  },
+  "Data.IsGoodDatum.gaugeLe_one": {
+    "exit": 0,
+    "nodes": 127644,
+    "missing": 0,
+    "log": "audit-8.json"
+  },
+  "Data.IsGoodDatum.kernelRun90_gaugeLe_one": {
+    "exit": 0,
+    "nodes": 127645,
+    "missing": 0,
+    "log": "audit-9.json"
+  }
+}

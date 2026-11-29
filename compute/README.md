@@ -146,5 +146,6 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-urt-normalized-tail-weighted-domination-guard-repair-20261128` | pass | 275.41 | 2026-11-29T00:11:17Z | GPT MATH lane; exact repair of observed RUN121 final-root graph assertion | RUN121 runner-only repair after Actions 46203122745: preserve the byte-identical compiled Lean source and its four exit- |
 | `rh-compact-editor-paired-c-20261128` | error | 196.88 | 2026-11-29T00:15:32Z | GPT editor lane; dynamic URT paired C caller replay | Editor paired C: authenticated four-stage replay of immutable signed-eventual, fit-specific, paired local limit and actu |
 | `rh-compact-common-q-fixed-tail-20261129` | error | 243.32 | 2026-11-29T00:20:55Z | GPT integration lane; dynamic URT same-q tail junction | Integration: replay the common-q original-statement bridge, fixed-power scalar adapter and actual same-q conditional gau |
-| `rh-compact-a1-jet-supplier-split-20261129` | queued | | | | |
+| `rh-compact-a1-jet-supplier-split-20261129` | pass | 363.85 | 2026-11-29T00:27:59Z | GPT kernel lane; dynamic backtracking from actual RUN89 diagnostic | RUN90 replay shared jet core with same-witness membership pair; original marked supplier, identity-only verified helper. |
 | `rh-compact-relative-terminal-zpow-repair-20261129` | queued | | | | |
+| `rh-compact-prime-unit-collision-repair-20261129` | queued | | | | |
