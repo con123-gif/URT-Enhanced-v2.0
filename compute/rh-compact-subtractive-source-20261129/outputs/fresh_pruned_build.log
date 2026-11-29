@@ -1,0 +1,820 @@
+⚠ [9047/9840] Built Statements (3.9s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9840] Built Lib.General.LinearAlgebra.Base (4.9s)
+warning: src/Lib/General/LinearAlgebra/Base.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9049/9840] Built Lib.Cohomology.Etale.Defs (9.5s)
+✔ [9050/9840] Built Lib.General.Geometry.ReducedClosure (13s)
+✔ [9051/9840] Built Lib.General.LinearAlgebra.SubmersionZero (4.4s)
+✔ [9052/9840] Built Lib.ClassField.Places.GaloisDefs (7.6s)
+⚠ [9053/9840] Built Lib.General.Algebra.AdicRingHomExt (9.3s)
+warning: src/Lib/General/Algebra/AdicRingHomExt.lean:137:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9054/9840] Built Lib.General.LinearAlgebra.PartialDerivComm (15s)
+✔ [9055/9840] Built Lib.ClassField.GaloisCohomology.ContinuousCocycles (17s)
+✔ [9056/9840] Built Lib.General.Analysis.OstrowskiTaussky (13s)
+✔ [9057/9840] Built Lib.General.Groups.ValuationPair (15s)
+✔ [9058/9840] Built Lib.General.Analysis.ZpowSum (16s)
+✔ [9059/9840] Built Lib.Adelic.Adeles.CoprimeValuation (18s)
+⚠ [9060/9840] Built Lib.General.Geometry.PointFunctions (19s)
+warning: src/Lib/General/Geometry/PointFunctions.lean:104:82: This simp argument is unused:
+  lift_fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [*]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9061/9840] Built Lib.General.LinearAlgebra.CommonEigenvectors (9.1s)
+✔ [9062/9840] Built Lib.Cohomology.Etale.TestCohomology (5.3s)
+✔ [9063/9840] Built Lib.General.Algebra.SuccessiveApprox (5.9s)
+✔ [9064/9840] Built Lib.Cohomology.Etale.Functoriality (49s)
+✔ [9065/9840] Built Lib.General.Measure.SubgroupIntegral (5.2s)
+⚠ [9066/9840] Built Lib.Adelic.Hecke.HeckeBasic (7.2s)
+warning: src/Lib/Adelic/Hecke/HeckeBasic.lean:66:73: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9067/9840] Built New.Selmer.RibetCramer (26s)
+✔ [9068/9840] Built Lib.ClassField.GaloisCohomology.CyclicClass (6.8s)
+⚠ [9069/9840] Built Lib.General.LinearAlgebra.HaarUnique (11s)
+warning: src/Lib/General/LinearAlgebra/HaarUnique.lean:82:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✖ [9070/9840] Building Lib.General.Combinatorics.Average (12s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/Lib/General/Combinatorics/Average.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/General/Combinatorics/Average.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/General/Combinatorics/Average.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/General/Combinatorics/Average.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/General/Combinatorics/Average.setup.json --json
+error: src/Lib/General/Combinatorics/Average.lean:19:63: Unknown identifier `det_vandermonde_ne_zero_iff'`
+error: src/Lib/General/Combinatorics/Average.lean:18:89: unsolved goals
+a : ℕ
+K : Type
+inst✝ : Field K
+l : Fin a → ℕ
+r : Fin a ↪ K
+⊢ ∑ i,
+      (aeval (X * C (r i))) (Lagrange.basis Finset.univ (⇑r) i) •
+        (rootCoeffEval (Multiset.map (fun k ↦ (if k = i then X else 1) * C (r k)) Finset.univ.val)) (genericSchur l) =
+    (rootCoeffEval (Multiset.map (⇑C ∘ ⇑r) Finset.univ.val)) (genericSchur l) * ∑ j, X ^ l j
+warning: src/Lib/General/Combinatorics/Average.lean:63:38: `SetLike.le_def` has been deprecated: Use `IsConcreteLE.le_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.le_def` to `IsConcreteLE.le_iff x`).
+✔ [9071/9840] Built Lib.General.NumberTheory.ProcyclicImage (5.3s)
+✔ [9072/9840] Built Lib.Weil.Construction.SubmoduleNormedSpace (4.6s)
+✔ [9073/9840] Built Lib.General.Analysis.HolomorphicIntegral (32s)
+⚠ [9074/9840] Built Lib.General.LinearAlgebra.ValuedMatrix (6.7s)
+warning: src/Lib/General/LinearAlgebra/ValuedMatrix.lean:73:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9075/9840] Built Lib.General.LinearAlgebra.ExtendColumns (8.2s)
+✔ [9076/9840] Built Lib.PadicHodge.Crystalline.NonUnitalUnits (6.3s)
+ℹ [9077/9840] Built Lib.General.NumberTheory.Embeddings (5.2s)
+info: src/Lib/General/NumberTheory/Embeddings.lean:12:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+⚠ [9078/9840] Built Lib.Adelic.Adeles.AdeleTopology (11s)
+warning: src/Lib/Adelic/Adeles/AdeleTopology.lean:13:18: `multiplicity_eq_one_of_not_finiteMultiplicity` does not have the `[simp]` attribute
+warning: src/Lib/Adelic/Adeles/AdeleTopology.lean:31:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/Adelic/Adeles/AdeleTopology.lean:121:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9079/9840] Built Lib.General.Algebra.TangentNakayama (10s)
+✔ [9080/9840] Built Lib.DiscreteSeries.CuspKernel.CircleMean (27s)
+✖ [9081/9840] Building Lib.Shimura.ThetaModuli.CutOutIdeals (26s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/Lib/Shimura/ThetaModuli/CutOutIdeals.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/Shimura/ThetaModuli/CutOutIdeals.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/Shimura/ThetaModuli/CutOutIdeals.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/Shimura/ThetaModuli/CutOutIdeals.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/Shimura/ThetaModuli/CutOutIdeals.setup.json --json
+error: src/Lib/Shimura/ThetaModuli/CutOutIdeals.lean:103:32: Unknown identifier `det_succ_row_zero'`
+error: src/Lib/Shimura/ThetaModuli/CutOutIdeals.lean:104:28: Ambiguous term
+  id
+Possible interpretations:
+  _root_.id : Fin (σ j).succ → Fin (σ j).succ
+  
+  ⇑LinearMap.id : Fin (σ j).succ → Fin (σ j).succ
+ℹ [9082/9840] Built Lib.General.Geometry.ProjectiveSpace (60s)
+info: src/Lib/General/Geometry/ProjectiveSpace.lean:185:29: Try these:
+  [apply] [grind
+    .] for pattern: [@LandsIn #6 #4 (@CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3) #2]
+  [apply] [grind
+    =>] for pattern: [@LandsIn #6 #5 #3 #2, @LandsIn #6 #4 (@CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3) #2]
+  [apply] [grind!
+    =>] for pattern: [@LandsIn #6 #5 #3 #2, @CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3]
+✔ [9083/9840] Built Lib.GaloisRep.Pseudocharacter.SemisimpleReps (33s)
+✔ [9085/9840] Built Lib.General.Algebra.RingActions (9.6s)
+⚠ [9086/9840] Built Lib.Cohomology.Etale.TestRings (7.6s)
+warning: src/Lib/Cohomology/Etale/TestRings.lean:47:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9087/9840] Built Lib.General.LinearAlgebra.SmoothMatrices (39s)
+✔ [9088/9840] Built Lib.General.Geometry.LocalTerms (5.4s)
+⚠ [9089/9840] Built Lib.Adelic.Hecke.ClassMean (17s)
+warning: src/Lib/Adelic/Hecke/ClassMean.lean:69:58: This simp argument is unused:
+  Set.subset_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [card_preimage, filter_eq_self.2, ← mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9090/9840] Built Lib.Cohomology.Hodge.WitnessCocycles (42s)
+⚠ [9091/9840] Built Lib.Adelic.QuotientMeasure.Packing (15s)
+warning: src/Lib/Adelic/QuotientMeasure/Packing.lean:110:58: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9092/9840] Built Lib.ClassField.Places.LocalDefs (4.6s)
+⚠ [9094/9840] Built Lib.General.LinearAlgebra.HuaIntegral (18s)
+warning: src/Lib/General/LinearAlgebra/HuaIntegral.lean:26:34: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✖ [9095/9840] Building New.TwistedHecke.InterlacingCone (21s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/New/TwistedHecke/InterlacingCone.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/New/TwistedHecke/InterlacingCone.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/New/TwistedHecke/InterlacingCone.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/New/TwistedHecke/InterlacingCone.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/New/TwistedHecke/InterlacingCone.setup.json --json
+error: src/New/TwistedHecke/InterlacingCone.lean:35:8: Unknown identifier `det_succ_column_zero'`
+error: src/New/TwistedHecke/InterlacingCone.lean:36:7: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (of fun b c ↦ if ?m.133 c < ?m.132 b then 1 else 0).det
+in the target expression
+  (of fun b c ↦ if y c < x b then 1 else 0).det =
+    if
+        (y 0 < x 0 ∧ ∀ (i : Fin k), y i.succ < x i.succ) ∧
+          (∀ (i : Fin k), 0 = ↑i → x i.succ ≤ y 0) ∧ ∀ (i i_1 : Fin k), ↑i + 1 = ↑i_1 → x i_1.succ ≤ y i.succ then
+      1
+    else 0
+
+case succ.inr
+k✝ k : ℕ
+ih :
+  ∀ {x y : Fin k → ℝ},
+    Antitone x →
+      Antitone y →
+        (of fun b c ↦ if y c < x b then 1 else 0).det =
+          if (∀ (b : Fin k), y b < x b) ∧ ∀ (b c : Fin k), ↑b + 1 = ↑c → x c ≤ y b then 1 else 0
+x y : Fin (k + 1) → ℝ
+hx : Antitone x
+hy : Antitone y
+h : ∀ (a : Fin k), ¬y 0 < x a.succ
+⊢ (of fun b c ↦ if y c < x b then 1 else 0).det =
+    if
+        (y 0 < x 0 ∧ ∀ (i : Fin k), y i.succ < x i.succ) ∧
+          (∀ (i : Fin k), 0 = ↑i → x i.succ ≤ y 0) ∧ ∀ (i i_1 : Fin k), ↑i + 1 = ↑i_1 → x i_1.succ ≤ y i.succ then
+      1
+    else 0
+warning: src/New/TwistedHecke/InterlacingCone.lean:35:31: This simp argument is unused:
+  sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [det_succ_column_zero', forall_fin_succ, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/TwistedHecke/InterlacingCone.lean:35:63: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [det_succ_column_zero', sum_univ_succ, forall_fin_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9096/9840] Built Lib.General.NumberTheory.ClassNumberBound (17s)
+info: src/Lib/General/NumberTheory/ClassNumberBound.lean:23:83: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [9097/9840] Built Lib.Weil.Construction.Model (20s)
+warning: src/Lib/Weil/Construction/Model.lean:91:73: `LinearIsometry.lipschitz` has been deprecated: Use `LinearIsometry.lipschitzWith` instead
+✖ [9098/9840] Building Lib.Weil.DualPair.Kronecker (18s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/Lib/Weil/DualPair/Kronecker.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/Weil/DualPair/Kronecker.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/Weil/DualPair/Kronecker.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/Weil/DualPair/Kronecker.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/Weil/DualPair/Kronecker.setup.json --json
+error: src/Lib/Weil/DualPair/Kronecker.lean:10:59: Unknown constant `det_kronecker'`
+error: src/Lib/Weil/DualPair/Kronecker.lean:26:52: Type mismatch: After simplification, term
+  id (congr (congrArg (kroneckerMap fun x1 x2 ↦ x1 * x2) p.2.property) (congrArg (fun x ↦ x⁻¹ᵀ) p.1.property))
+ has type
+  kroneckerMap (fun x1 x2 ↦ x1 * x2) ((↑↑p.2)ᴴ * T * ↑↑p.2) ((↑↑p.1)⁻¹ * (K * (↑↑p.1)ᴴ⁻¹))ᵀ =
+    kroneckerMap (fun x1 x2 ↦ x1 * x2) T Kᵀ
+but is expected to have type
+  kroneckerMap (fun x1 x2 ↦ x1 * x2) ((↑↑p.2)ᴴ * T * ↑↑p.2) ((↑↑p.1)⁻¹ᵀᴴ * Kᵀ * (↑↑p.1)⁻¹ᵀ) =
+    kroneckerMap (fun x1 x2 ↦ x1 * x2) T Kᵀ
+✔ [9099/9840] Built Lib.General.LinearAlgebra.AdelicRingDefs (9.3s)
+ℹ [9100/9840] Built Lib.Shimura.Uniformisation.LieExponential (38s)
+info: src/Lib/Shimura/Uniformisation/LieExponential.lean:247:78: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [9101/9840] Built Lib.Adelic.Adeles.AdditiveCharDefs (6.1s)
+✔ [9102/9840] Built Lib.General.NumberTheory.QuadField (9.5s)
+✔ [9103/9840] Built Lib.Adelic.Adeles.AdeleIdempotent (5.7s)
+✔ [9104/9840] Built Lib.Adelic.QuotientMeasure.PeriodicMean (5.5s)
+✔ [9106/9840] Built Lib.General.Geometry.TensorPowers (21s)
+✔ [9107/9840] Built Lib.Cohomology.Etale.TestEnvelope (14s)
+✔ [9108/9840] Built Lib.General.Algebra.MultivariateHensel (8.6s)
+⚠ [9109/9840] Built Lib.GaloisRep.Pseudocharacter.FibreSum (45s)
+warning: src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:135:65: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:161:91: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:167:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:153:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9110/9840] Built Lib.General.Groups.CompactMean (6.0s)
+ℹ [9111/9840] Built Lib.Adelic.QuotientMeasure.Unimodular (19s)
+info: src/Lib/Adelic/QuotientMeasure/Unimodular.lean:145:65: Try this:
+  [apply] field_simp
+✔ [9112/9840] Built Lib.General.Groups.RatModInt (5.1s)
+✔ [9113/9840] Built Lib.ClassField.Places.ProfiniteGalois (7.3s)
+✔ [9115/9840] Built Lib.DiscreteSeries.Haar.UnitaryNorm (7.2s)
+✔ [9116/9840] Built Lib.General.Algebra.SumOverUnits (5.6s)
+✔ [9117/9840] Built Lib.General.Algebra.CechDescent (50s)
+✔ [9118/9840] Built Lib.Weil.Construction.WeilOperators (10s)
+✔ [9119/9840] Built Lib.Weil.GaussSum.LocalHomUnit (10s)
+⚠ [9120/9840] Built Lib.General.LinearAlgebra.ColumnLattices (17s)
+warning: src/Lib/General/LinearAlgebra/ColumnLattices.lean:156:17: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lib/General/LinearAlgebra/ColumnLattices.lean:156:42: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9121/9840] Built Lib.Shimura.ComplexTheta.CanonicalMultiplier (16s)
+✔ [9122/9840] Built Lib.General.NumberTheory.QuadFieldSplitting (12s)
+✔ [9123/9840] Built Lib.Adelic.Unitary.SpaceDefs (17s)
+⚠ [9124/9840] Built Lib.ClassField.HeckeL.EulerProduct (22s)
+warning: src/Lib/ClassField/HeckeL/EulerProduct.lean:281:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9125/9840] Built Lib.Shimura.Uniformisation.Frames (5.0s)
+✔ [9126/9840] Built Lib.GaloisRep.Hilbert90.TameDescent (27s)
+✔ [9128/9840] Built Lib.Shimura.AbelianScheme.KernelRing (13s)
+✔ [9129/9840] Built Lib.General.Analysis.FundamentalDomain (14s)
+✔ [9130/9840] Built Lib.Adelic.QuotientMeasure.IwasawaIntegration (15s)
+⚠ [9131/9840] Built Lib.PadicHodge.PeriodRings.CpIntegers (11s)
+warning: src/Lib/PadicHodge/PeriodRings/CpIntegers.lean:102:41: `Isometry.lipschitz` has been deprecated: Use `Isometry.lipschitzWith` instead
+✔ [9132/9840] Built Lib.ClassField.GaloisCohomology.DiscreteUnits (33s)
+✔ [9133/9840] Built Lib.ClassField.Places.CyclotomicCharacter (14s)
+✔ [9135/9840] Built Lib.Weil.Fock.FockVacuum (7.1s)
+✖ [9136/9840] Building Lib.DiscreteSeries.Haar.SkewCoordinates (5.9s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/Lib/DiscreteSeries/Haar/SkewCoordinates.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/DiscreteSeries/Haar/SkewCoordinates.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/DiscreteSeries/Haar/SkewCoordinates.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/DiscreteSeries/Haar/SkewCoordinates.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/DiscreteSeries/Haar/SkewCoordinates.setup.json --json
+error: src/Lib/DiscreteSeries/Haar/SkewCoordinates.lean:17:2: Unknown identifier `det_kronecker'`
+error: src/Lib/DiscreteSeries/Haar/SkewCoordinates.lean:15:70: unsolved goals
+n : Type u_2
+inst✝¹ : Fintype n
+m : Type u_1
+inst✝ : Fintype m
+P : Matrix m m ℂ
+Q : Matrix n n ℂ
+⊢ (Algebra.norm ℝ) (det ?m.172) = ‖P.det‖ ^ (2 * card n) * ‖Q.det‖ ^ (2 * card m)
+
+n : Type u_2
+inst✝¹ : Fintype n
+m : Type u_1
+inst✝ : Fintype m
+P : Matrix m m ℂ
+Q : Matrix n n ℂ
+⊢ Matrix (m × n) (m × n) ℂ
+
+n : Type u_2
+inst✝¹ : Fintype n
+m : Type u_1
+inst✝ : Fintype m
+P : Matrix m m ℂ
+Q : Matrix n n ℂ
+⊢ (toMatrix (stdBasis ℂ m n) (stdBasis ℂ m n)) (mulRightLinearMap m ℂ Q ∘ₗ mulLeftLinearMap n ℂ P) = ?m.172
+✔ [9137/9840] Built Lib.General.NumberTheory.ZeroSymmetry (5.3s)
+✔ [9138/9840] Built Lib.Cohomology.Etale.FilteredColimits (8.6s)
+✔ [9139/9840] Built Lib.General.Algebra.DisjointUnions (6.9s)
+✔ [9140/9840] Built Lib.Weil.Construction.OrthogonalSum (11s)
+✔ [9141/9840] Built New.Exchange.TriangleNorms (15s)
+✔ [9142/9840] Built Lib.General.Measure.HaarModulus (13s)
+✔ [9143/9840] Built Lib.General.Algebra.ZerosCostDegree (27s)
+⚠ [9144/9840] Built Lib.Adelic.Witt.FrameAction (30s)
+warning: src/Lib/Adelic/Witt/FrameAction.lean:131:95: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9145/9840] Built Lib.Analytic.Landau.PolarLandau (24s)
+✔ [9146/9840] Built Lib.Adelic.Unitary.SpaceGram (5.4s)
+⚠ [9147/9840] Built Lib.General.Groups.ArtinDefs (15s)
+warning: src/Lib/General/Groups/ArtinDefs.lean:42:39: `nhds_basis_clopen` has been deprecated: Use `nhds_basis_isClopen` instead
+
+Note: The updated constant has a different type:
+  ∀ {X : Type u_1} [inst : TopologicalSpace X] [ZeroDimensionalSpace X] (x : X),
+    (nhds x).HasBasis (fun s ↦ IsClopen s ∧ x ∈ s) _root_.id
+instead of
+  ∀ {X : Type u_1} [inst : TopologicalSpace X] [ZeroDimensionalSpace X] (x : X),
+    (nhds x).HasBasis (fun s ↦ x ∈ s ∧ IsClopen s) _root_.id
+✔ [9148/9840] Built Lib.Adelic.Adeles.LocalComponents (23s)
+✔ [9149/9840] Built Lib.ClassField.HeckeCharacter.CharacterDefs (6.7s)
+✔ [9150/9840] Built Lib.Adelic.Adeles.AdelicAbs (5.8s)
+✔ [9151/9840] Built Lib.Shimura.Uniformisation.ModuliPoint (5.3s)
+✔ [9152/9840] Built Lib.GaloisRep.Hilbert90.UnitaryHilbert90 (25s)
+⚠ [9155/9840] Built Lib.Adelic.Adeles.IdeleHilbert90 (33s)
+warning: src/Lib/Adelic/Adeles/IdeleHilbert90.lean:177:60: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9156/9840] Built Lib.Adelic.Adeles.RationalPoints (12s)
+✔ [9157/9840] Built Lib.General.Geometry.ConstantFunctions (22s)
+✔ [9158/9840] Built Lib.Adelic.QuotientMeasure.CocompactIntegrable (26s)
+✔ [9159/9840] Built Lib.PadicHodge.PeriodRings.Ainf (15s)
+✔ [9160/9840] Built Lib.Shimura.ComplexTheta.ThetaDimension (49s)
+✔ [9161/9840] Built Lib.ClassField.GaloisCohomology.CupProduct (8.8s)
+✔ [9163/9840] Built Lib.ClassField.Places.Places (11s)
+⚠ [9165/9840] Built Lib.Adelic.Cartan.ProjectiveModules (35s)
+warning: src/Lib/Adelic/Cartan/ProjectiveModules.lean:67:27: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/Adelic/Cartan/ProjectiveModules.lean:105:58: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9166/9840] Built Lib.Analytic.PolyaVinogradov.PolyaVinogradov (16s)
+✔ [9167/9840] Built Lib.Cohomology.Etale.BijectiveComparisons (14s)
+ℹ [9168/9840] Built Lib.Weil.Fock.FockAction (14s)
+info: src/Lib/Weil/Fock/FockAction.lean:49:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [9169/9840] Built Lib.General.Algebra.GeneralisedIndex (5.4s)
+ℹ [9170/9840] Built New.TwistedHecke.TwistingData (19s)
+info: src/New/TwistedHecke/TwistingData.lean:100:17: Try these:
+  [apply] [grind! .] for pattern: [@HPow.hPow #7 `[ℕ] _ _ #3 #2]
+  [apply] [grind! =>] for pattern: [@LE.le #7 _, @LE.le _ _ (@OfNat.ofNat _ `[1] _) #3, @HPow.hPow _ `[ℕ] _ _ #3 #2]
+✔ [9171/9840] Built Lib.Cyclotomic.Voronoi.StickelbergerInteger (106s)
+✔ [9172/9840] Built Lib.GLn.SchurModule.Nabla (18s)
+✔ [9173/9840] Built Lib.General.Topology.LocalDefs (5.1s)
+⚠ [9174/9840] Built New.Core.ModuleIndex (9.6s)
+warning: src/New/Core/ModuleIndex.lean:40:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9175/9840] Built Lib.General.Algebra.FittingDuality (27s)
+✖ [9176/9840] Building Lib.DiscreteSeries.Bruhat.EichlerMaps (15s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/Lib/DiscreteSeries/Bruhat/EichlerMaps.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/DiscreteSeries/Bruhat/EichlerMaps.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/DiscreteSeries/Bruhat/EichlerMaps.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/DiscreteSeries/Bruhat/EichlerMaps.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/DiscreteSeries/Bruhat/EichlerMaps.setup.json --json
+error: src/Lib/DiscreteSeries/Bruhat/EichlerMaps.lean:53:8: Unknown identifier `adjugate_fin_succ_eq_det_submatrix'`
+error: src/Lib/DiscreteSeries/Bruhat/EichlerMaps.lean:53:2: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    Z.adjugate 𝔰.top
+✔ [9177/9840] Built Lib.DiscreteSeries.Bruhat.FloorGroups (33s)
+✔ [9178/9840] Built Lib.General.LinearAlgebra.ElementOfMatrix (5.3s)
+⚠ [9179/9840] Built Lib.Weil.Construction.GaussSumSign (6.1s)
+warning: src/Lib/Weil/Construction/GaussSumSign.lean:18:40: `IsIntegral.exists_int_iff_exists_rat` has been deprecated: Use `IsIntegral.mem_range_ratCast_iff` instead
+✔ [9180/9840] Built New.Endgame.PrimeError (20s)
+⚠ [9185/9840] Built Lib.Adelic.Unitary.CongruenceLevel (41s)
+warning: src/Lib/Adelic/Unitary/CongruenceLevel.lean:51:55: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9186/9840] Built Lib.GaloisRep.BaseChange.OrbitClassSum (47s)
+⚠ [9187/9840] Built Lib.ClassField.Places.AdeleNorm (15s)
+warning: src/Lib/ClassField/Places/AdeleNorm.lean:106:4: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9188/9840] Built Lib.Adelic.Adeles.AdditiveCharBasic (7.1s)
+✔ [9189/9840] Built Lib.PadicComparison.Crystalline.CrystallineTests (5.5s)
+✔ [9190/9840] Built Lib.PadicHodge.PeriodRings.ThetaKernel (20s)
+✖ [9191/9840] Building Lib.CM.Sigma.SigmaFunction (24s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/Lib/CM/Sigma/SigmaFunction.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/CM/Sigma/SigmaFunction.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/CM/Sigma/SigmaFunction.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/CM/Sigma/SigmaFunction.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/CM/Sigma/SigmaFunction.setup.json --json
+error: src/Lib/CM/Sigma/SigmaFunction.lean:53:2: Unknown identifier `det_succ_column_zero'`
+error: src/Lib/CM/Sigma/SigmaFunction.lean:52:49: Type mismatch: After simplification, term
+  Basis.isUnit_det basisOneI L.basis
+ has type
+  ¬(basisOneI.toMatrix ⇑L.basis).det = 0
+but is expected to have type
+  ¬L.ω₁.re * L.ω₂.im + -(L.ω₁.im * L.ω₂.re) = 0
+warning: src/Lib/CM/Sigma/SigmaFunction.lean:130:32: This simp argument is unused:
+  image_pair
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Submodule.map_span, SetLike.ext_iff, Submodule.mem_span_pair, ← forall_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9193/9840] Built Lib.ClassField.Places.LocalFrobenius (14s)
+✔ [9198/9840] Built Lib.Analytic.DirichletTheta.MellinTheta (12s)
+ℹ [9199/9840] Built Lib.ClassField.GreenbergWiles.ExtendCharacter (33s)
+info: src/Lib/ClassField/GreenbergWiles/ExtendCharacter.lean:33:75: Try this:
+  [apply] ring_nf!
+  
+  The `ring!` tactic failed to close the goal. Use `ring_nf!` to obtain a normal form.
+    
+  Note that `ring!` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [9200/9840] Built Lib.Cohomology.Etale.Partitions (20s)
+warning: src/Lib/Cohomology/Etale/Partitions.lean:52:2: syntax 'Lean.Parser.Tactic.rwaAtLegacyLocation' has been deprecated: use `rw [...] at ... <;> assumption` instead
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9201/9840] Built Lib.Cohomology.Etale.AcyclicTests (31s)
+warning: src/Lib/Cohomology/Etale/AcyclicTests.lean:53:10: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/Cohomology/Etale/AcyclicTests.lean:52:70: macro 'Lean.Parser.Term.fun' (expanded from 'Lean.Parser.Term.anonymousCtor') produces deprecated syntax 'Mathlib.Tactic.Peel.peel': use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+ℹ [9202/9840] Built Lib.Weil.Fock.FockTensor (23s)
+info: src/Lib/Weil/Fock/FockTensor.lean:61:48: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [9203/9840] Built Lib.Cohomology.Hodge.CupProduct (37s)
+warning: src/Lib/Cohomology/Hodge/CupProduct.lean:130:42: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: src/Lib/Cohomology/Hodge/CupProduct.lean:184:71: Try this:
+  [apply] rfl
+✖ [9204/9840] Building Lib.GLn.SchurModule.Bordering (12s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/Lib/GLn/SchurModule/Bordering.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/GLn/SchurModule/Bordering.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/GLn/SchurModule/Bordering.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/GLn/SchurModule/Bordering.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/GLn/SchurModule/Bordering.setup.json --json
+error: src/Lib/GLn/SchurModule/Bordering.lean:104:52: Unknown identifier `det_succ_row'`
+error: src/Lib/GLn/SchurModule/Bordering.lean:104:52: Unknown identifier `det_succ_row'`
+error: src/Lib/GLn/SchurModule/Bordering.lean:104:52: Unknown identifier `det_succ_row'`
+error: src/Lib/GLn/SchurModule/Bordering.lean:104:52: Unknown identifier `det_succ_row'`
+error: src/Lib/GLn/SchurModule/Bordering.lean:104:92: Tactic `rfl` failed: equality lhs
+  ∑ x_1,
+    ↑↑(Equiv.Perm.sign x_1) *
+      ∏ x_2,
+        (sumAlgEquiv R ℕ ({ b // ¬b = x } × ℕ))
+          (X
+            (optionProdEquiv
+              (if h : k j ≤ ↑(x_1 x_2) then none
+                else Option.some ⟨if h : ↑(x_1 x_2) < k j then ↑↑(I j ⟨↑(x_1 x_2), ⋯⟩) else x, ⋯⟩,
+                ↑x_2)))
+is not definitionally equal to rhs
+  ∑ x_1,
+    X ↑x_1 *
+      ((∑ x_2, ↑↑(Equiv.Perm.sign x_2) * ∏ x_3, C (X (↑(I j (x_2 x_3)), ↑(x_1.succAbove x_3)))) * (-1) ^ (k j + ↑x_1))
+
+case e'_3
+Φ J m : Type
+inst✝ : Fintype J
+c : m → Φ
+τ : J → Φ
+x : m
+S : ℕ → Finset J
+e : J → ℕ := fun j ↦ if ∀ (i : ℕ), j ∉ S i then 0 else 1
+k : J → ℕ
+h✝ :
+  ∀ (x_1 : ℕ),
+    S x_1 ⊆
+      {x ∈ {x_2 | τ x_2 = c x} | x_1 < (fun x ↦ k x + e x) x} \
+        {x ∈ {x_2 | τ x_2 = c x} | x_1 + 1 < (fun x ↦ k x + e x) x}
+K : ∀ (j : J), (fun x ↦ k x + e x) j = k j + e j
+a : ∀ (x : ℕ), #(S x) = (∑ j, fun₀ | k j => e j) x
+H :
+  ∀ (i : ℕ),
+    (∑ j, fun₀ | k j => e j) i ≤
+      #({x ∈ {x_1 | τ x_1 = c x} | i < (fun x ↦ k x + e x) x}) -
+        #({x ∈ {x_1 | τ x_1 = c x} | i + 1 < (fun x ↦ k x + e x) x})
+I : ColouredTableau (c ∘ Subtype.val) τ k
+R : Type
+x✝ : CommRing R
+j : J
+h : e j = 0 + 1
+⊢ ∑ x_1,
+      ↑↑(Equiv.Perm.sign x_1) *
+        ∏ x_2,
+          (sumAlgEquiv R ℕ ({ b // ¬b = x } × ℕ))
+            (X
+              (optionProdEquiv
+                (if h : k j ≤ ↑(x_1 x_2) then none
+                  else Option.some ⟨if h : ↑(x_1 x_2) < k j then ↑↑(I j ⟨↑(x_1 x_2), ⋯⟩) else x, ⋯⟩,
+                  ↑x_2))) =
+    ∑ x_1,
+      X ↑x_1 *
+        ((∑ x_2, ↑↑(Equiv.Perm.sign x_2) * ∏ x_3, C (X (↑(I j (x_2 x_3)), ↑(x_1.succAbove x_3)))) * (-1) ^ (k j + ↑x_1))
+error: src/Lib/GLn/SchurModule/Bordering.lean:113:35: Unknown identifier `det_succ_row'`
+error: src/Lib/GLn/SchurModule/Bordering.lean:108:58: unsolved goals
+l : ℕ →₀ ℕ
+N : ℕ
+A : Antitone ⇑l
+i : Fin (N + 1)
+x : Fin (N + 1) → ℂ
+this : ∀ ⦃b : ℕ⦄, N + 1 ≤ b → l b ≤ l (N + 1)
+⊢ (if l (N + 1) = 0 then
+      det fun x_1 ↦
+        vecCons (of (fun i j ↦ x i ^ (l ↑j.rev + ↑j)) x_1 0) fun x_2 ↦
+          (x x_1 - x i) *
+            ∑ i_1 ∈ Ico (l ↑x_2.castSucc.rev + ↑x_2.castSucc) (l ↑x_2.succ.rev + ↑x_2.succ),
+              x x_1 ^ i_1 * x i ^ (l ↑x_2.succ.rev + ↑x_2.succ - 1 - i_1)
+    else 0) =
+    ((-1) ^ ↑i * ∏ a, (x (i.succAbove a) - x i)) *
+      ∑ γ ∈ Icc 0 (l - comapDomain Nat.succ l ⋯), x i ^ Finsupp.degree γ * alternant (x ∘ i.succAbove) (⇑l - ⇑γ)
+✔ [9205/9840] Built Lib.General.NumberTheory.LocalProduct (8.1s)
+⚠ [9206/9840] Built New.TwistedHecke.DeepFormCost (35s)
+warning: src/New/TwistedHecke/DeepFormCost.lean:70:22: This simp argument is unused:
+  coeff_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [polyOfCoeffs, ι, prod_fintype, prod_ite, ← map_pow, ← map_prod, coeff_prod_X_pow] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9207/9840] Built Lib.General.NumberTheory.StableLattice (32s)
+✔ [9208/9840] Built Lib.Adelic.Poincare.BesselSubgroup (11s)
+✔ [9209/9840] Built Lib.General.Algebra.InertResidue (7.2s)
+✖ [9219/9840] Building New.RealPlace.Size (40s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/New/RealPlace/Size.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/New/RealPlace/Size.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/New/RealPlace/Size.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/New/RealPlace/Size.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/New/RealPlace/Size.setup.json --json
+error: src/New/RealPlace/Size.lean:87:2: Unknown identifier `det_succ_row_zero'`
+⚠ [9220/9840] Built Lib.General.NumberTheory.UpsilonValues (16s)
+warning: src/Lib/General/NumberTheory/UpsilonValues.lean:60:18: `multiplicity_eq_one_of_not_finiteMultiplicity` does not have the `[simp]` attribute
+✔ [9221/9840] Built Lib.General.Groups.CyclicSubrep (8.9s)
+⚠ [9222/9840] Built New.Data.Different (26s)
+info: src/New/Data/Different.lean:158:64: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: src/New/Data/Different.lean:342:18: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9223/9840] Built Lib.ClassField.HeckeCharacter.CharacterLevels (9.6s)
+✔ [9226/9840] Built Lib.GaloisRep.BaseChange.BaseChangePlaces (13s)
+✔ [9227/9840] Built Lib.Adelic.Adeles.AdeleSelfDual (7.1s)
+✔ [9229/9840] Built Lib.PadicComparison.Descent.ReductionModP (21s)
+✔ [9232/9840] Built Lib.ClassField.Places.LocalExtension (15s)
+✔ [9237/9840] Built Lib.PadicHodge.PeriodRings.AmaxStructure (37s)
+✔ [9238/9840] Built Lib.Cohomology.Etale.ClosedClasses (6.7s)
+✔ [9239/9840] Built Lib.Cohomology.Etale.Relations (8.2s)
+✔ [9240/9840] Built Lib.Cohomology.Etale.ContinuityAtlas (16s)
+✔ [9241/9840] Built Lib.Analytic.Primes.AuxiliaryPrimes (39s)
+ℹ [9251/9840] Built Lib.Weil.Fock.MixedFockModel (28s)
+info: src/Lib/Weil/Fock/MixedFockModel.lean:37:16: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: src/Lib/Weil/Fock/MixedFockModel.lean:113:47: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: src/Lib/Weil/Fock/MixedFockModel.lean:147:38: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [9267/9840] Built New.TwistedHecke.ClassMeans (40s)
+warning: src/New/TwistedHecke/ClassMeans.lean:99:36: This simp argument is unused:
+  ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Y, apply_ite, a.2 _]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9269/9840] Built Lib.LocalGL.Iwahori.IwahoriConjugation (17s)
+✔ [9270/9840] Built Lib.Weil.Construction.AdelicHeisenberg (5.1s)
+✔ [9273/9840] Built Lib.Adelic.Adeles.MatrixApprox (7.0s)
+⚠ [9274/9840] Built Lib.General.Algebra.TensorCohomology (17s)
+warning: src/Lib/General/Algebra/TensorCohomology.lean:50:12: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+✔ [9279/9840] Built Lib.Adelic.Adeles.OneSidedPoisson (26s)
+✔ [9280/9840] Built Lib.ClassField.Places.UnramifiedCharacters (9.9s)
+✔ [9281/9840] Built Lib.PadicHodge.PeriodRings.BdRPlus (12s)
+✔ [9282/9840] Built Lib.Cohomology.ProperBaseChange.KummerLine (37s)
+⚠ [9283/9840] Built Lib.General.Geometry.OpenSubfunctors (8.5s)
+warning: src/Lib/General/Geometry/OpenSubfunctors.lean:113:33: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/General/Geometry/OpenSubfunctors.lean:137:41: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9286/9840] Built Lib.Cohomology.Etale.RelativeChains (19s)
+⚠ [9287/9840] Built Lib.Analytic.QuadraticTwist.ZeroFreeTwist (24s)
+warning: src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:67:34: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:80:30: `Nat.sq_mul_squarefree` has been deprecated: Use `exists_sq_mul_squarefree` instead, which binds the witnesses in the order in which they appear.
+warning: src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:126:70: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [9318/9840] Built Lib.Weil.MixedModel.RapidSections (29s)
+info: src/Lib/Weil/MixedModel/RapidSections.lean:75:71: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [9322/9840] Built Lib.Weil.Construction.FiniteHeisenberg (6.2s)
+✔ [9328/9840] Built New.TwistedHecke.RootLemma (43s)
+✔ [9330/9840] Built Lib.Cohomology.Etale.ConnectedComponents (30s)
+✔ [9331/9840] Built Lib.ClassField.HeckeCharacter.CharacterConjugates (25s)
+✔ [9332/9840] Built Lib.ClassField.GaloisCohomology.SylowReduction (20s)
+⚠ [9333/9840] Built Lib.ClassField.Places.PadicDecomposition (19s)
+info: src/Lib/ClassField/Places/PadicDecomposition.lean:56:67: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: src/Lib/ClassField/Places/PadicDecomposition.lean:108:79: `Topology.IsInducing.topologicalGroup` has been deprecated: Use `Topology.IsInducing.isTopologicalGroup` instead
+⚠ [9334/9840] Built Lib.PadicHodge.PeriodRings.BdR (30s)
+warning: src/Lib/PadicHodge/PeriodRings/BdR.lean:131:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9336/9840] Built Lib.Cohomology.ProperBaseChange.SubringSplitting (29s)
+warning: src/Lib/Cohomology/ProperBaseChange/SubringSplitting.lean:39:10: macro 'Lean.Parser.Term.paren' produces deprecated syntax 'Mathlib.Tactic.Peel.peel': use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9353/9840] Built Lib.Cohomology.Etale.GluingWithSupports (18s)
+✔ [9361/9840] Built New.Endgame.OneSidedCriterion (18s)
+✔ [9362/9840] Built Lib.Weil.Construction.FiniteVacuum (8.7s)
+ℹ [9364/9840] Built New.TwistedHecke.FrobeniusFactors (46s)
+info: src/New/TwistedHecke/FrobeniusFactors.lean:130:33: Try this:
+  [apply] field_simp
+✔ [9365/9840] Built Lib.Cohomology.ProperBaseChange.ValuativeDensity (74s)
+✔ [9366/9840] Built Lib.ClassField.GaloisCohomology.CyclicNorm (37s)
+✔ [9367/9840] Built Lib.ClassField.Places.TameInertia (12s)
+✔ [9368/9840] Built Lib.ClassField.Places.FrobeniusOnRoots (4.9s)
+✔ [9371/9840] Built Lib.PadicHodge.Crystalline.Defs (13s)
+✔ [9404/9840] Built Lib.General.Geometry.EtaleCharts (20s)
+✔ [9405/9840] Built Lib.Weil.MixedModel.AdelicSum (33s)
+✔ [9406/9840] Built Lib.PadicComparison.Completion.RootSystems (40s)
+⚠ [9407/9840] Built Lib.PadicComparison.Descent.TestCover (25s)
+warning: src/Lib/PadicComparison/Descent/TestCover.lean:105:60: `CategoryTheory.Limits.Sigma.ι_desc` has been deprecated: Use `CategoryTheory.Limits.Sigma.ι_comp_desc` instead
+
+Hint: Replace the deprecated name:
+  Sigma.ι_c̲o̲m̲p̲_̲desc
+warning: src/Lib/PadicComparison/Descent/TestCover.lean:105:60: `CategoryTheory.Limits.Sigma.ι_desc` has been deprecated: Use `CategoryTheory.Limits.Sigma.ι_comp_desc` instead
+
+Hint: Replace the deprecated name:
+  Sigma.ι_c̲o̲m̲p̲_̲desc
+✔ [9408/9840] Built Lib.ClassField.Places.CyclotomicRamification (6.1s)
+✔ [9425/9840] Built Lib.Cohomology.Etale.ProperFunctors (22s)
+✔ [9434/9840] Built Lib.ClassField.Places.DecompositionLocal (18s)
+✔ [9439/9840] Built Lib.Cohomology.PointClass.LocusEquations (16s)
+✔ [9440/9840] Built Lib.Adelic.Adeles.ExtensionByZero (6.7s)
+✔ [9441/9840] Built Lib.PadicComparison.Crystalline.TestGenericFibre (17s)
+✔ [9442/9840] Built Lib.Cohomology.Hodge.HodgeSite (41s)
+✔ [9451/9840] Built Lib.PadicComparison.Descent.VDescent (50s)
+✔ [9465/9840] Built Lib.PadicHodge.TateSen.NearOne (40s)
+✔ [9466/9840] Built Lib.ClassField.LocalDuality.RealPlaceSymbols (33s)
+✔ [9474/9840] Built Lib.Cohomology.ProperBaseChange.ProperBaseChange (47s)
+⚠ [9478/9840] Built Lib.Cohomology.WoodsHole.IsolatedCoincidences (13s)
+warning: src/Lib/Cohomology/WoodsHole/IsolatedCoincidences.lean:35:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9479/9840] Built Lib.PadicComparison.HodgeTate.GenericFibreTests (45s)
+✔ [9487/9840] Built Lib.PadicComparison.Crystalline.PeriodLifting (58s)
+✔ [9495/9840] Built Lib.PadicHodge.TateSen.DeRhamFiltration (11s)
+⚠ [9496/9840] Built Lib.ClassField.Local.ArtinMapAtPlace (31s)
+warning: src/Lib/ClassField/Local/ArtinMapAtPlace.lean:272:50: This simp argument is unused:
+  exp_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [-inv_exp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9503/9840] Built Lib.General.Geometry.ProperSchemes (8.2s)
+warning: src/Lib/General/Geometry/ProperSchemes.lean:39:40: This simp argument is unused:
+  lift_fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [prod.hom_ext_iff, lift_snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lib/General/Geometry/ProperSchemes.lean:39:50: This simp argument is unused:
+  lift_snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [prod.hom_ext_iff, lift_fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9504/9840] Built Lib.Cohomology.Duality.Contraction (70s)
+warning: src/Lib/Cohomology/Duality/Contraction.lean:226:40: `CategoryTheory.CategoryOfElements.π` has been deprecated: Use `CategoryTheory.Functor.Elements.π` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.π` to `Functor.Elements.π x`).
+
+Hint: Replace the deprecated name:
+  F̲u̲n̲c̲t̲o̲r̲.̲E̲l̲e̲m̲e̲n̲t̲s̲.̲π
+warning: src/Lib/Cohomology/Duality/Contraction.lean:390:36: `CategoryTheory.CategoryOfElements.π` has been deprecated: Use `CategoryTheory.Functor.Elements.π` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.π` to `Functor.Elements.π x`).
+
+Hint: Replace the deprecated name:
+  F̲u̲n̲c̲t̲o̲r̲.̲E̲l̲e̲m̲e̲n̲t̲s̲.̲π
+warning: src/Lib/Cohomology/Duality/Contraction.lean:387:11: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/Cohomology/Duality/Contraction.lean:422:5: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/Cohomology/Duality/Contraction.lean:429:15: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/Cohomology/Duality/Contraction.lean:487:23: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9510/9840] Built Lib.PadicComparison.Descent.AlmostAcyclic (6.0s)
+warning: src/Lib/PadicComparison/Descent/AlmostAcyclic.lean:27:59: syntax 'Lean.Parser.Tactic.rwaAtLegacyLocation' has been deprecated: use `rw [...] at ... <;> assumption` instead
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9515/9840] Built Lib.PadicHodge.PeriodRings.FundamentalKernel (8.1s)
+✔ [9517/9840] Built Lib.Cohomology.Etale.EllAdicCohomology (19s)
+✔ [9518/9840] Built Lib.ClassField.Places.SelmerDefs (4.8s)
+✔ [9519/9840] Built Lib.General.Geometry.ProperAtlas (8.5s)
+✔ [9523/9840] Built Lib.PadicHodge.WachKisin.HodgeFrame (47s)
+✔ [9524/9840] Built Lib.Cohomology.ProperBaseChange.FieldExtension (27s)
+⚠ [9531/9840] Built Lib.PadicComparison.HodgeTate.HodgeTatePairs (62s)
+warning: src/Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:81:26: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9534/9840] Built Lib.Cohomology.ProjectiveLine.LineChernClass (65s)
+warning: src/Lib/Cohomology/ProjectiveLine/LineChernClass.lean:138:6: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+✔ [9535/9840] Built Lib.General.NumberTheory.Valuation (9.3s)
+✔ [9536/9840] Built Lib.General.Geometry.ChartedSchemes (4.1s)
+✔ [9537/9840] Built New.Selmer.BlocksAndCocycles (14s)
+✔ [9538/9840] Built Lib.Cohomology.PointClass.HomogeneousCoords (34s)
+✔ [9540/9840] Built Lib.PadicHodge.WachKisin.ChartScalars (35s)
+⚠ [9541/9840] Built Lib.PadicHodge.Crystalline.HodgeTateFrame (22s)
+warning: src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean:86:89: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean:86:89: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9542/9840] Built Lib.PadicComparison.Primitive.TiltedTheory (26s)
+warning: src/Lib/PadicComparison/Primitive/TiltedTheory.lean:66:4: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/PadicComparison/Primitive/TiltedTheory.lean:75:50: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9553/9840] Built Lib.Cohomology.ProjectiveLine.PerfectLine (34s)
+✔ [9557/9840] Built Lib.Cohomology.ProperBaseChange.PointwiseTests (14s)
+✔ [9558/9840] Built Lib.PadicComparison.HodgeTate.HodgeTateMap (61s)
+⚠ [9559/9840] Built Lib.PadicComparison.Duality.MovingKernel (24s)
+warning: src/Lib/PadicComparison/Duality/MovingKernel.lean:65:15: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/PadicComparison/Duality/MovingKernel.lean:65:15: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9560/9840] Built Lib.General.Groups.ResidualIrreducibility (18s)
+✔ [9561/9840] Built New.Selmer.RootsOfUnityPoints (45s)
+✔ [9562/9840] Built Lib.Cohomology.Hodge.DepthVanishing (28s)
+✔ [9563/9840] Built Lib.PadicComparison.Crystalline.CrystallineEtale (31s)
+✔ [9564/9840] Built Lib.PadicHodge.WachKisin.PeriodMatrixBasis (28s)
+✔ [9565/9840] Built Lib.GaloisRep.HodgeTateCocharacter.HodgeTateCocharacter (7.3s)
+✔ [9574/9840] Built Lib.PadicHodge.Limit.LimitDefs (4.5s)
+✔ [9587/9840] Built Lib.Cohomology.Kunneth.LerayHirschBasis (23s)
+✔ [9588/9840] Built Lib.PadicComparison.HodgeTate.GaloisTwist (43s)
+✔ [9589/9840] Built Lib.PadicComparison.Primitive.PrimitivePeriods (101s)
+✔ [9590/9840] Built Lib.PadicComparison.Duality.IntegrationOverLine (36s)
+✔ [9591/9840] Built Lib.PadicComparison.ToricTower.CrystallineLines (34s)
+✔ [9592/9840] Built Lib.Cohomology.Hodge.Kunneth (39s)
+✔ [9609/9840] Built Lib.PadicHodge.Crystalline.Jumps (33s)
+✔ [9618/9840] Built Lib.PadicHodge.WachKisin.PeriodMatrixFrame (38s)
+✔ [9619/9840] Built Lib.PadicComparison.HodgeTate.GaloisWeight (68s)
+⚠ [9620/9840] Built Lib.Cohomology.ProjectiveLine.NormalizationPullback (112s)
+warning: src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:503:22: macro 'Lean.Parser.Term.paren' (expanded from 'lemma') produces deprecated syntax 'Mathlib.Tactic.Peel.peel': use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✖ [9622/9840] Building Lib.Cohomology.Hodge.GrothendieckSymbol (36s)
+trace: .> LEAN_PATH=/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean /tmp/compact-subtractive-ivqaz60h/lean-4.35.0-linux/bin/lean --tstack=400000 /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean -o /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/Cohomology/Hodge/GrothendieckSymbol.olean -i /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/lib/lean/Lib/Cohomology/Hodge/GrothendieckSymbol.ilean -c /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/Cohomology/Hodge/GrothendieckSymbol.c --setup /tmp/compact-subtractive-ivqaz60h/grh/grh-compact/.lake/build/ir/Lib/Cohomology/Hodge/GrothendieckSymbol.setup.json --json
+error: src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean:42:29: Unknown identifier `det_succ_column'`
+error: src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean:42:22: Type mismatch: After simplification, term
+  det_updateCol_sum t i f
+ has type
+  (t.updateCol i fun k_1 ↦ 1).det = f i * t.det
+but is expected to have type
+  ((fun i_1 ↦ (-1) ^ (↑i_1 + ↑i)) ⬝ᵥ fun i_1 ↦ (t.submatrix i_1.succAbove i.succAbove).det) = f i * t.det
+✔ [9636/9840] Built Lib.PadicHodge.BlochKato.CocycleContinuity (17s)
+✔ [9658/9840] Built Lib.Cohomology.SmoothBaseChange.SmoothBaseChange (30s)
+✔ [9741/9840] Built Lib.PadicComparison.Crystalline.CrystallineClasses (145s)
+✔ [9792/9840] Built Lib.PadicComparison.Primitive.PrimitiveComparison (35s)
+Some required targets logged failures:
+- Lib.General.Combinatorics.Average
+- Lib.Shimura.ThetaModuli.CutOutIdeals
+- New.TwistedHecke.InterlacingCone
+- Lib.Weil.DualPair.Kronecker
+- Lib.DiscreteSeries.Haar.SkewCoordinates
+- Lib.DiscreteSeries.Bruhat.EichlerMaps
+- Lib.CM.Sigma.SigmaFunction
+- Lib.GLn.SchurModule.Bordering
+- New.RealPlace.Size
+- Lib.Cohomology.Hodge.GrothendieckSymbol
+error: build failed

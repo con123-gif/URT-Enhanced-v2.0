@@ -1,0 +1,51 @@
+[
+  {
+    "path": "Lib/General/LinearAlgebra/Base.lean",
+    "declaration": "det_vandermonde_ne_zero_iff",
+    "physical_lines": 2,
+    "code_lines": 2,
+    "deleted_sha256": "62ca35114e6912b46317b27f94a30b9140be9fc59eabc69030666af0b620fa44"
+  },
+  {
+    "path": "Lib/General/LinearAlgebra/Base.lean",
+    "declaration": "adjugate_fin_succ_eq_det_submatrix",
+    "physical_lines": 2,
+    "code_lines": 2,
+    "deleted_sha256": "80684f47e51d25304fdb0ff53b6e0ead45896e2855f4221697bf8b1299f72560"
+  },
+  {
+    "path": "Lib/General/LinearAlgebra/Base.lean",
+    "declaration": "det_succ_column_zero",
+    "physical_lines": 2,
+    "code_lines": 2,
+    "deleted_sha256": "0618d6a4f50731a0a207fea54fbe3a09f4ccfed98a7a378de501e435ad2449bb"
+  },
+  {
+    "path": "Lib/General/LinearAlgebra/Base.lean",
+    "declaration": "det_succ_row_zero",
+    "physical_lines": 2,
+    "code_lines": 2,
+    "deleted_sha256": "cea6d26d5dd214c8e5fa7d0233da880c500bc8cb8bb641a343f1b01990e81915"
+  },
+  {
+    "path": "Lib/General/LinearAlgebra/Base.lean",
+    "declaration": "det_succ_column",
+    "physical_lines": 2,
+    "code_lines": 2,
+    "deleted_sha256": "f99a630b985b0c05da0737d3de11101abb4d9c888bba373fb281b25f71be408d"
+  },
+  {
+    "path": "Lib/General/LinearAlgebra/Base.lean",
+    "declaration": "det_succ_row",
+    "physical_lines": 2,
+    "code_lines": 2,
+    "deleted_sha256": "b17427d6822e39fe9c46f58a6ff2a9c59a5b09733b765ab323eb6a881b3dd7c7"
+  },
+  {
+    "path": "Lib/General/LinearAlgebra/Base.lean",
+    "declaration": "det_kronecker",
+    "physical_lines": 2,
+    "code_lines": 2,
+    "deleted_sha256": "9da8ba08a31416a433c3a89a253ea928fdf4dd76e07e488e9efc2984b2074c9e"
+  }
+]

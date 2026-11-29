@@ -1,0 +1,13 @@
+SUBTRACTIVE_SELF_TEST_OK
+Traceback (most recent call last):
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py", line 261, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py", line 243, in main
+    run("fresh_pruned_build",["lake","build","+Main:olean"],root,15600)
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py", line 200, in run
+    need(r["returncode"]==0,"first failed phase "+label)
+  File "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py", line 39, in need
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: first failed phase fresh_pruned_build

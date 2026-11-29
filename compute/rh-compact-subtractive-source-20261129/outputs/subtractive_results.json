@@ -1,0 +1,71 @@
+{
+  "pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "same_five_theorems": [
+    "riemannHypothesis",
+    "riemannZeta_eq_zero_re",
+    "LFunction_ne_zero_of_half_lt_re",
+    "LFunction_eq_zero_re",
+    "LFunction_eq_zero_re_of_isPrimitive"
+  ],
+  "verified_net_reduction": false,
+  "steps": {
+    "source_init": {
+      "returncode": 0,
+      "seconds": 0.01,
+      "log": "source_init.log"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "seconds": 1.92,
+      "log": "source_fetch.log"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "seconds": 0.26,
+      "log": "source_checkout.log"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "seconds": 2.92,
+      "log": "lean_download.log"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "seconds": 5.53,
+      "log": "lean_extract.log"
+    },
+    "lean_version": {
+      "returncode": 0,
+      "seconds": 0.07,
+      "log": "lean_version.log"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "seconds": 69.89,
+      "log": "mathlib_cache.log"
+    },
+    "fresh_pruned_build": {
+      "returncode": 1,
+      "seconds": 2853.41,
+      "log": "fresh_pruned_build.log"
+    }
+  },
+  "human_assembly_verified": false,
+  "before": {
+    "files": 794,
+    "physical": 112827,
+    "nonblank": 95030,
+    "code": 76149
+  },
+  "candidate_after": {
+    "files": 794,
+    "physical": 112813,
+    "nonblank": 95016,
+    "code": 76135
+  },
+  "removed_declarations": 7,
+  "candidate_code_lines_saved": 14,
+  "candidate_zip_sha256": "97723e79f7b63e5a094529badb3e01650a06f5c887d6fe1ff5c313a6fa3bc5db",
+  "failure": "first failed phase fresh_pruned_build"
+}

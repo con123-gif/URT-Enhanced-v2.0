@@ -1,0 +1,87 @@
+{
+  "status": "error",
+  "detail": "RuntimeError: first failed phase fresh_pruned_build",
+  "returncode": 1,
+  "wall_s": 2956.15,
+  "tail": "SUBTRACTIVE_SELF_TEST_OK\nTraceback (most recent call last):\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py\", line 261, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py\", line 243, in main\n    run(\"fresh_pruned_build\",[\"lake\",\"build\",\"+Main:olean\"],root,15600)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py\", line 200, in run\n    need(r[\"returncode\"]==0,\"first failed phase \"+label)\n  File \"/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py\", line 39, in need\n    if not ok: raise RuntimeError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: first failed phase fresh_pruned_build\n",
+  "id": "rh-compact-subtractive-source-20261129",
+  "question": "User demands actual net Lean reduction. Use the original compact pinned 794-file source, not RUN132 overlay. Count exact before and after with identical code-line rules; physically delete conservative unused untagged proof declarations, retain all five original theorem statements and root source blobs, export candidate patch and source ZIP. Fresh build from reduced source with pinned Mathlib only, all five standard axiom probes and complete constructor-inclusive closure. No success without actual net reduction and native verification.",
+  "requested_by": "User-directed subtractive compression, interactive integration",
+  "claim": "independent",
+  "run": "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py --out {out}",
+  "utc": "2026-11-29T19:49:03Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "c8c56fb8fbf7413cacc69dc09dd8337254cd1044",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46298252918",
+  "outputs_committed": [
+    {
+      "path": "candidate_source.zip",
+      "bytes": 3245262,
+      "sha256": "97723e79f7b63e5a094529badb3e01650a06f5c887d6fe1ff5c313a6fa3bc5db"
+    },
+    {
+      "path": "fresh_pruned_build.log",
+      "bytes": 65817,
+      "sha256": "edca27a2bb1d24fc753d049ffa65a1e9271494fec3c4f156b409ee262f15d354"
+    },
+    {
+      "path": "lean_download.log",
+      "bytes": 860,
+      "sha256": "3e2710d5c0f0867c141a2ac8f309fa7fc4ec5c2f880f5b634248b10ea6e5ce27"
+    },
+    {
+      "path": "lean_extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean_version.log",
+      "bytes": 106,
+      "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    },
+    {
+      "path": "mathlib_cache.log",
+      "bytes": 8070,
+      "sha256": "2cc91bc5bb9deabcd22b6d35e1ac20871801d77b54c156fd44e82a2dd2a64e70"
+    },
+    {
+      "path": "removed_declarations.json",
+      "bytes": 1667,
+      "sha256": "cbff9f30f5fc1ce2f616c91ec9c44e68f0336f598bb6fc54e7badd96ff3fa903"
+    },
+    {
+      "path": "source_checkout.log",
+      "bytes": 41,
+      "sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    {
+      "path": "source_fetch.log",
+      "bytes": 117,
+      "sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    {
+      "path": "source_init.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "subtractive.patch",
+      "bytes": 2210,
+      "sha256": "a3914a1e6e1705cee8be664db37a811d32e4d2379dbd7b54fa8c59a5cf65be7b"
+    },
+    {
+      "path": "subtractive_results.json",
+      "bytes": 1702,
+      "sha256": "294486743552bde3718edde2f87cb2f9750b9d9de16345ab031161e0c3641803"
+    }
+  ],
+  "outputs_artifact_only": []
+}

@@ -1,0 +1,30 @@
+diff --git a/grh-compact/src/Lib/General/LinearAlgebra/Base.lean b/grh-compact/src/Lib/General/LinearAlgebra/Base.lean
+index 1995055..eb2d017 100644
+--- a/grh-compact/src/Lib/General/LinearAlgebra/Base.lean
++++ b/grh-compact/src/Lib/General/LinearAlgebra/Base.lean
+@@ -129,8 +129,6 @@ variable [CommRing R] [Fintype m] [Fintype n] (A : Matrix m m R) (D : Matrix n n
+   A.charpoly * D.charpoly := by convert A.charpoly_fromBlocks_zero₂₁ ..
+ lemma inv_fromBlocks_zero₂₁_of_isUnit_iff' B (h : IsUnit A ↔ IsUnit D) : (fromBlocks A B 0 D)⁻¹ =
+   fromBlocks A⁻¹ (-(A⁻¹ * B * D⁻¹)) 0 D⁻¹ := by convert A.inv_fromBlocks_zero₂₁_of_isUnit_iff B D h
+-lemma det_kronecker' : (A ⊗ₖ D).det = A.det ^ Fintype.card n * D.det ^ Fintype.card m := by
+-  convert A.det_kronecker D
+ lemma twoBlockTriangular_det₀ p [DecidablePred p] (h : ∀ i, ¬p i → ∀ j, p j → A i j = 0) :
+     A.det = (A.toSquareBlockProp p).det * (A.toSquareBlockProp (¬p ·)).det := by
+   convert A.twoBlockTriangular_det p h
+@@ -140,16 +138,4 @@ variable {A D}
+ @[simp] lemma isUnit_fromBlocks_zero₁₂' {C} : IsUnit (fromBlocks A 0 C D) ↔ IsUnit A ∧ IsUnit D :=
+   by convert Matrix.isUnit_fromBlocks_zero₁₂
+ variable {k : ℕ} (A : Matrix (Fin k.succ) (Fin k.succ) R)
+-lemma det_succ_row' i : A.det = ∑ j, (-1) ^ (i.1 + j.1) * A i j *
+-  (A.submatrix i.succAbove j.succAbove).det := by convert A.det_succ_row i
+-lemma det_succ_column' j : A.det = ∑ i, (-1) ^ (i.1 + j.1) * A i j *
+-  (A.submatrix i.succAbove j.succAbove).det := by convert A.det_succ_column j
+-lemma det_succ_row_zero' : A.det = ∑ j, (-1) ^ j.1 * A 0 j *
+-  (A.submatrix .succ j.succAbove).det := by convert A.det_succ_row_zero
+-lemma det_succ_column_zero' : A.det = ∑ i, (-1) ^ i.1 * A i 0 *
+-  (A.submatrix i.succAbove .succ).det := by convert A.det_succ_column_zero
+-lemma adjugate_fin_succ_eq_det_submatrix' i j : A.adjugate i j = (-1) ^ (j.1 + i) * (A.submatrix
+-  j.succAbove i.succAbove).det := by convert A.adjugate_fin_succ_eq_det_submatrix ..
+-lemma det_vandermonde_ne_zero_iff' [IsDomain R] {v : Fin k → R} : (vandermonde v).det ≠ 0 ↔
+-  v.Injective := by convert Matrix.det_vandermonde_ne_zero_iff (v := v)
+ 
