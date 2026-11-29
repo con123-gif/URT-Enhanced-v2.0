@@ -1,0 +1,74 @@
+{
+  "scope": "RUN92 A1 six-caller transport from verified jet split",
+  "native_verified": true,
+  "graph_and_prune_complete": true,
+  "full_RH_replay": false,
+  "stages": {
+    "artifact_download": {
+      "returncode": 0,
+      "log": "artifact_download.log",
+      "log_sha256": "4c47f3866c4ffef68b0e95a97512940dd85a6d3cfd2de91cfd8342384b449d90"
+    },
+    "intake": {
+      "returncode": 0,
+      "log": "intake.log",
+      "log_sha256": "4cc6f593e9983c62c7e3c722b9def3da5f6ebdc12c9858e7f509808bae455b9c"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log": "lean_download.log",
+      "log_sha256": "c849fdf5fb3ae933d383a07e0676430e62d20b36ddcb982b7c5a13a339e6136a"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log": "lean_extract.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log": "source_init.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log": "source_fetch.log",
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log": "source_checkout.log",
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log": "mathlib_cache.log",
+      "log_sha256": "74a2f5a5970e4504e2a63a32b79c9b96f3a6e39d016e581e4b238aa55309bf28"
+    },
+    "restore_original_cache": {
+      "returncode": 0,
+      "log": "restore_original_cache.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fetch_verified_jet": {
+      "returncode": 0,
+      "log": "fetch_verified_jet.log",
+      "log_sha256": "65da3693e3738aa36ad722568d7ebf9a5e36769b72b9c49ade40647028d12768"
+    },
+    "transport_compile": {
+      "returncode": 0,
+      "log": "transport_compile.log",
+      "log_sha256": "9159f149920b0ec0ceece19ad1e68dd2bd8fe044840de902464d4dc5cf79443f"
+    },
+    "caller_graph_export": {
+      "returncode": 0,
+      "log": "caller_graph_export.log",
+      "log_sha256": "4dcd3d61502ad7930bd57c3dea3b690a6f513174826e311264c22dda32716e99"
+    },
+    "caller_scan_prune": {
+      "returncode": 0,
+      "log": "caller_scan_prune.log",
+      "log_sha256": "055381d97efa703d0882204934a2e257d43ec40802ca0c35598af84c8b952a73"
+    }
+  },
+  "artifact_verified": true
+}

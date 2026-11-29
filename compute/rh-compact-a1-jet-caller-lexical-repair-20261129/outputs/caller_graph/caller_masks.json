@@ -1,0 +1,42 @@
+{
+  "masks": {
+    "Data.IsMarked.hasType_prod_markOperator_pow": 3,
+    "Data.IsGoodDatum.gaugeLe_pow_jetCeil_smul": 1,
+    "Data.exists_indexDvd_Bmu_divisible": 1,
+    "Data.IsGoodDatum.gaugeLe_collisionSum": 1,
+    "exists_mul_mem_integralAbove": 3,
+    "Data.IsGoodDatum.gaugeLe_markOperator_pow": 1,
+    "Data.IsGoodDatum.exists_move_markOperator": 1,
+    "Data.exists_indexDvd_fourierOp_pow": 3,
+    "Data.IsGoodDatum.gaugeLe_Bmu_of_isMarked": 1,
+    "Data.IsGoodDatum.kernelRun91_gaugeLe_markOperator_pow": 2,
+    "Data.IsGoodDatum.kernelRun91_gaugeLe_pow_jetCeil_smul": 2,
+    "Data.IsGoodDatum.kernelRun91_exists_move_markOperator": 2,
+    "Data.IsGoodDatum.kernelRun91_gaugeLe_Bmu_of_isMarked": 2,
+    "Data.IsGoodDatum.kernelRun91_gaugeLe_collisionSum": 2,
+    "Data.IsGoodDatum.kernelRun90_gaugeLe_one": 2,
+    "Data.kernelRun91_exists_indexDvd_Bmu_divisible": 2,
+    "Parameters.kernelRun90_jet_core": 2,
+    "Data.IsGoodDatum.kernelRun90_mem_raises": 2
+  },
+  "required_new_paths": {
+    "Data.IsGoodDatum.kernelRun91_exists_move_markOperator": true,
+    "Data.IsGoodDatum.kernelRun91_gaugeLe_markOperator_pow": true,
+    "Data.IsGoodDatum.kernelRun91_gaugeLe_Bmu_of_isMarked": true,
+    "Data.IsGoodDatum.kernelRun91_gaugeLe_collisionSum": true,
+    "Data.IsGoodDatum.kernelRun91_gaugeLe_pow_jetCeil_smul": true,
+    "Data.kernelRun91_exists_indexDvd_Bmu_divisible": true,
+    "Data.exists_indexDvd_fourierOp_pow": true,
+    "Data.IsMarked.hasType_prod_markOperator_pow": true,
+    "exists_mul_mem_integralAbove": true,
+    "Data.IsGoodDatum.kernelRun90_mem_raises": true,
+    "Data.IsGoodDatum.kernelRun90_gaugeLe_one": true,
+    "Parameters.kernelRun90_jet_core": true
+  },
+  "old_still_live_in_new": [],
+  "old_only": 41,
+  "new_only": 50,
+  "shared": 131712,
+  "net": 9,
+  "global_dependency_deletion": false
+}

@@ -1,0 +1,29 @@
+{
+  "roots": [
+    "Data.exists_indexDvd_Bmu_divisible",
+    "Data.kernelRun91_exists_indexDvd_Bmu_divisible"
+  ],
+  "nodes": 131803,
+  "edges": 4480137,
+  "missing": 0,
+  "mask_histogram": {
+    "3": 131712,
+    "1": 41,
+    "2": 50
+  },
+  "per_root": {
+    "Data.exists_indexDvd_Bmu_divisible": {
+      "exit": 0,
+      "nodes": 131753,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "Data.kernelRun91_exists_indexDvd_Bmu_divisible": {
+      "exit": 0,
+      "nodes": 131762,
+      "missing": 0,
+      "log": "audit-1.json"
+    }
+  },
+  "naive_repeated_nodes": 263515
+}

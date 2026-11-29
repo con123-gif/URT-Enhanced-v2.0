@@ -166,3 +166,6 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-theta-spread-synth-20261129` | pass | 581.5 | 2026-11-29T02:43:52Z | GPT theta lane; actual RUN118 first diagnostic | Theta RUN119: bounded typeclass replay of actual conditional spread; restore native maxSynthPendingDepth and raise synth |
 | `rh-compact-galois-different-factor-bound-20261129` | pass | 240.89 | 2026-11-29T02:49:06Z | GPT Galois lane; dynamic URT accepted contraction propagation | Galois RUN116: replay accepted different contraction and immutable RUN115 factor-count declarations in the authenticated |
 | `rh-compact-editor-paired-c-alias-20261129` | pass | 502.85 | 2026-11-29T03:11:43Z | GPT editor lane; actual RUN126 fourth-stage diagnostic | Editor RUN127: RUN126 paired local limit accepted; fourth-stage completion equality fails only on local embedding alias. |
+| `rh-compact-a1-jet-caller-lexical-repair-20261129` | pass | 325.35 | 2026-11-29T03:18:17Z | GPT kernel lane; actual RUN92 lexical diagnostic | RUN93 repair actual RUN92 unterminated nested comment with reversible prose-only edit; reuse authenticated RUN90 object, |
+| `rh-compact-a2-relative-join-20261129` | queued | | | | |
+| `rh-compact-canonical-exponent-hybrid-20261129` | queued | | | | |
