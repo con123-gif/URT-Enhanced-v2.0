@@ -1,0 +1,12 @@
+EDITOR128_EDGE|Data.editor128_paired_relative_C
+EDITOR128_EDGE|editor128_paired_relative_star
+EDITOR128_EDGE|editor128_paired_relative_primeError
+EDITOR128_EDGE|editor128_paired_relative_right_half
+EDITOR128_EDGE|editor128_paired_relative_zeta_line
+EDITOR128_PAIRED_RELATIVE_GUARDS_OK
+'Data.editor_paired_first_height_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.editor128_paired_relative_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'editor128_paired_relative_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'editor128_paired_relative_primeError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'editor128_paired_relative_right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'editor128_paired_relative_zeta_line' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+EDITOR_EVENTUAL_GUARDS_OK
+'editor_one_determinant_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.editor_eventual_integral_forms_long_original_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

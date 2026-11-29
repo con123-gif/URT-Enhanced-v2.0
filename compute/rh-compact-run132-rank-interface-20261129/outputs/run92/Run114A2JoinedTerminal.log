@@ -1,0 +1,11 @@
+URT_JOIN_EDGE|Data.run114_a2_family
+URT_JOIN_EDGE|run114_a2_star
+URT_JOIN_EDGE|run114_a2_primeError
+URT_JOIN_EDGE|run114_a2_right_half
+URT_JOIN_EDGE|run114_a2_zeta_line
+RUN114_A2_JOIN_GUARDS_OK
+'Data.run114_a2_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run114_a2_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run114_a2_primeError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run114_a2_right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'run114_a2_zeta_line' depends on axioms: [propext, Classical.choice, Quot.sound]
