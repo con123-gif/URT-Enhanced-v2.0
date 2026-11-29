@@ -1126,6 +1126,20 @@
         "main_chars": 6174,
         "archive_chars": 5996,
         "improvement_eligible_numerically": false
+      },
+      "latest_independent_improvement_candidate": {
+        "path": "IMPROVEMENTS/oeis-a396949.single_inequality_chain_20261129.lean",
+        "archive_commit": "6ea2d39590c402f5b6ed0c348365208a664b671c",
+        "blob": "d68a733d23bc7b7b223221b26dce861959d1257b",
+        "registered_statement_blob": "bd084254ff63108d2d7b58798d00a0610cb7e79f",
+        "canonical_chars": 5996,
+        "incumbent_chars": 6174,
+        "candidate_chars": 5818,
+        "incumbent_pr": 16199,
+        "numerical_threshold_pass": true,
+        "actual_lean_pass": false,
+        "official_pr": null,
+        "status": "independent inequality-chain compression; archived and read back; fresh exact Lean and permission hold"
       }
     },
     {
@@ -1713,7 +1727,7 @@
   ],
   "interactive_leases_for_this_batch": "Both latest research/publication lanes MO309485 andA385478 actually DONE/releasedsubmittedHTTP200, see exactreceipt/times. Rootlatestinteractive lanes currently0active. This isNOTanowner-global count: scheduledworkersmayholdothers. HistoricalMO474release500 remains unconfirmed, no stale-token operation.",
   "pending_full_proof_submissions": 1,
-  "record_updated_utc": "2026-11-28T20:22:00Z",
+  "record_updated_utc": "2026-11-29T00:27:32Z",
   "prepared_full_proof_branches": 7,
   "proof_stage_claim_service": "Historical500claim failures preserved perrecord. Current normal registration claims forMO513259,A396949,MO487180,A181674 allreturnedactual200 andcompletedrealcoordination/release. Currentofficial503busy/nochangefallback exists andwastruthfullyusedforA068991;no inventedtokens, nooverride403/409/410. Full-proofstage awaitsactualregisteredtargets.",
   "official_full_proof_checker_acceptances": 5,
@@ -1761,7 +1775,7 @@
   },
   "latest_merged_proof_audit": "HOURLY_0224_A395110_BOUNDARY_TWO_CLASSIFICATION_AND_A329813_MERGE.md",
   "latest_backlog_audit": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "upstream": "lefttosolve2/open-math-agents",
     "canonical_certificates": 37,
     "main_paths_rechecked": 37,
@@ -1779,19 +1793,19 @@
     "own_unmerged_checker_cancelled": 0,
     "without_own_full_submission": 30,
     "foreign_full_pr_pending": 0,
-    "incumbent_shorter_than_canonical_or_adapter": 22,
+    "incumbent_shorter_than_canonical_or_adapter": 21,
     "registration_pending": 0,
     "known_prior_hold": 1,
-    "numerical_improvement_candidates": 11,
+    "numerical_improvement_candidates": 12,
     "submitted_improvements": 2,
-    "unverified_new_improvement_candidates": 6,
+    "unverified_new_improvement_candidates": 7,
     "confirmed_original_discoveries": 0,
     "checkpoint": "HOURLY_2024_BACKLOG_ALL_REGISTERED_TARGETS_SETTLED.md",
     "checkpoint_commit": "fa85f005a19ad0900a0568b3309c720e65785ebb",
-    "note": "All 36 registered targets have main proof files. MO487180 competitor #41766 merged, own archived proof remains numerically eligible at 18.88% shorter. Six potential unsubmitted improvements. Fork Actions suspension still confirmed; prior upstream submission denial not shown resolved. No new official submission or checker verdict.",
+    "note": "All 36 registered main proof files unchanged. A396949 new independently compressed candidate is 5.7661% shorter than incumbent, not freshly Lean checked. Seven potential unsubmitted improvements; fork Actions suspended and prior upstream write denial not shown resolved.",
     "pending_shorter_competitor_hold": 1,
     "pr_permission_denial_hold": 0,
-    "new_exact_check_permission_hold": 6,
+    "new_exact_check_permission_hold": 7,
     "own_repository_confirmed_merges": 7,
     "own_public_credit_confirmed": 4,
     "own_improvement_merge_public_credit_unverified": 2,
@@ -1817,10 +1831,10 @@
       "available_connector_enable_action": false
     },
     "public_leaderboard_snapshot": {
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "url": "https://lefttosolve.com/contributors",
       "handle": "con123-gif",
-      "rank": 170,
+      "rank": 182,
       "points": 242,
       "solved": 5,
       "refuted": 2,
@@ -1829,19 +1843,16 @@
       "individual_fifth_credit_not_readable": true
     },
     "latest_reconciliation": {
-      "date": "2026-11-28",
-      "ledger_commit": "bf4305dd1d78a43b27929bfdc52041f06aa5be4c",
+      "date": "2026-11-29",
+      "ledger_commit": "9d11dc7e8724a97006bba9b4dd6a1801b007b37d",
       "main_paths_rechecked": 37,
-      "changed_main_paths": 1,
-      "changed_main_path": "proofs/mo-487180.lean",
-      "new_foreign_pr": 41766,
-      "foreign_mo487180_pr_still_open": false,
-      "foreign_mo487180_merged_at": "2026-11-28T22:42:00Z",
+      "changed_main_paths": 0,
       "own_merges_reconfirmed": 7,
       "own_checker_acceptances": 6,
-      "unsubmitted_potential_improvements": 6,
+      "unsubmitted_potential_improvements": 7,
       "new_own_submissions": 0,
-      "fork_actions_suspension_confirmed": true
+      "fork_actions_suspension_confirmed": true,
+      "new_unverified_candidate": "oeis-a396949"
     }
   }
 }
