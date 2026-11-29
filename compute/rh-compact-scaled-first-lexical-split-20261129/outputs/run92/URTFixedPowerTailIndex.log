@@ -1,0 +1,27 @@
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTFixedPowerTailIndex/URTFixedPowerTailIndex.lean:187:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -?a * ?b
+in the target expression
+  (↑l)⁻¹ ^ J l = rexp (-(↑(J l) * Real.log ↑l))
+
+P : Parameters
+D : Data P
+k : ℕ
+z : Fin k → SubmoduleElem D.rows
+J : ℕ → ℕ
+B : ℝ
+budget : ∀ (U : Finset ℕ), ∑ l ∈ U, ↑(J l) * Real.log ↑l ≤ B
+H :
+  ∀ (l : ℕ) [inst : Fact (Nat.Prime l)] (ι : PadicPlace l) (ϑ : D.MFoldTwist),
+    l.Coprime ϑ.levelNorm → ∀ (i : Fin k), (D.Θ ϑ) (↑l ^ J l • z i) ∈ LevelPlaces.LevelForm.integralForms ι
+l : ℕ
+inst✝ : Fact (Nat.Prime l)
+ι : PadicPlace l
+ϑ : D.MFoldTwist
+hc : l.Coprime ϑ.levelNorm
+hl : 0 < ↑l
+c : ↥embValRing := ⟨↑l ^ J l, ⋯⟩
+⊢ (↑l)⁻¹ ^ J l = rexp (-(↑(J l) * Real.log ↑l))
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTFixedPowerTailIndex/URTFixedPowerTailIndex.lean:194:0: error: FIXED_POWER nonstandard axiom Data.urt_indexLe_fixed_power_tail
+'urt_fixed_level_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'urt_fixed_collision_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_indexLe_fixed_power_tail' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
