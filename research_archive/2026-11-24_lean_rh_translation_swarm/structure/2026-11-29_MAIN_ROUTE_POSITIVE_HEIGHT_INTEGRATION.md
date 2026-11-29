@@ -1,0 +1,19 @@
+# Main proof only: positive height at the current paired caller
+
+29 November 2026. User reaffirms ten pages or fewer from one governing equation; structural ideas are exploratory, not new deliverables. Reuse existing sign derivation, not another proof variant. Credit Alpöge, Sernau, Anthropic collaborators and Claude. Compact source lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+
+Editor f05bf5aecc8ecf2f96f336a4ffdcc5f32c069764 has condensed LIVE_PROOF_SPINE.md (blob fa33613328e5f092bcfae94b5ceb2b7d48f9871b, actual whitespace split 7062 tokens; prior manager figure 10686). This is editorial condensation using linked supporting appendix, not verified ten-page self-contained proof. All OPEN primitive suppliers preserved.
+
+## Manuscript-ready substitution in section 5
+Reuse existing positive-height proof 8ca68829003007c5efeb604caa6ed37ddac12814 (actual source and prepared Lean certificate read; native replay still outstanding). For nominal weight y<=a, each shifted weight >=a/x1 so primeSum has support nu<=x1. With 0<=lambdaClass<=2 log nu and harmonic sum <=1+log x1, primeSum(y,sigma)<=2y log x1(1+log x1)<=y log b by the native scales. Since w0>=y, Omega<=1, gProd>=b^20, and factorial>=1, jetSize(w0)>=y log b. Thus mainHeight H>=0. This is the prior proof, not a new discovery. Keep the native cutoff, weight, log comparison and nonzero period hypotheses. Source: pinned New/Data/AdmissibleData.lean 04208a5044bb7cf6464ef142a14d939148bed834 and New/Endgame/ShortAndEnough.lean b99eea0689be372d84362c58272b705e104b6a3a; exact auxiliary sources in prior certificate.
+
+At the CURRENT nested family set A=mR, lambda=N/d>=1/2, L=ell B, ell=log b, c0=5 log(1+4x)<=5ell. The existing exact common-family deficit inequality is
+    lambda(A-L)<=3L+(1-lambda)(-H)+2delta/d.
+Use H>=0, delta<=d(c0+1)B:
+    A<=7L+4(c0+1)B<=(27ell+4)B<=ell²B.
+The final inequality follows for ell>=28 because ell²-27ell-4=(ell-28)(ell+1)+24. No x^99 term, no absolute mainHeight/remainder estimate, no new assumptions on sign of R. The near-full rank is still required by C; half-rank is only used in the final scalar comparison. Retain original accepted endpoint pending replay. All A/B/C quantitative suppliers remain OPEN for independent human proof.
+
+## Actual graph measurement
+Executed /mnt/data/rh_height_route.py against authenticated RUN119 artifact 15298799303, ZIP sha256 439a0926350c72f0e007437c2d5e89da84f1753f13221c5c75025c11779d6eab, raw graph sha256 0c05b2c19c198d4dc1f3b9f99549d5bbfa3472fb031297ec0bcfdc813d2c4adb. 208021 union records, 207937 root-reachable declarations, 0 missing. CSR BFS preserves all type, literal, projection, constructor, group, parent, mutual-block, quotient and recursor dependencies; cuts value-only dependencies of one candidate at a time, leaving the declaration itself reachable. Data.abs_mainHeight_add_remainder_le has exactly one live direct caller, run119_a2_b4_paired_relative_star. Cutting only its value-exclusive edges hypothetically disconnects 7 declarations; Data.mainHeight and Data.dirCost cuts disconnect 0, Data.heightPerRow_le cut disconnects 15. This is a small local simplification, not actual retirement. Result /mnt/data/rh_height_route_results.json. No native Lean/lake locally. Do not infer net savings without compiling new sign proof and re-exporting graph.
+
+Parser repair already applied by integration 66dfa36ca6b2277d1f71216570f9bfb03fb62a6a, sole registry b511656899d77def3ffced2dd4119595d9565080; compute/rh-compact-run132-rank-parser-20261129/status.json returned 404 at check. No duplicate dispatch or claim of success. Editor owns canonical section 5; integration owns replay. Select this sign route after actual source guard and native proof audit, keep original crude fallback. Park new structural alternatives unless they discharge a real existing obligation. No completed RH proof or ten-page claim.
