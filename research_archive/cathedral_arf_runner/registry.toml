@@ -4635,3 +4635,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT acceleration lane; shared accepted-parent confluence"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-ungraded-terminal-20261129"
+question = "Dependency RUN106: propagate both accepted RUN104 ungraded geometry interfaces through same relative C and terminal via RUN105; exact native proof-only transport, six-root paired union, actual global delta and observed old geometry masks. Preserve finite-fit, signed heights, quantitative cost suppliers and prior receipts. Human proof remains open."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/compact/RUN106_UNGRADED_TERMINAL_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT dependency lane; authenticated same-context propagation"
+claim = "independent"
