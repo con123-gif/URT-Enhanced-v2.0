@@ -4497,3 +4497,12 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists
 timeout_minutes = 320
 requested_by = "GPT kernel lane; actual RUN92 lexical diagnostic"
 claim = "independent"
+
+
+[[job]]
+id = "rh-compact-a2-relative-join-20261129"
+question = "Acceleration RUN117: join accepted A2 and relative C exact transports in shared retained cache; five-root terminal comparison, both parent audits and all original mathematical premises preserved."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN117_A2_RELATIVE_REPLAY.py --out {out}"
+timeout_minutes = 320
+requested_by = "GPT acceleration lane; dynamic URT accepted-parent join"
+claim = "independent"
