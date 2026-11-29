@@ -1,0 +1,26 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCommonQNormalizationTransport/URTCommonQNormalizationTransport.lean:132:8: error: Application type mismatch: The argument
+  ϑ
+has type
+  D.Twist
+but is expected to have type
+  D.MFoldTwist
+in the application
+  D.Θ ϑ
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCommonQNormalizationTransport/URTCommonQNormalizationTransport.lean:134:21: error: Application type mismatch: The argument
+  ϑ
+has type
+  D.Twist
+but is expected to have type
+  D.MFoldTwist
+in the application
+  D.Θ ϑ
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/run92/URTCommonQNormalizationTransport/URTCommonQNormalizationTransport.lean:140:0: error: COMMON_Q unexpected axiom Data.urt_scaled_projectedPoincare_integral
+'Data.urt_short_forms_common_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_short_forms_original_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Data.urt_scaled_projectedPoincare_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
