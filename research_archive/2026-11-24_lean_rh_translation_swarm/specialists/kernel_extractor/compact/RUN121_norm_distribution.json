@@ -1,0 +1,128 @@
+{
+  "artifact_id": 15323328748,
+  "zip_sha256": "b71a6ae7942d5ced305ce74505821122ad4a96e7b060971e611ce1bab7dc5c68",
+  "raw_sha256": "a448aa317dfeb20358ecd49758b08be5703d0baa3cc5c2609b3bdc9b69b8afff",
+  "nodes": 208113,
+  "roots": [
+    "urt_native_zeta_line",
+    "run119_a2_b4_paired_relative_zeta_line",
+    "Data.audit_common_q_short_only",
+    "Data.audit_common_q_prefix",
+    "urt_run131_hybrid_star",
+    "run132_same_q_zeta_line"
+  ],
+  "root_counts": [
+    207825,
+    207937,
+    149913,
+    152243,
+    207099,
+    208027
+  ],
+  "targets": [
+    {
+      "id": [
+        [
+          "s",
+          "exists_jacobi_family"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.Stickelberger.GaussSums",
+      "kind": "theorem",
+      "mask": 51,
+      "value_count": 679,
+      "type_count": 159,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_kolyvagin_cocycles"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+          "mask": 51,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "nsmul_component_eq_zero"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "isOfFinOrder_of_norm_eq_one"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.Stickelberger.GaussSums",
+      "kind": "theorem",
+      "mask": 51,
+      "value_count": 172,
+      "type_count": 24,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_jacobi_family"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Stickelberger.GaussSums",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "sum_floorDiff"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.Stickelberger.GaussSums",
+      "kind": "theorem",
+      "mask": 51,
+      "value_count": 304,
+      "type_count": 47,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_jacobi_family"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Stickelberger.GaussSums",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "date": "2026-11-30",
+    "credit": "Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude",
+    "source_pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "gauss_blob": "b242e0965fdabcf6a8dcc3da33511507bf8bd4bf",
+    "board_blob": "e54dd29347470d784801c5351a6b9587203826bf",
+    "spine_blob": "cf5592c3c8ff8679a514084b2f0b6e6708279ea0",
+    "ledger_blob": "5eeb92d855a092cf8822584bdf55254db01c0dd9",
+    "actual_execution": "Fresh Python scan of downloaded artifact, first attempt rejected unhandled footer, corrected to validate footer missing=0 and node count; successful rerun 19.362 seconds wall. Both hashes matched, unique graph and membership IDs identical, all six root counts and histogram match, per-root axiom sets match archived lean_collect_axioms. Exact structured target IDs identified from membership, no namespace collisions. Scanned value_constants, type_constants, constructors, group, mutual_block, quotient_package, parent, rules, type_projections, value_projections recursively for complete tagged names, excluding self. Only four external named edges found, all VALUE. This is targeted archived membership reconciliation, not independent complete constructor-closure recomputation or new Lean replay.",
+    "receipt": "46292558378 direct job list: 141439225567 pick, 141439291679 run, 141446926342 record, all completed success.",
+    "source_obligation": "GaussSums lines 28–43 and 96–138. Kronecker lemma requires x in every ClosurePlace and norm one in every complex embedding. Floor sum needs m.Coprime r, NeZero r and IsUnit v. Distribution at 134–138 uses both; outside p unit via first valuation branch, above p nonnegative order via floor sum and place transport. Preserve all six Jacobi outputs and uniform M; do not confuse sum_floorDiff with distinct ComponentBound.sum_floorDiff_dvd.",
+    "decision": "Adaptive route: exported norm deletion rejected (RUN120); follow actual two internal dependencies. Each has exactly one external caller, exists_jacobi_family, with mask 51 (roots 0,1,4,5). If a proved replacement of the distribution subproof removes BOTH value edges and adds no other path to either, both become unreachable in these four roots; if only one edge removed, other remains live. This is a conditional graph consequence, not a valid replacement or a count of downstream cuts. The 172/304 direct value constants can overlap or remain shared; never add them as savings. Existing 5-line Kronecker wrapper and 9-line floor-sum proof cannot simply be deleted without paying all local and archimedean obligations. No positive-net patch, native retirement, general O(N) proof search or new compilation claimed.",
+    "reproduce": "Download artifact 15323328748; hash ZIP; load job/outputs/run92/root_membership.jsonl with unique exact tuple-of-tagged-pairs IDs, reconcile mask_histogram and per-root counts against union_summary.json. Stream gzip joined_root_graph.jsonl.gz, hash raw bytes, check header root order, footer missing=0 and node count. For each node record compare membership and reject duplicate IDs; collect target metadata and recursively match complete tagged names under the ten named roles (exclude self), validate caller mask subset of target mask, compare observed axiom sets to header. Sort callers by module, id, role, targets by id. No transitive edge deletions simulated.",
+    "resume_here": "Acceleration consumes this exact projection to propagate conditional distribution-body edge removal on authenticated full graph; URT/integration must deliver literal positive-net original-statement patch preserving valuation and complex norm guards. Kernel next validate replacement graph only when a real candidate arrives, otherwise follow new manager assignment. No duplicate build. Sprint milestone missed independent ten-page proof; conditional spine exists, A1–C3 OPEN, D/E conditional, original Main replay and independent assembly OPEN; zero verified source subtraction."
+  }
+}
