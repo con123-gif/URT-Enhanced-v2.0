@@ -1,0 +1,35 @@
+# Theta RUN147 — exact height doubling by reduction, including 2
+30 November 2026. Manuscript-ready human proof of the actual naiveHeight_spec interface conditional on its original CM geometric suppliers. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Compact pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, grh-compact/src; Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Manager 06:12 board e54dd29347470d784801c5351a6b9587203826bf assigns this seam. Current mission d659bda372380d2f4ce11ced0abb469a0bff9e64, spine d4f50b658ece981798dafcab6991909968f59f9b and live obligations consulted. Both pinned user directives and five lightning checkpoints consulted. Do not reopen RUN146.
+
+## Manuscript substitution at the actual caller
+Retain d prime 7 mod 8, the original CMLattice C, p prime, PadicPlace p and embedding iota into C_p. Set A=iota(C.a1). The original norm_disc_eq_one gives |A^4-64|=1; hence |A|<=1 by the ultrametric inequality since |64|<=1. Write O for the valuation ring, m its maximal ideal, k=O/m its residue field (no assumption on characteristic except that it is p). All norms below are p-adic.
+
+Fix ANY complex w. Sigma and theta do not vanish simultaneously: their zeros are respectively w in Lambda and w+t in Lambda, with t not in Lambda. The embedding is injective. Select c from iota sigma(w), iota theta(w) having maximum norm H>0. Normalize a=iota sigma(w)/c, b=iota theta(w)/c, X=iota sigma(2w)/c^4, U=iota theta(2w)/c^4, G=iota phiThetaCube(w)/c^3. Then a,b in O, max(|a|,|b|)=1; one of them is literally 1. The original all-point identities give
+    U=b^4-a^4,
+    X^2=(ab)^2 [4(a^4+b^4)+A^2 a^2 b^2],
+    G^2+A a^2 b G=a^6+a^2 b^4.
+The first two show U,X in O (|X|^2<=1). The last gives G in O: if |G|>1 then the term G^2 has strictly larger norm than both the linear term and the right hand side, impossible by the ultrametric inequality.
+
+Suppose both U and X are in m. Reduce the first two identities in k, using bars for reduction. Since bar b^4=bar a^4 and at least one of bar a,bar b is nonzero, BOTH are nonzero. Cancel the nonzero product (bar a bar b)^2 in the second identity:
+    bar A^2 bar a^2 bar b^2=-8 bar a^4.
+Squaring and using bar b^4=bar a^4 yields
+    (bar A^4-64) bar a^8=0.
+This contradicts |A^4-64|=1. This argument divides only by nonzero residue field elements, NEVER by 2, 4 or 8. In characteristic two the same contradiction simply forces bar A=0, whereas the unit discriminant says bar A!=0. Thus max(|X|,|U|)=1 and
+    H(w)>0, H(2w)=H(w)^4, |iota phiThetaCube(w)|<=H(w)^3.
+The normalization is valid even at zeros of either section; no exclusion of lattice or torsion points, no continuity of iota, no ordinary reduction or p odd assumption. This proves the exact three original conclusions.
+
+For the original norm_monomialSection_le caller, a monomial theta^i sigma^(2j) phiThetaCube^k has norm <=H^(i+2j+3k) by these three bounds. The same H is the input of RUN146's section bound and coupled Tate argument. No new height or choice is introduced. No need to repeat those proofs.
+
+## Source trace and remaining primitive
+- IntegralParameter.lean blob 9dc955b1e8a0650c27c8eda49f6e4adaf94680bd, lines 106–145 norm_disc_eq_one, 153–154 norm_a₁_le_one, 157–176 naiveHeight and naiveHeight_spec, 181–182 norm_monomialSection_le, 190–214 actual norm_translate_le_naiveHeight_pow. The original native proof uses an explicit polynomial discriminant certificate; reduction in the residue field above is a shorter human exposition of the same obstruction.
+- Lib/CM/Sigma/CurveTheta.lean blob cd276f383c2768ee6039051e407ecac800a7f0d7, line 88 t_notMem, 278 theta zero locus, 302–305 sigma duplication, 352–356 cubic, 358–361 theta duplication. The duplication and cubic identities are original ALL-point identities, not statements about a meromorphic quotient at its poles.
+- Lib/CM/Sigma/SigmaFunction.lean blob 08de17d5fa2f0e4c4cbc61c22d99a85ec367294e, 169–170 sigma_eq_zero_iff. Original identity proofs and unit-discriminant supplier are still required; in particular do not claim that the residue argument independently proves good reduction.
+
+Adaptive navigation: begin with normalization and upper bounds; direct cancellation in C_p cannot force a lower bound by triangle inequalities alone. Once both normalized coordinates are integral, the remaining failure is precisely simultaneous zero reductions. The theta identity forces both original normalized coordinates to be residue units; merge that state into the sigma identity, square to cancel the remaining ratio without dividing by 2. Independently the monic cubic gives the third bound with no new valuation data. The actual norm_monomialSection_le and coupled height callers reuse the same three conclusions. Remaining unpaid source suppliers are the all-point identities and the discriminant theorem, not a repeated Tate argument. Select discriminant first since it also supplies coefficient integrality for the formal parameter ring. No native theorem removed or general O(N) discovery claim.
+
+## Executed evidence
+Exact JS finite-field check, not Lean or actual CM points: for p in [2,3,5,7,11,13,17,19], enumerate A,a,b in F_p, let d=A^4-64, U=b^4-a^4, X2=(ab)^2*(4*(a^4+b^4)+A^2*a^2*b^2), all reduced modulo p. Exclude (a,b)=(0,0). For d!=0 assert !(U==0 && X2==0). Actual counts by prime: 3,8,120,240,1080,2184,3744,6120; total 13499, no counterexamples. With d=0 there are 2227 nonzero-pair cases of which 249 have both doubling outputs zero; for p=2 specifically A=0,a=b=1. With zero pair permitted and d!=0, all 64 such cases have both outputs zero. These controls establish necessity of the stated guards for this finite model, not necessity for every CM instance. Proof is symbolic over the residue field, not based on enumeration or assuming the residue field equals F_p.
+
+Actual GitHub job lists reread RUN109 46167991747, RUN119 46232195227 and RUN132 46292558378: each pick/run/record completed success (9/9). Existing native receipts only. No new native Lean environment execution, rh_scan/rh_prune, full graph audit or new replay. No candidate native patch, no additional Lean wrapper, no protected workflow or canonical spine change. Original 76149 vs accepted alternate 81138 source lines and zero accepted subtraction remain manager's accounting. At the 06:15 milestone conditional draft exists (manager records 7297 words at editor intake), not self-contained; independent human proof OPEN, all deep A1–C3 suppliers OPEN, D/E conditional. No typeset page count.
+
+RESUME HERE: reconstruct the actual norm_disc_eq_one (IntegralParameter.lean 106–145) from the class-group 2-isogeny cycle; isolate the two identities v(D)=-(a1(C)^4-64)*v(C) and (48+v(C)+a1(C)^4-64)*(-v(D))=4096 and prove the precise finite-cycle valuation implication, or identify its first unpaid elliptic identity. Keep original d prime 7 mod 8, chosen class generator and p=2. Do not reopen the exact doubling proof unless a source discrepancy is found. HANDOFF editor/integration/audit/manager for scoped replacement only.
