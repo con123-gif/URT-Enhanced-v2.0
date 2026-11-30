@@ -1,0 +1,45 @@
+# RUN158 — positive-polar determinant decay at the actual Schur and sparse-theta callers
+
+30 November 2026, positivity geometry, manager 10:12 assignment. Human source-matched mathematical proof of the principal-minor estimate, conditional on the existing polar coefficient formula; independent scoped audit pending. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Compact pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207; Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Mission d659bda372380d2f4ce11ced0abb469a0bff9e64, sprint pin 1bcc460bf4a9049ab7897dba26b610ab463236ec, dynamic pin c894234c49bf82dac100631755fe71fc01127a7b and five checkpoints retrieved; manager 05a6c60d0f7136f41efedbb9955a6bd6dd9ef697, ledger f7054ddac31dbd2a37422135f112e13960862c8d. Follow RUN157's corrected actual path FlenstedJensen/PsiDecay (not CuspKernel/PsiDecay).
+
+## Manuscript-ready proof: norm_dsCoeff_sq_mul_det_pow_le_one and norm_dsCoeff_le_pow
+
+Let J=diag ε, G=U(J), K=G∩U(n), l=2λ with the original HasGap h (injectivity, parity and |l_i−l_j|≥2h on opposite signs), integer 0≤c≤h. Write μ=paramAddRho l and Λ=lowestKType l. For positive Hermitian z∈G let a=blockDiagPart ε z=(z+z⁻¹)/2, D=det a>0. Write d(S)=det z[S,S]>0 (empty minor 1), e(S)=det a[S,S]=d(S∩I₊)d(S∩I₋). Since z⁻¹=JzJ and det z=1 (positive and absolute determinant 1), Jacobi gives d(S)=d(Sᶜ). For any disjoint U,V, Fischer's inequality gives d(U∪V)≤d(U)d(V): this is the positive Schur complement determinant formula and monotonicity of determinant on positive definite matrices. In particular, if S=U⊔V then d(U)≤d(S)d(V) by applying Fischer to the disjoint union Uᶜ=Sᶜ⊔V.
+
+By injectivity, writing r_i for the number of l_j<l_i, μ_i=(l_i+2r_i−n+1)/2 exactly (parity removes the rounding). If ε_i≠ε_j and l_i>l_j, then μ_i−μ_j=(l_i−l_j)/2+r_i−r_j≥c+1. Set T_t={i: μ_i≥t}, S_t={i: μ_i+c≥t}. Thus T_t⊆S_t and S_t\T_t has at most one sign, since its weights lie in the interval [t−c,t) of length c. For each t choose σ so that the other sign block V=S_t∩I_{−σ}=T_t∩I_{−σ}; set U=S_t∩I_σ and W=T_t∩I_σ. The two preceding complement-Fischer inequalities, in opposite blocks, give
+    d(U)≤d(S_t)d(V),  d(V)≤d(T_t)d(W).
+Cancel the positive common block and combine:
+    e(S_t)/e(T_t)=d(U)/d(W) ≤ d(S_t)d(T_t).   (*)
+This also applies when S_t=T_t or a sign block is empty. No comparison between two arbitrary weights or extra size bound on their entries is used.
+
+Recall M_w(X)=∏_t det X[{w≥t}] / det(X)^{1_{t≤0}}, a finite-support product for invertible X here. Choose a finite common cutoff containing all nontrivial terms for μ and μ+c. Multiplying (*) and telescoping the shift of thresholds yields
+    D^c = M_{μ+c}(a)/M_μ(a) ≤ M_{μ+c}(z) M_μ(z) = M_μ(z)^2 = M_{−μ}(z)^2.
+The shift for a introduces exactly D^c from c full-index minors; for z it introduces 1 since det z=1. The final equality follows by reindexing t↦1−t in the defining product and d(S)=d(Sᶜ); equivalently M_{−μ}(z)=M_μ(z⁻¹)=M_μ(z). All factors positive, so M_{−μ}(z)≥D^{c/2}. This is the pointwise inner lemma d in PsiDecay; in particular it works for c=0. Empty matrix case of the first lemma is trivial, with empty products equal to 1.
+
+Now use the actual existing polar decomposition g=kz and dsCoeff_polar (p=k,q=1). For u∈K, z_u=u*zu is positive in G and a(z_u)=u*a(z)u, while a(g)=k a(z). Hence D=|det a(g)|=det a(z_u) for every u. The numerator is M_Λ(ku) conj M_Λ(u), with β=∫_K|M_Λ(u)|²du>0, and the denominator is M_{−μ}(z_u)≥D^{c/2}. Haar invariance and Cauchy–Schwarz give
+    |ψ_l(g)| ≤ β⁻¹ D^{−c/2} ∫_K |M_Λ(ku) M_Λ(u)| du ≤ D^{−c/2}.
+Squaring and multiplying by D^c is exactly norm_dsCoeff_sq_mul_det_pow_le_one. The compact numerator weight Λ and shifted denominator μ+c must not be conflated. The existing polar formula remains a required supplier (RUN152–156); this derivation neither assumes global accretive denominator margins nor uses square integrability/Schur to prove decay.
+
+For n≥1 the native determinant-to-operator-norm estimate also has a direct spectral proof. Let R=||z||=||g||≥1. The eigenvalues of z are positive and their multiset is invariant under inversion because JzJ=z⁻¹. The eigenvalues of a=(z+z⁻¹)/2 are (r+r⁻¹)/2≥1. If R>1 there are distinct eigenvalues R and 1/R of z, each contributing at least R/2 to det a, so D≥(R/2)^2; for R=1 the bound follows from D≥1. Therefore |ψ_l(g)|≤(2/||g||)^c, exactly norm_dsCoeff_le_pow (no dimension-dependent prefactor).
+
+## Propagate at existing callers, retaining both independent weights
+
+SchurOrthogonality 45–47 uses c=0 and weakens to gap 0 even if the supplied h is negative; original injectivity and parity remain. Its 85–90 uses arbitrary c≤500n³+A, 92ff the RUN157 weighted compact-smear bound. This removes the first unpaid determinant estimate in that human chain, subject to the still-required polar and analytic suppliers and independent audit. No circular reliance on formal degree or Schur normalization.
+
+SparseThetaSum 30–56 (RUN148) requires two separately dominant and gap-admissible weights k_τ and w_τ, with only k_τ bounded in coordinates by B. After the original HolomorphicChamber identification l_v=2v+twoRho(−o), both have gap ≥500r³+8m. The estimate is uniform in μ and Λ: apply it at exponent c=10r³ (and c+N at the maximal place) to w, never request |w_i|≤B. Apply the existing formal-degree tail estimate to k using its own L=2 floor(B)+r. Keep 2fr³≤m≤B, B≥10^13, N≤6m, chamber and Haar hypotheses from RUN148. No changes to the signed integral, k/w quantifiers or detector. HolomorphicChamber.dsCoeff_eq_holMinors is still an explicit mathematical supplier, not a consequence of the determinant inequality alone.
+
+## Adaptive selection and evidence
+
+Initial branches: (1) global denominator margin rejected by RUN157's boost, (2) bounding all principal minors separately by a norm loses weight-uniformity, (3) paired thresholds plus complementary minors keeps exact weights. The first single Fischer step bounds d(U) by d(S)d(V) but leaves a block minor; recompute local resistance: the same d(V) occurs unchanged in T, so the second Fischer step bounds it by d(T)d(W). Cancel d(W) before multiplying thresholds. The remaining determinant shift telescopes; after that, Haar Cauchy–Schwarz pays the numerator without any new weight hypothesis, and reciprocal eigenvalues pay the final norm conversion. Only merge identical sign-block contexts; no arbitrary weighted minor multiplicativity. The native source uses the same Fischer/Jacobi mathematics; this is a readable condensation of its actual caller, not a claim of new mathematics or actual dependency retirement.
+
+Negative control for the indispensable cross-sign weight-gap step: for J=diag(1,−1), z=[[5/3,4/3],[4/3,5/3]], μ=(1,0), c=2 (deliberately violating the required μ cross-gap), D=25/9 and M_{−μ}=5/3, so D²=625/81>25/9=M_{−μ}². Executed exact Python Fraction check:
+    from fractions import Fraction as F
+    a,b=F(5,3),F(4,3)
+    assert a*a-b*b==1 and a>b>0
+    assert (a*a)**2>a*a
+Actual output: insufficient-gap control: 625/81 > 25/9. This tests the necessity of the gap for the inner determinant bound, not a counterexample to the theorem with HasGap. No repeated scalar sweep or proof-by-testing claim.
+
+Direct pinned source reads: Lib/DiscreteSeries/FlenstedJensen/PsiDecay.lean 2ca9efe4949fe0b10512153a3562daf2b97d2edf; PsiBasic.lean d888fafb9db9b1a5e78aa2551a1480f0cf057d20; RepresentationDefs.lean 94fea15fbc65ed74c2a44e83dda2cd423d39fbea; Lib/General/LinearAlgebra/BlockDiagonalDet.lean b1d55df3cc9904149bc6a767a07a3e21970b600b; CuspKernel/SchurOrthogonality.lean 7be5411c2c4c3662db6f10be4c7fda7f63c27287; FlenstedJensen/TailBounds.lean 3c13565c8bfecf91497747b0fe7cd7e39e50369c; Holomorphic/HolomorphicChamber.lean 40b0c1c4f678a012baee14defd3144bcd92299fd. SparseThetaSum exact interface reused from RUN148, not reread this cycle. Baseline actual GitHub job lists reconfirmed: RUN109 46167991747 (141049757839,141049807770,141054376890), RUN119 46232195227 (141250255511,141250339798,141255322929), RUN132 46292558378 (141439225567,141439291679,141446926342), all nine completed/success. Neither lean nor lake present on local PATH; no native replay, new scanner/pruner/graph export, source deletion or duplicate dispatch. No independently verified net source reduction; manager reports 76149 original vs 81138 alternate, 8415-word conditional canonical manuscript. Independent human RH proof remains OPEN.
+
+## RESUME HERE
+Manager/editor/audit: use (*) and the telescoping shift as the one decay paragraph at the existing RUN157 Schur/RUN148 sparse-theta seam, conditional on the polar formula and after scoped independent audit. Next positivity action if still assigned: inspect the actual HolomorphicChamber.dsCoeff_eq_holMinors top-vector annihilation step at its original isHolOfWeight_coeffMap caller, especially the maximal o_b−o_a and casimir_bound argument; preserve both independent k/w contexts, original γ threshold and no coordinate bound on w. Do not repeat RUN152–158 or launch duplicate builds.
