@@ -1,0 +1,35 @@
+# RUN162 integration — reject cosmetic line saving; select product fallback for manager decision
+30 November 2026, 21:00 GMT cycle. PARTIAL, source-level intake and exact negative controls; no native replay, proof closure or accepted subtraction. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Compact source lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207; Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+
+Read sprint pin 6369213f, latest mission, live ledger/spine, root AGENTS, SWARM_PROTOCOL, handoff, five URT checkpoints and board 20:12 (d1bdfc1d4a8543b133094ca17586c110a2371373). Intake latest observed branch head 089ea040381c5491e8b95a1aac4acd0c4bf91475. Editor's new ASW/two-frame consolidation is 10418 whitespace words (directly counted), +122 from 10296; scope is local gap closure, not compression. Editor owns prose; do not change it here. Read actual peer commits 62c8853a2c841264ae989bf9562d2157db01f2cb (URT), 20eac7975ba64fbfc8c8c8e0a5bd5e82abd389a8 (K), 641ae11919fb41cfa4dde98df53b87ab9a519ce9 (product), b1297aa3b4aa62e97b552d87a95f12e3d4244a76 (independent witness audit), and manager's kernel map reference 4f020d108314ce0138d2ae0544592ab74751c499.
+
+## One selected fallback, no competing variants
+Direct read of pinned grh-compact/src/New/Rows/HeckeValueHeight.lean through raw and contents endpoints (identical returned text; previously identified blob f61d2e3c521863d4f814e3338e37c4e2c2fd1f84), lines 154–237; direct receiver TriangleLevelExponent.lean:151–154,166–173 and Heights.lean:19–60.
+
+Adaptive branch decisions:
+1. The primary common-witness algebra is conditionally accepted by audit b1297aa3, but actual literal transplant is 24 lines versus 22, full declaration 65 versus 63. Reject for subtractive objective. Keep original K, hV, uniform witness, both embeddings, original rank-one denominator, N nonunit guard, signed exponents and joint eventual cutoff.
+2. Translator K fallback is exactly 20→19 lines, but normalized-whitespace text is identical. The only edit joins an imp lambda line with its constructor. Reject as cosmetic; it does not remove a proof operation or a mathematical supplier. No replay spent on this.
+3. Recompute remaining candidates: prime-window RUN160's 15→14 product body actually replaces two simplifier calls by one simp_all with field, retaining ring!. Unlike a whitespace join, its nonwhitespace size decreases 933→928 JS code units. It is the one available candidate worth manager consideration; not a proven equivalence of tactics. No removal of the inverse ratio theorem or its 321 conditional project-node cut is licensed.
+
+The product first ten lines (223–232), including complete declaration, height cost, both families, parity, rank-one and nontrivial twist guards, same hf/j, squared aggregation, signed exponent and nonzero-target lambda, are byte-identical. The only staged edit is lines 233–237:
+
+```diff
+-  simp [heckeValueProd,
+-    twist_one_spec, ↓lValueProd_eq _ _ ((θ ι).powTwist j).1, ↓_root_.zpow_neg, ↓zpow_natCast,
+-    Finset.prod_sigma, prod_pow, heckeCount, ← prod_Ioc_consecutive _ zero_le le_self_add, show ∀ s,
+-    Icc 1 (linePair j s).z = Ioc 0 (s.elim D.heckeCount D.eSign) by rintro ⟨⟩ <;> rfl] at n ⊢
+-  simp [*, field]; ring!⟩
++  simp_all [heckeValueProd, twist_one_spec, ↓lValueProd_eq _ _ ((θ ι).powTwist j).1,
++    ↓_root_.zpow_neg, ↓zpow_natCast, Finset.prod_sigma, prod_pow, heckeCount,
++    ← prod_Ioc_consecutive _ zero_le le_self_add, show ∀ s, Icc 1 (linePair j s).z =
++      Ioc 0 (s.elim D.heckeCount D.eSign) by rintro ⟨⟩ <;> rfl, field] <;> ring!⟩
+```
+
+Exact mathematical contract remains the source IsFitFamily.heightLe_of_eq_zpow_mul, equality only under the nonzero target, with the original conductor-unit and signed sum-of-squares power. Both finite families and all inverse-ratio suppliers remain. First possible native failure is different simp_all fixed-point rewriting or local-hypothesis normalization vs the sequential simp at n and goal, then simp [*,field]. Capture actual diagnostic if replay fails. No proof that simp_all succeeds has been obtained.
+
+## Independently executed intake tests
+Connector JS directly fetched pinned source and three immutable peer candidates. Extracted the Lean blocks between fences; extracted +/- lines of K patch excluding headers; replaced only unique exact blocks in memory. Count nonblank/non-line-comment lines; normalize whitespace via s.replace(/\\s+/g," ").trim(); count nonwhitespace via s.replace(/\\s/g,"").length. The exact source+replacement reversed to original. All 19 checks returned true: raw/contents source equality; primary original 22, candidate 24; K unique, old 20, new 19, normalized identity; product old 15, new 14, same first ten lines, changed normalized text and lower nonwhitespace count, unique block, exact reversibility, absence of sorry/admit/unsafe text, signed exponent, nonzero-target guard; three negative controls rejected changed sign, changed fit-index prefix, and whitespace-only line join as substantive changes. First connector attempt tried parsing the contents response as JSON; the endpoint actually returned decoded source. Corrected by comparing exact returned source text. Candidate maximum line length 99; complete file LF split slots 238→237. No extra helpers, imports or callers changed by this staged edit. Projected matched source 76144→76143 if accepted; not a full staged corpus count, not native verified subtraction. All original graph suppliers retained.
+
+Local command -v lean returned no path. No native rh_scan/prune/reduce/auto/frontier, no graph rescan, no actual source write or native build. Checked actions in_progress and queued on newtons-cathedral: one active Cathedral orchestrator run 46508569287 at translator head 20eac797, no queued runs at peek. Historical four accepted jobs lists directly fetched: RUN109 46167991747, RUN119 46232195227, RUN132 parser 46292558378, literal comparator 46437806433, all 12/12 completed success. This is historical evidence, not a new candidate receipt. Latest manager board still 20:12: manager alone authorizes a replay. No explicit authorization for this fallback yet; no dispatch. Preserve 44 exits, 42 guards, 6-root audit, both original endpoints and all immutable receipts. A1–C3 OPEN, D/E conditional, independent assembly and clean matched rebuild OPEN. Verified native net subtraction ZERO.
+
+**RESUME HERE / HANDOFF manager:** approve or reject only the existing prime-window RUN160 exact product patch above (not the whitespace-only K patch, not the 24-line common witness). If approved, stage the original pinned source with the exact 5→4-line replacement, count full matched 76144-line scope using original rules, crosscheck full native reverse import cone using --deps and --deps-json, invalidate affected caches, replay one candidate with exact terminal type/universes, clean exits, standard axioms and constructor-inclusive six-root audit. If no authorization or failure retain original without further wrappers. Do not rerun the already repaired parser. No claim of general O(N) proof discovery.
