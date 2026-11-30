@@ -1,0 +1,2293 @@
+{
+  "raw_sha256": "a448aa317dfeb20358ecd49758b08be5703d0baa3cc5c2609b3bdc9b69b8afff",
+  "terminal_bit": 32,
+  "root_order": [
+    [
+      [
+        "s",
+        "urt_native_zeta_line"
+      ]
+    ],
+    [
+      [
+        "s",
+        "run119_a2_b4_paired_relative_zeta_line"
+      ]
+    ],
+    [
+      [
+        "s",
+        "Data"
+      ],
+      [
+        "s",
+        "audit_common_q_short_only"
+      ]
+    ],
+    [
+      [
+        "s",
+        "Data"
+      ],
+      [
+        "s",
+        "audit_common_q_prefix"
+      ]
+    ],
+    [
+      [
+        "s",
+        "urt_run131_hybrid_star"
+      ]
+    ],
+    [
+      [
+        "s",
+        "run132_same_q_zeta_line"
+      ]
+    ]
+  ],
+  "detector": {
+    "id": [
+      [
+        "s",
+        "Data"
+      ],
+      [
+        "s",
+        "eq_zero_of_integral_fNatural_tableTheta"
+      ]
+    ],
+    "module": [
+      [
+        "s",
+        "New"
+      ],
+      [
+        "s",
+        "Rows"
+      ],
+      [
+        "s",
+        "Separation"
+      ]
+    ],
+    "kind": "theorem",
+    "mask": 51,
+    "reverse": {
+      "type": [],
+      "value": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_comparison_forms"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "New"
+            ],
+            [
+              "s",
+              "Rows"
+            ],
+            [
+              "s",
+              "ComparisonForms"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        }
+      ],
+      "structural": []
+    },
+    "direct_selected": {
+      "type": [],
+      "value": [
+        {
+          "id": [
+            [
+              "s",
+              "prod_tableauPoly_mem_nabla"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "Lib"
+            ],
+            [
+              "s",
+              "GLn"
+            ],
+            [
+              "s",
+              "SchurModule"
+            ],
+            [
+              "s",
+              "SchurMatrix"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 63
+        },
+        {
+          "id": [
+            [
+              "s",
+              "Data"
+            ],
+            [
+              "s",
+              "auxLift_injective"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "New"
+            ],
+            [
+              "s",
+              "Exchange"
+            ],
+            [
+              "s",
+              "CharacterLiftNorm"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "Data"
+            ],
+            [
+              "s",
+              "exists_theta_to_principalForms"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "New"
+            ],
+            [
+              "s",
+              "Selmer"
+            ],
+            [
+              "s",
+              "FitTwists"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "AuxPair"
+            ],
+            [
+              "s",
+              "FitsParams"
+            ],
+            [
+              "s",
+              "exists_isJointHarmonic"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "New"
+            ],
+            [
+              "s",
+              "Forms"
+            ],
+            [
+              "s",
+              "AuxiliaryPair"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "Data"
+            ],
+            [
+              "s",
+              "conjHolWeight_kernelWeight_bounds"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "New"
+            ],
+            [
+              "s",
+              "Exchange"
+            ],
+            [
+              "s",
+              "GridModuli"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "isolation"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "New"
+            ],
+            [
+              "s",
+              "Rows"
+            ],
+            [
+              "s",
+              "SparseThetaSum"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "isAdelicHol_pairTheta"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "Lib"
+            ],
+            [
+              "s",
+              "Weil"
+            ],
+            [
+              "s",
+              "Lift"
+            ],
+            [
+              "s",
+              "Staircase"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "integral_mul_sum_const_mul"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "Lib"
+            ],
+            [
+              "s",
+              "Weil"
+            ],
+            [
+              "s",
+              "Lift"
+            ],
+            [
+              "s",
+              "Staircase"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "exists_near_max"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "Lib"
+            ],
+            [
+              "s",
+              "DiscreteSeries"
+            ],
+            [
+              "s",
+              "Holomorphic"
+            ],
+            [
+              "s",
+              "NearMaximum"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "Data"
+            ],
+            [
+              "s",
+              "exists_fNatural_approx"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "New"
+            ],
+            [
+              "s",
+              "Rows"
+            ],
+            [
+              "s",
+              "NaturalFormNear"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "range_toPoly"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "Lib"
+            ],
+            [
+              "s",
+              "GLn"
+            ],
+            [
+              "s",
+              "SchurModule"
+            ],
+            [
+              "s",
+              "Gram"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "Data"
+            ],
+            [
+              "s",
+              "mul_fNatural_mem_rapidOfLevel_and_hol"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "New"
+            ],
+            [
+              "s",
+              "Rows"
+            ],
+            [
+              "s",
+              "Separation"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "Data"
+            ],
+            [
+              "s",
+              "goodForms_mem_rapidOfLevel"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "New"
+            ],
+            [
+              "s",
+              "Rows"
+            ],
+            [
+              "s",
+              "Separation"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        },
+        {
+          "id": [
+            [
+              "s",
+              "reproducing_formula_modKernel"
+            ]
+          ],
+          "module": [
+            [
+              "s",
+              "Lib"
+            ],
+            [
+              "s",
+              "Weil"
+            ],
+            [
+              "s",
+              "Fock"
+            ],
+            [
+              "s",
+              "ReproducingFormula"
+            ]
+          ],
+          "kind": "theorem",
+          "mask": 51
+        }
+      ],
+      "structural": []
+    }
+  },
+  "suppliers": [
+    {
+      "id": [
+        [
+          "s",
+          "prod_tableauPoly_mem_nabla"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "GLn"
+        ],
+        [
+          "s",
+          "SchurModule"
+        ],
+        [
+          "s",
+          "SchurMatrix"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 63,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "sum_schur_smul_nablaBasis"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "GLn"
+              ],
+              [
+                "s",
+                "SchurModule"
+              ],
+              [
+                "s",
+                "SchurMatrix"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 63
+          },
+          {
+            "id": [
+              [
+                "s",
+                "weylKernel_mem_nablaFam"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "GLn"
+              ],
+              [
+                "s",
+                "SchurModule"
+              ],
+              [
+                "s",
+                "Hook"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 63
+          },
+          {
+            "id": [
+              [
+                "s",
+                "PolyRep"
+              ],
+              [
+                "s",
+                "hasLeftInv_comulMatrix"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "GLn"
+              ],
+              [
+                "s",
+                "Branching"
+              ],
+              [
+                "s",
+                "BranchingVector"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 63
+          },
+          {
+            "id": [
+              [
+                "s",
+                "span_nablaBasis"
+              ],
+              [
+                "s",
+                "_simp_1_2"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "GLn"
+              ],
+              [
+                "s",
+                "SchurModule"
+              ],
+              [
+                "s",
+                "SchurMatrix"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 63
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "PolyRep"
+              ],
+              [
+                "s",
+                "cm_mulVec_weylEval"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "GLn"
+              ],
+              [
+                "s",
+                "Branching"
+              ],
+              [
+                "s",
+                "BranchingVector"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 63
+          },
+          {
+            "id": [
+              [
+                "s",
+                "mem_uniformClosure_weylRep_coeff"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "GaloisRep"
+              ],
+              [
+                "s",
+                "WeightCongruence"
+              ],
+              [
+                "s",
+                "WeightCongruence"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "Data"
+        ],
+        [
+          "s",
+          "auxLift_injective"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "New"
+        ],
+        [
+          "s",
+          "Exchange"
+        ],
+        [
+          "s",
+          "CharacterLiftNorm"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "hasRigidLabels_spaceW"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Trace"
+              ],
+              [
+                "s",
+                "LabelRigidity"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "heightLe_liftVolume_ratio"
+              ],
+              [
+                "s",
+                "_simp_1_3"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "LiftVolumeHeight"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "Data"
+        ],
+        [
+          "s",
+          "exists_theta_to_principalForms"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "New"
+        ],
+        [
+          "s",
+          "Selmer"
+        ],
+        [
+          "s",
+          "FitTwists"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "auxLift"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Selmer"
+              ],
+              [
+                "s",
+                "FitTwists"
+              ]
+            ],
+            "kind": "definition",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "auxLift_principalRep"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Exchange"
+              ],
+              [
+                "s",
+                "CharacterLiftNorm"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "inner_auxLift"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Exchange"
+              ],
+              [
+                "s",
+                "CharacterLiftNorm"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "tableTheta_adjoint_eq_zero"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "ComparisonForms"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "AuxPair"
+        ],
+        [
+          "s",
+          "FitsParams"
+        ],
+        [
+          "s",
+          "exists_isJointHarmonic"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "New"
+        ],
+        [
+          "s",
+          "Forms"
+        ],
+        [
+          "s",
+          "AuxiliaryPair"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "AuxPair"
+              ],
+              [
+                "s",
+                "FitsParams"
+              ],
+              [
+                "s",
+                "isEdge"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Forms"
+              ],
+              [
+                "s",
+                "AuxiliaryPair"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "conjHolWeight_eq_add_kernelWeight"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Exchange"
+              ],
+              [
+                "s",
+                "GridModuli"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "Data"
+        ],
+        [
+          "s",
+          "conjHolWeight_kernelWeight_bounds"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "New"
+        ],
+        [
+          "s",
+          "Exchange"
+        ],
+        [
+          "s",
+          "GridModuli"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "isolation"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "New"
+        ],
+        [
+          "s",
+          "Rows"
+        ],
+        [
+          "s",
+          "SparseThetaSum"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "isAdelicHol_pairTheta"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Weil"
+        ],
+        [
+          "s",
+          "Lift"
+        ],
+        [
+          "s",
+          "Staircase"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "mul_fNatural_mem_rapidOfLevel_and_hol"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "carrierForm_spec"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "NaturalFormNear"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "integral_mul_sum_const_mul"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Weil"
+        ],
+        [
+          "s",
+          "Lift"
+        ],
+        [
+          "s",
+          "Staircase"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "inner_adjoint_comparisonForm"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "ComparisonForms"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "exists_fNatural_approx"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "NaturalFormNear"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "exists_near_max"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "DiscreteSeries"
+        ],
+        [
+          "s",
+          "Holomorphic"
+        ],
+        [
+          "s",
+          "NearMaximum"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "exists_fNatural_approx"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "NaturalFormNear"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "Data"
+        ],
+        [
+          "s",
+          "exists_fNatural_approx"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "New"
+        ],
+        [
+          "s",
+          "Rows"
+        ],
+        [
+          "s",
+          "NaturalFormNear"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "integral_mul_sum_const_mul"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "Weil"
+              ],
+              [
+                "s",
+                "Lift"
+              ],
+              [
+                "s",
+                "Staircase"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "exists_near_max"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "DiscreteSeries"
+              ],
+              [
+                "s",
+                "Holomorphic"
+              ],
+              [
+                "s",
+                "NearMaximum"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "reproducing_formula_modKernel"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "Weil"
+              ],
+              [
+                "s",
+                "Fock"
+              ],
+              [
+                "s",
+                "ReproducingFormula"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "range_toPoly"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "GLn"
+        ],
+        [
+          "s",
+          "SchurModule"
+        ],
+        [
+          "s",
+          "Gram"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "exists_int_vector_harmonicPoly_eq"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "MonomialCoefficientVector"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "HasWeightNormLe"
+              ],
+              [
+                "s",
+                "prod"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "SemiInvariantNorm"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "HasWeightNormLe"
+              ],
+              [
+                "s",
+                "prod"
+              ],
+              [
+                "s",
+                "_simp_1_6"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "SemiInvariantNorm"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "Data"
+        ],
+        [
+          "s",
+          "mul_fNatural_mem_rapidOfLevel_and_hol"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "New"
+        ],
+        [
+          "s",
+          "Rows"
+        ],
+        [
+          "s",
+          "Separation"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "inner_adjoint_comparisonForm"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "ComparisonForms"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "isAdelicHol_pairTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "Lib"
+              ],
+              [
+                "s",
+                "Weil"
+              ],
+              [
+                "s",
+                "Lift"
+              ],
+              [
+                "s",
+                "Staircase"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "goodForms_mem_rapidOfLevel"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "Data"
+        ],
+        [
+          "s",
+          "goodForms_mem_rapidOfLevel"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "New"
+        ],
+        [
+          "s",
+          "Rows"
+        ],
+        [
+          "s",
+          "Separation"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "mul_fNatural_mem_rapidOfLevel_and_hol"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    },
+    {
+      "id": [
+        [
+          "s",
+          "reproducing_formula_modKernel"
+        ]
+      ],
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Weil"
+        ],
+        [
+          "s",
+          "Fock"
+        ],
+        [
+          "s",
+          "ReproducingFormula"
+        ]
+      ],
+      "kind": "theorem",
+      "mask": 51,
+      "reverse": {
+        "type": [],
+        "value": [
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "eq_zero_of_integral_fNatural_tableTheta"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "Separation"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          },
+          {
+            "id": [
+              [
+                "s",
+                "Data"
+              ],
+              [
+                "s",
+                "exists_fNatural_approx"
+              ]
+            ],
+            "module": [
+              [
+                "s",
+                "New"
+              ],
+              [
+                "s",
+                "Rows"
+              ],
+              [
+                "s",
+                "NaturalFormNear"
+              ]
+            ],
+            "kind": "theorem",
+            "mask": 51
+          }
+        ],
+        "structural": []
+      },
+      "direct_selected": {
+        "type": [],
+        "value": [],
+        "structural": []
+      }
+    }
+  ],
+  "verified_net_reduction": false
+}
