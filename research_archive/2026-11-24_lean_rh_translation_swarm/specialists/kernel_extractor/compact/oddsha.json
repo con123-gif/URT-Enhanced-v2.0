@@ -1,0 +1,418 @@
+{
+  "artifact_id": 15323328748,
+  "zip_sha256": "b71a6ae7942d5ced305ce74505821122ad4a96e7b060971e611ce1bab7dc5c68",
+  "raw_sha256": "a448aa317dfeb20358ecd49758b08be5703d0baa3cc5c2609b3bdc9b69b8afff",
+  "nodes": 208113,
+  "roots": [
+    "urt_native_zeta_line",
+    "run119_a2_b4_paired_relative_zeta_line",
+    "Data.audit_common_q_short_only",
+    "Data.audit_common_q_prefix",
+    "urt_run131_hybrid_star",
+    "run132_same_q_zeta_line"
+  ],
+  "root_counts": [
+    207825,
+    207937,
+    149913,
+    152243,
+    207099,
+    208027
+  ],
+  "targets": [
+    {
+      "id": [
+        [
+          "s",
+          "DirichletCharacter"
+        ],
+        [
+          "s",
+          "sum_characters_eq"
+        ]
+      ],
+      "module": "Mathlib.NumberTheory.DirichletCharacter.Orthogonality",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 85,
+      "type_count": 38,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_length_shaOdd_le"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+          "mask": 51,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "exists_isStickelbergerBound"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Voronoi.StickelbergerInteger",
+          "mask": 51,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "DirichletCharacter"
+            ],
+            [
+              "s",
+              "sum_char_inv_mul_char_eq"
+            ]
+          ],
+          "module": "Mathlib.NumberTheory.DirichletCharacter.Orthogonality",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "artin_law_component"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 615,
+      "type_count": 181,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "nsmul_component_eq_zero"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+          "mask": 51,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "reciprocity_mod_ell"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "exists_detecting_points_cocycles"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 703,
+      "type_count": 94,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_length_shaOdd_le"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+          "mask": 51,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "exists_isPrimeTriangle"
+            ]
+          ],
+          "module": "New.Selmer.TrianglePrimes",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "exists_detecting_points_component"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 742,
+      "type_count": 88,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_length_shaOdd_le"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "exists_detecting_points_hom"
+        ]
+      ],
+      "module": "Lib.ClassField.Global.Avatars",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 419,
+      "type_count": 83,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_detecting_points_cocycles"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+          "mask": 51,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "exists_length_shaOdd_le"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "exists_jacobi_family"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.Stickelberger.GaussSums",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 679,
+      "type_count": 159,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_kolyvagin_cocycles"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+          "mask": 51,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "nsmul_component_eq_zero"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "exists_length_shaOdd_le"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 949,
+      "type_count": 101,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "fit_budget_finite_run92"
+            ]
+          ],
+          "module": "C1FiniteBudgetMinimal",
+          "mask": 50,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "c2_exists_isFitFamily"
+            ]
+          ],
+          "module": "C2ValueFamilyTransport",
+          "mask": 1,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "ribet_columns"
+            ]
+          ],
+          "module": "New.Selmer.RibetElement",
+          "mask": 51,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "rowBudget"
+            ],
+            [
+              "s",
+              "_proof_3"
+            ]
+          ],
+          "module": "New.Selmer.RibetElement",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "length_le_of_detecting_points"
+        ]
+      ],
+      "module": "Lib.General.Algebra.FittingDuality",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 175,
+      "type_count": 67,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_length_shaOdd_le"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "nsmul_component_eq_zero"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 483,
+      "type_count": 87,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_length_shaOdd_le"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "sum_floorDiff_dvd"
+        ]
+      ],
+      "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+      "mask": 51,
+      "kind": "theorem",
+      "value_count": 502,
+      "type_count": 130,
+      "callers": [
+        {
+          "id": [
+            [
+              "s",
+              "exists_detecting_points_component"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+          "mask": 51,
+          "role": "value_constants"
+        },
+        {
+          "id": [
+            [
+              "s",
+              "nsmul_component_eq_zero"
+            ]
+          ],
+          "module": "Lib.Cyclotomic.Kolyvagin.ComponentBound",
+          "mask": 51,
+          "role": "value_constants"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "date": "2026-11-30",
+    "source_pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "oddsha_blob": "71e1148ba135da7530abe211af57ba8a0d63f195",
+    "component_blob": "61d0f229eda03e81c8d89372f05f7444ca45b09b",
+    "source_scope": "OddShaBound.lean 63–134; ComponentBound.lean 362–388 and detector continuation; manager board 05:12 GMT",
+    "actual_execution": "Python 17.90 seconds in sandbox; authenticated original ZIP and raw stream; membership uniqueness, graph-node/membership identity, six counts and mask histogram, header root order, axiom sets per root, target presence and caller-mask subset assertions passed. This reuses archived membership, not independent constructor-inclusive closure recomputation. No Lean replay. Direct named edge projection, not call multiplicities or transitive cut.",
+    "receipt": "46292558378 all three jobs completed success on direct job list",
+    "reproduce": "Read ZIP job/outputs/run92/root_membership.jsonl (structured id -> root_mask); reject duplicate ids; compare histogram and per-bit counts to union_summary.json. Stream gzip member joined_root_graph.jsonl.gz, hash all uncompressed bytes, for each node record inspect exact structured IDs whose final tagged string equals one of the ten target final components. Record target module, type_constants and value_constants lengths, mask; inspect value_constants, type_constants, constructors, group, mutual_block, quotient_package, rules for direct name entries matching targets, omit self and record source id, module, mask, role. Compare set of graph IDs to membership, reject duplicates, compare header roots and per-root axiom nodes to lean_collect_axioms; require caller mask subset of target mask and all ten names present. Sort targets by displayed name and callers by module/name/role. Rule objects and projection structure are not independently audited here; this is a named-edge slice only.",
+    "decision": "All ten have mask 51 (roots 0,1,4,5); no direct type edge to these ten observed. Global odd-Sha theorem has three terminal direct callers (fit budget, ribet_columns, rowBudget._proof_3), plus fallback C2 caller. Replacing character assembly cannot retire Fourier orthogonality (two other terminal callers), Jacobi family (Kolyvagin cocycles), Artin law (reciprocity), or detecting cocycles (triangle primes). Component annihilation and detector share floorDiff. Prefer a literal positive-net assembly simplification at same global theorem preserving e=0, arbitrary O/ν, uniform X, 4φ(N), both conjugation contexts, small/large-prime branches and exact premises. Do not merge distinct character or ν contexts. No mathematical proof or source reduction claimed.",
+    "resume_here": "Acceleration can consume this JSON for RUN149 exact valuation checks; translator and finite-prime lane retain separate Jacobi annihilator and detector work. Kernel next: upon receipt of a literal shorter caller patch, trace its changed supplier IDs against this same slice; no duplicate native dispatch or reopened Casimir. If no patch, record exact blocker."
+  }
+}
