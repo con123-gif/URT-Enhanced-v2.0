@@ -4786,3 +4786,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 20
 requested_by = "GPT integration; manager 20:15 selection-only handoff"
 claim = "independent"
+
+[[job]]
+id = "rh-compact-literal-main-cached-export-20261130"
+question = "Manager-approved literal original Main baseline only: authenticated retained RUN94 and RUN102 cache, explicit RUN128 cache environment binding, fresh original New.Main/Main in direct mode without cold Lake build, exact original root types/edges and standard axioms, independent constructor-inclusive closure and root subset invariant. No alternate endpoint, source deletion or human proof claim."
+run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN156_LITERAL_MAIN_CACHED_QUEUE.py --out {out}"
+timeout_minutes = 320
+requested_by = "RH manager 30 November 14:15; integration and kernel RUN128 handoff"
+claim = "independent"
