@@ -1,0 +1,244 @@
+{
+  "date": "2026-11-30",
+  "source_pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "source_path": "Lib/Shimura/GoodReduction/ThetaOrthogonality.lean",
+  "source_blob": "759f783ca424063e815a89a9626fed7be4eba028",
+  "source_lines": [
+    209,
+    224
+  ],
+  "artifact_id": 15323328748,
+  "zip_sha256": "b71a6ae7942d5ced305ce74505821122ad4a96e7b060971e611ce1bab7dc5c68",
+  "raw_sha256": "a448aa317dfeb20358ecd49758b08be5703d0baa3cc5c2609b3bdc9b69b8afff",
+  "node_count": 208113,
+  "seconds": 9.143,
+  "roots": [
+    [
+      [
+        "s",
+        "urt_native_zeta_line"
+      ]
+    ],
+    [
+      [
+        "s",
+        "run119_a2_b4_paired_relative_zeta_line"
+      ]
+    ],
+    [
+      [
+        "s",
+        "Data"
+      ],
+      [
+        "s",
+        "audit_common_q_short_only"
+      ]
+    ],
+    [
+      [
+        "s",
+        "Data"
+      ],
+      [
+        "s",
+        "audit_common_q_prefix"
+      ]
+    ],
+    [
+      [
+        "s",
+        "urt_run131_hybrid_star"
+      ]
+    ],
+    [
+      [
+        "s",
+        "run132_same_q_zeta_line"
+      ]
+    ]
+  ],
+  "root_counts": [
+    207825,
+    207937,
+    149913,
+    152243,
+    207099,
+    208027
+  ],
+  "root_axioms_reconciled": true,
+  "footer_missing": 0,
+  "terminal_bit": 32,
+  "target": {
+    "id": [
+      [
+        "s",
+        "IsAppellHumbert"
+      ],
+      [
+        "s",
+        "sum_shift_mul_shift"
+      ]
+    ],
+    "mask": 63,
+    "kind": "theorem",
+    "type_count": 67,
+    "value_count": 355
+  },
+  "incoming": [
+    {
+      "id": [
+        [
+          "s",
+          "Space"
+        ],
+        [
+          "s",
+          "exists_entireTheta_eq"
+        ]
+      ],
+      "mask": 63,
+      "role": "value_constants",
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Weil"
+        ],
+        [
+          "s",
+          "Construction"
+        ],
+        [
+          "s",
+          "FockThetaFunctions"
+        ]
+      ],
+      "source_blob": "80c7d6ba1d8942e206e7420f62e85d0209c56ae4",
+      "source_lines": [
+        104,
+        112
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "ThetaTorus"
+        ],
+        [
+          "s",
+          "riemann_relation"
+        ]
+      ],
+      "mask": 51,
+      "role": "value_constants",
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Shimura"
+        ],
+        [
+          "s",
+          "ThetaNormality"
+        ],
+        [
+          "s",
+          "RiemannRelation"
+        ]
+      ],
+      "source_blob": "37fdb825dc9315adc224ca4bda0deac6cf128eb9",
+      "source_lines": [
+        79,
+        94
+      ]
+    },
+    {
+      "id": [
+        [
+          "s",
+          "IsAppellHumbert"
+        ],
+        [
+          "s",
+          "exists_proportional_orbit_lattice"
+        ]
+      ],
+      "mask": 51,
+      "role": "value_constants",
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Shimura"
+        ],
+        [
+          "s",
+          "GoodReduction"
+        ],
+        [
+          "s",
+          "ThetaOrthogonality"
+        ]
+      ],
+      "source_blob": "759f783ca424063e815a89a9626fed7be4eba028",
+      "source_lines": [
+        225,
+        250
+      ]
+    }
+  ],
+  "roles_checked": [
+    "type_constants",
+    "value_constants",
+    "constructors",
+    "group",
+    "mutual_block",
+    "quotient_package",
+    "parent",
+    "type_projections",
+    "value_projections",
+    "rules"
+  ],
+  "verification": {
+    "unique_membership_and_node_ids": true,
+    "mask_histogram_reconciled": true,
+    "caller_mask_subset": true,
+    "baseline_run": 46167991747,
+    "baseline_jobs": [
+      141049757839,
+      141049807770,
+      141054376890
+    ],
+    "run132": 46292558378,
+    "run132_jobs": [
+      141439225567,
+      141439291679,
+      141446926342
+    ],
+    "job_status": "all six completed/success; directly reread job lists; not fresh Lean replay"
+  },
+  "navigation": "RUN123 orbit-lattice has two downstream callers; propagate to shared Schur averaging, mask 63, three direct terminal VALUE callers. Fock uses representatives modulo the range of N multiplication, RiemannRelation uses torsion-lift translations and rescaled lattice. Reject dropping general averaging merely by replacing orbit-lattice or narrowing to its quotient; even both orbit-lattice callers replaced leave two separate live routes. Keep finite T, permutation modulo L, inverse shifts, trace and cardinal factor, positive Appell-Humbert assumptions. No assumption that projective phases individually trivial. No deletion or new native replay.",
+  "reproduction": "Authenticate ZIP SHA256 and stream gzip member job/outputs/run92/joined_root_graph.jsonl.gz hashing every raw line. Read root_membership.jsonl into exact tagged tuple -> mask; reject duplicate IDs in membership and node stream. For nonself target references recursively match exact tagged ID in each named role, recording caller id, module, role, mask; assert caller mask subset of target. Count type/value constants in target. Reconcile mask histogram and per-root counts to union_summary.json and each root member axiom set to header root_axioms[].lean_collect_axioms. Require footer missing=0 and exact hashes. Python executed 9.143s; no independent global closure recomputation.",
+  "native_source_reduction": 0,
+  "status": "Authenticated archived kernel projection, source-matched caller gate. Independent human reconstruction OPEN.",
+  "resume_here": "Hand off to URT, acceleration and integration. Evaluate actual in-place orbit-lattice proof only with unchanged universal scalar statement and net-negative patch plus equivalent terminal replay. If averaging is proposed for replacement, audit Fock 104–112 and RiemannRelation 79–94 exact hypotheses first. No repeat RUN123 or duplicate CI.",
+  "handoff_to": [
+    "manager",
+    "URT compression",
+    "O(N) acceleration",
+    "integration",
+    "editor"
+  ],
+  "credit": "Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude"
+}
