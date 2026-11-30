@@ -1,0 +1,32 @@
+# RUN154 — compact original polar-window proof at the Main receiver
+30 November 2026, 15:23 GMT cycle. Human manuscript-ready derivation, same premises and same window as original; independent audit pending. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Original pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+Read current mission d659bda372380d2f4ce11ced0abb469a0bff9e64, manager board e081fcbf0d50f5b0a399609004b66676ce8c8398, ledger d596382db687b3d7c2026f2c06b8194433541a08, spine aa7a10de9fb91a336c1b14b0acbaf98bfe299385 (9240 whitespace words at direct read), five URT checkpoint excerpts, swarm, handoff, lane protocols and AGENTS. Manager specifically retains original polar window; external fixed-strip proof in RUN153 remains conditional. Prior RUN50 3e627c9ba1a8367044293f16015bde7e656ba0da already proves a stronger linear window using signed moments and exponential majorants. Reuse that mathematical mechanism, not a claim of novelty or a second formal route. Historical fixed-modulus PNT shortcut 2b574cee77d540aca6eccda33df7d8927389eb75 remains archive; no external theorem imported here.
+
+## Exact caller / source
+- New/Main.lean blob 198ed5bf26aa294898931e0649bc2b88f1389f65 lines 149–167: eventually_primeError_le_rpow calls IsPolar.exists_window_sub_mul_le at t=10^6 log x and X=towerDeg D.s / #D.thick. It uses u in [t,t²] and changes ONLY logX1 (and its proof of scale), before invoking star on the adjusted D'. Keep this exact interface.
+- New/Endgame/OneSidedCriterion.lean blob 93f9a2f5e8cde2438a3cbf030ba823c9613d0ba3 lines 38–67 (moment bound), 69–99 (window). Lib/Analytic/Landau/PolarLandau.lean blob 6b80c9062a74ecadcd9c51f9459cb3c71ac2ded9 (IsPolar, laplace_pow).
+- New/Endgame/PrimeError.lean blob 63eb3d79d95ad815878e623b96f237240058c8e2: isPolar_primeError supplies both real functions E(v)=primeError d M(exp v), E'(v)=primeError d 1(exp v). Preserve M>0, d prime, d=7 mod 8, gcd(d,M)=1 and the original entireL normalizations.
+
+## One compact proof to substitute at the existing polar-window citation
+Let E,E' be native polar functions. Their Laplace transforms are holomorphic on a common closed disk centered at 4 of radius R>3 (compactness of the disk of radius 3 in Re s>=1, with the singularity at 1 removable since (s-1)Phi(s) is analytic and takes value zero there). Choose R<4. By differentiation under the integral at 4, justified by |E(v)|,|E'(v)|<=C exp(v) and exponential domination in a neighborhood of 4, and Cauchy's derivative estimate, there is a fixed A such that
+  |int_0^infty v^k exp(-3v) E(v) dv|, |int_0^infty v^k exp(-3v) E'(v) dv| <= A k! / R^k.
+The bounds hold for ALL natural k with A,C independent of k,t,X; enlarge C>=1. Equivalently this is the existing eventually_moment_le with a fixed sufficiently large bound in its inner eventual quantifier, not a new zero-free assumption.
+
+Set k=ceil(t²/9) for t>=1 and use the normalized positive weight
+  dP_k(v)=3^(k+1)/k! v^k exp(-3v) dv, v>0.
+The exact Laplace-power identity gives P_k total mass 1 and int exp(a v)dP_k=(3/(3-a))^(k+1) for real a<3. For F=E-X E', 0<=X<=exp(t), the moment bound gives
+  |int F dP_k| <= 3 A (1+exp(t))(3/R)^k.
+On the complement B of [t,t²], the weighted mass satisfies
+  J=int_B exp(v)dP_k <= exp(4t) 2^(-(k+1)) + exp(-t²) 3^(k+1).
+Indeed on v<t use exp(v)<=exp(t) and 1<=exp(3(t-v)); on v>t² use exp(v)<=exp(2v-t²). The two exact exponential moments have parameters -3 and 2. No new probability theorem is needed: these are integrations of the same v^k exponential kernel.
+
+If F>exp(-t) throughout [t,t²], then F>=-C(1+exp(t))exp(v) elsewhere and P_k(B)<=J. Consequently
+  exp(-t) <= 3 A(1+exp(t))(3/R)^k + [exp(-t)+C(1+exp(t))] [exp(4t)2^(-(k+1))+exp(-t²)3^(k+1)].
+This is impossible for all sufficiently large t, uniformly in X: after multiplying by exp(t), every positive term tends to zero since k=t²/9+O(1), log(R/3)>0, log 2>0, 1-log(3)/9>0. Thus some u in [t,t²] satisfies F(u)<=exp(-t), the exact original theorem. The argument does not need continuity, a minimum, a sign-change theorem, or positivity of F; a.e. integrability and the pointwise native envelope suffice. No assertion of a new stronger window.
+
+At Main 158 use this result with the SAME X and t; the original admissible scale, record replacement, remainder_eq and final star estimate at D' remain unchanged. In particular all A/B/C, final polar residues, twist avoidance and Landau inputs survive. This is a compact reconstruction of the original moment route, not a replacement of the whole analytic or arithmetic endpoint.
+
+## Adaptive choice and actual evidence
+Start from Main's exact window. External fixed strip is blocked by unaudited transitive dependencies (RUN153). The archived PNT bypass changes proof route and is not selected by manager. Reuse original moments and RUN50's signed-tail idea; after identifying the normalized common kernel, the remaining obligations reduce to two explicit exponential moments with fixed shifts, avoiding RUN50's extra K,C and linear-window adapter. Merge the E and E' estimates only after matching the same radius and fixed constants; retain arbitrary X in its full original interval. Reject unsigned cancellation of F or assuming a small signed global mean forces a small value in the window without bounding the complement. All steps are direct mathematical inequalities; no synthetic tests performed. The proof of the asymptotic contradiction is the strict quadratic-vs-linear exponent margin above.
+Frozen run 46167991747 directly queried: pick 141049757839, endpoint join 141049807770, record 141054376890 all completed/success. This is historical baseline evidence, not a replay of this exposition. No native replacement, fresh Lean/pruner/scanner run, new axiom evidence, authenticated full graph traversal or verified net subtraction. Original graph and all accepted proofs unchanged. Current manager owns native build; do not register a duplicate CI job for an exposition-only change. No general O(N) claim.
+RESUME HERE: editor/audit independently check the single normalized-kernel paragraph against OneSidedCriterion 38–99 and substitute at the existing polar-window citation, not append an alternate chapter; preserve RUN50 as archive and original native proof as fallback. Handoff to manager/editor/audit. No RH closure.
