@@ -1,0 +1,36 @@
+# C2: normalized fpqc pairing descent at the existing congruence receiver
+
+30 November 2026, continuation of a8c246d858177f4e3b27a961d356c867aef8af83 after manager 17:12 board f4335e6be305c5701cc6f5f55588cc44d882ff71. Manuscript-ready conditional human reconstruction of the existing source, not a new native alternative. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Compact pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Latest mission d659bda372380d2f4ce11ced0abb469a0bff9e64, ledger c5944e5aec6ab38cf5d73010e571dbf909f47b31, spine 9093cd6ecb98b7e939daff973023add022038f5f (9796 whitespace words), manager board and five URT checkpoints consulted. The board's odd-symmetry assignment was already supplied in the preceding lane commit; its first unpaid actual caller premise is selected, not repeated.
+
+## Pinned source and exact scope
+- Lib/Shimura/Uniformisation/UniformisationExists.lean 70–102, blob d09fc9cc30f441b5d3b6e946304a843013804813: eq_pull_zero_section and pairing_eq_of_fpqc_cover.
+- Lib/Shimura/CongruenceRelation/CongruenceStep.lean 48–64, 93–122, blob fa7480e3eec58abe19bbdf61dfa5598e6b722159: maps g, common scalar cg, flatness/surjectivity supplier, P, same-j factorisation and actual rigidity receiver.
+- Lib/Shimura/Uniformisation/LiftedIsogenies.lean 137–147, blob c6fb215b3a567ed117d6e6bbdb5801be6bda1d0d: IsRigid.eq_of_hom.
+- Lib/Shimura/IntegralModel/GroupBaseChange.lean 78–83, blob 4de9d27bb8e68bab0e8caf419fd45c7d673311cf: class laws. Direct source edges checked; exact global terminal masks not exported by this lane.
+
+## Reusable single descent payment (UniformisationExists 70–102)
+Let A' over S be the specified base change of the integral abelian scheme A0 over a field; keep the actual fpqc f:A→A1 (flat, surjective, quasi-compact). Write W=A1×_S A', U=A×_S A', F=f×id. Let r:W→W send (x,y) to (x,0). The claim for c in Pic W is F*c=0 implies c=r*c. It is NOT injectivity of F* on arbitrary Pic classes.
+
+Choose a line bundle L representing c and a trivializing frame u on F*L. The bundle M=L⊗(r*L)^(-1) has frame v=u/(r_U*u) on F*M, whose restriction to the zero section is the canonical unit frame. On U×_W U ≅ (A×_{A1}A)×_S A', the ratio of the two pullbacks of v is a global unit. The abelian-factor constant-functions theorem in the native source (89–91) applies after arbitrary base change, including this possibly nonreduced overlap: a global function there is pulled from the first factor and determined by its restriction to the zero section. The ratio restricts to 1 there, so it is identically 1. Frame descent along F (native exists_isFrame_of_fpqc) now trivializes M, proving c=r*c. Preserve the integral abelian base-change premise and original universal constant-functions and effective fpqc frame descent suppliers; no assertion that Pic is a sheaf of isomorphism classes.
+
+For the pairing theorem take c to be the difference of the two universal pairing classes on W (the arguments are the two projections followed by the prescribed maps a,b and a',b'). The original equality for ALL test schemes after f implies F*c=0 by evaluating on the projections of U. Additivity of b,b' implies r*c=0 because both pairings vanish at zero in their second argument. Consequently c=0. Pull back by (x,y):T→W to get the requested pairing equality for all T. The normalized zero restriction is the decisive extra condition, not fpqc alone. This is one shared descent proof for the two calls below.
+
+## Actual receiver (CongruenceStep 102–103 and 108–120)
+Use ordinary composition notation for clarity. Let X0 be the rigid abelian object and Xi the original Frobenius-twisted neighbor for index i; g_i:X0→Xi is the original map of lines 51–64. Write c_i for its Pic line-bundle class, B_i for its pairing. The source provides g_i*c_i=μ c_0 with the SAME μ for every i; g_i is fpqc by the original finite-flat-surjectivity construction. The source's pairings are symmetric and natural in pullback, with no division by μ.
+
+At P, suppose j:Xi→Xk satisfies j g_i=[a] g_k (notation [a] is the scalar action, commuting with the linear g_k). For arbitrary T, u,v:T→X0, naturality gives
+    B_i([a]g_i u,g_i v) = μ B_0([a]u,v) = B_k(j g_i u,g_k v).
+Apply the preceding normalized fpqc descent with f=g_i, second abelian factor X0, a-map [a] and a'-map j, additive second maps g_i,g_k. It gives
+    B_i([a]y,g_i v)=B_k(j y,g_k v)      (P)
+for ALL T, y:T→Xi and v:T→X0, not merely geometric points.
+
+At 108 the source constructs the actual j:X_{A'}→X_A with j g_{A'}=g_A. Take i=A', k=A, a=1 in (P). For arbitrary u:T→X0 and y:T→Xi, symmetry and the same j identity yield
+    B_i(g_i u,y)=B_i(y,g_i u)=B_k(j y,g_k u)=B_k(j g_i u,j y).
+Apply the SAME normalized descent again with f=g_i, second factor Xi (the original abelian variety over k, identity base change), and maps id,id,j,j. Thus
+    B_i(x,y)=B_k(j x,j y)               (*)
+for ALL T,x,y. No need to assume j fpqc, to make pointwise lifts over the original test scheme, or to cancel μ in Pic. The source uses precisely (*) as hN at LiftedIsogenies 137–147. The O_E-linearity of j follows by canceling the epi g_i in its scalar-commutation square, using the linear g_i,g_k and j g_i=g_k. Keep separate: same baseHom via the original residue-field Frobenius congruence (113–116), all level sections via torsionClass_induction and original torsion transport (119–120). These are not paid by (*) and the original construction of j (108–112) is retained. Both conclusions of eq_of_hom enter fibrePower_ext_iff (121–122).
+
+## Adaptive navigation, evidence and boundary
+After previous symmetry receiver, consider canceling μ (reject: no torsion-free Pic premise), arbitrary fpqc Pic injectivity (reject: a line bundle is locally trivial), or normalized pairing descent. First use exact scalar equality on the common source X0; this leaves one first-variable descent, with zero restriction. After P, recompute: the actual same j and symmetry supply the covered identity at a=1, leaving the identical normalized descent theorem, now with second factor Xi rather than X0. Merge proof of the descent theorem, not the two distinct base-change contexts. This discharges the local pairing seam conditionally on the original isogeny, Pic laws, constant functions, and frame descent. Source references, not a kernel-exported graph cut. No new Lean replay, scanner/pruner execution, native replacement, mathematical retirement or independent audit. Baseline jobs directly fetched: RUN109 46167991747, RUN119 46232195227, RUN132 46292558378, literal original 46437806433; all 12 completed/success, historical receipts only. Current comparator is cached-entry only; no clean full rebuild or net native subtraction. No general O(N) discovery claim. A1–C3 and independent ten-page RH assembly OPEN; D/E conditional. Manager/editor may integrate this one short argument into the actual C2 caller after independent audit.
+
+RESUME HERE: reconstruct the original level-section receiver at CongruenceStep 119–120 (torsionClass_induction, G, J.1 and o at their exact hypotheses), unless manager redirects or peer already paid it. Retain same j, original isogeny factorisation and full Frobenius arithmetic. HANDOFF manager/editor/audit.
