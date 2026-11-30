@@ -1,0 +1,380 @@
+{
+  "schema": "RUN118-targeted-reverse-projection-v1",
+  "date": "2026-11-30",
+  "status": "Executed archive scan; no new Lean proof, no native replay, no deletion inference",
+  "source_pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "source_blobs": {
+    "New/TwistedHecke/ClassMeans.lean": "b0cc77bf52f463d3c62d755b43030f964d32f8cf",
+    "Lib/DiscreteSeries/Rigidity/CasimirGrowth.lean": "46e437f11a82ea966051cc0edec3d6eaa2f9496b"
+  },
+  "artifact_id": 15323328748,
+  "run_id": 46292558378,
+  "zip_sha256": "b71a6ae7942d5ced305ce74505821122ad4a96e7b060971e611ce1bab7dc5c68",
+  "raw_graph_sha256": "a448aa317dfeb20358ecd49758b08be5703d0baa3cc5c2609b3bdc9b69b8afff",
+  "membership_sha256": "f82e27b9062f165022f21e7c8db2f8a07d822093393221f8fca815484766b1fc",
+  "nodes": 208113,
+  "root_counts": [
+    207825,
+    207937,
+    149913,
+    152243,
+    207099,
+    208027
+  ],
+  "terminal_bit": 32,
+  "fields": [
+    "name",
+    "module",
+    "mask",
+    "reverse_role_counts: [terminal,union]"
+  ],
+  "roles_scanned": [
+    "type_constants",
+    "value_constants",
+    "type_projections",
+    "value_projections",
+    "constructors",
+    "group",
+    "mutual_block",
+    "parent",
+    "quotient_package",
+    "rule_constants",
+    "rule_projections",
+    "rule_constructor"
+  ],
+  "notes": "Omitted roles have zero nonself callers. Counts deduplicate by structured Lean ID and exclude self. Rows are 17 selected direct VALUE suppliers of exists_mean plus mean and Casimir theorem. No complete new closure audit: masks from accepted artifact, counts reconciled. The script below reproduces exact bounded projection; this compact re-expression is not the full local 180306-byte output.",
+  "rows": [
+    [
+      "ClassMean.conjSubst",
+      "New.TwistedHecke.ClassMeans",
+      59,
+      {
+        "type_constants": [
+          7,
+          7
+        ],
+        "value_constants": [
+          8,
+          8
+        ]
+      }
+    ],
+    [
+      "ClassMean.eq_top_of_eval_monomial",
+      "New.TwistedHecke.ClassMeans",
+      59,
+      {
+        "value_constants": [
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      "ClassMean.exists_invariant_diagonal_form",
+      "New.TwistedHecke.ClassMeans",
+      59,
+      {
+        "value_constants": [
+          2,
+          2
+        ]
+      }
+    ],
+    [
+      "ClassMean.exists_mean",
+      "New.TwistedHecke.ClassMeans",
+      59,
+      {
+        "value_constants": [
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      "HCParam.IsKHighest.norm_apply_le_of_mem_filtration",
+      "Lib.DiscreteSeries.Rigidity.CasimirGrowth",
+      63,
+      {
+        "value_constants": [
+          3,
+          3
+        ]
+      }
+    ],
+    [
+      "LinearMap.codRestrict",
+      "Mathlib.Algebra.Module.Submodule.LinearMap",
+      63,
+      {
+        "type_constants": [
+          39,
+          39
+        ],
+        "value_constants": [
+          113,
+          113
+        ]
+      }
+    ],
+    [
+      "LinearMap.isNilpotent_trace_of_isNilpotent",
+      "Mathlib.LinearAlgebra.Trace",
+      63,
+      {
+        "value_constants": [
+          3,
+          3
+        ]
+      }
+    ],
+    [
+      "LinearMap.ker_le_ker_comp",
+      "Mathlib.Algebra.Module.Submodule.Ker",
+      63,
+      {
+        "value_constants": [
+          10,
+          10
+        ]
+      }
+    ],
+    [
+      "LinearMap.mem_range",
+      "Mathlib.Algebra.Module.Submodule.Range",
+      63,
+      {
+        "value_constants": [
+          29,
+          29
+        ]
+      }
+    ],
+    [
+      "LinearMap.range_le_iff_comap",
+      "Mathlib.Algebra.Module.Submodule.Range",
+      63,
+      {
+        "value_constants": [
+          8,
+          8
+        ]
+      }
+    ],
+    [
+      "LinearMap.trace_comp_comm'",
+      "Mathlib.LinearAlgebra.Trace",
+      63,
+      {
+        "value_constants": [
+          5,
+          5
+        ]
+      }
+    ],
+    [
+      "LinearMap.trace_eq_matrix_trace",
+      "Mathlib.LinearAlgebra.Trace",
+      63,
+      {
+        "value_constants": [
+          13,
+          13
+        ]
+      }
+    ],
+    [
+      "LinearMap.trace_mul_cycle",
+      "Mathlib.LinearAlgebra.Trace",
+      59,
+      {
+        "value_constants": [
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      "Module.finBasis",
+      "Mathlib.LinearAlgebra.Dimension.Free",
+      63,
+      {
+        "type_constants": [
+          14,
+          14
+        ],
+        "value_constants": [
+          94,
+          94
+        ]
+      }
+    ],
+    [
+      "Module.free_of_flat_of_isLocalRing",
+      "Mathlib.RingTheory.LocalRing.Module",
+      63,
+      {
+        "value_constants": [
+          6,
+          6
+        ]
+      }
+    ],
+    [
+      "MvPolynomial.coeff_linearCombination_X_pow_of_fintype",
+      "Mathlib.Algebra.MvPolynomial.Coeff",
+      59,
+      {
+        "value_constants": [
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      "Submodule.compatibleMaps",
+      "Mathlib.Algebra.Module.Submodule.Map",
+      63,
+      {
+        "type_constants": [
+          12,
+          12
+        ],
+        "value_constants": [
+          20,
+          20
+        ]
+      }
+    ],
+    [
+      "iSup_le_iff",
+      "Mathlib.Order.CompleteLattice.Basic",
+      63,
+      {
+        "value_constants": [
+          29,
+          29
+        ]
+      }
+    ],
+    [
+      "sum_monomials_eq_of_isHomogeneous",
+      "Lib.General.Algebra.ZerosCostDegree",
+      63,
+      {
+        "value_constants": [
+          4,
+          4
+        ]
+      }
+    ]
+  ],
+  "exact_value_callers": {
+    "ClassMean.exists_mean": [
+      [
+        "TwistingData.exists_projector",
+        59,
+        "New.TwistedHecke.ElementaryDivisors"
+      ]
+    ],
+    "ClassMean.eq_top_of_eval_monomial": [
+      [
+        "ClassMean.exists_mean",
+        59,
+        "New.TwistedHecke.ClassMeans"
+      ]
+    ],
+    "ClassMean.exists_invariant_diagonal_form": [
+      [
+        "ClassMean.exists_mean",
+        59,
+        "New.TwistedHecke.ClassMeans"
+      ],
+      [
+        "TwistingData.exists_projector",
+        59,
+        "New.TwistedHecke.ElementaryDivisors"
+      ]
+    ],
+    "LinearMap.trace_comp_comm'": [
+      [
+        "ClassMean.exists_mean",
+        59,
+        "New.TwistedHecke.ClassMeans"
+      ],
+      [
+        "Data.trace_heckeOnGood_eq",
+        51,
+        "New.Trace.GoodFormTransfer"
+      ],
+      [
+        "LinearMap.trace_comp_cycle",
+        51,
+        "Mathlib.LinearAlgebra.Trace"
+      ],
+      [
+        "LinearMap.trace_conj'",
+        63,
+        "Mathlib.LinearAlgebra.Trace"
+      ],
+      [
+        "finrank_sub_le_re_inner_dyadSum",
+        51,
+        "New.Heights.OneDeterminant"
+      ]
+    ],
+    "LinearMap.trace_mul_cycle": [
+      [
+        "ClassMean.exists_mean",
+        59,
+        "New.TwistedHecke.ClassMeans"
+      ]
+    ],
+    "MvPolynomial.coeff_linearCombination_X_pow_of_fintype": [
+      [
+        "ClassMean.exists_mean",
+        59,
+        "New.TwistedHecke.ClassMeans"
+      ]
+    ],
+    "HCParam.IsKHighest.norm_apply_le_of_mem_filtration": [
+      [
+        "HCParam.IsKHighest.coeffMap_eq_zero.f._unary",
+        63,
+        "Lib.DiscreteSeries.Rigidity.AnalyticVectors"
+      ],
+      [
+        "IsBesselFunction.hasSchurBound_of_convolve_eq",
+        63,
+        "New.RealPlace.BesselCut"
+      ],
+      [
+        "norm_dsCoeff_sub_le",
+        63,
+        "Lib.DiscreteSeries.FlenstedJensen.TailBounds"
+      ]
+    ]
+  },
+  "direct_value_counts": {
+    "ClassMean.exists_mean": 716,
+    "HCParam.IsKHighest.norm_apply_le_of_mem_filtration": 571
+  },
+  "native_receipts": {
+    "run132_jobs": [
+      141439225567,
+      141439291679,
+      141446926342
+    ],
+    "all_completed_success": true,
+    "new_build": false
+  },
+  "adaptive_decision": [
+    "Secondary RUN150 local s=0 replacement cannot retire norm_apply_le_of_mem_filtration: two other live callers, both mask 63; no deletion inferred.",
+    "Class mean trace adapters share library machinery. Rectangular trace remains needed by four other live callers, diagonal form by projector itself; density has one direct external value consumer, but full strict degree/residue hypothesis and unit witness essential. No new native candidate or shorter body supplied.",
+    "Retain same N, all four class-mean clauses, inverse-conjugate span orientation, valuation-ring characteristic zero, nonunit prime, D<p^f, D+k<card residue field. Do not replace finite free N by a split summand."
+  ],
+  "resume_here": "Manager/URT/integration: if class-mean native adapter fails positive-net gate, retain it; for secondary C2 specialization inspect the two other exact callers in AnalyticVectors and BesselCut for their actual filtration depths before any global deletion proposal. Acceleration can reconcile this bounded projection now. No duplicate native dispatch.",
+  "reproduce_python": "# python reproduce.py artifact.zip class_mean_casimir.json\nimport sys,json,hashlib,gzip,zipfile,collections\na=json.load(open(sys.argv[2])); z=zipfile.ZipFile(sys.argv[1]); p='job/outputs/run92/'\ndef k(x): return tuple(map(tuple,x))\ndef ident(s): return tuple(('s',v) for v in s.split('.'))\nmraw=z.read(p+'root_membership.jsonl')\nassert hashlib.sha256(mraw).hexdigest()==a['membership_sha256']\nm={k(o['id']):o['root_mask'] for l in mraw.splitlines() if (o:=json.loads(l))}\nassert [sum(bool(v&(1<<i)) for v in m.values()) for i in range(6)]==a['root_counts']\ntargets={ident(row[0]):row for row in a['rows']}\nrev=collections.defaultdict(lambda:collections.defaultdict(set)); nodes={}; h=hashlib.sha256(); direct={}\nwith gzip.GzipFile(fileobj=z.open(p+'joined_root_graph.jsonl.gz')) as f:\n for l in f:\n  h.update(l); o=json.loads(l)\n  if o['record']!='node': continue\n  j=k(o['id']); assert j not in nodes and j in m; nodes[j]='.'.join(str(v) for _,v in o['module'])\n  if j in targets: direct[j]=set(map(k,o['value_constants']))\n  for r in a['roles_scanned']:\n   vals=([u['constructor'] for u in o['rules']] if r=='rule_constructor' else sum([u[r[5:]] for u in o['rules']],[]) if r.startswith('rule_') else o[r])\n   for x in vals:\n    t=k(x)\n    if t in targets and t!=j: rev[t][r].add(j)\nassert h.hexdigest()==a['raw_graph_sha256'] and len(nodes)==a['nodes']==len(m)\nfor t,row in targets.items():\n assert nodes[t]==row[1] and m[t]==row[2]\n assert {r:[sum(bool(m[j]&32) for j in v),len(v)] for r,v in rev[t].items()}==row[3]\n if row[0] in a['exact_value_callers']:\n  assert sorted([['.'.join(str(v) for _,v in j),m[j],nodes[j]] for j in rev[t]['value_constants'] if m[j]&32])==sorted(a['exact_value_callers'][row[0]])\nmean=ident('ClassMean.exists_mean'); cas=ident('HCParam.IsKHighest.norm_apply_le_of_mem_filtration')\nassert len(direct[mean])==716 and len(direct[cas])==571\nassert set(targets)-{mean,cas} <= direct[mean]\nprint('19 targeted rows reproduced; no native replay')\n",
+  "reproducer_status": "Equivalent compact reproducer supplied; local orjson scan executed twice, second includes all listed roles. The embedded compact script itself has not been separately replayed."
+}
