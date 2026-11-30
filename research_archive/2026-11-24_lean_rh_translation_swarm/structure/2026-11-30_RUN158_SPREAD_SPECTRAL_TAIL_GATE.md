@@ -2,7 +2,7 @@
 
 Status: source-matched conventional mathematics; **conditional replacement of one scalar input, not a proved new Filling estimate, not native replay, not source subtraction**. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Compact pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
 
-Manager 16:15 board 6fc8ae429a2ea42d67af12d4a62a9f746aa2a6c8 followed (supersedes previous crude_rows next action). Current mission d659bda372380d2f4ce11ced0abb469a0bff9e64, ledger 2852bd0d5cbdd37cf62f776f25b02c030664adff, live spine 19355e83564bf4f7b4dfc13125449bb10f8ec054, detailed manuscript 619ae01be98c32e053eef1c8bcd44cddd0664e7, SWARM_PROTOCOL 4b77b161d6876915c15cea5a4d4a519beaf5de74 and root AGENTS read; five lightning checkpoints fetched; three historical directive versions checked. RUN130 source-owned census and the existing spine's moment receiver already establish the Hilbert–Schmidt route; do not duplicate it as a new result.
+Manager 16:15 board 6fc8ae429a2ea42d67af12d4a62a9f746aa2a6c8 followed (supersedes previous crude_rows next action). Current mission d659bda372380d2f4ce11ced0abb469a0bff9e64, ledger 2852bd0d5cbdd37cf62f776f25b02c030664adff, live spine 19355e83564bf4f7b4dfc13125449bb10f8ec054, detailed manuscript 619ae01be98c32e053eef1c8bcd44ccddd0664e7, SWARM_PROTOCOL 4b77b161d6876915c15cea5a4d4a519beaf5de74 and root AGENTS read; five lightning checkpoints fetched; three historical directive versions checked. RUN130 source-owned census and the existing spine's moment receiver already establish the Hilbert–Schmidt route; do not duplicate it as a new result.
 
 ## 1. Actual source and context
 
