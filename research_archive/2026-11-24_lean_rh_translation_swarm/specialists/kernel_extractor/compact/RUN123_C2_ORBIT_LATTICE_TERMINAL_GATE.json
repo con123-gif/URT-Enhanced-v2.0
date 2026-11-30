@@ -1,0 +1,256 @@
+{
+  "source_pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "artifact_id": 15323328748,
+  "zip_sha256": "b71a6ae7942d5ced305ce74505821122ad4a96e7b060971e611ce1bab7dc5c68",
+  "raw_sha256": "a448aa317dfeb20358ecd49758b08be5703d0baa3cc5c2609b3bdc9b69b8afff",
+  "node_count": 208113,
+  "roots": [
+    [
+      [
+        "s",
+        "urt_native_zeta_line"
+      ]
+    ],
+    [
+      [
+        "s",
+        "run119_a2_b4_paired_relative_zeta_line"
+      ]
+    ],
+    [
+      [
+        "s",
+        "Data"
+      ],
+      [
+        "s",
+        "audit_common_q_short_only"
+      ]
+    ],
+    [
+      [
+        "s",
+        "Data"
+      ],
+      [
+        "s",
+        "audit_common_q_prefix"
+      ]
+    ],
+    [
+      [
+        "s",
+        "urt_run131_hybrid_star"
+      ]
+    ],
+    [
+      [
+        "s",
+        "run132_same_q_zeta_line"
+      ]
+    ]
+  ],
+  "terminal_bit": 32,
+  "targets": [
+    {
+      "id": [
+        [
+          "s",
+          "exists_sections_of_translation_stable"
+        ]
+      ],
+      "display": "exists_sections_of_translation_stable",
+      "mask": 51,
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Shimura"
+        ],
+        [
+          "s",
+          "ThetaGroup"
+        ],
+        [
+          "s",
+          "ComplexComparison"
+        ]
+      ],
+      "kind": "theorem",
+      "type_count": 128,
+      "value_count": 471
+    },
+    {
+      "id": [
+        [
+          "s",
+          "IsAppellHumbert"
+        ],
+        [
+          "s",
+          "exists_proportional_orbit_lattice"
+        ]
+      ],
+      "display": "IsAppellHumbert.exists_proportional_orbit_lattice",
+      "mask": 51,
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Shimura"
+        ],
+        [
+          "s",
+          "GoodReduction"
+        ],
+        [
+          "s",
+          "ThetaOrthogonality"
+        ]
+      ],
+      "kind": "theorem",
+      "type_count": 82,
+      "value_count": 508
+    },
+    {
+      "id": [
+        [
+          "s",
+          "HasGoodReduction"
+        ],
+        [
+          "s",
+          "exists_smul_thetaNorm_eq"
+        ]
+      ],
+      "display": "HasGoodReduction.exists_smul_thetaNorm_eq",
+      "mask": 51,
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Shimura"
+        ],
+        [
+          "s",
+          "ThetaNormality"
+        ],
+        [
+          "s",
+          "NormalGeneration"
+        ]
+      ],
+      "kind": "theorem",
+      "type_count": 76,
+      "value_count": 337
+    }
+  ],
+  "incoming": [
+    {
+      "caller": [
+        [
+          "s",
+          "exists_sections_of_translation_stable"
+        ]
+      ],
+      "display": "exists_sections_of_translation_stable",
+      "mask": 51,
+      "role": "value_constants",
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Shimura"
+        ],
+        [
+          "s",
+          "ThetaGroup"
+        ],
+        [
+          "s",
+          "ComplexComparison"
+        ]
+      ]
+    },
+    {
+      "caller": [
+        [
+          "s",
+          "HasGoodReduction"
+        ],
+        [
+          "s",
+          "exists_smul_thetaNorm_eq"
+        ]
+      ],
+      "display": "HasGoodReduction.exists_smul_thetaNorm_eq",
+      "mask": 51,
+      "role": "value_constants",
+      "module": [
+        [
+          "s",
+          "Lib"
+        ],
+        [
+          "s",
+          "Shimura"
+        ],
+        [
+          "s",
+          "ThetaNormality"
+        ],
+        [
+          "s",
+          "NormalGeneration"
+        ]
+      ]
+    }
+  ],
+  "source_blobs": {
+    "ThetaOrthogonality": "759f783ca424063e815a89a9626fed7be4eba028",
+    "ComplexComparison": "c793a64ee6c2dfc39e5d47f28dc611056a1b1aad",
+    "NormalGeneration": "90c68d7979dae05f271a4421aa6f90a72176adfc"
+  },
+  "seconds": 10.607,
+  "date": "2026-11-30",
+  "status": "Authenticated archived kernel projection; source-matched caller gate, not new Lean replay or mathematical closure.",
+  "credit": "Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude",
+  "source_ranges": {
+    "ThetaOrthogonality": "209–250",
+    "ComplexComparison": "69–92",
+    "NormalGeneration": "142–154"
+  },
+  "verification": {
+    "footer_missing": 0,
+    "run132_jobs": [
+      141439225567,
+      141439291679,
+      141446926342
+    ],
+    "job_status": "all completed/success, direct receipt reread",
+    "scan": "Python streaming JSONL gzip; ZIP and raw graph SHA256 matched; exact tagged target IDs checked under type_constants,value_constants,constructors,group,mutual_block,quotient_package,parent,type_projections,value_projections,rules; self edges excluded; mask subset assertion on both edges. 208113 records and membership entries. No independent global closure recomputation; no new native execution."
+  },
+  "reproduction": "Read root_membership.jsonl from job/outputs/run92 in artifact ZIP into tagged tuple -> mask map. Stream gzip joined_root_graph.jsonl.gz, hash raw bytes, count node records, select the three exact IDs and collect incoming references to the target across the ten named roles using recursive exact tagged ID matching. Assert both incoming masks are subsets of target mask and footer missing=0. Compare exact IDs, roles, masks and hashes above.",
+  "caller_gate": "Both direct callers are live in terminal bit 32 and masks 51; both edges are VALUE, zero external TYPE edges. Common scalar gamma must be independent of M: ComplexComparison uses H N for sections and H at orbit-vanishing submodule; NormalGeneration uses H for every normBall y and intersection of translated preimages. Preserve unit N, lattice exponent, nonzero witnesses, positivity, valuation/fraction-ring assumptions and paired unit products c(a)c(-a). Do not weaken to one module or assume c(a) itself integral. Reject single-caller cut, merge shared exact supplier, propagate both callers to manager/editor. Source-matched character-box delta may now be reviewed for mathematical audit; terminal gate alone does not prove it. hE path rejected by manager; no repeat.",
+  "resume_here": "Formal audit the existing character_boxes 2026-11-30_C2_VALUATION_ORBIT_LATTICE_CALLER_DELTA.md and its same-scalar transport at ComplexComparison 79–92, preserve NormalGeneration 142–154, then only consider actual original-statement net-negative patch under manager gate. Kernel next follows manager's distinct assignment.",
+  "handoff_to": [
+    "manager",
+    "character boxes",
+    "editor",
+    "formal audit",
+    "integration"
+  ],
+  "native_source_reduction": 0
+}
