@@ -1,0 +1,54 @@
+# C1 — one central projector for admissible exactness and Cartan transport
+30 November 2026, 01:24 GMT cycle. Independent source-matched human audit and local exposition substitution; no native replacement or global compression receipt. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Source pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, grh-compact/src; Lean 4.35.0; Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+
+Manager 01:12 assignment (board blob 355f82df26d729ba819a6bd4dd269e0626b3dda9): audit RUN130 §1 admissible exactness and projective equality at the actual caller, following c655179f. Read root AGENTS, mission d659bda372380d2f4ce11ced0abb469a0bff9e64, ledger 6292351650b581eea630a60fee6f5bba5e41c223, spine 15d4770bc95aa38083e3d91d790166a2c5791e50, relevant RUN125/127/130, finite-prime regulator and same-level root audits, previous central Cartan delta (195eb0c82541e91bedb4a475fbbaef8b13c9f1cf), and the five lightning checkpoints. This is not the Galois local safety/odd-Sha or integration weighted-tail lane.
+
+## 1. Independent audit: the bound needed BEFORE exactness
+
+Use the original balanced scalar z, U, common level N=q, inertia I, original d labels, m=ell^(M+1), and nonzero a|ell^M from TiltingLemma 94–134. The present argument is ONLY for ell-killed coefficients. Keep the full m-killed inequality for the later devissage. Let Q=G/U, P/U a Sylow ell-subgroup, B=N_G(P). Since z mod U is central, z belongs to B. Both [G:B] and [B:P] are prime to ell; B need not be normal in G.
+
+Write T_H for the native trivialised pairs over H, with the same set X=PlaceAboveS N (nonempty) and inertia I intersect H. The native SelmerBasic lift supplies the SAME B-family with d_B=d[G:B] labels. The previous root-transport audit gives the weaker projective root condition for both U and P in B, with modulus ell, including fixedness of the root itself at every original Frobenius. P fixes mu_ell since U does and P/U is an ell-group. Total complexity and all class-generation/support conditions remain true in the lifted fields. These are the precise ProjectiveCount hypotheses, not a claim about arbitrary B-extensions.
+
+The upper bound |T_B(A)| <= |A|^(d_B+1) for each admissible B/U-module follows without assuming exactness: take the P-fixed filtration (nonzero fixed vectors by orbit counting for an ell-group); normality of P in B makes it B-stable. Each factor is P-fixed, ell-killed, and still has z-1 invertible by passage to stable subquotients of finite modules. Its Higman operator relative to P is multiplication by [B:P]^(-1) in F_ell. The projective upper bound thus applies to each factor using the lifted family split for P. Pointwise left exactness of T_B yields the product bound inductively. This is GreenbergWilesBound 46–51 and RUN130 §1. No use of the desired equality or a general Euler characteristic formula.
+
+## 2. Reuse the SAME central projector in B and G (short substitution)
+
+In c655179f let S_z=<zbar^(ell^j)> with ord(zbar)=ell^j b, gcd(b,ell)=1. Since U<=B and z∈B, this is the very same subgroup, of the same order b, in B/U and G/U. Put e=b^(-1) sum_{s∈S_z}s. It is a central averaging idempotent over F_ell. As already proved there, on ell-killed modules z-1 injective is equivalent to eA=0, since (z-1)^(ell^j)=z^(ell^j)-1. All maps in the following paragraph are R-linear for the actual coefficient ring when applicable; F_ell acts by integer scalars. Higman operators need only be additive.
+
+For any admissible A over L=B/U, take F=Map(L,A) with diagonal action (g f)(x)=g f(g^-1 x). The constant map i:A→F is equivariant and injective. Set W=(1-e)F. Since ei(A)=0, i embeds A into W, and W and W/i(A) are admissible. The coordinate projector t(f)(x)=1_{x=1} f(x) on F has sum_{g∈L} g t g^-1=id_F, since each conjugate is the projector onto coordinate g. Restrict t_W=(1-e)t|_W; centrality gives
+    sum_{g∈L} g t_W g^-1 = (1-e) sum_{g∈L} g t g^-1 |_W = id_W.
+Thus W has Higman's property relative to U inside B. No division by |L|, no appeal to semisimplicity, no extra fixed-vector assumption. This uses precisely the central projector already needed for Cartan, rather than a separate quotient-permutation construction and separate z-power check.
+
+Apply the exact projective equality to W with the U-relative lifted family, total complexity, z fixing mu_ell, and the retained weak root guard. Set k=d_B+1. Left exactness and the BEFORE-exactness bounds from §1 give
+    |W|^k = |T_B(W)| <= |T_B(A)| |T_B(W/A)|
+             <= |A|^k |W/A|^k = |W|^k.
+All finite counts are positive. Both inequalities are equalities; in particular |T_B(A)|=|A|^k. Now for every admissible short exact sequence 0→A→M→C→0, the exact cardinal identity
+    |T_B(M)| = |T_B(A)| |im(T_B(M)→T_B(C))|
+and the equality for all three modules imply surjectivity onto T_B(C). This proves precisely the inner/outer X calls at GreenbergWilesBound 57–61, with their same k and without assuming the result of Cartan transport. The native quotient-amplification proof remains a valid alternate; the projected regular module is just a shorter human explanation reusing e. No quantitative efficiency claim (this module can be larger than the native one).
+
+## 3. Exactness descends to G with a signed correction
+
+Audit of RUN130 §1: for a target (b0,c0)∈T_G(C) lift its restriction to B by §2. Write the lift as (f,v) in T_B(M) and pi:M→C. Corestrict using the original I⊂U⊂B and conjugation-closed I (SelmerBasic 155–157). If s runs through the chosen representatives of G/B, the first component F0 satisfies, for every x,
+    pi(F0(x)) = sum_s rho_C(s)b0(s^-1 x)
+             = [G:B] b0(x) + sum_s c0(s).
+The plus sign is forced by DiscreteUnits 159–160. Lift the constant sum to m0∈M, subtract the constant trivialisation with cocycle g↦rho_M(g)m0−m0, then multiply by [G:B]^(-1) in F_ell. This constant pair vanishes on I because I⊂U. The corrected first component projects to b0; the second is determined uniquely by it since X is nonempty. Hence T_G is exact on the admissible ell-killed category. This proof does not use normality of B, triviality of c0(s), or prime-power surjectivity. It is the actual map-range proof 62–71, not a count divided by the subgroup index.
+
+Now the positive count ratio r(A)=|T_G(A)|/|A|^(d+1) is multiplicative by the native exact cardinal identity, and equals one on Higman modules by the original projective equality. The SAME central projector from §2 makes the admissible Cartan argument in c655179f applicable. Thus the original prime-killed equality follows with d, not d_B. The previous prime-power defect audit then supplies only |T_G(V)|<=|V|^(d+1) for arbitrary m-killed V. No new prime labels, class conditions, common twist, balanced scalar or modulus. Do not repeat the Selmer cancellation: its original one |V| factor is preserved.
+
+## 4. Verification and handoff
+
+The remaining substantive arithmetic input of this exactness seam is the projective equality (ProjectiveCount 15–81), not an assumed general Greenberg–Wiles equality. Its two surjections, regulator and torsion step are already derived conditionally in the regulator audit 4dc4b2f0382a19789bc6e061d524173f3c559eff with classical Dirichlet, class field theory, forward/converse reciprocity and original root guard. Keep those suppliers explicit; no new gap found at the finite-module exactness junction. No new independent proof of these classical results.
+
+Finite regression executed in JS: L=C6, ell=2, V=F2^4 with z acting on two 2-dimensional blocks by the order-three map R(a,b)=(b,a+b), together with commuting order-two shear (u,v)↦(u+v,v). The action has a nontrivial ell-part. F has dimension 24; e=1+z²+z⁴ on F. Over F2, for all 24 standard basis vectors check idempotence, complement, all six commutations with 1-e, and the trace identity for (1-e)t on the projected vectors; check constant embedding for all four basis vectors and its equivariance under all six elements. Gaussian elimination on these projected columns gives dim W=16 and rank(z-1)|W=16. 271 assertions executed successfully. This checks the proposed projector construction in one modular example, NOT the arithmetic theorem or a Lean receipt.
+
+Pinned direct source reads (exact URLs):
+- [Corepresentable 222–238](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/Corepresentable.lean#L222-L238), 3e401695d96b8ea826d60dadf0174d366f85d37c.
+- [ProjectiveModules 22–31,43–71,77–108,129–168](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Cartan/ProjectiveModules.lean#L22-L168), 284b9007cf1c69d6bfd81a4896aa55ca42684ea6.
+- [GreenbergWilesBound 23–71](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/ClassField/GreenbergWiles/GreenbergWilesBound.lean#L23-L71), ddd24b83ab5ad751a37cf473fec89994838c2746.
+- [ProjectiveCount 15–81](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/ClassField/GreenbergWiles/ProjectiveCount.lean#L15-L81), 3e305e3ad3797609b9c4b4783ce7901ce828c3e9.
+- [DiscreteUnits 157–219](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/ClassField/GaloisCohomology/DiscreteUnits.lean#L157-L219), 8f36777d8514e71b861507c96eee9d56f6d8fa61.
+- [SelmerBasic 94–157](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/ClassField/GreenbergWiles/SelmerBasic.lean#L94-L157), 5d8e27cabe1e4c5c486f7acdfc939499d0b0564e.
+- [TiltingLemma 94–150](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TiltingLemma.lean#L94-L150), 62784266136a2936dd6f8d662b79fa051d28c470.
+
+Editor/manager: substitute the short paragraph in §2 for the separate B-amplification paragraph when taking the already-selected central Cartan route; retain the upper-bound argument and signed corestriction in §§1,3. Do not append the full audit or repeat the affine route. Adaptive path: trace the actual exactness prerequisite rather than try to apply Cartan before multiplicativity; reuse the common projector at the B embedding; reject a free-module averaging argument dividing by |L| and any prime-power exactness inference. No native replay, source retirement, measured source or manuscript reduction, new build queue or O(N) proof-discovery claim. No canonical file, protected workflow, schedule, RUN109/RUN119/RUN132 change. Human RH remains OPEN.
+RESUME HERE: manager/editor check the combined projective-count/exactness/Cartan conditional insertion. Next distinct assignment should be the first still-unresolved finite-prime primitive identified by manager, not another repetition of the cardinality or peer lanes.
