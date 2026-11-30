@@ -119,7 +119,7 @@ For a hypothetical nontrivial zero ρ with Reρ>1/2 choose ε=(min(Reρ,1)−1/2
 | [RUN119](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46232195227) | 207937 | 8760375 | Frozen accepted |
 | [RUN132](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46292558378) | 208027 | 8775954 | Accepted nested same-q alternate |
 
-RUN132: 44/44 zero exits, 42 guarded modules, 58 masks, no missing references or nonstandard axioms. [Receipt](integration/2026-11-29_RUN132_PARSER_TERMINAL_ACCEPTANCE.md), [independent audit](audit/2026-11-29_RUN132_INDEPENDENT_SIX_ROOT_REACHABILITY.md), [delta](audit/2026-11-29_INTERACTIVE_RUN132_ACCEPTED_TERMINAL.md). Versus RUN119: 31 absent, 121 added (+90). Original Main and independent human assembly OPEN.
+RUN132: 44/44 zero exits, 42 guarded modules, 58 masks, no missing references or nonstandard axioms. [Receipt](integration/2026-11-29_RUN132_PARSER_TERMINAL_ACCEPTANCE.md), [independent audit](audit/2026-11-29_RUN132_INDEPENDENT_SIX_ROOT_REACHABILITY.md), [delta](audit/2026-11-29_INTERACTIVE_RUN132_ACCEPTED_TERMINAL.md). Versus RUN119: 31 absent, 121 added (+90). Original cached Main accepted; independent human assembly OPEN.
 
 **Subtractive gate:** 76149 original versus 81138 alternate code lines; failed seven-declaration deletion restored all seven. [Matched accounting](https://github.com/con123-gif/URT-Enhanced-v2.0/commit/b59939fd121125cce8becc4387d1dccc02e6c15f). No verified source reduction. Draft not self-contained.
 
@@ -132,4 +132,4 @@ RUN132: 44/44 zero exits, 42 guarded modules, 58 masks, no missing references or
 | D1/E1 | Conditional analytic implication from star, not independent derivation of star. |
 | V1/V2 | RUN132 retained; [literal original cached Main replay and two-root graph accepted](integration/2026-11-30_LITERAL_MAIN_NATIVE_ACCEPTANCE.md) (207754 declarations, standard axioms). Clean full rebuild, matched compression replay and human assembly remain unverified. |
 
-**RESUME HERE:** nonzero Fontaine scalar integrated; next consolidate the audited two-generator Frobenius at both quotient callers, retaining the ramified kernel and residue-degree gap. Marked coefficient and isotropic cusp audits queued; use net prose subtraction, no new native overlays. Height/comparison remains the manager's primary mathematical target. [Ledger](LIVE_OBLIGATIONS.md).
+**RESUME HERE:** nonzero Fontaine scalar integrated; next consolidate the audited two-generator Frobenius at both quotient callers, retaining the ramified kernel and residue-degree gap. Marked coefficient and isotropic cusp audits queued; use net prose subtraction, no new native overlays. Quantitative Hecke-height suppliers are the manager's primary compression target. [Ledger](LIVE_OBLIGATIONS.md).
