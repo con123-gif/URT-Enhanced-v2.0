@@ -1,0 +1,28 @@
+{
+  "roots": [
+    "riemannHypothesis",
+    "New.grh"
+  ],
+  "nodes": 207754,
+  "edges": 8738614,
+  "missing": 0,
+  "mask_histogram": {
+    "3": 207741,
+    "1": 13
+  },
+  "per_root": {
+    "riemannHypothesis": {
+      "exit": 0,
+      "nodes": 207754,
+      "missing": 0,
+      "log": "audit-0.json"
+    },
+    "New.grh": {
+      "exit": 0,
+      "nodes": 207741,
+      "missing": 0,
+      "log": "audit-1.json"
+    }
+  },
+  "naive_repeated_nodes": 415495
+}

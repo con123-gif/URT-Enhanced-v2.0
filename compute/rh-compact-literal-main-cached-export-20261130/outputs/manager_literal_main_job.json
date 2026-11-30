@@ -1,0 +1,62 @@
+{
+  "scope": "literal original Main baseline only",
+  "verified": true,
+  "matched_candidate_replayed": false,
+  "human_assembly_verified": false,
+  "steps": {
+    "base_download": {
+      "returncode": 0,
+      "log_sha256": "69ab0cd9819e71d67bd570cae96892d8974a6913f4fd50b666d24334f0fa3937"
+    },
+    "extension_download": {
+      "returncode": 0,
+      "log_sha256": "6308b40ce67ac1b9fb9541b37fde266a51fda028474245dde955688d48c4ab03"
+    },
+    "lean_download": {
+      "returncode": 0,
+      "log_sha256": "1b6fc1429716e77bc624ea77ccab1d8be7ede76b61a154ecf4a03d184baa4c24"
+    },
+    "lean_extract": {
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_init": {
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_fetch": {
+      "returncode": 0,
+      "log_sha256": "c4bd1549f73225e17ac8a85f9b1b5c936cc2d94385945c908340ab8a973f52d9"
+    },
+    "source_checkout": {
+      "returncode": 0,
+      "log_sha256": "011ced5ec3edc686014c3e23abcc49d5c352195afda714377bfdc98e5b51aa58"
+    },
+    "mathlib_cache": {
+      "returncode": 0,
+      "log_sha256": "29ce75d802ad154ad0fecbac1de6d1dc6ef6a43646b9f2aab788c541b45971db"
+    },
+    "literal_original_export": {
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "subset_invariant": {
+    "histogram": {
+      "3": 207741,
+      "1": 13
+    },
+    "rh": 207754,
+    "grh": 207741
+  },
+  "archives": {
+    "literal_main_union.jsonl.gz": {
+      "raw_sha256": "7b82f4fc8de9256f6cf6117dda55f8807f7279f35459b75dfaa9ede9dc079efb",
+      "gzip_sha256": "ad38017c672cb47e486b4d399eb61322030baddcd56adee844ed9a1937570adb"
+    },
+    "root_membership.jsonl.gz": {
+      "raw_sha256": "38d4425fd647b328d2b8610f77ea3cecf590cb42be4a428216237dd431aa6be2",
+      "gzip_sha256": "452df2d6a44776c223d33986d5f4a68b2c379cdd2e6aff9a26654ae9ea118d1c"
+    }
+  }
+}

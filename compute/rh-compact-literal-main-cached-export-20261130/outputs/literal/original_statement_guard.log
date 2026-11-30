@@ -1,0 +1,3 @@
+LITERAL_MAIN_TYPES_AND_EDGES_OK
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.grh' depends on axioms: [propext, Classical.choice, Quot.sound]

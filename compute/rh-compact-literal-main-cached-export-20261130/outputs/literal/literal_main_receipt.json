@@ -1,0 +1,173 @@
+{
+  "roots": [
+    "riemannHypothesis",
+    "New.grh"
+  ],
+  "mode": "direct",
+  "pin": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "original_root_export_verified": true,
+  "human_assembly_verified": false,
+  "matched_candidate_replayed": false,
+  "steps": {
+    "restore_original_extended": {
+      "argv": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/tmp/literal-main-cache-fkgh_g30/run102_extended_original.tar.zst",
+        "-C",
+        "/tmp/rh-original-main-9vxoqfs8/grh/grh-compact"
+      ],
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile_New_Main": {
+      "argv": [
+        "/tmp/rh-original-main-9vxoqfs8/lean-4.35.0-linux/bin/lean",
+        "--tstack=400000",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-Dpp.unicode.fun=true",
+        "-DmaxHeartbeats=4000000",
+        "-Ddebug.skipKernelTC=false",
+        "-j",
+        "2",
+        "-R",
+        "/tmp/rh-original-main-9vxoqfs8/grh/grh-compact/src",
+        "-o",
+        "/tmp/rh-original-main-9vxoqfs8/grh/grh-compact/.lake/build/lib/lean/New/Main.olean",
+        "/tmp/rh-original-main-9vxoqfs8/grh/grh-compact/src/New/Main.lean"
+      ],
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile_Main": {
+      "argv": [
+        "/tmp/rh-original-main-9vxoqfs8/lean-4.35.0-linux/bin/lean",
+        "--tstack=400000",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-Dpp.unicode.fun=true",
+        "-DmaxHeartbeats=4000000",
+        "-Ddebug.skipKernelTC=false",
+        "-j",
+        "2",
+        "-R",
+        "/tmp/rh-original-main-9vxoqfs8/grh/grh-compact/src",
+        "-o",
+        "/tmp/rh-original-main-9vxoqfs8/grh/grh-compact/.lake/build/lib/lean/Main.olean",
+        "/tmp/rh-original-main-9vxoqfs8/grh/grh-compact/src/Main.lean"
+      ],
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_statement_guard": {
+      "argv": [
+        "/tmp/rh-original-main-9vxoqfs8/lean-4.35.0-linux/bin/lean",
+        "--tstack=400000",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-Dpp.unicode.fun=true",
+        "-DmaxHeartbeats=4000000",
+        "-Ddebug.skipKernelTC=false",
+        "-j",
+        "2",
+        "-R",
+        "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/literal",
+        "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/literal/LiteralMainAudit.lean"
+      ],
+      "returncode": 0,
+      "log_sha256": "da1ba66ca902a4398e8cdb23aeca5426923f7c63546c8cd571893cfd34ebf96b"
+    }
+  },
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "extracted_members": 158,
+  "cache_authenticated": true,
+  "missing_nonentry_objects": [],
+  "required_nonentry_objects": 792,
+  "missing_trace_candidates": [],
+  "invalidated_entry_artifacts": [],
+  "entry_object_sha256": {
+    "New/Main": "4465626e610166ba840b153d7bc5d18e8cde12168a776cf7d56e754e577b4a55",
+    "Main": "5f7a7845f23d41ef0d92bf2e4608f28fd2959cfeffd5b41860ebd0052f92c4f2"
+  },
+  "graph_export": {
+    "returncode": 0,
+    "seconds": 147.71,
+    "log": "graph.log",
+    "argv": [
+      "/tmp/literal-main-cache-fkgh_g30/c2_value_family/earlier/native_exporter/native_graph",
+      "/tmp/rh-original-main-9vxoqfs8/lean-4.35.0-linux",
+      "Main",
+      "/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/results/job/outputs/literal/literal_main_union.jsonl",
+      "riemannHypothesis",
+      "New.grh"
+    ],
+    "axioms": {
+      "riemannHypothesis": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "New.grh": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_audit_ok": true,
+    "native_exporter_build": {
+      "source_blob": "2268ec5a79434d124afb8470c8d17cf24f416e7a",
+      "exporter_source_blob": "ee4efebb066f6775fa551ae9104cfa973e585071",
+      "independent_verifier_blob": "2e431301970196a6b786d004fb16a4320a25fe8e",
+      "collector_adapter": "strict independent const/projection union",
+      "runtime_imports_private_bodies": true,
+      "executes_module_initializers": false,
+      "new_proof_declarations_added": false,
+      "equivalence_verified": true,
+      "adopted_for_B2_or_C2": false,
+      "full_RH_replay": false,
+      "executable_sha256": "b34ea971e9c96d3d2fcd92dabc3f56615425737a730ea7ac17c900dbdb2283a7",
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "core_equivalence_verified": true,
+      "equivalence_scope": "Nat.le_refl only",
+      "compile_returncode": 0,
+      "link_returncode": 0
+    },
+    "native_graph_execution": true,
+    "new_Lean_execution": false,
+    "full_RH_replay": false
+  },
+  "graph_sha256": "7b82f4fc8de9256f6cf6117dda55f8807f7279f35459b75dfaa9ede9dc079efb",
+  "graph_summary": {
+    "roots": [
+      "riemannHypothesis",
+      "New.grh"
+    ],
+    "nodes": 207754,
+    "edges": 8738614,
+    "missing": 0,
+    "mask_histogram": {
+      "3": 207741,
+      "1": 13
+    },
+    "per_root": {
+      "riemannHypothesis": {
+        "exit": 0,
+        "nodes": 207754,
+        "missing": 0,
+        "log": "audit-0.json"
+      },
+      "New.grh": {
+        "exit": 0,
+        "nodes": 207741,
+        "missing": 0,
+        "log": "audit-1.json"
+      }
+    },
+    "naive_repeated_nodes": 415495
+  }
+}
