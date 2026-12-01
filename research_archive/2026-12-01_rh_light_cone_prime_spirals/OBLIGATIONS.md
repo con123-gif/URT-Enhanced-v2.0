@@ -325,3 +325,87 @@ regular ratio 1
 Mesh shifts reduce by about four; basis shifts negligible at reported precision. Counts near cutoff not certified exact. Coupling reduces CV and increases mean ratio relative to separable control in both parameter choices; form factor less robust. Finite-model evidence of changed fluctuations, not arithmetic correlations or universal statistics. Both coupled models miss infinite-strip arithmetic mean count by an entire power of k. No nonlinear spectral remapping allowed. Laboratory prediction for lossless exponential-cutoff scalar guide: opening all channels changes count from k log k (single channel) to k² log k (ideal infinite strip); modulation redistributes spacings without changing leading phase-space count. Measure frequency in c0/L0 units and channel count, compare modulation off/on, finite length saturation and losses. No lab data.
 
 RESUME HERE: manager audit P-I2, P1 OPEN. Next derive local conservative single-propagating-channel effective wave system with internal degrees of freedom changing scattering phases without an asymptotically unbounded second Weyl dimension; compare decoupled integrable control and preserve flux during elimination. No post hoc channel selection or arithmetic frequencies. Scoped negative control, not notification-worthy physical discovery. Arithmetic manuscript untouched; no protected files changed.
+
+## Integration physics P-I3 — 2026-12-01: lossless single-channel cavity with finite internal resonators
+
+Manager handoff. P1 OPEN; pending independent audit, not integrated into the audited arithmetic manuscript. Source preflight: AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972; BOARD.md 0c6a06e0ce52d043476fe82101604c65c40ab082 (P-M2 and exclusive assignment); preceding P-I2 in OBLIGATIONS 96fd0099e07bae1a3457e449b5c17f258c20255c; MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95 preserved; SCATTERING e26794b30f8984180a1f2325bba0200605551de8 (open channels, not this closed-cavity count); LOG_TIME aa7c77ffd1ddcb6224ae408da37997b9e057b692 (locality obstruction). AUDIT 65292abe924229068d3f3e5752d6d8b343fde88f (conditional imposed multiplication). Continuity protocol and research protocol read; separate task supersedes old queue; docs/RESEARCH_STATE.md read attempt disconnected, no old physical gate inference. No arithmetical frequencies inserted. Prior P-I2 showed an extra unbounded transverse dimension changes the k log k count to k² log k. Here retain one field channel and independently specified local point oscillators.
+
+### Model, conservation, exact count and scattering
+
+Let x=X/L0, tau=c0*t/L0, displacement in common units; field mass per unit dimensionless length set to one. Point mass m_j in units of mass of length L0, spring stiffness kap_j in units field mass of length L0 times (c0/L0)^2; Omega_j in units c0/L0. On half-line x>0 with Dirichlet at 0 take potential V=e^(2x) and M fixed point resonators q_j at distinct x_j>0. Positive quadratic energy is
+E=1/2 int (u_tau²+u_x²+V u²)dx + 1/2 sum_j [m_j(qdot_j²+Omega_j² q_j²)+kap_j(q_j-u(x_j))²].
+The autonomous equations are u_tt-u_xx+Vu+sum_j kap_j(u(x_j)-q_j)delta_xj=0 and m_j qddot_j+m_j Omega_j² q_j+kap_j(q_j-u(x_j))=0 (t here dimensionless tau). Multiplication by velocities, integration by parts, and continuity of u at the junctions give exact total-energy conservation for the finite-energy solutions. The energy form on H^1 with int V|u|² finite plus C^M is closed, positive and has compact embedding into L²⊕C^M (confinement, point trace continuity, finite-dimensional internal sector). Real coefficients preserve time reversal. This is a conservative physical model, not an inferred arithmetic law.
+
+In mass-normalized coordinates the stiffness form is H=H0+sum_j kap_j |q_j-u(x_j)|² with H0 the uncoupled exponential cavity plus the M intrinsic frequencies. Form perturbation is nonnegative of rank at most M: impose q_j=u(x_j) on any subspace of dimension d, lose at most M dimensions. The min-max principle therefore gives lambda_n(H0)<=lambda_n(H)<=lambda_(n+M)(H0), with multiplicities, and 0<=N0(k)-N(k)<=M for counts below k² (including the same convention on equality). This is exact for the continuum form, not only the finite matrix. Above all intrinsic frequencies N0(k)=N_bare(k)+M; hence 0<=N(k)-N_bare(k)<=M. By P-I1's one-dimensional phase-volume count the leading k log k/pi survives, without requiring a second propagating dimension. A fixed number of local attachments cannot generate an unbounded *cumulative* fluctuation relative to the bare spectral counting function. This does not itself bound adjacent gaps or exclude all unbounded sets of internal degrees of freedom.
+
+Eliminating q_j at real k away from Omega_j²+kap_j/m_j yields a real delta jump u'_+-u'_- = lambda_j(k) u(x_j), lambda_j(k)=kap_j (Omega_j²-k²)/(Omega_j²+kap_j/m_j-k²). Do not eliminate at the pole; retain the original coupled equations there. For a single junction on an otherwise free infinite line, incident amplitude one gives r=lambda/(2ik-lambda), t=1+r. Thus |r|²+|t|²=1, and R=|r|²=lambda²/(4k²+lambda²)~kap²/(4k²). This is for the free lead diagnostic, not a claim of transmitted energy out of the closed exponential cavity. As k approaches the shifted internal resonance, the scattering limit is total reflection. For a finite number of fixed point attachments, high-frequency isolated-junction reflection is weak, with the above explicit coefficient. No approximation at resonance is needed for the closed form.
+
+### Actual numerical experiment and controls
+
+Frozen dimensionless x_j=(.5,1,1.5,2), m=(1,2,1,.5), Omega=(8,13,21,34), kap=(3,5,2,4); no adjustment to zeta data. Compare decoupled internal oscillators, a seed-fixed random junction position/frequency control, and generic quartic potential with longer domain. Closed cavity truncation at L=6 (quartic L=10) beyond turning points for tested k<=80. Use finite-difference cavity eigenvectors normalized in dx, project point coupling to nb basis states, symmetric eigensolve, exact finite PSD rank interlacing checks. Compute raw adjacent-gap ratio and gap coefficient of variation in fixed window [40,75], above all internal resonances. No spectral remapping, no assumed RH, no new zeta data, no measured material parameters. Local Python NumPy 2.3.5 SciPy 1.17.0. Both main run and self-contained quartic run exited 0; an intermediate attempt to reuse /tmp script across tool calls failed FileNotFoundError, then reran the quartic test self-contained. The reproducible combined code below uses the same definitions and tests; not separately executed as one combined file.
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal,eigh
+M=4; xj=np.array([.5,1.,1.5,2.]); mass=np.array([1.,2.,1.,.5])
+Om=np.array([8.,13.,21.,34.]); kap=np.array([3.,5.,2.,4.])
+rng=np.random.default_rng(20261201)
+xr=np.sort(rng.uniform(.25,2.25,M)); Or=rng.uniform(8,34,M)
+def spec(dx,nb,positions,omegas,kind='exp'):
+    L=6. if kind=='exp' else 10.
+    n=round(L/dx)-1; dx=L/(n+1); x=dx*np.arange(1,n+1)
+    v=np.exp(2*x) if kind=='exp' else (1+x)**4
+    e,U=eigh_tridiagonal(2/dx**2+v,np.full(n-1,-1/dx**2),
+                         select='i',select_range=(0,nb-1))
+    h=np.diag(np.r_[e,omegas**2]); B=np.zeros((nb+M,M))
+    for j,z in enumerate(positions):
+        a=z/dx-1; i=int(np.floor(a)); t=a-i
+        B[:nb,j]=((1-t)*U[i,:]+t*U[i+1,:])/np.sqrt(dx)
+        B[nb+j,j]=-1/np.sqrt(mass[j])
+    f=np.sqrt(eigh(h+(B*kap)@B.T,eigvals_only=True))
+    g=np.sqrt(np.sort(np.r_[e,omegas**2]))
+    assert np.min(f-g)>-1e-8 and np.max(f[:-M]-g[M:])<1e-8
+    return f,g
+def stats(f):
+    f=f[(f>=40)&(f<=75)]; g=np.diff(f)
+    return len(f),np.mean(np.minimum(g[:-1],g[1:])/np.maximum(g[:-1],g[1:])),g.std()/g.mean()
+for name,p,o,kind in [('fixed',xj,Om,'exp'),('random',xr,Or,'exp'),('power4',xj,Om,'power4')]:
+    grids=[(.002,220),(.001,220),(.001,300),(.0005,300)] if kind=='exp' else [(.001,300),(.0005,300)]
+    for dx,nb in grids:
+        f,g=spec(dx,nb,p,o,kind); mask=(g>=40)&(g<=75)
+        print(name,dx,nb,'counts',[(np.searchsorted(g,k),np.searchsorted(f,k)) for k in [10,20,40,80]],'stats',stats(g),stats(f),'high shift max',np.max((f-g)[mask]),'high shift rms',np.sqrt(np.mean((f-g)[mask]**2)))
+        if dx==.001 and nb==300: mid=f.copy()
+        if dx==.0005 and kind=='exp':
+            c=np.searchsorted(f,75); print('mesh max difference',np.max(abs(f[:c]-mid[:c])))
+for low in [40,80,160,320]:
+    k=np.linspace(low,2*low,4097)[:,None]; lam=kap*(Om**2-k*k)/(Om**2+kap/mass-k*k)
+    r=lam/(2j*k-lam); t=1+r
+    defect=np.max(abs(abs(r)**2+abs(t)**2-1))
+    print('octave',low,'max refl',np.max(abs(r)**2),'mean refl',np.mean(abs(r)**2),'flux defect',defect)
+    assert defect<1e-12
+print('random positions',xr,'random omegas',Or)
+```
+
+Actual output at dx=.0005, nb=300, counts (uncoupled,coupled) at k=10,20,40,80; stats (window count, raw mean adjacent ratio, raw gap CV); maximum and RMS paired rank shift within uncoupled window:
+```
+fixed exp: counts (7,7) (19,19) (47,47) (108,107)
+uncoupled (53,.9974827854,.0374552416); coupled (52,.9694991788,.0426711977)
+max .0530215360; RMS .0293288382
+random exp: counts (6,6) (19,19) (47,47) (108,107)
+uncoupled (53,.9974827854,.0374552416); coupled (52,.9756957902,.0410087117)
+max .0622781031; RMS .0297199414
+power4: counts (6,6) (20,20) (61,61) (177,177)
+uncoupled (100,.9964785730,.1001267923); coupled (100,.9868195110,.1008664355)
+max .0315039648; RMS .0160914011
+```
+Random positions (.36235878,.95663191,1.02710978,1.58328785), Omegas (24.20020551,12.02785829,17.12898745,20.88548225). All projected interlacing assertions passed. At dx=.001,nb=300, coupled ratios fixed .9695092985, random .9756855907, quartic .9868066258; RMS shifts .0293312048, .0297110042, .0160936231. At dx=.001,nb=220, fixed/random ratios .9694435950/.9756353495. Fine mesh maximum spectral shift k<=75 was .0094018879 (fixed) and .0094449154 (random); counts near endpoints are not certified continuum counts. Coarser dx=.002 results had 53 rather than 52 coupled modes in the window. Independent isolated-junction flux test:
+```
+octave low   max R             mean R             max flux defect
+40           .003904628634     .001058385557      5.551115123e-16
+80           .000976392330     .000263797262      4.440892099e-16
+160          .000244129019     .000065927982      4.440892099e-16
+320          .000061034416     .000016480861      4.440892099e-16
+```
+No lab measurement or continuum numerical error enclosure. Quartic raw CV includes secular density change, not evidence of stronger fluctuations; adjacent ratio is the more comparable local statistic. Prior P-I1 finite zeta window ratio .614 was different window/sample, not a formal same-window comparison. No universal spacing-statistics claim. Within tested models finite local internal resonances preserve the leading count but do not make the high-frequency gaps substantially irregular. Prediction: in a lossless single-channel guide with fixed side-resonator masses and springs, doubling sufficiently high incident frequency quarters isolated-junction reflected power, independently of the exponential or power-law cavity confinement; strong localized resonant reflection remains possible. Test against disconnected and random-position junctions, independently calibrate spring stiffness and wave speed, and separate reflected energy from stored oscillator energy. This is ordinary conservative scattering with a model-class spectral obstruction, not a new universal physical law.
+
+RESUME HERE: P1 OPEN. Manager audit P-I3 (exact min-max count, local elimination, finite numerical receipts). Next test a locally finite, growing population of resonators with *independently* generated spacings and bounded physical energy per unit length; determine whether the added cumulative count and high-frequency coupling can produce irregularity without imposing prime frequencies or changing the leading Weyl law. Need derive a physically meaningful density/strength scaling before simulation; fixed finite rank alone is not sufficient. Preserve single propagating channel and compare matched total-mass/stiffness controls; coordinate with open scattering and local trap lanes. No user notification; known narrow mechanism, not a decisive broad falsification. No CI/native run, old gate, workflow or manuscript changes.
