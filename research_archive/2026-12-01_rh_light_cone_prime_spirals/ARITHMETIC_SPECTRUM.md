@@ -285,3 +285,125 @@ frozen 20 96 inverse 96 max_error 6.938893903907228e-18
 
 ## RESUME HERE — cycle 3
 G1 OPEN. A6.1 freezes all coefficients without losing the joint nonoscillatory term, A6.2 pays narrow determinant bands at the required energy scale, and A6.3 gives a real signed logarithmic saving for macroscopic denominators using Davenport, not a power bound. Single next question: use the fixed-horizon A6.1 to derive a signed grouped determinant estimate uniform for the growing coherence band |k|<=bb'/Y, including its interaction with the explicit zero-frequency receiver; aim to improve the log-power saving to power scale or identify a specific indispensable arithmetic correlation. No more generic spacing or bounded-determinant tests. Coordinate with Cone Energy and Exact Certification; manager owns BOARD and integration owns manuscript. No prior research or protected workflow edited.
+
+
+## A7 — 2026-12-01: exact cancellation of the zero receiver by a scaled divisor-count reference
+
+Status: new analytic reduction; independent audit pending, G1 OPEN. Read AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819, own A6 64794fac39ec1462a057574ee3236548d1cb1aa2, CONE_ENERGY C3 fb05b4e2bf1a708e63acf1ed274fb46477503c39, integration I3 666ed1e1453b24e1657a754eb7521577ca451833, audit A3 8e07b34d40dd984a8df160e6c61a469cacec464a and Z6 a0b1ca78af5a5e4e26de6c15ddc682f04a5081d9. The earlier discussion and recovered board ledger were available; complete historic transcripts/raw receipts were not. This is the assigned M4 cancellation task, not another standalone Moebius criterion. Use audited M2 Poisson formula and M4's explicit window and Gevrey bounds (M4 independent audit still pending at this preflight). No change to old project, gates, workflows or other owners.
+
+### A7a. An exact arithmetic reference annihilates both nonoscillatory terms together
+
+Write y=Y exp(u), Y>=2, N=floor(2Y), w the manager's nonnegative log-time probability density on [0,log 2], W(-1)=int w(u)exp(-u)du. The audited finite original-divisor identity is h(log y)=sum_(d<=N) mu(d) S(y/d)/d, where S(z)=sum_(m<=z) k(m/z), k(t)=4t acos(t)-2sqrt(1-t²), and inactive S=0. Define a reference using ordinary integer counts, with the UNIQUE scale matching the coefficient of the linear zero term,
+ r=pi/(2 zeta(2))=3/pi <1,
+ G(x)= (x/r) int w(u) exp(-u) floor(r exp(u)/x)du,
+ F(x)=int w(u) S(exp(u)/x)du,
+ V(x)=F(x)-G(x).
+Here r is an algebraic normalization fixed by the actual Poisson coefficient, not a fitted constant, a physical parameter, or a proposed new prime frequency.
+
+For every real y>=2 the finite divisor identity gives
+ sum_(d<=N) [mu(d)/d] [d/(r y)] floor(r y/d)
+  = (1/(r y)) sum_(n<=r y) sum_(d|n)mu(d) = 1/(r y).
+The upper horizon is sufficient since r<1 and y<=2Y. This holds at integer activation endpoints too. After averaging,
+                 U(Y)=W(-1)/(rY)+sum_(d<=N) mu(d)V(d/Y)/d.       (A7.1)
+It is an exact cancellation of an entire signed reference, not an assumption that the constant component is small. The two nonoscillatory coefficients are matched simultaneously as follows.
+
+For x>0 set A(t)=int w(u) J1(2pi t exp(u))du, B(t)=int w(u) exp(-u) J0(2pi t exp(u))du (the identical M4 integrals in radius variables), and D(t)=int w(u) exp(-u) sin(2pi t exp(u))du. Audited M2 and the elementary sawtooth Fourier series imply
+ F(x)=1-[zeta(2)/pi] W(-1)x + sum_(j>=1)[A(j/x)/j+x B(j/x)/(pi j²)],
+ G(x)=1-W(-1)x/(2r)+x/(pi r) sum_(j>=1) D(rj/x)/j.
+The sawtooth sign follows from floor z=z-1/2+sum_(j>=1)sin(2pi jz)/(pi j) off integers. For each fixed x the exceptional u are a finite null set; use uniformly bounded Fejer sums of the periodic sawtooth and dominated convergence, then absolute convergence of integrated coefficients. The F series converges absolutely; M4's Bessel suppression applies after averaging. Both identities hold even where F or G vanish. Since 1/(2r)=zeta(2)/pi, V has NO constant or linear zero term. Neither separate summatory function in M4's Z_N has been bounded or discarded.
+
+For explicit connection to the reduced rational-frequency lane, define C_b=sum_(l<=N/b) mu(bl)/l² as in M4, and C'_b=sum_(l<=N/b)mu(bl)/l. Define Zbar_N=sum_(d<=N)mu(d)/d-zeta(2)W(-1)/(pi Y) sum_(d<=N)mu(d). Averaging the exact reference and reducing j/d=a/b gives the signed identity
+ Zbar_N + (1/(pi r Y)) sum_(b<=N) C'_b sum_(a>=1,gcd(a,b)=1) D(rYa/b)/a
+       = W(-1)/(rY).                                         (A7.2)
+Consequently the actual zero+slow Bessel sector can be replaced by the difference of two explicit rational-wave sums (Bessel minus scaled sine), plus W(-1)/(rY). In this representation the sine amplitudes carry the *different* coefficient C'_b, not C_b. Proof: in the sine part G(d/Y) the factor d/Y cancels the original 1/d; j=al gives 1/(al), and summing over d=bl yields C'_b/a. Every regrouping is absolutely justified after averaging and finite b. This pays the separate zero term by exact signed cancellation against a known additional wave family, not by a power estimate for a Mertens sum. No claim that the difference of the two wave families is small at RH scale has been made.
+
+### A7b. Stronger localization in the original divisor, with no residual zero term
+
+M4 establishes |A(t)|+|B(t)| <= C exp(-c sqrt(t)) for t>=1. For D the same bound follows directly by ordinary integration by parts in v=exp(u) against w(log v)/v², with the Gevrey derivative bound C^(m+1)(m!)² proved in M4. Endpoint terms vanish, and choosing m of order sqrt(t) proves stretched-exponential rejection; no high-order Bessel asymptotic or random phases. Bounded t can be absorbed into the constant. It follows from the two displayed series and matched zero terms that
+                  |V(x)| <= C exp(-c1/sqrt(x)),  0<x<=1.       (A7.3)
+Indeed each j contributes exp(-c2 sqrt(j/x)); split the exponential into two halves and sum the second half against 1/j or 1/j² using x<=1, with constants independent of x. The same estimate with constants depending on m holds for (x d/dx)^m V: rewrite the smoothing in log x with translation on w, differentiate the compact kernel, and apply the same reasoning to w^(m). The matching holds for any such signed window (constant term int w^(m), linear term int w^(m)exp(-u)). For fixed m, its derivatives retain Gevrey order 2, by absorbing the fixed factorial ratio into an exponential. Ordinary derivatives are x^-m times a polynomial in x d/dx, so V extends smoothly by zero at x=0, with all derivatives zero. Smoothness away from 0 follows from convolution with the locally integrable S and floor receiver. Both F and G are zero for x>2 (G already for x>2r), and the smoothed V is a fixed compactly supported smooth test, not a fitted or Y-dependent weight.
+
+Let R=(log Y)^4 for large Y. The d<=Y/R portion of A7.1 is bounded by C log(2Y) exp(-c1 sqrt R), hence O_M(Y^-M) for EVERY fixed M>0, unconditionally. In particular
+ U(Y)=W(-1)/(rY)+sum_(Y/(log Y)^4<d<=2Y) mu(d)V(d/Y)/d + O_M(Y^-M).    (A7.4)
+This localizes the full joint scalar in the original arithmetic divisor, with the previous explicit constant sector removed algebraically. It is sharper structurally than merely deleting high a/b in M4: no independent constant cancellation remains to be guessed. For the reduced sine-wave representation the same polylogarithmic active cutoff as M4 holds: |C'_b|<=1+log(N/b), and the discarded Ya/b>=R terms in A7.2 are at most C exp(-c3 sqrt R), since after splitting the exponential, Ya/b>=a/2, sum_a exp(-c sqrt(a/2))/a<infinity, and sum_(b<=N)(1+log(N/b))=O(N)=O(Y). These estimates retain exact signs in the finite expression.
+
+This is a real cancellation of the old two zero terms, not the requested final power cancellation of the residual. It gives a particular smooth arithmetic test V with a fixed formula; generic cancellation of mu on long intervals cannot simply be assumed. M4's pole preservation means U itself must detect any off-line zero. The harmless explicit reference is O(1/Y), so A7.4 preserves that obstruction. A possible next attack is to exploit the exact difference-of-wave structure of V and its fixed Mellin symbol rather than bound arbitrary smooth Moebius sums. For Re s>1, direct Mellin integration gives
+ int_0^infty V(x)x^(s-1)dx
+  = W(s)[ zeta(s) kappa(s) - zeta(s+1) r^s/(s+1) ],
+ kappa(s)=int_0^1 k(t)t^(s-1)dt.
+Proof: F by summing m^-s and changing variable t=m x exp(-u); G by writing floor as sum of indicators, then integrating x^s over 0<x<=r exp(u)/m. The latter contributes zeta(s+1) r^s/(s+1), with the indicated W(s). Absolute convergence is immediate for Re s>1. The left side is entire by A7.3 and compact support. Thus the formula continues across apparent poles by cancellation (do not treat its separate summands as entire). At s=rho-1 for an off-line nontrivial zero rho with Re rho>1/2, zeta(s+1)=0, so the subtraction cannot null the original Mellin numerator. This agrees with M4's zero-sensitivity; no proof of zero exclusion. No literature novelty or physical inference claimed.
+
+### Actual local execution (Python 3, NumPy/SciPy; exact rational floors, floating independent window controls)
+
+The Machin formula pi=16 atan(1/5)-4 atan(1/239) with alternating rational partial sums brackets r exactly. For 11 real rational y, check every floor in the reference using the exact bracket and the exact signed divisor sum, including inactive d. Then compare to the direct totient echo. For the grouped sine identity use an independent polynomial probability density in radius v, 30(v-1)^2(2-v)^2, NOT the manager's infinite-convolution density; this checks algebraic grouping and signs, not M4's Gevrey rate. Code actually executed:
+
+```python
+from fractions import Fraction as F
+from math import acos,sqrt,pi,fsum,gcd
+from scipy.integrate import quad
+import numpy as np
+N=2048
+mu=[1]*(N+1); mu[0]=0; phi=list(range(N+1))
+for p in range(2,N+1):
+ if phi[p]==p:
+  for n in range(p,N+1,p): mu[n]*=-1; phi[n]-=phi[n]//p
+  for n in range(p*p,N+1,p*p):mu[n]=0
+def atan_bounds(q,m):
+ s=sum((F((-1)**j,(2*j+1)*q**(2*j+1)) for j in range(m)),F(0))
+ t=s+F((-1)**m,(2*m+1)*q**(2*m+1))
+ return min(s,t),max(s,t)
+a,b=atan_bounds(5,30);c,d=atan_bounds(239,12)
+p0,p1=16*a-4*d,16*b-4*c
+rlo,rhi=3/p1,3/p0; r=3/pi
+checks=0; errs=[]
+def k(x):return 4*x*acos(x)-2*sqrt(max(0.,1-x*x))
+for y in [F(2),F(17,3),F(16),F(97,4),F(64),F(257,3),F(128),F(511,2),F(512),F(1024),F(2048)]:
+ m=int(y); floors=[]
+ for d in range(1,m+1):
+  lo=int(rlo*y/d); hi=int(rhi*y/d); assert lo==hi
+  floors.append(lo);checks+=1
+ assert sum(mu[d]*floors[d-1] for d in range(1,m+1))==1
+ yf=float(y)
+ h=fsum(phi[n]/n*k(n/yf) for n in range(1,m+1))
+ residual=fsum(mu[d]/d*(fsum(k(j*d/yf) for j in range(1,int(y/d)+1))-d/(r*yf)*floors[d-1]) for d in range(1,m+1))
+ err=abs(h-residual-1/(r*yf));assert err<1e-10;errs.append(err)
+print('exact floor bounds',checks,'divisor sums',len(errs),'max direct echo discrepancy',max(errs))
+w=lambda v:30*(v-1)**2*(2-v)**2
+W=quad(lambda v:w(v)/v,1,2,epsabs=1e-13)[0]
+for Y in [4,8,16]:
+ N0=2*Y
+ def integ(d,typ):
+  if typ=='F':
+   points=[m*d/Y for m in range(1,N0//d+1) if 1<m*d/Y<2]
+   return quad(lambda v:w(v)*fsum(k(j*d/(Y*v)) for j in range(1,int(Y*v/d)+1)),1,2,points=points,epsabs=1e-10,limit=500)[0]
+  points=[m*d/(r*Y) for m in range(1,int(2*r*Y/d)+1) if 1<m*d/(r*Y)<2]
+  return quad(lambda v:w(v)*d/(r*Y*v)*int(r*Y*v/d),1,2,points=points,epsabs=1e-13)[0]
+ Fv=np.array([integ(d,'F') for d in range(1,N0+1)])
+ Gv=np.array([integ(d,'G') for d in range(1,N0+1)])
+ coeff=np.array([mu[d]/d for d in range(1,N0+1)])
+ lhs=coeff@Fv; rhs=W/(r*Y)+coeff@(Fv-Gv)
+ null=coeff@Gv; assert abs(null-W/(r*Y))<1e-12; assert abs(lhs-rhs)<1e-12
+ print('smoothed null',Y,'echo',format(lhs,'.12g'),'null',format(null,'.12g'),'delta',format(abs(lhs-rhs),'.3g'))
+ Z=fsum(mu[d]/d for d in range(1,N0+1))-W/(2*r*Y)*sum(mu[1:N0+1])
+ A=512
+ B=fsum(fsum(mu[b*l]/l for l in range(1,N0//b+1))*
+   fsum(quad(lambda v:w(v)/v,1,2,weight='sin',wvar=2*pi*r*Y*a/b,epsabs=1e-12)[0]/a
+    for a in range(1,A+1) if gcd(a,b)==1)
+   for b in range(1,N0+1))/(pi*r*Y)
+ err=abs(Z+B-W/(r*Y)); assert err<1e-8
+ print('grouped sine zero cancellation',Y,'A',A,'error',format(err,'.4g'))
+```
+Actual final rerun stdout, exit 0 (no warnings):
+```
+exact floor bounds 4163 divisor sums 11 max direct echo discrepancy 7.263070353480394e-16
+smoothed null 4 echo 0.175601219501 null 0.177411409606 delta 2.78e-17
+grouped sine zero cancellation 4 A 512 error 2.073e-13
+smoothed null 8 echo 0.0906532109445 null 0.0887057048031 delta 5.55e-17
+grouped sine zero cancellation 8 A 512 error 5.597e-13
+smoothed null 16 echo 0.0425775553425 null 0.0443528524015 delta 7.63e-17
+grouped sine zero cancellation 16 A 512 error 4.95e-13
+```
+4163 exact floor enclosures, 11 exact signed divisor identities, 11 floating direct echo checks, 3 smooth null checks and 3 truncated grouped sine checks. The floating controls are not certified tail bounds or evidence for RH. No Lean or CI run.
+
+## RESUME HERE — A7
+G1 OPEN. A7.1/A7.2 cancel the actual two zero terms using a scaled floor receiver whose signed divisor sum is exactly known. A7.4 leaves only a fixed smooth difference weight on original near-macroscopic divisors and an explicit O(1/Y) term. The remaining obstruction is the RH-scale cancellation of THAT signed residual, not the old separated zero-frequency estimate or generic frequency spacing. Single next question: exploit the fixed Mellin symbol and the difference between C_b and C'_b to obtain a genuine bound on the residual (or an exact obstruction to a proposed cancellation), without importing RH, arbitrary smooth Moebius estimates at power scale, or starting a standalone Mertens program. Request independent audit of A7.1–4 and their relation to M4; manager owns BOARD, integration owns manuscript. No changes to other files, prior work, gates, workflows or schedules.
