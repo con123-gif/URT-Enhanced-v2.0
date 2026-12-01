@@ -183,3 +183,93 @@ No quadrature error certified; reported values are finite sanity checks only.
 
 ### RESUME HERE — Z5
 Ask audit to check two-term constants, prime-power weights and P_R late projection. G1 remains unpaid for the complementary finite feedback g_L-b_{r,L}; Z5 removes only the near-arrival strip at the required rate and supplies an explicit actual signed cross term. Next action: extend the exact signed same-receiver calculation to two overlapping integer arrivals and determine the surviving weighted prime-pair term, then attempt to bound the growing-width remainder without an RH-scale premise. Do not simply raise r in the unsigned bound and declare success. No changes to other lanes, old research, gates, workflows or schedules; no native/CI acceptance.
+
+
+## Z6 — 2026-12-01: overlapping arrival layers, parity cancellation and exact centered pair residual
+
+Status: analytic derivation and executed local numerical control, independent audit pending; G1 OPEN. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M3 c55a1461494105c544e0d5850dfa3a6c0ef0eae2, AUDIT A3 8e07b34d40dd984a8df160e6c61a469cacec464a, OBLIGATIONS I3 666ed1e1453b24e1657a754eb7521577ca451833 and Z5 blob 21605160506b3c2f79127156afb83c2dac757f1f (commit 512e7200af00359e2b0421494bbea2f1457aad41) read. A3 accepts M3 increments and I2/C2 in stated scope; no Z4/Z5 independent acceptance asserted. I3 pays high rational frequencies in spatial receiver, pending audit; this lane instead treats actual I1 prime forcing. No old reconstruction or independent Mertens route. Raw historical conversation receipts not newly retrieved.
+
+### Z6.1 Uniform overlapping-arrival formula (new)
+
+Use exactly Z5's B_r(log y), but allow a radius width 1<=r<=Y/4 constant throughout [Y,2Y], Y>=8. Then y/(y-r)<=4/3<2, so h(v)=K(v) still holds for all receiver lags in the strip. Define
+ w(y)=1/(y² log² y), J=integral_Y^(2Y) w(y)dy,
+ L1=sum_(Y<=n<2Y) Lambda(n) w(n),
+ L2=sum_(Y<=n<2Y) Lambda(n)^2 w(n),
+ Q_d=sum_(Y<=n<2Y) Lambda(n)Lambda(n-d) w(n) (1<=d<r),
+ I_d(r)=integral_0^(r-d) sqrt(x(x+d)) dx.
+Here Q_d is a weighted actual prime-power pair count, not an assumed correlation limit. All n-d positive. Put U_r(Y)=integral_Y^(2Y)|B_r(log y)/log y|²dy/y. Then with an absolute error constant,
+ U_r(Y) = 4r² L2 + 16 sum_(1<=d<r) I_d(r) Q_d
+          -(64/9)r³ L1 +(32/9)r³ J + O(r^4/Y²).       (Z6.1)
+
+Proof: set P(y)=sum_(y-r<n<=y) Lambda(n)sqrt(y-n), m=(2/3)r^(3/2). Uniform Taylor on 0<=x/y<=1/4 gives k(1-x/y)=2sqrt(2x/y)+O((x/y)^(3/2)). On this interval 1-1/n differs from 1 by O(1/Y), continuum density differs from 1 by O(1/Y). Since at most r+1 integers occur and Lambda(n)<=log(2Y), the actual receiver B_r(log y) is 2sqrt(2/y)(P(y)-m)+O(r^(5/2)log Y/Y^(3/2)). The leading term is O(r^(3/2)log Y/sqrt Y). The squared-energy error after integration with dy/(y log² y) is O(r^4/Y²), using r<=Y/4 for the error-square term. Thus U_r(Y)=8 integral w(y)(P(y)-m)^2 dy+O(r^4/Y²).
+
+For P², write the diagonal over n and twice the pairs over larger n and smaller n-d. Each pair is supported on y=n+x, 0<=x<r-d, with product sqrt(x(x+d)); the diagonal integral is r²/2. For P the kernel integral is m. Freeze w(y) to w(n) at relative error O(r/Y) since |w'/w|<=C/Y on the extended range [Y-r,2Y+r]. The unweighted P² and m P terms are each pointwise O(r³ log² Y); after multiplying by w and integrating, freezing costs O(r^4/Y²). End corrections near Y and 2Y occupy total length <=2r and have the same pointwise bound, hence cost O(r^4/Y²). Equivalently apply these bounds to the extended edge cells before truncating to n in [Y,2Y). Substitution yields the four terms in Z6.1. No prime-pair asymptotic, RH or independence. In particular for r<=Y^(1/4) the uniform approximation error itself is at the required O(Y^-1) local scale even for polynomially growing widths. The signed pair expression is NOT thereby paid.
+
+### Z6.2 Exact parity gain and first genuine twin-prime term
+
+For fixed odd d, if Lambda(n)Lambda(n-d)>0 then one integer is even and must be a power of 2. At most O(log Y) possibilities, so Q_d=O_d(log Y/Y²)=o(J). Thus for every fixed 1<=r<=2, Z5's two-term law holds unchanged:
+ U_r(Y)=4r² J1(Y)-(32/9)r³ J2(Y)+o_r(J2(Y)).
+Here J_j are Z5's integrals; use its unconditional quantitative PNT to replace L2 by J1 and L1 by J2 with o(J2) error for fixed r. For 2<r<=3 only the d=2 term survives at order J2:
+ U_r(Y)=4r² J1(Y)-(32/9)r³ J2(Y)+16 I_2(r) Q_2+o_r(J2(Y)).   (Z6.2)
+The coefficient I_2(r)>0. The contribution to Q_2 from either integer a proper prime power is O(Y^(-3/2)log Y)=o(J2), by counting O(sqrt Y log Y) powers. Hence
+ Q_2=sum_(Y<=p<2Y, p and p-2 prime) p^-2 + o(J2).
+Indeed log(p-2)/log p=1+O(1/(Y log Y)). Selberg's classical upper sieve gives Q_2=O(J2) (Rudnick, Selberg's sieve—twin primes, Theorem 1.2, indexed text retrieved at https://www.math.tau.ac.il/~rudnick/courses/sieves2015/selberg%20sieve%20twin%20primes.pdf#page=2; direct PDF open failed; also J.-H. Evertse, ANT Chapter 12, indexed p. 66, https://pub.math.leidenuniv.nl/~evertsejh/ANT-Chapter12.pdf#page=10). No assumed asymptotic for Q_2/J2. Thus the first overlapping prime pair enters at precisely the same potential order as the continuum cancellation, with POSITIVE sign. It cannot be set to zero by geometric phase averaging. The fixed-width sector r<=3 still satisfies the Z5.2 paid projection estimate; its exact second-order coefficient for r>2 is not evaluated. This is not a claim that an RH proof requires resolving twin primes.
+
+### Z6.3 Growing widths: cancel the common continuum term before norms
+
+Extend I_d to real 0<=d<=r. It is nonnegative decreasing (write integral_d^r sqrt(v(v-d)) dv) and its integral over d is 2r³/9 by Tonelli, since it is half the square of integral_0^r sqrt(v)dv. Therefore sum_(1<=d<r) I_d = 2r³/9+O(r²), with absolute constant bounded via I_0=r²/2. Define q=L1²/J (J>0). Exact regrouping of Z6.1 gives
+ U_r(Y)=4r² L2 +16 sum_(1<=d<r) I_d(Q_d-q)
+     +(32/9)r³ (L1-J)^2/J
+     +O(r² q+r^4/Y²).                                 (Z6.3)
+This squares the actual empirical mean discrepancy, rather than replacing L1 by its PNT prediction prematurely. The O(r² q) is an explicit discretization error, not a presumed cancellation. For large Y, Z5's quantitative PNT gives L2=O(1/(Y log Y)), q=O(J), but does not make the discrepancy term small enough for polynomial r using that estimate alone. The signed centered Q_d-q sum remains unbounded at the required scale. Dropping all pair signs gives at most U_r(Y)=O(r³/(Y log Y)): indeed P²<=(r+1)sum Lambda(n)^2(y-n); integrate against w using support length r and L2 on the enlarged dyadic interval, and include m²J. This only improves a logarithm over Z5's elementary bound; no fixed-positive power width is paid. 
+
+An attempted use of square-root short-interval variance also fails to establish the required bound by this route. For D_y(v)=sum_(y-v<n<=y) Lambda(n)-v, Stieltjes integration by parts gives P(y)-m=sqrt(r)D_y(r)-(1/2)integral_0^r D_y(v)dv/sqrt(v). Even if one supplied the hypothetical bound integral_Y^(2Y)|D_y(v)|²dy<=C Y v log^A Y uniformly for 0<v<=r, Minkowski only gives ||P-m||_2<=C' sqrt Y r log^(A/2)Y and U_r(Y)=O(r² log^(A-2)Y/Y+r^4/Y²). The r² cost is still too large for r=Y^delta and arbitrary epsilon. This is a limit of that norm argument, not a lower bound or a universal impossibility theorem. A new signed cancellation across delay ranges, or a stronger bound for the actual joint receiver, is needed. Do not spend subsequent cycles seeking a twin-prime asymptotic merely for the already-paid fixed widths.
+
+### Executed local control (Python NumPy/SciPy, no CI)
+
+For integer r=2,3, direct 48-point Gauss–Legendre integration of original signed B_r compared with Z6.1, with all prime powers and exact finite Q_d. Columns Y,r,U_r, (U_r-pred)/U_r, pair term/diagonal, Q_2/J, Q_1/J:
+256 2 0.00359370621671 -0.0251201 0.00469576 1.11713 0.0330482
+256 3 0.00722057318456 -0.0300944 0.0970224 1.11713 0.0330482
+1024 2 0.000798208168212 -0.00633663 0 1.42851 0
+1024 3 0.00172710804737 -0.00793704 0.0955433 1.42851 0
+4096 2 0.000177362732256 -0.00225935 0 1.37592 0
+4096 3 0.00038600088962 -0.00262287 0.0771425 1.37592 0
+16384 2 3.98564170327e-05 -0.000400977 0 1.36456 0
+16384 3 8.71453688794e-05 -0.000523599 0.0655289 1.36456 0
+65536 2 9.0431272549e-06 -0.000158026 1.82446e-05 1.33883 0.000247527
+65536 3 1.98096912579e-05 -0.00018835 0.0560596 1.33883 0.000247527
+
+Actual code executed with OPENBLAS_NUM_THREADS=1, exit 0:
+    import numpy as np
+    from numpy.polynomial.legendre import leggauss
+    from scipy.integrate import quad
+    N=131072
+    lam=np.zeros(N+1); prime=np.ones(N+1,dtype=bool); prime[:2]=False
+    for p in range(2,int(N**.5)+1):
+        if prime[p]: prime[p*p::p]=False
+    for p in np.flatnonzero(prime):
+        q=int(p)
+        while q<=N: lam[q]=np.log(p); q*=int(p)
+    x,w=leggauss(48); x=(x+1)/2; w=w/2
+    v=x*x; wv=w*2*x
+    k=lambda d:4*(1-d)*np.arccos(1-d)-2*np.sqrt(d*(2-d))
+    for Y in [256,1024,4096,16384,65536]:
+        ns=np.arange(Y,2*Y); wt=1/(ns**2*np.log(ns)**2)
+        S0=np.dot(wt,lam[ns]**2); S1=np.dot(wt,lam[ns]); S=[np.dot(wt,lam[ns]*lam[ns-d]) for d in [1,2]]
+        J2=quad(lambda t: 1/(t*t*np.log(t)**2),Y,2*Y)[0]
+        for r in [2,3]:
+            E=0.
+            for start in range(Y,2*Y,512):
+                n=np.arange(start,min(start+512,2*Y))[:,None]; y=n+x
+                atom=sum((1-1/(n-d))*lam[n-d]*k((x+d)/y) for d in range(r))
+                z=y[:,:,None]-r*v
+                density=1-1/(z+1)-2/z**2
+                cont=np.sum(density*k(r*v/y[:,:,None])*r*wv,axis=2)
+                E+=np.sum(w/(y*np.log(y)**2)*(atom-cont)**2)
+            Is=[quad(lambda t: np.sqrt(t*(t+d)),0,r-d,epsabs=1e-12)[0] for d in range(1,r)]
+            pairs=16*np.dot(Is,S[:r-1]); diag=4*r*r*S0; pred=diag+pairs-64/9*r**3*S1+32/9*r**3*J2
+            print(f'{Y:6d} {r} E={E:.12g} rel_error={(E-pred)/E:+.6g} pair/diag={pairs/diag:.6g} S2/J2={S[1]/J2:.6g} S1gap/J2={S[0]/J2:.6g}')
+No certified quadrature error or inferred twin prime limit; finite sanity control only.
+
+### RESUME HERE — Z6
+G1 OPEN. Z6.1 uniform expansion error paid up to r=Y^(1/4), Z6.2 first twin-pair correction, Z6.3 common continuum cancellation and centered residual. Independent review pending. Next action: move beyond separate near-arrival strip norms: derive exact mixed covariance between the paid short-delay B_r and the neighboring delayed strip, with the same receiver and no independence assumption; investigate whether summing signed delay blocks before taking norms cancels the r² variance cost identified here. Do not rederive Z5/Z6 or claim fixed-width pair estimates imply full echo. Coordinate with integration I3, no edits to its ledger. No old project, other lane, gate, workflow or schedule changes. No CI/native acceptance asserted.
