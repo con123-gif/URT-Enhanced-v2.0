@@ -167,3 +167,98 @@ Comparison: no golden angle, radial factor or external phase is used. The sign b
 
 ## RESUME HERE — cycle 4
 G1 OPEN. U6 proves that a complete prime/double-prime family block in the signed scalar carries a definite order 1/log Y component even after M4 fast-wave rejection. One exact zero-term cancellation is paid; the coherent joint level of this family is not. Next single action: derive the complementary grouped prime-family contribution at the same scale by allowing shorter prime multipliers and compare its exact signed kernel with U6.3; determine whether cancellation of the leading logarithmic terms is forced by an explicit arithmetic identity or needs genuinely stronger distribution estimates. Keep all zero terms and use only actual receiver coefficients; coordinate with the Arithmetic Spectrum owner (who owns growing determinant bands) and Cone Energy owner (joint constant-wave grouping). No prior research, peer file, workflow or schedule changed.
+
+
+## Cycle 5 — 2026-12-01: growing complete giant-prime families cancel the first logarithmic level, but generate an exact second level (U7)
+
+Status: analytic derivation using independently accepted A7 and classical unconditional number theory; independent audit of U7 pending. One local exact rational constant enclosure executed below; no CI or RH proof. Preflight root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager M5 BOARD 41975ae864700f5be8a52911d28f8192afbbc001, own U6 7d7da9749ea25fe2c97fc3be0cb4dcfb3aa97d1a, A7 142793f09e0f08e9e9afc2c7f72459d921b68d5e, C4 56437d7b52c4df9be6f2c6df3cda4321a658d347 and I4 8c0c5643de728703fae133331daff68475b7fde1 read. This answers M5's specific growing multiplier and cross-window task, rather than re-proving M5.1. Earlier raw spiral-test receipts not newly recovered. A7 exact null subtraction and full unconditional subexponential bound accepted per M5. No old work or peer edits.
+
+### U7.1 Exact signed sector and growing-horizon cancellation
+
+Use actual A7 weight V(x)=F(x)-G(x), smooth, supported on [0,2], flat at 0 (all orders), with r=3/pi and W(s)=int omega(u)e^(su)du, W(0)=1. The actual residual is R(Y)=sum_d mu(d)V(d/Y)/d, differing from U(Y) by the explicit O(1/Y) reference. Put T=log Y, D=exp(T^(1/5)). The choice 1/5 is a proof convenience, not a physical constant or fit: any fixed 0<eta<1/3 works for D=exp(T^eta).
+
+Select EVERY original divisor d with a prime factor p>Y/D, retaining all its actual multipliers a=d/p inside 2Y. For sufficiently large Y, (Y/D)^2>2Y and 2D<Y/D. Such p is unique, p>a, and mu(ap)=-mu(a) including nonsquarefree a (both sides zero). Thus the exact signed contribution is
+ B(Y)=-sum_(a<=2D) mu(a)/a sum_(Y/D<p<=2Y/a) V(ap/Y)/p.       (U7.1)
+This includes the complementary prime windows and all available multipliers for the chosen primes; no omission of the null reference part of V. It contains the corresponding U6 prime windows (now with actual V rather than F). It is distinct from the arithmetic lane's full p>sqrt(2Y) sector: here p is near Y on a logarithmic scale.
+
+Classical de la Vallee-Poussin PNT, pi(t)=Li(t)+O(t exp(-c sqrt(log t))), permits replacing the inner prime measure by dt/log t with error O(exp(-c' sqrt T)(1+log D)), uniformly in a<=2D. Indeed p>=Y/D and hence log p>=T-log D>=T/2; Stieltjes integration by parts with f_a(t)=V(at/Y)/t has boundary errors O(exp(-c' sqrt T)||V||_infty); the derivative error is bounded by the same exponential times int (|V(at/Y)|/t+(a/Y)|V'(at/Y)|)dt <= C(1+log(2D)). Summing with 1/a costs at most O(1+log D). The error is o(T^-M) for every fixed M. Substituting x=ap/Y and swapping the finite a sum with the integral,
+ B(Y)=-int_0^2 V(x)/x sum_(a<=Dx) mu(a)/[a(T-log(a/x))] dx + o(T^-M).    (U7.2)
+This also proves for each fixed D>1 that lim T B(Y)=-int_0^2 V(x) S_0(Dx) dx/x, S_j(z)=sum_(a<=z) mu(a)(log a)^j/a. The coefficient tends to zero as D tends to infinity, using S_0(z)->0 and dominated convergence (bounded S_0, V/x integrable). This directly explains why the fixed-window logarithmic residual U6 need not persist when *all* growing prime families are combined. It does not prove any individual fixed template can be paid.
+
+### U7.2 The first nonzero coefficient is determined by the actual geometric Mellin symbol
+
+For the chosen growing D, a<=Dx and x<=2 imply -log 2<=q=log(a/x)<=log D. For large T expand
+  1/(T-q)=1/T+q/T²+O((1+log D)^2/T³).
+Since sum_(a<=2D) 1/a=O(1+log D), the integrated absolute remainder is O((1+log D)^3/T³)=o(T^-2). Hence (with I integrals over 0<x<=2)
+ B(Y)=-T^-1 I[V(x) S_0(Dx)/x]
+      -T^-2 I[V(x)(S_1(Dx)-log x S_0(Dx))/x]+o(T^-2).       (U7.3)
+
+Justification of the signed moment limits: the classical unconditional estimate sum_(n<=z) mu(n)=O_A(z/(log z)^A) for every A>0 (e.g. Davenport's bound at zero frequency) gives by partial summation, for fixed j=0,1, convergence of S_j and tail O_B((log z)^(-B)) for every B>0. Indeed the derivative of (log t)^j/t has magnitude O_j((1+log t)^j/t²), and integrate the estimate with A>B+j+1. The same bound on tails holds uniformly with an additional t^(-sigma), 0<=sigma<=1, by integration by parts (extra derivative <=1/t times original weight). Therefore the convergent endpoint sums equal the limits of the ordinary Dirichlet series from the right, and
+  S_0(infty)=lim_(s->0+)1/zeta(1+s)=0,
+  S_1(infty)=lim_(s->0+) -(1/zeta)'(1+s)=-1.
+Here (1/zeta)' means the derivative of the reciprocal function, and the values follow from the simple pole of zeta at 1 with residue 1. For x>=D^(-1/2), log(Dx)>=(log D)/2 so S_0(Dx)=O_B(T^(-B/5)), S_1(Dx)=-1+O_B(T^(-B/5)). On x<D^(-1/2), the uniformly bounded S_j and flat V bound the weighted integrals, including |log x|, by O_M(T^-M) for every M. This proves
+  lim_(Y->infty) (log Y)^2 B(Y)=int_0^2 V(x)dx/x =: C_V.      (U7.4)
+No square-root Moebius bound is assumed; classical cancellation is used only in the short multipliers of this actual prime-family sector.
+
+Compute C_V from accepted A7's Mellin symbol, without a fitted parameter:
+  M_V(s)=W(s)[zeta(s) kappa(s)-zeta(s+1) r^s/(s+1)],
+  kappa(s)=int_0^1 [4t arccos t-2 sqrt(1-t²)]t^(s-1)dt.
+Integration by parts of the arccos term, then the beta recurrence, gives for Re s>0
+  kappa(s)=(s-1)/(s+1)^2 B(s/2,1/2).
+Indeed the two terms are 2 B((s+2)/2,1/2)/(s+1) and -B(s/2,3/2), respectively. The expansions at 0 are
+  B(s/2,1/2)=2/s+2 log 2+O(s),
+  kappa(s)=-2/s+6-2 log 2+O(s),
+  zeta(s)=-1/2-(log(2 pi)/2)s+O(s²),
+  zeta(1+s)=1/s+gamma+O(s).
+The two simple poles in M_V cancel exactly; W(0)=1 suffices (its derivative cancels with the poles). Thus
+  C_V=log(4 pi²/3)-2-gamma.                            (U7.5)
+Here gamma is the Euler-Mascheroni constant, NOT the Cathedral granularity or golden ratio. It is strictly negative, approximately -7.3820751e-5 (see exact enclosure below). The cancellation of the entire T^-1 term therefore leaves a smaller but genuine signed T^-2 residual. The coefficient is independent of the normalized smoothing law among those satisfying A7's flatness and support hypotheses; it is also independent of the golden angle, Fibonacci boost and URT radial factor. Non-golden controls are covered by the same purely arithmetic derivation; none of those parameters appear. No alteration of r=3/pi is authorized: it is fixed by the A7 null subtraction, not by setting C_V to zero.
+
+A7's accepted unconditional full bound implies R(Y)=o(T^-2), so the complementary divisor sector (all prime factors <=Y/D) has the opposite exact leading coefficient:
+  lim T² [R(Y)-B(Y)]=-C_V>0.                           (U7.6)
+This conclusion imports the already established full subexponential bound, not a new proof of global cancellation. The new result U7.4–5 determines explicitly how much signed mass MUST be transported across these two sectors, after first-order cancellation; it cannot be removed by pruning the giant-prime sector on its own. The T^-2 asymptotic is still much larger than Y^(-1/2+epsilon) for every fixed epsilon<1/2. No assertion of an off-line zero, no physical scattering law, no independent RH proof. Unlike a fixed-template lower bound M5.1, this uses a genuinely expanding template, sums across prime windows, proves actual signed leading cancellation and gives the first surviving coefficient. It is not a new equivalent criterion or a standalone Mertens program.
+
+Classical sources: de la Vallee-Poussin PNT error https://encyclopediaofmath.org/wiki/De_la_Vall%C3%A9e-Poussin_theorem ; Davenport uniform bound, Lemma 3.2 of https://doi.org/10.1007/s00222-022-01153-6 (take phase zero); zeta derivative DLMF 25.6.11 https://dlmf.nist.gov/25.6.E11 ; digamma values DLMF 5.4.12–13 https://dlmf.nist.gov/5.4.ii ; Euler constant DLMF 5.2.3 https://dlmf.nist.gov/5.2.E3 . No literature-novelty claim.
+
+### Local execution: exact rational sign enclosure of U7.5
+
+Python 3, executed locally, exit 0. Use Machin's formula and alternating arctangent series; log via 2 atanh((x-1)/(x+1)) after powers-of-two scaling, bounding positive remainder geometrically; H_N-log N-1/N < gamma < H_N-log N by integral comparison. Fixed-point integer harmonic lower sum and its explicit rounding upper bound avoid enormous fractions. All assertions use exact fractions; printed float endpoints are display only.
+
+```python
+from fractions import Fraction as F
+def atan_bounds(q,m):
+ s=sum((F((-1)**j,(2*j+1)*q**(2*j+1)) for j in range(m)), F(0))
+ t=s+F((-1)**m,(2*m+1)*q**(2*m+1))
+ return min(s,t),max(s,t)
+a,b=atan_bounds(5,16); c,d=atan_bounds(239,8)
+pl,ph=16*a-4*d,16*b-4*c
+def unit_log_bounds(x,m=25):
+ assert 1<=x<=2
+ z=(x-1)/(x+1)
+ s=2*sum((z**(2*j+1)/(2*j+1) for j in range(m)),F(0))
+ return s,s+2*z**(2*m+1)/((2*m+1)*(1-z*z))
+def log_bounds(x):
+ k=0
+ while x>2: x/=2;k+=1
+ a,b=unit_log_bounds(x);c,d=unit_log_bounds(F(2))
+ return a+k*c,b+k*d
+N=100000; S=10**16
+h=sum(S//j for j in range(1,N+1))
+hl,hh=F(h,S),F(h+N,S)
+nl,nh=log_bounds(F(N))
+gl,gh=hl-nh-F(1,N),hh-nl
+ll,_=log_bounds(4*pl*pl/3);_,lh=log_bounds(4*ph*ph/3)
+lo,hi=ll-2-gh,lh-2-gl
+assert F(-8,100000)<lo<=hi<F(-6,100000)
+print('rigorous rational sign enclosure: -0.00008 < C < -0.00006')
+print('enclosure endpoints rounded for display:',float(lo),float(hi))
+```
+Actual stdout:
+```
+rigorous rational sign enclosure: -0.00008 < C < -0.00006
+enclosure endpoints rounded for display: -7.882074765210419e-05 -6.882073765210419e-05
+```
+This establishes nonzero sign of the derived coefficient, not numerical evidence for the asymptotic or RH.
+
+## RESUME HERE — cycle 5
+G1 OPEN. U7 pays the entire 1/log Y leading coefficient of an actual growing complete giant-prime family sector, derives a nonzero signed second coefficient from the fixed geometric Mellin symbol, and identifies its exact compensating leading mass in the remaining sector by accepted A7 bound. Request independent audit of the uniform PNT replacement, short-multiplier endpoint moment limits and Mellin evaluation. Next single action: investigate a joint, nonoverlapping expansion of the complementary two-large-prime sector at order T^-2, using the same actual V and comparing its coefficient to -C_V without importing the full R(Y) estimate as the derivation; coordinate with Arithmetic Spectrum owner to avoid duplicating the full square-root split. No old project, peer file, gate, workflow or schedule change.
