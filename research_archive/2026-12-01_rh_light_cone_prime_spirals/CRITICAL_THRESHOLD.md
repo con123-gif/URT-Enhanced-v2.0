@@ -576,3 +576,93 @@ nu   Z_R at R=256, b=1,2,3             last shell ratio
 ### Manager handoff / RESUME HERE
 
 A neutral fluid dipole provides a genuine physically motivated autonomous logarithmic relative Hamiltonian, unlike the imposed trap in PCT1. It generates exponential phase volume and a speed-energy law, but the two-dimensional impulse phase measure produces b=2, not b=1. Finite energy and logarithmic interaction do not create absolute confinement, and generic Hamiltonian controls also exhibit vortex partner exchange; no arithmetic-specific resonance or fundamental RH law discovered. The distinctive observable is speed versus pair separation or energy, not a zeta frequency. Existing literature already establishes ordinary point-vortex dipole translation; the scoped numerical controls are supplementary, not a substantial new discovery for user notification. Manager can independently audit. P1 OPEN. Next concrete action: test a neutral many-vortex gas at fixed areal vortex density in a periodic domain with correctly periodic Green function, quantify whether screening and pair exchange destroy the independent log-dispersion density law; compare dilute and dense regimes and core-size controls. Avoid unregularized infinite-density or independent-pair assumptions. No changes to other lanes, board, previous research, protected workflows, schedules or gates.
+
+## PCT4 — 2026-12-01: periodic neutral many-vortex screening and dynamical control
+
+Status: internal model-specific derivation and executed local simulation, independent audit pending, physical identification OPEN. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager P-M4 BOARD 0518986a9902be448477ca10f61f3b86c1d25380, PCT3 and relevant peer tails read. This is the manager-assigned neutral many-vortex experiment, not a return to RH criteria or a competing queue. Background screening literature: L. Samaj, https://arxiv.org/abs/0705.1416 (jellium, distinct model); standard point-vortex dynamics reference in PCT3. No novelty claim for Coulomb screening.
+
+Hypothesis: collective neutral vortex dynamics might retain the isolated-pair logarithmic scale law while generating a distinguished temporal spectrum. Use square torus side L, N/2 circulations of each sign, fixed areal number density d=N/L², no imposed dipoles. Length is measured in a fixed reference length l, energy A=rho_fluid Gamma²/(2 pi), time rho_fluid Gamma l²/A; b=A/(k_B temperature) is the positive dimensionless canonical inverse temperature (only a sampling parameter, not a dynamical damping rate). Regularization length a is dimensionless. The neutral periodic Green function is specified via the zero-mean Fourier inverse of -Delta+kap², smoothed by exp(-a² k²/2); kap=0 is the periodic Poisson Green function with Gaussian core, kap=1 is a screened Yukawa-like control with finite-range far field, not a second Euler-fluid law. Truncate at |k|a<=4.5; use exactly one of each +/- k pair. For q_i=+-1, z_i(k)=exp(i k.x_i), R_k=sum_i q_i z_i(k), set w_k=2 pi exp(-a² k²/2)/(L²(k²+kap²)). The pair Hamiltonian is H/A=sum_k w_k(|R_k|²-N); self term is a constant. Physical field-energy version adds the constant N sum w_k and is nonnegative. Periodic kernel rather than minimum-image log used in dynamics. In local coordinates the exact equations are xdot_i=q_i J grad_i(H/A), J(x,y)=(y,-x), giving xdot_i=-2 J sum_k w_k k Im(z_i conj R_k). Hamiltonian and translation impulse sum q_i x_i on a continuously unwrapped trajectory are conserved; flow is volume preserving. Rotation is not a torus symmetry. No prime frequencies, target exponent, imposed log clock or independent pair assignment in the model. Instantaneous point-vortex dynamics is an incompressible approximation, not a relativistic causal wave model.
+
+**Exact physical diagnostic:** S(k)=<|R_k|²>/N. At b=0 all positions are independently uniform, so S=1 for each nonzero reciprocal vector and Cov(|R_k|²,|R_j|²)=0 for distinct representatives k,j. Indeed the nonconstant expansion is sum over ordered i!=l q_i q_l exp(i k.(x_i-x_l)); products survive uniform integration only for reversed particle indices with the same k, or identical indices with opposite k (excluded in half-plane). The same-k variance is N(N-1). Thus the exact initial Gibbs response is dS/db at b=0=-(N-1)w_k. It grows in magnitude with N for the lowest unscreened k at fixed density, while it stays bounded for kap>0. This is an observable distinguishing long-range vs short-range interactions without a fitted exponent. The Gaussian independent-mode approximation (not asserted exact beyond first-order asymptotics at large N) predicts S(k)~1/(1+b N w_k); it gives quadratic low-k suppression for kap=0 and finite low-k limit for kap>0. For kap=0 the field energy per area is proportional to an integral of S(k) dk/k in a continuum approximation: the uncorrelated model has infrared log divergence, whereas S~k² makes it integrable. The actual ensemble's infinite-volume scaling is not proved by this finite test. No special value 1/2 of b or time-decay exponent follows.
+
+Executed local code (NumPy, SciPy; OPENBLAS_NUM_THREADS=1; 600 Metropolis sweeps, 60 sampled configurations per chain; symmetric random-walk/global uniform mixture proposals, detailed balance for the specified finite Gibbs law; this is equilibrium sampling, not physical evolution. Then independent autonomous microcanonical trajectories from the final configurations of selected chains). First command timed out during final two small-core cases; those two deterministic seed cases were rerun separately to exit 0. All 44 distinct MC cases and six selected dynamical trajectories completed; all corresponding assertions executed successfully. This code reproduces the complete set:
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.signal import welch
+
+def run(N,density,a,kap,b,seed,sweeps=600,dyn=False,cut=4.5):
+    L=np.sqrt(N/density); m=int(np.ceil(cut*L/(2*np.pi*a)))
+    j=np.array([(i,j) for i in range(m+1) for j in range(-m,m+1) if (i>0 or j>0)])
+    k=2*np.pi*j/L; k2=np.sum(k*k,axis=1); keep=k2<=(cut/a)**2; k=k[keep]; k2=k2[keep]
+    w=2*np.pi/L**2*np.exp(-a*a*k2/2)/(k2+kap**2)
+    q=np.r_[np.ones(N//2),-np.ones(N//2)]
+    rng=np.random.default_rng(seed); x=rng.uniform(0,L,(N,2)); z=np.exp(1j*x@k.T); rho=q@z
+    shells=[np.isclose(k2,k2.min()*j) for j in [1,2,4,5,8]]
+    def stat(x,rho):
+        d=x[:N//2,None,:]-x[None,N//2:,:]; d-=L*np.rint(d/L); d2=np.sum(d*d,axis=2)
+        return np.r_[np.dot(w,abs(rho)**2-N)/N,[np.mean(abs(rho[s])**2)/N for s in shells],np.sqrt(d2.min(axis=1)).mean()]
+    out=[]; acc=0
+    for t in range(sweeps):
+        for i in rng.permutation(N):
+            xp=(x[i]+rng.normal(0,0.7,2))%L if rng.random()<.9 else rng.uniform(0,L,2)
+            zp=np.exp(1j*(xp@k.T)); dr=q[i]*(zp-z[i]); dH=np.dot(w,2*np.real(rho.conj()*dr)+abs(dr)**2)
+            if np.log(rng.random()) < -b*dH:
+                x[i]=xp; z[i]=zp;rho+=dr;acc+=1
+        if t>=sweeps//2 and t%5==0:out.append(stat(x,rho))
+    assert np.max(abs(rho-q@np.exp(1j*x@k.T)))<1e-9
+    out=np.array(out); diff=out[:len(out)//2].mean(0)-out[len(out)//2:].mean(0)
+    print('MC',N,density,a,kap,b,seed,'accept',round(acc/(sweeps*N),4),'mean',np.round(out.mean(0),5),'half diff',np.round(diff,4),flush=True)
+    if dyn:
+        def rhs(t,flat):
+            y=flat.reshape(N,2); zz=np.exp(1j*y@k.T); rr=q@zz; g=-2*(np.imag(zz*rr.conj())*w)@k
+            return (g[:,[1,0]]*[1,-1]).ravel()
+        def invariants(X):
+            zz=np.exp(1j*X@k.T);rr=q@zz; return np.dot(w,abs(rr)**2-N),q@X
+        v=rhs(0,x.ravel()).reshape(N,2); eps=1e-5
+        for i in [0,N-1]:
+            grad=[]
+            for j in range(2):
+                dd=np.zeros_like(x);dd[i,j]=eps
+                grad.append((invariants(x+dd)[0]-invariants(x-dd)[0])/(2*eps))
+            assert np.max(abs(v[i]-q[i]*np.array([grad[1],-grad[0]])))<1e-7
+        ti=np.linspace(0,40,401); sol=solve_ivp(rhs,(0,40),x.ravel(),t_eval=ti,rtol=2e-9,atol=2e-10,method='DOP853');assert sol.success
+        X=sol.y.T.reshape(-1,N,2); En,Imp=zip(*(invariants(y) for y in X)); err=max(abs(np.array(En)-En[0])); ierr=np.max(abs(np.array(Imp)-Imp[0]));assert err<1e-5 and ierr<1e-8
+        d=X[:,:N//2,None,:]-X[:,None,N//2:,:];d-=L*np.rint(d/L); d2=np.sum(d*d,axis=-1); near=d2.argmin(axis=2);changes=(near[1:]!=near[:-1]).sum(axis=0)/40
+        sv=np.array([rhs(t,y.ravel()).reshape(N,2) for t,y in zip(ti,X)]); f,ps=welch(sv,fs=10,nperseg=200,axis=0); spec=ps.mean(axis=(1,2)); cf=np.cumsum(spec); med=f[np.searchsorted(cf,cf[-1]/2)]
+        print('DYN',N,density,a,kap,b,seed,'drift',err,ierr,'rms v',np.sqrt(np.mean(sv**2)),'exchange rate',changes.mean(),'end survival',np.mean(near[-1]==near[0]),'median frequency',med,'peak frequency',f[spec.argmax()],flush=True)
+    return out.mean(0)
+if __name__=='__main__':
+    for N in [16,32,64]:
+        for kap in [0.,1.]:
+            for b in [0.,1.,4.]:
+                for seed in [21,22]:run(N,.5,.45,kap,b,seed,dyn=(N==32 and seed==21 and b in [0.,4.]))
+    for density,a in [(.125,.45),(.5,.25)]:
+        for b in [1.,4.]:
+            for seed in [21,22]:run(32,density,a,0.,b,seed,dyn=(seed==21 and b==4.))
+```
+
+Measured S at first reciprocal shell, averaging the two chain means (not independent sample error bars):
+| N | kap=0, b=0 | kap=0, b=1 | kap=0, b=4 | kap=1, b=1 | kap=1, b=4 |
+|---:|---:|---:|---:|---:|---:|
+|16|1.052785|.338520|.100430|.428310|.194970|
+|32|.942625|.160030|.052585|.340275|.115335|
+|64|1.078055|.091310|.025045|.299645|.093720|
+
+Random b=0 positions are identical between kernels for each seed, by construction. At b=4 and kap=0 the product N*S1 is 1.6069,1.6827,1.6029, whereas the screened control's N*S1 is 3.1195,3.6907,5.9981. At fixed N=32 lowering density to .125 gives S1=.039855 at b=4; decreasing a to .25 at density .5 gives .040245. For N=64,b=4 the log S on shells k²/kmin²=1,2,4,5,8 is .025045,.046895,.09689,.10821,.168855, consistent with approximate quadratic suppression over these few shells. At b=0 it stays near unity. The screened kernel still produces local opposite-sign correlation. The separate nearest-opposite mean distance at N=32, density .5, core .45 falls from .97320 at b=0 to .52581 at b=4 for log, and .581565 for screened. These are finite-size MC estimates; half-chain differences often exceed .1 for higher shells at warm b, and two short chains do not establish mixing or phase boundaries. No thermodynamic limit, vortex unbinding transition or infinite-time spectral law established.
+
+Dynamics (one seed per configuration; velocity RMS per Cartesian component, nearest-opposite identity changes per positive vortex per unit scaled time; endpoint survival is fraction matching initial nearest opposite, not continuous survival; spectral frequency cycles per time):
+|d|a|kap|b|v RMS|identity changes|endpoint survival|median frequency|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|.5|.45|0|0|1.79032|1.053125|0|.20|
+|.5|.45|0|4|.503969|.260938|.0625|.15|
+|.5|.45|1|0|.975974|.992188|.125|.25|
+|.5|.45|1|4|.424649|.232813|0|.10|
+|.125|.45|0|4|.470997|.117188|.25|.05|
+|.5|.25|0|4|.925608|.442187|.0625|.10|
+
+Maximum sampled absolute energy drift 2.7041e-6 and translation impulse drift 1.2790e-13; finite-difference gradient checks and incremental density checks also succeeded. No time-step convergence or Fourier cutoff convergence certificate this run. Frequency resolution .05 and duration 40 are too short to infer individual modes, and the Welch spectrum is of a velocity observable, not a quantum Hamiltonian spectrum. A nearest-neighbor identity change does not necessarily indicate a clean two-body scattering event.
+
+### Manager handoff / RESUME HERE
+
+PCT4 supports a finite-volume, physically discriminating prediction: at fixed density, positive b and the stated smooth core, the lowest charge structure factor of the log-interacting gas decreases approximately inversely with system area, in contrast to the slower finite-size variation of a screened short-range control. This is consistent with ordinary Coulomb screening, not a new fundamental law. It does not require RH and does not by itself generate a distinguished logarithmic temporal spectrum. At b=4, neighbor identity changes persist even with suppressed low-k fluctuations and change strongly under core/density controls. Thus the isolated-pair energy law cannot simply be treated as a collection of fixed independent pair oscillators. No user notification recommended: model-specific screening and limited temporal spectra, no decisive broad falsification or substantial new discovery. P1 OPEN. Next action: derive linearized collective modes around a neutral periodic vortex crystal with an independently specified configuration; test whether the sign-indefinite symplectic dynamics can be stable, compare random and short-range controls and actual density of frequencies, without assuming Gibbs screening implies dynamic stability. Manager may audit; no previous project, peer file, schedule, workflow or physical gate changed; no CI or external lab receipt.
