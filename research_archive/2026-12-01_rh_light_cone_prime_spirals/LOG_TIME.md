@@ -1228,3 +1228,146 @@ independent local boundary/gauge system, or falsify their robustness under a
 physically derived dispersive correction.  Freeze the material geometry and
 dispersion before factor scoring; measure velocity mismatch, nonlinear
 overlap, energy, momentum and charge, with no prime-dependent coefficients.
+
+## L15. Velocity-lock audit: a generic local chiral boundary does not protect the L14 resonance
+
+L14 algebraically repairs locality if two chiral sectors have exactly the
+same linear velocity.  The next physical question is whether a local boundary
+or gauge construction derives that equality rather than stipulating it.
+
+### General local boundary kinematics
+
+For a two-component chiral field \(\Psi=(A,B)^T\), the most general quadratic
+translation-invariant first-derivative boundary Hamiltonian contains a
+positive Hermitian velocity matrix
+\[
+H_{\rm edge}=\int \Psi^\dagger(-iV\partial_\theta)\Psi\,d\theta,
+\qquad V=V^\dagger>0.
+\tag{L70}
+\]
+Gauge invariance and chirality allow a generic \(V\); they do not alone force
+\(V=vI\).  An exact internal \(U(2)\) symmetry would force a scalar matrix,
+but the conditional log term in L14 is
+\[
+\nu A^\dagger\log|{-}i\partial_\theta|A,
+\tag{L71}
+\]
+which selects \(A\) and breaks that symmetry.  Once (L71) is present, a
+differential counterterm
+\(\delta v(A^\dagger D A-B^\dagger D B)\) is symmetry-allowed.  Thus a
+generic local chiral/gauge boundary does not technically protect the exact
+velocity lock used by L14.  A separate symmetry or common-metric theorem is
+still required, and it must remain compatible with the asymmetric log
+generator.
+
+For velocity difference \(\delta v\), the factor channel
+\(c=ab,\ q=c-a-b\) acquires detuning
+\[
+\Delta_q=\delta v\,q.
+\tag{L72}
+\]
+At L14's observation time \(\tau=4N\), keeping every factor channel above
+half power requires
+\[
+|\delta v|\le
+\frac{2x_{1/2}}{\tau q_{\max}},
+\qquad
+\left(\frac{\sin x_{1/2}}{x_{1/2}}\right)^2=\frac12,
+\quad x_{1/2}=1.391557378\ldots .
+\tag{L73}
+\]
+Since \(q_{\max}=N-O(\sqrt N)\) along square cutoffs, the required differential
+velocity tolerance is \(O(N^{-2})\).  A common-mode velocity shift is exactly
+harmless because it remains proportional to the conserved total momentum.
+
+A local dispersive correction is more severe.  If both sectors acquire the
+same quadratic term \(\beta k^2\), the factor residual is
+\[
+\Delta^{(2)}_{abq}=\beta(a^2+b^2+q^2-c^2).
+\tag{L74}
+\]
+The maximum residual through cutoff \(N\) grows as approximately \(N^2\) in
+the executed range, so at \(\tau=4N\) the allowed curvature scales as
+approximately \(N^{-3}\).  Equal curvature in both sectors therefore does
+not cancel as the common linear slope does.
+
+### Executed boundary-matrix and dispersion controls
+
+The reproducible certificate is `log_time_velocity_locking.py`.  It was
+executed locally on 1 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_velocity_locking.py
+    exit 0, wall time 14.14 s
+
+Inputs were fixed at \(N=64,128,256,512\), \(\tau=4N\), seed 20261201,
+and 32 random velocity-matrix controls per perturbation scale.  Exact
+half-power tolerances were:
+
+| \(N\) | \(q_{\max}\) | max \(|\delta v|\), all factors bright | max \(|\beta|\), all factors bright |
+|---:|---:|---:|---:|
+| 64 | 48 | \(2.2649\times10^{-4}\) | \(5.0145\times10^{-6}\) |
+| 128 | 104 | \(5.2267\times10^{-5}\) | \(6.4405\times10^{-7}\) |
+| 256 | 224 | \(1.2133\times10^{-5}\) | \(8.1687\times10^{-8}\) |
+| 512 | 464 | \(2.9288\times10^{-6}\) | \(1.0288\times10^{-8}\) |
+
+Log-log fits over these cutoffs gave exponents \(-2.093\) for velocity
+tolerance and \(-2.977\) for curvature tolerance.  These are finite-range
+diagnostics consistent with the analytic scaling, not asymptotic estimates.
+
+A common-mode shift of 0.1 left perfect classification at every cutoff.  At
+ten times the half-power slope tolerance, balanced accuracy was 0.5743,
+0.6509, 0.5986, and 0.5862 for increasing \(N\).  At the nominal factor
+half-power tolerance every composite remained bright, but balanced accuracy
+was only 0.92--0.95 because new near-resonant prime channels appeared.  Thus
+(L73) is necessary for factor visibility but not sufficient for full
+prime/composite separation.
+
+For the random local-boundary control, use
+\(V=I+\sigma M\) with a real symmetric Gaussian \(M\); the eigenvelocity
+splitting, not an independently randomized resonance edge, was passed to the
+same local channel calculation.  At \(N=256\):
+
+| \(\sigma\) | mean velocity split | mean balanced accuracy |
+|---:|---:|---:|
+| \(10^{-6}\) | \(1.94\times10^{-6}\) | 1.000 |
+| \(10^{-5}\) | \(1.85\times10^{-5}\) | \(0.884\pm0.059\) |
+| \(10^{-4}\) | \(1.60\times10^{-4}\) | \(0.608\pm0.085\) |
+
+The scalar-matrix control and the random symmetry-breaking controls separate
+the issue cleanly: common propagation is harmless, while an otherwise
+ordinary differential boundary velocity rapidly erases the arithmetic
+discriminator.
+
+### Physical consequence and scope
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (robustness audit):**
+L14's resonance theorem is exact, but its velocity equality is not derived by
+generic local gauge/chiral boundary kinematics.  The log term breaks the
+internal symmetry that would automatically enforce \(V=vI\), and the
+required unprotected equality sharpens as \(N^{-2}\); quadratic dispersion
+must be controlled at approximately \(N^{-3}\).  This decisively falsifies
+the claim that ordinary chirality or gauge invariance alone makes the L14
+mechanism robust.
+
+It does not exclude a specific boundary with an additional exact symmetry,
+topological constraint, or common geometric light cone that protects both
+linear slopes despite the asymmetric log sector.  Nor does it invalidate
+the finite algebraic L14 theorem.  No material realization, zeta-zero mode,
+critical-line law, or RH result follows.
+
+## Updated result and remaining obstruction
+
+**Result:** the local chiral mediator remains an exact finite candidate, but
+generic physical boundary perturbations destroy its discriminator unless a
+new protection mechanism enforces velocity equality and suppresses curvature
+with cutoff-dependent precision.
+
+**Not established:** no such compatible symmetry or local gauge derivation
+has been found.  The manager's independent transverse-log-kernel route is
+separate and unaffected.
+
+**RESUME HERE:** seek an explicit local boundary action whose symmetry forces
+the two characteristic velocities equal while allowing the log operator only
+in the scale sector.  Derive radiative/constitutive corrections and curvature
+before factor scoring.  If no compatible symmetry exists, retire L14 as a
+fine-tuned effective construction rather than a candidate fundamental law.
