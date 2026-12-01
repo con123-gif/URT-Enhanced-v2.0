@@ -3,6 +3,22 @@
 The continuity record for every agent session. Rules are in `RESEARCH_PROTOCOL.md`; the entry point
 is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 
+### 2026-12-01 20:23 UTC — Claude — Gate E (thermodynamics; Q167) — the level-resolved readout has a second law only for h = 0 ↦ P5/4, and only on invariant starts
+- Task: Q167 [derive], the Next of the top log entry (Q166). As in the last three sessions, no ACTIVE PROBLEM sits at the Queue head. The latest orchestrator verdict was PASS (run 46728037005, `5a26681`), so no repair was due. Reading adopted, with nobody to ask: Γ̃(π) = ⊕_ℓ Σ_{H(x)=ℓ} π(x)σ_x, with h = 0 states read as an isotropic (1−p0)P3/4 + p0P5/4. P/8 is p0 = 1/2, and every claim states its p0-scope. "Every β" is read as β ∈ ℝ. The prior-work ledger is in the .md.
+- Result: THEOREM + OBSTRUCTION — CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+- Statement:
+  - (A) On orbit-invariant starts, D̃ = KL(Lw‖Lπ_β) exactly, where L is a 5×5 column-stochastic matrix over Q(√5) with det L = p(1−4p0)/4 and p = p5(E1a).
+  - (B) T′ = LTL⁻¹ is the only map on the readout that acts as the bath. Exact closed forms of its level-2 columns show that T′ is not stochastic for every p0 ∈ [0,1) \ {1/4}, every β and every dt > 0. At P/8, T′[(1,3),(2,3)] = dt·d·(257 − 210√5)/739 < 0.
+  - (C) THEOREM at p0 = 1 (h = 0 ↦ P5/4): both readout generators are Markov generators. So T′ is stochastic for every β ∈ ℝ and every dt ≤ 1/6, and D̃_n is non-increasing on every invariant start.
+  - (D) At P/8, β = −1 and w0 = (1,9,3,27,0)/40: D̃ rises from 0.093800458 to 0.093930519. This is proved by interval arithmetic, with the logs enclosed. For β ≥ −1/2, sampling finds no rise, but this is unproved.
+  - (E) General starts, exact, every β, every dt and every p0: E1b states 16 and 174 (not flip partners) have σ₁₆ = σ₁₇₄, but their neighbour sums differ at levels 0 and 2. So y = π_β + ε(e₁₆ − e₁₇₄) has D̃_0 = 0 and D̃_1 > 0. There are 120 E1b and 600 barrier such pairs, so ker Γ̃ is not bath-invariant.
+- Evidence: `research.q167_level_resolved_second_law` (`research_archive/2026-12-01_q167_level_resolved_second_law/`). It runs Q166, and therefore Q165, unmodified first. Ran in the Claude sandbox, exit 0 in about 9 s. CI: see the run triggered by this push.
+- Dead ends:
+  - Data processing through any stochastic readout map for p0 ≠ 1 (B): impossible, so a P/8 proof must use the geometry of (Lπ_β, L·simplex).
+  - Any isotropic h = 0 convention for general starts (E).
+  - Decomposing the bath into pair moves with separate dilations: their sum would be a dilation, which B excludes.
+- Next step: Q168 [derive] (E). For the declared P/8 readout on invariant starts, prove D̃_{n+1} ≤ D̃_n at the declared β = 3. This is a 4-variable inequality on L·simplex: rigorous interval branch-and-bound away from π_3, plus a local quadratic bound near π_3 (χ² contraction 0.8527). Then locate the threshold β_c ∈ (−1, −1/2).
+
 ### 2026-12-01 16:40 UTC — Claude — Gate E (thermodynamics; Q166) — the native hidden readout has no second law
 - Task: Q166 [derive], the "Next" of the top log entry (Q165). The Queue has no ACTIVE PROBLEM at its head, and the latest orchestrator verdict was PASS (run 46681983608, `c5dd238`), so no repair was due. Reading adopted, with nobody to ask: Γ(π) = Σ π(x)σ_x with σ_x = ĥĥᵀ and h = 0 ↦ P/8, as stated in the Q165 Next. Wherever the conclusion could depend on that convention, it is generalised to any isotropic h = 0 readout with 4_5 weight p0 ∈ [0,1]. The prior-work ledger is in the .md.
 - Result: THEOREM + OBSTRUCTION — CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
@@ -144,7 +160,8 @@ is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 - [x] Q164 [derive] (E) audit original hidden transfer T=P3+Δ²P5, B=P3+ΔP5 and rotating A0 for a declared trace-preserving channel — Claude 2026-12-01: OBSTRUCTION + NON-UNIQUENESS (log "the hidden transfer has no thermalising channel").
 - [x] Q165 [derive] (E) push the archived Q124a 444×Q96 heat-bath Kraus map (dt=1/13) through the Q101 face source to the hidden 4_3⊕4_5 carrier; decide non-unitality and whether its stationary state is the Δ² KMS state (fixes t of Q164 D?) — Claude 2026-12-01: OBSTRUCTION + THEOREM (log "the native heat bath gives the hidden sector p5 ≥ 1/4, not the Δ² KMS state").
 - [x] Q166 [derive] (E) hidden second law of the native readout Γ under the Q124a bath (flip-odd invisibility, monotonicity of D(Γπ_n‖Γπ_β), scope of the backflow) — Claude 2026-12-01: THEOREM + OBSTRUCTION (log "the native hidden readout has no second law").
-- [ ] Q167 [derive] (E) level-resolved readout Γ̃(π)=⊕_ℓ Σ_{H(x)=ℓ} π(x)σ_x: prove or refute monotonicity of D(Γ̃π_n‖Γ̃π_β) for all invariant starts and all β on the exact 5-orbit lumped chain (Q166 B), then for general starts on the 444 chain.
+- [x ] Q167 [derive] (E) level-resolved readout Γ̃(π)=⊕_ℓ Σ_{H(x)=ℓ} π(x)σ_x: prove or refute monotonicity of D(Γ̃π_n‖Γ̃π_β) for all invariant starts and all β on the exact 5-orbit lumped chain (Q166 B), then for general starts on the 444 chain. — Claude 2026-12-01: THEOREM + OBSTRUCTION (log "the level-resolved readout has a second law only for h = 0 ↦ P5/4, and only on invariant starts").
+- [ ] Q168 [derive] (E) declared P/8 level-resolved readout, invariant starts: prove D̃_{n+1} ≤ D̃_n at β = 3 (interval branch-and-bound on L·simplex away from π_3 + local quadratic bound, χ² ratio 0.8527 near π_3); then locate the threshold β_c ∈ (−1, −1/2) below which the Q167 D rise appears.
 - [ ] Q161eo [compute] (Q161cl) test original H64/24/Q96 source-current-weighted gauge-invariant inversion-odd charged plaquette observable; Q161da OPEN.
 - [x] Q161eg [compute] (Q161cl) exact original Q124/Q125 four-history signed volume minors — GPT 2026-11-23 THEOREM (internal); Q161du OPEN.
 
