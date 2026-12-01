@@ -3255,6 +3255,15 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_q165_heatbath_hidden_pushforward/Q165_HEATBATH_HIDDEN_PUSHFORWARD.py"
 timeout = 120
 
+[[check]]
+# Claude 2026-12-01: hidden second law of the native readout Gamma under the Q124a bath (Q166).
+id = "research.q166_hidden_second_law"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_q166_hidden_second_law/Q166_HIDDEN_SECOND_LAW.py"
+timeout = 180
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
