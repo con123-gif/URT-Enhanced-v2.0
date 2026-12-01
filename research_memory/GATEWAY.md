@@ -38,3 +38,7 @@ A duplicate text fingerprint is a review signal, not proof of mathematical equiv
 ## Pilot limits
 
 This is Git-backed state with an explicit manager relay, not a hosted MCP server or a multi-provider execution runtime. External provider credentials, endpoints, automatic delivery, semantic deduplication, deployment and production concurrency tests are outstanding. Keep private material off the public branch. Do not infer automatic cross-session access: each agent must actually fetch current state each session.
+
+## Reliability extension
+
+For an authorised manager with Git credentials and Git author identity configured, apply one reviewed event using `python research_memory/gateway_git.py <remote> <explicit-branch> event.json`. This clones into a disposable directory, uses a normal push, checks remote ancestry and committed content, and retries against a fresh clone on a concurrent advance. Never use destructive resets on the research checkout. Connector-only managers must use equivalent non-force operations and verify readback; Python execution is not implied. `active_checkpoint` in resume is restricted to currently assigned task IDs; `latest_checkpoint` remains historical. Duplicate text links are symmetric for new submissions; existing links are not migrated. No semantic proof of equivalence is implied. Remaining gaps: source locator validation, malformed record isolation, timestamp/lease policy, hosted providers and automatic delivery. A production scheduled write-back remains a separate acceptance gate.

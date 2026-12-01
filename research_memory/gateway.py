@@ -52,6 +52,9 @@ def apply(state, event):
         # A text match is a review signal, never a mathematical equivalence test.
         item['fingerprint'] = fingerprint(item)
         item['similar'] = sorted(i for i, x in s['inbox'].items() if x['fingerprint']==item['fingerprint'])
+        for other_id in item['similar']:
+            other = s['inbox'][other_id]
+            other['similar'] = sorted(set(other.get('similar', [])) | {k})
         s['inbox'][k] = item
     elif kind == 'checkpoint':
         if event.get('public_approved') is not True:
@@ -78,7 +81,7 @@ def resume(state, worker):
     identifier(worker)
     tasks = {k:v for k,v in state['tasks'].items() if v['worker']==worker and v['status']=='active'}
     history = state['checkpoints'].get(worker, [])
-    return {'active_tasks':tasks,'latest_checkpoint':history[-1] if history else None,'pending_submissions':{k:v for k,v in state['inbox'].items() if v['worker']==worker and v['review']=='pending'}}
+    return {'active_tasks':tasks,'latest_checkpoint':history[-1] if history else None,'active_checkpoint':next((c for c in reversed(history) if c['task'] in tasks), None),'pending_submissions':{k:v for k,v in state['inbox'].items() if v['worker']==worker and v['review']=='pending'}}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
