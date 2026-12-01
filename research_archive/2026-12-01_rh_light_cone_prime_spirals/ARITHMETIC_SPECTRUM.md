@@ -90,3 +90,89 @@ Exit code 0, six exact test cases. No CI/Lean run claimed. No arbitrary fitted c
 ## RESUME HERE
 
 A1–A3 analytic, independent audit pending. Single next action: derive a multiplicative frequency-collision formula with the *signed* arithmetic coefficients after continuum subtraction or echo convolution (coordinate with CONE_ENERGY and SPIRAL_INTERACTIONS); test if cancellation improves the order-of-resolution bound without assuming a zero-free strip. G1 remains OPEN. Manager owns BOARD, integration owns manuscript; this lane owns this file only. No old project/gate/workflow changes.
+
+
+## A4 (2026-12-01, second redirected cycle): rational Bessel waves, square-root denominator localization
+
+Status: analytic result, independent audit pending. Read fresh BOARD.md blob 809fdef2bc5a986ea7bffa681c156f68173a9b8a (M2 revised handoff), AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, own previous blob d35fcc2b56abcd48960d7e37536bce26382a6426, CONE_ENERGY.md c457c368e7ec59c5a7a1e70e322506a230f95bd0, AUDIT.md 13ce6d7ecf85bd1a320240c77e9ff9778c75a50a. Previous conversation and board supply earlier prime-log results; full historic raw receipts not recovered. Use manager M2 exact rational regrouping, conditional on its independent audit. No repetition of A1–A3. No old files, workflows or physical gates changed.
+
+Define, for Y>=2, 1<=D<=Y and Y<=y<=2Y,
+
+L_D(y)=sum_{b<=D} c_b(y) sum_{a>=1,(a,b)=1} [J1(2pi a y/b)/(a b) -(1-J0(2pi a y/b))/(pi y a^2)],
+c_b(y)=sum_{l<=y/b} mu(bl)/l^2.
+
+This is the low reduced-denominator sector of the ACTUAL echo, not its nonoscillatory term or a standalone Mertens model. Use the normalized window norm ||f||_Y^2=Y^(-1) int_Y^{2Y}|f(y)|^2 dy. All constants below absolute.
+
+**Result:**
+||L_D||_Y <= C [ log(2D)/sqrt(Y) + D sqrt(log(2D))/Y + D/Y + (D/Y)^(3/2) ].
+In particular D=floor(sqrt(Y)) gives
+int_{log Y}^{log(2Y)} |L_D(exp T)|^2 dT = O(log^2(Y)/Y).
+This improves the manager's absolute pointwise bound O(sqrt(D/Y)+D/Y) on that logarithmic-time window, from squared size O(Y^(-1/2)) at D=sqrt(Y) to O(Y^(-1)log^2 Y). It is an unconditional bound for the specified partial sector (no RH, no random phases). It does NOT bound the full echo, because high denominators and constant term remain, nor does the varying D establish a single fixed-component global tail.
+
+Proof: fixed-order real Bessel asymptotics (NIST DLMF 10.17.2–3, https://dlmf.nist.gov/10.17.E3) give uniformly x>=2pi
+J1(x)=sqrt(2/(pi x)) cos(x-3pi/4)+O(x^(-3/2)), J0(x)=O(x^(-1/2)).
+Thus J1(2pi a y/b)/(ab) has leading term cos(2pi a y/b-3pi/4)/(pi sqrt(y) sqrt(b) a^(3/2)). Its error, summed using |c_b(y)|<=zeta(2), is O(Y^(-3/2) sum_{b<=D}sqrt(b) sum_a a^(-5/2))=O((D/Y)^(3/2)). The J0 term has the same error bound and the -1 term is O(D/Y). All series converge absolutely for fixed y,D.
+
+For dyadic B,A>=1, restrict b to [B,2B) intersect [1,D] and a to [A,2A), with gcd=1. Frequencies f=a/b are distinct reduced rationals; for two distinct entries |f-f'|>=1/(4B^2), because the cross determinant is a nonzero integer. Sort the N<=AB frequencies (a,b integer, complete dyadic blocks). Then |f_i-f_j|>=|i-j|/(4B^2). Crucially, retain the moving cutoff in c_b(y) by expanding the sum over l. For fixed l write z_i=mu(bl)/(sqrt(b) a^(3/2)), real and signed. The oscillatory block for this l is
+F_l(y)=sum_i z_i 1_{y>=bl} exp(2pi i f_i y).
+The exact Gram entry is Y^(-1) int_{max(Y,bl,b'l)}^{2Y} exp(2pi i(f_i-f_j)y)dy, interpreted as zero if the lower bound exceeds 2Y. The diagonal is <=1 in absolute value, off-diagonal <=min(1,1/(pi Y |f_i-f_j|)). Hence the absolute row sum is <=1+C B^2 log(2AB)/Y, by the harmonic sum over sorted indices. For any z, the inequality 2|z_i z_j|<=|z_i|^2+|z_j|^2 now proves
+||F_l||_Y^2 <= (1+C B^2 log(2AB)/Y) sum_i |z_i|^2.
+Here sum_i |z_i|^2<=C/A^2, since |mu|<=1, sum_{b block}1/b<=1 and sum_{a block}a^(-3)<=1/A^2. This controls the actual signed coefficients even with varying activation, not a frozen y cutoff. Use Minkowski to sum l with weights 1/l^2 (only l<=2Y/B active). Taking the real part after multiplication by exp(-3pi i/4), and multiplying by 1/(pi sqrt(y)), gives the leading block bound
+C/(A sqrt(Y)) sqrt(1+C B^2 log(2AB)/Y).
+Summing over A=2^j via Minkowski costs at most C/sqrt(Y) [1+B sqrt(log(2B)/Y)], because sum 2^(-j) sqrt(j+1)<infinity. Absolute uniform convergence justifies passing to all numerators. Then sum over dyadic B<=D, using sum B<=2D and O(log(2D)) blocks, and add the pointwise errors. This proves the displayed result. Finally dT=dy/y<=dy/Y proves the local logarithmic-time bound. This derivation requires only M2 and the standard Bessel expansion, not an unproved uniform rational equidistribution law.
+
+### A5. Near-collision obstruction at high denominators and actual signed arithmetic
+The quadratic spacing scale is not a proof artifact. For 1<=B<=Y and m=max(1,floor(B^2/(32Y))), take a=1 and b=B,...,B+m-1 (B integer). On [Y,2Y], after rotating by the common exp(2pi i y/B), every phase differs from 0 by at most 4pi Y(m-1)/B^2<=pi/8. Therefore with unit test coefficients
+||sum_{b=B}^{B+m-1} exp(2pi i y/b)||_Y^2 / m >= m cos^2(pi/8).
+For B^2/Y->infinity this Gram norm grows without bound: no bound uniform in denominator can follow from distinct rational frequencies alone. Unit coefficients here are an explicit deterministic linear-algebra counterexample, NOT the coefficients of the echo or a synthetic physical operator.
+
+The exact signed arithmetic that must defeat this obstruction is visible: the absolutely convergent coefficient limit
+c_b(infty)=sum_{l>=1}mu(bl)/l^2=mu(b)/zeta(2) * product_{p|b}(1-p^(-2))^(-1)
+for every b>=1 (if b not squarefree both sides are zero; otherwise mu(bl)=mu(b)mu(l) 1_{gcd(b,l)=1}). For y>=b, |c_b(y)-c_b(infty)|<=C b/y by the elementary tail sum. Hence in the intermediate zone b=o(Y), adjacent rational waves have signed amplitudes governed by weighted mu(b)mu(b+r), not independent random phases. This observation does NOT pay a correlation estimate, and the approximation is not small for b comparable to Y. In the latter sector the exact c_b(y) and joint constant term must be retained.
+
+### Executed local controls
+Python 3, NumPy; exact fraction spacing checks and floating quadrature for the deterministic unit-coefficient counterexample. These are controls, not a numerical verification of the asymptotic or actual high-denominator echo. Command:
+```python
+from fractions import Fraction as F
+from math import gcd,pi
+import numpy as np
+for B in (4,12,32,64):
+ for A in (1,3,8):
+  f=sorted(F(a,b) for b in range(B,2*B) for a in range(A,2*A) if gcd(a,b)==1)
+  assert len(set(f))==len(f)
+  assert all(v-u>=F(1,4*B*B) for u,v in zip(f,f[1:]))
+  for j in range(len(f)):
+   for k in (0,len(f)-1):
+    if j!=k: assert abs(f[j]-f[k])>=F(abs(j-k),4*B*B)
+  print('spacing',B,A,len(f))
+for Y,B in ((1024,256),(4096,1024),(16384,4096),(65536,16384)):
+ m=max(1,B*B//(32*Y))
+ b=np.arange(B,B+m,dtype=float); y=np.linspace(Y,2*Y,1001)
+ z=np.exp(2j*pi*y[:,None]*(1/b-1/B)).sum(axis=1)
+ ratio=np.trapz(abs(z)**2,y)/Y/m
+ assert ratio>=m*np.cos(pi/8)**2-1e-10
+ print('coherence',Y,B,m,format(ratio,'.9f'))
+```
+Actual stdout:
+```
+spacing 4 1 4
+spacing 4 3 8
+spacing 4 8 19
+spacing 12 1 12
+spacing 12 3 24
+spacing 12 8 57
+spacing 32 1 32
+spacing 32 3 63
+spacing 32 8 149
+spacing 64 1 64
+spacing 64 3 126
+spacing 64 8 301
+coherence 1024 256 2 1.988866275
+coherence 4096 1024 8 7.941955720
+coherence 16384 4096 32 31.764727577
+coherence 65536 16384 128 127.058394590
+```
+Exit 0; NumPy trapz deprecation warning only. 12 exact finite spacing cases, 4 deterministic floating coherence controls; no CI/Lean or physical validation. No claim of literature novelty.
+
+## RESUME HERE — supersedes A3 next action
+G1 remains OPEN. A4 localizes the actual rational-wave echo to high denominators b>sqrt(Y) plus the joint nonoscillatory term; the low sector already meets the desired local rate up to log factors. A5 shows precisely why generic frequency resolution cannot pay the remainder. Single next question for this lane: exploit exact signed c_b(y) correlations along close rational pairs (nonzero cross determinant small), without assuming RH, and check whether an arithmetic identity cancels the coherent contribution jointly with the constant sector. Coordinate with Cone Energy; manager owns BOARD and integration owns manuscript. Do not claim independent RH proof or change earlier research.
