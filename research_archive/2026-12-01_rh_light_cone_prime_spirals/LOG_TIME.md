@@ -789,3 +789,142 @@ The result does **not** yet identify a material, field, or laboratory realizatio
 **Not established:** no material realization, coupling coefficients, nonlinear long-time stability, zeta-zero spectrum, critical-line selection, or RH-scale bound was derived. L11 is a candidate scale-scattering law and a falsifiable prediction, not evidence that nature implements it.
 
 **RESUME HERE:** physics discovery remains primary. Audit L11's Hamiltonian conservation, finite-time bound, and controls. Then retain the exact logarithmic resonance graph but compare a local nonlinear collective response against degree-preserving randomized graphs. Acceptance requires an independently generated pole, stability boundary, or signed response—not merely rediscovery of factorization. Do not insert zeta amplitudes, zero locations, or a golden frequency. Report L10's falsification and L11's candidate discovery to the manager through this shared note.
+
+## L12. Locality obstruction: exact log quantization does not produce the multiplication network
+
+L11 showed that an *assumed* all-to-all quadratic susceptibility on modes
+with frequencies \(\omega_n=\nu_0\log n\) has multiplicative resonances.
+The missing physical question is whether the same network survives an
+independently quantized wave model with a local interaction.
+
+### Independent spectrum and local Hamiltonian
+
+Take a positive-action chiral degree of freedom on a circle.  Periodicity
+quantizes its action as \(I_n=n\hbar\), \(n=1,2,\ldots\).  The scale-invariant
+Hamiltonian
+\[
+ E(I)=\hbar\nu_0\log(I/\hbar)
+\]
+therefore gives \(E_n/\hbar=\nu_0\log n\) without inserting primes, factors,
+or zeta data.  The price is explicit: \(\log|{-}i\partial_\theta|\) is a
+pseudodifferential, rather than finite-order local, free operator, and the
+zero mode must be excluded.  This is a candidate effective chiral wave, not
+a claimed material realization.
+
+Let \(\varphi(\theta)=\sum_{n\ge2}a_ne^{in\theta}\) and use a homogeneous
+local cubic interaction.  Its Fourier integral imposes the spatial selection
+rule
+\[
+ \int_0^{2\pi}\varphi^2\bar\varphi\,d\theta\ne0
+ \quad\Longrightarrow\quad a+b=c.
+\tag{L52}
+\]
+Time resonance of the independently generated log spectrum instead requires
+\[
+ \omega_a+\omega_b=\omega_c
+ \quad\Longleftrightarrow\quad ab=c.
+\tag{L53}
+\]
+Both conditions hold exactly only if
+\[
+ ab=a+b
+ \quad\Longleftrightarrow\quad (a-1)(b-1)=1,
+\]
+so the unique positive channel with \(a,b\ge2\) is
+\[
+ \boxed{(a,b,c)=(2,2,4).}
+\tag{L54}
+\]
+Every other local cubic channel has a uniform detuning gap.  Monotonicity of
+\(ab/(a+b)\) gives the next case \((2,3,5)\), hence
+\[
+ |\omega_a+\omega_b-\omega_{a+b}|
+ \ge \nu_0\log(6/5)
+\tag{L55}
+\]
+outside (L54).  At observation time \(\tau\), the normalized line shape is
+therefore at most
+\[
+ \operatorname{sinc}^2\!\left(\frac{\tau\nu_0\log(6/5)}2\right)
+ \le \frac{4}{(\tau\nu_0\log(6/5))^2}.
+\tag{L56}
+\]
+This gap is independent of the cutoff: waiting longer suppresses the unwanted
+local channels rather than recovering the L11 factorization graph.
+
+### Executed certificate and controls
+
+The reproducible certificate is `log_time_local_wave_selection.py`.  It was
+executed locally on 1 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_local_wave_selection.py
+    exit 0, wall time 1.77 s
+
+Inputs were fixed at \(N=512\), \(\tau\nu_0=100\), seed 20261201.  Among
+65,025 local additive-selection triads, the scan found exactly one log-spectrum
+time resonance, \((2,2,4)\).  The smallest nonzero detuning was
+0.18232155679395468 = \(\log(6/5)\), at \((2,3,5)\).  Exactly one triad was
+brighter than 1/2; the uniform analytic upper bound (L56) on every other
+line shape was 0.0120333.
+
+With the same spatial selection, the linear-dispersion control made all
+65,025 triads resonant, while the square-root-dispersion control made none
+resonant.  Thus the loss of the multiplication network is the incompatibility
+between log time resonance and local momentum conservation, not a generic
+failure of the cubic coupling.
+
+The finite autonomous Hamiltonian simulation used modes 2 through 16,
+coupling 0.01, and integrated to \(t=100/\nu_0\) with DOP853.  Relative drift
+was \(7.63\times10^{-12}\) for the full Hamiltonian and
+\(1.30\times10^{-11}\) for the independently conserved angular mode momentum
+\(P=\sum_n n|a_n|^2\).  This confirms that the obstruction occurs inside a
+numerically conservative local dynamics, rather than through damping or an
+open-system artifact.
+
+There were 1,139 multiplicative factor triads \(ab=c\le512\).  A homogeneous
+local coupling had nonzero spatial overlap with only the exceptional
+\((2,2,4)\) channel.  If translation symmetry is broken by a prescribed
+profile \(g(\theta)\), a factor channel instead carries the Fourier amplitude
+\(\widehat g_{ab-a-b}\).  Gaussian-correlated profile controls with dimensionless
+correlation lengths 0.25, 0.5, and 1.0 left respectively 2.11%, 0.966%, and
+0.439% of factor channels above overlap power \(10^{-6}\); their median power
+was numerically zero at this cutoff.  A white spatial profile is the rough
+broadband control and has unit mean power by normalization.  These controls
+show the escape route clearly: factorization scattering requires either
+nonlocal coupling or sufficiently broadband broken spatial symmetry.  It is
+not generated by homogeneous locality.
+
+### Physical consequence and scope
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (model class):** the
+most economical independent construction of the exact log spectrum—periodic
+action quantization—cannot simultaneously realize L11's multiplication
+network through a homogeneous local cubic wave interaction.  Exact log
+frequency and local spatial momentum impose incompatible composition laws,
+apart from \(2+2=2\times2\).  This decisively falsifies the homogeneous local
+implementation of L11, not the broader RH-as-physics hypothesis.
+
+The result does not exclude inhomogeneous media, nonlocal vertices, extra
+internal momenta, boundaries that absorb mismatch, or higher-wave processes.
+It also does not generate zeta zeros or a critical-line stability law.  Any
+surviving physical candidate must now derive its momentum-mismatch reservoir
+and the coefficients \(\widehat g_{ab-a-b}\) independently; choosing those
+coefficients to reproduce factorization would merely encode the arithmetic.
+
+## Updated result and remaining obstruction
+
+**Result:** L10 rules out the half threshold as a prime-specific bath
+signature.  L11 identifies a conditional multiplication-resonance network.
+L12 supplies an independent exact-log quantization mechanism and then proves
+and executes a locality obstruction: a homogeneous local conservative wave
+retains only the single \((2,2,4)\) multiplication resonance.
+
+**Not established:** no natural broadband mismatch reservoir, material
+realization, zeta-zero spectrum, critical-line selection, or RH-scale bound
+has been derived.
+
+**RESUME HERE:** test the narrow escape route rather than another ideal-log
+factorization graph.  Derive a local boundary or internal-momentum mechanism
+that supplies \(q=ab-a-b\) without an arithmetic-designed profile; freeze its
+geometry before evaluating factor channels.  Measure its actual overlap
+spectrum and conserved momentum/energy against smooth and white controls.
