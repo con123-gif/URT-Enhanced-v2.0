@@ -1,0 +1,80 @@
+# VALIDATION_LOG — native_family_existence/10_primesRel_assembly_and_psi_to_pi (Grok, 2026-12-01, times GMT)
+# Box: core lean Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+# Deps oleans: /workspace/rh_green_lean/.lake/packages (read-only); upstream modules: /workspace/nfe_lean_out (486 oleans, built 2026-11-25, see 10_build_run.log)
+# Options: -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxHeartbeats=4000000 --tstack=400000 ; OMP_NUM_THREADS=1 nice -n 19
+
+## 1. blob check (python3 blob_check.py, 2026-12-01 10:24:41 GMT)
+modules 486 mismatches 0
+exit=0
+
+## 2. run-10 companion
+=== RH_Run10Companion.lean sha256=bdc1e18fe1ad770bfad18cf4097f7fa3c3272f9c0ba5f4175e0814d265f45b47 start 2026-12-01 10:19:16 GMT
+GlobalTheory.Lin.primesRel_holds : GlobalTheory.Lin.PrimesRel
+GlobalTheory.Lin.PsiRel.psiAP_relative : ∃ c₀,
+  0 < c₀ ∧
+    ∀ (c₁ : ℝ),
+      0 < c₁ →
+        c₁ ≤ c₀ →
+          ∃ c₂ c₃ C,
+            0 < c₂ ∧
+              0 < c₃ ∧
+                0 < C ∧
+                  ∀ (M : ℕ) [inst : NeZero M] (b : ℕ) (θ : ℤ) (β u : ℝ),
+                    3 ≤ M →
+                      b.Coprime M →
+                        GlobalTheory.Lin.ExcData c₁ M b θ β →
+                          ↑M ^ c₂ ≤ u →
+                            |↑M.totient * GlobalTheory.Lin.psiAP M b u - (u - ↑θ * (u ^ β / β))| ≤
+                              C * (Real.exp (-c₃ * Real.log u / Real.log ↑M) + Real.exp (-√(c₃ * Real.log u))) *
+                                (u - ↑θ * (u ^ β / β))
+GlobalTheory.ZeroFreeComplex.neg_re_logDeriv_le : ∃ C,
+  0 < C ∧
+    ∀ (q : ℕ) [inst : NeZero q] (χ : DirichletCharacter ℂ q),
+      χ ≠ 1 →
+        ∀ (σ t : ℝ),
+          1 < σ →
+            σ ≤ 2 →
+              ∀ (S : Finset ℂ),
+                (∀ w ∈ S, ‖w - (3 / 2 + ↑t * I)‖ ≤ 5 / 6 ∧ LFunction χ w = 0) →
+                  -(deriv (LFunction χ) (↑σ + ↑t * I) / LFunction χ (↑σ + ↑t * I)).re ≤
+                    C * Real.log (↑q * (|t| + 2)) - ∑ w ∈ S, (1 / (↑σ + ↑t * I - w)).re
+'GlobalTheory.Lin.primesRel_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.T.primesInProgressions_relativeError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiRel.psiAP_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.T.chebyshevPsiProgression_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.ZeroFreeComplex.LFunction_conj_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.ZeroFreeComplex.neg_re_logDeriv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- exit=0 wall=51s end 2026-12-01 10:20:07 GMT
+
+## 3. this chapter's companion
+=== RH_Run11PsiToPiCompanion.lean sha256=e131e7f720c7d8fa6ddd6543efc0593796b5d26b7661aa008240719972a056a3 start 2026-12-01 10:21:29 GMT
+'GlobalTheory.Lin.primesRel_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.sign_of_sq_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.pi_rel_of_psi_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.T.primeCount_relative_error_of_psi_relative_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalTheory.T.exceptionalDirichletZero_unique_zeroFreeRegion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalTheory.Lin.PsiToPi.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiToPi.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiToPi.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiToPi.main_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiToPi.psi_sub_wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- exit=0 wall=5s end 2026-12-01 10:21:34 GMT
+
+## 4. mutation test (expected failure)
+=== Mutant_step_drop_4_over_s.lean (mutation test: expected to FAIL) sha256=2c881d707315a44fb370bdab3411bc197e2692692aacde42c39a8d8fd4dfcf96 start 2026-12-01 10:21:41 GMT
+Mutant_step_drop_4_over_s.lean:75:2: error: Type mismatch
+  step P hθ hβ hδ hδβ hB hφ hφB hρ hs h
+has type
+  0 ≤ Emain θ β (s ^ 16) ∧ |φ * cnt P (s ^ 16) - Emain θ β (s ^ 16)| ≤ (3 * ρ + 4 / s) * Emain θ β (s ^ 16)
+but is expected to have type
+  0 ≤ Emain θ β (s ^ 16) ∧ |φ * cnt P (s ^ 16) - Emain θ β (s ^ 16)| ≤ 3 * ρ * Emain θ β (s ^ 16)
+--- exit=1 end 2026-12-01 10:21:46 GMT
+
+## sha256 of committed Lean files
+2c881d707315a44fb370bdab3411bc197e2692692aacde42c39a8d8fd4dfcf96  Mutant_step_drop_4_over_s.lean
+bdc1e18fe1ad770bfad18cf4097f7fa3c3272f9c0ba5f4175e0814d265f45b47  RH_Run10Companion.lean
+e131e7f720c7d8fa6ddd6543efc0593796b5d26b7661aa008240719972a056a3  RH_Run11PsiToPiCompanion.lean
