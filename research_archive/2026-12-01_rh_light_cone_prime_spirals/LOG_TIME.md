@@ -4,7 +4,7 @@
 
 **Lane:** Logarithmic Time
 
-**Status:** analytic derivation L1–L5; independent audit pending; no numerical experiment, RH proof, physical identification, or novelty claim
+**Status:** analytic derivation L1–L6; independent audit pending; no numerical experiment, RH proof, physical identification, or novelty claim
 
 ## Intake and prior-work boundary
 
@@ -230,10 +230,134 @@ This locates the exact obstruction to the proposed energy/spiral heuristic. The 
 
 The independently derived CRITICAL_THRESHOLD.md result reaches the same receiver from the energy side: after subtracting the pole and the explicit prime-power multiplicity correction, its only potentially nonholomorphic term is the signed measure \(d\psi(e^u)-e^u\,du\), with an extra factor \(u\). That agreement narrows the shared obstruction, but supplies no new bound on it.
 
+## L6. Compact smoothing of the exact feedback: two commutators and their pole obstruction
+
+This cycle reads manager BOARD.md blob 809fdef2bc5a986ea7bffa681c156f68173a9b8a and integration OBLIGATIONS.md blob 0aaf8b0fcc5c9be232ed42750d742e473c32727b. The latter derives, initially in \(\Re s>1\), the exact feedback identity
+\[
+T h=h*dM,\qquad
+dM(u)=a(u)\,dR(u)+g(u)\,du,
+\tag{L15}
+\]
+where all objects are extended by zero to negative time,
+\[
+dR(u)=d\psi(e^u)-e^u\,du,\quad
+a(u)=1-e^{-u},\quad
+g(u)=e^{-u}\left(2-\frac1{1+e^{-u}}\right).
+\]
+Identity (L15), its signs, and its analytic prerequisites still await independent audit; they are used here as explicit assumptions, not silently promoted to an audited theorem.
+
+Let \(\varphi\in C_c^\infty((-\delta,\delta))\), use bilateral convolution, and put
+\[
+h_\varphi=\varphi*h,\quad R_\varphi=\varphi*dR,
+\quad \kappa_\varphi(v)=v\varphi(v),\quad
+\Phi(s)=\int_{\mathbb R}\varphi(v)e^{-sv}\,dv.
+\]
+Convolving (L15) and commuting convolution past multiplication by \(T\) gives the exact distribution identity
+\[
+\boxed{
+T h_\varphi
+=h*\bigl(aR_\varphi+C_{\varphi,a}R+\varphi*g\bigr)
+  +\kappa_\varphi*h,
+}
+\tag{L16}
+\]
+where the multiplier commutator is
+\[
+\begin{aligned}
+C_{\varphi,a}R(T)
+&=\varphi*(a\,dR)(T)-a(T)(\varphi*dR)(T)\\
+&=\int_{[0,\infty)}\varphi(T-u)\,[a(u)-a(T)]\,dR(u)\\
+&=e^{-T}R_\varphi(T)-\varphi*(e^{-\cdot}dR)(T).
+\end{aligned}
+\tag{L17}
+\]
+Indeed,
+\[
+T(\varphi*h)=\varphi*(Th)+(v\varphi)*h,
+\]
+and \(\varphi*dM=aR_\varphi+C_{\varphi,a}R+\varphi*g\). Thus (L16) contains every smoothing error; there is no unrecorded endpoint or formal interchange.
+
+The transform calculation exposes exactly what smoothing does. Set
+\[
+D(s)=\mathcal L[dR](s)
+=-\frac{\zeta'(s)}{\zeta(s)}-\frac1{s-1}
+\qquad(\Re s>1).
+\]
+Then
+\[
+\boxed{
+\mathcal L[C_{\varphi,a}R](s)
+=[\Phi(s+1)-\Phi(s)]D(s+1),
+\qquad
+\mathcal L[\kappa_\varphi*h](s)=-\Phi'(s)H(s).
+}
+\tag{L18}
+\]
+The first formula follows by applying the Laplace shift to the last line of (L17); the second uses
+\(\mathcal L[v\varphi(v)]=-\Phi'\). It also checks (L16), because
+\[
+\mathcal L[T h_\varphi]=-(\Phi H)'
+=-\Phi H'-\Phi'H.
+\]
+
+### What is paid unconditionally
+
+The explicit term \(\varphi*g\) decays like \(e^{-T}\) once \(T>\delta\). The time commutator is globally controlled without any zero hypothesis:
+\[
+\|\kappa_\varphi*h\|_2
+\le \|v\varphi\|_1\,\|h\|_2.
+\tag{L19}
+\]
+For a normalized rescaling \(\varphi_\delta(v)=\delta^{-1}\varphi(v/\delta)\), this is
+\[
+\|\kappa_{\varphi_\delta}*h\|_2
+\le \delta\left(\int |r\varphi(r)|\,dr\right)\|h\|_2.
+\]
+Moreover \(C_{\varphi,a}R\in L^2(\mathbb R)\) unconditionally. On \(\Re(s+1)=1\), the pole at \(s=0\) in the two terms defining \(D(s+1)\) is removable, zeta has no zero on \(\Re(s+1)=1\), and \(D(1+it)\) has at most classical logarithmic/polynomial vertical growth. Repeated integration by parts makes
+\(\Phi(1+it)-\Phi(it)\) rapidly decreasing. Plancherel applied to (L18), first in the distribution sense and then by density, proves the claim.
+
+These are global-energy bounds only. They give no exponentially weighted future-tail estimate.
+
+### Why the target-rate remainder is not paid
+
+At a nontrivial zero \(\rho\) of multiplicity \(m_\rho\), \(D(s+1)\) has a pole at
+\(s=\rho-1\) with residue \(-m_\rho\). Therefore
+\[
+\operatorname*{Res}_{s=\rho-1}
+\mathcal L[C_{\varphi,a}R](s)
+=-m_\rho[\Phi(\rho)-\Phi(\rho-1)].
+\tag{L20}
+\]
+The second transform in (L18) generically retains the same shifted resonance because \(H\) has a pole at \(\rho-1\), multiplied by \(-\Phi'(\rho-1)\). Hence the two smoothing commutators themselves contain precisely the resonance whose location the desired tail estimate must control.
+
+This is not merely a possible exceptional filter. Take a nonnegative even normalized
+\(\varphi\in C_c^\infty((-1,1))\), let
+\(\mu_2=\int r^2\varphi(r)\,dr>0\), and rescale it as above. For every fixed complex \(s\),
+\[
+\begin{aligned}
+\Phi_\delta(s+1)-\Phi_\delta(s)
+  &=\mu_2\delta^2\left(s+\frac12\right)+O_s(\delta^4),\\
+-\Phi_\delta'(s)&=-\mu_2\delta^2s+O_s(\delta^4).
+\end{aligned}
+\tag{L21}
+\]
+At \(s=\rho-1\), both leading coefficients are nonzero for every nontrivial zero. Thus every prescribed shifted zero survives both commutators for all sufficiently small \(\delta>0\). The \(O_s\)-constants are not uniform as \(|\Im s|\to\infty\); compact smoothing cannot turn this fixed-zero fact into a cutoff-uniform high-frequency bound.
+
+Consequently a proof that separately places either generic commutator in the RH-scale weighted space
+\[
+e^{(1/2-\epsilon)T}F(T)\in L^2(T>0)
+\quad\text{for every }\epsilon>0
+\tag{L22}
+\]
+would already force its transform to be holomorphic to the right of every line
+\(\Re s=-1/2+\epsilon\), contradicting (L20) if an off-line zero survives the filter. Such a bound is zero exclusion in disguise. The small factor \(O(\delta^2)\) in (L21) changes a residue, not its exponential rate.
+
+**Conclusion of L6:** compact smoothing makes every convolution legitimate, pays the explicit \(g\)-term and the two commutators in unweighted global \(L^2\), but it does not pay them at the required future-tail rate. Separating the terms of (L16) and bounding them absolutely would destroy the same shifted-pole cancellation that I1 was designed to preserve. Any next estimate must keep the signed combination in (L16) intact, or exhibit a new arithmetic cancellation that annihilates its residues without assuming their location.
+
 ## Result and remaining obstruction
 
-**Result:** L1–L5 establish the exact prime-side transform, the correct convergence convention for the raw explicit formula, an absolutely convergent smoothed zero expansion, and a transform-pole theorem showing that cancellation cannot conceal an off-line zero from a smaller exponential or weighted-\(L^2\) bound.
+**Result:** L1–L6 establish the exact prime-side transform, the correct convergence convention for the raw explicit formula, an absolutely convergent smoothed zero expansion, a transform-pole theorem showing that cancellation cannot conceal an off-line zero from a smaller exponential or weighted-\(L^2\) bound, and the exact two-commutator formula for smoothing the candidate feedback identity.
 
 **Not established:** no such smaller bound was proved. The known unconditional PNT remainders stop at exponential type \(1/2\). No gauge/scattering interpretation, golden spiral, light-cone physics, or finite numerical fit supplies the missing estimate.
 
-**RESUME HERE:** derive a prime-side representation for one weighted norm in (L13), preferably after a compact \(T\)-smoothing for which (L8) is absolutely convergent. Expand its exact diagonal and off-diagonal prime-power terms and determine whether the signed off-diagonal kernel has any unconditional cancellation beyond the classical zero-free-region bound. Do not replace this with the unsigned prime energy or assume random phases.
+**RESUME HERE:** retain the full signed right side of (L16) and test a scale-resolved energy estimate for that combination, rather than estimating either commutator separately. A viable bound must exploit cancellation between the smoothed prime residual, (L17), and the receiver; global \(L^2\), a small smoothing width, unsigned prime energy, or random phases do not change the shifted exponential rates. First obtain an independent audit of I1 and L6 before integration.
