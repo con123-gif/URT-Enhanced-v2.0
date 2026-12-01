@@ -45,6 +45,12 @@
         "result": "1 December 2026 11:13 GMT: three independently audited substitutions applied (155 substantive words), plus 10 resume metadata words. Canonical 13387→13222; cumulative passage cuts 420, net +2465 vs initial 10757. RUN176 Artin 581→508 exact literal gate passed; independent mathematical audit pending. Native reduction zero; RUN132 fixed-instance rc1 HasLogLower, distinct parser successor rc0. A1–C3 open, D/E conditional.",
         "evidence": "https://github.com/con123-gif/URT-Enhanced-v2.0/blob/8357847b0cc67d327fbd6b220c74424076bbf97d/research_archive/2026-11-24_lean_rh_translation_swarm/RH_MANAGER_BOARD.md",
         "next_step": "Independently audit the exact RUN176 Artin replacement with original reciprocity, B-exactness and finite root detector guards; editor applies only after acceptance and fresh literal gate. Follow canonical board; no independent queue."
+      },
+      {
+        "task": "rh-manager-critical-path",
+        "result": "1 December 2026 12:15 GMT: arXiv Liu v1 pp30–31,266,545–546,550 source crosswalk checked; scoped native main-height nonnegativity and same-family covolume cancellation accepted, no native replay. Formal corrected Artin 581→510 (71 projected), exact literal gate passed, not applied. Canonical 13222 words, 42 OPEN; A1–C3 open, D/E conditional, zero verified native reduction. RUN132 fixed-instance rc1 HasLogLower, separate parser successor rc0.",
+        "evidence": "https://github.com/con123-gif/URT-Enhanced-v2.0/blob/1a84076286060875b53f2c1a7e5838e29c1007f1/research_archive/2026-11-24_lean_rh_translation_swarm/RH_MANAGER_BOARD.md",
+        "next_step": "Independently audit the merged full marked-gauge/index receiver under original ordered transfer and same-q guards; follow canonical board, no parallel queue."
       }
     ]
   }
