@@ -2021,3 +2021,707 @@ Actual output (second execution):
 At depth 12, balanced count 276 with 148 near-zero gaps; golden split 272 with one, and both non-golden fixed splits and all three random controls have zero at this threshold. Splitting is therefore not unique to golden geometry. Golden adjacent-gap ratio ~0.412, non-golden ~0.542–0.548, random ~0.516–0.549. No comparison with zeta zeros was made and no universal spacing inference is warranted: depth shift up to ~0.864 where equal counts, and some cases gain modes from depth 10 to 12. The spectral count theorem is exact asymptotically for fixed a; finite ratios merely illustrate it. Physical test: manufacture equal-level-length wave networks with two different split fractions, identical tension and mass density, compare integrated counts in a widening intermediate band with independently calibrated wave speed; the normalized coefficient should approach 1/(pi H) if this idealization applies. Measure linewidth before using gap statistics. The result establishes a generic geometrical alternative to an arithmetic explanation of k log k density, not a new fundamental physical law or a decisive falsification of all RH-inspired physical models. Internal analytic result with independent audit pending; numerical receipts executed, empirical identification open. No reason for routine user notification.
 
 RESUME HERE: distinguish the entropy-controlled count from actual local excitation spectral weight. Compute root-driven and bulk-driven modal response for split trees with conservative material normalization; compare total count to visible modes and test whether a finite-energy excitation can sample the logarithmic density, using non-golden and randomized controls. No competing queue. Manager may independently audit the frontier gap and stopping-time coefficient. Previous research, BOARD, physical gates, and workflows untouched.
+
+
+## SC10 — finite-material-mass logarithmic spectrum and distributed observability (2026-12-01)
+
+Manager handoff P-M4, BOARD blob 0518986a9902be448477ca10f61f3b86c1d25380; AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c, own SC9 commit eea81fc1bbfb8ca0cc3d354ecdfb6fbe85f3ee89, CERTIFICATION C10 blob 662403625d59ac482a609e59f7b1b1bd9c053507 read. C10 already establishes exact root-darkness in the balanced tree and is assigned activation of root residues under symmetry breaking. Here we instead remove SC9's infinite-material-mass limitation and bound spatially distributed prefix spectral mass, for arbitrary fixed sibling asymmetry; no root-residue computation or duplicate C10. The integration lane's finite-mass resonator populations are a separate system. Current user corrections and conversation used; earlier raw chat records unavailable. No change to BOARD, workflows, physical gates or prior work.
+
+### 1. Conservative tapered waveguide, finite total material mass without changing optical length
+
+Maintain the SC9 metric binary tree, with parent length L producing aL and (1-a)L, 0<a<1, dimensionless root length unit 1. Write r=max(a,1-a), H=-a log(a)-(1-a)log(1-a). On generation j>=1 introduce an independently specified taper w_j=q^j with r<q<1. A string realization has mass per length mu_j=mu_0 w_j and tension F_j=F_0 w_j (constant stress at constant material density); scalar transmission line/acoustic analogues have proportional spatial and inertial quadratic weights. Local wave speed c=sqrt(F_0/mu_0) is unchanged. Weighted Kirchhoff junctions, continuous displacement, free root, fixed leaves; ideal infinite model is closure of compactly supported continuous edge functions with this energy. Mechanical junctions may require external structural supports; the model does not include their mass, nonideal junctions, fabrication limits or damping.
+
+In length units ell_0 and time ell_0/c the positive energy is E=1/2 sum_e w_j integral_e (u_t^2+u_x^2) dx. Edge equation u_tt=u_xx. At each vertex the boundary power sum equals u_t sum_e w_j outward derivative =0. Fixed leaves supply no power and free root has zero flux; finite model energy conserved and positive self-adjoint form realization gives conservative evolution for finite-energy data in the infinite idealization.
+
+Unweighted length per level remains 1, so total wave-carrying material mass M=mu_0 ell_0 sum_{j>=1}q^j=mu_0 ell_0 q/(1-q), **finite**. Tension-weighted length has the same convergence. Finite mass here does not mean finite total unweighted geometric length, finite number of junctions, finite apparatus size in 3D, or nonzero minimum cross section.
+
+Exact weighted tail estimate: for a frontier subtree beginning with length L and weight w, descendants at relative depth j have length <=L r^j and weight w q^j. A ray beginning at x on such an edge has total remaining resistance integral dx/w_e <= (L/w)(r/q)^j/(1-r/q). For compactly supported u, weighted Cauchy-Schwarz on the ray gives |u(x)|^2 at most this resistance times the descendant subtree derivative energy. Integrate over its starting edge with weighted measure at most w q^j L r^j; sum the disjoint subtrees at level j; then sum j. Extend by closure. Therefore
+
+||u||_weighted^2 <= L^2 / [(1-r/q)(1-r^2)] * Q[u],
+
+where Q=sum w_e integral |u'|^2. In particular uniform tail compactness follows since L<=r^j; finite prefix form embedding is compact. The same estimate holds for fixed finite leaves. This condition is sufficient, not a proof that q<=r fails.
+
+Use SC9's frontier length b=c_*/k, fixed c_*<sqrt((1-r/q)(1-r^2)). Frontier subtrees have no modes below k; each active interval has constant positive w and its decoupled Dirichlet/Neumann eigenfrequencies are independent of w. As in SC9, the number of active edges is O_a(k), and their total **unweighted** length is E(tau-1)=log(k)/H+O_(a,q)(1), by length-weighted stopping paths. Dirichlet/Neumann form bracketing therefore gives
+
+**N(k)=k log(k)/(pi H)+O_(a,q)(k), with total material mass mu_0 ell_0 q/(1-q)<infinity.**
+
+Here k=omega ell_0/c, dimensionless. The result preserves the leading logarithmic coefficient under tapering and removes the necessity of divergent material mass in this ideal metric-tree mechanism. It does not establish a fundamental law of nature, an arithmetic spectrum, or literature novelty. Infinite taper and endpoint conditions remain substantive physical idealizations. A fixed finite depth has ordinary linear high-frequency Weyl growth; the logarithmic law applies in the infinite idealization or an intermediate window of increasingly deep samples.
+
+### 2. Rigorous mass-normalized spatial accessibility bound, not just pole counting
+
+Let A be the nonnegative weighted Laplacian and P_J multiplication by the characteristic function of the first J levels, a projection in L²(weighted length). Let E_k=1_[0,k²](A), and normalized eigenmodes u_n. The measurable spatial modal norm summed over those modes is
+
+S_J(k)=Tr(P_J E_k P_J)=sum_{k_n<=k} integral_prefix w |u_n|² dx.
+
+It is the summed coupling power of an orthonormal complete set of mass-weighted velocity-source channels confined to the prefix, or integrated local mode intensity. A finite-energy initial velocity g has total modal coupling sum ||g||² by Parseval; point impulse is not a finite-energy source. Do not equate pole count to coupling power. A finite set of normalized orthonormal drive profiles in the prefix has total band-integrated power at most S_J(k); nonorthonormal channels require their frame bound.
+
+Spectral calculus gives E_k <= 2k²(A+k²)^(-1). Decouple every edge with free Neumann endpoints: this enlarges the form domain while retaining its value on continuous functions, hence (A+k²)^(-1) <= (A_N+k²)^(-1) in quadratic form order. Compress by P_J and trace; the prefix resolvent of the decoupled operator is a finite sum of Neumann interval resolvents (no global trace-class assumption needed). For each edge length L, sum over n>=0 of [k²+(pi*n/L)^2]^(-1) <= 1/k²+L/(2k) by a monotone integral. Consequently
+
+**S_J(k) <= 2*#prefix_edges + k*J; S_J(k)/N(k)=O_(a,q,J)(1/log k) -> 0.**
+
+Holds irrespective of golden vs non-golden splitting, symmetry-darkness or exact degeneracy (trace basis-independent). The prefix contains fraction 1-q^J of the entire material mass, arbitrarily close to one for fixed large J. For any fixed eta>0, the fraction of modes below k with prefix norm squared >=eta is <=S_J(k)/(eta N(k))->0. Thus in this infinite idealization a fixed finite prefix, even one containing almost all material, cannot carry an order-one mean mass-normalized intensity of the logarithmically numerous high-frequency modes. The prediction is about averaged mode shapes and finite-energy drive strength, not absence of weak observable poles or a universal impossibility of detecting them. A growing spatially distributed measurement region, sufficiently fine resolution and calibrated force profiles can evade the fixed-prefix restriction. No statement about all nonlinear or nonlocal observables.
+
+### 3. Executed mesh-free numerical diagnostics
+
+Nine configurations, depth 14/16, five k thresholds each, plus 6 deeper comparisons at depth 16/18. Compare uniform material, two tapers, golden and non-golden asymmetric splits, two seeded independent per-parent split controls, and non-length-conserving r=.4,.6 power controls (all tapered controls have finite limiting wave-carrying mass, with total mass ratio per generation 2r q for these latter cases). q=.7,.85 are model choices, not fitted to arithmetic. No primes/zeta values in generator. Each eigenvalue count uses SC9 form inertia with weight w multiplying each edge contribution. At regular k the interior Dirichlet poles count floor(kL/pi). Real Schur parent contribution after eliminating a child with accumulated d is w*(cot(kL)*d-w)/(d+w*cot(kL)). Counts are strict below k, and equal to non-strict when k is not an eigenfrequency. Root and edge pivot safeguards run; no interval-certified rounding bounds.
+
+Additionally compute exact continuum prefix resolvent trace at negative spectral parameter -k², not a mode fit or a root residue. On each edge Dirichlet resolvent trace is (x coth x-1)/(2k²), x=kL. Vertex form divided by k has diagonal w*coth x, off-diagonal -w*csch x. Eliminate positive pivots p=d+w*coth x with stable parent correction w*(coth(x)*d+w)/p. For inverse of this vertex form, covariance diagonal C_i=1/p_i+(w*csch(x)/p_i)² C_parent, off-diagonal C_i,parent=(w*csch(x)/p_i)C_parent. Fixed leaves have zero covariance. Harmonic interpolation profiles are sinh(ky)/sinh(kL) and sinh(k(L-y))/sinh(kL). Their squared integrals I=(coth x-x*csch² x)/(2k) and product integral X=(x*coth x-1)csch x/(2k). Edge trace adds w/k*[I(C_i+C_parent)+2X C_i,parent] to Dirichlet trace. Follows from orthogonal resolvent-form decomposition into zero-vertex and interpolated sectors, not approximate quadrature. Hence 2k² trace_prefix/N is a computable upper bound on S_J/N in exact arithmetic, not the actual eigenmode fraction. Values >1 are merely noninformative bounds. Twenty-four independently exact constant-weight interval tests compare both count and resolvent trace to a single Dirichlet line of total length 1. All run, plus mass, depth monotonicity and trace bounds. Two local JS runs; second includes deeper cases and root-pivot check. Depth changes quantify finite-size sensitivity; controls are deterministic/descriptive, not statistical uncertainty or empirical validation.
+
+Reproducible code, Node/ES2020:
+
+```js
+function experiment(){
+ const ks=[70.4,140.8,281.6,563.2,1126.4], D=16;
+ function tree(D,a,q,seed=0,fixedRatio=null){
+  const n=2**(D+1),L=new Float64Array(n),W=new Float64Array(n);
+  L[1]=W[1]=1;let s=seed>>>0;
+  for(let i=1;i<2**D;i++){
+   let z=a;
+   if(seed){s=(Math.imul(s,1664525)+1013904223)>>>0;z=.35+.3*s/4294967296}
+   L[2*i]=L[i]*(fixedRatio??z);L[2*i+1]=L[i]*(fixedRatio??(1-z));W[2*i]=W[2*i+1]=q*W[i];
+  }return {L,W,D};
+ }
+ function count(t,k){
+  const {L,W}=t, n=L.length, d=new Float64Array(n/2); let v=0;
+  for(let i=n-1;i>=2;i--){
+   const x=k*L[i],s=Math.sin(x),w=W[i],c=Math.cos(x)/s;
+   if(Math.abs(s)<1e-13)throw Error("edge pole "+i+" "+k);
+   v+=Math.floor(x/Math.PI);
+   if(i<n/2){const p=d[i]+w*c;if(Math.abs(p)<1e-13)throw Error("pivot "+i+" "+k);
+    v+=+(p<0);d[i>>1]+=w*(c*d[i]-w)/p;
+   }else d[i>>1]+=w*c;
+  }if(Math.abs(d[1])<1e-13)throw Error("root pivot");return v+(d[1]<0?1:0);
+ }
+ function prefixTrace(t,k,J){
+  const {L,W}=t,n=L.length, m=n/2, d=new Float64Array(m), piv=new Float64Array(m), ratio=new Float64Array(m);
+  for(let i=n-1;i>=2;i--){
+   const x=k*L[i],c=1/Math.tanh(x),w=W[i];
+   if(i<m){const p=d[i]+w*c, e=2*Math.exp(-x)/(-Math.expm1(-2*x));piv[i]=p;ratio[i]=w*e/p;d[i>>1]+=w*(c*d[i]+w)/p;}
+   else d[i>>1]+=w*c;
+  }
+  piv[1]=d[1];const C=new Float64Array(Math.min(2**(J+1),n));
+  C[1]=1/piv[1];let trace=0,totalL=0,totalM=0;
+  for(let i=2;i<C.length;i++){
+   const x=k*L[i],c=1/Math.tanh(x),e=2*Math.exp(-x)/(-Math.expm1(-2*x)),w=W[i];
+   const cov=i<m?ratio[i]*C[i>>1]:0;
+   C[i]=i<m?1/piv[i]+ratio[i]**2*C[i>>1]:0;
+   const I=(c-x*e*e)/(2*k),X=(x*c-1)*e/(2*k);
+   trace+=(x*c-1)/(2*k*k)+w/k*(I*(C[i]+C[i>>1])+2*X*cov);
+   totalL+=L[i];totalM+=w*L[i];
+  }
+  const bound=(C.length-2)/k**2+totalL/(2*k);
+  if(!(trace>0&&trace<=bound*(1+1e-10)))throw Error("trace bound");
+  return {trace,totalL,totalM,bound};
+ }
+ let controls=0,maxErr=0;
+ for(const a of [.35,.3819660112501051,.5,.61])for(const q of [.7,1])for(const k of [1,7.3,70.4]){
+  const t=tree(1,a,q),actual=prefixTrace(t,k,1).trace, exact=(k/Math.tanh(k)-1)/(2*k*k);
+  maxErr=Math.max(maxErr,Math.abs(actual-exact));if(Math.abs(actual-exact)>1e-12||count(t,k)!==Math.floor(k/Math.PI))throw Error("line control");
+  controls++;
+ }
+ const cases=[];
+ for(const [name,a,q,seed,fixedRatio] of [
+ ["balanced_uniform",.5,1,0,null],["balanced_taper",.5,.7,0,null],
+ ["golden_taper",(3-Math.sqrt(5))/2,.7,0,null],["golden_weaker_taper",(3-Math.sqrt(5))/2,.85,0,null],
+ ["nongolden_0.35",.35,.7,0,null],["random_991",.5,.7,991,null],["random_7823",.5,.7,7823,null],
+ ["subcritical_power",.5,.7,0,.4],["supercritical_power",.5,.7,0,.6]]){
+  const t=tree(D,a,q,seed,fixedRatio),short=tree(D-2,a,q,seed,fixedRatio);
+  let mass=0;for(let i=2;i<t.L.length;i++)mass+=t.L[i]*t.W[i];
+  const b=q*(fixedRatio===null?1:2*fixedRatio),exactMass=b===1?D:b*(1-b**D)/(1-b);
+  if(Math.abs(mass-exactMass)>1e-9)throw Error("mass");
+  const rows=ks.map(k=>{
+   const N=count(t,k),Nshort=count(short,k);if(N<Nshort)throw Error("depth monotonic");
+   const T=prefixTrace(t,k,1),T3=prefixTrace(t,k,3);
+   if(T3.trace<T.trace)throw Error("prefix monotonic");
+   return {k,N,Nshort,root_edges_cap:2*k*k*T.trace/N,three_levels_cap:2*k*k*T3.trace/N,first_mass:T.totalM,three_mass:T3.totalM};
+  });
+  cases.push({name,q,a,seed,fixedRatio,mass,limitMass:b<1?b/(1-b):null,rows});
+ }
+ const high=[];
+ for(const [name,a] of [["balanced",.5],["golden",(3-Math.sqrt(5))/2],["nongolden",.35]]){
+  const q=.7,t=tree(18,a,q),short=tree(16,a,q);
+  for(const k of [2252.8,4505.6]){
+   const N=count(t,k),Nshort=count(short,k);if(N<Nshort)throw Error("depth monotonic high");
+   const T=prefixTrace(t,k,1),T3=prefixTrace(t,k,3);
+   if(T3.trace<T.trace)throw Error("prefix monotonic high");
+   high.push({name,k,N,Nshort,root_edges_cap:2*k*k*T.trace/N,three_levels_cap:2*k*k*T3.trace/N});
+  }
+ }
+ return {D,controls,maxErr,cases,high};
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Actual second execution:
+
+```json
+{
+  "D": 16,
+  "controls": 24,
+  "maxErr": 1.1102230246251565e-16,
+  "cases": [
+    {
+      "name": "balanced_uniform",
+      "q": 1,
+      "a": 0.5,
+      "seed": 0,
+      "fixedRatio": null,
+      "mass": 16,
+      "limitMass": null,
+      "rows": [
+        {
+          "k": 70.4,
+          "N": 116,
+          "Nshort": 116,
+          "root_edges_cap": 0.6040229885057472,
+          "three_levels_cap": 1.7833317772606856,
+          "first_mass": 1,
+          "three_mass": 3
+        },
+        {
+          "k": 140.8,
+          "N": 276,
+          "Nshort": 276,
+          "root_edges_cap": 0.5089371980676328,
+          "three_levels_cap": 1.5147342994193296,
+          "first_mass": 1,
+          "three_mass": 3
+        },
+        {
+          "k": 281.6,
+          "N": 642,
+          "Nshort": 642,
+          "root_edges_cap": 0.438110072689512,
+          "three_levels_cap": 1.309138110072689,
+          "first_mass": 1,
+          "three_mass": 3
+        },
+        {
+          "k": 563.2,
+          "N": 1463,
+          "Nshort": 1463,
+          "root_edges_cap": 0.3847345636819321,
+          "three_levels_cap": 1.1519252677147407,
+          "first_mass": 1,
+          "three_mass": 3
+        },
+        {
+          "k": 1126.4,
+          "N": 3284,
+          "Nshort": 3284,
+          "root_edges_cap": 0.3428948436865611,
+          "three_levels_cap": 1.0276695087291927,
+          "first_mass": 1,
+          "three_mass": 3
+        }
+      ]
+    },
+    {
+      "name": "balanced_taper",
+      "q": 0.7,
+      "a": 0.5,
+      "seed": 0,
+      "fixedRatio": null,
+      "mass": 2.3255789828757814,
+      "limitMass": 2.333333333333333,
+      "rows": [
+        {
+          "k": 70.4,
+          "N": 118,
+          "Nshort": 118,
+          "root_edges_cap": 0.5951977401129945,
+          "three_levels_cap": 1.7587562243629542,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 140.8,
+          "N": 281,
+          "Nshort": 281,
+          "root_edges_cap": 0.5004744958481614,
+          "three_levels_cap": 1.4901542110982384,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 281.6,
+          "N": 650,
+          "Nshort": 650,
+          "root_edges_cap": 0.432974358974359,
+          "three_levels_cap": 1.2940512820512822,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 563.2,
+          "N": 1480,
+          "Nshort": 1480,
+          "root_edges_cap": 0.3804279279279279,
+          "three_levels_cap": 1.1391441441441439,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 1126.4,
+          "N": 3318,
+          "Nshort": 3318,
+          "root_edges_cap": 0.3394313843680932,
+          "three_levels_cap": 1.0173397629093828,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        }
+      ]
+    },
+    {
+      "name": "golden_taper",
+      "q": 0.7,
+      "a": 0.3819660112501051,
+      "seed": 0,
+      "fixedRatio": null,
+      "mass": 2.3255789828688,
+      "limitMass": 2.333333333333333,
+      "rows": [
+        {
+          "k": 70.4,
+          "N": 119,
+          "Nshort": 119,
+          "root_edges_cap": 0.5901960784309647,
+          "three_levels_cap": 1.7439366995731473,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        },
+        {
+          "k": 140.8,
+          "N": 295,
+          "Nshort": 295,
+          "root_edges_cap": 0.4767231638418079,
+          "three_levels_cap": 1.419434609553638,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        },
+        {
+          "k": 281.6,
+          "N": 660,
+          "Nshort": 660,
+          "root_edges_cap": 0.4264141414141414,
+          "three_levels_cap": 1.2744444440594542,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        },
+        {
+          "k": 563.2,
+          "N": 1502,
+          "Nshort": 1496,
+          "root_edges_cap": 0.37485574789169995,
+          "three_levels_cap": 1.1224589436307135,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        },
+        {
+          "k": 1126.4,
+          "N": 3434,
+          "Nshort": 3427,
+          "root_edges_cap": 0.32796544360318386,
+          "three_levels_cap": 0.9829741797709184,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        }
+      ]
+    },
+    {
+      "name": "golden_weaker_taper",
+      "q": 0.85,
+      "a": 0.3819660112501051,
+      "seed": 0,
+      "fixedRatio": null,
+      "mass": 5.24591051133109,
+      "limitMass": 5.666666666666666,
+      "rows": [
+        {
+          "k": 70.4,
+          "N": 118,
+          "Nshort": 118,
+          "root_edges_cap": 0.5944130571243076,
+          "three_levels_cap": 1.7555623318442677,
+          "first_mass": 0.8499999999999999,
+          "three_mass": 2.1866249999999994
+        },
+        {
+          "k": 140.8,
+          "N": 273,
+          "Nshort": 273,
+          "root_edges_cap": 0.5148012481345815,
+          "three_levels_cap": 1.5324644036451702,
+          "first_mass": 0.8499999999999999,
+          "three_mass": 2.1866249999999994
+        },
+        {
+          "k": 281.6,
+          "N": 657,
+          "Nshort": 657,
+          "root_edges_cap": 0.4282203055414624,
+          "three_levels_cap": 1.279700095257166,
+          "first_mass": 0.8499999999999999,
+          "three_mass": 2.1866249999999994
+        },
+        {
+          "k": 563.2,
+          "N": 1478,
+          "Nshort": 1478,
+          "root_edges_cap": 0.3808800681601764,
+          "three_levels_cap": 1.1404350223024093,
+          "first_mass": 0.8499999999999999,
+          "three_mass": 2.1866249999999994
+        },
+        {
+          "k": 1126.4,
+          "N": 3366,
+          "Nshort": 3365,
+          "root_edges_cap": 0.33456349992297707,
+          "three_levels_cap": 1.0027222112189431,
+          "first_mass": 0.8499999999999999,
+          "three_mass": 2.1866249999999994
+        }
+      ]
+    },
+    {
+      "name": "nongolden_0.35",
+      "q": 0.7,
+      "a": 0.35,
+      "seed": 0,
+      "fixedRatio": null,
+      "mass": 2.3255789828613236,
+      "limitMass": 2.333333333333333,
+      "rows": [
+        {
+          "k": 70.4,
+          "N": 121,
+          "Nshort": 121,
+          "root_edges_cap": 0.5804407713390319,
+          "three_levels_cap": 1.7150263562680506,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 140.8,
+          "N": 296,
+          "Nshort": 296,
+          "root_edges_cap": 0.47511261261261256,
+          "three_levels_cap": 1.4146366120045144,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 281.6,
+          "N": 686,
+          "Nshort": 686,
+          "root_edges_cap": 0.41025267249757047,
+          "three_levels_cap": 1.2261418720579307,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 563.2,
+          "N": 1558,
+          "Nshort": 1556,
+          "root_edges_cap": 0.3613821138211382,
+          "three_levels_cap": 1.0821138211370236,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 1126.4,
+          "N": 3465,
+          "Nshort": 3464,
+          "root_edges_cap": 0.32503126503126506,
+          "three_levels_cap": 0.9741798941798941,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        }
+      ]
+    },
+    {
+      "name": "random_991",
+      "q": 0.7,
+      "a": 0.5,
+      "seed": 991,
+      "fixedRatio": null,
+      "mass": 2.3255789828671327,
+      "limitMass": 2.333333333333333,
+      "rows": [
+        {
+          "k": 70.4,
+          "N": 116,
+          "Nshort": 116,
+          "root_edges_cap": 0.6054597701149425,
+          "three_levels_cap": 1.7890776220824063,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 140.8,
+          "N": 276,
+          "Nshort": 276,
+          "root_edges_cap": 0.5095410628019325,
+          "three_levels_cap": 1.5171497572637076,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 281.6,
+          "N": 645,
+          "Nshort": 644,
+          "root_edges_cap": 0.4363307493540052,
+          "three_levels_cap": 1.3040826873385003,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 563.2,
+          "N": 1482,
+          "Nshort": 1480,
+          "root_edges_cap": 0.3799145299145299,
+          "three_levels_cap": 1.1376068376068376,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        },
+        {
+          "k": 1126.4,
+          "N": 3320,
+          "Nshort": 3314,
+          "root_edges_cap": 0.3392269076305221,
+          "three_levels_cap": 1.0167269076305223,
+          "first_mass": 0.7,
+          "three_mass": 1.533
+        }
+      ]
+    },
+    {
+      "name": "random_7823",
+      "q": 0.7,
+      "a": 0.5,
+      "seed": 7823,
+      "fixedRatio": null,
+      "mass": 2.3255789828670617,
+      "limitMass": 2.333333333333333,
+      "rows": [
+        {
+          "k": 70.4,
+          "N": 118,
+          "Nshort": 118,
+          "root_edges_cap": 0.5951977401129795,
+          "three_levels_cap": 1.7587336222399612,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        },
+        {
+          "k": 140.8,
+          "N": 281,
+          "Nshort": 281,
+          "root_edges_cap": 0.5004744958481613,
+          "three_levels_cap": 1.4901539954857168,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        },
+        {
+          "k": 281.6,
+          "N": 650,
+          "Nshort": 650,
+          "root_edges_cap": 0.432974358974359,
+          "three_levels_cap": 1.294051281936171,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        },
+        {
+          "k": 563.2,
+          "N": 1489,
+          "Nshort": 1488,
+          "root_edges_cap": 0.378128497873293,
+          "three_levels_cap": 1.132258786657712,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        },
+        {
+          "k": 1126.4,
+          "N": 3337,
+          "Nshort": 3327,
+          "root_edges_cap": 0.33749875137348917,
+          "three_levels_cap": 1.0115472979722306,
+          "first_mass": 0.7,
+          "three_mass": 1.5330000000000001
+        }
+      ]
+    },
+    {
+      "name": "subcritical_power",
+      "q": 0.7,
+      "a": 0.5,
+      "seed": 0,
+      "fixedRatio": 0.4,
+      "mass": 1.2726082187901953,
+      "limitMass": 1.2727272727272725,
+      "rows": [
+        {
+          "k": 70.4,
+          "N": 47,
+          "Nshort": 47,
+          "root_edges_cap": 1.1947517730490784,
+          "three_levels_cap": 2.8451873562190695,
+          "first_mass": 0.5599999999999999,
+          "three_mass": 1.049216
+        },
+        {
+          "k": 140.8,
+          "N": 105,
+          "Nshort": 105,
+          "root_edges_cap": 1.0711746031746032,
+          "three_levels_cap": 2.582613319210219,
+          "first_mass": 0.5599999999999999,
+          "three_mass": 1.049216
+        },
+        {
+          "k": 281.6,
+          "N": 241,
+          "Nshort": 241,
+          "root_edges_cap": 0.9340802213001383,
+          "three_levels_cap": 2.2656287675399818,
+          "first_mass": 0.5599999999999999,
+          "three_mass": 1.049216
+        },
+        {
+          "k": 563.2,
+          "N": 528,
+          "Nshort": 528,
+          "root_edges_cap": 0.8530176767676768,
+          "three_levels_cap": 2.0751888888888885,
+          "first_mass": 0.5599999999999999,
+          "three_mass": 1.049216
+        },
+        {
+          "k": 1126.4,
+          "N": 1099,
+          "Nshort": 1099,
+          "root_edges_cap": 0.8197937518956627,
+          "three_levels_cap": 1.99733042159539,
+          "first_mass": 0.5599999999999999,
+          "three_mass": 1.049216
+        }
+      ]
+    },
+    {
+      "name": "supercritical_power",
+      "q": 0.7,
+      "a": 0.5,
+      "seed": 0,
+      "fixedRatio": 0.6,
+      "mass": 4.927427098659779,
+      "limitMass": 5.249999999999999,
+      "rows": [
+        {
+          "k": 70.4,
+          "N": 396,
+          "Nshort": 396,
+          "root_edges_cap": 0.21291245791245791,
+          "three_levels_cap": 0.7672740740546177,
+          "first_mass": 0.84,
+          "three_mass": 2.1383039999999993
+        },
+        {
+          "k": 140.8,
+          "N": 1030,
+          "Nshort": 1030,
+          "root_edges_cap": 0.1638770226537217,
+          "three_levels_cap": 0.593541488673139,
+          "first_mass": 0.84,
+          "three_mass": 2.1383039999999993
+        },
+        {
+          "k": 281.6,
+          "N": 3228,
+          "Nshort": 3228,
+          "root_edges_cap": 0.10463238331268071,
+          "three_levels_cap": 0.37991391986782314,
+          "first_mass": 0.84,
+          "three_mass": 2.1383039999999993
+        },
+        {
+          "k": 563.2,
+          "N": 7619,
+          "Nshort": 7616,
+          "root_edges_cap": 0.08868267926674543,
+          "three_levels_cap": 0.3224033250207815,
+          "first_mass": 0.84,
+          "three_mass": 2.1383039999999993
+        },
+        {
+          "k": 1126.4,
+          "N": 18891,
+          "Nshort": 17859,
+          "root_edges_cap": 0.07154270993241933,
+          "three_levels_cap": 0.2602534822578653,
+          "first_mass": 0.84,
+          "three_mass": 2.1383039999999993
+        }
+      ]
+    }
+  ],
+  "high": [
+    {
+      "name": "balanced",
+      "k": 2252.8,
+      "N": 7353,
+      "Nshort": 7353,
+      "root_edges_cap": 0.3063556824878735,
+      "three_levels_cap": 0.9186363842422599
+    },
+    {
+      "name": "balanced",
+      "k": 4505.6,
+      "N": 16139,
+      "Nshort": 16139,
+      "root_edges_cap": 0.2791643431026292,
+      "three_levels_cap": 0.8372968172336167
+    },
+    {
+      "name": "golden",
+      "k": 2252.8,
+      "N": 7446,
+      "Nshort": 7446,
+      "root_edges_cap": 0.3025293222311756,
+      "three_levels_cap": 0.9071626824245679
+    },
+    {
+      "name": "golden",
+      "k": 4505.6,
+      "N": 16767,
+      "Nshort": 16729,
+      "root_edges_cap": 0.2687083755790144,
+      "three_levels_cap": 0.8059362636925707
+    },
+    {
+      "name": "nongolden",
+      "k": 2252.8,
+      "N": 7806,
+      "Nshort": 7784,
+      "root_edges_cap": 0.28857716286617136,
+      "three_levels_cap": 0.8653258177470321
+    },
+    {
+      "name": "nongolden",
+      "k": 4505.6,
+      "N": 17106,
+      "Nshort": 16970,
+      "root_edges_cap": 0.2633832183639269,
+      "three_levels_cap": 0.7899645348610623
+    }
+  ]
+}
+```
+
+### Interpretation and manager handoff
+
+At k=1126.4, balanced uniform D16 count 3284 with dimensionless mass 16; tapered q=.7 count 3318 with mass 2.325579 and limiting mass 2.333333. Golden/non-golden/random q=.7 controls count 3320–3465; all preserve total length per generation. The high-frequency prefix resolvent caps fall with k, consistent with the proven asymptotic obstruction; they are not measured mode amplitudes. Physical experimental prediction: change string cross section/tension proportionally by generation while holding speed and edge geometry fixed; the leading integrated logarithmic count should survive while total mass saturates, but intensity measured in a fixed initial region should lose relative weight as the frequency window grows. A finite apparatus only tests a finite window; junction masses, attenuation and minimum feature size can destroy it. No actual hardware or RH identification. Distinct from prior C10 root-only pole count; this is a weighted distributed spatial trace bound and finite mass construction, not a claim about pole visibility after perturbation.
+
+Status: exact internal model derivation (independent audit pending), local numerical receipts, physical identification OPEN. No CI or experimental verification asserted. No substantial new fundamental physical discovery or decisive falsification of the broad RH-as-physics hypothesis, so no routine user notification.
+
+RESUME HERE: test physical robustness of finite-mass taper to unavoidable positive junction inertia, using mass-matched taper vs constant per-junction mass controls; derive count and localization consequences without altering the independent root-residue lane. Manager may audit the weighted frontier bound and compressed resolvent inequality. Preserve all old research, prior SC9 evidence and physical gates.
