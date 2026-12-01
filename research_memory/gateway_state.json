@@ -5,8 +5,9 @@
       "project": "infrastructure",
       "target": "Verify live GitHub gateway write-back using a non-force commit and exact readback",
       "acceptance": "Commit state to pilot branch, then retrieve it by immutable commit and current branch",
-      "status": "active",
-      "worker": "chatgpt-gateway-audit"
+      "status": "done",
+      "worker": null,
+      "disposition": "Interactive live GitHub state commit and exact readback verified; scheduled manager acceptance gate remains open."
     }
   },
   "inbox": {},
@@ -17,6 +18,12 @@
         "result": "Five local reliability tests passed; live connector writeback awaits readback.",
         "evidence": "3521d368f5f7944dd24cf7af51935c8b3ae352be:research_memory/GATEWAY_RELIABILITY_RECEIPT.md",
         "next_step": "Read state at committed GitHub ref and compare to proposed state."
+      },
+      {
+        "task": "gateway-live-smoke-20261201",
+        "result": "Interactive connector commit and readback succeeded at both immutable commit and current branch; exact blob matched the local Python-generated proposal. This was not a scheduled manager run.",
+        "evidence": "ef357bf1559c18a79b04a16750efe7f5098daace:research_memory/gateway_state.json (blob ab2be8f8cb5c94e2410119a742de8a58a4b1dbd9)",
+        "next_step": "Verify the scheduled RH manager independently creates or updates its own checkpoint."
       }
     ]
   }
