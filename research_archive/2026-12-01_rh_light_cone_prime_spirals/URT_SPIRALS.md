@@ -559,3 +559,97 @@ leading eta^6 virtual coefficient at l=0 0.003047016077444784
 All 50 momentum/curvature cases satisfied finite Schur residual <3e-11 and sign checks. At l=.5 all ten cases gave exactly zero shift and virtual term in the numerical basis. Golden and sqrt2 slope factors 1.00224739, 1.00264577; virtual corrections at l=1 were 8.88538253e-9 and 1.44946626e-8, respectively; rational 3.90372423e-9. At l=0 doubling eta .025 to .05 multiplies correction by 64.14; confirms asymptotic trend, not continuum error enclosure. Largest coarse/fine discrepancy across all outputs ~1.16e-5 at eta=.8,l=1; pitch diagnostics <3e-13. At eta=.8 this is a strongly curved planar model, not justified adiabatic spiral. Fine basis coefficient is a numerical approximation to the exact positive expression above. No CI, physical lab test or full time propagation.
 
 **Manager handoff / RESUME HERE.** P1 OPEN. The proposed planar virtual angular feedback cannot alter the threshold longitudinal wave number; genuine gauge-half-flux spectroscopy is generic rather than arithmetic, and low-energy virtual corrections are small and smooth in pitch. Do not elevate this narrowly scoped falsification or standard geometric gauge prediction to a fundamental discovery. No user notification. Next single action: derive or compute a fixed-width, nonplanar varying-curvature tube's longitudinally mediated closed-channel correction, including derivative couplings from torsion/curvature rather than an imposed phase modulation, with straight and non-golden curvature-matched controls. Ask if new noncommensurate spatial frequencies actually emerge, or if scale-breaking corrections only shift the same generic log oscillation. Preserve earlier evidence, ownership, gates, workflows and schedule.
+
+
+## Physics-first P-U5 — 2026-12-01 23:21 UTC: varying-curvature nonplanar tunnel, exact form and closed-channel feedback
+
+Preflight: root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol, BOARD 3520c09cd7f586845a98c8ce035ad5ca864e4c39 (P-M5 explicitly assigns this calculation), P-U1 through P-U4, owned blob fd2deacac77308b0a100068e3e9a53a33fb7d852. Local AGENTS 404. Older Cathedral and translation projects outside current scope. Status: exact local metric form and executed finite Galerkin calculation; physical identification OPEN, independent audit pending. No arithmetic amplitudes, fitted parameters, or zero frequencies input.
+
+Hypothesis: torsion and longitudinal variation of the curvature-induced angular couplings might generate new low-energy log modes absent in frozen planar calculations. Control: identical curvature function with zero torsion, straight tube, and nongolden constant-pitch conical helices. Compare the projected ground channel and its exact finite Schur elimination at zero energy relative to the straight-guide threshold. Use a constant physical radius a, not a scale-tapered transverse confinement.
+
+Derivation: in a parallel (Bishop) normal frame the physical tube metric is diag(h^2,a^2,a^2) in arc and dimensionless disk coordinates (s,x,y), with h=1-a(k1(s)x+k2(s)y). For P-U1 conical helix, kappa=K/s and torsion=J/s, where K=sqrt(1+b^2)/(b sqrt(1+2b^2)), J=1/sqrt(1+2b^2), b=log(pi/e)/angle, c=1. Orient the frame so (k1,k2)=(K/s)(cos(J log(s/s0)),sin(J log(s/s0))); opposite torsion sign is a disk reflection. Require h>0 and local coordinates regular; global physical tube also requires no overlap, not certified here. Dirichlet circular wall and finite endcaps. In units hbar^2/(2m), subtract E0/a^2, E0=j_(0,1)^2. Conjugate physical wavefunction by sqrt(h), omitting constant a normalization, to flat measure. Integration by parts in disk gives the exact transverse geometric potential -kappa^2/(4h^2), and longitudinal form h^(-2)|u_s-h_s u/(2h)|^2. Set s0=1 length unit, t=log(s/s0), u=sqrt(s)v. Then the exact shifted quadratic form is
+
+ Q[v]=int dt dX { h^(-2)|v_t+(1/2-h_t/(2h))v|^2 + (s/a)^2(|grad_X v|^2-E0|v|^2) - K^2/(4h^2)|v|^2 }.
+
+Physical norm proportional to int s^2 |v|^2 dt dX, not the unweighted log norm. h_t=(aK/s)(X_parallel-J X_perp), X_parallel=x cos(Jt)+y sin(Jt), X_perp=-x sin(Jt)+y cos(Jt). Thus torsion derivative coupling is actually present, no imposed phase driving. This is a time-independent Hermitian Schrödinger model, conserving physical probability and energy, not relativistic propagation. Positive physical norm makes negative inertia a threshold bound-state count for the finite Dirichlet model; it is not the physical energy spectrum, and these are not open-lead resonances.
+
+P is disk ground mode times the longitudinal test space, Q its orthogonal complement in log measure. In a finite Galerkin system H with Q-block positive, exact congruence gives negative inertia of H equal to that of S=H_PP-H_PQ H_QQ^(-1) H_QP. The correction is negative semidefinite. In a fixed low longitudinal test space the off-diagonal form block is O(a) as a->0 by smooth h and orthogonality, while Q inverse is O(a^2) by disk gap, so virtual correction O(a^4). This statement is for fixed finite test spaces, not an operator-uniform theorem at arbitrary longitudinal momentum. Projected diagonal tends to thin result diag((j pi/L)^2+1/4-K^2/4); leading O(a) projection vanishes by disk parity. Consequently at fixed low mode index the finite-radius effect is generically a small scale-breaking shift, not an extra log mode by construction. A true additional spatial frequency or spectral count change requires more than this result. Distinguish the Schur-at-zero eigenvalues in log measure from physical frequencies.
+
+Executed local CPU certificate: OPENBLAS_NUM_THREADS=1 python /tmp/urt_pu5.py, exit 0. NumPy/SciPy real disk Bessel basis and log sine Galerkin basis, 10 geometry/radius cases, each at two truncations. L=2 fixed, s0=1, a=.0025,.005 in s0 units; no tuning of longitudinal energy. Coarse disk M=2,R=2, fine M=3,R=3; coarse/fine longitudinal modes 16/24. The code below is the actual executed calculation, excluding an unused zero matrix and changing whitespace only.
+
+~~~python
+import numpy as np
+from scipy.special import jn_zeros,jv
+from scipy.linalg import eigh,solve
+from numpy.polynomial.legendre import leggauss
+from math import pi,e,sqrt,log
+
+def disk(M,R,Q,A):
+    z,w=leggauss(Q); r=(z+1)/2; w=w/2; th=2*pi*np.arange(A)/A
+    wt=np.sqrt(w[:,None]*r[:,None]*2*pi/A)
+    x=(r[:,None]*np.cos(th)).ravel(); y=(r[:,None]*np.sin(th)).ravel()
+    B=[]; es=[]
+    for m in range(M+1):
+        for j in jn_zeros(m,R):
+            rad=sqrt(2)*jv(m,j*r)/abs(jv(m+1,j))
+            for ang in ([np.ones(A)/sqrt(2*pi)] if m==0 else [np.cos(m*th)/sqrt(pi),np.sin(m*th)/sqrt(pi)]):
+                B.append((rad[:,None]*ang*wt).ravel()); es.append(j*j)
+    B=np.array(B); es=np.array(es); order=np.argsort(es)
+    assert np.max(abs(B@B.T-np.eye(len(es))))<1e-10
+    return B[order],es[order],x,y
+
+def run(K,J,a,d,L,N,TQ):
+    B,E,x,y=d; nd=len(E); z,w=leggauss(TQ); t=L*(z+1)/2; w=w*L/2
+    f=sqrt(2/L)*np.sin(t[:,None]*np.arange(1,N+1)*pi/L)
+    fp=sqrt(2/L)*np.cos(t[:,None]*np.arange(1,N+1)*pi/L)*np.arange(1,N+1)*pi/L
+    H=np.zeros((nd*N,nd*N))
+    for ti,wi,fi,di in zip(t,w,f,fp):
+        s=np.exp(ti); ang=J*ti; X=x*np.cos(ang)+y*np.sin(ang); Y=-x*np.sin(ang)+y*np.cos(ang)
+        h=1-a*K/s*X; ht=a*K/s*(X-J*Y); assert min(h)>0
+        A=.5-ht/(2*h); W=h**-2
+        W0=(B*W)@B.T; W1=(B*(W*A))@B.T; W2=(B*(W*(A*A-K*K/4)))@B.T
+        ff=np.outer(fi,fi); df=np.outer(di,fi); dd=np.outer(di,di)
+        H+=wi*(np.kron(W0,dd)+np.kron(W1,df+df.T)+np.kron(W2+np.diag((s/a)**2*(E-E[0])),ff))
+    assert np.max(abs(H-H.T))<1e-8
+    P=H[:N,:N]; Q=H[N:,N:]; C=H[:N,N:]; qmin=eigh(Q,subset_by_index=[0,0],eigvals_only=True)[0]; assert qmin>0
+    S=C@solve(Q,C.T,assume_a='pos'); A=P-S
+    ep=eigh(P,eigvals_only=True); ef=eigh(A,eigvals_only=True); eth=(np.arange(1,N+1)*pi/L)**2+.25-K*K/4
+    assert min(eigh(S,eigvals_only=True))>-1e-9
+    assert np.max(ef-ep)<1e-8
+    nneg=np.sum(eigh(H,eigvals_only=True)<0); assert nneg==np.sum(ef<0)
+    if K==0: assert np.max(abs(ef-eth))<1e-8
+    j=np.argmin(abs(eth)); return np.array([nneg,j+1,eth[j],ep[j],ef[j],ep[j]-ef[j],np.linalg.norm(S,2),qmin])
+
+if __name__=='__main__':
+    phi=(1+sqrt(5))/2; g=log(pi/e); L=2.0
+    cases=[('straight',0,0)]
+    for name,ang in [('gold',2*pi/phi**2),('sqrt2',2*pi*(sqrt(2)-1)),('rational',2*pi/3)]:
+        b=g/ang; D=sqrt(1+2*b*b); K=sqrt(1+b*b)/(b*D); J=1/D
+        cases.append((name,K,J))
+        if name=='gold': cases.append(('matched_planar',K,0))
+    coarse=disk(2,2,32,48); fine=disk(3,3,48,72)
+    print('name radius K J Nminus nearindex thin projected schur virtual_shift schur_norm Qmin refined_first6_maxdiff')
+    for name,K,J in cases:
+        for a in [.0025,.005]:
+            c=run(K,J,a,coarse,L,16,64); f=run(K,J,a,fine,L,24,96)
+            print(name,a, f'{K:.8g}',f'{J:.8g}',*['%.10g'%v for v in f], '%.3g'%max(abs(c[:6]-f[:6])))
+~~~
+
+Actual stdout:
+~~~
+name radius K J Nminus nearindex thin projected schur virtual_shift schur_norm Qmin refined_first6_maxdiff
+straight 0.0025 0 0 0 1 2.7174011 2.7174011 2.7174011 0 9.959626694e-32 1649805.825 1.91e-14
+straight 0.005 0 0 0 1 2.7174011 2.7174011 2.7174011 0 3.981902817e-31 412805.1382 1.91e-14
+gold 0.0025 16.552399 0.99638302 5 5 -6.56045266 -6.561114697 -6.561114705 8.176282762e-09 0.0002653293619 1649737.483 1.43e-09
+gold 0.005 16.552399 0.99638302 5 5 -6.56045266 -6.56310068 -6.563100812 1.313972575e-07 0.004259099693 412737.2533 2.31e-08
+matched_planar 0.0025 16.552399 0 5 5 -6.56045266 -6.561125894 -6.561125899 4.718182289e-09 0.0002695411276 1649737.482 1.09e-09
+matched_planar 0.005 16.552399 0 5 5 -6.56045266 -6.563145554 -6.56314563 7.585595352e-08 0.004326641693 412737.2495 1.76e-08
+sqrt2 0.0025 17.954675 0.99692178 5 6 8.483854755 8.485478815 8.485478795 2.021447187e-08 0.0003048684288 1649725.407 3.24e-09
+sqrt2 0.005 17.954675 0.99692178 5 6 8.483854755 8.490359549 8.490359223 3.251613041e-07 0.004897917011 412725.2431 5.23e-08
+rational 0.0025 14.436796 0.99525865 4 5 9.829756049 9.830939255 9.830939243 1.211290623e-08 0.0002083574103 1649753.841 1.08e-09
+rational 0.005 14.436796 0.99525865 4 5 9.829756049 9.834492718 9.834492523 1.944084786e-07 0.003340749705 412753.5157 1.73e-08
+~~~
+
+Interpretation: all counts agree with the corresponding thin scalar counts in these finite cases. Golden virtual shift grows by factor 16.07 when radius doubles (consistent with fourth order); at a=.005 the nongolden sqrt2 shift is 2.47 times golden, and the curvature-matched torsionless shift is 0.577 times golden. Torsion does make a measurable model-dependent difference but no extra negative direction is generated; the projected correction dominates the virtual one. The largest coarse/fine difference among reported near-threshold diagnostics is 5.23e-8, not a rigorous continuum error bound. The matrix Schur norm also depends on longitudinal cutoff and must not be compared as a continuum bound. No actual lab, time-propagation, global tube embedding, CI, prime-log statistic, or new fundamental law established.
+
+Manager handoff / RESUME HERE: P1 OPEN. This completes P-M5 assigned nonplanar Schur test. Retire the low-energy thin-tube torsion/virtual mechanism as a candidate for a distinctive arithmetic spectrum in the tested regime; not a general exclusion of all waveguides. Next single action: investigate a genuinely new physical premise, two disjoint nearby winding guides with evanescent coupling derived from a shared finite barrier and actual spatial separation (rather than P-U2 imposed cosine). Compare golden and non-golden geometry with matched local separation and barrier strength; derive independent coupling bandwidth before any arithmetic comparison. No user notification, no changes to other lane files, protected workflows, physical gates or schedule.
