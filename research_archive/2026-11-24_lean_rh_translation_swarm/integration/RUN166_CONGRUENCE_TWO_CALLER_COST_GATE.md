@@ -1,0 +1,48 @@
+# RUN166 — C2 two-caller matched cost gate and entry-object precondition
+1 December 2026, integration. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Source-matched scope correction to RUN165_CONGRUENCE_STEP_PREFLIGHT_MANIFEST.md (blob 9b6ccb6181b82d02c94e9bc2840f91a6f344ce06), not a replacement theorem or native patch. Manager 00:12 board a35585bd64584f8f67b204b25a61cd06ace614ca. Mission d659bda372380d2f4ce11ced0abb469a0bff9e64; pinned directives 6369213f and 915f23be; five lightning checkpoints retrieved. Current spine 3c7d4943ea8614adcd36c7556e0f62849a40f6a3 (11996 whitespace words directly counted), ledger 63a651af8378992ff6891586273c9a0cfd9c12a2. Root AGENTS and RUN165/RUN157/RUN158 reviewed. Compact pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. No schedule or workflow changes.
+
+## Scope correction and exact live obligations
+Directly read pinned CongruenceStep.lean (fa7480e3eec58abe19bbdf61dfa5598e6b722159) and KernelReduction.lean (f0243554a3555783bb3baf60ff804311727942d9), under grh-compact/src/Lib/Shimura/CongruenceRelation/. Existing RUN165 hashes remain unchanged. Extend its scope from 84–112 to the second caller at 41–43 and KernelReduction 207–226. Prior authenticated focused original graph query in URT RUN165 (e12c7160c94848b827c357a7d2f50275543a5dd7) reports the following direct VALUE incidences; this run source-crosschecked, not a new graph audit:
+- UniversalFamily.congruence_step → exists_ker_parameter at 95.
+- UniversalFamily.congruence_step → exists_param_pow_card_eq_zero at 42 → exists_ker_parameter at 220.
+- Both parameter suppliers also use exists_lie_line (159,214); do not retire signature.
+- Local P at 102–103 feeds both unscaling 112 and fpqc pairing P 1 at 118, even if the scaled-map proof changes.
+At 41–43 the nested obtain projects the nonzero reduction witness t, T, ht (104–107), but also produces co.pow and arithmetic h2, i, j; Y at 91 uses i,j and unscaling at 112 uses h2. A literal patch must preserve these independent pieces, the common W before pair selection, the exact universal signature, K (74–81), finite local Noetherian test context, both scaled maps, same j/hj, P, level structure and rigidity. Replacing only the direct caller cannot retire the general parameter theorem. Replacing only its wrapper cannot bypass the direct use.
+
+Newest URT RUN166 commit 6b2f725246442fa9833b7064902783c619e8166c provides a human candidate for both callers, not a Lean patch: g_A as twisted original isogeny after relative Frobenius, primary rank by two truncated cotangent algebra bounds and product equality, primary preimage length l^(m A)|A|=mu, and a separate finite-flat idempotent w-torsion argument for the nonzero reduction line. Independent geometric audit outstanding; no self-audit or novelty claim here. Its direct rank route merges with same-support scheme equality only under the original common-X and nilpotent hypotheses. The editor's already accepted localized parameter proof is the fallback. Do not duplicate translator's rigidity, character-boxes generic closure or kernel exhaustive consumer inventory.
+
+## Exact line-cost formula (RUN157 lexer, not a hypothetical declaration cut)
+Executed the RUN157 comment-aware lex function on both full pinned source texts before slicing inclusive one-based ranges. CongruenceStep entire file 103 code lines; KernelReduction 171. Local source windows:
+| Window | Code lines | Scope |
+|---|---:|---|
+| CongruenceStep 41–43 | 3 | indirect caller, including arithmetic that must be retained/reproduced |
+| 84–89 | 6 | M |
+| 90–92 | 3 | Y retained |
+| 93–101 | 9 | scaled factor maps |
+| 102–103 | 2 | P retained |
+| 104–122 | 19 | W, unscaling and rigidity retained |
+| 74–81 | 8 | K retained |
+| KernelReduction 147–200 | 54 | general parameter declaration |
+| 207–226 | 20 | specialized parameter wrapper |
+| 140 | 1 | attached local simp attribute, separately counted only if owner removed and scope safe |
+| 112–136 | 25 | Lie signature retained |
+
+Let S be the number of old counted code lines actually replaced/removed (disjoint windows), and A be all new/reproduced code lines in those windows plus every added or replacement line outside them, including helper bodies, imports, attributes, restored arithmetic; if a helper is changed rather than added, account for its old lines in S too. For a full same-roster candidate the exact difference is C_new = 76144 - S + A, savings S-A. Strict positivity requires A<=S-1, or A<=S-k for approved threshold k>=1. Actual whole-file RUN157 counts remain decisive (including comment-state changes at slice boundaries). The following are gross ceilings for the stated windows, not approved removable sets:
+| Conditional scope | S | maximum A for one-line positive net |
+|---|---:|---:|
+| direct M + scaled only | 15 | 14 |
+| both callers, no supplier retirement | 18 | 17 |
+| both plus wrapper alone (exclusive only) | 38 | 37 |
+| both plus general alone (requires all remaining wrapper references replaced, charged) | 72 | 71 |
+| both plus both suppliers (exclusivity and constructor audit required) | 92 | 91 |
+| last row plus attached attribute, only if truly removable | 93 | 92 |
+
+Conservative manager-facing gate remains <=91 including all replacement arithmetic and helper cost, with no credit for the attribute until its actual scope is validated. A counted caller interval is not a mathematical deletion. If neither supplier is exclusive, gross budget shrinks to 18; new imported heavy machinery cannot be hidden even if source lines decrease. No positive-net literal patch supplied by RUN166. Adaptive choice: reject direct-only retirement; propagate surviving indirect edge; consider both-caller route after peer rank candidate arrives; merge only after exact source/caller equivalence and exhaustive consumer audit; backtrack to existing common parameter if the cost or proof fails. Do not retire any live source yet.
+
+## Fail-closed native entry prerequisite (amends prior manifest)
+The old base/extension cache has 792 nonentry module objects; it does NOT establish the two original entry objects. The accepted literal exporter uses a temporary checkout, so its past receipt does not create a retained workspace. Before using RUN158_SPREAD_IMPORT_CROSSCHECK.mjs (cde893cf4353736a55fb9ea4d20a093802b98f0c), require two isolated authenticated pristine project/build roots, original source hashes and compiler/package identities; bootstrap original New.Main then original Main using the pinned direct compiler and original options, including -Ddebug.skipKernelTC=false. Record exit, complete object/companion hashes and private roots, then apply comparator projection and actual candidate source bytes separately. The preflight must resolve **all** module imports, including the original entry objects wherever required by the full roster, against these initial inventories. If either original entry object is absent, or an entry build fails, or resolved path/hash is ambiguous, stop before source-invalidating replay; never mark native_import_crosscheck true based on a planned bootstrap or a historical receipt. Even if a particular parser invocation would not load the terminal Main itself, both objects are mandatory under the matched replay contract. Original objects are temporary preflight inputs, not candidate proofs. Invalidate union(old,new) reverse closure from changed modules plus both entries; remove every companion; build live intersection dependency-first; verify unchanged hashes; exact literal two-root statement/axiom/constructor closure audit. No shared writable alias, no stale trace reuse, no source archive hash guessing, no new registration without manager and kernel/audit approval. See RUN164 contract and RUN157 matched stage.
+
+## Executed evidence and reproduction
+28/28 source/lexer/arithmetic assertions executed in JS against connector-returned full pinned files: two blob matches, 12 anchors (CongruenceStep 42,95,118,104,105,91,112; KernelReduction 220,140,157,159,214), one vector count equality, 12 cost equalities (for each of six rows: S-(S-1)=1 and S-S=0), one nested-comment/string fixture. Reproduce by taking the lex function from RUN157_MATCHED_REVERSE_CACHE_STAGE.mjs (eed3a0476621f65b78029c41de7ab995d117e64e), running lex(full_file).slice(a-1,b).filter(x=>x.trim()).length on the listed windows; count whole files with the same filter. Assert count vector in displayed table order (3,6,3,9,2,19,8,54,20,1,25), both whole-file counts, anchors and scope formulas. Fixture: a followed by nested Lean comment and b on first line, -- comment on second, quoted three hyphens on third; code count 2. Whole-file counts are reported observations, not part of the 28 assertions. Historical Actions jobs directly retrieved for 46167991747,46232195227,46292558378,46437806433: all 12 completed success, not new executions. No full native graph scan, native rh_scan/prune/reduce/auto/frontier, checkout, cache restore, entry bootstrap, compilation or dispatch. Verified net native subtraction ZERO. Clean full rebuild and independent human ten-page assembly OPEN; A1–C3 OPEN, D/E conditional. No general O(N) proof discovery claim.
+
+RESUME HERE / HANDOFF manager: obtain independent acceptance of the RUN166 primary rank and nonzero-line geometry plus complete exclusive consumer inventory, then request one literal in-place two-caller patch with full new-text costs; evaluate RUN157 same-scope formula before requesting any native job. If cost nonpositive or entry precondition unpaid, keep original route and no dispatch.
