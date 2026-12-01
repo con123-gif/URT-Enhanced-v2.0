@@ -285,3 +285,97 @@ More generally for ANY fixed s, infinitely many actual discarded columns have no
 ### Scope / RESUME HERE — C8
 
 G1 remains OPEN. The actual M5 deletion is rigorously safe at the direct coherent amplitude level, including the exact derivative-window error (C8.1–2). In the feedback representation its complete conditional pole defect is now quantified (C8.4–6), and actual discarded columns have explicit nonzero individual moments (C8.7); no collective nonzero moment, actual off-line zero or RH-scale cancellation asserted. This advances C7's generic memory warning to the genuine arithmetic prune, without introducing a counterfeit zeta system or a competing RH criterion. Single next action: in the retained actual middle-feedback block, use C8.7's signed grouping to test cancellation of the aggregate moment rather than bounding independent fixed prime-product families; alternatively keep the defect exactly in a projected estimate until its contribution is paid. Request independent audit of the bilateral transform/sign, variable-cutoff support, and conditional residue. No numerical/CI run, physical identification or changes to peer files, old research, gates, workflows or schedules.
+
+## PCT1 — 2026-12-01 19:40 UTC: conservative radial log-potential oscillator chain, trace crossover versus actual transport
+
+Status: model-specific analytical result and executed sandbox numerical experiment, physical identification OPEN; independent audit pending. Physics-first directive supersedes C8's action; all arithmetic evidence above retained. Preflight AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity blob 61459cfddab270c187cf628ed60b84749d290a0c, manager BOARD.md blob cb3bdd4483349350bda917e54c671865cfdcf591 (P-M1, P1). Board assigns this lane a conservative locally coupled chain with polynomial vs exponential spectral density and independent spectral weight. P-M1's cat-map lattice obstruction is distinct; no claim of novelty or experimental laboratory verification. No full historical conversation retrieval this cycle; user corrections and board ledger used. Old Cathedral gates/workflows and peer files untouched.
+
+### Physical hypothesis and controls (specified before calculation)
+
+Can the electrostatic logarithmic potential of a straight charged line generate an exponential density of locally coupled oscillator modes, a half-amplitude crossover, and a physical transport transition from one and the same conservative system? No primes, zeros, golden frequencies or zeta weights enter the model. Gauss law outside an ideal infinite line of charge gives E_r=lambda/(2*pi*epsilon*r); the potential-energy difference for charge q between r and r0 is -q lambda log(r/r0)/(2*pi*epsilon). Choose opposite signs and g=-q lambda/(2*pi*epsilon)>0, sample sites r_j=j r0 and local hopping energy J>0. This is a proposed externally sustained electrostatic potential, not a self-generated log law, and assumes the idealized line geometry and constant hopping. A tight-binding single-excitation system (or a coupled-mode rotating-wave oscillator array) with dimensionless Hamiltonian
+
+ H_N = diag(V_j) + kappa L_path,  V_j=log j,  kappa=J/g,  i d psi/d tau=H_N psi, tau=g t/hbar
+
+has open boundaries and L_path the graph Laplacian, not a periodic chain. Physical energy is g<psi,H_N psi>. No physical logarithmic time is assumed: log j is a dimensionless radial potential, tau ordinary scaled laboratory time. Classical coupled-mode amplitudes have the same Hermitian dynamics, though their thermodynamic ensemble need not be the single-excitation Gibbs ensemble below.
+
+Controls at the same hopping: V_j=j-1 (linear density), sqrt(j)-1 (quadratic integrated density), and randomly permuted log potentials with V_1=0 (exact finite uncoupled density match; seed 715; one realization per N, not a thermodynamic disorder ensemble). Probe parameters kappa=0.25,1 are arbitrary illustrative controls, not fit to RH. Use actual canonical single-excitation trace Z_N(b)=Tr exp(-b H_N), b=g/(k_B temperature)>0; squared Gibbs amplitudes would correspond to b=2 sigma. Thus 1/2 in sigma is an amplitude convention, while b is physical inverse temperature in units of g.
+
+### Analytic predictions (no asymptotic inference from numerics)
+
+0 <= kappa L_path <=4 kappa I, by sum |psi_(j+1)-psi_j|^2 <=4 sum |psi_j|^2. The min-max principle gives sorted V_j <= eigenvalues <= sorted V_j+4 kappa. Thus for log potential, including every finite permutation,
+
+ exp(-4 b kappa) sum_(j<=N) j^(-b) <= Z_N(b) <= sum_(j<=N) j^(-b).
+
+It follows uniformly in those permutations that the trace grows as Theta(N^(1-b)) for 0<b<1, Theta(log N) for b=1, and remains bounded for b>1. For the monotone log chain the infinite positive self-adjoint operator is the real diagonal log j plus bounded hopping on l2, with compact resolvent since the diagonal resolvent is compact; the same eigenvalue bounds prove trace class iff b>1. For linear and square-root controls the trace is uniformly bounded for every b>0. If V_j=a log j with a>0, critical b is 1/a, NOT universal in fixed physical energy units g. This is a density phenomenon, not an identification of the zeta energy or of its complex zeros; even the divergence order differs from the prime-energy double pole. No statistical mechanics of interacting many-body oscillators follows from the one-excitation trace.
+
+The same Hermitian dynamics conserves norm and energy exactly. Launch psi(0)=e_1. Its energy is kappa in every model. For the monotone log model,
+
+ sum_(j>=R) |psi_j(tau)|^2 <= kappa/log R (R>1),
+
+at ALL times, since the kinetic form is nonnegative. Thus the system can have an infinite global Gibbs trace at b<=1 yet a confined finite-energy local pulse. The finite local susceptibility chi=<e_1,(1+H_N)^(-1)e_1> is <=1 regardless of spectral density, and does not use b. No dynamic phase transition is implied by failure to normalize a global Gibbs state. This does not exclude thermal-ensemble-dependent observables or transitions in other models. Randomly shuffling the potential leaves the trace threshold unchanged but can alter local transport. The distinction is a concrete falsifiable comparison: build arrays with the same uncoupled onsite histogram, shuffle sites at identical coupling, and compare boundary pulse survival and static susceptibility separately from the trace crossover. No independent lab apparatus or empirical data.
+
+### Executed local reproduction (Python/NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0; no CI)
+
+The following code is the executed calculation, including assertions for min-max, norm/energy and tail bound. Run it as a standalone Python script.
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import logsumexp
+
+def model(n,kappa,profile):
+    j=np.arange(1,n+1,dtype=float)
+    v={'log':np.log(j),'linear':j-1,'sqrt':np.sqrt(j)-1}[profile] if profile!='shuffle' else np.log(j)
+    if profile=='shuffle':
+        v[1:]=np.random.default_rng(715).permutation(v[1:])
+    d=v+2*kappa;d[0]-=kappa;d[-1]-=kappa
+    e=np.full(n-1,-kappa)
+    return v,d,e
+
+def run():
+    for profile in ['log','linear','sqrt','shuffle']:
+      for kappa in [.25,1.0]:
+        traces=[]
+        for n in [256,512,1024,2048,4096]:
+            v,d,e=model(n,kappa,profile)
+            ev=eigh_tridiagonal(d,e,eigvals_only=True)
+            assert np.min(ev)>-1e-10
+            assert np.all(ev>=np.sort(v)-1e-9) and np.all(ev<=np.sort(v)+4*kappa+1e-9)
+            traces.append(np.exp([logsumexp(-b*ev) for b in [.7,1.,1.3]]))
+        a=np.array(traces)
+        print('TRACE',profile,kappa,'Z4096',np.round(a[-1],6),'shell ratio',np.round((a[-1]-a[-2])/np.maximum(a[-2]-a[-3],1e-300),6) if profile=='log' else 'n/a')
+        for n in [256,512]:
+            v,d,e=model(n,kappa,profile)
+            ev,u=eigh_tridiagonal(d,e)
+            q=np.arange(1,n+1)
+            times=np.linspace(0,100,201)
+            psi=u@(u[0,:,None]*np.exp(-1j*ev[:,None]*times))
+            norm=np.sum(abs(psi)**2,axis=0)
+            energy=np.sum(v[:,None]*abs(psi)**2,axis=0)+kappa*np.sum(abs(np.diff(psi,axis=0))**2,axis=0)
+            local=np.sum(u[0,:]**2/(1+ev))
+            tail=np.max(np.sum(abs(psi[31:])**2,axis=0))
+            bound=kappa/min(v[31:]) if min(v[31:])>0 else np.inf
+            assert np.max(abs(norm-1))<1e-9 and np.max(abs(energy-kappa))<1e-8
+            assert tail<=bound+1e-9
+            print('LOCAL',profile,kappa,n,'chi',round(local,8),'mean survival',round(np.mean(abs(psi[0])**2),8),'max radius>=32',round(tail,8),'bound',round(bound,8),'norm drift',f'{np.max(abs(norm-1)):.2e}','energy drift',f'{np.max(abs(energy-kappa)):.2e}')
+if __name__=='__main__':run()
+```
+
+Actual results (rounded stdout, N=4096 for trace, N=512 for local pulse; b columns 0.7,1,1.3):
+
+| Profile | kappa | Z_N(0.7), Z_N(1), Z_N(1.3) | chi | mean site-1 survival | max P(j>=32) |
+|---|---:|---|---:|---:|---:|
+| log | .25 | 27.470064, 5.893263, 2.292573 | .81887779 | .87619488 | 0 (rounded) |
+| log | 1 | 14.644304, 2.963712, 1.167272 | .58520921 | .54321597 | .04000298 |
+| linear | .25 | 1.567225, 1.173986, .968230 | .81644688 | .92761012 | 0 (rounded) |
+| linear | 1 | .977209, .692056, .541661 | .57592032 | .67568553 | 0 (rounded) |
+| sqrt | .25 | 5.549902, 3.085341, 2.073201 | .82178777 | .78190071 | 0 (rounded) |
+| sqrt | 1 | 3.088499, 1.629523, 1.082508 | .59521470 | .43766931 | .00095208 |
+| shuffle | .25 | 27.338915, 5.765388, 2.179171 | .80593491 | .99596572 | 0 (rounded) |
+| shuffle | 1 | 13.766478, 2.316261, .702942 | .53253659 | .95099599 | .00034595 |
+
+Log chain shell increment ratios (Z_4096-Z_2048)/(Z_2048-Z_1024): kappa .25 [1.231346,1.000262,.812559], kappa 1 [1.231478,1.000457,.812796]. Consistent with uncoupled harmonic sum ratios 2^(1-b), but no proof of the exact coupled ratio from these finite data. N=256 monotone local values equal N=512 values to displayed precision; shuffled controls differ because independent N-dependent permutations (at kappa 1, survival .87921818, .95099599 respectively, not convergence). Across 40 trace diagonalizations and 16 finite evolutions (201 time points each), all scripted assertions succeeded; max norm drift 2.44e-15 and max energy drift 2.66e-15. Zero in table means rounded to eight decimals, not proved zero. The finite interval does not measure eventual diffusion; the all-time probability bound is analytic. Shuffled realization is only a control, not a disorder average. No CI or independent replication claimed.
+
+### Interpretation and RESUME HERE
+
+To manager: the same half-amplitude threshold is compatible with large differences in physical dynamics; in particular the ordered versus density-matched shuffled array at kappa=1 has finite-window mean site survival .5432 vs .9510, while both have the same proven trace crossover. The half threshold in this model arises from the supplied geometry and Gibbs amplitude convention, not a self-organized phase transition. This is a scoped negative control of the density/transport identification, not a new physical law or decisive universal falsification of RH-as-physics. No user alert recommended. P1 remains OPEN. Next concrete lane action: replace the externally imposed log onsite profile by a self-consistent dynamical field sourced by a conserved local charge, and test whether stable radial log potential and independently generated nonlattice return correlations survive its backreaction; alternatively audit the current model against an ensemble of density-matched permutations before treating survival differences as typical. Do not encode target prime frequencies or use this trace as RH evidence. No changes to board, schedules, gates, or previous research.
