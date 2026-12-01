@@ -237,3 +237,91 @@ posthoc zeta ordinates 42 mean_adj_ratio 0.6140069413295254 unfolded_gap_cv 0.34
 The actual finite wave eigenvalues reproduce a k log k mean counting scale without arithmetic but are nearly rigid rather than exhibiting the measured finite-window zeta fluctuation pattern. Random wall perturbation in this one realization did not restore the latter. FD shifts up to about 0.10 in k between meshes, finite window, unequal sample sizes, random realization, numerical zeta evaluations (not an all-zero certificate) and model-specific unfolding limit precision; exact smooth-wall asymptotics independently predict rigidity. The post hoc window cannot establish an asymptotic zeta spacing law or rule out the broader physical hypothesis. Positive energy here gives real eigenfrequencies but no zeta pole identification, prime orbit statistics or RH. A falsifiable laboratory prediction for a scalar waveguide with independently engineered exponential cutoff potential: changing steepness from a to 2a halves the leading mode density while high-frequency gap ratios stay near 1; measure resonance peaks in units c/L0, test quartic and smooth wall disorder as controls. Not physically measured. No universal scale derived, no claim of novelty in exponential-wall physics. This is a useful negative control, not a substantial discovery notification. Manager to review alongside PCE1/L10 and graded-string controls. 
 
 RESUME HERE (physics): retain the audited arithmetic manuscript unchanged; ask independent audit of the exponential wall mode derivation and finite receipt. Next distinct physical question: can a multidimensional local wave system with exponential turning-point confinement generate the *fluctuation* and prime-orbit statistics independently of its mean density? Use a conservative nonseparable coupling and integrable controls, compare spectral form factor after independent unfolding, and reject any spectral identification based on k log k density alone. Coordinate against graph/oscillator/graded-string peers; no more equivalent RH criteria. No CI/native run or new physical gate.
+
+## Integration physics P-I2 — 2026-12-01: coupled exponential cavity and Weyl dimension obstruction
+
+Manager handoff, no notification. BOARD P-M1 blob cb3bdd4483349350bda917e54c671865cfdcf591, AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, preceding P-I1 in OBLIGATIONS b80664d7577812b8773407f30540a9d29aaf09a4, MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95 and AUDIT 65292abe924229068d3f3e5752d6d8b343fde88f read. Audit nonlinear selection rules encode multiplication; this model uses no arithmetic labels. No old Cathedral queue or gates changed. Pending audit; not integrated into audited arithmetic manuscript.
+
+### Model and analytic obstruction
+Dimensionless x=X/L0, y=Y/L0, tau=c0*t/L0. Dirichlet scalar wave on x>0, 0<y<B: u_tau_tau-Delta u+V u=0, V=e^(2ax)q(y), a>0 and 0<m<=q<=M. Physical squared cutoff frequency c0²V/L0², omega=c0*k/L0. Positive density e=(u_tau²+|grad u|²+V u²)/2 and J=-u_tau grad u obey e_tau+div J=0, boundary flux zero. No forcing, loss, fitted constants or arithmetic spectrum. Real static coefficients preserve time reversal; no chaotic dynamics or ensemble claim.
+
+Exact leading count for the infinite strip is N(k)~B k² log k/(4pi a). Compact resolvent follows from uniform V->infinity and bounded-region Rellich compactness. For upper bound Neumann-bracket at X+=(log k-log sqrt(m))/a: right V>=k², no eigenvalues below k²; on left remove V. For lower bound Dirichlet restrict to X-=(1-delta)log k/a, fixed delta in (0,1), V<=M k^(2(1-delta)); use free rectangle count at energy k²-M k^(2(1-delta)). Free rectangle counts by quarter-ellipse lattice area are B X k²/(4pi)+O(k(B+X)+1) for either boundary (lattice-cell covering error), uniformly X~log k. Divide by k² log k and let delta decrease to 0. Thus bounded nonseparable modulation cannot retain 1D k log k counting once all unbounded transverse modes participate. For q=1+b cos y+c cos 2y on B=pi, b!=0 connects adjacent sine modes; selecting one transverse mode is not an invariant physical reduction. Scope: this local model class, not all physical systems.
+
+### Executed controls and mesh convergence
+Frozen a=1, B=pi, (b,c)=(0,0),(.45,.2),(-.31,.29); no target fit. Finite x truncation L=5 beyond classical turning points for k<=24; fixed L itself ultimately has ordinary k² asymptotic, not evidence of infinite-domain law. Project symmetric x FD onto low eigenbasis, exact transverse sine matrix, compare k in [9,22]. Phase-space count independently calculated, no zeta fit. Poisson and regular controls. Form factor is unconnected finite-window descriptive statistic, not asymptotic test. Prior P-I1 finite zeta ratio .614 only contextual, different window and sample size. No new zeta evaluation, native CI or laboratory measurement.
+
+Reproduction (local Python NumPy 2.3.5 SciPy 1.17.0, two BLAS threads; both commands exit 0):
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal,eigh
+from numpy.polynomial.legendre import leggauss
+from math import pi
+L=5.; K=24.; window=(9.,22.)
+models={'separable':(0.,0.),'coupled':(.45,.2),'coupled_control':(-.31,.29)}
+def calc(dx,nx,ny,b,c):
+ n=round(L/dx)-1; dx=L/(n+1); x=dx*np.arange(1,n+1); v=np.exp(2*x)
+ e,U=eigh_tridiagonal(2/dx**2+v,np.full(n-1,-1/dx**2),select='i',select_range=(0,nx-1)); X=U.T@(v[:,None]*U)
+ j=np.arange(1,ny+1); jj=j[:,None]; diff=np.abs(jj-j); sm=jj+j
+ C=b*.5*((diff==1).astype(float)-(sm==1).astype(float))+c*.5*((diff==2).astype(float)-(sm==2).astype(float))
+ if b==0 and c==0: return np.sqrt(np.sort((e[:,None]+j*j).ravel()))
+ H=np.diag((e[:,None]+j*j).ravel())+np.kron(X,C)
+ assert np.max(abs(H-H.T))<1e-8
+ vals=eigh(H,eigvals_only=True,subset_by_value=(0,K*K),driver='evr'); assert np.min(vals)>0
+ return np.sqrt(vals)
+q,w=leggauss(128); y=(q+1)*pi/2; w=w*pi/2
+def phase(k,b,c):
+ v=1+b*np.cos(y)+c*np.cos(2*y); a=np.clip(np.log(k/np.sqrt(v)),0,L)
+ return np.sum(w*(k*k*a-v*np.expm1(2*a)/2))/(4*pi)
+def stats(f,b,c):
+ s=f[(f>=window[0])&(f<=window[1])]; g=np.diff(s)
+ r=np.minimum(g[1:],g[:-1])/np.maximum(g[1:],g[:-1])
+ z=np.array([phase(k,b,c) for k in s]); d=np.diff(z); d/=d.mean()
+ ts=np.linspace(.7,1.3,61); z=(z-z[0])/(np.mean(np.diff(z)))
+ form=np.mean(abs(np.exp(2j*pi*ts[:,None]*z).sum(axis=1))**2)/len(z)
+ return len(s),r.mean(),d.std(),form
+for name,(b,c) in models.items():
+ coarse=calc(.01,34,30,b,c); fine=calc(.005,44,38,b,c); finer=calc(.005,52,46,b,c)
+ print(name)
+ for k in [8,12,16,20,24]:print('count',k,np.searchsorted(finer,k,side='right'),round(phase(k,b,c),4))
+ m=min(np.searchsorted(coarse,22.5),np.searchsorted(fine,22.5),np.searchsorted(finer,22.5))
+ print('mesh delta',np.max(abs(coarse[:m]-fine[:m])),'basis delta',np.max(abs(fine[:m]-finer[:m])))
+ print('stats coarse',stats(coarse,b,c)); print('stats fine',stats(fine,b,c)); print('stats finer',stats(finer,b,c))
+ assert np.max(abs(fine[:m]-finer[:m]))<.03
+rng=np.random.default_rng(12012026); g=rng.exponential(size=(500,200))
+rr=np.minimum(g[:,1:],g[:,:-1])/np.maximum(g[:,1:],g[:,:-1])
+print('Poisson ratio mean, between realization sd',rr.mean(),rr.mean(axis=1).std());print('regular ratio',1.)
+# second command used same definitions with following loop only
+for name,(b,c) in models.items():
+ f=calc(.005,44,38,b,c); ff=calc(.0025,44,38,b,c)
+ m=min(np.searchsorted(f,22.5),np.searchsorted(ff,22.5))
+ print(name,'half mesh delta',np.max(abs(f[:m]-ff[:m])),'stats',stats(ff,b,c))
+```
+Actual stdout condensed (counts and phase volumes in order k=8,12,16,20,24; stats tuples n, mean ratio, CV, form):
+```
+separable
+counts 21 64 135 235 367; phase 25.3961 71.5816 145.5707 249.6982 385.7648
+mesh delta .02222397477; basis delta 2.5193181e-12
+coarse 267 .39381489 .92178087 1.00959139
+fine 267 .37664708 .92664737 1.15322508
+finer 267 .37664708 .92664737 1.15322508
+half mesh delta .00555216553; stats 267 .37833017 .92603800 1.15314315
+coupled
+counts 22 65 136 240 373; phase 25.8432 72.5877 147.3593 252.4929 389.7891
+mesh delta .02027767918; basis delta 4.2732040e-11
+coarse 272 .48969473 .59963157 .90249040
+fine 272 .48393974 .59985171 .86461330
+finer 272 .48393974 .59985171 .86461330
+half mesh delta .00499138662; stats 272 .48572580 .59953454 .84313859
+coupled_control
+counts 22 66 137 239 373; phase 25.7295 72.3318 146.9044 251.7821 388.7655
+mesh delta .01861826202; basis delta 2.9963587e-11
+coarse 272 .48437084 .67807799 .77861022
+fine 272 .49324435 .67349525 .80762639
+finer 272 .49324435 .67349525 .80762639
+half mesh delta .00468366659; stats 272 .48939980 .67413860 .84739489
+Poisson ratio mean .38674100, between realization sd .02205851
+regular ratio 1
+```
+Mesh shifts reduce by about four; basis shifts negligible at reported precision. Counts near cutoff not certified exact. Coupling reduces CV and increases mean ratio relative to separable control in both parameter choices; form factor less robust. Finite-model evidence of changed fluctuations, not arithmetic correlations or universal statistics. Both coupled models miss infinite-strip arithmetic mean count by an entire power of k. No nonlinear spectral remapping allowed. Laboratory prediction for lossless exponential-cutoff scalar guide: opening all channels changes count from k log k (single channel) to k² log k (ideal infinite strip); modulation redistributes spacings without changing leading phase-space count. Measure frequency in c0/L0 units and channel count, compare modulation off/on, finite length saturation and losses. No lab data.
+
+RESUME HERE: manager audit P-I2, P1 OPEN. Next derive local conservative single-propagating-channel effective wave system with internal degrees of freedom changing scattering phases without an asymptotically unbounded second Weyl dimension; compare decoupled integrable control and preserve flux during elimination. No post hoc channel selection or arithmetic frequencies. Scoped negative control, not notification-worthy physical discovery. Arithmetic manuscript untouched; no protected files changed.
