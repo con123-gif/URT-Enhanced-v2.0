@@ -121,3 +121,49 @@ For fixed m this is already the paid critical-scale error. If one could prove th
 
 ## RESUME HERE — cycle 3
 U5 rules out a specific mechanism: finite geometric URT superposition, normalized or with original radial growth, cannot suppress any shifted zeta pole and cannot improve the exponential tail order. No arbitrary nonlinear URT heuristic has been ruled out. Do not repeat this geometric filter or U4's positive intensity cutoff. Next single action: investigate an arithmetic-dependent, nongeometric weighting of the actual S9 signed shell receiver, retaining the numerator-pole cancellation in I1, and seek a concrete late-window estimate for a selected cross-shell pair or a precise obstruction. Coordinate with SPIRAL_INTERACTIONS owner (who owns unweighted cross-shell Gram) and do not change peer files. G1 remains OPEN; no external physical claim, old project edit, workflow change or schedule change.
+
+
+## Cycle 4 — 2026-12-01: a signed prime/double-prime block survives the actual M4 coherent receiver (U6)
+
+Status: analytic result and scoped obstruction, independent audit pending. No numerical or CI execution asserted. Preflight read root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, current manager M4 BOARD 21330a0797eaa60a80e82b2f2c7fee6f99485819, prior owned report c5e98fbccb9cef2c1df10f8a3f476c6e831da81b, arithmetic A6 64794fac39ec1462a057574ee3236548d1cb1aa2, cone C3 fb05b4e2bf1a708e63acf1ed274fb46477503c39, integration I3 666ed1e1453b24e1657a754eb7521577ca451833, and S9 8fcffb3976ce3136505401cd759c97c972932b81. M4 handoff supersedes the prior S9 task. Earlier raw spiral experiment receipts remain unrecovered; no historical numerical result assumed. A6c is a general logarithmic upper bound on a macroscopic wave band, not an estimate for the signed *joint* block below. No peer or prior-project edits.
+
+### U6a. Arithmetic selection by complete large-prime families, not geometric frequency selection
+
+Use the actual audited C3/M2 circular receiver
+ f(y)=h(log y)=sum_(d<=y) mu(d)/d S(y/d),
+ S(x)=sum_(1<=m<=x) k(m/x),
+ k(t)=4t arccos(t)-2 sqrt(1-t²), 0<=t<=1,
+and S(x)=0 for 0<x<1. Note k(1)=0, so S is continuous at activation thresholds. This is the original finite signed expression, including the zero term when expanded into Bessel waves. Use M4's nonnegative smoothing probability density w(u) on [0,log 2]; in the argument below any probability measure on that interval, including the original delta window, would work. Set N=floor(2Y), and freeze ALL terms d<=N, using the S=0 convention.
+
+For primes p in the fixed macroscopic interval (19Y/20,39Y/40], take the complete family of original divisors d divisible by p up to N. For sufficiently large Y, p>2Y/3, p>2, so this family contains exactly p and 2p: both <=N, while 3p>N. Distinct families are disjoint since p>2. Their signed contribution to the exact smoothed receiver U(Y)=int w(u) f(Y exp u)du is
+ V(Y)=-sum_(19Y/20<p<=39Y/40, p prime) (1/p) int w(u) [ S(Y exp u/p) - (1/2) S(Y exp u/(2p)) ] du.   (U6.1)
+The minus sign is from mu(p)=-1, mu(2p)=+1; no random phases or removal of either sign. This is a nongeometric, arithmetic-dependent selection of entire divisor families. It includes the correct inactive terms, unlike selection of only one member or one harmonic.
+
+### U6b. The complete opposite-sign pairs cannot cancel, and have a nonzero logarithmic asymptotic
+
+For t in [19/40,39/40], k(t)>0, with a positive uniform minimum on this compact interval. In fact for theta=arccos t in [0,pi/2], theta=arcsin(sin theta)>=sin theta+(sin theta)^3/6 (by integrating (1-z²)^(-1/2)>=1+z²/2). Hence
+ k(t)>=sqrt(1-t²)[(2/3)t(7-t²)-2].
+The bracket is increasing for 0<=t<=1 and is strictly positive at t=19/40 (direct rational arithmetic). It also follows k(t)>=0 on [19/40,1], including the endpoint.
+
+For x=Y exp(u)/p, u in [0,log 2], we have 40/39<=x<=40/19<3 and 19/40<=1/x<=39/40. If x<2 then S(x)-S(x/2)/2=k(1/x); if 2<=x<3 then it equals k(1/x)+k(2/x)/2 (at x=2 the new term is zero). In the second case 2/x in [19/20,1]. Therefore uniformly for all selected p, Y and u,
+ 0<c<=S(x)-(1/2)S(x/2)<=C<infinity.     (U6.2)
+The constants are fixed by the continuous kernel, not data fits. In particular this is a strict sign bound for the actual pair of opposite Moebius signs, not an unsigned majorant of a whole receiver. The classical unconditional prime number theorem gives
+ -V(Y) asymp 1/log Y.
+More precisely define for z in [19/20,39/40]
+ F(z)=int w(u)[S(exp(u)/z)-S(exp(u)/(2z))]du.
+This is a continuous bounded function with F>=c, by the above and dominated convergence (including x=2). Then
+ lim_(Y->infty) (-log Y) V(Y)= integral_(19/20)^(39/40) F(z) dz/z >0.     (U6.3)
+Proof: the positive measures (log Y)/Y sum_p delta_(p/Y), restricted to the displayed compact interval, converge weakly to ordinary Lebesgue measure there by pi(vY)-pi(uY)~(v-u)Y/log Y for fixed 0<u<v, with endpoint atoms tending to zero. Apply to continuous F(z)/z; equivalently approximate by step functions uniformly. No RH, no short-interval prime conjecture, no standalone Mertens estimate. PNT here is used only on fixed-ratio intervals. Exact sign and lower bound U6.2 are elementary even without PNT. This is a rigorous obstruction to paying individual complete prime families independently at a power scale: both signed members are present, but their amplitude imbalance remains of one sign. No conclusion about the sum with other divisor families is drawn.
+
+### U6c. This block also survives M4's polylogarithmic numerator reduction, including its constant term
+
+For each fixed Y set a_Y(d)=mu(d) if d=p or 2p in the selected families, zero otherwise, for 1<=d<=N. M2/M4's Poisson expansion and grouping are linear in these coefficients. With C_b^V=sum_(l<=N/b) a_Y(bl)/l² and zero term
+ Z_N^V(y)=sum_(d<=N) a_Y(d)/d - zeta(2)/(pi y) sum_(d<=N) a_Y(d),
+the exact expansion of V is M4 with these replacements. For example C_p^V=-1+1/4=-3/4, C_(2p)^V=1; small b=1,2 are also retained in the exact expansion. These coefficients are the signed contributions before summing over numerator a. In the joint zero term the selected pair contributes exactly -1/(2p) and the second zero-term part vanishes because a_Y(p)+a_Y(2p)=0. Thus that part really cancels; the first part does not. This is an explicit exact cancellation internal to the arithmetic pair, distinct from the unpaid level.
+
+Conditioned only on the pending independent audit of manager M4.1 (not on RH), the same uniform error proof applies to a_Y, since |a_Y(d)|<=1, |C_b^V|<=zeta(2), and no step of M4.1 uses the complete Moebius signs. In particular its bound is uniform in Y-dependent selectors. With R=(log Y)^4, the truncated expression V_R differs from V by O(exp(-c1 log² Y)), smaller than any inverse power of Y. Thus V_R has precisely the nonzero asymptotic U6.3. For sufficiently large Y its only possible retained reduced denominators are p and 2p, since M4.2 excludes b=1,2. The exact joint zero term above must remain. This is a concrete obstruction within the finite numerator/multiplier groups of the actual M4 receiver, not a statement about artificial unsigned data. Removing all fast modes and pairing the opposite signs within every such large-prime family does not yield the target Y^(-1/2+eps) upper estimate, for any fixed eps<1/2. The complementary signed families must cancel this nonzero logarithmic component (plus all other coherent components) if the target holds. Neither this particular subset nor its complement is asserted to dominate the full receiver.
+
+Comparison: no golden angle, radial factor or external phase is used. The sign bound holds unchanged for arbitrary nonnegative probability smoothing on [0,log 2] and for the unsmoothed receiver (choose a point mass); no golden-specific effect or physical gauge law. For the M4 fast-mode rejection use the actual specified Gevrey w, not an arbitrary point mass. Unlike U5, this is not an external geometric filter: it groups the exact original signed arithmetic coefficients before reduction. Unlike A6c, it provides a positive asymptotic magnitude for a specified complete prime-family contribution including its zero term. No claim of literature novelty or proof of RH.
+
+## RESUME HERE — cycle 4
+G1 OPEN. U6 proves that a complete prime/double-prime family block in the signed scalar carries a definite order 1/log Y component even after M4 fast-wave rejection. One exact zero-term cancellation is paid; the coherent joint level of this family is not. Next single action: derive the complementary grouped prime-family contribution at the same scale by allowing shorter prime multipliers and compare its exact signed kernel with U6.3; determine whether cancellation of the leading logarithmic terms is forced by an explicit arithmetic identity or needs genuinely stronger distribution estimates. Keep all zero terms and use only actual receiver coefficients; coordinate with the Arithmetic Spectrum owner (who owns growing determinant bands) and Cone Energy owner (joint constant-wave grouping). No prior research, peer file, workflow or schedule changed.
