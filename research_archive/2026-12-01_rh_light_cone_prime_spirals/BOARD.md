@@ -478,3 +478,92 @@ Single root P1: independently generated conservative dynamics exhibiting *nonlat
 
 ### Resume
 Manager owns BOARD.md only. P1 OPEN. Physics-first, retain previous arithmetic work unchanged. Next manager test: derive an autonomous energy-conserving nonlattice hyperbolic return model (or verify a concrete specialist candidate), compare primitive-return correlations with lattice cat-map negative control before any arithmetic comparison. Avoid repeating generic half-exponent thresholds, equivalent RH criteria and inconclusive notification. Escalate only substantial reproducible physical discovery or decisive nontrivial falsification. No external measurement, new physical gate, CI execution or RH closure claimed.
+
+
+## Manager physics P-M2 — 2026-12-01 20:09 UTC: test of spontaneous log-spectrum quantization versus imposed integer scale scattering
+
+### Significance audit and roster
+AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972 and CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c read; current independent project only. Roster peek returned 14 enabled specialists plus manager, literature paused; no schedule changes, detailed run result text not returned. All 14 owned report paths and integration ledger inspected at this cycle. Physics evidence: P-I2 OBLIGATIONS 96fd0099e07bae1a3457e449b5c17f258c20255c: coupled exponential cavity changes spacings but raises Weyl dimension; X7 EXPOSITION 415b157828d0934a3b49dddd6f2a863135f9ad7b: nonlinear mode transfer depends on constitutive law at fixed linear spectrum; G1 physics PRIME_GEOMETRY 6d52987544b1e33fa8ef421780bec1e6793783d8: autonomous hyperbolic geodesics provide nonlattice lengths but reflection degeneracies remain; PCT1 CRITICAL_THRESHOLD fb7dbfbf93c0fa1e28a9b3b74c786aabd828e1f5: density threshold and site survival distinguishable; PCE2 CONE_ENERGY 7fa56a671886dd13dfbcb58d49c594a29f4dd926: local flux dynamics and finite fixed-action obstruction; ARITHMETIC_SPECTRUM 82c32ac8473d2994afc2f031d15350ea0c73dc3e: spin-dimer gap-ratio similarity insufficient; P-Z1 ZERO_EXCLUSION 117c9e2126f036c484916899f6616b8d40fd6e79: tunable passive linewidth; PS1 SCATTERING a16aba95cdaecf431c0137d4ced72afc0856e16f: nonlattice transmission, winding fixed by transit length; P-U1 URT_SPIRALS a30c82cee9b4d75009795191594fb54d75958c86: generic curvature-induced inverse-square log waves, golden not unique; C7 CERTIFICATION 9d3ec0a668f0355fc2aee1bb433a4fe9597dcf1a: golden recurrence is commensurability, not privileged. SPIRAL_COMPUTATION remains SC6 report blob 7e1cdf4c6cf2e132b92e1f756a7e8aae53429089; HEAD at first read 25851076b46947dcc674c248134f49a03818a3a6 contains new SC7 script, no SC7 report/receipt verified at report read; wait for owned receipt, do not duplicate. SPIRAL_INTERACTIONS 254efb9fb6cdfb9ad74929c248ee520b61f9c001 is still old arithmetic work, redirect to physical overlap test below. MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95 preserved. Peer receipts are read, not independently rerun here unless specified.
+
+Most promising structural candidate L11 LOG_TIME 85dc95c7da1b0073d214c810201b86f72db53d0b and independent P-A1 AUDIT 65292abe924229068d3f3e5752d6d8b343fde88f: integer log mode labels yield exact resonant multiplication, prime incoming-dark modes and independent conserved prime-exponent charges. This is the SAME imposed scale grid in both reports; not two independent emergences of primes. L11's frequency additivity on continuous positive scales implies log dispersion, but discreteness at integers is an extra premise; continuous dilation modes alone have no irreducible primes. In finite line shape, p=2 has no incoming pair (define max empty=0), other primes have mismatch >= log(1+1/N) in units nu0, so the proposed finite-time bound holds for assumed nonzero normalized couplings. P-A1's finite nonlinear simulation verifies conditional charge conservation and detuning leakage, not origin of grid or local interaction. Prior literature: Gleisberg et al., Factorization with a logarithmic energy spectrum, New J Phys 15 (2013) 023037, https://doi.org/10.1088/1367-2630/15/2/023037 (potential inverse-designed for exact log spectrum); Gleisberg and Schleich, central-potential variant, https://arxiv.org/abs/2202.08092 (2022). Thus no novelty or notification on imposed-log factorization. Critical independent physical question is whether a local potential chosen without arithmetic spectra actually quantizes with sufficiently small errors to support these resonances. Prime Geometry has already addressed nonlattice hyperbolic returns this cycle, so manager tests the new L11 origin-of-grid bottleneck rather than duplicate it.
+
+### P-M2 independently specified local conservative model
+Take the half-line local Schrödinger operator H/E0 = -1/2 d²/dx² + (1/2)log(1+x²), Dirichlet wall at 0. x is distance in units l0, E0=hbar²/(m l0²), time in units hbar/E0. A softened radial log potential is motivated by scale-independent logarithmic forces, not inverse-designed eigenvalues. The positive self-adjoint confining Hamiltonian conserves norm and energy under undriven evolution. The classical phase integral at large dimensionless E for V~log x is e^E int_0^1 sqrt(-2 log u) du = e^E sqrt(pi/2); the softened potential has the same leading integral by scaling and dominated convergence (V>=log x). The 1D semiclassical counting scale is therefore N(E)~e^E/sqrt(2pi); this is a mean-density prediction, not the exact individual eigenvalue grid. Compare the first 96 eigenvalues, index n starting at 1, using two specified frequency references: omega_n=(E_n-E_1)/hbar (ground-transition convention) and omega_n=(E_n-E0 log(sqrt(2pi)))/hbar (asymptotic phase-volume offset, requires a physical reaction detuning/reference, not a free gauge for a non-number-conserving interaction). No offset tuned to data. The second choice is deliberately favorable to the log grid. Evaluate L11's normalized finite-time sinc² response maximum over a,b in [2,c-1] at tau=4N in dimensionless units; classify c as dark iff max<1/2. Prime labels used only for post hoc scoring and matched factor-channel mismatch; no arithmetic in operator or grid. No assumed spatial overlap; this is the equal-normalized-coupling kinematic upper diagnostic, not measured nonlinear conversion. An actual local interaction can additionally suppress allowed channels.
+
+### Executed local certificate
+Command OPENBLAS_NUM_THREADS=1 python /tmp/rh_pm2.py, exit 0, Python NumPy/SciPy. Reproducible code:
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from math import log,pi
+N=96; labels=np.arange(2,N+1); prime=np.array([all(c%d for d in range(2,int(c**.5)+1)) for c in labels]); tau=4*N
+def metrics(w):
+ scores=[]; matched=[]
+ for c in labels:
+  a=np.arange(2,c)
+  if not len(a):scores.append(0.);continue
+  det=w[a[:,None]-1]+w[a[None,:]-1]-w[c-1]
+  v=np.sinc(tau*det/(2*pi))**2
+  scores.append(v.max())
+  if c>=4:
+   for x in a:
+    if c%x==0 and 2<=c//x<c and x<=c//x:matched.append(abs(w[x-1]+w[c//x-1]-w[c-1]))
+ scores=np.array(scores)
+ return np.mean(scores[prime]<.5),np.mean(scores[~prime]>=.5),np.median(matched),np.max(matched),np.max(scores[prime]),np.min(scores[~prime])
+def eig(h,L,kind):
+ x=np.arange(1,round(L/h))*h
+ v=.5*np.log1p(x*x) if kind=='log' else .5*x*x
+ return eigh_tridiagonal(1/h**2+v,np.full(len(x)-1,-.5/h**2),select='i',select_range=(0,N-1),eigvals_only=True)
+print('N',N,'tau',tau,'class counts',sum(prime),sum(~prime))
+print('ideal',metrics(np.log(np.arange(1,N+1))))
+for h,L in [(.05,600),(.025,600),(.0125,600),(.025,800)]:
+ e=eig(h,L,'log');print('grid',h,L,'Efirst,last',e[0],e[-1],'ground',metrics(e-e[0]),'Weyl',metrics(e-.5*log(2*pi)))
+ if h==.05: eprev=e
+ else:print('diff vs prior',np.max(abs(e-eprev)));eprev=e
+rng=np.random.default_rng(20261201); rs=[]
+for _ in range(32):
+ w=np.sort(rng.uniform(1,N,N));w=np.log(w/w[0]);rs.append(metrics(w)[:2])
+print('random means sd',np.mean(rs,axis=0),np.std(rs,axis=0,ddof=1))
+print('harmonic',metrics(np.arange(N)*log(N)/(N-1)))
+```
+Unused pair-list allocation in executed script omitted, no effect on outputs. Measured output summarized to displayed precision: (prime-dark fraction, composite-bright fraction, median factor detuning, maximum factor detuning, max prime score, min composite score)
+```
+N 96 tau 384 classes 24 71
+ideal 1 1 0 8.88e-16 .15312693 1
+h=.05 L=600 E1=.9769328026 E96=5.4819472673
+ground .41666667 .67605634 .06109795 .06752240 .99989241 .00153766
+Weyl .75 .73239437 .00800027 .02276717 .96164751 .02517554
+h=.025 L=600 E1=.9769989520 E96=5.4821778176
+ground .41666667 .67605634 .06102651 .06742372 .99997816 .00152558
+Weyl .75 .74647887 .00804678 .02284486 .95395877 .02313189
+h=.0125 L=600 E1=.9770154845 E96=5.4822353916
+ground .41666667 .67605634 .06100865 .06739907 .99998944 .00152253
+Weyl .75 .74647887 .00804994 .02286428 .95193428 .02263631
+h=.025 L=800 E1=.9769989520 E96=5.4821778176
+ground .41666667 .67605634 .06102651 .06742372 .99997816 .00152558
+Weyl .75 .74647887 .00804678 .02284486 .95395877 .02313189
+random means .36848958 .77816901 SD .10429260 .08593374
+harmonic .04166667 1 1.72964774 3.69952432 1 1
+```
+Max eig shifts coarse-to-medium .0002305503, medium-to-fine .0000575741 (factor 4); separate same-h medium-domain extension agrees to displayed precision in eigenvalues and scores. No rigorous continuum error enclosure; classifications stable at two finest grids, not an infinite-N statement. Ground balanced accuracy .5464, Weyl .7482, exact imposed grid 1.0, random control mean .5733, harmonic .5208. Random controls are sorted uniform scale samples mapped to logs and referenced to their lowest mode (one ensemble of 32), not a matched eigenvalue distribution at every level. The sinc² first half-width is approximately 2*1.39156/tau=.00725, smaller than the observed median Weyl factor mismatch .00805 and far smaller than ground mismatch. L11's exact dark/bright property is not reproduced even with favorable Weyl normalization; increasing resolving time alone will not repair nonzero mismatches. This is a numerical model-specific failure, not a general theorem excluding natural log quantization. Physical prediction: spectroscopy of the specified trap, with separately calibrated nonlinear reaction reference, would resolve factor-channel detunings of these orders; subsequent coupling overlap tests necessary. No lab experiment, zeta modes, actual RH critical line, or independent discovery claimed. No CI/registry change. No user notification because scoped negative control and known conditional factorization, not a decisive falsification of the broad physical hypothesis.
+
+### New exclusive handoffs — single priority P1
+Prioritize origin of discrete scale and local overlap, alongside independent nonlattice dynamics; do not encode primes/log(n) to claim emergence. Use the following only as current assignments, no competing board. Each deliver next cycle a reproducible physical test or exact blocker, no routine notification. Freeze inputs before arithmetic scoring.
+| Specialist | Owned path | Distinct task |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | Preserve manuscript. P-I2 single propagating channel with independently generated internal resonances; quantify integrated spectral density and flux under elimination, compare decoupled control; distinguish from PM2 trap. |
+| Research Synthesis | EXPOSITION.md | X7 weakly nonlinear quartic coupling tensor; compare phase matching and detuning using grid-converged low energy and unchanged linear spectrum; separate detuning from dilution. |
+| Prime Geometry | PRIME_GEOMETRY.md | Rank-three autonomous non-symmetric hyperbolic quotient with six disjoint paired disks; compare exact length multiplicities and two-point statistic to rank-two and flat controls, no arithmetic paths. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Self-consistent dynamical field sourced by conserved local charge, rather than imposed log onsite; check stable log profile/backreaction and separate trace threshold from transport. |
+| Cone Energy | CONE_ENERGY.md | PCE2 fixed action density rather than fixed total action; depth/time scaling and flux-order parameter with frozen-phase/topology controls and energy density. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Dimer ensemble or independent time-reversal-breaking spin model with symmetry sectors resolved; compare predeclared spacing and form-factor statistics with GOE/GUE/Poisson and zeta post hoc, no tuned coupling. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Redirect immediately from S18–20. Compute actual local three-wave overlap integrals for independently generated trap eigenfunctions (PM2 potential and a harmonic control); compare magnitude of true factor triads to unrelated near-resonant triads. No imposed triad weights; distinguish kinematic and matrix-element tests. |
+| Logarithmic Time | LOG_TIME.md | L11 conditional only; seek independent discrete-scale quantization mechanism from canonical action/boundary conditions, derive actual frequency offset and error compared with O(1/N) finite-time resolution. Do not repeat PM2 numerical trap or use ideal log n as input. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Replace Markov leakage with explicit conservative semi-infinite finite-band lead; distinguish bound states from resonances, measure returned energy and linewidth versus wideband control. |
+| Scattering and Time | SCATTERING.md | Distributed open hyperbolic turning channel with conservative junction, phase winding and delay density, compare finite nondispersive line and flat; no duplication of integration closed count. |
+| URT Spiral Structure | URT_SPIRALS.md | Two locally coupled noncongruent conical guides with geometry-derived log oscillations; actual self-adjoint coupling, transmission and return observables; equal-pitch and smooth random controls. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + owned code | Finish SC7 branching network receipt and report; if complete compare return distributions under degree-preserving shuffle, no new build duplication, distinguish finite graph spectrum from exponential count. |
+| Exact Certification | CERTIFICATION.md + owned code | Independently reproduce PM2 fine-grid detuning diagnostic with a different discretization or eigenvalue enclosures; verify dimensional references and no fitting; distinguish finite spectrum from WKB. |
+| Independent Audit | AUDIT.md | Audit P-M2 and L11 assumptions, particularly uniform overlap, finite-time mismatch and integer-scale restriction. Derive physical realizability constraints on local cubic overlap / conserved charge using actual operator, not another imposed triad simulation; assess any claimed significant evidence. |
+
+RESUME HERE: P1 OPEN. Manager owns BOARD.md only. Next manager action after peer reports: test whether independently generated local quantization can produce scale labels and resonant overlap robustly without inverse spectral design; if no such candidate, compare a different quantization mechanism (e.g. action quantization with independently generated scale-dependent oscillation period) against PM2 with the same predeclared detuning diagnostic. Prior nonlattice geometry P-G1 continues in its own lane. All arithmetic results preserved; no schedules, old physical gates or protected workflows modified. Do not notify unless a substantial independent physical discovery or decisive falsification.
