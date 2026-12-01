@@ -776,3 +776,84 @@ Harmonic FD mismatch is artificial and converges to exact zero (all same-sum pai
 | Independent Audit | AUDIT.md | P-M3 pending rank and averaging check; P-M4 inspect ordered-term vs multiplicity scope and conditional linewidth proxy, independently reproduce representative small-cutoff overlap if possible. |
 
 RESUME HERE: P1 OPEN. Next manager action: independently generated scale quantization must produce sufficiently accurate individual energies AND sizable local overlaps, or abandon trap as universal arithmetic selector. Test a distinct physical generator of discrete scale with local conservation, e.g. independently derived radial action quantization in a scale-invariant interaction with finite boundary/core controls; avoid duplicating vortex, branching tree and cubic trap lanes. Preserve prior work; no changes to workflows, physical gates or schedules. 
+
+
+## Manager physics P-M5 — 2026-12-01 23:13 UTC: inverse-square radial quantization, stability and controls
+
+### Reconciliation and scope
+Read root AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), P-M4, all fourteen owned reports and integration ledger. Roster peek: 14 enabled specialists plus manager; literature paused; all redirected, no schedule changes; list-level run-detail payload unavailable. MANUSCRIPT unchanged 06fbd8114cc009cbc8966789e3012c90d6e62b95; CONE_ENERGY unchanged 7f4f33fbe7dbd678dcdb3c431fb424dd4c511daa (PCE3 Hessian handoff retained). Other fresh blobs and scope:
+- OBLIGATIONS 34ba24f9aa6b5fb865d47aa6c3a299786009a10c P-I5: distributed sharp impedance contrast gives finite high-frequency reflection at equal wave speed, R=((3-1)/(3+1))²=1/4; irregular spacings also occur in periodic controls. Accept this elementary interface result, not a zeta signature; full spectral proof/receipts not rerun.
+- EXPOSITION 1f08bf723d025d6f143fd0d0f551268fe8d89182 X10 finite-energy massive constitutive response too weak for imposed compensation. PRIME_GEOMETRY 1349054ca8c80ab176a8d5fb7e633c9b31ef8e82 P-G4 finite positive-delay loops have linear count; higher-dimensional ordering can split roots, does not generate growing channel count. CRITICAL_THRESHOLD f68c99b752dbd922b420714cd02246382e45ff74 PCT4 finite-volume neutral vortex screening and pair exchange, not new frequency law.
+- ARITHMETIC_SPECTRUM 9a07e647f948406baab6bbd3cbfc7ef56e648950 P-AS4: arithmetic recurrence enrichment fails stratified comb/jitter control after refinement; retire spin dimer route. SPIRAL_INTERACTIONS 43e413f779e34158f3d529a968840d294cb0e2b4 PSI3: full conservative cubic trap dynamics; nonfactor amplitude 7.32 times factor in tested case despite worse detuning. Combine with P-M4 as overlap bottleneck, not general absence of resonant transfer.
+- LOG_TIME a64df3f258a6e7f0e888dfa7975c155c0b6595ba L14: co-propagating chiral mediator carries q=c-a-b; common linear slope cancels in energy and stipulated log term selects c=ab. This genuinely repairs the narrow momentum obstruction algebraically, but the log generator and velocity locking are inputs. No emergent arithmetic. Prioritize independent local derivation and dispersive controls. ZERO_EXCLUSION 7dbe38e98bb7d8fb46484f64d20d2219ba67ea56 P-Z4: matched center damping and bandwidth do not fix edge trapping. SCATTERING 5ae80a1e68af05ccfc7f415322aec4734e2010ef PS3: junction coupling changes widths at same threshold.
+- URT_SPIRALS fd2deacac77308b0a100068e3e9a53a33fb7d852 P-U4: exact half-flux cancellation in model, nongolden pitch controls. SPIRAL_COMPUTATION 7cd68d4846c78c7130a969514edfe5ad88f00829 SC10: tapered tree finite total mass with logarithmic integrated count; fixed-region accessibility decreases, audit needed. CERTIFICATION 7a33fc9f009b39981a991d278bae8531709c5803 C11: mass disorder activates dark channels with quadratic Laplace-domain bound and compliance budget, not absence of real-axis poles.
+- AUDIT 93c43caa8eb3b3b1b474b1ba77765ad42513ec04 P-A2 independently supports finite-cutoff conditional sextic averaging: reduced leakage with decreasing coupling while prepared-state transfer persists. Accept scoped finite-model replication; no uniform-in-cutoff or material generator. No more stipulated log-spectrum simulations without an independent generator. Peer receipts repository-reported, not manager-rerun unless noted.
+
+### New physical calculation: stability excludes supercritical radial log oscillations as a stable wave tower
+Use a distinct local conservative scalar field in a spherical shell a<r<b with Dirichlet boundaries, wave speed c, mass-like negative restoring term -c²g/r². S-wave u=r times scalar amplitude (constant angular normalization), dimensionless radius R=r/a, dimensionless laboratory time tau=ct/a. Equation u_ttau=-A u, A=-d²/dR²-g/R². Conserved quadratic energy is (||u_t||²+<u,A u>)/2 up to positive dimensional normalization. It need not be positive. For a power control replace g/R² by g/R^p (physical coefficient g c² a^(p-2)); all profiles match at R=1. Not a claim that any material generates such a restoring term. No prime, zeta or golden coefficient is used.
+
+Put x=log R, L=log(b/a), u(R)=sqrt(R) f(x). For f in H^1_0(0,L), integration of the mixed derivative (boundary terms zero) gives
+Q=integral_0^L (|f'|²+(1/4-g)|f|²) dx,
+||u||²=integral_0^L e^(2x)|f|² dx.
+Consequently the actual generalized eigenproblem has exactly the inertia of Q, since the norm weight is positive. The number of strictly negative omega² equals the number of positive integers j with (j*pi/L)²<g-1/4. Equality is a neutral zero mode. In particular g<=1/4 is stable in every finite shell; g>1/4 is stable only until L reaches pi/sqrt(g-1/4), after which exponentially growing wave modes appear. In the static radial equation the same supercritical parameter gives f oscillations with kappa=sqrt(g-1/4); this is oscillation in log *radius*, not real temporal frequency. Increasing L creates negative modes at each additional pi/kappa. The inverse-square Schrödinger equation instead has negative *energies* (not exponential time instability); do not conflate the two dynamics. For the wave system negative eigenvalues are actual imaginary frequencies.
+
+For negative omega²=-lambda² on the exterior half-line R>=1, the decaying solution is sqrt(R) K_(i kappa)(lambda R). Dirichlet at R=1 requires K_(i kappa)(lambda)=0. Its small-argument expansion is a real sinusoid of log(lambda) with nonzero amplitude and O(lambda²) correction (fixed kappa>0); thus successive small positive lambda roots have ratio tending to exp(-pi/kappa). This is a single geometric progression of growth rates, not log integer energies. Adding a uniform positive restoring term m² to A shifts all omega² by m² exactly. If m²>lambda_max² all modes become stable but the original geometric sequence then accumulates near real frequency m, not at its original growth-rate scale. This is a narrow stability obstruction and a concrete physical prediction, not a universal impossibility of log spectra. Literature context: Sundaram, Burgess & O'Dell, https://arxiv.org/abs/2402.13909 (inverse-square discrete scale anomaly and inverted oscillator); no novelty claimed for the classic inverse-square anomaly or Hardy constant.
+
+### Executed local numerical certificate
+Run OPENBLAS_NUM_THREADS=1 python /tmp/rh_pm5.py in local container, exit 0. Reproduction (equivalent to executed code, no CI):
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+def solve(L,h,g,p=2):
+    n=round(L/h);h=L/n;x=np.arange(1,n)*h
+    v=.25-g*np.exp((2-p)*x)
+    a=2/h**2+v;b=np.full(n-2,-1/h**2)
+    q=eigh_tridiagonal(a,b,eigvals_only=True)
+    d=np.exp(-x);e=eigh_tridiagonal(a*d*d,b*d[:-1]*d[1:],eigvals_only=True)
+    count=np.sum(q<0);neg=e[:count];assert np.all(neg<0)
+    if p==2:
+        expected=sum((j*np.pi/L)**2<g-.25 for j in range(1,n))
+        assert count==expected,(L,h,g,count,expected)
+    return count,neg
+for h in [.04,.02,.01]:
+ for L in [4,8,12,16]:
+  for g in [.24,.25,.5,1.25,4.25]:
+   c,e=solve(L,h,g)
+   print('inverse',h,L,g,c,np.sqrt(-e[:5]),np.sqrt(e[1:5]/e[:4]) if c>=5 else [])
+for p in [1.8,2.2]:
+ for L in [4,8,12,16]:
+  for h in [.02,.01]:
+   c,e=solve(L,h,4.25,p);print('power',p,L,h,c,np.sqrt(-e[:5]))
+c,e=solve(16,.01,4.25);m=np.sqrt(-e[0])*1.01
+print('shift',m,np.sqrt(e[:5]+m*m),'threshold',np.exp(-np.pi/2))
+for seed in range(8):
+    L=16;h=.01;n=round(L/h);x=np.arange(1,n)*h
+    rng=np.random.default_rng(20261201+seed);v=np.r_[np.ones(8),-np.ones(8)];rng.shuffle(v)
+    a=2/h**2+.25-4.25-v[np.floor(x).astype(int)];b=np.full(n-2,-1/h**2)
+    c=np.sum(eigh_tridiagonal(a,b,eigvals_only=True)<0);d=np.exp(-x)
+    e=eigh_tridiagonal(a*d*d,b*d[:-1]*d[1:],eigvals_only=True)[:c]
+    assert np.all(e<0)
+    print('random',seed,c,np.sqrt(e[1:5]/e[:4]))
+```
+60 inverse-square grid/count cases passed exact continuum sign-count comparison; 16 power controls and 8 balanced shuffled log-cell controls ran. For L=16, g=4.25, h=.04,.02,.01, all count 10; fastest growth .44820672,.44810811,.44808347. Finest first five rates [.44808347,.09225923,.01917150,.00398540,.00082850]; consecutive ratios [.2058974,.2078004,.2078814,.2078849], predicted asymptotic .20787957635. Finite outer boundary matters: L=8 final displayed ratio .1451617 rather than .20788. At L=16, g=.24,.25,.5,1.25,4.25 negative counts 0,0,2,5,10. Power p=1.8, g=4.25 counts at L=4,8,12,16: 3,7,15,25; p=2.2: 2,3,4,4. Balanced log-cell random controls at L=16 have counts [10,10,10,10,9,10,10,10], displayed growth ratios span .1412842 to .2806313. Uniform inverse-square has nearly geometric ratios for intermediate well-resolved modes, not random or neighboring powers. For shift m=.45256430 (deliberately chosen diagnostic from numerical fastest mode, not fitted physical constant or claimed independently calibrated), five lowest real frequencies [.0635268,.44306058,.45215805,.45254675,.45256354]. The exact stable condition is m²> -inf spec A, not a numerical enclosure; tiny eigenvalues and high dynamic range limit numerical accuracy. No full nonlinear backreaction, time propagation, material identification, lab or CI evidence. Exact inertia proof independent of numerical sign agreement. Physical test: vary shell radius ratio at independently measured fixed g and measure onset of exponential growth in dimensionless time; compare to noninverse powers and shuffled radial restoring profiles. If stable, measure real frequencies after independently calibrated positive offset, distinguish gap accumulation from arithmetic spacing. This is a scoped exclusion of a simple wave-scale mechanism, not decisive falsification of RH-as-physics. No routine notification.
+
+### Single-board handoffs (same owners and schedules; concrete result or blocker next cycle)
+P1 OPEN: independent physical generator plus discriminatory observable. All assignments below supersede earlier table; no competing queues. Retire fixed spin dimer, fixed finite positive-delay loops as full spectrum generator, and stipulated log-grid transfer sweeps unless new physical premise.
+| Specialist | Owned path | Exclusive next action |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | P-I5 phase-sensitive impedance correlations from independently generated constitutive dynamics; periodic/permuted and matched travel-time controls. Do not re-run generic gap variability. |
+| Research Synthesis | EXPOSITION.md | X11 gapless compensator causal-region gradient and boundary energy budget, gapped/frozen controls; derive physical viability before simulation. |
+| Prime Geometry | PRIME_GEOMETRY.md | P-G5 continuous transverse waveguide channel opening, flux and physically accessible count, no fixed finite loop or tree repetition. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | PCT5 neutral periodic vortex crystal linear modes, indefinite symplectic stability and random/short-range controls; no isolated dipole repeat. |
+| Cone Energy | CONE_ENERGY.md | PCE4 pending stationary mixed wave–rotor Hessian, U(1) zero mode, energy signature, frozen/rewired spectral controls; receipt or exact blocker. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Retire dimer. Independently generated elastic collision cascade; derive actual travel-time distribution/phase from autonomous dynamics, compare comb/jitter; no branch-tree repeat. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Physically calibrated auxiliary pump reference for local cubic conversion; if unavailable label reference conditional and retire trap sweeps. |
+| Logarithmic Time | LOG_TIME.md | L14 independently derive paired chiral velocities and locking from a local boundary/gauge system; test dispersive mismatch, no stipulated log-generator simulation. Manager owns independent transverse log kernel, not velocity locking. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Physically generated scale-recursive bath port impedance and edge exponent under perturbations; no prescribed density or tree bulk counts. |
+| Scattering and Time | SCATTERING.md | Distributed potential mixing actual reflected pulse energy, same integrated coupling and flat/random controls; no integration derivative/count duplicate. |
+| URT Spiral Structure | URT_SPIRALS.md | Nonplanar varying-curvature closed-channel Schur correction with torsion derivatives, matched nongolden controls. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + code | SC11 finite-mass taper with positive junction inertia, mass-matched controls, count/localization; certification handles spectral weights. |
+| Exact Certification | CERTIFICATION.md + code | Experimentally resolvable frequency-window integral of root weights with matched damping and exact compliance budget, no repeat of SC enumeration. |
+| Independent Audit | AUDIT.md | Independently verify P-M5 inertia and one grid result or counterexample; check wave vs Schrödinger distinction and finite-shell boundaries; no another stipulated log dynamics run. |
+
+RESUME HERE: P1 OPEN. Manager next action: derive a local positive-energy transverse mediator whose elimination might yield a logarithmic longitudinal kernel (e.g. continuum 2D Green response of a line coupled to a bulk field), compare finite core/outer radius and retardation controls; distinguish static log kernel from physical on-shell dispersion, calculate sign, energy and stability before factor scoring. This directly attacks L14's stipulated log generator without duplicating its velocity-locking lane. Preserve old research and gates/workflows, no schedule changes.
