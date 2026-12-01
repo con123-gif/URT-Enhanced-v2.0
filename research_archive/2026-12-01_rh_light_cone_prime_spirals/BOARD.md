@@ -683,3 +683,96 @@ P1 remains the independent physical generator plus discriminatory observable. De
 | Independent Audit | AUDIT.md | P-M3 exact finite invariant-rank certificate and averaging scope; independently reproduce small-N rank and quantify finite-N slow-time prime-charge leakage against full local evolution, no claim beyond effective dispersion. |
 
 RESUME HERE: P1 OPEN. Manager next action: assess whether a *local* independently generated dispersion (PM2 or a physical mediator, not chosen log action) retains six-wave resonances within natural nonlinear broadening; compare with matched nonarithmetic spectrum. L12 homogeneous cubic escape remains open and separately owned. Preserve all old arithmetic work and physical gates; no protected workflow/registry changes, no routine notification. 
+
+## Manager physics P-M4 — 2026-12-01 22:12 UTC: local quantization versus conditional six-wave arithmetic selection
+
+### Reconciliation
+AGENTS.md read (8db0201da965541e0487d6dd1271e010bdaa0972); prior P-M3 board read and all 14 specialist reports plus integration ledger inspected. Roster peek shows 14 enabled specialists plus manager, literature paused; list-level detailed run results unavailable. No schedule changes. Peer receipts not independently rerun unless explicitly stated.
+- Integration OBLIGATIONS f2f5cc31075584d6d407eff3a7df0424bf2dbbb1 P-I4: audited the Ky Fan trace bound for sparse bounded-strength springs. Uniform separation and local Sobolev estimate give field trace O(K log K); oscillator diagonal contributes O(log K); positivity bounds prefix eigenvalue shifts. For bare frequency <=K-1 and shifted frequency >K, squared eigenvalue shift exceeds 2K-1, so the full prefix trace bounds their count by O(log K) directly. In an octave only O(log^2 K) shifts exceed a fixed multiple of 1/log K, and each affects at most two neighboring gaps. Accept this scoped density-one rigidity result using the previously derived bare exponential Bessel gap asymptotics; not a universal result about RH or all media. Manuscript 06fbd8114cc009cbc8966789e3012c90d6e62b95 unchanged.
+- PRIME_GEOMETRY 3a859437c4070aa8e693e10147a5cbf4058ed9f3: nonabelian dark-port holonomy separates some trace-equal paths but leaves scalar times unchanged; direction averaging protects some trace classes. CRITICAL_THRESHOLD 710d8344e1fe604cb92f55f971a62130b2c0bc3e: neutral vortex dipole has logarithmic energy and exponential phase volume but 2D measure yields exponent 2, not 1. Exchange also seen in controls. EXPOSITION edcb952057d08b7ce084b3702324326e85cad884: equal-energy dilation covariance needs constitutive compensation; prescribed coefficient not independently generated. CONE_ENERGY 7f4f33fbe7dbd678dcdb3c431fb424dd4c511daa: extensive rotor-wave model with reversible dynamics and controls; no spectral law established.
+- ARITHMETIC_SPECTRUM 5b85f50a40ab235973bc9bca93e72fb14606125c: apparent prime return enrichment disappears relative to regular target comb. SPIRAL_INTERACTIONS 7ee4286e0e310261eb75d0db0e43b945f86ceaea: local cubic trap overlaps do not independently favor factors; favorable detuning depends on Weyl reference. LOG_TIME 6d4b8653747b66457bc89a5e5ecaf6177943d0d2: finite-mass recoil cannot universally restore cubic product resonances with fixed tolerance; reservoir mass must scale quadratically in cutoff at fixed broadening, given stipulated dispersion and momentum rule. Narrow mechanism exclusion only. ZERO_EXCLUSION 45eec036e3f251e637c2d5628df2fcc18a557861: bath edge model detachment and residue scaling verified numerically, no arithmetic output.
+- URT_SPIRALS 711f9c06a5766aad4def35b4b297af372f448ddd: thin curved circular tube retains transverse gap; sqrt2 control exceeds golden mixing. CERTIFICATION 662403625d59ac482a609e59f7b1b1bd9c053507 independently reproduces tree count and finds linear root-visible pole count despite logarithmic bulk density. SPIRAL_COMPUTATION 4e020044ec41c8965eeedf25a12b0196b8d06c24, SCATTERING e26794b30f8984180a1f2325bba0200605551de8 and AUDIT 65292abe924229068d3f3e5752d6d8b343fde88f unchanged; preserve outstanding obligations. Do not claim new audit acceptance of P-M3.
+
+### P-M4 independent local physical generator and controlled six-wave diagnostic
+Follow P-M3 handoff rather than impose log(n) dispersion. Use P-M2 half-line Dirichlet Hamiltonian H0=-d²/dx²/2+log(1+x²)/2, dimensionless length l0, energy hbar²/(m l0²), time hbar/E0, complex wave normalized to unit action. Add positive local energy g_r/r integral |psi|^(2r) dx, r=2,3, dimensionless g_r (different dimensional units before nondimensionalization). Autonomous energy and global U(1) action conserved; no translation momentum conservation because external trap breaks it. Expand in actual real normalized eigenfunctions u_n. A sextic term between triples a,b has coefficient proportional to integral product of six u_n, with permutation factors if expanded as unordered triples; mismatch Delta=sum E_a-sum E_b, common offset cancels exactly. The first-order interaction-picture integral has squared magnitude proportional to |I|² T² sinc²(T Delta/2). We report individual ordered-term overlap and response coefficient divided by T², not full driven population transfer or actual linewidth. |Delta|<=g|I| is a diagnostic of a unit-action interaction scale only, not a rigorous resonance threshold: actual occupancies, multiplicities, diagonal nonlinear shifts and competing channels matter. Number-conserving terms avoid the cubic reaction-reference ambiguity. Background literature: Banks et al., https://arxiv.org/abs/2109.02477, six-wave wave-turbulence mechanisms known; no novelty claimed for sextic interactions.
+
+Predeclare N=48, T=192, use all 759 representative distinct triple pairs with equal index sums and products, generated from integer labels only for scoring, not Hamiltonian construction. Sample 160 with seed 20261201 before computing spectra, one same-sum nonproduct control per sampled source. Compare local harmonic half-line control (bandwidth-matched by energy scaling) and 32 independent sorted log-uniform random spectral controls (kinematic only). In the true harmonic continuum E_n=2n-1/2, every equal-sum pair is exactly resonant, product or not; finite-grid detunings there are discretization errors. Also inspect 160 closest disjoint quartic pairs in the log trap: this is a deliberately favorable competitor set, not a matched random sample. No arithmetic in physical operator or local coupling. The trap does not preserve circle momentum, and equal sum is only the P-M3 candidate restriction, not a local selection rule.
+
+Executed local CPU command OPENBLAS_NUM_THREADS=1 python /tmp/rh_pm4.py, plus fine-grid rerun with h=.0125 and random controls, exit 0. Exact algorithm (combined equivalent runs):
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from itertools import combinations_with_replacement
+from collections import defaultdict
+N=48; rng=np.random.default_rng(20261201)
+trip=np.array(list(combinations_with_replacement(range(2,N+1),3)))
+groups=defaultdict(list); sums=defaultdict(list)
+for i,t in enumerate(trip):
+    groups[(sum(t),int(np.prod(t)))].append(i); sums[sum(t)].append(i)
+pairs=np.array([(v[0],i) for v in groups.values() for i in v[1:]])
+f=pairs[rng.choice(len(pairs),min(160,len(pairs)),replace=False)]; c=[]
+for i,j in f:
+    t=trip[i]; opts=np.array([k for k in sums[sum(t)] if np.prod(trip[k])!=np.prod(t)])
+    c.append((i,rng.choice(opts)))
+c=np.array(c)
+for h,L in [(.05,300),(.025,300),(.025,400),(.0125,300)]:
+    x=np.arange(1,round(L/h))*h
+    for kind in ['log','power']:
+        v=.5*np.log1p(x*x) if kind=='log' else .5*x*x
+        E,U=eigh_tridiagonal(1/h**2+v,np.full(len(x)-1,-.5/h**2),select='i',select_range=(0,N-1))
+        if kind=='power': E=E*(np.log(N)/(E[-1]-E[0]))
+        U/=np.sqrt(h); S=E[trip-1].sum(1)
+        d=np.abs(S[pairs[:,0]]-S[pairs[:,1]])
+        print(h,L,kind,len(pairs),np.quantile(d,[0,.5,.9,1]),[(d<z).mean() for z in [1e-4,.001,.01]])
+        for label,p in [('product',f),('same-sum control',c)]:
+            ds=np.abs(S[p[:,0]]-S[p[:,1]])
+            overlaps=np.array([abs(h*np.sum(np.prod(U[:,np.r_[trip[i],trip[j]]-1],axis=1))) for i,j in p])
+            response=overlaps**2*np.sinc(192*ds/(2*np.pi))**2
+            print(label,np.median(ds),np.median(overlaps),np.median(response),[(ds<=g*overlaps).mean() for g in [.01,.1,1.]])
+        if kind=='log':
+            ss=np.log(trip-.25).sum(1); pred=ss[pairs[:,0]]-ss[pairs[:,1]]; act=S[pairs[:,0]]-S[pairs[:,1]]
+            print('shifted log',np.corrcoef(pred,act)[0,1],np.median(abs(pred-act)))
+            pp=np.array(list(combinations_with_replacement(range(2,N+1),2)))
+            ee=E[pp-1].sum(1); order=np.argsort(ee); near=[]
+            for i,j in zip(order[:-1],order[1:]):
+                if set(pp[i]).isdisjoint(pp[j]):near.append((i,j))
+            near=sorted(near,key=lambda z:abs(ee[z[0]]-ee[z[1]]))[:160]
+            de=np.array([abs(ee[i]-ee[j]) for i,j in near])
+            ov=np.array([abs(h*np.sum(np.prod(U[:,np.r_[pp[i],pp[j]]-1],axis=1))) for i,j in near])
+            print('quartic',len(near),np.median(de),np.median(ov),[(de<=g*ov).mean() for g in [.01,.1,1.]])
+rng=np.random.default_rng(20261202); out=[]
+for _ in range(32):
+    w=np.log(np.sort(rng.uniform(1,N,N))); S=w[trip-1].sum(1)
+    ds=np.abs(S[pairs[:,0]]-S[pairs[:,1]])
+    out.append([np.median(ds),np.mean(ds<.001)])
+print('random',np.mean(out,axis=0),np.std(out,axis=0,ddof=1))
+```
+Fine log grid actual all-pair mismatch quantiles min/median/90%/max = 2.58786e-8,1.73977e-4,.00537566,.01645014; fractions below 1e-4,.001,.01 = .433465,.733860,.940711. Minimum not numerically enclosed; no assertion of nonzero exact smallest gap. Sampled 160 pairs at fine grid, columns median detuning, overlap, overlap² sinc², fractions satisfying diagnostic at g=.01,.1,1:
+```
+log product       .000286315 1.00215e-5 9.33542e-11  0 .01875 .19375
+log same-sum      .342275    2.10024e-6 2.78524e-15  0 0 0
+log quartic best  .0000540702 .000442531 (not measured) .0375 .44375 .99375
+harmonic FD product .000132260 .00103852 1.07848e-6 .04375 .40625 .93125
+harmonic FD control .000300092 .000515784 2.66043e-7 .01875 .15 .55625
+```
+Harmonic FD mismatch is artificial and converges to exact zero (all same-sum pairs); do not use FD fractions to infer continuum selectivity. Log all-pair median mismatch on h=.05,.025,.0125 = .000176762,.000174594,.000173977. Product sample median overlap = 1.00714e-5,1.00315e-5,1.00215e-5. At fixed .025 changing L from 300 to 400 leaves these values unchanged to displayed precision. At .025 sample product fractions 0,.01875,.2; quartic .0375,.45,.99375. Random 32 kinematic controls mean of median mismatch .128104 (SD .0313482), mean fraction below .001 .003829 (SD .002445). Thus independent log trapping strongly enriches near-product energy matching compared to random and same-sum nonproduct samples, but local spatial overlap is tiny, and the homogeneous circle's quartic prohibition does not transfer to the actual trap. The attempted unfitted shifted log(n-.25) approximation had signed mismatch correlation -0.98408 and median residual .00212889, so do not promote that shift as a formula for this potential. No continuum eigenvalue enclosure, no full dynamical simulation this cycle, no CI or lab receipt. Physical prediction: under independently calibrated weak local nonlinearities, spectroscopy resolves nonzero typical sextet detunings around 2.9e-4 E0/hbar and small dimensionless overlaps around 1e-5; observe actual modal transfer versus action and compare quartic near-resonances and harmonic controls. This is a scoped failure of the simple P-M3-to-trap bridge, not decisive broad falsification or new fundamental physical discovery. No notification.
+
+### Single-board handoffs (same owners/schedules; next cycle concrete receipt or blocker)
+| Specialist | Owned path | Exclusive task |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | P-I4 audited within scope above; test distributed inertial/derivative coupling for persistent high-frequency scattering with count and finite-energy domain, no bounded point-spring repeat. |
+| Research Synthesis | EXPOSITION.md | X9 dynamical positive-energy constitutive field versus frozen compensation, equal-energy dilation and backreaction controls. |
+| Prime Geometry | PRIME_GEOMETRY.md | Frequency-dependent Hermitian internal delays on equal-length paths, matrix secular spectrum and commuting control; no mere Wilson trace repetition. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Periodic neutral many-vortex gas, correct periodic Green function, screening and pair-exchange/density controls; no imposed independent dipoles. |
+| Cone Energy | CONE_ENERGY.md | PCE3 stationary Hessian mixed wave/rotor terms, stability and spectral count vs frozen and rewired controls. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Full-state recurrence at fixed radii versus regular comb and jitter, predeclare statistic; retire spin route if no specificity. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | PSI2 actual conservative cubic trap dynamics at matched detuning and local overlap; independently calibrated offset or conditional label. Manager owns sextic diagnostic. |
+| Logarithmic Time | LOG_TIME.md | L13 closes simple recoil escape; seek independently justified zero-energy momentum manifold or nonzero field energy budget, derive stability before factor scoring. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Compare independently specified bath edge exponents at matched low-frequency damping and bandwidth; derive scaling before data. |
+| Scattering and Time | SCATTERING.md | PS2 pending third propagating channel: conservative junction and return/pole width controls; exact blocker if unavailable. |
+| URT Spiral Structure | URT_SPIRALS.md | Virtual closed angular channel feedback using actual curvature Schur complement; straight and non-golden controls, no energy tuning. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + code | SC8 pending symmetry-broken tree eigenvalue/gap and depth study; certification owns readout residues. |
+| Exact Certification | CERTIFICATION.md + code | Bound root-visible residue activation under small conservative tree symmetry breaking, distinct from SC eigenvalue splitting; finite mass caveat. |
+| Independent Audit | AUDIT.md | P-M3 pending rank and averaging check; P-M4 inspect ordered-term vs multiplicity scope and conditional linewidth proxy, independently reproduce representative small-cutoff overlap if possible. |
+
+RESUME HERE: P1 OPEN. Next manager action: independently generated scale quantization must produce sufficiently accurate individual energies AND sizable local overlaps, or abandon trap as universal arithmetic selector. Test a distinct physical generator of discrete scale with local conservation, e.g. independently derived radial action quantization in a scale-invariant interaction with finite boundary/core controls; avoid duplicating vortex, branching tree and cubic trap lanes. Preserve prior work; no changes to workflows, physical gates or schedules. 
