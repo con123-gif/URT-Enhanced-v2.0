@@ -116,3 +116,55 @@ C5a preserves nonnegative prime-power coefficients and the exact feedback mechan
 ## RESUME HERE — C5
 
 G1 remains OPEN. Send C5b/c to manager and integration as an adversarial test of any proposed uniform signed-feedback or finite-state leakage estimate. Single next mathematical action: seek a scale-resolved estimate on the ACTUAL dR=dpsi(e^u)-e^u du coupled to h which fails quantitatively for C5c's added density, rather than any estimate stable under this O(X^beta) perturbation. In particular, do not assume a bound on the separate forcing in the target half-plane (I1 already rules that out); use the exact arithmetic atomic-continuum relation before estimating the convolved output. Independent audit requested. Preserve previous project and all other lanes.
+
+
+## C6 — 2026-12-01: identical local wave statistics can hide a quantitatively slow coherent level
+
+Status: analytic derivation, independent audit pending. Read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager BOARD M3 c55a1461494105c544e0d5850dfa3a6c0ef0eae2, C2 CONE_ENERGY 25fb19da05c2f663ab73dde13131d3d24ea7bcf9, S8–S10 SPIRAL_INTERACTIONS 8fcffb3976ce3136505401cd759c97c932b81, integration OBLIGATIONS 586eeadae509eb834f3b5cdd0c851b4d07623205 and previous C1–C5 above. Recovered dated 1 Dec discussions: manager 15:18 fixed-radius fluctuation law; cone 14:49 mesoscopic approximation; integration 14:58 proposed full lower bound; previous own 14:41 all-pass control. None of these retrieved records supplied the quantitative pole-to-local-level result below. No raw historical numerical receipts used. No new computational/CI or literature-novelty claim. M3/C2/S9 estimates are used with their stated audit status, not promoted by this note. This is the manager's M3 adversarial handoff, not a new RH criterion.
+
+### C6a. All-pass modification preserves the complete fixed-radius increment law
+
+Take the actual H, h and the C5b polynomial P with beta in (1/2,1), gamma0>0. Put a=1-beta, d=h_P-h=r_P*h (zero-extended causal functions). Here r_P(u)=1_{u>=0} sum_(q in Q) c_q exp((q-1)u) as in C5b. As a distribution r_P'=r_P(0+) delta_0+1_{u>0} sum c_q(q-1) exp((q-1)u). Its regular part belongs to L^1. Thus d belongs to the Sobolev space H^1(R) and
+  ||d'||_2 <= (|r_P(0+)|+sum_q |c_q(q-1)|/(1-Re q)) ||h||_2 =: M_P < infinity.
+Young's inequality justifies the derivative identity in L^2, without any future-decay assumption. Also r_P(0+)=-4 from P(s)/P(s+1)=1-4/s+O(s^-2); the coefficients c_q sum to -4.
+
+Write f(y)=h(log y), f_P(y)=h_P(log y), D_P(y)=d(log y). For every Y>=1, r>=0, set delta=r/Y. In logarithmic time the shift is log(1+r/y)<=delta on y in [Y,2Y]. Cauchy–Schwarz for the absolutely continuous representative of d gives
+  |D_P(y+r)-D_P(y)|² <= delta int_(log y)^(log y+delta) |d'(v)|² dv.
+Integration in dy/y and Fubini then give
+  int_Y^(2Y) |D_P(y+r)-D_P(y)|² dy/y <= (r/Y)² M_P².       (C6.1)
+Consequently the difference of the two normalized increment norms (each multiplied by sqrt Y) is at most r M_P/sqrt Y. For every FIXED r>0, if M3.1 holds for f, it holds for f_P with the EXACT SAME V(r), hence the same small-r limiting coefficient C_* in M3.2. Indeed take the norm difference before passing to the limit. No uniform interchange of the r and Y limits is claimed. The same estimate holds for growing r=o(sqrt Y) in the sense of a vanishing normalized norm difference, without asserting the existence of an increment limit for moving r.
+
+For C2's mesoscopic radius L=sqrt(floor sqrt Y) and averaging A_Y, Minkowski yields ||D_P-A_Y D_P||_(L²(dy/Y,[Y,2Y])) <= sqrt(2) M_P L/Y = O_P(Y^-3/4). Thus C2.5 transfers to f_P with averaged receiver A_Y(R_D+D_P) and the same O(log²Y/Y) squared error. This is NOT a claim that the modified receiver has the same arithmetic divisor formula: D_P is an extra smooth component, exactly the part the averaging estimate alone cannot rule out. All the low-wave terms of the actual C2 split can be kept unchanged; the extra component resides in the coherent remainder.
+
+### C6b. The paid signed time-smoothing error is also insensitive to this modification
+
+Use dM_P=dM-(1-e^-u) S_Q(u)du from C5c. Every actual prime atom and its weight (1-1/n)Lambda(n) is unchanged. The new continuous density on [j,j+1) is still bounded in absolute value by C_P e^j since beta<1. Apply S9's partition and box widths delta_j=exp(-T-j-2) to dM_P instead of dM, and denote the resulting smoothed density by m_(P,T). In S9's proof the zero-mass primitive for each shell has unchanged atomic squared norm delta_j/12 times the sum of squared weights; its continuous squared norm is bounded by C_P delta_j² e^(2j). The overlap argument is unchanged, giving O_P(T² exp(-T)) for the squared total primitive norm. S8c is valid for h_P as well as h, because both have exactly the multiplier magnitude (1+t²)^(-1). Causality and the exact feedback T h_P=h_P*dM_P give
+  int_T^(2T) |h_P(u)-(h_P*m_(P,T))(u)/u|² du <= C_P exp(-T).  (C6.2)
+All the paid smoothing error, exact global rank-one Gram identity for any fixed finite forcing, and original diagonal energy E(sigma) therefore coexist with artificial off-line poles. The actual signed measure is not preserved, so this is a counterexample only to relying on these coarse properties and approximation estimates, not to a proof of the actual signed projected bound.
+
+### C6c. Quantitative pole obstruction survives both kinds of smoothing
+
+The following elementary local-energy lemma is useful for distinguishing the paid error from the coherent level. Let v be causal and in L², with a Laplace transform V(s) on Re s>0 admitting a meromorphic continuation across s0=-a+i gamma0, 0<a<1/2, on a connected region containing Re s>-a and a neighborhood of s0 (poles elsewhere are allowed). Suppose the pole at s0 has order m>=1 and leading coefficient C_m=lim_(s->s0)(s-s0)^m V(s)!=0. Fix b=log 2. Then
+  limsup_(n->infinity) exp(2a n b)/(n b)^(2m-2)
+     int_(n b)^((n+1)b) |v(u)|²du >= b exp(-2ab) |C_m|² / Gamma(m)².    (C6.3)
+
+Proof. If the limsup L is infinite there is nothing to prove. Otherwise for any eta>0 all sufficiently late blocks have energy at most (L+eta)(nb)^(2m-2) exp(-2a nb). Cauchy–Schwarz on each block gives, for 0<delta<a,
+  int_(nb)^((n+1)b) |v(u)| exp((a-delta)u)du
+   <= sqrt(b) exp(ab) sqrt(L+eta) (nb)^(m-1) exp(-delta nb).
+This bound also establishes normal convergence of the Laplace integral on Re s>-a, hence agreement with the meromorphic continuation by the identity theorem (any other pole in that open half-plane would already contradict the finite L assumption). The finite initial interval has bounded contribution at s0+delta. Multiply the absolute bound for V(s0+delta) by delta^m and let delta decrease to zero. The elementary Riemann sum delta^m sum_(n>=1)(nb)^(m-1) exp(-delta nb) tends to Gamma(m)/b. This gives |C_m|<=exp(ab) Gamma(m) sqrt((L+eta)/b). Let eta decrease to zero and square. No assertion of a lower bound on every block, and no hypothesis about other resonances.
+
+Apply this lemma both to v=h_P and v=d=h_P-h. In each case the transform contains a genuine pole at s0: H(s0) has no zero because xi(s0)=xi(1-s0) is nonzero for Re(1-s0)>1; it is either finite nonzero or has a pole. The factor B_P or B_P-1 has a simple pole at s0 with the same residue c_(beta+i gamma0). If H has a pole of order k there, m=k+1, otherwise m=1. The same C_m applies to both transforms, since H is of strictly smaller pole order. All functions are meromorphic globally; no RH or zero-simplicity assumption.
+
+Hence there are arbitrarily late dyadic-radius windows with squared norm at least c_P (log Y)^(2m-2) Y^(-2a), for both h_P(log y) and D_P(y) (the subsequences need not coincide). Since 2a<1 this is larger than log²Y/Y by an unbounded factor along those windows. By the triangle inequality, the same lower order along a subsequence survives averaging the modified coherent receiver in C6a. It also survives replacing h_P on [T,T+b] by the smoothed feedback output in C6b, since that short interval is contained in [T,2T] for T>=b and the O(exp(-T)) squared error is negligible relative to the pole scale. More precisely any constant strictly below the square root of the positive right side of C6.3 is a lower bound on the corresponding normalized norm along an infinite subsequence (after shrinking it to absorb the vanishing normalized errors). This is a quantitative obstruction to deducing a level estimate from increment laws, exact all-pass norms and paid approximation errors alone. It strengthens C5's mere incompatibility with an exponential tail upper bound.
+
+### C6d. Exact arithmetic calibration that actually distinguishes the receivers
+
+The modified continuum is not an admissible free choice. On the atom-free initial interval (0,log 2), actual h=K exactly by the totient series. The kernel formula gives K(t)=2 sqrt(2t)+O(t^(3/2)) as t decreases to zero. Since r_P(t)=-4+O_P(t) for t>0 small,
+  h_P(t)-h(t)=-(16 sqrt(2)/3) t^(3/2)+O_P(t^(5/2)).
+This follows by integrating the leading terms in r_P*h; the coefficient is independent of the locations of the artificial quartet. Also dM_P-dM=-(1-e^-u) S_Q(u)du=(-4u+O_P(u²))du on this interval, whereas the actual dM density is exactly 1-e^u+g(u). Thus the perturbation is distinguished by exact atom-free continuum calibration, not by the critical diagonal threshold or stationary wave spectrum. This local identity disqualifies this rational counterexample in the real arithmetic problem; by itself it does NOT supply the late-time level inequality or rule out actual zeta off-line zeros.
+
+For completeness, within this class, keeping the ENTIRE exact feedback measure while changing H by a rational factor B is impossible: on Re s>1 the two feedback equations give -H'/H=- (HB)'/(HB) wherever both are nonzero; hence B'=0 on an open set and B is constant. Unit high-frequency normalization then forces B=1. This is an identifiability observation, not a stability estimate for approximate feedback or a new RH criterion.
+
+## RESUME HERE — C6
+
+G1 OPEN. C6.1–3 show precisely why the manager's full fixed-radius fluctuation law, C2 mesoscopic error and S9 paid signed smoothing cannot by themselves constrain the coherent late level: all survive an artificial slow pole with quantitatively visible subsequence energy. The missing bound has to use the actual arithmetic density and actual signed coefficient/receiver relation, not just a robust all-pass or local regularity property. Single next action: seek a quantitative estimate for the exact late projected signed feedback that exploits the calibrated atom-minus-continuum measure before taking norms, and explicitly fails for the added density in C5c. Ask independent audit of C6.3 and the C2/S9 transfer. No claim of RH closure, physical correspondence, numerical execution, or literature novelty. Only this owned research note changed; old project, peer files, gates, and workflows left intact.
