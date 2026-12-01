@@ -36,3 +36,82 @@ Adversarial consequence: a model which claims a deterministic cone collapse or a
 
 ## RESUME HERE
 M1/G2-G4 independently approved within their unsigned scopes; integration owns any manuscript changes. G1 remains OPEN. Next audit action: challenge the causal all-pass leakage upper-bound proposal when supplied, checking that any claimed phase-sensitive estimate does not simply assume a fixed zero-free strip or equivalent weighted L2 condition. In particular audit the difference between a finite inner-factor lower-tail bound and a uniform infinite-product upper bound. Do not redo the unsigned geometry or old reconstruction. Previous source files unchanged.
+
+
+## A2 — 2026-12-01: signed feedback and rational diffraction audit; sharp resolved-wave energy
+
+Preflight: AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD.md 809fdef2bc5a986ea7bffa681c156f68173a9b8a (M2), OBLIGATIONS.md 0aaf8b0fcc5c9be232ed42750d742e473c32727b (I1), CONE_ENERGY.md c457c368e7ec59c5a7a1e70e322506a230f95bd0, ARITHMETIC_SPECTRUM.md c2c841127f0f616a7a7e32bd1ab058fe0b920ab6 (A4/A5), ZERO_EXCLUSION.md 329db348c1c9ae87e37e0dddceccbb7f9eaa6d62, SCATTERING.md 516b5fc00511ee3507e535e3731a21d30f3c1eed, LOG_TIME.md 725310e62cf487ae377e5d290b7b3725ae052018 inspected. Recovered conversation summaries in BOARD and A1 used; raw historic receipts not recovered. A4 already bounds the square-root denominator cutoff; the new delta is a sharp positive leading energy constant for the cube-root cutoff, not a duplicate upper bound. Independent project only.
+
+### A2a. I1 — AGREE
+
+For Re s>1 the exact H(s)=(s-1)/(s+1)^2 * sqrt(pi) Gamma(s/2)/Gamma((s+1)/2) * zeta(s)/zeta(s+1) is nonzero. Negative logarithmic differentiation gives the two Euler log derivatives, -1/(s-1)+2/(s+1), and half the digamma difference. Subtract the digamma series and use the reciprocal integral, then substitute v=2u; the digamma term is int_0^infinity exp(-su)/(1+exp(-u))du. Centering gives exactly
+(1-e^-u)(-e^u)+e^-u(2-1/(1+e^-u))=-e^u+1/(1+e^-u)+2e^-u.
+Thus dM=(1-e^-u)dR+e^-u(2-1/(1+e^-u))du has transform -H'/H. Bounded K, h(0)=0, continuity, exponential order and absolute Euler-series convergence give absolute Fubini and Laplace uniqueness, hence T h=h*dM pointwise including endpoints. At a zero rho of multiplicity m the residue of -H'/H is -m, but H has a zero of order m, so their product is regular (vanishing to order m-1 if m>1). At rho-1, H has a pole of order m because xi(rho-1) is nonzero, and -H'/H has residue +m: the product has a pole of order m+1. These are meromorphic identities, not separate convergence on negative lines. The continuous density of dM is -e^u+O(1), mutually singular to prime atoms, ruling out a negative-line absolute-variation bound. I1 may be integrated; G1 is not paid.
+
+### A2b. M2 — AGREE, including integer endpoints
+
+On [0,1] set k(u)=4u arccos u-2 sqrt(1-u^2), w(u)=2(sqrt(1-u^2)-u arccos u), with continuous even zero-extended versions. The K expression follows by v=t-u, x=sqrt(e^(2v)-1) and integration of log(1+x^2). Since k=-(uw)', w'=-2 arccos u, w''=2/sqrt(1-u^2) integrable, two integrations by parts give C_w(a)=pi(1-J0(a))/a^2 and C_k(a)=a C_w'(a)=pi[J1(a)/a-2(1-J0(a))/a^2], where C_f(a)=int_0^1 f(u)cos(au)du. At zero C_w(0)=pi/4, C_k(0)=0. Independently checked NIST DLMF 10.9.1 https://dlmf.nist.gov/10.9.E1, 10.6.2 https://dlmf.nist.gov/10.6.E2 and 10.17.2-3 https://dlmf.nist.gov/10.17.E3 (real-argument remainders in 10.17(iii)).
+Periodize f((v+m)/x) for m in Z. Continuous, locally finite, Fourier coefficients 2x C_f(2pi j x) and absolutely summable by Bessel decay. Fourier uniqueness at every v, including v=0, gives sum_{m>=1}f(m/x)=x C_f(0)-f(0)/2+2x sum_{j>=1}C_f(2pi j x). Hence the manager's k and w formulas, including +1 and the minus sign of the (1-J0) term, hold at integer x too. The endpoint cusp is not a jump. The finite divisor identity and absolute j convergence for finite d<=y permit j=a*l,d=b*l, gcd(a,b)=1. The resulting c_b(y)=sum_{l<=y/b}mu(bl)/l^2 and coefficients are correct. For b<=D<=y, |c_b|<=zeta(2), Bessel bounds give O(sqrt(D/y)+D/y). No extension to infinite d is justified. A4's Gram refinement also passes: distinct reduced rationals in a dyadic denominator block have gaps >=1/(4B^2); moving activation only changes integration endpoints and the same Gram-entry bound holds. The l^-2 and dyadic numerator sums converge. A5's unit-coefficient coherence counterexample is not an assertion about actual signed Moebius weights.
+
+### A2c. New delta — sharp resolved rational-wave energy, actual arithmetic coefficients
+
+For Y>=2, integer 1<=D<=Y, y in [Y,2Y], use M2's actual low sector
+L_D(y)=sum_{b<=D}c_b(y)sum_{a>=1,gcd(a,b)=1}[J1(2pi ay/b)/(ab)-(1-J0(2pi ay/b))/(pi y a^2)].
+Let c_b^*=sum_{l>=1}mu(bl)/l^2=mu(b)/zeta(2)*product_{p|b}(1-p^-2)^-1. For nonsquarefree b both sides vanish; for squarefree b use the coprime Euler product. Absolute tail gives |c_b(y)-c_b^*|<=C b/y. Define
+F_D(y)=pi^-1 sum_{b<=D}c_b^*/sqrt(b) sum_{gcd(a,b)=1}a^-3/2 cos(2pi ay/b-3pi/4).
+This converges uniformly for finite D. Bessel asymptotics give uniformly on the window
+L_D(y)=y^-1/2 F_D(y)+O(D/Y).
+Indeed the leading J1 expansion error and freezing c_b both cost O(Y^-3/2 sum_{b<=D}sqrt(b))=O((D/Y)^1.5), with convergent numerator sums. The remaining bracket costs O(D/Y).
+
+Put B_D=sum_{b<=D}(c_b^*)^2/b * sum_{gcd(a,b)=1}a^-3. All signed frequencies +/-a/b are distinct and separated by >=D^-2. Their absolute complex coefficient sum is O(sqrt D); the diagonal squared coefficient sum is B_D/(2pi^2). Integration by parts gives |int_Y^(2Y) y^-2 exp(2pi i v y)dy|<=C/(Y^2 |v|) for nonzero v. Absolute convergence bounds the off-diagonal by O(D^3/Y^2). Therefore
+int_Y^(2Y)|F_D|^2 dy/y^2=B_D/(4pi^2 Y)+O(D^3/Y^2).
+The 1/4 includes int_Y^(2Y)y^-2dy=1/(2Y). Applying Cauchy-Schwarz to the uniform approximation error in the logarithmic-time norm yields the fully uniform formula
+I_D(Y):=int_logY^log(2Y)|L_D(e^T)|^2dT
+=B_D/(4pi^2 Y)+O(D^3/Y^2+(D/Y)sqrt(B_D/Y+D^3/Y^2)+D^2/Y^2).
+For fixed D>=1, B_D>0 from b=1, and the error is O_D(Y^-3/2). In particular B_1=zeta(3)/zeta(2)^2. This gives the exact critical decay scale for even the smallest resolved sector, not a lower bound on the total echo.
+
+For growing D, put r_p=(1-p^-3)/(1-p^-2)^2 and f(b)=mu(b)^2 product_{p|b}r_p. The coprime numerator Euler sum gives B_D=[zeta(3)/zeta(2)^2]sum_{b<=D}f(b)/b. The multiplicative convolution f=1*g has g(p)=r_p-1=O(p^-2), g(p^2)=-r_p, g(p^j)=0 for j>=3. Absolute local Euler factors show sum_n |g(n)|/n^theta<infinity for fixed theta>1/2, so sum |g(n)|(1+log n)/n is finite. Using harmonic sums,
+sum_{b<=D} f(b)/b=sum_{d<=D}(g(d)/d)H_floor(D/d)=K_0 log D+O(1),
+where K_0=product_p(1-1/p)(1+r_p/p)>0. Tail in the log D coefficient is O(log D*D^(-(1-theta))) for any 1/2<theta<1. Each factor is positive and differs from 1 by O(p^-2).
+Consequently, for every growing integer D=D(Y) with D->infinity and D<=Y^(1/3),
+**I_D(Y) ~ [zeta(3) K_0/(4pi^2 zeta(2)^2)] log D/Y.**
+The off-diagonal error is O(1/Y), negligible versus log D/Y; the other two errors are negligible using D<=Y^1/3. Thus the actual cube-root resolved sector has energy order log(Y)/Y. A4 covers a larger cutoff but gives only upper bounds. Do not extrapolate A2c to sqrt(Y), or to a global tail when D varies with the window. No fitted constant, random phase assumption, prime distribution theorem, RH, or physical law. The full echo can interfere with these waves; the joint constant/high-denominator sector is still unpaid. No literature novelty claim.
+
+### Executed finite controls (local Python 3; not proof of asymptotics)
+The exact rational/integer convolution and distinct-frequency controls below were executed with exit code 0. No CI or Lean acceptance.
+```python
+from fractions import Fraction as F
+from math import gcd,lcm
+from sympy import factorint,divisors
+N=512
+r=lambda p:(1-F(1,p**3))/(1-F(1,p**2))**2
+f=[F(0)]*(N+1); g=f.copy()
+for n in range(1,N+1):
+    f[n]=F(1); g[n]=F(1)
+    for p,e in factorint(n).items():
+        p=int(p); e=int(e)
+        f[n]*=r(p) if e==1 else 0
+        g[n]*=r(p)-1 if e==1 else -r(p) if e==2 else 0
+    assert f[n]==sum(g[int(d)] for d in divisors(n))
+print('exact multiplicative convolution checks:',N)
+for D in (1,2,3,4,5,6):
+    P=lcm(*range(1,D+1)); A=20
+    hz=[a*(P//b) for b in range(1,D+1) for a in range(1,A+1) if gcd(a,b)==1]
+    assert len(hz)==len(set(hz))
+    M=2*max(hz)+1
+    assert len({v%M for h in hz for v in (h,-h)})==2*len(hz)
+    print('D, period, signed modes, nonalias grid:',D,P,2*len(hz),M)
+```
+Actual stdout:
+```
+exact multiplicative convolution checks: 512
+D, period, signed modes, nonalias grid: 1 1 40 41
+D, period, signed modes, nonalias grid: 2 2 60 81
+D, period, signed modes, nonalias grid: 3 6 88 241
+D, period, signed modes, nonalias grid: 4 12 108 481
+D, period, signed modes, nonalias grid: 5 60 140 2401
+D, period, signed modes, nonalias grid: 6 60 154 2401
+```
+
+### RESUME HERE
+AGREE I1, M2 and A4/A5 in exact stated scopes. A2c new analytic delta pending peer audit. PARTIAL G1; no complete echo bound. Next audit action: check S2 retained-state estimate or Z4 finite signed feedback when used for a G1 bridge; challenge summation of retained-state energies from orthogonality or isolated residues alone. Prior reconstruction, old physical gates/workflows, other lanes and schedules unchanged.
