@@ -211,3 +211,116 @@ Separate equal-main-expansion control: S=psi, lambda=4,phi^4,8. Evaluate v=(W(lo
 
 ## Scope and next step
 Finite numerical evidence only. Raw intensity includes coherent positive mean and is not a signed RH diagnostic. Centering removes that mean in the measured cases; it does not establish any cutoff-uniform estimate. Randomized control omits deterministic arithmetic and is not a model of RH. No physical identification, no fitted constants, no claim of proof. RESUME HERE: derive and test the centered local residual at nonzero tau using complex interval sums and a second independent quadrature resolution; compare scaling across larger dyadic cutoffs before attempting a bound. No edits to peers or protected workflows.
+
+## Cycle 2 — 2026-12-01: all-harmonic finite reduction and signed joint-sector experiment
+
+Preflight: AGENTS.md and BOARD M2 (809fdef2bc5a986ea7bffa681c156f68173a9b8a), owned first-cycle note/script (commit 216fad56d490f0be7387b25fb78a7623c002309d), AUDIT A2b/c (9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19), CONE_ENERGY C2, OBLIGATIONS v2/I2 inspected. M2 is independently accepted; I2 remains a candidate lower bound and is not used. Historical raw conversation receipts not recovered. No changes to previous project or other lanes.
+
+### SC2a: exact finite evaluation of the complete resolved Bessel sector (not a truncation)
+
+Use M2's S(x)=sum_(1<=m<=x) k(m/x), k(u)=4u acos(u)-2 sqrt(1-u²), and c_b(y)=sum_(l<=y/b) mu(bl)/l². Let L_D(y) be the full M2 rational Bessel sum with b<=D<=floor(y), all positive a coprime to b, without the constant term. Insert the finite identity 1_(gcd(a,b)=1)=sum_(r|gcd(a,b))mu(r). The absolute a convergence from M2 permits this finite divisor expansion. Substituting a=rj, each sum over j equals (S(ry/b)-1)/(br), by M2, including integer x. Therefore exactly
+
+L_D(y)=sum_(b<=D) c_b(y)/b sum_(r|b) mu(r)/r [S(ry/b)-1]
+      =sum_(q<=D) [S(y/q)-1]/q sum_(r<=D/q) mu(r)c_(qr)(y)/r².
+
+This gives the actual low sector with no Bessel truncation error, by finite circular-kernel sums. The full D=floor(y) case reduces its coefficient of [S(y/q)-1] to mu(q)/q: expand c, group m=rl, and use sum_(r|m)mu(r)=1_(m=1). This recovers the exact echo h(log y)=C(y)+L_floor(y)(y), with C(y)=sum_(d<=y)mu(d)/d. This finite evaluation is a computational delta to M2, not a novel literature claim or a bound for the total echo. Independent review pending.
+
+### SC2b: executed numerical experiment
+
+Actual arithmetic mu and totient via prime sieve through 131072. Local Python/NumPy/SciPy with OPENBLAS_NUM_THREADS=1, exit 0, no CI/native replay. Direct h, exact-form finite L_D (floating evaluation), and independently truncated Bessel series compared. Ten full-group tests (five integer plus five offset endpoints) maximum echo difference 4.340278136893971e-15, max coefficient difference 5.551115123125783e-16; fail-on-error tolerances 1e-9 and 1e-13.
+
+Bessel comparison rows y, D, finite L_D, absolute errors at numerator truncation J=32768 and 131072:
+```
+64 4 -0.03108579145043678 0.00014085499557932313 7.043768577184514e-05
+64.375 4 0.006790103542867357 3.916752907250076e-08 9.674521827748861e-09
+256 6 -0.022572749765609204 6.952329775295613e-05 3.4766542917948756e-05
+256.375 6 -0.006751005762638577 1.694486614824825e-08 4.298582086635638e-09
+1024 10 -0.00687773917058824 3.53015738995717e-05 1.7652859665024875e-05
+1024.375 10 0.002656397153797617 6.522616544536036e-09 1.5516138178982286e-09
+```
+Integer endpoints show slower convergence. These are numerical differences, not certified Bessel error bounds. The finite reduction bypasses the infinite sum.
+
+For six dyadic-scale windows [Y,2Y], D=floor(Y^(1/3)), use two independent stratified samples of 128 log-uniform radii each (seed 20261201). Define high Q=h-L_D-C, joint R=C+Q=h-L_D. For each replicate average squared values over its 128 radii (uniform in T), multiply by Y. Report mean across two replicates and absolute replicate difference. Corr is the uncentered normalized inner product <C,Q>/(||C||||Q||), not Pearson correlation. Ratio is ||R||²/(||C||²+||Q||²), the latter denominator exactly the expected energy under an independent symmetric relative sign (0/pi phase) control; no probabilistic assumption on arithmetic, no simulated sign-flip trials needed for that expectation. Actual Q is inferred by subtracting the exact low and constant sectors from direct h, not an independent high-harmonic sum. Columns: Y,D, mean [Y E(h²),Y E(L²),Y E(C²),Y E(Q²),Y E(R²),corr,ratio], replicate abs differences in same order.
+```
+64 4 [0.0808898672509531,0.03499905821657533,0.02255222548812931,0.11004391531005764,0.0477326495091077,-0.8517729744756267,0.3599659342310716] [0.007471703977819336,0.00439954283262451,0.0002887535938347098,0.0017606606345277193,0.001399158472050667,0.005740539093293862,0.0049883741768809164]
+256 6 [0.10485584046854213,0.04903796836909903,0.01667069139881697,0.09640513938174303,0.04692754037320644,-0.8247797883825567,0.4152503199977878] [0.00017036422427381404,0.0008299941084171439,0.0013121329215662683,0.003730724166364441,0.00034866924042981084,0.018825108621584707,0.02160247015683303]
+1024 10 [0.1222304610430372,0.0533907611204666,0.019692127208846208,0.13975479120617762,0.0798680049602748,-0.7585784381774481,0.5007552836803817] [0.02423665363420345,0.01109072623491722,0.0004962159803288853,0.005018067097564111,0.0056660948624990964,0.014969304314640497,0.021334711622792824]
+4096 16 [0.12505560615849187,0.0540487358944153,0.014589624268599657,0.10479531221107108,0.0655276788240684,-0.688640215240315,0.5489173195537078] [0.002654476004652101,0.009184594230100346,0.0005105118953090057,0.002232025845201255,0.000673029388167129,0.00708134293317586,0.0069723794447918985]
+16384 25 [0.13539258389333575,0.06640847769610839,0.025358843814312707,0.1500065786350709,0.07966119485211935,-0.7757248509153083,0.4543451637897833] [0.0284140613269927,0.0027228428793610315,0.0008225473265027691,0.002247927078840972,0.002085835234160671,0.023408135637803418,0.019849354463098934]
+65536 40 [0.12042067476638502,0.054786919032487336,0.018131741644816575,0.12555646495812955,0.07865756013633407,-0.6816377913473923,0.5472026011454293] [8.959332759193861e-05,0.006082767269455648,0.0006190866077504902,0.020883162981594622,0.011967804949724464,0.041884943793044194,0.006119149712661809]
+```
+The normalized inner product is negative in every window; joint energy is 36–55% of the sign-control expectation. Thus dropping the cross term loses measured cancellation. But finite data do not bound the coherent joint remainder at arbitrarily large Y. Replicate differences are a numerical sampling diagnostic, not rigorous confidence intervals; no asymptotic fit. The prior golden/non-golden experiment remains separate; no golden claim in this circular-kernel calculation.
+
+### Exact executed code (copy fenced block to rh_spiral_m2.py; run OPENBLAS_NUM_THREADS=1 python rh_spiral_m2.py)
+```python
+import numpy as np
+from scipy.special import j0,j1
+from math import gcd, isqrt
+N=131072
+mu=np.ones(N+1,dtype=np.int64); mu[0]=0
+phi=np.arange(N+1,dtype=np.int64)
+for p in range(2,N+1):
+    if phi[p]==p:
+        phi[p::p]-=phi[p::p]//p
+        mu[p::p]*=-1
+        if p*p<=N: mu[p*p::p*p]=0
+M=np.zeros(N+1); M[1:]=np.cumsum(mu[1:]/np.arange(1,N+1))
+n=np.arange(1,N+1,dtype=float); a=phi[1:]/n
+
+def k(u):
+    return 4*u*np.arccos(u)-2*np.sqrt(np.maximum(0,1-u*u))
+def S(x):
+    return np.sum(k(n[:int(x)]/x))
+def echo(y):
+    return np.dot(a[:int(y)],k(n[:int(y)]/y))
+def coeff(y,D):
+    m=int(y)
+    return np.array([np.dot(mu[b:m+1:b],1/n[:m//b]**2) for b in range(1,D+1)])
+def low(y,D):
+    c=coeff(y,D)
+    # Mobius inclusion-exclusion, exactly summing all Bessel harmonics
+    v=np.array([S(y/q)-1 for q in range(1,D+1)])
+    z=np.zeros(D)
+    for r in range(1,D+1):
+        if mu[r]:
+            q=np.arange(1,D//r+1)
+            z[q-1]+=mu[r]*c[q*r-1]/(q*r*r)
+    return np.dot(z,v),z
+
+def wave(y,D,J):
+    aa=np.arange(1,J+1,dtype=np.int64); c=coeff(y,D); total=0.
+    for b in range(1,D+1):
+        if not c[b-1]: continue
+        v=aa[np.gcd(aa,b)==1].astype(float); z=2*np.pi*v*y/b
+        total+=c[b-1]*np.sum(j1(z)/(v*b)-(1-j0(z))/(np.pi*y*v*v))
+    return total
+
+def main():
+    err=0.; ce=0.
+    for y in [8,8.375,17,17.375,64,64.375,128,128.375,256,256.375]:
+        m=int(y); l,z=low(y,m)
+        err=max(err,abs(echo(y)-M[m]-l)); ce=max(ce,np.max(np.abs(z-mu[1:m+1]/n[:m])))
+    assert err<1e-9 and ce<1e-13
+    print('full-group echo error, coefficient error',err,ce)
+    for y in [64,64.375,256,256.375,1024,1024.375]:
+        D=int(y**(1/3)+1e-12); l,_=low(y,D)
+        e1=abs(wave(y,D,32768)-l);e2=abs(wave(y,D,131072)-l)
+        assert max(e1,e2)<0.005
+        print('wave',y,D,l,e1,e2)
+    rng=np.random.default_rng(20261201)
+    for Y in [64,256,1024,4096,16384,65536]:
+        D=int(Y**(1/3)+1e-12); P=128
+        reps=[]
+        for _ in range(2):
+            ys=Y*np.exp(np.log(2)*(np.arange(P)+rng.random(P))/P)
+            rows=[]
+            for y in ys:
+                h=echo(y); l,_=low(y,D); c=M[int(y)]; high=h-l-c; joint=h-l
+                rows.append([h,l,c,high,joint])
+            r=np.array(rows); e=np.mean(r*r,axis=0); reps.append(np.r_[Y*e, np.mean(r[:,2]*r[:,3])/np.sqrt(e[2]*e[3]),e[4]/(e[2]+e[3])])
+        rr=np.array(reps)
+        print('window',Y,D,'mean',np.mean(rr,axis=0).tolist(),'rep_diff',np.abs(rr[0]-rr[1]).tolist())
+if __name__=='__main__':main()
+```
+
+RESUME HERE: use SC2a to test the actual joint remainder at D=floor(sqrt(Y)) and the C2 mesoscopic averaging receiver on matched log-uniform sampling, measuring whether the mean level or local fluctuations dominate. G1 remains open; preserve cross term, no standalone Mertens route, no physical identification or RH claim.
