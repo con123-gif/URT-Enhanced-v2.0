@@ -176,3 +176,112 @@ Exit 0; NumPy trapz deprecation warning only. 12 exact finite spacing cases, 4 d
 
 ## RESUME HERE — supersedes A3 next action
 G1 remains OPEN. A4 localizes the actual rational-wave echo to high denominators b>sqrt(Y) plus the joint nonoscillatory term; the low sector already meets the desired local rate up to log factors. A5 shows precisely why generic frequency resolution cannot pay the remainder. Single next question for this lane: exploit exact signed c_b(y) correlations along close rational pairs (nonzero cross determinant small), without assuming RH, and check whether an arithmetic identity cancels the coherent contribution jointly with the constant sector. Coordinate with Cone Energy; manager owns BOARD and integration owns manuscript. Do not claim independent RH proof or change earlier research.
+
+
+## A6 — 2026-12-01: exact frozen-horizon echo and determinant-localized coherent interactions
+
+Status: new analytic derivation, independent audit pending; G1 OPEN. Preflight AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M3 c55a1461494105c544e0d5850dfa3a6c0ef0eae2, own A4/A5 c2c841127f0f616a7a7e32bd1ab058fe0b920ab6, C2 25fb19da05c2f663ab73dde13131d3d24ea7bcf9, OBLIGATIONS I2 586eeadae509eb834f3b5cdd0c851b4d07623205, AUDIT A2 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19, CERTIFICATION C3 37707bcb79c98aaba841cce7428c4108bd7bebfe and SC2 212473e87b13ef8ddd4c8c639e1398794c6f1c8b. Read relevant recovered prior-conversation summary via BOARD and current conversation, not full historical receipts. This is the M3 determinant-neighbor handoff, not another spacing or increment estimate. Use C2's joint high-original-divisor receiver, whose constant and high wave parts are kept together exactly. No physical premise, random phases, RH, old project/workflow/gate edits, or literature novelty claim.
+
+### A6a. Freeze the horizon, including inactive divisors and the zero frequency
+
+Let Y>=16, D=floor(sqrt(Y)), 0<L<=sqrt(D), N=ceil(2Y+L), and v in [Y,2Y+L]. Let S(x)=sum_{m<=x} k(m/x) with S(x)=0 for x<1. Write M_N=sum_{d<=N}mu(d)/d and U_{D,N}=sum_{D<d<=N}mu(d); these are finite coefficient sums inside one identity, not standalone research targets. The C2 receiver is exactly
+ R_D(v)=sum_{d<=D}mu(d)/d + sum_{D<d<=N}mu(d)S(v/d)/d.
+Extend M2's Poisson formula to all d<=N (it already holds for all x>0, even x<1). Set
+ C_b= sum_{D<bl<=N} mu(bl)/l^2,
+ P_{a,b}(v)=J1(2pi a v/b)/(ab)+J0(2pi a v/b)/(pi v a^2).
+Then the exact frozen-horizon identity is
+ R_D(v)=M_N - zeta(2) U_{D,N}/(pi v) + sum_{b<=N} C_b sum_{a>=1,(a,b)=1} P_{a,b}(v).       (A6.1)
+Proof: the constant +1 in every high-divisor S contributes to M_N; its nonoscillatory -1/(pi j^2 v/d) term gives the displayed U term after summing j. Reduce j/d=a/b, retaining the original divisor condition D<bl<=N. All sums over j are absolutely convergent for this finite horizon. Divisors d>v are not discarded in the expanded form: their entire S(v/d), including +1 and all harmonics, is exactly zero. Thus coefficients are truly fixed on the averaging window; replacing the moving original cutoff by a frozen one in ONLY the oscillatory sector would be wrong. For b>D, C_b=c_b(N); for b<=D its omitted initial l terms matter, and |C_b|<=C min(1,b/D).
+
+Define bar P_{a,b}(y)=L^-1 int_0^L P_{a,b}(y+r) dr, y in [Y,2Y]. Average A6.1 as written, with the zero sector M_N-zeta(2)U_{D,N}L^-1 log((y+L)/y)/pi. This is the actual C2 averaged receiver, not a surrogate or a truncated asymptotic. Bessel fixed-order bounds (DLMF 10.17.3) and v/b>=1/3 imply
+ |bar P_{a,b}| <= C/(sqrt(Y) sqrt(b) a^(3/2)).
+For the J0 term use sqrt(b)/(Y^(3/2)a^(5/2)) and b<=3Y. Hence the sum over a is absolutely convergent uniformly for finite N.
+
+### A6b. Every bounded determinant band is already paid at critical scale
+
+Use norm/inner product for dy/y on [Y,2Y]. For integer 1<=K<=D/2, consider the contribution Q_K to the exact squared norm of the averaged oscillatory HIGH REDUCED-DENOMINATOR sector b>D, from distinct reduced modes (a,b),(a',b') with
+ 0<|k|=|ab'-a'b|<=K.
+It includes the actual real signed product C_b C_b' and the true Bessel inner product, not an exponential approximation. Then
+ |Q_K| <= C K log(2N/D)/Y.                                      (A6.2)
+In fact this bound holds for the sum of ABSOLUTE values of these cross terms. The diagonal in the same sector costs O(log(2N/D)/Y).
+
+Proof: orient unordered pairs by b' >= b (break ties arbitrarily). Write w(a,b)=b^(-1/2)a^(-3/2). For fixed (a,b), fixed nonzero signed k, and b'>=b, the determinant relation determines a'=(ab'-k)/b and puts b' in ONE residue class modulo b because gcd(a,b)=1. For b' in [jb,(j+1)b), j>=1, at most one integer b' is admissible. Since K<=D/2 and b>D, a' >= ab'/(2b), so w(a',b') <= C w(a,b) j^(-2). Summing j gives at most C w(a,b) for each signed k, without using any cancellation. Extra restrictions gcd(a',b')=1 or b'<=N only decrease the bound. Now sum over signed k and original (a,b), use |C_b|<=zeta(2), the pointwise Bessel bound and int_Y^(2Y)dy/y=log 2. The remaining sum of w(a,b)^2 is <= zeta(3) sum_{D<b<=N}1/b <= C log(2N/D). Account for both orientations. This proves A6.2, including all numerator ranges. No spacing logarithm or fixed numerator cutoff is needed.
+
+Consequences: all determinant bands of polylogarithmic width in Y are harmless at the target Y^(-1+eps) energy scale; they include the closest distinct rational frequencies. The large coherent block identified in A5 is NOT caused by a finite set of determinants. For b,b' both comparable to B and a,a' comparable to A, a frequency gap <=1/Y is equivalent to |k|<=bb'/Y, of order B^2/Y. At B comparable to Y that allows order Y distinct determinants. Thus a proof of cancellation for each fixed k without uniform growing-k control would not finish G1. Interference with zero frequency and with low denominators is not included in A6.2, and the estimate does not bound the whole high sector.
+
+### A6c. A genuine signed saving for the macroscopic reduced-denominator sector
+
+For fixed 0<eta<1 and J>0, and Y large enough that eta Y>D, define
+ B_eta(v)=sum_{eta Y<=b<=N} C_b sum_{a>=1,(a,b)=1} P_{a,b}(v).
+Then unconditionally
+ sup_{Y<=v<=2Y+L}|B_eta(v)| <<_{eta,J} (log Y)^(-J).            (A6.3)
+The same bound holds for its mesoscopic average. This improves the crude O_eta(1) bound for the actual high rational waves where separations can be much smaller than 1/Y; it is only a logarithmic saving, not RH-scale.
+
+Proof: invoke Davenport's classical unconditional estimate sup_theta |sum_{n<=x}mu(n) exp(2pi i theta n)| <<_M x(log x)^(-M) for every M>0. Precise external source: Schinzel Hypothesis on average and rational points, Lemma 3.2, https://doi.org/10.1007/s00222-022-01153-6 ; this states Davenport's estimate, not RH. For b>=eta Y, l<=N/(eta Y)<=3/eta is bounded. For fixed a,l, mu(bl)=mu(l)mu(b)1_{gcd(b,l)=1}; combining gcd(a,b)=1 gives a periodic indicator mod al. Expand this indicator in its finite Fourier series; each coefficient has modulus <=1, so the sum of absolute Fourier coefficients <=al. Therefore every prefix sum over eta Y<=b<=x<=N of C_b 1_{gcd(a,b)=1} is <<_{eta,M} a Y (log Y)^(-M), by expanding l and applying Davenport to intervals (prefix differences) with the endpoints truncated by D<bl<=N. All nonempty endpoint intervals lie within [eta Y,3Y], so the constants are uniform.
+
+For v in the stated window extend P_{a,b}(v) to real b in [eta Y,N]. The elementary bounds |J0|,|J1|,|J0'|,|J1'|<=C on the positive real axis, from the integer-order Fourier integrals, imply |P|<=C_eta/(Ya) and |partial_b P|<=C_eta/Y^2 for a>=1: differentiate 2pi a v/b, whose derivative is O_eta(a/Y). Hence the total variation plus endpoint size is O_eta(1/Y) for each a. Abel partial summation gives contribution for a fixed a <<_{eta,M} a(log Y)^(-M). For a<=A, sum to get O_eta(A^2(log Y)^(-M)). For a>A use the A6a absolute bound and sum b to get O(A^(-1/2)). Choose A=ceil((log Y)^(2J+2)), M>5J+6. This proves A6.3. There is no cancellation assumption on near-neighbor products, no fitted parameters, and no implication about the intermediate b/Y->0 regime or the joint zero sector. The constants depend on eta,J and are not asserted effective. Do not infer a fixed power saving from arbitrary log powers.
+
+### Executed checks (local Python 3; exact finite coefficient arithmetic; floating kernel controls)
+
+The following actual code enumerates determinant neighbors by modular inverse and checks the ENTIRE signed weighted pair dictionary against direct brute force; the rational proxy weight 1/(ab a'b') is for exact coefficient testing only, not a Bessel inner product or evidence of asymptotic signed cancellation. It also verifies the finite inverse of C_b for the frozen high-original-divisor rectangle and evaluates the full frozen receiver via the equivalent finite S sum (no truncated Bessel series). Includes integer endpoints and inactive divisors.
+```python
+from fractions import Fraction as F
+from math import gcd,isqrt,acos,sqrt
+Nmax=96
+mu=[1]*(Nmax+1);mu[0]=0
+prime=[True]*(Nmax+1)
+for p in range(2,Nmax+1):
+ if prime[p]:
+  for n in range(p,Nmax+1,p):
+   mu[n]*=-1
+   if n>p: prime[n]=False
+  for n in range(p*p,Nmax+1,p*p):mu[n]=0
+def coeff(b,D,N):return sum((F(mu[b*l],l*l) for l in range(D//b+1,N//b+1)),F(0))
+for D,N,J,K in [(4,24,6,2),(8,40,9,4),(12,64,12,6),(20,96,14,10)]:
+ c={b:coeff(b,D,N) for b in range(D+1,N+1)}
+ modes=[(b,a) for b in c for a in range(1,J+1) if gcd(a,b)==1]
+ brute={}; enum={}
+ for i,(b,a) in enumerate(modes):
+  for bp,ap in modes[i+1:]:
+   k=a*bp-ap*b
+   if 0<abs(k)<=K: brute[(b,a,bp,ap)]=c[b]*c[bp]/(a*b*ap*bp)
+ for b,a in modes:
+  inv=pow(a,-1,b)
+  for k in list(range(-K,0))+list(range(1,K+1)):
+   bp=b+(k*inv-b)%b
+   for bp in range(bp,N+1,b):
+    ap=(a*bp-k)//b
+    if 1<=ap<=J and gcd(ap,bp)==1 and (bp,ap)>(b,a):enum[(b,a,bp,ap)]=c[b]*c[bp]/(a*b*ap*bp)
+ assert brute==enum
+ pos=sum(v>0 for v in brute.values()); neg=sum(v<0 for v in brute.values()); zero=sum(v==0 for v in brute.values())
+ signed=sum(brute.values(),F(0)); unsigned=sum(map(abs,brute.values()),F(0))
+ print('determinant',D,N,J,K,len(modes),len(brute),pos,neg,zero,float(signed),float(unsigned))
+def S(x):
+ return sum(4*(m/x)*acos(m/x)-2*sqrt(max(0,1-(m/x)**2)) for m in range(1,int(x)+1))
+for D,N in [(4,24),(8,40),(12,64),(20,96)]:
+ c=[F(0)]+[coeff(b,D,N) for b in range(1,N+1)]
+ z=[F(0)]+[sum((F(mu[r],q*r*r)*c[q*r] for r in range(1,N//q+1)),F(0)) for q in range(1,N+1)]
+ assert all(z[q]==(F(mu[q],q) if q>D else 0) for q in range(1,N+1))
+ err=0.
+ for y in [N/3,N/2,N/2+.125, N-1, N]:
+  direct=sum(mu[d]/d for d in range(1,D+1))+sum(mu[d]/d*S(y/d) for d in range(D+1,int(y)+1))
+  frozen=sum(mu[d]/d for d in range(1,N+1))+sum(float(z[q])*(S(y/q)-1) for q in range(1,N+1))
+  err=max(err,abs(direct-frozen))
+ assert err<1e-12
+ print('frozen',D,N,'inverse',N,'max_error',err)
+```
+Actual stdout, exit 0:
+```
+determinant 4 24 6 2 76 140 36 38 66 -0.04334305492707345 0.16812612001206156
+determinant 8 40 9 4 185 573 123 160 290 -0.029740905673213035 0.14146027802945635
+determinant 12 64 12 6 389 1787 417 448 922 -0.016853188045608713 0.15586216994620974
+determinant 20 96 14 10 667 4822 1097 1285 2440 -0.01836535446707189 0.1601479858620127
+frozen 4 24 inverse 24 max_error 3.122502256758253e-17
+frozen 8 40 inverse 40 max_error 1.3877787807814457e-17
+frozen 12 64 inverse 64 max_error 6.938893903907228e-18
+frozen 20 96 inverse 96 max_error 6.938893903907228e-18
+```
+7322 exact unordered determinant-pair coefficient comparisons, 224 exact inverse checks, 20 floating frozen-receiver evaluations. The observed negative signed rational proxy sums are not true energy estimates. No CI or Lean run; no independent audit yet.
+
+## RESUME HERE — cycle 3
+G1 OPEN. A6.1 freezes all coefficients without losing the joint nonoscillatory term, A6.2 pays narrow determinant bands at the required energy scale, and A6.3 gives a real signed logarithmic saving for macroscopic denominators using Davenport, not a power bound. Single next question: use the fixed-horizon A6.1 to derive a signed grouped determinant estimate uniform for the growing coherence band |k|<=bb'/Y, including its interaction with the explicit zero-frequency receiver; aim to improve the log-power saving to power scale or identify a specific indispensable arithmetic correlation. No more generic spacing or bounded-determinant tests. Coordinate with Cone Energy and Exact Certification; manager owns BOARD and integration owns manuscript. No prior research or protected workflow edited.
