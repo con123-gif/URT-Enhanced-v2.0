@@ -106,3 +106,60 @@ No uniform pointwise prime interval bound is required to apply this inequality, 
 ## RESUME HERE — cycle 2 supersedes prior next action
 
 S5 gives a uniform deterministic signed subtraction and S6–S7 quantify its useful and impossible regimes. Request independent audit of S5 endpoints and S7 Stieltjes/Minkowski transfer. The remaining prime-pair term E is not controlled at intermediate resolution. Single next mathematical action: insert a smooth log-window version of S7 into the actual I1 convolution with its signed receiver h, derive the scale-resolved error of that insertion (especially the high-resolution atomic part), and determine whether any part is payable from unconditional short-interval estimates without separately bounding h by the desired RH decay. If the receiver cannot be controlled independently, record the exact obstruction rather than introducing another criterion. Do not duplicate M2's Bessel frequency grouping, the computation lane, or any old translation task.
+
+
+## Cycle 3 — 2026-12-01: scale-adaptive prime residual insertion with a paid atomic error
+
+Status: exact analytic derivation, independent audit pending. AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, prior owned S1–S7 9d03488b621bdc0cf6fc84fcbd94f5e4dda44e71, manager M2 BOARD 809fdef2bc5a986ea7bffa681c156f68173a9b8a, integration OBLIGATIONS v2 586eeadae509eb834f3b5cdd0c851b4d07623205, LOG_TIME L6 725310e62cf487ae377e5d290b7b3725ae052018, ZERO_EXCLUSION Z4 329db348c1c9ae87e37e0dddceccbb7f9eaa6d62, SCATTERING S2 516b5fc00511ee3507e535e3731a21d30f3c1eed and CONE_ENERGY C2 25fb19da05c2f663ab73dde13131d3d24ea7bcf9 read. I1 and the boundary norm are audited per integration ledger. Prior conversation summaries retained; raw historical spiral receipts still not recovered. No claim of literature novelty or numerical execution. The new delta uses the signed prime forcing in physical log-time cells with varying resolution, not Z4's global Fourier cutoff, L6's commutator expansion, or the other lane's Bessel decomposition.
+
+### S8. Exact receiver norm for signed finite forcing
+
+Extend h by zero at negative time. Use audited |H(it)|²=1/(1+t²), Fourier convention exp(-itu), Plancherel dt/(2pi). For any compactly supported real finite signed measure mu, the convolution h*mu exists in L² and
+  ||h*mu||²_2 = (1/2) int int exp(-|u-v|) dmu(u)dmu(v).   (S8a)
+Indeed the Fourier transform is H(it) muhat(t), and the elementary inverse transform of (1+t²)^(-1) is exp(-|u|)/2. Fubini is justified by the integrability of the multiplier and finite total variation. The prime-pair, prime-continuum and continuum-continuum terms all retain their signs. If mu=sum_j mu_j in ordered disjoint time shells, the exact energy is
+  sum_j ||h*mu_j||²_2 + sum_(j<k) [int exp(u)dmu_j(u)] [int exp(-v)dmu_k(v)].  (S8b)
+Thus global cross-shell energy has rank-one factorization; a prefix sum evaluates its cross-shell part in linear time in the number of shells once their two moments are supplied. No O(N) general proof-discovery or local future-norm claim.
+
+If additionally mu(R)=0, let V(u)=mu((−infinity,u]); V is compactly supported and in L², and mu=V' distributionally. Then the same calculation gives the exact identity
+  ||h*mu||²_2 = ||V||²_2 - ||h*V||²_2 <= ||V||²_2.       (S8c)
+This follows from t²/(1+t²)=1−1/(1+t²). It permits a paid signed small-scale error WITHOUT estimating the receiver h by the target future decay.
+
+### S9. Adaptive box averaging at the actual critical-scale accuracy
+
+Use the audited I1 identity u h(u)=h*dM(u), where
+  dM(u)=(1-e^(-u))dR(u)+g(u)du,  dR=d psi(e^u)-e^u du,
+  g(u)=e^(-u)(2-1/(1+e^(-u))) for u>=0.
+For T>=2 let L=2T, restrict dM to [0,L], and partition that compact interval into disjoint shells I_j=[j,j+1) intersected with [0,L], assigning any last endpoint to the final shell (a singleton shell if L is integer is also allowed). Denote the restrictions by mu_j. All statements below hold for either convention. Define delta_j=exp(-T-j-2), b_delta(v)=delta^(-1) 1_{[-delta/2,delta/2]}(v), and the finite signed averaged forcing
+  m_T(v)=sum_j (b_(delta_j)*mu_j)(v).
+It is an ordinary compactly supported density, with no random phase model; the box windows average the SIGNED forcing, not the prime atoms alone.
+
+For each j the difference mu_j-b_(delta_j)*mu_j has total mass zero and primitive V_j=P_(delta_j)*mu_j, where P_delta is the primitive of delta_0-b_delta. Explicitly P_delta(v)=-(v+delta/2)/delta for -delta/2<v<0, and P_delta(v)=(delta/2-v)/delta for 0<v<delta/2, zero outside (endpoint values immaterial). Direct integration gives
+  ||P_delta||_1=delta/4, ||P_delta||²_2=delta/12.
+The atomic part of mu_j consists of weights (1-1/n)Lambda(n) at log n. Distinct integers in a shell have log separation >=exp(-(j+1)), since log(n/m)>=(n-m)/n. Therefore the translates of P_(delta_j) at the actual prime-power atoms have disjoint interiors. Their squared primitive norm is EXACTLY
+  (delta_j/12) sum_(log n in I_j) (1-1/n)² Lambda(n)²
+  <= C delta_j (j+1)e^j.
+The last inequality follows from Lambda(n)<=j+1 and the unconditional Chebyshev/PNT upper bound psi(e^(j+1))<=C e^j. It is not an estimate of prime-pair cancellation. The continuous density of mu_j equals 1-e^u+g(u) restricted to I_j and has squared L² norm <=C e^(2j); Young's inequality gives squared primitive norm <= C delta_j² e^(2j). Keep both parts in V_j, using (a+b)²<=2a²+2b² only for this already small smoothing error:
+  ||V_j||²_2 <= C [(j+1)e^(-T)+e^(-2T)].
+The supports of the V_j are the shells extended by delta_j/2 at each end; their overlap multiplicity is at most three (including a possible singleton). Thus
+  ||sum_j V_j||²_2 <= 3 sum_j ||V_j||²_2 <= C T² e^(-T).
+Apply S8c to the *joint* finite measure difference dM|_[0,L]−m_T(v)dv. Causality makes the unsmoothed convolution equal u h(u) on [T,2T], so
+  **int_T^(2T) |h(u) − (h*m_T)(u)/u|² du <= C e^(-T).**    (S9)
+The constant is independent of T; choices of the resolutions use only the integer-spacing bound and the target error exponent, not data fitting, a hypothesized zero-free strip, or a bound on h's future tail. Although the averaging can leak slightly outside [0,L], S8c applies globally to the difference and pays that leakage as well. Compared with a uniform cell width exp(-3T), the varying widths are much coarser in the early shells and automatically track the shrinking prime-log spacings. This is a direct time-domain alternative to Z4's paid truncation error, not a second independent proof of RH. It proves an approximation at the exact no-epsilon energy rate even though the approximated output itself need not decay at that rate.
+
+### S10. Explicit signed short-interval interface and the remaining obstruction
+
+For each shell let r_j=dR|_(I_j), M_(j,r)(v)=r_j((v,v+r]), J_j(r)=int |M_(j,r)(v)|² dv. These definitions are S7 with an arbitrary unit-length log shell, including its final clipped endpoint. For almost all v,
+  delta_j (b_(delta_j)*mu_j)(v+delta_j/2)
+   = a(v+delta_j) M_(j,delta_j)(v)
+     - int_0^(delta_j) a'(v+r) M_(j,r)(v) dr
+     + int_(v,v+delta_j] 1_(I_j)(u) g(u)du,
+where a(u)=1-e^(-u). This follows by Stieltjes integration by parts with the clipped measure, valid even if the box straddles a shell edge. Every nonzero M_(j,r) has v+r>=j, so |a|<=1 and |a'|<=e^(-j) at the respective endpoints. Hence
+  ||b_(delta_j)*mu_j||_2 <= delta_j^(-1) [sqrt(J_j(delta_j)) + e^(-j) int_0^(delta_j) sqrt(J_j(r))dr] + C e^(-j).
+The exact convolution formula retains the signed residual before the receiver. The displayed triangle estimate is only a bound for a single averaged forcing shell; it is not asserted small. At these resolutions atoms are individually resolved. Indeed for the atomic part alone the norm of its box density squared is delta_j^(-1) sum weights², so independent absolute/Young bounds are inappropriate. S9 pays the ERROR of smoothing, not the magnitude of the resolved forcing.
+
+S8 gives an exact global Gram for the averaged density too. But applying its global bound to [T,2T] cannot by itself pay the remaining estimate: for the unsmoothed finite forcing with L>=4, causality implies its global energy is >= int_0^(log 2) |u K(u)|²du>0, a fixed positive constant (n=1 alone there, K(u)~2sqrt(2u)). S9's proof actually gives global squared output error O(T² e^(-T)), so the averaged forcing's global energy is bounded away from zero as well for sufficiently large T. Dividing a global estimate by T² cannot reach exponential decay merely by improving its constant. This is a specific failure of a global-norm shortcut, not a no-go for all receiver methods. On late windows the phase of H, which drops out of S8, must be retained.
+
+For each epsilon>0, the remaining G1 task in this representation is to bound int_T^(2T) |(h*m_T)(u)/u|² du by O_epsilon(exp(-(1-epsilon)T)) with signs and shell interactions intact; then S9 and dyadic summation transfer it to the full tail. This is an explicit finite approximation error estimate, NOT a claim that the remaining inequality has been proved. No new zero criterion, physical gauge law, or golden-ratio hierarchy asserted.
+
+## RESUME HERE — cycle 3
+S8 exact global signed cross-shell energy, S9 scale-adaptive time-domain atomic smoothing error, and S10 clipped prime residual interface are ready for independent audit. Request review of endpoint conventions, disjoint primitive supports, shell overlap and the causal truncation. Next single mathematical action: test the L² norm of the actual late-window projection of the averaged forcing against S8b's rank-one cross-shell decomposition, keeping the scattering phase; find a signed estimate for cross-shell leakage or an exact obstruction. Do not repeat Fourier truncation Z4, Bessel grouping M2, or global all-pass lower bounds. G1 remains open; no old project, peer file, protected workflow, physical gate or schedule changed.
