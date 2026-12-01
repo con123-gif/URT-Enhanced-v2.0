@@ -163,3 +163,91 @@ For each epsilon>0, the remaining G1 task in this representation is to bound int
 
 ## RESUME HERE — cycle 3
 S8 exact global signed cross-shell energy, S9 scale-adaptive time-domain atomic smoothing error, and S10 clipped prime residual interface are ready for independent audit. Request review of endpoint conventions, disjoint primitive supports, shell overlap and the causal truncation. Next single mathematical action: test the L² norm of the actual late-window projection of the averaged forcing against S8b's rank-one cross-shell decomposition, keeping the scattering phase; find a signed estimate for cross-shell leakage or an exact obstruction. Do not repeat Fourier truncation Z4, Bessel grouping M2, or global all-pass lower bounds. G1 remains open; no old project, peer file, protected workflow, physical gate or schedule changed.
+
+
+## Cycle 4 — 2026-12-01: nonlocal signed pair, endpoint leakage, and the forced resonance cancellation
+
+Status: analytic derivations, independent audit pending; G1 OPEN. Preflight AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, prior S8–S10 8fcffb3976ce3136505401cd759c97c932b81, BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819, SCATTERING S3 a945611a5bb2cf519d01a7e85d72836c35af5e20, LOG_TIME 24ead718da1bb4ae91ca6f51cdc7c9e620b68022, ZERO_EXCLUSION Z6 a0b1ca78af5a5e4e26de6c15ddc682f04a5081d9, AUDIT A3 8e07b34d40dd984a8df160e6c61a469cacec464a, and integration I3 read. Prior summaries retained; raw historical receipts not newly recovered. M4 kernel properties used conditionally on audit, with the endpoint bound proved below directly from its explicit convolution. No old project, peer file, workflow, registry, gate or schedule changes. No numerical or CI execution claimed; no literature novelty asserted.
+
+### S11. Actual nonlocal signed pair: the finite observation interval retains a boundary phase term
+
+Use the audited I1 forcing dM and S8a. Let a=log(3/2), mu_A=dM|_[0,a], mu_B=dM|_[T,T+1] for T>=2. Put F_i=h*mu_i. These are actual disjoint early and distant prime/continuum inputs, not independently randomized phases. All integrals below involve finite signed measures. For t<T, F_B(t)=0 by causality. For L>=T define C_L=int_L^infinity F_A(t)F_B(t)dt (real h). Then
+
+  int_T^L F_A(t)F_B(t)dt = (1/2) A_+ B_- - C_L,       (S11.1)
+  A_+=int exp(u)dmu_A(u), B_-=int exp(-v)dmu_B(v).
+
+This follows by the polarized form of S8a, since v>=u everywhere on the pair and there is no cross product before T. At any L>=T, C_L is an actual phase-sensitive double integral with kernel int_L^infinity h(t-u)h(t-v)dt. Fubini follows from the global L² norm of translated h and finite total variation. No factorization of that truncated kernel follows from the full autocorrelation.
+
+The early interval has no prime powers. Writing z=e^u, the signed forcing density with respect to du is c(u)=1-z+2/z-1/(z+1), so
+
+  A_+ = [z-z²/2+2 log z-log(z+1)]_(z=1)^(3/2) >0.
+
+Positivity also follows from c(u)>0 on this interval. The late signed moment is explicitly B_-=int_[T,T+1] exp(-v)(1-exp(-v))dR(v)+int_T^(T+1)exp(-v)g(v)dv. If eta_T=sup_(T-1<=v<=T+1)|R(v)| exp(-v), Stieltjes integration by parts (use R(T-) for a possible endpoint atom) gives |B_-|<=C(eta_T+exp(-2T)). For the endpoint left limit use v approaching T from below in the supremum. Indeed the boundary multiplier is O(exp(-v)) and its derivative is O(exp(-v)); the continuous remainder is O(exp(-2T)). Classical PNT gives eta_T=o(1), and the usual quantitative PNT only pays a subexponential bound in T here, not the required exponent. This estimate is on the actual signed moment; no assumption on prime-pair statistics.
+
+For the energy with division by observation time, set J(x)=int_x^infinity F_A F_B. Absolute continuity and integration by parts give exactly
+
+  int_T^L F_A(t)F_B(t)/t² dt
+     = A_+ B_-/(2T²) - J(L)/L² - 2 int_T^L J(x)/x³ dx.       (S11.2)
+
+Thus replacing the finite-window cross term by its rank-one global value would omit two terms. The phase-dependent contributions are necessary; the following section pays an actual portion without presuming that the whole pair is small.
+
+### S12. Paid nonlocal cross interaction with a growing terminal prime block
+
+Let L=2T, T>=2, 1<=r<=exp(T/2), and delta=-log(1-r exp(-L)). Let mu_B be the actual terminal input dM|_(L-delta,L] and let mu_P=dM|_[0,L-delta]. Assign the common endpoint only to mu_P. Put F_B=h*mu_B, F_P=h*mu_P. The late strip corresponds exactly to integers in (exp(L)-r, exp(L)] together with their signed continuous background. Distinct from a moving near-arrival strip, this is ONE fixed block and its cross interaction with ALL earlier times. Causality gives F_B(t)=0 for t<=L-delta (h(0)=0).
+
+For the whole interval [L-delta,L], receiver lags are <=delta<log 2, so h(v)=K(v) and |h(v)|<=C sqrt(v) there. The elementary cusp estimate follows either from K's displayed integral or audited k(e^-v); for K, use |(1-2u)e^-u|<=C and (1-e^-2(v-u))^-1/2<=C(v-u)^-1/2 for v<=log 2. There are at most r+1 actual integers in the strip, each atomic weight <=L, and the signed continuous variation is O(r) by the explicit density in z. Hence TV(mu_B)<=C L(r+1), and delta<=2r exp(-L). Without any bound on h at large positive lag,
+
+  ||F_B||_(L²[T,L]) <= C delta TV(mu_B)
+                     <= C L r(r+1) exp(-L).               (S12.1)
+
+Indeed |F_B(t)|<=C sqrt(delta) TV(mu_B) on a set of length delta. In particular ||F_B/t||_(L²[T,L])<=C r(r+1) exp(-2T). I1 and causality give F_P/t+F_B/t=h on [T,L], even at the cutoff atoms by continuity. Use audited ||h||²_2=1/2. Therefore, retaining signs in the exact identity,
+
+  int_T^L |h(t)|²dt - int_T^L |F_P(t)/t|²dt
+     = 2 int_T^L F_P(t)F_B(t)/t²dt + int_T^L |F_B(t)/t|²dt,
+
+and
+
+  |2 int_T^L F_P F_B/t²| + int_T^L |F_B/t|²
+      <= C r(r+1) exp(-2T) <= C exp(-T).                 (S12.2)
+
+Proof: ||F_P/t||<=||h||+||F_B/t||, then Cauchy–Schwarz. This pays the specific nonlocal cross of the last radius block with the entire past, not just the last block's diagonal energy. No large-delay estimate or RH was assumed; this is a removal of a demonstrably small term only, not an upper bound on the remaining F_P. S9 can be used on the unsmoothed representation without changing this paid accuracy.
+
+### S13. M4 coherent scalar removes an even wider fixed terminal block
+
+Use M4's actual w supported on [0,b], b=log 2, with all derivatives flat at b and ||w^(m)||_infty<=A^(m+1)(m!)². For completeness the derivative estimate follows directly from its convolution of uniforms of lengths l_j=b/(zeta(2) j²): differentiate the first m factors distributionally, leave factor m+1 as a bounded density, then convolve with the remaining probability law. This gives (1/l_(m+1))*prod_(j<=m)(2/l_j), bounded as stated with fixed A; regularity follows from the bounds in all orders. Taylor with integral remainder at b gives, for 0<x<=b and any m>=1,
+
+  |w(b-x)| <= A^(m+1)m! x^m.
+
+Choose m=floor(1/(2Ax)) for sufficiently small x, using m!<=m^m. Then sup_(0<=x<=delta)|w(b-x)|<=C exp(-c/delta) for some fixed c>0. These constants derive from the explicit kernel, not arithmetic fitting.
+
+Now set Y=exp(T), L=T+b, delta=T^(-2) (T sufficiently large), and split dM at L-delta just as in S12. By Chebyshev's upper bound for psi and explicit continuum density, TV(mu_B)<=C exp(L), independently of short-interval estimates. Again F_B vanishes before L-delta, and |F_B|<=C sqrt(delta) TV(mu_B). Therefore the actual scalar U(Y) differs from the scalar formed with F_P(t)/t instead of h(t) by at most
+
+  |int_0^b w(u) F_B(T+u)/(T+u)du|
+    <= C exp(L) delta^(3/2) exp(-c/delta)/T
+    = O_N(Y^(-N)) for every fixed N>0.                    (S13)
+
+This excises the entire last radius strip (2Y exp(-T^-2),2Y] of width asymptotic to 2Y/(log Y)², including its coherent interaction with all earlier inputs, in the linear M4 test. It is much wider than S12 because the observation weight is flat, not because prime correlations were estimated. This is a distinct time-domain truncation of the same actual feedback, not a new RH criterion. The bounds on the remaining signed earlier contributions are still unpaid.
+
+### S14. Why the early shell cannot be paid independently; explicit cancellation between the early and complementary resonances
+
+For the same real early input mu_A from S11 put M_A(s)=int_0^a exp(-su)c(u)du, entire. We show M_A(s)!=0 for every -1/2<=Re s<=0 (all imaginary parts), so a method that attempts to dispose of this fixed early shell by a separate exponential late-time bound encounters the full off-line-pole obstruction.
+
+Write sigma=Re s and f(u)=exp(-sigma u)c(u). For 1<=z<=3/2, c(u)>=1-3/2+4/3-1/2=1/3>0 and c(u)<=3/2 since c'(u)=-z-2/z+z/(z+1)^2 <= -1-4/3+1/4< -2. Thus f'(u)=exp(-sigma u)(c'(u)-sigma c(u))<0 on [0,a]. If t=Im s>0, integration by parts gives
+
+  t int_0^a f(u)sin(tu)du
+    = f(a)(1-cos(ta)) + int_0^a (-f'(u))(1-cos(tu))du >0.
+
+For t<0 take conjugation; for t=0 the real integral is positive. Therefore M_A has no zeros in the stated strip. The argument uses a real signed density of the actual forcing (positive in this interval), not an artificial control input.
+
+By Laplace transformation on Re s>1 and meromorphic continuation, F_A has transform H(s)M_A(s). At a candidate off-line zero rho with Re rho>1/2, s0=rho-1 lies in -1/2<Re s0<0. Audited I1/S1 imply H has a pole there of multiplicity m, and M_A cannot cancel it. A bound int_T^(2T) |F_A(t)/t|²dt=O_epsilon(exp(-(1-epsilon)T)) for every epsilon>0 would imply analyticity of the Laplace transform of F_A throughout Re s>-1/2: apply Cauchy–Schwarz on dyadic time intervals with the extra t factor, choosing epsilon sufficiently small for any compact subset, and sum the exponentially decaying bounds. Hence one cannot assert this separate early-shell estimate independently of excluding off-line zeros. This is an obstruction to the proposed shellwise triangle argument, not a second proof queue or an assertion that the estimate is false. M4's coherent smoothing of the UNDIVIDED F_A also preserves its poles, since W(s) is nonvanishing on this strip and the finite initial correction is entire.
+
+There is an exact signed resonance cancellation with the complementary actual forcing. Let F_C=h*(dM restricted to (a,infinity)), locally causal; its Laplace transform is -H'(s)-H(s)M_A(s) on Re s>1 by I1. This relation continues meromorphically, NOT by treating a divergent Euler sum as convergent at s0. If the pole at s0 is simple and H(s)=c_-1/(s-s0)+analytic, then
+
+  Res_(s0) (H M_A) = c_-1 M_A(s0),
+  Res_(s0) (-H' - H M_A) = -c_-1 M_A(s0).
+
+The nonzero simple-pole coefficients cancel exactly between the fixed early continuum and the complementary signed prime/continuum history, leaving the double pole c_-1/(s-s0)^2 of -H'. For multiple zeros, write H=sum_(j=-m)^infty c_j(s-s0)^j; the same coefficient identity holds for the residues (which need not be nonzero), and the leading order m+1 pole of -H' remains. This identifies a real signed interaction that a separated-shell norm destroys. It does NOT cancel the leading growing mode or establish RH, and no independent convergence of a prime spiral at s0 has been asserted.
+
+## RESUME HERE — cycle 4
+
+S11 gives the exact late-window phase term for a fixed early and distant actual forcing pair. S12 pays its terminal-block variant jointly with the entire past at the target exponential energy rate; S13 pays a substantially wider block in M4's actual coherent scalar; S14 shows the separate fixed-early-shell decay estimate cannot be granted from local bounds and derives exact cancellation of the simple-pole coefficients across its complement. Request independent audit of S12 cutoff/TV, S13 Taylor-flat bound and S14 monotone sine argument and transform scope. G1 remains OPEN: the complementary earlier feedback has the leading unresolved resonance. Next single action: use S11's endpoint covariance formula on the remaining middle delay range, attempting cancellation of the residual phase term before norms; if this fails, compute the actual M4 kernel applied to two consecutive nonlocal signed prime shells and isolate their shared coefficient. Do not repeat separate near-arrival estimates, spectral equivalences, global rank-one bounds, or standalone Mertens. No CI/native claim or physical identification.
