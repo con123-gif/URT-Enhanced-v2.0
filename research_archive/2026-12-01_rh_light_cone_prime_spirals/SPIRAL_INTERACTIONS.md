@@ -575,3 +575,94 @@ Measured results, all completed cases. Relative error is complex |B/g-P|/|P|, no
 The full local conservative dynamics reproduce the weak-response factor channel as coupling decreases (complex errors 16.7%, 3.78%, .925% at successive halvings). The four-sign observable obeys B(-g)=-B(g) exactly for this model: ψ→-ψ together with g→-g leaves H invariant including g² quartic term, and swaps (u,v) with (-u,-v). Thus smooth dependence at fixed T gives B/g=P+O(g²), consistent with the measured error ratios, not a new arithmetic law. Refinement changes the factor amplitude by ~1.8%. At g=.01 the factor coherent response is enhanced versus matched-bandwidth controls, but the closest nonfactor's coherent amplitude is 7.32 times larger and total output occupation 53.5 times larger despite worse detuning. Overlap dominates the specific factor selection; weak-response kinematic bias alone does not guarantee actual factor-selective energy transfer. This is a counterexample to universal factor dominance in this finite model, not a decisive falsification of the physical RH hypothesis. It also is not a statistical replication of PSI2's all-output AUC. No physical calibration of offset, laboratory data, large-cutoff conclusion, prime statistics or zeta modes established. No substantial physical discovery requiring user notification.
 
 RESUME HERE: P1 OPEN. Next single action: test a physically specified offset mechanism (e.g. local conservative auxiliary pump field with independently calibrated eigenfrequency) that fixes the sum-frequency reference without inserting the Weyl constant. If no independent calibration is derivable, label this reference-dependent trap route conditional; no more generic finite response sweeps. For a direct audit of PSI3, execute nonfactor h=.025 at g=.01 with tighter tolerance, or compare phase-cycled result against actual measured detuning-matched controls at larger cutoff, without treating mismatched detuning as an intrinsic arithmetic effect. Manager should consolidate PSI2/PSI3 together; prior arithmetic, prior quantum graph report, BOARD ownership and protected workflows unchanged.
+
+
+## Physics PSI4 — 2026-12-01: autonomous condensate reference, stability and coupling dependence
+
+Status: OPEN physical identification; exact reference inequality and executed finite-model diagnostic. Manager P-M5 BOARD blob 3520c09cd7f586845a98c8ce035ad5ca864e4c39 specifically requests physical calibration of the cubic reference. Read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c, BOARD and PSI3 blob 43e413f779e34158f3d529a968840d294cb0e2b4. No other lane files edited. Earlier discussions available through supplied context and owned notes, not separately recovered. Related literature: Gleisberg et al., New J Phys 15 (2013) 023037, https://doi.org/10.1088/1367-2630/15/2/023037, and https://arxiv.org/abs/2202.08092. These encode the target integer in a drive frequency; no novelty is claimed for log-spectrum factor resonance. Our test instead uses an autonomous stationary reference and actual excitation frequencies.
+
+### Physical model and exact obstruction
+
+Replace the arbitrary energy offset in PSI2/3 by a condensate of the SAME scalar field. Dimensionless local Gross-Pitaevskii Hamiltonian H=integral (|psi'|²/2+V|psi|²+g|psi|⁴/2)dx, V=log(1+x²)/2 on half-line with Dirichlet wall. Physical E0=hbar²/(m l0²), time unit hbar/E0, dimensionless coupling g=g_1D N_particles/(E0 l0); field norm 1. Both H and norm conserved by autonomous i psi_t=L psi+g|psi|²psi. No number-changing term or prime-dependent coupling. Real stationary solution psi=e^(-i mu t)u, ||u||=1, (L+g u²)u=mu u. Multiplication by u and integration gives EXACT mu=<u,Lu>+g integral u⁴. Thus every repulsive stationary state has mu>=E1, independent of finite numerical approximation (also exact for projected model). Merely changing energy zero shifts both E and mu by the same amount and cannot tune a resonance.
+
+In co-rotating coordinates psi=e^(-i mu t)(u+eta), expand H-mu||psi||². Cubic term is g integral u(eta+eta*)|eta|², so a cubic conversion arises naturally with condensate as the physical reference. The quadratic terms require actual Bogoliubov frequencies, NOT just E_j-mu: block generator [[A,B],[-B,-A]], A=L-mu+2g u², B=g u². Positive-frequency eigenmodes paired with negative ones, zero mode from U(1) phase; linear stability requires real excitation eigenvalues, and constrained energy Hessian positive is a sufficient local test in finite truncation. The Weyl constant Cw=log(sqrt(2pi))=.9189385332 is below computed E1=.9769989520 (finite-grid comparison, not continuum enclosure). Hence repulsion cannot directly realize this reference in the tested trap; attraction can lower mu but also changes excitation frequencies and spatial overlaps. No physical principle specifying g or identifying mu=Cw has been obtained.
+
+### Executed experiment (local CPU, exit 0)
+
+Use N=48 eigenmodes of independently quantized trap; no primes in dynamics. Fixed readout c=4..32, input 2<=a<=b<c. Label excitations by ascending positive BdG frequency with condensate index 1 assigned zero; no claim of adiabatic mode tracking beyond this ordering. Measure absolute sum-frequency detuning. Factor hit = minimum detuning input has ab=c, among 20 composite outputs. AUC = fraction of composite/prime output comparisons where composite has lower minimum detuning (ties half, tolerance 1e-10). This is a kinematic spectroscopy measure, NOT transition probability, and not PSI2's overlap-weighted AUC. Preselected PSI3 pairs (2,16)->32 and (3,11)->32 also measured. Compare same local equations for V=x/2 and x²/2, plus 32 sorted uniform random spectra matched to log ground-transition bandwidth. Random spectra are readout nulls, not physical traps. No fitted constants: g values are a diagnostic grid, not universal values. Reproduction (executed /tmp/psi4.py; only formatting and comments compressed):
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal,eigvals
+from scipy.optimize import root
+from itertools import combinations_with_replacement
+N=48; C=32; Cw=.5*np.log(2*np.pi)
+def build(h,L,kind):
+    x=np.arange(1,round(L/h))*h
+    V={'log':.5*np.log1p(x*x),'linear':.5*x,'harmonic':.5*x*x}[kind]
+    E,Q=eigh_tridiagonal(1/h**2+V,np.full(len(x)-1,-.5/h**2),select='i',select_range=(0,N-1))
+    Q*=np.where(Q[np.argmax(abs(Q),axis=0),np.arange(N)]<0,-1.,1.)
+    F=Q/np.sqrt(h)
+    assert np.max(abs(h*F.T@F-np.eye(N)))<1e-9
+    return E,F
+def stat(E,F,h,g):
+    def fun(z):
+        a=z[:-1]; mu=z[-1]; u=F@a
+        return np.r_[(E-mu)*a+g*h*F.T@(u**3),np.dot(a,a)-1]
+    def jac(z):
+        a=z[:-1]; mu=z[-1]; u=F@a
+        J=np.empty((N+1,N+1));J[:-1,:-1]=np.diag(E-mu)+3*g*h*F.T@(F*u[:,None]**2)
+        J[:-1,-1]=-a;J[-1,:-1]=2*a;J[-1,-1]=0
+        return J
+    z=np.r_[1.,np.zeros(N-1),E[0]]
+    sol=root(fun,z,jac=jac,tol=1e-11);res=np.max(abs(fun(sol.x)));assert res<1e-9
+    a=sol.x[:-1];mu=sol.x[-1];u=F@a;M=h*F.T@(F*u[:,None]**2)
+    A=np.diag(E-mu)+2*g*M; B=g*M
+    K=np.block([[A,B],[-B,-A]])
+    w=eigvals(K); assert max(abs(w.imag))<1e-6
+    pos=np.sort(w.real[w.real>1e-6]);assert len(pos)==N-1
+    assert abs(mu-(np.dot(E,a*a)+g*h*np.sum(u**4)))<1e-9
+    if g>=0: assert mu>=E[0]-1e-10
+    _,_,vh=np.linalg.svd(a[None,:],full_matrices=True);P=vh[1:].T
+    stability=min(np.linalg.eigvalsh(P.T@(A+B)@P)[0],np.linalg.eigvalsh(P.T@(A-B)@P)[0])
+    assert stability>0
+    return mu,np.r_[0.,pos],res,stability,max(abs(w.imag))
+def metrics(w):
+    scores=[]; flags=[]; hits=[]
+    for c in range(4,C+1):
+        pairs=np.array(list(combinations_with_replacement(range(2,c),2)));a,b=pairs.T
+        d=abs(w[a-1]+w[b-1]-w[c-1]);fac=a*b==c
+        scores.append(min(d));flags.append(fac.any())
+        if fac.any(): hits.append(fac[np.argmin(d)])
+    scores=np.array(scores);flags=np.array(flags)
+    delta=scores[~flags,None]-scores[flags][None,:]
+    auc=np.mean(delta>1e-10)+.5*np.mean(abs(delta)<=1e-10)
+    return sum(hits),len(hits),auc,w[1]+w[15]-w[31],w[2]+w[10]-w[31]
+for kind,h,L in [('log',.05,160),('log',.025,160),('log',.025,200),('linear',.025,40),('harmonic',.025,24)]:
+    E,F=build(h,L,kind);print('grid',kind,h,L,'E1',E[0])
+    if kind=='log': print('stipulated Weyl',metrics(E-Cw))
+    gs=[-.5,-.2,0.,.2,.5,1.] if kind=='log' else [0.,.5]
+    for g in gs:
+        mu,w,res,stab,imag=stat(E,F,h,g)
+        print('GP',g,'mu',mu,'metrics',metrics(w),'stationarity',res,'hess_min',stab,'imag_max',imag)
+    if kind=='log' and h==.025 and L==160:
+        rng=np.random.default_rng(20261201); rr=[]
+        for k in range(32):
+            q=np.sort(rng.uniform(size=N));w=(q-q[0])/(q[-1]-q[0])*(E[-1]-E[0]);rr.append(metrics(w)[:3])
+        print('random null mean,sd',np.mean(rr,axis=0),np.std(rr,axis=0,ddof=1))
+```
+
+Command OPENBLAS_NUM_THREADS=1 python /tmp/psi4.py exited 0. 22 stationary/BdG cases across grids/controls; all stationarity residuals <1.1e-13, orthonormality tolerance 1e-9, projected Hessian minimum positive, eigenvalue imaginary parts <1e-6. No time integration, CI or continuum eigenvalue enclosure. Results fine log h=.025,L=160:
+| g | mu | factor hits /20 | detuning AUC | factor signed detuning | nonfactor signed detuning | min tangent Hessian |
+|---:|---:|---:|---:|---:|---:|---:|
+| -.5 | .774486898 | 11 | .550000 | .028395946 | .098569125 | .660347 |
+| -.2 | .899123038 | 20 | .805556 | -.019868454 | .018245821 | .652426 |
+| 0 | .976998952 | 7 | .461111 | -.050119147 | -.030404669 | .644519 |
+| .2 | 1.050745997 | 4 | .505556 | -.078552244 | -.075202742 | .593379 |
+| .5 | 1.153964038 | 2 | .577778 | -.117904643 | -.135587617 | .524970 |
+| 1 | 1.308189440 | 2 | .572222 | -.175474026 | -.220371278 | .430335 |
+
+Stipulated Weyl baseline 20/20, AUC 1.0, detunings .007941272/.027655750. Coarse h=.05 identical hit counts, AUC changes at most .00556. L=200 fine agrees to printed precision. Linear g=0,.5 hit 0/20 both, AUC .505556,.483333; harmonic g=0,.5 hit 0/20, AUC .461111,.466667. Finite difference harmonic control splits exact ties, so AUC should not be treated as calibrated harmonic discrimination. Random null mean hits .46875/20 (SD .62136), mean AUC .523611 (SD .106059). No significance p-value, independent samples or claim of prime statistics. In particular the apparently perfect factor-hit fraction for attraction g=-.2 does not mean individual factor channels dominate, as PSI3 already falsified that inference using a different cubic model.
+
+### Manager handoff / RESUME HERE
+
+A stationary reference can be physically generated by local U(1)-conserving dynamics; the arbitrary reference has been replaced by a measurable chemical potential and actual excitation frequencies. Repulsive reference cannot equal Cw in tested discretization; the attractive case shows strong but coupling-dependent spectral arithmetic preference. This is neither an independently justified coupling nor evidence for RH as a law. Concrete spectroscopy prediction for this model: measure mu and the low BdG frequencies while varying independently measured interaction strength, then score prespecified sum-frequency detunings. At g=-.2 compare g=-.5,0,.2 and the above controls; energy scale E0 and physical units specified. Need finite-temperature, linewidth, true cubic Bogoliubov overlaps and experimental calibration for any transfer inference. Since no physical principle fixes g, the universal trap route is conditional/retire generic sweeps per P-M5. Next action: manager audit of the exact reference inequality and whether a separately specified material fixes the coupling; absent such a mechanism move to a genuinely different independently generated system on manager board, not further scanning g for best arithmetic. No new physical gate, schedule or old research changed. No user-facing notification warranted for this finite conditional model.
