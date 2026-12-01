@@ -78,3 +78,79 @@ Actual output: 8 kernel quadrature checks passed tolerance 1e-10. Gram entries (
 
 ## RESUME HERE
 Single next question: obtain an upper bound on the two terms in CE, using the actual arithmetic circular-segment quadrature and signed derivative, rather than absolute bounds on P,N or an eventual-sign argument (now ruled out). In particular test whether a local derivative estimate from the exact endpoint cusp plus signed arithmetic cell discrepancies can be uniform on exponentially increasing y, with no assumption on zero location. The target remains E(T)=O_epsilon(exp(-(1-epsilon)T)); no independent estimate at that rate is established. Keep the finite Gram domain and peer S1 leakage inequality; do not repeat their proof. Manager owns BOARD.md; no changes to peer or historic files. Sources: peer Z1–Z2 and S1–S2 at blob anchors above, classical Fourier Plancherel and elementary eta/Euler-product facts. This is not a physical gauge law or RH closure.
+
+
+## C2 — 2026-12-01: unconditional mesoscopic smoothing of the joint high-divisor and constant echo sector
+
+Status: analytic derivation, independent audit pending; G1 OPEN. Fresh preflight AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M2 809fdef2bc5a986ea7bffa681c156f68173a9b8a, prior C1 c457c368e7ec59c5a7a1e70e322506a230f95bd0, AUDIT A2 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19, ARITHMETIC_SPECTRUM A4/A5 c2c841127f0f616a7a7e32bd1ab058fe0b920ab6, ZERO_EXCLUSION Z4 329db348c1c9ae87e37e0dddceccbb7f9eaa6d62, SCATTERING S2 516b5fc00511ee3507e535e3731a21d30f3c1eed, OBLIGATIONS I1 0aaf8b0fcc5c9be232ed42750d742e473c32727b read. M2 and A4 accepted in scope by A2; A2c's resolved energy is not a total echo bound. Z4 and S2 offer other paid localization remainders; this delta instead treats translations in the radius variable y=exp(T), not Fourier time or resonance heights. Earlier recovered conversations are represented in BOARD/C1, raw historical receipts remain unavailable. No physical interpretation, old project change, or claim of literature novelty.
+
+### C2a. Keep the constant sector inside a continuous receiver
+
+Set S(x)=sum_(m<=x) k(m/x) for x>0, with S(x)=0 for x<1, k as in C1. For Y>=16 let 4<=D<=Y be an integer. On y>=Y the divisor identity and M2 yield the exact split
+  h(log y)=L'_D(y)+R_D(y),
+  L'_D(y)=sum_(d<=D) mu(d)/d [S(y/d)-1],
+  R_D(y)=sum_(d<=D) mu(d)/d + sum_(D<d<=y) mu(d)/d S(y/d).       (C2.1)
+Do not separate the summands of R_D for decay purposes. It contains the full nonoscillatory sector and high ORIGINAL divisor wave sector, not exactly M2's high reduced-denominator sector. The difference between these two choices is already paid: expand L'_D by M2 and reduce j/d=a/b, so its c_b is the frozen sum over l<=D/b, bounded absolutely by zeta(2). The A4 dyadic Gram proof applies verbatim with fixed coefficients rather than moving activations, giving
+  ||L'_D||_Y <= C [log(2D)/sqrt(Y) + D sqrt(log(2D))/Y + D/Y + (D/Y)^(3/2)],
+  ||f||_Y^2=Y^-1 int_Y^(2Y) |f(y)|^2 dy.
+Thus for D=floor(sqrt Y), both L'_D and M2's L_D have squared norm O(log^2 Y/Y), and their difference does too. No limit in d or discarded constants. C2.1 is useful because S(1)=0, so the high receiver is continuous at EVERY activation y=d (including those with d>D).
+
+### C2b. Cusp derivative bound and exact-scale translation estimate
+
+For x>=1 noninteger, put theta=x-floor(x) in (0,1). Differentiating the finite sum gives
+  S'(x)=x^-1 sum_(m<=x) g(m/x),
+  g(u)=-u k'(u)=-4u arccos(u)+2u^2/sqrt(1-u^2).
+Since k(1)=0 and int_0^1 k=0, integration by parts gives int_0^1 g=0. The first component of g has bounded variation on [0,1], so its sum minus x times its integral is O(1): compare each mesh cell with its right endpoint and bound the last partial cell. The second component v(u)=2u^2/sqrt(1-u^2) is increasing. Writing M=floor x, comparison with right and left rectangle sums on the complete cells bounds the error by v(M/x)+x int_(M/x)^1 v(u)du. These are at most C sqrt(x/theta) and C sqrt(x theta), respectively. Hence
+  |S'(x)| <= C x^(-1/2) (1+theta^(-1/2)).                         (C2.2)
+S is locally absolutely continuous across integer x: each k(m/x) enters continuously with an integrable square-root derivative, including x=1, and there are only finitely many terms locally. S'=0 for x<1. Thus the derivative bound can be integrated without delta terms. This is the cancellation of the continuum BEFORE bounding the derivative.
+
+For 0<r<=D/2 and D<d<=3Y put delta=r/d<=1/2. On the part of the x interval x=y/d through x+delta where S' is active, x>=Y/d and x>=1, so x^(-1/2)<=sqrt(d/Y). Let P(v)=1+{v}^(-1/2), extended 1-periodically (values at integers immaterial). Then
+  |S((y+r)/d)-S(y/d)| <= C sqrt(d/Y) int_(y/d)^(y/d+delta) P(v)dv.
+The squared integral of this last periodic primitive over one period is <= C delta^2 log(2/delta): on the arcs within delta of an integer the primitive is O(sqrt(delta)) and total length O(delta); elsewhere it is bounded by C delta (1+distance^(-1/2)), whose square integrates to C delta^2 log(2/delta). An interval of length Y/d covers at most Y/d+2 periods, and d<=3Y, so averaging in y gives
+  ||S((y+r)/d)-S(y/d)||_Y <= C r/sqrt(Y d) sqrt(log(2d/r)).
+Terms with d>3Y vanish on both windows. Multiply by 1/d, apply Minkowski to the actual finite signed sum (constant exactly cancels in the difference), and use sum_(d>D) d^(-3/2)<=C D^(-1/2). This proves the unconditional translation bound
+  ||R_D(.+r)-R_D||_Y <= C r sqrt(log(6Y/r))/sqrt(Y D).             (C2.3)
+No assumption about Moebius correlation, zero-free strips, or independence of rational phases. This pays the local fluctuation of the JOINT sector, not its absolute level.
+
+### C2c. Replace pointwise cancellation by a mesoscopic averaged receiver
+
+Set D=floor(sqrt Y), L=sqrt(D) (so L<=D/2) and A_Y R_D(y)=L^-1 int_0^L R_D(y+r)dr. By Minkowski, C2.3 and monotonicity of r sqrt(log(6Y/r)) on (0,L],
+  ||R_D-A_Y R_D||_Y^2 <= C log(2Y)/Y.                            (C2.4)
+Together with the already paid L'_D bound,
+  ||h(log .)-A_Y R_D||_Y^2 <= C log^2(2Y)/Y.                     (C2.5)
+Thus on each [Y,2Y] the total echo is approximated, at the desired critical energy scale up to logarithms, by an explicit average of its joint high-divisor and constant sector over a radius interval of length comparable to Y^(1/4). The signed receiver still has its actual arithmetic coefficients. The averaged level, not the fine cusp fluctuations, is the outstanding estimate. The logarithmic-time measure dy/y and dy/Y are equivalent with factors 1 and 1/2. A uniform bound ||A_Y R_D||_Y^2=O_eps(Y^(-1+eps)) for all sufficiently large Y would pay the root by dyadic summation (0<eps<1); none is proved. In particular C2.3 cannot bound a slowly varying coherent component or even a constant function, whose increments vanish. This is why smoothing or cusp regularity alone is insufficient.
+
+The signed average can be written without numerical quadrature if weighted by y^-2: let q(log v)=J(log v)-cv from C1. Then int_y^(y+L) h(log v)dv/v^2 = q(log(y+L))/(y+L)-q(log y)/y, from h=q'-q in logarithmic time. C1's uniform |q|<=1/2 gives only O(1/Y) for this weighted integral, corresponding to O(Y/L) for the normalized mean, not the required decay. It is invalid to infer the needed mesoscopic increment bound on q from its boundedness. No new equivalent criterion is promoted as closure.
+
+### Executed finite controls (JavaScript, local runtime, deterministic; not proof of asymptotics)
+
+The following code was actually run for Y in [256,1024,4096,16384], D=floor(sqrt Y), integer L=floor(sqrt D), 257-point grid offset by 1/8 to avoid sampling solely integers. It checks the original totient sum against C2.1 and reports shift RMS; grid energy is numerical, not a certified integral. No CI or native compilation claimed.
+
+```js
+for(const Y of [256,1024,4096,16384]){
+ const D=Math.floor(Math.sqrt(Y)),L=Math.floor(Math.sqrt(D)),N=2*Y+L;
+ const mu=new Int8Array(N+1);mu.fill(1);mu[0]=0;const prime=new Uint8Array(N+1);
+ const phi=Float64Array.from({length:N+1},(_,i)=>i);
+ for(let p=2;p<=N;p++)if(!prime[p]){for(let n=p;n<=N;n+=p){prime[n]=1;mu[n]*=-1;phi[n]-=phi[n]/p}for(let n=p*p;n<=N;n+=p*p)mu[n]=0;}
+ const k=u=>4*u*Math.acos(u)-2*Math.sqrt(Math.max(0,1-u*u));
+ const S=x=>{let s=0;for(let m=1;m<=x;m++)s+=k(m/x);return s};
+ let M=0;for(let d=1;d<=D;d++)M+=mu[d]/d;
+ const r=y=>{let s=M;for(let d=D+1;d<=y;d++)if(mu[d])s+=mu[d]/d*S(y/d);return s};
+ let err=0,energy=0,delta=0;
+ const ngrid=256;
+ for(let i=0;i<=ngrid;i++){const y=Y+(Y*i)/ngrid+0.125;const rr=r(y);let h=0,low=0;for(let n=1;n<=y;n++)h+=phi[n]/n*k(n/y);for(let d=1;d<=D;d++)if(mu[d])low+=mu[d]/d*(S(y/d)-1);err=Math.max(err,Math.abs(h-low-rr));const w=(i===0||i===ngrid)?0.5:1;energy+=w*rr*rr;const z=r(y+L)-rr;delta+=w*z*z;}
+ if(err>1e-8)throw Error("identity");
+ console.log(Y,D,L,err,Math.sqrt(energy/ngrid),Math.sqrt(delta/ngrid),Math.sqrt(delta/ngrid)*Math.sqrt(Y*D)/(L*Math.sqrt(Math.log(6*Y/L))));
+}
+```
+
+Actual rows (Y,D,L,max identity error,RMS R,shift RMS,normalized shift):
+  256 16 4 3.819945661870383e-13 0.011589623737155944 0.009218270177203015 0.060462692562632564
+  1024 32 5 3.988668770271708e-12 0.007686632957708847 0.0036591313183694505 0.04966864769978086
+  4096 64 8 2.5002507442889454e-11 0.0034151522008973017 0.001511478213463999 0.0341367222758577
+  16384 128 11 1.8291262948721965e-10 0.0019525779986942753 0.0005287456219797515 0.023077984862926084
+
+All four decomposition checks met tolerance 1e-8. No asymptotic inference from the observed ratios, no fitted constant.
+
+## RESUME HERE (C2)
+G1 remains OPEN. The fine-scale cusp sector has an unconditional critical-scale smoothing error in the actual signed echo; compare C2.5 with the manager's resolved-denominator bound and the auditor's A2c. Next single action: expand the averaged receiver A_Y R_D using exact signed cell integrals of S, retaining the constant term, and attempt a uniform bound on the resulting quadratic form (or exhibit the precise coherent block that survives the averaging). Request independent review of C2.2–C2.5. No separate Mertens route, no changes to manager or integration files, no physical gates or old workflow edits.
