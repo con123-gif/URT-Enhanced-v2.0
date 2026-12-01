@@ -93,3 +93,73 @@ For R=exp(T), T>=1, the remainder is O((1+T) exp(-T)), already at the desired RH
 
 ## RESUME HERE (S2)
 G1 remains OPEN. S2 pays the omitted-resonance energy at the target scale and gives a finite signed arithmetic projection of the exact h. Next action: attempt a cutoff-uniform bound on the retained squared projection in (S2.5), using I1's signed prime forcing and actual state orthogonality, without independently taking absolute values of the growing continued kernels or assuming a zero-free strip. If no improvement, exhibit the precise operator obstruction. Send S2 to manager/integration for independent audit; do not edit their files. All computations in this cycle were symbolic analytic derivations; no execution or independent acceptance asserted.
+
+
+## S3 — 2026-12-01: polarized scattering-state kernel and actual signed near-arrival energy
+
+Status: analytic derivation, independent audit pending, G1 OPEN. No numerical execution, CI/native receipt or literature-novelty claim. Read AGENTS and continuity (8db0201da965541e0487d6dd1271e010bdaa0972, 61459cfddab270c187cf628ed60b84749d290a0c), BOARD M3 c55a1461494105c544e0d5850dfa3a6c0ef0eae2, OBLIGATIONS I1/I2 586eeadae509eb834f3b5cdd0c851b4d07623205, MANUSCRIPT v2 692cba82391a276204133aef869ef04bec334b9e, AUDIT A2 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19, ZERO_EXCLUSION Z5 21605160506b3c2f79127156afb83c2dac757f1f, SPIRAL_INTERACTIONS S8–10 8fcffb3976ce3136505401cd759c97c932b81 and CONE_ENERGY C2 25fb19da05c2f663ab73dde13131d3d24ea7bcf9. Prior recovered conversation summaries from S1 retained; raw earlier receipts not independently retrieved. This is a vector resonance-state extension of Z5's scalar near-arrival calculation, not a duplicate claim about the scalar echo or an alternative RH criterion.
+
+### S3a. Necessary correction of S2 infinite-limit wording
+
+The finite identity S2.3 and error S2.5 remain correct, but the last sentence asserting that the infinite state sum equals E_h(T) is WRONG. From S2.1, c_R tends to g(t)=e^(-t)1_(t>=0) in L², not to zero. Thus for an enumeration by increasing resonance height with complete orbits at cutoffs,
+
+  E_h(T) = (1/2)e^(-2T) + sum_(j>=1) |p_j(T)|²,       (S3.1)
+
+where p_j= sqrt(2a_j) q_j = -<h(T+.),phi_j>. At T=0 all states vanish and E_h(0)=1/2, a direct negative control against the omitted bare term. This correction also supersedes the infinite equation in the previous user-facing S2 report. The residual is already smaller than the RH target; the unpaid retained-state bound is unchanged. Preserve S2 verbatim for provenance.
+
+### S3b. Exact state-specific signed arithmetic feedback
+
+For each j, by the S2 convolution and h_(j-1)=h_j-2a_j q_j, the Laplace transform of p_j is
+
+  P_j(s)=sqrt(2a_j) H(s)/[F_(j-1)(s)(s-z_j)]
+        =sqrt(2a_j) [B(s)/F_j(s)]/[(s+1)(s+conj z_j)].
+
+This has removable numerator-zero singularities and is nonzero on Re s>1. Log differentiation on that half-plane, with I1's actual signed measure dM, gives
+
+  t p_j(t) = (p_j*dM)(t) + int_0^t p_j(t-u) D_j(u)du,        (S3.2)
+  D_j(u)=sum_(i<j)[e^(z_i u)-e^(-conj z_i u)] + e^(z_j u).
+
+Indeed -P_j'/P_j=-H'/H+F_(j-1)'/F_(j-1)+1/(s-z_j); all Laplace transforms and convolutions converge absolutely on Re s>1 (finite j and p_j in L², dM of exponential order). The same uniqueness and continuity argument as I1 gives the identity for all t>=0. Each removed occurrence of a numerator zero cancels exactly one unit of its residue in -H'/H. This holds also for repeated zeros. The D_j correction cannot be ignored or bounded by assuming a uniform pole width.
+
+### S3c. Polarized state Gram computed WITHOUT knowing zero locations
+
+For v,w>=0 write G(v,w)=sum_(j>=1) p_j(v) conj(p_j(w)). The sum converges by (S3.1) and Cauchy–Schwarz. From q'_j=h_j-conj(z_j)q_j and the input/output equation, differentiation of q_j(v+t)conj(q_j(w+t)) gives the polarized finite energy identity after integration over t>=0:
+
+  <h(v+.),h(w+.)> - <c_R(v+.),c_R(w+.)>
+    = sum_(j<=m(R)) p_j(v) conj(p_j(w)).
+
+The endpoint at infinity vanishes by the same stable-convolution L² argument as S2.2. Since c_R tends to g in L², the second term tends to e^(-(v+w))/2. The real h has exact autocorrelation e^(-|v-w|)/2, since |H(it)|²=1/(1+t²) and Fourier inversion of this integrable rational function is elementary. Let m=min(v,w), d=|v-w|. Subtract the initial integral of this autocorrelation to obtain
+
+  G(v,w) = (1/2)e^(-d)(1-e^(-2m)) - int_0^m h(u)h(u+d)du.    (S3.3)
+
+The formula is order-independent for the full state vector. No assumption about actual zero widths, zero simplicity, or random phases. For 0<=v,w<=ell<log 2, h(u)=K(u)=k(e^-u), with k(x)=4x arccos x-2 sqrt(1-x²). The expansion K(u)=2 sqrt(2u)+O(u^(3/2)) follows by Taylor expansion. Consequently uniformly on this small square,
+
+  G(v,w)=min(v,w)+O(ell²).                                  (S3.4)
+
+Also G(t,t)=E_h(t)-e^(-2t)/2 <= (1-e^(-2t))/2 <= t for all t>=0; thus p(t)=(p_j(t)) is bounded in ell² by sqrt(t). S3.3 implies norm continuity of p (or use translations continuous in L²), legitimizing Bochner integration against finite signed measures. The min kernel is the familiar covariance of Brownian increments, but here it is an exact leading deterministic state interaction, NOT a stochastic model or physical identification.
+
+### S3d. Pay the same actual near-arrival prime forcing in the retained state receiver
+
+Fix 0<r<=1. For y>=3 put t=log y, and define the vector source in the actual state feedback (S3.2)
+
+  V_r(t)=int_(log(y-r),log y] p(t-u)dM(u).
+
+For any finite retained state set (in particular S2.5's height cutoff, which may vary with t), its corresponding vector of contributions is the coordinate projection of V_r. This is an exact part of the dM term of S3.2; the D_j term and the complementary dM interval are not included. Under z=e^u, the signed measure is atom weights A_n=(1-1/n)Lambda(n) and negative continuum density c(z)=1-1/(z+1)-2/z², as derived in I1 and Z5. On this interval t-u=log(y/z)=(y-z)/y+O_r(y^-2), uniformly. By (S3.4) the full squared vector source is the double signed measure integral with kernel min(y-z,y-z')/y plus error O_r((log y)^2/y²). The error follows from the total variation on this already short interval O_r(log y), not a variation estimate on all dM. Since c(z)=1+O(1/y), replacing it by 1 in this short-interval double integral costs at most the same error. There is at most one integer n in (y-r,y] except irrelevant endpoints. If present set x=y-n and A=A_n; if absent interpret A*x terms as zero. Integrating the min kernel exactly yields
+
+  ||V_r(log y)||² = (1/y)[A² x -2A(rx-x²/2) + r³/3]
+                    + O_r((log y)^2/y²).                    (S3.5)
+
+In particular the atom and continuum interact with a negative cross term in this SAME state vector; no separate asymptotic for an unrelated receiver. The quadratic bracket is nonnegative, as also seen by writing the min kernel as int_0^r 1_(v>=l)1_(w>=l)dl.
+
+Define J_j(Y)=int_Y^(2Y) dy/[y²(log y)^j], j=1,2. Integrate (S3.5) divided by (log y)^2 with dy/y. On each atom cell y=n+x, x in [0,r], replace y^-2(log y)^-2 by n^-2(log n)^-2, and 1-1/n by 1, with O_r(Y^-1) relative errors. Boundary cells and the uniform Gram error contribute O_r(Y^-2). The squared atomic integral is (r²/2) sum_(Y<=n<2Y) Lambda(n)^2/[n²(log n)^2] up to these errors; the cross is -(2r³/3) sum Lambda(n)/[n²(log n)^2]; the continuum square is (r³/3) J_2(Y). Use unconditional quantitative PNT exactly as in Z5: psi(x)=x+O(x exp(-c sqrt(log x))), remove prime powers (their squared total weight O(sqrt(x)log³ x)), and partial summation against w(x)=x^-2(log x)^-2 or log(x)w(x). Thus the squared-weight sum is J_1(Y)+o(J_2(Y)), the linear-weight sum J_2(Y)+o(J_2(Y)). Source checked: Johnston–Yang, J. Math. Anal. Appl. 527 (2023), 127460, DOI 10.1016/j.jmaa.2023.127460, https://arxiv.org/abs/2204.01980; abstract gives a stronger explicit bound for psi sufficient here.
+
+Hence the full resonance-state near-arrival forcing has the two-term law
+
+  int_Y^(2Y) ||V_r(log y)/log y||² dy/y
+      = (r²/2) J_1(Y) - (r³/3) J_2(Y) + o_r(J_2(Y)).          (S3.6)
+
+Its leading term is r²/(4 Y log Y). This differs from the scalar echo Z5 coefficients and is unconditional under the classical inputs of S1/S2/I1; it concerns the actual arithmetic prime-power weights in the actual scattering states. For every finite retained projection, the left side with V_r projected is <= the full vector integral, so this part of the retained state feedback is paid at O_r(e^(-T)/T) after dyadic summation for t>=T. No dependence on the number of retained states. Cross terms with the unpaid complement are not assumed zero; the triangle inequality in the full vector L² norm permits subtraction of this already-small contribution. A more general near-arrival width r(y)=(log y)^A, fixed A>=0, has ||V_r(log y)|| <= C (r+1) log y sqrt(r/y) for y large by G(t,t)<=t and the integer count <=r+1, paying O_A((1+T)^(3A)e^(-T)) after division and dyadic summation. This bound needs neither prime pair estimates nor a fixed cutoff. It does not pay logarithmic delays of fixed positive width.
+
+### RESUME HERE (S3)
+
+S2 infinite formula corrected; finite S2 remainder intact. G1 OPEN. Request independent audit of S3.1–6, especially the polarized identity and signed cross constants. The paid piece is a near-arrival contribution to the actual state feedback, not the total state energy. Next action: combine the explicit D_j corrections in (S3.2) with the complementary signed dM forcing before bounding their retained vector projection; seek a uniform estimate on one specified nonlocal delay block. Do not invoke orthogonality alone, independent forcing variation over long windows, or an assumed resonance strip. No old project, shared board, peer files, gates, protected workflows, or schedules changed.
