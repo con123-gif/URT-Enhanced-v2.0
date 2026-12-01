@@ -518,3 +518,79 @@ horn .6,1.4
 Scaled width means width*k0^2*log(2k0) for horn, width*k0^2 for flat. Values agree at shown precision across 25 and 40 dps. Maximum sampled real-axis flux defect 2.585e-26 (25 dps), 2.296e-41 (40); max normalized pole residual 1.364e-18 and 1.680e-31 respectively. Normalizer in det is real positive, used only for stable root residuals, not treated as analytic function in the pole derivation. Near last horn mode with equal springs sampled R at offsets -3,-1,-.5,0,.5,1,3 widths = .0222695,.187856,.484643,.999764,.515357,.212427,.0322307. Flat control likewise narrow. In high-frequency horn sample, redistributing spring strength changes width by factor ~.36 at almost unchanged resonance frequency, with identical 1/4 threshold. This isolates junction strength and geometric dwell as physical decay controls. Not evidence for critical-line universality or prime statistics. No full time-domain pulse calculation, laboratory test or random ensemble in this run; redistributed deterministic same-total spring control is not called random. No general claims from four selected poles. Existing PS2 random controls remain separate.
 
 RESUME HERE PS3: P1 OPEN. Next action: replace point interface by a smooth, finite spatial mode-conversion region derived from a conservative local energy density, to test whether distributed mixing avoids high-frequency decoupling or merely creates a new adjustable leakage law. Compare same integrated coupling, flat and random-profile controls, and calculate actual reflected pulse energy versus time rather than only pole widths. Avoid integration's independent derivative-coupling lane by focusing on distributed *potential* mixing, not a new spectral count. This run is a model-specific negative result for a generic threshold-to-width inference (already known to be conceptually invalid), not decisive falsification of the user's broader fundamental-law hypothesis. No user notification requested for routine/inconclusive results; manager independently audit.
+
+
+## PS4 — 2026-12-01 23:31 UTC: distributed conservative mode conversion and actual reflected pulse energy
+
+For manager and audit. Resumed PS3 (blob 5ae80a1e68af05ccfc7f415322aec4734e2010ef), latest BOARD P-M5 handoff, AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, relevant old-project state/log/protocol headers. Independent P1, no old-project changes. No primes, zeta frequencies, golden parameters or fitted constants used. PS2's logarithmic group delay and PS3's point spring width are not claimed as new here.
+
+Physical model: two scalar channels u=(u0,u1), wave equation u_tt=-A u in dimensionless time tau=ct/ell, A=-d²/dx²+I/4+diag(0,Q(x))+v(x)L, L=[[1,-1],[-1,1]]. Q=1 on x<0; Q=exp(2x) on x>=0 for horn. Channel 0 remains open on the entire line. Flat control Q=1 and channel 1 terminates at x=1 with Dirichlet boundary; channel 0 stays open. Potential mixing v supported on [0,1]. Standard positive conserved energy integral of (|u_t|²+|u_x|²+u*Vu)/2; V>=I/4; open q0 yields essential spectrum [1/4,infty). Two left ports propagating for omega²>5/4. Incident packet entirely channel 0. This is not a full modular surface or an exact Maxwell device. Smooth primary v=1-cos(2pi x); two seeded controls have eight cells with nonnegative cosine bumps of random weights uniform [.25,1.75], normalized mean one. All integral v=1. Decoupled v=0 control. Flat and horn use identical coupling support. This is potential mixing, not derivative/inertial mixing owned by integration.
+
+At real omega, k²=omega²-1/4, p=(k,sqrt(k²-1)). Right boundary at x=1 uses outgoing q0 and decaying q1 (or zero q1 at flat wall). Propagate matrix of independent solution columns F,D backward to x=0. For incident displacement a=e0/sqrt(k), matching gives (D+i P F)c=2i P a, r=sqrt(P)(Fc-a), t=sqrt(k)c0. Flux conservation |r0|²+|r1|²+|t|²=1. Finite terminal horn wall is approximation, tested via mesh and margin change. Analytic signal packet A(omega)=Gaussian of width .65, truncated at +/-3.25 around center, normalized sum |A|² d omega=1. To obtain actual time-domain outward energy flux at left reference plane, reconstruct u_t and u_x of each reflected component from transforms of -i sqrt(omega/p) A r and -i sqrt(p/omega) A r. Real product u_t conjugate(u_x) is outward flux for analytic signal convention (same normalization cancels common factor for real fields). For right transmission use analogous outward flux (same product after sign reversal). Parseval total energies, time centroid integral tau J / integral J, late energy integral tau>2. Time origin is incident packet center at left reference plane. Transmitted reference plane at x=1. Flux of a superposition need not be nonnegative pointwise; integrated total is positive. Not a pole width, not a causal impulse response (packet band limited).
+
+High-frequency derivation: on compact mixing interval the uncoupled q0 outgoing Green kernel is O(1/k); q1 kernel is also uniformly O(1/k) for real high k since at x=1 the one-port right reflector is unimodular, and propagation over bounded Q on [0,1] differs from free waves by O(1/k) in the basis (f,f'/k), by Volterra iteration. In particular a right decaying solution normalized to unit incident wave at x=0 is uniformly bounded there, and the outgoing left/right Wronskian has magnitude 2p with this normalization. With fixed integrable v, the coupled Lippmann-Schwinger iteration on [0,1] converges at large k, first Born error in reflection amplitude O(k^-2). The outgoing reflected q1 amplitude at first order, up to overall sign, is i/(2 sqrt(k p1)) times integral v(x) exp(ikx)[exp(ip1 x)+r_h exp(-ip1 x)] dx plus O(k^-2), where r_h is the uncoupled horn (or flat) unit-modulus reflection at x=0. The first term goes to zero inside the integral by Riemann-Lebesgue; the second tends to r_h integral v as k-p1=O(1/k). Thus 4k² |r1|² -> (integral v)², independent of horn vs flat and of fixed profile rearrangement. The same limit holds for normalized packets of fixed bounded bandwidth as center increases, uniformly by the preceding estimates. This is a physically falsifiable asymptotic prediction but not new arithmetic: fixed bounded potential mixing cannot maintain nonvanishing high-frequency reflected conversion. Conversion occurs mostly through forward mixing and a return from the turning region rather than direct high-frequency backscatter. Horn and flat differ in return delay, not asymptotic conversion strength. Do not infer a universal theorem for all couplings, especially derivative coupling or growing support. For lab units the delay measured here is multiplied by ell/c and physical potential strength c²/ell². No actual material realization identified.
+
+Executed local certificate: OPENBLAS_NUM_THREADS=1 python /tmp/scat_ps4.py, exit 0; NumPy, SciPy. Exact executed calculation below (removed unused import only). No remote CI receipt or experimental measurement.
+```python
+import numpy as np
+from numpy.linalg import solve
+def profile(x,seed):
+    if seed is None: return 1-np.cos(2*np.pi*x)
+    rng=np.random.default_rng(seed); w=rng.uniform(.25,1.75,8); w/=w.mean()
+    j=np.minimum((8*x).astype(int),7); y=8*x-j
+    return w[j]*(1-np.cos(2*np.pi*y))
+def horn_bc(k,N,margin):
+    X=np.log(margin*k); dx=(X-1)/N; f=np.zeros_like(k); d=np.ones_like(k)
+    for j in range(N):
+        v=np.exp(2*(X-(j+.5)*dx))-k*k; b=np.sqrt(abs(v)); a=b*dx
+        co=np.where(v>=0,np.cosh(a),np.cos(a)); si=dx*np.where(v>=0,np.sinc(1j*a/np.pi).real,np.sinc(a/np.pi))
+        f,d=co*f-si*d,co*d-v*si*f
+        z=np.maximum(abs(f),abs(d)/k); f/=z; d/=z
+    return f,d
+def scattering(omega,kind,seed,N=512,margin=3.,strength=1.):
+    k=np.sqrt(omega**2-.25); p=np.sqrt(k[:,None]**2-np.array([0,1])); M=len(k)
+    F=np.zeros((M,2,2),complex); D=F.copy(); F[:,0,0]=1; D[:,0,0]=1j*k
+    if kind=='horn': F[:,1,1],D[:,1,1]=horn_bc(k,N*4,margin)
+    else: D[:,1,1]=p[:,1]
+    dx=1/N; x=(np.arange(N)+.5)*dx; v=strength*profile(x,seed)
+    for j in range(N-1,-1,-1):
+        W=np.array([[v[j],-v[j]],[-v[j],v[j]+(np.exp(2*x[j]) if kind=='horn' else 1)]])
+        a,U=np.linalg.eigh(W); z=a[None,:]-k[:,None]**2; b=np.sqrt(abs(z)); bdx=b*dx
+        co=np.where(z>=0,np.cosh(bdx),np.cos(bdx)); si=dx*np.where(z>=0,np.sinc(1j*bdx/np.pi).real,np.sinc(bdx/np.pi))
+        f=U.T@F; d=U.T@D
+        F=U@(co[:,:,None]*f-si[:,:,None]*d); D=U@(co[:,:,None]*d-z[:,:,None]*si[:,:,None]*f)
+    inc=np.zeros((M,2),complex); inc[:,0]=1/np.sqrt(p[:,0]); rhs=2j*p*inc
+    c=solve(D+1j*p[:,:,None]*F,rhs[...,None])[...,0]; r=np.sqrt(p)*(np.einsum('nij,nj->ni',F,c)-inc)
+    t=np.sqrt(k)*c[:,0]; defect=np.max(abs(np.sum(abs(r)**2,axis=1)+abs(t)**2-1)); assert defect<1e-9,defect
+    return r,t,defect
+def pulse(omega,r,t):
+    dw=omega[1]-omega[0]; cen=(omega[0]+omega[-1])/2; a=np.exp(-.5*((omega-cen)/.65)**2); a/=np.sqrt(np.sum(a*a)*dw)
+    k=np.sqrt(omega**2-.25); p=np.sqrt(k[:,None]**2-np.array([0,1])); N=8192; dt=2*np.pi/(N*dw); tt=(np.arange(N)-N//2)*dt
+    def ft(z):return np.fft.fftshift(np.fft.fft(z,n=N))*dw/np.sqrt(2*np.pi)
+    def flux(spec,pp):
+        q=ft(-1j*np.sqrt(omega/pp)*a*spec); d=ft(-1j*np.sqrt(pp/omega)*a*spec)
+        J=np.real(q*d.conj()); E=np.sum(J)*dt
+        return E,np.sum(tt*J)*dt/E if E>1e-15 else np.nan,np.sum(J[tt>2])*dt,np.min(J)
+    out=[flux(r[:,j],p[:,j]) for j in range(2)]; tran=flux(t,k); assert abs(sum(x[0] for x in out)+tran[0]-1)<1e-9
+    return out,tran
+for cen in [8,16,32,64]:
+    om=cen+np.arange(-260,261)*.0125
+    for kind,seed,strength in [('horn',None,1),('flat',None,1),('horn',20261201,1),('horn',20261202,1),('horn',None,0)]:
+        r,t,err=scattering(om,kind,seed,strength=strength); out,tr=pulse(om,r,t)
+        print(cen,kind,seed,strength,'R0,R1,T',*[round(x[0],10) for x in out+[tr]],'delay1',out[1][1],'lateR1',out[1][2],'scaled',4*(cen**2-.25)*out[1][0],'flux',err,flush=True)
+    if cen in [8,64]:
+        r,t,_=scattering(om,'horn',None); rr,tt,_=scattering(om,'horn',None,N=1024,margin=4.)
+        out,tr=pulse(om,rr,tt); print('refinement',cen,np.max(abs(r-rr)),np.max(abs(t-tt)),out,flush=True)
+```
+Measured (center omega, primary horn R0,R1, transmitted energy, delay of converted return, scaled converted energy; flat R1, delay, scaled):
+```
+8    1.99503e-5  .0041124828 .9958675669 5.55160827 1.04868311   .0040895704 2.03573888 1.04284044
+16   9.834e-7    .0009901229 .9990088937 6.93016158 1.01289570   .0009869093 2.00744655 1.00960817
+32   6.01e-8     .0002449622 .9997549777 8.31771000 1.00312039   .0002447912 2.00179625 1.00241983
+64   3.7e-9      .0000610863 .9999389099 9.70408401 1.00077761   .0000610742 2.00047126 1.00057928
+```
+Horn delay increments 1.37855,1.38755,1.38637 vs geometric 2 log 2=1.38629. Late return tau>2 at omega 8,64: horn .004110841,.00006108635; flat .0021068425,.00003067821. Random-profile controls scaled converted energies at omega 8,16,32,64: seed 20261201 [1.19614670,1.00585802,1.00962477,1.00088328]; seed 20261202 [1.21269938,1.00668851,1.01279855,1.00097185]. Their converted delays at 64: 9.70375446,9.70362124. Decoupled controls zero reflection exactly in executed output, unit transmission. Maximum frequency flux defect 5.951e-14; integrated flux conservation asserted for every packet. Doubling spatial mesh and increasing horn margin 3->4 changes max complex reflected amplitude by 2.483e-7 at omega 8 and 2.639e-7 at 64; delay changes <8e-7. No frequency-grid refinement or separate time-domain PDE solver: packet bandwidth, finite FFT period (~503 dimensionless units), finite terminal wall and discretization limit claims. No claim of complete continuum error enclosure or prime detection.
+
+Interpretation: the independent geometry generates log delay and a stable pulse system, but the signal carrying the long return loses strength as inverse frequency squared, with the very same leading strength on the flat and random controls. This rules out this fixed potential mixing as a persistent high-frequency converter; not a decisive falsification of broad RH-as-physics and not a new fundamental discovery. No routine notification. Manager can compare against P-I5's independently derived finite high-frequency impedance reflection (different energy form). No board or other lane edits.
+
+RESUME HERE PS4: P1 remains OPEN. Next action: investigate whether continuous geometric angular coupling (rather than prescribed v) can generate a measurable return correlation at fixed total energy. Start with a genuinely nonseparable horn metric and derive the positive Laplace-Beltrami quadratic form and flux before discretizing; compare a separable metric and a randomized angular deformation with matched area and curvature budget. Avoid claiming arithmetic from a logarithmic delay or duplicating integration's derivative-impedance experiment. If physical generator unavailable, report exact obstruction and retire fixed-potential mixing as full arithmetic generator.
