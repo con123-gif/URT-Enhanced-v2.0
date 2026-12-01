@@ -594,3 +594,102 @@ At small coupling the .2/.1 intensity ratios are approximately 14.9,15.6,16.3 ve
 ### Manager handoff / RESUME HERE
 
 Internal holonomy provides a physical discriminator of geometrically identical returns, but simple trace-protected channel classes remain, and distinguishability is observable-dependent. It changes amplitude/phase weights, not classical flight times; two separate traces still contribute at the same scalar frequency. No independent prime lengths or zeta modes generated. The non-Abelian effect is a standard type of holonomy interference; no claim that this is a new physical discovery, no notification. P1 OPEN. Next: test frequency-dependent *lossless* internal propagation (a common Hermitian channel delay Hamiltonian on each geometric segment, with independently selected rotations) and compute the actual matrix secular spectrum or return group delays, separating geometric length equality from dynamical time-delay splitting. Use matched commuting and zero-rotation controls; test absolute dimensionless return statistics against generic random/power-law null only after model frozen. Do not claim spectral splitting from Wilson trace alone. Prior project, board, other lanes, protected workflows and schedules unchanged.
+
+
+## Physics cycle P-G4 — 2026-12-01: dispersive channel loops, actual secular roots and a mode-count obstruction
+
+Status: exact conditional theorem for finite positive-delay lossless networks; executed numerical model and controls, no laboratory validation or CI, independent audit pending. Preflight read root AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), CONTINUITY_PROTOCOL.md (61459cfddab270c187cf628ed60b84749d290a0c), RESEARCH_STATE.md relevant recent state (6f4970ee908da100443293f993485a28a1d34382), manager BOARD.md P-M4 (0518986a9902be448477ca10f61f3b86c1d25380), ARITHMETIC_SPECTRUM.md latest controls and previous owned P-G3 (3a859437c4070aa8e693e10147a5cbf4058ed9f3). Historical physical gates/queues and workflows unchanged; latest explicit user directive supersedes their tasks for this separate lane. Full historical transcripts unavailable. No new arithmetic spectrum claimed.
+
+### Physical model and theorem
+
+Continue the specific equal-geometric-length path pair W=U² V U V², Z=U² V² U V, U=AB,V=C (P-G2 trace-equal geometric deck transformations, P-G3 internal holonomy). Build two directed closed delay-line circuits implementing the respective orders, with a common d-channel lossless mixer and delay prescription for each of A,B,C. A physical realization is a chiral guided-wave loop or an ideal network of delay lines and lossless multiports. No claim that a generic reciprocal hyperbolic manifold reduces to these separate closed loops. In each circuit the elementary transfer is D_j(omega)=exp(i omega diag(tau_j)) R_j, with R_j a fixed unitary rotation and strictly positive channel delay tau_j in seconds. Frequencies and delays in the numerical experiment are dimensionless after a freely specified common laboratory unit t0: omega=Omega_phys*t0, tau=tau_phys/t0. The physical delay is t0 times the dimensionless value. The mixers are ideal frequency-independent over the band tested; extrapolation to infinite frequency is a statement about the mathematical model, not actual mixer hardware. All delays are fixed before spectral calculation, with no zeta, prime-log, golden, or other arithmetic calibration. Both paths have three A, three B and three C traversals. Use the same segment delays and rotations in both loops.
+
+Define the Hermitian Wigner-Smith group-delay matrix Q(P)=-i P† dP/domega. Exact composition: Q(PD)=D† Q(P) D+Q(D), Q(D_j)=R_j† diag(tau_j) R_j. Thus Q(W),Q(Z) obey m I <= Q <= M I, where m=3 sum_j min_a tau_ja>0 and M=3 sum_j max_a tau_ja. Trace exactly S=3 sum_{j,a} tau_ja for both. This supplies conservation (unitary monochromatic evolution) and causality (all elementary impulse responses have positive delays); no gain or negative delays. Q eigenvalues are proper delays, not necessarily eigenphase derivatives. For an eigenphase theta of P, theta'=v†Q(P)v at simple eigenvalues, hence lies in [m,M]. At degeneracies the one-sided velocities are eigenvalues of the compressed Q and have the same bounds. Locally analytic unitary eigenphase branches exist on the real line (analytic Hermitian log on a suitable cut near each frequency, then patch); all phases advance monotonically.
+
+For d=2 the characteristic polynomials of W and Z agree at EVERY omega, even though Q matrices need not agree in spectrum. Indeed det W=det Z, and Cayley-Hamilton V²=tr(V)V-det(V)I reduces tr(W)-tr(Z) to a constant times tr(U²VU)-tr(U²UV)=0 by cyclic trace. Same conclusion for d=1. Thus secular equations det(I-W)=0 and det(I-Z)=0 have identical real roots including multiplicities; arbitrary positive internal delays of this form cannot split the resonances for two channels, even when measured proper delay times split. For commuting mixers and delays the full matrices are equal for all d.
+
+Mode-count theorem, all d: Count roots with multiplicities of det(I-P)=0 on (a,b], using phase values modulo 2pi in [0,2pi) at endpoints (avoid endpoint roots for numerical use). Since each eigenphase is monotone and total unwrapped phase change is exactly S(b-a),
+N_P((a,b]) = [S(b-a)-sum wrap(theta_l(b))+sum wrap(theta_l(a))]/(2pi).
+Consequently |N_P-S(b-a)/(2pi)|<d (nonroot endpoints). This is a deterministic bound, not a fit. The two spectra can split at d>=3 but their count difference is bounded independently of frequency. Even with arbitrarily complicated fixed finite unitary mixers, this finite directed positive-delay model has asymptotically linear frequency counting, not the omega log omega Riemann-von Mangoldt density of zeta ordinates under a constant units conversion. Nor is there a new unbounded logarithmic hierarchy of classical transit times: the group-delay intervals are bounded. This excludes this particular finite-circuit mechanism as a generator of the *full* zeta-mode spectrum; not an exclusion of infinite graphs, physically derived frequency-dependent delays, increasing number of channels or a different observable. Log-time reparameterization is not physical evidence unless independently derived. Weyl-type linear counting is familiar for compact one-dimensional wave networks; no novelty asserted. A finite-band resemblance is insufficient.
+
+### Executed experiment and controls
+
+Local Python NumPy/SciPy (OPENBLAS_NUM_THREADS=1 python /tmp/pg4.py), final run exit 0. Initial less efficient attempt timed out after three configurations, then optimized the phase-only evaluation and reran all six from the same seed. No CI, no laboratory claim. Frozen delays: base=[1.1,1.4,1.8], channel multipliers linspace(.8,1.2,d). Mixer controls: independently drawn SU(d) Haar rotations (seed 202612014); commuting diagonal rotations (same delays); identity; isotropic delays with mixed rotations. Isotropic rotations can split static boundary phases without splitting proper delays; do not attribute every resonance split to dispersion. Count roots in [.013,100] with phase-count bisection; repeat on a different partition. Record actual secular residual, unitarity, sampled Q bounds, nearest cross-spectrum gap divided by 2pi/S. Additional independent iid uniform and power-law density controls (fixed root counts, same band; 128 draws; CDF proportional to omega^p, p=1,2) score median nearest cross-spectrum distance. These controls only describe how strongly the two physically related spectra are correlated; no test of prime specificity, and no independence assumption for the actual two spectra. Random mixers are non-arithmetic model inputs, not substitutes for a native Cathedral operator.
+
+Reproduction code (same final executed algorithm):
+```python
+import numpy as np
+from scipy.optimize import linear_sum_assignment
+rng=np.random.default_rng(202612014)
+base=np.array([1.1,1.4,1.8]); start=.013; end=100.
+def haar(d):
+ z=rng.normal(size=(d,d))+1j*rng.normal(size=(d,d));q,r=np.linalg.qr(z);q=q*(np.diag(r)/abs(np.diag(r)));return q/np.exp(1j*np.angle(np.linalg.det(q))/d)
+def run(d,mode):
+ tau=base[:,None]*np.linspace(.8,1.2,d)[None,:]
+ if mode=='mixed':R=[haar(d) for _ in base]
+ elif mode=='diagonal':
+  a=rng.normal(size=(3,d));a-=a.mean(axis=1,keepdims=True);R=[np.diag(np.exp(1j*r)) for r in a]
+ elif mode=='identity':R=[np.eye(d,dtype=complex) for _ in base]
+ elif mode=='isotropic':R=[haar(d) for _ in base];tau=base[:,None]*np.ones((1,d))
+ word1=[0,1,0,1,2,0,1,2,2]; word2=[0,1,0,1,2,2,0,1,2]
+ total=3*tau.sum(); m=3*tau.min(axis=1).sum(); M=3*tau.max(axis=1).sum()
+ def paths(w,word):
+  Ds=[np.exp(1j*w*t)[:,None]*r for t,r in zip(tau,R)]
+  P=np.eye(d,dtype=complex);Q=np.zeros((d,d),complex)
+  for i in word:
+   D=Ds[i];Q=D.conj().T@Q@D+R[i].conj().T@np.diag(tau[i])@R[i];P=P@D
+  return P,Q
+ def args(w,word):
+  A,B,C=[np.exp(1j*w*t)[:,None]*r for t,r in zip(tau,R)]; U=A@B; V=C
+  P=U@U@V@U@V@V if word==word1 else U@U@V@V@U@V
+  return np.mod(np.angle(np.linalg.eigvals(P)),2*np.pi).sum()
+ def roots(word,step):
+  off=args(start,word)
+  def count(w):return int(np.rint(((w-start)*total-args(w,word)+off)/(2*np.pi)))
+  grid=np.linspace(start,end,int(np.ceil((end-start)/step))+1); counts=np.array([count(w) for w in grid]); assert np.min(np.diff(counts))>=0
+  out=[]
+  for j in np.flatnonzero(np.diff(counts)):
+   for n in range(counts[j]+1,counts[j+1]+1):
+    a,b=grid[j:j+2]
+    for _ in range(36):
+     c=(a+b)/2
+     if count(c)>=n:b=c
+     else:a=c
+    out.append((a+b)/2)
+  r=np.array(out); err=max((min(abs(np.linalg.eigvals(paths(w,word)[0])-1)) for w in r),default=0);assert err<1e-8
+  return r,counts,grid,err
+ a,c,g,e=roots(word1,.25);b,cc,gg,ee=roots(word2,.25)
+ aa,_,_,_=roots(word1,.13);bb,_,_,_=roots(word2,.13);assert max(np.max(abs(a-aa)),np.max(abs(b-bb)))<1e-8
+ defects=[]; qs=[]; bounds=[]; un=0
+ for w in np.linspace(start,end,151):
+  W,Q=paths(w,word1);Z,S=paths(w,word2);x=np.linalg.eigvals(W);y=np.linalg.eigvals(Z);ii,jj=linear_sum_assignment(abs(x[:,None]-y[None,:]));defects.append(max(abs(x[ii]-y[jj])));qs.append(max(abs(np.linalg.eigvalsh(Q)-np.linalg.eigvalsh(S))));bounds.extend([np.linalg.eigvalsh(Q)[0],np.linalg.eigvalsh(S)[0],np.linalg.eigvalsh(Q)[-1],np.linalg.eigvalsh(S)[-1]]);un=max(un,np.linalg.norm(W.conj().T@W-np.eye(d)),np.linalg.norm(Z.conj().T@Z-np.eye(d)));assert max(abs(np.trace(Q)-total),abs(np.trace(S)-total))<1e-10
+ assert min(bounds)>=m-1e-10 and max(bounds)<=M+1e-10 and un<1e-12
+ if d<=2 or mode in ['diagonal','identity']: assert max(defects)<1e-10 and len(a)==len(b) and np.max(abs(a-b))<1e-8
+ def near(a,b):return np.array([np.min(abs(b-x)) for x in a])
+ r=np.r_[near(a,b),near(b,a)]; mean_spacing=2*np.pi/total
+ print(d,mode,'count',len(a),len(b),'expected',(end-start)*total/(2*np.pi),'discrepancy',max(np.max(abs(c-(g-start)*total/(2*np.pi))),np.max(abs(cc-(gg-start)*total/(2*np.pi)))),'eig split',max(defects),'Q split',max(qs),'Q range',min(bounds),max(bounds),'unitarity',un,'root residual',max(e,ee),'nearest gap/mean',np.quantile(r/mean_spacing,[0,.5,.9,1]),flush=True)
+ if mode=='mixed' and d>=3:
+  rr=np.random.default_rng(202612015+d)
+  for p in [1.,2.]:
+   vals=[]
+   for k in range(128):
+    x=(start**p+rr.random(len(a))*(end**p-start**p))**(1/p);y=(start**p+rr.random(len(b))*(end**p-start**p))**(1/p);vals.append(np.median(np.r_[near(x,y),near(y,x)]/mean_spacing))
+   print('control',p,np.quantile(vals,[.05,.5,.95]),flush=True)
+for d,mode in [(2,'mixed'),(3,'mixed'),(4,'mixed'),(4,'diagonal'),(4,'identity'),(4,'isotropic')]:run(d,mode)
+```
+
+Executed results (rounded):
+| d/control | roots W/Z | predicted count | max count discrepancy | max eigenvalue split | max proper delay split | median nearest gap / mean spacing |
+|---|---:|---:|---:|---:|---:|---:|
+|2 mixed|411/411|410.56637|.95456|1.01e-15|.694685|0|
+|3 mixed|615/615|615.84956|1.37004|1.93012|.726995|.138019|
+|4 mixed|821/821|821.13275|1.19947|1.69605|.513612|.185710|
+|4 diagonal|821/821|821.13275|1.65637|4.58e-16|7.11e-15|0|
+|4 identity|819/819|821.13275|3.85673|4.58e-16|7.11e-15|0|
+|4 isotropic|821/821|821.13275|.99239|1.30054|1.78e-14|.464354|
+
+Max sampled unitarity residual 5.01e-15, secular residual 2.81e-11. Root lists agree on .25 and .13 partitions to tolerance 1e-8, all count monotonicity and Q bounds assertions passed. Proper delay extrema in mixed d=2 [11.59232,14.20768], d=3 [11.46562,14.15735], d=4 [11.64868,14.08037]; anisotropic commuting controls [10.32,15.48], isotropic exactly 12.9 to roundoff. Cross-spectrum nearest gap quantiles (0,.5,.9,1) for d=3 mixed [.000739387,.138019,.394103,.972080]; d=4 mixed [.000171509,.185710,.492866,1.011546]; isotropic [.209564,.464354,.716688,.716688]. For d=3 independent uniform control 5/50/95% quantiles [.322455,.347247,.374250], power density [.246574,.272849,.302434]; d=4 uniform [.323867,.349644,.374369], power density [.253973,.272533,.299561]. Smaller gaps than iid controls arise from shared circuits; no arithmetic law inferred. Numerical root count uses the analytic winding formula, and evaluates actual matrix residual at located roots; no numerical proof of the theorem.
+
+### Physical prediction and manager handoff
+
+A controlled two-polarization delay-loop experiment should observe exactly coincident resonance positions for these two orders (under ideal unitary propagation, same mixers and delay lines), yet can observe unequal proper delays through a frequency-resolved measurement of the full transfer matrix and its derivative. Three-channel loops can split resonance frequencies; four-channel isotropic control shows that phase offsets alone suffice. This distinguishes resonance spectra from dwell-time eigenvalues experimentally. All finite fixed positive-delay controls necessarily have the same slope S/(2pi) at matched total delay and channel count; no omega log omega density can emerge just from noncommutativity. This is a narrow mechanism exclusion, not a substantial new fundamental discovery or decisive falsification of RH-as-physics, hence no user notification. P1 OPEN. Retire fixed finite delay loops as a complete generator of the zeta ordinates; no further scans of their finite spectra. Next single question: can a physically independent local hierarchy of path delays produce increasing accessible channel count without programming prime labels, while retaining finite energy and causal transport? Coordinate with manager to avoid the existing tree lane: focus on continuous waveguide transverse-mode opening and conserved flux rather than branching-tree matrices. No changes outside the owned note.
