@@ -48,3 +48,55 @@ Titchmarsh, The Theory of the Riemann Zeta-Function, 2nd ed., rev. D.R. Heath-Br
 ## RESUME HERE
 
 G1 still OPEN: to obtain RH, prove int_T^(2T)|h(u)|^2 du <= C_epsilon exp(-(1-epsilon)T) for every epsilon>0 independently of zero location (dyadic summation then gives full tail). The classical contour route cannot give the required exponent without a fixed zero-free shift, which would be circular. The exact high-frequency error is paid; the unpaid contribution is the low-frequency signed arithmetic interference. Next action: derive a bounded-time, band-limited signed totient cross-term identity tied to the exact inverse h_R and estimate its off-diagonal cancellation, in coordination with CONE_ENERGY.md rather than duplicating that lane's Gram kernel. Re-use Z1-Z3; do not re-audit the same transform without a specific issue. No claim of RH closure or physical law; manager/editor own their files and audits.
+
+
+## Z4 — 2026-12-01 14:19 UTC: finite signed feedback with paid high-frequency error; improved unconditional decay
+
+Status: exact analytic derivation, independent audit pending. No numerical execution, CI, proof of RH or literature-novelty claim. Fresh AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972; BOARD M2 blob 809fdef2bc5a986ea7bffa681c156f68173a9b8a; integration I1 OBLIGATIONS blob 0aaf8b0fcc5c9be232ed42750d742e473c32727b; AUDIT blob 13ce6d7ecf85bd1a320240c77e9ff9778c75a50a read. Resume Z3 rather than repeat Z1/Z2. The assigned M2 handoff is the finite signed feedback, not the manager's Bessel estimate. No prior file altered outside this owned lane.
+
+### Z4a. Derivative spectrum and a genuinely finite convolution
+
+Let f(u)=u h(u), zero for u<0. The Z3 estimate implies f in L² and L¹ by dyadic summation/Cauchy-Schwarz, and differentiation on Re s>0 (or its limit to the boundary by dominated convergence) yields Fourier f(t)=-H'(it) with the convention of Z2. Here H is the exact xi quotient. Independently, the classical zero-free and reciprocal estimates of Z2, Stirling and the functional equation give |H(s)| <= C |t|^(-1) log² |t| on disks |s-it|<=c/log |t| at |t| sufficiently large: the factors |t|^(±c/log|t|) are bounded, and elementary Euler summation controls zeta(1-s) on this narrow strip by O(log |t|). Shrink c to stay within the reciprocal-bound region. Cauchy's derivative estimate then yields |H'(it)| <= C |t|^(-1) log³ |t|. In particular for R>=3,
+  int_(|t|>R) |H'(it)|² dt <= C R^(-1) log^6 R.  (Z4.1)
+The integral bound follows by t=Rv and finite integral of v^(-2)(1+log v)^6. This is an unconditional high-frequency estimate for the actual PRIME FORCING OUTPUT f, not merely h.
+
+Use I1's actual centered measure dM(u)=(1-e^-u)[d psi(e^u)-e^u du]+e^-u(2-1/(1+e^-u))du. Its logarithmic differentiation identity follows from the absolutely convergent Euler log derivative and digamma difference on Re s>1; the causal convolution there gives f=h*dM pointwise (I1, peer audit pending). Do not continue dM alone to a negative line.
+
+Fix T>=2, L=3T, and h_L=h 1_[0,L], M_L=M restricted to [0,L], g_L=h_L*M_L. These are finite time objects. The support of g_L is [0,2L], and g_L=f on [0,L] exactly by causality (the point at L is immaterial). Its L¹ norm is <= ||h_L||_1 |M_L|([0,L]) <= C sqrt(L)(1+L)e^L, by Z2 norm and the elementary estimate sum_(n<=e^L) Lambda(n)<=L e^L; no PNT or cancellation assumption is used for the localization error only.
+
+Choose once any real even smooth cutoff chi supported in [-2,2], equal to 1 on [-1,1], 0<=chi<=1. Let P_R be the Fourier multiplier chi(t/R). Its kernel k_R(v)=(R/2pi)int chi(t)e^(iRtv)dt obeys |k_R(v)|<=C_N R(1+R|v|)^(-N) for each integer N>=1 by repeated integration by parts. The choice is a proof device, not a fitted physical parameter. Define the entirely finite signed feedback spectrum
+  A_(T,R)(u) = P_R g_L(u)
+    = (1/2pi)int_(-2R)^(2R) chi(t/R) e^(itu) [int_0^L h(v)e^(-itv)dv] [int_[0,L] e^(-itw)dM(w)] dt.
+Both inner transforms are ordinary finite integrals; the atomic prime-power terms and continuous centering must be combined before estimating. No boundary value of the untruncated forcing is asserted.
+
+Since f-g_L vanishes on (-infty,L], for u in [T,2T] its distance from the support of the difference is at least T. Cauchy-Schwarz on f and L¹ on g_L show
+  |P_R(f-g_L)(u)| <= C_N [ ||f||_2 sqrt(R)(1+RT)^(-N+1/2)
+      + sqrt(L)(1+L)e^L R(1+RT)^(-N) ].
+Indeed the squared L² kernel tail integral is at most C_N R(1+RT)^(-2N+1). Plancherel and (Z4.1) give ||f-P_R f||²_2 <= C R^(-1)log^6 R. Combining and dividing by u>=T gives the explicit localized estimate
+  int_T^(2T) |h(u)-A_(T,R)(u)/u|² du
+  <= C R^(-1) log^6 R /T²
+    + C_N/T [ R(1+RT)^(-2N+1) + L(1+L)^2 e^(2L) R²(1+RT)^(-2N) ]. (Z4.2)
+All constants independent of T,R (except dependence on fixed cutoff and N). Set R=e^T and N=6. The first term is O(T^4 e^-T); the last terms are exponentially smaller (in particular e^(6T+2T-12T)=e^-4T times powers). Thus the omitted frequency and finite-time leakage cost is O_epsilon(e^(-(1-epsilon)T)) for every epsilon>0. This pays the localization error at the RH scale without a hypothetical fixed zero-free strip, even though the total low-frequency signed forcing is still not bounded at that scale. The estimate is not a new equivalent criterion offered as a solution; it specifically removes finite truncation error from the actual I1 convolution. Absolute bounds on its full two factors would still destroy cancellation.
+
+### Z4b. Improve the actual unconditional estimate at the low band using a wider classical strip
+
+Source checked directly: Chiara Bellotti, "Explicit bounds for the Riemann zeta function and a new zero free region", arXiv:2306.10680 (retrieved full HTML dated March 22, 2026, abstract URL https://arxiv.org/abs/2306.10680), Theorem 1.1, inequality (1.3), and Theorem 1.3, (1.5); Mossinghoff–Trudgian–Yang, Research in Number Theory 10 (2024), article 11, https://doi.org/10.1007/s40993-023-00498-y, introduction confirms the classical Vinogradov–Korobov shape. Only the unconditional shape and upper bound are needed, not the latest constants or any claimed RH proof. Set nu(t)=[log(t+3)]^(-2/3)[log log(t+3)]^(-1/3). Both t+3 conventions avoid singularities. For large |t| the cited inputs give zero exclusion for Re w>=1-c nu(|t|) and |zeta(w)|<=C |t|^(B(1-Re w)^(3/2)) log^(2/3)|t| when 1/2<=Re w<=1. Constants fixed by these results; no fitting.
+
+Derive reciprocal control instead of assuming it: put r=c'nu(|t|) with small fixed c'>0, center z0=1+r+it, disk radius 3r. For sufficiently large |t| this entire disk is zero/pole free because nu changes by bounded factors at displacement <=3r, and its left edge is 1-2r. On the disk log|zeta| <= C log log |t|: on the left part use Bellotti since (2r)^(3/2) log|t|=O(1/sqrt(log log|t|)); on the right use elementary Euler summation, O(log |t|) uniformly Re w>=1 in this bounded strip. At z0 the Euler product gives |zeta(z0)|^-1 <= zeta(1+r)=O(1/r), so log|zeta(z0)| >= -C log log|t|. Apply the disk Harnack inequality to the positive harmonic function C'log log|t| - log|zeta(w)| with C' sufficiently large. On the concentric radius 2r its value is at most five times its center value, hence |zeta(w)|^-1 <= (log |t|)^A there for an absolute A. In particular this applies for the entire real interval of Re w between 1-r and 1+r at ordinate t. This explicitly justifies reciprocal growth, not just nonvanishing.
+
+For R sufficiently large choose eta=c'' nu(R) with c'' much smaller than c' and eta<1/8. On -2eta<=Re s<=2eta, |Im s|<=R+1, the quotient H has no poles, by the zero-free region and compact low-height nonvanishing (shrink c'' if necessary). The gamma quotient and functional equation yield
+  |H(sigma+it)| <= C (1+|t|)^(-1+2eta) log^A(2+R)
+on that rectangle. In detail for large t use zeta(s) = chi_zeta(s) zeta(1-s), |chi_zeta(s)|<=C |t|^(1/2-sigma), the preceding near-1 upper and reciprocal estimates (for t<=R+1, eta smaller than the local width), and |LK(s)|<=C |t|^(-3/2). For bounded t use compact continuity of H, not separate singular factors. Cauchy at radius eta/2 on the smaller rectangle -eta<=sigma<=0, |t|<=R, gives
+  |H'(sigma+it)| <= C (1+|t|)^(-1+2eta) log^B(2+R)
+for a larger fixed B, since eta^-1 grows at most a power of log R and shifted ordinates are comparable.
+
+For the sharp truncated inverse f_R^sharp(u)=(1/2pi)int_-R^R [-H'(it)]e^(itu)dt, shift the FINITE contour to -eta. On the vertical side the integral of (1+|t|)^(-1+2eta) is at most C R^(2eta) log(2+R); on the two horizontal sides length eta and e^(sigma u)<=1. For u>=T obtain
+  |f_R^sharp(u)| <= C log^B'(2+R) [e^(-eta u) R^(2eta) + R^(-1+2eta)].
+Use Z4.1 and Plancherel for the missing tail; integrate over [T,2T] and divide by T² (f=uh):
+  int_T^(2T)|h(u)|² du <= C/T [log^(2B')(2+R) (e^(-2eta T)R^(4eta)+R^(-2+4eta))] + C log^6 R/(R T²).
+Choose log R = V(T)=T^(3/5)(log T)^(-1/5) for large T. Then eta T is bounded above and below by positive constant multiples of V(T); eta log R=o(V(T)); log log R=o(V(T)). The estimate therefore implies, after adjusting constants and summing dyadically,
+  E(T) <= C exp(-c V(T))  for T>=3.  (Z4.3)
+For dyadic summation, V(2^j T)/V(T)=2^(3j/5)(1+j log2/log T)^(-1/5)>=2^(2j/5) for T>=3 using 1+j<=2^j. This is strictly stronger asymptotically than Z3's sqrt(T) exponent, and applies to the actual signed echo, not just a prime-counting residual. It uses established analytic number theory, so no novelty claim outside this project. The corresponding finite A_(T,e^T)/u satisfies the same weaker unconditional dyadic bound by Z4.2 and the triangle inequality. Neither pays the required exponential rate linear in T; no RH assumed. The separate contour estimate does not prove that finite arithmetic feedback beats known zero-free information.
+
+### RESUME HERE (supersedes preceding lane resume)
+G1 remains OPEN. Finite signed feedback A_(T,e^T) now has rigorous RH-scale localization error, pending independent review, and the full echo has an improved unconditional Vinogradov–Korobov-rate tail. The precise unpaid estimate is the integrated square of the centered finite feedback output on [T,2T], with signs intact, at the exponential scale; the classical contour bound cannot reach it without new information. Next action: exploit the finite double-integral expression A, specifically exact cancellation between the prime atomic and continuum terms against the same bandlimited receiver, without separately bounding M or postulating a zero-free line. Check peer audit of I1 and Z4 first. No other lane edited, no old workflow or physics gate touched. Analytic evidence only; no native or CI execution claimed.
