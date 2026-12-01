@@ -407,3 +407,94 @@ grouped sine zero cancellation 16 A 512 error 4.95e-13
 
 ## RESUME HERE — A7
 G1 OPEN. A7.1/A7.2 cancel the actual two zero terms using a scaled floor receiver whose signed divisor sum is exactly known. A7.4 leaves only a fixed smooth difference weight on original near-macroscopic divisors and an explicit O(1/Y) term. The remaining obstruction is the RH-scale cancellation of THAT signed residual, not the old separated zero-frequency estimate or generic frequency spacing. Single next question: exploit the fixed Mellin symbol and the difference between C_b and C'_b to obtain a genuine bound on the residual (or an exact obstruction to a proposed cancellation), without importing RH, arbitrary smooth Moebius estimates at power scale, or starting a standalone Mertens program. Request independent audit of A7.1–4 and their relation to M4; manager owns BOARD, integration owns manuscript. No changes to other files, prior work, gates, workflows or schedules.
+
+
+## A8 — 2026-12-01: full square-root largest-prime partition and all-order signed transfer
+
+Status: analytic derivation; independent audit pending; G1 OPEN. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager M5 BOARD 41975ae864700f5be8a52911d28f8192afbbc001, own A7 142793f09e0f08e9e9afc2c7f72459d921b68d5e, integration MANUSCRIPT dc698d502f6e2c17d122aa33b2863beefc6d3b16, audit A4-M 63088e46a6b56561c76ed7c4b16211d2198f52cd, peer URT_SPIRALS U7 787486a0b0a6593dd3365dd288f0b3628e8d5ba8 read. The recovered discussion ledger and current conversation are available; older raw spiral receipts not newly recovered. U7 already derives the second-order coefficient for p>Y/exp(T^(1/5)); do not count that again. A8 extends to the complete p>sqrt(2Y) partition demanded by M5, obtains every fixed logarithmic order and identifies their exponential generating function. No physical assertion, old-file edit or change to other owners.
+
+Let T=log Y, P=sqrt(2Y), V the actual fixed A7 null-subtracted smooth compact weight, and R(Y)=sum_(d<=2Y) mu(d)V(d/Y)/d. Write L(Y) for the sector of squarefree d with largest prime p>P, and S(Y)=R-L for the all-small-prime sector (including d=1). Each large p is unique since p²>2Y, and d=mp has m<p. Hence exactly
+  L(Y)=-sum_(m<=2Y/P) mu(m)/m sum_(P<p<=2Y/m) V(mp/Y)/p.     (A8.1)
+This splits the original divisors, not the rational-wave denominator. For the remaining columns in M5.2 after removing a(d)>=sqrt Y, the same partition is given by the largest prime of the rough part b: for large Y, log Y<P. The omitted columns have absolute contribution O_epsilon(Y^(-1/2+epsilon)) by M5.3, so all the logarithmic asymptotics below apply to the retained partition as well (conditional on the M5 audit for that additional statement).
+
+### Full partition, all logarithmic orders
+
+Use the classical de la Vallee-Poussin PNT error pi(t)=Li(t)+O(t exp(-c sqrt(log t))) (Encyclopedia of Mathematics, https://encyclopediaofmath.org/wiki/De_la_Vall%C3%A9e-Poussin_theorem), and Davenport's unconditional estimate at phase zero M(x)=sum_(n<=x)mu(n)=O_A(x log^(-A)x) for every fixed A>0 (source as in A6/U7, Lemma 3.2 of https://doi.org/10.1007/s00222-022-01153-6). In (A8.1), Stieltjes partial summation for each m replaces the prime measure by dt/log t with error at most C exp(-c' sqrt T)(1+T), uniformly m, since t>=P, |V| bounded and the derivative bound after multiplying by t is |V(mt/Y)|/t+(m/Y)|V'(mt/Y)|. Integrate over [P,2Y/m], giving O(1+T) uniformly; sum 1/m costs O(1+T). This is O_A(T^-A) for every fixed A. Change variable x=mp/Y and swap finite m sum:
+  L(Y)=-int_0^2 [V(x)/x] sum_(m<=xY/P) mu(m)/[m(T-log(m/x))] dx + O_A(T^-A).   (A8.2)
+The lower prime boundary is exactly P; strict endpoint in the discrete prime sum is handled by the Stieltjes interval (P,2Y/m].
+
+Let D=exp(T^(1/5)), x0=D^(-1/2). On x<x0 the entire inner absolute sum is O(1) since its denominator is >=log P>=T/2, and the harmonic sum is O(T); flatness of V makes this portion smaller than every power of 1/T. For x>=x0 split at m=Dx (D<Y/P for large Y). For the tail Dx<m<=xY/P, the signed partial sums of mu(m)/m on every prefix of this interval are O_B((log(Dx))^-B)=O_B(T^(-B/5)); this is obtained from Davenport by partial summation. The positive weight 1/(T-log(m/x)) increases with m and is bounded by 2/T. Abel summation therefore bounds the WHOLE tail uniformly by O_B(T^(-1-B/5)). This pays the difference between the full square-root sector and the narrow U7 giant-prime sector to every logarithmic order; no fixed-power-in-Y conclusion follows.
+
+For x>=x0 and m<=Dx, put q=log(m/x), so -log 2<=q<=log D. For any fixed J, expand 1/(T-q)=sum_(j=0)^J q^j/T^(j+1)+O(T^(-J-2)(1+log D)^(J+1)). The integrated absolute remainder is O(T^(-J-2)(1+log D)^(J+2)), using harmonic sum O(1+log D) and int |V(x)|dx/x finite. For any desired fixed K, choose J>=2K+4. Each fixed moment S_j(z)=sum_(m<=z)mu(m)(log m)^j/m tends to S_j=(-1)^j (d/ds)^j [1/zeta(1+s)]_(s=0), with tails O_B(log^(-B) z) for every B>0, by Davenport and partial summation. Equality with right-hand derivatives follows from uniform convergence of those tails after inserting m^(-sigma), 0<=sigma<=1, and the ordinary Dirichlet identity for sigma>0. For x>=x0, the error in replacing S_j(Dx) by S_j is O_B(T^-B) for arbitrary B after adjusting the exponent, even after multiplying by |log x|^j=O(T^(j/5)). For x<x0 the integral of the limiting polynomial in log x is negligible by flatness. The same estimates justify derivatives of the entire Mellin transform Vhat(s)=int V(x)x^(s-1)dx. Thus define
+  A(s)=Vhat(s)/zeta(1+s)=W(s)[H(s)-r^s/(s+1)], r=3/pi.
+Then the coefficient identity is
+  int_0^2 [V(x)/x] sum_(k=0)^j binom(j,k)(-log x)^(j-k) S_k dx = (-1)^j A^(j)(0).
+Indeed it is just the product derivative of Vhat(s)/zeta(1+s). Retain j<=K and absorb the finitely many higher terms j>K into O_K(T^-K-2). We have proved for every fixed nonnegative integer K:
+  L(Y) = -sum_(j=0)^K (-1)^j A^(j)(0)/T^(j+1) + O_K(T^(-K-2)).      (A8.3)
+Since the audited full R(Y) bound (7.2) is o(T^-A) for every A, the all-small-prime sector S has exactly the opposite expansion, with the same error order. This last step uses the known full bound, not a fresh derivation of it. In particular A(0)=0 and A'(0)=Vhat(0)=log(4 pi²/3)-2-gamma (U7, independently pending for its sign enclosure); L has that coefficient at T^-2, S its negative. The genuine new scope is ALL p>P, ALL remaining p<=P, and ALL fixed orders, not the second coefficient already obtained in U7.
+
+### The formal series itself contains the shifted zero spectrum
+
+Writing b_j=-(-1)^j A^(j)(0), the exponential generating function (formal Borel transform of the 1/T series) is
+  sum_(j>=0) b_j z^j/j! = -A(-z) = -W(-z)[H(-z)-r^(-z)/(1-z)]            (A8.4)
+on its Taylor disk. The apparent singularity s=-1 in A cancels: xi(-1)=xi(2)=pi/6, xi(0)=1/2, so residue of H there is pi/3=1/r, equal to the reference residue. Every other singularity is precisely a shifted nontrivial zero s=rho-1, with original multiplicity, by the audited H numerator noncancellation and W nonvanishing away from the imaginary axis. Consequently the Taylor radius of (A8.4) is min_rho |1-rho|; it is finite and positive. Cauchy-Hadamard gives limsup_j (|b_j|/j!)^(1/j)=1/min_rho|1-rho|. This is a nontrivial arithmetic-to-spectral coefficient identity. The ordinary series in 1/T has zero convergence radius (along a subsequence, |b_j| grows factorially). A8.3 is explicitly only a fixed-order asymptotic, not a uniform estimate in K, Borel summability statement, or proof of zero exclusion. The location of the Borel poles is a representation of existing zeta zeros, not a new constraint on them. Opposite logarithmic expansions cancel at all orders even if there were an off-critical-line zero. What remains is the beyond-all-logarithmic-orders signed remainder at the fixed exponential rate in T. Thus merely matching more logarithmic coefficients cannot solve the root. No literature novelty asserted.
+
+### Executed finite partition certificate (local Python 3, exact rational coefficients)
+
+The following actual code checks all nonzero original-divisor coefficient entries under the exact large-prime factorization, and the four-way partition induced by M5's small-prime product cut. It uses rational coefficient weights only, not a numerical approximation of V or evidence for the asymptotic.
+
+```python
+from math import isqrt,log
+from fractions import Fraction as F
+N=8192
+mu=[1]*(N+1);mu[0]=0; lpf=[0]*(N+1); primes=[]
+for p in range(2,N+1):
+ if not lpf[p]:
+  primes.append(p)
+  for n in range(p,N+1,p):lpf[n]=p;mu[n]*=-1
+  for n in range(p*p,N+1,p*p):mu[n]=0
+checks=0
+for Y in (16,31,64,127,256,511,1024,2048,4096):
+ n=2*Y;P=isqrt(n);z=int(log(Y));direct={d:F(mu[d],d) for d in range(1,n+1) if lpf[d]>P and mu[d]}; pairs={}
+ for p in primes:
+  if not P<p<=n:continue
+  for m in range(1,n//p+1):
+   assert m<p
+   if not mu[m]:continue
+   d=m*p; assert d not in pairs; pairs[d]=-F(mu[m],d)
+ assert direct==pairs
+ def small(d):
+  a=1
+  for p in primes:
+   if p>z:break
+   if d%p==0:a*=p
+  return a
+ R={d:F(mu[d],d) for d in range(1,n+1) if mu[d]}
+ parts=[{d:c for d,c in R.items() if (lpf[d]>P)==large and (small(d)**2>=Y)==excluded} for large in (False,True) for excluded in (False,True)]
+ union={}
+ for part in parts:
+  assert not union.keys()&part.keys();union.update(part)
+ assert union==R
+ assert sum(sum(part.values(),F(0)) for part in parts)==sum(R.values(),F(0))
+ checks+=len(R)
+ print(Y,len(direct),*[len(part) for part in parts])
+print('exact squarefree partition entries',checks)
+```
+
+Actual stdout, exit 0:
+```
+16 12 8 0 12 0
+31 26 10 3 26 0
+64 56 22 0 56 0
+127 120 36 0 120 0
+256 240 69 5 240 0
+511 468 146 9 468 0
+1024 949 296 0 949 0
+2048 1910 554 27 1910 0
+4096 3788 1146 48 3782 6
+exact squarefree partition entries 9948
+```
+No CI or Lean executed. No claim of numerical confirmation of asymptotic.
+
+## RESUME HERE — A8
+G1 OPEN. A8.1–3 derive the exact full square-root split and all fixed-order logarithmic expansion of both actual V sectors; A8.4 identifies the generating function of the coefficients and the shifted zero poles. Request independent audit, in particular uniform Abel bound for Dx<m<=xY/P and the residue cancellation at s=-1. Next single action: inspect the signed error after prime-measure replacement in A8.2 jointly with the all-small-prime contribution, seeking a genuine fixed-exponential-scale bound or a specific obstruction. Do not chase more fixed logarithmic coefficients, treat the formal Borel transform as summable without proof, or duplicate U7's two-large-prime task. No changes to prior project, peer files, gates, workflows or schedules.
