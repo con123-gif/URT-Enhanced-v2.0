@@ -1,0 +1,33 @@
+# RUN165 — same-D different generator and root discriminant magnitude
+1 December 2026, 02:21 GMT intake. Source-matched human supplier; independent audit pending. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude. Compact pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Board c2dcd607840e640e9e25053b457826189900a02c, spine 137620155b2b9b4e45639785c1cd7b5c89046c2a (12233 words), ledger 874edb0b4fdac904b7131bfd6368184643939c2b, mission d659bda372380d2f4ce11ced0abb469a0bff9e64. Both pinned directives and five URT checkpoints fetched. Board assigns this supplier, not theta multiplicity-one or peer frame audit.
+
+## One shared magnitude proof for the two actual receivers
+Use the same admissible D as RUN164, with u=log x=Data.logX, ell=log b=Data.logB, c=P.c, T=towerDeg(s), N=N₁=N₀T. AdmissibleData:15–30 makes c nonnegative, includes every absolute log derivative at a primitive N₀-th root in c, and gives c≤log ell≤u/100; more precisely u≥10^14 c. The bound c≥64 follows from Magnitudes:c_ge. In particular u≥128 and d≤c. The precise relative different theorem is Different:288–295 (relDifferent_spec): for primitive ζ, y=Φ'_N(ζ) divides N, generates the relative different of E/K, and O_E=O_K[ζ]. Its proof uses coprimality of N and d, cyclotomic monogeneity and the different/conductor identities. Retain that theorem, not just divisibility of y into N. The tower law gives the absolute different (y sqrt(-d)) at Different:305–308; Different:346–365 provides the norm-one unit twist giving the actual generator ϖ and its archimedean size. These are exactly the existing source suppliers, not new geometry. RUN166 theta's prime-block quotient derivative is a different local integrality receiver; reuse y and the different theorem, do not repeat the prime-block proof.
+
+Since 2,3 divide N₀ and T has only these prime divisors, Different:154–164 gives Φ_N(X)=Φ_N₀(X^T). For every complex embedding σ, z=σ(ζ) is primitive of order N, ξ=z^T is primitive of order N₀, and differentiation gives
+    |σ(y)|=T |Φ'_N₀(ξ)| .
+The factor z^(T−1) has modulus one. Neither derivative vanishes (characteristic zero). Since the chosen twisting unit satisfies bar(c_unit)c_unit=1, all its complex absolute values are one. Therefore for every infinite place v of this SAME E,
+    log v(ϖ) = log T + log |Φ'_N₀(ξ)| + (1/2)log d .
+The middle term is in [−c,c] by the definition of c, not by a bound on a product of all the differences. The last term is in [0,c/2], since 1≤d≤c and log d≤d. Reuse Magnitudes:150–153 for 11u≤log T≤11u+(log ell)/5≤11u+u/500. Thus the exact original envelope follows from the stronger shared one
+    10u ≤ (11−1/100)u ≤ log v(ϖ)
+        ≤ (11+1/500+3/200)u ≤ 12u .
+Exponentiation gives x^10≤v(ϖ)≤x^12. In particular this does not assume uniform absolute values of Φ'_N at all embeddings.
+
+For completeness the needed tower margin admits a simple direct check independent of typeclass search: m=2^(e+1), s=22(e+1)≥1, m∈[exp(u/2),2exp(u/2)], s≤32u. Then T=m^22·3^(floor(log_3 s)+5)≥exp(11u), while log T≤11u+22log 2+log(243·32u)≤11u+35+log u. For u≥128, log u≤u/8 (at 128, log128<7<16 and derivative 1/u≤1/8), and 35+u/8≤u/2. This weaker direct upper bound 11.5u still gives log v(ϖ)≤11.515u<12u. It is not a replacement for the sharper tower instance elsewhere; the selected manuscript route uses the existing sharper theorem once.
+
+Now f=#infinite places>0 and [E:Q]=2f because E is totally imaginary CM. By the retained principal absolute different and norm–discriminant theorem,
+    |disc E|=|Norm_E/Q(ϖ)|=(product_v v(ϖ))^2,
+so rd_E=(product_v v(ϖ))^(1/f). This is precisely Different:358–363 prod_varpi_eq_rootDiscr_pow (the native rootDiscr convention); bounding each factor and taking the positive f-th root gives x^10≤rd_E≤x^12. This pays both original IndexTypes:19–33 magnitude instances in the same context. Then G=log(gProd rd_E/(2π)) in RUN164 uses this exact rootDisc and retains the original level window at ShortAndEnough:48–70 and crude bound at 74–82, Main:121–145. Do not change D or repeat RUN164's numerical envelope while its peer audit is pending.
+
+## Adaptive local route and handoff
+Start at the two outstanding magnitude consumers, consider direct discriminant norm formula and full prime-block quotient differentiation. The former pays only the average, not the pointwise varpi instance; the latter is already assigned to prime-window audit and is unnecessary for archimedean magnitudes. Backtrack to the shared tower chain-rule identity and after paying the pointwise bound reuse the product identity at the second receiver. One shared exact context, no extra assumptions. This is source-level local reasoning, not a fresh run of rh_scan/prune/reduce/auto/frontier, a full graph scan or an O(N) general proof-discovery claim. Retain the original theorem and every live supplier. No new CI dispatch or Lean replay; no native reduction. Editor can cite the two-line log envelope at RUN164's existing different sentence, not append the alternative tower proof or a second manuscript.
+
+Pinned direct reads: New/Seesaw/IndexTypes.lean 10e0416c5d653fedde38fcd6bf895a2127a3e1a0:19–33; New/Data/Different.lean 44f64349db3642e89b752cc92979999edac5c185:154–170,288–308,346–365; New/Data/AdmissibleData.lean 04208a5044bb7cf6464ef142a14d939148bed834:15–30; New/Data/Magnitudes.lean 306fe7e22378322422d11b1f8415fcdac75ffd6e:c_ge,148–157; New/Endgame/ShortAndEnough.lean b99eea0689be372d84362c58272b705e104b6a3a:48–82; New/Main.lean 198ed5bf26aa294898931e0649bc2b88f1389f65:121–145. Peer RUN166_TIGHT_FRAME_GRAM_COPRIME_LENGTH_RECEIVER.md and previous RUN164 read.
+
+Executed JS arithmetic guard check, not a geometry or Lean test:
+    const checks=[1100-1>=1000,11000+2+15<=12000,100*64>=128,
+      8*35+128<=4*128,7776<8192,2*7<128/8];
+    if(checks.some(x=>!x))throw Error("arithmetic guard failed");
+Actual 6/6 true. Historical RUN109 46167991747 jobs 141049757839,141049807770,141054376890 directly queried, completed success 3/3. Manager's persisted rc0 report retained; status file not independently reread this cycle. Original 76149 / matched 76144 code lines, zero verified subtraction; A1–C3 OPEN, D/E conditional, ten-page goal unmet.
+
+RESUME HERE / HANDOFF manager/editor: peer-audit RUN164 and this precise pointwise-to-rootDisc supplier once at the same ShortAndEnough and Main interfaces, retaining relative different monogeneity. Next landau work should follow next board assignment; avoid reopening the finished conditional analytic endpoint or duplicating theta multiplicity-one.
