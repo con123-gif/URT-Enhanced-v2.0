@@ -273,3 +273,63 @@ No certified quadrature error or inferred twin prime limit; finite sanity contro
 
 ### RESUME HERE — Z6
 G1 OPEN. Z6.1 uniform expansion error paid up to r=Y^(1/4), Z6.2 first twin-pair correction, Z6.3 common continuum cancellation and centered residual. Independent review pending. Next action: move beyond separate near-arrival strip norms: derive exact mixed covariance between the paid short-delay B_r and the neighboring delayed strip, with the same receiver and no independence assumption; investigate whether summing signed delay blocks before taking norms cancels the r² variance cost identified here. Do not rederive Z5/Z6 or claim fixed-width pair estimates imply full echo. Coordinate with integration I3, no edits to its ledger. No old project, other lane, gate, workflow or schedule changes. No CI/native acceptance asserted.
+
+
+## Z7 — 2026-12-01: uniform near-arrival Gram coercivity, signed adjacent covariance
+
+Status: analytic derivation, independent audit pending; G1 OPEN. Preflight read AGENTS (8db0201da965541e0487d6dd1271e010bdaa0972), CONTINUITY (61459cfddab270c187cf628ed60b84749d290a0c), BOARD M5 (41975ae864700f5be8a52911d28f8192afbbc001), OBLIGATIONS I4 (8c0c5643de728703fae133331daff68475b7fde1), AUDIT A4 (63088e46a6b56561c76ed7c4b16211d2198f52cd), Z6 (a0b1ca78af5a5e4e26de6c15ddc682f04a5081d9), and relevant S8/S11/S17, L7 and S4 peer records. M4 pole preservation is already independently audited in A4; do not redo it. M5 explicitly assigns this lane the adjacent short-delay covariance; this is not the global rank-one Gram of S8, nor the scalar divisor-family obstruction M5.1. Raw historical conversation receipts not newly retrieved; use prior repository provenance only. No new criterion or separate Mertens problem.
+
+### Z7.1 Uniform Gram estimate for arbitrary signed delay profiles in the actual prime receiver
+
+For Y sufficiently large and 1<=r<=Y/4, set w(y)=1/(y^2 log^2 y), J_j(Y)=int_Y^(2Y) dy/(y^2 log^j y), and L2=sum_(Y<=n<2Y) Lambda(n)^2 w(n), as in Z6. For complex f,g in L^2([0,r]), extend by zero to the real line. Define A_f(y)=sum_(n>=1) Lambda(n) f(y-n), m_f=int_0^r f(x)dx, Z_f=A_f-m_f. All evaluations of L^2 profiles are understood a.e. in y (representative independent). Use the inner product linear in its first argument. Then uniformly over f,g and r,
+
+ |int_Y^(2Y) w(y) Z_f(y) conj(Z_g(y))dy - L2 <f,g>| <= C r J_2(Y) ||f||_2 ||g||_2.       (Z7.1)
+
+Here the constant is absolute. In particular L2~J_1(Y) by the unconditional PNT argument of Z5. This estimate covers *any* signed or complex superposition of neighboring receiver-lag profiles, not just a fixed width or fixed pair of strips.
+
+Proof of the pair bound used below: for even d, 1<=d<=r, the uniform upper-bound sieve gives # {p in [Y-r,2Y] : p-d prime} <= C Y/(log Y)^2 times product_(p'|d,p'>2) (p'-1)/(p'-2). Use Lichtman–Teravainen, On the Hardy–Littlewood–Chowla conjecture on average, Forum of Mathematics Sigma 10 (2022), e57, Lemma 2.3, k=2, shifts 0,-d and X=ceil(3Y); DOI https://doi.org/10.1017/fms.2022.54, https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/on-the-hardylittlewoodchowla-conjecture-on-average/C19085D31D180641DCE8C6208B5061DA . This is the unconditional Selberg upper bound, not the Hardy–Littlewood asymptotic. Odd differences have no two odd primes in this large range. The sum of the products over d<=r is O(r): expand each product as sum_(a|d, a odd squarefree) prod_(p|a) 1/(p-2), then count multiples of a, obtaining at most r prod_(p>2)(1+1/[p(p-2)])<infinity times r's coefficient. For each d, prime-power pairs not both primes number O(sqrt(Y) log Y), since one of the two integers is a proper prime power <=2Y. Their Lambda products are <=log^2(2Y). Hence
+
+ sum_(1<=d<r) sum_(Y-r<=n<=2Y) Lambda(n)Lambda(n-d) <= C r Y.       (Z7.2)
+
+Only positive n-d occur here. The source for the product formula was also checked against Montgomery–Vaughan Multiplicative Number Theory II, p.238, PDF index 249, https://personal.science.psu.edu/rcv4/571s25/montgomery-vaughanII.pdf ; no conjectural lower bound is imported.
+
+Now expand the atomic Gram BEFORE estimating. For equal atoms the integral is sum_n Lambda(n)^2 int_0^r 1_[Y,2Y](n+x) w(n+x) f(x)conj(g(x))dx. Away from the edge cells, replace w(n+x) by w(n) at relative O(r/Y) (logarithmic derivative O(1/Y)). The total diagonal differs from L2<f,g> by O(((r/Y)L2+(r+1)/Y^2)||f||||g||), including the two edges: there are O(r+1) integers there and Lambda(n)^2 w(n)=O(Y^-2). This is O(r J_2 ||f||||g||), since r>=1, L2=O(J_1) and log^2 Y/Y bounded. For unequal atoms n,n-d the integral in x has absolute value at most sup w times ||f||||g|| by Cauchy–Schwarz; same for the opposite orientation. Apply (Z7.2) and sup w=O(1/(Y^2 log^2 Y)) to bound the *entire* unequal-atom Gram by O(r J_2 ||f||||g||). For the continuum cross terms, |int w A_f|<=C J_2 ||f||_1 by psi(2Y)=O(Y), finite sum, and support; ||f||_1<=sqrt(r)||f||. The two mixed terms with m and the continuum-continuum term are each O(r J_2 ||f||||g||). Combining proves (Z7.1). It is an operator-norm Gram estimate, uniform over arbitrary lag-only profiles, including Y-dependent ones. No assumption of statistical independence or sign of pair correlations.
+
+Now return to the EXACT I1 receiver (not its Taylor approximation). For x>0 set q_f(x)=f(x)/sqrt(x), and define
+
+ B_f(y)=sum_(y-r<n<=y) (1-1/n)Lambda(n) k(n/y) q_f(y-n)
+       - int_(y-r)^y (1-1/(z+1)-2/z^2) k(z/y) q_f(y-z) dz.
+
+Values at x=0 are immaterial a.e. This is the actual signed near-arrival feedback with a lag-only amplitude profile; the unmodified feedback B_r(log y) is obtained with f(x)=sqrt(x) on [0,r]. Since y/(y-r)<=4/3<2 the actual h equals K at all these receiver lags. Define R_f(y)=sqrt(y/8) B_f(y)-Z_f(y). The uniform Taylor expansion of Z6, together with n,z>=Y-r, gives
+
+ |R_f(y)| <= C (r/Y) [A_|f|(y)+int_0^r |f(x)|dx].
+
+Indeed k(1-x/y)/(sqrt(8x/y))=1+O(x/y) uniformly, including its limiting value at x=0, and both exact density/atom factors are 1+O(1/Y). This also establishes well-defined integrability of the exact continuum for f in L^2. The preceding *uncentered* Gram proof gives ||A_|f|||_(L2(w))^2 <= C(J_1+r J_2)||f||^2; the constant continuum obeys the same upper bound. Therefore ||R_f||_(L2(w)) <= C(r/Y) sqrt(J_1+r J_2)||f||. Cauchy–Schwarz on the Taylor cross terms with Z_g gives an error O((r/Y)(J_1+r J_2)||f||||g||), again O(r J_2||f||||g||) for r<=Y/4. Consequently, for the exact signed receiver,
+
+ G_Y(f,g):=int_Y^(2Y) B_f(y) conj(B_g(y)) dy/[y log^2 y],
+
+ |G_Y(f,g)-8 L2 <f,g>| <= C r J_2(Y)||f|| ||g||.           (Z7.3)
+
+In particular for *all* profiles in any growing sublogarithmic window 1<=r=o(log Y),
+
+ G_Y(f,f)=(8+o(1)) J_1(Y)||f||^2,
+
+uniformly relative to ||f||^2. This is near-isometry of the actual signed feedback at short lags; no choice of phases or real signs among disjoint short-lag profiles can cancel an order-one fraction of their diagonal energy in this range. This is a rigorous restricted obstruction, not a statement about arbitrary y-dependent weights, macroscopic delays or the full echo. For f=sqrt(x), it gives U_r(Y)=(4+o(1))r^2 J_1(Y). The r^2 cost already seen in Z6 is real at sublog widths; it is not just an artifact of Minkowski or of using unsigned norms. At r comparable to or greater than log Y the error may rival the diagonal; this estimate does not determine the sign or size there.
+
+### Z7.2 Mixed signed covariance: explicit anticorrelation at the first neighboring unit strip
+
+For f(x)=sqrt(x) on (0,1) and zero elsewhere, g(x)=sqrt(x) on (1,2) and zero elsewhere, <f,g>=0. Only a pair at integer difference 1 can contribute to the unequal-atom Gram, up to null endpoints. As Z6.2 shows, a nonzero Lambda pair at odd difference must contain a power of two; its weighted count Q_1=O(log Y/Y^2)=o(J_2). Thus int w A_f conj(A_g)=o(J_2). For each of these fixed profiles, the first atomic moment is L1 m_f+O(Y^-2) (freeze w, count edge cells; L1 as Z6), and L1=J_2+o(J_2) by PNT. Hence the centered covariance equals -J_2 m_f m_g+o(J_2). The Taylor error in this fixed-width case is O(J_1/Y)=o(J_2) as above. Therefore
+
+ G_Y(f,g)= -(32/9)(2 sqrt(2)-1) J_2(Y)+o(J_2(Y)).         (Z7.4)
+
+The signed interference of these two actual neighboring windows is negative, with an explicit constant and no twin-prime assumption. Its magnitude is one logarithmic order smaller than their respective self-energies, which are asymptotic to 4 J_1 and 12 J_1. For arbitrary disjoint first/second windows of equal width s, s=o(log Y), use (Z7.3) with r=2s to get mixed covariance O(s^3 J_2), versus diagonal order s^2 J_1 for the unmodified sqrt(x) profiles. This quantitatively identifies why merely mixing these local delays cannot remove their leading noise.
+
+### Scope relative to actual M4/A7
+
+For the M4 scalar U(Y)=int_0^(log 2) w_M4(v) h(log Y+v)dv, split the exact I1 feedback h(u)=u^-1(h*dM)(u), u>0. A lag-only short block B_f gives the exact additive scalar contribution int w_M4(v) B_f(Y exp v)/(log Y+v)dv. By Cauchy–Schwarz in v, its modulus is <=||w_M4||_2 sqrt(G_Y(f,f)). For the unmodified short block f=sqrt(x), r=o(log Y), this is O(r/sqrt(Y log Y)) and hence at the required scalar amplitude scale with any positive epsilon. This does NOT bound the remaining scalar, and there is no lower bound for the scalar from the Gram coercivity: smoothing may cancel a signed function even with positive energy. Z5 had already paid polylogarithmic narrow widths for the projected output; the actual new delta is the *uniform two-sided Gram estimate* and explicit signed mixed coefficient, not an enlarged paid range or an RH breakthrough. The cross term with the complementary long-delay feedback remains uncontrolled. No fixed-power improvement to A7 asserted.
+
+No numerical experiment or CI/native run in Z7; analytic derivation only. Independent audit requested for the uniform sieve use, arbitrary L^2 endpoints and exact Taylor error. No claim of literature novelty, physical identification or proof of RH.
+
+### RESUME HERE — Z7
+
+G1 OPEN. Local mixed interference is now bounded uniformly and its first neighboring coefficient evaluated. Do not repeat fixed-width covariance, assume phase randomness, or seek twin-prime asymptotics for an already-paid block. Next single action: in the actual M4/A7 coherent receiver, choose a genuinely nonlocal mixed delay block (outside the sublogarithmic width proved near-isometric), and seek cancellation jointly with the remaining signed feedback using M5's rough-factor grouping; distinguish its arithmetic receiver weights from independent local lag profiles. No new criterion, other-lane edits, old project, gates, protected workflows, or schedules changed.
