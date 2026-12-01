@@ -51,3 +51,58 @@ Conversely |R(x)|<=C x^alpha implies |D_lambda(x)|<= C(lambda^alpha+lambda)x^alp
 ## RESUME HERE
 
 S1–S4 are exact mathematical results under stated assumptions; independent review pending. Signed centering removes the positive-coherence obstruction in form, not in estimate. Single next question: for the signed measure nu in S3, derive a rigorous upper bound with explicit dependence on H and tau by expanding its local short-interval weighted prime residual, keeping prime-pair and continuum cross terms together. Check whether that bound is genuinely stronger than unconditional PNT and what range would connect to G1; do not assume RH or infer it from finite data. No physical connection or golden hierarchy claimed. No edits to any peer file.
+
+
+## Cycle 2 — 2026-12-01: quantitative signed Gram cancellation and a resolution obstruction
+
+Status: analytic derivations, independent audit pending. Preflight read AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), continuity (61459cfddab270c187cf628ed60b84749d290a0c), prior owned S1–S4 (10545d3a3e4e5332518d8ab3dd07d376ea281efc), current manager M2/BOARD.md (809fdef2bc5a986ea7bffa681c156f68173a9b8a), I1/OBLIGATIONS.md (0aaf8b0fcc5c9be232ed42750d742e473c32727b), and peer finite experiment SPIRAL_COMPUTATION.md (30f2f2a8b1547b8b00abb08e452d3144be86259b). M2's Bessel waves are a separate lane; I1 is the actual echo receiver, and the finite peer results are not used as proof. Earlier raw historical receipts remain unrecovered. Only this owned file changed. No old gates/workflows or schedules changed. No native/CI or new numerical execution claim.
+
+### S5. Separate the deterministic continuum subtraction from the signed prime-pair term, with a uniform error
+
+Use S1–S3 at sigma=1/2. Write I=(a,b]=(log X,log(2X)], X>=2; l=1/H in (0,1], tau arbitrary real. Define positive measures alpha=sum_(X<n<=2X) Lambda(n)/sqrt(n) delta_(log n), beta=1_I exp(u/2)du, nu=alpha-beta. Put k_l(d)=(1-|d|/l)_+ cos(tau d), q=sinc²(tau l/2), with sinc(0)=1. Use the real symmetric kernel since these measures are real. Its integral on R is l q, by the triangle's Fourier transform. Let E=Gram(alpha,alpha) from S1, G=Gram(nu,nu) from S3, B=Gram(alpha,beta), C=Gram(beta,beta). Exactly G=E-2B+C. Let eta=eta_X=X^(-1) sup_(X<=x<=2X)|psi(x)-x|. Unconditional PNT gives eta=o(1), uniformly in the dyadic interval.
+
+**Claim (uniform for every H>=1 and every real tau):**
+G_X(H,tau)=E_X(H,tau) - (X/H) sinc²(tau/(2H)) + O((X/H)(H^(-1)+eta_X)). (S5)
+Absolute implied constants, independent of tau, H and X (using psi(2X)=O(X)). This does not approximate or randomize the prime-pair interaction E.
+
+Proof. For u in I, define P(u)=int_I exp(v/2) k_l(u-v) dv. Extend the integration temporarily to [u-l,u+l]. After factoring exp(u/2), replace exp((v-u)/2) by 1. The absolute error of the integral is O(l²), since |exp(d/2)-1|<=C|d| on [-1,1], |cos|<=1 and the triangular weight <=1. The omitted parts when u lies within distance l of either endpoint cost O(l). Thus
+P(u)=exp(u/2)[l q+O(l²+l 1_edge(u))].
+The estimate holds even if the edge bands overlap (l>=log 2); the indicator is of their union. All errors are uniform in tau. The edge atom mass in the *unweighted* von Mangoldt measure is O(X(l+eta)): the left band is contained in (X,min(2X,X exp(l))], the right band is (max(X,2X exp(-l)),2X] up to choosing the strict edge convention, and the corresponding psi differences are at most their ordinary lengths plus 2X eta each. At exact distance l the omission is zero, so no endpoint atom needs to be added. Total unweighted mass is psi(2X)-psi(X)=X+O(X eta). Therefore
+B=int P d alpha=l q [psi(2X)-psi(X)]+O(l² X+l X(l+eta))
+=X l q+O(X l(l+eta)).
+Likewise
+C=int P d beta=X l q+O(X l²),
+since int_I exp(u)du=X and the ordinary length of the two edge bands under exp(u)du is O(X l). Substituting in G=E-2B+C proves S5.
+
+In particular, for ANY sequence H(X)->infinity, uniformly in all tau, the deterministic subtraction is X/H times the explicit sinc² profile, with error o(X/H). This is a joint signed estimate; estimating B and C by unrelated absolute bounds would not give the coefficient or frequency profile. It gives a rigorous continuum calibration for the already executed peer experiment, not an extrapolation of it.
+
+### S6. A two-sided regime distinction; actual unconditional upper bound and atomic lower obstruction
+
+For every H>=1 and real tau,
+0<=G_X(H,tau) <= C X H eta_X² [1+sqrt(1/4+tau²)/H]². (S6a)
+
+Proof directly before squaring: in the box identity S3 use any clipped interval J=(c,d] contained in I, of length at most l. Put R0(u)=psi(exp(u))-exp(u), f(u)=exp(-(1/2+i tau)u), z=1/2+i tau. Then int_J exp(-i tau u)dnu(u)=int_(c,d] f(u)dR0(u). Stieltjes integration by parts, with right-continuous R0, gives exactly
+f(d)(R0(d)-R0(c))+z int_c^d f(u)(R0(u)-R0(c))du.
+This handles clipped endpoint intervals without extending R0 outside I. Each R0 difference is bounded by 2X eta, |f|<=X^(-1/2), so the modulus is <=2 sqrt(X) eta(1+|z|l). The outside integral over window centers in S3 has support of length at most log 2+l<=log 2+1. Multiply the squared bound by H=1/l to prove S6a. The unweighted prime/continuum cancellation has been kept inside the primitive, not bounded as two large independent quantities.
+
+For |tau|<=H, the previous positive-coherence lower E>=c X/H (S2) implies G/E <= C (H eta_X)^2. Hence whenever H eta_X->0 (with H>=1), the continuum subtraction removes asymptotically all of the raw spiral energy, uniformly in |tau|<=H. For example any fixed H works by the ordinary PNT. A quantitative unconditional example from the classical PNT remainder psi(x)-x=O(x exp(-c sqrt(log x))) for some absolute c>0 is H=(log X)^A for any fixed A>=0; an explicit stronger-than-needed published bound is Johnston–Yang, *Some explicit estimates for the error term in the prime number theorem*, arXiv:2204.01980 (abstract: a power of log times exp(-0.8274 sqrt(log x))). No fitted constant is used. S6a is NOT a new PNT estimate; it transfers the classical one into the exact signed spiral energy.
+
+In the opposite direction, for |tau|<=H, S1 gives E>=D_X, hence S5 gives
+G_X(H,tau) >= D_X-(X/H)q-O((X/H)(H^(-1)+eta_X)). (S6b)
+By S2, D_X~(log 2)log X. If H log X / X -> infinity, this proves G_X/D_X >= 1-o(1) uniformly in |tau|<=H. For H>=2X, there are no surviving distinct-atom pairs (S2); then E=D_X exactly for every tau, giving the sharper two-sided expansion
+G_X(H,tau)=D_X-(X/H)q+O((X/H)(H^(-1)+eta_X))
+uniformly over ALL real tau. In particular G_X/D_X ->1 in that range. The square of the centered residual cannot go to zero uniformly over resolutions, even if RH holds: a sufficiently narrow log-frequency window isolates actual atomic prime-power energy. This is a mathematical resolution obstruction for this Gram norm only, not a lower bound on the scattering echo tail.
+
+At the intermediate mean-spacing scale H=c X/log X with fixed c>0, |tau|<=H, S5 and S6b give liminf G_X/D_X >= max(0, 1-1/(c log 2)) (using q<=1), independent of prime-pair statistics. No asymptotic for E there is asserted.
+
+### S7. Exact short-interval L² interface (avoids a pointwise PNT requirement)
+
+For a potentially sharper estimate, define the clipped unweighted signed measure m=1_I dR0, M_r(v)=m((v,v+r]), and J_X(r)=int_R |M_r(v)|² dv for 0<=r<=l. These are finite. Use windows with left endpoint v rather than center (translation leaves outer Lebesgue integral unchanged). Stieltjes integration by parts on (v,v+l] gives
+int_(v,v+l] f(u)dm(u)=f(v+l)M_l(v)+z int_0^l f(v+r)M_r(v)dr.
+Here f is defined on all real u; the nonzero support of M_r lies in a-r<=v<=b, so every f(v+r) multiplying M_r has modulus <=X^(-1/2); the same holds for f(v+l) multiplying M_l. Minkowski's integral inequality now gives the exact upper transfer
+sqrt(G_X(H,tau)) <= sqrt(H/X) [sqrt(J_X(l))+|z| int_0^l sqrt(J_X(r))dr]. (S7)
+No uniform pointwise prime interval bound is required to apply this inequality, and clipping is explicit. The short-interval J is the square of the signed von Mangoldt minus ordinary-length count at multiplicative interval scale, not unsigned prime density. The extra integral requires estimates down to r=0, not just at r=l. S7 is a candidate input to the shared G1 work, not a claimed implication from this local norm to the echo. In I1 the signed forcing is convolved with h; S6b shows why a proof requiring all local resolutions to have vanishing energy would fail, while S6a shows the broad-resolution cancellation is already classical. Neither result pays the required joint receiver estimate. No new RH equivalence, no physical identification, and no golden-specific effect claimed.
+
+## RESUME HERE — cycle 2 supersedes prior next action
+
+S5 gives a uniform deterministic signed subtraction and S6–S7 quantify its useful and impossible regimes. Request independent audit of S5 endpoints and S7 Stieltjes/Minkowski transfer. The remaining prime-pair term E is not controlled at intermediate resolution. Single next mathematical action: insert a smooth log-window version of S7 into the actual I1 convolution with its signed receiver h, derive the scale-resolved error of that insertion (especially the high-resolution atomic part), and determine whether any part is payable from unconditional short-interval estimates without separately bounding h by the desired RH decay. If the receiver cannot be controlled independently, record the exact obstruction rather than introducing another criterion. Do not duplicate M2's Bessel frequency grouping, the computation lane, or any old translation task.
