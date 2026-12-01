@@ -350,3 +350,110 @@ one detuned 2+3->5 1e-10 H drift 6.49919e-10 H0 drift 0.0126838 prime charge dri
 Transparency: first trial used harmonic frequencies n instead of matched n*log(32)/32; absolute energy-drift assertion failed at rtol=1e-8 (harmonic H drift 1.45569e-5 versus bound 1e-5), product and detuned rows identical. Reran with bandwidth-matched harmonic control and unchanged assertions, both tolerances completed. The tighter-tolerance detuned charge leakage is insensitive to integrator tolerance while H drift falls by two orders. These are maximum deviations over saved times, not global numerical error estimates. No symplectic integrator or infinite-time numerical conclusion, no experimental device, no native CI claimed.
 
 Manager significance assessment: conditional candidate selection rule with independent nonlinear simulation, not substantial independent physical discovery because arithmetic is encoded in the scale grid and allowed triads. No notification. A genuinely emergent physical model would need a local conservative generator that first produces a discrete log-like grid AND its coupling overlaps, then predict protected charges or leakage without inserting multiplicative labels. Compare to compact translation spectrum and local spatial overlap selection rules. Next action: audit any proposed local realization for the origin of integer scale quantization and quantify the leading off-resonant charge leakage from its actual Hamiltonian, rather than imposing prime-invariant interactions. P1 remains OPEN.
+
+
+## P-A2 — 2026-12-01 22:45 UTC — independent slow-time averaging test of the six-wave physical model
+
+Internal manager handoff; no routine user notification. Read AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c, BOARD.md 0518986a9902be448477ca10f61f3b86c1d25380 (P-M3/P-M4), and prior AUDIT.md. This is the separate physics-first lane; old Cathedral/reconstruction gates, protocols and workflows untouched. Historical raw experiment records outside these notes not retrieved.
+
+AGREE P-M3 with scope: independently recomputed exact rational (not modular) ranks 7 at N=16 and 18 at N=32, using 19 and 210 representative collision rows respectively. Q,P and valuations independent by evaluation at 2,4,8 then other primes; finite nullity pi(N)+2 at these cutoffs. Other cutoffs not independently rerun. No all-N theorem. AGREE P-M4 that ordered local sextic overlaps are not population transfer rates: each unordered triple t has multiplicity m_t=3!/prod_j multiplicity_j!, and a pair of distinct triples contributes a real term 2g m_t m_u/3 times the real part of its monomial times spatial overlap. The quoted criterion |Delta|<=g|I| neglects these factors, occupancies and nonlinear self-frequency shifts and is correctly labeled diagnostic only. No independent rerun of the large trap grid; manager retains that lane.
+
+NEW: exact first-order resonant field and finite-cutoff convergence check. In the dimensionless circle model with positive modes 2..N, H=sum w_n|a_n|²+(g/3)mean|psi|^6, let b_n=a_n exp(i w_n t), u=g t. Group unordered triples by equal momentum and equal summed frequency. For log dispersion the groups are exactly (sum,product); for quadratic dispersion use (sum,sum of squares). The averaged slow Hamiltonian is
+
+  Hbar=(1/3) sum_G |sum_(t in G) m_t prod_(n in t)b_n|².
+
+This follows by Fourier expansion and time-averaging each finite exponential. It includes diagonal nonlinear frequency shifts and repeated labels. Its canonical gradient agrees with the average of the full interaction-picture gradient. It preserves all prime charges for log dispersion but not generically for other dispersions. Q,P and full energy are exactly preserved by the original autonomous finite Galerkin dynamics, not prime charges.
+
+Finite-time averaging justification: on the invariant Q=1 sphere write db/du=F0(b)+sum_(Delta !=0) exp(i Delta u/g) F_Delta(b). Each nonresonant integral on [0,U] is, by integration by parts, bounded by g/|Delta| times (2 sup|F_Delta|+U sup||DF_Delta|| sup||db/du||). All suprema are finite on the compact sphere for fixed N; db/du uniformly bounded independent of g. Gronwall with the Lipschitz constant of F0 then gives sup_(0<=u<=U)||b-bbar|| <= C(N,U,w)g, without an assumed RWA. For log w, nonzero differences are |log(A/B)| for integer triple products A,B<=N³; the integral of 1/x between consecutive integers gives >=1/N³. This lower bound does not control the sum of coefficients or make the averaging uniform in N. Charge leakage is at most O(g) in this norm estimate. Observed faster decay below is not a theorem. Full evolution and slow averaged evolution must be compared on the same initial condition, not independently optimized.
+
+### Executed independent numerical experiment
+Local CPU Python/NumPy/SciPy (no CI or lab receipt). OPENBLAS_NUM_THREADS=1 python -u /tmp/rh_pa2.py, exit 0. N=18, M=128 dealiased Fourier grid, Q=1, seed 20261203, initial modes 2,4,12,18 each amplitude magnitude 1/2 and random phase, chosen to expose an allowed sextet (not an unbiased emergence test). Same initial state and nonlinearity across log, bandwidth-matched quadratic, and one sorted-uniform random frequency control; all frequency endpoints matched to log 2 and log 18. Full interaction picture integrated at physical time 1/g; averaged at slow time 1. Units as P-M3. No zeta input; log dispersion and integer scale labels ARE stipulated. Finite random control uses diagonal-only exact averaged Hamiltonian (almost surely no equality for continuous random draws; numerical minimum recorded). 301 sample points, tolerances stated in code. Values are maximum sampled deviations, not certified global error.
+
+Reproduction (standalone executed algorithm):
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+from itertools import combinations_with_replacement
+from collections import Counter
+from math import factorial
+from fractions import Fraction
+
+def rank_exact(rows):
+    B={}
+    for row in rows:
+        v={i:Fraction(x) for i,x in row.items() if x}
+        while v:
+            k=min(v); c=v[k]
+            if k not in B:
+                B[k]={j:z/c for j,z in v.items()};break
+            for j,z in B[k].items():
+                q=v.get(j,0)-c*z
+                if q:v[j]=q
+                elif j in v:del v[j]
+    return len(B)
+for N in [16,32]:
+    seen={};rows=[]
+    for t in combinations_with_replacement(range(2,N+1),3):
+        k=(sum(t),t[0]*t[1]*t[2])
+        if k in seen:
+            v=Counter(t);v.subtract(seen[k]);rows.append(v)
+        else:seen[k]=t
+    print('exact rational rank',N,len(rows),rank_exact(rows),flush=True)
+N=18;n=np.arange(2,N+1);M=128
+pr=[p for p in n if all(p%d for d in range(2,int(p**.5)+1))]
+V=np.array([[next(i for i in range(20) if int(k)%int(p)**(i+1)) for k in n] for p in pr]);rng=np.random.default_rng(20261203)
+a0=np.zeros(len(n),complex)
+for k in [2,4,12,18]:a0[k-2]=np.exp(1j*rng.uniform(0,2*np.pi))/2
+tri=np.array(list(combinations_with_replacement(n,3)))-2
+mult=np.array([6/np.prod([factorial(v) for v in Counter(t).values()]) for t in tri]);i,j,k=tri.T
+def setup(kind):
+    if kind=='log':w=np.log(n);key=[(sum(t+2),int(np.prod(t+2))) for t in tri]
+    if kind=='square':w=n.astype(float)**2;w=(w-w[0])/(w[-1]-w[0])*np.log(N/2)+np.log(2);key=[(sum(t+2),int(np.sum((t+2)**2))) for t in tri]
+    if kind=='random':
+        w=np.sort(rng.uniform(0,1,len(n)));w=(w-w[0])/(w[-1]-w[0])*np.log(N/2)+np.log(2);key=[(z,) for z in range(len(tri))]
+    _,group=np.unique(key,axis=0,return_inverse=True);S=int(group.max())+1
+    def av(a):
+        terms=mult*a[i]*a[j]*a[k];A=np.bincount(group,weights=terms.real,minlength=S)+1j*np.bincount(group,weights=terms.imag,minlength=S)
+        v=mult*A[group]/3;grad=np.zeros(len(n),complex)
+        np.add.at(grad,i,v*np.conj(a[j]*a[k]));np.add.at(grad,j,v*np.conj(a[i]*a[k]));np.add.at(grad,k,v*np.conj(a[i]*a[j]));return grad
+    def full(a):
+        f=np.zeros(M,complex);f[n]=a;psi=np.fft.ifft(f)*M
+        return (np.fft.fft(abs(psi)**4*psi)/M)[n],np.mean(abs(psi)**6)
+    groups={}
+    for t,e in zip(tri,w[tri].sum(1)):groups.setdefault(sum(t),[]).append(e)
+    gaps=np.concatenate([np.diff(np.sort(v)) for v in groups.values()]);gap=min(gaps[gaps>1e-10]);print('min detuning',kind,gap,flush=True)
+    t=np.linspace(0,1,301);a=solve_ivp(lambda t,a:-1j*av(a),(0,1),a0,t_eval=t,method='DOP853',rtol=1e-11,atol=1e-13);assert a.success
+    A=a.y.T;Q=abs(A)**2;q=Q@V.T
+    print('averaged',kind,'prime drift',np.max(abs(q-q[0])),'pop excursion',np.max(abs(Q-Q[0])),flush=True)
+    for g in [.02,.01,.005,.0025]:
+        def rhs(t,b):
+            z=np.exp(-1j*w*t);return -1j*g*full(z*b)[0]*z.conj()
+        sol=solve_ivp(rhs,(0,1/g),a0,t_eval=t/g,method='DOP853',rtol=2e-9,atol=2e-11);assert sol.success
+        B=sol.y.T;pop=abs(B)**2;charge=pop@V.T
+        H=pop@w+g/3*np.array([full(b*np.exp(-1j*w*s))[1] for s,b in zip(t/g,B)])
+        err=np.max(np.linalg.norm(B-A,axis=1));dH=np.max(abs(H-H[0]));dQ=np.max(abs(pop.sum(1)-pop[0].sum()));dP=np.max(abs(pop@n-pop[0]@n));dq=np.max(abs(charge-charge[0]));ex=np.max(abs(pop-pop[0]));print(kind,g,'error',err,'charge',dq,'excursion',ex,'drift H Q P',dH,dQ,dP,flush=True)
+        assert max(dH,dQ,dP)<1e-6
+for kind in ['log','square','random']:setup(kind)
+```
+
+Measured results (rounded from stdout; all twelve conservation assertions passed):
+```
+kind    g       full-vs-average l2  charge drift  max population excursion
+log     .02     .230773351          .0151270015   .0990902777
+log     .01     .124594867          .0037548188   .1267037297
+log     .005    .060316916          .0010625194   .1353812001
+log     .0025   .030372112          .0002526699   .1399149688
+square  .02     1.431296710         .5390615742   .2477037426
+square  .01     .214248644          .0678899606   .0673454828
+square  .005    .109011183          .0193468983   .0206571649
+square  .0025   .057306309          .0049947602   .0061358598
+random  .02     .856205809          .2915366346   .2670389682
+random  .01     .700149196          .2083568740   .2083568740
+random  .005    .562308346          .1200272076   .1277612553
+random  .0025   .474103796          .0523782888   .0589800038
+```
+Max H,Q,P drift across runs <=4.39e-8,2.22e-8,2.21e-7 respectively. Minimum nonzero numerical detuning (difference threshold 1e-10) log .000988142373, square .013732653608, random .000015872319. Averaged log maximum charge drift 1.91436e-11, occupation excursion .143815421; averaged square and random both charge drift 2.00548e-11 and excursion 3.34255e-12 for this prepared state. The square and random averaged outcomes are stationary occupations, not universal absence of nonlinear transfers. Full log charge drift falls by approximately 60x over an eightfold coupling reduction while occupation transfer remains large; full-vs-average error approximately linear in g over smallest couplings. Random control has much smaller near-gap and is not yet in a comparable uniform weak-coupling regime. Only one random instance and one initial state, no tolerance sweep in this cycle, no rate claim from four points. Numerical energy conservation is a diagnostic and not a global error certificate.
+
+Conditional falsifiable prediction: a physical ring independently verified to have log-like mode energies and local sextic response should show order-one population exchange at times ~1/g while prime-charge leakage diminishes as interaction strength is decreased at fixed finite bandwidth. A generic equal-bandwidth spectrum need not do so for the same prepared state. The prediction fails as a demonstration of spontaneous prime emergence: log frequencies are inputs, and near-detunings and overlap coefficients of a real material must be independently measured. It does not establish any RH zero, physical critical line, continuum limit or golden-specific effect. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the finite-cutoff averaging statement; experiment remains conditional, no physical gate changed. Not a substantial independently generated physical discovery and not a decisive falsification of the broad hypothesis; no routine notification.
+
+RESUME HERE: P1 remains open. Audit next independently generated scale spectrum for the simultaneous actual detuning and local interaction scales; use full resonant Hamiltonian including multiplicity and self-shifts, not ordered overlap linewidth proxy. Do not spend further cycles repeating log-grid dynamics absent a material generator. Manager may integrate this result as finite conditional validation and an explicit uniform-cutoff caveat.
