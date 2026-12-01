@@ -154,3 +154,111 @@ All four decomposition checks met tolerance 1e-8. No asymptotic inference from t
 
 ## RESUME HERE (C2)
 G1 remains OPEN. The fine-scale cusp sector has an unconditional critical-scale smoothing error in the actual signed echo; compare C2.5 with the manager's resolved-denominator bound and the auditor's A2c. Next single action: expand the averaged receiver A_Y R_D using exact signed cell integrals of S, retaining the constant term, and attempt a uniform bound on the resulting quadratic form (or exhibit the precise coherent block that survives the averaging). Request independent review of C2.2–C2.5. No separate Mertens route, no changes to manager or integration files, no physical gates or old workflow edits.
+
+
+## C3 — 2026-12-01: exact signed radius-cell energy, rigorously compressed high-divisor receiver, and scalar obstruction
+
+Status: analytic candidate, independent audit pending; G1 OPEN. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M3 c55a1461494105c544e0d5850dfa3a6c0ef0eae2, C2 25fb19da05c2f663ab73dde13131d3d24ea7bcf9, AUDIT A3 8e07b34d40dd984a8df160e6c61a469cacec464a (agrees C2.2–5 and M3), OBLIGATIONS I2 586eeadae509eb834f3b5cdd0c851b4d07623205, ARITHMETIC_SPECTRUM A6 64794fac39ec1462a057574ee3236548d1cb1aa2, ZERO_EXCLUSION Z5 21605160506b3c2f79127156afb83c2dac757f1f, SPIRAL_COMPUTATION SC2 212473e87b13ef8ddd4c8c639e1398794c6f1c8b read. Recovered earlier conversation context as summarized in C1 and BOARD, no new raw historic receipts. M3 already pays fixed-radius increments; this run treats the actual joint LEVEL, using exact finite cell means, pays near ORIGINAL-divisor covariance bands (distinct from A6 reduced-frequency determinant bands), and quantifies compression of the high-divisor coordinate. No change to peer files, old translation, physical gates or workflows. No literature novelty claim.
+
+### C3.1 Exact signed cell mean: no quadrature and no separated constant bound
+
+Let Y>=16 real, D=floor(sqrt Y), L=sqrt D, N=floor(2Y), J=ceil(Y/L), ell=Y/J, v_j=Y+j ell (0<=j<=J). Use the probability measure dnu=2Y dv/v² on [Y,2Y]; its density relative to dv/Y is between 1/2 and 2, so it measures the same critical energy up to constants. Cell probabilities w_j=2Y(1/v_j-1/v_(j+1)), j=0,...,J-1. Define projection P onto functions constant on each cell, taking the weighted mean on that cell. The symbol w_j is unrelated to the kernel w(u) in C1.
+
+The primitive of the signed S kernel in the appropriate measure is elementary. Set B_d(v)=v^(-1) sum_(m<=v/d) w(md/v), where w(u)=2[sqrt(1-u²)-u arccos u], extended by zero for u>=1. The identity k=-(u w)' and w(1)=0 imply
+ B'_d(v)=S(v/d)/v².
+There are no activation boundary terms, and the identity is valid by local absolute continuity (in fact B_d is C¹). Thus define the finite real matrix
+ F_(j,d)=[B_d(v_(j+1))-B_d(v_j)]/[1/v_j-1/v_(j+1)], D<d<=N.       (C3.1)
+The exact projected receiver is r_j=M_D+sum_(D<d<=N) z_d F_(j,d), with z_d=mu(d)/d and M_D=sum_(d<=D)mu(d)/d. No constant is discarded, and no infinite Gram kernel has been exchanged with a limit.
+
+By the variance identity for the unweighted cell means and C2.3,
+ ||R_D-P R_D||_nu² <= (2/ell) int_0^ell ||R_D(.+r)-R_D||_Y² dr
+ <= C L² log(6Y/L)/(YD) <= C log(2Y)/Y.
+Indeed each unordered pair of points in one cell contributes once, with r their difference, the integral is dominated by the full shift window, and the weighted projection minimizes weighted error. C2a's paid low sector then gives
+ ||h(log .)-P R_D||_nu <= C log(2Y)/sqrt(Y).                      (C3.2)
+This is a disjoint-cell exact implementation of the paid C2 smoothing, not a new bound on the level. In particular, the difference between this projection and C2's sliding average is also paid by the triangle inequality.
+
+### C3.2 Exact signed quadratic form; all near original-divisor bands paid
+
+Define m_d=sum_j w_j F_(j,d), f_(j,d)=F_(j,d)-m_d, C_Y=M_D+sum_d z_d m_d, and G_(d,e)=sum_j w_j f_(j,d)f_(j,e). Exactly,
+ ||P R_D||_nu²=C_Y²+sum_d z_d² G_(d,d)+2 sum_(d<e) z_d z_e G_(d,e).       (C3.3)
+The scalar term is the JOINT level, not the standalone M_D. The cross terms are genuinely signed even though G is positive semidefinite. C3.3 is a finite quadratic form of rank <=J-1 in the centered sector.
+
+The audited M2 wave formula and ordinary Bessel bounds give |S(v/d)-1|<=C sqrt(d/Y) uniformly for Y<=v<=2Y, including inactive d>v (then S=0 and d/Y>1). Orthogonal projection and removal of the weighted constant contract the norm, so G_(d,d)<=C d/Y, |G_(d,e)|<=C sqrt(de)/Y. Hence the entire original-divisor diagonal is O(log(2Y)/Y), and, for any integer K>=1,
+ sum_(D<d<e<=N, e-d<=K) |z_d z_e G_(d,e)| <= C K log(2Y)/Y.      (C3.4)
+For the last step use 1/sqrt(de)<=(1/d+1/e)/2 and count at most K neighbors of each index in each orientation. This covers every harmonic and includes the actual averaging and activation endpoints, unlike A6's reduced determinant bound. All fixed or polylog-width original-divisor bands thus cost only the required epsilon-scale energy even without signed cancellation. It does NOT pay the growing separation bands or the scalar term C_Y.
+
+### C3.3 Provable compression in the divisor coordinate at the target error scale
+
+Partition consecutive integers d=D+1,...,N into blocks starting at b and of length H(b)=max(1,floor(b^(3/2)/(8Y))), clipped at N. No fitted constants: 8 is merely a convenient slack in the inequality below. Define signed block weight Z_b=sum_(d in block b) mu(d)/d. Replace the full high-divisor receiver by
+ R^c_D(v)=M_D+sum_blocks Z_b S(v/b).
+For d in a nonsingleton block, d>=b and d-b<=H(b); hence uniformly on the radius interval,
+ 0<=v/b-v/d<=delta=2Y H(b)/b²<=1/(4 sqrt b).
+Along the interval from v/d to v/b, wherever S' is nonzero, the audited C2.2 bound gives |S'|<=C sqrt(d/Y) P_0(x), with P_0(x)=1+{x}^(-1/2). Its periodic primitive satisfies int_0^1 [int_x^(x+delta) P_0]^2 dx<=C delta² log(2/delta), as in C2. Since the interval of x=v/d values has length Y/d>=1/2, period averaging costs at most an absolute factor. Thus
+ ||S(./b)-S(./d)||_nu <= C sqrt(d/Y) delta sqrt(log(2/delta)) <= C sqrt(log(2Y)/Y).
+Here d/b<=2, and delta sqrt(log(2/delta)) is increasing on (0,1/2]; use its upper bound at 1/(4sqrt b). Singletons contribute exactly zero. Summing with |mu(d)|/d<=1/d, without replacing or assuming the sign of any Z_b, proves
+ ||R_D-R^c_D||_nu <= C log^(3/2)(2Y)/sqrt(Y).                      (C3.5)
+Projection contracts, so C3.2 and C3.5 yield
+ ||h(log .)-P R^c_D||_nu² <= C log³(2Y)/Y.
+This pays the intra-block variation uniformly at the required epsilon-scale; it does not assume cancellation inside a block. The number of columns is O(Y^(2/3)), versus O(Y) in C3.1: below b=(16Y)^(2/3) there are O(Y^(2/3)) starts, and on a dyadic shell [B,2B] above that threshold the length is >=B^(3/2)/(16Y), giving O(1+Y/sqrt B) starts. Sum geometrically over shells. The largest blocks near the macroscopic divisor scale contain order sqrt Y integers. Cell values now use exact C3.1 only at representative b and signed weights Z_b; the joint constant is still included. The error estimate is an asymptotic proof, not a fit or a claim that this lower-dimensional matrix has small operator norm.
+
+### C3.4 A precise obstruction: the retained scalar is already zero-sensitive
+
+The weighted mean of the exact full echo is, by C1c and the same primitive,
+ 2Y int_Y^(2Y) h(log v) dv/v² = q(log(2Y))-2q(log Y).
+Since the low sector has norm O(log(2Y)/sqrt Y), the left side differs from C_Y by at most that quantity. In particular, controlling only the centered Gram (or its diagonal and every nonzero rational frequency) cannot by itself pay the scalar. In fact an upper bound |C_Y|=O_eps(Y^(-1/2+eps)) for all sufficiently large real Y and every 0<eps<1/2 already contains the zero-exclusion difficulty. To see this, put Q(y)=q(log y). The identity gives 2Q(y)=Q(2y)+O_eps(y^(-1/2+eps)). Iterate forward in y, using the unconditional boundedness |q|<=1/2 and geometric summation of 2^(-j)(2^j y)^(-1/2+eps). Then Q(y)=O_eps(y^(-1/2+eps)). Consequently the Laplace transform of q on positive T extends holomorphically to Re s>-1/2 by absolute convergence on compact subregions. C1d's exact formula Q_+(s)=(H(s)-H(1))/(s-1) and Z1's uncanceled denominator poles at s=rho-1 forbid every nontrivial rho with Re rho>1/2. The functional equation gives the symmetric exclusion. Conversely RH and the peer Z2 tail implication plus C1c's |q(T)|²<=E(T)/2 give the claimed C_Y bound (adjust epsilon). This is a diagnostic of the actual scalar in C3.3, NOT a payment of it and not a separate standalone Mertens program. In particular, an assumed mean-zero condition on the high receiver is already a hidden RH-scale assumption. The result is compatible with nonzero critical-scale fluctuations, I2/A3 and M3.
+
+### Executed finite controls (local Python, NumPy/SciPy; no CI)
+
+The exact cell primitive was compared with adaptive quadrature including activation endpoints (6/6, abs tolerance 1e-8). The actual signed matrix and compressed receiver were then evaluated without quadrature, for all cells at Y=256,1024 and 257 evenly selected cells at Y=4096,16384. Selected weights renormalized, so large-Y rows are samples, not a certified full integral. Columns Y,D,total cells,sampled cells,original columns,compressed columns,mean-square,scalar-square,centered diagonal,centered signed off-diagonal,compression RMS:
+ 256 16 64 64 496 328 0.00013986758822017714 4.661813482061448e-06 0.0003899377050056981 -0.00025473193026758205 0.00036915510700525874
+ 1024 32 182 182 2016 936 5.936774382638399e-05 2.7818569486341408e-09 0.00011984969335362478 -6.0484731384189214e-05 0.00012817487252916456
+ 4096 64 512 257 8128 2569 1.1887822586965777e-05 1.5873299788276454e-07 3.498462237299557e-05 -2.3255532783912562e-05 4.1100931080634206e-05
+ 16384 128 1449 257 32640 6887 3.941640127407422e-06 9.320216260868305e-10 9.953105459154099e-06 -6.012397353372761e-06 1.2647964190625701e-05
+Actual exit 0. All four scalar/centered energy identities checked at absolute tolerance 1e-12. Negative centered off-diagonal terms are the actual signed arithmetic cross terms (not random phase controls). No uniform sign assertion or extrapolation.
+Reproduce with OPENBLAS_NUM_THREADS=1 python cone_cells.py, using the following exact executed script:
+```python
+import numpy as np
+from math import ceil,isqrt
+from scipy.integrate import quad
+N=32768
+mu=np.ones(N+1,dtype=np.int64); mu[0]=0
+phi=np.arange(N+1,dtype=np.int64)
+for p in range(2,N+1):
+ if phi[p]==p:
+  phi[p::p]-=phi[p::p]//p;mu[p::p]*=-1
+  if p*p<=N:mu[p*p::p*p]=0
+
+def k(u):return 4*u*np.arccos(u)-2*np.sqrt(np.maximum(0,1-u*u))
+def w(u):return 2*(np.sqrt(np.maximum(0,1-u*u))-u*np.arccos(u))
+def S(v,d):
+ x=np.arange(1,int(v/d)+1)*d/v
+ return k(x).sum()
+def P(v,d):
+ x=np.arange(1,int(v/d)+1)*d/v
+ return w(x).sum()/v
+for a,b,d in [(16,19,3),(16,19,18),(20.125,25.75,5),(20,21,31),(64,72,9),(100,104,1)]:
+ z=(P(b,d)-P(a,d))/(1/a-1/b)
+ pts=[j*d for j in range(int(a/d)+1,int(b/d)+1) if a<j*d<b]
+ q=quad(lambda y:S(y,d)/y**2,a,b,points=pts,epsabs=1e-13)[0]/(1/a-1/b)
+ assert abs(z-q)<1e-8,(a,b,d,z,q)
+print('weighted primitive quadratures 6/6')
+for Y in [256,1024,4096,16384]:
+ D=isqrt(Y);L=np.sqrt(D);J=ceil(Y/L);v=np.linspace(Y,2*Y,J+1);weights=2*Y*(1/v[:-1]-1/v[1:]);diff=1/v[:-1]-1/v[1:]
+ idx=np.unique(np.linspace(0,J-1,min(J,257),dtype=int));a=v[idx];b=v[idx+1];ww=weights[idx];ww/=ww.sum();delta=diff[idx]
+ n=np.arange(D+1,2*Y+1);r=mu[n]/n;const=np.sum(mu[1:D+1]/np.arange(1,D+1));mat=np.zeros((len(idx),len(n)))
+ for j,d in enumerate(n):
+  m=np.arange(1,2*Y//d+1)[None,:]*d
+  ua=np.minimum(1,m/a[:,None]);ub=np.minimum(1,m/b[:,None]);mat[:,j]=(w(ub).sum(axis=1)/b-w(ua).sum(axis=1)/a)/delta
+ exact=const+mat@r;block=np.zeros_like(exact);i=0;blocks=0
+ while i<len(n):
+  d=int(n[i]);h=max(1,int(d**1.5/(8*Y)));end=min(len(n),i+h)
+  block+=mat[:,i]*np.sum(r[i:end]);i=end;blocks+=1
+ block+=const
+ mean=ww@exact;center=mat-ww@mat;diag=np.dot(ww,np.sum((center*r)**2,axis=1));var=ww@((center@r)**2);energy=ww@(exact**2)
+ assert abs(energy-mean**2-var)<1e-12
+ err=np.sqrt(ww@((exact-block)**2))
+ print(Y,D,J,len(idx),len(n),blocks,energy,mean**2,diag,var-diag,err)
+```
+
+## RESUME HERE (C3)
+G1 OPEN. Request independent audit of C3.2–5, especially weighted projection, variable-divisor block compression and the scalar zero-sensitivity implication. The next single action is to bound the actual retained scalar C_Y through the exact joint cell primitive (or find a rigorous signed cancellation between its macroscopic block weights), not to repeat the increment law or bound M_D in isolation. C3.4 identifies why proving only the centered bands is insufficient. The finite experiments show the actual centered signed cross term is substantial, but do not prove its sign or magnitude universally. No new native or CI receipt, no RH proof, no physical claim, no other lane changes.
