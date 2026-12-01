@@ -512,3 +512,241 @@ for label,r in [('dyadic',2.),('golden',(1+sqrt(5))/2),('non-golden exp(.5)',exp
 ```
 
 RESUME HERE: G1 OPEN. Next implement M4's actual smooth receiver with an independently converged convolution approximation to its specified density, evaluate the retained joint zero+slow sector against the direct finite kernel, with controlled truncation and numerical error. SC4 shows why dilation phase coherence alone is not a payment; no need to repeat golden-vs-nearby-scale comparisons. Independent audit pending on SC4 identity application, no old project changes, no CI or RH proof.
+
+
+## SC5 — 2026-12-01: actual M4 convolution, finite A7 receiver and explicit approximation error
+
+Status: analytic approximation bound, finite JavaScript binary64 execution, independent audit pending. G1 OPEN. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager M5 BOARD 41975ae864700f5be8a52911d28f8192afbbc001 and M4 in same file, ARITHMETIC_SPECTRUM A7/A8 and own SC4 read. Prior discussions represented in current conversation and board; raw older receipts not newly recovered. M5 explicitly assigns actual M4 window. Use finite original-divisor form A7.1 instead of truncating an infinite rational-wave expansion.
+
+Let L=log 2, c=L/zeta(2), l_j=c/j^2, U_j independent uniform on [0,l_j]. M4 window is the law of sum U_j (quadrature, not arithmetic independence). For Y>=2 let r=3/pi, f(u)=h(log Y+u), S(z)=sum_(m<=z)k(m/z), k(x)=4x acos x-2sqrt(1-x^2) on [0,1], zero beyond. A7.1 gives f(u)=1/(rY exp u)+sum_d mu(d)/d [S(Y exp u/d)-x floor(1/x)] with x=d/(rY exp u). Split actual signed sum at D=floor(Y/8) solely as finite diagnostic (not asymptotic polylog cutoff, vacuous here).
+
+Integrate first uniform exactly, P(x)=4x acos x-6sqrt(1-x^2)-2 log(x/(1+sqrt(1-x^2))) for 0<x<1, P=0 for x>=1. P'=k(x)/x. Integral of k(n/y) over log y from log a to log b is P(n/a)-P(n/b). For floor reference Q(x)=H_floor(1/x)-x floor(1/x), x<1, zero beyond, H_m=sum_(j<=m)1/j; Q'=-floor(1/x) almost everywhere, continuous at breakpoints. Integrated reference for divisor d is Q(d/(rb))-Q(d/(ra)). These primitives eliminate quadrature at discontinuities; no Bessel modes discarded. Direct f uses totients; low/high parts use signed divisor coefficients; full floor reference computed separately and checked against 1/(rY exp u).
+
+For j=2,...,J discretize U_j by mean-preserving rounding to neighboring lattice points at spacing delta: conditional on U_j=(m+t)delta with 0<=t<1, weights 1-t,t. Integrate probabilities over uniform interval, convolve discrete laws. Replace omitted tail by exact mean (L-sum_(j<=J)l_j)/2. No Monte Carlo uncertainty. Check mass, mean, coefficient identities, direct vs reference+split, and independent product formula for W(-1). No Fourier/Bessel truncation error.
+
+### Analytic approximation error (ideal real arithmetic)
+Let target F (direct echo or low/high signed residual) have |F|<=M and total variation <=V on the window enlarged to maximum of true and discretized support. After convolution with first two continuous uniforms, its second distributional derivative is a four-term difference of F divided by l_1*l_2, bounded by 4M/(l_1*l_2). Replacing independent infinite tail by mean and rounding j>=3 costs at most 2M/(l_1*l_2)*[c^2/(36 J^3)+(J-2)delta^2/4]. Tail variance <=c^2/12 int_J^infinity x^-4 dx; rounding errors conditional mean zero and variance <=delta^2/4. Apply second-order estimate first to tail replacement, then rounding. For rounding j=2 after first uniform, g'=(F(t+l_1)-F(t))/l_1 has total variation <=2V/l_1. Mean-preserving rounding integrates piecewise linear interpolant. Integrated absolute interpolation error per cell <=delta^2/8 times variation of g' in cell (Green function for second derivative, also for measures); divide by l_2 and sum including partial cells. Combined:
+  err(M,V)=2M/(l_1*l_2)*(c^2/(36 J^3)+(J-2)delta^2/4)+delta^2 V/(4 l_1*l_2).
+Use integral_0^1 k=0, TV(k)<=6 by differentiating and integrating 4 acos x+2x/sqrt(1-x^2). Right rectangle Riemann error gives |S(z)|<=6 (extend by zero past 1). Floor reference in [0,1], variation <=3 ymax/d on log interval: decreases between jumps, each jump <=1, at most floor(r ymax/d) intervals plus endpoint, zero if inactive. S(y/d) variation <=6 ymax/d by summing activated terms. Thus subset I has M<=7 sum_(d in I)1/d and V<=9 ymax sum_(d in I)1/d^2. Direct echo M<=6 H_N and V<=6 ymax zeta(2) from full divisor form. N=floor(ymax) covers all terms. W(-1) finite product times exp(-tail mean) differs by <= tail variance/2 by second derivative bound of exp(-t) for t>=0. Divide by rY for reference error. These bound convolution approximation in exact real arithmetic, NOT interval-enclosed floating evaluation. Binary64 (including cancellation in P,Q and floor arguments) not formally certified; use independent identities and resolution comparisons as diagnostics.
+
+### Actual execution (local V8, not CI)
+Standalone JS, no external libraries or fitted constants; throws on failed mass/mean, coefficient, decomposition and reference checks.
+```javascript
+function compute(){
+ const L=Math.log(2),c=L/(Math.PI*Math.PI/6),r=3/Math.PI,l1=c,l2=c/4;
+ function dist(J,delta){
+  let p=[1],tail=L-c;
+  for(let j=J;j>=2;j--){
+   let l=c/(j*j);tail-=l;
+   let m=Math.floor(l/delta),t=l-m*delta,q;
+   if(m===0)q=[1-t/(2*delta),t/(2*delta)];
+   else {q=new Array(m+2).fill(delta/l);q[0]=delta/(2*l);q[m]=(delta/2+t-t*t/(2*delta))/l;q[m+1]=t*t/(2*delta*l);}
+   let z=new Float64Array(p.length+q.length-1);
+   for(let i=0;i<p.length;i++)for(let k=0;k<q.length;k++)z[i+k]+=p[i]*q[k];
+   p=z;
+  }
+  let mass=0,mean=0;for(let i=0;i<p.length;i++){mass+=p[i];mean+=p[i]*(i*delta+tail/2);}
+  if(Math.abs(mass-1)>1e-11||Math.abs(mean-(L-l1)/2)>1e-11)throw Error("distribution");
+  return {p,shift:tail/2,mass,mean};
+ }
+ function P(x){if(x>=1)return 0;let s=Math.sqrt((1-x)*(1+x));return 4*x*Math.acos(x)-6*s-2*Math.log(x/(1+s));}
+ function run(Y,J,delta){
+  let {p,shift,mass,mean}=dist(J,delta);
+  let ymax=Math.max(2*Y,Y*Math.exp(l1+shift+(p.length-1)*delta)),N=Math.floor(ymax),D=Math.floor(Y/8);
+  let mu=new Int8Array(N+1).fill(1),phi=Array.from({length:N+1},(_,i)=>i),H=new Float64Array(N+1),all=new Float64Array(N+1),low=new Float64Array(N+1),high=new Float64Array(N+1);mu[0]=0;
+  for(let a=2;a<=N;a++)if(phi[a]===a){for(let n=a;n<=N;n+=a){mu[n]*=-1;phi[n]-=phi[n]/a;}for(let n=a*a;n<=N;n+=a*a)mu[n]=0;}
+  for(let d=1;d<=N;d++){H[d]=H[d-1]+1/d;if(mu[d])for(let n=d;n<=N;n+=d){all[n]+=mu[d]/d;(d<=D?low:high)[n]+=mu[d]/d;}}
+  let coeffError=0;for(let n=1;n<=N;n++)coeffError=Math.max(coeffError,Math.abs(all[n]-phi[n]/n),Math.abs(all[n]-low[n]-high[n]));
+  if(coeffError>1e-12)throw Error("divisor coefficients");
+  function Q(x){if(x>=1)return 0;let m=Math.floor(1/x);return H[m]-m*x;}
+  let u=0,g=0,lo=0,hi=0,ref=0;
+  for(let i=0;i<p.length;i++){if(p[i]===0)continue;let y=Y*Math.exp(shift+i*delta),z=y*Math.exp(l1),f=0,gl=0,gh=0,fl=0,fh=0;
+   for(let n=1;n<=Math.floor(z);n++){
+    let v=(P(n/y)-P(n/z))/l1;f+=phi[n]/n*v;fl+=low[n]*v;fh+=high[n]*v;
+    if(mu[n]){let v2=mu[n]/n*(Q(n/(r*z))-Q(n/(r*y)))/l1;if(n<=D)gl+=v2;else gh+=v2;}
+   }
+   let a=p[i];u+=a*f;g+=a*(gl+gh);lo+=a*(fl-gl);hi+=a*(fh-gh);ref+=a*(1/y-1/z)/(r*l1);
+  }
+  let w=1,tail=L;for(let j=1;j<=J;j++){let l=c/(j*j);tail-=l;w*=(-Math.expm1(-l))/l;}w*=Math.exp(-tail/2);let refExact=w/(r*Y);
+  let varTail=c*c/(36*J**3),varGrid=(J-2)*delta*delta/4;
+  function err(M,V){return 2*M/(l1*l2)*(varTail+varGrid)+delta*delta*V/(4*l1*l2);}
+  let sumLo2=0,sumHi2=0;for(let n=1;n<=N;n++){if(n<=D)sumLo2+=1/(n*n);else sumHi2+=1/(n*n);}
+  let eU=err(6*H[N],6*ymax*Math.PI*Math.PI/6),eLo=err(7*H[D],9*ymax*sumLo2),eHi=err(7*(H[N]-H[D]),9*ymax*sumHi2);
+  let identity=Math.abs(u-g-lo-hi),nullErr=Math.abs(g-ref);
+  if(identity>1e-9||nullErr>1e-9||Math.abs(ref-refExact)>1e-7)throw Error("identity");
+  return {Y,J,delta,N,D,u,ref,g,lo,hi,retained:ref+hi,identity,nullErr,coeffError,mass,mean,eU,eLo,eHi,refProduct:refExact,refProductTailError:varTail/(2*r*Y)};
+ }
+ let results=[];for(let Y of [32,128,512])for(let [J,d] of [[64,2**-13],[128,2**-15]])results.push(run(Y,J,d));
+ results.push(run(512,256,2**-17));return results;
+}
+console.log(JSON.stringify(compute(),null,2));
+```
+Actual output (eU/eLo/eHi analytic approximation bounds, not measured identity residuals):
+```json
+[
+  {
+    "Y": 32,
+    "J": 64,
+    "delta": 0.0001220703125,
+    "N": 64,
+    "D": 4,
+    "u": 0.021909932925183128,
+    "ref": 0.023325799926576435,
+    "g": 0.02332579992657225,
+    "lo": 0.00006540793775122511,
+    "hi": -0.0014812749391405558,
+    "retained": 0.02184452498743588,
+    "identity": 2.0794997668271975e-16,
+    "nullErr": 4.184153024056059e-15,
+    "coeffError": 2.220446049250313e-16,
+    "mass": 1.0000000000000018,
+    "mean": 0.13588211196192432,
+    "eU": 0.00037333904407735547,
+    "eLo": 0.00023294485557772427,
+    "eHi": 0.00021954049587428798,
+    "refProduct": 0.023325798101987667,
+    "refProductTailError": 3.0786488298410864e-10
+  },
+  {
+    "Y": 32,
+    "J": 128,
+    "delta": 0.000030517578125,
+    "N": 64,
+    "D": 4,
+    "u": 0.02190995861153085,
+    "ref": 0.023325798518919506,
+    "g": 0.023325798518915374,
+    "lo": 0.00006543197552751783,
+    "hi": -0.0014812718829122398,
+    "retained": 0.021844526636007267,
+    "identity": 1.981921571303502e-16,
+    "nullErr": 4.1321113197767545e-15,
+    "coeffError": 2.220446049250313e-16,
+    "mass": 1.0000000000000022,
+    "mean": 0.1358821119619243,
+    "eU": 0.00004395118734074852,
+    "eLo": 0.000025122742155494982,
+    "eHi": 0.000027211425781957056,
+    "refProduct": 0.023325798289228827,
+    "refProductTailError": 3.848311037301358e-11
+  },
+  {
+    "Y": 128,
+    "J": 64,
+    "delta": 0.0001220703125,
+    "N": 256,
+    "D": 16,
+    "u": 0.006674071689557776,
+    "ref": 0.005831449981644109,
+    "g": 0.005831449981641254,
+    "lo": 0.000025499557872716617,
+    "hi": 0.0008171221500432055,
+    "retained": 0.006648572131687314,
+    "identity": 5.993469609499869e-16,
+    "nullErr": 2.854487479719836e-15,
+    "coeffError": 2.220446049250313e-16,
+    "mass": 1.0000000000000018,
+    "mean": 0.13588211196192432,
+    "eU": 0.000625605338366776,
+    "eLo": 0.0005727139125321302,
+    "eHi": 0.00022709575466981012,
+    "refProduct": 0.005831449525496917,
+    "refProductTailError": 7.696622074602716e-11
+  },
+  {
+    "Y": 128,
+    "J": 128,
+    "delta": 0.000030517578125,
+    "N": 256,
+    "D": 16,
+    "u": 0.006674095250802447,
+    "ref": 0.005831449629729877,
+    "g": 0.005831449629727087,
+    "lo": 0.000025509492766347016,
+    "hi": 0.0008171361283081372,
+    "retained": 0.006648585758038014,
+    "identity": 8.757100947165419e-16,
+    "nullErr": 2.789435349370706e-15,
+    "coeffError": 2.220446049250313e-16,
+    "mass": 1.0000000000000022,
+    "mean": 0.1358821119619243,
+    "eU": 0.00006571818058842882,
+    "eLo": 0.00005293784392896787,
+    "eHi": 0.000028104774041295436,
+    "refProduct": 0.005831449572307207,
+    "refProductTailError": 9.620777593253395e-12
+  },
+  {
+    "Y": 512,
+    "J": 64,
+    "delta": 0.0001220703125,
+    "N": 1024,
+    "D": 64,
+    "u": 0.0015596478085984028,
+    "ref": 0.0014578624954110272,
+    "g": 0.001457862495423587,
+    "lo": 0.000012699177412871652,
+    "hi": 0.00008908613576249344,
+    "retained": 0.0015469486311735206,
+    "identity": 5.492974781626248e-16,
+    "nullErr": 1.2559831646941078e-14,
+    "coeffError": 2.220446049250313e-16,
+    "mass": 1.0000000000000018,
+    "mean": 0.13588211196192432,
+    "eU": 0.001355329485322804,
+    "eLo": 0.0016341479911843669,
+    "eHi": 0.0002290775554940017,
+    "refProduct": 0.0014578623813742292,
+    "refProductTailError": 1.924155518650679e-11
+  },
+  {
+    "Y": 512,
+    "J": 128,
+    "delta": 0.000030517578125,
+    "N": 1024,
+    "D": 64,
+    "u": 0.0015596534393236797,
+    "ref": 0.0014578624074324691,
+    "g": 0.0014578624074450377,
+    "lo": 0.000012700035541131607,
+    "hi": 0.00008909099633000406,
+    "retained": 0.001546953403762473,
+    "identity": 7.506365320986141e-15,
+    "nullErr": 1.2568505264320962e-14,
+    "coeffError": 2.220446049250313e-16,
+    "mass": 1.0000000000000022,
+    "mean": 0.1358821119619243,
+    "eU": 0.00011734776021987472,
+    "eLo": 0.00012619414874592318,
+    "eHi": 0.00002833850750305197,
+    "refProduct": 0.0014578623930768017,
+    "refProductTailError": 2.4051943983133487e-12
+  },
+  {
+    "Y": 512,
+    "J": 256,
+    "delta": 0.00000762939453125,
+    "N": 1024,
+    "D": 64,
+    "u": 0.0015596543055842334,
+    "ref": 0.0014578623963594154,
+    "g": 0.0014578623963719696,
+    "lo": 0.000012700270576606668,
+    "hi": 0.00008909163863427127,
+    "retained": 0.0015469540349936867,
+    "identity": 1.38586787445244e-15,
+    "nullErr": 1.2554193795644153e-14,
+    "coeffError": 2.220446049250313e-16,
+    "mass": 0.9999999999999962,
+    "mean": 0.13588211196192437,
+    "eU": 0.000011413263733110855,
+    "eLo": 0.000010893240296429038,
+    "eHi": 0.00000352378943829642,
+    "refProduct": 0.001457862394558154,
+    "refProductTailError": 3.006492997891686e-13
+  }
+]
+```
+
+### Resume
+At Y=512,J=256,delta=2^-17, direct U=0.0015596543055842334, reference=0.0014578623963594154, low signed residual=0.000012700270576606668, high signed residual=0.00008909163863427127. Analytic ideal approximation bounds 1.1414e-5, 1.0894e-5, 3.5238e-6 respectively for direct, low and high. The signed low omission is directly computed, not assigned an asymptotic rate; the actual low cutoff Y/8 is not A7.4. At every resolution finite A7 reference agrees numerically; no sign randomization in this actual-window run (SC1/SC4 already separate controls). No extrapolation, novelty claim, physical identification, or RH proof. Next use same primitive and window to separate largest-prime p>sqrt(2Y) vs complementary sector A8 and quantify signed cross-family cancellation versus relative-sign controls, with approximation error. No old files, other owners, gates, workflows or schedule changed.
