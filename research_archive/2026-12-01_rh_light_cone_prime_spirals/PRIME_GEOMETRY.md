@@ -105,3 +105,56 @@ External standard inputs: NIST DLMF 25.2.1, 25.2.6–7 and 25.2.11, https://dlmf
 ## RESUME HERE — cycle 2
 
 Manager/integration/audit handoff: verify G5 absolute convergence, G6 normal product and exact zero orders, and G7 logarithmic coefficient (normalization retains, rather than removes, singularities). The single next geometry question is to seek a direct signed cross-prime cancellation estimate for finite logarithmic-time smoothing of D_2 and its higher interactions after subtraction of their actual s=1 main terms, without invoking the desired zeta zero-free region or a known RH-equivalent bound. Compare the resulting receiver with I1, rather than launch another independent criterion or duplicate the Bessel/high-denominator lane. If no bound follows, identify its arithmetic input precisely. G1 remains OPEN.
+
+
+## Cycle 3 — 2026-12-01: centered distinct-prime receiver, necessary zero-mode correction and paid arrival strip
+
+Status: G8–G10 analytic derivation, independent review pending; G1 OPEN. Read root AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), continuity (61459cfddab270c187cf628ed60b84749d290a0c), BOARD M3 (c55a1461494105c544e0d5850dfa3a6c0ef0eae2), OBLIGATIONS v2 (586eeadae509eb834f3b5cdd0c851b4d07623205), MANUSCRIPT (692cba82391a276204133aef869ef04bec334b9e), AUDIT A2 (9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19), CONE_ENERGY C2 (25fb19da05c2f663ab73dde13131d3d24ea7bcf9), SPIRAL_INTERACTIONS S8–S10 (8fcffb3976ce3136505401cd759c97c932b81), ZERO_EXCLUSION Z5 (21605160506b3c2f79127156afb83c2dac757f1f), and preceding owned G5–G7 (17fa52c46936893221e8d5903d2e6165f5a2662d). Recovered 1 Dec 14:48 discussion: P(s)=-zeta'(s+1)/zeta(s+1)-1/s, Q(s)=N(s)[P(s)^2-B_2(s+1)] and claimed repeated-prime tail O((1+T)^4 exp(-T)); exact N and proof were not recovered. Do not silently assume N had any particular formula. Below explicitly test the audited free circular K as N, and derive a minimal causal regularization and actual signed estimate. This is the assigned interactive geometry bridge, not a substitute criterion for G1 or the Z5 strip of the original linear feedback.
+
+### G8. Exact signed convolution and a multiplicity-independent detector
+
+Let A be the locally finite positive measure on [0,infinity) with mass Lambda(n)/n at log n for every n>=2, let L be Lebesgue measure there, and let nu=A-L. For Re s>0, absolute exponential-weighted convergence gives L nu(s)=P(s), by Euler differentiation; P is regular at s=0 with value -gamma_E. Distinguish measure L from the notation for its Laplace transform. The repeated-prime part is the finite positive measure
+  B=sum_(p,k>=2) (k-1)(log p)^2 p^(-k) delta_(k log p).
+Its Laplace transform equals B_2(s+1), by the expansion in G5, and is holomorphic for Re s>-1/2. Its total mass is strictly positive. Set C=nu*nu-B. Since causal convolution is locally finite and exponential-weighted absolute convergence holds in Re s>0, the exact signed measure is
+  C(du)=sum_(n=p^a q^b, p<q, a,b>=1) [2 log(p) log(q)/n] delta_(log n)(du)
+        + [u-2 A([0,u])] du.                                      (G8.1)
+This follows by unique factorization: the two ordered distinct-prime atoms at a product n have the stated coefficient; the k-1 possible pairs of same-prime positive powers give exactly B; A*L has density A([0,u]) almost everywhere, and L*L has density u. No other atom survives. In particular no multiple-counting of composite divisors or replacement of signed continuum by independent random phases is valid. All three terms (distinct pairs, mixed term, continuum pair) are retained.
+
+The transform is
+  LC(s)=P(s)^2-B_2(s+1)=F_2(s+1)/zeta(s+1)-2 Ahat(s)/s+1/s^2,       (G8.2)
+where Ahat(s)=-zeta'(s+1)/zeta(s+1) and F_2 is the G5 cone defect Dirichlet series. The normalization by zeta here is an analytic operation in Re s>0, not division by a presumed nonzero value at an unknown zero. In Re s>-1/2 the RHS continues meromorphically, P regular at zero. At any nontrivial zero rho with Re rho>1/2, set s0=rho-1. If the multiplicity is m, P=-m/(s-s0)+O(1), and LC has a double pole of coefficient m^2, even for m>1. This fixes the multiplicity blind spot of the unnormalized F_2 by changing the receiver, not by assuming all zeros simple. Detection is not exclusion; the normalized formula explicitly contains the logarithmic derivative.
+
+### G9. A necessary correction if the free circular kernel is used, and the complete repeated-prime tail proof
+
+The audited echo free kernel is K(t)=4 exp(-t) arccos(exp(-t))-2 sqrt(1-exp(-2t)) for t>=0, zero at negative t. Its transform, from the beta integral and the convolution defining K, is
+  N_K(s)=sqrt(pi) Gamma(s/2)/Gamma((s+1)/2) * (s-1)/(s+1)^2.
+Indeed the transform of (1-exp(-2t))^(-1/2) is B(s/2,1/2)/2 for Re s>0, and that of (1-2t)exp(-t) is (s-1)/(s+1)^2. The audited circular kernel identity and these transform conventions are also recorded in MANUSCRIPT section 2. K(t) tends to -2, with K(t)+2=O(exp(-t)), and K(t)=O(sqrt(t)) for 0<=t<=1, by Taylor expansion. Thus N_K has residue -2 at s=0.
+
+If the unspecified earlier N was intended to be N_K, the asserted decaying repeated-prime contribution is FALSE: dominated convergence against the finite B gives (K*B)(t) -> -2 B([0,infinity)) !=0. In fact even N_K LC has a genuine pole at s=0, since LC(0)=gamma_E^2-B_2(1)<0. For a rigorous strict sign, gamma_E is positive and less than H_5-log 5<log 2; the latter inequality follows from log 10>2 sum_(j=0)^6 (9/11)^(2j+1)/(2j+1)>137/60=H_5. The last rational comparison was executed locally with Python Fraction (seven terms 2.28612550677627 as decimal display; exact comparison True). But B_2(1)>=(log 2)^2 from its p=2 term. Hence no cancellation of this artificial zero-frequency pole occurs. If K* C had a square-integrable late tail, its Laplace transform at positive real s would be O(s^-1/2) by Cauchy-Schwarz (the function is locally bounded); the nonzero s^-1 pole contradicts this. This is an explicit failure of that unfiltered interpretation, not of the actual echo H=N_K zeta(s)/zeta(s+1), whose zero at s=0 in the ratio cancels its free pole. No claim that prior unspecified N was definitively N_K.
+
+An explicit pole-removing causal filter using only the existing unit log-time rate is
+  J(t)=K(t)-int_0^t exp(-(t-v)) K(v) dv,    N_0(s)=s/(s+1) N_K(s).
+The constant component -2 becomes -2 exp(-t), while the error K+2 and its convolution are O((1+t)exp(-t)); therefore |J(t)|<=C(1+t)exp(-t) for all t>=0. Near zero |J(t)|<=C sqrt(t), since the subtracted integral is O(t^(3/2)). J is not the original echo, and no fitted parameter is introduced. N_0 is holomorphic and nonzero in -1/2<Re s<0 by the gamma formula (gamma has no zeros and no argument there meets a pole); at zero N_0(0)=-2. Thus Q_0=N_0 LC is a causal, free, filtered quadratic receiver, retaining the double pole coefficient m^2 N_0(rho-1) at every hypothetical off-line zero, with the spurious zero-frequency pole removed. Its actual finite time expression is J*C; this is not a replacement for H or G1.
+
+To prove the repeated-prime estimate rigorously for this explicit N_0, for integers j>=0 use B([j,j+1))<=C(1+j)^2 exp(-j/2). In fact each atom's weight in this shell is <=(j+1)^2 exp(-j) since (k-1)(log p)^2<=(k log p)^2. The number of prime powers p^k<=exp(j+1) with k>=2 is <=exp((j+1)/2)+(j+1)/log 2 * exp((j+1)/3)<=C exp(j/2), even counting all integer bases. For t>=0 and j<=floor(t), the kernel on this shell is bounded by C(1+t-j) exp(-(t-j)) for all u<=t in the shell, including the last clipped shell. Summing gives
+  |(J*B)(t)| <= C sum_(j<=t) (1+j)^2 exp(-j/2)(1+t-j) exp(-(t-j))
+              <= C(1+t)^2 exp(-t/2).
+The final geometric sum of (1+t-j)exp(-(t-j)/2) is uniformly bounded. Integration proves
+  int_T^infinity |(J*B)(t)|^2 dt <= C(1+T)^4 exp(-T).                (G9.1)
+Thus the earlier reported rate is valid for this specified regularized free kernel, NOT for raw K, and requires no RH. This does not prove the same statement for convolution with h, which may itself contain a slower pole.
+
+### G10. A paid portion of the centered distinct-prime cross term (not a new RH equivalence)
+
+With the actual signed measure C of G8, for t>=2 set Delta(t)=exp(-t/3) and take the final arrival strip
+  Z(t)=int_(t-Delta(t),t] J(t-u) dC(u).
+For a participating atom n, n>=exp(t-Delta), weight 2 log p log q/n <=C t^2 exp(-t), because log p+log q<=log n<=t. The number of integer n in this interval is at most exp(t)Delta+1. Therefore the atom total variation there is <=C t^2(Delta+exp(-t)). The continuous density is bounded on this strip by C(1+t)^2, using A([0,u])<=sum_(2<=n<=exp u) log(n)/n<=C(1+u)^2 (integer comparison; no PNT). Its variation is <=C(1+t)^2 Delta. Finally |J(t-u)|<=C sqrt(Delta). Keeping all three signed contributions in the definition, one can bound this already-small strip by their variation:
+  |Z(t)|<=C(1+t)^2 sqrt(Delta)(Delta+exp(-t))
+        <=C(1+t)^2 exp(-t/2).
+Consequently int_T^infinity |Z(t)|^2 dt <= C(1+T)^4 exp(-T).   (G10.1)
+The strip includes products whose radius is within exp(t)(1-exp(-Delta)) ~ exp(2t/3) of the arrival radius, not just a single atom. The estimate is unconditional and covers all prime-power exponents and the same signed background. It differs from Z5's near-arrival strip for the original linear echo forcing: the product atoms here are weighted by 1/n. No inference about the full Q_0 or h follows from paying this strip. In particular the term int_[0,t-Delta] J(t-u)dC(u) is still unbounded at the desired rate; elementary absolute estimates on this remaining coherent region do not establish cancellation. The cross terms in the squared norm with this remainder are not asserted zero. The actual G1 h-tail remains the manager's only root target; the auxiliary quadratic receiver has not been shown to pay it.
+
+Provenance: DLMF 5.12.1 https://dlmf.nist.gov/5.12.E1 (beta integral), DLMF 25.2 https://dlmf.nist.gov/25.2 (Euler product, Laurent expansion); prior G5 and audited K in MANUSCRIPT section 2. No claim of publication novelty. Other than the exact seven-term rational sign check, all evidence is analytic, no numerical tail or CI receipt asserted.
+
+## RESUME HERE — cycle 3
+
+Manager/editor/auditor handoff: check the recovered bridge normalization and the unfiltered pole obstruction, G8.1 atom-continuum signs, G9.1 and G10.1 shell/arrival estimates. Retain the actual H and G1 unchanged. Next single step: seek genuine cancellation in the retained earlier-lag C sector using the exact product coefficients against the same J (rather than unsigned bounds), and test whether any resulting bound transports to the actual I1 feedback. If such transport cannot be established, report it rather than introducing another independent root. No old research, protected workflow, physical gate, peer file or schedule changed.
