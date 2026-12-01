@@ -251,3 +251,71 @@ print(N,first,pair,non_squarefree_pairs,2*(first+pair))
 ## RESUME HERE — cycle 4
 
 Manager/integration/auditor handoff: G11.1–2 transport exact cone pair weights through the signed divisor inversion and I1; G12 shows why the atomic mixed coefficient cannot invert the original M4 slow sector and records the two required continuum pieces; G13 pays early auxiliary arrivals only. Single next geometry action: combine the signed continuum primitive V_1,V_2 terms in G11.2 with the same frozen horizon and M4 smoothing to see whether the prime-denominator obstruction can be removed by a joint coefficient identity, or identify the remaining correlation precisely. Do not launch another equivalent RH target or claim a physical metric. Existing old project, gates, workflows, manager/integration/peer files and schedules unchanged. No claim of literature novelty, completed RH proof or native CI receipt.
+
+
+## Cycle 5 — 2026-12-01: joint continuum transport, exact null-coordinate factorization and inverse obstruction
+
+Status: analytic derivation G14–G16, independent audit pending; G1 OPEN. Read root AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M5 41975ae864700f5be8a52911d28f8192afbbc001, MANUSCRIPT dc698d502f6e2c17d122aa33b2863beefc6d3b16, OBLIGATIONS 8c0c5643de728703fae133331daff68475b7fde1, ARITHMETIC_SPECTRUM A7 142793f09e0f08e9e9afc2c7f72459d921b68d5e, AUDIT A4 63088e46a6b56561c76ed7c4b16211d2198f52cd, CONE_ENERGY C4 56437d7b52c4df9be6f2c6df3cda4321a658d347 and previous G11–13. Older full conversation/raw historical receipts not independently retrieved; prior equations and repository anchors retained. Follow M5 geometry handoff; no competing root.
+
+### G14. Exact joint continuum transport at the same frozen horizon
+
+Use A7's F(x), G(x), V(x)=F(x)-G(x), r=3/pi and M4's fixed smoothing window w. Here V is the compact flat DIFFERENCE weight, not G11's unsmoothed V(t). Let T=log Y, N=floor(2Y), m(d)=mu(d)/d, and define the bilateral functions
+ U(T)=int w(u) h(T+u) du=sum_d m(d) F(d exp(-T)),
+ R(T)=sum_d m(d) G(d exp(-T))
+     =int w(u) exp(-(T+u))/r * 1_{r exp(T+u)>=1} du,
+ L(T)=U(T)-R(T)=sum_d m(d) V(d exp(-T)).
+All have finite left support, and R(T)=W(-1) exp(-T)/r for T>=-log r. The exact formula for R, including earlier T, follows from the finite divisor identity, not by extending its late exponential back to minus infinity. All are smooth in T because of the fixed compact window. For fixed T all sums and all causal convolutions with C=nu*nu-B are locally finite (the functions vanish sufficiently far in the past). Define, for x>0,
+ V_[1](x)=int_x^2 V(v) dv/v,
+ V_[2](x)=int_x^2 log(v/x) V(v) dv/v,
+zero for x>=2; these are the first two bilateral causal primitives of V(d exp(-T)), with the same horizon N. By G11.1, with all continuum signs preserved,
+ ((U-R)*C)(T)=sum_(d<=N) m(d)[D_2(d)V(x)+2 log(d)V_[1](x)+V_[2](x)], x=d exp(-T).   (G14.1)
+This is exact for the full A7 difference kernel, not just its Bessel half. Derive it by convolution of the atom contribution with m_log, which gives m(d)D_2(d), and of the mixed atom-continuum part with m_log, which gives 2 m(d)log(d) times the first primitive. L*L in G8 gives the second primitive. The reference contribution R*C must be retained if one wants U*C itself. Formula G14.1 has no hidden cutoff change or independent signs.
+
+The original A7 small-divisor rejection DOES NOT carry unchanged to the primitive terms. Put M_j=int_0^2 (log v)^j V(v) dv/v, j=0,1, finite by flatness. Then as x decreases to 0,
+ V_[1](x)=M_0+O(exp(-c'/sqrt x)),
+ V_[2](x)=M_1-M_0 log x+O(exp(-c'/sqrt x)).
+For the errors substitute z=1/sqrt v in the omitted integrals, or bound the extra log factor by absorbing part of the exponential. Thus early divisors in G14.1 carry the exact signed polynomial m(d)[M_0(T+log d)+M_1] up to flat remainder, not a negligible absolute contribution.
+
+In fact M_0 is nonzero. By audited A7 Mellin formula, W(0)=1, zeta(0)=-1/2, zeta'(0)=-log(2pi)/2, and kappa(s)=sqrt(pi) Gamma(s/2)/Gamma((s+1)/2)*(s-1)/(s+1)^2 = -2/s+6-2 log 2+O(s). The last follows from the gamma expansion and duplication formula. Hence zeta(s) kappa(s)=1/s-3+log(4pi)+O(s), whereas zeta(s+1)r^s/(s+1)=1/s+gamma_E+log r-1+O(s). Subtract before taking s=0:
+ M_0=log(4pi^2/3)-2-gamma_E.                                 (G14.2)
+This near cancellation is exact as a formula but is not equality to zero. The rational enclosure below certifies -0.0001 < M_0 < -0.00005. In particular the d=1 column grows linearly in T in the undifferentiated G14.1; this is not a lower bound on the signed total, nor a new standalone Mertens target. It is a specific obstruction to reusing A7's flat-column pruning on the integrated geometry.
+
+### G15. Two log-time derivatives eliminate the primitive floor and reveal the two null coordinates
+
+Define D=-x d/dx, so D is the derivative in T at x=d exp(-T). Since the primitives and V are smooth and flat at x=2, differentiating G14.1 twice produces no boundary terms even as the frozen horizon changes:
+ ((U-R)*C)''(T)=sum_(d<=N) m(d) [D_2(d) D^2+2 log(d) D+1] V(d exp(-T)).     (G15.1)
+Equivalently this is the exact mixed signed transport into the A7 weight, with the original reference part (R*C)'' added to obtain (U*C)''. Its finite horizon and flatness are those of A7. For any fixed m the A7 estimate |D^m V(x)|<=C_m exp(-c_m/sqrt x) holds, so the full joint G15.1 sum over d<=Y/log^4 Y is O_A(Y^-A) for each fixed A>0, using |D_2(d)|<=log^2(2Y), harmonic summation, and the same log^4 cutoff. This pays the continuum primitives' early columns only AFTER the specified differentiation and reference subtraction; it does not establish their undifferentiated decay or the original scalar bound. The reference is explicit and not silently discarded.
+
+For each d define X_p=v_p(d)log p, T_d=log d, R_d=(sum X_p^2)^(1/2). Then the column differential operator in G15.1 has the exact factorization
+ 1+2 T_d D+(T_d^2-R_d^2)D^2
+     = [1+(T_d+R_d)D][1+(T_d-R_d)D].                         (G15.2)
+This is a direct consequence of the logarithmic cone identity, with two genuine nonnegative arithmetic null coordinates T_d+R_d and T_d-R_d. The latter vanishes exactly for prime powers or d=1. On a prime p, the actual coefficient is now (1+2 log(p)D)V(x), not zero; it is not identically zero on 0<x<2 because otherwise V would solve a first-order constant-coefficient ODE in log time, with zero terminal value, forcing V identically zero. A7/C4 already give V>0 on an outer interval. On composites containing at least two distinct primes both factors are active. Nonsquarefree d vanish through m(d), not through the differential operator. Thus the continuum terms restore the prime-denominator column lost by the pure pair defect. No physical Minkowski metric or wave equation is inferred.
+
+### G16. Why this exact factorization does not yet invert the signed residual
+
+For a FIXED d and positive a, the causal zero-prehistory inverse of 1+a partial_T is convolution by a^(-1)exp(-T/a) 1_{T>=0}, with transform (1+a s)^(-1). If a=0 the inverse is the identity. The G15.2 factors have a_+=T_d+R_d>=log d and a_-=T_d-R_d>=0. For prime columns the single nontrivial inverse has pole s=-1/(2 log p). Therefore there is no common fixed negative half-plane width for the family of individual inverses: the poles approach zero along arbitrarily large primes. For any fixed eta>0, the weighted L1 norm int_0^infinity exp(eta t) a_+^(-1)exp(-t/a_+)dt is infinite once eta>=1/a_+. This precludes a uniform fixed-rate exponential norm estimate from naive columnwise causal inversion. It does not prohibit a compact-time alternative, cancellation between columns, or an inversion of the whole actual signed sum by another mechanism. Indeed the varying operator cannot be pulled outside the sum. The restored prime columns therefore do not by themselves provide the missing bound for A7. The actual G1 scalar remains the sole root; no additional equivalent RH criterion claimed.
+
+### Executed rational enclosure for G14.2 (local Python; exit 0, no CI)
+
+For N>=1, delta_N=H_N-log N-gamma_E equals sum_(k>=N) int_k^(k+1) (t-k)/t^2 dt. Since t^-2 decreases, each integral is at most half the integral of t^-2 on that cell, by pairing opposite points. Its deficit is at most (1/k^2-1/(k+1)^2)/2 by subtracting the constant (k+1)^-2 and using |t-k-1/2|<=1/2. Thus 1/(2N)-1/(2N^2)<=delta_N<=1/(2N). For log bounds, use the positive atanh series with tail geometric majorant after powers-of-two reduction into [1,2], and Machin alternating rational bounds for pi. Actual execution:
+```python
+from fractions import Fraction as Q
+N=200
+def atan(q,m):
+ s=sum((Q((-1)**j,(2*j+1)*q**(2*j+1)) for j in range(m)),Q(0)); t=s+Q((-1)**m,(2*m+1)*q**(2*m+1));return min(s,t),max(s,t)
+a,b=atan(5,12); c,d=atan(239,5); pl,pu=16*a-4*d,16*b-4*c
+def log12(x,m=24):
+ z=(x-1)/(x+1); s=2*sum((z**(2*j+1)/(2*j+1) for j in range(m)),Q(0));return s,s+2*z**(2*m+1)/((2*m+1)*(1-z*z))
+def lg(x):
+ k=0
+ while x>2:x/=2;k+=1
+ a,b=log12(x);c,d=log12(Q(2));return a+k*c,b+k*d
+L=lg(4*pl*pl*N/3)[0];U=lg(4*pu*pu*N/3)[1];H=sum((Q(1,k) for k in range(1,N+1)),Q(0));lo=L-2-H+Q(1,2*N)-Q(1,2*N*N);hi=U-2-H+Q(1,2*N)
+assert Q(-1,10000)<lo<=hi<Q(-1,20000)
+print(float(lo),float(hi))
+# -8.42374228265242e-05 -7.173742282652283e-05
+```
+The inequality is exact rational; decimal endpoints are display only. No numerical RH-scale estimate or native receipt. Classical function values via zeta functional equation and gamma duplication; see DLMF https://dlmf.nist.gov/25.4 and https://dlmf.nist.gov/5.5. No literature novelty assertion.
+
+## RESUME HERE — cycle 5
+Manager/integration/auditor handoff: audit G14.1 bilateral reference and primitives, exact nonzero M_0, G15.1–2 cone-coordinate factorization, and G16's precisely scoped inverse obstruction. The full joint differentiated geometry has the same flat small-divisor cutoff, and restores the prime columns; it cannot be inverted by a uniform fixed-rate per-column inverse. Next single geometry question: exploit the factorization jointly on the surviving squarefree macroscopic columns of A7/M5 (not separate inverses or undifferentiated primitive estimates), or prove a precise obstruction. G1 OPEN. Only this owned report updated; old project, gates, workflows, schedules and other owner files untouched.
