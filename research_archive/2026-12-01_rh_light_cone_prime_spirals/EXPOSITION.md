@@ -697,3 +697,76 @@ All equal-energy cases E=[.12,.12]. Energy-scaled r=0 control E=[.12,2.41026443]
 Physical discriminator: prepare equal-energy pulses at radii X and exp(3)X in the same measured linear medium, calibrate local nonlinear strain coefficient independently, compare normalized displacement under a spatial dilation. Compensation g=Z predicts shape covariance; uncompensated g=1 predicts that one must increase the second pulse energy by exp(3) to recover it. This is a constitutive scaling law, not evidence of primes, zeta modes or a unique critical half exponent (m may vary). The additive local Fourier selection rule offers no automatic arithmetic generation. Ordinary scale covariance is insufficient; no user notification. Manager can use these controls to reject false identification of logarithmic geometry with universal nonlinear invariance.
 
 RESUME HERE: X9 conditional model completed to stated scope, remaining physical identification OPEN. Next test a locally dynamical, positive-energy constitutive field (instead of prescribing g=Z) to see whether the equal-energy covariance survives backreaction, with frozen-field and uncompensated controls. Coordinate with Critical Threshold; do not duplicate its charge/vortex system. No registry or workflow change.
+
+
+## X10 — 2026-12-01 22:56 GMT: dynamical constitutive compensation has a finite-energy obstruction
+
+Manager P-M4 handoff, AGENTS and BOARD read, resume X9 (EXPOSITION blob edcb952057d08b7ce084b3702324326e85cad884). Private checkpoint, no routine notification. Physical hypothesis: local reversible material backreaction might generate equal-energy dilation covariance without prescribing g=Z. Use X9's normalized logarithmic coordinate x, displacement v, D=partial_x-m, m=.5. Give a real constitutive field c positive kinetic, gradient and mass energy. Dimensionless Hamiltonian on the line:
+H=integral [v_t²/2+(Dv)²/2+G0(x) exp(c)(Dv)^4/4 + c_t²/2+c_x²/2+omega² c²/2] dx.
+All terms nonnegative, no fitted or arithmetic constants. Physical units as X9, c dimensionless, omega in inverse time units. Equations v_tt=(partial_x+m)[Dv+G0 exp(c)(Dv)^3], c_tt=c_xx-omega² c-G0 exp(c)(Dv)^4/4. Autonomous, time-reversal symmetric, energy-conserving for smooth decaying solutions or boundary conditions eliminating flux. G0=1 is an explicitly compensated translation-invariant control; G0=exp(-x) is the uncompensated model; smooth seeded random G0 and frozen c=0 are null controls. Coupling may be viewed as a positive-energy elastic internal coordinate, not an independently derived material.
+
+**Exact obstruction (analytic, independent audit pending):** for any finite-energy c on the full line with omega>0, H >= omega |c(x)|² at every point. Indeed, complete the square on each half-line ending at x: integral (c_x²+omega² c²)/2 >= omega c(x)²/2 on EACH half, by the endpoint difference of c² and decay of H^1 functions. For two isolated excitations of energy E each, |c2(x+a)-c1(x)| <= 2 sqrt(E/omega) at all times of regular energy-conserving evolution. To equalize the nonlinear coefficient after aligning coordinates and dividing the second displacement by amplitude ratio b, bare G0=exp(-x) requires c2(x+a)-c1(x)=a-2log b, at any point with nonzero strain where the *local cubic stress coefficient* is to match. Thus necessary E >= omega (a-2log b)^2/4. This is a budget obstruction to a specific constitutive compensation mechanism, NOT a general proof that two different media cannot have the same wave profile at an instant (nor that another constitutive field cannot do the job). For exactly equal amplitudes, a=3, omega=1, required E>=2.25 versus tested E=.12. The small actual bare amplitude difference b about 1.05 barely changes this obstruction. Even omega=.5 gives required energy above .12. Full-line bound, not a claimed exact finite-lattice bound. A finite-energy static c field also cannot globally replace a growing logarithmic profile by a constant effective coefficient. Translation invariance with G0=1 survives backreaction precisely because the background was already compensated; it is not spontaneous compensation.
+
+### Executed finite experiment
+Local Python/NumPy, OPENBLAS_NUM_THREADS=1 python /tmp/rh_x10.py, exit 0, all 15 energy and edge assertions passed. Compact pulses at x=0,3, same full initial energy .12, c=c_t=0, T=2.5, no external forcing. Node v fixed endpoints, bond c free endpoints. Discrete forces are negative Hamiltonian gradients divided by h, leapfrog. Code:
+```python
+import numpy as np
+m=.5; shift=3.; T=2.5; E0=.12
+def run(h,kind,active,omega=1.,dtfac=.02):
+ x=np.linspace(-9,12,round(21/h)+1); h=x[1]-x[0]; xm=(x[:-1]+x[1:])/2
+ G0=np.ones(len(xm)) if kind=='comp' else np.exp(-xm)
+ if kind=='random':
+  phases=np.random.default_rng(20261201).uniform(0,2*np.pi,4)
+  G0=np.exp(.35*sum(np.cos(j*xm/2+phases[j-1]) for j in range(1,5)))
+ G0=G0[:,None]
+ def D(v):return np.diff(v,axis=0)/h-m*(v[:-1]+v[1:])/2
+ def quantities(v,p,c,r):
+  d=D(v); g=G0*np.exp(c); Ewave=h*(.5*np.sum(p*p,axis=0)+.5*np.sum(d*d,axis=0)+.25*np.sum(g*d**4,axis=0)); Ec=h*.5*(np.sum(r*r+omega**2*c*c,axis=0)+np.sum((np.diff(c,axis=0)/h)**2,axis=0));return Ewave,Ec
+ def force(v,c):
+  d=D(v); g=G0*np.exp(c); f=d+g*d**3; a=np.zeros_like(v); a[1:-1]=(f[1:]-f[:-1])/h+m*(f[1:]+f[:-1])/2
+  b=np.zeros_like(c)
+  if active:
+   z=np.diff(c,axis=0)/h**2; b[1:-1]=z[1:]-z[:-1]; b[0]=z[0]; b[-1]=-z[-1]; b-=omega**2*c+.25*g*d**4
+  return a,b
+ z=x[:,None]-np.array([0.,shift]); v=np.zeros_like(z); inside=abs(z)<1; v[inside]=np.exp(-1/(1-z[inside]**2));p=np.zeros_like(v); c=np.zeros((len(xm),2));r=np.zeros_like(c)
+ d=D(v); A=.5*h*np.sum(d*d,axis=0);B=.25*h*np.sum(G0*d**4,axis=0); q=2*E0/(A+np.sqrt(A*A+4*B*E0)); v*=np.sqrt(q); amp=np.sqrt(q[1]/q[0]);a,b=force(v,c)
+ steps=round(T/(dtfac*h));dt=T/steps; drift=0; maxec=np.zeros(2)
+ for i in range(steps):
+  p+=dt/2*a;r+=dt/2*b;v+=dt*p;c+=dt*r;a,b=force(v,c);p+=dt/2*a;r+=dt/2*b
+  if i%20==0 or i==steps-1:
+   ew,ec=quantities(v,p,c,r);drift=max(drift,max(abs((ew+ec)/E0-1)));maxec=np.maximum(maxec,ec/E0)
+ s=round(shift/h)
+ def err(v):return np.linalg.norm(v[s:,1]/amp-v[:-s,0])/np.linalg.norm(v[:-s,0])
+ edge=max(np.max(abs(v[:5])),np.max(abs(v[-5:])),np.max(abs(c[:5])),np.max(abs(c[-5:])))
+ assert drift<2e-4 and edge<1e-7,(drift,edge)
+ print(h,kind,active,omega,dtfac,'error',err(v),err(p),'max field E/E0',maxec,'min chi',c.min(axis=0),'drift',drift,'edge',edge,flush=True)
+for h in [.05,.025]:
+ for kind in ['comp','bare','random']:
+  for active in [False,True]:run(h,kind,active)
+for omega in [.5,2.]:run(.025,'bare',True,omega)
+run(.025,'bare',True,dtfac=.01)
+
+```
+
+Measured aligned displacement and velocity relative L² errors, maximum sampled internal field energy fraction at the two pulse locations (separate simulations vectorized), max total-energy drift. All omega=1 and dt/h=.02 unless noted.
+|h|background|active|v error|p error|max internal E/E0 pair|max drift|
+|---|---|---|---:|---:|---|---:|
+|.05|comp|no|2.52e-15|3.06e-14|0,0|5.30e-6|
+|.05|comp|yes|3.04e-15|3.18e-14|5.929e-5,5.929e-5|5.30e-6|
+|.05|bare|no|.27261968|.60317264|0,0|5.80e-5|
+|.05|bare|yes|.27249925|.60275306|1.053e-4,1.238e-6|5.84e-5|
+|.05|random|no|.04630484|.32264182|0,0|6.77e-6|
+|.05|random|yes|.04628571|.32251574|5.236e-5,7.024e-5|6.77e-6|
+|.025|comp|no|3.98e-15|9.20e-14|0,0|2.70e-6|
+|.025|comp|yes|4.25e-15|8.65e-14|5.627e-5,5.627e-5|2.70e-6|
+|.025|bare|no|.27041428|.59664144|0,0|5.17e-5|
+|.025|bare|yes|.27029078|.59632933|1.042e-4,1.224e-6|5.10e-5|
+|.025|random|no|.04462473|.50071814|0,0|4.09e-6|
+|.025|random|yes|.04460894|.50057781|4.934e-5,6.604e-5|4.09e-6|
+|.025|bare omega=.5|yes|.27026878|.59629453|1.160e-4,1.284e-6|5.10e-5|
+|.025|bare omega=2|yes|.27034210|.59641496|8.578e-5,1.093e-6|5.10e-5|
+|.025|bare half dt|yes|.27028837|.59643491|1.042e-4,1.224e-6|1.50e-5|
+
+Largest sampled energy drift 5.844e-5, edge <6e-124 across all rows. At finer grid bare dynamic final min c=-.00181151,-.00013742, compared with required O(3) constitutive contrast. Backreaction changes bare displacement shape discrepancy by ~0.046% relative, not by an order-one amount. Random velocity discrepancy not spatially converged, only one random profile, no continuum numerical enclosure. Compensated discrete shift agreement reflects imposed translation symmetry and negligible boundary interactions. No lab evidence, no independent audit, no CI. Prediction: measure independently calibrated internal-field energy, spatial correlation length and mass gap; weak finite-energy excitation cannot supply arbitrary dilation-compensating material contrast in this model. The pointwise bound identifies a falsifiable energy threshold independent of simulated evolution. This is a narrow conditional obstruction, not a fundamental RH discovery or decisive falsification of the broad hypothesis. No user notification.
+
+RESUME HERE: report to manager via this owned note. X10 closes the tested massive positive-energy exponential constitutive compensation mechanism at low energy, not all scale dynamics. Next consider whether a genuinely gapless internal field permits compensation on a finite causal region without paying an extensive boundary/gradient cost; derive causal-region energy budget before simulation, compare gapped and frozen controls, do not impose arithmetic spectra. Preserve old manuscript, physical gates and workflows.
