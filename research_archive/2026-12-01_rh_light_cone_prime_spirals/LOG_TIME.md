@@ -4,7 +4,7 @@
 
 **Lane:** Logarithmic Time
 
-**Status:** analytic derivation L1–L7; independent audit pending; no numerical experiment, RH proof, physical identification, or novelty claim
+**Status:** analytic derivation L1–L8; independent audit pending; no numerical experiment, RH proof, physical identification, or novelty claim
 
 ## Intake and prior-work boundary
 
@@ -448,9 +448,59 @@ What remains is now isolated without a hidden smoothing error:
 \]
 Neither (L25), the global receiver norm, nor absolute bounds on the individually resolved atoms prove (L30). They discard the late-window phase and cross-shell signs. Thus L7 closes the commutator part of the shared handoff, but not G1.
 
+## L8. Finite-range local filters cannot erase the zeta-mode spectrum
+
+The smoothed expansion (L8) raises a structural question relevant to both log-time smoothing and any proposed local scattering/gauge receiver: can one choose a compact kernel whose transform annihilates all zero modes? The answer is no, and in fact almost every distinct zero mode survives any fixed finite bank of such filters.
+
+Let \(\varphi\in L^1(\mathbb R)\) be nonzero and supported in \([-A,A]\), and use the L3 convention
+\[
+\Phi_+(w)=\int_{-A}^A\varphi(u)e^{wu}\,du.
+\]
+It is entire and
+\[
+|\Phi_+(w)|\le \|\varphi\|_1e^{A|w|}.
+\tag{L31}
+\]
+After factoring out a possible zero at the origin, assume \(\Phi_+(0)\ne0\). Jensen's formula and (L31) give
+\[
+\int_0^R\frac{n_\Phi(r)}r\,dr
+\le AR+O_\varphi(1),
+\]
+where \(n_\Phi(r)\) counts zeros with multiplicity in \(|w|\le r\). Since the counting function is increasing,
+\[
+n_\Phi(R)\log2
+\le\int_R^{2R}\frac{n_\Phi(r)}r\,dr
+\ll_\varphi R,
+\]
+and hence
+\[
+n_\Phi(R)=O_\varphi(R).
+\tag{L32}
+\]
+
+By the Riemann–von Mangoldt formula, the total number of nontrivial zeta zeros up to height \(R\), counted with multiplicity, is asymptotic to \(R\log R/(2\pi)\). For the distinct-zero input one may use X. Wu, *Distinct zeros of the Riemann zeta-function*, Quarterly Journal of Mathematics 66 (2015), 759–771, DOI <https://doi.org/10.1093/qmath/hav014>, which proves that more than 66.036% of the zeros are distinct. In particular, if \(N_d(R)\) counts distinct nontrivial zeros with \(0<\Im\rho\le R\), then
+\[
+N_d(R)\gg R\log R.
+\tag{L33}
+\]
+
+A zero mode in (L8) is removed only if
+\(\Phi_+(\rho-\tfrac12)=0\). Translation by \(1/2\) does not change (L32), so at most \(O_\varphi(R)\) distinct modes of height at most \(R\) can be removed. Consequently
+\[
+\boxed{
+\#\{\rho:\ 0<\Im\rho\le R,
+\ \Phi_+(\rho-\tfrac12)\ne0\}
+=N_d(R)-O_\varphi(R).
+}
+\tag{L34}
+\]
+The same statement holds simultaneously for any fixed finite family of nonzero compactly supported kernels: the union of their zero sets still contributes only \(O(R)\) possible cancellations. Thus all but a zero-density subset of distinct zeta modes survive every filter in the family.
+
+This is stronger than the fixed-zero approximate-identity observation following (L8). Compact smoothing is asymptotically transparent to the zero-frequency spectrum: it improves convergence by rapidly damping coefficients on vertical lines, but it cannot delete more than \(O(R)\) of the \(\gg R\log R\) distinct modes below height \(R\). Therefore a finite-range local receiver cannot establish RH by annihilating the zero spectrum. It must control the signed amplitudes or use a genuinely nonlocal/infinite-channel mechanism. The latter sentence is a mathematical constraint on a possible physical model, not evidence that such a gauge or scattering law exists.
+
 ## Result and remaining obstruction
 
-**Result:** L1–L7 establish the exact prime-side transform, the correct convergence convention for the raw explicit formula, an absolutely convergent smoothed zero expansion, a transform-pole theorem showing that cancellation cannot conceal an off-line zero from a smaller exponential or weighted-\(L^2\) bound, the exact two-commutator formula, and the critical-scale estimate (L28) for their full adaptive signed recombination.
+**Result:** L1–L8 establish the exact prime-side transform, the correct convergence convention for the raw explicit formula, an absolutely convergent smoothed zero expansion, a transform-pole theorem showing that cancellation cannot conceal an off-line zero from a smaller exponential or weighted-\(L^2\) bound, the exact two-commutator formula, the critical-scale estimate (L28) for their full adaptive signed recombination, and the finite-local-filter rigidity theorem (L34).
 
 **Not established:** no such smaller bound was proved. The known unconditional PNT remainders stop at exponential type \(1/2\). No gauge/scattering interpretation, golden spiral, light-cone physics, or finite numerical fit supplies the missing estimate.
 
