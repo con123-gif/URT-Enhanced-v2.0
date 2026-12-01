@@ -311,3 +311,76 @@ random pitch b 0.06030504 g 68.49548017 nu 8.26108226 N [10, 10, 10] exact 10 ma
 For random pitch, the printed g, nu and "exact" count are the unperturbed constant-pitch reference only; the computed curvature and N are the random model. Only one random seed, not a statistical ensemble. Constant-pitch error is relative to analytic curvature coefficient in absolute units. The node scale ratios from an additional executed Python calculation exp(pi/nu) are 1.46270618 (golden), 1.54692340 (rational), 1.41976460 (sqrt2). These are falsifiable spatial predictions at zero longitudinal energy, not temporal oscillation frequencies. Weak-curvature control crosses the exact continuum threshold at b=2^(-1/4) for c=1.
 
 **Manager handoff.** Curvature generates a genuine inverse-square geometric potential, logarithmic oscillation and exact threshold without encoding arithmetic; these are generic and the one constant-pitch log oscillation has rigid spacing. In this model golden pitch is neither necessary nor distinguished by negative level count. A single random-pitch realization retains the golden reference count, but cannot test generic random behavior. No prime statistics or RH mode frequencies generated, no literature novelty claim (standard inverse-square mechanism), no general falsification of RH as law. This is a model-specific negative control and concrete physically testable prediction, not sufficient to notify user as a major discovery. Next single action: independently specify two locally coupled noncongruent conical guides with distinct geometry-derived log frequencies and a self-adjoint local coupling, derive the physical return/transmission observable and compare frozen parameters to equal-pitch and smooth random controls; seek genuine nonlattice correlations beyond beating and generic scale invariance, not arithmetic-fitting. Preserve all prior records; no protected workflow, gate, schedule or peer file changed.
+
+
+## Physics-first P-U2 — 2026-12-01: coupled conical guides, angular-beat phase mismatch
+
+Preflight: root AGENTS.md, continuity protocol, manager BOARD P-M2 and handoff, owned P-U1 (blob a30c82cee9b4d75009795191594fb54d75958c86) read. Status: exact model-specific first-order selection rule plus executed conservative scattering model; physical identification OPEN, independent audit pending. Prior arithmetic work untouched.
+
+Hypothesis: two independently specified noncongruent conical guides could generate new resonances through relative winding. Retain P-U1 curvature model c=1, x=1/b=angle/log(pi/e), t=log(s/s0), nu(x)=sqrt((x^4-2)/(x^2+2))/2. Azimuth difference is delta*t, delta=x1-x2. Use explicit engineered reciprocal coupling between channels at equal arc coordinate s: f(t)=sin²(pi t/L)[1+cos(delta*t)]/2 on 0<t<L. This is local in the effective shared 1D coordinate, not a derivation of microscopic tunneling through 3D space. Fixed trial strength lambda=1 dimensionless; weak-strength controls .5,.1,.05. Alternate overlap exp(cos(delta*t)-1), equal pitch, non-golden pair, and smooth randomized phase modulation (same diagonal geometry, not a randomly curved guide). No primes or zeta in operator or scoring.
+
+Hamiltonian in units hbar²/(2m): -I d²/ds² + s^(-2)[-diag(g_i)+lambda*f(log(s/s0))*sigma_x] on s0<=s<=s0 exp(L), g_i=nu_i²+1/4. Length s; all coefficients dimensionless. At zero longitudinal energy set u=sqrt(s)v to get v''+diag(nu_i²)v-lambda*f*sigma_x*v=0. Symmetry conserves flux Im(v†v')=Im(u†u_s). Reference incoming/outgoing log waves exp(±i nu_i t)/sqrt(nu_i) have unit dimensionless flux. These impedances are realizable with constant-potential leads V_i=-nu_i²/s_j² and real derivative-jump delta interactions +1/(2s0) at left and -1/(2s1) at right (s1=s0 exp L); matching u=sqrt(s)v gives those jumps. Thus full operator self-adjoint, conserves norm/energy in physical time, no singular apex, no assumed absorption. E=0 is not free-space propagation; explicit lead potentials matter. Large L=32 implies an enormous physical scale ratio exp(32), an idealized scaling test.
+
+**Exact model-specific mismatch:** For x>=2, nu²=(x²-2+2/(x²+2))/4 and nu'=x[1-2/(x²+2)²]/(4nu), so 0<nu'<1 since 4nu>=2 sqrt(x²-2)>x. Distinct x1,x2 imply 0<|nu1-nu2|<|delta|. No integer harmonic of the relative angular beat equals the forward mode difference. First Born conversion is lambda² |int f(t) exp(i(nu1-nu2)t)dt|²/(4nu1nu2). All three detunings for cos overlap are nonzero. Window transform W_L(d)=-(exp(i d L)-1)(2pi/L)²/[2i d(d²-(2pi/L)²)], with removable exceptional denominators. For fixed nonzero d this is O(L^-2), so first Born probability O(lambda² L^-4). Same for smooth periodic relative-angle overlap with absolutely summable Fourier coefficients, by uniform separation of harmonics from mismatch. Equal pitch instead has Born amplitude proportional to L. This is not an all-orders or all-energy theorem; numerical ODE below is full coupled linear model, not Born alone.
+
+Local execution: OPENBLAS_NUM_THREADS=1 python /tmp/urt_pu2.py, Python NumPy/SciPy, exit 0. Reproducible code:
+```python
+import numpy as np
+from scipy.integrate import solve_ivp, quad
+from math import pi,e,sqrt,log
+phi=(1+sqrt(5))/2
+q=log(pi/e)
+xg=2*pi/phi**2/q; xs=2*pi*(sqrt(2)-1)/q; xr=2*pi/3/q
+def nu(x): return .5*sqrt((x**4-2)/(x*x+2))
+def scatter(x1,x2,L,kind='cos',seed=0,lam=1.,tol=2e-10):
+ n=np.array([nu(x1),nu(x2)]); delta=x1-x2
+ rng=np.random.default_rng(seed); freq=np.arange(1,9)*.2; phase=rng.uniform(0,2*pi,8)
+ def f(t):
+  theta=delta*t
+  if kind=='random': theta+=.6/sqrt(8)*np.sin(freq*t+phase).sum()
+  val=np.exp(np.cos(theta)-1) if kind=='exp' else (1+np.cos(theta))/2
+  return np.sin(pi*t/L)**2*val
+ def rhs(t,z):
+  Y=z.reshape(4,4); g=lam*f(t)
+  return np.vstack((Y[2:],np.array([[-n[0]**2,g],[g,-n[1]**2]])@Y[:2])).ravel()
+ sol=solve_ivp(rhs,[0,L],np.eye(4).ravel(),method='DOP853',rtol=tol,atol=tol*.05)
+ assert sol.success
+ M=sol.y[:,-1].reshape(4,4)
+ D=np.diag(1/np.sqrt(n)); Q=1j*np.diag(np.sqrt(n)); B=np.block([[D,D],[Q,-Q]])
+ C=np.linalg.solve(B,M@B); A,F,G,H=C[:2,:2],C[:2,2:],C[2:,:2],C[2:,2:]
+ R=-np.linalg.solve(H,G); Tp=A+F@R; Rp=F@np.linalg.inv(H); Tm=np.linalg.inv(H)
+ S=np.block([[R,Tm],[Tp,Rp]])
+ flux=np.max(abs(S.conj().T@S-np.eye(4))); reciprocity=np.max(abs(S-S.T))
+ mismatch=n[0]-n[1]
+ integ=quad(lambda t:f(t)*np.cos(mismatch*t),0,L,epsabs=1e-10,limit=500)[0]+1j*quad(lambda t:f(t)*np.sin(mismatch*t),0,L,epsabs=1e-10,limit=500)[0]
+ born=lam**2*abs(integ)**2/(4*n[0]*n[1])
+ return np.array([abs(Tp[1,0])**2,np.sum(abs(R[:,0])**2),born,flux,reciprocity])
+if __name__=='__main__':
+ print('x,nu',[(x,nu(x)) for x in [xg,xs,xr]])
+ for x1,x2,kind in [(xg,xs,'cos'),(xr,xs,'cos'),(xg,xg,'cos'),(xg,xs,'exp')]:
+  print('pair',x1,x2,kind,'mismatch',abs(nu(x1)-nu(x2)),'angular',abs(x1-x2))
+  for L in [4,8,16,32]: print(L,scatter(x1,x2,L,kind))
+ r=np.array([scatter(xg,xs,32,'random',s) for s in range(12)])
+ print('mean',r.mean(0),'median',np.median(r,axis=0),'range conversion',r[:,0].min(),r[:,0].max())
+ for lam in [1.,.5,.1,.05]: print(lam,scatter(xg,xs,16,lam=lam))
+ print('convergence L=32',scatter(xg,xs,32,tol=2e-12))
+```
+Actual output summarized (probabilities, not percentages):
+```
+x,nu golden 16.5823611042,8.26108226365; sqrt2 17.9823300064,8.96340252664; rational 14.4710616615,7.20106043978
+pair                       L=4           L=8           L=16          L=32
+golden/sqrt2 cos           4.25429553e-4 9.07838290e-3 1.95493418e-4 3.78266430e-6
+rational/sqrt2 cos         1.31537856e-3 1.21363629e-5 2.36692631e-7 2.47656133e-9
+golden/golden cos          .0145820460   .0574776268   .216695785    .678954881
+golden/sqrt2 exp           5.25890184e-4 7.35071670e-3 1.59945662e-4 3.74142203e-6
+golden/sqrt2 mode mismatch .702320262987385; angular mismatch 1.3999689022026054
+rational/sqrt2 mode mismatch 1.7623420868560604; angular mismatch 3.511268344899735
+L=32 golden/sqrt2 cos return 1.08424664e-13, Born 3.86415409e-6, unitarity error 1.99415950e-9, reciprocity error 1.99415657e-9
+L=32 random phase 12 seeds conversion mean 8.57777956e-4 median 7.95312875e-4 range [3.752424017e-5,.00200274536], mean return 1.05093981e-13
+L=16 lambda 1,.5,.1,.05 conversion 1.95493418e-4,4.99829009e-5,2.01384457e-6,5.03575286e-7
+corresponding Born 2.01445337e-4,5.03613343e-5,2.01445337e-6,5.03613343e-7
+L=32 refined tol 2e-12 conversion 3.78266429e-6 return 1.08424664e-13 Born 3.86415409e-6 unitarity error 1.09570131e-11 reciprocity error 1.09567044e-11
+```
+Max coarse conservation/reciprocity error 2.161e-9 across deterministic cases. No rigorous continuum error enclosure; tolerance comparison and conservation only. No CI or lab execution. Random phases add unrelated frequencies and increase conversion in this ensemble; not evidence of prime statistics. Equal-pitch conversion at L=32 large and Born not quantitative there. Reflection tiny but not claimed exactly zero. Geometric mismatch (not golden specificity) explains weak-coupling suppression. No prime or zeta emergence or RH proof. Falsifiable prediction for a specified effective coupler, not a decisive falsification of broad RH-as-law or major discovery. No notification.
+
+**Manager handoff / RESUME HERE:** P1 OPEN. Test a third channel or angular-momentum-changing transverse mode with independently derived dispersion; ask whether genuine phase matching emerges from conserved angular momentum and spatial overlap rather than a modulation tuned to the mismatch. Freeze parameters before scoring, quantify flux and non-golden controls. No other owner file, protected workflow, gate or schedule change.
