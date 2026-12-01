@@ -427,3 +427,73 @@ The finite counts do not estimate Z8.2, the signed receiver amplitude or asympto
 ### RESUME HERE — Z8
 
 G1 OPEN. Request independent review of the tilted Euler bound and unsmoothed bounded-variation estimate. Joint mixed original-divisor logarithmic-time blocks with cap >=T/2 are paid at RH-scale L² cost, including cases outside both independent cuts; this leaves the exact signed cap<T/2 sector (and its full nonlocal interference). Next single action: attack actual cross terms of two retained rough-factor groups with cap<T/2, using their common receiver and the exact prime insertion weights, without transferring a pointwise deletion into I1 as a moment-neutral forcing change. No more short-delay covariance, no duplicate of A8/M6, no edits to other owners, historical research, gates, workflows or schedules.
+
+
+## P-Z1 — 2026-12-01: physical passive local resonator, width redistribution and energy balance
+
+Physics-first replaces active Z8 arithmetic objective; historical Z1–Z8 unchanged. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY 61459cfddab270c187cf628ed60b84749d290a0c, BOARD P-M1 read, own Z8 blob 1001e4bcda18fe445f2945026f6a159cc5bb1036, SCATTERING S5 8208cbcd193a9fe2079925d006446ac4ecccf601, EXPOSITION X6 35b829d246350c330ea11ce903e5fb53c2287da2. Prior raw conversations not independently recovered this run. Manager's explicit P-M1 physical assignment is a passive local resonator with controllable leakage, not the separate two-port propagation network or generic oscillator density test. S5 arithmetic all-pass storage identities are historical motivation, not a premise of this physical model.
+
+### Model, independently set parameters, and analytic result
+Consider N identical carrier-frequency resonators with nearest-neighbor real positive hopping J0*c_j and one lossless external port on site 1. Temporal coupled-mode approximation: normalized complex envelopes a, incident/outgoing port amplitudes u,v; dimensionless time t=J0*t_phys, dimensionless leakage k=gamma/J0, B symmetric tridiagonal zero diagonal and bonds c_j>0, e=e1, P=ee^*. In a frame rotating at the common carrier,
+  a'=A a + sqrt(2k)e u, A=-iB-kP; v=u-sqrt(2k)e^*a.
+Envelope energy U=||a||² (chosen coupled-mode power/energy normalization, not a claim of exact microscopic energy beyond this approximation). Then U'=|u|²-|v|² identically. With no port coupling closed dynamics is unitary and also conserves a^*B a. For free decay U'=-2k|a1|²; radiated energy plus stored energy is constant. The model assumes a broadband Markov port and ideal linear resonators; no claim of validity at unlimited coupling in a real bath. No primes, logarithmic spectrum, zeta amplitudes or RH enter.
+
+For eigenpair A x=lambda x, amplitude width g=-Re lambda=k|x1|²/||x||². No eigenvector can have x1=0 since the nonzero nearest-neighbor bonds recursively force x=0. Thus every pole is strictly stable for every k>0, but sum_j g_j=k by trace (algebraic multiplicity). The reflection transfer R(s)=1-2k e^*(sI-A)^(-1)e=det(sI+A^*)/det(sI-A) by determinant lemma; hence |R(i omega)|=1 exactly. All-pass boundary magnitude does not restrict the pole widths to any particular positive value. In the historical echo H(s), the completed zeta functional equation and real symmetry likewise give |(1+it)H(it)|=1; the analogy stops at that magnitude identity, not a physical realization of H.
+
+Weak leakage: B is an irreducible real Jacobi matrix, simple real eigenvalues b_j and normalized eigenvectors q_j. Analytic perturbation gives lambda_j=-ib_j-k|q_j(1)|²+O(k²); g_min/k tends to min_j |q_j(1)|² >0.
+Strong leakage: partition A into the first site and remaining B_r. There is one broad eigenvalue -k+O(1/k); for the finite eigenvalues the exact Schur complement is lambda I+iB_r+c_1²/(lambda+k) e_r e_r^*. Perturb in 1/k about the simple spectrum -ib_r,j. Then g_j=(c_1²/k)|q_r,j(1)|²+O(k^-2), hence k*g_min tends to c_1² min_j|q_r,j(1)|² >0. This yields arbitrarily small width at both leakage extremes while keeping exact energy balance and all-pass boundary magnitude. In particular the model rejects deriving a fixed half-scale damping law from passivity or reflection magnitude. Increasing external leakage can isolate long-lived interior modes; not a new physical phenomenon (resonance trapping: E. Persson, T. Gorin, I. Rotter, Phys. Rev. E 58, 1334 (1998), https://doi.org/10.1103/PhysRevE.58.1334 ; H. Eleuch and I. Rotter, https://arxiv.org/abs/1303.6537 ). These sources provide provenance for the generic effect, not our specific coefficients or an RH link.
+
+### Executed controlled experiment
+Local Python/NumPy/SciPy exit 0; code actually executed below. Three N=12 chains with same RMS bond rate J0, uniform, predetermined inverse-power gradient, and one seeded random profile. No fit to a spectral target. Compare measured eigenwidths to independently derived weak/strong limits, scan 601 real frequencies, free decay from furthest site with port-power integral evaluated by quadrature separately from terminal stored energy. No GitHub CI or hardware run.
+
+```python
+import numpy as np
+from scipy.linalg import eigvals, expm, solve
+rng=np.random.default_rng(20261201)
+N=12; j=np.arange(1,N,dtype=float)
+profiles={'uniform':np.ones(N-1),'power':(1+j/N)**(-1),'random':rng.uniform(.5,1.5,N-1)}
+e=np.eye(N)[:,0]; I=np.eye(N); P=np.outer(e,e)
+for name,c in profiles.items():
+    c=c/np.sqrt(np.mean(c*c))
+    B=np.diag(c,1)+np.diag(c,-1)
+    w,V=np.linalg.eigh(B); weak=min(abs(V[0,:])**2)
+    wr,Vr=np.linalg.eigh(B[1:,1:]); strong=c[0]**2*min(abs(Vr[0,:])**2)
+    print(name,'weak coefficient',f'{weak:.9g}','strong coefficient',f'{strong:.9g}')
+    for k in [1e-4,.01,1,100,1e4]:
+        A=-1j*B-k*P; lam=eigvals(A); g=-lam.real
+        assert min(g)>0 and abs(sum(g)-k)<1e-8*max(1,k)
+        R=np.array([1-2*k*(e@solve(1j*f*I-A,e)) for f in np.linspace(-3,3,601)])
+        err=np.max(abs(abs(R)**2-1)); assert err<1e-7
+        print(f'  k={k:g} min={min(g):.9g} max={max(g):.9g} weakratio={min(g)/(k*weak):.8g} strongratio={k*min(g)/strong:.8g} unitary_err={err:.3g}')
+        if k==1e-4: assert abs(min(g)/(k*weak)-1)<1e-5
+        if k==1e4: assert abs(k*min(g)/strong-1)<1e-4
+        if k in [.01,1,100]:
+            a0=np.eye(N)[:,-1]; nodes,weights=np.polynomial.legendre.leggauss(16)
+            tmax=8.; a=a0.astype(complex); dt=.025 if k==100 else .1
+            S=expm(A*dt); row=np.array([e@expm(A*(dt*(x+1)/2)) for x in nodes]); leak=0.
+            for step in range(round(tmax/dt)):
+                leak+=k*dt*np.dot(weights,abs(row@a)**2); a=S@a
+            energy=np.vdot(a,a).real; err=abs(energy+leak-1)
+            assert err<1e-10
+            print(f'    t=8 stored={energy:.9g} emitted={leak:.9g} balance_err={err:.3g}')
+```
+
+Measured coefficients:
+uniform weak 0.00881107495 strong 0.0111645497
+power weak 0.0602894418 strong 0.109338843
+random weak 0.0111061087 strong 0.00864914715
+
+Actual narrowest amplitude widths (dimensionless) at k=0.0001,0.01,1,100,10000:
+uniform 8.81107488e-7,8.81043934e-5,0.00503667757,0.000111632648,1.11645496e-6
+power 6.02894418e-6,0.000602894986,0.0524277722,0.00109337745,1.09338843e-5
+random 1.11061086e-6,0.000111048001,0.00496736145,8.64853117e-5,8.64914709e-7
+At the two extreme k values the measured ratios to respective asymptotic predictions differed from one by <=1e-8 at printed precision for all three profiles. Largest sampled reflection power error 5.33e-15. Free decay at t=8: emitted energy for k=.01,1,100 respectively:
+uniform 0.026363443,0.746755594,0.0291604186
+power 0.0199216715,0.732751683,0.0425265149
+random 0.00669851317,0.317169572,0.0329736859.
+Maximum independent quadrature energy-balance residual 8.88e-15. The random case is one seeded realization, not an ensemble result; asymptotic width limits apply to all positive bond profiles independently of sample.
+
+### Physical discriminant and scope
+A resonator-chain experiment can calibrate J0 from closed-system splittings, independently calibrate gamma from an isolated first resonator, then vary the external coupler and extract amplitude linewidths from time-domain ringdown or scattering phase. For the power decay the rate is 2J0*g. At strong leakage within the broadband approximation the slowest amplitude width in physical units is J0²/gamma times the stated dimensionless strong coefficient. Distinct from changing spectral labels, this is an independent observable with a specified unit and power balance. No absolute scale fitted. In the coupled-mode regime one can maintain gamma << carrier frequency and below port bandwidth even for gamma >> J0; beyond that the model must be replaced by an explicit bath. No emergence of prime statistics or zeta modes demonstrated. Generic resonance trapping, analytically consistent with controls, is not a substantial novel physical discovery or decisive falsification of RH-as-law; no user notification requested. Status: internal analytic model result with executed local numerical controls, independent audit pending, physical identification OPEN.
+
+RESUME HERE: manager P1 remains open. For next physical stability test replace Markov port with an explicit conservative semi-infinite nearest-neighbor lead, use independent bath dispersion and coupling, distinguish true bound states from narrow scattering resonances and measure finite-band energy return. Compare broadband and finite-band predictions while not inserting zeta modes. No old gates, arithmetic results, schedules, shared board or protected workflow edits. Manager can read this owned file.
