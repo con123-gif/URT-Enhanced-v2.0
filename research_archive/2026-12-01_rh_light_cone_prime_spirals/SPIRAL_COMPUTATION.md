@@ -1685,3 +1685,339 @@ Actual executed output:
 At k=1126.4 the r=.5 fine count is 3284, 0.9035 times the leading k log(k)/(pi log 2) term, with distinct-count upper bound 1067. Both mesh resolutions and both depths agree there; isolated one-mode mesh discrepancies elsewhere and a four-mode depth discrepancy at r=.6 demonstrate why no continuum enclosure is claimed. The analytic asymptotic is separate from these finite diagnostics. Unlike SC6 or SC7, this growing geometry produces a logarithmic spectral *density* with local conservative wave dynamics and no arithmetic in the generator. It is not evidence of actual zeta modes; the exact symmetry-induced degeneracy is a strong obstacle and the idealization has infinite total string length/mass at r=.5. Physical prediction for a finite manufactured branching network: in the intermediate window k well below the leaf cutoff, the integrated mode count grows approximately k log k at equal total length per level, versus linear or stronger power growth under r controls; modal degeneracies should be resolved independently, and damping/finite cutoff limit the window. No lab test or CI run claimed. Status: analytic model result and executed numerical diagnostic; physical identification pending. No old gates or workflows modified, no general RH/physics claim or literature novelty claim. Scoped structural result, not sufficient to warrant routine notification.
 
 RESUME HERE: break sibling symmetry without imposing arithmetic lengths while maintaining comparable level length and tail bound; use a modest tree and physical eigenfrequency count/gap statistics, not bond-map phases, and determine whether degeneracy splitting survives depth and resolution controls. Manager may audit the analytic bracketing and distinct-frequency obstruction first. Preserve all prior SC7/SC6 evidence.
+
+
+## SC9 — entropy-controlled spectral density under local symmetry breaking (2026-12-01)
+
+Manager handoff P-M3 latest BOARD blob 8fea21a49a7ce8627f8ee3a878fa49dfd37a602b; AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972; CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c; SC8 commit 15c378d5d0386ee3d27ee2f0d3eac5cadf69b724, own latest note and peer quantum graph a9a1e336b044abb823819599a7b4120d8dc8516e checked. This is a distinct growing metric-tree experiment, not a binary-shift coin or the manager's log-dispersion sextic resonance. Current user corrections and conversation sufficient; earlier full chat transcripts not recovered. No old Cathedral queue/gate changes. Preserve SC8.
+
+### Analytic extension (independent audit pending; no literature novelty claim)
+
+Keep SC8's positive tension and mass density, Kirchhoff vertices, natural free root and fixed-displacement leaves, and Dirichlet-at-infinity closed-form realization. Now a parent length L produces child lengths aL and (1-a)L, 0<a<1, recursively from virtual length 1 (physical length unit ell0). The two first edges likewise sum to 1. Every generation has total length exactly 1, but unequal sibling lengths break SC8 symmetry. Let r=max(a,1-a)<1, m=min(a,1-a)>0, H=-a log a -(1-a) log(1-a). Then
+
+**N(k)=k log(k)/(pi H)+O_a(k), as dimensionless k tends to infinity.**
+
+Proof: choose threshold b=c/k, with fixed 0<c<sqrt((1-r)(1-r^2)). Active edges have length >=b; frontier edges are the first ones with length <b on each root ray. Each frontier length is in [mb,b), and their sum is 1, by recursive conservation of length and finite stopping depth (length <=r^j). Thus #frontier <=1/(mb)=O_a(k); #active=#frontier-2 (virtual parent excluded), so likewise O_a(k). Each disconnected frontier subtree with free root has ||u||^2 <= L^2 q[u]/((1-r)(1-r^2)) for initial edge length L: on a descendant level j (starting j=0), a ray from x to infinity has remaining length <=L r^j/(1-r); Cauchy-Schwarz on that ray bounds |u(x)|^2 by this times the derivative energy of its descendant subtree. Integrate over each such edge (length <=L r^j), sum disjoint subtrees at level j, then sum the geometric series. Initially for finite-edge-supported u, extend by closure. Hence all frontier subtrees have spectral frequency strictly above k. Uniform tail estimate at fixed depth also proves compact form embedding by restriction to finite compact first levels, as in SC8.
+
+Dirichlet/Neumann bracketing at active endpoints (including cuts at parent of each frontier edge) now gives |N(k)-(k/pi) sum_active L| <= #active. No count approximation other than this explicitly bounded error. Select a path with independent child probabilities a and 1-a, so probability of visiting any edge equals its length. Write S_j=sum_{i<=j} X_i, X_i in {-log a,-log(1-a)} with those probabilities; length=exp(-S_j). Define tau=first j>=1 with S_j>log(1/b)=t, strict as in frontier definition. Then sum_active L=E(tau-1). Since increments bounded above and below by positive constants, tau bounded deterministically for fixed t>0. Summing conditional expectations E[X_i 1_{tau>=i}]=H P(tau>=i) gives E S_tau=H E tau (no unbounded optional stopping issue). Overshoot 0<S_tau-t<=-log m, so E tau=t/H+O_a(1). Insert into bracketing to obtain result.
+
+This shows that the coefficient of logarithmic spectral density changes with **branching entropy**, even when total length per generation and wave speed are unchanged. Balanced H=log 2 gives SC8 exactly. Golden split a=phi^(-2) and 1-a=phi^(-1) has no special role in this derivation. Physical angular frequency omega=c_wave k/ell0, c_wave=sqrt(F/mu). Dimensionally the leading count is (omega ell0/c_wave) log(omega ell0/c_wave)/(pi H). A finite fixed-depth tree eventually has ordinary linear Weyl law; logarithmic count refers only to infinite growing idealization/intermediate bands. Infinite mass/length at uniform material density remains a real obstruction to a literal infinite finite-mass device. No connection to RH follows from the counting law.
+
+### Independent finite frequency method and controls
+
+For finite depth with Dirichlet leaves, the quadratic form q-k^2 mass decomposes at non-Dirichlet edge poles into a Dirichlet-edge sector plus the unique edge Helmholtz solutions interpolating vertex values. Cross terms vanish by integration by parts. Count negative edge eigenvalues via floor(kL/pi) away from poles. On free vertices the remaining real symmetric Dirichlet-to-Neumann form divided by positive k has each edge contribution diagonal cot(kL), off-diagonal -csc(kL). Tree leaf elimination is a congruence, counting negative pivots; at an internal node with accumulated child contribution d the parent correction is cot-csc^2/(d+cot)=(cot*d-1)/(d+cot). Add root sign. This computes the number below k in exact arithmetic away from poles/zero pivots, with no spatial mesh. Floating-point bisection is not an interval enclosure or certified gap calculation. At finite depths 10 and 12, test k=35.2,70.4,140.8 and reconstruct all eigenfrequencies to the nominal 2e-8 bisection width; count monotonicity asserted at each recursion. Twenty interval checks use the exact total-length-1 Dirichlet-Dirichlet line (depth 1, degree-2 root), three balanced count checks compare prior SC8 independent FEM. Each case verifies level length and count monotonicity in depth. Seven independently specified models: symmetric, golden, two non-golden fixed splits, and three random independent per-parent splits in [.35,.65], all exactly conserve parent length. Same local wave law; no zeta data, target-fitting, or assumed arithmetic lengths.
+
+Executed twice in local JS runtime; complete reproducible code below (Node/ES2020). Numerical uncertainty: depth drift reported, fixed near-gap threshold 1e-6, random seeds are descriptive controls not a statistical confidence interval. Exact coincidences are not proven by floating-point proximity. Adjacent gap ratio excludes pairs of gaps both <=1e-6; consequently balanced ratio is not directly comparable to nondegenerate spectra. No CI or lab execution asserted.
+
+```js
+function experiment(){
+ const kmax=140.8, cuts=[35.2,70.4,140.8], depth=12, eps=2e-8;
+ function lengths(D,a,seed=0){
+  const L=new Float64Array(2**(D+1)); L[1]=1;
+  let s=seed>>>0;
+  for(let i=1;i<2**D;i++){
+   let x=a;
+   if(seed){s=(Math.imul(s,1664525)+1013904223)>>>0; x=.35+.3*(s/2**32);}
+   L[2*i]=L[i]*x;L[2*i+1]=L[i]*(1-x);
+  }return L;
+ }
+ function counter(L){
+  const diag=new Float64Array(L.length/2);
+  return k=>{
+   if(k<=0)return 0;
+   diag.fill(0);let n=0;
+   for(let i=L.length-1;i>=2;i--){
+    let x=k*L[i], sn=Math.sin(x), ct=Math.cos(x)/sn;
+    if(Math.abs(sn)<1e-14)throw Error("edge pole: "+k);
+    n+=Math.floor(x/Math.PI);
+    if(i<diag.length){
+     let p=diag[i]+ct;
+     if(Math.abs(p)<1e-15)throw Error("pivot: "+k);
+     n+=+(p<0);
+     diag[i>>1]+=(ct*diag[i]-1)/p;
+    }else diag[i>>1]+=ct;
+   }return n+(diag[1]<0?1:0);
+  }
+ }
+ function spectrum(N,K){
+  const out=[];
+  function rec(a,b,na,nb){
+   if(na===nb)return;
+   if(b-a<eps){for(let j=na;j<nb;j++)out.push((a+b)/2);return}
+   const m=(a+b)/2,n=N(m);
+   if(n<na||n>nb)throw Error("nonmonotone count "+[a,m,b,na,n,nb]);
+   rec(a,m,na,n);rec(m,b,n,nb);
+  }
+  rec(0,K,0,N(K));return out;
+ }
+ function stats(arr){
+  const gaps=arr.slice(1).map((x,i)=>x-arr[i]),gaps2=gaps.filter(x=>x>1e-6);
+  const ratios=gaps.slice(1).map((x,i)=>Math.max(x,gaps[i])>1e-6?Math.min(x,gaps[i])/Math.max(x,gaps[i]):null).filter(x=>x!==null);
+  return {modes:arr.length,distinct_at_1e_6:arr.length-gaps.length+gaps2.length,near_zero_gaps:gaps.length-gaps2.length,mean_gap_ratio:ratios.reduce((s,x)=>s+x,0)/ratios.length,ratio_sample:ratios.length};
+ }
+ let controls=0;for(let a of [.5,.3819660112501051,.4,.61]){const N=counter(lengths(1,a));for(let k of [1,3.2,6.4,9.5,24.4]){if(N(k)!==Math.floor(k/Math.PI))throw Error("interval control");controls++}}
+ const prior=counter(lengths(depth,.5));for(let i=0;i<cuts.length;i++){if(prior(cuts[i])!==[47,116,276][i])throw Error("SC8 mismatch");controls++}
+ const cases=[];
+ for(let [name,a,seed] of [["balanced",.5,0],["golden_split",(3-Math.sqrt(5))/2,0],["nongolden_0.4",.4,0],["nongolden_0.35",.35,0],["random_1",.5,991],["random_2",.5,7823],["random_3",.5,20261201]]){
+  let L=lengths(depth,a,seed),N=counter(L),Nshort=counter(lengths(depth-2,a,seed));
+  let arr=spectrum(N,kmax), short=spectrum(Nshort,kmax);
+  let count=cuts.map(k=>N(k)),countShort=cuts.map(k=>Nshort(k));
+  let levelErr=0;for(let d=1;d<=depth;d++){let sum=0;for(let i=2**d;i<2**(d+1);i++)sum+=L[i];levelErr=Math.max(levelErr,Math.abs(sum-1))}
+  if(levelErr>1e-12||count.some((x,i)=>x<countShort[i]))throw Error("geometry/depth");
+  let drift=arr.length===short.length?Math.max(...arr.map((x,i)=>Math.abs(x-short[i]))):null;
+  let H=-a*Math.log(a)-(1-a)*Math.log(1-a);
+  cases.push({name,a,seed,counts:count,counts_D10:countShort,levelErr,stats_D12:stats(arr),stats_D10:stats(short),max_depth_frequency_shift:drift,entropy:seed?null:H,leading_ratio:seed?null:count.at(-1)/(kmax*Math.log(kmax)/(Math.PI*H))});
+ }
+ return {kmax,depth,eps,controls,cases};
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Actual output (second execution):
+```json
+{
+  "kmax": 140.8,
+  "depth": 12,
+  "eps": 2e-8,
+  "controls": 23,
+  "cases": [
+    {
+      "name": "balanced",
+      "a": 0.5,
+      "seed": 0,
+      "counts": [
+        47,
+        116,
+        276
+      ],
+      "counts_D10": [
+        47,
+        116,
+        276
+      ],
+      "levelErr": 0,
+      "stats_D12": {
+        "modes": 276,
+        "distinct_at_1e_6": 128,
+        "near_zero_gaps": 148,
+        "mean_gap_ratio": 0.3156692287985194,
+        "ratio_sample": 166
+      },
+      "stats_D10": {
+        "modes": 276,
+        "distinct_at_1e_6": 128,
+        "near_zero_gaps": 148,
+        "mean_gap_ratio": 0.3157501338893411,
+        "ratio_sample": 166
+      },
+      "max_depth_frequency_shift": 0.3627193793654442,
+      "entropy": 0.6931471805599453,
+      "leading_ratio": 0.8627996580141669
+    },
+    {
+      "name": "golden_split",
+      "a": 0.3819660112501051,
+      "seed": 0,
+      "counts": [
+        43,
+        116,
+        272
+      ],
+      "counts_D10": [
+        43,
+        116,
+        272
+      ],
+      "levelErr": 1.3766765505351941e-14,
+      "stats_D12": {
+        "modes": 272,
+        "distinct_at_1e_6": 271,
+        "near_zero_gaps": 1,
+        "mean_gap_ratio": 0.4120674986504325,
+        "ratio_sample": 270
+      },
+      "stats_D10": {
+        "modes": 272,
+        "distinct_at_1e_6": 271,
+        "near_zero_gaps": 1,
+        "mean_gap_ratio": 0.41948448331721455,
+        "ratio_sample": 270
+      },
+      "max_depth_frequency_shift": 0.8639989629386946,
+      "entropy": 0.6650183864440036,
+      "leading_ratio": 0.8157892498695941
+    },
+    {
+      "name": "nongolden_0.4",
+      "a": 0.4,
+      "seed": 0,
+      "counts": [
+        44,
+        117,
+        274
+      ],
+      "counts_D10": [
+        44,
+        117,
+        272
+      ],
+      "levelErr": 1.3100631690576847e-14,
+      "stats_D12": {
+        "modes": 274,
+        "distinct_at_1e_6": 274,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.5480435784571289,
+        "ratio_sample": 272
+      },
+      "stats_D10": {
+        "modes": 272,
+        "distinct_at_1e_6": 272,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.5302557066885903,
+        "ratio_sample": 270
+      },
+      "max_depth_frequency_shift": null,
+      "entropy": 0.6730116670092565,
+      "leading_ratio": 0.831665291272806
+    },
+    {
+      "name": "nongolden_0.35",
+      "a": 0.35,
+      "seed": 0,
+      "counts": [
+        49,
+        119,
+        280
+      ],
+      "counts_D10": [
+        49,
+        119,
+        279
+      ],
+      "levelErr": 9.769962616701378e-15,
+      "stats_D12": {
+        "modes": 280,
+        "distinct_at_1e_6": 280,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.5424215255306564,
+        "ratio_sample": 278
+      },
+      "stats_D10": {
+        "modes": 279,
+        "distinct_at_1e_6": 279,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.5345132812184779,
+        "ratio_sample": 277
+      },
+      "max_depth_frequency_shift": null,
+      "entropy": 0.6474466390346325,
+      "leading_ratio": 0.8175935059680466
+    },
+    {
+      "name": "random_1",
+      "a": 0.5,
+      "seed": 991,
+      "counts": [
+        45,
+        112,
+        268
+      ],
+      "counts_D10": [
+        45,
+        112,
+        267
+      ],
+      "levelErr": 2.1094237467877974e-15,
+      "stats_D12": {
+        "modes": 268,
+        "distinct_at_1e_6": 268,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.5488786288429862,
+        "ratio_sample": 266
+      },
+      "stats_D10": {
+        "modes": 267,
+        "distinct_at_1e_6": 267,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.5432182335809428,
+        "ratio_sample": 265
+      },
+      "max_depth_frequency_shift": null,
+      "entropy": null,
+      "leading_ratio": null
+    },
+    {
+      "name": "random_2",
+      "a": 0.5,
+      "seed": 7823,
+      "counts": [
+        45,
+        113,
+        271
+      ],
+      "counts_D10": [
+        45,
+        113,
+        271
+      ],
+      "levelErr": 1.1102230246251565e-15,
+      "stats_D12": {
+        "modes": 271,
+        "distinct_at_1e_6": 271,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.5161967026651457,
+        "ratio_sample": 269
+      },
+      "stats_D10": {
+        "modes": 271,
+        "distinct_at_1e_6": 271,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.5109194959007248,
+        "ratio_sample": 269
+      },
+      "max_depth_frequency_shift": 0.5960368365049931,
+      "entropy": null,
+      "leading_ratio": null
+    },
+    {
+      "name": "random_3",
+      "a": 0.5,
+      "seed": 20261201,
+      "counts": [
+        46,
+        112,
+        270
+      ],
+      "counts_D10": [
+        46,
+        112,
+        270
+      ],
+      "levelErr": 1.3322676295501878e-15,
+      "stats_D12": {
+        "modes": 270,
+        "distinct_at_1e_6": 270,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.526693924324962,
+        "ratio_sample": 268
+      },
+      "stats_D10": {
+        "modes": 270,
+        "distinct_at_1e_6": 270,
+        "near_zero_gaps": 0,
+        "mean_gap_ratio": 0.5126526335202879,
+        "ratio_sample": 268
+      },
+      "max_depth_frequency_shift": 0.4356513351202693,
+      "entropy": null,
+      "leading_ratio": null
+    }
+  ]
+}
+```
+
+### Interpretation and handoff
+
+At depth 12, balanced count 276 with 148 near-zero gaps; golden split 272 with one, and both non-golden fixed splits and all three random controls have zero at this threshold. Splitting is therefore not unique to golden geometry. Golden adjacent-gap ratio ~0.412, non-golden ~0.542–0.548, random ~0.516–0.549. No comparison with zeta zeros was made and no universal spacing inference is warranted: depth shift up to ~0.864 where equal counts, and some cases gain modes from depth 10 to 12. The spectral count theorem is exact asymptotically for fixed a; finite ratios merely illustrate it. Physical test: manufacture equal-level-length wave networks with two different split fractions, identical tension and mass density, compare integrated counts in a widening intermediate band with independently calibrated wave speed; the normalized coefficient should approach 1/(pi H) if this idealization applies. Measure linewidth before using gap statistics. The result establishes a generic geometrical alternative to an arithmetic explanation of k log k density, not a new fundamental physical law or a decisive falsification of all RH-inspired physical models. Internal analytic result with independent audit pending; numerical receipts executed, empirical identification open. No reason for routine user notification.
+
+RESUME HERE: distinguish the entropy-controlled count from actual local excitation spectral weight. Compute root-driven and bulk-driven modal response for split trees with conservative material normalization; compare total count to visible modes and test whether a finite-energy excitation can sample the logarithmic density, using non-golden and randomized controls. No competing queue. Manager may independently audit the frontier gap and stopping-time coefficient. Previous research, BOARD, physical gates, and workflows untouched.
