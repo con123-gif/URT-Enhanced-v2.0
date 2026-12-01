@@ -620,3 +620,94 @@ Zeta first 128 (.6107768488745322,0); smooth unfolded (.6115444771620178,0). No 
 ### Physical interpretation and RESUME HERE
 
 The conservative exchange model displays a change from near-zero to positive sampled tangent-growth rates and a corresponding change in local spectral statistics, without encoding any arithmetic. Mean ratio alone is demonstrably non-identifying: both an integrable and a stretching autonomous system yield values near the finite zeta sample. This is an informative negative control but not a substantial new physical discovery or decisive falsification of the general hypothesis. It does not produce the logarithmic prime spectrum, zeta frequencies in absolute units, or an RH critical energy law. The next test should go beyond universality: predeclare an arithmetic-specific long-range Fourier statistic (fixed prime-log frequencies and their repetitions on independently generated, smooth-density-removed spectra), with surrogate spectra preserving level repulsion and density. Require out-of-sample scaling and a physical time calibration independent of the zeta target; no fit of a frequency scale or cherry-picked peaks. P1 OPEN. Manager handoff via this owned note; BOARD and all other owners untouched. Previous arithmetic research, schedules, workflows and physical gates unchanged.
+
+
+## P-AS2 — 2026-12-01: independent spin ensembles, smooth-density rigidity and connected spectral form factor
+
+Status OPEN: executed model-specific diagnostic; independent audit pending. P-AS1 retained intact. Preflight AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol, BOARD P-M2 and the latest arithmetic report read; no older raw conversation receipts retrieved. Manager handoff: this implements your independent ensemble/form-factor task. No competing board or physical gate changes.
+
+Physical hypothesis: breaking the ordinary complex-conjugation symmetry of an autonomous two-spin Hamiltonian might generate arithmetic-specific rigidity beyond local spacing resemblance. Test the same g=3 anisotropic exchange as P-AS1, but draw independent unit field directions (seed fixed before arithmetic scoring); compare fields in xz plane versus unrestricted directions. In the standard spin basis the planar Hamiltonian is exactly real (Sy is imaginary, Sy tensor Sy real); generic matrices have nonzero imaginary entries, but this alone does not prove absence of every geometric antiunitary symmetry. No asserted exact symmetry class or ergodicity. H_phys=E0*j*h, time unit hbar/E0, h=a.u+sqrt(2)b.v+3 u.A v with A=diag(1,2,4)/4. Hermiticity guarantees conservation of quantum norm and energy. The only randomization is the control ensemble of physical field orientations; no random arithmetic phases. No frequencies or density of zeta used in construction.
+
+Unfold independently, not by a fit to the individual levels. In the classical symbol with spin length l=sqrt(1+1/j) from the Casimir, conditional on a uniform unit u the energy h is uniform on [c-r,c+r], where c=l*a.u and r=l*|sqrt(2)b+3*l*A*u|. Integrate this conditional CDF over u using 96-point Gauss-Legendre and 192 azimuths. Multiply by (2j+1)^2, the Hilbert dimension. This is a semiclassical smooth counting model, not an exact finite-j Weyl law. Compare central 128 levels for each realization, 12 realizations each at j=12,16, planar and generic. For all spectra, use unit-density count discrepancy mean (N_L-L)^2 in windows L=2,8,16, and connected Hann-weighted Fourier statistic K(f)=|sum_i w(x_i)e^(2pi i f x_i)-int_0^ell w(x)e^(2pi i f x)dx|^2/(3ell/8), w(x)=sin^2(pi*x/ell), ell=x_last-x_first. The subtracted integral is the smooth unit-density background; the normalized window integral of w² equals 3ell/8. Four fixed frequency bands (.05,.2),(.2,.5),(.5,.9),(.9,1.25). Frequencies in cycles per unfolded level, not physically calibrated log prime return times. Do not interpret them as a match of absolute resonance scales. Controls: 32 samples each of Poisson, exact unfolded power-law n², GOE/GUE central 128 of 256 (semicircle CDF, not fitted); first 128 zeta ordinates only after model and null computations, smooth Riemann-von Mangoldt count.
+
+Actual executed local Python source (OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python /tmp/arithmetic_sff.py, exit 0; no CI):
+```python
+import numpy as np
+from scipy.linalg import eigvalsh
+from scipy.special import ndtr
+from numpy.polynomial.legendre import leggauss
+import mpmath as mp
+rng=np.random.default_rng(202612012)
+N=128; J=(12,16); R=12; g=3.; A=np.array([1.,2.,4.])/4
+z,w=leggauss(96); ph=2*np.pi*np.arange(192)/192
+u=np.stack(np.broadcast_arrays(np.sqrt(1-z[:,None]**2)*np.cos(ph),np.sqrt(1-z[:,None]**2)*np.sin(ph),z[:,None]+0*ph),-1).reshape(-1,3)
+weights=np.repeat(w/(2*len(ph)),len(ph))
+def spin(j):
+ m=np.arange(-j,j+1); P=np.diag(np.sqrt(j*(j+1)-m[:-1]*(m[:-1]+1)),k=-1)
+ return np.array([(P+P.T)/2,(P-P.T)/(2j),np.diag(m)])/j
+def spectrum(j,a,b):
+ S=spin(j); I=np.eye(2*j+1)
+ H=sum(a[k]*np.kron(S[k],I)+np.sqrt(2)*b[k]*np.kron(I,S[k])+g*A[k]*np.kron(S[k],S[k]) for k in range(3))
+ assert np.max(abs(H-H.conj().T))<1e-13
+ e=eigvalsh(H,check_finite=False); mid=len(e)//2; e=e[mid-N//2:mid+N//2]
+ l=np.sqrt(1+1/j); cen=l*(u@a); rad=l*np.linalg.norm(np.sqrt(2)*b+g*l*u*A,axis=1)
+ x=np.array([weights@np.clip((1+(E-cen)/rad)/2,0,1) for E in e])*(2*j+1)**2
+ return x, np.max(abs(H.imag))
+def metric(x):
+ x=x-x[0]; length=x[-1]
+ d=np.diff(x); rr=np.minimum(d[1:],d[:-1])/np.maximum(d[1:],d[:-1])
+ out=[]
+ for L in (2,8,16):
+  starts=np.linspace(0,length-L,1024); n=np.searchsorted(x,starts+L,side='left')-np.searchsorted(x,starts,side='left');out.append(np.mean((n-L)**2))
+ q=np.linspace(0,length,4097); wt=np.sin(np.pi*x/length)**2; wq=np.sin(np.pi*q/length)**2
+ f=np.linspace(.025,1.25,197); p=np.exp(2j*np.pi*f[:,None]*x)@wt; bg=np.trapz(np.exp(2j*np.pi*f[:,None]*q)*wq,q,axis=1); k=abs(p-bg)**2/(3*length/8)
+ return np.r_[d.mean(),rr.mean(),out,[k[(f>=a)&(f<b)].mean() for a,b in ((.05,.2),(.2,.5),(.5,.9),(.9,1.25))]]
+def unit(v):return v/np.linalg.norm(v)
+for j in J:
+ for typ in ('planar','generic'):
+  rows=[]; im=[]
+  for k in range(R):
+   a=rng.normal(size=3);b=rng.normal(size=3)
+   if typ=='planar':a[1]=b[1]=0
+   x,i=spectrum(j,unit(a),unit(b)); rows.append(metric(x));im.append(i)
+  print('spin',j,typ,'mean',np.mean(rows,axis=0),'sd',np.std(rows,axis=0,ddof=1),'max_imag',max(im),flush=True)
+for typ in ('Poisson','power2','GOE','GUE'):
+ rows=[]
+ for k in range(32):
+  if typ=='Poisson':x=np.cumsum(rng.exponential(size=N))
+  elif typ=='power2':x=np.sqrt(np.arange(1,N+1.)**2)
+  else:
+   n=2*N; m=rng.normal(size=(n,n));m=m+1j*rng.normal(size=(n,n)) if typ=='GUE' else m
+   M=(m+m.conj().T)/np.sqrt(2*n*(2 if typ=='GUE' else 1)); e=eigvalsh(M)[n//4:3*n//4]; t=np.clip(e/2,-1,1); x=n*(.5+(np.arcsin(t)+t*np.sqrt(1-t*t))/np.pi)
+  rows.append(metric(x))
+ print('null',typ,'mean',np.mean(rows,axis=0),'sd',np.std(rows,axis=0,ddof=1),flush=True)
+mp.mp.dps=18
+zz=np.array([float(mp.im(mp.zetazero(i))) for i in range(1,N+1)]); t=zz/(2*np.pi);x=t*(np.log(t)-1)+7/8
+print('zeta first',N,metric(x),flush=True)
+```
+
+Actual stdout summarized to eight decimals; each row is [mean spacing, mean adjacent ratio, discrepancy L=2,8,16, four connected Fourier bands], then corresponding ensemble SD. np.trapz emitted a deprecation warning, no calculation failure.
+
+```
+spin 12 planar mean [1.00279477 .48193529 .95377604 1.91585286 2.03011068 .49968564 .65442226 .83991665 .88829652]
+sd [.01053496 .04751226 .35536345 .86624790 .74703089 .39596041 .23965800 .13487169 .13430578]
+spin 12 generic mean [.99905655 .57289406 .50887044 .73364258 .67252604 .19455798 .40473947 .74908396 .88242487]
+sd [.00714909 .03464755 .10640862 .36267245 .27823895 .08846042 .10865700 .15074525 .16259443]
+spin 16 planar mean [1.00104997 .49471893 .82470703 1.66389974 2.07185872 .33842665 .61349574 .88096583 .86486104]
+sd [.01347414 .04455557 .15464513 .58705177 .87539609 .15776710 .15361713 .13759463 .22304814]
+spin 16 generic mean [.99787442 .53889522 .61295573 .97941081 1.04565430 .23212845 .52010865 .77466999 .96849074]
+sd [.00692124 .05127991 .15463271 .44236869 .54944561 .09791478 .17637003 .13560120 .21992684]
+Poisson mean [1.00594439 .38519073 1.90359497 7.56838989 14.69055176 .98425363 .93812684 .96226921 .98245926]
+sd [.08254607 .03369096 .27380304 2.25546865 6.05037055 .31265601 .18682403 .22767040 .18689513]
+power2 mean [1 1 0 0 0 8.40158047e-13 1.71258926e-11 5.19442645e-8 2.85714280]
+sd essentially zero
+GOE mean [1.00381404 .53963649 .57418823 .85748291 1.02261353 .20619405 .47514316 .79114988 .89446269]
+sd [.00912070 .02255449 .06235289 .15097961 .18237978 .06344665 .09160755 .09456969 .12457169]
+GUE mean [.99948513 .61026223 .39923096 .54705811 .59262085 .12349573 .35645622 .63950876 1.04476997]
+sd [.00564664 .01837434 .04089351 .08255515 .08776351 .04236896 .08248384 .09036685 .19898186]
+zeta first 128 [1.00007118 .61154448 .30371094 .29296875 .24121094 .01582369 .32498989 .63186076 1.09560896]
+```
+
+Maximum imaginary entry is exactly zero for both planar ensembles, .7319137967532143 (j12 generic) and .7082939693230696 (j16 generic). All 48 Hermiticity assertions executed. Mean unfolded spacings are within .003 of unity at ensemble level, without fitting. The generic ensembles have lower low-frequency fluctuations than planar at both sizes, but the first band is .1946/.2321 versus zeta .01582 and GUE .12350. At L=16 generic count discrepancies .6725/1.0457 versus zeta .2412 and GUE .5926. Generic j16 is actually close to GOE across these metrics; not consistent evidence for convergence to GUE. The low-zeta sample is especially rigid; this cannot be extrapolated to high zeros, and is not an arithmetic-specific test by itself (the perfectly regular power-law control is even more rigid). Ensemble SD is descriptive, not a significance test, as windows and frequency bands are correlated, zeta is a single sequence, and no convergence in j or quadrature has been established. The same data do not establish an absence of all prime structure, a universal physical no-go, or a physical law. No absolute time calibration or lab observation. No routine notification.
+
+RESUME HERE: P1 OPEN. The next single task is to seek an independent physical mechanism whose return-time distribution can be tested in absolute dimensionless units set by the Hamiltonian, not after level unfolding or fitting log-prime frequencies. In particular test a bounded autonomous system's classical return-time spectrum against frequency-matched smooth-density random controls before comparing any prime-log target; avoid duplicating the hyperbolic quotient geometry lane. No further generic local ratio matching. Manager handoff via this note; no changes to BOARD, other lanes, old research, schedules or protected workflows.
