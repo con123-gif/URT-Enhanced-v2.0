@@ -4,7 +4,7 @@
 
 **Lane:** Logarithmic Time
 
-**Status:** analytic derivation L1–L6; independent audit pending; no numerical experiment, RH proof, physical identification, or novelty claim
+**Status:** analytic derivation L1–L7; independent audit pending; no numerical experiment, RH proof, physical identification, or novelty claim
 
 ## Intake and prior-work boundary
 
@@ -354,10 +354,104 @@ would already force its transform to be holomorphic to the right of every line
 
 **Conclusion of L6:** compact smoothing makes every convolution legitimate, pays the explicit \(g\)-term and the two commutators in unweighted global \(L^2\), but it does not pay them at the required future-tail rate. Separating the terms of (L16) and bounding them absolutely would destroy the same shifted-pole cancellation that I1 was designed to preserve. Any next estimate must keep the signed combination in (L16) intact, or exhibit a new arithmetic cancellation that annihilates its residues without assuming their location.
 
+## L7. The full adaptive commutator sum is paid at the critical late-time scale
+
+The latest SPIRAL_INTERACTIONS.md cycle S8–S10 (blob 8fcffb3976ce3136505401cd759c97c932b81) introduces a shell-adaptive smoothing of the actual forcing. Its independent audit is pending. The calculation below identifies exactly how that construction recombines the pole-bearing pieces of L6 and checks the resulting quantitative estimate from its stated hypotheses.
+
+Fix \(T\ge2\), put \(L=2T\), and restrict all forcing measures to \([0,L]\). Partition this interval into unit shells \(I_j\). For
+\[
+\delta_j=e^{-T-j-2},\qquad
+b_{\delta_j}(v)=\delta_j^{-1}{\bf1}_{[-\delta_j/2,\delta_j/2]}(v),
+\]
+define the shellwise operator
+\[
+B_T\nu=\sum_j b_{\delta_j}*(\nu|_{I_j}).
+\]
+Thus the S9 averaged forcing is the density \(m_T=B_TdM\). Define the adaptive multiplier commutator
+\[
+C_{T,a}R=B_T(a\,dR)-a\,B_TdR.
+\tag{L23}
+\]
+Since \(dM=a\,dR+g\,du\), pure algebra gives the exact signed decomposition
+\[
+\boxed{
+\eta_T:=dM|_{[0,L]}-B_TdM
+=a\bigl(dR|_{[0,L]}-B_TdR\bigr)
+-C_{T,a}R
++\bigl(g\,du|_{[0,L]}-B_T(g\,du)\bigr).
+}
+\tag{L24}
+\]
+This is the adaptive analogue of L6. The minus sign in front of the commutator is essential. In particular, the prime-cell residual, multiplier commutator, and smooth \(g\)-error are not three independent remainders: together they are precisely one zero-mass-per-shell signed measure.
+
+For completeness, the critical estimate follows directly. For each shell set
+\(\mu_j=dM|_{I_j}\) and
+\(\eta_j=\mu_j-b_{\delta_j}*\mu_j\). Its total mass is zero. If
+\(V_j(u)=\eta_j(( -\infty,u])\), then
+\[
+\|h*\eta_j\|_2^2
+=\|V_j\|_2^2-\|h*V_j\|_2^2
+\le \|V_j\|_2^2,
+\tag{L25}
+\]
+because \(|H(it)|^2=(1+t^2)^{-1}\) and
+\(t^2/(1+t^2)=1-(1+t^2)^{-1}\). This is an exact Plancherel identity, not an absolute-variation bound.
+
+The primitive of \(\delta_0-b_\delta\) has squared norm \(\delta/12\). Distinct prime-power atoms in \(I_j\) have log separation at least \(e^{-(j+1)}\), while \(\delta_j<e^{-(j+1)}\); their primitive translates therefore have disjoint interiors. Using
+\(\Lambda(n)\le j+1\) and \(\psi(e^{j+1})\ll e^j\), their exact diagonal contribution is
+\[
+\frac{\delta_j}{12}
+\sum_{\log n\in I_j}(1-n^{-1})^2\Lambda(n)^2
+\ll (j+1)e^{-T}.
+\]
+The continuous part of \(dM\) is \(1-e^u+g(u)\), whose shell \(L^2\)-norm is \(O(e^j)\); Young's inequality for the primitive contributes \(O(e^{-2T})\). Since the enlarged shell supports overlap at most threefold,
+\[
+\left\|\sum_jV_j\right\|_2^2
+\ll \sum_{0\le j\le2T}\bigl((j+1)e^{-T}+e^{-2T}\bigr)
+\ll T^2e^{-T}.
+\tag{L26}
+\]
+Applying (L25) to the complete signed sum \(\eta_T\) gives
+\[
+\|h*\eta_T\|_2^2\ll T^2e^{-T}.
+\tag{L27}
+\]
+
+Causality and audited I1 imply \(h*(dM|_{[0,L]})(u)=u h(u)\) for \(T\le u\le2T\). Combining this with (L24) and (L27) yields the new lane conclusion
+\[
+\boxed{
+\int_T^{2T}
+\left|
+\frac1u h*\left[
+a(dR-B_TdR)-C_{T,a}R+(g\,du-B_T(g\,du))
+\right](u)
+\right|^2du
+\ll e^{-T}.
+}
+\tag{L28}
+\]
+Equivalently,
+\[
+\int_T^{2T}\left|h(u)-\frac{(h*m_T)(u)}u\right|^2du
+\ll e^{-T}.
+\tag{L29}
+\]
+Here \(dR=d(e^{u/2}W(u))\), so (L28) is directly a statement about the normalized prime remainder, not a separate Mertens route.
+
+This pays a genuine component beyond the global \(L^2\) statement of L6: the entire adaptive smoothing/commutator error has the exact no-\(\epsilon\) critical late-window energy. It also explains why the individual pole obstruction in L20 is not a contradiction—those poles occur in pieces whose signed sum is \(\eta_T\), and the finite, \(T\)-dependent truncation cannot be continued termwise as one fixed global transform.
+
+What remains is now isolated without a hidden smoothing error:
+\[
+\int_T^{2T}\left|\frac{(h*m_T)(u)}u\right|^2du
+\stackrel{?}{=}O_\epsilon(e^{-(1-\epsilon)T}).
+\tag{L30}
+\]
+Neither (L25), the global receiver norm, nor absolute bounds on the individually resolved atoms prove (L30). They discard the late-window phase and cross-shell signs. Thus L7 closes the commutator part of the shared handoff, but not G1.
+
 ## Result and remaining obstruction
 
-**Result:** L1–L6 establish the exact prime-side transform, the correct convergence convention for the raw explicit formula, an absolutely convergent smoothed zero expansion, a transform-pole theorem showing that cancellation cannot conceal an off-line zero from a smaller exponential or weighted-\(L^2\) bound, and the exact two-commutator formula for smoothing the candidate feedback identity.
+**Result:** L1–L7 establish the exact prime-side transform, the correct convergence convention for the raw explicit formula, an absolutely convergent smoothed zero expansion, a transform-pole theorem showing that cancellation cannot conceal an off-line zero from a smaller exponential or weighted-\(L^2\) bound, the exact two-commutator formula, and the critical-scale estimate (L28) for their full adaptive signed recombination.
 
 **Not established:** no such smaller bound was proved. The known unconditional PNT remainders stop at exponential type \(1/2\). No gauge/scattering interpretation, golden spiral, light-cone physics, or finite numerical fit supplies the missing estimate.
 
-**RESUME HERE:** retain the full signed right side of (L16) and test a scale-resolved energy estimate for that combination, rather than estimating either commutator separately. A viable bound must exploit cancellation between the smoothed prime residual, (L17), and the receiver; global \(L^2\), a small smoothing width, unsigned prime energy, or random phases do not change the shifted exponential rates. First obtain an independent audit of I1 and L6 before integration.
+**RESUME HERE:** the adaptive smoothing error is paid by (L28). Work only on the remaining averaged output (L30): decompose its late-window projection into ordered forcing shells while retaining the phase of \(H\), and bound one nontrivial cross-shell block or exhibit its exact coherent obstruction. Do not re-estimate the commutators separately. Request independent audit of L6–L7 and S8–S10 before manuscript integration.
