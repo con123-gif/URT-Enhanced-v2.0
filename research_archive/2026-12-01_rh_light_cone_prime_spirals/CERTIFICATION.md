@@ -276,3 +276,102 @@ All assertions completed. The 24,950 changed finite coefficient bins are deliber
 
 ## RESUME HERE (C4)
 G1 OPEN. Next single action: independently verify a weighted across-L regrouping of the actual A6 growing-coherence sector, preserving Bessel amplitudes and the zero receiver; in particular test a proposed weight's dependence on prime allocation before summing signed L bins. C4 rules out cancellation by coefficient signs inside fixed (L,k) bins but does not rule out cancellation via kernels. Share with arithmetic spectrum and manager via this owned checkpoint; no peer file, old project, physical gate or workflow changed.
+
+
+## C5 — 2026-12-01: exact M4/A7 cutoff audit and an actual slow-wave coefficient sign reversal
+
+Status: analytic local result with executed exact certificate, independent review pending; G1 OPEN. Read AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819, own C4 2c853ba94325bc3e21cb454080c6e2e206f37882, spectrum A7 142793f09e0f08e9e9afc2c7f72459d921b68d5e and cone energy C4 56437d7b52c4df9be6f2c6df3cda4321a658d347. Prior discussion recovered through current directive and BOARD, not independently recovered raw transcripts. Follow M4 exact-certification handoff; no old translation, physical gate, protected workflow, or peer file modification.
+
+### C5.1 Finite exact grouping, including strict cutoff
+
+For real Y>=2, R>=1, N=floor(2Y), preserve every original d<=N with positive integer j and Yj/d<R. With a=j/gcd(j,d), b=d/gcd(j,d), l=gcd(j,d), this set is in bijection with reduced a,b with b<=N, Ya/b<R, and 1<=l<=floor(N/b). In particular exact equality to cutoff is excluded in both representations. The three coefficients of A(Ya/b), B(Ya/b)/(pi Y), D(rYa/b)/(pi r Y) (the sine term carries a minus sign in the residual) are respectively
+  sum_l mu(bl)/(ab l²) = C_b/(ab),
+  sum_l mu(bl)/(a² l²) = C_b/a²,
+  sum_l mu(bl)/(a l) = C'_b/a.
+This follows directly from original coefficients mu(d)/(dj), mu(d)/j², mu(d)/j; the common affine zero term must stay until A7.2 removes it jointly. The active bounds b>Y/R, a<2R, l<2R follow from a>=1 and b<=2Y. All strict cutoffs are independent of l. These facts certify the finite combinatorial regrouping, not the Bessel tail estimate. The coefficient sign law in C4 applies to C_b, not automatically to the new sine coefficient C'_b.
+
+### C5.2 Actual retained frequency with opposite arithmetic signs
+
+For squarefree b coprime to 30 and 5b<=N<6b, multiplicativity gives exactly
+  C_b = mu(b)(1-1/4-1/9-1/25) = (539/900)mu(b),
+  C'_b = mu(b)(1-1/2-1/3-1/5) = -(1/30)mu(b).
+Thus C_b C'_b = -539/27000 < 0. For cutoff lengths 1,2,3,4 the normalized C'_b is positive; for length 6 the additional +1/6 restores it to 2/15. Choose Y=5b/2 (arbitrarily large prime b>5), a=1 and R>5/2, including M4's R=(log Y)^4 at large Y. This is an actual retained frequency x=5/2, not a fast mode or a synthetic sign sequence. The equality also holds for Y giving any N in the specified interval. Hence coefficient signs in the *difference of wave families* cannot be treated as one common sign from C4, even after exact cancellation of the two zero terms. No statement about the sign of integrated Bessel or sine kernels follows. Nor does the coefficient flip show that the total residual is large: cancellation across frequencies remains possible. A7's subtraction remains valid; only the proposed shortcut of a common arithmetic sign is falsified.
+
+### C5.3 Check the repeated Bessel integration-by-parts algebra
+
+For smooth endpoint-flat g and q>0, integration by parts using (d/dv)[v^(nu+1) J_(nu+1)(qv)] = q v^(nu+1) J_nu(qv) gives the first recurrence g_1=g'-(nu+1)g/v. Iteration yields g_(m+1)=g_m'-(nu+m+1)g_m/v, hence g_m=v^(nu+m+1)[(1/v)d/dv]^m[v^(-nu-1)g]. This proves the identity in M4 step 2 for finite m, no boundary terms if derivatives through order m-1 vanish. To independently test the factors, take g=v^(nu+1) P(v²) with P(x)=(x-1)^m(4-x)^m. Then g_m=2^m v^(nu+m+1) P^(m)(v²), and both sides' Bessel power series coefficient of q^(nu+2j) agrees iff
+  int_1^4 x^k P(x) dx / k! = (-1)^m int_1^4 x^(k+m) P^(m)(x) dx / (k+m)!,  k=nu+j.
+This follows from m ordinary integrations by parts (or exact polynomial primitives); verified below using rational primitives. It detects a missing 2^m from changing variables v² rather than v²/2. Polynomial tests do not certify the infinite-convolution density or its derivative estimates: M4's analytic Gevrey proof remains subject to independent audit.
+
+### Executed certificate (JavaScript sandbox; exact integer/BigInt rational arithmetic)
+
+The original divisor and reduced-mode loops are separate. A/B/D denote the actual M4/A7 kernel slots; no floating evaluation or assumption about the kernels. Rational Y,R test both integer and noninteger horizons and strict boundary equality. Bessel coefficient tests are separate from the grouping. Reproduce in Node.js:
+```javascript
+function certify(){
+ const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+ const bg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a};
+ const rat=(n,d=1n)=>{if(d<0n){n=-n;d=-d}const g=bg(n,d);return [n/g,d/g]};
+ const add=(a,b)=>rat(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+ const mul=(a,b)=>rat(a[0]*b[0],a[1]*b[1]);
+ const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+ const zero=()=>[0n,1n];
+ const assert=(x,m)=>{if(!x)throw Error(m)};
+ const mu=n=>{let s=1;for(let p=2;p*p<=n;p++)if(n%p===0){n/=p;s=-s;if(n%p===0)return 0;}return n>1?-s:s};
+ let cases=0,originalPairs=0,groupChecks=0,cutoffEqual=0,wrongSine=0,signCases=0,opposite=0,ibpChecks=0,wrongIBP=0;
+ for(const [p,q] of [[2,1],[5,2],[7,3],[19,4],[16,1],[63,2],[40,3],[41,3],[64,1]])for(const [r,s] of [[1,1],[3,2],[2,1],[5,2],[3,1],[7,2],[4,1],[6,1],[11,3],[9,1]]){
+  cases++;const N=Math.floor(2*p/q),orig=new Map(),B=BigInt;
+  for(let d=1;d<=N;d++)for(let j=1;p*s*j<=q*r*d;j++){
+   if(p*s*j===q*r*d){cutoffEqual++;continue}
+   originalPairs++;const g=gcd(j,d),key=`${j/g},${d/g}`,v=orig.get(key)||[zero(),zero(),zero()],m=B(mu(d));
+   v[0]=add(v[0],rat(m,B(d*j)));v[1]=add(v[1],rat(m,B(j*j)));v[2]=add(v[2],rat(m,B(j)));orig.set(key,v);
+  }
+  for(let b=1;b<=N;b++){
+   let C=zero(),Cp=zero();for(let l=1;b*l<=N;l++){C=add(C,rat(B(mu(b*l)),B(l*l)));Cp=add(Cp,rat(B(mu(b*l)),B(l)))}
+   for(let a=1;p*s*a<q*r*b;a++)if(gcd(a,b)===1){
+    assert(b>p*s/(q*r)&&a<2*r/s,"cutoff bound");
+    const key=`${a},${b}`,v=orig.get(key);assert(v,"missing reduced key");
+    const want=[mul(C,rat(1n,B(a*b))),mul(C,rat(1n,B(a*a))),mul(Cp,rat(1n,B(a)))];
+    for(let i=0;i<3;i++){assert(eq(v[i],want[i]),"group");groupChecks++}
+    if(!eq(v[2],mul(C,rat(1n,B(a)))))wrongSine++;orig.delete(key);
+   }
+  }
+  assert(orig.size===0,"extra original key");
+ }
+ for(let b=1;b<=300;b++)if(mu(b)&&gcd(b,30)===1){
+  for(let k=1;k<=6;k++)for(const N of [k*b,(k+1)*b-1]){
+   let C=zero(),Cp=zero();for(let l=1;b*l<=N;l++){C=add(C,rat(BigInt(mu(b*l)),BigInt(l*l)));Cp=add(Cp,rat(BigInt(mu(b*l)),BigInt(l)))}
+   assert(C[0]*BigInt(mu(b))>0n,"C sign");
+   assert(Cp[0]*BigInt(mu(b))*(k===5?-1n:1n)>0n,"Cp sign");
+   if(k===5){assert(eq(Cp,rat(-BigInt(mu(b)),30n))&&eq(C,rat(539n*BigInt(mu(b)),900n)),"exact flip");opposite++}
+   signCases++;
+  }
+ }
+ const polyMul=(a,b)=>{const c=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];return c};
+ const diff=a=>a.slice(1).map((c,j)=>c*BigInt(j+1));
+ const integ=(P,k)=>P.reduce((acc,c,i)=>add(acc,rat(c*(4n**BigInt(k+i+1)-1n),BigInt(k+i+1))),zero());
+ const fact=n=>{let a=1n;for(let i=2;i<=n;i++)a*=BigInt(i);return a};
+ for(let m=1;m<=8;m++){
+  let P=[1n];for(let i=0;i<m;i++)P=polyMul(P,[-4n,5n,-1n]); // (x-1)(4-x)
+  let D=P;for(let i=0;i<m;i++){assert(D.reduce((x,c)=>x+c,0n)===0n&&D.reduce((x,c,j)=>x+c*4n**BigInt(j),0n)===0n,"endpoint");D=diff(D)}
+  for(let nu=0;nu<=1;nu++)for(let j=0;j<=32;j++){
+   const k=nu+j,sgn=m%2?-1n:1n;
+   // after cancellation of common factors in Bessel power series
+   const lhs=mul(integ(P,k),rat(1n,fact(k)));
+   const rhs=mul(integ(D,k+m),rat(sgn,fact(k+m)));
+   assert(eq(lhs,rhs),"IBP coefficient");ibpChecks++;
+   if(!eq(lhs,mul(rhs,rat(1n,2n**BigInt(m)))))wrongIBP++;
+  }
+ }
+ assert(wrongSine>0&&opposite>0&&wrongIBP===ibpChecks,"negative controls");
+ return {cases,originalPairs,groupChecks,cutoffEqual,wrongSine,signCases,opposite,ibpChecks,wrongIBP};
+}
+console.log(JSON.stringify(certify()));
+```
+Actual executed output:
+```json
+{"cases":90,"originalPairs":9471,"groupChecks":19677,"cutoffEqual":120,"wrongSine":841,"signCases":912,"opposite":152,"ibpChecks":528,"wrongIBP":528}
+```
+All assertions completed. wrongSine counts reduced keys where replacing C'_b with C_b changes the actual sine coefficient, not an energy estimate. opposite counts tested endpoint horizons with exact sign flip (not distinct primes). wrongIBP counts changed coefficients under deliberately missing 2^m. No Lean or CI execution claimed.
+
+## RESUME HERE (C5)
+G1 OPEN. M4 finite grouping and IBP factors are now independently certified, and A7's sine coefficients exhibit an exact sign reversal on actual slow modes. Next single action: use the joint Bessel-minus-sine coefficient (with C_b and C'_b kept separate) to certify a proposed signed macroscopic block cancellation, or give a counterexample to the required coefficient inequality. Coordinate with spectrum and cone energy, which own analytic bounds. Do not infer global cancellation from finite tests; no RH proof, no physical inference, no previous research or other lane change.
