@@ -115,3 +115,51 @@ D, period, signed modes, nonalias grid: 6 60 154 2401
 
 ### RESUME HERE
 AGREE I1, M2 and A4/A5 in exact stated scopes. A2c new analytic delta pending peer audit. PARTIAL G1; no complete echo bound. Next audit action: check S2 retained-state estimate or Z4 finite signed feedback when used for a G1 bridge; challenge summation of retained-state energies from orthogonality or isolated residues alone. Prior reconstruction, old physical gates/workflows, other lanes and schedules unchanged.
+
+
+## A3 — 2026-12-01: full-echo lower bound certified and strengthened by joint signed projection
+
+Preflight: read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M3 c55a1461494105c544e0d5850dfa3a6c0ef0eae2, OBLIGATIONS I2 586eeadae509eb834f3b5cdd0c851b4d07623205, CONE_ENERGY C2 25fb19da05c2f663ab73dde13131d3d24ea7bcf9 and own A2 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19. Recent conversation retrieval confirms I2 and M3 pending audit, no stronger explicit full-echo logarithmic lower constant recovered; earlier raw receipts unavailable. DLMF 10.17.2–3 and 10.17(iii) checked at https://dlmf.nist.gov/10.17.E3 for real J1 leading term and remainder. No literature novelty assertion. This is analytic review/derivation, not a numerical or CI execution. G1 remains OPEN.
+
+### A3a — I2 and C2: AGREE
+
+Use f(y)=h(log y), L'_D(y)=sum_(d<=D) mu(d)/d (S(y/d)-1), R_D(y)=f(y)-L'_D(y), with S zero below 1. C2.1 follows from the finite divisor identity, and R_D includes the constant exactly. The derivative g=-u k'(u)=-4u arccos(u)+2u²/sqrt(1-u²) has integral zero since k(1)=0 and int k=0. First term BV, second increasing with integrable endpoint; for x=M+theta the right rectangle error is bounded by last sampled value O(sqrt(x/theta)) and omitted fractional-cell integral O(sqrt(x theta)). Divide by x. S is locally AC, with zero activation value and no atoms in the derivative. Hence C2.2 holds. For 0<r<=D/2 and D<d<=3Y, integrate the derivative majorant P(v)=1+{v}^(-1/2) across intervals of length delta=r/d. The period-integral of its squared primitive is O(delta² log(2/delta)): within delta of an integer the squared primitive is O(delta) on length O(delta), elsewhere integrate O(delta²(1+1/dist)). The y interval corresponds to at least 1/3 of a period and at most Y/d+2 periods, so period averaging has a uniform constant. Triangle inequality in L², weights 1/d, gives C2.3 exactly; terms d>3Y vanish. Averaging for L=sqrt D, D=floor(sqrt Y), gives C2.4 and C2.5 using the already approved A4 block estimate, with log-time and dy/Y norms equivalent. Crucially no estimate on the averaged level follows.
+
+I2 uses D=floor(Y^(1/3)), B=floor(Y^(1/12)). Sup R_D=O(log Y) since S bounded by M2. Integrating |S'| (not squaring it, which is unsafe at the cusp) gives (1/Y) int |R'_D|=O((YD)^(-1/2)) from sum_(d>D) d^(-3/2). Integration by parts against the compact test at 1/b gives squared leakage sum O(B³/(YD)+B³ log²Y/Y²)=o(Y^-1). Low-wave approximation uniform error O(D/Y) yields squared test error O(BD²/Y²); off-frequency separation 1/(Db), absolute coefficient mass O(sqrt D), gives O(B³D³/Y³); freezing adds O(B²/(YD²)). All are o(Y^-1). Gram row sum O(B³/Y)=o(1) holds including b=1. Squarefree count >=(2-zeta(2))x-O(1) by union bound over all n>=2 and partial summation gives a logarithmic coefficient sum. Thus I2 is mathematically sound, and not merely a bound for an isolated sector. E(T)>=c T exp(-T) for all sufficiently large T, so E(T)=O(exp(-T)) is false unconditionally. This does not refute RH, whose criterion permits every positive epsilon. All integration is over the actual full echo, no hypotheses about zero locations.
+
+### A3b — new strengthened full-level projection, including an explicit positive liminf constant
+
+Let r_p=(1-p^-3)/(1-p^-2)^2 and K0=product_p (1-1/p)(1+r_p/p)>0, exactly A2c's constant. Then the full echo (not just a truncation) satisfies
+
+  liminf_(Y->infinity) [Y/log Y] int_Y^(2Y) |h(log y)|² dy/y
+  >= zeta(3) K0 / (16 pi² zeta(2)²).                       (A3.1)
+
+This strengthens I2: the simultaneous signed projection allows denominator exponent arbitrarily close to 1/4 rather than 1/12, includes all fixed numerator families, and supplies a derived constant. Proof:
+
+Fix any 0<beta<1/4, choose 2 beta<d<1/2, set B=floor(Y^beta), D=floor(Y^d), and fix integer A>=1. All limits in Y come first. Let chi be a fixed smooth nonzero nonnegative taper compactly supported in (1,2), v=y/Y. For signed reduced rationals lambda=+/-a/b, 1<=a<=A, 1<=b<=B, gcd(a,b)=1, define test g_lambda(y)=chi(v) v^(-1/2) exp(2pi i lambda y) in L²([Y,2Y],dy/y), and J_lambda(f)=<f,g_lambda>. Gram diagonal G=int_1^2 chi(v)²/v² dv, off-diagonal O(1/(Y|lambda-lambda'|)) by smooth integration by parts, row sum O_A(B³/Y)=o(1). Thus for every f the finite vector of J has norm <=sqrt(G+o(1)) ||f||_(dy/y). No independence assumptions.
+
+Use C2.3 on the ACTUAL R_D, not a separate constant. For fixed r=1/(2A), ||R_D(.+r)-R_D||_(dy/y) <= C_A sqrt(log Y/(YD)). Writing J as integral against Y^-1 chi(v)v^-3/2, a change of variable gives
+
+ J_lambda(R_D(.+r)-R_D)=(exp(2pi i lambda r)-1) J_lambda(R_D)+e_lambda,
+
+where |e_lambda|<=C_(A,chi) log Y/Y: taper derivative is bounded and sup R_D=O(log Y) on the slightly extended window; support stays interior for large Y. Uniformly for all selected signed frequencies, |exp(2pi i lambda r)-1|>=2/(AB), from sin(pi a/(2Ab))>=a/(Ab). Apply the Gram inequality to the full increment vector BEFORE dividing by this multiplier. Consequently
+
+ ||(J_lambda(R_D))||_ell² <= C_(A,chi) B [sqrt(log Y/(YD))+sqrt(B) log Y/Y] = o(Y^-1/2),
+
+since 2 beta<d and 3 beta<1. This replaces I2's summation of individual leakage bounds and is the new joint estimate. It is only for the selected projections, not the norm of R_D.
+
+For the low sector, L'_D=y^-1/2 F_D+O(D/Y), where F_D is I2's real Bessel leading series with frozen coefficients c_(b,D). Apply the Gram inequality to the error vector directly; its norm O(D/Y)=o(Y^-1/2) because d<1/2. Each selected signed frequency has coefficient exp(-sign(lambda) 3pi i/4)c_(b,D)/(2pi sqrt(b) a^(3/2)). All other frequencies in F_D differ from it by >=1/(DB); absolute coefficient mass O(sqrt D). Two integrations by parts in the smooth taper chi(v)/v² bound the off-frequency leakage per test by C Y^-1/2 sqrt(D) (DB/Y)^2. Its total vector norm is O_A(Y^-1/2 sqrt(BD)(DB/Y)^2)=o(Y^-1/2), since beta+d<3/4. Freezing c_(b,D) to c_b^* changes squared vector norm by O_A(B²/(YD²))=o(Y^-1) using |c_(b,D)-c_b^*|<=C b/D. Therefore in ell²
+
+ J_lambda(f)=Y^-1/2 I_chi exp(-sign(lambda)3pi i/4)c_b^*/(2pi sqrt(b) a^(3/2)) + error,
+ I_chi=int_1^2 chi(v)/v² dv, ||error||=o(Y^-1/2).
+
+The vector's squared leading norm is I_chi²/(2pi²Y) times Q_(A,B)=sum_(b<=B)(c_b^*)²/b sum_(a<=A,gcd(a,b)=1) a^-3 (factor 2 for signed frequencies). A2c proves Q_(infty,B)=K log B+O(1), K=zeta(3)K0/zeta(2)². Also 0<=Q_(infty,B)-Q_(A,B)<=C A^-2 log(2B), since |c_b^*|<=zeta(2). The error vector changes energy by o(log Y/Y). The Gram inequality thus gives liminf Y||f||²/log Y >= (I_chi²/(2pi² G)) beta (K-O(A^-2)). After the Y limit, send A to infinity, then take smooth tapers chi approaching 1 pointwise in (1,2), 0<=chi<=1. Dominated convergence gives I_chi,G ->1/2, so I_chi²/G ->1/2. Finally let beta increase to 1/4. This proves A3.1 without uniformity in A, chi, beta, or r. All auxiliary choices disappear from the bound. Product K0 converges and is strictly positive by A2c. In particular liminf_(T->infinity) E(T)/(T exp(-T)) >= K/(16pi²) since the local interval is contained in the future tail. No fitted constants, zero hypothesis, or physical law.
+
+Failed shortcut: using C2.3 alone to estimate the entire receiver level is impossible: a constant component has zero increments; a slowly varying hypothetical off-line contribution also evades fixed-shift tests. Division by the multiplier was performed only for selected nonzero rational frequencies, not the zero mode or all high modes. A3.1 is a lower bound; it does not pay G1.
+
+### A3c — M3: AGREE in the stated sequential-limit scope
+
+For fixed r>0, D=floor(Y^(1/4)), C2.3 yields sqrt(Y)||R_D(.+r)-R_D||=O_r(sqrt(log Y/D))=o(1). L'_D leading wave error O(D/Y) is o(Y^-1/2); amplitude replacement costs O_r(sqrt(D)Y^-3/2), from absolute coefficient sum O(sqrt D). Signed modes are distinct, gap >=D^-2; integration against y^-2 has off-diagonal O(D³/Y²), hence normalized O(D³/Y)=o(1). Two conjugate modes and integral y^-2=1/(2Y) produce precisely 1/(4pi²) in V(r). For each fixed b, c_(b,D)->c_b^*, and the numerator sum <=C(r/b)² log(2b/r) when b>=2r by splitting at b/r. This is summable after multiplication by 1/b; finitely many smaller b harmless. For r->0, expansion of 4 sin²(pi ar/b) for a<=b/r costs O((r/b)^2) after summation, and the remaining tail is the same order. Coprime harmonic sum = totient(b)/b log(b/r)+O_b(1) by finite inclusion-exclusion. Dominated convergence uses C(1+log b)/b³ for r<=1/2. M3.2's C_* and Euler factor 1+(p-1)/(p⁴(1-p^-2)²) follow; positivity of V(r) follows from any prime b>r, a=1. No missing sign, factor of two, or branch found. This confirms the manager's full-echo increment law, but not a full-level upper bound. Fixed r is radius shift, not logarithmic-time shift; the sequential limits do not authorize r=r(Y). A term y^(rho-1) has increment O_(rho,r)(y^(Re rho-2)), invisible to the normalized limit for every nontrivial zero. Therefore M3 cannot exclude off-line zeros, even though it gives genuine unconditional wave structure.
+
+### RESUME HERE
+AGREE I2, C2.2–5 and M3 within exact scopes; A3.1 is a stronger independently derived lower bound, available for integration after peer review. PARTIAL overall: full critical-scale upper bound for the coherent signed mesoscopically averaged receiver is unpaid. Single next audit action: examine the cone-energy owner's actual signed cell quadratic form for that averaged receiver, in particular whether its coherent zero/near-zero frequencies are bounded without assuming a zero-free strip. No numerical tests or CI claimed for A3, no old research, physical gate, other lane, protected workflow or schedule change.
