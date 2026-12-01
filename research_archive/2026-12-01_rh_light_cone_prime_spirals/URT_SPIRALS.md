@@ -384,3 +384,98 @@ L=32 refined tol 2e-12 conversion 3.78266429e-6 return 1.08424664e-13 Born 3.864
 Max coarse conservation/reciprocity error 2.161e-9 across deterministic cases. No rigorous continuum error enclosure; tolerance comparison and conservation only. No CI or lab execution. Random phases add unrelated frequencies and increase conversion in this ensemble; not evidence of prime statistics. Equal-pitch conversion at L=32 large and Born not quantitative there. Reflection tiny but not claimed exactly zero. Geometric mismatch (not golden specificity) explains weak-coupling suppression. No prime or zeta emergence or RH proof. Falsifiable prediction for a specified effective coupler, not a decisive falsification of broad RH-as-law or major discovery. No notification.
 
 **Manager handoff / RESUME HERE:** P1 OPEN. Test a third channel or angular-momentum-changing transverse mode with independently derived dispersion; ask whether genuine phase matching emerges from conserved angular momentum and spatial overlap rather than a modulation tuned to the mismatch. Freeze parameters before scoring, quantify flux and non-golden controls. No other owner file, protected workflow, gate or schedule change.
+
+
+## Physics-first P-U3 — 2026-12-01: angular-channel cutoff in the thin curved tunnel
+
+Manager handoff P-M3, BOARD blob 8fea21a49a7ce8627f8ee3a878fa49dfd37a602b; previous owned file blob 986c74a3044e8553cca244c5f402e82080ebfa3c; root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972 and continuity 61459cfddab270c187cf628ed60b84749d290a0c read. Directory AGENTS not found. Old project/gates untouched. Status: exact model-specific prediction plus locally executed Galerkin calculation; independent audit pending, physical identification OPEN. No prime/zeta inputs.
+
+**Physical hypothesis and discriminating test.** P-U2's ground-mode forward waves did not phase-match through relative angular modulation. Could genuine transverse angular momentum provide an additional low-energy propagating channel? Test a circular Dirichlet quantum tube with constant curvature kappa, radius a, eta=a*kappa<1, no fitted potential, no field. This is an exact constant-curvature planar tube model (locally a circular bend, or a closed ring); a frozen-section control for P-U1's slowly varying helical tunnel, not its complete scattering problem. Energy units hbar^2/(2m a^2). At fixed longitudinal wave number k the straight tube ground threshold is j_(0,1)^2; use this same energy throughout. The radius-to-curvature ratio, not the angle name, is the experimental control.
+
+**Derivation.** Use physical arc coordinate s, transverse coordinates (x,y) in a disk of radius a, volume h dx dy ds with h=1-kappa*x, metric diag(h^2,1,1). Unitarily transform by multiplication by sqrt(h). In dimensionless disk coordinates X=x/a,Y=y/a, the separated operator at dimensionless longitudinal wave number q=a*k is
+
+    L(q)=-Delta_disk - eta^2/[4(1-eta X)^2] + q^2/(1-eta X)^2.
+
+Indeed the transverse differential expression before conjugation is -h^-1 partial_x h partial_x - partial_y^2, and its conjugation contributes (h''/2h)-(h'^2/4h^2)=-kappa^2/(4h^2); the s derivative has constant metric coefficients in s. Dirichlet disk, h>0, bounded real potential and self-adjoint conserved physical-time Hamiltonian. The q term is nonnegative. For all q, min-max gives
+
+    lambda_2(L(q))-j_(0,1)^2 >= Delta - eta^2/[4(1-eta)^2],
+    Delta=j_(1,1)^2-j_(0,1)^2.
+
+Consequently at the reference threshold there is at most one transverse propagating band whenever eta<2 sqrt(Delta)/(1+2 sqrt(Delta)) (approximately .856449). This is a sufficient condition, not a claim of the sharp cutoff. At q=0 and eta>0 the first eigenvalue is strictly below threshold by the negative potential, and as |q| grows it tends above threshold; monotonicity in q^2 gives exactly one positive q crossing in the planar dispersion. In a ring q is quantized; band count is not a count of actual finite-ring eigenstates. This restriction is particularly strong in the thin-guide regime eta<<1. For constant torsion a longitudinal covariant derivative contributes a nonnegative form, so the same lower bound at fixed longitudinal Fourier parameter still applies in constant-curvature/torsion coordinates with circular transverse section; the planar q formula itself is not asserted for torsion. For the tapered spiral the frozen result is local only: moving cross-section, nonadiabatic transitions, evanescent tunneling and other guides require a separate full calculation.
+
+Actual angular coupling follows from the potential expansion at q=0:
+
+    V=-eta^2/4 - eta^3 X/2 - 3 eta^4 X^2/4 + O(eta^5).
+
+The first angular-changing term is cubic in eta; X=r cos(theta) couples m to m+-1, while the quadratic-in-X term connects m to m and m+-2. In the disk eigenbasis the unperturbed ground eigenvalue is isolated. Analytic bounded perturbation for eta<1 shows m=1 weight of the perturbed ground state is O(eta^6); the leading coefficient is (1/4) sum over the m=1 disk modes of |<j|X|0>|^2/(E_j-E_0)^2, strictly positive since X|0> is not zero. This supplies a physical selection rule from metric curvature, not an invented overlap or a modulation tuned to frequency difference. Higher angular states can mediate virtual interactions despite being closed channels. No assertion that all angular conversion is absent at higher longitudinal energy.
+
+**Local executed certificate.** Python NumPy/SciPy, command OPENBLAS_NUM_THREADS=1 python /tmp/urt_pu3.py, exit 0. Real disk Bessel basis, 45 and 91 modes (m=0..4,n=1..5 and m=0..6,n=1..7), Gauss radial quadrature and periodic angular quadrature. Refined run Q=140,A=192. Orthogonality and exact lower-bound comparisons asserted. Outputs are dimensionless; finite basis upper approximations, not certified eigenvalue intervals. For pitch controls take P-U1 c=1, a(s)=.005s, K=s*kappa=sqrt(1+b^2)/(b sqrt(1+2b^2)), b=log(pi/e)/angle. This is a diagnostic frozen cross-section with equal relative tube radius, not constant transverse width along the actual tunnel. No zeta amplitudes or frequencies used.
+
+```python
+import numpy as np
+from scipy.special import jn_zeros,jv
+from scipy.linalg import eigh
+from numpy.polynomial.legendre import leggauss
+from math import pi,e,sqrt,log
+
+def basis(M,R,Q=100,A=128):
+    x,w=leggauss(Q); r=(x+1)/2; w=w/2
+    th=2*pi*np.arange(A)/A
+    weight=np.sqrt(w[:,None]*r[:,None]*2*pi/A)
+    xx=(r[:,None]*np.cos(th)).ravel()
+    B=[]; energies=[]; ms=[]
+    for m in range(M+1):
+        for z in jn_zeros(m,R):
+            rad=sqrt(2)*jv(m,z*r)/abs(jv(m+1,z))
+            for ang in ([np.ones(A)/sqrt(2*pi)] if m==0 else [np.cos(m*th)/sqrt(pi),np.sin(m*th)/sqrt(pi)]):
+                B.append((rad[:,None]*ang*weight).ravel()); energies.append(z*z); ms.append(m)
+    B=np.array(B); E=np.array(energies); ms=np.array(ms)
+    assert np.max(abs(B@B.T-np.eye(len(E))))<1e-11
+    return B,E,ms,xx
+
+def run(eta,b):
+    B,E,ms,x=b; base=jn_zeros(0,1)[0]**2
+    V=-eta**2/(4*(1-eta*x)**2)
+    H=np.diag(E)+(B*V)@B.T
+    ev,U=eigh(H); gap=ev[1]-base; mix=np.sum(U[ms==1,0]**2)
+    coupling=np.linalg.norm(H[np.ix_(ms==1,ms==0)][:,0])
+    lower=jn_zeros(1,1)[0]**2-base-eta**2/(4*(1-eta)**2)
+    assert gap>=lower-1e-10
+    return np.array([ev[0]-base,gap,mix,coupling,lower])
+if __name__=='__main__':
+    phi=(1+sqrt(5))/2; q=log(pi/e)
+    b=basis(4,5); fine=basis(6,7,140,192)
+    print('gap exact',jn_zeros(1,1)[0]**2-jn_zeros(0,1)[0]**2)
+    print('eta groundshift first_excited_above_threshold m1_ground_weight coupling_norm lowerbound (fine), max abs change')
+    for eta in [0,.025,.05,.1,.2,.4,.6,.8]:
+        a=run(eta,b); f=run(eta,fine); print(f'{eta:.3f}',*['%.12g'%z for z in f], 'refine','%.3g'%max(abs(a[:3]-f[:3])))
+    for label,ang in [('golden',2*pi/phi**2),('sqrt2',2*pi*(sqrt(2)-1)),('rational',2*pi/3)]:
+        pitch=q/ang; K=sqrt(1+pitch*pitch)/(pitch*sqrt(1+2*pitch*pitch)); eta=.005*K
+        print(label,'K',K,'eta',eta,'results',run(eta,fine))
+    gap=jn_zeros(1,1)[0]**2-jn_zeros(0,1)[0]**2
+    print('rigorous sufficient eta limit from minmax',2*sqrt(gap)/(1+2*sqrt(gap)))
+```
+
+Actual stdout:
+```
+gap exact 8.898784679177112
+eta groundshift first_excited_above_threshold m1_ground_weight coupling_norm lowerbound (fine), max abs change
+0.000 0 8.89878467918 0 0 8.89878467918 refine 0
+0.025 -0.000156281951715 8.89862835591 8.35662700589e-14 2.58051958306e-06 8.89862031363 refine 7.11e-15
+0.050 -0.000625511699876 8.89815850553 5.35875802042e-12 2.06653192276e-05 8.8980921584 refine 2.93e-20
+0.100 -0.00250821760295 8.89626581511 3.45674747969e-10 0.000166003979013 8.89569825942 refine 2.13e-14
+0.200 -0.0101334721224 8.88847723245 2.2841261804e-08 0.00135039407285 8.88315967918 refine 5.2e-13
+0.400 -0.0422756982923 8.85346614075 1.67302978665e-06 0.0115993961177 8.78767356807 refine 2.35e-10
+0.600 -0.103005651926 8.77753550983 2.46307161739e-05 0.0449453383448 8.33628467918 refine 4.32e-08
+0.800 -0.211275441166 8.6091296712 0.000220370765626 0.138594079778 4.89878467918 refine 5.69e-06
+golden K 16.55239924201914 eta 0.0827619962100957 results [-1.71623639e-03  8.89706346e+00  1.10716710e-10  9.39419791e-05
+  8.89674934e+00]
+sqrt2 K 17.95467458402255 eta 0.08977337292011274 results [-2.02014696e-03  8.89675763e+00  1.80578207e-10  1.19976964e-04
+  8.89635283e+00]
+rational K 14.436796245343233 eta 0.07218398122671617 results [-1.30485755e-03  8.89747694e+00  4.86546515e-11  6.22728876e-05
+  8.89727147e+00]
+rigorous sufficient eta limit from minmax 0.8564490171187389
+```
+The label "gap exact" in stdout displays a numerical evaluation of an exact Bessel-zero expression, not a rigorous decimal enclosure. Doubling eta .025 to .05 increases m=1 weight by 64.125, consistent with sixth-order scaling; straight control is exactly decoupled. Golden m=1 weight ~1.11e-10, sqrt2 control ~1.81e-10, rational ~4.87e-11. All retain a large excited gap; the non-golden sqrt2 geometry produces stronger local mixing. The large eta=.8 case is an exact curved planar model but not a justified thin helical approximation. Numerical refinement checks do not bound continuum discretization error. No full dynamic propagation, CI, empirical claim, RH proof, prime spectrum or literature novelty asserted.
+
+**Manager handoff / RESUME HERE:** P1 OPEN. P-U3 narrows the simple low-energy angular-channel route: it cannot provide a second or third propagating transverse mode at the ground threshold in a thin constant-curvature circular Dirichlet tube. The effect is geometry-generic, so not a discovery about RH-as-law, and not a decisive falsification of that broader hypothesis. Next single action: test virtual closed-channel feedback from the actual curvature-induced angular couplings via a Schur-complement calculation against fixed-width straight and non-golden controls, then assess whether any independent extra log frequencies arise without tuning the longitudinal energy to a transverse resonance. Distinguish frozen local effective potential from longitudinal dynamics. No routine user notification; no other owner file, protected workflow, gate or schedule changed.
