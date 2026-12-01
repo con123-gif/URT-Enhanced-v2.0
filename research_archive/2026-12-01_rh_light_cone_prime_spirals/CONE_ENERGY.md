@@ -262,3 +262,75 @@ for Y in [256,1024,4096,16384]:
 
 ## RESUME HERE (C3)
 G1 OPEN. Request independent audit of C3.2–5, especially weighted projection, variable-divisor block compression and the scalar zero-sensitivity implication. The next single action is to bound the actual retained scalar C_Y through the exact joint cell primitive (or find a rigorous signed cancellation between its macroscopic block weights), not to repeat the increment law or bound M_D in isolation. C3.4 identifies why proving only the centered bands is insufficient. The finite experiments show the actual centered signed cross term is substantial, but do not prove its sign or magnitude universally. No new native or CI receipt, no RH proof, no physical claim, no other lane changes.
+
+
+## C4 — 2026-12-01: joint zero/slow weight, endpoint cancellation and actual two-sign macroscopic obstruction
+
+Status: analytic candidate, independent audit pending; G1 OPEN. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, C3 fb05b4e2bf1a708e63acf1ed274fb46477503c39 (commit b4bb9e75ba79563a19b0ab47beef0bfa041b8ca6), BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819, AUDIT A3 8e07b34d40dd984a8df160e6c61a469cacec464a, OBLIGATIONS I3 666ed1e1453b24e1657a754eb7521577ca451833, ARITHMETIC_SPECTRUM A7 142793f09e0f08e9e9afc2c7f72459d921b68d5e, SCATTERING S4 3a5a51403038d9373eb9641bb8c655cf588db374 read. A7 already supplies a global algebraic null floor receiver for both zero terms; do not duplicate. Raw historic conversations not newly recovered; C1 and BOARD used. No RH, arbitrary sign model, physical premise or literature novelty claim.
+
+### C4.1 Joint original-divisor weight from C3 primitive
+
+Write omega(u) for M4's smooth probability density on [0,log 2], distinct from C1's circular segment w_0(t)=2[sqrt(1-t²)-t arccos t], extended by zero for t>=1. Put r=d/Y and
+ F(r)=int_0^(log 2) omega(u) sum_(m>=1) k(m r exp(-u)) du.
+The sum is finite for fixed r>0. C3.1 and k=-(t w_0)' give exactly
+ F(r)=-int_0^(log 2) [omega'(u)+omega(u)] sum_(m>=1) w_0(m r exp(-u)) du. (C4.1)
+Indeed d/du w_0(m r exp(-u))-w_0(m r exp(-u))=k(m r exp(-u)); each summand C¹ including activation, and omega flat at endpoints. Thus U(Y)=sum_(d<=2Y) mu(d)F(d/Y)/d. By M2's original divisor Bessel formula and M4's A,B,W,
+ F(r)=1-(zeta(2)/pi)r W(-1)+sum_(j>=1)[A(j/r)/j+r B(j/r)/(pi j²)]. (C4.2)
+The averaged series converges absolutely. For 0<r<=2 the j/r>=R part is O(exp(-c sqrt R)) uniformly by M4: split exponential in half and use j/r>=j/2 to sum against 1/j and 2/j². Regroup j/d=a/b only after forming the joint weight; the cutoff reproduces M4's U_R. For r>=2 F(r)=0 exactly by geometric support, so the full wave sum cancels the affine zero term identically even at the endpoint. Extra columns from extending the frozen horizon above 2Y vanish jointly, not in either sector alone.
+
+### C4.2 Growing outer divisor block paid
+
+For 1<r<2 only m=1 active:
+ F(r)=int_(log r)^(log 2) omega(u) k(r exp(-u)) du.
+Put delta=2-r, 0<delta<=1/4. Flatness and M4's Gevrey bound imply |omega(log 2-t)|<=C exp(-c/t): Taylor remainder of order m is bounded by A^(m+1)(m!)²t^m/m! <= A(Atm)^m, and choose m=floor(1/(2At)) for small t. On the integration interval t<=log(2/r)<=C delta, the elementary kernel is O(sqrt(delta)), interval length O(delta), and k>=0 since r exp(-u)>1/2 (above C1's unique sign change). Hence
+ 0<=F(r)<=C delta^(3/2) exp(-c/delta).
+For B_delta={d:(2-delta)Y<d<=2Y}, sum |mu(d)|/d<=C(delta+1/Y), giving
+ |sum_(d in B_delta) mu(d)F(d/Y)/d| <= C(delta+1/Y)delta^(3/2)exp(-c/delta). (C4.3)
+For the truncated M4 sum add O((delta+1/Y)exp(-c sqrt R)) from C4.2. Select the original d block before regrouping into b,l. Choose delta=(log Y)^(-2), R=(log Y)^4. The outer block has order Y/log²Y integer columns, and its JOINT contribution is O_M(Y^-M) for every fixed M. This also applies to A7's V=F-G, since G is supported on [0,2r0], r0=3/pi, once delta<2-2r0. This is cancellation of the actual affine zero term and waves before absolute values, not a bound on a separated constant or on a fixed fraction of the interior. Estimates using M4's Gevrey/Bessel rejection pending independent audit of that prerequisite.
+
+### C4.3 Actual signed interior obstruction after A7 null subtraction
+
+On J=[23/12,987/500] subset (6/pi,2), V=F>0. Inclusion follows from pi>72/23. Strict positivity: M4's convolution law has full support [0,log 2]. For any interior open interval take finitely many uniform factors whose remaining total length is smaller than the interval length, and a subinterval where all possible tail translations remain inside the given interval. The finite sum has positive probability there. Thus omega has positive mass in (log r,log 2), where k>0 by C1. Continuity and compactness give m_J=min_J F>0, independent of Y.
+
+Take actual integers t in [Y/24,21Y/500] odd, squarefree and coprime to 23*47. Interval length L=Y/3000. There are >=cY such t for all sufficiently large Y: start with L/2-O(1) odd integers, exclude multiples of 23 and 47 at cost <=L/(2*23)+L/(2*47)+O(1), and odd square divisors m², m>=3 odd, at cost <=(L/2)sum_(m>=3)m^-2+O(sqrt Y). The resulting coefficient is strictly positive since sum_(m>=3)m^-2<1/2 by integral comparison. For each surviving t, both d1=46t and d2=47t are squarefree, d_i/Y in J, and
+ mu(46t)=mu(t), mu(47t)=-mu(t). (C4.4)
+Families are injective and disjoint (even versus odd). Each pair contributes one positive and one negative term of magnitude >=m_J/(2Y) to the actual A7 residual. If P_J and N_J are respectively the sum of positive terms and absolute values of negative terms over d/Y in J, then
+ min(P_J,N_J)>=c m_J/2>0 (C4.5)
+for all sufficiently large Y. Both are O(1) by boundedness of V and sum 1/d on J. No fabricated sign vector or asymptotic extrapolation. The combined pair contributes exactly mu(t)/t [F(46t/Y)/46-F(47t/Y)/47]. This is an obstruction to absolute majorization even AFTER exact null subtraction and endpoint cancellation. It is NOT a lower bound on the signed difference or on U(Y); no assertion of a sign for the net shell contribution.
+
+### Actual local exact controls (Python 3; exit 0; no CI)
+
+The following executed deterministic sieve and independent trial factorization check the sign pairing, not the asymptotic count or Gevrey estimate.
+```python
+N=1000000
+mu=[1]*(N+1); prime=bytearray(N+1)
+for p in range(2,N+1):
+ if not prime[p]:
+  for n in range(p,N+1,p): prime[n]=1;mu[n]*=-1
+  for n in range(p*p,N+1,p*p):mu[n]=0
+def mob(n):
+ s=1;p=2
+ while p*p<=n:
+  if n%p==0:
+   n//=p;s=-s
+   if n%p==0:return 0
+  p+=1
+ return -s if n>1 else s
+for Y in [10**4,10**5,10**6,10**7]:
+ a=(Y+23)//24;b=21*Y//500
+ ts=[t for t in range(a,b+1) if t%2 and t%23 and t%47 and mu[t]]
+ for t in ts[:100]:
+  assert mob(46*t)==mu[t] and mob(47*t)==-mu[t]
+ print(Y,len(ts),min(100,len(ts)))
+```
+Actual output (Y, eligible t, checked pairs):
+```
+10000 2 2
+100000 13 13
+1000000 128 100
+10000000 1257 100
+```
+215 pairs checked; 430 exact sign identities. No certified numerical value of m_J, nor RH-scale signed cancellation claimed.
+
+## RESUME HERE (C4)
+G1 OPEN. C4.1–2 supply original-divisor joint weight and growing outer-block cancellation; C4.5 proves opposing real arithmetic masses survive A7's exact null reference. Single next action: exploit the actual paired difference weight F(46t/Y)/46-F(47t/Y)/47 (or a justified partition of further coprime multiplier classes) to pay a signed interior contribution rather than bound either sign or revisit the paid outer block. Request independent audit of C4 and M4/A7 prerequisites. Only CONE_ENERGY.md updated; no old research, manager file, protected workflow, physical gate or schedule changes. No new native/CI receipt or RH proof.
