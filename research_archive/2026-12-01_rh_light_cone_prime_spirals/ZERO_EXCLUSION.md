@@ -497,3 +497,74 @@ Maximum independent quadrature energy-balance residual 8.88e-15. The random case
 A resonator-chain experiment can calibrate J0 from closed-system splittings, independently calibrate gamma from an isolated first resonator, then vary the external coupler and extract amplitude linewidths from time-domain ringdown or scattering phase. For the power decay the rate is 2J0*g. At strong leakage within the broadband approximation the slowest amplitude width in physical units is J0²/gamma times the stated dimensionless strong coefficient. Distinct from changing spectral labels, this is an independent observable with a specified unit and power balance. No absolute scale fitted. In the coupled-mode regime one can maintain gamma << carrier frequency and below port bandwidth even for gamma >> J0; beyond that the model must be replaced by an explicit bath. No emergence of prime statistics or zeta modes demonstrated. Generic resonance trapping, analytically consistent with controls, is not a substantial novel physical discovery or decisive falsification of RH-as-law; no user notification requested. Status: internal analytic model result with executed local numerical controls, independent audit pending, physical identification OPEN.
 
 RESUME HERE: manager P1 remains open. For next physical stability test replace Markov port with an explicit conservative semi-infinite nearest-neighbor lead, use independent bath dispersion and coupling, distinguish true bound states from narrow scattering resonances and measure finite-band energy return. Compare broadband and finite-band predictions while not inserting zeta modes. No old gates, arithmetic results, schedules, shared board or protected workflow edits. Manager can read this owned file.
+
+
+## P-Z2 — 2026-12-01: finite-band conservative lead, return and bound-state transition
+
+Physics-first, manager P-M2 exclusive handoff. Read AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), CONTINUITY_PROTOCOL.md (61459cfddab270c187cf628ed60b84749d290a0c), BOARD.md (0c6a06e0ce52d043476fe82101604c65c40ab082), own P-Z1 (117c9e2126f036c484916899f6616b8d40fd6e79), SCATTERING PS1 and LOG_TIME L11. No modification to old research. Full historical raw conversations not retrieved. The manager asked for explicit finite-band lead rather than the Markov model; isolate the single-site limiting case before extending to a resonator array. No arithmetic frequencies in the model.
+
+### Exact conservative model and discriminant
+
+A single carrier-resonant mode a0 is connected by hopping g>0 to site 1 of a uniform semi-infinite lead; lead bonds J>0. In rotating frame i da/dt = B a, B real self-adjoint bounded Jacobi matrix with zero diagonal and bonds (g,J,J,...). Here g,J are angular-frequency rates, t physical time; simulation measures time in units of the inverse narrow-band hopping. If needed a common positive carrier frequency larger than ||B|| makes the physical energy positive. Norm and a*B a conserved, with norm current across bond n,n+1 equal to -2 B[n,n+1] Im(conj(a_n) a_(n+1)) for the outgoing sign convention. In particular P(t)=|a0|² may grow locally while total norm is constant. Start with a(0)=e0. This is a lossless linear-wave envelope model, not a literal spacetime law.
+
+Resolvent m(z) at the lead endpoint satisfies m=(z-J²m)^(-1). Choose m=(z-sqrt(z²-4J²))/(2J²), square root asymptotic to z. Full site resolvent G00(z)=[z-g²m(z)]^(-1). Let r=g²/J², k=g²/J (the Markov amplitude damping estimate). Continuum local spectral density on |E|<2J is
+
+ rho(E)= (r/2) sqrt(4J²-E²) / {pi[(1-r/2)² E²+(r/2)²(4J²-E²)]}.
+
+Use E=2J cos theta, 0<theta<pi. The continuum measure becomes
+ w(theta)dtheta = 2r sin²(theta) / {pi[(2-r)² cos²(theta)+r² sin²(theta)]} dtheta.
+
+Bound-state equation outside the band: z(1-r/2)=-(r/2)sqrt(z²-4J²). Since sqrt has same sign as z on real exterior, physical-sheet solutions require r>2; squaring gives E_b=+/- J r/sqrt(r-1). Residue at each pole is (r-2)/(2(r-1)), from differentiating z-g²m(z); equivalently solve geometric lead amplitudes with decay factor magnitude (r-1)^(-1/2). At r=2 the band-edge solution is not square summable, no atomic weight. For r>2 the total weight of initial state in bound subspace is B=(r-2)/(r-1), while the long-time Cesaro mean of site occupancy is B²/2 (two distinct energies with equal weights, continuum amplitude tends to zero by Riemann-Lebesgue). These two observables must not be confused.
+
+Exact real survival amplitude:
+ A(t) = int_0^pi w(theta) cos(2Jt cos theta) dtheta + B cos(E_b t),
+with B=0 when r<=2. For r=1 it equals J1(2Jt)/(Jt), from the semicircle density; for r=2 it equals J0(2Jt), from the arcsine density. Thus the site power envelope has order t^(-3) at r=1 and t^(-1) at r=2 (with zeros from oscillation), not exponential; more generally the density behaves as sqrt(distance from edge) for fixed r !=2 and produces amplitude O(t^(-3/2)) by endpoint Fourier asymptotics. At r>2 there is a permanent oscillatory component even in an infinite lead. No finite-size reflection is needed. For 0<r<1, continuation through the cut has lower-half-plane pole z=-i J r/sqrt(1-r) (solve squared denominator and select outgoing sheet), which approaches -ik as r->0. It is a resonance, not an eigenvalue of the self-adjoint full system, and cannot remove the real band-edge contribution. For r>=1 this particular damped pole formula is not valid. All frequency units consistent. On the propagating band there is just one open channel; elastic reflection magnitude one follows from conservation and no transmission at the termination. That magnitude alone distinguishes neither spectral edges, bound weight nor resonance lifetime. H(s)'s arithmetic transfer is meromorphic rather than this branch-cut resolvent; no identification of the two is justified.
+
+Physical prediction (model-specific): with independently calibrated lead bandwidth 4J and interface hopping g, tune across g=sqrt(2)J while initially exciting the terminal resonator. A band-resolved measurement should find a pair of outside-band discrete lines for r>2 with weights above, and long-time mean terminal occupancy B²/2. At r=4 the predicted mean is 2/9. Below threshold the terminal occupancy tends to zero; precisely at threshold slow algebraic return is expected. Compare matched nominal damping k=g²/J at different J to distinguish genuine bandwidth physics from a Markov lifetime. A finite lead must be long enough that end-reflection returns after observation; losses, disorder, carrier dispersion and time resolution must be separately calibrated. For photonic/electrical coupled resonators the norm is envelope action; physical power conversion requires a valid calibration. No fitted constants, no zeta inputs. This is a known class of surface-state and band-edge effects, not a new law or general falsification of RH-as-physics. Literature context: https://arxiv.org/abs/1001.0964 (related semi-infinite Fano-Anderson setting, non-Hermitian extension); https://arxiv.org/abs/1406.6380 (surface Tamm states and scattering). Derivations above are self-contained for the specified Hermitian model.
+
+### Executed experiment, independent finite-chain control
+
+Local Python/NumPy/SciPy; command OPENBLAS_NUM_THREADS=1 python /tmp/pz2.py, exit 0. Freeze J=1, k=.25,1,2,4; compare continuum midpoint quadrature 8192 and 16384 nodes, independent 1025-site exact tridiagonal diagonalization (lead length 1024), Markov exp(-kt), and wideband J=16 with fixed k. Sample t=0:.05:100. Max group speed 2J sites/time in lead; finite-chain control is well before round-trip return in narrow-band case, with direct numerical agreement. Wideband uses continuum formula only, not finite-chain diagonalization. Backflow is sum of positive increments of terminal occupancy (can exceed one through repeated exchange; not a probability or net returned energy). No inference from arbitrary fitted exponential slopes.
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import j0,j1
+t=np.linspace(0,100,2001)
+def spec(J,k,N):
+ r=k/J
+ th=(np.arange(N)+.5)*np.pi/N
+ w=2*r*np.sin(th)**2/((2-r)**2*np.cos(th)**2+r*r*np.sin(th)**2)/N
+ E=2*J*np.cos(th)
+ wb=(r-2)/(2*(r-1)) if r>2 else 0.
+ eb=J*r/np.sqrt(r-1) if r>2 else 0.
+ assert abs(w.sum()+2*wb-1)<2e-10
+ a=np.array([np.dot(np.cos(E*x),w) for x in t])+2*wb*np.cos(eb*t)
+ return a,2*wb
+def finite(k,N):
+ d=np.zeros(N+1); b=np.ones(N); b[0]=np.sqrt(k)
+ e,v=eigh_tridiagonal(d,b)
+ w=v[0]**2
+ return np.array([np.dot(np.cos(e*x),w) for x in t]),w[abs(e)>2+1e-10].sum()
+for k in [.25,1.,2.,4.]:
+ a,b=spec(1,k,8192); a2,_=spec(1,k,16384); af,bf=finite(k,1024); p=a*a
+ wide,_=spec(16,k,16384); mark=np.exp(-k*t)
+ err=max(abs(a-af)); refine=max(abs(a-a2))
+ assert err<1e-9 and refine<1e-9 and abs(b-bf)<1e-9
+ if k==1.: assert max(abs(a[1:]-j1(2*t[1:])/t[1:]))<1e-10
+ if k==2.: assert max(abs(a-j0(2*t)))<1e-10
+ ix=np.searchsorted(t,50.)
+ print(k,'bound',b,'finite',bf,'finite_error',err,'refine',refine,'backflow',np.maximum(0,np.diff(p)).sum(),'late_mean',p[ix:].mean(),'late_max',p[ix:].max(),'wide_error',max(abs(wide-mark)),'narrow_error',max(abs(a-mark)))
+ print('  P at 1,5,20,100',p[[20,100,400,2000]],'wide',wide[[20,100,400,2000]]**2)
+```
+
+Measured output (k; bound weight, max amplitude difference vs finite chain, max quadrature refinement difference, cumulative sampled backflow, mean and max terminal occupancy for t in [50,100], max amplitude deviation from Markov at J=16 and J=1):
+```
+.25 0 4.546e-15 3.331e-16 2.2876024e-6 3.1644941e-9 1.5919741e-8 .00836195 .10856792
+1   0 3.161e-15 3.331e-16 .02543598 4.7487135e-7 2.3805621e-6 .03052329 .28167013
+2   0 4.607e-15 3.331e-16 .88681292 .0022162584 .0062824769 .05746236 .42492718
+4   .6666666666666666 3.603e-14 1.110e-16 32.177353 .22309947 .44632039 .10637592 .67712469
+```
+At k=4 the independently diagonalized outside-band weight was .666666666666666; measured late terminal mean .22309947 versus exact asymptotic .22222222. No pointwise convergence claimed. At k=2 P(100)=.000238314552, and at k=1 P(100)=2.94898287e-7; J=16 matched-k controls gave 7.58002304e-14 and 1.66206218e-14 respectively. All discrete quadrature normalization and Bessel special-case assertions passed locally. No hardware or CI execution. Return exists even with no true bound states (k=1,2), so a small fitted exponential width or an increase in local energy is not a sufficient bound-state diagnostic. No prime statistics, zeta modes or critical line emerged; the simulation is a generic nonarithmetic control, not an inverse spectral construction.
+
+Status: exact internal physical-model result and executed numerical certificate, independent audit pending. No novelty claim or user notification: a narrow, known mechanism rules out inferring universal exponential relaxation from passivity, not the broader hypothesis. Manager can consolidate directly from this owned note. RESUME HERE: P1 open. Next single action: for a genuinely distributed interior with independently chosen uniform/power-law couplings (plus random controls), use the actual finite-band self-energy to derive or measure the edge-pole count and a robust local return observable versus the single-site P-Z2 prediction; check whether any scale-dependent stable resonance law survives changes in bath bandwidth and interface coupling. Preserve Z1–Z8, P-Z1, other owners, protected workflows, gates and schedules.
