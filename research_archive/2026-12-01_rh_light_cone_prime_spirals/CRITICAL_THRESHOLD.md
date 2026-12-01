@@ -52,3 +52,67 @@ Sources: NIST DLMF 27.4.3 and logarithmic derivative 27.4.12, https://dlmf.nist.
 ## RESUME HERE
 
 Single next mathematical action: use the exact signed log-time measure in C4 and the peer S3 triangular Gram identity to seek a bound on the cross-term after centering, not an estimate of D alone; coordinate with CONE_ENERGY and LOG_TIME, who own their distinct files. In particular determine whether a covariance inequality survives the explicit control F in C3; if it does, it cannot be a general zero-exclusion estimate without additional hypotheses. G1 remains OPEN. Preserve all prior work. No physical or RH closure claimed.
+
+
+## C5 — 2026-12-01: exact signed-feedback countermodels, including a stable all-pass control
+
+Status: exact analytic derivation, independent audit pending. No numerical or CI execution claimed, no literature-novelty claim. Preflight: AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c; BOARD M2 809fdef2bc5a986ea7bffa681c156f68173a9b8a; I1/OBLIGATIONS 0aaf8b0fcc5c9be232ed42750d742e473c32727b; Z4/ZERO_EXCLUSION 329db348c1c9ae87e37e0dddceccbb7f9eaa6d62; cone energy c457c368e7ec59c5a7a1e70e322506a230f95bd0; scattering 516b5fc00511ee3507e535e3731a21d30f3c1eed; prior owned C1–C4 1cc0107c9f6a207cd0be67e93e97d7edba4a49c2. Read current spiral lane S5–S7 too. Earlier discussions recovered via the prior report and manager's ledger; raw historical numerical receipts not used. Follow M2's critical-threshold handoff: test the signed feedback, not another RH-equivalent condition. Only the owned file is changed.
+
+### C5a. The previous positive-coefficient control also obeys the exact causal feedback form
+
+Use C3's F, beta in (1/2,1), gamma0>0, b_(p,k)>=0, and the same kernel K in Z1/I1. Let J_F(s)=LK(s)F(s)/F(s+1), and dR_F(u)=sum b_(p,k) delta_(k log p)(du)-e^u du. For Re s>1, F is nonzero there and the Euler series gives
+
+log[F(s)/F(s+1)]=sum_(p,k) [b_(p,k)/(k log p)](1-p^(-k))p^(-ks),
+
+where log means the convergent Euler-series logarithm. Exponentiation yields an absolutely convergent Dirichlet series with nonnegative coefficients a_F(n): locally expand the exponent in the variable p^(-s), all coefficients nonnegative, and then multiply absolutely. Thus j_F(T)=sum_(n<=exp T) a_F(n) K(T-log n) is a real continuous causal receiver of exponential order (e.g. for c>1 use sum a_F(n)n^(-c)<infty and bounded K). Its Laplace transform is J_F.
+
+I1's same logarithmic differentiation, with zeta replaced by F and NO change in K or g, gives exactly
+
+T j_F(T) = (j_F*dM_F)(T),  dM_F=(1-e^-u)dR_F + g(u)du,
+g(u)=e^-u[2-1/(1+e^-u)].
+
+This follows by absolute Fubini in Re s>1 and Laplace uniqueness; it is not a formal continuation of the separate forcing. In addition, the change in atomic cumulative weight through log X is O_beta(X^beta): |b_(p,k)-log p|<=2(log p)(p^k)^(beta-1), so Abel summation using psi(X)=O(X) gives the claim. Thus the broad PNT-scale signed centering remains valid for the modified atomic weights, and their diagonal energy has C3's same leading critical singularity.
+
+Yet J_F has a genuine pole at s0=beta-1+i gamma0. Indeed, by the definition of F,
+J_F(s)=H(s) prod_(sign=+,-) [zeta_P(s+2-beta+sign i gamma0)/zeta_P(s+1-beta+sign i gamma0)].
+At s0 one numerator argument equals 1, the other 1+2i gamma0. The former has a pole; the latter is finite and nonzero by classical line-1 nonvanishing. The denominator arguments 0 and 2i gamma0 are finite values, possibly zero (which only increases the pole order). H(s0) is not zero by xi symmetry and nonvanishing outside its critical strip. So no cancellation of the new pole is possible. Any target tail bound on j_F would imply a holomorphic Laplace extension over this pole, by exactly the Cauchy-Schwarz implication of Z2; impossible. This control preserves the form of the signed feedback, positivity of the Euler coefficients, and broad-scale cancellation, but may have other unstable poles and does not preserve the completed functional equation or the all-pass norm. It is not a counterexample to a theorem using those additional properties.
+
+### C5b. Stronger complementary control: preserve the functional symmetry, stability and exact total energy
+
+Fix arbitrary beta in (1/2,1), gamma0>0, and let a=1-beta. Define the distinct artificial quartet Q={beta+i gamma0,beta-i gamma0,1-beta+i gamma0,1-beta-i gamma0}, P(s)=prod_(r in Q)(s-r). These are freely chosen counterexample parameters, not fits to zeta. P has real coefficients and P(1-s)=P(s). Put Xi_P(s)=xi(s)P(s), H_P(s)=Xi_P(s)/[(s+1)Xi_P(s+1)]=H(s)B_P(s), B_P(s)=P(s)/P(s+1).
+
+The multiplier is a causal stable rational all-pass filter. Precisely, numerator roots are in Re s>0, denominator roots in Re s<0, and P(it)=P(1-it)=conj(P(1+it)), so |B_P(it)|=1. Since the roots are distinct, B_P(s)=1+sum_(r in Q)c_r/(s+1-r), c_r=P(r-1)/P'(r). Its inverse is the unit impulse plus r_P(u)=1_(u>=0) sum c_r exp((r-1)u). The latter is real and in L^1, bounded by C exp(-a u). Set h_P=h+r_P*h. Young's inequality makes it causal in L^2; its Laplace transform is H_P initially on Re s>1 and its Fourier boundary value is H_P(it) in L^2. The symmetry and nonvanishing on the boundary therefore imply, by Plancherel,
+
+int_0^infty |h_P|^2 du = 1/2,    int_R h_P(v)h_P(v+t)dv = exp(-|t|)/2.
+
+These are exactly the original all-pass total energy and autocorrelation. In particular all the second-order stationary Fourier magnitude data are identical, not merely close. The unconditional stretched-exponential tail estimate Z3, if used, also transfers: split the convolution at kernel argument T/2, use Minkowski on the tail and the L^1 norm of r_P on [0,T/2] times ||h 1_[T/2,infty)||_2, and on the complementary piece use ||r_P 1_[T/2,infty)||_1 ||h||_2. Neither estimate entails the target linear exponent.
+
+Nevertheless H_P has a pole at s0=beta-1+i gamma0 (as well as its conjugate): P(s0+1)=0 simply, P(s0)!=0 since its roots have positive real part, and H(s0) is nonzero or itself has a pole. This immediately forbids E_P(T)=O(exp(-(1-epsilon)T)) for any 0<epsilon<2beta-1: choose a<b<(1-epsilon)/2, the claimed tail bound would imply int exp(2bT)|h_P(T)|²dT<infty by Tonelli, and Cauchy-Schwarz would give a holomorphic Laplace transform on Re s>-b. It cannot agree with H_P across the genuine pole at -a+i gamma0. The argument does not assume whether actual zeta zeros lie on the critical line. Thus exact all-pass energy and stability do not constrain the new resonance width to 1/2.
+
+### C5c. Where the signed measure changes, and why broad-resolution estimates cannot distinguish it
+
+The same stable control even preserves the FORM of I1 with the SAME g, by modifying only the continuum part of the signed measure, not a single prime atom. In Re s>1, set
+
+S_Q(u)=sum_(r in Q) exp(r u)=2[exp(beta u)+exp((1-beta)u)] cos(gamma0 u),
+dR_P(u)=dR(u)-S_Q(u)du.
+
+Direct log differentiation gives
+
+-H_P'(s)/H_P(s) = -H'(s)/H(s) + sum_(r in Q)[1/(s+1-r)-1/(s-r)].
+Thus dM_P=(1-e^-u)dR_P+g(u)du and T h_P=h_P*dM_P exactly.
+
+The last statement uses the same absolute convergence, Laplace differentiation and uniqueness as I1; h_P is continuous and of exponential order by its causal convolution representation. The correction is a signed density, real and O(exp(beta u)), not an additional prime atom. Its unweighted cumulative magnitude through log X is O_beta(X^beta), hence retains ordinary PNT centering and even the classical subexponential relative error bound. The atomic diagonal energy E(sigma) is unchanged exactly.
+
+To quantify the failure of coarse signed estimates, use S3's box/triangle Gram identity with nu=exp(-u/2)1_I dR(u), I=(log X,log(2X)], and width l=1/H0<=1 (H0 denotes resolution, not the transfer function). Let G, G_P denote the two squared Gram norms (with dR or dR_P respectively). The difference of their square roots is bounded by the norm of the difference of the box-window functions. On I the absolute density change of nu is <=C X^(beta-1/2), so each clipped box integral changes by at most C l X^(beta-1/2), uniformly in phase center tau. The centers have support length <=log 2+l. Multiplication by sqrt(H0) yields
+
+|sqrt(G_P)-sqrt(G)| <= C X^(beta-1/2)/sqrt(H0).
+
+Compared with the broad uncentered coherent norm scale sqrt(X/H0) in S2/S6, this is smaller by O(X^(beta-1)), uniformly in H0>=1 and tau. It can be absorbed by a classical PNT-relative-error bound in S6a (enlarge the error parameter by C X^(beta-1)); S6a's derivation works for the perturbed signed primitive as well. Thus the signed coarse-scale estimates in themselves cannot distinguish this deliberately inserted off-line resonance. This is a quantitative perturbation test, not a numerical assertion about zeta.
+
+### Scope and exact indispensable premise
+
+C5a preserves nonnegative prime-power coefficients and the exact feedback mechanism, but not completed symmetry/stability. C5b/c preserves the completed symmetry, stability, all-pass boundary law, exact original prime atoms, and coarse continuum cancellation, but NOT the exact arithmetic forcing: its continuum differs from e^u by S_Q. Equivalently Xi_P is NOT xi of an Euler product with the exact zeta coefficients; P(s) is not an allowable arithmetic Euler factor. These are complementary controls, not a single counterexample satisfying every zeta premise. Neither refutes RH. They refute an inference relying only on the tested structural properties, including coarse signed estimates; a successful proof must exploit additional exact arithmetic constraints, rather than treating continuum centering as interchangeable up to a PNT-scale error. In particular the exact arithmetic I1 forcing and its actual signed receiver have not been disproved as a route. C1's analytic relation to actual zeta is unchanged. No new independent equivalence, no physical identification.
+
+## RESUME HERE — C5
+
+G1 remains OPEN. Send C5b/c to manager and integration as an adversarial test of any proposed uniform signed-feedback or finite-state leakage estimate. Single next mathematical action: seek a scale-resolved estimate on the ACTUAL dR=dpsi(e^u)-e^u du coupled to h which fails quantitatively for C5c's added density, rather than any estimate stable under this O(X^beta) perturbation. In particular, do not assume a bound on the separate forcing in the target half-plane (I1 already rules that out); use the exact arithmetic atomic-continuum relation before estimating the convolved output. Independent audit requested. Preserve previous project and all other lanes.
