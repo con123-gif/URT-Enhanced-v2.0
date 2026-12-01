@@ -86,3 +86,112 @@ console.log(JSON.stringify(certificate(),null,2));
 
 ## RESUME HERE
 G1 remains OPEN: signed arithmetic interference, not unsigned partition moments, must pay the RH-scale tail. Next certification action: derive and execute an exact rational control for a genuinely phase-sensitive finite identity from cone-energy/spiral lanes, preserving signed terms and testing a deliberately invalid positivity replacement. Do not assume the permutation model describes prime phases or gives a rate for arithmetic s->1; it does not imply RH. No physical gate, old project, workflow, manager board or other lane modified.
+
+## C3 — 2026-12-01: exact signed rational-wave collision certificate and finite sign law
+
+Scope: independent project; manager M2/A2b audited regrouping and SC2a finite inverse (peer numerical receipt, not independently rerun floating Bessel tests). Read AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), BOARD 809fdef2bc5a986ea7bffa681c156f68173a9b8a, own previous blob a496d40c19010162dd344b75537aef12807e0350, AUDIT 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19, ARITHMETIC_SPECTRUM c2c841127f0f616a7a7e32bd1ab058fe0b920ab6, SPIRAL_COMPUTATION 212473e87b13ef8ddd4c8c639e1398794c6f1c8b, OBLIGATIONS 586eeadae509eb834f3b5cdd0c851b4d07623205. Historical conversation summaries in BOARD used; raw older receipts not recovered. No old project, manager or integration file changed.
+
+### Exact finite law (new local bound, no RH premise)
+For independent positive integer cutoffs D,J in the original d,j sum, the signed coefficients of J1(2pi jy/d) and -(1-J0(2pi jy/d))/(pi y) are respectively mu(d)/(dj) and mu(d)/j^2. Group j/d=a/b in lowest terms. Writing d=b*l,j=a*l, both coefficients factor through the same finite number
+C(b,M)=sum_(l<=M) mu(bl)/l^2, M=min(floor(D/b),floor(J/a)).
+The grouped coefficients are C(b,M)/(ab), C(b,M)/a^2. Rectangular cutoff matters: M is not independent of a before the numerator cutoff is removed. Exact factorization proof is bijective, no limiting argument.
+
+For every b and M>=1,
+**C(b,M)=0 if b is not squarefree; otherwise 1/4 <= mu(b) C(b,M) <= 7/4.**
+Proof: the l=1 term equals mu(b); all remaining terms have total absolute size <=sum_(l>=2)l^-2 <=1/4+int_2^infty t^-2 dt=3/4. If b contains a squared prime so does every bl. Also |C(b,K)-C(b,M)|<=1/M for K>=M, by the same integral comparison starting at M. Thus equal-frequency interference can reduce amplitudes but cannot extinguish any active squarefree reduced denominator, even for arbitrary finite rectangular cutoffs. Its sign is exactly mu(b). This strengthens the previous limiting Euler-product sign statement to every cutoff, including b comparable to y; it is NOT a sign assertion about the oscillatory Bessel functions or cross-frequency interference. For M>=1, the same bound also holds at infinity by absolute convergence. There is no assumption of random phases.
+
+### Exact finite inverse and cutoff error
+In SC2a let Y be the integer floor of y and 1<=D<=Y. Define z_q=(1/q)sum_(r<=D/q) mu(r) C(qr,floor(Y/(qr)))/r^2 for q<=D. Group m=rl:
+q z_q=sum_(m<=Y/q) mu(qm)/m^2 * sum_(r|m, r<=D/q)mu(r).
+At D=Y the inner divisor sum vanishes except m=1, so z_q=mu(q)/q exactly. The error for smaller D equals the negative of the omitted r>D/q terms from full inversion. By the uniform finite sign law, |z_q-mu(q)/q| <= (7/(4q)) sum_(r>floor(D/q))r^-2 <=7/(2D), since floor(D/q)>=D/(2q). This is an elementary uniform per-coefficient bound, not an estimate of the full signed sum. It cannot be summed absolutely to obtain an RH-scale bound; doing so loses cancellation. The exact finite inverse verifies that the high/constant sector must remain coupled, consistent with G1 and SC2a. No claim of publication novelty.
+
+### Executed exact controls
+BigInt arithmetic, common denominator Q=lcm(1,...,160)^2, two independent Mobius calculations, direct rectangular coefficient accumulation vs reduced rational grouping, all active modes and finite sign law, tail bound, and independent truncated divisor inversion. Absolute-value substitution deliberately removes sign and is rejected whenever it changes the coefficient (not a test of full physical energy). The actual JavaScript sandbox output:
+```json
+{
+  "N": 160,
+  "mobiusChecks": 160,
+  "rectangles": 72,
+  "pairs": 155448,
+  "modeChecks": 96801,
+  "signChecks": 97643,
+  "tailChecks": 21154,
+  "absoluteFailures": 45969,
+  "inversionChecks": 20775,
+  "fullChecks": 382
+}
+```
+Reproduce in Node.js (no dependencies, no floating point coefficients or Bessel approximation):
+```javascript
+function certify(){
+ const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+ const gb=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+ const assert=(v,m)=>{if(!v)throw Error(m)};
+ const N=160, mu=Array(N+1).fill(0), sieve=Array(N+1).fill(1); sieve[0]=0;
+ for(let p=2;p<=N;p++){
+   let prime=true;for(let k=2;k*k<=p;k++)if(p%k===0){prime=false;break}
+   if(prime){for(let n=p;n<=N;n+=p)sieve[n]*=-1;for(let n=p*p;n<=N;n+=p*p)sieve[n]=0}
+ }
+ for(let n=1;n<=N;n++){
+   let x=n,k=0,ok=true;
+   for(let p=2;p*p<=x;p++){let e=0;while(x%p===0){e++;x/=p}if(e>1)ok=false;if(e)k++}
+   if(x>1)k++;mu[n]=ok?(k%2?-1:1):0;assert(mu[n]===sieve[n],"mu")
+ }
+ let L=1n;for(let n=1;n<=N;n++)L=L/gb(L,BigInt(n))*BigInt(n);
+ const Q=L*L, B=BigInt;
+ const c=(b,m)=>{let x=0n;for(let l=1;l<=m;l++)x+=B(mu[b*l])*(Q/B(l*l));return x};
+ let rectangles=0,pairs=0,modeChecks=0,signChecks=0,absoluteFailures=0,tailChecks=0;
+ for(const D of [1,2,3,7,12,31,64,101,160])for(const J of [1,2,5,11,29,63,137,160]){
+   const map=new Map();
+   for(let d=1;d<=D;d++)for(let j=1;j<=J;j++){
+     const g=gcd(d,j),key=(j/g)+"/"+(d/g),v=map.get(key)||[0n,0n,0n];
+     v[0]+=B(mu[d])*(Q/B(d*j));
+     v[1]+=B(mu[d])*(Q/B(j*j));
+     v[2]+=B(Math.abs(mu[d]))*(Q/B(d*j));map.set(key,v);pairs++;
+   }
+   let modes=0;
+   for(let b=1;b<=D;b++)for(let a=1;a<=J;a++)if(gcd(a,b)===1){
+     const M=Math.min(Math.floor(D/b),Math.floor(J/a)),C=c(b,M),v=map.get(a+"/"+b);
+     assert(v&&v[0]*B(a*b)===C&&v[1]*B(a*a)===C,"group mismatch");
+     if(mu[b]===0)assert(C===0n,"nonsquarefree");
+     else{const signed=C*B(mu[b]);assert(4n*signed>=Q&&4n*signed<=7n*Q,"finite sign");}
+     if(v[0]!==v[2])absoluteFailures++;
+     modeChecks++;signChecks++;modes++;
+   }
+   assert(modes===map.size,"coverage");rectangles++;
+ }
+ for(let b=1;b<=N;b++)for(let m=1;m<=Math.floor(N/b);m++){
+   const C=c(b,m);
+   if(mu[b]===0)assert(C===0n,"zero");
+   else assert(4n*C*B(mu[b])>=Q&&4n*C*B(mu[b])<=7n*Q,"sign");
+   signChecks++;
+   for(let k=m;k<=Math.floor(N/b);k++){
+     const d=c(b,k)-C;
+     assert(B(m)*(d<0n?-d:d)<=Q,"tail");tailChecks++;
+   }
+ }
+ // Check the independent full harmonic inversion SC2a, and its truncated form,
+ // in units Q. r*l<=Y/q<=N, so every (r*l)^2 divides Q.
+ let inversionChecks=0,fullChecks=0;
+ for(const Y of [1,2,7,16,31,64,101,160])for(let D=1;D<=Y;D++)for(let q=1;q<=D;q++){
+   let lhs=0n,rhs=0n;
+   for(let r=1;r<=Math.floor(D/q);r++)for(let l=1;l<=Math.floor(Y/(q*r));l++)
+     lhs+=B(mu[r]*mu[q*r*l])*(Q/B((r*l)**2));
+   for(let m=1;m<=Math.floor(Y/q);m++){
+     let inner=0;for(let r=1;r<=Math.min(m,Math.floor(D/q));r++)if(m%r===0)inner+=mu[r];
+     rhs+=B(mu[q*m]*inner)*(Q/B(m*m));
+   }
+   assert(lhs===rhs,"truncated inversion");inversionChecks++;
+   const diff=lhs-B(mu[q])*Q,abs=diff<0n?-diff:diff;
+   assert(2n*B(D)*abs<=7n*B(q)*Q,"partial inversion bound");
+   if(D===Y){assert(lhs===B(mu[q])*Q,"full inversion");fullChecks++;}
+ }
+ assert(absoluteFailures>0,"missing negative control");
+ return {N,mobiusChecks:N,rectangles,pairs,modeChecks,signChecks,tailChecks,absoluteFailures,inversionChecks,fullChecks};
+}
+console.log(JSON.stringify(certify(),null,2));
+```
+No Lean or CI run. Tests are finite evidence for algebra, not evidence of RH.
+
+## RESUME HERE (C3)
+G1 OPEN. Next exact certification question: use the actual finite sign weights above to test determinant-neighbor signed cross terms in the unresolved high-denominator sector, with explicit comparison against unsigned weights and no substitution of random phases. Coordinate with arithmetic spectrum to avoid duplicate analytic work; independently test an existing proposed finite identity. The uniform nonextinction of individual modes does not preclude collective cancellation with other modes or the constant sector. No workflow, physical gate, manager or old project change.
