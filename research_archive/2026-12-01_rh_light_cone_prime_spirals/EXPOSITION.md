@@ -535,3 +535,89 @@ dt refinement 0.5 late [0.022205 0.055218 0.018334 0.010004 0.024299 0.012844] p
 At N=128 the uncompensated graded line transfers 1.0–5.5% of energy on average to the uninitialized modes; constant-impedance control transfers 49–62%, the harmonic control zero to displayed precision. The smooth random impedance profile, with the same endpoints as the graded line, suppresses transfer further (0.50–0.63%). This *does not* establish a special half exponent: the compensated graded line, with exactly the same linear eigenfrequencies as the uncompensated line, gives 15.8–40.8% transfer. Constitutive dependence is therefore substantial. Phase variation also matters. Maximum sampled relative energy discrepancy across all runs <.00160; half timestep reduces graded drift to 2.08e-6, while constant-Z transfer varies modestly. Spatial convergence of constant-Z and compensated random controls is not established (differences up to ~.10 and ~.066 in late energy fraction between grids). Graded and weak models are much closer. Only one disorder profile and five random phase sets; not ensemble significance. No exact resonance counting or long-time stability conclusion from these finite runs; nonlinear wave steepening can make continuum limits delicate. A physical test would hold linear measured impedance and travel time fixed, vary nonlinear elastic coefficient profile, drive the first three modes, disconnect drive, then measure higher-mode spectral energy plus full conserved energy. Strong transfer differences at unchanged linear spectrum are the discriminating prediction. This is ordinary model-dependent elastic dynamics, not a physical identification of RH or a unique prime-generating mechanism.
 
 **Status:** finite conservative candidate numerically explored; physical identification OPEN, independent audit pending. No substantial new fundamental physics discovery; no user notification. No prior arithmetic result modified. **RESUME HERE:** derive the weakly nonlinear quartic mode coupling tensor for the normalized field and test phase-matched four-wave detuning against the impedance-compensated controls, using small energy and grid-converged trajectories to separate detuning from dilution; require a nontrivial spectral discriminant before any zeta comparison. Do not claim half-gap/coherence as arithmetic evidence. Manager owns BOARD; integration owns manuscript. This note only updates owned EXPOSITION.md.
+
+## X8 — 2026-12-01 20:57 GMT: weak elastic four-wave transfer, independently predicted from the local tensor
+
+Manager handoff, private checkpoint; resume X7 (EXPOSITION blob 415b157828d0934a3b49dddd6f2a863135f9ad7b), BOARD blob 0c6a06e0ce52d043476fe82101604c65c40ab082, AGENTS and continuity read. Latest physical priority: infer dynamics before arithmetic comparison. Distinct from manager PM2 log trap and spiral three-wave overlap. No primes, zeta, golden ratio or RH included in generator. Existing arithmetic evidence preserved. Full historical conversation/other project records not retrieved; no novelty claim.
+
+### Physical hypothesis and independently calculable prediction
+X7's reduced transfer in a graded elastic line could be due to linear detuning, nonlinear dilution or both. Test the actual quartic tensor and its interference, without fitting the trajectories. Keep X7 physical units and local positive Hamiltonian, Dirichlet endpoints, L=6. In normalized field v=sqrt(Z)u, Z=exp(2m tau), let e_j be orthonormal sine modes, w_j^2=(j*pi/L)^2+m^2. Define d_j=e_j'-m e_j. Quartic Hamiltonian is (1/4) sum C_jabc q_j q_a q_b q_c, where C_jabc=int (g/Z) d_j d_a d_b d_c d tau. g=1 vs g=Z (different nonlinear materials with identical linear spectrum); compare m=0 and harmonic g=0. The finite lattice tensor is exactly C_jabc=sum_i b_i D_ij D_ia D_ib D_ic, D_ij the physical displacement difference of mass-normalized linear eigenvector j, b_i=Z_mid/h^3 or Z_mid^2/h^3. Symmetric tensor derives from energy, not prescribed resonant couplings.
+
+Populate modes 1..3 with equal quadratic energies and phases 0 or fixed seed 11, normalize full energy E0 with scalar z as in X7. Leading pump q_a(t)=sqrt(z)/w_a*cos(w_a*t-phi_a). For initially empty j>=4, force F_j=-sum C_jabc q_a q_b q_c. Solve the forced oscillator exactly at first order: E_j^(1)(t)=1/2 |int_0^t F_j(s) exp(-i*w_j*s) ds|^2. Expand the three cosines with signs ±1; each term has detuning Delta=sum signs*w_a-w_j and response factor t exp(i Delta t/2) sinc(Delta t/2), sinc unnormalized. Coherently sum BEFORE taking modulus. This is a fixed-time perturbative prediction, not a long-time bound. For fixed finite N and fixed observation time, polynomial Hamiltonian ODE smooth dependence on amplitude gives q_j=O(z^(3/2)), leading squared energy O(z^3), relative higher-mode energy O(E0^2), with next-order corrections O(E0^3) to the ratio (fixed time and grid, no uniformity asserted). Phase matching alone does not determine C. Example 3+3+3 -> 9 has nonzero mismatch when m>0; its coupling also depends strongly on material. A physical ring-down experiment can independently measure linear eigenfrequencies and nonlinear stiffness, then predict high-mode spectral transfer at weak strain without fitting dynamical results.
+
+### Executed local certificate (Python/NumPy/SciPy; exit 0)
+Command OPENBLAS_NUM_THREADS=1 python /tmp/rh_x8.py. Reproduction:
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from itertools import product
+L=6.; T=80.; A0=.005
+ph=np.stack([np.zeros(3),np.random.default_rng(11).uniform(0,2*np.pi,3)],axis=1)
+def run(N,m,comp,dtfac=.1,E0=A0,linear=False):
+ h=L/N; x=np.arange(N+1)*h; xm=(x[1:]+x[:-1])/2
+ Z=np.exp(2*m*x); Zm=np.exp(2*m*xm); mass=h*Z[1:-1]; k=Zm/h; b=Zm**(2 if comp else 1)/h**3
+ if linear:b*=0
+ lam,Q=eigh_tridiagonal((k[1:]+k[:-1])/mass,-k[1:-1]/np.sqrt(mass[:-1]*mass[1:])); w=np.sqrt(lam)
+ D=np.diff(np.pad(Q/np.sqrt(mass[:,None]),((1,1),(0,0))),axis=0)
+ q=Q[:,:3]@(np.cos(ph)/w[:3,None]); p=Q[:,:3]@np.sin(ph)
+ def diff(q):return np.diff(np.pad(q/np.sqrt(mass[:,None]),((1,1),(0,0))),axis=0)
+ def energy(q,p):
+  d=diff(q);return .5*np.sum(p*p,axis=0)+.5*(k@d**2)+.25*(b@d**4)
+ d=diff(q); A=.5*np.sum(p*p,axis=0)+.5*(k@d**2); B=.25*(b@d**4)
+ z=2*E0/(A+np.sqrt(A*A+4*B*E0));q*=np.sqrt(z);p*=np.sqrt(z)
+ C=np.einsum('ij,ia,ib,ic,i->jabc',D,D[:,:3],D[:,:3],D[:,:3],b,optimize=True)
+ abcs=np.array(list(product(range(3),repeat=3))); signs=np.array(list(product((-1,1),repeat=3)))
+ triples=np.repeat(abcs,8,axis=0); sg=np.tile(signs,(27,1)); freq=np.sum(w[triples]*sg,axis=1)
+ amp=(np.prod(1/w[triples],axis=1)[:,None]*z[None,:]**1.5/8)*np.exp(-1j*np.einsum('ki,kiq->kq',sg,ph[triples]))
+ coeff=-C[:,triples[:,0],triples[:,1],triples[:,2]]
+ def predict(t):
+  de=freq[None,:]-w[:,None]; integral=t*np.exp(1j*de*t/2)*np.sinc(de*t/(2*np.pi)); y=(coeff*integral)@amp
+  return .5*abs(y[3:])**2/E0
+ steps=int(np.ceil(T/(dtfac*h))); dt=T/steps; sample=np.unique(np.round(np.linspace(0,steps,81)).astype(int)); si=0
+ def force(q):
+  d=diff(q); f=k[:,None]*d+b[:,None]*d**3; return (f[1:]-f[:-1])/np.sqrt(mass[:,None])
+ a=force(q); drift=0.; out=[]; pred=[]
+ for i in range(steps+1):
+  if si<len(sample) and i==sample[si]:
+   en=energy(q,p); drift=max(drift,np.max(abs(en/E0-1))); qm=Q.T@q; pm=Q.T@p; em=.5*(lam[:,None]*qm**2+pm**2)/E0
+   out.append(em[3:]); pred.append(predict(i*dt));si+=1
+  if i==steps:break
+  p+=dt/2*a;q+=dt*p;a=force(q);p+=dt/2*a
+ out=np.array(out);pred=np.array(pred);late=out[40:].sum(axis=1).mean(axis=0); plate=pred[40:].sum(axis=1).mean(axis=0)
+ dominant=np.argmax(pred[40:].mean(axis=0),axis=0)+4
+ det=np.array([3*w[2]-w[8],2*w[0]+w[1]-w[3]])
+ ten=np.array([C[8,2,2,2],C[3,0,0,1]])
+ print(f'N={N} m={m} comp={comp} dtfac={dtfac} E={E0} linear={linear} late={late} predicted={plate} dominant={dominant} det={det} tensor={ten} drift={drift:.3g}',flush=True)
+ assert drift<1e-3
+ return late,plate
+for N in [64,128,256]:
+ for m,comp in [(0,False),(.5,False),(.5,True)]:run(N,m,comp)
+for m,comp in [(0,False),(.5,False),(.5,True)]:run(128,m,comp,dtfac=.05,E0=.0005)
+run(128,.5,False,linear=True)
+```
+
+Measured late mean fraction of initial total energy in linear modes j>=4 (coherent and seed 11 respectively); compare analytic first-order prediction. At E0=.005:
+|N|material|actual coherent|actual seed11|prediction coherent|prediction seed11|max sampled drift|
+|---|---|---:|---:|---:|---:|---:|
+|64|constant Z|.00064739|.00213256|.00063932|.00211944|2.51e-5|
+|64|graded|6.28922429e-6|1.66463023e-5|6.43276753e-6|1.69795911e-5|3.19e-5|
+|64|compensated|.00010268|.00023520|.00010697|.00024653|3.21e-5|
+|128|constant Z|.00072053|.00222515|.00072053|.00224523|6.26e-6|
+|128|graded|6.03905780e-6|1.60808314e-5|6.16693663e-6|1.63907463e-5|8e-6|
+|128|compensated|9.58795948e-5|2.23510443e-4|9.94636793e-5|2.33744220e-4|8.13e-6|
+|256|constant Z|.00072813|.00222800|.00073064|.00225691|1.56e-6|
+|256|graded|5.99453251e-6|1.59555402e-5|6.11958774e-6|1.62599368e-5|2e-6|
+|256|compensated|9.44422889e-5|2.20817267e-4|9.78770030e-5|2.30798097e-4|2.04e-6|
+
+At E0=.0005, N=128, half dt factor:
+|material|actual coherent|actual seed11|pred coherent|pred seed11|
+|---|---:|---:|---:|---:|
+|constant Z|7.23225482e-6|2.25193080e-5|7.23153622e-6|2.25363874e-5|
+|graded|6.15608220e-8|1.63749074e-7|6.16928617e-8|1.64068915e-7|
+|compensated|9.94433184e-7|2.33309948e-6|9.98202563e-7|2.34375472e-6|
+Linear control E0=.005 N=128: 1.5733e-26 and 1.5713e-26 versus exact prediction zero, drift 7.99e-6. Weak runs max drift 2e-6. Dominant predicted higher mode in both phases j=6 constant Z, j=4 graded/compensated (not meaningful for zero prediction). N=256 detuning diagnostic (3+3+3 ->9, 1+1+2 ->4): constant (.00212867,.00017741), graded/compensated (.20865204,.45534201). Corresponding tensor entries (-1.52098586,-.05010064), (-.27151759,-.01140532), (-1.20759250,.01792605). Eigenvector signs are basis conventions; compare magnitudes, not absolute signs across arbitrary eigenvector bases. At N=128 to 256 late fractions change by <=~1.5% relative for these cases, no rigorous continuum bound. At reduced energy leading prediction agrees within 0.5% for both phases all materials; dt also reduced, so energy scaling and timestep error not independently separated by this sweep. Two phase cases only; seed phases defined in numerical eigenvector convention (eigensolver signs may vary across implementations). No ensemble claim, laboratory experiment, independent audit, CI run or RH inference.
+
+### Synthesis for manager
+In the weak regime, the explicit coherent tensor integral predicts the numerical transfer and explains why an identical linear gap does not fix stability. Compensated material has ~14–16 times higher transfer than graded at N=256 despite identical linear frequencies; constant impedance transfers still more. Both detuning and constitutive overlap matter. This is a reproducible scoped physical-model prediction, ordinary weakly nonlinear elasticity, no evidence for a fundamental RH law. No arithmetic spectrum comparison justified. No routine notification.
+
+**RESUME HERE:** seek an independently generated scale symmetry in the nonlinear vertex itself (not an imposed integer/log grid); specifically test whether local conservative interaction in a scale-invariant medium has a robust selection rule beyond ordinary sine-mode parity and frequency matching, with impedance and constitutive controls. Coordinate with manager PM2/L11 and spiral overlap lane; do not duplicate log-trap spectra. Keep X7–X8 as conditional physical controls, preserve arithmetic manuscript and old project. No gate/registry/workflow change.
