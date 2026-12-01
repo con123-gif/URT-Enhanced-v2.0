@@ -498,3 +498,99 @@ All three cases canonical words 020240244 and 020244024, distinct. 24 all-letter
 ### Physical implication and RESUME HERE
 
 A real ray experiment with three inequivalent handles should distinguish the flight times of ABC and CBA but not the specified trace-equivalent length-nine paths, if constant curvature and ideal quotient dynamics hold. Path-resolved time-of-flight and transverse linearized return-map measurements would test that prediction. The amplitude of a superposed wave return is NOT calculated, and coherent phase, coupling, Maslov index and possible boundary modifications must not be inferred from classical length equality. This result is a scoped negative control on direct primitive-geodesic/prime identification, not a decisive falsification of RH as physics. P1 OPEN. Next action: test whether physically specified wave holonomies (independently chosen conservative fluxes or channel polarization) can split the robust trace-equal paths at the level of interference, without merely tagging each path by an imposed arithmetic label; compare zero-field and independent non-arithmetic controls. Manager handoff via this note: common reflection removed, length degeneracy persists; simple hyperbolic instability and nonlattice time remain insufficient. No other paths, gates, schedules or workflows changed.
+
+
+## Physics cycle P-G3 — 2026-12-01: exact channel-number selection for equal-length wave returns
+
+Status: exact conditional internal mathematics + executed finite unitary-wave experiment, independent audit pending. Not a new physical law or a prime/zeta spectrum; no routine notification. Preflight read root AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), CONTINUITY_PROTOCOL.md, BOARD.md (8fea21a49a7ce8627f8ee3a878fa49dfd37a602b, P-M3 explicit handoff), ARITHMETIC_SPECTRUM.md and P-G2 (90aff9b441f80a2eed4481101697183f8fcc5a61). Old Cathedral tasks superseded for this lane; no old gates or workflows touched. The full historical transcripts and laboratory data are not available. This is the requested continuation of P-G2, not a new competing queue.
+
+### Physically specified conservative system
+
+Keep the P-G2 rank-three hyperbolic ray geometry and equal-length primitive words U² V U V² and U² V² U V with U=AB, V=C. For waves, use a degenerate d-channel internal space transported by a flat unitary connection on the quotient, or an ideal lossless interferometer implementing the same ordered channel rotations. A,B,C now denote the internal unitary holonomies of the three geometric generators, distinct from their SL2 deck matrices. The free group permits arbitrary unitary representations with inverse transport on reversed paths. A flat connection on this flat vector bundle does not exert local curvature force; ray lengths remain unchanged in the geometric-optics limit. Assume ideal degenerate channels and no differential scalar propagation or Maslov phase between the arms (or calibrate that common phase independently). Internal evolution per gate is exp(i epsilon H), H dimensionless Hermitian; a physical realization could use a Hermitian Hamiltonian -hbar Omega H for time tau, epsilon=Omega tau. No frequencies, primes, zeta, golden ratio or fitted parameters enter the gates. Both words traverse each generator three times, equal path length and identical Abelian winding. Common-base transformations conjugate both loop matrices, leaving the scalar observables below invariant.
+
+Let W=U² V U V², Z=U² V² U V. These have identical geometric return time and instability factor by P-G2. An exact full-matrix difference is
+
+W-Z = U² V [U,V] V.
+
+All outer factors are unitary. In a calibrated balanced lossless two-arm interferometer, with equally mixed input internal channels and equal propagation phases, outputs (W+Z)/2 and (W-Z)/2 have summed probability one. The normalized dark-port fraction is exactly
+
+P_dark = ||[U,V]||_F²/(4d).
+
+This is a gauge-invariant noncommutativity measurement at identical flight time. A relative scalar phase phi gives P_dark(phi)=(1-Re(e^{i phi} tr(W† Z)/d))/2. For U=exp(i epsilon H_A) exp(i epsilon H_B), V=exp(i epsilon H_C), the weak-field prediction is P_dark=epsilon⁴ ||[H_A+H_B,H_C]||_F²/(4d)+O(epsilon⁵). This is a direct physically falsifiable fourth-power intensity onset for noncommuting channel rotations, not a zeta decay law. Scalar/commuting controls give zero at calibrated phase. Even two channels can distinguish W from Z through this observable.
+
+A different observable is the normalized Wilson trace tr(W)/d (channel-averaged coherent return), and a direction-unresolved ideal orbit sum includes tr(W)+tr(W^-1)=2 Re tr(W) if scalar prefactors of both orientations agree. These are NOT the same as the interferometer dark-port power, nor a full quantum spectrum. Three exact distinctions follow:
+
+* U(1): W=Z. For arbitrary U(2), tr W=tr Z by Cayley-Hamilton (the identity in P-G2 extends to nonunit determinant by retaining det U and det V factors); det W=det Z. Thus all trace powers agree though W and Z need not be equal. This holds for all two-channel rotations, not merely the samples.
+* SU(3): let t=tr V. Cayley-Hamilton gives V²=t V-conj(t) I+V†. In tr(W-Z) the t term cancels identically and the I term cancels by cyclic trace. Diagonalize U with eigenvalues lambda_i on the unit circle, product one. Then tr(W-Z)=sum_ij lambda_i² lambda_j (|V_ij|²-|V_ji|²). The antisymmetric matrix of probability differences has zero row and column sums by unitarity, so for three channels it is a scalar multiple of the oriented triangle matrix. Hence the expression is a real scalar times the alternating sum of lambda_i² lambda_j, i.e. up to sign the Vandermonde product. Complex conjugation of that product multiplies it by (-1)^3/(lambda_1 lambda_2 lambda_3)^2=-1. Thus the trace difference is purely imaginary. Direction-resolved trace can split, but the single-traversal direction-summed trace cannot. Higher repeats are not protected by that proof; tr W²=(tr W)²-2 conj(tr W) in SU3, so different imaginary magnitudes can split the real trace of the second traversal. A common U(1) phase on the SU3 result can also convert an imaginary difference into real difference, so U(3) is a separate control.
+* SU(4): the protection is absent. Exact example U=diag(1,i,-1,i), V=diag(P,1) where P is a three-cycle permutation; both determinant one. tr W=-2, tr Z=2. In SU3 the analogous U=diag(1,i,-i), V=P has traces -1-2i and -1+2i. These are exact Gaussian-integer matrix examples, no floating-point inference. The examples establish possibility, not a natural selection of channel number.
+
+### Executed numerical experiment
+
+Local Python/NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0, no CI. Random channel rotations are explicit non-arithmetic controls, not synthetic substitutes for a named Cathedral operator. 256 independent draws per group, fixed seed, no matching to arithmetic. Haar via complex Gaussian QR, determinant-normalized for SU(d). Four measured observables: |tr(W-Z)|/d, |Re tr(W-Z)|/d, |Re tr(W²-Z²)|/d, ||W-Z||_F/sqrt(d). Max unitarity residual below 7.0e-15. For the weak-flux control, independent traceless Hermitian generators normalized in spectral norm are held fixed across all epsilon values within each d. The generators are drawn after the Haar tests with the same RNG; exact reproduction code follows.
+
+~~~python
+import numpy as np
+from scipy.linalg import expm
+rng=np.random.default_rng(20261201)
+N=256
+def haar(d,special):
+    z=rng.normal(size=(d,d))+1j*rng.normal(size=(d,d))
+    q,r=np.linalg.qr(z); q=q*(np.diag(r)/abs(np.diag(r)))
+    if special: q=q/np.exp(1j*np.angle(np.linalg.det(q))/d)
+    return q
+def paths(U,V):
+    return U@U@V@U@V@V,U@U@V@V@U@V
+def metrics(W,Z):
+    d=W.shape[0]; a,b=np.trace(W)/d,np.trace(Z)/d
+    return np.array([abs(a-b),abs((a-b).real),abs((np.trace(W@W-Z@Z)/d).real),np.linalg.norm(W-Z,'fro')/np.sqrt(d)])
+def unit_err(W):return np.linalg.norm(W.conj().T@W-np.eye(W.shape[0]),ord=2)
+for d,special in [(1,False),(2,True),(2,False),(3,True),(3,False),(4,True),(6,True)]:
+    rows=[]; conservation=0
+    for _ in range(N):
+        A,B,C=[haar(d,special) for _ in range(3)]; W,Z=paths(A@B,C)
+        rows.append(metrics(W,Z));conservation=max(conservation,unit_err(W),unit_err(Z))
+    a=np.array(rows)
+    print('Haar',d,'SU' if special else 'U','mean',a.mean(0),'max',a.max(0),'fraction >1e-8',(a>1e-8).mean(0),'unitarity',conservation)
+    assert conservation<1e-12
+    if d<=2: assert a[:,:3].max()<1e-12
+    if d==3 and special: assert a[:,1].max()<1e-12
+P=np.roll(np.eye(3),1,axis=0).astype(complex)
+for name,U,V in [('SU3',np.diag([1,1j,-1j]),P),('SU4',np.diag([1,1j,-1,1j]),np.block([[P,np.zeros((3,1))],[np.zeros((1,3)),np.ones((1,1))]]))]:
+    W,Z=paths(U,V);print('exact',name,'det',np.linalg.det(U),np.linalg.det(V),'trace',np.trace(W),np.trace(Z),'trace2',np.trace(W@W),np.trace(Z@Z),'diag',W.diagonal(),Z.diagonal()); assert unit_err(W)==unit_err(Z)==0
+for d in [2,3,4]:
+    H=[]
+    for _ in range(3):
+        x=rng.normal(size=(d,d))+1j*rng.normal(size=(d,d)); x=(x+x.conj().T)/2; x-=np.trace(x)*np.eye(d)/d; x/=np.linalg.norm(x,2); H.append(x)
+    for eps in [0,.1,.2,.4,.8,1.6]:
+        A,B,C=[expm(1j*eps*x) for x in H]; W,Z=paths(A@B,C); m=metrics(W,Z)
+        F=(W+Z)/2;G=(W-Z)/2; pplus=np.trace(F.conj().T@F).real/d;pminus=np.trace(G.conj().T@G).real/d
+        assert abs(pplus+pminus-1)<1e-12
+        print('flux',d,eps,m,'dark',pminus,'conservation',abs(pplus+pminus-1))
+~~~
+
+Actual mean observables (rounded; numerical floor displayed as 0):
+~~~
+group    complex trace   real trace    real repeat2    matrix
+U1       0               0             0               0
+SU2      0               0             0               1.147005
+U2       0               0             0               1.192891
+SU3      .24676693       0             .16835500       1.303325
+U3       .25036183       .16152461     .24082192       1.301671
+SU4      .25224950       .16093006     .27301552       1.358369
+SU6      .19557202       .11645423     .16582695       1.385444
+~~~
+Every predicted exact zero stayed below 9e-16. All 256 draws in each nonzero column exceeded 1e-8 (descriptive, not a universal lower bound). In SU3 the direction-summed one-traversal trace difference had maximum 8.88e-16, whereas maximum real second-traversal difference was .89531. Exact control traces as above, second-traversal traces -1,-1 (SU3) and 0,0 (SU4). Dark-port fractions, full power balance residual <=8.89e-16:
+~~~
+epsilon     SU2           SU3           SU4
+0           0             0             0
+.1          .00029563536  .00003397573  .00001714636
+.2          .00439990151  .00053009729  .00027898586
+.4          .05475589202  .00771889176  .00439449645
+.8          .32011905569  .08614428410  .05632755815
+1.6         .12678046595  .39094260737  .31623235339
+~~~
+At small coupling the .2/.1 intensity ratios are approximately 14.9,15.6,16.3 versus the derived fourth-power limit 16. Strong coupling is not monotone. No extrapolated exponent fit or laboratory receipt. The computed dark power is obtained from actual matrix products and output norms, not substituted from the commutator formula. A genuine physical test is to measure both output powers and polarization-resolved phase, calibrate equal scalar delays using the identity control, vary independently measured gate strength, and compare 2,3,4 internal channels and repeated traversals. No new arithmetic label or phase is imposed on each word.
+
+### Manager handoff / RESUME HERE
+
+Internal holonomy provides a physical discriminator of geometrically identical returns, but simple trace-protected channel classes remain, and distinguishability is observable-dependent. It changes amplitude/phase weights, not classical flight times; two separate traces still contribute at the same scalar frequency. No independent prime lengths or zeta modes generated. The non-Abelian effect is a standard type of holonomy interference; no claim that this is a new physical discovery, no notification. P1 OPEN. Next: test frequency-dependent *lossless* internal propagation (a common Hermitian channel delay Hamiltonian on each geometric segment, with independently selected rotations) and compute the actual matrix secular spectrum or return group delays, separating geometric length equality from dynamical time-delay splitting. Use matched commuting and zero-rotation controls; test absolute dimensionless return statistics against generic random/power-law null only after model frozen. Do not claim spectral splitting from Wilson trace alone. Prior project, board, other lanes, protected workflows and schedules unchanged.
