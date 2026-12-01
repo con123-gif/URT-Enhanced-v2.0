@@ -183,3 +183,96 @@ This uses the actual arithmetic atoms and continuum, not random phases. It expla
 
 ## RESUME HERE — cycle 3
 G1 remains OPEN. Request independent review of X3.1 finite-horizon Schur argument (including atomic measure and prehistory) and X3.2 endpoint comparison. The new exact reduction is the actual middle signed interaction X3.2; the early block is absorbable even at unknown weighted norm, the near-arrival block is unconditionally paid. Next single task: investigate one nonlocal middle-delay block of the exact signed J, retaining its continuum and its cross interaction with the remaining middle forcing, rather than trying to prove each endpoint separately. Link to I3/C3 coherent spatial level after audit. All mathematical derivations above are analytic, no numerical, Lean or CI test claimed; previous research, manager board, canonical manuscript, other lanes and protected workflows unchanged.
+
+
+## X4 — 2026-12-01: exact attenuation law of the coherent receiver, including its zeta-valued constant
+
+Preflight read AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819, AUDIT A4 63088e46a6b56561c76ed7c4b16211d2198f52cd, MANUSCRIPT v3 9146ea1632d7ca498e506ac9732bc4bdf7285d40, OBLIGATIONS I3 666ed1e1453b24e1657a754eb7521577ca451833, ARITHMETIC_SPECTRUM A7 142793f09e0f08e9e9afc2c7f72459d921b68d5e, URT_SPIRALS U6 7d7da9749ea25fe2c97fc3be0cb4dcfb3aa97d1a, SCATTERING S4 3a5a51403038d9373eb9641bb8c655cf588db374, LOG_TIME 389a0f2adc617d89e0a4998e72bdba76355c0645, and latest cone-energy/zero-exclusion reports. Recovered discussion search returned M4's upper bound and prior pole preservation, not a lower bound for this particular W. Full original numerical receipts still unavailable. Only EXPOSITION.md owned here. Status: new analytic candidate awaiting independent review; local finite numerical diagnostic executed, no native/CI or RH closure.
+
+### Structural compression actually achieved
+
+The accepted full echo lower bound c T exp(-T) and fixed-radius increment law M3 measure unavoidable local fluctuations, but a hypothetical slow zero mode survives them. A4 independently accepts M4's fixed smooth coherent receiver U(Y)=int w(u)h(log Y+u)du, A7's cancellation of BOTH nonoscillatory terms using the scaled floor, and I3's high rational-frequency L² estimate. These are distinct scopes. After the joint cancellation, the one scalar U(Y) consists of an explicit O(1/Y) term and a signed weighted sum on near-macroscopic divisors, with all far-fast waves paid superpolynomially. A4-M.4b gives unconditional near-exponential-in-log-time decay, not the desired fixed exponential rate. U6/C4 find genuine opposing arithmetic contributions that cannot be paid independently. No implication from these results alone to RH. The new question here is quantitative: how much information about a slow pole did the actual, fixed M4 receiver lose? Nonvanishing by itself does not answer that question.
+
+### X4.1 Sharp multiplier law, uniform down to polynomial distance from its zero axis
+
+Write L=log 2, c=L/zeta(2), ell_j=c/j². The actual M4 transform is
+ W(s)=product_(j>=1) (exp(s ell_j)-1)/(s ell_j).
+For every fixed A>0 and a_1>0, uniformly for tau^(-A)<=a<=a_1 as tau=|Im s| tends to infinity, we prove
+ -log|W(-a+i tau)| = (kappa+o(1)) sqrt(tau),
+ kappa = -sqrt(pi c/2) zeta(1/2) > 0.                         (X4.1)
+The appearance of zeta(1/2) is an exact property of the prescribed inverse-square lengths of the window, not an additional arithmetic premise or a proof of anything about zeta zeros. No fitting.
+
+Proof of the Riemann-sum limit. With s=-a+i tau and theta_j=tau ell_j/2,
+ |(exp(s ell_j)-1)/(s ell_j)| =
+ exp(-a ell_j/2) hypot(sinh(a ell_j/2),sin(theta_j))/(|s|ell_j/2).
+Each factor has modulus at most one by its uniform-interval integral. Its attenuation is the negative logarithm of this expression, so it is nonnegative. The sum of all a ell_j/2 terms is bounded. Put z=j/sqrt(tau), so theta_j=c/(2 z²). The limiting attenuation profile for fixed z>0 outside its discrete singularities is
+ g(z)=log[(c/(2 z²))/|sin(c/(2 z²))|].
+We justify the moving Riemann sum rather than assume convergence across near resonances.
+
+1. Small j: for j<=tau^(1/3), the formula and sinh(v)>=v give a modulus lower bound exp(-a ell_j/2) a/|s|. Total attenuation in this sector is O_A(tau^(1/3) log tau)=o(sqrt(tau)), uniformly. For tau^(1/3)<j<=epsilon sqrt(tau), epsilon small fixed, the positive denominator logarithms sum to O(epsilon sqrt(tau)(1+|log epsilon|)) by the integral estimate for sum log j. The numerator can be small near theta_j=k pi. In this range theta_j is between c/(2epsilon²) and O(tau^(1/3)). For 0<delta<1/2, |sin theta_j|<delta confines theta_j to intervals of length O(delta) around k pi. The inverse j=sqrt(c tau/(2 theta)) has derivative bounded by C sqrt(tau) k^(-3/2) on such intervals, and counting integer j adds at most one per interval. Thus the count of these near resonances is
+ N(delta)<= C delta epsilon sqrt(tau)+O(tau^(1/3)),
+ since sum_(k>=C'/epsilon²) k^(-3/2)=O(epsilon). The numerator hypot is at least a ell_j/2 >= C tau^(-A-1) in the whole range. Layer-cake integration of N(exp(-v)) up to (A+1)log tau+O(1) bounds the total positive negative-log numerator by O(epsilon sqrt(tau))+O_A(tau^(1/3)log tau); for v<log 2 simply count all j. Consequently the normalized small-j contribution has limsup at most C epsilon(1+|log epsilon|).
+
+2. On epsilon<=j/sqrt(tau)<=M for fixed epsilon>0, M finite, there are only O_epsilon,M(1) singular theta values. For delta sufficiently small the same inverse-interval count gives N(delta)<=C_epsilon,M delta sqrt(tau)+O_epsilon,M(1). The numerator is again >=C_M tau^(-A-1). On the sublevel set |sin theta_j|<delta the sum of positive negative logarithms, divided by sqrt(tau), is bounded by
+ C_epsilon,M delta(1+|log delta|)+O_epsilon,M,A(log tau/sqrt(tau)),
+ by writing each log as log(1/delta) plus a layer-cake integral from log(1/delta) to the polynomial floor. The remaining terms in attenuation are bounded on this compact z interval. Away from these singular neighborhoods the attenuation converges uniformly to g(z) and the ordinary Riemann sum converges. Let delta decrease to zero; the logarithmic singularities of g are integrable and the displayed uniform bound removes the discrete neighborhoods. Thus the normalized middle sum tends uniformly to int_epsilon^M g(z)dz.
+
+3. For j>M sqrt(tau), M sufficiently large, |s ell_j| is uniformly small. The analytic expansion log[(exp(v)-1)/v]=v/2+O(|v|²) then bounds the attenuation by a ell_j/2+C |s ell_j|². Summing yields O(a_1/(M sqrt(tau))+sqrt(tau)/M³). This also justifies convergence of all infinite logarithmic sums at each s under consideration.
+
+Sending epsilon down to zero and M up to infinity proves uniform convergence to int_0^infty g(z) dz. The integral is positive since |sin x|<x for x>0. It is finite: after x=c/(2z²), it is
+ kappa=(sqrt(c/2)/2) I,
+ I=int_0^infty x^(-3/2) log(x/|sin x|) dx.
+Near zero the logarithm is O(x²); at infinity its log x growth and the integrable log-sine singularities on each period give a convergent weighted sum. This proof does not invoke an equidistribution hypothesis for the actual discrete phases j^-2.
+
+### X4.2 Evaluate the constant without fitted parameters
+
+For eta>0 set
+ g_eta(x)=log |(x+i eta)/sin(x+i eta)| - log(eta/sinh eta).
+As eta decreases to zero this converges to log(x/|sin x|) off the sine zeros. For x<=1/2, eta<=1/4, the even analytic logarithm of z/sin z has uniformly bounded second derivative on the relevant compact disk, and its real first derivative in x at i eta is zero; thus g_eta=O(x²) uniformly. For x>=1/2, |sin(x+i eta)|>=|sin x| and <=cosh eta, giving an integrable majorant after multiplying by x^-3/2, of the form C(1+log(1+x)+|log|sin x||). Dominated convergence is therefore valid.
+
+Let q=2eta. The absolutely convergent log series for 1-exp(-q+2ix) yields
+ g_eta(x)=(1/2)log(1+x²/eta²)+sum_(n>=1) exp(-qn)(cos(2nx)-1)/n.
+Integrate with x^-3/2. The first integral is pi sqrt(2) eta^-1/2, by integration by parts followed by the beta integral 2 int_0^infty t^(1/2)/(1+t²)dt=pi sqrt(2). The cosine terms are nonpositive, so Tonelli applied to their negatives justifies termwise integration. The elementary identity int_0^infty (1-cos(bx)) x^-3/2 dx=sqrt(2pi b), for b>0, follows by integration by parts and the Gamma integral for sin (or exponential damping followed by Abel convergence). Thus
+ int_0^infty x^-3/2 g_eta(x)dx =
+ pi sqrt(2) eta^-1/2 - 2 sqrt(pi) sum_(n>=1) exp(-qn)/sqrt(n).
+Euler summation gives B(X)=sum_(n<=X)n^-1/2=2sqrt(X)+zeta(1/2)+O(X^-1/2) for X>=1; the constant is the analytic continuation via sum n^-s - X^(1-s)/(1-s). Partial summation with exp(-qX) now gives the series as
+ q int_0^infty exp(-qX) B(X)dX =
+ sqrt(pi) q^-1/2+zeta(1/2)+O(sqrt(q)).
+The leading eta^-1/2 terms cancel exactly, leaving I=-2 sqrt(pi) zeta(1/2). This proves X4.1. All equalities above concern the fixed window, and use no zero-location assumption.
+
+### X4.3 Meaning for the actual unresolved scalar
+
+At a hypothetical nontrivial off-line zero rho with beta=Re rho>1/2, the audited echo has an uncanceled pole at s0=rho-1. The unilateral transform of U(e^T) is W(s)H(s) minus an entire compact-prehistory correction. Hence for a pole of any finite order m, its leading Laurent coefficient is multiplied by W(s0), which is nonzero. By the classical zero-free region used in A4-M.4 (Bellotti arXiv:2306.10680 and Mossinghoff–Trudgian–Yang DOI 10.1007/s40993-023-00498-y), high actual zeta zeros have 1-beta>=|Im rho|^-1 for sufficiently large heights. The polynomial-distance uniformity in X4.1 therefore applies to ALL such hypothetical high off-line poles, not just a fixed horizontal line:
+  log |leading coefficient of smoothed pole / leading coefficient of original pole|
+    = -(kappa+o(1)) sqrt(|Im rho|).
+This is an exact quantitative measure of the window's spectral information loss, not an estimate of the unsmoothed Laurent coefficient, a bound on a sum of poles, or evidence for the existence of an off-line zero. The same law shows why numerical observations of the coherent scalar can strongly underrepresent high log-frequencies even though none of these poles is erased. Inversion of this particular multiplier at those heights has the opposite stretched exponential conditioning. This is complementary to M4's fast **radius** frequency rejection; radius a/b and log-height tau are distinct spectral coordinates. A4-M.4b's unconditional subexponential upper bound remains compatible with an off-line mode. The signed long-divisor level in A7 is still the single outstanding root, not a new problem of filter design. No physical gauge identification.
+
+### Executed local finite diagnostic, not proof
+
+Python 3/NumPy/SciPy in the local container, exit 0. For each tau use J=ceil(8 sqrt(tau)) explicit factors and the quadratic Taylor tail (not a certified error enclosure). A separate mpmath evaluation of the exact analytic expression gives kappa approximately 1.188110181033146. Reproduction:
+    import numpy as np
+    from scipy.special import zeta
+    from math import log,pi,sqrt,ceil
+    L=log(2); c=L/(pi*pi/6)
+    for t in [100,1000,10000,100000,1000000]:
+        J=ceil(8*sqrt(t)); ell=c/np.arange(1,J+1,dtype=float)**2
+        vals=[]
+        for a in [.1,.25,.49]:
+            theta=t*ell/2; b=a*ell/2
+            atten=b+np.log(np.hypot(a,t)*ell/2)-np.log(np.hypot(np.sinh(b),np.sin(theta)))
+            tail=a*c*zeta(2,J+1)/2+(t*t-a*a)*c*c*zeta(4,J+1)/24
+            vals.append((atten.sum()+tail)/sqrt(t))
+        print(t,J,*(f'{v:.8f}' for v in vals))
+    import mpmath as m
+    print(m.nstr(-m.sqrt(m.pi*(m.log(2)/m.zeta(2))/2)*m.zeta(m.mpf('0.5')),16))
+Actual output from the two local commands (tau, J, normalized attenuation for a=.1,.25,.49):
+    100 80 0.68914828 0.69415116 0.70180968
+    1000 253 1.01181766 1.01259597 1.01259359
+    10000 800 1.10183682 1.10233992 1.10311514
+    100000 2530 1.15308157 1.15324171 1.15349037
+    1000000 8000 1.19441789 1.19446563 1.19453463
+    1.188110181033146
+These numbers illustrate finite-height conditioning only; the exact limit comes from the analytic argument, not extrapolation.
+
+## RESUME HERE — cycle 4
+G1 OPEN. Request independent audit of X4.1–2, particularly integer near-resonance counting, polynomial-distance uniformity, and regularized Mellin integral. Keep the same actual U and A7 signed residual. Next single question: can the exact Mellin symbol of the joint floor/circular difference be exploited to pay an actual coherent signed arithmetic block, rather than merely quantify its frequency visibility? Coordinate with manager and integration; no competing manuscript or queue. No claim of novelty in literature, RH proof, physical gate, native or CI verification. No old work changed.
