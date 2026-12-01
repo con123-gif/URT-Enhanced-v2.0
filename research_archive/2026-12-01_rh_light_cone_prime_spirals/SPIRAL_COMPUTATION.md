@@ -324,3 +324,99 @@ if __name__=='__main__':main()
 ```
 
 RESUME HERE: use SC2a to test the actual joint remainder at D=floor(sqrt(Y)) and the C2 mesoscopic averaging receiver on matched log-uniform sampling, measuring whether the mean level or local fluctuations dominate. G1 remains open; preserve cross term, no standalone Mertens route, no physical identification or RH claim.
+
+
+## SC3 — 2026-12-01: mesoscopic versus macroscopic coherent level, extended to Y=2^20
+
+Preflight: root AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol, BOARD M3 c55a1461494105c544e0d5850dfa3a6c0ef0eae2, CONE_ENERGY C3 fb05b4e2bf1a708e63acf1ed274fb46477503c39, own SC2 212473e87b13ef8ddd4c8c639e1398794c6f1c8b and previous commit 7513e3cac7e188cbac606c87aa7fa3adb3fc7e1a read. C3 already does small-scale exact weighted cells and Gram bands, so extend to much larger scales with an aggregated sieve, quantify coherent level at multiple resolutions and independent relative-sign control. Prior full conversation receipts not recovered beyond board/current history. No edits to peers, old archive or workflows. G1 OPEN.
+
+### Exact computational reduction (no fitted parameters)
+
+Use the original divisor split C2 (NOT reduced-denominator SC2 sector). Let a(n)=totient(n)/n, M_D=sum_(d<=D)mu(d)/d, and c_D(n)=a(n)-sum_(d|n,d<=D)mu(d)/d. Regroup the finite sum by n=dm:
+
+R_D(y)=M_D+sum_(n<=y)c_D(n) k(n/y).
+B_D(y)=-M_D/y+(1/y)sum_(n<=y)c_D(n) w(n/y), where w(u)=2(sqrt(1-u²)-u acos u), k=-(u w)'.
+
+Thus B_D'(y)=R_D(y)/y² and the exact weighted mean on [x,z] equals [B_D(z)-B_D(x)]/(1/x-1/z). No activation boundary term because w(1)=0. This is C3.1 aggregated before evaluation, avoiding an explicit cell-by-divisor matrix and repeated divisor sums. The sieve to N takes O(N sum_(d<=D)1/d) additions after computing mu and totient; a primitive evaluation at y uses O(floor(y)) operations and O(N) stored arrays. No general proof-search complexity claim.
+
+Measure with probability dnu=2Y dy/y² on [Y,2Y], D=floor(sqrt Y), J=ceil(Y/sqrt D). Exact weighted mean of R_D and all 16 equal-radius macrocell means from endpoints. For macrocell probabilities p_i and means m_i, the exact deterministic mean is sum p_i m_i; the expected squared mean under independent symmetric signs applied to the 16 actual cell values is sum (p_i m_i)^2. This is a 0/pi phase control of the macroscopic receiver, not a random model for arithmetic. Compare mesoscopic projection with direct R_D and full h at matched stratified samples. All energies multiplied by Y. Coarse cell energy and scalar are finite exact formulas evaluated in float64, not certified error intervals. Mesoscopic and point energies are sampled with two independent 64-point stratified replicates uniform in nu; report replicate discrepancies, not confidence intervals.
+
+### Actual executed output (local Python NumPy/SciPy; OPENBLAS_NUM_THREADS=1, exit 0, no CI)
+
+Sieve through 2,097,152. Fourteen independent direct divisor vs aggregated receiver checks (two per scale) at abs tolerance 2e-8; two independently integrated weighted cell means at tolerance 1e-8; seven mean recombination checks at tolerance 1e-10. All passed. Rows:
+Y D J | Y*global mean² | Y*16-cell coarse energy | Y*sign-control expected mean² | replicate mean [full echo energy, joint point energy, mesoscopic projection energy, fluctuation error] | abs replicate differences in same order.
+
+```
+256 16 64 0.00119342425141 0.0224359551861 0.00180226208749 [0.08361635724508085, 0.03733001968586301, 0.03780226110097287, 0.002831799268053315] [0.010624053492726299, 0.0007686952537058131, 0.004503890516168237, 0.001086698322932963]
+1024 32 182 2.84862151542e-06 0.0244229604461 0.00166344156192 [0.13766812954841606, 0.06328658236590193, 0.062602720307869, 0.0022008538838901902] [0.06819011811442463, 0.0018257572935782215, 0.004509955003822452, 1.3331044277750843e-06]
+4096 64 512 0.000610518018804 0.0143699768331 0.0010612393832 [0.09916618292898641, 0.043058864097810914, 0.044694955165559755, 0.001134486866145739] [0.028004590224458642, 0.003048721194695486, 0.002981685463571186, 0.0003855854944107628]
+16384 128 1449 1.98181416512e-05 0.0163041488503 0.00103087195059 [0.11261886921749226, 0.06236399242831632, 0.062368142426111606, 0.0005811366399508598] [0.06441942200502927, 0.0016167267659388182, 0.002124043645334389, 0.000393913016169104]
+65536 256 4096 0.000609398904166 0.0142864099962 0.00111354018356 [0.183064104904818, 0.07071460966766079, 0.07035476439651228, 0.00028032066812820426] [0.048622218003140066, 0.010318987132659885, 0.010849571316117052, 5.2749189973593706e-05]
+262144 512 11586 0.000622605950396 0.0388028578409 0.00306676099596 [0.2299963837600153, 0.10685989398448355, 0.10583185283367624, 0.0002003576035325188] [0.0021667130621380593, 0.05786539813691108, 0.056600627329583444, 4.962828186388601e-05]
+1048576 1024 32768 0.000897961186269 0.0335186052489 0.00295482430989 [0.17784339674548533, 0.10611680598826076, 0.10716047599337751, 9.757825142882458e-05] [0.06443342887660167, 0.007059721393757656, 0.005927622751460554, 6.417616887424823e-05]
+```
+
+Interpretation: smoothing does not remove the joint level; at largest scale the measured fluctuation error is about 0.092% of sampled joint energy. The exact (up to float) 16-cell projection retains approximately 31% of sampled mesoscopic energy, while the global scalar is only about 0.84%. The deterministic global mean² is below the macrocell sign-control expectation at every measured scale (largest ratio 0.304). This does NOT pay the scalar uniformly, nor exclude slowly varying off-line modes; the finite coherent macrostructure remains even after cancellation across the full window. No extrapolation, no claim of a unique golden mechanism; golden controls in SC1 remain separate. This experiment is on the rational-wave echo, not another prime-phase/golden fit. The estimated energy at Y=262144 has large replicate discrepancy and must not be interpreted as a trend.
+
+### Executed code (copy to spiral_coherent_levels.py, run OPENBLAS_NUM_THREADS=1 python spiral_coherent_levels.py)
+
+```python
+import numpy as np
+from math import isqrt, ceil
+from scipy.integrate import quad
+
+# Exact weighted cell integrals, evaluated in float64. No fitted constants.
+YS=[256,1024,4096,16384,65536,262144,1048576]
+N=2*max(YS)
+mu=np.ones(N+1,dtype=np.int8); mu[0]=0
+phi=np.arange(N+1,dtype=np.int64)
+for p in range(2,N+1):
+    if phi[p]==p:
+        phi[p::p]-=phi[p::p]//p; mu[p::p]*=-1
+        if p*p<=N: mu[p*p::p*p]=0
+n=np.arange(1,N+1,dtype=float)
+a=phi[1:]/n
+
+def k(u):return 4*u*np.arccos(u)-2*np.sqrt(np.maximum(0,1-u*u))
+def w(u):return 2*(np.sqrt(np.maximum(0,1-u*u))-u*np.arccos(u))
+def eval_at(v,coef,kernel):
+    m=int(v); return np.dot(coef[:m],kernel(n[:m]/v))
+def direct(v,D):
+    return sum(float(mu[d])/d*(k(n[:int(v/d)]*d/v).sum()-1) for d in range(1,D+1) if mu[d])
+
+def main():
+    rng=np.random.default_rng(20261201)
+    print('Y D J | Y mean^2 (exact) | Y energy 16 coarse cells (exact) | Y randomized-sign mean^2 (16 cells) | mean of replicate [Y full level energy,Y joint point energy,Y mesoscopic energy,Y fluctuation error] | absolute replicate diff')
+    for Y in YS:
+        D=isqrt(Y); J=ceil(Y/np.sqrt(D)); Nloc=2*Y
+        low=np.zeros(Nloc+1)
+        for d in range(1,D+1): low[d::d]+=float(mu[d])/d
+        M=np.sum(mu[1:D+1]/n[:D]); c=a[:Nloc]-low[1:]
+        def R(v):return M+eval_at(v,c,k)
+        def H(v):return eval_at(v,a,k)
+        def B(v):return (M+0.0)*(-1/v)+eval_at(v,c,w)/v
+        def cell(x,y):return (B(y)-B(x))/(1/x-1/y)
+        for v in [Y+.125,1.73*Y]:
+            assert abs(R(v)-(H(v)-direct(v,D)))<2e-8
+        # Weighted primitive is independently checked at modest scale with activation points.
+        if Y==256:
+            for x,y in [(256.125,260.25),(381.75,386.5)]:
+                q=quad(lambda v:R(v)/v**2,x,y,points=np.arange(ceil(x),int(y)+1),epsabs=1e-13)[0]/(1/x-1/y)
+                assert abs(q-cell(x,y))<1e-8
+        v=np.linspace(Y,2*Y,17); wt=2*Y*(1/v[:-1]-1/v[1:]); vals=np.array([cell(x,y) for x,y in zip(v[:-1],v[1:])]); mean=cell(Y,2*Y)
+        assert abs(wt@vals-mean)<1e-10
+        coarse=Y*(wt@(vals**2)); sign=Y*np.sum((wt*vals)**2)
+        # nu=2Y dy/y^2. Sample uniformly in its CDF, using stratified samples.
+        reps=[]
+        for _ in range(2):
+            u=(np.arange(64)+rng.random(64))/64; ys=Y/(1-u/2)
+            row=[]
+            for y in ys:
+                j=min(J-1,int((y-Y)*J/Y)); x=Y+j*Y/J; z=Y+(j+1)*Y/J
+                h=H(y); r=R(y); m=cell(x,z); row.append([h*h,r*r,m*m,(r-m)**2])
+            reps.append(Y*np.mean(row,axis=0))
+        print(Y,D,J,format(Y*mean**2,'.12g'),format(coarse,'.12g'),format(sign,'.12g'),np.mean(reps,axis=0).tolist(),np.abs(np.subtract(*reps)).tolist(),flush=True)
+if __name__=='__main__':main()
+```
+
+RESUME HERE: use the same exact primitive to inspect dyadic scale correlations of the signed scalar Q(2Y)-2Q(Y) (C3.4) and contrast with phase-scrambled dyadic sequence, including exact finite telescoping, rather than repeating local shift or Gram experiments. G1 remains OPEN; none of SC3's finite measurements proves the needed all-scale estimate.
