@@ -693,3 +693,104 @@ Max sampled unitarity residual 5.01e-15, secular residual 2.81e-11. Root lists a
 ### Physical prediction and manager handoff
 
 A controlled two-polarization delay-loop experiment should observe exactly coincident resonance positions for these two orders (under ideal unitary propagation, same mixers and delay lines), yet can observe unequal proper delays through a frequency-resolved measurement of the full transfer matrix and its derivative. Three-channel loops can split resonance frequencies; four-channel isotropic control shows that phase offsets alone suffice. This distinguishes resonance spectra from dwell-time eigenvalues experimentally. All finite fixed positive-delay controls necessarily have the same slope S/(2pi) at matched total delay and channel count; no omega log omega density can emerge just from noncommutativity. This is a narrow mechanism exclusion, not a substantial new fundamental discovery or decisive falsification of RH-as-physics, hence no user notification. P1 OPEN. Retire fixed finite delay loops as a complete generator of the zeta ordinates; no further scans of their finite spectra. Next single question: can a physically independent local hierarchy of path delays produce increasing accessible channel count without programming prime labels, while retaining finite energy and causal transport? Coordinate with manager to avoid the existing tree lane: focus on continuous waveguide transverse-mode opening and conserved flux rather than branching-tree matrices. No changes outside the owned note.
+
+
+## Physics cycle P-G5 — 2026-12-01 23 UTC: logarithmic resonance density emerges in a transverse sector but not the complete wave spectrum
+
+Status: exact asymptotic result for a specified conservative scalar wave model, locally executed finite-difference spectrum and controls; independent audit pending. No laboratory result, no RH proof, no CI claim. Read root AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, RESEARCH_STATE.md 6f4970ee908da100443293f993485a28a1d34382, manager board 3520c09cd7f586845a98c8ce035ad5ca864e4c39 (P-M5 explicitly assigns transverse channel opening), own P-G4 and SCATTERING.md 5ae80a1e68af05ccfc7f415322aec4734e2010ef. Continuity protocol fetch this cycle transiently disconnected; previous P-G4 read recorded. Scattering peer already derived logarithmic reflected delay for a fixed exponential barrier: do NOT count that as new here. The distinct question is the total physical number of modes versus the number seen under transverse selection, including the opening of additional channels. Full historical transcripts not retrieved. Old archives, gates, workflows, schedules, manager board and peers untouched.
+
+### Model derived from a local energy, not a prescribed spectral density
+
+Consider a scalar wave on an ideal curved membrane strip with metric L0²(dx²+f(x)² dy²), x>=0, 0<y<pi, Dirichlet on x=0 and both long sides. L0>0 is a laboratory length; dimensionless time t=c t_phys/L0 for measured wave speed c. This is a two-dimensional intrinsic surface model, not a three-dimensional acoustic horn approximation. For f=exp(-x), it is a half-horn surface-of-revolution sector with radius L0 f(x) and arclength L0 x, constant Gaussian curvature -1/L0². This shape is a physical hypothesis selected before computing modes, not generated from prime data. The finite-energy Friedrichs Dirichlet realization is used.
+
+Energy E=1/2 integral [ f u_t² + f u_x² + f^(-1) u_y² ] dx dy. Euler-Lagrange equation u_tt=f^(-1)partial_x(f u_x)+f^(-2)u_yy. The exact energy flux through a section is J=-integral f u_t u_x dy; conservation follows by integration by parts, with no flux through fixed Dirichlet sides. The system has finite speed one in its intrinsic dimensionless metric, a positive quadratic energy and no imposed frequency-dependent gain. Physical angular frequencies are Omega=c k/L0.
+
+Expand in normalized sin(j y), j=1,2,..., and write u_j=f^(-1/2)v_j. The radial norm is integral |v_j|² dx, and each frequency k solves
+    [-d²/dx² + j²/f² + q(x)] v_j = k² v_j,
+    q=(log f)''/2 + ((log f)')²/4.
+The physical transverse basis arises from the Dirichlet boundary, not prime labels. For exp taper q=1/4, potential j² exp(2x)+1/4, with classical turning point x_t=log(sqrt(k²-1/4)/j). All j>=1 sectors have discrete spectrum because V tends to infinity; the full direct sum is discrete because f is bounded and q bounded below, so only finitely many j lie below any frequency. Bound states have zero net energy flux (standing waves); a boundary drive projected onto sin(y) excites only j=1 in the separable model. Full response requires a set of probes spanning the transverse channels. For complex traveling components the time-averaged flux is k Im(conj(v_j) v'_j)/2; the real f'/f term cancels. No zero transverse mode with these Dirichlet sides. Periodic circumference instead permits j=0 and a continuous sector; one must not identify these boundary conditions.
+
+### Mode-count theorem and full-spectrum obstruction
+
+Write N_j(k) for the number of eigenvalues <=k² in channel j, and N(k)=sum_j N_j(k). For f=exp(-x) and any fixed j,
+    N_j(k) ~ (k/pi) log k.
+For a fixed finite set of channels S the leading count is |S| times this value. In contrast,
+    N(k) ~ (k²/4) integral_0^infty f(x) dx = Area_dimensionless*k²/(4pi).
+In particular for the exponential horn, N(k)~k²/4, not k log k. The fraction of modes visible in the first channel is asymptotically 4 log(k)/(pi k), tending to zero. A constant units conversion cannot change this distinction of powers. Leading k log k alone is therefore not evidence of zeta spectral specificity; it is obtained without any primes or zeta amplitudes. A single projected channel might show that density while missing almost the entire high-frequency spectrum. We do not claim a mechanism for selecting that channel as the fundamental physical observable.
+
+Proof, also covering the controls below. Set g=log f. Assume bounded |g'|, bounded |q|<=C, positive f with finite integral, and an upper envelope such that beyond L(k)=O(k^a), a<1, one has f(x)^(-2)>k²+C for all x. This holds for exp taper, bounded smooth exponential modulation and the power taper f=(1+x)^(-2), with a=1/2 for power (and L=O(log k) for exp). Dirichlet/Neumann bracket at L and on cells of maximum length h; the tail has no eigenvalues below k² even with Neumann boundary. On each cell, compare to constant potentials j²/f_max²-C and j²/f_min²+C. Each constant potential count differs from length times sqrt((k² - V)_+)/pi by at most one (including threshold convention). At most O(k) transverse channels can contribute to either bound. With h=k^(-1/4), total bracket error O(k (1+L/h))=o(k²) for all these profiles. Since f varies by at most exp(Bh) across a cell, B=sup |g'|, bound the integrated sums above and below using effective K=sqrt(k²+-C) and f multiplied by exp(+-Bh). For every fixed x, as K tends to infinity,
+    sum_{j>=1} sqrt((K² - j²/f(x)²)_+) / K² -> (pi/4) f(x).
+Indeed this is a Riemann sum of sqrt(1-u²) on [0,1], and monotonicity bounds the ratio by (pi/4) f(x). The same dominated convergence applies to f multiplied by exp(+-Bh) and truncation to [0,L(k)] (choose L increasing). Division by pi gives the full count asymptotic. This is direct bracketing, not a fit or appeal to the zeta law.
+
+For fixed j under exp taper, the classical integral is
+    I_j(k)=int_0^log(K/j) sqrt(K²-j² exp(2x)) dx
+          = K int_(j/K)^1 sqrt(1-u²)/u du = K[log(K/j)+O(1)],
+K=sqrt(k²-1/4). The same bracketing per channel has error O(1+L/h), negligible compared with k log k, and replacing j by j exp(+-Bh), or adding bounded q, leaves the leading term invariant. Under f=exp(-x+b(x)), bounded smooth b with bounded derivatives, comparison to exponentials with j exp(+-sup |b|) gives the same fixed-channel leading law. Thus small random taper modulation cannot remove this generic density. Power control f=(1+x)^(-2) has same total area as exp and bounded q=2/(1+x)^2. Its fixed-j count instead is asymptotic to
+    [k^(3/2)/(pi sqrt(j))] int_0^1 sqrt(1-u^4) du.
+Use x+1=sqrt(k/j) u in the integral, bounded q comparison, and the same bracketing; O(L/h)=O(k^3/4) negligible. Both geometries have the same leading *full* count k²/4. This demonstrates the role of longitudinal shape in the observed projected count and the role of available transverse channels in the total. Literature context only (not used as a premise): Golénia–Moroianu, https://arxiv.org/abs/0705.3559, spectral asymptotics for conformally cusp manifolds; familiar Weyl mechanism, no broad novelty claim.
+
+A real finite device with end at x=L_fixed has fixed-channel high-k asymptotic k L_fixed/pi (same one-dimensional bracket), not k log k. Log-density regime requires j << k << j exp(L_fixed) in the ideal exponential geometry. The ideal taper is infinitely long with shrinking radius, not a laboratory finite-band guarantee. Manufacturing cutoff and dissipation require independent measurement.
+
+### Executed numerical spectrum with power-law and random controls
+
+Local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0, no CI. Fixed seed chosen prior to eigenvalue calculations; random profile is a smooth non-arithmetic control, not a substitute for a named Cathedral operator. Exact reproduction code for the two runs (the final loop is finer follow-up):
+```python
+import numpy as np
+from scipy.integrate import quad
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(2026120111)
+phase=rng.uniform(0,2*np.pi,4); freq=np.array([.6,1.1,1.7,2.3]); amp=np.full(4,.04)
+def geom(x,mode):
+ x=np.asarray(x)
+ if mode=='exp': return -x+0.,np.full_like(x,.25,dtype=float)
+ if mode=='power': return -2*np.log1p(x),2/(1+x)**2
+ z=x[...,None]*freq+phase
+ g=-x+np.sum(amp*(np.cos(z)-np.cos(phase)),axis=-1)
+ gp=-1-np.sum(amp*freq*np.sin(z),axis=-1)
+ gpp=-np.sum(amp*freq**2*np.cos(z),axis=-1)
+ return g,gpp/2+gp**2/4
+def count(k,h,mode,margin=2.,verify=False):
+ B=2*sum(amp) if mode=='random' else 0.; C=sum(amp*freq**2)/2 if mode=='random' else 0.
+ M=int(np.floor(np.exp(B)*np.sqrt(k*k+C)))
+ L=(np.sqrt(k)-1 if mode=='power' else np.log(np.sqrt(k*k+C))+B)+margin
+ n=int(np.ceil(L/h));h=L/n;x=np.arange(1,n)*h;g,q=geom(x,mode)
+ invf2=np.exp(-2*g); js=np.arange(1,M+1,dtype=float)**2
+ d=2/h**2+q-k*k; off2=h**-4; cnt=np.zeros(M,dtype=int);p=np.ones(M)
+ for i in range(n-1):
+  p=d[i]+js*invf2[i]-(off2/p if i else 0.)
+  p=np.where(abs(p)<1e-12,-1e-12,p);cnt+=(p<0)
+ if verify:
+  for j in [1,2,min(M,5),M]:
+   ev=eigh_tridiagonal(2/h**2+q+j*j*invf2,np.full(n-2,-1/h**2),eigvals_only=True,select='v',select_range=(-1.,k*k))
+   assert len(ev)==cnt[j-1],(k,mode,j,len(ev),cnt[j-1])
+ assert np.all(cnt>=0) and np.all(np.diff(cnt)<=0)
+ return cnt[0],sum(cnt),np.count_nonzero(cnt)
+print('random phases',phase)
+for mode in ['exp','power','random']:
+ A=quad(lambda x: np.exp(geom(x,mode)[0]),0,np.inf,epsabs=1e-10)[0]*np.pi
+ print('mode',mode,'area',A)
+ for k in [8,16,32,64,128]:
+  a=count(k,.002,mode,verify=k==8);b=count(k,.001,mode);c=count(k,.001,mode,margin=3.)
+  print(k,a,b,c,'bulk ratio',b[1]/(A*k*k/(4*np.pi)),'sector ratio',b[0]/(k*np.log(k)/np.pi),'fraction',b[0]/b[1])
+  assert b==c,(mode,k,b,c)
+for mode in ['exp','power','random']:
+ for k in [64,128]:
+  print(mode,k,count(k,.0005,mode),count(k,.0005,mode,margin=3))
+```
+
+Actual outputs, tuple (first sector count,total count,nonempty sectors), h=.001 except k>=64 h=.0005:
+| k | exponential | same-area power | random exponential |
+|---:|---:|---:|---:|
+|8|4,10,4|3,6,3|4,10,4|
+|16|12,49,11|12,36,9|12,49,11|
+|32|32,224,26|40,179,23|31,222,26|
+|64|78,949,56|122,812,53|79,953,56|
+|128|185,3937,118|362,3495,113|187,3949,118|
+
+Random area 3.15309618159 versus pi for both other profiles. Random phases [2.4844202,5.53758425,5.6257551,2.59011997]. At k=128 exponential total divided by k²/4 = .96118; first channel divided by k log(k)/pi = .93581; first-channel fraction .04699. Random .96059, .94593, .04735 respectively (using its own area for total). Power first count is 362, showing distinct projected growth. Increasing forbidden-region margin by one gave identical counts at every tested .001 and .0005 grid; twelve individual tridiagonal eigenvalue comparisons at k=8 agreed with the inertia count. At k=128 h=.002/.001/.0005 totals were exp 3944/3939/3937; power 3505/3497/3495; random 3953/3950/3949. This residual discretization sensitivity is explicitly retained: counts are finite-grid approximations, not certified continuum integers. No physical experiment or time-dependent flux numerical receipt asserted; conservation is analytic for the model.
+
+### Physical prediction and manager handoff
+
+Use a curved membrane with the same total intrinsic area in the two taper shapes, calibrated c,L0 and Dirichlet sides. Excite first transverse mode with shaped forcing, then measure a full spatially resolved resonance spectrum with independent transverse channels; count frequencies below k=c-independent dimensionless Omega L0/c. As the band increases (within the finite-horn turning-point limit), the first-channel exponential count is logarithmically enhanced over a finite uniform guide, but the fraction of full modes it represents falls. Equal-area power taper changes the projected count to k^(3/2) without changing the leading total count. Bounded taper disorder leaves the leading logarithm. These controls distinguish a generic geometric logarithm from an arithmetic physical law. This is a scoped no-go for identifying the complete ordinary scalar membrane spectrum with zeta ordinates, not a falsification of the broader RH-as-physics hypothesis. No prime statistics, zeta fluctuations, or dynamically selected critical exponent generated. Familiar geometric/Weyl effects, no substantive fundamental discovery and no user notification. P1 remains open.
+
+RESUME HERE: retain the positive-energy continuum model and distinguish transverse filtering from actual dynamics. Next test whether weak local, nonseparable conservative coupling can make the first sector a robust *observable* rather than an imposed projection: measure mode-resolved spectral weights/leakage under a fixed independently chosen local coupling and realistic finite probe bandwidth, compare matched zero-coupling and random modulation. Do not count another fixed-sector k log k law as new. Coordinate with certification lane to avoid duplicating their compliance budget; this lane owns spatial transverse mixing and waveguide geometry, not abstract residue sums.
