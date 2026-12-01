@@ -276,3 +276,64 @@ These numbers illustrate finite-height conditioning only; the exact limit comes 
 
 ## RESUME HERE — cycle 4
 G1 OPEN. Request independent audit of X4.1–2, particularly integer near-resonance counting, polynomial-distance uniformity, and regularized Mellin integral. Keep the same actual U and A7 signed residual. Next single question: can the exact Mellin symbol of the joint floor/circular difference be exploited to pay an actual coherent signed arithmetic block, rather than merely quantify its frequency visibility? Coordinate with manager and integration; no competing manuscript or queue. No claim of novelty in literature, RH proof, physical gate, native or CI verification. No old work changed.
+
+
+## X5 — 2026-12-01: cross-scale prime interaction and a convergent Borel receiver
+
+Preflight: AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M5 41975ae864700f5be8a52911d28f8192afbbc001, MANUSCRIPT v4 dc698d502f6e2c17d122aa33b2863beefc6d3b16, AUDIT A5 d4a483ac6aed3f5b6c99b9a89555f22adcd019a7, ARITHMETIC_SPECTRUM A8 7a23aaa109ad885d45e85da83ca59b4a6df15b84, OBLIGATIONS I4 8c0c5643de728703fae133331daff68475b7fde1 and own X4 read. Conversation recovery returned earlier prime-delay, receiver and cancellation work but no matching Borel resummation or cross-scale prime-error identity; raw old numerical receipts not recovered. A5 accepts M5 and I4 within stated scopes; its strengthened signed extrema inequality concerns the total scalar, not an upper bound. A5.4 reviews A8's fixed-order expansion and pole locations, not Borel summability. X4 remains pending separate audit. Only EXPOSITION.md edited. The following is a new analytic candidate for audit, not a second root or a claim of literature novelty.
+
+### X5.1 Exact cross-scale transport of the actual signed receiver
+
+Let V be the SAME fixed A7 weight, smooth, supported [0,2] and flat at zero; r=3/pi. To avoid collision with the full-echo transform H and the existing window W, write
+  F0(q)=R(exp q)=sum_(d>=1) mu(d)V(d exp(-q))/d.
+This is supported q>=-log 2 and is smooth, including the support endpoint. For q>=0, the accepted manuscript (7.2) gives |F0(q)|<=C exp(-c g(q)) for sufficiently large q, with g(q)=q/[(log q)^(2/3)(log log q)^(1/3)]; the explicit O(exp(-q)) difference from U is harmless. Also |F0(q)|+|F0'(q)|<=C uniformly on the real axis: use |V(x)|<=C x, |x V'(x)|<=C x on [0,2], and sum exp(-q) over d<=2exp(q); terms outside this horizon vanish. These absolute bounds are used only for Stieltjes error control, not critical decay.
+
+Take Y=exp T, P=sqrt(2Y), Q=log(Y/P)=T/2-(log 2)/2, with T sufficiently large. Denote by L(Y) the actual A8 large-prime sector (largest prime >P), and by S(Y)=F0(T)-L(Y) the actual complementary sector. Since p>P and d<=2Y imply m=d/p<p, squarefree factorization gives mu(mp)=-mu(m), including zero nonsquarefree coefficients. Every such p is unique. Reverse the finite sums, keeping the inner SIGNED receiver intact:
+  L(exp T) = -int_(P,2exp T] F0(T-log t) d pi(t)/t.                   (X5.1)
+This is an exact finite prime-delay transport of the same V receiver at earlier log times, not an independent Moebius target. It reaches only q<=Q, about half the current logarithmic time. In the large-prime family the product structure therefore yields a causal multiscale interaction, not just a frequency gap.
+
+Define Epi(t)=pi(t)-li(t), with li'(t)=1/log t for t>1, and
+  L0(T)=-int_(-log 2)^Q F0(q)/(T-q) dq,
+  D(T)=-int_(P,2exp T] F0(T-log t) dEpi(t)/t.
+The substitution q=T-log t gives the EXACT decomposition L(exp T)=L0(T)+D(T). The signed prime-measure error D contains the same historical receiver, not independently bounded fixed multiplier families. Strict lower endpoint and closed upper endpoint agree with A8.1; the upper value vanishes because V(2)=0.
+
+Classical Korobov–Vinogradov PNT gives |Epi(t)|<=Ct exp(-c h(log t)), h(T)=T^(3/5)/(log T)^(1/5), for large t (https://teorth.github.io/expdb/blueprint/chap-prime_counting_function.html, Theorem 14.4; also Some explicit estimates for the error term in the prime number theorem, DOI 10.1016/j.jmaa.2023.127460, Theorem 1.4, whose log prefactor can be absorbed by lowering c). Stieltjes integration by parts on [P,2Y] uses the uniform bounds on F0,F0' and derivative of F0(T-log t)/t equal to -(F0+F0')(T-log t)/t². As log t>=T/2, the endpoints and integral are O((1+T) exp(-c' h(T)))=O(exp(-c'' h(T))). This strengthens the earlier all-fixed-log-order replacement estimate to an explicit unconditional stretched-exponential rate, using only established PNT. It does not prove a new prime distribution theorem or a fixed exponential rate in T.
+
+### X5.2 The formal common series has a convergent positive-ray Borel sum
+
+A8 identifies the symbol
+  A(s)=Vhat(s)/zeta(1+s)=W(s)[H(s)-r^s/(s+1)],
+  H(s)=xi(s)/((s+1)xi(s+1)), W(s)=int w(u) exp(su) du.
+For Re s>0, absolute interchange of sum and integral (sum d^(-1-Re s), and flat V) gives exactly A(s)=int_R exp(-sq)F0(q)dq. By (7.2), all moments int |q|^j |F0(q)|dq are finite. Dominated differentiation as real s decreases to 0 therefore identifies A^(j)(0)=int (-q)^j F0(q)dq, since A is holomorphic near 0. No extension of this integral to Re s<0 is assumed.
+
+Define the actual Borel transform Bhat(v)=-A(-v) (A8.4), and b=log(1/r)>0. It is regular on the entire positive real ray. The only apparent real singularity v=1 cancels: xi(-1)=xi(2)=pi/6, xi(0)=1/2, so the residue of H at s=-1 is 1/r, equal to the reference residue. The remaining poles are shifted nontrivial zeta zeros and have nonzero imaginary part. For real v>=2 the functional equation yields
+  H(-v)=xi(v+1)/[(1-v)xi(v)]
+        = (v+1)/[(v-1)(1-v) sqrt(pi)] *
+          Gamma((v+1)/2)/Gamma(v/2) * zeta(v+1)/zeta(v).
+The gamma ratio is O(sqrt v), zeta ratio bounded (absolute Euler series), so H(-v)=O(v^(-1/2)). W(-v) is at most 1 in modulus by its probability integral. Thus |Bhat(v)|<=C exp(b v) globally on the positive ray, with compact parts covered by regularity. The same argument holds in a sufficiently narrow fixed sector about the positive ray: for sufficiently large |v| in it Re v>=2, the uniform gamma-ratio Stirling estimate and absolute zeta bounds apply, while compact nonvanishing along the ray allows the sector narrowed to avoid the finitely many nearby poles. No assumption of RH.
+
+Consequently the canonical positive-ray Borel-Laplace sum
+  B(T) = -int_0^infinity exp(-Tv) A(-v) dv,     T>b,                 (X5.2)
+is absolutely convergent. It is a real function. Its fixed-order expansion is exactly A8.3, with coefficients b_j=-(-1)^j A^(j)(0) (because int_0^infinity exp(-Tv)v^j dv=j!/T^(j+1)). This is Borel summability of the formal series in the positive direction, NOT equality of either actual arithmetic sector to B(T). The poles of Bhat away from this ray, including hypothetical off-line ones, are not removed.
+
+### X5.3 Uniform beyond-fixed-order comparison, with the actual earlier-time cutoff
+
+There is a genuinely quantitative comparison using the audited coherent envelope, not a new zero-free assumption:
+  L0(T)-B(T)=O(exp(-c1 g(T))).                                    (X5.3)
+Proof: take n=floor(c0 g(T)), where 0<c0<c/8 for the c in the audited envelope. Let m_j=int_R q^j F0(q)dq. On -log 2<=q<=Q, |q/T|<=1/2 for large T. The finite geometric identity for 1/(T-q) therefore gives
+  L0(T)=-sum_(j=0)^n T^(-j-1) int_(-log 2)^Q q^j F0(q)dq
+         +O(2^(-n)/T),
+using int |F0|<infinity. The omitted moment tails, summed over j<=n, are bounded by
+  (n+1)/T int_Q^infinity |F0(q)| exp(n log_+(q/T))dq.
+For q>=T, g(q)/g(T)>=(q/T)^(1/2) once T is large, since d log g(q)/d log q=1-2/(3 log q)-1/(3 log q log log q)>=1/2. Also log x<=sqrt x for x>=1. Thus n log_+(q/T)<=c g(q)/8. For Q<=q<=T the exponent is zero, and g(Q) is comparable to g(T). The integral is O(exp(-c2 g(T))) by extracting part of the exponent at Q and using integrability of exp(-c g(q)/2); absorb n+1 and T^-1. This extends L0's expansion to a growing order n with error O(exp(-c3 g(T))).
+
+For B(T), choose a fixed disk |v|<=d0 about zero on which Bhat is holomorphic and bounded by M; choose a slightly larger analytic disk if necessary for the boundary estimate. Cauchy gives Taylor coefficients bounded by M d0^(-j). On 0<=v<=d0/2 the remainder after n is bounded by 2M(v/d0)^(n+1). Its integral is at most 2M (n+1)!/[d0^(n+1) T^(n+2)], bounded by O(exp(-c4 g(T))) since n/T tends to zero and factorial <=(n+1)^(n+1). On v>=d0/2 the Bhat integral is O(exp(-c5 T)) by its exponential growth bound. The polynomial tail is likewise exponentially small: sum_(j<=n)(v/d0)^j <=(n+1) exp(n v/d0), and n/d0<T/2 eventually. Hence B(T) equals -sum_(j=0)^n m_j/T^(j+1) with error O(exp(-c6 g(T))). Subtract to prove X5.3. This uses growing-order estimates, not merely equality of every fixed coefficient, and retains the actual cutoff Q.
+
+Combining X5.1–3 with the audited bound on F0(T) gives
+  L(exp T)=B(T)+D(T)+O(exp(-c1 g(T))),
+  S(exp T)=-B(T)-D(T)+O(exp(-c7 g(T))),
+  |D(T)|=O(exp(-c8 h(T))).
+Thus both actual arithmetic sectors share one computable analytic component with opposite signs, AND their first shared prime-measure correction is the same signed historical interaction with opposite signs up to the existing full-receiver envelope. This quantifies the cancellation without pairing arbitrary prime windows or fitting a series. It upgrades A8's formal cancellation to a convergent common resummation and explicit error sizes, NOT the desired RH-scale upper bound: g(T)=o(T), h(T)=o(T); neither error bound can pay G1. In particular subtracting B from both sectors does not prove they are independently small at the RH scale; M5's audited fixed-family obstruction and A5's signed total oscillations remain. The only outstanding root is still manuscript (7.1), F0(T)=O_epsilon(exp(-(1/2-epsilon)T)); equivalently the audited full-echo energy criterion. No physical scattering identification follows from the cross-scale causal structure.
+
+## RESUME HERE — cycle 5
+G1 OPEN. Request independent audit of X5.1–3 (especially exact strict endpoint in prime Stieltjes sum, Borel real-axis residue and growing-order moment-tail estimate). Next single question: can the actual signed prime-measure term D(T) and the complementary all-small-prime residual after removing B(T) be controlled JOINTLY at a fixed exponential scale, rather than improving more logarithmic coefficients or assuming prime-counting errors of RH strength? This lane owns exposition only; integration owns canonical manuscript, manager owns BOARD. Analytic derivation only; no numerical, native Lean or CI test was executed this cycle. Previous research, all other files, physical gates, protected workflows and schedules unchanged.
