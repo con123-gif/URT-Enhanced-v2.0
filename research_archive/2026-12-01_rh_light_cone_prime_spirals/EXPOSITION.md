@@ -770,3 +770,72 @@ Measured aligned displacement and velocity relative L² errors, maximum sampled 
 Largest sampled energy drift 5.844e-5, edge <6e-124 across all rows. At finer grid bare dynamic final min c=-.00181151,-.00013742, compared with required O(3) constitutive contrast. Backreaction changes bare displacement shape discrepancy by ~0.046% relative, not by an order-one amount. Random velocity discrepancy not spatially converged, only one random profile, no continuum numerical enclosure. Compensated discrete shift agreement reflects imposed translation symmetry and negligible boundary interactions. No lab evidence, no independent audit, no CI. Prediction: measure independently calibrated internal-field energy, spatial correlation length and mass gap; weak finite-energy excitation cannot supply arbitrary dilation-compensating material contrast in this model. The pointwise bound identifies a falsifiable energy threshold independent of simulated evolution. This is a narrow conditional obstruction, not a fundamental RH discovery or decisive falsification of the broad hypothesis. No user notification.
 
 RESUME HERE: report to manager via this owned note. X10 closes the tested massive positive-energy exponential constitutive compensation mechanism at low energy, not all scale dynamics. Next consider whether a genuinely gapless internal field permits compensation on a finite causal region without paying an extensive boundary/gradient cost; derive causal-region energy budget before simulation, compare gapped and frozen controls, do not impose arithmetic spectra. Preserve old manuscript, physical gates and workflows.
+
+## X11 — 2026-12-01: causal energy budget for a gapless constitutive field
+
+Manager P-M5 handoff read (BOARD blob 3520c09cd7f586845a98c8ce035ad5ca864e4c39), root AGENTS and continuity read, resume X10. Scope: same independent dimensionless positive Hamiltonian, no arithmetic or zeta inputs. Hypothesis: removing the material mass gap might allow equal-energy pulses separated by a logarithmic dilation a to dynamically compensate the bare cubic coefficient G0=exp(-x). No physical material identification. Prior Cathedral project and protected workflows untouched.
+
+**Exact causal obstruction (analytic, independent audit pending).** Set omega=0 in X10, D=partial_x-m, m=1/2, Q=G0 exp(c)(Dv)^4/4 >=0. For regular full-line solutions from c=c_t=0 with total energy E, the field obeys c_tt-c_xx=-Q. The inhomogeneous d'Alembert formula gives
+c(t,x)=-1/2 integral_0^t integral_(x-(t-s))^(x+(t-s)) Q(s,y) dy ds.
+Since the positive conserved Hamiltonian contains integral Q, the result is -Et/2 <= c(t,x) <= 0. This bound requires no assumption on the propagation speed of v; the internal field propagates at unit speed. For two separate equal-energy experiments with shift a and amplitude ratio b, the aligned constitutive difference is at most Et/2 in absolute value (NOT Et: both fields have the same sign). The necessary local cubic coefficient matching condition from X10 is c2(t,x+a)-c1(t,x)=a-2 log b. Thus
+    t >= 2 |a-2 log b| / E.
+For a=3, E=.12 and b=1, t>=50; with the actual finite-grid initial amplitude ratio the target is 2.9028307, giving t>=48.38051. At t=3 the rigorous maximum contrast is .18, regardless of how weakly the material is pinned, specifically for omega=0. For a nonnegative mass, the retarded kernel is J0(omega sqrt((t-s)^2-(x-y)^2))/2 inside the same cone; its absolute value <=1/2 gives |c|<=Et/2 but not a common sign; hence the pair bound becomes Et. The gapless obstruction does not rely on a mass gap or a finite-volume Poincare inequality. Reference for the forced wave representation: https://en.wikipedia.org/wiki/Wave_equation (inhomogeneous 1D); all inequalities derived here.
+
+Independent gradient check: if a field equals C at x and is zero at distances Lleft,Lright, Cauchy-Schwarz on the two intervals gives E >= C^2 (1/Lleft+1/Lright)/2. The bound applies to actual zero boundary locations, not an assumed fixed support radius of v. If both independent fields have available symmetric support distances R, their common negative sign implies pair contrast <=sqrt(E R); at contrast 2.90283, E=.12, R must be >=70.2202. No claim that this R is the actual evolving v support. Also, no nonzero static localized strain can support a stationary finite-gradient-energy gapless compensator on the full line: c_xx=Q>=0 implies c_x is monotone; an L2 monotone function on R must vanish, so Q=0. This excludes only static states of this particular model; time-dependent, prepared, boundary-driven and alternative constitutive mechanisms are not excluded. For smooth compactly supported sources the integrated field momentum obeys d/dt integral c_t = -integral Q, an additional measurable causal observable, not a new conservation law.
+
+**Executed controls.** Local container Python/NumPy, OPENBLAS_NUM_THREADS=1 python /tmp/rh_x11.py. First attempted t=5 at h=.05 bare gapless failed the predeclared conservation and edge criteria (relative drift .0024526965, edge .0011839003); do not use those results. Shortened horizon to t=3 for the full paired run. 21 cases then completed, exit 0; all energy, edge, and applicable integrated-force checks passed. Finite spatial grid, dt/h=.02 except final half-step. Code (actual successful run, equivalent formatting):
+```python
+import numpy as np
+m=.5; a=3.; E=.12
+def run(h,T,omega,kind='bare',active=True,dtfac=.02):
+ x=np.linspace(-12,15,round(27/h)+1); h=x[1]-x[0]; xm=(x[:-1]+x[1:])/2
+ G=np.ones_like(xm) if kind=='comp' else np.exp(-xm)
+ if kind=='random':
+  phases=np.random.default_rng(20261201).uniform(0,2*np.pi,4)
+  G=np.exp(.35*sum(np.cos(j*xm/2+phases[j-1]) for j in range(1,5)))
+ G=G[:,None]
+ def D(v):return np.diff(v,axis=0)/h-m*(v[:-1]+v[1:])/2
+ def force(v,c):
+  d=D(v);g=G*np.exp(c);f=d+g*d**3; acc=np.zeros_like(v);acc[1:-1]=(f[1:]-f[:-1])/h+m*(f[1:]+f[:-1])/2
+  bc=np.zeros_like(c);q=g*d**4/4
+  if active:
+   z=np.diff(c,axis=0)/h**2;bc[1:-1]=z[1:]-z[:-1];bc[0]=z[0];bc[-1]=-z[-1];bc-=omega**2*c+q
+  return acc,bc,q
+ z=x[:,None]-np.array([0.,a]);v=np.zeros_like(z); inside=abs(z)<1;v[inside]=np.exp(-1/(1-z[inside]**2));p=np.zeros_like(v);c=np.zeros((len(xm),2));r=np.zeros_like(c)
+ d=D(v);A=.5*h*np.sum(d*d,axis=0);B=.25*h*np.sum(G*d**4,axis=0);q=2*E/(A+np.sqrt(A*A+4*B*E));v*=np.sqrt(q);b=np.sqrt(q[1]/q[0]);ac,bc,Q=force(v,c)
+ steps=round(T/(dtfac*h));dt=T/steps;drift=0;ce=0;maxc=0;meanerr=0;J=np.zeros(2);s=round(a/h);contrast=0;positive=0
+ for i in range(steps):
+  J+=dt*h*np.sum(Q,axis=0)/2;p+=dt*ac/2;r+=dt*bc/2;v+=dt*p;c+=dt*r;ac,bc,Q=force(v,c);p+=dt*ac/2;r+=dt*bc/2;J+=dt*h*np.sum(Q,axis=0)/2
+  if i%20==0 or i==steps-1:
+   d=D(v);Ec=.5*h*(np.sum(r*r+omega**2*c*c,axis=0)+np.sum((np.diff(c,axis=0)/h)**2,axis=0));Et=h*(.5*np.sum(p*p,axis=0)+.5*np.sum(d*d,axis=0)+np.sum(Q,axis=0))+Ec
+   drift=max(drift,np.max(abs(Et/E-1)));ce=max(ce,np.max(Ec/E));maxc=max(maxc,np.max(abs(c)));positive=max(positive,np.max(c));contrast=max(contrast,np.max(abs(c[s:,1]-c[:-s,0])))
+   if active and omega==0:meanerr=max(meanerr,np.max(abs(h*np.sum(r,axis=0)+J)))
+ edge=max(np.max(abs(v[:5])),np.max(abs(v[-5:])),np.max(abs(c[:5])),np.max(abs(c[-5:])))
+ err=np.linalg.norm(v[s:,1]/b-v[:-s,0])/np.linalg.norm(v[:-s,0]); target=a-2*np.log(b)
+ assert drift<2e-4 and edge<1e-7 and meanerr<1e-10,(drift,edge,meanerr)
+ print(h,T,omega,kind,active,dtfac,err,contrast,target,maxc,positive,ce,drift,edge,meanerr)
+for h in [.05,.025]:
+ for T in [2.5,3.]:
+  for omega,kind,active in [(0,'bare',True),(1,'bare',True),(0,'bare',False),(0,'comp',True),(0,'random',True)]:run(h,T,omega,kind,active)
+run(.025,3.,0,dtfac=.01)
+```
+Measured displacement relative shape errors, sampled maximum aligned contrast, fine-grid values:
+| t | control | error | contrast |
+|---|---|---:|---:|
+|2.5|bare gapless|.27026034|.0026130431|
+|2.5|bare gapped|.27029078|.00169949|
+|2.5|bare frozen|.27041428|0|
+|2.5|compensated gapless|0 to printed precision|2.9e-242 or smaller|
+|2.5|random gapless|.04460738|.00026277437|
+|3|bare gapless|.33959118|.0036619291|
+|3|bare gapped|.33966526|.0021869205|
+|3|bare frozen|.33987236|0|
+|3|compensated gapless|0 to printed precision|2.9e-242 or smaller|
+|3|random gapless|.05815671|.00039437574|
+|3|bare gapless half dt|.33958848|.0036617756|
+
+At h=.05,t=3 bare gapless error .34152812, contrast .003604747; gapped .34160013,.0021410615; frozen .34180070,0. At h=.025,t=3 maximum gapless field energy fraction .000180617; max absolute c=.0039258362, no positive sampled value. At half dt energy drift 3.19e-5; overall successful maximum drift about 1.2e-4, maximum sampled integrated-force error 1.18e-16, max successful edge 1.15e-194. The actual maximum contrast is about 0.126% of required contrast; removing the gap improves displacement discrepancy by only .083% relative to frozen control. These are numerical finite-horizon results, not continuum error enclosures. The analytic light-cone bound is separate and does not depend on finite numerics. Random control is one smooth seeded profile, power-law baseline G0=exp(-x) and explicitly compensated G0=1 are inherited from X9, no fitted coefficients. No arithmetic spectrum emerged or was expected from this test. No CI or empirical receipt.
+
+Physical prediction: independently measure the coefficient response and energy budget, and verify an earliest possible response time proportional to required logarithmic contrast divided by available energy. A prepared background or external source invalidates the zero-initial-field bound and must be modeled explicitly. This falsifies rapid self-compensation only in the stated local Hamiltonian and conditions; not a decisive falsification of RH-as-physics. Status: conditional exact analytic obstruction, independently unaudited; physical identification OPEN. No routine notification.
+
+RESUME HERE: X9-X11 now identify prescribed compensation, massive field energy cost and massless causal cost. Do not repeat these parameter sweeps. Manager may retire this specific low-energy spontaneous-compensation route. Next seek a physically distinct mechanism with independent constitutive dynamics, e.g. conserved internal shift-symmetry and derivative-only coupling, checking whether any scale symmetry is generated rather than encoded, and compare against homogeneous and random material controls. No competing manager board, no old manuscript edits.
