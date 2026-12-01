@@ -409,3 +409,66 @@ octave low   max R             mean R             max flux defect
 No lab measurement or continuum numerical error enclosure. Quartic raw CV includes secular density change, not evidence of stronger fluctuations; adjacent ratio is the more comparable local statistic. Prior P-I1 finite zeta window ratio .614 was different window/sample, not a formal same-window comparison. No universal spacing-statistics claim. Within tested models finite local internal resonances preserve the leading count but do not make the high-frequency gaps substantially irregular. Prediction: in a lossless single-channel guide with fixed side-resonator masses and springs, doubling sufficiently high incident frequency quarters isolated-junction reflected power, independently of the exponential or power-law cavity confinement; strong localized resonant reflection remains possible. Test against disconnected and random-position junctions, independently calibrate spring stiffness and wave speed, and separate reflected energy from stored oscillator energy. This is ordinary conservative scattering with a model-class spectral obstruction, not a new universal physical law.
 
 RESUME HERE: P1 OPEN. Manager audit P-I3 (exact min-max count, local elimination, finite numerical receipts). Next test a locally finite, growing population of resonators with *independently* generated spacings and bounded physical energy per unit length; determine whether the added cumulative count and high-frequency coupling can produce irregularity without imposing prime frequencies or changing the leading Weyl law. Need derive a physically meaningful density/strength scaling before simulation; fixed finite rank alone is not sufficient. Preserve single propagating channel and compare matched total-mass/stiffness controls; coordinate with open scattering and local trap lanes. No user notification; known narrow mechanism, not a decisive broad falsification. No CI/native run, old gate, workflow or manuscript changes.
+
+
+## Integration physics P-I4 — 2026-12-01: growing local resonator array, density-one spectral rigidity
+
+Manager handoff, pending independent audit. AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c, BOARD P-M3 8fea21a49a7ce8627f8ee3a878fa49dfd37a602b, previous OBLIGATIONS 1e79f3788184af2da1d7f3d627e0f4479ed08d72, P-I1 exponential Bessel quantization and P-I3 finite-rank attachment model, MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95, AUDIT 65292abe924229068d3f3e5752d6d8b343fde88f consulted. Current explicit physics assignment takes precedence over old Cathedral queue. Preserve all other files. No arithmetic frequencies, no fitted coefficients.
+
+### Exact scope: bounded local attachment strength is insufficient even with infinitely many resonators
+
+Extend P-I3 to half-line V(x)=exp(2x), locally finite point positions x_j>0 with a uniform positive minimum spacing, intrinsic frequencies Omega_j comparable to exp(x_j) by fixed positive factors, masses bounded above and away from zero, and nonnegative springs kap_j bounded above. Coordinates and dimensionless units as in P-I3. The mass-normalized Hilbert space is L2(0,infty) direct sum ell2, with independent oscillator coordinate z_j=sqrt(m_j) q_j. The stiffness form is
+
+A=A0+B, B[u,z]=sum_j kap_j |u(x_j)-z_j/sqrt(m_j)|²,
+
+where A0 contains the field kinetic and exponential restoring forms and the diagonal intrinsic oscillator stiffness. The positive quadratic wave energy (velocity norm squared plus stiffness form)/2 is conserved. The uniformly separated local trace inequality bounds sum |u(x_j)|² by C(||u||²+||u'||²), so B is form bounded on the uncoupled form domain and nonnegative; A is closed and has compact resolvent. Mass and connecting-spring capacity per unit length are bounded. Intrinsic restoring stiffness grows with the confining potential; no claim that spatially uniform displacement has finite energy density at infinity. Finite-energy states are the actual domain. No physical material asserted.
+
+Let lambda_i^0,lambda_i be ordered eigenvalues of A0,A with multiplicity; write f_i^0=sqrt(lambda_i^0), f_i=sqrt(lambda_i). Positivity and the variational principle give lambda_i>=lambda_i^0. For the projector P_K^0 onto uncoupled frequencies <=K, Ky Fan's sum minimum yields
+0 <= sum_(i<=N0(K))(lambda_i-lambda_i^0) <= Tr(P_K^0 B P_K^0).
+Here the trace is finite-dimensional form trace, and its field contribution is sum_j kap_j E_K(x_j,x_j), E_K the uncoupled field spectral projector diagonal; oscillator contribution at most C log K from Omega_j<=K. There are no mixed terms in the trace.
+
+For every normalized field vector in that projector, ||u'||<=K and integral exp(2x)|u|²<=K². The half-line inequality |u(x)|²<=2||u|| ||u'|| gives E_K(x,x)<=2K (supremum over the unit ball of the spectral subspace equals the diagonal). On a fixed length interval about x_j (one-sided if necessary) the local Sobolev trace inequality gives |u(x_j)|²<=C(||u||_I²+||u||_I||u'||_I) <= C K² (exp(-2x_j)+exp(-x_j)). Constants independent of j,K. For x_j<=log K the first bound sums to O(K log K); for x_j>log K the second sums to O(K) by uniform separation. Thus, without a finite-rank assumption,
+
+**sum_(i<=N0(K))(lambda_i-lambda_i^0)=O(K log K).**
+
+In an octave K<=f_i^0<=2K, division by f_i+f_i^0>=2K gives sum_i(f_i-f_i^0)=O(log K). Mean frequency shift is O(1/K), because the uncoupled octave count is asymptotic to K log K/pi (P-I1; extra oscillator count only O(log K)). For each fixed eta>0, at most O(log² K/eta) octave indices can have shift >eta/log K. A gap changes by at most the sum of its two endpoint shifts, so the same exceptional count up to a factor two applies. The bare exponential field gaps are asymptotic to pi/log(2K) uniformly in the octave by P-I1's Bessel phase derivative; inserting O(log K) oscillator frequencies affects at most O(log K) neighboring gaps. Consequently, as K->infty, the fraction of coupled gaps differing from pi/log K by more than any fixed relative tolerance goes to zero. Adjacent gap ratio (take zero for a zero gap next to a positive gap, arbitrary bounded convention for a pair of zero gaps) tends to 1 in density and in octave mean. This is stronger than a leading Weyl count: an unbounded but uniformly sparse population of fixed-strength resonators cannot generate persistent order-one relative spacing fluctuations in this model. Count N(K)~K log K/pi follows as well: N(K)<=N0(K); using the sum bound on the octave [K/2,K-1], only O(log K) paired frequencies can shift above K by at least 1, and if the lowest half-octave ranks were above K then all the octave would be above K, contradicting the same bound for large K. Thus N(K)>=N0(K-1)-O(log K) for large K. No assertion about actual zeta asymptotic gap laws, all waveguide systems, or RH. Mechanism is the small average shift compared to local spacing, not exact weak coupling at internal poles.
+
+### Executed finite controls
+
+Frozen four attachments per unit x, unit masses, regular versus bounded jittered positions and intrinsic frequencies, matched springs kap=4 or 16 on all sites and decoupled controls. Generic quartic confinement control with identical density and intrinsic local cutoff rule. No prime/zeta data used. Finite domains L=7 exponential and L=12 quartic, both beyond turning point for K<=120; finite length eventually changes asymptotic law, so exact result above is continuum infinite-domain, not extrapolation from these runs. Ritz field projection, finite PSD rank and Ky Fan trace assertions. Local Python, single BLAS thread. First larger mesh attempt timed out and yielded no usable receipt; bounded following run completed with exit 0. Code (exact bounded run):
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal,eigh
+rng=np.random.default_rng(20261201)
+for kind,L,nb in [('exp',7.,290),('power4',12.,360)]:
+    pos=np.arange(.25,L,.25); m=len(pos); jit=pos+rng.uniform(-.08,.08,m); mult=rng.uniform(.8,1.2,m)
+    V=lambda x: np.exp(2*x) if kind=='exp' else (1+x)**4
+    for dx in [.004,.002]:
+        n=round(L/dx)-1; dx=L/(n+1); x=dx*np.arange(1,n+1)
+        e,U=eigh_tridiagonal(2/dx**2+V(x),np.full(n-1,-1/dx**2),select='i',select_range=(0,nb-1))
+        for name,p,om in [('regular',pos,np.sqrt(V(pos))),('jitter',jit,mult*np.sqrt(V(jit)))]:
+            base=np.r_[e,om**2]; B=np.zeros((nb+m,m)); idx=p/dx-1; i=np.floor(idx).astype(int); t=idx-i
+            B[:nb]=(((1-t[:,None])*U[i,:]+t[:,None]*U[i+1,:])/np.sqrt(dx)).T
+            B[nb:]=-np.eye(m)
+            for kap in [4.,16.]:
+                vals=eigh(np.diag(base)+kap*(B@B.T),eigvals_only=True)
+                f=np.sqrt(vals); g=np.sqrt(np.sort(base)); assert np.min(f-g)>-1e-6 and np.max(f[:-m]-g[m:])<1e-6
+                for K in [15,30,60]:
+                    mask=(g>=K)&(g<2*K); shift=(f-g)[mask]; z=f[mask]; gaps=np.diff(z); rat=np.minimum(gaps[1:],gaps[:-1])/np.maximum(gaps[1:],gaps[:-1]); bg=np.diff(g[mask]); br=np.minimum(bg[1:],bg[:-1])/np.maximum(bg[1:],bg[:-1]); tr=kap*np.sum(B[base<=(2*K)**2]**2)
+                    assert np.sum((vals-np.sort(base))[g<=2*K])<=tr+1e-5
+                    print(kind,dx,name,kap,K,len(z),round(np.mean(shift),7),round(K*np.mean(shift),5),round(np.mean(rat),5),round(np.mean(br),5),round(np.sum(shift),5),round(tr,3))
+```
+Fine-mesh actual stdout condensed, K=15,30,60 in each tuple; K times mean paired frequency shift, followed by coupled mean adjacent ratio (decoupled mean ratio in last column):
+```
+exp regular 4   (4.77842,5.12683,5.22940) (.73163,.84921,.90888) (.83271,.88585,.95209)
+exp regular 16  (18.48542,20.02494,21.03463) (.63092,.71851,.81898) same
+exp jitter 4    (4.97815,5.00797,5.17422) (.78832,.82239,.90645) (.77832,.89417,.95194)
+exp jitter 16   (18.45489,19.55743,20.86631) (.72691,.68773,.79887) same
+power4 regular 4  (4.41726,4.87591,5.17356) (.67512,.77595,.85231) (.61323,.82472,.91208)
+power4 regular 16 (16.31451,18.98254,21.02681) (.51506,.61351,.70913) same
+power4 jitter 4   (4.44233,4.88539,5.17171) (.70196,.77220,.86142) (.65907,.84321,.91852)
+power4 jitter 16  (15.94596,18.93631,21.03280) (.53686,.64347,.71442) same
+```
+Fine exponential regular octave K=60 has 102 modes in the paired uncoupled rank mask, mean shifts .0871567 and .3505771, sums 8.88998 and 35.75887, trace bounds 2743.148 and 10972.591 respectively. Coarse exponential regular K=60 ratios .90685/.81781 and K*mean shifts 5.16601/20.79131, 103 modes. Coarse jitter K=60 ratios .90908/.79834 and K*mean shifts 5.13203/20.70358. Mesh count endpoint sensitivity and no continuum numerical enclosure; all 16 finite interlacing and 48 trace assertions completed. Quartic numerical control shows similar shift scaling, not a proof of its infinite-domain gap behavior. No lab measurement or native CI execution. Testable prediction: in a lossless single-channel exponential guide with uniform attachment density and bounded individual springs, octave-average paired frequency shift falls as O(1/K), and relative gap fluctuations induced by those attachments disappear in density; compare disconnected and randomized attachments at independently calibrated masses, stiffnesses and local cutoff. Strong local resonances can remain as sparse exceptions. The broad physical hypothesis is not falsified; this is a scoped mechanism exclusion, not notification-worthy universal discovery.
+
+RESUME HERE: P1 OPEN. Manager independently audit the infinite-rank trace estimate and density-one conclusion. Next integration step: identify a genuinely local conservative single-channel mechanism beyond bounded sparse point springs (e.g. distributed inertial/derivative coupling) and derive its mode-count and scattering strength together before numerical testing. Finite mass and energy domain must be explicit; no imposed arithmetic frequencies, no inverse spectral fit. Do not duplicate sibling-tree or manager's six-wave experiment. Preserve arithmetic manuscript and all protected files.
