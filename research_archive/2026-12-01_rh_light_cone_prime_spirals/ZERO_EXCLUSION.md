@@ -333,3 +333,97 @@ No numerical experiment or CI/native run in Z7; analytic derivation only. Indepe
 ### RESUME HERE — Z7
 
 G1 OPEN. Local mixed interference is now bounded uniformly and its first neighboring coefficient evaluated. Do not repeat fixed-width covariance, assume phase randomness, or seek twin-prime asymptotics for an already-paid block. Next single action: in the actual M4/A7 coherent receiver, choose a genuinely nonlocal mixed delay block (outside the sublogarithmic width proved near-isometric), and seek cancellation jointly with the remaining signed feedback using M5's rough-factor grouping; distinguish its arithmetic receiver weights from independent local lag profiles. No new criterion, other-lane edits, old project, gates, protected workflows, or schedules changed.
+
+
+## Z8 — 2026-12-01: joint nonlocal prime-delay deletion at the full-echo energy scale
+
+Status: analytic derivation with local exact finite partition check; independent audit pending; G1 OPEN. Preflight read AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M6 c190ec7e47a7d2b5481922c7a2851c461ff27630, OBLIGATIONS I5 1eb5926854dd220a267d2494ddd0665157ac3933, Z7 05058486bbe5b010e3e60c34a8f8003a844ebb31, A8 7a23aaa109ad885d45e85da83ca59b4a6df15b84, X5 db3580628fd512d82aaf7993091c1b2af2e94e65, C8 f4838eda0321d728847e75c886a9c533cbb932be, U7 787486a0b0a6593dd3365dd288f0b3628e8d5ba8 and integration manuscript sections 4,7,8. Prior raw conversations not newly recovered; only the user-given reconstruction and repo evidence are used. M6 assigns genuinely nonlocal mixed delay blocks, not more Z7 local covariance. The result below concerns the divisor-delay representation of the ACTUAL echo, not a new estimate of the I1 forcing covariance, nor a rederivation of A8's large-prime expansion. It extends M5.3 by jointly counting rough-factor multiplicity and small-prime product, including cases in neither old nor rough-only deletion, and works without coherent smoothing.
+
+### Z8.1 Exact capped arithmetic time and tilted bound
+
+For Y sufficiently large set T=log Y, z=floor(T), and for each squarefree d<=2Y define a=product_(p|d,p<=z)p, b=d/a, k=omega(b). Thus a|P_z, gcd(b,P_z)=1, and the exact signed coefficient is mu(a)mu(b)/(ab). Define the capped time (NOT the original cone time)
+  C_T(d)=log a + k log z = sum_(p|d) min(log p,log z).
+In particular C_T(d)<=log d. Keep all actual coefficients and the receiver S or V; do not replace signs with independent phases. For 0<theta<=1 and each eps>0 we prove the uniform weighted estimate
+  sum_(d<=2Y, mu(d)!=0, C_T(d)>=theta T) 1/d = O_(theta,eps)(Y^(-theta+eps)).  (Z8.1)
+In fact a more explicit upper bound for large T is
+  exp[-theta T + 2 theta T log(log T)/log T + O(T/log T)].  (Z8.2)
+
+Proof: put delta=2 log(log T)/log T, lambda=1-delta, which is in (0,1) for sufficiently large T. Since d is squarefree and all factors <=2Y, extend the positive tilted sum to ALL squarefree divisors of prod_(p<=2Y)p:
+  sum_(d<=2Y,mu(d)!=0) exp(lambda C_T(d))/d
+  <= prod_(p<=z)(1+p^(-delta)) prod_(z<p<=2Y)(1+z^lambda/p).
+The logarithm of the first product is <=sum_(2<=n<=z)n^(-delta)=O(T/(log T)^2) by the elementary integral comparison, delta<1/2 eventually. For the second, z^lambda<=T^lambda=T/(log T)^2. To bound the prime harmonic sum without importing a new PNT estimate, take q=1+1/T; for p<=2Y, p^(1/T)<=exp(1+log(2)/T)<=e^2. Hence sum_(p<=2Y)1/p <=e^2 sum_p p^(-q)<=e^2 log zeta(q)<=e^2 log(1+T), from the absolutely convergent positive Euler logarithm and integral comparison. Thus the second logarithm is O(T/log T). Multiply the tilted sum by exp(-lambda theta T); this proves Z8.2 and Z8.1. No RH, estimate for the signed Moebius sum, short-interval PNT, or statistical model enters.
+
+The genuinely mixed part at theta=1/2 is
+  J_Y={d: a<sqrt(Y), z^k<sqrt(Y), a z^k>=sqrt(Y), mu(d)!=0}.
+It is disjoint from the old M5 deletion a>=sqrt(Y) and from the rough-count-only deletion z^k>=sqrt(Y). It includes the nonlocal block log a>=T/4, k log z>=T/4 with each below T/2; actual logarithmic delays log a and log b are then each >=T/4, not a fixed-lag or nearby prime window. The inequality pays the whole block even though neither separately satisfies its standalone threshold. In fact this mixed block is nonempty for all sufficiently large Y: by unconditional PNT choose a as the product of primes <=T/3 so log a=(1/3+o(1))T; choose k0=ceil(T/(4 log z)) distinct primes in (T,2T], possible by PNT. Their product b0 has log b0=(1/4+o(1))T and k0 log z=(1/4+o(1))T. Choose one further prime q in (Y/(a b0),2Y/(a b0)] by Bertrand's postulate for large Y (or PNT on this fixed ratio interval); q>2T. Then d=a b0 q in (Y,2Y], squarefree, and the two separate capped times are <T/2 whereas their sum >T/2. This existence statement uses no lower bound on the aggregate signed sector and no new hypothesis. One may omit it from the bound; the finite check below also shows mixed entries explicitly.
+
+### Z8.2 Full (unsmoothed) energy payment, and precisely what remains of the mixed covariance
+
+Use independently audited M2/manuscript section 4:
+  h(log y)=sum_(d<=y) mu(d)/d S(y/d),
+  S(x)=sum_(m<=x) kappa0(m/x),
+  kappa0(v)=4v acos(v)-2 sqrt(1-v²) on [0,1], zero above 1.
+S is uniformly bounded for all x>0, with a short direct proof. The integral of kappa0 on [0,1] vanishes (int v acos(v) dv=pi/8; int sqrt(1-v²)dv=pi/4); its derivative 4 acos(v)-2v/sqrt(1-v²) is integrable. Extend by zero beyond 1, continuously at 1. Compare the right-endpoint Riemann sum on intervals [(m-1)/x,m/x] with the zero integral: the sum of the absolute errors after multiplying by x is at most the total variation of kappa0 on [0,infty). This proves |S(x)|<=Var(kappa0) uniformly, including x<1 where S=0. No asymptotic Bessel approximation required.
+
+Freeze z and the deletion set at the dyadic base Y. For y in [Y,2Y] let
+  D_Y(y)=sum_(d<=y,C_T(d)>=T/2) mu(d) S(y/d)/d,
+  B_Y(y)=sum_(d<=y,C_T(d)<T/2) mu(d) S(y/d)/d.
+These are exact signed summands of h, not a surrogate. Z8.1 yields uniformly |D_Y(y)|<=C_eps Y^(-1/2+eps). Hence
+  ||D_Y||_(L²([Y,2Y],dy/y))² = O_eps(Y^(-1+eps)),                 (Z8.3)
+where the epsilon in Z8.1 is halved. The same bound applies separately to the truly mixed J_Y sector, or any subset of the deletion. For two disjoint deleted groups D_i,D_j, their mixed energy 2 Re int D_i conj(D_j)dy/y is O_eps(Y^(-1+eps)) by Cauchy-Schwarz. More generally for thresholds theta_i,theta_j its absolute value is O_eps(Y^(-theta_i-theta_j+eps)). Thus the new nonlocal group and old M5 group can be deleted jointly at the required energy scale, even before M4 smoothing. The analogous scalar deletion in A7 follows immediately with V bounded, retaining both actual mu signs. The nonlocal delays here are the factorized original-divisor columns, not the lag-only Gram profiles of Z7.
+
+Importantly the mixed covariance with the RETAINED block is not automatically paid: its only direct consequence here is
+  |2 Re int D_Y conj(B_Y)dy/y| <= 2 ||D_Y||_2 ||B_Y||_2.
+This cannot be asserted to be O(Y^-1+eps) without a further retained-energy estimate. Instead the norm triangle inequality in both directions shows that replacing h by B_Y on the dyadic interval costs O_eps(Y^-1/2+eps) in norm, exactly at the scale needed by G1. Dyadic summation using Y=e^T,2e^T,4e^T,... (freeze the cutoff afresh on each interval) gives a global L² tail cost O_eps(e^(-(1-eps)T)) for the piecewise deletion; no claim that the discarded response has zero moments in the I1 feedback (C8 explains that obstruction). The original full-echo bound is unaltered until the retained signed sum is controlled. This is a strict extension of M5.3 to a joint capped logarithmic time and the unsmoothed receiver, not a new criterion or improved full decay estimate. It covers more arithmetic columns, not a claimed positive limiting fraction or complexity reduction. Large-delay covariance of retained columns remains OPEN. No physical identification or literature-novelty claim.
+
+### Executed finite certificate (local Python 3, exit 0)
+
+Checks exact squarefree factorizations, signed parity, and the integer threshold (a z^k)^2>=Y, including joint-only entries. The following was actually executed; no numerical approximation of S or V, no extrapolation.
+
+```python
+from math import log
+for Y in (256,1024,4096,16384,65536,262144):
+ N=2*Y; z=int(log(Y)); spf=list(range(N+1)); mu=[1]*(N+1); mu[0]=0
+ for p in range(2,N+1):
+  if spf[p]!=p: continue
+  for n in range(p,N+1,p):
+   if spf[n]==n: spf[n]=p
+   mu[n]*=-1
+  for n in range(p*p,N+1,p*p): mu[n]=0
+ a=[1]*(N+1); b=[1]*(N+1); k=[0]*(N+1)
+ cats=[0]*4; signed=[0]*4; direct=0; checked=0
+ for d in range(1,N+1):
+  if not mu[d]: continue
+  if d>1:
+   p=spf[d]; e=d//p
+   a[d]=a[e]*(p if p<=z else 1); b[d]=b[e]*(p if p>z else 1); k[d]=k[e]+(p>z)
+  assert a[d]*b[d]==d
+  pset=[]; e=d
+  while e>1:
+   p=spf[e]; pset.append(p); e//=p
+  cap=1
+  for p in pset: cap*=min(p,z)
+  assert cap==a[d]*z**k[d] and mu[d]==(-1)**len(pset)
+  old=a[d]**2>=Y; rough=z**(2*k[d])>=Y; joint=cap**2>=Y
+  assert not(old or rough) or joint
+  c=0 if old else 1 if rough else 2 if joint else 3
+  cats[c]+=1; signed[c]+=mu[d]; direct+=joint; checked+=1
+ assert sum(cats)==checked and sum(cats[:3])==direct
+ print(Y,z,checked,*cats,'mixed signed count',signed[2])
+```
+
+Actual stdout (Y,z,checked,old,rough-only,mixed-only,retained; then unweighted signed count):
+```
+256 5 314 5 58 63 188 mixed signed count -17
+1024 6 1245 0 412 153 680 mixed signed count -121
+4096 8 4982 54 1731 549 2648 mixed signed count -361
+16384 9 19920 34 596 6188 13102 mixed signed count -2794
+65536 11 79688 280 3045 19943 56420 mixed signed count -3147
+262144 12 318725 273 22926 62172 233354 mixed signed count 3514
+```
+
+The finite counts do not estimate Z8.2, the signed receiver amplitude or asymptotic share; they only certify exact classification at the stated horizons. No CI/native replay.
+
+### RESUME HERE — Z8
+
+G1 OPEN. Request independent review of the tilted Euler bound and unsmoothed bounded-variation estimate. Joint mixed original-divisor logarithmic-time blocks with cap >=T/2 are paid at RH-scale L² cost, including cases outside both independent cuts; this leaves the exact signed cap<T/2 sector (and its full nonlocal interference). Next single action: attack actual cross terms of two retained rough-factor groups with cap<T/2, using their common receiver and the exact prime insertion weights, without transferring a pointwise deletion into I1 as a moment-neutral forcing change. No more short-delay covariance, no duplicate of A8/M6, no edits to other owners, historical research, gates, workflows or schedules.
