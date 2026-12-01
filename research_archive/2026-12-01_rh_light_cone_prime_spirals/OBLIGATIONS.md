@@ -10,7 +10,9 @@
 | A1b | new finite-distance logarithmic correction, separate independent audit outstanding | AUDIT blob above; not yet integrated. |
 | CE | candidate circular-segment discrepancy and energy identity; peer audit outstanding | CONE_ENERGY c457c368e7ec59c5a7a1e70e322506a230f95bd0. |
 | supporting interfaces | awaiting audit or not needed for current proof spine | LOG_TIME 049d05025bb820357b28e9f674f0900a92bbf887; CRITICAL_THRESHOLD 1cc0107c9f6a207cd0be67e93e97d7edba4a49c2; SPIRAL_INTERACTIONS 10545d3a3e4e5332518d8ab3dd07d376ea281efc; ARITHMETIC_SPECTRUM d35fcc2b56abcd48960d7e37536bce26382a6426; URT_SPIRALS e9b238bf01d394a4e2bc670b0fe2f655333ecb59. No claimed zero exclusion from these results. |
-| I1 | NEW exact analytic bridge, peer audit pending; no upper bound | derivation below |
+| I1 | independently audited A2a; integrated; no upper bound | AUDIT 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19; derivation below |
+| M2/A4 | independently audited A2b; integrated partial resolved sector only | BOARD 809fdef2bc5a986ea7bffa681c156f68173a9b8a; ARITHMETIC_SPECTRUM c2c841127f0f616a7a7e32bd1ab058fe0b920ab6 |
+| I2 | NEW full-echo lower-bound candidate; independent audit pending | v2 derivation below |
 | G1 | OPEN — target signed future echo energy upper bound for every epsilon>0 | no proof; no deadline or completion percentage. |
 | P | OPEN — physical gauge identification | no physical law inferred; excluded from RH premises. |
 
@@ -35,3 +37,43 @@ Failed route: an absolute convolution/Young bound on a negatively shifted line c
 
 ## RESUME HERE
 Single next integration action: obtain independent audit of I1 (including digamma, sign, convolution domain and numerator-pole cancellation), then coordinate the existing cone-energy and zero-exclusion owners to test a bound on the convolved signed residual over [T,2T] WITHOUT separate absolute bounds on dM. Do not introduce another RH-equivalent criterion as progress. G1 requires a new cutoff-uniform inequality, not a reformulation. Peer audit remains pending for this new result. Preserve source anchors and all earlier work.
+
+
+## Integration v2 — 1 December 2026: reconciliation and I2 (full-echo endpoint lower bound)
+Fresh AGENTS and continuity as above; BOARD M2 809fdef2bc5a986ea7bffa681c156f68173a9b8a; AUDIT A2 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19; ARITHMETIC_SPECTRUM A4/A5 c2c841127f0f616a7a7e32bd1ab058fe0b920ab6; CONE_ENERGY C2 inspected; ZERO_EXCLUSION Z4 329db348c1c9ae87e37e0dddceccbb7f9eaa6d62; SCATTERING S2 516b5fc00511ee3507e535e3731a21d30f3c1eed; LOG_TIME L6 725310e62cf487ae377e5d290b7b3725ae052018; EXPOSITION X2 0cf44394afbc205f5b0bd862e9eda886ff1c8b7d. Earlier recovered conversation summaries retained; raw earlier receipts not newly retrieved.
+I1/X1 independently accepted by A2a; M2 and A4/A5 independently accepted by A2b in their stated partial scopes. Integrated into MANUSCRIPT.md section 4. A2c sharp resolved-sector energy is NOT a full-echo lower bound; C2 averaging, Z4 finite feedback and improved unconditional tail, S2 retained resonance states, L6 smoothing commutators, X2a activation-front energy are candidates pending separate review, not relied on in the manuscript. No competing root or physical inference.
+
+### I2. The full echo has unavoidable logarithmically enhanced critical-scale energy (new analytic candidate, audit pending)
+Claim: for all sufficiently large Y, int_Y^(2Y) |h(log y)|² dy/y >= c log Y/Y for an absolute c>0. Thus E(T)>=c' T e^(-T); the exact no-epsilon endpoint E(T)=O(e^(-T)) is impossible, but this does NOT contradict RH or its epsilon-scale equivalent G1. Unlike A2c this is a lower bound for the FULL echo: it explicitly prevents the joint high-divisor/constant sector from erasing a set of resolved low rational modes. No novelty claim outside the project. No numerical execution or CI required for the analytic argument; no PASS receipt asserted.
+
+Proof. Let Y tend to infinity, D=floor(Y^(1/3)), B=floor(Y^(1/12)), and choose a fixed smooth nonnegative function chi supported in (1,2) with int chi=1. These are proof cutoffs, not fitted constants. Use the original-divisor split C2.1, which follows immediately from audited M2:
+h(log y)=L'_D(y)+R_D(y),
+L'_D=sum_(d<=D) mu(d)/d [S(y/d)-1],
+R_D=sum_(d<=D) mu(d)/d+sum_(D<d<=2Y) mu(d)/d S(y/d),
+where S(x)=0 for x<1. Round 2Y down in the integer sum. Only on [Y,2Y] is this split used.
+
+1. Uniform leading wave expansion. By the audited M2 Bessel expression and real-argument asymptotic J1(z)=sqrt(2/(pi z))cos(z-3pi/4)+O(z^-3/2), J0 bounded (DLMF 10.17.3),
+L'_D(y)=y^-1/2 F_D(y)+O(D/Y),
+F_D(y)=pi^-1 sum_(q<=D) c_(q,D)/sqrt(q) sum_(a>=1,gcd(a,q)=1) a^-3/2 cos(2pi ay/q-3pi/4),
+c_(q,D)=sum_(l<=D/q) mu(q l)/l².
+Indeed the J1 remainder costs O(Y^-3/2 sum_(d<=D) sqrt(d))=O((D/Y)^1.5), the non-J1 bracket O(D/Y). Absolute convergence allows grouping; the total absolute complex Fourier coefficient mass of F_D is O(sqrt D), using |c_(q,D)|<=zeta(2). All distinct signed reduced rational frequencies are distinct except the intended grouping.
+
+2. Bound the high sector's leakage into the selected test modes. Independently derive the needed C2.2 estimate: away from integers S'(x)=x^-1 sum_(m<=x) g0(m/x), where g0(v)=-v k'(v)=-4v arccos v+2v²/sqrt(1-v²). Since k(1)=0 and int k=0, int g0=0. The first summand is of bounded variation, so its Riemann sum minus x times its integral is O(1); the positive increasing second summand has error at most its last sampled value plus x times the final partial-cell integral. At theta={x} in (0,1) these are O(sqrt(x/theta)) and O(sqrt(x theta)). Hence |S'(x)|<=C x^-1/2(1+theta^-1/2) for x>=1, zero below 1. S is locally absolutely continuous including the square-root endpoints, from the finite continuous kernel terms. Also |S(x)|<=C by M2 for x>=1. For D<d<=2Y, the mean over [Y,2Y] of |S'(y/d)| is <=C sqrt(d/Y), because the integrable periodic factor has integral O(1) per period and the interval in x has length Y/d>=1/2. Thus
+sup |R_D|<=C log(2Y), (1/Y) int_Y^(2Y) |R'_D(y)|dy<=C/sqrt(YD).
+For b<=B, integration by parts with compactly supported chi gives
+|J_b(R_D)| <= C b[(YD)^-1/2+log(2Y)/Y],
+where J_b(f)=(1/Y)int_Y^(2Y) chi(y/Y) f(y) exp(-2pi i y/b)dy.
+In particular sum_(b<=B)|J_b(R_D)|² <= C B³[1/(YD)+log²(2Y)/Y²]=o(1/Y). This uses no cancellation of mu in the high sector, only the continuum cancellation inside S' and the frequency separation of the chosen modes.
+
+3. Extract the actual low-mode coefficients from the full h. Write C_chi=int_1^2 chi(v) v^-1/2 dv>0. The coefficient at +1/b of F_D is e^(-3pi i/4)c_(b,D)/(2pi sqrt b). Every other frequency has distance at least 1/(Db) from +1/b. Integration by parts once in the smooth weighted test gives, uniformly b<=B,
+J_b(L'_D)=C_chi e^(-3pi i/4)c_(b,D)/(2pi sqrt(Yb))+O(D/Y+Y^-1/2 sqrt D * DB/Y).
+The sum of squares of the errors is o(1/Y): B D²/Y²=O(Y^(-5/4)), and B times the square of the second term is O(B³ D³/Y³)=O(Y^(-7/4)). Freezing c_(b,D) to c_b^*=sum_(l>=1)mu(bl)/l² adds squared error O(B²/(YD²))=o(1/Y) because the coefficient tail is O(b/D). Combining steps 2 and 3 in the finite Euclidean norm gives
+[J_b(h(log .))]_(b<=B) = [C_chi e^(-3pi i/4)c_b^*/(2pi sqrt(Yb))]_(b<=B) + error of norm o(Y^-1/2).
+The actual signed Euler product c_b^*=mu(b)/zeta(2) product_(p|b)(1-p^-2)^-1 holds by absolute convergence; both sides vanish for nonsquarefree b. In particular sum_(b<=B) |c_b^*|²/b >= zeta(2)^-2 sum_(b<=B) mu(b)^2/b >= c0 log B. For the last inequality the number of nonsquarefree integers <=x is <= x sum_(n>=2) n^-2=(zeta(2)-1)x< x; the floor error is at most 1. Partial summation yields the harmonic lower bound. Consequently sum |J_b(h(log .))|² >= c1 log B/Y for large Y. No phase-randomness or positivity of the full echo is assumed.
+
+4. The selected tests are nearly orthogonal in L²(chi(y/Y)dy/Y). Their Gram entries off the diagonal are O(B²/Y) by integration by parts once and the minimum gap B^-2. The maximal off-diagonal row sum is O(B³/Y)=o(1). By the finite Gram operator bound (or Schur's test), sum_b |J_b(f)|² <= (1+o(1)) int_Y^(2Y) chi(y/Y)|f(y)|²dy/Y for any f. Since chi bounded and y/Y<=2, the latter norm is at most 2||chi||_infty times int_Y^(2Y)|f|²dy/y. Apply this to the full h and log B~(log Y)/12 to prove I2. Put Y=e^T; the integral is included in E(T). This also rules out a previously undecided stronger endpoint tail bound, not just endpoint weighted integrability (Z2). It is compatible with the upper bound G1 for every epsilon>0. It does not give any upper bound on the coherent remainder.
+
+The new argument uses a sparse set of actual nonzero arithmetic rational modes, with the high-divisor leakage controlled by one integration by parts. This extends the scope of A2c without asserting that all modes are orthogonal, or that high denominators are individually negligible. Independent audit requested on each estimate before manuscript integration. Source dependencies: audited I1/M2/A4 (I1 only context), C2.1 and independently re-derived C2.2 derivative estimate; standard Bessel asymptotic https://dlmf.nist.gov/10.17.E3. The exponents 1/3 and 1/12 are harmless choices satisfying 3*(1/12)<1/3 and 1/12+2/3<1, not claimed optimal. No RH or physical assumptions.
+
+## RESUME HERE (v2)
+G1 OPEN: the actual signed late-time upper bound, not another equivalent formulation. Independently audit I2, in particular the high-sector Fourier leakage and Gram control; if accepted, promote only its full-echo LOWER bound and strict endpoint distinction. Then pursue the joint unresolved high/constant sector upper bound, using C2's averaged receiver after peer audit, without discarding signs or substituting standalone Mertens. No changes to other owners, old work, gates, or workflows.

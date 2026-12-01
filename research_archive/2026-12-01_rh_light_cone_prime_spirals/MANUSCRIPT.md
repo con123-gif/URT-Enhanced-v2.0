@@ -1,5 +1,5 @@
 # Independent RH: logarithmic time, prime geometry and the causal echo
-1 December 2026 — integration v1. This is a research manuscript, NOT a proof of RH. The old Alpöge–Sernau reconstruction and physical gates are untouched. Scope: independent audited results only; fresh integration candidate I1 is in OBLIGATIONS.md until peer audit.
+1 December 2026 — integration v2. This is a research manuscript, NOT a proof of RH. The old Alpöge–Sernau reconstruction and physical gates are untouched. Scope: independent audited results only; I1 and M2 are independently audited; fresh candidate I2 is in OBLIGATIONS.md until peer audit.
 
 ## 1. Arithmetic geometry
 For n>=2 let T=log n and X_p=v_p(n)log p. Unique factorization gives T=sum X_p and
@@ -27,5 +27,19 @@ E_h(T)=E_fF(T)+||P_T U_C (1-P_T) f_F||².
 For a zero rho=beta+i gamma choose z=1-conj(rho)=a+i gamma, a=1-beta, and F=(s-z)/(s+conj z). Direct convolution gives f_F(T)=[(1+z)e^(-T)-2a e^(-conj(z)T)]/rho for T>=0. Integrating its square yields liminf exp(2aT)E_h(T)>=2a/|rho|²>0. This is an exact one-zero obstruction: adding causal all-pass factors cannot erase a slow future tail. But causality and energy conservation give a LOWER bound, not the required upper bound. An arbitrary rational all-pass factor with 0<a<1/2 already has identical boundary energy and autocorrelation but fails the RH decay rate. No physical gauge or wave dynamics is established.
 Audit scope: checked polynomial damping, factor division, causal projection and explicit inversion including pole shift. Classical Hardy theorem imported as stated in S1. No full infinite factorization, CI or physical receipt asserted.
 
+## 4. Two audited arithmetic wave pictures (integration v2)
+I1 and M2 have now been independently accepted in AUDIT.md A2a/b (blob 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19). I1 and synthesis X1 are the same result, not separate advances.
+
+For T>=0 define dR(u)=sum_(p,k>=1) log p delta_(k log p)(du)-e^u du and g(u)=e^(-u)(2-1/(1+e^(-u))). Exact logarithmic differentiation of H in Re s>1 gives the Laplace transform of dM=(1-e^(-u))dR+g du equal to -H'/H: the two Euler logarithmic derivatives supply the atoms and the digamma difference is the transform of 1/(1+e^(-u)); the remaining rational terms supply the continuum. Absolute Fubini and uniqueness give the pointwise causal identity
+T h(T)=int_[0,T] h(T-u)dM(u).
+The product H*(-H'/H) cancels poles of the logarithmic derivative at numerator zeros, but increases the order of each shifted denominator pole by one. This is a meromorphic statement, not a claim that the forcing transform converges absolutely on negative lines. Its absolute variation grows exponentially; any useful estimate must preserve the signed combination. Full derivation I1 in OBLIGATIONS.md; independently checked A2a.
+
+For y=e^T, set k(v)=4v arccos(v)-2 sqrt(1-v²) for 0<=v<=1, zero for v>1, and S(x)=sum_(m<=x) k(m/x). The kernel identity K(T)=k(e^(-T)) gives h(log y)=sum_(d<=y) mu(d)/d S(y/d) by the totient divisor identity. The cosine transform of k is pi[J1(a)/a-2(1-J0(a))/a²], by twice integrating the primitive w=2(sqrt(1-v²)-v arccos v). Continuous periodization and absolute Fourier convergence give
+S(x)=1+sum_(j>=1)[J1(2pi jx)/j-(1-J0(2pi jx))/(pi j²x)]
+for x>0, including integer endpoints. Here J0,J1 are Bessel functions, not a fitted physical wave law. Group j/d=a/b in lowest terms; the nonconstant sector is
+sum_(b<=y) c_b(y) sum_(a>=1,gcd(a,b)=1) [J1(2pi ay/b)/(ab)-(1-J0(2pi ay/b))/(pi y a²)],
+c_b(y)=sum_(l<=y/b) mu(bl)/l².
+The remaining constant sector is sum_(d<=y) mu(d)/d and cannot be discarded or estimated as a separate research goal. A2b accepts the bound O(sqrt(D/y)+D/y) on the entire reduced sector b<=D<=y and the A4 frequency-spacing refinement to squared mean O(log²(Y)/Y) on y in [Y,2Y] for D=floor(sqrt Y). Neither controls the unresolved high-denominator and constant sector jointly. Sources: BOARD.md M2 (809fdef2bc5a986ea7bffa681c156f68173a9b8a), AUDIT.md A2b, ARITHMETIC_SPECTRUM.md A4/A5 (c2c841127f0f616a7a7e32bd1ab058fe0b920ab6); DLMF 10.9.1, 10.6.2, 10.17.3. The time forcing uses log prime frequencies while the circular diffraction uses rational frequencies in the radius variable; these are distinct representations of one receiver, not evidence of a physical gauge field.
+
 ## Conclusion
-The unsigned geometry is nondegenerate; the echo gives a phase-sensitive criterion and a rigorous lower-tail obstruction. The outstanding mathematics is the signed arithmetic upper bound on the future energy. No finite experiment, geometric threshold, golden frequency or scattering unitarity pays it. See OBLIGATIONS.md for the exact current bridge candidate and open statuses.
+The unsigned geometry is nondegenerate; the echo gives a phase-sensitive criterion and a rigorous lower-tail obstruction. The outstanding mathematics is the signed arithmetic upper bound on the future energy. No finite experiment, geometric threshold, golden frequency or scattering unitarity pays it. See OBLIGATIONS.md for the new endpoint lower-bound candidate I2, paid and unpaid estimates, and audit statuses.
