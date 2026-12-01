@@ -711,3 +711,82 @@ zeta first 128 [1.00007118 .61154448 .30371094 .29296875 .24121094 .01582369 .32
 Maximum imaginary entry is exactly zero for both planar ensembles, .7319137967532143 (j12 generic) and .7082939693230696 (j16 generic). All 48 Hermiticity assertions executed. Mean unfolded spacings are within .003 of unity at ensemble level, without fitting. The generic ensembles have lower low-frequency fluctuations than planar at both sizes, but the first band is .1946/.2321 versus zeta .01582 and GUE .12350. At L=16 generic count discrepancies .6725/1.0457 versus zeta .2412 and GUE .5926. Generic j16 is actually close to GOE across these metrics; not consistent evidence for convergence to GUE. The low-zeta sample is especially rigid; this cannot be extrapolated to high zeros, and is not an arithmetic-specific test by itself (the perfectly regular power-law control is even more rigid). Ensemble SD is descriptive, not a significance test, as windows and frequency bands are correlated, zeta is a single sequence, and no convergence in j or quadrature has been established. The same data do not establish an absence of all prime structure, a universal physical no-go, or a physical law. No absolute time calibration or lab observation. No routine notification.
 
 RESUME HERE: P1 OPEN. The next single task is to seek an independent physical mechanism whose return-time distribution can be tested in absolute dimensionless units set by the Hamiltonian, not after level unfolding or fitting log-prime frequencies. In particular test a bounded autonomous system's classical return-time spectrum against frequency-matched smooth-density random controls before comparing any prime-log target; avoid duplicating the hyperbolic quotient geometry lane. No further generic local ratio matching. Manager handoff via this note; no changes to BOARD, other lanes, old research, schedules or protected workflows.
+
+
+## P-AS3 — 2026-12-01 21:32 UTC: absolute classical return-time discriminant
+
+Status OPEN; model-specific negative control, independent audit pending. Manager handoff P-M3 (absolute classical return times), AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD 8fea21a49a7ce8627f8ee3a878fa49dfd37a602b, continuity protocol and P-AS1/2 inspected. Old arithmetic results preserved. No old gates, workflows, board or schedules changed. No raw older conversation receipts recovered.
+
+Hypothesis: autonomous spin exchange could generate preferential return times at log primes in the fixed physical time coordinate tau=E0*t_phys/hbar, where E0 is the independent first local field energy scale. Use precisely P-AS1 fields and couplings g=0,1,3; no time dilation/fit, arithmetic coefficients or imposed dispersion. Measure successive upward crossings of the first spin's laboratory z=0 plane in a 24-initial-state ensemble. This observable is a section crossing interval, NOT a full phase-space periodic-orbit return, and an arbitrary fixed section. Exact h=a.u+b.v+g*u.A*v (b includes sqrt(2)), norms and energy are conserved. Compare absolute time intervals in [.5,6) to prime-log targets (79 primes), with fixed tolerance .015. Model generated before target generation. Three independent kinds of controls match the target count in every .5-wide time bin: independent draws with smooth density exp(t)/t, randomly shifted regular quantiles of generic power-law density in original n (constant dN/dn), and uniform-in-time random draws. 512 realizations per kind. The lattice control is important: prime spacings are more regular than iid local draws and a generic regular comb can do better by covering more of the interval. Use nearest target distance and hit fraction; rank diagnostics compare target sets conditional on the simulated trajectories, not independent samples or a general hypothesis test. No user-facing discovery notification warranted.
+
+Actual executed local CPU script (OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u /tmp/as3.py; exit 0, no CI):
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.special import expi
+from scipy.optimize import brentq
+A=np.array([1.,2.,4.])/4; a=np.array([1.,2.,3.])/np.sqrt(14); b=np.sqrt(2)*np.array([2.,-3.,1.])/np.sqrt(14)
+R=24; T=240.; BURN=20.; rng=np.random.default_rng(202612013)
+y0=rng.normal(size=(R,2,3));y0/=np.linalg.norm(y0,axis=2,keepdims=True)
+def dyn(g,rtol):
+ def rhs(t,y):
+  u,v=y.reshape(R,2,3).transpose(1,0,2)
+  return np.stack([np.cross(a+g*A*v,u),np.cross(b+g*A*u,v)],1).ravel()
+ def energy(y):
+  u,v=y[:,:,0,:],y[:,:,1,:];return u@a+v@b+g*np.sum(u*A*v,axis=-1)
+ sol=solve_ivp(rhs,(0,T),y0.ravel(),method='DOP853',rtol=rtol,atol=rtol*.01,dense_output=True,max_step=.2);assert sol.success
+ q=np.linspace(0,T,1201); y=sol.sol(q).T.reshape(-1,R,2,3);h=energy(y)
+ de=np.max(abs(h-h[0]));dn=np.max(abs(np.linalg.norm(y,axis=-1)-1));assert max(de,dn)<2e-6
+ t=np.arange(BURN,T+.00001,.04);z=sol.sol(t).reshape(R,2,3,-1)[:,0,2,:]
+ rows=[]; rooterr=0
+ for i in range(R):
+  k=np.flatnonzero((z[i,:-1]<0)&(z[i,1:]>=0));f=lambda s: sol.sol(s)[6*i+2]
+  tc=np.array([brentq(f,t[j],t[j+1],xtol=1e-11) for j in k])
+  if len(tc): rooterr=max(rooterr,max(abs(f(s)) for s in tc))
+  rows.append(np.diff(tc))
+ p=np.concatenate(rows);print('dynamics',g,rtol,'cross intervals',len(p),'active',sum(len(x)>0 for x in rows),'quantiles',np.quantile(p,[0,.1,.5,.9,1]),'energy',de,'norm',dn,'root',rooterr,flush=True)
+ return rows
+runs=[(g,1e-9,dyn(g,1e-9)) for g in [0,1,3]]
+runs.append((3,1e-11,dyn(3,1e-11)))
+lo,hi,dt,tol=.5,6.,.5,.015; edges=np.arange(lo,hi+.001,dt)
+ps=np.array([n for n in range(2,int(np.exp(hi))+1) if all(n%d for d in range(2,int(n**.5)+1))]);target=np.log(ps);target=target[(target>=lo)&(target<hi)]
+rng=np.random.default_rng(202612014); null=[]; powers=[]; uni=[]
+for k in range(512):
+ x=[];y=[];z=[]
+ for l,h in zip(edges[:-1],edges[1:]):
+  n=np.sum((target>=l)&(target<h)); q=np.linspace(l,h,4097);cdf=(expi(q)-expi(l))/(expi(h)-expi(l))
+  x.extend(np.interp(rng.random(n),cdf,q))
+  if n:
+   u=(np.arange(n)+rng.random())/n;y.extend(np.log(np.exp(l)+u*(np.exp(h)-np.exp(l))))
+   z.extend(l+(h-l)*rng.random(n))
+ null.append(np.sort(x));powers.append(np.sort(y));uni.append(np.sort(z))
+print('target',len(target),'counts',np.histogram(target,edges)[0],flush=True)
+def score(x,targ):
+ k=np.searchsorted(targ,x);d=np.minimum(abs(x-targ[np.maximum(k-1,0)]),abs(x-targ[np.minimum(k,len(targ)-1)]));return np.array([np.mean(d<tol),np.mean(d)])
+for g,rtol,rows in runs:
+ sel=[x[(x>=lo)&(x<hi)] for x in rows];p=np.concatenate(sel)
+ if not len(p):print('score',g,rtol,'no intervals in fixed band',flush=True);continue
+ obs=score(p,target);print('score',g,rtol,'eligible',len(p),'traj',sum(len(x)>0 for x in sel),'actual hit/dist',obs,'per-trajectory hit median',np.median([score(x,target)[0] for x in sel if len(x)]),flush=True)
+ for name,targets in [('smooth',null),('power lattice',powers),('uniform bin',uni)]:
+  s=np.array([score(p,t) for t in targets]);print(name,'mean',s.mean(0),'q05/95',np.quantile(s,[.05,.95],axis=0),'upper hit rank',(1+sum(s[:,0]>=obs[0]))/(len(s)+1),'lower dist rank',(1+sum(s[:,1]<=obs[1]))/(len(s)+1),flush=True)
+```
+
+Executed receipts (rounded; four conservation assertions passed):
+| g,rtol | all intervals / active trajectories | interval median | max energy drift | max norm drift |
+|---|---:|---:|---:|---:|
+|0,1e-9|511/15|6.28318531|9.55e-15|1.39e-10|
+|1,1e-9|546/19|6.18652094|4.02e-9|8.94e-9|
+|3,1e-9|904/23|4.83054948|1.25e-8|1.12e-8|
+|3,1e-11|873/23|4.82452477|9.03e-11|7.34e-11|
+
+Maximum sampled root residual 5.07e-12. g=0 matches analytic 2*pi period exactly to shown digits for those trajectories that cross; no intervals in the selected band. For g=1 the actual intervals ranged 4.4434–40.5236; g=3 ranged .7688–33.0938 and .9552–33.0940 on refinement. Target bin counts [1,1,2,1,3,3,5,8,10,19,26].
+
+|g,rtol | eligible | prime hit / distance | smooth iid mean | power lattice mean | uniform iid mean |
+|---|---:|---|---|---|---|
+|1,1e-9|210|.909524/.006626|.786189/.009927|.983752/.005133|.772470/.010349|
+|3,1e-9|624|.408654/.048319|.336786/.058311|.424188/.045344|.339262/.058322|
+|3,1e-11|602|.377076/.048683|.336856/.059529|.422063/.046936|.337994/.059560|
+
+Upper hit rank fractions (smooth, power lattice, uniform) respectively g1 (.01559,1,.01365), g3 (.001949,.92008,.001949), refined g3 (.03314,.99805,.03509). Lower distance ranks g1 (.005848,1,.001949), g3 (.11306,.71345,.13450), refined g3 (.07018,.66862,.09162). Power lattice 5–95% hit ranges g1 [.97143,.99524], g3 [.40224,.44551], refined g3 [.39701,.44518]. Per-trajectory median prime hit fractions .91288, .37143, .42308. Strong apparent prime enrichment over iid null disappears (and reverses in hit rate) when compared to an equally sized generic regular target comb, including on integration refinement. No arithmetic-specific inference is warranted. Sampled section crossings can miss tangential or very closely spaced events, and no step-size convergence for event completeness is claimed; long chaotic trajectories diverge on refinement. E0 is an illustrative reference, not measured from a physical system or fixed by a universal law. This rejects the simple interpretation of hit enrichment against random points, not the general physical-RH hypothesis. No lab observation, no proof, no claimed new physical discovery. 
+
+RESUME HERE: P1 OPEN. Next single experiment: use actual full-state recurrence (both spin angular distances, not section alone) with two fixed resolution radii and independent trajectories, compare the *weighted return excess* at prime logs to regular comb and density-matched jitter controls; predeclare the observable before arithmetic comparison. If no arithmetic-specific excess survives, retire this spin mechanism as a generator candidate rather than repeatedly matching generic spectral statistics. Manager handoff in owned note only.
