@@ -1,0 +1,77 @@
+VALIDATION_LOG — native_family_existence/12_repulsion_deuring_heilbronn — Grok run 2026-12-01 (GMT)
+Commands: LEAN_PATH=$(cat lean_path.txt) OMP_NUM_THREADS=1 nice -n 19 ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <file>; python3 constants_check.py; git rev-parse/hash-object blob check in /workspace/rh_up9
+oleans: /workspace/nfe_lean_out (compiled from the pinned source in an earlier Grok run, mtime 2026-11-25; not rebuilt in this run)
+
+######## RH_Run13RepulsionCompanion.log
+=== RH_Run13RepulsionCompanion.lean sha256=8ec91c00a04b1d16d48b86bd45f91bbdc8060fd29fd7b86f26eb7276fd8672b4 start 2026-12-01 14:17:14 GMT
+'GlobalTheory.Lin.Repulsion.repulsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.T.one_sub_re_ge_of_exceptional_zero_repulsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.Repulsion.one_le_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.Repulsion.der_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.Repulsion.exists_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.Repulsion.exists_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.Repulsion.power_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.powerSum_repulsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.powerSum_weighted_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.LogDerivHigher.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.T.neg_one_le_sum_fejer_cos_re_pow_and_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- exit=0 wall=57s end 2026-12-01 14:18:11 GMT
+
+######## Mutant_repulsion_drop_case.log
+=== Mutant_repulsion_drop_case.lean sha256=8dec6cb0182ff8c27afb1289624e51f51b873b4729020e6c83fd66d568ec68ec start 2026-12-01 14:18:11 GMT
+Mutant_repulsion_drop_case.lean:5:2: error: Type mismatch
+  Repulsion.repulsion
+has type
+  ∃ c,
+    0 < c ∧
+      ∀ (q : ℕ) [inst : NeZero q] (χ₁ χ : DirichletCharacter ℂ q) (β L : ℝ) (ρ : ℂ),
+        χ₁ ≠ 1 →
+          χ₁ ^ 2 = 1 →
+            β < 1 →
+              1 / 2 ≤ β →
+                LFunction χ₁ ↑β = 0 →
+                  LFunction χ ρ = 0 →
+                    1 / 2 ≤ ρ.re →
+                      ρ.re < 1 →
+                        χ ≠ χ₁ ∨ ρ ≠ ↑β ∨ 2 ≤ ord χ₁ ↑β →
+                          Real.log (↑q * (|ρ.im| + 2)) ≤ L → c * Real.log (c / ((1 - β) * L)) / L ≤ 1 - ρ.re
+but is expected to have type
+  ∃ c,
+    0 < c ∧
+      ∀ (q : ℕ) [inst : NeZero q] (χ₁ χ : DirichletCharacter ℂ q) (β L : ℝ) (ρ : ℂ),
+        χ₁ ≠ 1 →
+          χ₁ ^ 2 = 1 →
+            β < 1 →
+              1 / 2 ≤ β →
+                LFunction χ₁ ↑β = 0 →
+                  LFunction χ ρ = 0 →
+                    1 / 2 ≤ ρ.re →
+                      ρ.re < 1 → Real.log (↑q * (|ρ.im| + 2)) ≤ L → c * Real.log (c / ((1 - β) * L)) / L ≤ 1 - ρ.re
+--- exit=1 wall=4s end 2026-12-01 14:18:15 GMT
+
+######## source_blob_check.log
+=== source blob check 2026-12-01 14:18:51 GMT (repo /workspace/rh_up9 at 40e56bab026552e089d7afcfeff08d2defb9c005)
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/Repulsion.lean	e82fde607f6e52841aaeffc7cbf37c42e5385564	e82fde607f6e52841aaeffc7cbf37c42e5385564
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/RepulsionStatement.lean	d7ea06d97332431160210392b2296fe7b2034e48	d7ea06d97332431160210392b2296fe7b2034e48
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/SumIccThreeQuartersPowLe.lean	b1e25929ea38a4861a9a81202cf92f8c7d73e6cd	b1e25929ea38a4861a9a81202cf92f8c7d73e6cd
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/IteratedDerivLogDerivDirichletLViaNearbyZeros.lean	f2b91aa51c9efe4ae186c7d268022d448e46e4fa	f2b91aa51c9efe4ae186c7d268022d448e46e4fa
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/WeightedFejerPositivityStatement.lean	16564d1e11ccb1ea4eb6dc1a7d798612d5fb2005	16564d1e11ccb1ea4eb6dc1a7d798612d5fb2005
+MATCH	src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/ZerosDisc.lean	23e05538f0493067c9c836f32453115a1a094d24	23e05538f0493067c9c836f32453115a1a094d24
+
+######## constants_run.log
+=== constants_check.py sha256=9901fb379cdd59473e4d1d12f3d3b1b9d130e8207168db49aad4eebb248a8f60 start 2026-12-01 14:18:51 GMT
+ok   powerSum_repulsion: 256/9 <= 32
+ok   powerSum_repulsion: J/4 - 7*(J/64) = 9J/64
+ok   powerSum_repulsion: 32*65 = 2080
+ok   powerSum_repulsion: 64L <= ceil(64L) <= 65L for L>=1 (500 random rationals)
+ok   sum_{j=1}^J (3/4)^j = 3 - 3(3/4)^J, J=0..60
+ok   weighted_ineq: (3/2)^j / 2^j = (3/4)^j, j=0..40
+ok   weighted_ineq: (J/4 - 3/4 + 1) - L >= J/4 - L and 2L*3 + L = 7L
+ok   repulsion: log 2 > 1/2 (Mathlib log_two_gt_d9: 0.6931471803 < log 2)
+ok   repulsion: 8CL + 2 <= (8C+4)L iff L >= 1/2 (exact, 200 random C>0, L>=1/2)
+ok   repulsion: 4CL <= (8C+4)L (card of four lists), 1 <= (8C+4)L for L>=1/2 (200 random)
+ok   repulsion: c/((1-b)L) = 1/(D(8C+4)L(1-b)) with c=1/(D(8C+4)) (200 random)
+ALL OK
+--- exit=0
