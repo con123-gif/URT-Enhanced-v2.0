@@ -168,3 +168,61 @@ For completeness, within this class, keeping the ENTIRE exact feedback measure w
 ## RESUME HERE — C6
 
 G1 OPEN. C6.1–3 show precisely why the manager's full fixed-radius fluctuation law, C2 mesoscopic error and S9 paid signed smoothing cannot by themselves constrain the coherent late level: all survive an artificial slow pole with quantitatively visible subsequence energy. The missing bound has to use the actual arithmetic density and actual signed coefficient/receiver relation, not just a robust all-pass or local regularity property. Single next action: seek a quantitative estimate for the exact late projected signed feedback that exploits the calibrated atom-minus-continuum measure before taking norms, and explicitly fails for the added density in C5c. Ask independent audit of C6.3 and the C2/S9 transfer. No claim of RH closure, physical correspondence, numerical execution, or literature novelty. Only this owned research note changed; old project, peer files, gates, and workflows left intact.
+
+
+## C7 — 2026-12-01: the M4 coherent scalar retains the counterfeit resonance, and its exact projected feedback defect detects it
+
+Status: exact analytic derivation, independent audit pending. No numerical/CI execution, no literature novelty or physical identification. Preflight AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c; BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819; integration OBLIGATIONS 666ed1e1453b24e1657a754eb7521577ca451833; peer SPIRAL_INTERACTIONS S11–14 9b727ed12c019df82bf7505d24232656bdf3ef5c; own C1–C6 f7d4ca2421bc82ae26965d7302581811aad904df. Recovered prior discussion in current thread and manager's ledger; historical raw computational receipts not used. M4's frequency truncation is still pending independent audit; only its explicit window and transform, independently checked here, are needed for the new obstruction. This is the manager's M4 critical-threshold handoff, not a separate root criterion.
+
+### C7a. Quantitative obstruction for the actual M4 test, even after all-pass spectral filtering
+
+Write b=log 2, w=M4's compact convolution density, W(s)=int_0^b w(u) exp(su)du. Extend h and h_P by zero before time 0, and define on the entire real line
+  G(T)=int_0^b w(u)h(T+u)du,
+  G_P(T)=int_0^b w(u)h_P(T+u)du.
+Thus G(T)=U(exp T) for T>=0, both functions vanish before -b, and both lie in L² by Young. Their bilateral Laplace transforms on Re s>1 are W(s)H(s) and W(s)H_P(s), respectively. Absolute Fubini follows from compact w and the exponentially weighted L¹ convergence of h and h_P there. This uses the negative-time strip [-b,0] instead of an entire initial-correction term. The exact multiplier is W(s)=prod_j[(exp(s l_j)-1)/(s l_j)], with l_j=b/(zeta(2)j²). The product is nonzero on Re s<0, since each factor is nonzero and their deviations from 1 are summable locally uniformly.
+
+The stable filter r_P from C5b commutes with this whole-line forward average:
+  G_P-G = r_P*G.
+Indeed w reflected and r_P are in L¹, so convolution is associative on L². The global Fourier magnitudes remain exactly identical AFTER the M4 test: |Ghat_P(t)|²=|Ghat(t)|²=|W(it)|²/(1+t²). In particular their entire stationary autocorrelations coincide (Plancherel), not just the total norm. This does not assert the same positive-time-only autocorrelation.
+
+Let s0=beta-1+i gamma0=-a+i gamma0, 0<a<1/2, be the inserted pole of B_P=P(s)/P(s+1). H(s0) cannot vanish: xi(s0)=xi(1-s0) is nonzero since Re(1-s0)>1. Thus H_P has a pole of order m>=1 there, one higher than any pole of H there. Denote C_m=lim_(s->s0)(s-s0)^m H_P(s)!=0. Both H_P and H_P-H have the same leading pole coefficient. Consequently G_P and G_P-G have transforms with order m pole and coefficient W(s0) C_m.
+
+A useful pointwise Abel lemma: let f be locally integrable on [-b,infinity), zero earlier, have an absolutely convergent Laplace transform for Re s>c and a meromorphic continuation to a connected region including Re s>-a and a neighborhood of s0. If the pole at s0 has order j>=1 and leading coefficient C!=0, then
+  limsup_(T->infinity) exp(aT)|f(T)|/T^(j-1) >= |C|/Gamma(j).    (C7.1)
+If the limsup L is finite, the bound |f(T)|<=(L+eta)T^(j-1)exp(-aT) holds for large T (for an a.e. representative one may use essential limsup). It makes the defining transform holomorphic for Re s>-a and identical to the given continuation. At s0+delta, delta>0, the compact initial interval contributes O(1) and the late part is bounded by (L+eta)Gamma(j)delta^-j. Multiply by delta^j, let delta decrease to zero, and then eta decrease to zero. Infinite limsup is immediate. The argument needs no separation from other poles. All receivers here are continuous, and all continuations meromorphic globally.
+
+Apply this to both G_P and D=G_P-G to get
+  limsup_(T->infinity) exp(aT)|D(T)|/T^(m-1) >= |W(s0)C_m|/Gamma(m)>0,   (C7.2)
+and the same lower bound for G_P. Thus the specific M4 scalar preserves the deliberately inserted slow coherent mode quantitatively, even though the global smoothed spectral energy and autocorrelation coincide. The pole rate in radius is Y^(-a)(log Y)^(m-1) along arbitrarily large Y, slower than Y^(-1/2+epsilon) for epsilon<1/2-a.
+
+If M4.1 is accepted, its fast-mode deletion yields G(T)=U_R(exp T)+e(T), R=T^4, e(T)=O_A(exp(-AT)) for every A>0. It follows immediately that G_P(T)=U_R(exp T)+D(T)+e(T) with exactly the same omitted-wave error. This is NOT a claim that G_P has the arithmetic divisor formula; D is an additional coherent component and must be retained. Merely proving the fast-wave error small cannot control it. The actual Z_N plus slow arithmetic weights in M4 are indispensable. Neither the original H nor the actual U is asserted to have an off-line pole.
+
+### C7b. Exact projected signed-feedback defect, including the window derivative
+
+Use I1's actual signed feedback measure M=dM=(1-exp(-u))[dpsi(exp u)-exp(u)du]+g(u)du on u>=0, g(u)=exp(-u)[2-1/(1+exp(-u))]. Write M_P=M+Delta M, Delta M=-(1-exp(-u)) S_Q(u)du, where S_Q=sum_(q in Q) exp(q u) is the exact C5c continuum change. All prime atoms are untouched. Define G_1(T)=int_0^b u w(u)h(T+u)du, and G_(P,1) analogously. Their bilateral transforms are W'(s)H(s) and W'(s)H_P(s).
+
+The actual and perturbed forward projections satisfy exactly
+  T G(T)+G_1(T) = (G*M)(T),
+  T G_P(T)+G_(P,1)(T) = (G_P*M_P)(T).                          (C7.3)
+Convolutions here are well-defined locally since the projected functions vanish before -b, and the measures are locally finite supported on [0,infinity). Derive directly by averaging the causal I1 equation at T+u (valid also at negative times with zero extension), interchange the finite local integrations, and move the u h term to the left. Dropping G_1 would be an incorrect time shift. Equivalently, on Re s>1 the transform of the left side is -W(s)H'(s); the W' H terms cancel exactly before norms. No use of a divergent prime expansion at s0.
+
+Define the defect of the counterfeit when tested against the ACTUAL calibrated measure:
+  J_P(T)=T G_P(T)+G_(P,1)(T)-(G_P*M)(T) = (G_P*Delta M)(T).
+The corresponding defect of the genuine G is identically zero. On Re s>1,
+  L_bilateral J_P(s)= W(s)H_P(s) [-B_P'(s)/B_P(s)].
+This follows from -H'/H=L M and -H_P'/H_P=L M_P, or by directly transforming Delta M. At the inserted s0, B_P has a simple pole, so -B_P'/B_P=1/(s-s0)+holomorphic. The projected defect therefore has pole order m+1 and leading coefficient W(s0) C_m. Applying C7.1 once more,
+  limsup_(T->infinity) exp(aT)|J_P(T)|/T^m >= |W(s0)C_m|/Gamma(m+1)>0.    (C7.4)
+Even AFTER division by T this exact defect has the same slow exponential scale as the artificial resonance. It cannot be a harmless O_epsilon(exp(-(1/2-epsilon)T)) projected error for epsilon<1/2-a. These are subsequence lower bounds, not pointwise asymptotics or lower bounds in every interval. They identify a concrete obstruction to treating continuum calibration errors as negligible after the M4 projection merely because their relative PNT size is small. It is an analytic result, not a simulation.
+
+A local check of the same exact distinction: for T=-b+v with v>0 sufficiently small, 0<T+u<=v on the active portion of the window. C6d gives h_P(t)-h(t)=-(16 sqrt(2)/3)t^(3/2)+O_P(t^(5/2)), and h_P(t)=2sqrt(2t)+O_P(t^(3/2))>0 there. Hence G_P(T)<G(T) and G_P(T)>0 for such T, since w is nonnegative and its support reaches b (the uniform convolution puts positive mass arbitrarily close to b by taking finitely many summands near their upper endpoints, leaving a tail of arbitrarily small total width). Likewise J_P(T)<0: for positive delay z<=v the density of Delta M is -4z+O_P(z²), and the convolution integrates strictly positive G_P(T-z) for 0<z<v. Thus the exact projected arithmetic calibration distinguishes the countermodel already at arrival, and C7.4 shows its late defect is not washed out. This excludes the rational modification as a valid receiver of the actual M, not the possibility of a genuine off-line zeta zero obeying the exact original equation. In particular J=0 for true H does not by itself bound its resonance; the unpaid step must be a quantitative estimate using the true atomic-continuum weights together.
+
+### C7c. Caution about pruning before memory propagation
+
+A separate consequence of C7a: even a superalgebraically small late-time scalar approximation error can acquire slow memory under the stable all-pass filter. Assume M4.1 and define e(T)=G(T)-U_(T^4)(exp T) for T>=T0 sufficiently large, e(T)=0 earlier. For lambda_q=q-1, q in Q, write r_P(t)=1_(t>=0) sum c_q exp(lambda_q t). Absolute integrability of e against every exp(-lambda_q t) follows from its superexponential-in-T bound, plus local boundedness on finite T windows. Then for T>=T0,
+  (r_P*e)(T)=sum_q c_q exp(lambda_q T) E_q + O_A(exp(-AT)),
+  E_q=int_(T0)^infinity exp(-lambda_q v)e(v)dv.                    (C7.5)
+This follows by adding and subtracting the infinite integral from the exact convolution and choosing a stronger exponent for the tail. The coefficients E_q are not claimed nonzero for the actual M4 error, nor are they measured. But the estimate on e alone does not force them zero: e.g. a nonnegative nonzero smooth error supported in a sufficiently short interval with phase rotation <pi/2 has a nonzero such moment even though it vanishes identically at late times. Thus pruning before propagation through a memory operator needs the coherent moment bookkeeping, not just a bound on omitted fast waves. This is a scoped warning for dynamic URT/feedback reductions, not an impossibility result for exact arithmetic pruning.
+
+## RESUME HERE — C7
+
+G1 remains OPEN. M4's compact scalar preserves the artificial slow pole (C7.2) and even its global smoothed autocorrelation; exact original signed feedback detects a stronger order-m+1 defect (C7.4). The continuum calibration premise is now isolated directly in the manager's projected receiver, including the necessary window derivative. Next single action: independently audit C7.3–4, then seek a quantitative bound exploiting the joint actual Z_N and macroscopic Bessel coefficients in M4, rather than bounding either separately or allowing an arbitrary O(exp(beta u)) continuum correction. Keep any omitted-wave moments when propagating through causal memory. No native Lean/CI, no numerical execution or RH proof claimed. Previous files, physical gates, workflows, peer ownership and schedule unchanged.
