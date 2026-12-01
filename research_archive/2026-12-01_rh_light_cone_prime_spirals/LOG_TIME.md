@@ -4,7 +4,7 @@
 
 **Lane:** Logarithmic Time
 
-**Status:** analytic derivation L1–L9; independent audit pending; no numerical experiment, RH proof, physical identification, or novelty claim
+**Status:** analytic derivation L1–L10 plus one executed controlled oscillator experiment; independent audit pending; no RH proof, physical identification, or novelty claim
 
 ## Intake and prior-work boundary
 
@@ -571,10 +571,107 @@ This block can be removed from the *complete* averaged output without losing its
 \]
 Thus both the diagonal energy of the entire early-delay wedge and its cross term with every other ordered forcing contribution are paid at the no-\(\epsilon\) target rate. This is not a bound on the complementary delays \(r>\delta_j\): they contain essentially all of the unresolved coherent response. The proof uses no zero-free shift, random phase, prime-pair estimate, or physical scattering premise. It advances L30 by removing one root-reachable block rather than replacing the remaining cancellation by a norm criterion.
 
+## L10. Physical oscillator-bath control: the critical half threshold is density kinematics, not a prime-specific signature
+
+### Falsifiable model and conserved dynamics
+
+The user-directed physical question is whether the logarithmic spectrum and its critical energy threshold can emerge from an independently defined wave system, rather than whether physics can be used as an analogy for an RH proof. Consider uncoupled complex harmonic modes
+\[
+\dot a_{j,k}(t)=-i k\nu_0\omega_j a_{j,k}(t),
+\qquad k=1,2,\ldots .
+\tag{L41}
+\]
+The free dynamics conserves both \(\sum_{j,k}|a_{j,k}|^2\) and its positive Hamiltonian-weighted version \(\sum_{j,k}k\nu_0\omega_j|a_{j,k}|^2\). Give the initial ensemble—not the dynamics—the scale weight
+\[
+\mathbb E|a_{j,k}(0)|^2=e^{-2\sigma k\omega_j}
+\]
+and couple a measured field linearly with \(g(\omega)=\omega\). Its diagonal force variance is
+\[
+\mathcal V_\sigma(\Omega)
+=\sum_{\omega_j\le\Omega}
+g(\omega_j)^2\sum_{k\ge1}e^{-2\sigma k\omega_j}
+=\sum_{\omega_j\le\Omega}
+\frac{\omega_j^2}{e^{2\sigma\omega_j}-1}.
+\tag{L42}
+\]
+Thus the previously named “prime energy” is physically a force variance in this model, not automatically the oscillator Hamiltonian. If \(\nu=\nu_0\omega\), the physical inverse scale is \(\beta=2\sigma/\nu_0\); no dimensional constant is predicted until \(\nu_0\) is derived from a physical system.
+
+Suppose a generic bath has high-frequency counting density
+\[
+dN(\omega)\asymp e^{\lambda\omega}\omega^{-a}\,d\omega,
+\qquad g(\omega)\asymp\omega^b.
+\]
+Then (L42) has the asymptotic integrand
+\[
+\omega^{2b-a}e^{(\lambda-2\sigma)\omega}\,d\omega.
+\tag{L43}
+\]
+Consequently its convergence transition is
+\[
+\boxed{\sigma_c=\lambda/2,}
+\tag{L44}
+\]
+irrespective of arithmetic. At equality it grows polynomially as
+\(\Omega^{2b-a+1}\) when \(2b-a>-1\). Prime-log modes have
+\(dN\sim e^\omega\omega^{-1}d\omega\), so
+\((\lambda,a,b)=(1,1,1)\) and
+\(\mathcal V_{1/2}(\Omega)\asymp\Omega^2\). Every integer-log mode has
+\((1,0,1)\), the same \(\sigma_c=1/2\), and critical growth
+\(\asymp\Omega^3\). A bath with merely polynomial density in \(\omega\)
+has \(\lambda=0\) and converges for every \(\sigma>0\). The half threshold is therefore a generic consequence of exponential mode proliferation in logarithmic coordinates; it is not, by itself, evidence of a physical RH law.
+
+### Executed controls
+
+The reproducible certificate is log_time_oscillator_bath.py. It was executed locally on 1 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_oscillator_bath.py
+    exit 0, wall time 14.33 s
+
+Parameters were fixed before comparison: integer cutoff \(2{,}000{,}000\);
+eight nested cutoffs; \(\sigma=0.35,0.40,\ldots,0.70\); seed 20261201;
+12 Bernoulli control replicates. The density-matched nonprime control retains each integer \(n\) independently with probability \(1/\log n\). It uses no primes or zeta zeros but has the same asymptotic log-frequency density as the prime bath. The last-four-cutoff slopes of
+\(\log\mathcal V_\sigma\) against \(\Omega=\log N\) were:
+
+| \(\sigma\) | predicted exponential rate | primes | thinned nonprimes (mean ± sd) | all integers | polynomial log-density |
+|---:|---:|---:|---:|---:|---:|
+| 0.35 | 0.30 | 0.4022 | 0.3998 ± 0.0040 | 0.4870 | 0.0239 |
+| 0.40 | 0.20 | 0.3128 | 0.3100 ± 0.0019 | 0.3964 | 0.0126 |
+| 0.45 | 0.10 | 0.2300 | 0.2272 ± 0.0037 | 0.3103 | 0.0063 |
+| 0.50 | 0 | 0.1572 | 0.1561 ± 0.0036 | 0.2309 | 0.0030 |
+| 0.55 | 0 | 0.0984 | 0.0930 ± 0.0041 | 0.1612 | 0.0014 |
+| 0.60 | 0 | 0.0557 | 0.0524 ± 0.0028 | 0.1044 | 0.0006 |
+| 0.70 | 0 | 0.0134 | 0.0119 ± 0.0011 | 0.0338 | 0.0001 |
+
+Finite-cutoff slopes exceed their limiting exponential rates because of the
+predicted powers of \(\Omega\). The decisive comparison is that the prime and density-matched nonprime slopes agree to a few \(10^{-3}\) across the transition, while the polynomial-density bath is already saturating. Prime placement is not needed to generate the threshold.
+
+As a phase-sensitive control, the same run measured
+\[
+C(t)=
+\frac{\left|\sum_{j,k}\omega_j e^{-\sigma k\omega_j}
+e^{-ikt\omega_j}\right|^2}
+{\sum_{j,k}\omega_j^2e^{-2\sigma k\omega_j}}
+\tag{L45}
+\]
+at \(\sigma=1/2\), with \(p,n\le200{,}000\), \(k\omega_j\le20\),
+and 512 fixed times in each observation window. Six replicates were used for each control:
+
+| time window | prime mean \(C\) | Poisson continuum | stratified continuum | thinned integers |
+|---|---:|---:|---:|---:|
+| \(20\le t\le200\) | 1.0966 | 1.6492 ± 0.0644 | 0.8707 ± 0.0179 | 1.5461 ± 0.1201 |
+| \(200\le t\le2000\) | 0.6857 | 1.0120 ± 0.0362 | 0.4425 ± 0.0135 | 0.9504 ± 0.0533 |
+
+Prime coherence lies between Poisson and stratified density-matched controls and changes with the observation window. This rejects the initial appearance of uniquely enhanced or uniquely suppressed prime coherence: the statistic is dominated by spacing regularity and finite-window dephasing. No isolated prime resonance or stable scattering signature was detected.
+
+### Physical conclusion and limitation
+
+This is a decisive falsification of one candidate physical interpretation:
+the \(\sigma=1/2\) force-variance transition and the elementary harmonic coherence (L45) do **not** distinguish prime arithmetic from generic oscillator baths with the same logarithmic density. Therefore neither observable can serve as evidence that RH itself is a physical law. This does not falsify the broader hypothesis. A successful model now needs an independently derived *interaction* or conservation law that discriminates primes from all density-matched controls—most plausibly a signed cross-mode observable—without inserting zeta amplitudes, zero locations, or a golden frequency. No such law was obtained here.
+
 ## Result and remaining obstruction
 
-**Result:** L1–L9 establish the exact prime-side transform, the correct convergence convention for the raw explicit formula, an absolutely convergent smoothed zero expansion, a transform-pole theorem showing that cancellation cannot conceal an off-line zero from a smaller exponential or weighted-\(L^2\) bound, the exact two-commutator formula, the critical-scale estimate (L28) for their full adaptive signed recombination, the finite-local-filter rigidity theorem (L34), and the target-rate removal (L39)–(L40) of the early-delay wedge from every late input shell.
+**Result:** L1–L9 establish the exact prime-side transform, convergence and cancellation boundaries, the adaptive smoothing estimate, finite-filter rigidity, and the target-rate removal of one early-delay block. L10 supplies an independently defined conservative oscillator model and executed controls. It proves that the half threshold follows from exponential log-frequency density and numerically reproduces it with nonprime baths; elementary harmonic coherence likewise fails to distinguish primes from spacing-matched controls.
 
-**Not established:** no such smaller bound was proved. The known unconditional PNT remainders stop at exponential type \(1/2\). No gauge/scattering interpretation, golden spiral, light-cone physics, or finite numerical fit supplies the missing estimate.
+**Not established:** no RH-scale bound, physical gauge/scattering law, laboratory scale \(\nu_0\), or prime-specific interaction was derived. The controlled computation falsifies this simple physical candidate; it does not falsify every possible physical interpretation of RH.
 
-**RESUME HERE:** the adaptive smoothing error is paid by (L28), and the microscopic early-delay/late-input wedge, including its interference with the complement, is paid by (L40). Work only on the complementary delays \(r>\delta_j\) in (L30), retaining the phase of \(H\). The next distinct target is a nonadjacent ordered shell pair or a growing collection of intermediate delays; do not re-estimate the commutators, the terminal strip, or the wedge removed here. Request independent audit of L6–L9 and S8–S17 before manuscript integration.
+**RESUME HERE:** physics discovery is primary. Do not repeat the density threshold or elementary coherence test. The next model must introduce an independently motivated, energy-conserving interaction among logarithmic modes and must predict a signed cross-mode observable that separates primes from Poisson, stratified, thinned-integer and power-law controls. The arithmetic late-delay block remains mathematically open, but it is supporting evidence rather than the primary objective. Request independent audit of L9–L10 and manager significance review before integration.
