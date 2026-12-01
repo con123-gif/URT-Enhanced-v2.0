@@ -3,6 +3,14 @@
 The continuity record for every agent session. Rules are in `RESEARCH_PROTOCOL.md`; the entry point
 is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 
+### 2026-12-01 12:40 UTC — Claude — Gate E (thermodynamics; Q164) — the hidden transfer has no thermalising channel
+- Task: Q164 [derive], the "Next" of the 2026-11-24 H64/clock Markov entry (top log entry). The scheduled prompt names that "Next" as the default task. It sits on the moving/gravity-thermodynamics frontier, not on the legacy ACTIVE PROBLEM A, so it duplicates no attempt there. Latest orchestrator verdict PASS (run 46637696409, `f239fe9`), so no repair was due. Reading adopted, with nobody to ask: "declared trace-preserving channel" means a CPTP map on the hidden 4_3⊕4_5 carrier, or a (sub)stochastic face matrix, whose Kraus operator or matrix is the original T, B or A0, at the normalisation the archive declares. Prior-work ledger: the 2026-10-27 dephasing completion and the 2026-10-13 two-outcome instrument already exist; both are audited here.
+- Result: OBSTRUCTION + NON-UNIQUENESS — CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+- Statement: (C) 1ᵀP = 1ᵀK = 0 exactly, so T, B and A0 have zero face-basis column sums. None of them is (sub)stochastic. (A) Every CPTP map with Kraus operator B = P3+ΔP5 and the KMS state (P3+Δ²P5)/(4(1+Δ²)) stationary conserves the 4_3/4_5 populations for every input. So KMS is never an attractor: D(Φⁿx‖KMS) ≥ binary KL(p5‖Δ²/(1+Δ²)) > 0. (B) ‖A0‖ = π/e > 1. Normalised, every completion gives Tr P5 Φ(KMS) ≥ sin²θ/(1+Δ²) > Δ²/(1+Δ²), so no completion keeps KMS stationary. (D) For the rescaled 2026-10-13 instrument c = (1+Δ²)^{-1/2}, the native-J completions {cB, √t c(JP5+ΔJP3), √(1−t) c(ΔP3+P5)} keep KMS stationary for every relaxation rate t ∈ [0,1]; the archived instrument is t = 0. (E) Every declared channel is unital (2026-10-27 dephasing, 2026-10-13 instrument, Ad U_θ), so no combination of them has KMS as unique attractor.
+- Evidence: `research.hidden_transfer_channel_audit` (`research_archive/2026-12-01_hidden_transfer_channel_audit/`). Projector algebra is exact in Fraction; Δ ∈ (0,1/100), sin²θ > 1/4 and π/e > 1 are rational enclosures; channel statements are checked on the native 20×20 operators. Ran in the Claude sandbox, exit 0 in under 1 s. CI pending at commit time (the run triggered by this push).
+- Dead ends: Reading T, B or A0 as Markov matrices (zero column sums). Normalising B or A0 to obtain KMS relaxation (A, B). Composing the declared channels (all unital). Choosing t by hand would be the invented reset/Doob normalisation the 2026-11-24 entry ruled out.
+- Next step: Q165 [derive]. Push the archived Q124a 444×Q96 heat-bath Kraus map (dt = 1/13, as declared) through the Q101 face source onto the hidden 4_3⊕4_5 carrier. Decide whether the induced hidden channel is non-unital and whether its stationary state is the Δ² KMS state, i.e. whether native dynamics fixes t of (D).
+
 ### 2026-11-24 — Gravity/fluids bot — H64 Markov theorem and golden-clock probability obstruction
 - Task: Determine whether the already-declared native history/clock operators supply a probability-preserving generator and genuine relative-entropy law.
 - Result: THEOREM plus THERMODYNAMIC OBSTRUCTION — CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
@@ -117,6 +125,8 @@ is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 - Next: Resolve CI test; then native Q96/v61 and actual 3D fluid/metric interfaces without fabricated parameters.
 
 ## Queue
+- [x] Q164 [derive] (E) audit original hidden transfer T=P3+Δ²P5, B=P3+ΔP5 and rotating A0 for a declared trace-preserving channel — Claude 2026-12-01: OBSTRUCTION + NON-UNIQUENESS (log "the hidden transfer has no thermalising channel").
+- [ ] Q165 [derive] (E) push the archived Q124a 444×Q96 heat-bath Kraus map (dt=1/13) through the Q101 face source to the hidden 4_3⊕4_5 carrier; decide non-unitality and whether its stationary state is the Δ² KMS state (fixes t of Q164 D?).
 - [ ] Q161eo [compute] (Q161cl) test original H64/24/Q96 source-current-weighted gauge-invariant inversion-odd charged plaquette observable; Q161da OPEN.
 - [x] Q161eg [compute] (Q161cl) exact original Q124/Q125 four-history signed volume minors — GPT 2026-11-23 THEOREM (internal); Q161du OPEN.
 

@@ -3237,6 +3237,15 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-11-24_h64_clock_markov_obstruction/H64_CLOCK_MARKOV_OBSTRUCTION_CERT.py"
 timeout = 30
 
+[[check]]
+# Claude 2026-12-01: hidden transfer T=P3+Delta^2 P5 / B / rotating A0 channel audit (Q164).
+id = "research.hidden_transfer_channel_audit"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_hidden_transfer_channel_audit/HIDDEN_TRANSFER_CHANNEL_CERT.py"
+timeout = 60
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
