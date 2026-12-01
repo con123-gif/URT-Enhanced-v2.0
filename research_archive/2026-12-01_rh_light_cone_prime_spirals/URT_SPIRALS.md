@@ -74,3 +74,50 @@ Failed/retired shortcut for this model: a lower bound on nonzero |log(r/s)| does
 
 ## RESUME HERE (supersedes first cycle resume)
 Weighted mixed discrete Euler intensity now has a simultaneous growing-cutoff theorem U4, using actual reduced rational denominators, with the same result for nongolden irrational controls. Single next action: determine whether the exceptional alias term B_b(N) can be effectively bounded using the arithmetic coefficients of the *signed* prime-forcing/echo interface I1, rather than increasing the positive Euler-product cutoff for its own sake. Keep the sign structure and the actual kernel; if a transfer fails, give the precise reason. Integration must audit before use; no old or peer file changes.
+
+
+## Cycle 3 — 2026-12-01: exact URT geometric phase-filter obstruction on the signed echo (U5)
+
+Status: analytical falsification of a specified navigation/filter mechanism; independent audit pending. No RH proof or numerical/CI receipt claimed. Root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager M3 BOARD c55a1461494105c544e0d5850dfa3a6c0ef0eae2, prior U4 31a95a27e8695343e926e60cdd56345ac1beba62, C2 25fb19da05c2f663ab73dde13131d3d24ea7bcf9, S8–S10 8fcffb3976ce3136505401cd759c97c932b81, I1/I2 586eeadae509eb834f3b5cdd0c851b4d07623205 and Z1/Z2 329db348c1c9ae87e37e0dddceccbb7f9eaa6d62 inspected. M3's handoff supersedes U4's cutoff work: test actual signed averaged receiver, no more positive Euler intensity expansion. Prior recovered conversation summaries are in cycles 1–2; original raw experiment receipts not recovered. All old work and peer files unchanged.
+
+### U5a. Exact geometric spiral filter cannot remove any shifted zeta resonance
+
+Use the actual real signed echo h(T)=sum_(n<=exp T) totient(n)/n K(T-log n), extended by zero for T<0. Use audited Z1/Z2: h belongs to L²(R) and its Laplace transform H(s)=xi(s)/[(s+1)xi(s+1)] in Re s>0 (initial identity Re s>1). Each nontrivial zero rho gives a genuine pole at s0=rho-1 in -1<Re s0<0, of the same multiplicity. These facts do not assume RH.
+
+Take R=pi/e>1, delta=log R, theta=2pi/phi², and z=R^a exp(i theta), where a=0 tests the normalized phase and a=1 the original radial growth. For each fixed integer m>=2 define the future geometric phase filter
+    F_m(T)=sum_(j=0)^(m-1) z^j h(T+j delta).
+This is a proposed linear superposition of the actual signed arithmetic receivers at URT-related radii exp(T) R^j. It is not an axiom connecting URT to zeta, and a shifted echo uses its actual activation cutoff, not a frozen prime set. Compare arbitrary real theta (in particular sqrt(2)-1 times 2pi and zero); no randomness. The direction of rotation is immaterial.
+
+For Re s>0 its one-sided Laplace transform is exactly
+    L_+ F_m(s)=P_m(z exp(delta s)) H(s)-B_m(s),
+    P_m(w)=sum_(j=0)^(m-1) w^j,
+    B_m(s)=sum_(j=0)^(m-1) z^j exp(j delta s) int_0^(j delta) exp(-su) h(u) du.
+Every B_m term is entire (compact integration of a continuous function). This boundary term cannot cancel a pole. The only roots of P_m are nonidentity mth roots of unity. Thus its zero set after composition has real part -a. For a=0 or 1 this is outside the open strip of shifted nontrivial zeros. At s0=rho-1, put r=|z exp(delta s0)|=R^(a+Re rho-1). Then
+    |P_m(z exp(delta s0))| >= |1-r^m|/(1+r)>0.
+If H has leading Laurent coefficient c_(rho) at a pole of any multiplicity, the filtered leading coefficient is P_m(z exp(delta s0)) c_(rho). Every genuine shifted zeta pole therefore survives with unchanged order. The lower bound is independent of theta, including golden, nongolden irrational and rational controls. No finite averaging of this geometric form can annihilate any of those resonances; this is about the signed receiver, not positive Euler-product intensity. It does not rule out general arithmetic-dependent nonlinear interactions or arbitrary nongeometric coefficient choices.
+
+### U5b. Quantitative inversion on the real late-time receiver, with no zero-location assumption
+
+Let U f(T)=z f(T+delta), so (I-U)F_m=(I-U^m)h exactly in L²(R). Write N_f(x)=||f||_(L²([x,infty))). If N_h(T)<=C exp(-beta T) for T>=0 then N_F(T)<= C exp(-beta T) sum_(j=0)^(m-1)|z|^j exp(-beta j delta). The reverse bound follows directly on the actual time-domain signal, not from a claim that meromorphic continuation alone bounds tails.
+
+Suppose N_F(T)<=C exp(-beta T) for T>=0 with 0<beta<1. Since F_m belongs to L²(R), increase C to cover its whole norm; then this bound holds for all real T (for T<0 its right side is >=C).
+
+* Normalized phase a=0: iterate h=(I-U)F_m+U^m h. The remainder U^(Lm)h tends to zero in L²([T,infty)) as L->infty, by h in L² and the future shifts. The series for the other terms converges by Minkowski with the assumed bound. Consequently
+    N_h(T) <= C exp(-beta T) (1+exp(-beta delta))/(1-exp(-beta m delta)).
+  This direction actually holds for all beta>0.
+* Original growth a=1: iterate h=U^(-m)h-U^(-m)(I-U)F_m. This is legitimate on the full real line with h zero on negative times; F_m may be nonzero on [-(m-1)delta,0), and is zero earlier. The remainder U^(-Lm)h has global L² norm R^(-Lm)||h||_2 ->0. The coefficient of each past-shift block is summable after weighting by exp(beta T) because |z|=R and beta<1. Explicitly
+    N_h(T) <= C exp(-beta T) [1+R exp(-beta delta)] / [R^(m(1-beta))-1].
+  This is obtained by summing for l>=1 the norm of U^(-lm)(I-U)F_m, bounded by C exp(-beta T) R^(-lm(1-beta))[1+R^(1-beta)].
+
+Hence a proof of the critical-scale tail upper bound for the URT-filtered signal would already have to pay the original coherent level. In particular beta=(1-epsilon)/2 for 0<epsilon<1 is within both inversion regimes. This is a bounded quantitative inverse of a particular candidate search transformation, not proposed as a new proof route or an extra RH criterion. It establishes precisely why geometric phase cancellation alone does not pay G1.
+
+### U5c. Apply to the actual signed mesoscopically resolved forcing (S9), preserving the paid error
+
+Conditional only on acceptance of peer S9's analytical approximation, no RH assumption: for t>=4 let m_t denote its explicit adaptive signed density (distinct from the integer filter length m), and g_t(v)=(h*m_t)(v)/v on [t,2t]. S9 gives ||h-g_t||_(L²([t,2t])) <= C exp(-t/2) with uniform C. At base window [T,2T], define
+    G_(m,T)(v)=sum_(j=0)^(m-1) z^j g_(T+j delta)(v+j delta).
+Each shifted evaluation interval [T+j delta,2T+j delta] is contained in its respective S9 window. The actual signed forcing and continuum remain together inside each convolution. No averaging of their absolute values is substituted. Minkowski now gives
+    ||F_m-G_(m,T)||_(L²([T,2T])) <= C exp(-T/2) sum_(j=0)^(m-1) R^((a-1/2)j).
+For fixed m this is already the paid critical-scale error. If one could prove the unpaid bound ||G_(m,T)||²=O_epsilon(exp(-(1-epsilon)T)) for all sufficiently large T and a fixed m, dyadic summation would give that bound on N_F(T)², and U5b transfers it to the full h. But the coherent resonances cannot be removed by the geometric phase filter: U5a identifies them exactly, and U5b controls the inverse without assuming RH. Thus the useful part of S9 (signed adaptive smoothing) survives this comparison, while URT rotation supplies no shortcut at the remaining level step. S9 is not promoted before independent audit. Neither the radial growth pi/e nor the golden angle is selected by this obstruction: the same proofs hold with any R>1 and any theta. No fit, physical scattering law or novelty claim.
+
+## RESUME HERE — cycle 3
+U5 rules out a specific mechanism: finite geometric URT superposition, normalized or with original radial growth, cannot suppress any shifted zeta pole and cannot improve the exponential tail order. No arbitrary nonlinear URT heuristic has been ruled out. Do not repeat this geometric filter or U4's positive intensity cutoff. Next single action: investigate an arithmetic-dependent, nongeometric weighting of the actual S9 signed shell receiver, retaining the numerator-pole cancellation in I1, and seek a concrete late-window estimate for a selected cross-shell pair or a precise obstruction. Coordinate with SPIRAL_INTERACTIONS owner (who owns unweighted cross-shell Gram) and do not change peer files. G1 remains OPEN; no external physical claim, old project edit, workflow change or schedule change.
