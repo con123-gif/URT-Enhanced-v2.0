@@ -215,3 +215,50 @@ Taking L=T and R=exp(T) pays the long-delay wide-resonance block at O((1+T)^4 ex
 
 ### RESUME HERE (S4)
 G1 OPEN. S4.2 cancels the joint growing numerator feedback before norms; S4.5 pays all high-height feedback and S4.6 pays the long-delay wide retained block, independently of RH. Ask independent audit to check the boundary derivative, exact signed conversion and cutoff-uniform bounds. Next action: estimate the remaining short/moderate bilateral block together with the narrow-factor/own-pole contributions using the arithmetic coherent receiver M4, without assuming wide poles, and determine whether the paid vector feedback actually helps the root energy estimate. No change to shared board, peer files, old project, schedules, gates or workflows.
+
+
+## S5 — 2026-12-01: polynomial-height scattering truncation of the actual Gevrey-smoothed arithmetic receiver
+
+Status: analytic derivation, independent audit pending, G1 OPEN. Read AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M5 41975ae864700f5be8a52911d28f8192afbbc001, OBLIGATIONS v4 8c0c5643de728703fae133331daff68475b7fde1, ARITHMETIC_SPECTRUM A7 142793f09e0f08e9e9afc2c7f72459d921b68d5e and S1–S4 (prior scattering blob 3a5a51403038d9373eb9641bb8c655cf588db374). Earlier raw conversation receipts not newly recovered; user-supplied recovered equations and S1 provenance preserved. M4/A7 accepted per integration ledger. New delta: S2's exponential resonance-height cutoff can be replaced by a polynomial height for the *actual* M4 smoothed receiver, with an exponentially small stored-energy remainder. This is distinct from M4's cutoff in rational Bessel frequencies, A4-M.4b's scalar zero-free contour, and S4's feedback truncation. It pays an actual subset of smoothed resonance states, not just high Fourier frequencies. No numerical test, CI/native execution, physical interpretation or originality-in-literature claim.
+
+### S5a. Exact signed receiver in the same scattering states
+
+Use S1/S2 conventions, z_j=a_j+i gamma_j (0<a_j<1), ordered by height with full orbits at cutoff R, F_R finite all-pass product and C_R=B/F_R. Let g(t)=exp(-t) for t>=0, zero otherwise. Let w be the EXACT M4 density, supported [0,L], L=log 2, W(s)=int w(u)exp(su)du. For any function f on the real axis write Mf(t)=int w(u) f(t+u)du. This bounded operator on L² commutes with all Fourier multipliers in S1–S4. Define v=Mh, g_w=Mg, c_R,w=M U_(C_R)g, and p_j,w=Mp_j using S3.1's corrected states. For t>=0, v(t)=U(exp t) is precisely the accepted M4/A7 scalar, and g_w(t)=W(-1)exp(-t). On the negative axis there is finite prehistory on [-L,0]; it must NOT be discarded in a bilateral transform.
+
+The differential storage identity in S2 applies unchanged to the smoothed inputs and states: convolution commutes with M, and integrating its derivative from T to infinity gives the exact finite identity
+  E_v(T)=sum_(j in J_R)|p_j,w(T)|² + E_(c_R,w)(T),       (S5.1)
+where E_f(T)=int_T^infty |f(t)|²dt, J_R contains all |gamma_j|<=R. S2.1 and boundedness of M show c_R,w -> g_w in L²; hence the full state expansion is E_v(T)=W(-1)² exp(-2T)/2+sum_j |p_j,w(T)|² for T>=0. In particular, the omitted smoothed state energy is bounded by E_(c_R,w)(T), not inferred from boundary Fourier rejection alone.
+
+Equivalently each actual state is
+  p_j,w(T)=-int_0^infty U(exp(T+u)) conj(phi_j(u))du.       (S5.2)
+This follows from S2's shifted orthogonal projection and Fubini (compact w, L² translations, unit-norm phi_j). For T>=0 insert the exact A7 formula U(Y)=W(-1)/(rY)+sum_d mu(d)V(d/Y)/d, r=3/pi, into this same integral. The explicit reference contributes -W(-1)exp(-T) conj(Phi_j(1))/r. Bessel's inequality for the S2 orthonormal states bounds the squared norm of the entire reference vector by W(-1)² exp(-2T)/(2r²), including any retained subset. The residual is the projection of the ACTUAL signed null-subtracted arithmetic receiver. No interchange with an unbounded unsigned divisor sum is required: use its pointwise finite sum as a single L² function (equal to v minus the reference). This is not a new standalone Moebius problem.
+
+### S5b. Pay high scattering factors after smoothing with a finite contour, without a zero strip
+
+For R>=4 use the rectangle -2<=Re s<=0, |Im s|<=R/2. Every omitted z_j and reflected pole -conj z_j lies outside it by height alone, regardless of widths. The high product C_R is analytic and nonzero in a neighborhood of this rectangle by S2's symmetric Hadamard product (or locally normal conjugate-pair products). Its logarithmic derivative satisfies
+  |C_R'(s)/C_R(s)| <= sum_(|gamma_j|>R) 2a_j/(|s-z_j| |s+conj z_j|)
+                    <= 8 sum_(|gamma_j|>R) 1/gamma_j²
+                    <= C log(2+R)/R.                       (S5.3)
+The last bound uses only classical Riemann–von Mangoldt N(H)=O(H log(2+H)) by dyadic summation. Reference: Titchmarsh, The Theory of the Riemann Zeta-function, 2nd ed., Thm 9.4; Hasanalizade, Shen, Wong, Counting zeros of the Riemann zeta function, J. Number Theory 235 (2022), 219–241, DOI 10.1016/j.jnt.2021.06.032. On the imaginary edge |C_R|=1. Integrating the logarithmic derivative along a horizontal segment of length at most 2 gives |C_R(s)|<=exp(C log(2+R)/R)<=C_0 uniformly on the whole rectangle. No lower bound on the a_j, zero density beyond the elementary count, or estimates on xi near its low zeros. Multiplicities retained.
+
+The M4 window is an infinite convolution of uniform laws on intervals of lengths l_k=L/(zeta(2) k²). On Re s<=0, each factor of W has modulus <=1 by its probability integral; also |(exp(s l_k)-1)/(s l_k)|<=2/(|Im s| l_k). Thus each k<=floor(sqrt(L |Im s|/(4 zeta(2)))) has modulus <=1/2. By the product,
+  |W(s)| <= C exp(-c sqrt(|Im s|)), Re s<=0,               (S5.4)
+with fixed positive constants, no tuning to zeros. This bound also proves absolute inverse Fourier convergence of C_R(it)W(it)/(1+it).
+
+Now c_R,w is the bilateral inverse transform of C_R(s)W(s)/(s+1) on the imaginary axis. Split at |Im s|=R/2. The omitted Fourier part has GLOBAL L² norm <=C exp(-c_1 sqrt R) by Plancherel, |C_R(it)|=1 and S5.4 (polynomial factors absorb into smaller c_1). For the central finite integral, shift exactly to Re s=-2 through the above rectangle. The only pole inside is s=-1, with residue C_R(-1) W(-1) exp(-t) after multiplying by exp(st). The vertical integral on Re s=-2 is bounded pointwise for t>=0 by C exp(-2t), since S5.3–4 give an integrable majorant C exp(-c sqrt|u|)/|-1+iu| independent of R. Each horizontal integral is bounded by
+  C R^(-1) exp(-c_2 sqrt R) int_(-2)^0 exp(xt)dx
+  <= C exp(-c_2 sqrt R)/(1+t), t>=0.
+This last time-dependent factor is essential: a uniform pointwise error alone cannot be integrated over an infinite future tail. All shifts are finite and no pole of C_R is crossed, even if it has arbitrarily small damping. Taking L² on [T,infty), triangle inequality yields the uniform estimate
+  ||c_R,w - C_R(-1) W(-1) exp(-.)||_(L²[T,infty))
+       <= C (exp(-2T)+exp(-c_3 sqrt R)), T>=0.
+Consequently
+  E_(c_R,w)(T) <= C (exp(-2T)+exp(-c_4 sqrt R)).          (S5.5)
+
+### S5c. Quantified reduction and its limit
+
+Take R=K(1+T)² with a fixed sufficiently large K depending only on the proved constant c_4 in S5.5 (not a fitted parameter), or take R=(1+T)^4 for all sufficiently large T without choosing K. Then
+  0<= E_v(T)-sum_(|gamma_j|<=R)|p_j,w(T)|² <= C exp(-2T). (S5.6)
+The polynomial-height choice leaves O((1+T)² log(2+T)) states by zero counting, compared to the exponential cutoff used for the unsmoothed output in S2.5. This is an unconditional mathematical compression of the actual smoothed resonance-energy receiver, with error even below the RH target scale, independent of the widths. It is NOT a computational complexity result, nor a polynomial cutoff for the unsmoothed echo h. All possible low-height narrow poles remain. M4 W is nonzero at all poles off the imaginary axis, so smoothing cannot hide any fixed hypothetical off-line pole as T increases. S5.2 specifies the signed A7 projection including the exact reference. The remaining term in that projection must still cancel globally; the short/moderate bilateral feedback and narrow own-pole contributions for retained states have NOT been paid. No inference from spectral threshold 1/4, no arbitrary approximation to zeta or physical assumption. The finite contour and M4 smoothing pay the high-factor stored-energy block jointly, not the low-state feedback. This is a new useful route within G1, not an independent criterion queue.
+
+### RESUME HERE (S5)
+G1 OPEN. Ask independent audit for S5.1–6, in particular finite prehistory, high-factor logarithmic derivative and horizontal L² error. Single next action: use S5.2's actual compact V and the polynomial-height retained projection to estimate the joint short/moderate and narrow own-pole feedback; do not assume a uniform pole width or independent template cancellation (M5.1 rules out paying fixed families separately). No edits to shared board, other owners, prior research, workflows, gates or schedule.
