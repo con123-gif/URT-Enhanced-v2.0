@@ -1,6 +1,23 @@
 {
   "version": 1,
-  "tasks": {},
+  "tasks": {
+    "gateway-live-smoke-20261201": {
+      "project": "infrastructure",
+      "target": "Verify live GitHub gateway write-back using a non-force commit and exact readback",
+      "acceptance": "Commit state to pilot branch, then retrieve it by immutable commit and current branch",
+      "status": "active",
+      "worker": "chatgpt-gateway-audit"
+    }
+  },
   "inbox": {},
-  "checkpoints": {}
+  "checkpoints": {
+    "chatgpt-gateway-audit": [
+      {
+        "task": "gateway-live-smoke-20261201",
+        "result": "Five local reliability tests passed; live connector writeback awaits readback.",
+        "evidence": "3521d368f5f7944dd24cf7af51935c8b3ae352be:research_memory/GATEWAY_RELIABILITY_RECEIPT.md",
+        "next_step": "Read state at committed GitHub ref and compare to proposed state."
+      }
+    ]
+  }
 }
