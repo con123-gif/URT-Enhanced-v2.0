@@ -29,3 +29,48 @@ External theorem used: Gelfond–Schneider (complex form, any power value), stat
 
 ## RESUME HERE
 U1 rejects the naive global Lorentz boost and golden rescaling as arithmetic symmetries. U2/U3 give exact finite-cutoff phase averaging but no rate uniform in high characters. Single next question: derive a weighted finite-N mixed Euler-product bound retaining the actual denominators |sin((2pi b alpha-log R)/2)| and the multiplicative coefficients, and determine whether any nontrivial cutoff/time regime at sigma=1/2 survives. Compare a non-golden irrational angle under the same assumptions. Keep a genuinely evolving phase coupling separate from the prescribed-rotation model; no appeal to URT as a theorem premise. Send only audited results to integration. No peer files or protected workflows modified.
+
+
+## Cycle 2 — 2026-12-01: weighted discrete phase cancellation with a growing prime cutoff (U4)
+
+Status: analytic derivation, independently checkable below; independent audit pending. No numerical or CI execution, no RH proof, no claim of literature novelty. Preflight read root AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, current BOARD.md 809fdef2bc5a986ea7bffa681c156f68173a9b8a (M2 handoff), prior owned report e9b238bf01d394a4e2bc670b0fe2f655333ecb59, ARITHMETIC_SPECTRUM.md d35fcc2b56abcd48960d7e37536bce26382a6426 and SPIRAL_INTERACTIONS.md 9d03488b621bdc0cf6fc84fcbd94f5e4dda44e71. Peer continuous windows and centered prime counts are distinct from this discrete Euler product; no peer results assumed. Prior full historical experiment receipts still not recovered. Old project, peer files and protected workflows unchanged.
+
+### U4a. Exact denominator grouping and weights
+
+Let P_y={primes <=y}, S_y={positive integers with all prime factors in P_y}, and sigma=1/2. At integer spectral samples k let F_y(k)=prod_(p<=y)(1-p^(-1/2) exp(-ik log p))^(-1), D_y=prod_(p<=y)(1-1/p)^(-1). Let alpha be a fixed real algebraic irrational (golden 1/phi² or nongolden sqrt(2)-1), b a fixed integer, and U_k=exp(2pi i alpha k). Define A_N(theta)=N^(-1) sum_(k=0)^(N-1) exp(ik theta). For finite y the Euler and double Euler expansions are absolutely convergent. Writing m=dr,n=ds, gcd(r,s)=1, gives the exact cancellation of the common factor d:
+ 
+Q_b(N,y):= (1/(N D_y)) sum_(k=0)^(N-1) U_k^b |F_y(k)|²
+ = sum_(r,s in S_y, gcd(r,s)=1) (rs)^(-1/2) A_N(2pi b alpha-log(r/s)). (U4a)
+
+The diagonal r=s=1 supplies exactly 1 for b=0. Otherwise all characters are nonresonant by U2. In detail, a resonance requires r/s=exp(2pi(b alpha-l)), l integer. For nonzero algebraic c=b alpha-l, exp(2pi c) is a value of (-1)^(-2ic), transcendental by Gelfond-Schneider (complex exponent theorem, any power value); for c=0 the only possibility for irrational alpha is b=l=0 and r=s=1. Thus rational coincidences are excluded, but quantitative irrationality bounds are NOT assumed. Source for theorem: https://en.wikipedia.org/wiki/Gelfond%E2%80%93Schneider_theorem (complex form explicitly stated; theorem also formalized by Karatarakis and Wiedijk, https://arxiv.org/abs/2603.24823). 
+
+### U4b. Uniform control of all but the closest alias in each cell
+
+Take integer M>=2, truncate r,s<=M and remove the exact diagonal if b=0. The omitted absolute weight (using |A_N|<=1 and dropping gcd) is at most
+2 M^(-delta) prod_(p<=y)(1-p^(-(1/2-delta)))^(-2)
+for every fixed 0<delta<1/2. Indeed 1_(r>M)<= (r/M)^delta, and the unshifted product is at most the shifted product. For a=1/2-delta, -log(1-p^-a)<=C_a p^-a for p>=2; comparison with all integers gives a bound 2 M^(-delta) exp(C_delta y^(1/2+delta)). 
+
+Partition log(r/s) into cells of width 2pi centered at c_l=2pi(b alpha-l), l integer, assigning shared endpoints once. Let d=|log(r/s)-c_l|<=pi. The exact geometric sum satisfies |A_N|<=min(1,pi/(N d)) for d>0, since sin(d/2)>=d/pi; at d=0 use 1. Distinct reduced fractions r/s,r'/s' with r,s,r',s'<=M have logarithms separated by at least M^-2: |log(rs')-log(r's)|>=|rs'-r's|/max(rs',r's)>=1/M². Order the distances in a cell as d_1<=...<=d_K. Spacing implies j<=1+2d_j M², so d_j>=(j-1)/(2M²) for j>=2. Also K<=M². For every fraction in the cell its weight is at most
+w_l=exp(pi/2) exp(-|c_l|/2),
+since rs>=max(r/s,s/r). The sum of these envelopes over l is finite. Hence the absolute contribution from all but the nearest fraction in each cell is bounded by
+(2pi M²/N)(1+2 log M) sum_l w_l. (U4b)
+This includes arbitrarily high Fourier degrees through the separate smooth-integer tail bound above. No statistical phase approximation and no quantitative transcendence estimate were used.
+
+### U4c. The nearest aliases vanish under their actual arithmetic weights
+
+Define
+B_b(N)=sum_l sup { (rs)^(-1/2) min(1,pi/(N |log(r/s)-c_l|)) : r,s positive coprime integers, |log(r/s)-c_l|<=pi, (b,r,s)!=(0,1,1) },
+with empty sup=0. Here the supremum is over ALL rationals, not just smooth ones. By U2 every allowed denominator is nonzero. For fixed l, split max(r,s)>L (weight <=L^-1/2) from max(r,s)<=L (a finite set of nonzero distances, whose contributions all tend to zero as N increases). First take N->infinity and then L->infinity, proving the cell supremum tends to zero. The cell supremum is bounded by w_l, which is summable; dominated convergence for series proves B_b(N)->0. A finite bound can also be made by restricting to |l|<=J, using the finite minimum nonzero distance for r,s<=L there and bounding the outer cells by sum_(|l|>J) w_l; no ineffective exact-alias assumption is made. In particular an arbitrarily good rational approximation to a resonant center cannot have both small height and a nonvanishing weighted contribution.
+
+Combining all three pieces gives, for every finite y, N>=2, M>=2,
+|Q_b(N,y)-1_(b=0)| <= 2 M^(-delta) exp(C_delta y^(1/2+delta))
+ + (2pi M²/N)(1+2 log M) sum_l w_l + B_b(N). (U4c)
+For any fixed 0<A<2 take y=y(N)<= (log N)^A, M=floor(N^(1/4)) (N sufficiently large) and choose fixed 0<delta<1/2 with A(1/2+delta)<1. Then all three terms tend to zero. Therefore, at the critical amplitude sigma=1/2, for every fixed harmonic b and every such growing prime cutoff,
+lim_(N->infinity) (1/(N D_y)) sum_(k=0)^(N-1) exp(2pi i b alpha k)|F_y(k)|² = 1_(b=0). (U4)
+
+This is stronger than U3's fixed-P result: the prime set can grow simultaneously with the observation window (e.g. y=(log N)^(3/2), delta=1/8). Even though D_y diverges as y->infinity, the positive sampled intensity has the stated relative diagonal law; its normalized mixed golden harmonics vanish. It is not an absolute bound on a mixed sum before dividing by D_y and not an estimate of analytically continued zeta. It gives no effective universal rate for B_b beyond the finite-minimum envelope above. The same proof works for the nongolden algebraic irrational control sqrt(2)-1, or any fixed real algebraic irrational. For rational alpha and b with b alpha integer the mixed character is identically one and Q_b=Q_0, with limit 1 rather than 0 for such nonzero b. Thus periodic versus irrational behavior is real, but golden specificity is not established. URT radial growth pi/e cancels under normalized phases as in U2; no physical coupling is claimed.
+
+Failed/retired shortcut for this model: a lower bound on nonzero |log(r/s)| does not bound |2pi b alpha-log(r/s)-2pi l|; integer sampling introduces aliases even for b=0. U4 avoids assuming such a bound by rational spacing inside cells and the decaying weight of the one potentially unresolved alias. The result is an analytic proof, not a numerical test. No claim that the bound reaches the cutoff scale needed to approximate zeta or the signed echo. G1 remains unpaid.
+
+## RESUME HERE (supersedes first cycle resume)
+Weighted mixed discrete Euler intensity now has a simultaneous growing-cutoff theorem U4, using actual reduced rational denominators, with the same result for nongolden irrational controls. Single next action: determine whether the exceptional alias term B_b(N) can be effectively bounded using the arithmetic coefficients of the *signed* prime-forcing/echo interface I1, rather than increasing the positive Euler-product cutoff for its own sake. Keep the sign structure and the actual kernel; if a transfer fails, give the precise reason. Integration must audit before use; no old or peer file changes.
