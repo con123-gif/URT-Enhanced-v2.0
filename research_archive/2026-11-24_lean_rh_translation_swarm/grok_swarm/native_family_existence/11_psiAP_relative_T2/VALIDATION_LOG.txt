@@ -1,0 +1,51 @@
+VALIDATION_LOG — native_family_existence/11_psiAP_relative_T2 — Grok run 2026-12-01 (GMT)
+Commands: LEAN_PATH=$(cat lean_path.txt) OMP_NUM_THREADS=1 nice -n 19 ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <file>
+
+######## RH_Run12PsiAPRelativeCompanion.log
+=== RH_Run12PsiAPRelativeCompanion.lean sha256=b3b0a08d78b3d1df16fdbe9cdb04862021acc4d85343d40b546d2edc640b0a36 start 2026-12-01 12:16:24 GMT
+'GlobalTheory.Lin.PsiRel.psiAP_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.T.chebyshevPsiProgression_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiRel.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiRel.zsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiRel.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiRel.struct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiRel.mainLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiRel.realEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.PsiRel.etaChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- exit=0 wall=54s end 2026-12-01 12:17:18 GMT
+
+######## Mutant_mainLower_div2.log
+=== Mutant_mainLower_div2.lean sha256=5b6676e68d6b9bcdb520cd2d3d1c3db73d2035c224cf5990be1ddc925b366082 start 2026-12-01 12:17:18 GMT
+Mutant_mainLower_div2.lean:5:2: error: Type mismatch
+  GlobalTheory.Lin.PsiRel.mainLower θ β V hθ h1 h2 hV
+has type
+  Real.exp V * min 1 ((1 - β) * V) / 4 ≤ Real.exp V - θ * (Real.exp V ^ β / β)
+but is expected to have type
+  Real.exp V * min 1 ((1 - β) * V) / 2 ≤ Real.exp V - θ * (Real.exp V ^ β / β)
+--- exit=1 wall=6s end 2026-12-01 12:17:24 GMT
+
+######## source_blob_check.log
+=== source blob check 2026-12-01 12:20:58 GMT (repo /workspace/rh_up9 at 40e56bab026552e089d7afcfeff08d2defb9c005)
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ChebyshevPsiProgressionRelativeError.lean	cfb9d5774f4f23dc67ad4e36f0327287dd7d2946	cfb9d5774f4f23dc67ad4e36f0327287dd7d2946
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ChebyshevPsiProgressionRelativeErrorStatement.lean	cbd44f42ba5e84d95a3dce6569a6592ba177efdc	cbd44f42ba5e84d95a3dce6569a6592ba177efdc
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExceptionalDirichletZeroUniqueZeroFreeRegionStatement.lean	9aec34984e509bd230e5e4e116d4cd1e9de76b6b	9aec34984e509bd230e5e4e116d4cd1e9de76b6b
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/RepulsionStatement.lean	d7ea06d97332431160210392b2296fe7b2034e48	d7ea06d97332431160210392b2296fe7b2034e48
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExplicitFormulaDirichletZerosRightHalfStatement.lean	89c40a65e0d4d4a12354a330e941398e33eb7a7f	89c40a65e0d4d4a12354a330e941398e33eb7a7f
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/SumRpowZerosLeStatement.lean	a490e42f25da15b066d2861e79bbd9bec4783a61	a490e42f25da15b066d2861e79bbd9bec4783a61
+MATCH	src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/ZerosDisc.lean	23e05538f0493067c9c836f32453115a1a094d24	23e05538f0493067c9c836f32453115a1a094d24
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/Repulsion.lean	e82fde607f6e52841aaeffc7cbf37c42e5385564	e82fde607f6e52841aaeffc7cbf37c42e5385564
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/SumRpowZerosLe.lean	bb5e819086d72cc4fa0227913c59a44e9dcd3c90	bb5e819086d72cc4fa0227913c59a44e9dcd3c90
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExplicitFormulaDirichletZerosRightHalf.lean	be33f00660e9155c0f6c352bd1fd5d9080846bde	be33f00660e9155c0f6c352bd1fd5d9080846bde
+
+######## constants_run.log
+=== constants_check.py sha256=5aacdce1ff2ae144f51e47de626ba6ef553f7aed20708f13c28a8432cb187926 start 2026-12-01 12:19:12 GMT
+ok   mainLower poly coefficients
+ok   mainLower poly/x >= 9/32 on rational grid of [0,1]
+ok   mainLower x>=1: 1/2 <= 21/32
+ok   realEnd q1: 2^4 * 4! = 384
+ok   realEnd q1: 4 * 384 = 1536
+ok   realEnd q5: 2 * 1536 = 3072
+ok   realEnd final identity (200 random exact rational instances)
+ALL OK
+--- exit=0
+
