@@ -251,3 +251,65 @@ The nonzero simple-pole coefficients cancel exactly between the fixed early cont
 ## RESUME HERE — cycle 4
 
 S11 gives the exact late-window phase term for a fixed early and distant actual forcing pair. S12 pays its terminal-block variant jointly with the entire past at the target exponential energy rate; S13 pays a substantially wider block in M4's actual coherent scalar; S14 shows the separate fixed-early-shell decay estimate cannot be granted from local bounds and derives exact cancellation of the simple-pole coefficients across its complement. Request independent audit of S12 cutoff/TV, S13 Taylor-flat bound and S14 monotone sine argument and transform scope. G1 remains OPEN: the complementary earlier feedback has the leading unresolved resonance. Next single action: use S11's endpoint covariance formula on the remaining middle delay range, attempting cancellation of the residual phase term before norms; if this fails, compute the actual M4 kernel applied to two consecutive nonlocal signed prime shells and isolate their shared coefficient. Do not repeat separate near-arrival estimates, spectral equivalences, global rank-one bounds, or standalone Mertens. No CI/native claim or physical identification.
+
+
+## Cycle 5 — 2026-12-01: polynomial-size signed prime-shell representation of the actual coherent receiver
+
+Status: analytic derivation, independent audit pending, G1 OPEN. Preflight AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, prior lane 9b727ed12c019df82bf7505d24232656bdf3ef5c, BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819, OBLIGATIONS v4 8c0c5643de728703fae133331daff68475b7fde1, AUDIT A4 63088e46a6b56561c76ed7c4b16211d2198f52cd, LOG_TIME 389a0f2adc617d89e0a4998e72bdba76355c0645, SCATTERING S4 3a5a51403038d9373eb9641bb8c655cf588db374, ARITHMETIC_SPECTRUM A7 142793f09e0f08e9e9afc2c7f72459d921b68d5e, CONE_ENERGY C4 56437d7b52c4df9be6f2c6df3cda4321a658d347 read. Earlier conversation summaries retained; historical raw spiral receipts not recovered. M4 and I1 audited per A4 and A2; no new native/CI or numerical execution claimed. The late-window covariance remainder S11 was not paid by an independent middle-shell norm; proceed with the alternative specifically requested in BOARD M4: use the actual coherent test on consecutive nonlocal signed prime shells. This is a compression in the ORIGINAL PRIME-POWER FORCING time coordinate, not another Bessel/divisor frequency cutoff or smoothing approximation to h. No golden-ratio premise or physical identification.
+
+### S15. Uniform high-order regularity of the actual coherent response as a function of input time
+
+Put b=log 2, T>=2, L=T+b, and let w be the audited M4 probability density supported on [0,b], flat at both ends with ||w^(m)||_infty <= A^(m+1)(m!)^2 for a fixed A. Set g_T(t)=w(t-T)/t on [T,L] and zero elsewhere. Extend the real h by zero to negative arguments. Define the response to one unit of signed input at u by
+  Q_T(u)=int_R h(t-u) g_T(t) dt.
+Use audited ||h||_2^2=1/2 and I1, t h(t)=h*dM(t), with
+  dM=(1-exp(-u))dR+g(u)du, R(u)=psi(exp(u))-exp(u),
+  g(u)=exp(-u)(2-1/(1+exp(-u))).
+The actual coherent scalar is exactly
+  U(exp T)=int_(0,L] Q_T(u)dM(u).                           (S15.1)
+There is no atom at u=0. Fubini is justified on the finite forcing horizon by Cauchy-Schwarz in t and finite total variation; causality removes inputs beyond L. Crucially the kernel Q_T contains the phase of the actual h, not its modulus or an artificial covariance.
+
+Leibniz, the denominator derivative bound j!/T^(j+1), and w's flat endpoints give ||g_T^(m)||_2 <= C B^m(m!)^2/T for fixed B,C independent of T,m: each Leibniz summand contains binom(m,j) j! ((m-j)!)^2 <= (m!)^2, and the geometric constants and m+1 terms are absorbed in B. Since Q_T(u)=int h(v)g_T(v+u)dv, differentiation of translations in L² gives
+  sup_(u in R)|Q_T^(m)(u)| <= C B^m(m!)^2/T.               (S15.2)
+This requires no pointwise bound or derivative on h at large positive lag and uses no RH-scale assumption. It is regularity in the input coordinate of the existing coherent receiver, not an additional filter.
+
+### S16. Shared coefficients for two actual consecutive nonlocal prime shells
+
+For any c in R and 0<r<=1, consider the adjacent halves (c-r,c] and (c,c+r]. A genuinely middle pair is c=floor(T/2)+1, r=1, for large T: these are consecutive unit logarithmic prime shells, not near-arrival atoms. The real even periodic function F(theta)=Q_T(c+r cos(theta)) obeys
+  ||F^(m)||_infty <= C D^m (m!)^2/T
+uniformly in c,r,T. Proof for m>=1 by the finite composite-derivative formula: after division by m!, the order-l term has F_outer^(l)/l! times a sum of products of l derivatives of r cos(theta), each divided by its derivative factorial, over positive indices summing to m. Each product has modulus <=1 and there are binom(m-1,l-1) compositions. Apply S15.2 to bound the resulting sum by (C/T) sum_(l=1)^m B^l l! binom(m-1,l-1) <= (C/T) D^m m!. The m=0 case is S15.2. No analyticity of the Gevrey function is assumed.
+
+Integrating the Fourier coefficient by parts m times gives |hat F(k)| <= (C/T) D^m (m!)^2 |k|^(-m) for k!=0, with no endpoints by periodicity. Taking m=floor(sqrt(|k|/(4D))) for large |k| yields |hat F(k)| <= (C/T) exp(-d sqrt(|k|)), d>0; bounded k handled with m=0. Hence the Fourier series converges absolutely uniformly to F (e.g. uniqueness via Fejer means). Set alpha_0=hat F(0), alpha_k=2hat F(k) for k>=1, real by evenness. With Chebyshev polynomial C_k(x)=cos(k arccos x),
+  P_(c,r,N)(u)=sum_(k=0)^N alpha_k C_k((u-c)/r)
+approximates the same Q_T on the ENTIRE pair:
+  sup_(|u-c|<=r)|Q_T(u)-P_(c,r,N)(u)| <= (C/T) exp(-d1 sqrt N),  (S16.1)
+where d1>0 is fixed, since the tail sum of exp(-d sqrt k) is bounded by C exp(-d1 sqrt N) for d1<d.
+
+Define the two actual signed moments
+  J_k^- = int_(c-r,c] C_k((c-u)/r) dM(u),
+  J_k^+ = int_(c,c+r] C_k((u-c)/r) dM(u).
+Every moment contains BOTH the prime-power atoms (1-1/n)Lambda(n) at log n and the explicit continuum; no random phases. Then by C_k(-x)=(-1)^k C_k(x), the complete coherent contribution of the pair is
+  int_(c-r,c+r] Q_T dM
+    = sum_(k=0)^N alpha_k [J_k^+ + (-1)^k J_k^-] + error,
+  |error| <= (C/T) exp(-d1 sqrt N) TV(dM|_(c-r,c+r]).      (S16.2)
+This is the same coefficient for both shells, with exact alternating parity for the reflected half. In particular the even reflected components combine by addition and odd components by subtraction before ANY norm. No equality of those arithmetic moments is assumed. The constant coefficient multiplies the joint signed mass, not two separately estimated masses.
+
+There is an additional exact cancellation at the common boundary. For q=C_k((u-c)/r), a(u)=1-exp(-u), use Stieltjes integration by parts on (c-r,c] and (c,c+r], with the atom at c assigned to the left. Each interval contributes [q a R] at its endpoints minus int R(q a)' du plus int q g du. The two shared terms +q(c)a(c)R(c) and -q(c)a(c)R(c) cancel exactly, for every k, including even k where q(c) is nonzero. Therefore J_k^+ + (-1)^k J_k^- equals
+  [q(u)a(u)R(u)]_(c-r)^(c+r)
+     - int_(c-r)^(c+r) R(u)(q a)'(u)du
+     + int_(c-r)^(c+r) q(u)g(u)du.                        (S16.3)
+No endpoint atom is lost, and no uncontrolled internal boundary value remains. This is an actual signed cancellation of an artificial interface in the prime forcing, not the claim that prime remainders or the joint moments themselves vanish.
+
+### S17. All signed forcing at polynomial-size moment resolution, with the late scalar and its interference preserved
+
+Partition (0,L] into consecutive length-two intervals (final clipped interval of length <=2), each split at its midpoint, using half-open right-closed endpoints consistently. For any prescribed fixed A0>0 choose N=ceil(((A0+3)T/d1)^2), increasing the fixed coefficient if needed for small T. The degree is chosen from the analytic regularity bound, not fitted to primes or zeros. Chebyshev's elementary psi(x)<=C x and the explicit continuum give TV(dM|_(0,L])<=C exp(L). Summing S16.1 BEFORE taking any absolute values of the retained moments yields
+  U(exp T)=sum_(pairs i) sum_(k=0)^N alpha_(i,k)
+                [J_(i,k)^+ + (-1)^k J_(i,k)^-]
+                 + O_A0(exp(-A0 T)).                     (S17.1)
+Indeed the total error is <= (C/T) exp(-d1 sqrt N) exp(T+b). There are O(T) pairs and O_A0(T^2) coefficients per pair, thus O_A0(T^3) signed moment coordinates (as opposed to the exponentially many individual prime atoms in the original horizon). The count is a representation dimension, NOT an O(T^3) algorithm to compute the arithmetic moments or the response coefficients; those can still be hard. No raw numeric evaluation of these coefficients is claimed. The exact kernel Q_T depends on h, which is known through its actual totient kernel, not presumed small.
+
+More generally replace ANY subset of pairs by their shared polynomial while leaving the complement exact. The same absolute error bound applies uniformly, since the total variation of the replaced subset is <= that of the full horizon. Although a middle-pair contribution and its complement can separately be large, the complete scalar is bounded unconditionally by |U(exp T)|<=||w||_2||h||_2 (Cauchy-Schwarz in the observation variable). Therefore the replacement changes the squared COMPLETE coherent scalar by O_A0(exp(-A0 T)) as well, including all cross terms with the unreplaced inputs. This is a phase-preserving finite representation of the actual middle-delay interference for the M4 test, not a bound for the unsmoothed late-window energy in S11 or L30.
+
+G1 is still OPEN. S17.1 pays the discarded high-order dependence on the positions of the input atoms within each pair, but no estimate of the joint retained signed moments at RH scale has been proved. In particular the k=0 coefficient retains the signed total prime mass and the paired Chebyshev coefficients themselves contain the actual receiver phase. The polynomial dimension alone cannot imply that their sum is small. This is distinct from M4's fast Bessel waves (divisor/radius coordinate), I3's spatial L² band, S9/L7's very fine averaging of the input, and S12/S13's terminal strip removal. No existing proof obligation retired.
+
+## RESUME HERE — cycle 5
+Request independent audit of S15–17: translation differentiation in L², composite Gevrey constants, parity and endpoint convention in S16.3, cutoff-uniform error and scalar-versus-energy scope. Next single action: estimate the retained joint Chebyshev moments for a genuinely middle pair together with the actual Q_T coefficients, prioritizing cancellation of the lowest moments across adjacent pairs via S16.3; do not treat a separate PNT remainder estimate as RH-scale closure. If the moment representation only repackages the same unknown cancellation, record that precisely and return to the joint phase estimate, not another equivalent RH criterion. Previous work, peer files, schedules, protected workflows and physical gates unchanged.
