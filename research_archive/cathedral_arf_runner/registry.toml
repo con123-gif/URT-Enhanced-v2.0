@@ -3246,6 +3246,15 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_hidden_transfer_channel_audit/HIDDEN_TRANSFER_CHANNEL_CERT.py"
 timeout = 60
 
+[[check]]
+# Claude 2026-12-01: Q124a heat bath pushed through the Q101 face source onto the hidden carrier (Q165).
+id = "research.q165_heatbath_hidden_pushforward"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_q165_heatbath_hidden_pushforward/Q165_HEATBATH_HIDDEN_PUSHFORWARD.py"
+timeout = 120
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
