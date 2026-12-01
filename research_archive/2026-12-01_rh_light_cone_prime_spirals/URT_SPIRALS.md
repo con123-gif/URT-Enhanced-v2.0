@@ -479,3 +479,83 @@ rigorous sufficient eta limit from minmax 0.8564490171187389
 The label "gap exact" in stdout displays a numerical evaluation of an exact Bessel-zero expression, not a rigorous decimal enclosure. Doubling eta .025 to .05 increases m=1 weight by 64.125, consistent with sixth-order scaling; straight control is exactly decoupled. Golden m=1 weight ~1.11e-10, sqrt2 control ~1.81e-10, rational ~4.87e-11. All retain a large excited gap; the non-golden sqrt2 geometry produces stronger local mixing. The large eta=.8 case is an exact curved planar model but not a justified thin helical approximation. Numerical refinement checks do not bound continuum discretization error. No full dynamic propagation, CI, empirical claim, RH proof, prime spectrum or literature novelty asserted.
 
 **Manager handoff / RESUME HERE:** P1 OPEN. P-U3 narrows the simple low-energy angular-channel route: it cannot provide a second or third propagating transverse mode at the ground threshold in a thin constant-curvature circular Dirichlet tube. The effect is geometry-generic, so not a discovery about RH-as-law, and not a decisive falsification of that broader hypothesis. Next single action: test virtual closed-channel feedback from the actual curvature-induced angular couplings via a Schur-complement calculation against fixed-width straight and non-golden controls, then assess whether any independent extra log frequencies arise without tuning the longitudinal energy to a transverse resonance. Distinguish frozen local effective potential from longitudinal dynamics. No routine user notification; no other owner file, protected workflow, gate or schedule changed.
+
+
+## Physics-first P-U4 — 2026-12-01 22:25 UTC: virtual transverse feedback and exact half-flux cancellation
+
+Read root AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD.md 0518986a9902be448477ca10f61f3b86c1d25380 (P-M4 assigned Schur complement), owned file 711f9c06a5766aad4def35b4b297af372f448ddd. Local AGENTS absent (404). This is a separate research project; no Cathedral gate or old research changed. Status: model-specific exact derivation and locally executed finite-basis certificate; independent audit pending, physical identification OPEN. No prime or zeta frequencies/amplitudes input. No claim of literature novelty.
+
+**Physical hypothesis.** Can virtual closed angular channels provide a new logarithmic frequency or a low-energy instability in the P-U3 tube, without tuning to a transverse resonance? Use actual geometry-induced coupling and fixed dimensionless longitudinal momentum fractions, with straight, rational, sqrt2 and golden controls. No fitting. The exact planar constant-curvature circular tube operator from P-U3, in units hbar²/(2m a²), can be grouped as
+
+    L(q)=D+C W, D=-Delta_disk, W=(1-eta X)^(-2), C=q²-eta²/4, eta=a*kappa<1.
+
+For the trial range q=eta*l with l in {0,1/4,1/2,3/4,1}, C=eta²(l²-1/4). These are independent dimensionless momentum diagnostics; l=1/2 is singled out by the exact cancellation, not by arithmetic. E0=j_(0,1)² and Delta=j_(1,1)²-E0. P projects onto normalized real disk ground mode u0; Q=1-P. At energies E below the Q-block spectrum, Feshbach elimination gives
+
+    E-E0 = C <u0,W u0> - C² <QW u0,(Q(D+C W)Q-E)^(-1) QW u0>.
+
+This identity holds at a ground eigenvalue with nonzero ground projection (positive ground eigenfunction and u0 positive); the resolvent condition must hold. In the thin regime and fixed bounded l it follows from the unperturbed gap and bounded perturbation. The correction is nonpositive and its magnitude is at most C² ||QW u0||²/[E0+Delta+min(0,C/(1-eta)^2)-E] when denominator positive. This latter bound uses QD Q>=E0+Delta and W positive. Since QW u0=2 eta X u0+O(eta²), and E=E0+O(eta²), for fixed l and eta tending to zero the positive virtual energy magnitude is
+
+    Vvirt = 4 (l²-1/4)² eta^6 <X u0,(Q(D-E0)Q)^(-1) X u0> + O(eta^8).
+
+X u0 is odd under X reflection and hence in Q; the odd expansion coefficients vanish by reflection symmetry eta -> -eta, so the next order is even. The coefficient is strictly positive except at l=1/2. No hidden adjustable coupling. This is a sixth-order analytic energy correction in this regime, not an independently emergent logarithmic spectrum.
+
+**Stronger exact cancellation / gauge observable.** At q=eta/2 the entire perturbation is exactly zero as an operator, at any eta<1: all transverse eigenvalues are the straight-disk values, and virtual mixing vanishes, not merely at leading order. For fixed eta, the ground eigenvalue is strictly increasing in q², since W>=1/(1+eta)^2. It is below E0 at q²<eta²/4 and above E0 at q²>eta²/4 by form ordering. Thus the positive-q reference-energy crossing is exactly q=eta/2; the closed angular channels cannot renormalize this wave number. The derivative dE/d(q²)=<u0,W u0> at the crossing by Hellmann-Feynman, so slopes can change although the crossing cannot. For a planar ring of radius R=1/kappa with circular cross-section radius a<R, q=eta*m for integer angular index m. For a spinless charged particle, thread an Aharonov-Bohm flux Phi through the inaccessible symmetry axis, zero local magnetic field in the tube; the gauge-covariant q is eta*(m-f), f=charge*Phi/h. This follows by minimal coupling in azimuth and the exact cylindrical measure conjugation, which produces the -1/4 centrifugal term. At f=1/2, m=0,1 yield C=0 exactly. All levels in these two azimuthal sectors recover the straight transverse eigenvalues and ground is doubly degenerate: all other m have |m-f|>=3/2, C>0. Energy in physical units is hbar² E/(2m_particle a²). Flux periodicity and conservation follow from the time-independent self-adjoint magnetic Dirichlet Hamiltonian; no dynamical electromagnetic field or spin included. Falsifiable spectroscopy: ground energy equals the independently measured straight-guide threshold at half a flux quantum, irrespective of bend radius; slope is geometry dependent. This is a conventional geometric/AB effect, not evidence of RH or a special golden half. The ring is not the actual tapered helix; torsion, varying curvature, nonlocal inter-turn coupling and cross-section derivative terms can invalidate the planar operator. Do not infer a physical zeta critical line or a global log dispersion from this identity.
+
+**Executed calculation.** Local CPU, OPENBLAS_NUM_THREADS=1 python /tmp/urt_pu4.py, exit 0, NumPy/SciPy. Compare 45/91 real Bessel modes and quadrature Q=100, A=128 / Q=140, A=192. Solve actual finite Schur system using the computed eigenvalue, not a chosen correction. Straight control corresponds to eta=0, q=0 in the scaled-momentum diagnostic; no claim about arbitrary straight q. For pitch comparison use the P-U1 frozen-section eta=.005*K from P-U3 (golden K=16.5524, sqrt2 K=17.9547, rational K=14.4368); this is NOT a claim of planar ring curvature equal to a global conical helix. Equal eta gives identical operator for all angle labels. Reproducer:
+~~~python
+import numpy as np
+from scipy.special import jn_zeros,jv
+from scipy.linalg import eigh,solve
+from numpy.polynomial.legendre import leggauss
+from math import pi,e,sqrt,log
+def basis(M,R,Q,A):
+    z,w=leggauss(Q); r=(z+1)/2; w=w/2; th=2*pi*np.arange(A)/A
+    weight=np.sqrt(w[:,None]*r[:,None]*2*pi/A); x=(r[:,None]*np.cos(th)).ravel()
+    B=[]; es=[]; ms=[]
+    for m in range(M+1):
+        for j in jn_zeros(m,R):
+            rad=sqrt(2)*jv(m,j*r)/abs(jv(m+1,j))
+            for ang in ([np.ones(A)/sqrt(2*pi)] if m==0 else [np.cos(m*th)/sqrt(pi),np.sin(m*th)/sqrt(pi)]):
+                B.append((rad[:,None]*ang*weight).ravel()); es.append(j*j); ms.append(m)
+    B=np.array(B); es=np.array(es); ms=np.array(ms); order=np.argsort(es)
+    assert np.max(abs(B@B.T-np.eye(len(es))))<1e-11
+    return B[order],es[order],ms[order],x
+def run(eta,l,b):
+    B,E,m,x=b; C=eta**2*(l*l-.25); W=(B*(1-eta*x)**-2)@B.T
+    H=np.diag(E)+C*W; val=eigh(H,subset_by_index=[0,1],eigvals_only=True); e0=E[0]
+    v=C*W[1:,0]; Q=H[1:,1:]-val[0]*np.eye(len(E)-1)
+    virtual=v@solve(Q,v,assume_a='pos'); diagonal=C*W[0,0]
+    assert abs(val[0]-e0-diagonal+virtual)<3e-11
+    assert virtual>=0 and (C==0 or (val[0]-e0)*C>0)
+    gap=val[1]-e0
+    return np.array([val[0]-e0,virtual,W[0,0],gap,diagonal])
+if __name__=='__main__':
+    coarse=basis(4,5,100,128); fine=basis(6,7,140,192)
+    phi=(1+sqrt(5))/2; a=log(pi/e)
+    cases=[('straight',0),('eta.025',.025),('eta.05',.05),('eta.1',.1),('eta.2',.2),('eta.4',.4),('eta.8',.8)]
+    for name,ang in [('gold',2*pi/phi**2),('sqrt2',2*pi*(sqrt(2)-1)),('rational',2*pi/3)]:
+        b=a/ang; cases.append((name,.005*sqrt(1+b*b)/(b*sqrt(1+2*b*b))))
+    for name,eta in cases:
+        for l in [0,.25,.5,.75,1.]:
+            out=run(eta,l,fine); err=np.max(abs(out-run(eta,l,coarse)))
+            print(name, f'{eta:.8f}',l,*[f'{x:.12g}' for x in out],f'refine={err:.3g}')
+    B,E,m,x=fine; coeff=np.sum((B[1:]@(B[0]*x))**2/(E[1:]-E[0]))/4
+    print('leading eta^6 virtual coefficient at l=0',coeff)
+~~~
+Selected actual stdout at l=0 (dimensionless shift, positive virtual correction, slope factor, excited gap above E0, diagonal shift):
+~~~
+straight 0.00000000 0 0 0 1 8.89878467918 -0 refine=5.88e-15
+eta.025 0.02500000 0 -0.000156281951731 7.4445815074e-13 1.00020448621 8.89862835591 -0.000156281950971 refine=7.46e-14
+eta.05 0.05000000 0 -0.00062551169978 4.7752663057e-11 1.0008186434 8.89815850553 -0.000625511652123 refine=1.31e-13
+eta.1 0.10000000 0 -0.00250821760302 3.08389693319e-09 1.00328580762 8.89626581511 -0.00250821451906 refine=6.66e-14
+eta.2 0.20000000 0 -0.0101334721224 2.04729617299e-07 1.01332673928 8.88847723245 -0.0101332673928 refine=4.64e-13
+eta.4 0.40000000 0 -0.0422756982924 1.52992327163e-05 1.05650997649 8.85346614075 -0.0422603990596 refine=2.35e-10
+eta.8 0.80000000 0 -0.211275441166 0.00226815110633 1.30629556287 8.6091296712 -0.20900729006 refine=5.69e-06
+gold 0.08276200 0 -0.00171623639232 9.8726893034e-10 1.00224738973 8.89706345878 -0.00171623540515 refine=1.23e-13
+sqrt2 0.08977337 0 -0.00202014696261 1.61052756726e-09 1.00264576735 8.89675762649 -0.00202014535211 refine=9.24e-14
+rational 0.07218398 0 -0.00130485755221 4.33748203711e-10 1.0017083354 8.89747694076 -0.00130485711843 refine=1.17e-13
+leading eta^6 virtual coefficient at l=0 0.003047016077444784
+~~~
+All 50 momentum/curvature cases satisfied finite Schur residual <3e-11 and sign checks. At l=.5 all ten cases gave exactly zero shift and virtual term in the numerical basis. Golden and sqrt2 slope factors 1.00224739, 1.00264577; virtual corrections at l=1 were 8.88538253e-9 and 1.44946626e-8, respectively; rational 3.90372423e-9. At l=0 doubling eta .025 to .05 multiplies correction by 64.14; confirms asymptotic trend, not continuum error enclosure. Largest coarse/fine discrepancy across all outputs ~1.16e-5 at eta=.8,l=1; pitch diagnostics <3e-13. At eta=.8 this is a strongly curved planar model, not justified adiabatic spiral. Fine basis coefficient is a numerical approximation to the exact positive expression above. No CI, physical lab test or full time propagation.
+
+**Manager handoff / RESUME HERE.** P1 OPEN. The proposed planar virtual angular feedback cannot alter the threshold longitudinal wave number; genuine gauge-half-flux spectroscopy is generic rather than arithmetic, and low-energy virtual corrections are small and smooth in pitch. Do not elevate this narrowly scoped falsification or standard geometric gauge prediction to a fundamental discovery. No user notification. Next single action: derive or compute a fixed-width, nonplanar varying-curvature tube's longitudinally mediated closed-channel correction, including derivative couplings from torsion/curvature rather than an imposed phase modulation, with straight and non-golden curvature-matched controls. Ask if new noncommensurate spatial frequencies actually emerge, or if scale-breaking corrections only shift the same generic log oscillation. Preserve earlier evidence, ownership, gates, workflows and schedule.
