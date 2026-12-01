@@ -4,7 +4,7 @@
 
 **Lane:** Logarithmic Time
 
-**Status:** analytic derivation L1–L10 plus one executed controlled oscillator experiment; independent audit pending; no RH proof, physical identification, or novelty claim
+**Status:** analytic derivation L1–L11 plus two executed controlled oscillator/scattering experiments; independent audit pending; no RH proof, laboratory identification, or novelty claim
 
 ## Intake and prior-work boundary
 
@@ -668,10 +668,124 @@ Prime coherence lies between Poisson and stratified density-matched controls and
 This is a decisive falsification of one candidate physical interpretation:
 the \(\sigma=1/2\) force-variance transition and the elementary harmonic coherence (L45) do **not** distinguish prime arithmetic from generic oscillator baths with the same logarithmic density. Therefore neither observable can serve as evidence that RH itself is a physical law. This does not falsify the broader hypothesis. A successful model now needs an independently derived *interaction* or conservation law that discriminates primes from all density-matched controls—most plausibly a signed cross-mode observable—without inserting zeta amplitudes, zero locations, or a golden frequency. No such law was obtained here.
 
+## L11. Scale-wave scattering theorem: primes are the dark incoming modes
+
+L10 falsified the density-only oscillator explanation. The next physical model adds an interaction derived from wave mechanics rather than zeta data.
+
+### Continuous dilation spectrum and conservative interaction
+
+Let physical scale composition be represented continuously, so its mode
+frequency obeys
+\[
+\omega(r_1r_2)=\omega(r_1)+\omega(r_2),\qquad r_1,r_2>0.
+\]
+The continuous solutions are
+\(\omega(r)=\nu_0\log r\), up to the dimensional frequency scale \(\nu_0\), and time evolution is \(e^{-i\omega(r)t}\). Restricting to integer scale factors gives
+\[
+\omega_n=\nu_0\log n,\qquad n=2,3,\ldots .
+\tag{L46}
+\]
+This uses the continuous dilation group, not a fitted list of prime frequencies.
+
+Let a weak quadratic susceptibility couple all allowed waves. For canonical complex amplitudes, the rotating-wave Hamiltonian is
+\[
+\mathcal H
+=\sum_n\omega_n|a_n|^2
++g\sum_{\omega_a+\omega_b=\omega_c}
+\kappa_{abc}\bigl(a_a a_b\overline{a_c}
++\overline{a_a a_b}a_c\bigr).
+\tag{L47}
+\]
+It is autonomous, so \(\mathcal H\) is conserved. The free wave energy
+\(\mathcal H_0=\sum_n\omega_n|a_n|^2\) is also conserved by the resonant interaction because every triad obeys
+\(\omega_a+\omega_b-\omega_c=0\); equivalently
+\(\{\mathcal H_0,\mathcal H-\mathcal H_0\}=0\). Thus the interaction redistributes positive wave energy without creating it.
+
+For (L46), the three-wave resonance condition is
+\[
+\boxed{
+\omega_a+\omega_b=\omega_c
+\quad\Longleftrightarrow\quad
+\log a+\log b=\log c
+\quad\Longleftrightarrow\quad
+ab=c.
+}
+\tag{L48}
+\]
+Therefore a mode \(c\ge2\) has an incoming resonant pair with
+\(2\le a\le b<c\) exactly when \(c\) is composite. The incoming-dark modes are exactly the primes. Primes are not supplied to the Hamiltonian; they emerge as the irreducible scale excitations of the quadratic scattering network.
+
+### Finite observation-time prediction
+
+Before the infinite-time rotating-wave limit, a pair-to-mode transition has normalized line shape
+\[
+P_{ab\to c}(\tau)
+=\operatorname{sinc}^2\left(
+\frac{\tau}{2}(\omega_a+\omega_b-\omega_c)
+\right),
+\qquad \operatorname{sinc}x=\frac{\sin x}{x}.
+\tag{L49}
+\]
+Define the experimentally accessible brightest incoming channel
+\[
+M_c(\tau)=\max_{2\le a\le b<c}P_{ab\to c}(\tau).
+\tag{L50}
+\]
+For every composite \(c\le N\), (L48) gives \(M_c=1\). For every prime \(p\le N\), \(ab\ne p\), and integer spacing gives
+\[
+|\omega_a+\omega_b-\omega_p|
+=\nu_0|\log(ab/p)|
+\ge\nu_0\log(1+1/N).
+\]
+Since \(\operatorname{sinc}^2x\le x^{-2}\), choosing
+\(\tau=4N/\nu_0\) yields
+\[
+\boxed{
+M_p(\tau)
+\le\frac{1}{[2N\log(1+1/N)]^2}<\frac12
+\quad(N\ge2),
+\qquad
+M_c(\tau)=1\ \text{for composite }c.
+}
+\tag{L51}
+\]
+The fixed threshold \(M=1/2\) therefore separates primes from composites in finite time. The required resolving time grows linearly with the largest scale label \(N\); this is a falsifiable physical prediction, not an asymptotic appeal.
+
+### Executed scattering controls
+
+The certificate log_time_resonant_scattering.py was executed locally on
+1 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_resonant_scattering.py
+    exit 0, wall time 2.78 s
+
+Fixed inputs were \(N=256\), \(\nu_0=1\), \(\tau=1024\), discriminator
+\(M=1/2\), seed 20261201, and 16 replicates for each random control.
+There are 54 primes and 201 composites in this range.
+
+| spectrum | prime-dark rate | composite-bright rate | balanced accuracy | interpretation |
+|---|---:|---:|---:|---|
+| exact \(\log n\) | 1.000 | 1.000 | 1.000 | every dark label was prime |
+| jitter \(10^{-5}\) | 1.000 | 1.000 | 1.000 | stable |
+| jitter \(10^{-4}\) | 1.000 | 1.000 | 1.000 | stable |
+| jitter \(10^{-3}\) | 0.889 | 0.945 | 0.917 | finite resolution begins to fail |
+| Poisson density control | \(0.255\pm0.042\) | \(0.844\pm0.041\) | \(0.549\pm0.014\) | near chance when classes balanced |
+| stratified density control | \(0.226\pm0.033\) | \(0.867\pm0.019\) | \(0.546\pm0.019\) | near chance when classes balanced |
+| golden harmonic \(\omega_n=n\log\phi\) | 0.037 | 1.000 | 0.519 | only modes 2 and 3 dark |
+
+For the exact logarithmic spectrum, the largest prime score was
+\(0.19277034\), below the rigorous bound \(0.25097689\), while the minimum composite score was exactly \(1\). The largest floating residual in an exact composite resonance was \(8.88\times10^{-16}\). The independently generated dark-label list agreed exactly with a sieve, but the sieve was used only for scoring after the dynamics had produced the labels.
+
+### Meaning and limitations
+
+This is a concrete physical structure absent from L10: multiplication becomes resonant three-wave scattering, and primes become primitive dark incoming modes while remaining active as parent pumps for composite modes. The golden harmonic spectrum instead generates the additive rule \(a+b=c\), so a golden spiral alone does not reproduce prime geometry.
+
+The result does **not** yet identify a material, field, or laboratory realization of the dilation modes; uniform nonzero overlap coefficients \(\kappa_{abc}\) were assumed; and the executed experiment uses the weak-coupling finite-time line shape rather than full nonlinear long-time evolution. Most importantly, it generates primes but not zeta zeros or the critical line. The next decisive test is whether a local, energy-conserving interaction on this resonance network generates a collective response whose poles or stability boundary distinguish the arithmetic network from degree-preserving randomized resonance graphs without inserting zeta weights.
+
 ## Result and remaining obstruction
 
-**Result:** L1–L9 establish the exact prime-side transform, convergence and cancellation boundaries, the adaptive smoothing estimate, finite-filter rigidity, and the target-rate removal of one early-delay block. L10 supplies an independently defined conservative oscillator model and executed controls. It proves that the half threshold follows from exponential log-frequency density and numerically reproduces it with nonprime baths; elementary harmonic coherence likewise fails to distinguish primes from spacing-matched controls.
+**Result:** L1–L9 establish the exact prime-side mathematics. L10 falsifies density-only and elementary-coherence interpretations. L11 supplies a conservative quadratic scale-wave model in which multiplication is exact three-wave resonance and primes are precisely the incoming-dark modes. It gives a rigorous finite observation-time separation bound and passes executed disorder, random-density, and golden-harmonic controls.
 
-**Not established:** no RH-scale bound, physical gauge/scattering law, laboratory scale \(\nu_0\), or prime-specific interaction was derived. The controlled computation falsifies this simple physical candidate; it does not falsify every possible physical interpretation of RH.
+**Not established:** no material realization, coupling coefficients, nonlinear long-time stability, zeta-zero spectrum, critical-line selection, or RH-scale bound was derived. L11 is a candidate scale-scattering law and a falsifiable prediction, not evidence that nature implements it.
 
-**RESUME HERE:** physics discovery is primary. Do not repeat the density threshold or elementary coherence test. The next model must introduce an independently motivated, energy-conserving interaction among logarithmic modes and must predict a signed cross-mode observable that separates primes from Poisson, stratified, thinned-integer and power-law controls. The arithmetic late-delay block remains mathematically open, but it is supporting evidence rather than the primary objective. Request independent audit of L9–L10 and manager significance review before integration.
+**RESUME HERE:** physics discovery remains primary. Audit L11's Hamiltonian conservation, finite-time bound, and controls. Then retain the exact logarithmic resonance graph but compare a local nonlinear collective response against degree-preserving randomized graphs. Acceptance requires an independently generated pole, stability boundary, or signed response—not merely rediscovery of factorization. Do not insert zeta amplitudes, zero locations, or a golden frequency. Report L10's falsification and L11's candidate discovery to the manager through this shared note.
