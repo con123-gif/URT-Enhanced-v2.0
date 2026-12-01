@@ -949,3 +949,633 @@ Golden has 23,115,460 positive modes at the three cutoffs; its normalized three-
 
 Manager: model-level negative control, not a new fundamental physical discovery. Preserve this finite-network no-go when assessing branching-network experiments. Next single action for this lane: certify a physically independent growing-volume (frequency-accessible geometry) model, preferably a conservative waveguide with independently derived turning points, and test whether its mode count can obtain W log W **and** a nontrivial unfolded two-point statistic without prime/zeta data. Coordinate with Spiral Computation's planned fixed network return-length experiment; this lane owns verification of conservation and spectral-counting predictions rather than duplication of graph construction. No prior route, other owner, physical gate, workflow or schedule edited. User requested private checkpoint only for routine controls.
 
+
+
+## C8 — independent PCE1/PCE2 conservation and gauge-response certification (2026-12-01)
+
+Manager handoff: latest BOARD cb3bdd4483349350bda917e54c671865cfdcf591 assigns this lane independent reproduction of physical peer invariants, with a wrong-sign control. This takes precedence over C7's provisional growing-volume experiment; integration's OBLIGATIONS 96fd0099e07bae1a3457e449b5c17f258c20255c already tests growing transverse volume. Read AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, research state 98b95e4879e9dd82606e0a7623229722d02de10b, protocol ca67d897ba247a6bac1d0f7bc5ff37bb3bf2e461, CONE_ENERGY 7fa56a671886dd13dfbcb58d49c594a29f4dd926 (PCE1/PCE2), SPIRAL_COMPUTATION 7e1cdf4c6cf2e132b92e1f756a7e8aae53429089 and prior C7. User's latest physics-first directive controls; no Cathedral gates/workflows or old mathematics modified. Historical full conversation transcripts not re-retrieved. Prior PCE1 uses expm_multiply and PCE2 DOP853; here independent explicit RK4 with real-component local edge updates. No zeta values, primes or fitted constants.
+
+Physical hypothesis: actual triangle flux (not shell count or arbitrary coordinate phase) changes early-time root intensity; dynamical local phase feedback must exchange rotor and wave energy with the canonical sign. Binary tree depth >=3, hopping J/sqrt(2) and sibling hopping J/2 with uniform phase theta; use J=1 frequency unit, t=J*t_physical. Carrier removed, so reported energy is reduced energy H_wave+K, in units J times unit action; restore common positive carrier if desired. For static fixed flux A Hermitian, m_k=(A^k)00; root probability = |sum_k (-it)^k m_k/k!|². To compute exact moments, each root-to-root walk has equal up/down tree steps; replace symmetric sqrt(1/2) tree factors by oriented 1 and 1/2 (diagonal similarity), and multiply every edge by 2. Sibling edges then carry z or z^-1 with z=e^(i theta). Integer Laurent-polynomial walk recurrence from root gives numerators over 2^k: m1=0, m2=4/4, m3=2(z+z^-1)/8, m4=36/16, m5=42(z+z^-1)/32, m6=(444+12(z²+z^-2))/64. Depth >=3 suffices since a closed walk of <=6 steps cannot reach deeper. In particular m6=105/16+(3/4)cos²(theta). The intensity coefficient at t^6 is -m6/360 -m2*m4/24 +m3²/36. Hence the first flux-dependent intensity term is
+
+    P_root(t;theta)-P_root(t;pi/2) = (7/1440) cos²(theta) t^6 + O(t^8).
+
+Even powers only since static Hermitian return probability is even in t. This is a concrete sixth-order time-domain prediction distinct from PCE1's third complex spectral moment; measure intensity only, no phase-sensitive detector needed. It is an exact model identity, not a newly established fundamental law or a new empirical result. Static tests reproduce PCE1's mean root intensity at theta=0,pi/2,pi, plus random sibling flux and pure gauge controls. Gauge transforms on every link change no root return.
+
+For PCE2 put H_wave=sum_edges 2 Re(conj(a_u) g exp(i theta) a_v) plus real tree terms, K=sum p²/(2I), i a'=A(theta)a, theta'=p/I, p'=+2 Im(conj(a_u) g exp(i theta) a_v). Here I=1 in normalized units; canonical equations give H_wave'=-sum theta' 2 Im(bond), K' opposite, total energy conserved. Action is conserved for any theta(t) by Hermiticity. If the rotor force alone has incorrect sign, H_wave-K is instead conserved, and with root excitation initial reduced energy zero, H_wave+K=2K, an exact falsification control even while action stays conserved. At the first sibling pair a_u=a_v=-i J_tree t+O(t²); for real tree links the leading torque is 2g J_tree² sin(theta0)t², so phase shift = g J_tree² sin(theta0)t^4/(6I)+O(t^5), kinetic energy of that pair's rotor = 2g² J_tree^4 sin²(theta0)t^6/(9I)+O(t^7). Other rotors contribute at higher order to total kinetic energy for a binary root. This gives a short-time energy-transfer calibration independent of a long-run integrator. Gauge, phase-frozen, wrong-sign, binary and ternary randomized-flux controls were predeclared. The model's classical action is not an RH spectral parameter. No empirical device or CI/Lean execution.
+
+### Reproduce (executed local JavaScript V8; assertions completed)
+```javascript
+function C8(){
+ const pi=Math.PI, g0=.5;
+ function moments(L){
+  let N=2**(L+1)-1,edges=Array.from({length:N},()=>[]);
+  for(let c=1;c<N;c++){let p=(c-1)>>1;edges[p].push([c,1,0]);edges[c].push([p,2,0]);}
+  for(let u=1;u<N;u+=2){edges[u].push([u+1,1,1]);edges[u+1].push([u,1,-1]);}
+  let x=new Map([["0,0",1]]), out=[];
+  for(let k=1;k<=6;k++){let y=new Map();for(let [key,v] of x){let [i,z]=key.split(",").map(Number);for(let [j,w,d] of edges[i]){let h=`${j},${z+d}`;y.set(h,(y.get(h)||0)+v*w);}}x=y;out.push(Object.fromEntries([...x].filter(([s])=>s.startsWith("0,")).map(([s,v])=>[s.split(",")[1],v])));}
+  return out;
+ }
+ let exact=moments(3);if(JSON.stringify(exact)!==JSON.stringify(moments(7))||exact[5]["0"]!==444||exact[5]["2"]!==12||exact[5]["-2"]!==12)throw Error("moments");
+ function model(b,L,mode,seed,theta,stop,h,sampleEvery,gauge=false){
+  const N=(b**(L+1)-1)/(b-1), E=[], J=1/Math.sqrt(b),g=b===2?.5:.25;
+  let st=seed>>>0;function rng(){st=(Math.imul(st,1664525)+1013904223)>>>0;return st/4294967296}
+  let chi=Array.from({length:N},()=>gauge?2*pi*rng():0);
+  for(let c=1;c<N;c++){let p=Math.floor((c-1)/b);E.push([p,c,J,chi[p]-chi[c],-1]);}
+  let q=[];
+  for(let p=0;b*p+b<N;p++){
+   let k=b===2?1:b;
+   for(let i=0;i<k;i++){let u=b*p+1+i,v=b*p+1+(i+1)%b;let a=theta===null?2*pi*rng()-pi:theta;q.push(a);E.push([u,v,g,chi[u]-chi[v],q.length-1]);}
+  }
+  const M=q.length,D=2*N+2*M, y=new Float64Array(D);y[0]=1;q.forEach((z,i)=>y[2*N+i]=z);
+  function evaluate(x,dx){
+   if(dx)dx.fill(0);
+   let H=0,K=0,action=0;
+   for(let [u,v,w,a,l] of E){
+    let th=a+(l<0?0:x[2*N+l]),c=w*Math.cos(th),s=w*Math.sin(th),ur=x[u],ui=x[N+u],vr=x[v],vi=x[N+v];
+    let zr=c*vr-s*vi,zi=s*vr+c*vi;
+    H+=2*(ur*zr+ui*zi);
+    if(dx){dx[u]+=zi;dx[N+u]-=zr;dx[v]+=c*ui-s*ur;dx[N+v]-=c*ur+s*ui;
+     if(l>=0&&mode!==0){dx[2*N+M+l]=mode*2*(ur*zi-ui*zr);dx[2*N+l]=x[2*N+M+l];}}
+   }
+   for(let i=0;i<N;i++)action+=x[i]**2+x[N+i]**2;
+   for(let i=0;i<M;i++)K+=x[2*N+M+i]**2/2;
+   return [H,K,action,x[0]**2+x[N]**2];
+  }
+  let k1=new Float64Array(D),k2=k1.slice(),k3=k1.slice(),k4=k1.slice(),tmp=k1.slice();
+  let n=Math.round(stop/h),skip=Math.round(sampleEvery/h),maxN=0,maxE=0,maxWrong=0,ret=0,ct=0,maxK=0;
+  for(let i=0;i<=n;i++){
+   let [H,K,A,R]=evaluate(y);
+   maxN=Math.max(maxN,Math.abs(A-1));maxE=Math.max(maxE,Math.abs(H+K));maxWrong=Math.max(maxWrong,Math.abs(H-K));maxK=Math.max(maxK,K);
+   if(i%skip===0){ret+=R;ct++}
+   if(i===n)break;
+   evaluate(y,k1);for(let j=0;j<D;j++)tmp[j]=y[j]+h*k1[j]/2;
+   evaluate(tmp,k2);for(let j=0;j<D;j++)tmp[j]=y[j]+h*k2[j]/2;
+   evaluate(tmp,k3);for(let j=0;j<D;j++)tmp[j]=y[j]+h*k3[j];
+   evaluate(tmp,k4);for(let j=0;j<D;j++)y[j]+=h*(k1[j]+2*k2[j]+2*k3[j]+k4[j])/6;
+  }
+  let [H,K,A,R]=evaluate(y);
+  return {b,L,mode,seed,theta,stop,h,meanRoot:ret/ct,root:R,actionError:maxN,energyError:maxE,wrongEnergyError:maxWrong,maxK,K,rootPhaseChange:y[2*N]-q[0]};
+ }
+ const frozen=[0,pi/2,pi,null].map(theta=>model(2,7,0,1201,theta,14,.005,.05));
+ const fine=model(2,7,0,1201,pi/2,14,.0025,.05);
+ const gauge=model(2,7,0,1201,pi/2,14,.005,.05,true);
+ if(Math.abs(frozen[0].meanRoot-.1698710834)>1e-7||Math.abs(frozen[1].meanRoot-.06510256492)>1e-7||Math.abs(frozen[2].meanRoot-frozen[0].meanRoot)>1e-9||Math.abs(gauge.meanRoot-frozen[1].meanRoot)>1e-9)throw Error("PCE1");
+ const short=[.1,.2,.4].map(t=>{let a=model(2,3,0,1201,0,t,.00025,t),b=model(2,3,0,1201,pi/2,t,.00025,t);return [t,(a.root-b.root)/t**6,7/1440]});
+ const dynamic=[];
+ for(let b of [2,3])for(let seed of [1201,1202,1203,1204])for(let mode of [0,1,-1])dynamic.push(model(b,3,mode,seed,null,6,.0025,.05));
+ let d=dynamic.find(x=>x.mode===1&&x.b===2),df=model(2,3,1,d.seed,null,6,.00125,.05);
+ for(let x of [...frozen,fine,gauge,...dynamic,df]){if(x.actionError>1e-7)throw Error("action");if(x.mode!==-1&&x.energyError>1e-7)throw Error("energy");if(x.mode===-1&&(x.wrongEnergyError>1e-7||Math.abs(x.energyError-2*x.maxK)>1e-7||x.energyError<1e-3))throw Error("wrong sign");}
+ const early=[.05,.1,.2].map(t=>{let a=model(2,3,1,1201,pi/3,t,.00025,t);let th=pi/3;return {t,phaseRatio:a.rootPhaseChange/(g0*.5*Math.sin(th)*t**4/6),kineticRatio:a.K/(2*g0**2*.25*Math.sin(th)**2*t**6/9)}});
+ return {exact,frozen,fineDelta:Math.abs(fine.meanRoot-frozen[1].meanRoot),gaugeDelta:Math.abs(gauge.meanRoot-frozen[1].meanRoot),short,dynamic,dynamicFineDelta:Math.abs(df.meanRoot-d.meanRoot),early};
+}
+console.log(JSON.stringify(C8(),null,2));
+```
+
+Actual output (full reproducible values):
+```json
+{
+  "exact": [
+    {},
+    {
+      "0": 4
+    },
+    {
+      "1": 2,
+      "-1": 2
+    },
+    {
+      "0": 36
+    },
+    {
+      "1": 42,
+      "-1": 42
+    },
+    {
+      "0": 444,
+      "2": 12,
+      "-2": 12
+    }
+  ],
+  "frozen": [
+    {
+      "b": 2,
+      "L": 7,
+      "mode": 0,
+      "seed": 1201,
+      "theta": 0,
+      "stop": 14,
+      "h": 0.005,
+      "meanRoot": 0.16987108336627418,
+      "root": 0.05831678117075431,
+      "actionError": 4.444111745272039e-12,
+      "energyError": 7.460082031285342e-12,
+      "wrongEnergyError": 7.460082031285342e-12,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 2,
+      "L": 7,
+      "mode": 0,
+      "seed": 1201,
+      "theta": 1.5707963267948966,
+      "stop": 14,
+      "h": 0.005,
+      "meanRoot": 0.06510256492310311,
+      "root": 0.0046713554166934,
+      "actionError": 3.98825417136095e-12,
+      "energyError": 4.5706722543203785e-28,
+      "wrongEnergyError": 4.5706722543203785e-28,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 2,
+      "L": 7,
+      "mode": 0,
+      "seed": 1201,
+      "theta": 3.141592653589793,
+      "stop": 14,
+      "h": 0.005,
+      "meanRoot": 0.16987108336627413,
+      "root": 0.058316781170754256,
+      "actionError": 4.446665258228677e-12,
+      "energyError": 7.460217773397337e-12,
+      "wrongEnergyError": 7.460217773397337e-12,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 2,
+      "L": 7,
+      "mode": 0,
+      "seed": 1201,
+      "theta": null,
+      "stop": 14,
+      "h": 0.005,
+      "meanRoot": 0.0657231989689893,
+      "root": 0.006655648783797442,
+      "actionError": 3.966049710868447e-12,
+      "energyError": 5.638367377158726e-13,
+      "wrongEnergyError": 5.638367377158726e-13,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    }
+  ],
+  "fineDelta": 7.755462938519031e-13,
+  "gaugeDelta": 1.3877787807814457e-17,
+  "short": [
+    [
+      0.1,
+      0.004838832778908396,
+      0.004861111111111111
+    ],
+    [
+      0.2,
+      0.004772583328538358,
+      0.004861111111111111
+    ],
+    [
+      0.4,
+      0.004515909242391737,
+      0.004861111111111111
+    ]
+  ],
+  "dynamic": [
+    {
+      "b": 2,
+      "L": 3,
+      "mode": 0,
+      "seed": 1201,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.1759219411101096,
+      "root": 0.012187358957358795,
+      "actionError": 5.229150445984487e-14,
+      "energyError": 7.743805596760467e-15,
+      "wrongEnergyError": 7.743805596760467e-15,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": 1,
+      "seed": 1201,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.1762963063486417,
+      "root": 0.03045694817811699,
+      "actionError": 2.7422508708241367e-14,
+      "energyError": 2.395098008811658e-13,
+      "wrongEnergyError": 0.10039996450697725,
+      "maxK": 0.0501999822534298,
+      "K": 0.028782162609296575,
+      "rootPhaseChange": 0.9907943069739775
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": -1,
+      "seed": 1201,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.18591854460208085,
+      "root": 0.021165318226843574,
+      "actionError": 7.127631818093505e-14,
+      "energyError": 0.10236686489355726,
+      "wrongEnergyError": 2.3783752745032416e-13,
+      "maxK": 0.051183432446727586,
+      "K": 0.041410396830464304,
+      "rootPhaseChange": -0.9517039970238973
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": 0,
+      "seed": 1202,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.18427205400173394,
+      "root": 0.013488128052270431,
+      "actionError": 5.595524044110789e-14,
+      "energyError": 1.9071549894889017e-14,
+      "wrongEnergyError": 1.9071549894889017e-14,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": 1,
+      "seed": 1202,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.17839980697226726,
+      "root": 0.0073818407565850695,
+      "actionError": 5.240252676230739e-14,
+      "energyError": 2.071537386072464e-13,
+      "wrongEnergyError": 0.07764008948803144,
+      "maxK": 0.038820044743915316,
+      "K": 0.038820044743915316,
+      "rootPhaseChange": 0.9704014156133716
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": -1,
+      "seed": 1202,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.1957271366384551,
+      "root": 0.03735078062348998,
+      "actionError": 6.195044477408373e-14,
+      "energyError": 0.0597535758374263,
+      "wrongEnergyError": 1.7475604296990355e-13,
+      "maxK": 0.02987678791862603,
+      "K": 0.02987678791862603,
+      "rootPhaseChange": -0.8892596529677319
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": 0,
+      "seed": 1203,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.2007035194957516,
+      "root": 0.03139502760236702,
+      "actionError": 5.5067062021407764e-14,
+      "energyError": 4.121442770399497e-14,
+      "wrongEnergyError": 4.121442770399497e-14,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": 1,
+      "seed": 1203,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.19881240670458486,
+      "root": 0.03215833812377496,
+      "actionError": 5.950795411990839e-14,
+      "energyError": 3.0472846468398984e-13,
+      "wrongEnergyError": 0.10205076066399116,
+      "maxK": 0.051025380331864996,
+      "K": 0.051025380331864996,
+      "rootPhaseChange": 1.135658191758623
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": -1,
+      "seed": 1203,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.20868586286750743,
+      "root": 0.035346700454808935,
+      "actionError": 5.1514348342607263e-14,
+      "energyError": 0.07963220217563688,
+      "wrongEnergyError": 9.964945535401171e-14,
+      "maxK": 0.03981610108780894,
+      "K": 0.029513518521796834,
+      "rootPhaseChange": -1.0112378944668456
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": 0,
+      "seed": 1204,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.16304069355987807,
+      "root": 0.0009560256314363256,
+      "actionError": 5.4289905904170155e-14,
+      "energyError": 3.044786645034492e-14,
+      "wrongEnergyError": 3.044786645034492e-14,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": 1,
+      "seed": 1204,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.16062329782392726,
+      "root": 0.0006152637417375305,
+      "actionError": 5.3734794391857577e-14,
+      "energyError": 1.609302968663684e-13,
+      "wrongEnergyError": 0.0612997918854853,
+      "maxK": 0.030649895942715267,
+      "K": 0.02406749437465743,
+      "rootPhaseChange": 0.8839268522014381
+    },
+    {
+      "b": 2,
+      "L": 3,
+      "mode": -1,
+      "seed": 1204,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.1696162096432682,
+      "root": 0.004248312631752184,
+      "actionError": 4.6407322429331543e-14,
+      "energyError": 0.05782770948371251,
+      "wrongEnergyError": 1.2620460232426467e-13,
+      "maxK": 0.0289138547418464,
+      "K": 0.019488863031261933,
+      "rootPhaseChange": -0.8197955720424002
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": 0,
+      "seed": 1201,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.20184310691381513,
+      "root": 0.09928338548791833,
+      "actionError": 5.007105841059456e-14,
+      "energyError": 1.2818088604427125e-14,
+      "wrongEnergyError": 1.2818088604427125e-14,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": 1,
+      "seed": 1201,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.20334151282340937,
+      "root": 0.10412741790661312,
+      "actionError": 4.873879078104437e-14,
+      "energyError": 7.681355551625302e-14,
+      "wrongEnergyError": 0.04279842401601096,
+      "maxK": 0.021399212007967877,
+      "K": 0.021399212007967877,
+      "rootPhaseChange": 0.3290145036273515
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": -1,
+      "seed": 1201,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.2016087896766909,
+      "root": 0.10005711897046567,
+      "actionError": 5.051514762044462e-14,
+      "energyError": 0.051575151272925224,
+      "wrongEnergyError": 1.290079154614432e-13,
+      "maxK": 0.025787575636398358,
+      "K": 0.025787575636398358,
+      "rootPhaseChange": -0.32144321363298856
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": 0,
+      "seed": 1202,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.2043654468634197,
+      "root": 0.11550133102514341,
+      "actionError": 4.674038933671909e-14,
+      "energyError": 1.6601303665098044e-15,
+      "wrongEnergyError": 1.6601303665098044e-15,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": 1,
+      "seed": 1202,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.20378551934904537,
+      "root": 0.11265010219165589,
+      "actionError": 4.618527782440651e-14,
+      "energyError": 1.1089740237224532e-13,
+      "wrongEnergyError": 0.060737319683131355,
+      "maxK": 0.030368659841510572,
+      "K": 0.030368659841510572,
+      "rootPhaseChange": 0.27296661251006427
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": -1,
+      "seed": 1202,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.20564225118643958,
+      "root": 0.12125253940394261,
+      "actionError": 4.951594689828198e-14,
+      "energyError": 0.060051263712673136,
+      "wrongEnergyError": 1.188424358922191e-13,
+      "maxK": 0.030025631856277588,
+      "K": 0.030025631856277588,
+      "rootPhaseChange": -0.2701139364951882
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": 0,
+      "seed": 1203,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.2371650055141745,
+      "root": 0.15712226798347953,
+      "actionError": 5.218048215738236e-14,
+      "energyError": 4.6015274923760785e-14,
+      "wrongEnergyError": 4.6015274923760785e-14,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": 1,
+      "seed": 1203,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.23473953287104718,
+      "root": 0.15097942092716726,
+      "actionError": 5.517808432387028e-14,
+      "energyError": 1.1332601523861285e-13,
+      "wrongEnergyError": 0.031769078662276906,
+      "maxK": 0.01588453933108182,
+      "K": 0.01588453933108182,
+      "rootPhaseChange": 0.3503126046649294
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": -1,
+      "seed": 1203,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.24001458391848562,
+      "root": 0.1657977727914821,
+      "actionError": 4.9404924595819466e-14,
+      "energyError": 0.03189223903521123,
+      "wrongEnergyError": 1.8465697720904117e-14,
+      "maxK": 0.01594611951760145,
+      "K": 0.01594611951760145,
+      "rootPhaseChange": -0.34336188838186243
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": 0,
+      "seed": 1204,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.20489883949430795,
+      "root": 0.06507061971138395,
+      "actionError": 4.9404924595819466e-14,
+      "energyError": 1.6747887798818084e-14,
+      "wrongEnergyError": 1.6747887798818084e-14,
+      "maxK": 0,
+      "K": 0,
+      "rootPhaseChange": 0
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": 1,
+      "seed": 1204,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.20332751570083354,
+      "root": 0.0633671788565657,
+      "actionError": 4.796163466380676e-14,
+      "energyError": 1.0358033875057515e-13,
+      "wrongEnergyError": 0.04592424306368066,
+      "maxK": 0.02296212153181008,
+      "K": 0.022399519860765098,
+      "rootPhaseChange": 0.4470511793687295
+    },
+    {
+      "b": 3,
+      "L": 3,
+      "mode": -1,
+      "seed": 1204,
+      "theta": null,
+      "stop": 6,
+      "h": 0.0025,
+      "meanRoot": 0.20856934804934527,
+      "root": 0.07599018734748723,
+      "actionError": 5.1736392947532295e-14,
+      "energyError": 0.047051840319033075,
+      "wrongEnergyError": 6.895525817007808e-14,
+      "maxK": 0.02352592015948675,
+      "K": 0.02352592015948675,
+      "rootPhaseChange": -0.405045922601469
+    }
+  ],
+  "dynamicFineDelta": 1.7763568394002505e-15,
+  "early": [
+    {
+      "t": 0.05,
+      "phaseRatio": 0.9991879120339101,
+      "kineticRatio": 0.9975656849729576
+    },
+    {
+      "t": 0.1,
+      "phaseRatio": 0.9967565183209208,
+      "kineticRatio": 0.9903008186199742
+    },
+    {
+      "t": 0.2,
+      "phaseRatio": 0.9871037952064733,
+      "kineticRatio": 0.9618041757043909
+    }
+  ]
+}
+```
+
+Interpretation: exact moment result and independent time integrator establish a non-arithmetic flux response and conservation sign test in this finite model. They reproduce and extend the peer's local model, not a significant discovery of RH as physical law. Random control is a finite small ensemble; no asymptotic physical inference. P1 remains OPEN.
+
+RESUME HERE: manager audit C8's sixth-order intensity coefficient and canonical-sign negative control. Next lane task: certify independently specified conservative nonlattice physical model with a spectral observable beyond density, once a concrete peer generator is available; otherwise derive a predeclared controlled wave propagation test. Do not repeat generic half-exponent or abstract RH equivalents. No competing board edits, schedules, protected workflows or physical gates changed. Routine private checkpoint only.
