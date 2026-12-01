@@ -1,0 +1,101 @@
+VALIDATION_LOG — native_family_existence/13_sum_rpow_zeros_le — Grok run 2026-12-01 (GMT)
+Commands: LEAN_PATH=$(cat lean_path.txt) OMP_NUM_THREADS=1 nice -n 19 ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <file>; python3 constants_check.py; git rev-parse/hash-object blob check in /workspace/rh_up9
+oleans: /workspace/nfe_lean_out (compiled from the pinned source in an earlier Grok run, mtime 2026-11-25; not rebuilt in this run)
+Replay file = upstream SumRpowZerosLe.lean with namespace renamed (2 lines), plus 2 leading comment lines, one extra import of the original module (for the type-equality check) and 2 trailing check lines; replay_diff.txt shows the diff of the body.
+
+######## RH_Run14SumRpowZerosCompanion.log
+=== RH_Run14SumRpowZerosCompanion.lean sha256=1a0d71cb203f19c9f55b5909f7680ad8bb1505337f09e676392a16439615e4cd start 2026-12-01 16:18:53 GMT
+'GlobalTheory.Lin.ZeroSum.sum_rpow_zeros_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.T.exists_sum_characters_finsum_zeros_rpow_re_sub_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalTheory.Lin.ZeroSum.mem_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.ZeroSum.total_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.ZeroSum.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.Lin.LogFree.zero_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalTheory.LogDerivHigher.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- exit=0 wall=6s end 2026-12-01 16:18:59 GMT
+
+######## Replay_SumRpowZerosLe.log
+=== Replay_SumRpowZerosLe.lean sha256=24f3a2aa7b225b1f1d6a6942f379553e48d315322b986e992fe29e5bcbe5e1a5 start 2026-12-01 16:17:56 GMT
+'Run14Replay.ZeroSum.sum_rpow_zeros_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- exit=0 wall=14s end 2026-12-01 16:18:10 GMT
+
+######## replay_diff.txt
+8c8
+< namespace Run14Replay.ZeroSum
+---
+> namespace GlobalTheory.Lin.ZeroSum
+234c234
+< end Run14Replay.ZeroSum
+---
+> end GlobalTheory.Lin.ZeroSum
+diff exit=1
+
+######## Mutant_sum_rpow_drop_eta_nonneg.log
+=== Mutant_sum_rpow_drop_eta_nonneg.lean sha256=2376a59b91b2f412174c664181e921014cc9884540b3986641c7438c3cb53ea8 start 2026-12-01 16:17:28 GMT
+Mutant_sum_rpow_drop_eta_nonneg.lean:5:2: error: Type mismatch
+  ZeroSum.sum_rpow_zeros_le
+has type
+  ∃ A C η₀,
+    0 < A ∧
+      0 < C ∧
+        0 < η₀ ∧
+          ∀ (q : ℕ) [inst : NeZero q] (T u η : ℝ),
+            2 ≤ T →
+              (↑q * T) ^ A ≤ u →
+                0 ≤ η →
+                  ∑ χ, ∑ᶠ (ρ : ℂ) (_ : ρ ∈ zerosBox χ (1 / 2) T ∩ {ρ | ρ.re ≤ 1 - η}), ↑(ord χ ρ) * u ^ (ρ.re - 1) ≤
+                    C * (u ^ (-η / 2) + u ^ (-η₀))
+but is expected to have type
+  ∃ A C η₀,
+    0 < A ∧
+      0 < C ∧
+        0 < η₀ ∧
+          ∀ (q : ℕ) [inst : NeZero q] (T u η : ℝ),
+            2 ≤ T →
+              (↑q * T) ^ A ≤ u →
+                ∑ χ, ∑ᶠ (ρ : ℂ) (_ : ρ ∈ zerosBox χ (1 / 2) T ∩ {ρ | ρ.re ≤ 1 - η}), ↑(ord χ ρ) * u ^ (ρ.re - 1) ≤
+                  C * (u ^ (-η / 2) + u ^ (-η₀))
+--- exit=1 wall=5s end 2026-12-01 16:17:33 GMT
+
+######## Mutant_layers_drop_eta_nonneg.log
+=== Mutant_layers_drop_eta_nonneg.lean sha256=8ec836878a902ef6f827dc414bb9d4486c33819dc380c36b486c883abbfe028e start 2026-12-01 16:17:33 GMT
+Mutant_layers_drop_eta_nonneg.lean:8:2: error: Type mismatch
+  GlobalTheory.Lin.ZeroSum.layers s w δ hw hL J hJ
+has type
+  0 ≤ ?m.104 →
+    ∑ i ∈ s with ?m.104 ≤ δ i, w i * Real.exp (-(L * δ i)) ≤
+      ∑ j ∈ Finset.range J, Real.exp (-(L * ?m.104) - ↑j) * ∑ i ∈ s with δ i ≤ min (?m.104 + (↑j + 1) / L) e, w i +
+        Real.exp (-(L * e)) * ∑ i ∈ s, w i
+but is expected to have type
+  ∑ i ∈ s with η ≤ δ i, w i * Real.exp (-(L * δ i)) ≤
+    ∑ j ∈ Finset.range J, Real.exp (-(L * η) - ↑j) * ∑ i ∈ s with δ i ≤ min (η + (↑j + 1) / L) e, w i +
+      Real.exp (-(L * e)) * ∑ i ∈ s, w i
+--- exit=1 wall=5s end 2026-12-01 16:17:38 GMT
+
+######## source_blob_check.log
+=== source blob check 2026-12-01 16:18:34 GMT (repo /workspace/rh_up9 at 40e56bab026552e089d7afcfeff08d2defb9c005)
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/SumRpowZerosLe.lean	bb5e819086d72cc4fa0227913c59a44e9dcd3c90	bb5e819086d72cc4fa0227913c59a44e9dcd3c90
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/SumRpowZerosLeStatement.lean	a490e42f25da15b066d2861e79bbd9bec4783a61	a490e42f25da15b066d2861e79bbd9bec4783a61
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LogFreeZeroDensityDirichletOneModulus.lean	65835cc3386c6826f6514c9612e7ab84f0a9dc2b	65835cc3386c6826f6514c9612e7ab84f0a9dc2b
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LogFreeZeroDensityDirichletOneModulusStatement.lean	69a09242c8d118f4d5b1b97aa9829807d70a2671	69a09242c8d118f4d5b1b97aa9829807d70a2671
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/IteratedDerivLogDerivDirichletLViaNearbyZeros.lean	f2b91aa51c9efe4ae186c7d268022d448e46e4fa	f2b91aa51c9efe4ae186c7d268022d448e46e4fa
+MATCH	src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/IteratedDerivLogDerivDirichletLViaNearbyZerosStatement.lean	38d3c5c10e12d5b2f10f2e09a9414ec1b1f324b4	38d3c5c10e12d5b2f10f2e09a9414ec1b1f324b4
+MATCH	src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/ZerosDisc.lean	23e05538f0493067c9c836f32453115a1a094d24	23e05538f0493067c9c836f32453115a1a094d24
+
+######## constants_run.log
+=== constants_check.py sha256=afb20f31d4e873e69dbd4d24ba2f8647b2627521cb1f8b8edeebb3b69202250c start 2026-12-01 16:18:34 GMT
+ok   total_count: 2*ceil(T)+1 <= 4T for T>=2 (exact, 2003 samples)
+ok   total_count: (T+1)+2 <= 3T for T>=2 (exact)
+ok   total_count: 4T * C q 3T = 12 C q T^2 (symbolic coefficient 4*3)
+ok   mem_disc: 1/2<=x<1 => |x-2|<=2 and |x-2|+1<=3 (exact grid)
+ok   main: (2A1+4/e)M<=L => 2A1*M<=L and 4M<=eL (exact, 2000 random)
+ok   hA: exponent inequality (exact, 3000 random)
+ok   hB: -(Le)+2M <= -(e/2)L given 4M<=eL (exact, 2000 random)
+ok   K = 1/(1-e^{-1/2}) = 2.5414940825368 (mpmath 50 dps)
+ok   layers instance satisfies hL (L>0) and hJ (L*e < J)
+     layers(η=-10): LHS = 1.0, RHS = 0.606530659713
+ok   layers FAILS without 0<=η at this instance (LHS > RHS)
+ALL OK
+--- exit=0
