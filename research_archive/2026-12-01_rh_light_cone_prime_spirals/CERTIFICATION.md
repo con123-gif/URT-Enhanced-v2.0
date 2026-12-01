@@ -2035,3 +2035,344 @@ console.log(JSON.stringify(C9(),null,2));
 Interpretation: fine-grid independent FE reproduces PM2 classification (ground 10/24 prime dark, 48/71 composite bright; Weyl 18/24, 53/71), despite distinct consistent mass and quadrature. Compare manager finest FD E1=.9770154845, E96=5.4822353916; FE convergence and domain extension above. The finite matched-channel offset obstruction is robust to measured mesh changes; this is a scoped numerical falsification, not physical validation or RH proof. No lab data, no zeta inputs, no universal no-go, no CI run or rigorous continuum bound. Status P1 OPEN; prior C8 not superseded.
 
 RESUME HERE: manager audit C9 independent FE and the common-offset half-power interval condition. Next certification task: follow manager's next board assignment; if still on the local confinement model, independently enclose the two extremal factor-channel detunings or test actual overlap only if unowned. No routine user notification.
+
+
+## C10 — independent continuum-edge count and root spectroscopy selection (2026-12-01)
+
+Physics hypothesis: the equal-generation-length shrinking binary string tree generates the logarithmic spectral density in a physically observable root scattering/force-response channel, without arithmetic inputs. Manager P-M3 latest BOARD.md blob 8fea21a49a7ce8627f8ee3a878fa49dfd37a602b explicitly assigns independent SC8 continuum count and degeneracy audit to this lane. Read SC8 SPIRAL_COMPUTATION.md blob 4e020044ec41c8965eeedf25a12b0196b8d06c24, AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c and own C9. This is independent of the sibling-symmetry-breaking experiment assigned to the SC lane. Preserve all prior work. No changes to old gates or workflows.
+
+Model: finite full binary tree with level j edge length ell0*r^j, constant tension F and mass per length mu; Kirchhoff matching, free root, fixed leaves. k=omega*ell0/sqrt(F/mu). Total mass at depth D is mu*ell0*sum_{j=1}^D (2r)^j, so r=.5 entails D*mu*ell0, not a finite-mass infinite object. No prime or zeta input. Controls r=.4,.6 and eight seeded generation-jitter configurations retaining sibling symmetry; isolated intervals validate both endpoint conventions.
+
+Independent count (no spatial mesh): for k away from individual edge Dirichlet poles, decompose the quadratic form q-k²||u||² into zero-vertex functions and edgewise solutions of u''+k²u=0 at prescribed vertex values. The two subspaces are form-orthogonal by integration by parts, and inertia adds. The Dirichlet interiors contribute sum_e floor(k L_e/pi). In dimensionless length units, each edge contributes k[[cot(kL),-csc(kL)],[-csc(kL),cot(kL)]] to the remaining vertex form, restricted to free vertices. For a weighted radial chain multiply by edge weight. At nonzero Schur pivots, eliminate from leaves to root. Each level j pivot occurs 2^j times in the tree, and the radial-chain variant once. The negative inertia gives the remaining count. Counts are strict (<k), equal to <=k when there is no eigenvalue at threshold. This is an exact analytic identity for regular real k, not a floating-point rigorous enclosure: trig and pivots evaluated in double precision, small denominators checked. Independent direct tree recurrence and radial-sector decomposition agree for every tested deterministic and random configuration. SC8's tail bound follows by Cauchy-Schwarz along a descendant ray and summing disjoint branch energies at each level, then geometric summation. It also holds on the finite tree when leaves are fixed. All 18 direct D18 counts lie within its analytical Dirichlet/Neumann bracket. No CI execution claimed.
+
+Additional physical prediction: root force drive and root displacement readout (unperturbed free root) see only the globally symmetric subspace. The automorphism group of the finite or symmetric infinite tree leaves root evaluation invariant; its orthogonal complement has zero root value. Equivalently, every sibling-antisymmetric mode vanishes at the root, and a nonzero radial eigenfunction with free root cannot have zero root value by ODE uniqueness and flux matching. Thus the root compliance spectral expansion has only the radial-sector poles (positive nonzero residues proportional to squared root amplitudes); accidental coincidences do not create additional root poles. Root-local spectroscopy cannot see the bulk multiplicity growth. In the infinite Dirichlet-at-infinity model, the same weighted radial chain has weights 2^(j-1), with the SC8 tail gap inherited by restricting to radial functions. Bracket at d=log(k)/log(1/r)+O(1), where the tail is above k, and decouple only the d radial intervals: their individual Dirichlet/Neumann counts differ by at most one. The sum of interval lengths is r/(1-r) up to an O(1/k) tail. Consequently N_root(k)=r*k/((1-r)*pi)+O(log(2+k)), even when the bulk count for r=.5 is k log(k)/(pi log 2)+O(k). The ratio N_root/N_bulk is asymptotic to log(2)/log(k) in this critical symmetric idealization. For finite r=.5 D=18 and k=1126.4, only 358 radial poles among 3284 bulk eigenvalues counted with multiplicity (10.90%); the distinct bulk frequency count is at most 1067. This is a discriminating experimental observable: compare root force-response peaks to spatially resolved modal counting, with ideal resolution and symmetry; generic imperfect symmetry can activate dark modes, and their residue strength is not established here. This is an obstruction to a root-only spectral identification, not a general physical no-go or evidence for RH. The symmetry-darkening mechanism is standard group selection; no novelty claim. Mass, damping, accessibility, symmetry breaking and empirical validation are outstanding.
+
+Executed twice in JS runtime (no mesh or time-stepping, all assertions completed); code and second actual output follow. D18 deterministic counts reproduce all 18 SC8 fine FE total counts; D16 at r=.6,k=1126.4 gives 18891 instead of FE 18892, and distinct bound at r=.6,k=563.2 is 928 instead of 929. Random controls differ by up to four counts from fine mass-lumped FE, consistent with finite discretization effects but not a certified error attribution. Depth and random controls are not asymptotic evidence.
+```javascript
+function experiment(){
+ const ks=[35.2,70.4,140.8,281.6,563.2,1126.4];
+ function inertiaCount(lengths,k,rootFree,radial){
+  const D=lengths.length-1, mult=j=>radial?1:2**j, w=j=>radial?2**(j-1):1;
+  let poles=0,neg=0,minSin=1,minPivot=Infinity;
+  const cot=[],csc=[];
+  for(let j=1;j<=D;j++){const x=k*lengths[j],s=Math.sin(x);minSin=Math.min(minSin,Math.abs(s));if(Math.abs(s)<1e-10)throw Error("edge pole");cot[j]=Math.cos(x)/s;csc[j]=1/s;poles+=mult(j)*Math.floor(x/Math.PI);}
+  let last=null;
+  for(let j=D-1;j>= (rootFree?0:1);j--){
+   const children=radial?1:2;
+   let p=(j===0?0:w(j)*cot[j])+children*w(j+1)*cot[j+1];
+   if(last!==null)p-=children*(w(j+1)*csc[j+1])**2/last;
+   minPivot=Math.min(minPivot,Math.abs(p));
+   if(Math.abs(p)<1e-10)throw Error("Schur pole");
+   if(p<0)neg+=mult(j);
+   last=p;
+  }
+  return {n:poles+neg,minSin,minPivot};
+ }
+ function sectors(L,k){
+  let bright=inertiaCount(L,k,true,true).n, distinct=bright,total=bright;
+  for(let j=0;j<L.length-1;j++){
+   let v=inertiaCount([0,...L.slice(j+1)],k,false,true).n;
+   total+=2**j*v;distinct+=v;
+  }
+  return {bright,distinct,total};
+ }
+ function bounds(r,k){let d=0;while(Math.sqrt((1-r)*(1-r*r))*r**(-d-1)<=k)d++;let lo=0,edges=0;for(let j=1;j<=d;j++){lo+=2**j*Math.floor(k*r**j/Math.PI);edges+=2**j;}return {d,lo,hi:lo+edges};}
+ let rows=[],minSin=1,minPivot=Infinity;
+ for(const r of [.4,.5,.6])for(const k of ks){
+  let L=Array.from({length:19},(_,j)=>j?r**j:0),a=inertiaCount(L,k,true,false),b=inertiaCount(L.slice(0,17),k,true,false),s=sectors(L,k),z=bounds(r,k);
+  minSin=Math.min(minSin,a.minSin,b.minSin);minPivot=Math.min(minPivot,a.minPivot,b.minPivot);
+  if(a.n!==s.total||b.n>a.n||a.n<z.lo||a.n>z.hi)throw Error("count mismatch");
+  rows.push({r,k,N18:a.n,N16:b.n,bright:s.bright,distinct:s.distinct,lo:z.lo,hi:z.hi});
+ }
+ let controls=[];
+ for(const rootFree of [false,true])for(const k of [3.1,7.3,15.1,30.2]){
+  let x=inertiaCount([0,1],k,rootFree,true).n, y=Math.floor(k/Math.PI+(rootFree?.5:0));if(x!==y)throw Error("interval");controls.push([rootFree,k,x]);
+ }
+ let random=[];
+ for(let i=0;i<8;i++){let x=7811+i*419;let L=Array.from({length:19},(_,j)=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return j?2**(-j)*(.75+.5*x/4294967296):0});let k=ks.at(-1),a=inertiaCount(L,k,true,false),s=sectors(L,k);if(a.n!==s.total)throw Error("random");random.push({seed:7811+i*419,N:a.n,bright:s.bright,distinct:s.distinct});}
+ return {rows,controls,random,minSin,minPivot};
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+```json
+{
+  "rows": [
+    {
+      "r": 0.4,
+      "k": 35.2,
+      "N18": 18,
+      "N16": 18,
+      "bright": 7,
+      "distinct": 16,
+      "lo": 12,
+      "hi": 42
+    },
+    {
+      "r": 0.4,
+      "k": 70.4,
+      "N18": 47,
+      "N16": 47,
+      "bright": 15,
+      "distinct": 36,
+      "lo": 36,
+      "hi": 98
+    },
+    {
+      "r": 0.4,
+      "k": 140.8,
+      "N18": 107,
+      "N16": 107,
+      "bright": 30,
+      "distinct": 76,
+      "lo": 94,
+      "hi": 156
+    },
+    {
+      "r": 0.4,
+      "k": 281.6,
+      "N18": 240,
+      "N16": 240,
+      "bright": 59,
+      "distinct": 154,
+      "lo": 198,
+      "hi": 324
+    },
+    {
+      "r": 0.4,
+      "k": 563.2,
+      "N18": 524,
+      "N16": 524,
+      "bright": 119,
+      "distinct": 313,
+      "lo": 438,
+      "hi": 692
+    },
+    {
+      "r": 0.4,
+      "k": 1126.4,
+      "N18": 1083,
+      "N16": 1083,
+      "bright": 239,
+      "distinct": 632,
+      "lo": 994,
+      "hi": 1504
+    },
+    {
+      "r": 0.5,
+      "k": 35.2,
+      "N18": 47,
+      "N16": 47,
+      "bright": 11,
+      "distinct": 29,
+      "lo": 26,
+      "hi": 88
+    },
+    {
+      "r": 0.5,
+      "k": 70.4,
+      "N18": 116,
+      "N16": 116,
+      "bright": 22,
+      "distinct": 62,
+      "lo": 74,
+      "hi": 200
+    },
+    {
+      "r": 0.5,
+      "k": 140.8,
+      "N18": 276,
+      "N16": 276,
+      "bright": 44,
+      "distinct": 128,
+      "lo": 192,
+      "hi": 446
+    },
+    {
+      "r": 0.5,
+      "k": 281.6,
+      "N18": 642,
+      "N16": 642,
+      "bright": 89,
+      "distinct": 262,
+      "lo": 472,
+      "hi": 982
+    },
+    {
+      "r": 0.5,
+      "k": 563.2,
+      "N18": 1463,
+      "N16": 1463,
+      "bright": 179,
+      "distinct": 530,
+      "lo": 1122,
+      "hi": 2144
+    },
+    {
+      "r": 0.5,
+      "k": 1126.4,
+      "N18": 3284,
+      "N16": 3284,
+      "bright": 358,
+      "distinct": 1067,
+      "lo": 2602,
+      "hi": 4648
+    },
+    {
+      "r": 0.6,
+      "k": 35.2,
+      "N18": 111,
+      "N16": 111,
+      "bright": 17,
+      "distinct": 51,
+      "lo": 60,
+      "hi": 570
+    },
+    {
+      "r": 0.6,
+      "k": 70.4,
+      "N18": 372,
+      "N16": 372,
+      "bright": 33,
+      "distinct": 108,
+      "lo": 218,
+      "hi": 1240
+    },
+    {
+      "r": 0.6,
+      "k": 140.8,
+      "N18": 961,
+      "N16": 961,
+      "bright": 67,
+      "distinct": 226,
+      "lo": 620,
+      "hi": 4714
+    },
+    {
+      "r": 0.6,
+      "k": 281.6,
+      "N18": 2907,
+      "N16": 2907,
+      "bright": 134,
+      "distinct": 460,
+      "lo": 1522,
+      "hi": 9712
+    },
+    {
+      "r": 0.6,
+      "k": 563.2,
+      "N18": 7612,
+      "N16": 7612,
+      "bright": 268,
+      "distinct": 928,
+      "lo": 5014,
+      "hi": 21396
+    },
+    {
+      "r": 0.6,
+      "k": 1126.4,
+      "N18": 18892,
+      "N16": 18891,
+      "bright": 538,
+      "distinct": 1872,
+      "lo": 12634,
+      "hi": 78168
+    }
+  ],
+  "controls": [
+    [
+      false,
+      3.1,
+      0
+    ],
+    [
+      false,
+      7.3,
+      2
+    ],
+    [
+      false,
+      15.1,
+      4
+    ],
+    [
+      false,
+      30.2,
+      9
+    ],
+    [
+      true,
+      3.1,
+      1
+    ],
+    [
+      true,
+      7.3,
+      2
+    ],
+    [
+      true,
+      15.1,
+      5
+    ],
+    [
+      true,
+      30.2,
+      10
+    ]
+  ],
+  "random": [
+    {
+      "seed": 7811,
+      "N": 3259,
+      "bright": 368,
+      "distinct": 1074
+    },
+    {
+      "seed": 8230,
+      "N": 3371,
+      "bright": 398,
+      "distinct": 1154
+    },
+    {
+      "seed": 8649,
+      "N": 3397,
+      "bright": 408,
+      "distinct": 1199
+    },
+    {
+      "seed": 9068,
+      "N": 3556,
+      "bright": 398,
+      "distinct": 1179
+    },
+    {
+      "seed": 9487,
+      "N": 3298,
+      "bright": 392,
+      "distinct": 1138
+    },
+    {
+      "seed": 9906,
+      "N": 3218,
+      "bright": 380,
+      "distinct": 1097
+    },
+    {
+      "seed": 10325,
+      "N": 3644,
+      "bright": 394,
+      "distinct": 1173
+    },
+    {
+      "seed": 10744,
+      "N": 3266,
+      "bright": 376,
+      "distinct": 1092
+    }
+  ],
+  "minSin": 0.000002418925581104844,
+  "minPivot": 0.005289551296858264
+}
+```
+
+Status: exact model identities and numerical reproduction; physical identification OPEN. Manager handoff: root-visible pole count is linear even though bulk spectral density is logarithmic; require actual coupling/readout observables, not mode counts alone. RESUME HERE: await manager's next assignment, or independently bound residue activation by a small conservative symmetry-breaking perturbation (without duplicating SC's eigenvalue splitting). No routine user notification.
