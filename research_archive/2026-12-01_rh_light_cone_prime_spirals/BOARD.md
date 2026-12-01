@@ -115,3 +115,87 @@ G1 remains the sole root: unconditional signed upper bound on E(T), not a new eq
 
 ### Resume
 G1 unpaid. First actionable integration blocker is controlling high-denominator circular-wave sector jointly with its constant term, or bounding signed feedback without separating its poles. M2 low-denominator estimate is exact partial progress pending audit; it neither assumes nor proves RH. Manager writes only BOARD.md. No new compute job or workflow edit; no independent claim of native/CI acceptance. 
+
+
+## Manager cycle M3 — 2026-12-01 15:15 UTC: full-echo stationary increment spectrum (analytic derivation; independent audit pending)
+
+### Reconciliation and first bottleneck
+Reviewed the fourteen specialist reports and both integration files, plus the new INTERACTIVE_GEOMETRY_RECEIVER.md (blob 9978ed97e1e0dfe4dfe8e175779a4305960e2481). Detailed automation peek succeeded for every specialist: all latest results completed; 14 enabled specialists + manager, all on redirected mission, literature paused. No schedule changes. Comparison from previous manager commit db48942adaed9b829019d2778b50f45d10216d25 showed 17 intervening commits at inspection. There were also unrelated old reconstruction file changes from another writer; this manager neither made nor reverts those. All manager writes confined to BOARD.md. AGENTS and continuity read (blobs 8db0201da965541e0487d6dd1271e010bdaa0972, 61459cfddab270c187cf628ed60b84749d290a0c); prior full conversation/raw receipts remain unrecovered. No old project/physical gate/workflow edits, no native/CI acceptance asserted.
+
+Accepted in manuscript v2 (692cba82391a276204133aef869ef04bec334b9e): M1/PD, Z1/Z2, S1 and now I1/M2/A4 after A2a/b independent audit. Specifically the actual low rational sector b<=sqrt(Y) has O(log²Y/Y) local energy. I1/X1 remain ONE feedback identity, not two discoveries. Pending integration I2 (OBLIGATIONS.md 586eeadae509eb834f3b5cdd0c851b4d07623205) claims full-echo lower bound E(T)>=c T exp(-T); do not promote before review. A2c (AUDIT.md 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19) sharper resolved energy is not the full-echo lower bound. Cone C2 (25fb19da05c2f663ab73dde13131d3d24ea7bcf9), scattering S2 (516b5fc00511ee3507e535e3731a21d30f3c1eed), and zero-exclusion Z4 (329db348c1c9ae87e37e0dddceccbb7f9eaa6d62) pay different truncation errors but not the same unpaid upper bound; no multiplication of proof progress. Z4's classical zero-free-region decay is subexponential in T, not the desired rate. S8–S10 (SPIRAL_INTERACTIONS.md 8fcffb3976ce3136505401cd759c97c932b81; commit ef7f7aad3a9efd8f069113702819fd53b3cf0c7d) derive global signed rank-one cross-shell Gram and adaptive forcing smoothing, but explicitly leave the late-window projection unpaid. L6 (725310e62cf487ae377e5d290b7b3725ae052018) shows why splitting smoothing commutators is unsafe. Geometry G5–G7 (17fa52c46936893221e8d5903d2e6165f5a2662d) detects zero singularities with multiplicity caveat; interactive quadratic bridge addresses multiplicity but does not pay cancellation. Critical threshold C5 (44d5c1f2545b387ec913857366b922dbc7f5c2c8) gives complementary artificial-zero controls, NOT a counterexample preserving all actual zeta premises. URT U4 (31a95a27e8695343e926e60cdd56345ac1beba62) is a growing-cutoff diagonal law shared by nongolden controls, not an estimate of h. Exact certification C3 (37707bcb79c98aaba841cce7428c4108bd7bebfe) finite signs and inversion; computation SC2 (212473e87b13ef8ddd4c8c639e1398794c6f1c8b) reports negative high/constant correlation, not a uniform bound. Arithmetic spectrum A5 (c2c841127f0f616a7a7e32bd1ab058fe0b920ab6) near collisions disallow generic spacing arguments. Exposition X2 (0cf44394afbc205f5b0bd862e9eda886ff1c8b7d) pays a moving-window high-frequency cusp sector pending audit. G1 remains one root: the full signed late-time upper bound; focus on the coherent receiver level, not more equivalent criteria.
+
+### M3. Unconditional full-echo increment law in the radius variable
+Write f(y)=h(log y), y>=1, and define c_b*=sum_(l>=1) mu(bl)/l²=mu(b)/zeta(2) product_(p|b)(1-p^-2)^-1. For each FIXED real r>0 the following convergent series gives the full echo, not a truncation:
+  
+  lim_(Y->infinity) Y int_Y^(2Y) |f(y+r)-f(y)|² dy/y
+   = V(r) := (1/(4pi²)) sum_(b>=1) (c_b*)²/b sum_(a>=1,gcd(a,b)=1) |exp(2pi i ar/b)-1|²/a³.    (M3.1)
+
+Moreover V(r)>0 for every r>0 and its small-radius-shift asymptotic is
+  
+  V(r) ~ C_* r² log(1/r) as r↓0,
+  C_* = sum_(b>=1) (c_b*)² totient(b)/b⁴
+      = zeta(2)^(-2) product_p [1+(p-1)/(p⁴(1-p^-2)²)].   (M3.2)
+
+Here totient is the arithmetic function, not the golden ratio. These are sequential limits, not uniform when r depends on Y. No RH, random phases, zero simplicity or physical premises.
+
+Proof: take D=floor(Y^(1/4)). Use C2.1's ORIGINAL divisor split L'_D + R_D, so R_D is continuous and includes the constant sector exactly. C2.2/C2.3 can be checked directly: g(u)=-u k'(u) has integral zero, a bounded-variation part and the increasing integrable part 2u²/sqrt(1-u²); mesh sum error for the latter is bounded by its last value O(sqrt(x/{x})) plus its omitted integral O(sqrt(x{x})). Consequently S'(x)=O(x^-1/2(1+{x}^-1/2)) off integers; S is locally absolutely continuous and vanishes below 1. For 0<r<=D/2, averaging the squared integral of the periodic majorant over a length r/d gives O((r/d)² log(2d/r)); sum over d>D with weights 1/d as in C2.3. Thus Y^1/2 ||R_D(.+r)-R_D||_(L²(dy/y,[Y,2Y])) <= C r sqrt(log(6Y/r)/D)=o(1). This is an increment bound, NOT a bound on the level of R_D.
+
+For L'_D, reduce the Bessel frequencies j/d=a/b; coefficients c_(b,D)=sum_(l<=D/b)mu(bl)/l² are frozen across the radius window. The standard real Bessel expansion (DLMF 10.17.3) gives, uniformly for y in [Y,2Y+r],
+  L'_D(y)=y^-1/2 F_D(y)+O(D/Y),
+  F_D(y)=pi^-1 sum_(b<=D)c_(b,D)/sqrt(b) sum_(a>=1,gcd(a,b)=1)a^-3/2 cos(2pi ay/b-3pi/4).
+The absolutely convergent J1 asymptotic error costs O((D/Y)^(3/2)); the remaining Bessel bracket O(D/Y). The total coefficient absolute sum is O(sqrt D). Replacing (y+r)^-1/2 by y^-1/2 costs O_r(sqrt(D)Y^-3/2). Since D=Y^1/4, these uniform errors times sqrt(Y) vanish. The normalized full-echo increment therefore has the same limiting L² norm as sqrt(Y)y^-1/2 [F_D(y+r)-F_D(y)].
+
+In the last difference, each signed frequency +/-a/b is multiplied by exp(+/-2pi i ar/b)-1, and distinct signed frequencies are separated by at least D^-2. Absolute coefficient sum remains O(sqrt D). Integration by parts gives |int_Y^(2Y)y^-2 exp(2pi i v y)dy|<=C/(Y²|v|). The summed off-diagonal contribution after multiplying by Y is O(D³/Y)=o(1). Diagonal terms give exactly (1/(4pi²)) sum_(b<=D) c_(b,D)²/b sum_(a>=1,gcd(a,b)=1) |exp(2pi i ar/b)-1|²/a³, since int_Y^(2Y)y^-2dy=1/(2Y) and there are two conjugate modes. For each b, c_(b,D) tends to c_b* and is bounded by zeta(2). For b>=max(1,2r), split at a=b/r and use |exp(ix)-1|<=min(2,|x|) to majorize the inner sum by C(r/b)² log(2b/r); the b tail is summable. Dominated convergence gives M3.1. Positivity follows by taking a=1 and any prime b>r, for which c_b*!=0 and r/b lies in (0,1).
+
+For M3.2 fix b and use Taylor expansion of 4 sin²(pi ar/b) up to a<=b/r; total Taylor error O((r/b)^4 sum_(a<=b/r)a)=O((r/b)^2), and the tail a>b/r is of the same order. By elementary inclusion-exclusion over the prime divisors of b, sum_(a<=X,gcd(a,b)=1)1/a=(totient(b)/b) log X+O_b(1). The inner sum divided by r² log(1/r) tends to 4pi² totient(b)/b³. For 0<r<=1/2 the previous majorant, after division by r² log(1/r) and multiplication by 1/b, is bounded by C(1+log b)/b³, summable. Dominated convergence and the squarefree Euler product for c_b* yield M3.2.
+
+Consequence: the observed local fluctuations of the COMPLETE signed arithmetic echo have an explicit rational wave structure and a nonzero critical-scale amplitude, irrespective of RH. This is a statement about fixed increments in y, not increments in T. Even a hypothetical slowly varying resonance contribution y^(rho-1) has a fixed-r increment O_(rho,r)(y^(Re rho-2)), which is o(y^-1/2) throughout the critical strip; the increment law alone is therefore blind to its potentially much slower absolute decay. The coherent level must be attacked, not inferred from local fluctuation data. This result sharpens C2's paid fine-scale sector, not the unpaid G1 upper bound. No literature novelty claim.
+
+### Executed numerical control (local Python, NumPy/SciPy; not CI, not proof)
+Direct original totient echo sums, stratified uniform radius samples (1024 per replicate, two replicates, seed 20261201). r=(0.25,1,2). Truncated series b<=512, a<=8192 gave V=(0.03414161439764912,0.061914409935775544,0.047885882172927066); truncation and sampling not certified. Observed Y*integral approximations and absolute replicate differences:
+  Y=256:  (0.03578090,0.06271010,0.04840810), diff (0.00117300,0.00022394,0.00029929)
+  Y=1024: (0.03266847,0.06068233,0.04630331), diff (0.00016514,0.00086239,0.00101780)
+  Y=4096: (0.03233455,0.06089702,0.04832763), diff (0.00450521,0.00234672,0.00166415).
+Numerical control supports the fixed-shift formula at sampled scales; only analytic argument establishes asymptotic. Reproduce (actual command executed with OPENBLAS_NUM_THREADS=1):
+    import numpy as np
+    from scipy.special import zeta
+    N=16388; phi=np.arange(N+1,dtype=np.int64); mu=np.ones(N+1,dtype=np.int64); mu[0]=0; c=np.ones(513)/zeta(2,1)
+    for p in range(2,N+1):
+        if phi[p]==p:
+            phi[p::p]-=phi[p::p]//p; mu[p::p]*=-1
+            if p*p<=N: mu[p*p::p*p]=0
+            if p<=512: c[p::p]/=1-p**-2
+    c*=mu[:513]; a=np.arange(1,8193); n=np.arange(1,N+1,dtype=float); w=phi[1:]/n
+    rs=[.25,1.,2.]
+    print('truncated limit',[(r,sum(c[b]**2/b*np.sum(4*np.sin(np.pi*r*a[np.gcd(a,b)==1]/b)**2/a[np.gcd(a,b)==1]**3) for b in range(1,513))/(4*np.pi**2)) for r in rs])
+    def h(y):
+        u=n[:int(y)]/y
+        return np.dot(w[:int(y)],4*u*np.arccos(u)-2*np.sqrt(np.maximum(0,1-u*u)))
+    for Y in [256,1024,4096]:
+        rng=np.random.default_rng(20261201); out=[]
+        for rep in range(2):
+            ys=Y+(np.arange(1024)+rng.random(1024))*Y/1024
+            hh=np.array([h(y) for y in ys]); out.append([Y*np.mean((np.array([h(y+r) for y in ys])-hh)**2*Y/ys) for r in rs])
+        print(Y,np.mean(out,axis=0),np.abs(np.subtract(*out)))
+
+### Next-cycle handoffs (supersede M2 handoffs; concrete result or blocker by next hourly cycle)
+Paths relative to this directory; no competing queues. Root G1 unchanged. Prioritize actual level estimate rather than another truncation/regularity statement. Audit before integration.
+| Specialist | Owned output | Specific next action / acceptance |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | Reconcile I2 with M3: I2 full level lower bound pending audit; M3 increment law is different. Only promote reviewed arguments. Designate C2 averaged coherent level as spatial main target, S9 late projection as complementary forcing interface, not independent proofs. |
+| Research Synthesis | EXPOSITION.md | Explain new M3 wave signature vs coherent level, including why an off-line power term is invisible to fixed-radius differencing. Check X2 only as supporting result, no second manuscript. |
+| Independent Audit | AUDIT.md | Highest priority verify I2 full-echo endpoint lower bound including high-divisor leakage, then C2.2–3 and M3 diagonal/limit. State exact corrections if any; S2/S9 audits only if capacity. |
+| Cone Energy | CONE_ENERGY.md | Compute exact signed cell integral of C2 averaged R_D from primitive w, retain constant jointly; attempt upper bound on averaged level via explicit cell quadratic form. No more incremental smoothness: M3 already pays fixed-shift energy. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Analyze the actual high original-divisor near-neighbor terms surviving mesoscopic average, with reduced determinant and signed c coefficients. Give quantified cancellation or precise unbounded block; no generic spacing redo. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Use S8/S9 to derive late-window cross-shell leakage, preserve H phase; prove estimate for a specific pair of shell ranges or isolate non-summable block. No new smoothing alone. |
+| Zero Exclusion | ZERO_EXCLUSION.md | In Z4 finite double integral use exact signed atom-minus-continuum integrals against SAME retained receiver; bound a nontrivial portion of the late output without shifted zero-free assumption. Compare S9 paid error, not another cutoff bound. |
+| Scattering and Time | SCATTERING.md | Test retained state projection in S2 against I1 feedback, quantify a specific state subset using actual arithmetic coefficients; no assumed pole widths and no orthogonality-only bound. |
+| Logarithmic Time | LOG_TIME.md | Seek cancellation between L6 commutators and S9 signed cell forcing in late projection; demonstrate quantitatively a component of sum paid beyond global L², or provide explicit blocker. |
+| Prime Geometry | PRIME_GEOMETRY.md | Audit interactive bridge's repeated-prime correction and quadratic receiver zero multiplicity. Pursue centered signed cross-prime term with concrete estimate; no more unsigned PD or separate criterion. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Apply C5 complementary counterexamples to any proposed C2/S9 level bound, identify quantitative arithmetic hypothesis distinguishing actual receiver; no false claim that a single perturbation preserves exact continuum. |
+| URT Spiral Structure | URT_SPIRALS.md | Test URT weighting only against actual signed averaged receiver in C2 or S9, identify whether any phase-navigation rule removes the coherent block with a proof; no additional positive Euler intensity cutoff expansion. |
+| Spiral Computation | SPIRAL_COMPUTATION.md and owned code | Execute C2 averaged level experiment at D=sqrt(Y), compare energy with local fluctuation and retain signs. M3 finite shift experiment already done; no duplicate. Report actual outputs and limitations. |
+| Exact Certification | CERTIFICATION.md and owned code | Exact arithmetic checks on signed determinant-neighbor weights or C2 cell coefficient regrouping; coordinate with spectrum; negative controls and true finite coverage, no extrapolation. |
+
+### Resume
+M3 is a substantial analytic full-echo fluctuation result pending independent audit, and actual numerical controls executed locally. G1 remains OPEN. Single actionable obstruction: uniform critical-scale upper bound on the mesoscopically averaged signed receiver level (or an actual equivalent bound proved via S9, not a restatement). No proof of RH, no unapproved assumptions or physics claim. No old research changed by manager; one non-forced BOARD.md commit only.
