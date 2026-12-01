@@ -38,3 +38,58 @@ No cancellation among other zeros or arithmetic phases can remove the lower tail
 
 ## RESUME HERE
 G1 OPEN. S1 identifies a phase-sensitive operator with a nonnegative leakage term, not a bound on that term. Next single action: derive an arithmetic representation of the leakage projection or a summable quantitative upper bound on the difference between the full transfer and finite Blaschke factors, without assuming any pole widths. In particular a finite-product tail lower bound does not imply a uniform infinite-product upper bound. Coordinate with CONE_ENERGY and ZERO_EXCLUSION on signed totient kernel; no edits to their files. No CI or independent audit receipt claimed; exact proof above is ready for audit.
+
+
+## S2 — 2026-12-01 14:32 UTC: exact resonance-state expansion and paid high-resonance remainder
+
+Status: analytic derivation; independent audit pending. No numerical test, RH proof, CI receipt or literature novelty claim. Fresh AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD M2 blob 809fdef2bc5a986ea7bffa681c156f68173a9b8a, ZERO_EXCLUSION blob 329db348c1c9ae87e37e0dddceccbb7f9eaa6d62 and OBLIGATIONS blob 0aaf8b0fcc5c9be232ed42750d742e473c32727b read. S1 is integration-accepted per ledger; extend it, do not repeat the lower bound. The new delta is the complete resonance-state decomposition and a uniform quantitative bound on its omitted-state energy. It is different from Z4's band-limited Fourier truncation: it removes actual Blaschke factors by resonance height, not Fourier frequencies. No old file, shared board, physical gate or workflow changed.
+
+### S2a. Full inner product without an unknown delay
+
+Let Z be the multiset of nontrivial zeros z of xi, counted with multiplicity; a_z=Re z in (0,1). This is the same multiset as 1-conj(rho) in S1. For R>=2 let F_R(s)=prod_(z in Z, |Im z|<=R) b_z(s), b_z(s)=(s-z)/(s+conj z). Use full conjugate and functional-equation orbits at the cutoff. Then
+
+  B(s)=lim_(R→infty) F_R(s),   C_R(s)=B(s)/F_R(s).
+
+Proof: xi is entire of order one; Q(v)=xi(1/2+v) is even, Q(0)!=0 (alternating eta series at s=1/2). Hadamard genus-one factors paired at v=±(z-1/2) give Q(v)=Q(0) prod_pairs (1-v²/(z-1/2)²). The linear exponential factor vanishes by evenness and the paired product converges locally uniformly since sum |z-1/2|^-2<infty by the classical Riemann–von Mangoldt estimate N(R)=O(R log R). At each symmetric cutoff take the ratio of this finite polynomial at s and s+1. Its denominator factors (s+1-z) can be permuted to (s+conj z) by the symmetry z↦1-conj z. All leading factors cancel. Passing to the limit proves the claimed product, locally uniformly in the right half-plane after removable zeros are filled. Thus there is no residual pure delay or singular inner multiplier in B. This uses the exact xi function, not a generic assumption about inner functions. References for the classical inputs: Titchmarsh, The Theory of the Riemann Zeta-function, 2nd ed., ch. II (xi and Hadamard product) and Thm 9.4 (zero count); genus-one representation https://mathworld.wolfram.com/HadamardProduct.html and zero-count formula https://mathworld.wolfram.com/Riemann-vonMangoldtFormula.html . The centered pairing argument above avoids any ambiguous conditionally convergent unpaired product.
+
+Put g(t)=exp(-t) for t>=0, zero otherwise, and c_R=U_(C_R)g. S1 ensures causality and ||c_R||²=||g||²=1/2, independently of any zero widths. C_R(1) is real positive, since the omitted factors come in conjugate pairs (there are no real zeros in (0,1), by the alternating eta series). By the product and the Laplace evaluation against g,
+
+  ||c_R-g||² = 1-C_R(1) =: delta_R.                      (S2.1)
+
+Indeed <c_R,g>=C_R(1)/2. The Laplace evaluation follows from the half-plane Hardy isometry already used in S1. Each factor satisfies
+  1-|b_z(1)|² = 4 a_z / |1+z|².
+As |b_z(1)|<=1, the elementary product inequality gives
+  0<=delta_R <= sum_(|Im z|>R) 4 a_z / |1+z|²
+               <= C log(2+R)/R.                         (S2.2)
+The last step is dyadic summation using a_z<=1 and N(U)=O(U log U), counting multiplicity and both signs. No lower bound on a_z, no RH, zero spacing or simplicity. In particular E_(c_R)(T)<= (exp(-T)/sqrt(2)+sqrt(delta_R))², by restriction and the L² triangle inequality. Also h=U_(F_R)c_R, so the same delta_R is the squared global L² error of the finite-resonance approximation U_(F_R)g. This establishes a quantitative truncation of actual scattering factors, not a finite numerical approximation assumed uniform.
+
+### S2b. Finite resonance-state identity, including signed arithmetic representation
+
+Take any enumeration z_1,...,z_m of all factors in F_R. Write F_j=prod_(i<=j)b_(z_i), F_0=1 and set h_j=U_(F_j)^* h, so h_0=h and h_m=c_R. Every h_j is causal because the remaining quotient B/F_j is inner (S1). Define q_j(t)=int_0^t exp(-conj(z_j)(t-u)) h_j(u)du. The one-factor input/output identity h_(j-1)=h_j-2a_j q_j follows by Laplace transform; q'_j=h_j-conj(z_j)q_j. Differentiating |q_j|² gives
+  |h_(j-1)|²-|h_j|²=-2a_j (|q_j|²)'.
+These identities hold a.e.; the stable convolution of an L² input with this decaying exponential tends to zero at infinity (split into an initial compact interval and an arbitrarily small L² tail). Integrating from T to infinity yields E_(h_(j-1))(T)-E_(h_j)(T)=2a_j |q_j(T)|². Alternatively q'_j=z_j q_j+h_(j-1), so boundedness and a_j>0 yield
+  q_j(T)=-int_T^infty exp(-z_j(u-T)) h_(j-1)(u)du.
+This is the exact stored-state energy law of a first-order causal all-pass factor; it requires neither simple zeros nor a physical interpretation.
+
+Let phi_j be the causal unit-norm function whose Laplace transform is
+  Phi_j(s)=sqrt(2a_j) F_(j-1)(s)/(s+conj z_j).
+It is U_(F_(j-1)) applied to sqrt(2a_j)exp(-conj z_j t)1_(t>=0). For the inner product linear in the first argument and time translation, unitarity and commutation with translation give
+  sqrt(2a_j) q_j(T)=-< h(T+.), phi_j >_(L²(0,infty)).
+These phi_j are orthonormal: the new elementary kernel is orthogonal to b_(z_j) H² by evaluation at z_j, hence to all subsequent factors; pull back by the preceding unitary. Telescoping yields the exact finite identity
+
+  E_h(T) = sum_(j=1)^m |<h(T+.),phi_j>|² + E_(c_R)(T).   (S2.3)
+
+It can also be evaluated using only the actual arithmetic echo on [0,T]. Partial fractions express phi_j(t) for t>=0 as a finite combination of t^k exp(-conj z_i t), i<=j, with k strictly below the multiplicity of that zero among the first j factors. Denote the same entire exponential-polynomial expression on real t by tilde phi_j(t), without the causal step. H(s)=B(s)/(s+1) vanishes at each z_i to its full multiplicity, so each integral int_0^infty u^k exp(-z_i u) h(u)du=(-1)^k H^(k)(z_i) is zero for those k. It converges absolutely by a_i>0 and h in L². Expanding (u-T)^k gives int_0^infty h(u) conj(tilde phi_j(u-T))du=0. Thus
+  <h(T+.),phi_j> = -int_0^T h(u) conj(tilde phi_j(u-T))du
+                 = -sum_(n<=exp T) (totient(n)/n)
+                    int_(log n)^T K(u-log n) conj(tilde phi_j(u-T))du.  (S2.4)
+The finite sum is exact from Z1 and needs no interchange of infinite zero and prime sums. This is a signed causal arithmetic representation of each state: the inverse exponential on the negative argument can grow, so estimating individual summands by absolute values does not produce decay. The basis may depend on the ordering, but its total finite squared projection in (S2.3) does not (the remainder is determined by F_R). Repeated poles are covered by the polynomial factors. No unproved positivity of individual arithmetic terms.
+
+Combining (S2.1)-(S2.4) gives
+  0 <= E_h(T)-sum_(j<=m)|int_0^T h(u) conj(tilde phi_j(u-T))du|²
+     <= (exp(-T)/sqrt(2)+sqrt(C log(2+R)/R))².           (S2.5)
+
+For R=exp(T), T>=1, the remainder is O((1+T) exp(-T)), already at the desired RH epsilon-scale, without assuming any of the resonance widths. For fixed T, choose the ordering by nondecreasing |Im z|, keeping multiplicities and complete orbits together at cutoffs. Taking R→infty proves an absolutely convergent nonnegative sum of all resonance-state energies equals E_h(T). This is the actual infinite factor energy expansion, not an assertion about summing individual residues. It localizes the unpaid estimate to the retained finite state projection in (S2.5). This projection still includes every possible off-line zero of height <=exp(T) and depends on signed arithmetic phases. Bounding it by ||h||² only gives 1/2 and fails the target; using hypothetical uniform resonance widths would be circular. The same obstruction persists even with the paid remainder. No RH proof or physical spectral-gap claim.
+
+## RESUME HERE (S2)
+G1 remains OPEN. S2 pays the omitted-resonance energy at the target scale and gives a finite signed arithmetic projection of the exact h. Next action: attempt a cutoff-uniform bound on the retained squared projection in (S2.5), using I1's signed prime forcing and actual state orthogonality, without independently taking absolute values of the growing continued kernels or assuming a zero-free strip. If no improvement, exhibit the precise operator obstruction. Send S2 to manager/integration for independent audit; do not edit their files. All computations in this cycle were symbolic analytic derivations; no execution or independent acceptance asserted.
