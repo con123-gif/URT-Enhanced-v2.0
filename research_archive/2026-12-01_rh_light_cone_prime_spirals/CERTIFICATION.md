@@ -375,3 +375,96 @@ All assertions completed. wrongSine counts reduced keys where replacing C'_b wit
 
 ## RESUME HERE (C5)
 G1 OPEN. M4 finite grouping and IBP factors are now independently certified, and A7's sine coefficients exhibit an exact sign reversal on actual slow modes. Next single action: use the joint Bessel-minus-sine coefficient (with C_b and C'_b kept separate) to certify a proposed signed macroscopic block cancellation, or give a counterexample to the required coefficient inequality. Coordinate with spectrum and cone energy, which own analytic bounds. Do not infer global cancellation from finite tests; no RH proof, no physical inference, no previous research or other lane change.
+
+
+## C6 — 2026-12-01: variable small-prime pruning preserves the signed pair obstruction
+
+Status: analytic local lemma with executed finite exact certificate; independent audit pending, G1 OPEN. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M5 41975ae864700f5be8a52911d28f8192afbbc001, own C5 d27e5b56158217b6837397c377f8de6c82668ad0, CONE_ENERGY C5 a96888df13dc93879f7f0d417fa22f5d7c7558a0, ARITHMETIC_SPECTRUM A8 7a23aaa109ad885d45e85da83ca59b4a6df15b84, MANUSCRIPT dc698d502f6e2c17d122aa33b2863beefc6d3b16. Current conversation and BOARD give prior-route provenance; raw older spiral transcripts not newly retrieved. A8 already handles largest-prime split, so do not duplicate it. M5 explicitly requests exact factorization, disjointness and C4 pairing controls. Only owned file appended.
+
+### C6.1 Exact growing partition, and a safe JOINT cut for actual opposite-sign families
+
+Set z=log Y, N=floor(2Y), a_z(d)=product of primes p<=z dividing squarefree d. For mu(d)!=0 the factorization d=a b with a=a_z(d), a|P_z=product_(p<=z)p, gcd(b,P_z)=1 is unique, with mu(d)=mu(a)mu(b); conversely any squarefree b and such a with ab<=N yields one original coefficient, no duplication. Thus M5.2 is exact coefficient-by-coefficient even with the variable cutoff a>=sqrt Y. Zero coefficients are immaterial.
+
+For fixed squarefree c1=46, c2=47, Q=2162, squarefree t coprime to Q, set A_i=a_z(c_i), M=max(A_1,A_2). The two actual coefficients are +mu(t)/(46t) and -mu(t)/(47t), and a_z(c_i t)=A_i a_z(t). To keep both terms at the critical pruning threshold one must use
+
+    M a_z(t) < sqrt Y.                                    (C6.1)
+
+It is false to apply a_z(t)<sqrt Y to the pair as if the fixed multipliers carried no small primes. For z>=47, M=47 and the two individual retain indicators differ exactly when sqrt Y/47 <= a_z(t) < sqrt Y/46. For other z use min/max(A_i), allowing empty interval. No requirement that the two actual kernel values be equal.
+
+Let V be the accepted actual bounded compact null-subtracted kernel in manuscript (7.1). Set P(Y)=sum_(gcd(t,Q)=1) mu(t)/t [V(46t/Y)/46 - V(47t/Y)/47], with inactive terms zero by support. Define P_ind(Y) by keeping each term only if its own a_z(c_i t)<sqrt Y, and P_joint(Y) by keeping both or neither using C6.1. Then for every eps>0,
+
+    |P-P_ind| + |P_ind-P_joint| = O_eps(Y^(-1/2+eps)).      (C6.2)
+
+Proof: for any fixed c>0, theta>0, the sum over squarefree d<=2Y with a_z(d)>=c Y^theta of 1/d is O_(c,theta,eps)(Y^(-theta+eps)). Indeed partition d=ab, discard the coprimality and squarefree restrictions on b for the upper bound, and use sum_(b<=2Y/a)1/b <=1+log(2Y). For 0<delta<1 the remaining sum over a|P_z is at most (cY^theta)^(-1+delta) product_(p<=z)(1+p^(-delta)); the product is exp(O_delta((log Y)^(1-delta)))=Y^o(1) by comparison with all integers. Choose theta delta<eps/2. This re-derives M5.3 including a fixed multiplicative change in threshold. The first difference uses c=1, theta=1/2; for the second, any additionally dropped active d=c_i t has a_z(d)>=a_z(t)>=sqrt Y/M>=sqrt Y/47. The fixed pair classes are disjoint (even/odd), so their absolute weights are bounded by the stated sum times ||V||_infty. This proof also applies if a partner lies outside V support, and to any fixed finite disjoint template of squarefree multipliers with common coprime t, replacing 47 by their maximum. It is not a uniform assertion for a growing template.
+
+### C6.2 What this pays, and what it cannot pay
+
+CONE_ENERGY C5.1 gives, initially Re s>0, the bilateral log-time Laplace transform of P(e^T) as
+
+    [(46^(-1-s)-47^(-1-s))/prod_(p|Q)(1-p^(-1-s))]
+    * Vhat(s)/zeta(1+s).
+
+The finite multiplier is nonzero on Re s>-1: the numerator factors as 46^(-1-s)[1-(47/46)^(-1-s)] and the second term inside brackets has modulus <1. The denominator factors are similarly nonzero. The manuscript already establishes that Vhat(s)/zeta(1+s) retains shifted nontrivial zero poles. Consequently by C6.2 the SAME poles at s=rho-1 with Re rho>1/2 (if any) survive both growing-pruned versions: each error transform on T>=log(e^2) is holomorphic for Re s>-1/2 by absolute locally uniform convergence, choosing eps smaller than the distance from a compact subset to the boundary. Finite prehistory is entire (support bounded below), or one can define P_ind and P_joint equal to P at small Y. Analytic error cannot cancel a pole. No assertion about poles on the boundary or to its left. The proof works with the actual V, not an artificial wave model.
+
+Thus restoring complete paired families costs only an already paid critical-size sector, but that restoration does not give a new zero-exclusion mechanism. Bounding the remaining complete pair alone at the desired rate still requires genuine cancellation; changing the order of growing small-prime pruning and fixed-multiplier grouping does not shift the possible off-line poles. This is a new compatibility statement for the M5 growing cut and the C5 fixed-pair obstruction, not an independent RH proof, a novel zero-free region, or a prohibition on cross-family cancellation. The full residual still requires its signed cross-family estimate.
+
+### Actual exact finite certificate (JavaScript sandbox; reproduce in Node.js)
+
+The direct squarefree entries use sieve mu checked against trial factors and the small part from trial factors. The grouped entries independently enumerate smooth squarefree products and coprime rough b. The pair tests compare actual entries rather than hypothetical signs. In addition to actual z=floor(log Y), deliberately larger integer z values stress both 23 and 47 regimes without claiming actual Y>=exp(47) was tested. All integer products fit exactly within JavaScript's safe integer range for the declared bounds. No numerical approximation to V, no CI/native test, no empirical evidence of asymptotic cancellation.
+
+```javascript
+function certify(){
+ const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+ const N=65536, mu=new Int8Array(N+1).fill(1), lpf=new Int32Array(N+1),pr=[];
+ mu[0]=0;
+ for(let p=2;p<=N;p++)if(!lpf[p]){pr.push(p);for(let n=p;n<=N;n+=p){lpf[n]=p;mu[n]*=-1}for(let n=p*p;n<=N;n+=p*p)mu[n]=0}
+ const factor=n=>{let a=[];for(let p=2;p*p<=n;p++)if(n%p===0){let k=0;while(n%p===0){n/=p;k++}a.push([p,k])}if(n>1)a.push([n,1]);return a};
+ const fs=Array.from({length:N+1},(_,n)=>n?factor(n):[]);
+ const assert=(x,m)=>{if(!x)throw Error(m)};
+ let cases=0,actualCases=0,entries=0,roughChecks=0,excluded=0,pairChecks=0,mismatches=0,actualMismatch=0,wrongShared=0,wrongSign=0,jointDropped=0;
+ for(const Y of [64,127,256,511,1024,2048,4096,8192,16384,32768]){
+  const H=2*Y,actual=Math.floor(Math.log(Y));
+  for(const z of new Set([2,5,actual,23,47,67])){
+   cases++;if(z===actual)actualCases++;
+   const aPart=d=>fs[d].reduce((a,[p,k])=>p<=z?a*p**k:a,1);
+   const direct=new Map();
+   for(let d=1;d<=H;d++)if(mu[d]){
+    const f=fs[d];assert(f.every(([p,k])=>k===1)&&mu[d]===(-1)**f.length,"independent factor");
+    const a=aPart(d),b=d/a;direct.set(d,[a,b,mu[d],a*a>=Y]);entries++;if(a*a>=Y)excluded++;
+   }
+   const as=[1];for(const p of pr){if(p>z)break;const L=as.length;for(let i=0;i<L;i++)if(as[i]*p<=H)as.push(as[i]*p)}
+   const grouped=new Map();
+   for(let b=1;b<=H;b++){
+    if(!mu[b]||pr.some(p=>p<=z&&b%p===0))continue;
+    roughChecks++;
+    for(const a of as){if(a*b>H)continue;let d=a*b;assert(!grouped.has(d),"duplicate");grouped.set(d,[a,b,mu[a]*mu[b],a*a>=Y])}
+   }
+   assert(grouped.size===direct.size,"size");
+   for(const [d,v] of direct)assert(String(v)===String(grouped.get(d)),"grouped entry");
+   const A=aPart(46),B=aPart(47),M=Math.max(A,B);
+   for(let t=1;47*t<=H;t++)if(mu[t]&&gcd(t,2162)===1){
+    const a=aPart(t),u=direct.get(46*t),v=direct.get(47*t);
+    assert(u&&v&&u[0]===A*a&&v[0]===B*a&&u[2]===mu[t]&&v[2]===-mu[t],"pair");pairChecks++;
+    const keep1=!u[3],keep2=!v[3],joint=M*M*a*a<Y;
+    assert(joint===(keep1&&keep2),"joint threshold");
+    if(keep1!==keep2){mismatches++;if(z===actual)actualMismatch++;assert(M*M*a*a>=Y,"mismatch lower");}
+    if(!joint){jointDropped++;assert(47*47*a*a>=Y,"paid support");}
+    if(joint!==(a*a<Y))wrongShared++;
+    if(v[2]===-u[2])wrongSign++;
+   }
+  }
+ }
+ assert(mismatches>0&&wrongShared>0&&wrongSign===pairChecks,"controls");
+ return {cases,actualCases,entries,roughChecks,excluded,pairChecks,mismatches,actualMismatch,wrongShared,wrongSign,jointDropped};
+}
+console.log(JSON.stringify(certify()));
+```
+
+Actual executed output:
+```json
+{"cases":59,"actualCases":10,"entries":477376,"roughChecks":171259,"excluded":29063,"pairChecks":6374,"mismatches":474,"actualMismatch":7,"wrongShared":1197,"wrongSign":6374,"jointDropped":1762}
+```
+All assertions completed. Counts are comparisons across tested horizons and z, not unique integers. wrongSign counts the pairs for which deliberately making the signs equal would be wrong. The 7 actualMismatch cases use actual z; the remaining stress cases do not purport to be at the large-Y asymptotic. No failures of correct identities.
+
+## RESUME HERE (C6)
+G1 OPEN. M5.2 exact grouping and C4's signed pair now independently checked at finite horizons; C6.2 and its pole consequence pending independent review. The next single action: certify a proposed genuinely growing multiplier grouping that changes the full signed residual, with an explicit uniform dependence on maximum multiplier and the actual V; do not promote a fixed-template rearrangement to a decay mechanism. Coordinate with Cone Energy on the complementary Q-divisor classes and Arithmetic Spectrum on A8 beyond-all-orders remainder. No prior project, other lane, gate, workflow or schedule changed.
