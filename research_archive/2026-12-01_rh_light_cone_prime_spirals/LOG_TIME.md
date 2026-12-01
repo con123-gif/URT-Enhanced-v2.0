@@ -1069,3 +1069,162 @@ candidate, derive stability, state preparation, and total energy/momentum
 before evaluating arithmetic channels; compare with power-law and random
 reservoir dispersions and reject any coefficient profile selected from
 factor labels.
+
+## L14. Constructive escape: a co-propagating chiral mediator restores local factor resonances
+
+L13 showed that an already energy-balanced factor channel cannot hand its
+momentum mismatch to a positive-energy reservoir initially in its ground
+state.  The remaining allowed route is to give the field a nonzero energy
+budget that pays for the emitted momentum.  There is a minimal autonomous
+local realization.
+
+### Two chiral fields and exact resonance
+
+On a circle, let the scale field \(A\) have positive modes \(n\ge2\) and
+dispersion
+\[
+\omega_n=\nu\log n+vn,
+\tag{L63}
+\]
+where the log term is the conditional action-quantized spectrum of L12 and
+\(vn\) is ordinary chiral propagation.  Let an auxiliary chiral field \(B\)
+have positive modes \(q\ge1\) and acoustic dispersion
+\[
+\Omega_q=vq.
+\tag{L64}
+\]
+The equality of the two velocities is a physical velocity-locking condition,
+not an adjustable channel coefficient.  A local quartic density contains
+\[
+H_{\rm int}=g\int
+\left(A\bar A^2\bar B+\bar A A^2 B\right)d\theta.
+\tag{L65}
+\]
+Its Fourier selection rule for \(A_c\leftrightarrow A_a+A_b+B_q\) is
+\[
+c=a+b+q.
+\tag{L66}
+\]
+Using (L66), the exact energy mismatch is
+\[
+\begin{aligned}
+\Delta_{abqc}
+&=\omega_a+\omega_b+\Omega_q-\omega_c\\
+&=\nu\log(ab/c)+v(a+b+q-c)\\
+&=\nu\log(ab/c).
+\end{aligned}
+\tag{L67}
+\]
+Therefore
+\[
+\boxed{\Delta_{abqc}=0\quad\Longleftrightarrow\quad c=ab,\qquad
+q=ab-a-b.}
+\tag{L68}
+\]
+Every composite \(c>4\) has such a channel with \(q\ge1\).  The exceptional
+\(2\times2=4\) channel has \(q=0\) and is already the direct homogeneous
+cubic resonance established in L12; it can be included as its own local
+cubic term without a mediator zero mode.  Thus the combined local Hamiltonian
+recovers the entire L11 factor network without a prescribed inhomogeneous
+profile, static infinite-mass support, prime list, or zeta data.
+
+The finite-mode Hamiltonian is autonomous and translation invariant.  It
+conserves total energy, angular momentum
+\[
+P=\sum_n n|A_n|^2+\sum_q q|B_q|^2,
+\tag{L69}
+\]
+and the phase charge \(Q=\sum_n|A_n|^2-\sum_q|B_q|^2\).  At fixed finite
+cutoff, positive \(P\) bounds every amplitude, so the polynomial Hamiltonian
+flow remains on a bounded set.  No infinite-cutoff stability statement is
+made.
+
+The common linear term is \(vP\).  In a co-moving frame it drops from the
+internal Hamiltonian, so the auxiliary chiral excitations form a zero-frequency
+manifold relative to that frame.  In the laboratory frame they carry both
+positive energy \(vq\) and momentum \(q\); the construction is therefore the
+nonzero-budget alternative allowed by L13, but its physical content depends
+on a genuinely co-propagating chiral sector.  This frame observation is a
+limitation, not omitted bookkeeping.
+
+### Executed spectrum and dynamical controls
+
+The reproducible certificate is `log_time_chiral_mediator.py`.  It was
+executed locally on 1 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_chiral_mediator.py
+    exit 0, wall time 6.9 s
+
+The line-shape test fixed \(N=256\), \(\nu=v=1\), observation time
+\(\tau=4N=1024\), seed 20261201, and 16 random controls.  For every locally
+allowed \((a,b,q,c)\), it used
+\(\operatorname{sinc}^2(\tau\Delta/2)\), then scored the brightest incoming
+channel for each \(c\).  Primality was used only after the dynamics produced
+the scores.
+
+| dispersion/control | prime-dark rate | composite-bright rate | balanced accuracy |
+|---|---:|---:|---:|
+| matched log + common linear slope | 1.000 | 1.000 | 1.000 |
+| 1% mediator-slope mismatch | 0.7500 | 0.2488 | 0.4994 |
+| matched quadratic propagation | 1.000 | 0.000 | 0.5000 |
+| common linear propagation, no log term | 0.000 | 1.000 | 0.5000 |
+| random dispersion, 16 replicates | \(0.3906\pm0.0552\) | \(0.6813\pm0.0293\) | \(0.5360\) from means |
+
+For the matched model, the largest prime score was 0.19277034 and every
+composite score was exactly 1.  Removing the log term made every label bright;
+replacing common linear propagation by a quadratic law made every composite
+dark.  The arithmetic discriminator therefore requires both the independently
+specified log component and velocity-locked chiral propagation.  It is not a
+generic consequence of adding a bath.
+
+The nonlinear receipt retained \(A\) modes 2 through 8 and all 13 local
+quartic channels, with \(g=0.02\), integration time 80, and seeds in the
+exact \((a,b,q,c)=(2,3,1,6)\) channel.  In the matched run, maximum tracked
+population transfer was 0.00282995; a 10% slope-mismatch control gave
+0.000533335, a factor 5.31 smaller.  For the matched run, maximum numerical
+drifts were \(5.48\times10^{-10}\) in the full Hamiltonian,
+\(4.22\times10^{-10}\) in \(P\), and \(7.03\times10^{-11}\) in \(Q\).
+This is a finite weak-coupling demonstration, not a continuum or laboratory
+measurement.
+
+### Physical consequence and limitations
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (finite resonance
+theorem):** ordinary local momentum conservation can coexist with the exact
+logarithmic multiplication rule when a co-propagating chiral mediator carries
+the mismatch.  The local selection law supplies \(q=c-a-b\); equal linear
+velocities cancel its energy exactly; the remaining log phase selects
+\(c=ab\).  This constructively repairs the specific locality and recoil
+obstructions L12–L13 within a finite conservative effective model.
+
+This is not evidence that nature realizes the model.  The log generator is
+still the pseudodifferential conditional action spectrum of L12; exact
+velocity locking is necessary and the 1% control shows strong finite-time
+sensitivity; a physical chiral auxiliary sector and the quartic constitutive
+interaction have not been derived from a material or fundamental gauge law.
+No zeta zeros, critical-line stability, golden preference, dimensional
+frequency scale, or RH result follows.  No literature novelty claim is made.
+
+The model makes a discriminating physical prediction: if such two locked
+chiral sectors are realized, composite modes exhibit a resonant decay into
+two scale modes plus a momentum-carrying auxiliary quantum, while prime modes
+remain dark at the same resolution.  Deliberately changing only the auxiliary
+velocity destroys the separation; eliminating the log component makes primes
+bright.  These are independent spectroscopy controls.
+
+## Updated result and remaining obstruction
+
+**Result:** L14 gives the first local, autonomous, finite conservative
+mechanism in this lane that restores the complete multiplication-resonance
+network after L12–L13.  It uses a nonzero laboratory-frame field-energy budget
+rather than an infinitely massive momentum sink.
+
+**Not established:** physical origin of the log generator, protected equality
+of chiral velocities, infinite-mode stability, actual constitutive coupling,
+zeta-zero collective modes, or a critical-line law.
+
+**RESUME HERE:** derive the paired chiral sectors and velocity locking from an
+independent local boundary/gauge system, or falsify their robustness under a
+physically derived dispersive correction.  Freeze the material geometry and
+dispersion before factor scoring; measure velocity mismatch, nonlinear
+overlap, energy, momentum and charge, with no prime-dependent coefficients.
