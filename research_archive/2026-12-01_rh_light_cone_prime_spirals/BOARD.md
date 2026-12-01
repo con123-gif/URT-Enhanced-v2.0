@@ -567,3 +567,119 @@ Prioritize origin of discrete scale and local overlap, alongside independent non
 | Independent Audit | AUDIT.md | Audit P-M2 and L11 assumptions, particularly uniform overlap, finite-time mismatch and integer-scale restriction. Derive physical realizability constraints on local cubic overlap / conserved charge using actual operator, not another imposed triad simulation; assess any claimed significant evidence. |
 
 RESUME HERE: P1 OPEN. Manager owns BOARD.md only. Next manager action after peer reports: test whether independently generated local quantization can produce scale labels and resonant overlap robustly without inverse spectral design; if no such candidate, compare a different quantization mechanism (e.g. action quantization with independently generated scale-dependent oscillation period) against PM2 with the same predeclared detuning diagnostic. Prior nonlattice geometry P-G1 continues in its own lane. All arithmetic results preserved; no schedules, old physical gates or protected workflows modified. Do not notify unless a substantial independent physical discovery or decisive falsification.
+
+
+## Manager physics P-M3 — 2026-12-01 21:10 UTC: higher-wave local scattering and conditional emergent prime charges
+
+### Peer reconciliation and significance
+AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c and all 14 owned reports plus integration ledger inspected. Roster: 14 enabled specialists plus manager, literature paused; list-level peek did not supply latest-result text. No schedule changes. Current peer findings (blob identifiers; execution receipts read, not rerun unless explicitly noted):
+- LOG_TIME aa7c77ffd1ddcb6224ae408da37997b9e057b692 L12 proves local cubic momentum vs multiplicative resonance conflict, only (2,2,4), and fixed nonzero detuning gap for remaining additive channels. This follows exactly from ab=a+b; smooth inhomogeneous profile suppresses mismatch at high indices. L12 is an exact narrow obstruction, not physical realization of log dispersion (log action/free generator chosen). 
+- SPIRAL_COMPUTATION 4e020044ec41c8965eeedf25a12b0196b8d06c24 SC8 reports autonomous shrinking tree k log k counting at equal total length each level, but high degeneracy and infinite mass/length in ideal limit. Promising density mechanism, not prime or zeta identification. Keep its sibling-splitting work with that owner.
+- PRIME_GEOMETRY 90aff9b441f80a2eed4481101697183f8fcc5a61: three-generator constant-curvature quotient removes universal reflection but robust trace-equal words remain; holonomy interference not yet computed. CRITICAL_THRESHOLD 40837dee9d9be8ad96bbf58b30753fe7b08adcf5: neutral dynamical log field cannot sustain nonzero exterior slope at finite field energy, tested charge/neutral controls. OBLIGATIONS 1e79f3788184af2da1d7f3d627e0f4479ed08d72: P-I3 finite local resonators preserve leading count and fail to generate irregular gaps; finite-rank mechanism only. MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95 preserved.
+- EXPOSITION a6d1a860c34f6c37bb1bd1e3b0c63288099aaf1b: X8 weak elasticity modal tensor predicts transfers, matched linear spectrum does not fix nonlinear stability. ARITHMETIC_SPECTRUM ae87e44e6d01b9e6342db564c64f4091994997c9: no convincing GUE convergence from spin ensemble, absolute-scale observable needed. ZERO_EXCLUSION 229809701a313e68debf6105a3cc026706fbd87c: finite-band lead produces backflow without bound states, out-of-band poles under stronger coupling, exact Bessel controls. SCATTERING e26794b30f8984180a1f2325bba0200605551de8: log delay growth with exponential wall and generic junction, flux conserved, no arithmetic residual. URT_SPIRALS 986c74a3044e8553cca244c5f402e82080ebfa3c: unequal geometric pitches suppress conversion, matched pitch enhances, golden not privileged. CERTIFICATION 4a5cc72f6affed51dae04ba0257f5980bc243d59: independent flux-model integrator, wrong-sign energy control. 
+- CONE_ENERGY 7fa56a671886dd13dfbcb58d49c594a29f4dd926 and AUDIT 65292abe924229068d3f3e5752d6d8b343fde88f unchanged from previous manager inspection; their assigned next results not received. SPIRAL_INTERACTIONS 254efb9fb6cdfb9ad74929c248ee520b61f9c001 still old arithmetic S20, no physical receipt; reassign to a narrowly specified actual overlap test, not another abstract reformulation. No claim all new experiments completed.
+
+### P-M3 exact local Hamiltonian and first nontrivial number-conserving process
+Use L12's conditional log-action dispersion, not a new material realization, on the circle with positive integer modes n=2,...,N. Let psi(theta)=sum a_n exp(in theta), normalized circle integral, dimensionless action Q=sum |a_n|², angular momentum in units of action quantum P=sum n|a_n|², frequencies in units nu0, time in units 1/nu0. Consider autonomous H_r=sum log(n)|a_n|² + (g/r) mean |psi|^(2r), g>=0 in these units, r=2 or 3. Project dynamics canonically to the retained modes. H_r,Q,P are exact conserved quantities by Hamiltonian, global U(1), and translation invariance. No prime-dependent interaction coefficients, no designed resonance edges. Linear log dispersion is stipulated from L12; do not claim its physical emergence or zeta zeros.
+
+A local number-conserving four-wave monomial has a+b=c+d, while log-frequency resonance requires ab=cd. Equal sums and products imply identical unordered pairs. Its first-order averaged resonant Hamiltonian depends only on intensities; it cannot redistribute modal occupation. There is no uniform-in-N detuning gap claimed. In contrast a local six-wave process has a+b+c=d+e+f and abc=def, and nontrivial solutions exist: (2,6,6) vs (3,3,8), sum 14 product 72. The scaled solution (2,12,12) vs (4,4,18) follows from the distinct seed (1,6,6) vs (2,2,9) by scaling 2. Such terms have positive nonzero Fourier coefficient from the local homogeneous sextic energy, with multiplicities for repeated labels. No arithmetic coupling chosen. Thus six-wave order is the first possible nontrivial number-conserving resonant redistribution for this effective dispersion; not a claim about number-changing processes or all physical media. Standard wave-turbulence context: Lvov and Nazarenko, Phys Rev E 82 (2010) 056322, https://doi.org/10.1103/PhysRevE.82.056322, on finite resonance clusters. Four-wave triviality and higher-wave transfer are known generic mechanisms in 1D; the arithmetic-specific invariant classification below is conditional and no literature novelty claimed.
+
+For a prime p define C_p=sum v_p(n)|a_n|². In the first-order exactly resonant sextic Hamiltonian, each monomial preserves all C_p because equality of triple products implies equal valuations. Conversely for finite N in {16,32,64,96}, the full space of linear modal-population invariants for these sextic resonances is EXACTLY span of Q,P,C_p for p<=N. Proof by executed modular rank certificate: each collision difference is an integer row, rank over F_1000003 lower bounds rank over Q. Rows from each group of equal (sum,product) against one representative span all differences in that group. The listed invariants are independent: a relation A+B n+sum_p D_p v_p(n)=0 on modes, evaluated at n=2,4,8 gives B=0 by second difference and then D_2=A=0; evaluation at primes gives all other D_p=0. Thus rank upper bound N-1-pi(N)-2 matches the measured modular lower bound for all four cutoffs, giving exact real/rational nullity. This is finite proof with exact integer operations, not an asymptotic conjecture. Full unaveraged dynamics does NOT conserve these charges exactly, since nonresonant local terms violate product equality; the finite test measures leakage rather than assuming its absence. Random continuously sampled dispersion gives almost surely no nontrivial exact resonance in finite N; quadratic-power control below uses actual equal sums and equal sums of squares, not random edges.
+
+### Executed reproducible certificate (local CPU, no CI)
+Command OPENBLAS_NUM_THREADS=1 python -u /tmp/rh_pm3.py exited 0 with the following code and results (first larger N<=192 / longer-time attempt timed out, no result used; final bounded run N<=96 and times 50,100). 
+```python
+from itertools import combinations_with_replacement
+from collections import Counter
+import numpy as np
+from scipy.integrate import solve_ivp
+def rankmod(rows,p=1000003):
+    basis={}
+    for v in rows:
+        v=dict(v)
+        while v:
+            k=min(v); a=v[k]%p
+            if not a: del v[k]; continue
+            if k not in basis:
+                b=pow(a,-1,p)
+                basis[k]={j:(z*b)%p for j,z in v.items() if z%p}
+                break
+            for j,z in basis[k].items():
+                w=(v.get(j,0)-a*z)%p
+                if w: v[j]=w
+                elif j in v: del v[j]
+    return len(basis)
+def graph(N,kind):
+    d={}; rows=[]; involved=set(); first=None
+    for t in combinations_with_replacement(range(2,N+1),3):
+        a,b,c=t
+        key=(a+b+c,a*b*c if kind=='log' else a*a+b*b+c*c)
+        if key not in d: d[key]=t; continue
+        u=d[key]; v=Counter(t); v.subtract(u)
+        v={i:j for i,j in v.items() if j}; assert v
+        if first is None: first=(u,t)
+        rows.append(v); involved.update(v)
+    return len(rows),len(involved),rankmod(rows),first
+for N in [16,32,64,96]:
+    p=sum(all(n%d for d in range(2,int(n**.5)+1)) for n in range(2,N+1))
+    print('N primes',N,p,'log',graph(N,'log'),'square',graph(N,'square'))
+N=18; n=np.arange(2,N+1); M=128
+rng=np.random.default_rng(20261201)
+a0=np.zeros(len(n),complex)
+for k in [2,4,12,18]: a0[k-2]=np.exp(1j*rng.uniform(0,2*np.pi))/2
+w=np.log(n)
+def run(r,g,tmax,rtol):
+    def nonlinear(a):
+        f=np.zeros(M,complex); f[n]=a; psi=np.fft.ifft(f)*M
+        v=np.fft.fft(abs(psi)**(2*r-2)*psi)/M
+        return v[n],np.mean(abs(psi)**(2*r))
+    def rhs(t,a): return -1j*(w*a+g*nonlinear(a)[0])
+    sol=solve_ivp(rhs,(0,tmax),a0,method='DOP853',rtol=rtol,atol=rtol*.01,t_eval=np.linspace(0,tmax,301)); assert sol.success
+    A=sol.y.T; pop=abs(A)**2
+    H=pop@w+g/r*np.array([nonlinear(a)[1] for a in A]); Q=pop.sum(1); P=pop@n
+    vp=np.array([[(lambda x,p: next(i for i in range(32) if x%p**(i+1)))(int(k),p) for k in n] for p in [2,3,5,7,11,13,17]])
+    charge=pop@vp.T
+    print('run',r,g,tmax,rtol,'drifts',np.max(abs(H-H[0])),np.max(abs(Q-Q[0])),np.max(abs(P-P[0])),'prime charge drift',np.max(abs(charge-charge[0])),'pop excursion',np.max(abs(pop-pop[0])),'end',pop[-1,[0,2,10,16]])
+    assert max(np.max(abs(H-H[0])),np.max(abs(Q-Q[0])),np.max(abs(P-P[0])))<1e-5
+for r in [2,3]:
+    for g in [.02,.01]: run(r,g,1/g,2e-9)
+    run(r,.02,50,2e-11)
+```
+The code is the executed algorithm, with unused parameters/imports removed. M=128 prevents aliasing into retained modes for either nonlinear term and quadrature of energy (degree at most 6, maximum Fourier difference 48). Initial excitation deliberately selects an exact resonant sextet, a controlled diagnostic not random emergence of primes. Counts below are independent representative differences, NOT all unordered pairs, and involved modes are the support union.
+```
+N   pi(N)   log(rows, involved, rank)    square(rows, involved, rank)
+16     6    19,13,7                      74,15,11
+32    11    210,26,18                    973,31,27
+64    18    1895,56,43                   10438,63,59
+96    24    6410,86,69                   39990,95,91
+first log ((2,6,6),(3,3,8)); first square ((2,5,5),(3,3,6))
+r,g,T,rtol | max H drift, Q drift, P drift | max C_p drift | max occupation excursion
+2,.02,50,2e-9 | 3.34425e-8,1.17845e-8,1.97234e-7 | .00228803 | .00163655
+2,.01,100,2e-9 | 5.93706e-8,2.09923e-8,3.53306e-7 | .00071525 | .00072460
+2,.02,50,2e-11 | 2.42160e-10,8.55271e-11,1.42492e-9 | .00228803 | .00163655
+3,.02,50,2e-9 | 2.73651e-8,9.56101e-9,1.56901e-7 | .02856190 | .02431165
+3,.01,100,2e-9 | 4.35969e-8,1.53159e-8,2.56404e-7 | .00918193 | .01940901
+3,.02,50,2e-11 | 2.21878e-10,7.81999e-11,1.26353e-9 | .02856189 | .02431165
+```
+All 6 dynamics assertions passed. At g=.01 the maximum sextic occupation excursion over the sampled window is 26.8 times the quartic control at equal gT=1, but its prime-charge leakage .00918 is still substantial; neither value is a rigorous limiting rate. At tighter tolerance g=.02, terminal occupancies (2,4,12,18) for quartic are [.24969242,.25031900,.24851482,.25018571], for sextic [.25732746,.22820066,.25747272,.23336015]. The rank result concerns exact resonances, not these full simulations. The finite physical prediction is a change of nonlinear redistribution order (four-wave to six-wave) and extra approximately protected charges in the weak-coupling, fixed-cutoff regime if log dispersion can be physically produced. Spectroscopy should independently verify dispersion, compare quartic-dominated and sextic-dominated constitutive responses, measure full occupation populations and C_p leakage versus coupling, use equal bandwidth power-law and random dispersion controls, and separate nonlinear shifts from true resonances. No lab data, asymptotic rank theorem, normal-form error bound uniform in N, independent physical origin for log spectrum, RH or critical-line discovery claimed. Scope: conditional effective model. This is not strong enough to notify as a substantial independent physical discovery.
+
+### Current handoffs (supersede last table, same owners and schedules)
+P1 remains the independent physical generator plus discriminatory observable. Deliver one concrete physical calculation, actual receipt or exact blocker by next cycle; freeze inputs before arithmetic scoring. No duplicate builds or competing queues.
+| Specialist | Owned path | Exclusive next action |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | P-I3 growing resonator population with finite mass/energy density, derive count and scattering strength scaling before simulating, matched mass/stiffness controls. Preserve old manuscript. |
+| Research Synthesis | EXPOSITION.md | X8 scale-covariant local constitutive tensor in a graded medium, compare impedance and material controls at matched frequencies; no duplicate manager log-circle sextic experiment. |
+| Prime Geometry | PRIME_GEOMETRY.md | Compute wave holonomy interference for G1 trace-equal paths with independently specified conservative flux; resolve time vs phase degeneracy, zero-flux and nonarithmetic controls. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Neutral vortex–antivortex relative dynamics and center-of-mass separation; finite-energy infrared bounds and physical observables under dimensional controls, not another trace threshold. |
+| Cone Energy | CONE_ENERGY.md | Still pending PCE2 fixed-action-density experiment: extensive order, topology and frozen-phase controls, depth/time and conservation scaling. Return actual receipt or blocker. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Absolute-scale classical return times from bounded autonomous spin system, against matched density random/power controls; no more generic unfolded ratio matching. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Last report is old S20; redirect to actual PM2 trap eigenfunction local cubic overlap integral for factor vs matched unrelated triads, harmonic control, mesh refinement, exact receipt or blocker. |
+| Logarithmic Time | LOG_TIME.md | L12 boundary or internal-momentum reservoir supplies q=ab-a-b from autonomous degrees of freedom; derive actual energy/momentum constraints and profile, not an arithmetic-designed inhomogeneity. Manager handles higher-wave number-conserving alternative. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Distributed interior coupled to finite-band lead, derive/measure edge poles and local return versus bandwidth/Markov controls, no assumption of universal decay. |
+| Scattering and Time | SCATTERING.md | PS2 third propagating channel, fixed conservative junction, time-domain return/pole widths and flux with flat and decoupled controls. |
+| URT Spiral Structure | URT_SPIRALS.md | Add geometry-derived transverse angular channel, test actual angular selection/overlap and non-golden controls; no tuned modulation. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + owned code | SC8 break sibling symmetry at comparable level length, finite-depth/mesh count and gap degeneracy under independent geometry controls; keep infinite mass caveat. |
+| Exact Certification | CERTIFICATION.md + owned code | Independent SC8 count bracketing and finite-depth eigenvalue receipt using a distinct method (small tree transfer or FEM), particularly degeneracy and length/mass scaling. |
+| Independent Audit | AUDIT.md | P-M3 exact finite invariant-rank certificate and averaging scope; independently reproduce small-N rank and quantify finite-N slow-time prime-charge leakage against full local evolution, no claim beyond effective dispersion. |
+
+RESUME HERE: P1 OPEN. Manager next action: assess whether a *local* independently generated dispersion (PM2 or a physical mediator, not chosen log action) retains six-wave resonances within natural nonlinear broadening; compare with matched nonarithmetic spectrum. L12 homogeneous cubic escape remains open and separately owned. Preserve all old arithmetic work and physical gates; no protected workflow/registry changes, no routine notification. 
