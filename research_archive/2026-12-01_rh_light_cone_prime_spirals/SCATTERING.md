@@ -436,3 +436,85 @@ random 3     4.27971362 5.61789256 7.00884900 8.39772331  .00305631 .10700616
 Max flux defect over all runs 2.221e-15; Bessel spot-check max complex R difference 8.316e-6; mesh doubling max difference 6.237e-6, max relative winding difference 1.075e-5; doubled mesh plus larger forbidden margin max complex difference 6.003e-6, winding difference 6.584e-6. Initial earlier run with margin 2 showed .004623 max Bessel error and was superseded by margin 3, not silently accepted. Cusp integrated phase change relative to the gamma reference differs by max .616224 rad, end .080669 rad after referencing at k=4. Coupling changes integrated phase relative to uncoupled by max .737006 rad. The last two octave delay increments 1.39285 and 1.38860 are close to 2 log 2=1.38629, while the flat and ramp controls separate the geometric scalings. This is a reproducible positive result for the geometric mechanism and a negative control on its uniqueness as zeta-like physics. No proof of numerical continuum convergence beyond refinement, no prime detection, zeta-mode matching or statistical claim. The full channel spectrum and realistic losses/dispersion would change the observed multimode delay; laboratory design must keep channels isolated except at the prescribed junction, and not extrapolate beyond the single-mode model. Because the leading growth is a known gamma/exponential-wall effect shared by arbitrary exponential rates and the observed mixing does not produce a new arithmetic residual, no substantial new physical discovery notification is justified.
 
 RESUME HERE PS2: P1 remains OPEN. Next action: add a third propagating q=0 channel to the open turning-channel system, with a fixed conservative local junction; measure time-domain return and pole widths as a function of frequency for decay into the extra channel. Distinguish the true q=0 continuum threshold from the reflected delay law; compare flat and decoupled controls. Seek a robust independent observable beyond the gamma background, without zeta fitting or assuming a resonance width. No competing board edits, schedules, prior research or protected workflow changes.
+
+
+## PS3 — 2026-12-01: independent open-channel leakage produces tunable narrow resonance widths, not a threshold-imposed universal decay
+
+For manager/audit. Read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD 0518986a9902be448477ca10f61f3b86c1d25380 (P-M4 handoff), MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95 and PS2 above. Separate physical P1 remains OPEN. No zeta frequencies, coefficients, primes or RH imposed. No change to prior archive, gates, board or workflows. Local execution only, no lab or CI receipt. The q=0 channel is now propagating, but the q=1,2 left ports of PS2 are deliberately terminated at the conservative junction, to isolate escape through q=0 rather than conflating it with escape back through the incident branch ports. This is an effective graph of wave channels, not a claim of an exact local geometric junction on a modular surface.
+
+Model: dimensionless x, time tau=ct/ell, spectral parameter Omega^2=k^2+1/4. On the full line f0 sees V0=1/4. On two half-lines x>=0, fj sees Vj=1/4+j^2 exp(2x), j=1,2 as derived in PS2. Interface energy (1/2)sum_j wj |f0(0)-fj(0)|^2, fixed positive wj. Form domain H1 on each edge with finite potential energy, f0 continuous across zero. Variation gives jump f0'(0+)-f0'(0-)=sum wj(f0-fj), fj'(0)=wj(fj-f0). Thus self-adjoint positive wave generator; quadratic form >=(1/4)||f||^2, and Weyl sequences supported arbitrarily far along f0 show continuum [1/4,infinity). Flux conservation follows from cancellation with derivative of interface energy. Flat control: Vj=1/4+j^2 on [0,1], Dirichlet at 1, same interface and open channel, same effective area per boundary circumference as PS2. Decoupled wj=0 gives no reflection and real trapped Neumann modes. Equal springs (1,1) primary; redistributed same total (.6,1.4) control fixed before reading spectra. No fitted constants. Background Bessel normalization: NIST DLMF 10.25,10.27,10.30; PS2 exact gamma coefficient is independent of this junction.
+
+Exact reflection and transmission: set Fj=K_(ik)(j), Dj=j K'_(ik)(j), Aj=Dj-wj Fj; for flat use Fj=sin(pj), Dj=-pj cos(pj), pj^2=k^2-j^2. Matching gives fj(0)=-wj Fj/Aj f0(0). Away from Aj=0 the effective real point admittance is g(k)=sum wj+sum wj^2 Fj/Aj. For incidence from left, t=2ik/(2ik-g), r=g/(2ik-g), hence |t|^2+|r|^2=1 at real k. Apparent admittance poles are treated by limits; do not call these scattering poles. True outgoing poles (unless removable) are roots of
+ D(k)=(2ik-w1-w2) A1 A2 - w1^2 F1 A2 - w2^2 F2 A1.
+ At the selected isolated roots numerator of t is nonzero (Aj nonzero, k nonzero); no exceptional coincident dark mode assumed. In the outgoing convention exp(-i Omega tau), negative Im k gives decay. If an isolated real Robin branch root k0 has mj(k0)=wj, mj=Dj/Fj, then Lagrange identity gives mj'(k0)=2 k0 integral_0^infty |fj(x)/fj(0)|^2 dx>0 (replace infinity by 1 for flat). Indeed the derivative of W(f,partial_k f) is -2k f^2 and its terminal value is zero. With other branch regular, linearizing the exact denominator about k0 gives
+ delta_k ~= wj^2/[mj'(k0)(2ik0-sum w - w_other^2 F_other/A_other)].
+ This is a local approximation, numerically checked, not uniform over near-degenerate branches. In the one-branch weak-coupling limit w->0 a simple Neumann root continues analytically to Robin k0(w), and implicit-function expansion gives delta_k=w^2/(2ik0(0) m'(k0(0)))+O(w^3). Thus arbitrarily slow leakage is possible while the continuum threshold is *exactly unchanged*. This rigorously falsifies a universal inference from that threshold and conservation alone in this model class. It does not falsify an arithmetic-specific law on a modular surface. The measured high-frequency isolated modes show width consistent with wj^2/(k^2 log(2k/j)) in horn and wj^2/k^2 in flat. No uniform two-branch asymptotic theorem is claimed; the extra log is consistent with PS2's moving turning point and measured Robin slope. Single-pole energy ringdown time in seconds is ell/[c*(-2 Im sqrt(k_pole^2+1/4))], approximately ell/(c*width) at high k; this is a prediction for an isolated narrowband mode, not a full impulse-response exponential law (continuum thresholds and interference can yield other tails).
+
+Executed local CPU twice, mpmath dps=25 and 40; both exited 0. First isolated branch-1 Robin root above each target 8,16,32,64 found by sign scan and local root solve; this is a selected sequence, not complete resonance statistics. Width=-2 Im k. No zeta comparison or tuning. Numerical roots not interval enclosed. Code exactly reproduces primary measures (40-digit run; repeat with 25).
+```python
+import mpmath as m
+m.mp.dps=40
+def fd(k,q,kind):
+    if kind=='horn':
+        v=m.besselk(1j*k,q)
+        return v,-q/2*(m.besselk(1j*k-1,q)+m.besselk(1j*k+1,q))
+    p=m.sqrt(k*k-q*q)
+    return m.sin(p),-p*m.cos(p)
+def vals(k,kind,w):
+    f,d=zip(*(fd(k,q,kind) for q in (1,2)))
+    return f,[d[j]-w[j]*f[j] for j in range(2)]
+def det(k,kind,w):
+    f,a=vals(k,kind,w)
+    return ((2j*k-sum(w))*a[0]*a[1]-w[0]**2*f[0]*a[1]-w[1]**2*f[1]*a[0])/(m.sqrt(abs(f[0])**2+abs(a[0]/k)**2)*m.sqrt(abs(f[1])**2+abs(a[1]/k)**2))
+def g(k,kind,w):
+    f,a=vals(k,kind,w)
+    return sum(w)+sum(w[j]**2*f[j]/a[j] for j in range(2))
+def robin(k,q,w,kind):
+    f,d=fd(k,q,kind)
+    return m.re((d-w*f)/m.sqrt(abs(f)**2+abs(d/k)**2))
+def check(kind,w):
+    print(kind,w)
+    for target in (8,16,32,64):
+        q=1; a=m.mpf(target); fa=robin(a,q,w[0],kind)
+        for i in range(100):
+            b=a+m.mpf('.08'); fb=robin(b,q,w[0],kind)
+            if fa*fb<0: break
+            a,fa=b,fb
+        k0=m.findroot(lambda k:robin(k,q,w[0],kind),(a,b),solver='anderson')
+        slope=m.re(m.diff(lambda k:fd(k,q,kind)[1]/fd(k,q,kind)[0],k0))
+        f2,d2=fd(k0,2,kind)
+        other=w[1]**2*f2/(d2-w[1]*f2)
+        pred=w[0]**2/(slope*(2j*k0-sum(w)-other))
+        pole=m.findroot(lambda k:det(k,kind,w),(k0+pred,k0+pred*1.1),tol=m.mpf('1e-17'),verify=False)
+        residual=abs(det(pole,kind,w))
+        assert residual<m.mpf('1e-12') and m.im(pole)<0
+        width=-2*m.im(pole); ratio=width/(-2*m.im(pred))
+        errors=[]; rets=[]
+        for delta in (-3,-1,-.5,0,.5,1,3):
+            k=m.re(pole)+delta*width; z=g(k,kind,w)
+            t=2j*k/(2j*k-z); r=z/(2j*k-z)
+            errors.append(abs(abs(t)**2+abs(r)**2-1)); rets.append(float(abs(r)**2))
+        print([float(x) for x in [k0,m.re(pole),width,slope,ratio,width*k0*k0*(m.log(2*k0) if kind=='horn' else 1),max(errors),residual]],'R',rets)
+for kind,w in [('horn',(1,1)),('flat',(1,1)),('horn',(m.mpf('.6'),m.mpf('1.4')))]: check(kind,w)
+```
+Actual output (k0, Re pole, width, Robin slope, ratio width/predicted width, scaled width, reflection probability at Re pole):
+```
+horn 1,1
+8.852188922 8.851889904 .004316259544 25.69559635 1.000931149 .9720021941 .981140777
+16.63819846 16.63816733 .001024149983 58.46969639 1.000027391 .9936773567 .996317901
+32.06204362 32.06204026 .0002334444131 133.4952596 1.000006048 .9984925336 .999167882
+64.50539854 64.50539816 .00004943202194 313.5401221 1.000000121 .9996028486 .999764114
+flat 1,1
+8.041088642 8.040485962 .01492288358 8.293718284 1.002108031 .9649003197 .993496129
+17.36519506 17.36513225 .00329069538 17.48075118 1.000387178 .9923091903 .998543851
+33.03214128 33.03213206 .0009145309295 33.09274391 1.000103274 .9978651436 .999594037
+64.42593304 64.42593179 .0002407877929 64.45698392 1.000026869 .9994380962 .999893018
+horn .6,1.4
+8.836520978 8.836371349 .00154879613 25.38191098 1.000956529 .347334105 .963942717
+16.63134553 16.63133408 .0003699961807 58.27996874 1.000009133 .3586494705 .996184949
+32.05904594 32.0590448 .00008412584125 133.3842592 1.000002991 .3597491562 .999265591
+64.50412265 64.50412252 .00001779946241 313.4782266 1.000000043 .3599208848 .999767993
+```
+Scaled width means width*k0^2*log(2k0) for horn, width*k0^2 for flat. Values agree at shown precision across 25 and 40 dps. Maximum sampled real-axis flux defect 2.585e-26 (25 dps), 2.296e-41 (40); max normalized pole residual 1.364e-18 and 1.680e-31 respectively. Normalizer in det is real positive, used only for stable root residuals, not treated as analytic function in the pole derivation. Near last horn mode with equal springs sampled R at offsets -3,-1,-.5,0,.5,1,3 widths = .0222695,.187856,.484643,.999764,.515357,.212427,.0322307. Flat control likewise narrow. In high-frequency horn sample, redistributing spring strength changes width by factor ~.36 at almost unchanged resonance frequency, with identical 1/4 threshold. This isolates junction strength and geometric dwell as physical decay controls. Not evidence for critical-line universality or prime statistics. No full time-domain pulse calculation, laboratory test or random ensemble in this run; redistributed deterministic same-total spring control is not called random. No general claims from four selected poles. Existing PS2 random controls remain separate.
+
+RESUME HERE PS3: P1 OPEN. Next action: replace point interface by a smooth, finite spatial mode-conversion region derived from a conservative local energy density, to test whether distributed mixing avoids high-frequency decoupling or merely creates a new adjustable leakage law. Compare same integrated coupling, flat and random-profile controls, and calculate actual reflected pulse energy versus time rather than only pole widths. Avoid integration's independent derivative-coupling lane by focusing on distributed *potential* mixing, not a new spectral count. This run is a model-specific negative result for a generic threshold-to-width inference (already known to be conceptually invalid), not decisive falsification of the user's broader fundamental-law hypothesis. No user notification requested for routine/inconclusive results; manager independently audit.
