@@ -1263,3 +1263,425 @@ Actual output:
 ### Interpretation and resume
 
 This simple physical mechanism can generate log-position propagation and an exact half-amplitude exponent without primes. It does not generate the prime log spectrum, and the half-frequency is dimensionless, tied to a specific graded medium rather than a universal frequency in Hz. The control gaps are finite-boundary observables, not continuum critical exponents. Finite eigenvalues and control spread are numerical diagnostics only; the alpha=2 spectrum and positive energy follow analytically. No literature novelty or empirical verification. Manager handoff: consider an independent global identification mechanism (e.g. actual waveguide network with local scattering and topology, not imposed prime lengths), require invariant observables beyond the half exponent, and compare against this graded-string negative control. Next concrete action: calculate spectral form factor and return-length distribution of a conservative branching wave network with locally specified identical vertex scattering; compare deterministic topology to degree-preserving randomized networks and prime-log target post hoc, no fitted matching. Preserve SC5 and old research. No schedules, workflow, old gates or other owners' files changed.
+
+
+## SC7 reconciliation and SC8 — independently generated growing metric-tree spectrum (2026-12-01)
+
+Manager handoff: latest BOARD P-M2 (blob 0c6a06e0ce52d043476fe82101604c65c40ab082), AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c checked. Prior SC6 receipt fd443322a3fb4752d08b1092e001447a26d789d6. SC7 already has executable and recorded output in spiral_compute_SC7_branching_wave.js (blob 815e63f8fed70383cb77b051c69903f4ed2626d7), not duplicated here: equal impedance trivalent prism, 8 topology shuffles, golden and sqrt2 two-length controls, independent edge phase control; exact tr U^2=2/9 sum_e exp(2ik L_e), tr U^3=48/27 sum_triangles exp(ik perimeter); finite metric graph cannot span all prime-log lengths and its fixed-graph physical Weyl count is linear. The reported K(t) is a bond-map form factor, not physical eigenfrequency form factor. SC7 output read, not independently rerun this cycle. Peer SPIRAL_PHYSICS_QUANTUM_GRAPH_2026-12-01.md (a9a1e336b044abb823819599a7b4120d8dc8516e) describes a distinct binary shift coin and attenuation thresholds; not used as a premise. Historical full chat records not recovered; current directives and own code suffice for this experiment.
+
+### Physical construction and analytic result
+
+Take an independently specified full binary metric tree. Level j>=1 has 2^j edges of length ell0*r^j, with 0<r<1. Uniform tension F>0, mass per length mu>0, wave speed c=sqrt(F/mu). Common displacement and Kirchhoff force balance at all interior junctions; natural free boundary at the root, fixed-displacement boundary at leaves for depth D. Infinite idealization: take the closed quadratic form obtained from continuous finite-edge-support functions (zero beyond a finite level), q[u]=sum_e integral |u'|² in dimensionless x/ell0 units, on L² of graph length measure. This is the Dirichlet-at-infinity realization, not a claim about all self-adjoint extensions. Its wave Hamiltonian energy is (1/2) sum_e integral(mu |u_t|²+F |u_x|²) in physical units, positive and conserved for finite-energy solutions; cancellation of boundary power follows from Kirchhoff continuity, or abstract positive self-adjoint wave evolution. Frequency omega=c*k/ell0. No zeta, primes, phi, or fitted parameters in this construction. r=1/2 is distinguished independently by equal total length per generation, 2^j r^j=1.
+
+Tail estimate (analytic): cut immediately after depth d. For a point on level j>d, any ray to its terminal boundary has remaining length <=r^j/(1-r). Cauchy-Schwarz along that ray for compact-support u bounds |u(x)|² by this length times the derivative energy of the entire descendant branch of x. Integrating over each level-j edge, summing disjoint descendant branches and then summing over j>d yields
+  ||u||²_tail <= [r^(2(d+1))/((1-r)(1-r²))] q_tail[u].
+This is valid even with free boundary at the cut; extends by closure. Thus no tail eigenfrequency below k if k < sqrt((1-r)(1-r²))*r^(-d-1). The same uniform estimate on a finite tree with fixed-displacement leaves holds. For the infinite tree the shrinking tail bound and compact embedding on the finite first d edges imply compact form embedding and discrete spectrum (approximate by restriction to finite subgraph, compact there; uniform tail norm goes to zero).
+
+Dirichlet/Neumann bracketing at all first d vertices now gives exact count bounds (count <= k, multiplicity included):
+  sum_(j=1)^d 2^j floor(k*r^j/pi) <= N(k) <= sum_(j=1)^d 2^j [floor(k*r^j/pi)+1].
+Lower: independent Dirichlet intervals in the form domain, extended by zero; upper: independent Neumann intervals plus free-root tails with no eigenvalue <=k by the strict gap. For the least d meeting that gap, d=log(k)/log(1/r)+O(1), edge count O(2^d). Consequently:
+* r<1/2: N(k)=k*[2r/(1-2r)]/pi+O(k^alpha), alpha=log(2)/log(1/r)<1. Finite total length.
+* r=1/2: N(k)=k log(k)/(pi log(2))+O(k). Infinite total length but finite metric depth. The k log k leading law arises without encoding the arithmetic spectrum.
+* r>1/2: N(k)=Theta(k^alpha), alpha>1. Upper as above; lower choose d' with k*r^d' >=2pi and d'=log(k)/log(1/r)+O(1), use the Dirichlet count at level d'. Constants depend on fixed r.
+
+This is a *spectral dimension transition* for this chosen infinite tree, not the RH critical line. The count resembles the leading order of the zero count, but its coefficient is geometry/unit dependent, its boundary realization matters, and it has severe degeneracy. In fact sibling antisymmetric sectors at depth j have multiplicity 2^j, each is a weighted radial chain scaled by r^j; the globally symmetric sector has free root. This follows by decomposing the two children at every vertex into symmetric and antisymmetric combinations; antisymmetric displacement vanishes at the branching root, and matching derivatives cancel. Along a radial chain the quadratic form and mass have weights 2^q per generation, giving ordinary constant-coefficient wave propagation on edges with matching weighted flux. The Dirichlet-root base radial sector has count O(k+log(2+k)) by the same bracketing on one radial interval per depth, and no modes for k below its positive gap. Summing only once per j gives an upper bound O(k+(log k)^2)=O(k) on distinct eigenfrequencies of the infinite symmetric tree. In the equal-total-length case the fraction of distinct frequencies thus tends to zero, despite its k log k density. This is an analytic reason not to identify the model with arithmetic spectral correlations on density alone. It does not exclude broken-symmetry trees or other observables.
+
+### Executed finite diagnostic
+
+Local JS compute runtime, depth 18 (and 16 comparison). For each radial sector, mass-lumped linear finite elements with weights as above, maximum step 1/(16*kmax) (coarse 1/(8*kmax)); count negative pivots of stiffness minus k² mass. This is an approximate finite-element count, not a certified enclosure of continuum eigenvalues. Exact analytic bracketing is independent of it. 18 deterministic points, 8 generation-jitter controls (r=1/2, independent pseudorandom length multiplier in [.75,1.25] per level, preserves sibling symmetry and positivity), 8 analytic interval controls. No post hoc fitted frequency scale. The jitter ensemble tests length variability, not symmetry breaking. The old SC7 phase and degree-preserving shuffles are separate controls. DistinctUpper counts each symmetry sector once; an upper bound for the number of distinct discrete eigenvalues, without merging additional coincidences. Random control spread is descriptive only.
+
+Reproduction (Node/ES2020):
+```js
+function experiment(){
+ const ks=[32,64,128,256,512,1024].map(x=>1.1*x), D=18;
+ function count(diag,off,mass,k){
+  let neg=0,p=diag[0]-k*k*mass[0];const tiny=1e-13;
+  if(Math.abs(p)<tiny) p=-tiny;if(p<0)neg++;
+  for(let i=1;i<diag.length;i++){p=diag[i]-k*k*mass[i]-off[i-1]**2/p;if(Math.abs(p)<tiny)p=-tiny;if(p<0)neg++;}
+  return neg;
+ }
+ function sector(lengths,j,depth,res,rootFree){
+  let diag=[0],mass=[0],off=[];
+  for(let d=j+1;d<=depth;d++){
+   const len=lengths[d],weight=2**(d-j-1),n=Math.max(1,Math.ceil(len*ks.at(-1)*res)),h=len/n;
+   for(let q=0;q<n;q++){const i=diag.length-1,s=weight/h,m=weight*h/2;diag[i]+=s;mass[i]+=m;off.push(-s);diag.push(s);mass.push(m);}
+  }
+  const a=rootFree?0:1,b=diag.length-1;
+  return ks.map(k=>a===b?0:count(diag.slice(a,b),off.slice(a,b-1),mass.slice(a,b),k));
+ }
+ function finite(lengths,depth,res){
+  let out=sector(lengths,0,depth,res,true),distinctBound=out.slice();
+  for(let j=0;j<depth;j++){let n=sector(lengths,j,depth,res,false);out=out.map((v,i)=>v+2**j*n[i]);distinctBound=distinctBound.map((v,i)=>v+n[i]);}
+  return {out,distinctBound};
+ }
+ function bounds(r,k){
+  let d=0;while(Math.sqrt((1-r)*(1-r*r))*r**(-d-1)<=k)d++;
+  let lo=0,edges=0;for(let j=1;j<=d;j++){lo+=2**j*Math.floor(k*r**j/Math.PI);edges+=2**j;}
+  return {d,lo,hi:lo+edges};
+ }
+ let rows=[];
+ for(const r of [.4,.5,.6]){
+  const lengths=Array.from({length:D+1},(_,d)=>r**d);
+  let a=finite(lengths,D,8),b=finite(lengths,D,16),c=finite(lengths,D-2,16);
+  for(let i=0;i<ks.length;i++){
+   let k=ks[i],z=bounds(r,k);
+   if(!(b.out[i]>=z.lo&&b.out[i]<=z.hi&&c.out[i]<=b.out[i]))throw Error("count outside bracketing or depth monotonicity "+r+" "+k);
+   rows.push({r,k,depth:z.d,lo:z.lo,hi:z.hi,coarse:a.out[i],fine:b.out[i],shallower:c.out[i],distinctUpper:b.distinctBound[i],ratio:b.out[i]/(k*Math.log(k)/(Math.PI*Math.log(2)))});
+  }
+ }
+ let random=[];
+ for(let i=0;i<8;i++){
+  const seed=7811+i*419;let x=seed;
+  let lengths=Array.from({length:D+1},(_,d)=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return 2**(-d)*(.75+.5*x/4294967296)});
+  let a=finite(lengths,D,8),b=finite(lengths,D,16);
+  random.push({seed,coarse:a.out.at(-1),fine:b.out.at(-1),distinctUpper:b.distinctBound.at(-1)});
+ }
+ let controls=[];
+ for(const rootFree of [false,true]){
+  let n=4096,diag=Array(n+1).fill(2*n),mass=Array(n+1).fill(1/n),off=Array(n).fill(-n);
+  diag[0]=diag[n]=n;mass[0]=mass[n]=.5/n;
+  let a=rootFree?0:1,b=n;
+  for(let k of [3.1,7.3,15.1,30.2]){let v=count(diag.slice(a,b),off.slice(a,b-1),mass.slice(a,b),k),expected=Math.floor(k/Math.PI+(rootFree?.5:0));if(v!==expected)throw Error("interval control");controls.push({rootFree,k,v,expected});}
+ }
+ return {D,ks,rows,random,controls};
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+Actual executed output:
+```json
+{
+  "D": 18,
+  "ks": [
+    35.2,
+    70.4,
+    140.8,
+    281.6,
+    563.2,
+    1126.4
+  ],
+  "rows": [
+    {
+      "r": 0.4,
+      "k": 35.2,
+      "depth": 4,
+      "lo": 12,
+      "hi": 42,
+      "coarse": 18,
+      "fine": 18,
+      "shallower": 18,
+      "distinctUpper": 16,
+      "ratio": 0.3126997842213369
+    },
+    {
+      "r": 0.4,
+      "k": 70.4,
+      "depth": 5,
+      "lo": 36,
+      "hi": 98,
+      "coarse": 47,
+      "fine": 47,
+      "shallower": 47,
+      "distinctUpper": 36,
+      "ratio": 0.3417301655828462
+    },
+    {
+      "r": 0.4,
+      "k": 140.8,
+      "depth": 5,
+      "lo": 94,
+      "hi": 156,
+      "coarse": 107,
+      "fine": 107,
+      "shallower": 107,
+      "distinctUpper": 76,
+      "ratio": 0.33449117176636184
+    },
+    {
+      "r": 0.4,
+      "k": 281.6,
+      "depth": 6,
+      "lo": 198,
+      "hi": 324,
+      "coarse": 240,
+      "fine": 240,
+      "shallower": 240,
+      "distinctUpper": 154,
+      "ratio": 0.32903134616660556
+    },
+    {
+      "r": 0.4,
+      "k": 563.2,
+      "depth": 7,
+      "lo": 438,
+      "hi": 692,
+      "coarse": 525,
+      "fine": 524,
+      "shallower": 524,
+      "distinctUpper": 313,
+      "ratio": 0.3198828495463168
+    },
+    {
+      "r": 0.4,
+      "k": 1126.4,
+      "depth": 8,
+      "lo": 994,
+      "hi": 1504,
+      "coarse": 1083,
+      "fine": 1083,
+      "shallower": 1083,
+      "distinctUpper": 632,
+      "ratio": 0.2979577385171062
+    },
+    {
+      "r": 0.5,
+      "k": 35.2,
+      "depth": 5,
+      "lo": 26,
+      "hi": 88,
+      "coarse": 47,
+      "fine": 47,
+      "shallower": 47,
+      "distinctUpper": 29,
+      "ratio": 0.8164938810223796
+    },
+    {
+      "r": 0.5,
+      "k": 70.4,
+      "depth": 6,
+      "lo": 74,
+      "hi": 200,
+      "coarse": 116,
+      "fine": 116,
+      "shallower": 116,
+      "distinctUpper": 62,
+      "ratio": 0.8434191320768119
+    },
+    {
+      "r": 0.5,
+      "k": 140.8,
+      "depth": 7,
+      "lo": 192,
+      "hi": 446,
+      "coarse": 276,
+      "fine": 276,
+      "shallower": 276,
+      "distinctUpper": 128,
+      "ratio": 0.8627996580141669
+    },
+    {
+      "r": 0.5,
+      "k": 281.6,
+      "depth": 8,
+      "lo": 472,
+      "hi": 982,
+      "coarse": 642,
+      "fine": 642,
+      "shallower": 642,
+      "distinctUpper": 262,
+      "ratio": 0.8801588509956698
+    },
+    {
+      "r": 0.5,
+      "k": 563.2,
+      "depth": 9,
+      "lo": 1122,
+      "hi": 2144,
+      "coarse": 1463,
+      "fine": 1463,
+      "shallower": 1463,
+      "distinctUpper": 530,
+      "ratio": 0.8931080322256898
+    },
+    {
+      "r": 0.5,
+      "k": 1126.4,
+      "depth": 10,
+      "lo": 2602,
+      "hi": 4648,
+      "coarse": 3284,
+      "fine": 3284,
+      "shallower": 3284,
+      "distinctUpper": 1067,
+      "ratio": 0.9035025053464237
+    },
+    {
+      "r": 0.6,
+      "k": 35.2,
+      "depth": 8,
+      "lo": 60,
+      "hi": 570,
+      "coarse": 111,
+      "fine": 111,
+      "shallower": 111,
+      "distinctUpper": 51,
+      "ratio": 1.9283153360315775
+    },
+    {
+      "r": 0.6,
+      "k": 70.4,
+      "depth": 9,
+      "lo": 218,
+      "hi": 1240,
+      "coarse": 372,
+      "fine": 372,
+      "shallower": 372,
+      "distinctUpper": 108,
+      "ratio": 2.704757906315293
+    },
+    {
+      "r": 0.6,
+      "k": 140.8,
+      "depth": 11,
+      "lo": 620,
+      "hi": 4714,
+      "coarse": 961,
+      "fine": 961,
+      "shallower": 961,
+      "distinctUpper": 226,
+      "ratio": 3.0041683744623713
+    },
+    {
+      "r": 0.6,
+      "k": 281.6,
+      "depth": 12,
+      "lo": 1522,
+      "hi": 9712,
+      "coarse": 2908,
+      "fine": 2907,
+      "shallower": 2907,
+      "distinctUpper": 460,
+      "ratio": 3.98539218044301
+    },
+    {
+      "r": 0.6,
+      "k": 563.2,
+      "depth": 13,
+      "lo": 5014,
+      "hi": 21396,
+      "coarse": 7616,
+      "fine": 7616,
+      "shallower": 7612,
+      "distinctUpper": 929,
+      "ratio": 4.649289660581581
+    },
+    {
+      "r": 0.6,
+      "k": 1126.4,
+      "depth": 15,
+      "lo": 12634,
+      "hi": 78168,
+      "coarse": 18892,
+      "fine": 18892,
+      "shallower": 18892,
+      "distinctUpper": 1872,
+      "ratio": 5.197615508832106
+    }
+  ],
+  "random": [
+    {
+      "seed": 7811,
+      "coarse": 3264,
+      "fine": 3263,
+      "distinctUpper": 1075
+    },
+    {
+      "seed": 8230,
+      "coarse": 3371,
+      "fine": 3371,
+      "distinctUpper": 1154
+    },
+    {
+      "seed": 8649,
+      "coarse": 3398,
+      "fine": 3397,
+      "distinctUpper": 1199
+    },
+    {
+      "seed": 9068,
+      "coarse": 3557,
+      "fine": 3556,
+      "distinctUpper": 1179
+    },
+    {
+      "seed": 9487,
+      "coarse": 3298,
+      "fine": 3298,
+      "distinctUpper": 1138
+    },
+    {
+      "seed": 9906,
+      "coarse": 3219,
+      "fine": 3218,
+      "distinctUpper": 1097
+    },
+    {
+      "seed": 10325,
+      "coarse": 3645,
+      "fine": 3645,
+      "distinctUpper": 1174
+    },
+    {
+      "seed": 10744,
+      "coarse": 3266,
+      "fine": 3266,
+      "distinctUpper": 1092
+    }
+  ],
+  "controls": [
+    {
+      "rootFree": false,
+      "k": 3.1,
+      "v": 0,
+      "expected": 0
+    },
+    {
+      "rootFree": false,
+      "k": 7.3,
+      "v": 2,
+      "expected": 2
+    },
+    {
+      "rootFree": false,
+      "k": 15.1,
+      "v": 4,
+      "expected": 4
+    },
+    {
+      "rootFree": false,
+      "k": 30.2,
+      "v": 9,
+      "expected": 9
+    },
+    {
+      "rootFree": true,
+      "k": 3.1,
+      "v": 1,
+      "expected": 1
+    },
+    {
+      "rootFree": true,
+      "k": 7.3,
+      "v": 2,
+      "expected": 2
+    },
+    {
+      "rootFree": true,
+      "k": 15.1,
+      "v": 5,
+      "expected": 5
+    },
+    {
+      "rootFree": true,
+      "k": 30.2,
+      "v": 10,
+      "expected": 10
+    }
+  ]
+}
+```
+
+### Interpretation and manager handoff
+
+At k=1126.4 the r=.5 fine count is 3284, 0.9035 times the leading k log(k)/(pi log 2) term, with distinct-count upper bound 1067. Both mesh resolutions and both depths agree there; isolated one-mode mesh discrepancies elsewhere and a four-mode depth discrepancy at r=.6 demonstrate why no continuum enclosure is claimed. The analytic asymptotic is separate from these finite diagnostics. Unlike SC6 or SC7, this growing geometry produces a logarithmic spectral *density* with local conservative wave dynamics and no arithmetic in the generator. It is not evidence of actual zeta modes; the exact symmetry-induced degeneracy is a strong obstacle and the idealization has infinite total string length/mass at r=.5. Physical prediction for a finite manufactured branching network: in the intermediate window k well below the leaf cutoff, the integrated mode count grows approximately k log k at equal total length per level, versus linear or stronger power growth under r controls; modal degeneracies should be resolved independently, and damping/finite cutoff limit the window. No lab test or CI run claimed. Status: analytic model result and executed numerical diagnostic; physical identification pending. No old gates or workflows modified, no general RH/physics claim or literature novelty claim. Scoped structural result, not sufficient to warrant routine notification.
+
+RESUME HERE: break sibling symmetry without imposing arithmetic lengths while maintaining comparable level length and tail bound; use a modest tree and physical eigenfrequency count/gap statistics, not bond-map phases, and determine whether degeneracy splitting survives depth and resolution controls. Manager may audit the analytic bracketing and distinct-frequency obstruction first. Preserve all prior SC7/SC6 evidence.
