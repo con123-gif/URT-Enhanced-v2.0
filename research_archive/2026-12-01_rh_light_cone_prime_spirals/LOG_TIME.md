@@ -928,3 +928,144 @@ factorization graph.  Derive a local boundary or internal-momentum mechanism
 that supplies \(q=ab-a-b\) without an arithmetic-designed profile; freeze its
 geometry before evaluating factor channels.  Measure its actual overlap
 spectrum and conserved momentum/energy against smooth and white controls.
+
+## L13. Recoil theorem: an autonomous momentum reservoir cannot restore the full factor network at finite mass
+
+L12 left one physical escape route: a boundary or internal degree of freedom
+might absorb the momentum mismatch
+\[
+q=c-a-b=ab-a-b
+\tag{L57}
+\]
+of an exact log-frequency factor channel \(a+b\to c=ab\).  This section
+tests that route without prescribing an arithmetic spatial profile.
+
+### Ground-state obstruction
+
+Let an autonomous translation-invariant reservoir have nonnegative
+Hamiltonian \(H_R\), total momentum \(P_R\), and a unique zero-energy ground
+state in the zero-momentum sector.  A local interaction conserves total
+momentum.  In a factor channel, the log-wave energy already balances exactly,
+\(\log a+\log b-\log(ab)=0\), while the field momentum changes by \(q\).
+The reservoir must therefore finish in a state with momentum \(-q\) but with
+exactly zero additional energy.  Uniqueness of its ground state makes this
+impossible unless \(q=0\).  For \(a,b\ge2\),
+\[
+q=(a-1)(b-1)-1=0
+\quad\Longleftrightarrow\quad(a,b,c)=(2,2,4).
+\tag{L58}
+\]
+Thus a stable autonomous reservoir in its unique ground state does not evade
+L12.  Supporting every factor channel at exact zero cost would require
+zero-energy states in unbounded momentum sectors: a flat zero band, extensive
+ground-state degeneracy, or the infinite-mass/static-background limit.  This
+is an exact model-class statement, not a claim about reservoirs prepared in
+excited states.
+
+### Finite-mass mobile defect
+
+The minimal autonomous control is a mobile defect of dimensionless mass
+\(M\), initially at rest.  Momentum conservation sends its momentum from
+0 to \(-q\), producing the recoil detuning
+\[
+\Delta_q=\frac{q^2}{2M}.
+\tag{L59}
+\]
+For a factor channel coupled with amplitude \(g\), subtracting the common
+log-wave energy gives the exact Hermitian two-state Hamiltonian
+\[
+H_q=\begin{pmatrix}0&g\\g&\Delta_q\end{pmatrix}.
+\tag{L60}
+\]
+Its maximum conversion probability is
+\[
+P_q^{\max}=\frac{4g^2}{\Delta_q^2+4g^2}.
+\tag{L61}
+\]
+Consequently \(P_q^{\max}\ge1/2\) requires
+\[
+M\ge\frac{q^2}{4g}.
+\tag{L62}
+\]
+Among channels \(ab\le N\), one can choose nearly balanced factors with
+\(q=N-O(\sqrt N)\) along square cutoffs, while always \(q<N\).  The mass
+needed to keep *all* factor channels bright is therefore
+\(M=\Theta(N^2/g)\).  At fixed \(M\), (L62) permits only finitely many
+factor pairs as \(N\to\infty\), so their fraction tends to zero.  A boundary
+that makes every channel bright is precisely the singular static/infinite-mass
+control.
+
+An excited mobile defect can cancel recoil for one mismatch by starting at
+momentum \(q/2\), since its initial and final kinetic energies then agree.
+One fixed momentum does not cancel all \(q\).  A broad ensemble can cover
+them only by supplying an unbounded kinetic distribution; this is a prepared
+resource, not spontaneous ground-state emergence.
+
+### Executed unitary and dispersion controls
+
+The reproducible certificate is `log_time_recoil_reservoir.py`.  It was
+executed locally on 1 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_recoil_reservoir.py
+    exit 0, wall time 0.19 s
+
+Inputs were fixed before comparison: \(g=0.05\), observation time 100,
+cutoffs \(N=64,128,256,512,1024\), seed 20261201, and 32 random-control
+replicates.  The exact two-state evolution at \(M=1000\) conserved norm to
+\(1.56\times10^{-15}\) and total energy to \(4.52\times10^{-17}\).  Its
+maximum transition fell from 0.9846 at \(q=5\), to 0.2 at \(q=20\), and
+\(3.9984\times10^{-4}\) at \(q=100\).
+
+| \(N\) | factor triads | \(q_{\max}\) | bright fraction, \(M=1000\) | bright fraction, \(M=N^2\) | mass for all bright / \(N^2\) |
+|---:|---:|---:|---:|---:|---:|
+| 64 | 80 | 48 | 0.3000 | 0.6750 | 2.8125 |
+| 128 | 200 | 104 | 0.1200 | 0.6350 | 3.3008 |
+| 256 | 485 | 224 | 0.0495 | 0.5938 | 3.8281 |
+| 512 | 1,139 | 464 | 0.0211 | 0.5689 | 4.1064 |
+| 1024 | 2,623 | 960 | 0.00915 | 0.5524 | 4.3945 |
+
+The static-boundary control made every factor triad bright.  At \(N=512\),
+positive reservoir dispersions \(\Delta_q\propto |q|^\alpha\), normalized to
+the same \(q=1\) detuning, gave bright fractions 0.4899, 0.0211, and 0.00439
+for \(\alpha=1,2,4\).  A random positive quadratic dispersion used one
+lognormal multiplier per momentum sector, reused for every channel with that
+\(q\); 32 replicates gave bright fraction
+\(0.02184\pm0.00264\).  Randomness therefore did not remove the recoil
+suppression or create an arithmetic exception.
+
+### Physical consequence and scope
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (model class):** an
+autonomous stable reservoir in a unique ground state cannot absorb the
+nonzero momentum of an already energy-resonant factor channel.  A finite-mass
+mobile boundary restores only a cutoff-dependent subset, and supporting all
+channels through cutoff \(N\) costs mass \(\Theta(N^2/g)\).  This is a
+decisive falsification of the finite-mass ground-state recoil escape from
+L12, not of every boundary, driven medium, degenerate phase, or the broader
+RH-as-physics hypothesis.
+
+No material realization, zeta-zero spectrum, critical-line selection, or RH
+statement follows.  A surviving mechanism must exhibit and independently
+justify either (i) a physical zero-energy momentum manifold, (ii) external
+drive/static support with its energy and momentum bookkeeping exposed, or
+(iii) a different interaction whose field energy mismatch pays the reservoir
+energy.  Treating an infinitely heavy background as free momentum disposal
+would conceal, rather than derive, the required physical law.
+
+## Updated result and remaining obstruction
+
+**Result:** L12 excludes homogeneous local cubic factor scattering.  L13
+excludes its most direct autonomous repair: a unique-ground-state momentum
+reservoir or finite-mass recoiling boundary cannot support the full exact
+factor network without a mass diverging quadratically with scale cutoff.
+
+**Not established:** the conditional higher-wave resonances found by the
+manager, a driven/degenerate reservoir, or a non-log local dispersion are not
+excluded.  No zeta or critical-line observable has emerged.
+
+**RESUME HERE:** investigate only physically derived zero-energy momentum
+manifolds or interactions with a nonzero field-energy budget.  For any
+candidate, derive stability, state preparation, and total energy/momentum
+before evaluating arithmetic channels; compare with power-law and random
+reservoir dispersions and reject any coefficient profile selected from
+factor labels.
