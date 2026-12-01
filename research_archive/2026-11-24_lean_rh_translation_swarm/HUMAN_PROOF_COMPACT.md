@@ -132,7 +132,7 @@ The missing dimension term uses 0<=d_R-n<=4d_R/b²; signs matter if h is negativ
   mR <= 4L+4x^99+10log(1+b²)B <= (log b)^2 B.
 Last inequality is native HasLogBound, not an arbitrary numerical assumption. This is the exact compact star_inequality. No conditional deep input has been deleted.
 
-### 1 December 2026: Liu comparison at the actual star caller (candidate, independent audit pending)
+### 1 December 2026: Liu comparison at the actual star caller (scoped human audit accepted; native replay pending)
 
 External provenance: Baiying Liu, *On a complete written proof of the Riemann Hypothesis*, [arXiv:2611.38136v1](https://arxiv.org/abs/2611.38136v1), submitted 27 Nov 2026 18:52 UTC; [PDF](https://arxiv.org/pdf/2611.38136), 603 pages, visible v1 stamp. Inspected pp. 30–31 (Prop. 5.1–5.3), 545–546 (Sec. 45 product formula, Prop. 23.1; Sec. 46), 550 (Prop. 47.1). The alternate Hexagon v1 landing page labels v1, but the served 604-page PDF bears a v3 watermark; do not conflate them. Use arXiv v1 pagination. Liu credits the Alpöge/Sernau construction; no use of his Theorem 1.1 as a premise. Prop. 5.1 depends on Props. 22.1, 7.10 and 16.2; 5.2 depends on Sec. 45, including common fit twists, two embeddings, completion and Prop. 23.1. Sec. 47 uses Montgomery–Vaughan, *Multiplicative Number Theory I: Classical Theory* (2007), ref. [52] Cor. 11.19 (fixed-modulus PNT; reference identified, original book not independently inspected this cycle). Sec. 46 invokes [52] Thm. 4.9 and Cor. 4.12(c); the rectangle twist selector remains a separate obligation. 
 
@@ -148,7 +148,7 @@ Adaptive path: (i) matched Liu's dimensions and sign with the pinned caller; dir
 
 Executed finite regression (JS BigInt): for a=1..100, prime-power product ∏ p^floor(a/ν)=a! and each floor inequality 2ν floor(a/ν)≥a; 5150 exact checks, no failures. This is a regression only; the universal proof is the divisor identity above. No new native Lean replay or independent audit. No rendered-page count or claimed canonical word reduction.
 
-**RESUME HERE:** independent audit of H≥0 under the original native scale/roundUp guards; if accepted, replace the old scalar proof at LIVE_PROOF_SPINE §5 rather than append it, and remove only the now-unneeded absolute-remainder work whose other caller counts are verified. Keep RUN132 and old proof as fallback; Artin RUN176 separately awaits its assigned audit. 
+**1 December 12:57 GMT update:** [manager's scoped audit](RH_MANAGER_BOARD.md) independently obtains the stronger jetSize(w₀)≥20ℓw₀ from 0<Ω≤1 (IndexTypes:128–129), gProd≥b^20 (Magnitudes:163–165) and log(w₀!)≥0; a≤exp(ℓ+log x+1)≤b² by the native scales. The original weaker derivation and diagnostics above are retained as historical evidence. [Canonical application](https://github.com/con123-gif/URT-Enhanced-v2.0/commit/0b45920e0bb1385e1d854b76b1ab99ebfa41f271) replaces the scalar-only absolute estimate in §§2,5 in place, retains the C2 crude-row projection overhead, and applies the [corrected Artin scope](audit/2026-12-01_RUN180_ARTIN_SCOPE_AND_LIU_V1_CANCELLATION_AUDIT.md). The manuscript now has 13155 whitespace words, 42 OPEN markers. No native replay or dependency retirement. **RESUME HERE:** await formal audit of the single merged marked-gauge/index payment at its existing receiver; do not replace native sign leaf, source dependencies, or original index cap until integration proves and replays the exact replacement. Keep RUN132 and original Main fallback. 
 
 ## 6. From star to RH: keep the compact route, not the old G window
 
