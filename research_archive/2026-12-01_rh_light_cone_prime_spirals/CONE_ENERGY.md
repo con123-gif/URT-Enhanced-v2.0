@@ -419,3 +419,95 @@ Six exact complete dictionary comparisons at each reconstruction stage (12 total
 
 ## RESUME HERE (C5)
 G1 OPEN. Exact C5.1 identifies why the fixed 46/47 complete signed pairing cannot pay the full residual by delay-filter stability alone; C5.3 gives concrete shell pole survival in an explicit height band. Request independent audit. Next single action: examine the complementary six Q-divisor classes JOINTLY with the paired class, rather than seeking a smaller weight for a fixed pair, and test a genuinely Y-dependent coprime multiplier grouping against the surviving poles. No new root, no claim of a proof of RH, no physical inference. Only CONE_ENERGY.md appended; old research, other lane files, gates, protected workflows and schedules unchanged.
+
+
+## PCE1 — 2026-12-01: conservative wave branching, gauge flux and a non-arithmetic half exponent
+
+**Manager handoff: physics-first user correction supersedes G1 as this lane's active objective.** Previous C1–C5 remain unchanged. Read AGENTS (8db0201da965541e0487d6dd1271e010bdaa0972), continuity (61459cfddab270c187cf628ed60b84749d290a0c), BOARD M6 (c190ec7e47a7d2b5481922c7a2851c461ff27630), PRIME_GEOMETRY (1d216da3366d2051f9326801a07f2d64eebb0ab2), CRITICAL_THRESHOLD (f4838eda0321d728847e75c886a9c533cbb932be), SPIRAL_COMPUTATION (9d39dc6c727aaee6d0ddad103630034e71eac868) and own C5. The latest accessible board still concerns earlier RH-proof mathematics; user explicitly overrides it. No prior actual oscillator-network result found in these inspected sections; full historical transcripts not re-retrieved. No Cathedral gate or operator used. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the finite model identities only; experimental physical identification and emergence of actual prime/zeta statistics OPEN. No literature novelty claim.
+
+### Physical model and controls
+A finite lossless network of coupled complex oscillator modes obeys i da/dt = (omega0 I+A)a, with Hermitian hopping matrix A, real frequencies in inverse seconds, and amplitudes in sqrt(action). This is an independent standard coupled-mode Hamiltonian, not an arithmetic echo simulation. Energy H=a* (omega0 I+A)a and action N=a*a are conserved. Choose units J=1 inverse second, omega0=8 inverse seconds, sufficient to ensure positive energy by maximum absolute row sum (all tested matrices have row sum <4J). For a root excitation of unit action H=omega0. The uniform carrier is removed in the simulation (common phase only). Local directed action current into site j from k is 2 Im(conj(a_j) A_jk a_k); antisymmetry and d|a_j|^2/dt equal the signed current sum. This yields physical continuity independent of arithmetic.
+
+Build a depth-7 binary tree (255 nodes), hopping J/sqrt(2). At each shell l, M_l=2^l and the root-visible symmetric shell amplitude b_l=sqrt(M_l) a_l solves a nearest-neighbor path with hopping J: the factor sqrt(2) is the count of offspring in the normalized shell matrix element. It is an exact invariant subspace. Consequently root-visible frequencies relative to carrier are 2J cos(k pi/(L+2)), k=1..L+1, with no primes or zeta used. For each shell define P_l=sum |a_j|²; per-site RMS is sqrt(P_l/M_l). If T_l=log M_l then RMS/sqrt(P_l)=exp(-T_l/2) whenever P_l>0, an exact dilution identity. Importantly this T_l is a dimensionless log multiplicity, NOT physical time t. There is no predicted decay law for P_l itself. In the infinite-shell limit the corresponding uniform radial path has a bounded frequency band, not a zeta-zero spectrum.
+
+Controls: (i) arbitrary shell counts ternary, Fibonacci and quadratic/power-law, with complete bipartite equal hopping J/sqrt(M_l M_(l+1)), deliberately normalized so radial matrix is the same path. This is a comparison construction, not evidence that nature chooses those couplings. (ii) random tree gauge phases A_jk -> exp(i(chi_j-chi_k)) A_jk, pure gauge, no loop flux, root and shell probabilities identical. (iii) independently randomized edge magnitudes uniform 0.5–1.5 times base. (iv) add sibling links of magnitude J/2 to binary tree, producing triangles. All tree edges real; sibling phase theta changes actual gauge-invariant triangle flux, with exactly the same graph, magnitudes, shell counts and positive Hamiltonian. Compare theta=0, pi/2, pi.
+
+Flux effect is not a consequence of density. In particular the root spectral moment <0|A^3|0> is (J^3/2)cos(theta) from the two oriented root triangles paths (one triangle, two orientations); no closed 3-step walk exists on the bare tree. Thus the root local spectral measure differs with flux even though shell multiplicity and the kinematic half exponent are identical. The root autocorrelation is the Fourier transform of this measure. The common action identity fixes RMS but does not fix signed coherence or spectrum. This supplies a concrete negative control against identifying RH from the exponent alone; it is not a falsification of the broad RH-as-physical-law hypothesis or a new fundamental law.
+
+### Local execution, reproduced in Python 3 / NumPy / SciPy; exit 0
+Model parameters were chosen before examining results; no zeta values or primes used in construction, no fit to empirical constants. A deterministic pseudorandom seed fixes controls. Time range 0..14/J, 281 evenly spaced samples. The equal-phase detector bright fraction is sum_t,l>=1 |sum_j in shell a_j|²/M_l divided by sum_t,l>=1 P_l. It depends on detector phase reference: its change under pure-gauge coordinate change without transforming detector is NOT physical decoherence. Root probabilities, shell probabilities and spectral moments are gauge invariant. An experimental detector must be calibrated to the link phase convention.
+
+```python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import expm_multiply
+rng=np.random.default_rng(1201)
+L=7; times=np.linspace(0,14,281); J=1.; w0=8.
+def tree(flux=None, disorder=False, gauge=False):
+ n=2**(L+1)-1; row=[]; col=[]; val=[]
+ def edge(a,b,z):
+  row.extend([a,b]);col.extend([b,a]);val.extend([z,np.conj(z)])
+ chi=rng.uniform(-np.pi,np.pi,n) if gauge else np.zeros(n)
+ for i in range(1,n):
+  p=(i-1)//2; w=J/np.sqrt(2)*(rng.uniform(.5,1.5) if disorder else 1)
+  edge(p,i,w*np.exp(1j*(chi[p]-chi[i])))
+ if flux is not None:
+  for i in range(1,n,2): edge(i,i+1,.5*np.exp(1j*flux))
+ return coo_matrix((val,(row,col)),shape=(n,n),dtype=complex).tocsr()
+def run(A):
+ x=np.zeros(A.shape[0],complex);x[0]=1
+ Z=expm_multiply(-1j*A,x,start=0,stop=14,num=len(times),traceA=0)
+ AZ=(A@Z.T).T
+ norm=np.sum(abs(Z)**2,axis=1); en=w0*norm+np.real(np.sum(Z.conj()*AZ,axis=1))
+ P=np.column_stack([np.sum(abs(Z[:,2**l-1:2**(l+1)-1])**2,axis=1) for l in range(L+1)])
+ C=np.column_stack([abs(np.sum(Z[:,2**l-1:2**(l+1)-1],axis=1))**2/2**l for l in range(L+1)])
+ ev,U=eigh(A.toarray()); weights=abs(U[0])**2
+ m2=np.dot(weights,ev**2);m4=np.dot(weights,ev**4)
+ cf=C[:,1:].sum()/P[:,1:].sum()
+ dP=2*np.real(np.sum(Z[:,1:3].conj()*(-1j*AZ[:,1:3]),axis=1))
+ a=Z[:,1:3]
+ inward=2*np.imag(np.sum(a.conj()*(A[1:3,:1]@Z[:,:1].T).T,axis=1))
+ outward=2*np.imag(np.sum(a.conj()*(A[1:3,3:7]@Z[:,3:7].T).T,axis=1))
+ cont=np.max(abs(dP-inward-outward))
+ assert np.max(abs(norm-1))<1e-10 and np.max(abs(en-w0))<1e-9 and cont<1e-10
+ return P,(np.max(abs(norm-1)),np.max(abs(en-w0)),cont,cf,m2,m4,np.mean(P[:,0]))
+base=None
+for name,args in [('tree',{}),('tree_gauge',{'gauge':True}),('tree_random',{'disorder':True}),('triangle_0',{'flux':0}),('triangle_pi2',{'flux':np.pi/2}),('triangle_pi',{'flux':np.pi})]:
+ P,res=run(tree(**args))
+ if base is None:base=P
+ if name=='tree_gauge':assert np.max(abs(P-base))<1e-10
+ print(name,' '.join(f'{x:.10g}' for x in (*res,np.max(abs(P-base)))))
+Ar=np.diag(np.ones(L),1)+np.diag(np.ones(L),-1)
+x=np.zeros(L+1);x[0]=1
+Z=expm_multiply(-1j*Ar,x,start=0,stop=14,num=len(times),traceA=0)
+P=abs(Z)**2
+assert np.max(abs(P-base))<1e-10
+fib=[1,2]
+for _ in range(L-1):fib.append(sum(fib[-2:]))
+for label,counts in [('binary',2**np.arange(L+1)),('ternary',3**np.arange(L+1)),('fibonacci',np.array(fib)),('quadratic',(1+np.arange(L+1))**2)]:
+ shell=P.mean(axis=0); rms=np.sqrt(shell/counts); normalized=rms/np.sqrt(shell)
+ slope=np.polyfit(np.log(counts[1:]),np.log(normalized[1:]),1)[0]
+ assert abs(slope+.5)<1e-12
+ print(label,'counts',counts.tolist(),'slope',slope,'last_rms',rms[-1])
+print('radial spectrum',eigh(Ar,eigvals_only=True))
+```
+
+Actual stdout: columns are maximum action error, maximum energy error, maximum continuity error on shell 1, detector bright fraction, m2, m4, sample mean root probability, maximum shell-probability deviation from bare tree.
+```
+tree 3.841371665e-14 3.073097332e-13 1.665334537e-16 1 1 2 0.1732527741 0
+tree_gauge 1.942890293e-14 1.474376177e-13 2.498001805e-16 0.2552144304 1 2 0.1732527741 4.7351012e-14
+tree_random 8.881784197e-16 7.105427358e-15 1.387778781e-16 0.4596787514 0.6783752579 1.341417614 0.1465165406 0.4329786951
+triangle_0 2.176037128e-14 1.891820034e-13 1.665334537e-16 1 1 2.25 0.1698710834 0.1816471614
+triangle_pi2 5.773159728e-15 4.618527782e-14 2.012279232e-16 0.2314327532 1 2.25 0.06510256492 0.8001457008
+triangle_pi 1.620925616e-14 1.27009514e-13 1.665334537e-16 1 1 2.25 0.1698710834 0.1816471614
+binary counts [1, 2, 4, 8, 16, 32, 64, 128] slope -0.5000000000000001 last_rms 0.03428723612740089
+ternary counts [1, 3, 9, 27, 81, 243, 729, 2187] slope -0.5000000000000001 last_rms 0.00829493661258798
+fibonacci counts [1, 2, 3, 5, 8, 13, 21, 34] slope -0.49999999999999994 last_rms 0.06652700995942008
+quadratic counts [1, 4, 9, 16, 25, 36, 49, 64] slope -0.4999999999999998 last_rms 0.04848947434765909
+radial spectrum [-1.87938524 -1.53208889 -1. -0.34729636 0.34729636 1. 1.53208889 1.87938524]
+```
+In this finite model changing only triangle flux from 0 to pi/2 reduces sample-mean root return from 0.169871 to 0.065103 while preserving H and N and the identical shell counts. The prediction is directly testable with coherent coupled microwave/optical resonators implementing the specified reciprocal Hermitian hoppings and adjustable synthetic flux. Compare root return trace or complex return spectral moments; no experimental implementation or measurement performed. The random-edge trial is a single realization, not a statistical ensemble. The normalized slope is an identity, not independently generated critical dynamics. No claim that finite graph spectra reproduce prime spacings or zeta zeros.
+
+## RESUME HERE — physics PCE1
+Manager: PCE1 supplies an executed gauge/loop control and a generic non-arithmetic half-exponent null model. Treat as baseline, not discovery notification. Next single physical experiment: replace imposed coherent phases by a local dynamical phase variable with conservative Hamiltonian coupling, test whether flux correlations or log-scale resonance statistics self-organize across increasing network depth without assigning arithmetic frequencies, against phase-shuffled and non-golden geometry controls. Require conserved total energy and independent gauge-invariant observable. Preserve prior mathematical evidence but do not extend RH equivalent criteria. No CI/native run, old project/board/other owner files, gates, workflows or schedule changes.
