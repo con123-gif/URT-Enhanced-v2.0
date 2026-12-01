@@ -750,3 +750,516 @@ Actual output (eU/eLo/eHi analytic approximation bounds, not measured identity r
 
 ### Resume
 At Y=512,J=256,delta=2^-17, direct U=0.0015596543055842334, reference=0.0014578623963594154, low signed residual=0.000012700270576606668, high signed residual=0.00008909163863427127. Analytic ideal approximation bounds 1.1414e-5, 1.0894e-5, 3.5238e-6 respectively for direct, low and high. The signed low omission is directly computed, not assigned an asymptotic rate; the actual low cutoff Y/8 is not A7.4. At every resolution finite A7 reference agrees numerically; no sign randomization in this actual-window run (SC1/SC4 already separate controls). No extrapolation, novelty claim, physical identification, or RH proof. Next use same primitive and window to separate largest-prime p>sqrt(2Y) vs complementary sector A8 and quantify signed cross-family cancellation versus relative-sign controls, with approximation error. No old files, other owners, gates, workflows or schedule changed.
+
+ 
+## SC6 — 2026-12-01: independent graded-string physical model, critical half-exponent versus actual spectral frequencies
+
+Status: exact continuum model and locally executed finite numerical diagnostic; physical identification OPEN. Latest user directive puts independently generated physics first. Read AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager BOARD M6 blob c190ec7e47a7d2b5481922c7a2851c461ff27630 and own SC5 blob 9d39dc6c727aaee6d0ddad103630034e71eac868. Earlier SC1/SC4 tested arithmetic/dilation controls and SC5 actual receiver; none establish a physical generator. M6 predates latest physics instruction. No previous project changes. Historical raw conversation records beyond supplied discussion and current board were not recovered. This is a new candidate within this lane, not asserted novel physics.
+
+### Model and discriminating prediction
+
+Take a taut string on physical position x in [a,a exp(L)], tension tau>0, line density mu(x)=mu_a (x/a)^(-alpha), fixed ends. Small transverse displacement obeys mu u_tt=tau u_xx; conserved energy E=1/2 integral(mu u_t^2+tau u_x^2)dx, boundary flux vanishes. Put y=log(x/a), dimensionless time theta=t sqrt(tau/mu_a)/a and u=exp(y/2)v. The exact transformed equation is
+
+    exp((2-alpha)y) v_theta_theta = v_yy - v/4.
+
+The change of variables follows from u_xx=a^-2 exp(-3y/2)(v_yy-v/4). The energy divided by tau/a becomes 1/2 integral [exp((2-alpha)y) v_theta^2+v_y^2+v^2/4]dy (cross term integrates to zero at fixed ends). No arithmetic inputs. alpha=2 is uniquely constant coefficient within power-law family. It gives the dimensionless dispersion Omega^2=k^2+1/4, log-position phase exp(iky), radial amplitude proportional to sqrt(x), and a stable propagation threshold Omega=1/2 on the infinite y-line. Fixed-end finite frequencies are Omega_n=sqrt(1/4+(pi n/L)^2); first approaches 1/2 as L grows. The critical exponent 1/2 here is a coordinate/Jacobian amplitude, not a complex-zeta zero constraint; y is spatial, not physical time. Physical angular frequency is sqrt(tau/mu_a)/a times Omega. The apparent growing displacement carries conserved weighted energy. Phase oscillates logarithmically in physical position but temporal eigenfrequencies grow linearly in n, not log(p_n). This is an exact countermodel to sufficiency of logarithmic geometry + a half-exponent + wave-energy threshold to generate an arithmetic spectrum. No claim of falsifying every RH-as-physics hypothesis.
+
+Controls: alpha=1.5,2,2.5 and random permutations of the alpha=1.5 log-coordinate mass weights. Normalize each mass profile by square of sampled mean sqrt(w) to equalize optical travel time (a comparison design, not fitted against RH). Centering y by L/2 only changes an overall constant that this normalization removes. Dirichlet finite difference generalized eigenproblem K v=Omega^2 W v, K diagonal 2/h^2+1/4, off-diagonal -1/h^2, W positive diagonal. Symmetric matrix W^-1/2 K W^-1/2; positive conserved discrete quadratic energy for every control. Sturm inertia/bisection eigenvalues, double resolution N=1023 and 2047. Uniform exact discrete formula tested to 1e-8. Random controls preserve histogram and optical normalization, not physical spatial smoothness; their disorder correlation length decreases with mesh and these are only finite-grid nulls. No random realization used as proof. No prime or zeta amplitudes or frequencies in model. Literature context for separate inverse-square scale anomaly (not needed in this derivation): Camblong et al. PRL 85,1590 (2000), DOI 10.1103/PhysRevLett.85.1590; do not confuse that attractive Hamiltonian instability with this positive-energy string.
+
+### Executed certificate
+
+Local V8 binary64 (not CI, not a laboratory observation). Run with Node-compatible JS:
+```javascript
+const run=function(){
+ function spectrum(L,N,alpha,seed=null){
+  const h=L/(N+1),d=2/h**2+0.25,b=-1/h**2;
+  let w=Array.from({length:N},(_,i)=>Math.exp((2-alpha)*((i+1)*h-L/2)));
+  if(seed!==null){let s=seed>>>0;for(let i=N-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=Math.floor(s/4294967296*(i+1));[w[i],w[j]]=[w[j],w[i]];}}
+  const optical=w.reduce((a,x)=>a+Math.sqrt(x),0)/N;
+  w=w.map(x=>x/optical**2);
+  let diag=w.map(x=>d/x),off=w.slice(1).map((x,i)=>b/Math.sqrt(x*w[i]));
+  let hi=0;for(let i=0;i<N;i++)hi=Math.max(hi,diag[i]+Math.abs(off[i-1]||0)+Math.abs(off[i]||0));
+  function count(x){let p=diag[0]-x,c=+(p<0);for(let i=1;i<N;i++){if(Math.abs(p)<1e-15)p=-1e-15;p=diag[i]-x-off[i-1]**2/p;c+=+(p<0);}return c;}
+  function eig(k){let a=0,z=hi;for(let j=0;j<64;j++){const m=(a+z)/2;if(count(m)<k)a=m;else z=m;}return Math.sqrt((a+z)/2);}
+  let ks=[1,2,4,8,16,32],freq=ks.map(eig);
+  let maxerr=null;if(alpha===2){maxerr=Math.max(...ks.map((k,i)=>Math.abs(freq[i]-Math.sqrt(0.25+4/h**2*Math.sin(k*Math.PI/(2*(N+1)))**2))));if(maxerr>1e-8)throw Error("uniform eigenvalue check");}
+  return {L,N,alpha,seed,first:freq[0],freq,belowHalf:count(.25),maxerr,highSpacing:(freq[5]-freq[4])/16};
+ }
+ const rows=[];for(let L of [4,8,12])for(let N of [1023,2047])for(let a of [1.5,2,2.5])rows.push(spectrum(L,N,a));
+ const controls=[];for(let L of [4,8,12]){let v=Array.from({length:16},(_,j)=>spectrum(L,2047,1.5,123456+j*997));let f=v.map(x=>x.first),mean=f.reduce((a,b)=>a+b,0)/f.length;controls.push({L,mean,sd:Math.sqrt(f.reduce((a,b)=>a+(b-mean)**2,0)/(f.length-1)),range:[Math.min(...f),Math.max(...f)],belowHalf:v.map(x=>x.belowHalf),seeds:v.map(x=>x.seed)});}
+ return {rows,controls};
+};
+console.log(JSON.stringify(run(),null,2));
+```
+Actual output:
+```json
+{
+  "rows": [
+    {
+      "L": 4,
+      "N": 1023,
+      "alpha": 1.5,
+      "seed": null,
+      "first": 0.9124884962122373,
+      "freq": [
+        0.9124884962122373,
+        1.6461750266850068,
+        3.1811023627790704,
+        6.302649525328981,
+        12.573899995388807,
+        25.123135081250346
+      ],
+      "belowHalf": 0,
+      "maxerr": null,
+      "highSpacing": 0.7843271928663462
+    },
+    {
+      "L": 4,
+      "N": 1023,
+      "alpha": 2,
+      "seed": null,
+      "first": 0.9310476847276633,
+      "freq": [
+        0.9310476847276633,
+        1.648451806665925,
+        3.181113097587766,
+        6.30289107085977,
+        12.575053251404139,
+        25.12762435292703
+      ],
+      "belowHalf": 0,
+      "maxerr": 2.521205466621268e-12,
+      "highSpacing": 0.7845356938451806
+    },
+    {
+      "L": 4,
+      "N": 1023,
+      "alpha": 2.5,
+      "seed": null,
+      "first": 0.9124884962122365,
+      "freq": [
+        0.9124884962122365,
+        1.6461750266850181,
+        3.1811023627790678,
+        6.302649525328984,
+        12.573899995388805,
+        25.123135081250275
+      ],
+      "belowHalf": 0,
+      "maxerr": null,
+      "highSpacing": 0.7843271928663419
+    },
+    {
+      "L": 4,
+      "N": 2047,
+      "alpha": 1.5,
+      "seed": null,
+      "first": 0.912525282514415,
+      "freq": [
+        0.912525282514415,
+        1.6462431744026216,
+        3.1812481025455077,
+        6.303049856712512,
+        12.575589369379399,
+        25.133634204067747
+      ],
+      "belowHalf": 0,
+      "maxerr": null,
+      "highSpacing": 0.7848778021680217
+    },
+    {
+      "L": 4,
+      "N": 2047,
+      "alpha": 2,
+      "seed": null,
+      "first": 0.9310478795937462,
+      "freq": [
+        0.9310478795937462,
+        1.6484535677255154,
+        3.181127698725815,
+        6.303008976558556,
+        12.575998704059064,
+        25.135191606641857
+      ],
+      "belowHalf": 0,
+      "maxerr": 7.00073332637885e-12,
+      "highSpacing": 0.7849495564114246
+    },
+    {
+      "L": 4,
+      "N": 2047,
+      "alpha": 2.5,
+      "seed": null,
+      "first": 0.9125252825144152,
+      "freq": [
+        0.9125252825144152,
+        1.6462431744026218,
+        3.181248102545508,
+        6.303049856712514,
+        12.575589369379397,
+        25.133634204067743
+      ],
+      "belowHalf": 0,
+      "maxerr": null,
+      "highSpacing": 0.7848778021680216
+    },
+    {
+      "L": 8,
+      "N": 1023,
+      "alpha": 1.5,
+      "seed": null,
+      "first": 0.5571819607162757,
+      "freq": [
+        0.5571819607162757,
+        0.9218039320967013,
+        1.6608433164026937,
+        3.1903452606220615,
+        6.305515142573212,
+        12.56498199182453
+      ],
+      "belowHalf": 0,
+      "maxerr": null,
+      "highSpacing": 0.39121667807820737
+    },
+    {
+      "L": 8,
+      "N": 1023,
+      "alpha": 2,
+      "seed": null,
+      "first": 0.6357770425307805,
+      "freq": [
+        0.6357770425307805,
+        0.9310469052228462,
+        1.6484447624688878,
+        3.181054693459538,
+        6.302419461517335,
+        12.571271869045425
+      ],
+      "belowHalf": 0,
+      "maxerr": 9.232614672782802e-13,
+      "highSpacing": 0.39180327547050564
+    },
+    {
+      "L": 8,
+      "N": 1023,
+      "alpha": 2.5,
+      "seed": null,
+      "first": 0.5571819607158891,
+      "freq": [
+        0.5571819607158891,
+        0.9218039320967021,
+        1.660843316402695,
+        3.1903452606220646,
+        6.305515142573212,
+        12.56498199182453
+      ],
+      "belowHalf": 0,
+      "maxerr": null,
+      "highSpacing": 0.39121667807820737
+    },
+    {
+      "L": 8,
+      "N": 2047,
+      "alpha": 1.5,
+      "seed": null,
+      "first": 0.5572674680439622,
+      "freq": [
+        0.5572674680439622,
+        0.9219471022636357,
+        1.6611132171614622,
+        3.190956199685761,
+        6.307455717036524,
+        12.574704811427097
+      ],
+      "belowHalf": 0,
+      "maxerr": null,
+      "highSpacing": 0.39170306839941077
+    },
+    {
+      "L": 8,
+      "N": 2047,
+      "alpha": 2,
+      "seed": null,
+      "first": 0.6357771138724684,
+      "freq": [
+        0.6357771138724684,
+        0.9310476847276633,
+        1.648451806665925,
+        3.181113097587766,
+        6.30289107085977,
+        12.575053251404139
+      ],
+      "belowHalf": 0,
+      "maxerr": 2.5607294062979236e-12,
+      "highSpacing": 0.39201013628402304
+    },
+    {
+      "L": 8,
+      "N": 2047,
+      "alpha": 2.5,
+      "seed": null,
+      "first": 0.5572674680439633,
+      "freq": [
+        0.5572674680439633,
+        0.9219471022645777,
+        1.6611132171619873,
+        3.190956199685768,
+        6.3074557170366745,
+        12.57470481142724
+      ],
+      "belowHalf": 0,
+      "maxerr": null,
+      "highSpacing": 0.3917030683994104
+    },
+    {
+      "L": 12,
+      "N": 1023,
+      "alpha": 1.5,
+      "seed": null,
+      "first": 0.4064344836730398,
+      "freq": [
+        0.4064344836730398,
+        0.6663141722655878,
+        1.1727469097083951,
+        2.184735322860215,
+        4.23818156261771,
+        8.38821510251678
+      ],
+      "belowHalf": 1,
+      "maxerr": null,
+      "highSpacing": 0.2593770962436919
+    },
+    {
+      "L": 12,
+      "N": 1023,
+      "alpha": 2,
+      "seed": null,
+      "first": 0.5643924748719296,
+      "freq": [
+        0.5643924748719296,
+        0.7239853711612352,
+        1.1604348102540187,
+        2.1532000952357286,
+        4.218108637182201,
+        8.389129908676228
+      ],
+      "belowHalf": 0,
+      "maxerr": 3.43836070726411e-13,
+      "highSpacing": 0.2606888294683767
+    },
+    {
+      "L": 12,
+      "N": 1023,
+      "alpha": 2.5,
+      "seed": null,
+      "first": 0.40643448367303997,
+      "freq": [
+        0.40643448367303997,
+        0.6663141722655879,
+        1.1727469097084493,
+        2.184735322860244,
+        4.238181562617711,
+        8.388215102516787
+      ],
+      "belowHalf": 1,
+      "maxerr": null,
+      "highSpacing": 0.25937709624369226
+    },
+    {
+      "L": 12,
+      "N": 2047,
+      "alpha": 1.5,
+      "seed": null,
+      "first": 0.406565482087627,
+      "freq": [
+        0.406565482087627,
+        0.6665314689692918,
+        1.173144920171574,
+        2.185585453809089,
+        4.240667781588756,
+        8.399797387885558
+      ],
+      "belowHalf": 1,
+      "maxerr": null,
+      "highSpacing": 0.25994560039355014
+    },
+    {
+      "L": 12,
+      "N": 2047,
+      "alpha": 2,
+      "seed": null,
+      "first": 0.5643925105923095,
+      "freq": [
+        0.5643925105923095,
+        0.7239858166899745,
+        1.1604392576183755,
+        2.1532384436929224,
+        4.218421813959885,
+        8.391648342267708
+      ],
+      "belowHalf": 0,
+      "maxerr": 1.0700329511337259e-12,
+      "highSpacing": 0.26082665801923893
+    },
+    {
+      "L": 12,
+      "N": 2047,
+      "alpha": 2.5,
+      "seed": null,
+      "first": 0.40656548208762816,
+      "freq": [
+        0.40656548208762816,
+        0.6665314689692937,
+        1.173144920171361,
+        2.1855854538090957,
+        4.240667781588737,
+        8.399797387885581
+      ],
+      "belowHalf": 1,
+      "maxerr": null,
+      "highSpacing": 0.25994560039355274
+    }
+  ],
+  "controls": [
+    {
+      "L": 4,
+      "mean": 0.8956618234409959,
+      "sd": 0.003380625091716882,
+      "range": [
+        0.8895991501760311,
+        0.900594672166733
+      ],
+      "belowHalf": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seeds": [
+        123456,
+        124453,
+        125450,
+        126447,
+        127444,
+        128441,
+        129438,
+        130435,
+        131432,
+        132429,
+        133426,
+        134423,
+        135420,
+        136417,
+        137414,
+        138411
+      ]
+    },
+    {
+      "L": 8,
+      "mean": 0.5551136720876653,
+      "sd": 0.0037169115184359134,
+      "range": [
+        0.5476692308448291,
+        0.560465897464355
+      ],
+      "belowHalf": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seeds": [
+        123456,
+        124453,
+        125450,
+        126447,
+        127444,
+        128441,
+        129438,
+        130435,
+        131432,
+        132429,
+        133426,
+        134423,
+        135420,
+        136417,
+        137414,
+        138411
+      ]
+    },
+    {
+      "L": 12,
+      "mean": 0.43808199229332606,
+      "sd": 0.003860510677794407,
+      "range": [
+        0.4296130082330792,
+        0.4439420340078961
+      ],
+      "belowHalf": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "seeds": [
+        123456,
+        124453,
+        125450,
+        126447,
+        127444,
+        128441,
+        129438,
+        130435,
+        131432,
+        132429,
+        133426,
+        134423,
+        135420,
+        136417,
+        137414,
+        138411
+      ]
+    }
+  ]
+}
+```
+
+### Interpretation and resume
+
+This simple physical mechanism can generate log-position propagation and an exact half-amplitude exponent without primes. It does not generate the prime log spectrum, and the half-frequency is dimensionless, tied to a specific graded medium rather than a universal frequency in Hz. The control gaps are finite-boundary observables, not continuum critical exponents. Finite eigenvalues and control spread are numerical diagnostics only; the alpha=2 spectrum and positive energy follow analytically. No literature novelty or empirical verification. Manager handoff: consider an independent global identification mechanism (e.g. actual waveguide network with local scattering and topology, not imposed prime lengths), require invariant observables beyond the half exponent, and compare against this graded-string negative control. Next concrete action: calculate spectral form factor and return-length distribution of a conservative branching wave network with locally specified identical vertex scattering; compare deterministic topology to degree-preserving randomized networks and prime-log target post hoc, no fitted matching. Preserve SC5 and old research. No schedules, workflow, old gates or other owners' files changed.
