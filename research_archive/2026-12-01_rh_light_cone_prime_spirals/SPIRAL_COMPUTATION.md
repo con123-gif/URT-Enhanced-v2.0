@@ -420,3 +420,95 @@ if __name__=='__main__':main()
 ```
 
 RESUME HERE: use the same exact primitive to inspect dyadic scale correlations of the signed scalar Q(2Y)-2Q(Y) (C3.4) and contrast with phase-scrambled dyadic sequence, including exact finite telescoping, rather than repeating local shift or Gram experiments. G1 remains OPEN; none of SC3's finite measurements proves the needed all-scale estimate.
+
+
+## SC4 — 2026-12-01: full echo dilation correlations and exact nonzero-gain identity
+
+Preflight: AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819 (explicitly permits dyadic continuation), CONE_ENERGY C1/C3/C4 56437d7b52c4df9be6f2c6df3cda4321a658d347 and own SC3 eb56e13aaad3a4f0803d62abdf8bf4b3f602c4b2 read. Earlier discussions are represented in board and current conversation; no newly recovered raw historic receipts. This is the actual full totient echo, not its truncated divisor split, nor the different M4 smooth receiver. No change to peer or old files.
+
+### Exact scale identity and obstruction
+Use C1's w(u)=2(sqrt(1-u²)-u acos u), k=-(uw)', both zero for u>=1. Let Q(y)=sum_(n<=y) totient(n)/n w(n/y)-3y/(2pi). For any r>1 and y>=1, the full weighted cell mean is
+ m_r(y) = [r y/(r-1)] int_y^(ry) h(log v) dv/v² = [Q(ry)-r Q(y)]/(r-1).
+This follows by differentiating Q(y)/y; the continuum term cancels exactly. No quadrature is required to compute m_r. Generalizes C3.4 from r=2. Let y_j=y_0 r^j, A_j=sqrt(y_j) Q(y_j), B_j=sqrt(y_j) m_r(y_j). Then
+ (r-1) B_j=r^(-1/2) A_(j+1)-r A_j.
+The exact finite inverse is
+ Q(y_0)=r^(-J) Q(y_J)-(r-1)sum_(j=0)^(J-1) r^(-j-1) m_r(y_j).
+Retain the boundary term (bounded via C1). No new equivalence claim.
+
+New exact finite energy decomposition (expand squares, collect the telescoping endpoint):
+ (r-1)² sum_(j=0)^(J-1) B_j² =
+ (r-r^(-1/2))² sum_(j=0)^(J-1) A_j²
+ +sqrt(r) sum_(j=0)^(J-1) (A_(j+1)-A_j)²
+ +(r^(-1)-sqrt(r))(A_J²-A_0²).
+Thus even perfect adjacent coherence cannot eliminate nonzero bulk amplitude; the symbol r^(-1/2)e^(i theta)-r has minimum modulus r-r^(-1/2)>0 at every real frequency. On bi-infinite l² this also gives the lower gain by the reverse triangle inequality; on finite records the endpoint term is indispensable. For independent signs applied to A_j, the exact conditional expected squared output is [r² sum A_j²+r^(-1) sum A_(j+1)²]/(r-1)². Positive adjacent correlation reduces energy versus sign controls but does not pay the bulk. This isolates a limitation of treating cross-scale coherence as the proof mechanism; no bound on arithmetic A_j is proved. Sampling a few chains cannot establish uniform control or exclude zero modes.
+
+### Executed comparison
+Local Python/NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0. Sieve to 2^21. Four offsets (0,1/4,1/2,3/4) for each r on the common nominal radius range 256 to 2^21; lengths differ with r. No fitted parameters. Phase control = independent 0/pi signs at the actual sample magnitudes, 8192 seeded realizations per r (not a probability model for primes, not a formal significance test). Lag cosine is uncentered; slow trends can contribute. Float64 results and longdouble crosschecks at first, middle and final node of each chain; not rigorous error intervals. The initial quadrature with default limit 50 failed due to subdivision exhaustion; repeated with limit 2000, three activation-aware quadratures passed tolerance 2e-9. 48 finite-chain identity checks passed (three per chain). No CI.
+Actual output:
+```
+quadrature 3/3
+dyadic pairs 49 lag_cos 0.26180819508047953 RMS_A_left 0.014622669492899695 RMS_B 0.028240452609068732 energy/control 0.8585155650807835 sign_percentile 0.0699462890625 MC_mean/analytic 0.999292750078398 max_wide_diff 1.683866136335116e-06 max_telescope_error 0.0 checks 12
+golden pairs 71 lag_cos 0.7774414997648157 RMS_A_left 0.014893686301319856 RMS_B 0.028043991270055513 energy/control 0.4370040354807598 sign_percentile 0.0 MC_mean/analytic 0.9982361125784787 max_wide_diff 3.3731247242787393e-06 max_telescope_error 4.336808689942018e-19 checks 12
+non-golden exp(.5) pairs 69 lag_cos 0.7787152188959295 RMS_A_left 0.014745717416859967 RMS_B 0.027157319710157557 energy/control 0.4476397535337596 sign_percentile 0.0 MC_mean/analytic 0.9997743883537038 max_wide_diff 5.961944712513587e-06 max_telescope_error 4.336808689942018e-19 checks 12
+non-golden 1.5 pairs 85 lag_cos 0.8066944446218004 RMS_A_left 0.014776723254007185 RMS_B 0.030023800638813544 energy/control 0.3740155063200147 sign_percentile 0.0 MC_mean/analytic 1.0016406905403463 max_wide_diff 2.2531608698805883e-06 max_telescope_error 8.673617379884035e-19 checks 12
+```
+The golden r=1.618... has similar normalized cancellation to its nearby non-golden control exp(.5)=1.6487...; r=1.5 has stronger relative cancellation, and exp(.5) smaller actual output RMS than the golden ratio. This does not establish unique golden behavior. Output energy remains nonzero. Zero counts below observed in the simulations mean 0/8192, not a probability of zero. No asymptotic or physical claim.
+
+### Executed code (save as spiral_sc4.py)
+```python
+import numpy as np
+from scipy.integrate import quad
+from math import sqrt, exp, pi, log
+N=2**21
+phi=np.arange(N+1,dtype=np.int64)
+for p in range(2,N+1):
+    if phi[p]==p: phi[p::p]-=phi[p::p]//p
+n=np.arange(1,N+1,dtype=np.float64); a=phi[1:]/n
+c=3/(2*pi)
+def q(y,wide=False):
+    m=int(y)
+    if wide:
+        z=np.longdouble(y); u=n[:m].astype(np.longdouble)/z
+        w=2*(np.sqrt((1-u)*(1+u))-u*np.arccos(u))
+        return float(np.sum(phi[1:m+1].astype(np.longdouble)/n[:m]*w,dtype=np.longdouble)-3*z/(2*np.arccos(np.longdouble(-1))))
+    u=n[:m]/y
+    return float(np.dot(a[:m],2*(np.sqrt((1-u)*(1+u))-u*np.arccos(u)))-c*y)
+def h(y):
+    u=n[:int(y)]/y
+    return float(np.dot(a[:len(u)],4*u*np.arccos(u)-2*np.sqrt((1-u)*(1+u))))
+for x,r in [(32.25,2),(45.125,(1+sqrt(5))/2),(62.5,exp(.5))]:
+    y=r*x
+    direct=quad(lambda z:h(z)/z**2,x,y,points=np.arange(int(x)+1,int(y)+1),epsabs=1e-12,limit=2000)[0]*r*x/(r-1)
+    formula=(q(y)-r*q(x))/(r-1)
+    assert abs(direct-formula)<2e-9,(direct,formula)
+print('quadrature 3/3')
+rng=np.random.default_rng(20261201)
+for label,r in [('dyadic',2.),('golden',(1+sqrt(5))/2),('non-golden exp(.5)',exp(.5)),('non-golden 1.5',1.5)]:
+    P=0.; L=0.; R=0.; S=0.; obs=0.; expected=0.; endpoints=0.; checks=0; diffs=[]; maxinv=0.; pairs=0; runs=[]
+    for offset in np.arange(4)/4:
+        y=256*r**(offset+np.arange(100)); y=y[y<=N]
+        qs=np.array([q(t) for t in y]); A=np.sqrt(y)*qs
+        # verify cancellation-sensitive endpoints with wider arithmetic
+        for j in [0,len(y)//2,len(y)-1]:
+            diffs.append(abs(A[j]-sqrt(y[j])*q(y[j],True)))
+        l=A[:-1]; rr=A[1:]; B=(rr/sqrt(r)-r*l)/(r-1)
+        assert np.max(np.abs(B-np.sqrt(y[:-1])*(qs[1:]-r*qs[:-1])/(r-1)))<2e-9
+        # finite inverse telescope, includes the terminal value
+        reconstructed=qs[-1]/r**(len(qs)-1)-(r-1)*np.dot(B/np.sqrt(y[:-1]),r**(-1.-np.arange(len(B))))
+        maxinv=max(maxinv,abs(reconstructed-qs[0])); assert abs(reconstructed-qs[0])<1e-12
+        lhs=np.sum(((r-1)*B)**2)
+        rhs=(r-r**(-.5))**2*np.dot(l,l)+sqrt(r)*np.sum((rr-l)**2)+(1/r-sqrt(r))*(A[-1]**2-A[0]**2)
+        assert abs(lhs-rhs)<1e-12*max(1,lhs)
+        checks+=3; P+=l@rr; L+=l@l; R+=rr@rr; pairs+=len(B)
+        obs+=B@B; expected+=(r*r*(l@l)+(rr@rr)/r)/(r-1)**2
+        runs.append(A)
+    sims=np.zeros(8192)
+    for A in runs:
+        sign=rng.choice([-1.,1.],size=(len(sims),len(A)))
+        b=(sign[:,1:]*A[1:]/sqrt(r)-r*sign[:,:-1]*A[:-1])/(r-1)
+        sims+=np.sum(b*b,axis=1)
+    # Conditional independent sign control, not a model for arithmetic.
+    print(label,'pairs',pairs,'lag_cos',P/sqrt(L*R),'RMS_A_left',sqrt(L/pairs),'RMS_B',sqrt(obs/pairs),'energy/control',obs/expected,'sign_percentile',np.mean(sims<=obs),'MC_mean/analytic',sims.mean()/expected,'max_wide_diff',max(diffs),'max_telescope_error',maxinv,'checks',checks,flush=True)
+```
+
+RESUME HERE: G1 OPEN. Next implement M4's actual smooth receiver with an independently converged convolution approximation to its specified density, evaluate the retained joint zero+slow sector against the direct finite kernel, with controlled truncation and numerical error. SC4 shows why dilation phase coherence alone is not a payment; no need to repeat golden-vs-nearby-scale comparisons. Independent audit pending on SC4 identity application, no old project changes, no CI or RH proof.
