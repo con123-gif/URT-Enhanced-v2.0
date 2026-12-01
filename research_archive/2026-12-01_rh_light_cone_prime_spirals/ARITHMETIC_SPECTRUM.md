@@ -790,3 +790,91 @@ Maximum sampled root residual 5.07e-12. g=0 matches analytic 2*pi period exactly
 Upper hit rank fractions (smooth, power lattice, uniform) respectively g1 (.01559,1,.01365), g3 (.001949,.92008,.001949), refined g3 (.03314,.99805,.03509). Lower distance ranks g1 (.005848,1,.001949), g3 (.11306,.71345,.13450), refined g3 (.07018,.66862,.09162). Power lattice 5–95% hit ranges g1 [.97143,.99524], g3 [.40224,.44551], refined g3 [.39701,.44518]. Per-trajectory median prime hit fractions .91288, .37143, .42308. Strong apparent prime enrichment over iid null disappears (and reverses in hit rate) when compared to an equally sized generic regular target comb, including on integration refinement. No arithmetic-specific inference is warranted. Sampled section crossings can miss tangential or very closely spaced events, and no step-size convergence for event completeness is claimed; long chaotic trajectories diverge on refinement. E0 is an illustrative reference, not measured from a physical system or fixed by a universal law. This rejects the simple interpretation of hit enrichment against random points, not the general physical-RH hypothesis. No lab observation, no proof, no claimed new physical discovery. 
 
 RESUME HERE: P1 OPEN. Next single experiment: use actual full-state recurrence (both spin angular distances, not section alone) with two fixed resolution radii and independent trajectories, compare the *weighted return excess* at prime logs to regular comb and density-matched jitter controls; predeclare the observable before arithmetic comparison. If no arithmetic-specific excess survives, retire this spin mechanism as a generator candidate rather than repeatedly matching generic spectral statistics. Manager handoff in owned note only.
+
+
+## P-AS4 — 2026-12-01 22:32 UTC: simultaneous two-spin recurrence, matched regularity nulls
+
+Status: RETIRED / SUPERSEDED as a current candidate mechanism (only this bounded spin model and absolute recurrence diagnostic); broader physical discovery P1 OPEN. Independent manager audit pending. Preflight: AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c, BOARD P-M4 0518986a9902be448477ca10f61f3b86c1d25380, prior P-AS1–3 in this file inspected. Current conversation corrections followed; older raw discussions not retrieved. No Cathedral state/gate/registry/workflow changes. Manager requested full-state recurrence and retirement if specificity fails.
+
+Hypothesis: if autonomous exchange generates a genuinely arithmetic clock, simultaneous return of both spins should exhibit an excess at log-prime times beyond density- and regularity-matched targets, not just single-coordinate crossings. Test same independent dimensionless Hamiltonian h=a.u+b.v+g*u.A*v, with time tau=E0*t_phys/hbar, g=0,1,3, conserved h and each spin norm (cross products of gradients and spins). No log spectrum or zeta amplitudes in dynamics. Frozen statistic before arithmetic comparison: take 32 independent initial spin pairs, anchors 20,22,...,160, search local minima of D(t)=max(|u(t0+t)-u(t0)|,|v(t0+t)-v(t0)|) in [.5,6); radii .25,.5 (dimensionless chord distance); weight each return by 1-(D/radius)^2. Score weighted triangular nearest-target proximity max(0,1-dist/.015). Compare 79 prime logs to 512 each smooth iid exp(t)/t density, generic regular power-law n-space strata, and density-matched jittered smooth quantiles, all matching counts per .5 time bin. No adjustment of time scale, coupling, tolerances or radii to prime score. This is a local full-state recurrence diagnostic, not an exhaustive periodic-orbit census. Multiple anchors per trajectory are correlated.
+
+Actual executed local CPU code, command OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u /tmp/as4.py (exit 0, no CI):
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.special import expi
+A=np.array([1.,2.,4.])/4; a=np.array([1.,2.,3.])/np.sqrt(14); b=np.sqrt(2)*np.array([2.,-3.,1.])/np.sqrt(14)
+R=32; T=166.; radii=(.25,.5); rng=np.random.default_rng(202612015)
+y0=rng.normal(size=(R,2,3));y0/=np.linalg.norm(y0,axis=2,keepdims=True)
+# Frozen before scoring: anchors 20,22,...,160; simultaneous chord distance max of both spins.
+# Local minima only, no initial neighborhood; use quadratic interpolant of squared max distance.
+def dynamics(g,rtol,dt):
+ def rhs(t,y):
+  u,v=y.reshape(R,2,3).transpose(1,0,2)
+  return np.stack([np.cross(a+g*A*v,u),np.cross(b+g*A*u,v)],1).ravel()
+ sol=solve_ivp(rhs,(0,T),y0.ravel(),method='DOP853',rtol=rtol,atol=rtol*.01,dense_output=True,max_step=.2); assert sol.success
+ ts=np.arange(20,T+dt/4,dt); y=sol.sol(ts).T.reshape(-1,R,2,3)
+ u,v=y[:,:,0,:],y[:,:,1,:]; E=u@a+v@b+g*np.sum(u*A*v,axis=-1)
+ de=np.max(abs(E-E[0])); dn=np.max(abs(np.linalg.norm(y,axis=-1)-1));assert max(de,dn)<1e-6
+ step=round(2/dt); m=round(6/dt); lo=round(.5/dt); out=[]
+ for j in range(0,round(140/dt)+1,step):
+  D=np.max(np.sum((y[j:j+m+1]-y[j])**2,axis=-1),axis=-1)
+  k,r=np.where((D[1:-1]<D[:-2])&(D[1:-1]<=D[2:]));k+=1
+  ok=k>=lo;k,r=k[ok],r[ok]; L,C,U=D[k-1,r],D[k,r],D[k+1,r]; denom=L-2*C+U
+  off=.5*(L-U)/denom; assert np.max(abs(off),initial=0)<=.5000001
+  t=(k+off)*dt; d=np.sqrt(np.maximum(0,C-(L-U)**2/(8*denom)))
+  out.extend(zip(r,t,d))
+ out=np.asarray(out).reshape(-1,3); print('dyn',g,rtol,dt,len(out),de,dn,flush=True);return out
+runs=[(g,1e-9,.02,dynamics(g,1e-9,.02)) for g in (0,1,3)]
+runs.append((3,1e-11,.01,dynamics(3,1e-11,.01)))
+# Target and scoring constructed after dynamics. Identical counts in fixed .5 bins.
+lo,hi=.5,6.; edges=np.arange(lo,hi+.001,.5); tol=.015
+ps=np.array([n for n in range(2,int(np.exp(hi))+1) if all(n%d for d in range(2,int(n**.5)+1))]); p=np.log(ps);p=p[(p>=lo)&(p<hi)]
+rng=np.random.default_rng(202612016); controls={k:[] for k in ('smooth','regular','jitter')}
+for i in range(512):
+ v={k:[] for k in controls}
+ for l,h in zip(edges[:-1],edges[1:]):
+  n=np.sum((p>=l)&(p<h));q=np.linspace(l,h,4097); cdf=(expi(q)-expi(l))/(expi(h)-expi(l))
+  v['smooth'].extend(np.interp(rng.random(n),cdf,q))
+  if n:
+   v['regular'].extend(np.log(np.exp(l)+(np.arange(n)+rng.random())/n*(np.exp(h)-np.exp(l))))
+   v['jitter'].extend(np.interp((np.arange(n)+rng.random())/n,cdf,q))
+ for k in controls: controls[k].append(np.sort(v[k]))
+def score(t,w,target):
+ j=np.searchsorted(target,t); d=np.minimum(abs(t-target[np.maximum(j-1,0)]),abs(t-target[np.minimum(j,len(target)-1)]));return np.average(np.maximum(0,1-d/tol),weights=w)
+for g,rtol,dt,rows in runs:
+ for rad in radii:
+  rr,t,d=rows.T;keep=(d<rad)&(t>=lo)&(t<hi);rr,t,d=rr[keep],t[keep],d[keep];w=1-(d/rad)**2
+  if not len(t):print('score',g,rtol,rad,'empty');continue
+  obs=score(t,w,p); print('score',g,rtol,rad,'count',len(t),'traj',len(np.unique(rr)),'weight',sum(w),'prime',obs,flush=True)
+  for k,c in controls.items():
+   s=np.array([score(t,w,x) for x in c]);print(k,'mean',s.mean(),'q05/95',np.quantile(s,[.05,.95]),'rank',(1+sum(s>=obs))/(len(s)+1),flush=True)
+```
+
+Actual receipts, rounded:
+|g,rtol,dt|sampled minima|maximum energy drift|maximum norm drift|
+|---|---:|---:|---:|
+|0,1e-9,.02|3266|1.00e-14|1.11e-10|
+|1,1e-9,.02|3616|3.91e-9|9.23e-9|
+|3,1e-9,.02|7707|9.77e-9|1.10e-8|
+|3,1e-11,.01|7682|9.96e-11|9.09e-11|
+
+|g,rtol,radius|returns / distinct trajectories|prime score|smooth iid mean|regular mean|jitter mean|
+|---|---:|---:|---:|---:|---:|
+|0,1e-9,.25|71/1|.785993|.247912|.259805|.285988|
+|0,1e-9,.5|497/7|.489007|.350368|.446372|.449555|
+|1,1e-9,.25|12/2|.075108|.119627|.138137|.139823|
+|1,1e-9,.5|237/14|.177920|.222292|.271940|.270997|
+|3,1e-9,.25|199/30|.288574|.200028|.251388|.250884|
+|3,1e-9,.5|772/32|.272813|.218177|.275189|.274682|
+|3,1e-11,.25|188/27|.263048|.202144|.255191|.253882|
+|3,1e-11,.5|741/32|.262597|.219770|.278617|.278397|
+
+Upper rank fractions (1+#null>=actual)/513, smooth/regular/jitter:
+g0 .25 (.11891,.11306,.10526); g0 .5 (.15789,.32749,.34113);
+g1 .25 (.34113,.38402,.38791); g1 .5 (.90448,1,1);
+g3 .25 (.03899,.15984,.14230); g3 .5 (.001949,.56920,.56140);
+refined g3 .25 (.08382,.32359,.29825); refined g3 .5 (.01559,.91033,.93372).
+At g3, refined radius .5 regular null 5–95% [.260911,.298911], jitter [.260723,.297096]. At radius .25 refined regular [.219052,.317407], jitter [.218421,.314892]. All conservation and interpolation-offset assertions executed. g0 tight-radius apparent high score is one repeated trajectory and is not exceptional against nulls. At g3 radius .5 the refined arithmetic score is below both stratified control means; at .25 modest excess is not exceptional. Randomization ranks describe comparison conditional on fixed simulated trajectories and target-generating controls, not an independent-sample p-value. Quadratic interpolation of a max of two smooth functions is only an approximation near a cusp; sample minima can miss short events. Chaotic trajectory divergence under refinement is expected. Numerical conservation is not a rigorous uniform convergence bound. No lab data, absolute physical identification of E0, universal impossibility result or RH proof.
+
+RESUME HERE: manager P-M4 retirement criterion met for the tested dimer mechanism: four diagnostics P-AS1–4 failed to establish arithmetic-specific selectivity after matched controls. Retain all receipts; do not spend more cycles on the dimer unless a new physical symmetry independently predicts arithmetic. P1 OPEN. Next distinct candidate for this lane: conservative collision cascade of independent elastic resonators, whose travel times multiply through repeated geometric dilation; derive the physically generated time distribution and phase spectrum from measured/model constitutive parameters before prime comparison, and use matched regular and smooth controls. Do not encode a log-prime spectrum by construction or duplicate tree/trap geometry lanes. Manager handoff via this note, no board edits. No notification warranted for this scoped negative test.
