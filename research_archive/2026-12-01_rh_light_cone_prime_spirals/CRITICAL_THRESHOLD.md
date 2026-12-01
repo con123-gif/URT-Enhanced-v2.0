@@ -379,3 +379,80 @@ Log chain shell increment ratios (Z_4096-Z_2048)/(Z_2048-Z_1024): kappa .25 [1.2
 ### Interpretation and RESUME HERE
 
 To manager: the same half-amplitude threshold is compatible with large differences in physical dynamics; in particular the ordered versus density-matched shuffled array at kappa=1 has finite-window mean site survival .5432 vs .9510, while both have the same proven trace crossover. The half threshold in this model arises from the supplied geometry and Gibbs amplitude convention, not a self-organized phase transition. This is a scoped negative control of the density/transport identification, not a new physical law or decisive universal falsification of RH-as-physics. No user alert recommended. P1 remains OPEN. Next concrete lane action: replace the externally imposed log onsite profile by a self-consistent dynamical field sourced by a conserved local charge, and test whether stable radial log potential and independently generated nonlattice return correlations survive its backreaction; alternatively audit the current model against an ensemble of density-matched permutations before treating survival differences as typical. Do not encode target prime frequencies or use this trace as RH evidence. No changes to board, schedules, gates, or previous research.
+
+## PCT2 — 2026-12-01 20:42 UTC: self-consistent neutral Gauss field screens the log trap
+
+Status: model-specific exact obstruction and executed sandbox simulation; physical identification OPEN, independent audit pending. Resume PCT1, following manager P-M2 BOARD blob 0c6a06e0ce52d043476fe82101604c65c40ab082; AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972 and continuity blob 61459cfddab270c187cf628ed60b84749d290a0c read. Prior arithmetic and PCT1 evidence preserved. No new claim about RH.
+
+Hypothesis: a logarithmic trap might be generated autonomously by a conserved charge distribution rather than imposed externally. Test an electroquasistatic model of opposite signed radial shell charges (per unit axial length in dimension 2), each with separately conserved total magnitude 1. Gauss law fixes the field shell energy, with dimensionless radii j=1..N and weights w_j=log((j+1)/j) in cylindrical symmetry. Compare planar and spherical Gauss weights 1 and 1/j-1/(j+1) respectively, no field coupling, frozen positive species, and exactly coincident initial distributions. This is a coupled-mode ring lattice with constant nearest-neighbor hopping, not the continuum radial kinetic operator, and the instantaneous field is a quasistatic approximation, not causal Maxwell propagation. Physical shell energies per axial length are in units of a reference hopping energy with line-charge scale absorbed into dimensionless g; for planar and spherical controls the corresponding charge/energy scales differ. Time is ordinary time scaled by hbar/hopping energy. No target critical exponent or arithmetic frequencies in the dynamics.
+
+Let p,m be complex unit vectors, Q_j=sum_(i<=j)(|p_i|²-|m_i|²), and V_i=sum_(j>=i) w_j Q_j (V_N=0). The exact conserved Hamiltonian in scaled units is
+  E=sum_i |p_(i+1)-p_i|² + sum_i |m_(i+1)-m_i|² + g/2 sum_j w_j Q_j².
+Differentiation with respect to the conjugate amplitudes gives i p_dot=L_path p+g V p and i m_dot=L_path m-g V m. Norms separately conserved by real diagonal field and Hermitian hopping; E conserved by autonomous Hamilton equations. Frozen p removes its kinetic evolution but gives a static Hamiltonian for m (constant p hopping term harmless). No claim that this is a full electromagnetic field theory.
+
+**Exact obstruction:** in the infinite cylindrical model, finite field energy at g>0 forces the octave potential drop to vanish for any fixed finite-energy state, since
+  |V_R-V_(2R)| <= [sum_(j=R)^(2R-1) w_j Q_j²]^(1/2) (log 2)^(1/2) -> 0.
+Only potential differences are needed; an infinite absolute V_i need not exist. A persistent nonzero log slope on all sufficiently distant octaves has infinite energy. For finite total signed charge q_inf, Q_j -> q_inf, so q_inf!=0 also forces infinite field energy (log divergence), whereas neutrality alone does not guarantee finite field energy for arbitrary slow tails. For compact neutral shell distributions the exterior is exactly field-free. A point + charge at shell 1, - at shell 8 has field energy g/2 log 8; an isolated + charge with cutoff N costs g/2 log N. Thus the externally imposed infinite line source in PCT1 is not a self-contained finite-energy log trap. This obstruction uses Gauss energy, not zeta.
+
+Further exact counterexample to confinement: p=m initially implies Q=0 and p=m for all time by uniqueness of finite Hamilton dynamics; the common amplitude evolves under the free path Laplacian even for arbitrarily large g. Neutral paired localized packets can be placed at arbitrarily large radii with the same field and kinetic energy (interior single-site energy 4 total). Hence no global confining energy barrier in this neutral configuration space. A nonlinear Gibbs trace is not the single-particle trace of PCT1. These exact statements exclude the specified finite-energy electrostatic mechanism as a source of an asymptotically nonzero logarithmic trap, not general emergent log spectra, other physical mechanisms or RH-as-physics.
+
+### Executed local reproduction (Python, NumPy, SciPy; OPENBLAS_NUM_THREADS=1, exit 0; no CI)
+
+Strang split: free open path kinetic half-step exactly via orthonormal DCT-II, then nonlinear field phase exactly since densities fixed during this subflow, then kinetic half-step. No fitted parameters. Initial single shell 1 and 8; coincident control both at 1. g=0,1,4, dimension controls at g=4. N=256 dt=.02 and N=512 dt=.01; observe every 1 through time 40. Code executed:
+
+```python
+import numpy as np
+from scipy.fft import dct,idct
+
+def weights(n,d):
+    r=np.arange(1,n,dtype=float)
+    return {1:np.ones(n-1),2:np.log1p(1/r),3:1/r-1/(r+1)}[d]
+
+def run(n,dt,d,g,freeze=False,coincident=False):
+    w=weights(n,d); p=np.zeros(n,complex); m=p.copy();p[0]=1;m[0 if coincident else 7]=1
+    k=2-2*np.cos(np.pi*np.arange(n)/n); U=np.exp(-.5j*dt*k)
+    def kin(x):return idct(U*dct(x,norm='ortho'),norm='ortho')
+    def field(p,m):
+        Q=np.cumsum(abs(p)**2-abs(m)**2)[:-1]; v=np.r_[np.cumsum((w*Q)[::-1])[::-1],0.]
+        return Q,v
+    def obs(p,m):
+        Q,v=field(p,m); a=abs(p)**2;b=abs(m)**2
+        E=np.sum(abs(np.diff(p))**2)+np.sum(abs(np.diff(m))**2)+g/2*np.dot(w,Q*Q)
+        return np.array([E,a.sum(),b.sum(), np.dot(a,b),np.dot(np.arange(1,n+1),a),np.dot(np.arange(1,n+1),b),np.max(abs(Q)),abs(v[63]-v[127]),abs(v[127]-v[255])])
+    o0=obs(p,m); out=[o0]; steps=round(40/dt); stride=round(1/dt)
+    for i in range(steps):
+        if not freeze:p=kin(p)
+        m=kin(m); Q,v=field(p,m)
+        if not freeze:p*=np.exp(-1j*dt*g*v)
+        m*=np.exp(1j*dt*g*v)
+        if not freeze:p=kin(p)
+        m=kin(m)
+        if (i+1)%stride==0:out.append(obs(p,m))
+    a=np.array(out);drift=np.max(abs(a[:,0]-o0[0]));norm=np.max(abs(a[:,1:3]-1));assert norm<1e-9 and drift<.02
+    print(n,dt,d,g,freeze,coincident,'E0',round(o0[0],8),'drift',f'{drift:.3g}','norm',f'{norm:.3g}','overlapmean',round(a[:,3].mean(),7),'radii40',np.round(a[-1,4:6],5),'Qmax40',round(a[-1,6],6),'drop64-128 max',f'{a[:,7].max():.7g}','drop128-256 max',f'{a[:,8].max():.7g}')
+    return a
+if __name__=='__main__':
+    for d,g,freeze,co in [(2,0,False,False),(2,1,False,False),(2,4,False,False),(2,4,True,False),(1,4,False,False),(3,4,False,False),(2,4,False,True)]:
+        a=run(256,.02,d,g,freeze,co);b=run(512,.01,d,g,freeze,co)
+        print('refinement max overlap/radii',np.max(abs(a[:,3:6]-b[:,3:6]),axis=0))
+    for n in [64,128,256,512,1024,2048]:
+        print('field energy single/neutral',n, .5*weights(n,2).sum(), .5*weights(n,2)[:7].sum())
+```
+
+Measured fine-run results, all in dimensionless units; overlap is time mean sum_i |p_i|² |m_i|²; drops are |V_64-V_128| and |V_128-V_256| maxima over sampled times, unmultiplied by g:
+
+| Model | E_initial | mean overlap | radii at 40 (+,-) | max drop 64–128 | max drop 128–256 |
+|---|---:|---:|---|---:|---:|
+| cylindrical g=0 | 3 | .0222408 | 51.43056,51.65372 | .0130237 | 6.99e-14 |
+| cylindrical g=1 | 4.03972077 | .0206380 | 56.09555,50.11926 | .01374997 | 5.05e-14 |
+| cylindrical g=4 | 7.15888308 | .0266334 | 2.36082,40.37022 | .09216722 | 3.11e-14 |
+| cylindrical g=4 frozen + | 7.15888308 | .0001470 | 1,40.25760 | .09216779 | 7.54e-14 |
+| planar g=4 | 17 | 0 rounded | 1.20191,10.49553 | .1749872 | 5.40e-12 |
+| spherical g=4 | 4.75 | .0218224 | 61.33778,48.86501 | .0002086595 | 9.46e-16 |
+| cylindrical g=4 coincident | 2 | .0805980 | 51.43056,51.43056 | 0 | 0 |
+
+14 evolutions executed, all assertions succeeded. Max norm deviation 1.23e-12; max energy deviation across coarse runs .000609, fine .000152; factor ~4 under simultaneous time-step halving and domain doubling. Max refinement discrepancy in sampled radii .00137808, mean-overlap time series pointwise max discrepancy .00010657. No formal error enclosure or infinite-time conclusion. Near-zero exterior drops at fixed time are not evidence of asymptotic decay rates; finite propagation tails and roundoff contribute. Finite isolated unit-charge field energy at g=1 for N=64,128,256,512,1024,2048: 2.07944154,2.42601513,2.77258872,3.11916231,3.46573590,3.81230949; neutral initial energy always 1.03972077.
+
+### Manager handoff / RESUME HERE
+
+The self-consistent neutral charge mechanism cannot maintain a nonzero log slope to arbitrarily large radii at finite total field energy; exact common-mode transport also defeats universal confinement. The finite simulation quantifies intermediate screening and phase-sensitive backreaction but is not evidence of fundamental RH physics. A falsifiable prediction within this model: increasing the outer boundary with fixed compact neutral initial charges leaves their field energy unchanged, while isolated charge costs (g/2)log 2 per radius doubling; co-located equal species remain field-free and propagate independently of g. No half-amplitude threshold was inserted or observed as a dynamical transition. This is a standard Gauss-law consequence in a specific model, not a broad novel falsification; no user alert recommended. Next concrete lane action: test a conservative waveguide whose logarithmic density is generated by geometry rather than long-range charged field, but coordinate against manager's PM2 trap and integration/scattering lanes first; candidate is finite-energy neutral vortex–antivortex relative-coordinate dynamics with independent center-of-mass and relative spectral counting, keeping infrared regularization explicit. Prior project and peer files unchanged; no protected workflow, schedule or gate edits; no independent audit/CI yet.
