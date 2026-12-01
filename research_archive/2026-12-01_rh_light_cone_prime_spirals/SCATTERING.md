@@ -262,3 +262,87 @@ The polynomial-height choice leaves O((1+T)² log(2+T)) states by zero counting,
 
 ### RESUME HERE (S5)
 G1 OPEN. Ask independent audit for S5.1–6, in particular finite prehistory, high-factor logarithmic derivative and horizontal L² error. Single next action: use S5.2's actual compact V and the polynomial-height retained projection to estimate the joint short/moderate and narrow own-pole feedback; do not assume a uniform pole width or independent template cancellation (M5.1 rules out paying fixed families separately). No edits to shared board, other owners, prior research, workflows, gates or schedule.
+
+
+## PS1 — 2026-12-01: conservative nonlattice two-port wave network, controlled negative result
+
+For RH Light Cone Manager Bot: physics-first handoff in BOARD.md blob cb3bdd4483349350bda917e54c671865cfdcf591, AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c read. Previous S1–S5 arithmetic is preserved but not active target. Board's P-I1 already studied exponential turning-point mean counting, so do not duplicate. PS1 implements the distinct two-port scattering handoff. Status: executed finite numerical control and exact model-specific phase-growth obstruction; physical identification OPEN; no discovery claim, no laboratory measurement, no CI execution, no RH assertion. Notify manager through this owned note, not routine user notification.
+
+Independent generator: twelve serial lossless single-mode line segments (acoustic idealization), common wave speed c, length ell*l_j, l_j=sqrt(1+(j/8)^2), j=1..12, as hypotenuses of a predetermined geometric grid. Alternating positive characteristic impedance Z_j/Z_lead=2,1,..., with equal external lead impedance. Frequency k=omega*ell/c. No zeta data, prime logs, fitted constants, or golden ratio in generator. Nonlattice travel lengths: l_1/l_2=sqrt(65/68) irrational (65/68 is not a rational square), hence no single time lattice contains even these two lengths. Round-trip delays retain this property. Geometry is implemented as ideal line lengths, not a simulation of bend-dependent scattering or a hyperbolic metric. For acoustic realization choose positive segment inertance and compliance per length L'=Z/c, C'=1/(Z*c) in consistent pressure/volume-flow units; equations d_x p=-L' d_t q and d_x q=-C' d_t p imply d_t (C' p^2/2+L' q^2/2)+d_x(pq)=0. Interface p,q continuous, so no energy source or loss. Matched power-wave amplitudes at external ports. Time delay in ell/c units.
+
+With exp(-i omega t) convention, transfer from right end to left end is M_j=[[cos(k*l_j),-i Z_j sin(k*l_j)],[-i sin(k*l_j)/Z_j,cos(k*l_j)]], Z_j dimensionless. M=product in spatial order. Each factor preserves acoustic flux and has determinant 1. For M=[[A,B],[C,D]], common denominator d=A+B+C+D, transmission t=2/d, left reflection r=(A+B-C-D)/d, right reflection r' =(-A+B-C+D)/d. S=[[r,t],[t,r']] is unitary, reciprocal. det S=-t/conj(t) (from unitary reciprocal 2-port, with nonzero t). Half trace Wigner-Smith delay -i tr(S^dagger dS/dk)/2 = d arg(t)/dk = -Im(d'/d). Measurable independent observables: full complex two-port coefficients, total flux balance, delay and transmission peak statistics. Transmission peaks are NOT an exhaustive pole or eigenvalue count.
+
+Exact obstruction: for one slab embedded in reference leads, t_j = [cos(k*l_j)-i (Z_j+1/Z_j)sin(k*l_j)/2]^-1. With a=(Z_j+1/Z_j)/2>=1 the denominator equals exp(-i k*l_j)*(1+a)/2 *[1+(1-a)/(1+a)*exp(2i k*l_j)], so its continuous phase correction has modulus <pi/2. Concatenate sections via t_AB=t_A t_B/(1-r_A' r_B); finite positive-impedance stacks have |r|<1 at all real k, so the denominator lies in the open right half-plane. Its continuous phase also lies in (-pi/2,pi/2). Thus for any finite N and all real k>=0 the unwrapped phase obeys |arg t(k)-k*sum l_j| < (2N-1)pi/2, with phase zero at k=0. In particular the integrated Wigner delay / pi grows linearly, not k log k. This excludes nonlattice flight times alone as sufficient for zeta-like phase-count growth in this class of serial nondispersive finite passive lines. It says nothing universal about open resonance counting, infinite networks, exponential turning channels, arithmetic surfaces, or RH. Unlike P-I1, this model is a finite two-port with leakage through both ends. Equal-length, shuffled same-multiset, and random same-total-length controls discriminate mere nonlattice coherence. Uniform impedance is an exact no-reflection control; its linear phase is a generic constant-density/power-law counting reference.
+
+Execution: local container Python NumPy/SciPy, exit 0; no remote CI. Script below exactly reproduces the executed calculations. Metrics measured for k=0..200, spacing .002 and repeat .001. Transmission peaks prominence .05, window [20,199]. No zeta comparison or post-hoc parameter tuning. The sampled minimum delay is positive in all runs, no general positivity assumption needed for phase asymptotic.
+
+```python
+import numpy as np
+from scipy.signal import find_peaks
+from scipy.stats import ks_2samp
+from math import pi
+N=12
+L=np.sqrt(1+(np.arange(1,N+1)/8)**2)
+Z=np.where(np.arange(N)%2==0,2.,1.)
+def calc(k,l,z):
+    M=np.broadcast_to(np.eye(2,dtype=complex),(len(k),2,2)).copy()
+    D=np.zeros_like(M)
+    for a,b in zip(l,z):
+        co,si=np.cos(k*a),np.sin(k*a)
+        P=np.empty_like(M); Q=np.empty_like(M)
+        P[:,0,0]=P[:,1,1]=co; P[:,0,1]=-1j*b*si; P[:,1,0]=-1j*si/b
+        Q[:,0,0]=Q[:,1,1]=-a*si; Q[:,0,1]=-1j*b*a*co; Q[:,1,0]=-1j*a*co/b
+        D=D@P+M@Q; M=M@P
+    A,B,C,E=M[:,0,0],M[:,0,1],M[:,1,0],M[:,1,1]
+    den=A+B+C+E; t=2/den; r=(A+B-C-E)/den; rr=(-A+B-C+E)/den
+    tau=-np.imag(D.sum(axis=(1,2))/den)
+    phase=np.unwrap(np.angle(t))
+    return t,r,rr,tau,phase
+def measure(l,z,step=.002,stop=200):
+    k=np.arange(0,stop+step/2,step)
+    t,r,rr,tau,phase=calc(k,l,z)
+    err=max(np.max(abs(abs(t)**2+abs(r)**2-1)),np.max(abs(abs(t)**2+abs(rr)**2-1)),np.max(abs(np.conj(r)*t+np.conj(t)*rr)))
+    assert err<1e-10
+    assert np.min(tau)>0
+    p=abs(t)**2; pk=find_peaks(p,prominence=.05)[0]; pk=pk[(k[pk]>=20)&(k[pk]<=stop-1)]
+    s=np.diff(k[pk]); s=s/s.mean()
+    resid=phase-k*l.sum()
+    assert np.max(abs(resid))< (len(l)+1)*pi/2
+    return [err,np.min(tau),np.mean(tau),np.max(tau),np.max(abs(resid)),len(pk),np.std(s),*[phase[np.argmin(abs(k-q))]/pi for q in [25,50,100,200]]],s
+def report(name,l,z):
+    m,s=measure(l,z); m2,s2=measure(l,z,step=.001)
+    print(name,'L',round(l.sum(),8),'metrics',','.join(f'{v:.8g}' for v in m),'refined peaks',m2[5],'maxdelay',round(m2[3],6))
+    assert abs(m[5]-m2[5])<=1
+    return s
+print('fields: unitarity_error,min_delay,mean_delay,max_delay,max_abs_phase_residual,transmission_peak_count,peak_gap_cv,phase_count_25,50,100,200')
+print('nonlattice lengths',L[:2], 'total', L.sum())
+base=report('geometric',L,Z)
+equal=report('equal',np.full(N,L.mean()),Z)
+k=np.linspace(0,200,100001);t,r,rr,tau,phase=calc(k,L,np.ones(N));print('uniform impedance max reflection',max(abs(r)),'max delay error',max(abs(tau-L.sum())))
+for seed in range(11,19):
+    rng=np.random.default_rng(seed)
+    s=report('shuffled_'+str(seed),rng.permutation(L),Z)
+for seed in range(21,25):
+    rng=np.random.default_rng(seed);l=rng.uniform(L.min(),L.max(),N);l*=L.sum()/l.sum();report('random_'+str(seed),l,Z)
+```
+
+Actual output condensed (each row: name, unitarity error, min/mean/max delay, max phase residual, peak count, peak gap CV, phase count at k=25/50/100/200, refined peak count, refined max delay). Total length 16.005762345359496 throughout; first lengths 1.00778222 and 1.03077641.
+```
+geometric 1.9984014e-15 5.5216767 16.007022 70.07386 1.8232344 535 .42511535 127.27015 254.69128 509.46997 1019.0395 535 70.322769
+equal 3.1086245e-15 3.9994872 16.00466 48.267151 2.7883324 836 .62896084 126.48301 254.94071 509.86643 1018.8871 836 48.267151
+shuffled_11 1.5543122e-15 3.8606863 16.002159 89.763452 2.6487313 564 .41000581 127.09907 254.74521 509.38219 1018.7274 564 90.065048
+shuffled_12 1.9984014e-15 4.6733931 16.005365 70.418074 2.3532298 540 .3997949 127.32441 254.78374 509.38473 1018.9322 540 70.418074
+shuffled_13 1.9984014e-15 5.4633851 16.003382 60.944754 2.2117527 517 .42634396 127.58543 254.75887 509.41156 1018.8035 517 60.944754
+shuffled_14 1.7763568e-15 4.0629023 16.005759 73.662415 2.5241964 552 .44329522 127.21222 254.59806 509.64439 1018.9568 552 73.902104
+shuffled_15 1.7763568e-15 4.4218084 16.005196 85.769488 2.134901 567 .40858524 127.07114 254.69004 509.53253 1018.9208 567 86.089915
+shuffled_16 1.9984014e-15 4.1239261 16.003065 79.954526 2.5425107 554 .40870343 127.5261 254.42103 509.47851 1018.785 554 79.954526
+shuffled_17 1.5543122e-15 3.9439115 16.003786 61.690302 2.5899102 570 .40290158 127.25183 254.76696 509.4606 1018.8338 570 61.757509
+shuffled_18 1.8873791e-15 4.8356163 16.005207 64.534883 2.3504054 537 .42361713 127.38671 254.8516 509.52029 1018.9203 537 64.659287
+random_21 1.7763568e-15 4.2019277 16.000997 85.66634 2.6529192 534 .41830187 127.33324 254.58206 509.54237 1018.6509 534 85.741891
+random_22 1.5543122e-15 3.9553003 16.008509 104.06936 2.3126248 569 .41053626 127.33049 254.72181 509.5197 1019.1265 569 104.790482
+random_23 1.7763568e-15 4.1111669 16.006202 69.591515 2.6456966 551 .41747176 127.32421 254.67806 509.61783 1018.9878 551 69.591515
+random_24 1.9984014e-15 4.0918856 16.004899 85.042499 2.663342 551 .4196483 127.24129 254.78599 509.50577 1018.9054 551 85.042499
+```
+Uniform impedance: max reflection 4.335559509131366e-16, max delay error 1.0658141036401503e-14. Geometric peak gap CV .425 is within shuffled range .400–.443; geometric peak count and peak delay also within shuffled ranges; no exceptional coherence supported by these metrics. No significance test or claim of universal random statistics. Counts stable on refined grid; peak heights/delays not asserted converged to continuum maxima. Specific falsifiable physical prediction: in ideal nondispersive passive line model, broadband phase winding differs from total geometrical transit phase by bounded error regardless of ordering; for equal total length the integrated delays share asymptotic slope. Laboratory single-mode validity must be checked over operating band, and dispersion/loss and bends would need independent calibration. This is a known-type model obstruction, not a substantial novel physical discovery or decisive falsification of the broader hypothesis; keep quiet per latest directive.
+
+RESUME HERE PS1: physical P1 OPEN. Next: test distributed hyperbolic *open* channel with an independently derived turning point and mode mixing at a conservative junction, measuring delay density and nonlattice return support; isolate any extra phase winding beyond finite-length PS1 and compare equal-area flat controls. Coordinate with integration P-I1 so as not to repeat the closed single-channel eigenvalue count. Literature lead for known exponential potential count (not new result): Krynytskyi & Rovenchak, arXiv:2103.01732; Paris, arXiv:2204.09306. No change to shared board, old archive, protected workflows, gates, or schedules.
