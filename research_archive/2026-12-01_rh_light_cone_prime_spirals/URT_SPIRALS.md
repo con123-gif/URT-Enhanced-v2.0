@@ -262,3 +262,52 @@ This establishes nonzero sign of the derived coefficient, not numerical evidence
 
 ## RESUME HERE — cycle 5
 G1 OPEN. U7 pays the entire 1/log Y leading coefficient of an actual growing complete giant-prime family sector, derives a nonzero signed second coefficient from the fixed geometric Mellin symbol, and identifies its exact compensating leading mass in the remaining sector by accepted A7 bound. Request independent audit of the uniform PNT replacement, short-multiplier endpoint moment limits and Mellin evaluation. Next single action: investigate a joint, nonoverlapping expansion of the complementary two-large-prime sector at order T^-2, using the same actual V and comparing its coefficient to -C_V without importing the full R(Y) estimate as the derivation; coordinate with Arithmetic Spectrum owner to avoid duplicating the full square-root split. No old project, peer file, gate, workflow or schedule change.
+
+
+## Physics-first P-U1 — 2026-12-01: curvature-induced logarithmic waves in a conical golden tunnel
+
+Manager handoff P-M1, BOARD blob cb3bdd4483349350bda917e54c671865cfdcf591; root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c. Prior U6/U7 retained unchanged. Physics priority supersedes the U7 complement task. Earlier raw conversation experiments are not independently recovered; no numeric evidence imported. Status: analytic prediction and locally executed model control, independent audit pending, physical identification OPEN. No other owner file changed.
+
+**Hypothesis.** An independently specified thin quantum tunnel following the original scale/angle rule could generate an arithmetic-like logarithmic wave spectrum by curvature alone. Compare with non-golden constant pitch, weak curvature and smooth randomized pitch; no prime or zeta inputs. Use a conical logarithmic helix C(theta)=r0 exp(b theta)(cos theta,sin theta,c), c=1 for the trial, b=log(pi/e)/angle. This is one explicit candidate geometry, not asserted to be the unique golden tunnel. c is a geometric control, not a fitted constant. The original golden angle is 2pi/phi^2. In the following, c can be any real constant.
+
+**Derivation.** In the rotating orthonormal cylindrical basis, C'/r=(b,1,cb), C''/r=(b²-1,2b,cb²), C'''/r=(b³-3b,3b²-1,cb³). Put D=sqrt(1+(1+c²)b²). The cross product of the first two dimensionless vectors is (-cb²,-cb,1+b²). Thus the curvature is sqrt(1+b²)/(r D²), and torsion cb/(r D²). The arc coordinate measured from the virtual apex is s=rD/b for b>0, so
+ kappa(s)=sqrt(1+b²)/(b D s), tau(s)=c/(D s).
+Import the standard thin-layer, nondegenerate, rotationally symmetric transverse-ground-mode quantum waveguide Hamiltonian (R.C.T. da Costa, Phys Rev A 23, 1982–1987 (1981), https://doi.org/10.1103/PhysRevA.23.1982 ; modern ground-mode/torsion distinction https://arxiv.org/abs/2606.03725, abstract). With the transverse threshold subtracted and a constant transverse width tending to zero, no electromagnetic fields, use H=(hbar²/2m)(-d²/ds²-kappa²/4). Torsion does not enter this scalar ground mode. This is not the Hamiltonian for a generic acoustic tube or photon. Finite Dirichlet ends s0<=s<=s0 exp(T), s0>0, avoid the singular apex and give a self-adjoint bounded-below operator with unitary physical-time evolution, probability and energy conservation. No claim of relativistic causality. All lengths have physical units, t=log(s/s0) and b,c,D are dimensionless. Energy scale hbar²/(2m s0²). Radius of the actual confinement tube must be much smaller than minimum curvature radius and minimum inter-turn separation; numerical result is for the ideal effective operator only.
+
+The potential is exactly inverse-square with dimensionless strength
+ g=(1+b²)/(4 b²[1+(1+c²)b²]).
+For zero longitudinal energy let u(s)=sqrt(s) v(log(s/s0)). The equation is -v''+(1/4-g)v=0. Thus logarithmic phase oscillations require g>1/4, equivalently b^4(1+c²)<1. For a constant pitch there is one spatial log frequency nu=sqrt(g-1/4), giving successive zero-energy node radii (arc coordinates) ratio exp(pi/nu), not a sequence of noncommensurate prime-log oscillations. This is a real geometry-generated log-frequency, but the factor 1/2 in the amplitude sqrt(s) is a coordinate Jacobian, not a zeta zero condition. In fact the same form yields the exact negative eigenvalue count of the finite longitudinal Hamiltonian relative to the transverse threshold: integrate by parts with zero endpoints to get quadratic form int_0^T (|v'|²+(1/4-g)|v|²)dt, with positive physical norm int_0^T s0² exp(2t)|v|²dt. Inertia is unchanged by this weight. Hence N_-=#{j>=1:(j pi/T)^2 < g-1/4}. Equality gives a zero eigenvalue, not negative. This count is not the actual energy spacing, and does not imply open-lead bound states. There is no golden selection: g varies continuously with b and c, and the golden control is not the largest count.
+
+**Controls and actual execution.** Fixed c=1, log arc range T=4, s0=1 length unit, length exp(4)-1, identical thin circular cross-section (equal tube volume in this ideal geometry). Constant-pitch cases use b=log(pi/e)/angle, including sqrt(2)-1 rotation fraction, rational 1/3 and two weak-curvature controls. Randomized pitch uses eight seeded smooth Fourier perturbations of b with absolute coefficients summing to 0.35, preserving positive pitch and total logarithmic radial growth; each curve is rescaled to the same arc length. For a variable beta=d log r/dtheta use C'/r=(beta,1,c beta), C''/r=(beta²+beta'-1,2beta,c(beta²+beta')), compute actual curvature, not a random potential. The randomized curve has no exact constant-g theorem. The tridiagonal discretization below counts negative directions of the transformed quadratic form, NOT the physical energy eigenvalues. Mesh convergence 512/1024/2048 interior points, 50001 geometry samples. Executed locally Python NumPy/SciPy, exit 0; no CI, physical hardware or time-domain propagation claimed.
+
+```python
+import numpy as np
+from scipy.integrate import cumulative_trapezoid
+from scipy.linalg import eigh_tridiagonal
+from math import pi,e,sqrt,log
+phi=(1+sqrt(5))/2;c=1.;T=4.;q=log(pi/e)
+for label,ang in [('golden',2*pi/phi**2),('rational 1/3',2*pi/3),('sqrt2',2*pi*(sqrt(2)-1)),('small angle',q/0.9),('straightish',q/1.2),('random pitch',2*pi/phi**2)]:
+ b=q/ang;theta=np.linspace(0,T/b,50001);w=2*pi/theta[-1];rng=np.random.default_rng(1234);A=rng.uniform(-1,1,8);A*=.35/np.sum(abs(A));ph=rng.uniform(0,2*pi,8);j=np.arange(1,9)[:,None];z=j*w*theta+ph[:,None]
+ if label=='random pitch':
+  beta=b*(1+np.sum(A[:,None]*np.cos(z),axis=0));bp=-b*np.sum(A[:,None]*j*w*np.sin(z),axis=0);ell=b*theta+b*np.sum(A[:,None]*(np.sin(z)-np.sin(ph[:,None]))/(j*w),axis=0)
+ else:beta=np.full_like(theta,b);bp=np.zeros_like(theta);ell=b*theta
+ r=np.exp(ell);v=np.stack([beta,np.ones_like(beta),c*beta],axis=-1);a=np.stack([beta**2+bp-1,2*beta,c*(beta**2+bp)],axis=-1);D=np.linalg.norm(v,axis=1);ds=r*D;arc=cumulative_trapezoid(ds,theta,initial=0);scale=np.expm1(T)/arc[-1];s=1+scale*arc;kappa=np.linalg.norm(np.cross(v,a),axis=1)/(scale*r*D**3)
+ g=(1+b*b)/(4*b*b*(1+(1+c*c)*b*b));pred=sum((np.arange(1,1000)*pi/T)**2<g-.25)
+ counts=[];errs=[]
+ for n in [512,1024,2048]:
+  dt=T/(n+1);t=np.arange(1,n+1)*dt;ss=np.exp(t);kk=np.interp(ss,s,kappa);U=.25-(ss*kk)**2/4;diag=2/dt**2+U;off=np.full(n-1,-1/dt**2);vals=eigh_tridiagonal(diag,off,eigvals_only=True,select='v',select_range=(-1e5,0));counts.append(len(vals));errs.append(float(np.max(np.abs((ss*kk)**2/4-g))))
+ print(label,'b',round(b,8),'g',round(g,8),'nu',round(sqrt(max(0,g-.25)),8),'N',counts,'exact',pred,'maxgerr',errs[-1], 'kmax',max(kappa))
+```
+
+Actual stdout:
+```
+golden b 0.06030504 g 68.49548017 nu 8.26108226 N [10, 10, 10] exact 10 maxgerr 2.92247634092746e-07 kmax 16.552399250847042
+rational 1/3 b 0.06910343 g 52.10527146 nu 7.20106044 N [9, 9, 9] exact 9 maxgerr 2.2231546381590306e-07 kmax 14.436796253042775
+sqrt2 b 0.05561015 g 80.59258485 nu 8.96340253 N [11, 11, 11] exact 11 maxgerr 3.438614584183597e-07 kmax 17.95467459359836
+small angle b 0.9 g 0.21322213 nu 0.0 N [0, 0, 0] exact 0 maxgerr 9.097465003549132e-10 kmax 0.9235196331596506
+straightish b 1.2 g 0.10917812 nu 0.0 N [0, 0, 0] exact 0 maxgerr 4.658262386936229e-10 kmax 0.6608422551164395
+random pitch b 0.06030504 g 68.49548017 nu 8.26108226 N [10, 10, 10] exact 10 maxgerr 7.214068099493161 kmax 16.20995610097136
+```
+For random pitch, the printed g, nu and "exact" count are the unperturbed constant-pitch reference only; the computed curvature and N are the random model. Only one random seed, not a statistical ensemble. Constant-pitch error is relative to analytic curvature coefficient in absolute units. The node scale ratios from an additional executed Python calculation exp(pi/nu) are 1.46270618 (golden), 1.54692340 (rational), 1.41976460 (sqrt2). These are falsifiable spatial predictions at zero longitudinal energy, not temporal oscillation frequencies. Weak-curvature control crosses the exact continuum threshold at b=2^(-1/4) for c=1.
+
+**Manager handoff.** Curvature generates a genuine inverse-square geometric potential, logarithmic oscillation and exact threshold without encoding arithmetic; these are generic and the one constant-pitch log oscillation has rigid spacing. In this model golden pitch is neither necessary nor distinguished by negative level count. A single random-pitch realization retains the golden reference count, but cannot test generic random behavior. No prime statistics or RH mode frequencies generated, no literature novelty claim (standard inverse-square mechanism), no general falsification of RH as law. This is a model-specific negative control and concrete physically testable prediction, not sufficient to notify user as a major discovery. Next single action: independently specify two locally coupled noncongruent conical guides with distinct geometry-derived log frequencies and a self-adjoint local coupling, derive the physical return/transmission observable and compare frozen parameters to equal-pitch and smooth random controls; seek genuine nonlattice correlations beyond beating and generic scale invariance, not arithmetic-fitting. Preserve all prior records; no protected workflow, gate, schedule or peer file changed.
