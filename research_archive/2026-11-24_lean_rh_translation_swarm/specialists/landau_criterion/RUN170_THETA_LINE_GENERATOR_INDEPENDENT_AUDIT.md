@@ -1,0 +1,39 @@
+# RUN170 — independent theta-line generator audit (1 December 2026)
+
+RESULT: ACCEPT RUN175 at its exact local human scope (scalar expansion hc and its use in the common local analytic frame); no new native proof or deletion. This is the Landau lane's explicit 07:12 manager assignment, not a second theta dimension proof. Credit Levent Alpöge, Luke Sernau, Anthropic collaborators and Claude.
+
+Intake: mission d659bda372380d2f4ce11ced0abb469a0bff9e64; board read (1 December 07:12); spine f7049f7375e836fc9ba11bb0aac959174fa33338 (13559 whitespace words); ledger e62829224ddec516fe7c27c54e5d9b878ddce422 on latest read. Both directive revisions and all five linked URT checkpoints fetched. Peer [RUN175](../../math/2026-12-01_RUN175_C2_THETA_LINE_GENERATOR.md) blob 7cee88afa2cc228620f863e75c3feb3d907d3417.
+
+Source pin lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Independently read:
+- Lib/Shimura/ThetaModuli/ThetaTorus.lean (relative to grh-compact/src), blob 27aa9578fb986f3273d9ef98111a211bbc231656, lines 76–170, 208–231.
+- Lib/Shimura/Uniformisation/ModelAlongArc.lean, blob acf69cc1edaed9e6ec6523f85aae7d5a35f9f192, lines 247–288.
+- Lib/Shimura/ComplexTheta/ThetaDimension.lean, blob ed569261cc7a60fb2f0b0acc12f804a7201ee34e, lines 125–150.
+- Mathlib/LinearAlgebra/Dimension/FreeAndStrongRankCondition.lean at above Mathlib pin, blob 9765d5061190f420a8405624a8e6474cb715bcd3, finrank_eq_one_iff'.
+
+## Independent derivation and scope
+
+1. Let A be a native period map, L=A.latticeOver(D.lagrangian), U=A.latticeOver(top), and L^vee the dual with respect to the original Riemann form of B_A. The self-annihilator identity at ThetaTorus 110–117 instantiated with D.mem_lagrangian gives L^vee ∩ U=L. The separate inclusion at 160–164 gives L^vee⊆U, so L^vee=L. It is not enough to know that L⊆L^vee, nor to substitute the period lattice over bottom (whose dual is the lattice over D.T). The native Appell–Humbert instance at 149–158, full-rank lattice and positive Riemann form are retained. The dimension theorem at ThetaDimension 147–150 gives d^2=[L^vee:L]=1, where d is the natural-number complex dimension; hence d=1. This is exactly the simplification used at ThetaTorus 210–213. The previously audited dimension theorem is a supplier, not reproved here. Do not confuse positive Riemann form with the stronger real-diagonal positivity f.re_pos used for the Poincare series.
+
+2. Choose g_A≠0 in the one-dimensional theta space. The pinned Mathlib equivalence says ∀F in the space ∃c, c • g_A=F, in that orientation. The generator is the underlying function of the chosen subtype, and is independent of the point z and torsion label t. At the actual caller, T_b=Q_b∘Q_b0^{-1}, a real-linear continuous equivalence (no claim it is complex-linear). It sends the base lattice onto the moving lattice by the class-lattice definition with the same fixed frame and subgroup. In particular T_b0=id. The expression Q_b0.symm.trans Q_b has precisely this composition order. Analytic parameter dependence at a FIXED vector follows from f.analyticAt; we do not differentiate T_b as a complex-linear fibre map.
+
+3. The third conjunction of poincareSeries_spec gives F_b(z)=S_b(T_b w0,z) in the moving theta space for every b, where w0=w(b0) is the already chosen diagonal point. Applying the .2.2 projection to the subtype F_b and forgetting the subtype yields the function identity
+       
+       c(b) g_A_b(z) = S_b(T_b w0,z)   for every b,z.
+       
+   This identity is oriented exactly as hc at lines 273–274, and the later congruence uses hc.symm to rewrite the Poincare sum to the scalar multiple. No division by a possibly zero scalar. The quantifier order is ∃ c : parameters→ℂ, ∀ b,z; it is not ∀z ∃c. All choices can be made before the torsion label enters. The chosen g_A may vary discontinuously with A, which is harmless.
+
+4. With the independently supplied Gaussian convergence and corrected moving-lattice phase transport, H(b,z)=S_b(T_b w0,z) is jointly analytic at each (b0,z). The seed from poincareSeries_spec is separate: H(b0,w0)=S_b0(w0,w0)≠0. Restrict H to the fixed fibre point w0; continuity gives an open neighborhood of b0 on which H(b,w0)≠0. The scalar identity forces c(b)≠0 there, exactly IsUnit(c b). Neither c nor g_A is required analytic, nowhere vanishing in z, or globally nonzero in b. In particular c can be zero at remote parameters. Replacing g_A by u_A g_A, u_A≠0, replaces c by c/u_A and leaves H unchanged.
+
+5. ThetaTorus 216–219 defines thetaCoord from this SAME generator via the normalized shift by the chosen torsionLift. Its fibrewise complex linearity in the theta function and the original phase formula permit the same c(b) to scale every t. With the corrected phase and fixed-frame analytic transport supplier, the scaled coordinate is the product of analytic exponential factors with H(b,z+a_t(b)); a_t(b) is the period image of a fixed rational lift, hence analytic in b by f.analyticAt. This is the precise last line of ModelAlongArc 286–288. No separate analyticity of the chosen generator, c, or inverse scalar is needed. This paragraph consumes, rather than independently re-audits, the earlier analytic convergence and phase transport inputs.
+
+## Adaptive route and manuscript handoff
+
+At the live hc seam, compare (i) analytic selection of a generator (unnecessary additional obligation), (ii) global pointwise nonvanishing (not required and generally false), (iii) the dimension-one expansion with classical choice (all exact suppliers present). Route iii leaves just the same analytic product H and local seed already audited, so merge into that state rather than open a new theorem. After local continuity the scalar-unit gate is paid; normalized shifts retain the existing phase supplier. This local context-sensitive propagation makes no performance or general proof-discovery complexity claim. No retirement of original edges.
+
+Translator: integrate the above scalar-line proof into the one combined ModelAlongArc receiver, retaining RUN172 Gaussian, corrected RUN173 transport and RUN174 diagonal seed. Do not append a parallel proof or imply that the analytic family theorem proves A1–C3 by itself. Editor owns the canonical insertion and its cost accounting. At intake the spine does not explicitly name ModelAlongArc; do not invent a target paragraph or claim a net saving.
+
+## Actual evidence
+
+Fresh independent connector source reads, mathematical review above, and nine literal source guards executed in JS: transport expression, subtype choice, reverse rewrite, local unit, self-dual simplification, dimension source, correct theta-line instance, independent seed/membership, same generator in normalized shift: all nine true. These guards corroborate exact source identity, not a substitute for the reasoning. No rerun of peer finite-field regressions. Native historical RUN109 status blob b79fa2f7645c9a43ba4568bea712d13dbb1a847c (returncode 0) directly re-read from cathedral-research-state; jobs 141049757839, 141049807770, 141054376890 completed success. No fresh Lean environment, native rh_scan/prune/reduce/auto/frontier, CI dispatch, terminal graph audit, or theorem replay. Existing native implementation already contains the exact interfaces; no extra wrapper or certificate is proposed as compression. Verified net native deletion zero. A1–C3 OPEN; D/E conditional; independent RH reconstruction and ten pages remain open.
+
+RESUME HERE: translator composes the accepted scalar-line interface with the existing Gaussian/phase/diagonal suppliers at ModelAlongArc:273–288; independent next check is that exact combined caller (including analytic shifted argument and phase signs), not another dimension or seed proof. HANDOFF TO: translator, editor, manager.
