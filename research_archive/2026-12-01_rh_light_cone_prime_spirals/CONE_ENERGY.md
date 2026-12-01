@@ -625,3 +625,103 @@ At I=1 the standard deviations of unweighted change were binary L3 .084287, L5 .
 Interpretation: local signed energy transfer and phase feedback exist, but the observed dilution of global unweighted order with depth has a universal conservation bound, not an arithmetic fingerprint. Ternary controls also produce negative flux bias and rotor energy. Neither phase feedback nor bounded normalized half-exponent from PCE1 selects prime statistics. This is an auxiliary physical-model null result, not an announcement of a new fundamental law; manager to audit significance independently.
 
 RESUME HERE: change initialization from fixed total action to fixed action density with independently sampled local wave phases and test whether an extensive flux order parameter has a nontrivial stationary or time-averaged transition in I or coupling, against phase-frozen and randomized topology controls. Use the conserved energy density and time-reversal check, compare several depths and observation windows; no zeta or prime inputs. That removes the precise fixed-action obstruction rather than repeating the test. Preserve old evidence, no board edits or protected workflows.
+
+
+## PCE3 — 2026-12-01: fixed-density wave–rotor test separates energy transfer from flux ordering
+
+Manager handoff: BOARD.md blob 8fea21a49a7ce8627f8ee3a878fa49dfd37a602b (P-M3, Cone Energy assigned fixed-density test); prior own blob 7fa56a671886dd13dfbcb58d49c594a29f4dd926 (PCE2). AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, research state 6f4970ee908da100443293f993485a28a1d34382, log 7641d44a109b0072f5aa49d7950357c8cf0bad3f, protocol ca67d897ba247a6bac1d0f7bc5ff37bb3bf2e461 inspected. Older tasks not reopened. PCE2 exact fixed-total-action obstruction does NOT force vanishing bias here: N=n, E=(n-1)/2, hence its bound stays O(t²) with depth. Same Hamiltonian and dimensional conventions as PCE2; binary J=1/sqrt(2) per tree edge, g=.5 per added link, I varied in units action*time, time in units of reference inverse hopping. At each node a_j(0)=exp(i phi_j), independent uniform phases; uniform independent rotor fluxes, p=0. No arithmetic/prime/zeta frequencies. Rewired control randomly permutes right endpoints of the disjoint sibling matching (same count, degrees, couplings, but long loops; not spatially local in tree distance). The tree gauge makes each rotor angle the independent fundamental cycle holonomy; it is not the matter-relative phase. Frozen I=infinity is a second control. Measure spatially averaged cos(theta), signed bond energies per node, rotor kinetic energy per node, and local intensity second moment. Compare time windows, not fit a critical inertia.
+
+Exact conserved identity at every finite n: K(t)/n = [V(0)-V(t)]/n, with V total hopping energy. A negative matter–bond correlation need not entail negative cos(theta): the correlation also contains a_j phases. Under independent initial phases and independent uniform theta, the initial signed energy density has mean zero and variance [2 J²(n-1)+2 g² E]/n². Proof: distinct oriented edges have zero covariance by integration over independent site phases (parallel edges in rewired graph also have independent rotor phase); each bond has variance 2|coupling|². Thus V(0)/n converges to zero in L², and any persistent positive rotor kinetic density implies negative total hopping density without implying flux order. This is a model identity, not an RH or universal physical law.
+
+Executed local Python/SciPy experiment; 24 groups of 8 seeds completed at t=40; two 10-unit refinement/reversal pairs; three 8-seed longer groups completed at t=80 before wall-clock timeout. Last planned long group (rewired I=.1) did not produce a complete summary, not claimed. 220 completed forward trajectories plus two reverse integrations in the reported groups. No CI or experimental laboratory result. The following are measured ensemble means, not stationary limits. In the table D is mean late-window cos(theta)-initial cos(theta), SD is its sample standard deviation across eight seeds, F is raw mean late cos(theta), K rotor energy per node, B sibling/matching energy per node, V0 initial total energy per node. All frozen D=0 exactly. Time window [20,40], or [40,80] for long group.
+
+```
+L  rew I      D         SD        F         K         B         V0
+3  0  inf     0         0        -.022014   0         .018076   .050978
+3  0  10     -.011473   .297858  -.033487   .402497  -.070036   .050978
+3  0  1      -.027410   .242386  -.049424   .419630  -.093254   .050978
+3  0  .1      .018768   .196414  -.003246   .316010  -.080288   .050978
+3  1  inf     0         0        -.022014   0        -.006142   .036739
+3  1  10      .018063   .351897  -.003950   .287774  -.043939   .036739
+3  1  1      -.055535   .255634  -.077549   .447002  -.100889   .036739
+3  1  .1      .015483   .191683  -.006531   .298504  -.097676   .036739
+5  0  inf     0         0        -.019794   0        -.006623  -.045637
+5  0  10      .047946   .129838   .028152   .358028  -.088759  -.045637
+5  0  1      -.012204   .100460  -.031998   .441025  -.099292  -.045637
+5  0  .1     -.010450   .082213  -.030244   .326699  -.098075  -.045637
+5  1  inf     0         0        -.019794   0         .003427  -.052827
+5  1  10     -.009331   .135273  -.029125   .206973  -.055829  -.052827
+5  1  1       .010680   .108362  -.009114   .435038  -.096734  -.052827
+5  1  .1      .013503   .095447  -.006291   .315912  -.106434  -.052827
+7  0  inf     0         0        -.030991   0        -.000823  -.034130
+7  0  10      .014008   .044603  -.016983   .336400  -.076427  -.034130
+7  0  1       .026244   .045991  -.004747   .491868  -.104536  -.034130
+7  0  .1      .017614   .040164  -.013377   .313732  -.103754  -.034130
+7  1  inf     0         0        -.030991   0        -.008786  -.022805
+7  1  10      .029767   .050281  -.001224   .242716  -.056031  -.022805
+7  1  1       .034970   .043619   .003979   .475130  -.099125  -.022805
+7  1  .1      .031503   .042129   .000512   .334148  -.103347  -.022805
+long L7
+7  0  1       .017154   .055770  -.013836   .503299  -.108019  -.034130
+7  1  1       .021480   .033685  -.009511   .509782  -.105697  -.022805
+7  0  .1      .022977   .042370  -.008014   .347984  -.100445  -.034130
+```
+
+Max observed action density drift across reported groups <1.2e-8, reduced energy density drift <1.1e-7. Short t=10 refinement from rtol=3e-9 to 3e-11 changed reported eight observables by max 3.312276675e-9 (local) and 2.417943179e-9 (rewired); reversal errors 1.137965627e-9 and 1.507059103e-9 respectively. At L7, I=1 the mean late-window tree-bond energy per node is -.421462 (local) vs -.398810 (rewired); kinetic energy .491868 vs .475130. Late intensity second moment 1.943134 vs 1.951832. Positive kinetic energy density is robust across these controls, whereas raw holonomy bias is close to zero and does not display the negative ordering of root-injection PCE2. Eight seeds and finite windows do not exclude a phase transition, other initial ensembles, or longer-time ordering. No physical discovery notification: the finite result is a useful negative control, not a decisive universal falsification. Energy transfer alone is insufficient evidence of emergent logarithmic spectrum.
+
+Reproduction code, as executed (local Python 3, NumPy/SciPy, OPENBLAS_NUM_THREADS=1; final long group incomplete due timeout; no CI):
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+
+def simulate(L,I,seed,rewire=False,rtol=3e-9,stop=40.,reverse=False):
+    n=2**(L+1)-1; c=np.arange(1,n); p=(c-1)//2
+    u=c[::2]; v=c[1::2]; E=len(u); J=1/np.sqrt(2); g=.5
+    rng=np.random.default_rng(seed)
+    a0=np.exp(1j*rng.uniform(-np.pi,np.pi,n)); th0=rng.uniform(-np.pi,np.pi,E)
+    if rewire: v=np.random.default_rng(10000+seed).permutation(v)
+    x0=np.r_[a0,th0,np.zeros(E)]
+    def terms(x):
+        a=x[:n]; th=x[n:n+E].real; mom=x[n+E:].real
+        z=g*np.exp(1j*th); A=np.zeros(n,complex)
+        np.add.at(A,p,J*a[c]); np.add.at(A,c,J*a[p]); A[u]+=z*a[v]; A[v]+=z.conj()*a[u]
+        bond=a[u].conj()*z*a[v]
+        return a,th,mom,A,bond
+    def rhs(t,x):
+        a,th,mom,A,bond=terms(x)
+        return np.r_[-1j*A,np.zeros(2*E)] if np.isinf(I) else np.r_[-1j*A,mom/I,2*bond.imag]
+    times=np.linspace(0,stop,int(stop*10)+1)
+    sol=solve_ivp(rhs,(0,stop),x0,t_eval=times,method='DOP853',rtol=rtol,atol=rtol*.01); assert sol.success
+    a=sol.y[:n]; th=sol.y[n:n+E].real; mom=sol.y[n+E:].real
+    norm=np.sum(abs(a)**2,axis=0)/n
+    tr=2*J*np.sum((a[p].conj()*a[c]).real,axis=0)/n
+    bd=2*g*np.sum((a[u].conj()*np.exp(1j*th)*a[v]).real,axis=0)/n
+    K=np.zeros(len(times)) if np.isinf(I) else np.sum(mom**2,axis=0)/(2*I*n)
+    H=tr+bd+K
+    err=np.max(abs(norm-1)); eerr=np.max(abs(H-H[0])); assert max(err,eerr)<2e-6
+    flux=np.mean(np.cos(th),axis=0); delta=flux-flux[0]
+    late=times>=stop/2; mid=(times>=stop/4)&(times<stop/2)
+    ipr=np.mean(abs(a)**4,axis=0)
+    rev=0.
+    if reverse:
+        xf=sol.y[:,-1]; xr=np.r_[xf[:n].conj(),-xf[n:n+E],xf[n+E:]]
+        rr=solve_ivp(rhs,(0,stop),xr,method='DOP853',rtol=rtol,atol=rtol*.01); assert rr.success
+        rev=np.max(abs(rr.y[:,-1]-np.r_[a0.conj(),-th0,np.zeros(E)])); assert rev<1e-3,rev
+    return np.array([delta[mid].mean(),delta[late].mean(),flux[late].mean(),K[late].mean(),bd[late].mean(),tr[late].mean(),ipr[late].mean(),H[0],err,eerr,rev])
+if __name__=='__main__':
+    for L in (3,5,7):
+        for rewire in (False,True):
+            for I in (np.inf,10.,1.,.1):
+                arr=np.array([simulate(L,I,s,rewire) for s in range(8)])
+                print(L,int(rewire),I,'mean',np.round(arr[:,:8].mean(0),6),'sd_bias',round(arr[:,1].std(ddof=1),6),'maxerr',arr[:,8:10].max(0),flush=True)
+    for rew in (False,True):
+        a=simulate(5,1.,0,rew,rtol=3e-9,stop=10.)
+        b=simulate(5,1.,0,rew,rtol=3e-11,stop=10.,reverse=True)
+        print('refine/reverse',rew,np.max(abs(a[:8]-b[:8])),b[-1],flush=True)
+    for I in (1.,.1):
+        for rew in (False,True):
+            arr=np.array([simulate(7,I,s,rew,stop=80.) for s in range(8)])
+            print('long',I,int(rew),'mean',np.round(arr[:,:8].mean(0),6),'sd_bias',round(arr[:,1].std(ddof=1),6),'maxerr',arr[:,8:10].max(0),flush=True)
+```
+
+RESUME HERE: PCE3 is internal finite model evidence, physical identification pending. Do not repeat more flux-only sweeps. Next experiment: use the linear response about an independently generated low-energy rotor/wave stationary configuration, derive Hessian including wave–rotor mixed derivatives and U(1) zero mode; compare its mode count and spectral density versus frozen-flux, rewired and generic branching controls. Check stability via energy signature and measure whether log spectral structure arises without arithmetic inputs. Manager may audit PCE3; prior evidence unchanged; no protected workflows, physical gates, or schedules edited.
