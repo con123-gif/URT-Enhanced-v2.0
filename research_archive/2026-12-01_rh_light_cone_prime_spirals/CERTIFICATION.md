@@ -2376,3 +2376,351 @@ console.log(JSON.stringify(experiment(),null,2));
 ```
 
 Status: exact model identities and numerical reproduction; physical identification OPEN. Manager handoff: root-visible pole count is linear even though bulk spectral density is logarithmic; require actual coupling/readout observables, not mode counts alone. RESUME HERE: await manager's next assignment, or independently bound residue activation by a small conservative symmetry-breaking perturbation (without duplicating SC's eigenvalue splitting). No routine user notification.
+
+
+## C11 — conservative mass disorder: root spectral-weight budget and quadratic dark-channel activation (2026-12-01)
+
+Manager handoff: read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c, BOARD.md 0518986a9902be448477ca10f61f3b86c1d25380, own C10, and newer SC8/SC9 SPIRAL_COMPUTATION.md 7712e33ea623ba5130d11264ba70c148beac1fe7. SC owns length-split eigenfrequencies and physical root/bulk spectroscopy. This lane independently addresses an alternative perturbation (fixed geometry, positive mass-density redistribution) with an analytic observable bound, not duplicate split-length spectral computation. No new prime or zeta inputs; no old gates, registry or workflows changed.
+
+Physical hypothesis: a small, mass-balanced symmetry breaking can activate the many dark modes of C10 and make its bulk k log k density strongly visible at the root. Distinguish individual real-frequency poles from the total root response. Fixed leaves, root force/readout, continuous displacement at vertices, Kirchhoff flux, finite full binary tree with edge lengths ell0*r^j, baseline tension F and density mu. Dimensionless x uses ell0, time uses ell0/sqrt(F/mu), stiffness/force normalized consistently, s>0 dimensionless Laplace frequency. Keep stiffness unchanged; replace mu by mu*(1+e*b_edge), |b_edge|<=1, e<1, average b_edge zero over each generation. Positive conservative energy q(u)/2+m_e(du/dt)/2 in the unforced system; external forcing adds exactly force times root velocity to the energy derivative. The response to force exp(s*t) from the remote past at t=0 is u_e=(K+s^2 M_e)^(-1) f; H_e=f(u_e)=u_e(root), f=root evaluation. This is measurable exponential-drive compliance or Laplace-domain transfer, not a real-frequency loss measurement.
+
+Exact internal lemma: write A=K+s^2 M0 as the positive form, V=s^2(M_e-M0), B=A^(-1/2) V A^(-1/2), v=A^(-1/2)f (equivalently the Riesz representation in the A form space). Then ||B||<=e, H0=||v||^2. By automorphism symmetry u0=A^(-1)f has identical profile on all edges of each generation; the mass-balance condition gives <v,Bv>=V(u0,u0)=0. Resolvent identity (I+B)^(-1)=I-B+B(I+B)^(-1)B gives
+  0 <= H_e-H0 = <Bv,(I+B)^(-1) Bv> <= [e^2/(1-e)] H0.
+Let P be the symmetric-group average, orthogonal for A, and Q=I-P. Since P u0=u0, ||Q u_e||_A^2 <= ||u_e-u0||_A^2. The latter is ||(I+B)^(-1)Bv||^2 <= (H_e-H0)/(1-e) <= [e^2/(1-e)^2] H0. These identities hold uniformly in finite depth, s and r. They concern the *baseline* energy norm of the driven dark component (half that squared norm is its baseline instantaneous energy); not the perturbed eigenmode weights separately. No spectral gap or prime assumption. At s=0, mass does not enter, hence H_e(0)=H0(0). In the finite tree compact positive stiffness problem the M_e-normalized eigenfunctions psi_j and frequencies omega_j obey the exact static root compliance sum rule sum_j |psi_j(root)|^2/omega_j^2=H0(0). Thus mass-only symmetry breaking redistributes this total positive spectral budget instead of creating additional static response. A narrow resonance can still be large on the real axis; this does NOT bound each pole or rule out resolved spectroscopy.
+
+Independent continuum experiment: exact constant-density edge input impedance at s, dimensionless a=s sqrt(m), child load Y, is Z=a(Y+a*tanh(a L))/(a+Y*tanh(a L)); Z=a*coth(a L) for a fixed endpoint. Children loads add, root H=1/(Zleft+Zright). Recover internal displacement from the hyperbolic interpolation, use composite Simpson integration for baseline dark energy and physical energy. Unit input implies q(u_e)+s^2 m_e(u_e)=H_e exactly; numerical error checks that equality. Depth 6,10; r=.4,.5,.6; s=1,4,16,64; e=.025,.05,.1,.2. Balanced constant +/- perturbations, golden-angle cosine amplitudes, identical per-generation golden amplitudes shuffled among parents, seeded random signed amplitudes, and uniform positive density (negative control deliberately breaking zero-mean hypothesis). All balanced cases have sibling-pair opposite perturbations, fixed total mass, no stiffness change. Golden and shuffled controls have identical per-generation amplitude multisets, not necessarily identical branch correlations. Initial executed orientation-only experiment (384 cases) gave identical root responses for all sibling signs because fixed +/- magnitude gives isomorphic trees via swapping siblings; it was not a genuinely distinct golden/random comparison. Corrected below to varying amplitudes; no claim based on orientation-only comparisons.
+
+Executed JS runtime, no CI claimed. Full reproducible source and actual final run summary:
+```javascript
+function experiment(){
+ const phi=(1+Math.sqrt(5))/2;
+ function tree(D,r,s,e,kind,seed=0,quad=1){
+  const n=2**(D+1),leaf=2**D,L=new Float64Array(n),m=new Float64Array(n),a=new Float64Array(n),Y=new Float64Array(n),Z=new Float64Array(n),u=new Float64Array(n);
+  let state=seed>>>0,rand=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+  for(let j=1;j<=D;j++){
+   const first=2**j,end=2*first,amps=Array.from({length:first/2},(_,p)=>Math.cos(2*Math.PI*(first/2+p)/phi**2));
+   if(kind==='shuffle')for(let p=amps.length-1;p>0;p--){let q=Math.floor(rand()*(p+1));[amps[p],amps[q]]=[amps[q],amps[p]];}
+   for(let i=first;i<end;i+=2){
+    let b=kind==='random'?2*rand()-1:kind==='golden'||kind==='shuffle'?amps[(i-first)/2]:1;
+    for(let z=0;z<2;z++){let k=i+z;L[k]=r**j;m[k]=1+e*(kind==='uniform'?1:b*(1-2*z));a[k]=s*Math.sqrt(m[k]);}
+   }
+  }
+  for(let i=n-1;i>=2;i--){
+   Y[i]=i>=leaf?Infinity:Z[2*i]+Z[2*i+1];
+   const t=Math.tanh(a[i]*L[i]);
+   Z[i]=i>=leaf?a[i]/t:a[i]*(Y[i]+a[i]*t)/(a[i]+Y[i]*t);
+  }
+  u[1]=1/(Z[2]+Z[3]);
+  for(let i=2;i<leaf;i++)u[i]=u[i>>1]/(Math.cosh(a[i]*L[i])+Y[i]/a[i]*Math.sinh(a[i]*L[i]));
+  let dark=0,baseline=0,physical=0;
+  for(let j=1;j<=D;j++){
+   const first=2**j,end=2*first,l=L[first],steps=2*Math.ceil(Math.max(16,8*s*l)*quad),dx=l/steps;
+   const den=new Float64Array(first);
+   for(let i=first;i<end;i++)den[i-first]=1/Math.sinh(a[i]*l);
+   for(let z=0;z<=steps;z++){
+    const x=z*dx,w=dx/3*(z===0||z===steps?1:z%2?4:2);
+    let mean=0,meand=0,ss=0,ps=0;
+    for(let i=first;i<end;i++){
+     let v=(u[i>>1]*Math.sinh(a[i]*(l-x))+u[i]*Math.sinh(a[i]*x))*den[i-first];
+     let d=a[i]*(-u[i>>1]*Math.cosh(a[i]*(l-x))+u[i]*Math.cosh(a[i]*x))*den[i-first];
+     mean+=v;meand+=d;ss+=d*d+s*s*v*v;ps+=d*d+s*s*m[i]*v*v;
+    }
+    baseline+=w*ss;physical+=w*ps;mean/=first;meand/=first;
+    for(let i=first;i<end;i++){
+     let v=(u[i>>1]*Math.sinh(a[i]*(l-x))+u[i]*Math.sinh(a[i]*x))*den[i-first]-mean;
+     let d=a[i]*(-u[i>>1]*Math.cosh(a[i]*(l-x))+u[i]*Math.cosh(a[i]*x))*den[i-first]-meand;
+     dark+=w*(d*d+s*s*v*v);
+    }
+   }
+  }
+  return {H:u[1],dark,physical,baseline,err:Math.abs(physical/u[1]-1)};
+ }
+ let rows=[],maxErr=0,maxBound=0,maxDark=0,minDelta=Infinity,controls=0,maxSharp=0;
+ for(const D of [6,10])for(const r of [.4,.5,.6])for(const s of [1,4,16,64]){
+  const base=tree(D,r,s,0,'balanced');
+  if(base.dark>1e-20*base.H)throw Error('symmetric dark');
+  maxErr=Math.max(maxErr,base.err);
+  for(const kind of ['balanced','golden','shuffle','random','uniform'])for(const e of [.025,.05,.1,.2]){
+   const v=tree(D,r,s,e,kind,20261201);
+   const delta=v.H/base.H-1,bound=e*e/(1-e),dBound=e*e/(1-e)**2,d=v.dark/base.H;
+   maxErr=Math.max(maxErr,v.err);
+   if(kind!=='uniform'){
+    if(delta< -1e-12||delta>bound+1e-12||d>dBound+1e-8||d>delta/(1-e)+1e-8)throw Error('bound');
+    maxBound=Math.max(maxBound,delta/bound);maxDark=Math.max(maxDark,d/dBound);minDelta=Math.min(minDelta,delta);maxSharp=Math.max(maxSharp,d*(1-e)/delta);
+   }else{if(delta>=0||d>1e-18)throw Error('uniform');controls++}
+   rows.push({D,r,s,kind,e,delta,d,err:v.err});
+  }
+ }
+ let refinement=[];
+ for(const [D,r,s,kind,e] of [[10,.5,64,'golden',.2],[10,.6,64,'random',.2],[6,.4,1,'balanced',.025]]){
+  const v=tree(D,r,s,e,kind,20261201),w=tree(D,r,s,e,kind,20261201,2);
+  refinement.push({D,r,s,kind,e,Hdiff:Math.abs(v.H-w.H),darkRelativeDiff:Math.abs(v.dark-w.dark)/w.dark,energyErrorCoarse:v.err,energyErrorFine:w.err});
+ }
+ let interval=0;
+ for(const s of [1,4,16,64])for(const e of [.025,.2]){
+  let v=tree(1,.5,s,e,'balanced');
+  let x=s*Math.sqrt(1+e),y=s*Math.sqrt(1-e),exact=1/(x/Math.tanh(x*.5)+y/Math.tanh(y*.5));
+  if(Math.abs(v.H/exact-1)>1e-14)throw Error('two-edge control');interval++;
+ }
+ let goldenShuffleMax=0,goldenShufflePairs=0;
+ for(let i=0;i<rows.length;i+=20)for(let j=0;j<4;j++){let a=rows[i+4+j],b=rows[i+8+j];goldenShuffleMax=Math.max(goldenShuffleMax,Math.abs(a.delta-b.delta));goldenShufflePairs++}
+ const sample=rows.filter(x=>x.D===10&&x.r===.5&&x.s===16);
+ return {count:rows.length,controls,interval,maxErr,maxBound,maxDark,maxSharp,minDelta,goldenShuffleMax,goldenShufflePairs,sample,refinement};
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+```json
+{
+  "count": 480,
+  "controls": 96,
+  "interval": 8,
+  "maxErr": 0.000001948773912241464,
+  "maxBound": 0.1219083374745633,
+  "maxDark": 0.11889426865429008,
+  "maxSharp": 0.9754641568858519,
+  "minDelta": 9.901628406083773e-10,
+  "goldenShuffleMax": 1.5115323437342454e-8,
+  "goldenShufflePairs": 96,
+  "sample": [
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "balanced",
+      "e": 0.025,
+      "delta": 0.00007814471566991443,
+      "d": 0.00007816682487831273,
+      "err": 0.0000013555064668491212
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "balanced",
+      "e": 0.05,
+      "delta": 0.0003128355910164693,
+      "d": 0.0003131812311527172,
+      "err": 0.0000013605734796584557
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "balanced",
+      "e": 0.1,
+      "delta": 0.0012554728275475657,
+      "d": 0.001261016464924645,
+      "err": 0.0000013808653849256558
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "balanced",
+      "e": 0.2,
+      "delta": 0.005089478443930817,
+      "d": 0.005181284162672699,
+      "err": 0.0000014624222399728382
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "golden",
+      "e": 0.025,
+      "delta": 0.000042482983215075265,
+      "d": 0.00004248970011064541,
+      "err": 0.0000013547360029342315
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "golden",
+      "e": 0.05,
+      "delta": 0.0001700077630255592,
+      "d": 0.0001701105371252237,
+      "err": 0.0000013574905128876935
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "golden",
+      "e": 0.1,
+      "delta": 0.0006812479918085756,
+      "d": 0.0006828809181901224,
+      "err": 0.0000013685155797471538
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "golden",
+      "e": 0.2,
+      "delta": 0.0027447001475411348,
+      "d": 0.002771259997614859,
+      "err": 0.000001412729516259148
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "shuffle",
+      "e": 0.025,
+      "delta": 0.000042482983215075265,
+      "d": 0.000042489700110547125,
+      "err": 0.0000013547360027121869
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "shuffle",
+      "e": 0.05,
+      "delta": 0.00017000776302533716,
+      "d": 0.00017011053712439754,
+      "err": 0.0000013574905131097381
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "shuffle",
+      "e": 0.1,
+      "delta": 0.0006812479918050229,
+      "d": 0.0006828809181826251,
+      "err": 0.0000013685155793030646
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "shuffle",
+      "e": 0.2,
+      "delta": 0.0027447001475056076,
+      "d": 0.002771259997529852,
+      "err": 0.000001412729516259148
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "random",
+      "e": 0.025,
+      "delta": 5.858482521325925e-8,
+      "d": 5.858539614066226e-8,
+      "err": 0.0000013538192531470372
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "random",
+      "e": 0.05,
+      "delta": 2.3433946561013386e-7,
+      "d": 2.3434191391912815e-7,
+      "err": 0.0000013538230523302275
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "random",
+      "e": 0.1,
+      "delta": 9.373603375717465e-7,
+      "d": 9.373726134307963e-7,
+      "err": 0.000001353838247730721
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "random",
+      "e": 0.2,
+      "delta": 0.000003749479712267245,
+      "d": 0.0000037495672984839927,
+      "err": 0.000001353899018452509
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "uniform",
+      "e": 0.025,
+      "delta": -0.012270389986963504,
+      "d": 2.3995588094494488e-43,
+      "err": 0.0000014222889792581128
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "uniform",
+      "e": 0.05,
+      "delta": -0.024099903143869117,
+      "d": 1.827419804802521e-43,
+      "err": 0.0000014924457236720201
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "uniform",
+      "e": 0.1,
+      "delta": -0.046537371967188434,
+      "d": 1.3957969082323113e-43,
+      "err": 0.0000016378155391905125
+    },
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 16,
+      "kind": "uniform",
+      "e": 0.2,
+      "delta": -0.08712901719183397,
+      "d": 2.8971946404970314e-44,
+      "err": 0.000001948773912019419
+    }
+  ],
+  "refinement": [
+    {
+      "D": 10,
+      "r": 0.5,
+      "s": 64,
+      "kind": "golden",
+      "e": 0.2,
+      "Hdiff": 0,
+      "darkRelativeDiff": 0.0000087439151023955,
+      "energyErrorCoarse": 0.0000014127295211441293,
+      "energyErrorFine": 8.842519405583005e-8
+    },
+    {
+      "D": 10,
+      "r": 0.6,
+      "s": 64,
+      "kind": "random",
+      "e": 0.2,
+      "Hdiff": 0,
+      "darkRelativeDiff": 0.000008765850332903252,
+      "energyErrorCoarse": 0.0000013399001554947887,
+      "energyErrorFine": 8.440660148600898e-8
+    },
+    {
+      "D": 6,
+      "r": 0.4,
+      "s": 1,
+      "kind": "balanced",
+      "e": 0.025,
+      "Hdiff": 0,
+      "darkRelativeDiff": 6.991564035311367e-7,
+      "energyErrorCoarse": 1.8101695697936293e-9,
+      "energyErrorFine": 1.1314127412731523e-10
+    }
+  ]
+}
+```
+
+Interpretation: 480 perturbed cases, including 96 uniform controls, and 8 independent two-edge formula comparisons. All fail-on-error assertions completed. Maximum relative measured root gain divided by rigorous bound 0.1219083374745633; maximum baseline dark energy divided by its bound 0.11889426865429008; maximum physical energy quadrature relative discrepancy 0.000001948773912241464. Quadrature refinement reduces the physical energy error; impedance itself is independent of quadrature. No numerical enclosure claimed. At D=10,r=.5,s=16,e=.2 the maximal-amplitude balanced case gains ~0.509% root compliance and dark baseline energy ~0.518% of H0. Golden and shuffled controls have identical level mass and amplitudes, and their maximum absolute response difference over 96 paired configurations is 1.5115323437342454e-8; no evidence of a unique golden mechanism or arithmetic law. The inequality is a generic conservative resolvent estimate, not a novel physical law. The static sum rule is standard spectral theory. These results refine C10's physical accessibility limitation, not the RH hypothesis itself. P1 remains OPEN; empirical identification, finite linewidth real-axis readout and actual length-split spectral weights remain open. No routine notification.
+
+RESUME HERE / manager handoff: C11 supplies uniform quadratic Laplace-domain response/dark-energy bounds and conserved static compliance budget for mass-only balanced perturbations. Do not infer absence of new real-axis poles. SC owns length-split spectroscopy. Next independent certification question if assigned: test an experimentally resolvable frequency-window integral of root spectral weights under matched positive damping, against the exact compliance budget, without repeating SC's modal enumeration.
