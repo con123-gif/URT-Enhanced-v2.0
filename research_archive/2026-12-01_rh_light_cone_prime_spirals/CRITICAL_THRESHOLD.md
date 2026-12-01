@@ -226,3 +226,62 @@ This follows by adding and subtracting the infinite integral from the exact conv
 ## RESUME HERE — C7
 
 G1 remains OPEN. M4's compact scalar preserves the artificial slow pole (C7.2) and even its global smoothed autocorrelation; exact original signed feedback detects a stronger order-m+1 defect (C7.4). The continuum calibration premise is now isolated directly in the manager's projected receiver, including the necessary window derivative. Next single action: independently audit C7.3–4, then seek a quantitative bound exploiting the joint actual Z_N and macroscopic Bessel coefficients in M4, rather than bounding either separately or allowing an arbitrary O(exp(beta u)) continuum correction. Keep any omitted-wave moments when propagating through causal memory. No native Lean/CI, no numerical execution or RH proof claimed. Previous files, physical gates, workflows, peer ownership and schedule unchanged.
+
+
+## C8 — 2026-12-01: actual M5 pruning is pole-safe in amplitude but needs Mellin moment bookkeeping in signed feedback
+
+Status: analytical derivation, independent audit pending. Preflight AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager M5, A7 ARITHMETIC_SPECTRUM 142793f09e0f08e9e9afc2c7f72459d921b68d5e, AUDIT 63088e46a6b56561c76ed7c4b16211d2198f52cd, MANUSCRIPT dc698d502f6e2c17d122aa33b2863beefc6d3b16, OBLIGATIONS 8c0c5643de728703fae133331daff68475b7fde1 and C7 above. Recovered conversation search confirmed manager's 17:19 M5 amplitude bound and prior 16:40 C7 calibration; no prior result on the actual omitted-column moments was found. Full historical raw records not newly recovered. A7 and M4 audited; M5 pending independent audit, its Rankin argument is reproduced below. The new result concerns the actual M5 arithmetic deletion, not the artificial all-pass model. No numerical or CI execution, no literature novelty claim.
+
+### C8a. Carry the same arithmetic deletion into the window-derivative receiver
+
+Keep C7's bilateral G(T), G1(T), signed M and fixed w on [0,b0], b0=log 2. For j=0,1 define V_j exactly as A7's V, but replace w(u) by u^j w(u) in both F and the scaled floor reference. Thus V_0=V, both bounded, supported in [0,2], and flat at 0 by A7's proof (multiplication by u preserves the fixed Gevrey class). For T>=2 the finite null identity gives
+  G_j(T)=W^(j)(-1)/(r exp T)+sum_(d<=2 exp T) mu(d)V_j(d exp(-T))/d,       (C8.1)
+where G_0=G, G_1 is the original C7 window correction, and r=3/pi. The reference constant uses W'(-1) for j=1, not W(-1). No normalization of u w to a probability is needed since the identity is linear.
+
+For squarefree d let a_T(d)=prod_(p|d,p<=T) p. For T>=2 define the exact omitted high-small-prime-product component at M5's theta=1/2:
+  D_j(T)=sum_(d<=2 exp T, a_T(d)>=exp(T/2)) mu(d)V_j(d exp(-T))/d.
+Set D_j=0 for T<2; nonsquarefree d contribute zero. This is precisely the M5 deletion in both windows, with the same frozen divisor grouping at each T. Let Q_j=G_j-D_j, so the full negative-time prehistory is retained. No derivatives of an indicator with a moving T cutoff are taken; all these functions are locally bounded and measurable.
+
+For every eps>0 and j=0,1,
+  |D_j(T)|=O_eps(exp(-(1/2-eps)T)).                                  (C8.2)
+Indeed bounded V_j and unique d=ab with a|P_T=prod_(p<=T)p and (b,P_T)=1 give an absolute upper bound C(1+log(2 exp T)) sum_(a|P_T,a>=exp(T/2))1/a. For 0<delta<1, the latter sum is at most exp(-(1-delta)T/2) prod_(p<=T)(1+p^-delta). The product is exp(O_delta(T^(1-delta))) by comparison with all integers. Choose delta/2<eps and absorb the remaining subexponential and polynomial factors. This proves the M5 amplitude bound for both windows independently of prime distribution. The estimate bounds each absolute sum and never substitutes arbitrary signs for actual mu.
+
+Write Dhat_j(s)=int_2^infinity exp(-sT)D_j(T)dT. Both transforms are holomorphic on Re s>-1/2, with all derivatives from dominated differentiation. Hence Q_0 retains EVERY genuine shifted zero pole in that open half-plane, unchanged including principal coefficients: subtraction of Dhat_0 is holomorphic there. The same M5 removal is legitimate for the direct scalar amplitude target, and does not create or hide off-line poles of that scalar. No existence of such poles is assumed.
+
+### C8b. Exact calibration derivative, and the additional constraint after a middle/late input deletion
+
+Define the feedback residual of the retained receiver against the ACTUAL original M:
+  J_Q(T)=T Q_0(T)+Q_1(T)-(Q_0*M)(T)
+        =(D_0*M)(T)-T D_0(T)-D_1(T).                                (C8.3)
+The second equality is the exact C7.3 identity for G. On Re s>1 all transforms and convolutions are absolutely justified, and -H'/H=Mhat(s) by I1. Consequently
+  Jhat_Q(s)=Mhat(s) Dhat_0(s)+Dhat_0'(s)-Dhat_1(s)
+           =Dhat_0'(s)-Dhat_1(s)-(H'(s)/H(s))Dhat_0(s).               (C8.4)
+This is the exact derivative constraint, not an assumption that a small pointwise discarded amplitude yields small feedback. It also applies to a common restriction of both D_j to any fixed measurable input-time set I subset [2,infinity), in particular the late-input interval [L,infinity) or any finite input shell in the middle-feedback decomposition. C7's window derivative term is essential. It must not be confused with the logarithmic derivative of V or with a derivative of the variable cutoff.
+
+Conditionally, suppose rho=beta+i gamma is an actual zero with 1/2<beta<1, multiplicity m, s0=rho-1. H has a genuine pole of order m there (numerator nonvanishing as in M4). Thus Mhat=m/(s-s0)+holomorphic. The derivative and correction terms in C8.4 are holomorphic at s0, and the ONLY possible principal part of the feedback defect is
+  Res_(s=s0) Jhat_Q = m Dhat_0(s0).                                  (C8.5)
+In particular the feedback defect is holomorphic at s0 if and only if the deleted signed Mellin moment Dhat_0(s0) vanishes. The condition is on the sum of actual discarded columns, not on every individual atom. If that moment is nonzero, C7.1 (with j=1, using essential limsup for the piecewise cutoff) yields
+  ess limsup_(T->infinity) exp((1-beta)T)|J_Q(T)| >= m |Dhat_0(s0)|.
+Even after division by T, this prohibits a feedback bound O_eps(exp(-(1/2-eps)T)) for eps<beta-1/2. The simple pole statement does not claim the original scalar has a pole of order one; its order remains m. This is a conditional obstruction to propagating the discarded part as a negligible signed feedback error, not to using M5 in the direct scalar or to RH itself.
+
+More quantitatively, for a=1-beta, choose eps with 0<eps<1/2-a and eta=1/2-a-eps. A late-input deletion from L>=2 has
+  |Dhat_(0,[L,infinity))(s0)| <= C_eps exp(-eta L)/eta,
+  |Dhat'_(0,[L,infinity))(s0)| <= C_eps exp(-eta L)(L/eta+1/eta²).    (C8.6)
+The same zeroth-moment estimate holds for D1; on [L,L+B] it improves by the factor 1-exp(-eta B). This follows directly from C8.2, with no use of the prime series outside its convergence region. Hence the residue calibration for the actual middle/late-input blocks has exponentially small tails in the INPUT starting time, but a nonzero finite value can still feed a slower mode in the OUTPUT. For fixed L the estimates do not establish zero residue, nor do they bound the whole time-dependent middle-delay interaction where the limits move with output T. Keeping that distinction prevents replacing the exact feedback by a short-memory equation with an unsupported error estimate.
+
+### C8c. Actual discarded prime-product columns are not individually moment-neutral
+
+An exact formula makes the missing arithmetic cancellation explicit. For each squarefree d let
+  I_d={T>=2: d<=2 exp T, a_T(d)>=exp(T/2)}.
+Then, throughout Re s>-1/2,
+  Dhat_0(s)=sum_(squarefree d) mu(d)/d int_(I_d) exp(-sT)V(d exp(-T))dT
+           =sum_(squarefree d) mu(d)d^(-s-1) int_(d exp(-I_d)) x^(s-1)V(x)dx.    (C8.7)
+The second integral is over the image of I_d under x=d exp(-T), with positive orientation on each component. Fubini for absolute values follows from the absolute version of C8.2, not from a conditionally convergent Euler series. For fixed d, I_d is a finite union of intervals: a_T(d) changes only at prime factors p of d (at T=p, NOT T=log p), and between changes the threshold is T<=2 log a_T(d). Also T<=2 log d always, so each integral is finite.
+
+There is an explicit actual column that violates individual moment neutrality. Take d=1770=2*3*5*59, a=30. Support requires T>=log 885; on [log 885,59) the small-prime part is 30, and it passes the threshold exactly when T<=log 900. At T>=59, even the whole d is too small to pass exp(T/2). Earlier times are inactive by support. Hence I_1770=[log 885,log 900] up to endpoint conventions. Throughout its interior x=d exp(-T) lies in (59/30,2), inside (2r,2). The floor reference vanishes there; only m=1 in F contributes and k(t)=4t acos(t)-2sqrt(1-t²)>0 for 1/2<t<1 (write sqrt(1-t²)=sin theta<=theta=acos(t)). The fixed w has support reaching log 2, so V(x)>0 there. mu(1770)=+1. For any s with |Im s|<=100, the phase variation over I_1770 is at most 100 log(60/59)<100/59<pi. Rotation to the midpoint of the phase interval gives strictly positive real part of the integrated column, hence its complex moment is nonzero, independent of Re s. No numerical evaluation or zero location is used.
+
+More generally for ANY fixed s, infinitely many actual discarded columns have nonzero individual moment. Choose a=prod_(p<=z)p for arbitrarily large z (classical unconditional PNT in the form log a~z, already used in M5a), and a prime b in ((2-delta)a,2a), with fixed 0<delta<2-2r chosen sufficiently small that |Im s| log(2/(2-delta))<pi. PNT on this fixed multiplicative interval ensures such b for sufficiently large a. For d=ab, log(d/2)=2log a+log(b/(2a))>z for large z, and b>2log d. Therefore I_d=[log(ab/2),2log a] up to endpoints, with no reactivation at T=b. On its interior x in (b/a,2) implies V(x)>0 as above and the phase range is strictly less than pi; since mu(d)=+/-1, the moment cannot vanish. This does NOT show the total Dhat_0(s) is nonzero at any particular zeta zero. It shows that no independent column-neutral pruning rule, even for the actual M5 columns, can enforce C8.5: only cross-column signed cancellation or an explicit correction of the full moment could do so.
+
+### Scope / RESUME HERE — C8
+
+G1 remains OPEN. The actual M5 deletion is rigorously safe at the direct coherent amplitude level, including the exact derivative-window error (C8.1–2). In the feedback representation its complete conditional pole defect is now quantified (C8.4–6), and actual discarded columns have explicit nonzero individual moments (C8.7); no collective nonzero moment, actual off-line zero or RH-scale cancellation asserted. This advances C7's generic memory warning to the genuine arithmetic prune, without introducing a counterfeit zeta system or a competing RH criterion. Single next action: in the retained actual middle-feedback block, use C8.7's signed grouping to test cancellation of the aggregate moment rather than bounding independent fixed prime-product families; alternatively keep the defect exactly in a projected estimate until its contribution is paid. Request independent audit of the bilateral transform/sign, variable-cutoff support, and conditional residue. No numerical/CI run, physical identification or changes to peer files, old research, gates, workflows or schedules.
