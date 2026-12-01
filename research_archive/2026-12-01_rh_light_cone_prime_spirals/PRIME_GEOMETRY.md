@@ -319,3 +319,105 @@ The inequality is exact rational; decimal endpoints are display only. No numeric
 
 ## RESUME HERE — cycle 5
 Manager/integration/auditor handoff: audit G14.1 bilateral reference and primitives, exact nonzero M_0, G15.1–2 cone-coordinate factorization, and G16's precisely scoped inverse obstruction. The full joint differentiated geometry has the same flat small-divisor cutoff, and restores the prime columns; it cannot be inverted by a uniform fixed-rate per-column inverse. Next single geometry question: exploit the factorization jointly on the surviving squarefree macroscopic columns of A7/M5 (not separate inverses or undifferentiated primitive estimates), or prove a precise obstruction. G1 OPEN. Only this owned report updated; old project, gates, workflows, schedules and other owner files untouched.
+
+
+## Physics cycle P-G1 — 2026-12-01: autonomous nonlattice hyperbolic rays, controls and a geometric length-degeneracy obstruction
+
+Status: exact model-specific derivations plus executed finite numerical experiment; independent audit pending. No laboratory data, new physical law or RH inference. The physics-first directive supersedes the preceding arithmetic resume instructions. Preflight read AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c, BOARD.md cb3bdd4483349350bda917e54c671865cfdcf591 (P-M1), ARITHMETIC_SPECTRUM.md 7a23aaa109ad885d45e85da83ca59b4a6df15b84, prior PRIME_GEOMETRY.md 1d216da3366d2051f9326801a07f2d64eebb0ab2. Manager's cat-map has lattice periods; this test replaces the clocked transfer with an autonomous free geodesic Hamiltonian. No prime lengths, zeta amplitudes, fitted values or golden constants in the generator. Prior arithmetic evidence preserved.
+
+### Model and independent dynamical observables
+
+Choose the upper-half-plane with metric ds²=R²(dx²+dy²)/y², y>0, curvature -1/R²; x,y dimensionless. A free particle of mass m has Hamiltonian H=y²(p_x²+p_y²)/(2mR²), so energy E is conserved and speed v=sqrt(2E/m). Dimensionless time u=v t/R, distinct from arithmetic log n. Local transverse Jacobi displacement obeys J''(u)=J(u), hence unstable/stable factors exp(±u) (linearized only). The curvature-zero free ray obeys J''=0. No actual spacetime metric inferred. Geodesic motion on the quotient below is autonomous and conservative (unlike a prescribed dissipative echo).
+
+For fixed disk centers a,b and common radius r, identify semicircular boundaries with the orientation-preserving isometry g(z)=b-r²/(z-a), represented by determinant-one matrix [[b,-ab-r²],[1,-a]]/r. It sends exterior of the disk at a to interior of the disk at b, and vice versa for the inverse. Choose A=g(-3,-1,1/2), B=g(1,3,1/2). The four closed half-disks are disjoint. The ping-pong inclusions imply the generators act freely as a rank-two Schottky group, with the complement of the half-disks as fundamental region; nontrivial cyclically reduced words are hyperbolic (their map and inverse send the respective closed boundary intervals strictly inside themselves). Gluing gives a complete hyperbolic quotient with funnels, not a compact cavity; periodic orbits are trapped, not representative of all escaping initial conditions. For a hyperbolic word M, conjugate to diagonal eigenvalues ±lambda, ±1/lambda; axis translation dimensionless length L=2 log(lambda)=2 acosh(|tr M|/2), physical return time RL/v. Primitive conjugacy classes are cyclically reduced words modulo cyclic rotation excluding proper powers; additionally identify reversal of path orientation by word inverse. No comparison with zeta ordinates used to choose geometry.
+
+For A and AB, absolute traces 4 and 50 give eigenvalue magnitudes 2+sqrt(3), 25+4sqrt(39). These units lie in distinct real quadratic fields with intersection Q. If their positive powers were equal, the common value would be rational and, by algebraic norm 1, equal to 1, impossible. Thus the primitive geodesics A and AB have incommensurable periods, analytically breaking the manager's fixed-clock lattice obstruction without introducing primes. For comparison the flat square torus also has incommensurable periods 1 and sqrt(2) in its length units, but no exponential Jacobi growth. Flat primitive winding vectors in a box grow at most quadratically, not exponentially in symbolic word count. Hyperbolic closed orbit transverse return has eigenvalues exp(±L); the determinant factor |det(I-P)|^(-1/2)=1/(2 sinh(L/2)) ~ exp(-L/2) on the transverse return plane. This is a geometrical stability factor, not a computed quantum or wave amplitude. Physical time scale v/R is free, so the half exponent is per unit instability, not an absolute frequency law.
+
+### Discriminator beyond nonlattice and stability
+
+All three of conservative dynamics, nonlattice return and exponential instability can coexist without producing a prime spectrum. The present rank-two quotient has an exact length-multiplicity mechanism. The disjoint axes of A and B have a common perpendicular; reflection in it conjugates both A and B to their inverses, hence descends to a symmetry of the quotient. For a word w, this maps to the letterwise-inverted word, whose inverse is the reversed word. Since a closed orbit and its inverse have equal length, w and reverse(w) have equal lengths, even if distinct modulo cyclic rotation and inversion. Example w=A A B A B B, reverse=B B A B A A: both primitive, distinct even as unoriented classes. In the perturbed geometry below they have the same exact trace 12869571/80. The symmetry survives radius and center perturbations keeping the axes disjoint. This is a geometric mechanism for exact periodic-length degeneracy rather than unique prime generators; symmetry reduction may remove these pairs, and does not prove absence of all prime-like correlations. Do not confuse closed-ray lengths with quantum eigenvalue degeneracy.
+
+Predeclared controls: change B to g(1,4,2/5), plus four seeded rational-radius changes keeping centers fixed. Flat unit-square torus winding vectors with gcd=1, modulo orientation, provide a polynomial-growth baseline; the box and word cutoffs are not matched length horizons, so counts are descriptive only. The hyperbolic word enumeration is complete by word length <=8, not by physical period. Trace equality comparisons are exact rational; calculated lengths and two-ray positions are floating point. At identical initial angle theta=1e-4 rad, two rays launched from same point have d_h/R=2 asinh(sinh(u) sin(theta/2)), versus d_flat/R=2u sin(theta/2). This follows from the hyperboloid Minkowski inner product, not from RH. The experiment propagates both geodesics by the exact constant-speed update (z,v)->(cosh(dt)z+sinh(dt)v,sinh(dt)z+cosh(dt)v), and checks distances and mass-shell residuals. This is not a numerical ODE convergence claim or a quotient recurrence trajectory simulation: periodic returns are calculated separately by exact deck transformations.
+
+### Actual executed certificate, local Python/NumPy, exit 0, no CI
+
+Reproduce (code executed in sandbox, no protected workflow change):
+
+```python
+import itertools, math, collections
+import numpy as np
+from fractions import Fraction as F
+
+def mat(a,b,r): return (F(b)/r,(-F(a)*b-r*r)/r,1/r,-F(a)/r)
+def inv(M): a,b,c,d=M;return d,-b,-c,a
+def mul(M,N): a,b,c,d=M;e,f,g,h=N;return a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h
+
+def orbit_lengths(A,B,nmax=8):
+    G=[A,inv(A),B,inv(B)]; res=[]
+    def extend(w,n):
+        if len(w)==n:
+            if w[-1]==(w[0]^1): return
+            if any(n%k==0 and w==w[:k]*(n//k) for k in range(1,n)):return
+            wi=tuple(x^1 for x in w[::-1]); canonical=min(v[j:]+v[:j] for v in (w,wi) for j in range(n))
+            if w!=canonical:return
+            M=(F(1),F(0),F(0),F(1))
+            for x in w:M=mul(M,G[x])
+            assert M[0]*M[3]-M[1]*M[2]==1
+            tr=abs(M[0]+M[3]);assert tr>2
+            res.append((n,tr,2*math.acosh(float(tr)/2)))
+            return
+        for x in range(4):
+            if not w or x!=(w[-1]^1):extend(w+(x,),n)
+    for n in range(1,nmax+1):extend((),n)
+    return res
+for name,A,B in [('symmetric',mat(-3,-1,F(1,2)),mat(1,3,F(1,2))),('perturbed',mat(-3,-1,F(1,2)),mat(1,4,F(2,5)))]:
+    print(name,'traces A B AB AinvB',*[str(abs(M[0]+M[3])) for M in (A,B,mul(A,B),mul(inv(A),B))])
+    res=orbit_lengths(A,B)
+    for k in (4,6,8):
+        a=[v for v in res if v[0]<=k]; h=collections.Counter(v[1] for v in a)
+        print(k,'orbits',len(a),'unique lengths',len(h),'max multiplicity',max(h.values()),'L range',round(min(v[2] for v in a),6),round(max(v[2] for v in a),6))
+th=1e-4; dt=.025; directions=np.array([[1.,0.],[math.cos(th),math.sin(th)]])
+z=np.tile([1.,0.,0.],(2,1));v=np.column_stack([np.zeros(2),directions]);f=np.zeros((2,2)); c,s=math.cosh(dt),math.sinh(dt)
+for i in range(1,321):
+    z,v=c*z+s*v,s*z+c*v;f+=dt*directions
+    if i in (40,80,160,240,320):
+        t=i*dt;dh=2*math.asinh(np.linalg.norm(z[0,1:]-z[1,1:])/2);df=np.linalg.norm(f[0]-f[1]);exact=2*math.asinh(math.sinh(t)*math.sin(th/2));assert abs(dh-exact)<1e-10
+        speed_err=max(abs(-v[:,0]**2+np.sum(v[:,1:]**2,axis=1)-1));surface_err=max(abs(-z[:,0]**2+np.sum(z[:,1:]**2,axis=1)+1));print('ray',t,dh,df,dh/df,speed_err,surface_err)
+for seed in (13,29,43,71):
+    rng=np.random.default_rng(seed);ra,rb=(F(int(x),100) for x in rng.integers(35,66,2));a=orbit_lengths(mat(-3,-1,ra),mat(1,3,rb),8);h=collections.Counter(v[1] for v in a)
+    print('random',seed,str(ra),str(rb),len(a),len(h),max(h.values()))
+for k in (4,6,8):
+    q=[m*m+n*n for m in range(-k,k+1) for n in range(-k,k+1) if (m>0 or (m==0 and n>0)) and math.gcd(m,n)==1];h=collections.Counter(q);print('flat',k,len(q),len(h),max(h.values()))
+```
+
+Actual stdout:
+```
+symmetric traces A B AB AinvB 4 4 50 66
+4 orbits 17 unique lengths 11 max multiplicity 2 L range 2.633916 16.221455
+6 orbits 99 unique lengths 48 max multiplicity 4 L range 2.633916 24.600164
+8 orbits 660 unique lengths 241 max multiplicity 4 L range 2.633916 32.979014
+perturbed traces A B AB AinvB 4 15/2 1441/20 2041/20
+4 orbits 17 unique lengths 17 max multiplicity 1 L range 2.633916 17.824664
+6 orbits 99 unique lengths 81 max multiplicity 2 L range 2.633916 27.075321
+8 orbits 660 unique lengths 438 max multiplicity 2 L range 2.633916 36.326054
+ray 1.0 0.00011752011924778596 9.999999995833341e-05 1.175201192967526 8.881784197001252e-15 5.773159728050814e-15
+ray 2.0 0.00036268603864574576 0.00019999999991666688 1.813430193984323 2.6645352591003757e-14 1.4210854715202004e-14
+ray 4.0 0.0027289908717480446 0.0003999999998333321 6.822477182212831 1.7053025658242404e-12 1.3642420526593924e-12
+ray 6.0 0.020170973771574233 0.0005999999997499986 33.61828963329808 7.275957614183426e-11 8.731149137020111e-11
+ray 8.0 0.14891026205271599 0.0007999999996666652 186.13782764345274 6.05359673500061e-09 5.122274160385132e-09
+random 13 31/50 61/100 660 438 2
+random 29 63/100 9/25 660 438 2
+random 43 1/2 11/20 660 438 2
+random 71 16/25 21/50 660 438 2
+flat 4 24 7 4
+flat 6 48 13 4
+flat 8 88 22 8
+```
+
+Separate exact trace calculation of w and reverse(w) in perturbed geometry returned 12869571/80 for each; checked distinct under rotations and inverse rotations (local Python exit 0). The identical counts across four random geometries are observations at cutoff 8, not a universal asymptotic. Relative to the symmetric model, symmetry-breaking perturbation increases unique lengths from 241 to 438 at 660 primitive classes, but the residual geometric symmetry guarantees at least some exact degeneracy. No statistics of prime lengths or zeta zeros generated independently yet.
+
+### Physical prediction and limitations / manager handoff
+
+A constant-negative-curvature ray realization should show speed conservation, the above local separation law in units R, and nonlattice recurrent paths with paired lengths related by the common-perpendicular reflection. A flat control shows linear ray separation yet nonlattice recurrences. In a rank-two realization, varying the disk geometry while maintaining disjoint axes preserves the reflection-paired length equality, whereas symmetry beyond that may split. Measure actual path flight times and tangent-map eigenvalues independently. The scale R/v is not fixed by arithmetic. This is a useful model-specific control but standard hyperbolic geometry, not a substantial new physical discovery warranting notification.
+
+RESUME: P1 open. Next geometry action: generate a rank-three non-symmetric hyperbolic quotient by six disjoint paired disks, eliminating the common-perpendicular reflection generically, compare primitive length multiplicities and length-window normalized return correlations with the rank-two control, and distinguish inevitable SL(2) trace identities from geometric symmetries; use a frozen model and independently compare to arithmetic only afterward. Do not infer quantum zeta modes from classical periods. Manager may independently audit the exact nonlattice and reversal obstruction. No other paths, schedules, previous project, physical gates or protected workflows changed.
