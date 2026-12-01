@@ -482,3 +482,96 @@ AUC refinement log ground h=.05,.025,.0125: .465278,.465278,.466667; Weyl .84583
 ### Manager handoff / RESUME HERE
 
 No substantial fundamental discovery or broad falsification; no user-facing notification requested for this model-specific result. P1 remains OPEN. Independently audit PSI2 normalization, weak cubic response and finite-grid results. Next single action: with manager coordination, use the actual log-trap eigenfunctions to integrate the conservative weak three-wave Hamiltonian for a preselected factor and near-detuning nonfactor input/output (prefer genuinely comparable detuning), include all allowed modes and compare first-order coefficient against measured target transfer as g decreases. Separately calibrate physical reaction offset rather than choose it for arithmetic; no fitted phase, golden or RH assumption. If no physical offset mechanism is available, retain this as conditional model only. Do not duplicate manager's stipulated log-action circle six-wave model or other lanes' geometric quantization. Prior arithmetic, previous graph report, BOARD ownership, schedules and protected workflows unchanged.
+
+
+## Physics PSI3 — 2026-12-01: full conservative three-wave backreaction and phase-cycled control
+
+Status: OPEN physical identification, finite model diagnostic. Manager handoff for P1. Prior PSI2 in this file (blob 7ee4286e0e310261eb75d0db0e43b945f86ceaea, commit 0cb79d09f4f154cd892202bd75cd5f945a44bec8) established conditional weak-response bias but not intrinsic overlap preference. Read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c, BOARD 8fea21a49a7ce8627f8ee3a878fa49dfd37a602b, prior discussion and PSI2. Continue PSI2's next action; do not duplicate PM3's circle model. Earlier raw spiral discussions not independently recovered beyond supplied context. No changes to prior research, peer files, gates, workflows, or schedule.
+
+### Model and discriminating test
+
+Use the same local half-line operator L=-1/2 d²/dx²+1/2 log(1+x²), dimensionless coordinates/energy/time as PSI2. Retain ALL modes 1..32, including ground. Dimensionless Hamiltonian H=Σ w_j |z_j|²+2g∫ |ψ|² Re ψ dx+g²∫ |ψ|⁴ dx; ψ=Σ z_j f_j. Real g; positive quartic stabilizer is a stipulated model choice, not a measured constant. Canonical i ż=∂H/∂z*, with nonlinear field g(ψ²+2|ψ|²)+2g²|ψ|²ψ. Exact H conservation in finite canonical truncation; particle number not conserved. Weyl reference w=E-log(sqrt(2π)) remains conditional, not a physical calibration. No prime-dependent term, imposed resonance edges, golden or zeta frequencies. Other reference/spectral controls use same overlap tensor to isolate frequency mechanism; they are not separately realized local traps.
+
+Choose two distinct pumps a<b<c, output c<=32, factor pair ab=c and nearest nonfactor in absolute sum-frequency detuning at same output. Minimize mismatch across eligible factor triads, independent of G and response. Grid h=.05, L=160 selects c=32, factor (2,16), nonfactor (3,11), detunings .00782818 and .02752237 (minimum mismatch .01969419; not a genuinely close match at resolution T=128). Freeze choice for other grids and controls. Initial pump amplitudes ±1/sqrt(2), no other excitation. Four sign choices u,v∈{±1} enable phase cycling: B=(1/4)Σ uv exp(i w_c T) z_c(T;u,v). The signed observable cancels self-pump contributions to first order, but includes BOTH sum and difference frequency mixing. With G=∫ f_a f_b f_c dx and I(d)=T exp(-idT/2)sinc(dT/2), the full first derivative B/g at g=0 is
+  P=-i G [I(w_a+w_b-w_c)+I(w_a-w_b-w_c)+I(w_b-w_a-w_c)].
+The coefficient follows from ψ² and 2|ψ|² with initial amplitudes u v/2; no isolated triad approximation in simulation. Physical t=128 hbar/E0, E0=hbar²/(m l0²). Observable |B|² is a phase-cycled coherent response, not total occupation. Also measure mean output |z_c|² and mean pump occupation change, both averaged over four sign runs. Pump loss is not a conserved-particle accounting. H includes stabilizer exactly and spatial quadrature is the same as RHS.
+
+### Executed reproducible receipt
+
+Local container CPU, NumPy/SciPy, OPENBLAS_NUM_THREADS=1. Initial /tmp/psi3.py and optimized /tmp/psi3fast.py exceeded time budgets after printing completed cases (each case individually completed four successful DOP853 solves and asserted energy drift <2e-6). Retain only printed completed cases; no claim either full sweep exited successfully. Separate /tmp/psi3control.py exited 0 for nonfactor Weyl g=.01. Complex-casting fixed avoidable BLAS conversion overhead; same model. Exact core and list of completed cases below, runnable individually or as a sweep. Unfinished planned cases (nonfactor refinement, weak limit and power/random controls) remain untested. No CI or continuum enclosure.
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.integrate import solve_ivp
+N=32; T=128.; L=160.
+def build(h):
+    x=np.arange(1,round(L/h))*h
+    E,Q=eigh_tridiagonal(1/h**2+.5*np.log1p(x*x),np.full(len(x)-1,-.5/h**2),select='i',select_range=(0,N-1))
+    Q*=np.where(Q[np.argmax(abs(Q),axis=0),np.arange(N)]<0,-1.,1.)
+    F=Q/np.sqrt(h); assert np.max(abs(h*F.T@F-np.eye(N)))<1e-9
+    return E,F
+E,F=build(.05); w=E-.5*np.log(2*np.pi)
+cand=[]
+for c in range(6,N+1):
+    pairs=np.array([(a,b) for a in range(2,c) for b in range(a+1,c)])
+    a,b=pairs.T; d=abs(w[a-1]+w[b-1]-w[c-1]); fac=a*b==c
+    for i in np.flatnonzero(fac):
+        j=np.flatnonzero(~fac)[np.argmin(abs(d[~fac]-d[i]))]
+        cand.append((abs(d[i]-d[j]),c,*pairs[i],*pairs[j],d[i],d[j]))
+_,c,a,b,d,e,*_=min(cand); pairs=[(a,b),(d,e)]
+print('chosen',c,pairs)
+def test(h,kind,g,rtol,pair):
+    E,F=build(h); w=E-.5*np.log(2*np.pi)
+    if kind=='ground': w=E-E[0]
+    if kind=='power':
+        q=np.sqrt(np.arange(1,N+1)); w=w[0]+(w[-1]-w[0])*(q-q[0])/(q[-1]-q[0])
+    if kind=='random':
+        q=np.sort(np.random.default_rng(20261201).uniform(size=N)); w=w[0]+(w[-1]-w[0])*(q-q[0])/(q[-1]-q[0])
+    a,b=np.array(pair)-1; k=c-1
+    G=np.empty((N,N,N))
+    for i in range(N): G[i]=h*F.T@(F*F[:,i,None])
+    G=G.reshape(N,N*N).astype(complex); F=F.astype(complex)
+    def H(z):
+        y=F@z
+        return np.dot(w,abs(z)**2)+2*g*h*np.sum(abs(y)**2*y.real)+g*g*h*np.sum(abs(y)**4)
+    def rhs(t,z):
+        q=np.outer(z,z)+2*np.outer(z,z.conj()); y=F@z
+        return -1j*(w*z+g*(G@q.ravel())+2*g*g*h*(F.T@(abs(y)**2*y)))
+    def I(delta): return T*np.exp(-1j*delta*T/2)*np.sinc(delta*T/(2*np.pi))
+    ov=(h*np.dot(F[:,a]*F[:,b],F[:,k])).real
+    pred=-1j*ov*(I(w[a]+w[b]-w[k])+I(w[a]-w[b]-w[k])+I(w[b]-w[a]-w[k]))
+    out=0j; pop=[]; drift=0.; pump=[]
+    for u,v in [(1,1),(1,-1),(-1,1),(-1,-1)]:
+        z=np.zeros(N,complex); z[a]=u/np.sqrt(2); z[b]=v/np.sqrt(2)
+        sol=solve_ivp(rhs,(0,T),z,method='DOP853',rtol=rtol,atol=rtol*.01,t_eval=np.linspace(0,T,65)); assert sol.success
+        Y=sol.y.T; drift=max(drift,max(abs(H(y)-H(z)) for y in Y))
+        out+=u*v*Y[-1,k]*np.exp(1j*w[k]*T)/4
+        pop.append(abs(Y[-1,k])**2); pump.append(1-np.sum(abs(Y[-1,[a,b]])**2))
+    assert drift<2e-6
+    print('run',h,kind,g,rtol,pair,'det',w[a]+w[b]-w[k],'G',ov,'pred',abs(pred),'measured/g',abs(out)/g,'relative_complex_err',abs(out/g-pred)/max(abs(pred),1e-15),'mean target pop',np.mean(pop),'mean pump loss',np.mean(pump),'H drift',drift,flush=True)
+for g in [.02,.01,.005]: test(.05,'weyl',g,2e-8,pairs[0])
+for kind in ['power','random']: test(.05,kind,.01,2e-8,pairs[0])
+test(.025,'weyl',.01,2e-9,pairs[0])
+test(.05,'weyl',.01,2e-8,pairs[1])
+```
+
+Measured results, all completed cases. Relative error is complex |B/g-P|/|P|, not magnitude-only. g=.02 result from initial run before casting; .01 repeated consistently after casting. Energy drift max over sampled times and four sign cycles.
+
+| pair | h | spectrum | g | |P| | |B/g| | complex rel error | mean target occupation | mean pump loss | max H drift |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 2,16 | .05 | Weyl | .02 | .10695624 | .11203764 | .166949 | 5.02628e-6 | .02223870 | 4.73749e-7 |
+| 2,16 | .05 | Weyl | .01 | .10695624 | .10811118 | .0377872 | 1.16961e-6 | .00455569 | 8.90654e-7 |
+| 2,16 | .05 | Weyl | .005 | .10695624 | .10723904 | .00924844 | 2.87688e-7 | .00108497 | 1.57878e-6 |
+| 2,16 | .05 | sqrt index | .01 | .00187922 | .00186320 | .0356916 | 1.81867e-9 | .000423721 | 4.40564e-7 |
+| 2,16 | .05 | random sorted | .01 | .00165773 | .00171394 | .0372879 | 4.38294e-8 | .000875521 | 9.48381e-9 |
+| 2,16 | .025 | Weyl | .01 | .10888928 | .11005657 | .0377300 | 1.21199e-6 | .00451805 | 7.35142e-8 |
+| 3,11 | .05 | Weyl | .01 | .78258549 | .79091976 | .0179273 | 6.25606e-5 | .000115310 | 1.54153e-7 |
+
+(In table headings |P| and |B/g| denote absolute values.) Coarse Weyl G factor=.0008771703, nonfactor=.011013487; fine factor=.0008943164. Factor's sqrt-index/random signed detunings -0.85058396/-1.83264006, coarse Weyl +.00782818 and +.02752237. The closest candidate on coarse grid had a detuning mismatch greater than 1/T; therefore it is explicitly not an equal-detuning control. The power/random controls preserve frequency span and first mode, but only one random spectrum executed. No statistical generalization.
+
+### Interpretation, limitation, manager handoff
+
+The full local conservative dynamics reproduce the weak-response factor channel as coupling decreases (complex errors 16.7%, 3.78%, .925% at successive halvings). The four-sign observable obeys B(-g)=-B(g) exactly for this model: ψ→-ψ together with g→-g leaves H invariant including g² quartic term, and swaps (u,v) with (-u,-v). Thus smooth dependence at fixed T gives B/g=P+O(g²), consistent with the measured error ratios, not a new arithmetic law. Refinement changes the factor amplitude by ~1.8%. At g=.01 the factor coherent response is enhanced versus matched-bandwidth controls, but the closest nonfactor's coherent amplitude is 7.32 times larger and total output occupation 53.5 times larger despite worse detuning. Overlap dominates the specific factor selection; weak-response kinematic bias alone does not guarantee actual factor-selective energy transfer. This is a counterexample to universal factor dominance in this finite model, not a decisive falsification of the physical RH hypothesis. It also is not a statistical replication of PSI2's all-output AUC. No physical calibration of offset, laboratory data, large-cutoff conclusion, prime statistics or zeta modes established. No substantial physical discovery requiring user notification.
+
+RESUME HERE: P1 OPEN. Next single action: test a physically specified offset mechanism (e.g. local conservative auxiliary pump field with independently calibrated eigenfrequency) that fixes the sum-frequency reference without inserting the Weyl constant. If no independent calibration is derivable, label this reference-dependent trap route conditional; no more generic finite response sweeps. For a direct audit of PSI3, execute nonfactor h=.025 at g=.01 with tighter tolerance, or compare phase-cycled result against actual measured detuning-matched controls at larger cutoff, without treating mismatched detuning as an intrinsic arithmetic effect. Manager should consolidate PSI2/PSI3 together; prior arithmetic, prior quantum graph report, BOARD ownership and protected workflows unchanged.
