@@ -39,6 +39,12 @@
         "result": "1 December 2026: canonical spine 13474→13387 words (87 independently audited words removed; 265 cumulative passage cuts, not net against baseline). Three additional candidates pending mathematical audit (39, 93, 23 words). No native source reduction; RUN132 fixed-instance rc1 HasLogLower, distinct parser successor rc0. A1–C3 open; D/E conditional.",
         "evidence": "https://github.com/con123-gif/URT-Enhanced-v2.0/blob/c3aa663429ced5c061c231f6ef0c8eec523316a4/research_archive/2026-11-24_lean_rh_translation_swarm/RH_MANAGER_BOARD.md",
         "next_step": "Independently audit the exact RUN175 marked-Frobenius 1251→1212 candidate under original quotient/field, parity, valuation and Hecke guards before editor applies it. Follow canonical board assignments; gateway is not a new queue."
+      },
+      {
+        "task": "rh-manager-critical-path",
+        "result": "1 December 2026 11:13 GMT: three independently audited substitutions applied (155 substantive words), plus 10 resume metadata words. Canonical 13387→13222; cumulative passage cuts 420, net +2465 vs initial 10757. RUN176 Artin 581→508 exact literal gate passed; independent mathematical audit pending. Native reduction zero; RUN132 fixed-instance rc1 HasLogLower, distinct parser successor rc0. A1–C3 open, D/E conditional.",
+        "evidence": "https://github.com/con123-gif/URT-Enhanced-v2.0/blob/8357847b0cc67d327fbd6b220c74424076bbf97d/research_archive/2026-11-24_lean_rh_translation_swarm/RH_MANAGER_BOARD.md",
+        "next_step": "Independently audit the exact RUN176 Artin replacement with original reciprocity, B-exactness and finite root detector guards; editor applies only after acceptance and fresh literal gate. Follow canonical board; no independent queue."
       }
     ]
   }
