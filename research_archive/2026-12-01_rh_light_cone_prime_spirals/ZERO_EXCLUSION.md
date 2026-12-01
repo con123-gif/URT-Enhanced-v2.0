@@ -662,3 +662,140 @@ for eta in [.1,.01,.001,.0001]:
 eta .1,.01,.001,.0001: ratios of measured gap to leading prediction .641017744,.944411347,.994113028,.999407799; ratios of weight to prediction .513655296,.924851848,.992051371,.999200517. kc=1.125. These are model validation, not an experimental physical observation or new arithmetic law.
 
 Status: internal analytic model with executed local numerical controls, audit pending; physical identification OPEN. No primes, log modes or RH critical-line behavior emerge here. This narrows which physical mechanisms can explain universal stability; it is not a general falsification of RH as physical law. No routine user notification per latest instruction. Manager can read this owned checkpoint. RESUME HERE: next action compare threshold detachment for independent baths with different edge density exponents (e.g. endpoint coupling to two-dimensional lattice or a derivative-coupled lead), holding calibrated bandwidth and low-frequency damping fixed; derive edge exponent dependence rather than fit an apparent half law. No old gates, schedules, other owners, protected workflows or arithmetic notes altered.
+
+
+## P-Z4 — 2026-12-01: matched-damping conservative baths have inequivalent edge universality classes
+
+Manager P-M4 handoff (BOARD blob 0518986a9902be448477ca10f61f3b86c1d25380); AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, own P-Z3 blob 45eec036e3f251e637c2d5628df2fcc18a557861 read. Previous P-Z3 commit 7bc954f771b7d5dd2966043d8841a62c13e1b9de inspected with actual patch. Full historical discussions not recovered anew; user corrections and archived evidence retained. No old queue, Cathedral gate, protected workflow or other lane edits. This is the physical-model experiment requested by manager, not a claim about RH.
+
+### Derivation before data
+
+Use the same zero-diagonal finite positive-bond Jacobi interior B of N sites with ||B||<Omega; couple its site 1 by hopping g to an infinite conservative bath. A physically specified family of bath chains has offdiagonal hopping b_n=(Omega/2)*sqrt[n(n+2lambda-1)/((n+lambda)(n+lambda-1))], n>=1, lambda=alpha+1/2, alpha>=0, and zero diagonal. This is the orthonormal Gegenbauer recurrence (NIST DLMF https://dlmf.nist.gov/18.9 and https://dlmf.nist.gov/18.7.E1); the endpoint spectral probability density is rho_alpha(e)=(1-(e/Omega)^2)^alpha/[Omega*B(1/2,alpha+1)] on [-Omega,Omega]. alpha=.5 gives exactly the uniform chain. Neither prime labels nor zeta amplitudes enter. The chains have common asymptotic hopping Omega/2 and common bandwidth 2Omega, but different end-region couplings; the family is deliberately controlled, not claimed to emerge spontaneously. Set g^2=Gamma*Omega*B(1/2,alpha+1)/pi so every bath at a given Gamma has precisely the same on-shell imaginary self-energy magnitude at the band centre, -Im Sigma(0+i0)=Gamma. This calibrates nominal on-shell damping only, not an assumed Markov decay rate. The real part at zero vanishes by symmetry. Omega,Gamma,g,B entries have angular-frequency units; the full bounded self-adjoint generator conserves norm and quadratic Hamiltonian (add a common carrier frequency if positive absolute frequencies are needed).
+
+For E=Omega(1+d), d>0, define I_alpha(d)=integral_{-1}^1 (1-x²)^alpha/(1+d-x) dx and J_alpha(d)=integral_{-1}^1 (1-x²)^alpha/(1+d-x)^2 dx. The bath self-energy is Sigma(E)=Gamma I_alpha(d)/pi. Define S(E)=1/[(E-B)^(-1)]_11, S_c=S(Omega)>0 and A=S'(Omega)>0; continued-fraction recursion gives S' positive. Indeed if v=(E-B)^(-1)e1 / [(E-B)^(-1)]_11 then v1=1 and S'=||v||². The pole equation is S(E)=Sigma(E). S increases strictly and Sigma decreases strictly outside the band, so exactly one positive pole exists iff Sigma(Omega+)>S_c. Its negative partner follows from chiral symmetry. Its local site-1 spectral atom is w=1/[S'(E)+Gamma J_alpha(d)/(pi Omega)] by normalization of the interior and continuum components. No embedded atom in the open band: rho_alpha(E)>0 forces divergent squared norm of the continuum component for any nonzero v1, and v1=0 would imply zero interior by irreducibility. At the edge the continuum norm is finite exactly for alpha>1. Thus at the critical coupling alpha>1 has an edge atom, whereas alpha<=1 has none. The strict pole-count test refers only to outside-band poles.
+
+For alpha>0, symmetry gives I_alpha(0)=B(1/2,alpha), Gamma_c=pi*S_c/B(1/2,alpha). Set r=Gamma/Gamma_c-1>0. The exact scalar balance is
+
+ S_c*r = S(Omega(1+d))-S_c + (Gamma/pi)[I_alpha(0)-I_alpha(d)].
+
+For 0<alpha<1, substituting y=1-x=d*u into the loss integral d*integral_0^2 [y(2-y)]^alpha/[y(y+d)]dy, dominated convergence with u^(alpha-1)/(1+u) gives I(0)-I(d)~2^alpha*pi*d^alpha/sin(pi alpha). The derivative integral similarly gives J(d)~alpha*2^alpha*pi*d^(alpha-1)/sin(pi alpha), via the beta integral; not obtained by unjustified differentiation of an asymptotic. Therefore with D=Gamma_c*2^alpha/sin(pi alpha),
+
+ d~(S_c*r/D)^(1/alpha),  w~Omega*d^(1-alpha)/(alpha*D).
+
+For alpha=1, direct endpoint integration gives I(0)-I(d)~2d log(1/d), J(d)~2log(1/d). With D=2Gamma_c/pi: d log(1/d)~S_c*r/D and w~Omega/[D log(1/d)]. At alpha>1, dominated convergence gives J0=J(0)=4^alpha*B(alpha-1,alpha+1)/2; with L=Omega*A+Gamma_c*J0/pi, d~S_c*r/L and w->Omega/L>0. The latter is also the exact critical-edge atom weight. For alpha=0, I(d)=log((2+d)/d) diverges at d=0, so every Gamma>0 traps a pair; as Gamma->0, d~2exp(-pi*S_c/Gamma), w~pi*Omega*d/Gamma (substitution into the pole equation; d/Gamma->0). These different exponents and edge-atom classes persist despite fixed bandwidth, norm/energy conservation and calibrated centre damping. In particular quadratic detachment is a property of alpha=.5, not a universal law.
+
+A directly falsifiable observable is the long-time Cesaro mean of site-1 return power. By Wiener's theorem for finite spectral measures it is the sum of squared atom weights, hence 2w² for one bound pair (including critical edge pair if alpha>1), zero in the absence of atoms. This does not require a pointwise decay assumption or an absolutely continuous proof. Independently calibrate hopping rates and Gamma by linear spectroscopy, then sweep Gamma through Gamma_c and measure return alongside the resolved lines. A finite observation plateau need not equal the Cesaro limit. This is a discriminating physical prediction for the engineered chains, not evidence of a universal arithmetic law.
+
+### Executed numerical certificate
+
+Local CPU: OPENBLAS_NUM_THREADS=1 python /tmp/pz4.py and /tmp/pz4return.py, exit 0 both. N=8, Omega=2; uniform interior and fixed random bonds in [.9,1.1], RMS normalized to 1, seed 20261201. The random interior is a generic control, not a named Cathedral operator. Five bath edge exponents 0,.25,.5,1,2; Gamma=1.5 for all ten matched cases. Independent finite Jacobi diagonalization uses lengths 1024,2048; high precision hypergeometric evaluation of I,J and log-gap bisection solves the infinite model. For near-edge exponents, 60-digit arithmetic is necessary (alpha=.25 gap below double precision at r=.0001); tiny gaps are not independently verified by finite diagonalization. Exact reproducible code from executed pz4.py:
+
+```python
+import numpy as np
+import mpmath as m
+from scipy.linalg import eigh_tridiagonal, eigvalsh
+m.mp.dps=60
+N=8; Om=m.mpf(2); rng=np.random.default_rng(20261201)
+c=rng.uniform(.9,1.1,N-1); c/=np.sqrt(np.mean(c*c))
+profiles={'uniform':np.ones(N-1),'random':c}
+def req(E,c):
+    S=E; A=m.mpf(1)
+    for b in c[::-1]:
+        A,S=1+b*b*A/S**2,E-b*b/S
+    return S,A
+def ints(a,d):
+    z=2/(d+2); b=m.beta(a+1,a+1)
+    I=2*4**a*b/(d+2)*m.hyp2f1(1,a+1,2*a+2,z)
+    J=2*4**a*b/(d+2)**2*m.hyp2f1(2,a+1,2*a+2,z)
+    return I,J
+def solve(a,G,c):
+    Sc,_=req(Om,c)
+    if a>0 and G*m.beta(m.mpf('.5'),a)/m.pi<=Sc: return None
+    def f(q):
+        d=m.exp(q); return req(Om*(1+d),c)[0]-G/m.pi*ints(a,d)[0]
+    lo=m.mpf(-120); hi=m.mpf(4)
+    assert f(lo)<0 and f(hi)>0
+    for _ in range(110):
+        q=(lo+hi)/2
+        if f(q)>0: hi=q
+        else: lo=q
+    d=m.exp((lo+hi)/2); E=Om*(1+d)
+    w=1/(req(E,c)[1]+G/(m.pi*Om)*ints(a,d)[1]); return d,w
+def finite(a,G,c,L):
+    af=float(a); lam=af+.5; n=np.arange(1,L,dtype=float)
+    b=float(Om)/2*np.sqrt(n*(n+2*lam-1)/((n+lam)*(n+lam-1)))
+    g=np.sqrt(float(G*Om*m.beta(m.mpf('.5'),a+1)/m.pi))
+    vals,vec=eigh_tridiagonal(np.zeros(N+L),np.r_[np.array(c[::-1],float),g,b],select='i',select_range=(N+L-1,N+L-1))
+    return vals[0],vec[N-1,0]**2
+for name,c0 in profiles.items():
+    c=list(map(lambda x:m.mpf(float(x)),c0)); Sc,A=req(Om,c)
+    assert eigvalsh(np.diag(c0,1)+np.diag(c0,-1))[-1]<float(Om)
+    print('profile',name,'Sc',float(Sc),'A',float(A))
+    for av in [0,.25,.5,1,2]:
+        a=m.mpf(av); G=m.mpf('1.5'); result=solve(a,G,c)
+        Gc=m.pi*Sc/m.beta(m.mpf('.5'),a) if a else m.mpf(0)
+        if result is not None:
+            d,w=result; E=float(Om*(1+d)); z=float(w)
+            e1,w1=finite(a,G,c,1024); e2,w2=finite(a,G,c,2048)
+            assert abs(e2-E)<2e-8 and abs(w2-z)<2e-7
+            print('matched',av,float(Gc),float(d),z,abs(e2-E),abs(w2-z),abs(e2-e1),abs(w2-w1))
+        else:
+            e1,w1=finite(a,G,c,1024);e2,w2=finite(a,G,c,2048)
+            assert e1<2 and e2<2
+            print('matched',av,float(Gc),'no pole',e2,w2)
+        if a==0: continue
+        for rv in ['.01','.001','.0001']:
+            r=m.mpf(rv); G=Gc*(1+r); d,w=solve(a,G,c)
+            if a<1:
+                D=Gc*2**a/m.sin(m.pi*a)
+                dp=(Sc*r/D)**(1/a); wp=Om/(a*D)*dp**(1-a)
+                ratio=(d/dp,w/wp)
+            elif a==1:
+                D=2*Gc/m.pi
+                ratio=(D*d*m.log(1/d)/(Sc*r),w*D*m.log(1/d)/Om)
+            else:
+                J0=2*4**a*m.beta(a-1,a+1)/4
+                L=Om*A+Gc/m.pi*J0
+                ratio=(d*L/(Sc*r),w*L/Om)
+            print('edge',av,rv,'d',m.nstr(d,8),'w',m.nstr(w,8),'ratios',*[float(v) for v in ratio])
+```
+
+Ten matched cases, all assertions passed. Thresholds (alpha ascending): uniform 0,.6739538820,1.125,1.767145868,2.650718801; random 0,.6548787120,1.093158702,1.717129674,2.575694511. At Gamma=1.5 the first three have bound pairs and the last two have none in both interiors. Uniform positive d=.08733562077,.04695079411,.01914380727 and site-1 weights .228580901,.204236870,.175463631; random d=.09253322057,.05133739346,.02257545839 and weights .239619716,.217571866,.191361678. Largest matched-case pole energy discrepancy vs finite L=2048: 4.45e-16; largest weight discrepancy 1.95e-16. These are measured floating-point differences, not interval bounds.
+
+At r=.0001, uniform d,w and predicted-leading-term ratios (for alpha=1 use implicit log-law ratios, not pure-power ratios):
+```
+.25  9.7012049e-17 6.8986346e-12   .99960010 .99960010
+.5   4.9966691e-9  .00017761793   .99933383 .99910086
+1    5.7374668e-6  .10820971      .69242577 .73458458
+2    1.3044713e-5  .23193285      1.00009470 1.00021040
+```
+The log case approaches its law slowly: r=.01,.001,.0001 first ratios .5691,.6418,.6924 and second .6205,.6878,.7346. Do not claim close quantitative leading-term agreement in that case. Random control at r=.0001 gives respective ratio pairs .99960010/.99960010, .99934950/.99912436, .69854822/.74151440, 1.00009292/1.00020716. These 24 near-threshold solves check asymptotic trends only.
+
+Independent actual return evolution (finite conservative chains L=768,1024, t=0:.2:100); code executed as pz4return.py:
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import beta
+N=8; Om=2.; G=1.5; t=np.linspace(0,100,501)
+rng=np.random.default_rng(20261201); c=rng.uniform(.9,1.1,N-1); c/=np.sqrt(np.mean(c*c))
+for name,c in [('uniform',np.ones(N-1)),('random',c)]:
+ for a in [0,.25,.5,1,2]:
+  def run(L):
+   lam=a+.5;n=np.arange(1,L,dtype=float);b=Om/2*np.sqrt(n*(n+2*lam-1)/((n+lam)*(n+lam-1)))
+   g=np.sqrt(G*Om*beta(.5,a+1)/np.pi)
+   E,V=eigh_tridiagonal(np.zeros(N+L),np.r_[c[::-1],g,b]); w=V[N-1]**2
+   assert abs(w.sum()-1)<1e-12 and abs(np.dot(w,E))<1e-12
+   return np.cos(t[:,None]*E)@w, np.sum(w[abs(E)>Om+1e-8]**2)
+  A,M=run(768); B,M2=run(1024); err=max(abs(A-B));assert err<1e-10 and abs(M-M2)<1e-10
+  print(name,a,'late mean',np.mean(B[t>=50]**2),'atom mean',M2,'resolution err',err)
+```
+Measured late time power / atom-only mean, alpha ascending:
+```
+uniform .1052037954/.1044984566 .0821620445/.0834253983 .0609750514/.0615749713 .0200818400/0 .0192793738/0
+random  .1150375675/.1148352166 .0939047949/.0946750335 .0741993999/.0732385837 .0251421984/0 .0236347674/0
+```
+Maximum amplitude difference across length controls 2.05e-14; normalization and first-moment assertions passed. A finite-time plateau around 0.02 occurs even without any asymptotic trapped component.
+
+Status: analytic internal model and executed local computational certificate; independent audit pending. No laboratory or CI execution, no novelty claim for edge critical phenomena, no prime statistics or zeta modes obtained. Scoped negative result: a universal trapping threshold or exponent does not follow from passivity, bandwidth and matched centre damping. It is not a decisive falsification of the user's broader physical hypothesis. No routine user notification. Manager can consolidate this owned note.
+RESUME HERE: P1 OPEN. Next single action: test whether a separately generated scale hierarchy in the *bath* (not a prescribed spectral density) can select a robust edge exponent under bounded fabrication perturbations. Use a scale-recursive conservative chain or network and nonhierarchical controls, derive its impedance recursion from actual couplings, do not put log-prime spacings or RH into its generator; coordinate against tree-spectrum lane, restrict observable to port spectral measure and return. Preserve all prior arithmetic/physical evidence, gates, schedules and other owners.
