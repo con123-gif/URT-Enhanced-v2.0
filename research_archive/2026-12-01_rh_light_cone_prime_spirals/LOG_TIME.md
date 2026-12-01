@@ -4,7 +4,7 @@
 
 **Lane:** Logarithmic Time
 
-**Status:** analytic derivation L1–L8; independent audit pending; no numerical experiment, RH proof, physical identification, or novelty claim
+**Status:** analytic derivation L1–L9; independent audit pending; no numerical experiment, RH proof, physical identification, or novelty claim
 
 ## Intake and prior-work boundary
 
@@ -498,10 +498,83 @@ The same statement holds simultaneously for any fixed finite family of nonzero c
 
 This is stronger than the fixed-zero approximate-identity observation following (L8). Compact smoothing is asymptotically transparent to the zero-frequency spectrum: it improves convergence by rapidly damping coefficients on vertical lines, but it cannot delete more than \(O(R)\) of the \(\gg R\log R\) distinct modes below height \(R\). Therefore a finite-range local receiver cannot establish RH by annihilating the zero spectrum. It must control the signed amplitudes or use a genuinely nonlocal/infinite-channel mechanism. The latter sentence is a mathematical constraint on a possible physical model, not evidence that such a gauge or scattering law exists.
 
+## L9. The early-delay wedge from every late input shell is paid at the target rate
+
+Manager cycle M5 (BOARD.md blob 41975ae864700f5be8a52911d28f8192afbbc001) asks for an actual ordered early-delay/late-input block of the remaining projection (L30), distinct from the terminal block already treated in SPIRAL_INTERACTIONS S12. The current spiral input is blob 977d39e7e6f6fb3d4512d2588308c226fcbf7e66, and the integration ledger read here is OBLIGATIONS.md blob 8c0c5643de728703fae133331daff68475b7fde1. The adaptive scales in L7 pay such a block simultaneously for every late forcing shell.
+
+Retain the notation of L7: \(T\ge2\), \(L=2T\),
+\(\mu_j=dM|_{I_j}\),
+\(\delta_j=e^{-T-j-2}\), and
+\(m_{T,j}=b_{\delta_j}*\mu_j\). Thus
+\(m_T=\sum_jm_{T,j}\). Let \(\mathcal J_T\) be the shells meeting
+\([T,L]\). For each \(j\in\mathcal J_T\), truncate the receiver to the same microscopic delay as the input averaging,
+\[
+q_j(r)=h(r){\bf1}_{[0,\delta_j]}(r),
+\qquad
+F_{\mathrm{ed}}=\sum_{j\in\mathcal J_T}q_j*m_{T,j}.
+\tag{L35}
+\]
+This is an exact signed component of \(h*m_T\): it consists of late inputs whose receiver delay is at most \(\delta_j\). No atom or continuum term has been separated inside \(m_{T,j}\).
+
+The forcing variation on a unit shell obeys
+\[
+\|\mu_j\|_{\mathrm{TV}}
+\le \sum_{\log n\in I_j}(1-n^{-1})\Lambda(n)
+ +\int_{I_j}|1-e^u+g(u)|\,du
+\ll e^j.
+\tag{L36}
+\]
+Only the elementary Chebyshev upper bound
+\(\psi(e^{j+1})\ll e^j\) is used here. Since convolution with the positive probability box cannot increase total variation,
+\(\|m_{T,j}\|_1\le\|\mu_j\|_{\mathrm{TV}}\).
+
+For \(0\le r<\log2\), causality and the defining totient sum give
+\(h(r)=K(r)\). The square-root endpoint in \(K\) gives
+\(|h(r)|\le C\sqrt r\); hence
+\[
+\|q_j\|_2^2\le C\delta_j^2.
+\tag{L37}
+\]
+Young's inequality, (L36), and the exact choice of \(\delta_j\) now give the shell-uniform bound
+\[
+\|q_j*m_{T,j}\|_2
+\le \|q_j\|_2\|m_{T,j}\|_1
+\ll \delta_j e^j
+\ll e^{-T}.
+\tag{L38}
+\]
+The support of the \(j\)-th term lies in
+\([j-\delta_j/2,j+1+3\delta_j/2]\). These intervals have bounded overlap. Since there are \(O(T)\) late shells,
+\[
+\boxed{
+\|F_{\mathrm{ed}}\|_2^2\ll T e^{-2T},
+\qquad
+\int_T^{2T}\left|\frac{F_{\mathrm{ed}}(u)}u\right|^2du
+\ll \frac{e^{-2T}}T.
+}
+\tag{L39}
+\]
+
+This block can be removed from the *complete* averaged output without losing its interference. Put
+\(G_T(u)=(h*m_T)(u)/u\) on \([T,2T]\). Equation (L29) and
+\(\|h\|_2^2=1/2\) imply \(\|G_T\|_{L^2[T,2T]}\ll1\). Therefore, with
+\(N_T=F_{\mathrm{ed}}/u\),
+\[
+\left|
+\|G_T\|_{L^2[T,2T]}^2-
+\|G_T-N_T\|_{L^2[T,2T]}^2
+\right|
+\le2\|G_T\|_2\|N_T\|_2+\|N_T\|_2^2
+\ll \frac{e^{-T}}{\sqrt T}
+\ll e^{-T}.
+\tag{L40}
+\]
+Thus both the diagonal energy of the entire early-delay wedge and its cross term with every other ordered forcing contribution are paid at the no-\(\epsilon\) target rate. This is not a bound on the complementary delays \(r>\delta_j\): they contain essentially all of the unresolved coherent response. The proof uses no zero-free shift, random phase, prime-pair estimate, or physical scattering premise. It advances L30 by removing one root-reachable block rather than replacing the remaining cancellation by a norm criterion.
+
 ## Result and remaining obstruction
 
-**Result:** L1–L8 establish the exact prime-side transform, the correct convergence convention for the raw explicit formula, an absolutely convergent smoothed zero expansion, a transform-pole theorem showing that cancellation cannot conceal an off-line zero from a smaller exponential or weighted-\(L^2\) bound, the exact two-commutator formula, the critical-scale estimate (L28) for their full adaptive signed recombination, and the finite-local-filter rigidity theorem (L34).
+**Result:** L1–L9 establish the exact prime-side transform, the correct convergence convention for the raw explicit formula, an absolutely convergent smoothed zero expansion, a transform-pole theorem showing that cancellation cannot conceal an off-line zero from a smaller exponential or weighted-\(L^2\) bound, the exact two-commutator formula, the critical-scale estimate (L28) for their full adaptive signed recombination, the finite-local-filter rigidity theorem (L34), and the target-rate removal (L39)–(L40) of the early-delay wedge from every late input shell.
 
 **Not established:** no such smaller bound was proved. The known unconditional PNT remainders stop at exponential type \(1/2\). No gauge/scattering interpretation, golden spiral, light-cone physics, or finite numerical fit supplies the missing estimate.
 
-**RESUME HERE:** the adaptive smoothing error is paid by (L28). Work only on the remaining averaged output (L30): decompose its late-window projection into ordered forcing shells while retaining the phase of \(H\), and bound one nontrivial cross-shell block or exhibit its exact coherent obstruction. Do not re-estimate the commutators separately. Request independent audit of L6–L7 and S8–S10 before manuscript integration.
+**RESUME HERE:** the adaptive smoothing error is paid by (L28), and the microscopic early-delay/late-input wedge, including its interference with the complement, is paid by (L40). Work only on the complementary delays \(r>\delta_j\) in (L30), retaining the phase of \(H\). The next distinct target is a nonadjacent ordered shell pair or a growing collection of intermediate delays; do not re-estimate the commutators, the terminal strip, or the wedge removed here. Request independent audit of L6–L9 and S8–S17 before manuscript integration.
