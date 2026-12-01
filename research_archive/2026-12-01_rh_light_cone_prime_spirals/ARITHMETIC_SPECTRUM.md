@@ -498,3 +498,125 @@ No CI or Lean executed. No claim of numerical confirmation of asymptotic.
 
 ## RESUME HERE — A8
 G1 OPEN. A8.1–3 derive the exact full square-root split and all fixed-order logarithmic expansion of both actual V sectors; A8.4 identifies the generating function of the coefficients and the shifted zero poles. Request independent audit, in particular uniform Abel bound for Dx<m<=xY/P and the residue cancellation at s=-1. Next single action: inspect the signed error after prime-measure replacement in A8.2 jointly with the all-small-prime contribution, seeking a genuine fixed-exponential-scale bound or a specific obstruction. Do not chase more fixed logarithmic coefficients, treat the formal Borel transform as summable without proof, or duplicate U7's two-large-prime task. No changes to prior project, peer files, gates, workflows or schedules.
+
+
+## P-AS1 — 2026-12-01: autonomous two-spin chaos versus zeta local spectral statistics
+
+Status OPEN: executed physical-model diagnostic, independent audit pending. Physics-first user correction supersedes A8's mathematical next step; A1–A8 preserved verbatim. Preflight AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol read, BOARD cb3bdd4483349350bda917e54c671865cfdcf591 latest P1 handoff, peer SPIRAL_COMPUTATION 7e1cdf4c6cf2e132b92e1f756a7e8aae53429089 (graded string half exponent without primes). No claim of novelty; older raw conversation receipts not retrieved. Manager: this is the requested independent spectral discriminant; ordinary chaotic dynamics produce a zeta-like mean ratio without generating arithmetic, so do not treat local repulsion as sufficient evidence for P1. No user notification warranted.
+
+### Hypothesis and frozen experiment
+
+Can an independently specified conservative oscillator-like Hamiltonian generate zeta-like spectral correlations without any prime or zeta parameters? Use a pair of classical unit macrospins u,v, with anisotropic bilinear exchange, generic nonparallel local fields, and no driving or damping. Dimensionless h=a.u+sqrt(2)b.v+g u.A v, with a=(1,2,3)/sqrt(14), b=(2,-3,1)/sqrt(14), A=diag(1,2,4)/4. These simple constants are illustrative, not a fit to physical data or an asserted universal law. Quantum Hamiltonian H_phys=E0*j*h(J1/j,J2/j) with J dimensionless spin-j generators and time tau=E0*t_phys/hbar. E0 is an arbitrary energy unit, not fixed from arithmetic. Classical equations du/dtau=(a+gAv) cross u and dv/dtau=(sqrt(2)b+gAu) cross v imply both spin lengths and energy h conserved exactly. Quantum H is Hermitian and autonomous, so norm and energy are exactly conserved. No prime lengths, arithmetic amplitudes, zeta ordinates, random phases or half thresholds enter the generator.
+
+Before comparison froze g=0,1,3; j=8,12,16; central 60 percent of energy levels; adjacent gap ratio r_i=min(d_i,d_(i+1))/max(d_i,d_(i+1)) and fraction r_i<0.2. These are local, approximately unfolding-insensitive diagnostics, not full pair correlation. Classical tangent test: four fixed initial seeds, integrate to tau=100, renormalize tangent every unit time, record energy and length errors. Controls: Poisson spacings, deterministic n^2 power-law spectrum, independent Gaussian orthogonal and unitary ensembles, 32 samples of 128 levels (central 128 of 256 for matrices), fixed seed. Only after model calculations compute first 128 zeta zero ordinates with mpmath and check smooth Riemann-von Mangoldt unfolding. This target is small, not an asymptotic or RH test. Context for generic chaotic spectral statistics: Haake, Sommers, Weber, J Phys A 32 (1999), DOI 10.1088/0305-4470/32/40/301, a Floquet rather than autonomous-spin example.
+
+### Executed code (local Python, NumPy/SciPy/mpmath; no CI)
+
+Run with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python arithmetic_spin_dimer.py. The following is the actual executed source; 2j in the spin-matrix denominator is Python's imaginary literal (2*i), not twice the spin index.
+
+```python
+"""Independent autonomous spin dimer; no arithmetic in the generator."""
+import numpy as np
+from scipy.linalg import eigvalsh
+from scipy.integrate import solve_ivp
+import mpmath as mp
+from time import perf_counter
+# Frozen prior to any target calculation; unitless field and exchange units.
+a=np.array([1.,2.,3.])/np.sqrt(14)
+b=np.array([2.,-3.,1.])/np.sqrt(14)
+A=np.diag([1.,2.,4.])/4
+
+def spin(j):
+    m=np.arange(-j,j+1); P=np.diag(np.sqrt(j*(j+1)-m[:-1]*(m[:-1]+1)),k=-1)
+    return np.array([(P+P.T)/2,(P-P.T)/(2j),np.diag(m)])/j
+
+def levels(j,g):
+    S=spin(j); I=np.eye(2*j+1)
+    H=sum(a[k]*np.kron(S[k],I)+b[k]*np.kron(I,S[k]) for k in range(3))
+    # unequal local field scales avoid equal-frequency degeneracy at g=0
+    H+= (np.sqrt(2)-1)*sum(b[k]*np.kron(I,S[k]) for k in range(3))
+    H+=g*sum(A[k,k]*np.kron(S[k],S[k]) for k in range(3))
+    assert np.max(abs(H-H.conj().T))<1e-13
+    ev=eigvalsh(H,check_finite=False)
+    return ev[len(ev)//5:-len(ev)//5]
+
+def ratio(ev):
+    d=np.diff(np.sort(ev)); r=np.minimum(d[1:],d[:-1])/np.maximum(d[1:],d[:-1]); return np.array([r.mean(),(r<.2).mean()])
+
+def energy(y,g):
+    u,v=y[:3],y[3:]; return a@u+np.sqrt(2)*b@v+g*u@A@v
+
+def rhs(t,y,g):
+    u,v=y[:3],y[3:]; return np.r_[np.cross(a+g*A@v,u),np.cross(np.sqrt(2)*b+g*A@u,v)]
+
+def tangent(t,Y,g):
+    u,v,du,dv=Y.reshape(4,3); f=a+g*A@v; h=np.sqrt(2)*b+g*A@u
+    return np.r_[np.cross(f,u),np.cross(h,v),np.cross(f,du)+np.cross(g*A@dv,u),np.cross(h,dv)+np.cross(g*A@du,v)]
+
+def classical(g,seed,rtol=1e-9):
+    rng=np.random.default_rng(seed); y=rng.normal(size=(2,3)); y/=np.linalg.norm(y,axis=1)[:,None]; y=y.ravel(); E=energy(y,g); d=rng.normal(size=(2,3)); d-=np.sum(d*y.reshape(2,3),axis=1)[:,None]*y.reshape(2,3); d=d.ravel()/np.linalg.norm(d)
+    drift=normerr=0.; accum=0.; total=100
+    for n in range(total):
+        sol=solve_ivp(tangent,(0,1),np.r_[y,d],args=(g,),rtol=rtol,atol=rtol/100,method='DOP853'); assert sol.success
+        y,d=sol.y[:6,-1],sol.y[6:,-1]; dn=np.linalg.norm(d); accum+=np.log(dn);d/=dn
+        drift=max(drift,abs(energy(y,g)-E));normerr=max(normerr,np.max(abs(np.linalg.norm(y.reshape(2,3),axis=1)-1)))
+    return [accum/total,drift,normerr,E]
+
+if __name__=='__main__':
+    for j in (8,12,16):
+        for g in (0,1,3):
+            ev=levels(j,g); print('dimer',j,g,len(ev),*ratio(ev),flush=True)
+    for g in (0,1,3):
+        print('classical',g,[classical(g,seed) for seed in (10,11,12,13)],flush=True)
+    print('refine',classical(3,10,1e-11),flush=True)
+    # All controls and targets evaluated after model spectra. No parameter changes.
+    rng=np.random.default_rng(61201); n=128
+    for typ in ('poisson','power2','GOE','GUE'):
+        vals=[]
+        for k in range(32):
+            if typ=='poisson': ev=np.cumsum(rng.exponential(size=n))
+            elif typ=='power2': ev=np.arange(1,n+1.)**2
+            else:
+                x=rng.normal(size=(n*2,n*2)); x=x+1j*rng.normal(size=x.shape) if typ=='GUE' else x
+                ev=eigvalsh((x+x.conj().T)/2)[n//2:3*n//2]
+            vals.append(ratio(ev))
+        print('null',typ,'mean',np.mean(vals,axis=0),'sd',np.std(vals,axis=0,ddof=1),flush=True)
+    mp.mp.dps=18
+    zz=np.array([float(mp.im(mp.zetazero(k))) for k in range(1,n+1)])
+    print('zeta first',n,*ratio(zz),flush=True)
+    # Smooth asymptotic mean counting function; no fitted unfolding.
+    u=zz/(2*np.pi); print('zeta unfolded',n,*ratio(u*(np.log(u)-1)),flush=True)
+```
+
+### Actual numerical receipts, local process exit 0
+
+Dimer rows: j,g,retained levels,mean ratio,fraction below 0.2.
+
+```
+8 0 174 0.7071067811865566 0.0
+8 1 174 0.4387999934846961 0.21511627906976744
+8 3 174 0.5949242934414102 0.06395348837209303
+12 0 375 0.6639187730504025 0.0
+12 1 375 0.48634560067933175 0.19302949061662197
+12 3 375 0.5779404174051997 0.029490616621983913
+16 0 654 0.6037855536908334 0.0
+16 1 654 0.44102528218007786 0.25
+16 3 654 0.594606814480165 0.03987730061349693
+```
+
+Classical finite-time tangent exponents for seeds 10,11,12,13 (rounded):
+g=0: -2.16e-11, -3.28e-12, -4.54e-12, -3.01e-12.
+g=1: .02808543, .05702953, .02097388, .00285689.
+g=3: .26547856, .26769390, .20341998, .23454430.
+Across all 12 trajectories maximum observed absolute energy error 1.87055e-9, maximum spin norm error 2.01198e-9. Refine g=3 seed 10 at rtol=1e-11: exponent .25581635 (finite-time statistic differs by .00966; chaotic path need not converge pointwise), energy error 5.85638e-12, spin norm error 4.29102e-12. These are numerical evidence of stretching for sampled trajectories, not a proof of ergodicity or all-energy chaos.
+
+Controls: (mean r, fraction below .2), sample standard deviation in parentheses:
+Poisson (.38687939,.32738095), SD (.03233797,.05601086).
+Power2 (.96707241,0), SD essentially zero (deterministic repeated control).
+GOE (.52323138,.11607143), SD (.03028756,.03881541).
+GUE (.60087496,.04563492), SD (.02418498,.02104635).
+Zeta first 128 (.6107768488745322,0); smooth unfolded (.6115444771620178,0). No assertion that the first 128 have asymptotic distribution or that any zeros off the line are ruled out. The sample zero small-gap fraction differs from dimer g=3 and GUE average; do not treat mean agreement alone as full spectral agreement. The separable dimer at j=16 already happens to match mean r closely, but has a distinct spacing mechanism and size dependence. The g=3 results resemble generic unitary-class level repulsion, which is expected from chaotic spectra; no proof of its exact symmetry class or claim of a zeta-specific correlation. Control SD is not a formal p-value since sample lengths differ and gaps are dependent. Hermiticity checks executed; no CI, no experimental hardware data.
+
+### Physical interpretation and RESUME HERE
+
+The conservative exchange model displays a change from near-zero to positive sampled tangent-growth rates and a corresponding change in local spectral statistics, without encoding any arithmetic. Mean ratio alone is demonstrably non-identifying: both an integrable and a stretching autonomous system yield values near the finite zeta sample. This is an informative negative control but not a substantial new physical discovery or decisive falsification of the general hypothesis. It does not produce the logarithmic prime spectrum, zeta frequencies in absolute units, or an RH critical energy law. The next test should go beyond universality: predeclare an arithmetic-specific long-range Fourier statistic (fixed prime-log frequencies and their repetitions on independently generated, smooth-density-removed spectra), with surrogate spectra preserving level repulsion and density. Require out-of-sample scaling and a physical time calibration independent of the zeta target; no fit of a frequency scale or cherry-picked peaks. P1 OPEN. Manager handoff via this owned note; BOARD and all other owners untouched. Previous arithmetic research, schedules, workflows and physical gates unchanged.
