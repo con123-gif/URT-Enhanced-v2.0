@@ -878,3 +878,434 @@ refined g3 .25 (.08382,.32359,.29825); refined g3 .5 (.01559,.91033,.93372).
 At g3, refined radius .5 regular null 5–95% [.260911,.298911], jitter [.260723,.297096]. At radius .25 refined regular [.219052,.317407], jitter [.218421,.314892]. All conservation and interpolation-offset assertions executed. g0 tight-radius apparent high score is one repeated trajectory and is not exceptional against nulls. At g3 radius .5 the refined arithmetic score is below both stratified control means; at .25 modest excess is not exceptional. Randomization ranks describe comparison conditional on fixed simulated trajectories and target-generating controls, not an independent-sample p-value. Quadratic interpolation of a max of two smooth functions is only an approximation near a cusp; sample minima can miss short events. Chaotic trajectory divergence under refinement is expected. Numerical conservation is not a rigorous uniform convergence bound. No lab data, absolute physical identification of E0, universal impossibility result or RH proof.
 
 RESUME HERE: manager P-M4 retirement criterion met for the tested dimer mechanism: four diagnostics P-AS1–4 failed to establish arithmetic-specific selectivity after matched controls. Retain all receipts; do not spend more cycles on the dimer unless a new physical symmetry independently predicts arithmetic. P1 OPEN. Next distinct candidate for this lane: conservative collision cascade of independent elastic resonators, whose travel times multiply through repeated geometric dilation; derive the physically generated time distribution and phase spectrum from measured/model constitutive parameters before prime comparison, and use matched regular and smooth controls. Do not encode a log-prime spectrum by construction or duplicate tree/trap geometry lanes. Manager handoff via this note, no board edits. No notification warranted for this scoped negative test.
+
+
+## P-AS5 — 2026-12-01 23:32 UTC cycle: independently generated logarithmic arrival times from elastic inertia taper; causal cutoff
+
+Status: OPEN for physical/arithmetic identification; exact scoped classical model derivation, independent audit pending. Preflight AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD P-M5 blob 3520c09cd7f586845a98c8ce035ad5ca864e4c39, owned P-AS1–4, LOG_TIME L14 and SCATTERING PS3 inspected. Dimer retired, no competing tree or chiral mediator investigation. Current user physics-first directive controls. Prior full raw conversation receipts not recovered beyond current context and repository ledger. No old gates, workflows, registry, board or schedules changed.
+
+Hypothesis: a conservative mechanical collision front through a geometrically tapered inertia profile can generate logarithmic physical arrival times without a log Hamiltonian or an arithmetic list. Consider equal-length, same-density cylindrical sliders with radii r_n=r_1/n (chosen reciprocal geometric taper, not derived from fundamental physics); their masses are m_n=m_1/n^2. Idealized frictionless 1D point impacts with initial equal clear gap d>0, all initially at rest except the first with velocity v0>0. Units m1, d, v0 and time d/v0; no fit to primes. Model is Newtonian, with special-relativistic elastic collision control below. Hard-point impacts are exact for this idealization, not exact for Hertzian finite-duration contacts. Relevant prior literature on tapered granular chains: Harbola et al., Phys Rev E 80 031303 (2009), https://doi.org/10.1103/PhysRevE.80.031303 ; Machado et al., Granular Matter 15 735–746 (2013), https://arxiv.org/abs/1307.1191 . These report binary collision approximations and limitations for Hertz contacts. No claim of literature novelty.
+
+**Exact scoped derivation.** Let u_n denote the incoming front speed divided by v0, tau_n the first arrival at particle n in units d/v0. Newtonian momentum and kinetic energy conservation give
+u_(n+1)=A_n u_n, A_n=2(n+1)^2/[n^2+(n+1)^2],
+postcollision speed w_n=B_n u_n, B_n=(2n+1)/[n^2+(n+1)^2].
+The target initially stationary; no recollision premise needed for this specific taper: w_(n+1)/w_n = 2(n+1)^2(2n+3)/[(2n+1)(2n^2+6n+5)] = 1+1/[(2n+1)(2n^2+6n+5)] >1. At every impact the transmitted front is faster than the residual w_n. Induction: already processed particles have increasing residual velocities, no processed pair reencounters before next impact, and at the next impact the new residual exceeds the previous residual. Thus the complete classical collision history through arrival n consists of exactly n-1 adjacent binary collisions; tau_(n+1)-tau_n=1/u_n with u_1=1,tau_1=0. Equal clear gaps for the slider picture can be realized by equal-length sliders of different radius; instantaneous hard-impact assumption remains explicit.
+
+Rewrite
+u_n/n = product_(k=1)^(n-1) sech(log(1+1/k)).
+The infinite product is strictly positive because log cosh(log(1+1/k))=O(k^-2). Its limit C=Gamma(3/2+i/2) Gamma(3/2-i/2)=pi/[2 cosh(pi/2)]; derive by factoring k^2+k+1/2=(k+1/2+i/2)(k+1/2-i/2) and applying Gamma recurrence and ratio asymptotics. Reflection and recurrence give the stated real constant. Tail expansion log(u_n/(Cn))=sum_(k>=n) log cosh(log(1+1/k))=1/(2n)+O(n^-2). Hence
+1/u_n=(1/C)(1/n-1/(2n^2)+O(n^-3)).
+Subtract the identical first two terms of log(1+1/n)/C and sum the absolutely convergent O(n^-3) differences:
+**C tau_n = log n + b + O(n^-2)**, b fixed by the dynamics, not fitted.
+The independently predicted time to double the front index is log(2)/C in dimensionless units. Energy fraction in the front tends to C^2, and collision impulse into the next stationary particle J_n/(m1 v0)=m_(n+1)u_(n+1)/m1 ~ C/(n+1). Since delta tau_n~1/(Cn), the impulse train has asymptotically constant coarse-grained impulse per unit dimensionless time, C^2, not a demonstrated prime-specific wave source. The clock generates ALL integer logs, not primes selectively.
+
+Generic first-pass mass taper m_n/m1=n^-alpha gives u_n=n^(alpha/2) product sech((alpha/2)log(1+1/k)), positive product limit for any fixed alpha. Consequently the first-pass model gives power-law time for alpha<2, logarithmic time at alpha=2, finite limiting time for alpha>2. Do not assert absence of rear collisions for other powers; event simulation checks finite controls independently. The log law is a marginal balance of declining inertia and equal travel distances, not a universal constant. For a relativistic causal control, use rapidities y_i=atanh(v_i/c) and COM Y=.5 log[(m_i exp(y_i)+m_j exp(y_j))/(m_i exp(-y_i)+m_j exp(-y_j))], outgoing rapidities 2Y-y_i and 2Y-y_j. Exact special-relativistic energy and momentum conserved; numerical kinetic energy uses 2mc^2 sinh^2(y/2) to avoid rest-energy subtraction. For any finite signal speed c, tau_n>=(n-1)/(c/v0) by successive traversals of the initially stationary gaps, incompatible with asymptotic log n regardless of recollisions. This is a causal obstruction to interpreting the unbounded Newtonian cascade as a universal clock on an indefinitely extended equally spaced chain. No universal no-go for different geometry. Physical prediction: a finite tapered slider chain in nonrelativistic regime has equal index-doubling flight times and a front energy fraction approaching C^2; alternative tapers change the scaling. Vary the taper while holding gap, density and initial speed fixed. Finite impact duration, friction, packing and finite speed must be calibrated before experiment; no claim of empirical realization.
+
+**Executed experiment.** Twice executed deterministic JavaScript in the local V8 compute environment; all event/conservation assertions returned normally. Full collision chronology (including rear events) for 256 particles, four powers and eight monotone randomly jittered taper profiles, plus three relativistic controls. Long exact classical cascade to 2^20 sites using proven one-pass recurrence. Prime labels are generated only after dynamics, with absolute residual from the common n=4096 reference, and impulse normalization from C. Compare 510 primes in [256,4096] against 512 random subsets and 512 generic regular subsets of identical counts per fixed dyadic bin. No random-phase axiom. These statistics test clock accuracy and impact strength, not exhaustive phase-spectrum correlations. The last regular-bin upper quantile is slightly below the observed impulse statistic, but random subsets bracket it, it is a smooth deterministic index effect, no independent significance inference. No zeta modes computed or claimed.
+
+Reproduction: save the following as a JS file, run with node (the executed environment was V8, not a Node/CI run).
+```javascript
+function experiment() {
+  const assert=(b,m)=>{if(!b)throw Error(m)};
+  const sum=a=>a.reduce((s,x)=>s+x,0);
+  let seed=20261201;
+  function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  const C=Math.PI/(2*Math.cosh(Math.PI/2));
+  function full(m,c=Infinity){
+    const n=m.length,x=Array.from({length:n},(_,j)=>j),v=new Array(n).fill(0),y=new Array(n).fill(0),arr=new Array(n).fill(NaN);
+    v[0]=1;arr[0]=0;if(isFinite(c))y[0]=Math.atanh(1/c);
+    function ep(){
+      if(!isFinite(c))return [sum(m.map((a,i)=>a*v[i]*v[i]/2)),sum(m.map((a,i)=>a*v[i]))];
+      return [sum(m.map((a,i)=>2*a*c*c*Math.sinh(y[i]/2)**2)),sum(m.map((a,i)=>a*c*Math.sinh(y[i])))];
+    }
+    const [e,p]=ep();let de=0,dp=0,t=0,events=0,front=0;
+    while(front<n-1){
+      let dt=Infinity,k=-1;
+      for(let i=0;i<n-1;i++){
+        const gap=x[i+1]-x[i];assert(gap>-1e-7,"overlap");
+        if(v[i]-v[i+1]>1e-12){const d=Math.max(0,gap)/(v[i]-v[i+1]);if(d<dt){dt=d;k=i}}
+      }
+      assert(k>=0&&events<200000,"no event or event budget");
+      t+=dt;for(let i=0;i<n;i++)x[i]+=v[i]*dt;
+      x[k+1]=x[k];
+      const a=m[k],b=m[k+1],u=v[k],w=v[k+1];
+      if(!isFinite(c)){
+        v[k]=((a-b)*u+2*b*w)/(a+b);
+        v[k+1]=(2*a*u+(b-a)*w)/(a+b);
+      } else {
+        const Y=.5*Math.log((a*Math.exp(y[k])+b*Math.exp(y[k+1]))/(a*Math.exp(-y[k])+b*Math.exp(-y[k+1])));
+        y[k]=2*Y-y[k];y[k+1]=2*Y-y[k+1];v[k]=c*Math.tanh(y[k]);v[k+1]=c*Math.tanh(y[k+1]);
+      }
+      if(k===front){front++;arr[front]=t}
+      const [ee,pp]=ep();de=Math.max(de,Math.abs(ee-e)/e);dp=Math.max(dp,Math.abs(pp-p)/p);events++;
+    }
+    assert(de<1e-8&&dp<1e-8,"conservation");
+    const doubling=[16,32,64,128,256].filter(j=>j<=n).map(j=>arr[j-1]-arr[j/2-1]);
+    return {events,de,dp,t,doubling,frontSpeed:v[n-1],arrival:arr};
+  }
+  function pass(m,c=Infinity){
+    const a=[0];let v=1,y=isFinite(c)?Math.atanh(1/c):0,t=0;
+    for(let i=0;i<m.length-1;i++){
+      t+=1/v;a.push(t);
+      if(isFinite(c)){y=Math.log((m[i]*Math.exp(y)+m[i+1])/(m[i]*Math.exp(-y)+m[i+1]));v=c*Math.tanh(y)}
+      else v*=2*m[i]/(m[i]+m[i+1]);
+    }
+    return {a,v};
+  }
+  const out={C,predictedDoubling:Math.log(2)/C,controls:[],long:[],rel:[],prime:null};
+  const N=256;
+  for(const alpha of [0,1,2,3]){
+    const m=Array.from({length:N},(_,i)=>(i+1)**(-alpha));
+    const r=full(m),q=pass(m);const err=Math.max(...r.arrival.map((t,i)=>Math.abs(t-q.a[i])));
+    if(alpha===2)assert(r.events===N-1&&err<1e-9,"binary cascade proof check");
+    delete r.arrival;out.controls.push({alpha,...r,firstPassError:err});
+  }
+  for(let j=0;j<8;j++){
+    const m=[1];for(let i=1;i<N;i++)m.push(m[i-1]*Math.exp(-(1+2*rand())*Math.log((i+1)/i)));
+    const r=full(m);delete r.arrival;out.controls.push({jitter:j,...r});
+  }
+  for(const n of [256,4096,65536,1048576]){
+    let v=1,t=0,half=0;
+    for(let i=1;i<n;i++){if(i===n/2)half=t;t+=1/v;v*=2*(i+1)**2/(i*i+(i+1)**2)}
+    out.long.push({n,vOverN:v/n,energyFraction:(v/n)**2,doubling:t-half,offset:C*t-Math.log(n)});
+  }
+  for(const c of [10,100,1000]){
+    const m=Array.from({length:N},(_,i)=>(i+1)**(-2));
+    const r=full(m,c),q=pass(m,c);const err=Math.max(...r.arrival.map((t,i)=>Math.abs(t-q.a[i])));
+    assert(r.t>=(N-1)/c,"causal bound");delete r.arrival;
+    out.rel.push({c,...r,firstPassError:err});
+  }
+  const K=4096,m=Array.from({length:K},(_,i)=>(i+1)**(-2)),q=pass(m);
+  let v=1;const res=[],imp=[];
+  for(let i=1;i<K;i++){v*=2*(i+1)**2/(i*i+(i+1)**2);res[i+1]=C*q.a[i]-Math.log(i+1);imp[i+1]=C? (i+1)*m[i]*v/C:0}
+  const isPrime=n=>{for(let j=2;j*j<=n;j++)if(n%j===0)return false;return n>=2};
+  const bins=[256,512,1024,2048,4097],P=[],B=[];
+  for(let k=0;k<bins.length-1;k++){
+    const b=Array.from({length:bins[k+1]-bins[k]},(_,i)=>bins[k]+i),p=b.filter(isPrime);P.push(...p);B.push({b,count:p.length});
+  }
+  const score=a=>[sum(a.map(n=>Math.abs(res[n]-res[K])))/a.length,sum(a.map(n=>imp[n]))/a.length];
+  const random=[],regular=[];
+  for(let r=0;r<512;r++){
+    const a=[],b=[];
+    for(const {b:bin,count} of B){
+      const q=bin.slice();
+      for(let i=0;i<count;i++){const j=i+Math.floor(rand()*(q.length-i));[q[i],q[j]]=[q[j],q[i]];a.push(q[i])}
+      const u=rand();for(let i=0;i<count;i++)b.push(bin[Math.floor((i+u)*bin.length/count)]);
+    }
+    random.push(score(a));regular.push(score(b));
+  }
+  const stats=a=>[0,1].map(i=>{const s=a.map(x=>x[i]).sort((a,b)=>a-b);return {mean:sum(s)/s.length,q05:s[25],q95:s[486]}});
+  out.prime={n:P.length,score:score(P),random:stats(random),regular:stats(regular)};
+  return out;
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Actual rerun receipt (JSON, numerical roundoff environment dependent):
+```json
+{
+  "C": 0.6260201656260738,
+  "predictedDoubling": 1.1072281990576753,
+  "controls": [
+    {
+      "alpha": 0,
+      "events": 255,
+      "de": 0,
+      "dp": 0,
+      "t": 255,
+      "doubling": [
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "frontSpeed": 1,
+      "firstPassError": 0
+    },
+    {
+      "alpha": 1,
+      "events": 269,
+      "de": 1.1102230246251565e-15,
+      "dp": 5.551115123125783e-16,
+      "t": 34.090506737498885,
+      "doubling": [
+        2.672616094350815,
+        3.7595886978889475,
+        5.302455115784106,
+        7.488544691779886,
+        10.58312245019513
+      ],
+      "frontSpeed": 14.186556141314027,
+      "firstPassError": 7.105427357601002e-15
+    },
+    {
+      "alpha": 2,
+      "events": 255,
+      "de": 1.1102230246251565e-15,
+      "dp": 6.661338147750939e-16,
+      "t": 8.709204692220347,
+      "doubling": [
+        1.1052513158230584,
+        1.1067366477461853,
+        1.107105776871279,
+        1.107197659743024,
+        1.1072205730004008
+      ],
+      "frontSpeed": 160.57447795731193,
+      "firstPassError": 0
+    },
+    {
+      "alpha": 3,
+      "events": 255,
+      "de": 4.440892098500626e-16,
+      "dp": 8.881784197001252e-16,
+      "t": 4.225120372270649,
+      "doubling": [
+        0.5457209627865409,
+        0.39393758539905166,
+        0.28121082265728603,
+        0.19974844426160843,
+        0.14155593241030306
+      ],
+      "frontSpeed": 1501.5188055699975,
+      "firstPassError": 1.7763568394002505e-15
+    },
+    {
+      "jitter": 0,
+      "events": 269,
+      "de": 8.881784197001252e-16,
+      "dp": 5.551115123125783e-16,
+      "t": 8.390526278383135,
+      "doubling": [
+        1.0648435752235774,
+        1.0575966895642406,
+        1.028910360636746,
+        1.055084010724939,
+        1.0786038632254762
+      ],
+      "frontSpeed": 164.34590595345946
+    },
+    {
+      "jitter": 1,
+      "events": 261,
+      "de": 1.5543122344752192e-15,
+      "dp": 7.771561172376096e-16,
+      "t": 8.04914214010595,
+      "doubling": [
+        0.9958797320127473,
+        0.9364184881405091,
+        0.9659539794455148,
+        0.9613322894904996,
+        0.9610584305515246
+      ],
+      "frontSpeed": 189.11477247942713
+    },
+    {
+      "jitter": 2,
+      "events": 270,
+      "de": 1.9984014443252818e-15,
+      "dp": 4.440892098500626e-16,
+      "t": 8.041729527896496,
+      "doubling": [
+        1.019353926790191,
+        1.0204003517052285,
+        1.0603414652113452,
+        1.013716746736355,
+        0.9925714997964921
+      ],
+      "frontSpeed": 179.13466155950914
+    },
+    {
+      "jitter": 3,
+      "events": 271,
+      "de": 1.3322676295501878e-15,
+      "dp": 7.771561172376096e-16,
+      "t": 11.103058965074151,
+      "doubling": [
+        1.3945094435195733,
+        1.5264949520632873,
+        1.510508536479076,
+        1.5369724577777522,
+        1.4857829063315808
+      ],
+      "frontSpeed": 119.05560383331212
+    },
+    {
+      "jitter": 4,
+      "events": 266,
+      "de": 8.881784197001252e-16,
+      "dp": 4.440892098500626e-16,
+      "t": 11.16356689654137,
+      "doubling": [
+        1.4757984307279663,
+        1.518672084422656,
+        1.506832022597008,
+        1.4960656509242636,
+        1.4620269097360978
+      ],
+      "frontSpeed": 122.69215613952647
+    },
+    {
+      "jitter": 5,
+      "events": 262,
+      "de": 1.3322676295501878e-15,
+      "dp": 2.220446049250313e-16,
+      "t": 8.319312938301179,
+      "doubling": [
+        0.9481592500760705,
+        1.008393660990956,
+        1.0488806160855342,
+        1.096895872524228,
+        1.0981398447881308
+      ],
+      "frontSpeed": 160.79383708630948
+    },
+    {
+      "jitter": 6,
+      "events": 277,
+      "de": 1.1102230246251565e-15,
+      "dp": 1.1102230246251565e-15,
+      "t": 10.30985323980105,
+      "doubling": [
+        1.3508505699539572,
+        1.335744648563507,
+        1.4042288697708942,
+        1.4543917163899316,
+        1.443254392286482
+      ],
+      "frontSpeed": 122.78650398844752
+    },
+    {
+      "jitter": 7,
+      "events": 267,
+      "de": 2.220446049250313e-15,
+      "dp": 4.440892098500626e-16,
+      "t": 9.257920422445233,
+      "doubling": [
+        1.1687355738653178,
+        1.1759448324198383,
+        1.1558606572082946,
+        1.2101902517690695,
+        1.2475662012645987
+      ],
+      "frontSpeed": 141.31240777983416
+    }
+  ],
+  "long": [
+    {
+      "n": 256,
+      "vOverN": 0.6272440545207498,
+      "energyFraction": 0.3934351039316294,
+      "doubling": 1.1072205730003999,
+      "offset": -0.09303968058440226
+    },
+    {
+      "n": 4096,
+      "vOverN": 0.6260965887673478,
+      "energyFraction": 0.39199693846610933,
+      "doubling": 1.1072281693016848,
+      "offset": -0.09304126465369222
+    },
+    {
+      "n": 65536,
+      "vOverN": 0.62602494179911,
+      "energyFraction": 0.391907227754579,
+      "doubling": 1.1072281989417974,
+      "offset": -0.09304127083818514
+    },
+    {
+      "n": 1048576,
+      "vOverN": 0.6260204641344971,
+      "energyFraction": 0.39190162151517116,
+      "doubling": 1.1072281990582553,
+      "offset": -0.09304127086074132
+    }
+  ],
+  "rel": [
+    {
+      "c": 10,
+      "events": 255,
+      "de": 4.187179636908154e-15,
+      "dp": 2.2093159237770886e-15,
+      "t": 28.86259457407687,
+      "doubling": [
+        1.310040276754969,
+        1.83867919207544,
+        3.2659477850381293,
+        6.411453346827006,
+        12.801577074452137
+      ],
+      "frontSpeed": 9.999732917428558,
+      "firstPassError": 0
+    },
+    {
+      "c": 100,
+      "events": 255,
+      "de": 3.063985729884104e-14,
+      "dp": 1.931691471029774e-14,
+      "t": 9.396320512793755,
+      "doubling": [
+        1.10741088752322,
+        1.1155739659100101,
+        1.142525496260438,
+        1.245382727194384,
+        1.6091370186692018
+      ],
+      "frontSpeed": 89.98031451760994,
+      "firstPassError": 0
+    },
+    {
+      "c": 1000,
+      "events": 255,
+      "de": 2.1249652754072652e-13,
+      "dp": 1.1191042492696134e-13,
+      "t": 8.716864592791444,
+      "doubling": [
+        1.1052729238748595,
+        1.1068252374825596,
+        1.1074635208686239,
+        1.1086341054819018,
+        1.112970108487814
+      ],
+      "frontSpeed": 159.0428160688014,
+      "firstPassError": 0
+    }
+  ],
+  "prime": {
+    "n": 510,
+    "score": [
+      1.1056370300171274e-7,
+      1.0003907360238362
+    ],
+    "random": [
+      {
+        "mean": 1.099816574670063e-7,
+        "q05": 1.0354102277613395e-7,
+        "q95": 1.1664826768822804e-7
+      },
+      {
+        "mean": 1.000389801488673,
+        "q05": 1.0003827512759271,
+        "q95": 1.000396834849851
+      }
+    ],
+    "regular": [
+      {
+        "mean": 1.0983092359550245e-7,
+        "q05": 1.0878078118281565e-7,
+        "q95": 1.1092955534882283e-7
+      },
+      {
+        "mean": 1.0003895991461043,
+        "q05": 1.0003885915747233,
+        "q95": 1.000390661968549
+      }
+    ]
+  }
+}
+```
+
+Key results: C=.6260201656260738, predicted doubling 1.1072281990576753, classical 2^20-site doubling 1.1072281990582553, energy fraction .3919016215, offset -.09304127086. Classical alpha2 full 256-site simulation has exactly 255 collisions and energy relative drift 1.11e-15; alpha1 has rear events, validating need for chronological check. Last doubling for alpha0/1/2/3: 128,10.58312245,1.10722057,.14155593. Eight jitter controls last doubling spans .96106–1.48578. Relativistic c/v0=10,100,1000 last doubling 12.80157707,1.60913702,1.11297011; speed bounded, relative kinetic energy drift <=2.13e-13. Prime mean residual 1.105637e-7 vs random mean 1.099817e-7, regular 1.098309e-7; no preferential timing relative to smooth all-index clock. Prime impulse normalized mean 1.000390736 vs random 1.000389801. Small observational/statistical comparisons, not proofs of absence of every arithmetic structure. No laboratory measurement, no native CI, no RH proof. The physical clock is real within a deliberately chosen ideal model but the log dependence does not imply primes and is not asymptotically relativistically causal. Do not notify user as a fundamental physics discovery. 
+
+RESUME HERE: P1 OPEN. Next single task: investigate whether a *passive finite-speed* conservative continuum can produce logarithmic travel delays through an independently generated spatial contraction (rather than an unbounded acceleration); test constant-length/generic power and jitter controls, and distinguish coordinate relabeling from a measured transfer response. Coordinate with manager and avoid duplicating transverse mediator, taper spectral count and velocity-locking lanes. Keep all prior arithmetic and mechanical evidence; no board edits.
