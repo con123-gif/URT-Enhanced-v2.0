@@ -468,3 +468,484 @@ All assertions completed. Counts are comparisons across tested horizons and z, n
 
 ## RESUME HERE (C6)
 G1 OPEN. M5.2 exact grouping and C4's signed pair now independently checked at finite horizons; C6.2 and its pole consequence pending independent review. The next single action: certify a proposed genuinely growing multiplier grouping that changes the full signed residual, with an explicit uniform dependence on maximum multiplier and the actual V; do not promote a fixed-template rearrangement to a decay mechanism. Coordinate with Cone Energy on the complementary Q-divisor classes and Arithmetic Spectrum on A8 beyond-all-orders remainder. No prior project, other lane, gate, workflow or schedule changed.
+
+
+## C7 — 2026-12-01: independent physics control, conservative logarithmic-delay interferometer
+
+Status: exact model-level spectral obstruction, executed finite numerical check, no external empirical validation or RH implication. Physics-first directive supersedes G1 arithmetic tasks. Manager handoff in this owned file; do not modify BOARD or other lanes. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M6 c190ec7e47a7d2b5481922c7a2851c461ff27630, CERTIFICATION C6 d98a3187c042a19592001783e8b1e1c27eb8f15c, URT_SPIRALS 787486a0b0a6593dd3365dd288f0b3628e8d5ba8, SPIRAL_INTERACTIONS 254efb9fb6cdfb9ad74929c248ee520b61f9c001, SCATTERING 8208cbcd193a9fe2079925d006446ac4ecccf601 and current SPIRAL_COMPUTATION graded-string control. Earlier raw spiral transcripts not recovered; current user prompt and manager ledger used, no old arithmetic premise imported. Distinct from peer's graded string: here two discrete causal delays and exact coherent unitary feedback, not a continuous variable-density wave equation. No prime/zeta inputs or fit, no use of Cathedral gates.
+
+### Physical hypothesis and independent dynamics
+
+Could local conservative wave splitting plus logarithmic propagation lengths, with a golden partition, produce a zeta-like resonance spectrum spontaneously? Test a closed two-loop ideal lossless waveguide with fixed 50:50 orthogonal scattering junction S = [[1,-1],[1,1]]/sqrt(2). Independently set the two positive flight times tau_1=-tau_0 log r and tau_2=-tau_0 log(1-r), 0<r<1. This is a hypothesized geometric rule (e.g. lengths v tau_i for a common speed v), NOT a law derived from measured physics. tau_0 has dimensions seconds; dimensionless frequency w=physical angular frequency times tau_0. Set a=tau_1/tau_0, b=tau_2/tau_0, D=diag(a,b). With convention exp(-i omega t), delayed signals acquire exp(i omega tau). Local junction rotates the two incoming complex amplitudes. U(w)=diag(exp(iwa), exp(iwb)) S. U*U=I exactly for real w. Energy/flux is conserved at the junction and there is no gain, dissipation or acausal delay. In the time-domain flux-normalized waveguide, total stored energy proportional to sum of integrals of |outgoing amplitude(t-u)|² over each flight interval is conserved: its derivative is outgoing total instantaneous flux minus incoming total flux, zero by S. The dimensionless frequency scale is arbitrary until tau_0 is physically fixed; the recurrence and count comparisons below are invariant statements.
+
+### Exact two-loop spectrum and nulls
+
+The resonance condition det(I-U)=0 reduces after removing the nonzero phase exp(iw(a+b)/2) to
+
+    cos(A w) = (1/sqrt(2)) cos(B w),  A=(a+b)/2, B=(a-b)/2.  (C7.1)
+
+Since A>|B|, every interval (k pi/A,(k+1) pi/A), k>=0, has a root (opposite signs at ends). At every root |sin(Aw)|>=1/sqrt(2), hence the derivative of the LHS-minus-RHS has sign -sin(Aw) since A>|B|. All roots in the same interval are transverse with the same derivative sign, so there can be only one (successive transverse roots must alternate). Thus the count N(W) of positive dimensionless resonances <=W satisfies |N(W)-AW/pi|<=1 for every W. No statistical assumption.
+
+For r=1/phi, 1-r=r², hence b=2a and U(w+2pi/a)=U(w). There are exactly three positive roots per period (count half-open intervals, endpoints not resonances). But for EVERY integer m>=1, the unique r in (0,1) satisfying r+r^m=1 gives b=ma and precisely m+1 roots per period 2pi/a. Golden recurrence is therefore an ordinary commensurate-delay effect, not a unique physical selection law. Its spectrum is periodic and of linear density, unlike the leading W log W density of positive zeta-zero ordinates. Generic incommensurate splits also have linear density. No particular frequency comparison to zeta zeros is made. Controls: equal split, m=3 and m=4 alternative commensurate partitions, golden+0.001, power-law split r=1/(1+2^(-alpha)) with alpha=.5,1,2, and 16 seeded random geometry splits uniform on [.52,.90). Same scattering and units for all. No prime-based lengths or zeta amplitudes; no parameter optimized.
+
+### General obstruction (model-level, no literature originality claim)
+
+For ANY fixed finite d-channel closed lossless delay network with frequency-independent unitary junction S and positive dimensionless flight times a_j, let U(w)=exp(iw D) S, D=diag(a_j). Unwrapped continuous eigenphases theta_j(w) can be taken piecewise analytic on each compact real interval: locally avoid a spectral cut by choosing a branch of the matrix logarithm and use the ordinary analytic Hermitian eigenvalue theorem, then patch the labels continuously. At simple eigenvalues Uv=exp(i theta)v, differentiation and U'=iDU give theta'=v*Dv in [min a_j,max a_j]. At a multiple eigenvalue the first derivatives of the split phases are eigenvalues of the compression of D to that eigenspace, obtained by differentiating the eigenvector equation and projecting onto that eigenspace; the same positive bounds apply. Thus all phases strictly increase; there are no reverse crossings of 1. The sum of their unwrapped increments equals w tr(D) by det U(w)=exp(iw tr D)det S and continuity (subtract at zero). Counting crossings of each phase through 2pi Z on (0,W], with multiplicity, differs from its increment divided by 2pi by <1. Therefore
+
+    |N(W) - W sum_j a_j/(2pi)| <= d.                       (C7.2)
+
+This includes arbitrary unitary mixing, not merely the chosen 2-loop scattering. The physical prediction is linear resonance density determined by total fixed flight time (in physical angular frequency, coefficient sum tau_j/(2pi)), regardless of golden or random topology in this class. Consequently a fixed finite nondispersive passive network of this type cannot produce the zeta-zero counting law under a fixed linear frequency identification: Riemann-von Mangoldt has leading term W log W/(2pi) (classical comparison, already used in SCATTERING S5). A finite model could still fit a limited band, but that is not independent emergence. To evade this obstruction one needs physically justified frequency-dependent active volume/number of paths, dispersion, or infinite geometry, not simply a different fixed split or unitary S. This is not a general no-go for all physical systems or for the user's fundamental-law hypothesis. If comparing a frequency-dependent S the positivity derivative proof would need a new premise. It also does not exclude logarithmic time as an independent geometric coordinate.
+
+### Reproduction (executed JavaScript V8, 64 energy-flux checks per model, no CI or native Lean claim)
+
+Bisection on the provably complete brackets avoids FFT spectral leakage, missed modes or peak picking. Count checks at W=100,500,2000; residual threshold 1e-9 and energy error threshold 1e-12 are numerical controls only. Recurrence diagnostic is RMS[(w_(j+k)-w_j-P)/P], P=2pi/a; k=3 is golden-pattern test, own k=m+1 for commensurate models. This is not a random phase control for zeta: it is random geometry at fixed conservative junction. The actual executed output below contains all 24 model results. Only this sandbox execution is claimed; no physical measurements.
+
+```javascript
+function experiment(){
+ const c=Math.SQRT1_2, pi=Math.PI, H=[100,500,2000];
+ let state=246813579;
+ function random(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296}
+ function fraction(m){let l=.5,h=1;for(let j=0;j<55;j++){let x=(l+h)/2;if(x+x**m>1)h=x;else l=x}return (l+h)/2}
+ function model(label,r,m=null){
+  let a=-Math.log(r),b=-Math.log1p(-r),A=(a+b)/2,B=(a-b)/2;
+  const f=w=>Math.cos(A*w)-c*Math.cos(B*w);
+  let roots=[],res=0,unit=0;
+  for(let k=0;k<Math.ceil(A*H[2]/pi);k++){
+   let l=k*pi/A,h=(k+1)*pi/A,fl=f(l);
+   if(fl*f(h)>=0)throw Error("bracket");
+   for(let j=0;j<48;j++){let x=(l+h)/2;if((f(x)>0)===(fl>0))l=x;else h=x}
+   let w=(l+h)/2;
+   res=Math.max(res,Math.abs(f(w)));
+   if(w<=H[2])roots.push(w);
+  }
+  for(let k=0;k<64;k++){
+   const w=H[2]*k/63,x=Math.sin(k+1),y=Math.cos(3*k+1),u=Math.cos(2*k+1),v=Math.sin(5*k+1);
+   const x1=c*(x-u),y1=c*(y-v),u1=c*(x+u),v1=c*(y+v);
+   const e1=Math.cos(w*a),s1=Math.sin(w*a),e2=Math.cos(w*b),s2=Math.sin(w*b);
+   let out=(e1*x1-s1*y1)**2+(s1*x1+e1*y1)**2+(e2*u1-s2*v1)**2+(s2*u1+e2*v1)**2;
+   unit=Math.max(unit,Math.abs(out-(x*x+y*y+u*u+v*v)));
+  }
+  const count=H.map(h=>roots.filter(w=>w<=h).length),density=A/pi;
+  if(count.some((n,j)=>Math.abs(n-H[j]*density)>1.00000001)||res>1e-9||unit>1e-12)throw Error("validation");
+  function recurrence(k){let P=2*pi/a,n=roots.length-k;if(n<=0)return null;return Math.sqrt(roots.slice(0,n).reduce((s,w,j)=>s+((roots[j+k]-w-P)/P)**2,0)/n)}
+  return {label,r,delayRatio:b/a,count,density,maxCountError:Math.max(...count.map((n,j)=>Math.abs(n-H[j]*density))),golden3RecurrenceRMS:recurrence(3),ownRecurrenceRMS:m===null?null:recurrence(m+1),maxRootResidual:res,maxEnergyError:unit}
+ }
+ const phi=(1+Math.sqrt(5))/2;
+ let results=[model("golden",1/phi,2),model("golden + 0.001",1/phi+.001),model("equal",.5,1),model("m=3",fraction(3),3),model("m=4",fraction(4),4)];
+ for(const alpha of [.5,1,2])results.push(model("power-law alpha="+alpha,1/(1+2**(-alpha))));
+ let controls=Array.from({length:16},(_,i)=>model("random "+i,.52+.38*random()));
+ if(results[0].ownRecurrenceRMS>1e-10||results[3].ownRecurrenceRMS>1e-10||results[4].ownRecurrenceRMS>1e-10)throw Error("periodic control");
+ return {H,results,randomControls:controls,random3Range:[Math.min(...controls.map(x=>x.golden3RecurrenceRMS)),Math.max(...controls.map(x=>x.golden3RecurrenceRMS))]};
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Actual output:
+```json
+{
+  "H": [
+    100,
+    500,
+    2000
+  ],
+  "results": [
+    {
+      "label": "golden",
+      "r": 0.6180339887498948,
+      "delayRatio": 1.9999999999999993,
+      "count": [
+        23,
+        115,
+        460
+      ],
+      "density": 0.22976172189752483,
+      "maxCountError": 0.47655620495032736,
+      "golden3RecurrenceRMS": 1.2952828521737037e-14,
+      "ownRecurrenceRMS": 1.2952828521737037e-14,
+      "maxRootResidual": 2.674305086899076e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "golden + 0.001",
+      "r": 0.6190339887498948,
+      "delayRatio": 2.0122080476076682,
+      "count": [
+        23,
+        115,
+        460
+      ],
+      "density": 0.2299216313386345,
+      "maxCountError": 0.1567373227310327,
+      "golden3RecurrenceRMS": 0.0043282116576459665,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.6510738049267957e-13,
+      "maxEnergyError": 1.3322676295501878e-15
+    },
+    {
+      "label": "equal",
+      "r": 0.5,
+      "delayRatio": 1,
+      "count": [
+        22,
+        111,
+        441
+      ],
+      "density": 0.2206356001526516,
+      "maxCountError": 0.6821999236742045,
+      "golden3RecurrenceRMS": 0.5590169943749463,
+      "ownRecurrenceRMS": 1.6183714884657404e-14,
+      "maxRootResidual": 1.6053824936079764e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "m=3",
+      "r": 0.6823278038280194,
+      "delayRatio": 3.000000000000001,
+      "count": [
+        25,
+        122,
+        487
+      ],
+      "density": 0.2433447795361101,
+      "maxCountError": 0.6655220463889897,
+      "golden3RecurrenceRMS": 0.2585555386182339,
+      "ownRecurrenceRMS": 1.0157397621416076e-14,
+      "maxRootResidual": 2.7594593277058266e-13,
+      "maxEnergyError": 1.7763568394002505e-15
+    },
+    {
+      "label": "m=4",
+      "r": 0.7244919590005157,
+      "delayRatio": 4.000000000000002,
+      "count": [
+        26,
+        128,
+        513
+      ],
+      "density": 0.25646594857131316,
+      "maxCountError": 0.3534051428686844,
+      "golden3RecurrenceRMS": 0.4052925115344478,
+      "ownRecurrenceRMS": 8.336651795048209e-15,
+      "maxRootResidual": 3.0559957289276313e-13,
+      "maxEnergyError": 1.3322676295501878e-15
+    },
+    {
+      "label": "power-law alpha=0.5",
+      "r": 0.585786437626905,
+      "delayRatio": 1.6480433664788192,
+      "count": [
+        23,
+        113,
+        451
+      ],
+      "density": 0.22539102613142717,
+      "maxCountError": 0.4608973868572832,
+      "golden3RecurrenceRMS": 0.14315245031597681,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.3630489925929865e-13,
+      "maxEnergyError": 1.3322676295501878e-15
+    },
+    {
+      "label": "power-law alpha=1",
+      "r": 0.6666666666666666,
+      "delayRatio": 2.709511291351454,
+      "count": [
+        24,
+        120,
+        479
+      ],
+      "density": 0.23938135248973397,
+      "maxCountError": 0.3093237551330219,
+      "golden3RecurrenceRMS": 0.198523285834609,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.831623824306462e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "power-law alpha=2",
+      "r": 0.8,
+      "delayRatio": 7.2125674390107815,
+      "count": [
+        29,
+        146,
+        583
+      ],
+      "density": 0.2916643985741246,
+      "maxCountError": 0.328797148249123,
+      "golden3RecurrenceRMS": 0.635564973945835,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 3.46153661290316e-13,
+      "maxEnergyError": 1.3322676295501878e-15
+    }
+  ],
+  "randomControls": [
+    {
+      "label": "random 0",
+      "r": 0.6863098730612547,
+      "delayRatio": 3.079886894189058,
+      "count": [
+        24,
+        122,
+        489
+      ],
+      "density": 0.24442629102638555,
+      "maxCountError": 0.4426291026385556,
+      "golden3RecurrenceRMS": 0.2720166711062562,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.9148905511533485e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "random 1",
+      "r": 0.5911631145281717,
+      "delayRatio": 1.7015435771546734,
+      "count": [
+        23,
+        113,
+        452
+      ],
+      "density": 0.22601630355191982,
+      "maxCountError": 0.3983696448080174,
+      "golden3RecurrenceRMS": 0.11884873255525241,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.612979277394345e-13,
+      "maxEnergyError": 1.3322676295501878e-15
+    },
+    {
+      "label": "random 2",
+      "r": 0.5529158347100019,
+      "delayRatio": 1.3585505193359402,
+      "count": [
+        22,
+        111,
+        445
+      ],
+      "density": 0.22242824796693275,
+      "maxCountError": 0.24282479669327373,
+      "golden3RecurrenceRMS": 0.29352442130561607,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.287614542240135e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "random 3",
+      "r": 0.6794764956692234,
+      "delayRatio": 2.944367429286546,
+      "count": [
+        25,
+        121,
+        485
+      ],
+      "density": 0.24258910583761376,
+      "maxCountError": 0.7410894162386228,
+      "golden3RecurrenceRMS": 0.24681437783973798,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.9887203822909214e-13,
+      "maxEnergyError": 1.1102230246251565e-15
+    },
+    {
+      "label": "random 4",
+      "r": 0.803659643707797,
+      "delayRatio": 7.447661602010969,
+      "count": [
+        29,
+        147,
+        588
+      ],
+      "density": 0.293877221811959,
+      "maxCountError": 0.38772218119590107,
+      "golden3RecurrenceRMS": 0.6457976015264044,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 3.8556657866450905e-13,
+      "maxEnergyError": 1.3322676295501878e-15
+    },
+    {
+      "label": "random 5",
+      "r": 0.8181485503679142,
+      "delayRatio": 8.49261926131026,
+      "count": [
+        31,
+        151,
+        606
+      ],
+      "density": 0.30323417180973916,
+      "maxCountError": 0.6765828190260841,
+      "golden3RecurrenceRMS": 0.6844521894868393,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 3.691214001122489e-13,
+      "maxEnergyError": 1.7763568394002505e-15
+    },
+    {
+      "label": "random 6",
+      "r": 0.8855069819651544,
+      "delayRatio": 17.82345127883757,
+      "count": [
+        36,
+        182,
+        728
+      ],
+      "density": 0.3642796226481089,
+      "maxCountError": 0.5592452962177958,
+      "golden3RecurrenceRMS": 0.8406218312016198,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 6.658423812311298e-13,
+      "maxEnergyError": 1.7763568394002505e-15
+    },
+    {
+      "label": "random 7",
+      "r": 0.5388613783242181,
+      "delayRatio": 1.2519172473343863,
+      "count": [
+        22,
+        111,
+        443
+      ],
+      "density": 0.22159994327066385,
+      "maxCountError": 0.2000283646680714,
+      "golden3RecurrenceRMS": 0.35761470960031755,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.2057355941740298e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "random 8",
+      "r": 0.6254609488043934,
+      "delayRatio": 2.092754225531699,
+      "count": [
+        23,
+        116,
+        462
+      ],
+      "density": 0.23098564150871562,
+      "maxCountError": 0.5071792456421917,
+      "golden3RecurrenceRMS": 0.03185900336433845,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.4991120284312274e-13,
+      "maxEnergyError": 1.3322676295501878e-15
+    },
+    {
+      "label": "random 9",
+      "r": 0.8555144626228139,
+      "delayRatio": 12.396972730511639,
+      "count": [
+        33,
+        166,
+        665
+      ],
+      "density": 0.33273380330445546,
+      "maxCountError": 0.4676066089109554,
+      "golden3RecurrenceRMS": 0.7761909421996473,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 5.208056208516609e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "random 10",
+      "r": 0.8806030689552427,
+      "delayRatio": 16.715141072075216,
+      "count": [
+        36,
+        179,
+        717
+      ],
+      "density": 0.3584885646324176,
+      "maxCountError": 0.24428231620879615,
+      "golden3RecurrenceRMS": 0.8307017800489086,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 5.688782778179302e-13,
+      "maxEnergyError": 1.3322676295501878e-15
+    },
+    {
+      "label": "random 11",
+      "r": 0.6330585549259559,
+      "delayRatio": 2.192847229162893,
+      "count": [
+        23,
+        116,
+        465
+      ],
+      "density": 0.23232568829057448,
+      "maxCountError": 0.348623418851048,
+      "golden3RecurrenceRMS": 0.06393670061460102,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 2.653433028854124e-13,
+      "maxEnergyError": 1.7763568394002505e-15
+    },
+    {
+      "label": "random 12",
+      "r": 0.8608439563121647,
+      "delayRatio": 13.16159028663107,
+      "count": [
+        34,
+        169,
+        675
+      ],
+      "density": 0.3377270097412913,
+      "maxCountError": 0.4540194825825665,
+      "golden3RecurrenceRMS": 0.7882422266957669,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 5.846989559188387e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "random 13",
+      "r": 0.8560863355686888,
+      "delayRatio": 12.475808997270416,
+      "count": [
+        33,
+        167,
+        667
+      ],
+      "density": 0.3332586352330658,
+      "maxCountError": 0.48272953386833706,
+      "golden3RecurrenceRMS": 0.7775387086243264,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 5.306310946195936e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "random 14",
+      "r": 0.8774183014221489,
+      "delayRatio": 16.05073459650253,
+      "count": [
+        36,
+        178,
+        710
+      ],
+      "density": 0.3548755713681437,
+      "maxCountError": 0.562214315928145,
+      "golden3RecurrenceRMS": 0.8240771715291133,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 5.899725152858082e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    },
+    {
+      "label": "random 15",
+      "r": 0.8878805321501568,
+      "delayRatio": 18.40082081925953,
+      "count": [
+        36,
+        184,
+        734
+      ],
+      "density": 0.36718770290343633,
+      "maxCountError": 0.7187702903436346,
+      "golden3RecurrenceRMS": 0.8453353451790306,
+      "ownRecurrenceRMS": null,
+      "maxRootResidual": 5.968558980384842e-13,
+      "maxEnergyError": 8.881784197001252e-16
+    }
+  ],
+  "random3Range": [
+    0.03185900336433845,
+    0.8453353451790306
+  ]
+}
+```
+
+Golden has 23,115,460 positive modes at the three cutoffs; its normalized three-gap recurrence residual is 1.30e-14. m=3,4 controls have own-period residuals 1.02e-14 and 8.34e-15, respectively; the golden+0.001 perturbation already gives three-gap recurrence residual 0.00433. Generic power-law control three-gap residuals span 0.143–0.636, seeded random splits span 0.0319–0.845. All agree with linear count within 1 and flux errors within 1e-12. This validates the discrete spectrum calculation, not empirical physics. The observed golden resonance has no privileged status once its commensurability is accounted for.
+
+### RESUME HERE (C7)
+
+Manager: model-level negative control, not a new fundamental physical discovery. Preserve this finite-network no-go when assessing branching-network experiments. Next single action for this lane: certify a physically independent growing-volume (frequency-accessible geometry) model, preferably a conservative waveguide with independently derived turning points, and test whether its mode count can obtain W log W **and** a nontrivial unfolded two-point statistic without prime/zeta data. Coordinate with Spiral Computation's planned fixed network return-length experiment; this lane owns verification of conservation and spectral-counting predictions rather than duplication of graph construction. No prior route, other owner, physical gate, workflow or schedule edited. User requested private checkpoint only for routine controls.
+
