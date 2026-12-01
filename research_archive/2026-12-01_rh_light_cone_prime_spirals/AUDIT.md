@@ -214,3 +214,56 @@ This is a near-exponential-in-log-time unconditional estimate of the ACTUAL zero
 ### RESUME HERE
 
 AGREE M4, I3, C3, A7 in their exact mathematical scopes. A4-M.4b is a new analytic upper bound for the existing fixed coherent receiver, to be reviewed by integration. PARTIAL G1. Next single audit action: examine the A7 residual signed cancellation beyond the unconditional bound, specifically whether any proposed pairing of long-divisor families proves a FIXED power improvement rather than recovers a classical zero-free contour estimate. Preserve uncanceled shifted poles, and reject replacing the coherent amplitude by full energy or treating (A4-M.4b) as RH-scale. No old reconstruction, physical interpretation or claim of RH closure.
+
+
+## A5 — 2026-12-01: audit I4/M5 and sharpen the joint signed pole-scale obstruction
+
+Status: analytic derivation, G1 OPEN. Preflight AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M5 41975ae864700f5be8a52911d28f8192afbbc001, OBLIGATIONS I4 8c0c5643de728703fae133331daff68475b7fde1, prior AUDIT 63088e46a6b56561c76ed7c4b16211d2198f52cd, ARITHMETIC_SPECTRUM A8 7a23aaa109ad885d45e85da83ca59b4a6df15b84, CONE_ENERGY C4 and ZERO_EXCLUSION Z7 read (latter supporting only). Prior discussion definitions and recovered board ledger available; no new recovery of raw older experiments. No old project/gate/workflow/schedule changes.
+
+### A5.1 AGREE I4, including the abscissa and multiple poles
+
+For f(T)=U(exp T), real and continuous on T>=0, F(s)=W(s)H(s)-B(s) with B entire, let rho=beta+i gamma be any nontrivial zero of multiplicity m, a=beta-1, s0=a+i gamma. The principal coefficient L=m! W(s0) xi(rho-1)/(rho xi^(m)(rho)) is nonzero: W has no zeros off the imaginary axis, the completed xi numerator is zero-free at Re s0<0, and rho!=0. F is analytic at every real s>-1 since xi has no real zeros (alternating eta series for 0<x<1; endpoint values and Euler product plus reflection elsewhere). In particular F is regular at a. These assertions are about completed xi, not the uncompleted zeta with trivial zeros.
+
+I4's one-sided argument is valid even if there are poles strictly to the right of s0. Under a putative eventual bound epsilon0 f(T)<=c T^(m-1) exp(aT), g=1_(T>=T0)(c T^(m-1) exp(aT)-epsilon0 f) is nonnegative and has a Laplace transform on some right half-plane. Its continuation is c Gamma(m)/(s-a)^m-epsilon0 F(s)+entire, regular on the real interval (a,infinity). If its real convergence abscissa sigma_c>a, choose a pole-free disk around sigma_c and a real sigma1 just to its right. The Taylor coefficients of G(sigma1-z) are the nonnegative exponential moments divided by factorials (differentiate in a smaller convergent half-plane). Monotone convergence at a positive z within the Taylor radius but larger than sigma1-sigma_c contradicts the definition of the abscissa. Thus the integral converges absolutely for Re s>a, and identity there implies no other uncanceled poles of the continuation in that open half-plane. In particular for delta>0, |G(a+delta+i gamma)|<=G(a+delta). Multiplying by delta^m and letting delta decrease to 0 gives |L|<=c Gamma(m). This confirms I4.1 for each sign, with no simple-zero or rightmost-zero assumption. Compact-history integrals are entire, and gamma!=0 keeps the comparison pole at a distinct from s0. Exact subtraction O(exp(-T)) and the previously certified superpolynomial pruning errors are o(T^(m-1) exp(aT)) since beta>0. Thus I4 applies to the actual retained signed scalar, not its summand masses.
+
+### A5.2 New delta: joint two-sided amplitude bound using the SAME pole and real-axis cancellation
+
+I4 separately bounds the positive and negative extremes by l=|L|/Gamma(m). They cannot both be that small. For this same f and the same arbitrary rho, define
+  v(T)=exp(-aT) f(T)/T^(m-1) (T>0),
+  A=limsup_(T->infinity) v(T), B=-liminf_(T->infinity) v(T).
+I4 gives A,B>=l>0 (infinity allowed). If both are finite, the following stronger constraint holds:
+  l <= (A+B)/pi * sin(pi B/(A+B)).                         (A5.1)
+Consequently in all cases
+  limsup_(T->infinity) exp(-aT)|f(T)|/T^(m-1)
+       >= (pi/2) |L|/Gamma(m).                            (A5.2)
+This improves the absolute limsup coefficient from 1 to pi/2, and ties the two signed extremes together. It is not an upper bound or zero exclusion.
+
+Proof. If either extreme is infinite, (A5.2) is immediate. Otherwise choose A'>A, B'>B and T0>0 with -B'<=v(T)<=A' for T>=T0, and set v0(T)=0 for T<T0, v(T) otherwise. Let dP_delta(T)=delta^m T^(m-1) exp(-delta T)dT/Gamma(m), a probability measure on [0,infinity). Absolute Laplace convergence on Re s>a follows directly from the eventual two-sided bound; compact history is harmless. The known meromorphic continuation therefore agrees with its integral there. At the real point a and pole s0, respectively,
+  int v0 dP_delta -> 0,
+  int v0 exp(-i gamma T) dP_delta -> L/Gamma(m),
+by multiplying F(a+delta) and F(a+delta+i gamma) by delta^m/Gamma(m), with compact errors tending to zero. No infinite pole expansion is involved. The distribution of gamma T modulo 2pi under P_delta tends weakly to uniform: every nonzero integer Fourier coefficient is (delta/(delta-i k gamma))^m ->0; trigonometric polynomial approximation then handles any continuous periodic test function.
+
+Choose theta=arg L. For any real lambda, pointwise
+ v0(T)[cos(gamma T+theta)-lambda]
+ <= A' [cos(gamma T+theta)-lambda]_+
+    +B' [lambda-cos(gamma T+theta)]_+ .
+The left integral tends to l by the two transform limits. The right integral tends to its circle average by the preceding Fourier argument. Take q=pi B'/(A'+B') in (0,pi), lambda=cos q. On the positive region of cos x-lambda the length is 2q and the integral of cos x is 2 sin q. Its complement has length 2pi-2q and cosine integral -2 sin q. The weighted circle average is
+  (A'+B') sin q/pi + lambda [B'-(A'+B')q/pi]
+  = (A'+B') sin q/pi .
+Let A' decrease to A, B' decrease to B. This proves (A5.1). Since sin q<=1 and A+B<=2 max(A,B), (A5.2) follows. The argument uses the real-axis regularity as well as the complex pole; positivity of total energy alone would not yield it.
+
+If a hypothetical off-line zero has beta>1/2, the same actual signed residual has this larger absolute pole-scale limsup with exponent beta-1, despite the exact removal of both null terms and all previously paid sectors. If both signed extremes were claimed at or below l, (A5.1) would require l<=2l/pi, impossible. No assertion of an off-line zero, new location, or improved zero-free strip. This is a new scoped obstruction relative to I4; no claim of literature novelty. No assumption on harmonic zero resonances or zero simplicity, and no independence of arithmetic signs.
+
+### A5.3 AGREE M5.1-3, with precise scope
+
+M5a's flatness contraction is valid: fixed finite nonempty distinct multipliers a, maximum A0, coefficient c_(A0)!=0, nonzero V flat at zero and supported [0,2]. If Q_M identically vanished on (0,2/A0), let y=A0 x and take sup |V(y)|/y^k. For k large the sum of absolute coefficient ratios times (a/A0)^k is <1, a contradiction with the finite positive sup. Nonzero V follows from C4's strictly positive circular kernel on the region 6/pi<x<2, the floor reference vanishing and the smoothing law having full support. Continuity gives a closed positive-length interval J strictly inside (0,2/A0) where Q has constant strict sign. For all large Y the primes p/Y in J satisfy p>A0, so mu(ap)=-mu(a) and each ap distinct (if ap=bq and p!=q then p divides b<=A0, impossible). All products are below 2Y by J's upper endpoint. PNT on fixed-ratio intervals, already used in this project, gives weak convergence of (log Y)/Y sum delta_(p/Y) to Lebesgue measure on J. Weight Q(x)/x is continuous bounded there. Hence M5.1 has the claimed nonzero limit and sign. This prevents independent fixed-template, fixed-ratio window estimates, not cancellation between different prime windows or growing templates.
+
+M5.2 follows by uniqueness of the squarefree split d=ab, a=gcd(d,P_z), b coprime to P_z; nonsquarefree terms vanish on both sides. For a>=Y^theta, a^-1<=Y^(-theta(1-delta))a^-delta, 0<delta<1. Summing over a|P_z yields the Euler product in M5.3, and log product <=sum_(2<=n<=log Y)n^-delta=O_delta((log Y)^(1-delta))=o(log Y). Harmonic sum over b <=2Y/a is at most 1+log(2Y) for nonempty range. With delta fixed sufficiently small for each theta,eps, this gives O_(theta,eps)(Y^(-theta+eps)). Counting excluded squarefree d is bounded by 2Y times the same harmonic bound with V replaced by 1, so the stated count follows. Removing these terms at theta=1/2 preserves the RH-scale target; for a hypothetical beta>1/2 their normalized contribution tends to zero by choosing eps<beta-1/2, so A5.1-2 persist for that hypothetical pole on the remaining block. For beta=1/2 this O(Y^(-1/2+eps)) estimate is NOT by itself negligible relative to pole scale; do not transfer the precise critical-line limsup constant after that additional cut. A7's separate superpolynomial small-d/endpoint pruning does preserve it. No proportion of the full remaining columns or new algorithmic complexity asserted.
+
+### A5.4 Supporting review A8 scope
+
+A8's exact p>sqrt(2Y) partition is disjoint and the signed large-m tail in its prime-integral approximation follows by Abel summation of the uniform weighted mu(m)/m tail; the denominator T-log(m/x) is positive and increasing in reciprocal on that interval, bounded by 2/T. Its fixed-order expansion uses classical superlogarithmic cancellation, not a uniform bound in order. The stated Borel function -A(-z) has the apparent s=-1 pole canceled exactly: xi(-1)=xi(2)=pi/6, xi(0)=1/2, giving residue pi/3=1/r, same as r^s/(s+1). All nontrivial shifted poles persist by the prior A4 audit. Thus even all fixed logarithmic orders can cancel while a hypothetical off-line pole remains; no Borel summability or fixed-power remainder follows. A8's finite partition receipts were not rerun here.
+
+### RESUME HERE
+
+AGREE I4 and M5.1-3 within exact scopes; A5.1-2 is a new analytic, joint signed obstruction for the existing scalar and should be integrated after peer review. PARTIAL G1. Next single audit action: examine the beyond-all-fixed-logarithmic-orders error after A8's square-root prime split, checking whether any proposed joint prime-measure error cancellation yields a fixed power without a circular zero-free hypothesis. Keep actual signed V, pole coefficients and all surviving families. No numerical tests or CI were run in this analytic cycle; no RH proof or physical identification claimed.
