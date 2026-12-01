@@ -1579,3 +1579,459 @@ Actual output (full reproducible values):
 Interpretation: exact moment result and independent time integrator establish a non-arithmetic flux response and conservation sign test in this finite model. They reproduce and extend the peer's local model, not a significant discovery of RH as physical law. Random control is a finite small ensemble; no asymptotic physical inference. P1 remains OPEN.
 
 RESUME HERE: manager audit C8's sixth-order intensity coefficient and canonical-sign negative control. Next lane task: certify independently specified conservative nonlattice physical model with a spectral observable beyond density, once a concrete peer generator is available; otherwise derive a predeclared controlled wave propagation test. Do not repeat generic half-exponent or abstract RH equivalents. No competing board edits, schedules, protected workflows or physical gates changed. Routine private checkpoint only.
+
+
+## C9 — independent finite-element reproduction of manager P-M2 (2026-12-01)
+Physics hypothesis: natural local logarithmic confinement yields a discrete multiplicative resonance network without arithmetic inputs. This is the manager's explicit next assignment, BOARD.md blob 0c6a06e0ce52d043476fe82101604c65c40ab082. Read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c, LOG_TIME.md aa7c77ffd1ddcb6224ae408da37997b9e057b692 (L12 already establishes homogeneous local momentum obstruction, not repeated). Prior C8 preserved. No Cathedral gates or other lanes modified.
+
+Independent discretization: half-line H/E0=-d²/dx²/2 + log(1+x²)/2, Dirichlet at zero and finite L. E0=hbar²/(m l0²), x in units l0, frequency unit E0/hbar and tau=384 dimensionless. Continuous operator is positive self-adjoint under the Dirichlet form. Uniform piecewise linear finite elements with consistent mass diag 2h/3, offdiag h/6, kinetic diag 1/h, offdiag -1/(2h), and three-point Gauss quadrature of potential hat products. Eigenvalues of K u=E M u located by LDL Sturm inertia of K-E M, not the manager's finite differences. Finite matrices symmetric, positive mass and potential; generalized Hamiltonian evolution i M du/dt=K u conserves u*Mu and u*Ku exactly. No time-evolution simulation claimed. 41 bisections from [0,10] each; floating-point brackets are NOT rigorous continuum enclosures. Potential quadrature not an exact Galerkin integration. L=600 and 800, h down to .0125, first 96 eigenvalues; same fixed diagnostics as PM2. Two independently prescribed references E1 and .5 log(2pi); reference is physical detuning for a 2-to-1 reaction, not a removable gauge. Prime labels used only for scoring. Ideal log(n) positive control, linear and square-root power controls, seeded sorted-uniform-log 32 random controls. Equal normalized matrix elements are a kinematic upper diagnostic only, no actual overlap computed.
+
+Additional falsifiable prediction: even an adjustable *single* common reaction offset cannot place every true factor channel inside the half-power sinc² response at tau=384. If unshifted detunings d_ab=E_a+E_b-E_ab, shift r yields d_ab-r. Half-power requires |d_ab-r|<=2 x_half/tau, where x_half=1.391557378... is the first positive root of sinc²(x)=1/2; no later lobe reaches 1/2 (for x>=pi, 1/x²<=1/pi², first lobe strictly decreasing). Consequently max(d)-min(d)<=4 x_half/tau is necessary and sufficient for a common reference to put all matched channels within half power. No offset fitted. This is an exact criterion for the finite spectrum, numerically tested on independent meshes. A sufficiently small continuum spectral error would preserve the gap, but no rigorous continuum enclosure supplied. Actual factor mismatch spread and extremizing channels printed below. This extends PM2's two chosen-reference failure to an offset-independent diagnostic for the stipulated factor channels, not every possible accidental bright channel or every physical log trap.
+
+Executed in JS tool sandbox, assertions passed; exact code and complete output:
+```javascript
+function C9(){
+ const N=96,tau=384,pi=Math.PI,ln=Math.log,ref=.5*ln(2*pi);
+ const labels=Array.from({length:N-1},(_,i)=>i+2),prime=c=>{for(let d=2;d*d<=c;d++)if(c%d===0)return false;return true;};
+ function metrics(w){
+  let pd=0,cb=0,np=0,nc=0,maxP=0,minC=1,matched=[];
+  const sinc2=z=>Math.abs(z)<1e-10?1:(Math.sin(z)/z)**2;
+  for(let c of labels){
+   let max=0;
+   for(let a=2;a<c;a++)for(let b=a;b<c;b++){
+    const det=w[a-1]+w[b-1]-w[c-1];
+    max=Math.max(max,sinc2(tau*det/2));
+    if(a*b===c)matched.push({a,b,c,det});
+   }
+   if(prime(c)){np++;pd+=max<.5;maxP=Math.max(maxP,max);}
+   else{nc++;cb+=max>=.5;minC=Math.min(minC,max);}
+  }
+  matched.sort((x,y)=>x.det-y.det);
+  let m=matched.map(x=>Math.abs(x.det)).sort((a,b)=>a-b),j=m.length>>1;
+  return {pd,cb,np,nc,medianAbs:m.length%2?m[j]:(m[j-1]+m[j])/2,maxAbs:m.at(-1),maxP,minC,range:matched.at(-1).det-matched[0].det,lo:matched[0],hi:matched.at(-1),factorCount:m.length};
+ }
+ function fem(h,L){
+  let cells=Math.round(L/h),n=cells-1,diag=new Float64Array(n),off=new Float64Array(n-1);
+  // Three-point Gauss-Legendre quadrature on each cell; integrate potential times hat products.
+  const q=[.5*(1-Math.sqrt(3/5)),.5,.5*(1+Math.sqrt(3/5))], weights=[5/18,4/9,5/18];
+  diag.fill(1/h);off.fill(-.5/h);
+  for(let j=0;j<cells;j++){
+   let a=0,b=0,c=0;
+   for(let k=0;k<3;k++){let u=q[k],x=(j+u)*h,v=.5*Math.log1p(x*x)*weights[k]*h;a+=v*(1-u)**2;b+=v*u*(1-u);c+=v*u*u;}
+   if(j>0)diag[j-1]+=a;
+   if(j<cells-1)diag[j]+=c;
+   if(j>0&&j<cells-1)off[j-1]+=b;
+  }
+  function count(E){
+   let d=diag[0]-E*2*h/3,neg=d<0?1:0;
+   if(Math.abs(d)<1e-250)d=-1e-250;
+   for(let i=1;i<n;i++){
+    let t=off[i-1]-E*h/6;
+    d=diag[i]-E*2*h/3-t*t/d;
+    if(Math.abs(d)<1e-250)d=-1e-250;
+    if(d<0)neg++;
+   }
+   return neg;
+  }
+  if(count(0)!==0||count(10)<N)throw Error("bracket");
+  let eig=[];
+  for(let k=1;k<=N;k++){
+   let l=0,r=10;
+   for(let i=0;i<41;i++){let m=(l+r)/2;if(count(m)<k)l=m;else r=m;}
+   eig.push((l+r)/2);
+  }
+  if(eig.some((x,i)=>i&&x<=eig[i-1]))throw Error("order");
+  return eig;
+ }
+ let grids=[],prev=null,medium=null;
+ for(let [h,L] of [[.1,600],[.05,600],[.025,600],[.0125,600],[.025,800]]){
+  let e=fem(h,L);
+  let d=prev?Math.max(...e.map((x,i)=>Math.abs(x-prev[i]))):null;
+  if(h===.025&&L===600)medium=e;
+  grids.push({h,L,first:e[0],last:e.at(-1),previousMaxDiff:d,domainDiff:L===800?Math.max(...e.map((x,i)=>Math.abs(x-medium[i]))):null,ground:metrics(e.map(x=>x-e[0])),weyl:metrics(e.map(x=>x-ref))});
+  prev=e;
+ }
+ let seed=20261201;
+ function rnd(){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296;}
+ let random=[];
+ for(let i=0;i<32;i++){let a=Array.from({length:N},()=>1+(N-1)*rnd()).sort((a,b)=>a-b);random.push(metrics(a.map(x=>ln(x/a[0]))));}
+ let mean=k=>random.reduce((s,x)=>s+x[k],0)/random.length;
+ let halfwidth=2*1.39155737825151/tau;
+ const result={N,tau,ref,halfwidth,grids,ideal:metrics(Array.from({length:N},(_,i)=>ln(i+1))),linear:metrics(Array.from({length:N},(_,i)=>i*ln(N)/(N-1))),sqrt:metrics(Array.from({length:N},(_,i)=>(Math.sqrt(i+1)-1)*ln(N)/(Math.sqrt(N)-1))),random:{meanPrimeDark:mean("pd")/24,meanCompositeBright:mean("cb")/71},offsetImpossible:grids[3].weyl.range>2*halfwidth};
+ if(result.ideal.pd!==24||result.ideal.cb!==71||!result.offsetImpossible)throw Error("control");
+ if(grids[3].ground.pd!==grids[2].ground.pd||grids[3].ground.cb!==grids[2].ground.cb||grids[3].weyl.pd!==grids[2].weyl.pd||grids[3].weyl.cb!==grids[2].weyl.cb)throw Error("classification convergence");
+ if(grids[4].domainDiff>1e-7)throw Error("domain convergence");
+ return result;
+}
+console.log(JSON.stringify(C9(),null,2));
+```
+```json
+{
+  "N": 96,
+  "tau": 384,
+  "ref": 0.9189385332046727,
+  "halfwidth": 0.0072476946783932815,
+  "grids": [
+    {
+      "h": 0.1,
+      "L": 600,
+      "first": 0.9773732615690278,
+      "last": 5.483476651559158,
+      "previousMaxDiff": null,
+      "domainDiff": null,
+      "ground": {
+        "pd": 10,
+        "cb": 48,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.06062411476250418,
+        "maxAbs": 0.06686626180908206,
+        "maxP": 0.9998923003919638,
+        "minC": 0.0014532488852083947,
+        "range": 0.0317165352498705,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.06686626180908206
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": -0.03514972655921156
+        },
+        "factorCount": 138
+      },
+      "weyl": {
+        "pd": 18,
+        "cb": 53,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.0077296148742422854,
+        "maxAbs": 0.02328500180514359,
+        "maxP": 0.9491406849365599,
+        "minC": 0.01335885055435288,
+        "range": 0.03171653524987095,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.008431533444727357
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": 0.02328500180514359
+        },
+        "factorCount": 138
+      }
+    },
+    {
+      "h": 0.05,
+      "L": 600,
+      "first": 0.977109134944385,
+      "last": 5.4825611671572005,
+      "previousMaxDiff": 0.0009154844019576558,
+      "domainDiff": null,
+      "ground": {
+        "pd": 10,
+        "cb": 49,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.060907534257239604,
+        "maxAbs": 0.06725946383085102,
+        "maxP": 0.9999767934090735,
+        "minC": 0.0015049783284224708,
+        "range": 0.03206319428500137,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.06725946383085102
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": -0.035196269545849646
+        },
+        "factorCount": 138
+      },
+      "weyl": {
+        "pd": 18,
+        "cb": 53,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.008108492024839986,
+        "maxAbs": 0.02297433219386269,
+        "maxP": 0.9397058777536857,
+        "minC": 0.019942414352136343,
+        "range": 0.03206319428500182,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.009088862091139127
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": 0.02297433219386269
+        },
+        "factorCount": 138
+      }
+    },
+    {
+      "h": 0.025,
+      "L": 600,
+      "first": 0.9770430344838132,
+      "last": 5.4823312921894285,
+      "previousMaxDiff": 0.00022987496777204797,
+      "domainDiff": null,
+      "ground": {
+        "pd": 10,
+        "cb": 48,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.0609789031773289,
+        "maxAbs": 0.06735798966928996,
+        "maxP": 0.9999992326888183,
+        "minC": 0.001517410921424512,
+        "range": 0.03215014045508724,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.06735798966928996
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": -0.035207849214202724
+        },
+        "factorCount": 138
+      },
+      "weyl": {
+        "pd": 18,
+        "cb": 53,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.008067385363119906,
+        "maxAbs": 0.02289665206493785,
+        "maxP": 0.9484704058661486,
+        "minC": 0.021823858365610904,
+        "range": 0.032150140455087683,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.009253488390149833
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": 0.02289665206493785
+        },
+        "factorCount": 138
+      }
+    },
+    {
+      "h": 0.0125,
+      "L": 600,
+      "first": 0.9770265050633498,
+      "last": 5.482273760296721,
+      "previousMaxDiff": 0.000057531892707629595,
+      "domainDiff": null,
+      "ground": {
+        "pd": 10,
+        "cb": 48,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.060996752586106595,
+        "maxAbs": 0.0673826351567186,
+        "maxP": 0.9999947105977575,
+        "minC": 0.0015204865405985207,
+        "range": 0.032171894563362,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.0673826351567186
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": -0.035210740593356604
+        },
+        "factorCount": 138
+      },
+      "weyl": {
+        "pd": 18,
+        "cb": 53,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.008067474157124277,
+        "maxAbs": 0.022877231265320486,
+        "maxP": 0.9505621463518005,
+        "minC": 0.022309305302553376,
+        "range": 0.032171894563362446,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.00929466329804196
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": 0.022877231265320486
+        },
+        "factorCount": 138
+      }
+    },
+    {
+      "h": 0.025,
+      "L": 800,
+      "first": 0.9770430344838132,
+      "last": 5.4823312921894285,
+      "previousMaxDiff": 0.000057531892707629595,
+      "domainDiff": 0,
+      "ground": {
+        "pd": 10,
+        "cb": 48,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.0609789031773289,
+        "maxAbs": 0.06735798966928996,
+        "maxP": 0.9999992326888183,
+        "minC": 0.001517410921424512,
+        "range": 0.03215014045508724,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.06735798966928996
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": -0.035207849214202724
+        },
+        "factorCount": 138
+      },
+      "weyl": {
+        "pd": 18,
+        "cb": 53,
+        "np": 24,
+        "nc": 71,
+        "medianAbs": 0.008067385363119906,
+        "maxAbs": 0.02289665206493785,
+        "maxP": 0.9484704058661486,
+        "minC": 0.021823858365610904,
+        "range": 0.032150140455087683,
+        "lo": {
+          "a": 8,
+          "b": 8,
+          "c": 64,
+          "det": -0.009253488390149833
+        },
+        "hi": {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "det": 0.02289665206493785
+        },
+        "factorCount": 138
+      }
+    }
+  ],
+  "ideal": {
+    "pd": 24,
+    "cb": 71,
+    "np": 24,
+    "nc": 71,
+    "medianAbs": 0,
+    "maxAbs": 8.881784197001252e-16,
+    "maxP": 0.15312692528573107,
+    "minC": 1,
+    "range": 1.7763568394002505e-15,
+    "lo": {
+      "a": 2,
+      "b": 28,
+      "c": 56,
+      "det": -8.881784197001252e-16
+    },
+    "hi": {
+      "a": 3,
+      "b": 22,
+      "c": 66,
+      "det": 8.881784197001252e-16
+    },
+    "factorCount": 138
+  },
+  "linear": {
+    "pd": 1,
+    "cb": 71,
+    "np": 24,
+    "nc": 71,
+    "medianAbs": 1.7296477357141273,
+    "maxAbs": 3.699524323610772,
+    "maxP": 1,
+    "minC": 1,
+    "range": 3.6514785531742686,
+    "lo": {
+      "a": 8,
+      "b": 12,
+      "c": 96,
+      "det": -3.699524323610772
+    },
+    "hi": {
+      "a": 2,
+      "b": 2,
+      "c": 4,
+      "det": -0.04804577043650353
+    },
+    "factorCount": 138
+  },
+  "sqrt": {
+    "pd": 7,
+    "cb": 66,
+    "np": 24,
+    "nc": 71,
+    "medianAbs": 1.1980539154738854,
+    "maxAbs": 2.3374003442456637,
+    "maxP": 0.9999764623440173,
+    "minC": 0.0038850591780127397,
+    "range": 2.2483889786051576,
+    "lo": {
+      "a": 8,
+      "b": 12,
+      "c": 96,
+      "det": -2.3374003442456637
+    },
+    "hi": {
+      "a": 2,
+      "b": 2,
+      "c": 4,
+      "det": -0.08901136564050594
+    },
+    "factorCount": 138
+  },
+  "random": {
+    "meanPrimeDark": 0.3971354166666667,
+    "meanCompositeBright": 0.7117077464788732
+  },
+  "offsetImpossible": true
+}
+```
+Interpretation: fine-grid independent FE reproduces PM2 classification (ground 10/24 prime dark, 48/71 composite bright; Weyl 18/24, 53/71), despite distinct consistent mass and quadrature. Compare manager finest FD E1=.9770154845, E96=5.4822353916; FE convergence and domain extension above. The finite matched-channel offset obstruction is robust to measured mesh changes; this is a scoped numerical falsification, not physical validation or RH proof. No lab data, no zeta inputs, no universal no-go, no CI run or rigorous continuum bound. Status P1 OPEN; prior C8 not superseded.
+
+RESUME HERE: manager audit C9 independent FE and the common-offset half-power interval condition. Next certification task: follow manager's next board assignment; if still on the local confinement model, independently enclose the two extremal factor-channel detunings or test actual overlap only if unowned. No routine user notification.
