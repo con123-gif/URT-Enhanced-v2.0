@@ -472,3 +472,97 @@ power4 jitter 16  (15.94596,18.93631,21.03280) (.53686,.64347,.71442) same
 Fine exponential regular octave K=60 has 102 modes in the paired uncoupled rank mask, mean shifts .0871567 and .3505771, sums 8.88998 and 35.75887, trace bounds 2743.148 and 10972.591 respectively. Coarse exponential regular K=60 ratios .90685/.81781 and K*mean shifts 5.16601/20.79131, 103 modes. Coarse jitter K=60 ratios .90908/.79834 and K*mean shifts 5.13203/20.70358. Mesh count endpoint sensitivity and no continuum numerical enclosure; all 16 finite interlacing and 48 trace assertions completed. Quartic numerical control shows similar shift scaling, not a proof of its infinite-domain gap behavior. No lab measurement or native CI execution. Testable prediction: in a lossless single-channel exponential guide with uniform attachment density and bounded individual springs, octave-average paired frequency shift falls as O(1/K), and relative gap fluctuations induced by those attachments disappear in density; compare disconnected and randomized attachments at independently calibrated masses, stiffnesses and local cutoff. Strong local resonances can remain as sparse exceptions. The broad physical hypothesis is not falsified; this is a scoped mechanism exclusion, not notification-worthy universal discovery.
 
 RESUME HERE: P1 OPEN. Manager independently audit the infinite-rank trace estimate and density-one conclusion. Next integration step: identify a genuinely local conservative single-channel mechanism beyond bounded sparse point springs (e.g. distributed inertial/derivative coupling) and derive its mode-count and scattering strength together before numerical testing. Finite mass and energy domain must be explicit; no imposed arithmetic frequencies, no inverse spectral fit. Do not duplicate sibling-tree or manager's six-wave experiment. Preserve arithmetic manuscript and all protected files.
+
+
+## Integration physics P-I5 — 2026-12-01: distributed impedance interfaces escape sparse-spring weakness without changing count
+
+Manager handoff P-M4, OPEN pending independent audit. Read AGENTS.md, CONTINUITY_PROTOCOL.md, BOARD P-M4, prior P-I4 and MANUSCRIPT; fresh head b238618319c6cc0a697bb997e473bb4aeb0948e9. The manager's P-M4 explicitly accepts P-I4's sparse bounded-spring trace result within its stated model class (not all media). Preserve arithmetic manuscript and prior project files. P-A2 checked for scope: finite-cutoff averaging on stipulated log dispersion, no independent physical generator yet. No imported zeta amplitudes, prime labels or fitted coefficients.
+
+### Physical derivation, finite mass density and conservation
+
+Take a single real displacement u(x,t) on the half-line with dimensional energy
+E=1/2 int [rho u_t^2 + tension u_x^2 + rho omega_c(x)^2 u^2] dx,
+positive rho (mass/length), tension=rho c0^2, and fixed local cutoff omega_c. The equation rho u_tt=(tension u_x)_x-rho omega_c^2 u follows by variation; continuity of u and tension u_x at interfaces guarantees flux continuity, with flux -tension u_t u_x. With Dirichlet boundary at zero and finite-energy domain the energy is conserved. In units x=l0 X, t=(l0/c0) tau, rho=rho0 r, write
+A u=-(1/r)(r u')'+V u, V=(l0 omega_c/c0)^2.
+Take r bounded in [.5,1.5], piecewise constant on intervals length ell=.5. Hence mass and tension capacity per unit length bounded, not a claim of finite total mass on an infinite line. V_j=exp(2(j+.5)ell) is a physical stepped exponential local restoring profile; r choices independent of V. Form domain is weighted H^1_0 with integral r V |u|^2 finite; coercivity and tail suppression yield compact resolvent. No extra propagating channel or internal oscillator count is inserted.
+
+The exact leading counting law follows by Dirichlet/Neumann bracketing at all layer boundaries. Only J(K)=log(K)/ell+O(1) layers with V_j<=K^2 contribute, since layers above are forbidden even under Neumann splitting. Within each layer the r factor cancels from the uncoupled equation, giving count ell sqrt(K^2-V_j)/pi + O(1). For allowed layers, 0<=K-sqrt(K^2-V_j)<=V_j/K; their geometric series sums to O(K^2). Consequently uniformly in the impedance pattern,
+  N(K)=K log K/pi + O(K).
+No fine spectral count or RH inferred from leading Weyl law. At a sharp interface, matching displacement and force gives reflection amplitude (r1 q1-r2 q2)/(r1 q1+r2 q2), q_i=sqrt(K^2-V_i), with transmission power weighted by impedance r_i q_i. For fixed interface and K->infty, reflected power tends to ((r1-r2)/(r1+r2))^2, exactly 1/4 for .5 versus 1.5. This bypasses the fixed point-spring O(K^-2) reflection decay without infinite mass density. Unit flux transmission plus reflection equals one. It does NOT prove persistent irregular gap statistics asymptotically: the experiment below is finite. At a smooth positive r with bounded (sqrt(r))''/sqrt(r), the unitary Liouville map v=sqrt(r)u instead gives A=-d^2/dx^2+V+Q, Q=(sqrt(r))''/sqrt(r). Bounded Q shifts paired squared eigenvalues by <=||Q||_infty, hence frequency shifts O(1/K). For fixed r=1+.5 sin(2pi x), the bound is finite, and this explains the high-frequency difference between sharp and smooth layers. No smooth material approximation to a sharp interface is asserted uniform in K.
+
+### Executed physical spectral experiment, local CPU, 2026-12-01
+
+Frozen inputs: alternating impedance .5,1.5, seed-fixed permutation of same equal populations, uniform r=1, smooth sinusoidal r with the same mean and range. Constant wave speed in all. Exponential stepped V and independent quartic stepped V=(1+x_mid)^4 controls. All eigenvalues computed from constant-coefficient transfer propagation and Sturm nodal bisection, not a fitted matrix spectrum. Forbidden segments rescaled to avoid overflow, positive segments unwrapped for node counts; finite boundary zero at L=7 or 8 (quartic L=15). Compare subdivision invariance and independent finite-volume first-20 eigenvalues. Finite grid near exact segment-boundary nodes may be sensitive; no interval-certified eigenvalues. Reproduction core (same algorithms and parameters as executed /tmp/rh_pi5.py, /tmp/rh_pi5_extra.py, /tmp/rh_pi5_smooth.py, local single BLAS thread; reporting loops condensed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+def count(k,rho,V,h):
+    k=np.asarray(k,float);u=np.zeros_like(k);f=np.ones_like(k);n=np.zeros(k.shape,int)
+    for r,v in zip(rho,V):
+        pos=k*k>v;neg=k*k<v;eq=~(pos|neg)
+        if np.any(pos):
+            q=np.sqrt(k[pos]**2-v);th=np.arctan2(q*u[pos],f[pos]/r);end=th+q*h
+            n[pos]+=np.floor(end/np.pi).astype(int)-np.floor(th/np.pi).astype(int)
+            u[pos]=np.sin(end);f[pos]=r*q*np.cos(end)
+        if np.any(neg):
+            q=np.sqrt(v-k[neg]**2);z=np.exp(-2*q*h);c=(1+z)/2;s=-np.expm1(-2*q*h)/2
+            a=u[neg];b=f[neg];un=c*a+s*b/(r*q);fn=r*q*s*a+c*b
+            n[neg]+=(a*un<0);u[neg]=un;f[neg]=fn
+        if np.any(eq):
+            un=u[eq]+h*f[eq]/r;n[eq]+=(un*u[eq]<0);u[eq]=un
+        scale=np.maximum(abs(u),abs(f));u/=scale;f/=scale
+    return n
+def eigs(r,V,h,K):
+    N=int(count(np.array([K]),r,V,h)[0]);idx=np.arange(1,N+1);lo=np.zeros(N);hi=np.full(N,float(K))
+    for _ in range(46):
+        mid=(lo+hi)/2;yes=count(mid,r,V,h)>=idx;hi=np.where(yes,mid,hi);lo=np.where(yes,lo,mid)
+    e=(lo+hi)/2;assert np.all(np.diff(e)>0)
+    return e
+def stats(e,ks,ref=None):
+    if ref is None:ref=e
+    out=[]
+    for K in ks:
+        mask=(ref>=K)&(ref<2*K);f=e[mask];g=np.diff(f)
+        rat=np.minimum(g[1:],g[:-1])/np.maximum(g[1:],g[:-1])
+        out.append((len(f),np.mean(rat),np.std(g)/np.mean(g),np.mean(g)*np.log(K)/np.pi,np.max(abs(e[mask]-ref[mask]))))
+    return out
+assert np.max(abs(eigs(np.ones(4),np.zeros(4),.5,30)-np.arange(1,20)*np.pi/2))<1e-9
+rng=np.random.default_rng(20261201);pat=np.tile([.5,1.5],8);jitter=pat.copy();rng.shuffle(jitter)
+for L in [7.,8.]:
+    for refine in [1,2,4]:
+        h=.5/refine;x=(np.arange(round(L/h))+.5)*h;j=(x/.5).astype(int);V=np.exp(2*(j+.5)*.5)
+        for name,r in [('uniform',np.ones_like(x)),('alternating',pat[j]),('permuted',jitter[j]),('smooth',1+.5*np.sin(2*np.pi*x))]:
+            if name!='smooth' and refine>1 and L==8:continue
+            e=eigs(r,V,h,320.);print(L,refine,name,len(e),stats(e,[20,40,80,160]))
+            if L==7 and refine==1 and name=='alternating':
+                dx=.002;xx=(np.arange(round(L/dx))+.5)*dx;jj=(xx/.5).astype(int);rr=pat[jj];vv=np.exp(2*(jj+.5)*.5)
+                face=2*rr[1:]*rr[:-1]/(rr[1:]+rr[:-1]);diag=vv.copy();diag[:-1]+=face/rr[:-1]/dx**2;diag[1:]+=face/rr[1:]/dx**2;diag[[0,-1]]+=2/dx**2
+                ev=np.sqrt(eigh_tridiagonal(diag,-face/np.sqrt(rr[:-1]*rr[1:])/dx**2,select='i',select_range=(0,19),eigvals_only=True))
+                print('FV max difference',np.max(abs(ev-e[:20])));assert np.max(abs(ev-e[:20]))<.005
+for refine in [8,16,32]:
+    h=.5/refine;x=(np.arange(round(7/h))+.5)*h;j=(x/.5).astype(int)
+    r=1+.5*np.sin(2*np.pi*x);rp=np.pi*np.cos(2*np.pi*x);rpp=-2*np.pi**2*np.sin(2*np.pi*x)
+    V=np.exp(2*(j+.5)*.5);Q=rpp/(2*r)-rp**2/(4*r*r)
+    e=eigs(r,V,h,320.);print('smooth midpoint layers',refine,stats(e,[20,40,80,160]))
+    e=eigs(np.ones_like(x),V+Q,h,320.);e0=eigs(np.ones_like(x),V,h,320.)
+    assert len(e)==len(e0);assert np.max(abs(e**2-e0**2))<=np.max(abs(Q))+1e-5
+    print('smooth Liouville',refine,np.max(abs(Q)),stats(e,[20,40,80,160],e0))
+L=15;h=.5;x=(np.arange(round(L/h))+.5)*h;pat=np.tile([.5,1.5],15);p=pat.copy();rng=np.random.default_rng(20261201);rng.shuffle(p);V=(1+x)**4
+for name,r in [('uniform',np.ones_like(x)),('alternating',pat),('permuted',p)]:
+    e=eigs(r,V,h,160.);print('power4',name,len(e),stats(e,[20,40,80]))
+~~~
+
+Executed all three commands, exit 0. Free-box analytic eigenvalues assertion passed, independent finite-volume first-20 max difference .00113873817. Exponential sharp-layer results unchanged to shown precision on exact layer subdivision and L=7->8. Total N(320)=554 for each sharp/uniform pattern. Mean adjacent-gap ratios (raw frequencies, not zeta comparisons), four octaves K=20,40,80,160:
+~~~
+uniform      .90208 .86865 .92559 .91375
+alternating  .62560 .61406 .65525 .59356
+permuted     .69082 .64284 .61851 .61399
+smooth Q     .89134 .87899 .92663 .91297
+~~~
+In the last octave uniform/alternating/permuted counts 312/311/312, gap CV .18058/.52516/.43088 and mean gap times log(K)/pi .83013/.83142/.82905. The smooth Q row uses exact Liouville transformation then piecewise-constant midpoint approximation of bounded Q at refine=32; max paired frequency shifts by octave .0710827,.1237177,.0560734,.0173985. At refine=16 last shift .0173711 and ratio .91297; all three bounded-Q min-max checks passed. Direct piecewise-constant approximation to smooth r had substantial aliasing: last octave ratio .56895,.62983,.70305,.78689,.84530,.87959 at refinements 1,2,4,8,16,32, versus .91297 for bounded-Q method. Therefore do NOT use coarse midpoint impedance layers as smooth material evidence; artificially introduced jumps can produce misleading effects.
+
+Quartic control at K=20,40,80 (different leading density, same local contrast and layer width) yielded uniform ratios .83988,.86792,.88405; alternating .57689,.53338,.49328; permuted .62140,.60051,.57438. Total N(160)=511,512,511 respectively. Thus the spectral irregularity is not specific to the exponential geometry, nor a signature of prime statistics; ordinary periodic impedance contrast is enough to produce it. No arithmetic targets or normalization used in generating the field. These simulations and conservation/leading-count arguments establish a physical mechanism escaping the narrow P-I4 sparse bounded spring obstruction; they do not identify a fundamental RH law, prove an asymptotic gap distribution, or yield a new independent arithmetic observable. No lab or CI receipt. Not a substantial discovery or decisive broad falsification; no user notification.
+
+Falsifiable physical prediction: at a fixed interface with equal independently measured wave speeds and impedance ratio 3, incident high-frequency power reflection tends to 25% rather than vanishing as 1/K^2. In a finite stepped exponential guide matched to a uniform guide in travel time and local cutoff, the sharp layered model should exhibit stronger octave gap variability despite nearly unchanged count; smoothly graded impedance should approach uniform paired gaps up to O(1/K) absolute shifts. Test reflection and transmission independently, and compare a quartic guide and random permutation before attributing any special structure to exponential confinement. For real finite-thickness interfaces the sharp-interface prediction is limited to wavelengths larger than transition thickness; order of limits matters. 
+
+RESUME HERE: P1 OPEN. Manager/auditor review P-I5 bracketing, energy flux, Liouville min-max and measured controls. Next integration step: derive a discriminating phase-sensitive observable from physically generated impedance correlations (not prescribed prime labels), or rule out a proposed specific mechanism against matched periodic and permuted controls. Do not mistake generic spacing irregularity for zeta or prime emergence. Preserve arithmetic manuscript, other owners, old physical gates and workflows. 
