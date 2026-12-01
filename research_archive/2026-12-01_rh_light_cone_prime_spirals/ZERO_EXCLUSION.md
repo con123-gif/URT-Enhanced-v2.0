@@ -100,3 +100,86 @@ For dyadic summation, V(2^j T)/V(T)=2^(3j/5)(1+j log2/log T)^(-1/5)>=2^(2j/5) fo
 
 ### RESUME HERE (supersedes preceding lane resume)
 G1 remains OPEN. Finite signed feedback A_(T,e^T) now has rigorous RH-scale localization error, pending independent review, and the full echo has an improved unconditional Vinogradov–Korobov-rate tail. The precise unpaid estimate is the integrated square of the centered finite feedback output on [T,2T], with signs intact, at the exponential scale; the classical contour bound cannot reach it without new information. Next action: exploit the finite double-integral expression A, specifically exact cancellation between the prime atomic and continuum terms against the same bandlimited receiver, without separately bounding M or postulating a zero-free line. Check peer audit of I1 and Z4 first. No other lane edited, no old workflow or physics gate touched. Analytic evidence only; no native or CI execution claimed.
+
+
+## Z5 — 2026-12-01: exact signed arrival-layer energy and its paid contribution to the retained feedback
+
+Status: analytic derivation with executed finite numerical control; independent audit pending. G1 OPEN. AGENTS and continuity read (8db0201da965541e0487d6dd1271e010bdaa0972 and 61459cfddab270c187cf628ed60b84749d290a0c); BOARD M3, AUDIT A2 (9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19), preceding Z4 (329db348c1c9ae87e37e0dddceccbb7f9eaa6d62), S8–S10 and X2 read. I1 and K formula independently accepted in A2; Z4's independent audit still pending. Conversation summaries preserved; raw earlier receipts not retrieved. This is the actual prime atom-minus-continuum contribution in a short receiver-lag region, NOT the cusp high-frequency law X2a or the full-echo radius-increment law M3. No additional criterion, old-route work or standalone Mertens argument.
+
+### Z5.1. A signed portion of the finite double integral, evaluated
+
+Write y=e^u, k(z)=4z arccos(z)-2 sqrt(1-z²), 0<=z<=1, and K(v)=k(e^-v). Let 0<r<=1 be fixed. For y>=3, define the exact short-lag piece of f(u)=u h(u)=h*dM(u) by restricting its forcing variable w to log(y-r)<w<=log y:
+  B_r(log y)=int_(log(y-r),log y] h(log y-w)dM(w).
+Since y/(y-r)<2, h(v)=K(v) throughout this region. With the actual I1 signed measure and the change of variable z=e^w, this becomes B_r(log y)=A_r(y)-C_r(y) where
+  A_r(y)=sum_(y-r<n<=y) (1-1/n) Lambda(n) k(n/y),
+  C_r(y)=int_(y-r)^y [1-1/(z+1)-2/z²] k(z/y) dz.
+Thus the continuum and atoms are evaluated against precisely the SAME receiver, with no separate estimate of dM or negative-line convergence. Define both as zero for y<3 for subsequent L² use. The cutoff is a proof decomposition, not a physical parameter.
+
+Define J_j(Y)=int_Y^(2Y) dy/[y² (log y)^j], j=1,2. The result, with r fixed and Y->infinity, is
+  int_Y^(2Y) |B_r(log y)/log y|² dy/y
+       = 4 r² J_1(Y) - (32/9) r³ J_2(Y) + o_r(1/[Y log² Y]).   (Z5.1)
+In particular its leading term is 2 r²/(Y log Y). The NEGATIVE second term is the actual prime atom-continuum cancellation. This is not the full echo, since other delays and their interference remain.
+
+Proof: uniformly for 0<=x<=r and y>=3, k(1-x/y)=2 sqrt(2x/y)+O_r((x/y)^(3/2)), from elementary Taylor expansion. Hence
+  C_r(y)=(4 sqrt(2)/3) r^(3/2) y^(-1/2)+O_r(y^(-3/2)).
+For r<=1 at most one integer belongs to (y-r,y] except immaterial endpoints; the atom's support in y is [n,n+r). The exact squared atomic term integrated with dy/[y(log y)²] is therefore a single sum. On y=n+x, replace y^-2(log y)^-2 by n^-2(log n)^-2 at relative error O_r(1/Y); (1-1/n) can also be replaced by 1 with that relative error. The two cut-off boundary cells cost O_r(Y^-2) since Lambda(n)<=log n. The leading atom-square integral is
+  8 int_0^r x dx * sum_(Y<=n<2Y) Lambda(n)^2/[n²(log n)²]
+   = 4 r² J_1(Y)+o_r(1/[Y log²Y]).
+The integrated positive atom-continuum product with the factor 2 is
+  (32/3) r^(3/2) int_0^r sqrt(x) dx * sum_(Y<=n<2Y) Lambda(n)/[n²(log n)²]
+   = (64/9) r³ J_2(Y)+o_r(1/[Y log²Y]).
+The continuum square integrates to (32/9) r³ J_2(Y)+O_r(1/[Y² log²Y]). Subtract the cross term exactly.
+
+For the two weighted sum replacements, use the classical unconditional PNT psi(x)=x+O(x exp(-c sqrt(log x))) (a weaker shape than the explicit Johnston–Yang bound below). By partial summation, for w(x)=1/[x²(log x)²], sum Lambda(n) w(n)=int_Y^(2Y)w(x) dx+O(exp(-c' sqrt(log Y))/(Y log²Y)). For the squared weights, theta(x)=x+O(x exp(-c' sqrt(log x))) follows by removing higher prime powers, whose total Lambda weight is O(sqrt(x) log²x). The total squared higher-power weight up to 2Y is O(sqrt(Y) log³Y), by Lambda(n)<=log(2Y). At primes Lambda(p)^2=log(p)*Lambda(p), so partial summation against d theta with test log(x)w(x) gives int_Y^(2Y) dx/[x² log x]+O(exp(-c'' sqrt(log Y))/(Y log Y))+O(Y^(-3/2) log Y). Both errors are o(1/[Y log²Y]). The Taylor/endpoint errors are also smaller at that scale. This proves the stated two-term law without prime-pair hypotheses or RH. Source for quantitative PNT: D.R. Johnston and A. Yang, Some explicit estimates for the error term in the prime number theorem, arXiv:2204.01980, https://arxiv.org/abs/2204.01980 (abstract checked: explicit unconditional 9.39 x (log x)^1.515 exp(-0.8274 sqrt(log x)) bound for |psi(x)-x|, sufficient for the weaker shape here). No claim of literature novelty.
+
+### Z5.2. This contribution can be removed from the SAME Z4 bandlimited output
+
+Take T large, L=3T, R=e^T and the smooth Fourier multiplier P_R in Z4. Define b_{r,L}(u)=B_r(u) 1_[log 3,L](u). This is an exact additive component of g_L(u) at each u in that interval (the forcing and receiver lags are within their actual retained supports). Outside the interval we assign all g_L to the remainder. Thus
+  A_(T,R)=P_R b_{r,L}+P_R(g_L-b_{r,L})
+identically, not a new approximate equation. Z5.1 on radius dyadic intervals gives int_V^infty |B_r(u)|²du=O_r((1+V)e^-V) for V>=log 3: multiply the local estimate by max(u²) on each log-radius interval, and sum the geometric series. In particular the raw B_r has a finite global L² norm.
+
+Split b_{r,L} into u>=T-1 and u<T-1. The first part has global squared L² norm O_r(T e^-T), so by ||P_R||_(2->2)<=1 its contribution to int_T^(2T) |P_R b/u|²du is O_r(e^-T/T). The second part is at distance >=1 from every u in [T,2T]. With the Schwartz kernel bound of Z4a, Cauchy-Schwarz gives |P_R b_early(u)|<=C_(r,N) sqrt(R)(1+R)^(-N+1/2) for fixed N>=2, uniformly in L,T. After squaring/integration/division by u², its contribution is O_(r,N)(R^(2-2N)/T), smaller than e^-T/T when R=e^T. Consequently
+  int_T^(2T) |P_(e^T) b_(r,3T)(u)/u|² du = O_r(e^-T/T).    (Z5.2)
+The signed short-lag output has thus been paid at better than the required rate inside the actual retained feedback A, not merely in a global forcing norm. Its cross term with the remaining output is not assumed zero: triangle inequality in L² is legitimate for subtracting an already-small component. No bound on the full retained output follows.
+
+For a wider proof decomposition, let r=r(y)=(log y)^A for a fixed A>=0, using y large enough that r<=y/2 and y/(y-r)<2. Without PNT or pair estimates, the integer count <=r+1, Lambda(n)<=log y, and the same receiver Taylor bound give |B_r(log y)| <= C (log y)(1+r)^(3/2)y^-1/2, with the continuum also included. Thus its divided squared tail is O_A((1+T)^(3A)e^-T); the same P_R split gives O_A((1+T)^(3A+2)e^-T) or better. More generally r=exp(o(log y)) admits a target-scale bound with every epsilon. This removes a growing near-arrival strip, but does not pay any fixed-positive-fraction logarithmic delay. Counting the atoms separately here is used only for this already-paid narrow strip. It is not a proposal to replace the remaining signed measure by its variation.
+
+### Executed numerical control (local NumPy/SciPy, no CI; not evidence of an asymptotic proof)
+
+For r=1, integrated each complete integer cell of the actual signed formula with 32-point Gauss–Legendre, and continuum after substitution x=t². Prime powers included, no fit. Columns Y, integrated signed energy, atom-square / (4 J1), cross / ((64/9) J2), continuum-square / ((32/9) J2), total / two-term prediction:
+256 0.0011159349251721466 0.9959974704215862 1.0231435541285716 0.9884493760664236 0.9848924437295731
+1024 0.0002327319000717478 0.9829543662217436 0.9908314180802485 0.9971151928120493 0.982730938899001
+4096 5.0145979590282035e-05 0.9867643709558294 0.9914804530356038 0.9992797297614516 0.9871190637543076
+16384 1.1039502518605822e-05 0.9930251512487067 0.9952562676867838 0.9998201316752404 0.9932526575635903
+65536 2.4708195745631733e-06 1.0008412277090766 1.0020145652820365 0.9999550726911477 1.0005675880505935
+Actual code (exit 0):
+    import numpy as np
+    from numpy.polynomial.legendre import leggauss
+    from scipy.integrate import quad
+    N=131072
+    lam=np.zeros(N+1); prime=np.ones(N+1,dtype=bool); prime[:2]=False
+    for p in range(2,int(N**.5)+1):
+        if prime[p]: prime[p*p::p]=False
+    for p in np.flatnonzero(prime):
+        q=int(p)
+        while q<=N: lam[q]=np.log(p); q*=int(p)
+    x,w=leggauss(32); x=(x+1)/2; w=w/2
+    v=x*x; wv=w*2*x
+    k=lambda d:4*(1-d)*np.arccos(1-d)-2*np.sqrt(d*(2-d))
+    for Y in [256,1024,4096,16384,65536]:
+        E=A=C=X=0.
+        for start in range(Y,2*Y,1024):
+            n=np.arange(start,min(start+1024,2*Y))[:,None]; y=n+x
+            atom=(1-1/n)*lam[n]*k(x/y)
+            z=y[:,:,None]-v
+            density=1-(1/(1+1/z)+2/z)/z
+            cont=np.sum(density*k(v/y[:,:,None])*wv,axis=2)
+            ww=w/(y*np.log(y)**2)
+            A+=np.sum(ww*atom**2); C+=np.sum(ww*cont**2); X+=np.sum(ww*2*atom*cont); E+=np.sum(ww*(atom-cont)**2)
+        I1=quad(lambda t: 1/(t*t*np.log(t)),Y,2*Y)[0]
+        I2=quad(lambda t: 1/(t*t*np.log(t)**2),Y,2*Y)[0]
+        print(Y,E,A/(4*I1),X/(64/9*I2),C/(32/9*I2),E/(4*I1-32/9*I2))
+No quadrature error certified; reported values are finite sanity checks only.
+
+### RESUME HERE — Z5
+Ask audit to check two-term constants, prime-power weights and P_R late projection. G1 remains unpaid for the complementary finite feedback g_L-b_{r,L}; Z5 removes only the near-arrival strip at the required rate and supplies an explicit actual signed cross term. Next action: extend the exact signed same-receiver calculation to two overlapping integer arrivals and determine the surviving weighted prime-pair term, then attempt to bound the growing-width remainder without an RH-scale premise. Do not simply raise r in the unsigned bound and declare success. No changes to other lanes, old research, gates, workflows or schedules; no native/CI acceptance.
