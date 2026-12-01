@@ -158,3 +158,96 @@ Provenance: DLMF 5.12.1 https://dlmf.nist.gov/5.12.E1 (beta integral), DLMF 25.2
 ## RESUME HERE — cycle 3
 
 Manager/editor/auditor handoff: check the recovered bridge normalization and the unfiltered pole obstruction, G8.1 atom-continuum signs, G9.1 and G10.1 shell/arrival estimates. Retain the actual H and G1 unchanged. Next single step: seek genuine cancellation in the retained earlier-lag C sector using the exact product coefficients against the same J (rather than unsigned bounds), and test whether any resulting bound transports to the actual I1 feedback. If such transport cannot be established, report it rather than introducing another independent root. No old research, protected workflow, physical gate, peer file or schedule changed.
+
+
+## Cycle 4 — 2026-12-01: exact squarefree transport into the actual echo; early-delay sector paid
+
+Status: analytic derivation G11–G13, independent audit pending; G1 OPEN. AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819, OBLIGATIONS I1/I3 666ed1e1453b24e1657a754eb7521577ca451833, MANUSCRIPT 9146ea1632d7ca498e506ac9732bc4bdf7285d40, CONE_ENERGY C3 fb05b4e2bf1a708e63acf1ed274fb46477503c39, AUDIT A3 8e07b34d40dd984a8df160e6c61a469cacec464a, ZERO_EXCLUSION Z6 a0b1ca78af5a5e4e26de6c15ddc682f04a5081d9 and owned G8–G10 78d339de4216c92e5cce183ce733a8ecf60727fe inspected. Earlier discussion and previous reported commit f0adfffe6b8d026f6c9daed82923d31df5ccb8d5 are continuity anchors; no independent raw historical simulation retrieved. Follow manager's M4 handoff: exact signed mixed coefficient into I1/M4, not a competing RH criterion.
+
+### G11. Multiplicative cancellation transports cone geometry to the actual echo's signed divisor weights
+
+Retain A, L, nu=A-L, B and C=nu*nu-B of G8. Write a(n)=totient(n)/n, m(n)=mu(n)/n; use distinct notation for arithmetic convolution (star below for Dirichlet convolution when applied to sequences) and time convolution of causal measures/functions. For each prime p define a sequence A_p supported on p^k (k>=1) with A_p(p^k)=log(p)/p^k. Let A_ar=sum_p A_p and C_at=sum_(p!=q) A_p*A_q (ordered). These are the atoms of A and C respectively on the log-time axis. In the initial absolutely convergent half-plane Re s>1 all transforms below agree with their causal convolutions.
+
+For n containing p^e, e>=1,
+ (a*A_p)(n)=a(n) log(p)/(p-1).
+Indeed the p-local numerator divided by log(p) is
+ (1-1/p) sum_(k=1)^(e-1) p^(-k)+p^(-e)=1/p,
+ including e=1. For p not dividing n the contribution vanishes. Multiplicativity gives
+ (a*C_at)(n)=a(n) [(sum_(p|n) log(p)/(p-1))^2-sum_(p|n) (log(p)/(p-1))^2].
+The raw exponent dependence saturates: further powers of an already present prime do not change the normalized interaction coefficient.
+
+The more useful signed version uses m instead of a. The p-local generating factor is
+ (1-z)(log(p) z/(1-z))=log(p) z, z=p^(-(s+1)).
+For a selected p this cancels every local power p^e, e>=2. For unselected primes the local factor 1-z already has squarefree support. Consequently, exactly on ALL positive integers (including n=1, with empty sums),
+ (m*A_ar)(n)=-m(n) log n,
+ (m*C_at)(n)=m(n) D_2(n),                         (G11.1)
+where D_2=(log n)^2-sum_p (v_p(n)log p)^2 is the original null-cone defect. Proof of the second identity: for squarefree n and distinct p,q dividing n, replacing the two selected local -z factors with log(p)z, log(q)z changes the sign twice and multiplies by log(p)log(q). Ordered sum gives D_2 because each valuation is one. For nonsquarefree n both sides vanish by the local cancellation, not by assuming squarefree input. This is stronger than the corresponding unsigned geometry: the actual divisor inversion cancels higher prime powers exactly, preserving pair interactions only in squarefree weights. The signed coefficients retain mu, not its absolute value.
+
+Now S(x)=sum_(j<=x) K(log(x/j)), as in audited M2 (S=0 for x<1), and V(t)=S(exp(t)) for t>=0, zero otherwise. Write V_1(t)=int_0^t V(v)dv and V_2(t)=int_0^t (t-v)V(v)dv for t>=0, zero otherwise. The audited actual echo is h=V*m_log with m_log=sum_n m(n)delta_(log n), via a=1*m. Use C=C_at,log-2 A*L+L*L (G8). Local finiteness and (G11.1) give the exact finite formula at every t>=0:
+ **(h*C)(t)=sum_(d<=exp t) mu(d)/d [D_2(d)V(t-log d)+2 log(d)V_1(t-log d)+V_2(t-log d)].**       (G11.2)
+No signs, center terms, or repeated-prime corrections are dropped. The two continuum pieces have PLUS signs here because m*A_ar=-m log; those signs are not a positivity assertion since m is signed. All convolutions are locally finite, including the continuum terms, and Fubini on bounded time intervals suffices. In transform language,
+ L[h*C](s)=N_K(s) zeta(s) [sum_d m(d)D_2(d)d^(-s)+(2/s)sum_d m(d)log(d)d^(-s)+(1/s^2)sum_d m(d)d^(-s)]
+ =H(s)[P(s)^2-B_2(s+1)].
+This is an exact coefficient-level transport from the normalized pair geometry to the original signed circular diffraction receiver, not an assertion that the auxiliary filtered J*C is h.
+
+For the I1 relation, write dM=dR-nu+g du (equivalently dM+nu=dR+g du, by direct comparison of atomic and continuum densities), and put V_m=dR+g du, a measure distinct from V above. Then
+ h*nu=h*V_m-t h.
+The identity t(h*nu)=(t h)*nu+h*(u nu) for causal convolution yields
+ h*C=t^2 h -2(t h)*V_m+h*(V_m*V_m-u dM-B).
+Here u dM is the measure weighted by its coordinate, not an independent multiplication. To check: t^2 h=h*(dM*dM+u dM) follows by applying the same product rule to I1; expand (V_m-dM)^2 and commute causal convolution. This connects the geometry to the actual nonlinear-looking feedback without assuming cancellation in separate forcing terms. At s0=rho-1 for an off-line zero of order m0, the transform H(s)[P^2-B_2] has exact pole order m0+2, leading coefficient m0^2 times the leading coefficient of H. At a numerator zero rho, H has a zero and P^2-B_2 is regular since Re rho>0; this product cannot introduce a numerator pole. Thus actual shifted resonance information survives. This is a structural transport, NOT a new upper bound or a replacement governing criterion.
+
+### G12. Exact M4 mixed coefficients and an obstruction to naive inversion
+
+For a fixed horizon N=floor(2Y), take the first (atomic) term of G11.2 on y in [Y,2Y]. Apply M2's Bessel formula to V(log(y/d)), including inactive terms. Its reduced coefficient for j/d=a/b is
+ C_b^(2)=sum_(l<=N/b) mu(bl)D_2(bl)/l^2,
+multiplying precisely the same pair of Bessel kernels J1(2pi ya/b)/(ab) and J0(2pi ya/b)/(pi y a^2) as in M4; retain the constant terms sum_(d<=N)mu(d)D_2(d)/d - zeta(2)/(pi y)sum_(d<=N)mu(d)D_2(d). For squarefree b,
+ C_b^(2)=mu(b) sum_(l<=N/b, (l,b)=1) mu(l)/l^2 [D_2(b)+2 log(b)log(l)+D_2(l)].
+For nonsquarefree b it is zero. This follows from the cone identity for coprime products; terms with nonsquarefree l vanish. This formula is exact for the finite cutoff, not an infinite Euler-product substitution. In M4's slow sector l is short, so all three signed sums must be retained. Uniform |C_b^(2)|<=zeta(2)log^2 N follows from D_2(d)<=log^2 d. If the very same audited M4 smoothing estimate is used for this atom term, its high-frequency error gains only this log^2 N factor, still superalgebraically small at R=(log Y)^4; this is conditional on independent acceptance of M4, not an estimate of either integrated continuum term or the full original level.
+
+An explicit obstruction to extracting the original M4 coefficient by division by the cone defect: for ANY prime b in (N/2,N], l=1 is the only term, C_b^(2)=0 whereas the original C_b=mu(b)=-1. Such primes exist for arbitrarily large N (e.g. choose N=b odd prime). Even a bound on each atomic mixed coefficient separately is therefore not a bound on the original prime-denominator block. This does not prove that a transport of the full joint expression is impossible: the continuum terms in G11.2 and the cross-sector cancellation may carry the missing information. In particular it is invalid to omit them, divide by D_2(b), or infer a uniform bound for the actual M4 scalar from an auxiliary earlier-lag estimate.
+
+### G13. An unconditional payment of the entire early half of the auxiliary geometry convolution
+
+This extends G10 in the opposite direction using only the actual C of G8, not an artificial independent-phase model. For integer j>=0,
+ |C|([j,j+1))<=C0(1+j)^2.
+The atom at n=p^a q^b weighs 2 log(p)log(q)/n <= (j+1)^2 exp(-j) on this shell; unique factorization gives at most exp(j+1) such integers. The continuum density u-2A([0,u]) has magnitude <=C(1+u)^2 by integer harmonic-log comparison as in G10. Therefore for t>=2, with the filtered J of G9,
+ |int_[0,t/2] J(t-u)dC(u)| <= C sum_(0<=j<=floor(t/2)) (1+j)^2(1+t-j)exp(-(t-j))
+ <= C'(1+t)^3 exp(-t/2).
+The partially clipped last shell obeys the same bound after an absolute constant adjustment. Squared tail integration gives O((1+T)^6 exp(-T)). Along with G10's final arrival strip this confines the unpaid auxiliary signed interval to (t/2,t-exp(-t/3)] (endpoints can be assigned to either part as long as counted once). It does NOT pay the corresponding interval when J is replaced by h; that substitution would need a bound on h precisely not yet available. No independence or vanishing of mixed energies assumed. G1 remains open.
+
+### Executed exact finite coefficient controls (local Python, not CI)
+
+For n<=4096 test G11.1 and its unsigned counterpart coefficientwise with log(p) treated as formal independent variables (remove the common log factors). All rational arithmetic exact. 9515 first-order and 7611 distinct unordered pair instances for each of the signed and totient forms: 34252 equalities; 3630 pair instances involve nonsquarefree n, where the signed coefficient is exactly zero. Actual local exit 0. This is a finite verification, not evidence of an infinite cancellation rate. Reproduce:
+```python
+from fractions import Fraction as F
+from itertools import combinations
+from math import prod
+N=4096
+def fac(n):
+    out={};p=2
+    while p*p<=n:
+        while n%p==0:out[p]=out.get(p,0)+1;n//=p
+        p+=1
+    if n>1:out[n]=1
+    return out
+fs=[{}]+[fac(n) for n in range(1,N+1)]
+m=[F(0)]+[F((-1)**len(fs[n]),n) if all(k==1 for k in fs[n].values()) else F(0) for n in range(1,N+1)]
+a=[F(0)]+[prod((F(p-1,p) for p in fs[n]),start=F(1)) for n in range(1,N+1)]
+first=pair=0;non_squarefree_pairs=0
+for n in range(1,N+1):
+    for p,e in fs[n].items():
+        assert sum((m[n//p**k]/p**k for k in range(1,e+1)),F(0))==-m[n]
+        assert sum((a[n//p**k]/p**k for k in range(1,e+1)),F(0))==a[n]/(p-1)
+        first+=1
+    for (p,e),(q,f) in combinations(fs[n].items(),2):
+        assert sum((m[n//(p**k*q**l)]/(p**k*q**l) for k in range(1,e+1) for l in range(1,f+1)),F(0))==m[n]
+        assert sum((a[n//(p**k*q**l)]/(p**k*q**l) for k in range(1,e+1) for l in range(1,f+1)),F(0))==a[n]/((p-1)*(q-1))
+        pair+=1
+        non_squarefree_pairs+=m[n]==0
+print(N,first,pair,non_squarefree_pairs,2*(first+pair))
+# 4096 9515 7611 3630 34252
+```
+
+## RESUME HERE — cycle 4
+
+Manager/integration/auditor handoff: G11.1–2 transport exact cone pair weights through the signed divisor inversion and I1; G12 shows why the atomic mixed coefficient cannot invert the original M4 slow sector and records the two required continuum pieces; G13 pays early auxiliary arrivals only. Single next geometry action: combine the signed continuum primitive V_1,V_2 terms in G11.2 with the same frozen horizon and M4 smoothing to see whether the prime-denominator obstruction can be removed by a joint coefficient identity, or identify the remaining correlation precisely. Do not launch another equivalent RH target or claim a physical metric. Existing old project, gates, workflows, manager/integration/peer files and schedules unchanged. No claim of literature novelty, completed RH proof or native CI receipt.
