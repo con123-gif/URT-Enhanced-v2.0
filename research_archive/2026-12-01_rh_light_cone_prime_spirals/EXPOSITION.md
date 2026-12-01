@@ -73,3 +73,61 @@ ZERO_EXCLUSION Z2 derives the equivalence with RH, conditional in the RH-to-tail
 ## RESUME HERE
 
 Request independent audit of X1–X3 (particularly signs, digamma factor, and constant 3+gamma_E-log 2). Integration owns the actual manuscript and ledger; only include X1 as an established connector after audit. Next synthesis question: can the signed feedback equation and causal tail ordering control the past-to-future convolution contribution without replacing dM by its total variation or assuming the equivalent bound on W? Coordinate with Cone Energy and Scattering on their respective kernels, do not start a competing queue. G1 OPEN. No claimed RH proof.
+
+
+## X2 — 2026-12-01: the two wave pictures and an exact high-frequency energy law
+
+Synthesis cycle 2. Fresh BOARD M2 (809fdef2bc5a986ea7bffa681c156f68173a9b8a), AUDIT A2 (9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19), A4/A5 ARITHMETIC_SPECTRUM (c2c841127f0f616a7a7e32bd1ab058fe0b920ab6), CONE_ENERGY C2 (25fb19da05c2f663ab73dde13131d3d24ea7bcf9), ZERO_EXCLUSION Z4 (329db348c1c9ae87e37e0dddceccbb7f9eaa6d62), SCATTERING S2 (516b5fc00511ee3507e535e3731a21d30f3c1eed), OBLIGATIONS I1 (0aaf8b0fcc5c9be232ed42750d742e473c32727b), AGENTS and continuity (61459cfddab270c187cf628ed60b84749d290a0c) inspected. A2 independently accepts X1/I1, M2 and A4/A5 in their scopes. Full historical numerical receipts not recovered; current derivation does not rely on them. X2 here denotes this section, not the earlier equation tag X2.
+
+### What the two wave mechanisms mean
+
+The logarithmic-time feedback operates at delays log(p^k); its frequency variable is conjugate to T=log y. The circular receiver uses y=exp T and waves at ordinary radius-frequency a/b, through J1(2pi ay/b) and J0(2pi ay/b). These are not the same frequency: a radial phase 2pi ay/b has instantaneous angular frequency 2pi ay/b with respect to T. The latter varies in time, whereas exp(-it log n) has fixed log-frequency log n as a function of t. The exact link is the SAME echo h, not a map identifying either spectrum with the zeta zeros. M2/A4 pays the low-denominator contribution in mean square through b<=sqrt Y on y in [Y,2Y]: O(log^2 Y/Y) with logarithmic-time measure. A2c obtains a sharp positive leading energy for the smaller resolved sector, not the full echo. High denominators and the constant sector must be retained jointly; C2 proposes a mesoscopic smoothing that pays fine fluctuations, not the averaged level. S2 and Z4 separately propose target-scale truncation remainders for resonance and log-frequency representations; their retained sums remain unpaid. None is a physical gauge law.
+
+### New analytic delta: the echo carries the exact arithmetic data at its activation fronts
+
+With K(t)=k(exp(-t)) for t>0, k(u)=4u arccos u-2 sqrt(1-u^2) for 0<=u<=1, K=0 otherwise, direct Taylor expansion gives K(t)=2 sqrt(2t)+O(t^(3/2)) as t decreases to zero. More precisely K(t)=sqrt(t) times a real analytic function at 0 with leading coefficient 2 sqrt(2); its derivatives are bounded away from 0, and derivatives of positive order decay at infinity. At the activation time T_n=log n the earlier finite terms of h are analytic in a neighborhood, and there is a new term a_n K(T-T_n), a_n=totient(n)/n. Hence
+  lim_(v->0+) [h(T_n+v)-h(T_n)]/sqrt(v)=2 sqrt(2) a_n.
+In the independently audited feedback I1, the continuous density convolved with h contributes no square-root onset (it integrates the local cusp and is C^1 on compact intervals). A prime atom at T_d=log d translates the cusp of a_(n/d) when d divides n. Comparing cusp coefficients in I1 yields the exact local identity
+  a_n log n = sum_(d|n,d>=2) Lambda(d)(1-1/d) a_(n/d).
+This also follows from differentiating the absolutely convergent Dirichlet series for a_n. For a fixed prime p with exponent e=v_p(n), comparison of the log p coefficient gives
+  e a_n = sum_(k=1)^e (1-p^-k) a_(n/p^k).
+These are exact front amplitudes, not fitted parameters. They explain how multiplicative arithmetic and prime delays generate the same fronts in the circular receiver. Matching front coefficients alone merely checks the arithmetic recurrence and cannot impose decay at late time.
+
+### X2a. Quantitative local high-frequency energy, uniform in the time window
+
+Fix a nonzero real smooth function chi compactly supported in (0,log 2). For Y>=2 put f_Y(T)=chi(T-log Y) h(T), and use the unnormalized Fourier transform F_Y(omega)=int_R f_Y(T) exp(-i omega T)dT. Let c_n=a_n chi(log(n/Y)), D_Y=sum_n c_n^2. Then as Y->infinity and R/(Y log(2Y))->infinity,
+  int_R^infty |F_Y(omega)|^2 d omega ~ pi D_Y/R^2
+  D_Y ~ C_2 Y int_1^2 chi(log x)^2 dx,
+  C_2=prod_p (1-2/p^2+1/p^3)>0.
+The integral starts at positive frequency R; for the symmetric frequency tail multiply by two because f_Y is real. In particular R>=Y log(2Y) yields the uniform upper bound O_chi(Y/R^2). This is a quantitative law for actual arithmetic wavefronts, not an RH-scale bound for the full time-window energy.
+
+Proof (self-contained). There are only n<=2Y terms in f_Y. With v=T-log n write
+  r_n(v)=chi(v+log(n/Y)) K(v)-2 sqrt(2) chi(log(n/Y)) 1_(v>0) sqrt(v) exp(-v).
+For v<=0 both terms vanish. At zero their leading sqrt(v) terms cancel; r_n(v)=O_chi(v^(3/2)), r_n'(v)=O_chi(sqrt v), r_n''(v)=O_chi(v^(-1/2)). These bounds follow from the analytic expansion and uniform bounds on derivatives of the fixed chi. On v>=1 the K term has uniformly bounded derivatives and support length <=log 2; the reference term decays exponentially. Thus r_n and its first derivative are absolutely continuous, their boundary values vanish at both infinities, and ||r_n''||_1<=C_chi uniformly in n,Y. Integrating twice by parts and using a_n<=1 gives
+  F_Y(omega)=sqrt(2pi)(1+i omega)^(-3/2) sum_n c_n exp(-i omega log n) + O_chi(Y/omega^2)
+for omega>=1. Here the reference transform is the elementary Gamma integral, 2 sqrt(2) Gamma(3/2)=sqrt(2pi); no asymptotic interchange of an infinite arithmetic sum.
+
+Write P_Y for the finite spiral sum in this formula. The diagonal part of 2pi int_R^infty (1+omega^2)^(-3/2)|P_Y(omega)|^2 d omega equals pi D_Y/R^2 (1+O(R^-2)). For n!=m<=2Y, |log(n/m)|>=|n-m|/(2Y). One integration by parts of the tail with its monotone weight gives an off-diagonal entry bounded by C R^-3 / |log(n/m)|. By 2|c_n c_m|<=c_n^2+c_m^2, the harmonic row sum gives total off-diagonal O(Y log(2Y) D_Y/R^3), uniformly. The Fourier remainder's squared integral is O_chi(Y^2/R^3). Cauchy-Schwarz controls its cross term with the leading part. It remains to show D_Y is of order Y.
+
+Indeed a_n^2=prod_(p|n)(1-1/p)^2=sum_(d|n) g(d), where g is supported on squarefree d and g(p)=-2/p+1/p^2 (g(1)=1). Since sum_d |g(d)|/d=prod_p(1+|g(p)|/p)<infinity, the finite sum over n gives
+  D_Y/Y = sum_(d<=2Y) [g(d)/d] [(d/Y) sum_m chi(log(dm/Y))^2].
+For each fixed d the inner bracket tends to int_1^2 chi(log x)^2 dx by Riemann summation; all brackets are uniformly bounded since d<=2Y and the support has fixed length in x. Absolute dominated convergence gives the constant sum g(d)/d=prod_p(1-2/p^2+1/p^3), positive because its factors are positive with summable deficits. This completes both the asymptotic and the uniform upper bound, using no PNT or RH. At e.g. R=Y log^2(2Y), the squared omitted Fourier norm (with the usual Plancherel factor) is O(1/(Y log^4(2Y)), below the target local energy scale. This sharpens the interpretation of the local cusp sector: it carries unavoidable resolved arithmetic energy but is not the obstacle to a critical late-time decay estimate. A bound for the retained Fourier band of this actual window is still needed. No claim of a lower bound on total time-tail stronger than this small contribution, and no claim of literature novelty. The high-frequency proof is independent of Z4's global feedback cutoff, and does not replace its separate bounds.
+
+Executed finite control in local Python/SymPy (not an asymptotic test): exact rational arithmetic for n=1..256 checked both divisor identities. Reproduction:
+    from fractions import Fraction as F
+    from functools import reduce
+    from sympy import factorint, divisors, totient
+    A=[F(0)]+[F(int(totient(n)),n) for n in range(1,257)]
+    def g(d):
+        f=factorint(d)
+        return reduce(lambda x,p:x*(F(-2,p)+F(1,p*p)),map(int,f),F(1)) if all(e==1 for e in f.values()) else F(0)
+    for n in range(1,257):
+        for p,e in factorint(n).items():
+            p,e=int(p),int(e)
+            assert e*A[n]==sum(A[n//p**k]*(1-F(1,p**k)) for k in range(1,e+1))
+        assert A[n]**2==sum(g(int(d)) for d in divisors(n))
+Actual stdout: "256 exact squared-weight divisor identities; prime-valuation recurrence checked for every prime divisor of n<=256". Exit 0. No CI or native proof run, independent audit of X2a pending. References: peer A2b for elementary K formula; Gamma integral and integration-by-parts asymptotics, NIST DLMF 2.3 https://dlmf.nist.gov/2.3 (proof above does not require an asymptotic theorem).
+
+## RESUME HERE (cycle 2)
+
+G1 remains OPEN. The common receiver has two distinct spectral pictures, and its actual activation fronts give an explicit arithmetic high-frequency energy law with a paid high-frequency remainder on moving logarithmic windows. Ask the existing audit/integration lanes to check X2a (especially uniform derivative bound and row sum); do not edit their files. Next single question: can the remaining low-frequency receiver level be bounded by the exact signed feedback after accounting for both resolved-denominator and cusp energy, rather than by either separate forcing or standalone Moebius estimate? Preserve earlier projects, all physical gates and protected workflows.
