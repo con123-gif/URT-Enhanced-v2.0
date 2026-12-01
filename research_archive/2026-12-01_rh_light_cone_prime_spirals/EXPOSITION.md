@@ -437,3 +437,101 @@ Maximum relative discrepancy between grid resolutions across all 18 cases and 30
 A manufactured chain with the above mass/stiffness profile could measure arrival times and resonance frequencies. Holding the measured travel time tau=L X0/c0 fixed while varying line density by a power of x (and stiffness to preserve speed), the first resonance obeys omega1_phys^2-(pi/tau)^2=(c0/X0)^2 (a+1)^2/4 in the continuum limit. For a=0,-1,1 the dimensionless intercepts are 1/4,0,1. This observable distinguishes causal logarithmic geometry from impedance-induced gap and requires no spectral arithmetic inputs. No lab realization or physical identification with spacetime is established. Together with L10 and PCE1 it tells the manager that three different half-related observables (bath variance threshold, flux dilution, local spectral threshold) are generic or tunable, not independently verified manifestations of RH. Preserve them as distinct controls, not cumulative positive evidence. The local medium is not an actual prime spectrum: the prime-log counting mismatch is analytic. This is a negative result for one specified model, not a substantial new physical discovery warranting user interruption.
 
 **RESUME HERE:** Physics discovery primary. Seek a genuinely local conservative interaction with an independently measurable signed cross-mode observable that can distinguish arithmetic from density/impedance controls. Do not simply change frequency labels or add an arithmetic forcing term. Next specific test: nonlinear mode mixing in a scale-invariant line with independently derived local elastic nonlinearity; compare resonance counts and energy exchange against constant impedance and phase-randomized initial states while preserving total energy. Coordinate with Cone Energy (graph/dynamical flux) and Log Time (oscillator bath), avoiding duplicate experiments. Historical X1–X5 and original project preserved. No new proof criterion, RH claim, schedule change, protected workflow or physical gate edit.
+
+
+## X7 — 2026-12-01 19:56 GMT: nonlinear elastic log-time line, mode transfer and constitutive control
+
+Manager handoff, private checkpoint. Resume X6, blob 35b829d246350c330ea11ce903e5fb53c2287da2. Read AGENTS, continuity, BOARD current handoff (X6 nonlinear local elastic line), integration MANUSCRIPT, L10–11 and spiral physics tree-flux/control records. Distinct from oscillator bath, two-mode and graph flux lanes. X6 already established exact linear gap and tunability; this cycle investigates whether local nonlinear interaction can create a discriminating cross-mode energy observable. No primes, zeta, RH or golden constants in the generator. Older raw histories and complete external literature not retrieved. No novelty claim.
+
+### Constitutive hypothesis and conservation
+
+Retain X6 physical coordinate x=X/X0, log travel coordinate tau=log x (c_phys=c0*x), dimensionless physical time t=c0*t_phys/X0, displacement u in units U0. Set Z=rho*c dimensionless, Z=e^(2m tau); compare m=0 and m=1/2 (constant line mass density in X6). A local hardening elastic energy in dimensionless physical x is
+    E=1/2 int rho u_t^2 dx + int rho x^2 [u_x^2/2+g*x^2*u_x^4/4] dx.
+This is an explicit candidate constitutive law: nonlinear strain scale in physical units is U0/(X0*x), not an inferred universal law. Physical energy unit rho0*c0^2*U0^2/X0, where rho0 is line mass density. Transform x to tau to get
+    E= int Z [u_t^2/2+u_tau^2/2+g*u_tau^4/4] d tau,
+    Z*u_tt = d_tau[Z*(u_tau+g*u_tau^3)].
+Fixed endpoints. Energy flux = -Z*u_t*(u_tau+g*u_tau^3), exact local continuity; positive energy for g>=0. Characteristic speed at small strain remains unity in tau, nonlinear speed changes with strain. The linear normalized field v=sqrt(Z)*u has gap m^2 and quartic energy (g/4) int Z^-1*(v_tau-m*v)^4 d tau for pure exponential Z. Therefore changing m changes BOTH linear detuning and nonlinear coupling. To avoid mistaking amplitude dilution for a resonance effect, add a separate constitutive control g(tau)=Z(tau), which cancels the Z^-1 factor in normalized-field quartic energy without changing the linear spectrum. For general Z replace m by (log Z)'/2. This control is a different material, not an arbitrary post-solve scaling. Random profile uses a fixed seeded smooth endpoint-preserving perturbation of log Z. All cases are autonomous and conservative.
+
+Discretize in tau on uniform grid h=L/N, fixed endpoints, masses M_i=h Z_i, quadratic spring k_i=Z_mid/h, quartic spring b_i=g Z_mid/h^3, or b_i=Z_mid^2/h^3 for compensated control. Let q_i=sqrt(M_i)*u_i, p_i=dq_i/dt, d_i=u_(i+1)-u_i. The exact finite Hamiltonian is E=sum p_i^2/2+sum k_i d_i^2/2+sum b_i d_i^4/4. Velocity Verlet approximates this dynamics. Solve the linear mass-normalized tridiagonal eigenproblem before nonlinear integration. Populate modes 1–3 with equal quadratic modal energies, zero phases or five fixed independently generated phase sets; rescale each initial condition to identical *full* energy E0=0.5 by solving A z+B z^2=E0. Compare nonlinear g=1, weak g=.1 and harmonic g=0 controls. Observable: instantaneous sum of linear modal energies in modes j>=4 divided by full energy (not a conserved modal partition), late-time average on second half of t=0..80 and peak at sampled times. This tests transfer away from initialized subspace, not physical attenuation or zeta amplitudes. Frequencies are dimensionless, multiply by c0/X0 for physical angular frequencies. No tuning to a target spectrum.
+
+### Reproducible execution
+
+Python/NumPy/SciPy in local container, actual two invocations exit 0, OPENBLAS_NUM_THREADS=1. Combined reproduction below contains both exact experiment loops; the second invocation used the same function with the additional compensated parameter. No external experiment, independent audit or CI execution claimed.
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+L=6.; duration=80.; seeds=[11,22,33,44,55]; E0=.5
+ph=np.vstack([np.zeros(3),*[np.random.default_rng(s).uniform(0,2*np.pi,3) for s in seeds]])
+def simulate(N,m,g,step_factor=.10,disorder=False,compensated=False):
+    h=L/N; x=np.arange(N+1)*h; xm=(x[:-1]+x[1:])/2
+    p=np.random.default_rng(107).uniform(0,2*np.pi,4)
+    def Z(x):
+        r=2*m*x
+        if disorder: r=r+.25*np.sin(np.pi*x/L)*sum(np.sin(2*np.pi*j*x/L+p[j-1]) for j in range(1,5))
+        return np.exp(r)
+    mass=Z(x[1:-1])*h; k=Z(xm)/h; b=g*Z(xm)**(2 if compensated else 1)/h**3
+    lam,Q=eigh_tridiagonal((k[:-1]+k[1:])/mass,-k[1:-1]/np.sqrt(mass[:-1]*mass[1:]))
+    assert lam.min()>0
+    w=np.sqrt(lam); root=np.sqrt(mass)[:,None]
+    q=Q[:,:3]@(np.cos(ph).T/w[:3,None]); p0=Q[:,:3]@np.sin(ph).T
+    def diff(q):return np.diff(np.pad(q/root,((1,1),(0,0))),axis=0)
+    def energy(q,p):
+        d=diff(q); return .5*np.sum(p*p,axis=0)+.5*(k@d**2)+.25*(b@d**4)
+    d=diff(q); A=.5*np.sum(p0*p0,axis=0)+.5*(k@d**2); B=.25*(b@d**4)
+    z=2*E0/(A+np.sqrt(A*A+4*B*E0)); q*=np.sqrt(z); p0*=np.sqrt(z)
+    p=p0.copy(); en=energy(q,p); assert np.max(abs(en/E0-1))<1e-12
+    def force(q):
+        d=diff(q); f=k[:,None]*d+b[:,None]*d**3
+        return (f[1:]-f[:-1])/root
+    steps=int(np.ceil(duration/(step_factor*h))); dt=duration/steps
+    out=[]; drift=0.; accel=force(q)
+    for i in range(steps+1):
+        if i%max(1,steps//160)==0 or i==steps:
+            ee=energy(q,p); drift=max(drift,np.max(abs(ee/en-1)))
+            Qq=Q.T@q; Qp=Q.T@p; em=.5*(lam[:,None]*Qq**2+Qp**2)
+            out.append(em[3:].sum(axis=0)/ee)
+        if i==steps: break
+        p+=.5*dt*accel; q+=dt*p; accel=force(q); p+=.5*dt*accel
+    out=np.array(out); assert drift<.005
+    mean=out[len(out)//2:].mean(axis=0); peak=out.max(axis=0)
+    return mean,peak,drift,w[:3]
+for N in (64,128):
+    for name,m,g,d in [('linear',.5,0,False),('constantZ',0,1,False),('graded',.5,1,False),('randomZ',.5,1,True),('weak',.5,.1,False)]:
+        a,b,c,w=simulate(N,m,g,disorder=d)
+        print(N,name,'omega',np.round(w,6),'late',np.round(a,6),'peak',np.round(b,6),'drift',round(c,8),flush=True)
+for m in (0,.5):
+    a,b,c,w=simulate(128,m,1,step_factor=.05)
+    print('dt refinement',m,'late',np.round(a,6),'peak',np.round(b,6),'drift',round(c,8),flush=True)
+for N in (64,128):
+    for m,d in ((.5,False),(.5,True)):
+        a,b,c,w=simulate(N,m,1,disorder=d,compensated=True)
+        print(N,'compensated',m,d,'late',np.round(a,6),'peak',np.round(b,6),'drift',round(c,8),flush=True)
+```
+
+Actual measured stdout; each six-vector ordered coherent, seeds 11,22,33,44,55. Drift is largest sampled relative energy error across initial conditions.
+
+```
+64 linear omega [0.72398 1.160081 1.647116] late [0 0 0 0 0 0] peak [0 0 0 0 0 0] drift 3.295e-05
+64 constantZ omega [0.523546 1.046777 1.569377] late [0.571016 0.694204 0.566862 0.615134 0.581506 0.606933] peak [0.639348 0.754669 0.641326 0.636971 0.658634 0.639396] drift 0.00148552
+64 graded omega [0.72398 1.160081 1.647116] late [0.021927 0.057137 0.018162 0.009208 0.02398 0.012423] peak [0.047349 0.072872 0.043625 0.022073 0.049674 0.032568] drift 3.335e-05
+64 randomZ omega [0.695182 1.198932 1.672168] late [0.005036 0.005783 0.005404 0.00566 0.005045 0.006277] peak [0.007973 0.009223 0.008129 0.008904 0.007678 0.010792] drift 3.473e-05
+64 weak omega [0.72398 1.160081 1.647116] late [0.000535 0.001417 0.000391 0.000228 0.00067 0.000311] peak [0.001192 0.001886 0.001013 0.00057 0.001364 0.000479] drift 3.317e-05
+128 linear omega [0.723984 1.160351 1.64812] late [0 0 0 0 0 0] peak [0 0 0 0 0 0] drift 8.28e-06
+128 constantZ omega [0.523586 1.047092 1.570442] late [0.494075 0.591672 0.518215 0.615043 0.517766 0.608865] peak [0.533246 0.64097 0.571157 0.642731 0.583357 0.639454] drift 0.00159686
+128 graded omega [0.723984 1.160351 1.64812] late [0.022195 0.055253 0.018327 0.010019 0.024313 0.012888] peak [0.047623 0.070276 0.043694 0.024219 0.050374 0.034882] drift 8.27e-06
+128 randomZ omega [0.695205 1.199245 1.673347] late [0.004996 0.005334 0.005318 0.00561 0.005041 0.006251] peak [0.007886 0.009257 0.007937 0.008376 0.007678 0.010197] drift 8.71e-06
+128 weak omega [0.723984 1.160351 1.64812] late [0.000517 0.001374 0.000381 0.000215 0.000649 0.000288] peak [0.001206 0.001856 0.001036 0.000479 0.001353 0.000384] drift 8.25e-06
+dt refinement 0 late [0.490248 0.607802 0.528 0.632791 0.539079 0.623184] peak [0.529938 0.676771 0.58964 0.667363 0.61246 0.648897] drift 0.00029779
+dt refinement 0.5 late [0.022205 0.055218 0.018334 0.010004 0.024299 0.012844] peak [0.047765 0.069171 0.044197 0.024208 0.050476 0.034872] drift 2.08e-06
+64 compensated 0.5 False late [0.162688 0.202917 0.158765 0.31495 0.194997 0.376451] peak [0.204425 0.236561 0.206555 0.349091 0.24627 0.414511] drift 0.00095665
+64 compensated 0.5 True late [0.064453 0.241538 0.100121 0.398011 0.118721 0.546156] peak [0.093262 0.301223 0.163654 0.425602 0.155759 0.572388] drift 0.00129909
+128 compensated 0.5 False late [0.157619 0.230796 0.170856 0.330181 0.217268 0.408471] peak [0.191116 0.256298 0.2082 0.35598 0.245841 0.435784] drift 0.00079854
+128 compensated 0.5 True late [0.08967 0.235169 0.102636 0.401396 0.16056 0.480715] peak [0.124295 0.278351 0.14842 0.414889 0.176221 0.511963] drift 0.00094847
+```
+
+### Manager synthesis and physical discrimination
+
+At N=128 the uncompensated graded line transfers 1.0–5.5% of energy on average to the uninitialized modes; constant-impedance control transfers 49–62%, the harmonic control zero to displayed precision. The smooth random impedance profile, with the same endpoints as the graded line, suppresses transfer further (0.50–0.63%). This *does not* establish a special half exponent: the compensated graded line, with exactly the same linear eigenfrequencies as the uncompensated line, gives 15.8–40.8% transfer. Constitutive dependence is therefore substantial. Phase variation also matters. Maximum sampled relative energy discrepancy across all runs <.00160; half timestep reduces graded drift to 2.08e-6, while constant-Z transfer varies modestly. Spatial convergence of constant-Z and compensated random controls is not established (differences up to ~.10 and ~.066 in late energy fraction between grids). Graded and weak models are much closer. Only one disorder profile and five random phase sets; not ensemble significance. No exact resonance counting or long-time stability conclusion from these finite runs; nonlinear wave steepening can make continuum limits delicate. A physical test would hold linear measured impedance and travel time fixed, vary nonlinear elastic coefficient profile, drive the first three modes, disconnect drive, then measure higher-mode spectral energy plus full conserved energy. Strong transfer differences at unchanged linear spectrum are the discriminating prediction. This is ordinary model-dependent elastic dynamics, not a physical identification of RH or a unique prime-generating mechanism.
+
+**Status:** finite conservative candidate numerically explored; physical identification OPEN, independent audit pending. No substantial new fundamental physics discovery; no user notification. No prior arithmetic result modified. **RESUME HERE:** derive the weakly nonlinear quartic mode coupling tensor for the normalized field and test phase-matched four-wave detuning against the impedance-compensated controls, using small energy and grid-converged trajectories to separate detuning from dilution; require a nontrivial spectral discriminant before any zeta comparison. Do not claim half-gap/coherence as arithmetic evidence. Manager owns BOARD; integration owns manuscript. This note only updates owned EXPOSITION.md.
