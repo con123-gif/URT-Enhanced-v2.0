@@ -334,3 +334,88 @@ Actual output (Y, eligible t, checked pairs):
 
 ## RESUME HERE (C4)
 G1 OPEN. C4.1–2 supply original-divisor joint weight and growing outer-block cancellation; C4.5 proves opposing real arithmetic masses survive A7's exact null reference. Single next action: exploit the actual paired difference weight F(46t/Y)/46-F(47t/Y)/47 (or a justified partition of further coprime multiplier classes) to pay a signed interior contribution rather than bound either sign or revisit the paid outer block. Request independent audit of C4 and M4/A7 prerequisites. Only CONE_ENERGY.md updated; no old research, manager file, protected workflow, physical gate or schedule changes. No new native/CI receipt or RH proof.
+
+
+## C5 — 2026-12-01: the 46/47 signed pair is an invertible delay filter; localized pair retains low-height poles
+
+Status: analytic derivation, independent audit pending, G1 OPEN. Read AGENTS, continuity, C4 (blob 56437d7b52c4df9be6f2c6df3cda4321a658d347), BOARD M5 (41975ae864700f5be8a52911d28f8192afbbc001), A7/A8 (7a23aaa109ad885d45e85da83ca59b4a6df15b84), I4 (8c0c5643de728703fae133331daff68475b7fde1), audit A5 (d4a483ac6aed3f5b6c99b9a89555f22adcd019a7). Checked current URT_SPIRALS, MANUSCRIPT, EXPOSITION for the proposed pair-inverse overlap; no such matching treatment found. Use audited A7 fixed compact smooth V, flat at zero; no need for new Gevrey estimates. Historical raw discussions not newly recovered; supplied equations and C1–4 retained. No claim of literature novelty.
+
+### C5.1 Exact pairing and reconstruction, with weighted stability
+
+For all real T define f(T)=sum_(n>=1) mu(n)V(n exp(-T))/n and g(T) by the identical sum restricted to gcd(n,Q)=1, Q=2*23*47=2162. Both vanish for T< -log 2, and sums are finite at each T by support. A7 gives U(exp T)=f(T)+W(-1)/(r exp T) for exp T>=2, r=3/pi. Let S_l v(T)=v(T-l). Unique squarefree factorization of n into the part dividing Q and the coprime part gives
+ f = D g,    D=product_(p|Q)(I-p^-1 S_(log p)).
+The actual entire 46/47 paired sector (with t coprime to Q; nonsquarefree t contribute zero) is
+ P(T)= sum_(gcd(t,Q)=1) mu(t)/t [V(46t exp(-T))/46 - V(47t exp(-T))/47]
+     = (46^-1 S_(log 46) - 47^-1 S_(log 47))g(T).
+These are two disjoint squarefree divisor classes, not independent sign variables. With delta=log(47/46)>0 and c=46/47=exp(-delta), put B(T)=46 P(T+log 46). Then B=(I-c S_delta)g. The exact inverse is
+ g(T)=sum_(j>=0) c^j B(T-j delta),   f=D sum_(j>=0)c^j B(T-j delta).       (C5.1)
+Indeed telescope the geometric series of shift operators; the terminal g(T-(J+1)delta) is zero once J is large at each fixed T by the causal support. The reconstruction uses the entire pair, NOT only the shell of C4.3. It proves that this local multiplier pairing cannot by itself reduce the asymptotic spectral obstruction: the signed output still determines the original residual through a stable causal filter.
+
+For 0<=alpha<1 use the weighted norm ||v||_alpha=||exp(alpha T)v(T)||_(L²(R)). Shift norm is exp(alpha l). Both D and its inverse (product of one-prime Neumann series, same causal argument) are bounded: ||D||<=prod_(p|Q)(1+p^(alpha-1)) and ||D^-1||<=prod_(p|Q)(1-p^(alpha-1))^-1. Also ||(I-cS_delta)^-1||<=1/(1-exp(-(1-alpha)delta)). In particular
+ ||f||_alpha <= [46^(1-alpha) prod_(p|Q)(1+p^(alpha-1))/(1-exp(-(1-alpha)delta))] ||P||_alpha.
+The converse bound follows from the formula for P and D^-1, with factor (46^(alpha-1)+47^(alpha-1)) prod_(p|Q)(1-p^(alpha-1))^-1. These implications hold whenever the norm on the right is finite: the pointwise finite reconstruction agrees a.e. with the weighted L² series by convergence in norm and local stabilization. The same proof applies to weighted essential supremum. Finite initial time is harmless (locally bounded functions, bounded-below support). Thus even the critical weighted norm alpha<1/2 cannot be paid for this complete paired sector by a generic stability estimate unless the actual full signed cancellation has been paid. No claim that this identifies a fresh independent root or solves RH.
+
+Initially for Re s>0 the bilateral Laplace transforms converge absolutely, since V is compact and flat at zero and sum n^(-1-Re s) converges. Substituting x=n exp(-T) gives L[f](s)=Vhat(s)/zeta(1+s), Vhat(s)=int V(x)x^(s-1)dx. Then
+ L[P](s)= [(46^(-1-s)-47^(-1-s))/prod_(p|Q)(1-p^(-1-s))] L[f](s).     (C5.2)
+The displayed multiplier is holomorphic and nonzero throughout Re s>-1: all denominator factors and 1-exp(-(1+s)delta) have modulus-separated second terms strictly inside the unit disk, and the exponential prefactor never vanishes. Hence every shifted nontrivial-zero pole of the A7 full residual survives with its full multiplicity in P. This is a specific failure of the 46/47 complete pairing strategy to eliminate modes, not a new criterion offered as a proof. At any zero rho, the leading Laurent coefficient is multiplied by the explicit nonzero factor at s=rho-1. No assumption that off-line zeros exist.
+
+### C5.2 Actual narrow paired shell has positive difference weight and retains a provable band of poles
+
+Now restrict exactly to C4.3: a=1/24, b=21/500, t exp(-T) in [a,b]. Let J(x)=V(46x)/46 - V(47x)/47 on [a,b], and zero outside. For both arguments r0=46x,47x we have 23/12<=r0<=987/500, lying strictly inside (6/pi,2). In this range the floor reference is absent and only m=1 is active. The function k(v)/v has derivative
+ (k(v)/v)' = (2/v²-4)/sqrt(1-v²),
+strictly negative for 1/sqrt(2)<v<1; k(1)=0 and inactive extension is zero. Consequently F(r0)/r0 is strictly decreasing for r0 in that range: for each u in [0,log 2] the integrand k(r0 exp(-u))/r0 is nonincreasing (since every active v>=23/24>1/sqrt(2)); on u>log r0_max it is strictly decreasing for two distinct radii. M4's smoothing law has positive mass there by full support. Thus J(x)=x[F(46x)/(46x)-F(47x)/(47x)]>0 throughout [a,b]. In particular its positive continuous interior weight has a positive minimum on the closed interval. This is an exact signed paired difference, not a norm bound or claim that the pair has equal weights.
+
+Let P_J(T)=sum_(gcd(t,Q)=1) mu(t) J(t exp(-T))/t. Absolute transform for Re s>0 follows as before, now with an integrable compact test supported away from zero. The entire numerator Jhat(s)=int_a^b J(x)x^(s-1)dx satisfies
+ Jhat(s) != 0 whenever |Im s| log(b/a)<pi.
+Proof: for s=sigma+i tau, rotate by exp(-i tau (log a+log b)/2). The real part of the resulting integrand is J(x)x^(sigma-1) cos(tau log(x/sqrt(ab))), which is strictly positive in the specified band. Therefore
+ L[P_J](s)= Jhat(s)/(zeta(1+s) prod_(p|Q)(1-p^(-1-s))).       (C5.3)
+Every shifted zeta-zero pole of height |gamma|<pi/log(126/125) survives in this EXACT narrow shell, with multiplicity, since the finite Euler factors do not vanish for Re rho>0. This band includes |gamma|<=392, by log(126/125)<1/125 and pi>3.14. No claim on zero counts or locations in the band, and no claim outside it (Jhat may vanish). A local endpoint discontinuity of J is harmless for Lebesgue transforms and the absolute convergence calculation. If an off-line zero in this band existed, no RH-scale upper bound on this actual shell alone could hold: such a bound would make its transform holomorphic at the pole by absolute convergence (for an L² tail bound use Cauchy–Schwarz on unit intervals). Thus C4's concrete pair cannot be paid by a geometric near-equality estimate, even before summing over other classes. Unlike M5.1, this obstruction is for the full coprime squarefree t ensemble with its actual signs, not a prime-only subfamily or absolute masses. The paired difference has a smaller fixed weight but not an additional decay exponent. No inference of an off-line zero or impossibility of collective cancellation.
+
+### Executed exact rational coefficient reconstruction (local Python 3, exit 0)
+
+Test C5.1 independently of any approximation to V by formal atoms at positive rational dilations. Each atom n with coefficient mu(n)/n represents V(n exp(-T)). Truncation at rational argument N is exact since all forward dilations >=1. This checks the rational delay lattice and cancellation, not an asymptotic energy estimate.
+
+```python
+from fractions import Fraction as Q
+from math import gcd, isqrt
+from collections import defaultdict
+N=512
+mu=[1]*(N+1);mu[0]=0
+for p in range(2,N+1):
+ if all(p%d for d in range(2,isqrt(p)+1)):
+  for n in range(p,N+1,p):mu[n]*=-1
+  for n in range(p*p,N+1,p*p):mu[n]=0
+q=Q(47,46); c=1/q; total=0
+for N in (16,32,64,128,256,512):
+ restricted={Q(n):Q(mu[n],n) for n in range(1,N+1) if gcd(n,2162)==1 and mu[n]}
+ def shift(A,a,w):
+  return {n*a:v*w for n,v in A.items() if n*a<=N}
+ def add(A,B):
+  D=defaultdict(Q,A)
+  for n,v in B.items():D[n]+=v
+  return {n:v for n,v in D.items() if v}
+ pair=add(restricted,shift(restricted,q,-c));acc={};a=Q(1);w=Q(1);steps=0
+ while a<=N:
+  acc=add(acc,shift(pair,a,w));a*=q;w*=c;steps+=1
+ assert acc==restricted
+ for p in (2,23,47):acc=add(acc,shift(acc,Q(p),Q(-1,p)))
+ direct={Q(n):Q(mu[n],n) for n in range(1,N+1) if mu[n]}
+ assert acc==direct
+ total+=len(direct)
+ print(N,steps,len(restricted),len(direct))
+print('total full exact coefficient entries',total)
+```
+Actual stdout:
+```
+16 129 7 11
+32 162 12 20
+64 194 24 39
+128 226 48 78
+256 258 97 157
+512 291 195 314
+total full exact coefficient entries 619
+```
+Six exact complete dictionary comparisons at each reconstruction stage (12 total), 619 nonzero full integer coefficient entries and no surviving spurious rational atoms. No CI/native run claimed.
+
+## RESUME HERE (C5)
+G1 OPEN. Exact C5.1 identifies why the fixed 46/47 complete signed pairing cannot pay the full residual by delay-filter stability alone; C5.3 gives concrete shell pole survival in an explicit height band. Request independent audit. Next single action: examine the complementary six Q-divisor classes JOINTLY with the paired class, rather than seeking a smaller weight for a fixed pair, and test a genuinely Y-dependent coprime multiplier grouping against the surviving poles. No new root, no claim of a proof of RH, no physical inference. Only CONE_ENERGY.md appended; old research, other lane files, gates, protected workflows and schedules unchanged.
