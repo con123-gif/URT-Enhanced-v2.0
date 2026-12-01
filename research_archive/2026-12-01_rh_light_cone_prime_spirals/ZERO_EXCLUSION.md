@@ -799,3 +799,108 @@ Maximum amplitude difference across length controls 2.05e-14; normalization and 
 
 Status: analytic internal model and executed local computational certificate; independent audit pending. No laboratory or CI execution, no novelty claim for edge critical phenomena, no prime statistics or zeta modes obtained. Scoped negative result: a universal trapping threshold or exponent does not follow from passivity, bandwidth and matched centre damping. It is not a decisive falsification of the user's broader physical hypothesis. No routine user notification. Manager can consolidate this owned note.
 RESUME HERE: P1 OPEN. Next single action: test whether a separately generated scale hierarchy in the *bath* (not a prescribed spectral density) can select a robust edge exponent under bounded fabrication perturbations. Use a scale-recursive conservative chain or network and nonhierarchical controls, derive its impedance recursion from actual couplings, do not put log-prime spacings or RH into its generator; coordinate against tree-spectrum lane, restrict observable to port spectral measure and return. Preserve all prior arithmetic/physical evidence, gates, schedules and other owners.
+
+
+## P-Z5 — 2026-12-01: recursive conservative bath generates a tunable port exponent, not a universal critical threshold
+
+Preflight: root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c; RESEARCH_STATE, RESEARCH_LOG and RESEARCH_PROTOCOL headers inspected, old Cathedral queue superseded for this separate project. Manager P-M5 BOARD blob 3520c09cd7f586845a98c8ce035ad5ca864e4c39 and own P-Z4 blob 7dbe38e98bb7d8fb46484f64d20d2219ba67ea56 read. P-Z4 prescribed a density through Gegenbauer hopping; here derive the endpoint response from recursive physical hopping, not a prescribed density. Tree lane owns bulk count; this note only port response. No need to change old gates, queues, other owners or protected workflows. Older conversation evidence not newly retrieved beyond supplied corrections and board.
+
+### Physical model and exact observable
+
+A semi-infinite chain of coupled lossless resonators, with common carrier omega0 and positive real links a_n=A q^n, b_n=A r q^n, n>=0, 0<q<1, r>0, A>0 an angular-frequency unit. Link a_n connects sites 2n and 2n+1, b_n connects 2n+1 and 2n+2. The real symmetric hopping generator J has zero diagonal in the rotating frame; i dpsi/dt=J psi conserves norm and <psi,J psi>. Adding common carrier omega0>||J|| makes the quadratic energy positive without altering detuning dynamics. This is an independently specified scale-recursive circuit architecture, not a claim that scale recursion arises spontaneously. No arithmetic or golden inputs. Physically realize by weakly coupled identical resonators with calibrated hopping; use drive detuning zero with an adiabatic switch-on rate eta>0 (drive proportional to exp(eta t) for t<=0). The state at t=0 per unit drive is, up to an irrelevant phase, (i eta-J)^(-1)e0. Its total squared norm is the regularized port susceptibility
+
+ chi(eta)=<e0,(J^2+eta^2)^(-1)e0>=integral dmu(E)/(E^2+eta^2).
+
+Units time^2. The local quadrature -Im m(i eta)=eta chi(eta) is equivalently accessible by port spectroscopy; m(z)=<e0,(z-J)^(-1)e0>. Schur elimination of sites 0,1 gives the exact recursive impedance (tail beyond two sites equals qJ):
+
+ m(z)=1/[z-A^2/(z-A^2 r^2 m(z/q)/q)].
+
+A finite chain gives m by backward elimination from its end. This is not an assumed continuous bath: J is compact (truncate links, tail norm bounded by twice largest tail link), self-adjoint and has purely atomic spectral measure, possibly including zero. e0 is cyclic by the positive nearest-neighbor recurrence. The infinite-time Cesaro return power is sum of squared port atom weights, strictly positive for this compact chain, even if the zero atom is absent. Thus this architecture cannot provide irreversible full port relaxation; a small detuning response is not a decay proof.
+
+### Derived exact susceptibility transition and power exponent (no fit)
+
+Take A=1 temporarily (restore chi_A(eta)=A^-2 chi_1(eta/A)). The zero eigenvector has odd components zero and even components (-1/r)^n times its port amplitude. There is a zero atom iff r>1, of weight 1-r^-2. Consequently eta^2 chi(eta) tends to that weight by dominated convergence.
+
+For r<=1 the kernel is zero. The inverse moment chi(0)=||J^-1 e0||^2, with infinity if e0 is not in the range of J, follows by spectral theorem and monotone convergence. Solve Jx=e0: even components must vanish for an l2 solution, and odd components x_(2n+1)=(-r/q)^n. Thus chi(0)=1/[1-(r/q)^2] if r<q, infinite if q<=r<=1. The susceptibility threshold r=q is distinct from zero-mode threshold r=1.
+
+For q<r<1, a two-sided power law follows directly from finite-support estimates, not a density ansatz. Choose integer M=floor(log(1/eta)/log(1/q)) for 0<eta<q, so q^M comparable to eta with constants depending only on q. Truncate the odd inverse vector x to n=0..M-1. Then Jx=e0 plus a residual at site 2M of magnitude r^M. Since ||(J^2+eta^2)^(-1/2)J||<=1,
+
+ sqrt(chi)<=||x||+r^M/eta=O((r/q)^M).
+
+For the reverse inequality use chi=sup_y |<e0,y>|^2/(||Jy||^2+eta^2||y||^2) (Cauchy-Schwarz in the positive definite metric; equality attainable). Choose y even with y_(2n)=(-1/r)^n for 0<=n<=M, zero elsewhere. Then Jy has only one nonzero component, at odd site 2M+1, of magnitude (q/r)^M. Also ||y||^2=O(r^(-2M)), y0=1. Thus chi>=c(r/q)^(2M). Together
+
+ chi_A(eta) asymp A^-2 (A/eta)^gamma, gamma=2 log(r/q)/log(1/q), q<r<1.
+
+The exponent varies continuously through (0,2); constants in the comparison may depend on q,r. This does not assert existence of a normalized power-law prefactor (discrete scale may leave log-periodic modulation).
+
+At r=q, the same upper estimate gives sqrt(chi)<=sqrt(M)+O(1). For the lower bound sum the even test vectors y^(m) for m=0..M-1, where y^(m) has support even n<=m and entries (-1/q)^n. Their images Jy^(m) have disjoint unit-magnitude odd entries. The sum has port value M, ||Jy||^2=M, and ||y||^2=sum_(n=0)^(M-1) (M-n)^2 q^(-2n)=O(q^(-2M)), so eta^2||y||^2=O(1). Hence chi>=M^2/(M+O(1)), proving
+
+ chi_A(eta) ~ A^-2 log(A/eta)/log(1/q), r=q.
+
+At r>1 the zero atom yields chi_A(eta)~(1-r^-2)/eta^2. No claim about the borderline r=1 growth exponent is needed or made.
+
+### Perturbation and controls
+
+For cell-correlated fabrication error replace q^n by f_n=q^n u_n, with fixed positive bounds on u_n and u0=1. Keep b_n=r a_n. The inverse odd components become (-r)^n/f_n, so finite/infinite inverse moment boundary is unchanged; the upper/lower test-vector estimates give the same two-sided power exponent for q<r<1. The exact critical log prefactor need not be unchanged. Zero atom unchanged. For independent bounded perturbations a_n=q^n u_n, b_n=r q^n v_n, the inverse components are (-1)^n prod_(j<n)(b_j/a_j)/a_n and the even test vector uses the reciprocal product. If log(v_j/u_j) are iid of mean zero, the strong law gives products r^n exp(o(n)) almost surely; thus the same proof gives log chi/log(1/eta)->gamma in the open power regime, with exp(o(log(1/eta))) factors, NOT uniform finite-range slopes or constant prefactors. The critical random case is not claimed. Adversarial bounded independent perturbations with nonzero mean ratio shift the threshold; no protection by conservation alone.
+
+Nonhierarchical control f_n=(1+n(1/q-1))^-1 matches f0=1 and f1=q; flat control f_n=1 matches first two links a0,b0. For r<1, their inverse moment sum sum r^(2n)/f_n^2 is finite, by direct solution, unlike the geometric bath for q<r<1. Thus a diverging port response is generated by recursion combined with dimer ratio, not by an imposed spectral exponent. Neither a universal 1/2 nor any arithmetic spacing is selected.
+
+### Executed numerical certificate
+
+Local container, OPENBLAS_NUM_THREADS=1 python /tmp/pz5.py, second run exit 0. First run used an unjustified 3% finite-eta tolerance for the asymptotic logarithmic leading term and failed at q=.8; removed that finite accuracy assertion, report actual offsets below rather than count it as passing. Remaining assertions retained. Dimensionless A=1. Eta range 10^-2..10^-12; slopes are diagnostics by linear regression on last 21 log-log points, not fitted model parameters. Code:
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+def response(a,b,eta):
+    links=np.empty(2*len(a)-1);links[::2]=a;links[1::2]=b[:-1]
+    eta=np.asarray(eta,dtype=float);z=1/eta
+    for c in links[::-1]:z=1/(eta+c*c*z)
+    return z/eta
+def profile(q,r,M,mode='scale',seed=0):
+    n=np.arange(M);rng=np.random.default_rng(seed)
+    if mode=='scale':f=q**n
+    elif mode=='power':f=(1+n*(1/q-1))**-1
+    elif mode=='flat':f=np.ones(M)
+    elif mode=='jitter':
+        f=q**n*np.exp(rng.uniform(-.1,.1,M));f[0]=1
+    elif mode=='independent':
+        f=q**n;u=np.exp(rng.uniform(-.1,.1,(2,M)));u[:,0]=1
+        return f*u[0],r*f*u[1]
+    else:raise ValueError(mode)
+    return f,r*f
+etas=np.logspace(-2,-12,51)
+for q in [.65,.8,.9]:
+ for r in [.7*q,q,(1+q)/2,1.1]:
+    a,b=profile(q,r,640);c=response(a,b,etas);a2,b2=profile(q,r,480);c2=response(a2,b2,etas)
+    err=max(abs(c/c2-1));assert err<1e-10
+    slope=-np.polyfit(np.log(etas[-21:]),np.log(c[-21:]),1)[0]
+    if r<q:
+        target=1/(1-(r/q)**2);assert abs(c[-1]/target-1)<1e-7
+    elif r==q:
+        target=np.log(1/etas[-1])/np.log(1/q);print("critical offset",c[-1]-target)
+    elif r<1:
+        target=2*np.log(r/q)/np.log(1/q);assert abs(slope-target)<.02
+    else:
+        target=1-r**-2;assert abs(c[-1]*etas[-1]**2/target-1)<1e-4
+    print('scale',q,r,'chi',c[-1],'slope',slope,'target',target,'depth err',err)
+q=.8;r=.9
+for mode in ['power','flat','jitter','independent']:
+ for seed in (range(8) if mode in ['jitter','independent'] else [0]):
+    a,b=profile(q,r,640,mode,20261201+seed);c=response(a,b,etas)
+    slope=-np.polyfit(np.log(etas[-21:]),np.log(c[-21:]),1)[0]
+    print('control',mode,seed,'chi',c[-1],'slope',slope)
+for mode in ['scale','power','flat','jitter','independent']:
+ a,b=profile(.8,.9,60,mode,20261201);links=np.empty(119);links[::2]=a;links[1::2]=b[:-1]
+ E,V=eigh_tridiagonal(np.zeros(120),links);w=V[0]**2
+ assert abs(w.sum()-1)<1e-12 and abs(w@(E*E)-1)<1e-12
+ z=np.logspace(-1,-5,17);c=response(a,b,z);spec=(w[:,None]/(E[:,None]**2+z**2)).sum(0)
+ err=max(abs(c/spec-1));assert err<1e-8
+ print('spectral',mode,err)
+```
+
+Twelve clean cases: 480/640 cell responses identical to displayed precision (max relative discrepancy printed zero); five independent 120-site spectral comparisons, max relative difference 4.51e-13. All remaining assertions passed. For q=.65,.8,.9 at r=.7q, chi(1e-12)=1.96078431372549 in all cases, exact limit 1.96078431372549. At r=q the measured values 62.46757,117.63009,241.99667 vs leading logs 64.14140,123.82621,262.25214; finite offsets -1.67383,-6.19612,-20.25548, consistent with slow asymptotic convergence but not precise agreement. For r=(1+q)/2 predicted slopes 1.10687315833,1.05567053103,1.02632795469; measured 1.10687315117,1.05567052577,1.02632794991. At r=1.1 all three eta^2 chi values agree within 1e-4 relative with atom weight .173553719008. At q=.8,r=.9 clean chi(1e-12)=3.7743825008786e12; power control 29.8412669485; flat 5.26315789474. Eight correlated log-jitter samples slope range 1.05388..1.05987; eight independent log-jitter samples range .92526..1.22758. Finite disorder slopes are not evidence for almost-sure convergence; the proof above is independent. Finite depth equality in response does not establish infinite-time dynamics, hardware performance or global convergence rates.
+
+Physical prediction: calibrate A, q,r by pair hopping spectroscopy; use modulated on-resonance drive with varying switch-on time 1/eta, measure the port quadrature and total energy response, compare to flat and power-tapered chains matched as above. Decreasing detuning resolution reveals finite, log or tunable power susceptibility, then an atom at r>1; finite depth eventually saturates (even chain). To distinguish pure point trapping from a genuine dissipative continuum use long-time return plus resolved lines, not just susceptibility. Actual losses, carrier bandwidth, finite-depth and dynamic-range limits must be measured. No prime statistics, zeta modes, golden selection or universal RH threshold obtained. This is a scoped mathematical model and control, physical identification pending, independent audit pending, no laboratory or CI evidence. No user notification; not a decisive broad falsification. Manager can consolidate this note without a board edit.
+
+RESUME HERE: P1 OPEN. The simple vanishing-link recursion gives compact pure point trapping, so retire it as an irreversible bath. Next single action: derive the port self-energy of a scale-recursive chain with an identical propagating channel attached at each cell (full Hamiltonian conservative), determine if integrated local spectral weight has a robust continuous scaling window and whether it survives fixed total coupling/energy budgets. Keep tree count distinct, compare matched flat/power/random controls and distinguish actual open-channel radiation from compact-chain trapping. Preserve all earlier notes and schedules.
