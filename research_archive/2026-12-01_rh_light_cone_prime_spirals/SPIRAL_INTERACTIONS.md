@@ -313,3 +313,53 @@ G1 is still OPEN. S17.1 pays the discarded high-order dependence on the position
 
 ## RESUME HERE — cycle 5
 Request independent audit of S15–17: translation differentiation in L², composite Gevrey constants, parity and endpoint convention in S16.3, cutoff-uniform error and scalar-versus-energy scope. Next single action: estimate the retained joint Chebyshev moments for a genuinely middle pair together with the actual Q_T coefficients, prioritizing cancellation of the lowest moments across adjacent pairs via S16.3; do not treat a separate PNT remainder estimate as RH-scale closure. If the moment representation only repackages the same unknown cancellation, record that precisely and return to the joint phase estimate, not another equivalent RH criterion. Previous work, peer files, schedules, protected workflows and physical gates unchanged.
+
+
+## Cycle 6 — 2026-12-01: a noncancelling matched resonance in the lowest middle-pair moment
+
+Status: analytic conditional structural obstruction; independent audit pending; G1 OPEN. Preflight AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M6 c190ec7e47a7d2b5481922c7a2851c461ff27630, OBLIGATIONS v5 1eb5926854dd220a267d2494ddd0665157ac3933, AUDIT A5 d4a483ac6aed3f5b6c99b9a89555f22adcd019a7, prior SPIRAL_INTERACTIONS 977d39e7e6f6fb3d4512d2588308c226fcbf7e66, ARITHMETIC_SPECTRUM 7a23aaa109ad885d45e85da83ca59b4a6df15b84, CRITICAL_THRESHOLD f4838eda0321d728847e75c886a9c533cbb932be and ZERO_EXCLUSION 05058486bbe5b010e3e60c34a8f8003a844ebb31 checked for overlap. This addresses M6's specific lowest-Chebyshev-moment middle-pair sign question, not another representation of the entire scalar. Historical raw spiral tests not retrieved. No numerical/native/CI execution claimed.
+
+### S18. Exact extraction of the matched component of the actual feedback
+
+Use audited I1, t h(t)=(h*dM)(t), with Laplace transforms H(s)=xi(s)/[(s+1)xi(s+1)] and M(s)=-H'(s)/H(s) in Re s>1, followed by meromorphic continuation. Fix any nontrivial zero rho=beta+i gamma of multiplicity m>=1, lambda=rho-1, so -1<Re lambda<0. In particular the argument applies conditionally to an off-line zero with beta>1/2; it does not assume existence of one. H has a pole of order m at lambda because the numerator is nonzero there. Write its principal part sum_(j=1)^m c_(-j)/(s-lambda)^j, c_(-m)!=0. M has principal part m/(s-lambda), from logarithmic differentiation. Define causal complex functions and measure
+  h_lambda(v)=1_(v>=0) exp(lambda v) sum_(j=1)^m c_(-j) v^(j-1)/(j-1)!,
+  dM_lambda(u)=m 1_(u>=0) exp(lambda u) du.
+These are exact algebraic subtractions from the actual h and dM; the two residual transforms are analytic in a neighborhood of lambda. They are not an approximation to the actual time-domain input, not a zero expansion requiring convergence, and not a claim that h_lambda dominates other poles. Linearity gives an exact four-term decomposition of h*dM into matched, two mixed, and residual-residual terms. At lambda the matched term has pole order m+1 and principal leading coefficient m c_(-m), the mixed terms have order at most m and 1 respectively, and the residual-residual term is analytic. This follows from multiplication of the transforms on Re s>1, not by evaluating a divergent prime series at lambda. In real-valued calculations one may add the conjugate component and its conjugate-matched term; mixed conjugate terms remain in the complementary decomposition. No assertion of pointwise dominance or fixed sign for real oscillations follows.
+
+### S19. The lowest Chebyshev mode of consecutive middle pairs has a nonzero shared phase
+
+Use exactly S15's w on [0,b], b=log 2, W(s)=int_0^b w(v)exp(sv)dv (nonzero for Re s<0 by audited M4), and the actual denominator T+v. Fix 0<theta<1/2, e.g. theta=1/4. From the length-two pair partition take all full pairs (c_i-1,c_i+1] contained in [theta T,(1-theta)T], with c_i spaced by 2. This is a truly nonlocal middle sector: both input time and receiver delay grow linearly with T. Apply S16's Chebyshev projection separately to the bilinear matched component (h_lambda,dM_lambda) of the actual feedback. For a simple pole, the kth coefficient of the matched receiver is exactly
+  alpha_(i,0)^lambda = c_(-1) exp(lambda(T-c_i)) I_0(lambda) B_T(lambda),
+  alpha_(i,k)^lambda = 2 c_(-1) exp(lambda(T-c_i)) (-1)^k I_k(lambda) B_T(lambda), k>=1,
+  B_T(lambda)=int_0^b w(v)exp(lambda v)/(T+v)dv,
+  I_k(lambda)= (1/pi) int_0^pi exp(lambda cos a) cos(ka) da.
+Indeed t-u>=theta T throughout this sector, so causality imposes no additional cutoff. The joint arithmetic moment of the extracted forcing is
+  J_(i,k)^lambda = exp(lambda c_i) int_-1^1 C_k(x) exp(lambda x)dx
+for m=1 (multiply by m for a multiple pole). The factors exp(-lambda c_i) and exp(lambda c_i) cancel exactly. In particular for m=1
+  alpha_(i,0)^lambda J_(i,0)^lambda =
+    2 c_(-1) exp(lambda T) B_T(lambda) I_0(lambda) sinh(lambda)/lambda.    (S19.1)
+Every middle pair, including consecutive pairs, contributes exactly the SAME complex number to this lowest matched channel. It is not alternating with the pair number. The odd reflected moment within each pair is retained: e.g. the k=1 transfer is -4 I_1(lambda)(lambda cosh(lambda)-sinh(lambda))/lambda^2 times c_(-1) exp(lambda T) B_T(lambda). Summing all k reproduces the exact integral of exp(-lambda x)exp(lambda x)=1 on [-1,1], i.e. the full matched contribution 2 c_(-1) exp(lambda T) B_T(lambda) per pair. Absolute uniform convergence of the Chebyshev expansion follows here directly from analyticity or S16. No estimate on the actual residual moments is used.
+
+The transfer multiplier P(lambda)=I_0(lambda)sinh(lambda)/lambda is nonzero for Re lambda<0. The sinh factor has zeros only at nonzero imaginary multiples of pi. For I_0, let y(r)=I_0(lambda r), 0<=r<=1. Its power series sum_(k>=0)(lambda^2 r^2/4)^k/(k!)^2 follows from its integral by integrating cos^(2k); hence (r y')'=lambda^2 r y, y(0)=1, y'(0)=0. If y(1)=0, multiply by conj(y), integrate by parts, and obtain lambda^2 int_0^1 r|y|^2 dr=-int_0^1 r|y'|^2 dr<0. Strictness follows from the incompatible boundary values of a constant. Thus lambda is purely imaginary, a contradiction. This verifies nonvanishing without a hypothesis about Bessel zeros. Also B_T(lambda)=W(lambda)/T+O_lambda(T^-2) and W(lambda)!=0, so the product in S19.1 is nonzero for all sufficiently large T.
+
+### S20. Multiple poles and the quantitative middle-sector fraction
+
+Write C=c_(-m)/(m-1)!. Uniformly for middle pairs, bounded v in [0,b], x in [-1,1],
+  h_lambda(T+v-c_i-x)
+   = C exp(lambda(T+v-c_i-x)) (T-c_i)^(m-1)
+      + O_lambda,m(exp(Re lambda (T-c_i)) T^(m-2)).
+For m=1 the error is zero. This is just the expansion of the finite Laurent polynomial, not a pointwise bound for h. With the actual denominator, the constant Chebyshev coefficient and forcing moment yield
+  alpha_(i,0)^lambda J_(i,0)^lambda
+   = 2m C W(lambda) P(lambda) exp(lambda T) (T-c_i)^(m-1)/T
+      + O_lambda,m,theta(exp(Re lambda T) T^(m-3)).
+Summation over the middle centers by a Riemann sum of the fixed polynomial (error O(T^(m-1)) for the unnormalized sum, including at most two missing boundary pairs) gives
+  sum_i alpha_(i,0)^lambda J_(i,0)^lambda
+   = C W(lambda) P(lambda) [(1-theta)^m-theta^m]
+       T^(m-1) exp(lambda T)
+       + O_lambda,m,theta(exp(Re lambda T) T^(m-2)).          (S20.1)
+Here the factor 2 from the pair length and m from M's residue are both essential; integral_theta^(1-theta) (1-y)^(m-1)dy=((1-theta)^m-theta^m)/m. Integrating the actual matched receiver against dM_lambda on those same full pairs without projection gives S20.1 with P(lambda) replaced by 1, by the identical polynomial estimate or direct integration of the matched convolution. For m=1, theta=1/4, the full middle sector carries one-half of the leading matched scalar coefficient; its constant channel carries P(lambda)/2, a nonzero complex multiple. For m>1 the stated fraction remains strictly positive. No separate lower bound for the ACTUAL scalar on the middle interval follows, since these are extracted bilinear components and the mixed terms on a truncated sector may interfere. The global double/higher pole of -H' is already known; the new delta is its explicit middle-pair, lowest-mode transfer with no cancellation across adjacent pair centers, plus a nonvanishing proof.
+
+This supplies the specific sign/phase obstruction requested by M6. Parity and boundary cancellations in S16.3 do not automatically suppress the lowest matched resonance, even after grouping a macroscopic family of consecutive middle pairs. If beta>1/2, the extracted complex coefficient in (S20.1) has magnitude asymptotic to a positive constant times T^(m-1)exp((beta-1)T); the real conjugate pair oscillates with this envelope. One cannot assert the individual matched channel is O_epsilon(exp((-1/2+epsilon)T)) for epsilon<beta-1/2. But the extracted forcing is not a separately observable prime subset and its pole was used conditionally: this is neither an off-line zero existence result nor a proof of RH. In particular it does not license claiming that the actual low Chebyshev coefficients fail to cancel. No golden frequency assumption or physical identification.
+
+## RESUME HERE — cycle 6
+G1 OPEN. Request independent audit of S18–20 (logarithmic derivative residue, exact bilinear subtraction, nonvanishing of I_0, middle-pair summation with multiplicities and denominator). The specific middle-pair parity-only approach has an explicit conditional resonance obstruction; do not spend further cycles on Chebyshev truncation alone. Next single action: use the actual signed prime measure in the complementary mixed middle-sector terms, retaining both receiver and forcing simultaneously, to test whether the M6 half-time transport matches their leading phase before norms; distinguish a conditional pole calculation from an unconditional arithmetic estimate. No old research, peer files, schedules, workflows or physical gates changed.
