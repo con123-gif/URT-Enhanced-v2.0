@@ -1,5 +1,5 @@
 # Independent RH: logarithmic time, prime geometry and the causal echo
-1 December 2026 — integration v2. This is a research manuscript, NOT a proof of RH. The old Alpöge–Sernau reconstruction and physical gates are untouched. Scope: independent audited results only; I1 and M2 are independently audited; fresh candidate I2 is in OBLIGATIONS.md until peer audit.
+1 December 2026 — integration v3. This is a research manuscript, NOT a proof of RH. The old Alpöge–Sernau reconstruction and physical gates are untouched. Scope: independently audited mathematical results only. I2, C2 and M3 are now independently accepted; new candidate I3 remains in OBLIGATIONS.md pending peer audit.
 
 ## 1. Arithmetic geometry
 For n>=2 let T=log n and X_p=v_p(n)log p. Unique factorization gives T=sum X_p and
@@ -41,5 +41,22 @@ sum_(b<=y) c_b(y) sum_(a>=1,gcd(a,b)=1) [J1(2pi ay/b)/(ab)-(1-J0(2pi ay/b))/(pi 
 c_b(y)=sum_(l<=y/b) mu(bl)/l².
 The remaining constant sector is sum_(d<=y) mu(d)/d and cannot be discarded or estimated as a separate research goal. A2b accepts the bound O(sqrt(D/y)+D/y) on the entire reduced sector b<=D<=y and the A4 frequency-spacing refinement to squared mean O(log²(Y)/Y) on y in [Y,2Y] for D=floor(sqrt Y). Neither controls the unresolved high-denominator and constant sector jointly. Sources: BOARD.md M2 (809fdef2bc5a986ea7bffa681c156f68173a9b8a), AUDIT.md A2b, ARITHMETIC_SPECTRUM.md A4/A5 (c2c841127f0f616a7a7e32bd1ab058fe0b920ab6); DLMF 10.9.1, 10.6.2, 10.17.3. The time forcing uses log prime frequencies while the circular diffraction uses rational frequencies in the radius variable; these are distinct representations of one receiver, not evidence of a physical gauge field.
 
+## 5. Audited full-echo lower bound and the coherent receiver
+AUDIT.md A3a (blob 8e07b34d40dd984a8df160e6c61a469cacec464a) independently accepts I2 and C2.2–5. For all sufficiently large Y,
+  int_Y^(2Y) |h(log y)|² dy/y >= c log(Y)/Y,
+so E(T)>=c T exp(-T), unconditionally. Proof: choose D=floor(Y^(1/3)), B=floor(Y^(1/12)); split f(y)=h(log y)=L'_D(y)+R_D(y), where L'_D=sum_(d<=D) mu(d)/d [S(y/d)-1] and R_D retains both the constant and high original-divisor contributions. The leading Bessel expansion of L'_D has rational coefficient at +1/b equal to exp(-3pi i/4)c_(b,D)/(2pi sqrt b), multiplied by y^-1/2, with c_(b,D)=sum_(l<=D/b) mu(bl)/l². Use smooth tests at +1/b, b<=B, on [Y,2Y]. Integrating the derivative of the high sector against the tests costs O(b[(YD)^-1/2+log(Y)/Y]); summing squares gives o(Y^-1). The low-sector expansion errors and the off-frequency leakage are likewise o(Y^-1) in squared test norm. Freezing c_(b,D) to c_b*=mu(b)/zeta(2) product_(p|b)(1-p^-2)^-1 costs o(Y^-1). The Gram row error of the tests is O(B³/Y)=o(1); the leading test energies sum to at least c Y^-1 sum_(b<=B) mu(b)^2/b >= c' log(Y)/Y by the elementary squarefree density lower bound. These are projections of the FULL echo, not only a resolved sector. Full proof I2 and independent audit A3a preserve all error estimates. Consequently the stronger endpoint E(T)=O(exp(-T)) is false; RH-scale E(T)=O_epsilon(exp(-(1-epsilon)T)) for every epsilon>0 is still possible. The A3b sharpened constant awaits separate review and is not used here.
+
+For the upper bound, choose instead D=floor(sqrt Y), L=sqrt D. C2.3 controls the actual signed joint remainder by
+  ||R_D(.+r)-R_D||_(dy/Y) <= C r sqrt(log(6Y/r))/(sqrt(YD)), 0<r<=D/2.
+This follows from the zero-integral derivative kernel -v k'(v) and its integrable square-root endpoint; the exact periodic derivative majorant has squared increment integral O(delta² log(2/delta)). Averaging over 0<=r<=L and combining with the paid low-sector bound gives
+  ||f-A_Y R_D||²_(dy/Y) <= C log²(2Y)/Y,
+where A_Y R_D(y)=L^-1 int_0^L R_D(y+r)dr. The sole spatial unpaid target is a uniform O_epsilon(Y^(-1+epsilon)) squared norm for this actual averaged level, including its constant contribution. Dyadic summation would then prove G1. It is not enough to bound increments, nor to drop that contribution or separately assume a Moebius estimate.
+
+## 6. Audited fixed-radius wave law
+Manager M3 (BOARD.md blob c55a1461494105c544e0d5850dfa3a6c0ef0eae2) and independent A3c establish, for each fixed r>0,
+  lim_(Y->infinity) Y int_Y^(2Y) |f(y+r)-f(y)|² dy/y
+  = V(r) = 1/(4pi²) sum_(b>=1) (c_b*)²/b sum_(a>=1,gcd(a,b)=1) |exp(2pi i ar/b)-1|²/a³.
+The proof uses D=floor(Y^(1/4)), C2.3 (the high-sector increment vanishes after multiplication by sqrt Y), the absolutely convergent leading Bessel expansion, and off-diagonal frequency separation D^-2. The remaining diagonal sum converges by splitting the numerator at b/r; its tail for large b is O_r(b^-3 log b). V(r)>0 and V(r)~C_* r² log(1/r) as r decreases to zero, with C_*=sum_(b>=1)(c_b*)² totient(b)/b⁴ = zeta(2)^(-2) product_p [1+(p-1)/(p⁴(1-p^-2)²)]. This constant follows from the coprime harmonic sum and dominated convergence; no golden-ratio input. The limits are sequential, not uniform for r=r(Y). A hypothetical off-line mode y^(rho-1) changes by O_(rho,r)(Y^(Re rho-2)) for a fixed r, and so evades this normalized increment limit. This wave law is unconditional and substantive but does not exclude such modes.
+
 ## Conclusion
-The unsigned geometry is nondegenerate; the echo gives a phase-sensitive criterion and a rigorous lower-tail obstruction. The outstanding mathematics is the signed arithmetic upper bound on the future energy. No finite experiment, geometric threshold, golden frequency or scattering unitarity pays it. See OBLIGATIONS.md for the new endpoint lower-bound candidate I2, paid and unpaid estimates, and audit statuses.
+The unsigned geometry is nondegenerate; the echo gives a phase-sensitive criterion, a rigorous logarithmically enhanced lower-tail obstruction, and an unconditional resolved wave law. The outstanding mathematics is the signed arithmetic upper bound on the coherent averaged receiver. No finite experiment, geometric threshold, golden frequency, or scattering unitarity pays it. See OBLIGATIONS.md for candidate I3, the precise further narrowing of the unresolved band, and independent audit status.

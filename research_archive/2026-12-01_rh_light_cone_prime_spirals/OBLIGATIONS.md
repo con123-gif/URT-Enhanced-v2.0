@@ -12,7 +12,9 @@
 | supporting interfaces | awaiting audit or not needed for current proof spine | LOG_TIME 049d05025bb820357b28e9f674f0900a92bbf887; CRITICAL_THRESHOLD 1cc0107c9f6a207cd0be67e93e97d7edba4a49c2; SPIRAL_INTERACTIONS 10545d3a3e4e5332518d8ab3dd07d376ea281efc; ARITHMETIC_SPECTRUM d35fcc2b56abcd48960d7e37536bce26382a6426; URT_SPIRALS e9b238bf01d394a4e2bc670b0fe2f655333ecb59. No claimed zero exclusion from these results. |
 | I1 | independently audited A2a; integrated; no upper bound | AUDIT 9c2f3265e4ea52f10527e51c93a0b10ebc7dbe19; derivation below |
 | M2/A4 | independently audited A2b; integrated partial resolved sector only | BOARD 809fdef2bc5a986ea7bffa681c156f68173a9b8a; ARITHMETIC_SPECTRUM c2c841127f0f616a7a7e32bd1ab058fe0b920ab6 |
-| I2 | NEW full-echo lower-bound candidate; independent audit pending | v2 derivation below |
+| I2 | independently audited A3a; integrated; full-echo lower bound only | AUDIT 8e07b34d40dd984a8df160e6c61a469cacec464a; v2 derivation below |
+| C2/M3 | independently audited A3a/c; integrated; coherent level still open | AUDIT 8e07b34d40dd984a8df160e6c61a469cacec464a; BOARD c55a1461494105c544e0d5850dfa3a6c0ef0eae2; CONE_ENERGY 25fb19da05c2f663ab73dde13131d3d24ea7bcf9 |
+| I3 | NEW exact high-frequency level estimate, peer audit pending | integration v3 derivation below |
 | G1 | OPEN — target signed future echo energy upper bound for every epsilon>0 | no proof; no deadline or completion percentage. |
 | P | OPEN — physical gauge identification | no physical law inferred; excluded from RH premises. |
 
@@ -77,3 +79,34 @@ The new argument uses a sparse set of actual nonzero arithmetic rational modes, 
 
 ## RESUME HERE (v2)
 G1 OPEN: the actual signed late-time upper bound, not another equivalent formulation. Independently audit I2, in particular the high-sector Fourier leakage and Gram control; if accepted, promote only its full-echo LOWER bound and strict endpoint distinction. Then pursue the joint unresolved high/constant sector upper bound, using C2's averaged receiver after peer audit, without discarding signs or substituting standalone Mertens. No changes to other owners, old work, gates, or workflows.
+
+## Integration v3 — 1 December 2026: narrow the unpaid averaged level to long wavelengths
+Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, branch head b4bb9e75ba79563a19b0ab47beef0bfa041b8ca6, BOARD M3 c55a1461494105c544e0d5850dfa3a6c0ef0eae2, AUDIT A3 8e07b34d40dd984a8df160e6c61a469cacec464a, CONE_ENERGY C2 25fb19da05c2f663ab73dde13131d3d24ea7bcf9, ARITHMETIC_SPECTRUM A6 64794fac39ec1462a057574ee3236548d1cb1aa2, ZERO_EXCLUSION Z5 21605160506b3c2f79127156afb83c2dac757f1f, SCATTERING S3 a945611a5bb2cf519d01a7e85d72836c35af5e20, EXPOSITION X2 0cf44394afbc205f5b0bd862e9eda886ff1c8b7d. Existing recovered conversations retained; raw historical receipts not newly retrieved. I2 and C2.2–5 accepted by A3a, M3 by A3c: integrated only those independently accepted results into sections 5–6. A3b sharper constant, A6b/c, Z5, S3 and X2a remain pending further independent review. S3 explicitly corrects the earlier infinite-state formula; do not rely on that superseded assertion. All analytic derivations, no local or CI execution claimed for this run.
+
+### I3. The entire high rational frequency level of the joint remainder is paid, not just narrow determinant bands (new analytic candidate)
+Use C2's D=floor(sqrt Y), L=sqrt D, N=ceil(2Y+L) and v in [Y,2Y+L]. Independently check A6.1 directly from audited M2: for all x>0, including x<1, the absolutely convergent S(x) Poisson formula is valid. In the original-divisor split R_D, extend the sum to d<=N (inactive terms vanish). Group j/d=a/b in lowest terms only AFTER retaining the +1 and -1/(pi j² v/d) terms. This gives the exact equality
+ R_D(v)=Z(v)+sum_(b<=N) C_b sum_(a>=1,gcd(a,b)=1) P_(a,b)(v),
+ Z(v)=sum_(d<=N)mu(d)/d - zeta(2)/(pi v) sum_(D<d<=N) mu(d),
+ C_b=sum_(D<bl<=N) mu(bl)/l²,
+ P_(a,b)(v)=J1(2pi av/b)/(ab)+J0(2pi av/b)/(pi v a²).
+In particular |C_b|<=zeta(2). This is the actual signed receiver; no moving cutoff was frozen in just one term. A6.1 is accepted for use in this derivation; A6b/c are not premises.
+
+Let F_>(v) be the exact sum of the P terms with a/b>=Y^(-1/2), and F_<(v) the complementary terms with a/b<Y^(-1/2). This split is independent of v. We prove
+  (1/Y) int_Y^(2Y+L) |F_>(v)|² dv <= C log³(2Y)/Y.                (I3.1)
+Consequently by Jensen and Fubini, ||A_Y F_>||²_(dy/Y,[Y,2Y]) satisfies the same bound. This pays an actual level contribution including high denominators and arbitrarily growing numerator families, not an increment, fixed determinant band or separate forcing estimate.
+
+Proof: partition b and a into dyadic blocks B<=b<2B and A<=a<2A, A,B powers of two >=1, retaining b<=N, gcd(a,b)=1, a/b>=Y^-1/2. A nonempty block must satisfy A>=B/(2sqrt Y). For all retained terms the Bessel argument z=2pi av/b>=2pi sqrt Y. Standard real fixed-order asymptotic (DLMF 10.17.3) yields
+ P_(a,b)(v)=v^-1/2 cos(2pi av/b-3pi/4)/(pi sqrt b a^(3/2)) + O(sqrt b/(Y^(3/2) a^(5/2))).
+The latter includes BOTH the J1 error and the J0 term. The sum of absolute remainders within a block is O((B/A)^(3/2)Y^-3/2). Sum in A by geometric decay starting at max(1,B/(2sqrt Y)) and then over O(log Y) denominator blocks. The resulting pointwise total error is O(Y^-3/4 log(2Y)), with squared normalized norm O(Y^-3/2 log²(2Y))=o(Y^-1).
+
+For the leading cosine block write it as the sum of signed exponentials with distinct frequencies +/-a/b and coefficients alpha=exp(-sign 3pi i/4) C_b/(2pi sqrt b a^(3/2)). The coefficient squared sum is O(A^-2) by elementary counting; signed frequencies are separated by at least (4B²)^-1 (cross-sign gap also satisfies this). On [Y,2Y+L], the normalized Gram entry for two distinct frequencies has modulus <= min(2,C/(Y|lambda-lambda'|)). Ordering the at most O(AB) frequencies yields a maximum absolute row sum O(1+(B²/Y)log(2AB)); diagonal <=2 for large Y. The finite Gram operator bound proves, with the leading v^-1/2 amplitude bounded by Y^-1/2, that this block has normalized L² norm at most
+ C Y^-1/2 A^-1 [1+(B²/Y)log(2AB)]^(1/2).
+For each B, sum over dyadic A>=max(1,B/(2sqrt Y)), including all large A. Since sum_(j>=0)2^-j sqrt(j+log(2B max(1,B/sqrt Y))) is O(sqrt(log(2Y))) for B<=N<=3Y, the sum of these block norms is
+ O(Y^-1/2 sqrt(log(2Y)) * [1+B/sqrt Y]/max(1,B/sqrt Y))
+ = O(Y^-1/2 sqrt(log(2Y))).
+Summing over B by Minkowski costs O(log(2Y)), and squaring establishes (I3.1). Absolute convergence for finite b horizon and uniform Bessel bounds justify the infinite a-block limit. No signed correlation estimate or RH is assumed, and no assertion that cross terms vanish.
+
+By audited C2.5 and I3.1, the FULL echo on [Y,2Y] is at squared distance O(log³(2Y)/Y) from A_Y[Z+F_<] in dy/Y. Thus the only remaining spatial level is the exact joint nonoscillatory sector Z and rational waves whose radius wavelengths b/a exceed sqrt Y. These require b>sqrt Y and a<b/sqrt Y. In particular at b~Y the unpaid band may contain many growing determinant neighbors; fixed determinant estimates or fixed-shift energy alone cannot close it. It would suffice to prove ||A_Y[Z+F_<]||²=O_epsilon(Y^-1+epsilon), uniformly for all large Y; this is a narrowed target, not a proof. The cancellation between Z and F_< is kept, not assumed. A6.1 plus I3.1 is a strict extension of A4 (low denominators only) and A6b (fixed determinant bands), because high-denominator high-numerator cross terms of every determinant are covered jointly. This is a candidate until independent audit, not in canonical manuscript as accepted mathematics. Reference: https://dlmf.nist.gov/10.17.E3, audited M2, C2.5, A6.1 independently checked as above. No fit, physical premise or computational receipt. No literature novelty claim.
+
+## RESUME HERE (v3)
+G1 OPEN. Single next action: independent audit of I3.1 (dyadic Gram estimate and sum of BOTH Bessel errors), then attack the actual residual Z+F_< with all constant-wave cross terms retained. Do not use fixed shift, separate standalone Moebius, generic spacing or physical assumptions as closure. Preserve all earlier records, other owners, physical gates and schedules.
