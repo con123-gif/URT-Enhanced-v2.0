@@ -421,3 +421,80 @@ Separate exact trace calculation of w and reverse(w) in perturbed geometry retur
 A constant-negative-curvature ray realization should show speed conservation, the above local separation law in units R, and nonlattice recurrent paths with paired lengths related by the common-perpendicular reflection. A flat control shows linear ray separation yet nonlattice recurrences. In a rank-two realization, varying the disk geometry while maintaining disjoint axes preserves the reflection-paired length equality, whereas symmetry beyond that may split. Measure actual path flight times and tangent-map eigenvalues independently. The scale R/v is not fixed by arithmetic. This is a useful model-specific control but standard hyperbolic geometry, not a substantial new physical discovery warranting notification.
 
 RESUME: P1 open. Next geometry action: generate a rank-three non-symmetric hyperbolic quotient by six disjoint paired disks, eliminating the common-perpendicular reflection generically, compare primitive length multiplicities and length-window normalized return correlations with the rank-two control, and distinguish inevitable SL(2) trace identities from geometric symmetries; use a frozen model and independently compare to arithmetic only afterward. Do not infer quantum zeta modes from classical periods. Manager may independently audit the exact nonlattice and reversal obstruction. No other paths, schedules, previous project, physical gates or protected workflows changed.
+
+
+## Physics cycle P-G2 — 2026-12-01: rank-three nonlattice ray test, trace-induced equal flight times without common reflection
+
+Status: exact model-specific result and executed finite experiment; independent audit pending. No user notification warranted: the general length-multiplicity phenomenon is already known, and the scoped physical counterexample does not settle P1. Preflight read AGENTS.md, CONTINUITY_PROTOCOL.md, current BOARD.md (P-M2 handoff), ARITHMETIC_SPECTRUM.md and previous P-G1 in this file. The old arithmetic and physical evidence is unchanged. No prime lengths, golden constants or zeta modes enter the generator. No lab measurement or claim of RH.
+
+### Frozen conservative geometry and exact prediction
+
+Use P-G1's autonomous geodesic Hamiltonian H=y²(p_x²+p_y²)/(2mR²) at energy E, physical speed v=sqrt(2E/m), physical return time RL/v. Three disk pairings A=g(-5,-3,1/2), B=g(-1,1,2/5), C=g(3,6,3/5), with g(a,b,r)(z)=b-r²/(z-a). All six closed disks disjoint; the ping-pong construction gives a free rank-three classical Schottky group; nontrivial cyclically reduced words are hyperbolic. Same local Jacobi equation and stability factor as P-G1. Test controls: remove C for a matched rank-two geometry; change C to g(3,7,7/10); replace all radii by a fixed untuned rational control (.43,.57,.38); flat square torus winding vectors. No parameter optimized against arithmetic. Enumerate cyclically reduced primitive words, quotient by rotation and inversion. Physical length L=2 acosh(|tr M|/2). This is a finite symbolic cutoff, not an exhaustive physical-length cutoff, and not a quantum spectrum.
+
+If a common reflection conjugated A,B,C individually to their inverses, tr(ABC)=tr(A^-1 B^-1 C^-1)=tr(CBA) (the trace of an SL2 inverse equals its trace). But the calculated absolute traces differ, so no such common reflection, regardless of orientation of a hypothetical conjugator. This does not rule out all symmetries.
+
+Nevertheless take U=AB, V=C. For arbitrary determinant-one 2x2 matrices, Cayley-Hamilton U²=uU-I, V²=vV-I, u=tr U, v=tr V, gives the exact identity
+ tr(U² V U V²) = uv tr(UVUV) - u tr(UVU) - v tr(VUV) + tr(VU)
+              = tr(U² V² U V).
+The second equality follows by expanding and cycling trace terms. The corresponding free words ABAB C AB CC and ABAB CC AB C have length nine, are primitive and distinct modulo rotations and inversions (explicit exhaustive canonical checks below). Thus even after eliminating a common reflecting isometry, some primitive all-three-generator ray paths have exactly equal flight time and transverse stability factors for every permitted disk perturbation. This is not an arithmetic prime-length spectrum. For comparison, distinct primes have distinct log p, and k log p = j log q implies p=q,k=j by unique factorization. A one-to-one identification of every distinct primitive trapped ray with a distinct rational prime length is impossible in this class. A quotient, selection or interference mechanism might change the identification; no broad no-go is claimed. The broader phenomenon is known (Horowitz/Randol): J. W. Anderson, Variations on a theme of Horowitz, in Kleinian Groups and Hyperbolic 3-Manifolds, pp.307–342, 2003, DOI 10.1017/CBO9780511542817.015, publisher summary https://www.cambridge.org/core/books/abs/kleinian-groups-and-hyperbolic-3manifolds/variations-on-a-theme-of-horowitz/5D704B67F663C83FC96A2E5F82558390 . This cycle does not assert mathematical novelty.
+
+### Executed exact enumeration and local two-point control
+
+Physical comparison: count distinct orbit lengths (exact rational trace equality), number of orbits in non-singleton bins, number of unordered exactly equal pairs, and max multiplicity. Also count unordered length pairs separated by at most .05 within the same fixed length window [5k,5k+5). Compare to the conditional independent uniform random baseline within each window, whose exact pair probability is 2(.05/5)-(.05/5)^2. This is a coarse two-point statistic, not unfolded spectral correlation, and within-bin density variation can account for excess. No claim of significance. Flat box and symbolic cutoffs are not matched physical-length horizons. All lengths dimensionless; multiply by R/v to obtain flight times. Trace comparisons exact, near-pair counts floating point.
+
+Actual executed JavaScript (BigInt) in local computation isolate, completed without exception, no CI. Reproduce using Node with text replaced by console.log:
+
+~~~js
+const text=console.log; // use this line only for standalone Node
+const abs=x=>x<0n?-x:x; function gcd(a,b){a=abs(a);b=abs(b);while(b){let t=a%b;a=b;b=t}return a}
+function mat(a,b,r,q){a=BigInt(a);b=BigInt(b);r=BigInt(r);q=BigInt(q);return [b*q*q,-a*b*q*q-r*r,q*q,-a*q*q,r*q]}
+const inv=([a,b,c,d,q])=>[d,-b,-c,a,q];
+const mul=([a,b,c,d,q],[e,f,g,h,r])=>[a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h,q*r];
+const I=[1n,0n,0n,1n,1n];
+function trace(M){let n=abs(M[0]+M[3]),d=M[4],g=gcd(n,d);return [n/g,d/g]}
+function key(t){return t.join("/")}
+function canon(w){let iv=w.slice().reverse().map(x=>x^1);return [w,iv].flatMap(v=>v.map((_,i)=>v.slice(i).concat(v.slice(0,i)).join(""))).sort()[0]}
+function prim(w){return !w.some((_,i)=>i>0&&w.length%i===0&&w.every((x,j)=>x===w[j%i]))}
+function enumerate(gs,N){const G=gs.flatMap(g=>[g,inv(g)]),rows=[];function go(w,M,n){if(w.length===n){if((w[0]^1)===w[n-1]||!prim(w)||w.join("")!==canon(w))return;if(M[0]*M[3]-M[1]*M[2]!==M[4]*M[4])throw Error("det");let t=trace(M);if(t[0]<=2n*t[1])throw Error("not hyperbolic");rows.push({n,key:key(t),L:2*Math.acosh(Number(t[0])/Number(t[1])/2),rank:new Set(w.map(x=>x>>1)).size});return}
+for(let x=0;x<G.length;x++)if(!w.length||x!==(w[w.length-1]^1))go(w.concat(x),mul(M,G[x]),n)}
+for(let n=1;n<=N;n++)go([],I,n);return rows}
+function summary(rows){let h=new Map();for(let r of rows)h.set(r.key,(h.get(r.key)||0)+1);let pairs=0,deg=0,max=0;for(let c of h.values()){pairs+=c*(c-1)/2;if(c>1)deg+=c;max=Math.max(max,c)}return [rows.length,h.size,deg,pairs,max]}
+function near(rows){
+ let h=new Map();for(let r of rows){let k=Math.floor(r.L/5);if(!h.has(k))h.set(k,[]);h.get(k).push(r.L)}let obs=0,exp=0;
+ for(let v of h.values()){v.sort((a,b)=>a-b);exp+=v.length*(v.length-1)/2*(2*.05/5-(.05/5)**2);for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length&&v[j]-v[i]<=.05;j++)obs++}return [obs,exp,obs/exp]}
+const A=mat(-5,-3,1,2),B=mat(-1,1,2,5),C=mat(3,6,3,5);
+const configs=[["rank2",[A,B]],["rank3",[A,B,C]],["perturbed",[A,B,mat(3,7,7,10)]],["random_radius_control",[mat(-5,-3,43,100),mat(-1,1,57,100),mat(3,6,38,100)]]];
+for(const [name,G] of configs){let rows=enumerate(G,7);for(let n of [5,6,7]){let r=rows.filter(x=>x.n<=n);text([name,n,summary(r),near(r),summary(r.filter(x=>x.rank===G.length))])}
+if(G.length===3){let U=mul(G[0],G[1]),V=G[2], w=[0,2,0,2,4,0,2,4,4], v=[0,2,0,2,4,4,0,2,4];const all=G.flatMap(g=>[g,inv(g)]);const prod=w=>w.reduce((a,x)=>mul(a,all[x]),I);let t=key(trace(prod(w))),s=key(trace(prod(v)));if(t!==s||canon(w)===canon(v)||!prim(w)||!prim(v))throw Error("pair");text([name,"ABC,CBA",key(trace(prod([0,2,4]))),key(trace(prod([4,2,0]))),"all-letter pair",t,s,canon(w),canon(v)])}}
+for(let k of [5,6,7]){let rows=[];for(let x=0;x<=k;x++)for(let y=-k;y<=k;y++)if((x>0||y>0)&&gcd(BigInt(x),BigInt(y))===1n){let q=x*x+y*y;rows.push({key:String(q),L:Math.sqrt(q)})}text(["flat",k,summary(rows),near(rows)])}
+~~~
+
+Actual outputs, in format name, cutoff, [orbits, distinct lengths, orbits in degeneracies, equal pairs, max multiplicity], [near pairs, independent uniform expected, ratio], then all-generator subensemble same exact multiplicity summary:
+~~~
+rank2 5 [41,37,8,4,2] [34,5.0944,6.673995] [39,35,8,4,2]
+rank2 6 [99,81,36,18,2] [156,34.1086,4.573627] [97,79,36,18,2]
+rank2 7 [255,185,140,70,2] [884,278.1622,3.178002] [253,183,140,70,2]
+rank3 5 [416,384,60,38,4] [1014,696.7189,1.455393] [296,292,8,4,2]
+rank3 6 [1706,1611,178,113,4] [13931,11238.4255,1.239586] [1412,1404,16,8,2]
+rank3 7 [7286,6931,646,451,4] [231097,196491.5055,1.176117] [6524,6464,120,60,2]
+perturbed 5 [416,404,24,12,2] [872,688.6196,1.266301] [296,296,0,0,1]
+perturbed 6 [1706,1652,108,54,2] [13568,11458.1613,1.184134] [1412,1412,0,0,1]
+perturbed 7 [7286,7052,468,234,2] [230849,199448.8843,1.157434] [6524,6500,48,24,2]
+random_radius_control 5 [416,404,24,12,2] [781,627.2281,1.245161] [296,296,0,0,1]
+random_radius_control 6 [1706,1652,108,54,2] [11517,9588.0787,1.201179] [1412,1412,0,0,1]
+random_radius_control 7 [7286,7052,468,234,2] [188409,163123.6233,1.155007] [6524,6500,48,24,2]
+flat 5 [40,11,40,56,4] [56,7.562,7.405448]
+flat 6 [48,13,48,68,4] [68,11.3032,6.015995]
+flat 7 [72,19,72,104,4] [104,30.1684,3.447316]
+~~~
+Exact absolute trace ABC vs CBA, and common trace of all-letter length-nine pair:
+~~~
+rank3 25495/12 2173/6 1002378414967/720
+perturbed 14599/7 2378/7 210485503529769/137200
+random_radius_control 126105650/46569 6847450/15523 297678972028904578976050/100992875238009
+~~~
+All three cases canonical words 020240244 and 020244024, distinct. 24 all-letter equal pairs at cutoff 7 in each perturbed/control model, so degeneracy is not merely inherited from paths using two of the three generators. The length-nine analytic example independently demonstrates robust degeneracy. No random draw was asserted for the fixed rational radius control; its label is historical output only.
+
+### Physical implication and RESUME HERE
+
+A real ray experiment with three inequivalent handles should distinguish the flight times of ABC and CBA but not the specified trace-equivalent length-nine paths, if constant curvature and ideal quotient dynamics hold. Path-resolved time-of-flight and transverse linearized return-map measurements would test that prediction. The amplitude of a superposed wave return is NOT calculated, and coherent phase, coupling, Maslov index and possible boundary modifications must not be inferred from classical length equality. This result is a scoped negative control on direct primitive-geodesic/prime identification, not a decisive falsification of RH as physics. P1 OPEN. Next action: test whether physically specified wave holonomies (independently chosen conservative fluxes or channel polarization) can split the robust trace-equal paths at the level of interference, without merely tagging each path by an imposed arithmetic label; compare zero-field and independent non-arithmetic controls. Manager handoff via this note: common reflection removed, length degeneracy persists; simple hyperbolic instability and nonlattice time remain insufficient. No other paths, gates, schedules or workflows changed.
