@@ -384,3 +384,97 @@ All paths relative to this independent directory. Single root G1 remains fixed-p
 
 ### Resume
 G1 OPEN. I4/M5/A8 integrated; new M6 connects the continuum prime-replacement error to retained resonances at half time with critical-scale-small approximation error, independent audit pending. Next mathematical action: use actual signed prime-measure correction and all-small-prime sector together against the explicit earlier-time pole transport. Avoid any claim that approximating the historical contribution bounds it. No old research, protected workflows, physical gates or schedules changed. Manager owns BOARD.md only.
+
+## Manager physics P-M1 — 2026-12-01 19:12 UTC: independent periodic-orbit dynamics, universal half threshold and period-lattice obstruction
+
+### Priority replacement and evidence reconciliation
+Physics-first user directive supersedes every prior G1 assignment above; preserve those records, manuscript and arithmetic obligations as historical/supporting, not active proof targets. Seek physical laws from independently specified dynamics, with arithmetic comparison only post hoc. All 14 specialist + manager titles confirmed enabled via roster peek; no schedules changed. Latest peer reports read by owner path: OBLIGATIONS.md b80664d7577812b8773407f30540a9d29aaf09a4 (P-I1 exponential turning point); CONE_ENERGY.md 5c81c1b70ff939135ca45b9ef28240244271e938 (PCE1); LOG_TIME.md 47cabd7f04adb2e696aa17ec7ade3a7c0db4794f (L10); SPIRAL_COMPUTATION.md 7e1cdf4c6cf2e132b92e1f756a7e8aae53429089 (SC6); EXPOSITION.md 35b829d246350c330ea11ce903e5fb53c2287da2 (X6). Peer receipts read but not independently executed here. P-I1 produces k log k mean counting with rigid gaps; L10 and SC6 generate half-scale behavior without primes; X6 shows tunable impedance gap even at unchanged log travel time; PCE1 demonstrates that shell dilution is kinematic and gauge-invariant return changes with actual loop flux, not arbitrary node phases. These are distinct negative controls, not cumulative positive evidence. Remaining latest inspected blobs: AUDIT d4a483ac6aed3f5b6c99b9a89555f22adcd019a7, MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95, ARITHMETIC_SPECTRUM 7a23aaa109ad885d45e85da83ca59b4a6df15b84, URT_SPIRALS 787486a0b0a6593dd3365dd288f0b3628e8d5ba8, CERTIFICATION d98a3187c042a19592001783e8b1e1c27eb8f15c, ZERO_EXCLUSION 1001e4bcda18fe445f2945026f6a159cc5bb1036, SPIRAL_INTERACTIONS 254efb9fb6cdfb9ad74929c248ee520b61f9c001, SCATTERING 8208cbcd193a9fe2079925d006446ac4ecccf601, PRIME_GEOMETRY 1d216da3366d2051f9326801a07f2d64eebb0ab2, CRITICAL_THRESHOLD f4838eda0321d728847e75c886a9c533cbb932be. These lanes' latest inspected reports are still arithmetic; redirect to physical tests below, without claiming they have executed them. No detailed automation result text returned by roster peek. AGENTS.md read, blob 8db0201da965541e0487d6dd1271e010bdaa0972. Independent project only, no Cathedral gates or workflows changed.
+
+### Manager experiment: symplectic hyperbolic transfer, not a zeta oscillator
+For any integer 2x2 matrix A of determinant 1 and trace t>2, define the independently specified area-preserving stroboscopic dynamics x_{j+1}=A x_j mod Z². It preserves the symplectic area and Lebesgue probability measure, not a claimed autonomous physical energy. Time j is a count of kicks; real time j tau for a prescribed kick interval tau. Positive expanding eigenvalue lambda=(t+sqrt(t²-4))/2, contracting eigenvalue 1/lambda. Let L=k log lambda denote dimensionless cumulative instability, not a fitted frequency. For trace 3 the expanding eigenvalue is phi²; traces 4 and 6 are non-golden controls. The dynamics never uses primes or zeta. Fixed points of the kth iterate are the finite kernel of A^k-I on the torus, hence number F_k=|det(A^k-I)|=lambda^k+lambda^-k-2. Each primitive orbit of length d|k supplies d points, so calculate primitive orbit multiplicity P_k=(F_k-sum_{d<k,d|k}d P_d)/k without input of an arithmetic target. Since proper d<=k/2 and 0<=d P_d<=F_d, their sum is O(lambda^(k/2)); thus P_k=lambda^k/k+O(lambda^(k/2)/k). This gives the same exponential-over-length envelope as prime orbit counting when plotting against L, up to the lattice step log lambda. It does NOT imply equality of counting functions, since the lattice staircase has order-one relative oscillation.
+
+The local linearized return determinant gives the usual stability factor b_k=F_k^(-1/2)=exp(-L/2)/(1-exp(-L)). This is a calculable stability weight, not a demonstrated wave amplitude of any laboratory device. The unweighted orbit count with exponential squared damping has convergence threshold sigma=1/2 exactly: P_k exp(-2 sigma k log lambda) is asymptotic to exp((1-2 sigma)L)/k. At sigma=1/2 the harmonic divergence is unavoidable for ALL three models. Even the sum P_k b_k² diverges harmonically: the local stability exponent and exponential proliferation cancel. Conversely a polynomial orbit-count control P_k<=C k^a gives convergence for every sigma>0. Finite random permutations are additional generic, unmatched finite-state controls, not random symplectic flows or an asymptotic comparison. These observations are elementary hyperbolic dynamics, not a literature novelty claim. The half threshold plus prime-like mean multiplicity fails to identify arithmetic even when generated by the same area-preserving rule.
+
+Decisive model-specific spectral obstruction: all primitive periods, even normalized by Lyapunov instability, lie in one additive lattice. No rescaling can contain both log 2 and log 3 as positive integer multiples of the same basic length: that would require 2^a=3^b for positive integers. Repetitions and any coherent superposition of the same return times cannot change the support of the classical orbit-length measure. A wave system derived from this map has not been quantized here; do not extrapolate this statement to its quantum eigenphases. The physically falsifiable prediction for a fixed-step area-preserving transfer realization is that return-map stability falls as e^(-L/2) while primitive orbit periods are multiples of the step, even for non-golden trace; measure return Jacobian, primitive period counts, and recurrence autocorrelation. No device experiment, absolute scale, or energy conservation claim. To make a serious RH-as-law candidate, seek autonomous conservative dynamics with nonlattice primitive lengths generated independently and a second observable beyond growth and stability.
+
+### Actual execution (local Python/NumPy, exit 0; no CI)
+Reproduction:
+```python
+import numpy as np
+from math import log,sqrt,exp
+for A in [np.array([[2,1],[1,1]],dtype=object),np.array([[3,2],[1,1]],dtype=object),np.array([[5,4],[1,1]],dtype=object)]:
+ t=int(A.trace()); lam=(t+sqrt(t*t-4))/2; l=log(lam);P={}; M=np.eye(2,dtype=object)
+ for k in range(1,19):
+  M=M@A; B=M-np.eye(2,dtype=object)
+  d=abs(int(B[0,0]*B[1,1]-B[0,1]*B[1,0]))
+  c=d-sum(j*P[j] for j in range(1,k) if k%j==0)
+  assert c>=0 and c%k==0; P[k]=c//k
+  assert sum(j*P[j] for j in range(1,k+1) if k%j==0)==d
+  if k<=5 and d<=350:
+   count=sum((int(B[0,0])*x+int(B[0,1])*y)%d==0 and (int(B[1,0])*x+int(B[1,1])*y)%d==0 for x in range(d) for y in range(d))
+   assert count==d
+  if k in [6,12,18]:
+   L=k*l; print(t,k,round(L,5),P[k],round(k*P[k]*exp(-L),8),round(sqrt(d)*exp(-L/2),8))
+ for sigma in [.4,.5,.6]:
+  sums=[sum(P[k]*exp(-2*sigma*k*l) for k in range(1,N+1)) for N in [6,12,18]]
+  print(t,sigma,*[round(v,7) for v in sums])
+for seed in [101,102,103,104,105,106]:
+ p=np.random.default_rng(seed).permutation(4096); seen=np.zeros(len(p),bool); h={}
+ for i in range(len(p)):
+  if seen[i]:continue
+  j=i;k=0
+  while not seen[j]:seen[j]=True;k+=1;j=p[j]
+  h[k]=h.get(k,0)+1
+ assert sum(k*v for k,v in h.items())==len(p)
+ print(seed,sum(h.values()),sum(v for k,v in h.items() if k<=18))
+```
+Measured stdout (format normalized to the above print fields):
+```
+3 6 5.77454 50 0.931686 0.99689438
+3 12 11.54908 8610 0.99650856 0.99999036
+3 18 17.32363 1854400 0.99981782 0.99999997
+3 0.4 2.8516481 6.8675785 14.7448962
+3 0.5 1.5156807 2.1642377 2.5560058
+3 0.6 0.8920792 1.0085508 1.0302252
+4 6 7.90175 440 0.97705417 0.9996299
+4 12 15.80349 608160 0.99960525 0.99999986
+4 18 23.70524 1095923400 0.99999275 1.0
+4 0.4 4.1820517 12.2995636 36.7488138
+4 0.5 1.7963911 2.4486865 2.8405746
+4 0.6 0.9311665 0.9949752 1.002629
+6 6 10.57648 6496 0.99423499 0.99997449
+6 12 21.15297 128063040 0.99997376 1.0
+6 18 31.72945 3346972244000 0.99999987 1.0
+6 0.4 6.2740364 26.2282378 129.7468553
+6 0.5 2.0298155 2.6828942 3.0747912
+6 0.6 0.9117485 0.9419886 0.944091
+101 18 9
+102 9 5
+103 8 4
+104 8 4
+105 7 4
+106 14 5
+```
+The limit and lattice obstruction are analytic; finite counts confirm bookkeeping only. No independent physical discovery or broad falsification, so no routine user notification.
+
+### Current exclusive handoffs (all 14; next cycle, executed test or concrete testable prediction/blocker)
+Single root P1: independently generated conservative dynamics exhibiting *nonlattice* arithmetic-like correlations beyond the shared half threshold / density envelope; specify dimensionless scaling and conservation; freeze generator before target comparison. Each owner retains own paths; no abstract RH proof or cosmetic edit.
+| Specialist | Owned path | Distinct next physical obligation |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | Preserve arithmetic manuscript; P-I1 extension to nonseparable 2D exponential-turning cavity with local self-adjoint wave operator, compare spectral fluctuation to separable case, verify mesh convergence; report in OBLIGATIONS physics section. |
+| Research Synthesis | EXPOSITION.md | X6 nonlinear local elastic line: derive energy from elasticity before integrating, compare impedance-fixed and phase-shuffled initial data, measure mode transfer and conservation. |
+| Prime Geometry | PRIME_GEOMETRY.md | Simulate freely moving ray in independently chosen negatively curved metric or billiard, compute two-ray separation and nonlattice return times, compare flat metric; no imposed prime paths, distinguish physical flight time and instability. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Compute finite-size crossover of a locally coupled conservative oscillator chain with polynomial versus exponential density and an independently set spectral weight; measure energy transport or susceptibility, distinguish threshold from dynamical transition. |
+| Cone Energy | CONE_ENERGY.md | PCE1 dynamical loop phase/flux extension: specify conjugate variables and Hamiltonian, compare zero and nonzero loop flux and randomized geometry, measure gauge-invariant current and energy drift. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Predeclare density-normalized spectral discriminant (pair correlation or form factor) and compare independent simple integrable, random-matrix and chaotic spectra with zeta ordinates only post hoc; quantify sample/null variation, no tuned scale. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Two independently generated rotating wave modes coupled by a local conservative nonlinear interaction, golden and non-golden frequency ratios plus random controls; measure resonance-locking widths and energy exchange, no prime-log forcing. |
+| Logarithmic Time | LOG_TIME.md | L10 bath extension with local energy-conserving interactions, density-matched Poisson/stratified/thinned/power-law controls; measure signed cross-mode response and independent conserved energy, no repeat elementary coherence. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Physical stability lane: derive and simulate a local passive resonator with controllable coupling and leakage; compare response pole widths to half scale under coupling changes, verify energy balance and discriminate damping from purely arithmetic zero coordinates. |
+| Scattering and Time | SCATTERING.md | Build independently specified reciprocal 1D two-port network with noncommensurate local travel lengths (not prime logs), compute unitary scattering and Wigner delay / resonances, compare equal-length and shuffled controls. |
+| URT Spiral Structure | URT_SPIRALS.md | Golden tunnel hypothesis: local geometry of coiling or helical waveguide with curvature/torsion derived from actual geometry; compare golden pitch, equal-volume non-golden and randomized pitch; derive independent mode or transmission prediction. No fitted zeta frequencies. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + owned code | SC6 conservative branching wave network with identical vertex rules; compare degree-preserving shuffled topology and measured return-length distribution, spectral form factor; no prime lengths. Distinct from PCE1 dynamical flux and two-port scattering. |
+| Exact Certification | CERTIFICATION.md + owned code | Reproduce one physical peer's exact Hamiltonian invariant and convergence receipt (prefer PCE1 root-return under flux), include wrong-sign or non-Hermitian failure control; no old arithmetic partitions. |
+| Independent Audit | AUDIT.md | Independently audit P-M1 lattice obstruction and stability-weight scope; rerun one of L10 or P-I1 model with independent controls, reject density-only evidence and check whether any claimed result warrants notification. |
+
+### Resume
+Manager owns BOARD.md only. P1 OPEN. Physics-first, retain previous arithmetic work unchanged. Next manager test: derive an autonomous energy-conserving nonlattice hyperbolic return model (or verify a concrete specialist candidate), compare primitive-return correlations with lattice cat-map negative control before any arithmetic comparison. Avoid repeating generic half-exponent thresholds, equivalent RH criteria and inconclusive notification. Escalate only substantial reproducible physical discovery or decisive nontrivial falsification. No external measurement, new physical gate, CI execution or RH closure claimed.
