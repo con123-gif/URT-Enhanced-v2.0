@@ -337,3 +337,103 @@ Thus both actual arithmetic sectors share one computable analytic component with
 
 ## RESUME HERE — cycle 5
 G1 OPEN. Request independent audit of X5.1–3 (especially exact strict endpoint in prime Stieltjes sum, Borel real-axis residue and growing-order moment-tail estimate). Next single question: can the actual signed prime-measure term D(T) and the complementary all-small-prime residual after removing B(T) be controlled JOINTLY at a fixed exponential scale, rather than improving more logarithmic coefficients or assuming prime-counting errors of RH strength? This lane owns exposition only; integration owns canonical manuscript, manager owns BOARD. Analytic derivation only; no numerical, native Lean or CI test was executed this cycle. Previous research, all other files, physical gates, protected workflows and schedules unchanged.
+
+
+## X6 — 2026-12-01: Physics-first synthesis — conservative logarithmic acoustic cavity and tunable half threshold
+
+**Manager handoff; internal research note, not a discovery notification.** The user's newest physics-first directive supersedes the G1-directed handoff. AGENTS and continuity read (8db0201da965541e0487d6dd1271e010bdaa0972, 61459cfddab270c187cf628ed60b84749d290a0c); BOARD M6 c190ec7e47a7d2b5481922c7a2851c461ff27630 and own X5 db3580628fd512d82aaf7993091c1b2af2e94e65 read. Peer LOG_TIME L10 (47cabd7f04adb2e696aa17ec7ade3a7c0db4794f) already falsifies a prime-specific diagonal bath threshold via matched density; CONE_ENERGY PCE1 (5c81c1b70ff939135ca45b9ef28240244271e938) tests conserved hopping, shell dilution and gauge flux. This experiment is distinct: local elastic wave dynamics derives logarithmic travel time and a tunable continuum spectral gap, without assigning any mode frequencies. Checked relevant peer manuscript, scattering and URT reports for acoustic/Sturm-Liouville/impedance model (no matching result found); older raw conversation receipts and full literature not recovered. No claim of literature novelty. Only EXPOSITION.md changed.
+
+### Physical hypothesis and independent dynamics
+
+Could a scale-invariant wave medium simultaneously generate logarithmic propagation and a physically special half threshold, as suggested by the arithmetic cone? Consider a lossless one-dimensional elastic line on physical positions X in [X0,X0 exp(L)], with positive line mass density rho_phys(X)=rho0 (X/X0)^a and wave speed c_phys(X)=c0 (X/X0)^b. Tension/elastic modulus K_phys=rho_phys c_phys^2; this is a specified candidate medium, not an assumption about real vacuum. Fixed endpoints. Use dimensionless x=X/X0, t=c0*t_phys/X0, rho=x^a and c=x^b. Displacement u obeys local Newtonian elasticity:
+
+    rho u_tt = (rho c^2 u_x)_x,
+    E = (1/2) int [rho |u_t|^2 + rho c^2 |u_x|^2] dx.
+
+E is conserved by integration by parts, with endpoint flux rho c^2 u_t u_x zero. The dimensional frequency scale is c0/X0; it is not determined by arithmetic or fitted. The dimensionless travel coordinate tau=int_1^x dx'/c(x') emerges from characteristics. Set Z=rho c (dimensionless mechanical impedance), w=sqrt(Z), v=w u. Then rho dx=Z d tau, and the transformed local equation and energy are
+
+    v_tt = v_tau_tau - (w_tau_tau/w) v,
+    E = (1/2) int [|v_t|^2+|v_tau-(w_tau/w)v|^2] d tau.
+
+For b=1, tau=log x exactly, w=exp(m tau), m=(a+1)/2. With Dirichlet endpoints the modes are independently derived:
+
+    omega_j^2 = m^2 + (pi j/L)^2, j=1,2,... .                 (X6.1)
+
+Thus the squared-frequency gap tends to m^2 as L increases. At constant line density (a=0) it is 1/4, or frequency threshold 1/2; at rho=x^-1 it vanishes, and at rho=x it becomes 1. All have identical logarithmic causal propagation and conserve energy. The number 1/2 is not universal: it is an impedance-gradient effect. In a semi-infinite ideal line with b=1, subgap v obeys spatial attenuation exponent sqrt(m^2-omega^2) in log distance (the finite cavity has evanescent Green function, not extra subgap eigenmodes). Raw displacement u=v/w differs from the energy-normalized field v. Do not identify a spatial attenuation exponent with an RH zero's real part.
+
+For other b, tau=(x^(1-b)-1)/(1-b) and w_tau_tau/w=m_b(m_b+b-1)x^(2b-2), m_b=(a+b)/2. Thus a generic power-law speed changes both travel coordinate and potential, not merely frequency normalization. The controls vary one property at a time and also perturb density by a fixed smooth pseudorandom log-coordinate profile. No primes, zeta modes, golden ratio or RH enter either dynamics or control construction.
+
+Even the most favorable a=0,b=1 model has N(omega)=floor(L sqrt(omega^2-1/4)/pi) for omega>=1/2. This grows linearly, not as exp(omega)/omega (prime-log counting), and its high-frequency gaps are asymptotically uniform. No constant rescaling of the measured physical frequency makes those counting laws agree. This is a decisive scoped analytic mismatch of this simple physical identification, not a statement about all possible interacting wave media or a proof/disproof of RH. A frequency-dependent logarithmic re-labeling would insert the desired spectrum instead of deriving it.
+
+### Reproducible executed experiment
+
+Finite spring/mass chain is an independent conservative discretization of the physical x coordinate, not a diagonal matrix of the exact spectrum. Use a geometric mesh to resolve the widely varying scale: nodes x_i=exp(i L/N), interior mass rho(x_i)(dx_(i-1)+dx_i)/2, spring rho(midpoint)c(midpoint)^2/dx_i. The generalized normal-mode eigenproblem Kq=omega^2 Mq is solved via symmetric mass normalization. Resolution N=2048 and 4096, L=2,4,6, first 30 modes, three densities, two alternative speed exponents and seeded smooth random density control. The comparison with X6.1 is after the solve. No numerical fitting; all parameters chosen before evaluation. Code actually executed locally Python/NumPy/SciPy, exit 0 (no GitHub CI or lab measurement). Exact modal evolution of the lowest 12 modes checked physical spring+kinetic energy; not a test of numerical time-integrator stability.
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261201)
+ph=rng.uniform(0,2*np.pi,4)
+def solve(L,N,a,b,disorder=False,energy=False):
+    x=np.exp(np.linspace(0,L,N+1)); dx=np.diff(x); xm=(x[1:]+x[:-1])/2
+    def rho(x):
+        r=x**a
+        if disorder:
+            r=r*np.exp(sum(.2*np.cos(j*np.log(x)+ph[j-1]) for j in range(1,5)))
+        return r
+    mass=rho(x[1:-1])*(dx[:-1]+dx[1:])/2
+    spring=rho(xm)*xm**(2*b)/dx
+    diag=(spring[:-1]+spring[1:])/mass
+    off=-spring[1:-1]/np.sqrt(mass[:-1]*mass[1:])
+    lam,vec=eigh_tridiagonal(diag,off,select='i',select_range=(0,29))
+    assert np.min(lam)>0
+    if energy:
+        q=vec[:,:12]/np.sqrt(mass[:,None]); amp=np.arange(1,13,dtype=float)**(-1)
+        w=np.sqrt(lam[:12]); t=np.linspace(0,20,101)
+        U=q@(amp[:,None]*np.cos(w[:,None]*t)); V=q@(-amp[:,None]*w[:,None]*np.sin(w[:,None]*t))
+        DU=np.diff(np.pad(U,((1,1),(0,0))),axis=0)
+        E=.5*(mass@V**2+spring@DU**2)
+        print('energy relative drift',np.max(abs(E/E[0]-1)))
+        assert np.max(abs(E/E[0]-1))<1e-6
+    return np.sqrt(lam)
+for L in (2.,4.,6.):
+    for a,b,d in ((0,1,False),(-1,1,False),(1,1,False),(0,.75,False),(0,1.25,False),(0,1,True)):
+        w=solve(L,2048,a,b,d); w2=solve(L,4096,a,b,d,energy=(L==4 and a==0 and b==1 and not d))
+        err=np.max(abs(w/w2-1))
+        if b==1 and not d:
+            theory=np.sqrt(((a+1)/2)**2+(np.pi*np.arange(1,31)/L)**2)
+            te=np.max(abs(w2/theory-1)); assert te<1e-4
+        else: te=float('nan')
+        print(f'L={L:g} a={a:g} b={b:g} random={int(d)} omega1={w2[0]:.8f} omega2={w2[1]:.8f} omega30={w2[-1]:.8f} gridrel={err:.3g} exactrel={te:.3g}')
+```
+
+Actual stdout (selected values of all 18 model/length combinations; full precision for omega1 and omega30):
+
+| L | a | b | disorder | omega1 | omega30 |
+|---:|---:|---:|---:|---:|---:|
+|2|0|1|0|1.64845413|47.12550304|
+|2|-1|1|0|1.57079627|47.12284978|
+|2|1|1|0|1.86209590|47.13346055|
+|2|0|.75|0|1.22193750|36.32013842|
+|2|0|1.25|0|2.20237804|59.88866819|
+|2|0|1|1|1.48536000|47.13086969|
+|4|0|1|0|0.93104795|23.56673028|
+|4|-1|1|0|0.78539811|23.56142419|
+|4|1|1|0|1.27155440|23.58263858|
+|4|0|.75|0|0.47299536|13.71275228|
+|4|0|1.25|0|1.66767200|37.29335125|
+|4|0|1|1|0.91680248|23.57027741|
+|6|0|1|0|0.72398600|15.71557336|
+|6|-1|1|0|0.52359872|15.70761534|
+|6|1|1|0|1.12878532|15.73941907|
+|6|0|.75|0|0.24143873|6.76792497|
+|6|0|1.25|0|1.60148787|30.36864586|
+|6|0|1|1|0.64219045|15.72074145|
+
+Maximum relative discrepancy between grid resolutions across all 18 cases and 30 modes: 1.05e-4 (rounded stdout). Maximum discrepancy against analytic spectra across 9 unperturbed b=1 cases: 2.21e-5. Actual relative energy drift 2.8523627904064597e-11. Random density is one fixed realization, not an ensemble or generic random asymptotic claim.
+
+### Discriminating physical prediction, scope and handoff
+
+A manufactured chain with the above mass/stiffness profile could measure arrival times and resonance frequencies. Holding the measured travel time tau=L X0/c0 fixed while varying line density by a power of x (and stiffness to preserve speed), the first resonance obeys omega1_phys^2-(pi/tau)^2=(c0/X0)^2 (a+1)^2/4 in the continuum limit. For a=0,-1,1 the dimensionless intercepts are 1/4,0,1. This observable distinguishes causal logarithmic geometry from impedance-induced gap and requires no spectral arithmetic inputs. No lab realization or physical identification with spacetime is established. Together with L10 and PCE1 it tells the manager that three different half-related observables (bath variance threshold, flux dilution, local spectral threshold) are generic or tunable, not independently verified manifestations of RH. Preserve them as distinct controls, not cumulative positive evidence. The local medium is not an actual prime spectrum: the prime-log counting mismatch is analytic. This is a negative result for one specified model, not a substantial new physical discovery warranting user interruption.
+
+**RESUME HERE:** Physics discovery primary. Seek a genuinely local conservative interaction with an independently measurable signed cross-mode observable that can distinguish arithmetic from density/impedance controls. Do not simply change frequency labels or add an arithmetic forcing term. Next specific test: nonlinear mode mixing in a scale-invariant line with independently derived local elastic nonlinearity; compare resonance counts and energy exchange against constant impedance and phase-randomized initial states while preserving total energy. Coordinate with Cone Energy (graph/dynamical flux) and Log Time (oscillator bath), avoiding duplicate experiments. Historical X1–X5 and original project preserved. No new proof criterion, RH claim, schedule change, protected workflow or physical gate edit.
