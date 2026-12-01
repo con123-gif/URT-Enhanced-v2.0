@@ -666,3 +666,84 @@ Maximum sampled absolute energy drift 2.7041e-6 and translation impulse drift 1.
 ### Manager handoff / RESUME HERE
 
 PCT4 supports a finite-volume, physically discriminating prediction: at fixed density, positive b and the stated smooth core, the lowest charge structure factor of the log-interacting gas decreases approximately inversely with system area, in contrast to the slower finite-size variation of a screened short-range control. This is consistent with ordinary Coulomb screening, not a new fundamental law. It does not require RH and does not by itself generate a distinguished logarithmic temporal spectrum. At b=4, neighbor identity changes persist even with suppressed low-k fluctuations and change strongly under core/density controls. Thus the isolated-pair energy law cannot simply be treated as a collection of fixed independent pair oscillators. No user notification recommended: model-specific screening and limited temporal spectra, no decisive broad falsification or substantial new discovery. P1 OPEN. Next action: derive linearized collective modes around a neutral periodic vortex crystal with an independently specified configuration; test whether the sign-indefinite symplectic dynamics can be stable, compare random and short-range controls and actual density of frequencies, without assuming Gibbs screening implies dynamic stability. Manager may audit; no previous project, peer file, schedule, workflow or physical gate changed; no CI or external lab receipt.
+
+
+## PCT5 — neutral periodic vortex crystal: screening does not guarantee dynamical stability (2026-12-01 23:37 UTC)
+
+Manager P-M5 handoff, BOARD blob 3520c09cd7f586845a98c8ce035ad5ca864e4c39; root AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972 and continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c read. Prior PCT4 in this file blob f68c99b752dbd922b420714cd02246382e45ff74. Independent physics lane, no old queues or physical gates touched. PCT4 measured finite-gas screening, not crystalline stability. The new hypothesis is that a neutral ordered vortex population might support stable, distinct log-generated collective frequencies, rather than the freely translating dipoles or gas fluctuations of PCT3/4. This calculation uses the same physically scaled periodic Hamiltonian as PCT4. Status: local executed model-specific result, independent audit pending, physical identification OPEN. No novel universal law asserted.
+
+Take an even n by n periodic lattice, spacing sqrt(2) in PCT4 length units, L=n sqrt(2), density 1/2; assign q_i=(-1)^(i_x+i_y) (checker) or (-1)^i_x (stripe). Each site is an inversion center for the charge distribution, so every force vanishes by pair cancellation in the even Fourier kernel. This remains exact for anisotropic Fourier weights respecting k -> -k. Use half-plane reciprocal vectors, w=2pi/L² exp(-a² k²/2)/(k²+kap²)^(p/2). p=2, kap=0 is PCT4 regularized Poisson; p=2 kap=1 is screened; p=1,3 are dimensionless spectral-power controls, not Euler-fluid interactions. For p controls physical units can be restored with the same reference length and energy as PCT4; no fitted parameters. Random control multiplies each independent Fourier weight by positive iid uniform [.25,1.75], then divides factors by their mean within each exact reciprocal shell, preserving total shell weights and inversion, hence equilibrium. These are anisotropic Hamiltonian controls, not random stationary vortex positions.
+
+With R_k=sum_i q_i exp(i k.x_i), H=sum_k w_k (|R_k|²-N), and J=diag(q_i) tensor [[0,1],[-1,0]], xdot=J grad H. Energy and translation impulse sum_i q_i x_i (on lifted coordinates) are conserved. Hessian offdiagonal blocks B_ij=2 q_i q_j sum_k w_k cos(k.(x_i-x_j)) k k^T, B_ii=-sum_{j!=i} B_ij. Linearized dynamical generator D=J B. In particular D^T B+B D=0 exactly; growth modes can have zero quadratic energy when B indefinite. This distinguishes energetic positivity from conservative spectral stability. Positive real part of an eigenvalue predicts exponential instability of the equilibrium; purely imaginary eigenvalues alone do not certify bounded dynamics in the presence of zero-mode Jordan blocks. No RH, prime phases or 1/2 damping threshold inserted; density 1/2 is a freely chosen computational density, not a result or exponent. Frequencies and growth rates are in inverse PCT4 dimensionless time (physical rate multiplied by A/(rho_fluid Gamma l²)). Instantaneous incompressible model, not causal relativistic waves.
+
+Executed local NumPy/SciPy with OPENBLAS_NUM_THREADS=1 python /tmp/pct5.py, exit 0. 37 distinct Hessian eigencases plus one repeated baseline for nonlinear trajectory, all equilibrium, symmetry, translation, directional finite-difference assertions succeeded. One nonlinear DOP853 trajectory tested the fastest baseline unstable mode. Code exactly reproduces the execution:
+
+```python
+import numpy as np
+from scipy.linalg import eig, expm
+from scipy.integrate import solve_ivp
+
+def build(n,a=.45,kap=0,p=2,pattern='checker',seed=None,cut=5.5):
+    L=n*np.sqrt(2.); N=n*n
+    ij=np.indices((n,n)).reshape(2,-1).T
+    x=ij*np.sqrt(2.)
+    q=(-1.)**(ij.sum(1) if pattern=='checker' else ij[:,0])
+    m=int(np.ceil(cut*L/(2*np.pi*a)))
+    j=np.array([(i,j) for i in range(m+1) for j in range(-m,m+1) if i>0 or j>0]); k=2*np.pi*j/L; k2=np.sum(k*k,axis=1); take=k2<=(cut/a)**2
+    j,k,k2=j[take],k[take],k2[take]
+    w=2*np.pi/L**2*np.exp(-a*a*k2/2)/(k2+kap**2)**(p/2)
+    if seed is not None:
+        rng=np.random.default_rng(seed); shell=np.sum(j*j,axis=1); fac=rng.uniform(.25,1.75,len(w))
+        for s in np.unique(shell):
+            ids=shell==s; fac[ids]/=fac[ids].mean()
+        w*=fac
+    def energy_grad(x):
+        z=np.exp(1j*x@k.T); r=q@z
+        return np.dot(w,abs(r)**2-N),-2*q[:,None]*((np.imag(z*r.conj())*w)@k)
+    J=np.kron(np.diag(q),np.array([[0.,1.],[-1.,0.]]))
+    phase=(x[:,None,:]-x[None,:,:])@k.T; co=np.cos(phase)
+    B=2*np.einsum('ijk,k,ka,kb->ijab',co,w,k,k,optimize=True)*q[:,None,None,None]*q[None,:,None,None]
+    B[np.arange(N),np.arange(N)]=0
+    B[np.arange(N),np.arange(N)]=-B.sum(axis=1)
+    H=B.transpose(0,2,1,3).reshape(2*N,2*N); D=J@H
+    assert np.max(abs(energy_grad(x)[1]))<1e-10
+    assert np.max(abs(H-H.T))<1e-11
+    assert np.max(abs(H@np.tile([1.,0.],N)))<1e-10
+    rng=np.random.default_rng(881); u=rng.normal(size=x.shape); u/=np.linalg.norm(u); h=1e-5
+    fd=(energy_grad(x+h*u)[1]-energy_grad(x-h*u)[1]).ravel()/(2*h)
+    assert np.max(abs(fd-H@u.ravel()))<1e-7
+    ev,V=eig(D); growth=ev.real.max(); tol=1e-6; osc=np.sort(ev.imag[(abs(ev.real)<tol)&(ev.imag>tol)]); unstable=np.sum(ev.real>tol)
+    print(n,a,kap,p,pattern,seed,cut,'growth',round(growth,8),'unstable',unstable,'osc',len(osc),'minmax',np.round(osc[[0,-1]],7) if len(osc) else [],'Hnegative',sum(np.linalg.eigvalsh(H)<-tol),flush=True)
+    return x,q,J,energy_grad,D,ev,V
+
+if __name__=='__main__':
+    for n in [4,6,8]:
+        for kap,p in [(0,2),(1,2),(0,1),(0,3)]:
+            for pat in ['checker','stripe']:build(n,kap=kap,p=p,pattern=pat)
+    for a in [.25,.65,.9]:
+        for pat in ['checker','stripe']:build(6,a=a,pattern=pat)
+    for seed in range(4):build(6,seed=seed)
+    for cut in [4.5,6.5,7.5]:build(6,cut=cut)
+    x,q,J,eg,D,ev,V=build(6); N=len(q); idx=ev.real.argmax(); u=V[:,idx].real; u/=np.linalg.norm(u); eps=1e-6; T=min(12.,4/ev[idx].real); times=np.linspace(0,T,61)
+    def rhs(t,y):return J@eg(y.reshape(N,2))[1].ravel()
+    y0=x.ravel()+eps*u; sol=solve_ivp(rhs,[0,T],y0,t_eval=times,rtol=2e-11,atol=2e-12,method='DOP853'); assert sol.success
+    delta=sol.y.T-x.ravel(); pred=np.array([expm(t*D)@(eps*u) for t in times]);
+    Hs=np.array([eg(y.reshape(N,2))[0] for y in sol.y.T]); impulse=sol.y.T.reshape(-1,N,2).transpose(0,2,1)@q
+    print('DYN',T,'growth measured',np.log(np.linalg.norm(delta[-1])/eps)/T,'pred',ev[idx], 'relative error',np.linalg.norm(delta[-1]-pred[-1])/np.linalg.norm(pred[-1]),'energy drift',np.ptp(Hs),'impulse drift',np.max(abs(impulse-impulse[0])))
+    assert np.linalg.norm(delta[-1]-pred[-1])/np.linalg.norm(pred[-1])<.01
+```
+
+Measured maximum positive real eigenvalue and counts (multiplicity, tolerance 1e-6); default core .45, cutoff 5.5. Format growth / unstable count / positive purely imaginary count:
+
+| n | log checker | log stripe | screened checker | screened stripe | p=1 checker | p=3 checker |
+|---:|---:|---:|---:|---:|---:|---:|
+|4|.85595972/4/10|2.37653585/12/2|.51817074/4/10|1.94071792/14/0|2e-8/0/14|.56145281/4/10|
+|6|.74503288/16/18|2.38384340/30/4|.52200839/20/14|1.94383804/34/0|.64964171/8/26|.59945816/16/18|
+|8|.85595972/36/26|2.37753169/56/6|.51817074/36/26|1.94071792/62/0|.65800094/8/54|.57116019/36/26|
+
+p=1 stripe growth 4.66704188 at all three sizes, p=3 stripe growth 1.27939630,1.28141880,1.28408925. Even the small p=1 checker case with no resolved exponential instability is unstable at larger sizes; finite-size stability is not a thermodynamic certificate. For n=6 log checker a=.25,.65,.9 the rates are .74494541,.63790074,.30491482; stripe rates 2.48634308,1.77463143,.91086474. For n=6 random shell-preserving checker weights (seeds 0..3) rates are 2.22605003,1.94775771,1.28948403,1.24919241; counts 32,24,13,18. These are selected finite controls, not an ensemble confidence interval. The isotropic kernel reduces growth in these four comparisons but does not stabilize. For n=6 baseline cutoff 4.5,5.5,6.5,7.5 rates .74506529,.74503288,.74503283,.74503283, all unstable counts 16 and negative Hessian counts 36. Positive imaginary band at cutoff 5.5 is [.7031966,1.7034484]; n=4 and n=8 bands [1.0296154,1.7034484] and [.5306013,1.7034484]. No spectrum matching was done because the stipulated stable-wave tower premise fails in these configurations. The exact finite model is Hamiltonian; this is instability, not dissipative linewidth.
+
+Nonlinear validation baseline n=6, initial amplitude 1e-6, duration 5.368890579678485, 61 samples: measured growth .7450323247297986 versus eigenvalue .745032877954376; final perturbation vector relative error 5.746765240032841e-6 versus full linear propagator, energy peak-to-peak drift 1.4210854715202004e-14, lifted impulse drift 5.063101537488191e-15. This verifies the small-amplitude physical growth prediction for one trajectory, not long-time nonlinear fate, rigorous eigenvalue enclosures, all configurations, or laboratory realization. No fitted spectral exponent, zeta comparison or external CI claim.
+
+### Manager handoff / RESUME HERE
+PCT5: all 6 tested isotropic Poisson checker/stripe baselines are exponentially unstable, despite exact stationarity, conserved energy, and earlier gas screening. Screening controls also unstable. Increasing core smoothness weakens but does not remove growth in tested interval; random shell-preserving anisotropy increases baseline checker growth in four seeded cases. Concrete discriminant: measure perturbation growth versus stripe/checker ordering, core radius and independent screening; compare to the computed conservative linear generator, not a Gibbs temperature criterion. Finite Fourier refinement and one nonlinear trajectory support this narrow model result. No substantial new fundamental discovery or general falsification of RH-as-physics; no routine notification. Next action: test physically allowed travelling neutral dipole lattices (relative equilibria) rather than static ionic checkerboards, derive co-moving stability and compare against isolated dipoles and shell controls; if no stable collective branch, retire simple vortex-crystal route. Preserve all previous results, no peer paths, gates, workflows or schedules changed.
