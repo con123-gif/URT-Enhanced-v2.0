@@ -621,3 +621,79 @@ Linear control E0=.005 N=128: 1.5733e-26 and 1.5713e-26 versus exact prediction 
 In the weak regime, the explicit coherent tensor integral predicts the numerical transfer and explains why an identical linear gap does not fix stability. Compensated material has ~14–16 times higher transfer than graded at N=256 despite identical linear frequencies; constant impedance transfers still more. Both detuning and constitutive overlap matter. This is a reproducible scoped physical-model prediction, ordinary weakly nonlinear elasticity, no evidence for a fundamental RH law. No arithmetic spectrum comparison justified. No routine notification.
 
 **RESUME HERE:** seek an independently generated scale symmetry in the nonlinear vertex itself (not an imposed integer/log grid); specifically test whether local conservative interaction in a scale-invariant medium has a robust selection rule beyond ordinary sine-mode parity and frequency matching, with impedance and constitutive controls. Coordinate with manager PM2/L11 and spiral overlap lane; do not duplicate log-trap spectra. Keep X7–X8 as conditional physical controls, preserve arithmetic manuscript and old project. No gate/registry/workflow change.
+
+
+## X9 — 2026-12-01 21:56 GMT: local scale covariance at fixed physical pulse energy
+
+Private manager handoff. AGENTS, continuity, BOARD P-M3, MANUSCRIPT and X8 read. Resume X8 blob a6d1a860c34f6c37bb1bd1e3b0c63288099aaf1b. No changes to old RH manuscript or gates. Hypothesis: a genuinely local scale-covariant nonlinear vertex should transmit identical equal-energy disturbances at different physical radii, not merely share a linear logarithmic spectrum. This tests a constitutive prediction without putting prime labels, golden constants or zeta into the system.
+
+Use X7's units and normalized displacement v=sqrt(Z)u, tau=log(X/X0), Z=exp(2m tau), m=1/2, g=Z^r. In normalized variables the autonomous Hamiltonian is integral [v_t^2/2+(Dv)^2/2+G(Dv)^4/4] d tau, D=partial_tau-m, G=g/Z=exp(2m(r-1)tau). The field equation is v_tt=(partial_tau+m)[Dv+G(Dv)^3]. Time unit X0/c0, energy unit rho0*c0^2*U0^2/X0 as X7; the model constitutive coefficient is assumed, not a measured material law. On the infinite line, translating a solution by a and multiplying by b=exp(-m(r-1)a) gives another solution: G(tau)b^2=G(tau-a). The energy scales by b^2. Thus equal-energy nonlinear translation covariance for arbitrary compact nontrivial pulses requires r=1 within this power family (for m nonzero, a nonzero), while all r have the exact same linear operator v_tt=v_tau_tau-m^2 v. For r=1 the normalized local vertex is translation invariant and on the infinite line has ordinary additive Fourier momentum conservation, not multiplicative prime triad selection. Dirichlet endpoints break global translation; use short time before any appreciable boundary interaction. No claim of unique law across other constitutive families.
+
+Experiment: compact normalized displacement bump, zero initial velocity, at tau=0 and 3 (physical radii ratio exp(3)); match full energy 0.12, compare translated wave shape after t=2.5. Linear control and powers r=0,.5,1,1.5 plus seeded smooth random G; additionally match the analytic energy scaling at r=0 rather than energy equality. All have the same linear frequencies by construction of the shared physical wave operator; controls differ only by nonlinear constitutive coefficient, not an imposed arithmetic spectrum. Finite Hamiltonian uses D on bonds with difference and mean. Force is negative Hamiltonian gradient divided by h. This is an independently discretized local Hamiltonian, not X8's modal fit.
+
+Executed locally with OPENBLAS_NUM_THREADS=1 python -u /tmp/rh_x9.py. First dt=.05h trial stopped at r=0 on energy assertion (only linear case finished; not used). Reduced to dt approximately .01h, two full grids completed, finest grid timed out after four cases. Exact code below; run h=.05,.025 for complete certificate, optionally .0125 for further refinement. All printed rows passed energy and boundary assertions; no results inferred for unfinished cases.
+
+```python
+import numpy as np
+m=.5; T=2.5; shift=3.; E0=.12
+rng=np.random.default_rng(20261201); phases=rng.uniform(0,2*np.pi,4)
+def run(h,r,kind='power',factor=.01,matched=False):
+    x=np.linspace(-12,12,round(24/h)+1); h=x[1]-x[0]; xm=(x[1:]+x[:-1])/2
+    G=np.exp((r-1)*2*m*xm)
+    if kind=='linear': G*=0
+    if kind=='random': G=np.exp(.35*sum(np.cos(j*xm/2+phases[j-1]) for j in range(1,5)))
+    def D(v): return np.diff(v,axis=0)/h-m*(v[:-1]+v[1:])/2
+    def H(v,p):
+        d=D(v); return h*(.5*np.sum(p*p,axis=0)+.5*np.sum(d*d,axis=0)+.25*(G@d**4))
+    def force(v):
+        d=D(v); f=d+G[:,None]*d**3; a=np.zeros_like(v)
+        a[1:-1]=(f[1:]-f[:-1])/h+m*(f[1:]+f[:-1])/2; return a
+    z=x[:,None]-np.array([0.,shift]); inside=abs(z)<1
+    v=np.zeros_like(z); v[inside]=np.exp(-1/(1-z[inside]**2)); p=np.zeros_like(v)
+    d=D(v); A=.5*h*np.sum(d*d,axis=0); B=.25*h*(G@d**4)
+    q=2*E0/(A+np.sqrt(A*A+4*B*E0))
+    if matched: q[1]=q[0]*np.exp(-(r-1)*2*m*shift)
+    v*=np.sqrt(q); H0=H(v,p); a=force(v); steps=round(T/(factor*h)); dt=T/steps
+    initial=v.copy(); drift=0
+    for j in range(steps):
+        p+=dt/2*a; v+=dt*p; a=force(v); p+=dt/2*a
+        if j%20==0 or j==steps-1: drift=max(drift,max(abs(H(v,p)/H0-1)))
+    s=round(shift/h); amp=np.sqrt(q[1]/q[0])
+    def err(y): return np.linalg.norm(y[s:,1]/amp-y[:-s,0])/np.linalg.norm(y[:-s,0])
+    edge=max(np.max(abs(v[:10])),np.max(abs(v[-10:])))
+    assert drift<.0001 and edge<1e-9, (drift,edge)
+    return H0,amp,err(initial),err(v),err(p),drift,edge
+for h in [.05,.025,.0125]:
+    for kind,r,matched in [('linear',1,False),('power',0,False),('power',.5,False),('power',1,False),('power',1.5,False),('random',1,False),('power',0,True)]:
+        e,a,i,v,p,d,b=run(h,r,kind,matched=matched)
+        print(f'{h} {kind} {r} {matched} E={e} amp={a:.7g} initial={i:.3g} v={v:.8g} p={p:.8g} drift={d:.3g} edge={b:.3g}')
+```
+
+Measured normalized displacement and velocity shape errors after division by initial amplitude ratio (not raw amplitude changes). Initial aligned shape errors <=2.64e-16. Values rounded as in stdout.
+
+| h | material | displacement error | velocity error | max sampled relative energy drift |
+|---|---|---:|---:|---:|
+|.05|linear|3.46e-130|2.10e-128|8.63e-7|
+|.05|r=0|.27261813|.6029283|1.51e-5|
+|.05|r=.5|.16837281|.5222349|2.38e-6|
+|.05|r=1|3.46e-130|2.01e-128|1.33e-6|
+|.05|r=1.5|.49281717|1.1044462|2.76e-5|
+|.05|random|.046302568|.32260583|1.69e-6|
+|.05|r=0 energy-scaled|5.03e-15|5.48e-14|1.51e-5|
+|.025|linear|0|0|2.31e-7|
+|.025|r=0|.27041185|.59675349|1.48e-5|
+|.025|r=.5|.16209727|.5289819|2.00e-6|
+|.025|r=1|0|0|6.73e-7|
+|.025|r=1.5|.48012263|1.0613069|2.63e-5|
+|.025|random|.044624425|.5006891|1.02e-6|
+|.025|r=0 energy-scaled|6.85e-15|1.86e-13|1.48e-5|
+|.0125|linear|0|0|5.88e-8|
+|.0125|r=0|.27031058|.60198283|1.39e-5|
+|.0125|r=.5|.160344|.48764309|1.89e-6|
+|.0125|r=1|0|0|5.23e-7|
+
+All equal-energy cases E=[.12,.12]. Energy-scaled r=0 control E=[.12,2.41026443], ratio exp(3) exactly in ideal discretization and amplitude ratio 4.481689. At h=.025 the equal-energy amplitude ratios are 1.049784 (r=0), 1.037477 (r=.5), 1 (r=1), .8833588 (r=1.5), .9912487 (random). Largest boundary displacement across printed rows <2e-115. Exact zeros at finest resolutions are floating point outputs, not statements that continuum boundary effects vanish identically. Spatial convergence of velocity error, particularly random case, not established; nonlinear steepening can limit smooth continuum convergence. No independent timestep sweep at fixed h after first failed run, no CI, no lab data, no independent audit. Two complete grids and four completed third-grid rows only.
+
+Physical discriminator: prepare equal-energy pulses at radii X and exp(3)X in the same measured linear medium, calibrate local nonlinear strain coefficient independently, compare normalized displacement under a spatial dilation. Compensation g=Z predicts shape covariance; uncompensated g=1 predicts that one must increase the second pulse energy by exp(3) to recover it. This is a constitutive scaling law, not evidence of primes, zeta modes or a unique critical half exponent (m may vary). The additive local Fourier selection rule offers no automatic arithmetic generation. Ordinary scale covariance is insufficient; no user notification. Manager can use these controls to reject false identification of logarithmic geometry with universal nonlinear invariance.
+
+RESUME HERE: X9 conditional model completed to stated scope, remaining physical identification OPEN. Next test a locally dynamical, positive-energy constitutive field (instead of prescribing g=Z) to see whether the equal-energy covariance survives backreaction, with frozen-field and uncompensated controls. Coordinate with Critical Threshold; do not duplicate its charge/vortex system. No registry or workflow change.
