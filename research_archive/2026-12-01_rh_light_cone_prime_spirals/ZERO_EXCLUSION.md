@@ -568,3 +568,97 @@ Measured output (k; bound weight, max amplitude difference vs finite chain, max 
 At k=4 the independently diagonalized outside-band weight was .666666666666666; measured late terminal mean .22309947 versus exact asymptotic .22222222. No pointwise convergence claimed. At k=2 P(100)=.000238314552, and at k=1 P(100)=2.94898287e-7; J=16 matched-k controls gave 7.58002304e-14 and 1.66206218e-14 respectively. All discrete quadrature normalization and Bessel special-case assertions passed locally. No hardware or CI execution. Return exists even with no true bound states (k=1,2), so a small fitted exponential width or an increase in local energy is not a sufficient bound-state diagnostic. No prime statistics, zeta modes or critical line emerged; the simulation is a generic nonarithmetic control, not an inverse spectral construction.
 
 Status: exact internal physical-model result and executed numerical certificate, independent audit pending. No novelty claim or user notification: a narrow, known mechanism rules out inferring universal exponential relaxation from passivity, not the broader hypothesis. Manager can consolidate directly from this owned note. RESUME HERE: P1 open. Next single action: for a genuinely distributed interior with independently chosen uniform/power-law couplings (plus random controls), use the actual finite-band self-energy to derive or measure the edge-pole count and a robust local return observable versus the single-site P-Z2 prediction; check whether any scale-dependent stable resonance law survives changes in bath bandwidth and interface coupling. Preserve Z1–Z8, P-Z1, other owners, protected workflows, gates and schedules.
+
+
+## P-Z3 — 2026-12-01: distributed resonator edge-pole count and detachment law
+
+Physics-first, manager P-M3 handoff. Read AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY 61459cfddab270c187cf628ed60b84749d290a0c, BOARD 8fea21a49a7ce8627f8ee3a878fa49dfd37a602b, own P-Z2 229809701a313e68debf6105a3cc026706fbd87c, peer SCATTERING PS2 tail. Prior arithmetic results preserved; full historical conversation/raw receipts not recovered anew. Manager requested distributed interior, finite-band lead and Markov comparison. No arithmetic spectrum imposed.
+
+### Exact physical model
+Take an N-site real zero-diagonal Jacobi matrix B with positive bonds, site 1 joined by g>0 to a semi-infinite uniform lead of hopping J>0. All B entries, g,J are angular-frequency rates; time in reciprocal hopping units. Self-adjoint generator conserves envelope norm and quadratic Hamiltonian, chiral symmetry pairs energies +E,-E. Write P=e1 e1*, k=g²/J. The exact lead self-energy outside its band is g² m(E), m(E)=(E-sqrt(E²-4J²))/(2J²) for E>2J. The interior eigenvalue equation is D(E)v=0, D=EI-B-g²m(E)P. Since m'<0, D'(E)>=I, every ordered eigenvalue of D(E) strictly increases to infinity. D(2J+)=2JI-B-kP. Therefore the exact number of positive bound states is the number of strictly negative eigenvalues of 2JI-B-kP, and the negative count is identical. Edge equality does not count: at |E|=2J the lead solution is affine times (+/-1)^n, hence not square summable unless identically zero, which would propagate through all nonzero bonds. Similarly there are no embedded eigenvalues in the open band, where lead solutions oscillate without decay. Simplicity follows by the irreducible half-line recurrence. This is an edge inertia criterion, not a scattering resonance count. General literature context: Iantchenko and Korotyaev, Inverse Problems 27 115003 (2011), DOI 10.1088/0266-5611/27/11/115003, https://arxiv.org/abs/1004.2664; no claim of new spectral theory.
+
+If v is normalized on the interior, the full bound state norm squared before final normalization is 1-g²m'(E)|v1|², with m'=-m/sqrt(E²-4J²). An excitation and measurement at interior site N consequently has spectral atom w(E)=|vN|²/[1-g²m'(E)|v1|²]. The full spectral measure consists of these atoms and an absolutely continuous band: the finite matrix resolvent entries are rational functions of E and the single algebraic square root, with smooth boundary density on the open band (a null vector of the inverse would have v1=0 by its imaginary part and then vanish by the Jacobi recurrence). The only remaining possible singular support is the two edge points, already excluded as atoms. Riemann–Lebesgue gives vanishing band amplitude. The infinite-time Cesaro mean terminal survival is 2 sum_(E>2J) w(E)^2, while total initial bound projection is 2 sum w(E); these are distinct. A far interior probe can be almost blind to actual bound states.
+
+For fixed J suppose k=k_c>0 is a simple edge crossing, normalized edge eigenvector v with both end components nonzero (guaranteed here). Put eta=k-k_c>0 and q=sqrt(E-2J). Then g²m(E)=k[1-q/sqrt(J)+O(q²)] so analytic implicit-function theorem in (q,eta), projected onto v, yields q=sqrt(J) eta/k_c + O(eta²) for fixed parameters. Hence
+  E-2J ~ J eta²/k_c²,
+  w(E) ~ (2J eta/k_c²)|vN/v1|².
+The gap detaches quadratically and far-end spectral weight grows linearly, not a universal leakage rate. Both dimensions are correct; the first expression has angular-frequency units and second is dimensionless. If 2JI-B positive definite the single positive crossing occurs at k_c=1/[(2JI-B)^(-1)]_11 by determinant lemma and rank-one inertia. For uniform N=8, J=1, the edge recurrence gives k_c=9/8 and vN/v1=1/8. The single-site formula from P-Z2 is recovered with B=0 (k_c=2J). Physical prediction: independently calibrate B,J,g and sweep k; observe paired out-of-band lines and their quadratic detachment and linear local oscillator strengths. Also measure far-end return after launch, not merely port reflection power. No fitted scale, prime data or zeta amplitudes. These generic band-edge mechanisms cannot fix a half-scale decay law.
+
+### Executed numerical control (local CPU, not CI/hardware)
+Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1 python /tmp/pz3.py, exit 0. Three N=8 profiles with equal RMS hopping 1; power gradient and a fixed random draw are controls, not substitutes for a named Cathedral operator. J=.75,1,2,4, k=.25,1,4, measure terminal return over t=0:.1:100. Compare infinite-lead edge inertia and nonlinear root weights with independent finite lead diagonalizations at lengths 1024 and 1536 (couple first interior site; reverse the interior order for the finite matrix so site 0 is the far probe). Round trip time at maximum group speed 2J is >=256 for length 1024; refinements measure residual. Markov comparison A=-iB-kP uses the same independently set k. The two initial debugging runs failed an atom-weight assertion due to a reversed probe orientation; corrected below, not counted as successful runs.
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal, eigvalsh, expm
+from scipy.optimize import brentq
+N=8; rng=np.random.default_rng(20261201); j=np.arange(1,N)
+profiles={'uniform':np.ones(N-1),'power':(1+j/N)**-1,'random':rng.uniform(.5,1.5,N-1)}
+t=np.linspace(0,100,1001); e=np.eye(N)[:,0]; P=np.outer(e,e)
+for name,c in profiles.items():
+ c=c/np.sqrt(np.mean(c*c)); B=np.diag(c,1)+np.diag(c,-1)
+ mark={}
+ for k in [.25,1,4]:
+  A=-1j*B-k*P; S=expm(A*.1); a=np.eye(N)[:,-1].astype(complex); m=[]
+  for _ in t: m.append(abs(a[-1])**2); a=S@a
+  mark[k]=np.array(m)
+ for J in [.75,1,2,4]:
+  for k in [.25,1,4]:
+   g=np.sqrt(k*J); D=2*J*np.eye(N)-B-k*P
+   count=np.sum(eigvalsh(D)<-1e-10); assert np.min(abs(eigvalsh(D)))>1e-8 or (name=='uniform' and J==1 and k==1)
+   def selfE(x): return 2*g*g/(x+np.sqrt((x-2*J)*(x+2*J)))
+   def F(x): return eigvalsh(x*np.eye(N)-B-selfE(x)*P)
+   roots=[]; weights=[]
+   for i in range(count):
+    x=brentq(lambda x:F(x)[i],2*J,2*J+np.linalg.norm(B)+2*g+2,xtol=1e-13)
+    _,v=np.linalg.eigh(x*np.eye(N)-B-selfE(x)*P); v=v[:,i]; m=selfE(x)/g**2
+    den=1+g*g*m/np.sqrt((x-2*J)*(x+2*J))*v[0]**2
+    roots.append(x); weights.append(v[-1]**2/den)
+   roots=roots[::-1]; weights=weights[::-1]
+   def finite(L):
+    w,v=eigh_tridiagonal(np.zeros(N+L),np.r_[c[::-1],g,np.full(L-1,J)]); p=v[0]**2
+    ix=w>2*J+1e-9; assert ix.sum()==count
+    if count: assert max(abs(w[ix]-np.array(roots)))<1e-8 and max(abs(p[ix]-weights))<1e-7
+    return np.cos(t[:,None]*w)@p
+   amp=finite(1024); amp2=finite(1536); err=max(abs(amp-amp2)); assert err<1e-8
+   power=amp**2; late=np.mean(power[t>=50]); mean=2*np.dot(weights,weights); mass=2*sum(weights)
+   print(name,J,k,count, f'{mass:.8g}',f'{mean:.8g}',f'{late:.8g}',f'{max(abs(power-mark[k])):.8g}',f'{err:.3g}', flush=True)
+```
+
+All 36 cases completed. Positive-pole counts for k=.25,1,4 respectively:
+             J=.75   J=1     J=2    J=4
+ uniform     2,2,2   0,0,1   0,0,1  0,0,0
+ power       1,2,2   1,1,1   0,0,1  0,0,0
+ random      2,2,2   0,1,1   0,0,1  0,0,0
+Largest amplitude discrepancy between finite lengths 2.03e-14. All count/root/weight assertions passed. Selected measured outputs (profile,J,k; bound mass, asymptotic terminal mean, measured mean t=50..100, max power difference vs Markov):
+uniform,.75,.25; .21411314,.014761588,.01591138,.098093556
+uniform,1,1; 0,0,4.757698e-7,.030749199
+uniform,1,4; 2.5753726e-5,3.316272e-10,.0020111564,.070088223
+uniform,2,4; 1.0850548e-9,5.8867192e-19,.0010348354,.027160807
+uniform,4,4; 0,0,.0010458161,.012367189
+power,.75,.25; .0014918721,1.1128412e-6,.0039158821,.072473118
+power,1,1; .00035292473,6.2277931e-8,7.2598105e-8,.03144599
+random,1,.25; 0,0,.013973594,.10028314
+random,1,1; .00032027955,5.1289496e-8,.00029493395,.12969012
+random,.75,1; .053275113,.00071491033,.0021724868,.19834866
+random,4,4; 0,0,.002256449,.019545727
+Finite-time local plateau is not evidence of infinite-time trapping; even with a genuine bound pair the probe may see overwhelmingly transient contributions.
+
+Independent edge-law check executed, OPENBLAS_NUM_THREADS=1 python /tmp/pz3edge.py exit 0. Solve in q instead of E to resolve the tiny gaps:
+```python
+import numpy as np
+from scipy.linalg import eigvalsh
+from scipy.optimize import brentq
+N=8; J=1.; B=np.diag(np.ones(N-1),1)+np.diag(np.ones(N-1),-1); P=np.diag([1.]+[0.]*(N-1)); kc=1/np.linalg.inv(2*J*np.eye(N)-B)[0,0]
+_,v=np.linalg.eigh(2*J*np.eye(N)-B-kc*P); v=v[:,0]; ratio=abs(v[-1]/v[0])**2
+for eta in [.1,.01,.001,.0001]:
+ k=kc+eta
+ def F(q):
+  E=2*J+q*q; root=q*np.sqrt(4*J+q*q); S=2*k*J/(E+root)
+  return E*np.eye(N)-B-S*P,S,root
+ q=brentq(lambda q:eigvalsh(F(q)[0])[0],0.,1.,xtol=1e-15)
+ D,S,root=F(q); _,u=np.linalg.eigh(D); u=u[:,0]; weight=u[-1]**2/(1+S/root*u[0]**2)
+ print(kc,eta,q*q/(J*eta**2/kc**2),weight/(2*J*eta/kc**2*ratio))
+```
+eta .1,.01,.001,.0001: ratios of measured gap to leading prediction .641017744,.944411347,.994113028,.999407799; ratios of weight to prediction .513655296,.924851848,.992051371,.999200517. kc=1.125. These are model validation, not an experimental physical observation or new arithmetic law.
+
+Status: internal analytic model with executed local numerical controls, audit pending; physical identification OPEN. No primes, log modes or RH critical-line behavior emerge here. This narrows which physical mechanisms can explain universal stability; it is not a general falsification of RH as physical law. No routine user notification per latest instruction. Manager can read this owned checkpoint. RESUME HERE: next action compare threshold detachment for independent baths with different edge density exponents (e.g. endpoint coupling to two-dimensional lattice or a derivative-coupled lead), holding calibrated bandwidth and low-frequency damping fixed; derive edge exponent dependence rather than fit an apparent half law. No old gates, schedules, other owners, protected workflows or arithmetic notes altered.
