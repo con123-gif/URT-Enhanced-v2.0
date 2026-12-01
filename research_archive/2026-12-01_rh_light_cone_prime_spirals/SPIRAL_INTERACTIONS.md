@@ -363,3 +363,122 @@ This supplies the specific sign/phase obstruction requested by M6. Parity and bo
 
 ## RESUME HERE — cycle 6
 G1 OPEN. Request independent audit of S18–20 (logarithmic derivative residue, exact bilinear subtraction, nonvanishing of I_0, middle-pair summation with multiplicities and denominator). The specific middle-pair parity-only approach has an explicit conditional resonance obstruction; do not spend further cycles on Chebyshev truncation alone. Next single action: use the actual signed prime measure in the complementary mixed middle-sector terms, retaining both receiver and forcing simultaneously, to test whether the M6 half-time transport matches their leading phase before norms; distinguish a conditional pole calculation from an unconditional arithmetic estimate. No old research, peer files, schedules, workflows or physical gates changed.
+
+
+## Physics PSI2 — 2026-12-01 21 UTC: actual local cubic wave overlap in independently quantized log trap
+
+Status: OPEN physical identification; executed finite model diagnostic, not experiment in matter or RH result. Manager handoff for P1. Read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c, BOARD P-M2/P-M3 blob 8fea21a49a7ce8627f8ee3a878fa49dfd37a602b, previous owned arithmetic S20 blob 254efb9fb6cdfb9ad74929c248ee520b61f9c001. Previous physical receipt is in separate owned SPIRAL_PHYSICS_QUANTUM_GRAPH_2026-12-01.md blob a9a1e336b044abb823819599a7b4120d8dc8516e, commit e89f7a0e7f67c19da645f7d0b978d472354501bb, not missing as suggested by BOARD P-M3. That graph result concerns raw orbit density vs unitary energy threshold, not trap overlaps. Prior records preserved. Manager's latest specific overlap assignment supersedes the graph delay extension for this run. No old Cathedral queue/gates/workflows touched; historical raw spiral experiments not recovered.
+
+### Physical model and measurement
+
+Use PM2's independently specified dimensionless half-line Schrödinger operator L=-1/2 d²/dx² + (1/2)log(1+x²), x>0 with Dirichlet wall at 0, scale x=X/l0, energy E0=hbar²/(m l0²), time tau=t E0/hbar. Denote real unit-L² eigenfunctions f_j and energies E_j. The field psi=sum z_j f_j, in the finite retained modes 2..64, is dimensionless after scaling the field amplitude by the square root of l0. Candidate autonomous Hamiltonian is H=sum w_j |z_j|² + g integral (conj(psi) psi² + psi conj(psi)²) dx + b integral |psi|⁴ dx with b>0 (stabilizing term, can be O(g²) for weak cubic test). Canonical dynamics i dz_j/dtau=partial H/partial conj(z_j), exactly conservative H, but not globally U(1) invariant and not particle-number conserving. This is a model of local three-wave reaction, not standard number-conserving single-species Schrödinger matter; physical realization would require a nonlinear medium with that reaction and calibrated offset. Actual uniform cubic overlap G_abc=integral f_a f_b f_c dx; in physical normalized eigenfunctions the same integral is l0^(-1/2) G_abc. No arithmetic coupling weights or fitted constants. The global frequency reference changes detuning because the reaction is not number-conserving, so it is a distinct physical parameter, not gauge.
+
+In interaction picture the sum-frequency monomial sources mode c with phase exp[-i(w_a+w_b-w_c)tau]. For an isolated weak pump pair the leading target amplitude is -i g (2-delta_ab) G_abc z_a(0)z_b(0) integral_0^tau exp[-i Delta t]dt. Thus normalized single-channel squared response, dividing by g² tau² (2-delta_ab)² |z_a z_b|², is exactly the first-order coefficient Z=|G|² sinc²(tau Delta/2), sinc unnormalized. This is a linear-response coefficient per channel, not a full nonlinear evolution, no assertion other channels vanish; difference-frequency, simultaneous pumps, phase interference, backreaction and quartic effects not included. The fixed tau=4N=256 follows PM2's resolution convention. In SI units t=256 hbar/E0. G normalization is explicitly chosen to remove repeated-index combinatorial factor, and not an absolute conversion probability. A physical experiment could measure weak sum-frequency response versus pump indices and detuning at calibrated reaction offset, with identical pump amplitudes and small g*tau to isolate this coefficient.
+
+Compare ground-transition reference w=E-E1 and Weyl reference w=E-log(sqrt(2pi)) fixed by PM2's asymptotic phase-volume constant. The latter requires external/constitutive reaction frequency calibration independent of arithmetic. No optimizing offset. Arithmetic labels only used after eigenproblem: factor triads 2<=a<=b<c<=64 with ab=c. For each factor triad choose nearest absolute detuning nonfactor at same output c, preferring same repeated-index status if available; and one seeded uniformly random nonfactor from that eligible set. Controls not always close detuning matches, explicitly measure their mismatch. For every output c=4..64 compute max Z over ALL input pairs, not only factors. AUC is fraction of composite/prime output pairs with larger composite maximum (ties half). Compare harmonic half-line trap with exact Hermite eigenfunctions and exact frequencies (no finite-difference detuning artifact), plus sorted random uniform scale samples mapped to logs using the SAME log-trap overlaps as a nonlocal spectral null. No zeta or golden input.
+
+### Executed receipts
+
+Local CPU, OPENBLAS_NUM_THREADS=1, Python NumPy/SciPy, two commands exited 0: python -u /tmp/spiral_overlap.py and python -u /tmp/spiral_overlap_controls.py. Below is the combined reproducible core with the initial finite-difference harmonic runs omitted in favor of exact analytic harmonic energies and functions. Initial finite-difference harmonic energies were too inaccurate relative to the line width, so their response scores are not used. This is backtracking from a numerical obstruction, not cherry-picking the reference. No CI run or rigorous continuum enclosure claimed.
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import eval_hermite,gammaln
+from itertools import combinations_with_replacement
+from math import pi
+N=64; tau=4*N; rngseed=20261201
+
+def eigen(kind,h,L):
+    x=np.arange(1,round(L/h))*h
+    V=.5*np.log1p(x*x) if kind=='log' else .5*x*x
+    E,Q=eigh_tridiagonal(1/h**2+V,np.full(len(x)-1,-.5/h**2),select='i',select_range=(0,N-1))
+    Q*=np.where(Q[np.argmax(abs(Q),axis=0),np.arange(N)]<0,-1.,1.)
+    assert np.max(abs(Q.T@Q-np.eye(N)))<1e-9
+    return E,Q
+
+def analyze(E,Q,h,ref):
+    w=E-(E[0] if ref=='ground' else .5*np.log(2*pi))
+    rng=np.random.default_rng(rngseed)
+    F=[]; C=[]; R=[]; cache={}
+    def rec(a,b,c):
+        key=(a,b,c)
+        if key not in cache:
+            cache[key]=abs(np.dot(Q[:,a-1]*Q[:,b-1],Q[:,c-1]))/np.sqrt(h)
+        G=cache[key]; d=abs(w[a-1]+w[b-1]-w[c-1]); S=np.sinc(tau*d/(2*pi))**2
+        return (d,G,G*G*S)
+    for c in range(4,N+1):
+        pairs=np.array(list(combinations_with_replacement(range(2,c),2)))
+        fac=pairs[:,0]*pairs[:,1]==c
+        a,b=pairs.T; delta=abs(w[a-1]+w[b-1]-w[c-1])
+        if not fac.any(): continue
+        non=np.flatnonzero(~fac)
+        for i in np.flatnonzero(fac):
+            eligible=non[(pairs[non,0]==pairs[non,1])==(pairs[i,0]==pairs[i,1])]
+            if not len(eligible):eligible=non
+            j=eligible[np.argmin(abs(delta[eligible]-delta[i]))]
+            k=rng.choice(eligible)
+            F.append(rec(*pairs[i],c)); C.append(rec(*pairs[j],c)); R.append(rec(*pairs[k],c))
+    F,C,R=map(np.array,(F,C,R))
+    print(ref,'count',len(F),'median columns absdet,G,weighted',*[np.median(a,axis=0).tolist() for a in (F,C,R)])
+    print('paired win G,weighted',np.mean(F[:,1:]>C[:,1:],axis=0),'random',np.mean(F[:,1:]>R[:,1:],axis=0),'median det match difference',np.median(abs(F[:,0]-C[:,0])))
+    print('mean weighted',*[np.mean(a[:,2]) for a in (F,C,R)])
+    scores=[]; winner=[]; bestfactor=[]
+    for c in range(4,N+1):
+        pairs=np.array(list(combinations_with_replacement(range(2,c),2)))
+        a,b=pairs.T; f=a*b==c; d=w[a-1]+w[b-1]-w[c-1]
+        q=Q[:,:c-1]; M=q.T@(q*Q[:,c-1,None])/np.sqrt(h)
+        g=abs(M[a-1,b-1]); z=g*g*np.sinc(tau*d/(2*pi))**2
+        j=np.argmax(z); scores.append(z[j]); winner.append(bool(f[j]));bestfactor.append(max(z[f]) if f.any() else np.nan)
+    score=np.array(scores); winner=np.array(winner); bestfactor=np.array(bestfactor); comp=~np.isnan(bestfactor)
+    print('full c4..N primes/composites',sum(~comp),sum(comp),'median max strength',np.median(score[~comp]),np.median(score[comp]),'factor winner fraction composites',np.mean(winner[comp]),'median factor/best',np.median(bestfactor[comp]/score[comp]))
+    diff=score[comp,None]-score[None,~comp]; print('AUC',np.mean(diff>0)+.5*np.mean(diff==0))
+    return F,C,R,score
+
+for kind,h,L in [('log',.05,300),('log',.025,300),('log',.0125,300),('log',.025,400)]:
+    E,Q=eigen(kind,h,L);print('grid',kind,h,L,'E1,last',E[0],E[-1])
+    for ref in ['ground','weyl']: analyze(E,Q,h,ref)
+
+def harmonic_exact(h):
+    x=np.arange(1,round(24/h))*h
+    n=np.arange(1,N+1); m=2*n-1
+    Q=np.column_stack([np.exp(-x*x/2-.5*(k*np.log(2)+gammaln(k+1)+.5*np.log(pi)))*eval_hermite(k,x)*np.sqrt(2*h) for k in m])
+    assert np.max(abs(Q.T@Q-np.eye(N)))<1e-10
+    return 2*n-.5,Q
+
+for h in [.025,.0125]:
+    print('exact harmonic',h); analyze(*harmonic_exact(h),h,'ground')
+h=.025; E,Q=eigen('log',h,300); rng=np.random.default_rng(rngseed)
+W=np.log(np.sort(rng.uniform(1,N,(32,N)),axis=1));W-=W[:,[0]]
+S=[]; C=[]
+for c in range(4,N+1):
+    a,b=np.array(list(combinations_with_replacement(range(2,c),2))).T
+    q=Q[:,:c-1]; G=(q.T@(q*Q[:,c-1,None])/np.sqrt(h))[a-1,b-1]**2
+    d=W[:,a-1]+W[:,b-1]-W[:,[c-1]]; z=G[None,:]*np.sinc(tau*d/(2*pi))**2
+    S.append(z.max(axis=1)); C.append(np.any(a*b==c))
+S=np.array(S).T; C=np.array(C); diff=S[:,C,None]-S[:,None,~C]; auc=np.mean(diff>0,axis=(1,2))+.5*np.mean(diff==0,axis=(1,2))
+print('random frequency control AUC mean,sd,min,max',auc.mean(),auc.std(ddof=1),auc.min(),auc.max())
+```
+
+Measured all 80 factor pairs, 16 prime/45 composite outputs in 4..64. Fine log h=.0125 L=300 E1=.9770154844778797 E64=5.076351842964382. All discrete eigenvectors orthonormal to asserted tolerance. The normalization in code converts Euclidean Q to f=Q/sqrt(h); overlap quadrature h sum f_a f_b f_c = sum Q_a Q_b Q_c /sqrt(h).
+
+| reference | factor median |G| | nonfactor nearest median |G| | factor median Z | nearest median Z | random median Z |
+|---|---:|---:|---:|---:|---:|
+| ground | .00488085 | .00305813 | 1.78915e-7 | 5.95943e-8 | 3.82846e-10 |
+| Weyl | .00488085 | .00669314 | 1.68329e-5 | 6.27503e-7 | 3.22235e-10 |
+| exact harmonic, ground | .00968411 | .01087072 | 1.32277e-12 | 1.74861e-12 | 2.59996e-11 |
+
+(In Markdown above vertical bars in the G heading mean absolute value, not extra data columns.)
+Ground/Weyl factor median detuning .06091991/.00795293; nearest nonfactor .06082267/.03116874; median absolute mismatch of paired detunings .00554705/.02394267 respectively. Factor overlap strictly exceeds paired control for .5125/.4875 of comparisons, and exceeds random pair overlap for .35 in both. Weighted paired wins .575/.7625; random .8375/.975. The Weyl matched-control detunings are substantially worse, so its weighted advantage does NOT show an arithmetic-specific matrix element. Mean weighted F/C/R ground=8.04675e-6/4.43119e-7/1.48421e-8, Weyl=6.43966e-5/1.93628e-6/3.18109e-8. Note skew between means and medians.
+
+| model/reference | median max Z prime | median max Z composite | fraction composite outputs won by factor | median best factor / max Z | AUC |
+|---|---:|---:|---:|---:|---:|
+| log ground fine | 1.44017e-5 | 1.90737e-5 | 5/45 | .0242815 | .466667 |
+| log Weyl fine | 5.15505e-6 | 5.49987e-5 | 35/45 | 1 | .843056 |
+| exact harmonic ground fine | .00254462 | .00185819 | 0/45 | 3.03908e-9 | .431944 |
+
+AUC refinement log ground h=.05,.025,.0125: .465278,.465278,.466667; Weyl .845833,.843056,.843056. Same-h .025 domain extension L=300 to 400 left displayed AUC, fractions and scores unchanged to numerical precision. Exact harmonic h=.025,.0125 both .431944. Random frequency control AUC mean .501997, SD .0668232, min .390278, max .675 (32 samples). Ground factor winner fraction and Weyl factor winner fraction unchanged across all log grids. No significance p-value or asymptotic sample independence claimed. Finite cutoff, single duration, one ensemble. Actual three-wave interaction does retain an appreciable multiplicative selection bias for the *specific* Weyl reference at this resolution, even after local overlap, but not the ground reference. It neither selects factors universally nor distinguishes primes perfectly. Local overlap by itself has no detected preference: in the Weyl matched-control comparison factor overlap median is smaller and paired win fraction about half. This differentiates density-derived kinematics from geometry-derived coupling; the strongest signal is detuning, not arithmetic in local coupling.
+
+### Manager handoff / RESUME HERE
+
+No substantial fundamental discovery or broad falsification; no user-facing notification requested for this model-specific result. P1 remains OPEN. Independently audit PSI2 normalization, weak cubic response and finite-grid results. Next single action: with manager coordination, use the actual log-trap eigenfunctions to integrate the conservative weak three-wave Hamiltonian for a preselected factor and near-detuning nonfactor input/output (prefer genuinely comparable detuning), include all allowed modes and compare first-order coefficient against measured target transfer as g decreases. Separately calibrate physical reaction offset rather than choose it for arithmetic; no fitted phase, golden or RH assumption. If no physical offset mechanism is available, retain this as conditional model only. Do not duplicate manager's stipulated log-action circle six-wave model or other lanes' geometric quantization. Prior arithmetic, previous graph report, BOARD ownership, schedules and protected workflows unchanged.
