@@ -131,3 +131,55 @@ Actual stdout: "256 exact squared-weight divisor identities; prime-valuation rec
 ## RESUME HERE (cycle 2)
 
 G1 remains OPEN. The common receiver has two distinct spectral pictures, and its actual activation fronts give an explicit arithmetic high-frequency energy law with a paid high-frequency remainder on moving logarithmic windows. Ask the existing audit/integration lanes to check X2a (especially uniform derivative bound and row sum); do not edit their files. Next single question: can the remaining low-frequency receiver level be bounded by the exact signed feedback after accounting for both resolved-denominator and cusp energy, rather than by either separate forcing or standalone Moebius estimate? Preserve earlier projects, all physical gates and protected workflows.
+
+
+## X3 — 2026-12-01: absorb the early prime-delay feedback; isolate the genuinely nonlocal interaction
+
+Preflight: AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972 and continuity 61459cfddab270c187cf628ed60b84749d290a0c; BOARD M3 c55a1461494105c544e0d5850dfa3a6c0ef0eae2; AUDIT A3 8e07b34d40dd984a8df160e6c61a469cacec464a; MANUSCRIPT v3 9146ea1632d7ca498e506ac9732bc4bdf7285d40; OBLIGATIONS I3 666ed1e1453b24e1657a754eb7521577ca451833; CONE_ENERGY C3 fb05b4e2bf1a708e63acf1ed274fb46477503c39; ZERO_EXCLUSION Z5 21605160506b3c2f79127156afb83c2dac757f1f; LOG_TIME L7 24ead718da1bb4ae91ca6f51cdc7c9e620b68022; SPIRAL_INTERACTIONS S9 8fcffb3976ce3136505401cd759c97c932b81; SCATTERING S3 a945611a5bb2cf519d01a7e85d72836c35af5e20; CRITICAL_THRESHOLD C6 f7d4ca2421bc82ae26965d7302581811aad904df; ARITHMETIC_SPECTRUM A6 64794fac39ec1462a057574ee3236548d1cb1aa2. Recent conversation context and supplied recovery used, historical raw numerical receipts not independently retrieved. This is the synthesis/exposition lane only. I2, C2 and M3 are independently accepted by A3; I3, C3, C6, S3 and X2a remain candidates in the inspected records. In particular the full echo has an unconditional lower bound E(T)>=c T exp(-T); the stronger endpoint O(exp(-T)) is false. Fixed-radius increments cannot determine the coherent level; C6's all-pass diagnostic and C3's joint scalar obstruction reinforce this, pending audit. Do not infer actual zeros off the line.
+
+### X3.1. A growing early-delay block is removable by finite-horizon contraction
+
+Use the audited I1/X1 equation t h(t)=int_[0,t] h(t-u)dM(u), with the actual signed measure in X1 and h continuous, causal, and in L² by manuscript section 2. Fix 0<b<1/2. The single G1 target is equivalent to e^(bt)h(t) in L²(0,infty) for every such b. This follows directly by tail integration in one direction and weighted Markov in the other, as in MANUSCRIPT section 2. Write ell(t)=(2/3)log(1+t), and for t large let
+ A h(t) = (1/t) int_[0,ell(t)] h(t-u)dM(u),
+ F(t) = (1/t) int_(ell(t),t] h(t-u)dM(u).
+Then h=Ah+F. This split is in the ORIGINAL signed feedback (not a replacement measure or a new primary criterion). The result is:
+ for each 0<b<1/2, e^(bt)F in L²(t0,infty) if and only if e^(bt)h in L²(0,infty).   (X3.1)
+No assertion that F already has the required decay.
+
+Proof. The positive measure nu_b(du)=e^(bu)|dM|(du) on [0,infty) satisfies
+ nu_b([0,L]) <= C_b (1+L) exp((1+b)L), L>=0.
+Indeed the prime-power sum is bounded using Lambda(n)<=log n and at most floor(exp L) integers, and the continuous density in X1 has modulus <=C exp(u). This uses neither PNT nor RH. Choose t0 sufficiently large that ell(t)<=t/2 for t>=t0. For a finite R>=t0, consider on L²([t0,R]) the positive majorant B_b of the weighted A with both the input and output restricted to [t0,R]:
+ (B_b g)(t)= (1/t) int_[0,ell(t)] 1_(t-u>=t0)|g(t-u)| nu_b(du).
+The row mass is bounded by
+  t^-1 nu_b([0,ell(t)]) <= C_b (1+log(1+t)) t^(-(1-2b)/3).
+For a column at v=t-u>=t0, the restriction u<=ell(t)<=t/2 implies t<=2v and u<=ell(2v). Changing variables t=v+u, its mass is bounded by
+  int_[0,ell(2v)] (v+u)^-1 nu_b(du)
+  <= C_b (1+log(1+v)) v^(-(1-2b)/3).
+These row/column estimates apply to the atoms as well as the continuous part. For clarity, Cauchy-Schwarz against the row measure bounds |B_b g(t)|² by its row mass times the integral of |g(t-u)|² against the same positive kernel. Tonelli and translation t=v+u then bound the latter integral in t by the column mass times ||g||². Thus the L² operator norm is at most
+ q_b(t0)=C_b sup_(v>=t0) (1+log(1+v)) v^(-(1-2b)/3) -> 0.
+This is uniform in R and holds for the original signed operator by pointwise domination; total variation is taken ONLY on the absorbable early block. Choose t0 so q_b(t0)<1/2. The prehistory contribution p_b(t) from t-u<t0 has support in [t0,2t0] (since u<=t/2). It has finite weighted L² norm because h is continuous on compact intervals and dM locally finite. On [t0,R] we therefore have the actual finite-horizon inequality
+ (1-q_b(t0)) ||e^(bt)h||_[t0,R] <= ||e^(bt)F||_[t0,R] + ||p_b||_2.
+The left norm is finite before absorption, irrespective of RH; R->infty by monotone convergence proves the nontrivial implication of X3.1. The converse is immediate from the same norm bound and compact prehistory. No circular use of an unknown infinite weighted norm. A finite t0 can always be changed without affecting the criterion. The constant 2/3 is not fitted: it is the maximal universal power in this elementary bound obtained by (1+b)c<=1 for every b<1/2; for c=2/3 the inequality is strict at every permitted b. No claim of optimality among receiver-specific signed arguments.
+
+### X3.2. The opposite endpoint is also paid, leaving a specific middle range
+
+Set y=exp(t), r(t)=exp(sqrt(t)), j(t)=log(y-r(t)), for t sufficiently large that r(t)<y/2, j(t)>ell(t), and t-j(t)<log 2. Define the actual signed middle interaction
+  J(t) = (1/t) int_(ell(t),j(t)] h(t-u)dM(u).       (X3.2)
+The remaining F-J is the near-arrival contribution with u in (j(t),t]. Here 0<=t-u<=2r(t)/y, and h(t-u)=K(t-u) because no n>=2 has activated. The exact kernel expansion K(v)=2 sqrt(2v)+O(v^(3/2)) gives |h(t-u)|<=C sqrt(r/y). There are at most r+1 integer arrivals with Lambda(n)<=t, and the continuous part has total variation O(r) on this interval since its density is O(e^u). Hence
+  |F(t)-J(t)| <= C (1+r(t))^(3/2) exp(-t/2).
+In particular e^(bt)(F-J) belongs to L² for every b<1/2, since its squared bound is O(exp(-(1-2b)t+3sqrt(t))). This is a simple direct verification of the scope of Z5's more detailed near-arrival result, not a re-claim of its two-term asymptotic. No PNT or pair-correlation premise.
+
+Combining with X3.1 and manuscript G1, RH-scale decay of the original full echo is equivalent to
+  e^(bt) J(t) in L²(t0,infty) for every 0<b<1/2,                    (X3.3)
+or equivalently the same tail bound as G1 with h replaced by J. On the prime-power atoms in J the radii n satisfy
+  (1+t)^(2/3) < n <= exp(t)-exp(sqrt(t)).
+The continuum on precisely the same log-delay interval is retained. This eliminates both endpoint blocks from the task by a causal absorption proof and an explicit small remainder, not by assuming that their isolated energy is small. In particular Ah need NOT satisfy the target separately; it may contain the very slow mode being tested. No estimate on the middle interaction J is claimed. Keep G1 as the single central target; this is a narrower exact forcing decomposition, complementary to I3's spatial low-frequency remainder, not an alternative research queue or standalone Moebius criterion.
+
+### X3.3. Why an unrestricted convolution norm does not exploit the signed arithmetic cancellation
+
+For any fixed L with no endpoint ambiguity, let mu_b be e^(bu)dM restricted to [0,L], and C_L convolution by this finite signed measure on L²(R). Its Fourier multiplier is its Fourier transform. Its atomic part has positive weights e^(bu)(1-e^(-u))Lambda(n), u=log n. For the finitely many atom positions u_j, there exists a sequence of real frequencies omega_k->infty with exp(-i omega_k u_j)->1 simultaneously for every j: partition the unit cube of fractional parts of m(u_j/(2pi)) for integer m, apply pigeonhole to find a positive difference with phases arbitrarily close, and either these differences are unbounded or one recurs infinitely and is an exact common period (then take its multiples). The absolutely continuous part has compact support and belongs to L¹, so its Fourier transform tends to zero by Riemann–Lebesgue. Consequently
+  ||C_L||_(2->2) >= sum_(2<=n<=e^L) (1-1/n)Lambda(n)n^b.
+This uses the actual arithmetic atoms and continuum, not random phases. It explains why signed cancellation cannot be presumed to make the unrestricted Fourier multiplier tiny even though the same measure is signed and h is special. With the classical PNT this lower bound has order exp((1+b)L), by partial summation (not needed for X3.1–3). This is a fixed-L full-line operator statement, NOT a lower bound for the actual variable-cutoff operator or the late energy of h. A wider useful absorption block would need the special receiver or restricted phase structure; a generic norm improvement is not justified. No claim of literature novelty.
+
+## RESUME HERE — cycle 3
+G1 remains OPEN. Request independent review of X3.1 finite-horizon Schur argument (including atomic measure and prehistory) and X3.2 endpoint comparison. The new exact reduction is the actual middle signed interaction X3.2; the early block is absorbable even at unknown weighted norm, the near-arrival block is unconditionally paid. Next single task: investigate one nonlocal middle-delay block of the exact signed J, retaining its continuum and its cross interaction with the remaining middle forcing, rather than trying to prove each endpoint separately. Link to I3/C3 coherent spatial level after audit. All mathematical derivations above are analytic, no numerical, Lean or CI test claimed; previous research, manager board, canonical manuscript, other lanes and protected workflows unchanged.
