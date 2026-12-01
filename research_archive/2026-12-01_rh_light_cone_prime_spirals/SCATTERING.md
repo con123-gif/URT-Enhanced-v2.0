@@ -163,3 +163,55 @@ Its leading term is r²/(4 Y log Y). This differs from the scalar echo Z5 coeffi
 ### RESUME HERE (S3)
 
 S2 infinite formula corrected; finite S2 remainder intact. G1 OPEN. Request independent audit of S3.1–6, especially the polarized identity and signed cross constants. The paid piece is a near-arrival contribution to the actual state feedback, not the total state energy. Next action: combine the explicit D_j corrections in (S3.2) with the complementary signed dM forcing before bounding their retained vector projection; seek a uniform estimate on one specified nonlocal delay block. Do not invoke orthogonality alone, independent forcing variation over long windows, or an assumed resonance strip. No old project, shared board, peer files, gates, protected workflows, or schedules changed.
+
+
+## S4 — 2026-12-01: cancel the growing feedback modes BEFORE estimating nonlocal delay
+
+Status: analytic derivation, independent review pending, G1 OPEN. No numerical execution, CI, or claim of RH proof. Fresh AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M4 21330a0797eaa60a80e82b2f2c7fee6f99485819, OBLIGATIONS I3 666ed1e1453b24e1657a754eb7521577ca451833, AUDIT A3 8e07b34d40dd984a8df160e6c61a469cacec464a, ZERO_EXCLUSION Z6 a0b1ca78af5a5e4e26de6c15ddc682f04a5081d9 and CONE_ENERGY C3 fb05b4e2bf1a708e63acf1ed274fb46477503c39 read. S3 source a945611a5bb2cf519d01a7e85d72836c35af5e20. Recovered earlier conversation summaries retained, raw historical receipts not independently recovered. Distinct from S2 truncation of OUTPUT energy and S3 short arithmetic arrivals: this estimates the combined dM+D_j FEEDBACK itself, including its nonlocal part. Preserve the S3.1 bare term and all old files.
+
+### S4a. Exact bilateral stable receiver of the original signed feedback
+
+Order the zeros z_j=a_j+i gamma_j by height, with full orbits at cutoffs; 0<a_j<1. Extend each causal p_j of S3 by zero to the negative axis. Use Fourier convention exp(-i omega t), measure d omega/(2pi). Its transform is P_j(i omega), with P_j(s)=sqrt(2a_j) (B/F_j)(s)/[(s+1)(s+conj(z_j))]. For each i put
+ Q_i(omega)=2a_i/[a_i²+(omega-gamma_i)²],
+ k_i(u)=exp(-a_i |u|+i gamma_i u).
+The Fourier transform of k_i is Q_i. Logarithmically differentiate P_j using the centered product S2a (locally uniformly differentiable on neighborhoods of boundary points):
+ -P_j'(i omega)/P_j(i omega)
+ = 1/(1+i omega)+1/(conj(z_j)+i omega)+sum_(i>j) Q_i(omega).      (S4.1)
+Indeed the pair -1/(s-z_i)+1/(s+conj(z_i)) on the boundary is exactly Q_i. This removes both the artificial numerator growth and all terms D_j from the joint causal forcing in S3.2, not from dM alone. The exact resulting nonlocal equation on the real time axis is
+ t p_j(t) = [(exp(-u)+exp(-conj(z_j)u)) 1_(u>=0)]*p_j(t)
+              + lim_(N->infty) sum_(j<i<=N) (k_i*p_j)(t),       (S4.2)
+with the limit in L²(R). This is a bilateral representation of the original causal feedback, NOT a new causal physical propagation law. Each remaining zero's advanced part has the direct time interpretation
+ int_0^t exp(z_i(t-v)) p_j(v)dv = -int_t^infty exp(-z_i(v-t)) p_j(v)dv, t>=0,
+because P_j(z_i)=0. Both integrals converge (p_j in L²); for remaining multiplicities this uses just evaluation, and repeated factors are counted in S4.1. Thus the unstable-looking causal exponential in the original forcing becomes the negative advanced stable contribution. Do NOT apply this identity to an already removed zero for which P_j(z_i) need not vanish.
+
+Convergence proof (unconditional classical inputs): the Riemann–von Mangoldt formula with O(log(2+U)) error gives O(log(2+|u|)) zeros in every unit height bin near u, with multiplicity. The classical zero-free region and functional equation give a_i>=c/log(2+|gamma_i|) for an absolute c>0 (compact finitely many zeros handled by reducing c). See R.R. Hall, On the Zeros of the Riemann Zeta-Function, LMS 59 (1999), pp. 65–75, introduction, DOI 10.1112/S0024610798006942; Mossinghoff–Trudgian–Yang, Explicit zero-free regions for the Riemann zeta-function, Res. Number Theory 10 (2024), 11, abstract, DOI 10.1007/s40993-023-00498-y. No uniform constant lower bound on a_i is used. Then
+ Q(omega):=sum_i Q_i(omega) <= C log²(2+|omega|).
+For |gamma_i-omega|<=1 use Q_i<=2/a_i and the unit-bin count; for distance k>=1 use Q_i<=2/k² and the count O(log(2+|omega|+k)); sum over integer k. This yields local convergence as well as the displayed uniform growth. By innerness of the remaining factor, on the boundary
+ |P_j(i omega)|²=Q_j(omega)/(1+omega²),
+ sum_j |P_j(i omega)|²=Q(omega)/(1+omega²).                       (S4.3)
+The right side is integrable, and so is Q³/(1+omega²). The rational terms in S4.1 have modulus <=1+1/a_j (for fixed j). Therefore P_j and its boundary derivative are square integrable, and the Fourier differentiation theorem in the distributional sense gives t p_j in L². Dominated convergence using Q²|P_j|² proves S4.2. Its equality with the actual S3.2 convolution on t>=0 follows since both equal t p_j, not by an invalid separate transform of the growing dM or D_j terms on the imaginary axis.
+
+For additional quantitative normalization, the exact integrated energy of each actual state is
+ int_0^infty |p_j(t)|² dt = (1+a_j)/[(1+a_j)²+gamma_j²],          (S4.4)
+by (S4.3), Plancherel and convolution of the normalized Cauchy densities a/[pi(a²+x²)]. This does not depend on the ordering or phases of the remaining factors. Summing over |gamma_j|>R costs O(log(2+R)/R), by zero counting. This is an integrated state-energy statement, not an exponential decay assertion for low states.
+
+### S4b. Pay the high-resonance portion of the actual stable feedback at the required scale
+
+Let J_R include all factors with |gamma|<=R (R>=3), and Q_>R=sum_(i notin J_R) Q_i. For every j in J_R the same Q_>R is a summand of its remaining-state multiplier in (S4.1). Define V_j^(>R) by Fourier transform Q_>R P_j, so this is precisely the contribution of the high remaining factors to the actual combined nonlocal forcing. We prove
+ sum_(j in J_R) ||V_j^(>R)||²_(L²(R)) <= C log^6(2+R)/R.        (S4.5)
+In the range |omega|<=R/2, dyadic zero counting and a_i<=1 give Q_>R<=C log(2+R)/R. Integrate its square against the sum in (S4.3), whose total integral is finite independently of R. In |omega|>R/2, use Q_>R<=Q and sum_j |P_j|²<=Q/(1+omega²). The resulting integral of C log^6(2+|omega|)/(1+omega²) is O(log^6(2+R)/R). These estimates control the complete high-frequency contribution in time, not only a finite time sample. Choosing R=exp(T) makes (S4.5) O((1+T)^6 exp(-T)), hence this part of the feedback can be removed from the retained-state estimate at the required epsilon-scale, by triangle inequality in the vector L² norm. No claim that cross terms vanish.
+
+### S4c. Pay the genuinely long delay part of all wide retained resonances
+
+For L>=0 take k_i^L(u)=k_i(u) 1_(|u|>L). Its Fourier transform is exactly
+ exp(-a_i L)[ exp(-i(omega-gamma_i)L)/(a_i+i(omega-gamma_i))
+             +exp(i(omega-gamma_i)L)/(a_i-i(omega-gamma_i)) ].
+Consider the finite remaining subset i>j, i in J_R, a_i>=1/2. Define W_j^(R,L)=sum over that subset of k_i^L*p_j. This is a signed nonlocal delay block of the actual S4.2 receiver. Its multiplier in modulus is at most
+ 2 exp(-L/2) sum_(i in J_R, a_i>=1/2) [a_i²+(omega-gamma_i)²]^(-1/2)
+ <= C exp(-L/2) log²(2+R).
+For |omega|<=2R, sum unit-distance bins up to 3R using O(log(2+R)) zeros per bin and the harmonic sum; for |omega|>2R every distance exceeds R, and N(R)=O(R log(2+R)). The bound is uniform in omega, in j, and in the ordering within J_R. Using (S4.3) and Plancherel,
+ sum_(j in J_R) ||W_j^(R,L)||²_(L²(R)) <= C exp(-L) log^4(2+R). (S4.6)
+Taking L=T and R=exp(T) pays the long-delay wide-resonance block at O((1+T)^4 exp(-T)). The own-pole rational causal kernel in S4.2 can be split similarly if desired: its wide part has tail L¹ norm <=2 exp(-L/2), and the exp(-u) base tail <=exp(-L); Young's inequality and (S4.3) pay their long-delay vector norms at the same scale. None of these estimates assumes that all poles are wide. The residual includes remaining factors with a_i<1/2, the corresponding own-pole term for such j, and short/moderate bilateral delays; they are NOT bounded by the above exponential argument. Treating all remaining poles as wide would assume exactly the desired zero exclusion. Also t in S4.2 is a multiplication operator: estimates of two components of its RHS are not an upper bound for p_j until the other components are controlled jointly. These are cutoff-uniform feedback bounds, not estimates of the full state tail or a physical spectral gap.
+
+### RESUME HERE (S4)
+G1 OPEN. S4.2 cancels the joint growing numerator feedback before norms; S4.5 pays all high-height feedback and S4.6 pays the long-delay wide retained block, independently of RH. Ask independent audit to check the boundary derivative, exact signed conversion and cutoff-uniform bounds. Next action: estimate the remaining short/moderate bilateral block together with the narrow-factor/own-pole contributions using the arithmetic coherent receiver M4, without assuming wide poles, and determine whether the paid vector feedback actually helps the root energy estimate. No change to shared board, peer files, old project, schedules, gates or workflows.
