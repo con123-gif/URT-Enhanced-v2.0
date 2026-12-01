@@ -168,3 +168,72 @@ G1 still needs an estimate of the retained signed sum at the critical scale, wit
 
 ## RESUME HERE (v5)
 G1 OPEN. Audit I5.1 and the grouped residue-tail bound, especially full-orbit Hadamard ratio, good-height local zero count and bilateral reference cancellation. Next single mathematical question: relate the actual cross-family signed transport in X5.1 (pending audit) to the retained finite residue blocks in I5, preserving multiple poles and cancellation rather than assuming their widths. Do not introduce another root or simply expand more logarithmic coefficients. Integration owns manuscript and ledger only.
+
+
+## Integration physics P-I1 — 1 December 2026: exponential turning-point cavity, independent model and spectral controls
+
+Internal manager handoff; no discovery notification. The physics-first directive supersedes the old G1 research target; preserve G1 as historical open mathematics. AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD M6 c190ec7e47a7d2b5481922c7a2851c461ff27630, manuscript 06fbd8114cc009cbc8966789e3012c90d6e62b95, audit d4a483ac6aed3f5b6c99b9a89555f22adcd019a7 and peer physical controls read. LOG_TIME L10 47cabd7f04adb2e696aa17ec7ade3a7c0db4794f (log oscillator bath), CONE_ENERGY PCE1 5c81c1b70ff939135ca45b9ef28240244271e938 (branching dilution/gauge flux), SPIRAL_COMPUTATION graded string (read current report), EXPOSITION 35b829d246350c330ea11ce903e5fb53c2287da2 (scale-invariant line) already supply half-exponent controls; do not count them again as positive physical evidence. This note addresses a different observable: the zeta-ordinate mean counting law and local gap fluctuations in a local wave system with no input arithmetic spectrum. Other Cathedral research state/queue not re-opened because of the user's separate project restriction. No change to old proof manuscript, old gates, peer files or protected workflows. New model pending independent audit and not promoted into the audited manuscript.
+
+### Model and derivation
+Real scalar wave u on x>=0 with u(0,tau)=0 and finite energy at infinity, u_tau_tau-u_xx+V(x)u=0. Use dimensionless x=X/L0 and tau=c t/L0, dimensionless V; dimensional restoring coefficient is c^2 V/L0^2 and angular frequency omega=c k/L0. Thus no identification of dimensionless k with Hz or an empirical universal constant. The local positive energy density e=(u_tau^2+u_x^2+V u^2)/2 and flux j=-u_tau u_x satisfy e_tau+j_x=0 by the equation; total energy conserved under zero boundary flux. V is static and nonnegative, no gain/loss or arithmetic forcing. Normal modes solve -f''+V f=k^2 f.
+
+For V=exp(2 a x), a>0, the turning point is log(k)/a for k>1, and the independent semiclassical count is
+  S_a(k)=1/pi int_0^(log(k)/a) sqrt(k^2-exp(2ax)) dx
+        =[k arcosh(k)-sqrt(k^2-1)]/(pi a)
+        =k[log(2k)-1]/(pi a)+O_a(1/k).
+The integral is exact (change variable v=exp(ax)/k), the count is a semiclassical diagnostic. A useful independent exact check: z=exp(ax)/a yields the modified Bessel equation of order i k/a; the decaying solution is K_(ik/a)(z). Thus frequencies satisfy K_(ik/a)(1/a)=0. At fixed z, write K_iν(z)=pi(I_-iν(z)-I_iν(z))/(2i sinh(pi ν)). The absolutely convergent I series gives I_iν(z)=(z/2)^(iν)/Gamma(1+iν) [1+O_z(1/ν)] (bound the jth correction by (z^2/(4ν))^j/j!, j>=1). Differentiating the correction series in ν gives O_z(1/ν^2) for its derivative. By Stirling, the phase is ν log(z/2)-ν log ν+ν-pi/4+O(1/ν), with derivative -log(2ν/z)+O(1/ν^2). It is eventually strictly decreasing, and the conjugate difference vanishes exactly at integer multiples of pi. This proves the leading counting law N_a(k)=k[log(2k)-1]/(pi a)+O_a(1) and adjacent high-frequency gap ~pi a/log(2k). Every adjacent-gap ratio tends to 1 for this model. Exact fixed-z series and Stirling are classical inputs; independent audit requested. This is a mechanism for the k log k counting scale but not a derivation of prime structure or RH. The coefficient varies continuously with the arbitrary dimensionless steepness a. For a=2 it coincides with the leading coefficient of Riemann-von Mangoldt; a=1 doubles it, and the linear term differs even for a=2. No physical principle fixes a=2 and no matching was used in constructing the equations. A quartic wall instead has semiclassical action proportional to k^(3/2) as k->infinity, by rescaling 1+x=sqrt(k) v. It is a non-exponential control.
+
+### Executed experiment (local Python NumPy/SciPy, no CI)
+Before comparison, choose a=1,2, quartic and smooth random exp-wall perturbation (fixed seed, no fitted parameters). Dirichlet finite truncation, two mesh sizes, exact tridiagonal symmetric FD eigenproblem. Right boundary well beyond turning point for k<=160. Use modes in [40,140] for gap statistics: adjacent-gap ratio min/max on raw frequencies and coefficient of variation of spacings unfolded by each model's action. Compare post hoc to computed zeta zero ordinates in same dimensionless window, without using those in model construction; Poisson exponential gaps and perfectly regular gaps are additional controls. The latter have ratio 1 by definition.
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.integrate import quad
+from scipy.interpolate import CubicSpline
+rng=np.random.default_rng(12012026)
+K=160.; L=12.; random_grid=np.linspace(0,L,49); random_vals=rng.uniform(-.25,.25,len(random_grid)); rnd=CubicSpline(random_grid,random_vals,bc_type='natural')
+models={'exp_a1':lambda x:np.exp(2*x),'exp_a2':lambda x:np.exp(4*x),'power4':lambda x:(1+x)**4,'exp_disorder':lambda x:np.exp(2*x+rnd(x))}
+lengths={'exp_a1':6.,'exp_a2':3.,'power4':18.,'exp_disorder':6.}
+def calc(name,dx):
+ L=lengths[name]; n=round(L/dx)-1; dx=L/(n+1); x=dx*np.arange(1,n+1); V=models[name](x)
+ vals=eigh_tridiagonal(2/dx**2+V,np.full(n-1,-1/dx**2),select='v',select_range=(0,K*K),eigvals_only=True,lapack_driver='stebz'); return np.sqrt(vals)
+def action(k,name):
+ if name.startswith('exp_a'):
+  a=float(name[-1]); return (k*np.arccosh(k)-np.sqrt(k*k-1))/(np.pi*a)
+ return quad(lambda x: np.sqrt(max(0,k*k-models[name](x))),0,lengths[name],epsabs=1e-7,limit=300)[0]/np.pi
+for name in models:
+ f=calc(name,.0005); c=calc(name,.001); m=min(len(c),len(f)); err=max(abs(c[:m]-f[:m])); n=len(f); ff=f[(f>=40)&(f<=140)]; ratios=np.minimum(np.diff(ff)[:-1],np.diff(ff)[1:])/np.maximum(np.diff(ff)[:-1],np.diff(ff)[1:]); unfolded=np.array([action(k,name) for k in ff]); spac=np.diff(unfolded); spac/=spac.mean(); counts=np.searchsorted(f,[20,40,80,160],side='right'); w=[action(k,name) for k in [20,40,80,160]]
+ print(name,'N',n,'counts',counts.tolist(),'action',np.round(w,4).tolist(),'max_mesh_delta',round(err,6),'mean_adj_ratio',round(ratios.mean(),6),'unfolded_gap_cv',round(spac.std(),6),'n_window',len(ff))
+ if name.startswith('exp_a'): print('  quantization residual n-(S+1/4):',np.round(np.arange(1,n+1)[-5:]-np.array([action(k,name) for k in f[-5:]])-.25,6).tolist())
+g=rng.exponential(1,100000); print('poisson ratio',np.mean(np.minimum(g[1:],g[:-1])/np.maximum(g[1:],g[:-1])))
+```
+Actual stdout, exit 0:
+```
+exp_a1 N 243 counts [17, 43, 104, 243] action [17.1219, 43.0633, 103.7744, 242.8491] max_mesh_delta 0.098335 mean_adj_ratio 0.998472 unfolded_gap_cv 0.000133 n_window 163
+  quantization residual n-(S+1/4): [0.057394, 0.05804, 0.05869, 0.059344, 0.060004]
+exp_a2 N 121 counts [8, 21, 52, 121] action [8.561, 21.5316, 51.8872, 121.4245] max_mesh_delta 0.097065 mean_adj_ratio 0.996948 unfolded_gap_cv 0.000127 n_window 82
+  quantization residual n-(S+1/4): [0.026783, 0.027409, 0.028044, 0.028688, 0.029341]
+power4 N 512 counts [18, 57, 173, 512] action [18.5192, 57.6503, 173.6057, 512.1259] max_mesh_delta 0.069582 mean_adj_ratio 0.998086 unfolded_gap_cv 0.002188 n_window 359
+exp_disorder N 246 counts [17, 43, 104, 246] action [17.2843, 43.4092, 104.3801, 246.6645] max_mesh_delta 0.097348 mean_adj_ratio 0.98789 unfolded_gap_cv 0.052587 n_window 167
+poisson ratio 0.3868039905770603
+```
+Separate post hoc comparison (mpmath 1.3.0, exit 0):
+```python
+import mpmath as mp, numpy as np
+mp.mp.dps=18
+v=[]
+for n in range(1,80):
+ t=float(mp.im(mp.zetazero(n)))
+ if t>140:break
+ if t>=40:v.append(t)
+v=np.array(v); g=np.diff(v); w=v/(2*np.pi)*(np.log(v/(2*np.pi))-1)+7/8; sp=np.diff(w); sp/=sp.mean(); print('posthoc zeta ordinates',len(v),'mean_adj_ratio',np.mean(np.minimum(g[1:],g[:-1])/np.maximum(g[1:],g[:-1])),'unfolded_gap_cv',sp.std(),'first,last',v[0],v[-1]); print(mp.__version__)
+```
+```
+posthoc zeta ordinates 42 mean_adj_ratio 0.6140069413295254 unfolded_gap_cv 0.34904170412110264 first,last 40.9187190121475 139.7362089521214
+1.3.0
+```
+
+### Scope and manager handoff
+The actual finite wave eigenvalues reproduce a k log k mean counting scale without arithmetic but are nearly rigid rather than exhibiting the measured finite-window zeta fluctuation pattern. Random wall perturbation in this one realization did not restore the latter. FD shifts up to about 0.10 in k between meshes, finite window, unequal sample sizes, random realization, numerical zeta evaluations (not an all-zero certificate) and model-specific unfolding limit precision; exact smooth-wall asymptotics independently predict rigidity. The post hoc window cannot establish an asymptotic zeta spacing law or rule out the broader physical hypothesis. Positive energy here gives real eigenfrequencies but no zeta pole identification, prime orbit statistics or RH. A falsifiable laboratory prediction for a scalar waveguide with independently engineered exponential cutoff potential: changing steepness from a to 2a halves the leading mode density while high-frequency gap ratios stay near 1; measure resonance peaks in units c/L0, test quartic and smooth wall disorder as controls. Not physically measured. No universal scale derived, no claim of novelty in exponential-wall physics. This is a useful negative control, not a substantial discovery notification. Manager to review alongside PCE1/L10 and graded-string controls. 
+
+RESUME HERE (physics): retain the audited arithmetic manuscript unchanged; ask independent audit of the exponential wall mode derivation and finite receipt. Next distinct physical question: can a multidimensional local wave system with exponential turning-point confinement generate the *fluctuation* and prime-orbit statistics independently of its mean density? Use a conservative nonseparable coupling and integrable controls, compare spectral form factor after independent unfolding, and reject any spectral identification based on k log k density alone. Coordinate against graph/oscillator/graded-string peers; no more equivalent RH criteria. No CI/native run or new physical gate.
