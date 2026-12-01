@@ -346,3 +346,93 @@ random_24 1.9984014e-15 4.0918856 16.004899 85.042499 2.663342 551 .4196483 127.
 Uniform impedance: max reflection 4.335559509131366e-16, max delay error 1.0658141036401503e-14. Geometric peak gap CV .425 is within shuffled range .400–.443; geometric peak count and peak delay also within shuffled ranges; no exceptional coherence supported by these metrics. No significance test or claim of universal random statistics. Counts stable on refined grid; peak heights/delays not asserted converged to continuum maxima. Specific falsifiable physical prediction: in ideal nondispersive passive line model, broadband phase winding differs from total geometrical transit phase by bounded error regardless of ordering; for equal total length the integrated delays share asymptotic slope. Laboratory single-mode validity must be checked over operating band, and dispersion/loss and bends would need independent calibration. This is a known-type model obstruction, not a substantial novel physical discovery or decisive falsification of the broader hypothesis; keep quiet per latest directive.
 
 RESUME HERE PS1: physical P1 OPEN. Next: test distributed hyperbolic *open* channel with an independently derived turning point and mode mixing at a conservative junction, measuring delay density and nonlattice return support; isolate any extra phase winding beyond finite-length PS1 and compare equal-area flat controls. Coordinate with integration P-I1 so as not to repeat the closed single-channel eigenvalue count. Literature lead for known exponential potential count (not new result): Krynytskyi & Rovenchak, arXiv:2103.01732; Paris, arXiv:2204.09306. No change to shared board, old archive, protected workflows, gates, or schedules.
+
+
+## PS2 — 2026-12-01: open hyperbolic turning channels generate logarithmic delay, but the leading law is ordinary exponential geometry
+
+Manager handoff P1, BOARD.md blob 0c6a06e0ce52d043476fe82101604c65c40ab082; AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c; MANUSCRIPT.md 06fbd8114cc009cbc8966789e3012c90d6e62b95 and prior PS1 read. Separate from closed-channel P-I1 count and PM2 trap. Status: exact model-specific scattering derivation and locally executed finite physical-model experiment; physical identification OPEN, no experimental/lab validation, no CI claim, no new RH criterion. For manager independent audit; no routine user notification.
+
+Independent model: take a horn with dimensionless metric dx²+exp(-2x)dtheta² for x>=0, theta periodic of period 2pi, and curvature radius ell. The scalar wave equation is d_tau² u=Delta_g u, tau=ct/ell. Conjugating u=e^(x/2)f gives separated positive operator -d_x²+1/4+q² exp(2x), q the integer Fourier label. Use q=1,2, chosen as first two nonconstant Fourier sectors before looking at any arithmetic; on x<0 attach two ideal constant-potential leads 1/4+q² in conjugated coordinates. This is a two-channel effective wave system, NOT an exact local junction on a complete modular surface, no claim that only two modes exist there. Boundary f continuous and f'(0+)-f'(0-)=G f(0), G=[[1,-1],[-1,1]], a positive semidefinite local channel coupling. This matching is defined in the flat-measure effective fields (a physical interface must implement it, including the conjugation). Self-adjoint and positive quadratic energy 1/2 int (|f_tau|²+|f_x|²+f^*V f) dx +1/2 f(0)^*G f(0); boundary energy derivative cancels flux discontinuity. Flux is -Re(f_tau^* f_x) in each channel. The eigenvalue is Omega²=1/4+k², Omega=omega ell/c; lead momenta p_q=sqrt(k²-q²). Continuous threshold 1/4 pertains to q=0 cusp mode; it is not present as an open-channel threshold for these q=1,2 leads, which open at Omega²=1/4+q². No statement about resonance gap or RH follows. General cusp scattering background: Hunsicker, Roidos, Strohmaier, J Spectr Theory 4 (2014) 177–209, DOI 10.4171/JST/66; use only as context, model below independently derived.
+
+The decaying horn solution is K_(ik)(q exp x), by substitution z=q exp x in the modified Bessel equation. Let F=diag(K_(ik)(q)), D=diag(q K'_(ik)(q)), P=diag(p_q), Q=sqrt(P). The real boundary vectors are permitted to vanish individually without dividing by F. For unit flux-normalized incidence the exact reflection matrix is
+ R(k)=2i Q F (D-GF+iPF)^(-1) Q - I.
+This follows by writing left field P^(-1/2)(a exp(iPx)+b exp(-iPx)); then 2i Q a=(D-GF+iPF) A for the interior coefficients A and b=Q F A-a. Flux conservation makes R unitary, reciprocity makes R symmetric. There is no transmitted propagating horn channel in this two-mode truncation. Wigner-Smith mean delay in k-units is d arg det R/dk /2; physical mean delay (ell/c)*(Omega/k) times this value. A finite lead reference length adds its transit delay and should be calibrated out. Comparison flat horn with constant potential and hard wall at x=1 has the same integrated geometric area per boundary circumference as the exponential horn (int_0^infty exp(-x)dx=1); same effective junction and lead. Generic linear ramp V=1/4+q²(1+x) is a separate positive confining control; use exact Ai boundary data. Four seeded random PSD junctions, same trace and same horn, test the significance of mixing. No zeta or prime data used in the generator or tuning.
+
+Analytic distinction: extend the exponential potential to the entire line without the flat leads and uncouple the modes. K_(ik)(q exp x) as x->-infty has incoming coefficient Gamma(-ik)(q/2)^(ik)/2 and outgoing Gamma(ik)(q/2)^(-ik)/2. Hence exact unit-modulus reflection r_inf=Gamma(ik)/Gamma(-ik)*(q/2)^(-2ik). The phase derivative is 2 Re psi(ik)-2 log(q/2)=2 log(2k/q)+O(k^-2). The logarithm is generated by the moving classical turning point x_t=log(k/q), not a prime spectrum. More generally potential q² exp(2a x), a>0, gives r_inf=Gamma(ik/a)/Gamma(-ik/a)*(q/(2a))^(-2ik/a) and mean delay per channel asymptotic (2/a)log(2k/q). This remains a continuously adjustable geometric coefficient, with no arithmetic selection of a. For the actual coupled horn, the determinant formula det R=det(D-GF-iPF)/det(D-GF+iPF) (two channels, real F,D,G) shows the coupling changes unwrapped phase relative to uncoupled by O(1/k) for large k: factor the denominator against D+iPF; ||G F(D+iPF)^(-1)||<=||G||/p_min. For sufficiently large k log det(I-G F(D+iPF)^(-1)) is O(1/k) on its small continuous branch, so the phase increment over a band changes by O(1/k), up to constant unwrapping offset. This estimate is independent of zeros of F. For replacing the exponential left tail by flat leads, standard Volterra iteration of the incoming Jost equation on x<=0 with integrable q² exp(2x) gives Jost boundary values 1+O(q²/k) and derivative/(ik)=1+O(q²/k). Indeed the kernel sin(k(x-y))/k has bound 1/k and L¹ potential mass q²/2; the differentiated integral has relative bound 1/k too. The two conjugate boundary bases then differ from free plane-wave basis by O(1/k), including p/k=1+O(k^-2). The reflection coefficients differ by O(1/k), uniformly in the real decaying right boundary vector (unitarity and invertible near-identity basis change). Consequently total unwrapped phase has the same smooth leading k log k growth and an O(1/k) correction modulo constant; do NOT differentiate the O(1/k) term to claim a pointwise delay bound. Band-averaged delay law is robust. Logarithmic delay increase per octave tends to 2 log 2 for a=1; for general a, 2 log 2/a. Flat control tends to 2; linear ramp instead has leading per-channel classical round-trip delay 4 k sqrt(k²-q²)/q² in k-units (differentiate the doubled action 4(k²-q²)^(3/2)/(3q²)), i.e. quadratic growth. These are physical discriminants of geometry, not predictions of prime correlations. No discrete prime-log return support was established; a continuous group delay is not a discrete echo length spectrum.
+
+Executed certificate below (local Python NumPy/SciPy/mpmath, OPENBLAS_NUM_THREADS=1 python /tmp/scat_ps2b.py, exit 0; no remote CI). Midpoint piecewise constant backward transfer, normalization each step avoids overflow. Forbidden terminal Dirichlet wall is approximation; margin and mesh varied, independent K checks at k=4,20,64. Phase unwrapping at k step .025; for faster linear ramp .001. Unit flux check only is NOT accuracy certification, hence independent refinement and Bessel comparisons. Script includes all measured data generation.
+
+```python
+import numpy as np
+from scipy.special import airy,loggamma
+import mpmath as mp
+from math import pi
+q=np.array([1.,2.])
+G=np.array([[1.,-1.],[-1.,1.]])
+def cusp(k,N=6000,margin=2.):
+    k=k[:,None]; X=np.log(margin*k/q); dx=X/N
+    f=np.zeros_like(X); d=np.ones_like(X)
+    for j in range(N):
+        V=q*q*np.exp(2*(X-(j+.5)*dx))-k*k
+        b=np.sqrt(abs(V)); a=b*dx
+        co=np.where(V>=0,np.cosh(a),np.cos(a))
+        si=dx*np.where(V>=0,np.sinc(a/(1j*pi)).real,np.sinc(a/pi))
+        f,d=co*f-si*d,co*d-V*si*f
+        scale=np.maximum(abs(f),abs(d)/k)
+        f/=scale; d/=scale
+    return f,d
+def scatter(k,f,d,g):
+    p=np.sqrt(k[:,None]**2-q*q); root=np.sqrt(p)
+    F=np.eye(2)[None,:,:]*f[:,None,:]; D=np.eye(2)[None,:,:]*d[:,None,:]
+    P=np.eye(2)[None,:,:]*p[:,None,:]; Q=np.eye(2)[None,:,:]*root[:,None,:]
+    R=2j*Q@F@np.linalg.solve(D-g@F+1j*P@F,Q)-np.eye(2)
+    err=np.max(abs(R.conj().transpose(0,2,1)@R-np.eye(2)))
+    assert err<1e-10
+    phase=np.unwrap(np.angle(np.linalg.det(R)))
+    return R,phase,err
+def stats(k,f,d,g,name):
+    R,phase,err=scatter(k,f,d,g)
+    bounds=[4,8,16,32,64]; bounds=[b for b in bounds if b<=k[-1]+1e-8]
+    means=[(phase[np.argmin(abs(k-b))]-phase[np.argmin(abs(k-a))])/(2*(b-a)) for a,b in zip(bounds,bounds[1:])]
+    print(name,'flux',err,'mean delay',means,'mix mean/max',np.mean(abs(R[:,1,0])**2),np.max(abs(R[:,1,0])**2))
+    return R,phase
+k=np.arange(4.,64.00001,.025)
+f,d=cusp(k,6000,3.)
+R,phase=stats(k,f,d,G,'cusp')
+R0,phase0=stats(k,f,d,np.zeros((2,2)),'cusp uncoupled')
+p=np.sqrt(k[:,None]**2-q*q)
+rf,pf=stats(k,np.sin(p),-p*np.cos(p),G,'flat same area per circumference')
+ref=2*np.sum(np.imag(loggamma(1j*k[:,None]))-k[:,None]*np.log(q/2),axis=1)
+errphase=(phase-phase[0])-(ref-ref[0]);print('gamma reference residual absolute max',max(abs(errphase)),'last',errphase[-1])
+print('mixing changes phase winding max',max(abs((phase-phase[0])-(phase0-phase0[0]))))
+for N,margin in [(12000,3.),(12000,4.)]:
+    ff,dd=cusp(k,N,margin); rr,pp=stats(k,ff,dd,G,'refinement '+str((N,margin)))
+    print('max complex R difference',np.max(abs(rr-R)),'relative winding difference',np.max(abs((pp-pp[0])-(phase-phase[0]))))
+mp.mp.dps=35
+ks=np.array([4.,20.,64.]); F=[]; D=[]
+for a in ks:
+    F.append([float(mp.re(mp.besselk(1j*a,b))) for b in q]); D.append([float(mp.re(-b/2*(mp.besselk(1j*a-1,b)+mp.besselk(1j*a+1,b)))) for b in q])
+rex,_,_=scatter(ks,np.array(F),np.array(D),G)
+print('Bessel spot check complex R max',np.max(abs(rex-R[np.round((ks-4)/.025).astype(int)])))
+ka=np.arange(4.,16.000001,.001); a=(q*q-ka[:,None]**2)/q**(4/3); v,vp,_,_=airy(a)
+stats(ka,v,vp*q**(2/3),G,'linear ramp')
+rng=np.random.default_rng(20261201)
+for j in range(4):
+    z=rng.normal(size=(2,2));g=z@z.T;g*=2/np.trace(g)
+    stats(k,f,d,g,'random junction '+str(j))
+```
+
+Measured mean delay per channel (octaves 4–8, 8–16, 16–32, 32–64), mean/max conversion probability:
+```
+cusp         4.27857436 5.61622616 7.00907398 8.39767830  .00375610 .12772785
+uncoupled    4.20124886 5.61630779 7.00878974 8.39667739  0 0
+flat         2.05437734 2.05012392 2.00424694 2.00093105  .00612487 .14813923
+linear ramp 91.38307651 371.32386623 (not sampled beyond 16) .01623904 .22493663
+random 0     4.25863737 5.60801526 7.01016646 8.39745685  .00034022 .01149908
+random 1     4.27641063 5.61883946 7.00870516 8.39775530  .00111137 .04029052
+random 2     4.25799444 5.60828004 7.01012539 8.39746658  .00008893 .00299608
+random 3     4.27971362 5.61789256 7.00884900 8.39772331  .00305631 .10700616
+```
+Max flux defect over all runs 2.221e-15; Bessel spot-check max complex R difference 8.316e-6; mesh doubling max difference 6.237e-6, max relative winding difference 1.075e-5; doubled mesh plus larger forbidden margin max complex difference 6.003e-6, winding difference 6.584e-6. Initial earlier run with margin 2 showed .004623 max Bessel error and was superseded by margin 3, not silently accepted. Cusp integrated phase change relative to the gamma reference differs by max .616224 rad, end .080669 rad after referencing at k=4. Coupling changes integrated phase relative to uncoupled by max .737006 rad. The last two octave delay increments 1.39285 and 1.38860 are close to 2 log 2=1.38629, while the flat and ramp controls separate the geometric scalings. This is a reproducible positive result for the geometric mechanism and a negative control on its uniqueness as zeta-like physics. No proof of numerical continuum convergence beyond refinement, no prime detection, zeta-mode matching or statistical claim. The full channel spectrum and realistic losses/dispersion would change the observed multimode delay; laboratory design must keep channels isolated except at the prescribed junction, and not extrapolate beyond the single-mode model. Because the leading growth is a known gamma/exponential-wall effect shared by arbitrary exponential rates and the observed mixing does not produce a new arithmetic residual, no substantial new physical discovery notification is justified.
+
+RESUME HERE PS2: P1 remains OPEN. Next action: add a third propagating q=0 channel to the open turning-channel system, with a fixed conservative local junction; measure time-domain return and pole widths as a function of frequency for decay into the extra channel. Distinguish the true q=0 continuum threshold from the reflected delay law; compare flat and decoupled controls. Seek a robust independent observable beyond the gamma background, without zeta fitting or assuming a resonance width. No competing board edits, schedules, prior research or protected workflow changes.
