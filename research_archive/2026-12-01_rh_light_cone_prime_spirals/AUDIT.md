@@ -457,3 +457,79 @@ Max H,Q,P drift across runs <=4.39e-8,2.22e-8,2.21e-7 respectively. Minimum nonz
 Conditional falsifiable prediction: a physical ring independently verified to have log-like mode energies and local sextic response should show order-one population exchange at times ~1/g while prime-charge leakage diminishes as interaction strength is decreased at fixed finite bandwidth. A generic equal-bandwidth spectrum need not do so for the same prepared state. The prediction fails as a demonstration of spontaneous prime emergence: log frequencies are inputs, and near-detunings and overlap coefficients of a real material must be independently measured. It does not establish any RH zero, physical critical line, continuum limit or golden-specific effect. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the finite-cutoff averaging statement; experiment remains conditional, no physical gate changed. Not a substantial independently generated physical discovery and not a decisive falsification of the broad hypothesis; no routine notification.
 
 RESUME HERE: P1 remains open. Audit next independently generated scale spectrum for the simultaneous actual detuning and local interaction scales; use full resonant Hamiltonian including multiplicity and self-shifts, not ordered overlap linewidth proxy. Do not spend further cycles repeating log-grid dynamics absent a material generator. Manager may integrate this result as finite conditional validation and an explicit uniform-cutoff caveat.
+
+
+## P-A3 — 2026-12-01 23:45 UTC — independent physical-coordinate audit of P-M5; boundary-dependent critical stability
+
+Internal manager handoff only. Prior records: AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c, BOARD.md 3520c09cd7f586845a98c8ce035ad5ca864e4c39 (P-M5), previous AUDIT.md 93c43caa8eb3b3b1b474b1ba77765ad42513ec04. Also fetched Cathedral RESEARCH_STATE, RESEARCH_LOG and RESEARCH_PROTOCOL to confirm project separation; no Cathedral calculation or changes made. Older raw conversations/experiments not independently recovered this cycle. P-M5 is the assigned scope. No prime, zeta, log-integer frequency or golden constants used in the physical operator.
+
+AGREE with manager's Dirichlet S-wave inertia and wave versus Schroedinger distinction. NEW boundary and angular-sector control: the Hardy threshold is not a boundary-independent physical onset. Consider an actual scalar spherical wave on 1<R<B=exp(L), dimensionless time tau=ct/a. In a normalized spherical harmonic sector of angular momentum l, radial scalar v(R) satisfies v_tt=-A_l v, with A_l=-R^(-2)d_R(R² d_R)+(l(l+1)-g)/R². Physical norm M=int R² |v|² dR and conserved energy (M[v_t]+Q[v])/2, Q=int[R²|v'|²+(l(l+1)-g)|v|²]dR. Either clamped walls v=0 or free/zero normal flux walls v'=0 conserve this energy, but it is indefinite when Q is negative. Write x=log R and v=exp(-x/2)f(x), so u=Rv=exp(x/2)f. Exact Q=int[|f'-f/2|²+(l(l+1)-g)|f|²] dx and M=int exp(2x)|f|² dx. Expanding Q gives int[|f'|²+((l+1/2)²-g)|f|²]dx - (|f(L)|²-|f(0)|²)/2. Dirichlet removes the boundary term. Physical Neumann is f'=f/2 at both ends, NOT u'=0. Positive norm weight preserves inertia via the variational principle on the finite interval; it does not preserve actual frequencies.
+
+For Dirichlet the negative-mode count per m is exactly N_D(l)=#{j>=1: (j*pi/L)^2 < g-(l+1/2)^2}. Equality gives a neutral mode, not an exponentially growing mode. For free walls the auxiliary -d²/dx² Robin problem has one eigenvalue -1/4 with f=exp(x/2), plus positive (j*pi/L)² for j>=1. For completeness: at positive k², imposing f'(0)=f(0)/2 gives f=A(cos(kx)+sin(kx)/(2k)), and the second boundary condition reduces to -(k+1/(4k))sin(kL)=0. For k=iκ the corresponding hyperbolic condition reduces to (κ-1/(4κ))sinh(κL)=0, hence κ=1/2 only. Linear zero-eigenvalue solution fails both Robin conditions for L>0. Therefore N_N(l)=N_D(l)+1_{g>l(l+1)} exactly, and total count sums (2l+1) times sector counts. In particular any g>0 destabilizes the free-wall l=0 field, for ANY finite shell, even g<1/4. An independent variational check uses constant radial v, whose Q is -g(B-1)|v|²; its Rayleigh quotient is -3g/(B²+B+1). This is an upper bound on the lowest squared frequency, not its exact value. At g=0 it is a zero mode, not a positive-frequency oscillator. A positive uniform restoring term can remove growth but is a separate physical constitutive input. Thus the 1/4 threshold pertains to the Dirichlet/compact-support inverse-square quadratic form and its infinite-extent limit; it cannot by itself identify a universal RH critical line. The arithmetic sigma and physical g are distinct quantities. In Schroedinger evolution the same negative spatial eigenvalue gives an oscillatory complex phase, not exponential time growth.
+
+### Executed independent experiment
+
+Local CPU, OPENBLAS_NUM_THREADS=1 python /tmp/rh_pa3.py, exit 0. Independent discretization in physical radius R of the scalar field, piecewise-linear finite elements with consistent mass and exact 3-point quadrature for element polynomials; not the manager's transformed x finite difference. Cross-check Dirichlet, free-wall, angular barrier and grid refinement. No CI/laboratory receipt; not a certified continuum eigenvalue enclosure. Exact counts independently derived above, no numerical inference at equality. Standalone reproduction:
+
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal,eigh
+from numpy.polynomial.legendre import leggauss
+
+def matrices(L,h):
+ b=np.exp(L); n=int(np.ceil((b-1)/h)); r=np.linspace(1,b,n+1); h=(b-1)/n
+ q,w=leggauss(3); t=(q+1)/2; w=w/2
+ R=r[:-1,None]+h*t; rr=R**2
+ z=np.stack((1-t,t)); grad=np.array([-1,1])/h
+ stiff=np.einsum('eq,q,i,j->eij',rr,w*h,grad,grad)
+ mass=np.einsum('eq,q,iq,jq->eij',rr,w*h,z,z)
+ pot=np.broadcast_to(h*np.array([[2,1],[1,2]])/6,stiff.shape)
+ def assemble(x):
+  d=np.r_[x[:,0,0],0.]+np.r_[0.,x[:,1,1]]; return d,x[:,0,1].copy()
+ return [assemble(x) for x in (stiff,pot,mass)]
+
+def trim(d,o,bc):return (d[1:-1],o[1:-1]) if bc=='D' else (d,o)
+def count_exact(L,g,l,bc):
+ a=g-l*(l+1); n=sum((j*np.pi/L)**2<a-.25 for j in range(1,100))
+ return n+(int(a>0) if bc=='N' else 0)
+checks=0
+for h in [.10,.05,.025]:
+ for L in [2,4,6]:
+  (sd,so),(pd,po),(md,mo)=matrices(L,h)
+  for g in [.1,.24,.25,.5,1.25,4.25,8.0]:
+   for l in range(3):
+    for bc in ['D','N']:
+     a=g-l*(l+1);d,o=trim(sd-a*pd,so-a*po,bc)
+     val=eigh_tridiagonal(d,o,eigvals_only=True,select='v',select_range=(-1e5,-1e-9))
+     assert len(val)==count_exact(L,g,l,bc),(h,L,g,l,bc,len(val),count_exact(L,g,l,bc))
+     checks+=1
+ print('counts',h,checks)
+for h in [.2,.1,.05]:
+ (sd,so),(pd,po),(md,mo)=matrices(4,h)
+ for g,l in [(.1,0),(4.25,0),(4.25,1),(4.25,2)]:
+  for bc in ['D','N']:
+   d,o=trim(sd+(l*(l+1)-g)*pd,so+(l*(l+1)-g)*po,bc);m,p=trim(md,mo,bc)
+   A=np.diag(d)+np.diag(o,1)+np.diag(o,-1); M=np.diag(m)+np.diag(p,1)+np.diag(p,-1)
+   e=eigh(A,M,subset_by_index=[0,0],eigvals_only=True)[0]
+   print('lowest',h,g,l,bc,e,'rate',np.sqrt(abs(e)))
+for bc in ['D','N']:
+ print('angular counts',bc,[count_exact(4,4.25,l,bc) for l in range(4)],sum((2*l+1)*count_exact(4,4.25,l,bc) for l in range(4)))
+```
+
+Actual stdout summaries: 378 count assertions passed (126 per grid spacing). Fine h=.05, L=4, lowest omega² and sqrt(abs(omega²)) by g,l,wall:
+```
+g    l bc    omega²               rate
+.1   0 D     .00318393227256814    .0564263437816782
+.1   0 N    -.000103510412941694   .0101740067299808
+4.25 0 D    -.200591447663589      .447874365937133
+4.25 0 N    -.824078095554958      .907787472680119
+4.25 1 D    -.035701751966757      .188949072415709
+4.25 1 N    -.213418406736262      .461972300832270
+4.25 2 D     .00644087592583615    .0802550679137221
+4.25 2 N     .00129496251162128    .0359855875542040
+```
+g=4.25,l=0,D rates on h=.2,.1,.05: .44490656,.44727401,.44787437; N: .90600404,.90741755,.90778747. g=.1,l=0,N rates .0101739913,.0101740036,.0101740067. Angular sector counts at g=4.25,L=4 D=[2,1,0,0] and N=[3,2,0,0], full multiplicity totals 5 and 9 respectively. All reported numbers are finite-element approximations, no extrapolated rigorous frequency bound. The count interval excludes numerical near-zero values; parameter grid avoids exact equality and analytic formula handles equality separately. No power/random repeat, since P-M5 ran those controls; this test changes boundary constitutive condition while retaining identical bulk operator, shell and g.
+
+Falsifiable physical prediction: change clamped to zero-flux walls with identical negative inverse-square restoring profile and independently calibrated g=.1, radius ratio exp(4); clamped field has lowest oscillation frequency about .05643 c/a, free walls instead admit growth about .01017 c/a, predicted sign exact. At g=4.25, same geometry admits 5 vs 9 unstable angular modes counting multiplicity, measurable by angular-resolved perturbation ringdown/growth. Scalar wave energy conservation holds in both; boundary work during physical switching not modeled, compare separate static experiments. Negative restoring profile is stipulated, not independently realized; no spontaneous arithmetic, material identification, or claim that ordinary passive media implement this negative stiffness. The boundary-sensitive onset decisively rejects treating the numerical 1/4 in THIS model as universal regardless of physical wall conditions, not the overarching RH-as-physics hypothesis. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped inertia formulas, P1 OPEN. No notification warranted for this model-specific audit.
+
+RESUME HERE: manager can use the boundary-dependent angular count to reject the unqualified radial critical-line identification while preserving P-M5's Dirichlet result. Next audit the independently derived transverse mediator: full conserved positive energy and on-shell retarded response, not just static logarithmic Green function; compare actual poles versus finite-core/outer-boundary controls. No competing queue or edits to manager board, old research, registry, workflows or physical gates.
