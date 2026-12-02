@@ -1378,3 +1378,86 @@ print('random extrema',np.min(random,0),np.max(random,0))
 Conditional lab discriminator: prepare the total-charge-zero low-temperature state in a four-rotor emulator with independently calibrated inertia and cosine couplings. Measure the auxiliary rotor's marginal and complex first Fourier harmonic, scan common coupling amplitude and verify the predicted absolute cubic coefficient, remove one edge and vary auxiliary inertia. Check that measured transition frequencies equal E0 times gap divided by hbar. A static pin is a separate controlled perturbation. State preparation, charge leakage, finite temperature, calibration and rotor imperfections not modeled. Exact identities CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; manager audit pending. Retire autonomous single-loop phase bias as a universal magnitude/frequency selector, not as a generic phase-coherence mechanism. No RH-specific physical claim, no notification.
 
 RESUME HERE: manager audit reduced charge-lattice bijection, PF strict sign, missing-edge uniqueness, cubic coefficient, and physical units; next distinct question only if assigned: couple two dynamical loop phases sharing an edge, test whether independently selected phase correlations yield a protected ratio of measured excitation gaps rather than the single-loop continuously tunable bias. No arbitrary arithmetic labels; compare disconnected and inertia controls. Do not repeat generic phase locking already covered.
+
+
+## Physics integration P-I15 — 2026-12-02 UTC — shared-edge loop coherence and spectral centroid obstruction
+
+Preflight: AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD P-M14 blob 724c5791033872bf825afee08a34f04711cafcd1, manuscript 1aec0de1ad3bf03a74ce064e44590b91a1e3205e, ledger 2d0e52b59b4efc6c6475d770aa287afc87afe02e. P-M14 independently accepts P-I14 analytic scope (not numerical rerun). Accepted scope ready for manuscript integration; atomic commit unavailable. Followed explicit manager handoff. Historical arithmetic and Cathedral gates unchanged; full older Cathedral logs and transcripts not recovered, separate physics project. No claim of literature novelty.
+
+### Exact model and measurable prediction
+Four original compact rotors theta_i, two free auxiliary compact rotors phi,chi. In units E0, positive kinetic coefficients d_j=hbar²/(2 I_j E0), positive coupling energies g_j=G_j/E0. Five cosine interactions along oriented edges (2-1),(3-2),(1-3-phi),(4-2),(1-4-chi). Static Hamiltonian conserves norm, energy and total original angular momentum; no external phases, primes, zeta values or fitted constants. In zero original total charge sector, integer edge coordinates n give (q1,q2,q3,q4,mphi,mchi)=G n with rows (-1,0,1,0,1), (1,-1,0,-1,0), (0,1,-1,0,0), (0,0,0,1,-1), (0,0,-1,0,0), (0,0,0,0,-1). Inverse n3=-mphi,n5=-mchi,n2=q3+n3,n4=q4+n5,n1=n3+n5-q1; q2 then fixed. D(n)=sum d_j (Gn)_j² coercive. Cosines hop along the five unit axes, transformed by (-1)^sum n to negative hopping. Positive connected heat kernel and compact resolvent imply unique positive normalized ground coefficients u. Missing edges conserve corresponding n; uniqueness still follows from the real scalar elliptic angle-space heat kernel on reduced compact torus. Inversion symmetry implies mean n=0.
+
+Physical exp(-i phi) and exp(-i chi) shift v=(1,1,1,0,0), w=(1,0,0,1,1). Their relative phase exp[-i(phi-chi)] shifts r=v-w=(0,1,1,-1,-1). In parity gauge their signs are respectively -, -, +. For any nonzero integer shift x write A_x=sum u_n u_(n+x), strictly between 0 and 1 if all edges active. Thus individual phase marginals peak at pi and relative marginal peaks at zero (all shifted Fourier harmonics positive, first strictly positive; absolute convergence by elliptic regularity). Removing the shared edge freezes n1: both individual phase marginals exactly uniform but relative phase remains biased at zero because r1=0 and the remaining four shifts are connected in the ground sector. Removing any exclusive edge from one loop kills that loop's individual harmonic AND the relative harmonic, but not the intact loop's harmonic. Relative phase correlation without either individual phase bias is the distinct physical effect, not statistical inference from finite numerics. With shared edge absent, phase difference remains observable despite independent phase means zero. It is a compact scalar rotor model, not yet electromagnetic gauge dynamics.
+
+Scale all couplings by lambda>0. Shortest-path perturbation (P-I14 generalized to signed steps) gives A_x=lambda^L C_x+O(lambda^(L+2)), for x=v,w,r with entries 0,+1,-1 and L=sum |x_j|. Let J=support(x), B(S)=sum over permutations of S of product of reciprocal D of signed partial sums; B(empty)=1. C_x=prod_(j in J)(g_j/2) sum_(S subset J) B(S)B(J minus S), using inversion for complementary negative directions. Leading shortest paths connect n to n+x through the zero-charge center; other pairs are at least two orders higher by parity. C_x>0. Individual first harmonic magnitudes cubic, relative harmonic quartic, hence connected complex covariance <exp[-i(phi-chi)]>-<exp(-i phi)><exp(i chi)> is positive to leading order lambda^4 and is not a product of independent cubic coherences. The quartic term survives with g1=0 (outer four-edge loop); no random phase assumption.
+
+An exact spectral observable rules out a protected universal frequency ratio for the full response of these phase probes. For unitary physical shift U_x and normalized ground state, sum over excited states (E_j-E_g)|<j|U_x|g>|² = <g|U_x† H U_x-H|g> = D(x), because hopping commutes with translations and linear kinetic cross term averages to zero by inversion. Elastic weight is |<U_x>|²=A_x², so the normalized inelastic angular-frequency centroid is (E0/hbar) D(x)/(1-A_x²). This uses the full spectrum, not a truncated selection of peaks. D(v)=d5, D(w)=d6, D(r)=d5+d6. As lambda->0, relative/individual centroid ratio tends to 1+d6/d5, continuously adjustable, even though the correlation exists for arbitrarily small positive lambda. Even for equal auxiliary inertias the ratio is 2[1-C_v² lambda^6+O(lambda^8)], so cannot remain a coupling-independent constant. This does not exclude every possible specially protected individual eigenvalue or other Hamiltonian. It decisively excludes a universal centroid ratio for the stated model and independent controls; no RH-specific physical law inferred.
+
+### Executed numerical evidence
+Local Python NumPy/SciPy OPENBLAS_NUM_THREADS=1; final exit 0. Three cutoff cubes N=2,3,4 with 3125,16807,59049 states. Symmetric g=(.8,1.1,.9,1.1,.9), d_j=1. At N=4 ground energy -1.0146769656154642, individual A=.20871724691 each, relative A=.088141544535, connected covariance approximately .04458. Inelastic centroids 1.0455470886,1.0455470886,2.0156595706 in E0/hbar units; ratio ~1.928. First moment absolute residual max 4.28e-8, shifted norm loss <3e-9. Base N=3 ground energy -1.0146768303320908, A=.20871589657,.20871589657,.088140940251. Removing shared edge at N=3 gives individual magnitudes <5e-14 and relative .067407596463; deleting either tested exclusive edge removes the corresponding and relative harmonic (<2.3e-13), intact harmonic .19297761959. At d6=.5,1,2,4, relative inelastic centroid 1.5276870,2.0156920,3.0081430,5.0040120 and v-centroid 1.0510557,1.0455718,1.0427995,1.0417544. Selected low transition gaps (only eight computed states, not full spectra; degeneracies can split weights) also change. Two weak-coupling families at lambda=.2,.1,.05,.025; exact coefficients (.297,.297,.12478125) and (.4444444444,.2175,.0865737710). Max relative error at smallest lambda .0261%; finite cutoff diagnostic. Sixteen random positive inertia/coupling controls (N=2), relative centroid ratio range 1.3349181–3.0849915. Eigenpair residual <1e-8 all runs; no native CI or actual lab test. No numerical inference of the analytic strict inequalities.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from scipy.sparse import diags,eye,kron
+from scipy.sparse.linalg import eigsh
+from itertools import permutations
+from functools import reduce
+rng=np.random.default_rng(20261202)
+v=np.array([1,1,1,0,0]);w=np.array([1,0,0,1,1]);r=v-w
+G=np.array([[1,0,-1,0,-1],[-1,-1,0,-1,0],[0,1,-1,0,0],[0,0,0,1,-1],[0,0,-1,0,0],[0,0,0,0,-1]])
+G[1,0]=1;G[0,0]=-1;G[0,2]=1;G[0,4]=1;G[2,2]=-1;G[3,4]=-1
+assert np.all(G[:4]@v==0) and np.all(G[:4]@w==0)
+def calc(N,d=(1,)*6,g=(.8,1.1,.9,1.1,.9),k=1):
+ L=2*N+1;n=np.indices((L,)*5).reshape(5,-1).T-N;q=n@G.T;D=(q*q)@d
+ I=eye(L,format='csr');S=diags(np.ones(L-1),-1,format='csr');sh=[]
+ for j in range(5):sh.append(reduce(lambda a,b:kron(a,b,format='csr'),[S if i==j else I for i in range(5)]))
+ H=diags(D,format='csr')
+ for a,A in zip(g,sh): H=H-a/2*(A+A.T)
+ e,U=eigsh(H,k=k,which='SA',tol=1e-11,v0=np.exp(-D/5));ii=np.argsort(e);e=e[ii];U=U[:,ii];u=U[:,0];res=np.max(np.linalg.norm(H@U-U*e,axis=0));assert res<1e-8
+ out=[];gaps=[]
+ for x in [v,w,r]:
+  z=u
+  for j,b in enumerate(x):
+   if b:z=(sh[j] if b>0 else sh[j].T)@z
+  c=u@z;m1=z@(H@z-e[0]*z);target=(G@x)**2@d
+  out.append([c,m1,target,m1/(z@z-c*c),1-z@z])
+  if k>1:
+   ww=(U.T@z)**2;j=np.argmax(ww[1:])+1;gaps.append((e[j]-e[0],ww[j]))
+ return e[0],np.array(out),res,gaps
+def coeff(x,d,g):
+ ids=np.flatnonzero(x);m=len(ids)
+ def C(S):
+  z=0.
+  for p in permutations(S):
+   y=np.zeros(5);f=1.
+   for i in p:
+    y[i]=x[i];f/=((G@y)**2@d)
+   z+=f
+  return z
+ return np.prod(np.array(g)[ids]/2)*sum(C([i for j,i in enumerate(ids) if mask>>j&1])*C([i for j,i in enumerate(ids) if not mask>>j&1]) for mask in range(2**m))
+np.set_printoptions(precision=10)
+for N in [2,3,4]:
+ a=calc(N,k=8 if N<4 else 1);print('cutoff',N,a,flush=True)
+ if N==4:assert max(abs(a[1][:,1]-a[1][:,2]))<1e-5
+for g in [(0,1.1,.9,1.1,.9),(.8,0,.9,1.1,.9),(.8,1.1,.9,0,.9)]:
+ a=calc(3,g=g);print('deleted',g,a,flush=True)
+ if g[0]==0:assert max(abs(a[1][:2,0]))<1e-10 and a[1][2,0]>0
+ if g[1]==0:assert max(abs(a[1][[0,2],0]))<1e-10
+ if g[3]==0:assert max(abs(a[1][[1,2],0]))<1e-10
+for d6 in [.5,1,2,4]:
+ a=calc(3,d=(1,1,1,1,1,d6),k=8);print('inertia',d6,a,flush=True)
+for d in [(1,)*6,(.7,1.3,2,.9,.4,1.5)]:
+ g=(.8,1.1,.9,1.1,.9);cs=np.array([coeff(x,d,g) for x in [v,w,r]]);print('coeff',d,cs,flush=True)
+ for l in [.2,.1,.05,.025]:
+  a=calc(2,d,tuple(l*np.array(g)));m=a[1][:,0]/l**np.array([3,3,4]);print('weak',l,m,m/cs-1,flush=True)
+ assert max(abs(m/cs-1))<.003
+rows=[]
+for i in range(16):
+ d=rng.uniform(.5,2,6);g=rng.uniform(.4,1.5,5);a=calc(2,d,g);rows.append([*a[1][:,0],a[1][2,3]/a[1][0,3]])
+print('random min median max',np.quantile(rows,[0,.5,1],axis=0),flush=True)
+~~~
+
+Falsifiable experimental discriminator: cold coherent six-rotor emulator in fixed total original angular momentum sector with calibrated cosine edge couplings, measure joint marginal Fourier harmonics and inelastic spectral weights under single-phase and relative-phase kicks. Removing shared edge must restore uniform single-phase marginals while preserving outer-loop relative coherence; opening either remaining loop edge removes it. Scan common coupling at fixed inertia: relative harmonic quartic versus individual cubic. Measure first inelastic moment and elastic subtraction, then vary auxiliary inertia to test centroid ratio. Temperature, leakage, calibration, detector bandwidth and nonideal couplings remain open experimental limitations. No prime or zeta emergence. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for derived identities, manager review pending; P1 OPEN. This is a model-specific result and not grounds for a user notification.
+
+RESUME HERE: manager independently audit signed-path quartic coefficient, relative coherence under shared-edge removal, and full inelastic moment identity; check one numerical control if useful. Next distinct question only after board coordination: can a scale-free propagating field, rather than finite compact rotors with adjustable inertias, constrain the response without arithmetic input? Retire protected centroid ratio in this model, not all collective modes. No repeat of phase-locking or generic critical half-exponent.
