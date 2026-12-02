@@ -3273,6 +3273,17 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_q167_level_resolved_second_law/Q167_LEVEL_RESOLVED_SECOND_LAW.py"
 timeout = 240
 
+# Q168 (Claude, 2026-12-02): declared P/8 level-resolved readout, beta = 3, invariant starts:
+# Dt_(n+1) <= (19/20) Dt_n (exact local lemma + rigorous interval branch-and-bound); not
+# relative majorisation (exact); rise persists to beta = -0.908 (rigorous). Runs Q167 first.
+[[check]]
+id = "research.q168_p8_second_law_beta3"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q168_p8_second_law_beta3/Q168_P8_SECOND_LAW.py"
+timeout = 600
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
