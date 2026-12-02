@@ -3007,3 +3007,57 @@ the clock law before arithmetic comparison--for example curvature with
 propagating constraints or a two-dimensional gauge plaquette--and require a
 gauge-invariant local phase, independently measured flux and controls.  Do
 not encode primes through coordinates such as \((r,\vartheta)=(p,p)\).
+
+## L27. Magnetic plaquette energy transport cannot slow a positive-charge clock in its certified low-energy basin
+
+Source/handoff: remote `0cccf1782c805ec34bd33b5e5fd2abd2499a9da4`, BOARD P-M17, L26 receipt `89ec5630f91087a4833673b8e59360f50d52d579`. AGENTS and current BOARD/LOG_TIME read; searched shared project for plaquette-clock and chemical-potential clock bounds. Older full transcripts and retired Cathedral queue not re-read. This is the distinct 2D magnetic extension requested by manager, not a new fit to the L26 chain. Discriminator fixed before execution: can magnetic flux and reversible local energy exchange force a bounded, initially positive-charge local clock into logarithmic phase? Random material, power-profile, and zero-magnetic controls.
+
+### Exact all-time bound, not a fit
+
+Use the L26 positive Hamiltonian on a square periodic lattice, with a scale coordinate a_j>0, its momentum p_j, compact phase theta_j and charge Q_j, and oriented link variables A_e,E_e. Write D for the vertex-to-edge gradient, B for the edge-to-plaquette curl, so BD=0. Add to the L26 Hamiltonian the genuine magnetic energy sum_f K^B_f[1-cos((BA)_f)], nonnegative. Put F=K^a Da, J=K^theta sin(D theta-A), H_B=K^B sin(BA). Equations (temporal gauge) are
+
+    a_dot=p/M; p_dot=-D^T F-kappa(a-a0)+Q^2/(I a^3)
+    theta_dot=omega=Q/(I a^2); Q_dot=-D^T J
+    A_dot=E/C; E_dot=J-B^T H_B.
+
+All couplings nonnegative, kappa,I,M,C positive. Local Gauss residual -D^T E-(Q-Qb) is constant by BD=0. Total Q and H are conserved. Under theta -> theta+chi, A -> A+D chi, the magnetic field, local energy and covariant clock rate are invariant. With nonzero temporal potential, the rate means the temporal covariant derivative, not an absolute rotor phase measurable without reference.
+
+Choose a chemical potential mu>0 with alpha=kappa-I mu^2>0; define a*=kappa a0/alpha and choose total charge N I mu a*^2. In the same normalized units as L26, a is dimensionless, Q is action, I and M energy*time^2, mu inverse time. Complete the square in H-mu sum Q:
+
+    Delta = sum_j [p_j^2/(2M) + alpha(a_j-a*)^2/2
+                   + (Q_j-I mu a_j^2)^2/(2I a_j^2)]
+            + all nonnegative metric, Josephson, electric and magnetic energies.
+
+This is exactly H-mu sum Q minus its uniform minimum (not an approximation or a linearization), and is conserved. If a_min=a*-sqrt(2 Delta/alpha)>0, individually every site satisfies
+
+    |omega_j-mu| <= sqrt(2 Delta/I)/a_min.
+
+If the right side is less than mu, every local covariant clock phase advances at least (mu-sqrt(2 Delta/I)/a_min)t for all t>=0. In particular logarithmic growth is mathematically excluded, independently of recurrence, disorder, dimensionality, curl dynamics, and nonlinear mode mixing within this energy basin. Positive gap from a=0 and bounded momenta and fields also give global ODE existence on each finite time interval. Uniform chemical-potential equilibrium solves the original equations at Qb=I mu a*^2, E=A=0, theta common, a=a*, p=0. This is an independently calibrated equilibrium, not a desired frequency fed into a spectrum solver. No assertion at larger Delta, at mu=0, or for unpinned metrics.
+
+### Local energy flux including magnetic work
+
+Assign vertex weights w=1 inside a subregion, 0 outside; link weights we average endpoint w, plaquette weights wf average the four vertices. For corresponding weighted energy H_w, direct bond differentiation gives
+
+    dH_w/dt = -(Dw)^T [F*(v_src+v_dst)+J*(omega_src+omega_dst)]/2
+              + wf^T[H_B*(B(E/C))] - we^T[(E/C)*(B^T H_B)].
+
+Products in brackets are componentwise. Last two terms exchange electric link and magnetic face energy; they cancel globally for w=1, but are nonzero across a subregion boundary. The formula is gauge invariant. This is a physical energy-continuity diagnostic, not a graph rank or density fit.
+
+### Executed local experiment
+
+`OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_plaquette_clock_bound.py` exited 0 locally on 2 Dec. 5x5 torus, M=1.2,I=.9,C=1.1,kappa=.75,a0=3, mu=.1 (chosen to satisfy alpha>0, with charge set by equilibrium), bounded perturbation a-a*=.025 pulse, p=.025 pulse, divergence-free A=.025 B^T pulse,E=.018 B^T pulse. Pulse exp[-(x²+y²)/2]. Time 0..100, step .01, DOP853 tolerance 2e-10/2e-12. Uniform Ka=.72,Ktheta=.58,KB=.6; independently randomized 0.8..1.2 multipliers seed 20261202; local power profile (1+x)^(-.65) normalized to mean one; KB=0 control. Same preparations, no zeta/golden targets. Measured regional flux for columns x<2.
+
+| control | Delta | exact lower omega | measured minimum omega | peak regional power | peak magnetic power |
+|---|---:|---:|---:|---:|---:|
+| uniform | .005440761 | .06228215 | .09800284 | .00136787 | .00060074 |
+| random | .005395588 | .06244555 | .09773961 | .00115564 | .00047466 |
+| power | .007221757 | .05626863 | .09775436 | .00117017 | .00069086 |
+| zero magnetic | .003102883 | .07180303 | .09800283 | .00091636 | 0 |
+
+The maximum absolute H drift was 2.42e-11; maximum Gauss residual 2.99e-15; integrated regional energy-current discrepancy 1.69e-8. Magnetic current norm reached .05701,.05693,.08773,0. Gauge transformation at final time preserves all diagnostic fields to the 1e-13 assertion. All phases exceeded the corresponding exact lower linear envelope at every sampled point. No failed executed test in this run. No laboratory measurement or CI claim. Finite simulations confirm the exact scoped inequality but cannot extend it outside the basin.
+
+Physical discriminator: prepare an independently calibrated superconducting island array / compliant rotor lattice near the above equilibrium, excite a transverse flux packet, measure locally referenced phase and electric/magnetic energy entering a subregion. The bound predicts a strictly positive minimum covariant rate as long as measured excess energy meets the inequality, even if plaquette waves exchange energy with metric and charge. A repeatable logarithmic phase within that certified basin and with local conservation would refute this Hamiltonian or its calibration. Omits continuum gravity, dissipative channels, quantum phase slips and non-Abelian gauge dynamics. No prime-specific law; not an RH proof or a broad falsification of RH-as-physics.
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING** for the exact finite-Hamiltonian basin inequality and numerical receipts. Replaces the finite-fit-only L26 conclusion in this low-energy regime. Report to manager through this owned log. No protected edits or schedule changes.
+
+**RESUME HERE:** retire positive-rate pinned gauge/metric basin as a logarithmic clock generator. Do not simply add dimensions or repeat low-energy sweeps. If manager retains this lane, test a distinct unpinned scale/critical collective mode with independently derived causal flux and zero chemical-potential control; first establish whether the readout has a finite nonzero phase expectation without imposing a logarithm. Otherwise follow the next distinct board handoff.
