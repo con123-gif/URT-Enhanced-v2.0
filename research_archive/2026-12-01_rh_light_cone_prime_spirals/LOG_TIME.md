@@ -2669,3 +2669,164 @@ arithmetic generator.  Reopen only if an independently derived local field
 law quantizes both its energy scale and accumulated proper-time holonomy with
 measurable spectral weight.  Otherwise move to a distinct physical generator
 rather than adding further symmetries to this model.
+
+## L25. Reciprocal evolving metric: recurrence forces linear clock phase, while logarithmic phase lives on an outgoing branch
+
+The L24 handoff retired the confined proper-time comb and asked for a distinct
+autonomous clock whose rate is set by an evolving metric, with reversible
+energy exchange and a discriminator specified before any arithmetic
+comparison.  This run uses no prime or zeta input.  Its discriminator is:
+
+> Can a bounded recurrent metric degree of freedom produce an asymptotic
+> clock phase proportional to \(\log t\), rather than a material-dependent
+> linear carrier with sidebands?
+
+The answer is no for the following exact reciprocal one-mode class.  The same
+Hamiltonian does produce logarithmic phase on a nonrecurrent outward branch,
+which isolates recurrence—not the redshift formula—as the obstruction.
+
+### Autonomous positive Hamiltonian and exact exchange law
+
+Let \(a>0\) be a dimensionless scale factor (or normalized cavity length),
+with conjugate momentum \(p_a\).  Let \((\theta,J)\) be the action-angle
+variables of a field mode whose independently calibrated reference frequency
+is \(\Omega\).  In normalized physical units take
+\[
+ H=\frac{p_a^2}{2M}+U(a)+\frac{J\Omega}{a},
+ \qquad J>0,\quad U(a)\ge 0.                    \tag{L130}
+\]
+Here \(J\) has action units, \(J\Omega\) has energy units, and \(a\) is
+dimensionless; thus \(M\) has energy-time-squared units.  Hamilton's equations
+are
+\[
+ \dot a=\frac{p_a}{M},\qquad
+ \dot p_a=-U'(a)+\frac{J\Omega}{a^2},\qquad
+ \dot\theta=\frac{\Omega}{a},\qquad \dot J=0. \tag{L131}
+\]
+The clock is not prescribed: its redshifted energy \(J\Omega/a\) exerts the
+reciprocal force \(J\Omega/a^2\) on the scale coordinate.  Total energy and
+field action are conserved.  A local mode quadrature is proportional to
+\(\cos\theta\), so the accumulated angle is a directly observable phase, not
+an energy-rank statistic.  Under time reversal
+\((a,p_a,\theta,J)\mapsto(a,-p_a,-\theta,J)\), so the exchange is reversible.
+
+For the polynomial controls used below,
+\[
+ U(a)=\frac{k_2y^2}{2}+\frac{k_3y^3}{3}+\frac{k_4y^4}{4},
+ \qquad y=a-3,                                    \tag{L132}
+\]
+with \(k_2>0,k_4\ge0\).  Every seeded case satisfies
+\(k_3^2/9<k_2k_4/2\), so the bracket after factoring out \(y^2\) is positive
+and \(U\ge0\) globally.  The harmonic case has \(k_3=k_4=0\).
+
+### Exact recurrence obstruction
+
+Suppose a finite-energy orbit is periodic, with period \(T\) and
+\(0<a_{\min}\le a(t)\le a_{\max}<\infty\).  Define
+\[
+ \bar\omega=\frac{\Omega}{T}\int_0^T\frac{dt}{a(t)},\qquad
+ q(t)=\theta(t)-\bar\omega t.                      \tag{L133}
+\]
+Then (L131) gives \(q(t+T)=q(t)\) exactly.  Hence
+\[
+ \boxed{\theta(t)=\bar\omega t+q(t),\quad q(t+T)=q(t).} \tag{L134}
+\]
+Consequently \(\theta(t)/\log t\to\infty\), rather than a nonzero finite
+constant.  The observable \(\cos\theta(t)\) has a stationary Floquet comb
+with carrier \(\bar\omega\) and orbital spacing \(2\pi/T\).  Their ratio is
+\[
+ \frac{\bar\omega}{2\pi/T}
+ =\frac{1}{2\pi}\int_0^T\frac{\Omega\,dt}{a(t)},     \tag{L135}
+\]
+which changes continuously when the metric potential or orbit changes.  This
+is a recurrence theorem for one periodic scale coordinate, not a no-go for
+all interacting metrics or field theories.
+
+For the unconfined control \(U=0\) on an outward orbit, energy conservation
+gives
+\[
+ E=\frac{p_a^2}{2M}+\frac{J\Omega}{a},\qquad
+ a(t)=v_\infty t+O(\log t),\qquad
+ v_\infty=\sqrt{\frac{2E}{M}},                       \tag{L136}
+\]
+and therefore
+\[
+ \boxed{\theta(t)=\frac{\Omega}{v_\infty}\log t+O(1).} \tag{L137}
+\]
+Thus the logarithmic phase is real, autonomous and reciprocally generated,
+but it occurs on a nonrecurrent expansion branch as the field energy tends to
+zero.  Reversing the full state retraces it; it is not thermodynamically
+irreversible, but it is not a bounded stationary clock.
+
+### Executed controls
+
+The fail-on-error certificate is
+`log_time_reciprocal_metric_clock.py`.  It was compiled and executed locally
+on 2 December 2026:
+
+    python -m py_compile research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_reciprocal_metric_clock.py
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_reciprocal_metric_clock.py
+    exit 0
+
+The normalized parameters were \(M=1.3,J=0.7,\Omega=1.2\), chosen before
+any arithmetic comparison.  Harmonic, quartic, asymmetric and six seeded
+smooth positive confining potentials were integrated through time 360.  All
+nine orbits had more than thirty measured scale maxima.  The
+carrier/orbit-spacing ratios had minimum/median/maximum
+\[
+ 0.392909908393,\quad 0.433914781217,\quad 0.497181850511. \tag{L138}
+\]
+For the harmonic control, \(a\) ranged from 2.27725380 to 3.91135859,
+the field energy ranged from 0.21475914 to 0.36886534, the orbit period was
+6.94809370, and the ratio was 0.44414362.  The linear phase fit had RMS
+0.0846581, entirely due to bounded periodic modulation, while a logarithmic
+fit had RMS 7.50771.  Across all bounded controls, relative energy drift was
+at most \(8.76\times10^{-10}\).  Reversing \(p_a\) and \(\theta\) after the
+full trajectory returned to the initial state with maximum error
+\(3.47\times10^{-9}\).
+
+The unconfined outward control started from \(a=1,p_a=1.1\).  Its predicted
+coefficient \(\Omega/v_\infty=0.846776270945\) and fitted late-time log-phase
+coefficient 0.846885387075 agreed to relative error \(1.29\times10^{-4}\).
+The logarithmic fit RMS was \(7.05\times10^{-5}\), versus 0.547744 for a
+linear fit.  At time \(2\times10^5\), the scale reached 283424.61 and the
+field energy fell from 0.84 to \(2.96\times10^{-6}\).  Relative total-energy
+drift was \(1.10\times10^{-11}\).
+
+The first numerical attempt used a looser long-time integrator tolerance; a
+seeded reverse trajectory exceeded the predeclared \(2\times10^{-8}\)
+round-trip energy threshold by \(3.84\times10^{-9}\).  Tightening the solver
+tolerance, rather than weakening the physical test, produced the final drift
+and reversal receipts above.  The hoped-for route “bounded reciprocal
+exchange plus redshift implies logarithmic time” fails already by the exact
+decomposition (L134), independent of numerics.
+
+### Physical discriminator, limitations and status
+
+A compliant cavity or homogeneous breathing medium with an internal mode can
+test (L134): calibrate instantaneous scale and local mode phase, prepare a
+closed recurrent scale orbit, and measure phase advance per mechanical cycle.
+Smooth changes of stiffness and anharmonicity should move (L135) while the
+phase remains linear plus periodic modulation.  A finite nonzero limit of
+\(\theta/\log t\) on a bounded recurrent orbit would falsify this Hamiltonian
+class.  An outward free-expansion control should instead approach (L137).
+
+The model uses one adiabatic field action and one homogeneous scale degree of
+freedom.  It omits mode conversion, spatial metric gradients, quantum particle
+creation, dissipation and general-relativistic constraints.  It does not test
+multi-frequency or chaotic metric recurrence.  It contains no prime labels,
+zeta amplitudes, golden frequency or fitted target.
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (scoped
+falsification):** reciprocal redshift can generate logarithmic phase, but not
+in a bounded periodic metric clock.  Exact recurrence converts it to an
+ordinary material carrier with sidebands, and smooth positive controls move
+the carrier/spacing ratio.  The logarithmic branch is expanding and
+nonrecurrent.
+
+**RESUME HERE:** do not add another one-coordinate confining potential.
+Proceed only to a genuinely spatial, locally conserved metric/field model in
+which a gauge-invariant local observable remains recurrent while its phase
+grows logarithmically, or treat recurrence as the discriminator and move to a
+distinct physical generator.  Any next model must distinguish true metric
+dynamics from cavity-length modulation and must report spatial energy flux.
