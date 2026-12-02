@@ -695,3 +695,80 @@ print('36 full gyroscopic eigenchecks; 15 outgoing optical theorem checks')
 Falsifiable prediction: switch free vs clamped outer wall in independently calibrated scalar gyroscopic boundary analogue while holding R, coupling, inertia and axial speed fixed. With k in units 1/a and omega in c/a, measure slope d log omega/d log k approaching 2 vs 1 and slope d log Z/d log k approaching 2 vs 0. Cross-check independently measured oscillator strength and outgoing flux. At fixed finite R, no prime frequencies introduced. Limits: damping and finite axial length may preclude low-k window; boundary condition and gyroscopic parity must actually be realized; no empirical material identification. Scoped prediction, not a substantial new universal physical law or decisive falsification of broad arithmetic physics. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for these model equations, P1 OPEN. No notification.
 
 RESUME HERE: manager may accept P-M7 positive-energy/retarded-response audit and free-wall quadratic branch as a further exclusion of universal log dispersion in this passive model. Next independent audit follows manager's autonomous nonlinear continuum generator: test exact conservation, dispersion resonance conditions and matched controls before any arithmetic claim. No change to board, schedule, registry, workflows or old research.
+
+
+## P-A6 — 2026-12-02 UTC — independent nonlinear collision audit: actual clock advance has a power tail
+
+Internal manager handoff, no routine notification. Read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c, BOARD.md 9b179049b18b19544a0de88bc3c0f664dc9ff40b (P-M8), AUDIT.md 49cf74519eadeb58d55b5c0a632d15814583f487. Full historical transcripts not retrieved. No old project/gate/workflow/schedule changes.
+
+AGREE with P-M8 under stated assumptions. For a=v sinh(gamma x) sech(gamma v t), b=gamma v, h=sech(b t), gamma=(1-v²)^(-1/2), one has a_xx=gamma² a, a_tt=b²(1-2h²)a, a_x²=gamma² a²+b² h², a_t²=b²(1-h²)a². The PDE residual for u=4 atan(a) is 4[(1+a²)(a_tt-a_xx)-2a(a_t²-a_x²)+a(1-a²)]/(1+a²)², zero by substitution. Positive energy e=(u_t²+u_x²)/2+1-cos u and flux j=-u_t u_x obey e_t+j_x=0 and |j|<=e. Charge 2, asymptotically separated incoming kinks have energy 16 gamma E0. Manager's two-center and rapidity-labeled shift formula correct; sign consistent with https://ourbigbook.com/codex/sine-gordon-two-kink-time-advance (secondary reference checked this cycle). An intercept advance is not superluminal information. Prepared event measure is not an autonomous thermalized soliton gas.
+
+NEW physical discriminator: distinguish normalized spatial shift B=gamma Delta x/ell=-2 log v from actual measurable clock advance A=c |Delta t|/ell=B/(gamma v)=2 sqrt(1-v²) log(1/v)/v. A strictly decreases from infinity to zero on (0,1) (all positive factors decrease). Let speed density f(v)~C v^a with a>-1, C>0, I=int_0^1 v f(v)dv. Prepared flux-event measure v f(v)dv/I gives P(v<epsilon)~C epsilon^(a+2)/[(a+2) I]. For large D let v_D solve A(v_D)=D. Write t=-log v_D: t exp(t)=(D/2)/sqrt(1-exp(-2t)). Since derivative of t+log t >=1, t-W(D/2)=o(1), where W is positive Lambert W (inverse of w exp w). Hence v_D~2 W(D/2)/D and
+
+    P(A>D) ~ C/[(a+2) I] [2 W(D/2)/D]^(a+2),
+    E[A^q] finite iff q<a+2 for q>0,
+    E[exp(lambda A)] infinite for every lambda>0.
+
+Direct tail integration proves moment tests, including equality divergence. In the same uniform f ensemble, B is Exp(1), but A has finite mean pi(log 2+1/2) and infinite second moment. Mean via derivative of int_0^1 v^(p-1)sqrt(1-v²)dv=B(p/2,3/2)/2 at p=1. For speed floor v_min=exp(-T), unnormalized truncated second moment is 8 int_0^T t²(1-exp(-2t))dt = 8 T³/3-2+O(T² exp(-2T)); conditional normalization divides by 1-exp(-2T). Physical mechanical energy still has finite first moment under uniform or bounded near-one density; advance is neither energy nor elapsed residence time.
+
+Therefore P-M8's half exponent is not invariant even when switching from a rapidity-normalized spatial shift to actual clock advance in the very same causal model. Reject identifying that normalized statistic with a fundamental exponential physical clock law. This is a scoped falsification, not a no-go for all relational clocks or RH-as-physics.
+
+Executed independent local CPU experiment, OPENBLAS_NUM_THREADS=1 python /tmp/rh_pa6.py, exit 0. Fourth-order centered spatial stencil and classical RK4 time integration instead of manager nearest-neighbor/Verlet. Exact initial profile at -7/v only; autonomous subsequent evolution. Fixed far ends. Fit right u=pi center on .6 T<t<.99 T, reflection supplies other intercept. Seven cases v=.15,.35,.65 with h=.1,.05,L=35, plus v=.35,h=.05,L=50 wall control. Fine-grid measured absolute advances vs exact:
+ .15: 25.014666338130212 vs 25.0087461739811
+ .35: 5.620945981340555 vs 5.619546056715941
+ .65: 1.0073506284984908 vs 1.0072820739143606
+Max sampled relative energy diagnostic drift 3.17e-9; wall difference <1e-11 for v=.35. Finite observation bias can dominate refinement error (not monotonically convergent). Stencil energy diagnostic omits tiny boundary terms and is not exactly preserved by RK4. Four inverse-tail cases D=100,1e4,1e6,1e8 with uniform and three other power controls a=-.5,.5,1. Uniform survival .003265950326867303,1.7562407390445784e-6,4.6204998688810004e-10,9.021932962424584e-14. At D=1e4 v_D/[2 W(D/2)/D]=.9999992370249581. At T=20 truncated mean 3.7483822439616357, truncated second moment 21331.333333333336, cubic ratio .99990625. Deterministic scalar quadrature/root checks, not large independent collision ensemble, no empirical data or interval bound. Manager's random density controls not repeated; identical dynamics, different observable.
+
+Reproduction (same executed algorithm):
+~~~python
+import numpy as np
+from scipy.optimize import brentq
+from scipy.special import lambertw
+from scipy.integrate import quad
+def run(v,h,L=35.):
+    x=np.linspace(-L,L,round(2*L/h)+1);h=x[1]-x[0];g=1/np.sqrt(1-v*v);T=7/v
+    a=v*np.sinh(g*x)/np.cosh(g*v*T)
+    u=4*np.arctan(a);w=4*g*v*np.tanh(g*v*T)*a/(1+a*a)
+    u[[0,-1]]=[-2*np.pi,2*np.pi];w[[0,-1]]=0
+    def rhs(u,w):
+        p=np.pad(u,2,mode='edge');d=(-p[4:]+16*p[3:-1]-30*p[2:-2]+16*p[1:-3]-p[:-4])/(12*h*h)-np.sin(u)
+        d[[0,-1]]=0;return w,d
+    def energy(u,w):
+        d=np.diff(u)/h
+        return h*(.5*np.sum(w*w)+np.sum(1-np.cos(u))+.5*np.sum(d*d)+np.sum(np.diff(d)**2)/24)
+    steps=int(np.ceil(2*T/(.3*h)));dt=2*T/steps;E0=energy(u,w);err=0;tt=[];xx=[]
+    for i in range(steps+1):
+        t=-T+i*dt
+        if i%max(1,steps//300)==0 or i==steps:
+            err=max(err,abs(energy(u,w)/E0-1))
+            if .6*T<t<.99*T:
+                j=np.searchsorted(u,np.pi)
+                X=x[j-1]+h*(np.pi-u[j-1])/(u[j]-u[j-1]);tt.append(t);xx.append(X)
+        if i==steps:break
+        a,b=rhs(u,w);c,d=rhs(u+dt*a/2,w+dt*b/2);e,f=rhs(u+dt*c/2,w+dt*d/2);j,k=rhs(u+dt*e,w+dt*f)
+        u+=dt*(a+2*c+2*e+j)/6;w+=dt*(b+2*d+2*f+k)/6
+    slope,inter=np.polyfit(tt,xx,1);B=2*g*inter;delay=2*inter/slope
+    exactB=-2*np.log(v);exactDelay=exactB/(g*v)
+    assert err<1e-5 and abs(slope/v-1)<.003 and abs(B/exactB-1)<.006 and abs(delay/exactDelay-1)<.008
+    print('PDE',v,h,L,'B',B,'advance',delay,'exact',exactDelay,'speed',slope,'energy drift',err,flush=True)
+    return abs(delay/exactDelay-1)
+for v in [.15,.35,.65]:
+    for h in [.1,.05]:run(v,h)
+run(.35,.05,50.)
+def advance(v):return -2*np.log(v)*np.sqrt(1-v*v)/v
+for D in [1e2,1e4,1e6,1e8]:
+    t=brentq(lambda t:2*t*np.sqrt(-np.expm1(-2*t))*np.exp(t)-D,0,40,xtol=1e-13);v=np.exp(-t)
+    approx=2*lambertw(D/2).real/D
+    print('tail',D,'v',v,'v/asymptotic',v/approx,'survival',v*v,'power controls',[v**(a+2) for a in [-.5,0,.5,1]],flush=True)
+    assert abs(advance(v)/D-1)<1e-10
+    if D>=1e4:assert abs(v/approx-1)<1e-5
+for T in [4,8,12,16,20]:
+    M1=quad(lambda t:4*t*np.sqrt(-np.expm1(-2*t))*np.exp(-t),0,T)[0]
+    M2=quad(lambda t:8*t*t*(-np.expm1(-2*t)),0,T)[0]
+    print('moments',T,M1,M2,'M2/cubic',M2/(8*T**3/3))
+print('7 PDE runs and 4 inverse-tail controls completed')
+~~~
+
+Falsifiable prediction: record spatial intercept and actual arrival difference in the same independently calibrated sine-Gordon collision analogue; measure ell,c,incoming speed and controlled near-zero ensemble power. For smooth f(0)>0, B has exponential survival but A survival proportional to [W(D/2)/D]², and A second moment grows cubically in log(1/v_min). Finite detector distance must exceed turning distance (diverges at small v), finite duration/damping and rare events may impede tests. Simulation only at moderate v; no lab/CI receipt. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped equations; P1 OPEN. No user-facing update.
+
+RESUME HERE: manager may accept P-M8 and this actual-clock power-tail control. Next independent audit of autonomous kink-breather or integrability-breaking scattering: energy, localized spectral content vs wall recurrences and radiated continuum; insist on matched nongolden and no-arithmetic controls. No repetitive normalized threshold or abstract RH criteria.
