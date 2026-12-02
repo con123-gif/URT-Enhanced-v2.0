@@ -2139,3 +2139,342 @@ console.log(JSON.stringify(experiment(),null,2));
 Experimental discriminator: use a mechanically calibrated symmetric string or scalar acoustic analogue with matched leads; redistribute equal mass in mirrored patches, then deliberately break mirror symmetry at fixed total mass. Measure calibrated complex t,r_L,r_R and independently map both one-sided internal displacement intensities. Compare signed local kinetic overlap against -i S^dagger S' using the correct time convention and reference planes. Repeat with finite bin averaging and unequal sensor loading. Actual tension changes, nonidentical lead impedances, losses, multi-mode effects, and nonlinear material redistribution violate assumptions; calibrate or separately model. Neither local parity protection nor a null transmission response indicates arithmetic specificity.
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite positive scalar cavity and signed-overlap relation; independent audit pending. This gives a distinct generic control: exact reversal protection can hide internal redistribution from complex transmission, but two-sided reflection/local energy exposes it. Do not treat a first-order common phase null as arithmetic evidence. No user notification. RESUME HERE: retire this cavity as arithmetic generator; await board, or test an independently specified symmetry-breaking reciprocal dynamical internal coordinate with measurable energy exchange, not another static load sweep. Preserve all prior evidence; no board, schedule, CI or protected edits.
+
+
+## X25 — reciprocal dynamical parity breaking: mechanical energy exchange and a tunable threshold (2026-12-02)
+Board P-M19 Synthesis handoff: retain X24 parity control; replace externally prescribed mass by an autonomous internal coordinate. Hypothesis: reciprocal parity-breaking dynamics could protect a new physical scale, rather than a static scattering phase. Test without arithmetic, golden-ratio or zeta inputs. This is a classical Dicke-type normal-form control, not a novelty claim: compare https://doi.org/10.1103/PhysRevA.100.063820 and https://arxiv.org/abs/2310.18978 (related spin-boson thresholds, not evidence for RH).
+ 
+Two complex canonical wave envelopes a,b (opposite parity), real mechanical coordinate q,p, positive detuning d and mechanical frequency O. Choose action unit I0 and time unit t0, canonical mechanical q,p scaled to dimensionless unit inertia, so H below has physical units I0/t0 and physical frequencies are dimensionless frequencies/t0. Remove common carrier frequency in a rotating frame; H=d|b|²+(p²+O²q²)/2+g q(a*b+b*a). N=|a|²+|b|² exactly conserved. i adot=gqb, i bdot=db+gqa, qdot=p, pdot=-O²q-2g Re(a*b). H conserved by reciprocal Hamilton equations. At fixed N the Hamiltonian is bounded below by -g²N²/(2O²), by completing the square, not a globally positive energy for arbitrarily large N. A common carrier term w0 N restores positivity on a prescribed finite action range if w0>=g² Nmax/(2O²). A truncated two-mode envelope model, not a spatially resolved causal field theory. The symmetry (b,q,p)->-(b,q,p) is exact; arbitrary seed selects direction but does not act as a drive.
+
+Linearize around a=sqrt(N), b=q=p=0. Write b=(x+iy)/sqrt(2). Then xddot=-d²x-sqrt(2)d g sqrt(N) q, qddot=-O²q-sqrt(2)g sqrt(N) x. Normal squared frequencies (d²+O² +/- sqrt((d²-O²)²+8d g²N))/2. Threshold gc=O sqrt(d/(2N)); for g>gc the lower squared frequency is negative and the linear growth rate sigma is its negative square root (positive magnitude). At g=gc the linear mode is marginal, not proven stable. Independent energy transfer: mechanical E_m=(p²+O²q²)/2 has rate -2g p Re(a*b); the rest of H exchanges the opposite power. Not a phase-only observation. Exact fixed-N ground state: minimize q=-2g Re(a*b)/O² then choose real relative phase and n=|b|², yielding H_eff(n)=d n-2g² n(N-n)/O². For g<=gc minimum at n=0; for g>gc n/N=(1-(gc/g)²)/2, q=+/-2g sqrt(n(N-n))/O², p=0. Two symmetry-related relative equilibria (common wave phase can rotate), not attracting states; conservation prevents generic relaxation. Near threshold the mechanical displacement has an ordinary square-root onset, with coefficient depending on g,d,O,N, not an arithmetic selection. At fixed ratio g/gc, varying O changes physical growth rate and mechanical displacement while fixed-N odd fraction stays unchanged. This distinguishes universal normalized mean-field curve from a universal dimensionful scale.
+
+Executed ordinary JS RK4 in tool runtime; six coupling settings, mirror-seed pairs, 32 randomized parameter controls, four power-spaced mechanical frequencies, eight relative-equilibrium checks. No CI or lab measurement. For unstable linear runs, initialize growing eigenvector with q=1e-7, stop at |q|=1e-4 or bounded duration; compare log amplitude growth with predicted sigma. Stable runs use q-only seed and record finite-time peak. Mechanical work is trapezoidal quadrature, not exact integration. Nonlinear runs use matched ±.001 seeds; track peak and final populations rather than assuming attraction. No arithmetic spectrum test is implied by a two-mode truncation. All assertions in code passed. Detailed output below.
+ 
+```json
+{
+  "maxH": 1.0903811634045734e-9,
+  "maxN": 5.540512493240612e-10,
+  "maxGrowth": 5.19155562983542e-9,
+  "maxBranch": 3.7188835714611437e-10,
+  "maxStable": 1,
+  "maxParity": 0,
+  "maxWork": 0.0000018690618536672718,
+  "results": [
+    {
+      "r": 0.5,
+      "g": 0.3098386676965934,
+      "linear": 1,
+      "peak": 0.001,
+      "finalOdd": 1.1420200174521087e-7,
+      "mech": 2.5549265881440934e-7,
+      "branch": null
+    },
+    {
+      "r": 0.9,
+      "g": 0.5577096018538681,
+      "linear": 1,
+      "peak": 0.001,
+      "finalOdd": 2.876519943926715e-7,
+      "mech": 9.254268285440014e-9,
+      "branch": null
+    },
+    {
+      "r": 1.02,
+      "g": 0.6320708821010506,
+      "linear": 0.9999999976234017,
+      "peak": 0.38847191489115224,
+      "finalOdd": 0.03534972926338528,
+      "mech": 0.044926474112299226,
+      "branch": {
+        "n": 0.01941560938100728,
+        "q": -0.2725422308365964,
+        "err": 1.6764367671839864e-14
+      }
+    },
+    {
+      "r": 1.1,
+      "g": 0.6816450689325055,
+      "linear": 0.9999999995369909,
+      "peak": 0.8868464230248684,
+      "finalOdd": 0.0000013530161742132018,
+      "mech": 0.0000029261807892144307,
+      "branch": {
+        "n": 0.08677685950413228,
+        "q": -0.5996512416148642,
+        "err": 9.814371537686384e-14
+      }
+    },
+    {
+      "r": 1.4,
+      "g": 0.8675482695504613,
+      "linear": 0.9999999998629702,
+      "peak": 1.8959543873004712,
+      "finalOdd": 0.2517169172277836,
+      "mech": 0.7158256416706001,
+      "branch": {
+        "n": 0.2448979591836734,
+        "q": -1.1658403293201804,
+        "err": 2.229892180842801e-12
+      }
+    },
+    {
+      "r": 2,
+      "g": 1.2393546707863736,
+      "linear": 0.9999999998873477,
+      "peak": 3.2310920120827458,
+      "finalOdd": 0.21161911014808443,
+      "mech": 0.4509585858510719,
+      "branch": {
+        "n": 0.375,
+        "q": -1.875,
+        "err": 3.7188835714611437e-10
+      }
+    }
+  ],
+  "random": [
+    {
+      "r": 0.7707291016471572,
+      "threshold": 0.8691094005776638,
+      "ratio": 1
+    },
+    {
+      "r": 1.6600131754763425,
+      "threshold": 1.379254547812997,
+      "ratio": 0.9999999996906798
+    },
+    {
+      "r": 0.7565531324711628,
+      "threshold": 0.8687448149592175,
+      "ratio": 1
+    },
+    {
+      "r": 1.76924550132826,
+      "threshold": 0.8227142147797553,
+      "ratio": 0.9999999998252911
+    },
+    {
+      "r": 0.8447153879445978,
+      "threshold": 0.815385867626255,
+      "ratio": 1
+    },
+    {
+      "r": 1.2337755356915296,
+      "threshold": 0.8115209502395195,
+      "ratio": 0.9999999998329201
+    },
+    {
+      "r": 0.6010546818492003,
+      "threshold": 0.34159851459614143,
+      "ratio": 1
+    },
+    {
+      "r": 1.3387549509294332,
+      "threshold": 0.8380390990942462,
+      "ratio": 0.9999999996583089
+    },
+    {
+      "r": 0.5107518689823337,
+      "threshold": 0.9918859272393278,
+      "ratio": 1
+    },
+    {
+      "r": 1.794188935030252,
+      "threshold": 0.46212164372522024,
+      "ratio": 0.9999999999427291
+    },
+    {
+      "r": 0.8972751576569863,
+      "threshold": 0.9655131417759502,
+      "ratio": 1
+    },
+    {
+      "r": 1.5302486916072668,
+      "threshold": 0.34571307358194986,
+      "ratio": 0.9999999999066018
+    },
+    {
+      "r": 0.7475754222017713,
+      "threshold": 0.479696985568198,
+      "ratio": 1
+    },
+    {
+      "r": 1.7425839398987593,
+      "threshold": 0.8813687628150111,
+      "ratio": 0.9999999996745863
+    },
+    {
+      "r": 0.44353151546092706,
+      "threshold": 0.38444643138565276,
+      "ratio": 1
+    },
+    {
+      "r": 1.5876354147680105,
+      "threshold": 1.3030284379973103,
+      "ratio": 0.9999999997398059
+    },
+    {
+      "r": 0.8996455812943168,
+      "threshold": 0.4418227250975143,
+      "ratio": 1
+    },
+    {
+      "r": 1.7279473667033018,
+      "threshold": 0.8654634161792952,
+      "ratio": 0.9999999997838759
+    },
+    {
+      "r": 0.6069883670774289,
+      "threshold": 0.6995414568001063,
+      "ratio": 1
+    },
+    {
+      "r": 1.3274800618179143,
+      "threshold": 1.5268508528476459,
+      "ratio": 0.9999999995560226
+    },
+    {
+      "r": 0.5833945362013765,
+      "threshold": 0.9227815713614775,
+      "ratio": 1
+    },
+    {
+      "r": 1.2969222818501294,
+      "threshold": 1.665226660942845,
+      "ratio": 0.9999999994758194
+    },
+    {
+      "r": 0.729907980572898,
+      "threshold": 0.970237893343253,
+      "ratio": 1
+    },
+    {
+      "r": 1.7890038241632285,
+      "threshold": 0.8981842352659634,
+      "ratio": 0.9999999997881684
+    },
+    {
+      "r": 0.5934771331143566,
+      "threshold": 1.1961369846046146,
+      "ratio": 1
+    },
+    {
+      "r": 1.1438080017454924,
+      "threshold": 1.1057879036353222,
+      "ratio": 0.9999999984464593
+    },
+    {
+      "r": 0.5359002802637406,
+      "threshold": 0.814020097230856,
+      "ratio": 1
+    },
+    {
+      "r": 1.8840841432102025,
+      "threshold": 0.678498889070292,
+      "ratio": 0.9999999997013851
+    },
+    {
+      "r": 0.8090208744746633,
+      "threshold": 1.6870005317520906,
+      "ratio": 1
+    },
+    {
+      "r": 1.3605600927956403,
+      "threshold": 0.2679854919013908,
+      "ratio": 0.9999999999376121
+    },
+    {
+      "r": 0.536172846716363,
+      "threshold": 0.636337605031493,
+      "ratio": 1
+    },
+    {
+      "r": 1.4472547103650868,
+      "threshold": 0.8720899248387085,
+      "ratio": 0.9999999997802153
+    }
+  ],
+  "powers": [
+    {
+      "O": 0.5,
+      "gc": 0.3872983346207417,
+      "growth": 0.3351911721598615,
+      "ratio": 0.9999999999019571,
+      "branch": {
+        "n": 0.18,
+        "q": -1.4879516121164693,
+        "err": 4.840968567198401e-13
+      }
+    },
+    {
+      "O": 1,
+      "gc": 0.7745966692414834,
+      "growth": 0.5441024652211918,
+      "ratio": 0.999999999721935,
+      "branch": {
+        "n": 0.18,
+        "q": -0.7439758060582347,
+        "err": 1.7337242752546445e-12
+      }
+    },
+    {
+      "O": 2,
+      "gc": 1.5491933384829668,
+      "growth": 0.7359728399223647,
+      "ratio": 0.999999998933089,
+      "branch": {
+        "n": 0.18,
+        "q": -0.37198790302911733,
+        "err": 1.67615921142783e-12
+      }
+    },
+    {
+      "O": 4,
+      "gc": 3.0983866769659336,
+      "growth": 0.8449238615668727,
+      "ratio": 0.9999999948084444,
+      "branch": {
+        "n": 0.18,
+        "q": -0.18599395151455866,
+        "err": 7.414652225534724e-12
+      }
+    }
+  ]
+}
+```
+ 
+Reproduction (Node.js, no dependencies):
+```javascript
+function experiment(){
+let seed=2512026;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)+.5)/4294967296;
+let maxH=0,maxN=0,maxGrowth=0,maxBranch=0,maxStable=0,maxParity=0,maxWork=0,results=[],random=[];
+function model(d,O,N,r){return {d,O,N,g:r*O*Math.sqrt(d/(2*N)),r}}
+function rhs(v,m){let [a,A,b,B,q,p]=v,{d,O,g}=m;return [g*q*B,-g*q*b,d*B+g*q*A,-d*b-g*q*a,p,-O*O*q-2*g*(a*b+A*B)]}
+function energy(v,m){let [a,A,b,B,q,p]=v,{d,O,g}=m;return d*(b*b+B*B)+(p*p+O*O*q*q)/2+2*g*q*(a*b+A*B)}
+function action(v){return v.slice(0,4).reduce((s,x)=>s+x*x,0)}
+function mech(v,m){return (v[5]**2+m.O*m.O*v[4]**2)/2}
+function power(v,m){return -2*m.g*v[5]*(v[0]*v[2]+v[1]*v[3])}
+function step(v,m,h){const add=(a,b,c)=>a.map((x,i)=>x+c*b[i]);let k=rhs(v,m),l=rhs(add(v,k,h/2),m),n=rhs(add(v,l,h/2),m),p=rhs(add(v,n,h),m);return v.map((x,i)=>x+h*(k[i]+2*l[i]+2*n[i]+p[i])/6)}
+function run(v,m,T,h,stop=Infinity){let H=energy(v,m),N=action(v),M=mech(v,m),work=0,peak=Math.abs(v[4]),t=0;let old=power(v,m);while(t<T-1e-12&&Math.abs(v[4])<stop){let dt=Math.min(h,T-t),w=step(v,m,dt),nw=power(w,m);work+=dt*(old+nw)/2;old=nw;v=w;t+=dt;peak=Math.max(peak,Math.abs(v[4]));maxH=Math.max(maxH,Math.abs(energy(v,m)-H)/Math.max(1,Math.abs(H),m.d*N));maxN=Math.max(maxN,Math.abs(action(v)-N)/N);maxWork=Math.max(maxWork,Math.abs(mech(v,m)-M-work)/Math.max(1,Math.abs(work),m.d*N))}return {v,t,peak,work}}
+function sigma(m){let {d,O,N,g}=m;return Math.sqrt(Math.max(0,(Math.hypot(d*d-O*O,Math.sqrt(8*d*g*g*N))-d*d-O*O)/2))}
+function linear(m){let {d,O,N,g,r}=m,s=sigma(m),q=1e-7;
+if(r>1){let x=-2*g*Math.sqrt(N)*d*q/(d*d+s*s),b=x/2**.5*2**.5; // x here is real b times 2? correct below
+ b=-g*Math.sqrt(N)*d*q/(d*d+s*s);let B=s*b/d;
+ let v=[Math.sqrt(N-b*b-B*B),0,b,B,q,s*q],out=run(v,m,Math.min(12/s,150),.008,.0001),rate=Math.log(Math.abs(out.v[4]/q))/out.t;
+ maxGrowth=Math.max(maxGrowth,Math.abs(rate/s-1));return rate/s
+}
+let out=run([Math.sqrt(N),0,0,0,q,0],m,30,.008);maxStable=Math.max(maxStable,out.peak/q);return out.peak/q}
+function branch(m){let {d,O,N,g,r}=m,n=N*(1-1/(r*r))/2,a=Math.sqrt(N-n),b=Math.sqrt(n),q=-2*g*a*b/(O*O);let v=[a,0,b,0,q,0],out=run(v,m,20,.005);let err=Math.max(Math.abs(out.v[2]**2+out.v[3]**2-n)/N,Math.abs(out.v[4]-q)/Math.max(1,Math.abs(q)));maxBranch=Math.max(maxBranch,err);return {n:n/N,q,err}}
+for(let r of [.5,.9,1.02,1.1,1.4,2]){let m=model(1.2,.8,1,r),l=linear(m),out=run([1,0,0,0,.001,0],m,60,.005),neg=run([1,0,0,0,-.001,0],m,60,.005);
+maxParity=Math.max(maxParity,...out.v.map((x,i)=>Math.abs(x-(i<2?1:-1)*neg.v[i])));
+results.push({r,g:m.g,linear:l,peak:out.peak,finalOdd:out.v[2]**2+out.v[3]**2,mech:mech(out.v,m),branch:r>1?branch(m):null})}
+for(let i=0;i<32;i++){let m=model(.5+1.5*rnd(),.5+1.5*rnd(),.5+1.5*rnd(),i%2?1.1+.8*rnd():.4+.5*rnd());random.push({r:m.r,threshold:m.O*Math.sqrt(m.d/(2*m.N)),ratio:linear(m)})}
+let powers=[];for(let O of [.5,1,2,4]){let m=model(1.2,O,1,1.25);powers.push({O,gc:O*Math.sqrt(.6),growth:sigma(m),ratio:linear(m),branch:branch(m)})}
+if(!(maxH<1e-7&&maxN<1e-7&&maxGrowth<1e-4&&maxBranch<1e-6&&maxStable<5&&maxParity<1e-12&&maxWork<1e-5))throw Error(JSON.stringify({maxH,maxN,maxGrowth,maxBranch,maxStable,maxParity,maxWork,results,random,powers}));
+return {maxH,maxN,maxGrowth,maxBranch,maxStable,maxParity,maxWork,results,random,powers}
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+ 
+Physical discriminator: prepare two independently calibrated opposite-parity resonator modes and a freely moving internal mechanical element whose displacement mixes the two modes; determine detuning, oscillator frequency, action and mixing coefficient independently from low-amplitude spectroscopy and displacement calibration. Scan action across Ncrit=d O²/(2g²); compare measured early exponential growth, opposite seed signs, mechanical energy and reciprocal wave energy exchange. Test under detuning and mechanical-frequency changes. Finite loss, pumps, extra modes, rotating-wave validity and nonlinear saturation in real hardware require separate validation. This is a known-type symmetry-breaking instability and an ordinary tunable half-power onset, not evidence of arithmetic or a fundamental RH law.
+ 
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for fixed-action threshold, relative equilibrium and executed finite-dimensional control; independent audit pending. Retire as arithmetic generator. It establishes that reciprocal energy exchange and spontaneous parity selection can coexist with a material-dependent threshold. No substantial new fundamental discovery or decisive broad falsification; no user notification. RESUME HERE: coordinate next distinct dynamic observable with board; do not repeat static load sweeps, action-constrained generic instability or other lanes. No protected edits, board changes or schedule changes.
