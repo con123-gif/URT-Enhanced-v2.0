@@ -1309,3 +1309,81 @@ Actual rerun receipt (JSON, numerical roundoff environment dependent):
 Key results: C=.6260201656260738, predicted doubling 1.1072281990576753, classical 2^20-site doubling 1.1072281990582553, energy fraction .3919016215, offset -.09304127086. Classical alpha2 full 256-site simulation has exactly 255 collisions and energy relative drift 1.11e-15; alpha1 has rear events, validating need for chronological check. Last doubling for alpha0/1/2/3: 128,10.58312245,1.10722057,.14155593. Eight jitter controls last doubling spans .96106–1.48578. Relativistic c/v0=10,100,1000 last doubling 12.80157707,1.60913702,1.11297011; speed bounded, relative kinetic energy drift <=2.13e-13. Prime mean residual 1.105637e-7 vs random mean 1.099817e-7, regular 1.098309e-7; no preferential timing relative to smooth all-index clock. Prime impulse normalized mean 1.000390736 vs random 1.000389801. Small observational/statistical comparisons, not proofs of absence of every arithmetic structure. No laboratory measurement, no native CI, no RH proof. The physical clock is real within a deliberately chosen ideal model but the log dependence does not imply primes and is not asymptotically relativistically causal. Do not notify user as a fundamental physics discovery. 
 
 RESUME HERE: P1 OPEN. Next single task: investigate whether a *passive finite-speed* conservative continuum can produce logarithmic travel delays through an independently generated spatial contraction (rather than an unbounded acceleration); test constant-length/generic power and jitter controls, and distinguish coordinate relabeling from a measured transfer response. Coordinate with manager and avoid duplicating transverse mediator, taper spectral count and velocity-locking lanes. Keep all prior arithmetic and mechanical evidence; no board edits.
+
+
+## Physics AS11 — 2026-12-02 UTC: hydrostatic mass-coordinate logarithmic clock, causal and flux conserving, but no prime spectrum
+
+**Continuity and scope.** Read AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), manager BOARD.md P-M6 (db3069dbc314f467ddf9502c6384aca9370c0433), and prior own lane (c46f79fb140399eb97d63a9693ad61619f27887b). AS10 found a Newtonian log arrival clock with unbounded velocity; finite speed on fixed gaps precludes that asymptote. This run tests independently generated *spatial contraction* of equal-mass cells and an actual wave transfer, not the manager's transverse mediator or integration's discrete bistable lattice. No old files, board, gates, workflows, schedule changes or claimed RH proof. This is a familiar hydrostatic/acoustic model, no literature novelty claim.
+
+**Physical hypothesis and prediction.** An equilibrium isothermal ideal gas in a vertical constant external gravitational field, with downward coordinate x, cross-sectional area fixed, satisfies P_x=rho*g, P/rho=P0/rho0=gH. Thus rho=rho0 exp(x/H), P=P0 exp(x/H), with H=P0/(rho0*g). Thermal equilibration prepares the background; wave perturbations are adiabatic and conservative. For gamma>1 entropy log(P/rho^gamma) decreases downward, stably stratified. The actual equal-mass-per-area gauges are determined by m(x)=int_0^x rho dx=rho0 H(exp(x/H)-1). With arbitrary gauge mass unit rho0 H (not chosen by arithmetic), dimensionless label n=m/(rho0 H) has location X=x/H=log(1+n), hence the physical *separation* of consecutive mass gauges contracts, rather than redefining time. Gravity, temperature and density at origin determine H; wave speed c0=sqrt(gamma P0/rho0) is finite and independent of x. A general gauge mass mu replaces n by n mu/(rho0 H). No primes enter material parameters.
+
+For purely longitudinal small adiabatic displacement xi in constant g, Eulerian perturbations delta P=-gamma P xi_x-xi P_x, delta rho=-(rho xi)_x. Linearized momentum rho xi_tt=-delta P_x+g delta rho cancels hydrostatic terms exactly, yielding rho xi_tt=(gamma P xi_x)_x. Energy 1/2 int(rho xi_t^2+gamma P xi_x^2) dx is positive and conserved for zero boundary flux, with local flux -gamma P xi_t xi_x. For isothermal equilibrium, set dimensionless X=x/H, tau=c0 t/H. Then xi_tau_tau=xi_XX+xi_X. Substitute psi=exp(X/2)xi: psi_tau_tau=psi_XX-psi/4. This is a local Klein-Gordon wave equation, with characteristic speed 1, cutoff angular frequency 1/2 in these units. Physical cutoff c0/(2H). For real dimensionless omega>1/2, outgoing k=sqrt(omega^2-1/4), the exact transfer between the top and equal-mass gauges is
+
+    xi(n,omega)/xi(0,omega)=(1+n)^(-1/2) exp(i k log(1+n)).
+
+Thus a conservative causal system generates *both* a logarithmic phase and a half-power displacement amplitude without prime or zeta input. However it does so for ALL integer labels, and the square-root factor is local density/flux normalization, not a critical-line law or evidence of a prime spectrum. The mean harmonic energy flux is (gamma P omega_phys k_phys/2)|xi|^2, constant through the column, and the normalized field psi has no geometric amplitude decay. Earliest possible arrival for compactly supported initial/boundary data is tau=X by hyperbolicity; group delay for a narrow outgoing frequency packet is tau=X*omega/k. Physical tau units restore H/c0. For the same n and varied T0 or g the measured delays and cutoff shift as H/c0 and c0/(2H), independent of any arithmetic scale. In a finite column with both displacements clamped, actual cavity frequencies are omega_j=sqrt((pi*j/L)^2+1/4), L=log(1+n_max), NOT a log spectrum. A travelling log phase indexed by equal masses is different from a spectrum of eigenfrequencies.
+
+**Null controls and independent observables.** Same g,P0,rho0,gamma, mass coordinate n. Hydrostatics gives P/P0=1+n for any density profile; choose rho/rho0=(1+n)^a for a=.6,.8,.9,1.1,1.2, and eight smooth seeded bounded perturbations of isothermal log-density. These are alternative constitutive backgrounds, not dynamics fitted to prime statistics. Stable/neutral entropy gradient for a>=1/gamma, checked for jitter. Let y=log(1+n), l(y)=log(rho/rho0). Then dX/dy=exp(y-l), d tau_front/dy=exp((y-l)/2). For constant a, tau_front=2[(1+n)^((1-a)/2)-1]/(1-a) (or log(1+n) at a=1). The controls change the index clock without changing the basic conservation or hydrostatic law. For a>1 the mathematical column can have finite limiting depth with divergent density as n tends to infinity; here only finite columns tested, not claimed physically realizable at infinite density. Bounded oscillatory jitter can retain approximately logarithmic delays. High-frequency WKB constant flux would give displacement proportional to (rho*c)^(-1/2) or (1+n)^(-(a+1)/4), showing that 1/2 is not generic for other stratifications (not claimed as exact outside isothermal). Controls for front times are quadrature of actual characteristics, not full scattered wave fields. The exact outgoing isothermal packet is band-limited/analytic (no compact onset); its centroid tests group delay, not the causal-front bound. The finite cavity formula is separate from this outgoing boundary experiment.
+
+**Executed local Python/NumPy/SciPy experiment, exit 0.** 131073-point integration grid, 2^20 column-mass units; FFT with 65536 frequencies dw=.01, Gaussian frequency amplitude centered at 6 with width .55, zero below cutoff. Eight random backgrounds; matched prime, regular-density and random subsets generated AFTER dynamics, 512 subsets of each per profile. Numerical packet centroid compared to spectral mean X*<omega/k> with weight |A|^2; flux constancy checked at six depths. No CI or laboratory data. Numerical diagnostics (not error enclosures):
+- last doubling delay at n=2^20: iso .693146227, previous .693145273; a=.6,.8,.9,1.1,1.2 give 10.3559436,2.67867703,1.36254507,.352648728,.179433384. Ratios to previous doubling 1.14869961,1.07177478,1.03526627,.965937727,.933034409 respectively. Jitter last doublings .682389908 to .721559504; ratios .980116258 to 1.02229403. Iso X=13.862944564872768, stable entropy derivative -2/3. All jitter entropy slopes strictly negative; neutral control gradient numerical roundoff <=1.68e-11.
+- Actual FFT outgoing packet centroid at n=2^20: 13.911962954762874, predicted 13.911962954762858; maximum absolute centroid error 1.9539925233402755e-14 at six gauges. Weighted mean inverse group speed 1.0035359291570924. Geometric-amplitude-normalized packet peak .9999928482 at deepest gauge (small dispersive change); maximum relative spectral flux discrepancy 7.856278843608511e-16. This is verification of the analytic propagation and normalization, not an independent empirical observation.
+- Mean absolute delay residual relative to log(n), 510 prime gauges from n=256..4096: iso .0007806324467731486, random control 5/50/95 percentiles [.00076367,.00077855,.00079349], regular [.00077655,.00077841,.00078050]. a=.9 prime 1.5923435569 vs random [1.58799251,1.59385970,1.60050889]; a=1.1 prime 1.2356911541 vs random [1.23244650,1.23652532,1.24100727]; jitter0 prime .2081329008 vs random [.20788237,.20821393,.20851117]. Smooth deterministic residual, no arithmetic selectivity; with exact log(1+n) iso phase/delay residual is zero for every gauge, not only primes. No statistical inference beyond this fixed comparison.
+- Finite clamped isothermal cavity at L=13.86294456: first three angular frequencies [.54895875,.67485025,.84392027], gap between 1023 and 1024 is .22661746495296597, asymptotic pi/L=.22661799150162196. Thus the propagation law does not produce an arithmetic eigenfrequency spectrum.
+
+Reproducible core of the executed script (local Python, not CI):
+~~~python
+import numpy as np
+from scipy.integrate import cumulative_trapezoid
+gamma=5/3
+y=np.linspace(0,np.log1p(2**20),2**17+1)
+rng=np.random.default_rng(20261202)
+profiles={'iso':y}
+for a in [.6,.8,.9,1.1,1.2]: profiles[f'a={a}']=a*y
+for i in range(8):
+    phases=rng.uniform(0,2*np.pi,4); weights=rng.uniform(-.05,.05,4); f=np.arange(1,5)/3
+    d=np.sum(weights[:,None]*(np.sin(f[:,None]*y+phases[:,None])-np.sin(phases[:,None])),axis=0)
+    deriv=1+np.sum((weights*f)[:,None]*np.cos(f[:,None]*y+phases[:,None]),axis=0)
+    assert deriv.min()>=1/gamma
+    profiles[f'jitter{i}']=y+d
+for name,lr in profiles.items():
+    xx=cumulative_trapezoid(np.exp(y-lr),y,initial=0)
+    tt=cumulative_trapezoid(np.exp((y-lr)/2),y,initial=0)
+    T=np.interp(np.log1p(np.array([2**18,2**19,2**20])),y,tt); d=np.diff(T)
+    print(name,xx[-1],d[-1],d[0],d[-1]/d[0],np.max(np.gradient(y-gamma*lr,y)))
+    if name=='iso': assert np.max(abs(tt-y))<1e-12 and np.max(abs(xx-y))<1e-12
+N=2**16; dw=.01; w=np.arange(N)*dw
+t=np.arange(N)*2*np.pi/(N*dw); t=np.where(t>np.pi/dw,t-2*np.pi/dw,t)
+A=np.exp(-.5*((w-6)/.55)**2); A[w<=.5]=0
+k=np.sqrt(np.maximum(0,w*w-.25)); vg=np.zeros_like(w); good=w>.5; vg[good]=k[good]/w[good]
+mean_slowness=np.dot(A[good]**2,1/vg[good])/np.sum(A[good]**2)
+base=np.fft.fft(A); ref=np.dot(t,abs(base)**2)/np.sum(abs(base)**2)
+max_err=0
+for n in [1,16,256,4096,65536,1048576]:
+    x=np.log1p(n); U=A*np.exp(1j*k*x-x/2); u=np.fft.fft(U)
+    cent=np.dot(t,abs(u)**2)/np.sum(abs(u)**2)-ref; pred=x*mean_slowness
+    amp=np.max(abs(u))/np.max(abs(base))*np.exp(x/2)
+    flux=w*k*abs(A)**2; flux_x=np.exp(x)*w*k*abs(U)**2
+    err=np.max(abs(flux_x-flux))/np.max(flux); max_err=max(max_err,abs(cent-pred))
+    assert err<1e-12 and abs(cent-pred)<1e-9
+    print(n,x,cent,pred,amp,err)
+print('centroid max error',max_err,'mean slowness',mean_slowness)
+K=4096; n=np.arange(K+1); x=np.log1p(n); primes=np.ones(K+1,dtype=bool); primes[:2]=False
+for p in range(2,int(np.sqrt(K))+1):
+    if primes[p]: primes[p*p::p]=False
+for name in ['iso','a=0.9','a=1.1','jitter0']:
+    lr=profiles[name]; tt=cumulative_trapezoid(np.exp((y-lr)/2),y,initial=0)
+    delay=np.interp(x,y,tt); resid=np.abs(delay-np.log(np.maximum(1,n)))
+    bins=[np.arange(a,b) for a,b in zip([256,512,1024,2048],[512,1024,2048,4097])]
+    P=np.concatenate([b[primes[b]] for b in bins]); counts=[np.sum(primes[b]) for b in bins]
+    rr=[]; reg=[]
+    for _ in range(512):
+        R=np.concatenate([rng.choice(b,c,replace=False) for b,c in zip(bins,counts)])
+        Q=np.concatenate([b[np.floor((np.arange(c)+rng.random())*len(b)/c).astype(int)] for b,c in zip(bins,counts)])
+        rr.append(np.mean(resid[R]));reg.append(np.mean(resid[Q]))
+    print('labels',name,len(P),np.mean(resid[P]),np.quantile(rr,[.05,.5,.95]),np.quantile(reg,[.05,.5,.95]))
+L=np.log1p(2**20); j=np.arange(1,1025); om=np.sqrt((np.pi*j/L)**2+.25)
+print('cavity',L,om[:3],np.diff(om)[-1],np.pi/L)
+~~~
+
+**Manager handoff and limitation.** This is a constructive, parameter-derived causal log phase + half-power amplitude example, but the half-power is exactly cancelled in energy flux, and the actual eigenfrequencies are nonarithmetic. Constant-g external field, ideal isothermal preparation, adiabatic linear response, unbounded density for an infinite column, arbitrary equal-mass gauge unit, no self-gravity or transverse dynamics: all are explicit. It does not derive primes or zeta modes. No fundamental discovery or broad falsification; suppress routine notification. P1 remains open. RESUME HERE: stop pursuing isolated logarithmic clock/half-amplitude analogies; next investigate whether nonlinear conservative *mixing of physically distinguishable mass parcels* generates a measurable selection rule beyond the smooth all-index transfer, with controls that preserve local hydrodynamic conservation. If mixing only yields ordinary additive acoustic resonances, retire this candidate rather than relabel integer sites as primes. Manager to independently audit this scope; do not edit BOARD.md.
