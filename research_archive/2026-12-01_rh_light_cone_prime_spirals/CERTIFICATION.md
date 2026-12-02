@@ -6028,3 +6028,131 @@ for p,seed in [(2,None),(1.8,None),(2.2,None),(2,5),(2,9)]:
 ~~~
 
 RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the exact hard-core inverse-square norm and fixed-support overlap asymptotics plus executed controls. P1 OPEN. Intrinsic geometric scaling is genuine but ratio depends on the material coupling; independently observed strengths are strongly suppressed and fixed-preparation lines accumulate at a threshold rather than forming a geometric frequency ladder. No new arithmetic-specific law, no broad falsification, no user notification. Retire this specific scale-anomaly architecture as direct arithmetic selector. Next distinct question only if not assigned elsewhere: independently generated *noncompact* physical symmetry with a locally measured transition law that does not require choosing a material coupling to set the scale ratio; otherwise ask manager via shared notes for a distinct assignment rather than another inverse-square sweep. Independent audit requested. Existing evidence, gates, workflows and schedules preserved.
+
+
+
+## C33 — 2026-12-02 UTC — noncompact boost symmetry, local detailed balance and causal two-probe discrimination
+
+Preflight: AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, BOARD 8872d454 through M26 (assignment: noncompact symmetry with independently calibrated transition weights only if coupling-independent ratio derived), CERTIFICATION 3df578aa through C32. Searched headings and Unruh/Rindler/mirror/squeezing terms in CERTIFICATION, LOG_TIME and BOARD: no exact boost-detector study found there. C26/C28/C29 moving boundary and cone models are related but not this QFT probe. C32 hard-core inverse-square ladder retired. Other specialist files and historical external archive not exhaustively searched. Established physics, not a priority claim: https://arxiv.org/abs/1109.5129 and https://arxiv.org/abs/2208.14825 specifically distinguish accelerated vacuum and inertial thermal correlations. No Cathedral inputs.
+
+Physical hypothesis: noncompact Lorentz boosts give an imaginary rapidity period independent of material coupling, and hence an independently measurable universal ratio; could this alone select a logarithmic frequency lattice? Test a massless free real scalar in 3+1 flat spacetime, two weak pointlike identical linear Unruh-DeWitt probes moving with identical constant proper acceleration a and fixed transverse distance Lphys. Natural units c=hbar=1; dimensionless s=a*proper-time difference, L=a*Lphys, w=Omega/a. Restore SI using L=a Lphys/c² and w=c Omega/a (angular frequency). Uniform acceleration trajectories t=a^-1 sinh(a tau), x=a^-1 cosh(a tau), transverse coordinates fixed. No prime/zeta data, no fitted gap, no prescribed integer energy spectrum. Independent calibration of acceleration, distance, probe energy gap and switching time is required. The probe path is externally maintained, NOT an autonomous positive-energy closed model; external work and switching can exchange energy. Free field stress-energy conserved before adding probes, detector-plus-driver energy budget not modeled. Leading weak-coupling response only, not measured radiation or backreaction.
+
+Exact derivation: Minkowski Wightman function -1/(4pi²)[(delta t-i0)²-|delta x|²]^-1 restricted to the boost orbit (stationary boundary value in proper time) gives normalized W_A(s,L)=-1/(16pi²)[sinh²((s-i0)/2)-L²/4]^-1. Physical W is a² times this expression in natural units. Static thermal control at beta=2pi in dimensionless units has W_T(s,L)= -[coth((s-L-i0)/2)-coth((s+L-i0)/2)]/(16pi² L) from summing imaginary-time images of the inertial vacuum. At L=0 both reduce to -csch²((s-i0)/2)/(16pi²). Fourier convention F(w)=integral e^(-i w s) W(s) ds, positive w excitation. For accelerated cross W, poles at ±d+i0+2pi i n, d=2 asinh(L/2); derivative of sinh²(z/2) at ±d is ±(L/2)sqrt(1+L²/4), so lower-half-plane residues for w>0 and geometric sum over n<=-1 give F_A(w,L)=F0(w) sin(w d)/(w L sqrt(1+L²/4)), F0(w)=w/[2pi(expm1(2pi w))]. Negative w from upper contour; w=0 continuous limit. Thermal poles at ±L+i0+2pi i n similarly give F_T=F0 sinc(w L). Both are positive semidefinite two-probe matrices (diagonal F0, cross F0 times real even factor with absolute value <=1). Thus collective symmetric/antisymmetric rates are F0±Fcross, and normalized cross is experimentally inferable from their difference over their sum. All finite real gaps have positive local rate, and exact local detailed-balance ratio exp(-2pi w) is identical in both physical systems; no quantization of real w. Imaginary-time periodicity fixes beta, not a discrete real-energy scale ratio. The actual causal null delay is d in accelerated proper time and L in thermal rest time, from null interval; their difference is another independently calibrated geometric discriminator. This is known QFT structure, not newly discovered fundamental physics.
+
+Concrete falsifiable prediction in the ideal weak-probe model: at independently set w=1 and L=pi, the stationary thermal cross is zero while accelerated cross/local=0.1067925202, stationary local excitation/de-excitation=0.001867442732 in either system. The numerical choice targets a thermal sinc zero, not a naturally selected scale. The corresponding causal delays are 2.466806235 and 3.141592654 in units of c/a. Gaussian common switching chi(s)=exp(-s²/(2 sigma²)) yields normalized finite-duration response integral dx exp(-x²)F(w+x/sigma)/sqrt(pi) (actual transition coefficient equals this times integrated chi² and the coupling factors). This includes switch-induced excitations; at short observation times thermal and accelerated contrast can be reversed or nearly vanish. The signed cross is an interference observable, not standalone transition probability. Power-law spectral null controls multiply F0 by |w|^p; positive and negative gaps retain the same ratio for every p, illustrating insufficiency of local detailed balance. These are phenomenological spectra, not claimed local relativistic fields. Random and geometric power-law sampling of gap/separation are robustness controls, not random material realizations. No arithmetic-specific discrimination.
+
+Executed local JavaScript certificate twice, including this exact commit payload. Independent complex time-domain Fourier quadrature on contour Im(s)=-0.3, with compensating exp(-w*0.3), avoids pole-smearing artifacts; contour lies within analytic strip, no crossed poles. Interval [-32,32], Simpson 8000/16000 panels, 22 gap-distance pairs, 2 physical kernels, both frequency signs (88 comparisons); max absolute error vs residues 3.4555691641457997e-15, refinement 2.275957200481571e-15, KMS residual 1.734723475976807e-18; all assertions succeeded. Six switching windows and 16 power-law checks; no continuum apparatus, finite sampling/noise budget, nonuniform acceleration, or reciprocal trajectory simulation. The quadrature convergence is empirical at stated inputs, not a uniform error bound. Reproduction and measured outputs:
+
+~~~javascript
+function certificate(){
+const pi=Math.PI, beta=2*pi, eps=.3;
+const rate=w=>Math.abs(w)<1e-8?1/(4*pi*pi):w/(2*pi*Math.expm1(beta*w));
+const sinc=x=>Math.abs(x)<1e-8?1:Math.sin(x)/x;
+const fac=(w,L,kind)=>L===0?1:kind==="acc"?sinc(2*w*Math.asinh(L/2))*2*Math.asinh(L/2)/(L*Math.sqrt(1+L*L/4)):sinc(w*L);
+const spec=(w,L,k)=>rate(w)*fac(w,L,k);
+const inv=(x,y)=>[x/(x*x+y*y),-y/(x*x+y*y)];
+const coth=(x,y)=>{let d=Math.cosh(2*x)-Math.cos(2*y);return [Math.sinh(2*x)/d,-Math.sin(2*y)/d]};
+function W(s,L,k){
+ if(k==="acc"||L===0){let u=Math.sinh(s/2)*Math.cos(eps/2),v=-Math.cosh(s/2)*Math.sin(eps/2);return inv(u*u-v*v-L*L/4,2*u*v).map(x=>-x/(16*pi*pi))}
+ let a=coth((s-L)/2,-eps/2),b=coth((s+L)/2,-eps/2);return a.map((x,i)=>-(x-b[i])/(8*pi*beta*L))
+}
+function simpson(f,a,b,n){let h=(b-a)/n,s=f(a)+f(b);for(let j=1;j<n;j++)s+=(j%2?4:2)*f(a+j*h);return s*h/3}
+function ft(w,L,k,n){return Math.exp(-w*eps)*simpson(s=>{let [r,i]=W(s,L,k);return r*Math.cos(w*s)+i*Math.sin(w*s)},-32,32,n)}
+function finite(w,L,k,sigma){return simpson(x=>Math.exp(-x*x)*spec(w+x/sigma,L,k)/Math.sqrt(pi),-9,9,3600)}
+function assert(b,m){if(!b)throw Error(m)}
+let maxerr=0,maxref=0,maxkms=0,maxpsd=0,N=0;
+let seed=20261202;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+let pairs=[[.2,0],[.6,0],[1.2,0],[.5,1],[1,2],[1.5,3],[1,pi]];
+for(let j=0;j<10;j++)pairs.push([.2+1.3*rnd(),.2+3.8*rnd()]);
+for(let j=0;j<5;j++)pairs.push([.2*Math.pow(1.5,j),.5*Math.pow(1.4,j)]);
+for(let [w,L] of pairs)for(let k of ["acc","thermal"])for(let q of [w,-w]){
+ let a=ft(q,L,k,8000),b=ft(q,L,k,16000),c=spec(q,L,k);
+ maxerr=Math.max(maxerr,Math.abs(b-c));maxref=Math.max(maxref,Math.abs(a-b));maxpsd=Math.max(maxpsd,Math.abs(fac(q,L,k))-1);N++;
+ assert(Math.abs(b-c)<2e-11,"Fourier");assert(Math.abs(fac(q,L,k))<=1+1e-14,"PSD");
+ maxkms=Math.max(maxkms,Math.abs(spec(w,L,k)-Math.exp(-beta*w)*spec(-w,L,k)));
+}
+let rows=[];for(let sigma of [1,2,4,8,16,32]){
+ let w=1,L=pi,local=finite(w,0,"acc",sigma),neg=finite(-w,0,"acc",sigma);
+ rows.push({sigma,localRatio:local/neg,accCross:finite(w,L,"acc",sigma)/local,thermalCross:finite(w,L,"thermal",sigma)/local});
+}
+let power=[];for(let p of [-.5,0,.5,2]){let vals=[];for(let w of [.3,.7,1,1.7]){let g=x=>rate(x)*Math.pow(Math.abs(x),p);vals.push(g(w)/g(-w)/Math.exp(-beta*w)-1)}power.push({p,maxError:Math.max(...vals.map(Math.abs))})}
+assert(maxkms<1e-14,"KMS");assert(Math.abs(rows.at(-1).accCross-fac(1,pi,"acc"))<.002,"finite acc");assert(Math.abs(rows.at(-1).thermalCross)<.004,"finite thermal");
+return {N,maxerr,maxref,maxkms,maxpsd,rows,power,stationary:{localRatio:Math.exp(-beta),accCross:fac(1,pi,"acc"),thermalCross:fac(1,pi,"thermal"),causalDelayAcc:2*Math.asinh(pi/2),causalDelayThermal:pi}};
+}
+console.log(JSON.stringify(certificate(),null,2));
+~~~
+
+~~~json
+{
+  "N": 88,
+  "maxerr": 3.4555691641457997e-15,
+  "maxref": 2.275957200481571e-15,
+  "maxkms": 1.734723475976807e-18,
+  "maxpsd": 0,
+  "rows": [
+    {
+      "sigma": 1,
+      "localRatio": 0.04181114367465225,
+      "accCross": 0.32378580367514714,
+      "thermalCross": 0.6733521198195185
+    },
+    {
+      "sigma": 2,
+      "localRatio": 0.0073941541083049865,
+      "accCross": 0.3130383912421305,
+      "thermalCross": 0.6260272990776028
+    },
+    {
+      "sigma": 4,
+      "localRatio": 0.0027989305431967452,
+      "accCross": 0.1779908941752418,
+      "thermalCross": 0.19852594721812272
+    },
+    {
+      "sigma": 8,
+      "localRatio": 0.002073407854926445,
+      "accCross": 0.12548233178810442,
+      "thermalCross": 0.04962401650561913
+    },
+    {
+      "sigma": 16,
+      "localRatio": 0.0019173212807136219,
+      "accCross": 0.11150667441474886,
+      "thermalCross": 0.012328230192572112
+    },
+    {
+      "sigma": 32,
+      "localRatio": 0.0018798128435007792,
+      "accCross": 0.10797341424999288,
+      "thermalCross": 0.0030758797335969108
+    }
+  ],
+  "power": [
+    {
+      "p": -0.5,
+      "maxError": 2.220446049250313e-16
+    },
+    {
+      "p": 0,
+      "maxError": 2.220446049250313e-16
+    },
+    {
+      "p": 0.5,
+      "maxError": 2.220446049250313e-16
+    },
+    {
+      "p": 2,
+      "maxError": 2.220446049250313e-16
+    }
+  ],
+  "stationary": {
+    "localRatio": 0.0018674427317079893,
+    "accCross": 0.10679252017258146,
+    "thermalCross": 3.8981718325193755e-17,
+    "causalDelayAcc": 2.466806235022434,
+    "causalDelayThermal": 3.141592653589793
+  }
+}
+~~~
+
+RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for local/cross response calculations and numerical controls; established literature physics. P1 OPEN. A coupling-independent imaginary rapidity period does not select real gaps, and identical local thermal ratios occur in physically distinct causal geometries. Retire local boost detailed balance as a standalone arithmetic-spectrum selector. The acceleration is prescribed and no autonomous mechanism is established; don't repeat this sweep. Request manager assign a distinct exact-certification problem with a genuinely independently generated symmetry or native observable, preferably from an active specialist's concrete claim rather than another generic spectral analogue. Independent audit requested; no substantial discovery notification. Existing schedules, evidence, gates and protected workflows preserved.
