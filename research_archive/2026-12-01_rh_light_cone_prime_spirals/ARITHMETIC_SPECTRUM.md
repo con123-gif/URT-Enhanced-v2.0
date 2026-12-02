@@ -2398,3 +2398,91 @@ if __name__=='__main__':
 Physical prediction: independently calibrated mobile-core oscillator and relative-coordinate trap, weak size and core-coordinate drives, vary internal frequency through the bare breathing frequency. Two peaks with exchanging spectral weights and splitting approximately linear in core-displacement coupling distinguish autonomous reciprocal hybridization from a frozen regulator. At the central parameters predicted resolved peaks are 3.67557 and 3.92687 E0/hbar, not a protected numerical ratio; line separation must exceed linewidth. Separate energy-weighted RMS from low peak position; finite temperature, probe bandwidth, regulator realization, finite basis and anharmonic internal potential limit physical identification. No lab data, no arithmetic-specific discovery. Generic controls reproduce the feature. No user notification.
 
 RESUME HERE / manager handoff: AS20 fulfills P-M15 assignment; status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped first-order hybridization and r-dilation identity; numerical low lines converged at central case, full projected m3 INCONCLUSIVE. P1 OPEN. Do not repeat fixed-core or isolated avoided-crossing sweeps. Next distinct candidate if board permits: use independently generated geometric quantization on a finite noncompact-cusp surrogate or other open-boundary spectral response, but avoid overlap with priority PS13/manager geodesic lanes; a concrete alternative is a repulsive two-particle quantum billiard with deformable boundary, probe boundary force and density response vs matched rigid geometry, test for arithmetic-specific correlations only after independent dynamics and unfolding, distinguish universal level repulsion from zeta-specific effects. Check board before selecting. No schedule or protected-file edits.
+
+
+## AS21 — 2026-12-02 UTC: mobile soft-wall two-boson confinement, force spectral weight versus density
+
+P1 OPEN. Preflight: AGENTS 8db0201d, state 81eb3257, log 1310dd58, protocol ca67d897, continuity 61459cfd, board P-M16 2445f8e9, AS20 lane 92bf206e; P-M16 specifically assigns deformable two-body billiard force and density responses against matched rigid geometry. AS20 already found ordinary core hybridization. This is distinct: independently quantized boundary pressure, exact full force moment and its spatial/internal kinetic decomposition versus low-line density response, not another inverse-square regulator. No geodesic/cusp calculation, no Cathedral gate edits. CI not re-executed for this separate RH note. Standard double-commutator energy-weighted sum rule is established physics (background https://en.wikipedia.org/wiki/Sum_rule_in_quantum_mechanics); no novelty claim for that identity.
+
+Hypothesis: a mobile confining geometry might produce a common protected resonance pattern in independent force and density observables, without arithmetic input. Test a conservative two-identical-boson one-dimensional soft-wall billiard surrogate, not a hard-wall or two-dimensional chaos claim. With x,y in (-3,3), q in (-4.5,4.5), Dirichlet outer boundaries and dimensionless energy E0=hbar^2/(2m ell^2):
+H = -d_x²-d_y²-eta d_q² + eta q² + g exp(-(x-y)^2/(2*.3²)) + K[(|x|-a(q))_+^p+(|y|-a(q))_+^p].
+a(q)=a0+A tanh q+b tanh(2q), a0=1.1, A=.22, b=0, g=2, eta>0, p=4, K=4/.4^p. Boundary mass M=m/eta if q uses ell as reference; physical frequency = gap E0/hbar. K chosen by common potential height at penetration .4; not fitted to zeta or spectra. Positive time-independent Hamiltonian conserves energy and norm, confining in all coordinates in the finite box. Symmetric under exchange and simultaneous particle-space reflection. Restrict to boson/even sector which contains the ground state and all transitions for these probes. Rigid control freezes radius at mobile ground-state mean <a>, leaves independent q oscillator (dark for force/density). Vary eta 1..6, p=2,3,5 and eight random p in [2,5], b in [-.09,.09], A=.22-b. No prime, golden or zeta encoding.
+
+Independent physical probes: density size D=x²+y², boundary generalized force F=-dH/da0=Kp(u^(p-1)+v^(p-1)), u=(|x|-a)_+, v=(|y|-a)_+. F in units E0/ell, D in ell². q-coordinate probe independently identifies wall oscillator. Let m1(B,C)=sum_{n>0}(E_n-E0_ground) Re[<0|B|n><n|C|0>]. Real multiplication observables on finite box satisfy the quadratic-form identity m1(B,C)=<B_x C_x+B_y C_y+eta B_q C_q>; follows by integration by parts or half of the mixed double commutator. For p>=2, F has bounded weak derivatives on this finite box. Thus:
+m1(D,D)=4<D>,
+m1(F,F)=(Kp(p-1))² <u^(2p-4)1_{u>0}+v^(2p-4)1_{v>0}+eta (a')² [u^(p-2)1_{u>0}+v^(p-2)1_{v>0}]²>,
+m1(F,D)=2Kp(p-1)<|x|u^(p-2)1_{u>0}+|y|v^(p-2)1_{v>0}>.
+The internal-coordinate contribution is positive for nonconstant a with positive wall penetration and exactly zero for rigid control. This term is not an additive difference between two distinct ground states; changing mobility also changes the spatial expectation. Mixed force-density moment lacks this internal-coordinate term but is not generally invariant. No claim that the kinetic partition is separately measurable without calibrated ground distribution. This exact identity is for the full response, not low peak fitting.
+
+Executed local Python/NumPy/SciPy sparse second-order finite differences, 27 Hamiltonians, 18 lowest levels in the even bosonic sector each. Full discrete first moment obtained without high-level truncation from (B psi)^T(H-E_ground)(B psi). Exact discrete kinetic identity sum over unordered nearest-neighbor grid links (coefficient 1/h² or eta/d²) times psi_i psi_j(B_i-B_j)², derived using ground eigenvector equation; separate x,y,q contributions checked for F,D,q. Ground residual max 8.4246869685e-12; norm and discrete moment checks passed, local exit 0. No time-domain numerical energy drift test; Hermitian static H guarantees projected unitary dynamics. No hard-wall limit, no full many-body level statistic inferred.
+
+Selected coarse mobile vs rigid data (eta, mobile F m1, internal fraction, rigid F m1, mobile force capture by 17 lines, mobile D capture):
+1,5098.33087,.028843,4792.54978,.02317,.87849
+2,5407.76857,.055430,4897.77323,.10759,.96295
+3,5635.86583,.079989,4934.68538,.12001,.96971
+4,5838.10623,.102906,4953.45551,.13485,.97337
+5,6027.27225,.124411,4964.81071,.13275,.97497
+6,6208.27299,.144676,4972.41627,.14559,.97827.
+The wall contribution grows with eta in this sweep, not a universal monotonic theorem. Rigid internal fraction is zero in all cases. At eta=3, p=2,3,5 controls yield internal fractions .089555,.081902,.079655; force moment 492.14090,1686.74910,16281.50671; force capture .70106,.32707,.04773. Strong dependence of spectral visibility on force-law smoothness. Eight randomized profiles yield internal fractions .065572..105441 and force capture .05925..69221. No arithmetic-specific signature; ordinary geometric hybridization and probe dependence survive generic controls.
+
+Refinement at eta=3, p=4, N,Q=(33,23),(45,31),(57,39):
+mobile first three positive gaps (4.69438,5.66220,6.63872), (4.72266,5.70889,6.69742), (4.73530,5.73009,6.72384).
+mobile F m1 5635.86583,5813.16628,5895.35374; rigid 4934.68538,5089.94434,5162.59166.
+mobile internal fraction .079989,.079832,.079766; force capture .12001,.12118,.12161; density capture .96971,.97026,.97048. Finest density weights of first three lines .04239,.25162,.58299, whereas force weights .00049,.00213,.01642. Thus low-line response is probe dependent: a substantial density peak need not capture the actual boundary force moment. Finest rigid gaps 4.69133,5.96179,6.41986; q excitation near 5.96 is dark under both particle probes; density weights .03378,0,.83884. Finest mobile and rigid mixed moments 51.17058,51.17024 happen to agree closely here, but no equality proven or expected generally. Finest mobile force moment still changes 1.41% from preceding mesh; relative internal partition and low-line fractions more stable. No error bound for continuum or box truncation; finite-size and weak-probe approximation limits remain. Low lines vary with eta and constitutive powers, not a protected common ladder. A finite handful of low gaps is insufficient for statistical prime/RH comparison or unfolded level repulsion.
+
+Reproduction: run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python as21.py. Same executed source:
+~~~python
+import numpy as np
+from scipy.sparse import diags, eye, kron, coo_matrix
+from scipy.sparse.linalg import eigsh
+from scipy.special import expit
+
+def solve(N,Q,eta,p=4,amp=.22,b=0.,g=2.,a0=1.1,k=18,rigid=None):
+    x=np.linspace(-3,3,N+2)[1:-1]; h=x[1]-x[0]
+    q=np.linspace(-4.5,4.5,Q+2)[1:-1]; d=q[1]-q[0]
+    def lap(n,dx):return diags([-np.ones(n-1),2*np.ones(n),-np.ones(n-1)],[-1,0,1],format='csr')/dx**2
+    X,Y,Z=np.meshgrid(x,x,q,indexing='ij'); a=a0+amp*np.tanh(Z)+b*np.tanh(2*Z)
+    if rigid is not None:a=np.full_like(Z,rigid)
+    u=np.maximum(abs(X)-a,0); v=np.maximum(abs(Y)-a,0); K=4/.4**p
+    F=K*p*(u**(p-1)+v**(p-1)); D=X*X+Y*Y
+    W=K*(u**p+v**p)+g*np.exp(-((X-Y)/.3)**2/2)+eta*Z*Z
+    ix,iy,iz=np.indices((N,N,Q)); idx=np.arange(N*N*Q).reshape(N,N,Q)
+    root=np.minimum.reduce([idx,idx[iy,ix,iz],idx[N-1-ix,N-1-iy,iz],idx[N-1-iy,N-1-ix,iz]]).ravel()
+    roots,inv,cnt=np.unique(root,return_inverse=True,return_counts=True)
+    S=coo_matrix((1/np.sqrt(cnt[inv]),(np.arange(len(inv)),inv)),shape=(len(inv),len(roots))).tocsr()
+    tx=kron(kron(lap(N,h),eye(N)),eye(Q),format='csr'); ty=kron(kron(eye(N),lap(N,h)),eye(Q),format='csr'); tq=eta*kron(eye(N*N),lap(Q,d),format='csr')
+    H=(S.T@(tx+ty+tq+diags(W.ravel()))@S).tocsr()
+    e,U=eigsh(H,k=k,which='SA',tol=2e-10,v0=np.ones(H.shape[0])); ix=np.argsort(e);e=e[ix];U=U[:,ix];psi=U[:,0];full=(S@psi).reshape(N,N,Q); prob=full**2; gaps=e[1:]-e[0]
+    assert np.linalg.norm(H@psi-e[0]*psi)<1e-7 and abs(prob.sum()-1)<1e-10
+    def response(A):
+        ar=A.ravel()[roots]; w=gaps*(U[:,1:].T@(ar*psi))**2
+        m1=(ar*psi)@(H@(ar*psi)-e[0]*(ar*psi))
+        parts=[]
+        for axis,scale in enumerate([1/h**2,1/h**2,eta/d**2]):
+            lo=[slice(None)]*3;hi=lo.copy();lo[axis]=slice(0,-1);hi[axis]=slice(1,None);lo=tuple(lo);hi=tuple(hi)
+            parts.append(scale*np.sum(full[lo]*full[hi]*(A[hi]-A[lo])**2))
+        assert abs(sum(parts)-m1)<1e-7*max(1,m1)
+        return np.array(parts),w/m1
+    pf,wf=response(F);pd,wd=response(D);pq,wq=response(Z)
+    ar=F.ravel()[roots]*psi;br=D.ravel()[roots]*psi
+    cross=ar@(H@br-e[0]*br)
+    assert cross>0
+    out=dict(N=N,Q=Q,eta=eta,p=p,amp=amp,b=b,rigid=rigid,a=float(np.sum(prob*a)),force=float(np.sum(prob*F)),F_m1=float(pf.sum()),F_qfrac=float(pf[2]/pf.sum()),D_m1=float(pd.sum()),cross=float(cross),gaps=gaps[:6].tolist(),F_w=wf[:6].tolist(),D_w=wd[:6].tolist(),q_w=wq[:6].tolist(),F_capture=float(wf.sum()),D_capture=float(wd.sum()),res=float(np.linalg.norm(H@psi-e[0]*psi)))
+    assert (rigid is None or pf[2]<1e-20) and pf[2]>=-1e-10
+    return out
+if __name__=='__main__':
+    import json
+    rng=np.random.default_rng(20261202)
+    for eta in [1,2,3,4,5,6]:
+        r=solve(33,23,eta); print(json.dumps(r),flush=True)
+        print(json.dumps(solve(33,23,eta,rigid=r['a'])),flush=True)
+    for p in [2,3,5]: print(json.dumps(solve(33,23,3,p=p)),flush=True)
+    for j in range(8):
+        p=rng.uniform(2,5); b=rng.uniform(-.09,.09); print(json.dumps(solve(33,23,3,p=p,amp=.22-b,b=b)),flush=True)
+    for N,Q in [(45,31),(57,39)]:
+        r=solve(N,Q,3,k=18);print(json.dumps(r),flush=True); print(json.dumps(solve(N,Q,3,k=18,rigid=r['a'])),flush=True)
+~~~
+
+Physical prediction: in calibrated soft confinement with reciprocal mobile wall and two repelling bosons, independently weakly modulate a0 and a quadratic particle potential and measure energy-weighted force and density spectra in the same bandwidth. Predicted at central parameters: within first three positive lines density captures about .877 of full density moment, force only .019 of force moment; the two probes share poles but not spectral weights. The first 17 computed transitions capture .9705 density and .1216 force (actual common upper frequency must be matched using the complete printed spectrum; here count only, not fixed cutoff across geometries). A broadband force measurement and independently measured constitutive shape are required. Missing high-frequency force response can masquerade as a new spectral law; no real apparatus measured. Nonrelativistic two-particle model does not address causal light-cone construction.
+
+RESUME HERE / manager handoff: AS21 fulfills P-M16 assignment, exact scoped moment identities CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, finite-grid numerical result, P1 OPEN. Ordinary local force spectral redistribution rather than arithmetic selection; no discovery warranting notification. Do not repeat AS20/21 bound-state hybridization. Next distinct experiment if board permits: physically open escape-channel threshold with energy-resolved force versus emitted flux, independently calibrated finite-depth potential and barrier; compare Weyl/threshold law against generic/random boundary, do not duplicate PS14 cusp scattering or C22 causal carrier. If no distinct prediction, retire this subroute and take manager assignment. No schedule or protected file edits.
