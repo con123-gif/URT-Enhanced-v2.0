@@ -1207,3 +1207,109 @@ Random E_sample S_M^2=26.375,38.1875,50.1875,63.65625,67.5625 respectively, comp
 Physical protocol: independently calibrate hopping q and r, g_n, B, common carrier and bus detuning. Compare regular bright/dark, independently configurable gaps, and rigid pair modules, measuring port quadrature and left/right power at equal drive and coupling budget. Use N even/odd and finite detuning as controls, not just apparent log slopes. Finite bandwidth, loss, finite depth, coupling phase errors and mechanical backreaction can change the response; static geometry alone does not establish spontaneous selection. This is a scoped analytic falsification of universal dark protection by conservation alone and an independently executable measurement prediction, not a fundamental discovery or decisive general RH-as-physics falsification. No user-facing routine notification; manager can audit this owned note. No prime statistics, zeta modes, or independent critical-line behavior observed.
 
 RESUME HERE: P1 OPEN. Retire passive shared recursive bus as a universal arithmetic generator: its marginal behavior is exactly governed (up to constants) by a controllable geometry sign sum, and local pairing is sufficient but imposed. Next single action, subject to latest manager handoff: test a genuinely autonomous positive-energy resonator/elastic coupling in which pair geometry can move and radiation backreacts, derive a local stability criterion and compare a non-paired equal-energy control; do not merely prescribe another spacing or fit an exponent. If no such selection, record obstruction. Preserve previous research, protected workflows and schedules.
+
+
+## P-Z9 — 2026-12-02: autonomous elastic pair, radiation force and dark-state stability
+
+Preflight: root AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c; research state/log/protocol headers and manager P-M9 board blob 4dc838a31eb7c98e4e7b644fe98684870863676f read. Own P-Z8 blob cf59a081a07a86459d1fd0ff7588131e3bbbc31d read. Manager handoff specifically asks for moving elastic pair with reciprocal radiative backreaction. No old gates/workflows/board/schedules modified. This is a new model experiment, not a new RH equivalent or a claim of novelty in optomechanics. Related existing literature: Facchi et al., https://arxiv.org/abs/1604.01300 (waveguide bound states at resonant separations); Liu et al., https://doi.org/10.1038/s41467-022-30965-6 (optomechanical BIC); these are context only, not sources of the calculation below. No recovered historical physical experiment receipts beyond repo.
+
+### Autonomous action and exact force obstruction
+
+Two mirror-symmetric resonators at +/-d/2 in a bidirectional waveguide, with their center held fixed and separation d mechanically free. In a rotating-wave narrow-band model take dimensionless group velocity 1, positive carrier k0=4, detuning nu in [-W,W], W=1. Use length unit c/W_phys, time unit 1/W_phys, energy unit action scale times W_phys. Parity sectors reduce to a central amplitude a and real coupling v(nu,d)=g w(nu) sin((k0+nu)d/2) (odd), or cos for even; factors from the two directions absorbed into the definition of g. w even, real, normalized integral w^2=2W. Hamiltonian at fixed action N=|a|^2+integral |b|^2:
+ E=P^2/(2m)+K(d-L)^2/2+integral nu|b|^2+2 Re(conj(a) integral v b).
+Hamilton equations i a'=integral v b, i b'=nu b+va, d'=P/m, P'=-K(d-L)-2 Re(conj(a) integral v_d b). E and N exactly conserved (derivative substitution); add Omega0 N with Omega0>W+||v|| to make wave energy positive without changing separation dynamics (global phase rotation only). K>0,m>0. Band-limited rotating-wave approximation, not a proof of microscopic relativistic causality. All parameters independent of arithmetic; no primes or zeta encoded. A symmetry-pure parity sector is invariant, not a spontaneous selection of parity.
+
+At d*=2pi/k0 the odd sector has an exact E_wave=0 fixed-position bound state in the continuum (BIC): a=A=(1+integral v^2/nu^2)^(-1/2), b=-Av/nu. The apparent singularity at 0 is removable for bounded w; v^2 even there so integral v^2/nu=0. But releasing the mechanical coordinate at L=d*,P=0 gives the exact initial force
+
+ F*=A^2 g^2 k0 integral_0^W w(nu)^2 sin(nu d*)/nu dnu > 0
+
+whenever 0<W d*<pi and w has positive measure support. This follows from 2 A^2 integral v v_d/nu and parity; the nu part of k0+nu cancels. Flat profile gives A^2 g^2 k0 Si(Wd*). Thus optical darkness is NOT a mechanical equilibrium even with reciprocal backreaction and no loss. The wave force drives expansion at precisely the frozen cancellation separation. An equilibrium with that wave state is possible by independently balancing the spring, L=d*-F*/K, but this is not an untuned universal selection. This conclusion concerns the specified state, not all possible BICs or other geometry dynamics. No claim that dissipation or external driving is necessary for all autonomous pairing.
+
+### Linear stability diagnostic at compensated equilibrium
+
+For real normalized vector psi=(A,b), let H be the fixed-separation self-adjoint wave matrix/operator (central diagonal zero, bath diagonal nu, cross v); H psi=0. Set c=H_d psi and K_eff=K+<psi,H_dd psi>. Linear perturbation delta psi=x+i y obeys x'=Hy, y'=-Hx-c delta d, m delta d''=-K_eff delta d-2<c,x>. Norm tangent condition <psi,x>=0 preserved. For real growth lambda>0 the exact scalar dispersion test is
+ D(lambda)=m lambda^2+K_eff-2<c,H(lambda^2+H^2)^(-1)c>.
+A positive real root yields an exponentially growing tangent mode by x=-H(lambda^2+H^2)^(-1)c delta d and y=-(Hx+c delta d)/lambda. For a continuum resolvent write z=i lambda, r=(z-nu)^(-1), c=(c0,c_b); D=m lambda^2+K_eff+2 Re[ integral c_b^2 r + (c0+integral v c_b r)^2/(z-integral v^2 r)]. This criterion is exact even for a continuum at lambda>0; numerical signs below are not interval-certified. Absence of a positive real root would not exclude complex instabilities. No energetic minimum proof: the wave Hessian has both positive and negative detuning modes at fixed norm. Finite eigenvalues close to zero may be phase-null numerical error.
+
+### Executed experiment (local Python; no hardware/CI claim)
+
+44 time integrations (32 combinations, 6 stiffness controls, 6 coarse/fine repeated cases); 72 finite linearized spectra (4 profiles x 2 g x 3 K x 3 bath sizes); 9 scalar dispersion scans at five positive lambda each. Time integrations DOP853 with midpoint detuning quadrature, finite periodic envelope recurrence time 2pi/dnu much larger than T=70; initial bound packet, bare odd and even excitations (bare pair exactly equal initial energy and action), compensated bound packet. All integration success/norm/energy/tuned stationary checks passed. First low-N flat force quadrature check used an overly strict fixed 1e-5 tolerance and failed before low-resolution eigensolves; replaced with .4/N^2 convergence allowance for midpoint quadrature, and reran eigen sweep successfully. Not a fitted model coefficient. For smooth, g=.24, K=.6, free BIC d range 1.283685..2.265792, final central action .089292, far-field action .8866245 (initial .0000419); bare odd final .0926604, far .8898692; equal-energy bare even final approximately zero, far .9999999. Compensated BIC remains exactly stationary with central action .9352787. For K=2 same g smooth free BIC central action .3230574, far .6337769. For flat g=.24 K=.6 free BIC central .0019183, far .9957699; power-law profile .0004355,.9983902; seeded symmetric random envelope .1580606,.8151959. For smooth g=.12 K=.6 free BIC central .577643, far .3836839. Thus relative response depends on stiffness, strength and bath, not a common critical value. No permanent relaxation inference. Far action measured with discrete Fourier transform of bath coefficients outside |x|>12, total traveling-envelope action proxy, not physical calorimetry (random spectral control has spatially nonlocal coupling). For smooth g=.24 K=.6 refining N=192 to 384 and tolerance 2e-9 to 2e-10 yields max full time-series discrepancies across three free initializations <1.36e-8 for d, <3.47e-9 for port, <2.06e-6 for far action. Maximum sampled absolute action or rotating energy drift across all primary runs <1e-8 (power case max 9.9621e-9).
+
+Compensated BIC linearization at g=.24,K=.2,m=1, even envelope flat: positive real growth .05288374,.05285109,.05284351 for N=64,128,256. Smooth: .111968112,.111968132,.111968134. Random: .11755413,.11117207,.11873084 (different realization per resolution, not convergence). Power-law: max real part <=2.58e-8 (no resolved growth). Other 20 profile/g/K combinations (including stronger springs) show no max real part >3e-8 at those resolutions; not proof of stability. For smooth g=.24,K=.2 scalar D at lambda=.05 and .15, N=2048, respectively -.0611832498632 and +.0361203620421; N=512 agrees within 6e-12. Flat D at .05 and .1: -.00175104964,+.03032110508. Power D at .05 and .1: +.04510056345,+.06251170245. Hence continuum instability is strongly indicated for smooth and flat, not a rigorous continuum numerical enclosure. Positive real eigenvalues in finite discretization, not a nonlinear escape theorem. Most important exact result is nonzero force at free dark spacing.
+
+Reproduction (same executed formulas and loops; compact output; run with OPENBLAS_NUM_THREADS=1):
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.special import sici
+from scipy.linalg import eigvals
+W=1.;k0=4.;d0=2*np.pi/k0;mass=1.
+def model(N,g,profile,seed=12):
+ nu=(np.arange(N)+.5)*2*W/N-W;dk=2*W/N;k=k0+nu
+ if profile=='flat':w=np.ones(N)
+ elif profile=='smooth':w=np.cos(np.pi*nu/(2*W))
+ elif profile=='random':
+  a=np.random.default_rng(seed).uniform(.5,1.5,N//2);w=np.r_[a,a[::-1]]*np.cos(np.pi*nu/(2*W))
+ elif profile=='power':w=(abs(nu)/W)**.5
+ else:raise ValueError(profile)
+ w=w/np.sqrt(np.mean(w*w));fac=g*np.sqrt(dk)*w
+ def v(d,par):
+  t=k*d/2
+  return (fac*np.sin(t),fac*k/2*np.cos(t)) if par=='odd' else (fac*np.cos(t),-fac*k/2*np.sin(t))
+ V,Vp=v(d0,'odd');a=1/np.sqrt(1+np.sum((V/nu)**2));b=-V*a/nu
+ F=2*a*a*np.sum(V*Vp/nu)
+ assert abs(np.dot(V,b))<1e-12 and F>0
+ if profile=='flat':assert abs(F/(a*a*g*g*k0*sici(W*d0)[0])-1)<.4/N**2
+ return nu,v,a,b,F
+def run(N,g,K,profile,kind,T=70,rtol=2e-9):
+ nu,v,a,b,F=model(N,g,profile);L=d0;par='odd'
+ if kind in ('bareodd','bareeven'):
+  a=1.;b=np.zeros(N);par='odd' if kind=='bareodd' else 'even'
+ if kind=='tuned':L=d0-F/K
+ y=np.r_[complex(a),b.astype(complex),d0+0j,0j]
+ def rhs(t,y):
+  a=y[0];b=y[1:-2];d=y[-2].real;p=y[-1].real;V,Vp=v(d,par)
+  return np.r_[-1j*np.dot(V,b),-1j*(nu*b+V*a),p/mass,-K*(d-L)-2*np.real(np.conj(a)*np.dot(Vp,b))]
+ def obs(y):
+  a=y[0];b=y[1:-2];d=y[-2].real;p=y[-1].real;V,_=v(d,par)
+  norm=abs(a)**2+np.vdot(b,b).real
+  H=p*p/(2*mass)+K/2*(d-L)**2+np.dot(nu,abs(b)**2)+2*np.real(np.conj(a)*np.dot(V,b))
+  x=2*np.pi*np.fft.fftfreq(N,d=2*W/N);wave=np.fft.fft(b,norm='ortho');far=np.sum(abs(wave[abs(x)>12])**2)
+  return norm,H,d,abs(a)**2,far
+ ts=np.linspace(0,T,281);sol=solve_ivp(rhs,(0,T),y,t_eval=ts,method='DOP853',rtol=rtol,atol=rtol/20,max_step=.5)
+ assert sol.success
+ o=np.array([obs(z) for z in sol.y.T]);err=np.max(abs(o[:,:2]-o[0,:2]),axis=0);assert max(err)<2e-7
+ if kind=='tuned':assert np.max(abs(o[:,2]-d0))<1e-7 and np.max(abs(o[:,3]-o[0,3]))<1e-7
+ if kind=='bic':assert abs(rhs(0,y)[-1].real-F)<1e-12
+ if kind.startswith('bare'):assert abs(o[0,1])<1e-12
+ print(N,g,K,profile,kind,F,o[:,2].min(),o[:,2].max(),o[-1,3],o[[0,-1],4],err)
+ return o
+profiles=['flat','smooth','power','random'];kinds=['bic','bareodd','bareeven']
+for p in profiles:
+ for g in [.12,.24]:
+  for kind in kinds+['tuned']:run(192,g,.6,p,kind)
+for K in [.2,2.]:
+ for kind in kinds:run(192,.24,K,'smooth',kind)
+for kind in kinds:
+ a=run(192,.24,.6,'smooth',kind);b=run(384,.24,.6,'smooth',kind,rtol=2e-10)
+ print('refinement',kind,np.max(abs(a-b),axis=0))
+for p in profiles:
+ for g in [.12,.24]:
+  for K in [.2,.6,2.]:
+   for N in [64,128,256]:
+    nu,v,a,b,F=model(N,g,p);V,Vp=v(d0,'odd');k=k0+nu;Vpp=-(k/2)**2*V
+    n=N+1;H=np.zeros((n,n));H[0,1:]=H[1:,0]=V;H[1:,1:]=np.diag(nu);c=np.r_[np.dot(Vp,b),Vp*a];Keff=K+2*a*np.dot(Vpp,b)
+    M=np.zeros((2*n+2,2*n+2));M[:n,n:2*n]=H;M[n:2*n,:n]=-H;M[n:2*n,-2]=-c;M[-2,-1]=1/mass;M[-1,:n]=-2*c;M[-1,-2]=-Keff
+    e=eigvals(M);idx=np.argmax(e.real);print(p,g,K,N,Keff,e[idx])
+for p in ['flat','smooth','power']:
+ for N in [128,512,2048]:
+  nu,v,a,b,F=model(N,.24,p);V,Vp=v(d0,'odd');c0=np.dot(Vp,b);c=a*Vp;Keff=.2+2*a*np.dot(-(k0+nu)**2/4*V,b)
+  def D(l):
+   z=1j*l;r=1/(z-nu);C=np.dot(c*c,r)+(c0+np.dot(V*c,r))**2/(z-np.dot(V*V,r));return l*l+Keff+2*C.real
+  print(p,N,[D(l) for l in [.025,.05,.1,.15,.3]])
+~~~
+
+Physical discriminator: prepare antisymmetric dressed pair at fixed resonant separation, measure initial acceleration immediately after mechanical release while sweeping independently calibrated wave action and mechanical stiffness. Compare spring compensation and equal-action bare bright excitation. Predicted initial force scales linearly with action and is positive in the stated bandwidth range; actual experimental coupling profile and dispersion must be independently calibrated, and the RWA and symmetric center constraint checked. Measure outgoing field action and mechanical work simultaneously. This rules out a particular inference from static darkness to autonomous equilibrium; it does not rule out all mechanical self-organization or RH as physics. No prime statistics, independent zeta modes, or universal critical line. Independent audit pending; no routine user notification.
+
+RESUME HERE: P1 OPEN. Passive geometry and this freely released symmetric elastic pair are not sufficient to generate universal dark selection. Subject to manager handoff, next single task: test whether a nonlinear elastic array can dynamically recover a dark separation across independently varied initial action and rest length, including bright parity perturbations and finite-band radiation; use exact force condition as a falsification criterion, not an imposed target. If no nontrivial robust selection, retire this mechanism and follow manager's next distinct lane. Preserve prior evidence.
