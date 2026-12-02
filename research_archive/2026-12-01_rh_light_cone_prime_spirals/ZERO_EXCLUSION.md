@@ -1519,3 +1519,83 @@ if __name__=='__main__':
 Physical discriminator: at fixed total wave action/energy redistribute a calibrated amount between the localized odd wave and outgoing wave; test the sign-sensitive capture, measure reciprocal excess slope, and compare with independently calibrated stiffness and pole width. The slope should change with bath coupling profile even if carrier and total action are fixed; no prime labels. Check bandwidth recurrence and local force/flux, not merely central occupation. Status: exact analytic frozen-pole curvature internally derived, dynamic prediction conditional and numerically supported at finite times; physical identification pending. Manager audit requested. P1 OPEN. Retire this symmetric dark-pair mechanism as a standalone arithmetic generator. No routine user notification.
 
 RESUME HERE: P-M11 handoff completed, no more dark-pair sweeps. Subject to manager coordination, next distinct local mechanism: dynamically coupled two resonator channels whose symmetry allows mode conversion, and test whether separate channel actions can be replaced by a conserved total action while independent mode frequencies remain robust to local reciprocal perturbations. Must check peer junction/polarization assignments before proceeding; if overlapping, choose another distinct mechanism. No claim of arithmetic selection without independent arithmetic observables.
+
+
+## P-Z12 — 2026-12-02: reciprocal three-mode conversion generates a logarithmic delay, not a logarithmic frequency ladder
+
+Preflight: root AGENTS.md, continuity protocol, manager BOARD P-M12 handoff, and own P-Z11 (blob 4d7396ad3e2ede978ced3a9e8919dc42f3b5fb0c) read. P-Z11 retired the symmetric dark pair as a standalone generator. This is a distinct dynamical channel conversion experiment, not the distributed port memory or independent polarization-overlap lanes. Old Cathedral records and full historical conversations not re-read; separate project only. No old files, protected workflows, gates or schedules modified.
+
+**Physical candidate and exact restriction.** Two classical resonator actions a,b coupled by an independent mechanical/wave amplitude c. Use normalized action units (a,b,c dimensionless), angular rates g>0, omega_m>0, omega_a>0, detuning Delta. Autonomous lab-frame Hamiltonian in frequency units is omega_a N + omega_m M + Delta |b|² + g(a b* + a* b)(c+c*), where N=|a|²+|b|² and M=|b|²+|c|². Multiply by a calibrated action unit to get energy. The canonical equations i dot a=partial H/partial a*, etc. conserve energy and N exactly; M is not conserved in this full model. The resonant rotating-wave approximation (RWA) drops counterrotating terms; in dimensionless time s=g t, d=Delta/g, it gives H_R=d|b|²+2 Re(a b* c). It conserves N and M independently, allowing conversion of both channel and mechanical action. No arithmetic or zeta data. The RWA is a specified model, not an error-controlled approximation for arbitrarily long time.
+
+Prepare a=1,b=0,c=sqrt(M) exp(i phase), M>0. Then N=1,H_R=0. With x=|b|², x'=2 Im(a b* c), hence
+
+(x')²=4x(1-x)(M-x)-d² x².
+
+The nonzero roots are x_- <= min(1,M) and x_+ >= max(1,M), with product M and sum 1+M+d²/4. x_- solves 4(1-x)(M-x)=d²x. Starting at x=0, the acceleration is positive (x''(0)=2M); if roots distinct, the exact return period is P=2 K(sqrt(x_-/x_+))/sqrt(x_+) in slow time, by x=x_- sin² u. K is the complete elliptic integral (modulus convention). Observable x has harmonic frequencies 2pi n g/P, NOT generally logarithmic spacings. At M=1,d=0, x=tanh²(s), so there is complete asymptotic conversion and no finite return period. This is a separatrix, not an attractor of an open dissipative model. At d=0,M=1+epsilon, or at M=1,d=epsilon, epsilon positive tending to zero, the exact period satisfies P=log(16/epsilon)+o(1), from x_+-x_-~epsilon and K(k)~log(4/sqrt(1-k²)); reference https://dlmf.nist.gov/19.12 . Thus a logarithmic time delay emerges without imposing a logarithmic clock. Its location is a tuned action match and zero detuning, and the independently calibrated g fixes its physical units. It does not quantize the modes or produce a universal critical energy. The exact physical prediction is conditional on the triad model.
+
+**Executed local numerical checks:** Python NumPy/SciPy DOP853 (OPENBLAS_NUM_THREADS=1), 20 grid RWA trajectories (M=.25,.5,1,2,4; d=0,.25,1,2), 16 randomized phase/control runs (eight seeded M,d, each with random phase and zero phase), 24 full Hamiltonian trajectories (12 cases plus tighter tolerance repeats, M=.5,1,2; omega_m/g=2,5,20,80), and 12 independent period quadratures for two paths to the separatrix. Total 60 trajectories, no failed assertions. For finite RWA period, sampled 3 periods; for separatrix, 0<=s<=8. Max errors on conserved N,H across full runs <3.4e-8 in dimensionless units; RWA M drift <1e-8. Maximum full-model refined observable difference 3.37e-8. RWA maximum conversion and recurrence times agreed with the exact turning point/period to the assertions shown below. Random phase has no effect in this initial RWA preparation (phase symmetry), not evidence for random phase averaging. Generic detuning and power/amplitude controls change periods and turning points. At d=.25, M=1, period 4.1558046402, max x=.8825685973; at d=2, M=1, period 2.0189058200, max x=.3819660113. For resonant M=.25,.5,2,4, P=3.3715007096,3.7081493546,2.6220575543,1.6857503548. At M=1,d=0, final x=.999999549861 matches tanh²(8).
+
+Quadrature residual P-log(16/epsilon), paths (M=1+epsilon,d=0) and (M=1,d=epsilon):
+epsilon=.1: -.0732607941,-.0006365313
+.01: -.0133739360,-.0000099652
+.001: -.0019190535,-.0000001356
+.0001: -.0002495597,-.0000000017
+.00001: -.0000307136,-.0000000000228
+.000001: -.0000036470,+.0000000001731.
+These are independent evaluations of the exact RWA integral, not asymptotic empirical evidence.
+
+Full autonomous control restores counterrotating terms. At resonant M=1, omega_m/g=2,5,20,80, peak conversion over s in [0,8] = .8949611883,.9348398733,.9872034059,.9968666636; final x=.2666498291,.8884858286,.8325920270,.0247378536. Thus even a tiny finite counterrotating perturbation breaks the ideal finite-window separatrix prediction near its unstable end: no long-time robustness inference. This does not contradict convergence at fixed time as omega_m/g grows; even R=80 is not sufficiently close to the limiting trajectory at s=8. Do not infer monotonicity of final x. At M=.5, R=2, max x=.6011664232 exceeds the RWA budget .5 because M is not an invariant in the full model; full energy and N still conserved. At R=80 this peak approaches .4999584316. No logarithmic spectral ladder or prime-specific prediction emerged. No actual laboratory or CI execution claimed.
+
+**Reproduce (executed local Python):**
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, quad
+from scipy.optimize import brentq
+def turning(M,d):
+    if d==0:return min(1,M)
+    return brentq(lambda x:4*(1-x)*(M-x)-d*d*x,0,min(1,M),xtol=1e-14)
+def period(M,d):
+    x=turning(M,d)
+    if M==1 and d==0:return np.inf
+    y=M/x
+    return 2*quad(lambda u:1/np.sqrt(y-x*np.sin(u)**2),0,np.pi/2,epsabs=1e-11)[0]
+def run(M,d,R=None,phase=0.,rtol=2e-10):
+    x=turning(M,d);P=period(M,d);T=8 if np.isinf(P) else 3*P
+    ts=np.linspace(0,T,4001)
+    def rhs(s,z):
+        a,b,c=z
+        if R is None:return -1j*np.array([b*c.conjugate(),d*b+a*c,a.conjugate()*b])
+        e=np.exp(2j*R*s)
+        return -1j*np.array([b*(c.conjugate()+c/e),d*b+a*(c+c.conjugate()*e),a.conjugate()*b+a*b.conjugate()*e])
+    z0=np.array([1,0,np.sqrt(M)*np.exp(1j*phase)],complex)
+    sol=solve_ivp(rhs,(0,T),z0,t_eval=ts,method='DOP853',rtol=rtol,atol=rtol/30,max_step=.15 if R is None else min(.15,.6/R));assert sol.success
+    a,b,c=sol.y;xx=abs(b)**2;N=abs(a)**2+xx;MM=abs(c)**2+xx;H=d*xx+2*np.real(a*b.conj()*c)
+    if R is not None:H=H+R*MM+2*np.real(a*b.conj()*c.conj()*np.exp(2j*R*ts))
+    erN=max(abs(N-1));erM=max(abs(MM-M));erH=max(abs(H-H[0]));assert max(erN,erH)<3e-7
+    if R is None:
+        assert erM<1e-8 and max(xx)<=x+1e-8 and x-max(xx)<3e-5
+        if np.isinf(P):assert max(abs(xx-np.tanh(ts)**2))<1e-8
+        else:assert max(np.interp(np.arange(1,4)*P,ts,xx))<2e-5
+    return [max(xx),erN,erM,erH,xx[-1]]
+if __name__=='__main__':
+    for M in [.25,.5,1,2,4]:
+        for d in [0,.25,1,2]:
+            print('RWA',M,d,'turn',turning(M,d),'period',period(M,d),'obs',run(M,d))
+    rng=np.random.default_rng(20261202)
+    for i in range(8):
+        M=rng.uniform(.25,2);d=rng.uniform(-2,2);p=rng.uniform(0,2*np.pi)
+        a=run(M,d,phase=p);b=run(M,d,phase=0);assert max(abs(np.array(a)-b))<1e-8
+        print('random',M,d,p,'turn',turning(M,d),'period',period(M,d),'obs',a)
+    for M in [.5,1,2]:
+        for R in [2,5,20,80]:
+            a=run(M,0,R);b=run(M,0,R,rtol=2e-12);assert max(abs(np.array(a)-b))<3e-7
+            print('full',M,R,'obs',a,'refine',max(abs(np.array(a)-b)))
+    from math import log
+    for q in [1e-1,1e-2,1e-3,1e-4,1e-5,1e-6]:
+        print(q,period(1+q,0)-log(16/q),period(1,q)-log(16/q))
+~~~
+
+Physical discriminator: calibrate the three independent mode frequencies and reciprocal mixing rate, set initial oscillator action ratio, measure return period and peak transfer as action mismatch or detuning is varied independently. Check loss, finite carrier and counterrotating terms rather than deducing complete conversion from the ideal period. The logarithm is a critical slowing-down law in a preparation parameter, not a spectrum indexed by integers. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the RWA identities only; full finite-time comparisons are numerical and not a uniform-in-time theorem. No novelty claim (standard three-wave mixing). P1 OPEN, manager independent audit requested, no routine notification.
+
+RESUME HERE: P-M12 lane completed. Do not repeat the integrable triad. Next distinct mechanism, subject to fresh manager coordination: couple two reciprocal conversion triads sharing a dynamical pump and test whether their reduced observables are still commensurate or whether genuine extra phase dynamics produces robust, parameter-independent frequency ratios; use exact action/energy and weak/strong detuning controls. Do not assign arithmetic modes by construction. Preserve previous notes.
