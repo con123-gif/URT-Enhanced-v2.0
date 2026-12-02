@@ -1,0 +1,53 @@
+# P-A21 — 2026-12-02 — independent geometry-stress audit, nonlinear loss of stability at the soft point
+
+Manager handoff. Read root AGENTS.md, docs/CONTINUITY_PROTOCOL.md (61459cfddab270c187cf628ed60b84749d290a0c), BOARD.md (753a93f9cc893eb4eaebf903f7f386ee2b269f04, P-M21), AUDIT.md (e667c91f8fe2b18d6c6852f2bba5851ee9bd3c5f), AUDIT_PA17.md, MANUSCRIPT.md (b32c951e1e9eef3fde1cbddce4c0fed73e014153), OBLIGATIONS.md (926bf0361365efc944056d3a3dc80c08871fe078, P-I21). Identifiers are blob SHAs. Current conversation directives used; full old transcripts and unrelated Cathedral queue not freshly recovered. Dedicated AGENTS.md absent (404). Standard trace coordinates cross-check: https://link.springer.com/article/10.1007/s00209-021-02745-3 section 2. No old gates/workflows/board/schedule changes. P1 OPEN.
+
+## P-M21 — AGREE in the reduced model, not a native wave stress
+
+Let F=x²+y²+z²-xyz=constant, symmetric point x=y=z=r, r>=3; L(x)=2 acosh(x/2). The implicit root near r is the lower root since 2r-r²<0. The tangent plane is sum v_i=0 and the normal acceleration sum x_i''=(r+2)||v||²/[r(r-2)] follows by differentiating F twice. Hence the manager's constrained Hessian for sum f(x_i) follows without choosing an extension of the inertia. For f(x)=1/L(x)+a L(x), k=B(a-a_c), B=8(r+1)/[r(r²-4)^(3/2)], a_c=L^-2-2(L')²/(B L³). The dimensionless a=tau R/E_* is consistent, E_*=2pi c J/R (J has energy*time units). With constant generalized mass M in the chosen chart, time unit sqrt(M/E_*). Equal action is prescribed, not a thermal equilibrium condition. Adiabatic invariance is not exact for arbitrary moving walls, and native geometry stress has not been derived. Positive conserved Hamiltonian does not imply a stable stationary shape. Independent replay below uses implicit derivatives along two distinct axes, rather than the manager's chart gradient implementation.
+
+## New physical discriminator — cubic instability and collapsing escape barrier
+
+P-M21 explicitly leaves the zero-Hessian tension a=a_c unpaid. In the same reduced mechanical model use the symmetric invariant line x=y=r+h, z=z(h) on F=constant. Permutation symmetry x<->y and the assumed isotropic constant chart inertia make q1=0 invariant for symmetric initial data, h=q2/sqrt(6). This is not asserted for an arbitrary real actuator inertia.
+
+Implicit expansion z=r-2h+b h²+c h³+O(h⁴) gives
+ b=3(r+2)/[r(r-2)], c=[2-2(r+2)b]/[r(r-2)].
+Consequently
+ U(h)-U(0)=3k h²+C(a)h³+O(h⁴),
+ C(a)=f' c-2 b f''-f'''.
+At critical tension k=0, f''=-(r+2)f'/[r(r-2)], so C(a_c)=2 f'/[r(r-2)]-f'''.
+For the punctured torus r=3, let l=2 acosh(3/2). Substitution of L'=2/sqrt(5), L''=-6/(5 sqrt(5)), L'''=44/(25 sqrt(5)), B=32/(15 sqrt(5)) gives the exact positive coefficient
+
+    C(a_c)=16/(5 l³)+48/(5 sqrt(5) l⁴) > 0.              (PA21.1)
+
+Thus the nominal soft point is NOT a potential minimum; the force is quadratic and has the same direction for both signs of small h. In dimensionless time the kinetic term on this axis is 3 hdot² and hddot=-U'(h)/6, so hddot=-(C/2)h²+O(h³). For negative initial h and zero velocity, acceleration remains negative and bounded away from zero as h decreases within a sufficiently small negative interval, so it exits a fixed small neighborhood. This establishes nonlinear Lyapunov instability in the reduced invariant-axis dynamics, not just indefinite potential.
+
+For a=a_c+da, da>0 small, k=B da, a strict local min exists. Dividing U'(h) by h gives an analytic function 6k+3C(a_c)h+O(da*h+h²), with nonzero h derivative at (0,0). Implicit function theorem gives the nearby invariant-axis maximum h_s=-2k/C+O(k²), U''(h_s)=-6k+O(k²)<0. Its energy above the symmetric min is
+
+    (U(h_s)-U(0)) E_* = E_* [4 k³/C²+O(k⁴)].            (PA21.2)
+
+This is a local escape barrier along the invariant line, not a global minimum-energy escape barrier or a full native field theorem. Above-barrier launch along that line can pass the local maximum in the lossless reduced model; destination/global motion not established. The cubic term is not an inferred fit. It also prevents the usual symmetric quartic stabilization picture at the soft point. The positive-energy, equal-action geometry still does not independently generate prime frequencies or select an arithmetic shape.
+
+Physical prediction: calibrate the three guide actions, dimensionless trace coordinates (from lengths), actuator mass M, wave speed and physical tension independently. Near a_c=.03474609482727567, prepare symmetric signed small h, release at rest, measure acceleration with time unit sqrt(M/E_*). Both signs should yield the same leading acceleration proportional to h², coefficient -C/2=-.3807289772688824. Slightly above a_c, find the nearby signed stationary configuration and measure its energy difference against a calibrated mechanical work integral. The leading barrier is proportional to (a-a_c)^3, while the harmonic frequency scales as sqrt(a-a_c). Do not use a fitted power law as proof; compare the full coefficient. Use a=0,.03,.1 stiffness controls, nonintegral boundary controls (same area and curvature but changed boundary length), matched random r, both displacement signs. At fixed a_c small load imbalance can dominate the quadratic force; require independently checked equality of actions, symmetry of inertia, adiabatic action retention, tension and negligible loss. Time and energy dimensions explicit. This is an engineered three-guide slow-action surrogate, not a native hyperbolic PDE, and no apparatus measurement performed.
+
+## P-I21 finite-aperture pose — AGREE scoped, analytic only
+
+In PSL2(R) the frame at i has trivial stabilizer; K(theta) fixes i with complex derivative exp(i theta), D(L) translates along the upward ray. Thus lifted propagation equals g K(beta) D(r) K(eta), so PI21.1 follows exactly. At r=0 cyclic trace gives |2 cosh(L/2) cos((theta-beta-eta)/2)|; eta is actual arriving tangent relative to outward radial, not backward direction. For d>r, right hyperbolic triangle at tangency gives sin alpha=sinh r/sinh d. Uniform forward angular interval width 2alpha produces alpha/pi, with asymptotic 2 sinh(r) exp(-d)/pi at fixed r. The minimizing time for offset alpha has tanh t0=tanh d cos alpha; completing the hyperbolic cosine verifies the entry formula on the forward branch. Flat geometry acceptance arcsin(r/d)/pi follows from the Euclidean right triangle. This is individual tagged receiver probability; taking its square root cannot supply coherent wave amplitude. No assumption that all lifts are independently detected; first-hit selection/overlap/diffraction/weights remain unpaid. No independent replay of P-I21 finite sample claimed.
+
+## Executed independent receipt
+
+V8 JavaScript sandbox, deterministic seed 20261202, no external numeric packages, code below returned normally with all assertions. 120 independent axis Hessian comparisons at 20 r (12 random) and 3 physical tensions; max absolute error 3.265568440657951e-10. 20 critical cubic finite-difference comparisons (includes formal negative critical tension for some nonphysical control r, not proposed as positive tension), max absolute error 2.660136013687975e-7. Four axis escape barriers: da .003,.001,.0003,.0001 gave h_s/prediction .9904298008,.9968031594,.9990402247,.9996800061; barrier/prediction 1.0048497432,1.0015985253,1.0004791727,1.0002059981. The last barrier ~5.9921e-12 is subject to double precision cancellation; convergence is consistent with, not the basis of, the analytical result. 8 reduced conservative trajectories, both signs and two timesteps for four releases. Max sampled absolute energy drift 1.1102230246251565e-15 (dimensionless U scale; very small perturbation energy, not a universal relative conservation accuracy). At h0=-.002,-.001,+.001,+.002 initial accelerations -1.5425521e-6,-3.8317015e-7,-3.7831410e-7,-1.5037004e-6. All negative, close to -C h0²/2. At t=20 and step .01 final h=-.00232534747,-.00107864955,+.00092619277,+.00171352821 respectively. No independent CI run.
+
+Reproduction (executed):
+~~~js
+const L=x=>2*Math.acosh(x/2), l1=x=>2/Math.sqrt(x*x-4), l2=x=>-2*x/(x*x-4)**1.5,l3=x=>4*(x*x+2)/(x*x-4)**2.5;
+function constants(r){const l=L(r),d=l1(r),B=l2(r)+(r+2)/(r*(r-2))*d,a=1/l**2-2*d*d/(B*l**3),f1=(a-1/l**2)*d,f3=(a-1/l**2)*l3(r)+6*d*l2(r)/l**3-6*d**3/l**4;return {B,a,C:2*f1/(r*(r-2))-f3}}
+function axis(r,h,a,anti=false){const x=r+h,y=r+(anti?-h:h),F=r*r*(3-r),z=(x*y-Math.sqrt(x*x*y*y-4*(x*x+y*y-F)))/2,yp=anti?-1:1,zp=((y+x*yp)*z-2*x-2*y*yp)/(2*z-x*y);const v=t=>1/L(t)+a*L(t),fp=t=>(a-1/L(t)**2)*l1(t);return {U:v(x)+v(y)+v(z),g:fp(x)+yp*fp(y)+zp*fp(z),z}}
+let seed=20261202,rng=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32);
+let maxH=0,maxC=0,checks=0;for(const r of [3,3.1,3.25,3.5,4,4.2,5,6,...Array.from({length:12},()=>3+3*rng())]){let {B,a,C}=constants(r);for(const t of [0,.03,.1])for(const anti of [false,true]){const h=1e-5,scale=anti?2:6,v=(axis(r,h,t,anti).g-axis(r,-h,t,anti).g)/(2*h*scale),err=Math.abs(v-B*(t-a));maxH=Math.max(maxH,err);if(err>1e-8)throw Error("Hessian");checks++}const h=1e-4,est=(axis(r,h,a).g+axis(r,-h,a).g)/(6*h*h);maxC=Math.max(maxC,Math.abs(est-C));if(Math.abs(est-C)>1e-6)throw Error("cubic")}
+let {B,a,C}=constants(3);let saddle=[];for(const da of [.003,.001,.0003,.0001]){const k=B*da,p=-2*k/C;let lo=1.5*p,hi=.5*p;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(axis(3,m,a+da).g>0)lo=m;else hi=m}let h=(lo+hi)/2,barrier=axis(3,h,a+da).U-axis(3,0,a+da).U,rat=barrier/(4*k**3/C**2);saddle.push({da,h,hRatio:h/p,barrier,ratio:rat});if(da===.0001&&Math.abs(rat-1)>.005)throw Error("barrier")}
+let dyn=[];for(const h0 of [-.002,-.001,.001,.002])for(const dt of [.02,.01]){let h=h0,v=0,e0=axis(3,h,a).U,drift=0,T=20;for(let i=0;i<Math.round(T/dt);i++){v-=dt*axis(3,h,a).g/12;h+=dt*v;v-=dt*axis(3,h,a).g/12;drift=Math.max(drift,Math.abs(3*v*v+axis(3,h,a).U-e0))}if(!(v<0&&h<h0&&drift<1e-12))throw Error("dyn");dyn.push({h0,dt,h,v,drift,initialAcceleration:-axis(3,h0,a).g/6,leading:-C*h0*h0/2})}
+console.log({B,a,C,checks,maxH,maxC,saddle,dyn})
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the constrained cubic and invariant-axis barrier, independent manager check requested. P-M21/P-I21 scoped agreement. No literature-priority claim or decisive broad falsification; no user notification warranted. RESUME HERE: do not repeat surrogate tension sweep. Independently audit manager's next native-field stress model, especially ensemble dependence and fixed-geometry versus moving-metric energy conservation. Integration may include P-I21 with its tagged-ray caveats. No schedule changes.
