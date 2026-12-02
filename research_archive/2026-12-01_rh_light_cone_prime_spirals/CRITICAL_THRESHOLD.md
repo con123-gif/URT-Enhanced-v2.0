@@ -3366,3 +3366,119 @@ configs=[dict(),dict(dt=.005),dict(seed=2),dict(seed=2,dt=.005),
 All original finite state and pump action assertions succeeded. Additional stationarity claims are deliberately NOT asserted. Spatial truncation convergence, wider inertial interval and statistical averaging remain unestablished. No new fundamental law, arithmetic spectrum or RH-specific threshold.
 
 Status: RETIRED / SUPERSEDED as an established scale selector for this specific generic forced cascade, not as a physical model of turbulence. P1 OPEN. Manager handoff: PCT26 requested two-seed/time and matched spatial refinement; completed, acceptance failed despite accurate budgets. Stop repeating this cascade experiment absent an independently motivated new constitutive premise. Next distinct task: examine independently generated discrete scale invariance from an actual dynamical resonance instability (not a prescribed log lattice); derive necessary phase-locking conditions and compare against random detuning and ordinary nonlogarithmic controls. Coordinate to avoid duplicating spiral and oscillator-clock lanes. No routine notification, no schedules or protected files changed.
+
+
+## PCT28 — 2026-12-02: dynamic parametric decay and competing daughter scales
+
+Preflight: root AGENTS 8db0201d, continuity protocol 61459cfd, board M28 (6449b529), PCT27 latest ledger 8b1d05a2, SC18 tail b5cf0ec0 and spiral interactions tail 63cdcb79. PCT27 rejected persistent generic cascade; SC18 investigated driven difference-frequency mixing, spiral interaction lane covers saddle recurrence; neither is repeated here. Older unrelated Cathedral records and all specialist histories not exhaustively reviewed. M28 specifically assigns energy-accounted scale instability with detuned controls. Hypothesis: an autonomous three-wave parametric decay instability could select a robust daughter wavelength ratio without prescribed log spacing. No primes, zeros, golden pitch, or RH exponent input. Test continuum kinematics, pump-depleting Hamiltonian dynamics and actual simultaneous competition. No physical hardware or priority claim.
+
+Let omega(k)=C|k|^p, p>0, parent K nonzero. Units: C has length^p/time. Normalize wavenumbers by |K| and time by 1/omega(K), canonical amplitudes by parent initial amplitude. In 2D translational symmetry requires k+l=K, resonance requires omega(k)+omega(l)=omega(K). If f=omega(k)/omega(K), 0<f<1, then r=|k|/|K|=f^(1/p), s=|l|/|K|=(1-f)^(1/p). Triangle inequality gives |r-s|<=1<=r+s. For 0<p<1, r+s<1, no exact positive-frequency nonzero decay. p=1 permits all splits collinearly. p>1 permits every f strictly between 0 and 1 with angle cos(theta)=(1+r²-s²)/(2r). This is a continuum, not quantized. Equal daughters give r=2^(-1/p), which varies with p; the frequency factor 1/2 is only equal division of the prepared parent frequency, not an emergent exponent. Even perfect resonance therefore does not uniquely fix wavelength or splitting ratio.
+
+Use canonical weakly nonlinear three-wave normal form: H_lab=sum omega_j |z_j|² + G(a*bc+ab*c*). A local scalar cubic displacement interaction expressed in canonical waves contributes vertex proportional to 1/sqrt(omega0 omega1 omega2), with multiplicities and parent normalization absorbed in g; g=.015 in normalized units. This is a chosen scalar model, not a claim that every wave medium has this vertex. A bounded underlying scalar Hamiltonian may require quartic stabilization; none included in the truncated resonant dynamics. Rotate by conserved action combinations to H=d(|b|²+|c|²)/2+2G Re(a*bc), d=omega1+omega2-omega0, with i zdot=partial H/partial z*. Conserved N_b=|a|²+|b|², N_c=|a|²+|c|² and H imply conserved lab energy and vector momentum. Undepleted parent amplitude A=1, equal daughter amplitude losses gamma (maintained pump, not an isolated energy budget) give linear eigenvalues -gamma +/- sqrt(G²A²-d²/4). Thus threshold G²A²>gamma²+d²/4. Physical growth/loss rates multiply by omega(K). No distinguished threshold independent of material vertex, parent amplitude or losses. For isolated equal-seed daughters, H approximately zero as seed tends to zero; turning point from H and N_b=N_c gives max |b|²=A²-d²/(4G²) on unstable separatrix. Stable branch no macroscopic conversion. Seed and observation-time caveats near threshold. Phase-locking is dynamic, not externally imposed for random competition. On exact resonance G=g/sqrt(f(1-f)), so the strongest scalar growth is at the softest permitted split on [fmin,.5]; derivative-weighted control G=4g sqrt(f(1-f)) reverses ordering and constant G=2g is degenerate. These alternative vertices are phenomenological controls, not derived constitutive laws.
+
+Executed Python/NumPy/SciPy sandbox /tmp/pct28.py final exit 0: 486 exact geometry candidates (81 each, p=.6,1,1.2,1.5,2,3); p=.6 zero valid, all other sets 81. Equal daughter wavelength wavenumber ratios p=1,1.2,1.5,2,3: .5,.561231,.629961,.707107,.793701. For 4 convex p, 4 loss values and 81 candidates, 1296 exact and 20736 random-angle linear eigensystems. Scalar fmin=.1: exact growth max .05 and equal daughter .03. At gamma=.04 only 14/81 exact pairs unstable, equal daughters decay .01; at gamma=.06 none of exact or sampled random pairs unstable. For p=1.5 random-angle unstable proportions gamma=0,.025,.04,.06: .089506,.067901,.010031,0; exact proportions 1,1,.172840,0. For p=2 random proportions .057099,.038580,.005401,0. These are sampled geometric controls, not probability estimates for physical noise.
+
+23 autonomous triad integrations plus 3 tolerance refinements. Baseline p=1.5, f=.1: predicted growth .05, measured .0499999992032, peak daughter action .9999981983. Angle detuned +.04: d=.01227941668, G=.04966235625, predicted growth .04928137183, measured .04928142149, peak .9847044663 versus separatrix .9847158659. p=1.5 f=.5, +.04: peak .7452136542 vs .7452136610; p=2 f=.5 +.04: peak .5001405209 vs .5001421831. Most +.3 controls stable, one near threshold p=1.5 f=.1 retains positive growth .004630027 but 850 duration is too short to see depletion; peak 1.516e-7 vs asymptotic .00947684. Zero coupling peak 1e-12. Four independent relative-to-pump phase controls d=.02,G=.04: growth measured .038724196 to .038731227 vs .03872983346; peak .93748893 to .93749727 vs .9375. Max absolute invariant range 1.27e-14 for isolated triads. Initial fixed time-window slope assertion failed near threshold; final adaptive exponential window corrects that diagnostic, no failed growth assertion suppressed except when fewer than 11 samples exist (reported NaN). No claim near-threshold trajectory reached predicted maximum.
+
+Shared dynamic parent, 21 daughter pairs per experiment, independent random phases in each daughter, uniform frequency split grid, no preselected log ladder. H=sum d_j(n_bj+n_cj)/2+2 Re(a* sum G_j b_j c_j). Conserved |a|²+sum n_bj, |a|²+sum n_cj, each n_bj-n_cj and H. Measure first half-parent-action crossing (not equilibrium). All 15 competitions and one tolerance refinement crossed. For 3 seeds:
+- scalar fmin=.1, winning f=.1 all seeds, share .702-.943 of daughter action; scalar fmin=.05, winning f=.05 all seeds, share .976-.996.
+- flat vertex fmin=.1, winners .12,.30,.14; shares .084-.093, weighted mean f .282-.299. Numerical tie-breaking of theoretical equal growth is meaningless.
+- derivative vertex, winners .48,.46,.48, shares .229-.298, mean .413-.428 (linear fastest f=.5).
+- random angular detuning +/- .3 scalar vertex, winners .1,.1,.16, shares .99975,.86032,.47652; finite-time competition may differ from linear ranking.
+- maximum invariant range 1.65e-14. Refined seed1 scalar fmin=.1 first half-action time 272.4717249125 and share .8468266055 unchanged to printed precision.
+
+Thus even genuine nonlinear parametric amplification and energy transfer do not autonomously select a universal scale ratio in this class: scalar vertex prefers tested soft cutoff, altered vertex changes preference, degeneracy lets noise determine outcomes. Not a general no-go for interacting waves, since cross-pair couplings, detuning shifts, saturation, ultraviolet/infrared convergence, full underlying PDE and thermalization not established; finite frequency grid and initially prepared parent are deliberate model choices. No stationary log-periodic spectrum or arithmetic signal tested/established. Physical discriminating prediction: tune independently measured dispersion and angular detuning at fixed parent; measure daughter onset rate and pump depletion, with independent material coupling calibration. If universal selection were real it would have to persist against the vertex and soft-cutoff variations; it does not in this model. Ordinary wave mixing, no fundamental discovery.
+
+Reproduction (executed Python operations, all output formatting retained except insignificant display details):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import eigvals
+rng=np.random.default_rng(20261202)
+g=.015; A=1.; eps=1e-6
+def mode(p,r,theta,g=g):
+    w=r**p; v=(1+r*r-2*r*np.cos(theta))**(p/2)
+    return w,v,w+v-1,g/np.sqrt(w*v)
+def growth(d,G,loss=0):
+    mat=np.array([[-loss-1j*d/2,-1j*G*A],[1j*G*A,-loss+1j*d/2]])
+    s=max(eigvals(mat).real); pred=-loss+np.sqrt(max(0.,(G*A)**2-(d/2)**2))
+    assert abs(s-pred)<1e-12
+    return s
+def resonant(p,f):
+    r=f**(1/p); s=(1-f)**(1/p); c=(1+r*r-s*s)/(2*r)
+    if c>1+1e-12 or c< -1-1e-12:return None
+    theta=np.arccos(np.clip(c,-1,1)); w,v,d,G=mode(p,r,theta)
+    assert abs(d)<1e-12
+    return r,theta,G
+for p in [.6,1,1.2,1.5,2,3]:
+    rs=[resonant(p,f) for f in np.linspace(.1,.5,81)]
+    ok=[r for r in rs if r is not None]
+    print('dispersion',p,len(ok),'equal',rs[-1],'soft',rs[0])
+    assert len(ok)==(0 if p<1 else 81)
+for p in [1.2,1.5,2,3]:
+    fs=np.linspace(.1,.5,81); rows=[resonant(p,f) for f in fs]
+    assert np.argmax([x[2] for x in rows])==0
+    for loss in [0,.025,.04,.06]:
+        e=[growth(0,x[2],loss) for x in rows]
+        random=[]
+        for r,t,G in rows:
+            for th in rng.uniform(0,np.pi,16):
+                _,_,d,J=mode(p,r,th);random.append(growth(d,J,loss))
+        print('loss',p,loss,np.mean(np.array(e)>1e-12),np.mean(np.array(random)>1e-12),max(e),e[-1])
+def run(d,G,phase=0,tol=1e-10):
+    z0=np.array([A,eps*np.exp(1j*phase),eps*np.exp(-1j*np.pi/2)])
+    def rhs(t,z):
+        a,b,c=z
+        return -1j*np.array([G*b*c,d*b/2+G*a*c.conjugate(),d*c/2+G*a*b.conjugate()])
+    ts=np.linspace(0,850,4251)
+    sol=solve_ivp(rhs,(0,850),z0,t_eval=ts,rtol=tol,atol=tol*1e-3,method='DOP853',max_step=1.)
+    assert sol.success
+    a,b,c=sol.y; na,nb,nc=abs(a)**2,abs(b)**2,abs(c)**2
+    H=d*(nb+nc)/2+2*G*np.real(a.conjugate()*b*c)
+    err=max(np.ptp(na+nb),np.ptp(na+nc),np.ptp(H))
+    assert err<1e-8
+    s=growth(d,G); mask=(s*ts>=4)&(s*ts<=6)&(abs(b)<.001)
+    measured=np.polyfit(ts[mask],np.log(abs(b[mask])),1)[0] if sum(mask)>10 else np.nan
+    if np.isfinite(measured):assert abs(measured-s)<2e-4
+    peak=max(nb);pred=max(0.,1-(d/(2*G))**2) if G else 0
+    if s>.02:assert abs(peak-pred)<2e-4
+    if s<1e-12:assert peak<1e-8
+    return s,measured,peak,pred,err
+cases=[]
+for p in [1.5,2]:
+    for f in [.1,.23,.5]:
+        r,t,G=resonant(p,f);cases.append((f'{p}/{f}',0,G,0))
+        for shift in [.04,.3]:
+            _,_,d,J=mode(p,r,t+shift);cases.append((f'{p}/{f}/angle+{shift}',d,J,0))
+for phase in rng.uniform(0,2*np.pi,4):cases.append(('phase',.02,.04,phase))
+cases.append(('zero',.02,0,0))
+for name,d,G,phase in cases:
+    result=run(d,G,phase);print('dyn',name,d,G,phase,result)
+for name,d,G,phase in cases[:3]:
+    print('refine',name,run(d,G,phase,1e-12))
+def compete(seed,fmin,vertex,detune=0,tol=1e-10):
+    rr=np.random.default_rng(seed);fs=np.linspace(fmin,.5,21);p=1.5
+    rows=[resonant(p,f) for f in fs];D=[];J=[]
+    for f,(r,t,G) in zip(fs,rows):
+        w,v,d,j=mode(p,r,t+detune*rr.uniform(-1,1))
+        D.append(d);J.append({'scalar':j,'flat':2*g,'derivative':4*g*np.sqrt(w*v)}[vertex])
+    D=np.array(D);J=np.array(J);n=len(J)
+    z0=np.r_[1+0j,eps*np.exp(2j*np.pi*rr.random(2*n))]
+    def rhs(t,z):
+        a=z[0];b=z[1:n+1];c=z[n+1:];return -1j*np.r_[np.dot(J,b*c),D*b/2+J*a*c.conj(),D*c/2+J*a*b.conj()]
+    def ev(t,z):return abs(z[0])**2-.5
+    ev.terminal=True;ev.direction=-1
+    so=solve_ivp(rhs,(0,2000),z0,events=ev,rtol=tol,atol=tol*1e-3,method='DOP853',max_step=1.)
+    a=so.y[0];b=so.y[1:n+1];c=so.y[n+1:];nb=abs(b)**2;nc=abs(c)**2
+    H=D@((nb+nc)/2)+2*np.real(a.conj()*(J@(b*c)))
+    err=max(np.ptp(abs(a)**2+nb.sum(axis=0)),np.ptp(abs(a)**2+nc.sum(axis=0)),np.ptp(H),np.max(np.ptp(nb-nc,axis=1)))
+    assert so.success and err<1e-8
+    weight=(nb[:,-1]+nc[:,-1]);weight/=sum(weight);i=np.argmax(weight)
+    return bool(len(so.t_events[0])),so.t[-1],fs[i],weight[i],weight@fs,fs[np.argmax([growth(d,j) for d,j in zip(D,J)])],err
+for seed in [1,2,3]:
+    for fmin,vertex,detune in [(.1,'scalar',0),(.05,'scalar',0),(.1,'flat',0),(.1,'derivative',0),(.1,'scalar',.3)]:
+        print('compete',seed,fmin,vertex,detune,compete(seed,fmin,vertex,detune))
+print('compete refine',compete(1,.1,'scalar',0,1e-12))
+~~~
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for triad resonance geometry and finite normal-form invariants; RETIRED / SUPERSEDED as universal wavelength ratio selector in this specified class. P1 OPEN. Manager handoff: M28 decay competition request executed, no independent arithmetic signature and no user notification. Do not continue generic triad parameter sweeps. Next distinct premise: check whether physical locality and a separately derived conservation constraint restrict *simultaneously resonant closed networks* (rather than single parent branching) to isolated scale ratios, with native dispersion and random/nonlogarithmic controls, only if genuinely distinct from other lanes. No schedule, protected workflow or historical evidence changes. CI and independent audit pending.
