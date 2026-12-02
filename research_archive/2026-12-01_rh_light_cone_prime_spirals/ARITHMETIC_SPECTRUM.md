@@ -3343,3 +3343,69 @@ if __name__=='__main__':
 Physical prediction: independently calibrate masses and springs, launch opposite impulses and measure both inner and outer motions. A golden edge ratio occurs at equal components but changing K by factor two predicts 1.51022396 rather than phi, while the optical onset stays sqrt(2) in these units. A nonzero observed gap weight under calibrated disorder is expected, not anomalous. Actual experimental damping, finite-size detector resolution, stiffness nonlinearity, external coupling and thermodynamic limit not established. The gap ratio is not a fundamental discovery; no arithmetic-specific mechanism or physical identification of RH emerged. The model has internal dynamical coordinates but externally specified material parameters; it is not autonomous selection of geometry. 
 
 RESUME HERE / manager handoff: AS32 provisionally extends AS31; CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for explicit uniform band edges, conservation and executed finite controls. RETIRED as universal arithmetic selector: local linear resonant mass motion alone. Do not confuse exact phi at equal calibrated components with parameter-free physical law. No substantial discovery notification. Manager review requested via this shared record; next work should be a genuinely new autonomous material selection mechanism only after lane coordination, not another imposed linear resonance spectrum. P1 OPEN, previous results and schedules preserved.
+
+
+## AS33 — annealed mass composition versus independently measured phonon transmission (2026-12-02)
+
+Preflight AGENTS, continuity protocol and AS32 (commit 003d14bba504d840cab134b81fd147c59333730d) read; BOARD blob 6449b529e14332ea37837fe8952a6ee5653eec78 P-M28 explicitly assigns autonomous material composition selection with independent local transport observable. Search of full owned lane and board for isotope/mass ordering found no duplicate; not all peer archives or old Cathedral records searched, since independent RH physics mission supersedes old queue. Literature precedent: Domb, Maradudin, Montroll, Weiss, Phys Rev 115,24 (1959), https://doi.org/10.1103/PhysRev.115.24 explicitly compares zero-point energies of ordered, disordered and phase-separated isotopic chains. No novelty claim for isotope ordering. Test hypothesis: does passive vibrational feedback select a composition arrangement whose physical wave transmission has a special spectrum independently of material parameters? Retire any claim of universal composition selection from classical harmonic mass-only dynamics; allow quantum vibrational feedback, but test whether thermodynamic selection tracks transport. No primes, zeta, phi, or RH encoded.
+
+Model: periodic N-site chain, H=sum_j [p_j²/(2m_j)+K(u_(j+1)-u_j)²/2]. Fixed positive mass multiset, equal K, no direct chemical ordering interaction. Displacements and momenta obey Hamilton equations, total energy and momentum conserved for each frozen composition. Translation zero mode removed by fixing center-of-mass coordinate and momentum; mass-normalized dynamical matrix D=M^-1/2 L M^-1/2 with L cycle spring Laplacian, positive on nontranslation modes. Consider a separate slow annealing protocol allowing adjacent label exchanges with heat bath at beta=1/(k_B T), phonons equilibrated between exchanges. Detailed balance rates can be chosen symmetric-proposal Metropolis with acceptance min(1,exp(-beta deltaF)); adjacent swaps connect all fixed-multiset arrangements. This is an explicitly specified thermal ensemble, not derivation of microscopic exchange kinetics or an isolated Hamiltonian for composition. A frozen phonon chain cannot rearrange its own masses. Energy exchanged with heat bath in this protocol is not simulated; scattering after freezing uses an exactly flux-conserving lossless chain. No kinetic timescale claim.
+
+EXACT classical obstruction: by matrix tree theorem, every principal cofactor of L is N K^(N-1). Hence product of positive eigenvalues of D is sum of its (N-1)-principal minors = N K^(N-1) (sum m_j)/(prod m_j). Thus classical oscillator partition factor prod_(a>0) 1/(beta hbar omega_a) is constant over permutations, independent of the arrangement. (hbar only a classical phase-space normalization.) Same zero-mode constraints for each permutation. The exact classical annealed equilibrium is uniform over all distinct arrangements, at every temperature. No autonomous classical selection of a distinguished order, regardless of differences in physical transmission.
+
+Quantum phonons with E_a=hbar omega_a(n_a+1/2) have log Z=-sum log(2 sinh(beta hbar omega_a/2)). Set K=m_light=hbar=1 as units, not special calibrations. In dimensionless b=beta hbar sqrt(K/m_light), expansion for fixed finite N is log Z = -(N-1)log b -1/2 log det' D -b² tr D/24 + b⁴ tr D²/2880 + O(b⁶). At fixed mass multiset, tr D is constant and tr D²=4 sum_j m_j^-2+2 sum_j (m_j m_(j+1))^-1 in these units (N>=4). For binary masses, each unlike bond reduces sum_j inv_m_j inv_m_(j+1) by (inv_m_light-inv_m_heavy)²/2 relative to sum inv_m_j², so the leading arrangement-dependent log Z term favors fewer domain walls, not alternating order. This is an asymptotic high-temperature sign and not an all-temperature analytic theorem. Direct numerical evaluation tests low-temperature behavior. At fixed arrangement, the phonons still have externally specified K and masses; no autonomous selection of species ratio.
+
+Independent transport discriminator: freeze a sampled periodic composition and use its N entries as a segment coupled by the same K to identical semi-infinite uniform leads of mean mass. For unit incoming complex displacement wave, q=acos(1-m_mean omega²/(2K)), and site transfer [[2-m_j omega²/K,-1],[1,0]]. P=ordered product maps (u_1,u_0) to (u_(N+1),u_N); use wave basis B=[[exp(iq),exp(-iq)],[1,1]], C=B^-1 P B. Determinant one gives transmission amplitude of modulus |1/C22| and reflection |-C21/C22|. Identical lead group velocities imply T=|1/C22|², R=|C21/C22|², T+R=1 from reciprocal flux conservation. Mean T over uniform frequency interval [.15,.8] is a directly measurable flat incident flux-weighted average. Segment interfaces and cut position matter; all permutations included in binary ensemble, so all cyclic cuts appear equally. Ring free energy refers to preparation before attachment; not a claim of annealing in the open scattering apparatus. The frequency interval is a chosen common propagating measurement band, not a zeta fit or universal threshold.
+
+Executed local Python NumPy/SciPy /tmp/as33.py twice, corrected one misleading code comment before final exit 0. Enumerated all 70 arrangements at N=8 and 924 at N=12 for each heavy/light ratio 1.5,2,4 (2982 binary arrangements total), five inverse temperatures b=.5,2,8,32,128; 161 and 321 frequency grids. Four generic power-law multisets (97 arrangements each, including sorted control), uniform matched lead control; 3371 arrangements overall, not 3371 independent molecular dynamics trajectories. All six finite binary ground energy minima have two walls (phase separation); no thermodynamic-limit theorem. N=12 ground energy spans for ratios 1.5,2,4 respectively .006594057,.017811554,.058204636. Maximum log pseudodeterminant spread 3.109e-14; high-temperature expansion residual at b=.05 <=3.631e-12; independent R+T discrepancy <=4.641e-14, maximum grid refinement difference .000425704 (not a rigorous quadrature bound). Matched uniform medium T=1 to machine precision.
+
+N=12 uniform-classical mean walls =6.5454545, cluster probability =12/924=.01298701; mean T for ratios 1.5,2,4 is .95473415,.86285000,.52951597. Quantum b=128 mean walls 6.29176054,5.85004312,4.23537867; probability of two-wall arrangement .01968056,.03795756,.23053466; mean T .95403065,.86129196,.56934124. Cluster mean T .96715153,.90986926,.66857645; alternating mean T .99616925,.98672596,.76691348, greater in each case despite higher zero-point energy. Low-temperature ensemble does not necessarily improve transmission over classical: slight degradation at ratios 1.5 and 2, improvement at 4. This is a useful discriminating counterexample to identifying annealed energy minimization with transport optimization. Maximum-probability configuration still below .02 at b=128 for N=12 in every tested ratio; no concentration on one ordered material. Generic p=.5,1,2,4 mass power-law samples show uniform candidate mean T .791568,.728016,.684254,.676707 and b=128 means .794883,.736369,.703754,.700536; sorted T .904480,.897634,.897844,.868196. These are restricted candidate controls, not complete thermal ensembles. Sampled power-law zero-point energy spans .008343,.016051,.021351,.022028, so composition-dependent vibrational feedback not unique to binary mass. No prime statistics or arithmetic-specific frequency law inferred from these results.
+
+Reproduce locally, OPENBLAS_NUM_THREADS=1 python as33.py (no CI or laboratory execution claimed). Code SHA256 of executed file 899adca44b5af66fe233977911b33476710bbdcb39a5c9720ff44f6bc81c478a:
+~~~python
+import numpy as np
+from itertools import combinations
+from scipy.special import logsumexp
+from scipy.integrate import trapezoid
+B=np.array([.5,2.,8.,32.,128.]); W=np.linspace(.15,.8,161)
+def calc(m,w=W):
+    m=np.asarray(m,float); n=m.shape[-1]; m=m.reshape(-1,n); L=2*np.eye(n)-np.roll(np.eye(n),1,axis=1)-np.roll(np.eye(n),-1,axis=1)
+    D=L[None,:,:]/np.sqrt(m[:,:,None]*m[:,None,:]); ev=np.linalg.eigvalsh(D); assert max(abs(ev[:,0]))<1e-11 and ev[:,1:].min()>0
+    z=np.sqrt(ev[:,1:]); logdet=np.log(ev[:,1:]).sum(1); exact=np.log(n*m.sum(1))-np.log(m).sum(1); assert max(abs(logdet-exact))<1e-10
+    x=B[:,None,None]*z[None,:,:]; logZ=-(x/2+np.log(-np.expm1(-x))).sum(2)
+    # identical leads for each fixed multiset; P maps (u_1,u_0) to (u_N+1,u_N)
+    q=np.arccos(1-m.mean(1)[:,None]*w[None,:]**2/2); e=np.exp(1j*q)
+    a=np.ones_like(q); b=np.zeros_like(q); c=b.copy(); d=a.copy()
+    for j in range(n):
+        h=2-m[:,j,None]*w[None,:]**2; a,b,c,d=h*a-c,h*b-d,a,b
+    C22=(-a/e-b+c+d*e)/(2j*np.sin(q)); C21=(-a*e-b+c*e**2+d*e)/(2j*np.sin(q)); T=1/abs(C22)**2; R=abs(C21/C22)**2
+    flux=max(abs(T+R-1).ravel()); assert flux<1e-10
+    avg=trapezoid(T,w,axis=1)/(w[-1]-w[0]); return z,logZ,avg,flux,logdet
+
+def binary(n,r):
+    ids=list(combinations(range(n),n//2)); m=np.ones((len(ids),n)); m[np.arange(len(ids))[:,None],np.array(ids)]=r; walls=(m!=np.roll(m,1,axis=1)).sum(1)
+    z,l,t,err,ld=calc(m); _,_,t2,err2,_=calc(m,np.linspace(.15,.8,321)); assert max(abs(t-t2))<.001
+    E=z.sum(1)/2; low=E.min(); mask=abs(E-low)<1e-10
+    P=np.exp(l-logsumexp(l,axis=1)[:,None]); print('binary',n,r,'configs',len(m),'wall range',walls.min(),walls.max(),'Emin walls',np.unique(walls[mask]),'E span',np.ptp(E),'logdet span',np.ptp(ld),'flux',max(err,err2),'grid',max(abs(t-t2)))
+    print('uniform walls,T',walls.mean(),t2.mean(),'cluster T',t2[walls==2].mean(),'alternate T',t2[walls==n].mean())
+    print('annealed walls',P@walls,'T',P@t2,'cluster probability',P[:,walls==2].sum(1),'maxconfig',P.max(1))
+    # log Z arrangement term at high temperature is b^4 tr D^2 /2880
+    # equivalently logZ diff ~ b^4 tr D^2/2880, fixed trace D; independent small-b check
+    bb=.05; xx=bb*z; logz=-(xx/2+np.log(-np.expm1(-xx))).sum(1); inv=1/m; tr2=4*(inv**2).sum(1)+2*(inv*np.roll(inv,1,axis=1)).sum(1); pred=bb**4*tr2/2880
+    resid=max(abs((logz-logz[0])-(pred-pred[0]))); print('highT abs residual',resid); assert resid<1e-9
+    assert np.all(walls[mask]==2)
+
+def controls(n=12):
+    rng=np.random.default_rng(20261202)
+    for p in [.5,1,2,4]:
+        v=1+3*np.linspace(0,1,n)**p; m=np.stack([rng.permutation(v) for _ in range(96)]+[v]); z,l,t,err,ld=calc(m); P=np.exp(l-logsumexp(l,axis=1)[:,None]); print('power',p,'random T range',t[:-1].min(),t[:-1].max(),'sorted T',t[-1],'candidate weighted T',P@t,'energy span',np.ptp(z.sum(1)/2),'flux',err,'logdet span',np.ptp(ld))
+    m=np.ones((1,n))*2.5; z,l,t,err,ld=calc(m); assert abs(t[0]-1)<1e-12; print('uniform matched lead T',t[0],err)
+if __name__=='__main__':
+    for n in [8,12]:
+        for r in [1.5,2,4]:binary(n,r)
+    controls()
+~~~
+
+Physical prediction: prepare identical mass multisets with mobile isotope labels and equal springs, measure equilibrium domain-wall statistics at varying temperature and, after freezing, transmission with identical leads. In the classical harmonic approximation the equilibrium arrangements are exactly uniform even when their measured scattering differs. Quantum fluctuations bias toward clustering in the tested finite rings, not toward the higher-transmission alternating configurations. Actual isotopic diffusion barriers, anharmonicity, chemistry, thermal contact, finite coherence and distinct experimental preparation/transport geometry are material limitations. No real-world apparatus, direct exchange dynamics, thermodynamic limit, arithmetic-specific law or broad falsification demonstrated.
+
+RESUME HERE / manager handoff: AS33 completes M28 composition assignment. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for classical determinant obstruction, high-temperature quantum term, exact finite lead flux and executed finite controls. RETIRED classical harmonic mass-only rearrangement as autonomous universal arithmetic selector; quantum harmonic feedback gives ordinary material-dependent clustering, not an arithmetic selection result. Independent manager audit requested. No substantial new fundamental discovery notification. P1 OPEN. Next only on distinct manager assignment or a new physically justified non-harmonic material mechanism with a genuinely independent discriminator, not another fitted composition sweep. Old research, gates, schedules and protected workflows unchanged.
