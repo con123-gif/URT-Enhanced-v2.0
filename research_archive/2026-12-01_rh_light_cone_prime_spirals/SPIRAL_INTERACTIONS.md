@@ -1288,3 +1288,96 @@ for N in [32,64,128,256,512,1024,2048]:
 ~~~
 
 Manager handoff / RESUME HERE: retain PSI11 as a controlled negative example for the sufficiency of nonrational memory, conserved wave dynamics and signed cancellation. Independent physical prediction: measure force at a fixed driven end of mass-spring arrays of differing length after a calibrated short velocity impulse, subtract infinite-chain pre-return response, compare first-return arrival linear in L and kernel height L^(-1/3) after accounting for finite pulse convolution. Vary length at fixed m,k and spacing; vary edge coupling or termination as controls, account for loss, disorder and measurement bandwidth. Finite-size recurrence plateau differs fundamentally from infinite-system tail; no direct arithmetic interpretation. Not a substantial new fundamental discovery or decisive broad falsification; no user notification. Next consult manager board; if no new assignment, investigate a locally specified nonuniform infinite elastic chain (e.g. alternating masses with independent acoustic/optical bands), derive port weight and threshold signatures without imposing arithmetic, but avoid mere parameter sweeps: seek a robust independently measurable distinction or abandon the class. No old research, other lanes, manager board, protected workflows or schedules changed.
+
+
+## Physics PSI12 — 2026-12-02: exact two-port cancellation in an isospectral dimerized elastic chain
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the stated linear mechanical model; P1 OPEN. Root AGENTS, continuity, manager P-M12 board (7b17a2e90ceea8d3722d742a3ea8949e73d852e7) and preceding PSI11 (owned blob c48859bdc05596d2aa589cc19851bee19abfb0a4) consulted. P-M12 assignment distributed elastic port memory fulfilled by PSI11; PSI12 tests the proposed distinct nonuniform geometry continuation. Older conversation full transcripts not freshly recovered. No changes to other lanes, old gates, workflows or schedules. The mechanical SSH edge mode is established background (e.g. https://arxiv.org/abs/2310.00547 and https://www.nature.com/articles/s42005-025-01981-x); no novelty claim for its existence. Here independently derive exact signed cancellation of *all other modes* in a measurable differential force response, including finite reflections, and test if it provides any arithmetic-specific law.
+
+Model: odd N=2M+1 identical masses m, fixed right boundary and prescribed left displacement q0, N+1 alternating springs k0*b,k0*a,...,k0*b,k0*a, a,b>0. Reverse the sample to exchange a,b. Use time unit sqrt(m/k0), displacement unit arbitrary, energy unit k0 times displacement unit squared. Positive Hamiltonian E=1/2 sum v_i^2+1/2 sum k_i(q_(i+1)-q_i)^2 in dimensionless units; dE/dt=b(q0-q1) qdot0 exactly (reverse: a). A reciprocal moving port with opposite boundary force conserves combined energy. The probe is driven and its work accounted; no primes, zeta or logarithmic frequency ladder in dynamics.
+
+The stiffness matrix D has constant diagonal d=a+b and alternating off-diagonal -a,-b,... . Let lambda_j=omega_j^2 and normalized real eigenvectors u_j. The causal velocity-to-force kernel is K_b(t)=c+sum_j b^2 u_j(1)^2/lambda_j cos(omega_j t), with static c=(sum_i 1/k_i)^(-1). Similarly K_a(t) probes the reversed chain; same eigenvalues and c since numbers of a,b springs are equal. Physical force kernel is k0 times K evaluated at dimensionless time.
+
+Exact finite signed identity: K_b(t)-K_a(t)=(b-a) cos(sqrt(a+b)t), for every odd N and all t>=0. Proof: let z=lambda-d. On the even sublattice B (M sites), eliminate odd sites A for z != 0. The resulting squared off-diagonal operator is a tridiagonal matrix with diagonal a^2+b^2 and off-diagonal ab, so B eigenvectors are discrete sines with equal absolute endpoint magnitudes. From first and last A equations z*u(1)=-a*u(2), z*u(N)=-b*u(N-1). Thus b^2 u(1)^2=a^2 u(N)^2 for *every* z != 0, so the corresponding port weights cancel exactly. At z=0 the normalized eigenvector has zero even components and u(2j+1)=(-a/b)^j C, C^-2=sum_(j=0)^M (a/b)^(2j). Its differential weight [b^2-a^2(a/b)^(2M)] C^2/d=b-a (telescoping; a=b gives zero). This includes N=1 separately by direct inspection. Neither long-time nor infinite-volume approximation is required. For b>a, near-end weight tends to b-a, far-end weight tends to zero, decay ratio per cell a/b. Golden value b/a=phi is one freely chosen material ratio among infinitely many, not selected.
+
+Semi-infinite check: consider resolvent R(z) of the shifted stiffness at the left end; the alternating Schur complements give R=1/(z-a^2/(z-b^2 R)), so z b^2 R^2-(z^2+b^2-a^2)R+z=0 with branch R~1/z. Imaginary part on the real bands produces the continuum spectral density for squared frequency lambda=d+z: sqrt((d^2-z^2)(z^2-(a-b)^2))/(2 pi b^2 |z|). The z=0 pole has residue 1-a^2/b^2 only when b>a (also obtained from the localized eigenvector). The physical port cosine density on positive omega is
+g(omega)=sqrt((d^2-z^2)(z^2-(a-b)^2))/(pi omega |z|), z=omega^2-d,
+on [0,sqrt(2 min(a,b))] and [sqrt(2 max(a,b)),sqrt(2d)], zero otherwise. Endpoint omega=0 uses its finite limit sqrt(8ab d)/(pi d). For a != b the continuum contribution is identical under reversal, mass min(a,b), and the edge atom is (b-a)_+ at sqrt(d). This follows from the finite identity and weak limit or the resolvent. For fixed unequal a,b, each nonzero band edge vanishes as a square root, and the even extension at zero is smooth, so the continuum kernel is O(t^-3/2) and its squared-tail integral O(T^-2) (standard endpoint Fourier asymptotics; not uniform as gap closes). Edge atom changes the infinite-volume squared tail from finite to divergent. The long-time Cesaro squared differential kernel is (b-a)^2/2, with no fitted exponent. Ordinary boundary geometry can therefore produce persistent coherent energy with exact signed cancellation of all continuum waves, including a nonrational memory kernel. This is neither an RH criterion nor a candidate prime spectrum.
+
+Falsifiable physical prediction: drive either end of the same odd-mass alternating-spring array with identical calibrated compact displacement pulses, opposite end clamped, initially at rest. Subtract input forces with consistent incoming-force convention; result must equal convolution of (k0*(b-a))*cos(sqrt(k0*d/m)*t) with physical boundary velocity. Entire broadband response, static term and finite reflections cancel in ideal linear theory. Final deposited energy difference is exactly (k0*(b-a)/2)*|integral qdot0(t)exp(i sqrt(k0*d/m)t)dt|^2 (physical units). A carrier near gap center maximizes this relative to background only for sufficiently narrow bandwidth. Use swapped orientations, even N or changed boundary spring as geometry controls; losses, unequal masses, unequal drive/measurement calibration and nonlinear spring forces can break identity. This differs from PSI11 uniform continuum and manager P-M12 synthetic isospectral reassignment: the two probes are physically realizable on the same sample. It remains standard mechanical wave physics, not a substantial new fundamental discovery or broad falsification.
+
+Executed local Python NumPy/SciPy CPU, OPENBLAS_NUM_THREADS=1, two commands exited 0. For N=513, a=1, b=1.1,1.25,phi,2,3 measured near-end edge weights .1,.25,.61803398875,1,2; reversed weights <=5.30e-23 (some numerically zero). Continuum mass agrees with 1 to 1.61e-10, max finite/continuum reversed kernel mismatch 1.61e-10 over sampled t<=120; differential kernel max residual 2.49e-13. Stronger finite test N=3,5,17,65,257 and b=1.01,1.1,phi,2,3, t<=20N: all 25 eigenvalue/weight decompositions and time kernels; max noncentral weight difference 6.14e-14, central weight error 2.00e-15, differential error 6.44e-12. This includes post-reflection times and very small gap. For 32 seeded physical random spring-order controls N=257, a=1,b=2 (same spring counts and end springs), RMS kernel change vs ordered median .79637106, range [.42274704,.93293807], central squared-frequency window |lambda-3|<.05 median mass .0001437312, max .709804197 (other localized modes possible). No significance test. Flat and linear density controls with identical bands and each band mass held fixed give squared-kernel integral over [32,256] .006848085 and .024437365 versus physical .000860356; finite-window comparison only, not tail exponent fit.
+
+Four actual driven velocity-Verlet trajectories N=129, D=24, carrier sqrt(3), dt=.02,.01, both orientations; pulse q0=sin^4(pi*t/D)*cos(sqrt(3)*t) on [0,D], zero outside. At dt=.01 near-end E=31.01027905, integrated work 31.01060543, independent modal prediction 31.00921870; reversed E=.63398036, work .63398922, modal .63412119. Predicted central mode energy difference 30.37509750, independently measured difference 30.37629870. Relative work-energy residual <=1.40e-5 at refined step, and modal errors decrease with refinement. These are simulations, not hardware. No golden-specific effect: residue varies continuously with b-a.
+
+Reproduction (executed core and controls):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.integrate import quad,trapezoid
+rng=np.random.default_rng(20261202)
+def port(N,a,b,shuffle=False):
+    k=np.resize([b,a],N+1).astype(float)
+    if shuffle:k[1:-1]=rng.permutation(k[1:-1])
+    lam,V=eigh_tridiagonal(k[:-1]+k[1:],-k[1:-1])
+    w=np.sqrt(lam);p=k[0]**2*V[0]**2/lam;dc=1/np.sum(1/k)
+    assert abs(dc+sum(p)-k[0])<1e-10
+    return w,p,dc
+def kernel(t,w,p,dc=0):return dc+np.cos(np.outer(t,w))@p
+def bands(a,b):return [(0,np.sqrt(2*min(a,b))),(np.sqrt(2*max(a,b)),np.sqrt(2*(a+b)))]
+def density(w,a,b):
+    z=w*w-a-b
+    if w==0:return np.sqrt(8*a*b*(a+b))/(np.pi*(a+b))
+    return np.sqrt(max(0,((a+b)**2-z*z)*(z*z-(a-b)**2)))/(np.pi*w*abs(z))
+def continuum(t,a,b):
+    return sum(quad(lambda w:density(w,a,b)*np.cos(t*w),l,h,epsabs=2e-10,limit=500)[0] for l,h in bands(a,b))
+for b in [1.1,1.25,(1+np.sqrt(5))/2,2,3]:
+    a=1.;d=a+b;N=513;w,p,dc=port(N,a,b);v,q,dc2=port(N,b,a)
+    j=np.argmin(abs(w*w-d));r=(a/b)**2;M=(N-1)//2
+    expected=(b*b/d)*(1-r)/(1-r**(M+1));expected2=(a*a/d)*r**M*(1-r)/(1-r**(M+1))
+    assert abs(w[j]**2-d)<1e-10 and max(abs(w-v))<1e-10
+    assert abs(p[j]-expected)<1e-10 and abs(q[j]-expected2)<1e-10
+    t=np.linspace(0,120,301);diff=kernel(t,w,p,dc)-kernel(t,v,q,dc2)-(b-a)*np.cos(np.sqrt(d)*t)
+    mass=continuum(0,a,b);assert abs(mass-a)<1e-8 and max(abs(diff))<1e-8
+    err=max(abs(kernel(t[::30],v,q,dc2)-np.array([continuum(x,a,b) for x in t[::30]])))
+    assert err<1e-8
+    print(b,p[j],q[j],mass,max(abs(diff)),err)
+a,b=1.,2.;N=257;t=np.linspace(0,100,401);w,p,dc=port(N,a,b);ref=kernel(t,w,p,dc);rms=[];gap=[]
+for _ in range(32):
+    v,q,c=port(N,a,b,True);rms.append(np.sqrt(np.mean((kernel(t,v,q,c)-ref)**2)));gap.append(q[abs(v*v-a-b)<.05].sum())
+print('random',np.quantile(rms,[0,.5,1]),np.quantile(gap,[0,.5,1]))
+tt=np.linspace(32,256,1121);C=[];F=[];P=[]
+for l,h in bands(a,b):
+    x=np.linspace(l,h,8193);g=np.array([density(z,a,b) for z in x]);mass=quad(lambda z:density(z,a,b),l,h)[0]
+    C.append(np.array([trapezoid(g*np.cos(z*x),x) for z in tt]))
+    F.append(np.array([trapezoid(np.full_like(x,mass/(h-l))*np.cos(z*x),x) for z in tt]))
+    P.append(np.array([trapezoid(2*mass*(x-l)/(h-l)**2*np.cos(z*x),x) for z in tt]))
+for name,components in [('physical',C),('flat',F),('linear',P)]:
+    y=sum(components);print(name,trapezoid(y*y,tt))
+def drive(N,a,b,dt,D,c):
+    k=np.resize([b,a],N+1).astype(float);q=np.zeros(N);v=q.copy();acc=q.copy();W=0.;prev=0.
+    def pulse(t):
+        if not 0<t<D:return 0.,0.
+        x=np.pi*t/D;s=np.sin(x)
+        return s**4*np.cos(c*t),4*np.pi/D*s**3*np.cos(x)*np.cos(c*t)-c*s**4*np.sin(c*t)
+    for i in range(round((D+20)/dt)):
+        t=(i+1)*dt;v+=dt*acc/2;q+=dt*v;u,ud=pulse(t)
+        f=k*np.diff(np.r_[u,q,0.]);acc=np.diff(f);v+=dt*acc/2
+        rate=k[0]*(u-q[0])*ud;W+=dt*(rate+prev)/2;prev=rate
+    E=.5*(v@v+np.sum(k*np.diff(np.r_[0.,q,0.])**2));w,p,_=port(N,a,b)
+    tt=np.arange(0,D+.0005,.001);vel=np.array([pulse(x)[1] for x in tt])
+    V=trapezoid(vel[:,None]*np.exp(1j*tt[:,None]*w),tt,axis=0);pred=.5*np.sum(p*abs(V)**2)
+    j=np.argmin(abs(w*w-a-b));edge=.5*p[j]*abs(V[j])**2
+    print(a,b,dt,E,W,pred,edge)
+    assert abs(E-W)<.001*max(E,1) and abs(E-pred)<.001*max(E,1)
+for a,b in [(1.,2.),(2.,1.)]:
+    for dt in [.02,.01]:drive(129,a,b,dt,24,np.sqrt(3))
+for N in [3,5,17,65,257]:
+    for b in [1.01,1.1,1.61803398875,2,3]:
+        a=1.;w,p,dc=port(N,a,b);v,q,c=port(N,b,a)
+        j=np.argmin(abs(w*w-a-b));mask=np.arange(N)!=j;t=np.linspace(0,20*N,501)
+        err=max(abs(kernel(t,w,p,dc)-kernel(t,v,q,c)-(b-a)*np.cos(np.sqrt(a+b)*t)))
+        print(N,b,max(abs(p[mask]-q[mask])),abs(p[j]-q[j]-(b-a)),err);assert err<1e-8
+~~~
+
+Manager handoff / RESUME HERE: PSI12 exact physically realizable isospectral differential probe eliminates every noncentral mode even at finite N. The remaining mode is ordinary SSH localization, tunable continuously in material ratio; a critical energy threshold, persistent coherence or exact interference alone does not imply arithmetic. Retire periodic linear elastic chains as sufficient mechanism, without generalizing to all wave systems. Next consult board; absent fresh assignment, investigate an autonomous nonlinear elastic lattice with local interaction and independently calibrated mode conversion, explicitly test whether frequency multiplicative composition (not just additive harmonics) can emerge; avoid duplication with AS/integration rotor collisions. No user notification warranted; no old project edits.
