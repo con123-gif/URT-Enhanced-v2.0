@@ -594,3 +594,74 @@ Horn delay increments 1.37855,1.38755,1.38637 vs geometric 2 log 2=1.38629. Late
 Interpretation: the independent geometry generates log delay and a stable pulse system, but the signal carrying the long return loses strength as inverse frequency squared, with the very same leading strength on the flat and random controls. This rules out this fixed potential mixing as a persistent high-frequency converter; not a decisive falsification of broad RH-as-physics and not a new fundamental discovery. No routine notification. Manager can compare against P-I5's independently derived finite high-frequency impedance reflection (different energy form). No board or other lane edits.
 
 RESUME HERE PS4: P1 remains OPEN. Next action: investigate whether continuous geometric angular coupling (rather than prescribed v) can generate a measurable return correlation at fixed total energy. Start with a genuinely nonseparable horn metric and derive the positive Laplace-Beltrami quadratic form and flux before discretizing; compare a separable metric and a randomized angular deformation with matched area and curvature budget. Avoid claiming arithmetic from a logarithmic delay or duplicating integration's derivative-impedance experiment. If physical generator unavailable, report exact obstruction and retire fixed-potential mixing as full arithmetic generator.
+
+
+## PS5 — 2026-12-02 00:31 UTC: nonseparable horn geometry controls return phase at fixed area and curvature distribution
+
+Manager/audit checkpoint, P1 OPEN. Read AGENTS (8db0201da965541e0487d6dd1271e010bdaa0972), BOARD P-M6 (db3069dbc314f467ddf9502c6384aca9370c0433 at first retrieval; later retrieval included P-M6), PS4, old state/log/protocol headers and continuity (61459cfddab270c187cf628ed60b84749d290a0c). User's independent physical generator priority supersedes old queue selection. Prior conversation supplied in run; no further complete old transcripts retrieved. No old project edits. PS4 derived fixed potential mixing strength O(k^-2), not claimed again here. New experiment uses only metric, no stipulated potential conversion, prime or zeta data, or fitted physical constants. Geometry specialist owns channel accessibility; this lane measures reflected phase/coherence and flux. 
+
+Dimensionless coordinates x,theta, time ct/ell. Cylinder x<=0 with ds²=dx²+dtheta²; horn x>=0 with ds²=dx²+a² dtheta², a=e^-x b, b=1+eps f(x) cos(m theta+phase), eps=.3, f=sin^4(pi(2x-j)) on each disjoint half-interval j/2<=x<=(j+1)/2 for j=0,1, zero elsewhere. m positive integer, phase constant within each bump. b>0, metric and first derivatives match at bump endpoints except the intended cylinder/horn background kink at x=0 (weak matching continuity of displacement and flux). Exact scalar wave equation u_tt= a^-1 d_x(a u_x)+a^-1 d_theta(a^-1 u_theta). Positive conserved energy 1/2 integral [a(|u_t|²+|u_x|²)+a^-1|u_theta|²] dx dtheta. No physical loss; open port carries energy away. Not full vector Maxwell or material model. Set u=e^(x/2)v in horn. Weak harmonic form integral [b|v_x+v/2|²+e^(2x)b^-1|v_theta|²-omega² b|v|²]. In unperturbed region zero angular mode has wave number k=sqrt(omega²-1/4); nonzero angular modes have turning point. Left cylinder open at omega>|m|, p_m=sqrt(omega²-m²); global essential spectrum begins at zero because of cylinder, not 1/4. Right horn threshold 1/4 is not a resonance decay law.
+
+Exact control: area density integrated around theta is 2pi e^-x for all nonzero m and phases, and Gaussian curvature in these geodesic coordinates is K=-a_xx/a. At fixed x in each bump, K and measure a dtheta depend on theta only through cos(m theta+phase), so the complete area-weighted distribution of K (including integrated K²) is identical for all deformed controls. This is not equality of the full geometry or of curvature gradients. The undeformed baseline is area matched only. With both m=2, rotation theta->theta+pi is an exact symmetry; uniform incoming m=0 belongs to the even sector, so every odd reflected Fourier amplitude is identically zero, not merely small. With both m=1 and phases zero mirror symmetry forces r_+1=r_-1; independent angular offsets break the mirror and permit a measurable relative phase. A common global rotation changes relative phase by a known convention-dependent amount; compare amplitudes as well, or fix source/detector angular orientation. Relative shifts of the two bumps cannot be removed by a common rotation. These exact controls show scalar curvature histograms and conservation alone do not determine return coherence. No claim that arbitrary geometry generates primes or that this falsifies RH as a fundamental physical law.
+
+Executed local NumPy/SciPy Fourier-Galerkin and linear x finite-element certificate (exit 0), 128 angular quadrature nodes, two-point Gauss x quadrature. Right wall L=log(4k)+.5: nonzero angular modes Dirichlet (finite evanescent-wall approximation), zero mode exact outgoing derivative v'=ikv. Left incoming flux normalized to one, matching outgoing complex amplitudes using natural form; evanescent port wave numbers use positive imaginary square root. Conservation defect <1.1e-14 in reported runs. Main comparisons dx<=.025,M=4 and dx<=.0125,M=6; selected finer dx<=.00625,M=8. Not interval-enclosed, no wall-margin or angular quadrature refinement independent of x refinement, no CI or lab result. Three frequencies fixed prior to inspecting results. Randomized phase seed 20261202 (two fixed draws 2.37464376,1.00310078); mixed second harmonic control uses same two phases. No ensemble generalization from two random draws.
+
+Reproduction (executed core, main and finer loops):
+```python
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import spsolve
+def run(omega,dx,M,patterns,eps=.3):
+    k=np.sqrt(omega**2-.25); L=np.log(4*k)+.5
+    N=int(np.ceil(L/dx)); h=L/N
+    ms=np.arange(-M,M+1); d=len(ms); th=np.arange(128)*2*np.pi/128
+    U=np.exp(1j*th[:,None]*ms)/np.sqrt(len(th)); D=U*(1j*ms)
+    rows=[]; cols=[]; data=[]
+    for j in range(N):
+        B=np.zeros((2*d,2*d),complex)
+        for t in ((1-1/np.sqrt(3))/2,(1+1/np.sqrt(3))/2):
+            x=(j+t)*h; b=np.ones(len(th))
+            if x<1:
+                q=int(2*x); m,phase=patterns[q]
+                b+=eps*np.sin(np.pi*(2*x-q))**4*np.cos(m*th+phase)
+            mass=U.conj().T@(b[:,None]*U)
+            ang=np.exp(2*x)*(D.conj().T@((1/b)[:,None]*D))
+            n=np.array([1-t,t]); dn=np.array([-1,1])/h+n/2
+            B+=h/2*(np.kron(np.outer(dn,dn),mass)+np.kron(np.outer(n,n),ang-omega**2*mass))
+        ids=np.arange(j*d,(j+2)*d); rows.extend(np.repeat(ids,2*d)); cols.extend(np.tile(ids,2*d)); data.extend(B.ravel())
+    p=np.sqrt(omega**2-ms**2+0j); inc=np.zeros(d,complex); inc[M]=1/np.sqrt(omega)
+    for j in range(d): rows.append(j);cols.append(j);data.append(-1j*p[j])
+    last=N*d+M; rows.append(last);cols.append(last);data.append(-.5-1j*k)
+    A=coo_matrix((data,(rows,cols)),shape=((N+1)*d,)*2).tocsc()
+    keep=np.r_[np.arange(N*d),last]; rhs=np.zeros(len(keep),complex);rhs[:d]=-2j*p*inc
+    sol=spsolve(A[keep][:,keep],rhs); refl=sol[:d]-inc; r=np.sqrt(p.real)*refl; tr=np.sqrt(k)*sol[-1]
+    defect=abs(np.sum(abs(r)**2)+abs(tr)**2-1); assert defect<1e-8,defect
+    return r,tr,defect
+ph=np.random.default_rng(20261202).uniform(0,2*np.pi,2)
+cases={'separable':([(1,0),(1,0)],0),'m1':([(1,0),(1,0)],.3),'m2':([(2,0),(2,0)],.3),'phase':([(1,ph[0]),(1,ph[1])],.3),'mixed':([(1,ph[0]),(2,ph[1])],.3)}
+for om in (3.4,5.4,7.4):
+    for name,(pat,e) in cases.items():
+        r,t,err=run(om,.025,4,pat,e); r2,t2,err2=run(om,.0125,6,pat,e)
+        print(om,name,abs(r2[6])**2,sum(abs(r2[[5,7]])**2),sum(abs(r2[[4,8]])**2),abs(t2)**2,np.angle(r2[6]),np.angle(t2),np.angle(r2[7]*r2[5].conj()),max(abs(r-r2[2:-2])),abs(t-t2),max(err,err2))
+        if name=='m2': assert np.max(abs(r2[1::2]))<1e-10
+        if name=='separable': assert np.max(abs(np.delete(r2,6)))<1e-10
+for om in (3.4,7.4):
+    for name in ('m1','m2','phase'):
+        pat,e=cases[name]
+        a,t,_=run(om,.0125,6,pat,e); b,s,err=run(om,.00625,8,pat,e)
+        print(om,name,sum(abs(b[[7,9]])**2),sum(abs(b[[6,10]])**2),np.angle(b[9]*b[7].conj()),max(abs(a-b[2:-2])),abs(t-s),err)
+```
+Measured at dx<=.0125, M=6: omega, case, reflected powers in combined +/-1 and +/-2, relative +/-1 phase (radians, undefined when amplitude vanishes):
+3.4 m1 .000447748 .000155062 ~0; m2 ~0 .010657628 undefined; phase .031548084 .000247010 .395085119; mixed .016182154 .003224707 -1.500152315.
+5.4 m1 .070584392 .000264271 ~0; m2 ~0 .063583957 undefined; phase .053476402 .000949128 -2.890106868; mixed .025226611 .040055358 -1.590419100.
+7.4 m1 .103881899 .000593886 ~0; m2 ~0 .077020100 undefined; phase .073762818 .000461973 -2.919859278; mixed .034943613 .023231049 -1.648296464.
+Separable converted amplitudes below 1e-15; specular powers .005462085,.002147414,.001135609 at three frequencies. Finest refinement (omega,case,R1,R2,phase,max reflected amplitude change vs M6):
+3.4 m1 .00044701674 .00015499785 ~0 4.412e-5
+3.4 m2 ~0 .01065975361 undefined 4.363e-5
+3.4 phase .03156089262 .00024712238 .394947558 4.946e-5
+7.4 m1 .10394895730 .00059484452 ~0 4.942e-4
+7.4 m2 ~0 .07714054881 undefined 6.827e-4
+7.4 phase .07386419356 .00046392220 -2.919786761 5.991e-4
+At omega 3.4, randomized relative offset increases combined first-harmonic return power by factor 70.6 vs aligned bumps, despite exactly matched area/curvature distributions. At 7.4 it decreases return instead. No universal improvement by randomization; interference is frequency dependent. Transmission phase changes up to .0301 rad in coarse refinement and .00731 in selected finer refinement (long propagation accumulation); do not use it as a precise measured phase. Relative reflected phase stable within .00014 rad on selected fine controls. Physical prediction: independently fabricate/derive scalar wave media implementing the metric with angularly resolved input/receive at x=0; measure reflected +/-1 phase and power for aligned vs relatively rotated bumps while conserving total flux. Physical omega is c/ell times dimensionless omega, curvature ell^-2 times K. Exact parity selection robust to symmetry-preserving changes; ordinary symmetry-breaking imperfections may leak. Curvature-matched controls rule out using the curvature histogram alone to predict these scattering observables, but not any general arithmetic hypothesis. This is a scoped physical model result, not substantial independent evidence for RH-as-physics. No routine notification. 
+
+RESUME HERE PS5: P1 OPEN. Next: derive the leading small-deformation reflected amplitude from the metric's kinetic/mass perturbation (not PS4 potential), with an independently specified physical deformation profile. Predict phase-dependent cancellation/brightening before computing; compare exact scattering and broadband phase coherence for relative rotations, including a power-law taper control and wall-margin refinement. Determine whether any effect survives phase randomization without encoding integer or prime spacings. Manager can independently audit exact area/curvature and selection rule; no other lane files or schedules edited.
