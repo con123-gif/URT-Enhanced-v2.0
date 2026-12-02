@@ -2475,3 +2475,70 @@ print('cusp D sufficient',C,'boundary circumference <',m.exp(-C),'U depth',C/2,'
 ~~~
 
 Physical prediction: vary wall depth while holding the observed region, gauge scan, physical wave speed and compact time filter fixed. Above the round-trip causal separation, the ideal weighted local filtered readout is independent of the termination and matches the complete response; a nearby wall may alter it. This avoids the earlier assumed need for direct continuum spectroscopy, but it works for ordinary flat systems too and supplies no autonomous arithmetic selection. Scope CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, pending independent audit of the finite-propagation bilinear argument, cusp distance and Dirichlet bandwidth transfer; I27 still awaits audit. No literature priority claim, no physical-law discovery or decisive broad falsification. P1 and G1 OPEN. Manager audit requested via this shared ledger. RESUME HERE: if accepted, next distinct integration obligation is finite spatial receiver quadrature with a uniform absolute bound from the positive spectral projector and actual receiver overlaps on U, or a calibrated finite hyperbolic PDE comparison if feasible. Do not re-run aperture or flat cutoff sweeps without a specific new issue. Previous research, manager board, canonical manuscript, protected files and schedules unchanged.
+
+
+## P-I29 — 2026-12-02 23 UTC — gauge-covariant finite spatial receiver error for the native filtered wave observable
+
+Preflight: root AGENTS 8db0201d, RESEARCH_STATE e081d2bb, Cathedral research log 5f0b7dfe, RESEARCH_PROTOCOL ca67d897, CONTINUITY_PROTOCOL 61459cfd read. BOARD 6449b529e14332ea37837fe8952a6ee5653eec78 (M28 accepts I28 causal identity; I27 constants pending; explicitly assigns spatial receiver error), MANUSCRIPT b30e776f6fcba4f8aba7b8e0129417205f48db69, OBLIGATIONS 2c85ea5b046432ec43e9ae28a69da1d859c8d4a6, AUDIT_PA27 2e5cafa1 read. Current user correction and recent run context recovered; older discussions and separate specialist notes not exhaustively recovered. Old Cathedral queue, gates and workflows untouched. Integration of independently accepted I28 and PA27 into manuscript only; new I29 remains pending independent audit. No generic geometry selection sweep.
+
+### Physical receiver model and exact error
+
+Use I28 finite reflecting apparatus with compact receiver region U, fixed flat unitary connection, positive dimensionless covariant Laplacian D_theta, eigenpairs (lambda_n,psi_n) with normalized L2 eigenfunctions. For the cutoff K in r=sqrt(lambda-1/4), include all low imaginary-r modes and all real |r|<=K, with signed real filter weights f_n=H_C(r_n). Partition U into disjoint small contractible coordinate rectangles Q_i (up to null boundaries), each admitting a parallel unit local section e_i because the connection is flat. Calibrated receiver v_i=1_Q_i e_i/sqrt(area(Q_i)). Receiver amplitude is the inner product with v_i, i.e. a coherent spatial average with local parallel-transport phase, not an incoherent point intensity or the ordinary average of an arbitrary gauge coordinate. The v_i are orthonormal. A change of gauge transforms both psi_n and v_i; a constant phase of e_i cancels from |<v_i,psi_n>|².
+
+Define S_theta=Σ_n f_n ∫_U |psi_n|², S_theta,P=Σ_n f_n Σ_i |<v_i,psi_n>|², where sums initially over the cutoff. A cell receiver projection P is contained in the support projection 1_U. Exact nonnegative defect d_n=∫_U|psi_n|²-Σ_i|<v_i,psi_n>|² equals Σ_i ∫_Qi |u_n-mean_i(u_n)|², where u_n=e_i^*psi_n and the mean uses physical area. Thus signed filter cancellation is not needed to control measurement error.
+
+Let a_i be the largest coordinate side length on cell i, w=sqrt(det g) with 0<w_min<=w<=w_max on it, and g^-1>=b_i I for some b_i>0 in the same chart. The weighted mean minimizes the weighted squared error, so comparing to the ordinary coordinate mean and applying the rectangular Neumann Poincare inequality yields
+
+ d_n <= Σ_i c_i ∫_Qi |nabla_theta psi_n|²,    c_i=(w_max/w_min) a_i²/(pi² b_i).       (I29a)
+
+Here the rectangular Poincare constant follows by separation of cosine modes: the first nonconstant Neumann eigenvalue is pi²/a_i². The covariant derivative is the ordinary derivative in the parallel frame. The coordinate measure bound is converted to the physical energy by w_min b_i. In particular c=max c_i gives d_n<=c lambda_n by the positive Laplacian quadratic form and fixed homogeneous reflecting boundary. Also d_n<=1. For the phase-relative filtered observable Q=S_theta-S_0 and its receiver realization Q_P, the exact finite-band bound is
+
+ |Q-Q_P| <= Σ_(theta'=theta,0) Σ_(n in band) |H_C(r_n)| min{1,c lambda_n}.       (I29b)
+
+The more informative local-gradient version (I29a) needs calibrated energy overlaps. Dimensionless chart lengths/metric here use curvature radius R; in physical lengths the constant has units of length squared, and lambda_n/R² is the physical spatial eigenvalue. This is an error bound in the same dimensionless spectral readout units as I28, not a new energy threshold.
+
+For the full finite-domain sum, standard compact two-dimensional Weyl growth N(lambda)=O(1+lambda) and the endpoint decay H_C(r)=O(r^-7) (asymptotic order, I27 explicit constants still pending) imply Σ |H_C|lambda finite: on dyadic r-shells it is O(r^-3). Hence the same bound without cutoff gives O(max c_i), quadratic in mesh size for uniformly regular charts, independent of a finite spectral truncation. Alternatively keep the finite-band expression and separately add the full-observable bandwidth tail; do not double count the full-band and finite-band bounds. The positive cell defect has no sign for the signed filter itself. The claim does not require a uniform bound in changing cusp degenerations, an arbitrary physical receiver footprint, or point sampling. Exact receivers assume phase-calibrated reciprocal excitation and readout of the specified mode shape; neither manufacture nor a noise floor is supplied. A finite cell count cannot recover arbitrary local spectra exactly.
+
+### Executed wave controls and gauge discriminator
+
+Flat area-2pi tori with independently prescribed basis V (no prime or zeta frequencies), periodic coordinates x mod Z², twist theta in cycles, covariant spectrum r=|2pi V^-T(n+theta)| (no hyperbolic 1/4 shift). For N by N equal parallelogram receiver cells covering the torus, an exact mode overlap sum is Π_j sinc((n_j+theta_j)/N)^2 (numpy normalized sinc). In the global periodic coordinate gauge a naive untransported cell average instead has n_j alone. The naive measurement does not transform covariantly under theta -> theta+(1,-1) with eigenmode relabeling; that transformation leaves the physical connection equivalent. The correct measurement is invariant. This is a specific hardware falsifier: repeat a physically equivalent large-gauge representation of the same twist and check that phase-referenced detector response agrees; an uncalibrated coherent sum need not agree. The gauge change here is representational, not an additional physical applied flux.
+
+Executed local OPENBLAS_NUM_THREADS=1 python /tmp/pi29.py, final exit 0. Twelve shapes (square, golden-ratio aspect, hexagonal, three generic power-law and six seeded random controls); 3 twists x5 spatial resolutions, 180 relative readouts at K=80. Exact mode defect satisfies c lambda with c=||V||²/(pi N)². Max relative readout error / conservative bound .11736381169465644; max absolute-mode aggregate defect / bound .8219339222254225. Corrected gauge-equivalent discrepancy <=3.552713678800501e-15; naive discrepancy up to 1.488001765855506. Max errors by N=4,8,16,32,64: 1.0403255672324638, .31102095929973395, .0814415914257367, .020606091443212016, .0051671614865043125. Corresponding max bounds 11.270879170034068, 2.817719792508517, .7044299481271292, .1761074870317823, .044026871757945577. First attempt erroneously applied the covariant defect bound to the deliberately noncovariant control and failed; removed that invalid assertion only for the naive control, reran successfully. This failure is expected because the naive mode average does not use the parallel frame, but no theorem is claimed about every naive discrepancy. No hyperbolic PDE, actual hardware, experimental noise, or independent CI replay. Finite-band flat experiment is not proof of a hyperbolic error constant; the chart proof is separate.
+
+Reproduction (executed):
+~~~python
+import numpy as np, math as m
+from scipy.special import jv,beta,gamma
+C=(2*m.acosh(1.5)+2*m.acosh(2))/2
+rng=np.random.default_rng(20261202); phi=(1+m.sqrt(5))/2; area=2*m.pi
+shapes=[(1.,0.),(phi,0.),(m.sqrt(2/m.sqrt(3)),-m.sqrt(2/m.sqrt(3))/2)]+[(p**.5,.2) for p in (2,4,8)]+[(rng.uniform(.7,2.5),rng.uniform(-.55,.55)) for i in range(6)]
+K=80.; maxratio=0.; maxgauge=0.; maxnaive=0.; maxerr={}; maxrel={}; count=0; maxlocal=0.
+def H(r):
+ z=C*r;v=np.empty_like(z);ok=z>1e-4;v[ok]=C*m.sqrt(m.pi)*gamma(7)*(2/z[ok])**6.5*jv(6.5,z[ok]);v[~ok]=C*beta(.5,7)*(1-z[~ok]**2/30);return v
+for a,b in shapes:
+ V=m.sqrt(area)*np.array([[a,b],[0,1/a]]); W=2*m.pi*np.linalg.inv(V).T; gmax=np.linalg.norm(V,2)**2
+ M=int(m.ceil(K/min(np.linalg.svd(W,compute_uv=False))))+4
+ n=np.stack(np.meshgrid(np.arange(-M,M+1),np.arange(-M,M+1),indexing='ij'),axis=-1).reshape(-1,2)
+ def spec(th):
+  z=n+th;r=np.linalg.norm(z@W.T,axis=1);ok=r<=K;return n[ok],z[ok],r[ok],H(r[ok])
+ def meas(th,N,naive=False):
+  nn,z,r,f=spec(th);p=np.prod(np.sinc((nn if naive else z)/N)**2,axis=1);defect=1-p
+  assert np.min(defect)>-1e-14
+  bound=gmax/(m.pi*N)**2*r*r
+  if not naive: assert np.max(defect-bound)<1e-12
+  return f.sum(),f@p,abs(f)@defect,abs(f)@bound
+ for th in [np.array([.17,.31]),rng.uniform(-.5,.5,2),np.array([.5,0.])]:
+  for N in [4,8,16,32,64]:
+   q,t,e,b=meas(th,N);q0,t0,e0,b0=meas(np.zeros(2),N)
+   err=abs((q-q0)-(t-t0)); bound=b+b0
+   assert err<=e+e0+1e-12 and e+e0<=bound+1e-12
+   maxratio=max(maxratio,err/bound);maxlocal=max(maxlocal,(e+e0)/bound)
+   q2,t2,*_=meas(th+np.array([1.,-1.]),N)
+   maxgauge=max(maxgauge,abs(t-t2)); assert abs(t-t2)<1e-11
+   _,v,*_=meas(th,N,True);_,v2,*_=meas(th+np.array([1.,-1.]),N,True);maxnaive=max(maxnaive,abs(v-v2))
+   maxerr[N]=max(maxerr.get(N,0),err);maxrel[N]=max(maxrel.get(N,0),bound);count+=1
+print('configurations',count,'max relative/bound',maxratio,'max absolute-mode/bound',maxlocal,'gauge corrected',maxgauge,'naive gauge discrepancy',maxnaive)
+print('max errors',maxerr,'max bounds',maxrel)
+~~~
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped Poincare error bound, pending independent manager audit. Physical prediction: for fixed calibrated wave medium, gauge, filter and regular mesh, the coherent receiver readout error is bounded by a positive energy-weighted sum times squared mesh size, not solely by detector count. Controls show this is ordinary conservative wave physics, not arithmetic selection. No fundamental physical discovery or broad falsification. Manager audit requested for chart Poincare constant, gauge covariance, signed-filter error and full-band summability. I28 causal identity accepted by M28 and integrated; I27 constants still pending. PA27 accepted fixed-flux Maxwell obstruction integrated. M28 annealed quantized flux result awaits its independent audit. P1 and G1 OPEN. RESUME HERE: compute a concrete geometry-specific receiver budget by bounding c_i using actual finite hyperbolic chart geometry and the local heat gradient spectral moment, or test phase reference errors with independently calibrated finite receiver transfer; do not repeat flat mesh sweep. Prior records unchanged.
