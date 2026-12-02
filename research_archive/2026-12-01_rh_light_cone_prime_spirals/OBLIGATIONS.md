@@ -1284,3 +1284,97 @@ print('restricted L1 max 5vs12,8vs12',np.max(np.sum(abs(p5-restrict(p12,12,5)),a
 Physical discriminator: prepare three coherent rotors in the zero-angular-momentum eigenstate, with independently calibrated inertia, pair coupling energies and angular offsets; measure joint angular momentum after free evolution under the stated static Hamiltonian. The opposite one-quantum exchange populations first differ cubically in lab time with coefficient (gphys1*gphys2*gphys3)/(2 hbar³) sin(Phi). Reversing the loop offset reverses contrast while disconnecting one edge removes it. Energy spectroscopy of this initial state provides an independent cos(Phi) third moment, after subtracting calibrated diagonal term. Preparation may require a quench to the static couplings; energy conservation holds after preparation, not across external switching. Finite coherence, rotor bandwidth and alignment, unequal inertias, mixed initial charge, and additional couplings affect measurements. This is a model-specific prediction with exact internal derivation; no actual apparatus results. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for these identities, audit pending. No prime spectrum or universal half-exponent derived. Loop amplitude memory is genuine but generic; neither it nor the discrete charge lattice proves RH as physics.
 
 RESUME HERE: manager audit sign of the two-path cubic term, time reversal, and distinction between spectral measure and actual frequency. Next distinct physical question: can independent local dynamics quantize or stabilize the gauge-invariant offset itself rather than prescribe it? If board assigns a different task follow it; distinguish from PS7's wave-action metric rotor torque and G12 winding defects. Test physical offset distribution/response under an added dynamical angular field with explicit total charge conservation; if generic continuous selection persists retire this mechanism as arithmetic selector. No routine notification or manuscript theorem promotion before peer review.
+
+
+## Physics integration P-I14 — 2026-12-02 UTC — autonomous loop-offset selection
+
+Preflight AGENTS 8db0201d, continuity 61459cfd, manager P-M13 BOARD 8d91a45e, audit e9dc0f87, ledger P-I13 4354bde8 and manuscript 06fbd811 read. Current task explicitly assigned by P-M13. P-I13 cubic population contrast and third spectral moment accepted by manager (not numerical rerun); appended scoped statement to manuscript. Historical arithmetic records unchanged. Complete old Cathedral records and full conversation transcripts not recovered; separate physics lane only. P1 OPEN.
+
+### Autonomous Hamiltonian and exact result
+
+Replace the prescribed third-edge offset by an independent compact rotor phi with angular momentum hbar*m. In the original conserved total charge zero sector, dimensionless H = sum_(i=1..3) d_i q_i² + d4 m² + g1 cos(theta1-theta2) + g2 cos(theta2-theta3) + g3 cos(theta3-theta1-phi). All d_i>0, g_i>0. Physical units Hphys=E0 H, d_i=hbar²/(2 I_i E0), g_i=G_i/E0. Total original rotor angular momentum commutes with H; the auxiliary rotor momentum alone need not. Static closed H conserves energy and norm. No externally specified loop offset, no prime input. A constant added to the third-edge phase is removable by translation of the free auxiliary angle. Optional probe -kappa cos(phi-theta) is explicit external static calibration, not part of autonomous selection.
+
+In charge coordinates use integer n=(n1,n2,n3): (q1,q2,q3,m)=(n1-n3,n2-n1,n3-n2,-n3); this is a bijection on the total-charge-zero lattice. The kinetic diagonal D(n) is positive definite, so the operator has compact resolvent (bounded hopping perturbation). Three cosine terms hop along the three independent unit axes by g_i/2. The gauge (-1)^(n1+n2+n3) converts all hops to negative. Positivity improving follows from the connected nearest-neighbor lattice, e.g. the Duhamel expansion of the heat semigroup; the ground state is unique and its transformed normalized coefficients u_n can be strictly positive. The physical operator exp(-i phi) shifts by (1,1,1), acquiring a minus sign in this gauge. Thus for every positive integer k,
+
+  <exp(-ik phi)> = (-1)^k sum_n u_n u_(n+k(1,1,1)),
+  0 < (-1)^k <exp(-ik phi)> < 1.
+
+Strict upper bound by Cauchy-Schwarz: equality requires a nonzero l² sequence invariant under a nonzero translation. The charge coefficients are real after gauge; all Fourier coefficients of the phase marginal after shifting phi by pi are positive. Elliptic regularity on the compact rotor torus makes the marginal smooth, so Fourier inversion is absolute. The phase marginal has its unique global maximum at phi=pi modulo 2pi: every cosine is at most one and the k=1 term is strictly positive. It is a probability distribution, NOT an exactly sharp phase or arithmetic ladder. If any coupling vanishes the corresponding n coordinate is conserved and the ground state is supported in a single such sector (each sector has constant missing coordinate; uniqueness of the ground state of the real scalar elliptic rotor Hamiltonian also follows from its positive angle-space heat kernel). Then every nonzero phase harmonic vanishes. This last argument needs only that the state is an eigenstate of the conserved missing-coordinate operator; the ground state is unique in total original charge zero by the angle-space positivity theorem on the reduced three-torus. The interference-generated phase bias is therefore genuinely loop-dependent. It is not an electromagnetic gauge theory.
+
+Weak-coupling coefficient: scale all g by lambda, put a_i=g_i/2 and define C(S)=sum over permutations pi of S of product over j=1..|S| [D(e_(pi1)+...+e_(pij))]^-1, C(empty)=1. Isolated ground eigenvalue at lambda=0 allows analytic perturbation. Leading u_n for n with entries 0 or 1 is lambda^|S| prod_(i in S) a_i C(S), by the shortest-path recursion; same for all negative entries. Every pair n,n+ones has total Manhattan path length at least 3, equality precisely n in {-1,0}³. Parity gauge under lambda reversal makes the phase expectation odd. Consequently
+  -<cos phi> = lambda³ a1 a2 a3 sum_(S subset {1,2,3}) C(S) C(S^c) + O(lambda^5).
+The coefficient depends on independently calibrated inertias and couplings, and is strictly positive. This is a quantitative falsifiable equilibrium prediction, not a fitted cubic law. For fixed positive couplings, analytic ground dependence on d4>0 implies a continuously varying order parameter; it tends to zero as d4 grows: ground energy <=0 from the constant trial state, potential >=-sum g, hence d4 <m²> <=sum g. The probability of m != 0 <=sum g/d4. The shift changes m by one, so its expectation vanishes in the large-d4 limit by Cauchy-Schwarz. There is no nonzero universally locked order-parameter magnitude.
+
+### Executed local simulation
+
+Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1. Sparse eigenpairs on n cube [-N,N]^3. Cutoffs N=3,5,7 at d=(1,1,1,1), g=(.8,1.1,.9): <cos phi>=-.189329990,-.189330654,-.189330654; ground energy -.572837351824,-.572837388655,-.572837388655. Most weighted non-ground transition among the lowest eight computed eigenvectors for exp(-i phi): gap .907564066,.907558954,.907558954, weight about .45156. These are measured energy differences in E0 units, not raw energies, and not a complete spectral measure. d4=.03,.1,.3,1,3,10,30 at N=5: first harmonic -.84457654,-.71710363,-.47531537,-.18933065,-.06759025,-.02069061,-.00692185. Extreme small-d4 truncation was not convergence-certified. All three one-edge deletion controls give max harmonic magnitude <3e-15. 20 random positive parameter controls at N=3: first harmonic range [-.21826016,-.05639476], selected gaps [.63254908,1.74247847] (finite-cutoff diagnostic).
+Weak lambda=.2,.1,.05,.025 with d=(1,1,1,1): measured -<cos phi>/lambda³=.29160823,.29564036,.29665934,.29691479 vs exact .297. With d=(.7,1.3,2,.4): .43924220,.44313948,.44411788,.44436278 vs exact .44444444. Pin kappa=1 gives <exp(-i phi)> at theta=0,pi/2,pi: +.56885717, -.11288212-.61975770i, -.65763393. The small pin kappa=.01 at pi/2 yields -.18931258-.01037384i. The response is continuously tunable, not topologically quantized. Maximum eigenpair residual constrained below 1e-9 for all tests; base cutoffs <4.1e-12. Initial run asserted strict positivity of numerically tiny fourth harmonics at small lambda and failed; final run used absolute 1e-12 sign tolerance for tiny higher moments while retaining strict negative first harmonic and the analytic strict-sign proof. Final exit 0. No lab or native CI execution.
+
+Executable reproduction (local script; no zeta values):
+~~~python
+import numpy as np
+from scipy.sparse import diags,coo_matrix
+from scipy.sparse.linalg import eigsh
+from itertools import product,permutations
+rng=np.random.default_rng(20261202)
+def model(N,d=(1,1,1,1),g=(.8,1.1,.9),kappa=0.,theta=0.):
+ n=np.array(list(product(range(-N,N+1),repeat=3))); idx={tuple(x):i for i,x in enumerate(n)}
+ q=np.c_[n[:,0]-n[:,2],n[:,1]-n[:,0],n[:,2]-n[:,1],-n[:,2]]; D=(q*q)@d
+ H=diags(D,format='csr',dtype=complex)
+ def shift(v):
+  j=[];i=[]
+  for l,x in enumerate(n):
+   k=idx.get(tuple(x+v))
+   if k is not None:i.append(k);j.append(l)
+  return coo_matrix((np.ones(len(i)),(i,j)),shape=H.shape).tocsr()
+ for v,a in zip(np.eye(3,dtype=int),g):
+  A=shift(v);H=H-a/2*(A+A.T)
+ S=shift(np.ones(3,dtype=int))
+ H=H+kappa/2*(np.exp(1j*theta)*S+np.exp(-1j*theta)*S.T)
+ return H,S,D
+def calc(N,d=(1,1,1,1),g=(.8,1.1,.9),kappa=0.,theta=0.,k=8):
+ H,S,D=model(N,d,g,kappa,theta)
+ v0=np.exp(-D/(1+max(g)));v0/=np.linalg.norm(v0)
+ if kappa==0:H=H.real
+ E,V=eigsh(H,k=k,which='SA',tol=2e-12,v0=v0);ix=np.argsort(E);E=E[ix];V=V[:,ix];u=V[:,0]
+ residual=np.max(np.linalg.norm(H@V-V*E,axis=0));assert residual<1e-9
+ c=[];v=u
+ for j in range(1,5):
+  v=S@v;c.append((-1)**j*np.vdot(u,v))
+ c=np.array(c);v=-S@u;weights=abs(V.conj().T@v)**2;j=np.argmax(weights[1:])+1
+ assert abs(np.linalg.norm(u)-1)<1e-10
+ if kappa==0 and min(g)>0:assert c[0].real<0 and np.all(c.real*np.array([-1,1,-1,1])>-1e-12) and max(abs(c))<1
+ return E[0],c,E[j]-E[0],weights[j],residual
+def coefficient(d,g):
+ def D(n):
+  a,b,c=n;return np.dot(d,[(a-c)**2,(b-a)**2,(c-b)**2,c*c])
+ def C(s):
+  z=0.
+  for p in permutations(s):
+   n=np.zeros(3,int);f=1.
+   for j in p:n[j]+=1;f/=D(n)
+   z+=f
+  return z
+ return np.prod(np.array(g)/2)*sum(C(s)*C(tuple(i for i in range(3) if i not in s)) for s in [tuple(i for i in range(3) if mask>>i&1) for mask in range(8)])
+for N in [3,5,7]:print('cutoff',N,calc(N))
+for d4 in [.03,.1,.3,1,3,10,30]:print('inertia',d4,calc(5,d=(1,1,1,d4)))
+for g in [(.8,1.1,0),(.8,0,.9),(0,1.1,.9)]:
+ x=calc(4,g=g);print('open',g,x);assert max(abs(x[1]))<1e-10
+for d in [(1,1,1,1),(.7,1.3,2,.4)]:
+ g=(.8,1.1,.9);c=coefficient(d,g);print('weak coeff',d,c)
+ for lam in [.2,.1,.05,.025]:
+  x=calc(4,d,tuple(lam*np.array(g)));r=-x[1][0].real/lam**3;print(lam,r,r/c-1)
+ assert abs(r/c-1)<.002
+for k in [.01,.1,1]:
+ for theta in [0,np.pi/2,np.pi]:print('pin',k,theta,calc(5,kappa=k,theta=theta)[:4])
+random=[]
+for i in range(20):
+ d=tuple(rng.uniform(.5,2,4));g=tuple(rng.uniform(.4,1.5,3));x=calc(3,d,g);random.append([x[1][0].real,x[2]])
+print('random extrema',np.min(random,0),np.max(random,0))
+~~~
+
+### Interpretation and next action
+
+Conditional lab discriminator: prepare the total-charge-zero low-temperature state in a four-rotor emulator with independently calibrated inertia and cosine couplings. Measure the auxiliary rotor's marginal and complex first Fourier harmonic, scan common coupling amplitude and verify the predicted absolute cubic coefficient, remove one edge and vary auxiliary inertia. Check that measured transition frequencies equal E0 times gap divided by hbar. A static pin is a separate controlled perturbation. State preparation, charge leakage, finite temperature, calibration and rotor imperfections not modeled. Exact identities CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; manager audit pending. Retire autonomous single-loop phase bias as a universal magnitude/frequency selector, not as a generic phase-coherence mechanism. No RH-specific physical claim, no notification.
+
+RESUME HERE: manager audit reduced charge-lattice bijection, PF strict sign, missing-edge uniqueness, cubic coefficient, and physical units; next distinct question only if assigned: couple two dynamical loop phases sharing an edge, test whether independently selected phase correlations yield a protected ratio of measured excitation gaps rather than the single-loop continuously tunable bias. No arbitrary arithmetic labels; compare disconnected and inertia controls. Do not repeat generic phase locking already covered.
