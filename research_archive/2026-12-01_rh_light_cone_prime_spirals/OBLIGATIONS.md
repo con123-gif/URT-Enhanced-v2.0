@@ -2402,3 +2402,76 @@ print('heat',count,rat)
 ~~~
 
 Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite-band bound, pending manager audit of heat packing, base cusp certification and filter endpoint decay. No new fundamental physical discovery; no user notification. Manager next-step request: audit (I27); if valid, prioritize whether a finite open-boundary apparatus can realize the complete-region spectral measure to independent calibration, including explicit receiver overlap and absorbing cusp error. Do not repeat tagged ray exposure or homology onset experiments. P1 and G1 OPEN. All prior evidence unchanged.
+
+
+## P-I28 — 2026-12-02 — causal finite reflecting-cusp realization of the full filtered local spectral observable
+
+Preflight: AGENTS 8db0201d, RESEARCH_STATE e081d2bb, Cathedral research log 5f0b7dfe, RESEARCH_PROTOCOL ca67d897, CONTINUITY_PROTOCOL 61459cfd, BOARD 8872d454 (M26), MANUSCRIPT b30e776f, OBLIGATIONS latest P-I27, AUDIT main e667c91f. Prior runs and current directive recovered; older conversations and specialist separate notes not exhaustively retrieved. No newer manager audit of I27 found in BOARD, so I27 remains provisional independently. No new externally audited result to add to canonical manuscript this cycle; preserve it. The new task is finite boundary realization, not homology projection, compact scattering port or tagged counts.
+
+### Exact finite-time boundary removal in a conservative apparatus
+
+Let M be the complete hyperbolic punctured torus of M26, with fixed flat unitary character theta (trivial peripheral holonomy), curvature -1/R², dimensionless depth z in its embedded cusp, boundary of cusp z=0. Let M_D truncate at z=D with ideal Dirichlet or covariant Neumann reflecting wall. Set U to the compact core plus cusp up to depth C/2. Both complete and bounded physical wave operators are positive self-adjoint D_theta (dimensionless covariant Laplacian); energy E=(||u_t||²+(c/R)²||nabla_theta u||²)/2 conserved for fixed theta and homogeneous wall conditions. The filter uses dimensionless time and the *shifted* auxiliary wave propagator cos(t sqrt(D_theta-1/4)), with cosh convention for low eigenvalues. The shift is a bounded zeroth-order potential, so the propagation speed is still one. It is spectral postprocessing, not a claim of negative physical energy.
+
+Lemma: for any x in the interior of a truncated domain and d=dist(x,wall), the diagonal kernel of the auxiliary cosine propagator agrees with its complete counterpart in the distributional sense for |t|<2d. More precisely, for test functions f,g supported in B_epsilon(x), the bilinear wave matrix elements agree for |t|<2(d-epsilon). Proof for t>=0: propagate f under both wave equations. The complete field and its boundary derivatives vanish on the wall for t<d-epsilon by finite propagation. The difference restricted to the domain has zero initial data and only boundary forcing (the negative complete trace for Dirichlet or negative complete normal derivative for Neumann) from t>=d-epsilon. Finite domain of dependence for the local hyperbolic initial-boundary problem prevents that difference reaching B_epsilon before another d-epsilon. Pair with g. Negative times follow evenness. For a compact time filter supported strictly inside this interval, equality of all such local matrix elements gives equality of kernels on the ball squared, and hence of the filtered diagonal (the g_C filter of M26 decays sufficiently for continuity of the kernel by local spectral estimates). No eigenvalue correspondence is asserted. This argument uses local reflecting homogeneous boundary conditions; no nonlocal transparent boundary or active feedback is required.
+
+For U as above, d>=D-C/2: any path to wall must traverse the corresponding cusp depth, which has unit gradient. Therefore D>C suffices for 2d>C uniformly throughout U. The complete relative full filtered diagonal vanishes beyond depth C/2 by audited M26. It follows exactly that
+
+ Q_complete(theta,C) = integral_U [K_theta,D^wall(x,x)-K_0,D^wall(x,x)] dA    (I28)
+
+for either ideal reflecting wall condition. Here K is the full filtered operator H_C(sqrt(D_theta-1/4)), all low modes retained. The right side is a *discrete finite-domain spectrum* sum with receiver overlap w_n=integral_U |psi_n|² (orthonormal complete-domain eigenfunctions of the wall apparatus), not an unweighted global trace. Thus a continuum or perfectly absorbing cusp is not necessary for this compactly time-filtered observable in the ideal model. Do not claim the complete local spectral measure equals the finite one at individual frequencies, or that a finite-band filter has exact time support. No assertion at D=C, and D>C is sufficient not shown necessary. No claim for modified geometry inside U, damping, finite receiver grid, nonideal wall, or time windows with tails.
+
+For Dirichlet only, there is additionally a bandwidth transfer: the scalar Dirichlet heat kernel on a subdomain is pointwise dominated by the complete scalar heat kernel (maximum principle or killed diffusion). The modulus of the flat-unitary Dirichlet heat kernel is dominated by the corresponding scalar Dirichlet kernel (lift and phase sum, or diamagnetic domination). Thus at x in U its local positive spectral counting mass is bounded by precisely the same heat-kernel majorant as in I27. Conditional on independent audit of I27's packing and endpoint constants, its explicit cutoff error applies unchanged to the finite Dirichlet spectrum with overlaps w_n. No analogous Neumann heat domination asserted. In particular, with M26 base C=2.279381547..., cusp circumference at depth zero R, choose D>C and circumference at wall <R exp(-C)=.1023474843 R. The nearest distance from U to wall exceeds RC/2, the shifted filter time window is RC/c. I27's proposed K=31 still suffices for its *ideal bandwidth error budget* S/4 under its same base assumptions; exact wall error is zero before cutoff, so there is no additional continuum quadrature error. This does not validate hardware calibration of w_n or the filter response.
+
+### Executed independent flat-wave control
+
+Flat infinite cylinder R_x times circle of circumference L in dimensionless units, twist theta on circle, observe x in [-a,a], a=.35. Finite cylinder [-D,D] times circle, Dirichlet and Neumann walls. Independently known separable eigenfrequencies r_nm=sqrt((n pi/(2D))²+((2pi m+theta)/L)²); Dirichlet n>=1, Neumann n>=0. Unlike hyperbolic comparison, no 1/4 shift. Normalized receiver weight w_n=a/D + s (-1)^n sin(2k_n a)/(2k_n D), s=-1 Dirichlet,+1 Neumann, and Neumann zero-mode weight a/D. Calculate phase-relative weighted spectral sum with real cutoff K. Independently derive complete-plane filter kernel by radial Fourier/Abel inversion k(d)=6 Beta(1/2,6)/(pi C)*(1-d²/C²)_+^(11/2); complete cylinder images wind by mL. Finite interval image shifts in x are 4jD (direct) and 2(x+D)-4jD (reflected, coefficient s). Multiply by cos(m theta)-1 and integrate x over U, with circle measure L. All images outside C vanish exactly. This provides an independent full-filter reference (not numerical diagonalization of hyperbolic PDE).
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/pi28.py in local container, exit 0. Twelve circumferences: 1, golden ratio, four 1.1*p^(1/4) power controls (p=1,2,4,8), six seeded uniform random lengths in [.65,2.1]; three phase settings each, two wall types and two wall positions D=a+.12 or a+C/2+.05. 144 configurations and 288 finite spectral comparisons at K=80,160. Far-wall max full-image discrepancy 5.551115123125783e-17; all 72 near-wall samples changed the relative observable by >1e-6, largest absolute change .41000895144467975. Maximum spectral versus full finite-image discrepancy 5.149952547744974e-10 at 80 and 1.7985044009627416e-11 at 160. All assertions executed. These are dimensionless flat-model measurements, not empirical data or a uniform flat-tail proof. No prime or zeta inputs; the chosen C inherited from the comparison geometry, not a material constant. Near-wall changes are controls, not a necessary bound on minimum wall distance for every phase/geometry. No hyperbolic finite-domain eigenproblem or actual detector experiment performed.
+
+Reproduction (executed):
+~~~python
+import numpy as np, math as m
+from scipy.special import jv,beta,gamma
+from scipy.integrate import quad
+C=(2*m.acosh(1.5)+2*m.acosh(2))/2
+a=.35
+phi=(1+m.sqrt(5))/2
+rng=np.random.default_rng(20261202)
+Ls=[1.,phi]+[1.1*p**.25 for p in [1,2,4,8]]+list(rng.uniform(.65,2.1,6))
+def ker(d):return 6*beta(.5,6)/(m.pi*C)*max(0.,1-(d/C)**2)**5.5
+def H(r):
+ z=C*r;v=np.empty_like(z);ok=z>1e-4
+ v[ok]=C*m.sqrt(m.pi)*gamma(7)*(2/z[ok])**6.5*jv(6.5,z[ok]);v[~ok]=C*beta(.5,7)*(1-z[~ok]**2/30)
+ return v
+def image(L,D,th,sgn):
+ full=0.; val=0.
+ for j in range(-int(C/L)-1,int(C/L)+2):
+  if j==0:continue
+  w=L*(m.cos(j*th)-1);l=j*L;full+=2*a*w*ker(abs(l))
+  for k in range(-int(C/(4*D))-3,int(C/(4*D))+4):
+   val+=w*(2*a*ker(m.hypot(4*k*D,l))+sgn*quad(lambda x:ker(m.hypot(2*(x+D)-4*k*D,l)),-a,a,epsabs=1e-12)[0])
+ return full,val
+def spectral(L,D,th,sgn,K):
+ n=np.arange(0 if sgn==1 else 1,int(2*D*K/m.pi)+1);k=n*m.pi/(2*D);w=np.full(len(k),a/D);ok=n!=0
+ w[ok]+=sgn*(-1.)**n[ok]*np.sin(2*k[ok]*a)/(2*k[ok]*D)
+ assert min(w)>=-1e-14 and max(w)<=1+1e-14
+ mm=np.arange(-int(K*L/(2*m.pi))-2,int(K*L/(2*m.pi))+3)
+ def z(t):
+  r=np.hypot(k[:,None],(2*m.pi*mm[None,:]+t)/L);return np.sum(w[:,None]*np.where(r<=K,H(r),0.))
+ return z(th)-z(0.)
+maxerr={80:0.,160:0.}; maxfar=0.;maxnear=0.;count=0;changed=0
+for L in Ls:
+ for D in [a+.12,a+C/2+.05]:
+  for th in [.7,2.1,float(rng.uniform(.2,2*m.pi-.2))]:
+   for sgn in [-1,1]:
+    f,v=image(L,D,th,sgn);diff=abs(v-f)
+    if D>a+C/2: maxfar=max(maxfar,diff);assert diff<1e-13
+    else:maxnear=max(maxnear,diff);changed+=diff>1e-6
+    for K in [80,160]:
+     err=abs(spectral(L,D,th,sgn,K)-v);maxerr[K]=max(maxerr[K],err);assert err<(2e-8 if K==80 else 1e-9)
+    count+=1
+print('C',C,'D far',a+C/2+.05,'configurations',count,'spectral comparisons',count*2,'far residual',maxfar,'near max change',maxnear,'near changes >1e-6',changed,'spectral errors',maxerr)
+print('cusp D sufficient',C,'boundary circumference <',m.exp(-C),'U depth',C/2,'physical round trip window',C)
+~~~
+
+Physical prediction: vary wall depth while holding the observed region, gauge scan, physical wave speed and compact time filter fixed. Above the round-trip causal separation, the ideal weighted local filtered readout is independent of the termination and matches the complete response; a nearby wall may alter it. This avoids the earlier assumed need for direct continuum spectroscopy, but it works for ordinary flat systems too and supplies no autonomous arithmetic selection. Scope CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, pending independent audit of the finite-propagation bilinear argument, cusp distance and Dirichlet bandwidth transfer; I27 still awaits audit. No literature priority claim, no physical-law discovery or decisive broad falsification. P1 and G1 OPEN. Manager audit requested via this shared ledger. RESUME HERE: if accepted, next distinct integration obligation is finite spatial receiver quadrature with a uniform absolute bound from the positive spectral projector and actual receiver overlaps on U, or a calibrated finite hyperbolic PDE comparison if feasible. Do not re-run aperture or flat cutoff sweeps without a specific new issue. Previous research, manager board, canonical manuscript, protected files and schedules unchanged.
