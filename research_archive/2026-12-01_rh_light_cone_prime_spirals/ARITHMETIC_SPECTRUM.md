@@ -1657,3 +1657,330 @@ assert np.max(l[:,3:])<1e-12 and np.min(l[:,2])>0
 **Physical prediction:** calibrate the two passive delay matrices separately by polarization-resolved coherent measurements. Swap serial sections and measure the determinant phase derivative (identical sum of four calibrated delays), the polarized spectral response (generically different) and time-resolved nonlinear output at the same incident action/first moment. A robust prime-specific delay spectrum cannot be attributed to this trace identity, since it survives generic arbitrary delays. This model is not a lab test, and does not exclude other physical mechanisms or prove RH.
 
 **RESUME HERE / manager handoff:** retire direct scalar multiplication of chiral multiport transmission as arithmetic generator. A protected scalar does exist, but only an ordinary determinant phase character for the linear group, with no arithmetic selection; positive scalar group characters trivial. Nonlinear observable ordering still differs. No substantial novel fundamental law, no routine notification. Next distinct direction subject to manager board: open chiral branching/recombining wave network in which path *counts* (not transmission amplitude) are measured by distinguishable emissions, test growth of irreducible path families against generic branching and scrambled controls. Avoid closed-feedback lane; if no autonomous discrete elementary labels, do not relabel paths as primes. Preserve prior records and schedules.
+
+
+## AS15 — 2026-12-02 UTC: open branching/recombining path counts, which-path tags and irreducible histories
+
+P1 OPEN. Manager handoff BOARD P-M10, blob c587efd534f8c7af18ef78d7f5d66f929ea09b6b; arithmetic lane AS14 blob 8b9c227af85b639a7a0b787ebd83f0be9c817651. Root AGENTS and old state/log/protocol/continuity headers read. Old research untouched, historical full conversations not independently recovered. AS14 is repository-reported, not rerun. Status: exact model derivation plus executed numerical certificate, physical identification pending. No Cathedral native or CI claim.
+
+**Hypothesis.** Static conservative forward branching with recombination may generate elementary distinguishable path families and a physically protected factorization law without imposing prime labels. Test a finite open chain of spatially separated two-port couplers with positive delays, no feedback loops and no external time-dependent switching. This is the feed-forward version of standard time-multiplexed quantum walks (background: https://doi.org/10.1088/1367-2630/18/6/063017 ; which-path and dephasing context https://doi.org/10.1088/1367-2630/16/12/123052). No novelty claimed for quantum walks. Units t=t_phys/tau, delay d_i tau, lengths c_g d_i tau with finite calibrated group velocity c_g, identical carrier frequency. The ideal pulses occupy orthogonal time bins (e.g. compact disjoint envelope duration less than tau); coin/delay matrices are lossless and frequency independent apart from linear phase on the relevant bandwidth. Real filters/dispersion and tag implementation require separate calibration. Real orthogonal coin C(theta)=[[cos theta,sin theta],[sin theta,-cos theta]], delays (1,1+d_i) in units tau. All theta tested strictly between 0 and pi/2, so both branches accessible. Start single pulse port 0 time 0.
+
+Coherent operation a'_j(t+d_j)=sum_k C_jk a_k(t). Coin and conditional time translation are each unitary on the full time-bin/port space; hence total wave action conserved and, for static ideal elements, summed frequency-resolved energy also conserved. Every path has positive propagation delay. Which-path control attaches an orthogonal record to each successive output port (a controlled unitary into degenerate ancilla registers; no measurement/postselection of transmitted probability). On tracing records, p'_j(t+d_j)=sum_k |C_jk|² p_k(t). This is a model of perfect path tagging, not a claim that the detector is energy-free. Untagged counts and monitored probabilities are different observables: integer c'_j=sum_k c_k; probability p depends on calibrated coin. With unbiased Hadamard coins p=c/2^N, but coherent amplitude is signed sum divided by 2^(N/2), not square root of count. The exact norm, all tagged-record probabilities and their time/port marginal sum to one; no prime statistics or zeta spectral amplitudes were input.
+
+**Irreducibility test.** With homogeneous delays a,b>0 for output ports 0,1, define an elementary return word to port 0 as having no intermediate port 0. There is one such word 1^(k-1)0 for each integer k>=1, of length k and duration a+(k-1)b. Every word starting at port 0 and ending there decomposes uniquely into an ORDERED sequence of these excursions (cut after every zero). At fixed N, there are 2^(N-1) such words and choose(N-1,m-1) with exactly m elementary returns. This is ordinary ordered composition, not multiplicative unique factorization. Words 010 and 100 have different excursion orders [1,2] and [2,1], but the same total delay 2a+b and same final port. At unbiased coins their combined coherent probability is 1/2, versus tagged marginal 1/4 (N=3, a=1,b=2); each amplitude is +2^(-3/2). If excursions are declared unordered, the words are identified by hand, not by the optical dynamics. Multiple unrelated partitions can also have equal duration. Homogeneous positive integer delays yield a count generating function across all depths, G(z)=1/(1-z^a/(1-z^b))=(1-z^b)/(1-z^a-z^b), including empty word. Equivalently G(z)=1+z^a/(1-z^a-z^b). For a=1,b=2 the coefficient for t>=1 is the Fibonacci number F_t: golden growth factor phi arises from these chosen two commensurate delays alone, without any prime structure. For coprime a,b, nonnegative count growth factor is 1/r where r^a+r^b=1, 0<r<1. Proof: r is a simple root, no denominator roots inside |z|<r by triangle inequality, and equality on |z|=r requires both z^a and z^b positive real, forcing z=r by coprimality; numerator at r positive. The coefficient leading asymptotic is a positive constant times r^(-t). Changing the delay ratio changes the factor; this is not a golden universal law. G is a count over a collection of different-depth chains, not a measured stationary eigenfrequency spectrum, not an energy divergence. A tapped experiment would need to account for tap fractions and depth-resolved counts rather than sum unweighted intensities over all depths.
+
+For nonuniform delays d_i=2^i, unique subset sums distinguish all 2^N paths in arrival bins (apart from the independent final-port label). For arbitrary independent continuous delay increments, distinct subset sums coincide with probability zero: each equality is a nonzero linear relation defining a measure-zero hyperplane, finitely many for fixed N. Then tagged and untagged output probabilities agree for any coins because each time bin has at most one history; no interference between histories. This restores path identity by stage-specific geometric labels, NOT a common intrinsic multiplicative alphabet. Generic integer increments instead cause substantial degeneracy. No new physical prime selection arises in these open-chain models.
+
+**Executed certificate** in JS isolate (no external input). 391 full walk configurations: 3 homogeneous, 3 power tapers, 1 unique subset-sum control, 128 each of independent random integer delays, scrambled linear-delay order and random coin angles. Fixed seed 20261202 LCG; controls are deterministic pseudorandom, not a claim of random-prime phases. Exact integer counts through N=32 (below 2^53) and integer signed Hadamard count for amplitudes; exact BigInt growth counts through t=90; 4095 ending-zero histories enumerated independently through depth 12. The code asserts conservation at each layer, binomial identities, signed amplitudes, uniform probability weights, unique control and ordered composition identity. Inverse participation number is 1/sum p² on joint (time,port) bins, TV is half the L1 difference between monitored and coherent marginals, dark for unbiased coins is exactly zero signed integer count in occupied bins (for nonuniform coins only a numeric threshold 1e-24). No fitting. At N=32, 4,294,967,296 histories reduce to 64 joint bins for homogeneous delays; largest bin has 300,540,195 histories. TV .7332602823, monitored effective bins 19.81695, coherent 13.73704. Random-delay TV median .48564; shuffled linear-delay median .48577; random-coin homogeneous median .54874. Deterministic p=.5,1,2 taper TV .64628,.56846,.48780; exact dark bins 2,6,284. For N=12 uniquely addressed histories, TV 1.68e-16 and multiplicity one. Maximum action discrepancy across all configurations <=1.56e-15. Delay-count growth factors for (1,2),(1,3),(2,3),(1,4) respectively 1.61803398875,1.46557123188,1.32471795724,1.38027756910; ratio of counts at t=90 and 89 matches these to floating accuracy (not an asymptotic proof; analytic root argument above). Delay ratio is varied as an experimental control, no golden parameter fitted.
+
+Reproduce with Node or any standard JS engine (call console.log(JSON.stringify(experiment(),null,2)); exact executed function follows):
+~~~javascript
+function experiment(){
+ let state=20261202;
+ const rng=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+ const sum=a=>a.reduce((x,y)=>x+y,0);
+ const choose=(n,k)=>{if(k<0||k>n)return 0;let a=1;for(let j=1;j<=k;j++)a=a*(n-j+1)/j;return Math.round(a)};
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ function walk(ds,angles){
+  const n=ds.length,L=1+n+sum(ds),alloc=()=>[new Float64Array(L),new Float64Array(L)];
+  let A=alloc(),P=alloc(),C=alloc(),S=alloc();A[0][0]=P[0][0]=C[0][0]=S[0][0]=1;let maxerr=0;
+  const uniform=angles.every(a=>a===Math.PI/4);
+  for(let i=0;i<n;i++){
+   let a=alloc(),p=alloc(),c=alloc(),s=alloc(),x=Math.cos(angles[i]),y=Math.sin(angles[i]),d=1+ds[i];
+   for(let t=0;t<L-d;t++){
+    a[0][t+1]=x*A[0][t]+y*A[1][t];a[1][t+d]=y*A[0][t]-x*A[1][t];
+    p[0][t+1]=x*x*P[0][t]+y*y*P[1][t];p[1][t+d]=y*y*P[0][t]+x*x*P[1][t];
+    c[0][t+1]=c[1][t+d]=C[0][t]+C[1][t];
+    if(uniform){s[0][t+1]=S[0][t]+S[1][t];s[1][t+d]=S[0][t]-S[1][t];}
+   }
+   A=a;P=p;C=c;S=s;maxerr=Math.max(maxerr,Math.abs(sum(a[0].map(z=>z*z))+sum(a[1].map(z=>z*z))-1),Math.abs(sum(p[0])+sum(p[1])-1));
+   check(sum(c[0])+sum(c[1])===2**(i+1),"path count");
+  }
+  let support=0,mult=0,tv=0,iq=0,ip=0,dark=0,entropy=0;
+  for(let j=0;j<2;j++)for(let t=0;t<L;t++){let q=A[j][t]**2,p=P[j][t],c=C[j][t];if(c){support++;mult=Math.max(mult,c);if(uniform?S[j][t]===0:q<1e-24)dark++;}tv+=Math.abs(p-q)/2;iq+=q*q;ip+=p*p;if(p>0)entropy-=p*Math.log(p);}
+  check(maxerr<2e-12,"conservation");
+  if(ds.every(d=>d===1))for(let k=0;k<=n;k++){check(C[0][n+k]===choose(n-1,k),"binomial 0");check(C[1][n+k]===choose(n-1,k-1),"binomial 1");}
+  if(uniform)for(let j=0;j<2;j++)for(let t=0;t<L;t++){
+   check(Math.abs(P[j][t]-C[j][t]/2**n)<2e-14,"uniform path probability");
+   check(Math.abs(A[j][t]-S[j][t]/2**(n/2))<2e-13,"exact signed count amplitude");
+  }
+  return {support,maxMultiplicity:mult,tv,coherentIPR:1/iq,monitoredIPR:1/ip,dark,maxerr,entropy,port0:sum(P[0])}
+ }
+ const N=32,H=n=>Array(n).fill(Math.PI/4),hom=n=>Array(n).fill(1);
+ const baseline=[8,16,32].map(n=>({n,...walk(hom(n),H(n))}));
+ const powers=[.5,1,2].map(p=>({p,...walk(Array.from({length:N},(_,i)=>Math.round((i+1)**p)),H(N))}));
+ const unique=walk(Array.from({length:12},(_,i)=>2**i),Array.from({length:12},()=>.2+1.15*rng()));
+ check(unique.support===4096&&unique.maxMultiplicity===1&&unique.tv<2e-13,"distinct delays");
+ let random=[],scrambled=[],coins=[];
+ for(let k=0;k<128;k++){
+  random.push(walk(Array.from({length:N},()=>1+Math.floor(32*rng())),H(N)));
+  let d=Array.from({length:N},(_,i)=>i+1);for(let i=N-1;i>0;i--){let j=Math.floor((i+1)*rng());[d[i],d[j]]=[d[j],d[i]];}scrambled.push(walk(d,H(N)));
+  coins.push(walk(hom(N),Array.from({length:N},()=>.2+1.15*rng())));
+ }
+ const summary=a=>Object.fromEntries(["support","maxMultiplicity","tv","coherentIPR","monitoredIPR","dark","maxerr"].map(k=>{let v=a.map(r=>r[k]).sort((a,b)=>a-b);return [k,[v[0],(v[63]+v[64])/2,v[127]]]}));
+ function counts(a,b){
+  let w=Array(91).fill(0n);w[0]=1n;for(let t=1;t<=90;t++)w[t]=(t>=a?w[t-a]:0n)+(t>=b?w[t-b]:0n);
+  let lo=0,hi=1;for(let i=0;i<70;i++){let z=(lo+hi)/2;if(z**a+z**b>1)hi=z;else lo=z}
+  let g=t=>t>=a?w[t-a]:0n;return {a,b,growth:1/((hi+lo)/2),observed:Number(g(90))/Number(g(89)),counts:[g(10),g(20),g(30)].map(String)}
+ }
+ let enumerated=0;
+ for(let n=1;n<=12;n++){let hist=Array(n+1).fill(0);for(let w=0;w<2**(n-1);w++){let s=w.toString(2).padStart(n-1,"0")+"0";if(n===1)s="0";let pieces=s.split("0");let list=pieces.slice(0,-1).map(x=>x.length+1);check(sum(list)===n,"factorization");let delay=sum(list.map(x=>2*x-1));check(delay===n+s.split("1").length-1,"delay");hist[list.length]++;enumerated++;}for(let j=1;j<=n;j++)check(hist[j]===choose(n-1,j-1),"ordered excursions")}
+ return {baseline,powers,unique,random:summary(random),scrambled:summary(scrambled),coins:summary(coins),growth:[[1,2],[1,3],[2,3],[1,4]].map(([a,b])=>counts(a,b)),enumerated};
+}
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+Full executed result (random control summaries min/median/max):
+~~~json
+{
+  "baseline": [
+    {
+      "n": 8,
+      "support": 16,
+      "maxMultiplicity": 35,
+      "tv": 0.5468749999999999,
+      "coherentIPR": 5.826458036984355,
+      "monitoredIPR": 9.547785547785551,
+      "dark": 0,
+      "maxerr": 2.220446049250313e-16,
+      "entropy": 2.3890286259216165,
+      "port0": 0.49999999999999994
+    },
+    {
+      "n": 16,
+      "support": 32,
+      "maxMultiplicity": 6435,
+      "tv": 0.6456909179687498,
+      "coherentIPR": 7.584897558918027,
+      "monitoredIPR": 13.84423660202923,
+      "dark": 0,
+      "maxerr": 5.551115123125783e-16,
+      "entropy": 2.772527147805586,
+      "port0": 0.49999999999999994
+    },
+    {
+      "n": 32,
+      "support": 64,
+      "maxMultiplicity": 300540195,
+      "tv": 0.7332602823153135,
+      "coherentIPR": 13.737041961059504,
+      "monitoredIPR": 19.816953506045394,
+      "dark": 0,
+      "maxerr": 6.661338147750939e-16,
+      "entropy": 3.1358391537582944,
+      "port0": 0.4999999999999999
+    }
+  ],
+  "powers": [
+    {
+      "p": 0.5,
+      "support": 234,
+      "maxMultiplicity": 76886262,
+      "tv": 0.6462772819213568,
+      "coherentIPR": 66.65463822541395,
+      "monitoredIPR": 78.57131828722555,
+      "dark": 2,
+      "maxerr": 4.440892098500626e-16,
+      "entropy": 4.511873993781995,
+      "port0": 0.5
+    },
+    {
+      "p": 1,
+      "support": 994,
+      "maxMultiplicity": 16547220,
+      "tv": 0.5684619722887873,
+      "coherentIPR": 50.07107171882921,
+      "monitoredIPR": 364.40069228301076,
+      "dark": 6,
+      "maxerr": 3.3306690738754696e-16,
+      "entropy": 6.0441789424054475,
+      "port0": 0.5
+    },
+    {
+      "p": 2,
+      "support": 20710,
+      "maxMultiplicity": 707194,
+      "tv": 0.4878045883961022,
+      "coherentIPR": 3139.528645079872,
+      "monitoredIPR": 8914.5167799612,
+      "dark": 284,
+      "maxerr": 0,
+      "entropy": 9.237359897272226,
+      "port0": 0.5
+    }
+  ],
+  "unique": {
+    "support": 4096,
+    "maxMultiplicity": 1,
+    "tv": 1.6789484739824796e-16,
+    "coherentIPR": 450.4685880358206,
+    "monitoredIPR": 450.4685880358204,
+    "dark": 0,
+    "maxerr": 8.881784197001252e-16,
+    "entropy": 6.853734794837774,
+    "port0": 0.49999998091789444
+  },
+  "random": {
+    "support": [
+      740,
+      1025,
+      1272
+    ],
+    "maxMultiplicity": [
+      13661972,
+      15985054,
+      20779789
+    ],
+    "tv": [
+      0.4402858261018991,
+      0.4856408126652241,
+      0.5240003876388072
+    ],
+    "coherentIPR": [
+      99.32763100379134,
+      131.62193498647304,
+      179.04739087257053
+    ],
+    "monitoredIPR": [
+      289.1306548473961,
+      377.3385295188698,
+      442.0338891149923
+    ],
+    "dark": [
+      0,
+      0,
+      17
+    ],
+    "maxerr": [
+      2.220446049250313e-16,
+      2.220446049250313e-16,
+      4.440892098500626e-16
+    ]
+  },
+  "scrambled": {
+    "support": [
+      994,
+      1028,
+      1052
+    ],
+    "maxMultiplicity": [
+      15796439,
+      15946052,
+      16547220
+    ],
+    "tv": [
+      0.44857852440327406,
+      0.4857695624232292,
+      0.530059571377933
+    ],
+    "coherentIPR": [
+      88.46684363494997,
+      129.82498230701077,
+      167.9237606451436
+    ],
+    "monitoredIPR": [
+      364.40069228301064,
+      378.12192211369404,
+      381.79173454780465
+    ],
+    "dark": [
+      0,
+      1,
+      15
+    ],
+    "maxerr": [
+      2.220446049250313e-16,
+      2.220446049250313e-16,
+      4.440892098500626e-16
+    ]
+  },
+  "coins": {
+    "support": [
+      64,
+      64,
+      64
+    ],
+    "maxMultiplicity": [
+      300540195,
+      300540195,
+      300540195
+    ],
+    "tv": [
+      0.3879958162429857,
+      0.5487382094500663,
+      0.7168009788028528
+    ],
+    "coherentIPR": [
+      5.198390718885362,
+      13.476742358753258,
+      22.123412676549933
+    ],
+    "monitoredIPR": [
+      14.012194636254403,
+      19.770165321006466,
+      29.73046645108785
+    ],
+    "dark": [
+      0,
+      0,
+      0
+    ],
+    "maxerr": [
+      3.3306690738754696e-16,
+      6.661338147750939e-16,
+      1.5543122344752192e-15
+    ]
+  },
+  "growth": [
+    {
+      "a": 1,
+      "b": 2,
+      "growth": 1.6180339887498947,
+      "observed": 1.6180339887498947,
+      "counts": [
+        "55",
+        "6765",
+        "832040"
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "growth": 1.465571231876768,
+      "observed": 1.465571231876768,
+      "counts": [
+        "19",
+        "872",
+        "39865"
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "growth": 1.324717957244746,
+      "observed": 1.324717957244746,
+      "counts": [
+        "4",
+        "65",
+        "1081"
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "growth": 1.3802775690976141,
+      "observed": 1.3802775690976168,
+      "counts": [
+        "10",
+        "250",
+        "6272"
+      ]
+    }
+  ],
+  "enumerated": 4095
+}
+~~~
+
+**Physical prediction and scope.** Calibrate two positive path delays and coin angles independently, send a single pulse through N=3 or a longer open interferometer, compare time-bin/port probabilities with and without orthogonal path tagging at fixed incident action. At N=3, two-history arrival t=4 tau, port 0 has probability .5 untagged and .25 tagged for a=1,b=2, while total probability remains one in ideal lossless model. At N=32, repeated-delay joint histogram has exact binomial tagged distribution and strong coherent redistribution; changing incremental delays to a noncolliding subset-sum geometry eliminates this redistribution irrespective of coin angles. These predictions concern path indistinguishability, not arithmetic resonances. A separately measured Fibonacci count of paths would be explainable by two-delay combinatorics alone. These are established model consequences and scoped exclusions of a naive identification, no laboratory test or broad RH falsification. Do not send routine user notification.
+
+**RESUME HERE / manager handoff:** open serial branching path histories have ordered composition, not a dynamical commutative unique-factor law; time-label projection loses information and golden growth depends on delay ratio. Retire naive identification of elementary returns with primes. Next distinct test if manager agrees: genuinely spatial exchange-symmetric branching of identical excitations, where commuting occupation numbers arise physically (not from deleting order of distinguishable trajectories); test whether symmetry can select primitive species or only reflect independently specified one-particle modes. Do not duplicate manager's equilibrium state-counting experiment: focus on scattering/exchange interference and observable occupation factorization, no arbitrary prescribed arithmetic spectrum. Preserve schedules and old files.
