@@ -3980,3 +3980,50 @@ console.log(JSON.stringify(experiment(),null,2));
 ```
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact action/energy bound and finite numerical experiment. Ordinary avoided crossing, not an arithmetic selector; no user notification. No board, workflow, schedule or previous result changes. RESUME HERE: distinguish repeated reciprocal passage and phase-memory from statistically stationary redistribution with a third independent mode or separately calibrated dephasing control, unless manager has a more direct physical discriminator. Do not infer equilibration from a single conversion or a fitted decay.
+
+
+## X28 — 2026-12-02 UTC: repeated reciprocal crossings, phase memory and the energy-neutral dephasing control
+
+Manager board P-M22 (blob 264d7018d1243817d94580dad749533fd06893cc), X27 exposition prior blob 29a04afb28ba34051a5a199fafb331a72903bd4e. Root AGENTS and continuity protocol consulted. Scope is independent RH physics, not Cathedral calculation, not manager thermal stress. Hypothesis: multiple reciprocal passages erase initial mode preparation and create a population selector without a bath. Test against an independently specified phase-randomization control, not presumed equilibrium.
+
+Extend X27 by harmonic restoring energy: H=M(v²+Omega² q²)/2+N(omega0+g Sx+d(q) Sz), with d=a tanh q or power-tail d=a q/sqrt(1+q²) or arctan control. Here q dimensionless, M generalized inertia, N fixed total action, S unit Bloch vector, omega0=3, Omega=.04, initial q=-2, v=0, S antiparallel to b=(g,0,d). Frequencies measured in inverse time unit; H in energy unit and N in action unit. Dynamics qdot=v, vdot=-Omega²q-N d'(q) Sz/M, Sdot=2b cross S. The exact autonomous Hamiltonian conserves H, N and |S|². Time reversal is v -> -v, Sy -> -Sy with q,Sx,Sz unchanged. Positive wave energy for every tested profile. Mechanical motion is not prescribed in the simulation.
+
+Intervene at externally timed intervals pi/Omega (near, not exactly at, mechanical turning points). Rotate S about b(q)/|b(q)| through an independently sampled uniform phase; q,v unchanged. This exactly preserves instantaneous wave energy, total action, Bloch norm and instantaneous eigenmode occupation P=(1+b dot S/|b|)/2. Individual runs remain pure; averaging random rotations removes transverse ensemble coherence at fixed q. This is an ideal phase-randomization intervention, not autonomously generated decoherence; energy accounting of the physical apparatus not modeled. A real phase kick would require calibration to check no net energy/shape impulse. A coherent half-passage is a unitary map. In the fixed periodic trajectory limit, dephasing in the instantaneous basis after each half-passage gives the doubly stochastic two-state transition Pnext=p+(1-2p)P. For an odd d and symmetric forward/reverse mechanical trajectory the flip probability p is the same in either direction (time reversal). Hence P_j=[1-(1-2p)^j]/2 from ground preparation. For finite backreaction this scalar recurrence is approximate because future q depends on S; not a theorem for stochastic finite-inertia runs. No arithmetic input.
+
+Executed local V8 RK4, 12 material/constitutive sets including six random controls and power-tail law; 480 phase-randomized trajectories, 12 coherent trajectories (each also time-reversed), one coherent timestep refinement. Eight half-period passages per forward trajectory. Baseline g=.12,a=.8,N=.00002,M=1; p=.4945540718835743. Baseline coherent P oscillates from .0415849354 to .7100325930 after initial passage; stochastic means from passage 2 to 8 range .4975354469 to .5295874231, with nominal sampling SE .02216–.03134 (deterministic LCG seeds, no independent RNG audit). At passage 8 mean .5295874231, SE .0262048222; coherent .7100325930. Other material controls have first flip probabilities .20765–.74073; stochastic final means .41730–.61620, some appreciably different from the fixed-path recurrence (do not assert quantitative agreement across all controls). With 10x action, maximum turning-point displacement error relative to amplitude 2 is .10247, so fixed-path recurrence not reliable there. Maximum sampled absolute dimensionless energy drift 7.684e-15, squared Bloch norm error 8.762e-6, combined max absolute kick energy/population error 5.552e-16 (both dimensionless, distinct quantities), coherent return coordinate error 5.894e-6, baseline refinement occupation discrepancy 7.633e-6. No uniform numerical bound. These measurements show reversible repeated passages, and near-half ensemble occupancy in a deliberately randomized control; half occupancy does not establish a thermodynamic equilibrium, arithmetic critical threshold, or irreversibility. The two-mode model provides no independent logarithmic arithmetic spectrum.
+
+Reproduce (Node JS, deterministic seeds, prints full receipt; the threshold assertions were added after the executed calculation and are satisfied by the reported values):
+```js
+function experiment(){
+const O=.04,H=Math.PI/O,A=2;
+function run({g=.12,a=.8,shape=0,N=.00002,M=1,steps=2048,cycles=8,seed=1,noise=false,reverse=false}={}){
+let state=[-A,0,0,0,0],rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),dt=H/steps;
+const det=q=>shape===0?[a*Math.tanh(q),a/Math.cosh(q)**2]:shape===1?[a*q/Math.sqrt(1+q*q),a/(1+q*q)**1.5]:[a*Math.atan(q),a/(1+q*q)];
+let d=det(state[0])[0],r=Math.hypot(g,d);state[2]=-g/r;state[4]=-d/r;
+const initial=state.slice(),energy=([q,v,x,y,z])=>M*(v*v+O*O*q*q)/2+N*(3+g*x+det(q)[0]*z),e0=energy(state);
+function f([q,v,x,y,z]){let [b,bp]=det(q);return [v,-O*O*q-N*bp*z/M,-2*b*y,2*(b*x-g*z),2*g*y]}
+function step(s){const add=(u,k,h)=>u.map((x,i)=>x+h*k[i]);let k=f(s),l=f(add(s,k,dt/2)),m=f(add(s,l,dt/2)),p=f(add(s,m,dt));return s.map((x,i)=>x+dt*(k[i]+2*l[i]+2*m[i]+p[i])/6)}
+function obs(s){let [q,v,x,y,z]=s,b=det(q)[0];return (1+(g*x+b*z)/Math.hypot(g,b))/2}
+let pop=[],maxE=0,maxNorm=0,maxKick=0,turnDrift=0;
+for(let j=0;j<cycles;j++){
+for(let i=0;i<steps;i++){state=step(state);if(i%32===0){maxE=Math.max(maxE,Math.abs(energy(state)-e0));maxNorm=Math.max(maxNorm,Math.abs(state[2]**2+state[3]**2+state[4]**2-1));}}
+pop.push(obs(state));turnDrift=Math.max(turnDrift,Math.abs(Math.abs(state[0])-A));
+if(noise){let [q,v,x,y,z]=state,b=det(q)[0],r=Math.hypot(g,b),u=g/r,w=b/r,dot=u*x+w*z,theta=2*Math.PI*rnd(),c=Math.cos(theta),s=Math.sin(theta),old=energy(state),oldP=obs(state);
+state=[q,v,x*c-w*y*s+u*dot*(1-c),y*c+(w*x-u*z)*s,z*c+u*y*s+w*dot*(1-c)];maxKick=Math.max(maxKick,Math.abs(energy(state)-old),Math.abs(obs(state)-oldP));}
+}
+let echo=null;if(reverse){state[1]*=-1;state[3]*=-1;for(let i=0;i<cycles*steps;i++)state=step(state);state[1]*=-1;state[3]*=-1;echo=Math.max(...state.map((x,i)=>Math.abs(x-initial[i])))}
+return {pop,maxE,maxNorm,maxKick,turnDrift,echo}
+}
+let specs=[{},{shape:1},{shape:2},{g:.08},{g:.18},{N:.0002}];let seed=921;let rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+for(let i=0;i<6;i++)specs.push({shape:i%3,g:.075+.09*rng(),a:.65+.3*rng()});
+let rows=specs.map((s,i)=>{let coherent=run({...s,reverse:true}),ensemble=Array.from({length:i===0?128:32},(_,k)=>run({...s,noise:true,seed:10007+100003*k})),mean=coherent.pop.map((_,j)=>ensemble.reduce((t,x)=>t+x.pop[j],0)/ensemble.length),se=mean.map((v,j)=>Math.sqrt(ensemble.reduce((t,x)=>t+(x.pop[j]-v)**2,0)/(ensemble.length*(ensemble.length-1)))),p=coherent.pop[0],markov=mean.map((_,j)=>(1-(1-2*p)**(j+1))/2),max=k=>Math.max(coherent[k],...ensemble.map(x=>x[k]));return {s,p,coherent:coherent.pop,mean,se,markov,maxE:max("maxE"),maxNorm:max("maxNorm"),maxKick:max("maxKick"),turnDrift:max("turnDrift"),echo:coherent.echo}});
+let ref=run({steps:4096,reverse:true}),base=rows[0],summary={cases:rows.length,trajectories:12+128+11*32+1,maxE:Math.max(...rows.map(x=>x.maxE)),maxNorm:Math.max(...rows.map(x=>x.maxNorm)),maxKick:Math.max(...rows.map(x=>x.maxKick)),maxEcho:Math.max(...rows.map(x=>x.echo)),refDiff:Math.max(...ref.pop.map((x,i)=>Math.abs(x-base.coherent[i]))),baseMarkovMax:Math.max(...base.mean.map((x,i)=>Math.abs(x-base.markov[i])))};
+if(!(summary.maxE<1e-12&&summary.maxNorm<1e-5&&summary.maxKick<1e-14&&summary.maxEcho<1e-5&&summary.refDiff<1e-5&&summary.baseMarkovMax<.04))throw Error(JSON.stringify(summary));
+return {summary,rows};
+}
+console.log(JSON.stringify(experiment()));
+```
+
+Physical discriminator: independently calibrate the gap and mechanical oscillator with phase modulation off, measure both complex mode quadratures and shape velocity, compare coherent round-trip return (reverse mechanical velocity and complex-conjugate amplitudes) with an ensemble receiving calibrated energy-neutral phase shifts. Monitor energy before and after each intervention, absolute mode actions, and population versus phase, not just population averages. Identical instantaneous action/energy do not imply identical subsequent populations. Deliberately random-phase samples cannot demonstrate bathless equilibration. No lab measurements, CI rerun or independent audit.
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact Hamiltonian reversal, ideal kick invariants and finite numerical control. No user-facing discovery. Retain as population-vs-coherence control; retire interpreting 1/2 average from generic random phase as arithmetic selection. RESUME HERE: test genuinely autonomous third-mode phase memory and distinguish phase averaging from transport of conserved energy into a separately measurable mode; avoid another externally randomized two-mode sweep. No board or schedule changes.
