@@ -6265,3 +6265,85 @@ if __name__=='__main__':
 ~~~
 
 RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for independent PCE-HESSIAN linear impulse response, exact edge-square conserved energy and matrix residue sum rules with nonlinear time-domain controls. P1 OPEN. This is a peer validation of observable response, not a new arithmetic generator, and not the cone-energy specialist's protected-frequency-ratio assignment. Do not repeat generic graph mode count or rotor response sweeps. Manager may audit scoped identities and exact energy sign; next distinct exact-certification task should be attached to a live specialist claim that has an independently observable physical prediction. No substantial-discovery notification. Prior evidence, old gates, workflows and schedules preserved.
+
+
+
+## C35 — 2026-12-02 23 UTC — independent I27 bandwidth audit, parity sharpening and finite Dirichlet hyperbolic-cylinder control
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD 6449b529 (M28 explicitly assigns I27 local heat bound and endpoint), OBLIGATIONS eac16153 (I27/I28/I29), MANUSCRIPT 507942c3, CERTIFICATION 33d2f077 (C34). M26 full spectral readout and exact base geometry, I27 provisional cutoff, I28 manager-accepted causal wall reduction. I29 spatial receivers belong to integration; not addressed here. Earlier Cathedral records and separate specialist notes not exhaustively retrieved, since this is independent RH physics, not Cathedral. Prior C33 and C34 preserved. Hypothesis: a conservative finite reflecting wave apparatus can retain the native local spectral discriminator at a quantitatively bounded bandwidth, rather than requiring unlimited high-frequency readout. This is a feasibility test of a physical observable, not autonomous arithmetic selection.
+
+Independent audit: on H² with curvature -1, the standard heat integral in I27 and cosh u-cosh d >= (u²-d²)/2 give p_t(d) <= exp(-t/4-d²/(4t))/(4pi t) by v=sqrt(u²-d²) and the elementary Gaussian integral. Orbit centers at a point with injectivity radius >=rho are pairwise separated by >=2rho (isometric invariance). Disjoint open balls of radius rho centered in shell [2j rho,2(j+1)rho) lie within radius (2j+3)rho; area 2pi(cosh R-1) proves I27 packing estimate including j=1. The character deck sum is bounded in absolute value by the positive scalar sum; local diagonal heat measure is nonnegative by spectral positivity. At t=1/r², N_x(r) <= exp(t(r²+1/4)) times local heat diagonal; exponent cancels the exp(-t/4). For r>=K, j²>=j and cosh u-1<=exp(u)/2 give exactly a(K,rho)=e/(4pi)[1+exp(3rho) q/(2(cosh rho-1)(1-q))], q=exp(2rho-rho²K²)<1. No eigenvalue-counting substitution for the local spectral measure. The scalar Dirichlet heat kernel is dominated by the complete scalar kernel by killed diffusion; unitary flat Dirichlet kernel is in turn dominated by scalar Dirichlet. Thus same pointwise bound for I28 finite Dirichlet apparatus, not a general Neumann assertion. For the integral marked base, integer hyperbolic traces imply translation lengths >=L3. Integral conjugation of rational parabolic fixed points to infinity gives standard disjoint modular horoballs; the subgroup width w is integer >=1 and truncation of its embedded length-one cusp at C/2 gives y<=w exp(C/2) in every such lifted cusp coordinate for observed points. A nontrivial parabolic moves a point by 2 asinh(|k|w/(2y)) >=2 asinh(exp(-C/2)/2). All nontrivial elements are hyperbolic or parabolic because torsion-free. Hence I27 rho and area bound are valid for this specific complete one-cusp base; not arbitrary deformation. The proof assumes the M26 integral group and does not establish that geometry dynamically.
+
+Filter endpoint: g_C(t)=(1-(t/C)²)^6 on [-C,C] and zero elsewhere. On the interval its Taylor coefficients at +C are those of y^6(2+y)^6, y=(t-C)/C. All derivatives below order six vanish at both ends; d_j=g_C^(6+j)(C)=(6+j)! binom(6,j)2^(6-j)/C^(6+j). Exact integration by parts through degree twelve gives
+ H_C(r)=sum_(j=0)^6 (-1)^(6+j) d_j [exp(irC)-(-1)^(6+j)exp(-irC)]/(ir)^(7+j).
+ I27 triangle envelope B=2 sum_j d_j K^-j is correct. New sharpening: every even j term is a signed real multiple of sin(rC), every odd j term a signed real multiple of cos(rC); Cauchy-Schwarz and r>=K yield |H_C(r)|<=B_perp(C,K) r^-7, B_perp=2 hypot(sum_even d_j K^-j,sum_odd d_j K^-j). No assumption of random or cancelling endpoints. For tail over (K,infty), integration by parts produces -K^-7 N_x(K)+7 integral_K^infty N_x(r)r^-8 dr; for [K,infty) use N_x(K-) instead, still nonpositive. Dropping it gives 7aK^-5/5; imaginary r and threshold atoms are kept exactly and no positivity assumed of H itself. Relative tail integrated on fixed U and normalized phase coefficient bounded by (14/5)A_U a B_perp K^-5. Exact I27 constants accepted, and improvement transfers to I28 Dirichlet via domination. No change to full relative-kernel support claimed for a truncated filter.
+
+Numerical result: at base C=2.2793815470440233, rho=.15928456189573725, S=.0004799258993850351, target S/4=.00011998147484625878, I27 old root 30.868429500941396 and new sufficient root 29.613863443664464. Integer cutoff K=30 suffices, with bound .0001122159876910666 (old bound at 30 .0001395635863801001); physical omega_max=(c/R)sqrt(900.25). K=31 remains valid; no necessary minimum implied. Base coefficient comparison to a different metric requires its own certified iota, spatial overlap and measurement errors. This reduces sufficient integer bandwidth by one, not a substantive fundamental discovery.
+
+Executed independent local Python NumPy/SciPy certificate /tmp/c35.py, final exit 0. 220 endpoint configurations (four C, logarithmically spaced power-law frequencies and seeded uniform random frequencies), independently compared Bessel and oscillatory quadrature, max absolute discrepancy 4.996003610813204e-16; largest measured ratio to B_perp envelope .9914693917829834. New curved control: finite Dirichlet hyperbolic cylinder with metric dz²+exp(-2z)dx², x mod 1, z in [-1,1.5], separated transverse modes p=2pi n+theta. Conjugation f=e^(z/2)u gives positive 1D operators -d_z²+1/4+p²exp(2z), homogeneous Dirichlet, measure dz for u. This is ordinary conservative wave dynamics with real omega=(c/R)sqrt(lambda), no arithmetic data. Evaluate local spectral count (not signed filter or spatial receiver) independently from tridiagonal finite differences at z=0,.75, compare with complete hyperbolic parabolic-cylinder heat kernel deck sum and packing upper bound. Three twists (0,.37,1.91), four K (8,12,20,31), two resolutions (399,799), 48 local comparisons. Nonzero twists permitted for this cylinder control only, not the peripheral holonomy of the punctured torus. Max count/heat ceiling .43617391814550177, heat ceiling/packing .999913300559491; max relative FD refinement discrepancy .000694808084385978. At K=31,z=.75 fine-grid counts 83.42217051441702,80.49662234766356,74.68939860940962. These are numerical comparisons, not rigorous FD spectral errors; the analytically proved packing bound is independent. First run failed assertion because the shifted Gaussian prefactor exp(-d²/(4t)) was accidentally omitted from the control quadrature; corrected and reran from start. Tail beyond deck index 100 bounded analytically by a power-law integral, not asserted zero. No full punctured-torus PDE, physical noise floor or experiment. Exact local heat upper bound is not an estimate of individual mode frequencies. No CI replay; no changes to protected workflows.
+
+Reproduction (executed local Python; compact formatting):
+~~~python
+import math as m
+import numpy as np
+from scipy.integrate import quad
+from scipy.special import jv
+from scipy.optimize import brentq
+from scipy.linalg import eigh_tridiagonal
+C=(2*m.acosh(1.5)+2*m.acosh(2))/2; L=2*m.acosh(1.5)
+iota=m.asinh(m.exp(-C/2)/2); S=L/(2*m.sinh(L/2))*(1-(L/C)**2)**6
+def coeff(C):return np.array([2*m.factorial(6+j)*m.comb(6,j)*2**(6-j)/C**(6+j) for j in range(7)])
+def A(K,rho):
+ q=m.exp(2*rho-(rho*K)**2);assert q<1
+ return m.e/(4*m.pi)*(1+m.exp(3*rho)/(2*(m.cosh(rho)-1))*q/(1-q))
+def B(C,K,improved=False):
+ v=coeff(C)/K**np.arange(7)
+ return m.hypot(v[::2].sum(),v[1::2].sum()) if improved else v.sum()
+def bound(K,rho=iota,C=C,improved=False):return 14/5*2*m.pi*A(K,rho)*B(C,K,improved)*K**-5
+for improved in [False,True]:
+ k=brentq(lambda k:bound(k,improved=improved)-S/4,10,100)
+ print('bound',improved,k,bound(30,improved=improved),bound(31,improved=improved),S/4)
+max_err=max_ratio=0;count=0
+rng=np.random.default_rng(20261202)
+for c in [.7,1.4,C,4.5]:
+ for r in np.r_[np.geomspace(8,300,30),rng.uniform(8,100,25)]:
+  v=coeff(c)/r**np.arange(7);x=c*r
+  h=sum(((-1)**(6+j)/(1j)**(7+j))*(v[j]/2)*(np.exp(1j*x)-(-1)**(6+j)*np.exp(-1j*x)) for j in range(7)).real/r**7
+  ref=c*m.sqrt(m.pi)*m.factorial(6)*(2/x)**6.5*jv(6.5,x)
+  q=2*quad(lambda t:(1-(t/c)**2)**6,0,c,weight='cos',wvar=r,epsabs=1e-13,epsrel=1e-12)[0]
+  max_err=max(max_err,abs(q-h),abs(ref-h));max_ratio=max(max_ratio,abs(h)*r**7/B(c,r,True));count+=1
+  assert abs(ref-h)<1e-11 and abs(q-h)<1e-11 and abs(h)*r**7<=B(c,r,True)*(1+1e-12)
+print('endpoint',count,max_err,max_ratio)
+def heat(t,d):
+ def f(w):
+  v=2*m.sqrt(t)*w;u=m.hypot(d,v)
+  if v==0:return m.sqrt(2) if d==0 else 0.
+  den=2*m.sinh((u+d)/2)*m.sinh(v*v/(2*(u+d)))
+  return v/m.sqrt(den)*m.exp(-w*w)
+ return m.exp(-t/4-d*d/(4*t))/(4*m.pi*t)*m.sqrt(2/m.pi)*quad(f,0,10,epsabs=1e-12)[0]
+max_ratio=0;max_packratio=0;rows=0;data={}
+for N in [399,799]:
+ h=2.5/(N+1);z=-1+h*np.arange(1,N+1)
+ for th in [0.,.37,1.91]:
+  for K in [8.,12.,20.,31.]:
+   accum=np.zeros(2);ix=[np.argmin(abs(z-a)) for a in [0,.75]]
+   for n in range(-20,21):
+    p=2*m.pi*n+th;V=.25+p*p*np.exp(2*z)
+    if V.min()>K*K+.25:continue
+    eig,vec=eigh_tridiagonal(2/h**2+V,np.full(N-1,-1/h**2),select='v',select_range=(0,K*K+.25))
+    accum+=np.exp(z[ix])*np.sum(vec[ix,:]**2,axis=1)/h
+   for j,k in enumerate(ix):
+    zz=z[k];rho=m.asinh(m.exp(-zz)/2);t=1/K**2
+    M=100;exact=heat(t,0)+2*sum(heat(t,2*m.asinh(n*m.exp(-zz)/2))*m.cos(n*th) for n in range(1,M+1))
+    p=m.log(M*m.exp(-zz))/t
+    tail=2*m.exp(-t/4)/(4*m.pi*t)*M*m.exp(-p*m.log(M*m.exp(-zz)))/(p-1)
+    localheat=m.exp(t*(K*K+.25))*(exact+tail);packing=A(K,rho)*K*K
+    assert accum[j]<=localheat*1.005 and localheat<=packing*(1+1e-10),(N,th,K,zz,accum[j],localheat,packing)
+    max_ratio=max(max_ratio,accum[j]/localheat);max_packratio=max(max_packratio,localheat/packing);rows+=1
+    data[N,th,K,j]=accum[j]
+maxref=max(abs(data[399,th,K,j]-data[799,th,K,j])/max(1,data[799,th,K,j]) for th in [0.,.37,1.91] for K in [8.,12.,20.,31.] for j in [0,1])
+print('cylinder',rows,max_ratio,max_packratio,maxref,'example',[(th,data[799,th,31.,1]) for th in [0.,.37,1.91]])
+~~~
+The omitted high transverse modes have potential minimum above the cutoff even on the complete finite interval; the FD check uses the grid minimum and finite n range which is ample for these parameters. The deck tail uses d_n>=2 log(n exp(-z)) and, for n>M, exp(-log(n exp(-z))²/t)<=(n exp(-z))^-p with p=log(M exp(-z))/t>1, then integral from M to infinity. Heat quadrature itself uses finite w<=10 (Gaussian tail negligible numerically, not interval-certified). This distinction matters: only the exact theorem guarantees the ceiling.
+
+RESUME HERE / manager handoff: independent C35 accepts scoped I27 constants, endpoint and base injectivity estimate, including I28 Dirichlet transfer, with the stronger parity envelope K=30 sufficient in the same ideal budget. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 and G1 OPEN. Manager may integrate the independent audit, not claim measured cutoff or arithmetic selection. Next exact-certification task should be attached to a distinct live physical observable, not repeat this bandwidth or integration's receiver quadrature. No substantial-discovery notification. Previous evidence and schedules preserved.
