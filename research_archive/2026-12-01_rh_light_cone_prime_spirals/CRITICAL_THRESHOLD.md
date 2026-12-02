@@ -2246,3 +2246,111 @@ if __name__=='__main__':
 Run OPENBLAS_NUM_THREADS=1 python pct14.py --n 64 --M 12; repeat with --n 96 --M 20, --n 96 --M 20 --power 2, --n 96 --M 24. Code comments stripped only. No CI execution claimed.
 
 Manager handoff / RESUME HERE: P1 OPEN. Negative-energy branch loses passive equilibrium under generic positive gradient dissipation at arbitrarily small gamma in this resolved finite model; both random mobility and alternative EOS support ordinary energy-sign mechanism. Next: outstanding torus point-vortex Green-function comparator, evaluate four-vortex linearization at half-period checkerboard and compare the independently predicted L^-2 low frequencies with GP size scaling at fixed core scale. If geometric mechanism accounts for these two branches, retire this lane's vortex line as an arithmetic candidate while retaining physical results. Do not keep repeating dissipation scans or notify absent substantial discovery. Preserve prior notes.
+
+
+## PCT15 — 2026-12-02 — ordinary torus hydrodynamics quantitatively accounts for slow branches
+
+P1 OPEN. Manager P-M15 BOARD blob 565121609261572d8018e5bf9b829c254583e284; PCT14 previous blob e5416eddb6dfbd2eb8c8126c0211fd0a64ec3064. Root AGENTS, state/log heads, protocol and continuity checked; CI summary 21fd2d14d5f71552fbb38f58b807bd0f35f2f0f8 reports PASS for 1ce1822, not this run. Distinct independent RH-as-physics lane; no Cathedral gates touched. Prior results PCT13/PCT14 established two nearby slow compressible modes of opposite energy signatures and generic dissipation-induced growth. Hypothesis: ordinary neutral vortex motion predicts both frequencies and energy signs without any arithmetic input. If confirmed, retire this particular candidate. Literature context: standard torus Green-function vortex dynamics, https://doi.org/10.1007/s00332-025-10236-6 and https://arxiv.org/abs/2604.07373 ; not a novelty claim.
+
+### Independent physical prediction
+Let G on unit square torus solve -Delta G=2pi(delta-1), G~-log r. The half-period checkerboard r=(0,0),(1/2,0),(0,1/2),(1/2,1/2), circulation signs s=(+,-,-,+), is a stationary point of the pair interaction H=sum_(i<j) s_i s_j G(r_i-r_j), because gradients vanish at half-periods by inversion symmetry. With clockwise J=[[0,1],[-1,0]], linearized generator A=diag(s) tensor J times Hess H in GP dimensionless circulation 2pi. At physical square side L, multiply by |Gamma|/(2pi L²). This uses quantized circulation |Gamma|=2pi hbar/m, not a fitted scale.
+
+Periodize the cylinder Green function -log|2sin(pi(x+iy))| in y (subtract constants for convergence and add quadratic correction giving Delta G=2pi off the source). Its second x derivative is the absolutely convergent series Re pi² sum_n csc²(pi(x+i(y+n))). Mixed derivatives vanish at the three half-periods by reflection; the trace is 2pi; diagonal half-period isotropy follows from square symmetry. Thus D²G(1/2,0)=diag(h,2pi-h), D²G(0,1/2)=diag(2pi-h,h), D²G(1/2,1/2)=pi I, where h=pi² sum_(n in Z) sech²(pi n). The series tail for N>=1 is bounded by 8pi² exp(-2pi(N+1))/(1-exp(-2pi)).
+
+Use the four displacement characters 1, X=(-1)^i, Y=(-1)^j, XY on sites (i/2,j/2). In X and Y sectors Hess H blocks are diag(-a,a), diag(a,-a) respectively, a=2(h-pi). Multiplication by s swaps X and Y. Therefore the coordinate pair (X_x,Y_y) has negative definite quadratic energy and the pair (X_y,Y_x) positive definite energy, each with angular frequency a. Translation character has zero Hessian; XY couples only to translations, giving zero eigenvalues (possible shear, not oscillators). Thus the nonzero oscillatory spectrum is exactly two equal frequencies:
+
+omega= (|Gamma|/(2pi L²)) * 2[pi² sum_n sech²(pi n)-pi].
+
+Numerically a=13.75037163604. At L=32 the predicted GP frequency is .01342809730 with no fit. Uniform harmonic flow imposed by fixed torus winding adds a common velocity proportional to J sum_i s_i delta r_i; it maps XY to translation and cannot alter X/Y frequencies. In a local position chart with no crossing of the winding reference, the derivative of mean velocity is 2pi J sum_i s_i delta r_i (unit torus, quantized circulation). This correction was tested in the 8x8 linear model. The repeated frequency has opposite energy signs, so mere imaginary spectrum does not imply robust Hamiltonian stability against arbitrary perturbations, or passive dissipative stability (PCT14).
+
+### Executed experiment
+Four 8x8 series refinements N=1,3,5,8 with and without harmonic-flow derivative; h converged from 10.01650260885 to 10.01677847161. GP independently solved at L=24,32,40, fixed g=1 and mean density=1, thus fixed healing scale; stationary residual <3e-12, four unit windings net zero. Used reflection + half-translation invariant subblocks of PCT13 Galerkin basis: each mode is cos for even frequency and sin for odd (block 0), or the converse (block 1), with total frequency parity even. C flips both reflection parities and both individual translation parities; L1,L2 preserve each. Block 0 contains negative-energy mode, block 1 positive-energy mode. These are exact invariant subspaces of the stated discrete symmetry, not full-spectrum coverage. Low positive imaginary modes compared only after independently computing point prediction. All completed GP assertions succeeded (orthonormal basis, stationary residual, vortex topology, eigenvector residual). No time trajectory, continuum error bound or CI execution claimed.
+
+Measured L² times slow angular frequency, negative / positive:
+- L=24, N80 M18: 13.46316343 / 14.14345047; vortex-free acoustic omega=.2640327921.
+- L=32, N96 M24: 13.54252437 / 14.01912492; flat omega=.1972935082.
+- L=32 refinement M28: 13.56114870 / 13.98851879; agrees with prior full even block PCT13 values. Refinement shifts .14%/.22%.
+- L=40, N120 M30: 13.58258569 / 13.96237496; flat omega=.1575633609. Deviations from independent prediction -1.22%/+1.54%, reduced from -2.09%/+2.86% at L24.
+- Quintic EOS controls p=2 at matched bulk compressibility: L24 13.43882123 /14.16390130; L32 13.53514623 /14.01806681. Opposite energy signs persist. All 12 completed GP subblock eigensolves preserve signs; maximal stationary residual 2.952e-12. L48 high-cutoff attempt timed out and is NOT counted or used.
+
+Random geometric controls: seed 20261202, six independently drawn rectangular aspect ratios uniform [.7,1.4], fixed area=1, same four half-period sites rescaled by sides. Rectangle Hessian from same cylinder series with x period lx, y images ly, trace 2pi/(lx ly); no adjustment to match frequencies. Ratios .9645554,.8117539,.7535076,1.2708938,.9580288,1.0202709 yield doubly repeated positive frequencies 13.7244772,12.9106523,12.2425892,12.6516418,13.7138312,13.7423591. Square 13.7503716. Thus geometry changes coefficient despite fixed area and circulation. This is a matched geometric null, not arbitrary random GP topology.
+
+Physical prediction: vary square side at fixed circulation and core scale, and resolve two opposite-energy signed-displacement modes around 13.75037 hbar/(m L_physical²). The acoustic branch instead scales as sound speed/L. Vary aspect ratio independently at fixed area to shift the hydrodynamic coefficient; a calibrated bath distinguishes growth and decay as in PCT14. No primes, zeta amplitudes, half-line thresholds or target frequency inserted. Ordinary vortex geometry explains the measured slow scale and energy signs to a few percent; no proof of the GP point-core limit here. The remaining small splitting is compatible with finite core/compressibility or truncation; not evidence of arithmetic. Two frequencies do not establish any spectral statistics. Known hydrodynamic theory and numerical confirmation, not new fundamental physics. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped point-model result; RETIRED / SUPERSEDED as an arithmetic-spectrum candidate for this specific checkerboard family; general vortex and RH-as-physics hypotheses not excluded. No notification.
+
+### Reproduction (local Python; code equivalent to executed GP/PV commands, with unused imports and preliminary repeated printing removed)
+~~~python
+import numpy as np
+from scipy.linalg import eig
+from scipy.fft import fft2, ifft2
+J=np.array([[0,1],[-1,0]])
+r=np.array([[0,0],[.5,0],[0,.5],[.5,.5]])
+s=np.array([1,-1,-1,1])
+def pv(N):
+    h=np.pi**2*sum(1/np.cosh(np.pi*k)**2 for k in range(-N,N+1))
+    H=np.zeros((8,8))
+    for i in range(4):
+        for j in range(i):
+            d=abs(r[i]-r[j])
+            D=np.diag([h,2*np.pi-h] if d[1]==0 else [2*np.pi-h,h] if d[0]==0 else [np.pi,np.pi])*s[i]*s[j]
+            a,b=slice(2*i,2*i+2),slice(2*j,2*j+2)
+            H[a,a]+=D;H[b,b]+=D;H[a,b]-=D;H[b,a]-=D
+    A=np.kron(np.diag(s),J)@H
+    U=np.kron(np.ones((4,1))@s[None,:],2*np.pi*J)
+    print('PV',N,h,np.linalg.eigvals(A),np.linalg.eigvals(A+U))
+def rectangles():
+    rng=np.random.default_rng(20261202)
+    for a in [1,*rng.uniform(.7,1.4,6)]:
+        lx=np.sqrt(a);ly=1/lx;H=np.zeros((8,8))
+        for i in range(4):
+            for j in range(i):
+                x,y=abs(r[i]-r[j])*[lx,ly]
+                z=x+1j*(y+ly*np.arange(-16,17))
+                h=(np.pi/lx)**2*np.sum(1/np.sin(np.pi*z/lx)**2).real
+                D=s[i]*s[j]*np.diag([h,2*np.pi-h])
+                u,v=slice(2*i,2*i+2),slice(2*j,2*j+2)
+                H[u,u]+=D;H[v,v]+=D;H[u,v]-=D;H[v,u]-=D
+        vals=np.linalg.eigvals(np.kron(np.diag(s),J)@H)
+        print(a,[(round(z.real,7),round(z.imag,7)) for z in vals if abs(z)>1e-5])
+def gp(n,M,L,g=1,power=1,branch=0):
+    x=(np.arange(n)+.5)*L/n; X,Y=np.meshgrid(x,x,indexing='ij'); k=2*np.pi*np.fft.fftfreq(n,L/n); K=k[:,None]**2+k[None,:]**2
+    def proj(u):
+        u=(u-u[::-1,:]+u[:,::-1]-u[::-1,::-1])/4
+        u=(u-np.roll(u,n//2,axis=0))/2
+        return (u+np.roll(u,n//2,axis=1))/2
+    def norm(u):return u/np.sqrt(2*np.mean(u*u))
+    sx,sy=np.sin(2*np.pi*X/L),np.sin(2*np.pi*Y/L);rr=np.hypot(sx,sy)
+    u=norm(proj(sx/rr*np.tanh(np.sqrt(g)*L/(2*np.pi)*rr)))
+    lap=lambda a:ifft2(K*fft2(a)).real/2
+    for j in range(15001):
+        v=u.T;d=u*u+v*v;f=lap(u)+g/power*(d**power-1)*u;mu=2*np.mean(u*f);res=f-mu*u
+        err=np.sqrt(2*np.mean(res*res))
+        if err<3e-12:break
+        u=norm(proj(u-.7*ifft2(fft2(res)/(1+.7*K/2)).real))
+    assert err<3e-12
+    psi=u+1j*v;ph=np.angle(psi);ax=np.angle(np.exp(1j*(np.roll(ph,-1,0)-ph)));ay=np.angle(np.exp(1j*(np.roll(ph,-1,1)-ph)));w=np.rint((ax+np.roll(ay,-1,0)-np.roll(ax,-1,1)-ay)/(2*np.pi));assert np.sum(abs(w))==4 and np.sum(w)==0
+    q=2*np.pi/L;freq=np.r_[0,np.repeat(np.arange(1,M+1),2)];odd=np.r_[0,np.tile([0,1],M)]
+    F=np.column_stack([np.ones(n)]+[f(i*q*x)*np.sqrt(2) for i in range(1,M+1) for f in (np.cos,np.sin)])
+    good=(odd==((freq%2)^branch))
+    ii,jj=np.where(good[:,None]&good[None,:]&((freq[:,None]+freq[None,:])%2==0))
+    B=(F[:,None,ii]*F[None,:,jj]).reshape(n*n,-1)/n;D=len(ii)
+    d=u*u+v*v;local=(g/power*(d**power-1)-mu).ravel();diag=lambda a:B.T@(a.ravel()[:,None]*B)
+    H=np.diag(q*q*(freq[ii]**2+freq[jj]**2)/2)
+    L1=H+diag(local+2*g*(d**(power-1)).ravel()*u.ravel()**2)
+    L2=H+diag(local+2*g*(d**(power-1)).ravel()*v.ravel()**2)
+    C=diag(2*g*d**(power-1)*u*v);S=np.block([[L1,C],[C,L2]]);A=np.block([[C,L2],[-L1,-C]])
+    assert np.max(abs(B.T@B-np.eye(D)))<1e-12
+    vals,V=eig(A);inds=np.where(vals.imag>1e-6)[0];inds=inds[np.argsort(vals[inds].imag)][:2]
+    for i in inds:assert np.linalg.norm(A@V[:,i]-vals[i]*V[:,i])<1e-8
+    en=[np.vdot(V[:,i],S@V[:,i]).real for i in inds]
+    print('GP',n,M,L,g,power,'mu',mu,'res',err,'iters',j,'D',D,'branch',branch,'vals',vals[inds],'scaled',vals[inds].imag*L**2,'energy',en,'flat',q*np.sqrt(g+q*q/4),'maxgrowth',max(vals.real),flush=True)
+if __name__=='__main__':
+    import sys
+    if len(sys.argv)==1:
+        for N in (1,3,5,8):pv(N)
+        rectangles()
+    else:
+        gp(int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5]),int(sys.argv[6]))
+~~~
+Run OPENBLAS_NUM_THREADS=1 python pct15.py; separately run each of (80 18 24 1 1), (96 24 32 1 1), (96 28 32 1 1), (120 30 40 1 1), (80 18 24 1 2), (96 24 32 1 2) with trailing branch 0 and 1.
+
+Manager handoff / RESUME HERE: P1 OPEN. Retire simple neutral GP checkerboard slow-line arithmetic candidate: quantitative parameter-free classical comparator accounts for both modes and opposite energy signs, plus generic instability in PCT14. Preserve all results; no further vortex size sweeps absent a distinct physical discriminator. Move critical-threshold lane to a genuinely different candidate: derive the fluctuation spectrum and energy flux of a scale-invariant radial wave medium with independently specified local conservation, test the finite-band onset of dissipation against non-scale-invariant and random impedance controls. Coordinate with manager to avoid overlap with URT conformal cone or scattering lanes; focus on local energy transport and stability, not geometric zeta scattering. Do not insert a critical exponent or claim arithmetic specificity from a generic threshold. Independent audit of PCT15 pending.
