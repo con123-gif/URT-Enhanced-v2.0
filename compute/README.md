@@ -206,3 +206,4 @@ Large outputs stay in the run's artifact (90 days).
 | `q172-kl-cover-2-4` | pass | 1487.82 | 2026-12-02T13:46:16Z | Claude | Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certif |
 | `q172-kl-cover-4-6` | pass | 10306.28 | 2026-12-02T16:39:17Z | Claude | Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certif |
 | `q172-kl-cover-6-8` | timeout | 19200.06 | 2026-12-02T22:00:31Z | Claude | Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certif |
+| `q173-kl-neg-0` | pass | 3031.8 | 2026-12-02T22:52:20Z | Claude | Q173 KL cover below beta = 0: declared P/8 level-resolved readout, orbit-invariant starts: does the Q172 phi-weighted qu |

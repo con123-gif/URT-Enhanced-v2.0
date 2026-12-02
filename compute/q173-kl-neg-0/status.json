@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 3031.8,
+  "tail": "[0] Q172 (runs Q168..Q165 and Q169) executed unmodified; all assertions passed (213 s)\n[1] COVER: x in [1, 3.442052593165] contains e^(-beta(sqrt5-1)) for every beta in [-1, 0] (exact: X_NEG > e^(g1) with the Q166 exp enclosure)\n[2] THEOREM (chi^2 contraction, every real beta in [-1, 0]): (39/40) M0(x) - M1(x) is positive definite for every x in [1, X_NEG]: 549 x-pieces (2 rounds, 1.7 s), each by a second-order Taylor enclosure, an affine-pencil endpoint test and exact Fraction LDL^T. Hence chi2(LTw || L pi_beta) <= (39/40) chi2(Lw || L pi_beta), equality only at w = pi_beta\n[3] COROLLARY (local KL second law, every beta in [-1, 0]): if max_k |w_k/pi_k - 1| <= 3/100 then Dt(Tw) - Dt(w) <= (-6/2425) chi2(Lw || L pi_beta) = -0.002474 chi2 < 0 unless w = pi_beta (Q169 [3] argument with the [2] rate)\n[4] SHARPNESS (rigorous at x = float enclosure ends of e^{g1}, e^{5 g1}): sharp chi^2 ratio > 0.973 at beta = -1 and > 0.9998 at beta = -5. Float profile: beta=0: 0.927400, beta=-0.25: 0.941309, beta=-0.5: 0.953832, beta=-0.75: 0.964509, beta=-0.907: 0.970199, beta=-1: 0.973205, beta=-2: 0.992059, beta=-3: 0.997722, beta=-5: 0.999809\n[5] CONSISTENCY: the Q168 D rise point (beta = -227/250) has w_4 = 0, so max_k |w_k/pi_k - 1| = 1 > 3/100; the beta_c failure of the global KL law is a far-field effect, while [2]-[3] hold through beta_c\n    slab [-1/4, -15/64] not certified (stalled at [(0.09278760944316057, 0.09278760944407227), (-0.), 139 s\n    slab [-1/4, -31/128] CERTIFIED: 1122463 boxes, 146 s\n    slab [-31/128, -15/64] CERTIFIED: 1092025 boxes, 142 s\n    slab [-15/64, -7/32] not certified (stalled at [(0.09191502807297573, 0.09191502807388743), (-0.), 128 s\n    slab [-15/64, -29/128] CERTIFIED: 1061479 boxes, 138 s\n    slab [-29/128, -7/32] CERTIFIED: 1034655 boxes, 135 s\n    slab [-7/32, -13/64] CERTIFIED: 2086795 boxes, 277 s\n    slab [-13/64, -3/16] CERTIFIED: 1591157 boxes, 208 s\n    slab [-3/16, -11/64] CERTIFIED: 1389871 boxes, 183 s\n    slab [-11/64, -5/32] CERTIFIED: 1257573 boxes, 164 s\n    slab [-5/32, -9/64] CERTIFIED: 1155385 boxes, 154 s\n    slab [-9/64, -1/8] CERTIFIED: 1070309 boxes, 143 s\n    slab [-1/8, -7/64] CERTIFIED: 996499 boxes, 131 s\n    slab [-7/64, -3/32] CERTIFIED: 932857 boxes, 122 s\n    slab [-3/32, -5/64] CERTIFIED: 876127 boxes, 116 s\n    slab [-5/64, -1/16] CERTIFIED: 823871 boxes, 109 s\n    slab [-1/16, -3/64] CERTIFIED: 776001 boxes, 104 s\n    slab [-3/64, -1/32] CERTIFIED: 733273 boxes, 98 s\n    slab [-1/32, -1/64] CERTIFIED: 692823 boxes, 93 s\n    slab [-1/64, 0] CERTIFIED: 656299 boxes, 87 s\n[6] KL COVER of [-1/4, 0]: 18 slabs certified, 0 uncovered: \n[6] THEOREM: for every real beta in [-1/4, 0] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta\nALL CHECKS PASSED: Q173 (3032 s)\n",
+  "id": "q173-kl-neg-0",
+  "question": "Q173 KL cover below beta = 0: declared P/8 level-resolved readout, orbit-invariant starts: does the Q172 phi-weighted quadratic box test, with the Q173 chi^2 lemma (rate 39/40 on [-1, 0]), certify Dt(Tw) <= Dt(w) for every real beta in [-1/4, 0] (slabs of width 1/64, bisected to 1/8192 on failure)? Exit 0 = THEOREM on [-1/4, 0]; non-zero = the printed slabs are uncovered.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q173_p8_negative_beta_chi2/Q173_P8_NEG_BETA.py --kl -1/4 0 1/64",
+  "utc": "2026-12-02T22:52:20Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "5db7e2340ece88e6d6ef238ac01f67a0e4c91816",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46968172639",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
