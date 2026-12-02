@@ -839,3 +839,85 @@ At h=.05,t=3 bare gapless error .34152812, contrast .003604747; gapped .34160013
 Physical prediction: independently measure the coefficient response and energy budget, and verify an earliest possible response time proportional to required logarithmic contrast divided by available energy. A prepared background or external source invalidates the zero-initial-field bound and must be modeled explicitly. This falsifies rapid self-compensation only in the stated local Hamiltonian and conditions; not a decisive falsification of RH-as-physics. Status: conditional exact analytic obstruction, independently unaudited; physical identification OPEN. No routine notification.
 
 RESUME HERE: X9-X11 now identify prescribed compensation, massive field energy cost and massless causal cost. Do not repeat these parameter sweeps. Manager may retire this specific low-energy spontaneous-compensation route. Next seek a physically distinct mechanism with independent constitutive dynamics, e.g. conserved internal shift-symmetry and derivative-only coupling, checking whether any scale symmetry is generated rather than encoded, and compare against homogeneous and random material controls. No competing manager board, no old manuscript edits.
+
+## X12 — 2026-12-02: derivative-only compensator and a radiative sum rule
+
+Read root AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), continuity protocol (61459cfddab270c187cf628ed60b84749d290a0c), manager P-M6 (BOARD db3069dbc314f467ddf9502c6384aca9370c0433), and X11 (EXPOSITION 72e3c4a11c7f423bf159400c3157ebe44df35e44). Manager's exclusive assignment is this shift-symmetric local constitutive problem, not its derivative boundary mediation. X9-X11 retired only their low-energy rapid scalar-amplitude compensation mechanism. No older translation or physical gate changes.
+
+**Physical hypothesis:** a propagating internal strain, instead of an internal amplitude, can reduce an inhomogeneous nonlinear constitutive response without prescribing the compensating profile. Let x be dimensionless logarithmic spatial coordinate, t independent dimensionless physical time, d=(partial_x-m)v, q=g(x)d^2, r=s c_x-q. The autonomous Hamiltonian is
+    H=1/2 integral [v_t^2+c_t^2+d^2+r^2] dx.
+Here s>0 is the bare internal wave speed, not the zeta variable. All field and energy units are dimensionless (one could choose a length and speed as units, but no dimensional material map is asserted). The positive square is a new constitutive model, not derived from arithmetic. g^2 approximately exp(-x) in the central region: generic power-law null in the original radius. The frozen field has quartic energy g^2 d^4/2, a different normalization from X11. No zeta amplitudes, prime delays, golden constants, or fitted material parameters. Model shift c->c+constant is exact. Equations:
+    v_tt=(partial_x+m)(d-2g d r), c_tt=s partial_x r.
+Energy conservation follows from integration by parts, for smooth periodic or decaying solutions. The shift charge integral c_t is conserved; zero initial charge remains zero. The potential Hessian in (d,c_x) has bottom-right s^2 and Schur complement 1-2g r, so positive energy alone does NOT guarantee local convexity/hyperbolicity. Monitor the latter separately; continuum global regularity is not proved.
+
+**Exact conditional prediction:** on a periodic domain, or any interval I of length L with equal endpoint c values, integral r=-integral q; consequently
+    integral_I r^2 >= (integral_I q)^2/L.
+Even if an initially unstrained field locally screens q, the net strain must be carried elsewhere. On the full line with compact causal support and zero endpoint c, the same bound uses the actual support interval; no arbitrary wave-speed bound for the nonlinear v sector is assumed. For positive g and nontrivial d the global residual cannot vanish on a finite such region. A prepared field with nonzero winding or unequal endpoints changes this identity.
+
+The independently derived internal retarded response to a prescribed q is c_tt-s^2 c_xx=-s q_x. For a spatial Fourier mode k and time frequency omega (exp(i k x-i omega t)), away from the characteristic cone the particular response is
+    rhat/qhat=omega^2/(s^2 k^2-omega^2).
+The retarded prescription and the homogeneous wave must be included for zero initial data; this is not a claim of a bounded Fourier multiplier across the pole. A shape q(x-Ut) admits a comoving particular strain c_x=s q/(s^2-U^2) when |U|!=s, giving r/q=U^2/(s^2-U^2). At |U|=s, the comoving ODE requires q'=0, so no steady comoving strain for a nonconstant localized q. When q is nonnegative with nonzero integral, the comoving particular strain has nonzero integral and cannot by itself be produced from a zero-winding field; outgoing or compensating strain is necessary. Hence fast internal propagation can reduce local residual, while equal speeds lead to a resonance rather than generic compensation. A calibrated moving source can test the residual sign, velocity dependence, and emitted compensating strain separately. The relation is conventional wave dynamics, not a new fundamental law.
+
+**Executed local numerical experiment:** fully coupled finite periodic lattice, h=.05,.025, equal pair initial energies .02, centers x=0,3, T=2.5. Nulls: frozen power law, homogeneous coupling, one seeded smooth random coupling with/without dynamic response, and linear g=0. Initial zero c and c_t, positive square Hamiltonian and centered link differences. Predeclared numerical acceptance: maximum sampled relative energy drift <2e-4, shift-charge and integral residual checks <1e-10, edge amplitude <1e-6, sampled minimum Schur complement >0. The first higher-energy .12 case at dtfac=.025 failed energy drift (2.27486e-4); at dtfac=.0125 speed .5 and 1 ran but speed 2 failed convexity (min -0.89794). Higher energy series excluded, not evidence of a convergent continuum instability. Reduced energy to .02; 18 paired cases completed and passed assertions. The final additional half-timestep case was interrupted by container timeout, no receipt, no time convergence claim. All output below comes from completed cases only; overall command did not exit zero because of the last timeout.
+
+Reproduction code (run with OPENBLAS_NUM_THREADS=1; final optional refinement not completed):
+~~~python
+import numpy as np
+m=.5; a=3.; E=.02; T=2.5
+def run(h,s,kind='bare',active=True,dtfac=.0125):
+    N=round(32/h);h=32/N;x=-14+h*np.arange(N);xm=x+h/2
+    if kind=='bare': g=np.exp(-np.clip(xm,-5,8)/2)
+    elif kind=='homogeneous':g=np.ones(N)
+    elif kind=='random':
+        phases=np.random.default_rng(20261202).uniform(0,2*np.pi,4)
+        g=np.exp(.175*sum(np.cos(j*xm/2+phases[j-1]) for j in range(1,5)))
+    elif kind=='linear':g=np.zeros(N)
+    else:raise ValueError(kind)
+    g=g[:,None]
+    def D(v):
+        z=np.roll(v,-1,axis=0);return (z-v)/h-m*(z+v)/2
+    def grad(v):return (np.roll(v,-1,axis=0)-v)/h
+    def force(v,c):
+        d=D(v);q=g*d*d;r=s*grad(c)-q;f=d-2*g*d*r
+        acc=(f-np.roll(f,1,axis=0))/h+m*(f+np.roll(f,1,axis=0))/2
+        bc=s*(r-np.roll(r,1,axis=0))/h if active else np.zeros_like(c)
+        return acc,bc,q,r
+    z=x[:,None]-np.array([0.,a]);v=np.zeros_like(z);inside=abs(z)<1;v[inside]=np.exp(-1/(1-z[inside]**2));p=np.zeros_like(v);c=np.zeros_like(v);w=np.zeros_like(v)
+    d=D(v);A=.5*h*np.sum(d*d,axis=0);B=.5*h*np.sum((g*d*d)**2,axis=0);amp2=2*E/(A+np.sqrt(A*A+4*B*E));v*=np.sqrt(amp2);b=np.sqrt(amp2[1]/amp2[0]);ac,bc,q,r=force(v,c)
+    steps=round(T/(dtfac*h/max(1,s)));dt=T/steps;drift=0;charge=0;sumerr=0;maxkin=0;minhess=1e6;edge=0
+    sh=round(a/h)
+    for i in range(steps):
+        p+=dt*ac/2;w+=dt*bc/2;v+=dt*p;c+=dt*w;ac,bc,q,r=force(v,c);p+=dt*ac/2;w+=dt*bc/2
+        if i%25==0 or i==steps-1:
+            d=D(v);Et=.5*h*np.sum(p*p+w*w+d*d+r*r,axis=0)
+            drift=max(drift,np.max(abs(Et/E-1)));charge=max(charge,np.max(abs(h*np.sum(w,axis=0))));sumerr=max(sumerr,np.max(abs(h*np.sum(r+q,axis=0))))
+            maxkin=max(maxkin,np.max(.5*h*np.sum(w*w,axis=0)/E));minhess=min(minhess,np.min(1-2*g*r))
+            edge=max(edge,np.max(abs(v[:5])),np.max(abs(v[-5:])),np.max(abs(c[:5])),np.max(abs(c[-5:])))
+    err=np.linalg.norm(v[sh:,1]/b-v[:-sh,0])/np.linalg.norm(v[:-sh,0]);rnorm=np.sqrt(np.sum(r*r,axis=0)/np.sum(q*q,axis=0)) if kind!='linear' else np.zeros(2)
+    local=np.sqrt(np.sum(q*q*r*r,axis=0)/np.sum(q**4,axis=0)) if kind!='linear' else np.zeros(2)
+    assert drift<2e-4 and charge<1e-10 and sumerr<1e-10 and edge<1e-6 and minhess>0,(drift,charge,sumerr,edge,minhess)
+    print(f'{h:.3f} {s:g} {kind} {active} {dtfac:g} err={err:.9g} local={local[0]:.7g},{local[1]:.7g} total={rnorm[0]:.7g},{rnorm[1]:.7g} kin={maxkin:.7g} drift={drift:.3g} charge={charge:.3g} sum={sumerr:.3g} edge={edge:.3g} convex={minhess:.5g}',flush=True)
+for h in [.05,.025]:
+    for s in [.5,1,2,4]:run(h,s)
+    for kind,active in [('bare',False),('homogeneous',True),('random',True),('random',False),('linear',True)]:run(h,2,kind,active)
+# optional timestep refinement (not completed this run): run(.025,4,dtfac=.00625)
+~~~
+
+Measurements: err is shifted amplitude-aligned final displacement relative L2 error. local is sqrt(sum q^2 r^2 / sum q^4) (q-weighted residual diagnostic, not local energy). total is ||r||_2/||q||_2. Both columns are pair-specific except err. Frozen residual ratios =1; linear ratios set to zero by convention (both q and r zero). Fine-grid output:
+| s | material / dynamics | err | local pair | total pair | max internal kinetic fraction |
+|---:|---|---:|---|---|---:|
+|.5|bare dynamic|.138146385|1.094802,1.262738|1.151387,1.249693|.006849495|
+|1|bare dynamic|.158863504|1.532937,4.852987|2.601332,4.87751|.075549|
+|2|bare dynamic|.0218880912|.185451,.1103391|1.098632,1.011765|.03444172|
+|4|bare dynamic|.00963697011|.02562605,.02946378|.8978231,.8848478|.02445232|
+|2|bare frozen|.131244428|1,1|1,1|0|
+|2|homogeneous dynamic|5.60e-15|.3925492,.3925492|2.292972,2.292972|.03395313|
+|2|random dynamic|.0117603879|.5276096,.3401836|2.5942,2.509164|.03566783|
+|2|random frozen|.0407875981|1,1|1,1|0|
+|2|linear|6.02e-15|0,0|0,0|0|
+
+Coarse-grid err in same order: .142246573,.160127095,.0219057408,.00956893517,.136602798,5.24e-15,.0117972828,.042675066,5.09e-15. Coarse-grid bare local pair for s=.5,1,2,4 respectively 1.109295,1.255746; 1.689266,2.972499; .1678146,.1180572; .02482968,.02832926. Across completed runs max relative energy drift 6.0e-6 (rounded), shift charge 1.42e-16 or smaller, residual integral discrepancy 4.04e-17 or smaller, edge 2.35e-31 or smaller, min sampled Schur complement .34595? That value belongs to excluded .12 case; minimum in completed .02 series .62558 (coarse bare s=4). The assertions passed for every completed .02 case; no independent CI. Some weighted residuals change materially on spatial refinement (notably at s=1); no continuum enclosure. Bare coefficient is capped outside x=-5,8; some waves may sample the cap, not a globally exact power law. The random control is a single arbitrary smooth material, no inferential statistics.
+
+**Interpretation and manager handoff:** derivative coupling gives genuine local dynamical screening in this particular model (at s=4 fine grid, ~2.6-2.9% of frozen q-weighted residual remains, but total residual remains ~0.89 times q). Pair shape discrepancy decreases by ~92.7% relative to bare frozen baseline; homogeneous and linear nulls give exact shift covariance by construction, and random material also improves with response. Therefore this is generic strain relaxation, not arithmetic specificity. Near speed matching it worsens instead. The exact integral sum rule explains why locally suppressed residual does not mean global elimination. No independently generated logarithmic spectrum, prime law, zeta modes or empirical result; no RH inference. This partially escapes X10-X11's amplitude compensation obstruction by changing the interaction, not disproving it. Status: exact conditional model identities, independently unaudited; physical identification OPEN. No routine notification.
+
+RESUME HERE: manager may use this distinct compensator as a control on local vs global screening. Next test whether an autonomously propagating nonlinear packet can support a self-consistent comoving strain plus compensating radiation without a prescribed q; only retain it as a candidate generator if the independently measured normal mode spacing departs from generic acoustic or power-law controls. Avoid repeating speed sweeps or declaring generic screening a discovery. Preserve old research.
