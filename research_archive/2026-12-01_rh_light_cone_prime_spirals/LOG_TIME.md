@@ -2534,3 +2534,138 @@ the proper-time increment or internal dispersion independently.
 genuinely topological/gauge holonomy whose integer sector survives smooth
 changes of hopping, stiffness and mass and whose local readout has actual
 spectral weight.  Otherwise move to a different physical generator.
+
+## L24. Gauge holonomy protects flux periodicity, not clock line ratios
+
+L23 ruled out ordinary Noether-action conservation as protection for the
+confined proper-time spectrum.  This run tested the stronger candidate
+requested there: a genuine \(U(1)\) holonomy on a ring, with an independently
+calibrated local probe and smooth gauge-invariant deformations.
+
+### Flux rotor and local observable
+
+Let \(\vartheta\in[0,2\pi)\) and let
+\(f=q\Phi/(2\pi\hbar)\) be the dimensionless gauge holonomy.  In units of a
+separately measured rotor energy \(E_C\), use
+\[
+ \frac{H_f}{E_C}=(-i\partial_\vartheta-f)^2+V(\vartheta),
+ \qquad
+ V(\vartheta+2\pi)=V(\vartheta).                       \tag{L125}
+\]
+Large gauge transformations give exact unit periodicity
+\(H_{f+1}\simeq H_f\).  This is genuine holonomy protection: the spectrum
+as a set and all gauge-invariant observables are periodic in \(f\), regardless
+of a smooth periodic scalar potential.  Adding the constant
+\(\sum_k|v_k|\) for \(V=\sum_kv_k\cos(k\vartheta+\phi_k)\) makes the local
+energy nonnegative without changing any transition or equation of motion.
+
+For \(V=0\), single-valued states \(|n\rangle=e^{in\vartheta}\) have
+\[
+ E_n=E_C(n-f)^2,qquad n\in\mathbb Z.                   \tag{L126}
+\]
+With \(0<f<1/2\), the ground state is \(n=0\).  The local angular probe
+\(X=\cos\vartheta\) has exact matrix elements
+\(\langle m|X|n\rangle=(\delta_{m,n+1}+\delta_{m,n-1})/2\), so the two
+positive ground-state lines and weights are
+\[
+ \omega_\pm=\frac{E_C}{\hbar}(1\mp2f),qquad
+ |\langle\pm1|X|0\rangle|^2=\frac14.                   \tag{L127}
+\]
+This is a real local readout, not an energy-rank statistic.  However, its
+dimensionless line ratio
+\[
+ \frac{\omega_-}{\omega_+}=\frac{1+2f}{1-2f}           \tag{L128}
+\]
+depends continuously on the flux.  The integer \(n\) is conserved in the
+free rotor because of continuous rotational symmetry, not by ring topology
+alone.  A periodic \(V\) preserves the holonomy but mixes winding states.
+
+When this internal transition is carried by the L22 reciprocal trapped body,
+the carrier/sideband ratio becomes
+\[
+ \frac{\bar\omega_\pm}{\omega_o}
+ =\frac{E_C(1\mp2f)\Delta\tau}{2\pi\hbar}.             \tag{L129}
+\]
+Neither large-gauge periodicity nor integer winding quantizes \(E_C\) or the
+mechanical proper-time increment \(\Delta\tau\).  Thus the precise quantity
+that failed in L23 remains unprotected.
+
+### Executed spectrum and deformation controls
+
+The reproducible certificate is `log_time_gauge_holonomy_spectrum.py`.  It
+was executed locally on 2 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_gauge_holonomy_spectrum.py
+    exit 0
+
+At \(f=0.23\), the free rotor produced the exact lines 0.54 and 1.46 in
+units \(E_C/\hbar\), each with weight 0.25, and ratio 2.70370370370.  With
+the smooth potential
+\[
+ V=v_1\cos(\vartheta+0.2)+0.1\cos(2\vartheta-0.4),
+\]
+the low spectra at \(f\) and \(f+1\) agreed to
+\(3.91\times10^{-14}\), directly confirming large-gauge periodicity in the
+truncated numerical representation.
+
+The same holonomy was then held fixed while
+\(v_1=0,0.1,0.3,0.6\).  The two dominant-line ratios moved through
+2.71942072, 2.68692788, 2.48040973 and 2.12573873.  Their weights also
+redistributed, and the elastic probe weight grew from essentially zero to
+0.23853147.  Hence a smooth local potential preserves the topological
+holonomy while changing both observable line positions and spectral weight.
+
+Free-rotor flux controls \(f=0.11,0.23,0.37\) gave line ratios
+1.56410256, 2.70370370 and 6.69230769, exactly as (L128).  For the mass-4
+mechanical orbit, \(T=13.1443162404\) and
+\(\Delta\tau=12.3766380284\).  Changing only the independently calibrated
+rotor scale \(E_C=0.5,1,2\) changed the two carrier/spacing ratios from
+(0.53184684, 1.43795628) to (1.06369369, 2.87591256) and then
+(2.12738737, 5.75182511).  The exact doubling directly falsifies spectral
+protection by holonomy.
+
+Sixteen seeded smooth potentials with the same \(f=0.23\), three harmonics,
+and amplitudes between 0.02 and 0.3 gave dominant-line ratios with
+minimum/median/maximum 2.48724911/2.64931582/2.75917033.  Total inelastic
+local-probe weights ranged from 0.41860176 to 0.51641690.  Increasing the
+Fourier cutoff from 20 to 34 changed the strongest deterministic line ratio
+by \(5.33\times10^{-15}\).  All Hamiltonians were Hermitian and the probe
+sum rule was checked against \(\langle X^2\rangle-\langle X\rangle^2\).
+
+### Physical prediction and scope
+
+A charged quantum rotor, superconducting phase ring, or ring resonator with
+calibrated synthetic flux can test this result.  Measure the local
+\(\cos\vartheta\) response while varying flux by one quantum: the spectrum
+must repeat.  Then hold the flux fixed and vary a separately characterized
+periodic pinning potential or inertia.  The line positions and weights should
+move as above even though the holonomy survives.  Observing invariant line
+ratios under both controls would falsify (L125) and indicate an additional
+constraint; flux periodicity alone is insufficient.
+
+The calculation is a single quantum rotor with a weak local probe.  It omits
+dissipation, electromagnetic self-inductance, phase slips, many-body
+screening and detector backreaction.  In a real superconducting loop these
+effects require separate measurement.  The model contains no prime labels,
+zeta amplitudes, golden frequency or fitted target.
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (scoped
+falsification):** genuine gauge holonomy protects periodic dependence on
+flux modulo an integer, but it does not protect internal transition ratios or
+the proper-time carrier/sideband ratio.  Smooth local deformations preserve
+the topology while moving the observable spectrum.
+
+## Updated result and remaining obstruction
+
+**Result:** the strongest natural protection tested in the proper-time lane
+fixes a boundary condition, not an arithmetic spectral ladder.  Together
+L21--L24 show: acceleration creates a logarithmic chirp, confinement creates
+a comb, symmetry removes odd sidebands, ordinary conservation preserves
+action, and gauge topology preserves flux periodicity—yet none fixes the line
+values required for an RH-like spectrum.
+
+**RESUME HERE:** retire the proper-time/trap-comb family as a primary
+arithmetic generator.  Reopen only if an independently derived local field
+law quantizes both its energy scale and accumulated proper-time holonomy with
+measurable spectral weight.  Otherwise move to a distinct physical generator
+rather than adding further symmetries to this model.
