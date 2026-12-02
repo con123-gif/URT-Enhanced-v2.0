@@ -1795,3 +1795,115 @@ print('max H, Q drift',np.max(rows,axis=0)[-2:]);print('all assertions passed')
 Conditional laboratory discriminator: a reciprocal square array of two nonlinear mode species with independently calibrated conversion coefficient, hopping anisotropy, charge accounting and detuning. Prepare four equal coherent incoming modes with the specified rotation phases; read the uniform converted mode and the total converted charge independently. Sweep small anisotropy and compare C4-preserving changes, randomized phase and golden-angle preparations. The exact dark constraint survives nonlinear depletion but not arbitrary symmetry breaking; the small-anisotropy coefficient depends on independently measured dispersion. Real material loss, phase preparation error, additional interaction terms and finite geometry would need independent calibration. This is a prepared symmetry selection and known nonlinear-optics/charge-conversion mechanism, not claimed as a new law.
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the finite symmetry theorem and executed model; P1 OPEN. No substantial fundamental discovery, no notification. Manager handoff: independent internal U(1) charge in a spatially local two-dimensional conversion system can give exact phase-sensitive signed cancellation, but momentum and charge both compose additively, and no logarithmic or prime hierarchy emerges. Do not keep sweeping symmetric phases. Next distinct candidate if manager permits: test a geometry with a physically independently conserved non-additive group composition or topological fusion channel, and distinguish its actual selection from arithmetic factorization without inserting prime labels; coordinate with certification lane's non-Abelian gauge work before proceeding. Preserve prior evidence and schedule.
+
+
+## PSI18 — 2026-12-02 — non-Abelian spatial fusion is not arithmetic multiplication; nonlinear cascade discriminator
+
+Preflight: root AGENTS, continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c, manager BOARD P-M18 (latest retrieved handoffs), prior owned record d7e02f9170e0e96a640796232d4e615e1344c5fb including PSI17, and supplied conversation read. PSI17 establishes additive U(1) charge and a prepared C4 dark channel. PSI18 instead tests actual noncommuting SO(3) rotation generators on a spherical wave surface, without a gauge holonomy or loop-order experiment (reserved for certification). Earlier complete transcripts and unrelated Cathedral state not freshly retrieved. No old queues, gates, workflows, peer files or schedule edits.
+
+### Conservative candidate and exact vertex
+
+Let dOmega/(4pi) be the normalized area measure on a round sphere of radius R. Use harmonics normalized in this measure, Y_lm=sqrt(4pi) times the standard unit-area harmonics. Take three complex canonical wave-envelope fields a,c,b on the sphere, with a finite rotation-invariant Galerkin cutoff L. Dimensionless Hamiltonian
+
+ H = sum_{j=a,c,b} <j,Dj> + 2g Re <b,ac> + eps <b,Vb>,
+ D = (1 - Delta_unit)^p, V = (3 cos(theta)^2-1)/2.
+
+Units: frequency Omega0, time Omega0^-1, energy per occupation unit hbar Omega0, radius R fixes angular momentum-to-wave-number conversion; p=1/2 is a positive-frequency massive scalar dispersion with c=Omega0 R and gap Omega0. The complex first-order envelope interaction is a stipulated effective conservative mode-conversion system, not a derivation of that nonlinear term from a microscopic local second-order wave equation. Other p values and independently sampled shell dispersions are controls, not claims of identical local material dynamics. g and eps dimensionless, illustrative. The orthogonal projection P_L is applied to products in the equations
+
+ i a_t = Da + g P_L(conj(c)b),
+ i c_t = Dc + g P_L(conj(a)b),
+ i b_t = Db + g P_L(ac) + eps P_L(Vb).
+
+The autonomous H and two independent charges Qa=||a||²+||b||², Qc=||c||²+||b||² are exactly conserved; positive charges bound finite-dimensional trajectories globally. At eps=0, rotation invariance gives conserved total angular momentum J=sum_j <j,L_vec j>, with L_vec dimensionless SO(3) generators satisfying [Lx,Ly]=i Lz. At eps nonzero the axisymmetric quadrupole preserves only axial rotation; external static anisotropy can exchange transverse angular momentum but not energy. No primes, zeta, golden ratio or arithmetic eigenvalues appear in this evolution.
+
+For pure input shells l,r the first conversion vertex P_L(ac) has angular degrees |l-r|<=s<=l+r with l+r+s even. Upper bound and parity follow from the decomposition of a product of homogeneous harmonic polynomials of degrees l,r into powers of |x|² times homogeneous harmonics; lower bound follows by permuting the three indices in the harmonic integral (conjugation preserves degree) and applying the upper bound to the other pair. Equivalently this is the usual SO(3) product selection; the actual local scalar vertex retains only the parity-allowed channels, even though the tensor representation includes every intermediate spin. Each shell has independently fixed dimension d_l=2l+1. A putative multiplicative output dimension d_s=d_l d_r requires s=(d_l d_r-1)/2=l+r+2lr > l+r for l,r>0. Thus the exact first local vertex is zero at that dimension, regardless of linear resonance, phases, or rotation-invariant dispersion. The tensor-product dimension identity is a SUM over representation dimensions, not a single physical shell. This excludes that particular identification of arithmetic labels with irreducible rotation dimensions, not every form of emergent arithmetic or RH as physics.
+
+Crucially the selection is a first-vertex statement, not an all-time prohibition. For initial a=A a1, c=A c1 in l=r=1 and b=0, finite-dimensional smooth Hamiltonian dynamics imply a,c=O(A) with corrections O(A³), b=A² b2+A⁴ b4+O(A⁶) at fixed time. b2 is supported only in degrees 0,2 for eps=0. Therefore allowed output intensity is O(A⁴), dimension-product output l=4 is O(A⁸), and its coefficient can be nonzero via cascaded conversion. These orders follow from the Duhamel expansion, not fitted exponents; if a leading coefficient happens to vanish they are upper bounds. Under a small quadrupole eps the l=2 output propagates into l=4 at O(eps A²), so l=4 intensity may scale as eps² A⁴ when that path dominates the intrinsic A⁴ amplitude. Interference between these paths is allowed. The physical signed amplitude is a coherent sum of Gaunt-weighted products, not multiplication of intensities. This distinguishes rotation-representation bookkeeping, dynamical multiple conversion, and explicitly broken rotational symmetry.
+
+### Executed finite Hamiltonian experiment (local container)
+
+NumPy / SciPy 1.17 (sph_harm_y), OPENBLAS_NUM_THREADS=1, exit 0. Normalized spherical quadrature uses Gauss-Legendre nodes and periodic azimuth; exact for the needed harmonics and cubic integrals in exact arithmetic (azimuth removes unequal total m; remaining associated-Legendre products with even total |m| are polynomials of bounded degree). Verified Gram matrix to <2e-13. Thirty independent random input-shape pairs over five shell combinations (1,1),(1,2),(1,3),(2,2),(2,3); target degrees 4,7,10,12,17, respectively, computed in L=18 basis, not omitted by cutoff. Worst forbidden power fraction 4.42990268855e-28. Thirty isotropic random output-vector controls (not physical Hamiltonians) put median .06094855 of their power in those target shells, range .02020520..11559625.
+
+Executed 18 full autonomous trajectories: four amplitude runs, three cutoff/timestep controls, three dispersion-power controls, four random positive rotation-invariant shell dispersions, four quadrupole controls (including zero). Initial dipole shapes fixed, g=.25, T=2; no tuning to resonance. For A=.04,.08,.16,.32 the allowed intensities are 1.873953614e-7,2.995190888e-6,4.772319775e-5,7.509763404e-4; corresponding l=4 intensities 1.843272719e-16,4.712584739e-14,1.200110544e-11,3.008900430e-9. Amplitude doubling ratios allowed 15.9833,15.9333,15.7361 (prediction 16); l=4 255.664,254.661,250.719 (prediction 256). A=.16, dt halved target changes relatively 2.38e-7; cutoff 4 versus 6 changes target .000450; cutoff 8 versus 6 agrees to displayed precision. At A=.04, eps=.05,.1,.2 gives l=4 intensity 2.750239599e-11,1.100650561e-10,4.411729610e-10, ratios approximately four. Symmetric random and power-law spectra retain suppressed high-order output; no claim of universal nonzero leading coefficient. Maximum sampled relative H drift 2.075e-9, charge drift 2.258e-9; max rotation-preserving angular-momentum drift normalized by A² 1.412e-9. Quadrupole transfers transverse angular momentum, not a conservation failure. No CI or laboratory execution claimed.
+
+Executed reproduction (the unused conditional in the original f assignment simplified):
+~~~python
+import numpy as np
+from scipy.special import sph_harm_y
+from numpy.polynomial.legendre import leggauss
+rng=np.random.default_rng(20261202)
+def basis(L):
+    x,w=leggauss(2*L+3); p=2*np.pi*np.arange(4*L+3)/(4*L+3)
+    th,ph=np.meshgrid(np.arccos(x),p,indexing='ij')
+    W=np.repeat(w/2/len(p),len(p))
+    ll=np.array([l for l in range(L+1) for m in range(-l,l+1)])
+    mm=np.array([m for l in range(L+1) for m in range(-l,l+1)])
+    B=np.column_stack([np.sqrt(4*np.pi)*sph_harm_y(l,m,th,ph).ravel() for l,m in zip(ll,mm)])
+    P=B.conj().T*W
+    assert np.max(abs(P@B-np.eye(len(ll))))<2e-13
+    return ll,mm,B,P,th.ravel()
+def vec(l,ll):
+    a=np.zeros(len(ll),complex)
+    z=rng.normal(size=2*l+1)+1j*rng.normal(size=2*l+1)
+    a[ll==l]=z/np.linalg.norm(z)
+    return a
+ll,mm,B,P,th=basis(18); worst=0; random_f=[]
+for l,r in [(1,1),(1,2),(1,3),(2,2),(2,3)]:
+    target=((2*l+1)*(2*r+1)-1)//2
+    for j in range(6):
+        a,c=vec(l,ll),vec(r,ll)
+        b=P@((B@a)*(B@c)); pow=abs(b)**2
+        forbidden=(ll<abs(l-r))|(ll>l+r)|((ll+l+r)%2!=0)
+        leakage=pow[forbidden].sum()/pow.sum()
+        worst=max(worst,leakage); assert leakage<1e-24
+        z=rng.normal(size=len(b))+1j*rng.normal(size=len(b))
+        random_f.append((abs(z[ll==target])**2).sum()/(abs(z)**2).sum())
+        assert target>l+r
+    print('static',l,r,'allowed',list(range(abs(l-r),l+r+1,2)),'target',target)
+print('worst forbidden power fraction',worst,'random isotropic target fractions median/range',np.median(random_f),min(random_f),max(random_f))
+za=np.array([1+.3j,.4-.7j,-.2+.1j]); za/=np.linalg.norm(za)
+zc=np.array([.2-.4j,1+.1j,.3+.8j]); zc/=np.linalg.norm(zc)
+g=.25; T=2.
+def run(A,L=6,dt=.01,p=.5,eps=0,random_shell=None):
+    ll,mm,B,P,th=basis(L); D=len(ll); omega=(1+ll*(ll+1))**p
+    if random_shell is not None:omega=omega*random_shell[ll]
+    V=P@((.5*(3*np.cos(th)**2-1))[:,None]*B); V=(V+V.conj().T)/2
+    jp=np.zeros((D,D),complex)
+    for i,(l,m) in enumerate(zip(ll,mm)):
+        if m<l:jp[i+1,i]=np.sqrt((l-m)*(l+m+1))
+    y=np.zeros((3,D),complex);y[0,ll==1]=A*za;y[1,ll==1]=A*zc
+    def f(y):
+        a,c,b=B@y[0],B@y[1],B@y[2]
+        q=np.array([P@(c.conj()*b),P@(a.conj()*b),P@(a*c)])
+        z=omega*y+g*q; z[2]+=eps*(V@y[2]); return -1j*z
+    def obs(y):
+        a,c,b=(B@y[0],B@y[1],B@y[2])
+        E=np.sum(omega*abs(y)**2)+eps*np.vdot(y[2],V@y[2]).real+2*g*np.vdot(y[2],P@(a*c)).real
+        Jp=sum(np.vdot(z,jp@z) for z in y); Jz=np.sum(mm*abs(y)**2)
+        Q=np.array([np.vdot(y[0],y[0]).real+np.vdot(y[2],y[2]).real,np.vdot(y[1],y[1]).real+np.vdot(y[2],y[2]).real])
+        return E,Q,np.array([Jp.real,Jp.imag,Jz])
+    E,Q,J=obs(y); drift=np.zeros(3)
+    for i in range(round(T/dt)):
+        k1=f(y); k2=f(y+dt/2*k1); k3=f(y+dt/2*k2); k4=f(y+dt*k3)
+        y+=dt/6*(k1+2*k2+2*k3+k4)
+        if i%20==0 or i+1==round(T/dt):
+            h,q,j=obs(y)
+            drift=np.maximum(drift,[abs(h/E-1),np.max(abs(q/Q-1)),np.linalg.norm(j-J)/A**2])
+    pow=abs(y[2])**2; target=pow[ll==4].sum(); allowed=pow[(ll==0)|(ll==2)].sum()
+    assert max(drift[:2])<1e-5
+    if eps==0:assert drift[2]<1e-5
+    return allowed,target,*drift
+rows=[]
+for A in [.04,.08,.16,.32]:
+    z=run(A);rows.append(z);print('amplitude',A,z)
+print('doubling allowed and target',np.array(rows[1:])[:,:2]/np.array(rows[:-1])[:,:2])
+for L,dt in [(4,.01),(6,.005),(8,.01)]:print('refinement',L,dt,run(.16,L,dt))
+for p in [.25,.75,1.]:print('power dispersion',p,run(.16,p=p))
+for j in range(4):print('random dispersion',j,run(.16,random_shell=rng.uniform(.7,1.3,7)))
+for eps in [.0,.05,.1,.2]:print('quadrupole',eps,run(.04,eps=eps))
+print('all assertions passed')
+~~~
+
+Conditional physical test: two distinguishable dipole-mode wave species on a spherical resonator with independently calibrated local sum-frequency conversion and a third output species. Record full angular spectrum, not only total emitted power; compare l=0,2 versus l=4 as pump amplitude is doubled, then add calibrated axisymmetric quadrupole perturbation in the output species. Weak regime and fixed observation time required; strong cascades, finite shell symmetry, damping and alternate vertices need independent calibration. An l=4 signal alone does not certify a multiplicative vertex. This is a scoped physical mechanism exclusion with a cascade discriminator, based on standard angular momentum selection, not a new fundamental discovery or universal obstruction. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 OPEN. No routine notification.
+
+Manager handoff: PSI18 excludes one non-additive representation-dimension interpretation, not all non-Abelian physics. Retire SO(3) single local scalar vertex as sufficient arithmetic selection. Next distinct candidate, subject to manager: a dynamically generated scale coordinate whose mode labels are not a preselected representation dimension; distinguish local scale transport from arithmetic primitive orbits. Avoid certification's gauge-loop experiment and previous logarithmic DOS sweeps. RESUME HERE: check manager board for a fresh physical assignment and preserve PSI18 as an exact selection/cascade negative control.
