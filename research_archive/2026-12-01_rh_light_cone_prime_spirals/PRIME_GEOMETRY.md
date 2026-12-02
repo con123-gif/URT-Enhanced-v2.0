@@ -2936,3 +2936,117 @@ for dt in [.02]:
 ~~~
 
 Manager disposition: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact moving detector identity and numerically calibrated isolated translating branch at specified inputs; collision result PROVISIONAL, not independently audited. P1 OPEN. No notification: no fundamental discovery or decisive new project-wide falsification. RESUME HERE: refine larger-box product collision in dt and L, independently calibrate outgoing dipole energies/momenta at measured separation and velocities, subtract both incoming and outgoing translating fields (with explicit cross-term error), project residual onto Bogoliubov wave energy and compare direct exterior flux. If cross terms or periodic return cannot be controlled, retire collision as an arithmetic selector rather than continuing generic fluid simulations.
+
+
+## P-G27 — collision calorimetry audit, gauge-invariant residual and retirement as arithmetic selector (2 Dec 2026)
+
+Continuity: read root AGENTS (8db0201da965541e0487d6dd1271e010bdaa0972), CONTINUITY_PROTOCOL (61459cfddab270c187cf628ed60b84749d290a0c), manager BOARD (8872d454d1dc5de21fbe52bef20d40681d9eb3c8), P-G26 above (reported prior commit 7057ca95764e0d060d7b9284e80f10f5a759e6be; live input lane blob b6c5516a568d024df0cace5f19d67652c4050e81). Dedicated AGENTS absent (404). Complete earlier conversations not separately recovered; current directives, P-G24–26 and manager board supply continuity. This is the separate RH-physics project; no Cathedral queue, gate, registry, workflow or other lane edits. Independent audit pending. No novelty claim for standard GP energy or Bogoliubov linearization.
+
+### Exact physical measurement result
+
+In dimensionless GP with sound speed 1, let p be the collision field, b an independently calibrated translating-field reference (possibly a product). On an exterior detector support with neither field vanishing, set A=|p|², B=|b|², u=Im(conj(p) grad p)/A, v=Im(conj(b) grad b)/B, d=A-B, g=grad d, z=u-v, q=grad B. The gauge-invariant energy density is e(A,u)=A|u|²/2+|grad A|²/(8A)+(A-1)²/2. Direct expansion gives the exact identity
+
+e(p)-e(b) = H2 + Ckin + Cdens + Cquant,
+
+H2 = |z|²/2 + d²/2 + |g|²/8,
+Ckin = (A-1)|z|²/2 + A v·z + d|v|²/2,
+Cdens = (B-1)d,
+Cquant = (1/A-1)|g|²/8 + q·g/(4A) + (1/A-1/B)|q|²/8.
+
+Every term can be measured from density and phase gradient, with no global phase fit and no prime/zero input. For any smooth detector weight supported away from zeros this integrates exactly; H2 is the positive vacuum linear sound energy of residual variables but is NOT automatically free-wave radiation (off-shell translating tails, nonlinear interaction and reference error all contribute). In particular even a perfectly translating nonradiating solitary profile p=U(x-vt) compared with an offset template b=U(x-vt-epsilon a) gives positive residual H2 in general. If profiles smooth and densities bounded away from zero, expansion of the translation gives H2 integrated = epsilon²/2 times integral w[|a·grad u|²+(a·grad A)²+|grad(a·grad A)|²/4]+O(epsilon³). Meanwhile integral w(e(p)-e(b)) = epsilon integral w a·grad e(p)+O(epsilon²), not necessarily positive. Thus no general inference from signed template-subtracted energy to acoustic radiation, even in the absence of collision. This is an exact obstruction to that *measurement method*, not to all possible GP sound detection. A free-wave frequency projection would require time-resolved residuals satisfying homogeneous linear equations and a controlled outgoing/periodic boundary, neither established here. GP high-frequency group speeds unbounded; not a relativistic cone.
+
+### Executed numerical experiment
+
+Local Python/NumPy/SciPy, single-thread BLAS. Reproduced P-G26 translating profiles with analytic Newton and vacuum preconditioner, using dx=1/3 and L=32,64,96; v=.25,.35 in all three boxes, plus v=.26,.30 at L64 for independent outgoing reference comparison. Preliminary FD solve at N96 failed with max residual .0108433, then analytic Newton converged. Eight accepted profiles, maximum component residual 5.743e-10; all contain two opposite winding cores. Table N,L,v,E,P,residual:
+
+96,32,.25,13.7433429963,24.9050693358,2.83e-13;
+96,32,.35,11.5248975853,17.3474181736,9.23e-13;
+192,64,.25,13.3650864819,23.9293843623,2.01e-13;
+192,64,.35,11.3282121841,17.0032794364,9.07e-11;
+192,64,.26,13.1223951228,22.9773835105,5.74e-10;
+192,64,.30,12.2517154647,19.8563170565,6.23e-11;
+288,96,.25,13.2992629714,23.7624663170,5.72e-12;
+288,96,.35,11.2927436594,16.9417549098,3.84e-12.
+
+Six completed real-time Strang runs (isolated A, B and AB product in each box), same P-G26 initial centers +/-6 and imposed incoming speeds .25,-.35, final time 32. N192 L64 dt=.01; N288 L96 dt=.02. The large-box triple batch timed out after A,B completed, then AB separately rerun to completion. No additional completed batch claimed. Maximum relative energy drift 1.725e-7; maximum absolute mass and momentum drift 1.781e-9 and 2.912e-9. Four winding cores retained at every AB sample. With original fixed exterior detector 10–14 (no outer cutoff), table L,dt,initial product cross energy, baseline-subtracted exterior energy change, baseline-subtracted integrated flux:
+
+64,.01,-.4136957344,+.1807322247,+.1806926487;
+96,.02,-.3814855209,+.1936565266,+.1936151015.
+
+Compare P-G26 N256 L64 dt=.02 baseline +.180691355: new L64 result differs by .00004087, but dt and dx changed simultaneously, not a fixed-grid dt convergence test. Larger box changes baseline by ~7.15% while dt also changes, so infinite-volume convergence not established. Product preparation cross energy remains larger than exterior change.
+
+For outgoing subtraction, bilinear core interpolation and last 2 time units give upper/lower center coordinates (-.1855765,+/-5.3658901), separation 3.5919050, center speed .2594878, orientations +/-1.40152489 rad (at L64). Two independently solved outgoing templates v=.26 (measured speed) and .30 (approximately smaller separation), rotated to measured core-pair direction and translated to measured center, then multiplied. These are approximate references, NOT jointly relaxed outgoing solution. To avoid rotated periodic square boundary artifacts use compact annular weight quintic step 10–14 times complementary step 20–26, and interpolate native gradients before rotation/product rule (rather than FFT-differentiating the rotated square). No fitted arithmetic constants. Gauge-invariant energy split on this support (different from original fixed exterior detector):
+- A exact translating template: E=.1811900856, difference 5.12029e-8, H2=1.99149e-10, cross 5.10037e-8.
+- B exact translating template: E=.1745790502, difference 1.62082e-8, H2=2.67660e-10, cross 1.59405e-8.
+- AB template v=.26: E=.4251716653, reference=.3639382792, difference=.0612333860, H2=.0674609785, cross=-.0062275925.
+- AB template v=.30: E same, reference=.3035725274, difference=.1215991379, H2=.0653582927, cross=+.0562408451.
+
+The two independently calibrated choices change signed exterior energy difference almost twofold and reverse cross-term sign; H2 changes ~3.1%. Min density on support for AB tests .9730/.9742, max density residual .01846/.01840, max phase-gradient residual .01568/.01807. Small local residuals do not imply negligible integrated cross term. All 18 gauge-invariant split tests (2 matched, 6 deterministic offset, 2 AB, 8 seeded randomized offset) close within 2.09e-17 absolute (algebraic bookkeeping check, not independent PDE validation). Offsets .125,.25,.5 along x on nonradiating A give H2=5.63853e-5,2.27929e-4,9.32004e-4; B gives 9.19519e-5,3.58228e-4,1.36109e-3, consistent with leading generic quadratic power law, not a fit. At .25, signed cross term -0.00342751 for A and +0.00759809 for B. Eight random orientation offsets of magnitude .25, seed 20261202, yield H2 range .000213395–.000395290 with either sign of cross term. These are randomized measurement-error controls, not independently randomized fluid Hamiltonians (P-G25 already compared power-law/random interactions).
+
+An initial additive-complex residual diagnostic with arbitrary template rotation and full periodic square was also executed. Its AB H2=.56594/.45370 and signed differences -.32178/-.20541 were contaminated by the rotation/seam and phase-reference ambiguity, and are not accepted as sound estimates. The compact gauge-invariant calculation supersedes that diagnostic. No free-wave frequency projection executed; no separated long-time outgoing calibration or recirculation bound. Consequently no numerical acoustic energy, prime frequencies, critical-line law, or independent empirical discovery claimed. The model remains a continuous-parameter collision problem.
+
+### Reproduction
+
+Reuse exact P-G26 Newton and Strang algorithms immediately above (no dependencies beyond numpy/scipy). Solver modifications: use N=96 seed at L32 v=.25 FD, then analytic continuation as P-G26; use same-box cubic periodic interpolation and P symmetry projection when loading seed; for larger boxes use P-G26 taper and interpolation then P. Save each profile as /tmp/pg27_N_L_v.npz with L formatted as float, psi,L,v,res fields. For .30 filename v formatted as float 0.3. Run ordered solves: (96,32,.25,FD), same with analytic from FD seed, (96,32,.35,96/.25); for v=.25,.35 solve (192,64,v,96/v) and (288,96,v,192/v); (192,64,.26,192/.25),(192,64,.30,192/.25). All accepted with residual <2e-9. P-G26 resize at same L yields exact grid seed to roundoff, outer taper only when larger L.
+
+Collision reproduction: P-G26 collision code unchanged except N,L,dt configurable, read profiles above, bilinear refine vortex positions via six Newton steps on complex cell interpolation a+b*u+c*v+d*u*v (initial u=v=.5; use Jacobian columns b+d*v,c+d*u, clip terminal u,v to [0,1]); sample every .2; save /tmp/pg27coll_N_L_tag_dt.npz with a=table of t,E,Ew,flux,P,mass, psi=terminal field, init=initial field, vort=array of [x,y,winding] for each sample. Run N192 L64 dt=.01 and N288 L96 dt=.02, A,B,AB separately if needed. The following is the executed compact hydro diagnostic (output abbreviated to the essential terms):
+
+~~~python
+import numpy as np
+from scipy.fft import fft2,ifft2,fftfreq
+from scipy.ndimage import map_coordinates
+N=192;L=64.;dx=L/N;x=(np.arange(N)-N//2)*dx
+X,Y=np.meshgrid(x,x,indexing='ij');k=2*np.pi*fftfreq(N,dx)
+kx,ky=np.meshgrid(k,k,indexing='ij');r=np.hypot(X,Y)
+def step(s):
+ s=np.clip(s,0,1);return s**3*(10-15*s+6*s*s)
+w=step((r-10)/4)*(1-step((r-20)/6));m=w>0;ww=w[m]
+integ=lambda u:dx*dx*np.sum(ww*u)
+F=lambda tag:np.load(f'/tmp/pg27coll_{N}_{L}_{tag}_0.01.npz')
+f=F('AB');p=f['psi'];a=f['a'];q=f['vort']
+def grad(p):
+ f=fft2(p);return np.array([ifft2(1j*kx*f),ifft2(1j*ky*f)])
+def geom(i,sgn):
+ z=q[i];z=z[sgn*z[:,1]>0]
+ pl=z[z[:,2]==1][0,:2];mi=z[z[:,2]==-1][0,:2];d=pl-mi
+ return (pl+mi)/2,np.arctan2(-d[0],d[1]),np.linalg.norm(d)
+def profile(v):return np.load(f'/tmp/pg27_{N}_{L}_{v}.npz')['psi']
+def oriented(z,C,t):
+ u=X-C[0];v=Y-C[1];co=np.cos(t);si=np.sin(t)
+ coords=np.array([(co*u+si*v)/dx+N//2,(-si*u+co*v)/dx+N//2])
+ interp=lambda z:map_coordinates(z.real,coords,order=3,mode='grid-wrap')+1j*map_coordinates(z.imag,coords,order=3,mode='grid-wrap')
+ g=grad(z);g0,g1=interp(g[0]),interp(g[1])
+ return interp(z),np.array([co*g0-si*g1,si*g0+co*g1])
+def hydro(p,g):
+ p=p[m];g=g[:,m];rho=abs(p)**2;assert rho.min()>.1
+ return rho,2*np.real(p.conj()*g),np.imag(p.conj()*g)/rho
+def diag(tag,p,b,gb):
+ A,da,u=hydro(p,grad(p));B,db,v=hydro(b,gb);d=A-B;dd=da-db;dv=u-v
+ dot=lambda a,b:np.sum(a*b,axis=0)
+ e=lambda R,D,U:.5*R*dot(U,U)+dot(D,D)/(8*R)+.5*(R-1)**2
+ H2=.5*dot(dv,dv)+dot(dd,dd)/8+.5*d*d
+ kinetic=.5*(A-1)*dot(dv,dv)+A*dot(v,dv)+.5*d*dot(v,v)
+ density=(B-1)*d
+ quantum=(1/A-1)*dot(dd,dd)/8+dot(db,dd)/(4*A)+(1/A-1/B)*dot(db,db)/8
+ de=integ(e(A,da,u)-e(B,db,v));h=integ(H2)
+ cross=integ(kinetic+density+quantum);err=abs(de-h-cross);assert err<1e-10
+ print(tag,integ(e(A,da,u)),integ(e(B,db,v)),de,h,cross,err)
+for tag,vel in [('A',.25),('B',-.35)]:
+ u=F(tag);base=ifft2(fft2(u['init'])*np.exp(-1j*kx*vel*32))
+ diag(tag,u['psi'],base,grad(base))
+ for delta in [.125,.25,.5]:
+  b=ifft2(fft2(base)*np.exp(-1j*kx*delta));diag(tag+' shift '+str(delta),u['psi'],b,grad(b))
+for v in [.26,.3]:
+ z=profile(v);b=np.ones_like(z);gb=np.zeros((2,N,N),complex)
+ for sg in [1,-1]:
+  C,theta,d=geom(-1,sg);u,gu=oriented(z,C,theta);gb=gb*u+b*gu;b*=u
+ diag('AB '+str(v),p,b,gb)
+rng=np.random.default_rng(20261202)
+for tag,vel in [('A',.25),('B',-.35)]:
+ u=F(tag);base=ifft2(fft2(u['init'])*np.exp(-1j*kx*vel*32))
+ for theta in rng.uniform(0,2*np.pi,4):
+  b=ifft2(fft2(base)*np.exp(-1j*.25*(np.cos(theta)*kx+np.sin(theta)*ky)))
+  diag(tag+' random shift '+str(theta),u['psi'],b,grad(b))
+~~~
+
+Manager handoff: exact gauge-invariant exterior energy split and leading offset-error law CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (scoped). Acoustic interpretation OPEN, not established. Recommend RETIRED / SUPERSEDED as *active arithmetic-selector route* for GP two-dipole calorimetry: P-G24–27 provide no mechanism selecting primes from continuously variable initial lengths/velocities, and outgoing acoustic measurement still has sizeable reference uncertainty. This does not disprove GP radiation or RH-as-physics. No further generic collision sweep without a new independently defined arithmetic discriminator. P1 OPEN. RESUME HERE: pivot to independently generated nonradial causal wave geometry with a discrete conserved topological charge and a measurable interaction law, checking other lane records first to avoid duplicate rotor/scattering/impedance work; require prediction distinguishing prime versus composite or a genuinely logarithmic spectrum before allocating another PDE sweep. No user notification, previous records and schedules preserved.
