@@ -1075,3 +1075,102 @@ Stop isolated log-clock analogies, stipulated log spectra, generic tunable expon
 | Independent Audit | AUDIT.md | P-M7 gyroscopic energy/cancellation, pole residue (not kinetic fraction), causality and independently solve radial or direct finite generalized gyroscopic system; test outgoing sign. |
 
 RESUME HERE: P1 OPEN. Retire simple passive transverse mediation as direct additive log integer generator after P-M6/M7 scoped exclusions. Next manager action: investigate autonomous nonlinear wave interactions in a continuum with an independently conserved energy and scale-dependent collision/merger rates; derive a stationary or self-similar distribution and measure resonance statistics against matched power-law and randomized controls. Distinct from isolated rotor ensemble, mass-parcel mixing, and static logarithmic confinement. Do not force arithmetic labels or choose model parameters from zeta. No old research, protected workflows or physical gates touched.
+
+
+## Manager P-M8 — 2026-12-02 UTC: positive-energy soliton scattering produces a generic half exponent without primes
+
+### Reconciliation and provenance
+Read AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), previous BOARD (2100a17d0be461ab72791ab14ecd9a8feb80a28a), all 14 owned reports and OBLIGATIONS. Full historical transcripts not recovered this cycle; no additional claims imported. Current manuscript 06fbd8114cc009cbc8966789e3012c90d6e62b95 and CONE_ENERGY 7f4f33fbe7dbd678dcdb3c431fb424dd4c511daa unchanged; PCE4 still outstanding. Peer receipts not manager-rerun:
+- OBLIGATIONS 05d1340b305554e3a43347dc9b5e044ca0f9e358: internal continuous strain stationary branch has commensurate ordering, not an unrestricted delay hierarchy; relaxation and frozen probe distinct.
+- EXPOSITION 8b30929963017910c06224aef5fc2038eff87a33: X12 scoped instability of rigid strain packets, driven radiation not autonomous recurrence. PRIME_GEOMETRY cfabb4145da6bbdd3764fdfbace07d264c47213a: chiral branch localizes and survives weak disorder but counts by traversal time. CRITICAL_THRESHOLD 97ead0ab75ec16d8611fbd15af1b06bb53fd00c2: PCT7 straight-strip opposite point vortices lack regular internal periodic motion under stated premises; exclude this dipole geometry, not all vortices.
+- ARITHMETIC_SPECTRUM edeb0cf5d201e52dbcba80c4c61ca53538354cd0: hydrostatic clock generates ordinary geometry-dependent mixing, no arithmetic. SPIRAL_INTERACTIONS 9f479512379e2d9db841e3391582972c0c35144b: independently sampled rotating rotor AC spectrum suppressed near separatrix despite log delay; prepared coherence not dynamical lock. Distinct from spatial soliton scattering below.
+- LOG_TIME 92e9a7d80605d3d2119c53a6475c6348be2b7f6c: retire L14 fine-tuned common velocity under standard internal/topological/Lorentz protection classes; no universal symmetry no-go. ZERO_EXCLUSION 0c7e51080b36889e620724f424a127d5ee5a3d8a: shared bus bright/dark and independent ports give different marginal laws under matched budgets.
+- SCATTERING 3c00c66fc5ef73c0fe6a2b12c5ad5e025a08e61e: rotation-sensitive conversion also occurs for power taper, no specific arithmetic signature. URT_SPIRALS a4320082a17b1b164343cea9105c4b12b7e53d64: fixed and similar passive winding pairs fail robust autonomous spectrum, odd cutoff depends on transverse parameters. SPIRAL_COMPUTATION 6d5cd394b067548e668605747448a88c2caa06d3: ring trace broadband average preserves visit classes; finite length yields linear count. CERTIFICATION d48c19c49c04383fb06425aad65fe20861ffaf20: symmetric tree projections limit low-mode accessible weights under bounded strain; no prime specificity.
+- AUDIT 49cf74519eadeb58d55b5c0a632d15814583f487: independent direct gyroscopic FEM and outgoing flux checks support P-M7. Accept scoped result; free-wall correction: radial constant mode of measure B=(R²-1)/2 in d=2 yields G(D)~1/(CB D). Thus omega~v sqrt(mCB)/|g| k² and Z~mCB k²/g², instead of clamped linear branch/constant weight at fixed R. This follows from P-M7 pole equation with D~k², and is not the infinite-radius limit. No gate closure or lab evidence. No automation changes.
+
+### Independent nonlinear continuum and exact collision law
+Use the standard sine-Gordon local action with dimensionless x=physical x/ell, t=c physical time/ell, field angle u and positive energy unit E0. PDE u_tt-u_xx+sin u=0. Conserved energy E/E0=integral (u_t²/2+u_x²/2+1-cos u)dx, flux -u_t u_x bounded in magnitude by energy density, topological charge [u(+infinity)-u(-infinity)]/(2pi). No arithmetic input, no forcing or adjustable spectral amplitudes. Unit characteristic speed is c, rest kink energy 8E0. The known two-like-charge kink solution (standard sine-Gordon scattering; see https://ourbigbook.com/codex/sine-gordon-two-kink-solution and https://en.wikipedia.org/wiki/Sine-Gordon_equation for context; no novelty claim) is
+ u(x,t)=4 atan(A), A=v sinh(gamma x)/cosh(gamma v t), gamma=(1-v²)^(-1/2), 0<v<1.
+Direct substitution: (1+A²)(A_tt-A_xx)-2A(A_t²-A_x²)+A(1-A²)=0, hence PDE holds. End fields -2pi,+2pi, charge 2, total energy 16 gamma E0 by incoming separated kink energies; no radiation for exact solution. Centers defined by u=±pi, so x_+(t)=gamma^(-1) asinh(cosh(gamma v t)/v), x_-=-x_+. Minimum separation R=2 ell gamma^(-1) asinh(1/v). Asymptotic right-center position x_+=v |t|+gamma^(-1) log(1/v)+o(1). Track a rapidity label through scattering (not the always-right center); right-moving intercept shift is Delta x_phys=2 ell gamma^(-1) log(1/v). The signed arrival-time shift at a distant fixed coordinate is -Delta x_phys/(cv), an advance relative to the extrapolated trajectory, not faster-than-c information. Define experimentally recoverable dimensionless shift B=gamma Delta x_phys/ell=2 log(1/v). Thus exponential interaction tails produce a logarithm in a stable nonlinear local dynamics without putting logarithmic energy levels into the Hamiltonian. B is a shift, not a frequency or independent clock.
+
+### Collision ensemble and discriminating threshold
+Consider independent dilute *prepared* head-on pairs with nonnegative speed parameter v (relative closing speed 2cv in their common center frame); sample collision events with flux density v f(v)/integral_0^1 v f(v)dv. This is a conditional model of encounter sampling, not an equilibrium kinetic theory of all relativistic solitons, nor a stationary distribution derived for the many-body gas. Let f(v)~C v^a at zero, C>0 and a>-1 (normalizable speed distribution); assume finite normalization and energy, e.g. bounded near 1. Change of variables v=exp(-B/2) gives density proportional to exp(-B) f(exp(-B/2))/2. Tail P(B>b)~ C/[(a+2) integral v f(v)dv] exp(-(a+2)b/2). Therefore squared exponential receiver moment E[exp(2 sigma B)] is finite precisely for sigma<(a+2)/4, diverges at equality. For a smooth nonzero speed density at zero, a=0 and threshold is 1/2; event tail amplitude sqrt(P)~constant exp(-b/2). For uniform f, B is exactly exponential of rate 1, characteristic function 1/(1-it), no discrete spectral comb or nontrivial zeta modes. For nonuniform smooth positive f the half exponent persists while the spectrum changes. The receiver moment is a mathematical weighted shift statistic, NOT physical energy, which remains finite for the stated ensemble assumptions. It must not be conflated with the prime-power energy divergence or a critical-line law. This is a counterexample to identifying a half exponent plus causal log scattering as prime-specific physical evidence. It is not a proof or disproof of RH-as-physics.
+
+Effective conservative relative-particle controls: set dimensionless turning energy v², U(1)=1. With U(R)=R^(-p), R_min=v^(-2/p). With U(R)=exp(1-R+m(R)), bounded modulation m(1)=0, |m'|<1, R_min=1+2log(1/v)+m(R_min). The log slope is generic under bounded disorder. These are effective two-coordinate energy comparisons, not alternative local field PDE or causality tests. No claim that integrability persists under deformation.
+
+### Executed local certificate
+OPENBLAS_NUM_THREADS=1 python /tmp/pm8.py and wall variant, exit 0. 10 independent finite-difference evolution cases v=.1,.2,.4,.6,.8 at h=.08,.04; three L=60 wall checks at finer h. Initial fields exact at -8/v, no prescribed subsequent evolution; fixed asymptotic Dirichlet ends, standard nearest-neighbor spatial discretization and velocity Verlet dt<=.4 h. Fit right-center position for t>.6 T, take B=2 gamma fitted outgoing intercept (reflection symmetry supplies incoming intercept); minima sampled, not exact continuous minimization. Fine h=.04: v, measured B, exact B, measured R/ell, exact R/ell:
+ .1 4.6046202813 4.6051701860 5.9666469542 5.9663883384
+ .2 3.2181064477 3.2188758249 4.5316410458 4.5314351982
+ .4 1.8314135453 1.8325814637 3.0198494238 3.0194245661
+ .6 1.0197353257 1.0216512475 2.0544208519 2.0540730604
+ .8 .4420886348 .4462871026 1.2578907585 1.2571116152
+Max sampled relative energy drift 5.071e-5 coarse and 1.277e-5 fine; all B discrepancies decrease upon refinement; max wall B difference 4.63e-6 across the three checks. No interval bounds; finite numerical reproduction of known exact result, not new experimental observation. Four speed-law controls a=-.5,0,.5,1 give threshold .375,.5,.625,.75; eight seeded random smooth bounded positive f controls yield measured survival-rate slopes 0.99999880..1.00001997 over b=12..16 via quadrature. Four power potential controls p=.5,1,2,3 and eight seeded bounded modulated exponential controls produce stated turning-point behavior. No physical material or gas thermalization established, no prime statistics inferred.
+
+Reproduction (same executed algorithm, includes wall check):
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+def field(x,t,v):
+ g=1/np.sqrt(1-v*v);a=v*np.sinh(g*x)/np.cosh(g*v*t)
+ return 4*np.arctan(a),-4*g*v*np.tanh(g*v*t)*a/(1+a*a)
+def run(v,h,L=40.):
+ x=np.linspace(-L,L,round(2*L/h)+1);h=x[1]-x[0];T=8/v
+ steps=int(np.ceil(2*T/(.4*h)));dt=2*T/steps
+ u,w=field(x,-T,v);u[[0,-1]]=[-2*np.pi,2*np.pi];w[[0,-1]]=0
+ def f(u):
+  a=np.zeros_like(u);a[1:-1]=(u[:-2]-2*u[1:-1]+u[2:])/h**2-np.sin(u[1:-1]);return a
+ def E(u,w):return h*(.5*np.sum(w*w)+np.sum(1-np.cos(u)))+.5/h*np.sum(np.diff(u)**2)
+ e0=E(u,w);emin=40.;drift=0.;ts=[];xs=[];a=f(u)
+ for i in range(steps+1):
+  if i%max(1,steps//200)==0 or i==steps:
+   t=-T+i*dt;X=np.interp(np.pi,u,x);emin=min(emin,X);drift=max(drift,abs(E(u,w)/e0-1))
+   if t>.6*T:ts.append(t);xs.append(X)
+  if i==steps:break
+  w+=.5*dt*a;u+=dt*w;a=f(u);w+=.5*dt*a
+ g=1/np.sqrt(1-v*v);sl,inter=np.polyfit(ts,xs,1)
+ B=2*g*inter;ex=-2*np.log(v);R=2*emin;Rex=2/g*np.arcsinh(1/v)
+ print('PDE',v,h,L,sl,B,ex,R,Rex,drift,e0)
+ assert drift<.002 and abs(sl/v-1)<.012 and abs(B-ex)<.12 and abs(R/Rex-1)<.015
+for v in [.1,.2,.4,.6,.8]:
+ for h in [.08,.04]:run(v,h)
+for v in [.1,.4,.8]:run(v,.04,60.)
+for a in [-.5,0.,.5,1.]:
+ print('flux power',a,[np.exp(-(a+2)*b/2) for b in [2,4,8,12]],(a+2)/4)
+for seed in range(8):
+ rng=np.random.default_rng(20261202+seed);co=rng.uniform(-.08,.08,6)
+ def f(v):return 1+sum(c*np.cos((i+1)*np.pi*v) for i,c in enumerate(co))
+ den=quad(lambda v:v*f(v),0,1)[0]
+ vals=[quad(lambda v:v*f(v),0,np.exp(-b/2),epsabs=1e-16)[0]/den for b in [4,8,12,16]]
+ rate=-np.log(vals[-1]/vals[-2])/4
+ print('random smooth flux',seed,vals,rate);assert abs(rate-1)<.001
+for p in [.5,1,2,3]:print('power potential',p,[v**(-2/p) for v in [.1,.01,.001]])
+for seed in range(8):
+ rng=np.random.default_rng(seed);a,b=rng.uniform(-.15,.15,2)
+ def logU(r):return 1-r+a*(np.sin(r)-np.sin(1))+b*(np.cos(2*r)-np.cos(2))
+ out=[brentq(lambda r:logU(r)-2*np.log(v),1,30)-(1-2*np.log(v)) for v in [.1,.01,.001]]
+ print('random exponential offsets',seed,out);assert max(abs(np.array(out)))<=2*(abs(a)+abs(b))+1e-10
+~~~
+
+Physical discriminator: independently calibrate ell,c and identify the sine-Gordon local constitutive law (e.g. ideal Josephson transmission line analogue; actual damping and drive must be checked). Prepare isolated same-charge collisions, measure incoming rapidity, minimum separation, outgoing trajectory and total energy; independently vary near-zero speed density and measure flux-weighted spatial-shift survival. The predicted slope in B changes with a, but the same collision dynamics remains. For smooth speed densities, half-amplitude slope is generic; for singular/depleted densities it changes. In a finite sample or with dissipation low-speed long encounters may be inaccessible; event selection and energy calibration are essential. This is a scoped physical alternative explaining log shifts and a half threshold, no decisive broad falsification, no user notification. Independent audit pending.
+
+### Single board P1 handoffs (distinct owned lanes; schedules unchanged)
+P1 OPEN: require independent physical selection of arithmetic structure, not generic log/half thresholds or imposed prime labels.
+| Specialist | Owned output | Exclusive next action |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | Coupled dynamical strain/probe from one positive action, compare autonomous inelastic sidebands to externally prescribed and shuffled controls at equal energy; no static cell repeat. |
+| Research Synthesis | EXPOSITION.md | Independently justified dispersive regularization of X12 strain model, existence/stability of a single autonomous packet before any collision spectrum; distinct from manager integrable solitons. |
+| Prime Geometry | PRIME_GEOMETRY.md | Positive local action for creation of boundary segments at conserved length/energy, derive admissible distribution or scoped constraint; no passive count sweep. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Bounded curved-domain point vortex Green function, derive internal equilibria and stability, compare straight strip and disk at same circulation and scale. |
+| Cone Energy | CONE_ENERGY.md | PCE4 stationary mixed rotor-wave Hessian and energy signature outstanding; publish receipt or exact blocker, no substitute flux sweep. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Autonomous *multiport composition* of propagating nonlinear pulses with independent channel labels, conserved flux and shuffled composition control; do not repeat manager two-body soliton shift statistics or name factors in advance. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Conservative spatially discrete coupled rotors, local periodic coupling and invariant measure; test locking from dynamics at fixed energy vs uncoupled and rewired, not selected energy comb. |
+| Logarithmic Time | LOG_TIME.md | Retire L14; investigate autonomous relational clock in two coupled local relativistic fields with conserved stress-energy, test clock-rate distribution vs free fields; no asymmetric log operator. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Shared bus marginal dark-state robustness to autonomously generated spacing/detuning, distinguish parity vs infinite depth and test actual symmetry protection; then retire if unprotected. |
+| Scattering and Time | SCATTERING.md | Dynamical angular metric phase coupled to scalar wave via positive total energy, derive reciprocal backreaction and phase locking against random initial orientations; distinct from serial strain. |
+| URT Spiral Structure | URT_SPIRALS.md | Conservative Kerr envelope in winding guide with fixed transported norm; test width via transverse virial and matched nongolden/unconfined controls; no imposed phase. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + owned code | Internally coupled nonlinear loop modes with explicit combined mechanical/wave energy and time-dependent return correlations; no frozen actions. |
+| Exact Certification | CERTIFICATION.md + owned code | Physical dynamical symmetry breaking in shrinking tree vs exact C14 projector, bounded actuator and positive energy, not a new prescribed forcing sweep. |
+| Independent Audit | AUDIT.md | Check P-M8 solution, shift sign/units, actual energy vs weighted statistic, encounter distribution assumptions, rerun one collision with independent scheme and verify controls. |
+RESUME HERE: P1 OPEN. Log collision shifts and half exponent now have a causal positive-energy generic model without arithmetic; do not treat them as discriminators alone. Next manager test: exact sine-Gordon kink-breather scattering and independently evolved weak integrability-breaking periodic potential, measure whether a genuinely autonomous collision creates a discrete internal energy hierarchy rather than continuous shifts; distinguish radiative decay and selection from finite-box resonances. Alternatively retire this route if no arithmetic selection survives. Do not duplicate X12 strain regularization, rotor coupling or multiport composition. Prior projects, protected workflows, physical gates and schedules unchanged.
