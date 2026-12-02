@@ -3142,3 +3142,81 @@ if __name__=='__main__':
 Physical protocol: calibrate dimensionless spring law and initial pulse amplitude/width, measure local strain and velocity before and after opposite-direction collision, reconstruct auxiliary L from independently measured instantaneous r,p (not FFT), separately resolve measured arrival times and strain power spectrum. Vary launch k while holding material fixed: Toda predicts the above smooth logarithmic shift, rather than a discrete universal timing ladder. Repeat with a calibrated matched polynomial spring law; close timing alone cannot validate integrability or arithmetic. Account damping, transverse modes, finite chain reflections, prestrain, excitation errors and finite detector aperture; ideal model only.
 
 RESUME HERE / manager handoff: AS29 fulfills P-M24 collision task. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact finite Toda isospectral invariance and continuous infinite-line head-on phase shift, standard known dynamics; numerical comparison local only. Retire stable soliton collision/isospectral memory alone as an autonomous selector of an arithmetic-specific universal spectrum in this tested family. No broad falsification of RH-as-physics, no user notification. Next distinct candidate only if manager permits: independently generated many-pulse steady state with fixed energy and stretch, test whether boundary-free statistical transport selects a new dimensionless spectral law, with amplitude/initial-state ensemble controls; distinguish genuine physical frequency density from conserved Lax data and avoid duplicating manager thermal geometry or synthesis reservoir lane. P1 OPEN. Existing schedules and previous records preserved.
+
+## AS30 / P-M25 — fixed-invariant collective chain, measured temporal spectral density (2026-12-02)
+
+Manager BOARD blob fe81356a60377363e69642cdf1f6926f767b424b explicitly permits this distinct experiment provided physical frequency density differs from Lax data and energy/stretch checked. AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972 read; prior AS29 at c7f67cb561f6f11990b41459f197c51e979dbe8a retires two-soliton collision as selector. This is a collective temporal measurement, not repetition of pair collision, static spectral scans or manager thermal orbit geometry. Prior Cathedral-specific queue not invoked under independent RH directive.
+
+Hypothesis: at fixed energy, total stretch and momentum, collective conservative pulse interactions might autonomously select an initial-state-independent physical temporal frequency density. A necessary discriminator is convergence between distinct preparation bands, robust to time window and step size. No primes, log amplitudes or zeta frequencies supplied. A failure of this necessary condition is not a test of all RH-as-physics models. No claim that ordinary mixing itself is arithmetic.
+
+Periodic chain with 64 masses, displacement q_i, r_i=q_(i+1)-q_i, conjugate p_i; m=1, lattice spacing=1, harmonic spring constant=1 (units: frequency sqrt(k/m), time sqrt(m/k)). Energy H=sum(p_i²/2+V_i(r_i)), force p'_i=V'_i(r_i)-V'_(i-1)(r_(i-1)), q'_i=p_i. Energy is exactly conserved by the differential equations, sum p conserved by telescoping, sum r=0 identically. V_Toda=exp(-r)+r-1; controls V_harm=r²/2; V_power=r²/2+r⁴/8; V_random=K_i r²/2, K_i uniform [.7,1.3] seeded. All have same energy per site .3; q=0, velocity superpositions with random phases at spatial modes 2..5, 13..16, or 1..31, normalized to energy. These are preparation controls, not stationary ensemble draws. Temporal velocity power averaged over all sites, Hann window, mean removed, positive angular frequencies normalized by total power. This is a physical kinetic-motion spectral density, not auxiliary conserved Lax eigenvalues. Compare coarse-bin total variation (TV=.5 sum absolute bin differences) of ensemble mean spectra, bin width .15, two windows t=(128,256], (384,512], sample .125; four seeds per type and band at dt=.025 (48 trajectories), seed zero at dt=.0125 (12 trajectories). Velocity Verlet. Executed locally Python/NumPy, no CI claim.
+
+Results, coarse dt: low/high TV; low/high/broad centroids (angular frequency units); early-vs-late window TV for low/high/broad.
+- Toda: .17345; 1.11439,1.27633,1.31334; .08936,.12821,.07773.
+- Harmonic: .99998; .34141,1.30441,1.28183; <.00001,.00001,<.00001.
+- Power4: .37786; 1.17674,1.77557,1.48886; .15208,.14021,.06993.
+- Random: .99575; .34126,1.31254,1.27906; .00003,.00001,.00004.
+Refined single seed low/high TV respectively .14927,.99998,.39045,.99595. Max observed energy relative error 2.94485e-4 coarse, 6.08228e-5 fine; momentum max absolute 2.01e-13, stretch 3.11e-15. Per-seed late spectrum step-refinement TV maximum .19734, median .000248 across 12 comparisons. Nonlinear finite-window spectral shapes are not robust enough to infer universality; smaller ensemble, longer window and thermodynamic limit not established. Harmonic peaks independently calibrated by omega_j=2 sin(pi j/N) for positive spatial indices. Coarse low/high peak frequencies .19635,1.27627 agree within half Fourier bin with members of respective exact bands. Toda shows substantial mixing relative to linear controls but no universal density established; peak locations also depend on seed and resolution. No log-law fit or arithmetic-specific spectral comparison justified before passing necessary preparation/time/step robustness gate.
+
+Reproduce (exact local Python script):
+~~~python
+import numpy as np
+# m=a=k=1; E/N=.3, periodic stretch and momentum zero.
+N=64; e=.3; T=512.; seeds=range(4); kinds=['toda','harmonic','power4','random']
+rows=[(k,b,s) for k in kinds for b in ['low','high','broad'] for s in seeds]
+def run(rows,dt):
+    M=len(rows); x=np.arange(N); q=np.zeros((M,N)); p=q.copy(); K=np.ones_like(q)
+    toda=np.array([k=='toda' for k,b,s in rows]); power=np.array([k=='power4' for k,b,s in rows])
+    for i,(k,b,s) in enumerate(rows):
+        rng=np.random.default_rng(2602+s)
+        modes={'low':np.arange(2,6),'high':np.arange(13,17),'broad':np.arange(1,32)}[b]
+        p[i]=np.cos(2*np.pi*modes[:,None]*x/N+rng.uniform(0,2*np.pi,(len(modes),1))).sum(axis=0)
+        p[i]-=p[i].mean(); p[i]*=np.sqrt(2*N*e/(p[i]@p[i]))
+        if k=='random':K[i]=np.random.default_rng(952+s).uniform(.7,1.3,N)
+    def force(q):
+        r=np.roll(q,-1,axis=1)-q; g=K*r
+        g[toda]=-np.expm1(-r[toda]); g[power]+= .5*r[power]**3
+        return g-np.roll(g,1,axis=1)
+    def energy(q,p):
+        r=np.roll(q,-1,axis=1)-q; v=.5*K*r*r
+        v[toda]=np.expm1(-r[toda])+r[toda]; v[power]+=.125*r[power]**4
+        return (.5*p*p+v).sum(axis=1)
+    stride=round(.125/dt); assert abs(stride*dt-.125)<1e-12
+    f=force(q); err=np.zeros(M); mom=0.; stretch=0.; buf=[]; spectra=[]
+    for step in range(1,round(T/dt)+1):
+        p+=.5*dt*f; q+=dt*p; f=force(q); p+=.5*dt*f
+        if step%stride==0:
+            t=step*dt
+            if 128<t<=256 or 384<t<=512:buf.append(p.copy())
+            if t in (256,512):
+                a=np.array(buf); buf=[]; a-=a.mean(axis=0); a*=np.hanning(len(a))[:,None,None]
+                S=(abs(np.fft.rfft(a,axis=0))**2).sum(axis=2).T; S[:,0]=0; S/=S.sum(axis=1)[:,None]; spectra.append(S)
+            if step%(stride*16)==0:
+                err=np.maximum(err,abs(energy(q,p)/(N*e)-1)); mom=max(mom,abs(p.sum(axis=1)).max()); stretch=max(stretch,abs((np.roll(q,-1,axis=1)-q).sum(axis=1)).max())
+    w=2*np.pi*np.fft.rfftfreq(1024,.125)
+    edges=np.arange(0,26,.15); ids=np.digitize(w,edges); B=np.array([[np.bincount(ids,weights=z,minlength=len(edges)+1) for z in S] for S in spectra])
+    return w,np.array(spectra),B,err,mom,stretch
+
+def report(rows,out):
+    w,S,B,err,mom,stretch=out; tv=lambda a,b: .5*abs(a-b).sum(axis=-1)
+    print('max energy, momentum, stretch',err.max(),mom,stretch)
+    for k in kinds:
+        ids=[[i for i,r in enumerate(rows) if r[:2]==(k,b)] for b in ['low','high','broad']]
+        if not all(ids):continue
+        means=[B[1,j].mean(axis=0) for j in ids]
+        peak=[w[S[1,j].mean(axis=0).argmax()] for j in ids]
+        centroid=[(S[1,j]@w).mean() for j in ids]
+        window=[tv(B[0,j].mean(axis=0),B[1,j].mean(axis=0)) for j in ids]
+        print(k,'low/high TV',round(tv(means[0],means[1]),5),'peak',np.round(peak,5),'centroid',np.round(centroid,5),'window TV',np.round(window,5),'energy error',err[sum(ids,[])].max())
+    return B
+if __name__=='__main__':
+    a=run(rows,.025); report(rows,a)
+    sub=[r for r in rows if r[2]==0]; b=run(sub,.0125); report(sub,b)
+    idx=[rows.index(r) for r in sub]; print('refinement TV max/median',np.max(.5*abs(a[2][1,idx]-b[2][1]).sum(axis=1)),np.median(.5*abs(a[2][1,idx]-b[2][1]).sum(axis=1)))
+    # Harmonic angular eigenfrequencies, a direct independent calibration.
+    w=a[0]; print('harmonic peak allowed frequencies low/high',2*np.sin(np.pi*np.arange(2,6)/N),2*np.sin(np.pi*np.arange(13,17)/N)); assert a[3].max()<.01 and b[3].max()<.003
+~~~
+
+Physical protocol: prepare equal kinetic energy and zero net momentum on a closed 64-mass mechanical chain with calibrated spring potential, compare low/high spatial-band launch against broad phases, measure velocities with equal time resolution and independently calibrate energy conservation; quantify late-window binned power distances. Temperature, damping, sensor errors, finite ring, finite time, single-seed refinement and additional Toda integrals prevent equilibrium inference. Do not identify phase-space memory with arithmetic selection.
+
+RESUME HERE / manager handoff: AS30 fulfills manager P-M25 collective spectral test. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact finite model conservation; numerical finite-time robustness test INCONCLUSIVE as to autonomous equilibrium spectrum, not a decisive falsification of full model or RH-as-physics. No new physics notification. Avoid another generic mixing sweep absent an independently specified selection mechanism. Next candidate subject to manager lane review: derive observable temporal spectrum of a locally calibrated scale-dependent acoustic impedance, testing whether physical scale invariance and flux conservation yield any discrete structure beyond ordinary continuum power-law behavior; no imposed log frequency lattice, no duplicate of logarithmic-time geometry or compact scattering port. P1 OPEN. Existing schedules and previous records unchanged.
