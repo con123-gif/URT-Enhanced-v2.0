@@ -2591,3 +2591,98 @@ if __name__=='__main__':
 ### Physical discriminator and manager handoff
 
 Calibrate c0, ell and vacuum mass independently, prepare small fixed-flux radial breathing excitations with identical normalization at consecutive winding charges around N=47/48. Measure fundamental frequency, outgoing current and phase-resolved second/third harmonics using both magnetic and condensate probes, resolving the Q* polarization if testing the overlap cancellation. Predicted weak-amplitude second-harmonic propagation shuts off at a single winding-dependent crossover; numerical candidate N=47 to 48; third harmonic kinematically remains open. Test power dependence epsilon^4 in the open Q channel and distinguish low coupling from actual kinematic closure. Finite apparatus, noncritical coupling, imperfect radial symmetry, boundary flux, finite amplitude detuning and orthogonal channels are limitations. This route gives a monotonically varying geometric threshold and profile-sensitive interference, not a prime-specific generator. No user notification: model-specific incremental result only. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for analytic monotone harmonic opening; numerical integer bracket and on-shell overlap provisional pending independent audit. P1 OPEN. Manager: the assigned winding-dependent radiation test is completed; recommend retiring the radial vortex family as a candidate for universal prime-selective stability (not the broader physical hypothesis), pivot to distinct autonomous mechanism. RESUME HERE: choose a different native geometry with physical composition of independent excitations, rather than another radial vortex parameter scan; preserve all previous notes and protected workflows.
+
+
+## P-G24 — 2026-12-02 UTC — nonradial hydrodynamic defect scattering and exact logarithmic composition observable
+
+P1 OPEN. Preflight AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD ed4c34b1 (P-M24 handoff), PRIME_GEOMETRY 7ff5ef15 (P-G23 retirement of radial Abelian–Higgs selection). Current user correction supersedes unrelated Cathedral tasks; no old gates/workflows/queues touched. Full earlier conversations not recovered; use current instruction and repository anchors. This is a distinct native nonradial model, not a radial vortex or another hyperbolic geodesic calculation. Known context: point-vortex Hamiltonian and dipole scattering, Lydon/Nazarenko/Laurie (2022), https://doi.org/10.1088/1751-8121/ac89bc ; no priority claim for point-vortex virial or dipole scattering.
+
+### Exact charge-interaction and scale-time relation
+
+In an unbounded 2D ideal incompressible fluid, circulation Gamma_i of each isolated point vortex is fixed. Choose an independently measured circulation unit kappa (length²/time) and length ell. Let q_i=Gamma_i/kappa, x_i=r_i/ell and tau=kappa*t/(2pi ell²). Let J rotate a planar vector counterclockwise by pi/2. Native Biot–Savart equation is
+ xdot_i = sum_{j != i} q_j J(x_i-x_j)/|x_i-x_j|².
+The dimensionless Hamiltonian H=-sum_{i<j} q_i q_j log |x_i-x_j| obeys q_i xdot_i=-J grad_i H. Physical interaction energy per unit axial length is rho*kappa²/(2pi) H, up to configuration-independent self/reference terms; rho is volumetric mass density. This is a renormalized interaction energy, not finite positive total kinetic energy of singular cores. For any symmetric pair kernel f_ij(s) with potential V'_ij(s)=-f_ij(s)/2, s=|x_i-x_j|², the replacement xdot_i=sum q_j J(x_i-x_j)f_ij(s) remains Hamiltonian; translation and rotation invariance conserve P=sum q_i x_i and I=sum q_i |x_i|², and H is conserved. Work on collision-free intervals, exclude annihilation and core reconnection.
+
+Directly pair terms in the trajectory observable A=sum_i q_i (x_i cross xdot_i). Since d cross Jd=|d|²,
+ A=sum_{i<j} q_i q_j s_ij f_ij(s_ij).
+Native f=1/s gives the exact, position-independent signed interaction observable
+ 2A=(sum q_i)²-sum q_i².
+It is origin independent by conservation of P. In dimensional variables sum Gamma_i(r_i cross dr_i/dt)=kappa²/(2pi) A. This is a genuine interaction-dependent angular rate, not angular momentum I itself. For positive charges, it has precisely the algebraic shape of the arithmetic null-cone defect, without putting prime logarithms into the dynamics. Signed neutral configurations have A=-sum q_i²/2<0, so the physical signed charge observable is not a nonnegative causal cone. With a common nonzero radial f, requiring A independent of all separations for all nonzero two-vortex charges forces sf(s) constant, equivalently a logarithmic interaction up to constant and coefficient. Charge conservation alone does not force this.
+
+For native logarithmic interactions, dilation x -> a*x changes H by -A log a, leaves q_i fixed, and maps any solution to x_a(tau)=a*x(tau/a²). Exact composition law: log time-scale ratio = 2 log spatial scale ratio. The exponent 1/2 in the inverse length-time scaling is an engineering discriminator, not an RH spectral threshold, and this is not a claim that physical elapsed time is log n. For f=s^(-1-alpha/2), V=s^(-alpha/2)/alpha (alpha>0), the corresponding time scaling is a^(2+alpha); A=alpha H is also conserved but depends on configuration energy, not charges alone. A fixed core f=1/(s+a_core²) and bounded positive random radial modulation generally break continuous dilation covariance. No prime logs, zeta amplitudes, golden angle or fitted frequencies are inputs. Quantized q_i integers are an optional superfluid limit; ordinary classical vortices can have real q_i. Even in quantized case total circulation is an additive winding and each integer admits additive partitions independent of prime factorization. Splitting q into positive q1+q2 changes A by q1*q2, regardless of separation, provided the two distinct cores remain in the point-vortex regime. No spontaneous splitting is asserted.
+
+### Independent nonradial multiplicative scattering invariant
+
+For two widely separated neutral dipoles of equal unit circulation magnitude, let their internal lengths d1,d2 and centroid separation R be measured in ell units. Native H=log(d1*d2)+H_cross, with H_cross a signed mixed difference of log distances between the dipoles. Because the Hessian norm of log|x| equals 1/|x|², twice applying the fundamental theorem of calculus bounds |H_cross| <= d1*d2/[R-(d1+d2)/2]² if R>(d1+d2)/2. Thus if collision-free incoming and outgoing asymptotic dipole states have bounded positive lengths and R->infinity, conservation implies
+ d1_in*d2_in=d1_out*d2_out=A_d.
+No assumption about whether partners exchange. This multiplicative law arises from the logarithmic fluid Green function, not from factoring an integer. In contrast the alpha power control conserves d1^(-alpha)+d2^(-alpha) asymptotically (under the same separation assumptions). For two dipoles with directed separation vectors dvec1,dvec2 from negative to positive circulation, P=dvec1+dvec2 is conserved. Let p=|P|. The triangle inequalities give |d1-d2|<=p<=sqrt((d1-d2)²+4 A_d). These allow continuous outgoing length ranges when p>0, with no prime selection, whereas p=0 forces equal lengths. These are necessary kinematic restrictions, not existence claims for every allowed outgoing pair. The simulations below directly exhibit different output lengths and partner exchanges at fixed near-asymptotic input sizes. The logarithmic invariant is continuous; no physical law here maps the circulation or length to log primes.
+
+### Executed local certificate (no laboratory or CI claim)
+
+Executed Python/SciPy DOP853 in local container with OPENBLAS_NUM_THREADS=1, exit 0; 63 integrations in the final script (including one repeated initial case and convergence/dilation controls). Four impact offsets b=0,.45,1.1,2.2 for approaching opposite dipoles at x=+-5, initial internal length 1; q=[1,-1,-1,1]. Native log, power alpha=.5, fixed core .2, and positive seeded symmetric pair-radial modulations f=(1+e_ij cos(log s+phase_ij))/s. These modified interactions are explicitly Hamiltonian controls, not actual Euler fluid Green functions. Each simulated at base 13 dimensionless time, double size with duration 52, and independent tolerance refinement. Max absolute sampled conservation discrepancy across H,P,I <=8.15e-10 in dimensionless units; pair-summed vs direct angular-rate residual <=4.0e-15 for the 48 runs. Max native |A+2| <=2.23e-15; native dilated trajectory discrepancy <=5.02e-10. Max independent tolerance trajectory discrepancy across 16 cases <=7.36e-10. For power the log scaling fails (trajectory discrepancies ~3.80); the independently derived 2^2.5 time scaling restores agreement (2.46e-10 at b=1.1). Core errors .3717 to .7534; random errors 2.29 to 12.20 under native scaling. At b=1.1 native final first positive-vortex velocity angle .97024 rad, power .38252, core 1.09302, random -1.91456. These are finite-duration angles, not asymptotic scattering angles. Minimum sampled separation across primary cases .5500; no singular encounter observed. At total positive charge 4, independent nonradial initial configurations with q=(1,1,1,1),(2,1,1),(3,1),(2,2) produce A=6,5,3,4 exactly; at charge 5 all units give A=10. No prime-dependent rule. The two-core partitions have identical total charge but different A.
+
+Eight additional longer unequal-dipole collisions: initial lengths 1,1.4, centroids x=+-12, b as above; duration 65. Nearest pairing by total opposite-charge distances; all final centroid separations >52.9 times max internal length. At b=0,.45,1.1 native outgoing length pairs respectively (1.18189442,1.18189442),(1.27485380,1.09571464),(1.39865804,.99873826) with exchanged partners; at b=2.2 no exchange and lengths (1.00005735,1.39686789). Change in log product from initial finite separation between -.002236 and -.002182, with final cross energies ~-.00019; exact total H conserved within 3.53e-10. The difference is consistent with the finite-separation cross term; do not report an exactly conserved finite-time product. Power control produces distinct outgoing pairs (1.17458405,1.17458405),(1.27058565,1.08906593),(.99972418,1.39969200),(.99976077,1.39964071), with same exchange pattern; conserved asymptotic combination -2*sum d^(-.5) changes by -.000470 to -.000456 at finite endpoints. No limit extrapolation, claim of exact scattering existence, or fit. The exact multiplicative invariant is conditional on existence of asymptotic states.
+
+### Reproduction (executed)
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(20261202)
+phase=rng.uniform(-np.pi,np.pi,(4,4)); phase=np.triu(phase,1);phase+=phase.T
+amp=rng.uniform(.12,.28,(4,4));amp=np.triu(amp,1);amp+=amp.T
+
+def run(q,x,kind,T,rtol=2e-10,nt=601):
+ q=np.asarray(q,float);x=np.asarray(x,float);n=len(q);i,j=np.triu_indices(n,1)
+ def kernel(s):
+  if kind=='log':return 1/s,-.5*np.log(s)
+  if kind=='power':return s**(-1.25),2*s**(-.25)
+  if kind=='core':return 1/(s+.2**2),-.5*np.log(s+.2**2)
+  if kind=='random':return (1+amp[i,j]*np.cos(np.log(s)+phase[i,j]))/s,-.5*(np.log(s)+amp[i,j]*np.sin(np.log(s)+phase[i,j]))
+ def pair(x):
+  d=x[i]-x[j];s=np.sum(d*d,axis=1);f,V=kernel(s);return d,s,f,V
+ def rhs(t,y):
+  r=y.reshape(n,2);d,s,f,V=pair(r);J=np.stack((-d[:,1],d[:,0]),axis=1);v=np.zeros_like(r)
+  np.add.at(v,i,(q[j]*f)[:,None]*J);np.add.at(v,j,-(q[i]*f)[:,None]*J);return v.ravel()
+ sol=solve_ivp(rhs,[0,T],x.ravel(),t_eval=np.linspace(0,T,nt),method='DOP853',rtol=rtol,atol=rtol*.01,max_step=.07*(T/13));assert sol.success
+ rs=sol.y.T.reshape(-1,n,2);a=[];H=[];dist=[];pairvir=[]
+ for r in rs:
+  d,s,f,V=pair(r);v=rhs(0,r.ravel()).reshape(n,2);a.append(np.sum(q*(r[:,0]*v[:,1]-r[:,1]*v[:,0])));H.append(np.sum(q[i]*q[j]*V));dist.append(np.sqrt(min(s)));pairvir.append(np.sum(q[i]*q[j]*s*f))
+ a=np.array(a);H=np.array(H);P=np.einsum('tij,i->tj',rs,q);I=np.einsum('tij,tij,i->t',rs,rs,q)
+ err=max(np.max(abs(H-H[0])),np.max(abs(P-P[0])),np.max(abs(I-I[0])));v_err=max(abs(a-pairvir));assert err<2e-6 and v_err<1e-9
+ target=np.sum(q[i]*q[j]);const=max(abs(a-target))
+ if kind=='log':assert const<1e-9
+ return rs,dict(H0=H[0],drift=err,virerr=v_err,V0=a[0],Vmin=min(a),Vmax=max(a),constant_error=const,minsep=min(dist),angle=np.arctan2(*(rhs(T,rs[-1].ravel()).reshape(n,2)[0][::-1])),target=target)
+
+def dipoles(r):
+ pairs=[((0,1),(3,2)),((0,2),(3,1))];candidates=[]
+ for pp in pairs:
+  d=np.array([np.linalg.norm(r[i]-r[j]) for i,j in pp]);cent=np.array([(r[i]+r[j])/2 for i,j in pp]);R=np.linalg.norm(cent[0]-cent[1]);candidates.append((sum(d),d,R,pp))
+ _,d,R,pp=min(candidates,key=lambda z:z[0]);return d,R,pp
+
+if __name__=='__main__':
+ for b in [0,.45,1.1,2.2]:
+  x=np.array([[-5,.5],[-5,-.5],[5,.5+b],[5,-.5+b]])
+  for kind in ['log','power','core','random']:
+   r,a=run([1,-1,-1,1],x,kind,13);rr,aa=run([1,-1,-1,1],2*x,kind,52);rf,af=run([1,-1,-1,1],x,kind,13,rtol=2e-12)
+   a['dilation']=np.max(np.linalg.norm(rr/2-r,axis=2));a['refine']=np.max(np.linalg.norm(rf-r,axis=2));a['dE']=aa['H0']-a['H0'];a['drift']=max(a['drift'],aa['drift'],af['drift']);a['virerr']=max(a['virerr'],aa['virerr'],af['virerr']);assert a['refine']<1e-5
+   if kind=='log':assert a['dilation']<1e-6 and abs(a['dE']+a['target']*np.log(2))<1e-12
+   print('collision',b,kind,a,flush=True)
+ for q in [[1,1,1,1],[2,1,1],[3,1],[2,2],[1,1,1,1,1]]:
+  n=len(q);theta=2*np.pi*np.arange(n)/n;x=np.stack((np.cos(theta),np.sin(theta)),axis=1);x=x*(1+.13*np.arange(n))[:,None]
+  r,a=run(q,x,'log',6);print('partition',q,a,flush=True)
+ x=np.array([[-5,.5],[-5,-.5],[5,1.6],[5,.6]])
+ r,a=run([1,-1,-1,1],x,'power',13);rr,aa=run([1,-1,-1,1],2*x,'power',13*2**2.5);e=np.max(np.linalg.norm(rr/2-r,axis=2));assert e<1e-6;print('power correct scale',e)
+ for b in [0,.45,1.1,2.2]:
+  x=np.array([[-12,.5],[-12,-.5],[12,.7+b],[12,-.7+b]])
+  for kind in ['log','power']:
+   r,a=run([1,-1,-1,1],x,kind,65,rtol=2e-11,nt=1001)
+   d0,R0,p0=dipoles(r[0]);d,R,p=dipoles(r[-1])
+   if kind=='log': change=np.log(np.prod(d)/np.prod(d0));local=np.log(np.prod(d))
+   else: change=-2*(np.sum(d**(-.5))-np.sum(d0**(-.5)));local=-2*np.sum(d**(-.5))
+   print('asymptotic',b,kind,'d',d,'R',R,'ratio',R/max(d),'pair',p,'local change',change,'final cross H',a['H0']-local,'drift',a['drift'],flush=True)
+~~~
+
+### Manager handoff and falsifiable physical discriminator
+
+Track circulation, core positions, and velocities of separated vortices in a large quasi-2D low-Mach fluid or superfluid; independently calibrate circulation, length, density and core size. Measure A from tracks, and test doubled length/fourfold time dilation in the far-core limit, holding all circulations fixed. Test dipole length product at incoming/outgoing detector planes, with finite-separation error bound above. Compare distinct positive charge partitions and a modified radial interaction if physically implemented; otherwise label simulation controls. Quantized circulation alone and exact multiplicative scattering do not yield arithmetic prime powers or zeta modes: the physical interaction variables are continuous and the total charge composition is additive. This is a scoped native physical realization of the cone-defect algebra, not a new fundamental law. Incompressible point-vortex approximation has instantaneous velocity response, not relativistic causality; finite sound speed, viscosity, core compressibility, boundary images, annihilation and phonon radiation are excluded. No log-prime or critical zeta energy spectrum measured. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact virial/dilation and conditional asymptotic product; independent audit pending, P1 OPEN. No notification (known model mechanism and no decisive project-wide falsification). RESUME HERE: test finite-sound-speed corrections using independently specified compressible wave/defect dynamics and quantify whether the logarithmic interaction observable survives energy exchange with radiative modes; alternatively move to distinct defect composition if manager identifies duplication. Preserve all historical files and schedules.
