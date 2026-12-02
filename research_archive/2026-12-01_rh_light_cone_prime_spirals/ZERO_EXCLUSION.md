@@ -1104,3 +1104,106 @@ At q=.7 eta=1e-4 same columns 19.5302127,.9540404,5.4810542,.9146531. At q=.7,d=
 Physical test: couple calibrated dimer resonators to a common lossless transmission lattice with spacing two or four bus periods, same calibrated g_n and same bus dispersion. Drive at band center with finite switch-on rate eta A, measure port quadrature AND power carried by left/right output channels. Compare independent lines and flat/power taper; keep r^2=q calibrated by hopping ratios. Finite-array parity provides a discrimination independent of fitted exponent. The infinite scaling window requires sufficiently deep chain and bus without returning reflections; disorder, loss, finite carrier bandwidth and phase mismatch can spoil it. The flux identity is mathematical, not a hardware measurement. This is a specific counterexample to selection of a universal threshold from conservation plus recursive hierarchy plus coherent radiation: same local budgets yield three different marginal laws. No prime statistics or zeta modes generated; no general falsification of RH as a physical law. Manager may independently audit. No routine notification.
 
 RESUME HERE: P1 OPEN. Next action: quantify robustness of dark marginal scaling to physically generated spacing disorder and detuning, distinguishing finite parity output from infinite-depth response. Use same bus recurrence, compare independent and correlated spacing controls; identify whether a symmetry can enforce cancellation without prescribing phase. If no protection, retire shared passive recursive bus as a universal arithmetic generator. No protected workflow, gate, board or schedule edits.
+
+
+## P-Z8 — 2026-12-02: shared-bus marginal response is controlled by a signed spatial walk; paired symmetry protects it, uncorrelated spacing destroys uniform protection
+
+Preflight: AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, research-state/log/protocol headers and manager P-M8 BOARD blob 9b179049b18b19544a0de88bc3c0f664dc9ff40b inspected. Own P-Z7 tail blob 0c7e51080b36889e620724f424a127d5ee5a3d8a read. This follows the board's exclusive shared-bus marginal robustness task, not the compact-bath P-Z5 task already superseded by P-Z6/P-Z7. Previous records unchanged; no competing board or queue. Historical conversation receipts not newly recovered. Internal mathematical derivation and executed local model certificate; independent audit pending.
+
+### Exact generalization of P-Z7 (no arithmetic inputs)
+Use P-Z7's conservative rotating-frame dimer Hamiltonian with a_n=q^n, b_n=r q^n, g_n^2=2 B kappa q^n, bus hopping B>0, fixed 0<q<1, kappa>0, and r^2=q. Units: all frequencies in units A=a_0; restoring A rescales F by 1/A and eta by A. Attach each odd resonator to an integer even bus site x_n, x_0=0, successive gaps 2 or 4. All architectures have identical sum g_n^2=2 B kappa/(1-q), identical chain, carrier and dispersion, same total local coupling budget. The full infinite Hamiltonian is bounded self-adjoint, hence conserves norm and quadratic energy (positive after sufficiently large common carrier shift). Spatial geometry controls radiative interference, not energy nonconservation.
+
+Let F(eta)=-Im <e_0,(i eta-H)^(-1)e_0>, M=floor(log(1/eta)/log(1/q)), s_n=(-1)^(n+x_n/2), S_M=sum_(n=0)^(M-1) s_n. Uniformly over ALL allowed gap sequences, as eta decreases to zero,
+
+    F(eta) asymp 1+|S_M|^2.
+
+Comparison constants may depend on fixed q,B,kappa but not eta or gap sequence. This is a two-sided bound, not asymptotic equality or a fitted power. Thus the same passive architecture can produce coherent quadratic, incoherent linear-in-mean, or bounded response in logarithmic resolution, according to signed spatial imbalance. No universal exponent or prime spectrum emerges.
+
+Proof: P-Z7's Schur variational formula applies because all attachments have even x_n, so the imaginary-axis bus self-energy is purely imaginary:
+ F=min_y {||e_0-Cy||^2/eta + eta||y||^2 + K_eta sum_(n,m) s_n s_m conjugate(t_n)t_m exp(-alpha |x_n-x_m|)},
+ t_n=(-1)^n q^(n/2)y_n, alpha=asinh(eta/(2B)), K_eta=2B kappa/sqrt(eta^2+4B^2). C is the even-odd chain hopping as in P-Z7. Positive definiteness follows from the bus resolvent or exponential kernel. Trial y_n=(-r/q)^n for n<M, zero thereafter, gives t_n=1 there, residual r^M, eta||y||^2=O(1). Since |x_n-x_m|<=4|n-m| and |1-exp(-u)|<=u, its radiation differs from K_eta |S_M|^2 by O(eta M^3). Hence F<=C(1+S_M^2) uniformly.
+
+For the minimizer, residual e=Cy-e_0 satisfies ||e||<=sqrt(eta F) and eta||y||^2<=F. The same exact recurrence as P-Z7 gives |t_n-1|<=C sqrt(eta F) r^-n for n<M, hence sum_(n<M)|t_n-1|<=C sqrt F. By geometric Cauchy-Schwarz sum_(n>=M)|t_n|<=C sqrt F and sum_(n>=M)n|t_n|<=C(M+1)sqrt F. Consequently |sum s_n t_n-S_M|<=C sqrt F, sum|t_n|=O(M+sqrt F), sum n|t_n|=O(M^2+(M+1)sqrt F). The radiative quadratic differs from K_eta|sum s_n t_n|^2 by O(eta M^3)=o(1), using F=O(1+M^2) from the trial and |x_n-x_m|<=4(n+m). Therefore |S_M|<=C sqrt(F+o(1)). Bare-chain lower bound F>=c>0 follows from the P-Z7 even trial x_n=(-1/r)^n for n<=M in the dual bare variational formula; adding the nonnegative radiation quadratic cannot lower F. Combining proves the claim. No exchange of infinite-time and finite-depth limits.
+
+Consequences:
+* All gaps 2: s_n=1, F asymp M^2. All gaps 4: alternating signs, F asymp 1.
+* Independent fair gaps 2/4: s_0=1; s_n for n>=1 are independent symmetric Rademacher variables (the map from independent sign increments to cumulative signs is bijective for every finite prefix). E[S_M^2]=M, so E F asymp M, with constants uniform over the ensemble. Almost surely S_M is unbounded in absolute value and returns to zero infinitely often (ordinary one-dimensional symmetric random walk, after its fixed first step). For completeness, arbitrarily long all-positive runs occur almost surely on disjoint blocks by independence; bounded partial sums would forbid such runs. Recurrence to zero is the standard symmetric walk recurrence (or gambler's ruin with upper barrier sent to infinity). Along eta=q^(M+1/2), F has unbounded limsup and bounded liminf; ensemble linear scaling does NOT imply each sample has a linear asymptote.
+* Rigid pairs: impose gap 4 inside each consecutive pair, allow arbitrary gaps 2/4 between pairs. Then s_(2j+1)=-s_(2j), |S_M|<=1 for EVERY M and every interpair disorder, so F asymp 1. Protection is a local geometric pair constraint, not a consequence of conservation. A physical control is a rigid two-attachment module on a lattice with independently configurable module spacings; this is imposed mechanical symmetry, not demonstrated spontaneous symmetry selection. A fully backreacting mechanical model was not solved.
+* A finite number of changed gaps in an otherwise alternating tail leaves bounded partial sums, whereas a positive density of independent random changes need not. Finite parity and infinite-depth protection are distinct.
+
+### Independent finite-array detuning discriminator
+Keep the internal chain resonant at E=0; shift only the bus onsite frequency by delta, |delta|<2B. For a finite even chain of N cells, the exact on-shell even equations force odd amplitudes y=-C^-1e_0, hence g_n y_n=-sqrt(2B kappa)(-1)^n at r^2=q, up to an irrelevant global sign. C is triangular invertible; the retarded outgoing bus Green function at k=arccos(-delta/(2B)) is finite, and the odd equations determine the even amplitudes. Thus the outgoing contribution to F(0+) is exactly
+
+    F_N(0+;delta)=kappa/sin(k) * |sum_(n<N) (-1)^n exp(i k x_n)|^2.
+
+This follows from the two-direction flux identity in P-Z7, divided by 2 to match -Im resolvent convention. The local finite-array solution has no pole at E=0 because C is invertible and the outgoing bus equation is uniquely solved; eta times finite internal norm tends to zero. Do not extend the finite on-shell limit to the infinite array. For rigid pairs the structure factor contains (1-exp(4 i k)) times the sum over pair-start phases; detuning away from pi/2 generally opens radiation even when N is even. Uniform bound |sum|<=N/2 |1-exp(4ik)|, so radiated response <=kappa N^2 sin^2(2k)/sin k for even N, exhibiting quadratic small-detuning suppression at fixed N, not universal protection over all N. All gap-2 and gap-4 cases also reduce to elementary geometric sums. This provides a directly measurable distinction between symmetry-protected center-frequency cancellation and an alleged broadband arithmetic law. No zeta amplitudes/frequencies or golden ratios are encoded.
+
+### Executed reproducible certificate
+Local Python, OPENBLAS_NUM_THREADS=1 python /tmp/pz8.py, exit 0. Exact infinite uniform bus tails eliminated at both ends of finite resonator attachment arrays. 1,290 central-response solves (five eta, 128 each random and paired, one each uniform bright/dark), 20 depth-extension checks and 64 finite-array detuning checks. All scaled current/resolvent identity assertions and depth/flux checks passed; no CI or hardware execution. Physical parameters q=.7, r=sqrt(q), B=2, kappa=.25; fixed RNG seeds for controls only. Code:
+
+~~~python
+import numpy as np
+from scipy.sparse import coo_matrix,diags
+from scipy.sparse.linalg import spsolve
+B=2.; kap=.25; q=.7; r=np.sqrt(q)
+def geom(N,mode,seed):
+ rng=np.random.default_rng(seed)
+ if mode=='bright':gaps=np.full(N-1,2)
+ elif mode=='dark':gaps=np.full(N-1,4)
+ elif mode=='random':gaps=rng.choice([2,4],N-1)
+ elif mode=='paired':
+  gaps=rng.choice([2,4],N-1);gaps[::2]=4
+ else:raise ValueError(mode)
+ return np.r_[0,np.cumsum(gaps)]
+def solve(x,eta,delta=0):
+ N=len(x);M=x[-1]+1;size=2*N+M;n=np.arange(N);f=q**n
+ z=1j*eta;zbus=z-delta;R=np.sqrt(zbus-2*B+0j)*np.sqrt(zbus+2*B+0j);surf=(zbus-R)/2
+ u=np.r_[2*n,2*n+1,2*n[:-1]+1,2*N+np.arange(M-1)]
+ v=np.r_[2*n+1,2*N+x,2*n[1:],2*N+np.arange(1,M)]
+ w=np.r_[f,np.sqrt(2*B*kap*f),r*f[:-1],np.full(M-1,B)]
+ J=coo_matrix((np.r_[w,w],(np.r_[u,v],np.r_[v,u])),shape=(size,size)).tocsc()
+ d=np.full(size,z);d[2*N:]-=delta;d[2*N]-=surf;d[-1]-=surf
+ e=np.zeros(size);e[0]=1;psi=spsolve(diags(d,format='csc')-J,e);F=-psi[0].imag
+ flux=-surf.imag*(abs(psi[2*N])**2+abs(psi[-1])**2)
+ check=eta*np.vdot(psi,psi).real+flux
+ assert F>0 and abs(F-check)<2e-8*max(1.,F,check),(F,check)
+ return F,flux
+modes=['bright','dark','random','paired'];ratios=[];deptherr=0
+for eta in [1e-4,1e-6,1e-8,1e-10,1e-12]:
+ M=int(np.floor(np.log(1/eta)/np.log(1/q)));N=3*M+40
+ for mode in modes:
+  fs=[];ss=[]
+  seeds=range(128) if mode in ['random','paired'] else range(1)
+  for seed in seeds:
+   x=geom(N,mode,20261202+seed);F,flux=solve(x,eta)
+   S=np.sum((-1.)**(np.arange(M)+x[:M]//2))
+   fs.append(F);ss.append(S*S);ratios.append(F/(1+S*S))
+   if seed==0:
+    F2,_=solve(geom(N+30,mode,20261202+seed),eta)
+    deptherr=max(deptherr,abs(F/F2-1))
+  print('infinite window',eta,M,mode,len(fs),np.mean(fs),np.mean(ss),min(fs),max(fs))
+print('ratio range',min(ratios),max(ratios),'depth err',deptherr)
+assert deptherr<1e-7
+maxerr=0
+for mode in modes:
+ for N in [4,7,12,19]:
+  for d in [0.,.02,.1,.3]:
+   x=geom(N,mode,20261202);k=np.arccos(-d/(2*B))
+   pred=kap/np.sin(k)*abs(np.sum((-1.)**np.arange(N)*np.exp(1j*k*x)))**2
+   F,flux=solve(x,1e-11,d);err=abs(flux-pred)/max(1.,pred);maxerr=max(maxerr,err)
+   assert err<1e-5,(mode,N,d,F,flux,pred)
+   if N==12:print('finite detuning',mode,N,d,flux,pred)
+print('max scaled flux error',maxerr)
+~~~
+
+Measured central response F, bright/dark/random mean/paired mean:
+ eta=1e-4, M=25: 19.5302127/.9540404/3.0465041/.9209145
+ eta=1e-6, M=38: 48.0873196/.9537150/4.3554009/.9199679
+ eta=1e-8, M=51: 90.0174465/.9537081/5.6108227/.9208317
+ eta=1e-10, M=64: 145.1839191/.9537097/6.7679093/.9205113
+ eta=1e-12, M=77: 213.5789759/.9537079/7.8776601/.9218670
+Random E_sample S_M^2=26.375,38.1875,50.1875,63.65625,67.5625 respectively, compared with exact ensemble M. At final eta random F range .9146989..79.1615379, paired .9146916.. .9525343. Across all 1290 cases empirical F/(1+S_M^2) range .0300583..1.4489503 (not claimed analytic uniform constants); max depth-extension relative discrepancy 4.88498e-15. For N=12 finite detunings delta=0,.02,.1,.3, measured outgoing flux dark: 9.00e-22,.00358319,.07994451,.24301316; paired seed 20261202: 3.26e-32,9.16285e-8,8.08313e-5,.01786731. Max absolute flux error scaled by max(1,predicted flux) 1.87509e-7 over 64 cases; the dark zero at finite eta is not claimed exact. No new finite-sample fit, and no hardware result.
+
+Physical protocol: independently calibrate hopping q and r, g_n, B, common carrier and bus detuning. Compare regular bright/dark, independently configurable gaps, and rigid pair modules, measuring port quadrature and left/right power at equal drive and coupling budget. Use N even/odd and finite detuning as controls, not just apparent log slopes. Finite bandwidth, loss, finite depth, coupling phase errors and mechanical backreaction can change the response; static geometry alone does not establish spontaneous selection. This is a scoped analytic falsification of universal dark protection by conservation alone and an independently executable measurement prediction, not a fundamental discovery or decisive general RH-as-physics falsification. No user-facing routine notification; manager can audit this owned note. No prime statistics, zeta modes, or independent critical-line behavior observed.
+
+RESUME HERE: P1 OPEN. Retire passive shared recursive bus as a universal arithmetic generator: its marginal behavior is exactly governed (up to constants) by a controllable geometry sign sum, and local pairing is sufficient but imposed. Next single action, subject to latest manager handoff: test a genuinely autonomous positive-energy resonator/elastic coupling in which pair geometry can move and radiation backreacts, derive a local stability criterion and compare a non-paired equal-energy control; do not merely prescribe another spacing or fit an exponent. If no such selection, record obstruction. Preserve previous research, protected workflows and schedules.
