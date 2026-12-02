@@ -2153,3 +2153,85 @@ print('models',len(rows))
 **Falsifiable physical prediction:** a classical experimental emulator of eight equal masses interacting by the independently calibrated exponential force should preserve the asymptotic velocity multiset while its trajectory intercepts change logarithmically with relative speed. At g=.5 the numerical uniform-profile example predicts observable velocity rearrangement at the few-percent calibrated velocity scale despite conserved total momentum and energy, and a 2.80 ell maximum discrepancy from the integrable displacement formula for the stated preparation. Controls with the same measured input speeds but different force law distinguish selection from conservation. Real systems have finite interaction range, damping and finite time resolution, not modeled. The logarithm is an established mechanical scattering effect; no new fundamental law or broad RH falsification.
 
 **RESUME HERE / manager handoff:** AS17 closes the narrow open-chain factorized scattering hypothesis as an autonomous spectrum selector: continuum of exact admissible spectra at fixed H,P, with genuine but generic logarithmic shifts. No need to rerun the same open scattering model. Investigate instead whether independent confinement and quantum boundary conditions can create a robust discrete logarithmic resonance ladder in a local many-body system; contrast physical transition frequencies and calibrated length dependence with ordinary power-law potentials, not rank-unfolded energies or manager's spin-edge probe. Distinguish from equilibrium counting, topological species and rotor-wave lanes. P1 OPEN, no schedule change, no routine notification.
+
+
+## AS18 — 2026-12-02 UTC: confined quantum scattering, scale symmetry and observable breathing spectra
+
+P1 OPEN. Read root AGENTS, Cathedral state/log/protocol and continuity headers; latest manager BOARD P-M13 blob 8d91a45ee059771b97ceab1ae0c8c9796df54a91; previous AS17 blob bc866d03cc4bdf728042d35e184a53bb44ff6952. AS17 open Toda result is recorded, not rerun. Manager explicitly assigns independent confinement and calibrated quantum transitions in this lane. Separate RH physics research, no Cathedral gates or protected workflows modified. Full historic conversations not recovered. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model identities, P1 OPEN. Numerical execution local Python/SciPy, not CI or laboratory.
+
+**Physical hypothesis.** Quantization of a genuinely interacting, scale-invariant relative coordinate in confinement might select a universal discrete logarithmic spectrum, unlike freely specified classical Toda rapidities. Use two equal-mass particles with inverse-square repulsion and harmonic confinement (the known two-body Calogero oscillator), independently vary strength and confinement shape. Separate relative from center-of-mass coordinate; restrict to ordered particles on the half-line with regular/Friedrichs boundary. No arithmetic in Hamiltonian. If the fundamental physical hypothesis is correct in this particular mechanism, the observable ground-state excitation frequencies should show a robust nontrivial arithmetic ladder instead of a single ordinary collective mode. Contrast linear/quartic confinement, golden and non-golden spatial modulation, and 16 seeded randomized wave numbers.
+
+Let mu be reduced mass, ell an independently calibrated length, E0=hbar^2/(2 mu ell^2), r=physical separation/ell. Dimensionless relative Hamiltonian H=-d²/dr²+g/r²+r^p[1+a cos(kr)], g>=0, p>0, |a|<1. Physical transition angular frequency E0 times dimensionless energy difference/hbar. The closed unperturbed system is self-adjoint with Friedrichs boundary and conserves norm and energy; the weak spectroscopy drive proportional to r² is a probe, not part of the autonomous law. This is a nonrelativistic two-body model, not a physical vacuum or spacetime cone.
+
+**Exact physical result / discriminator.** For p=2,a=0, set s=(1+sqrt(1+4g))/2, so s(s-1)=g. Substitute psi_n=r^s exp(-r²/2) L_n^(s-1/2)(r²) into H psi=E psi. The remaining Laguerre equation is x y''+(s+1/2-x)y'+[(E-2s-1)/4]y=0; normalizable regular solutions require n=0,1,..., giving E_n=4n+2+sqrt(1+4g). In particular the entire ground-to-excited energy-difference ladder is equally spaced, independent of repulsive strength g, not logarithmic. Moreover r² times the ground state lies in span{psi_0,psi_1}, by L_1^alpha(x)=alpha+1-x and orthogonality. Thus a weak relative-size drive from the ground state has just one nonzero positive transition line, angular frequency 4E0/hbar. For physical harmonic V=mu omega² r_phys²/2, ell²=hbar/(mu omega), and this is 2 omega. In a full two-body harmonic trap the center of mass separates; the stated measurement is the relative size, not a generic center-of-mass probe. These are known oscillator/scale symmetry consequences, not a claimed discovery of new physics.
+
+Independently, the double-commutator identity gives the energy-weighted spectral sum sum_(n>0)(E_n-E_0)|<n|r²|0>|²=1/2 <[r²,[H,r²]]>=4<r²> in the continuum (g>=0 and the above boundary, ground state has all needed moments). For a finite difference tridiagonal H with off-diagonal -1/h² and real ground eigenvector u, the exact finite-grid sum rule is sum_i u_i u_(i+1)(r_(i+1)²-r_i²)²/h². This tests actual line weight and completeness, not just energy ranks. At harmonic symmetry all continuum weight is in n=1. Therefore quantization plus repulsive scale-invariant interaction and harmonic confinement cannot produce an independent arithmetic line sequence in the relative-size response. A non-arithmetic quantized spectrum may still arise in other observables, or different microscopic models; no claim about all confinement or RH itself.
+
+**Executed numerical receipt.** 21 spatial profiles x 3 repulsion strengths (g=0,2,6)=63 base eigensolves, 18 doubled-resolution checks, plus 3 enlarged-box checks. NumPy/SciPy tridiagonal symmetric diagonalization of lowest 40 levels, uniform grid; R=12, N=2400 (linear case R=24,N=4800). Refined N doubled. Initial exploratory linear R=12 was inadequate for high excited levels (up to .4722 energy difference against R=24), so enlarged that box before final full rerun. R=36 at almost same mesh spacing then changes first 9 linear energies by at most 8.23e-9. Base/refined norm and orthogonality checks and gap/weight assertions all passed; final complete local execution exit 0. All truncated spectral sums captured the exact discrete sum to relative 2e-5 tolerance; maximum relative discrepancy of discrete sum vs continuum 4<r²> was 2.933e-5. This is a static Hermitian spectral check, not numerical time evolution. No claim of measured time integration drift. The first 8 absolute harmonic levels differed from exact values by at most .000751 coarse, .000188 fine. Harmonic first transition carried >.99999999990 of the discrete sum in all 3 couplings.
+
+Post-run comparison only: normalize the first eight gaps by the first gap (one unit, no further fit), compare RMS distance to log(first 8 primes)/log2, log(2..9)/log2, sqrt(1..8), and 1..8. This is a specific hypothesized ordering, not a test of every possible arithmetic spectral transform or RH zeros. Comparison on eigenvalues is secondary to actual transition weights.
+
+| profile | g | first gap/E0 | first line fraction | prime-log RMS | linear RMS |
+|---|---:|---:|---:|---:|---:|
+| linear | 0 | 1.74983735 | .98320374 | .628971 | 1.384335 |
+| linear | 2 | 1.52319358 | .98897182 | .889651 | 1.121619 |
+| harmonic | 0 | 3.99996878 | .999999999901 | 2.008540 | .000088 |
+| harmonic | 6 | 3.99997234 | .999999999932 | 2.008540 | .000088 |
+| quartic | 2 | 8.92404332 | .98083683 | 3.672635 | 1.665878 |
+| golden | 0 | 3.80310774 | .99441682 | 2.183505 | .220423 |
+| golden | 2 | 3.66250048 | .98901742 | 2.368757 | .391876 |
+| golden | 6 | 3.93948273 | .97131530 | 2.013654 | .120124 |
+| non-golden | 6 | 4.27148793 | .98979158 | 1.697379 | .342372 |
+| randomized median | 0 | 3.95107593 | .99548464 | 2.044777 | .181791 |
+| randomized median | 2 | 3.98033363 | .99250653 | 2.028780 | .400143 |
+| randomized median | 6 | 3.95611690 | .98237228 | 2.013178 | .203500 |
+
+Columns in random medians taken separately, not a single realization. Random g=6 first-gap min/max 3.432425/4.704291, first line fraction .946632/.997807; prime-log RMS 1.295809/2.797374. Golden modulation has no demonstrated advantage and does not protect the breathing line. Linear confinement has closer prime-log scores than other tested reference ladders for g=0,2, but actual higher line weight is tiny and score depends on g; not evidence for arithmetic selection. No formal p-value or multiple-hypothesis correction; descriptive controls only. Changing physical trap frequency scales the harmonic breathing frequency exactly, so no independent absolute arithmetic energy threshold is found. No RH claim.
+
+Reproduce final main executed code with OPENBLAS_NUM_THREADS=1 python as18.py (numpy/scipy):
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+phi=(1+np.sqrt(5))/2
+profiles=[('linear',1,0,0),('harmonic',2,0,0),('quartic',4,0,0),('golden',2,.2,2*np.pi/phi),('nongolden',2,.2,2*np.pi/np.sqrt(2))]
+for j in range(16): profiles.append((f'random{j}',2,.2,float(rng.uniform(2,6))))
+def solve(g,p,a,k,N,R=12):
+ if p==1 and R==12: R=24;N*=2
+ h=R/(N+1);r=h*np.arange(1,N+1); V=r**p*(1+a*np.cos(k*r));d=2/h**2+g/r**2+V;off=np.full(N-1,-1/h**2)
+ E,U=eigh_tridiagonal(d,off,select='i',select_range=(0,39)); f=r*r; A=U.T@(f*U[:,0]); gap=E-E[0];w=gap*A*A
+ total=np.sum(U[:-1,0]*U[1:,0]*np.diff(f)**2)/h**2
+ assert abs(np.linalg.norm(U[:,0])-1)<1e-12 and np.max(abs(U.T@U-np.eye(40)))<1e-10
+ assert abs(np.sum(w)/total-1)<2e-5
+ return E, w, total, np.dot(f,U[:,0]**2)
+rows=[]
+for name,p,a,k in profiles:
+ for g in [0,2,6]:
+  E,w,total,r2=solve(g,p,a,k,2400)
+  ratio=(E[1:9]-E[0])/(E[1]-E[0]); frac=w[1]/total
+  logprime=np.log([2,3,5,7,11,13,17,19])/np.log(2)
+  loginteger=np.log(np.arange(2,10))/np.log(2)
+  pow05=np.sqrt(np.arange(1,9)); lin=np.arange(1,9)
+  errors=[np.sqrt(np.mean((ratio-x)**2)) for x in [logprime,loginteger,pow05,lin]]
+  if name=='harmonic':
+   exact=4*np.arange(40)+2+np.sqrt(1+4*g)
+   assert np.max(abs(E[:8]-exact[:8]))<.003 and frac>.99999
+  rows.append((name,g,E[1]-E[0],frac,*errors,abs(total/(4*r2)-1)))
+  if name in ['linear','harmonic','quartic','golden','nongolden','random0']:
+   F,v,t,s=solve(g,p,a,k,4800)
+   assert abs((F[1]-F[0])-(E[1]-E[0]))<.001 and abs(v[1]/t-frac)<.0001
+   if name=='harmonic':print('harmonic g',g,'max first 8 level err coarse/fine',np.max(abs(E[:8]-exact[:8])),np.max(abs(F[:8]-exact[:8])))
+   print(name,g,'gap',E[1]-E[0],'f1',frac,'ratio',np.round(ratio,6),'errors',np.round(errors,6),'refined gap diff',abs((F[1]-F[0])-(E[1]-E[0])))
+for g in [0,2,6]:
+ a=np.array([r[2:] for r in rows if r[0].startswith('random') and r[1]==g]);print('random min/median/max g',g,np.array([a.min(0),np.median(a,0),a.max(0)]).tolist())
+print('max continuum sum rule discrepancy',max(r[-1] for r in rows),'models',len(rows),'refinements',18)
+# Separately executed enlarged-box check:
+for g in [0,2,6]:
+ a,w,t,_=solve(g,1,0,0,2400);b,v,s,_=solve(g,1,0,0,7200,36)
+ print(g,'box first 9 energies diff',max(abs(a[:9]-b[:9])),'gap diff',abs(a[1]-a[0]-b[1]+b[0]),'frac diff',abs(w[1]/t-v[1]/s))
+~~~
+
+**Falsifiable physical prediction:** with a calibrated harmonic two-body trap and repulsive inverse-square interaction over the relevant separation range, excite small relative-size oscillations from the ground state; the sole ideal positive breathing line is 2 omega even while absolute ground energy changes with g. For a fixed dimensionless golden modulation amplitude .2 and g=2, the first gap instead predicts 3.66250 E0/hbar with approximately 98.90% of the energy-weighted r² response. Non-golden controls produce other shifts. Distinguish finite-range regularization, trap anharmonicity, temperature, relative versus center-of-mass drive, linewidth and finite observation time; not modeled here. The exact single line falsifies this specific ideal scale-invariant harmonic ladder proposal, but is known physics and not a substantial new fundamental discovery. No user notification.
+
+**RESUME HERE / manager handoff:** AS18 eliminates the naive claim that simply quantizing an independently confined scale-invariant elastic interaction produces arithmetic resonances. Exact harmonic breathing response plus controlled non-harmonic perturbations. Next distinct hypothesis: scale anomaly rather than scale symmetry, e.g. a finite-core regulated attractive inverse-square relative Hamiltonian; test whether physical near-threshold bound-state energy ratios arise from the force without prescribing prime or zeta numbers, vary core and coupling, compare generic finite-depth controls, explicitly distinguish the dimensionless critical coupling from RH and check lower boundedness. Only pursue if not already tested by another lane. P1 OPEN; no schedule change.
