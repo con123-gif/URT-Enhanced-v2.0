@@ -861,3 +861,89 @@ Direct nonlinear n=4 baseline: predicted maximum growth 1.0949460408909948; meas
 ### Manager handoff / RESUME HERE
 
 All 27 sampled neutral relative-equilibrium lattice configurations fail the stable-spectrum test; 15 refinements and one nonlinear trajectory support a physically discriminating prediction of exponential distortion even in a translating frame. The exact uniform-mode result explains why an isolated dipole is not an internal logarithmic oscillator, and finite-density collective coupling causes real growth rather than producing a stable frequency tower in these cases. Retire the tested simple free periodic vortex crystal mechanism as a candidate, not all vortices or the RH-as-physics hypothesis. No user notification warranted: finite parameter sweep and standard symmetry mechanism, no new fundamental law or broad decisive falsification. P1 OPEN. Next action proposed for manager: test confined neutral dipole dynamics with an independently derived strip Green function and actual periodic transverse motion, then compare against generic smooth confinement and amplitude dephasing; this introduces a physically meaningful boundary rather than more unconfined lattice sweeps. No old project, peer file, workflow, physical gate or schedule altered. Local execution only; external CI and independent audit not claimed.
+
+
+## PCT7 — exact no-oscillation theorem for a neutral point-vortex pair in a straight strip (2026-12-02)
+
+Physics-first lane; root AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, manager board blob 2100a17d0be461ab72791ab14ecd9a8feb80a28a, PCT6 read from lane blob 789ed2b885ea82476d86e14325d4ead0de94305a. The dedicated AGENTS file was absent (404); root rules apply. Hypothesis: the physical no-normal-flow boundaries of a straight channel could turn the free neutral pair's relative shear into a stable periodic internal oscillator. Unlike PCT5/6 finite lattice sweeps, we can decide the entire two-point-vortex strip family analytically. Related literature: Arratia, Caulfield & Chomaz, Phys Rev Fluids 3 053901 (2018), https://doi.org/10.1103/PhysRevFluids.3.053901 (different, equal-sign vortex rows). No priority or novelty claim. The present result is for ideal 2D incompressible inviscid point vortices, not finite-core fluids, laboratory measurement, quantum vacuum, or RH.
+
+### Independently derived boundary dynamics
+
+Strip 0<y<W, infinite in x, circulations +Gamma and -Gamma, Gamma>0. Put a=pi/W. The Dirichlet Green function for -Laplacian is (1/(4pi)) log[(cosh(a(x1-x2))-cos(a(y1+y2)))/(cosh(a(x1-x2))-cos(a(y1-y2)))]. This follows by mapping z to exp(a z) in the upper half-plane and using the opposite image; it vanishes on both walls, has singularity -log(distance)/(2pi), and its regular diagonal is log(2 sin(ay)/a)/(2pi). The physical Hamiltonian per unit fluid density is Gamma^2/(2pi) times the dimensionless H below, up to an additive constant. The point-vortex symplectic convention is q_i xdot_i=(Gamma/(2pi)) H_yi, q_i ydot_i=-(Gamma/(2pi)) H_xi with q_i=+1,-1. Translation invariance conserves delta=y1-y2 (horizontal impulse/Gamma). Define x=x1-x2, Y=(y1+y2)/2, u=a x, v=a(Y-W/2), b=a delta/2, c=sin^2 b, S=cos^2 v, r=sinh^2(u/2). Reduced domain S>c, |v|<pi/2-|b|; remove collision u=0 when b=0. Exact reduced Hamiltonian and evolution, with time tau=a^2 Gamma t/(2pi):
+
+H(u,v)=.5 log(S-c)+.5 log[(r+c)/(r+S)],
+du/dtau=H_v, dv/dtau=-H_u.
+
+H_u=.5 sinh(u)[1/(2(r+c))-1/(2(r+S))] has strict sign u for u!=0. Consequently any fixed point requires u=0. For nonzero delta, H(0,v)=.5 log[c(1-c/S)], and its derivative has strict sign -v; hence the unique reduced fixed point is (0,0), i.e. the symmetric transverse pair translating along the channel. Its physical centre speed is Gamma/(2W) cot(pi delta/W), derived by differentiating H(0,0)=.5 log[c(1-c)] in delta. At delta=W/2 it is stationary. Its reduced Hessian has diagonal A=(1-c)/(4c), B=-c/(1-c), zero off-diagonal. Thus AB=-1/4 exactly for every 0<|delta|<W. The dimensionless eigenvalues are +1/2 and -1/2. In dimensional units the positive linear growth rate is **lambda=pi Gamma/(4 W^2)**, independent of pair spacing at fixed circulation and width. This is a conservative saddle, not a frequency or damping coefficient. Gamma has units length^2/time. The isolated-plane limit W->infty at fixed delta recovers vanishing growth and the free shear of PCT6. Doubling channel width at fixed Gamma reduces growth by four. Neither prime input nor RH exponent appears in this derivation; the dimensionless 1/2 is a normalization-dependent instability rate, not a zeta critical line.
+
+### Global obstruction (not merely linear or sampled)
+
+For 0<|delta|<W, the reduced domain is an open simply connected strip with a smooth nonvanishing vector field except its unique saddle of index -1. A nonconstant periodic orbit of a smooth autonomous planar flow is a simple closed trajectory (taking its minimal period) of index +1. Its interior is contained in the strip and can contain either no equilibrium (index 0) or only the saddle (index -1), contradiction. For delta=0 the removed collision line u=0 splits the domain into two components; on either, dv/dtau has fixed nonzero sign, directly excluding any nonconstant periodic orbit. Thus no regular internal periodic orbit or elliptic equilibrium exists anywhere in the ideal neutral strip pair. This is stronger than PCT6 finite parameter exclusion, but it does not exclude multiple pairs, curved boundaries, finite core effects, external flow, or higher-dimensional waves. No zeta spectral fit is appropriate because the hypothesized stable oscillator is absent.
+
+### Controls and independent discriminants
+
+Add a smooth external conservative shear Hamiltonian k v^2/2, k>=0 (realizable for the fixed-delta reduced problem via a quadratic streamfunction difference; e.g. a cubic background streamfunction for nonzero delta, with strength depending on delta if k is held fixed). This is a generic reduced confinement control, not a self-generated field. B becomes k-c/(1-c); the saddle persists for k<kcrit=c/(1-c), an elliptic linear mode appears for k>kcrit with angular frequency sqrt(A*(k-kcrit)) in tau units, and the equality case is degenerate, not asserted stable. At fixed dimensionless k=.3 and 3 the stable-to-unstable spacing fractions are 0.31900572004 and 0.66666666667 respectively, from (2/pi) atan(sqrt(k)); no universal spacing threshold. Fixed k across delta is a mathematical control, not a single fixed background flow. At k=2kcrit the linear frequency equals the magnitude of the original growth rate; at k=.5kcrit the growth is reduced to 1/sqrt(8). This explicitly distinguishes a numerical half from a physical stability mechanism. No arbitrary fit to arithmetic targets.
+
+### Executed local certificate
+
+Executed the following equivalent JS functions in the tool's V8 runtime, using 15 distinct initial parameter cases and 3 step-size refinements. Finite difference Hessian/linear-generator checks, nonlinear RK4 evolution, rate checks and Hamiltonian drift assertions all succeeded. No external CI claim. Code below reproduces the run in Node.js (prints results); h and tolerances are numerical controls, not physical constants.
+
+~~~js
+const add=(x,y,h)=>x.map((v,i)=>v+h*y[i]);
+const norm=x=>Math.hypot(...x);
+function evalH(u,v,b,k=0){
+  const c=Math.sin(b)**2,S=Math.cos(v)**2,sh=Math.sinh(u/2)**2;
+  const A=2*(sh+c),B=2*(sh+S);
+  if(!(S>c && A>0)) throw Error("outside strip or collision");
+  const H=.5*Math.log(S-c)+.5*Math.log(A/B)+.5*k*v*v;
+  const Hu=.5*Math.sinh(u)*(1/A-1/B);
+  const Hv=-.5*Math.sin(2*v)/(S-c)+Math.sin(2*v)/B+k*v;
+  return [H,[Hv,-Hu]];
+}
+function rk4(f,y,h){
+  const a=f(...y),b=f(...add(y,a,h/2)),c=f(...add(y,b,h/2)),d=f(...add(y,c,h));
+  return y.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+}
+function run(frac,mult,h=.002){
+  const b=Math.PI*frac/2,c=Math.sin(b)**2;
+  const A=(1-c)/(4*c),B=(mult-1)*c/(1-c),k=mult*c/(1-c);
+  const ev=Math.sqrt(Math.abs(A*B));
+  const f=(u,v)=>evalH(u,v,b,k)[1];
+  const d=1e-6, J1=f(d,0).map((v,i)=>(v-f(-d,0)[i])/(2*d)),J2=f(0,d).map((v,i)=>(v-f(0,-d)[i])/(2*d));
+  const err=Math.max(Math.abs(J1[0]),Math.abs(J1[1]+A),Math.abs(J2[0]-B),Math.abs(J2[1]));
+  if(err>1e-7)throw Error("Jacobian check");
+  const eps=1e-6, unstable=B<0, y0=unstable?[eps,-A/ev*eps]:[eps,0];
+  const T=unstable?4/ev:10*2*Math.PI/ev, N=Math.ceil(T/h);h=T/N;
+  let y=y0.slice(), H0=evalH(...y,b,k)[0], drift=0,phase=0;
+  function angle(y){return Math.atan2(Math.sqrt(Math.abs(B))*y[1],Math.sqrt(A)*y[0]);}
+  for(let i=0;i<N;i++){
+    const old=angle(y);y=rk4(f,y,h);const a=angle(y)-old;
+    phase+=Math.atan2(Math.sin(a),Math.cos(a));
+    drift=Math.max(drift,Math.abs(evalH(...y,b,k)[0]-H0));
+  }
+  const measured=unstable?Math.log(norm(y)/norm(y0))/T:Math.abs(phase)/T;
+  if(Math.abs(measured/ev-1)>2e-5 || drift>1e-10)throw Error("dynamics check");
+  return {frac,mult,ev,measured,err,drift};
+}
+const results=[];
+for(const frac of [.1,.25,.5,.75,.9])for(const mult of [0,.5,2])results.push(run(frac,mult));
+for(const frac of [.1,.5,.9])results.push(run(frac,0,.001));
+const physical=[1,2,4,8].map(W=>({W,growth:Math.PI/(4*W*W)}));
+console.log(JSON.stringify({results,physical},null,2));
+~~~
+
+Measured positive growth in tau units for baseline k=0, intermediate control k=.5kcrit, and stable angular frequency for k=2kcrit, respectively:
+
+| delta/W | baseline | intermediate | stable control |
+|---:|---:|---:|---:|
+|.10|.5000000228854572|.35355345949413447|.49999999989559674|
+|.25|.5000000003806121|.3535533921221871|.49999999999691735|
+|.50|.5000000000465735|.3535533907515067|.5000000000004119|
+|.75|.49999999999349204|.35355339060664187|.5000000000004639|
+|.90|.4999999999856731|.3535533905854744|.5000000000004706|
+
+Maximum absolute finite difference Jacobian error 1.642391112e-9; maximum energy drift 4.440892099e-15; maximum absolute rate deviation 6.89008607e-8. Refining h to .001 gave baseline rates .5000000228854613, .5000000000465765, .49999999998567674 for fractions .1,.5,.9, showing small finite-amplitude deviations dominate integration error here. Predicted physical rates for Gamma=1 and W=1,2,4,8 in consistent units: .7853981634,.1963495408,.04908738521,.01227184630. These dimensional numbers are analytic evaluations, not independent laboratory observations. The code only integrates the reduced ODE near equilibria; the global periodic-orbit exclusion is the analytic index argument. No prime statistics or zeta modes derived.
+
+### Manager handoff / RESUME HERE
+
+PCT7 rigorously excludes all noncolliding regular periodic internal motion for the entire ideal opposite-circulation two-point-vortex straight-strip model. It predicts a universal separation-independent dimensional growth rate and a movable stability threshold under externally imposed shear. A rate of 1/2 alone cannot be interpreted as the RH critical exponent. The proof is model-specific and not claimed new to vortex literature. No routine user notification: this is an exact narrowing of one hypothesis, not evidence for RH-as-physics or a broad falsification. Recommend retire simple free and straight-channel point dipoles as autonomous harmonic generators; next try an independently generated bounded curved geometry (e.g. disk Green function, check equilibrium and stability before comparing spectra), or shift to compressible causal wave fields if the manager prioritizes that. Independent audit pending. No old project, physical gate, peer-owned file, schedule or protected workflow altered.
