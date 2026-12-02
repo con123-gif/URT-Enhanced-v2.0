@@ -3243,3 +3243,81 @@ if __name__=='__main__':
 ~~~
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact finite-model chain rule and linear null; OPEN for stationary cascade and physical identification. Failed coarse split-step runs RETIRED as physical evidence. P1 OPEN. Manager handoff: no substantial result; continue only if a dealiased integration method with independent per-substep work accounting or convergent adaptive integrating-factor method resolves stability and source/sink separation. Next executable step: compare exact discrete pump and sink energy increments against integrated continuous rates, use sufficiently small dt*omega_max or an integrating-factor RK method with high-k dealiasing, then test stationarity across at least two independent seeds and two time windows; no log-periodicity search without a resolved plateau. Previous evidence preserved. No routine notification.
+
+
+## PCT26 — 2026-12-02: dealiased integrating-factor audit of driven wave transport
+
+Manager board 8872d454 (M26), root AGENTS 8db0201d, continuity 61459cfd, PCT25 ledger 6dc0b4c5. Same independently motivated 2D driven/damped defocusing dispersive wave model as PCT25. Hypothesis: a stationary positive energy flux may persist after eliminating spurious split-step resonances and cubic aliasing. No arithmetic input or critical exponent used. Distinguish steady cascade from transient transport. Work is in the separate RH physics lane; no Cathedral gates changed.
+
+Method: retain only integer Fourier components |j_x|,|j_y|<N/4. Cubic convolutions of retained modes cannot alias back into that set (difference between a true cubic frequency and a retained one is strictly less than N in each coordinate). Evaluate projected nonlinear Hamiltonian gradient G, linear generator lambda=-i omega-d_l-d_h. Classical RK4 applied in the local integrating-factor coordinates; physical stage states used to quadrature the independent pump/low-sink/high-sink action and full Hamiltonian rates 2 Re<c,d>, 2 Re<G,d>. These are not inferred from endpoint energy. Cut energy and projected flux accounting independently measured at .05 intervals with trapezoidal rate quadrature. Full and cut budgets are different diagnostics; no claim of exact energy preservation by RK4. Dimensionless model with same feedback controller as PCT25, no autonomous drive or physical units assigned. High sink onset changed to 7 to fit retained band. Pre-existing stationarity criteria: both storage trends <=5% of respective input, positive flux spread <=20% of mean and temporal persistence and numerical refinement.
+
+Eight completed sandbox experiments with revised diagnostic script (also executed first eight before cut budget addition; repeat not counted as new physics). Two longer p=1.5 attempts in a single timed-out batch did not complete, excluded. Tail results: columns N, dt, T, seed, p, g; action and energy storage rates; action and energy input; maximum absolute full budget rate residual; maximum absolute cut budget rate residual; four energy fluxes at cuts 3.5,4.5,5.5,6.5.
+
+|config|storage A,E|input A,E|max full residual|max cut residual|flux|
+|---|---|---|---|---|---|
+|40,.01,40,1,2,2|.03757,.21562|.12,1.48792|.0001656|.00276982|.7977,.8443,.8460,.8190|
+|40,.005,40,1,2,2|.04210,.23590|.12,1.47623|.0000244|.00507000|.8231,.8503,.8448,.8030|
+|40,.01,40,2,2,2|.01700,.09077|.12,1.45280|.0001229|.00356005|.8585,.8682,.8293,.7736|
+|40,.005,40,2,2,2|.02452,.19548|.12,1.46359|.0000229|.00244161|.7840,.7929,.7697,.7038|
+|40,.01,20,1,2,0|.12000,.74400|.12,.74400|<2e-12|6.96e-14|0,0,0,0|
+|40,.01,40,1,1.5,2|-.00732,-.06318|.12,1.05143|.0000023|.00011309|.7708,.8586,.8677,.8603|
+|56,.01,40,1,2,2|.05963,.31132|.12,1.49438|.0011798|.00638101|.8405,.8282,.8559,.8650|
+|40,.01,80,1,2,2|.08119,1.08833|.12,1.69925|.0000505|.00472830|.2299,.2801,.3046,.3360|
+
+For two refined p=2 seeds max cumulative full energy mismatch over entire history .000702643 and .000626444, versus coarse .00651190 and .00466039. Improved budget is not a guarantee of long-time trajectory convergence; nonlinear sensitivity evident. N=56 uses different phase realization due to RNG array size: not a matched spatial convergence check. T80 flux at cut 5.5 declines from .454 in first tail quarter to .155 in last; both storage trends far exceed tolerances. p=1.5 nearly stationary by tail mean but both ratios exceed 5% (~6.1%, 6.0%) and cut 5.5 increases .673 to 1.062 across quarters. No sustained plateau meeting criteria. No log-modulation or zeta search authorized by evidence. Null g=0 exactly no interband transfer, as expected. Improved integration corrects a serious numerical confound from PCT25, not a fundamental physics discovery. Finite scale separation, external forcing, cut quadrature and limited statistics remain limitations. Model itself unchanged except truncation/sink choice. No generic exclusion of physical cascades.
+
+Reproduction: Python NumPy/SciPy, completed configurations below. Script prints full diagnostics. Run locally or on CI; sandbox executed, CI not checked. No additional claims of validation.
+
+~~~python
+import numpy as np
+from scipy.fft import fft2,ifft2,fftfreq
+import json,sys
+
+def run(N=40,dt=.01,T=40.,seed=1,p=2.,g=2.,J=.12,hi=7.,L=1.):
+    k=fftfreq(N,1/N)/L; x,y=np.meshgrid(k,k,indexing='ij'); r=np.hypot(x,y); w=r**p
+    keep=(abs(x)<N/(4*L))&(abs(y)<N/(4*L)); pump=(r>=2)&(r<=3)&keep
+    dl=.8*(r<=.8); dh=2*np.clip((r/hi)**4-1,0,4); lam=-1j*w-dl-dh
+    F=lambda u:fft2(u)/(N*N); I=lambda c:ifft2(c)*N*N
+    rng=np.random.default_rng(seed); c=pump*np.exp(2j*np.pi*rng.random((N,N))); c=c*.4/np.linalg.norm(c)
+    cuts=np.array([3.5,4.5,5.5,6.5]); masks=r[None,:,:]<=cuts[:,None,None]
+    def grad(c):
+        u=I(c); return w*c+g*F(abs(u)**2*u)*keep
+    def state(c):
+        u=I(c); return np.array([np.sum(abs(c)**2),np.sum(w*abs(c)**2)+g/2*np.mean(abs(u)**4)])
+    def rhs(c):
+        G=grad(c); pp=J*c*pump/(2*np.sum(abs(c[pump])**2)); lo=-dl*c; hh=-dh*c
+        ds=np.array([pp,lo,hh]); rates=2*np.real(np.array([np.sum(np.conj(c)*ds,axis=(1,2)),np.sum(np.conj(G)*ds,axis=(1,2))]))
+        return -1j*(G-w*c)+pp,rates
+    def flux(c):
+        d=-1j*grad(c); a=c[None,:,:]*masks; u=I(a); G=w*a+g*F(abs(u)**2*u)*keep
+        fl=-2*np.real(np.sum(np.conj(G)*d*masks,axis=(1,2)))
+        ds=[J*c*pump/(2*np.sum(abs(c[pump])**2)),-dl*c,-dh*c]
+        external=np.array([2*np.real(np.sum(np.conj(G)*z*masks,axis=(1,2))) for z in ds])
+        h=np.sum(w*abs(a)**2,axis=(1,2))+g/2*np.mean(abs(u)**4,axis=(1,2))
+        return fl,external,h
+    steps=round(T/dt); dt=T/steps; E=np.exp(lam*dt); e=np.exp(lam*dt/2); budget=np.zeros((2,3)); rows=[]; stride=max(1,round(.05/dt))
+    for i in range(steps+1):
+        if i%stride==0 or i==steps:
+            rows.append((i*dt,state(c),budget.copy(),flux(c)))
+        if i==steps:break
+        a,ra=rhs(c); b,rb=rhs(e*(c+dt*a/2)); d,rd=rhs(e*c+dt*b/2); f,rf=rhs(E*c+dt*e*d)
+        c=E*c+dt*(E*a+2*e*b+2*e*d+f)/6
+        budget+=dt*(ra+2*rb+2*rd+rf)/6
+    ts=np.array([r[0] for r in rows]); v=np.array([r[1] for r in rows]); b=np.array([r[2] for r in rows]); q=np.array([r[3][0] for r in rows]); ext=np.array([r[3][1] for r in rows]); hc=np.array([r[3][2] for r in rows]); trap=np.trapezoid if hasattr(np,'trapezoid') else np.trapz
+    def interval(a,z):
+        dur=ts[z]-ts[a]; rate=(b[z]-b[a])/dur; trend=(v[z]-v[a])/dur; fl=trap(q[a:z+1],ts[a:z+1],axis=0)/dur
+        cutres=(hc[z]-hc[a])/dur+fl-trap(ext[a:z+1],ts[a:z+1],axis=0).sum(axis=0)/dur
+        return dict(trend=trend.tolist(),rates=rate.tolist(),residual=(trend-rate.sum(axis=1)).tolist(),flux=fl.tolist(),cut_residual=cutres.tolist())
+    n=len(ts)-1; residual=np.max(abs(v-v[0]-(b-b[0]).sum(axis=2)),axis=0)
+    out=dict(N=N,dt=dt,T=T,seed=seed,p=p,g=g,J=J,hi=hi,L=L,tail=interval(n//2,n),quarter1=interval(n//2,3*n//4),quarter2=interval(3*n//4,n),max_integral_residual=residual.tolist(),state=v[-1].tolist())
+    assert np.all(np.isfinite(v)) and np.max(abs(b[:,0,0]-J*ts))<1e-8
+    return out
+if __name__=='__main__':
+    configs=[dict(),dict(dt=.005),dict(seed=2),dict(seed=2,dt=.005),dict(g=0,T=20),dict(p=1.5),dict(N=56),dict(T=80),dict(p=1.5,T=80,dt=.005),dict(p=1.5,T=80,dt=.005,seed=2)]
+    if len(sys.argv)>1:configs=[configs[int(i)] for i in sys.argv[1:]]
+    for cfg in configs:print(json.dumps(run(**cfg)),flush=True)
+~~~
+
+Run indices 0..7 completed; 8..9 pending (separate invocations to avoid batch timeout). Compatibility-only modification to executed script: avoid eager lookup of removed np.trapz if np.trapezoid is available.
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for Galerkin rate accounting and zero-coupling transport null; OPEN for physical stationarity. Manager handoff: improved integration but no stationary hierarchy; no notification. Next executable step: run p=1.5 long-window cases separately, match initial phase coordinates between resolutions and refine time step plus diagnostic cadence; stop this generic cascade route unless physical stationarity can be established, then consider a distinct independently generated resonance mechanism. P1 OPEN, no schedules changed, prior evidence preserved.
