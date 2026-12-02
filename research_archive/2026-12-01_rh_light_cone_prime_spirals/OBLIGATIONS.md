@@ -1021,3 +1021,98 @@ for N in [128,256]:run(N,density=False)
 Physical discriminator: in a calibrated reciprocal elastic ring measure strain-dependent bond stress and directional displacement velocities, independently reconstruct mode power, compare initially empty low-frequency bands with the exact stress-integral bound, and vary ring length at fixed per-cell energy versus fixed total energy. Measure actual pump depletion in addition to quadratic spectral energy. The bound is falsifiable for this constitutive model, with frequency w_m dimensionless in t0^-1, physical bond strain and stress converted by calibrated scales; it need not hold for nonlocal force laws. These ordinary finite-time conservation and translation effects are not new evidence of a universal arithmetic law.
 
 RESUME HERE: manager to audit P-I10 modal work identity and energy-matched controls. Do not repeat weak strain/pump experiments; await shared-board distinct next physical model. Candidate next integration question only if assigned: whether an independently derived local conservation law can generate multiplicative composition of measurable events rather than additive Fourier momentum, with a direct physical control. No changes to historical manuscript, gates, peer files or schedule.
+
+
+## P-I11 — 2026-12-02 UTC: reciprocal light-cone reflection yields exact multiplicative conservation, but a continuous scale
+
+Private integration handoff; P1 OPEN. Read AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD P-M10 c587efd534f8c7af18ef78d7f5d66f929ea09b6b, AUDIT 26e5e79317d371297fe7a8d24009d21d03a80b40, MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95, OBLIGATIONS 75a191cbcea514cc3f9d7fd3ed5e8aac24cb7370. Checked BOARD, LOG_TIME cc8f4dc0a0bdfe7f0edb0215d6063873caaa40a0, SPIRAL_INTERACTIONS d97b4ce87c13a5b2291859cb80b3d600777b5757 and SCATTERING 9a87e9996518b22effdd7c7beec0081ad5611d57 for mirror/Doppler/recoil overlap, no matches. Distinct from frozen impedance, prior strain dynamics and manager soliton/quantization experiment. Earlier raw conversation transcripts not newly recovered. P-I10 self-audit: from unitary DFT of D* stress divergence, free modal terms cancel in de_m/dt; Cauchy gives |d sqrt(e_m)/dt|<=w_m |S_hat_m|/sqrt(2), using sqrt(e_m+eta) before limit. Minkowski and Parseval give the stated initially-empty-band bound. Executed separate seeded instantaneous check residual 2.22e-15; prior 54 evolution runs not independently rerun here. Manager P-M10 previously reviewed identity/controls. No change to canonical arithmetic manuscript, other owners, protected gates or workflows.
+
+### Independent physical model: local on-shell collision law, no external clock
+
+Two free massive ideal reflecting particles in 1+1 dimensions, initially separated by L0 and moving outward, and one perfectly reflected massless ray initially inside. Units c=1, rest masses expressed as energies; use L0/c time and L0 length units in numerics. Between impacts all move inertially. At each impact enforce local energy-momentum conservation, elastic mirror mass shell, and reversed ray direction (model assumption). No field modes, finite-width pulse, absorption, quantum vacuum force, external driving, fitted constants, primes or prescribed log times. This is a special-relativistic ray collision model, not the full Maxwell or quantum moving-boundary problem. Background related literature found in a limited search: Li et al. https://arxiv.org/abs/1303.1287 (quantum motional scatterer recoil), Alves et al. https://arxiv.org/abs/0912.1802 (moving-mirror quantum field forces for specified trajectories); neither is used as a premise or claimed to be exhausted by this model. Standard prescribed-motion Doppler and adiabatic cavity redshift are already known.
+
+Signed rapidity eta_i with v_i=tanh eta_i, outward rapidities a_L=-eta_L>0 and a_R=eta_R>0. Incoming photon energy e>0 and direction d=+-1 hit the corresponding outward mirror. Its light-cone momentum component in that direction is p=m exp(d eta)=m exp(a). Local conservation of both P^+=E+p_x and P^-=E-p_x, with p^+p^-=m^2, implies exactly
+ p' = p+2e,
+ e' = e exp(-2a)/(1+2e/p),
+ a' = a+log(1+2e/p).                                  (P-I11.1)
+The other component is m^2/p'; the lost photon energy is exactly the mirror's kinetic energy gain. Thus e decreases strictly, both outward rapidities increase on their own impacts, and finite total energy bounds them above. No additive Fourier momentum selection is involved: here consecutive measured frequency ratios multiply because the *actual local collision dynamics* gives a nontrivial redshift factor. In particular the product is not a new conserved integer charge or a prime factorization.
+
+Let D_n be simultaneous mirror separation at impact n, e_n the outgoing ray energy, i the just-hit mirror, j the other, u_i=tanh a_i and u_j=tanh a_j immediately after impact n. The next collision interval and separation, before its impulse, satisfy
+ Delta t_n = D_n/(1-u_j),   D_(n+1)/D_n=(1+u_i)/(1-u_j).
+Combining with P-I11.1 gives
+ e_(n+1) D_(n+1)/(e_n D_n) = (1+u_i)/[(1+u_j) exp(a_j'-a_j)].
+Since 1+tanh(a)=exp(a)/cosh(a), there is an EXACT all-recoil invariant:
+ **J = e_n D_n exp(a_i) cosh(a_j), constant at every impact.**       (P-I11.2)
+Indeed at the next hit the ratio of the rapidity factors is exp(a_j') cosh(a_i)/(exp(a_i) cosh(a_j)); multiplying by the above eD ratio gives one. No slow-wall approximation; no new fundamental law claimed. Restoring c, J/c has action dimensions. With photon energy h nu, (J/c)/h is dimensionless; a_i=atanh(|v_i|/c). This is a lab-frame event invariant, not asserted Lorentz scalar or conserved away from impacts in this form.
+
+Because e_n <=e_0 exp(-2 n min(a_L0,a_R0)), rapidities have finite limits with exponential convergence (sum of remaining recoil increments bounded by geometric tail). Inter-impact times tend to infinity: D grows by at least a fixed ratio >1 and both speeds remain <1. For all physical t between late collisions, D(t)/t tends to c(tanh(a_Linf)+tanh(a_Rinf)) by bounded monotone speed convergence and time averaging. Equations P-I11.1–2 imply e(t) is bounded above AND below by positive constants times 1/t (at impacts via J; between impacts because e is constant and t_(n+1)/t_n remains bounded). In particular, E_ray~t^-1 in two-sided order, with different possible even/odd subsequence prefactors; it is not necessarily asymptotically a single constant times t^-1. The derived physical logarithmic time T=ln(t/t0) has e=Theta(exp(-T)), and sqrt(e/e0)=Theta(exp(-T/2)); the square root is a constructed amplitude proxy, not a measured field amplitude (actual wave energy density requires a pulse geometry).
+
+Two successive collision energy ratios tend to q=exp[-2(a_Linf+a_Rinf)] in (0,1); the corresponding time ratio tends to 1/q. To verify this quantitatively without fitting the late frequency ladder, let S=P_tot^+ P_tot^- in energy-squared units, calculated from the INITIAL data. Conservation and e->0 imply
+ cosh(a_Linf+a_Rinf)=(S-m_L^2-m_R^2)/(2m_L m_R),
+ hence q=exp[-2 arcosh((S-m_L^2-m_R^2)/(2m_L m_R))].
+This fixes the log-time step -ln q from measurable invariant mass and mirror rest energies, without prime labels. The limiting step is continuous in initial data; even at fixed total four-momentum varying the mass partition changes q. There is one asymptotic round-trip period in log time, not an independently generated irregular log-prime spectrum. The equal-exponent power law and discrete scale succession therefore coexist in ordinary special relativity without the arithmetic target. This is a concrete counterexample to any inference from *these two properties alone* to RH-specific dynamics, not a falsification of every physical interpretation of RH.
+
+### Executed numerical controls (local CPU, exit 0)
+
+OPENBLAS_NUM_THREADS=1 python /tmp/rh_integration/pi11.py. Exact event stepping, 120 collisions each in five mass/initial-rapidity preparations (symmetric, asymmetric, strong recoil, weak recoil, unequal), repeated with prescribed constant outward velocities (infinite-inertia control, energy not closed), plus 32 seeded unequal-mass closed trajectories at matched total initial energy 4.1 and total initial momentum .1 (mirror masses sum 2, mirror momenta opposite, initial photon e=.1, L0=1), 100 impacts each. One static clamped mirror null (energy constant). Closed model 37 runs, prescribed-motion controls 5 and static 1. No statistical inference beyond these trials. Computation uses dimensionless double precision and a separation/time recurrence rather than subtracting large position coordinates. Conservation and invariant residuals are numerical checks of exact derivation, not interval bounds. Fit slope of ln e vs ln t on last 30 collision samples is descriptive; alternating prefactors explain deviations from -1. No generated Fourier or zeta modes.
+
+Closed sample q and slope:
+symmetric .2284496802, -.999738632;
+asymmetric .1752652915, -.999770887;
+strong recoil .02286358044, -1.000139655;
+weak recoil .3649906192, -.999995169;
+unequal .1431122717, -.999893981.
+Constant-speed controls q=.4493289641,.4676664270,.6703200460,.3678794412,.3328710837; all slopes within .0014 of -1. Static slope -4.15e-18. In 32 matched-total-energy/momentum random mass splits q min/median/max .00340302679/.00429340073/.00460528097; slope min/median/max -1.00011565/-.999997088/-.999917602. Maximum relative light-cone total drift 6.67e-16, invariant J drift 5.03e-14, q versus independent initial S prediction relative error <3e-15; late two-step ratios and parity-product convergence within 1e-7 in every run. Random control shares fixed total four-momentum, not fixed rest mass of each mirror, and demonstrates continuous mass-ratio dependence of the clock spacing; it does not statistically test primes. Generic power law control is the exact prescribed expanding cavity and static baseline, not an imposed prime or golden scale.
+
+Reproduction (executed algorithm, compacted; prints the main checks and random-control summaries):
+~~~python
+import numpy as np
+from math import exp,tanh
+from scipy.optimize import brentq
+def run(m,eta,e0,N=120,recoil=True):
+    m=np.array(m,float);eta=np.array(eta,float);E=e0;d=1
+    t=.5/(1-tanh(eta[1]));D=1+(tanh(eta[1])-tanh(eta[0]))*t
+    def totals(E,d):
+        return np.array([sum(m*np.exp(eta))+(2*E if d==1 else 0),sum(m*np.exp(-eta))+(2*E if d==-1 else 0)])
+    conserved=totals(E,d);err=0.;rows=[];action=[]
+    z=(np.prod(conserved)-sum(m*m))/(2*np.prod(m));qpred=exp(-2*np.arccosh(z))
+    for n in range(N):
+        j=(d+1)//2;o=1-j;old=E;p=m[j]*exp(d*eta[j])
+        E=E*exp(-2*d*eta[j])/(1+2*E/p if recoil else 1.)
+        if recoil:eta[j]+=d*np.log1p(2*old/p)
+        d=-d
+        if recoil:err=max(err,max(abs(totals(E,d)/conserved-1)))
+        rows.append((n,t,D,E,eta[0],eta[1]))
+        action.append(E*D*exp(abs(eta[j]))*np.cosh(eta[o]))
+        uhit=abs(tanh(eta[j]));uother=abs(tanh(eta[o]));dt=D/(1-uother)
+        D=D+(uhit+uother)*dt;t+=dt
+    r=np.array(rows);a=r[-1,4:];q=exp(-2*(a[1]-a[0]))
+    slope=np.polyfit(np.log(r[-30:,1]),np.log(r[-30:,3]),1)[0]
+    dq=np.max(abs(r[-20:,3]/r[-22:-2,3]/q-1));dtq=np.max(abs(r[-20:,1]/r[-22:-2,1]*q-1))
+    prod=r[:,1]*r[:,3];drift=max(np.max(abs(prod[-20+i::2]/prod[-2+i]-1)) for i in (0,1))
+    assert np.all(r[:,3]>0) and np.all(np.diff(r[:,3])<0)
+    assert dq<1e-8 and dtq<1e-7 and drift<1e-7 and abs(slope+1)<.02
+    ia=max(abs(np.array(action)/action[0]-1));assert ia<1e-12
+    if recoil:assert err<2e-13 and abs(q/qpred-1)<1e-10
+    return q,slope,prod[-2],prod[-1],err,dq,dtq,drift,ia,abs(q/qpred-1) if recoil else np.nan,a
+def stresscheck():
+    rng=np.random.default_rng(811);n=64;g=.5;x,p,q=rng.normal(size=(3,n))
+    S=np.expm1(g*q)*(np.roll(x,-1)-x);fft=lambda v:np.fft.fft(v,norm='ortho')
+    w=2*abs(np.sin(np.pi*np.fft.fftfreq(n)));F=(np.roll(x,-1)-2*x+np.roll(x,1))+(S-np.roll(S,1))
+    X,P=fft(x),fft(p);direct=(np.conj(P)*fft(F)+w*w*np.conj(X)*P).real
+    formula=(np.conj(P)*(1-np.exp(-2j*np.pi*np.fft.fftfreq(n)))*fft(S)).real
+    err=np.max(abs(direct-formula));assert err<1e-12;print('P-I10 instantaneous modal power residual',err)
+stresscheck()
+for label,m,a,e in [('symmetric',(1,1),(-.2,.2),.1),('asymmetric',(1,3),(-.08,.3),.3),('recoil strong',(.5,2),(-.1,.1),1.),('weak recoil',(10,10),(-.25,.25),.01),('unequal',(3,1),(-.4,.15),.2)]:
+    for recoil in [True,False]:print(label,recoil,run(m,a,e,recoil=recoil))
+rng=np.random.default_rng(20261202);out=[]
+for m1 in rng.uniform(.6,1.4,32):
+    m2=2-m1;p=brentq(lambda p:np.hypot(m1,p)+np.hypot(m2,p)-4,0,4)
+    a=(-np.arcsinh(p/m1),np.arcsinh(p/m2));out.append(run((m1,m2),a,.1,100)[:10])
+out=np.array(out);print('matched random',np.min(out,0),np.median(out,0),np.max(out,0))
+print('static slope',np.polyfit(np.log(np.arange(120)+.5),np.log(np.full(120,.1)),1)[0])
+~~~
+
+Physical discriminator: simultaneously measure time-of-flight, separation, reflected frequency and mirror speed, rather than inferring a law from a Fourier plot. Test eD exp(a_hit) cosh(a_other) at collision events and predict the eventual log-time round-trip step from separately measured total initial four-momentum and rest masses. At nonrelativistic weak recoil the action reduces to eD at leading order, so the relativistic correction and recoil must be resolved to distinguish the full law from ordinary adiabatic redshift. Finite optical pulse extent, diffraction, frequency-dependent reflectivity, mirror internal modes, other fields, environmental force and quantum fluctuations are omitted; actual apparatus feasibility and measurement precision not established. No general claim about a physical fundamental arithmetic law or RH; no evidence that phi selects the scale. The ideal model has a continuous family of clocks rather than primes. No routine user notification.
+
+RESUME HERE: P1 OPEN. Manager audit exact P-I11.2 and invariant-mass prediction; if accepted, retain it as a generic relativistic countercontrol to half-exponent plus log-periodic scale, not a universal arithmetic discovery. Next distinct question, only after board reconciliation: test whether adding independently specified local conserved charges to a reciprocal event system constrains its scale ratios to a discrete noncyclic set, with a matched continuous-charge null; do not assign integer/primes by hand. Avoid duplicating other owners' branching or moving-scatterer pulse timing. No canonical manuscript change until peer audit.
