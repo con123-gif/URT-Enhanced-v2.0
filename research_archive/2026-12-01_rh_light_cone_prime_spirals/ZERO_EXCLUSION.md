@@ -2123,3 +2123,85 @@ if __name__=='__main__':
 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the small nonresonant periodic branch derivation and collocation checks. P1 OPEN. Manager review requested of DC gauge, Fourier inverse, exchange/translation symmetry, nonlinear source normalization and energy/momentum balances. No user notification: scoped known-type nonlinear harmonic generation, not a fundamental discovery.
 
 RESUME HERE: do not repeat passive port sweeps or fixed periodic harmonics. Next manager-approved step: check stability of the nonlinear dark periodic branch to exchange-symmetry-breaking perturbations using Floquet or direct time-domain controlled outgoing dynamics, distinguish local existence from spontaneous selection. If retired, move to an independently motivated nonadditive interaction mechanism. Schedules unchanged.
+
+
+## P-Z19 — 2026-12-02 UTC — exact nonlinear dark motion can be transversely unstable in a positive conservative chain
+
+**Preflight.** Root AGENTS blob 8db0201d, CONTINUITY_PROTOCOL 61459cfd, manager board P-M18 (blob e201b242, subsequently refreshed), ZERO_EXCLUSION f5b831ad/P-Z18 read. Board assigns mobile nonlinear actuator; P-Z18 resume asks for transverse stability, not another periodic harmonic sweep. Historical P-Z9 geometry instability and P-Z18 driven harmonic radiation are distinct; this is an autonomous unforced odd-force control of P-Z18, not the driven asymmetric branch with 1<w<2. Full historical chats and unrelated Cathedral queues not recovered; no gate, registry, workflow, or schedule changed.
+
+**Independent physical model.** Infinite unit-mass unit-spring chain with a finite positive spring defect profile; two mobile masses m at one carrier site i, attachment potentials V(r)=c r²/2+beta r⁴/4, internal pair potential kappa(a-b)²/2, c,kappa,m>0 and beta>=0. No forcing and no fitted spectrum. Total Hamiltonian (sum of kinetic, chain, attachment and pair energies) is nonnegative and conserved. Infinite finite-energy chain conserves total momentum when that sum exists; finite numerical truncation uses clamped exterior sites, conserving energy but allowing boundary reaction, not total momentum. Dimensionless units m0,K0,X0; time sqrt(m0/K0); beta has units K0/X0². Exact antisymmetric solution a=q,b=-q, carrier x=0 with
+m q''+(c+2kappa)q+beta q³=0.
+Its force on carrier vanishes identically. Initial q(0)=A, q'(0)=0 yields q=A cn(Omega t,mu), Omega²=(c+2kappa+beta A²)/m, mu=beta A²/(2m Omega²), omega=pi Omega/(2 K(mu)). No harmonic or spectral values imported from arithmetic.
+
+Linear transverse perturbations have equal mobile displacement s, mass-weighted coordinate y_s=sqrt(2m)s, carrier coordinates y_j=x_j. Let v=sqrt(2)e_i-m^(-1/2)e_s and D0=D_chain direct sum 0 + c vv^T. The exact transverse variational equation is y''+[D0+3 beta q(t)² vv^T]y=0. Exchange symmetry block-diagonalizes the variational dynamics, but does not make its transverse coefficient constant. D0 is positive. For c||v||²>||D_chain||, a rank-one Rayleigh/minmax argument gives exactly one simple isolated eigenvalue lambda_b=omega_b²>||D_chain||, with normalized eigenvector u_b and b=|v^T u_b|²>0; all remaining spectrum below ||D_chain||. For the infinite chain D0 is bounded self-adjoint on l² plus the mobile coordinate. Rank-one perturbation cannot add a second eigenvalue above the chain's top; existence follows by Rayleigh quotient and the essential-spectrum bound, and simplicity follows from the resolvent rank-one eigenvalue equation. Numerical parameters c=4,m=.8 give c||v||²=13, while all tested chain springs <=1.2 imply ||D_chain||<=4.8. Thus the localized mode and the wave band are separated. The exact dark branch has frequency near omega_b above the unit lead band; no claim about radiation onset or about the asymmetric branch below the band.
+
+**Instability derivation.** Set g=3 beta A² b/(8 omega_b). Choose kappa to arrange omega=omega_b+(2+d)g for fixed d; this is a detuning scan, not a fit to RH or claim of self-selection. At A=0 tune kappa=(m omega_b²-c)/2, positive in this example. For small A², q²=A²(1+cos 2omega t)/2+O(A⁴) uniformly on a scaled period, by analyticity of the cn solution. Project onto u_b. The constant squared-frequency correction is 3 beta A² b/2, shifting frequency by 2g, and the cos modulation of equal strength has parametric coupling g. To justify using this scalar projection rather than silently dropping other modes: at A=0 the half-period map exp(t L0) with t=pi/omega_b has an isolated double eigenvalue -1 from the localized oscillator. The complement has spectral frequencies bounded by sqrt(||D_chain||)<omega_b, so its monodromy spectrum is separated from -1 (including zero frequency). In the infinite chain L0=[0,I;-D0,0] is bounded and the same spectral mapping holds; Riesz projection and analytic perturbation in A² reduce to a two-dimensional matrix. The first-order correction is the unperturbed spectral projection of the Duhamel variation, so off-mode effects enter at second order in A². In coordinates a_+,a_- multiplying exp(±i omega t), the first-order averaged amplitude matrix is [[-i d g, i g],[-i g,i d g]] up to a constant phase choice. Its eigenvalues are ±g sqrt(1-d²). Equivalently first-order monodromy at -1 is minus identity plus the half-period times this matrix with the overall minus sign. For |d|<1 fixed and beta>0 the two eigenvalues are distinct, giving positive transverse Floquet growth
+lambda_growth = g sqrt(1-d²)+O(A⁴).
+For |d|>1 this leading pair is imaginary; this does not prove global stability of all other modes or nonlinear orbital stability. At |d|=1 first-order degeneracy requires further work. Within the interior the infinite ideal system has a localized unstable Floquet direction by spectral isolation; no numerical infinite-time extrapolation is required for this small-amplitude statement. The total Hamiltonian is conserved despite exponential initial perturbation growth: energy transfers out of the initially populated dark oscillator at nonlinear order. The formula predicts a tunable tongue whose center and width depend on independently measured stiffness, mass, and overlap; not a universal number. Related established Hill/Duffing resonance theory: https://arxiv.org/abs/1703.06362 ; no priority claim.
+
+**Executed local numerical certificate.** Full symmetric-sector monodromy, not the projected scalar approximation. SciPy DOP853, exact Jacobi-cn periodic background, all modes retained, clamped finite chain. 45 cases: uniform, local power-law and seeded random positive spring defects; amplitudes .05,.1,.2 and d=-1.5,-.6,0,.6,1.5. Maximum absolute error of growth/g against sqrt(1-d²) inside tongue 0.008045949297097121; maximum absolute growth/g outside tongue 1.6970722196105757e-11 (finite computed cases, not theorem); maximum elementwise symplectic defect 4.715324797288645e-10. At uniform center, A=.05,.1,.2, growth .00047424254359868233,.0018956526606356628,.007561556431296349, ratios to g .9997676170030121,.9990732425689538,.9962991717256537. omega_b=3.79632190325944, next frequency 1.9855654224436727. Power profile center A=.1 growth .0018648147866134144, omega_b=3.8348440113526014; random .0019034954518907467, omega_b=3.7855318628478636. Depth N=25,41,65 uniform center A=.1 growth .0018956526606356628,.001895652520169087,.0018956521718536622; tight tolerance random center .0019034957065468129, symplectic defect 9.299228054260311e-13. Three beta=0 control growths <=1.9e-15. Exact numerical tolerances and inputs below; no CI or laboratory result.
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh,eigvals
+from scipy.special import ellipj,ellipk
+from scipy.optimize import brentq
+from scipy.integrate import solve_ivp
+m=.8;c=4.;beta=.6
+
+def make(K):
+ N=len(K)+1; j=N//2
+ D=np.zeros((N+1,N+1))
+ for i,k in enumerate(K):
+  D[i,i]+=k;D[i+1,i+1]+=k;D[i,i+1]-=k;D[i+1,i]-=k
+ D[0,0]+=1;D[N-1,N-1]+=1
+ v=np.zeros(N+1);v[j]=np.sqrt(2);v[-1]=-1/np.sqrt(m)
+ D+=c*np.outer(v,v)
+ lam,U=eigh(D);return lam,U.T@v
+
+def run(K,A,d,beta=.6,rtol=2e-10):
+ lam,v=make(K); wb=np.sqrt(lam[-1]);b=v[-1]**2
+ g=3*beta*A*A*b/(8*wb);w=wb+2*g+d*g
+ def period(kap):
+  om2=(c+2*kap+beta*A*A)/m; par=beta*A*A/(2*m*om2)
+  return np.pi*np.sqrt(om2)/(2*ellipk(par))
+ kap=brentq(lambda k:period(k)-w,0,20,xtol=1e-13)
+ om=np.sqrt((c+2*kap+beta*A*A)/m);par=beta*A*A/(2*m*om**2)
+ T=2*ellipk(par)/om;n=len(v);dim=2*n
+ def rhs(t,flat):
+  Y=flat.reshape(dim,dim);x=Y[:n];q=A*ellipj(om*t,par)[1]
+  return np.vstack((Y[n:],-lam[:,None]*x-3*beta*q*q*v[:,None]*(v@x)[None,:])).ravel()
+ sol=solve_ivp(rhs,(0,T),np.eye(dim).ravel(),method='DOP853',rtol=rtol,atol=rtol*.03)
+ assert sol.success
+ F=sol.y[:,-1].reshape(dim,dim);e=eigvals(F);growth=np.log(max(abs(e)))/T
+ J=np.block([[np.zeros((n,n)),np.eye(n)],[-np.eye(n),np.zeros((n,n))]])
+ symp=np.max(abs(F.T@J@F-J))
+ return growth,g,kap,wb,np.sqrt(lam[-2]),symp,T
+
+def profile(N,mode):
+ j=np.arange(N-1);x=(j-(N-2)/2)/5
+ if mode=='uniform':return np.ones(N-1)
+ if mode=='power':return 1+.18/(1+x*x)**.6
+ rng=np.random.default_rng(20261202);K=np.ones(N-1);K[abs(x)<1.5]+=rng.uniform(-.2,.2,sum(abs(x)<1.5));return K
+if __name__=='__main__':
+ maxerr=0;maxsymp=0;maxoutside=0;count=0
+ for mode in ['uniform','power','random']:
+  for A in [.05,.1,.2]:
+   for d in [-1.5,-.6,0,.6,1.5]:
+    gr,g,kap,wb,w2,sy,T=run(profile(25,mode),A,d);count+=1;maxsymp=max(maxsymp,sy)
+    assert wb>w2+1
+    pred=np.sqrt(max(0,1-d*d))
+    if abs(d)<1:maxerr=max(maxerr,abs(gr/g-pred));assert abs(gr/g-pred)<.05
+    else:maxoutside=max(maxoutside,abs(gr/g));assert abs(gr/g)<1e-5
+    if d==0:print(mode,A,'growth',gr,'normalized',gr/g,'kappa',kap,'wb',wb,'next',w2)
+ print('sweep',count,'max inner normalized error',maxerr,'outer',maxoutside,'symplectic',maxsymp)
+ for N in [25,41,65]:
+  print('depth',N,run(profile(N,'uniform'),.1,0))
+ print('resolution',run(profile(25,'random'),.1,0,rtol=1e-12))
+ for mode in ['uniform','power','random']:
+  print('linear control',mode,run(profile(25,mode),.1,0,beta=0))
+~~~
+
+**Physical discriminator.** Measure isolated symmetric bound-mode frequency and attachment stiffness curve in the linear regime, then initialize the dark free orbit and seed a small symmetric perturbation. Sweep independently adjustable internal pair spring and amplitude; measure early exponential growth of the local symmetric motion before pump depletion. Compare beta=0 and off-tongue detunings with uniform/power/random carrier defects; scale growth by the independently predicted g. Loss, nonidentical attachments, additional spectral modes near -1 and finite amplitude may change the tongue. Perfect force cancellation is not enough for robust coherence; this is a known-type parametric instability, not a new arithmetic spectrum or a general falsification of RH as physics. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped small-amplitude transverse instability and finite monodromy results, independent audit requested. P1 OPEN. No notification.
+
+RESUME HERE: distinguish the driven asymmetric branch of P-Z18 from the exact unforced odd-force control P-Z19. If manager requests continuation, evaluate its open-system Floquet sidebands with outgoing Green functions, not additional closed chain sweeps; otherwise retire this family in favor of an independently generated nonadditive interaction mechanism. No prior file or board edited by this lane.
