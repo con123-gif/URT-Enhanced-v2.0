@@ -3321,3 +3321,48 @@ if __name__=='__main__':
 Run indices 0..7 completed; 8..9 pending (separate invocations to avoid batch timeout). Compatibility-only modification to executed script: avoid eager lookup of removed np.trapz if np.trapezoid is available.
 
 Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for Galerkin rate accounting and zero-coupling transport null; OPEN for physical stationarity. Manager handoff: improved integration but no stationary hierarchy; no notification. Next executable step: run p=1.5 long-window cases separately, match initial phase coordinates between resolutions and refine time step plus diagnostic cadence; stop this generic cascade route unless physical stationarity can be established, then consider a distinct independently generated resonance mechanism. P1 OPEN, no schedules changed, prior evidence preserved.
+
+
+## PCT27 — 2026-12-02: matched-mode long-window cascade controls; retire this selector
+
+Preflight root AGENTS, continuity protocol, manager BOARD M26 and PCT26 ledger (last prior run commit 57aed9f1639d4cab5c936a7bd7bdfa4401f373b0). Prior PCT25/26 rejected short-window or inaccurate stationary flux. Hypothesis: the softer power-law dispersion p=1.5 could support a persistent scale-independent flux after matching occupied Fourier coordinates across numerical resolutions and refining diagnostics. No zeta, prime, golden ratio or RH exponent input. Same dimensionless dealiased integrating-factor Galerkin model and pump/sink accounting as PCT26; only dispersion, numerical resolution, phase initialization and measurement cadence varied. The p=1.5 runs are fresh matched-phase experiments, NOT literal replays of PCT26 array-index RNG. Two independent phase realizations, two time steps, two spatial truncations (seed 1), zero-g null, p=2 power-law control and diagnostic refinement. Nine complete Python/SciPy sandbox runs. No CI or independent verification claimed.
+
+Pre-existing acceptance criteria: global action and energy storage trend <=5% of input, positive flux spread <=20% of mean across cuts 3.5,4.5,5.5,6.5, temporal persistence, matched refinement. The table gives tail (last half) storage A,E; energy input (action input .12 in every row); flux vector; cumulative maximum absolute full energy mismatch; maximum absolute tail cut rate mismatch. T=80 except null T=20 and p=2 T=40. Nominal diagnostic cadence .025, rounded to a whole time step.
+
+|N,dt,seed,p,g|storage A,E|E input|flux|full integral E error|cut rate error|
+|---|---|---|---|---|---|
+|40,.01,1,1.5,2|.001011,-.000339|1.001296|.7310,.7661,.7782,.7796|.000184568|.000021212|
+|40,.005,1,1.5,2|-.004609,-.021917|.986362|.7518,.7830,.7870,.7767|.000016465|.000018686|
+|40,.01,2,1.5,2|.048449,.536310|1.143205|.2934,.3371,.3503,.3571|.000435698|.000019215|
+|40,.005,2,1.5,2|.042505,.428911|1.116570|.3652,.3734,.3823,.3888|.000026592|.000030910|
+|56,.01,1,1.5,2|.005814,.056940|.966558|.6047,.6415,.6544,.6602|.000520450|.000013151|
+|56,.005,1,1.5,2|-.010444,-.065070|.955499|.7353,.7728,.7854,.7827|.000037643|.000013551|
+|40,.01,1,1.5,0|.120000,.467251|.467251|all <2e-18 absolute|1.05e-12|1.96e-14|
+|40,.005,1,2,2|.033502,.178061|1.497691|.7958,.8080,.8159,.8205|.000587669|.000468326|
+|40,.005,1,1.5,2 cadence .05|-.004609,-.021917|.986362|.7518,.7830,.7869,.7767|.000016465|.000077012|
+
+Matched initial A=.16; H=.6813814857253776 for seed 1 at both truncations and steps, H=.6745443811060671 for seed 2. Same L=1 domain, not thermodynamic size scaling. Refined seed 1 N40 superficially meets both tail trends, but cut 5.5 falls .876811 -> .697206 between tail quarters, and first quarter energy storage -.052872 vs input 1.016138 exceeds 5%; seed 2 cut 5.5 falls .565965 -> .198598 and global storage remains 35.4% action and 38.4% energy input. Refined N56 seed 1 cut 5.5 .760280 -> .810505, but tail action storage 8.70% and energy storage 6.81% of input fail. Coarse N40 seed 1 may look stationary by tail averages; its first and second quarter action trends .009328 and -.007305 each exceed 5%. Hence no robust two-seed, two-resolution stationary cascade. No log-bin spectral search performed. Time-step refinement improves independent budget strongly without demonstrating long-time trajectory convergence. The cadence-only control is exactly the same trajectory; halving cadence reduces cut mismatch by factor 4.12. Null g=0 all three external sink rates zero (two sinks for each quantity), action and energy stored at input rate; no band transport. More precisely there are two sink channels, four rates across A/E. p=2 control not stationary. Observed flux is physical within the finite Hamiltonian partition, but generic externally driven dispersive waves and finite time/box do not justify a new law. Not a general physical no-go against stationary wave turbulence.
+
+Reproduction: extract the PCT26 Python block immediately above and make the following precise changes (all remaining numerical operations identical). The reported table contains all nine completed configurations. The original PCT26 output format may be retained (input is rates[:,0], sink is rates[:,1:], max absolute residual is max(abs(residual)), initial state v[0]); these are equivalent to the executed output formatting.
+
+~~~python
+# Replace function signature:
+def run(N=40,dt=.01,T=80.,seed=1,p=1.5,g=2.,J=.12,hi=7.,L=1.,cad=.025):
+    # keep PCT26 through F,I definitions; replace RNG/initialization line:
+    rng=np.random.default_rng(seed); c=np.zeros((N,N),complex)
+    for a,b in sorted(zip(x[pump],y[pump])):
+        c[round(a*L)%N,round(b*L)%N]=np.exp(2j*np.pi*rng.random())
+    c*=.4/np.linalg.norm(c)
+    # retain all PCT26 functions and numerical loop; replace stride only:
+    # stride=max(1,round(cad/dt))
+    # optionally include initial=v[0].tolist(), cad=cad in out dict.
+# Replace config list in main:
+configs=[dict(),dict(dt=.005),dict(seed=2),dict(seed=2,dt=.005),
+         dict(N=56),dict(N=56,dt=.005),dict(g=0,T=20),
+         dict(p=2,T=40,dt=.005),dict(N=40,dt=.005,cad=.05)]
+# e.g. python pct27.py 0 (individual runs) through python pct27.py 8.
+~~~
+
+All original finite state and pump action assertions succeeded. Additional stationarity claims are deliberately NOT asserted. Spatial truncation convergence, wider inertial interval and statistical averaging remain unestablished. No new fundamental law, arithmetic spectrum or RH-specific threshold.
+
+Status: RETIRED / SUPERSEDED as an established scale selector for this specific generic forced cascade, not as a physical model of turbulence. P1 OPEN. Manager handoff: PCT26 requested two-seed/time and matched spatial refinement; completed, acceptance failed despite accurate budgets. Stop repeating this cascade experiment absent an independently motivated new constitutive premise. Next distinct task: examine independently generated discrete scale invariance from an actual dynamical resonance instability (not a prescribed log lattice); derive necessary phase-locking conditions and compare against random detuning and ordinary nonlogarithmic controls. Coordinate to avoid duplicating spiral and oscillator-clock lanes. No routine notification, no schedules or protected files changed.
