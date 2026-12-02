@@ -3482,3 +3482,88 @@ print('compete refine',compete(1,.1,'scalar',0,1e-12))
 ~~~
 
 Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for triad resonance geometry and finite normal-form invariants; RETIRED / SUPERSEDED as universal wavelength ratio selector in this specified class. P1 OPEN. Manager handoff: M28 decay competition request executed, no independent arithmetic signature and no user notification. Do not continue generic triad parameter sweeps. Next distinct premise: check whether physical locality and a separately derived conservation constraint restrict *simultaneously resonant closed networks* (rather than single parent branching) to isolated scale ratios, with native dispersion and random/nonlogarithmic controls, only if genuinely distinct from other lanes. No schedule, protected workflow or historical evidence changes. CI and independent audit pending.
+
+
+## PCT29 — 2026-12-02: simultaneous closed quartet networks, independent aspect deformation
+
+Preflight: root AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL, M29 BOARD 84d09393 and PCT28 39f1999b, SC18 tail b5cf0ec0 inspected. M29 expressly requests simultaneous resonant closed networks, not isolated triad retuning. SC18 is prepared difference-frequency mixing; its proposed broadband work is distinct from our exact resonance-graph geometry and row/column invariants. Historical Cathedral queues and all other specialist histories not exhaustively reviewed, no changes to them. Hypothesis: simultaneous exact resonances plus local momentum and energy conservation might select an isolated physical aspect or scale ratio. No zeta, primes, golden pitch, or RH exponent inserted.
+
+Physical model: local defocusing cubic nonlinear Schrödinger wave on a rectangular periodic domain, i ψ_t = -D ∇²ψ + G |ψ|²ψ, D>0, G>0. D has dimensions length²/time, G times density has dimensions 1/time. The Hamiltonian is the spatial integral of D |∇ψ|² + G |ψ|⁴/2; norm, momentum and energy are conserved. Use Fourier coefficients normalized by a fixed mean density and frequency unit D (2π/Lx)², r=Lx/Ly, dimensionless g=G times mean density / frequency unit. Compare r independently at equal g and initial normalized modal occupations/phases (e.g. hold Lx, D, mean density and G fixed). Dimensionless mode frequency w(m,n)=m²+r²n². Galerkin truncate to m,n in {-1,0,1}. This is a physically motivated finite projection, not a full PDE convergence certificate. No forced pump. General p controls w=(m²+r² n²)^(p/2) are fractional dispersion controls, not all local differential operators; random frequency perturbation is a phenomenological diagonal detuning control, not a native local medium.
+
+For a-b+c=d, let u=a-b and v=c-b. Exact resonance w_a-w_b+w_c-w_d=-2(u_x v_x+r² u_y v_y)=0. If r² irrational, the integer products vanish separately; the only nontrivial interactions are axis-aligned rectangles, which are exact at *every* r>0. For any finite mode set only finitely many exceptional positive r² can add other rectangles. The construction works for larger integer grids too: simultaneous network closure does not quantize r, since each axis-aligned rectangle survives any independent axis deformation. With irrational r² the averaged quartic Hamiltonian is identical in normalized coordinates, and invariant under independent row/column phases z_mn -> exp(i alpha_m+i beta_n) z_mn. Consequently each row action and column action is conserved; these constraints come from the resonant local interaction, not a prescribed geometric ratio. Linear physical energy is also conserved by exact resonance. The rotating-frame Hamiltonian on slow time τ=g t is H_R=(1/2) sum over resonant a-b+c=d z_a z_b* z_c z_d*, with i dz_d/dτ = sum z_a z_b* z_c. Full projected dynamics keeps every term with phase exp[-i(w_a-w_b+w_c-w_d) τ/g]. Full lab H = sum w |z|² + g/2 sum z_a z_b* z_c z_d* exp[-i delta τ/g], not just kinetic energy. Positive finite defocusing Hamiltonian gives bounded norm and no runaway energy. No assertion of thermal equilibrium, dissipation or asymptotic phase locking.
+
+Executed /tmp/pct29.py with NumPy/SciPy (OPENBLAS_NUM_THREADS=1), exit 0. 361 ordered momentum-conserving terms, including 72 nontrivial axis-rectangle terms (nine geometric rectangles times eight ordered terms). Five generic aspects .73,1.17,1.37,2.03,sqrt(2) each have exactly these 72 terms in this finite box (the last has rational r² but no extra terms on this grid). Square r=1 has 80; p=1.6 or 2.4 have 40 at r=1.37 and 48 at r=1. Random per-mode Gaussian detuning amplitude .15 eliminates all nontrivial exact resonances in the chosen seed; not a statement about near-resonances. 27 resonant integrations across three independent complex-Gaussian normalized initial states. On τ in [0,4], sample every .02; peak half-L1 occupation displacement for the generic networks .2286324665,.2547476893,.3276635267. Max difference across aspects for matched seed below 9.7e-15, row/column drift below 1.38e-13. Square control peak displacements .4089038958,.4150574776,.3329914668; row/column drift .2169023,.0993631,.0564174 (not conservation in square network). Nonquadratic p controls identical to each other on this finite grid, peaks .1070076,.0534088,.3229781. Random detuned exact-resonance control max displacement 2.46e-14. These are deterministic finite-time occupations, not statistical evidence for prime distribution.
+
+Nine full nonaveraged integrations with same seed 1 and g=.08,.025,.008, plus two repeated/refined integrations. Max absolute difference of each modal occupation over the observation grid versus resonant prediction, in descending g:
+- r=.73: .016426149,.005247878,.001630348.
+- r=1.37: .025660628,.008450172,.002666805.
+- r=2.03: .017892583,.005762309,.001865159.
+At smallest g, corresponding row/column drift .003528881,.001953418,.001653903. Maximum absolute norm/momentum/total energy range (largest of individual components, not relative) across all simulations 6.06e-9. Repeated r=1.37,g=.008 at rtol 2e-11 instead of 2e-9 changes max occupation only 8.19e-10 and reduces conservation range from 2.42e-9 to 1.77e-11. A finite-time approximate linear-in-g error is observed, not a rigorous uniform averaging estimate near exceptional aspect ratios. Additional repeated resonant baselines for the full tests were executed as in the code. All final numerical assertions succeeded.
+
+Interpretation: even many locally interacting closed resonant loops plus their extra conservation laws can leave a continuous shape freedom. This rules out the proposed necessity of a universal discrete scale ratio from these constraints alone, in this specified separable quadratic dispersion class. It does not exclude geometry-dependent vertices, evolving domains, dissipation, boundary stress or other dispersions; no logarithmic or arithmetic signal demonstrated. Falsifiable physical prediction: in a weakly interacting rectangular periodic wave simulator with calibrated quadratic dispersion and equal normalized initial Fourier occupations/phases, generic aspect deformations preserve the leading slow-time occupation trajectory and separate marginal actions; a square box activates additional resonant channels. Compare optical or matter-wave Fourier populations at matched g t, not equal lab time if nonlinear frequency varies. Finite g and proximity to an exceptional aspect matter. This is conventional four-wave resonance physics, not a novel fundamental law or an RH proof. The finite nine-mode truncation, prescribed rigid domain, chosen positive coupling and finite time are explicit limitations. No physical apparatus tested.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from itertools import product
+K=np.array(list(product(range(-1,2),repeat=2))); n=len(K); ix={tuple(k):i for i,k in enumerate(K)}
+T=np.array([(a,b,c,ix[tuple(K[a]-K[b]+K[c])]) for a,b,c in product(range(n),repeat=3) if tuple(K[a]-K[b]+K[c]) in ix]); A,B,C,D=T.T
+W=np.eye(n)[D].T
+nontriv=(A!=B)&(C!=B)
+rect=(K[A,0]-K[B,0])*(K[C,0]-K[B,0])==0
+rect &= (K[A,1]-K[B,1])*(K[C,1]-K[B,1])==0
+rng=np.random.default_rng(29)
+ratios=[.73,1.17,1.37,2.03,float(np.sqrt(2))]
+for seed in [1,2,3]:
+    r=np.random.default_rng(seed); z=r.normal(size=n)+1j*r.normal(size=n); z/=np.linalg.norm(z)
+    np.save('/tmp/pct29_z%d.npy'%seed,z)
+def model(r,p=2,random=0):
+    w=(K[:,0]**2+(r*K[:,1])**2)**(p/2)
+    if random: w=w+random*np.random.default_rng(82).normal(size=n)
+    delta=w[A]-w[B]+w[C]-w[D]
+    reson=np.abs(delta)<1e-10
+    return w,delta,reson
+def run(r,p,seed,g=.01,full=False,random=0,tol=2e-9):
+    w,delta,res=model(r,p,random)
+    z0=np.load('/tmp/pct29_z%d.npy'%seed)
+    mask=np.ones(len(T),bool) if full else res
+    a,b,c,d=T[mask].T; det=delta[mask]; nt=len(a)
+    def rhs(t,z):
+        v=z[a]*z[b].conj()*z[c]*np.exp(-1j*det*t/g)
+        return -1j*(np.bincount(d,v.real,minlength=n)+1j*np.bincount(d,v.imag,minlength=n))
+    ts=np.linspace(0,4,201)
+    so=solve_ivp(rhs,(0,4),z0,t_eval=ts,rtol=tol,atol=tol*.01,method='DOP853',max_step=.05 if not full else np.inf)
+    assert so.success
+    z=so.y; N=abs(z)**2
+    e=w@N+g*.5*np.real(np.sum(z[a]*z[b].conj()*z[c]*z[d].conj()*np.exp(-1j*det[:,None]*ts[None,:]/g),axis=0))
+    err=max(np.ptp(N.sum(axis=0)),np.max(np.ptp(K.T@N,axis=1)),np.ptp(e))
+    rows=N.reshape(3,3,-1).sum(axis=1); cols=N.reshape(3,3,-1).sum(axis=0)
+    rowcol=max(np.ptp(rows,axis=1).max(),np.ptp(cols,axis=1).max())
+    transfer=np.max(np.sum(abs(N-N[:,0,None]),axis=0))/2
+    assert err<2e-6,(err,r,p,g,full)
+    return N,(int(np.sum(res&nontriv)),transfer,rowcol,err,so.nfev)
+print('ordered triples',len(T),'axis rectangle nontrivial',sum(rect&nontriv))
+for r in ratios:
+    w,delta,res=model(r); assert np.array_equal(res&nontriv,rect&nontriv)
+    print('generic',r,sum(res&nontriv))
+for p in [1.6,2,2.4]:
+    for r in [1,1.37]:
+        _,_,m=model(r,p); print('graph',p,r,sum(m&nontriv))
+for seed in [1,2,3]:
+    base,bmet=run(ratios[0],2,seed)
+    print('base',seed,bmet)
+    for r in ratios[1:]:
+        N,met=run(r,2,seed); err=np.max(abs(N-base));assert err<1e-9 and met[2]<1e-8
+        print('aspect',seed,r,err,met)
+    for r,p,random in [(1,2,0),(1.37,1.6,0),(1.37,2.4,0),(1.37,2,.15)]:
+        N,met=run(r,p,seed,random=random);print('control',seed,r,p,random,met)
+for r in [.73,1.37,2.03]:
+    base,_=run(r,2,1)
+    for g in [.08,.025,.008]:
+        N,met=run(r,2,1,g,True);print('full',r,g,np.max(abs(N-base)),met)
+x,m=run(1.37,2,1,.008,True,tol=2e-9); y,q=run(1.37,2,1,.008,True,tol=2e-11)
+print('refine',np.max(abs(x-y)),m,q)
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact closed-network deformation and marginal conservation, local simulation certificate executed; RETIRED / SUPERSEDED as a universal shape selector based solely on quadratic resonances in this rigid box. P1 OPEN. Manager handoff: M29 assignment completed; no fundamental discovery or broad falsification, no user notification. Do not repeat isolated resonant graph sweeps. A distinct next physical premise could test finite-bandwidth near-resonant activation with an independently dynamic shape variable and its conjugate stress, only if derived with a conserved total Hamiltonian and distinguishable from manager gauge/shape work; otherwise seek a different observable with independent constraints. No protected files, schedules or prior evidence changed. CI and independent audit pending.
