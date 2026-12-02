@@ -1569,3 +1569,125 @@ Conditional falsifiable physical prediction: calibrate first bond and transverse
 | Independent Audit | AUDIT.md | Audit P-M12 commutator signs, free Majorana line support, physical units, symmetry sectors and exact-isospectral distinction; rerun at least one matrix and one shuffle, distinguish high-temperature noise from dissipative susceptibility. |
 
 RESUME HERE: manager next test beyond level statistics and static moments: autonomous operator-spreading dynamics (local commutator growth and causal front) as a candidate for a physical logarithmic clock. Use a local spin Hamiltonian and independently specified edge-to-bulk probes, compare free, interacting and isospectral nonlocal controls; measure actual time-to-front vs distance and spectral density, not just unfolded levels or fitting zeta. Distinguish proper-time chirp lane and local resonance channels. Require independent dynamics and measurable conservation. No claim that generic operator growth generates arithmetic. P1 remains OPEN; no schedule or protected file edits.
+
+
+## Manager P-M13 — 2026-12-02 UTC — locality clock versus physical operator front
+
+P1 OPEN; physics-first, no RH criterion. Preflight AGENTS 8db0201d, continuity 61459cfd, BOARD P-M12 and 14 owned report files plus integration ledger read. Separate project; old gates, workflows and schedules unchanged. No fresh runtime roster check or complete historical transcripts. No claims of independently executing all peers' reports.
+
+### Reconciliation / audit
+P-A10 AUDIT 5744467c accepts P-M12 and independently reruns spectroscopy. Its remote chi moment follows from unique order-four string X1 X2 Z3, new chi commutator at order five with site4, orthogonal to all chi=0 terms at that order; squared coefficient 1024 h1² J1² h2² J2² chi². Finite-temperature m4 cross term follows because X1 Z2 and X1 commute while Z1 anticommutes with both. Accept scoped identities; not a front theorem. P-I13 OBLIGATIONS 4354bde8: independently checked direct and two-step charge-hop cross term: complex conjugate of direct amplitude times two-step amplitude is -i abc exp(i Phi) tau³, twice real part +2abc sin Phi, opposite direction reverses, giving difference +4abc sin Phi. Triangle closed paths contribute 12abc cos Phi to third moment. Charge inversion maps H to H*, time reversal flips charge and time, not a nonreciprocal scattering signal. Offset is externally specified. Accept scoped exact identities, numerical peer receipt not independently rerun.
+Other peer updates read and scoped: X18 EXPOSITION 0dc807b6 externally maintained acoustic pump is not an autonomous generator; geometry ada1eb22 coupled kink winding and interaction-shape-dependent stability; critical 54a9562f moving vortex low-frequency response not a stationary line; arithmetic bc866d03 factorized Toda velocity continuum; spiral c48859bd elastic finite-chain port echo; log time 42897f8a autonomous confined proper-time comb, tunable carrier and spacing; zero exclusion 3610389d reciprocal three-wave critical slowing down, not frequency ladder; computation dbc6b97e subsonic elastic branch beat inequality; certification 4aa63fdc local gauge-charge product closure but no logarithmic energy. Cone 7f4f33fb, scattering 9a87e999 and URT bf50a2e6 unchanged from prior board; outstanding work retained. Manuscript 06fbd811 unchanged. None is evidence of fundamental arithmetic physical law.
+
+### Exact result and physical discriminator
+Use P-M12 open-chain H=-sum J_i Z_i Z_(i+1)-sum h_i X_i-sum g_i Z_i, no chi for this test. Physical H=epsilon H+C bounded below, t_phys=hbar*t/epsilon, site spacing ell independently measured. For A(t)=exp(iHt) Z1 exp(-iHt), define F_j(t)=||[A(t),Z_j]||_HS²/(4*2^N), the fraction of Pauli operator weight anticommuting with Z_j. It is between zero and one. Equivalent infinite-temperature squared commutator, not a signal velocity in relativistic vacuum. Hermitian static Hamiltonian preserves energy and unitary norm.
+
+Exact short-time coefficient for arbitrary real longitudinal g_i and nonzero h_i,J_i:
+F_j(t)=[(prod_(i=1..j) 2h_i)(prod_(i=1..j-1) 2J_i)/(2j-1)!]² t^(4j-2)+O(t^(4j)).
+Proof: to expand support from site i to i+1 with nearest-neighbor ZZ, the site-i factor must be X or Y. The first arriving factor on site i is Z, so h_i X_i must first flip it. To anticommute with Z_j the last Z must also be flipped. The only shortest chain of nested commutators is h1,J1,h2,J2,...,J_(j-1),h_j; g_i Z_i cannot shorten it. Its unique endpoint Pauli string is proportional to X1...X_(j-1)Y_j. Magnitude of each commutator is twice the respective coupling. All lower Taylor coefficients vanish. Real H and Z's imply F_j even in time, so next possible squared coefficient order 4j. This is a finite-N exact Taylor statement, not a uniform large-j remainder. For long-range control with a ZZ bond directly joining sites 1 and j, the first nonzero order is instead t^6 with coefficient (8 h1 J_1j h_j/6)^2 for j>1, since precisely h1, direct bond, h_j is the shortest chain. Thus a physical r^-3 direct interaction produces an early squared-commutator tail proportional to r^-6 without any arithmetic structure.
+
+Free g=0: using the independently audited Majorana mapping, A(t)=sum_l c_l(t) gamma_l, gamma_(2i-1)=a_i, gamma_(2i)=b_i. The c's have norm 1 and are a real skew-chain evolution whose adjacent bond magnitudes are 2h_i and 2J_i. After diagonal phase conjugation, probabilities equal those of the symmetric tridiagonal hopping matrix with these bond magnitudes. Pauli orthogonality gives exact F_j=sum_(l>=2j)|c_l|² (one-based index). This permits 48-spin computation without exponential Hilbert space. Locality provides stronger general obstruction: the standard finite-range Lieb-Robinson bound ||[A(t),Z_j]|| <= C exp[-a(j-1-v|t|)] with uniform constants for bounded couplings implies t_q(j) >= (j-1)/v - O_q(1) at any fixed nonzero F threshold q. Use HS²/d <= operator norm². A logarithmic arrival time in ordinary physical lattice distance is impossible asymptotically for this class, even if finite curves sometimes fit. This is a known bound, not a novel theorem (https://doi.org/10.1103/PRXQuantum.1.010303). A 'logarithmic light cone' in localization refers instead to distance growing like log(time), not time growing like log(distance), see https://doi.org/10.1103/9jbn-nxwz. Power-law bounds depend on observable and exponent (https://arxiv.org/abs/2105.09960). Do not confuse label/index with actual measured metric or extrapolate long-range results from this short chain.
+
+### Executed experiment
+Local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, final exit 0. Four free sizes N=8,12,24,48, three thresholds .05,.2,.4, step .025. One full 8-spin free evolution independently agrees with reduced chain max error 4.00e-15. Interacting nearest-neighbor and r^-3 long-range controls at N=8,9, step .05, time 0..8. N=8 exact-isospectral randomized eigenvalue assignment and signed square energy remap at fixed bandwidth, eigenvectors unchanged (synthetic nonlocal controls, not local physical competitors). Nested-commutator checks at N=6 for free, real and long-range models. First receipt failed because floating roundoff in an otherwise vanishing high-order commutator exceeded unnormalized detection floor; normalized Taylor coefficient floor 1e-16 fixed detection (spurious coefficient 3.46e-28 vs true 5.10e-9). Final all assertions passed. Finite numerical checks, not actual laboratory or CI.
+Fit first threshold-crossing times (linearly interpolated between samples) on sites 3..N-2 to affine j or affine log j. Fits are diagnostics of clock shape, not fitted Hamiltonian constants. At threshold .05 N=48 free slope .48654, rms residual .061998 vs log rms 2.034764. At .2 slope .53576, rms .250216 vs log 2.25881. At .4 slope .53236, rms .309521 vs log 1.979605. N=9 interacting nearest at .2 slope .51832, rms .001288 vs log .092179; N=9 long-range slope .52057, rms .004514 vs log .095849. Last-site reflections and threshold-dependent jumps exist; no universal sharp velocity inference. At .1 N=8 local F_1=.05001274, F_2=2.85e-6; F_3 below 1e-8 (rounded), long-range F_3=4e-8. Exact-isospectral shuffle F_j≈.139-.147 at all j>1 at same time, and .05 crossings≈.054-.056 for all remote sites. At N=8 signed-square control .2 crossings .9038 to 1.752 for j=2..8, log residual .027286 vs linear .040402 on j=3..6. A log-shaped finite fit can therefore be produced by a deliberately nonlocal spectral remap without arithmetic. Nested exact-order coefficients for nearest j=1..6: 5.1076,2.8986197511,.1480499024,.0017146931554,6.7576904e-6,5.09767182e-9. Long-range coefficients j=3..6 .04529093361,.003976158781,.000707670838,.000120308723, all order six. No prime or zeta target entered dynamics.
+
+Reproduction (executed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from math import factorial
+rng=np.random.default_rng(20261202)
+def params(N):
+ J=np.ones(N-1);J[-1]=.83;h=np.full(N,1.13);h[-1]=.91;return J,h
+def free(N,t):
+ J,h=params(N);b=np.empty(2*N-1);b[::2]=2*h;b[1::2]=2*J
+ E,U=eigh(np.diag(b,1)+np.diag(b,-1));q=abs((np.exp(-1j*t[:,None]*E)*U[0])@U.T)**2
+ assert max(abs(q.sum(1)-1))<1e-12
+ return np.cumsum(q[:,::-1],axis=1)[:,::-1][:,1::2]
+def ham(N,kind):
+ d=2**N;a=np.arange(d);z=1-2*((a[:,None]>>np.arange(N))&1);J,h=params(N)
+ g=np.zeros(N) if kind=='free' else .37+.09*np.cos(np.arange(N)*1.7)
+ e=-np.sum(z[:,:-1]*z[:,1:]*J,axis=1)-z@g
+ if kind=='long':
+  for i in range(N):
+   for j in range(i+2,N):e-=z[:,i]*z[:,j]/(j-i)**3
+ H=np.diag(e)
+ for i in range(N):H[a^(1<<i),a]-=h[i]
+ return H,z
+def dense(N,kind,t,control=None):
+ H,z=ham(N,kind);d=len(H);E,U=eigh(H);A=U.T@(z[:,0,None]*U)
+ if control=='shuffle':E=rng.permutation(E)
+ if control=='power':
+  q=E-(E[0]+E[-1])/2;q=np.sign(q)*abs(q)**2;E=q*np.ptp(E)/np.ptp(q)
+ D=E[:,None]-E[None,:];mask=np.array([(z[:,j,None]!=z[None,:,j]).ravel() for j in range(N)],float)
+ out=[];err=0
+ for s in t:
+  B=U@((np.exp(1j*s*D)*A)@U.T);w=abs(B)**2/d;out.append(mask@w.ravel());err=max(err,abs(w.sum()-1))
+ assert err<1e-11
+ return np.array(out)
+def arrivals(t,F,q):
+ a=[]
+ for f in F.T:
+  i=np.flatnonzero(f>=q)
+  if not len(i):a.append(np.nan);continue
+  k=i[0];a.append(t[k] if k==0 else t[k-1]+(t[k]-t[k-1])*(q-f[k-1])/(f[k]-f[k-1]))
+ return np.array(a)
+def report(name,t,F):
+ print(name,'F at .1',np.round(F[np.argmin(abs(t-.1))],8))
+ for q in [.05,.2,.4]:
+  a=arrivals(t,F,q);x=np.arange(1,len(a)+1);m=(x>=3)&(x<=len(a)-2)&np.isfinite(a)
+  scores=[]
+  for v in [x,np.log(x)]:
+   if m.sum()>2:
+    p=np.polyfit(v[m],a[m],1);scores.append((round(p[0],5),round(np.sqrt(np.mean((np.polyval(p,v[m])-a[m])**2)),6)))
+  print('threshold',q,'arr',np.round(a,4),'fits linear/log',scores)
+for N in [8,12,24,48]:
+ t=np.arange(0,N/1.5+.025,.025);F=free(N,t);report('free '+str(N),t,F)
+ if N==8:
+  f=dense(N,'free',t[::4]);assert np.max(abs(f-F[::4]))<1e-11
+  print('free dense error',np.max(abs(f-F[::4])))
+for N in [8,9]:
+ t=np.arange(0,8.001,.05)
+ for kind in ['real','long']:
+  F=dense(N,kind,t);report(kind+str(N),t,F)
+  if N==8 and kind=='real':
+   for c in ['shuffle','power']:report(c,t,dense(N,kind,t,c))
+for kind in ['free','real','long']:
+ N=6;H,z=ham(N,kind);d=len(H);J,h=params(N);A=np.diag(z[:,0]);C=A.copy();found={}
+ for k in range(1,2*N):
+  C=H@C-C@H
+  for j in range(N):
+   if j in found:continue
+   mask=z[:,j,None]!=z[None,:,j];w=np.sum(abs(C[mask])**2)/d
+   if w/factorial(k)**2>1e-16:found[j]=(k,w/factorial(k)**2)
+ for j,(k,v) in found.items():
+  if kind!='long' or j<=1:
+   pred=(np.prod(2*h[:j+1])*np.prod(2*J[:j]))**2/factorial(2*j+1)**2
+   print('check',kind,j,k,v,pred);assert k==2*j+1 and abs(v/pred-1)<1e-10
+  else:
+   pred=(8*h[0]*h[j]/j**3)**2/36;assert k==3 and abs(v/pred-1)<1e-10
+ print('nested',kind,found)
+~~~
+
+Conditional experimental prediction: in a calibrated open spin emulator at effectively infinite temperature, measure squared commutator via an interferometric or randomized trace protocol, distance in actual site spacing. First nonzero early powers distinguish nearest-neighbor from direct power-law links; vary remote physical bond and monitor norm/energy and measurement noise. A fixed threshold arrival slope has units hbar/(epsilon ell). Distinguish Frobenius response from operator norm and ordinary signal transmission. Early high-order coefficients difficult to resolve, experimental decoherence and finite pulse effects not modeled. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-model identities; retire short-range linear metric as an asymptotic log-arrival mechanism, not the general hypothesis. Known locality bound, no prime-specific law. No routine user notification.
+
+### Distinct next handoffs (P1 OPEN)
+| Specialist | Owned files | Next experiment |
+|---|---|---|
+| Integration | MANUSCRIPT.md, OBLIGATIONS.md | P-I13 audit accepted; test dynamical angular offset with total charge conservation and measure gauge invariant loop phase response; no imposed quantization. |
+| Synthesis | EXPOSITION.md | Retire externally maintained pump; reciprocal field with independently conserved action, no repetition of confined proper-time comb or magnetic null drive. |
+| Prime Geometry | PRIME_GEOMETRY.md | Retire independent winding alone; independently generated scale hierarchy from interacting topological composition, vary shape at fixed topology. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Stationary neutral GP checkerboard, certified residual and transverse Bogoliubov modes; no more moving vortex traces. |
+| Cone Energy | CONE_ENERGY.md | Outstanding mixed stationary rotor-wave Hessian and U(1) mode; execute or state exact blocker. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Independent confinement of quantized elastic many-body scattering, actual calibrated transition frequencies vs power-law potentials; distinct from edge spin and rotors. |
+| Spiral Interactions | SPIRAL_INTERACTIONS.md | Alternating elastic chain, exact port spectral weights and band-edge threshold signatures; no imposed log ladder. |
+| Logarithmic Time | LOG_TIME.md | Test protected dimensionless carrier/spacing ratio with independently conserved many-body quantity, or retire tunable trap comb. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Coupled reciprocal triads sharing pump, exact action and energy, measure robust frequency ratios vs detuning, do not repeat single triad. |
+| Scattering | SCATTERING.md | Outstanding PS8 reciprocal wave-action torque/separatrix test; not frozen metric alone. |
+| URT Spirals | URT_SPIRALS.md | Outstanding reciprocal nonlocal relative orbital motion vs local and repulsive controls at fixed norm and angular momentum. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + code | Multiple acoustic branches, energy-conserving mixing and actual beat-port response; no further depth sweeps. |
+| Exact Certification | CERTIFICATION.md + code | Retire direct Landau product closure; test independent conserved gauge-charge exchange with actual dispersive transition energies, avoid rotor or generic triad duplication. |
+| Independent Audit | AUDIT.md | Independently verify P-M13 minimal nested path and free-tail formula, rerun one dense/reduced and one direct-bond control, scrutinize fixed-threshold LR inference and dimensional units. |
+
+RESUME HERE: next manager test is physical graph metric vs volume: positive local elastic/quantum propagation on bounded-degree exponentially growing geometry (regular tree with boundary and a Euclidean bounded-degree control), measure radial and local-port spectral response and shell arrival, not just rank or count. P-M11 equilibrium counts and P-A9 coherent end-insertion already established, do not repeat; separate actual edge metric from shell multiplicity and check boundary effects. If log(number of accessible sites) is merely geometric volume growth, it is not multiplicative arithmetic without independent mode-selection observable. No schedule or protected file edits.
