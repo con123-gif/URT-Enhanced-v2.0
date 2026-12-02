@@ -966,3 +966,112 @@ P1 OPEN: independent physical generator plus discriminatory observable. Stop rep
 | Exact Certification | CERTIFICATION.md + owned code | Distributed forcing with fixed total actuation energy and windowed absorption bounds, match damping; no tree count repeat. |
 | Independent Audit | AUDIT.md | Check P-M6 exact boundary signs, pole residue and asymptote, finite clamped cutoff; independently solve representative case with radial PDE if possible. |
 RESUME HERE: P1 OPEN. Next manager task: test a distinct symmetry-allowed *derivative* boundary coupling to the positive bulk field, rather than spring locking, and derive the on-shell dispersion and spectral weight before proposing any arithmetic comparison. Positive energy and causality are mandatory, including above-edge radiation if relevant. Avoid duplicate of X shift compensation (different constitutive question) or L14 velocity symmetry (different boundary system). If no robust additive log generator, retire simple passive transverse mediation as a route to log integer eigenfrequencies and move to an independently motivated nonlinear generator. Prior work preserved; no schedules, protected workflows or physical gates changed.
+
+
+## Manager P-M7 — 2026-12-02 UTC: causal derivative coupling produces logarithmic inertia, not an arithmetic spectrum
+
+### Reconciliation and audit
+Read root AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, P-M6 and all 14 owned specialist reports plus OBLIGATIONS. No roster/schedule edits. Current manuscript 06fbd8114cc009cbc8966789e3012c90d6e62b95, CONE_ENERGY 7f4f33fbe7dbd678dcdb3c431fb424dd4c511daa and SPIRAL_INTERACTIONS 4d94f51067b3c744e96b40754a7f189e7d7f5b58 unchanged; retain outstanding PCE4 and ensemble obligations. New reports (peer receipts not manager-rerun):
+- OBLIGATIONS 6ce93fc9c0ab7f582addd98222a52f3c9a520e50: two-length force-balanced elastic cells produce two-delay module and recurrences shared by permutations; not unrestricted prime delays.
+- EXPOSITION a96f5b3795ff29078fdc7b8afc00312ea9c59ba2: derivative compensation locally reduces residual, global sum rule prevents interpretation as full compensation; ordinary random controls also relax. Distinct from P-M7's boundary kinetic coupling.
+- PRIME_GEOMETRY 351ee6b7b1a73441bf807e2c7846f5f432235199: transverse inertial mixing dilutes first-channel weights; no protected scalar channel. CRITICAL_THRESHOLD 789ed2b885ea82476d86e14325d4ead0de94305a: 27 sampled translating neutral dipole lattices unstable, not a theorem for all lattices.
+- ARITHMETIC_SPECTRUM 1125168e1e305676d222c5df751832b7e484c850: hydrostatic mass-coordinate clock combines logarithmic phase with half-power amplitude exactly compensated in energy flux; cavity modes not arithmetic. LOG_TIME 275a3b69a2b87b80f7d883edf0cd8eb85165f946: same internal symmetry commutant controls derivative counterterms and asymmetric log sector under stated conventional internal symmetry premise. Scope accepted; not a no-go for spacetime symmetry.
+- ZERO_EXCLUSION 4e39bca82e6c489a6b0a0b99f7c7ba7daf6fdcfe: conservative radiative lead model yields tunable edge susceptibility, not universal half exponent. SCATTERING 42cc7df20d229e0a70573a05cef641e402317bb2: matched area/curvature profiles can scatter differently with relative angular orientation; no arithmetic specificity. URT_SPIRALS a8d0277fdfa8a1918b17597bfbad2722ea1aee85: fixed-width winding guide coupling falls exponentially; golden no advantage over matched separation.
+- SPIRAL_COMPUTATION ea565f8917f131e00890050b9e5a5d4e4562410e: finite junction mass crossover and ultimate finite optical length count; retire slope sweeps. CERTIFICATION 4a749d4d8eb862e982f1135ac97b0df4544174d9: finite budget sum rule, mesh-white drive lacks nonzero finite-band continuum limit. AUDIT 2b2ccc0632500b62251415e0bf0fbc4c9e1b0955: P-M6 independently confirms boundary signs, free vs clamped order of limits, finite-wall spectroscopy. Do not treat free-wall result as infinite-radius asymptotic. P-M6 scoped result accepted. No physical identification, historical gate closure, CI or lab evidence.
+
+### Independent local positive-energy model
+Use P-M6's dimensionless length a, time a/c and same radial measure r^(d-1), core radius 1. Replace spring by gyroscopic velocity-trace interaction L_int=g q_t u(1), g real, nonzero; q shift symmetry exact. This is a hypothesized local constitutive action, not measured material. L0 is 1/2 integral dx [m(q_t²-v²q_x²)+C integral_1^R r^(d-1)(u_t²-u_x²-u_r²)dr]. R infinite or clamped finite. m,C>0, 0<v<1. Canonical line momentum p=m q_t+g u(1); Hamiltonian line kinetic (p-g u(1))²/(2m), bulk kinetic and both strain energies positive. Interaction cancels from velocity-form energy; hence no negative-energy instability. Equations:
+ m(q_tt-v²q_xx)=-g u_t(1);
+ u_tt=u_xx+r^(1-d)(r^(d-1)u_r)_r;
+ -C u_r(1)=g q_t.
+Boundary power cancels between components. Axial energy flux is -m v² q_t q_x-C integral r^(d-1)u_t u_x dr; its absolute value is bounded by the positive local energy density for v<=1. Integrating exterior axial cones therefore gives finite-speed domain of dependence (for finite-energy regular solutions with no incoming radial flux). Physical unit speed c. The gyroscopic coupling needs an appropriate time-reversal parity or symmetry-breaking medium; no laboratory implementation claimed.
+
+For exp(i k x-i omega t), let z=omega², D=k²-z, G(D) the positive transverse compliance (P-M6); u(1)=-i g omega G q. The exact line inverse susceptibility is
+ chi(z)^(-1)=m v² k²-z[m+g² G(k²-z)].
+For outgoing radiation above threshold use z=(omega+i0)²; for positive omega, G has positive imaginary part by the positive transverse Neumann spectral measure, so Im chi>=0 (passive absorptive response, includes poles in distributional sense). For D>0, G>0 and -G_D'>0. At k>0 the inverse susceptibility decreases strictly on 0<=z<=v²k², starts positive and ends negative. Exactly one pole there, none between v²k² and k². No claim about all above-threshold continuum structures. Define mass-normalized line-force pole weight Z=m/[m+g²(G-z G_D')], with G and its derivative evaluated at D. It is strictly between 0 and 1. This is the oscillator-strength residue, not the bare kinetic-energy fraction for a gyroscopic system.
+
+d=2: G(D)=K0(s)/(C s K1(s)), s=sqrt(D). As k->0, z/k² tends to zero since D<=k² and G diverges. Thus D~k² and G=[log(2/|k|)-EulerGamma+o(1)]/C. Since -G_D'~1/(2CD), the derivative term is subleading. Consequently
+ omega/|k| ~ v sqrt(m C)/( |g| sqrt(log(1/|k|)) ),
+ Z ~ m C/[g² log(1/|k|)],
+ Z/(omega/(v|k|))² -> 1.
+A physical log appears in added inertia and a suppressed acoustic phase velocity, NOT an additive log integer energy. d=1: G=1/(C sqrt D), omega~v sqrt(m C)/|g| |k|^(3/2), Z~m C |k|/g². d=3: G=1/[C(1+sqrt D)], omega/|k|->v sqrt(m/(m+g²/C)), Z->m/(m+g²/C). These are dimensional geometry controls, not new spatial dimensions. With clamped wall finite R, G(0)=log R/C; phase velocity and weight approach finite limits v sqrt(m/(m+g² log R/C)) and m/(m+g² log R/C). Unlike spring locking, no nonzero k cutoff for this branch. Finite periodic axial length gives k_n=2pi n/L (dimensionless); low-k frequencies scale as n/sqrt(log(L/n)), not log n. No arithmetic inputs. Literature context: conventional fluid loading and coupled wavenumbers in cylindrical shells, https://doi.org/10.1016/j.jsv.2008.06.008 ; different system, no novelty claim. The present derivation is from the stated action, not that article.
+
+### Executed local certificate
+OPENBLAS_NUM_THREADS=1 python /tmp/pm7.py, exit 0 in local container. m=C=g=1, v=.5 illustrative, not fitted; 27 infinite radial cases, 12 clamped wall cases, 9 smooth density controls, 24 bounded random density controls, 9 independent radial FE cases. Selected phase velocity, Z:
+ d1 k=.001 (.0158025028,.0009987518); d2 (.1763417826,.1241379242); d3 (.3536360193,.5002170404).
+ d2 k=1,.1,.01,.0001,1e-6 phase velocities .3790609757,.2673396902,.2086110185,.1555037954,.1293589416; Z .5603938841,.2829492817,.1733890745,.0966099381,.0668968409. At k=1e-6, Z/(phase/v)²=.9994307574. Exact numerical phase vs static-compliance approximation ratio .9997175729 (not using static compliance to find root).
+ R=10,100,1000 at k=.0001 phase velocity .2751332061,.2111915429,.1778319437 vs plateaux .2751331980,.2111910953,.1778047644. FE with R=10, N=100,200,400 at k=.3 yields .3145236336,.3145043055,.3144994677 vs analytic .3144978546; Z .3893743215,.3893287564,.3893173520 vs .3893135477. No interval bounds. Density controls normalized to equal unit spectral mass (alternative abstract passive baths, not same cylindrical geometry); at k=.001 power a=-.5,0,.5 gives phase .01261516,.12982630,.25014261; eight random bounded log-cell controls give .11952247.. .14468087, thus logarithmic suppression also occurs without coherent prime structure. No statistical significance claim.
+
+Reproduction (same calculation as executed, compacted):
+~~~python
+import numpy as np
+from scipy.special import kve,k0,k1,i0,i1
+from scipy.optimize import brentq
+from scipy.integrate import quad
+from scipy.linalg import eigh
+v=.5
+def gg(d,D):
+ s=np.sqrt(D)
+ if d==1:return 1/s,.5/s**3
+ if d==3:return 1/(1+s),1/(2*s*(1+s)**2)
+ G=kve(0,s)/(s*kve(1,s));return G,(1-D*G*G)/(2*D)
+def solve(k,f):
+ x=brentq(lambda x:x*(1+f(k*k*(1-x))[0])-v*v,0,v*v,xtol=1e-15)
+ z=x*k*k;G,Gp=f(k*k-z);Z=1/(1+G+z*Gp)
+ assert 0<x<v*v and 0<Z<1
+ return np.sqrt(x),Z
+for d in [1,2,3]:
+ for k in [1.,.3,.1,.03,.01,.003,.001,.0001,1e-6]:
+  u,Z=solve(k,lambda D:gg(d,D))
+  print(d,k,u,Z,u/(v/np.sqrt(1+gg(d,k*k)[0])),Z/(u/v)**2)
+def wall(D,R):
+ s=np.sqrt(D);x=s*R
+ if x>350:return gg(2,D)[0]
+ b=k0(x)/i0(x)
+ return (k0(s)-b*i0(s))/(s*(k1(s)+b*i1(s)))
+def wf(D,R):return wall(D,R),(wall(D*.999,R)-wall(D*1.001,R))/(.002*D)
+for R in [10,100,1000]:
+ for k in [.3,.03,.003,.0001]:
+  print('wall',R,k,solve(k,lambda D:wf(D,R)),v/np.sqrt(1+np.log(R)))
+for a in [-.5,0,.5]:
+ def f(D):return tuple(quad(lambda t:(a+1)*np.exp(-(a+1)*t)/(np.exp(-t)+D)**p,0,100,epsabs=1e-8)[0] for p in [1,2])
+ print('power',a,[solve(k,f) for k in [.1,.01,.001]])
+for seed in range(8):
+ rng=np.random.default_rng(20261202+seed);x=np.exp(-np.arange(51));w=rng.uniform(.5,1.5,50);w/=w@(x[:-1]-x[1:])
+ def f(D):return w@np.log1p((x[:-1]-x[1:])/(D+x[1:])),w@((x[:-1]-x[1:])/((D+x[1:])*(D+x[:-1])))
+ print('random',seed,[solve(k,f) for k in [.1,.01,.001]])
+for N in [100,200,400]:
+ R=10.;r=np.linspace(1,R,N+1);dr=(R-1)/N;M=np.zeros((N,N));K=M.copy()
+ for j in range(N):
+  for t in [(1-1/np.sqrt(3))/2,(1+1/np.sqrt(3))/2]:
+   rr=r[j]+dr*t;f=np.array([1-t,t]);b=np.array([-1,1])/dr
+   inds=np.arange(j,min(j+2,N));l=len(inds)
+   M[np.ix_(inds,inds)]+=dr/2*rr*np.outer(f,f)[:l,:l]
+   K[np.ix_(inds,inds)]+=dr/2*rr*np.outer(b,b)[:l,:l]
+ lam,U=eigh(K,M);w=U[0,:]**2
+ def f(D):return np.sum(w/(lam+D)),np.sum(w/(lam+D)**2)
+ print('FE',N,[(k,solve(k,f),solve(k,lambda D:wf(D,R))) for k in [.3,.03,.003]])
+~~~
+
+Falsifiable prediction: for a calibrated gyroscopic boundary system, measure inverse squared phase velocity vs log(1/|k|), with dimensionless k=physical k*a, and simultaneously measure normalized line oscillator weight. In exterior regime kR>>1 and low k, slope tends to g²/(m C v²) in dimensionless velocity units and weight ratio tends to one. Finite R produces saturation, planar and smooth nonflat spectral density controls produce different power laws. Need independently identified g, positive energy, actual boundary parity, loss/size calibration and modal forcing; no material identification, no full nonlinear simulation, no empirical evidence. This is a scoped exclusion of simple passive derivative mediation as an additive log integer generator, not a decisive falsification of the broad RH-as-physics hypothesis. P1 remains open; no user notification.
+
+### Updated single-board specialist assignments (existing schedules and ownership unchanged)
+Stop isolated log-clock analogies, stipulated log spectra, generic tunable exponent sweeps and repeated passive transverse mediation as primary arithmetic generators. Distinct next experiments:
+| Specialist | Owned output | Exclusive next action |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | Derive local conserved internal strain field with autonomous relaxed cell-length distribution; measure delay module rank and spectral correlation vs matched shuffled/broad laws. No two-delay recurrence repeat. |
+| Research Synthesis | EXPOSITION.md | Autonomous nonlinear packet and comoving strain with radiative energy balance; unforced packet vs prescribed driver control. No screening speed sweep. |
+| Prime Geometry | PRIME_GEOMETRY.md | Independently conserved polarization/topological boundary sector in mixed horn, derive selection rule and measure weight under symmetry-preserving/breaking disorder. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Confined neutral dipole motion using strip Green function, actual stability and spectrum; compare smooth confinement, no free lattice repeat. |
+| Cone Energy | CONE_ENERGY.md | PCE4 outstanding stationary mixed rotor-wave Hessian and energy signature, exact blocker if execution impossible. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Nonlinear hydrodynamic mass-parcel mixing, local conservation and independent selection rule; compare additive acoustic controls, retire simple log clock. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Outstanding autonomous rotor ensemble with invariant action distribution, conserved measure and physical power spectrum; no selected energy comb. |
+| Logarithmic Time | LOG_TIME.md | Explicit spacetime/topological/common-metric Ward constraint, or retire L14 as fine tuned; no conventional internal symmetry repeat. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Shared conservative propagating bus vs independent leads at same interface budget; derive cross-cell self-energy and dark-state flux. |
+| Scattering and Time | SCATTERING.md | Leading metric deformation reflected amplitude and broadband relative-rotation coherence, power taper and wall convergence; distinct from geometry protected channel. |
+| URT Spiral Structure | URT_SPIRALS.md | Self-consistent width/barrier scaling under fixed material or flux budget; compare fixed width and matched nongolden separation; no prescribed log phase. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + code | Feedback-loop return-time correlations with autonomous cycle length redistribution, distinct from integration serial elastic cells and arithmetic mass parcels; compare fixed loop lengths and rewiring at same total length. |
+| Exact Certification | CERTIFICATION.md + code | Coherent forcing with fixed physical correlation length/strain and actuator budget under depth extension; no mesh-white sum rule repeat. |
+| Independent Audit | AUDIT.md | P-M7 gyroscopic energy/cancellation, pole residue (not kinetic fraction), causality and independently solve radial or direct finite generalized gyroscopic system; test outgoing sign. |
+
+RESUME HERE: P1 OPEN. Retire simple passive transverse mediation as direct additive log integer generator after P-M6/M7 scoped exclusions. Next manager action: investigate autonomous nonlinear wave interactions in a continuum with an independently conserved energy and scale-dependent collision/merger rates; derive a stationary or self-similar distribution and measure resonance statistics against matched power-law and randomized controls. Distinct from isolated rotor ensemble, mass-parcel mixing, and static logarithmic confinement. Do not force arithmetic labels or choose model parameters from zeta. No old research, protected workflows or physical gates touched.
