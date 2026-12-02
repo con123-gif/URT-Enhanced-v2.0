@@ -1,0 +1,77 @@
+[0] Q168 (runs Q167, Q166, Q165) and Q169 certificates executed unmodified; all assertions passed (173 s). Q169 A: chi2(LTw||q) <= (19/20) chi2(Lw||q) for all beta in [0, 8]
+[1] phi = h/t^2 table: 3486 grid points on [-1, 10], rigorous enclosures, monotone-consistent
+[2] THEOREM (beta = 0, every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_0. Boxes {'boxes': 418121, 'neg': 206634, 'def': 1, 'chi2': 0, 'outside': 2426, 'maxdepth': 44} in 71 s (Q170 C needed 2.74M boxes / 1002 s on CI)
+[3] THEOREM (every real beta in [1, 33/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 83205, 'neg': 39749, 'def': 1, 'chi2': 1379, 'outside': 474, 'maxdepth': 38} in 16 s
+[3] THEOREM (every real beta in [3, 97/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 111619, 'neg': 53629, 'def': 1, 'chi2': 669, 'outside': 1511, 'maxdepth': 54} in 21 s
+    slab [6, 193/32] not certified (branch-and-bound did not finish), 431 s
+    slab [6, 385/64] CERTIFIED: 789369 boxes, 139 s
+    slab [385/64, 193/32] CERTIFIED: 796275 boxes, 139 s
+    slab [193/32, 97/16] not certified (branch-and-bound did not finish), 436 s
+    slab [193/32, 387/64] CERTIFIED: 804513 boxes, 145 s
+    slab [387/64, 97/16] CERTIFIED: 812409 boxes, 143 s
+    slab [97/16, 195/32] not certified (branch-and-bound did not finish), 432 s
+    slab [97/16, 389/64] CERTIFIED: 820085 boxes, 143 s
+    slab [389/64, 195/32] CERTIFIED: 829221 boxes, 145 s
+    slab [195/32, 49/8] not certified (branch-and-bound did not finish), 436 s
+    slab [195/32, 391/64] CERTIFIED: 837861 boxes, 145 s
+    slab [391/64, 49/8] CERTIFIED: 846301 boxes, 148 s
+    slab [49/8, 197/32] not certified (branch-and-bound did not finish), 433 s
+    slab [49/8, 393/64] CERTIFIED: 854015 boxes, 152 s
+    slab [393/64, 197/32] CERTIFIED: 862607 boxes, 151 s
+    slab [197/32, 99/16] not certified (branch-and-bound did not finish), 430 s
+    slab [197/32, 395/64] CERTIFIED: 870171 boxes, 153 s
+    slab [395/64, 99/16] CERTIFIED: 878517 boxes, 153 s
+    slab [99/16, 199/32] not certified (branch-and-bound did not finish), 439 s
+    slab [99/16, 397/64] CERTIFIED: 886429 boxes, 157 s
+    slab [397/64, 199/32] CERTIFIED: 894443 boxes, 158 s
+    slab [199/32, 25/4] not certified (branch-and-bound did not finish), 433 s
+    slab [199/32, 399/64] CERTIFIED: 902403 boxes, 158 s
+    slab [399/64, 25/4] CERTIFIED: 911341 boxes, 158 s
+    slab [25/4, 201/32] not certified (branch-and-bound did not finish), 433 s
+    slab [25/4, 401/64] CERTIFIED: 921021 boxes, 164 s
+    slab [401/64, 201/32] CERTIFIED: 930463 boxes, 167 s
+    slab [201/32, 101/16] not certified (branch-and-bound did not finish), 434 s
+    slab [201/32, 403/64] CERTIFIED: 941183 boxes, 164 s
+    slab [403/64, 101/16] CERTIFIED: 949981 boxes, 170 s
+    slab [101/16, 203/32] not certified (branch-and-bound did not finish), 435 s
+    slab [101/16, 405/64] CERTIFIED: 959495 boxes, 167 s
+    slab [405/64, 203/32] CERTIFIED: 968205 boxes, 174 s
+    slab [203/32, 51/8] not certified (branch-and-bound did not finish), 431 s
+    slab [203/32, 407/64] CERTIFIED: 976433 boxes, 171 s
+    slab [407/64, 51/8] CERTIFIED: 985211 boxes, 171 s
+    slab [51/8, 205/32] not certified (branch-and-bound did not finish), 432 s
+    slab [51/8, 409/64] CERTIFIED: 993259 boxes, 173 s
+    slab [409/64, 205/32] CERTIFIED: 1001885 boxes, 174 s
+    slab [205/32, 103/16] not certified (branch-and-bound did not finish), 444 s
+    slab [205/32, 411/64] CERTIFIED: 1011329 boxes, 180 s
+    slab [411/64, 103/16] CERTIFIED: 1022343 boxes, 179 s
+    slab [103/16, 207/32] not certified (branch-and-bound did not finish), 440 s
+    slab [103/16, 413/64] CERTIFIED: 1032533 boxes, 181 s
+    slab [413/64, 207/32] CERTIFIED: 1039487 boxes, 183 s
+    slab [207/32, 13/2] not certified (branch-and-bound did not finish), 435 s
+    slab [207/32, 415/64] CERTIFIED: 1050291 boxes, 187 s
+    slab [415/64, 13/2] CERTIFIED: 1059687 boxes, 183 s
+    slab [13/2, 209/32] not certified (branch-and-bound did not finish), 430 s
+    slab [13/2, 417/64] CERTIFIED: 1069829 boxes, 186 s
+    slab [417/64, 209/32] CERTIFIED: 1080441 boxes, 190 s
+    slab [209/32, 105/16] not certified (branch-and-bound did not finish), 434 s
+    slab [209/32, 419/64] CERTIFIED: 1089483 boxes, 192 s
+    slab [419/64, 105/16] CERTIFIED: 1098805 boxes, 193 s
+    slab [105/16, 211/32] not certified (branch-and-bound did not finish), 432 s
+    slab [105/16, 421/64] CERTIFIED: 1108341 boxes, 195 s
+    slab [421/64, 211/32] CERTIFIED: 1118567 boxes, 196 s
+    slab [211/32, 53/8] not certified (branch-and-bound did not finish), 437 s
+    slab [211/32, 423/64] CERTIFIED: 1128737 boxes, 199 s
+    slab [423/64, 53/8] CERTIFIED: 1138369 boxes, 197 s
+    slab [53/8, 213/32] not certified (branch-and-bound did not finish), 436 s
+    slab [53/8, 425/64] CERTIFIED: 1147055 boxes, 200 s
+    slab [425/64, 213/32] CERTIFIED: 1156653 boxes, 204 s
+    slab [213/32, 107/16] not certified (branch-and-bound did not finish), 433 s
+    slab [213/32, 427/64] CERTIFIED: 1167681 boxes, 206 s
+    slab [427/64, 107/16] CERTIFIED: 1177345 boxes, 208 s
+    slab [107/16, 215/32] not certified (branch-and-bound did not finish), 435 s
+    slab [107/16, 429/64] CERTIFIED: 1186479 boxes, 208 s
+    slab [429/64, 215/32] CERTIFIED: 1197941 boxes, 211 s
+    slab [215/32, 27/4] not certified (branch-and-bound did not finish), 433 s
+    slab [215/32, 431/64] CERTIFIED: 1207403 boxes, 214 s
+    slab [431/64, 27/4] CERTIFIED: 1215457 boxes, 213 s
