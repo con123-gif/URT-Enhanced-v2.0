@@ -4190,3 +4190,550 @@ console.log(JSON.stringify(experiment(),null,2));
 Independent laboratory discriminator: measure the third oscillator's velocity and displacement and the spin quadrature Sz, verify integrated force-times-velocity against its energy, measure complex coherence independently, then reverse both mechanical velocities and conjugate wave amplitudes. Matched-energy preparations are necessary; a reduction in ensemble visibility without the work signature is not evidence of energy transport, and work with an exact echo symmetry is not evidence of irreversibility. No physical experiment or CI rerun claimed.
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact conservation/work identity; short numerical gate accepted, long numerical convergence not established. No substantial discovery notification. Retain as a control against conflating coherence loss, transport and equilibration, and against using energy conservation as a trajectory error certificate. RESUME HERE: retire this generic reversible family instead of accumulating parameter sweeps; if manager identifies physical need, test a genuinely many-mode local reservoir with independent density-of-states and finite-size return-time scaling. No board, schedule, workflow or previous result changes.
+
+
+## X30 — 2026-12-02 UTC: local many-mode reservoir, transport and finite-size energy return
+
+Manager handoff P-M24; synthesis lane only. Read root AGENTS, continuity protocol, current BOARD (P-M24), EXPOSITION X25–29 and selected recent peer notes PA24/PSI22. X29 retired as generic three-mode family, not discarded. No changes to Cathedral gates, earlier work, schedules or workflows. No priority claim.
+
+Hypothesis: a local autonomous reservoir can create apparent relaxation without arithmetic input; a size-dependent return and independently measured flux distinguish transport from phase-only cancellation. Chain of N masses m_i>0 with nearest-neighbour springs k=1, fixed endpoints, spacing a, reference mass m0, time unit sqrt(m0/k). H=sum m_i v_i²/2 + sum k_i(q_i-q_{i-1})²/2, q_0=q_{N+1}=0 (1-based indices). All springs positive except cut midpoint control. Prepare q=0, v_1=1, other velocities zero; m_1=1 and remaining masses normalized to mean 1, fixing total mass and E=1/2. Newton's law m_i qddot_i=k_i(q_{i-1}-q_i)+k_{i+1}(q_{i+1}-q_i) conserves H exactly. Local energy is kinetic plus half each adjacent internal bond and all of fixed-wall bond. Flux through (i,i+1) is J=-k_{i+1}(v_i+v_{i+1})(q_{i+1}-q_i)/2; differentiation gives dE_i/dt=J_{i-1}-J_i, dE_right/dt=J_mid. Thus local transport independently measurable.
+
+Uniform modes: theta_j=pi*j/(N+1), omega_j=2 sin(theta_j/2), v_1(t)=sum_j 2 sin²(theta_j)/(N+1) cos(omega_j t). Infinite-chain DOS per site 2/[pi sqrt(4-omega²)] for 0<omega<2, boundary port weight omega² sqrt(4-omega²)/pi by multiplying DOS by 2 sin²(theta). Both integrate to 1. Finite ordinary frequency band, not an unbounded logarithmic spectrum. Group velocity <=a sqrt(k/m0); continuous-time lattice has tails outside group-velocity cone, no relativistic microcausality asserted. At bottom local density scales as omega²; at upper edge local density vanishes as square root whereas global DOS diverges as inverse square root. Same Hamiltonian, distinct observable exponents. Numerical DOS independently counted by Sturm pivots of mass-weighted tridiagonal stiffness with exact uniform count comparison. Return proxy first |v_1^N-v_1^512|>0.05 at .25 time resolution, only for uniform cases, not exact front or Poincare recurrence. Power-law and random masses alter propagation and spectral measures. Cut control isolates transport at matched initial energy. No primes, zeta or golden ratio input.
+
+Executed JS tool runtime, 20 finite-size/control trajectories, one large reference and five timestep refinements (rerun during checkpoint recovery). Numerical gate accepted, not lab/CI. Velocity Verlet, trapezoidal flux and sampled physical-energy errors, separate convergence and modal comparisons. Uniform return times 67,132.25,267.25; divided by 2(N+1) =1.0152,1.0173,1.0359. Peak transported right-half fraction 93.03–93.63% clean, 32.52–92.00% power-law, 25.36–60.01% random, zero cut. DOS count similarity at low frequency does not imply comparable transport. Max sampled absolute energy discrepancy 1.52e-4; flux balance 9.32e-5; modal trace error 1.98e-3; refinements show fourfold energy error reduction. No nonlinear equilibration, RH proof or physical identification; no independent audit yet.
+
+Full receipt:
+```json
+{
+  "seed0": 13291,
+  "dt": 0.025,
+  "ref": {
+    "err": 0.00014347516756396672,
+    "balance": 0.000010684680346512154
+  },
+  "rows": [
+    {
+      "n": 32,
+      "kind": "uniform",
+      "err": 0.00014347516756396672,
+      "balance": 0.00009314115135189427,
+      "peakRight": 0.46512993800521374,
+      "finalRight": 0.17099825747069836,
+      "returnTime": 67,
+      "returnRatio": 1.0151515151515151,
+      "peakReturn": 0.2866152007398459,
+      "counts": [
+        1,
+        2,
+        4,
+        8,
+        13,
+        19,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "uniform",
+      "err": 0.00014347516756396672,
+      "balance": 0.00008668308019632587,
+      "peakRight": 0.46691318531914494,
+      "finalRight": 0.16378114098231294,
+      "returnTime": 132.25,
+      "returnRatio": 1.0173076923076922,
+      "peakReturn": 0.20841439630752245,
+      "counts": [
+        2,
+        4,
+        8,
+        17,
+        26,
+        38,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 128,
+      "kind": "uniform",
+      "err": 0.00014347516756396672,
+      "balance": 0.00008175898063089715,
+      "peakRight": 0.46816540458717015,
+      "finalRight": 0.15787763122835485,
+      "returnTime": 267.25,
+      "returnRatio": 1.0358527131782946,
+      "peakReturn": 0.1488891752551742,
+      "counts": [
+        4,
+        8,
+        16,
+        33,
+        52,
+        76,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "power",
+      "p": -2,
+      "err": 0.0001511843711140548,
+      "balance": 0.00001950131872932581,
+      "peakRight": 0.1625862433381725,
+      "finalRight": 0.0026895171318447094,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        39,
+        51,
+        59,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "power",
+      "p": -1,
+      "err": 0.00014865347218018243,
+      "balance": 0.00007480449353125529,
+      "peakRight": 0.37651910036420216,
+      "finalRight": 0.17237508623948983,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        38,
+        55,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "power",
+      "p": 1,
+      "err": 0.00013383845013037465,
+      "balance": 0.00007884936705160328,
+      "peakRight": 0.45998734624607573,
+      "finalRight": 0.13804486956176548,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        38,
+        56,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "power",
+      "p": 2,
+      "err": 0.0001220085616656652,
+      "balance": 0.00007789448743239502,
+      "peakRight": 0.4537327086773597,
+      "finalRight": 0.12391717566515907,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        39,
+        52,
+        59,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.0001475083803055277,
+      "balance": 0.000028362286588201613,
+      "peakRight": 0.19544811677430896,
+      "finalRight": 0.10379825199185062,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        38,
+        56,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00013451577142975513,
+      "balance": 0.00004952005419345262,
+      "peakRight": 0.30006434605006693,
+      "finalRight": 0.12036643276256082,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        27,
+        37,
+        55,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00014535499273515828,
+      "balance": 0.000014704299398871079,
+      "peakRight": 0.12680894477230434,
+      "finalRight": 0.05001462327520503,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        17,
+        26,
+        38,
+        54,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00014353244729059522,
+      "balance": 0.00003923617265574886,
+      "peakRight": 0.21484057931967315,
+      "finalRight": 0.12259915159978349,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        38,
+        55,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00014717199674707526,
+      "balance": 0.00002187659301607081,
+      "peakRight": 0.1536201910489846,
+      "finalRight": 0.06404742541731259,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        17,
+        26,
+        38,
+        56,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.0001429911649991622,
+      "balance": 0.000021351606386693645,
+      "peakRight": 0.16742474744080568,
+      "finalRight": 0.08177157332653298,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        17,
+        26,
+        38,
+        54,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00014703871945975777,
+      "balance": 0.00004044013936571611,
+      "peakRight": 0.21366673115602042,
+      "finalRight": 0.14424276987175097,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        38,
+        56,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00014014545194185324,
+      "balance": 0.0000470119253142276,
+      "peakRight": 0.21573383921773956,
+      "finalRight": 0.08015807519988626,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        38,
+        55,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00014813959664894405,
+      "balance": 0.000025558364651318,
+      "peakRight": 0.15225924347891087,
+      "finalRight": 0.09326823649015832,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        38,
+        54,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00013802820038555375,
+      "balance": 0.00003768841998322281,
+      "peakRight": 0.23049360124997764,
+      "finalRight": 0.09779901687586368,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        17,
+        26,
+        38,
+        56,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00013286488478547742,
+      "balance": 0.00004740539133743504,
+      "peakRight": 0.2722564605826171,
+      "finalRight": 0.21103397710566782,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        16,
+        26,
+        38,
+        56,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "random",
+      "err": 0.00014035341251683597,
+      "balance": 0.00003205175305870389,
+      "peakRight": 0.1685053416744863,
+      "finalRight": 0.13277901404574388,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        17,
+        26,
+        38,
+        56,
+        64,
+        64
+      ]
+    },
+    {
+      "n": 64,
+      "kind": "uniform",
+      "cut": true,
+      "err": 0.00014347516756396672,
+      "balance": 0,
+      "peakRight": 0,
+      "finalRight": 0,
+      "returnTime": null,
+      "returnRatio": null,
+      "peakReturn": null,
+      "counts": [
+        2,
+        4,
+        8,
+        18,
+        26,
+        38,
+        64,
+        64,
+        64
+      ]
+    }
+  ],
+  "maxModal": 0.001974422865940753,
+  "maxDos": 0,
+  "refine": [
+    {
+      "kind": "uniform",
+      "n": 32,
+      "p": null,
+      "maxTrace": 0.0005432680118523658,
+      "maxRight": 0.00011746448878446891,
+      "errorRatio": 4.001116108399107
+    },
+    {
+      "kind": "uniform",
+      "n": 64,
+      "p": null,
+      "maxTrace": 0.0010224380407034793,
+      "maxRight": 0.00011880524292423589,
+      "errorRatio": 4.001116108399107
+    },
+    {
+      "kind": "uniform",
+      "n": 128,
+      "p": null,
+      "maxTrace": 0.0014805705785899854,
+      "maxRight": 0.00011889965253447654,
+      "errorRatio": 4.001116108399107
+    },
+    {
+      "kind": "power",
+      "n": 64,
+      "p": 2,
+      "maxTrace": 0.0030238728607970555,
+      "maxRight": 0.0002160120207626015,
+      "errorRatio": 4.0015635665492235
+    },
+    {
+      "kind": "random",
+      "n": 64,
+      "p": null,
+      "maxTrace": 0.004893201324200916,
+      "maxRight": 0.00009178069418611101,
+      "errorRatio": 4.001115880938009
+    }
+  ],
+  "accepted": true
+}
+```
+
+Reproduce with Node.js:
+```js
+function experiment(){
+ const dt=.025; let seed=13291;
+ const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ function mass(n,kind,p=1){let m=Array.from({length:n},(_,i)=>kind==="random"?.65+.7*rnd():kind==="power"?(1+i/(n-1))**p:1);let a=m.slice(1).reduce((x,y)=>x+y,0)/(n-1);return m.map((x,i)=>i?x/a:1)}
+ function run(m,dt,T,cut=false){
+ let n=m.length,mid=Math.floor(n/2),q=new Float64Array(n),v=new Float64Array(n),a=new Float64Array(n);v[0]=1;
+ let k=i=>cut&&i===mid?0:1;
+ function acc(){for(let i=0;i<n;i++)a[i]=(k(i)*((i?q[i-1]:0)-q[i])+k(i+1)*((i<n-1?q[i+1]:0)-q[i]))/m[i]}
+ function obs(){let E=0,R=0;for(let i=0;i<n;i++){let e=.5*m[i]*v[i]**2+(i?.25*k(i)*(q[i]-q[i-1])**2:.5*q[i]**2)+(i<n-1?.25*k(i+1)*(q[i+1]-q[i])**2:.5*q[i]**2);E+=e;if(i>=mid)R+=e}return [E,R]}
+ const flux=()=>-.5*k(mid)*(v[mid-1]+v[mid])*(q[mid]-q[mid-1]);let old=flux(),I=0,err=0,balance=0,peak=0,trace=[1],right=[0],steps=Math.round(T/dt),stride=Math.round(.25/dt);
+ acc();for(let j=1;j<=steps;j++){for(let i=0;i<n;i++){v[i]+=dt*a[i]/2;q[i]+=dt*v[i]}acc();for(let i=0;i<n;i++)v[i]+=dt*a[i]/2;let f=flux();I+=dt*(old+f)/2;old=f;if(j%stride===0){let [E,R]=obs();err=Math.max(err,Math.abs(E-.5));balance=Math.max(balance,Math.abs(R-I));peak=Math.max(peak,R);trace.push(v[0]);right.push(R)}}
+ return {err,balance,peak,trace,right}
+ }
+ const grid=[.1,.2,.4,.8,1.2,1.6,2,2.4,3];
+ function dos(m,cut=false){let n=m.length,mid=Math.floor(n/2),k=i=>cut&&i===mid?0:1;return grid.map(w=>{let prev=1,z=0;for(let i=0;i<n;i++){let d=(k(i)+k(i+1))/m[i]-w*w-(i?k(i)**2/(m[i]*m[i-1])/prev:0);if(Math.abs(d)<1e-13)d=-1e-13;if(d<0)z++;prev=d}return z})}
+ const ref=run(mass(512,"uniform"),dt,320),specs=[...[32,64,128].map(n=>({n,kind:"uniform"})),...[-2,-1,1,2].map(p=>({n:64,kind:"power",p})),...Array.from({length:12},()=>({n:64,kind:"random"})),{n:64,kind:"uniform",cut:true}];let rows=[],maxModal=0,maxDos=0,refine=[];
+ for(let s of specs){let m=mass(s.n,s.kind,s.p),T=2.5*s.n,x=run(m,dt,T,s.cut),counts=dos(m,s.cut),rec=null,peakReturn=null;
+ if(s.kind==="uniform"&&!s.cut){peakReturn=0;for(let i=0;i<x.trace.length;i++){let t=i*.25,delta=Math.abs(x.trace[i]-ref.trace[i]);if(rec===null&&delta>.05)rec=t;peakReturn=Math.max(peakReturn,delta);let u=0;for(let j=1;j<=s.n;j++){let th=Math.PI*j/(s.n+1);u+=2/(s.n+1)*Math.sin(th)**2*Math.cos(2*Math.sin(th/2)*t)}maxModal=Math.max(maxModal,Math.abs(u-x.trace[i]));}let exact=grid.map(w=>Array.from({length:s.n},(_,j)=>2*Math.sin(Math.PI*(j+1)/(2*(s.n+1)))).filter(z=>z<w).length);maxDos=Math.max(maxDos,...exact.map((v,i)=>Math.abs(v-counts[i])))}
+ if((s.kind==="uniform"&&!s.cut)||s.kind==="power"&&s.p===2||s.kind==="random"&&rows.filter(r=>r.kind==="random").length===0){let y=run(m,dt/2,T,s.cut);refine.push({kind:s.kind,n:s.n,p:s.p??null,maxTrace:Math.max(...x.trace.map((z,i)=>Math.abs(z-y.trace[i]))),maxRight:Math.max(...x.right.map((z,i)=>Math.abs(z-y.right[i]))),errorRatio:x.err/y.err})}
+ rows.push({...s,err:x.err,balance:x.balance,peakRight:x.peak,finalRight:x.right.at(-1),returnTime:rec,returnRatio:rec===null?null:rec/(2*(s.n+1)),peakReturn,counts});
+ }
+ let result={seed0:13291,dt,ref:{err:ref.err,balance:ref.balance},rows,maxModal,maxDos,refine};
+ result.accepted=Math.max(...rows.map(x=>x.err))<.0005&&Math.max(...rows.map(x=>x.balance))<.0005&&maxModal<.015&&maxDos===0&&rows.at(-1).peakRight===0&&refine.every(x=>x.maxTrace<.015&&x.maxRight<.01&&x.errorRatio>3.5);
+ return result;
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Laboratory discriminator: calibrated end impulse; measure velocities and bond strains; compare probe signal against integrated midpoint flux and independent mode count; change N at fixed spacing, mass and stiffness, vary mass profile at fixed total mass. Reduced probe signal is not evidence of transport by itself, finite return is not irreversibility. Retain as ordinary local reservoir control; P1 OPEN. RESUME HERE: stop generic parameter sweeps unless manager identifies specific physical need. A nonlinear reservoir test must measure shell-to-shell energy transport and return scaling independently of phase coherence. No substantial discovery notification.
