@@ -1945,3 +1945,48 @@ if __name__=='__main__':
 ### Manager handoff / RESUME HERE
 
 P1 OPEN. Fixed disk necklace has a finite small-population candidate stable sector but an analytically unavoidable high-frequency instability in the large-population ideal point-core limit. Literature already reports necklace equilibrium and instability; novelty of the asymptotic branch coefficient not independently certified. No new fundamental physical law, no decisive broad falsification, no user notification. Recommend retiring the simple stationary necklace as a source of an unlimited stable spectrum. Next distinct lane action: test a compressible positive-energy field with vortical background and intrinsic sound propagation, separating vortex collective modes from sound and using matched no-vortex controls. If no stable compressible background can be independently constructed, report the exact obstruction rather than fitting a spectrum. Preserve earlier work. No physical gate or RH closure.
+
+
+## PCT11 — 2026-12-02 — compressible wave response on neutral vortical backgrounds
+
+P1 OPEN. Manager P-M11 BOARD blob 668701a6dd860b5492a6c7b20cfb7e1e675893a4 assigns compressible positive-energy vortex background versus sound and vortex-free controls. Root AGENTS, RESEARCH_STATE/LOG heads, research/continuity protocols and latest PCT10 read; project AGENTS absent (404). Prior point-vortex PCT10 instability is not transferable to compressible fields. Physical hypothesis: neutral quantized circulation in a compressible fluid may autonomously produce collective frequencies distinct from ordinary sound, with no arithmetic forcing. The following is a finite-time discrimination experiment, not a proof of stability or a new physical law. No RH input.
+
+Use defocusing Gross–Pitaevskii field on a periodic square of side L=32, nondimensional i psi_t = -(1/2) Laplacian psi + g (|psi|^2-1) psi, g>0. In physical units time scale m l0^2/hbar, length l0, density n0 and g = g_phys n0 m l0^2/hbar^2. Conserved mean mass and nonnegative energy density E=<|grad psi|^2/2+g(|psi|^2-1)^2/2>; time and global phase invariance. Translation invariance also conserves momentum in the continuum (not measured). Nonrelativistic dispersive field, not a finite speed relativistic causal model. For homogeneous psi=1, linear density perturbation obeys density_tt = g Laplacian density - (1/4) Laplacian^2 density, giving omega(k)=k sqrt(g+k^2/4), obtained by linearizing the real and imaginary components. Hence independent ordinary acoustic/free-particle branches (linear and quadratic powers), no log spectrum. A density probe cos(k x) with zero initial phase perturbation predicts density(t)=density(0)cos(omega t); this is an independently calibrated null, not a fit. The four-vortex background is prepared from a periodic sin(x)+i sin(y) field, not claimed to be an equilibrium or spontaneously selected arrangement; core amplitude tanh(r sqrt(g)), normalized to unit mass. Random smooth phase control with exactly matched mean energy and mass, flat control for dispersion. Both perturbed and unperturbed trajectories are evolved under identical GP dynamics; difference divided by 1e-4 is a finite-amplitude response estimate. This does not isolate all vortex eigenmodes or prove a linear response limit. A single spatial Fourier probe may miss vortex motions. No claim of universal absence.
+
+Executed local CPU NumPy/SciPy four completed configurations, 24 trajectories total, all per-configuration assertions succeeded. A larger six-configuration batch timed out after fourth config; g=2 and second random seed not completed, no whole-batch PASS. Each row below lists N,dt,g; energy of vortex and random controls (flat zero), independently predicted omega; dominant positive-frequency bin (all 3 controls); fraction of non-DC Hann-windowed real density response power within two bins of predicted omega (flat/vortex/random); max absolute energy drift and mass drift. T=60, mode=3, seed=142.
+- 64,.04,1: E=.03692284, omega=.6140657631, bin=.62664747, fractions .99961489/.99727283/.99910176, energy drift 1.79058524e-5, mass drift 3.8658e-13.
+- 96,.025,1: E=.03692285, omega=.6140657631, bin=.62727308, fractions .99957541/.99721132/.99735242, drift 7.81557641e-6, mass drift 1.09424e-12.
+- 96,.0125,1: E=.03692285, omega=.6140657631, bin=.62779537, fractions .99954181/.99719270/.99733304, drift 1.95291146e-6, mass drift 1.29852e-12.
+- 96,.025,.5: E=.03305682, omega=.4512068500, bin=.41818205, fractions .99874835/.98711863/.99843380, drift 4.03180959e-6, mass drift 1.09190e-12.
+Frequency resolution ~.105 in all cases, so equal bins do NOT imply identical frequencies. Fraction window broad (~.21 either side). Flat time-domain error against analytic solution .00076859/.00029974/.00007437/.00010251; time step halving gives expected roughly fourfold improvement. At all sampled times 0,5,...,60 the backgrounds retained vortex counts 0/4/0 and total winding zero. This is persistence at sampled times, not stationarity or all-time stability. Random field matched initial energy but not vorticity, kinetic/potential partition or spatial correlations. No randomized ensemble yet. No evidence of distinctive arithmetic mode, no prime/zeta statistical test appropriate from one broad spectral peak. Scope: sound-dominated selected mode of these preparations and duration. Physical prediction: in a weakly perturbed condensate at fixed density varying g_phys changes the bulk sound peak as sqrt(g_phys) at small k, while vortices need not shift it beyond the present resolution. Test narrower frequency windows and a vortex-sensitive transverse probe before assigning novel spectra; control density/healing-length dependence separately. Ordinary Bogoliubov dispersion is established physics, no novelty claim.
+
+Reproduction (same four completed configurations; two uncompleted calls omitted; no CI):
+~~~python
+import numpy as np
+from scipy.optimize import brentq
+def run(n=96,dt=.025,T=60,g=1.,mode=3,seed=142):
+    L=32.; dx=L/n; x=np.arange(n)*dx; X,Y=np.meshgrid(x,x,indexing='ij'); k=2*np.pi*np.fft.fftfreq(n,d=dx); K2=k[:,None]**2+k[None,:]**2; q=2*np.pi*mode/L
+    fft=lambda a:np.fft.fft2(a,axes=(-2,-1)); ifft=lambda a:np.fft.ifft2(a,axes=(-2,-1)); norm=lambda a:np.mean(abs(a)**2,axis=(-2,-1)); normalize=lambda a:a/np.sqrt(norm(a))[...,None,None]
+    def energy(a):return .5*np.mean(K2*abs(fft(a))**2,axis=(-2,-1))/n**2+.5*g*np.mean((abs(a)**2-1)**2,axis=(-2,-1))
+    z=np.sin(2*np.pi*(X-.37*dx)/L)+1j*np.sin(2*np.pi*(Y-.41*dx)/L); r=abs(z)*L/(2*np.pi); v=normalize(z/abs(z)*np.tanh(r*np.sqrt(g)))
+    rng=np.random.default_rng(seed); phase=ifft(fft(rng.normal(size=(n,n)))*np.exp(-K2/2)).real; phase/=phase.std()
+    a=brentq(lambda a:energy(np.exp(1j*a*phase))-energy(v),0,3); rand=np.exp(1j*a*phase)
+    def count(a):
+        p=np.angle(a); ax=np.angle(np.exp(1j*(np.roll(p,-1,axis=-2)-p))); ay=np.angle(np.exp(1j*(np.roll(p,-1,axis=-1)-p))); w=np.rint((ax+np.roll(ay,-1,axis=-2)-np.roll(ax,-1,axis=-1)-ay)/(2*np.pi));return int(np.sum(abs(w))),int(np.sum(w))
+    init=np.stack([np.ones_like(v),v,rand]); eps=1e-4; probe=np.cos(q*X); states=np.concatenate([init,normalize(init*(1+eps*probe))]); E0=energy(states); N0=norm(states); phaseK=np.exp(-.5j*dt*K2); stride=4; steps=round(T/dt); records=[]; counts=[]; drift=0.; nd=0.
+    for i in range(steps+1):
+        if i%stride==0:
+            dr=(abs(states[3:])**2-abs(states[:3])**2)/eps; f=fft(dr)/n**2; records.append(f[:,mode,0])
+        if i%round(5/dt)==0:
+            counts.append([count(s) for s in states[:3]]); drift=max(drift,np.max(abs(energy(states)-E0)));nd=max(nd,np.max(abs(norm(states)-N0)))
+        if i==steps:break
+        states*=np.exp(-.5j*dt*g*(abs(states)**2-1)); states=ifft(phaseK*fft(states)); states*=np.exp(-.5j*dt*g*(abs(states)**2-1))
+    arr=np.array(records); w=np.hanning(len(arr)); freqs=2*np.pi*np.fft.rfftfreq(len(arr),d=dt*stride); spec=abs(np.fft.rfft((arr.real-arr.real.mean(axis=0))*w[:,None],axis=0))**2; om=q*np.sqrt(g+q*q/4); idx=np.argmax(spec[1:],axis=0)+1; near=abs(freqs-om)<=2*freqs[1]; fractions=spec[near].sum(axis=0)/spec[1:].sum(axis=0)
+    tt=np.arange(len(arr))*dt*stride; err=np.max(abs(arr[:,0].real-arr[0,0].real*np.cos(om*tt))); print('config',n,dt,T,g,mode,seed,'energy',E0[:3], 'phase_amp',a,'omega',om,'resolution',freqs[1],'peaks',freqs[idx], 'near_fraction',fractions,'flat_response_error',err,'drift',drift,'norm',nd,'counts',counts,flush=True)
+    assert nd<1e-9 and drift<.004 and err<.003 and abs(E0[1]-E0[2])<1e-10 and counts[0]==[(0,0),(4,0),(0,0)]
+    return fractions
+if __name__=='__main__':
+    run(64,.04,60);run(96,.025,60);run(96,.0125,60);run(96,.025,60,g=.5)
+~~~
+
+Manager handoff / RESUME HERE: P1 OPEN. Finite compressible simulations yield no distinctive response in selected longitudinal mode; do not confuse common sound dispersion with arithmetic spectrum. Next targeted experiment: vortex-coordinate displacement response under independent transverse/phase perturbation, with matched sound probe, check perturbation-amplitude convergence and time-window limits; use smaller grids/limited batch for timely reproducibility. No need to rerun point-core necklaces. No routine notification. No physical gate closure. Historical records preserved.
