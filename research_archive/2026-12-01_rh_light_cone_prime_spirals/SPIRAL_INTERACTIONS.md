@@ -2094,3 +2094,76 @@ if __name__=='__main__':
 Physical test: independently calibrate the radial and torsional springs, guide geometry and starting energy; measure local radius, speed, angular displacement and both types of bond current. Test coupled vs disconnected scale transport, relative-radius collapse without velocity locking, and independently predicted log-phase slope and amplitude. Measure damping/actuator work and nonideal guides separately; extrapolation to infinite radius is not lab evidence. No literature priority asserted. Scoped result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 OPEN. It strengthens the generic nonarithmetic countermodel rather than indicating a new fundamental law. No routine notification.
 
 Manager handoff: PSI20 shows that neither infinite common-radius rigidity nor radial synchronization is necessary for the half-amplitude/log-time pair. Positive conservative local scale dynamics supports independent residual mechanical waves, with measured current balance; disconnected and random/power-law cases retain the half-envelope. Retire further expansion-envelope sweeps unless an independent discriminating mechanism emerges. Next, subject to board: investigate a different autonomous mechanism for discrete scale selection (e.g. collision-induced internal wave resonance with independently measured scale transition flux and an explicit non-arithmetic null), not a preassigned logarithmic ladder or another imposed clock. RESUME HERE: consult latest board and avoid duplicate lanes. 
+
+
+## PSI21 — 2026-12-02 — autonomous saddle escape, scale recurrence and reciprocal energy transport
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, board P-M26 (latest fetched section, dynamic scale with measured scale flux), PSI20 owned blob b97549fdad0f61b3079020ad3b52e999b6a1281f, supplied conversation. No dedicated AGENTS (404); unrelated Cathedral records and full historical transcripts not exhaustively recovered. PSI20 retired expansion-envelope sweeps. This experiment instead asks whether a continuously prepared conservative scattering system can generate a *discrete* scale recurrence through an internal oscillator, without any geometric input grid or arithmetic frequencies. General near-separatrix log-periodicity has prior literature: S.S. Abdullaev, Phys. Rev. E 62, 3508 (2000), https://doi.org/10.1103/PhysRevE.62.3508 (abstract checked; driven near-saddle systems, not a claim that the particular reciprocal model below is novel). No claim of literature priority.
+
+### Model and independent prediction
+
+Two unit-mass coordinates x (escape/scale) and y (internal oscillator), momenta u,v. Dimensionless autonomous H = u²/2 - x²/2 + x⁴/4 + [v²+(w²+g x²)y²]/2, w>0,g>=0. H is bounded below by -1/4 (add 1/4 for a nonnegative convention). Use fixed independent length/time/mass units; the coefficient of negative quadratic curvature fixes the escape time unit, g is a stiffness per squared displacement in physical units, w is an independently calibrated angular frequency. No drive, sink, imposed clock, primes, zeta, phi or fitted ratio. Initial x=0,u=e>0,y=A,v=0. Observe first outward crossing x=b=.65, not an asymptotic scattering state. This is a reduced mechanical saddle model, not a field theory. Equations x'=u,u'=x-x³-gxy²,y'=v,v'=-(w²+g x²)y. Define escape energy Ex=u²/2-x²/2+x⁴/4 and internal energy Ey=[v²+(w²+g x²)y²]/2. Then Ex'=-g x u y²=-Ey', and H'=0 identically. This is actual reciprocal transfer, not a receiver phase-only signal. Ey'≥0 along sampled monotone outward trajectories. Integrate W'=g x u y² separately. The unwrapped observable phase theta=arg(y-i v/w), with initial theta=0, obeys theta'=w+g x² cos²(theta)/w. The latter follows by differentiating the argument, and is checked independently against the final complex oscillator phasor.
+
+Exact invariant periodic orbit x=u=0,y=A cos(wt),v=-Aw sin(wt), period P=2pi/w. Its transverse linearized escape equation is x''=(1-gA²cos²(wt))x. For gA²<1 its first-order fundamental matrix over P has determinant one by the trace-zero Wronskian, strictly positive entries, diagonal >1, hence distinct real multipliers m>1,m^-1. Define mu=log(m)/P and r=m^-1. Independently solve this 2x2 periodic linear problem (no finite-amplitude exit data in prediction). For the linear escape dynamics, x(t;e)=e [c_+ f_+(t)+c_- f_-(t)] with Floquet solutions f_±(t+P)=m^±1 f_±(t). The unstable coefficient is nonzero for initial (0,1), since the positive matrix's stable eigenvector has opposite-sign components; the unstable component is positive. Therefore x(t+P;r e)-x(t;e)=e c_- (m^-2-1) f_-(t), and at late fixed positive linear escape level this is O(e²). The linear crossing is monotonic with speed bounded below near the fixed exit (positive coefficient yields u²>=e²+c x²), so its crossing times differ by P+O(e²). This is a genuine discrete recurrence in the continuous *preparation parameter*, not a quantized dynamical spectrum or a set of preferred initial energies. P is the full orbit period; even symmetry y,v -> -y,-v also permits a half-period recurrence for sign-insensitive observables. Do not confuse the chosen full phase period with a unique fundamental scale.
+
+The uncoupled nonlinear limit g=0 gives exact D(e)=int_0^b dx/sqrt(e²+x²-x⁴/2) = log(1/e)+C_b+o(1): subtract the integral with x⁴ term omitted, use dominated convergence for the difference (bounded by Cx near 0). Thus D=-log(DeltaE)/2+C'_b+o(1) for energy excess DeltaE=e²/2 in fixed units; in dimensional variables the coefficient is 1/(2*escape rate). This half coefficient is coordinate conversion, not an RH exponent. For the fully nonlinear reciprocal g>0 model, P recurrence of exit time, phase and integrated work is tested numerically below; no full nonlinear asymptotic theorem is asserted. It would require control of the stable/unstable manifold tracking and crossing away from the periodic orbit.
+
+Discriminator: vary independently the saddle curvature or internal oscillator frequency and measure exit times and transferred energy as a function of continuously prepared initial momentum. For a fixed exit phase, successive preparations have predicted ratio r in the small-e linear limit, ratio r² in excess energy. Any scale universality must survive these variations without retuning. At g=0 the oscillator is a passive timing readout, with exactly zero W; g>0 tests genuine backreaction. In the degenerate control replace escape potential by -x⁴/4+x⁶/6 and set g=0: D(e)=int_0^b dx/sqrt(e²+x⁴/2-x⁶/3). Substitute x=sqrt(e) z, dominate by (1+c z⁴)^-1/2 for fixed b<1 and use dominated convergence on expanding support. Then sqrt(e)D(e) tends to int_0^infty dz/sqrt(1+z⁴/2), a power-law dwell rather than log time. A constant-period phase recurrence cannot imply a fixed nonzero geometric ratio there; successive fixed-phase roots approach ratio 1. The physical mechanism in the quadratic case is hyperbolic growth, not integer multiplication. Generic random positive parameters and a changed barrier exponent are independent controls.
+
+### Executed certificate (local Python/NumPy/SciPy, DOP853, OPENBLAS_NUM_THREADS=1)
+
+Ten independently diagonalized monodromies: uncoupled, four chosen coupled parameter triples, five seeded random triples. Three paired preparations e=1e-2,1e-4,1e-6 for each, plus three tighter paired runs. Four independently phase-targeted roots via brentq on a continuous log-preparation interval, plus three direct nonlinear uncoupled quadrature comparisons. 73 recorded trajectories (additional root-search evaluations not counted). All runs had outward u>0 throughout the sampled interval; max relative drift of unshifted conserved H 1.40354617e-10, max integrated internal energy balance residual 8.09242950e-12, max exit phase-phasor residual 6.17926063e-11. No claim of lab execution, CI or independent manager replay.
+
+Predicted full-phase momentum ratios across the 10 parameter sets: .00186744273,.00237732188,.02860034507,.00031534140,.01202204007,.00497616813,.02221558848,.00055427608,.00889184922,.03003970129. At e=.01 max absolute exit-time recurrence error 1.75664808e-4, max phase error 3.26703401e-4, max work recurrence difference 3.92283696e-6. At e=.0001 max time error 4.58691556e-8, phase error 7.59637757e-8, work difference 1.93270556e-9. At e=1e-6 max time error 1.03010933e-11, phase error 1.24718014e-11, work difference 1.30565003e-12; last digits sensitive to tolerance. The work itself is not negligible or forced equal: e=.0001, (w,g,A)=(1,.6,.5), W=.0252943047294; e=1e-6 at same parameters W=.0053724491567. Uncoupled W=0 exactly. For (1.7,.6,.5), independent exit phase roots theta=2pi*k,k=2,3,4,5 have log e = -6.805906730788234,-10.360240147617333,-13.91457663906276,-17.46891313479219; observed ratios .02860043,.02860035,.02860035 vs independent prediction .028600345073253052. These roots were not chosen on a geometric input grid; the pairing runs deliberately test the predicted shift, while roots are a separate check. Ratio changes strongly with measured w,g,A; no golden or prime-specific scale selection. For comparison phi^-1 and phi^-2 are .618... and .382..., but no fitting or scan to achieve a target.
+
+Flat barrier control e=1e-2,1e-4,1e-6,1e-8: sqrt(e)D(e) = 2.0133156076971757,2.1863673889320783,2.2030340697177686,2.2046943892833775. D(e exp(-2pi))-D(e)=488.2439749244,4881.7611930759,48817.5444405315,488175.4376571482, not constant. Direct quadrature initially emitted roundoff warning at smallest scales; repeated all four with x=sqrt(e)tan(a) substitution without warning, results reproduced above. No reliance on warned result. Direct g=0 quadratic-saddle quadrature versus nonlinear ODE max difference 3.927e-11.
+
+Reproduction (executed operations; omit redundant output formatting; corrected flat control substitution):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,quad
+from scipy.optimize import brentq
+def floq(w,g,A):
+ P=2*np.pi/w
+ def rhs(t,z):
+  return (np.array([[0.,1.],[1-g*A*A*np.cos(w*t)**2,0.]])@z.reshape(2,2)).ravel()
+ z=solve_ivp(rhs,[0,P],np.eye(2).ravel(),rtol=2e-13,atol=2e-15,method='DOP853').y[:,-1].reshape(2,2)
+ assert abs(np.linalg.det(z)-1)<2e-6
+ mu=np.log(max(abs(np.linalg.eigvals(z))))/P
+ return P,mu,np.exp(-P*mu)
+def run(e,w,g,A,b=.65,tol=2e-11):
+ def f(t,z):
+  x,u,y,v,W,theta=z
+  return [u,x-x**3-g*x*y*y,v,-(w*w+g*x*x)*y,g*x*u*y*y,w+g*x*x/w*np.cos(theta)**2]
+ def event(t,z):return z[0]-b
+ event.terminal=True;event.direction=1
+ sol=solve_ivp(f,[0,1000],[0,e,A,0,0,0],events=event,rtol=tol,atol=tol*1e-5,method='DOP853',max_step=.25)
+ assert sol.success and len(sol.t_events[0])==1
+ x,u,y,v,W,theta=sol.y;Ex=u*u/2-x*x/2+x**4/4;Ey=(v*v+(w*w+g*x*x)*y*y)/2;E0=Ex[0]+Ey[0]
+ drift=max(abs((Ex+Ey)/E0-1));bal=max(abs(Ey-Ey[0]-W));assert drift<2e-8 and bal<2e-8 and min(u)>0
+ phaseerr=abs(np.exp(1j*theta[-1])-(y[-1]-1j*v[-1]/w)/abs(y[-1]-1j*v[-1]/w));assert phaseerr<1e-7
+ return np.array([sol.t[-1],theta[-1],W[-1],drift,bal,phaseerr,u[-1]])
+rng=np.random.default_rng(20261202)
+sets=[(1.,0.,.5),(1.,.6,.5),(1.7,.6,.5),(.75,.3,.7),(1.3,.9,.6)]+[(rng.uniform(.8,1.8),rng.uniform(.1,.8),rng.uniform(.3,.7)) for _ in range(5)]
+records=[]
+for i,(w,g,A) in enumerate(sets):
+ P,mu,r=floq(w,g,A);assert 0<r<1
+ for e in [1e-2,1e-4,1e-6]:
+  a=run(e,w,g,A);b=run(e*r,w,g,A);records.extend([a,b]);print(i,w,g,A,e,P,mu,r,b[0]-a[0]-P,b[1]-a[1]-2*np.pi,b[2]-a[2],a[2])
+ if i<3:
+  a=run(1e-6,w,g,A,tol=2e-13);b=run(1e-6*r,w,g,A,tol=2e-13);records.extend([a,b]);print('refine',i,b[0]-a[0]-P,b[1]-a[1]-2*np.pi,b[2]-a[2])
+w,g,A=1.7,.6,.5;P,mu,r=floq(w,g,A);roots=[]
+for k in [2,3,4,5]:
+ def obj(loge):return run(np.exp(loge),w,g,A)[1]-2*np.pi*k
+ le=brentq(obj,-40,-.1,xtol=2e-10);records.append(run(np.exp(le),w,g,A));roots.append(le)
+print('roots',roots,np.exp(np.diff(roots)),r)
+for e in [1e-2,1e-4,1e-6,1e-8]:
+ def D(p):
+  return quad(lambda a:1/np.sqrt(np.cos(a)**4+np.sin(a)**4/2-p*np.sin(a)**6/(3*np.cos(a)**2)),0,np.arctan(.65/np.sqrt(p)),epsabs=1e-11,epsrel=1e-11)[0]/np.sqrt(p)
+ a,b=D(e),D(e*np.exp(-2*np.pi));print('flat',e,a,b,b-a,np.sqrt(e)*a)
+for e in [1e-2,1e-4,1e-6]:
+ a=run(e,1,0,.5);records.append(a);D=quad(lambda x:1/np.sqrt(e*e+x*x-x**4/2),0,.65,epsabs=1e-10,epsrel=1e-11)[0];assert abs(D-a[0])<2e-7;print('quad',e,D,a[0],abs(D-a[0]))
+print(len(records),np.max(np.array(records)[:,3:6],axis=0))
+~~~
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model conservation, uncoupled logarithmic/power-law asymptotic, and transverse linear recurrence; full reciprocal nonlinear recurrence is a reproducible finite numerical result only. P1 OPEN. The phase-selected geometric sequence is a generic saddle residence phenomenon, not autonomous quantization: initial conditions are continuous and no dissipative attractor or prime-labelled states occur. Near-saddle log-periodicity is known, so no substantial discovery notification. Manager handoff: real reciprocal scale flux can coexist with discrete recurrence but neither supplies a universal ratio, and degenerate saddle gives a clean power-law control. Do not pursue further parameter sweeps or promote a new RH law. Next distinct direction if board permits: a physically specified many-channel escape network with multiple independently calibrated unstable rates and a measured joint return/escape distribution, testing whether actual autonomous branching generates more than a sum of ordinary geometric ladders; avoid manager's hyperbolic spectral trace and other lanes. RESUME HERE: read latest board, no arithmetic evidence, no old archive/gate/workflow/schedule changes.
