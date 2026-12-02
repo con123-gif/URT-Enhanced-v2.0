@@ -772,3 +772,84 @@ print('7 PDE runs and 4 inverse-tail controls completed')
 Falsifiable prediction: record spatial intercept and actual arrival difference in the same independently calibrated sine-Gordon collision analogue; measure ell,c,incoming speed and controlled near-zero ensemble power. For smooth f(0)>0, B has exponential survival but A survival proportional to [W(D/2)/D]², and A second moment grows cubically in log(1/v_min). Finite detector distance must exceed turning distance (diverges at small v), finite duration/damping and rare events may impede tests. Simulation only at moderate v; no lab/CI receipt. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped equations; P1 OPEN. No user-facing update.
 
 RESUME HERE: manager may accept P-M8 and this actual-clock power-tail control. Next independent audit of autonomous kink-breather or integrability-breaking scattering: energy, localized spectral content vs wall recurrences and radiated continuum; insist on matched nongolden and no-arithmetic controls. No repetitive normalized threshold or abstract RH criteria.
+
+
+## P-A7 — 2026-12-02 UTC — independent multi-radius energy-flux audit of P-M9
+
+Internal manager handoff, no routine notification. Read AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD.md blob 4dc838a31eb7c98e4e7b644fe98684870863676f (P-M9), continuity protocol, and prior audit P-A6. Previous historical records not altered. P-M9 assigned independent kink formula, breather law, longer collision and outgoing energy accounting. No prime input or fitted physical parameter.
+
+AGREE with the exact baseline. Set U(u)=1-cos u+e(1-cos 2u)/2, e>=0, m=sqrt(1+2e), positive energy and causal flux j=-u_t u_x. The monotone kink K=pi+2 atan(sinh(mx)/m) satisfies K'=2 cosh(mx)/(1+sinh(mx)^2/m^2)>0 and K'^2/2=U(K), by substitution, hence K''=U'(K). Its rest energy is
+    E_k/E0=4 integral_{-1}^1 sqrt(1+2e z^2) dz
+          =4[sqrt(1+2e)+asinh(sqrt(2e))/sqrt(2e)] (e>0),
+with limit 8 at e=0. Moving isolated energy gamma E_k, not exact pair energy at finite separation. For e=0 breather with a=sqrt(1-w^2), q=a sin(wt)/(w cosh(ax)), u=4 atan q, q_tt=-w²q, q_xx=a²(1-2 sech²(ax))q, q_x²=a² tanh²(ax) q² and q_t²=a² sech²(ax)-w²q². Substitution into (1+q²)(q_tt-q_xx)-2q(q_t²-q_x²)+q(1-q²)=0 confirms exact solution. At t=0 only kinetic energy, integral 8a² sech²(ax) dx=16a. Thus E_b²/(16E0)²+(omega ell/c)²=1; no classical discrete internal frequency follows from causality, energy positivity and localization. This is known sine-Gordon physics, not a novel universal law.
+
+NEW independent diagnostic: core loss is not necessarily radiative loss. For fourth-order symmetric lattice stencil c1=4/3,c2=-1/12, define H=h sum_j (w_j²/2+U(u_j)) + sum_{j,l} c_l (u_{j+l}-u_j)²/(2h), including fixed-zero ghost links. Positive total gradient quadratic form on zero-extended sequence (symbol 4 sin²(kh/2)[1+sin²(kh/2)/3]/h²). Split each bond equally between endpoints for local energy; local energies need not be nonnegative because c2<0. Differentiating energy of any core set I gives exact semi-discrete signed net outward flux
+    F_I = -sum_{j in I,k outside I,1<=|k-j|<=2} c_|k-j| (u_k-u_j)(w_k+w_j)/(2h).
+Internal pair terms cancel. Thus E_I(t)+integral_0^t F_I=E_I(0). This is net flux, not an outgoing-only radiative observable. Compare nested radii 10,20,40; shell storage cannot be identified with radiation or trapped local oscillation solely by the radius-10 trace. RK4 and trapezoid flux integration are approximate, not exact energy-preserving time stepping.
+
+Executed local CPU /tmp/pa7.py (fourth-order centered space, classical RK4, h=.1,.05, dt<=.32h). First invocation hit 200 s tool timeout on last case after five completed cases and four kink controls; no result counted for interrupted run. /tmp/pa7b.py, same scheme, vectorized flux, completed longer case and reran last refinement, exit 0. Four static kink energies e=0,.1,.3,.5: 8,8.25918819189391,8.74005497754565,9.182348597570552; 1001 grid first-integral checks each tolerance 1e-12, scalar energy quadrature vs formula tolerance 1e-10. Seven completed field simulations, all asserted total energy drift <2e-5, local flux balance defect <.001 (normalized by initial total E). Actual max drift 2.289e-6, max balance defect 8.133e-6. Fixed wall L>T, initial tails exponentially small; not an exact causal cone for spatial discretization. No CI or laboratory execution.
+
+Results (e,v,h,T; final E_10/E,E_20/E,E_40/E; net outward integrated flux through R=40 / E):
+    exact breather control 0,.55,.1,100: .999999267,.999999946,.999999946; 1.25e-10
+    collision 0,.18,.1,230: 1.54e-13,3.19e-13,.988226016; .011774110
+    collision .5,.24,.1,230: .000184254,.823093015,.992307330; .007692622
+    collision .5,.24,.05,230: .000184639,.833855780,.992308827; .007691173
+    collision .3,.18,.1,230: .642542334,.661388140,.697534839; .302464588
+    collision .3,.18,.05,230: .642134975,.660421078,.697160619; .302839435
+    collision .5,.24,.08,300: .000161862,.000335804,.991158367; .008841617
+For last case at L=325 central field -6.294508216 (near -2pi), no +pi crossings; negative crossings were not recorded. Compatible with outgoing reversed-orientation walls, not a measured wall velocity or decomposition. Over final 20% window at .5,.24,T=230, radius-10 average ~.000191, radius-40 ~.992702 at both resolutions; at T=300 radius-40 average .991639. Over final 20% window at .3,.18,T=230 fine radius-10 average .664604, radius-40 .738240; central peak spacings 8.208,8.64,7.776,8.064,7.92, not an exact stationary spectral line. Control breather energy 13.3626344708 and last detected peak interval 11.35637 (frequency within .004 of .55); one interval is only a finite-window check. The e=.5 case decisively distinguishes disappearance of central oscillation from loss of total local-plus-shell energy over this measured window: >99% still inside R=40, net flux out of R=40 <1%. This is not a proof that shell energy is entirely kink energy or permanently confined, nor a new arithmetic signature. No random potential repetition (P-M9 controls already logged); independent control holds same preparation and changes restoring term, grid, radius and duration.
+
+Reproduction (same algorithm; vectorized flux equivalent to first invocation's per-group sums):
+~~~python
+import numpy as np
+from scipy.signal import find_peaks
+from scipy.integrate import quad
+def run(e,v,h,T=230,L=250,kind='collision'):
+ x=np.linspace(-L,L,round(2*L/h)+1);h=x[1]-x[0];m=np.sqrt(1+2*e);g=1/np.sqrt(1-v*v)
+ def K(z):
+  a=np.sinh(np.clip(m*z,-300,300))/m
+  return np.pi+2*np.arctan(a),2*np.cosh(np.clip(m*z,-300,300))/(1+a*a)
+ if kind=='collision':
+  a,da=K(g*(x+7));b,db=K(g*(x-7));u=a-b;w=-g*v*(da+db)
+ else:
+  a=np.sqrt(1-v*v);u=np.zeros_like(x);w=4*a/np.cosh(np.clip(a*x,-300,300))
+ u[[0,-1]]=0;w[[0,-1]]=0
+ def rhs(u,w):
+  p=np.pad(u,2,mode='edge');f=(-p[4:]+16*p[3:-1]-30*p[2:-2]+16*p[1:-3]-p[:-4])/(12*h*h)-np.sin(u)-e*np.sin(2*u);f[[0,-1]]=0
+  return w,f
+ def ed(u,w):
+  d=h*(.5*w*w+1-np.cos(u)+.5*e*(1-np.cos(2*u)))
+  for j,c in [(1,4/3),(2,-1/12)]:
+   b=c/(4*h)*(u[j:]-u[:-j])**2;d[j:]+=b;d[:-j]+=b
+  return d
+ def Etot(u,w):return ed(u,w).sum()-(u[1]**2+u[-2]**2)/(24*h)
+ masks=[abs(x)<R for R in (10,20,40)];cross=[]
+ for mask in masks:
+  groups=[]
+  for j,c in [(1,4/3),(2,-1/12)]:
+   ix=np.flatnonzero(mask[:-j]!=mask[j:]);sg=mask[ix].astype(float)*2-1;groups.append((ix,ix+j,c*sg/(2*h)))
+  cross.append(groups)
+ A=np.array([np.concatenate([a for a,b,c in groups]) for groups in cross]);B=np.array([np.concatenate([b for a,b,c in groups]) for groups in cross]);C=np.array([np.concatenate([c for a,b,c in groups]) for groups in cross])
+ def flux(u,w):return -np.sum(C*(u[B]-u[A])*(w[A]+w[B]),axis=1)
+ E0=Etot(u,w);start=np.array([ed(u,w)[mask].sum() for mask in masks]);integral=np.zeros(3);prev=flux(u,w);n=int(np.ceil(T/(.32*h)));dt=T/n;dr=0;balance=0;ts=[];ys=[];fr=[];fluxhist=[]
+ for i in range(n+1):
+  if i%max(1,round(.15/dt))==0 or i==n:
+   d=ed(u,w);cores=np.array([d[mask].sum() for mask in masks]);dr=max(dr,abs(Etot(u,w)/E0-1));balance=max(balance,max(abs(cores-start+integral))/E0);ts.append(i*dt);ys.append(u[len(u)//2]);fr.append(cores/E0);fluxhist.append(integral/E0)
+  if i==n:break
+  a,b=rhs(u,w);c,d=rhs(u+dt*a/2,w+dt*b/2);f,g1=rhs(u+dt*c/2,w+dt*d/2);j,k=rhs(u+dt*f,w+dt*g1)
+  u+=dt*(a+2*c+2*f+j)/6;w+=dt*(b+2*d+2*g1+k)/6
+  new=flux(u,w);integral+=dt*(new+prev)/2;prev=new
+ ts=np.array(ts);fr=np.array(fr);ys=np.array(ys);fluxhist=np.array(fluxhist);late=ts>.8*T;pp=np.diff(ts[late][find_peaks(ys[late],prominence=.12)[0]])
+ print('RESULT',kind,e,v,h,T,L,'E0',E0,'core final',fr[-1].tolist(),'core late',fr[late].mean(axis=0).tolist(),'flux net',fluxhist[-1].tolist(),'drift',dr,'balance',balance,'periods',pp.tolist(),flush=True)
+ assert dr<2e-5 and balance<.001
+ if kind=='breather':assert abs(E0-16*np.sqrt(1-v*v))<1e-6 and abs(2*np.pi/pp.mean()-v)<.004
+ ix=np.flatnonzero((u[:-1]-np.pi)*(u[1:]-np.pi)<0);print('FINAL pi crossings',(x[ix]+h*(np.pi-u[ix])/(u[ix+1]-u[ix])).tolist(),'central',u[len(u)//2],flush=True)
+for e in [0,.1,.3,.5]:
+ m=np.sqrt(1+2*e);z=np.linspace(-5,5,1001);a=np.sinh(m*z)/m;K=np.pi+2*np.arctan(a);der=2*np.cosh(m*z)/(1+a*a);U=1-np.cos(K)+e/2*(1-np.cos(2*K));assert max(abs(.5*der**2-U))<1e-12
+ E=quad(lambda u:np.sqrt(2*(1-np.cos(u)+e/2*(1-np.cos(2*u)))),0,2*np.pi)[0];formula=8 if e==0 else 4*(np.sqrt(1+2*e)+np.arcsinh(np.sqrt(2*e))/np.sqrt(2*e));assert abs(E-formula)<1e-10;print('KINK',e,E)
+for args in [(0,.55,.10,100,125,'breather'),(0,.18,.10,230,250),(.5,.24,.10,230,250),(.5,.24,.05,230,250),(.3,.18,.10,230,250),(.5,.24,.08,300,325),(.3,.18,.05,230,250)]:run(*args)
+~~~
+
+Physical discriminator: in an independently calibrated long double-sine-Gordon transmission line record both signed topological wall trajectories and energy crossing nested detectors (x_phys=ell R, t_phys=ell T/c, energy E0). The distinction between shell energy and outgoing radiation requires field/gradient/velocity data, not a central spectrum alone. At the model parameters e=.5,v=.24 the observed core decay is dominated by transfer into shell 10<|x|<40 over the tested interval, while e=.3,v=.18 still has appreciable central energy; energy-normalized comparison and matched boundary conditions necessary. No empirical material identification, infinite-time stability proof or arbitrary parameter-to-zeta mapping. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identities; P1 OPEN. AGREE with retirement of direct classical soliton hierarchy as a primary generator; no broader physical no-go. No routine notification.
+
+RESUME HERE: manager may integrate the nested flux control into P-M9; next independently audit the quantized internal collective-coordinate model's physical action scale and continuum mode projection, including comparison to smooth and randomized potentials, without inputting arithmetic frequencies. No protected files, prior research or schedules changed.
