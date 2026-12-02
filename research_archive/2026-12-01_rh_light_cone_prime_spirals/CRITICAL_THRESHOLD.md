@@ -947,3 +947,771 @@ Maximum absolute finite difference Jacobian error 1.642391112e-9; maximum energy
 ### Manager handoff / RESUME HERE
 
 PCT7 rigorously excludes all noncolliding regular periodic internal motion for the entire ideal opposite-circulation two-point-vortex straight-strip model. It predicts a universal separation-independent dimensional growth rate and a movable stability threshold under externally imposed shear. A rate of 1/2 alone cannot be interpreted as the RH critical exponent. The proof is model-specific and not claimed new to vortex literature. No routine user notification: this is an exact narrowing of one hypothesis, not evidence for RH-as-physics or a broad falsification. Recommend retire simple free and straight-channel point dipoles as autonomous harmonic generators; next try an independently generated bounded curved geometry (e.g. disk Green function, check equilibrium and stability before comparing spectra), or shift to compressible causal wave fields if the manager prioritizes that. Independent audit pending. No old project, physical gate, peer-owned file, schedule or protected workflow altered.
+
+
+## PCT8 — curved confinement selects a golden-ratio vortex equilibrium, but not arithmetic spectral structure (2026-12-02)
+
+Physics-first lane; prior PCT7 read, root AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972; manager BOARD blob 9b179049b18b19544a0de88bc3c0f664dc9ff40b, P-M8 assigns bounded curved-domain Green function explicitly; lane pre-write blob 97ead0ab75ec16d8611fbd15af1b06bb53fd00c2. Prior straight-strip saddle/no-periodic-orbit theorem is the geometric control, not rerun. User's current independent physics directive supersedes the old Cathedral research queue; no native operator, gate, protected workflow, peer file, or schedule altered. Status: model-specific exact derivation and executed numerical experiment; PHYSICAL IDENTIFICATION PENDING, independent audit pending. No novel-to-literature claim. Related known work: Pensive Billiards, Point Vortices, And The Silver Ratio, https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/pensive-billiards-point-vortices-and-the-silver-ratio/760C9A9533AF05E8FCE0F8DDCCD27A37 , section 4.4 describes integrable disk dipoles, and section 4.3.3 discusses golden/silver ratios in a DIFFERENT half-plane problem. Our disk result should be compared with prior disk bifurcation literature before any priority claim.
+
+### Physical hypothesis and exact independently derived geometry
+
+Can a curved no-normal-flow boundary (without externally prescribed harmonic restoring forces) reverse the PCT7 saddle, generate a stable oscillator, and select a nonarbitrary numerical ratio or critical energy threshold? Use two ideal opposite point circulations +/-Gamma in an inviscid 2D incompressible fluid in a rigid circular disk of radius R. All lengths below scaled by R; tau=Gamma*t/(2*pi*R^2), Gamma>0 with units length^2/time. No primes, zeta amplitudes, golden angle or phi input. The disk boundary is externally specified geometry; it is not dynamically generated. The Green function for -Laplacian, G(z,w)=log(|1-z conj(w)|/|z-w|)/(2*pi), follows from inversion, vanishes for |z|=1, and has regular diagonal log(1-|z|^2)/(2*pi). Let D=|z1-z2| and A=(1-|z1|^2)(1-|z2|^2)>0. The image identity |1-z1 conj(z2)|^2=D^2+A gives dimensionless renormalized Hamiltonian
+
+    H = (1/2) log[D^2 A/(D^2+A)] = -(1/2) log(D^(-2)+A^(-1)).
+
+Physical Hamiltonian per unit density and depth is Gamma^2 H/(2*pi) up to an additive constant. The two symplectic signs are opposite: xdot_i=q_i H_yi, ydot_i=-q_i H_xi in tau units, q1=1,q2=-1. This conserves H and rotational impulse J=|z1|^2-|z2|^2. The zero-impulse manifold has equal radii, so after a fixed rotation one can write z1=(a,b), z2=(-a,b), a>0, a^2+b^2<1. This symmetry is invariant (verified directly by full gradient below); the diameter orientation is fixed at J=0. Put u=1-a^2-b^2. Then
+
+    H(a,b) = -1/2 log[(2a)^(-2)+u^(-2)],
+    adot=H_b/2, bdot=-H_a/2.
+
+The reduced Liouville measure is a constant multiple of da db (pullback of signed vortex symplectic form to this slice is 2 da wedge db, up to overall convention). H_b has strict sign -b for b!=0. On b=0, H(a,0)=log[2a(1-a^2)/(1+a^2)]. Its derivative vanishes exactly at 1-a^4=4a^2, i.e. a0^2=sqrt(5)-2=phi^(-3), a0=phi^(-3/2). The last expression is an algebraic consequence, not an input. H(a,0) tends to -infinity at both endpoints and has just one maximum. The Hessian at (a0,0) is diagonal with Haa=-1/a0^2-2(1+a0^2)/(1-a0^2)^2-2(1-a0^2)/(1+a0^2)^2 and Hbb=-2/(1-a0^2)+2(1-a0^2)/(1+a0^2)^2, both strictly negative. Thus the exact small-amplitude angular frequency is omega0=sqrt(Haa Hbb)/2 in tau units. Compare PCT7 strip: a saddle with positive growth pi Gamma/(4 W^2) instead, despite logarithmic image interactions in both systems. At matched diameter W=2R, disk oscillation and strip instability have distinct physical rates. Doubling R reduces disk frequency by four at fixed Gamma; equilibrium radius ratio is unchanged.
+
+The equilibrium is orbitally Lyapunov stable even allowing small perturbations with nonzero J: write relative vector z1-z2=2a e and midpoint C=c e+b e_perp. Then A=(1-a^2-b^2-c^2)^2-4a^2c^2, with both wall distances positive. For fixed a, A is maximized strictly at b=c=0, and H increases strictly with A. Maximizing in a yields precisely the rotational orbit of (a0,-a0). Collision or wall approach sends H to -infinity uniformly, so superlevel sets are compact inside the collision-free domain. Strict maximality modulo rotations and conservation of H prove Lyapunov stability of this equilibrium orbit, not attraction or stability of every individual orientation under J!=0. On J=0 every nonmaximal level consists of one regular simple closed curve: H(a,b) strictly decreases with |b|, H(a,0) has one maximum and crosses each lower energy twice, and H tends to -infinity at the wall and a=0. There are no other critical points. Smooth nonzero tangent flow on each compact closed level is periodic. This is exact, not inferred from the finite simulation.
+
+This is a constructive reversal of the prior strip no-go: geometry alone can generate stable internal periodic dipole motion and an exact golden-ratio radius. However every observable along a single J=0 periodic orbit has Fourier lines only at integer multiples of its one fundamental frequency (in the usual L2 sense for square-integrable time observables). In particular this entire sector cannot generate the incommensurate family log(p), since log(2)/log(3) is irrational by unique factorization. Nor does the small-amplitude frequency establish any link to zeta zeros; none were fitted or used. Across initial energies the period is measured below to vary continuously (local analytic regular-level dependence away from the equilibrium); a population of initial conditions is not a universal fixed arithmetic spectrum.
+
+### Critical energy test: the apparent half depends on phase-space conditioning
+
+For a dimensionless inverse temperature beta>=0, use the unmodified point-vortex Gibbs factor exp(-beta H). Beta includes the energy scale Gamma^2/(2*pi) with density/depth as appropriate. For nonnegative beta, the weight (D^(-2)+A^(-1))^(beta/2) is bounded above and below by positive constants times D^(-beta)+A^(-beta/2) (beta fixed). In the full disk product measure d^2z1 d^2z2, the collision singularity is locally two-dimensional and requires beta<2; the wall factor is the product of two integrals of (1-|z|^2)^(-beta/2), finite exactly for beta<2. Divergence at beta>=2 follows already from a collision patch away from walls, or one vortex near a wall and the other fixed away. Hence full canonical integral finite iff beta<2. On the zero-impulse reduced half disk, D=2a, A=u^2; the same comparison reduces to a^(-beta)+u^(-beta). Both integrable for beta<1: for a term integrate bounded transverse length in b, and for u use planar polar coordinates on the half disk. At beta>=1 a fixed interior b interval and a->0 already diverges, as does a regular wall patch. The reduced threshold is beta=1. If one merely writes beta=2*sigma, reduced and full thresholds are respectively sigma=1/2 and sigma=1; this is a convention, NOT a physically derived map to zeta. Moreover divergence occurs on the high-beta side, opposite to prime energy as sigma increases. Negative beta weights are integrable because H is bounded above and the disk measure finite. A finite vortex core would regularize these singularities, removing the finite-domain divergence; no thermodynamic-limit transition established. The same dynamics, different measure, different threshold. This is not an RH law.
+
+Controls: replace the inverse-square sum in the reduced H by H_p=-(1/p)log[(2a)^(-p)+u^(-p)], p=1,4, keeping reduced canonical equations. These are deliberately generic power-mean controls, not actual Green functions. Add six small bounded seeded random smooth conservative perturbations r0*a^2+r1*b^2+r2*a^2*b^2 to H_2. The same reduced beta threshold holds for all such controls by comparison with a^(-beta)+u^(-beta), but equilibrium radius and period move (see receipt). A separate exact generic inverse-power energy control K=-exp(-p H) for p>0 preserves every phase curve and rescales the vector field by the positive factor p exp(-p H), constant along each orbit. It has the identical golden equilibrium and orbital stability, yet exp(-beta K) diverges for every beta>0 on a collision patch (integral exp(const*a^(-p)) da). This last control is an analytic Hamiltonian comparison, not a fluid Green function and not independently simulated. Thus neither a numerical golden equilibrium nor conservative stability determines the Gibbs threshold.
+
+### Executed local certificate (V8 JS; no external CI or independent execution claimed)
+
+Code below reproduces all executed results in Node.js. The first local attempt failed the asymptotic-shell assertion at the coarser radii 1e-4,1e-6 for the p=1 control; refined both to 1e-5,1e-7 with unchanged error tolerance before rerunning. This is numerical refinement of a local power-law limit, not a fit of physical parameters. The final run succeeded. Seven physical reduced amplitudes, three time-step refinements, 18 reduced control integrations (including duplicate p=2 baseline control), three full four-coordinate trajectories of 30 linear periods each, four gradient consistency points, and 36 local shell exponent tests. The shell tests use b=0 and d=1 or 2 radial measure, not a full Gibbs numerical integral; the full and reduced global thresholds are proved analytically above. Physical geometry, initial amplitudes and control coefficients are not calibrated to any arithmetic values.
+
+~~~js
+function certificate(){
+ const pi=Math.PI,a0=Math.sqrt(Math.sqrt(5)-2);
+ const add=(x,y,h)=>x.map((v,i)=>v+h*y[i]);
+ function rk(f,x,h){const a=f(x),b=f(add(x,a,h/2)),c=f(add(x,b,h/2)),d=f(add(x,c,h));return x.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6)}
+ function reduced(a,b,p=2,r=[0,0,0]){
+  const u=1-a*a-b*b,D=2*a;
+  if(!(a>0&&u>0))throw Error("out of domain");
+  const f=D**(-p),g=u**(-p),w=f/(f+g);
+  const H=-Math.log(f+g)/p+r[0]*a*a+r[1]*b*b+r[2]*a*a*b*b;
+  const Ha=w/a-2*a*(1-w)/u+2*r[0]*a+2*r[2]*a*b*b;
+  const Hb=-2*b*(1-w)/u+2*r[1]*b+2*r[2]*a*a*b;
+  return [H,[Hb/2,-Ha/2]];
+ }
+ function eq(p,r){let a=.01,b=.99;for(let k=0;k<70;k++){const m=(a+b)/2;if(reduced(m,0,p,r)[1][1]<0)a=m;else b=m}return(a+b)/2}
+ function period(a,p=2,r=[0,0,0],h=.0005){
+  const f=x=>reduced(...x,p,r)[1], H=x=>reduced(...x,p,r)[0], x0=[a,0], H0=H(x0),dir=Math.sign(f(x0)[1]);
+  let x=x0,drift=0,last=0,periods=[];
+  for(let i=0;i<Math.ceil(30/h);i++){
+   const y=rk(f,x,h);drift=Math.max(drift,Math.abs(H(y)-H0));
+   if(dir*x[1]<0&&dir*y[1]>=0){const t=(i-x[1]/(y[1]-x[1]))*h;periods.push(t-last);last=t;if(periods.length===3)break}
+   x=y;
+  }
+  if(periods.length!==3||drift>2e-8||Math.max(...periods)-Math.min(...periods)>1e-6)throw Error("period check "+JSON.stringify({a,p,r,drift,periods}));
+  return {a,p,r,h,period:periods.reduce((s,v)=>s+v,0)/3,drift};
+ }
+ const u=1-a0*a0;
+ const Haa=-1/a0**2-2*(1+a0*a0)/u**2-2*u/(1+a0*a0)**2;
+ const Hbb=-2/u+2*u/(1+a0*a0)**2;
+ const omega=.5*Math.sqrt(Haa*Hbb),T0=2*pi/omega;
+ let runs=[];
+ for(const da of [-.30,-.15,-.05,.0001,.05,.15,.30])runs.push(period(a0+da));
+ for(const da of [-.30,.0001,.30])runs.push(period(a0+da,2,[0,0,0],.00025));
+ if(Math.abs(runs[3].period/T0-1)>1e-6)throw Error("small amplitude limit");
+ for(let i=0;i<3;i++)if(Math.abs(runs[7+i].period-runs[[0,3,6][i]].period)>1e-6)throw Error("refinement");
+ let controls=[];
+ for(const p of [1,2,4]){let a=eq(p,[0,0,0]);controls.push({p,a,small:period(a+.0001,p),large:period(a+.15,p)})}
+ let seed=20261202;
+ function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/2**32}
+ for(let i=0;i<6;i++){const r=Array.from({length:3},()=>.4*(rand()-.5)),a=eq(2,r);controls.push({p:2,a,r,small:period(a+.0001,2,r),large:period(a+.15,2,r)})}
+ function full(x){
+  const [a,b,c,d]=x, dx=a-c,dy=b-d,D=dx*dx+dy*dy, U=1-a*a-b*b,V=1-c*c-d*d,A=U*V;
+  if(!(D>0&&U>0&&V>0))throw Error("full outside domain");
+  const w=A/(D+A),q=D/(D+A);
+  const H=.5*Math.log(D*A/(D+A)),g1=[w*dx/D-q*a/U,w*dy/D-q*b/U],g2=[-w*dx/D-q*c/V,-w*dy/D-q*d/V];
+  return [H,[g1[1],-g1[0],-g2[1],g2[0]],a*a+b*b-c*c-d*d];
+ }
+ function orbitDist(x){let [a,b,c,d]=x,dx=(a-c)/2,dy=(b-d)/2;return Math.hypot(Math.hypot(dx,dy)-a0,(a+c)/2,(b+d)/2)}
+ let maxMismatch=0;
+ for(const [a,b] of [[.3,.1],[.6,.2],[.2,-.5],[.7,-.1]]){const rr=reduced(a,b)[1],ff=full([a,b,-a,b])[1];maxMismatch=Math.max(maxMismatch,...ff.map((v,i)=>Math.abs(v-[rr[0],rr[1],-rr[0],rr[1]][i])))}
+ if(maxMismatch>1e-13)throw Error("full-reduced mismatch");
+ let fullRuns=[];
+ for(const eps of [.001,.003,.01]){
+  const x0=[a0+eps,eps,-a0,.5*eps],H0=full(x0)[0],J0=full(x0)[2],d0=orbitDist(x0);let x=x0,errH=0,errJ=0,maxD=d0;
+  const h=.001,N=Math.ceil(30*T0/h),f=x=>full(x)[1];
+  for(let i=0;i<N;i++){x=rk(f,x,h);const [H,_,J]=full(x);errH=Math.max(errH,Math.abs(H-H0));errJ=Math.max(errJ,Math.abs(J-J0));maxD=Math.max(maxD,orbitDist(x));}
+  if(errH>1e-10||errJ>1e-10||maxD>5*d0)throw Error("full orbit stability check");
+  fullRuns.push({eps,d0,maxD,errH,errJ});
+ }
+ function shell(e,beta,dim,p){let v=0;const N=2000;for(let j=0;j<N;j++){const a=e*(1+(j+.5)/N);v+=a**(dim-1)*Math.exp(-beta*reduced(a,0,p)[0])*e/N}return v}
+ let exponents=[];
+ for(const p of [1,2,4])for(const dim of [1,2])for(const beta of [.8,1,1.2,1.8,2,2.2]){
+   let slope=Math.log(shell(1e-7,beta,dim,p)/shell(1e-5,beta,dim,p))/Math.log(.01);
+   if(Math.abs(slope-(dim-beta))>1e-4)throw Error("shell exponent "+JSON.stringify({p,dim,beta,slope}));
+   exponents.push({p,dim,beta,slope});
+ }
+ return {a0,phiRelation:a0-((1+Math.sqrt(5))/2)**(-1.5),Haa,Hbb,omega,T0,runs,controls,maxMismatch,fullRuns,exponents};
+}
+console.log(JSON.stringify(certificate(),null,2));
+~~~
+
+Exact numeric receipt (compact JSON; periods in tau units; all values measured/computed by code above):
+
+~~~json
+{
+ "a0": 0.48586827175664576,
+ "phiRelation": 1.1102230246251565e-16,
+ "Haa": -9.47213595499958,
+ "Hbb": -1.6180339887498958,
+ "omega": 1.9574369671364436,
+ "T0": 3.2099042843618757,
+ "runs": [
+  {
+   "a": 0.18586827175664578,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.0005,
+   "period": 1.8194489426954883,
+   "drift": 3.6926017799032707e-13
+  },
+  {
+   "a": 0.3358682717566458,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.0005,
+   "period": 2.8487343587713507,
+   "drift": 4.440892098500626e-15
+  },
+  {
+   "a": 0.4358682717566458,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.0005,
+   "period": 3.169889423596212,
+   "drift": 9.992007221626409e-16
+  },
+  {
+   "a": 0.48596827175664575,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.0005,
+   "period": 3.2099041256911627,
+   "drift": 2.220446049250313e-16
+  },
+  {
+   "a": 0.5358682717566458,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.0005,
+   "period": 3.170743885538945,
+   "drift": 1.1102230246251565e-15
+  },
+  {
+   "a": 0.6358682717566457,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.0005,
+   "period": 2.87022150469879,
+   "drift": 6.217248937900877e-15
+  },
+  {
+   "a": 0.7858682717566458,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.0005,
+   "period": 1.9523881210275806,
+   "drift": 1.6409096303959814e-13
+  },
+  {
+   "a": 0.18586827175664578,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.00025,
+   "period": 1.8194489426980514,
+   "drift": 2.3314683517128287e-14
+  },
+  {
+   "a": 0.48596827175664575,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.00025,
+   "period": 3.2099041256915566,
+   "drift": 2.220446049250313e-16
+  },
+  {
+   "a": 0.7858682717566458,
+   "p": 2,
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "h": 0.00025,
+   "period": 1.952388121022441,
+   "drift": 2.298161660974074e-14
+  }
+ ],
+ "controls": [
+  {
+   "p": 1,
+   "a": 0.5136198295638312,
+   "small": {
+    "a": 0.5137198295638312,
+    "p": 1,
+    "r": [
+     0,
+     0,
+     0
+    ],
+    "h": 0.0005,
+    "period": 3.7713274538640857,
+    "drift": 2.220446049250313e-16
+   },
+   "large": {
+    "a": 0.6636198295638313,
+    "p": 1,
+    "r": [
+     0,
+     0,
+     0
+    ],
+    "h": 0.0005,
+    "period": 3.3867448768193307,
+    "drift": 2.4424906541753444e-15
+   }
+  },
+  {
+   "p": 2,
+   "a": 0.4858682717566456,
+   "small": {
+    "a": 0.4859682717566456,
+    "p": 2,
+    "r": [
+     0,
+     0,
+     0
+    ],
+    "h": 0.0005,
+    "period": 3.209904125691574,
+    "drift": 2.220446049250313e-16
+   },
+   "large": {
+    "a": 0.6358682717566456,
+    "p": 2,
+    "r": [
+     0,
+     0,
+     0
+    ],
+    "h": 0.0005,
+    "period": 2.8702215046987885,
+    "drift": 6.772360450213455e-15
+   }
+  },
+  {
+   "p": 4,
+   "a": 0.4602483615155798,
+   "small": {
+    "a": 0.4603483615155798,
+    "p": 4,
+    "r": [
+     0,
+     0,
+     0
+    ],
+    "h": 0.0005,
+    "period": 2.5832786389875704,
+    "drift": 1.6653345369377348e-16
+   },
+   "large": {
+    "a": 0.6102483615155798,
+    "p": 4,
+    "r": [
+     0,
+     0,
+     0
+    ],
+    "h": 0.0005,
+    "period": 2.3853729559170334,
+    "drift": 1.27675647831893e-14
+   }
+  },
+  {
+   "p": 2,
+   "a": 0.4864468328739957,
+   "r": [
+    0.005631841067224742,
+    0.034679611399769786,
+    -0.025407609064131975
+   ],
+   "small": {
+    "a": 0.4865468328739957,
+    "p": 2,
+    "r": [
+     0.005631841067224742,
+     0.034679611399769786,
+     -0.025407609064131975
+    ],
+    "h": 0.0005,
+    "period": 3.26715035251976,
+    "drift": 3.3306690738754696e-16
+   },
+   "large": {
+    "a": 0.6364468328739957,
+    "p": 2,
+    "r": [
+     0.005631841067224742,
+     0.034679611399769786,
+     -0.025407609064131975
+    ],
+    "h": 0.0005,
+    "period": 2.9103989683315103,
+    "drift": 5.440092820663267e-15
+   }
+  },
+  {
+   "p": 2,
+   "a": 0.49573050228919413,
+   "r": [
+    0.09394971486181021,
+    0.1435575437732041,
+    0.01497628167271614
+   ],
+   "small": {
+    "a": 0.4958305022891941,
+    "p": 2,
+    "r": [
+     0.09394971486181021,
+     0.1435575437732041,
+     0.01497628167271614
+    ],
+    "h": 0.0005,
+    "period": 3.5139686175128535,
+    "drift": 2.7755575615628914e-16
+   },
+   "large": {
+    "a": 0.6457305022891942,
+    "p": 2,
+    "r": [
+     0.09394971486181021,
+     0.1435575437732041,
+     0.01497628167271614
+    ],
+    "h": 0.0005,
+    "period": 3.074669514353163,
+    "drift": 4.773959005888173e-15
+   }
+  },
+  {
+   "p": 2,
+   "a": 0.4952723122201673,
+   "r": [
+    0.08967846697196365,
+    0.14466369692236186,
+    0.034546883497387174
+   ],
+   "small": {
+    "a": 0.4953723122201673,
+    "p": 2,
+    "r": [
+     0.08967846697196365,
+     0.14466369692236186,
+     0.034546883497387174
+    ],
+    "h": 0.0005,
+    "period": 3.5307433370526335,
+    "drift": 2.220446049250313e-16
+   },
+   "large": {
+    "a": 0.6452723122201673,
+    "p": 2,
+    "r": [
+     0.08967846697196365,
+     0.14466369692236186,
+     0.034546883497387174
+    ],
+    "h": 0.0005,
+    "period": 3.0824065539316567,
+    "drift": 4.773959005888173e-15
+   }
+  },
+  {
+   "p": 2,
+   "a": 0.4706216915161068,
+   "r": [
+    -0.15431932248175145,
+    0.12417325181886554,
+    -0.02358901370316744
+   ],
+   "small": {
+    "a": 0.47072169151610677,
+    "p": 2,
+    "r": [
+     -0.15431932248175145,
+     0.12417325181886554,
+     -0.02358901370316744
+    ],
+    "h": 0.0005,
+    "period": 3.5201378523912283,
+    "drift": 3.3306690738754696e-16
+   },
+   "large": {
+    "a": 0.6206216915161068,
+    "p": 2,
+    "r": [
+     -0.15431932248175145,
+     0.12417325181886554,
+     -0.02358901370316744
+    ],
+    "h": 0.0005,
+    "period": 3.039772709962016,
+    "drift": 6.328271240363392e-15
+   }
+  },
+  {
+   "p": 2,
+   "a": 0.4849871375926085,
+   "r": [
+    -0.00860707564279437,
+    -0.19815713316202166,
+    0.192350675072521
+   ],
+   "small": {
+    "a": 0.48508713759260846,
+    "p": 2,
+    "r": [
+     -0.00860707564279437,
+     -0.19815713316202166,
+     0.192350675072521
+    ],
+    "h": 0.0005,
+    "period": 2.9443730850089036,
+    "drift": 3.3306690738754696e-16
+   },
+   "large": {
+    "a": 0.6349871375926085,
+    "p": 2,
+    "r": [
+     -0.00860707564279437,
+     -0.19815713316202166,
+     0.192350675072521
+    ],
+    "h": 0.0005,
+    "period": 2.675705197678074,
+    "drift": 9.658940314238862e-15
+   }
+  },
+  {
+   "p": 2,
+   "a": 0.46649848636758506,
+   "r": [
+    -0.1981477228924632,
+    -0.14402038818225266,
+    0.15778812505304815
+   ],
+   "small": {
+    "a": 0.46659848636758505,
+    "p": 2,
+    "r": [
+     -0.1981477228924632,
+     -0.14402038818225266,
+     0.15778812505304815
+    ],
+    "h": 0.0005,
+    "period": 3.0259780378646366,
+    "drift": 3.3306690738754696e-16
+   },
+   "large": {
+    "a": 0.6164984863675851,
+    "p": 2,
+    "r": [
+     -0.1981477228924632,
+     -0.14402038818225266,
+     0.15778812505304815
+    ],
+    "h": 0.0005,
+    "period": 2.7179895372058094,
+    "drift": 4.218847493575595e-15
+   }
+  }
+ ],
+ "maxMismatch": 4.440892098500626e-16,
+ "fullRuns": [
+  {
+   "eps": 0.001,
+   "d0": 0.0010308075745977877,
+   "maxD": 0.0015093667975668405,
+   "errH": 3.3306690738754696e-16,
+   "errJ": 8.819984673169579e-15
+  },
+  {
+   "eps": 0.003,
+   "d0": 0.0030926091846572184,
+   "maxD": 0.004532407372009836,
+   "errH": 2.220446049250313e-16,
+   "errJ": 8.046948524187414e-15
+  },
+  {
+   "eps": 0.01,
+   "d0": 0.010310853641527942,
+   "maxD": 0.015158540968133278,
+   "errH": 3.3306690738754696e-16,
+   "errJ": 6.768891003261501e-15
+  }
+ ],
+ "exponents": [
+  {
+   "p": 1,
+   "dim": 1,
+   "beta": 0.8,
+   "slope": 0.20000500170929034
+  },
+  {
+   "p": 1,
+   "dim": 1,
+   "beta": 1,
+   "slope": 0.000006202799193819526
+  },
+  {
+   "p": 1,
+   "dim": 1,
+   "beta": 1.2,
+   "slope": -0.1999926156572329
+  },
+  {
+   "p": 1,
+   "dim": 1,
+   "beta": 1.8,
+   "slope": -0.7999891856911354
+  },
+  {
+   "p": 1,
+   "dim": 1,
+   "beta": 2,
+   "slope": -0.9999880793719846
+  },
+  {
+   "p": 1,
+   "dim": 1,
+   "beta": 2.2,
+   "slope": -1.1999869907853842
+  },
+  {
+   "p": 1,
+   "dim": 2,
+   "beta": 0.8,
+   "slope": 1.2000051983142
+  },
+  {
+   "p": 1,
+   "dim": 2,
+   "beta": 1,
+   "slope": 1.0000064491753535
+  },
+  {
+   "p": 1,
+   "dim": 2,
+   "beta": 1.2,
+   "slope": 0.8000076801808474
+  },
+  {
+   "p": 1,
+   "dim": 2,
+   "beta": 1.8,
+   "slope": 0.2000112538524003
+  },
+  {
+   "p": 1,
+   "dim": 2,
+   "beta": 2,
+   "slope": 0.000012405605566757408
+  },
+  {
+   "p": 1,
+   "dim": 2,
+   "beta": 2.2,
+   "slope": -0.19998646203042073
+  },
+  {
+   "p": 2,
+   "dim": 1,
+   "beta": 0.8,
+   "slope": 0.2000000000763493
+  },
+  {
+   "p": 2,
+   "dim": 1,
+   "beta": 1,
+   "slope": 9.397351877045871e-11
+  },
+  {
+   "p": 2,
+   "dim": 1,
+   "beta": 1.2,
+   "slope": -0.19999999988897632
+  },
+  {
+   "p": 2,
+   "dim": 1,
+   "beta": 1.8,
+   "slope": -0.7999999998411663
+  },
+  {
+   "p": 2,
+   "dim": 1,
+   "beta": 2,
+   "slope": -0.9999999998262997
+  },
+  {
+   "p": 2,
+   "dim": 1,
+   "beta": 2.2,
+   "slope": -1.199999999811941
+  },
+  {
+   "p": 2,
+   "dim": 2,
+   "beta": 0.8,
+   "slope": 1.2000000000822348
+  },
+  {
+   "p": 2,
+   "dim": 2,
+   "beta": 1,
+   "slope": 1.000000000101323
+  },
+  {
+   "p": 2,
+   "dim": 2,
+   "beta": 1.2,
+   "slope": 0.8000000001198243
+  },
+  {
+   "p": 2,
+   "dim": 2,
+   "beta": 1.8,
+   "slope": 0.20000000017178618
+  },
+  {
+   "p": 2,
+   "dim": 2,
+   "beta": 2,
+   "slope": 1.879474715289461e-10
+  },
+  {
+   "p": 2,
+   "dim": 2,
+   "beta": 2.2,
+   "slope": -0.1999999997964564
+  },
+  {
+   "p": 4,
+   "dim": 1,
+   "beta": 0.8,
+   "slope": 0.20000000000000023
+  },
+  {
+   "p": 4,
+   "dim": 1,
+   "beta": 1,
+   "slope": 2.410818666383218e-17
+  },
+  {
+   "p": 4,
+   "dim": 1,
+   "beta": 1.2,
+   "slope": -0.19999999999999998
+  },
+  {
+   "p": 4,
+   "dim": 1,
+   "beta": 1.8,
+   "slope": -0.7999999999999996
+  },
+  {
+   "p": 4,
+   "dim": 1,
+   "beta": 2,
+   "slope": -1.0000000000000004
+  },
+  {
+   "p": 4,
+   "dim": 1,
+   "beta": 2.2,
+   "slope": -1.2000000000000004
+  },
+  {
+   "p": 4,
+   "dim": 2,
+   "beta": 0.8,
+   "slope": 1.2
+  },
+  {
+   "p": 4,
+   "dim": 2,
+   "beta": 1,
+   "slope": 1.0000000000000038
+  },
+  {
+   "p": 4,
+   "dim": 2,
+   "beta": 1.2,
+   "slope": 0.8000000000000006
+  },
+  {
+   "p": 4,
+   "dim": 2,
+   "beta": 1.8,
+   "slope": 0.20000000000000037
+  },
+  {
+   "p": 4,
+   "dim": 2,
+   "beta": 2,
+   "slope": 7.232455999149655e-17
+  },
+  {
+   "p": 4,
+   "dim": 2,
+   "beta": 2.2,
+   "slope": -0.20000000000000032
+  }
+ ]
+}
+~~~
+
+### Manager handoff / RESUME HERE
+
+P1 OPEN. This resolves the prescribed curved-confinement stability question positively: the zero-impulse circular dipole has a stable periodic sector and exact a/R=phi^(-3/2), while the full equilibrium is stable modulo rotations. The geometry is imposed by a rigid disk, not emergent vacuum structure. No evidence for prime/zeta selection: fixed-energy J=0 orbits are harmonic towers, not prime-log towers, and the critical Gibbs exponent is measure-dependent. Do not promote an isolated golden ratio or half-threshold to a physical law. The literature already establishes integrable disk dipoles; novelty of the specific radius/measure statements not certified, hence no routine user notification. Next distinct action: investigate whether a self-consistent dynamical boundary or multiple interacting confined dipoles can generate robust nonharmonic frequencies rather than merely geometry-dependent normal modes; first demand conservation, stable background and full-dimensional measure, compare generic confinement and random controls. If manager redirects to compressible causal wave dynamics, preserve this result and follow that lane. No RH proof, physical gate closure or laboratory validation claimed.
