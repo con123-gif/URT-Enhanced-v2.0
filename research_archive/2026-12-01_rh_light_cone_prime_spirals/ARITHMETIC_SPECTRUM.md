@@ -2235,3 +2235,88 @@ for g in [0,2,6]:
 **Falsifiable physical prediction:** with a calibrated harmonic two-body trap and repulsive inverse-square interaction over the relevant separation range, excite small relative-size oscillations from the ground state; the sole ideal positive breathing line is 2 omega even while absolute ground energy changes with g. For a fixed dimensionless golden modulation amplitude .2 and g=2, the first gap instead predicts 3.66250 E0/hbar with approximately 98.90% of the energy-weighted r² response. Non-golden controls produce other shifts. Distinguish finite-range regularization, trap anharmonicity, temperature, relative versus center-of-mass drive, linewidth and finite observation time; not modeled here. The exact single line falsifies this specific ideal scale-invariant harmonic ladder proposal, but is known physics and not a substantial new fundamental discovery. No user notification.
 
 **RESUME HERE / manager handoff:** AS18 eliminates the naive claim that simply quantizing an independently confined scale-invariant elastic interaction produces arithmetic resonances. Exact harmonic breathing response plus controlled non-harmonic perturbations. Next distinct hypothesis: scale anomaly rather than scale symmetry, e.g. a finite-core regulated attractive inverse-square relative Hamiltonian; test whether physical near-threshold bound-state energy ratios arise from the force without prescribing prime or zeta numbers, vary core and coupling, compare generic finite-depth controls, explicitly distinguish the dimensionless critical coupling from RH and check lower boundedness. Only pursue if not already tested by another lane. P1 OPEN; no schedule change.
+
+
+## AS19 — 2026-12-02 UTC: regulated scale breaking and observable breathing spectral moments
+
+P1 OPEN. Preflight: root AGENTS 8db0201d, state/log/protocol/continuity headers, latest Cathedral CI PASS at 2c08891 (unrelated to this local calculation), BOARD 724c5791033872bf825afee08a34f04711cafcd1, own AS18 9871be57b57b195952bc28229141ef361b7729bc, and peer PRIME_GEOMETRY, SPIRAL_INTERACTIONS, ZERO_EXCLUSION read. Manager P-M5 already tested exterior inverse-square negative modes and geometric near-threshold ratios, so do not duplicate. Latest manager P-M14 specifically assigns regulated trapped breathing response, not bare gap fits; certification lane handles multi-bound-state carriers. Literature check: Bauch et al. (2010) https://doi.org/10.1088/1742-6596/220/1/012013 studies regularized inverse-power breathing, McDonald et al. (2013) https://doi.org/10.1103/PhysRevLett.111.256801 studies breathing diagnostics. No novelty claim for scale breaking. Separate independent RH physics project; no Cathedral gates or workflows touched.
+
+Hypothesis: physical finite-range breaking of the exact breathing symmetry might generate a protected multi-line resonance or threshold independently of arithmetic input. Test observable spectral moments, not bare levels. Use the AS18 half-line relative-coordinate convention H=p²+V, p=-i d/dr, Dirichlet at r=0, oscillator length ell, E0=hbar²/(2 mu ell²). Dimensionless potential V=r²+g(1+a²)/(r²+a²), a>0 is physical core radius / ell and g is interaction at r=1 in E0 units. Independently vary sign/strength and core; controls are powers p_i=1,3,4 and positive random mixtures of exponents 0.5–4.5 with weights sum 1, calibrated at r=1, no prime or zeta input. All potentials smooth bounded below for fixed a, even strong attraction; H self-adjoint and conservative, no assertion of stability of singular attractive limit a->0. This is explicit scale breaking by a physical core, not demonstration of a genuine quantum anomaly.
+
+Exact discriminator: let F=r², D=(rp+pr)/2 and Delta_n=E_n-E_ground. Define m_j=sum_{n>0} Delta_n^j |<n|F|0>|². From [H,F]=-4iD, m1=4<r²>, m3=16 sum Delta_n |<n|D|0>|²=8<[D,[H,D]]>. The latter double commutator equals 4p²+rV'+r²V''. The virial theorem 2<p²>=<rV'> therefore gives m3=8<3rV'+r²V''>. These identities hold for the smooth fixed-core trap and Dirichlet boundary (dilation preserves it). The positive energy-weighted RMS frequency in E0/hbar units satisfies
+m3/m1 = 16 - 16 g(1+a²)a² < r²/(r²+a²)^3 > / <r²>.
+Hence finite-core repulsion strictly lowers the RMS breathing frequency below 4 (physical 2 omega), and attraction strictly raises it. For g>0 at least one active line lies below 4; the attractive inequality does NOT imply every line above 4. This is a measured spectral-moment discriminator independent of numerical line truncation. For power q=p_i/2, coefficient A=g w_i(1+a²)^q, the interaction contribution to 3rV'+r²V'' is 4q A r²[(q-1)r²-2a²]/(r²+a²)^(q+2); sign protection is not generic. For every fixed a the interaction is a bounded perturbation of the oscillator and its nondegenerate discrete levels vary continuously with g, including across the formal unregulated critical coupling -1/4. No universal fixed-core spectral energy threshold follows from this regularization. Exact model-specific result, not RH proof or fundamental discovery.
+
+Executed local Python/SciPy 75 baseline models, 23 doubled-grid checks, 2 enlarged-box checks, 9 targeted large-basis checks, total 109 eigensolves. Base N=2400, R=12, 80 states. Main refinements N=4800, box R=18,N=7200; targeted strongest attraction a=.2 N=2400/4800/9600 and K=80/160/320 for powers 2,3,4. For discrete H define b=(H-E_ground) F u0, m1=(Fu0)^T b, m3=b^T(H-E_ground)b, exact algebraic finite-grid identities independent of truncated eigensum; no time evolution. Norm and orthogonality errors bounded by asserted 1e-12/1e-10. Lower energy bound min(V) checked. For main refined cases max relative discrete vs continuum m1 and m3 errors 2.414e-5 and 1.844e-4; coarse steep attractive p=4 at a=.2 is much harder: missing m3 4.59% and continuum m3 error .593%, so explicitly reran with 320 states and 9600 grid, reducing to 1.74e-8 and .0372%, respectively. Strongest inverse2 refined missing m3 3.13e-11, continuum m3 discrepancy 2.25e-5. Main enlarged-box inverse2 changes first gap by at most 5.13e-9, RMS by 3.19e-8. No claim of uniform continuum convergence of all random controls.
+
+Selected refined inverse2 results (a,g, first gap, first line fraction of m1, RMS sqrt(m3/m1)):
+.2,-2: 7.261155194, .841386157, 9.863909683 (targeted N=9600: 7.261127010, .841384258, 9.864081808)
+.4,-2: 5.287451372, .960874867, 5.742667993
+.8,-2: 4.744311127, .989608721, 4.833148538
+.2,-.2: 4.051862602, .999817595, 4.054656816
+.4,-.2: 4.058699954, .999826056, 4.060547189
+.8,-.2: 4.057107316, .999904028, 4.057873781
+g=0: 3.999992191, essentially 1, 3.999992191
+.2,.2: 3.967148970, .999914626, 3.968482561
+.4,.2: 3.952097139, .999869235, 3.953459780
+.8,.2: 3.946725161, .999908489, 3.947443190
+.2,2: 3.933991827, .999576358, 3.941667912
+.4,2: 3.806764361, .997070973, 3.836717422
+.8,2: 3.627452138, .993655456, 3.673380334.
+
+Controls at a=.4, g=+2 (base): p=1 first gap 3.688352 and RMS 3.712215; p=3 4.054838 and 4.062796; p=4 4.265400 and 4.282282. Twelve random mixtures RMS min/median/max 3.747922/4.040726/4.161314. At g=-2 the same controls give RMS 4.567279,12.794386,44.757875; random min/median/max 4.907727/13.044413/24.277838. Strong attraction activates many lines but generic controls do too. No prime-specific statistic is asserted: no robust candidate arithmetic ladder in observed response and no posthoc assignment of weak eigenlines to arithmetic labels. Sign of regulated inverse-square moment shift is specific to stated interaction, not a universal selection mechanism. No physical lab data.
+
+Reproduction (local OPENBLAS_NUM_THREADS=1 python as19.py, NumPy/SciPy; both main and extra execution exit 0):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+shapes={'inverse2':[(1.,2.)],'inverse1':[(1.,1.)],'inverse3':[(1.,3.)],'inverse4':[(1.,4.)]}
+for j in range(12):
+ w=rng.dirichlet([1,1,1]);p=rng.uniform(.5,4.5,3);shapes[f'random{j}']=list(zip(w,p))
+def solve(g,a,shape,N=2400,R=12,K=80):
+ h=R/(N+1);r=h*np.arange(1,N+1);f=r*r;u=f+a*a;V=f.copy();B=8*f.copy();rv=2*f.copy()
+ for w,p in shape:
+  q=p/2;A=g*w*(1+a*a)**q;v=A*u**(-q)
+  V+=v;rv+=-2*q*v*f/u;B+=4*q*v*f*((q-1)*f-2*a*a)/u**2
+ d=2/h**2+V;o=np.full(N-1,-1/h**2)
+ E,U=eigh_tridiagonal(d,o,select='i',select_range=(0,K-1));z=U[:,0];z2=z*z;D=E-E[0];W=D*(U.T@(f*z))**2
+ def apply(x):
+  y=(d-E[0])*x;y[1:]+=o*x[:-1];y[:-1]+=o*x[1:];return y
+ b=apply(f*z);m1=np.dot(f*z,b);m3=np.dot(b,apply(b));c1=4*np.dot(f,z2);c3=8*np.dot(B,z2)
+ T=np.sum(np.diff(np.r_[0,z,0])**2)/h**2
+ assert abs(z@z-1)<1e-12 and np.max(abs(U.T@U-np.eye(K)))<1e-10
+ assert E[0]>=min(V)-1e-6 and m1>0 and m3>0
+ return np.array([E[0],D[1],W[1]/m1,np.sqrt(m3/m1),np.sqrt(c3/c1),1-W.sum()/m1,1-(W*D**2).sum()/m3,abs(m1/c1-1),abs(m3/c3-1),abs(2*T-np.dot(rv,z2))]),D[1:9]/D[1]
+rows=[];ref=[]
+for a in [.2,.4,.8]:
+ for g in [-2,-.2,0,.2,2]:
+  for name,shape in shapes.items():
+   if g==0 and name!='inverse2':continue
+   if name.startswith('random') and not(a==.4 and g in [-2,2]):continue
+   z,rat=solve(g,a,shape);rows.append((a,g,name,z,rat))
+   if name=='inverse2' or (a==.4 and g in [-2,2] and name in ['inverse1','inverse3','inverse4','random0']):
+    y,_=solve(g,a,shape,4800);ref.append((a,g,name,z,y))
+    assert abs(y[1]-z[1])<.02 and abs(y[3]-z[3])<.02
+    if name=='inverse2':print('inverse2',a,g,*np.round(y[:7],9),'errors',y[7:].tolist())
+for a,g,name,z,y in ref:
+ if name=='inverse2' and g!=0:
+  assert (y[4]-4)*g<0
+  assert y[1]<=y[3]+1e-7
+for g in [-2,2]:
+ print('controls',g)
+ for a,gg,name,z,rat in rows:
+  if a==.4 and gg==g and not name.startswith('random'):print(name,np.round(z[:7],9).tolist())
+ q=np.array([z[:7] for a,gg,name,z,rat in rows if a==.4 and gg==g and name.startswith('random')]);print('random min median max',np.array([q.min(0),np.median(q,0),q.max(0)]).tolist())
+print('n',len(rows),len(ref),'max base error',np.max([z[7:] for a,g,n,z,r in rows],axis=0),'max fine error',np.max([y[7:] for a,g,n,z,y in ref],axis=0),'max missing m1/m3',np.max([abs(z[5:7]) for a,g,n,z,r in rows],axis=0),'max refine',np.max([abs(y[:5]-z[:5]) for a,g,n,z,y in ref],axis=0))
+for g in [-2,2]:
+ z,_=solve(g,.2,shapes['inverse2'],7200,18);y,_=solve(g,.2,shapes['inverse2'],4800);print('box',g,abs(z[:5]-y[:5]))
+for name in ['inverse2','inverse3','inverse4']:
+ for N,K in [(2400,80),(4800,160),(9600,320)]:
+  z,_=solve(-2,.2,shapes[name],N,K=K)
+  print(name,N,K,z.tolist())
+~~~
+
+Falsifiable physical prediction: measure the relative-size response of independently calibrated trapped particles, energy-weight each line and compare RMS frequency with independently measured trap frequency. At fixed dimensionless a=.4, g=2 the RMS should be .959181 times 2 omega, whereas g=-2 gives 1.435680 times 2 omega. This is a moment of the full ideal weak-drive spectrum, not a single fitted peak; missing high-frequency response biases it. The exact sign reversal, power-law control contrast, and continuous dependence on g distinguish explicit scale breaking from a putative protected arithmetic threshold. Practical finite-temperature, preparation, linewidth, probe bandwidth, and physical realization limitations remain. No substantial fundamental discovery or decisive broad falsification; no notification.
+
+RESUME HERE / manager handoff: AS19 fulfills P-M14 assignment and excludes a universal fixed-core threshold in this trapped model, not all possible physical scale anomalies. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for moment identity, P1 OPEN. Do not repeat P-M5 inverse-square log ladders, AS18 bare confinement or AS19 regulated breathing sweeps. Next distinct candidate if board permits: dynamical core scale rather than a prescribed regulator, e.g. conservative trapped relative coordinate coupled reciprocally to a massive internal breathing coordinate, determine actual avoided crossings, response sum rule and energy exchange vs frozen-core and decoupled controls; check overlap with rotor-wave and exciton-strain lanes before work. No schedule changes, no routine user update.
