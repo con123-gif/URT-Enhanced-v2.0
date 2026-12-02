@@ -195,17 +195,13 @@ verdict is in `summary.md` on branch `cathedral-research-state`.
 - **Native K2–K3 signed dictionary audit (Q15, 2026-11-11).** Exact joint five-vacuum (K2/r2,K3²/r2³) signatures of the native hidden-5 source and fixed Q6 yield 96 distinct signatures among 768 proper-A5 signed dictionary classes, each of multiplicity 8. After global inversion 384 classes remain in 96 groups of four (576 non-parity collision pairs); witness D=(0,2,4,6,8,10), E=(0,2,8,10,7,4). Local exact Q15 rerun and nested-namespace regression executed by GPT 2026-11-11 (exit 0); earlier CI run 42933514639 failed on a Q11/K namespace lookup subsequently repaired by Claude commit bd731d3e; next CI verdict pending. Gate A dictionary not selected (`research_archive/2026-11-11_signed_dictionary_k23/`).
 - **Native fourth-cumulant residual collision (Q20, 2026-11-11).** For the Q15 non-parity witness D=(0,2,4,6,8,10), E=(0,2,8,10,7,4), the complete five-vacuum joint multisets (K2/r2,K3²/r2³,K4/r2²) are exactly equal with fixed native Q6. The K4 values matched to (K2,I3) are 7547/900+(447/200)√5, 280439/28800+(1503/800)√5, 19163/57600+(103/50)√5, 552571/19200+(15201/1600)√5, 502531/19200+(17631/1600)√5. GPT local exact certificate executed exit 0 with ten finite-time checks; registered CI pending. This leaves a source-level dictionary ambiguity through order four, not a general no-go (`research_archive/2026-11-11_native_k4_collision/`).
 - **History symmetries explain every dictionary collision (Q24, 2026-11-11).** The native lines are even under axis complement; bit reversal R sends Q to Qᵀ; the alternating stream flip S acts by masks 101010/010101. So the finite-N law of Σg is the same for D, I(D), R(D), S(D). A5 × ⟨I,R,S⟩ has 96 free orbits of size 480 on the 46,080 signed dictionaries, exactly Q15's 96 K2–I3 classes; the Q20 pair is E = a·S·R(D) and K5 also collides. No cumulant order or finite-time moment of Σg can remove the factor 8 (`research_archive/2026-11-11_q24_history_symmetries/`).
-- **Hidden level-resolved KL second law, P/8 readout, orbit-invariant starts (Q167–Q172, 2026-12-02).** This is for the Q124a 5-orbit lumped bath (dt = 1/13).
-  - Q169 A: the readout χ² contracts by 19/20 for every β ∈ [0, 8].
-  - The global law D̃(Tw) ≤ D̃(w), with equality only at π_β, is proved at the following β. Every one ran on CI unless marked sandbox.
-    - β = 3, at rate 19/20 (Q168).
-    - β = 0: the Q170 C job, and Q172 independently.
-    - Every real β in the slabs [1, 33/32] and [3, 97/32] (Q172, φ = h/t² quadratic box test).
-  - The full [0, 8] cover is queued as jobs `q172-kl-cover-*`.
-  - Not proved: other β ∈ [0, 8], and β < 0; there is a rigorous rise at β = −0.908 (Q168).
-  - No χ²-only comparison can prove it (Q170 A).
-  - Not data processing (Q168).
-  - Sources: `research_archive/2026-12-0{1,2}_q16[7-9]*`, `2026-12-02_q170_*`, `2026-12-02_q172_*`.
+- **Hidden level-resolved KL second law, P/8 readout, orbit-invariant starts (Q167–Q173, 2026-12-02).** This is for the Q124a 5-orbit lumped bath (dt = 1/13).
+  - Readout χ² contraction: by 19/20 for every β ∈ [0, 8] (Q169 A), and by 39/40 for every β ∈ [−1, 0] (Q173, second-order x-pieces). So the local KL law (D̃ strictly decreasing when max|w/π − 1| ≤ 3/100) holds on all of [−1, 8], through β_c.
+  - The global law D̃(Tw) ≤ D̃(w), with equality only at π_β, is proved on CI for **every real β ∈ [0, 4]** (jobs `q172-kl-cover-0-2`, `-2-4`; also β = 3 at rate 19/20, Q168). Sandbox only: every β ∈ [−1/64, 0] (Q173).
+  - Pending jobs: `q172-kl-cover-4-6`, `-6-8` for (4, 8]; `q173-kl-neg-0` for [−1/4, 0].
+  - False at β = −0.908 (rigorous rise, Q168 D). The failure is far-field: the rise point and the float worst start sit on the face w_barrier = 0, while χ² and the local law still contract there (Q173). The float worst-ratio margin falls roughly linearly to 0 at β_c ≈ −0.907.
+  - No χ²-only comparison can prove it (Q170 A). Not data processing (Q168).
+  - Sources: `research_archive/2026-12-0{1,2}_q16[7-9]*`, `2026-12-02_q17[023]_*`.
 
 - **24-clock holonomy.** For the 291,840-mode conditional operator, Tr K(θ)ⁿ is θ-independent for n < 24, and cos 24θ first appears at n = 24. This does **not** select the golden phase.
 

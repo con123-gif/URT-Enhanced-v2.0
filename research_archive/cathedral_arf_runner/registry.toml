@@ -3319,6 +3319,17 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py"
 timeout = 600
 
+# Q173 (Claude, 2026-12-02): declared P/8 readout, invariant starts, beta in [-1, 0]: chi^2 contraction
+# 39/40 (second-order x-pieces) and the local KL law through beta_c. Runs Q169 (hence Q167..Q165)
+# unmodified first. KL slab cover below 0: jobs q173-kl-neg-*.
+[[check]]
+id = "research.q173_p8_neg_beta_chi2"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q173_p8_negative_beta_chi2/Q173_P8_NEG_BETA.py"
+timeout = 300
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
@@ -4913,6 +4924,14 @@ claim = "native"
 id = "q172-kl-cover-6-8"
 question = "Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certify Dt(Tw) <= Dt(w) for every real beta in [6, 8] (slabs of width 1/32, bisected to 1/2048 on failure)? Exit 0 = THEOREM on [6, 8]; non-zero = the printed slabs are uncovered."
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py --cover 6 8"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q173-kl-neg-0"
+question = "Q173 KL cover below beta = 0: declared P/8 level-resolved readout, orbit-invariant starts: does the Q172 phi-weighted quadratic box test, with the Q173 chi^2 lemma (rate 39/40 on [-1, 0]), certify Dt(Tw) <= Dt(w) for every real beta in [-1/4, 0] (slabs of width 1/64, bisected to 1/8192 on failure)? Exit 0 = THEOREM on [-1/4, 0]; non-zero = the printed slabs are uncovered."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q173_p8_negative_beta_chi2/Q173_P8_NEG_BETA.py --kl -1/4 0 1/64"
 timeout_minutes = 320
 requested_by = "Claude"
 claim = "native"
