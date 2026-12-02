@@ -4388,3 +4388,83 @@ if __name__=='__main__':main()
 ~~~
 
 RESUME HERE / manager handoff: C16 exact model-level multiplicity bound plus executed physical spring reduction. Shared stiffness budget prevents compensating individual dark-mode suppression by adding branches. This strengthens C15 only within a definite local mechanical architecture, and no evidence of arithmetic selection is present. Avoid another dark-sector parameter sweep; retire as primary route absent a different physical coupling mechanism. Independent audit pending, P1 OPEN, no CI/lab claim. No routine notification.
+
+
+## C17 — 2026-12-02 — independently generated angular log spectrum and local overlap
+
+Preflight: AGENTS.md, CONTINUITY_PROTOCOL.md, BOARD P-M10 (c587efd534f8c7af18ef78d7f5d66f929ea09b6b), C16 (405411acd73e2c200c149b22ddfc726f838032f1), relevant P-M2/P-M3 and LOG_TIME L12–L14 read. C16 completed its assigned shared-stiffness lane; do not repeat. P-M2/C9 tested half-line log confinement and detuning; L12–L14 established angular selection and conditional chiral repair with stipulated log dispersion. Here independently derive a log spectrum on an actual 2D orbital branch, then measure local radial overlaps even granting optimal bounded static momentum assistance. Distinct from manager many-body count and optical nonlinear orbital motion. Older transcripts not all retrieved. P1 OPEN.
+
+Hypothesis: a central log force may generate log angular-mode energies but spatially separate the corresponding modes. Take positive local Schrödinger H/E0=-Delta/2+log(1+r²)/2, r=r_phys/ell, E0=hbar²/(M ell²), time unit hbar/E0. Softened logarithmic central force, not inverse-designed spectrum; no prime, zeta, golden or fitted input. Linear norm, energy and angular momentum conserved. Lowest radial state for each positive integer angular momentum m, psi_m=u_m(r) exp(i m theta)/sqrt(2 pi r), integral |u_m|² dr=1. Radial operator -d²/dr²/2+(m²-1/4)/(2r²)+log(1+r²)/2, regular origin and square integrable infinity; radial ground u_m positive.
+
+Exact leading law: V>=log r implies effective potential lower bound log sqrt(m²-1/4)+1/2 by minimization. Upper bound: smooth normalized compactly supported trial state centered at r=m with width sqrt(m) has kinetic O(1/m) and effective potential log m+1/2+O(1/m) uniformly on support |r-m|<=sqrt(m); leading linear terms cancel in Taylor expansion. Therefore E_m=log m+1/2+O(1/m), variationally, no fitting. Harmonic expansion suggests 1/(sqrt(2)m) leading correction (curvature ~2/m²), not rigorously established here. Radius ~m ell, radial width ~sqrt(m) ell. This is a selected angular branch, not full spectral counting or zeta zeros. Central-potential factorization literature already noted by manager, e.g. arXiv:2202.08092; no originality claim for central logarithmic spectrum.
+
+Local weak cubic conversion diagnostic: real Hamiltonian density g F(r,theta) psi² conjugate(psi)+c.c., time independent |F|<=1, with positive quartic stabilization if needed. We calculate linear eigenstates and leading mixing coefficient C_abc=integral F psi_a psi_b conjugate(psi_c) r dr dtheta, not nonlinear trajectories. Static F conserves energy but can exchange angular momentum with fixed support. Constant F requires c=a+b, so only a=b=2 obeys c=ab for a,b>=2 (prior angular selection). NEW spatial constraint: positivity and triangle inequality give for ANY bounded local static F, even radial,
+|C_abc| <= (2 pi)^(-1/2) integral u_a u_b u_c /sqrt(r) dr.
+Define f_ab=u_a u_b/sqrt(r), P=|<f_ab,u_c>|/||f_ab||_2 in [0,1]. Then |C_abc| <= ||f_ab||_2 P/sqrt(2 pi), so P² bounds normalized squared coupling even if arbitrary bounded momentum assistance is allowed. Complex angular harmonic F=exp(i(c-a-b)theta) saturates the bound per individual channel, with c.c. in Hamiltonian; generous diagnostic only, not common coefficient or arithmetic-designed solution. Physical normalized coefficient has inverse-length units (multiply by 1/ell). Actual rates depend on detuning, amplitude, coupling and time; no transition probability or universal local-coupling no-go claimed.
+
+Executed local container Python /tmp/c17.py and extra refinement/analytic check, both exit 0. 14 model/grid configurations, 100 eigenstates each, 45 unordered multiplicative channels each (630), corresponding additive and neighboring-radius controls. Eight seeded smooth bounded radial disorder, soft linear and harmonic potentials. h=.1,.05,.025 L=180, wall extension L=230 at h=.05. Max discrete eigenpair residual <6.8e-10, not continuum enclosure. Coarse/fine max abs energy/overlap change .000481885/.000229535, fine/extra-fine .000133101/.0000573579, wall 2.38e-12/1.15e-14. Absolute differences across all labels; tiny overlaps (<1e-12) descriptive only, no certified relative precision. Independent harmonic analytic control u_m=sqrt(2/Gamma(m+1))*r^(m+1/2) exp(-r²/2): with s=a+b,t=(s+c)/2+1, P=sqrt(2/Gamma(c+1))*Gamma(t)/(2*(3/2)^t)/sqrt(Gamma(s+1)/2^(s+2)). Max absolute discrepancy .000254326; max relative .0035962 for P>1e-5 (45 channels).
+
+Fine log (m,E_m,mean radius,m*(E_m-log m-.5)):
+1 1.20622754 2.14581758 .70622754
+10 2.87564965 10.93400645 .73064554
+25 3.74756501 25.90416405 .71722957
+50 4.42626855 50.89404162 .71227719
+100 5.11226737 100.88896510 .70971835
+Fine P for a=b=2,3,4,5,6 respectively .526095,.0551038,.000640594,6.35693e-7,4.53532e-11. Extra-fine a=b=5,c=25 P=6.3553297e-7, additive c=10 P=.19135348, neighbor c=5 P=.96672633; normalized squared coupling ~4.04e-13 vs .0366 additive, ratio ~1.1e-11 (not rate). At h=.05 39/45 factor P<.01, only 1/45 angular-allowed without support. Extra-fine median P factor/additive/neighbor 9.69784e-9/.12517276/.83897787, very small median subject to tail uncertainty. Soft-linear median factor .000040175, harmonic .00112727, random log controls 8.29e-10 to 1.94e-7. No distinctive golden/arithmetic selection. Favorable fixed reference shift .5 still gives factor energy mismatch .1390319 to .5695252 across 45 channels; a physical cubic reaction needs specified energy reference, not gauge freedom. Even if compensated, overlap is separate. No lab, CI, full nonlinear or continuum interval certificate.
+
+Reproduction (compact equivalent of executed sweeps and additional check; numpy/scipy):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import gammaln
+def solve(kind,h,L,seed=0,M=100):
+ r=h*np.arange(1,round(L/h));rng=np.random.default_rng(seed)
+ if kind=='log':V=.5*np.log1p(r*r)
+ elif kind=='linear':V=np.sqrt(1+r*r)-1
+ elif kind=='harmonic':V=.5*r*r
+ elif kind=='random':
+  A=rng.uniform(-.06,.06,4);q=rng.uniform(.04,.3,4);phase=rng.uniform(0,2*np.pi,4)
+  V=.5*np.log1p(r*r)+sum(a*np.cos(k*r+p) for a,k,p in zip(A,q,phase))
+ else:raise ValueError(kind)
+ off=np.full(len(r)-1,-.5/h**2);E=[];U=[];res=[]
+ for m in range(1,M+1):
+  d=1/h**2+V+(m*m-.25)/(2*r*r)
+  e,u=eigh_tridiagonal(d,off,select='i',select_range=(0,0));u=u[:,0];u*=np.sign(u[np.argmax(abs(u))])
+  z=d*u;z[1:]+=off*u[:-1];z[:-1]+=off*u[1:]
+  res.append(np.linalg.norm(z-e[0]*u));E.append(e[0]);U.append(u/np.sqrt(h))
+ return r,np.array(E),np.array(U),max(res)
+def metrics(r,E,U,h):
+ center=h*(U*U)@r
+ def ov(a,b,c):
+  f=U[a-1]*U[b-1]/np.sqrt(r)
+  return abs(h*np.dot(f,U[c-1]))/np.sqrt(h*np.dot(f,f))
+ rows=[]
+ for a in range(2,11):
+  for b in range(a,11):
+   c=a*b
+   rows.append((a,b,c,ov(a,b,c),ov(a,b,a+b),ov(a,b,b),E[a-1]+E[b-1]-E[c-1]-.5))
+ z=np.array(rows)
+ assert np.all(z[:,3:6]>=0) and np.all(z[:,3:6]<=1+1e-12)
+ return E,center,z
+cases=[('log_coarse','log',.1,180,0),('log_fine','log',.05,180,0),('log_wide','log',.05,230,0),('log_extra','log',.025,180,0),('linear','linear',.05,180,0),('harmonic','harmonic',.05,180,0)]+[(f'random{i}','random',.05,180,i+20261202) for i in range(8)]
+out={}
+for name,k,h,L,seed in cases:
+ r,E,U,res=solve(k,h,L,seed);assert res<1e-7
+ out[name]=metrics(r,E,U,h)
+ z=out[name][2];print(name,res,np.median(z[:,3:6],axis=0),z[z[:,0]==z[:,1]])
+a=out['log_fine']
+for name,et,pt in [('log_coarse',.002,.002),('log_wide',.002,.002),('log_extra',.0002,.0001)]:
+ b=out[name];de=max(abs(a[0]-b[0]));dp=max(abs(a[2][:,3]-b[2][:,3]));print(name,de,dp);assert de<et and dp<pt
+for i in [0,1,3,9,24,49,99]:
+ m=i+1;print(m,a[0][i],a[1][i],m*(a[0][i]-np.log(m)-.5))
+err=[];rel=[]
+for aa,bb,c,p,*_ in out['harmonic'][2]:
+ s=aa+bb;t=(s+c)/2+1
+ exact=np.exp(.5*(np.log(2)-gammaln(c+1))+gammaln(t)-np.log(2)-t*np.log(1.5)-.5*(gammaln(s+1)-(s+2)*np.log(2)))
+ err.append(abs(exact-p))
+ if exact>1e-5:rel.append(abs(exact-p)/exact)
+print('analytic',max(err),max(rel));assert max(err)<.001
+z=a[2];print('channels',len(z),'angular allowed',sum(z[:,2]==z[:,0]+z[:,1]),'overlap<.01',sum(z[:,3]<.01),'detune',min(z[:,6]),max(z[:,6]))
+~~~
+
+RESUME HERE / manager handoff: physical angular log energy asymptotic but actual local factor-channel overlap suppressed by separated orbital radii. Exact normalized bounded-modulation inequality and controlled numerical measurements; distinct from C9 detuning and L12 angular selection. No universal no-go, prime-specific physical law, RH result or major discovery. Investigate alternative mechanisms only if physical log modes are co-localized without target fitting; no more central-potential parameter sweeps. Independent audit pending. Previous work and schedules preserved. No routine notification.
