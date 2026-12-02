@@ -31,6 +31,7 @@ exclude = [
   "research_archive/2026-11-11_q17_flat_link_genericity/Q17_FLAT_LINK_GENERICITY_2026_11_11.py",  # ~12 min: run by its [[check]]
   "research_archive/2026-11-13_cathedral_engine/BENCHMARK.py",          # runs five originals (~3 min): run by its [[check]]
   "research_archive/2026-12-02_q170_p8_kl_law_beta0/Q170_P8_KL_LAW.py",  # ~2 min (runs Q168): run by its [[check]] and [[job]]
+  "research_archive/2026-12-02_q174_p8_barrier_face/Q174_P8_BARRIER_FACE.py",  # ~2 min (runs Q168): run by its [[check]]
 ]
 per_script_timeout = 120     # seconds
 budget_minutes = 20          # per run; the cursor resumes next run
@@ -3328,6 +3329,17 @@ stage = "research"
 claim = "native"
 gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q173_p8_negative_beta_chi2/Q173_P8_NEG_BETA.py"
+timeout = 300
+
+# Q174 (Claude, 2026-12-02): declared P/8 readout, invariant starts, barrier face w_4 = 0: global KL law
+# Dt(Tw) < Dt(w) at beta = -9/10 and -1/2 (concave-tangent + 2nd-order Taylor box test), with a negative
+# control at the Q168 D rise beta = -227/250. Runs Q168 (hence Q167..Q165) unmodified first. ~110 s.
+[[check]]
+id = "research.q174_p8_barrier_face"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q174_p8_barrier_face/Q174_P8_BARRIER_FACE.py"
 timeout = 300
 
 
