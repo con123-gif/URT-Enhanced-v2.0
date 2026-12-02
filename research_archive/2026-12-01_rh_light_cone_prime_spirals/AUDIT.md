@@ -853,3 +853,85 @@ for args in [(0,.55,.10,100,125,'breather'),(0,.18,.10,230,250),(.5,.24,.10,230,
 Physical discriminator: in an independently calibrated long double-sine-Gordon transmission line record both signed topological wall trajectories and energy crossing nested detectors (x_phys=ell R, t_phys=ell T/c, energy E0). The distinction between shell energy and outgoing radiation requires field/gradient/velocity data, not a central spectrum alone. At the model parameters e=.5,v=.24 the observed core decay is dominated by transfer into shell 10<|x|<40 over the tested interval, while e=.3,v=.18 still has appreciable central energy; energy-normalized comparison and matched boundary conditions necessary. No empirical material identification, infinite-time stability proof or arbitrary parameter-to-zeta mapping. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identities; P1 OPEN. AGREE with retirement of direct classical soliton hierarchy as a primary generator; no broader physical no-go. No routine notification.
 
 RESUME HERE: manager may integrate the nested flux control into P-M9; next independently audit the quantized internal collective-coordinate model's physical action scale and continuum mode projection, including comparison to smooth and randomized potentials, without inputting arithmetic frequencies. No protected files, prior research or schedules changed.
+
+
+## P-A8 — 2026-12-02 UTC — independent shape-mode radiation form factor and quantum truncation audit (P-M10)
+
+Internal manager handoff, no routine notification. Read AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c, BOARD.md c587efd534f8c7af18ef78d7f5d66f929ea09b6b (P-M10), AUDIT.md 7c098ca7395d6260b8459567dcfca5714e2daf2b (P-A7). Relevant prior records available; full historical discussion transcripts not independently retrieved. No old research, protected files, physical gates or schedules changed.
+
+AGREE with P-M10's reduced model. With dimensionless x,t, U=(u²−1)²/2, K=tanh x, L=−d²/dx²+4−6 sech²x and f=sqrt(3/2) tanh x sech x, Lf=3f and norm f=1. Expansion of full energy about static K, restricted to u=K+qf, gives V=3q²/2+Cq³+Bq⁴, C=2 int K f³=2(3/2)^(3/2) pi/16, B=int f⁴/2=9/70 by substitution y=tanh x. Norm and coefficients checked independently by quadrature. S0=E0 ell/c_wave, hbar_eff=hbar/S0, dimensionless eigenvalues convert to physical transition angular frequencies (c_wave/ell) Delta E/hbar_eff. Positive leading quartic gives N(E)~D E^(3/4), D=2 sqrt(2) B^(−1/4) Beta(1/4,3/2)/(4 pi hbar_eff) by classical phase-volume and interval bracketing as manager states. Double commutator [q,[H,q]]=hbar_eff² on core; for ground state of confining polynomial, completeness and integration by parts justify energy-weighted sum 2 sum (E_m−E_0)|q_m0|²/hbar_eff²=1. This is NOT a sum rule for a physical full-field spectrum projected onto an invariant subspace (there is none). Source normalization must be independently calibrated.
+
+NEW to this lane: derive exact on-shell continuum matrix element rather than only kinematic permission or off-shell norm leakage. Known classical second harmonic radiation and t^(−1/2) wobble decay (Barashenkov & Oxtoby, Phys Rev E 80 026608, 2009, https://doi.org/10.1103/PhysRevE.80.026608 ; https://arxiv.org/abs/0907.3611, abstracts checked this run). Not a novel fundamental law. Let y=tanh x, S=6K f²=9 y³ sech²x. With real small shape amplitude A cos(omega t), omega=sqrt(3), second order wave equation (d_t²+L)r=−A² S [1+cos(2 omega t)]/2. This assumes outgoing/no incoming waves; energy conserved in full unforced local theory, e=(u_t²+u_x²)/2+U, flux j=−u_t u_x, |j|<=e. The second-order forcing is not itself a closed subsystem. Its monochromatic coefficient per A² is −S/2.
+
+Factorize reflectionless Schrödinger operator using D_j†=−d/dx+j tanh x, D_2†D_1† exp(ikx). Unit traveling-amplitude scattering solution:
+  psi_k(x)=exp(ikx)(3y²−1−k²−3iky)/sqrt((k²+1)(k²+4)),
+  L psi_k=(4+k²)psi_k.
+Define J(k)=int conj(psi_k) S dx for k>0. F_m=int sech^(2m)x exp(−ikx)dx; F_1=pi k/sinh(pi k/2), F_(m+1)/F_m=(k²+4m²)/(2m(2m+1)) from beta integral. Integration by parts gives int y sech^(2m)x exp(−ikx)dx=−ik F_m/(2m). Expanding y³ and y⁵ using y²=1−sech²x yields J=9ik[(k²+4)F_1/2−(k²+19)F_2/4+5 F_3/2]/sqrt((k²+1)(k²+4)), i.e.
+  J(k)= 9ik (k²+4)(2−k²) F_1/[48 sqrt((k²+1)(k²+4))].
+The on-shell k=sqrt((2omega)²−4)=sqrt(8) gives J=−0.768125686881792 i, so no exact second-harmonic dark protection. At k=sqrt(2) a genuine form-factor zero exists but at the WRONG drive frequency sqrt(6); not an autonomous frequency selection. Odd parity by itself does not enforce that zero.
+
+Outgoing Green solution of (L−Omega²)r=−S/2 with time convention exp(−i Omega t) has far right/left traveling amplitude magnitude |J(k)|/(4k) (unit-flux-normalization not used here; unit traveling amplitude, Wronskian magnitude 2k). For real oscillation and both directions the time-averaged outgoing energy flux is P A⁴, P=Omega |J|²/(16k). At Omega=2sqrt(3), P=.045163773847132244. Physical total power scale E0 c_wave/ell. If slowly varying isolated weak wobble remains describable by leading harmonic energy 3A²/2 and this leading outgoing loss, formal balance d(A^−2)/dt=2P/3=.0301091825647548 in dimensionless time. This is the leading multiple-scale prediction, not a uniform-in-time proof from the forced solve. It implies a generic t^(−1/2) amplitude or t^(−1) energy, i.e. e^(−T/2) or e^(−T) after T=ln t, without any prime dynamics. A half exponent in logarithmic time alone is therefore not a discriminating arithmetic observable. The quantized projected high levels cannot be inferred to be exact stationary full-field bound states; classical leakage alone does not prove quantum lifetimes or exclude all low-lying quantum states.
+
+Executed independent local CPU certificate (Python numpy/scipy, OPENBLAS_NUM_THREADS=1 python /tmp/pa8.py). Initial coarse h=.08 response exceeded .012 relative tolerance (.01585), subsequent refinement checked second-order scaled tolerance 3h²; initial sparse stencil lacked explicit shape and failed eigensolver, fixed shape; final run exit 0. Five overlap quadratures matched formula within 1e−11 absolute. Seven complex banded outgoing Helmholtz solves, exact discrete vacuum radiation condition exp(i kh), kh=2 asin(k h/2); both-side outward flux matched source work within 1e−9. At physical second harmonic h=.08,.04,.02, flux .0458794542343,.0453421551485,.0452083351903 (continuum .0451637738471). Frequency controls at h=.025: Omega=1.5 zero flux (evanescent), sqrt(6) 8.3179564e−8 (finite grid error near exact node), 3 -> .0351000267593, 4 -> .0333468838412. Fourth-order sparse oscillator eigenproblem hbar_eff=1, 24 lowest eigenpairs, q grid .04,.02, Dirichlet walls ±16. Fine E0=.82064871, first transitions [1.44754505,2.75894974,4.13399568,5.62147697]; first oscillator strength .924318420, summed first 23 .999999948687. Confirms manager's independent second-order solver and reduced sum rule (not full field). Matched norm odd smooth source y^p sech²x for p=1,3,5,7 and 16 seeded random linear combinations: |J(sqrt2)| for smooth controls [1.07061028,~2.8e−16,.82640666,1.41255657], |J(sqrt8)| [.37480696,.76812569,1.15725758,1.17448019]. Random min/median/max at sqrt2 [.03330262,1.17554475,2.52824918], at sqrt8 [.06852504,.47931652,1.78583056]. These are matched parity/norm FORCING controls, not autonomous field solutions; establish node sensitivity not model universality. No full nonlinear time evolution, full field quantization, experimental data or CI receipt this run.
+
+Reproduction (same executed numerical algorithms):
+~~~python
+import numpy as np
+from scipy.integrate import simpson
+from scipy.linalg import solve_banded
+from scipy.special import beta
+from scipy.sparse import diags
+from scipy.sparse.linalg import eigsh
+x=np.linspace(-30,30,60001);y=np.tanh(x);f=np.sqrt(1.5)*y/np.cosh(x);S=6*y*f*f
+C=2*simpson(y*f**3,x=x);B=.5*simpson(f**4,x=x)
+assert abs(C-2*1.5**1.5*np.pi/16)<1e-12 and abs(B-9/70)<1e-12
+assert abs(simpson(f*f,x=x)-1)<1e-12
+print('coeff',C,B,2*np.sqrt(2)*B**(-.25)*beta(.25,1.5)/(4*np.pi))
+def J(k):
+ return 9j*k*(k*k+4)*(2-k*k)/48/np.sqrt((k*k+1)*(k*k+4))*np.pi*k/np.sinh(np.pi*k/2)
+def psi(k):
+ return np.exp(1j*k*x)*(3*y*y-1-k*k-3j*k*y)/np.sqrt((k*k+1)*(k*k+4))
+for k in [.4,np.sqrt(2),2,np.sqrt(8),4.]:
+ j=simpson(np.conj(psi(k))*S,x=x);print('overlap',k,j,J(k));assert abs(j-J(k))<1e-11
+k=np.sqrt(8);Om=2*np.sqrt(3);P=Om*abs(J(k))**2/(16*k)
+print('radiation',P,'inverse square slope',2*P/3)
+def response(Om,h,L):
+ x=np.linspace(-L,L,round(2*L/h)+1);h=x[1]-x[0];y=np.tanh(x);f=np.sqrt(1.5)*y/np.cosh(x);s=-3*y*f*f
+ k=np.sqrt(complex(Om**2-4));kh=2*np.arcsin(k*h/2);z=np.exp(1j*kh)
+ n=len(x);ab=np.zeros((3,n),complex);ab[0,1:]=-1/h**2;ab[2,:-1]=-1/h**2
+ ab[1]=2/h**2+4-6/np.cosh(x)**2-Om**2
+ ab[1,0]-=z/h**2;ab[1,-1]-=z/h**2
+ r=solve_banded((1,1),ab,s)
+ flux=Om*np.sin(kh).real/(2*h)*(abs(r[0])**2+abs(r[-1])**2)
+ work=Om/2*np.imag(np.vdot(s,r))*h
+ assert abs(flux-work)<1e-9
+ print('forced',Om,h,L,flux,work,abs(r[-1]));return flux
+for h in [.08,.04,.02]:
+ p=response(Om,h,25);assert abs(p/P-1)<3*h*h
+for O in [1.5,np.sqrt(6),3.,4.]:
+ p=response(O,.025,25)
+ if O<2:assert abs(p)<1e-12
+ else:
+  kk=np.sqrt(O*O-4);p0=O*abs(J(kk))**2/(16*kk);assert abs(p-p0)<max(1e-6,.008*p0)
+for dx in [.04,.02]:
+ q=np.linspace(-16,16,round(32/dx)+1)[1:-1];dx=q[1]-q[0];a=1/(24*dx*dx);v=1.5*q*q+C*q**3+B*q**4
+ H=diags([a,-16*a,30*a+v,-16*a,a],[-2,-1,0,1,2],shape=(len(q),len(q)),format='csc')
+ e,u=eigsh(H,k=24,sigma=0,which='LM',v0=np.ones(len(q)));ix=np.argsort(e);e=e[ix];u=u[:,ix]
+ s=2*(e[1:]-e[0])*(u[:,1:].T@(q*u[:,0]))**2
+ print('spectrum',dx,e[:5],e[1:5]-e[0],s[:4],sum(s))
+ assert abs((e[1]-e[0])-1.447532)<1e-4 and abs(sum(s)-1)<1e-5
+norm=np.sqrt(simpson(S*S,x=x));rng=np.random.default_rng(20261202)
+def measured(source,k):
+ source=source*norm/np.sqrt(simpson(source*source,x=x));return abs(simpson(np.conj(psi(k))*source,x=x))
+for p in [1,3,5,7]:
+ src=y**p/np.cosh(x)**2;print('matched odd power',p,measured(src,np.sqrt(2)),measured(src,np.sqrt(8)))
+rr=[]
+for i in range(16):
+ src=sum(a*y**p/np.cosh(x)**2 for a,p in zip(rng.normal(size=4),[1,3,5,7]))
+ rr.append([measured(src,np.sqrt(2)),measured(src,np.sqrt(8))])
+print('random controls min median max',np.min(rr,axis=0),np.median(rr,axis=0),np.max(rr,axis=0))
+~~~
+
+Physical discrimination: calibrate kink width ell, wave speed c_wave, energy E0 and normalized shape displacement A; measure power leaving both ends vs A^4 and harmonic frequency 2sqrt(3)c_wave/ell. Independent driven spatial source with same odd profile at sqrt(6)c_wave/ell has a radiation notch; changing spatial profile at equal norm removes it. The autonomous shape mode is not at this notch. Finite damping, boundaries, higher harmonics and action scale may alter measurable linewidths. Retire this projected polynomial coordinate as direct stable logarithmic arithmetic ladder (manager agrees); no broader no-go for many-body physical state counting, other fields or RH-as-physics. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the stated continuum form factor and reduced quantum model. P1 OPEN. No routine user notification.
+
+RESUME HERE: manager may integrate P-A8 and move to many-body state counting. Independently audit physical canonical partition function vs microcanonical state count, thermodynamic-limit order and observable distinguishability; exponential level multiplicity alone does not imply prime factorization. Do not repeat classical wobble, projected oscillator or half-exponent tests.
