@@ -4071,3 +4071,120 @@ if __name__=='__main__':run()
 ~~~
 
 Status: rigorous finite-model sum rule and fixed finite tree mesh-limit obstruction, local numerical execution with controls; independent audit pending. Neither result provides prime-specific physics or RH proof. No routine notification. RESUME HERE / manager handoff: distributed regular forcing accesses additional spectral weight at same impulse budget, but arbitrary mesh-white drives do not have a physical continuum limit with nonzero finite-band response. A physically calibrated spatial correlation length and strain budget must be held fixed in further comparisons. Do not repeat this sum rule. Next, if assigned, test coherent finite-correlation forcing and the observability cost of extending depth with fixed material and total actuator budget; P1 remains OPEN.
+
+
+## C14 — 2026-12-02 — depth-resolved dark-sector activation at fixed spatial forcing scale
+
+Manager handoff: BOARD P-M7 blob 2100a17d0be461ab72791ab14ecd9a8feb80a28a; C13 CERTIFICATION blob 4a749d4d8eb862e982f1135ac97b0df4544174d9. AGENTS and CONTINUITY_PROTOCOL read. Independent project; no changes to old queues, gates, workflows, or other lanes. P1 OPEN. No new full conversation retrieval this cycle.
+
+Physical hypothesis: a coherent distributed actuator with finite spatial variation can activate symmetry-protected deep modes, but shrinking branch geometry may suppress the depth-resolved accessible weight irrespective of bulk spectral density. This is distinct from C13's frequency-tail sum rule. No primes or zeta data in dynamics or drive. Same finite symmetric binary scalar string tree with root stem length 1, edge length r^j at depth j, free root and fixed leaves, uniform tension and density, Kirchhoff matching. Time in stem transit units, distance in stem length units. D is maximum depth. Positive wave energy; free impulse initial displacement zero and initial velocity f with integral |f|² dx=1 fixes energy 1/2. No damping needed for the following sector energy prediction. Embedded directions are a physical actuator sampling hypothesis only: the intrinsic wave operator is unchanged by the angle labels, no claim of extrinsic curvature coupling or no-crossing embedding.
+
+Exact prediction: let P_J average over all descendant subtree automorphisms below each attachment vertex at depth J-1. It fixes all shallower edges. At each equal local distance along the same descendant generation within a subtree, P_J replaces values by their orbit mean. It is the orthogonal projector onto the invariant sector, commutes with the scalar Kirchhoff wave operator A, and preserves its quadratic form domain. Let g=(I-P_J)f. Then the energy fraction in the union of deep symmetry-noninvariant sectors is exactly ||g||² / ||f||², for initial velocity f. The fraction is constant under undamped evolution: it can also be interpreted as oscillator strength summed over the invariantly defined dark sectors without choosing an arbitrary basis inside degenerate eigenspaces. This is NOT the fraction of all modes above a selected frequency, nor the response of every possible readout. Set L_J=sum_{j=J}^D r^j, the maximum remaining path length from an attachment. For a globally graph-Lipschitz normalized real drive with bound L on |f'|, all values in a given orbit are in a range at most 2 L L_J, hence orbit variance <= L² L_J². Integrate to obtain dark weight <= L² L_J² times total descendant length. This uses only the orbit diameter, not prime spacing.
+
+More general fixed-strain bound: for any finite energy f in the fixed-leaf form domain with ||f||=1, let B=integral |f'|². g vanishes at distal leaves and on the retained edges. From any point x below an attachment, choose a descendant leaf uniformly over subsequent branches; along that path |g(x)|² <= L_J integral_path |g'|² by Cauchy-Schwarz. Average over paths, integrate x. For each y in the subtree, the ancestors x for which that path can contain y form one path of length <=L_J and their path probabilities <=1. Tonelli therefore gives ||g||² <= L_J² integral |g'|² <= L_J² B, using form orthogonality of the projector. Equivalently the continuum noninvariant sector has spectral lower bound 1/L_J². On finite symmetric piecewise linear mesh with lumped mass the factor 3 comparison with consistent mass from C13 gives dark weight <=3 L_J² B and spectral lower bound 1/(3 L_J²). All statements hold at any finite depth, uniformly controlled when B is fixed. If all tension and density are scaled by the same D-dependent constant to keep total material mass fixed, mass-normalized A and normalized sector weight are unchanged; no additional physical geometric assumption follows.
+
+Model-specific stronger prediction (analytic only, not separately asserted in the certificate): use distal envelope E(s)=sin²[(pi/2) min(1,(S_D-s)/ell)], S_D=sum_{j=0}^D r^j. f is proportional to E(s) times an embedded spatial sinusoid of fixed wavevector magnitude 1/ell. On an orbit at level j the envelope is constant and the variation of the sinusoid across the orbit is <=2 L_J/ell. On edge j, E<= (pi/(2ell))² (r^j/(1-r))². Thus integrated normalized dark weight <= C L_J² sum_{j>=J}(2 r^5)^j <= C'(2 r^7)^J if 2r^5<1, with constants depending on ell, r and a lower bound on the drive norm (nonzero stem contribution independent of D). Similarly the envelope derivative is O(r^j) on distal edges, giving uniform B for 2r^3<1, including all tested r. This stronger bound is drive-specific and partly a consequence of its smooth fixed-leaf taper; do not treat the exponent as a universal physical law. Without this taper the stronger bound need not hold. The universal fixed-strain bound above is weaker but does not rely on this profile.
+
+Executed local Python/NumPy/SciPy with OPENBLAS_NUM_THREADS=1, exit 0. 88 configurations (D=3,5,7; r=.4,.5,.6; m=4,8 cells per edge; four embedding controls, plus ell=.25,1 controls and m=16 refinement). Three separately normalized drives E alone, E cos(x/ell+.37), E sin(y/ell+.61), all with fixed physical spatial scale ell, no mesh-white component. Directions are golden-angle by level, shuffled same angles, seeded uniform random, repeated binary angles +/-.65. These are illustrative, not fitted or physical material data; random control uses one fixed seed, no population inference. 440 level projections, 84 direct eigen-sector checks. Largest relative applied commutator defect 2.1497931199460353e-14; max direct eigenspace weight below conservative spectral threshold 1.2446616139190217e-32, max direct spectral weight reconstruction defect 5.551115123125783e-16. Symmetric envelope-only control max dark fraction 1.0154291490098823e-32. All bound assertions passed. Maximum measured B=44.0344722715332 across all profiles/cases; strain is not exactly matched between profiles, but finite uniform model-specific bound exists by the above argument and measured B remains below 45. No claim that B=45 is a fundamental scale or that different forcing shapes have equal strain. Fixed physical wavevector (not stochastic correlation function), fixed impulse budget and bounded strain, independent of mesh. Forcing and shape are model assumptions, not autonomous prime generation.
+
+Representative D=7, r=.5, m=8, ell=.5. Dark fractions (cos,sin) by J:
+golden J1 (.180481,.0286825), J3 (.000353343,.000104772), J5 (4.34e-8,2.38e-8), J7 (1.85e-13,1.11e-13);
+shuffle J1 (.212504,.0600227), J3 (.000106041,.000110703), J5 (2.14e-8,1.79e-8), J7 (9.92e-14,6.63e-14);
+random J1 (.00217038,.479736), J3 (2.23e-5,.000279383), J5 (3.58e-9,1.68e-8), J7 (2.31e-14,8.04e-14);
+binary J1 (5.45e-34,.243227), J3 (9.19e-37,.000269448), J5 (1.84e-40,3.59e-8), J7 (0,1.63e-13).
+J7 is terminal sector, strongly affected by the clamped envelope; not an infinite-depth asymptotic measurement. D=5 mesh 8->16 maximum absolute fraction changes over all levels and profiles for golden/shuffled/random/binary respectively .000229973/.000374836/.000150566/.000258540. No continuum interval enclosure. Bound is much looser than measured deep weights. The intrinsic geometry and its energy law, not golden labels, govern the general restriction. The results demonstrate that counting deep bulk modes is not equivalent to exciting them with physically smooth finite-budget forcing. They do not exclude deliberately structured fine-scale actuators, symmetry-breaking material dynamics, nonlocal interactions, other boundary conditions, or the overarching RH-as-physics hypothesis.
+
+Reproduction (same executed core, comments omitted, output path changed to relative path):
+~~~python
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.linalg import eigh
+import json
+
+def model(D,r,m,kind,seed=1414,ell=.5):
+    rng=np.random.default_rng(seed)
+    edges=[(0,1,0,0,0.)]; tips=[1]; xy=[np.zeros(2),np.array([1.,0.])]; nxt=2
+    for j in range(1,D+1):
+        new=[]
+        angles=2*np.pi*np.arange(2**j)/((1+np.sqrt(5))/2)**2
+        if kind=='shuffle': angles=rng.permutation(angles)
+        if kind=='random': angles=rng.uniform(0,2*np.pi,len(angles))
+        if kind=='binary': angles=np.tile([-.65,.65],2**(j-1))
+        for i,p in enumerate(tips):
+            for bit in range(2):
+                a=2*i+bit; th=angles[a]; edges.append((p,nxt,j,a,th)); xy.append(xy[p]+r**j*np.array([np.cos(th),np.sin(th)]));new.append(nxt);nxt+=1
+        tips=new
+    xy=np.array(xy); n=nxt+len(edges)*(m-1); M=np.zeros(n); G=np.zeros((n,3)); idx=nxt; rr=[];cc=[];vv=[]; edge_ids=[]
+    total=sum(r**j for j in range(D+1)); k=1/ell
+    def profiles(pos,s):
+        env=np.minimum(1,(total-s)/ell); env=np.sin(np.pi/2*env)**2
+        return env[:,None]*np.column_stack([np.ones(len(s)),np.cos(k*pos[:,0]+.37),np.sin(k*pos[:,1]+.61)])
+    for p,q,j,a,th in edges:
+        h=r**j/m; ids=np.array([p]+list(range(idx,idx+m-1))+[q]);idx+=m-1
+        t=np.linspace(0,1,m+1);pos=xy[p]+t[:,None]*(xy[q]-xy[p]); s=sum(r**i for i in range(j))+t*r**j
+        G[ids]=profiles(pos,s);edge_ids.append((j,a,ids))
+        for u,v in zip(ids[:-1],ids[1:]):
+            rr.extend([u,u,v,v]);cc.extend([u,v,u,v]);vv.extend([1/h,-1/h,-1/h,1/h]);M[u]+=h/2;M[v]+=h/2
+    K=coo_matrix((vv,(rr,cc)),shape=(n,n)).tocsr(); keep=np.setdiff1d(np.arange(n),tips); mapidx=np.full(n,-1);mapidx[keep]=np.arange(len(keep));mass=M[keep];K=K[keep][:,keep];F=G[keep]; norm=np.sqrt(np.sum(mass[:,None]*F**2,axis=0));F/=norm
+    B=np.sum(F*(K@F),axis=0); A=K.multiply(1/np.sqrt(mass[:,None])).multiply(1/np.sqrt(mass[None,:])).tocsr()
+    L=(np.pi/2+np.array([0,1,1]))/ell/norm
+    out=[]
+    for J in range(1,D+1):
+        P=F.copy(); tailmass=0.
+        for j in range(J,D+1):
+            group_size=2**(j-J+1)
+            ids=np.array([ids[1:] for jj,a,ids in edge_ids if jj==j])
+            ix=mapidx[ids].reshape(-1,group_size,m)
+            for g in ix:
+                for z in range(m):
+                    v=g[:,z];v=v[v>=0]
+                    if len(v):
+                        assert np.max(mass[v])-np.min(mass[v])<1e-12
+                        P[v]=np.mean(F[v],axis=0);tailmass+=sum(mass[v])
+        diff=F-P; dark=np.sum(mass[:,None]*diff**2,axis=0); Lpath=sum(r**j for j in range(J,D+1))
+        bound=np.minimum(1,np.minimum(tailmass*(L*Lpath)**2,3*B*Lpath**2))
+        assert np.all(dark<=bound+1e-11),(D,r,m,J,dark,bound)
+        Af=(K@F)/mass[:,None]; PAf=Af.copy()
+        for j in range(J,D+1):
+            gs=2**(j-J+1);ids=np.array([ids[1:] for jj,a,ids in edge_ids if jj==j]);ix=mapidx[ids].reshape(-1,gs,m)
+            for g in ix:
+                for z in range(m):
+                    v=g[:,z];v=v[v>=0]
+                    if len(v): PAf[v]=np.mean(Af[v],axis=0)
+        AP=(K@P)/mass[:,None]; err=np.linalg.norm(np.sqrt(mass[:,None])*(AP-PAf))/max(1,np.linalg.norm(np.sqrt(mass[:,None])*Af));assert err<1e-9
+        out.append(dict(J=J,dark=dark.tolist(),bound=bound.tolist(),comm=float(err),path=Lpath))
+    eigcheck=[]
+    if D<=3 and m<=8:
+        lam,V=eigh(A.toarray()); assert lam[0]>0
+        for row in out:
+            J=row['J'];P=F.copy()
+            for j in range(J,D+1):
+                gs=2**(j-J+1);ids=np.array([ids[1:] for jj,a,ids in edge_ids if jj==j]);ix=mapidx[ids].reshape(-1,gs,m)
+                for g in ix:
+                    for z in range(m):
+                        v=g[:,z];v=v[v>=0]
+                        if len(v):P[v]=np.mean(F[v],axis=0)
+            w=(V.T@(np.sqrt(mass[:,None])*(F-P)))**2; low=lam<1/(3*row['path']**2); leak=np.sum(w[low],axis=0); budget=np.max(abs(w.sum(axis=0)-row['dark']));assert max(leak)<1e-12 and budget<1e-12
+            eigcheck.append([J,float(max(leak)),float(budget)])
+    return dict(D=D,r=r,m=m,kind=kind,ell=ell,N=len(keep),B=B.tolist(),levels=out,eigcheck=eigcheck)
+
+def run():
+    rows=[]
+    for D in [3,5,7]:
+      for r in [.4,.5,.6]:
+       for m in [4,8]:
+        for kind in ['golden','shuffle','random','binary']:
+         rows.append(model(D,r,m,kind))
+    for D in [3,5,7]:
+      for kind in ['golden','random']:
+       for ell in [.25,1.]: rows.append(model(D,.5,8,kind,ell=ell))
+    for kind in ['golden','shuffle','random','binary']:rows.append(model(5,.5,16,kind))
+    print('cases',len(rows),'projection tests',sum(len(x['levels']) for x in rows),'eig checks',sum(len(x['eigcheck']) for x in rows),'max comm',max(y['comm'] for x in rows for y in x['levels']),'max B',max(max(x['B']) for x in rows))
+    for x in rows:
+      if x['D'] in [3,5,7] and x['r']==.5 and x['m']==8 and x['ell']==.5:
+        print(x['D'],x['kind'],'B',np.round(x['B'],5),'dark',[ (y['J'], np.round(y['dark'][1:],9).tolist()) for y in x['levels']])
+    with open('c14_results.json','w') as f:json.dump(rows,f)
+if __name__=='__main__':run()
+~~~
+
+RESUME HERE / manager handoff: C14 supplies a spatially resolved conserved-energy selection constraint independent of frequency-tail integration, and explicit bounded-strain coherent controls. No prime-specific physics or RH implication. Independent audit pending; no routine user notification. Retire symmetric shrinking-tree mode count as standalone arithmetic evidence unless an independently generated coupling can break the symmetry while maintaining physical budgets. If manager assigns further work, test such dynamical symmetry breaking against this projector baseline rather than repeating prescribed forcing sweeps.
