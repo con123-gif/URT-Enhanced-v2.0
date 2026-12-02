@@ -2478,3 +2478,683 @@ console.log(JSON.stringify(experiment(),null,2));
 Physical discriminator: prepare two independently calibrated opposite-parity resonator modes and a freely moving internal mechanical element whose displacement mixes the two modes; determine detuning, oscillator frequency, action and mixing coefficient independently from low-amplitude spectroscopy and displacement calibration. Scan action across Ncrit=d O²/(2g²); compare measured early exponential growth, opposite seed signs, mechanical energy and reciprocal wave energy exchange. Test under detuning and mechanical-frequency changes. Finite loss, pumps, extra modes, rotating-wave validity and nonlinear saturation in real hardware require separate validation. This is a known-type symmetry-breaking instability and an ordinary tunable half-power onset, not evidence of arithmetic or a fundamental RH law.
  
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for fixed-action threshold, relative equilibrium and executed finite-dimensional control; independent audit pending. Retire as arithmetic generator. It establishes that reciprocal energy exchange and spontaneous parity selection can coexist with a material-dependent threshold. No substantial new fundamental discovery or decisive broad falsification; no user notification. RESUME HERE: coordinate next distinct dynamic observable with board; do not repeat static load sweeps, action-constrained generic instability or other lanes. No protected edits, board changes or schedule changes.
+
+
+## X26 — distinguish moving geometry from geometry selected by prepared actions (2026-12-02)
+
+P-M20 Synthesis handoff, BOARD blob 4111064a9d48a870bf6a8e93236e91cbd2284d9c; X25 prior EXPOSITION blob fd5cf83532037658369f067f05d444190cbf3595. Root AGENTS read. Prior X6–X25 headings checked; no aspect/action ensemble model found there. The manager owns hyperbolic moduli geometry; this is a separate tabletop measurement protocol using two calibrated modes and a mechanical shape coordinate only. No arithmetic or zeta inputs. Hypothesis: reversible radiation stress could autonomously select a universal aspect ratio; discriminate equal-action preparation from independently thermalized excitation.
+
+Take a fixed-area rectangular resonator with lengths L0 exp(q), L0 exp(-q). For two ideal axial modes, frequency factors w=exp(-q), v=exp(q) in units of their common frequency. Use a finite-dimensional effective Hamiltonian H=p²/(2M)+Kq²/2+(u²+w²x²+z²+v²y²)/2, where (x,u),(y,z) are canonical oscillator quadratures and (q,p) the shape pair. q is dimensionless log aspect (log physical aspect=2q); H dimensionless in energy unit E0, time in t0, M dimensionless physical generalized inertia divided by E0 t0²; all frequencies in t0^-1. K>0, M>0; total energy positive and exactly conserved in autonomous Hamiltonian dynamics. General controls w=exp(-a q), v=exp(b q) with positive a,b. The shape equation M qddot=a w² x²-b v² y²-Kq follows from the SAME Hamiltonian. This lumped model neglects moving-wall mode conversion, other modes and finite-speed boundary deformation; not exact Maxwell dynamics.
+
+For slow shape variation relative to both carrier periods, the classical oscillator actions J=(u²+w²x²)/(2w), L=(z²+v²y²)/(2v) are approximate adiabatic invariants, not exact conservation laws for the full model. At fixed actions, averaged potential U=Kq²/2+Jw+Lv; U''=K+a²Jw+b²Lv>0 gives unique minimum q*. In the symmetric unconfined K=0 case q*=log(J/L)/2. Thus equal actions yield square geometry, but asymmetric prepared actions yield other aspects even though the coupled dynamics are autonomous. At K>0 balance is Kq*=aJw-bLv. No attracting equilibrium is claimed.
+
+Exact classical equilibrium control: in a canonical ensemble at inverse dimensionless temperature beta, integrating out the two oscillator pairs and p gives density of q proportional to exp(-beta Kq²/2)/(wv). Hence q is Gaussian with mean (a-b)/(beta K) and variance 1/(beta K); for equal exponents the wave contribution to the potential of mean force is exactly flat, regardless of temperature. Each conditional oscillator energy has mean 1/beta, so symmetric mean radiation stress is zero at EVERY q, not just at the square. For K=0 on unbounded q the symmetric marginal is nonnormalizable; on an independently fixed finite q interval it is uniform. At fixed total energy with K>0 the classical microcanonical phase-volume density of q also factors as (E-Kq²/2)_+^(3/2)/(wv) on integrating out four oscillator coordinates and p with delta(E-H): rescale to five-dimensional quadratic energy shell. No dynamical ergodicity claimed. Quantum zero-point and thermal mode sums, boundary losses and additional modes change the result; no claim for a full photon gas.
+
+Executed JS velocity-Verlet for 32 full Hamiltonian trajectories and averaged counterparts, including 12 randomized action/slopes, two step refinements and three inertias with two phases for each of three action ratios. 13 exact-ensemble Monte Carlo controls of 100000 independent samples each (NOT trajectories or proof of mixing), including equal-power and random slope controls. Assertions executed twice successfully. Ensemble draws use analytic marginal and conditional Gaussian oscillator coordinates, thus verify sampling and unconditional mean-force relation, not independently derive the marginal. At M=1600 the largest tested action error was .01817, shape trajectory error .02080; main run energy drift <=.00007623, coarser refinement .00028670. At equal exponents and K=.25, q*= -0.306013, 0, +0.306013 for action ratios .5,1,2. Equilibrium shape changes with preparation even at identical total action. Full receipt and code follow.
+
+```json
+{
+  "count": 32,
+  "maxH": 0.00007622485481639796,
+  "byM": [
+    {
+      "M": 100,
+      "errQ": 0.07010015449306503,
+      "errJ": 0.043573775357068634
+    },
+    {
+      "M": 400,
+      "errQ": 0.06915385226876383,
+      "errJ": 0.01762755811875305
+    },
+    {
+      "M": 1600,
+      "errQ": 0.019493838576915223,
+      "errJ": 0.008025928904291657
+    }
+  ],
+  "runs": [
+    {
+      "J": 0.6666666666666666,
+      "L": 1.3333333333333333,
+      "a": 1,
+      "b": 1,
+      "M": 100,
+      "phase": 0,
+      "dt": 0.015,
+      "eq": -0.30601276840142155,
+      "lo": -0.47063116993010157,
+      "hi": -0.1426765260046429,
+      "errH": 0.00006570770961977779,
+      "errJ": 0.019399329300535895,
+      "errQ": 0.0652436049712542
+    },
+    {
+      "J": 0.6666666666666666,
+      "L": 1.3333333333333333,
+      "a": 1,
+      "b": 1,
+      "M": 100,
+      "phase": 1.3,
+      "dt": 0.015,
+      "eq": -0.30601276840142155,
+      "lo": -0.4687042232803366,
+      "hi": -0.14475079849764627,
+      "errH": 0.00005888997391800821,
+      "errJ": 0.020366524787735152,
+      "errQ": 0.04978869262302138
+    },
+    {
+      "J": 0.6666666666666666,
+      "L": 1.3333333333333333,
+      "a": 1,
+      "b": 1,
+      "M": 400,
+      "phase": 0,
+      "dt": 0.015,
+      "eq": -0.30601276840142155,
+      "lo": -0.4594271353177618,
+      "hi": -0.15296270226627368,
+      "errH": 0.00006552591384811901,
+      "errJ": 0.008555764481128714,
+      "errQ": 0.02692289683408039
+    },
+    {
+      "J": 0.6666666666666666,
+      "L": 1.3333333333333333,
+      "a": 1,
+      "b": 1,
+      "M": 400,
+      "phase": 1.3,
+      "dt": 0.015,
+      "eq": -0.30601276840142155,
+      "lo": -0.4592578520594029,
+      "hi": -0.15307685314849143,
+      "errH": 0.00005916991606236266,
+      "errJ": 0.008810697685724622,
+      "errQ": 0.023876167582091212
+    },
+    {
+      "J": 0.6666666666666666,
+      "L": 1.3333333333333333,
+      "a": 1,
+      "b": 1,
+      "M": 1600,
+      "phase": 0,
+      "dt": 0.015,
+      "eq": -0.30601276840142155,
+      "lo": -0.4570837255704867,
+      "hi": -0.1552654829531444,
+      "errH": 0.00006507569175939754,
+      "errJ": 0.004021349013855979,
+      "errQ": 0.012282322611130658
+    },
+    {
+      "J": 0.6666666666666666,
+      "L": 1.3333333333333333,
+      "a": 1,
+      "b": 1,
+      "M": 1600,
+      "phase": 1.3,
+      "dt": 0.015,
+      "eq": -0.30601276840142155,
+      "lo": -0.4569307809691497,
+      "hi": -0.15518821314150452,
+      "errH": 0.000059021204177112097,
+      "errJ": 0.004050443183710617,
+      "errQ": 0.011948739771429462
+    },
+    {
+      "J": 1,
+      "L": 1,
+      "a": 1,
+      "b": 1,
+      "M": 100,
+      "phase": 0,
+      "dt": 0.015,
+      "eq": -4.235164736271502e-21,
+      "lo": -0.18352000702754656,
+      "hi": 0.16407529590378173,
+      "errH": 0.0000429094724244683,
+      "errJ": 0.043573775357068634,
+      "errQ": 0.07010015449306503
+    },
+    {
+      "J": 1,
+      "L": 1,
+      "a": 1,
+      "b": 1,
+      "M": 100,
+      "phase": 1.3,
+      "dt": 0.015,
+      "eq": -4.235164736271502e-21,
+      "lo": -0.16240830968376618,
+      "hi": 0.16290025693720955,
+      "errH": 0.00005202303932394514,
+      "errJ": 0.023874632664166673,
+      "errQ": 0.052129746284474476
+    },
+    {
+      "J": 1,
+      "L": 1,
+      "a": 1,
+      "b": 1,
+      "M": 400,
+      "phase": 0,
+      "dt": 0.015,
+      "eq": -4.235164736271502e-21,
+      "lo": -0.158841352528354,
+      "hi": 0.1589788977777055,
+      "errH": 0.000042556763127921116,
+      "errJ": 0.01303555559513736,
+      "errQ": 0.06915385226876383
+    },
+    {
+      "J": 1,
+      "L": 1,
+      "a": 1,
+      "b": 1,
+      "M": 400,
+      "phase": 1.3,
+      "dt": 0.015,
+      "eq": -4.235164736271502e-21,
+      "lo": -0.1628957825733903,
+      "hi": 0.161288683158609,
+      "errH": 0.00005196792824158081,
+      "errJ": 0.01762755811875305,
+      "errQ": 0.03430477895864699
+    },
+    {
+      "J": 1,
+      "L": 1,
+      "a": 1,
+      "b": 1,
+      "M": 1600,
+      "phase": 0,
+      "dt": 0.015,
+      "eq": -4.235164736271502e-21,
+      "lo": -0.154042468366953,
+      "hi": 0.1535523394946124,
+      "errH": 0.00004273209249461285,
+      "errJ": 0.008025928904291657,
+      "errQ": 0.012957665413304752
+    },
+    {
+      "J": 1,
+      "L": 1,
+      "a": 1,
+      "b": 1,
+      "M": 1600,
+      "phase": 1.3,
+      "dt": 0.015,
+      "eq": -4.235164736271502e-21,
+      "lo": -0.15051340428433865,
+      "hi": 0.15053859228601058,
+      "errH": 0.00005198194978595083,
+      "errJ": 0.0045595897760569715,
+      "errQ": 0.019493838576915223
+    },
+    {
+      "J": 1.3333333333333333,
+      "L": 0.6666666666666666,
+      "a": 1,
+      "b": 1,
+      "M": 100,
+      "phase": 0,
+      "dt": 0.015,
+      "eq": 0.30601276840142155,
+      "lo": 0.1421876232552776,
+      "hi": 0.4689092672110004,
+      "errH": 0.00005463547509831912,
+      "errJ": 0.020577793428474767,
+      "errQ": 0.0417050507528714
+    },
+    {
+      "J": 1.3333333333333333,
+      "L": 0.6666666666666666,
+      "a": 1,
+      "b": 1,
+      "M": 100,
+      "phase": 1.3,
+      "dt": 0.015,
+      "eq": 0.30601276840142155,
+      "lo": 0.15049393586948628,
+      "hi": 0.4638132733966654,
+      "errH": 0.0000715847740804243,
+      "errJ": 0.01799410258880929,
+      "errQ": 0.04365425138145318
+    },
+    {
+      "J": 1.3333333333333333,
+      "L": 0.6666666666666666,
+      "a": 1,
+      "b": 1,
+      "M": 400,
+      "phase": 0,
+      "dt": 0.015,
+      "eq": 0.30601276840142155,
+      "lo": 0.15288008563604907,
+      "hi": 0.45925368086656354,
+      "errH": 0.000053526474809606484,
+      "errJ": 0.008820497991182119,
+      "errQ": 0.015923944323941508
+    },
+    {
+      "J": 1.3333333333333333,
+      "L": 0.6666666666666666,
+      "a": 1,
+      "b": 1,
+      "M": 400,
+      "phase": 1.3,
+      "dt": 0.015,
+      "eq": 0.30601276840142155,
+      "lo": 0.15455799297465508,
+      "hi": 0.45777113644150835,
+      "errH": 0.00007162557386886093,
+      "errJ": 0.008168447385978883,
+      "errQ": 0.021774459244348066
+    },
+    {
+      "J": 1.3333333333333333,
+      "L": 0.6666666666666666,
+      "a": 1,
+      "b": 1,
+      "M": 1600,
+      "phase": 0,
+      "dt": 0.015,
+      "eq": 0.30601276840142155,
+      "lo": 0.1554688743559803,
+      "hi": 0.4567604632155088,
+      "errH": 0.000053614935083046156,
+      "errJ": 0.004098196118396236,
+      "errQ": 0.0066575672688089504
+    },
+    {
+      "J": 1.3333333333333333,
+      "L": 0.6666666666666666,
+      "a": 1,
+      "b": 1,
+      "M": 1600,
+      "phase": 1.3,
+      "dt": 0.015,
+      "eq": 0.30601276840142155,
+      "lo": 0.1558257733247,
+      "hi": 0.45647844654205594,
+      "errH": 0.00007188724834161775,
+      "errJ": 0.003919437136354564,
+      "errQ": 0.010567688909180084
+    },
+    {
+      "J": 1.130293357507697,
+      "L": 0.869706642492303,
+      "a": 1.2600297534721903,
+      "b": 1.090510235365946,
+      "M": 1600,
+      "phase": 2.374148964625783,
+      "dt": 0.015,
+      "eq": 0.15828683208216776,
+      "lo": 0.00881629095849878,
+      "hi": 0.314460902261236,
+      "errH": 0.00007240189956359,
+      "errJ": 0.007937305339283496,
+      "errQ": 0.015759709274297373
+    },
+    {
+      "J": 1.1547751135755635,
+      "L": 0.8452248864244364,
+      "a": 1.242983842350077,
+      "b": 0.8452996994485147,
+      "M": 1600,
+      "phase": 6.256104390998371,
+      "dt": 0.015,
+      "eq": 0.29685449093775895,
+      "lo": 0.14870503321829884,
+      "hi": 0.44763114849790775,
+      "errH": 0.000052248213431194124,
+      "errJ": 0.005581002595547613,
+      "errQ": 0.008169108056647667
+    },
+    {
+      "J": 1.1981652170561543,
+      "L": 0.8018347829438456,
+      "a": 1.0284269541385584,
+      "b": 1.340949421573896,
+      "M": 1600,
+      "phase": 5.840913407024928,
+      "dt": 0.015,
+      "eq": 0.05273032607230882,
+      "lo": -0.10154632805622997,
+      "hi": 0.20344519586714374,
+      "errH": 0.00006070126234036799,
+      "errJ": 0.007825577751674473,
+      "errQ": 0.014994781438350417
+    },
+    {
+      "J": 1.1481960614681102,
+      "L": 0.8518039385318898,
+      "a": 0.833898947655689,
+      "b": 0.8109585234080441,
+      "M": 1600,
+      "phase": 2.254409762476571,
+      "dt": 0.015,
+      "eq": 0.1671875038064235,
+      "lo": 0.01713144393963954,
+      "hi": 0.3208100836552233,
+      "errH": 0.0000560868526321423,
+      "errJ": 0.0038561565694128497,
+      "errQ": 0.009914793134510547
+    },
+    {
+      "J": 1.10648000930731,
+      "L": 0.89351999069269,
+      "a": 1.2944579159724525,
+      "b": 0.7276959844049997,
+      "M": 1600,
+      "phase": 6.042738639009185,
+      "dt": 0.015,
+      "eq": 0.34224930381130825,
+      "lo": 0.19492339490485516,
+      "hi": 0.493425709921577,
+      "errH": 0.00006613096324792345,
+      "errJ": 0.006077599431737246,
+      "errQ": 0.012275442317016383
+    },
+    {
+      "J": 1.2140952310244986,
+      "L": 0.7859047689755014,
+      "a": 0.7186067000846379,
+      "b": 1.0825703195412644,
+      "M": 1600,
+      "phase": 0.6840387790696696,
+      "dt": 0.015,
+      "eq": 0.012024391555060736,
+      "lo": -0.14148330637479326,
+      "hi": 0.16210314489939195,
+      "errH": 0.000045145739213880987,
+      "errJ": 0.00656688755095769,
+      "errQ": 0.015604391303015561
+    },
+    {
+      "J": 1.302804432652132,
+      "L": 0.697195567347868,
+      "a": 0.8679498713347129,
+      "b": 1.1246953508001751,
+      "M": 1600,
+      "phase": 5.776726177302189,
+      "dt": 0.015,
+      "eq": 0.1625092699540433,
+      "lo": 0.01019147513316937,
+      "hi": 0.3145766676528392,
+      "errH": 0.0000662009194482005,
+      "errJ": 0.008755995030190311,
+      "errQ": 0.014412986941927913
+    },
+    {
+      "J": 1.1808168074871859,
+      "L": 0.8191831925128142,
+      "a": 1.1027686825837009,
+      "b": 1.1064895724062809,
+      "M": 1600,
+      "phase": 3.325004334454425,
+      "dt": 0.015,
+      "eq": 0.14852044537332976,
+      "lo": -0.002149639204389944,
+      "hi": 0.29962298503718293,
+      "errH": 0.000037655891049315215,
+      "errJ": 0.018160793610410453,
+      "errQ": 0.02079339583703549
+    },
+    {
+      "J": 1.0859901726507402,
+      "L": 0.9140098273492598,
+      "a": 0.8107014881330542,
+      "b": 0.7596466098097153,
+      "M": 1600,
+      "phase": 0.7922260737838224,
+      "dt": 0.015,
+      "eq": 0.12556283759590325,
+      "lo": -0.024670672815599853,
+      "hi": 0.27726561120545146,
+      "errH": 0.000055401508197494564,
+      "errJ": 0.0031178248278992404,
+      "errQ": 0.008289606551644152
+    },
+    {
+      "J": 0.8348937224945715,
+      "L": 1.1651062775054286,
+      "a": 0.8107171323965303,
+      "b": 0.899914272420574,
+      "M": 1600,
+      "phase": 3.7627319199638443,
+      "dt": 0.015,
+      "eq": -0.21770766980900297,
+      "lo": -0.3688766223062941,
+      "hi": -0.06731611213932137,
+      "errH": 0.000040003649659947627,
+      "errJ": 0.0028600873901563073,
+      "errQ": 0.0017397777782343637
+    },
+    {
+      "J": 1.306290123825446,
+      "L": 0.6937098761745538,
+      "a": 0.8995688073220662,
+      "b": 0.734119700093288,
+      "M": 1600,
+      "phase": 5.462790040490217,
+      "dt": 0.015,
+      "eq": 0.4248364513245715,
+      "lo": 0.27551684969505175,
+      "hi": 0.5753567234308098,
+      "errH": 0.00007622485481639796,
+      "errJ": 0.003285115737760913,
+      "errQ": 0.011882348744061633
+    },
+    {
+      "J": 0.9780438416876143,
+      "L": 1.0219561583123857,
+      "a": 0.6829158785636537,
+      "b": 1.1178781033609995,
+      "M": 1600,
+      "phase": 1.4812627495871857,
+      "dt": 0.015,
+      "eq": -0.25519354297783403,
+      "lo": -0.40886709953009087,
+      "hi": -0.10455281291535136,
+      "errH": 0.000053720726261863305,
+      "errJ": 0.004073512080887021,
+      "errQ": 0.011312595616217669
+    }
+  ],
+  "refine": [
+    {
+      "J": 1.3333333333333333,
+      "L": 0.6666666666666666,
+      "a": 1,
+      "b": 1,
+      "M": 1600,
+      "phase": 1.3,
+      "dt": 0.03,
+      "eq": 0.30601276840142155,
+      "lo": 0.15565156437143243,
+      "hi": 0.456467073479917,
+      "errH": 0.00028669797404456965,
+      "errJ": 0.0038767954483034384,
+      "errQ": 0.010766200941350834
+    },
+    {
+      "J": 1.3333333333333333,
+      "L": 0.6666666666666666,
+      "a": 1,
+      "b": 1,
+      "M": 1600,
+      "phase": 1.3,
+      "dt": 0.0075,
+      "eq": 0.30601276840142155,
+      "lo": 0.15587138318442445,
+      "hi": 0.4564806356055158,
+      "errH": 0.00001797265967184991,
+      "errJ": 0.003925182679516248,
+      "errQ": 0.010536842495621701
+    }
+  ],
+  "thermal": [
+    {
+      "a": 1,
+      "b": 1,
+      "mu": 0,
+      "mean": -0.0017795561205172074,
+      "variance": 0.9962530861638473,
+      "force": 0.0011814627132623564,
+      "forceSE": 0.0017559923883490075
+    },
+    {
+      "a": 0.5,
+      "b": 0.5,
+      "mu": 0,
+      "mean": -0.0006502485337690523,
+      "variance": 0.9913192328925265,
+      "force": 0.00015515053418407648,
+      "forceSE": 0.001112831665177416
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "mu": 0,
+      "mean": 0.002502137346944501,
+      "variance": 0.9986951675148847,
+      "force": -0.001928684270403469,
+      "forceSE": 0.003241391811768267
+    },
+    {
+      "a": 0.75,
+      "b": 1.25,
+      "mu": -0.5,
+      "mean": -0.502700565827919,
+      "variance": 0.9951894967896553,
+      "force": -0.0018649438691753781,
+      "forceSE": 0.001808107815335795
+    },
+    {
+      "a": 1.25,
+      "b": 0.75,
+      "mu": 0.5,
+      "mean": 0.4975987055120181,
+      "variance": 1.0052344187445827,
+      "force": 0.0002798866151717911,
+      "forceSE": 0.0018036226356915243
+    },
+    {
+      "a": 1.0177766325883568,
+      "b": 1.2380584918893875,
+      "mu": -0.22028185930103072,
+      "mean": -0.21996609261798505,
+      "variance": 1.0004241485401526,
+      "force": 0.0017406180654093405,
+      "forceSE": 0.0019465763919931129
+    },
+    {
+      "a": 1.0999115399084984,
+      "b": 0.8446655509062111,
+      "mu": 0.25524598900228734,
+      "mean": 0.2628519910122321,
+      "variance": 1.0090196211216815,
+      "force": -0.0024359731833202454,
+      "forceSE": 0.0017408879464265584
+    },
+    {
+      "a": 0.7148215184919536,
+      "b": 0.8767671764828264,
+      "mu": -0.1619456579908728,
+      "mean": -0.16096900875174158,
+      "variance": 1.0099264048193062,
+      "force": 0.0003232973817293268,
+      "forceSE": 0.0014931106970251112
+    },
+    {
+      "a": 1.0731344341300428,
+      "b": 0.8826696668751537,
+      "mu": 0.19046476725488914,
+      "mean": 0.19375689766239662,
+      "variance": 1.0042616679739989,
+      "force": 0.00045683607696145843,
+      "forceSE": 0.0017441596128928108
+    },
+    {
+      "a": 1.1159547227434814,
+      "b": 1.1235739507712423,
+      "mu": -0.007619228027760938,
+      "mean": -0.003493067815091249,
+      "variance": 0.9921120178286055,
+      "force": 0.0012189937990664634,
+      "forceSE": 0.0019350142587347245
+    },
+    {
+      "a": 1.1191068596206606,
+      "b": 0.7342094373889267,
+      "mu": 0.38489742223173384,
+      "mean": 0.38778341916357567,
+      "variance": 1.0033317421128713,
+      "force": -0.0013951626972617706,
+      "forceSE": 0.0016819232340334188
+    },
+    {
+      "a": 1.3524691606871784,
+      "b": 1.318392182979733,
+      "mu": 0.034076977707445444,
+      "mean": 0.03241385283553363,
+      "variance": 1.0026126238013533,
+      "force": 0.004590635830697618,
+      "forceSE": 0.0022685639539579976
+    },
+    {
+      "a": 0.9370736970566214,
+      "b": 1.184292529989034,
+      "mu": -0.24721883293241254,
+      "mean": -0.24061936407989348,
+      "variance": 1.0009155352077033,
+      "force": -0.0038516737991131198,
+      "forceSE": 0.0018572985348245074
+    }
+  ]
+}
+```
+
+```javascript
+function experiment(){
+let seed=2612026;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+.5)/4294967296}function normal(){return Math.sqrt(-2*Math.log(rand()))*Math.cos(2*Math.PI*rand())}
+const K=.25;
+function freq(q,a,b){return [Math.exp(-a*q),Math.exp(b*q)]}
+function equilibrium(J,L,a,b){let lo=-5,hi=5;for(let i=0;i<70;i++){let q=(lo+hi)/2,[w,v]=freq(q,a,b);if(a*J*w-b*L*v-K*q>0)lo=q;else hi=q}return (lo+hi)/2}
+function dyn(J,L,a,b,M,phase,dt=.015){
+let eq=equilibrium(J,L,a,b),q=eq+.15,Q=q,p=0,P=0,[w,v]=freq(q,a,b),x=Math.sqrt(2*J/w)*Math.cos(phase),u=-Math.sqrt(2*J*w)*Math.sin(phase),y=Math.sqrt(2*L/v)*Math.cos(phase+.71),z=-Math.sqrt(2*L*v)*Math.sin(phase+.71);
+function energy(){let [w,v]=freq(q,a,b);return p*p/(2*M)+K*q*q/2+(u*u+w*w*x*x+z*z+v*v*y*y)/2}
+function forces(){let [w,v]=freq(q,a,b);return [a*w*w*x*x-b*v*v*y*y-K*q,-w*w*x,-v*v*y]}
+function av(q){let [w,v]=freq(q,a,b);return a*J*w-b*L*v-K*q}
+let H=energy(),errH=0,errJ=0,errQ=0,lo=Infinity,hi=-Infinity,steps=Math.ceil(20*Math.sqrt(M)/dt),h=20*Math.sqrt(M)/steps;
+for(let i=0;i<steps;i++){
+let f=forces();p+=h*f[0]/2;u+=h*f[1]/2;z+=h*f[2]/2;P+=h*av(Q)/2;
+q+=h*p/M;x+=h*u;y+=h*z;Q+=h*P/M;
+f=forces();p+=h*f[0]/2;u+=h*f[1]/2;z+=h*f[2]/2;P+=h*av(Q)/2;
+if(i%16===0||i===steps-1){let [w,v]=freq(q,a,b);errH=Math.max(errH,Math.abs(energy()/H-1));errJ=Math.max(errJ,Math.abs((u*u+w*w*x*x)/(2*w*J)-1),Math.abs((z*z+v*v*y*y)/(2*v*L)-1));errQ=Math.max(errQ,Math.abs(q-Q));lo=Math.min(lo,q);hi=Math.max(hi,q)}
+}
+return {J,L,a,b,M,phase,dt,eq,lo,hi,errH,errJ,errQ}
+}
+let runs=[];for(let r of [.5,1,2])for(let M of [100,400,1600])for(let phase of [0,1.3])runs.push(dyn(2*r/(1+r),2/(1+r),1,1,M,phase));
+for(let i=0;i<12;i++){let r=.5+1.5*rand(),a=.65+.7*rand(),b=.65+.7*rand();runs.push(dyn(2*r/(1+r),2/(1+r),a,b,1600,6.28*rand()))}
+let refine=[dyn(4/3,2/3,1,1,1600,1.3,.03),dyn(4/3,2/3,1,1,1600,1.3,.0075)];
+let thermal=[];for(let [a,b] of [[1,1],[.5,.5],[2,2],[.75,1.25],[1.25,.75],...Array.from({length:8},()=>[.6+.8*rand(),.6+.8*rand()])]){
+let beta=4,mu=(a-b)/(beta*K),sd=1/Math.sqrt(beta*K),N=100000,s=0,s2=0,f=0,f2=0;
+for(let i=0;i<N;i++){let q=mu+sd*normal(),X=normal()/Math.sqrt(beta),Y=normal()/Math.sqrt(beta);let force=a*X*X-b*Y*Y-K*q;s+=q;s2+=q*q;f+=force;f2+=force*force}
+let mean=s/N,variance=s2/N-mean*mean,force=f/N,forceSE=Math.sqrt((f2/N-force*force)/N);
+thermal.push({a,b,mu,mean,variance,force,forceSE})
+}
+let max=(r,k)=>Math.max(...r.map(x=>x[k])),byM=[100,400,1600].map(M=>({M,errQ:max(runs.slice(0,18).filter(x=>x.M===M),"errQ"),errJ:max(runs.slice(0,18).filter(x=>x.M===M),"errJ")}));
+if(!(max(runs,"errH")<.002&&max(runs.filter(x=>x.M===1600),"errQ")<.03&&max(runs.filter(x=>x.M===1600),"errJ")<.04&&thermal.every(t=>Math.abs(t.mean-t.mu)<.02&&Math.abs(t.variance-1)<.025&&Math.abs(t.force)<5*t.forceSE)))throw Error(JSON.stringify({runs,thermal,refine,byM}));
+return {count:runs.length+refine.length,maxH:max(runs,"errH"),byM,runs,refine,thermal}
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Physical falsification protocol: measure q from orthogonal length gauges; measure individual mode energies and calibrated frequencies, derive actions E_i/omega_i; independently calibrate K and inertia M with modes off. Prepare equal and unequal actions at same total action, vary initial phases and wall inertia, measure turning points and time-resolved stress. Independently thermalize modes at common classical temperature and measure conditional mean force versus q rather than infer it from histogram alone. For equal frequency exponents thermal wave stress cancels even at nonzero q, whereas prepared fixed actions give restoring stress. Use unequal power-law exponents and mechanical bias controls. Bath coupling and timescale matter; no claim isolated dynamics reach canonical ensemble. Any claimed arithmetic shape selection must survive preparation changes and independently characterized ensembles. This is an ordinary distinction between prepared adiabatic action and equilibrated energy, not arithmetic-specific physics or novel empirical finding.
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for explicit two-mode Hamiltonian and exact classical ensemble calculation; independent audit pending. Retain preparation-vs-selection control for P-M20, not competing geometric-moduli model. No user notification; no board/schedule/protected changes. RESUME HERE: await manager autonomous moduli results, then test an independently observable dynamical criterion separating phase-space equilibration from frozen mode action; avoid another generic instability or static geometry sweep.
