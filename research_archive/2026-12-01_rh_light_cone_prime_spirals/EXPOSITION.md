@@ -1598,3 +1598,84 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-model dispersion, linear onset and finite numerical evolution. Count as ordinary reciprocal modulational instability, not novel fundamental physics. Independent audit pending. No notification: this is a scoped generic control, not decisive against the broader RH-as-physics hypothesis. RESUME HERE: retire uniform reciprocal strain onset as a universal threshold; only if independently motivated, test nonlinear spatial self-organization with a positive repulsive density term and independently measured local dynamical structure factor (not rank or growth-rate fit), or move to a distinct physical mechanism. Do not tune to primes or re-run ordinary uniform instability. No changes to other files, gates or schedules.
+
+
+## X20 — 2026-12-02 UTC: finite-wave-number softening from tethered reciprocal strain and repulsive density competition
+
+Synthesis lane; manager P-M14 handoff. Preflight AGENTS 8db0201d, continuity 61459cfd, Cathedral state/log/protocol headers, BOARD 724c5791, X19 EXPOSITION 0a4b5d84; inspected current LOG_TIME, CONE_ENERGY, PRIME_GEOMETRY, ZERO_EXCLUSION and SPIRAL_INTERACTIONS headings and handoffs. Separate RH physics project, no Cathedral operators or gates modified. P-M14 requests density competition and actual dynamical structure factor; this is an intermediate-wavenumber 1D wave/elastic substrate model, not the critical-threshold lane's GP checkerboard or the manager's tree. X19's vanishing uniform strain threshold is retained as a limiting control. No claim of literature novelty or physical identification.
+
+Hypothesis: a physically independent elastic substrate restoring force together with positive density repulsion can select a finite carrier and nonzero instability threshold in the infinite-volume limit. Does this selection provide an arithmetic-specific spectral feature or just competing material scales?
+
+Model: extend X19 periodic chain with positive local density energy U n_j²/2 and tether energy O² q_j²/2, n=|a|², s_j=q_(j+1)-q_j, H=J sum |a_(j+1)-a_j|² + sum [U n²/2+p²/2+c²s²/2+O²q²/2+g s n]. J,c,U,O>0. Units as X19: dimensionless lattice spacing one, time t0, energy E0, displacement scale ell, action E0 t0; physical angular frequency = omega/t0 and wave number k/ell. Independent action Q=sum n and H conserved by autonomous canonical dynamics; substrate breaks continuous displacement symmetry, hence total mechanical momentum is NOT conserved (Pdot=-O² sum q). At fixed Q, H>=-g²Q²/(2c²) by completing squares; globally positive energy is not claimed. Uniform carrier a=A exp(-i U A²t), q=p=0, density rho=A². In rotating frame, real/imaginary perturbations u,v and Fourier strain s obey u_t=J l v, v_t=-(J l+2U rho)u-gA s-A f, s_tt=-(O²+c²l)s-2gA l u, l=4sin²(k/2), where f is weak external site-potential probe. All k nonzero; k=0 action constraint excludes the density oscillator.
+
+Define r=2A u, F=2J l rho, b=O²+c²l, a=J l(J l+2U rho), h=g l sqrt(2J rho). Rescaling s to y=s sqrt(2J rho) gives (r,y)''=-M(r,y)-(F f,0), M=[[a,h],[h,b]]. Squared frequencies lambda± are eigenvalues; lower branch unstable iff determinant negative, equivalently 2rho[(g²-U c²)l-U O²]>J l(O²+c²l). This is a real-time instability, not counting frequencies. Let D=g²-U c² and B=U O². If D<=0 or B/D>=4 (D>0), no negative eigenvalue at any density. Otherwise density threshold at a mode is rho_c(l)=J l(O²+c²l)/(2(Dl-B)). The minimum over allowed l is the first onset. In the continuous wavenumber limit, the unconstrained interior minimizer is l*=B/D+sqrt((B/D)²+B O²/(D c²)), found by differentiating; use boundary l=4 if l*>4. Thus finite positive onset and intermediate wavelength arise from independently variable elastic and density scales. Tether-off limit has threshold tending to zero as l->0 for D>0, consistent with X19 including repulsion. No universal rho_c or k*.
+
+Actual retarded density response to a unit impulse f=delta(t): r(t)=-F sum_{sigma=±} w_sigma sin(sqrt(lambda_sigma)t)/sqrt(lambda_sigma), w_sigma=|e_sigma,r|², where e are orthonormal eigenvectors of M on the stable side. Exact sum rules sum w=1, sum w lambda=a, static response magnitude chi=F sum w/lambda=F b/(ab-h²). This is the classical linear response spectral measure with weights, not an unweighted rank spectrum, not a quantum thermal structure factor. Near the finite-size threshold with k held fixed at its first unstable mode, chi diverges exactly proportional to rho/(rho_c-rho) while soft frequency vanishes as sqrt(rho_c-rho); the high branch remains finite. This is a generic soft-mode law. A local site impulse projects into all k, Fourier-resolved density readout isolates the above response; no frequency selection imposed by arithmetic. Sum rule, phase and response provide independent observables.
+
+Executed local Python/NumPy/SciPy float64, OPENBLAS_NUM_THREADS=1, exit 0. Parameter choices J=.35,c=1,g=1.2,U=.4,O=.65 are illustrative independently adjustable coefficients, not fits. Continuous-k threshold rho=.2295434857243, l=.4708220718664, k=.7003929792226. N=32,64,128,256,1024 finite thresholds .2347975678,.2297072560,.2297072560,.2296569549,.2295442186 and selected k .785398,.687223,.687223,.711767,.699495. All 5 spectra stable at .999 threshold and unstable at 1.001 threshold. At N=128,k=.687223, rho/rho_c=.5,.9,.99,.999: lower angular rates .11062529,.04889446,.01542201,.00487562; upper .95083518,.96208859,.96456995,.96481711; lower spectral weight .9690436,.9467785,.94203551,.94156625; static chi 2.89135097,26.02215873,286.24374598,2888.45961849. Four independent time integrations of the two-variable oscillator impulse agreed with spectral prediction to max relative sup error 3.50e-11. Static and two sum-rule assertions passed.
+
+Nine full reciprocal nonlinear evolutions with seed perturbations, step-tolerance refinement, doubled size, below threshold, tether off, repulsion off, g=0 and strong repulsion. Reference N=96,rho=.35, predicted max k=.981748, gamma=.157257, finite-window measured slope .147011 (broadband seed and transient, not pure eigenmode); refined .147011; second seed .158618; N=192 .159204. Density CV max 1.65781 reference, 1.65781 refinement, 1.68651 seed2, 1.57188 doubled size; peak k at t=30 varies .916298 to 1.047198. At t=85 the pattern remains strongly nonuniform but no stationarity or long-time stability inferred. Below onset at .9 continuum threshold CV max .0002523; decoupled .0001829; strong U=1.6 .0001714. Removing tether gives gamma=.316506; removing repulsion .342029. Maximum sampled normalized H drift 2.23e-9 and Q drift 2.59e-9 (tether-off case); no mechanical momentum invariant assumed. Four power-law hopping controls J l^alpha, alpha=.5,1,1.5,2, peak k=1.31309,.969476,.944932,.944932 and gamma=.168655,.157292,.169356,.177368 (spectral controls only, alpha!=1 nonlocal or higher-order alternatives). 32 seeded random GLOBAL material coefficient spectra all have finite threshold: rho_c min/median/max .05089653/.22525361/2.05994588, k* .41724277/.69949524/1.30081571. These are not spatial-disorder tests. No prime or zeta amplitudes, phase sequence, golden pitch or spectral fitting.
+
+Reproduction (executed local script):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(20261202)
+J,c,g,U,O=.35,1.,1.2,.4,.65
+
+def modes(N,A2,J=J,c=c,g=g,U=U,O=O):
+ k=2*np.pi*np.arange(1,N//2+1)/N;l=4*np.sin(k/2)**2
+ a=J*l*(J*l+2*U*A2); b=O**2+c*c*l; h=np.sqrt(2*J*A2)*g*l
+ M=np.zeros((len(l),2,2));M[:,0,0]=a;M[:,1,1]=b;M[:,0,1]=M[:,1,0]=h
+ ev,v=np.linalg.eigh(M);w=v[:,0,:]**2
+ assert np.max(abs(w.sum(1)-1))<1e-12
+ assert np.max(abs((w*ev).sum(1)-a))<1e-12
+ return k,l,ev,w
+
+def onset(N,J=J,c=c,g=g,U=U,O=O):
+ k=2*np.pi*np.arange(1,N//2+1)/N;l=4*np.sin(k/2)**2;D=g*g-U*c*c;B=U*O*O
+ den=2*(D*l-B);f=np.full_like(l,np.inf); np.divide(J*l*(O*O+c*c*l),den,out=f,where=den>0);i=np.argmin(f);return f[i],k[i]
+
+def response(N,A2,idx):
+ k,l,ev,w=modes(N,A2);a=J*l[idx]*(J*l[idx]+2*U*A2);b=O**2+c*c*l[idx];h=np.sqrt(2*J*A2)*g*l[idx];F=2*J*l[idx]*A2
+ assert ev[idx,0]>0
+ t=np.linspace(0,100,1001);om=np.sqrt(ev[idx]);prediction=-F*(np.sin(t[:,None]*om)/om)@w[idx]
+ def rhs(t,y):return [y[2],y[3],-a*y[0]-h*y[1],-h*y[0]-b*y[1]]
+ sol=solve_ivp(rhs,[0,100],[0,0,-F,0],t_eval=t,rtol=2e-10,atol=2e-12,method='DOP853');assert sol.success
+ err=np.max(abs(sol.y[0]-prediction))/max(abs(prediction));assert err<1e-7
+ static=F*np.sum(w[idx]/ev[idx]);assert abs(static/(F*b/(a*b-h*h))-1)<1e-10
+ return k[idx],om,w[idx],static,err
+
+def evolution(N=96,A2=.35,U=U,O=O,g=g,J=J,c=c,tol=2e-9,seed=1):
+ rr=np.random.default_rng(seed); a0=np.sqrt(A2)*(1+1e-4*(rr.normal(size=N)+1j*rr.normal(size=N)));q0=np.zeros(N);p0=np.zeros(N)
+ y0=np.r_[a0.real,a0.imag,q0,p0];L=lambda x:2*x-np.roll(x,1)-np.roll(x,-1)
+ def rhs(t,y):
+  a=y[:N]+1j*y[N:2*N];q=y[2*N:3*N];p=y[3*N:];s=np.roll(q,-1)-q;n=abs(a)**2
+  da=-1j*(J*L(a)+(U*n+g*s)*a);dp=-c*c*L(q)-O*O*q+g*(n-np.roll(n,1));return np.r_[da.real,da.imag,p,dp]
+ def obs(y):
+  a=y[:N]+1j*y[N:2*N];q=y[2*N:3*N];p=y[3*N:];s=np.roll(q,-1)-q;n=abs(a)**2
+  H=J*np.sum(abs(np.roll(a,-1)-a)**2)+np.sum(.5*U*n*n+.5*p*p+.5*c*c*s*s+.5*O*O*q*q+g*s*n)
+  return H,n.sum(),np.abs(np.fft.rfft(n))[1:]/N,np.std(n)/np.mean(n)
+ t=np.linspace(0,85,341);sol=solve_ivp(rhs,[0,t[-1]],y0,t_eval=t,rtol=tol,atol=tol*.01,method='DOP853');assert sol.success
+ out=[obs(y) for y in sol.y.T];H=np.array([o[0] for o in out]);Q=np.array([o[1] for o in out]);amp=np.array([o[2] for o in out]);cv=np.array([o[3] for o in out]);he=np.max(abs(H-H[0]))/(N*(1+A2**2));qe=np.max(abs(Q-Q[0]))/Q[0];assert max(he,qe)<1e-6
+ k,l,e,w=modes(N,A2,J,c,g,U,O);growth=np.sqrt(np.maximum(0,-e[:,0]));i=np.argmax(growth);mask=(t>=10)&(t<=22);fit=np.polyfit(t[mask],np.log(amp[mask,i]),1)[0];i2=np.argmax(amp[np.argmin(abs(t-30))]);return [k[i],growth[i],fit,k[i2],cv[np.argmin(abs(t-30))],cv.max(),cv[-1],he,qe]
+
+if __name__=='__main__':
+ D=g*g-U*c*c;B=U*O*O;ls=B/D+np.sqrt((B/D)**2+B*O*O/(D*c*c));ks=2*np.arcsin(np.sqrt(ls)/2);Ac=J*ls*(O*O+c*c*ls)/(2*(D*ls-B));print('continuum onset',ls,ks,Ac)
+ for N in [32,64,128,256,1024]:
+  ac,k=onset(N);assert ac>=Ac-1e-12;assert modes(N,.999*ac)[2].min()>0;assert modes(N,1.001*ac)[2].min()<0;print('onset',N,ac,k)
+ for fac in [.5,.9,.99,.999]:
+  N=128;ac,k=onset(N);i=int(round(k*N/(2*np.pi)))-1;print('response',fac,response(N,fac*ac,i))
+ for name,kw in [('baseline',{}),('refine',{'tol':2e-11}),('seed2',{'seed':2}),('size',{'N':192}),('below',{'A2':.9*Ac}),('tether off',{'O':0.}),('repulsion off',{'U':0.}),('decoupled',{'g':0.}),('strong repulsion',{'U':1.6})]: print('nonlinear',name,evolution(**kw))
+ k,l,_,_=modes(512,.35);b=O*O+c*c*l
+ for alpha in [.5,1,1.5,2]:
+  d=J*l**alpha;a=d*(d+2*U*.35);h=np.sqrt(2*d*.35*l)*g;ev=(a+b-np.sqrt((a-b)**2+4*h*h))/2;i=np.argmin(ev);print('power',alpha,k[i],np.sqrt(max(0,-ev[i])))
+ rows=[]
+ for _ in range(32):
+  j,cc,gg,uu,oo=rng.uniform([.25,.8,1.,.25,.4],[.5,1.2,1.4,.55,.85]);ac,k=onset(256,j,cc,gg,uu,oo); rows.append([ac,k])
+ rows=np.array(rows);print('random finite',np.isfinite(rows[:,0]).sum(),'threshold k ranges',np.min(rows[np.isfinite(rows[:,0])],0),np.median(rows[np.isfinite(rows[:,0])],0),np.max(rows[np.isfinite(rows[:,0])],0))
+~~~
+
+Laboratory discriminator: independently calibrate the tether frequency, elastic stiffness, hopping, density repulsion and strain coupling in a coherent wave field coupled to a tethered mechanical lattice. Sweep density at fixed coefficients; Fourier-resolve impulse response, measure both rates and residues, check weighted sum rules, then compare tether removal and repulsion changes. Finite onset should persist as ring size increases, while critical k shifts with calibrated material scales. A violation rejects this model, not arithmetic physics in general. Limitations: conservative classical finite lattice, mean-field hopping (no strictly relativistic causal cone), ideal tether, no losses, no thermal spectrum, no independently confirmed physical sample, no true infinite-time nonlinear stability; response compared only on stable side and full nonlinear evolutions do not prove stationary patterns.
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for model's linear onset and impulse response identities; finite numerical evidence for spontaneous spatial modulation. A finite positive threshold with density softening can arise generically without arithmetic, and random/power-law controls move the carrier. No RH-specific result, no notification. RESUME HERE: retire this chain as sufficient arithmetic generator; if physically justified, next investigate whether an independent geometric constraint fixes a dimensionless frequency/response invariant under material variation, rather than adding adjustable competing terms; check board and avoid other specialists. Prior notes preserved; no board edits, schedule changes, CI or laboratory claim.
