@@ -3409,3 +3409,69 @@ if __name__=='__main__':
 Physical prediction: prepare identical mass multisets with mobile isotope labels and equal springs, measure equilibrium domain-wall statistics at varying temperature and, after freezing, transmission with identical leads. In the classical harmonic approximation the equilibrium arrangements are exactly uniform even when their measured scattering differs. Quantum fluctuations bias toward clustering in the tested finite rings, not toward the higher-transmission alternating configurations. Actual isotopic diffusion barriers, anharmonicity, chemistry, thermal contact, finite coherence and distinct experimental preparation/transport geometry are material limitations. No real-world apparatus, direct exchange dynamics, thermodynamic limit, arithmetic-specific law or broad falsification demonstrated.
 
 RESUME HERE / manager handoff: AS33 completes M28 composition assignment. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for classical determinant obstruction, high-temperature quantum term, exact finite lead flux and executed finite controls. RETIRED classical harmonic mass-only rearrangement as autonomous universal arithmetic selector; quantum harmonic feedback gives ordinary material-dependent clustering, not an arithmetic selection result. Independent manager audit requested. No substantial new fundamental discovery notification. P1 OPEN. Next only on distinct manager assignment or a new physically justified non-harmonic material mechanism with a genuinely independent discriminator, not another fitted composition sweep. Old research, gates, schedules and protected workflows unchanged.
+
+
+## AS34 — classical nonlinear composition selection and finite-amplitude energy transfer (2026-12-02)
+
+Preflight: root AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL.md, complete owned lane blob 3d2d8877bdaa6d1652f6a1b9e596aa091c99ee27, BOARD blob 84d09393e1ad40c265b0e2129ca1a9ec0e1e5a5d, latest P-M29 assignment: independent anharmonic composition selection only with physical transport discriminator. AS33 classical harmonic fixed-mass permutation obstruction and AS29 Toda/FPU collisions are antecedents, not duplicates of the present classical nonlinear equilibrium/finite-amplitude receiver comparison. Other peer archives not exhaustively searched; older Cathedral queue not used by explicit independent RH directive. Established FPU energy transport context: Lepri, Livi, Politi, https://arxiv.org/abs/cond-mat/9709156 ; no literature-priority claim. Hypothesis: thermal mechanical fluctuations select a material configuration which also enhances nonlinear energy transport even though all small-amplitude frequencies can be identical. Test reciprocal local interactions, no arithmetic frequencies, golden ratio, primes or zeta amplitudes input.
+
+**Exact extension of AS33, not restricted to harmonicity.** For any classical mass-independent, translation-invariant, confining relative-coordinate potential U(u), with H=sum p_j²/(2m_j)+U(u), fix center of mass and total momentum. On integrating momenta with delta(sum p), the mass factor is proportional to sqrt(prod m_j / sum m_j) (Gaussian total momentum has variance sum m_j/beta). Use center coordinate and N-1 relative coordinates: translation coordinate integration is removed and the remaining Jacobian is independent of mass permutation (for a chain use X=sum m_j u_j/sum m_j and bond differences). Position integral then independent of the permutation as well. Thus annealed equilibrium at fixed mass multiset is uniform over all permutations for arbitrary classical nonlinear U, not only the quadratic potential in AS33. Assumes position domain/constraints are mass independent after quotienting translations, no additional mass-dependent forces or measure, canonical equilibrium rather than kinetics. Does not extend automatically to quantum, microcanonical time averages of nonergodic dynamics or external mass-dependent traps. It is a standard classical factorization, not an arithmetic law.
+
+**New model with species-dependent nonlinearity**: open N-site chain, mobile binary labels s_j in {0,1} with fixed counts N/2, equal masses m and equal harmonic stiffness K. For frozen labels, V_j(r)=K r²/2+G_j r⁴/4, r=u_(j+1)-u_j, G_j=G_like or G_unlike, both positive. Use units m0,K0,L0, E0=K0 L0², time sqrt(m0/K0), g=G L0²/K0, b=beta E0, dimensionless m=m_phys/m0; set K/K0=1. All frozen compositions have identical tangent normal frequencies when masses equal: omega_k=2 sqrt(K/m) sin(pi k/(2N)), k=1..N-1. No equilibrium harmonic ordering or new logarithmic spectrum. Annealed preparation allows adjacent label swaps with symmetric proposals and detailed balance against the free energy after vibrational equilibration, not derived microscopic exchange kinetics; then freeze labels and cool to u=0 before injecting controlled pulse. Heat bath preparation and cooling not simulated. Open chain chosen to avoid a periodic bond closure constraint; all N-1 bond coordinates are independent after removing translation. Exact equilibrium weight of a label string is proportional to z(g_unlike,b)^w z(g_like,b)^(N-1-w), w=number unlike neighboring bonds and z(g,b)=integral exp[-b(r²/2+g r⁴/4)]dr. d_g log z= -b <r^4>/4 <0. Hence the softer bond is favored entropically, sign reverses when material coefficients swapped, and no unique universal composition is selected. At b→infinity z~sqrt(2pi/b) independent of g; b→0, g>0 fixed, z~constant*(bg)^(-1/4), finite bond weight ratio set by calibrated material coefficients. These are equilibrium statements, not a proof of relaxation or zero-temperature quantum order.
+
+Independent receiver: freeze s, prepare rest coordinates and equal opposite momenta on first two sites, chosen so initial total energy E and total momentum zero for each mass profile. Derive local energy e_j=p_j²/(2m_j)+(V_(j-1)+V_j)/2, with absent end bonds zero. Let f_j=V'_j(r), v_j=p_j/m_j, F_j=f_j-f_(j-1); direct differentiation gives de_j/dt=J_(j-1)-J_j, J_j=-f_j(v_j+v_(j+1))/2. Thus right-half energy equals integrated signed local current across the middle bond for zero initial right-half energy. Measure R=E_right(t=N/2+1)/E in dimensionless time (chosen fixed before execution, not optimized; finite-time receiver, not asymptotic conductivity or irreversible transmission). This observable is independent of the annealed free-energy weighting. Control low excitation E=.02, nonlinear E=2, matched uniform bond, swapped coefficients, reduced contrast, mass-only arbitrary anharmonic potential, 32 permutations of each generic power-law coefficient multiset with sorted control. No prime-specific target fitting.
+
+Executed local Python /tmp/as34.py. First run failed at integer mass-array cast in mass-only control after completing N=10 equal-mass cases; corrected by explicitly converting m to float and reran full script to exit 0. Enumerated all 252 and 924 fixed-count strings N=10 and 12, five coefficient pairs, two pulse energies, dt=.01/.005; mass-only control and 264 power-law cases at fine step. Total 24,960 trajectories including both refinements and repeated identical profiles; not independent physical trials. Max fine-step relative energy drift 5.03123e-5; independently integrated current discrepancy 3.36057e-5 of injected energy; max total momentum residual 2.87629e-14; max coarse/fine receiver difference 1.48509e-4. No assertion failures after dtype correction. Local numerical convergence is not a rigorous global error bound. No lab or independent CI run claimed.
+
+N=12, b=.1, like/unlike g=.25/4: mean walls 4.52433413 vs uniform 6; swapped gives 7.47566587. At b=10 means 5.62850587 and 6.37149413; uniform g=1 gives exactly 6. Maximum configuration probability .01148167 at b=.1, so no unique arrangement. E=2 mean receiver R for .25/4: uniform .12890817, annealed .12271437; swapped 4/.25: uniform .12129382, annealed .11739259. For lower contrast .25/1: uniform .08814300, annealed .09326963; swapped 1/.25: uniform .09396766, annealed .09931691. Both signs of the effect appear without changing the tangent frequencies. At E=.02 and .25/4, uniform .13659050, annealed .13596118; matched g=1 R=.13470599 (E=.02), .05878516 (E=2). N=10 E=2 .25/4 gives .16379478 uniform vs .16121615 annealed, swapped 4/.25 gives .15263429 vs .15485979: size-dependent sign for swapped high contrast. N=12 mass-only g=1, masses 1 and 3: uniform walls exactly 6 but receiver ranges .00018606936 to .41084676681. Generic power-law exponents .5,1,2,4 N=12 random-permutation mean R=.04578932,.07913005,.09603015,.07750353; sorted R=.90986417,.30898682,.15873490,.13112273. Sorted profiles are not thermodynamic ensembles, and contrasts are external material inputs. Thus passive entropic selection does not universally enhance finite-amplitude transfer, and mass-only kinetics differs despite no equilibrium order. No evidence of arithmetic selection, zeta modes or RH threshold.
+
+Reproduce with OPENBLAS_NUM_THREADS=1 python as34.py. Executed source:
+~~~python
+import numpy as np
+from itertools import combinations
+from scipy.integrate import quad
+from scipy.special import logsumexp
+
+def logbond(g,b):
+    # x=sqrt(b)*r, common factor 1/sqrt(b) omitted
+    return np.log(2*quad(lambda x: np.exp(-x*x/2-g*x**4/(4*b)),0,np.inf,epsabs=1e-12)[0])
+
+def pulse(g,m,E,dt):
+    g=np.asarray(g); m=np.broadcast_to(np.asarray(m,float),(len(g),g.shape[1]+1)); n=m.shape[1]; j=n//2-1
+    t=n/2+1; steps=round(t/dt); dt=t/steps
+    u=np.zeros_like(m); p=u.copy(); p[:,0]=np.sqrt(2*E/(1/m[:,0]+1/m[:,1])); p[:,1]=-p[:,0]
+    def fields(u):
+        r=np.diff(u,axis=1); f=r+g*r**3; F=np.zeros_like(u); F[:,:-1]+=f; F[:,1:]-=f
+        return f,F,r*r/2+g*r**4/4
+    def obs(p,f,V):
+        K=p*p/(2*m); v=p/m
+        return K.sum(1)+V.sum(1),K[:,j+1:].sum(1)+V[:,j+1:].sum(1)+V[:,j]/2,-f[:,j]*(v[:,j]+v[:,j+1])/2
+    f,F,V=fields(u); H,R,J=obs(p,f,V); R0=R.copy(); Q=np.zeros(len(g)); drift=0; mom=0
+    for k in range(steps):
+        p+=dt/2*F; u+=dt*p/m; f,F,V=fields(u); p+=dt/2*F
+        H,R,Jnew=obs(p,f,V); Q+=dt*(J+Jnew)/2; J=Jnew
+        drift=max(drift,np.max(abs(H/E-1))); mom=max(mom,np.max(abs(p.sum(1))))
+    flux=np.max(abs(R-R0-Q))/E
+    return R/E,drift,flux,mom
+
+def run():
+    rng=np.random.default_rng(20261202); count=0
+    for n in [10,12]:
+        ids=np.array(list(combinations(range(n),n//2))); s=np.zeros((len(ids),n),int); s[np.arange(len(ids))[:,None],ids]=1; unlike=s[:,1:]!=s[:,:-1]; walls=unlike.sum(1); m=np.ones_like(s,float)
+        for gl,gu in [(.25,4),(4,.25),(1,1),(.25,1),(1,.25)]:
+            g=np.where(unlike,gu,gl); lw=np.array([logbond(gu,b)-logbond(gl,b) for b in [.1,1,10]])[:,None]*walls; P=np.exp(lw-logsumexp(lw,axis=1)[:,None]); print('ensemble',n,gl,gu,'wall means',P@walls,'uniform',walls.mean(),'maxprob',P.max(1))
+            for E in [.02,2.]:
+                R,d,f,pm=pulse(g,m,E,.01); R2,d2,f2,pm2=pulse(g,m,E,.005); count+=2*len(g); print('pulse',E,'uniform',R2.mean(),'weighted',P@R2,'range',R2.min(),R2.max(),'cluster',R2[walls==1].mean(),'alternating',R2[walls==n-1].mean(),'drift',d2,'flux',f2,'momentum',pm2,'refine',max(abs(R-R2)))
+                assert d2<.002 and f2<.002 and pm2<1e-10 and max(abs(R-R2))<.002
+        # mass-only equal potential, identical annealed weights by exact identity; transport still depends on mass
+        g=np.ones_like(unlike,float); m=1+2*s; R,d,f,pm=pulse(g,m,2,.005); count+=len(g);print('mass-only',n,'uniform walls',walls.mean(),'receiver range',R.min(),R.max(),'drift',d,'flux',f,'momentum',pm);assert d<.002 and f<.002 and pm<1e-10
+        # random bond order at fixed generic power-law coefficient multisets; no label equilibrium inferred
+        for a in [.5,1,2,4]:
+            v=.25+3.75*np.linspace(0,1,n-1)**a; g=np.stack([rng.permutation(v) for _ in range(32)]+[v]); R,d,f,pm=pulse(g,np.ones((1,n)),2,.005); count+=len(g);print('power',n,a,'random mean/range',R[:-1].mean(),R[:-1].min(),R[:-1].max(),'sorted',R[-1],'drift',d,'flux',f,'momentum',pm);assert d<.002 and f<.002 and pm<1e-10
+    print('trajectory count including refinements',count)
+if __name__=='__main__':run()
+~~~
+
+Physical prediction: identical harmonic springs and equal masses but independently calibrated different quartic stiffness by neighboring species; measure thermal composition before freezing, then apply equal opposite impulse pair and calorimetric right-half energy at fixed time. Switching the softer bond type reverses wall bias; changes to quartic coefficients affect nonlinear transport despite identical tangent spectra. Preparation assumes fully equilibrated mobile labels and independent cooling without label rearrangement. Finite boundaries, real material chemistry, nonlinear damping, microscopic label exchange, thermodynamic limit and quantum anharmonicity not modeled. The result is a specific equilibrium/transport separation, not a general falsification of RH physics or a new fundamental physical discovery.
+
+RESUME HERE / manager handoff: AS34 completes P-M29 conditional anharmonic assignment. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for classical permutation factorization, open-chain annealed bond integral, local energy continuity and executed finite controls. RETIRED / SUPERSEDED: mass-only classical nonlinear equilibrium as universal selector under stated constraints; species-dependent quartic entropy/transport alone not a universal arithmetic selector. No user-facing substantial-discovery notification warranted. P1 OPEN, prior evidence, existing schedules and protected workflows unchanged. Next only distinct manager assignment or a genuinely new mechanism with independent observable, not more composition permutations. Manager audit requested.
