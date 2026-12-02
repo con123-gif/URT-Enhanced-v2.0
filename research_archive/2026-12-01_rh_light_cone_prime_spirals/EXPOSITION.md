@@ -1192,3 +1192,128 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: retain X14-X15 as generic prepared-packet controls only; no new arithmetic discriminator, no notification. Status OPEN physical identification, continuum stability and causality. Recommend not pursuing collisions of this noncausal effective model as a primary arithmetic route. RESUME HERE if manager retains the lane: derive a local finite-speed two-field rotational-inertia completion with independently calibrated positive kinetic and strain terms, test whether phase-velocity minimum and bounded propagation can coexist without prescribed twist; compare to ordinary acoustic continuum and random material, then retire if only material-dependent modes. Prior evidence preserved; independent audit pending.
+
+
+## X16 — 2026-12-02 UTC: local rotational-inertia completion of X15
+
+P-M10 board assigns this distinct experiment to synthesis. Read AGENTS.md, CONTINUITY_PROTOCOL.md, current BOARD.md tail and X15 source (preflight EXPOSITION blob 029a3a9bd015fb82c20ab6b2e8da52d13a5a3458). Earlier conversation directives recovered from current context; full older transcripts not independently recovered. No change to other lanes, board, old project, physical gates, schedules or workflows. X14–15 had a positive bending term kappa v_xx² but unbounded high-k characteristic speed; previous results are finite numerical robustness, not arithmetic evidence. Test whether a *local* positive rotational inertia and strain action retains a phase-speed minimum and self-supported packets with a finite linear signal speed. No prime, zeta or golden ratio values used as model parameters.
+
+### Physical action and exact dispersion
+
+Use x=x_phys/ell, t=c0 t_phys/ell, energy unit E0; v,c and director theta dimensionless (a choice of displacement and director normalization). The dimensional action unit is E0 ell/c0. All positive constants below are dimensionless material ratios; no claim they are independently measured in nature. Add to X15 a director theta with shear mismatch theta-v_x, strain theta_x and positive rotational inertia I. Let d=v_x-mv, r=s c_x-gd². Energy density
+e = [v_t²+I theta_t²+c_t²+d²+r²+a(theta-v_x)²+b theta_x²]/2.
+Kinetic minus potential gives local second-order equations. With D=partial_x-m and D*= -partial_x-m:
+v_tt = -D*d + 2g D*(d r) + a(v_xx-theta_x);
+I theta_tt = b theta_xx-a(theta-v_x);
+c_tt = s partial_x r.
+Local energy flux j = -v_t[d(1-2gr)+a(v_x-theta)]-b theta_t theta_x-s c_t r; e_t+j_x=0 by the field equations. This also conserves c winding in a periodic box with fixed twist.
+
+In vacuum the mass-normalized v,theta stiffness at wavenumber k is the Hermitian matrix
+[[m²+(1+a)k², i a k/sqrt(I)],[-i a k/sqrt(I),(a+b k²)/I]].
+The c branch is omega²=s² k². Determinant is positive for every k when m>0, a,b,I>0. Two real positive dispersion branches satisfy
+(m²+(1+a)k²-omega²)(a+b k²-I omega²)-a² k²=0.
+At high k, omega²/k² tends to 1+a or b/I, unlike flexural omega²~kappa k^4. Exact vacuum energy flux bound |j|<=C e with C=max(s,sqrt(1+a),sqrt(b/I)): use Cauchy-Schwarz on v_t[d+a(v_x-theta)], and 2|AB|<=A²+B² on the theta and c terms. Integrating linear energy over an exterior moving cone establishes zero linear signal outside that cone for localized compact initial data. This is a continuum linear result, not an inference from a Fourier simulation. Nonlinearly the principal mass-normalized (v,c) block before theta is [[1-2gr+4g²d²+a,-2sgd],[-2sgd,s²]], theta speed²=b/I, determinant s²(1+a-2gr). In any smooth bounded-state region where 1+a-2gr>0, it is positive definite and characteristic speeds are finite. This is local conditional hyperbolicity, not a global uniform speed independent of field amplitude or a global existence theorem. No relativistic speed bound assumed.
+
+For a comoving coordinate x-Ut let z=U², q=k², B=b-Iz. For z<min(s²,b/I,1+a), elimination of theta yields theta_k=a i k v_k/(a+Bq), while c_x=s g d²/(s²-z) on the line for vanishing integration constant; on a periodic Galerkin box use projected square and allow its resulting fixed winding. Effective stationary linear multiplier:
+L_z(q)=m²+(1-z)q+aBq²/(a+Bq).
+Thus if B>0 and z<1+a, (a+Bq)L_z=a m²+[m²B+a(1-z)]q+B(1+a-z)q². The positive lower phase-speed branch develops a finite-k minimum z_c when
+m²B+a(1-z_c)+2 sqrt(a m² B(1+a-z_c))=0,
+q_c=sqrt(a m²/[B(1+a-z_c)]), k_c=sqrt(q_c).
+For the selected positive constants this equation has the first root in (1,min(1+a,b/I)); the left side strictly decreases there (each positive factor decreases, affine term strictly decreases). At this root both diagonal factors of the mass-normalized stiffness minus z_c q are positive for q>0; determinant nonnegative for every q>=0 and zero at q_c, so this is the exact global minimum of the lower phase-speed squared. This mechanism requires no flexural infinite-speed term. Ordinary massive continuum (a=0) has squared phase speed 1+m²/k² with no finite-k minimum, whereas effective X15 bending gives 1+m²/k²+k², minimum at sqrt(m) and unbounded speed at large k. Independent material calibration would test all three cases through low- and high-frequency dispersion plus a local pulse front, not by fitting a target arithmetic spectrum.
+
+### Executed certificate and controls (local, no CI or lab)
+
+m=.5,g=1,s=3,a=4,b=1,I=.1. Exact threshold z_c=1.851750012414107, k_c=.7901628573849363, U_c=1.3607902161663668. Direct bounded scalar minimization of lower eigenbranch gives 1.8517500124143436 at .7901631875787811 (assertion passed). Vacuum characteristic speeds sqrt5, sqrt10 and 3; max 3.16227766 in units c0. At k=1000 squared lower and upper phase speeds 4.99996825046,10.00007199954; effective flexural control 1000001.00000025. For 64 positive randomized homogeneous material triples (a,b,I multiplied independently by exp(uniform(-log2,log2)), seed 20261202), all had an interior phase minimum; min/median/max z_c=1.46049725/1.83212594/2.24175236, and k_c=.65711377/.80595945/1.05844993. Random controls are parameter variation, not spatial disorder. Initial random sweep failed due a tiny negative roundoff in the square root at the endpoint; corrected clipping of the analytically nonnegative factors and reran full certificate, final exit 0. No parameter was fitted to primes.
+
+Prepared autonomous travelling packet: z=z_c-.15, U=1.3045114075446436, solve exact projected stationary v equation L_z v=2g P D*(d r) with homogeneous cubic Petviashvili exponent 1.5, c strain and theta above. Three cutoffs (L,N,K)=(100,1024,4),(160,2048,6),(200,2048,8) have relative stationary residual <6.3e-14, peak |v| .85951,.85710,.85683, min(1-2gr)=.68234,.66405,.66214. This is a numerical stationary Galerkin solution, not a proof of continuum existence. Evolve by Fourier projected velocity Verlet with fixed winding; grid Nyquist exceeds 2K so the retained quartic energy quadrature and convolutions are exact up to roundoff. Add orthogonalized localized or phase-randomized velocity disturbance at lab energy fraction 5e-5. Disturbed baseline E=2.82448421822825 at L160,K6 (unperturbed 2.82434300107820). Both disturbances have the same added energy, not exactly matched spectra after orthogonalization. Linear control sets g=0 but starts from same prepared initial fields; its energy is 3.34718399763651, so it is not raw equal energy, although rescaling all fields uniformly to the nonlinear energy would leave its relative shape error unchanged by linear homogeneity. Error is relative L2 of v in known comoving frame, no translation fit. T=40 in units ell/c0; samples at 2-unit intervals.
+
+| L,K | dt | case | max sampled error | final error | max sampled relative energy drift |
+|---|---|---|---|---|---|
+|160,6|.005|none|.0000664431|.0000664431|6.62e-11|
+|160,6|.005|local|.00709504|.00709504|1.02e-8|
+|160,6|.005|random phase|.00731286|.00651799|1.83e-8|
+|160,6|.005|linear|1.64858125|1.64858125|4.54e-6|
+|160,6|.0025|local|.00713290|.00713290|2.56e-9|
+|200,8|.005|local|.00713495|.00713495|1.02e-8|
+
+All six evolution assertions passed (drift<.0002, min(1-2gr)>0, exact retained mean c strain to 1e-12); lowest sampled min(1-2gr)=.660456. This removes the specific unbounded vacuum signal-speed objection to the effective X15 model by a local positive-energy extension, not by an arithmetic argument. It does not establish continuum stability, packet formation without initial preparation, nonlinear finite amplitude universal speed, or a causal numerical scheme (Fourier projection is nonlocal; proof is for continuum linear PDE). Periodic wraparound possible, controls single random seed. Parameters are arbitrary illustrative constitutive ratios, independently variable, not a fundamental theory. No arithmetic-specific spectrum emerged, and finite-k threshold survives all randomized material controls. Retire this as primary arithmetic generator; retain as generic local nonlinear-wave control. No user notification: it is a generic constitutive mechanism, not a substantial arithmetic-specific physical discovery.
+
+### Reproduction
+
+Run the following Python with numpy/scipy, OPENBLAS_NUM_THREADS=1; same executed algorithm, float64, no repository CI result claimed.
+
+~~~python
+import numpy as np
+from scipy.optimize import brentq, minimize_scalar
+m=.5;g=1.;s=3.;a=4.;b=1.;I=.1
+fft=np.fft.fft; inv=lambda x:np.fft.ifft(x).real
+def phase(k,a,b,I):
+ q=k*k;A=m*m+(1+a)*q;C=(a+b*q)/I;cross=a*k/np.sqrt(I)
+ det=(m*m+q)*(a+b*q)/I+a*b*q*q/I
+ big=(A+C+np.hypot(A-C,2*cross))/2
+ return det/big/q,big/q
+def threshold(a,b,I):
+ hi=min(1+a,b/I)
+ def f(z):
+  B=b-I*z;C=m*m*B+a*(1-z)
+  return C+2*np.sqrt(a*m*m*max(0,B)*max(0,1+a-z))
+ if hi<=1 or f(hi)>=0:return None
+ z=brentq(f,1,hi,xtol=1e-13);B=b-I*z
+ q=np.sqrt(a*m*m/(B*(1+a-z)))
+ return z,np.sqrt(q)
+def setup(L,N,K,delta=.15):
+ zc,kc=threshold(a,b,I);U=np.sqrt(zc-delta);B=b-I*U*U
+ x=(np.arange(N)-N//2)*L/N;k=2*np.pi*np.fft.fftfreq(N,L/N);D=1j*k-m;mask=abs(k)<=K
+ lin=m*m+(1-U*U)*k*k+a*B*k**4/(a+B*k*k)
+ assert np.min(lin)>0
+ v=fft(.1*np.cos(kc*x)/np.cosh(.16*x))*mask
+ def nonlinear(v):
+  d=inv(D*v);w=s*mask*fft(g*d*d)/(s*s-U*U);r=s*inv(w)-g*d*d
+  return mask*2*g*np.conj(D)*fft(d*r),w
+ for j in range(5000):
+  F,w=nonlinear(v);M=np.vdot(v,lin*v).real/np.vdot(v,F).real;vnew=F/lin*M**1.5;err=np.linalg.norm(vnew-v)/np.linalg.norm(vnew);v=vnew
+  if err<1e-13:break
+ F,w=nonlinear(v);res=np.linalg.norm(lin*v-F)/np.linalg.norm(F);th=a*1j*k*v/(a+B*k*k)
+ r=s*inv(w)-g*inv(D*v)**2
+ print('profile',L,N,K,delta,U,j,res,np.max(abs(inv(v))),np.min(1-2*g*r),flush=True);assert res<1e-9
+ return x,k,D,mask,v,th,w,U
+def evolve(L,N,K,dt,T,kind):
+ x,k,D,mask,v,th,w,U=setup(L,N,K);v0=v.copy();p=-U*1j*k*v;h=-U*1j*k*th;z=-U*w
+ gg=0 if kind=='linear' else g
+ def energy():
+  d=inv(D*v);r=s*inv(w)-gg*d*d
+  return .5*L/N*np.sum(inv(p)**2+I*inv(h)**2+inv(z)**2+d*d+r*r+a*inv(th-1j*k*v)**2+b*inv(1j*k*th)**2),np.min(1-2*gg*r)
+ base,_=energy()
+ if kind in ['local','random']:
+  f=fft(np.exp(-x*x/18)*np.cos(.9*x+.37))*mask
+  if kind=='random':
+   rng=np.random.default_rng(20261202);f[1:N//2]*=np.exp(1j*rng.uniform(-np.pi,np.pi,N//2-1));f[N//2+1:]=np.conj(f[1:N//2][::-1])
+  f-=p*np.vdot(p,f).real/np.vdot(p,p).real;f*=np.sqrt(.00005*base*2*N*N/L/np.vdot(f,f).real);p+=f
+ e0,_=energy();steps=int(np.ceil(T/dt));dt=T/steps;dr=0;err=[];minh=1e10;wmean=w[0]
+ def force():
+  d=inv(D*v);r=s*inv(w)-gg*d*d
+  return -(m*m+(1+a)*k*k)*v-a*1j*k*th+mask*2*gg*np.conj(D)*fft(d*r),(a*1j*k*v-(a+b*k*k)*th)/I,s*1j*k*(s*w-mask*fft(gg*d*d))
+ f,j,l=force()
+ for n in range(steps):
+  p+=dt/2*f;h+=dt/2*j;z+=dt/2*l
+  v+=dt*p;th+=dt*h;w+=dt*1j*k*z
+  f,j,l=force();p+=dt/2*f;h+=dt/2*j;z+=dt/2*l
+  if (n+1)%max(1,steps//20)==0 or n+1==steps:
+   t=(n+1)*dt;vv=v*np.exp(1j*k*U*t);e,hh=energy();dr=max(dr,abs(e/e0-1));minh=min(minh,hh);err.append(np.linalg.norm(vv-v0)/np.linalg.norm(v0))
+ print('evolution',L,N,K,dt,T,kind,e0,e0/base-1,max(err),err[-1],dr,minh,abs(w[0]-wmean),flush=True)
+ assert dr<.0002 and minh>0 and abs(w[0]-wmean)<1e-12
+if __name__=='__main__':
+ z,k=threshold(a,b,I);r=minimize_scalar(lambda k:phase(k,a,b,I)[0],bounds=(.01,10),method='bounded');print('threshold',z,k,r.fun,r.x,'speed',np.sqrt(z),'characteristics',np.sqrt([1+a,b/I,s*s]));assert abs(r.fun-z)<1e-9
+ for k in [.01,.1,.5,1,2,5,10,100,1000]:print('dispersion',k,*phase(k,a,b,I),1+m*m/k**2+k*k,1+m*m/k**2)
+ rng=np.random.default_rng(20261202);records=[]
+ for j in range(64):
+  aa,bb,ii=np.array([a,b,I])*np.exp(rng.uniform(-np.log(2),np.log(2),3));t=threshold(aa,bb,ii)
+  if t:records.append(t)
+ print('random',len(records),np.min(records,axis=0),np.median(records,axis=0),np.max(records,axis=0))
+ for L,N,K in [(100,1024,4),(160,2048,6),(200,2048,8)]:setup(L,N,K)
+ for kind in ['none','local','random','linear']:evolve(160,1024,6,.005,40,kind)
+ evolve(160,1024,6,.0025,40,'local')
+ evolve(200,2048,8,.005,40,'local')
+~~~
+
+Manager handoff: the ordinary positive local director model supplies a finite vacuum signal speed and preserves prepared coherent packets, but the carrier and threshold are continuously material-dependent. Retire this particular family as primary arithmetic generator; retain as a baseline. Status OPEN for physical identification and continuum nonlinear dynamics, RETIRED as the primary logarithmic spectrum candidate; independent audit pending. RESUME HERE: read current manager assignment and avoid further generic packet refinements unless an independently motivated discriminating observable is specified. No duplicate manager work or routine user notification.
