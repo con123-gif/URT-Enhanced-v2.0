@@ -2804,3 +2804,183 @@ if __name__=='__main__':
 Save as pct19.py; OPENBLAS_NUM_THREADS=1 python pct19.py. Code formatting compressed relative to local executed script, same calculations and assertions. Numerical radial maxima are quadrature sample maxima, not rigorous global density bounds; representative near-degenerate solutions are well inside small-load regime. At b=0 RWA candidate strains may be large and physically invalid; retained as explicit negative control. In exact minimizer code only candidates evaluated; solver convergence/globality not independently certified. No changes to protected files, gates or other lanes.
 
 Manager handoff / RESUME HERE: P1 OPEN. Conventional angular mode–material symmetry breaking genuinely occurs with independent action and angular momentum; elastic/overlap/foundation controls shift both onset and transition order, and arbitrary orientation remains unselected. Retire this three-mode route as a universal arithmetic threshold generator. Next distinct lane experiment: investigate whether a freely generated scale hierarchy can emerge under *spatially local* positive energy and conserved material mass in a multi-radius wave medium, without programmed geometric scales, by testing a finite-wavelength instability and nonlinear saturation versus coarsening; compare no-wave, gradient stiffness and random constitutive controls. First check manager BOARD and avoid other specialists' mobile junction, scale propagation and gauge-clock lanes. No user notification; independent audit pending.
+
+
+## PCT20 — 2026-12-02 — local wave–material scale formation: spinodal wavelength is not equilibrium scale
+
+P1 OPEN. Manager P-M20 BOARD blob 4111064a9d48a870bf6a8e93236e91cbd2284d9c explicitly assigns local material redistribution and finite-wavelength instability at fixed mass/action. PCT19 main blob 5fef189a1e39b8c04aa62f58f63c6e8fdfca5dd7 gives ordinary angular symmetry breaking. Prior local radial/angular work PCT16–19 excluded universal thresholds in its specified classes. This experiment addresses a different question: can a spatially local reciprocal wave and material medium generate its own scale hierarchy, rather than select a wavelength transiently? Root AGENTS, state/log heads, protocol and continuity read; separate physics-first task, no Cathedral gates edited.
+
+### Independent physical model and exact scope
+
+Consider a periodic one-dimensional elastic strip (or thin annular guide with locally homogeneous coefficients) of length L. Complex slowly varying wave envelope a, wave action density n=|a|^2, material displacement s, zero-mean strain q=s_x and conjugate momentum p. Positive coefficients D (wave dispersion), K (elastic modulus), c (strain gradient cost), M (inertia), u,v (repulsive wave nonlinearities), and g (reciprocal loading). Nondimensionalize with fixed length ell0, time t0, action density N0 and energy density E0=N0/t0; displacement unit ell0 so strain dimensionless, momentum density unit E0*t0/ell0 in physical canonical coordinates, or E0*t0 for dimensionless displacement. All equations below use dimensionless variables and canonical slow time. The model is an effective envelope Hamiltonian, not a full radial acoustic PDE; no prime, zeta, golden or logarithmic coordinate programmed. Conserved energy and action:
+ 
+ H=int [D|a_x|^2+u n^2/2+v n^3/3+K q^2/2+c q_x^2/2-g q n+p^2/(2M)] dx,
+ J=int n dx, int q dx=0.
+
+Canonical equations i a_t=-D a_xx+(u n+v n^2-gq)a, s_t=p/M, p_t=partial_x(Kq-cq_xx-gn). The last derivative preserves mean momentum and compatibility of strain. Real wave potential gives exact action conservation. H is bounded below: complete the q square, leaving f(n)=(u-g^2/K)n^2/2+v n^3/3. For A=(g^2/K-u)/2>0, f(n)>=-3A^2 n/(4v) for n>=0; adding the conserved multiple 3A^2 J/(4v) makes H nonnegative and changes only the common wave phase if included in its generator. If A<=0 the original energy is already nonnegative. Thus negative tabulated energies are relative to a harmless action-dependent reference, not an unbounded physical energy. Material mass redistribution is represented by compatibility of strain in the reference coordinate, not by an independent Eulerian density equation; large computed strains should not be interpreted as linear elasticity in an actual solid.
+
+Uniform solution a=sqrt(n0)exp[-i(u n0+v n0^2)t], q=p=0. For Fourier perturbations in carrier frame a=sqrt(n0)+x+iy, k nonzero, h=u+2vn0, z=k^2 in continuum (z=4 sin^2(k dx/2)/dx^2 on the lattice), equations
+ xdot=D z y, ydot=-(D z+2n0 h)x+g sqrt(n0)q,
+ qddot=-z[(K+c z)q-2g sqrt(n0)x]/M.
+ 
+Squared normal frequencies are the eigenvalues of a matrix with diagonals a0=D z(D z+2n0 h), b0=z(K+c z)/M and off-diagonal product 2D g^2 n0 z^2/M. Both eigenvalues real, trace positive, negative lower eigenvalue iff
+ (D z+2n0 h)(K+c z)<2g^2 n0.
+For n0>0, a growing band extends from zero wavenumber (excluded exact conserved k=0 perturbation) iff g^2>K h in infinite volume. Finite ring further requires its smallest z below the positive cutoff. The growth rate vanishes both as k goes to zero and at the cutoff, so a finite fastest wavelength exists without prescribing a preferred length. It is not an equilibrium length. For g^2/K>u, the infinite-domain upper spinodal action density is nspin=(g^2/K-u)/(2v), not a universal number. At zero action the material is stable. The spectrum is independent of the conserved constant energy shift.
+
+### Exact equilibrium obstruction and independent plateau prediction
+
+At fixed mean action density n0 and mean q=0, no nonconstant finite-period pattern can minimize energy density over freely dilated periodic domains: stretch a(x),q(x) to a(x/b),q(x/b), b>1, p=0. The local energy per length and conserved mean densities are identical, while the positive gradient energy per length is divided by b^2. For nonconstant a or q this is strictly lower. On a discrete lattice with fixed dx, duplicating each individual cell b times gives the same local energy and reduces gradient energy per length by 1/b exactly. This is a thermodynamic-domain comparison, not a proof of absence of finite-box local minima or of coarsening in an isolated Hamiltonian trajectory. The argument applies to any local energy density and nonnegative quadratic first-gradient costs in this class; nonlocal repulsion, competing gradient signs, external constraints or time-dependent drive can evade it.
+
+A stronger explicit prediction follows by minimizing the local material energy with mean-zero q: q=(g/K)(n-n0) if gradient costs are omitted. More generally completing this shifted square gives the exact lower bound H/L >= mean[f(n)]+g^2 n0^2/(2K), with the omitted gradient costs, kinetic energy and squared deviation nonnegative. For A>0 set nstar=3A/(2v)=3(g^2/K-u)/(4v). The identity f(n)+3A^2 n/(4v)=(v/3)n(n-nstar)^2 proves the convex-envelope bound for 0<=n0<=nstar. The thermodynamic infimum of H/L is g^2 n0^2/(2K)-3A^2 n0/(4v), approached by two domains at n=0 and n=nstar, fraction n0/nstar occupied, smooth interfaces of fixed width whose relative cost vanishes as L grows, and q=(g/K)(n-n0). For n0>=nstar, the exact tangent remainder f(n)-f(n0)-f'(n0)(n-n0)=(n-n0)^2[v(n+2n0)/3-A]>=0 establishes uniform global energy minimum, with q=0 and spatially constant wave phase. If A<=0, f convex throughout and uniform minimum follows similarly. Thus coexistence ends at nstar, whereas uniform linear instability ends at nspin=2 nstar/3. Ordinary metastability interval, not an arithmetic threshold; ratio 2/3 is specific to chosen cubic density repulsion and should not be promoted to a physical universal. In a finite box interface cost can make uniform favorable before nstar. No claim of conservative relaxation to minima. 
+
+Experimental falsifier within an independently calibrated guide: vary g,K,c,u,v and mean action; measure early growth versus k and late weakly relaxed domain sizes and plateau intensities, maintaining mean material strain. If dispersion fits the model, early fastest wavelength shifts with gradient cost and inertia; equilibrated large boxes separate into macroscopic domains rather than forming a scale hierarchy. Independently measure plateau action density, predicted to approach nstar. Test dependence on local equation of state and any nonlocal interaction. For actual radial geometry, volume measure and boundary force need separate derivation; no inference that this strip is physical log-radius spacetime.
+
+### Executed numerical evidence (local NumPy/SciPy, final exit 0)
+
+Discrete Hamiltonian lattice with D=1,u=.5,v=.25,K=c=M=1,g=1.6,n0=1,dx=.5. Cutoff z=.8173260452512938, predicted nspin=4.12, nstar=6.18, thermodynamic energy density bound -1.9027. All spectra checked against direct 4x4 eigensystems and exact cutoff condition; 5 sizes, 5 gradient controls, 7 coupling controls, 12 seeded random homogeneous constitutive parameter sets, 6 action controls, 2 mesh refinements, 4 additional metastability controls. Repeated main spectra selected trajectory/optimization seeds. At N=32,64,128,256,512 fastest Fourier mode indices 2,3,7,13,26; max growth .3562093327,.4035909574,.4043838523,.4086337834,.4086337834. At N=256 varying c=.125,.5,1,2,8 shifts fastest indices 20,16,13,10,6 and rates .6213777822,.4924001612,.4086337834,.3228761218,.1817864818. Couplings g=0,.8,1 stable; g=1.01,1.2,1.6,2 give rates .00597463,.13353623,.40863378,.68614064. Random coefficient draws (independent log-uniform factors exp(U[-.7,.7]) on seven coefficients, not a spatial disorder ensemble) give max rates 0 to 1.5853443656. Zero action stable. At fixed L=64, dx=.5 vs .25 growth .4043838523 vs .4038845909; nearest allowed fastest mode changes from 7 to 6. 
+
+Three actual conservative trajectories seeded in unstable eigenvectors verify growth and energy/action balance. For N=32 predicted .35620933272027167, fit .3562093323439724; N=64 predicted .4035909573912979, fit .4035909571693668; N=128 predicted .40438385232660956, fit .40438385205129407. Maximum relative energy error 9.992e-16, relative action error 4.441e-16, summed strain residual 2.169e-19. These are early linear growth tests of the nonlinear Hamiltonian, not long-time saturation claims.
+
+Static constrained minimization: eliminate q exactly by lattice Fourier inverse with zero mode removed. Normalize real envelope to fixed action, use analytic projected gradient and L-BFGS-B, verify finite-difference gradient and projected stationarity (max residual below 1e-5); real-amplitude restriction is appropriate for unforced zero-current energetic candidates, not a full proof of finite-domain global minimization. At N=32,64,128,256 both a single-domain seed and fastest-growing-mode seed converged to a dominant first Fourier mode. Energy densities -.31889670394,-.94396527552,-1.39785908230,-1.64941636687; maximum action densities 3.7028573,5.0061762,5.8897645,6.1615783 approaching independently derived 6.18. Four random perturbation starts at N=128 also reached first-mode candidates, energies agree to about 2e-14. For discrete dilation b=1,2,4,8 of the N=64 stationary profile, local energy -1.3504118327711094 unchanged; gradients .40644655725390744,.20322327862695375,.10161163931347686,.05080581965673844; total densities strictly decrease. 
+
+At N=512, n0=4.5 and 5 (above spinodal, below coexistence endpoint) all Fourier modes linearly stable but phase-separated candidate energies below uniform by .93175634 and .45352305 respectively, with plateau 6.17999 to 6.18001. At n0=6 both tested seeds returned uniform in this finite box, not a disproof of thermodynamic coexistence. At n0=7 both return uniform, as exact tangent inequality predicts. Two seeds per action. No global optimization guarantee for finite N.
+
+Additional actual dissipative gradient evolution with instantaneous material relaxation (q solved quasistatically, not finite-M Hamiltonian evolution) and projected real-wave gradient, fixed action, energy-nonincreasing backtracking steps. Random noise from seed 8; N=128 and 256, 29,894 and 31,765 accepted steps respectively. At t=0 energy .3483272321 and .3487286727, at t=10 -1.3978588883 and -1.5808929127, at t=30 -1.3978588883 and -1.6494162592; t=1200 -1.3978588906 and -1.6494162824, dominant first mode in both. Fourier energy-weighted mode index dropped from 31.4754 to 2.02372 (N=128), 62.7776 to 2.39298 (N=256). Maximum positive numerical energy step <1e-13 tolerance; action retained. Relaxation time is effective gradient-flow time; backtracking time discretization not independently refined, so no physical kinetic exponent inferred.
+
+Conclusion: finite fastest-growing wavelength and energetic coexistence are independently generated but ordinary spinodal physics; exact dilation obstruction excludes an intrinsic equilibrium periodic scale in this specified local positive-gradient class. Neither prime statistics nor zeta modes emerge; no new fundamental law or RH-specific threshold. No notification warranted. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identities and executed finite simulations; independent audit pending.
+
+### Reproduction (executed Python pct20.py, OPENBLAS_NUM_THREADS=1)
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import minimize
+from scipy.linalg import eigvals
+
+P=(1.,.5,.25,1.,1.,1.6,1.,1.,.5)
+def lap(a,dx):return (np.roll(a,1)+np.roll(a,-1)-2*a)/dx**2
+def lin(P,z):
+ D,u,v,K,c,g,M,n,dx=P;h=u+2*v*n
+ return np.array([[0,D*z,0,0],[-(D*z+2*n*h),0,g*np.sqrt(n),0],[0,0,0,1],[2*g*np.sqrt(n)*z/M,0,-z*(K+c*z)/M,0]])
+
+def growth(P,z):
+ D,u,v,K,c,g,M,n,dx=P;h=u+2*v*n
+ a=D*z*(D*z+2*n*h);b=z*(K+c*z)/M;off=2*D*g*g*n*z*z/M
+ low=(a+b-np.sqrt((a-b)**2+4*off))/2
+ return np.sqrt(np.maximum(0,-low))
+
+def cutoff(P):
+ D,u,v,K,c,g,M,n,dx=P;h=u+2*v*n
+ roots=np.roots([D*c,D*K+2*n*h*c,2*n*(h*K-g*g)])
+ return max(0,np.max(roots.real))
+
+def sweep(P,N):
+ dx=P[-1];ks=2*np.pi*np.arange(1,N//2+1)/(N*dx);z=4*np.sin(ks*dx/2)**2/dx**2
+ gg=growth(P,z);ee=np.array([max(eigvals(lin(P,zz)).real) for zz in z]);assert max(abs(gg-ee))<1e-7
+ assert np.array_equal(gg>1e-9,z<cutoff(P))
+ return int(np.argmax(gg)+1),float(gg.max()),int(np.sum(gg>0)),float(cutoff(P))
+
+def fullenergy(P,a,s,p):
+ D,u,v,K,c,g,M,n,dx=P;q=(np.roll(s,-1)-s)/dx;nd=abs(a)**2
+ return dx*np.sum(D*abs((np.roll(a,-1)-a)/dx)**2+u*nd**2/2+v*nd**3/3+K*q*q/2+c*((np.roll(q,-1)-q)/dx)**2/2-g*q*nd+p*p/(2*M))
+
+def trajectory(P,N,m,eps=1e-6):
+ D,u,v,K,c,g,M,n,dx=P;k=2*np.pi*m/N;z=4*np.sin(k/2)**2/dx**2
+ A=lin(P,z);ev,U=np.linalg.eig(A);j=ev.real.argmax();rate=ev[j].real
+ assert rate>0
+ v0=U[:,j].real;v0*=eps/abs(v0[0]+1j*v0[1]);xx=np.arange(N);mode=np.exp(1j*k*xx)
+ s=(v0[2]*mode*dx/(np.exp(1j*k)-1)).real;p=M*(v0[3]*mode*dx/(np.exp(1j*k)-1)).real
+ a=np.sqrt(n)+(v0[0]+1j*v0[1])*mode.real;a*=np.sqrt(n/np.mean(abs(a)**2));mu=u*n+v*n*n
+ def rhs(t,Y):
+  a=Y[:N]+1j*Y[N:2*N];s=Y[2*N:3*N];p=Y[3*N:];q=(np.roll(s,-1)-s)/dx;nd=abs(a)**2
+  da=-1j*(-D*lap(a,dx)+(u*nd+v*nd**2-g*q-mu)*a)
+  stress=K*q-c*lap(q,dx)-g*nd;dp=(stress-np.roll(stress,1))/dx
+  return np.r_[da.real,da.imag,p/M,dp]
+ Y=np.r_[a.real,a.imag,s,p];T=6/rate
+ sol=solve_ivp(rhs,(0,T),Y,t_eval=np.linspace(0,T,121),rtol=2e-10,atol=2e-12,method='DOP853',max_step=.2);assert sol.success
+ a=sol.y[:N]+1j*sol.y[N:2*N];s=sol.y[2*N:3*N];p=sol.y[3*N:];amp=abs(mode.conj()@a/N)
+ fit=np.polyfit(sol.t[20:100],np.log(amp[20:100]),1)[0];E=np.array([fullenergy(P,a[:,i],s[:,i],p[:,i]) for i in range(a.shape[1])]);J=dx*np.sum(abs(a)**2,axis=0)
+ errors=[max(abs(E-E[0]))/abs(E[0]),max(abs(J-J[0]))/J[0],max(abs(np.sum((np.roll(s,-1,axis=0)-s)/dx,axis=0)))]
+ assert abs(fit/rate-1)<1e-4 and max(errors)<1e-8
+ return rate,fit,errors
+
+def equilibrium(P,N,m,seed=0,noise=.02,phase=False):
+ D,u,v,K,c,g,M,n0,dx=P;z=4*np.sin(np.pi*np.arange(N)/N)**2/dx**2
+ inv=1/(K+c*z);inv[0]=0
+ def energygrad(b,ret=False):
+  norm=np.sqrt(np.mean(b*b)/n0);a=b/norm;n=a*a
+  q=g*np.fft.ifft(inv*np.fft.fft(n)).real
+  E=np.mean(D*((np.roll(a,-1)-a)/dx)**2+u*n*n/2+v*n**3/3-g*q*n/2)
+  grad=2*(-D*lap(a,dx)+(u*n+v*n*n-g*q)*a)/N
+  grad=(grad-a*np.dot(grad,a)/(N*n0))/norm
+  if ret:return E,a,q,np.linalg.norm(grad)*np.sqrt(N)
+  return E,grad
+ rng=np.random.default_rng(seed);b=1+.4*np.cos(2*np.pi*m*np.arange(N)/N)+noise*rng.normal(size=N)
+ if phase:
+  nstar=3*(g*g/K-u)/(4*v);b=np.where(np.arange(N)<N*min(n0/nstar,1),np.sqrt(max(nstar,n0)),.001)+noise*rng.normal(size=N)
+ h=rng.normal(size=N);h/=np.linalg.norm(h);e=1e-5;E,G=energygrad(b);assert abs((energygrad(b+e*h)[0]-energygrad(b-e*h)[0])/(2*e)-G@h)<1e-8
+ R=minimize(energygrad,b,method='L-BFGS-B',jac=True,options={'ftol':1e-14,'gtol':1e-10,'maxiter':6000,'maxcor':20});E,a,q,res=energygrad(R.x,True)
+ nd=a*a;ndfft=abs(np.fft.rfft(nd-nd.mean()));mode=np.argmax(ndfft[1:])+1
+ assert abs(nd.mean()-n0)<1e-12 and abs(q.mean())<1e-12 and res<1e-5,(R.message,res)
+ assert E<=energygrad(b)[0]+1e-12
+ return E,int(mode),float(nd.min()),float(nd.max()),res,a,q
+
+def relax(P,N,seed=8,T=1200):
+ D,u,v,K,c,g,M,n0,dx=P;z=4*np.sin(np.pi*np.arange(N)/N)**2/dx**2;inv=1/(K+c*z);inv[0]=0
+ rng=np.random.default_rng(seed);a=np.sqrt(n0)*(1+.04*rng.normal(size=N));a*=np.sqrt(n0/np.mean(a*a))
+ def obs(a):
+  n=a*a;q=g*np.fft.ifft(inv*np.fft.fft(n)).real
+  E=np.mean(D*((np.roll(a,-1)-a)/dx)**2+u*n*n/2+v*n**3/3-g*q*n/2)
+  G=-D*lap(a,dx)+(u*n+v*n*n-g*q)*a;G-=a*np.mean(a*G)/n0
+  return E,G
+ e,G=obs(a);t=0.;dt=.03;checkpoints=[0,10,30,100,300,600,T];out=[];maxinc=0.;count=0
+ def record():
+  n=a*a;f=abs(np.fft.rfft(n-n0))**2;k=np.arange(len(f));f[0]=0
+  return (t,e,int(np.argmax(f)),float((k@f)/max(f.sum(),1e-30)),float(n.max()))
+ out.append(record())
+ for target in checkpoints[1:]:
+  while t<target-1e-12:
+   h=min(dt,target-t);b=a-h*G;b*=np.sqrt(n0/np.mean(b*b));ee,GG=obs(b)
+   if ee>e+1e-13:dt=h*.5;continue
+   maxinc=max(maxinc,ee-e);a,e,G=b,ee,GG;t+=h;dt=min(.1,dt*1.05);count+=1
+  out.append(record())
+ assert maxinc<1.1e-13 and abs(np.mean(a*a)-n0)<1e-12
+ return count,maxinc,out
+
+if __name__=='__main__':
+ print('main cutoff',cutoff(P))
+ for N in [32,64,128,256,512]:print('spectrum',N,sweep(P,N))
+ for c in [.125,.5,1,2,8]:
+  p=list(P);p[4]=c;print('gradient control',c,sweep(p,256))
+ for g in [0,.8,1,1.01,1.2,1.6,2.]:
+  p=list(P);p[5]=g;print('coupling control',g,sweep(p,256))
+ rng=np.random.default_rng(20261202)
+ for j in range(12):
+  p=list(P);p[:7]=np.array(P[:7])*np.exp(rng.uniform(-.7,.7,7));print('random coefficients',j,sweep(p,256))
+ for n in [0,.1,.5,1,2,4]:
+  p=list(P);p[7]=n;print('action control',n,sweep(p,256))
+ for N in [32,64,128]:
+  m,*_=sweep(P,N);print('trajectory',N,m,trajectory(P,N,m))
+ for dx in [.5,.25]:
+  p=list(P);p[-1]=dx;N=round(64/dx);print('refine',dx,sweep(p,N))
+ for N in [32,64,128,256]:
+  for m in [1,sweep(P,N)[0]]:
+   e,j,lo,hi,res,a,q=equilibrium(P,N,m,seed=4);print('equilibrium',N,m,e,j,lo,hi,res)
+ for seed in [1,2,3,5]:
+  e,j,lo,hi,res,*_=equilibrium(P,128,5,seed=seed,noise=.08);print('random start',seed,e,j,lo,hi,res)
+ e,j,lo,hi,res,a,q=equilibrium(P,64,1)
+ def stat(a,q):
+  D,u,v,K,c,g,M,n,dx=P;nd=a*a;local=np.mean(u*nd**2/2+v*nd**3/3+K*q*q/2-g*q*nd);grad=np.mean(D*((np.roll(a,-1)-a)/dx)**2+c*((np.roll(q,-1)-q)/dx)**2/2);return local,grad
+ local,G=stat(a,q)
+ for b in [1,2,4,8]:
+  L,H=stat(np.repeat(a,b),np.repeat(q,b));assert abs(L-local)<1e-12 and abs(H-G/b)<1e-12;print('dilation',b,L,H,L+H)
+ for n in [4.5,5.,6.,7.]:
+  p=list(P);p[7]=n;uniform=p[1]*n*n/2+p[2]*n**3/3
+  print('metastable spectrum',n,sweep(p,512),'uniform E',uniform)
+  for phase in [False,True]:
+   e,j,lo,hi,res,*_=equilibrium(p,512,1,noise=.02,phase=phase);print('metastable equilibrium',n,phase,e,j,lo,hi,res,e-uniform)
+ for N in [128,256]:print('relax',N,relax(P,N))
+ print('all assertions passed')
+~~~
+
+Manager handoff / RESUME HERE: P1 OPEN. PCT20 distinguishes early instability wavelength from equilibrium domain selection and gives an exact thermodynamic dilation obstruction with a measured plateau prediction. Do not repeat the local attractive positive-gradient model as an arithmetic generator. Next candidate: add a physically derived competing interaction (e.g. reciprocal electrostatic or elastic mediator with independently calibrated screening and neutrality) to evade dilation; distinguish genuine finite-scale equilibrium from a hierarchy and check whether spacing/threshold varies with mediator stiffness and screening. Derive positive total energy and conserved quantities first, compare local and random controls, do not impose geometric sequence or zeta amplitudes. Read fresh manager board to avoid overlapping nonlocal optical lane; restrict to mass-conserved material redistribution and its equilibrium cost. No user notification; independent audit requested. No protected edits or other lane edits.
