@@ -5005,3 +5005,91 @@ for L in [8,10,12]:
 Physical discriminator: independently calibrate longitudinal and transverse fields and J; prepare momentum-zero one-flip amplitude in the dilute two-wall regime (or engineer the projected sector). Measure normalized return spectral weights and line energies while varying h_z at fixed g. Prediction for projected low levels: w_n~h_z/g, energy above 4J-4g scales as (8 g h_z²)^(1/3) a_n. Relative-coordinate separation speed bound 4ga/hbar. For actual spectroscopy prepare interacting ground state, calibrate matrix elements, compare leakage and lifetimes, include multiwall states; the weak-tension window F/T<<1 and strong-Ising g/J<<1 are independent requirements. No apparatus data; no claim of arithmetic-specific physics.
 
 RESUME HERE / manager handoff: C23 provides a causal lattice carrier with a genuinely generated bound-state hierarchy and exact normalized strength ceiling, but min-max decisively excludes logarithmic high-energy levels for this fixed linear confinement model. Ordinary known Ising meson physics; no substantial fundamental discovery or broad decisive falsification. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped projected identities; full-system validation only finite and short-time. Retire direct arithmetic generator; no repeated tension or chain-size sweeps. Future distinct experiment should target dynamical geometry or genuinely noncommuting local processes with an arithmetic-specific discriminant, rather than generic confinement or density of states. P1 OPEN, manager audit pending; no routine user notification or schedule changes.
+
+
+## C24 — 2026-12-02 UTC — noncommuting local propagation, matched-flux spectral moments and loop-order witness
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, BOARD eb517b14 (P-M17 explicitly requests genuinely noncommuting local processes and independently measurable spectral selection), CERTIFICATION 942cc079 through C23, CONE_ENERGY latest tail. C23 linear confinement retired, C8 gauge-response and peer PCE mixed cycle stiffness not repeated: here the local SU(2) propagation matrices act on a two-state carrier and their loop order is measured coherently. Older full transcripts/unrelated Cathedral ledgers not freshly recovered. Known context: Arnault et al. https://doi.org/10.1103/PhysRevA.94.012335 and https://www.nature.com/articles/s41467-019-10974-8 (non-Abelian loop interferometry is established). No novelty claim for Wilson loops.
+
+Physical hypothesis: genuine noncommuting path propagation, rather than a scalar phase fit or independent resonances, can be detected by local spectroscopy even when elementary loop intensity is matched. Is this sufficient for an arithmetic signature? Use a physical two-internal-state particle on a square optical/tight-binding lattice, with static nearest-neighbor unitary hopping U=exp(i a sigma_x), V=exp(i b sigma_y) in the two directions and adjoints on reverse links. H=J times Hermitian adjacency, lattice spacing d, hopping J energy, dimensionless time tau=J t/hbar. Norm and energy conserved; ||H||<=4J, local finite-range hopping has exponentially suppressed Dyson tails outside a ballistic cone. A path length m requires at least m hops, and its transition amplitude norm is bounded by sum_{j>=m}(4|tau|)^j/j!. No prime labels, zeta frequencies, log ladder, or prescribed critical line. The field is externally static, not a self-generated gauge field.
+
+Exact normalized local spectral moments mu_k=tr_spin (H^k)_{00}/(2 J^k). For a bulk site far enough from the open boundary, cyclically reduce all returning nearest-neighbor words by canceling reverse pairs. For k=2,4,6 respectively the counts by trivial / elementary square / horizontal 2x1 rectangle / vertical 1x2 rectangle are (4,0,0,0), (28,8,0,0), (232,144,12,12). Each remaining path has the indicated holonomy up to cyclic permutation or reversal; SU(2) trace real. Counts independently enumerated exactly below. For constant links let A=sin² a, B=sin² b; elementary loop trace c=1-2AB, rectangular traces cx=1-8A(1-A)B, cy=1-8B(1-B)A, from tr(XYX^-1Y^-1)/2=1-2|x cross y|² for SU(2) quaternion vectors. Hence mu2=4, mu4=28+8c, mu6=232+144c+12(cx+cy). Uniform commuting comparator exp(i theta sigma_z) plaquette with cos theta=c gives identical mu2, mu4 but mu6=232+144c+24cos(2theta). Exact discrepancy is 96[A²B(1-B)+B²A(1-A)]>=0, generically positive. Local coherent return amplitude F(tau)=tr_spin (exp(-i H tau/J))_{00}/2; odd moments zero by bipartite symmetry, difference begins at -delta_mu6 tau^6/720. Normalized spectrum and its moments are experimentally accessible via phase-referenced two-state local return, not intensity alone. This is a discriminator only against uniform matched commuting flux, not arbitrary scalar disorder, which can mimic aggregate higher moments.
+
+Stronger order witness: P=UVU†V† and Q=UPU† (adjacent elementary loop parallel transported to same basepoint). Compare path P Q with Q P using equal-length coherent arms; normalized relative holonomy trace C=tr(PQ P†Q†)/2. For SU(2) quaternion vectors p,q, C=1-2|p cross q|². Every commuting scalar U(1) or fixed embedded U(1) link configuration gives exactly C=1 regardless of arbitrary flux magnitudes, orientations, power-law gradients or disorder. Gauge transformation conjugates both P,Q by same base matrix, so C invariant. If two paths are recombined at balanced interferometer, phase-zero output probability is (1+C)/2 (unpolarized carrier, calibrated equal amplitude and dynamical phase). C<1 certifies noncommuting loop holonomies in this architecture; C=1 does not exclude noncommuting open links, e.g. a=b=pi/2 gives central -I plaquette. This order effect alone is not arithmetic-specific. A non-Abelian field in a single regular lattice does not generate multiplicative arithmetic by this observable. Translationally invariant infinite Hamiltonian is diagonalizable by Fourier transform into 2x2 Bloch matrices with bounded two-band spectrum, not an unbounded discrete zeta-mode ladder at fixed J. No arithmetic-specific physical identification.
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/c24.py, exit 0: exact path enumeration at three orders, 56 open-lattice base models (L=15, 4 angle pairs x [SU2, uniform matched, zero, 8 independent random signs at matched |theta|, 3 power-law flux controls]), 16 additional L=15/19 refinement models, 41 time samples per model, 30 random base gauge rotations. All moment, commuting witness, conservation and gauge assertions succeeded. Maximum norm/energy error across displayed models <=6.22e-15; maximum finite-size local observable difference 7.85e-9 for tested times tau<=2 (moment differences included). Max gauge trace discrepancy 9.99e-16. At a=.6,b=.8: C=.636795225, uniform/random/power controls C=1, mu4=33.3749556 both SU2 and matched uniform and random; mu6=334.3752695 (SU2),326.4168122 (uniform), random range 337.3886409..341.7773724, power range 305.2043935..321.7649610. F(1)=.005631119 vs .011590557, F(2)=.156118685 vs .180440951. At a=1,b=.7: C=-.336573147 (interferometer output .3317134265 vs 1 for all commuting controls), mu4=31.2982064, mu6=290.6294115 vs 275.5263389 uniform; random range 288.8067975..305.4073709 straddles non-Abelian value (does not prove exact matching), illustrates limitation of scalar moments. At a=b=pi/2 all SU2 and matched uniform moments and return amplitudes agree to displayed precision, order witness C=1. At a=.2,b=.4 C=.999852515, small signal. Power-law controls vary flux magnitude with distance from central column and are not all locally moment matched; randomized signs are exactly matched at fourth order. No physical apparatus, no fitting, no CI execution, no claim of fundamental arithmetic discovery.
+
+Reproduction (same executed Python):
+~~~python
+import numpy as np
+from collections import Counter
+from itertools import product
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import expm_multiply
+rng=np.random.default_rng(20261202)
+X=np.array([[0,1],[1,0]],complex);Y=np.array([[0,-1j],[1j,0]],complex);Z=np.diag([1.,-1.]);I=np.eye(2)
+D=np.array([[1,0],[0,1],[-1,0],[0,-1]])
+for m in [2,4,6]:
+ counts=Counter()
+ for w in product(range(4),repeat=m):
+  if np.any(D[list(w)].sum(0)):continue
+  r=[]
+  for j in w:
+   if r and (r[-1]+2)%4==j:r.pop()
+   else:r.append(j)
+  while len(r)>1 and (r[0]+2)%4==r[-1]:r=r[1:-1]
+  if len(r)==6:typ='rectX' if sum(j%2==0 for j in r)==4 else 'rectY'
+  else:typ=str(len(r))
+  counts[typ]+=1
+ print(m,counts)
+def rot(a,P):return np.cos(a)*I+1j*np.sin(a)*P
+def dagger(U):return U.conj().T
+def tr(U):return np.trace(U).real/2
+def comm(U,V):return U@V@dagger(U)@dagger(V)
+def build(L,mode,a,b,p=1):
+ U,V=rot(a,X),rot(b,Y);c=1-2*np.sin(a)**2*np.sin(b)**2;theta=np.arccos(np.clip(c,-1,1));o=L//2
+ if mode=='random':flux=theta*rng.choice([-1,1],(L-1,L-1))
+ elif mode=='power':flux=np.broadcast_to((theta*(1+abs(np.arange(L-1)-o)/(o+1))**p)[:,None],(L-1,L-1))
+ else:flux=np.full((L-1,L-1),theta if mode!='zero' else 0.)
+ phase=np.vstack([np.zeros((1,L-1)),np.cumsum(flux,axis=0)])
+ def edge(x,y,d):return (U if d==0 else V) if mode=='SU2' else (I if d==0 else rot(phase[x,y],Z))
+ def path(x,y,word):
+  W=I.copy()
+  for j in word:
+   xx,yy=np.array([x,y])+D[j]
+   W=W@(edge(x,y,j) if j<2 else dagger(edge(xx,yy,j-2)));x,y=xx,yy
+  return W
+ P=path(o,o,[0,1,2,3]);Q=path(o,o,[0,0,1,2,3,2]);C=tr(comm(P,Q));cx=tr(path(o,o,[0,0,1,2,2,3]));cy=tr(path(o,o,[0,1,1,2,3,3]));
+ rr=[];cc=[];vv=[]
+ for x in range(L):
+  for y in range(L):
+   for d in [0,1]:
+    xx,yy=np.array([x,y])+D[d]
+    if xx>=L or yy>=L:continue
+    i=2*(x*L+y);j=2*(xx*L+yy);M=edge(x,y,d)
+    for k,l in product(range(2),repeat=2):rr.extend([i+k,j+l]);cc.extend([j+l,i+k]);vv.extend([M[k,l],M[k,l].conjugate()])
+ H=coo_matrix((vv,(rr,cc)),shape=(2*L*L,)*2).tocsr();s=2*(o*L+o);B=np.zeros((2*L*L,2),complex);B[s:s+2]=I
+ W=B.copy();mom=[]
+ for k in range(1,7):
+  W=H@W
+  if k%2==0:mom.append(tr(B.conj().T@W))
+ if mode=='SU2':
+  A=np.sin(a)**2;F=np.sin(b)**2;assert abs(cx-(1-8*A*(1-A)*F))<1e-12;assert abs(cy-(1-8*F*(1-F)*A))<1e-12
+  assert np.max(abs(np.array(mom)-[4,28+8*c,232+144*c+12*(cx+cy)]))<1e-10
+ if mode=='uniform':assert np.max(abs(np.array(mom)-[4,28+8*c,232+144*c+24*np.cos(2*theta)]))<1e-10
+ if mode!='SU2':assert abs(C-1)<1e-12
+ if mode in ['random','uniform','SU2']:assert abs(mom[1]-28-8*c)<1e-10
+ t=np.linspace(0,2,41);S=expm_multiply(-1j*H,B,start=0,stop=2,num=len(t));amp=np.trace(S[:,s:s+2,:],axis1=1,axis2=2)/2;norm=np.sum(abs(S)**2,axis=1);energy=np.einsum('tij,tij->tj',S.conj(),np.array([H@u for u in S]));err=max(np.max(abs(norm-1)),np.max(abs(energy)));assert err<1e-10
+ return np.array([C,cx,cy,*mom,amp[20].real,amp[-1].real,err])
+for a,b in [(.2,.4),(.6,.8),(1.,.7),(np.pi/2,np.pi/2)]:
+ for mode in ['SU2','uniform','zero','random','power']:
+  out=np.array([build(15,mode,a,b,p) for p in ([.5,1,2] if mode=='power' else range(8) if mode=='random' else [1])]);print('model',a,b,mode,'mean',np.mean(out,axis=0),'minmax m6',out[:,5].min(),out[:,5].max())
+ for mode in ['SU2','uniform']:
+  r=build(15,mode,a,b);s=build(19,mode,a,b);print('refine',mode,'max diff',max(abs(r[:-1]-s[:-1])))
+mx=0
+for k in range(30):
+ a,b=rng.uniform(0,1.5,2);U,V=rot(a,X),rot(b,Y);P=comm(U,V);Q=U@P@dagger(U);v=rng.normal(size=4);v/=np.linalg.norm(v);G=v[0]*I+1j*(v[1]*X+v[2]*Y+v[3]*Z);e=abs(tr(comm(P,Q))-tr(comm(G@P@dagger(G),G@Q@dagger(G))));mx=max(mx,e)
+assert mx<1e-12;print('gauge max',mx)
+~~~
+
+RESUME HERE / manager handoff: C24 establishes scoped exact spectral moment selection and a robust physically measurable loop-order witness that excludes every commuting control in this architecture, even when the fourth spectral moment is exactly matched. This is known gauge interferometry, not a discovery of arithmetic law. It supplies a diagnostic for future physically generated noncommuting geometry: test order witness separately from scalar spectral statistics; require a genuinely arithmetic-specific independent observable before escalating. Do not sweep more static regular lattice angles or confuse noncommutativity with primes. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, P1 OPEN, independent audit pending. Prior work preserved; no routine user notification or schedule changes.
