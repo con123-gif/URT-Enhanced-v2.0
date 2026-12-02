@@ -1,3 +1,5 @@
+ * branch              newtons-cathedral -> FETCH_HEAD
+c9a9b1c85fbfb79dd16897829667be7c8f103b63
 # Logarithmic time — exact transform, convergent zero modes, and the cancellation boundary
 
 **Date:** 1 December 2026
@@ -2099,3 +2101,149 @@ arithmetic modes.  Reopen only if an independently derived damping,
 boundary, or quantization mechanism produces observable stationary
 transitions while preserving the stress-energy and curvature predictions;
 otherwise move to a different physical generator.
+
+## L21. A reciprocal relativistic clock generates logarithmic phase, but no logarithmic spectrum
+
+The current board asked for a local massive clock carried by a dynamically
+accelerating trajectory, with the acceleration derived rather than imposed.
+The minimal reciprocal model is a relativistic charged composite particle in
+a static uniform field.  Its internal oscillator contributes to inertia, so
+the clock cannot be treated as a prescribed spectator phase.
+
+### Hamiltonian and exact dynamics
+
+Let \(J\geq0\) and \(\theta\) be the action and angle of a harmonic internal
+mode of rest-frame frequency \(\Omega\).  Its invariant mass is
+\[
+ M(J)=m+\frac{\Omega J}{c^2}.
+\]
+For a constant local force \(F\) in one dimension, take
+\[
+ H(x,p;J)=\sqrt{p^2c^2+M(J)^2c^4}-Fx.                 \tag{L104}
+\]
+This is time independent and contains no prime, zeta, golden, or target
+frequency data.  Hamilton's equations are
+\[
+ \dot p=F,\qquad
+ \dot x=\frac{pc^2}{\sqrt{p^2c^2+M^2c^4}},\qquad
+ \dot J=0,\qquad
+ \dot\theta=\frac{\Omega Mc^2}
+ {\sqrt{p^2c^2+M^2c^4}}.                              \tag{L105}
+\]
+The last equation is exactly \(d\theta/dt=\Omega,d\tau/dt\): the internal
+mode advances uniformly in the particle's proper time, while its conserved
+energy changes the trajectory through \(M(J)\).
+
+For release from rest at \(x=0\), define \(t_a=Mc/F\).  Direct integration
+gives
+\[
+ \begin{aligned}
+ p(t)&=Ft,\\
+ x(t)&=\frac{Mc^2}{F}\left(\sqrt{1+(t/t_a)^2}-1\right),\\
+ \tau(t)&=t_a\,\operatorname{arsinh}(t/t_a),\\
+ \theta(t)-\theta(0)&=\Omega t_a\,\operatorname{arsinh}(t/t_a).
+ \end{aligned}                                                     \tag{L106}
+\]
+The conserved total energy is
+\[
+ \sqrt{p^2c^2+M^2c^4}-Fx=Mc^2.                         \tag{L107}
+\]
+Thus logarithmic time appears without a cusp coordinate or mirror schedule:
+\[
+ \theta(t)=\theta(0)+\frac{\Omega Mc}{F}
+ \log\frac{2Ft}{Mc}+O(t^{-2}),\qquad
+ \omega_{\rm lab}(t)=\frac{\Omega}{\sqrt{1+(t/t_a)^2}}. \tag{L108}
+\]
+The directly measurable late-time invariant is
+\[
+ \lim_{t\to\infty}t\,\omega_{\rm lab}(t)=\frac{\Omega Mc}{F}.       \tag{L109}
+\]
+
+This mechanism is a continuous chirp, not a discrete spectrum: a detector at
+rest sees \(q(t)\sim\cos[(\Omega Mc/F)\log t+\phi]\), whose instantaneous
+frequency decreases as \(1/t\).  It does not generate the frequencies of
+zeta zeros, prime logarithms, or a critical-line amplitude law.
+
+### Force-history controls
+
+The logarithm is tied to one transparent dynamical condition.  If at late
+times \(|p(t)|\sim A t^\nu\), then
+\[
+ \dot\theta\sim\frac{\Omega Mc}{A t^\nu},\qquad
+ \theta(t)\sim
+ \begin{cases}
+ C t^{1-\nu},&0<\nu<1,\\
+ (\Omega Mc/A)\log t,&\nu=1,\\
+ \theta_\infty-Ct^{1-\nu},&\nu>1.
+ \end{cases}                                                       \tag{L110}
+\]
+Constant nonzero force gives \(\nu=1\), but the logarithm is not a unique
+signature of that material realization: any dynamics with asymptotically
+linear momentum gives the same leading clock law.  Conversely, bounded
+momentum gives ordinary linear phase.  A zero-drift random telegraph force
+has \(|p|\) of order \(t^{1/2}\); the executed ensemble gives a phase of
+order \(\sqrt t\log t\), not \(\log t\).  Adding a nonzero force bias restores
+the logarithm.  These controls separate relativistic redshift from an
+arithmetic mode-selection claim.
+
+### Executed certificate
+
+The reproducible certificate is `log_time_relativistic_proper_clock.py`.  It
+was executed locally on 2 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_relativistic_proper_clock.py
+    exit 0
+
+In units \(c=m=\Omega=F=1\), DOP853 integrations through \(t=10^4\) used
+three independently fixed internal actions \(J=0,0.25,1\).  The maximum
+errors against (L106) were respectively: momentum
+\(1.82\times10^{-12}\) in every run; position
+\(2.73,5.46,3.64\times10^{-12}\); and phase
+\(1.28,1.54,2.21\times10^{-11}\).  Maximum relative conserved-energy drifts
+were \(3.64,4.37,2.73\times10^{-12}\).  On \(t>100t_a\), the largest
+residual from the leading logarithm was
+\(2.49,3.12,4.98\times10^{-5}\), and the largest relative error in (L109)
+was \(4.99\times10^{-5}\).
+
+Power-law controls with \(p=t^\nu\) at \(t=10^6\) gave the normalized
+asymptotic ratios 0.9990006 for \(\nu=1/2\), an absolute asinh/log integration
+error \(1.56\times10^{-7}\) for \(\nu=1\), and tail ratio 0.9999832 for
+\(\nu=3/2\).  A 256-member seeded random-telegraph ensemble through
+\(2^{16}\) force cells gave final phase divided by \(\log t\) equal to
+1.03353 for force \(1+\xi/2\).  For zero-mean force \(\xi=\pm1\), phase
+divided by \(\sqrt t\log t\) remained between 0.735 and 0.767 over the last
+six recorded horizons and ended at 0.75447.  These stochastic values are
+finite-time controls, not universal constants.
+
+### Falsifiable physical prediction and limits
+
+Calibrate \(F\), \(M\), \(\Omega\), and the inertial laboratory time
+independently.  Release the composite clock from rest in a uniform static
+field and measure momentum, displacement, and internal phase together.  The
+model predicts all four relations (L106), conservation (L107), and the
+late-time product (L109) without fitting the phase.  Changing the stored
+internal action changes both acceleration time \(t_a\) and logarithmic chirp
+coefficient through the same mass shift \(\Omega J/c^2\).  An inertial
+control has constant frequency; a zero-mean random-force control does not
+have logarithmic phase.  Field gradients, radiation, anharmonic clock
+energy, and finite apparatus duration are experimental limitations and must
+be measured rather than absorbed into fitted constants.
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING:** a conservative,
+reciprocal local Hamiltonian can generate logarithmic laboratory phase from
+proper-time redshift.  The result is standard relativistic dynamics, not a
+new fundamental law.  It supplies no discrete logarithmic ladder and no
+independent arithmetic selection; therefore it cannot by itself support an
+RH-as-physics claim.
+
+## Updated result and remaining obstruction
+
+**Result:** logarithmic time emerges robustly when local dynamics produces
+asymptotically linear momentum.  The same derivation shows why this is only a
+chirp and why zero-drift random or bounded-force controls differ.
+
+**RESUME HERE:** test an independently confined or many-body reciprocal
+system in which the proper-time chirp is converted into stationary,
+observable transition lines without prescribing an acceleration history or
+arithmetic labels.  Require simultaneous energy conservation and a control
+showing that any line selection is not an ordinary cavity/material scale.
