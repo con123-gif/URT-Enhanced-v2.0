@@ -4008,3 +4008,97 @@ if __name__=='__main__':
 ~~~
 
 RESUME HERE / manager handoff: independently audit Hamiltonian normalization and modulational eigenvalues. At fixed local parameters, ring gap tends to zero with size and the uniform rotating state is generically unstable; test nonlinear stationary branches with action constraint and whether stable localization frequencies remain smooth functions of preparation versus generic discrete soliton states. If no arithmetic-selective invariant, retire this architecture rather than accumulate equivalent spectra. No protected files, old projects, gates, schedules, or manager board modified. Status: exact internal model result and executed local numerical receipt; physical identification OPEN, CI and independent audit not asserted.
+
+
+## SC15 — Action-constrained stable loop branches: continuous softening theorem (2026-12-02)
+
+P-M9 handoff, BOARD blob 4dc838a31eb7c98e4e7b644fe98684870863676f; AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c; prior SC14 commit 72e9db44c0b9ce2a2e97ebe617e6042f59893574. Current owned report at preflight dd86bd6f6ba21136687c8d237ba3deb75c3664d2. Recovered previous SC14 exactly; full old conversation transcripts not retrieved. Separate project, old gates, registry, workflows and schedules untouched. This closes the immediate stationary branch question within the SC14 idealized classical model, not a physical gate. Independent audit pending.
+
+### Exact reduction and frequency sensitivity
+
+Use SC14 units and positive constrained Hamiltonian H = p^2/2 + c sum (L_i-1)^2/L_i + sum |z_i|^2/L_i + z*Gz, c=kappa/2>0, positive ring graph Laplacian G, sum L_i=N, sum p_i=0, conserved action J=sum |z_i|^2. At fixed z, the unique global minimum in L follows from Cauchy-Schwarz or Lagrange multipliers: b_i=sqrt(c+|z_i|^2), S=sum b_i, L_i=N b_i/S. The exact reduced energy is F(z)=S^2/N-Nc+z*Gz. Connected positive hopping makes aligned phases minimize the hopping term for fixed magnitudes, since z*Gz=sum w_ij |z_i-z_j|^2. For real positive stationary vector z with norm squared J, (G+diag(1/L))z=lambda z, lambda is the dimensionless rotating frequency, physical omega=lambda/t0. A global constrained minimum exists by compactness; a positive minimizer follows by taking moduli and then using the stationary equation at any vanishing component to propagate zeros on a connected graph, impossible for J>0. A strict constrained minimum modulo overall phase is orbitally Lyapunov stable in this finite Hamiltonian model by conservation of H,J and the strict local energy gap around the compact phase orbit; no attraction claimed.
+
+For the real amplitude Hessian D^2 F = 2G + 2S/N diag(c/b_i^3) + 2/N (z_i/b_i)(z_j/b_j); subtract 2lambda I and project to z-perpendicular. The imaginary/phase Hessian is 2(G+diag(1/L)-lambda I); its only zero mode is global phase for a positive stationary vector (irreducible weighted graph, or rewrite quadratic form as sum w_ij z_i z_j (v_i/z_i-v_j/z_j)^2). No real-imaginary cross terms at real z. Positive reduced Hessian on real tangent and imaginary tangent implies full constrained stability, since mechanical length block is positive definite and the reduction is its Schur complement, plus positive momentum block. This is an exact criterion; numerical eigenvalue checks below are not interval proofs.
+
+Write z=sqrt(J)u, sum u_i^2=1. At fixed u, f(J,u) = (sum sqrt(c+J u_i^2))^2/N-Nc+J u^T G u. Its J-second derivative is
+f_JJ = ((sum u_i^2/b_i)^2 - S sum u_i^4/b_i^3)/(2N) <=0
+by Cauchy-Schwarz, with strict inequality whenever squared amplitudes are not uniform (c>0). At a smooth nondegenerate stationary branch of constrained minima, the implicit function theorem yields u(J), and lambda=dF_branch/dJ=f_J. In local sphere coordinates, lambda' = f_JJ - f_Ju (f_uu)^(-1) f_uJ < 0 for any nonuniform branch whose amplitude tangent Hessian is positive. The statement is local, independent of which minimum is globally lowest, and excludes an action-independent discrete stationary frequency on each such branch. The minimum energy over u is also concave in J as an infimum of concave functions; this need not be smooth across branch crossings. For uniform u, L_i=1 and lambda=1, independent of action. Its tangent Hessian eigenvalues are 2(d-2A^2/(kappa+2A^2)), A^2=J/N, matching SC14 threshold. Thus both the localized continuous frequency and instability threshold are ordinary reciprocal mechanical softening, not arithmetic selection. No assumption about quantum action quantization, continuum limits, or zeta.
+
+Physical discriminator: independently calibrate stiffness, wave action and hopping; quasistatically prepare nearby positive nonuniform rotating equilibria at different conserved J (different runs, no external pumping within each run); measure wave rotation frequency and local intensity along with equilibrium lengths. The exact sign prediction is d omega/d J_phys < 0 on a nondegenerate constrained minimum branch, with omega=lambda/t0 and J_phys=E0*t0*J. Uniform aligned controls give zero slope; phase-scrambled preparations of the same intensities and lengths increase energy by sum 2w_ij z_i z_j[1-cos(theta_i-theta_j)], so are not energy matched and do not isolate dynamic stability; they serve as static phase cost controls only. Positive energy by itself does not force discrete internal frequencies. No lab data, no claim of literature novelty.
+
+### Executed local receipt
+
+OPENBLAS_NUM_THREADS=1 python /tmp/sc15.py, exit 0. Six independently specified graph patterns (uniform, alternating golden, sqrt-index power, three seeded random positive weights), all mean hopping .6, N=8, c=.5. Eight action densities .1,.3,.6,1,2,4,8,16. Each optimization uses 13 starting vectors and refines the stationary equations by root solve; lowest found nonnegative-Hessian stationary minimum, NOT proof of global minimality. 48 selected states plus 18 additional solves for slope comparisons; 256 phase-scrambled static controls per selected state. All assertions completed. At density 1, graph: E/J, lambda, IPR, real tangent minimum Hessian, phase tangent minimum Hessian, lambda' (per total J), mean phase cost/J, minimum L:
+equal .943725381 .875826072 .279049481 .00580803762 1.09603829 -.0103871316 1.0531286 .633734712
+golden .924067366 .843910369 .34751894 .386304824 1.35264611 -.0111587521 1.0715054 .641471191
+power .895194509 .802679136 .400095581 .275236327 1.20632223 -.0118471606 .678135599 .648746401
+random0 .903008696 .818031044 .319043467 .393210696 1.38142191 -.011521596 1.08926472 .634172
+random1 .928054071 .852210175 .289604334 .263694163 1.28221207 -.0110270238 1.19619472 .632337833
+random2 .876538811 .780106438 .409215419 .769280072 1.57902395 -.0119642886 .990739329 .648295511
+
+Frequency across action densities in order given:
+equal 1,.989826861,.921385163,.875826072,.824698487,.786376284,.758998053,.73803156
+golden 1,.973670504,.893768422,.843910369,.789916358,.750324203,.722076173,.702090663
+power 1,.942508132,.855826995,.802679136,.74532192,.702903466,.672174713,.650144038
+random0 1,.943857261,.868491971,.818031044,.761103365,.717841396,.68633102,.663949026
+random1 1,.97216891,.900387831,.852210175,.797707016,.756523288,.726880859,.706135628
+random2 1,.918061076,.833436239,.780106438,.722114432,.679589992,.64946939,.628454368
+
+Finite difference slopes at density 1 with total action increment .001:
+-.010387131630873458,-.011158752186435361,-.011847160739819618,-.011521596124386413,-.011027023878840136,-.01196428874178368. Agree with implicit linear system to displayed precision. Smallest selected real tangent eigenvalue 4.37543527e-8 at equal graph density .3, too small for a robust numerical stability certification (other selected values >.001); no interval enclosure. All sampled localized slopes strictly negative; all uniform slopes zero within 1.2e-16. Phase cost positive in each sample within tolerance, as predicted. Random2 and power controls localize more strongly and soften more than golden at density 1. No fitted parameters or arithmetic inputs. No empirical uncertainty claimed; numerical errors checked by root residual <=1e-8, action residual <=1e-6 before root refinement, and local finite difference; multistart does not exhaust branches.
+
+Executed source (standalone):
+~~~python
+import numpy as np
+from scipy.optimize import minimize, root
+from scipy.linalg import null_space,eigh
+N=8;c=.5;phi=(1+np.sqrt(5))/2
+rng=np.random.default_rng(20261202)
+patterns={'equal':np.ones(N),'golden':np.tile([1,phi],N//2),'power':np.arange(1,N+1)**.5,**{f'random{i}':rng.uniform(.5,1.5,N) for i in range(3)}}
+def lap(w):
+ G=np.zeros((N,N))
+ for i,v in enumerate(w):
+  j=(i+1)%N;G[i,i]+=v;G[j,j]+=v;G[i,j]-=v;G[j,i]-=v
+ return G
+
+def calc(z,G):
+ b=np.sqrt(c+z*z);S=b.sum();L=N*b/S
+ E=S*S/N-N*c+z@G@z;g=2*(G@z+z/L)
+ H=2*G+2*S/N*np.diag(c/b**3)+2/N*np.outer(z/b,z/b)
+ return E,g,H,L
+
+def solve(G,J,seed=8):
+ R=np.sqrt(J);rng=np.random.default_rng(seed)
+ starts=[np.ones(N)*R/np.sqrt(N)]+[R*(.1+np.eye(N)[i])/np.linalg.norm(.1+np.eye(N)[i]) for i in range(N)]
+ starts += [R*x/np.linalg.norm(x) for x in rng.uniform(.1,1,(4,N))]
+ res=[]
+ for z0 in starts:
+  sol=minimize(lambda z:calc(z,G)[0],z0,jac=lambda z:calc(z,G)[1],constraints={'type':'eq','fun':lambda z:z@z-J,'jac':lambda z:2*z},method='SLSQP',options={'ftol':1e-12,'maxiter':400})
+  if abs(sol.x@sol.x-J)>1e-6:continue
+  z=abs(sol.x);lam=z@calc(z,G)[1]/(2*J)
+  def eq(v):
+   z=v[:-1];l=v[-1];return np.r_[calc(z,G)[1]/2-l*z,(z@z-J)/2]
+  r=root(eq,np.r_[z,lam],tol=1e-11)
+  if np.linalg.norm(eq(r.x))>1e-8 or min(r.x[:-1])< -1e-8:continue
+  z=r.x[:-1];lam=r.x[-1];E,g,H,L=calc(z,G);Q=null_space(z[None,:]);h=eigh(Q.T@(H-2*lam*np.eye(N))@Q,eigvals_only=True)[0];p=eigh(Q.T@(2*(G+np.diag(1/L)-lam*np.eye(N)))@Q,eigvals_only=True)[0]
+  if h> -1e-8 and p> -1e-8:res.append((E,lam,z,L,h,p))
+ assert res
+ return min(res,key=lambda r:r[0])
+
+def main():
+ for name,w in patterns.items():
+  G=lap(.6*w/w.mean());d=eigh(G,eigvals_only=True)[1];print('graph',name,'threshold',d/(2*(1-d)))
+  for a in [.1,.3,.6,1.,2.,4.,8.,16.]:
+   J=N*a;E,lam,z,L,h,p=solve(G,J);ipr=np.sum(z**4)/J**2
+   assert E<=J+1e-8 and abs(L.sum()-N)<1e-10 and min(L)>0 and h>=-1e-8 and p>0
+   _,g,H,_=calc(z,G);B=H/2-lam*np.eye(N)
+   M=np.block([[B,-z[:,None]],[z[None,:],np.zeros((1,1))]])
+   der=np.linalg.solve(M,np.r_[np.zeros(N),.5])[-1]
+   rng=np.random.default_rng(4);phase=rng.uniform(-np.pi,np.pi,(256,N));Z=z[None,:]*np.exp(1j*phase);inc=np.einsum('bi,ij,bj->b',Z.conj(),G,Z).real-z@G@z
+   assert inc.min()>=-1e-10 and der<1e-8
+   print('row',a,*[f'{v:.9g}' for v in (E/J,lam,ipr,h,p,der,inc.mean()/J,min(L))])
+  a=1.;J=N*a;_,lam,z,_,_,_=solve(G,J);delta=1e-3;lp=solve(G,J+delta)[1];lm=solve(G,J-delta)[1];print('diff', (lp-lm)/(2*delta))
+if __name__=='__main__':main()
+~~~
+
+RESUME HERE / manager handoff: exact model-specific continuous softening at stable localized stationary branches, finite numerical confirmations with non-golden controls. Recommend retire reciprocal classical loop architecture as primary arithmetic-spectrum generator; no arithmetic-specific invariant found, no broad RH-as-physics falsification. Manager to independently audit strict inequality and constrained Hessian, then assign distinct experiment. If no updated assignment, investigate autonomous conservative logarithmic-clock scattering with observable return correlations under matched energy and finite-size controls, only after checking other lanes for duplication. No routine notification, physical identification OPEN; no CI or independent audit asserted.
