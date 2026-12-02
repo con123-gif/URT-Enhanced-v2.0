@@ -5858,3 +5858,87 @@ print(k*mp.gamma(1-s)*mp.sqrt(mp.pi)/mp.gamma(1.5-s))
 ~~~
 
 RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact first variation of the specified even resonance and executed certificate. P1 OPEN. C30 falsifies exact half-decay inferred from local peak geometry alone in this positive-energy open wave architecture; no broad physical-law falsification. Retire generic barrier half-decay as an arithmetic selector; avoid further barrier parameter scans (Scattering lane owns actual port measures). Next distinct question: seek a symmetry-protected physical selection rule with measurable dimensionless scale ratio independent of material tuning, rather than another continuously tunable resonance. Coordinate with manager first. No user notification warranted. Independent audit requested. Prior evidence and schedules preserved.
+
+
+## C31 — 2026-12-02 UTC — global spin selection versus internal wave dynamics, field-shift discriminator
+
+Preflight: AGENTS 8db0201d; CONTINUITY 61459cfd; BOARD ed4c34b1 explicitly assigns symmetry-protected dimensionless scale ratios; CERTIFICATION ec17b15a through C30. AS18/19 in ARITHMETIC_SPECTRUM 4a64b251 already tested inverse-square trapped breathing modes, so did not duplicate. Searched CERTIFICATION, BOARD, ARITHMETIC_SPECTRUM, CONE_ENERGY, LOG_TIME, SPIRAL_INTERACTIONS for Larmor/total spin/Heisenberg exchange/global precession, no matching entries; other Cathedral files not freshly checked. Background: Larmor theorem is established physics, see https://arxiv.org/abs/1612.04314. No novelty or literature priority claim.
+
+Physical hypothesis: compact rotational symmetry with autonomous interacting spins can protect dimensionless spectral ratios independently of exchange coefficients; test whether the protected hierarchy is an intrinsic complex/logarithmic spectrum or simply integer harmonics of an independently variable field. Distinguish pure kinematic harmonic generation from actual local dynamical modes; compare physically prepared dark total spin with finite local excitation. No prime or zeta inputs.
+
+Classical N unit spins s_i, Hamiltonian (energy units angular frequency times unit spin action):
+H=1/2 sum_ij J_ij(1-s_i dot s_j)+sum_i [(B+b_i)(1-s_iz)+D_i(1-s_iz²)] plus constant sum_i max(0,-2(B+b_i)).
+J symmetric nonnegative, D nonnegative, B uniform applied field in precession-frequency units, b_i static axial inhomogeneity. Restoring spin action units multiplies H by fixed spin action; gyromagnetic conversion is absorbed in B. H>=0. No external time-dependent drive. Spin Poisson dynamics dot s_i=s_i cross [sum_j J_ij s_j+(B+b_i+2D_i s_iz) z]. Exact H and each |s_i| conserved; M_z=sum s_iz conserved by axial rotation. In pure isotropic exchange the full exchange torque cancels pairwise for any symmetric J.
+
+Let u_i=s_ix+i s_iy, M_+=sum u_i. Exact identity for all such J and initial data:
+d/dt (exp(i B t) M_+)=-i exp(i B t) sum_i (b_i+2D_i s_iz)u_i.
+Since |u_i|<=1 and 2|s_iz u_i|<=1 on unit sphere, |exp(i B t) M_+(t)-M_+(0)|<=t sum_i (|b_i|+D_i). Thus when b=D=0, M_+=M_+(0)exp(-iBt), irrespective of exchange dynamics. The entire global moment polynomial M_+^k has exactly frequency kB, if its amplitude is nonzero; the negative harmonics are conjugate, and M_z and |M_+|² are static. These dimensionless ratios k are protected, but the dimensional frequency B is freely tunable, and powers of one signal do not supply independent oscillator modes. In particular Q_local=sum u_i² is NOT M_+²; exchange need not conserve Q_local in the rotating frame. Its independently measured second-rank local spin tensor need not be a single line. Dark initial M=0 gives M_+=0 exactly despite local transverse motion or finite energy.
+
+More general exact field-shift discriminator: write H=H_0+B(N-M_z)+constant; H_0 invariant under simultaneous rotations about z even when D and b nonzero. The H_0 flow commutes with the field flow. Equivalently substituting s_i(t;B)=R_z(-Bt)s_i(t;0) into the equations solves them with the same initial state, by covariance and uniqueness. For any observable A transforming as A(R_z(theta)s)=exp(i m theta)A(s), A(t;B)=exp(-imBt) A(t;0). A nonzero continuous single-valued character of a compact rotation has integer m (2pi-periodicity); this is a shift law for the entire time trace, not a claim that the internal frequencies are integer. Axial symmetry alone produces field shifts, not a pure global Larmor line when D or b nonzero. A fixed intrinsic logarithmic frequency ladder cannot be inferred merely from shifts or integer harmonics. A field-independent internal spectrum could still exist; it was not identified or ruled out. No primes or zeta entered evolution or fitting. No fitted line statistics or full resonance census.
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/c31.py, local sandbox, final exit 0. Six physical configurations (uniform nearest-neighbor exchange, random nearest-neighbor exchange, matched-total inverse-square exchange, nonuniform easy-axis anisotropy, random axial field, exactly dark paired spin preparation with random exchange), three uniform fields 0,.7,1.3, two integration tolerances 2e-11 and 4e-13. 36 trajectories, 169773 RHS calls, 2001 equally spaced output samples per trajectory, 40 time units. All conservation, frame-factorization, drift inequality, dark and refinement assertions passed. Maximum energy/norm/M_z error across stated normalizations 1.6074674924482224e-10; max absolute coordinate refinement discrepancy 4.437916142907561e-8; max frame discrepancy 6.891728551286024e-10. Initial setup error integer negative exponent fixed by float cast; initial coarse tolerance pair 1e-9 and 2e-11 failed the 1e-6 coordinate refinement test (max 2.5754915701781123e-6); explicitly not counted as a successful certificate. No physical parameters changed during refinement.
+
+At B=1.3 (fine tolerance), rows: initial |M_+|; max rotating-frame M_+ drift; max rotating-frame Q_local drift; mean per-site transverse power:
+nearest 3.2401311372,1.1702e-13,6.6396352572,.6661544042
+random exchange 3.2401311372,1.1005e-13,6.4276454156,.6424290258
+power exchange 3.2401311372,4.0035e-13,5.3684076673,.6694042973
+anisotropy 3.2401311372,4.6210543831,6.5619990751,.6446980639
+random axial 3.2401311372,1.4980633273,4.9407867731,.6142956478
+dark random 2.4825e-16,1.2268e-14,7.8096068096,.6437105574.
+These are measured time-domain residuals, not a frequency-bin estimate. Exact frame shift holds for both symmetry-breaking controls even though their total transverse moment is not a pure line. Dark configuration does not have the same energy as bright configuration; it is an exact selection-rule control, not an energy-matched comparison. Power-law exchange has matched sum of couplings, not local stiffness or geometry; random exchange has unadjusted total strength. Results do not require a fitted B or prime-labelled sites.
+
+Physical test: use a spin array with independently calibrated uniform axial field and near-isotropic exchange, a uniform transverse probe for total magnetization and an independently spatially resolved spin-sensitive detector for local quadrupole or pair correlations. Prepare the same spin orientations at different B, separately measure energy and longitudinal magnetization. Demodulate each rank-m channel by exp(imBt), compare the full traces rather than fitting the line nearest a target. Change exchange strengths while preserving isotropy; compare the global line and local trace, then introduce calibrated easy-axis or axial field inhomogeneity. For an exactly compensated global preparation test absence of the global line despite nonzero local intensity. The drift bound is a conservative finite-time ceiling, not a sharp linewidth prediction. This model assumes conservative classical spins, static B, no dissipation, spin-orbit transverse anisotropy, quantum backreaction or finite detector effects; power-law couplings are an effective nonlocal control, not a relativistic propagation model. No lab or CI execution.
+
+Reproduction (executed):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+N=12
+rng=np.random.default_rng(20261202)
+x=np.arange(N); d=abs(x[:,None]-x); d=np.minimum(d,N-d)
+J0=.4*(d==1)
+A=rng.uniform(.15,.65,(N,N)); Jr=(A+A.T)/2*(d==1)
+Jp=np.zeros((N,N));mask=d>0;Jp[mask]=d[mask].astype(float)**-2;Jp*=J0.sum()/Jp.sum()
+S0=rng.normal(size=(N,3)); S0[:,2]+=.6; S0/=np.linalg.norm(S0,axis=1)[:,None]
+Sd=np.vstack([S0[:N//2],-S0[:N//2]])
+D=np.linspace(.08,.2,N); db=rng.uniform(-.18,.18,N); db-=db.mean()
+T=40.; t=np.linspace(0,T,2001)
+
+def run(J,D,db,B,S,tol):
+    D=np.broadcast_to(D,(N,));db=np.broadcast_to(db,(N,));z=np.array([0,0,1.])
+    def rhs(t,y):
+        s=y.reshape(N,3); eff=J@s+(B+db+2*D*s[:,2])[:,None]*z
+        return np.cross(s,eff).ravel()
+    sol=solve_ivp(rhs,(0,T),S.ravel(),t_eval=t,method='DOP853',rtol=tol,atol=tol*.05)
+    assert sol.success
+    s=sol.y.T.reshape(-1,N,3); u=s[:,:,0]+1j*s[:,:,1]; sz=s[:,:,2]
+    H=.5*np.einsum('ij,tij->t',J,1-np.einsum('tic,tjc->tij',s,s))+((B+db)*(1-sz)+D*(1-sz**2)).sum(axis=1)
+    H+=np.sum(np.maximum(-2*(B+db),0))
+    assert H.min()>-1e-9
+    ed=np.max(abs(H-H[0]))/max(1,H[0]); nd=np.max(abs(np.sum(s*s,axis=2)-1)); zd=np.max(abs(sz.sum(axis=1)-sz[0].sum()))
+    m=u.sum(axis=1); q=(u*u).sum(axis=1); rot=np.exp(1j*B*t); mr=m*rot
+    limit=np.sum(abs(D)+abs(db)); err=np.abs(mr-mr[0]); assert max(err-limit*t)<2e-7
+    assert max(ed,nd,zd)<2e-7
+    return dict(s=s,u=u,m=m,q=q,mr=mr,ed=ed,nd=nd,zd=zd,calls=sol.nfev,limit=limit)
+
+if __name__=='__main__':
+    cases=[('nearest',J0,0.,0.,S0),('random_exchange',Jr,0.,0.,S0),('power_exchange',Jp,0.,0.,S0),('anisotropy',J0,D,0.,S0),('random_axial',J0,0.,db,S0),('dark_random',Jr,0.,0.,Sd)]
+    errs=[]; refin=[]; frame=[]; calls=0; nr=0
+    for name,J,d0,b0,S in cases:
+        results={}
+        for B in [0.,.7,1.3]:
+            a=run(J,d0,b0,B,S,2e-11);b=run(J,d0,b0,B,S,4e-13);results[B]=b;nr+=2;calls+=a['calls']+b['calls'];errs.extend([max(a[k],b[k]) for k in ['ed','nd','zd']]);refin.append(np.max(abs(a['s']-b['s'])))
+        ref=results[0.]
+        for B in [.7,1.3]:
+            b=results[B]; rot=np.exp(1j*B*t); f=max(np.max(abs(b['u']*rot[:,None]-ref['u'])),np.max(abs(b['s'][:,:,2]-ref['s'][:,:,2])))
+            frame.append(f);assert f<1e-7
+            m=b['mr']; q=b['q']*rot**2; m0=abs(m[0]); drift=np.max(abs(m-m[0])); qdr=np.max(abs(q-q[0])); local=np.mean(abs(b['u'])**2)
+            if name in ['nearest','random_exchange','power_exchange','dark_random']: assert drift<1e-7
+            if name=='dark_random': assert np.max(abs(m))<1e-7 and local>.1
+            print(name,B,'m0',m0,'m_rot_drift',drift,'q_rot_drift',qdr,'local transverse power',local,'limit',b['limit'],'frame err',f)
+        if name in ['anisotropy','random_axial']:assert np.max(abs(ref['m']-ref['m'][0]))>.1
+    print('coarse refinement',max(refin)); assert max(refin)<1e-6
+    print('trajectories',nr,'rhs',calls,'max conservation err',max(errs),'refinement',max(refin),'frame',max(frame))
+~~~
+
+RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the exact torque cancellation, general axial field-shift identity, finite-time symmetry-breaking bound and executed spin certificate. P1 OPEN. Integer ratios of global moment harmonics do emerge from compact rotational symmetry, but are not independent internal frequencies; total-spin selection survives random and power-law exchange, while local second-rank dynamics do not reduce to those harmonics. This is established Larmor physics, not a new arithmetic physical law or broad falsification. Retire compact global rotation harmonics as an arithmetic generator. No routine user notification. Next distinct route: distinguish an intrinsic discrete scaling symmetry from a compact rotation by testing an independently generated noncompact material dynamics with a physically selected scale ratio and genuinely independent transition weights; check prior inverse-square and scale-actuator obstructions before choosing. Independent audit requested; prior evidence and schedules preserved.
