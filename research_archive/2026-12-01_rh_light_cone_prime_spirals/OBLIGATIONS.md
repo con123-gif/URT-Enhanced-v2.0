@@ -834,3 +834,96 @@ for N in [60,61,96,97]:
 Falsifiable physical prediction for a prepared material that independently realizes this range-two strain energy: varying the closed preparation cell count across a commensurate multiple of six should distinguish repeated local equilibria from defect-bearing broad delay spectra; compare the same material after length permutation and actual relaxation, measure strain ordering and complex reflection jointly, with calibrated c, impedance, loss and finite-temperature effects. The branch rank bound is analytic; the selection probability, stability of nearly marginal states, finite-temperature response and independent constitutive realization are not established. No physical identification with RH, no empirical validation, no broad no-go, no numerical claim of exact rank for defect branches. The scoped negative result is that merely making the internal strain continuous does not force an arithmetic delay hierarchy. P1 OPEN; no user notification.
 
 RESUME HERE: manager to audit the exact symmetric stationary branch and the relaxation/probe separation; no more repeated static strain parameter sweeps as primary evidence. Next integration candidate subject to fresh board assignment: derive coupled *dynamical* strain and probe energy from one positive local action (rather than a frozen independently imposed impedance), compare autonomous inelastic sidebands to externally prescribed and shuffled controls at equal initial energy. Distinguish genuine multi-scale emergent frequencies from ordinary nonlinear mixing; do not encode primes or fitted constants. No arithmetic manuscript changes before audit; preserve all prior records.
+
+
+## P-I9 — coupled Hamiltonian strain and probe: ordinary parametric selection, 2026-12-02 UTC
+
+Private manager handoff for P-M8. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD 9b179049b18b19544a0de88bc3c0f664dc9ff40b, MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95, previous OBLIGATIONS 05d1340b305554e3a43347dc9b5e044ca0f9e358. No newly recovered raw historical transcripts. P-I7/P-I8 frozen preparation and probe are distinct from this single positive dynamical action. No old project, protected workflow or peer file changed; arithmetic manuscript remains unchanged pending audit.
+
+### Model, conservation and physical discriminator
+
+Periodic N-cell Hamiltonian in energy units E0 and time units t0, with dimensionless displacement x_j and internal strain q_j and equal normalized inertias:
+H=sum_j [p_j^2/2+P_j^2/2+Omega^2 q_j^2/2+kappa (q_(j+1)-q_j)^2/2+exp(g q_j)(x_(j+1)-x_j)^2/2].
+This is a hypothetical constitutive material, not derived from Cathedral or measured. For kappa>=0, Omega>0 all terms nonnegative, and finite energy bounds q,P,p and differences of x (translation zero mode). Let D x_j=x_(j+1)-x_j, f_j=exp(g q_j)D x_j. Hamilton equations xdot=p, pdot=f_j-f_(j-1), qdot=P, Pdot=kappa Delta q-Omega² q-g exp(g q)(D x)²/2. Exact dH/dt=0, sum p conserved by telescoping, reciprocal coupling follows from one potential. No continuum Lorentz causality claim for lattice. With prescribed q(t) instead, probe energy derivative is g sum_j qdot_j exp(g q_j)(D x_j)²/2; the external source may provide unlimited energy, and autonomous q energy derivative is its negative. This exact balance distinguishes sideband production by a bounded internal reservoir from driven gain.
+
+Linear dispersion w_x(k)=2|sin(k/2)|, w_q(k)=sqrt(Omega²+kappa w_x(k)²), k=2pi m/N. The cubic term g/2 sum q_j (D x_j)² enforces momentum m=m1+m2 mod N. For a small prescribed traveling q pump A cos(k_m j-w_q t), retaining only the near-resonant pair-creation terms gives coupling magnitude C=g A sqrt(w1 w2)/4: the two strain Fourier factors have magnitude w1 w2 and normal-mode coordinates divide by sqrt(2 w1) sqrt(2 w2), with two permutations and pump coefficient A/2. The reduced rotating-frame eigenvalues are ±sqrt(C²-(delta/2)²), delta=w_q-w1-w2. This is a leading undepleted-pump approximation, not an exact growth bound or a guarantee of long-time transfer. It uses integer translation momentum, not prime numbers; the allowed triads and frequencies are geometric and constitutive. For a seeded pair 4,8, pump 12, Omega=1 gives delta=-.01158147613, leading amplitude growth .01965750923; Omega=1.25 gives delta=.2123553693, outside the same leading instability window. The second frequency is a detuned control, not an inferred law. Frequency choice uses lattice geometry only; illustrative constants are not universal predictions. The N=64 run probes one preparation, not spontaneous preparation of the pump.
+
+### Executed experiment, controls, results
+
+Local sandbox OPENBLAS_NUM_THREADS=1 python /tmp/pi9.py exited 0. Eleven completed evolutions: N64, g=.5, kappa=.25, initial q amplitude .3 in traveling mode 12, small traveling probe seed in mode 4 amplitude .006 before energy matching. Controls: same q,P permuted together, traveling power spectrum amplitude proportional to 1/m with seeded phases, and flat-amplitude random-phase spectrum; each rescaled to match initial strain reservoir energy for each Omega separately. Match probe's actual initial coupled energy as well. Compare free prescribed q (no feedback) from the same coherent initial strain. Omega changes total prepared energy across the two detuning families; comparisons of conversion are fractions of each reservoir, not strict equal-energy between Omega families. Power/random controls have different mode content, deliberately; not a matched triad amplitude or higher-moment control. Velocity Verlet dt=.025 to T600, refined coherent Omega1 case dt=.0125. Report peak quadratic directional Fourier-mode energies normalized by initial q reservoir, not exact instantaneous interacting probe energies; their sum differs from physical probe energy by the strain-dependent stiffness correction. Exact interacting total energy drift and separate q energy are independently measured.
+
+| Omega | control | max partner 8 fraction | max quadratic probe fraction | min q energy fraction | max relative total energy drift |
+|---|---|---:|---:|---:|---:|
+|1|autonomous|.620942|.951177|.059268|2.10646e-5|
+|1|shuffle|8.25773e-7|.000169178|.999822|6.17613e-5|
+|1|power|4.13203e-6|.0000650183|.999981|1.20820e-8|
+|1|random|.0000167680|.000135788|.999912|2.92020e-8|
+|1|external|1486.14|2502.34|1|2507.60|
+|1.25|autonomous|2.62765e-6|.0000387979|.999992|4.28511e-8|
+|1.25|shuffle|1.88165e-6|.00486671|.995115|7.26204e-5|
+|1.25|power|.0135964|.602537|.400875|1.84730e-5|
+|1.25|random|4.74334e-7|.000244118|.999789|5.52377e-8|
+|1.25|external|2.62744e-6|.0000388016|1|7.74556e-6|
+|1|autonomous refined|.620741|.950889|.059550|5.26292e-6|
+
+Initial total energies 3.76911123895136 and 5.38911123895136 in respective families. In coherent Omega1 run the final partner fraction at T600 is only .00134, so near complete transfer is transient, not an irreversible cascade. The power control at Omega1.25 also converts strongly; cannot infer special coherent or prime-specific selection. A separate executed 200-time run gave fitted amplitude growth slopes for [20,80], [40,100], [60,120], [80,140] respectively .02524946, .01959746, .01697205, .01596667. Window dependence matters; the leading .01965751 is consistent with intermediate growth, not a fitted universal exponent. A direct enumeration of near-resonances at Omega1.25 finds (m,m1,m2)=(15,4,11) with absolute detuning .000589354; another allowed route exists in the power spectrum, but its actual dominance was not measured. No claim of exact arithmetic resonance distribution or prime emergence. All autonomous energy assertions executed; external gain is paid by unmodeled source, not conservation failure of the full autonomous Hamiltonian. Numerical drift checks are not interval certificates or a lab receipt.
+
+Reproduction (same executed algorithm, condensed):
+~~~python
+import numpy as np
+N=64;j=np.arange(N);k=2*np.pi*np.fft.fftfreq(N);wx=2*abs(np.sin(k/2));g=.5;kap=.25
+def lap(x):return np.roll(x,-1)+np.roll(x,1)-2*x
+def d(x):return np.roll(x,-1)-x
+def eq(q,P,om):return .5*(P@P+om**2*(q@q)+kap*(d(q)@d(q)))
+def go(om,kind,dt=.025,T=600):
+ wq=np.sqrt(om**2+kap*wx**2);q=.3*np.cos(k[12]*j);P=.3*wq[12]*np.sin(k[12]*j);Eprep=eq(q,P,om)
+ if kind=='shuffle':
+  ix=np.random.default_rng(73).permutation(N);q=q[ix];P=P[ix]
+ if kind in ('power','random'):
+  r=np.random.default_rng(88);a=np.zeros(N,complex);a[1:N//2]=np.exp(1j*r.uniform(0,2*np.pi,N//2-1))*(np.arange(1,N//2)**(-1.) if kind=='power' else 1.)
+  q=2*np.fft.ifft(a).real;P=2*np.fft.ifft(-1j*wq*a).real
+ fac=np.sqrt(Eprep/eq(q,P,om));q*=fac;P*=fac
+ x=.006*np.cos(k[4]*j);p=.006*wx[4]*np.sin(k[4]*j)
+ target=.5*N*.006**2*wx[4]**2
+ ex=.5*(p@p+np.exp(g*q)@(d(x)**2));x*=np.sqrt(target/ex);p*=np.sqrt(target/ex)
+ Q0=np.fft.fft(q);P0=np.fft.fft(P)
+ def force(x,q):
+  dx=d(x);v=np.exp(g*q);f=v*dx
+  return f-np.roll(f,1),kap*lap(q)-om**2*q-.5*g*v*dx**2
+ def energy(x,p,q,P):return .5*(p@p+np.exp(g*q)@(d(x)**2))+eq(q,P,om)
+ def modes(x,p):
+  X=np.fft.fft(x)/np.sqrt(N);V=np.fft.fft(p)/np.sqrt(N);return .5*abs(wx*X+1j*V)**2
+ e0=energy(x,p,q,P);mx=0;out=[];a,b=force(x,q);steps=round(T/dt)
+ for i in range(steps+1):
+  if i%round(1/dt)==0 or i==steps:
+   e=energy(x,p,q,P);mx=max(mx,abs(e/e0-1));m=modes(x,p);out.append([i*dt,e,eq(q,P,om),m[4],m[8],m.sum(),m[12],m[-8]])
+  if i==steps:break
+  p+=.5*dt*a;x+=dt*p
+  if kind=='external':
+   t=(i+1)*dt;q=np.fft.ifft(Q0*np.cos(wq*t)+P0*np.sin(wq*t)/wq).real;P=np.fft.ifft(-Q0*wq*np.sin(wq*t)+P0*np.cos(wq*t)).real
+  else:P+=.5*dt*b;q+=dt*P
+  a,b=force(x,q);p+=.5*dt*a
+  if kind!='external':P+=.5*dt*b
+ out=np.array(out);assert np.isfinite(out).all();assert abs(e0-Eprep-target)<1e-12
+ if kind!='external':assert mx<.003
+ print(om,kind,dt,'detuning',wq[12]-wx[4]-wx[8],'E0',e0,'drift',mx,'max partner',out[:,4].max()/Eprep,'max probe',out[:,5].max()/Eprep,'min pump',out[:,2].min()/Eprep,'final',out[-1,3:]/Eprep)
+ return out
+for om in [1.,1.25]:
+ for kind in ['autonomous','shuffle','power','random','external']:go(om,kind)
+go(1.,'autonomous',.0125)
+a=go(1.,'autonomous',.025,200)
+for l,r in [(20,80),(40,100),(60,120),(80,140)]:
+ b=a[(a[:,0]>=l)&(a[:,0]<=r)];print('fit',l,r,np.polyfit(b[:,0],np.log(b[:,4]),1)[0]/2)
+print('leading',np.sqrt((g*.3*np.sqrt(wx[4]*wx[8])/4)**2-(.5*(np.sqrt(1+kap*wx[12]**2)-wx[4]-wx[8]))**2))
+for om in [1,1.25]:
+ wq=np.sqrt(om**2+kap*wx**2);res=[]
+ for m in range(1,32):
+  for n in range(1,64):
+   o=(m-n)%64
+   if o:res.append((abs(wq[m]-wx[n]-wx[o]),m,n,o))
+ print(om,sorted(res)[:8])
+~~~
+
+Falsifiable physical prediction: independently calibrate the two linear dispersion branches, coupling stiffness derivative and inertias in an elastic/electromechanical resonator ring implementing this positive interaction. Prepare a traveling internal mode and weak displacement wave; scan detuning and measure the partner and pump depletion simultaneously. Compare physically isolated and actively sustained pump, and energy-matched distributed internal modes. Ordinary momentum matching predicts partner selection and near-resonant gain; the external receiver may show gain with no depletion, the isolated receiver cannot. This is not a fundamental discovery: conventional parametric conversion suffices to produce coherent sidebands, and the broad control can also find allowed resonances. No RH law, prime spectrum, or logarithmic hierarchy emerges from this experiment. P1 OPEN; no user notification. Independent audit pending, no CI/lab receipt.
+
+RESUME HERE: manager to audit the reciprocal energy balance and approximate triad coefficient. Subject to refreshed board, move beyond single prepared pump: test whether a broadband autonomous ensemble produces a persistent scale hierarchy under the full conserved energy, using mode-resolved transfer and size scaling versus phase-randomized matched spectra. Retire if only the standard dispersion/triad mechanism remains. No arithmetic manuscript change before audit.
