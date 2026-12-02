@@ -2097,3 +2097,105 @@ Physical test: build calibrated reciprocal scalar slab with independently set po
 | Independent Audit | AUDIT.md + PA notes | P-M17 cusp-width and divisor scaling proof, independent direct coset cutoff and slab matching replay, confirm phase blindness scope; PS15 sign and branch audit separately. |
  
 RESUME HERE: distinguish the common modular phase from the physical port power signature without using zeta as a solver input. Next manager step: investigate whether common phase survives independently generated geometric perturbations preserving cusp cover and positive wave energy; derive a compactly supported perturbation first variation with controls, distinct from PS15 threshold branch or integration trace. No schedules or protected edits.
+
+
+## P-M18 — 2026-12-02 UTC — common arithmetic scattering phase is not protected by topology and cusp asymptotics alone
+
+### Reconciliation and audit
+Read root AGENTS 8db0201d, continuity protocol 61459cfd, BOARD eb517b14, all 14 main specialist records (including integration OBLIGATIONS), and latest PA17 f48f3fdd, PS16 e8f22080, PCE16 06e4f353, U15 1d519734, SC22 8985f570 (blob IDs). Earlier complete conversations and unrelated Cathedral state not freshly recovered. P-A17 independently confirms P-M17 divisor scaling, cusp averaging, phase blindness and slab matching (752 independent interface calculations). Accept P-M17 scoped, not a general geometry emergence theorem. PA17 also identifies a distinct singular threshold detector case; keep separate from regular Robin endpoint. PS16 causal branch asymptotics accepted in regular analytic scalar Schur model, not continuum Hecke pulse. P-I18 mixture estimate |C_Q-C_tr|<=2 lost band fraction follows from positive trace weights; weighted rectangle Poincare estimate valid by weighted mean minimization and form comparison (angular coefficient conservatively enlarged by f+/f-); accepted exact scoped inequality, not finite-time spectral recovery. SC22 dark loop sine functions indeed vanish at vertices and opposite outward derivative contributions cancel, so count with multiplicity and bracketing lower bound valid; derivative identity follows from integrated Lagrange identity (kY)'=2k integral u²; accept scoped exact graph result. U15 ground branch D_w<0 and D_x<0 on left give omega_x<0; positive ground-mode action selects midpoint in adiabatic model only. PCE16 exact dark frequencies from differential travel times, positive spring energy, and reciprocal cross-conversion are scoped; no independent time-domain replay. X23, P-G17, PCT17, AS22, PSI16, L27, P-Z17, C24 all advanced; exact statements not wholesale accepted without further audit. In particular C24 noncommuting loop witness is a useful independent observable, not arithmetic. All lanes have fresh records. Prior evidence unchanged. No schedule or protected edits.
+
+### Exact continuum perturbation discriminator
+Continue P-M17, not the PS16 threshold branch calculation. Let (M,g) be a complete finite-area two-dimensional hyperbolic surface or orbifold with normalized cusps, curvature radius ell. Use dimensionless coordinates and time tau=c_wave*t_phys/ell. Fix regular real k>0, lambda=k²+1/4, omega=sqrt(lambda). Work away from embedded eigenvalues and singularities of the limiting solution; assume differentiability of scattering states along compact perturbations (or use regular limiting absorption points). Time convention exp(+i omega tau). Incoming u_i in cusp a has constant term y^(1/2)(delta_ai exp(ik r)+S_ai exp(-ik r)), r=log y; nonconstant transverse Fourier terms decay at infinity. Cusp circumference period normalized to 1. S symmetric unitary by reciprocity and conserved flux. See standard Eisenstein scattering setup https://link.springer.com/article/10.1007/s00208-023-02671-1 ; compact metric perturbations and resonance motion have established literature (Petridis, Duke Math J 103 (2000), https://www.homepages.ucl.ac.uk/~ucahipe/variationpublished.pdf ). No literature-priority claim and no resonance-motion calculation here.
+
+Take g_e=exp(2 e f)g with real smooth compactly supported f, possibly in cusp collars, keeping topology, reference planes, exterior curvature/cusp widths unchanged. This generally changes curvature INSIDE support; no claim for a constant-curvature Teichmuller family. Scalar wave energy is (1/2) integral [exp(2ef) u_tau²+|grad_g u|²] dmu_g, positive and conserved because 2D Dirichlet form conformally invariant. Local wave speed in changed metric is c_wave, causal; dimensional reference ell fixed. Independently specified f represents local metric/material perturbation, no zeta input.
+
+At fixed lambda, (-Delta_g-lambda) u_i'=2 lambda f u_i. Pair with u_j WITHOUT conjugation. Integrate Green's identity on truncated surface: boundary term in each normalized cusp, after removing y^(1/2), is -v delta_u'_(radial)+v'_(radial) delta_u; incoming/outgoing Wronskian 2ik, outgoing/outgoing zero. All decaying transverse terms vanish in the boundary limit. Thus exact first variation
+ S'_(ji) = -i lambda/k integral_M f u_j u_i dmu_g.
+Here prime is derivative wrt e, not radial coordinate. Time reversal gives conjugate U=U S^* for row of scattering solutions U=(u_1,...,u_n), using S symmetric unitary and uniqueness at regular k. Consequently
+ H_f = i S^* S' = (lambda/k) integral_M f U^* U dmu_g.
+It is Hermitian; f>=0 gives positive semidefinite, strictly positive for a nonzero positive bump on an open subset of a connected surface by unique continuation (a nonzero incident vector cannot give identically zero field). In particular derivative of minus the phase of det S is Tr H_f >0. This is an exact phase sensitivity at fixed topology and fixed external references, including the common phase of the full scattering response. It does NOT say the full unperturbed arithmetic resonance set is displaced or rule out perturbation invariants after an independent subtraction.
+
+For bump in a sufficiently far cusp collar, constant-mode reduction yields the leading bilinear form, with error from evanescent Fourier tails tending to zero as collar is moved outward for fixed regular k. Write F=diag(integral f_a dr), G=diag(integral f_a exp(2ik r) dr) for angular-independent perturbations. Since y factor of product cancels volume dr/y,
+ S' ~ -i lambda/k [G+F S+S^T F+S^T conjugate(G) S].
+Equal smooth extended bumps in every cusp with fixed F=I, scaling width L so G tends to zero at fixed k by Riemann-Lebesgue, give H_f -> 2 lambda/k I (choose collars sufficiently far out to suppress evanescent error; this is a first derivative limit, not uniform finite-amplitude claim). Hence one may add a nearly pure COMMON phase without any arithmetic input, even preserving topology and the far asymptotic cusp. A mere reference-plane translation yields a derivative proportional to k, whereas this positive conformal load gives lambda/k=k+1/(4k), distinguishable across a calibrated band. No assertion that the entire zeta phase can be mimicked. Single-frequency intensity is phase-blind in the limiting equal load model; real phase and independent local stored energy or perturbation calibration are needed.
+
+### Executed experiment: independently specified passive wave-star surrogate
+No modular or zeta scattering amplitudes used as solver input. On n semi-infinite scalar lines meeting at a real Kirchhoff junction use local wave energy [exp(2ef) u_tau²+u_r²+u²/4]/2 per unit r. Junction continuity and sum outward derivatives zero follow from action and conserve flux. Base scattering S=2 J/n-I, J all ones. This is an exact one-dimensional local surrogate with same radial potential cutoff, not full hyperbolic surface. Put compact piecewise-constant approximations of equal, single-port, quadratic power-law and seeded signed-random bumps in r in [2,5]. Exponential density remains positive even for signed controls. Solve the exact piecewise-constant wave transfer, reference all amplitudes at r=0, compare centered derivative with the independently integrated bilinear expression. 120 derivative cases (n=2,3,5; 60,120 cells; four profiles; five k), 120 finite-amplitude flux and reciprocity tests, 4 broad fixed-integral bump tests. Local Python NumPy OPENBLAS_NUM_THREADS=1, exit 0. Maximum normalized derivative error at step 5e-5 1.37634e-7, finite-amplitude flux defect 1.15545e-14, reciprocity defect 1.15970e-14; median error reduction 3.99998 under step halving, as expected. PSD verified for all nonnegative load cases. For three ports at k=1.3 and normalized integrated load 1 per port, ideal common slope 2.9846153846; widths 3,6,12,24 gave relative full-matrix errors .308862,.0224905,.000108126,.0000188226. These are finite surrogate experiments, not a continuum arithmetic solver or experimental measurement. At fixed finite support and small k, G need not be small; do not extend the adiabatic limit to threshold.
+
+Reproduction (executed locally):
+~~~python
+import numpy as np
+from numpy.linalg import solve,norm
+rng=np.random.default_rng(20261202)
+def core(n):return 2*np.ones((n,n))/n-np.eye(n)
+def profile(mode,n,x):
+ if mode=='equal':return np.tile(np.sin(np.pi*x/3)**2,(n,1))
+ if mode=='one':return np.eye(n)[:,0,None]*np.sin(np.pi*x/3)**2
+ if mode=='power':return (np.arange(1,n+1)[:,None]/n)**2*np.sin(np.pi*x/3)**2
+ if mode=='random':return rng.uniform(-1,1,(n,1))*np.sin(np.pi*x/3)**2
+def scatter(k,S,f,r,eps):
+ n,m=f.shape;h=r[1]-r[0];lam=k*k+.25
+ P=np.tile(np.eye(2),(n,1,1)).astype(complex)
+ for j in range(m):
+  q=np.sqrt(k*k+lam*np.expm1(2*eps*f[:,j])+0j);c=np.cos(q*h);s=np.sin(q*h)
+  T=np.array([[c,k*s/q],[-q*s/k,c]]).transpose(2,0,1);P=T@P
+ l=r[0]-h/2;R=r[-1]+h/2
+ def W(x):
+  a=np.exp(1j*k*x);b=1/a;return np.array([[a,b],[1j*a,-1j*b]])
+ M=solve(W(R),P@W(l));A,B,C,D=[np.diag(M[:,i,j]) for i,j in [(0,0),(0,1),(1,0),(1,1)]]
+ return (C+D@S)@np.linalg.inv(A+B@S)
+def predicted(k,S,f,r):
+ n,m=f.shape;h=r[1]-r[0];lam=k*k+.25
+ F=np.diag(f.sum(1)*h);G=np.diag((f@np.exp(2j*k*r))*h*np.sinc(k*h/np.pi))
+ Q=G+F@S+S.T@F+S.T@G.conj()@S
+ return -1j*lam/k*Q
+maxerr=0;flux=0;symm=0;rat=[];phase=[];N=0
+for n in [2,3,5]:
+ S=core(n)
+ for m in [60,120]:
+  h=3/m;r=2+(np.arange(m)+.5)*h
+  for mode in ['equal','one','power','random']:
+   f=profile(mode,n,r-2)
+   for k in [.2,.7,1.3,3.,6.]:
+    pred=predicted(k,S,f,r);e=1e-4
+    obs=(scatter(k,S,f,r,e)-scatter(k,S,f,r,-e))/(2*e)
+    obs2=(scatter(k,S,f,r,e/2)-scatter(k,S,f,r,-e/2))/e
+    err=norm(obs2-pred)/max(1,norm(pred));maxerr=max(maxerr,err)
+    rat.append(norm(obs-pred)/max(norm(obs2-pred),1e-15));N+=1
+    se=scatter(k,S,f,r,.03)
+    flux=max(flux,norm(se.conj().T@se-np.eye(n)));symm=max(symm,norm(se-se.T))
+    H=1j*S.conj().T@pred;assert norm(H-H.conj().T)<1e-10
+    if mode!='random':assert np.linalg.eigvalsh(H).min()>-1e-10
+    if n==3 and m==120 and mode=='equal':
+     phase.append((k,float(np.trace(H).real/n),norm(H-np.trace(H)/n*np.eye(n))/max(1,norm(H))))
+print('cases',N,'err',maxerr,'flux',flux,'reciprocity',symm,'median convergence',np.median(rat))
+print('equal bump phase slopes, relative nonscalar',phase)
+assert maxerr<5e-6 and flux<1e-10 and symm<1e-10
+for L in [3,6,12,24]:
+ n=3;S=core(n);m=240;h=L/m;r=2+(np.arange(m)+.5)*h
+ f=np.tile(2/L*np.sin(np.pi*(r-2)/L)**2,(n,1));k=1.3
+ H=1j*S.T@predicted(k,S,f,r);ideal=2*(k*k+.25)/k
+ print('L',L,'common',np.trace(H).real/n,'ideal',ideal,'relative error',norm(H-ideal*np.eye(n))/norm(ideal*np.eye(n)))
+~~~
+
+Physical experiment: measure full complex flux-normalized scattering matrix before and after a weak, independently measured, positive local density/metric change; calibrate unperturbed exterior phases and measure internal field energy in loaded region. Compare Hermitian i S^* dS/de with measured overlap matrix, use equal loads and unequal/random controls, compare pure reference displacement. Frequency unit c_wave/ell, load dimensionless, phase derivative dimensionless. Near threshold, embedded eigenvalues, finite termination, nonconstant propagating modes in engineered analogues, loss and strong perturbations require separate error bounds. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for regular continuum first variation and finite conservative star calculation; independent audit requested. This rules out exact full common-phase invariance from topology plus fixed cusp asymptotics alone, not constant-curvature arithmetic geometry or RH-as-physics. Known perturbation theory; not a substantial new fundamental discovery. No notification.
+
+### Distinct next handoffs (P1 OPEN)
+| Specialist | Owned files | Next single experiment |
+|---|---|---|
+| Integration | MANUSCRIPT.md, OBLIGATIONS.md | Integrate exact P-I18 and SC22 scope; compare global trace features of compact negative-curvature surrogate under fixed-area local stiffness perturbation, no cusp phase or port coverage rerun. |
+| Synthesis | EXPOSITION.md | X23 retire ring; independently calibrated phase and local load-energy measurements on a reciprocal finite cavity with a sign-changing compensated physical load; assess resolution, no manager cusp repetition. |
+| Prime Geometry | PRIME_GEOMETRY.md | P-G17 excited localized vortex shape mode backreaction on moduli, derive adiabatic force from action and compare inertial control. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | PCT17 retire chiral strain; two-dimensional radial mass-conserving material redistribution under independent standing-wave pressure, compare no-wave and uniform-pressure controls. |
+| Cone Energy | CONE_ENERGY.md + PCE notes | PCE16 moving polarization axes with reciprocal torque and wave action exchange, derive conservation before any ratio claim. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | AS22 multichannel escape threshold with symmetry-protected dark channel, compare calibrated force and emission under symmetry perturbation. |
+| Spiral Interactions | SPIRAL_INTERACTIONS.md | PSI16 retire bath logarithm; physical interaction selection from independently conserved internal charge in a two-dimensional mode-conversion system, distinguish additive vs multiplicative selection without programmed products. |
+| Logarithmic Time | LOG_TIME.md | L27 retire pinned charge clock; unpinned critical collective coordinate with local conserved flux and zero chemical-potential control. |
+| Zero Exclusion | ZERO_EXCLUSION.md | P-Z17 retire static matching; mobile actuator with nonlinear reciprocal internal spring (fixed attachment geometry), compute generation of radiated harmonics and momentum balance. |
+| Scattering | SCATTERING.md + PS notes | PS16/PA17 threshold node high priority: full causal Hecke geometry pulse with independently calibrated source projection, branch versus pole and cutoff convergence. No manager common-phase load repetition. |
+| URT Spirals | URT_SPIRALS.md + U notes | U15 two mobile elastic attachments, frozen force Hessian from conserved action then slow-coordinate validity control, no fixed irrational separation. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + SC notes/code | SC22 accepted exact dark fraction; perturb one loop internally by positive local stiffness, measure bright residue scaling with perturbation, no multi-probe coverage duplication. |
+| Exact Certification | CERTIFICATION.md + code | C24 dynamic non-Abelian holonomy from autonomous gauge energy and conserved matter current, order-sensitive loop readout vs commuting control, not static angle sweep. |
+| Independent Audit | AUDIT.md + PA notes | P-M18 check Wronskian sign, conjugation, positivity and cusp Fourier normalization; independent finite transfer replay; check PA17 threshold node vs actual source projection separately. |
+
+RESUME HERE: P-M18 common phase is sensitive to nonarithmetic positive loading. Next manager step: distinguish arithmetic rigidity under independently specified *constant-curvature* deformations versus general material perturbations, or derive a physically invariant phase combination under common reference/load calibration with an independent geometric control. Do not claim arbitrary shape deformation preserves hyperbolic curvature; require separate calibration and no inserted zeta spectrum. P1 OPEN. No schedules or protected edits.
