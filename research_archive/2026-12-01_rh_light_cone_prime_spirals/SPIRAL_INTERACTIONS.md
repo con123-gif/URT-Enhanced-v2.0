@@ -977,3 +977,74 @@ if __name__=='__main__':
 ### Falsifiable measurement and manager handoff / RESUME HERE
 
 In a calibrated array of frictionless coupled torsional rotors with fixed J,I and no external torque, measure actual lifted angle increments, total relative energy, and both uniform and differential velocity readouts. For E_phys-P_phys^2/(2NI)<2J, edge rate differences must shrink at least as 2 alpha / observation time (physical angular rate units), even while the uniform AC port vanishes and differential ports have spectral power. At matched energy and topology budget, low-amplitude relative spectral peaks should move with the graph Laplacian under rewiring. These are model-specific predictions, not a new physical law. Friction, unequal inertia, externally driven channels, energy preparation, periodic-boundary topology and finite sensitivity must be controlled. The results rule out *this* bounded no-slip collective rotation mechanism as a generator of distinct mean prime-log rates; they do not rule out nonlinear internal spectra in general, all interacting rotor models, or RH-as-physics. No independent arithmetic selection or substantial new physical discovery. No routine user notification. Retire this simple rotor locking route as primary arithmetic generator; retain exact conservation and observable distinctions. Next action: consult manager board for a distinct physical generator; if none, investigate whether local energy-conserving rotor *phase-slip events* admit an autonomous renewal law with a stable nontrivial recurrence spectrum, explicitly distinguishing event durations from count labels, and compare with shuffled-event controls; do not repeat coupling/energy sweeps or assume stationarity. No changes to BOARD, other lane files, old research, physical gates, protected workflows or schedules.
+
+
+## Physics PSI8 — 2026-12-02: autonomous phase-slip correlations and topological noise suppression
+
+Status: OPEN physical identification; exact scoped result and executed local experiment. Root AGENTS and continuity (61459cfddab270c187cf628ed60b84749d290a0c) read; manager P-M9 BOARD 4dc838a31eb7c98e4e7b644fe98684870863676f assigns phase slips, renewal statistics, shuffled durations, not another mean-locking sweep. Prior PSI7 lane blob 9e0b07e2f9c3da11202338aefba27a97887ff31b; full historical transcripts not independently retrieved. No arithmetic labels, primes, zeta or golden ratio in dynamics. No literature novelty asserted.
+
+Hamiltonian on N identical nearest-neighbor cyclic rotors E=sum p_i²/2+sum(1-cos(q_i-q_(i+1))); qdot=p, pdot_i=sin(q_(i-1)-q_i)-sin(q_i-q_(i+1)). Physical t_phys=t sqrt(I/J), energy J E, p=P_phys/sqrt(IJ); E and total momentum conserved. Orient all edges cyclically. d_i=q_i-q_(i+1), k_i=floor((d_i+pi)/(2pi)), theta_i=d_i-2pi k_i. W=sum theta_i/(2pi)=-sum k_i is integer by telescoping. Net signed crossing count over a window C(a,b)=sum_i(k_i(b)-k_i(a))=W(a)-W(b), with consistent half-open endpoints. |W|<=N/2. Also 1-cos theta>=2 theta²/pi² (sin concavity on [0,pi/2]); Cauchy gives E>=8 W²/N. Therefore |C(a,b)|<=min(N,sqrt(N E/2)), independent of duration or unsigned event count. This is an exact topology-induced cancellation, not a physical energy threshold. Sampled signed counts are negative first differences of W; IF stationary second-order W has a spectral density S_W, S_C(omega)=4 sin²(omega/2) S_W(omega) for angular frequency per sample. No stationarity or finite S_W(0) assumed, hence no universal quadratic exponent inferred.
+
+Control: for fixed event times and M signs ±1 with total S, randomly permute signs. A window with m events has exact E_shuffled[C²]=m+m(m-1)(S²-M)/(M(M-1)), M>1, since the mean product of two distinct sampled signs is (S²-M)/(M(M-1)). Approximately linear in m for m<<M and bounded S, unlike the bounded true count. Permutation preserves total count and unsigned times but need not obey intermediate winding constraints: a statistical readout control, not a physical trajectory. No logarithmic spectrum follows.
+
+Executed locally OPENBLAS_NUM_THREADS=1 python /tmp/psi8.py, exit 0. N=16, E=16 and 64, three seeds each and one timestep refinement per E. T=1024, first 256 discarded. Uniform initial angles [-.5,.5], centered Gaussian momenta rescaled to exact E; not asserted equilibrium. Crossings assigned to end of step; paired substep crossings might be missed. Sampled endpoint identities exact. 64 permutations each of signed marks and within-bond waiting intervals. Lag correlation pooled after dividing each bond's intervals by its sample mean. Half-rates are a weak stationarity diagnostic only. Second moments (not centered variances) over all overlapping integer windows lengths 1,4,16,64,256. Monte Carlo means not confidence intervals.
+
+E, seed suffix, dt; events; half-rates; waiting lag (shuffled lag); actual C²; shuffled C²:
+16,02,.025;543;.7057,.7083;.05344(-.03190);[.6576,1.4588,1.3984,1.4128,1.3450];[.7000,2.8060,11.3527,40.2166,100.0701]
+16,03,.025;549;.7005,.7292;.01361(-.03195);[.6576,1.5242,1.3652,1.4397,1.4133];[.7166,2.8770,11.4655,43.2055,125.2333]
+16,04,.025;561;.7526,.7083;-.04334(-.02809);[.6549,1.2706,1.1740,1.1475,1.2144];[.7327,2.9087,11.5696,46.2402,143.4553]
+16,02,.0125;562;.7214,.7422;.03800(-.02910);[.6120,1.1464,1.0505,1.1475,1.1248];[.7271,2.8662,11.2362,42.2372,122.7706]
+64,02,.025;3972;5.4714,4.8724;.20014(-.00679);[2.4036,2.3490,2.3121,2.4000,2.2339];[5.2283,20.9967,83.1414,311.1402,900.3979]
+64,03,.025;5434;7.2969,6.8542;.22107(-.00587);[2.3411,2.2118,2.1620,2.2014,2.4503];[7.1522,28.4494,112.6449,418.7183,1200.5257]
+64,04,.025;4384;5.6901,5.7266;.20553(-.00484);[1.7370,2.1020,2.0372,1.9844,1.8577];[5.7419,22.5228,86.0957,317.1566,885.1742]
+64,02,.0125;5025;6.4297,6.6562;.10861(-.00439);[2.9674,2.7163,2.7052,2.6099,2.6335];[6.5444,25.7984,99.6171,361.6312,1073.6210]
+
+At length 256, actual second moments <2.634 vs shuffled >100. Predicted by topology, not a new physical law. Observed W spans [-2,2] at E16 and [-4,4] at E64 across runs. Max sampled relative energy drift .00051542 coarse/.00008090 refined; max momentum magnitude 4.30e-13. All executed count/conservation assertions passed. High-energy counts and lag change substantially with refinement, so no converged renewal spectrum, no stationary distribution or universal rate. At most a finite-time indication against simple iid intervals at high E. No direct prime spacing test justified. Power-law control is the approximately linear window second moment of shuffled signs, not an assertion about waiting-tail exponent. No CI or lab claim.
+
+Reproduction (executed algorithm):
+~~~python
+import numpy as np
+N=16
+def run(E,seed,dt=.025,T=1024.):
+ rng=np.random.default_rng(seed);q=rng.uniform(-.5,.5,N);p=rng.normal(size=N);p-=p.mean()
+ def b(q):return q-np.roll(q,-1)
+ def V(q):return np.sum(1-np.cos(b(q)))
+ def force(q):s=np.sin(b(q));return np.roll(s,1)-s
+ p*=np.sqrt(2*(E-V(q))/np.dot(p,p));a=force(q);k=np.floor((b(q)+np.pi)/(2*np.pi)).astype(int)
+ ev=[];w=[];err=0.;mom=0.;steps=round(T/dt);stride=round(1/dt)
+ for i in range(steps+1):
+  if i%stride==0:
+   err=max(err,abs((.5*p@p+V(q))/E-1));mom=max(mom,abs(p.sum()));w.append(-k.sum())
+  if i==steps:break
+  p+=dt*a/2;q+=dt*p;a=force(q);p+=dt*a/2
+  new=np.floor((b(q)+np.pi)/(2*np.pi)).astype(int);d=new-k
+  assert np.max(abs(d))<=1
+  if i*dt>=256:
+   for j in np.flatnonzero(d):ev.append(((i+1)*dt,j,d[j]))
+  k=new
+ assert err<.003 and mom<1e-8 and max(abs(np.array(w)))<=N/2
+ ev=np.array(ev);w=np.array(w)[256:];t=ev[:,0];j=ev[:,1].astype(int);s=ev[:,2].astype(int)
+ assert s.sum()==w[0]-w[-1]
+ bins=np.minimum(np.ceil(t-256).astype(int)-1,767);counts=np.bincount(bins,weights=s,minlength=768)
+ assert np.array_equal(counts,-np.diff(w))
+ def lagcorr(shuffle=False):
+  x=[];y=[]
+  for edge in range(N):
+   z=np.diff(t[j==edge]);z=z/z.mean()-1
+   if shuffle:rng.shuffle(z)
+   x.extend(z[:-1]);y.extend(z[1:])
+  return np.corrcoef(x,y)[0,1]
+ def stats(c):
+  cs=np.r_[0,np.cumsum(c)];return np.array([np.mean((cs[L:]-cs[:-L])**2) for L in [1,4,16,64,256]])
+ controls=[];lc=[]
+ for r in range(64):
+  ss=rng.permutation(s);controls.append(stats(np.bincount(bins,weights=ss,minlength=768)));lc.append(lagcorr(True))
+ rate=[np.sum(t<=640)/384,np.sum(t>640)/384]
+ print('E seed dt',E,seed,dt,'events',len(t),'rate halves',np.round(rate,4),'lag',round(lagcorr(),5),'shuffle lag',round(np.mean(lc),5),'ms',np.round(stats(counts),4),'shuffle ms',np.round(np.mean(controls,axis=0),4),'winding range',w.min(),w.max(),'err',err,'mom',mom,flush=True)
+ return err
+for E in [16.,64.]:
+ for seed in [20261202,20261203,20261204]:run(E,seed)
+ run(E,20261202,.0125)
+~~~
+
+Manager handoff / RESUME HERE: In calibrated isolated rotor ring measure directed phase differences modulo 2pi, reconstruct W and signed crossings, and test exact bound at fixed total energy, alongside shuffled marks. Open chain (no cyclic constraint) useful further topology control; dissipative or driven ring requires separate energy bound. This is a generic cancellation mechanism, not arithmetic selection. No routine notification or decisive broad falsification. Retire this elementary winding mechanism as prime-log recurrence generator; keep as negative control. Manager to independently audit inequality, count conventions and interpretation. Next single action: consult board for a distinct physical generator; if no new assignment, explore autonomous energy-conserving wave pulse splitting with mobile scatterer backreaction and independently derived timing observable, no imposed arithmetic scales or repeat rotor sweeps. Prior work, other lanes, physical gates, protected workflows and schedules untouched.
