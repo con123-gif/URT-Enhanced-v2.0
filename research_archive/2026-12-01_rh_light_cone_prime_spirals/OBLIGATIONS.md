@@ -1201,3 +1201,86 @@ out=np.array(out);print('random spacing min med max',np.min(out,0),np.median(out
 Falsifiable physical prediction: for two rotationally quantized bodies with independently calibrated moment of inertia and relative incident collision energy, measure both final angular momenta and relative translational momentum (not a fitted logarithmic spectrum). Conditional on the model, outgoing bins obey P_j²/(2mu)+ħ²j²/I=E_collision and J1+J2=0, with the same speed magnitude for ±j. Vary I without changing beam energy to shift the noncyclic ratios according to P-I12.1. A matched classical ensemble has no sharp charge bins and cannot transfer more than 2|g_phys| in one transmitted pass with initial q=0. Finite incoming bandwidth, imperfect orientation coupling, other internal modes, nonidentical I, higher-dimensional rotational spectra, and actual finite-range potential alter probabilities/selection and must be controlled; no laboratory result or apparatus validation here. This discriminates true charge quantization from an imposed log scale, but no physical law specific to RH emerged. Status: scoped kinematics CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; finite scattering numerics executed, pending independent manager audit. No manuscript theorem added, no schedule or gate changes, no routine notification.
 
 RESUME HERE: manager audit P-I12 kinematics and parity-flux matching (especially distinction between noncyclic allowed ratios and actual populated channels). Retire discrete noncyclic scale support alone as sufficient evidence for prime geometry. Next distinct test, subject to board coordination: examine whether a closed reciprocal collision network can retain non-telescoping scale information in an independently conserved field/charge with repeated encounters, rather than resetting reservoirs or stipulating arithmetic labels. Avoid overlapping AS factorized scattering and PCE shared mirror recoil.
+
+
+## P-I13 — 2026-12-02 UTC: autonomous reciprocal charge-loop interference versus telescoping scalar ratios
+
+Source preflight: AGENTS.md, continuity protocol, latest BOARD P-M12 handoff and P-I12 in this ledger (prior checkpoint 619161fea1f093b119e0c61365d6e7598776665f), current manuscript, AUDIT P-A10, AS17, G12, PCE11, PSI11, PS7 checked. P-I12 established discrete two-rotor exit channels but tunable ratios; AS17 studies open mechanical factorized scattering, G12 topological field charges, PCE11 action conversions, PSI11 elastic port memory. This experiment instead studies repeated autonomous coherent charge exchange in a closed three-rotor interaction graph. Full historical raw conversations not recovered beyond current directive and previous repository records. No old manuscript theorem or physical gate changed. Independent manager review requested; P1 OPEN.
+
+### Physical model and exact result
+
+Three compact quantum rotors at fixed sites, real conservative angle-dependent couplings, no externally driven collisions or resetting. Hphys=sum L_i²/(2I_i)+sum gphys_i cos(theta_i-theta_(i+1)-alpha_i), with cyclic sites. Choose independent reference inertia I0, E0=hbar²/(2I0), dimensionless d_i=I0/I_i, g_i=gphys_i/E0, tau=E0*tphys/hbar. Quantized L_i=hbar j_i. Total L is conserved because each potential is invariant under a common rotation. H is time independent, real in angle representation and invariant under spinless time reversal (complex conjugation of wavefunctions); the effective complex charge-space hopping does not imply physical magnetic field or nonreciprocity. Start in |0,0,0>, a uniform angle wavefunction and exact total charge zero. H has positive quadratic kinetic part and bounded potential, hence self-adjoint on kinetic domain and bounded below. All powers acting on the initial state have finite support. This is an independently specified rotor model, not derived from RH or Cathedral.
+
+Charge moves u=(1,-1,0),v=(0,1,-1),w=(-1,0,1) sum to zero. With a=g1/2,b=g2/2,c=g3/2 a forward move has hopping a exp(-i alpha1), etc. A change of independent angular origins multiplies charge states by a phase, redistributing alpha_i while preserving Phi=sum alpha_i mod 2pi. Closed paths u,v,w and their reversals have amplitude abc exp(+-i Phi); the product of any positive scalar state-energy ratios along a closed path is exactly one (on paths avoiding zero scalar), by telescoping. This proves a distinction: endpoint scalar ratios cannot remember the loop, but coherent amplitudes can. The phases are specified physical offsets of the interactions, not generated arithmetic scales. No claim of independent scalar prime factor memory. The six shortest closed oriented triangles in each direction contribute to the third energy moment. With m_k=<0|H^k|0>,
+m1=0, m2=2(a²+b²+c²),
+m3=2[a²(d1+d2)+b²(d2+d3)+c²(d3+d1)] +12abc cos(Phi).
+This is exact, including in any symmetric charge cutoff retaining all nearest neighbors. The first two moments do not detect the loop; the third does.
+
+A second independent observable is charge-resolved real-time population. For the direct +u move the amplitude through order tau² is -i a exp(-i alpha1) tau - (1/2)[(d1+d2)a exp(-i alpha1)+2bc exp(i(alpha2+alpha3))]tau². The other sign conjugates the matrix elements, not the -i time factor. Consequently
+P(+u,tau)-P(-u,tau)=4abc sin(Phi) tau³+O(tau⁵).
+To see oddness exactly, charge inversion maps H to H*, so P(-u,tau)=P(+u,-tau); smoothness of the finite-support initial state to all orders justifies the Taylor remainder for the infinite model. This transient population contrast is not violation of reciprocity: time reversal changes angular momentum signs and reverses evolution. The observable is not a scattering transmission coefficient. If a coupling is zero, every remaining offset is removable by angle translations; all charge populations independent of the offsets. These equations distinguish closed-loop interference from merely storing a state label or multiplying scalar ratios.
+
+### Executed local experiment (Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0 on refined run)
+
+Couplings (.8,1.1,.9), d=(1,1,1), Phi=pi/2; hexagonal cutoff max |j_i|<=N, N=3,5,8,12, 81 time samples up to tau=2. Finite Hamiltonian obtained by exact projection; not a rigorous error bound for infinite evolution. Measured m2=1.33, m3=2.66. At tau=.04,.02,.01,.005,.0025, normalized charge contrast Delta P/tau³=.39520868,.39580194,.39595047,.39598762,.39599690 versus exact .396. Largest base norm drift 3.50e-13 and energy expectation drift 1.66e-13 in dimensionless units; run asserts norm<1e-10 and energy<1e-9 for every control. The first unrefined script failed a finite-tau tolerance for d=2 at tau=.005; refined uniformly to .0025 rather than relax tolerance, then all checks passed. Max restricted L1 probability difference between N=5 and 12 was 2.024e-11, N=8 and 12 3.109e-13 (omitted tail not included, no infinite error claim).
+
+Flux controls Phi=0,pi/3,pi/2,pi,-pi/2: m3=3.848,3.254,2.66,1.472,2.66; normalized contrast at .0025 =0,.34294338,.39599690,0,-.39599690; survival at tau=2=.93326082,.59529288,.44940434,.58173982,.44940434. Two equivalent offset redistributions (same Phi) changed any population by <3.90e-13. Open-chain (g3=0) arbitrary offsets vs zero: difference 1.61e-13. 24 seeded uniform random Phi: third moment range [1.47224785,3.83636598], charge contrast range [-.34088628,.39405443]. Thus interference continuously depends on a physical offset; no arithmetic input. Inertia/power-energy control d=.5,.8,1,1.2,2 at fixed couplings: survival .04699099,.27547704,.44940434,.60315640,.89696171; m3=1.33,2.128,2.66,3.192,5.32. N=5 diagonalization also shows strongest non-ground spectral weight shifts: at d=.5, E=.515866 (weight .340563) and at d=2 E=3.178653 (weight .048205). Energy eigenvalues here are in calibrated E0 units; an actual survival beat uses energy differences, not the eigenvalue alone (dominant ground energies -1.027600 and -.328788, respectively; corresponding beat frequencies 1.543466 and 3.507441). No fitted constants, no rank unfolding, no zeta match or laboratory validation.
+
+Reproduction (executed algorithm, complete):
+~~~python
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import expm_multiply
+from scipy.linalg import eigh
+from itertools import product
+rng=np.random.default_rng(20261202)
+def model(N,g=(.8,1.1,.9),alpha=(0,0,np.pi/2),d=(1,1,1)):
+    q=np.array([(a,b,-a-b) for a,b in product(range(-N,N+1),repeat=2) if abs(a+b)<=N]);idx={tuple(x):i for i,x in enumerate(q)}
+    diag=(q*q)@np.array(d);rows=list(range(len(q)));cols=rows.copy();vals=list(diag.astype(complex))
+    steps=np.array([[1,-1,0],[0,1,-1],[-1,0,1]])
+    for j,x in enumerate(q):
+        for v,c,f in zip(steps,g,alpha):
+            for s in [-1,1]:
+                i=idx.get(tuple(x+s*v))
+                if i is not None:rows.append(i);cols.append(j);vals.append(c/2*np.exp(-1j*s*f))
+    H=coo_matrix((vals,(rows,cols)),shape=(len(q),len(q))).tocsr();assert max(abs((H-H.getH()).data),default=0)<1e-13
+    z=np.zeros(len(q),complex);z[idx[(0,0,0)]]=1
+    return H,z,q,idx
+def run(N,g=(.8,1.1,.9),alpha=(0,0,np.pi/2),d=(1,1,1),T=2):
+    H,z,q,idx=model(N,g,alpha,d);u=idx[(1,-1,0)];v=idx[(-1,1,0)]
+    f=expm_multiply(-1j*H,z,start=0,stop=T,num=81,traceA=-1j*H.diagonal().sum());p=abs(f)**2
+    hz=H@z;m2=np.vdot(hz,hz).real;m3=np.vdot(hz,H@hz).real
+    a,b,c=np.array(g)/2;phi=sum(alpha);pred2=2*(a*a+b*b+c*c)
+    pred3=2*(a*a*(d[0]+d[1])+b*b*(d[1]+d[2])+c*c*(d[2]+d[0]))+12*a*b*c*np.cos(phi)
+    err=max(abs(p.sum(1)-1));energy=max(abs(np.sum(f.conj()*(H@f.T).T,axis=1)))
+    assert abs(m2-pred2)<1e-12 and abs(m3-pred3)<1e-12 and err<1e-10 and energy<1e-9
+    ts=np.array([.04,.02,.01,.005,.0025]);r=[]
+    for t in ts:
+        x=expm_multiply(-1j*t*H,z);r.append((abs(x[u])**2-abs(x[v])**2)/t**3)
+    pred=4*a*b*c*np.sin(phi);assert abs(r[-1]-pred)<2e-5
+    return p,m2,m3,np.array(r),pred,err,energy
+for N in [3,5,8,12]:
+    p,m2,m3,r,pr,er,en=run(N);print('cutoff',N,'m2,m3',m2,m3,'short',r,'target',pr,'norm,energy',er,en,'surv2',p[-1,np.argmax(p[0])])
+    if N==12:base=p
+N=8
+for ph in [0,np.pi/3,np.pi/2,np.pi,-np.pi/2]:
+    p,m2,m3,r,pr,er,en=run(N,alpha=(0,0,ph));print('flux',ph,m3,r[-1],pr,'surv2',p[-1,np.argmax(p[0])])
+p=run(N)[0]
+for alpha in [(.3,-.7,np.pi/2+.4),(-1,2,np.pi/2-1)]:
+    z=run(N,alpha=alpha)[0];print('gauge',alpha,np.max(abs(p-z)));assert np.max(abs(p-z))<1e-10
+p0=run(N,g=(.8,1.1,0),alpha=(0,0,0))[0];p1=run(N,g=(.8,1.1,0),alpha=(.8,-1.4,2.2))[0];print('open',np.max(abs(p0-p1)));assert np.max(abs(p0-p1))<1e-10
+m3s=[];ds=[]
+for f in rng.uniform(-np.pi,np.pi,24):
+    p,m2,m3,r,pr,er,en=run(5,alpha=(0,0,f),T=.5);m3s.append(m3);ds.append(r[-1])
+print('random phase min median max',np.quantile(m3s,[0,.5,1]),np.quantile(ds,[0,.5,1]))
+for s in [.5,.8,1,1.2,2]:
+    p,m2,m3,r,pr,er,en=run(8,d=(s,s,s));H,z,q,idx=model(5,d=(s,s,s));E,V=eigh(H.toarray());w=abs(V.conj().T@z)**2;print('inertia',s,'m3',m3,'surv2',p[-1,np.argmax(p[0])],'spectral top',[(round(E[i],6),round(w[i],6)) for i in np.argsort(w)[-4:][::-1]])
+p5=run(5)[0];p8=run(8)[0];p12=base
+def restrict(p,N,M):
+    _,_,q,ix=model(N);_,_,r,_=model(M);return p[:,[ix[tuple(x)] for x in r]]
+print('restricted L1 max 5vs12,8vs12',np.max(np.sum(abs(p5-restrict(p12,12,5)),axis=1)),np.max(np.sum(abs(p8-restrict(p12,12,8)),axis=1)))
+~~~
+
+Physical discriminator: prepare three coherent rotors in the zero-angular-momentum eigenstate, with independently calibrated inertia, pair coupling energies and angular offsets; measure joint angular momentum after free evolution under the stated static Hamiltonian. The opposite one-quantum exchange populations first differ cubically in lab time with coefficient (gphys1*gphys2*gphys3)/(2 hbar³) sin(Phi). Reversing the loop offset reverses contrast while disconnecting one edge removes it. Energy spectroscopy of this initial state provides an independent cos(Phi) third moment, after subtracting calibrated diagonal term. Preparation may require a quench to the static couplings; energy conservation holds after preparation, not across external switching. Finite coherence, rotor bandwidth and alignment, unequal inertias, mixed initial charge, and additional couplings affect measurements. This is a model-specific prediction with exact internal derivation; no actual apparatus results. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for these identities, audit pending. No prime spectrum or universal half-exponent derived. Loop amplitude memory is genuine but generic; neither it nor the discrete charge lattice proves RH as physics.
+
+RESUME HERE: manager audit sign of the two-path cubic term, time reversal, and distinction between spectral measure and actual frequency. Next distinct physical question: can independent local dynamics quantize or stabilize the gauge-invariant offset itself rather than prescribe it? If board assigns a different task follow it; distinguish from PS7's wave-action metric rotor torque and G12 winding defects. Test physical offset distribution/response under an added dynamical angular field with explicit total charge conservation; if generic continuous selection persists retire this mechanism as arithmetic selector. No routine notification or manuscript theorem promotion before peer review.
