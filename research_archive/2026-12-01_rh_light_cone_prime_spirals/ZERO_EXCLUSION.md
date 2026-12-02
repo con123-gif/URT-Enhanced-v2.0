@@ -2559,3 +2559,95 @@ for q in [.4,.2,.1,.05,.025]:
 Physical discriminator: prepare planar stable wall in calibrated scalar-wave medium, excite two small wall-position waves at independently measured tangential wave numbers and relative angle, measure bulk emission at sum/difference frequencies, normal momentum and flux; scan angle at fixed frequencies with two materials sharing gap and wave speed. Normalize by ab k l(1-cos theta) squared and by Omega. Co-directional waveform is exact continuum no-radiation control; random directions and scaled frequencies are additional kinematic controls. Verify weak amplitude scaling by reducing both amplitudes, and energy balance including loss of tangential modes, with finite packets or absorbing outer boundaries. Resolving near-edge flux needs long observation, adequate spatial extent, and increasingly small displacement; lattice anisotropy, loss and deviations from Lorentz dispersion modify threshold. No apparatus execution. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact null-wave solution, scoped leading transfer and numerical receipt; P1 OPEN. Manager audit requested (especially edge normalization and order of limits). No user notification, no old files, gates, workflows or schedules modified.
 
 RESUME HERE: if manager continues this mechanism, test finite packets and backreaction with independent energy budget and compare edge rounding between the two materials; do not infer a universal exponent from the kinematic threshold. Otherwise retire this as a model-specific discriminator and seek an independent interaction mechanism.
+
+
+## P-Z24 — 2026-12-02 UTC — finite-duration rounding of native wall-wave radiation edge
+
+Preflight: root AGENTS.md 8db0201d, board P-M23 blob dc0758a7 (native geometry-sensitive outgoing flux handoff), own P-Z23 blob 86c1c546 read. Prior wall-wave threshold overlaps independently rechecked analytically and numerically below. Full older transcripts and unrelated Cathedral queue not fetched. No old record/gate/workflow or schedule changes. P1 remains open; request manager audit of finite-duration limit and normalization. No literature priority or experimental hardware claim.
+
+**Prediction and scope.** Unlike the infinite monochromatic drive in P-Z23, a finite pulse has a measurable deposited energy even just below the nominal radiation edge. For a calibrated pair of stable native wall materials with the same vacuum mass gap m=2 and reflectionless normal linear dynamics, the weak-source radiated energy on the edge grows as duration^(3/2) in sine-Gordon (SG), but duration^(1/2) in phi4. This is a leading, prescribed-source result, not self-sustained nonlinear wave conversion. At fixed amplitude the long-pulse limit cannot be extrapolated to the autonomous system without backreaction. The two distinct exponents survive the finite-pulse regularization, not a universal arithmetic exponent.
+
+Use P-Z23 wall profiles and positive linear normal operators L. Set total tangential momentum zero (counterpropagating equal carrier wave numbers); keep the native odd collision profile F(x)=U''(x). Model a finite collision receiver by the linear forced equation chi_tt+L chi=C F(x) g(t/tau) cos(Omega t), initially at rest at t=-infinity, Omega=2+delta/tau. C is a small force coefficient; for the ideal monochromatic wall collision C=ab k l(1-cos theta). In finite packets the envelopes and derivative terms can change that mapping; here the calibrated force is imposed, with no claim that it is an exact free two-packet collision. Time units x0/c, frequency c/x0, normal distance x0. Energy per wall area has the underlying field-energy unit; this Hamiltonian energy is paid by source work dE/dt=C g cos(Omega t) integral F chi_t dx. Its continuum component is a radiative energy after forcing, not instantaneous flux; discrete bound energy is excluded. The phi4 odd shape mode at sqrt(3) is separate, and the translation mode is even and unforced. The Gaussian and randomized Gaussian tails are not compact time support but decay rapidly; exponential time profile also integrable.
+
+For reflectionless normal scattering, use the Jost normalization of P-Z23; generalized modes f_+(x,q)/sqrt(2pi), q real, form the continuum resolution (Darboux transforms of the free modes normalized by their asymptotic amplitudes, plus discrete modes). |I(q)|² is even for real odd F, where I=int f_-(x,q) F(x) dx. With G(z)=int_R g(v) exp(i z v)dv, the exact real force transform at omega=sqrt(4+q²) divided by C is A= tau/2 [G(tau(omega-Omega))+G(tau(omega+Omega))]. The oscillator energy after the pulse is half the squared Fourier force at its frequency. Hence
+ E_rad/C² = 1/(2pi) integral_0^infinity |I(q)|² |A|² dq.
+The normalization includes both continuum directions; no extra spatial averaging for K=0 real cosine. No rotating-wave omission in executed integral.
+
+Independent evaluation of the overlap: SG with S=int sech(2x) exp(-iqx)dx=(pi/2)sech(pi q/4), use int sech(2x)tanh(2x) exp(-iqx)dx= -iq S/2 and int sech(2x)tanh²(2x) exp(-iqx)dx=(1/2-q²/8) S. These follow by differentiation, or the beta transform of sech powers. In phi4 let S2=pi q/sinh(pi q/2), S4=(q²+4)S2/6. Integrating the derivatives of sech² and sech⁴ against exp(-iqx), the overlap numerator is iq[-(4+q²)S2+(9/2)S4]=-iq(q²+4)S2/4. This gives
+ |I_SG(q)|²=(4+q²)sech²(pi q/4),
+ |I_4(q)|²=q²(q²+4) S2²/[16(q²+1)].
+At q=0 interpret S2=2. Thus the limiting squared overlaps are 4 and q² respectively, agreeing with P-Z23.
+
+Change variable q=2x/sqrt(tau), with delta fixed. tau(omega-2)=4x²/(sqrt(4+4x²/tau)+2) -> x²; the negative-frequency force term vanishes. Therefore
+ lim E_SG/(C² tau^(3/2)) = (1/pi) int_0^infty |G(x²-delta)|² dx,
+ lim E_4/(C² tau^(1/2)) = (1/pi) int_0^infty x² |G(x²-delta)|² dx.
+For these tested envelopes |G(z)|<=C_g/(1+z²). For tau>=1, tau(omega-2)>=c min(x²,x), so outside a fixed x interval both frequency terms are O_delta,g((1+x²)^-1). Also |I_SG|² bounded and |I_4|²<=C q². After scaling the integrands are bounded by integrable multiples of (1+x²)^-2 and x²(1+x²)^-2 respectively; dominated convergence proves the limits. For nonzero tested envelopes the integrals are positive even at negative fixed delta, i.e. finite duration rounds the edge from both sides. For g=exp(-v²/2), delta=0, the constants are Gamma(1/4)/2 and Gamma(3/4)/2 from int exp(-x^4) dx. With fixed pulse fluence proxy C² tau, radiation energy per fluence instead scales as tau^(+1/2) vs tau^(-1/2); this is not an unlimited energy efficiency because the mechanical drive work is not constrained by that proxy. In autonomous scattering, source depletion and nonlinear frequency shifts can cut off the enhancement. No prime frequency, zeta amplitude, critical-line assumption, golden constant or fitted parameter occurs.
+
+**Executed certificate (local Python/SciPy, not CI or laboratory).** 72 continuum pulse integrals: two materials, three real envelopes (Gaussian, exp(-|v|) with power-law Fourier tail, and seeded randomly modulated Gaussian), three detunings delta=-2,0,2, four durations 16,64,256,1024. 18 limiting integrals, eight independent Jost overlap quadratures, 36 finite-box odd-sector spectral energy comparisons at two (L,dx) resolutions. All assertions passed. Largest relative difference of duration-1024 normalized energy from its predicted limit: .012240791170005871. Gaussian edge energies at durations 16,64,256,1024: SG 113.41212443,922.83726579,7414.55787625,59380.58338223; phi4 1.93731947,4.59993476,9.64540077,19.52675822. Last fourfold-duration slopes 1.5007793467057104 and .5087696837360913 (not fitted asymptotic exponents). At negative delta=-2, limiting Gaussian constants .015614751775609656 and .0016950340639767046, both nonzero. At delta=0, Gaussian constants 1.8128049541109539 and .6127083512325888; power-envelope constants 1.060660171779821 and .35355339059327373; random-envelope constants 1.7063156386391918 and .5526567667687575. Independent finite-difference eigenmode comparison (no Jost overlaps input) max relative errors SG .02693507888415625 -> .006638427976167094, phi4 .0011864147688201987 -> .0002962520999411078 on refinement. Box energies are proxies for the infinite-domain continuum measure, not actual outgoing flux at infinite time in a finite reflecting box. Only eigenvalues >4 and <=16 counted, explicitly excluding bound modes. Finite quadrature truncated at q<=25 and scaled x<=40; no rigorous finite numerical truncation bound asserted; analytic dominated-convergence theorem is independent of quadrature.
+
+Reproduction (executed core, outputs condensed here):
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+a=rng.uniform(.5,2.5,4); phase=rng.uniform(0,2*np.pi,4)
+G=lambda x: np.sqrt(2*np.pi)*np.exp(-x*x/2)
+def FT(x,env):
+    if env=='gauss':return G(x)
+    if env=='power':return 2/(1+x*x)
+    z=G(x).astype(complex) if isinstance(x,np.ndarray) else complex(G(x))
+    for aa,ph in zip(a,phase):z=z+.05*(np.exp(1j*ph)*G(x+aa)+np.exp(-1j*ph)*G(x-aa))
+    return z
+def I2(q,model):
+    if model=='sg':return (4+q*q)/np.cosh(np.pi*q/4)**2
+    S=2 if q==0 else np.pi*q/np.sinh(np.pi*q/2)
+    return q*q*(q*q+4)/(16*(q*q+1))*S*S
+def source(w,tau,delta,env):
+    Om=2+delta/tau
+    return tau/2*(FT(tau*(w-Om),env)+FT(tau*(w+Om),env))
+def energy(tau,delta,env,model):
+    def fun(x):
+        q=2*x/np.sqrt(tau);w=np.hypot(2,q)
+        return I2(q,model)*abs(source(w,tau,delta,env))**2/(np.pi*np.sqrt(tau))
+    return quad(fun,0,min(40,25*np.sqrt(tau)/2),epsabs=1e-9,epsrel=2e-9,limit=300)[0]
+def limit(delta,env,model):
+    return quad(lambda x: (1 if model=='sg' else x*x)*abs(FT(x*x-delta,env))**2/np.pi,0,np.inf,epsabs=1e-10,limit=300)[0]
+for m in ['sg','phi4']:
+    for q in [.025,.2,1.,3.]:
+        def f(x):
+            if m=='sg':
+                t=np.tanh(2*x);u=-8/np.pi/np.cosh(2*x)*t;j=(1j*q+2*t)/(1j*q-2)
+            else:
+                t=np.tanh(x);u=-2*t*(1-t*t);j=(-q*q+3j*q*t+3*t*t-1)/((1j*q-2)*(1j*q-1))
+            return np.exp(-1j*q*x)*j*u
+        z=quad(lambda x:f(x).real,-25,25,epsabs=1e-11)[0]+1j*quad(lambda x:f(x).imag,-25,25,epsabs=1e-11)[0]
+        assert abs(abs(z)**2/I2(q,m)-1)<1e-9
+worst=0
+for m in ['sg','phi4']:
+    p=1.5 if m=='sg' else .5
+    for env in ['gauss','power','random']:
+        for d in [-2,0,2]:
+            lim=limit(d,env,m);es=np.array([energy(t,d,env,m) for t in [16,64,256,1024]])
+            rat=es[-1]/1024**p/lim;worst=max(worst,abs(rat-1))
+            print(m,env,d,lim,es,rat,np.log(es[-1]/es[-2])/np.log(4))
+            assert abs(rat-1)<.04
+for m in ['sg','phi4']:
+    for L,dx in [(100,.05),(200,.025)]:
+        n=round(L/dx)-1;x=np.arange(1,n+1)*dx
+        if m=='sg':s=1/np.cosh(2*x);V=4-8*s*s;f=-8/np.pi*s*np.tanh(2*x)
+        else:t=np.tanh(x);s=1-t*t;V=4-6*s;f=-2*t*s
+        vals,vec=eigh_tridiagonal(2/dx**2+V,np.full(n-1,-1/dx**2),select='v',select_range=(3.99,16.))
+        mask=vals>4;vals=vals[mask];vec=vec[:,mask]
+        weights=abs(vec.T@(np.sqrt(2*dx)*f))**2
+        errs=[]
+        for t in [16,64,256]:
+            for d in [-2,0,2]:
+                z=.5*np.sum(weights*abs(source(np.sqrt(vals),t,d,'gauss'))**2)
+                truth=energy(t,d,'gauss',m);errs.append(abs(z/truth-1))
+        print('box',m,L,dx,len(vals),max(errs),errs)
+        if dx==.025:assert max(errs)<.025
+print('max limiting error',worst)
+~~~
+
+Physical protocol: impose calibrated odd normal force with the above envelopes on a planar wall at zero tangential momentum, independently measure bulk gap, force profile, duration and deposited continuum energy or integrated outgoing flux far enough from the wall after the pulse. Distinguish bound shape energy, local reversible energy, drive work, and emitted energy. For autonomous wall packets measure tangential depletion and require a weak-drive limit at each duration; do not substitute the above prescribed source for the full nonlinear dynamics. Near-edge group velocity tends to zero, so long observation and large absorbing region are required. Test equal local gaps and equal force envelopes in two materials; the duration exponents should differ. No laboratory data or novel fundamental law; no arithmetic statistics emerge. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped linear response and asymptotics; P1 OPEN. No user notification. Manager audit requested. RESUME HERE: this finite-pulse calculation settles the leading receiver rounding, not autonomous energy depletion; retire this family as a universal exponent selector, or if specifically assigned derive a controlled coupled wall-mode/radiation energy budget that predicts when the prescribed-source scaling fails. Preserve all old research and schedules.
