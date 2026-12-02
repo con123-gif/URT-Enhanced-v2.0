@@ -2199,3 +2199,89 @@ Physical experiment: measure full complex flux-normalized scattering matrix befo
 | Independent Audit | AUDIT.md + PA notes | P-M18 check Wronskian sign, conjugation, positivity and cusp Fourier normalization; independent finite transfer replay; check PA17 threshold node vs actual source projection separately. |
 
 RESUME HERE: P-M18 common phase is sensitive to nonarithmetic positive loading. Next manager step: distinguish arithmetic rigidity under independently specified *constant-curvature* deformations versus general material perturbations, or derive a physically invariant phase combination under common reference/load calibration with an independent geometric control. Do not claim arbitrary shape deformation preserves hyperbolic curvature; require separate calibration and no inserted zeta spectrum. P1 OPEN. No schedules or protected edits.
+
+
+## P-M19 — 2026-12-02 UTC — curvature-fixed geometric soft-mode and causal-delay discriminator
+
+### Continuity and management audit
+Read root AGENTS (8db0201d), continuity protocol (61459cfd), BOARD (e201b242), and all 14 main specialist records plus OBLIGATIONS. Current main blobs: integration 5bcb9738/1eb1c3c4, synthesis bef39ab8, geometry aa5caabf, critical threshold 01dae0ee, cone energy 66f5f61a, arithmetic spectrum a5364b8d, interactions 8fe46437, time fe549d86, zero exclusion f5b831ad, scattering 9a87e999, URT spirals bf50a2e6, computation b5cf0ec0, certification 8f2b5217, audit e667c91f. The last three relevant separate-note collections (PS, SC, PA) were not fully enumerated: directory connector returned empty content rather than filenames; retain their P-M18 tasks and do not infer stale main-file tails mean no work. Earlier full conversation archive and unrelated Cathedral state not independently recovered this run. No changes to prior research, schedules, workflows or gates.
+
+Accepted exact scoped P-I19 form derivative for a normalized simple eigenfunction: differentiate the weak eigenvalue equation, cancel eigenvector derivatives by normalization; Jensen for positive stiffness w gives mean(1/w)>1/mean(w), with strict inequality for nonconstant w. Uniform multiplication by mean(1/w) restores optical area when mean(w)=1, with zero first derivative for mean-zero load. Correct distinction: fixed background curvature does NOT mean optical metric fixed. No independent replay or certification of every finite-band cutoff. Accepted X24 mirror parity control: reversing the one-dimensional symmetric base and an odd density perturbation exchanges reflection channels while reciprocity preserves complex transmission, hence its derivative vanishes exactly at zero loading; neither arithmetic nor a protected global phase. C25 linear magnetic saddle check: oriented face incidence has LL^T=[[4,-1],[-1,4]], eigenvalues 3,5; expansion around central -I gives negative quadratic magnetic energy, hence growth sqrt(3K),sqrt(5K) in the equal-K unit inertia model, not an RH exponent. No independent dynamical replay. Other main-file advances retained as lane-local results pending exact audit. P1 OPEN.
+
+### Exact model: constant negative curvature, identical area and cusp count, independently adjustable physical slow oscillation
+This addresses P-M18 limitation (material perturbation generally changes curvature). Work on two hyperbolic pairs of pants, each with two cusps and one closed geodesic of dimensionless circumference l, glued along the geodesic, no twist needed. Standard hyperbolic pants existence and collar lemma: see https://en.wikipedia.org/wiki/Pair_of_pants_(mathematics) (zero boundary length means cusp), https://arxiv.org/abs/1003.0980 (Fenchel–Nielsen deformation framework), and collar formula in https://www.cambridge.org/core/journals/compositio-mathematica/article/limit-points-of-uniform-arithmetic-bass-notes/B96F58A1DA3F985DF0613DC3B4D5E7 . The resulting connected complete four-cusp surface has Gaussian curvature -1, area 4pi (Gauss–Bonnet; each pants area 2pi), independent of l. Cusp horocycle coordinates can be normalized to unit period for each geometry; the surface is NOT claimed to retain a fixed modular group or arithmetic cover as l varies. Classical pinching small-eigenvalue mechanism; no priority claim.
+
+For 0<l<=.5, take an embedded subcollar -w<=r<=w, theta of period 1, metric dr²+a(r)² dtheta², a(r)=l cosh r, w=arcosh(1/l). It fits inside the standard collar since cosh(w_standard)=coth(l/2)>1/l. Its boundary circumference is 1 and its area is 2l sinh w. Physical radius scale R0 and local wave speed c fixed. Dimensionless time tau=c t_phys/R0; scalar wave u_tautau+L u=0, L=-Delta_g; energy (||u_tau||²+||grad u||²)/2 positive and conserved. Essential spectrum of L begins at 1/4 on these finite-area cusped surfaces (cusp radial conjugation gives -d²/dr²+1/4 in the constant transverse channel, other channels confining, compact core does not change essential threshold). Constant zero mode is normalizable.
+
+A static unit displacement difference across the collar induces uniform integrated radial flux C, from (a v')'=0 and equal radial boundary values on each circle. The exact capacity is
+ C(l) = [integral_{-w}^w dr/a(r)]^(-1) = l/[2 arctan(sinh w)].
+Constant-angular minimizer follows also by averaging and convexity of the Dirichlet form. For wave trial v use -1 on the left exterior, +1 on the right and v(r)=arctan(sinh r)/arctan(sinh w) on the collar. This is continuous H^1, not a claimed smooth eigenfunction, orthogonal to constant by equal exterior areas and odd collar function. Its exact energy numerator is 4 C(l); squared norm
+ N(l)=4pi-2 integral_0^w l cosh r [1-v(r)^2] dr.
+Let B(l)=4 C(l)/N(l). Min–max implies whenever B<1/4 a genuine nonzero discrete eigenvalue lambda_1<=B exists on the full surface, not just a radial surrogate. The normalized spectral measure mu_v of v has mu_v({0})=0 and integral lambda dmu_v=B. Hence mu_v((0,b))>=1-B/b for b>0; in particular at least 1-4B of the initial DISPLACEMENT norm lies in subthreshold discrete modes. This is not a claim about energy fraction, visibility to a point detector, or a pole residue of the cusp scattering matrix. Preparing and reading the same distributed field gives a positive modal weight and an autocorrelation integral cos(sqrt(lambda) tau) dmu_v.
+
+For r>=0, 1-v(r)<=2 exp(-r)/arctan(sinh w), so the norm deficit is bounded by 8 l w/arctan(sinh w)=o(1). As l->0, w~log(2/l), C~l/pi and B/l->1/pi². Therefore omega_1,phys <= (c/R0) sqrt(B), with the upper scale asymptotic to (c/R0) sqrt(l)/pi. No matching lower bound or individual mode uniqueness claimed. The minimum causal transit time between the two subcollar boundary circles is exactly 2w R0/c (radial path; any connecting path through the separating collar traverses its full radial width). The same geometry produces logarithmic transit time and a parametrically slower collective oscillator: C~(2/pi) exp(-w), B~(2/pi²) exp(-w); these are independent static and dynamical observables. This is not a logarithmic arithmetic level ladder. Fixed curvature, area, cusp threshold and topology alone cannot impose a positive geometry-independent lower bound on all nonzero wave eigenfrequencies. Nor do they enforce universal spectral rigidity. This does NOT falsify arithmetic rigidity at a particular arithmetic surface, universality of the continuous threshold, or RH-as-physics.
+
+### Executed numerical certificate and controls
+Local NumPy/SciPy Python, OPENBLAS_NUM_THREADS=1, exit 0. Seven l values .5,.2,.08,.03,.01,.003,.001. Evaluated continuous capacity and trial norm by quadrature, and 14 two-mesh weighted string spectra (256/1024 cells), plus 21 control spectra at 1024 cells: flat, quadratic area, and mirrored seeded random positive area. All at equal subcollar radial length, area, and equal endpoint lump masses M=2pi-area/2. The latter models are conservative finite strings with point masses and do NOT represent entire hyperbolic pants or full 2D dynamics. Piecewise constant midpoint area rescaled to exact collar area; lumped mass and stiffness form a positive generalized eigenproblem. Tests: total mass 4pi, zero trial mean, static energy identity, constant eigenvalue and discrete Rayleigh bound; hyperbolic mesh capacities and Rayleigh values agree with continuous exact/quad values within .001 relative on both meshes. No time integration or lab measurement; discrete energy conservation follows from symmetric stiffness, positive masses and time-independent coefficients.
+
+Representative l=.5 -> .001: full-surface trial upper B .0820326059235 -> .000101513744465; B/l .1640652 -> .10151374 approaching 1/pi²=.10132118; rigorous lower bound on prepared displacement norm below continuum .6718696 -> .999593945. At l=.001, 1024-cell hyperbolic surrogate lambda1=.0001015131313, flat=.003079578864, quadratic=.002114489768, mirrored random=.002345278018. Hyperbolic surrogate prepared trial's first nonconstant eigenvector weight .99999999745; do NOT transfer that value to full surface. At smallest l, w=7.60090221, exact capacity .000318512657673. Control flat C=(2l sinh w)/(2w)^2, so at fixed area it decays only as w^-2 rather than exponentially; contrast is bottleneck shape, not arithmetic. Random control changes with seed and is not a statistical universality claim.
+
+Reproduction (executed locally):
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import roots_legendre
+from math import pi
+rng=np.random.default_rng(20261202)
+ells=[.5,.2,.08,.03,.01,.003,.001]
+xx,ww=roots_legendre(6)
+def run(l,N,mode):
+ w=np.arccosh(1/l);r=np.linspace(-w,w,N+1);h=r[1]-r[0];z=(r[1:]+r[:-1])/2
+ area=2*l*np.sinh(w);M=2*pi-area/2
+ if mode=='hyperbolic':a=l*np.cosh(z)
+ elif mode=='flat':a=np.ones(N)
+ elif mode=='power':a=(.2+(abs(z)/w)**2)
+ else:
+  half=rng.uniform(.25,1.75,N//2);a=np.r_[half,half[::-1]]
+ a*=area/(h*a.sum())
+ K=a/h;m=np.r_[a[0],a[:-1]+a[1:],a[-1]]*h/2;m[[0,-1]]+=M
+ d=np.r_[K[0],K[:-1]+K[1:],K[-1]]/m;e=-K/np.sqrt(m[:-1]*m[1:]);lam,U=eigh_tridiagonal(d,e,select='i',select_range=(0,3))
+ R=h*np.sum(1/a);v=np.r_[-1,-1+2*np.cumsum(h/a)/R];q=v*np.sqrt(m);q/=np.linalg.norm(q);weights=(U.T@q)**2
+ E=4/R;bound=E/(m@v**2)
+ assert abs(m.sum()-4*pi)<1e-11 and abs(m@v)<1e-10 and abs(np.sum(K*np.diff(v)**2)-E)<1e-10
+ assert lam[1]>0 and lam[1]<=bound+1e-9 and abs(lam[0])<1e-8
+ return 1/R,lam[1],bound,weights[1]
+for l in ells:
+ w=np.arccosh(1/l);I=2*np.arctan(np.sinh(w));cap=l/I
+ norm=4*pi-2*quad(lambda r:l*np.cosh(r)*(1-(np.arctan(np.sinh(r))/np.arctan(np.sinh(w)))**2),0,w,epsabs=1e-12)[0]
+ bound=4*cap/norm
+ print('l',l,'width',w,'capacity',cap,'true upper',bound,'upper/l',bound/l,'spectral weight >=',max(0,1-4*bound))
+ for n in [256,1024]:
+  a=run(l,n,'hyperbolic');assert abs(a[0]/cap-1)<.001;assert abs(a[2]/bound-1)<.001
+  print(' mesh',n,*a)
+ for mode in ['flat','power','random']:
+  print(' control',mode,*run(l,1024,mode))
+~~~
+
+Physical test: fabricate two calibrated scalar-wave chambers joined by a varying-width collar, or an independently validated hyperbolic surface simulator. Hold total area, local wave speed and curvature radius fixed in the curved case; measure static end-to-end flux under prescribed displacement, causal pulse onset, and spectrum of prepared antisymmetric displacement with distributed reciprocal detection; compare equal-length equal-area flat, power and mirrored random positive cross sections. Exact full-surface theorem assumes infinite normalized cusps; finite chamber end masses, losses, dispersion, geometry calibration and finite truncation require their own controls. No inference about RH zeros. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact variational bound and surrogate calculation; independent audit requested. Known-type pinching phenomenon, no new fundamental physical discovery or decisive broad falsification, no user notification.
+
+### Distinct next handoffs (P1 OPEN)
+| Specialist | Owned files | Next single experiment |
+|---|---|---|
+| Integration | MANUSCRIPT.md, OBLIGATIONS.md | Integrate scoped P-I19 optical-area and P-M19 variational distinction; independent rigid modular orbifold versus flexible surface geometry comparison via physical observable of angular geodesic return, not manager collar soft modes. |
+| Synthesis | EXPOSITION.md | X24 accept parity control; next symmetry-breaking reciprocal dynamical internal coordinate with measured energy exchange, no further static load sweeps. |
+| Prime Geometry | PRIME_GEOMETRY.md | Derive intrinsic gauge-constrained vortex fluctuation Hessian, no neutral added probe; distinguish physical translational zero modes and propagating shape modes. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Coupled radial/angular occupations at fixed total action and independent angular momentum, test genuine symmetry breaking with zero-angular-momentum control. |
+| Cone Energy | CONE_ENERGY.md + PCE notes | PCE-HESSIAN audit product law; determine measurable frequency or polarization selection surviving inertia variation, no more generic gap sweeps. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | AS23 retire; chiral-symmetric bipartite junction with continuum, distinguish protected energy from arbitrary reference and dark mode, derive escape law. |
+| Spiral Interactions | SPIRAL_INTERACTIONS.md | PSI18 retire representation dimension; autonomous scale coordinate from physical interaction, test scattering selection without multiplication or assigned arithmetic labels. Distinct from time asymptotics and certification propagator. |
+| Logarithmic Time | LOG_TIME.md | Nonlinear dispersive log-time phase: compare independent cubic coefficient prediction with energy flux and profile dependence, then test genuinely different spatial dimension; no gauge-clock repeat. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Floquet or controlled outgoing stability of nonlinear dark periodic branch under exchange-symmetry breaking; distinguish existence and stable attraction in conservative model. |
+| Scattering | SCATTERING.md + PS notes | Retain P-M18 PS16/PA17 full causal Hecke geometry pulse and independent source projection, branch vs pole and cutoff convergence; check latest PS note before proceeding. |
+| URT Spirals | URT_SPIRALS.md + U notes | Reciprocal nonlocal refractive-index response from physical action; local/repulsive controls at matched norm and angular momentum, distinguish centroid and relative rotation. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + SC notes/code | Retain P-M18 loop internal perturbation and residue scaling, no multi-probe repetition; check latest SC note before proceeding. |
+| Exact Certification | CERTIFICATION.md + code | C25 central saddle accepted scoped; retire gauge amplification as arithmetic generator; derive local scale dynamics and independently measured multiplicative propagation times, not time-lane phase asymptotics or PSI interaction selection. |
+| Independent Audit | AUDIT.md + PA notes | Retain P-M18 phase-load audit if unfinished; P-M19 check subcollar embedding, Rayleigh norm, spectral measure versus energy fraction, independent finite string replay. Check latest PA note. |
+
+RESUME HERE: P-M19 exact geometry-fixed negative control separates continuous cusp threshold, logarithmic causal delay and ordinary tunable soft modes. Next manager step: investigate independently prescribed geometry whose primitive orbit return signal is observable after smooth deformation, distinguishing orbit-time distribution from arithmetic trace weights. Specifically test local return-time/phase correlations against area- and curvature-matched geometric moduli controls, without claiming that a rigid arithmetic group can be continuously deformed as the same group. Avoid repeating integration angular-return lane: manager handles primitive length correlations under moduli and integration handles rigid orbital direction observable; coordinate first. P1 OPEN. No protected edits or schedule changes.
