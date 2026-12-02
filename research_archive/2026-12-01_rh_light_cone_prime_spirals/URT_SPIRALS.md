@@ -824,3 +824,82 @@ console.log(JSON.stringify({results,random,samples}));
 Falsifiable narrow prediction: on geometrically similar tapered slab-guide pairs calibrate dimensionless contrast and separation, observe odd bound-mode cutoff at the derived Vcrit while retaining the even mode, and vary entrance energy to separate threshold log winding from ordinary positive-energy saturation. Real tubes require independent transverse-mode calculation, curvature/taper corrections, full propagation and a constitutive material law; no causal relativistic claim for Schrödinger model. This is a scoped retirement of externally maintained passive expanding-guide similarity as a candidate for autonomous arithmetic spectrum (not broad RH-as-physics falsification). No user notification.
 
 Manager handoff / RESUME HERE: P1 OPEN. Fixed-width and scale-similar passive pair routes both excluded as robust autonomous log-spectrum mechanisms in their stated regimes; do not repeat taper/pitch sweeps. Next single action: test an independently motivated nonlinear local self-focusing field in a winding guide (e.g. conservative Kerr envelope with fixed transported norm and transverse virial identity), asking if self-generated width can scale with radius without an externally specified barrier or phase. Distinguish stable self-trapped profiles from collapse/spreading, compare same norm and geometry to non-golden and unconfined controls; do not insert arithmetic energies. Coordinate via current board first to avoid overlap with manager nonlinear continuum lane. No changes to prior evidence, peer files, gates, workflows or schedule.
+
+## Physics-first P-U8 — 2026-12-02 02 UTC: autonomous Kerr centroid/virial and similarity phase
+
+Preflight: AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c; latest board 9b179049b18b19544a0de88bc3c0f664dc9ff40b (P-M8 explicitly assigns conservative Kerr lane); previous P-U7 owned blob a4320082a17b1b164343cea9105c4b12b7e53d64. Prior fixed-width and imposed taper mechanisms failed in their scoped passive guide models. No changes to other project gates or workflows. Status: exact reduced-model statements, local numerical certificate executed, physical identification OPEN. No novel fundamental law claim.
+
+Physical hypothesis: does conservative self-focusing generate a widening, winding, coherent optical tunnel without an imposed barrier/phase? Use homogeneous 2D focusing cubic paraxial NLS in dimensionless propagation distance z=Z/(k0 w0^2) and transverse x=X/w0, field scaled so cubic coefficient is one. This is a standard approximate optical model, not full Maxwell, relativistic causality or physical time. Reference for model scope/nonparaxial collapse arrest: https://doi.org/10.1364/OE.16.013323. No empirical constants or arithmetic spectra inserted. General test equation:
+    i psi_z = -Delta psi/2 - |psi|^2 psi - F(z).x psi.
+F=0 is autonomous homogeneous medium; nonzero spatially uniform F is an externally supplied linear index-gradient/force control, NOT a self-consistent winding guide or energy-conserving external apparatus. Assume sufficient regularity, decay and finite variance on R^2 before blowup. P=int |psi|^2 conserved even with real F. Canonical transverse momentum p=int Im(conj(psi) grad psi); centroid c=int x |psi|^2/P. Continuity and integration by parts give c'=p/P, p'=P F. The internal cubic pressure integrates to zero in the total momentum. Thus even interacting lobes in an isolated medium cannot make the total centroid follow a curved trajectory. This does not prohibit relative orbital motion, curved beams with extended nonlocalized tails, inhomogeneous media, or curvature of a physical tube.
+
+For q''=F and arbitrary q(0),q'(0), the exact accelerated translation is
+    psi(z,x)=exp(i[q'(z).x + chi(z)]) v(z,x-q(z)), chi'=-|q'|^2/2,
+where v solves the homogeneous NLS. Substitute directly: q'.grad v terms cancel and remaining scalar terms reduce to chi'+|q'|^2/2=0. Hence ALL relative intensities, widths and relative phases in the accelerated frame are identical to the free problem, for ANY pitch including golden, sqrt2, rational and random smooth. A common forcing can move two interacting lobes but cannot by itself change their internal interference. Lab phase includes common affine phase; lab Hamiltonian has explicit z dependence (external work). Internal H=int (|grad psi|^2-|psi|^4)/2 - |p|^2/(2P) is invariant; this is the comoving Hamiltonian not physical electromagnetic energy.
+
+Centered moment I=int |x-c|^2 |psi|^2. In the comoving frame the continuity equation yields I'=2 int (x-c).Im(conj psi grad psi); differentiating and integrating by parts in two transverse dimensions gives I''=2 int |grad v|^2-2 int |v|^4=4H with centroid at rest. Thus I(z)=I(0)+I'(0)z+2Hz^2. For real Gaussian centered input psi=sqrt(P/pi) exp(-|x|^2/2), I/P=1, I'=0, H/P=1/2-P/(4pi). Negative H implies finite upper bound on existence of a regular finite-variance solution, z<=sqrt(-I0/(2H)), not a continuation through collapse. Positive H entails asymptotic quadratic total variance IF global, but does not prove scattering or exclude a localized core plus radiative tails. H=0 permits constant or linear variance, not automatic radius selection. Width proportional to expanding radius can occur ballistically, without log-clock dynamics. No universal assertion about higher-order or nonlocal Kerr.
+
+A stricter coherent expansion control is the exact 2D cubic lens symmetry: for b(z)=1+u z>0 and tau(z)=int_0^z b(t)^(-2)dt=z/(1+u z),
+    psi(z,x)=b^(-1) exp(i b' |x|^2/(2b)) v(tau,x/b).
+This follows by differentiating: b^-2 rescales both diffraction and cubic term; residual quadratic potential is proportional to b'' and vanishes. For a stationary homogeneous profile v=exp(i lambda tau)Q (conditional on existence of localized Q), the chirp-removed internal phase is lambda z/(1+u z), with rate lambda/(1+u z)^2; for u>0 it has finite accumulated phase lambda/u. Norm conserved, peak intensity falls as b^-2, rms width grows as b, so coherent widening itself does not yield repeated logarithmic internal rotation. The quadratic spatial chirp is a separate measurable phase and is not generally a log clock either. This construction prescribes initial outward chirp; it does not show dynamical selection or stability of Q, or rule out nonlinear models with extra fields. A log clock would require new dynamics, not a re-labeling of propagation distance.
+
+Executed certificate: Python NumPy FFT split-step Strang, square periodic approximation L=20, N=96 dt=.01 and N=128 dt=.005, 42 completed cases (21 per resolution); local container not CI. Initial conditions real Gaussian P=2,5 or 7, or two overlapping Gaussians at +/-1.5 with total P=4 and relative phase 0 or pi; initial common boost matches q'(0). Gold/sqrt2/rational controls set q=.005[(1+z)exp(i omega log(1+z))-1], omega=2pi alpha/log(pi/e), alpha=phi^-2,sqrt2-1,1/3; random smooth control uses angle 16 log(1+z)+sum c_j sin(j log(1+z)), seeded c_j in [-.15,.15]. These are deliberately forced dimensionless projected paths; not a claim that optical media generate URT curves, or that all controls have equal external work. Free, golden, sqrt2, rational, random compared for single lobes; free/golden/sqrt2 for two lobes. Centered width values at finer resolution (all geometry controls agree to shown precision):
+    P=2, z=1:  I/P=1.6816912, analytic 1.681690114
+    P=5, z=1:  I/P=1.2042335, analytic 1.204225285
+    P=7, z=.35: I/P=.98602661, analytic .986024636; stopped before any collapse/underresolution; no collapse event claimed.
+    P=4, phase 0, z=1: I0/P=3.0354637, Iend/P=3.5160886
+    P=4, phase pi,z=1: I0/P=3.5150884, Iend/P=4.4236285
+The different relative-phase initializations also have different internal H, not an equal-energy phase sweep. Fine max sampled centroid error vs prescribed path 3.04e-5 (coarse 1.22e-4), fine max virial error/P 8.25e-6 (coarse 3.3e-5); fine max internal H drift/P 2.93e-6, norm relative drift <4e-14, edge norm fraction <9e-11, high spectral mass fraction <1.4e-11. Geometry-independent peak differences on sampled grid are finite sampling/translation effects, not evidence of relative intensity changes. Initial ambitious 128/256 batch timed out without a receipt and is not counted; only the two completed reduced batches reported here. No lens-symmetry numeric certificate claimed (analytic substitution only). Standard numerical convergence checks, not interval bounds or lab measurement.
+
+Reproduction: run with OPENBLAS_NUM_THREADS=1 python file.py. This is the same completed batch algorithm; no dependencies beyond NumPy.
+~~~python
+import numpy as np
+from math import pi, e, sqrt, log
+def path(name,z):
+    a=.005; R=1+z; phi=(1+sqrt(5))/2
+    if name=='free':return 0j,0j,0j
+    if name=='random':
+        rng=np.random.default_rng(20261202); c=rng.uniform(-.15,.15,4); j=np.arange(1,5); t=log(R)
+        th=16*t+sum(c*np.sin(j*t)); d=16+sum(c*j*np.cos(j*t)); dd=-sum(c*j*j*np.sin(j*t))
+    else:
+        alpha={'gold':phi**-2,'sqrt2':sqrt(2)-1,'rational':1/3}[name]; d=2*pi*alpha/log(pi/e); th=d*log(R); dd=0
+    u=np.exp(1j*th)
+    return a*(R*u-1),a*u*(1+1j*d),a*u*(-d*d+1j*(d+dd))/R
+def run(P,name,phase=None,N=128,L=24.,T=1.5,dt0=.005):
+    dx=L/N; x=(np.arange(N)-N//2)*dx; X,Y=np.meshgrid(x,x,indexing='ij'); Z=X+1j*Y
+    K=2*pi*np.fft.fftfreq(N,dx); K2=K[:,None]**2+K[None,:]**2
+    if phase is None:u=np.exp(-(X*X+Y*Y)/2).astype(complex)
+    else:u=np.exp(-((X-1.5)**2+Y*Y)/2)+np.exp(1j*phase)*np.exp(-((X+1.5)**2+Y*Y)/2)
+    u*=sqrt(P/(dx*dx*np.sum(abs(u)**2))); v=path(name,0)[1];u*=np.exp(1j*(v.real*X+v.imag*Y))
+    steps=round(T/dt0);dt=T/steps;D=np.exp(-.5j*dt*K2)
+    def obs(u):
+        rho=abs(u)**2; M=dx*dx*rho.sum(); c=dx*dx*np.sum(Z*rho)/M; U=np.fft.fft2(u); gradx=np.fft.ifft2(1j*K[:,None]*U); grady=np.fft.ifft2(1j*K[None,:]*U)
+        p=dx*dx*np.sum(np.imag(np.conj(u)*gradx)+1j*np.imag(np.conj(u)*grady)); H=.5*dx*dx*(np.sum(abs(gradx)**2+abs(grady)**2)-np.sum(rho*rho))-.5*abs(p)**2/M
+        I=dx*dx*np.sum(abs(Z-c)**2*rho); Iprime=2*dx*dx*np.sum((X-c.real)*np.imag(np.conj(u)*gradx)+(Y-c.imag)*np.imag(np.conj(u)*grady))
+        edge=dx*dx*np.sum(rho[(abs(X)>L*.4)|(abs(Y)>L*.4)])/M
+        hi=np.sum(abs(U)[K2>(.65*pi/dx)**2]**2)/np.sum(abs(U)**2)
+        return M,c,p,H,I,Iprime,edge,hi,rho.max()
+    M,c,p,H,I,J,*_=obs(u);errI=errC=errH=errM=edge=hi=0.;peak=0.
+    for i in range(steps+1):
+        z=i*dt
+        if i%max(1,steps//30)==0 or i==steps:
+            m,cc,pp,h,ii,j,ed,hh,pk=obs(u); q,v,_=path(name,z)
+            errI=max(errI,abs(ii-(I+J*z+2*H*z*z))/P);errC=max(errC,abs(cc-c-q));errH=max(errH,abs(h-H)/P);errM=max(errM,abs(m/M-1));edge=max(edge,ed);hi=max(hi,hh);peak=max(peak,pk)
+        if i==steps:break
+        f=path(name,z+dt/2)[2];V=-(f.real*X+f.imag*Y)
+        u*=np.exp(.5j*dt*(abs(u)**2-V));u=np.fft.ifft2(D*np.fft.fft2(u));u*=np.exp(.5j*dt*(abs(u)**2-V))
+    print(P,name,phase,N,T,H/P,I/P,ii/P,pk,peak,errI,errC,errH,errM,edge,hi)
+    assert errM<1e-10 and edge<1e-5 and hi<.001 and errI<.003 and errC<.0002 and errH<.002
+    return ii/P,pk
+for N,dt in [(96,.01),(128,.005)]:
+    for P,T in [(2,1.),(5,1.),(7,.35)]:
+        for name in ['free','gold','sqrt2','rational','random']:
+            run(P,name,N=N,L=20,T=T,dt0=dt)
+    for phase in [0,pi]:
+        for name in ['free','gold','sqrt2']:
+            run(4,name,phase=phase,N=N,L=20,T=1,dt0=dt)
+~~~
+
+Falsifiable prediction: in the homogeneous paraxial regime, apply common calibrated transverse linear index gradients to matched input beams, remove measured centroid and affine phase, compare centered moments and interference pattern to free propagation. Any systematic pitch-dependent residual beyond model accuracy indicates nonuniform gradient, nonparaxial effects, boundary/medium response or additional physics, not evidence for arithmetic until independently discriminated. No prime or zeta spectrum, no RH implication, no novel empirical discovery. Routine private checkpoint, no user notification.
+
+Manager handoff / RESUME HERE: P1 OPEN; retire homogeneous Kerr/common linear force as a mechanism for autonomous global winding or pitch-selected internal frequencies. Next single action: investigate a dynamical nonlocal transverse refractive-index response from a reciprocal field action (e.g. screened Poisson medium with positive response cost), test whether stable radius and relative orbital motion arise with no externally imposed pitch, and compare against local cubic and repulsive controls at same norm and initial angular momentum. Distinguish total-centroid conservation from relative rotation. Check current board first to avoid overlapping nonlinear continuum lanes. No arithmetic labels, no old project edits, no schedule changes.
