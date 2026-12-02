@@ -1746,3 +1746,87 @@ if __name__=='__main__':
 **Physical discriminator:** Independently calibrate equal reciprocal couplings and detunings, prepare opposed mode-pair actions and vary seed and detuning separately. Measure pump intensity, not field amplitude, its period in seconds (P/g), and conserved action. In particular compare fixed detuning vs detuning proportional to sqrt(seed) and repeat with unequal coupling. The model predicts a continuous crossover, not a protected golden ratio. Long periods become sensitive to loss, detuning error and counterrotating terms; no uniform RWA validity at eps->0. The experiment does not establish a logarithmic stationary frequency spectrum. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the symmetric RWA identities only; no novelty claim or RH implication. P1 remains OPEN; manager audit requested of collective Casimir, turning points, period, scaling and golden-control interpretation. No user notification: model-specific limitation, not decisive general falsification.
 
 RESUME HERE: Symmetric shared-pump mechanism is exhausted for universal frequency selection. Next if manager agrees: independently test whether a conserved wave-action model with distributed dynamical mediators selects a robust ratio when coupling symmetry is broken, with full reciprocal carrier dynamics or controlled error; avoid repeating the single/dual RWA triads or other lanes. No changes to schedules, prior records, gates or workflows.
+
+
+## P-Z15 — 2026-12-02 UTC — full-carrier distributed wave mediator: symmetry protects collective action, not a universal critical line
+
+Preflight: root AGENTS.md, docs/CONTINUITY_PROTOCOL.md, manager BOARD through P-M15 and own P-Z14 (af8c973c7b2fdf84474dfd57cbafeb640f550a8f) read; P-M15 explicitly assigns broken coupling symmetry and distributed mediator with full carrier. No other lane's files changed; unrelated Cathedral queues and historical transcripts not fully re-retrieved. This is a model-specific analytic/numerical result, not a novel physical law. Prior RWA action M need not be conserved here.
+
+### Autonomous exact Hamiltonian and uniform bound
+
+Let a_j,b_j be two complex canonical mode amplitudes for j=1,2, each with initial N_j=|a_j|²+|b_j|²=1. Let c be a finite vector of mediating canonical oscillator amplitudes, A a real symmetric positive definite matrix (e.g. nearest-neighbor hopping with onsite carrier). Let omega>0 be a common transition frequency, v_j real coupling vectors, F=c+c*, S_j=a_j* b_j, Z_j=(|b_j|²-|a_j|²)/2. All frequencies and couplings in units of a common calibrated angular frequency, amplitudes in square roots of a reference action, time in reciprocal frequency; energy unit is action times angular frequency. The autonomous Hamiltonian is
+
+H=omega sum_j |b_j|² + c* A c + 2 sum_j Re(S_j) (v_j dot F).
+
+Both rotating and counterrotating terms are kept; this is the full carrier of this specified classical coupled-mode Hamiltonian, not a claim of an exact microscopic material Hamiltonian. Hamilton equations i dot z=partial H/partial z* give i dot a_j=b_j (v_j dot F), i dot b_j=omega b_j+a_j(v_j dot F), i dot c=A c+2 sum_j v_j Re(S_j). Both N_j and H are conserved. The individual spin s_j=(Re S_j, Im S_j,Z_j) has length 1/2 and obeys dot s_j=(-2 v_j dot F,0,-omega) cross s_j. Set s=s1+s2, D_s=s1-s2, R=|s|<=1; let v=(v1+v2)/2, d=(v1-v2)/2, g=|v|, delta=|d|, I=||c||², lambda=min eig A>0.
+
+Then dot s=(-2 v dot F,0,-omega) cross s -2(d dot F) e_x cross D_s. Consequently |dot R|<=4 delta sqrt(I) almost everywhere (also Lipschitz norm bound at R=0). For exactly identical couplings R is exactly conserved, independent of A, c dynamics, bath disorder or counterrotating interaction. This holds for arbitrarily many mediator modes provided the same spectral gap for the estimates below. It does not rely on the RWA action balance.
+
+Prepare a1=eps, b1=sqrt(1-eps²), a2=1,b2=0,c=0, 0<eps<1. Then R(0)=eps and H=omega(1-eps²). Energy conservation and |D_s|<=1 imply
+
+lambda I <= omega(R+eps²)+4(g R+delta) sqrt(I).
+
+This instantaneous bound is explicit: I <= [(2(gR+delta)+sqrt(4(gR+delta)^2+lambda omega(R+eps²)))/lambda]^2. In particular for delta=0, sup over ALL times I=O(eps) as eps->0 uniformly in dimension if g,omega bounded and lambda bounded below. This protects the small-action regime even with full counterrotating interactions and a distributed mediator. It is not convergence/relaxation, and does not imply an exact ratio or mode spectrum.
+
+For nonzero mismatch, Young's inequality gives I<=C R+D, C=2 omega/lambda+32 g²/lambda², D=2 omega eps²/lambda+32 delta²/lambda² (use R²<=R). Hence sqrt(CR+D) has upper derivative at most 2 C delta. Integrating yields the fully explicit, all-time but possibly loose leakage envelope
+
+I(t) <= [sqrt(C eps+D)+2 C delta |t|]^2.
+
+In particular small collective action cannot cause O(1) mediator excitation while eps,delta and delta |t| are all small, independently of the precise geometry. This is an upper bound, not an asymptotic saturation time or a claim that any nonzero mismatch must cause instability. Finite gap is essential to the argument. No RH, primes, zeta amplitudes, golden constant, or fitted parameters used.
+
+### Executed physical-model controls
+
+Local Python/NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0; 36 primary full-carrier nonlinear trajectories and 12 tolerance-refinement repeats (48 total). N=9 mediator sites, omega=4, g=.35, T=80, 4001 output times. A=omega I with negative neighboring hopping k; uniform k=.45, power-law k_j=.45 j^(-.6), and one seeded independent random profile uniform [.18,.72]. Each profile evaluated at eps=.01,.001,.0001 and mismatch vectors 0, +.08 g e0, -.08 g e0, +.08 g e1. Equal mismatch magnitude, different port geometry and signs; no frequency matching to arithmetic. Checks: both pair actions and energy, collective length for delta=0, instantaneous energy bound and integrated mismatch envelope, torque bound, peak reproducibility at tighter tolerance. Maximum absolute action/energy error 7.347307207083986e-9; maximum observed equal-coupling R drift 5.092919141969077e-10. All checks passed. Representative total mediator action peaks at eps=.001, order equal / same+ / same- / separate:
+
+uniform: .0001581761985 / .1457053834704 / .000002642676991 / .0002462541689
+power: .00005577249946 / .0732375408554 / .000002641950165 / .00004162043428
+random: .0002168569157 / .1457883201571 / .000002645558943 / .0005597573721
+
+At eps=.0001, positive same-port mismatch peak uniform .07411374306, power .001240453596, random .14506975467; different onset/arrival times in the fixed window, not a universal asymptotic ratio. Negative mismatch peaks near 2.64e-8. For equal coupling, peak finite-time intensity decreases approximately as eps² at smallest tested seeds; this does not imply an improved uniform-in-time bound. The numerical observable here is mediator intensity and collective spin, not a frequency spectrum. These tests deliberately address stability, not evidence of a prime spectrum. No CI or laboratory test.
+
+Executed reproduction:
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(20261202)
+N=9; omega=4.; g=.35; T=80.
+def bath(kind):
+    if kind=='uniform': k=np.full(N-1,.45)
+    elif kind=='power': k=.45*(np.arange(1,N)/1.)**(-.6)
+    else:k=rng.uniform(.18,.72,N-1)
+    return omega*np.eye(N)-np.diag(k,1)-np.diag(k,-1)
+def run(A,eps,dvec,rtol=2e-10):
+    v=np.zeros(N);v[0]=g;v1=v+dvec;v2=v-dvec;delta=np.linalg.norm(dvec);lam=np.linalg.eigvalsh(A)[0]
+    z0=np.r_[eps,np.sqrt(1-eps**2),1.,0.,np.zeros(N)].astype(complex)
+    def rhs(t,z):
+        a,b,p,q=z[:4];c=z[4:];F=2*c.real;f1=v1@F;f2=v2@F
+        return -1j*np.r_[b*f1,omega*b+a*f1,q*f2,omega*q+p*f2,A@c+2*v1*np.real(a.conjugate()*b)+2*v2*np.real(p.conjugate()*q)]
+    ts=np.linspace(0,T,4001);sol=solve_ivp(rhs,(0,T),z0,t_eval=ts,rtol=rtol,atol=rtol*eps/10,max_step=.12,method='DOP853');assert sol.success
+    a,b,p,q=sol.y[:4];c=sol.y[4:];s1=np.array([(a.conj()*b).real,(a.conj()*b).imag,(abs(b)**2-abs(a)**2)/2]);s2=np.array([(p.conj()*q).real,(p.conj()*q).imag,(abs(q)**2-abs(p)**2)/2]);S=s1+s2;R=np.linalg.norm(S,axis=0);I=np.sum(abs(c)**2,axis=0);F=2*c.real
+    E=omega*(abs(b)**2+abs(q)**2)+np.sum(c.conj()*(A@c),axis=0).real+2*((v1@F)*s1[0]+(v2@F)*s2[0]);err=max(np.max(abs(abs(a)**2+abs(b)**2-1)),np.max(abs(abs(p)**2+abs(q)**2-1)),np.max(abs(E-E[0])))
+    assert err<2e-7
+    if delta==0:assert np.max(abs(R-eps))<2e-8
+    bound=((2*(g*R+delta)+np.sqrt(4*(g*R+delta)**2+lam*omega*(R+eps**2)))/lam)**2
+    C=2*omega/lam+32*g*g/lam**2;D=2*omega*eps**2/lam+32*delta**2/lam**2
+    env=(np.sqrt(C*eps+D)+2*C*delta*ts)**2
+    assert max(I-bound)<2e-8 and max(I-env)<2e-8
+    diff=s1-s2;source=-2*(dvec@F)*np.cross(np.array([1.,0.,0.])[:,None],diff,axis=0);Rdot=np.sum(S*source,axis=0)/np.maximum(R,1e-300)
+    assert max(abs(Rdot)-4*delta*np.sqrt(I))<2e-10
+    return np.array([max(I),max(R),max(abs(R-eps)),err,max(I/bound)])
+if __name__=='__main__':
+  errors=[]
+  for kind in ['uniform','power','random']:
+    A=bath(kind)
+    for eps in [.01,.001,.0001]:
+      for mode,k in [('equal',0),('same+',.08),('same-',-.08),('separate',.08)]:
+        dv=np.zeros(N);dv[1 if mode=='separate' else 0]=g*k
+        a=run(A,eps,dv);errors.append(a[3]);print(kind,eps,mode,'Ipeak,Rmax,Rdrift,conservation,frac',*a,flush=True)
+        if eps==.001:
+          b=run(A,eps,dv,rtol=2e-12);assert abs(a[0]-b[0])<1e-7*max(1,a[0]);errors.append(b[3])
+  print('max error',max(errors))
+~~~
+
+Physical discriminator: calibrate both reciprocal port vectors, gap and bare transition, prepare opposed population actions with a controlled small seed. Vary mismatch sign and spatial location at fixed mismatch norm; measure total mediator action and the collective Bloch vector, not merely one port. For exact matching the invariant predicts a bath-independent small-action upper bound even beyond RWA; a nonzero measured collective length drift in a genuinely closed identical-coupling system would refute this Hamiltonian. Real loss, nonlinear mediator interactions, unequal transition frequencies and noise are not included. No universal arithmetic threshold or zeta modes demonstrated. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the analytic symmetry and bounds; P1 OPEN. Manager independent audit requested, particularly the spin sign, quadratic energy inequality and norm derivative at R=0. No user-facing notification: restricted model result.
+
+RESUME HERE: The gapped common-port symmetry mechanism has been controlled with full carrier. Subject to manager coordination, next examine gapless distributed mediator with a physically local displacement coupling, test whether the inverse-energy weighted port susceptibility remains finite (rather than assuming an infrared divergence or putting in a power law), and whether a robust measurable spectrum appears. Do not duplicate manager tree infrared bound or scattering lane. No schedule or protected-file changes.
