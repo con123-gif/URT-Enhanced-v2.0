@@ -4737,3 +4737,458 @@ console.log(JSON.stringify(experiment(),null,2));
 ```
 
 Laboratory discriminator: calibrated end impulse; measure velocities and bond strains; compare probe signal against integrated midpoint flux and independent mode count; change N at fixed spacing, mass and stiffness, vary mass profile at fixed total mass. Reduced probe signal is not evidence of transport by itself, finite return is not irreversibility. Retain as ordinary local reservoir control; P1 OPEN. RESUME HERE: stop generic parameter sweeps unless manager identifies specific physical need. A nonlinear reservoir test must measure shell-to-shell energy transport and return scaling independently of phase coherence. No substantial discovery notification.
+
+
+## X31 — 2026-12-02 UTC: autonomous nonlinear two-dimensional reservoir, phase-dark transport and boundary return
+
+Manager P-M25 assignment (BOARD blob fe81356a60377363e69642cdf1f6926f767b424b); prior EXPOSITION edaf374c, X30 linear reservoir, X29 reversible family, X27 avoided crossing. Root AGENTS and continuity protocol read. No repeat of manager orbit coherence, 1D collision or forced cascade lanes. Full historical conversation and separate notes not exhaustively retrieved. Physical hypothesis: local nonlinear reservoir can transfer energy through a shell despite a vanishing central probe; finite boundary return and phase cancellation must be discriminated before interpreting loss of coherence as logarithmic physical dynamics. No prime, zeta, golden or fitted constants. Ordinary model control, no novelty claim.
+
+Use a finite square grid of identical or spatially varied positive masses with free outer edges, scalar displacements q_i and positive quartic springs. In units of mass m0, length x0, time t0=sqrt(m0/k0), energy k0 x0², H=sum_i(m_i v_i²/2+q_i²/8)+sum_<ij> V(q_j-q_i), V(d)=d²/2+beta d⁴/4, beta>=0; physical quartic coefficient k0 beta/x0². Dynamics m_i qddot_i=-q_i/4+sum_j V'(q_j-q_i). Exact energy conservation by opposite pair forces; no momentum conservation claimed due to onsite restoring force. No external drive, arithmetic grid or asymptotic continuum claim. For local energy e_i=m_i v_i²/2+q_i²/8+sum_j V(d_ij)/2, de_i/dt=sum_j (v_i+v_j)V'(d_ij)/2. Outward signed current from i to j is its negative, and summing over the exterior gives dE_exterior/dt=sum of outward currents crossing a shell. Positive/negative integrated net shell current separate return from net transport, but they are net over the whole shell, not sums of per-bond one-way currents. Each exterior energy measured by summing local terms, not inferred from global drift. No strict finite-speed claim for the discrete lattice; its linear infinite uniform limit has omega²=.25+4sin²(k_x/2)+4sin²(k_y/2), dimensionless k per cell, finite linear group speed, no fixed logarithmic spectrum. Nonlinear tangent stiffness 1+3 beta d² is amplitude dependent. No universal critical threshold.
+
+Prepare four nearest neighbors of center with equal kinetic energy 1/4 each, all q=0, and either all positive velocities or opposite signs under spatial inversion. Identical total energy and initial local energy profile. Uniform and radial masses preserve inversion; odd bond force and onsite force preserve the inversion-odd subspace by uniqueness. Thus central displacement and velocity are identically zero in that preparation at any beta, including while finite energy leaves the core. A cut around radius 2 prevents all exterior energy and shell current exactly; it is a genuine no-transport control. The odd-preparation dark probe is not evidence of absorption, instability or an arithmetic cancellation. Measure squared amplitude, two concentric shell energies and signed current independently. Random masses and radial power laws provide generic controls, not arithmetic evidence. Finite box size comparison at fixed inner lattice and local preparation diagnoses reflected return: compare exterior energies at radius 6, record first sampled difference >1% of initial energy versus largest box, and verify inward current independently. No assertion of a sharp causal arrival time or infinite-size convergence from two finite references.
+
+Executed 15 accepted local JS velocity-Verlet evolutions, T=24 with .25 observation interval, dt=.025 and .0125 refinement. In the initial two attempts the disconnected acceptance check used 1-E_inside as a proxy for exterior energy, incorrectly including total integrator drift (9.71e-6 apparent leakage). Rejected those receipts, repaired by directly summing exterior local energy and retaining original >.4 transport requirement. No relaxation of cut or phase tests. Final receipt below. Uniform quartic odd preparation transports about 95% of initial energy beyond radius 6 while central probe remains at machine zero. Uniform even preparation produces measurable center signal and less outer energy. Linear odd preparation has the same dark-probe mechanism, showing it is not distinctive to nonlinearity. In 25x25 quartic even box inward current across radius 6 appears by T=24, whereas both larger references have negligible inward current there; first >1% difference is t=22 with .25 sampling. This is a finite-window, threshold-dependent return diagnostic, not an intrinsic return spectrum. Power and random mass controls change transport fractions; no arithmetic specificity. No empirical measurement, CI execution, or independent audit. No claim that phase darkness implies decoherence or that long-time statistics are thermal. Physical prediction: four equal-energy mechanical kicks with opposite inversion signs, calibrated velocities and spring extensions, directly compare central interferometric displacement to outer shell energy/current; vary size at fixed lattice spacing and parameters. Contrast closed-shell cut and phase reversal. Genuine transport must be registered away from center; boundary echo must survive current and finite-size controls.
+
+Receipt (final corrected run):
+~~~json
+{
+  "summary": {
+    "maxH": 0.0008016307585132498,
+    "maxBalance": 0.0004910219487720413,
+    "refine": [
+      0.0015590109774861211,
+      0.0002721503996473418,
+      0.00016835824989480663,
+      0.00005153627192801616
+    ],
+    "refineEnergyRatio": 4.0045876099648865,
+    "boundaryShellDifference": 0.053637172388796395,
+    "mediumVsLarge": 7.359569842435576e-9,
+    "boundaryDetectionTime": 22,
+    "mediumDetectionTime": null
+  },
+  "rows": [
+    {
+      "n": 25,
+      "beta": 0,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "uniform",
+      "p": 0,
+      "phase": "even",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.0005742423522510087,
+      "maxBalance": 0.0003449465000318064,
+      "maxProbe": 0.8291149955406923,
+      "maxOutside": [
+        0.9644690366738432,
+        0.7234278867104178
+      ],
+      "out": [
+        0.9642666462269679,
+        0.7271947904657623
+      ],
+      "inw": [
+        0.00009611448778423394,
+        0.004680331850046445
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 0,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "uniform",
+      "p": 0,
+      "phase": "odd",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.0006108330554601693,
+      "maxBalance": 0.00036734128507498465,
+      "maxProbe": 1.372522870368448e-16,
+      "maxOutside": [
+        0.9995683159408469,
+        0.9569637417575004
+      ],
+      "out": [
+        1.0028270971137907,
+        0.9566465051085198
+      ],
+      "inw": [
+        0.004053842684971606,
+        0.0020740885902163085
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "uniform",
+      "p": 0,
+      "phase": "even",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.00065263884333433,
+      "maxBalance": 0.0003618714720604599,
+      "maxProbe": 0.8175027748243355,
+      "maxOutside": [
+        0.8929600915906597,
+        0.55451516507834
+      ],
+      "out": [
+        0.8986025700190385,
+        0.5654977966614689
+      ],
+      "inw": [
+        0.006004349900439437,
+        0.02247041043368979
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "uniform",
+      "p": 0,
+      "phase": "odd",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.0005998008524727982,
+      "maxBalance": 0.0004111258430971043,
+      "maxProbe": 2.3538977841561227e-16,
+      "maxOutside": [
+        0.9994373921682337,
+        0.9531055764415305
+      ],
+      "out": [
+        0.999380942102271,
+        0.9527441258086758
+      ],
+      "inw": [
+        0.00030309376065154766,
+        0.005190035550003449
+      ]
+    },
+    {
+      "n": 49,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "uniform",
+      "p": 0,
+      "phase": "even",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.00065263884333433,
+      "maxBalance": 0.00035605539045313606,
+      "maxProbe": 0.8175027748243355,
+      "maxOutside": [
+        0.8925056682305086,
+        0.59678436383377
+      ],
+      "out": [
+        0.8981968396053333,
+        0.5966681407589407
+      ],
+      "inw": [
+        0.006047226765277801,
+        0
+      ]
+    },
+    {
+      "n": 73,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "uniform",
+      "p": 0,
+      "phase": "even",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.00065263884333433,
+      "maxBalance": 0.0003560598182323904,
+      "maxProbe": 0.8175027748243355,
+      "maxOutside": [
+        0.8925056726582878,
+        0.596784368261546
+      ],
+      "out": [
+        0.8981968396053333,
+        0.5966681407589407
+      ],
+      "inw": [
+        0.006047226765277801,
+        0
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.0125,
+      "T": 24,
+      "kind": "uniform",
+      "p": 0,
+      "phase": "even",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.0001629727969267858,
+      "maxBalance": 0.00009027223810342822,
+      "maxProbe": 0.8173112421960479,
+      "maxOutside": [
+        0.8927685276388264,
+        0.5544865981374741
+      ],
+      "out": [
+        0.8986606585973416,
+        0.5655352156796125
+      ],
+      "inw": [
+        0.005982403196618505,
+        0.02248727966726021
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "uniform",
+      "p": 0,
+      "phase": "even",
+      "seed0": 7,
+      "cut": true,
+      "maxH": 0.0007072595064523401,
+      "maxBalance": 0,
+      "maxProbe": 0.9893024295251639,
+      "maxOutside": [
+        0,
+        0
+      ],
+      "out": [
+        0,
+        0
+      ],
+      "inw": [
+        0,
+        0
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "power",
+      "p": -1,
+      "phase": "even",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.0008016307585132498,
+      "maxBalance": 0.0004910219487720413,
+      "maxProbe": 0.8001010225683536,
+      "maxOutside": [
+        0.9803127726348163,
+        0.72553661629164
+      ],
+      "out": [
+        0.989010071629108,
+        0.7338250980659673
+      ],
+      "inw": [
+        0.04891340697694434,
+        0.07547095366350312
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "power",
+      "p": 1,
+      "phase": "even",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.0005816163771792393,
+      "maxBalance": 0.00008482449833957517,
+      "maxProbe": 0.8602102556928607,
+      "maxOutside": [
+        0.5633303904426994,
+        0.4793036805551227
+      ],
+      "out": [
+        0.58236019807765,
+        0.4801871512492884
+      ],
+      "inw": [
+        0.02355980222269828,
+        0.0012439267226568847
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "power",
+      "p": 2,
+      "phase": "even",
+      "seed0": 7,
+      "cut": false,
+      "maxH": 0.000510533851207251,
+      "maxBalance": 0.00008456171012660718,
+      "maxProbe": 0.8794616192984919,
+      "maxOutside": [
+        0.5680723034674747,
+        0.2709753077665319
+      ],
+      "out": [
+        0.5987536208427727,
+        0.2711268163086106
+      ],
+      "inw": [
+        0.06651563407988077,
+        0.004321888508516548
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "random",
+      "p": 0,
+      "phase": "even",
+      "seed0": 11,
+      "cut": false,
+      "maxH": 0.0006465925403689177,
+      "maxBalance": 0.0003543588493095662,
+      "maxProbe": 0.7277142496574069,
+      "maxOutside": [
+        0.8775782321266004,
+        0.5079807837539675
+      ],
+      "out": [
+        0.8823664049327014,
+        0.5108701561798428
+      ],
+      "inw": [
+        0.007835394689973135,
+        0.011498234055007285
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "random",
+      "p": 0,
+      "phase": "even",
+      "seed0": 22,
+      "cut": false,
+      "maxH": 0.0007848757763688763,
+      "maxBalance": 0.00012747090863829413,
+      "maxProbe": 0.8347893785224682,
+      "maxOutside": [
+        0.5440520991514873,
+        0.42570895450073776
+      ],
+      "out": [
+        0.5708563664316479,
+        0.4261642860203288
+      ],
+      "inw": [
+        0.026908214616170115,
+        0.015105422718375158
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "random",
+      "p": 0,
+      "phase": "even",
+      "seed0": 33,
+      "cut": false,
+      "maxH": 0.0007509359217121592,
+      "maxBalance": 0.0002601327029285727,
+      "maxProbe": 0.9196955642329345,
+      "maxOutside": [
+        0.6662315018591528,
+        0.48511046943286495
+      ],
+      "out": [
+        0.7434692044075432,
+        0.4851034992781006
+      ],
+      "inw": [
+        0.14771073125789844,
+        0.02945044930569143
+      ]
+    },
+    {
+      "n": 25,
+      "beta": 4,
+      "dt": 0.025,
+      "T": 24,
+      "kind": "random",
+      "p": 0,
+      "phase": "even",
+      "seed0": 44,
+      "cut": false,
+      "maxH": 0.0005817689203897469,
+      "maxBalance": 0.00033110641801537,
+      "maxProbe": 0.7296265268160693,
+      "maxOutside": [
+        0.9179969064388422,
+        0.5621806269515026
+      ],
+      "out": [
+        0.9365744508644956,
+        0.5621367024957517
+      ],
+      "inw": [
+        0.021593552465829426,
+        0.018835455435437635
+      ]
+    }
+  ],
+  "accepted": true
+}
+~~~
+Reproduce with Node.js:
+~~~js
+const experiment=() => {
+const run=(n,beta,dt,T,kind="uniform",p=0,phase="even",seed=7,cut=false)=>{
+ const N=n*n,mid=(n-1)/2,rad=new Int32Array(N),m=new Float64Array(N),q=new Float64Array(N),v=new Float64Array(N),f=new Float64Array(N),edges=[],seed0=seed;
+ const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){let i=y*n+x,r=Math.max(Math.abs(x-mid),Math.abs(y-mid));rad[i]=r;m[i]=kind==="random"?.7+.6*rnd():kind==="power"?(1+r/6)**p:1;
+ if(x+1<n)edges.push([i,i+1]);if(y+1<n)edges.push([i,i+n]);}
+ const E=edges.filter(([i,j])=>!cut||!(Math.min(rad[i],rad[j])<=2&&Math.max(rad[i],rad[j])>2));
+ const c=mid*n+mid;for(let [k,i] of [c-1,c+1,c-n,c+n].entries())v[i]=(phase==="odd"&&(k===0||k===2)?-1:1)/Math.sqrt(2*m[i]);
+ function force(){for(let i=0;i<N;i++)f[i]=-.25*q[i];for(let [i,j] of E){let d=q[j]-q[i],a=d*(1+beta*d*d);f[i]+=a;f[j]-=a;}}
+ const shell=[2,6],edgeSets=shell.map(r=>E.flatMap(([i,j])=>rad[i]<=r&&rad[j]>r?[[i,j]]:rad[j]<=r&&rad[i]>r?[[j,i]]:[]));
+ function flux(){return edgeSets.map(e=>{let z=0;for(let [i,j] of e){let d=q[j]-q[i];z-=.5*(v[i]+v[j])*d*(1+beta*d*d);}return z})}
+ function obs(){let h=0,outside=[0,0];for(let i=0;i<N;i++){let z=.5*m[i]*v[i]**2+.125*q[i]**2;h+=z;for(let k=0;k<2;k++)if(rad[i]>shell[k])outside[k]+=z;}for(let [i,j] of E){let d=q[j]-q[i],z=.5*d*d+.25*beta*d**4;h+=z;for(let k=0;k<2;k++)outside[k]+=.5*z*((rad[i]>shell[k])+(rad[j]>shell[k]));}return [h,outside];}
+ let old=flux(),net=[0,0],out=[0,0],inw=[0,0],maxBalance=0,maxH=0,maxProbe=0,maxOutside=[0,0],trace=[],stride=Math.round(.25/dt);
+ force();for(let step=1;step<=Math.round(T/dt);step++){for(let i=0;i<N;i++){v[i]+=.5*dt*f[i]/m[i];q[i]+=dt*v[i];}force();for(let i=0;i<N;i++)v[i]+=.5*dt*f[i]/m[i];let now=flux();for(let k=0;k<2;k++){net[k]+=.5*dt*(now[k]+old[k]);out[k]+=.5*dt*(Math.max(now[k],0)+Math.max(old[k],0));inw[k]+=.5*dt*(Math.max(-now[k],0)+Math.max(-old[k],0));}old=now;
+ if(step%stride===0){let [h,ex]=obs();maxH=Math.max(maxH,Math.abs(h-1));maxProbe=Math.max(maxProbe,Math.abs(v[c]));for(let k=0;k<2;k++){maxBalance=Math.max(maxBalance,Math.abs(ex[k]-net[k]));maxOutside[k]=Math.max(maxOutside[k],ex[k]);}trace.push([step*dt,v[c],ex[0],ex[1],inw[1]]);}}
+ return {n,beta,dt,T,kind,p,phase,seed0,cut,maxH,maxBalance,maxProbe,maxOutside,out,inw,trace};
+};
+let specs=[...[0,4].flatMap(b=>["even","odd"].map(ph=>[25,b,.025,24,"uniform",0,ph])),[49,4,.025,24,"uniform",0,"even"],[73,4,.025,24,"uniform",0,"even"],[25,4,.0125,24,"uniform",0,"even"],[25,4,.025,24,"uniform",0,"even",7,true],...[-1,1,2].map(p=>[25,4,.025,24,"power",p,"even"]),...[11,22,33,44].map(seed=>[25,4,.025,24,"random",0,"even",seed])];
+let rows=specs.map(s=>run(...s));const base=rows[2],large=rows[5],medium=rows[4],fine=rows[6];const diff=(a,b,k)=>Math.max(...a.trace.map((r,i)=>Math.abs(r[k]-b.trace[i][k])));const returnDetect=(a,b)=>a.trace.find((r,i)=>Math.abs(r[3]-b.trace[i][3])>.01)?.[0]??null;
+let summary={maxH:Math.max(...rows.map(r=>r.maxH)),maxBalance:Math.max(...rows.map(r=>r.maxBalance)),refine:[1,2,3,4].map(k=>diff(base,fine,k)),refineEnergyRatio:base.maxH/fine.maxH,boundaryShellDifference:diff(base,large,3),mediumVsLarge:diff(medium,large,3),boundaryDetectionTime:returnDetect(base,large),mediumDetectionTime:returnDetect(medium,large)};
+let accepted=summary.maxH<.003&&summary.maxBalance<.003&&Math.max(...summary.refine)<.003&&summary.refineEnergyRatio>3.5&&rows[1].maxProbe<1e-12&&rows[3].maxProbe<1e-12&&rows[3].maxOutside[1]>.4&&rows[7].maxOutside.every(z=>z===0)&&rows[7].out.every(z=>z===0)&&base.inw[1]>.01&&large.inw[1]<1e-6;
+if(!accepted)throw Error(JSON.stringify({summary,rows:rows.map(({trace,...r})=>r)}));
+return {summary,rows:rows.map(({trace,...r})=>r),accepted};
+};
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for parity and shell-energy identities and scoped finite simulations. Retire this generic reservoir as arithmetic selector. Synthesis discriminators now include conserved local energy vs probe darkness, boundary-size echo vs intrinsic resonance, independent phase and flux controls, prepared action vs equilibrated stress, and arithmetic comparison geometry vs autonomously selected geometry. None selects prime or zeta modes. P1 OPEN. RESUME HERE: do not run further generic reservoir parameter sweeps; integrate the manager's next native wave observable and only test a discriminating physical prediction not already covered. No board, protected workflow, or schedule changes; no substantial discovery notification.
