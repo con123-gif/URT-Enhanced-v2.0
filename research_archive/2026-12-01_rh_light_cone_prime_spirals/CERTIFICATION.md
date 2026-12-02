@@ -5773,3 +5773,88 @@ if __name__=='__main__':
 ~~~
 
 RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for this reduced relativistic action, finite-energy scale/phase inequality and numerical control comparisons. P1 OPEN. C26 ray timing and C29 local field yield the same qualitative tunability, now with explicit material tension and massive controls. The direct unbounded moving-radius route is retired as an arithmetic selector in these models, not all dynamical geometry. No substantial new fundamental discovery or decisive broad falsification, no routine notification. Next distinct question: seek a dimensionless scale ratio protected by a local conservation/selection rule independently of total energy or a material control, rather than another expansion sweep. Coordinate with manager/other lanes before selecting. Independent audit requested. Prior evidence preserved.
+
+
+## C30 — 2026-12-02 UTC — causal positive-energy barrier: local half-decay is not a global resonance invariant
+
+Preflight: read root AGENTS, CONTINUITY_PROTOCOL, BOARD dc0758a7 (through P-M23), CERTIFICATION 08255537 (through C29), LOG_TIME 161a7293, CONE_ENERGY 66f5f61a, PRIME_GEOMETRY 7ff5ef15, AUDIT e667c91f, SCATTERING 9a87e999, CRITICAL_THRESHOLD d07bfecc, ARITHMETIC_SPECTRUM 4a61207c, SPIRAL_INTERACTIONS 8fe46437, ZERO_EXCLUSION 86c1c546. C29 retired scale generation by freely moving radius; P-M1 addressed symplectic ray escape half weights, P-M5 inverse-square bound spectrum and PS3 open channel leakage. This run tests a distinct physical question: does a fixed local escape geometry (same barrier maximum and curvature, same exterior) fix the exact lowest outgoing half-decay? No Cathedral gate changes; unrelated Cathedral state and separate specialist notes not freshly inspected. Background literature already studies modified Poschl–Teller resonances (https://doi.org/10.1103/PhysRevD.110.064076 ; https://www.mdpi.com/2218-1997/12/1/5 ; https://arxiv.org/abs/2609.35993). No literature-priority claim.
+
+Hypothesis: independently generated local causal propagation with a single unstable ray barrier may enforce a dimensionless half-scale wave-decay constant, without specifying arithmetic or imposing a clock. Test by changing only off-peak material stiffness while retaining local escape geometry and the identical exterior wave equation. A real scalar wave obeys u_tt-u_xx+V(x)u=0, Hamiltonian density (u_t²+u_x²+V u²)/2, flux -u_t u_x. x measured in calibrated length ell, t in ell/c, V in c²/ell² in physical coordinates. Dimensionless V=4 sech² x + epsilon f(x) with even nonnegative compact f supported in .7<|x|<2.2, C² at endpoints. No negative energy or gain: all tested |epsilon|<=.05, f<=1.48, so positive even at support endpoint; same exact peak and all Taylor coefficients in a neighborhood of zero, global peak unchanged (V outside |x|=.7 is <=4 sech²(.7)+.074<4). Outside compact perturbation potential identical. Native speed, local energy positivity, all peak derivatives, and asymptotic tails fixed. Finite pulse energy conserved on whole line; outgoing resonance is not a normalizable energy eigenstate or a conserved amplitude. For real harmonic wave, transmission plus reflection flux equals unity.
+
+Exact unperturbed even outgoing mode: k=sqrt(4-1/4), w0=k-i/2 (time convention exp(-i w t)), s=i w0=.5+i k. psi0(x)=cosh(x)^s normalized at x=0. Direct differentiation gives psi0''/psi0=s²+(s-s²)sech² x with s-s²=4. Both tails outgoing; grows spatially for complex frequency, as expected. Imaginary part is -1/2 in calibrated time units, not an energy threshold or a zeta real part. Jost solution on right for arbitrary w is J=e^(i w x) 2F1(.5-i k,.5+i k;1-i w;(1-tanh x)/2), normalized to unit outgoing amplitude. F(w,epsilon)=J'(0)/J(0) after propagation from fixed exterior; even outgoing resonance F=0. From standard Legendre values at zero (degree nu=-.5+i k, order mu=i w), derivative F_w(w0,0)=D=k sqrt(pi) Gamma(1-s)/Gamma(1.5-s), nonzero since Gamma has no zeros and these arguments are regular. Computed Gamma value 1.85423706937623+1.62647153842734i agrees with independent real and imaginary finite differences (1.854237069249618+1.6264715383448378i).
+
+Differentiate J''=(V-w²)J in epsilon at fixed w0. W=J d_e J' - J' d_e J, W'=f J², W=0 beyond support because exterior normalization fixed. Thus F_e(w0,0)=-integral_0^infty f(x) cosh(x)^(2s) dx. Implicit differentiation gives exact first variation
+
+ d w/d epsilon |0 = [integral_0^infty f(x) cosh(x)^(2s) dx]/D.
+
+This is an analytic local counterexample to exact half-decay protected by unchanged peak geometry: the imaginary part of the integral kernel divided by D cannot be identically zero on an open interval, because its phase varies as 2k log cosh x. A smooth nonnegative bump supported in a region of fixed nonzero imaginary sign yields d Im(w)/d epsilon !=0 without altering peak, tail or positivity. No fitted frequencies, prime labels, zeta amplitudes or arithmetic inputs. A local peak approximation can still be useful, especially in the eikonal regime; it is not an exact global spectral invariance. Finite propagation forbids a compact perturbation from affecting a detector until its causal domain intersects the changed material; the global complex pole alone does not describe early time waveforms. No time-domain waveform simulated here.
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/c30.py in sandbox, exit 0; 50 pole solves (central derivative and 2 tolerances), 40 real-frequency scattering solves, independent analytic native profile at 5 points, exact Gamma formula and two numerical derivative directions. Smooth profile g=64[u(1-u)]³, power controls g u² and g(1-u)², fixed-seed random spatial modulation of g, zero profile. Predicted d w/d epsilon: smooth -0.3825445899059535+0.21153908258307477i; outer power -0.15081609353028325+0.00074745673297743i; random -0.37950840801197155+0.22059820775389397i; inner power -0.05409389278960376+0.10270853645757966i; zero 0. Measured central derivative max absolute discrepancy 4.297459379225854e-8. At epsilon=.05 smooth shift -.017859138405989183+.011821375340411833i, random -.0176571576570268+.012204002959124438i, outer power -.007573949421632475+.0002754441040480615i, inner power -.0026030886054269065+.005110238802308764i. Smooth positive and negative perturbations move decay to opposite sides of .5 (positive .48817862466, negative .50899374443). Refinement max pole difference 4.6322481153211717e-10; real-frequency flux conservation error 4.440892098500626e-16. Numerical root continuation only for lowest even pole near w0, not a full resonance census or late-time dominance guarantee. Real scattering checks independent of complex frequency derivative; tail boundary condition exact, not a finite-box outgoing approximation. No apparatus or CI executed.
+
+Physical discriminator: calibrated tensioned waveguide with spatially patterned positive restoring stiffness, fixed wave speed and unchanged central maximum and far tails. Prepare a broadband pulse and measure both port reflection/transmission and delayed ringdown as off-peak stiffness is changed. Independently estimate V and the time unit, test predicted derivative of the complex pole from the measured profile; compare power and random spatial controls and enforce energy balance. The pole may require fitting the full causal response, not a single early exponential. This is a known generic open-wave resonance mechanism and a scoped exclusion of exact locally protected half-decay, not a fundamental discovery or RH test. It does not establish a logarithmic frequency ladder or prime statistics.
+
+Reproduction (executed Python; Gamma check separately executed):
+~~~python
+import numpy as np
+import mpmath as mp
+from scipy.integrate import solve_ivp,quad
+from scipy.optimize import root
+mp.mp.dps=40
+V0=4.; k=np.sqrt(V0-.25); w0=k-.5j; L=3.
+a=.7;b=2.2
+def profile(x,kind):
+    u=(abs(x)-a)/(b-a)
+    if not 0<u<1:return 0.
+    g=64*(u*(1-u))**3
+    if kind=='smooth':return g
+    if kind=='power':return g*u**2
+    if kind=='random':return g*(1+np.dot(co,np.cos(np.arange(1,5)*2*np.pi*u+ph)))
+    if kind=='inner':return g*(1-u)**2
+    if kind=='zero':return 0.
+    raise ValueError(kind)
+rng=np.random.default_rng(20261202);co=rng.uniform(-.12,.12,4);ph=rng.uniform(0,2*np.pi,4)
+def jost(w,x):
+    z=(1-mp.tanh(x))/2; aa=mp.mpf('.5')-1j*k; bb=mp.mpf('.5')+1j*k; cc=1-1j*w
+    f=mp.hyp2f1(aa,bb,cc,z); df=aa*bb/cc*mp.hyp2f1(aa+1,bb+1,cc+1,z)
+    v=mp.exp(1j*w*x); return np.array([complex(v*f),complex(v*(1j*w*f-df/(2*mp.cosh(x)**2)))])
+def solve(w,eps,kind,tol=1e-9):
+    def rhs(x,y):return [y[1],(V0/np.cosh(x)**2+eps*profile(x,kind)-w*w)*y[0]]
+    s=solve_ivp(rhs,(L,0),jost(w,L),rtol=tol,atol=tol*.03,method='DOP853',max_step=.055)
+    assert s.success;return s.y[:,-1]
+def pole(e,kind,tol):
+    def fn(v):
+        y=solve(complex(*v),e,kind,tol);z=y[1]/y[0];return [z.real,z.imag]
+    r=root(fn,[w0.real,w0.imag],tol=1e-10);w=complex(*r.x)
+    assert np.linalg.norm(fn(r.x))<1e-8
+    return w
+def qcomplex(f):return quad(lambda x:f(x).real,a,b,epsabs=1e-11)[0]+1j*quad(lambda x:f(x).imag,a,b,epsabs=1e-11)[0]
+assert abs(jost(w0,0)[1])<1e-12
+for x in [0,.3,1,2,3]:
+    assert abs(jost(w0,x)[0]/jost(w0,0)[0]-np.cosh(x)**(1j*w0))<1e-12
+h=1e-5
+F=lambda w:jost(w,0)[1]/jost(w,0)[0]
+D=(F(w0+h)-F(w0-h))/(2*h)
+assert abs(D-(F(w0+1j*h)-F(w0-1j*h))/(2j*h))<1e-8
+print('baseline',w0,'D',D)
+max_ref=0.;max_lin=0.;max_flux=0.;n=0
+for kind in ['smooth','power','random','inner','zero']:
+    x=np.linspace(0,5,10001);f=np.array([profile(t,kind) for t in x]);assert min(V0/np.cosh(x)**2-.05*f)>=0 and max(V0/np.cosh(x)**2+.05*f)<=V0+1e-12
+    pred=qcomplex(lambda x:profile(x,kind)*np.cosh(x)**(2j*w0))/D
+    wp=pole(.0001,kind,1e-11);wm=pole(-.0001,kind,1e-11);der=(wp-wm)/.0002
+    err=abs(der-pred);max_lin=max(max_lin,err);assert err<2e-5
+    shifts=[]
+    for e in [-.05,-.01,.01,.05]:
+        w=pole(e,kind,1e-9);wr=pole(e,kind,2e-12);max_ref=max(max_ref,abs(w-wr));assert abs(w-wr)<2e-7;shifts.append(wr-w0);n+=2
+    for freq in [.5,1,2,4]:
+        for e in [-.05,.05]:
+            u,v=solve(freq,e,kind,1e-11)
+            t,r=np.linalg.solve([[u,-u],[v,v]],[u.conjugate(),-v.conjugate()]);err=abs(abs(t)**2+abs(r)**2-1);max_flux=max(max_flux,err);assert err<1e-9
+            assert abs(t-1j*freq/(u*v))<1e-9
+    print(kind,'prediction',pred,'measured',der,'shifts',shifts)
+print('refinement',max_ref,'linear error',max_lin,'flux error',max_flux,'pole calls',n+10,'scattering calls',40)
+# independent Gamma expression (separately executed)
+s=.5+1j*k
+print(k*mp.gamma(1-s)*mp.sqrt(mp.pi)/mp.gamma(1.5-s))
+~~~
+
+RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact first variation of the specified even resonance and executed certificate. P1 OPEN. C30 falsifies exact half-decay inferred from local peak geometry alone in this positive-energy open wave architecture; no broad physical-law falsification. Retire generic barrier half-decay as an arithmetic selector; avoid further barrier parameter scans (Scattering lane owns actual port measures). Next distinct question: seek a symmetry-protected physical selection rule with measurable dimensionless scale ratio independent of material tuning, rather than another continuously tunable resonance. Coordinate with manager first. No user notification warranted. Independent audit requested. Prior evidence and schedules preserved.
