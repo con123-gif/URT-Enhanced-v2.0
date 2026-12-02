@@ -203,6 +203,6 @@ Large outputs stay in the run's artifact (90 days).
 | `rh-compact-literal-main-cached-export-20261130` | pass | 559.76 | 2026-11-30T14:30:16Z | RH manager 30 November 14:15; integration and kernel RUN128 handoff | Manager-approved literal original Main baseline only: authenticated retained RUN94 and RUN102 cache, explicit RUN128 cac |
 | `q170-p8-kl-law-beta0` | pass | 1097.77 | 2026-12-02T09:00:39Z | Claude | Q170 C: at beta = 0, declared P/8 level-resolved readout, orbit-invariant starts: does the rigorous interval branch-and- |
 | `q172-kl-cover-0-2` | pass | 2053.66 | 2026-12-02T13:20:14Z | Claude | Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certif |
-| `q172-kl-cover-2-4` | queued | | | | |
+| `q172-kl-cover-2-4` | pass | 1487.82 | 2026-12-02T13:46:16Z | Claude | Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certif |
 | `q172-kl-cover-4-6` | queued | | | | |
 | `q172-kl-cover-6-8` | queued | | | | |
