@@ -653,3 +653,118 @@ rational 0.005 14.436796 0.99525865 4 5 9.829756049 9.834492718 9.834492523 1.94
 Interpretation: all counts agree with the corresponding thin scalar counts in these finite cases. Golden virtual shift grows by factor 16.07 when radius doubles (consistent with fourth order); at a=.005 the nongolden sqrt2 shift is 2.47 times golden, and the curvature-matched torsionless shift is 0.577 times golden. Torsion does make a measurable model-dependent difference but no extra negative direction is generated; the projected correction dominates the virtual one. The largest coarse/fine difference among reported near-threshold diagnostics is 5.23e-8, not a rigorous continuum error bound. The matrix Schur norm also depends on longitudinal cutoff and must not be compared as a continuum bound. No actual lab, time-propagation, global tube embedding, CI, prime-log statistic, or new fundamental law established.
 
 Manager handoff / RESUME HERE: P1 OPEN. This completes P-M5 assigned nonplanar Schur test. Retire the low-energy thin-tube torsion/virtual mechanism as a candidate for a distinctive arithmetic spectrum in the tested regime; not a general exclusion of all waveguides. Next single action: investigate a genuinely new physical premise, two disjoint nearby winding guides with evanescent coupling derived from a shared finite barrier and actual spatial separation (rather than P-U2 imposed cosine). Compare golden and non-golden geometry with matched local separation and barrier strength; derive independent coupling bandwidth before any arithmetic comparison. No user notification, no changes to other lane files, protected workflows, physical gates or schedule.
+
+
+## Physics-first P-U6 — 2026-12-02 00:19 UTC: finite-barrier coupling of interleaved winding guides
+
+Preflight: root AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c; BOARD 3520c09cd7f586845a98c8ce035ad5ca864e4c39; owned P-U1/P-U5 and prior spiral results, input blob 9b21299b7507ffb5e7cbf95aa0d7e0a15e1edd53. Local AGENTS 404. This follows P-U5's explicit next action, not a new RH-equivalent criterion. Status: exact local slab-model prediction and executed controlled numerical calculation; physical identification OPEN, audit pending. No prime/zeta input, no fitted parameters, no claim of laboratory evidence.
+
+**Hypothesis.** Two interleaved conical spiral waveguides might maintain physical coupling across scales without inserting an artificial cosine drive. Determine the transverse tunnelling strength from a finite material barrier, compare the same geometry and independently measured single-guide decay constant against non-golden and matched-separation controls. A fixed physical width is the starting premise.
+
+Geometry: A(theta)=r0 exp(b theta)(cos theta,sin theta,1), B(theta)=r0 exp(b(theta-pi))(cos theta,sin theta,1), b=log(pi/e)/angle. This is a half-turn relative rotation of the same conical helix. The infinite ideal centerline family is considered for distance; no claim the fixed-width guides extend to the apex without overlap. By screw-dilation symmetry the distance from any A point of radius r to the full B centerline is r*d_b, where
+d_b²=min_theta [2(1-z)²+2z(1-cos theta)], z=exp(b(theta-pi)).
+The positive minimum exists since the value at theta=0 is below the r'=0 limit, and the curves cannot intersect (equal radii require theta=pi, incompatible with equal azimuth). In the three numerical cases the minimum is located numerically with a grid and local minimization; beyond [-4pi,4pi] the radial lower bound excludes a smaller value. No interval-certified interior minimization is claimed. For finite guides an endpoint may increase the distance. For the slab proxy set the gap g=(r*d_b-2a)/a between two width-2a wells, provided g>0. This uses actual closest centerline separation, but approximates the local transverse geometry by parallel slabs, not the full nonparallel circular 3D tubes. At closest approach the displacement is perpendicular to B tangent; it need not be perpendicular to A tangent. Longitudinal phase matching and adiabatic propagation are additional assumptions, not automatic consequences of this minimum.
+
+**Finite-barrier dynamics.** In units a and hbar²/(2 m a²) use the 1D self-adjoint Schrödinger operator -d²/dx²+V(x) with two identical disjoint width-2 wells at V=0 and V=V0>0 elsewhere, including gap of width g. Physical probability and energy conserved under this time-independent Hamiltonian. No physical time equals log radius. For isolated well ground level E0 let k0=sqrt(E0), c0=sqrt(V0-E0), where 2k0+2 asin(sqrt(E0/V0))=pi. For the double well, parity matching gives the two lowest levels (for the tested V0>=4):
+2k+atan(k/r_parity)+atan(k/c)=pi,
+k=sqrt(E), c=sqrt(V0-E), r_even=c tanh(cg/2), r_odd=c coth(cg/2).
+The equation follows by solving the gap with cosh or sinh and matching the decaying exterior tail after propagation through the well. In these cases the roots are in (0,V0) and unique on the first phase branch. The splitting Delta=Eodd-Eeven is positive. Expansion at the isolated root yields
+Delta(g) ~ A exp(-c0 g),  A=4 k0 c0/[V0 F'(E0)], F'(E0)=1/k0+1/(k0 c0).
+Indeed r_even/odd=c(1 ∓2 exp(-cg)+O(exp(-2cg))), so their phase corrections are ±2kc/V0 exp(-cg) to first order. The implicit derivative of the isolated phase condition is positive. This is an asymptotic at fixed barrier height, not a fitted exponent.
+
+Independent falsifiable observable: use two straight matched guides to measure c0 and single-well energy, then vary gap; the logarithmic slope of the doublet splitting in the large-gap limit is -c0 in gap/a units. For co-propagating, phase-matched identical modes, with equal constant longitudinal speed v and no derivative coupling/loss, the reduced two-state amplitude evolves under common energy plus off-diagonal physical splitting/2 (up to a sign), so the transfer probability is sin²(Phi/2) with Phi=int Delta_physical ds/(hbar v). This part is conditional on the adiabatic two-mode approximation. The two-mode generator is Hermitian and preserves norm. In conical arc s=r sqrt(1+2b²)/b, set t=log(r/r0). For fixed a, V0 and v,
+dPhi/dt ~ [hbar r0 sqrt(1+2b²)/(2 m a² v b)] A exp(t) exp[-c0(d_b r0 exp(t)/a-2)].
+Thus remaining accumulated interaction is asymptotically proportional to exp[-c0 d_b r/a]; specifically in the leading model the integral in r is elementary. Log-radius interaction switches off super-exponentially, rather than creating a persistent logarithmic spectrum. All positive power-law growing gaps (with fixed other parameters) share integrability; constant gap does not. Smooth bounded multiplicative gap modulation also cannot restore a non-decaying envelope. A specially tapered width/barrier or new scale-dependent velocity would be additional physics, not a prediction. Pitch-matched local separation gives identical local splitting; full accumulated physical phase may still differ through path length/velocity, as explicitly factored above.
+
+**Executed numerical check.** Local CPU, OPENBLAS_NUM_THREADS=1 python /tmp/urt_pu6.py, exit 0, NumPy/SciPy/mpmath. a/r0=.025, V0=4,9,16 (dimensionless comparison values, not measured constants), log radius t=0,.25,.5,1,2. 65 decimal precision parity roots and 205 bisections; where c0*g>100 use asymptotic only, label exact/asym nan, not a computed exact root. Eight seeded bounded smooth random gap controls preserve endpoints and positive gap; these are prescribed control profiles, not derived random 3D waveguide geometries. Gap growth exponents .8,1,1.2 and constant gap; compare reduced dimensionless integral int exp(t) Delta_asym dt (omit known arc-length factor D/b and physical constants). Code below reproduces actual executed calculations.
+
+~~~python
+import numpy as np
+from scipy.optimize import minimize_scalar
+from scipy.integrate import trapezoid
+import mpmath as mp
+from math import pi,e,sqrt,log
+mp.mp.dps=65
+phi=(1+sqrt(5))/2
+def sep(b):
+    def f(t):
+        z=np.exp(b*(t-pi)); return 2*(1-z)**2+2*z*(1-np.cos(t))
+    grid=np.linspace(-4*pi,4*pi,4097)
+    z=f(grid); ids=np.where((z[1:-1]<z[:-2])&(z[1:-1]<z[2:]))[0]+1
+    fits=[minimize_scalar(f,bounds=(grid[i-1],grid[i+1]),method='bounded',options={'xatol':1e-14}) for i in ids]
+    best=min(fits,key=lambda x:x.fun)
+    assert best.fun<min(2*(1-np.exp(-5*pi*b))**2,2*(1-np.exp(3*pi*b))**2)
+    return sqrt(best.fun),best.x
+def bisect(f,lo,hi):
+    for _ in range(205):
+        mid=(lo+hi)/2
+        if f(mid)>0:hi=mid
+        else:lo=mid
+    return (lo+hi)/2
+def single(V):
+    V=mp.mpf(V)
+    return bisect(lambda E:2*mp.sqrt(E)+2*mp.asin(mp.sqrt(E/V))-mp.pi,mp.mpf(0),V)
+def splitting(V,g):
+    V=mp.mpf(V);g=mp.mpf(float(g));E0=single(V);k=mp.sqrt(E0);c=mp.sqrt(V-E0)
+    pref=4*k*c/(V*(1/k+1/(k*c)))
+    asym=pref*mp.exp(-c*g)
+    if c*g>100:return float(asym),float('nan')
+    def F(E,odd):
+        k=mp.sqrt(E);c=mp.sqrt(V-E);z=mp.tanh(c*g/2)
+        r=c/z if odd else c*z
+        return 2*k+mp.atan(k/r)+mp.atan(k/c)-mp.pi
+    ev=bisect(lambda E:F(E,False),mp.mpf('1e-50'),V-mp.mpf('1e-50'))
+    od=bisect(lambda E:F(E,True),mp.mpf('1e-50'),V-mp.mpf('1e-50'))
+    delta=od-ev
+    assert delta>0
+    return float(delta),float(delta/asym)
+if __name__=='__main__':
+    a=.025
+    d={}
+    for name,ang in [('gold',2*pi/phi**2),('sqrt2',2*pi*(sqrt(2)-1)),('rational',2*pi/3)]:
+        b=log(pi/e)/ang;d[name],theta=sep(b);print('geom',name,'b',b,'d/r',d[name],'theta',theta,'a*kappa at r0',a*sqrt(1+b*b)/(1+2*b*b))
+    for V in [4,9,16]:
+        E0=single(V); print('single',V,float(E0),float(mp.sqrt(V-E0)))
+        for name,dd in d.items():
+            for t in [0,.25,.5,1,2]:
+                g=dd*np.exp(t)/a-2
+                de,ratio=splitting(V,g)
+                print('split',V,name,t, 'gap/a',round(g,6),'delta',f'{de:.9g}','exact/asym',f'{ratio:.9g}')
+    for n in [1001,2001,4001]:
+        t=np.linspace(0,4,n);V=9;E0=single(V);k=mp.sqrt(E0);c=mp.sqrt(V-E0);pref=float(4*k*c/(V*(1/k+1/(k*c))));c=float(c)
+        for name,p,d0 in [(name,1,dd) for name,dd in d.items()]+[('matched_sqrt2',1,d['gold']),('sublinear',.8,d['gold']),('superlinear',1.2,d['gold']),('constant',0,d['gold'])]:
+            rate=np.exp(t)*pref*np.exp(-c*(d0*np.exp(p*t)/a-2));total=trapezoid(rate,t);m=t>=1
+            print('integral',n,name,f'{total:.9g}',f'{trapezoid(rate[m],t[m])/total:.9g}')
+    for V in [4,9,16]:
+        for g in [1,2,4]:
+            de,ratio=splitting(V,g);print('close',V,g,f'{de:.12g}',f'{ratio:.12g}')
+    t=np.linspace(0,4,4001);V=9;E0=single(V);k=mp.sqrt(E0);c=mp.sqrt(V-E0);pref=float(4*k*c/(V*(1/k+1/(k*c))));c=float(c)
+    for seed in range(8):
+        rng=np.random.default_rng(20261202+seed);A=rng.uniform(-1,1,5);A*=.15/sum(abs(A));phase=rng.uniform(0,2*pi,5);j=np.arange(1,6)[:,None]
+        modulation=np.sin(pi*t/4)**2*np.sum(A[:,None]*np.sin(j*pi*t/2+phase[:,None]),axis=0)
+        rate=np.exp(t)*pref*np.exp(-c*(d['gold']*np.exp(t+modulation)/a-2));m=t>=1;total=trapezoid(rate,t)
+        print('random_gap',seed,f'{total:.9g}',f'{trapezoid(rate[m],t[m])/total:.9g}')
+~~~
+
+Selected actual stdout: d_b gold .243346711166, sqrt2 .226104711582, rational .274923941328; corresponding closest angular offsets .02068004477,.01772810879,.02674329082 rad. a*kappa at r0 .02486457,.02488471,.02482255. Single-well E0 at V0=4,9,16: 1.060625068218,1.369183037635,1.568388622717; c0=1.714460536665,2.762393339545,3.798896073504. At V0=9:
+~~~text
+geometry       t=0 splitting     t=.5 splitting   t=1 splitting
+gold           6.50315795e-10    1.72817221e-17    5.59290648e-30
+sqrt2          4.37046844e-09    3.99710055e-16    9.92553582e-28
+rational       1.98520817e-11    5.48592149e-20    4.25182613e-34
+~~~
+All these displayed values are high-precision parity-root differences, not asymptotic-only extrapolations. At t=2 they are asymptotic only: gold 1.59951958e-84, sqrt2 2.07836495e-78, rational 1.01675896e-95. For all geometry cases where parity roots were computed, exact/asym printed 1 to nine significant digits. At closer gaps g=1,2,4 for V0=4 the exact/asym ratios .998403092282,.99999474652,1.00000037136; V0=9 .999940001073,.999998540191,.999999999966; V0=16 1.00006022415,1.00000000534,1. These are numerical comparisons, not certified interval bounds.
+
+Reduced leading-envelope integral, N=4001; last column fraction accumulated after log radius t=1 through t=4:
+~~~text
+gold           2.41868050e-11   8.60357017e-21
+sqrt2          1.74942187e-10   2.27179273e-19
+rational       6.53552198e-13   2.14279608e-23
+matched_sqrt2  2.41868050e-11   8.60357017e-21
+sublinear .8   3.05065699e-11   5.93424212e-15
+superlinear1.2 2.00362993e-11   6.63441410e-28
+constant       3.48557265e-08   .967941397
+~~~
+For N=1001/2001/4001 golden totals 2.42078464e-11/2.41910138e-11/2.41868050e-11, demonstrating quadrature refinement. Random gap totals for seeds 0..7: [2.41738958,2.41486245,2.4217534,2.42603847,2.41637762,2.41511997,2.41312662,2.41653652]e-11; after-t=1 fractions range 1.85414529e-22 to 1.32896066e-19. Golden is not enhanced versus sqrt2; the local matched-separation control is exactly identical by model construction, which diagnoses the source of the difference. The random profiles perturb the later exponentially suppressed region more than the entrance. No claim of independent prime/zero prediction, full circular transverse solution, causal relativistic dynamics, global embedding or CI. No decisive falsification of RH-as-physics.
+
+Manager handoff / RESUME HERE: P1 OPEN. This is a narrow, physically interpretable exclusion of sustained evanescent coupling between fixed-width expanding interleaved guides in the local, phase-matched slab approximation; the finite-barrier mechanism is conventional and not a fundamental discovery. No user notification. Next single action: test independently engineered or self-consistent width/finite-barrier scaling under a fixed material or conserved flux budget, asking whether any physically viable local dynamics can maintain scale-invariant interaction without externally prescribing a logarithmic phase. Compare fixed width/material and non-golden matched-separation controls; if it requires externally prescribed scaling, retire that route. Preserve old research, peer files, gates, protected workflows and schedule.
