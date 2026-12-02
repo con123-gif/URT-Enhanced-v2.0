@@ -1457,3 +1457,75 @@ k=kref.copy();k[1:-1]*=1+.1*rng.uniform(-1,1,N-1);m=1+.1*rng.uniform(-1,1,N);lam
 Conditional laboratory discriminator: measure both force/velocity transfer functions of a clamped alternating spring chain, calibrate masses and grounding, then change a known near-edge mass or spring and a remote one by equal small increments. Without compensation the squared-frequency sensitivity ratio is (a/b)^2 per cell; with exact diagonal compensation the frequency is unchanged but two-port broadband leakage grows. Test ungrounded, compensated and smooth graded controls at identical bandwidth and port calibration; damping/noise/nonlinear springs and imperfect compensation not covered. This is standard finite mechanical physics with an exact counterexample to a possible inference, not a fundamental discovery. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite model identities. No general no-go for arithmetic physics.
 
 Manager handoff / RESUME HERE: PSI12 cancellation is fragile under disorder even when the edge frequency is rigorously protected. Therefore no further periodic linear-chain sweeps as evidence for arithmetic; the distinct next step if board permits is autonomous weak nonlinear elastic mode conversion with calibrated local cubic overlap, compare frequency combination lines to actual dynamical selection, not static spectral fits or arithmetic input. No routine notification. Previous research preserved.
+
+
+## PSI14 — 2026-12-02 — local elastic wave conversion: phase matching, not arithmetic multiplication
+
+Preflight: AGENTS.md and CONTINUITY_PROTOCOL.md read; latest manager BOARD P-M15 directs weak nonlinear elastic conversion with calibrated local overlaps and port weights. PSI13 (blob 4222a5cdfcab7e24ab82ef867a8fe40205642150) retained; prior logarithmic trap work is distinct. Dedicated independent project only; no Cathedral gates, queues, schedules or protected workflows touched. Full old transcripts not recovered. P1 OPEN. No primes, zeta or golden input.
+
+### Independent Hamiltonian and analytic exclusion
+
+Periodic N-site elastic chain with displacement q_i, momentum M qdot, positive site masses m_i, cyclic oriented bond difference B, bond r=B q. In units reference displacement Q, energy K0 Q², time sqrt(m0/K0), the Hamiltonian is H=1/2 sum m_i qdot_i² + sum [k_i r_i²/2 + alpha r_i³/3 + beta r_i⁴/4]. Here alpha=beta=1 dimensionlessly; each is an illustrative material parameter, not fitted to arithmetic. For all tested k_i>=.75 the potential is strictly convex since V''>=k_i-1/3>0. Momentum and energy conserved in continuous time. In mass-normalized coordinates x=sqrt(M)q, D=B M^-1/2, the linear operator D^T diag(k) D is positive semidefinite; discard translation mode, which is exactly decoupled from bond interactions. Let V be its orthonormal positive-mode eigenvectors, w angular frequencies and L=D V actual local strain overlaps. Modal equation:
+Qddot_l + w_l² Q_l = -alpha sum_b L_bl (sum_j L_bj Q_j)^2 - beta sum_b L_bl (sum_j L_bj Q_j)^3.
+For two initial modes i,j with Q_i(0)=eps/w_i, Q_j(0)=eps/w_j, all modal velocities zero, the leading unpumped-mode response has five coherent terms at nu=0,2w_i,2w_j,w_i+w_j,|w_i-w_j|. Their forcing vectors are -alpha L^T times respectively (r_i²+r_j²)/2, r_i²/2,r_j²/2,r_i r_j,r_i r_j where r_i=(eps/w_i)L_:i. For each forcing vector F_nu the displacement and velocity are F_nu times R_l(nu,t) and dR_l/dt, R=(cos(nu t)-cos(w_l t))/(w_l²-nu²), with resonant limit t sin(w_l t)/(2 w_l). SUM displacements and velocities BEFORE squaring. This is a signed interaction rather than incoherent independent-channel energy addition. At fixed N and finite t, smooth dependence of the polynomial ODE on eps gives a displacement and velocity error O(eps³) for initially unpumped modes; hence absolute linear modal-energy error O(eps^5). This is not a uniform long-time estimate and individual modal energies omit the nonlinear bond energy.
+
+Exact no-resonance statement for the uniform monatomic chain with local cubic bond potential: linear Fourier dispersion w(q)=|exp(iq)-1|=2|sin(q/2)|, q=2pi n/N, and translation invariance requires q3=q1+q2 modulo 2pi for a three-wave sum process. For nonzero q1,q2,q3 modulo 2pi, the triangle inequality on the chord from 1 to exp(iq1) to exp(i(q1+q2)) is strict: three distinct points on a circle cannot lie on a line. Thus w(q3)<w(q1)+w(q2), excluding exact three-wave sum resonance. Difference resonance is the same assertion with a rearrangement of signed wave vectors. Zero q has vanishing strain coupling; it cannot supply the missing channel. This holds for every finite N and extends to nonzero continuous wavevectors, but no positive uniform detuning gap as q approaches zero. It says nothing about quartic/higher resonances, other dispersion laws, multiple branches or strong nonlinear motion. Local cubic frequency addition and arithmetic multiplication of labels would require an independently produced log dispersion in addition to the physical coupling selection rule. No such dispersion emerges here.
+
+### Executed local CPU experiment
+
+48-site periodic ring, fixed T=80 in reference time units, three pairs of positive normal mode ranks (zero-based 2,6; 7,12; 11,16), three eps=.02,.01,.005, uniform masses/springs, diatomic masses 1,2, graded masses 1+i/N (linear power-law control), and one seeded random mass/spring realization with each uniform [.75,1.25]. 36 trajectories at dt=.01 plus 12 refinement runs at dt=.005. No prime labels or arithmetic target. For each output energy vector, compare coherent predicted vector with actual one and 32 random permutations of predicted port energies; permutations preserve energy magnitudes and discard mode assignment, not a different physical trajectory. Energy readout is orthogonal modal kinetic + linear strain energy (a calibrated modal port, not a boundary drive); monitor total nonlinear Hamiltonian separately. No claim of laboratory or CI execution.
+
+All 48 trajectories executed, exit 0. At eps=.02 unpumped linear energy fractions ranged .00024014 to .00335127 over 12 cases; at eps=.005 .0000149686 to .000209935, approximately 16-fold suppression as expected for an O(eps^4) transferred energy over O(eps²) input. Relative L2 energy-vector prediction errors max .0251648 at eps=.02 and .00615482 at eps=.005. Actual/predicted cosine similarity min .9997015, random permutation mean per experiment ranged .0000164 to .210174. Largest sampled relative total-energy drift 2.24746e-5; timestep refinement changed unpumped energy vector by at most .0005011 relative. Finite nonzero-frequency detuning minima for uniform chain N=24,48,96,192: .004466678675, .0005601324805, .00007007282682, .000008760862395, consistent with ~N^-3 closure (not a uniform detuning bound). In degenerate uniform/diatomic bands the precise real eigenvector basis is solver-dependent; experiment uses the same basis for prediction and readout; total energies of a complete degenerate subspace are basis invariant. No disorder ensemble statistics inferred from one physical random realization.
+
+Reproduction (executed core; unused helper omitted):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+rng=np.random.default_rng(20261202)
+N=48;T=80.;alpha=1.;beta=1.
+B=np.roll(np.eye(N),-1,axis=1)-np.eye(N)
+def model(m,k):
+    D=B/np.sqrt(m)[None,:]; w2,V=eigh(D.T@(k[:,None]*D)); w=np.sqrt(w2[1:]); V=V[:,1:]; L=D@V
+    return D,w,V,L
+def simulate(D,w,V,L,k,i,j,eps,dt):
+    a=eps/w[i];b=eps/w[j]; x=a*V[:,i]+b*V[:,j]; p=np.zeros(N)
+    def force(x):
+        r=D@x;return -D.T@(k*r+alpha*r*r+beta*r**3)
+    def H(x,p):
+        r=D@x;return .5*(p@p)+np.sum(.5*k*r*r+alpha*r**3/3+beta*r**4/4)
+    e=H(x,p); drift=0.; f=force(x)
+    for n in range(round(T/dt)):
+        p+=.5*dt*f;x+=dt*p;f=force(x);p+=.5*dt*f
+        if n%100==0:drift=max(drift,abs(H(x,p)/e-1))
+    Q=V.T@x;P=V.T@p;actual=.5*(P*P+w*w*Q*Q)
+    def response(nu):
+        den=w*w-nu*nu;close=abs(den)<1e-10
+        q=np.empty_like(w);p=np.empty_like(w)
+        q[~close]=(np.cos(nu*T)-np.cos(w[~close]*T))/den[~close]
+        p[~close]=(w[~close]*np.sin(w[~close]*T)-nu*np.sin(nu*T))/den[~close]
+        q[close]=T*np.sin(w[close]*T)/(2*w[close]);p[close]=(np.sin(w[close]*T)+w[close]*T*np.cos(w[close]*T))/(2*w[close]);return q,p
+    r1=a*L[:,i];r2=b*L[:,j]
+    terms=[(0,(r1*r1+r2*r2)/2),(2*w[i],r1*r1/2),(2*w[j],r2*r2/2),(w[i]+w[j],r1*r2),(abs(w[i]-w[j]),r1*r2)]
+    q=np.zeros_like(w);p=q.copy()
+    for nu,r in terms:
+        fq=-alpha*L.T@r;v,u=response(nu);q+=fq*v;p+=fq*u
+    pred=.5*(p*p+w*w*q*q);mask=np.ones(len(w),bool);mask[[i,j]]=False
+    aa=actual[mask];pp=pred[mask];rel=np.linalg.norm(aa-pp)/max(np.linalg.norm(pp),1e-30);cos=aa@pp/(np.linalg.norm(aa)*np.linalg.norm(pp));sh=[]
+    for _ in range(32):
+        z=rng.permutation(pp);sh.append(aa@z/(np.linalg.norm(aa)*np.linalg.norm(z)))
+    return np.array([aa.sum()/e,pp.sum()/e,rel,cos,np.mean(sh),drift]),aa,pp
+models={'uniform':(np.ones(N),np.ones(N)), 'diatomic':(np.resize([1.,2.],N),np.ones(N)), 'graded':(1+np.arange(N)/N,np.ones(N)), 'random':(rng.uniform(.75,1.25,N),rng.uniform(.75,1.25,N))}
+for name,(m,k) in models.items():
+    D,w,V,L=model(m,k)
+    for i,j in [(2,6),(7,12),(11,16)]:
+        for eps in [.02,.01,.005]:
+            z,a,p=simulate(D,w,V,L,k,i,j,eps,.01); print(name,i,j,eps,*['%.9g'%x for x in z]);assert z[-1]<1e-3
+            if eps==.005:
+                zz,aa,pp=simulate(D,w,V,L,k,i,j,eps,.005);print('refine',name,i,j,np.linalg.norm(aa-a)/np.linalg.norm(aa),zz[-1]);assert np.linalg.norm(aa-a)/np.linalg.norm(aa)<.03
+for n in [24,48,96,192]:
+    q=np.arange(1,n);w=2*abs(np.sin(np.pi*np.arange(n)/n));p=(q[:,None]+q[None,:])%n;det=w[q,None]+w[None,q]-w[p];mask=p!=0;assert np.min(det[mask])>0;print('triad',n,np.min(det[mask]))
+~~~
+
+Conditional physical prediction: in a calibrated periodic mechanical resonator ring, independently measure the linear mode shapes, local cubic elastic coefficients and two pump phases; prepare small displacements then release (no driven energy input). Track kinetic and linear elastic energy at unpumped modal ports at fixed time. Halving both pump displacements predicts a fourfold reduction of absolute modal amplitudes and approximately sixteenfold reduction of transferred modal energy. Alter relative pump phase to change coherent output; this experiment used only zero initial phases, so phase variation remains a prediction. Exact uniform-chain three-wave resonance is excluded by dispersion and translation symmetry even without damping. Finite linewidth, degeneracy, higher-order channels and long-time nonlinear redistribution not modeled.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped analytic exclusion and finite model response. This is a standard-type elastic-wave negative control, not a fundamental physical discovery or decisive exclusion of RH-as-physics. No routine notification. Manager handoff / RESUME HERE: do not pursue more local additive frequency mixing without independently generated log spectrum. If board assigns, test distinct long-range or curved geometry with actual independently derived dispersion, compare low-order interaction conservation and physical observable to uniform/local and random controls. Preserve previous work.
