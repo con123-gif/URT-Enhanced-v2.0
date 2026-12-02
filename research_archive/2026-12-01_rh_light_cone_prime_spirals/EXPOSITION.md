@@ -5257,3 +5257,76 @@ assert np.mean(np.ptp(fit0,axis=1)>.02)==1 and np.mean(np.ptp(fit1,axis=1)>.02)=
 ~~~
 
 Manager handoff: measured onsets require independent gain calibration, model-appropriate response template and explicit resolution/noise model before any symmetry identification. A positive ideal coefficient can be effectively invisible near support; naive onset comparison can manufacture symmetry breaking. This is a controlled detector prediction, not a substantial fundamental discovery; no arithmetic selection or zeta law. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped flat formula and simulated detector control; P1 OPEN. RESUME HERE: integrate manager's dynamic geometry test if available; no further generic measurement sweeps without a specific falsifiable issue. Preserve schedules, other lanes and prior records. Independent audit pending.
+
+
+## X33 — 2026-12-02 UTC — causal realization of the curvature-shifted spectral filter without unstable physical dynamics
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD 8872d454 (M26), X32/EXPOSITION b133c5e8, MANUSCRIPT b30e776f, OBLIGATIONS 15e7911c (I27), AUDIT e667c91f. Searched these specialist records for transmutation/Bessel I1/unshifted filter; no corresponding derivation found. Historical separate notes not exhaustively recovered. No manager dynamic-geometry result newer than M26 found on board. Distinct synthesis issue: M26 uses a shifted spectral argument despite the actual positive-energy wave Hamiltonian. Can the same ideal observable be obtained from a finite causal recording of the *unshifted physical wave*, with no growing physical mode? This is an instrument realization step, not a selector or another spectral-cutoff estimate.
+
+Let D>=0 be the dimensionless positive covariant Laplacian, k=sqrt(lambda), t=c t_phys/R. Let a=1/2 for the M26 curvature shift, or a>=0 for controls. Prepare physical displacement q and zero velocity and measure the overlap with q as a function of time, M_q(u)=<q,cos(u sqrt(D))q>. Actual evolution is the positive conserved-energy wave; no negative mass or imaginary physical frequency. For the target H_C(sqrt(lambda-a^2)) where H_C is Fourier transform of even g_C(t)=(1-t²/C²)^6 on [-C,C], define the *readout-only* weight
+ G_C(u)=g_C(u)+ integral_u^C g_C(t) a t I_1(a sqrt(t²-u²))/sqrt(t²-u²) dt, 0<=u<=C.
+Then exactly
+ H_C(sqrt(D-a²)) = 2 integral_0^C G_C(u) cos(u sqrt(D)) du.
+This includes lambda<a² and lambda=a² with no analytic-continuation measurement or unstable evolution. G_C>=g_C>=0. The weight has support [0,C]. Dimensional implementation uses times Ru/c and multiplies integration weight by c/R when expressed per physical second. The readout changes, not the wave equation.
+
+Derivation: K(t,u)=I_0(a sqrt(t²-u²)) satisfies K_tt-K_uu=a² K, K(t,t)=1, K_u(t,0)=0. The regular power series proves these statements including diagonal limits. J(t)=integral_0^t K(t,u) cos(ku) du satisfies J''=(a²-k²)J after two integrations by parts; the diagonal derivative terms cancel because K_t+K_u=0 there. J(0)=0,J'(0)=1. Differentiating J gives cos(t sqrt(k²-a²))=cos(kt)+integral_0^t a t I_1(a sqrt(t²-u²))/sqrt(t²-u²) cos(ku)du. The kernel at u=t is a² t/2. Fubini on the compact triangle and spectral calculus give the stated operator identity, including continuous spectrum in weak matrix elements. For the trace use the M26 relative spatial integral with same cutoff region and gauge grid; arbitrary finite overlap probes alone do not equal a full LDOS trace. No claim of apparatus-wide mode completeness. For a=0 the physical readout is unchanged.
+
+Noise implications: for bounded additive time error eps, absolute error <=2 eps integral G. Relative to the ordinary g readout this norm increases by integral G/integral g = H_C(i a)/H_C(0). For ideal additive white time noise the standard-deviation ratio is sqrt(integral G²/integral g²). These assume identical acquisition bandwidth/calibration and do not model spatial trace subtraction, correlations, shot noise, cutoff or a finite cusp boundary. Causal readout cannot repair those errors. Neither changing curvature nor introducing a half shift by choice is evidence for RH.
+
+Executed local Python/NumPy/SciPy certificate (exit 0): 960 scalar quadrature comparisons over C=1,2.279381547,4,8 and a=0,.25,.5,1, including k=0, k=a/2, k=a, power-spaced and random k controls. Maximum absolute corrected error 1.93178e-13; 128/256 node refinement difference 3.54944e-13. Exact a=0 identity asserted. At physical a=.5, C=1,2.279381547,4,8 respectively, L1 gain 1.0083640,1.0441330,1.1414583,1.6782368; white-noise gain 1.0086305,1.0455593,1.1461998,1.7046841. Maximum raw scalar readout error at these four C values .00570415,.06860493,.38588967,3.70037670. For manager's C=2.27938 the additional readout noise cost is modest (~4.56% in white-noise SD), but the M26 ideal base orbital coefficient is much smaller than the raw-filter bias scale; no trace-level cancellation or quantitative hyperbolic measurement error claimed.
+
+Independent native time-domain numerical control: 15 twelve-site mass-normalized conservative spring rings with uniform, three power-spaced, and eleven seeded random spring arrays, alternating grounded or free. Independently integrated positive wave equation using DOP853 and observed preparation overlap; compared against diagonalized shifted spectral target. Maximum relative energy drift 4.00554e-11, maximum corrected absolute readout error 1.78524e-13, maximum uncorrected error .05833876. All assertions passed. This tests time-domain implementation, not a hyperbolic PDE or autonomous generation of geometry. Spring frequency scale chosen for control, no fit to zeta, primes or golden constants.
+
+Reproduce (executed local Python, OPENBLAS_NUM_THREADS=2):
+~~~python
+import numpy as np
+from scipy.special import i1
+from scipy.integrate import solve_ivp
+from numpy.polynomial.legendre import leggauss
+from scipy.linalg import eigh
+def quadrature(C,a,N):
+    x,w=leggauss(N); u=C*(1+x)/2; w=C*w/2
+    t=u[:,None]+(C-u[:,None])*(1+x[None,:])/2
+    v=np.sqrt(np.maximum(t*t-u[:,None]**2,0))
+    ratio=np.divide(i1(a*v),v,out=np.full_like(v,a/2),where=v>0)
+    g=lambda x: np.maximum(1-(x/C)**2,0)**6
+    G=g(u)+(C-u)/2*np.sum(w[None,:]*2/C*g(t)*a*t*ratio,axis=1)
+    return u,w,g(u),G
+def target(k,C,a,N=256):
+    x,w=leggauss(N); t=C*(1+x)/2; w=C*w/2
+    return 2*(w*(1-(t/C)**2)**6)@np.cos(t[:,None]*np.sqrt(k[None,:]**2-a*a+0j)).real
+rng=np.random.default_rng(20261202)
+maxerr=0; rawerr=0; refine=0; num=0
+for C in [1.,2.2793815470440233,4.,8.]:
+ for a in [0.,.25,.5,1.]:
+    k=np.r_[0.,a/2,a,1.5*a,.7,3.,12.,25.,np.geomspace(.03,30,20),rng.uniform(0,30,32)]
+    u,w,g,G=quadrature(C,a,128); h=2*(w*G)@np.cos(u[:,None]*k)
+    v,z,gg,GG=quadrature(C,a,256); h2=2*(z*GG)@np.cos(v[:,None]*k)
+    want=target(k,C,a); raw=2*(w*g)@np.cos(u[:,None]*k)
+    maxerr=max(maxerr,np.max(np.abs(h2-want)));refine=max(refine,np.max(np.abs(h-h2)));rawerr=max(rawerr,np.max(np.abs(raw-want)));num+=len(k)
+    assert np.all(G>=g) and np.max(np.abs(h2-want))<2e-10
+    if a==0: assert np.array_equal(g,G)
+    if a==.5:
+      print('C',C,'L1_gain',np.dot(z,GG)/np.dot(z,gg),'white_noise_gain',np.sqrt(np.dot(z,GG**2)/np.dot(z,gg**2)),'max_raw_error',np.max(abs(raw-want)))
+print('scalar checks',num,'max abs error',maxerr,'refinement',refine,'max raw error',rawerr)
+C=2.2793815470440233;a=.5;u,w,g,G=quadrature(C,a,128)
+energy_drift=0;dyn_err=0;raw_max=0;dyncount=0
+for j in range(15):
+    n=12; edge=np.eye(n)-np.roll(np.eye(n),1,axis=1)
+    springs=np.ones(n) if j==0 else np.geomspace(.2,3,n)**(j/3) if j<4 else rng.uniform(.2,3,n)
+    D=edge.T@np.diag(springs)@edge
+    if j%2: D+=np.diag(rng.uniform(.01,.3,n))
+    lam,V=eigh(D); assert min(lam)>-1e-12; k=np.sqrt(np.maximum(lam,0))
+    q=rng.normal(size=n);q/=np.linalg.norm(q)
+    def f(t,y):return np.r_[y[n:],-D@y[:n]]
+    sol=solve_ivp(f,[0,C],np.r_[q,np.zeros(n)],t_eval=u,rtol=1e-11,atol=1e-13,method='DOP853');assert sol.success
+    y,p=sol.y[:n],sol.y[n:]; E=(np.sum(p*p,axis=0)+np.sum(y*(D@y),axis=0))/2; E0=q@D@q/2
+    energy_drift=max(energy_drift,np.max(abs(E-E0))/E0)
+    obs=q@y; want=(V.T@q)**2@target(k,C,a)
+    got=2*np.dot(w*G,obs); raw=2*np.dot(w*g,obs)
+    dyn_err=max(dyn_err,abs(got-want));raw_max=max(raw_max,abs(raw-want));dyncount+=1
+    assert abs(got-want)<2e-10 and np.max(abs(E-E0))/E0<1e-9
+print('network checks',dyncount,'max relative energy drift',energy_drift,'max corrected readout error',dyn_err,'max raw readout error',raw_max)
+~~~
+
+Manager handoff: M26 filter can be implemented at the level of causal physical wave recordings with an explicitly calibrated positive weighting, no actual unstable dynamics needed. Keep geometric identification separate from dynamic selection. I27 owns spectral truncation and finite boundary realization; this is a complementary time-readout identity only. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identity and finite numerical tests, not literature novelty or independent hyperbolic apparatus verification. P1 OPEN. RESUME HERE: await manager's distinct dynamic geometry result; no repetitive generic sweep. No prior evidence, schedules, gates, workflows or board ownership changed. Independent audit pending. No substantial fundamental discovery notification.
