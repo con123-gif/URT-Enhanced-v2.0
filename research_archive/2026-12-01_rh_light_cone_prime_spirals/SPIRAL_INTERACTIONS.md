@@ -880,3 +880,100 @@ Refined W=.2: 4.1141385005e-13, .00011867871365, .00034005276097. Analytic upper
 ### Falsifiable physical prediction and manager handoff / RESUME HERE
 
 With calibrated U,I, a prepared rotating rotor ensemble and known beta, measure integrated AC velocity noise below physical angular frequency omega_phys. Convert W=omega_phys sqrt(I/U) and physical squared velocity by U/I. For r=1, log[S(W)/W] vs 1/W should have asymptotic slope -2pi; flat-barrier controls yield log S vs log W slopes 5 and 4. At equal total diagonal first-harmonic power, random-phase combining removes enhancement in expectation, while synchronized preparation can show large transient enhancement; no persistent golden phase advantage without a coupling. This is a model-specific distinction between a logarithmically divergent delay, its induced invariant population, and actual wave power. It rules out independent equilibrium rotations as a generator of a unique prime-log spectrum in this setup; it is not decisive falsification of RH-as-physics, and does not claim novel physical discovery. No notification. Retire isolated rotor ensemble as primary arithmetic generator (retain exact result). Next single action: await/consult manager's next board; if not yet redirected, derive a conservative interaction of rotors with local periodic coupling under fixed total energy, and test whether genuinely generated locking yields frequency combinations beyond the noninteracting spectral law; do not select energies or tune to primes. If no robust symmetry or conserved relation, retire rather than repeat generic coherence sweeps. Manager to audit scope and asymptotics; no protected files, old research or schedules changed.
+
+
+## Physics PSI7 — 2026-12-02: autonomous coupled rotor phase locking is a common drift, not an arithmetic spectrum
+
+Status: OPEN physical identification; exact scoped Hamiltonian result and executed numerical experiment. No laboratory discovery or universal no-go. Read root AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager P-M8 BOARD 9b179049b18b19544a0de88bc3c0f664dc9ff40b and previous PSI6 (lane blob 9f479512379e2d9db841e3391582972c0c35144b). P-M8 assigns coupled spatial rotors, matched energy and rewiring. PSI5 isolated log delay with ordinary temporal comb; PSI6 invariant Gibbs rotor ensemble showed infrared depletion and independent phase mixing. This test introduces actual conservative nonlinear coupling, not independent rotors or a selected spectral comb. Historical transcripts beyond current context not recovered; no claim about other physical models.
+
+### Dynamics, invariant preparation and exact obstruction
+
+On a connected finite undirected graph G with oriented edge incidence B, take identical inertias I and nearest-edge cosine coupling J>0. Physical energy H_phys= sum P_i^2/(2I) + J sum_edges (1-cos(q_i-q_j)); t=t_phys sqrt(J/I), p_i=P_i/sqrt(IJ), E=H_phys/J. Canonical angle q_i mod 2pi, lift continuously in time. Dimensionless Hamilton equations qdot=p, pdot=-B^T sin(Bq). The Hamiltonian is nonnegative; energy and total momentum P=sum p_i are exactly conserved (B 1=0). There is no prime, zeta, phi, or selected oscillator frequency in the Hamiltonian. Uniform microcanonical measure at total momentum zero is invariant by Liouville. Integrating the momenta on the (N-1)-dimensional zero-sum subspace gives angle marginal proportional to (E-V(q))_+^((N-3)/2) and, conditional on q with V<E, uniform momentum sphere of radius sqrt(2(E-V)). The numerical initialization uses finite Metropolis chains targeting this marginal, not asserted equilibrium or independent exact Gibbs draws.
+
+Stronger than generic numerical coherence: if E<2 (at P=0), no single bond can reach an odd multiple of pi since that bond alone would cost 2. More generally subtract conserved center kinetic energy P^2/(2N) and apply the same result if residual E_rel<2. In that regime each lifted difference stays within one interval [2pi k-alpha,2pi k+alpha] with alpha=acos(1-E_rel). Thus for every edge and any observation length L>0,
+ |(q_i(L)-q_i(0))/L - (q_j(L)-q_j(0))/L| <= 2 alpha/L.
+ Along any graph path this bound adds; using sum_i qdot_i=P yields
+ |(q_i(L)-q_i(0))/L - P/N| <= (2 alpha/(N L)) sum_j dist_G(i,j).
+Consequently *all* infinite-time mean rotation frequencies are exactly P/N, or zero for P=0, regardless of ring or rewired graph. This is topological no-slip locking, not phase alignment or proof that instantaneous oscillations share one frequency. E_rel>=2 merely removes this sufficient obstruction; it is not a proven unlocking transition. The global rigid rotation separates exactly since V depends on differences. Linearize near all q_i equal: relative qddot=-B^T B q, so the independently derived internal frequencies are sqrt(nonzero graph-Laplacian eigenvalues) in units sqrt(J/I). At fixed finite graph and low-energy initial conditions in the equal-angle component, the linearized motion approximates the nonlinear one over finite time; no assertion of uniformly small errors at infinite time or all low-energy winding sectors. For small E on this fixed graph, potential Taylor error is O(sum_edges |(Bq)_principal|^4); leading finite-time harmonic approximation follows from smooth ODE dependence.
+
+The actual signed velocity interference obeys an independent sum rule at each time. Define u_i=p_i-P/N. Then sum u_i=0, so 2 sum_(i<j) u_i u_j = -sum_i u_i^2 identically. For any common linear time window / Fourier transform A_i(omega) of u_i, the analogous complex identity 2 sum_(i<j) Re(A_i conjugate(A_j)) = -sum |A_i|^2 holds at every bin. Therefore the total uniform AC port is exactly dark even with perfect mean-rate locking, and graph-local cross terms need not vanish or have a unique sign. The same conserved cancellation holds for any fixed coupling graph and arbitrary E. Random independent phase replacement preserves individual bin powers but destroys this sum rule in general: expected cross power is zero, so it is a diagnostic comparison of readouts, not another physical trajectory conserving P. This separates actual signed cancellation from a coincidence of mean rotation frequencies. No golden-specific coefficient is selected. For generic power-law kinetic or edge Hamiltonians the exact zero-sum momentum port persists when global shift symmetry holds and measured signal is momentum, but the velocity identity above assumes identical quadratic inertias; no extension to unrelated nonlinear dynamics claimed.
+
+### Executed local certificate
+
+OPENBLAS_NUM_THREADS=1 python /tmp/psi7.py, exit 0. 16 identical rotors, 32 edges, periodic ring with first/second neighbors vs seeded 4-regular rewiring (both connected, diameters 4 and 3). E=1,32,128 dimensionless, P=0. 18 base conservative nonlinear trajectories (3 initializations for each energy/graph), 6 matched-initial-condition timestep refinements and 6 uncoupled controls with total kinetic energy rescaled to same E. Each integrates to t=256 with velocity Verlet dt=.025 or .0125; sampled every .1. Measured finite-time endpoint drift SD, total sampled crossings of odd-pi bond boundaries (at step resolution), max absolute endpoint bond displacement (NOT a maximum over the entire trajectory), AC velocity power fraction within two angular-frequency bins of graph linear frequencies (Hann window, per-rotor mean subtraction), signed graph-neighbor covariance, random-phase surrogate cross-power mean, relative sampled energy drift and absolute momentum drift. The phase surrogate uses the windowed spectrum, not exactly the same weighting as the unwindowed covariance. 32 random phase draws per meaningful AC spectrum. Free trajectories have exactly constant velocities and no genuine AC signal: ignore FFT/covariance values dominated by roundoff, even where implementation emits finite numbers. No CI, experimental hardware, interval enclosure, mixing proof or stationary high-energy chaos claims.
+
+| graph | E | finite-time rotation-rate SD (3 base seeds range) | bond slips (range) | linear-frequency band fraction (range) | signed neighbor covariance (range) |
+|---|---:|---:|---:|---:|---:|
+|ring|1|.0005274-.0009886|0|.9989495-.9990437|-.07102 to -.06273|
+|rewired|1|.0007916-.0010515|0|.9926420-.9974695|-.18482 to .11899|
+|ring|32|.08869-.15976|548-602|.16169-.22285|-.11099 to -.06325|
+|rewired|32|.06528-.12714|609-672|.31917-.33449|-.07032 to -.04370|
+|ring|128|2.86875-3.17777|5182-6005|.02465-.04361|-.30477 to -.19477|
+|rewired|128|2.49086-2.95517|4623-5213|.03043-.04778|-.30682 to -.11880|
+
+Matched free drift SD exactly sqrt(2E/N)=.353553,2,4 (up to floating point). Free slip counts ring 601/3429/6858 and rewired 480/2972/5944 for the same three energies, respective seed 0. Refined low energy band fractions .99904169 ring, .99734813 rewired; all low-energy runs including refinement have zero counted slips. Refined E=32 fractions .16444977,.33249107 and E=128 fractions .03387559,.04090841. High-energy counts and drifts are not pointwise convergent over this long chaotic trajectory; only qualitative distinction is reported. Across coupled trajectories max sampled relative energy drift 4.024e-4 (coarse) and 9.434e-5 (fine), max absolute P drift 6.795e-13. All executed conservation and low-energy no-slip assertions passed. Random-phase mean for coupled cases has absolute value at most .01293 (32 draws each, not a statistical significance test). Ring linear spectrum exhibits degeneracies broken by rewiring; low-frequency eigenvalues .738027 (ring), 1.071791 (rewired) before square root. Frequency band coverage is geometry-specific; not a test against zeta spacings or a universal statement about nonlinear spectra. No selected energies from zeta or prime data; the three E values are nondimensional regime controls, not fitted constants.
+
+Reproduction (same executed script):
+
+~~~python
+import numpy as np
+from scipy.fft import rfft,rfftfreq
+import networkx as nx
+N=16
+ring=nx.Graph();ring.add_nodes_from(range(N));ring.add_edges_from((i,(i+d)%N) for i in range(N) for d in [1,2])
+graphs={'ring':ring,'rewired':nx.random_regular_graph(4,N,seed=20261202)}
+
+def setup(G):
+ B=np.zeros((G.number_of_edges(),N))
+ for k,(i,j) in enumerate(G.edges):B[k,i]=1;B[k,j]=-1
+ return B
+
+def potential(B,q):return np.sum(1-np.cos(B@q))
+
+def sample(B,E,seed):
+ rng=np.random.default_rng(seed);q=np.zeros(N);V=0.;accepted=0
+ for k in range(20000):
+  i=rng.integers(N);r=q.copy();r[i]+=rng.uniform(-1,1)*min(1,np.sqrt(E/N)*2);v=potential(B,r)
+  if v<E and np.log(rng.random())<min(0,(N-3)/2*np.log((E-v)/(E-V))):q=r;V=v;accepted+=1
+ p=rng.normal(size=N);p-=p.mean();p*=np.sqrt(2*(E-V)/np.dot(p,p));return q,p,accepted/20000
+
+def run(B,q0,p0,E,dt,coupled=True):
+ q=q0.copy();p=p0.copy();tmax=256.;steps=round(tmax/dt);stride=round(.1/dt);assert abs(stride*dt-.1)<1e-12
+ if not coupled:p*=np.sqrt(2*E/np.dot(p,p))
+ def f(q):return -B.T@np.sin(B@q) if coupled else np.zeros(N)
+ a=f(q);drift=0.;momentum=0.;slips=np.zeros(len(B),dtype=int);last=np.floor((B@q+np.pi)/(2*np.pi));ps=[];qs=[]
+ for k in range(steps+1):
+  if k%stride==0:
+   en=.5*p@p+(potential(B,q) if coupled else 0.)
+   drift=max(drift,abs(en/E-1));momentum=max(momentum,abs(p.sum()));ps.append(p.copy());qs.append(q.copy())
+  if k==steps:break
+  p+=.5*dt*a;q+=dt*p;a=f(q);p+=.5*dt*a
+  now=np.floor((B@q+np.pi)/(2*np.pi));slips+=abs(now-last).astype(int);last=now
+ ps=np.array(ps);qs=np.array(qs);mean=(q-qs[0])/tmax
+ d=B@(q-qs[0]);assert drift<.003 and momentum<1e-9
+ if coupled and E<2:assert slips.sum()==0 and np.max(abs(d))<=2*np.arccos(1-E)+1e-8
+ sig=ps-ps.mean(axis=0);win=np.hanning(len(ps));S=np.abs(rfft(sig*win[:,None],axis=0))**2;w=2*np.pi*rfftfreq(len(ps),.1)
+ eig=np.linalg.eigvalsh(B.T@B);freq=np.sqrt(np.maximum(eig[1:],0));near=np.min(abs(w[:,None]-freq),axis=1)<=2*(w[1]-w[0]);power=S[1:].sum();frac=S[near].sum()/power if power>1e-20 else np.nan
+ ii,jj=np.nonzero(B==1)[1],np.nonzero(B==-1)[1];cross=2*np.sum(sig[:,ii]*sig[:,jj]);diag=np.sum(sig[:,ii]**2+sig[:,jj]**2);coh=cross/diag if diag>1e-20 else np.nan
+ rng=np.random.default_rng(17);A=rfft(sig*win[:,None],axis=0)[1:];den=np.sum(abs(A[:,ii])**2+abs(A[:,jj])**2);rc=[]
+ if den>1e-20:
+  for _ in range(32):
+   C=A*np.exp(1j*rng.uniform(0,2*np.pi,A.shape));rc.append(2*np.real(np.sum(C[:,ii]*C[:,jj].conj()))/den)
+ return [float(np.std(mean)),int(slips.sum()),float(np.max(abs(d))),float(frac),float(coh),float(np.mean(rc)) if rc else np.nan,float(drift),float(momentum)]
+
+if __name__=='__main__':
+ for name,G in graphs.items():
+  assert nx.is_connected(G) and G.number_of_edges()==32
+  B=setup(G);print('graph',name,'diam',nx.diameter(G),'eig',np.linalg.eigvalsh(B.T@B),flush=True)
+  for E in [1.,32.,128.]:
+   for seed in [0,1,2]:
+    q,p,acc=sample(B,E,20261202+seed);print('sample',name,E,seed,acc,potential(B,q),flush=True)
+    print('run',name,E,seed,'coupled',run(B,q,p,E,.025),flush=True)
+    if seed==0:
+     print('refine',name,E,seed,run(B,q,p,E,.0125),flush=True)
+     print('free',name,E,seed,run(B,q,p,E,.025,False),flush=True)
+~~~
+
+### Falsifiable measurement and manager handoff / RESUME HERE
+
+In a calibrated array of frictionless coupled torsional rotors with fixed J,I and no external torque, measure actual lifted angle increments, total relative energy, and both uniform and differential velocity readouts. For E_phys-P_phys^2/(2NI)<2J, edge rate differences must shrink at least as 2 alpha / observation time (physical angular rate units), even while the uniform AC port vanishes and differential ports have spectral power. At matched energy and topology budget, low-amplitude relative spectral peaks should move with the graph Laplacian under rewiring. These are model-specific predictions, not a new physical law. Friction, unequal inertia, externally driven channels, energy preparation, periodic-boundary topology and finite sensitivity must be controlled. The results rule out *this* bounded no-slip collective rotation mechanism as a generator of distinct mean prime-log rates; they do not rule out nonlinear internal spectra in general, all interacting rotor models, or RH-as-physics. No independent arithmetic selection or substantial new physical discovery. No routine user notification. Retire this simple rotor locking route as primary arithmetic generator; retain exact conservation and observable distinctions. Next action: consult manager board for a distinct physical generator; if none, investigate whether local energy-conserving rotor *phase-slip events* admit an autonomous renewal law with a stable nontrivial recurrence spectrum, explicitly distinguishing event durations from count labels, and compare with shuffled-event controls; do not repeat coupling/energy sweeps or assume stationarity. No changes to BOARD, other lane files, old research, physical gates, protected workflows or schedules.
