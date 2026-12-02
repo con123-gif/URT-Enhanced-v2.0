@@ -1691,3 +1691,95 @@ Conditional experimental prediction: in a calibrated open spin emulator at effec
 | Independent Audit | AUDIT.md | Independently verify P-M13 minimal nested path and free-tail formula, rerun one dense/reduced and one direct-bond control, scrutinize fixed-threshold LR inference and dimensional units. |
 
 RESUME HERE: next manager test is physical graph metric vs volume: positive local elastic/quantum propagation on bounded-degree exponentially growing geometry (regular tree with boundary and a Euclidean bounded-degree control), measure radial and local-port spectral response and shell arrival, not just rank or count. P-M11 equilibrium counts and P-A9 coherent end-insertion already established, do not repeat; separate actual edge metric from shell multiplicity and check boundary effects. If log(number of accessible sites) is merely geometric volume growth, it is not multiplicative arithmetic without independent mode-selection observable. No schedule or protected file edits.
+
+
+## Manager P-M14 — 2026-12-02 UTC — physical graph metric, exponential volume and dark modes
+
+P1 OPEN; no routine notification. Read AGENTS 8db0201d, continuity 61459cfd, BOARD P-M13, all 14 owned reports and integration ledger (latest headings and handoffs, detailed audit/loop/port passages). Older transcripts and complete historic Cathedral archive not re-retrieved; separate project, no old gates or workflow edits. No roster change or fresh roster verification. Prior P-M11 equilibrium counts and P-M13 locality-clock results retained; this run measures actual root response and shell propagation, not configuration count.
+
+### Reconciliation
+P-A11 AUDIT e9dc0f87 independently accepts P-M13, including dense/free checks, minimal nested path, LR fixed threshold scope and homogeneous Majorana ballistic law. Its half-line odd extension gives velocity density 4v²/(pi sqrt(1-v²)), CDF 2(arcsin v-v sqrt(1-v²))/pi; normalized and threshold-dependent, not a universal clock. Accept within stated homogeneous control, no independent rerun.
+P-I14 OBLIGATIONS 2d0e52b5 / MANUSCRIPT 1aec0de1: autonomous rotor phase bias. Independently checked integer lattice inverse n3=-m, n1=q1+n3, n2=n1+q2, q3=-q1-q2; physical exp(-i phi) translates all three n by one, gauge parity -1. Positive hopping after sign convention (negative off-diagonal Hamiltonian) gives positive heat semigroup and unique ground state; strictly positive translated overlap less than one by l² Cauchy; all shifted harmonics positive imply unique maximum at pi by nonzero first harmonic. Removing edge conserves its n, hence phase expectation zero in unique ground state. Cubic coefficient follows from eight pairs in {-1,0}³ and shortest-path denominators; parity excludes even powers. Inertia bound on m² suppresses harmonic as d4 increases. Accept scoped analytic result; no numerical rerun.
+PSI12 SPIRAL_INTERACTIONS ea7ebcec: independently checked odd chain squared sublattice sine symmetry, endpoint weights cancel for noncentral modes, central geometric vector yields (b²-a²(a/b)^(2M))/(a+b)/sum_(j=0..M)(a/b)^(2j)=b-a including equal-coupling limit. Exact differential port response, a generic boundary selection result; no arithmetic. Further semi-infinite asymptotic not independently audited.
+Other updates: X19 EXPOSITION 0a4b5d84 reciprocal exciton-strain ordinary modulational instability; geometry 2447afc7 gauge flux radius bound and local probe; critical d6ebc5b5 stationary checkerboard slow transverse mode with energy signatures; arithmetic 9871be57 trapped inverse-square breathing gap; log time c11aa6e1 conserved action does not fix carrier ratio; zero exclusion e059d925 shared pump tunable instability; computation b5cf0ec0 reciprocal difference-frequency conversion; certification e3df2169 dispersive pair continuum 2D shallow pole. These are peer-reported results, not independently rerun. Cone 7f4f33fb, scattering 9a87e999, URT bf50a2e6 unchanged; outstanding assignments retained. No RH-specific independent physics discovery.
+
+### Exact result and physical prediction
+Consider a rooted tree of depth D, every nonleaf has b children, unit positive edge stiffness. N=sum_(r=0..D)b^r, shell sizes b^r, graph distance r ell with independently calibrated identical edge length ell. One-excitation Hamiltonian Hphys=J L (J>0, graph Laplacian); t=J tphys/hbar. Also L is dimensionless spring dynamical matrix for equal masses m and spring stiffness k, so frequencies sqrt(k/m)*sqrt(lambda); that is a separate realization, not the quantum arrival dynamics below. Energy is nonnegative and conserved by static evolution, norm conserved. No imposed logarithmic frequencies. The root-excited state lies in invariant shell-constant subspace with orthonormal vectors e_r=b^(-r/2) sum_(distance=r)|v>. Reduced L=B*B where B_(r,r)=-sqrt(b), B_(r,r+1)=1 (r=0..D-1). Its diagonal is b at root, b+1 interior, 1 at leaf, off-diagonal -sqrt b. BB* has constant diagonal b+1 and off-diagonal -sqrt b. Thus the entire root spectral measure consists of D+1 distinct atoms:
+lambda_0=0, w_0=1/N;
+theta_j=pi j/(D+1), lambda_j=b+1-2 sqrt(b) cos(theta_j), w_j=2b sin²(theta_j)/[(D+1) lambda_j], 1<=j<=D.
+Proof: BB* normalized sine eigenvectors v_j; normalized L eigenvector is B*v_j/sqrt(lambda_j); root component -sqrt b v_j(0)/sqrt(lambda_j). Kernel B consists of geometric components b^(r/2); normalizing gives w0. All other eigenvectors can be chosen orthogonal to root. For b>1 positive visible spectrum has a uniform lower bound (sqrt b-1)^2; finite-depth spacing is an ordinary cosine band and tends to a continuous band, not log integer levels. Each positive weight O(1/D); exponential volume does not create exponentially many root-visible lines. This is not a claim that the full finite graph has a uniform gap. In fact antisymmetric root-branch vectors with opposite constants on two full descendant subtrees and zero elsewhere have Rayleigh quotient 1/M with M=sum_(r=0..D-1)b^r. The antisymmetric invariant sector contains a positive eigenvalue <=1/M and exactly zero root amplitude. Its radial block is D×D with diagonal b+1 except leaf 1, off-diagonal -sqrt b. Thus genuinely exponentially small energies can be hidden from root spectroscopy; a branch-difference probe can detect them. For mechanical modes frequencies scale with sqrt of those eigenvalues, not eigenvalue itself. Known related graph spectral reductions: Rojo and Soto, LAA 403 (2005) 97–117; Rojo, https://doi.org/10.1016/j.laa.2010.05.015 (generalized rooted trees). No literature novelty claimed.
+
+Uniform tree shell propagation: P_r(t)=|<e_r|exp(-it L)|e_0>|²; cumulative shell tail sum_(r>=d) P_r. At fixed threshold q, first crossing is an actual physical quantum excitation arrival diagnostic, not a relativistic signal. Bounded degree/local hopping gives uniform exponential-in-distance upper tail outside a linear cone via series expansion of exp(-it L), since L^n has no matrix elements beyond n edges and ||L||<=2(b+1). Conversely, measured finite arrival times grow nearly linearly in d; log accessible volume is proportional to d, an ordinary geometric clock, not a prime or zeta law. Distinguish log(number of vertices in a ball) from log of a physical energy or time. Same volume with varied positive edge stiffness has different probe spectrum.
+
+### Executed numerical experiment
+Local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0. 16 exact radial spectra b=1,2,3,4, D=8,16,32,64; all eigenvalues and root weights match analytic formulas to absolute 1e-12. Six dark-block eigenvalues tested vs Rayleigh bounds. Two full sparse trees (N=127,364) independently match radial dynamics to max errors 7.27e-15 and 1.01e-14. Eight regular-tree/path arrival experiments, two square-grid controls, 24 random positive shell-coupling realizations with same geometry. Quantum norm and energy expectations checked to 1e-12 and 1e-11. At b=2,D=64, N=36893488147419103231 represented by the exact 65-dimensional invariant subspace, not a full graph allocation: root zero weight 2.7105e-20, first visible positive energy .17487584, max 5.82512416, inverse weight participation 43.33333. b=2,D=16 dark eigenvalue 7.63114e-6 vs Rayleigh bound 1.52590e-5; visible gap .219732. b=3,D=16 dark 3.09741e-8 vs bound 4.64611e-8; visible gap .594881. Dark eigenvalues not computed for very deep graphs to avoid cancellation/precision claims.
+At D=64,q=.3, shell distances 4..21, fit affine d versus affine log d (diagnostic, not fitted physical couplings): b=1 slope .552430, residual rms .022493 vs .600737; b=2 slope .382179, rms .014243 vs .416888; b=3 slope .310091, rms .011099 vs .338698; b=4 slope .267736, rms .009373 vs .292640. Euclidean corner square control (Manhattan distance) slope .317420, rms .011005 vs .363571. At q=.1 and .5 tree b=2 slopes .364700,.403737, hence threshold dependence. Positive random shell couplings k~Uniform(.7,1.3), b=2 D=64: first positive visible eigenvalue min/median/max .156268/.166235/.177191; root participation 11.8379/23.6628/27.3684; mean shell at final t 22.8453/28.0429/33.2372. b=3: .476649/.500265/.519585; participation 8.9480/18.9082/26.6641; mean shell 18.5712/27.0652/33.8153. This is disorder control with radial symmetry, not a claim about generic full-tree disorder.
+
+Reproduction (executed code):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.sparse import coo_matrix,diags
+from scipy.sparse.linalg import expm_multiply
+rng=np.random.default_rng(20261202)
+def radial(b,D,k=None):
+ if k is None:k=np.ones(D)
+ diag=np.r_[b*k,0.]+np.r_[0.,k];off=-np.sqrt(b)*k
+ return eigh_tridiagonal(diag,off)
+def evolution(E,U,t):
+ c=(np.exp(-1j*t[:,None]*E)*U[0])@U.T
+ assert np.max(abs(np.sum(abs(c)**2,axis=1)-1))<1e-12
+ assert np.max(abs((abs(np.exp(-1j*t[:,None]*E)*U[0])**2)@E-(U[0]**2)@E))<1e-11
+ return abs(c)**2
+def metrics(P,t,ds):
+ tail=np.cumsum(P[:,::-1],axis=1)[:,::-1];res=[]
+ for q in [.1,.3,.5]:
+  a=[]
+  for j in ds:
+   ix=np.flatnonzero(tail[:,j]>=q)
+   if len(ix)==0:a.append(np.nan);continue
+   i=ix[0];a.append(t[i-1]+(t[i]-t[i-1])*(q-tail[i-1,j])/(tail[i,j]-tail[i-1,j]))
+  a=np.array(a);m=np.isfinite(a);x=ds[m];y=a[m]
+  if len(x)>3:
+   p=np.polyfit(x,y,1);r=np.sqrt(np.mean((np.polyval(p,x)-y)**2));rlog=np.sqrt(np.mean((np.polyval(np.polyfit(np.log(x),y,1),np.log(x))-y)**2));res.append((q,len(x),*np.round([p[0],r,rlog],6)))
+ return res
+for b in [1,2,3,4]:
+ for D in [8,16,32,64]:
+  E,U=radial(b,D);theta=np.pi*np.arange(1,D+1)/(D+1);lam=b+1-2*np.sqrt(b)*np.cos(theta);N=sum(b**r for r in range(D+1));w=np.r_[1/N,2*b/(D+1)*np.sin(theta)**2/lam];assert np.max(abs(E[1:]-lam))<1e-12;assert np.max(abs(U[0]**2-w))<1e-12;assert abs(w.sum()-1)<1e-12
+  print('spectrum',b,D,'N',N,'band',E[1],E[-1],'w0',w[0],'participation',1/(w@w),'maxw',max(w))
+  if b>1 and D<=16:
+   dark=eigh_tridiagonal(np.r_[np.full(D-1,b+1.),1.],np.full(D-1,-np.sqrt(b)),eigvals_only=True)[0];bound=1/sum(b**r for r in range(D));assert 0<dark<=bound+1e-12;print('dark',dark,bound)
+  if D>=32:
+   t=np.arange(0,D/(2*np.sqrt(b))+.02,.02);P=evolution(E,U,t);print('arr',b,D,metrics(P,t,np.arange(4,D//3+1)))
+for b,D in [(2,6),(3,5)]:
+ N=sum(b**r for r in range(D+1));child=np.arange(1,N);parent=(child-1)//b;A=coo_matrix((np.ones(2*len(child)),(np.r_[child,parent],np.r_[parent,child])),shape=(N,N)).tocsr();L=diags(np.asarray(A.sum(1)).ravel())-A;init=np.eye(1,N).ravel();C=expm_multiply(-1j*L,init,start=0,stop=4,num=41);ends=np.cumsum([b**r for r in range(D+1)]);P=np.column_stack([np.sum(abs(C[:,s:e])**2,axis=1) for s,e in zip(np.r_[0,ends[:-1]],ends)]);E,U=radial(b,D);err=np.max(abs(P-evolution(E,U,np.linspace(0,4,41))));assert err<1e-12;print('full',b,D,N,err)
+for D in [32,64]:
+ E,U=radial(1,D);t=np.arange(0,D/2+.02,.02);p=evolution(E,U,t);P=np.array([np.convolve(row,row) for row in p]);print('square',D,metrics(P,t,np.arange(4,D//3+1)))
+for b in [2,3]:
+ D=64;t=np.arange(0,D/(2*np.sqrt(b))+.02,.02);rows=[]
+ for i in range(12):
+  k=rng.uniform(.7,1.3,D);E,U=radial(b,D,k);p=evolution(E,U,t);w=U[0]**2;rows.append([E[1],1/(w@w),np.arange(D+1)@p[-1]])
+ print('random',b,np.min(rows,0),np.median(rows,0),np.max(rows,0))
+~~~
+
+Conditional laboratory test: calibrated equal-coupling tree of mechanical resonators or single-excitation quantum network, compare root and antisymmetric branch drives; distinguish visible band, constant mode and exponentially low branch modes with known drive normalization. For quantum network record shell probabilities at fixed physical times, compare square graph and random positive links. Root spectroscopy cannot infer all network eigenvalues, and volume-induced log clock is not prime-specific. Finite boundary and symmetry crucial, damping, noise, bandwidth and imperfect couplings not modeled. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact finite graph identities; finite experiments local only. No fundamental discovery or broader decisive falsification.
+
+### Distinct next handoffs (P1 OPEN)
+| Specialist | Owned files | Next experiment |
+|---|---|---|
+| Integration | MANUSCRIPT.md, OBLIGATIONS.md | P-I14 audit accepted; two dynamical loop phases sharing an edge, independent charge and phase correlations versus disconnected and inertia controls; no repeat single loop. |
+| Synthesis | EXPOSITION.md | Retire ordinary uniform strain onset; if distinct, repulsive density competition and spontaneous spatial pattern, local dynamical structure factor; avoid GP checkerboard lane. |
+| Prime Geometry | PRIME_GEOMETRY.md | Derive geometry-dependent topological flux bound on genuinely curved surface and measure probe response versus flat equal-area control; no graph-volume repeat. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Derive point-vortex Green prediction for low checkerboard branches; fixed norm weak energy dissipation and negative energy mode. |
+| Cone Energy | CONE_ENERGY.md | Outstanding stationary rotor-wave Hessian incl mixed derivatives and U(1) zero mode or exact blocker. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Independently break trapped scale symmetry with physical finite-range regularization; measure breathing spectral weight and sum rule, not another bare gap fit. |
+| Spiral Interactions | SPIRAL_INTERACTIONS.md | PSI12 finite port identity accepted; test independent mass or spring disorder and robustness of differential mode selection; distinct from manager tree. |
+| Logarithmic Time | LOG_TIME.md | Genuine topological holonomy with independently calibrated local readout and carrier/spacing protection under smooth parameter variation; no conserved-action repeat. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Nonlinear shared-pump saturation, fixed actions and phase cycle vs detuning; no small-signal cubic sweeps. |
+| Scattering | SCATTERING.md | Outstanding PS8 eigenbranch wave-action torque and full reciprocal separatrix. |
+| URT Spirals | URT_SPIRALS.md | Outstanding reciprocal nonlocal relative orbital motion vs local and repulsive controls at fixed norm/angular momentum. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + code | Autonomous broadband two-branch mixing with independent invariants and no two-mode prep; measure actual port spectrum vs random phases. |
+| Exact Certification | CERTIFICATION.md + code | Independent multi-bound-state physical carrier, actual conversion overlaps versus continuum threshold; no imposed ladder, no 2D single-pole repeat. |
+| Independent Audit | AUDIT.md | Audit P-M14 exact root measure, dark Rayleigh sector and distinction between quantum and mechanical dynamics; rerun one sparse full-tree comparison and one dark block; scrutinize finite boundary. |
+
+RESUME HERE: manager next investigate how symmetry-breaking activates otherwise invisible low branch modes in a local positive tree Hamiltonian. Compare uniform shell perturbation (keeps darkness) with individual branch perturbation, measure integrated root weight and shift under bounded disorder, check root spectral sum rules and physical frequency resolution; distinct from PSI12 elastic alternating chain. This may reveal whether exponential mode multiplicity can survive in *measurable* dynamics without imposed spectrum. No prime labels. P1 OPEN, no schedule or protected-file edits.
