@@ -2845,3 +2845,124 @@ Latest main blobs: MANUSCRIPT 886ca749, OBLIGATIONS 3d43347e, EXPOSITION edaf374
 | Independent Audit | Audit M25 word primitivity, structural trace degeneracies, holonomy averaging and finite marked versus full wave trace limitations; verify PA24 bound and distinguish stationary BVP evidence. |
 
 RESUME HERE: P-M25 separates arithmetic comparison-point enhancement from structural degeneracy and ordinary near-length crowding, but marked path selection is not yet an independently realized wave observable. Next manager experiment: derive a genuine homology-resolved spectral trace observable from a positive-energy hyperbolic wave operator including unmarked primitive classes, repetitions and cusp subtraction, then test finite spectral/time resolution against nonarithmetic matched metrics. If full observable is inaccessible, use explicitly realizable wave network with independently calibrated path weights rather than presenting a selected ray sum as native. No duplicate of pair aperture or compact port lanes. P1 OPEN; no substantial discovery notification; previous evidence, protected workflows, gates and schedules unchanged.
+
+
+## P-M26 — 2026-12-02 20 UTC — full local spectral trace, finite gauge grid, and primitive homology onset
+
+Preflight: AGENTS 8db0201d, BOARD fe81356a (P-M25), all 14 specialist main records plus OBLIGATIONS fetched; selected C32, P-G25, P-I26 and P-Z25 sections read. P-M20 already computed tagged simple lengths; M25 explicitly did NOT establish a full native wave observable. Here replace selected word libraries with a full filtered local spectral density and an exact finite holonomy projection. Sources: standard twisted Selberg transform and orbital coefficient, Booker et al., https://doi.org/10.1112/jlms.12349 section 2.1 eqs (2.1)–(2.5) (their extension by orientation reversal is not used; use oriented conjugacy classes in the torsion-free orientation-preserving group). Derive the orbital integral below to avoid a factor-of-two or scattering endpoint convention ambiguity. Standard hyperbolic collar lemma and classification of simple nonperipheral curves by primitive homology on a once-punctured torus used explicitly. No literature priority asserted. Earlier full discussions and separate specialist notes not exhaustively recovered.
+
+### Native physical observable, not a tagged-ray approximation
+
+Use the same marked complete hyperbolic punctured torus as P-M25, curvature -1/R² and area 2pi R². Static flat line-bundle holonomies theta=(theta_A,theta_B) give character exp(i theta dot h(gamma)), with h the signed abelianization. The commutator cusp has trivial character for ALL theta; the bundle is locally gauge trivial on the cusp. Dimensionless positive self-adjoint magnetic Laplacian D_theta=R² nabla_theta^* nabla_theta, real physical frequencies omega=(c/R)sqrt(lambda). Complex scalar wave energy (||u_t||²+(c/R)²<D_theta u,u>)/2 is conserved for fixed theta. No dynamic flux work modeled. Set even g_C(t)=(1-(t/C)²)^6 for |t|<C and zero otherwise, H_C(r)=integral_R g_C(t) exp(irt)dt; C is a freely chosen dimensionless resolution cutoff, not a material scale. H_C entire, real on real r, decays O((1+|r|)^-6) in fixed strips by integration by parts. Apply spectral filter H_C(sqrt(D_theta-1/4)) (including imaginary r for eigenvalues below 1/4). This is a calibrated spectral postprocessing of the POSITIVE physical wave operator; the shifted operator is not asserted to be the physical positive Hamiltonian. In particular do not omit low modes or confuse r with omega R/c.
+
+Define Q(theta,C) as the spatial integral of the difference of the diagonal kernels of the filtered operator at theta and at 0, using the same cusp truncation and dimensionless area measure. This is an integrated *full local spectral density*: point spectrum AND continuum, not just measured discrete resonances. Equivalently one can use a carefully normalized regularized spectral trace with scattering contribution and threshold correction; no formula omitting those is valid. Here the local-kernel construction avoids their sign and endpoint conventions. On H² the filter kernel k(d) vanishes at distances d>C by finite propagation of the shifted cosine wave or by the Abel inversion below. The quotient kernel is the deck sum with character (choose the sign convention exp(+i theta dot h)); conjugating the convention just replaces h by -h. A point deeper than C/2 in distance from the chosen cusp boundary cannot have a loop of length <=C leaving and returning to that cusp. All remaining lifts are parabolic or identity and their character is 1, so the relative diagonal kernel vanishes there exactly. Thus integrate only a finite spatial region, no uncontrolled divergent trace, and no arbitrary tagged paths. This is an ideal local spectral density measurement on the complete surface with open cusp, not yet an experimental or finite-boundary PDE realization.
+
+For even compact g the standard hyperbolic Abel inversion is
+ k(d)=-1/(sqrt(2)pi) integral_d^C g'(t)/sqrt(cosh t-cosh d) dt.
+Here k>=0 for d>=0. For hyperbolic class gamma=P^j (j>=1, oriented primitive P, primitive dimensionless length l), write L=j l. In Fermi coordinates along its axis, translation gives cosh d=cosh L+(cosh L-1)sinh² y and area cosh y dy dx; x has period l in the centralizer quotient. Integrating k(d) over that cylinder yields exactly l*g(L)/(2 sinh(L/2)). Indeed substitute u=sinh y, then v=cosh d=cosh L+(cosh L-1)u²; the resulting Abel integral is g(L)/sqrt(2) by the forward/inverse Abel identity (inner beta integral pi). Hence Q(theta,C)=sum_{P oriented primitive,j>=1} (exp(i j theta dot h(P))-1) l(P) g_C(j l(P))/(2 sinh(j l(P)/2)). Identity and ALL parabolic terms cancel before unfolding, since theta(cusp)=0. Homologically zero hyperbolic terms cancel too. There are finitely many conjugacy classes of length <=C on a fixed finite-area hyperbolic surface (closed geodesics of bounded length stay in a compact core). No word-length truncation. For nonzero h, exact torus Fourier projection yields
+ Q_h(C)=sum_{P,j: j h(P)=h} l(P) g_C(j l(P))/(2 sinh(j l(P)/2)).
+The orientation convention counts each conjugacy class once; h and -h have identical real coefficient. All terms nonnegative. If h is primitive (gcd(|h_A|,|h_B|)=1), repetitions are automatically absent, but all nonsimple geodesics remain in the formula. A useful independent consequence: this detector cannot hide its earliest orbit in phase cancellation.
+
+Finite gauge sampling is EXACT at fixed C, not an asymptotic angular approximation. Let w_i=asinh(1/sinh(l_i/2)) be the embedded collar half-width for simple A and B. Each geometric crossing of B costs at least 2w_B in length of the geodesic, and algebraic intersection bounds |h_A| by the crossing count (including repeated traversals); likewise |h_B|<=C/(2w_A). Hence Q is a finite two-dimensional Fourier polynomial with |h_A|<=M_A=floor(C/(2w_B)), |h_B|<=M_B=floor(C/(2w_A)). The discrete N by N uniform holonomy grid, N>=2 max(M_A,M_B)+1, extracts every supported coefficient without alias (and gives zero for absent coefficients within the represented band). For outside-band h set coefficient to zero by bound, not by naive DFT. The bound is model-specific; not a universal sample complexity in the presence of noise. For a fixed compact integration region and finite phase grid, local Weyl growth O(K²) for spectral parameter cutoff K and H_C=O(K^-6) imply ideal absolute high-frequency tail O(K^-4), with constants depending on C, region, geometry and filter; no numerical constants or laboratory accuracy claimed.
+
+### Exact primitive onset and geometric discrimination
+
+For a primitive nonzero h on the marked punctured torus, there is a unique oriented simple closed geodesic S_h representing it. It is strictly shorter than any distinct closed geodesic with that homology. Proof: a nonsimple primitive-h geodesic has a transverse self-intersection (a multiple traversal is excluded by primitive h). Resolve its intersections preserving oriented homology, using shorter smooth local reconnections at at least one crossing. This gives disjoint embedded loops with total length strictly smaller. Contractible/peripheral loops have zero homology; remaining disjoint nonperipheral simple loops on a punctured torus are all parallel, with homologies plus/minus a common primitive vector. Their signed sum is h, so that vector is +/-h and at least one such loop is present. Its length is >= l(S_h) after straightening. This contradicts length <= l(S_h) of the original nonsimple geodesic. The same argument allows coincident components after smoothing by small perturbation. Therefore
+ inf {C: Q_h(C)>0} = l(S_h).
+No cancellation, no selected-ray assumption, no need to enumerate all longer orbits; this is an exact onset, not finite noise detectability. For h=(1,0),(0,1),(1,1) the onset lengths are the A,B,AB simple lengths. In the positive complete trace component x=tr A,y=tr B,z=tr AB>2, x²+y²+z²=xyz, l_i=2 acosh(trace_i/2). Triple onset equality forces x=y=z=3 and conversely, identifying the marked symmetric arithmetic comparison metric. This uses independently measured negative curvature and the assumed punctured-torus topology; equality of three spectral onsets does NOT imply arithmetic geometry without these restrictions. Flat hexagonal torus supplies explicit nonarithmetic equal-onset control. The shape is IDENTIFIED, not dynamically selected. Neither prime numbers nor the RH critical line emerges.
+
+At the exact integer-matrix base from M25, all hyperbolic traces are integers in absolute value >=3. Choose C=(2 acosh(3/2)+2 acosh(4/2))/2=2.2793815470440233. For each of the three primitive h, no other length is within C, by strict minimality and integer trace. Thus their full coefficient is EXACTLY the single orbital contribution 0.0004799258993850351 for the specified g. This is tiny; noise and spectral truncation could make the onset unobservable in practice. For a control with onset >= C, exact Q_h(C)=0. For earlier onset the primitive orbit provides a positive lower bound, not necessarily the whole trace; no false claim of numerical enumeration of all hyperbolic modes.
+
+### Executed local certificate
+
+Python/NumPy/SciPy in local container, exit 0. Independent double quadrature of inverse Abel kernel and orbital cylinder integral for l=.7,1.1,L3,2.1, j=1,2,3 and C=2.27938155,3.4,5.5 (36 cases, including exact outside-support zeroes). Max absolute error 2.44249e-15. Twenty geometry calculations: base, three rational M25 geometries, twelve seeded random rational moduli (one duplicate), four power-law twist controls (one duplicates a rational control). All satisfy Markov equation; all nonbase samples split the triple, smallest sampled spread .03009977. At C all twenty require N=3 (9 phase settings); each base coefficient as above, first rational control has exact zero for AB since l_AB=2.28412280>C. Base lengths 1.92484730 all; rational controls (1.83258146,1.76527018,2.28412280), (1.96165851,1.69800061,2.18582036), (1.91102289,1.92267176,1.94112266). Random spreads .53574641 to 1.94563706 (draws not a statistical test). Power twist spreads .74230691,.51885262,.15585136,.46883480. Twenty finite DFT checks on synthetic allowed homology polynomials, max absolute recovery error 6.90145e-16; these test alias algebra only, NOT native orbit data.
+
+Independent complete flat torus spectral control: area 2pi, lattice vectors v1,v2 of equal length b=sqrt(4pi/sqrt(3))=2.693547374177197 at angle 120 degrees. Metric G=V^T V, eigenvalues 4pi²(n+theta/(2pi))^T G^-1(n+theta/(2pi)), standard quadratic wave spectrum with no arithmetic geometry or fitted constants. Poisson summation for the heat spectral filter exp(-t lambda) gives full holonomy coefficient area/(4pi t) exp(-h^T G h/(4t)), so all three primitive sectors have identical exponential length onset/small-t exponent even though curvature is zero. Numerically summed all |n_i|<=12, 16x16 phase grid, t=.3,.5,.8; three coefficients respectively .00394553,.02657993,.06474798, equal in each test, maximum absolute error 1.61036e-16 against infinite-series coefficient (alias/truncation negligible at these inputs, not a uniform error bound). Heat control is not the same compact filter, but has independently known full spectrum and the same triple shortest-length coincidence. No hyperbolic PDE eigenvalue solve or measured scattering data; all hyperbolic predictions use analytic full trace identity, verified orbit integrals and exact geometry, not independent full hyperbolic spectral reconstruction.
+
+Reproduction (executed operations; output labels shortened):
+~~~python
+import numpy as np, math
+from fractions import Fraction as F
+from scipy.integrate import quad
+L=lambda x:2*math.acosh(float(x)/2)
+L3,L4=L(3),L(4); cut=(L3+L4)/2
+m=6
+def g(t,C):return max(0.,1-(t/C)**2)**m
+def ker(d,C):
+ if d>=C:return 0.
+ cd=math.cosh(d); vmax=math.sqrt(max(0.,math.cosh(C)-cd))
+ def q(v):
+  t=math.acosh(cd+v*v)
+  return (t/math.sinh(t) if t else 1.)*max(0.,1-(t/C)**2)**(m-1)
+ return math.sqrt(2)/math.pi*2*m/C**2*quad(q,0,vmax,epsabs=1e-12,epsrel=1e-12)[0]
+def orbit(l,k,C):
+ a=k*l
+ if a>=C:return 0.,0.
+ b=math.cosh(a)-1
+ ymax=math.sqrt((math.cosh(C)-math.cosh(a))/b)
+ actual=2*l*quad(lambda y:ker(math.acosh(math.cosh(a)+b*y*y),C),0,ymax,epsabs=1e-11,epsrel=1e-10)[0]
+ return actual,l/(2*math.sinh(a/2))*g(a,C)
+errs=[]
+for l in [.7,1.1,L3,2.1]:
+ for k in [1,2,3]:
+  for C in [cut,3.4,5.5]:
+   a,b=orbit(l,k,C);errs.append(abs(a-b));assert abs(a-b)<1e-10
+print(len(errs),max(errs),cut,orbit(L3,1,cut)[1])
+def triples(l,q):
+ C=(l*l+1)/(l*l-1)
+ return l+1/l,C*(q+1/q),C*(l*q+1/(l*q))
+def grid(ls,C):
+ wa,wb=(math.asinh(1/math.sinh(x/2)) for x in ls[:2])
+ return 2*max(math.floor(C/(2*wb)),math.floor(C/(2*wa)))+1
+r=np.random.default_rng(20261202)
+sets=[('base',(F(3),)*3)]+[(str((a,b)),triples(a,b)) for a,b in [(F(5,2),F(4,5)),(F(8,3),F(3,4)),(F(13,5),F(5,8))]]
+for i in range(12):
+ a=F(int(r.integers(20,36)),10);b=F(int(r.integers(5,16)),10);sets.append(('random'+str(i),triples(a,b)))
+for p in [.5,1,2,3]: sets.append(('power'+str(p),triples(2.5,.8**p)))
+for name,(x,y,z) in sets:
+ assert abs(x*x+y*y+z*z-x*y*z)<1e-10
+ ls=np.array([L(a) for a in (x,y,z)]);n=grid(ls,cut)
+ if name=='base':assert np.ptp(ls)<1e-14
+ else:assert np.ptp(ls)>1e-4
+ print(name,ls,np.ptp(ls),n,list(ls>=cut))
+maxerr=0.
+for _,ts in sets:
+ ls=[L(x) for x in ts]; C=cut; N=grid(ls,C);wa,wb=(math.asinh(1/math.sinh(x/2)) for x in ls[:2])
+ h=np.array([(i,j) for i in range(-math.floor(C/(2*wb)),math.floor(C/(2*wb))+1) for j in range(-math.floor(C/(2*wa)),math.floor(C/(2*wa))+1)])
+ if N==1: continue
+ a=r.random(len(h)); th=2*np.pi*np.arange(N)/N; pts=np.array([(x,y) for x in th for y in th]); P=np.exp(1j*pts@h.T); q=P.conj().T@(P@a)/len(pts);maxerr=max(maxerr,np.max(abs(q-a)))
+assert maxerr<1e-12
+print('DFT',maxerr)
+A=2*np.pi; b=math.sqrt(2*A/math.sqrt(3));V=b*np.array([[1,-.5],[0,math.sqrt(3)/2]])
+G=V.T@V; Gi=np.linalg.inv(G); N=16; modes=np.array([(i,j) for i in range(-12,13) for j in range(-12,13)])
+pts=np.array([(i/N,j/N) for i in range(N) for j in range(N)]); hset=np.array([[1,0],[0,1],[1,1]])
+for t in [.3,.5,.8]:
+ p=modes[None,:,:]+pts[:,None,:];ev=4*np.pi**2*np.einsum('...i,ij,...j->...',p,Gi,p);Z=np.exp(-t*ev).sum(axis=1);coeff=(np.exp(-2j*np.pi*pts@hset.T).T@Z)/len(pts)
+ expected=A/(4*np.pi*t)*np.exp(-np.einsum('...i,ij,...j->...',hset,G,hset)/(4*t));err=max(abs(coeff-expected));assert err<1e-13
+ print('flat',t,coeff.real,err,b)
+~~~
+
+Physical discriminator: with independently calibrated curvature and marked topology, static gauge-phase scan of the relative filtered local spectral density can recover the three primitive simple lengths without path tagging, with finite exact phase grid per compact cutoff. The exact symmetric point is distinguishable from the specified perturbed metrics in the ideal full observable. This does NOT generate arithmetic geometry autonomously; a nonarithmetic flat control also produces triple shortest-loop equality. The high-frequency and continuum measurements remain expensive/unsolved experimentally. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identities and controlled predictions; P1 OPEN. No substantial fundamental discovery notification.
+
+### Manager review and distinct next assignments
+
+Main blobs MANUSCRIPT eab92fce, OBLIGATIONS 320f76d7, EXPOSITION 87429947, PRIME_GEOMETRY fe767569, CRITICAL_THRESHOLD 6dc0b4c5, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM 0356325f, SPIRAL_INTERACTIONS 8fe46437, LOG_TIME 161a7293, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 3df578aa, AUDIT e667c91f. Unchanged blobs are not evidence of fresh work. Separate notes and numeric replays not exhaustively fetched/run. Scoped manager audits this cycle: C32 Bessel norm identity follows directly by differentiating and integrating using decay and root; normalized u'(1)=sqrt(2)k, O(k²) local ODE dependence then yields fixed-support strengths; accepted in hard-core model, not real-time drive or continuum. P-G25 GP local flux follows chain rule and Re(conj psi_t i psi_t)=0, Helmholtz decomposition and residual R give exact energy bookkeeping but no sound calorimetry; accepted, simulations not independently rerun. P-Z25 square-completed positive H and receiver energy exchange follow differentiation and self-adjointness, accepted for chosen reduced model only; not full PDE or universal edge saturation. P-I26 conditional Poisson estimator variance and binary affinity bound checked algebraically; exact pair aperture asymptotic still depends on earlier unreviewed P-I24 kernel, so do not promote as native detection. PCT25 correctly discards unstable numerical runs, no plateau accepted. AS30 memory test inconclusive, no mixing claim. Other main results retain previous status.
+
+| Specialist | Next distinct task (existing ownership unchanged) |
+|---|---|
+| Integration | Retire tagged aperture counts as selector; independent audit of native LDOS measurement feasibility: estimate finite spectral cutoff error using actual finite region Weyl bounds or calibrated known-spectrum apparatus, not manager homology projection or compact scattering port. |
+| Synthesis | Explain distinction between dynamic selection, geometric identification and detector-dependent visibility. No new generic reservoir sweep; if testing, quantify concrete experimentally resolvable onset bias under measurement noise using known-spectrum control, not integration's cutoff bound. |
+| Prime Geometry | Calibrate independently translating GP dipoles and exterior energy flux; exact energy bookkeeping accepted, no point-product radiative inference. |
+| Critical Threshold | Resolve pump/sink discrete energy budget with dealiased solver; require converged stationarity with two seeds/windows before any scale search. |
+| Cone Energy | Rotor observable frequency ratios/selection rules invariant under inertia changes, not gap sweep or global harmonics; derive necessary protected symmetry first. |
+| Arithmetic Spectrum | Retire Toda mixing sweep; independently specified local acoustic impedance with conserved flux and actual temporal spectrum, compare continuum scaling; not log-time clock or compact port. |
+| Spiral Interactions | Dynamically generated scale coordinate with measured scale flux, not imposed geometric mode index or compact angular labels. |
+| Logarithmic Time | Local charge versus visibility with changed dimension/overlap, audit L31; no imposed clock or acoustic impedance duplicate. |
+| Zero Exclusion | Retire reduced wall edge selector; investigate native frequency degeneracy with reciprocal local energy exchange only if an independently defined symmetry-breaking mechanism and discriminator exists. |
+| Scattering | Independently computed frozen metric eigenbranch and adiabatic rotor torque versus full reciprocal dynamics, fixed calibration; no generic phase locking sweep or manager full trace. |
+| URT Spirals | Reciprocal nonlocal optical radius and relative rotation, local/repulsive controls, no prescribed pitch. |
+| Spiral Computation | Autonomous broadband branch mixing at fixed invariants, no two-mode tuning or static dispersion sweep. |
+| Exact Certification | C32 fixed-support strength scope accepted, inverse-square selector retired. Test noncompact symmetry with independently calibrated transition weights only if coupling-independent ratio derived; no repeat of inverse-square or acoustic impedance. |
+| Independent Audit | Audit M26 relative kernel support/cusp cancellation, collar intersection sampling, primitive shortest proof and orientation normalization; audit C32 and pending M25 separately; no replicate numerical sweep without specific issue. |
+
+RESUME HERE: the full ideal wave spectral observable resolves simple geometric onsets without tagged paths, but geometry identification does not explain why nature would choose the symmetric arithmetic shape. Next manager task: test whether an independently specified *local reciprocal gauge-field stress or conserved flux* selects equality of the three primitive onsets in a marked hyperbolic metric under perturbations, with nonarithmetic controls and exact energy accounting; do not simply impose equality, reuse retired scalar thermal/winding balance, or duplicate compact rotor lane. If no independent geometry dynamics is defensible, pivot to a specific measurable obstruction in a causal wave realization of the complete-surface observable, not another abstract RH equivalent. P1 OPEN. No changes to old archive, gates, protected workflows, schedules or specialist files.
