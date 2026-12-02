@@ -1950,3 +1950,152 @@ tail from any finitely prepared extended realization.
 after a long mode reaches order one, using energy-matched flat and
 positive-curvature controls.  Do not interpret the pre-saturation rate tail
 as a stationary critical law.
+
+## L20. Nonlinear cusp instability is coherent or radiative, not a stationary clock spectrum
+
+L19 proved the finite-wavelength instability of the homogeneous cusp clock.
+This run followed that instability beyond unit amplitude and audited where
+the conserved stress-energy goes.  A standing mode makes a large reversible
+excursion; a localized perturbation becomes an outgoing pulse.  Neither
+produces a stationary discrete clock hierarchy.
+
+### Regular constant-curvature coordinates
+
+The exponential-cusp target in L18 is the hyperbolic plane.  By a target
+isometry, the same constant-curvature dynamics can be written without the
+cusp coordinate singularity as
+\[
+ds^2=dy^2+F(y)^2d\vartheta^2,
+\qquad
+F(y)=\begin{cases}
+\cosh y,&K=-1,\\
+1,&K=0,\\
+\cos y,&K=+1.
+\end{cases}
+\tag{L100}
+\]
+The common background \(y=0,\vartheta=at\) is a target geodesic.  The full
+field equations are
+\[
+\begin{aligned}
+y_{tt}-y_{xx}&=FF'(\vartheta_t^2-\vartheta_x^2),\\
+\partial_t(F^2\vartheta_t)&-\partial_x(F^2\vartheta_x)=0,
+\end{aligned}
+\tag{L101}
+\]
+with positive density and flux
+\[
+\mathcal E=\frac12\left[y_t^2+y_x^2
++F^2(\vartheta_t^2+\vartheta_x^2)\right],
+\qquad
+\mathcal S=-y_ty_x-F^2\vartheta_t\vartheta_x.
+\tag{L102}
+\]
+The normal linearization of (L101) is exactly the L19 dispersion
+\(\omega^2=k^2+Ka^2\).
+
+### Standing-mode nonlinear excursion
+
+The reproducible certificate is `log_time_cusp_nonlinear_saturation.py`.
+It was executed locally on 2 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_cusp_nonlinear_saturation.py
+    exit 0
+
+The periodic runs used \(L=4\pi\), \(a=1\), a \(k=1/2\) normal mode of
+initial amplitude 0.01, and no forcing or damping.  Hyperbolic resolutions
+128 and 256 were evolved through \(t=24\); flat and spherical targets used
+the identical profile and background speed.
+
+The early hyperbolic growth rate was 0.8656927254, within
+\(3.84\times10^{-4}\) relative of the exact
+\(\sqrt{3}/2=0.8660254038\).  Nonlinearity did not form a steady saturated
+state.  Instead the normal RMS displacement reached 2.324318799 at
+\(t=8.35\), while as much as 76.9801% of total energy was in gradients and
+the clock-kinetic fraction fell to 15.4342%.  By \(t=24\), the displacement
+had returned to \(1.91269\times10^{-4}\), the clock-kinetic fraction was
+0.9999999861, and the gradient fraction was
+\(4.88\times10^{-9}\).
+
+The motion remained highly coherent: the fundamental spatial mode fraction
+never fell below 0.987295.  Thus the large excursion was not a broadband
+cascade or a discrete collection of new internal frequencies.  The flat and
+positive-curvature controls never amplified beyond their initial amplitude.
+The two hyperbolic resolutions agreed in peak displacement to
+\(1.62\times10^{-12}\) and peak gradient fraction to
+\(6.16\times10^{-13}\).  Relative energy drift was
+\(2.69\times10^{-13}\) at 256 points; relative shift-charge drift was
+\(2.05\times10^{-13}\).
+
+### Localized-packet flux audit
+
+A second control used a zero-mean Mexican-hat normal packet of width 3 on a
+periodic interval of length 40, with detectors at \(x=\pm10\), 256 points,
+and final time 18 before boundary wraparound.  Initial total energies for
+hyperbolic, flat and spherical targets were 20.00025479, 20.00005539 and
+19.99985599, respectively; all total energies are positive and differ from
+the common background only at the \(10^{-5}\) relative level.
+
+The hyperbolic packet reached normal coordinate 3.40746 while propagating
+outward.  By \(t=18\), detector flux accounted for 0.993513 of its initial
+core excess energy, leaving core excess \(1.80\times10^{-6}\).  The local
+continuity check
+\[
+\Delta E_{|x|<10}+\int_0^{18}
+\big(\mathcal S(10,t)-\mathcal S(-10,t)\big)dt=0
+\tag{L103}
+\]
+closed to \(7.44\times10^{-9}\) of initial total energy; total-energy drift
+was \(8.02\times10^{-11}\).  The flat packet also radiated outward, but its
+normal coordinate never exceeded 0.01.  The spherical control remained
+bounded as well.  Therefore negative curvature amplifies target-space
+excursion, while local conservation transports the finite perturbation
+energy away rather than trapping it as a clock oscillator.
+
+### Failed diagnostic and correction
+
+The first growth fit selected every time at which amplitude was below 0.04.
+Because the nonlinear hyperbolic excursion later returned through that
+amplitude, the fit mixed growth and decay and falsely returned 0.0149 instead
+of 0.866.  Restricting the fit to the independently chosen early interval
+\(0.2\le t\le2.5\) recovered the predicted rate.  The first run also stopped
+at \(t=16\), before the near-return was quantitatively clear; extending to
+\(t=24\) established the reversible standing-mode result.  Both failed
+diagnostics are recorded rather than discarded.
+
+### Physical prediction and limitations
+
+In a realized negative-curvature two-field medium, a prepared standing mode
+below \(k_c\) should show a large reversible transfer between clock kinetic
+and gradient energy, whereas a localized perturbation should generate an
+amplified target-space pulse whose stress-energy exits at the characteristic
+wave speed.  Flat and positive-curvature media at the same background speed
+should show neither amplification.  Simultaneous field displacement,
+gradient energy and detector flux distinguish the effect from damping or a
+stationary resonator.
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (nonlinear fate):**
+within the undamped classical constant-curvature sigma model, the L19
+instability does not settle into a stationary critical clock distribution or
+generate a discrete spectrum.  Symmetric standing preparation is coherent
+and nearly reversible; localized preparation is radiative.
+
+The calculation is finite-domain and finite-time.  It does not prove exact
+recurrence, asymptotic scattering, nonlinear stability for arbitrary data,
+or robustness under damping, disorder, quantization or thermal preparation.
+The spherical localized excess energy is signed relative to the rotating
+background and is not compared as a positive perturbation norm.  No material
+realization, arithmetic selection, golden mode, zeta spectrum, critical-line
+law, or RH result follows.
+
+## Updated result and remaining obstruction
+
+**Result:** the autonomous cusp clock supplies a real logarithmic waiting
+mechanism and a real instability signature, but its nonlinear spatial fate
+is coherent return or outgoing radiation—not a stationary spectral law.
+
+**RESUME HERE:** retire the undamped cusp clock as a source of discrete
+arithmetic modes.  Reopen only if an independently derived damping,
+boundary, or quantization mechanism produces observable stationary
+transitions while preserving the stress-energy and curvature predictions;
+otherwise move to a different physical generator.
