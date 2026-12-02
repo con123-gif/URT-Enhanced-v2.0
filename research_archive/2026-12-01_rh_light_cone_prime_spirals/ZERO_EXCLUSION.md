@@ -2472,3 +2472,90 @@ if __name__=='__main__':
 ~~~
 
 Falsifiable physical protocol: compare two calibrated scalar-wave media with bistable and periodic on-site potentials respectively, equal linear mass gap and wave speed, prepare stable domain walls by boundary vacuum choice, inject matched incident envelopes. Measure incident/transmitted/reflected energy and stress, interface momentum and rest mass separately, and track force until after pulse departure. Signed stress budget above predicts a pulling recoil when the conversion criterion holds. Test nonlinear harmonic spectra independently, using finite-amplitude dispersion calibration and absorbing ends; avoid interpreting displacement as terminal momentum. Hardware lattice discreteness, imperfect integrability, damping, finite pinning and frequency shifts can alter signs. No actual hardware measurement, no RH implication. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped conservation identity and numerical observations (not a mathematical theorem of finite-amplitude force sign); P1 OPEN. No user notification: established physical phenomenon and model-specific control, not a new fundamental law. Manager audit requested. RESUME HERE: if assigned, independently vary nonlinear local potential at fixed vacuum gap and measure how pulling changes; otherwise retire this replication and seek a genuinely new geometry-sensitive outgoing transport mechanism. Preserve old records and schedules.
+
+
+## P-Z23 — 2026-12-02 UTC — colliding native wall waves: angle-controlled radiation and opposite threshold exponents
+
+Preflight: root AGENTS 8db0201d, continuity 61459cf, protocol ca67d897, research state c5e6349 (opening current entries), board P-M23, own P-Z22 b01329d read. Manager requests geometry-sensitive outgoing energy flux at fixed vacuum gap, not another longitudinal incident-pulse replication. Prior P-Z22 tested bulk waves striking a wall; here independently derived massless wall-position waves collide along a self-generated interface and generate bulk radiation. No zeta, prime or golden input. Earlier full conversations not recovered beyond user-provided context and prior record. Related established framework: Blanco-Pillado et al., Effective actions for domain wall dynamics, Phys Rev D 111 056007 (2025), https://doi.org/10.1103/PhysRevD.111.056007 ; no literature priority claimed.
+
+**Exact dynamics and leading collision.** Scalar Hamiltonian density (u_t²+|grad u|²)/2+V(u) in 3 spatial dimensions, normal coordinate x and tangential coordinate y in R². Use same V4 and VSG as P-Z22, both with m=2 bulk mass gap; static U4=tanh x, USG=4 atan(exp(2x))/pi-1. Both linear normal operators L=-d²/dx²+V''(U) reflectionless, stable (factorization by positive U'). For any smooth f of a single null coordinate t-e dot y, |e|=1, u=U(x-f) is an EXACT nonlinear solution: residual of u_tt-Delta u+V'(u) is U''(f_t²-|grad_y f|²)-U'(f_tt-Delta_y f), both terms vanish. This includes arbitrary co-directional multi-frequency profiles, not just infinitesimal linear modes. Finite energy per bounded area, or localized packets with appropriate transverse boundary idealization; infinite plane waves are not globally finite energy. 
+
+Take two independent linear wall waves f=a cos(k dot y-k t)+b cos(l dot y-l t), k=|k|,l=|l|, angle theta; a,b small normal displacements. Expanding around U(x-f), the second-order correction chi satisfies (d_t²-Delta_y+L)chi=-U''(f_t²-|grad_y f|²). Put d=k l(1-cos theta), S=2d, Omega=k+l, K=k_vector+l_vector. The sum-frequency forcing is C U'' cos(K dot y-Omega t), C=ab d, with invariant S=Omega²-|K|². Difference-frequency forcing has opposite coefficient and invariant -S, hence no propagating bulk channel. U'' odd, orthogonal to the translation zero mode U', so no translational pole from this forcing. The sum-frequency outgoing normal profile satisfies (L-S)w=U'', physical correction C Re(w exp(i K dot y-i Omega t)). If 0<S<4 and away from bound poles there is no leading radiation; for phi4 S=3 is the internal odd shape resonance, requiring a separate nonsteady treatment. S>4 opens two propagating normal channels with q=sqrt(S-4). This criterion depends on the angle, frequencies and bulk gap, not total wall-wave energy alone. Exactly theta=0 no collision source at any amplitude for co-directional null profiles. In physical units with x=x0 X, t=x0 T/c, frequencies scale c/x0, wave numbers 1/x0; physical threshold is Omega_phys²-c² |K_phys|²> (2c/x0)². Multiply dimensionless flux by the energy-density unit times c. Hamiltonian conservation follows from e_t+div(-u_t grad u)=0. Outgoing normal flux is positive on the right and negative on the left; the sum of outward powers is positive. In this prescribed leading-order collision the wall waves supply the power; in autonomous evolution their backreaction must account for this loss, and cannot sustain it indefinitely without energy supply.
+
+**Independent exact radiation formula and threshold contrast.** Right Jost solution f_+(x,q) tends to exp(iqx); left f_-(x,q)=f_+(-x,q). The two explicit reflectionless solutions are
+ f4=exp(iqx)*(-q²-3iq tanh x+3 tanh² x-1)/((iq-2)(iq-1)),
+ fSG=exp(iqx)*(iq-2 tanh(2x))/(iq-2).
+These follow by successive Darboux factors (d/dx-j tanh x), or (d/dx-2 tanh(2x)) for SG. Transmission magnitude one implies |Wronskian(f_-,f_+)|=2q. Thus outgoing amplitude magnitude on each side is |I(q)|/(2q), I=int_R f_-(x,q) U''(x) dx, by outgoing Green function; odd forcing and even L give equal outgoing magnitudes. Time average of -u_t u_x gives outward power per wall area on both sides
+ P=C² Omega |I(q)|²/(4q).
+No arbitrary zeta amplitudes, and no asserted finite-amplitude scattering solution. At fixed Omega and q down to zero, the two models behave differently despite equal gap and linear transmission magnitude:
+ SG: f_- at q=0=-tanh(2x) (sign convention immaterial for power), U''=-(8/pi)sech(2x)tanh(2x), so I(0)=(8/pi)int sech(2x)tanh²(2x)dx=2. Hence P/C² ~ Omega/q.
+ phi4: f_- at q=0=(3tanh²x-1)/2 even, so I(0)=0. Derivative's odd part is i[3 tanh x-x(3tanh²x-1)]/2. Integrals against U'' are -4/3 for tanh x and -2 for x(3tanh²x-1) (substitute t=tanh x and integrate by parts with primitive (t²-1)(3t²+1)/4 of t(3t²-1)). Therefore I'(0)=-i and P/C² ~ Omega q/4. The remaining even part integrates to zero. Exponential U'' permits termwise differentiation near zero. The SG divergent response is a nonuniform weak-source coefficient, NOT infinite physical emitted energy; finite observation time, nonlinear backreaction and perturbation validity constrain the limit. Take a,b to zero first at fixed q>0, away from resonance. A stable self-generated interface, gap, and reflectionless linear dynamics fix the kinematic opening but do not fix even the SIGN of the power-law exponent of its radiation coefficient. This is a scoped obstruction to a universal critical-response exponent, not a falsification of the general RH-as-physics hypothesis. No arithmetic spectrum discovered.
+
+**Executed numerical experiment** Python NumPy/SciPy sandbox, not CI or laboratory. Solve finite-difference outgoing boundary problem with exact discrete lead dispersion (uniform tails truncated at |x|=22); compare independent continuum Jost quadrature. 48 nonzero-angle cases (24 per material; nine fixed angle choices including zero, four geometrically scaled wave numbers, twelve seeded uniform random wavevector/angle triples, with two exact zero-angle controls excluded from numerical count), two mesh resolutions .025,.0125. Max relative fine versus analytic error .0015667951702043007, max source-work versus outward flux discrepancy normalized by max(1e-9, analytic power, coarse power) 7.093310298388329e-14. All subthreshold cases zero propagating flux. For k=l=1.6, angle 1.4 gives S=4.249768228, normalized P/C²= .277896505 (phi4), 5.853636972 (SG); angle pi gives S=10.24 and .017013605,.249317066 respectively. Additional ten near-edge cases at q=.4,.2,.1,.05,.025, Omega=3.2, dx=.00625. At q=.025 continuum normalized asymptotic ratios P/(C² Omega q/4)=.9990179001271144 and P/(C² Omega/q)=.9997707574220295; finite difference .9990048868462078 and .999773762222529. Max relative fine versus continuum near-edge discrepancy 1.446771e-5. No fitted exponents. No full nonlinear time evolution, no independent laboratory observation. Finite-grid agreement tests the second-order transfer calculation, not nonlinear scattering existence or uniform approximation at the edge.
+
+Reproduction (compact version of executed script, preserving inputs and assertions):
+~~~python
+import numpy as np
+from scipy.linalg import solve_banded
+from scipy.integrate import quad
+def data(x,model):
+    if model=='phi4':
+        t=np.tanh(x);s=1-t*t
+        return 4-6*s,-2*t*s
+    t=np.tanh(2*x);s=1/np.cosh(2*x)
+    return 4-8*s*s,-8/np.pi*s*t
+def jost(x,q,model):
+    if model=='phi4':
+        t=np.tanh(x)
+        f=(-q*q-3j*q*t+3*t*t-1)/((1j*q-2)*(1j*q-1))
+    else:f=(1j*q-2*np.tanh(2*x))/(1j*q-2)
+    return np.exp(1j*q*x)*f
+def analytic(S,omega,model):
+    if S<=4:return 0.
+    q=np.sqrt(S-4)
+    f=lambda x:jost(-x,q,model)*data(x,model)[1]
+    ov=quad(lambda x:f(x).real,-25,25,epsabs=1e-11)[0]+1j*quad(lambda x:f(x).imag,-25,25,epsabs=1e-11)[0]
+    return omega*abs(ov)**2/(4*q)
+def solve(S,omega,model,dx=.025,L=22):
+    n=round(2*L/dx)+1;x=np.linspace(-L,L,n);dx=x[1]-x[0]
+    V,f=data(x,model)
+    if S>4:
+        k=2*np.arcsin(dx*np.sqrt(S-4)/2)/dx;r=np.exp(1j*k*dx)
+    else:r=np.exp(-2*np.arcsinh(dx*np.sqrt(4-S)/2))
+    M=np.zeros((3,n),complex);M[0,1:]=M[2,:-1]=-1/dx**2
+    M[1]=2/dx**2+V-S;M[1,0]-=r/dx**2;M[1,-1]-=r/dx**2
+    u=solve_banded((1,1),M,f)
+    P=omega*.5*(r.imag/dx)*(abs(u[0])**2+abs(u[-1])**2)
+    work=omega*.5*np.imag(np.vdot(f,u))*dx
+    return P,work,np.max(abs(u))
+rng=np.random.default_rng(20261202)
+cases=[(1.6,1.6,t) for t in [0,.4,.8,1.,1.2,1.4,1.6,2.,np.pi]]
+cases += [(k,1.8,2.2) for k in [.6,1.,1.8,3.24]]
+cases += [(float(rng.uniform(.7,2.5)),float(rng.uniform(.7,2.5)),float(rng.uniform(.2,np.pi))) for i in range(12)]
+err=bal=cnt=0
+for model in ['phi4','sg']:
+    for k,l,theta in cases:
+        S=2*k*l*(1-np.cos(theta));omega=k+l
+        if S<1e-10:continue
+        p,w,u=solve(S,omega,model);a=analytic(S,omega,model)
+        fine,wf,uf=solve(S,omega,model,.0125)
+        scale=max(1e-9,abs(a),abs(p));err=max(err,abs(fine-a)/scale)
+        bal=max(bal,abs(w-p)/scale,abs(wf-fine)/scale);cnt+=1
+        assert abs(w-p)<1e-8*max(1,abs(p))
+        assert abs(fine-a)<.004*scale
+        if S<4:assert p==0
+        print(model,k,l,theta,S,p,a,fine,u)
+print(cnt,err,bal)
+for q in [.4,.2,.1,.05,.025]:
+    S=4+q*q;om=3.2
+    for m in ['phi4','sg']:
+        a=analytic(S,om,m);n,w,_=solve(S,om,m,.00625)
+        scale=om*q/4 if m=='phi4' else om/q
+        print(q,m,a/scale,n/scale,abs(n/a-1))
+        assert abs(n/a-1)<.004
+        if q==.025:assert abs(a/scale-1)<.002
+~~~
+
+Physical discriminator: prepare planar stable wall in calibrated scalar-wave medium, excite two small wall-position waves at independently measured tangential wave numbers and relative angle, measure bulk emission at sum/difference frequencies, normal momentum and flux; scan angle at fixed frequencies with two materials sharing gap and wave speed. Normalize by ab k l(1-cos theta) squared and by Omega. Co-directional waveform is exact continuum no-radiation control; random directions and scaled frequencies are additional kinematic controls. Verify weak amplitude scaling by reducing both amplitudes, and energy balance including loss of tangential modes, with finite packets or absorbing outer boundaries. Resolving near-edge flux needs long observation, adequate spatial extent, and increasingly small displacement; lattice anisotropy, loss and deviations from Lorentz dispersion modify threshold. No apparatus execution. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact null-wave solution, scoped leading transfer and numerical receipt; P1 OPEN. Manager audit requested (especially edge normalization and order of limits). No user notification, no old files, gates, workflows or schedules modified.
+
+RESUME HERE: if manager continues this mechanism, test finite packets and backreaction with independent energy budget and compare edge rounding between the two materials; do not infer a universal exponent from the kinematic threshold. Otherwise retire this as a model-specific discriminator and seek an independent interaction mechanism.
