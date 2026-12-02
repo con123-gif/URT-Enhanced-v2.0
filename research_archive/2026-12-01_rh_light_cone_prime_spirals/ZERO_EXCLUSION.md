@@ -2303,3 +2303,88 @@ if __name__=='__main__':
 **Falsifiable physical measurement.** Independently calibrate B and port spectral density with weak linear drive, calibrate dark orbit frequency and amplitude, then prepare unforced orbit and seed symmetric bound oscillation. Sweep omega across B/2 without changing carrier profile; measure exponential early bound amplitude and outgoing idler at 2 omega-B. Gain coefficient predicted by independently measured negative-frequency response and quartic amplitude law. Repeat with odd-force linear control beta=0 and matched uniform/power/random profiles. Require leads sufficiently long or well matched, loss smaller than predicted rate, observation before depletion, and avoid band edges or direct localized parametric degeneracies. The very small gain at low amplitudes constrains laboratory feasibility. Positive energy and exact dark symmetry are insufficient for universal stability. This is a scoped parametric mechanism, not a fundamental arithmetic discovery or decisive general falsification; no user-facing notification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped derivation and finite computation, independent audit requested of outgoing sheet, sign, sideband complement and reconstruction. No protected edits or schedule changes.
 
 RESUME HERE: P-Z19 closed-chain direct tongue and P-Z20 outgoing idler instability are different effects; P-Z18 driven asymmetric branch is not either. Manager can review this result before retiring the dark-resonator family. Remaining physical question, if specifically requested, is self-selected nonlinear saturation/geometry, not more repetitions of Floquet sweeps. Prefer independent nonadditive geometry once manager assigns. P1 OPEN.
+
+
+## P-Z21 — 2026-12-02 UTC — signed outgoing flux audit and exact pump energy budget; retire dark Floquet sweeps
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, Cathedral state/protocol/log opening sections and manager P-M21 handoff read. Own P-Z20 blob 45eb0984, commit f4de4c2ff4814929581a971a5ddaf6819568b965. P-M21 requests sheet and signed flux audit, no repetitive Floquet sweep. Full older transcripts not recovered. This is a direct independent real-frequency bond-power calculation and exact nonlinear energy partition, not a new Floquet pole scan. Previous records unchanged, no arithmetic frequencies used.
+
+**Sheet audit.** P-Z20's temporal convention exp(i z t) makes Im z<0 growth. For a unit lead, z=2 sin(k/2) near real signed band frequency nu, r=exp(-ik). dk/dz=1/sqrt(1-z²/4)>0 at real interior frequencies. Thus log|r|=Im k<0 when Im z<0, as required for the growing finite-energy outgoing mode. For Im z>0 the analytic outgoing continuation has |r|>1 in a propagating channel; a decaying pole is a resonance and not an l² decaying eigenmode. F(nu)=v^T(D0-(nu-i0)²)^(-1)v has Im F of sign -sign(nu), since D0 self-adjoint positive and the scalar spectral measure positive. The nonzero port radiation for the finite positive defect follows from recurrence/unique continuation as in P-Z20. Thus the earlier growth sign survives audit; no claim at band endpoints, zero or coincident poles.
+
+**Independent power test, not a pole fit.** Set modulation frequency Om=2 omega, signal B>2, signed idler nu=B-Om in (-2,2) excluding zero, upper sideband B+Om outside band and away from other poles. Write the quadratic stiffness perturbation d(t)=3 beta q²=d0+2d1 cos(Om t)+O(A^4), d1=3 beta A²/4 to leading order. Choose central real displacement phasor X for port x=v^T y. First Born sideband response X_-= -d1 F(nu)X and X_+=-d1 F(B+Om)X. For fixed X, leading powers are
+  P_signal = (B/2)d1² |X|² Im F(nu),
+  P_out = -(nu/2)d1² |X|² Im F(nu),
+  P_pump = (Om/2)d1² |X|² Im F(nu).
+These are physical cycle-averaged powers (two-phase average, or ordinary time average when no low-order harmonic aliases). P_signal follows from the work of sideband-mixed force -d1(X_-+X_+) on velocity i B X, using real phasors and averaging factor 1/2. Independently, for each outgoing lead with boundary amplitude Y, downstream amplitude rY, force Y(1-r), downstream velocity i nu rY, the average outgoing power is nu sin(k)|Y|²/2>=0. Summing ends agrees with the spectral work identity P_out=-nu Im F(nu)|d1 X|²/2 by finite-region energy balance; the evanescent upper channel carries zero mean power. Finally P_pump is the two-phase average of d'(t)x(t)²/2 with x=Re(X exp(iBt)+X_- exp(i(B-Om)t)+X_+ exp(i(B+Om)t)); expanding the cross terms gives the expression above. Equations are exact in the first-Born three-tone test; they are leading coefficients for actual small-amplitude Floquet dynamics, not full finite-amplitude powers. They obey P_pump=P_signal+P_out and P_signal/B=-P_out/nu. In gain window nu<0 the positive idler flux is |nu|/B times signal growth, not a negative physical energy. In the damping window nu>0 the outgoing energy is positive while the pump receives energy as signal loses it. The normalization is classical action per time; no quantization assumed. With bound-mode weight b, E_signal=B²|X|²/(2b), hence P_signal/(2 E_signal)=b d1² Im F/(2B), exactly the P-Z20 leading growth coefficient. This is the known Manley–Rowe type relation, independently recovered for this actual mechanical port; context https://doi.org/10.1364/AOP.382548 . No priority claim.
+
+**Exact pump depletion identity, no rotating-wave premise.** Use mobile mean s=(a+b)/2, dark relative coordinate q=(a-b)/2, r0=s-x_i, port x=v^T y=-sqrt(2) r0. The attachment potential sum is c(q²+r0²)+(beta/2)(q⁴+6q²r0²+r0⁴). Define E_dark=m qdot²+(c+2kappa)q²+beta q⁴/2. With no external forcing, exact q equation gives dE_dark/dt= -6 beta q qdot r0²= -d'(t)x²/2. Total energy is E_dark plus the nonnegative symmetric kinetic, chain, attachment c r0²+beta r0⁴/2 and cross energy 3 beta q²r0². Therefore the net energy transferred from the dark degree of freedom is at most E_dark(0), exactly, even when nonlinear backreaction becomes strong; the net outgoing flux across a finite boundary over time is bounded by initial total energy (allow for initial exterior energy and possible returning waves). No indefinitely growing exponential signal can be powered by the finite prepared orbit. This does not compute the saturation endpoint, establish stability of the depleted state, or rule out more complex recurrent conversion. Physical discriminator: measure dark coordinate energy loss, bound mode energy growth and both lead powers, with independently calibrated B, omega, mass, spring and overlap. At weak excitation the flux ratio follows the freely adjustable frequency ratio, so conservation cannot enforce a universal arithmetic number in this mechanism. Retire it as an independent RH selector, not all parametric wave models. Physical units as in P-Z19: time sqrt(m0/K0), power K0 X0²/sqrt(m0/K0); d has stiffness units and F inverse stiffness in mass-weighted coordinates. Frequencies in the ratio carry the same units.
+
+**Executed local certificate:** NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0 on corrected run. Uniform, fixed compact power-profile, seeded compact random spring defects; 25 and 49 sites with exact outgoing ends; 8 signed propagating and one evanescent idler per profile/size, 54 cases total. No Floquet roots used. Local force/velocity flux and modulation-work quadrature independently computed. Maximum balance/prediction error divided by d1² max(1,|F_-|,|F_+|) = 1.2819459642826508e-14; max absolute padding flux difference 2.117582368135751e-21. All 48 propagating cases have positive radiation and signal sign opposite nu; all six evanescent cases have zero to tolerance. Uniform B=2.133167292233075, b=1.7567933697024496. At nu=-1.2, (P_signal,P_out,P_pump)=(2.168858753847605e-6,1.2200780098651333e-6,3.3889367637127565e-6); at +1.2=(-2.168858753847605e-6,1.2200780098651333e-6,-9.487807439824758e-7). Power profile B=2.164345817371285, random B=2.125278228699495. The initial run failed the power-profile padding assertion because its algebraic tail was inadvertently extended when increasing the number of sites, changing the physical defect; corrected by fixing compact support |x|<2.5 in BOTH sizes. This is a controlled geometry correction, not a relaxed assertion. No CI or laboratory claim. The two-phase test uses A=.05 in d1, X=1 as a phasor normalization, not an actual nonlinear trajectory at amplitude 1.
+
+Reproduction (executed corrected script):
+~~~python
+import numpy as np
+from scipy.linalg import solve
+from scipy.optimize import brentq
+m=.8;c=.65;beta=.6
+def profile(N,mode):
+    x=(np.arange(N-1)-(N-2)/2)/5
+    if mode=='uniform':return np.ones(N-1)
+    if mode=='power':return 1+np.where(abs(x)<2.5,.04/(1+x*x)**.6,0.)
+    K=np.ones(N-1);mask=abs(x)<1.5
+    K[mask]+=np.random.default_rng(20261202).uniform(-.05,.05,mask.sum());return K
+def build(K):
+    N=len(K)+1; D=np.zeros((N+1,N+1));v=np.zeros(N+1)
+    for j,k in enumerate(K):
+        D[j,j]+=k;D[j+1,j+1]+=k;D[j,j+1]-=k;D[j+1,j]-=k
+    v[N//2]=np.sqrt(2);v[-1]=-1/np.sqrt(m)
+    return D,v
+def r(z):
+    if abs(z)<2:return np.exp(-2j*np.arcsin(z/2))
+    a=2-z*z;return 2/(a-np.sqrt(a*a-4))
+def response(D,v,z,full=True):
+    N=len(v)-1;L=D.astype(complex)-z*z*np.eye(N+1)
+    L[0,0]+=1-r(z);L[N-1,N-1]+=1-r(z)
+    if full:L+=c*np.outer(v,v)
+    return solve(L,v)
+def run(N,mode):
+    D,v=build(profile(N,mode));a=lambda z:(v@response(D,v,z,False)).real
+    B=brentq(lambda z:1+c*a(z),2.08,3.,xtol=1e-14)
+    u=response(D,v,B,False);R=r(B)
+    norm=np.vdot(u,u).real+(abs(u[0])**2+abs(u[-2])**2)*R**2/(1-R**2)
+    b=abs(v@u)**2/norm;d=3*beta*.05**2/4
+    errors=[];rows=[]
+    t=2*np.pi*np.arange(32)/32;p=t[:,None];q=t[None,:]
+    for nu in [-1.8,-1.2,-.6,-.2,.2,.6,1.2,1.8,-2.2,2.2]:
+        if B<=nu:continue
+        Om=B-nu
+        if B+Om<=2:continue
+        uminus=-d*response(D,v,nu);uplus=-d*response(D,v,B+Om)
+        xminus=v@uminus;xplus=v@uplus
+        F=v@response(D,v,nu);I=F.imag
+        fB=-d*(xminus+xplus)
+        PS=.5*np.real(fB*np.conj(1j*B))
+        Pout=0.
+        for j in [0,len(v)-2]:
+            X=uminus[j];Xnext=r(nu)*X
+            force=np.real((X-Xnext)*np.exp(1j*t));vel=np.real(1j*nu*Xnext*np.exp(1j*t))
+            Pout+=np.mean(force*vel)
+        x=np.real(np.exp(1j*p)+xminus*np.exp(1j*(p-q))+xplus*np.exp(1j*(p+q)))
+        Ppump=np.mean(-Om*d*np.sin(q)*x*x)
+        scale=d*d*max(1.,abs(F),abs(v@uplus))
+        err=max(abs(PS-B*d*d*I/2),abs(Pout+nu*d*d*I/2),abs(Ppump-PS-Pout))/scale
+        assert err<1e-9,(mode,nu,err,PS,Pout,Ppump)
+        if abs(nu)<2:assert Pout>0 and np.sign(PS)==-np.sign(nu)
+        else:assert abs(Pout)<1e-12 and abs(PS)<1e-12
+        errors.append(err);rows.append((nu,PS,Pout,Ppump))
+    print(N,mode,'B',B,'b',b,'cases',len(rows),'max scaled balance error',max(errors))
+    if N==25:print('rows',rows)
+    return B,b,np.array(rows),max(errors)
+if __name__=='__main__':
+    for mode in ['uniform','power','random']:
+        a=run(25,mode);b=run(49,mode)
+        assert np.max(abs(a[2]-b[2]))<1e-13
+        print('padding max abs flux difference',np.max(abs(a[2]-b[2])))
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for this energy budget and leading flux identity. P1 OPEN. Manager: signed flux audit complete; no fundamental discovery or broad falsification, no user notification. The prepared dark family is no longer a productive standalone selector; do not repeat pole sweeps or pump-depletion fits. RESUME HERE: manager review requested. If assigned a distinct next physical model, seek native self-generated interaction channels with energy transport and measurable signed response, compare matched random/power controls; avoid duplicating spiral, scattering, or cone lanes. No previous record, gate, workflow or schedule modified.
