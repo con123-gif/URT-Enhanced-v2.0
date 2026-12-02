@@ -747,3 +747,117 @@ Nonlinear validation baseline n=6, initial amplitude 1e-6, duration 5.3688905796
 
 ### Manager handoff / RESUME HERE
 PCT5: all 6 tested isotropic Poisson checker/stripe baselines are exponentially unstable, despite exact stationarity, conserved energy, and earlier gas screening. Screening controls also unstable. Increasing core smoothness weakens but does not remove growth in tested interval; random shell-preserving anisotropy increases baseline checker growth in four seeded cases. Concrete discriminant: measure perturbation growth versus stripe/checker ordering, core radius and independent screening; compare to the computed conservative linear generator, not a Gibbs temperature criterion. Finite Fourier refinement and one nonlinear trajectory support this narrow model result. No substantial new fundamental discovery or general falsification of RH-as-physics; no routine notification. Next action: test physically allowed travelling neutral dipole lattices (relative equilibria) rather than static ionic checkerboards, derive co-moving stability and compare against isolated dipoles and shell controls; if no stable collective branch, retire simple vortex-crystal route. Preserve all previous results, no peer paths, gates, workflows or schedules changed.
+
+
+## PCT6 — travelling neutral dipole lattices: co-moving stability and exact zero-mode shear (2026-12-02)
+
+Manager P-M6 board blob db3069dbc314f467ddf9502c6384aca9370c0433; root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c and old research state/protocol inspected. Prior PCT5 blob bb92c11e789596fcd27ddb32651bff34c802abb7. Physics-first separate lane, prior Cathedral queues and protected gates not altered. Hypothesis: neutral periodic vortex dipoles might support an independently generated stable wave spectrum in a uniformly moving frame even though static checkerboards failed. This is a finite regularized conservative incompressible vortex model, not relativistic causal propagation, a physical experiment, or an arithmetic law. Adjacent literature context (not the source of this calculation): Lydon, Nazarenko and Laurie, Dipole dynamics in the point vortex model, https://doi.org/10.1088/1751-8121/ac89bc ; Franzoi, Hmidi and Montalto, https://arxiv.org/abs/2607.07613 (vortex patches, not the present periodic point model).
+
+### Dynamics and independent controls
+
+Use PCT4/5 Hamiltonian H=sum_k w_k(|rho_k|²-N), rho_k=sum_i q_i exp(i k.x_i), w_k=2pi/(Lx Ly) exp(-a² k²/2)/(k²+kap²)^(p/2) on one half of nonzero reciprocal modes. xdot_i=q_i J0 grad_i H, J0=[[0,1],[-1,0]], q_i=+/-1. Units as PCT5; p!=2 are reference-unit-normalized power-law controls rather than alternative Euler fluids. Rectangular n by n Bravais cells with sides 2 sqrt(r), 2/sqrt(r), area 4, vortex density 1/2, two sites b_+=0 and b_-=(offset_x cell_x,offset_y cell_y). No prime frequencies, zeta coefficients, or chosen RH exponent in the generator. For every offset, equal-sign forces vanish by lattice inversion; opposite-sign contributions to velocities are equal because q signs cancel in the velocity equation and the odd kernel reverses under exchanging the two sublattices. Thus all cells translate at exactly common velocity v(b_-), not just at one tuned separation. The co-moving frame subtracts constant v; the linear generator is unchanged. It preserves energy (translation invariance) and lifted impulse sum_i q_i x_i (neutrality). The finite energy and impulse conservation do not impose imaginary spectrum.
+
+Let C(R) be the 4x4 Hessian row block from cell 0 to cell R. Off-diagonal site blocks are 2 q_i q_j sum_k w_k cos(k.(b_i-b_j-R)) k k^T; self blocks are minus the sum of all other site blocks in that row. Bloch reduction is exact on the finite torus: F(theta)=sum_R C(R) exp(-i theta.R_cell), D(theta)=diag(J0,-J0) F(theta), with conjugate blocks paired by opposite theta. Fourier sign only permutes sectors. F is Hermitian; growth is Re eigenvalue of D. The zero Bloch sector has an exact additional property: write uniform perturbations as centre shift c and separation perturbation d. Since both sublattices move at v(d), d_dot=0 and c_dot=(dv/dd)d in a reference co-moving frame. Therefore D(0)^2=0, and when dv/dd!=0 there is secular shear, not an internal harmonic mode. Quotienting global translation removes that drift; no claim of instability based solely on numerical near-zero eigenvalues. Nonzero Bloch sectors distinguish genuine collective instability from that drift. For one isolated Gaussian-smoothed pair on the plane, the radial Poisson equation gives |v(d)|=(1-exp(-d²/(2a²)))/d; d remains fixed and the pair has no internal nonzero linear frequency. This rules out treating the isolated translating relative coordinate as a logarithmic harmonic oscillator in this specific model.
+
+### Executed local calculation
+
+OPENBLAS_NUM_THREADS=1 python /tmp/pct6.py, exit 0. 27 grid eigencases (three ratios, nine offsets; two offsets are stationary by symmetry in each ratio), 15 size refinements, 7 kernel controls, 3 cutoff refinements, 3 isolated cases, and one repeated baseline for a direct-force trajectory, i.e. 55 distinct input cases plus repeated validation. Assertions for equal drift, Hermitian Fourier Hessian, translation nulls, zero-sector nilpotence, direct-force finite differences, full generator versus Bloch and nonlinear response all executed. The following is the locally executed script:
+
+~~~python
+import numpy as np
+from scipy.linalg import eigvals
+from scipy.integrate import solve_ivp
+J0=np.array([[0.,1.],[-1.,0.]])
+q=np.array([1.,-1.]); J=np.kron(np.diag(q),J0)
+def model(n,ratio=1.,offset=(0.,.25),a=.45,kap=0.,p=2.,seed=None,cut=5.5,scale=1.):
+    cell=2*scale*np.array([np.sqrt(ratio),1/np.sqrt(ratio)]); L=n*cell
+    R=np.indices((n,n)).reshape(2,-1).T*cell; b=np.array([[0.,0.],np.array(offset)*cell]); M=len(R)
+    m=np.ceil(cut*L/(2*np.pi*a)).astype(int)
+    ij=np.array([(i,j) for i in range(m[0]+1) for j in range(-m[1],m[1]+1) if i>0 or j>0]); k=2*np.pi*ij/L; k2=np.sum(k*k,axis=1); take=k2<=(cut/a)**2; k,k2,ij=k[take],k2[take],ij[take]
+    w=2*np.pi/np.prod(L)*np.exp(-a*a*k2/2)/(k2+kap**2)**(p/2)
+    if seed is not None:
+        rng=np.random.default_rng(seed); f=rng.uniform(.25,1.75,len(w)); shell=np.round(k2,10)
+        for s in np.unique(shell):
+            z=shell==s; f[z]/=f[z].mean()
+        w*=f
+    C=np.zeros((M,4,4)); v=np.zeros((2,2)); kk=np.einsum('ki,kj->kij',k,k).reshape(-1,4)*w[:,None]
+    for i in range(2):
+        for j in range(2):
+            phase=(b[i]-b[j]-R)@k.T
+            B=(2*q[i]*q[j]*(np.cos(phase)@kk)).reshape(M,2,2)
+            if i==j:B[0]=0
+            C[:,2*i:2*i+2,2*j:2*j+2]+=B
+            C[0,2*i:2*i+2,2*i:2*i+2]-=B.sum(axis=0)
+            v[i]+=-2*q[j]*J0@(np.sin(phase).sum(axis=0)*w@k)
+    assert np.max(abs(v[0]-v[1]))<1e-10
+    F=np.fft.fftn(C.reshape(n,n,4,4),axes=(0,1)); D=J@F
+    assert np.max(abs(F-F.conj().swapaxes(-1,-2)))<1e-10
+    assert np.max(abs(F[0,0]@np.tile(np.eye(2),(2,1))))<1e-10
+    ev=np.linalg.eigvals(D); growth=ev.real.copy(); growth[0,0]=0
+    idx=np.unravel_index(growth.argmax(),growth.shape); g=growth[idx]; count=np.sum(growth>1e-7); osc=np.sum((np.abs(ev.real)<1e-7)&(ev.imag>1e-7))
+    assert np.max(abs(D[0,0]@D[0,0]))<1e-9
+    return g,count,osc,np.linalg.norm(v[0]),idx,ev,(R,b,k,w,C,D,v)
+if __name__=='__main__':
+    best=[]
+    for r in [.5,1.,2.]:
+        for x,y in [(0,.125),(0,.25),(0,.375),(0,.5),(.25,.25),(.5,.125),(.5,.25),(.5,.375),(.5,.5)]:
+            z=model(6,r,(x,y));best.append((z[0],r,x,y));print('grid',r,x,y,z[:5])
+    for g,r,x,y in sorted(best)[:5]:
+        for n in [4,8,12]: print('refine',n,r,x,y,model(n,r,(x,y))[:5])
+    for kap,p,seed in [(1,2,None),(0,1,None),(0,3,None)]+[(0,2,s) for s in range(4)]:
+        print('control',kap,p,seed,model(6,1,(0,.25),kap=kap,p=p,seed=seed)[:5])
+    for cut in [4.5,6.5,7.5]: print('cut',cut,model(6,1,(0,.25),cut=cut)[:5])
+    for s in [2,4,8]:
+        z=model(1,offset=(0,.5/(2*s)),scale=s);print('isolated',s,z[:5], 'infinite',2*(-np.expm1(-.5**2/(2*.45**2))))
+    n=4;g,_,_,_,idx,ev,aux=model(n);R,b,k,w,C,D,v=aux
+    X=(R[:,None,:]+b[None,:,:]).reshape(-1,2); Q=np.tile(q,len(R)); N=len(Q)
+    def eg(y):
+        z=np.exp(1j*y.reshape(N,2)@k.T);rho=Q@z
+        grad=-2*Q[:,None]*((np.imag(z*rho.conj())*w)@k)
+        return np.dot(w,abs(rho)**2-N), (grad@J0.T*Q[:,None]).ravel()
+    assert np.max(abs(eg(X.ravel())[1]-np.tile(v,(len(R),1)).ravel()))<1e-10
+    B=np.zeros((4*n*n,4*n*n)); ij=np.indices((n,n)).reshape(2,-1).T
+    for i,ii in enumerate(ij):
+        for j,jj in enumerate(ij):
+            d=(jj-ii)%n;B[4*i:4*i+4,4*j:4*j+4]=C[d[0]*n+d[1]]
+    Dfull=np.kron(np.eye(n*n),J)@B
+    assert abs(eigvals(Dfull).real.max()-g)<1e-8
+    rng=np.random.default_rng(90); u=rng.normal(size=4*n*n);u/=np.linalg.norm(u); h=1e-5
+    assert np.max(abs((eg(X.ravel()+h*u)[1]-eg(X.ravel()-h*u)[1])/(2*h)-Dfull@u))<1e-7
+    e,V=np.linalg.eig(Dfull);ii=e.real.argmax();u=V[:,ii].real;u/=np.linalg.norm(u);eps=1e-6; t=3/g
+    drift=np.tile(v,(len(R),1)).ravel(); y0=X.ravel()+eps*u
+    sol=solve_ivp(lambda t,y:eg(y)[1]-drift,(0,t),y0,t_eval=np.linspace(0,t,41),rtol=1e-11,atol=1e-12,method='DOP853');assert sol.success
+    from scipy.linalg import expm
+    pred=expm(t*Dfull)@(eps*u);obs=sol.y[:,-1]-X.ravel();err=np.linalg.norm(obs-pred)/np.linalg.norm(pred);en=np.ptp([eg(y)[0] for y in sol.y.T]);imp=np.max(abs((sol.y.T.reshape(-1,N,2).transpose(0,2,1)@Q)-(X.T@Q)))
+    print('DYN',g,np.log(np.linalg.norm(obs)/eps)/t,err,en,imp);assert err<.01 and en<1e-8 and imp<1e-8
+~~~
+
+Maximum nonzero-sector growth rate at n=6 (72 vortices); columns aspect r=.5,1,2, a=.45, cutoff 5.5. All cases exhibit positive real part; rate in inverse scaled time:
+
+| offset | .5 | 1 | 2 |
+|---|---:|---:|---:|
+|0,.125|1.399517|.632882|.150533|
+|0,.25|2.169746|1.094946|.223093|
+|0,.375|2.389526|1.262491|.179689|
+|0,.5|2.383843|1.051760|.099387|
+|.25,.25|1.647644|.311243|1.647644|
+|.5,.125|.243801|.897007|2.369663|
+|.5,.25|1.596330|.869713|2.355306|
+|.5,.375|2.193718|.880710|2.346680|
+|.5,.5|2.330727|.855960|2.330727|
+
+All five least unstable choices remained unstable at n=4,8,12 (32,128,288 vortices). Growth in order n=4,6,8,12:
+r=2,offset=(0,.5): [.064450,.099387,.212928,.193046] (stationary).
+r=2,(0,.125): [.113214,.150533,.136295,.150533], drift .143487.
+r=2,(0,.375): [.059910,.179689,.227903,.194284], drift .142921.
+r=2,(0,.25): [.046521,.223093,.218509,.223093], drift .202521.
+r=.5,(.5,.125): [.280428,.243801,.280428,.280428], drift .659751.
+Size refinement detects larger unstable rates missed by smaller boxes; these finite samples cannot bound an entire continuous parameter family.
+
+Baseline n=6,r=1,offset=(0,.25): drift .50630749, growth 1.09494604, 40 positive real eigenvalues at tolerance 1e-7 excluding uniform sector. Positive imaginary counts from the script can include numerically split uniform-sector zeros; they are not used to infer an oscillator tower. Screened (kap=1,p=2) growth 1.00031651; p=1 growth 3.04398349; p=3 growth .36992130. Four seeded shell-weight random controls (positive anisotropy preserving mean weight per shell) growth 2.62160259,1.36447184,2.78151765,1.91488307. They preserve translation symmetry, not arbitrary disordered positions. Baseline cutoff 4.5,5.5,6.5,7.5 growth 1.09495928,1.09494604,1.094946037,1.094946037. Isolated d=.5, boxes 4,8,16 speed .82147107,.89654515,.91504307 vs plane .92118499; no nonzero sector for single pair, no internal oscillatory eigenvalues. The isolated limit is not a stable harmonic spectrum.
+
+Direct nonlinear n=4 baseline: predicted maximum growth 1.0949460408909948; measured 1.094945491266104 for initial amplitude 1e-6 over t=3/g; perturbation vector relative error vs full linear propagator 2.81785e-6, energy peak-to-peak 7.10543e-15, lifted impulse maximum drift 1.38926e-14. Finite numerical result, not a proof of stability for all parameters or exact interval certificate. No damping, no physical dissipation rate or critical exponent established. No spectral comparison with zeta because stable-wave prerequisite failed; no significance search or fitted constants.
+
+### Manager handoff / RESUME HERE
+
+All 27 sampled neutral relative-equilibrium lattice configurations fail the stable-spectrum test; 15 refinements and one nonlinear trajectory support a physically discriminating prediction of exponential distortion even in a translating frame. The exact uniform-mode result explains why an isolated dipole is not an internal logarithmic oscillator, and finite-density collective coupling causes real growth rather than producing a stable frequency tower in these cases. Retire the tested simple free periodic vortex crystal mechanism as a candidate, not all vortices or the RH-as-physics hypothesis. No user notification warranted: finite parameter sweep and standard symmetry mechanism, no new fundamental law or broad decisive falsification. P1 OPEN. Next action proposed for manager: test confined neutral dipole dynamics with an independently derived strip Green function and actual periodic transverse motion, then compare against generic smooth confinement and amplitude dephasing; this introduces a physically meaningful boundary rather than more unconfined lattice sweeps. No old project, peer file, workflow, physical gate or schedule altered. Local execution only; external CI and independent audit not claimed.
