@@ -4866,3 +4866,75 @@ for kind in ['coulomb','screen','free']:
 Falsifiable laboratory discriminator: at fixed independently calibrated Coulomb strength and reduced mass, prepare or engineer a spatial conversion profile f_a; in linear response measure bound integrated strength per energy bin on approach to ionization, and energy-resolved continuum strength above ionization. Calibrate overall coupling g separately. Prediction is matched limiting strengths A(a)/E_B (times g² for coupling spectral measure), with complete dark threshold for a=1 in the ideal model. Local contact limit a->0 has A~64a³, hence fixed normalized probe radius cannot be shrunk without losing integrated strength. Finite lifetimes, screening, external fields, higher partial waves, auxiliary preparation, backreaction at finite coupling and lab resolution need separate modeling. No actual apparatus or experiment claimed.
 
 RESUME HERE / manager handoff: C21 establishes that an infinite independently generated physical bound-state hierarchy can have a smooth matched bound/continuum threshold, and the measured coefficient can be tuned all the way to zero by probe geometry without changing the hierarchy. Exact standard Coulomb mechanism, not arithmetic-specific. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped derivation, manager audit pending; no routine notification. Retire central Coulomb spectrum as direct arithmetic generator (no log energies); do not repeat mesh or radial-power sweeps. If warranted next, examine a distinct many-body collective carrier with experimentally measurable correlations, not another single-particle central potential. P1 OPEN; preserve prior files and schedules.
+
+
+## C22 — 2026-12-02 UTC — collective Coulomb lattice: marginal logarithm, density response and disorder-independent static suppression
+
+Preflight: AGENTS blob 8db0201d, BOARD 56512160 (P-M15 latest handoffs), CERTIFICATION 08e6e7df. C21 requests a distinct collective carrier and observable; C17-C20 log confinement, rotor/contact, Landau and 2D single-pole mechanisms retired as direct arithmetic generators. Manager prioritizes modular scattering in its own lanes, not duplicated here. No earlier Wigner/plasmon experiment found in CERTIFICATION headings or keyword scan; full history not recovered. Literature check: H.J. Schulz, Phys Rev Lett 71, 1864 (1993), https://doi.org/10.1103/PhysRevLett.71.1864; S. Akhanjee, https://arxiv.org/abs/0704.2088 (2007), explicitly gives the known longitudinal dispersion. No novelty claim for the marginal logarithm.
+
+Physical hypothesis: long-range collective interactions can generate a logarithmic scaling and a measurable spectral threshold without encoding arithmetic. Test whether this is a logarithmic frequency ladder, and whether the log response survives independent changes in physical interaction or inertia. Start with N equal charges on a fixed circular guide of circumference Na; pair repulsion C/d, d chord distance, C energy*length. Units length a, mass m, energy C/a, angular frequency omega0=sqrt(C/(ma^3)); all calculations dimensionless. General power controls V=d^-p in units energy C/a, with independent screening V=d^-p exp(-s d). Positions x_j=j at equilibrium; R=N/(2pi); d=2R sin(delta/(2R)), delta in (0,N), d'=cos(delta/(2R)), d''=-d/(4R²). Hessian spring K(delta)=V''(d)d'^2+V'(d)d''>0 for p>0, s>=0. Hessian L is a circulant graph Laplacian; uniform translation exact zero mode, other modes positive. Nonlinear dynamics conserve total angular momentum (dimensionless sum of tangential momenta) and energy; harmonic model is derived locally, not assumed global. No prime or zeta inputs. In infinite unscreened straight chain, absolute energy per particle diverges; use finite ring or reference-energy subtraction/neutralizing uniform background with no longitudinal restoring force. No thermodynamic absolute-energy claim.
+
+Infinite straight-chain exact result for equal masses: V''(r)=2/r³, omega²(q)=4 sum_(r>=1)(1-cos(qr))/r³, q=ka. Fourier series -log(2sin(q/2))=sum cos(rq)/r for 0<q<2pi (can regularize with Abel factor). Thus omega²''(q)=-4log(2sin(q/2)), omega²(0)=omega²'(0)=0. Twice integrating and expanding log(2sin(q/2))=log q - q²/24+O(q^4) yields
+omega²(q)=2 q² log(1/q)+3 q²+q^4/72+O(q^6).
+This is a logarithmic correction to an acoustic dispersion, NOT a ladder omega_n proportional log n. Integrated low-frequency mode count per site is asymptotic to omega/[pi sqrt(2 log(1/omega))] in dimensionless frequency, not the Riemann-von Mangoldt law. For V=r^-p, curvature p(p+1)r^(-p-2), the long-wave dispersion is O(q^(p+1)) with nonzero leading coefficient for 0<p<1 (rescaled integral of 1-cos), q² log(1/q) at p=1, and q² with finite nonzero sound speed for p>1 (dominated convergence). Screening makes the second moment finite. These are generic marginal-tail results. The instantaneous unscreened model has divergent group speed as q->0 and cannot be extrapolated to a relativistic causal regime; retardation and field energy omitted.
+
+Independent observable: linearized normalized density Fourier probe g_j=q exp(iqj)/sqrt(N), phase i omitted as irrelevant to weights. For arbitrary positive diagonal mass matrix M, kinetic energy p^T M^-1 p/2, mass-normalized D=M^-1/2 L M^-1/2. Let w_n=|u_n^* M^-1/2 g|², D u_n=lambda_n u_n. Zero-mode weight exactly zero since sum g=0. Susceptibility to conjugate force is sum w_n/(lambda_n-(omega+i0)^2). Two identities: sum w_n=g^* M^-1 g; sum_(n>0) w_n/lambda_n=g^* L^+ g=q²/lambda_clean(q), where lambda_clean is equal-unit-mass eigenvalue. Proof: static equation L x=g has solutions L^+g+constant; g orthogonal to constant. Equivalently invert D on its positive subspace and map back. For classical temperature T, harmonic static density variance equals k_B T times this compliance (physical unit conversions understood). In the clean unscreened chain it tends to zero as 1/[2 log(1/q)], despite the increasing sound speed. Mass disorder redistributes spectral weight and changes the frequency moment but cannot affect the static compliance at fixed geometry and pair potential. This is an exact harmonic response identity, not a statement about nonlinear thermal equilibrium, position disorder, or prime-specific structure.
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/c22.py locally, exit 0. 25 straight periodic-image (Hurwitz-zeta used solely as numerical summation of spring images, not zeta zero input) vs independent logarithm quadrature comparisons, five ring sizes N=64..16384; 28 power-law/screening ring configurations, eight independent directional force-Hessian checks, three full nonlinear velocity-Verlet trajectories with 500/1000/2000 steps, 27 harmonic mass configurations (24 seeded random positive mass disorder controls). Max image/quadrature relative disagreement 2.2125e-10, max directional Hessian norm error 5.8621e-8, maximum relative excess energy drift 5.2459e-5 at dt=.02, dropping to 3.2779e-6 at dt=.005; max momentum drift 2.53e-16. All assertions succeeded. No lab or CI execution.
+
+At fundamental q=2pi/N, N=64,256,1024,4096,16384, ring omega²/q²=7.56916596,10.34162917,13.11421005,15.88679828,18.65938697. Straight-chain counterparts 7.64214590,10.41460912,13.18719000,15.95977823,18.73236692; remainder after subtracting 2log(1/q) tends to 3 (at largest N: 3.00000000204). Ring geometry produces a finite offset ~-.07298 at this selected mode (numerical observation, no proof of limiting offset). Static compliance declines .13211495 to .05359233. At largest N, p=.5,.8,1,1.2,1.5 unscreened omega²/q²=125.14154,35.42451,18.65939,12.44947,9.69686; screened s=.1,.5 yields 7.60516,4.38642. Effective last-factor-four growth exponents .50634,.24282,.11604,.04413,.00744 and .00001569,.00000108, respectively. Finite q crossover can mimic an intermediate power; no fitted exponent used to define p. At N=64,128,256 with 8 random masses per size uniform [.5,1.5], clean and every disordered static compliance agree within relative 1e-8 (assertion); median normalized inertial moment changes from clean 1 to 1.08863,1.12741,1.09197. Median static weight within +/-5% of clean fundamental frequency .99512,.99802,.99924, minimum across ensembles .49803,.99679,.99888. Small finite ensemble is not a universal robustness law.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.linalg import eigh
+from scipy.special import zeta
+rng=np.random.default_rng(20261202)
+def kernel(N,p=1.,screen=0.):
+    j=np.arange(1,N);R=N/(2*np.pi);s=2*R*np.sin(np.pi*j/N);sp=np.cos(np.pi*j/N);spp=-s/(4*R*R)
+    v=s**(-p)*np.exp(-screen*s);vp=-(p/s+screen)*v;vpp=((p/s+screen)**2+p/s**2)*v
+    return np.r_[0.,vpp*sp**2+vp*spp]
+def eigs(k):return k.sum()-np.fft.fft(k).real
+def exact(q):return -4*quad(lambda x:(q-x)*np.log(2*np.sin(x/2)),0,q,epsabs=1e-13)[0]
+maxerr=0.
+for N in [64,256,1024,4096,16384]:
+    j=np.arange(1,N)/N;k=np.r_[0.,2*(zeta(3,j)+zeta(3,1-j))/N**3];E=eigs(k);ring=eigs(kernel(N))
+    for l in [1,2,4,8,16]:
+        q=2*np.pi*l/N;ref=exact(q);maxerr=max(maxerr,abs(E[l]/ref-1))
+        if l==1:print('ring',N,'omega2/q2',ring[l]/q**2,'straight',ref/q**2,'asymptotic remainder',ref/q**2-2*np.log(1/q),'static q2/omega2',q*q/ring[l])
+assert maxerr<1e-6
+print('image sum vs quadrature max relative',maxerr)
+for p,s in [(0.5,0),(0.8,0),(1,0),(1.2,0),(1.5,0),(1,.1),(1,.5)]:
+    out=[]
+    for N in [256,1024,4096,16384]:
+        q=2*np.pi/N;out.append(eigs(kernel(N,p,s))[1]/q**2)
+    print('control p,screen',p,s,'sound speed squared',out,'effective exponent',np.log(out[-1]/out[-2])/np.log(4))
+N=16;R=N/(2*np.pi);x=np.arange(N,dtype=float);ii,jj=np.triu_indices(N,1)
+def energy_force(x):
+    d=x[jj]-x[ii];s=2*R*np.sin(d/(2*R));v=1/s;dv=-np.cos(d/(2*R))/s**2;f=np.zeros(N);np.add.at(f,ii,dv);np.add.at(f,jj,-dv);return v.sum(),f
+K=kernel(N);H=np.diag(np.full(N,K.sum()))-K[(np.arange(N)[:,None]-np.arange(N)[None,:])%N]
+assert np.max(abs(H.sum(1)))<1e-12
+errs=[]
+for j in range(8):
+    u=rng.normal(size=N);u/=np.linalg.norm(u);h=1e-4;fd=-(energy_force(x+h*u)[1]-energy_force(x-h*u)[1])/(2*h);errs.append(np.linalg.norm(fd-H@u))
+assert max(errs)<1e-6
+print('force Hessian max error',max(errs))
+for dt in [.02,.01,.005]:
+    X=x+.01*np.cos(2*np.pi*np.arange(N)/N);v=.005*np.sin(4*np.pi*np.arange(N)/N);v-=v.mean();V,F=energy_force(X);E0=V+.5*(v@v);base=energy_force(x)[0];ee=0.;mom=0.
+    for step in range(round(10/dt)):
+        v+=dt/2*F;X+=dt*v;V,F=energy_force(X);v+=dt/2*F;ee=max(ee,abs(V+.5*(v@v)-E0)/(E0-base));mom=max(mom,abs(v.sum()))
+    print('nonlinear dt',dt,'relative excess energy drift',ee,'momentum drift',mom);assert ee<1e-3 and mom<1e-10
+for N in [64,128,256]:
+    K=kernel(N);H=np.diag(np.full(N,K.sum()))-K[(np.arange(N)[:,None]-np.arange(N)[None,:])%N];q=2*np.pi/N;g=q*np.exp(1j*q*np.arange(N))/np.sqrt(N);stat=q*q/eigs(K)[1];rows=[]
+    for r in range(9):
+        M=np.ones(N) if r==0 else rng.uniform(.5,1.5,N);d=1/np.sqrt(M);E,U=eigh(d[:,None]*H*d[None,:]);w=abs(U.T@(d*g))**2;assert E[0]>-1e-10 and w[0]<1e-20
+        S=np.sum(w[1:]/E[1:]);F=w.sum();ref=np.sum(abs(g)**2/M);assert abs(S/stat-1)<1e-8 and abs(F/ref-1)<1e-10
+        mask=abs(np.sqrt(np.maximum(E,0))/np.sqrt(eigs(K)[1])-1)<.05;band=np.sum(w[mask]/E[mask])/S
+        rows.append((S,F/q**2,band))
+    print('mass disorder N',N,'clean',rows[0],'random median',np.median(rows[1:],axis=0),'random range',np.min(rows[1:],axis=0),np.max(rows[1:],axis=0))
+~~~
+
+Falsifiable lab prediction: equal-charge particles on circular guides with independently calibrated spacing, repulsion and masses, measure low-q oscillation dispersion and static density response before/after screening and isotope/mass changes. In units above, screening saturates omega²/q², while unscreened logarithmic slope in log(1/q) is 2; static response is independent of masses at fixed geometry and harmonic approximation. Actual ion trap constraints, finite temperature, transverse modes, retardation, screening from surroundings, field momentum and dissipative readout require modeling. This is known nonrelativistic collective physics, not a discovered fundamental arithmetic law.
+
+RESUME HERE / manager handoff: C22 exact marginal-log acoustic mechanism and static observable are independently derived and numerically checked. The logarithm is generic to the interaction tail, NOT an arithmetic ladder; retire direct candidate, no additional Coulomb power sweeps. The instantaneous group-speed divergence is a clear causal limitation, not a physical prediction at arbitrary wavelengths. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped results, manager audit pending, P1 OPEN. Next distinct certification should prioritize an independent physical observable of manager's arithmetic-vs-nonarithmetic geometric candidates if requested, or a causal carrier that generates discrete hierarchy rather than another generic log correction. No routine notification or schedule changes.
