@@ -1715,3 +1715,92 @@ Exact numeric receipt (compact JSON; periods in tau units; all values measured/c
 ### Manager handoff / RESUME HERE
 
 P1 OPEN. This resolves the prescribed curved-confinement stability question positively: the zero-impulse circular dipole has a stable periodic sector and exact a/R=phi^(-3/2), while the full equilibrium is stable modulo rotations. The geometry is imposed by a rigid disk, not emergent vacuum structure. No evidence for prime/zeta selection: fixed-energy J=0 orbits are harmonic towers, not prime-log towers, and the critical Gibbs exponent is measure-dependent. Do not promote an isolated golden ratio or half-threshold to a physical law. The literature already establishes integrable disk dipoles; novelty of the specific radius/measure statements not certified, hence no routine user notification. Next distinct action: investigate whether a self-consistent dynamical boundary or multiple interacting confined dipoles can generate robust nonharmonic frequencies rather than merely geometry-dependent normal modes; first demand conservation, stable background and full-dimensional measure, compare generic confinement and random controls. If manager redirects to compressible causal wave dynamics, preserve this result and follow that lane. No RH proof, physical gate closure or laboratory validation claimed.
+
+
+## PCT9 — 2026-12-02 — compliant radial image boundary: opposite-energy resonance
+
+Physics-first; scoped effective Hamiltonian result, physical identification pending. PCT8 preflight blob 9dcf85d58aee688b42d4f03b8e3ec10dadbab4bf; manager P-M9 BOARD.md blob 4dc838a31eb7c98e4e7b644fe98684870863676f; root AGENTS.md, continuity/research protocols and Cathedral state/log heads read. Separate lane, no old queues or gates modified. Earlier chats not fully independently recovered. Hypothesis: the rigid disk's stable golden-radius mode persists if its boundary can exchange energy reciprocally.
+
+Model: reference radius R0, time tau=Gamma t/(2 pi R0^2), energy E0=rho_2D Gamma^2/(2 pi) for areal mass density, or energy per unit depth with volumetric density. Symmetry sector z1=(a,b), z2=(-a,b). Set U=R^2-a^2-b^2, Dp=4a^2. Effective radial image-potential range R, soft pair core e (wall singularity not regularized):
+h=(1/2) log[(Dp+e^2) U^2/(R^2 Dp+U^2)].
+H=h+P^2/(2M)+V_p(R)-f(R-1), V_p=K[R^p-1-p(R-1)]/[p(p-1)].
+The autonomous equations a'=h_b/2,b'=-h_a/2,R'=P/M,P'=-h_R-V_p'+f conserve H identically. Effective M,K positive, dimensional inertia M E0 t0^2/R0^2 and stiffness K E0/R0^2, t0=2 pi R0^2/Gamma. Constant preload f balances equilibrium at R=1. This is NOT a derived moving-wall Euler system: a closed incompressible fixed-depth disk cannot change area; actual implementation needs reservoir, compressibility, variable depth or effective force actuator, plus omitted fluid inertia and causal response. Related but different moving rigid-body Hamiltonian: https://arxiv.org/abs/nlin/0502029. No full angular/fluid mode claim.
+
+Point core e=0: h(a,b,R)=log R+h(a/R,b/R,1). a0=phi^(-3/2), b=P=0, f=1. A=h_aa=-(5+2sqrt(5)), B=h_bb=-phi, C=h_aR=-a0 A, D0=h_RR=-1+a0^2 A=-1-sqrt(5). Mixed b derivatives vanish by evenness. A,B<0: isolated stable vortex mode has negative quadratic energy. Define D=K+D0>0, v=AB/4,w=D/M. Linearized x=a-a0,r=R-1 obey x''=-v x-(BC/4)r, r''=-(C/M)x-wr. Squared normal-frequency discriminant Delta=(v-w)^2+B C^2/M. For B<0,C!=0,D>0, Delta<0 exactly between two positive roots of (v M-D)^2+B C^2 M=0: quadratic positive at zero and infinity, negative at M=D/v. Thus every exact bare resonance destabilizes under nonzero reciprocal coupling, despite conservation. Outside closed interval trace v+w>0, determinant vw-B C^2/(4M)>0, distinct real positive squared frequencies. Endpoints defective (nonzero off-diagonal), algebraic growth. In band lambda=±alpha±i beta, alpha=sqrt((hypot(X,Y)-X)/2), beta=sqrt((hypot(X,Y)+X)/2), X=(v+w)/2,Y=sqrt(-Delta)/2. Standard Hamiltonian/Krein instability, not a novel universal law. No nonlinear stability guarantee off-band. At fixed M rigid K→infinity recovers low mode sqrt(v); material-dependent frequencies and stability bands do not select arithmetic. Positive-energy sign reversal control is abstract, not a physical vortex sign change.
+
+Executed two equivalent local JS runs, each 46 nonlinear RK4 trajectories (27 core/stiffness/band samples, 7 power-law/sign/refinement/amplitude controls including one baseline duplicate, 12 seeded random material draws). Predicted mode initialized, growth measured stroboscopically after integer periods; targeted validation rather than blind spectrum inference. For e=0,K=20 band (2.1400997603,8.9447173092), Mres=4.3752242651, alpha=.35181047427, measured .35181046213, step halved .35181045865, tenfold amplitude .35181031407. Positive-energy control measured -8.47e-10. e=.08 shifts band to (2.1756791969,9.0713290776). All 9 resonance cases unstable, all 18 off-band sampled modes oscillatory; random draws 3 unstable, 9 oscillatory. Overall 18 unstable includes duplicate/refinement runs. Max absolute H drift 4.9960036108132044e-15 (not relative to tiny perturbation energy), max growth discrepancy 1.601973651510491e-7, max Hessian change on halving difference step 2.5091040356528538e-9. Physical test: calibrate material inertia and stiffness independently, sweep M across predicted band, measure mode splitting and growth envelope alpha Gamma/(2 pi R0^2). No zeta, primes, golden factor or half-threshold encoded. Higher restoring powers p=2,3,4,6 intentionally matched at quadratic stiffness; not arbitrary potential universality. No lab or CI claim. Exact executable reproduction below.
+
+~~~javascript
+function certificate(){
+ const pi=Math.PI;
+ function hg(a,b,R,e){
+  let D=4*a*a,U=R*R-a*a-b*b,Q=R*R*D+U*U;
+  if(!(U>0&&D+e*e>0))throw Error("domain");
+  return [.5*Math.log((D+e*e)*U*U/Q),4*a/(D+e*e)-2*a/U-(4*R*R*a-2*a*U)/Q,-2*b/U+2*b*U/Q,2*R/U-(R*D+2*R*U)/Q];
+ }
+ function base(e,sg=1,h=1e-5){
+  let l=.25,r=.7;
+  for(let i=0;i<60;i++){let a=(l+r)/2;if(hg(a,0,1,e)[1]>0)l=a;else r=a}
+  let a=(l+r)/2,f=sg*hg(a,0,1,e)[3];
+  const der=(j,i)=>{let x=[a,0,1],y=x.slice();x[i]+=h;y[i]-=h;return sg*(hg(...x,e)[j]-hg(...y,e)[j])/(2*h)};
+  let A=der(1,0),B=der(2,1),C=der(1,2),D0=der(3,2);
+  if(Math.abs(C-der(3,0))>1e-7||Math.abs(hg(a,0,1,e)[1])>1e-12)throw Error("Hessian");
+  return {e,sg,a,f,A,B,C,D0};
+ }
+ function params(b,K,M){
+  let {A,B,C,D0}=b,D=K+D0,v=A*B/4,w=D/M,disc=(v-w)**2+B*C*C/M;
+  if(D<=0||v<=0)throw Error("unphysical mechanical baseline");
+  let alpha=0,beta=0;
+  if(disc<0){let x=(v+w)/2,y=Math.sqrt(-disc)/2,R=Math.hypot(x,y);alpha=Math.sqrt((R-x)/2);beta=Math.sqrt((R+x)/2)}
+  else {let x=(v+w-Math.sqrt(disc))/2;if(!(x>0))throw Error("nonoscillatory root");beta=Math.sqrt(x)}
+  return {D,v,w,disc,alpha,beta};
+ }
+ function band(b,K){
+  let {A,B,C,D0}=b,D=K+D0,v=A*B/4,q=B*C*C-2*v*D;
+  let delta=q*q-4*v*v*D*D;
+  return delta>0?[(-q-Math.sqrt(delta))/(2*v*v),(-q+Math.sqrt(delta))/(2*v*v)]:null;
+ }
+ function rk(f,x,h){let add=(x,k,s)=>x.map((v,i)=>v+s*k[i]),a=f(x),b=f(add(x,a,h/2)),c=f(add(x,b,h/2)),d=f(add(x,c,h));return x.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6)}
+ function run(b,K,M,p=2,step=.002,amp=1e-7){
+  let z=params(b,K,M),{alpha,beta,v}=z,{A,B,C,sg,e,a,f}=b;
+  let Lr=alpha*alpha-beta*beta,Li=2*alpha*beta;
+  let rr=-(Lr+v)/(B*C/4),ri=-Li/(B*C/4);
+  let u=[1,2*alpha/B,rr,M*(alpha*rr-beta*ri)];
+  let norm=x=>Math.hypot(...x),n=norm(u);u=u.map(x=>x/n);
+  let x0=[a,0,1,0],x=x0.map((v,i)=>v+amp*u[i]);
+  function V(R){return K*(R**p-1-p*(R-1))/(p*(p-1))}
+  function force(R){return K*(R**(p-1)-1)/(p-1)}
+  function F(x){let [a,b,R,P]=x,[_,ha,hb,hR]=hg(a,b,R,e);return [sg*hb/2,-sg*ha/2,P/M,-sg*hR-force(R)+f]}
+  function H(x){let [a,b,R,P]=x;return sg*hg(a,b,R,e)[0]+P*P/(2*M)+V(R)-f*(R-1)}
+  let period=2*pi/beta,cycles=alpha?Math.max(1,Math.min(6,Math.floor(5/(alpha*period)))):8,T=period*cycles,N=Math.ceil(T/step),dt=T/N,H0=H(x),dr=0,maxAmp=0;
+  for(let j=0;j<N;j++){x=rk(F,x,dt);dr=Math.max(dr,Math.abs(H(x)-H0));maxAmp=Math.max(maxAmp,norm(x.map((v,i)=>v-x0[i])))}
+  let final=norm(x.map((v,i)=>v-x0[i])),meas=Math.log(final/amp)/T;
+  if(Math.abs(meas-alpha)>2e-4||dr>1e-9)throw Error("dynamics "+JSON.stringify({e,K,M,p,alpha,meas,dr}));
+  return {e,sg,K,M,p,step,amp,alpha,beta,meas,dr,cycles,final,maxAmp};
+ }
+ let bases=[0,.02,.08].map(e=>base(e)),rows=[],random=[],controls=[];
+ let b=bases[0],phi=(1+Math.sqrt(5))/2;
+ if(Math.abs(b.a-phi**(-1.5))>1e-12||Math.abs(b.C+b.a*b.A)>1e-7||Math.abs(b.D0+1-b.a*b.a*b.A)>1e-7)throw Error("scaling identities");
+ let maxHessianRefine=0;
+ for(let b of bases){
+  let fine=base(b.e,1,5e-6);for(let k of ["A","B","C","D0"])maxHessianRefine=Math.max(maxHessianRefine,Math.abs(b[k]-fine[k]));
+  for(let K of [10,20,60]){
+   let [lo,hi]=band(b,K),Mres=(K+b.D0)/(b.A*b.B/4);
+   for(let M of [.8*lo,Mres,1.2*hi])rows.push(run(b,K,M));
+  }
+ }
+ let K=20,Mres=(K+b.D0)/(b.A*b.B/4);
+ for(let p of [2,3,4,6])controls.push(run(b,K,Mres,p));
+ controls.push(run(b,K,Mres,2,.001),run(b,K,Mres,2,.002,1e-6));
+ let pos=base(0,-1);controls.push(run(pos,K,(K+pos.D0)/(pos.A*pos.B/4)));
+ let seed=20261202;
+ function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/2**32}
+ for(let j=0;j<12;j++){let K=10+50*rand(),M=(K+b.D0)/(b.A*b.B/4)*Math.exp((2*rand()-1)*Math.log(5));random.push(run(b,K,M))}
+ let all=[...rows,...controls,...random];
+ return {bases,bands:bases.map(b=>({e:b.e,bands:[10,20,60].map(K=>({K,limits:band(b,K),res:(K+b.D0)/(b.A*b.B/4)}))})),rows,controls,random,maxHessianRefine,maxEnergyDrift:Math.max(...all.map(x=>x.dr)),maxGrowthError:Math.max(...all.map(x=>Math.abs(x.meas-x.alpha))),n:all.length,unstable:all.filter(x=>x.alpha>0).length};
+}
+console.log(JSON.stringify(certificate(),null,2));
+~~~
+
+### Manager handoff / RESUME HERE
+P1 OPEN. Rigid disk stability fails in a nonempty interval when a negative-energy vortex mode exchanges energy with positive boundary motion. No universal arithmetic threshold or new law; no notification warranted. The surrogate is not a physical moving-wall derivation. Next distinct test: multiple confined dipoles in a fixed disk with regularized cores, or a genuinely energy-conserving compressible wave-vortex model with independently calibrated mode energies and backreaction. No fitted prime spectrum; avoid soliton and optical orbital lanes. Preserve previous results and all gates.
