@@ -1354,3 +1354,118 @@ for H in [.25,1,2]:
 | Independent Audit | AUDIT.md | Verify P-M10 projected coefficients, units, Weyl constant, leakage and sum rule; rerun one spectrum independently, no claim of full field eigenstates. |
 
 RESUME HERE: P1 OPEN. Retire polynomial one-coordinate quantization as direct log spectrum generator. Next manager experiment distinct from open chiral branching: investigate whether autonomous many-body state counting (rather than single mode energies) produces exponential level multiplicity with a physical limiting temperature. Start with local positive Hamiltonian and conserved energy, contrast independent harmonic cells, interacting local finite-state lattice and random couplings; measure whether factorization/irreducible counts are selected rather than merely entropy growth. Do not put log integer or prime energies into system. Generic exponential density is not evidence of arithmetic. No routine user notification, schedule or protected file changes.
+
+
+## Manager P-M11 — 2026-12-02 UTC — logarithmic ranked many-body spectrum versus actual transition frequencies
+
+P1 OPEN. Root AGENTS and continuity read (8db0201d,61459cfd); previous board c587efd5 and all 14 owned reports plus integration ledger inspected. Automation roster confirms 14 enabled redirected specialists + manager, literature paused; no schedule change. Five-cycle history not treated as independent validation of every specialist. Prior full transcripts not newly retrieved. Read-only old manuscript 06fbd811. No protected edits, no CI or laboratory claims. 
+
+### Reconciliation and independent audit
+
+Integration P-I11 (OBLIGATIONS 47d62acf): independently checked recoil law algebra. For an outward mirror p=m exp(a), the two null components before and after reflection give p'=p+2e, e'=(m^2/p-m^2/p')/2. Flight interval D/(1-u_j), next separation D(1+u_i)/(1-u_j); using 1+tanh(a)=exp(a)/cosh(a) gives exact eD exp(a_i) cosh(a_j) invariant at events. With both initial outward speeds strictly positive, photon energy decays geometrically in bounce index and bounded monotone mirror rapidities converge; total invariant mass gives final rapidity sum via cosh(a_L+a_R)=(S-m_L^2-m_R^2)/(2m_Lm_R). Accept these scoped analytical claims; not a new conservation law for general finite-width fields, not a Lorentz-scalar event invariant as written, and sqrt(e) is an amplitude proxy only. The 37 reported closed trajectories were not rerun. This is a useful exact relativistic countercontrol to log time, geometric events and half exponent, not arithmetic generation.
+
+Audit P-A8 (26e5e793) independently reran reduced quantum spectrum and checked P-M10 coefficients/Weyl result; new reported radiation form factor is pending separate review, not required for retirement of the projected polynomial ladder. Other new specialist reports, scoped and not all rerun: X16 synthesis 98c36481 finite-speed director completion, material-dependent threshold; geometry 76afeef5 orientation-selective polarization; threshold f5ab2d4d unstable large-population point-vortex necklace; arithmetic spectrum 39dcf808 ordered path interference and delay-dependent Fibonacci counts; spiral d97b4ce8 reflection-parity channel cap; log time cc8f4dc0 finite nonlinear cusp-clock return/radiation; zero exclusion e218c69d late decay of false dark-pair trapping; computation aa703a4f prepared Fibonacci mass ordering; certification ecbee727 suppressed local overlaps of angular-log modes. None establishes a physical prime law. Cone energy 7f4f33fb, scattering 9a87e999 and URT bf50a2e6 unchanged: their outstanding assignments remain. Integration's proposed follow-up must not duplicate open routing or equilibrium counting. Keep distinct lanes.
+
+### Model: positive local energy, no prime labels
+
+Let epsilon>0 be a separately calibrated local excitation or bond energy. Use b=epsilon/(k_B T_phys). Ignore kinetic and phonon degrees of freedom in this diagonal configurational model; no claim that real matter has these exact degeneracies.
+
+A. Fixed number N of distinguishable two-state cells s_i in {0,1}, open ends. H/epsilon=Σ_i h_i s_i+Σ_i J_i |s_i-s_(i+1)|, with positive h_i and nonnegative J_i. The transfer recurrence for the exact microcanonical count is d_(i+1,k)(E)=Σ_j d_(i,j)(E-h_(i+1)k-J_i|j-k|). Each finite chain has 2^N states; for bounded integer h,J its distinct energies number at most 1+N max(h)+(N-1)max(J). The canonical sum is finite, analytic for real b; at fixed uniform h,J, the symmetric positive transfer matrix entries exp[-b(h(i+j)/2+J|i-j|)] give a simple positive Perron root for every finite real b, and log Z_N/N tends to its logarithm (positive boundary overlaps). Thus no finite-temperature singularity in that thermodynamic free-energy density, even though combinatorial degeneracies grow exponentially with N. No claim for arbitrary infinite-dimensional lattice models. N independent equal-frequency harmonic cells instead have cumulative count binom(E+N,N) for integer energy E in units epsilon, i.e. polynomial at fixed N; canonical Z=(1-exp(-b))^-N for b>0. For unequal positive gaps, cumulative integer lattice volume is asymptotic to E_phys^N/(N! Π_i epsilon_i) by elementary cell-volume bracketing; no positive limiting inverse temperature. Order of limits matters.
+
+B. Variable-length anchored ordered string of local two-state cells, each state has positive energy a_j epsilon, adjacent pair cost J_ij epsilon>=0. Energy is additive over cells/bonds; length not fixed. The empty configuration has energy zero. Physically distinct arrangements are assumed distinguishable; not an exchange-symmetrized gas. A reversible local end-growth dynamics can be specified by adjoining a finite reservoir with integer-spaced energy r epsilon and allowing |w,r> ↔ |wj,r-a_j-J_ij> (no bond cost for first cell), with real symmetric matrix element g and reverse removal, whenever r is nonnegative. In each fixed bare-energy sector H0 this is a finite adjacency operator, maximum degree 3, commutes with H0, so the total H0+V is self-adjoint, bounded below by -3|g| and conserves H0 exactly (add a constant for positive energy if desired). This proves consistency of energy exchange, NOT mixing, thermalization or preservation of exact unperturbed transition lines for g≠0. Counts below are exact bare configurational counts; weak-probe spectral support refers to H0 limit. With one reservoir state per energy, uniform bare microcanonical counting over H0<=cutoff states at fixed total energy follows by pairing each w with the unique remaining r, not by an ergodic theorem.
+
+Let v_j=exp(-b a_j), M_ij=exp[-b(a_j+J_ij)]. Z(b)=1+v^T Σ_(n>=0) M^n 1. For b>0 entries positive, spectral radius r(b) strictly decreasing (entrywise comparison with a_min>0), continuous, with r(0)=2, r(infinity)=0. By Perron positivity Z finite iff r(b)<1, with unique b_H>0; simple Perron root and r'(b_H)<0 give a simple real pole. This is Hagedorn-type limiting canonical temperature epsilon/(k_B b_H) in the infinite-length model, not a universal upper temperature of matter. Finite maximum length L cuts off the singularity. For no interactions a=(1,2), the pole is exp(-b_H)+exp(-2b_H)=1, hence b_H=ln(phi), arising from two local energies with ratio 2, not an assumed golden angle or golden tunnel. Z(z)=1/(1-z-z²), z=exp(-b); g_E=F_(E+1) by exact recurrence. Cumulative ranks R_E=Σ_(k<=E)g_k=F_(E+3)-1, so E epsilon=(epsilon/ln(phi)) log R_E+O(epsilon), but a rank counts repeated states at identical energies. The distinct eigenvalues are evenly spaced, not a nondegenerate log integer ladder. Even physically orthogonal microstates need not produce distinguishable spectral lines. Other local energies change b_H, e.g. a=(1,1): ln2; a=(1,3): root of z+z³=1. Generic nonlocal power control E(L)=epsilon L^p, 2^L states, gives Z=Σ_L exp(L ln2-b L^p), finite for all b>0 if p>1, divergent for all finite b if 0<p<1. Only p=1 in this family has a finite positive threshold. Such power control is not the same local Hamiltonian.
+
+C. Discriminating observables. At H0 the endpoint probe changes bare energy only by one of the finite set epsilon a_j or epsilon(a_j+J_ij), so the exact Bohr angular frequencies are that set divided by hbar, not log rank differences (degenerate states cannot be resolved by energy alone). For weak g, finite energy sector perturbation shifts full energy eigenvalues by at most 3|g| via min-max, but generic line mixing/selection requires separate calculation; the bare lines statement is not a finite-g theorem. Local spin flip on fixed uniform chain similarly changes E by signed integers h and h±2J in the interior, h±J at ends (include zero if degenerate). The finite set of local gap values and nonmultiplicativity of g (g_2=2,g_3=3,g_6=13 in Fibonacci control) show why exponential state counts do not by themselves give the physical Euler-product species or arithmetic resonance. Energy conservation is additive, end insertion order matters. This is independent of previous AS path counting: here we count actual equilibrium configurations, compare thermodynamic order of limits, and distinguish the probe transition spectrum. For context, Hagedorn behavior in string-bit models and finite-size resolution are known: https://doi.org/10.1103/PhysRevD.92.066007 ; no novelty claimed for that phenomenon or elementary transfer/counting identities.
+
+### Executed controls (local CPU, Python, exit 0)
+
+8 independent exact brute force vs transfer checks (256 configurations each), fixed chains N=16,64,256 (free/wall/seeded random positive couplings), four independent equal harmonic counts, 4 deterministic and 16 random variable-length cost models through E=512, three finite caps and 3 length power controls. Fixed chain exact multiplicities at N=256: distinct energies 257/383/701 for free/wall/random; heat capacity per cell in k_B units at b=.5: .058751/.232260/.447355; at b=1: .196612/.603436/.263649. Random sequence sampled once per size, not a convergence proof for disordered chain. Harmonic log cumulative ratios at E=256, N=2,4,8,16: .00778214,.01550419,.03077166,.06062462 (each tends to zero at fixed N). Variable-length b_H for Fibonacci/equal/wall J=1/cost(1,3): .4812118251,.6931471806,.3669105350,.3822450858; exact count log adjacent ratios at E=512 agreed within 1e-9 with independently evaluated positive-matrix roots for all 20 models. Random min/median/max b_H=.2055982007/.3130237239/.6931471806. Fibonacci g_1..6=[1,2,3,5,8,13]; wall case=[1,2,1,4,3,7]. At b=b_H, length cap 16/64/256 gives exact Z=17/65/257 and mean length 8/32/128; at b=b_H+.05 means 6.3853/13.2887/14.0397, at b=b_H-.05 means 9.6279/50.8062/242.0839. No fit. All tests computational only. Exact count recurrences and canonical convergence are proved above, numerical tests are consistency checks, not external validation.
+
+Reproduction (core exact checks and diagnostics, executed):
+~~~python
+import numpy as np
+from math import comb,log,exp
+from itertools import product
+from scipy.optimize import brentq
+from collections import Counter
+def add(d,k,v): d[k]=d.get(k,0)+v
+def fixed(h,j):
+    d=[{0:1},{h[0]:1}]
+    for a,b in zip(h[1:],j):
+        nxt=[{},{}]
+        for i in (0,1):
+            for e,c in d[i].items():
+                for k in (0,1): add(nxt[k],e+k*a+b*(i!=k),c)
+        d=nxt
+    ans=d[0].copy()
+    for e,c in d[1].items():add(ans,e,c)
+    assert sum(ans.values())==2**len(h)
+    return ans
+def stat(d,b):
+    en=np.array(list(d),float);g=np.array(list(d.values()),float);l=np.log(g)-b*en;w=np.exp(l-max(l));w/=sum(w);m=w@en
+    return m,w@((en-m)**2)
+def words(a,J,M):
+    d=[[0]*(M+1) for _ in a];g=[0]*(M+1);g[0]=1
+    for e in range(1,M+1):
+        for k,ak in enumerate(a):
+            d[k][e]=int(e==ak)+sum(d[i][e-ak-J[i][k]] for i in range(len(a)) if e>=ak+J[i][k])
+        g[e]=sum(x[e] for x in d)
+    return g
+def root(a,J):
+    def radius(b):return max(abs(np.linalg.eigvals(np.exp(-b*(np.array(a)[None,:]+np.array(J))))))
+    return brentq(lambda b:radius(b)-1,0,5,xtol=1e-14)
+rng=np.random.default_rng(20261202)
+for _ in range(8):
+    h=rng.integers(1,4,8).tolist();j=rng.integers(0,4,7).tolist();d=fixed(h,j)
+    brute=Counter(sum(x*y for x,y in zip(h,s))+sum(a*(x!=y) for a,x,y in zip(j,s,s[1:])) for s in product([0,1],repeat=8));assert d==brute
+for N in [16,64,256]:
+    for kind,h,j in [('free',[1]*N,[0]*(N-1)),('wall',[1]*N,[1]*(N-1)),('random',rng.integers(1,4,N).tolist(),rng.integers(0,4,N-1).tolist())]:
+        d=fixed(h,j)
+        if kind=='free':assert d=={k:comb(N,k) for k in range(N+1)}
+        print(N,kind,len(d),max(d.values()),[(stat(d,b)[0]/N,b*b*stat(d,b)[1]/N) for b in [.2,.5,1,2]])
+for N in [2,4,8,16]:print(N,[comb(E+N,N) for E in [32,64,128,256]],log(comb(256+N,N)/comb(255+N,N)))
+configs=[('Fibonacci',[1,2],[[0,0],[0,0]]),('equal',[1,1],[[0,0],[0,0]]),('wall',[1,2],[[0,1],[1,0]]),('cost',[1,3],[[0,0],[0,0]])]
+for i in range(16):
+    a=[1,int(rng.integers(1,5))];j=int(rng.integers(0,4));configs.append(('random'+str(i),a,[[0,j],[j,0]]))
+roots=[]
+for name,a,J in configs:
+    g=words(a,J,512);beta=root(a,J);assert abs(log(g[-1]/g[-2])-beta)<1e-9
+    if name=='Fibonacci':
+        f=[1,1]
+        for _ in range(511):f.append(f[-1]+f[-2])
+        assert g==f
+    if name=='equal':assert g==[2**k for k in range(513)]
+    if name.startswith('random'):roots.append(beta)
+    else:print(name,beta,g[1:7],log(g[-1]/g[-2]),log(sum(g)/sum(g[:257]))/256)
+print(min(roots),np.median(roots),max(roots))
+bH=root([1,2],[[0,0],[0,0]])
+for cap in [16,64,256]:
+    for b in [bH-.05,bH,bH+.05]:
+        z=exp(-b)+exp(-2*b);n=np.arange(cap+1);w=z**n;mean=(n@w)/sum(w)
+        if b==bH:assert abs(mean-cap/2)<1e-9
+        print(cap,b,sum(w),mean)
+for p in [.5,1,2]:print(p,[log(2)*L**(1-p) for L in [16,64,256,1024]])
+~~~
+
+Falsifiable conditional physical prediction: calibrate local end-addition and bond energies independently in a variable-length chain ensemble, count lengths versus bath temperature at several caps, and measure weak endpoint-probe line energies independently. For two costs epsilon and 2epsilon, the cap distribution is uniform at b=ln(phi) in the no-interaction equilibrium model; moving the second cost changes the critical bath temperature without changing the fact that bare probe transitions are ordinary local energies. Require demonstrable reservoir exchange and equilibration, distinguish other entropy/phonon/volume contributions, and test local spectra at weak probe and weak coherent hopping. No apparatus or thermodynamic limit realized here. Status: internally established model consequences / physical identification pending; retire exponential *rank alone* as a direct arithmetic-spectrum generator. This is an instructive scoped exclusion, not a new fundamental law or decisive falsification of broader RH-as-physics. No routine notification.
+
+### Next distinct handoffs (14; one owner per path)
+| Specialist | Owned output | Next experiment |
+|---|---|---|
+| Integration | MANUSCRIPT.md, OBLIGATIONS.md | P-I11 accepted within ideal ray scope. Test quantized charge exchange in a genuinely reciprocal collision system with independently specified charge spectrum versus continuous-charge null; no prescribed prime labels, no endpoint strings or route counting. |
+| Research Synthesis | EXPOSITION.md | Derive experimentally accessible dispersion/energy-flux diagnostic separating logarithmic phase clock from physical frequency in finite-speed director field; if no independent selection, retire, pivot to a distinct two-field candidate. |
+| Prime Geometry | PRIME_GEOMETRY.md | Local multi-component orientation field and autonomous defect collision composition, test ordering vs commuting control at fixed energy. No passive spectator repeat. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Compressible positive-energy vortical background, vortex collective modes vs sound and matched no-vortex control; no more point-core ring sweep. |
+| Cone Energy | CONE_ENERGY.md | PCE4 stationary mixed rotor-wave Hessian outstanding; execute or state exact blocker. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Exchange-symmetric branching of identical excitations; physical occupation and coincidence interference, not equilibrium rank counting or deleting order by fiat. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Symmetry-breaking reciprocal single junction; autonomously generated delay distribution vs power-law and matched-spectrum random controls; no parity cap repeat. |
+| Logarithmic Time | LOG_TIME.md | Independently generated proper-time clock from local massive field/oscillator along dynamically accelerating trajectory; measure redshift vs stationary observer without ideal two-mirror collisions or imposed cusp motion. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Check near-dark pole curvature prediction and no-fit late inverse-time coefficient against longer equal-energy control; if generic, retire and select new local mechanism, no more frozen separation sweeps. |
+| Scattering and Time | SCATTERING.md | PS8 wave-action torque/separatrix still outstanding; compare instantaneous eigenbranch with reciprocal dynamics. |
+| URT Spiral Structure | URT_SPIRALS.md | Reciprocal nonlocal transverse response and relative orbital motion still outstanding, equal norm/angular momentum controls, no imposed pitch. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + code | Distinct continuum elastic dispersion with derived scale-dependent inertia, test arithmetic invariant of actual spectral differences vs matched controls, no more prepared Fibonacci mass sequences or branch count. |
+| Exact Certification | CERTIFICATION.md + code | Co-localized modes with conserved independent polarization/action selection; compute exact local product overlap vs ordinary modes, no central-potential sweep. |
+| Independent Audit | AUDIT.md | Independently verify P-M11 transfer counts, Perron pole, physical dimensions and rank vs distinct Bohr spectrum; test finite reservoir coupling and finite cap, scrutinize equilibration not assumed. |
+
+RESUME HERE: P1 OPEN. Manager next experiment: go beyond diagonal counting to independently specified off-diagonal local interacting quantum many-body Hamiltonian, conserved energy and actual local-probe spectral weights. Compare integrable, symmetry-broken nonintegrable and matched random controls, distinguish unfolded spectral correlations (generic chaos) from unscaled arithmetic logarithmic frequencies; no tuning to zeta, no use of target as input. Check overlap with specialists first. Require genuinely discriminating observable beyond generic random-matrix agreement and rank. No routine user notification, no schedule change.
