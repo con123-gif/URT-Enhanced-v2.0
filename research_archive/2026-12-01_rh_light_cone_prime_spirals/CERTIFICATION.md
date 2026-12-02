@@ -4188,3 +4188,113 @@ if __name__=='__main__':run()
 ~~~
 
 RESUME HERE / manager handoff: C14 supplies a spatially resolved conserved-energy selection constraint independent of frequency-tail integration, and explicit bounded-strain coherent controls. No prime-specific physics or RH implication. Independent audit pending; no routine user notification. Retire symmetric shrinking-tree mode count as standalone arithmetic evidence unless an independently generated coupling can break the symmetry while maintaining physical budgets. If manager assigns further work, test such dynamical symmetry breaking against this projector baseline rather than repeating prescribed forcing sweeps.
+
+
+## C15 — 2026-12-02 — autonomous reciprocal symmetry breaking: dynamic excitation vs static dark deformation
+
+Manager P-M8 BOARD blob 9b179049b18b19544a0de88bc3c0f664dc9ff40b, C14 CERTIFICATION blob d48c19c49c04383fb06425aad65fe20861ffaf20. Read AGENTS and CONTINUITY_PROTOCOL. P1 OPEN. Prior full transcripts not recovered; latest user directive physics first. No old gate, workflow, queue, or peer file changed.
+
+Physical hypothesis: an autonomous movable symmetry-breaking element can transfer energy into high-frequency antisymmetric modes, potentially overcoming C14's static smooth-drive bound. Test a mass-normalized two-mode reduction of a symmetric tree with a finite-inertia angular actuator. This is a proposed effective modal coupling, not a derivation of local tree junction mechanics or its matrix elements. The bright mode b has unit angular frequency, the antisymmetric coordinate d has frequency w. C14 suggests high deep-mode frequencies of order inverse path length; test w increasing geometrically, other powers and random jitter. No prime or zeta input. Unit time is inverse bright angular frequency; coordinates mass-normalized using a reference displacement scale; energy unit is reference mass times displacement squared times bright angular frequency squared; angle dimensionless, I dimensionless inertia in the corresponding units.
+
+Positive autonomous Hamiltonian:
+H = (p²+v²+I z²+b²+w²d²)/2 + e w b d cos(q), with p=b', v=d', z=q', I>0, 0<=e<1. The normalized off-diagonal stiffness is e cos(q); the assumed scaling e w is a generous fixed relative stiffness rather than a fixed absolute stiffness. Equations b''=-b-e w d cos(q), d''=-w²d-e w b cos(q), I q''=e w b d sin(q). Reciprocal rotor backreaction, no external time dependence. H is exactly conserved and its quadratic mechanical potential is bounded below by (1-e)(b²+w²d²)/2. At e=0 bright and dark sectors decouple. At q=0,z=0 the rotor remains frozen exactly, a static broken-symmetry control. The rotor is free, not a harmonic oscillator with a prescribed frequency.
+
+Important observable distinction: F=e b cos(q), D=w d+F. Completing the square gives H=(p²+I z²+(1-e²cos²q)b²)/2 + (v²+D²)/2. Hence E_dyn=(v²+D²)/2 is the nonnegative instantaneous excess dark energy above the displaced equilibrium at fixed b,q; E_raw=(v²+w²d²)/2 includes static strain. E_dyn is not the exact normal-mode projection of the interacting system, and neither dark quantity is separately conserved. Prepare b=1,p=0,d=-e cos(q0)/w,v=0, so E_dyn(0)=0. This prepared conditional equilibrium is not the ground state of the whole rotating system, nor the same initial drive as C14.
+
+Exact finite-time theorem: Z=D+i v obeys Z'=-i w Z+F'. Thus with Z(0)=0,
+|Z(t)| <= (|F'(0)|+|F'(t)|+integral_0^t |F''(u)|du)/w
+by one integration by parts. At fixed total energy E, fixed I and e, put B=sqrt(2E/(1-e)), V=sqrt(2E), Q=sqrt(2E/I). Then |b|,|w d|<=B, |p|,|v|<=V, |q'|<=Q, |b''|<=(1+e)B, |q''|<=e B²/I. Product differentiation gives
+M1=e(V+B Q) >= |F'|,
+M2=e[(1+e)B+2VQ+B Q²+e B³/I] >= |F''|.
+Consequently sup_{0<=t<=T} E_dyn(t) <= (|F'(0)|+M1+T M2)^2/(2 w²), as well as E_dyn<=E. Uniform at fixed physical time T, fixed I, fixed E, fixed e. It excludes order-one high-frequency dynamic excitation in this specific prepared finite-actuator model as w tends to infinity, while nonzero quasistatic raw dark strain can persist. The bound is not uniform for T growing with w, rotor inertia shrinking with w, unbounded rotor energy, externally powered modulation, or pre-excited dark modes; no claim about arbitrary tree couplings, increasing mode count, or arithmetic. The theorem is an exact ODE inequality, not a new physical law.
+
+Executed local Python/NumPy/Numba velocity Verlet, 78 cases, 3,698,478 steps, exit 0. T=30, e=.15, fixed I=1 and q0=0,z0=1 yield E=.98875. Time steps <=.04/w and .02/w for main sweep, additionally limited by initial rotor speed. All finite-model energy drift checks passed, maximum relative drift 1.3042943198160462e-4 across all runs. Fine fixed-budget worst relative peak-change under halving dt: 5.855338672631099e-4; frozen control 9.698524543115929e-5. No interval enclosure. Numerical bound assertion uses upper energy from sampled drift, not exact conserved numerical flow. Frozen control carries .5 less total active energy; equivalent total energy can be matched by an uncoupled spectator rotor, which cannot change this control trajectory. Decoupled e=0 control gives exactly zero dark excitation. Three power ladders w=base^J, base=1.6,2,2.5, J=2..6, random initial phases, plus independently jittered frequencies with random phases; seeded illustrative controls, not ensemble statistics. No golden-specific coupling asserted.
+
+Fine-step main data (w, peak E_dyn, peak E_raw):
+2 .41641655021705987 .45598441691615077
+4 .002618322468859243 .015045743467616269
+8 .0003087065533495875 .01258760548512018
+16 .00005672928919985391 .011758998042293254
+32 .00001238254460093298 .011426362771243894
+64 .0000029079428837143422 .011415483167267376
+128 .0000007048507637514665 .011409083797946673
+256 .00000017346973386018333 .011405250826295057
+Finite log-log peak slopes for w>=16: fixed budget -2.0841378189325153, frozen -2.041307935087494, power phase -2.2486444563679497, random frequency -1.9848114325305914. Slopes descriptive, not asymptotic proof. Raw strain at w=256 overstates maximum dynamic energy by about 65,750 times (different peak instants). Exact inequality is intentionally conservative, not a fitted coefficient.
+
+Positive resonance controls: initialize rotor speed w-1 (chosen difference-frequency control, not emergent selection). Fixed I=1 then requires total energy E=.48875+(w-1)^2/2. Peak E_dyn for w=4,8,16,32 respectively 1.067519,2.665696,6.338641,14.378649. Alternatively choose I=(w-1)^(-2) to keep E=.98875 while changing the physical inertia; corresponding peaks .297232,.275033,.205468,.288196. Thus the suppression is not caused by integrator inability to excite high-frequency modes: faster actuation can activate them, at an explicit energy or inertia cost. No claim of universal resonance condition beyond this tested prepared control. The model permits a measurable comparison of static deformation versus excess energy, rotor inertia and transient response in a two-mode mechanical analogue.
+
+Reproduction (executed core; Python numpy 2.3.5, numba 0.65.1; output relative path):
+~~~python
+import json
+import numpy as np
+from numba import njit
+
+@njit
+def accel(b,d,q,w,e,I):
+    return -b-e*w*d*np.cos(q), -w*w*d-e*w*b*np.cos(q), e*w*b*d*np.sin(q)/I
+
+@njit
+def measure(b,d,q,p,v,z,w,e,I):
+    F=e*b*np.cos(q)
+    H=.5*(p*p+v*v+I*z*z+b*b+(w*d)**2)+F*w*d
+    return H,.5*((w*d+F)**2+v*v),.5*((w*d)**2+v*v)
+
+@njit
+def run(w,e,I,q0,z0,T,step):
+    b,p=1.,0.;q,z=q0,z0;d,v=-e*np.cos(q)/w,0.
+    H0,_,_=measure(b,d,q,p,v,z,w,e,I)
+    n=int(np.ceil(T*max(w,abs(z0),1.)/step));dt=T/n
+    a,c,h=accel(b,d,q,w,e,I)
+    peak=raw=err=0.; integral=0.;last=0.
+    for j in range(n+1):
+        H,ex,un=measure(b,d,q,p,v,z,w,e,I)
+        peak=max(peak,ex);raw=max(raw,un);err=max(err,abs(H/H0-1));last=ex
+        if j==n:break
+        p+=.5*dt*a;v+=.5*dt*c;z+=.5*dt*h
+        b+=dt*p;d+=dt*v;q+=dt*z
+        a,c,h=accel(b,d,q,w,e,I)
+        p+=.5*dt*a;v+=.5*dt*c;z+=.5*dt*h
+    E=H0*(1+err);B=np.sqrt(2*E/(1-e));V=np.sqrt(2*E);Q=np.sqrt(2*E/I)
+    M1=e*(V+B*Q);M2=e*((1+e)*B+2*V*Q+B*Q*Q+e*B**3/I)
+    Fdot0=-e*np.sin(q0)*z0
+    bound=.5*((abs(Fdot0)+M1+T*M2)/w)**2
+    return H0,peak,raw,last,err,bound,n
+
+def main():
+    rows=[];rng=np.random.default_rng(20261202)
+    def case(label,w,q=0.,z=1.,I=1.,e=.15,T=30.,step=.04):
+        vals=run(w,e,I,q,z,T,step)
+        out=dict(zip(('H0','peak','raw','last','energy_err','bound','steps'),[float(x) for x in vals]))
+        out.update(label=label,w=float(w),q=float(q),z=float(z),I=float(I),e=float(e),T=T,step=step)
+        assert out['energy_err']<.002,(label,w,out)
+        assert out['peak']<=out['bound']+1e-10,(label,w,out)
+        rows.append(out);return out
+    for w in [2.,4.,8.,16.,32.,64.,128.,256.]:
+        for step in [.04,.02]:
+            case('fixed_budget',w,step=step)
+            case('frozen',w,z=0.,step=step)
+        case('uncoupled',w,e=0.)
+    for base in [1.6,2.,2.5]:
+        for J in range(2,7):
+            w=base**J
+            case('power_phase',w,q=rng.uniform(-np.pi,np.pi))
+            case('random_frequency',w*np.exp(rng.uniform(-.2,.2)),q=rng.uniform(-np.pi,np.pi))
+    for w in [4.,8.,16.,32.]:
+        case('fast_rotor_extra_energy',w,z=w-1.,step=.02)
+        case('fast_rotor_small_inertia',w,z=w-1.,I=1/(w-1.)**2,step=.02)
+    print('cases',len(rows),'steps',int(sum(x['steps'] for x in rows)),'max_energy_error',max(x['energy_err'] for x in rows))
+    for x in rows:
+        if x['label'] in ['fixed_budget','frozen','fast_rotor_extra_energy','fast_rotor_small_inertia'] and x['step']==.02:
+            print(x['label'],x['w'], 'E',x['H0'],'peak',x['peak'],'raw',x['raw'],'bound',x['bound'],'drift',x['energy_err'])
+    for label in ['fixed_budget','frozen','power_phase','random_frequency']:
+        a=[x for x in rows if x['label']==label and x['w']>=16 and (x['step']==.02 or label not in ['fixed_budget','frozen'])]
+        print('log slope',label,np.polyfit(np.log([x['w'] for x in a]),np.log([x['peak'] for x in a]),1)[0])
+    for label in ['fixed_budget','frozen']:
+        a=[x for x in rows if x['label']==label and x['step']==.04];b=[x for x in rows if x['label']==label and x['step']==.02]
+        print('refinement',label,max(abs(x['peak']-y['peak'])/max(y['peak'],1e-30) for x,y in zip(a,b)))
+    assert max(x['peak'] for x in rows if x['label']=='uncoupled')==0
+    with open('c15_results.json','w') as f:json.dump(rows,f,indent=2)
+if __name__=='__main__':main()
+~~~
+
+RESUME HERE / manager handoff: do not count raw static dark strain as high-frequency dynamical activation. Fixed energy and inertia impose finite-time suppression for this reciprocal two-mode model, with fast-actuator positive controls. Next only if assigned: derive actual local vertex coupling matrix elements from one mechanical action and test whether an increasing dark-mode multiplicity can compensate individual suppression under a shared stiffness budget. No prime-specific physics, empirical confirmation or RH result. Independent audit pending. No routine notification.
