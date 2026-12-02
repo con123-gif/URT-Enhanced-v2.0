@@ -2171,3 +2171,74 @@ Technical receipt caveat: the code reconstructs traces in all 2592 evaluations, 
 Physical protocol: use sparse stationary cosine-flux launch events, calibrated positions, two time-resolved angular sensors and a nonabsorbing geodesic analog. Calibrate common frame via direct path, extract J independently per hit, group by reconstructed trace and measure event-weighted counts as well as temporal delay. Compare b=2 with same-area curvature/golden/power/random controls. Finite aperture, diffraction, missed events, imperfect direction/time and common-frame calibration, overlap with other deck classes and exponential cost are essential limitations. Directional tags may separate some paths; no claim that trace alone distinguishes classes with equal J. The result shows a model-specific distinction, not a discovery of an RH law. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact pair kernel, fixed-family limit and conditional marked discriminator; independent manager audit requested. P1 and G1 remain OPEN.
 
 RESUME HERE: P-I23 proof/normalization and P-I24 finite tagged pair measurement are ready for manager review. Next distinct obligation: test how independently specified finite angular and timing resolution (not arbitrary fitting) bounds discriminability of equal-J classes under the actual cosine flux measure; distinguish near-degenerate arithmetic trace from close based arrival times and compare background accidental coincidences. No notification warranted.
+
+
+## P-I25 — 2026-12-02 UTC — finite angular/time resolution and marked orbit discrimination
+
+Preflight: AGENTS.md 8db0201d, CONTINUITY_PROTOCOL.md 61459cfd, BOARD P-M24 handoff, MANUSCRIPT a7940beda6a8da24af4173644e246bff85cb46ad, OBLIGATIONS 58a01bd68450cfcf247491d64c8e1c682cc97001, AUDIT_PA24.md c7a080ff28f68a2e11a50639bc1f832ccb6245a4. Prior P-I20/21 exact frame results accepted in PA20/21; P-I24 pair flux still pending independent audit, not elevated to manuscript. New calculation is integration's follow-up, not independent audit of own P-I24. Available conversation and user correction read; complete old transcript and unrelated Cathedral queue not recovered or used. P-M24 scoped accepted result integrated in MANUSCRIPT. No edits to old gates, protected workflows, board or schedules.
+
+### Deterministic resolution certificate
+
+For P-I24 two calibrated common frames A and B and radius r, define H=B^-1 g B. Exact observed ray reconstruction gives
+ H=B^-1 A K(theta) D(r) K(eta_A) D(L) K(-eta_B) D(-r) K(-phi).
+Angles are boundary bearings and actual tangent angles (radians); L=ct/R. D(l)=diag(exp(l/2),exp(-l/2)), K is the half-angle SL2 rotation. Let d0 be the center distance between A and B in this common development; ||B^-1 A||_2=exp(d0/2) by Cartan decomposition (for arbitrary calibrated oriented frames). Assume r,R,c and frame calibration exact; error vector delta in the five measured quantities theta,eta_A,L,eta_B,phi, using continuous local lifts of angles. For a fixed tagged deck image of center distance d, triangle inequality gives L<=d+2r; if timing length error bounded by e_L, L_max=d+2r+e_L. Along straight interpolation of the five errors, all K factors have operator norm one and derivative norm 1/2; D derivatives have operator norm exp(|l|/2)/2. The sum of absolute factor lengths in the product is bounded by d0+2r+L_max (require nonnegative true L; max abs of interpolated L <= L_max even if a perturbed L is negative). Product rule and integration give, writing S=sum_j |delta_j| and Q=exp((d0+2r+L_max)/2),
+ ||H_meas-H||_2 <= Q S/2,
+ ||H_meas-H||_F <= Q S/sqrt(2),
+ || |tr H_meas|-|tr H| || <= Q S.
+The last absolute bars denote absolute scalar error, from |tr M|<=2||M||_2. Sign of SL2 lift is immaterial for trace and projective distance d_P(U,V)=min(||U-V||_F,||U+V||_F). This is a metric on sign equivalence classes: apply triangle inequality with minimizing signs. For a fixed finite library of tagged images, a true image H_i is uniquely recovered by nearest-projective-pose classification if its minimum separation from all other candidates exceeds sqrt(2) Q_i S_max. If only two images and their distinct traces differ by more than Q_1 S_max+Q_2 S_max, their bounded trace intervals are disjoint. Equal trace can never distinguish them via this scalar. Different trace intervals overlapping does not prove actual equality. No guarantee for unknown background images, common-frame miscalibration or growing orbit libraries. The estimate is conservative, not a lower bound on required instrument performance.
+
+For Q0 Q2, Q1 Q3 in P-I24, J1=2(b+1)/(b-1), J2=4b-2. Their exact trace split is |4b(b-2)/(b-1)|, leading 8|b-2| near b=2. Thus under any nonzero fixed bounded errors, arbitrarily small nonarithmetic perturbations cannot be excluded just by the above trace interval certificate; do not claim universal statistical impossibility (repeated independent noise averaging may help, systematic calibration error does not average). A close based arrival time is a different degeneracy. This is a measurable finite-resolution control, not a new arithmetic law.
+
+### Executed local experiment
+
+Local Python/NumPy (OPENBLAS_NUM_THREADS=1 python /tmp/pi25.py, exit 0; final run supersedes preliminary 16-geometry run). Same native doubled ideal quadrilateral, A=.5+i, B=.5+1.6i, equal r=.02, two marked images; draw 4000 endpoint pairs per image on 256² midpoint grid with probabilities proportional to the actual cosine flux kernel W=a_+ b_+/sinh L, conditional on tagged hits. Five independent additive uniform measurement errors in [-e,e] with e=1e-4,1e-3,1e-2, timing errors in units R/c and angles in radians. 17 geometries: b=2,2.0001,2.001,2.01,2.1,2.16,1+golden ratio,1+sqrt(2),1+2^1.5, eight seeded random b in [1.7,4]. 136000 conditional endpoint samples, reused across three independent measurement-noise draws: 408000 noisy reconstructions, not independent physical launches. Equal class weights for classification metric, NOT actual prior hit probabilities. All per-sample norm/trace assertions passed. Max absolute clean raw projective matrix error 3.67350e-14; max measured trace error divided by event-specific deterministic bound .386910383; max projective Frobenius error divided by its event-specific bound .646598632. All pairwise full-pose classification errors zero, and all 102 directed geometry/noise separation checks sufficient (two classes x 17 x 3). No all-group guarantee. At arithmetic b=2 all scalar classes ambiguous by construction; empirical trace RMS .0002117,.0021147,.0211724, conservative worst bound .004273,.0427492,.4294197. At b=2.0001, gap .000799960004, nearest-trace errors .0235,.424375,.4885. At b=2.001, gap .007996004, nearest-trace errors 0,.02675,.429. At b=2.01, errors 0,0,.02825. At b=2.16, J1=5.4482758621, J2=6.64 and based center distances 3.5336675061,3.5287960792. Nearest-center timing classifier error .5,.5,.499375; trace and full-pose errors zero. This specific simple time classifier is not a claim of Bayes-optimal timing error. The eight random geometries include b=1.98089008854: nearest trace errors all zero, but at e=.01 every scalar reading is compatible with the other class under the deliberately conservative bound; seven other random geometries had no such ambiguity in the sampled controls (not a distributional inference). Golden/power controls have zero nearest-trace and pose errors at all tested resolutions. All samples conditional on a known two-class library and finite grid; no lab, finite wave diffraction, full-group enumeration or CI replay. No finite noise can directly certify exact arithmetic equality.
+
+Reproduction (executed formulas; output condensed):
+~~~python
+import numpy as np
+from math import pi,sqrt,cosh,sinh,acosh
+rng=np.random.default_rng(251202)
+def K(t):
+ t=np.asarray(t)/2;c=np.cos(t);s=np.sin(t);return np.stack([c,s,-s,c],-1).reshape(t.shape+(2,2))
+def D(t):
+ t=np.asarray(t)/2;z=np.zeros_like(t);return np.stack([np.exp(t),z,z,np.exp(-t)],-1).reshape(t.shape+(2,2))
+def F(z):return np.array([[sqrt(z.imag),z.real/sqrt(z.imag)],[0,1/sqrt(z.imag)]])
+def quad(b):return [np.array(q,float) for q in [[[-1,0],[0,1]],[[1,0],[2,-1]],[[(b+1)/(b-1),-2*b/(b-1)],[2/(b-1),-(b+1)/(b-1)]],[[-1,2*b],[0,1]]]]
+def md(a,b):return (a*np.array([-1,1,1]))@b.T
+def pose(G):
+ a,b,c,d=G.ravel();z=(a*1j+b)/(c*1j+d);x,y=z.real,z.imag;h=np.array([(x*x+y*y+1)/(2*y),x/y,(x*x+y*y-1)/(2*y)]);hx=np.array([x/y,1/y,x/y]);hy=np.array([(y*y-x*x-1)/(2*y*y),-x/y**2,(y*y-x*x+1)/(2*y*y)]);w=1j/(c*1j+d)**2;v=1j*w
+ return h,w.real*hx+w.imag*hy,v.real*hx+v.imag*hy
+def circle(G,r,N):
+ h,e,f=pose(G);t=(np.arange(N)+.5)*2*pi/N;a=np.cos(t)[:,None]*e+np.sin(t)[:,None]*f
+ return cosh(r)*h+sinh(r)*a,sinh(r)*h+cosh(r)*a,-np.sin(t)[:,None]*e+np.cos(t)[:,None]*f,t
+def sample(A,B,g,r,N,M):
+ X,n,T,th=circle(A,r,N);Y,m,U,ph=circle(g@B,r,N);C=-md(X,Y);S=np.sqrt(C*C-1);co=md(n,Y)/S;ci=md(X,m)/S;u=md(T,Y)/S;v=-md(X,U)/S;W=np.maximum(co,0)*np.maximum(ci,0)/S
+ i,j=np.unravel_index(rng.choice(W.size,M,p=W.ravel()/W.sum()),W.shape);d=acosh(-md(pose(A)[0][None,:],pose(g@B)[0][None,:])[0,0]);return np.column_stack([th[i],np.arctan2(u[i,j],co[i,j]),np.arccosh(C[i,j]),np.arctan2(v[i,j],-ci[i,j]),ph[j]]),d,pi*sinh(r)*W.mean()
+def reconstruct(A,B,r,x):
+ a,e,L,f,b=x.T;return A@K(a)@D(r)@K(e)@D(L)@K(-f)@D(-r)@K(-b)@np.linalg.inv(B)
+def pd(G,H):return np.minimum(np.linalg.norm(G-H,axis=(-2,-1)),np.linalg.norm(G+H,axis=(-2,-1)))
+A=F(.5+1j);B=F(.5+1.6j);d0=acosh(-md(pose(A)[0][None,:],pose(B)[0][None,:])[0,0]);r=.02;M=4000
+bs=[2,2.0001,2.001,2.01,2.1,2.16,1+(1+sqrt(5))/2,1+sqrt(2),1+2**1.5,*rng.uniform(1.7,4,8)]
+mx=0;maxbound=0;maxclean=0;tot=0;allrows=[]
+for b in bs:
+ Q=quad(b);gs=[Q[0]@Q[2],Q[1]@Q[3]];J=np.abs([np.trace(g) for g in gs]);base=[sample(A,B,g,r,256,M) for g in gs];rows=[]
+ for e in [1e-4,1e-3,1e-2]:
+  errs=[];bounds=[];wrong=0;amb=0;trwrong=0;timewrong=0;cover=0
+  for i,(x,d,p) in enumerate(base):
+   G0=reconstruct(A,B,r,x);maxclean=max(maxclean,np.max(pd(G0,gs[i])));noise=rng.uniform(-e,e,x.shape);G=reconstruct(A,B,r,x+noise);j=np.abs(np.trace(G,axis1=-2,axis2=-1));er=np.abs(j-J[i]);Lmax=d+2*r+e;fac=np.exp((d0+2*r+Lmax)/2);Bnd=fac*np.sum(np.abs(noise),axis=1);tol=fac*5*e
+   mx=max(mx,np.max(er/(Bnd+1e-30)));assert np.all(er<=Bnd+1e-11)
+   H=np.linalg.inv(B)@G@B;Hi=np.linalg.inv(B)@gs[i]@B;Hj=np.linalg.inv(B)@gs[1-i]@B
+   berr=Bnd/np.sqrt(2);me=pd(H,Hi);assert np.all(me<=berr+1e-11);maxbound=max(maxbound,np.max(me/(berr+1e-30)))
+   sepB=pd(Hi,Hj);wrong+=np.sum(pd(H,Hj)<me);cover+=int(sepB>np.sqrt(2)*tol)
+   if J[0]!=J[1]:trwrong+=np.sum(np.abs(j-J[1-i])<er)
+   amb+=np.sum(np.abs(j-J[1-i])<=tol);errs.extend(er.tolist());bounds.append(tol)
+   timewrong+=np.sum(np.abs(x[:,2]+noise[:,2]-base[1-i][1])<np.abs(x[:,2]+noise[:,2]-d));tot+=M
+  rows.append((e,round(float(np.sqrt(np.mean(np.square(errs)))),7),round(max(bounds),7),trwrong/(2*M) if J[0]!=J[1] else None,amb/(2*M),wrong/(2*M),timewrong/(2*M),cover))
+ allrows.append((b,J.tolist(),[x[1] for x in base],rows))
+for row in allrows:print(row)
+print('N',tot,'max trace/bound',mx,'max pose/bound',maxbound,'max clean pose',maxclean)
+~~~
+
+Physical measurement: independently calibrate timing resolution, common frame and both local angular sensors; select marked classes by full pose where separation is certified, then compare trace intervals and independent count rates, not rounded integer histograms. Absolute time uncertainty = (R/c)e_L. A near-degenerate time control can have well-separated traces; an equal-trace control can have different measured times. Real sensors may correlate errors; deterministic bounds do not require independence but the sampling receipt assumes it. This result does not identify wave trace amplitudes or prime logs; geometric arithmetic remains input. No universal physics claim. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped deterministic reconstruction bound, numerical test and finite-library discriminator; independent manager audit requested. P1 and G1 OPEN.
+
+RESUME HERE: P-I25 bounds finite-resolution trace/pose separation under cosine-flux pair sampling; manager audit P-I23/24/25 and PA24 finite-modulus extension still pending. Next distinct obligation: derive conservative measurement cost of *unbiased* tagged-class multiplicity estimation under known finite aperture and independently calibrated classification errors, with false-positive background controls; if cost defeats physically resolved long-orbit statistics, retire this pair-based family as direct arithmetic selector and leave global interference to manager. No routine notification.
