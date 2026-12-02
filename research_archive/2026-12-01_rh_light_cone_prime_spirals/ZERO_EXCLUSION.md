@@ -904,3 +904,105 @@ Twelve clean cases: 480/640 cell responses identical to displayed precision (max
 Physical prediction: calibrate A, q,r by pair hopping spectroscopy; use modulated on-resonance drive with varying switch-on time 1/eta, measure the port quadrature and total energy response, compare to flat and power-tapered chains matched as above. Decreasing detuning resolution reveals finite, log or tunable power susceptibility, then an atom at r>1; finite depth eventually saturates (even chain). To distinguish pure point trapping from a genuine dissipative continuum use long-time return plus resolved lines, not just susceptibility. Actual losses, carrier bandwidth, finite-depth and dynamic-range limits must be measured. No prime statistics, zeta modes, golden selection or universal RH threshold obtained. This is a scoped mathematical model and control, physical identification pending, independent audit pending, no laboratory or CI evidence. No user notification; not a decisive broad falsification. Manager can consolidate this note without a board edit.
 
 RESUME HERE: P1 OPEN. The simple vanishing-link recursion gives compact pure point trapping, so retire it as an irreversible bath. Next single action: derive the port self-energy of a scale-recursive chain with an identical propagating channel attached at each cell (full Hamiltonian conservative), determine if integrated local spectral weight has a robust continuous scaling window and whether it survives fixed total coupling/energy budgets. Keep tree count distinct, compare matched flat/power/random controls and distinguish actual open-channel radiation from compact-chain trapping. Preserve all earlier notes and schedules.
+
+
+## P-Z6 — 2026-12-02: conservative radiative channels turn recursive port response into a continuous, tunable spectral law
+
+Preflight: AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972; continuity 61459cfddab270c187cf628ed60b84749d290a0c; research-state, log and protocol headers read; manager BOARD db3069dbc314f467ddf9502c6384aca9370c0433 and own P-Z5 blob 5d5eb4ed3264d89731d620d666e0350b08e4f9ab read. Follow P-Z5 handoff, not tree-count lane. User's independent physics directive supersedes old Cathedral queue. No old gates or workflows changed. No new historical transcript recovered beyond supplied directives and board.
+
+### Physical model and derivation (internal theorem; physical identification pending)
+
+Use P-Z5 chain in frequency units A=1, even sites e_n, odd sites o_n, links a_n=q^n, b_n=r q^n, 0<q<1, r>0. At each odd site attach a separate identical semi-infinite nearest-neighbor waveguide with hopping B=2, zero diagonal and coupling g_n=sqrt(B*kappa*q^n), kappa=.25. This is a bounded real symmetric full Hamiltonian L; i dpsi/dt=L psi, norm and quadratic energy conserved, common carrier >||L|| makes energy positive. Couplings have units angular frequency (restore all frequencies by multiplying by A). Total squared interface coupling B*kappa/(1-q) finite. The leads have infinite length; no claim that infinite hardware is possible. Matched control splits each cell's g_n^2 equally between separate leads on even and odd sites. This holds total squared interface coupling and its profile fixed, but changes where radiation can escape. Other controls: flat and algebraic taper a_n=f_n, b_n=r f_n, f_n=1 or [1+n(1/q-1)]^-1; correlated random fabrication jitter f_n=q^n u_n, exp(-.1)<=u_n<=exp(.1), u0=1. Same radiation coupling profile. No prime/zeta/golden inputs.
+
+For z=i eta, eta>0, surface lead resolvent is -i l(eta), l(eta)=2/(sqrt(eta^2+4B^2)+eta) by the quadratic continued fraction and decaying branch. Schur elimination gives odd diagonal i D_n with D_n=eta+g_n^2 l(eta), even diagonal i eta. Define F(eta)=-Im <e0,(i eta-L)^-1 e0>=integral eta/(E^2+eta^2) dmu(E). This is port drive quadrature per unit drive, with units inverse frequency; total norm squared per unit drive is F/eta by the resolvent identity. Define C from odd to even by (Cy)_0=a0 y0, (Cy)_n=a_n y_n+b_(n-1)y_(n-1). Then F=<e0,(eta I+C D^-1 C*)^-1 e0>, and two equivalent variational formulas (positive eta):
+F=min_y [||e0-Cy||^2/eta+sum D_n |y_n|^2]
+=sup_x |x0|^2/[eta||x||^2+sum |(C*x)_n|^2/D_n].
+The first follows by completing the quadratic or Woodbury; second is Cauchy-Schwarz in the positive metric. D_n comparable to eta+q^n for eta small, constants fixed q,kappa,B. No imposed continuum spectral-density exponent.
+
+For r<1, use M=floor(log(1/eta)/log(1/q)). Truncate y_n=(-r/q)^n for n<M, zero elsewhere: Cy=e0 plus residual magnitude r^M. This yields
+F<=r^(2M)/eta+sum_(n<M) (eta+O(q^n))(r/q)^(2n).
+For r^2>q, all terms O((r^2/q)^M) (r/q>1). Lower bound: x_n=(-1/r)^n for n<=M, zero elsewhere. C*x supported only at M with magnitude (q/r)^M, x0=1, norm squared O(r^-2M). Denominator O((q/r^2)^M). Therefore F(eta) asymp eta^(d-1), d=log(r^2)/log(q), 0<d<1. At r^2=q, upper bound O(M); sum the M truncated test vectors x^(m) for m=0..M-1. x0=M, C*x has disjoint terminal entries, weighted cost O(M); eta||x||^2=O(eta r^-2M)=O(1), since sum of (M-n)^2 r^-2n is O(r^-2M). Hence F asymp log(1/eta). At r^2<q upper estimate with same M gives limsup <=kappa/(1-r^2/q), since residual and eta sum vanish (also when r=q). For minimizers y(eta), bounded F forces Cy -> e0, hence coordinatewise y_n ->(-r/q)^n by induction. Fatou yields matching liminf. Thus F tends to the stated finite constant. Correlated bounded jitter keeps the truncated y_n=(-r)^n/f_n, truncated x unchanged; comparable weights preserve two-sided exponents. Flat/power controls have exact l2 solution y_n=(-r)^n/f_n, giving finite limiting F=sum kappa q^n |y_n|^2 by upper trial and same Fatou argument.
+
+For both-site split, at i eta each site diagonal has extra g_n^2 l(eta)/2. The odd-site tail continued fraction at first cell is between zero and [eta+g0^2 l(eta)/2]^-1. Therefore F is bounded above and bounded away from zero uniformly for sufficiently small eta, for any r. Merely moving half the same radiation coupling to the driven sublattice removes the singularity.
+
+### Genuine continuous spectrum versus trapped poles
+
+Full port measure is absolutely continuous for r<1 in the odd-only case, and in both-site split, provided 2B>||J||+g0^2/B (sufficient; J is bare recursive chain, ||J||<=1+r). The numerical scale cases obey this condition. Proof for the geometric (or bounded correlated jitter) chain: lead surface resolvent has local analytic continuation through each interior band point E in (-2B,2B). The projected inverse E-J-Sigma(E) is identity times E plus compact perturbation on chain: J compact, diagonal Sigma_n ->0. For real E nonzero in the band, imaginary part of its quadratic form forces every radiating site amplitude to vanish since Im Sigma_n<0 there. In odd-only case even equation E x_even=0 then forces remaining components zero. In both-site case all vanish immediately. Fredholm alternative gives bounded inverse, hence local analytic boundary values and continuous density away from zero. Outside band |surface resolvent|<=1/B, and stated norm bound gives invertibility. At band edges or zero an eigenvector on any attached lead at its in-band energy or edge must vanish (no nonzero square-summable free lead solution); the boundary equation forces each radiating site zero. At zero the only possible odd-only vector is even with entries (-1/r)^n; for r<=1 not l2, for r>1 it is a dark atom of weight 1-r^-2 (exactly same as without leads). No edge eigenvectors. Remaining possible singular measure supported on finite set {0,+-2B}, so without atoms it vanishes. Consequently full port return tends to zero by Riemann-Lebesgue, unlike P-Z5's compact pure point response. This proof concerns the infinite geometric architecture; no finite device has irreversible infinite-time decay.
+
+For 0<d<1, F asymp eta^(d-1) implies actual integrated spectral mass mu([-eta,eta]) asymp eta^d. Upper from F>=mu([-eta,eta])/(2eta). For lower, split Poisson integral at R eta, use dyadic shells and the upper bound to bound outer part by O(R^(d-2) eta^(d-1))+O(eta) (R fixed, sufficiently large). Choose R so outer part is less than half the F lower bound; inner part <=mu([-R eta,R eta])/eta, giving lower after rescaling. Thus a genuine radiative continuum with tunable fractional spectral weight, not just a regularized response of a compact chain. No universal exponent 1/2: r=q^(1/4) gives d=1/2 but other r select any d in (0,1), and moving the same radiative budget to both sublattices eliminates the singularity. No physical claim about zeta modes follows. This is a narrower falsification of selection by conservation plus scale recursion plus radiation alone, not a general falsification of the hypothesis.
+
+### Executed numerical certificate
+
+Local container OPENBLAS_NUM_THREADS=1 python /tmp/pz6.py exit 0, all assertions below passed. No CI or laboratory run. Recursion with 600/800 cells, 101 eta values 1e-3..1e-13; 15 odd and 15 matched both-site cases. Slopes are regressions for diagnostics, not fitted model inputs. Eight taper/jitter controls. Independently construct full finite sparse Hermitian matrix including 2048 sites per lead, ten cells, 18 cases; comparison to exact infinite lead self-energy for same ten cells (finite-length approximation). Also independently check F=eta*||resolvent vector||^2.
+
+```python
+import numpy as np
+from scipy.sparse import coo_matrix,eye
+from scipy.sparse.linalg import spsolve
+B=2.; kap=.25
+def prof(q,r,M,mode='scale',seed=0):
+ n=np.arange(M); f=q**n
+ if mode=='flat': f=np.ones(M)
+ if mode=='power': f=1/(1+n*(1/q-1))
+ if mode=='random':
+  u=np.exp(np.random.default_rng(seed).uniform(-.1,.1,M));u[0]=1;f=f*u
+ a=f;b=r*f
+ return a,b,kap*q**n
+def response(a,b,gam,eta,both=False):
+ eta=np.asarray(eta,dtype=float); F=2/(np.sqrt(eta*eta+4*B*B)+eta)
+ h=0*eta
+ for k in range(len(a)-1,-1,-1):
+  h=1/(eta+gam[k]*B*F/(2 if both else 1)+b[k]**2*h)
+  h=1/(eta+(gam[k]*B*F/2 if both else 0)+a[k]**2*h)
+ return h
+z=np.logspace(-3,-13,101)
+for q in [.65,.8,.9]:
+ for d in [1.4,1.,.75,.5,.25]:
+  r=q**(d/2); a,b,g=prof(q,r,800); F=response(a,b,g,z); G=response(a[:600],b[:600],g[:600],z)
+  err=max(abs(F/G-1));assert err<1e-10
+  sl=-np.polyfit(np.log(z[-31:]),np.log(F[-31:]),1)[0]
+  if d>1: assert abs(F[-1]/(kap/(1-r*r/q))-1)<.003
+  if d<1: assert abs(sl-(1-d))<.005
+  if d==1: assert .7<F[-1]/(kap*np.log(1/z[-1])/np.log(1/q))<1.2
+  print('scale',q,d,'F',F[-1],'slope',sl,'depth',err)
+  D=response(a,b,g,z,True); assert D[-1]<=2/kap+1e-8
+  print('both',q,d,D[-1])
+q=.8;r=q**.25
+for mode in ['flat','power','random']:
+ for seed in (range(6) if mode=='random' else [0]):
+  a,b,g=prof(q,r,800,mode,20261202+seed); F=response(a,b,g,z)
+  slope=-np.polyfit(np.log(z[-31:]),np.log(F[-31:]),1)[0]
+  if mode!='random':
+   target=np.sum(g*(r**np.arange(800)/a)**2);assert abs(F[-1]/target-1)<1e-5
+  else: assert abs(slope-.5)<.03
+  print('control',mode,seed,F[-1],slope)
+def explicit(a,b,g,eta,L,both):
+ M=len(a); ii=[];jj=[];vv=[]
+ def edge(i,j,c):
+  ii.extend([i,j]);jj.extend([j,i]);vv.extend([c,c])
+ off=2*M
+ for n in range(M):
+  edge(2*n,2*n+1,a[n])
+  if n+1<M: edge(2*n+1,2*n+2,b[n])
+  for s in ([0,1] if both else [1]):
+   edge(2*n+s,off,np.sqrt(B*g[n]/(2 if both else 1)))
+   for k in range(L-1):edge(off+k,off+k+1,B)
+   off+=L
+ J=coo_matrix((vv,(ii,jj)),shape=(off,off)).tocsc(); e=np.zeros(off);e[0]=1
+ x=spsolve(1j*eta*eye(off,format='csc')-J,e)
+ f=-x[0].imag; w=eta*np.vdot(x,x).real
+ return f,abs(f/w-1)
+for mode in ['scale','power','random']:
+ a,b,g=prof(.8,.8**.25,10,mode,20261202)
+ for both in [False,True]:
+  for eta in [.2,.1,.05]:
+   v,e=explicit(a,b,g,eta,2048,both); target=response(a,b,g,eta,both); err=abs(v/target-1)
+   assert err<1e-10 and e<1e-10
+   print('explicit',mode,both,eta,err,e)
+```
+
+Measured F at eta=1e-13 and slopes for q=.8 (d=1.4,1,.75,.5,.25): 2.92769507 / .00003433; 30.66111818 / .04200511; 3977.18649 / .25070409; 1593805.14955 / .499999918; 636478517.72077 / .74928704. Corresponding both-site F values .69335298,.93945122,1.14315658,1.38062249,1.64218985. Across all q, d<1 maximum absolute slope deviation .00105441, 600/800 depth discrepancy zero to printed precision. At q=.8,d=.5 flat/power F .87886360/2.81753298, slopes effectively zero, six correlated jitter slopes .4970202.. .5054634. Explicit full sparse waveguide max relative port discrepancy 3.34e-16, max conservation/resolvent identity discrepancy 2.23e-15. This checks finite resolvent and response, not the analytic spectral theorem by numerics; no asymptotic real-time data, no hardware.
+
+Physical test: identical coupled optical/microwave resonators with attached transmission lines (same band, no absorbing onsite terms). Measure port quadrature versus drive switch-on rate and frequency-window integrated spectral weight, compare odd-only versus equal split at fixed interface sum, then flat/power taper and fabrication jitter. Frequency and time units measured using A; finite cell depth, finite lead reflection time, loss floor and bandwidth constrain observable scaling. A measured d=.5 alone is not evidence of RH or arithmetic. Mechanism predicts it can be changed continuously by dimer ratio and removed by redistribution of radiative access. Independent audit pending, internal model only. No routine user notification.
+
+RESUME HERE: P1 OPEN. Next single action: test whether radiation through one shared propagating channel (rather than independent per-cell leads) causes coherent cross-cell self-energy and selects an exponent robust to phase delay and dimer perturbation. Derive from a real conservative bus, compare equal budget independent leads, distinguish dark states and propagating flux; do not stipulate zeta or fit a critical exponent. Manager may consolidate this owned note. Preserve previous work and existing schedule.
