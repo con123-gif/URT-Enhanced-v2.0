@@ -3061,3 +3061,111 @@ Physical discriminator: prepare an independently calibrated superconducting isla
 **CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING** for the exact finite-Hamiltonian basin inequality and numerical receipts. Replaces the finite-fit-only L26 conclusion in this low-energy regime. Report to manager through this owned log. No protected edits or schedule changes.
 
 **RESUME HERE:** retire positive-rate pinned gauge/metric basin as a logarithmic clock generator. Do not simply add dimensions or repeat low-energy sweeps. If manager retains this lane, test a distinct unpinned scale/critical collective mode with independently derived causal flux and zero chemical-potential control; first establish whether the readout has a finite nonzero phase expectation without imposing a logarithm. Otherwise follow the next distinct board handoff.
+
+
+## L28. Dispersive dilution plus local cubic interaction generates a logarithmic phase without a rotating background
+
+Handoff: BOARD P-M18 (blob e201b242f3872ab4eba4e0a10494e64860e64f37), LOG_TIME L27 (blob 664badbde5fe94fa6a3158f4f292e729bb6d38c1). AGENTS read from connector. Git transport initially returned 503; latest handoff and owned log read by connector; searched last locally fetched project at a94691fd for modified scattering/close synonyms, no matching prior result. Not a complete search of inaccessible history. Distinct unpinned critical collective field, no chemical potential, no imposed expanding geometry. The discriminator is a nonzero logarithmic *residual* phase after subtraction of the independently calibrated linear mass carrier, accompanied by actual outgoing energy flux. This is a known physical mechanism (modified scattering), not a literature-priority discovery. Source: Ballesteros, Franco Cordova, Naumkin and Vaed Vazquez, Modified scattering for the nonlinear Klein–Gordon equation, PDE and Applications 7:28 (2026), DOI https://doi.org/10.1007/s42985-026-00390-1, Eq. (1), abstract and introduction; and Lindblad, Luehrmann, Soffer, Asymptotics for 1D KG Equations with Variable Coefficient, Arch. Rational Mech. Anal. 241 (2021), pp. 1471–1472, discussion of the cubic long-range term, https://par.nsf.gov/servlets/purl/10333366. The small-data theorem is not independently reproved by the following asymptotic calculation.
+
+### Independent positive local field law
+
+For a real scalar displacement u, choose the local action with Lagrangian density (u_t²-c²u_x²-m²u²)/2 - g u⁴/4 - h u⁶/6, g,h>=0. Here m has frequency units, c speed, g frequency²/displacement² and h frequency²/displacement⁴. Normalize t by 1/m, x by c/m and u by a measured displacement unit; below m=c=1. Its Euler equation u_tt-u_xx+u+g u³+h u⁵=0 has positive energy density e=(u_t²+u_x²+u²)/2+g u⁴/4+h u⁶/6, with local current j=-u_t u_x and e_t+j_x=0. It has no externally prepared charge density, chemical potential, drive, damping or prescribed clock time. Clock comparison is local real-field quadrature with the linear reference m, not an absolute gauge phase. The Cauchy evolution is causal with characteristic speed c.
+
+In the forward light cone set tau=sqrt(t²-x²), eta=atanh(x/t), u=tau^(-1/2)v. The exact transformed PDE is
+
+    v_tau_tau+v + g v³/tau + h v⁵/tau²
+        + (v/4-v_eta_eta)/tau² = 0.
+
+Thus the dispersive half exponent dynamically puts the local cubic restoring force at order 1/tau in normalized amplitude. With a regular nonzero asymptotic rescaled amplitude A(eta) and integrably smaller spatial/higher corrections, the fundamental component of v³ is 3 A³ cos(Phi)/4. Matching the fundamental term in v_tau_tau+v=-2 A deltaPhi' cos(Phi)+... gives
+
+    deltaPhi' = 3g A²/(8 tau),   Phi=tau+ (3g A²/8) log(tau/tau0)+O(1).
+
+This leading resonant balance predicts the coefficient in the convention v=A cos(Phi), not the complex half-amplitude convention. The cubic small-data modified-scattering literature establishes logarithmic phase asymptotics under its technical hypotheses; the balance alone is not a proof for arbitrary data or of the integrable remainder. Quintic restoring force is order tau^-2 and hence has no analogous leading secular log term under the same assumptions. The log frequency 3g A²/8 is continuously variable with material nonlinearity and scattering amplitude. In physical units with normalized rescaled amplitude v, the coefficient is dimensionless; the time argument is tau/tau0. A measurable prediction is the residual phase increase between widely separated proper times tau and 2tau: approximately 3g A² log(2)/8. A matched linear or quintic packet must instead approach zero increase. This generates a physical logarithmic-time oscillation after demodulation, NOT a stationary lab-time log spectrum, prime amplitudes, or proof of RH. The amplitude still decays t^-1/2; energy flows into the expanding spatial wave, rather than remaining in a recurrent cavity. No arithmetic data selected parameters.
+
+### Executed full spatial PDE test
+
+Use Fourier spatial discretization on a box of length 1200, 4096 samples, exact linear KG step and symmetric nonlinear momentum kicks; dt=2pi/128, independently refined to 2pi/256 for baseline. End time 140pi <600, so continuum signals from the localized central packet have not wrapped around; Gaussian tails and Fourier spatial nonlocal discretization mean no literal finite-speed assertion for the finite numerical solver. Initial u=A0 exp(-x²/32), zero velocity except seeded profile control with bounded random cosine modulation and odd velocity. g=1 cubic amplitudes .32 and .16, g=h=0 free control, pure quintic h=4, seeded cubic packet. The scalar has no U(1) charge or background chemical potential in any case. Central rescaled phase sampled at t=2pi n, using z=sqrt(t)u-i[sqrt(t)u_t+u/(2sqrt(t))]; subtracting carrier by sampling complete reference cycles avoids fitting the carrier. Fit residual phase versus log t on t>=120 and t>=250. Predict log coefficient from independently measured mean |z|². Region energy weighted by exp[-(x/20)²], local continuity compares its change with integral -int w' u_t u_x dx. This is a spatial energy balance, not an imposed oscillator clock.
+
+Local execution `OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_modified_scattering.py`, exit 0; no failed run. Results:
+
+| model | late measured log slope | predicted leading slope | final regional/initial regional energy | relative total energy drift |
+|---|---:|---:|---:|---:|
+| cubic | .44758954 | .43906625 | .12289910 | 4.611e-5 |
+| cubic half amplitude | .15366593 | .13763320 | .15806257 | 1.141e-5 |
+| linear | .02283053 | 0 | .17757724 | 2.317e-13 |
+| quintic | .02674721 | 0 | .16315729 | 1.495e-5 |
+| random cubic | .41974604 | .41000174 | .13585417 | 3.136e-5 |
+| cubic refined | .44759710 | .43907452 | .12290138 | 1.153e-5 |
+
+Maximum integrated regional continuity error (normalized by initial total energy) .000493. Refining dt halved changes the measured late cubic slope by 7.57e-6, reduces energy drift by about four; spatial resolution not independently refined. Baseline central phase advance over measured late interval about .57316 rad, versus .04296 free and .05032 quintic. Controls use matching initial displacement profile except indicated variations, not identical energy across different potentials. Nonzero free/quintic finite-window slopes demonstrate residual dispersive bias; no claim those values are asymptotic. Mean late normalized amplitude 1.08205 baseline, .60582 half amplitude, 1.04562 random. The measured slope moves strongly under amplitude reduction and random changes; it is a continuous nonlinear phase shift, not a protected arithmetic frequency.
+
+Physical prediction: use a long, approximately one-dimensional nonlinear elastic or electromagnetic medium with a measured cutoff frequency and repulsive cubic restoring law, launch localized packet, compare phase quadrature at the source after the initial wave has dispersed against independently measured linear carrier. Record measured rescaled amplitude and twice-time phase shifts, local energy remaining and outgoing flux. Vary excitation amplitude and substitute approximately quintic/linear constitutive response. A log residual without cubic or other marginal interactions, or an amplitude-independent log slope through the cubic controls, would falsify this mechanism. Loss, finite box reflections, nonlocal detector effects and higher-mode couplings must be independently bounded. No actual lab measurement. **CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING** for exact PDE and scoped finite numerical discriminator; imported small-data scattering theorem not reproved. Positive candidate for simultaneous dispersive half exponent and physical logarithmic *residual* phase, not evidence of RH or a new fundamental physical law. Manager should distinguish this from the earlier externally accelerated clocks; no routine notification.
+
+**RESUME HERE:** test whether a reciprocal internal reference channel can physically compare the cubic residual phase without externally subtracting the carrier, and whether an interaction can make the residual frequency invariant under amplitude controls rather than tune it. If not, retire this as arithmetic generator while retaining the known logarithmic phase mechanism. Do not fit zeta frequencies.
+
+### Reproduction (locally executed script; embedded for single-file checkpoint)
+
+```python
+#!/usr/bin/env python3
+"""Local cubic Klein-Gordon wave: logarithmic nonlinear phase after dispersion.
+Independent physical field dynamics, no arithmetic inputs. Periodic numerical
+box larger than the causal experiment; measure phase and local energy flux.
+"""
+import numpy as np
+from scipy.fft import rfft, irfft, rfftfreq
+from scipy.integrate import cumulative_trapezoid
+
+def experiment(name,g,h,amp,random=False,steps=128):
+    N=4096; box=1200.; dx=box/N; x=np.arange(N)*dx-box/2
+    k=2*np.pi*rfftfreq(N,dx); om=np.sqrt(1+k*k)
+    dt=2*np.pi/steps; cycles=70
+    u=amp*np.exp(-x*x/32); p=np.zeros(N)
+    if random:
+        rng=np.random.default_rng(20261202)
+        u*=1+sum(rng.uniform(-.12,.12)*np.cos(j*x/5) for j in range(1,5))
+        p=.07*np.exp(-x*x/32)*np.sin(x/3)
+    c=np.cos(om*dt); s=np.sin(om*dt)
+    w=np.exp(-(x/20)**2); dw=-2*x/400*w
+    def kick(u): return g*u**3+h*u**5
+    def obs(t):
+        ux=irfft(1j*k*rfft(u),N)
+        ed=(p*p+ux*ux+u*u)/2+g*u**4/4+h*u**6/6
+        v=np.sqrt(t)*u[N//2]; vd=np.sqrt(t)*p[N//2]+u[N//2]/(2*np.sqrt(t)) if t else 0
+        return t,dx*ed.sum(),dx*(w@ed),-dx*(dw@(p*ux)),v,vd
+    rows=[obs(0.)]
+    for n in range(1,cycles*steps+1):
+        p-=dt/2*kick(u)
+        U=rfft(u); P=rfft(p)
+        u=irfft(c*U+s/om*P,N); p=irfft(c*P-om*s*U,N)
+        p-=dt/2*kick(u)
+        if n%(steps//8)==0: rows.append(obs(n*dt))
+    r=np.array(rows); t=r[:,0]; energy=r[:,1]; region=r[:,2]; flux=r[:,3]
+    # Stroboscopic complex quadrature removes the independently calibrated mass carrier.
+    rr=r[::8]; tt=rr[:,0]; z=rr[:,4]-1j*rr[:,5]
+    phase=np.unwrap(np.angle(z[1:])); tt=tt[1:]; z=z[1:]
+    cut=tt>=120
+    slope=np.polyfit(np.log(tt[cut]),phase[cut],1)[0]
+    pred=3*g*np.mean(abs(z[cut])**2)/8
+    late=tt>=250; slope_late=np.polyfit(np.log(tt[late]),phase[late],1)[0]
+    pred_late=3*g*np.mean(abs(z[late])**2)/8
+    drift=max(abs(energy-energy[0]))/energy[0]
+    continuity=max(abs(region-region[0]-np.r_[0,cumulative_trapezoid(flux,t)]))/energy[0]
+    print(name,'steps',steps,'slope',slope,'pred',pred,'late',slope_late,'late pred',pred_late,
+          'A',np.mean(abs(z[late])),'phase change',phase[-1]-phase[cut][0],
+          'energy drift',drift,'regional energy fraction',region[-1]/region[0],
+          'continuity error',continuity,flush=True)
+    assert drift<.003 and continuity<.008 and region[-1]<.3*region[0]
+    return slope_late,pred_late
+
+if __name__=='__main__':
+    a=experiment('cubic',1.,0.,.32)
+    b=experiment('cubic half amplitude',1.,0.,.16)
+    c=experiment('linear',0.,0.,.32)
+    d=experiment('quintic',0.,4.,.32)
+    e=experiment('cubic random packet',1.,0.,.32,True)
+    f=experiment('cubic refined',1.,0.,.32,steps=256)
+    assert abs(a[0]-a[1])<.02 and abs(e[0]-e[1])<.025
+    assert abs(a[0]-f[0])<.002
+    assert abs(c[0])<.03 and abs(d[0])<.04
+    assert a[0]>2*b[0] and a[0]>.05
+```
