@@ -2292,3 +2292,101 @@ if __name__=='__main__':main()
 ~~~
 
 Physical measurement: independent curvature ell, wave speed c0, actual boundary energy and electric circulation calibrated. Sweep physical radius ell*R with fixed vortex winding and fixed curvature; compare closed circulation to boundary-permitted excitation. Measure two spectral peaks, core/edge energy partition, integrated magnetic response and (if coherently prepared) beat period. Splitting falls as exp(-R/2), while individual frequencies approach sqrt2*c0/ell, not c0/(2ell) and not a zeta zero. Changing material or boundary may lift coincidence; no inference to RH. Need full outgoing boundary impedance and continuum radiation coupling before calling this a resonance lifetime. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for stated form and radial asymptotic; numerical certificate executed, independent audit pending. P1 OPEN. Manager handoff: distinguish true infinite-domain normal mode from boundary-compensated spectral doublet; check form-domain boundary completion, Volterra uniform estimate and mode energy. No user notification; the result is scoped and does not establish the proposed arithmetic law. RESUME HERE: avoid more boundary sweeps; investigate physically causal boundary impedance and whether a flux-conserving local excitation survives in the infinite-domain limit, or pivot if manager requests. No changes to previous records, protected workflows, schedules or gates.
+
+
+## P-G21 — 2026-12-02 UTC — causal exterior and locally persistent fixed-flux single-vortex excitation
+
+P1 OPEN. Preflight root AGENTS 8db0201d, continuity protocol 61459cfd, BOARD 753a93f9 (P-M21 handoff: causal outgoing vortex impedance, no fixed wall sweeps), own prior blob 4aba8c0a, P-G20 commit a5d43370b66016cd1cb89bccca0680d0b686e583. P-G19/20 partner and finite-wall mode results reused, not claimed anew. Full old discussion transcripts and unrelated Cathedral queues not recovered here; latest user redirection takes precedence. No prior records altered. Related BPS fluctuation factorization literature: Alonso-Izquierdo et al., https://arxiv.org/abs/1509.06632 (flat vortex bound states, not source for the hyperbolic boundary result below); Krusch et al., https://doi.org/10.1103/physrevd.110.056050 (excited vortex scattering); no novelty priority claim.
+
+### Exact infinite-domain radial partner and exterior impedance
+
+Use P-G19 Q* embedding, k=2 background |phi|=tanh rho, dimensionless tau=c0*t/ell, radial scalar L=-d_rho²-coth(rho)d_rho+2 tanh²(rho) with regular origin. Linear physical perturbation Q*v=(-*dv,phi v) obeys Gauss, C Q*v=0; v_tt=-Lv. Radial physical quadratic energy (suppress 2pi) is E_Q=1/2 integral [(v_t')²+2|phi|² v_t²+(Lv)²] sinh rho drho, conserved for smooth compact data by integration by parts. Its local outward flux at aperture R is -sinh R v_tt v_t' (differentiate the displayed energy and use v_tt=-Lv). This is an intrinsic linearized sector, not complete nonlinear dynamics.
+
+Unitarily set u=sqrt(sinh rho)v. H=-d²+9/4-2 sech² rho-1/(4 sinh² rho); regular v at origin means no log term in u~sqrt(rho). u0=sqrt(sinh rho)/cosh rho is normalized, Hu0=2u0. Define W=u0'/u0=1/2 coth rho-tanh rho, A=d-W. H=2+A* A and partner 2+AA*=-d²+9/4+3/(4 sinh² rho). Factorization holds for the regular radial Friedrichs realization (positive ground-state representation, closure of A; A maps regular eigenfunctions to O(rho^(3/2)) at origin, and adjoint partner is limit point). In particular there are no eigenvalues below 2; any other eigenfunction with eigenvalue between 2 and 9/4 inclusive maps to a nonzero partner eigenfunction, impossible by the partner positive quadratic form (strict at 9/4). The continuum starts at 9/4 by asymptotic constant potential and Weyl sequences; no additional eigenvalues above threshold by the nondecaying oscillatory Jost asymptotic for the exponentially decaying tail (standard Volterra construction away from zero momentum). This statement covers the radial Q* sector only.
+
+At real squared frequency lambda>9/4, let k=sqrt(lambda-9/4), u_out~exp(i k rho), with time convention exp(-i sqrt(lambda) tau). At complex lambda in upper half-plane choose Im k>0 (retarded continuation); for subthreshold real lambda take k=i sqrt(9/4-lambda). The exact exterior Dirichlet-to-Neumann symbol at R is Z(lambda,R)=u_out'(R)/u_out(R)-coth(R)/2. Outgoing asymptotic Z -> -1/2+i k. This is the frequency-domain retarded exterior condition, not a frequency-independent absorbing wall. Above threshold, J=Im(conj(u)u')=k for unit outgoing coefficient; average outward physical energy flux = lambda sqrt(lambda) J/2, positive (use local energy flux derived above). Below threshold the decaying solution has real impedance, zero time-averaged outward flux. At lambda=2 the exact decaying exterior is v0=sech rho, giving Z=-tanh R, not Neumann. It matches the regular core solution at every aperture and has a single radial bound eigenvalue; the P-G20 doublet is therefore a reflecting fixed-wall effect, not an outgoing resonance doublet. No claim that a finite aperture with flux exchange is an isolated system: the exterior must be included for global flux conservation.
+
+### Correction to an overly strong inference from P-G19: fixed flux does not suppress local bound response
+
+For smooth regular v define cumulative magnetic flux F(R)=-sinh R v'(R) (units 2pi). Pure v0 yields F(infinity)=1, hence is not itself a strictly fixed-flux normal mode. However flux is NOT continuous in the physical finite-energy norm. Let chi_b(rho)=1 for rho<=b, zero for rho>=b+1, with a C² fixed smooth transition, and prepare v_b=chi_b v0, v_t=0, with Q* embedding. Initially compact, zero total perturbation flux. Finite propagation speed for the local hyperbolic wave equation implies support remains inside b+1+|tau|, hence F(infinity)=0 at every finite time. Physical units: signal speed c0 in spatial length ell*rho. This argument needs no instantaneous remote readjustment or external flux injection. Gauge and linearized constraint follow by Q* at each time. Global flux conservation applies at linear order; no nonlinear finite-amplitude claim.
+
+Nevertheless ||L(v_b-v0)||²=O(exp(-b)): v0 and its first two derivatives O(exp(-rho)), coth bounded for rho>=b>=1, cutoff derivatives uniformly bounded, radial weight O(exp(rho), equivalently sinh rho. More explicitly outside b+1, L(v_b-v0)=-2v0, so half the squared norm is >=2 sech(b+1); upper bound C exp(-b). The same estimate applies to the initial physical energy difference in the sense of the energy of the difference, not the difference of two total energies. Projection onto normalized bound scalar v0 is a_b=<v0,v_b>=1-O(exp(-b)), positive; solution has exact bound projection a_b cos(sqrt(2) tau) plus continuous spectral part. By conservation of the positive difference energy, ||L(v(t)-v0 cos(sqrt(2)t))||=O(exp(-b/2)) uniformly in all time; L>=2, and local elliptic regularity bounds local magnetic/condensate perturbations and F(A) for fixed A>0 (radial H² and point trace of derivative on an annulus). Thus arbitrary local accuracy to an apparently flux-changing mode is achievable by flux-conserving finite-energy initial data for arbitrarily long times, with compact support at each finite time. There is no contradiction: the compensating continuum component has a nonzero limiting flux functional at infinity equal to -a_b cos(sqrt(2)t) despite its arbitrarily small energy. The local energy estimate does not control that discontinuous global observable. This gives a concrete noncommuting-aperture/energy-limit obstruction: exact total flux is zero at each finite b and t, but b->infinity in energy yields nonzero global flux for generic t. No generic claim about nonlinear topology or laboratory preparation. It revises only the inference that absence of a pure fixed-flux eigenvector implies absence of local oscillator response, not P-G19's boundary-mode exclusion itself.
+
+### Executed experiment
+
+Local container NumPy/SciPy, OPENBLAS_NUM_THREADS=1 python /tmp/pg21.py, exit 0. 8 intrinsic time trajectories: b=3,5,7,9, h=.04,.02; 4 controls same b=5 with power4 and seeded random smooth positive detuning, two resolutions. These controls are scalar potentials only, not new BPS solutions. Radial finite volume on [0,64], central regular zero face flux, far Dirichlet closure, velocity Verlet with dt=h/4, duration 44; causal continuum front always below 54, hence no exact PDE boundary interaction in measured interval. Discrete propagation has small outside-cone leakage; no claim of exact lattice causality. Ground eigenpair computed separately to track the conserved bound projection. Measured actual partner quadratic energy on base and formal scalar counterpart on controls, flux telescoping, projection, weighted scalar local residual, leakage. Separately 21 numerical outgoing exterior integrations at lambda=1.5,2,2.1,2.25,2.3,3,5 and R=2,4,8, starting asymptotic Jost data at 36. Exact lambda=2 impedance verified within 1e-7 (observed errors <2e-10); positive-current checks <1e-7. At threshold outgoing current zero; no pole at real threshold claimed.
+
+Fine h=.02 results:
+| b/mode | lambda ground | projection amplitude | initial energy of difference from uncut v0 | RMS scalar core residual tau 34..44 | F(4) at tau 40 |
+|---|---:|---:|---:|---:|---:|
+|3 base|1.999962216|.938600565|.820062719|.011239194|.938307208|
+|5 base|1.999962216|.991689767|.111259026|.006849594|.987824835|
+|7 base|1.999962216|.998882601|.015057956|.003381805|.994598024|
+|9 base|1.999962216|.999855992|.002037874|.001495398|.997028954|
+|5 power4|2.221924508|.854042664|.111260458|.093149415|-.964818788|
+|5 random|2.061465385|.986317808|.111259141|.011387043|.675386581|
+
+The successive fine intrinsic cutoff-energy ratios are about .1357,.1353,.1353, consistent with exp(-2)=.135335. F(4) at tau40 for pure v0 is sinh(4)^2/cosh(4)^2*cos(40 sqrt2) (near +1); at b=9 measured .99703. All trajectories: max sampled relative physical energy drift 1.81087e-4 (fine max 4.57462e-5), max projected time-series error 5.189e-4 (fine max 1.2971e-4), max weighted outside-front leakage 7.435e-13, max absolute integrated total flux 1.4074e-5, max telescoping roundoff 1.8418e-5 (exponential area weights amplify cancellation). These are sampled finite-time checks, not a proof of exact discrete flux conservation or pointwise continuum decay at infinite time. The analytic estimate is independent of numerical results. Control eigenfrequencies shift with potential; arithmetic not encoded or observed. Initial difference energy for controls is relative to the same v0, which is not their eigenfunction. Do not interpret control residuals as a fitted law.
+
+Impedance examples: lambda=2 at R=2,4,8 gives -.9640275801,-.9993292997,-.9999997749 (real). At lambda=3, R=2 gives -.4727772391+.9072355814i; R=8 gives -.4999998232+.8660256544i, invariant J=.8660254028. At lambda=5 R=8, J=1.658312392. Zero outgoing power at lambda=2 despite nonzero local alternating magnetic flux.
+
+### Reproduction (executed)
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import eigh_tridiagonal
+
+def solve(b,h,mode='base',R=64,T=44):
+ n=round(R/h);h=R/n;r=(np.arange(n)+.5)*h;a=np.sinh(r)*h;root=np.sqrt(a);face=np.sinh(np.arange(1,n)*h)/h
+ V=2*np.tanh(r)**2
+ if mode=='power':V=2-2/np.cosh(r)**4
+ if mode=='random':
+  c=np.random.default_rng(20261202).uniform(-.2,.2,4)
+  V=V+.2/np.cosh(r)**2*(1+sum(x*np.cos((j+1)*r) for j,x in enumerate(c)))
+ d=(np.r_[0,face]+np.r_[face,0])/a+V;d[-1]+=2*np.sinh(R)/h/a[-1];e=-face/np.sqrt(a[:-1]*a[1:])
+ def L(x):
+  y=d*x;y[:-1]+=e*x[1:];y[1:]+=e*x[:-1];return y
+ z=np.clip(r-b,0,1);cut=1-10*z**3+15*z**4-6*z**5;u0=root/np.cosh(r);u=u0*cut;v=np.zeros(n)
+ dt=h/4;steps=round(T/dt);dt=T/steps
+ vals,U=eigh_tridiagonal(d,e,select='i',select_range=(0,0));lam=vals[0];g=U[:,0];g*=np.sign(g[0]);coef=g@u;E0=.5*np.linalg.norm(L(u))**2;err0=.5*np.linalg.norm(L(u-u0))**2
+ core=r<4;obs=[];drift=0.;causal=0.;tot=0.;fluxerr=0.;projerr=0.;early=[];late=[]
+ force=L(u)
+ for j in range(steps+1):
+  t=j*dt
+  if j%round(.1/dt)==0 or j==steps:
+   residual=u-coef*np.cos(np.sqrt(lam)*t)*g
+   en=.5*(v@L(v)+force@force);drift=max(drift,abs(en/E0-1));projerr=max(projerr,abs(g@u-coef*np.cos(np.sqrt(lam)*t)))
+   B=(force-V*u)/root;F=np.cumsum(a*B);edge=-face*np.diff(u/root);fluxerr=max(fluxerr,np.max(abs(F[:-1]-edge)));tot=max(tot,abs(F[-1]))
+   causal=max(causal,np.linalg.norm(u[r>b+1+t+1.5]))
+   q=np.linalg.norm(residual[core])
+   if t<=5:early.append(q*q)
+   if t>=34:late.append(q*q)
+   if j%round(10/dt)==0 or j==steps:
+    ix=np.searchsorted(r,4)-1;obs.append((t,F[ix],np.linalg.norm(residual[core]),F[-1]))
+  if j==steps:break
+  v-=dt*force/2;u+=dt*v;force=L(u);v-=dt*force/2
+ assert drift<.001 and projerr<.002 and causal<1e-4
+ return dict(b=b,h=h,mode=mode,lam=lam,coef=coef,E0=E0,cutoff_energy=err0,drift=drift,projerr=projerr,causal=causal,fluxerr=fluxerr,total_flux=tot,early=np.sqrt(np.mean(early)),late=np.sqrt(np.mean(late)),obs=obs)
+
+def impedance(lam,R):
+ k=np.sqrt(complex(lam-2.25))
+ def rhs(r,y):return [y[1],(2.25-2/np.cosh(r)**2-.25/np.sinh(r)**2-lam)*y[0]]
+ sol=solve_ivp(rhs,[36,R],[1+0j,1j*k],rtol=1e-10,atol=1e-12);u,du=sol.y[:,-1];Z=du/u-.5/np.tanh(R);J=np.imag(np.conj(u)*du)
+ return Z,J,k
+if __name__=='__main__':
+ for b in [3,5,7,9]:
+  for h in [.04,.02]:print(solve(b,h),flush=True)
+ for mode in ['power','random']:
+  for h in [.04,.02]:print(solve(5,h,mode),flush=True)
+ for lam in [1.5,2,2.1,2.25,2.3,3,5]:
+  for R in [2,4,8]:
+   Z,J,k=impedance(lam,R)
+   if lam==2:assert abs(Z+np.tanh(R))<1e-7
+   if lam>2.25:assert abs(J-k.real)<1e-7
+   print('Z',lam,R,Z,J,flush=True)
+~~~
+
+### Physical discriminator and handoff
+
+At calibrated curvature radius ell, speed c0 and critical coupling, compare (a) reflecting fixed-circulation wall, (b) locally prepared compact flux-neutral perturbation in a much larger transmitting exterior. Measure core magnetic response at fixed aperture, compensating exterior annular signal, outward energy current and frequency response around sqrt(2)c0/ell and 3c0/(2ell). Increase preparation radius ell*b without changing winding, and test energy cost of compensation falling as exp(-b) while local bound signal persists. No signal beyond causal front. Wall doublet vs single localized below-continuum oscillation is distinguishable, and total flux must be measured independently of core aperture. Real curved magnetic media, losses, finite apparatus, nonlinear backreaction and nonradial or other Hessian branches not addressed. This is a scoped physical result, not a new prime spectrum; no notification requested. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact radial factorization, exterior and finite-energy flux discontinuity, independent audit pending. P1 OPEN. Manager handoff: no infinite-domain outgoing doublet, but compact fixed-flux data DO access the local bound response; audit flux functional discontinuity and factorization domain. RESUME HERE: test whether nonlinear corrections can retain or obstruct the inexpensive remote flux compensation (without assuming a conserved linear mode at finite amplitude), or pivot to a distinct mechanism rather than further linear boundary sweeps. Previous records and schedules unchanged.
