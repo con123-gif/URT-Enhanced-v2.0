@@ -4298,3 +4298,93 @@ if __name__=='__main__':main()
 ~~~
 
 RESUME HERE / manager handoff: do not count raw static dark strain as high-frequency dynamical activation. Fixed energy and inertia impose finite-time suppression for this reciprocal two-mode model, with fast-actuator positive controls. Next only if assigned: derive actual local vertex coupling matrix elements from one mechanical action and test whether an increasing dark-mode multiplicity can compensate individual suppression under a shared stiffness budget. No prime-specific physics, empirical confirmation or RH result. Independent audit pending. No routine notification.
+
+
+## C16 — 2026-12-02 — local paired springs, shared actuator stiffness, growing dark multiplicity
+
+Preflight: AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972; CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c; manager P-M9 BOARD 4dc838a31eb7c98e4e7b644fe98684863676f; previous C15 CERTIFICATION e1dc775c581b3cb07d664b9f907ecf25457bfc3b. Relevant recent C10–C15 records and user corrections in conversation checked; older full transcripts not recovered. Dedicated physics-first project, no Cathedral gate or protected workflow edits. Follow P-M9 assigned exact certification lane.
+
+Hypothesis: many high-frequency antisymmetric branches could collectively evade finite-inertia actuator suppression even if individual branches are weak. Derive coupling from a single positive spring action rather than assigning arbitrary modal matrix elements. Consider a local hub with bright displacement b, rotor angle q, and N opposed branch pairs. An ideal rigid lever has opposite projected attachment displacements +/- b cos(q+theta_i); each branch has linear axial spring k_i/2 and mass m_i/2. Physical approximation: massless holonomic lever and linearized axial spring extension, no distributed propagation or actual waveguide junction claimed. Write x_{i,+}=s_i+x_i, x_{i,-}=s_i-x_i. Then pair kinetic energy is m_i(s_i'^2+x_i'^2)/2, potential k_i[s_i^2+(x_i-a_i b)^2]/2, a_i=cos(q+theta_i). Symmetric s_i decouples and is initialized zero. Use hub mass M, hub stiffness K0, time unit sqrt(M/K0), displacement unit ell, energy unit K0 ell^2, inertia unit M ell^2; all below dimensionless. No zeta or prime input. The physical mass m_i=k_i/w_i^2; frequency control achieved by changing mass, not fitting an arithmetic target.
+
+H=(p^2+b^2+I z^2)/2 + sum_i k_i[(v_i/w_i)^2+(x_i-a_i b)^2]/2,
+p=b', z=q', v_i=x_i'. Define D_i=x_i-a_i b. Equations:
+b''=-b+sum_i k_i a_i D_i;
+I q''=-sum_i k_i b sin(q+theta_i) D_i;
+x_i''=-w_i^2 D_i.
+These follow by differentiation of the same potential. H conserved exactly in continuous ODE, each term nonnegative. Prepare b=1,p=0,q=0,x_i=cos(theta_i),v_i=0,z=1, I=1; initial H=1. The rotor torque is reciprocal and no prescribed driving is used. The dark energy here is actual branch spring plus kinetic energy (the moving attachment changes its equilibrium); the raw quantity replacing D_i by x_i is not actual stored spring energy.
+
+Exact multiplicity-uniform estimate: fixed K=sum_i k_i, k_i>0, I>0 and energy E. B=sqrt(2E), Q=B/sqrt(I). Then |b|,|b'|<=B, |q'|<=Q, sum_i k_i D_i^2<=B^2. Cauchy-Schwarz gives |b''|<=B(1+sqrt(K)) and |q''|<=B^2 sqrt(K)/I. For f_i=a_i b, |f_i'|<=M1=B(1+Q) and |f_i''|<=M2=B(1+sqrt(K))+2BQ+BQ^2+B^3 sqrt(K)/I. Z_i=D_i+i v_i/w_i obeys Z_i'=-i w_i Z_i-f_i'. Initially Z_i=0. Integration by parts gives |Z_i(t)|<=(2M1+T M2)/w_i for 0<=t<=T. For ANY subset of modes with frequencies >=W,
+sum_{w_i>=W} k_i |Z_i|^2/2 <= (2M1+T M2)^2/2 * sum_{w_i>=W} k_i/w_i^2 <= K(2M1+T M2)^2/(2W^2).
+Also <=E. Bound applies to sum of individual time maxima as well as simultaneous energy. No N dependence, even arbitrarily degenerate or phase-coherent branches. Thus increasing multiplicity cannot offset the inverse-square suppression in this finite-time model with fixed total stiffness, energy and inertia and conditional-equilibrium initial conditions. No uniform claim for growing T, shrinking I, nonzero prepared high-frequency energy, alternative nonlinear lever geometry or distributed systems whose mechanical budget does not reduce to this K. This is a scoped mechanical result, not an arithmetic law. The constant is intentionally loose.
+
+Executed local container OPENBLAS_NUM_THREADS=1 python /tmp/c16.py, exit 0, 84 cases (including repeated deterministic controls), 1,227,801 velocity-Verlet steps, maximum sampled relative total-energy drift 3.019932273884418e-5. Fixed K=.2, T=12, w_i=W(1+i/max(1,N-1))^a with a=.5,1,2; degenerate w_i=W and independent log-jitter controls; phase offsets golden angle, aligned, shuffled and random. N=1,8,W for main cases, w cutoff W=4,8,16,32,64. Seed 20261202. Fine step <=.03/max frequency, coarse .06; max relative peak change under refinement .000422931 for growing golden case. Golden and random geometry phase controls are lever orientations, not an actual golden tunnel. No interval enclosure; analytical bound tested using sampled energy upper estimate. Numerical results not independent physical evidence.
+
+Fine step, growing N=W, a=2, golden phase (W : peak total true dark energy, peak raw proxy, sum individual true maxima):
+4 : .006697705448949624, .058259554438817765, .007689186395909655
+8 : .0008942932017800327, .05137083963706256, .0013298946357551194
+16 : .00018325560294006317, .05062479611477829, .00031551621485308146
+32 : .00004159671213920947, .05157842838090881, .00007850451874577628
+64 : .000010546657120193412, .05046192897597371, .000019678177776122027
+Last-three log slope -2.05949980516124, descriptive only. W=64 coarse peak for aligned, degenerate, random, shuffled, jitter respectively 7.291e-6, 4.86187e-5, 1.22933e-5, 1.2422e-5, 1.12318e-5, golden 1.0547e-5. No special golden effect. Positive control N=8 degenerate, initial rotor speed W-1 and inertia (W-1)^(-2) at same E=1: W=4,8,16,32 yields peaks .5418633777,.3776405579,.4855519346,.4163693093. The initial physical inertia is changed, so this does not contradict bound. Raw proxy can overstate peak actual energy by ~4785 at W=64 (different peak instants).
+
+Reproduction (executed core and same sweep, compact output; Python numpy/numba, JSON artifact local only):
+~~~python
+import numpy as np
+from numba import njit
+import json
+@njit
+def force(b,q,x,w,k,theta):
+    a=np.cos(q+theta); d=x-a*b
+    return -b+np.sum(k*a*d), -np.sum(k*d*b*np.sin(q+theta)), -w*w*d
+@njit
+def run(w,k,theta,I,z,T,step):
+    b=1.;p=0.;q=0.;x=np.cos(theta);v=np.zeros(len(w)); E0=.5*(1+I*z*z)
+    a,h,g=force(b,q,x,w,k,theta);h/=I
+    n=int(np.ceil(T*max(np.max(w),abs(z),1.)/step));dt=T/n
+    peak=0.;err=0.;peakraw=0.;pk=np.zeros(len(w))
+    for j in range(n+1):
+        D=x-b*np.cos(q+theta); ev=.5*k*((v/w)**2+D**2);raw=.5*k*((v/w)**2+x*x)
+        H=.5*(p*p+b*b+I*z*z)+np.sum(ev)
+        peak=max(peak,np.sum(ev));peakraw=max(peakraw,np.sum(raw));err=max(err,abs(H/E0-1));pk=np.maximum(pk,ev)
+        if j==n:break
+        p+=.5*dt*a;z+=.5*dt*h;v+=.5*dt*g
+        b+=dt*p;q+=dt*z;x+=dt*v
+        a,h,g=force(b,q,x,w,k,theta);h/=I
+        p+=.5*dt*a;z+=.5*dt*h;v+=.5*dt*g
+    E=E0*(1+err); B=np.sqrt(2*E);Q=B/np.sqrt(I);K=np.sum(k)
+    M1=B*(1+Q); M2=B*(1+np.sqrt(K))+2*B*Q+B*Q*Q+B**3*np.sqrt(K)/I
+    bound=.5*(2*M1+T*M2)**2*np.sum(k/w**2)
+    assert peak<=bound+1e-10 and err<.002
+    return peak,peakraw,err,bound,n,pk
+def main():
+    rng=np.random.default_rng(20261202);rows=[]
+    phi=(1+np.sqrt(5))/2
+    def case(kind,W,N,step=.06,base=2.,speed=1.,I=1.):
+        j=np.arange(N); theta=2*np.pi*j/phi**2
+        if kind=='random':theta=rng.uniform(0,2*np.pi,N)
+        if kind=='aligned':theta=np.zeros(N)
+        if kind=='shuffle':theta=rng.permutation(theta)
+        w=W*(1+j/max(1,N-1))**base
+        if kind=='degenerate':w=np.full(N,W)
+        if kind=='jitter':w=w*np.exp(rng.uniform(-.15,.15,N))
+        k=np.full(N,.2/N)
+        peak,raw,err,bound,n,pk=run(w,k,theta,I,speed,12.,step)
+        row=dict(kind=kind,W=W,N=N,step=step,base=base,speed=speed,I=I,peak=peak,raw=raw,err=err,bound=bound,steps=n,sum_individual_peaks=float(pk.sum()))
+        rows.append(row);return row
+    for W in [4,8,16,32,64]:
+      for N in [1,8,W]:
+       for kind in ['golden','aligned','degenerate']:case(kind,W,N)
+      for kind in ['random','shuffle','jitter']:case(kind,W,W)
+      for base in [.5,1.,2.]:case('golden',W,W,base=base)
+      case('golden',W,W,step=.03)
+    for W in [4,8,16,32]:case('degenerate',W,8,step=.03,speed=W-1,I=1/(W-1)**2)
+    print('cases',len(rows),'steps',sum(r['steps'] for r in rows),'max drift',max(r['err'] for r in rows))
+    a=[r for r in rows if r['kind']=='golden' and r['N']==r['W'] and r['base']==2 and r['step']==.03]
+    print(a)
+    print('slope',np.polyfit(np.log([r['W'] for r in a[-3:]]),np.log([r['peak'] for r in a[-3:]]),1)[0])
+    print('refinement',max(abs(r['peak']/next(s['peak'] for s in rows if s['kind']=='golden' and s['W']==r['W'] and s['N']==r['N'] and s['step']==.06 and s['base']==2)-1) for r in a))
+    with open('c16_results.json','w') as f:json.dump(rows,f,indent=2)
+if __name__=='__main__':main()
+~~~
+
+RESUME HERE / manager handoff: C16 exact model-level multiplicity bound plus executed physical spring reduction. Shared stiffness budget prevents compensating individual dark-mode suppression by adding branches. This strengthens C15 only within a definite local mechanical architecture, and no evidence of arithmetic selection is present. Avoid another dark-sector parameter sweep; retire as primary route absent a different physical coupling mechanism. Independent audit pending, P1 OPEN, no CI/lab claim. No routine notification.
