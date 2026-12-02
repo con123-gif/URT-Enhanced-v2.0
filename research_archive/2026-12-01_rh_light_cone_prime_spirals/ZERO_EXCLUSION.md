@@ -1687,3 +1687,62 @@ for d in [1.21,1.5,2,3,4]:
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact invariants and linearized dispersion; finite nonlinear tests support local prediction, no global nonlinear stability claim. No discovery of arithmetic spectra or universal threshold. Manager P-M13 handoff fulfilled; independent audit requested of conjugated sign, detuning frame, conserved indefinite form, factorization, degeneracy and seed response. P1 remains OPEN. No routine notification.
 
 RESUME HERE: Do not repeat small-signal cubic sweeps. Subject to next manager assignment, test the exact nonlinear saturation of the unstable shared-pump branch under fixed total actions and differing detuning, including whether there is an invariant reduced bright/dark subspace or an independent robust conserved phase cycle; only proceed if distinct from peer lanes. Restore counterrotating terms if proposing actual physical stability. No RH criterion or imposed arithmetic ladder.
+
+
+## P-Z14 — 2026-12-02 UTC — exact nonlinear pump saturation and a tunable golden-ratio impostor
+
+Preflight root AGENTS.md 8db0201d, continuity 61459cfd, manager BOARD through P-M13 (blob 8d91a45e), own P-Z13 (e059d925). Continued its explicit RESUME HERE, distinct from peer spatial and gauge lanes. No old physical gates or workflows edited. Full historical transcripts and peer certificates not independently recovered/rerun. No arithmetic targets in the Hamiltonian.
+
+**Exact reduction.** In the P-Z13 unrotated five-mode model let g1=g2=g>0, d1=d2=d_phys; use dimensionless time t=g*t_phys, d=d_phys/g, amplitudes in units of the square root of one reference action (g here includes that normalization). H in units of reference action times g is d B+2 Re(S* c), with B=|b1|²+|b2|², S=a1* b1+a2* b2, Z=B-(N1+N2)/2, N_j=|a_j|²+|b_j|². Then
+dot S=2i Z c-i d S, dot c=-i S, dot Z=2 Im(S* c).
+Hence C=|S|²+Z² is conserved, in addition to both N_j, M=B+|c|² and H. This is the collective spin length from identical coupling/detuning, not a general invariant under unequal couplings. The full autonomous rotating-wave model is assumed, not external gain or loss.
+
+Take a1=eps exp(i phase), b1=sqrt(1-eps²), a2=1, b2=c=0, 0<eps<1. Initial C=eps², Z=-eps², H=d(1-eps²). Writing u=|c|² gives Z=-eps²-u and Re(S* c)=du/2 by energy conservation. Thus the exact scalar law is
+(dot u)^2=4u[eps²-(eps²+u)^2-d²u/4]=4u(U-u)(u+V),
+where a=2eps²+d²/4, b=eps²(1-eps²), V=(a+sqrt(a²+4b))/2 and U=b/V. The original smooth dynamics gives u''(0)=2b>0, so the trajectory leaves the lower turning point, reaches U and returns; the same equation and initial acceleration fix the repeating pump intensity. Its period is P=2 integral_0^(pi/2) (V+U sin²theta)^(-1/2) dtheta. This is an intensity period, not necessarily the recurrence of every complex field. At d=0, U=eps(1-eps), V=eps(1+eps), so P sqrt(eps) -> 2 integral_0^(pi/2) (1+sin²theta)^(-1/2)dtheta = 2.622057554... . This exact nonlinear saturation regularizes the Jordan linear growth from P-Z13: intensity O(eps), field amplitude O(sqrt(eps)), time O(eps^(-1/2)), not logarithmic. At fixed nonzero d, U/eps² ->4/d², P ->2pi/|d|.
+
+In the nontrivial crossover d=k sqrt(eps), U/eps -> F(k)=(sqrt(k^4/16+4)-k²/4)/2. This follows by dividing U²+aU-b=0 by eps². F is continuously tunable, from 1 to 0 as |k| grows. **At k=2 exactly, F=1/phi**, since F²+F=1. Therefore an autonomous conservative nonlinear oscillator can display a golden ratio in its scaled transfer purely because the independently controlled detuning happens to equal twice the square root of the seed amplitude in these units. It is NOT a universal golden selection, nor evidence for prime-log or zeta structure. V/eps -> 1/F(k), and the scaled intensity period has a smooth k dependence. No fitted constants, no arithmetic frequencies input. The special control k=2 is a counterexample to treating an isolated golden-ratio observation as evidence of a universal law.
+
+**Executed local test.** 28 nonlinear DOP853 trajectories in Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0. Sixteen crossover cases (four seeds 0.1 to 0.0001 and k=0,.5,2,5), three fixed-detuning cases, nine coupling controls at fixed horizon, including four seeded random power-law coupling values. Independently evaluated period by quadrature, then integrated the original five complex canonical equations, no scalar dynamics used in RHS. Equal-coupling tests required peak/time/return agreement, both action and energy conservation, and collective length conservation. Maximum drift of four original invariants 3.8174885474973053e-10 (all cases); maximum equal-coupling C drift 1.231653667943533e-16. At eps=.0001 the scaled peak U/eps for k=0,.5,2,5 is .9999,.969141285569,.617978709215,.156096428134; scaled periods 2.621997650558,2.602961667837,2.274092745194,1.233754148320. At fixed d=.8 and eps=.01,.001,.0001 peak divided by eps² is 6.217442824423,6.249671514143,6.249996714847; periods 7.826335228025,7.853702477010,7.853978842132. For eps=.01,d=0, horizon 26.1609940588, g2/g1=.5,.8,1,1.2,2 gave peak pump intensity .567235410008,.208196400731,.0099,.000227085783,.000033327902. Random controls g2/g1=1.94082518,.62853084,1.44547227,1.59427402 gave peak .000036136691,.406772667162,.000091764685,.000064847713. These are finite-window peaks for unequal coupling, not global maxima. C drifts under unequal coupling as expected. No actual laboratory or CI execution, no inference from finite sampling to general physics.
+
+Reproduction (executed):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,quad
+from math import sqrt,pi
+def theory(e,d):
+ a=2*e*e+d*d/4; b=e*e*(1-e*e)
+ V=(a+np.sqrt(a*a+4*b))/2; U=b/V
+ P=2*quad(lambda t:1/np.sqrt(V+U*np.sin(t)**2),0,pi/2,epsabs=1e-10)[0]
+ return U,P
+def run(e,d,B=1,phase=0,rtol=1e-10,T=None):
+ U,P=theory(e,d)
+ if T is None:T=P
+ z0=np.array([e*np.exp(1j*phase),sqrt(1-e*e),1,0,0],complex)
+ def rhs(t,z):
+  a,b,p,q,c=z
+  return -1j*np.array([b*c.conjugate(),d*b+a*c,B*q*c.conjugate(),d*q+B*p*c,a.conjugate()*b+B*p.conjugate()*q])
+ ts=np.linspace(0,T,2001)
+ sol=solve_ivp(rhs,(0,T),z0,method='DOP853',rtol=rtol,atol=rtol*e/20,t_eval=ts,max_step=min(.3,T/100));assert sol.success
+ a,b,p,q,c=sol.y;u=abs(c)**2;N1=abs(a)**2+abs(b)**2;N2=abs(p)**2+abs(q)**2;M=abs(b)**2+abs(q)**2+u;H=d*(abs(b)**2+abs(q)**2)+2*np.real((a*b.conjugate()+B*p*q.conjugate())*c)
+ err=max(np.max(abs(x-x[0])) for x in [N1,N2,M,H]);assert err<1e-8
+ S=a.conjugate()*b+p.conjugate()*q;Z=(abs(b)**2+abs(q)**2)-(N1+N2)/2;C=abs(S)**2+Z**2;ce=max(abs(C-C[0]))
+ if B==1:
+  assert ce<1e-8 and abs(max(u)/U-1)<1e-6 and u[-1]/U<1e-8
+  assert abs(ts[np.argmax(u)]/P-.5)<.001
+ return max(u),u[-1],err,ce
+if __name__=='__main__':
+ rng=np.random.default_rng(20261202);errors=[];cs=[]
+ for e in [1e-1,1e-2,1e-3,1e-4]:
+  for k in [0,.5,2,5]:
+   d=k*sqrt(e);U,P=theory(e,d);o=run(e,d,phase=rng.uniform(0,2*pi));errors.append(o[2]);cs.append(o[3]);print('scaled',e,k,'U/e',U/e,'P*sqrt(e)',P*sqrt(e),'peak/U',o[0]/U,'return/U',o[1]/U)
+ for e in [1e-2,1e-3,1e-4]:
+  d=.8;U,P=theory(e,d);o=run(e,d);errors.append(o[2]);cs.append(o[3]);print('fixed d',e,'U/e²',U/e**2,'P',P,'peak/U',o[0]/U)
+ for B in [.5,.8,1,1.2,2]+list(2**rng.uniform(-1,1,4)):
+  e=.01;T=theory(e,0)[1];o=run(e,0,B,T=T);errors.append(o[2]);print('control',B,'T',T,'peak',o[0],'C drift',o[3])
+ print('max conservation',max(errors),'equal g max Casimir drift',max(cs))
+~~~
+
+**Physical discriminator:** Independently calibrate equal reciprocal couplings and detunings, prepare opposed mode-pair actions and vary seed and detuning separately. Measure pump intensity, not field amplitude, its period in seconds (P/g), and conserved action. In particular compare fixed detuning vs detuning proportional to sqrt(seed) and repeat with unequal coupling. The model predicts a continuous crossover, not a protected golden ratio. Long periods become sensitive to loss, detuning error and counterrotating terms; no uniform RWA validity at eps->0. The experiment does not establish a logarithmic stationary frequency spectrum. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the symmetric RWA identities only; no novelty claim or RH implication. P1 remains OPEN; manager audit requested of collective Casimir, turning points, period, scaling and golden-control interpretation. No user notification: model-specific limitation, not decisive general falsification.
+
+RESUME HERE: Symmetric shared-pump mechanism is exhausted for universal frequency selection. Next if manager agrees: independently test whether a conserved wave-action model with distributed dynamical mediators selects a robust ratio when coupling symmetry is broken, with full reciprocal carrier dynamics or controlled error; avoid repeating the single/dual RWA triads or other lanes. No changes to schedules, prior records, gates or workflows.
