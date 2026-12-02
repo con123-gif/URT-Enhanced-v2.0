@@ -1313,3 +1313,108 @@ for p in ['flat','smooth','power']:
 Physical discriminator: prepare antisymmetric dressed pair at fixed resonant separation, measure initial acceleration immediately after mechanical release while sweeping independently calibrated wave action and mechanical stiffness. Compare spring compensation and equal-action bare bright excitation. Predicted initial force scales linearly with action and is positive in the stated bandwidth range; actual experimental coupling profile and dispersion must be independently calibrated, and the RWA and symmetric center constraint checked. Measure outgoing field action and mechanical work simultaneously. This rules out a particular inference from static darkness to autonomous equilibrium; it does not rule out all mechanical self-organization or RH as physics. No prime statistics, independent zeta modes, or universal critical line. Independent audit pending; no routine user notification.
 
 RESUME HERE: P1 OPEN. Passive geometry and this freely released symmetric elastic pair are not sufficient to generate universal dark selection. Subject to manager handoff, next single task: test whether a nonlinear elastic array can dynamically recover a dark separation across independently varied initial action and rest length, including bright parity perturbations and finite-band radiation; use exact force condition as a falsification criterion, not an imposed target. If no nontrivial robust selection, retire this mechanism and follow manager's next distinct lane. Preserve prior evidence.
+
+
+## P-Z10 — 2026-12-02: nonlinear elastic dark capture is action-selective, with long-lived false positives
+
+Preflight: root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, research state/queue/protocol/continuity headers, manager P-M10 and own P-Z9 read. No other lane, protected workflow, gate or schedule edits. Independent physical model, not a new RH equivalent. Related context only: https://doi.org/10.1103/PhysRevB.103.214312 and https://doi.org/10.1088/1367-2630/18/6/063031.
+
+Keep P-Z9 waveguide with both parity sectors j=o,e, coupling v_o=g w(nu) sin((k0+nu)d/2), v_e=g w(nu) cos((k0+nu)d/2), W=1,k0=4,g=.24, mass 1. Elastic U=K(d-L)^2/2+B(d-L)^4/4, K=.6,B=2, harmonic B=0 control. Hamiltonian P²/2+U+sum_j [integral nu|b_j|²+2 Re(conj(a_j) integral v_j b_j)]. Each parity action N_j and total energy conserved. Add positive common carrier times total action as in P-Z9. Initial central amplitudes sqrt(N(1-mix)),sqrt(N mix), empty bath, d=L,P=0 except dressed control. Mirror symmetry retained, no parity conversion, no arithmetic input.
+
+Exact stationary restriction: for frozen d in [1.2,1.9], an in-band central-coupled normalizable eigenstate requires a coupling node v_j(lambda,d)=0 if w positive in the interior. Then v_j(nu)^2=g²w² sin²((nu-lambda)d/2), and eigenvalue equation lambda=g² integral w² f_d(lambda-nu), with f_d(x)=sin²(dx/2)/x=(1/2) integral_0^d sin(tx)dt. Odd f_d is Lipschitz d²/4; even w and integral w²=2 give |lambda|<=g²d² |lambda|/2, coefficient <.105. Thus lambda=0 and only odd node d*=2pi/k0 in range. Exterior and edge eigenvalues excluded if g² integral w²/(1-nu)<1, by evenness and scalar resolvent estimate. For smooth w=sqrt(2)cos(pi nu/2) this follows rigorously from sin(x)<=x giving upper bound g²pi²<1. Numerical continuum edge integrals smooth,power,random .14040884,.15393717,.13931675 (last two not interval-certified). These are restrictions on stationary central-coupled modes, not periodic localized mechanics.
+
+Unit-action odd BIC force F>0 from P-Z9, .3209842243 smooth. For asymptotic stationary capture with vanishing local force of outgoing radiation, a NECESSARY trapped action is
+
+I_*=[K(d*-L)+B(d*-L)^3]/F,  0<I_*<=N_o.
+
+L>=d* excludes nonzero dark capture, and insufficient odd action excludes capture from the other side. Radiation could select the residue from many initial actions; this is not a sufficient attraction condition.
+
+Independent frozen resonance result (smooth envelope): analytic continuation of retarded Sigma(z,d)=integral J(nu,d)/(z-nu), J=v_o², has imaginary boundary -pi J. At z=0,d=d*, 1-Sigma_z=A^(-2) with A²=(1+integral J(nu,d*)/nu²)^(-1). Implicit pole derivative z'=-F real. Imaginary quadratic term is -pi A² times on-shell J, so
+-Im z(d*+delta)=C delta²+O(delta³), C=pi A²g²w(0)²(k0-d*F)²/4=1.03413287475.
+A²=.935278684704. Executed analytic-subtraction Gauss quadrature at eight delta values ±.02,.01,.005,.0025, root residual <1e-12. At ±.0025 width/delta²=1.035177061,1.033082298 respectively (negative then positive delta); real z/delta=-.320596547,-.321382314. This is a frozen pole, not a dynamical decay theorem.
+
+Conditional slow mechanism: if local effective mechanical stiffness k_eff>0 and radiative loss follows frozen width, d-d* approximately F(I-I_*)/k_eff and I' approximately -2 C I(d-d*)². Then excess above threshold decays inversely in time, whereas below threshold drifts away. One-sided capture rather than two-sided attraction. No adiabatic theorem assumed.
+
+Executed local Python experiment: 46 baseline/control trajectories T=160,Nbath=192; 4 repeated/refined trajectories at N=192,384; 7 at T=960,N=768; 3 at T=2400,N=2048; total 60. Max baseline action/energy drift 2.134e-8, max long drift 6.30e-9; both resolution repeats change six late observables by <7.66e-9. Finite bath recurrence pi*Nbath exceeds T. Measurements over final quarter: mean d,rms d-d*, squared overlap I with fixed odd BIC, central action, far envelope action |x|>12,std P. Overlap not necessarily trapped action when d moves. No lab/CI/infinite-time claim.
+
+Smooth B=2, L=d*-.1, 15% bright, predicted I*=.193156, initial N=.25,1,2:
+T=160 I=.1889937,.2425758,.2579513; rms .0134936,.0565789,.0889095.
+T=960 I=.1862342,.2024261,.2028948; rms .0037300,.0052391,.0060413.
+T=2400 I=.1028660,.1970670,.1971440; rms .0563833,.0021014,.0021430; std P .0000966,.0000031,.0000057. mean d=1.5232662,1.5728911,1.5729323; far action=.1444047,.8029235,1.8028456.
+Low action looked captured at T=960 but escaped by T=2400; higher actions approach same predicted nonzero residue from above. Excess ratios T960/T2400 ~2.37,2.44 vs time ratio 2.5, not a fitted coefficient. L=d*-.25,N=1,mix=.15, target .564669: overlap .5555704 at T160 but zero to printed precision at T960. N=.25 insufficient budget. L=d*+.1,N=1,mix=.15,T960: zero overlap to printed precision, mean d=1.6710102 (rest 1.6707963). Harmonic control L=d*-.1,mix=.15,N=.25,1,2,T160: target .186925, overlaps .1888142,.215972,.2061027. Power/random L=d*-.1,N=.25,mix=.15,T960: targets .197455,.193517, overlaps .1875356,.1862246; long fate not tested. Dressed controls N=1,mix=.15,L=d*±.1,T160: I=.2801944,.0104260. No prime statistics, zeta modes or universal threshold. Candidate one-sided radiative selection is conditional and parameter-dependent.
+
+Reproduction (executed equivalent formulas and loops, OPENBLAS_NUM_THREADS=1):
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,quad
+from scipy.special import roots_legendre
+from scipy.optimize import root
+k0=4.;d0=2*np.pi/k0;g=.24;K=.6;B=2.
+def model(n,profile):
+    nu=(np.arange(n)+.5)*2/n-1;k=k0+nu
+    env=np.cos(np.pi*nu/2)
+    if profile=='smooth':w=env
+    elif profile=='power':w=env*(.5+abs(nu)**.5)
+    else:
+        a=np.random.default_rng(123).uniform(-.17,.17,5)
+        w=env*(1+sum(ai*np.cos(np.pi*(i+1)*nu) for i,ai in enumerate(a)))
+    w=w/np.sqrt(np.mean(w*w));fac=g*np.sqrt(2/n)*w
+    assert np.sum(fac*fac/(1-nu))<1
+    def vs(d):
+        t=k*d/2;si=np.sin(t);co=np.cos(t)
+        return np.array([fac*si,fac*co]),np.array([fac*k/2*co,-fac*k/2*si])
+    V,Vp=vs(d0);A=1/np.sqrt(1+np.sum((V[0]/nu)**2));b=-A*V[0]/nu
+    F=2*A*A*np.sum(V[0]*Vp[0]/nu)
+    assert F>0 and abs(np.dot(V[0],b))<1e-12
+    return nu,vs,A,b,F
+def run(n,profile,L,action,mix,kind='bare',T=160,rtol=2e-9,beta=B):
+    nu,vs,A,b,F=model(n,profile);delta=d0-L;target=(K*delta+beta*delta**3)/F
+    z=np.zeros((2,n+1),complex)
+    if kind=='bare':z[:,0]=np.sqrt(action*np.array([1-mix,mix]));d=L
+    else:
+        z[0]=np.sqrt(action*(1-mix))*np.r_[A,b];z[1,0]=np.sqrt(action*mix);d=d0
+    y=np.r_[z.ravel(),d,0.]
+    def rhs(t,y):
+        z=y[:-2].reshape(2,n+1);a=z[:,0];b=z[:,1:];d,p=y[-2:].real;v,vp=vs(d)
+        dz=np.empty_like(z);dz[:,0]=-1j*np.sum(v*b,axis=1);dz[:,1:]=-1j*(nu*b+v*a[:,None]);x=d-L
+        return np.r_[dz.ravel(),p,-K*x-beta*x**3-2*np.real(np.sum(np.conj(a)[:,None]*vp*b))]
+    num=321 if T==160 else int(2*T)+1 if T==960 else int(T)+1
+    ts=np.linspace(0,T,num);sol=solve_ivp(rhs,(0,T),y,t_eval=ts,rtol=rtol,atol=rtol/30,method='DOP853',max_step=.5);assert sol.success
+    zz=sol.y[:-2].reshape(2,n+1,-1);a=zz[:,0,:];bb=zz[:,1:,:];d,p=sol.y[-2:].real
+    norm=np.sum(abs(zz)**2,axis=(0,1));vv=np.stack([vs(di)[0] for di in d],axis=-1)
+    H=.5*p*p+.5*K*(d-L)**2+.25*beta*(d-L)**4+np.sum(nu[None,:,None]*abs(bb)**2,axis=(0,1))+2*np.real(np.sum(np.conj(a)[:,None,:]*vv*bb,axis=(0,1)))
+    err=max(np.max(abs(norm-action)),np.max(abs(H-H[0])));assert err<1e-7
+    overlap=abs(A*a[0]+b@bb[0])**2
+    x=2*np.pi*np.fft.fftfreq(n,d=2/n);wave=np.fft.fft(bb,axis=1,norm='ortho');far=np.sum(abs(wave[:,abs(x)>12,:])**2,axis=(0,1))
+    w=ts>=.75*T;vals=np.array([d[w].mean(),np.sqrt(np.mean((d[w]-d0)**2)),overlap[w].mean(),np.sum(abs(a[:,w])**2,axis=0).mean(),far[w].mean(),p[w].std()])
+    print(profile,n,L-d0,action,mix,kind,beta,target,vals,err);return vals
+for off in [-.25,-.1,.1,.25]:
+    for action in [.25,1.,2.]:
+        for mix in [0.,.15]:run(192,'smooth',d0+off,action,mix)
+for profile in ['power','random']:
+    for off in [-.1,.1]:
+        for action in [.25,1.,2.]:run(192,profile,d0+off,action,.15)
+for off in [-.1,.1]:
+    for action in [.25,1.,2.]:run(192,'smooth',d0+off,action,.15,beta=0.)
+    for mix in [0.,.15]:run(192,'smooth',d0+off,1.,mix,kind='dressed')
+    a=run(192,'smooth',d0+off,1.,.15);b=run(384,'smooth',d0+off,1.,.15,rtol=2e-10);assert max(abs(a-b))<2e-4
+for off,action,mix in [(-.1,.25,.15),(-.1,1.,.15),(-.1,2.,.15),(-.25,1.,.15),(.1,1.,.15)]:run(768,'smooth',d0+off,action,mix,T=960)
+for profile in ['power','random']:run(768,profile,d0-.1,.25,.15,T=960)
+for action in [.25,1.,2.]:run(2048,'smooth',d0-.1,action,.15,T=2400)
+x,w=roots_legendre(512)
+J=lambda z,d:2*g*g*np.cos(np.pi*z/2)**2*np.sin((k0+z)*d/2)**2
+A2=1/(1+np.sum(w*J(x,d0)/x**2));F=A2*g*g*k0*quad(lambda y:2*np.cos(np.pi*y/2)**2*np.sin(y*d0)/y,0,1)[0]
+C=np.pi*A2*g*g*2*(k0-d0*F)**2/4
+def S(z,d):
+    j=J(z,d);return np.dot(w,(J(x,d)-j)/(z-x))+j*(np.log(1+z)-np.log(1-z)-1j*np.pi)
+for delta in [-.02,-.01,-.005,-.0025,.0025,.005,.01,.02]:
+    def f(q):
+        z=complex(*q);v=z-S(z,d0+delta);return [v.real,v.imag]
+    sol=root(f,[-F*delta,-C*delta**2],tol=1e-11);z=complex(*sol.x);assert np.linalg.norm(f(sol.x))<1e-12
+    print(delta,z,z.real/delta,-z.imag/delta**2)
+~~~
+
+Physical discriminator: independently sweep L, initial parity-resolved action, elastic stiffness; measure residual local action, separation and outgoing radiation after transient escape. Switch sign L-d* and compare harmonic control and equal-budget parity admixtures. Observation must outlast false capture demonstrated above. No new fundamental physical law or general RH falsification. Independent audit pending; no routine user notification.
+
+RESUME HERE: P1 OPEN. Retire symmetric elastic pair as a universal arithmetic generator: one frozen in-band dark geometry, residual explicitly depends on spring and wave parameters. Manager should audit stationary uniqueness, pole curvature, and late-time control. If one targeted continuation justified, derive k_eff from real pole curvature and test no-fit inverse-time coefficient; otherwise follow distinct manager handoff. Preserve all previous research.
