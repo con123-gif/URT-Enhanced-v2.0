@@ -1907,3 +1907,107 @@ print('all assertions passed')
 Conditional physical test: two distinguishable dipole-mode wave species on a spherical resonator with independently calibrated local sum-frequency conversion and a third output species. Record full angular spectrum, not only total emitted power; compare l=0,2 versus l=4 as pump amplitude is doubled, then add calibrated axisymmetric quadrupole perturbation in the output species. Weak regime and fixed observation time required; strong cascades, finite shell symmetry, damping and alternate vertices need independent calibration. An l=4 signal alone does not certify a multiplicative vertex. This is a scoped physical mechanism exclusion with a cascade discriminator, based on standard angular momentum selection, not a new fundamental discovery or universal obstruction. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 OPEN. No routine notification.
 
 Manager handoff: PSI18 excludes one non-additive representation-dimension interpretation, not all non-Abelian physics. Retire SO(3) single local scalar vertex as sufficient arithmetic selection. Next distinct candidate, subject to manager: a dynamically generated scale coordinate whose mode labels are not a preselected representation dimension; distinguish local scale transport from arithmetic primitive orbits. Avoid certification's gauge-loop experiment and previous logarithmic DOS sweeps. RESUME HERE: check manager board for a fresh physical assignment and preserve PSI18 as an exact selection/cascade negative control.
+
+
+## PSI19 — 2026-12-02 — autonomous scale expansion creates a half-envelope and logarithmic phase, without arithmetic selection
+
+Preflight: AGENTS 8db0201d, continuity protocol 61459cfd, BOARD fe81356a (P-M25 assignment: dynamically generated scale coordinate with local scale transport, not fixed arithmetic grid), owned prior blob 8fe46437416b5146b5a8987461a0d40d8577d421 including PSI15–18, and supplied conversation read. Earlier complete transcripts and unrelated Cathedral state not freshly retrieved. PSI15 generated a logarithmic dispersion using inverse-chord coupling; PSI18 excluded direct representation-dimension multiplication. Here the scale itself is dynamical, and the phase law comes from expansion, not a prescribed spectrum or external clock. No protected files, old gates, peer files, schedules or queues edited.
+
+### Native model and exact conservation
+
+Consider an ideal radial mechanism with N equal beads at common radius R>0, constrained by frictionless radial/angle guides and uniform radial degree of freedom (effective total radial inertia M, including bead radial inertia). Each bead has angular displacement q_j from its reference position, with nearest-neighbor torsional springs measuring displacement differences; angular inertia m R². The quadratic torsional law is the stipulated ideal mechanical model, not a claim that fixed Cartesian-length springs have this law. Use positive Hamiltonian
+
+ H=P²/(2M)+sum_j p_j²/(2m R²)+ (k/2) sum_j (q_{j+1}-q_j)².
+
+q is dimensionless, k has energy units, m and M mass, R length, P radial momentum, p angular momentum. Rdot=v=P/M, pdot=-K q, qdot=p/(m R²), vdot=sum p_j²/(M m R³), with K=k times periodic graph Laplacian. No primes, zeta, golden ratio, prescribed exponential scale or fitted constants. Set zero mean q,p to remove global rotation. Start at R0>0 and v0>0. H is exactly conserved and v nondecreasing bounded above by sqrt(2H/M); hence no collapse. This is autonomous ideal constrained mechanics, not a fully modeled actuator or moving-boundary field.
+
+Define u=int_0^t dt'/R(t'), w=p/(mR); derivatives in u:
+
+ (log R)'=v, q'=w, w'=-v w-Kq/m, v'=m||w||²/M.
+ H=M v²/2 + m||w||²/2 + q^T Kq/2.
+
+The apparent angular damping is exactly radial energy transfer, not dissipative physics. Since v in [v0,sqrt(2H/M)], u diverges as physical t diverges. On the mean-zero subspace K positive, the angular energy E satisfies E'=-m v||w||². A common strict Lyapunov function E+epsilon m q·w proves exponential decay in u: its derivative is -m(v-epsilon)||w||²-epsilon q^T Kq-epsilon m v q·w, negative definite for sufficiently small epsilon by Young's inequality using positive spectral gap, v0>0 and finite upper speed. It is equivalent to E. Consequently v->v_inf=sqrt(2H/M), with exponentially decaying v_inf-v, and R=C exp(v_inf u)(1+o(1)), t~R/v_inf. This proves the logarithmic coordinate emerges asymptotically from the autonomous energy transfer. It is not the assumed prime log time.
+
+For any nonzero normal mode K e_j=m c_j² e_j, its angle obeys Q_j''+v Q_j'+c_j² Q_j=0. Set Q_j=R^(-1/2)Y_j (constant reference R0 can be included to make power dimensionless). The exact transformed equation is
+
+ Y_j''+[c_j²-v²/4-v'/2]Y_j=0.
+
+As u->infinity the bracket tends to c_j²-v_inf²/4 with exponentially decaying correction. If c_j>v_inf/2, the first-order transformed oscillator's bounded fundamental rotation and integrable perturbation imply by variation of constants an asymptotic sinusoid with constant coefficients, not both zero for nonzero initial mode (the rotated propagator and its inverse converge by the integrable perturbation bound). Hence
+
+ Q_j(t)=R(t)^(-1/2) [A_j cos(b_j log(R/R0))+B_j sin(b_j log(R/R0))+o(1)],
+ b_j=sqrt((c_j/v_inf)²-1/4).
+
+This is an exact half-amplitude exponent with logarithmic physical phase and a dynamical critical speed, independent of arithmetic. Below threshold the limiting characteristic roots in log radius are -1/2 +/- sqrt(1/4-(c_j/v_inf)²), giving nonoscillatory branches (no claim every initial condition excites the slow branch); at equality the limiting matrix has repeated root, not an oscillatory phase. The critical ratio is material and energy dependent, not a zeta zero statement or Gibbs convergence threshold. The half exponent is caused by a single inverse-radius inertia law and amplitude normalization. In the actual ring c_j=2 sqrt(k/m)|sin(pi j/N)|, not a prime-log grid; even as N grows the standard local dispersion remains nonarithmetic. Random and rank-power positive spring matrices provide spectral nulls with the same transformation, not claims of local springs. For a linear detector combining two propagating mode amplitudes, squared analytic signal contains signed cross term 2 Re(C_j conj(C_l) exp(i(b_j-b_l)log(R/R0)))/R at leading order. Equal b yields phase-controlled cancellation or enhancement; golden phase has no distinguished property without an additional symmetry or dynamics. Neither conserved total energy nor local flux singles out prime labels.
+
+Local transport in ring, exact in u: let d_j=q_{j+1}-q_j, e_j=m w_j²/2+k(d_j²+d_{j-1}²)/4, J_j=-k(w_j+w_{j+1})d_j/2. Then e_j'=J_{j-1}-J_j-m v w_j². Physical time current is J_j/R; local radial work rate m v w_j²/R, whose sum equals d(Mv²/2)/dt. This distinguishes actual energy transport from detector interference.
+
+### Executed tests
+
+Local container, NumPy/SciPy DOP853, OPENBLAS_NUM_THREADS=1, exit 0. Dimensionless units R0=m=k=1, N=12,M=16. Twenty-eight complete u-coordinate trajectories: eight ring tests (four initial speeds .5,1.5,3.5,4.5, two amplitudes .03,.3), eight spectral-control trajectories (rank powers .5,1,2 and random positive matrices at two speeds), eight seeded random controls at v0=1.5 (one repeats seed zero), four tighter tolerance repeats. All energy and monotone-speed assertions passed. The .3 ring tests predict and resolve respectively 11,9,3,0 oscillatory modes of eleven; classifications are calculated from independently known c and total energy, not fitted. Maximum sampled relative energy drift 3.484e-12; terminal angular energy fraction across all runs <=2.323e-6. The maximum measured underdamped phase slope relative deviation from predicted sqrt(c_j²-v_inf²/4) in u was 8.191e-4 (random control), ring <=1.311e-4. At v0=3.5 and A=.3 the late overdamped fit error changes from .05115 to .02127 under tighter tolerance; this fit is not numerically converged, likely mixing decay/transient and near-roundoff, and is not used as a certificate. Other slow-mode fits reported by code, not a universal error bound. Large log radius values up to 135 are ideal-model extrapolation, not physical hardware range. Solver evolved u exactly as transformed independent variable, not a prescribed R(t).
+
+Four separate direct physical-time canonical integrations t=0..8 at A=.3 with integrated local flux and radial sink: maximum individual local energy balance residual 2.20e-13, maximum integrated radial work mismatch 2.04e-14. Measured radial energy gains .0787789962,.0878871196,.0611259393,.0471994398 for v0=.5,1.5,3.5,4.5 respectively, matching angular energy losses. Final radii 5.0564823,13.0223236,29.0060452,37.0036239. No actual hardware or CI execution.
+
+Executed reproduction (first script):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+N=12; M=16.; m=1.; U=30.
+def run(v0,amp,kind='ring',tol=1e-10,seed=0):
+    gen=np.random.default_rng(seed)
+    if kind=='ring':
+        K=2*np.eye(N)-np.roll(np.eye(N),1,axis=0)-np.roll(np.eye(N),-1,axis=0)
+    else:
+        Z=gen.normal(size=(N,N)); Z=Z@Z.T; P=np.eye(N)-np.ones((N,N))/N
+        if kind=='random':
+            K=P@Z@P; K*=2*N/np.trace(K)
+        else:
+            _,V=np.linalg.eigh(P@Z@P); vals=4*(np.arange(1,N)/(N-1))**float(kind); K=(V[:,1:]*vals)@V[:,1:].T
+    lam,V=np.linalg.eigh(K); q0=V[:,1:]@np.full(N-1,amp/np.sqrt(N-1)); w0=np.zeros(N)
+    E0=.5*M*v0*v0+.5*q0@K@q0; vinf=np.sqrt(2*E0/M)
+    def f(u,y):
+        a,v=y[:2];q=y[2:2+N];w=y[2+N:];return np.r_[v,m*(w@w)/M,w,-v*w-K@q/m]
+    us=np.linspace(0,U,1501);sol=solve_ivp(f,[0,U],np.r_[0.,v0,q0,w0],t_eval=us,rtol=tol,atol=tol*1e-3,method='DOP853');assert sol.success
+    a,v=sol.y[:2];q=sol.y[2:2+N];w=sol.y[2+N:];E=.5*M*v*v+.5*m*np.sum(w*w,axis=0)+.5*np.sum(q*(K@q),axis=0)
+    drift=np.max(abs(E/E0-1)); assert drift<1e-7 and np.min(np.diff(v))>-1e-9
+    Q=V.T@q; W=V.T@w; under=np.where(lam>vinf**2/4+1e-8)[0]; over=np.where((lam>1e-8)&(lam<vinf**2/4-1e-8))[0]
+    errs=[]; overs=[]
+    for j in under:
+        Om=np.sqrt(lam[j]-vinf**2/4); phase=np.unwrap(np.angle(Q[j]-1j*(W[j]+vinf/2*Q[j])/Om)); ix=(us>=3)&(us<=min(10,20/vinf))
+        slope=np.polyfit(us[ix],phase[ix],1)[0];errs.append(abs(slope/Om-1))
+    for j in over:
+        r=-vinf/2+np.sqrt(vinf**2/4-lam[j]); ix=(us>=15)&(us<=25); slope=np.polyfit(us[ix],np.log(abs(Q[j,ix])),1)[0];overs.append(abs(slope/r-1))
+    return dict(v0=v0,A=amp,kind=kind,vinf=vinf,vfinal=v[-1],under=len(under),over=len(over),phase_err=max(errs,default=None),decay_err=max(overs,default=None),drift=drift,logR=a[-1],internal_fraction=(E[-1]-.5*M*v[-1]**2)/E0)
+rows=[]
+for v in [.5,1.5,3.5,4.5]:
+    for A in [.03,.3]: rows.append(run(v,A))
+for v in [1.5,3.5]:
+    for kind in ['.5','1','2','random']: rows.append(run(v,.3,kind))
+for seed in range(8):rows.append(run(1.5,.3,'random',seed=seed))
+for v in [.5,1.5,3.5,4.5]:rows.append(run(v,.3,tol=1e-12))
+for row in rows:print(row)
+print('max drift',max(r['drift'] for r in rows))
+~~~
+
+Independent physical-time script:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+N=12; M=16.; m=1.; K=2*np.eye(N)-np.roll(np.eye(N),1,axis=0)-np.roll(np.eye(N),-1,axis=0)
+lam,V=np.linalg.eigh(K);q0=V[:,1:]@np.full(N-1,.3/np.sqrt(N-1));w0=np.zeros(N)
+for v0 in [.5,1.5,3.5,4.5]:
+    def obs(q,w,v):
+        d=np.roll(q,-1)-q;J=-.5*(w+np.roll(w,-1))*d
+        ej=.5*w*w+.25*(d*d+np.roll(d,1)**2)
+        return ej,np.roll(J,1)-J-v*w*w, v*w*w
+    def f(t,y):
+        R,v=y[:2];q=y[2:2+N];p=y[2+N:2+2*N];w=p/R
+        ej,flux,sink=obs(q,w,v)
+        return np.r_[v,(w@w)/(M*R),w/R,-K@q,flux/R,sink.sum()/R]
+    y0=np.r_[1.,v0,q0,w0,np.zeros(N),0.]; sol=solve_ivp(f,[0,8],y0,rtol=1e-11,atol=1e-13,method='DOP853');assert sol.success
+    y=sol.y[:,-1];R,v=y[:2];q=y[2:2+N];p=y[2+N:2+2*N];ej,*_=obs(q,p/R,v);ej0=obs(q0,w0,v0)[0]
+    err=max(abs(ej-ej0-y[2+2*N:2+3*N]));energyerr=abs(.5*M*(v*v-v0*v0)-y[-1]);print(v0,R,err,energyerr,y[-1],np.sum(ej0-ej));assert max(err,energyerr)<1e-9
+~~~
+
+Physical discriminator: calibrate bead masses, total radial inertia, torsional stiffness and initial energy separately. Observe R(t), angle mode phases and radial kinetic gain. Test whether sqrt(R/R0) times a propagating angle mode has constant asymptotic amplitude and phase slope b_j versus log(R/R0), and whether increasing initial radial energy crosses the mode-specific speed 2c_j. Finite range, nonideal constraints, actuator work, nonlinear torsion and drag must be measured separately. A frozen radius control has ordinary harmonic phases in physical time and no radial work; random and generic spectral controls show the half-envelope is insensitive to arithmetic. This is a rigorous scoped explanation of logarithmic phase and 1/2 amplitude exponent from ordinary geometry and energy exchange, not evidence for RH, not a claim of literature novelty, and not the earlier squared-prime-energy threshold.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 OPEN. Manager handoff: independently emerging log coordinate AND half exponent coexist in a positive conservative model, but are generic across spectra and do not generate prime statistics. Do not promote coincident half factors to physical RH. No routine user notification; manager should audit the Lyapunov/variation-of-constants derivation and distinguish it from other scale-law experiments. Next distinct test, if manager agrees: allow local radial degrees of freedom and finite propagation of scale perturbations, check whether synchronization and half-envelope survive without an infinitely rigid common radial constraint; stop if only the same generic expansion law is reproduced. RESUME HERE: read current board, retain the executed local-work identity as discriminator, no further fixed-spectrum sweeps.
