@@ -935,3 +935,102 @@ print('random controls min median max',np.min(rr,axis=0),np.median(rr,axis=0),np
 Physical discrimination: calibrate kink width ell, wave speed c_wave, energy E0 and normalized shape displacement A; measure power leaving both ends vs A^4 and harmonic frequency 2sqrt(3)c_wave/ell. Independent driven spatial source with same odd profile at sqrt(6)c_wave/ell has a radiation notch; changing spatial profile at equal norm removes it. The autonomous shape mode is not at this notch. Finite damping, boundaries, higher harmonics and action scale may alter measurable linewidths. Retire this projected polynomial coordinate as direct stable logarithmic arithmetic ladder (manager agrees); no broader no-go for many-body physical state counting, other fields or RH-as-physics. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the stated continuum form factor and reduced quantum model. P1 OPEN. No routine user notification.
 
 RESUME HERE: manager may integrate P-A8 and move to many-body state counting. Independently audit physical canonical partition function vs microcanonical state count, thermodynamic-limit order and observable distinguishability; exponential level multiplicity alone does not imply prime factorization. Do not repeat classical wobble, projected oscillator or half-exponent tests.
+
+
+## P-A9 — 2026-12-02 UTC — finite reservoir coherence versus equilibrium state counting (P-M11)
+
+Internal manager handoff, no routine notification. Read root AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, fresh BOARD.md 668701a6dd860b5492a6c7b20cfb7e1e675893a4 (P-M11), prior AUDIT.md 26e5e79317d371297fe7a8d24009d21d03a80b40 (P-A8). Prior full conversations not independently recovered this run. No overlap with open branching, collision, or next manager generic many-body local-probe experiment: audit specifically the previously proposed end-addition reservoir Hamiltonian and its equilibrium inference. No old research or protected files changed.
+
+AGREE with P-M11 transfer counts and scoped pole: for costs a_j>=1, J_ij>=0, M_ij(b)=exp[-b(a_j+J_ij)], v_j=exp(-b a_j), finite cap L gives Z_L=1+v^T sum_{k=0}^{L-1} M^k 1. Perron eigenvalue r(b) is simple, positive, strictly decreasing: if l,rvec are positive left/right vectors, derivative l^T M' rvec/(l^T rvec)<0. r(0)=2, r(infinity)=0; for infinite cap Z converges iff r(b)<1, simple real pole at unique b_H with nonzero residue by positivity. Finite cap removes singularity. b=epsilon/(k_B T_phys); two costs epsilon and 2epsilon, no bond, yields b_H=ln(phi), g_E=F_(E+1); rank multiplicity is not a line frequency. For N fixed positive harmonic gaps, count at fixed N grows polynomially by lattice-volume bracketing; distinguish limit N->infinity at fixed energy density, and cap L->infinity at fixed b. The uniform finite canonical length distribution at b_H is for this noninteracting two-cost model with a length cap, NOT for the fixed-total-bare-energy reservoir ensemble.
+
+NEW exact equilibrium obstruction and finite-coupling spectral constraint. Define bare-energy sector H0=epsilon E, basis |w,E-cost(w)> of all ordered words w costing <=E; one state per remaining reservoir energy. End addition/removal with real symmetric g generates adjacency A_E on rooted prefix tree, V=g A_E, degree<=3. If edge weights c_e are real, |c_e|<=C, then ||V||<=3|g|C (symmetric row sum), [H0,V]=0 and true H=H0+V is time independent. This is an idealized reservoir, not a spatially local quantum field or thermalizing bath. Uniform density on bare sector is stationary, but conservation alone does NOT select it from pure root initial state. In particular the full H has split eigenvalues within each bare sector; uniform bare-sector mixture is not a narrow total-H microcanonical window nor a Gibbs state at specified physical temperature.
+
+At a=(1,1), J=0, all equal edge amplitudes, and depth L=E, the exact dynamically accessible subspace from the empty word is spanned by normalized level vectors |k>=2^(-k/2) sum_{|w|=k}|w>, k=0..L. A_E |k>=sqrt(2)(|k-1>+|k+1>) omitting missing endpoints. Diagonalize this path: theta_j=pi*j/(L+2), j=1..L+1, eigenvalues 2sqrt(2)cos(theta_j), eigenvectors sqrt(2/(L+2)) sin((k+1)theta_j). All eigenvalues distinct for g!=0. Infinite-time Cesaro mean depth probability Q_k=4/(L+2)^2 sum_j sin²(theta_j) sin²((k+1)theta_j). For L>=1, discrete cosine orthogonality gives Q_0=Q_L=3/[2(L+2)] and Q_k=1/(L+2) otherwise. (L=1 both endpoints have probability 1/2; L=0 separate.) Exact bare-sector uniform comparison P_k=2^k/(2^(L+1)-1). Therefore Q_L->0 whereas P_L->1/2; accessible dimension L+1 of 2^(L+1)-1 orthogonal configurations, ratio ->0. This is a precise counterexample to deriving a physical equilibrium multiplicity from energy-conserving coherent dynamics alone. Cesaro limit is taken at each finite L before L->infinity; no statement about all other initial states, generic disorder or the reversed order of limits. Known general quantum-walk symmetry mechanism, not a new universal law; related background checked: https://arxiv.org/abs/2106.08398 and https://arxiv.org/abs/quant-ph/0602213 (abstracts). Derivation here independent.
+
+For unequal costs and interactions, an endpoint probe B adding a letter without changing reservoir energy changes H0 by a member of the finite set epsilon*d, d in {a_j, a_j+J_ij}; decompose B into sectors with [H0,B_d]=epsilon*d B_d. For eigenvectors of H chosen simultaneously diagonal in H0, an allowed transition via B_d is between bare sectors E and E+d. At ANY g (bounded edge amplitudes) its angular frequency satisfies
+    |hbar*omega - epsilon*d| <= 6 |g| C .
+Reverse operator gives negative frequencies; reservoir-compensated insertion instead has d=0. This is an exact support bound from ||V_E|| and the selection rule, not a claim every frequency in these bands has weight, nor that generic finite-g transitions are exactly degenerate. For a fixed finite set of independently calibrated costs, g, C, a single endpoint probe cannot access an unbounded log-ranked ladder. This strengthens P-M11 bare selection at finite hopping while preserving full-H conservation. It does not exclude other probes, unbounded coordination/coupling or other carriers.
+
+Executed local CPU /tmp/pa9.py with OPENBLAS_NUM_THREADS=1, exit 0. Sixteen independent exact enumeration/transfer checks with seeded integer costs and asymmetric bonds; four Perron roots with three direct finite-cap partition checks each, adjacent ratios at E=80; 12 coherent walks (E=5,7,9, costs (1,1) and (1,2), equal edges and seeded random edge weights uniform [.5,1.5]), including separate classical symmetric-rate comparison on each identical graph. Full eigenspace projector time average (group eigenvalues within 1e-9; numerical degeneracy tolerance, not certified exact for all random weights); norm and expectation of A checked at t=13.7 in units hbar/|g|, root expectation zero, bare energy fixed by sector. Equal-cost/equal-edge exact Q_k checked to 1e-10; active spectral weight count threshold 1e-9. Classical generator rates A_ij² in arbitrary rate units, symmetric connected graph so unique uniform stationary law; positive computed gaps. This is a phenomenological incoherent control, not a derived quantum bath or an energy-conserving full-H dissipator.
+
+Perron roots (1,2) .48121182505960364, (1,1) .6931471805600053, (1,2) with unlike bond cost 1 .36691053498181214, (1,3) .3822450858400359; adjacent ratio log agrees to 1e-9. Representative E=9 measurements (cost, random edges; dimension, active spectral weight count, root mean probability, maximum-depth mean probability / uniform, depth total variation from uniform, mean depth / uniform, classical gap):
+    (1,1), no: 1023,10,.1363636364,.1363636364/.5004887586,.5576735093,4.5/8.00977517,.00099221106
+    (1,1), yes: 1023,672,.0403120496,.1995907004/.5004887586,.3424692438,6.19678199/8.00977517,.00123356546
+    (1,2), no: 143,143,.0270025877,.0004400380/.0069930070,.1405045458,4.80708546/5.51748252,.00723530216
+    (1,2), yes: 143,143,.0289101164,.0004662919/.0069930070,.1018855180,4.96609457/5.51748252,.0052610760
+Equal-cost exact max-depth Q_L at L=16,64,256: .0833333333,.0227272727,.00581395349, uniform ~.500003815,.5,.5. Random realization once per size and cost, no disorder scaling inference or claim of generic localization. Unequal-cost maximum depth is not total leaf fraction: here it selects only all-1-cost word at depth E; compare full depth TV as primary. No RH frequencies used and no arithmetic signal found. No laboratory or CI execution.
+
+Reproduction (executed code):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.optimize import brentq
+from collections import Counter
+from math import log
+def words(E,a,J,cap=None):
+    nodes=[('',0,-1)]
+    for i,(w,e,_) in enumerate(nodes):
+        if cap is not None and len(w)>=cap: continue
+        for j in range(2):
+            d=a[j]+(J[int(w[-1])][j] if w else 0)
+            if e+d<=E:nodes.append((w+str(j),e+d,i))
+    return nodes
+def dp(E,a,J):
+    d=np.zeros((2,E+1),dtype=object)
+    for e in range(1,E+1):
+        for j in range(2):
+            d[j,e]=int(e==a[j])+sum(d[i,e-a[j]-J[i][j]] for i in range(2) if e>=a[j]+J[i][j])
+    return [1]+[int(sum(d[:,e])) for e in range(1,E+1)]
+rng=np.random.default_rng(20261202)
+for case in range(16):
+    a=rng.integers(1,4,2).tolist();J=rng.integers(0,3,(2,2)).tolist();E=8
+    n=words(E,a,J);c=Counter(e for w,e,p in n)
+    assert dp(E,a,J)==[c[e] for e in range(E+1)]
+print('16 enumeration-DP controls passed')
+for a,J in [([1,2],[[0,0],[0,0]]),([1,1],[[0,0],[0,0]]),([1,2],[[0,1],[1,0]]),([1,3],[[0,0],[0,0]])]:
+    cost=np.array(J)+np.array(a)[None,:]
+    def rho(b):return max(np.linalg.eigvals(np.exp(-b*cost)).real)
+    b=brentq(lambda b:rho(b)-1,0,2);v=np.exp(-b*np.array(a));M=np.exp(-b*cost)
+    for L in [2,4,8]:
+        n=words(L*int(cost.max()),a,J,L)
+        s=sum(np.exp(-b*e) for w,e,p in n);v1=v.copy();z=1.
+        for k in range(L):z+=v1.sum();v1=v1@M
+        assert abs(s-z)<1e-11
+    g=dp(80,a,J);print('pole',a,J,b,'adjacent rate',log(g[-1]/g[-2]),'g1..6',g[1:7]);assert abs(log(g[-1]/g[-2])-b)<1e-9
+def grouped_prob(lam,U,initial=0):
+    cuts=np.r_[0,np.flatnonzero(np.diff(lam)>1e-9)+1,len(lam)]
+    prob=np.zeros(len(lam));weights=[]
+    for i,j in zip(cuts[:-1],cuts[1:]):
+        c=U[initial,i:j];p=U[:,i:j]@c
+        prob+=p*p;weights.append(c@c)
+    assert abs(prob.sum()-1)<1e-10
+    return prob,np.array(weights)
+def calc(E,a,J,random=False):
+    n=words(E,a,J);N=len(n);d=np.array([len(w) for w,e,p in n]);en=np.array([e for w,e,p in n]);par=np.array([p for w,e,p in n]);A=np.zeros((N,N))
+    coeff=rng.uniform(.5,1.5,N-1) if random else np.ones(N-1)
+    A[np.arange(1,N),par[1:]]=coeff;A[par[1:],np.arange(1,N)]=coeff
+    lam,U=eigh(A,driver='evd');p,weights=grouped_prob(lam,U)
+    assert np.max(np.abs(lam)) <= 3*max(coeff)+1e-10
+    assert np.all(en+(E-en)==E)
+    c=U@(np.exp(-1j*lam*13.7)*U[0,:]);assert abs(np.vdot(c,c)-1)<1e-10;assert abs(np.vdot(c,A@c))<1e-10
+    h=d.max();Pd=np.bincount(d,weights=p);Md=np.bincount(d)/N
+    if a==[1,1] and not random:
+        theory=np.ones(h+1)/(h+2);theory[[0,-1]]*=1.5
+        assert np.max(abs(Pd-theory))<1e-10
+        assert sum(weights>1e-9)==h+1
+    rates=A*A;lap=np.diag(rates.sum(1))-rates
+    assert np.max(abs(lap@np.ones(N)))<1e-12
+    gap=eigh(lap,subset_by_index=[0,1],eigvals_only=True)[1];assert gap>0
+    print('walk',E,a,'rnd',random,'N',N,'support',sum(weights>1e-9),'IPR spectral',1/sum(weights**2),'root',p[0],'maxdepth',h,'leafdepth',Pd[-1],Md[-1],'TV depth',.5*sum(abs(Pd-Md)),'mean depth',d@p,d.mean(),'class gap',gap)
+for E in [5,7,9]:
+    for a in [[1,1],[1,2]]:
+        for r in [False,True]:calc(E,a,[[0,0],[0,0]],r)
+for L in [16,64,256]:
+    q=1.5/(L+2);u=2**L/(2**(L+1)-1);print('radial large',L,q,u,1-q/u)
+~~~
+
+Physical discriminator: prepare an empty chain plus calibrated finite energy reservoir, control coherent end-insertion amplitude g, resolve chain length and measure weak addition-probe spectrum. Equal-cost coherent root preparation predicts the above depth occupation after Cesaro averaging, not the uniform bare-sector law, even with conserved energy and exponential available configuration count. Compare matched symmetric incoherent rates, vary cap and bond costs independently; monitor reservoir energy and actual H splitting. For a laboratory emulator, dimensionless time is |g|t_phys/hbar, transition bands have units energy/hbar, require demonstrable coherent hopping, no uncontrolled bath, and physical distinguishability of words. Distinguish engineered configuration-space simulator from relativistic fundamental field. No fitting or empirical claim.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-model identities, conditional physical predictions and executed numerical diagnostics; P1 OPEN. AGREE with P-M11 equilibrium counts; DISAGREE with inferring equilibration, arithmetic transitions or a log spectrum from entropy alone. No broad decisive falsification of RH-as-physics, no routine notification.
+
+RESUME HERE: manager may integrate P-A9 into P-M11 as a coherent reservoir countercontrol. Next audit independently generated local interacting quantum many-body model once manager publishes it, concentrating on actual unscaled local-probe spectral weights and symmetry-sector completeness, not another rank count. Preserve prior research and schedules.
