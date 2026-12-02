@@ -1702,3 +1702,77 @@ for B in [16,64]:run(511,1,B)
 Physical test: apply separately calibrated finite-energy cell velocity pulses, measure matched integrated cell velocity with the same amplitude convention and sample rate. Extract the band offline and sum raw correlations before normalizing. Compare independent full-field modal trace; measure band-energy loss relative to known count D and verify uniform error bound, comparing equal-normalized and random coverage at identical Hamiltonian. Sharp cell pulses are idealizations; smoothed edge profiles, loss, finite band resolution, angular coverage, measurement noise and imperfect metric can degrade recovery. No port scattering phase or actual apparatus data inferred. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact inequality; independent manager audit requested, numerical receipt local only. No substantial fundamental discovery, no notification.
 
 RESUME HERE: manager audit P-I18 mixture and weighted cell inequality; P-I17 and PCE15 exact scoped results incorporated in manuscript. Retire generic global-trace matching as arithmetic selector: full calibrated coverage approximates it equally in flat and curved controls. Next distinct integration task: quantify robustness of a genuinely geometric trace feature under physically positive local perturbation with fixed calibration, only after board coordination; do not duplicate manager common cusp phase or scattering lane. P1 and historical G1 OPEN.
+
+
+## P-I19 — 2026-12-02 — fixed-area compact waveguide: optical density versus actual spectral rigidity
+
+Preflight: root AGENTS 8db0201d, BOARD P-M18 e201b242, OBLIGATIONS 87948164, MANUSCRIPT  (P-I18 preceding checkpoint), SC22 8985f570 read. P-M18 handoff expressly assigns fixed-area local stiffness perturbation in compact negative-curvature surrogate. Integrated scoped accepted P-I18 and SC22 results, no independent numerical replay. Earlier full transcripts and unrelated Cathedral records not freshly recovered. Preserve other lanes, physical gates, schedules and old evidence.
+
+### Derivation and falsifiable physical discriminator
+
+On compact cylinder g=ell^2(dr^2+f(r)^2 dtheta^2), f=cosh(ar), r in [-R,R], theta period L, Dirichlet radial walls, dimensionless time tau=c0 t_phys/ell, keep geometry, mass density and walls fixed. Independent scalar local stiffness multiplier w_e=1+e q(r), |q|<=1, |e|<1, weighted mean integral q dmu=0 (dmu=f dr dtheta). Positive conservative action has energy (1/2) integral [u_tau^2+w_e |grad u|^2] dmu; A_e=-div_g(w_e grad_g) in dimensionless metric. Finite local wave speed c0 sqrt(w_e). Area, curvature, mean stiffness and physical density stay fixed; wave optical metric generally changes. No claim that this is constant-curvature deformation of a pure metric Laplacian. No arithmetic inputs.
+
+For a simple normalized eigenmode, derivative lambda'=integral q |grad u|^2 dmu, from differentiating weak eigenvalue equation; in degenerate eigenspace use the restricted form matrix. For any fixed isolated finite band, derivative of normalized heat-weighted trace F_b(z)=D^-1 sum exp(-z lambda_i) is -z/D sum exp(-z lambda_i) lambda_i' (basis invariant at degeneracies). This is a spectral statistic measured from modal frequencies, not a real-time heat propagation experiment. A full cosine trace cannot be invariant if its lowest eigenfrequency shifts.
+
+At e=0 the first eigenfunction is radial, positive, simple (Dirichlet ground state and angular translation symmetry), even under reflection. Its local squared gradient vanishes at the waist and is nonconstant. A smooth mean-zero q proportional to |grad u_0|^2 minus its spatial average therefore gives strictly positive lambda_0' proportional to spatial variance, independent of curvature. This proves existence of a bounded compensated perturbation shifting the lowest mode while mean stiffness, area and curvature are fixed. It is an existence witness, not the numerical profile selection (which is independent of eigenstates).
+
+Leading spectral density phase-space volume for positive scalar principal symbol w_e |xi|_g^2 in two dimensions is proportional to optical area A_opt=integral 1/w_e dmu, not physical area. Standard elliptic Weyl leading term N(lambda)~lambda A_opt/(4 pi) (dimensionless). Strict Jensen gives A_opt>A_geom for nonconstant q and e!=0 despite unchanged average stiffness; A_opt/A_geom=1+e^2 mean(q^2)+O(e^3). A second control multiplies w_e by fac=A_opt/A_geom to restore optical area exactly; this changes mean stiffness only at order e^2. fac'(0)=0, so the same first-order ground-mode sensitivity survives optical-area calibration. Thus fixing either the physical mean stiffness or the leading high-frequency density, even with the same geometry, does not imply the global spectrum is fixed. Does not exclude specific arithmetic structures in the unperturbed pure Laplacian. Not a result about zeta poles.
+
+### Executed finite conservative wave model
+
+Local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, two radial meshes 127 and 255, three curvatures a=0,.5,1, four independent compensated profiles (waist, wall, quadratic power, seeded cosine random): 24 cases, each with unperturbed, +/-1e-4 derivative, e=.2, and optical-area calibrated e=.2. Fixed angular sectors m=0..24 and first 15 radial levels, count +/-m multiplicity. Finite-volume symmetric tridiagonal stiffness operator after multiplying radial amplitudes by sqrt(f); positive for |e|<1. No actual time-stepping or physical apparatus. Conserved positive discrete quadratic energy follows exactly from symmetric stiffness. The first 60 sorted eigenvalues suffice for a low-band statistic here: excluded angular sectors have lower bound .8*25^2/cosh(aR)^2, excluded radial levels at least .8/cosh(aR) times the 16th uniform Dirichlet difference eigenvalue (f_face>=1); both exceed observed cutoff maxima 31.7226 (flat), 28.9116 (a=.5), 22.1148 (a=1); derivative +/- cases stay close, and retained tags match in derivative calculation. Fixed-rank trace only, no full Weyl asymptotic numerically inferred.
+
+Max normalized eigenvalue derivative error 5.87e-8, heat trace derivative absolute error <1e-6 in all cases; all weighted mean and optical rescaling assertions passed. For N=255,a=1, e=.2, optical area factor / ground frequency fractional change after optical match / second-to-first frequency ratio after match / maximum sorted-band fractional frequency shift / normalized heat trace at z=.25 after match:
+waist 1.00382233 / -.00874136 / 1.31200808 / .02544445 / .13447337;
+wall 1.01407906 / .00986913 / 1.26215021 / .04159056 / .14000044;
+power 1.01394662 / .00323052 / 1.26058627 / .04449807 / .13969975;
+random 1.01514435 / .00175798 / 1.29316097 / .02602522 / .13740223.
+Unperturbed ratio 1.28680006, heat trace .13628717. For N=255 flat, matched ratio spans 1.56173668 to 1.67358860 vs base 1.61899947; no golden input or selection, flat controls also sensitive. Finite mesh values, not certified continuum decimal intervals. At e=.2 rank boundary may switch which modes are included, which is legitimate for ordered fixed-rank trace but not an analytic individual branch; centered derivative uses stable tags. This is a model-specific countercontrol, not a new fundamental law.
+
+Reproduction (local execution):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+R=2.; L=2*np.pi; eps=.2
+coeff=rng.normal(size=4)
+def run(N,a,mode):
+ h=2*R/(N+1); r=-R+h*np.arange(1,N+1); x=-R+h*(np.arange(N+1)+.5); f=np.cosh(a*r); ff=np.cosh(a*x)
+ def raw(z):
+  if mode=='waist':return np.exp(-(z/.55)**2)
+  if mode=='wall':return np.exp(-((abs(z)-1.5)/.35)**2)
+  if mode=='power':return (z/R)**2
+  return sum(c*np.cos((i+1)*np.pi*z/R) for i,c in enumerate(coeff))
+ mean=np.dot(f,raw(r))/sum(f); scale=max(np.max(abs(raw(r)-mean)),np.max(abs(raw(x)-mean))); q=(raw(r)-mean)/scale; qf=(raw(x)-mean)/scale
+ def matrices(m,e,match=False):
+  w=1+e*q; wf=1+e*qf; fac=np.dot(f,1/w)/sum(f) if match else 1.
+  d=fac*((wf[:-1]*ff[:-1]+wf[1:]*ff[1:])/(h*h*f)+m*m*w/f**2)
+  o=-fac*wf[1:-1]*ff[1:-1]/(h*h*np.sqrt(f[:-1]*f[1:]))
+  return d,o
+ def calc(e,match=False,der=False):
+  es=[]; ds=[]; tags=[]
+  for m in range(25):
+   d,o=matrices(m,e,match); E,U=eigh_tridiagonal(d,o,select='i',select_range=(0,14))
+   if der:
+    dp,op=matrices(m,1); d0,o0=matrices(m,0); v=np.sum((dp-d0)[:,None]*U**2,axis=0)+2*np.sum((op-o0)[:,None]*U[:-1]*U[1:],axis=0)
+   else:v=np.zeros_like(E)
+   for j,l in enumerate(E):
+    for _ in range(1 if m==0 else 2): es.append(l);ds.append(v[j]);tags.append((m,j))
+  ix=np.argsort(es)[:60]; return np.array(es)[ix],np.array(ds)[ix],np.array(tags)[ix]
+ E,d,t=calc(0,der=True); p,_,tp=calc(1e-4); n,_,tn=calc(-1e-4); assert np.array_equal(t,tp) and np.array_equal(t,tn)
+ err=np.max(abs((p-n)/2e-4-d))/max(1,max(abs(d))); assert err<1e-5
+ P,_,_=calc(eps); M,_,_=calc(eps,True); fac=np.dot(f,1/(1+eps*q))/sum(f)
+ assert np.max(abs(M-fac*P))<1e-7
+ assert abs(np.dot(f,q)/sum(f))<1e-12 and fac>1
+ z=.25; base=np.mean(np.exp(-z*E)); heat=np.mean(np.exp(-z*P)); heatM=np.mean(np.exp(-z*M)); hd=np.mean(-z*d*np.exp(-z*E)); hn=np.mean(np.exp(-z*p)-np.exp(-z*n))/2e-4
+ assert abs(hd-hn)<1e-6
+ ratio=lambda e:np.sqrt(e[1]/e[0]); rel=np.max(abs(np.sqrt(M/E)-1))
+ print(N,a,mode,'fac',round(fac,8),'ground',round(np.sqrt(P[0]/E[0])-1,8),'matched ground',round(np.sqrt(M[0]/E[0])-1,8),'ratio',round(ratio(E),8),round(ratio(M),8),'maxmatched',round(rel,8),'heat',round(base,8),round(heat,8),round(heatM,8),'der',round(hd,8),'err',format(err,'.2e'))
+for N in (127,255):
+ for a in (0,.5,1):
+  for mode in ('waist','wall','power','random'):run(N,a,mode)
+~~~
+
+Physical test: use a scalar membrane or locally calibrated acoustic waveguide analog with independently measured stiffness and fixed density, same boundaries and metric, compensated stiffness redistribution, and an additional uniform calibration to equalize measured leading modal density. Measure modal frequencies and mode gradient energy independently; compare shifts with first variation and test changes in scale-free low-frequency ratios against flat, quadratic and seeded random controls. Calibration of local speed, density, damping, boundary loading and anisotropy are necessary; the heat-weighted observable is constructed offline. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for form sensitivity and Jensen discriminator, finite simulation local only; independent manager audit requested. P1 and historical G1 remain OPEN. No new RH-specific physical prediction or fundamental discovery warrants notification.
+
+RESUME HERE: audit P-I19 derivative, optical-area distinction and numerical cutoffs; next distinct integration task after board coordination should test genuine rigid geometric structure under independently determined dynamics (rather than further generic trace recovery or stiffness sweeps). Keep pure constant-curvature metric and material perturbation distinct.
