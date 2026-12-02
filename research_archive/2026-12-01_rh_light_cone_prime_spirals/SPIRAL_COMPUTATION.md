@@ -2916,3 +2916,172 @@ atom [0.30804,0.339,0.3689,0.38365]
 Interpretation: M=2 matches LIMITING total added masses, not finite D19 masses; slower loading leaves more mass beyond the truncation. Random controls match finite masses exactly at each level in balanced geometry. At k=4505.6, balanced local loading count 19,416, slow 46,040, zero 16,142, each count identical at D17/D19 for this sample. Weighted atom fractions 0.20307 vs 0.75575 are model diagnostics, not observed experimental participation. The slow balanced model has d=10/7; last numerical doubling ratio cannot estimate it reliably because of degeneracy and finite-depth sensitivity (e.g. 65,536 extra modes at D19 relative D17 at k=9011.2). The two randomized controls are descriptive, not a statistical confidence interval. Tiny loading illustrates crossover delay rather than a contradiction. Non-golden examples behave similarly. No primes or zeta entered the model, no empirically fitted constants, no CI or lab test. Status: exact model-internal derivation, independent audit pending; physical identification OPEN. This is a scoped robustness falsification, not evidence for or against every possible RH-as-physics mechanism, and no literature novelty claim. No routine user notification requested.
 
 RESUME HERE: independently quantify the finite-depth crossover as a function of calibrated junction-to-edge mass ratio, and determine whether a physically realizable bounded fabrication hierarchy leaves a measurable logarithmic regime at all (compare beta=1 and beta<1 with equal finite mass, same geometry and depth). Do not duplicate certification root response. Manager may audit SC11 cut form, node mass localization estimate and random control. Previous research unchanged.
+
+
+## SC12 — finite fabrication hierarchy and junction-mass crossover (2026-12-02)
+
+Manager P-M6 board (blob db3069dbc314f467ddf9502c6384aca9370c0433), AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), continuity protocol (61459cfddab270c187cf628ed60b84749d290a0c), SC11 commit 895dc2c49fa7b4051001a879e292eb362d46c9b8 and current own blob 8b6a874eae8ba1397df4bbd4a2323d8c869d5515 read. This is the manager's finite-depth count/localization assignment, not certification's forcing lane. Explicit latest user physics-first instruction overrides older proof goals. Earlier discussion transcripts are only partially recovered through conversation and board; no earlier test imported as a fresh execution. No protected files, old project gates, schedules or BOARD changed.
+
+### Uniform finite-depth theorem (internal derivation, audit pending)
+
+Use the conservative SC11 binary tree, with finite depth D>=2, free root, fixed leaves, balanced split a=1/2, incoming lengths L_j=2^(-j), tension and linear density proportional to w_j=q^j, 1/2<q<1. Dimensionless k=omega ell_0/c, c=sqrt(F_0/mu_0). No node inertia at root or fixed leaves. At interior level j the point mass in units mu_0 ell_0 is m_j=b_D q^j 2^(-beta j). Fix the ACTUAL added mass M>0 at each depth and beta; b_D=M/(sum_{j=1}^{D-1} R^j), R=q 2^(1-beta)<1. Hence b_D is bounded above and below by positive constants independent of D. Total edge mass is sum_{j=1}^D q^j, independent of beta at each D. The quadratic energy and Newton/Kirchhoff balance are SC11, exact and positive. No arithmetic is encoded.
+
+Let N_D(k) count eigenfrequencies strictly below k with multiplicity. For k sufficiently large, uniformly in D, the following hold (constants depend on fixed model parameters, not D or k):
+
+* beta>=1: N_D(k)=k min(D,log_2 k)/pi + O(k).
+* 0<beta<1 and R<1: N_D(k)=Theta(k min(D,log_2 k) + min(2^D,k^d)), d=2/(1+beta).
+
+Proof: In SC11 the weighted resistance-to-Dirichlet-boundary estimate applies equally to a finite descendant subtree (path ends at the actual fixed leaf) and gives norm^2 <= C (L^2+L^(1+beta)) Q_sub, uniformly in D and b_D. Cut at level J=ceil((2/min(2,1+beta))*log_2 k+C_0), provided J<D, with C_0 large enough to exclude all tail eigenmodes below k by this estimate. Keep the cut atoms on the descendant side; release continuity across the cut for an upper bound. The finite prefix has O(2^J) edges and vertices and unweighted edge length J. Neumann interval count and free atom coordinate bracketing give N<=k min(D,J)/pi+O(2^min(D,J)). If D<=J, no tail cut is needed. The full level-j Dirichlet interval modes are valid trial functions, and the sum of their counts through min(D,floor(log_2 k)) is k min(D,log_2 k)/pi+O(k), uniformly (floor rounding error bounded by a geometric sum). For beta>=1 these upper and lower estimates match to O(k). For beta<1 the upper is O(k min(D,log_2 k)+min(2^D,k^d)); use J<=d log_2 k+constant. For the second lower term, interior level j has 2^j disjoint nodal hats (one at each node, zero at parent and children). Their common quotient is at most (1+4q)2^((1+beta)j)/b_D because of the atom norm alone. Take j=min(D-1,floor(log_2(b_min k^2/(1+4q))/(1+beta))-1), with b_min uniform in D. For sufficiently large k this is at least 1, and gives Omega(min(2^D,k^d)) orthogonal trials. The maximum of the interval and hat lower bounds is at least half their sum; no assumption of orthogonality between the two families needed. Thus the finite fabrication crossover is not simply an arbitrary extrapolation of SC11's infinite-depth law.
+
+For every finite D, beta and M, comparison to unloaded same-geometry count N_0 gives exact 0<=N_M(k)-N_0(k)<=n, n=2^D-2. Norm increases by positive rank n; impose zero at the n interior nodes to recover the unloaded norm, and use min-max on that codimension-n subspace. No root mass here. All finite models eventually have N_D(k)=D k/pi+O(2^D) by interval bracketing, irrespective of loading. This is an ordinary linear Weyl law, not an arithmetic spectrum.
+
+Observable kinetic localization: let F_A(k)=Tr(P_atom(A+k^2)^(-1))/Tr((A+k^2)^(-1)) for the mass-normalized finite system. This is a resolvent-weighted modal fraction, not a hard-cutoff or a root-actuation observable. Numerator<=n/k^2 by rank and positivity. Dirichlet decoupling gives denominator >=sum_e (k L_e coth(k L_e)-1)/(2 k^2) >=(k D-E)/(2k^2), E=2^(D+1)-2. Consequently F_A(k)<=min(1,2n/(kD-E)) when kD>E. The finite-apparatus high-frequency limit is atom-dark, despite the opposite ideal infinite-hierarchy limit for beta<1 in SC11. This is an order-of-limits result with a concrete experimental discriminator. For a slow-loading design, the last interior-level hat frequency scale is k_hat=sqrt((1+4q)/b_D)*2^((1+beta)(D-1)/2); it is a sufficient trial-mode threshold, not an exact transition or last eigenfrequency. Deep fabrication changes this scale differently from the edge resolution scale 2^D. No particular physical sample, loss model or continuum cutoff is claimed.
+
+### Executed numerical experiment
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/sc12.py in local container, exit 0. All 45 scalar-vs-full-tree count comparisons and 16 independent small FEM count comparisons passed. Finite mass M=2 exactly matched within 1e-10 at each D (not merely limiting mass); q=.6 for balanced, q=.7 for asymmetric. Five balanced depths D=8,12,16,20,24; each beta=1 and .4; 18 octave bands with 24 midpoint log offsets per band; unloaded baseline at every sampled frequency. Actual count monotonicity and rank bound asserted. Define S_j=pi*(mean[N(2^(j+1)g)/(2^(j+1)g)]-mean[N(2^j g)/(2^j g)]), g=2^((i+.5)/24), i=0..23. Ideal balanced log law gives S=1 from its leading term; finite Weyl law gives S tending to 0. This is a slope diagnostic, not a fitted physical input or confidence interval. The sample criterion |S-1|<.15 at 64<=2^j<=2^(D-2) is illustrative only.
+
+Actual results (D, beta, b_D, last-hat scale, octave start exponents satisfying criterion, max across sampled bands of pi*(mean N/k-mean N0/k)):
+8 1 1.37173 201.52 [] 2.0984
+8 .4 .41026 85.95 [] 5.0241
+12 1 1.33819 3264.46 [6,7,8] 2.2696
+12 .4 .30735 691.60 [] 11.3719
+16 1 1.33396 52314.00 [6,7,8,9,10,11,12] 2.2498
+16 .4 .26233 5213.49 [] 26.1316
+20 1 1.33341 837195.29 [6,7,8,9,10,11,12,13,14,15,16] 2.2502
+20 .4 .23844 38084.18 [] 59.1253
+24 1 1.33334 13395479.86 [6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] 2.2503
+24 .4 .22446 273369.22 [] 135.0698
+
+At D=16, S_j for j=5..21, beta=1: [1.019,1.009,1.003,1.002,1.002,1.001,.972,.909,.77,.453,-.057,-.074,.179,.007,.017,.002,.002]; beta=.4: [2.461,3.815,3.867,4.794,7.074,4.157,2.935,-8.841,-8.064,-3.532,-1.266,-.133,.139,.003,.017,.002,.002]. Slow masses cause nonmonotone normalized density during the crossover, not a single clean finite-window power-law. The large oscillations partly reflect symmetry and degeneracy, so compare random controls below.
+
+Eight full-array D14 configurations, each seven frequencies k=[71.3,285.2,1140.8,4563.2,18252.8,73011.2,292044.8]. Actual counts and resolvent atom fractions:
+balanced local N=[168,856,4153,17470,81504,323350,1299102], F=[.33606,.27420,.22115,.16269,.08735,.02869,.00778]
+balanced slow N=[200,1496,10809,29758,81504,323350,1299102], F=[.63015,.65315,.60003,.37344,.12425,.03195,.00801]
+random local N=[168,856,4144,19265,81504,323350,1299102], F=[.32595,.26543,.21333,.15580,.08309,.02790,.00771]
+random slow N=[235,1555,8616,29758,81504,323350,1299102], F=[.62034,.64266,.58707,.36679,.12374,.03192,.00801]
+gold local N=[168,886,3798,17720,78674,322500,1303700], F=[.25234,.20231,.15916,.11263,.06190,.02421,.00732]
+gold slow N=[168,908,5285,23292,82812,325477,1303701], F=[.36420,.37149,.34327,.24373,.10675,.03103,.00796]
+other local N=[165,847,4110,18414,78691,324087,1298057], F=[.24790,.19731,.15214,.10392,.05599,.02247,.00706]
+other slow N=[179,972,5248,23412,85213,326894,1298436], F=[.35872,.36087,.32425,.22370,.10036,.03056,.00794]
+
+Balanced local/slow use beta=1/.4; asymmetric local/slow 1/.6, golden a=phi^-2, non-golden a=.35. Random controls shuffle factors .5/1.5 across each level (seed 938), exactly renormalize level mass, so non-golden stochastic control is not a prime phase encoding. Randomness is descriptive, not an ensemble confidence interval. At k=1140.8 slow balanced has 2.60 times local modes and .60003 vs .22115 atom fraction; at highest k counts coincide in these balanced cases and both fractions <.009. At D12 local the diagnostic log regime spans three sampled octaves, D16 seven, but D8 none at this tolerance. This shows practical hierarchy-size sensitivity, not existence of an experimentally fabricable idealized tree at that depth. The smallest balanced edge is ell_0/2^D; number of edges 2^(D+1)-2. Loss, junction extent and finite transverse dimensions must be measured independently.
+
+Reproduction code, same core operations and controls as executed (compact formatting; printing subset of receipt). Double precision away from sampled poles, no interval enclosures. Hyperbolic trace stable series used for x<.01. FEM is an independent approximation count check, not physical data.
+
+~~~python
+import numpy as np
+from math import pi
+from scipy.linalg import eigh
+def make(D,a,q,beta,M,seed=0):
+    L=[np.ones(1)];w=[np.ones(1)];m=[np.zeros(1)]
+    for j in range(1,D+1):
+        L.append((L[-1][:,None]*[a,1-a]).ravel());w.append(np.full(2**j,q**j))
+    R=q*(a**beta+(1-a)**beta);b=M/sum(R**j for j in range(1,D)) if M else 0.
+    rng=np.random.default_rng(seed)
+    for j in range(1,D+1):
+        z=b*w[j]*L[j]**beta
+        if seed and j<D:
+            f=np.repeat([.5,1.5],2**(j-1));rng.shuffle(f);z=z*f;z*=b*R**j/z.sum()
+        m.append(z if j<D else np.zeros_like(z))
+    assert abs(sum(z.sum() for z in m)-M)<1e-10
+    return L,w,m,b
+def counts(t,k):
+    L,w,m,b=t;D=len(L)-1;d=np.zeros(2**D);n=0
+    for j in range(D,0,-1):
+        x=k*L[j];sn=np.sin(x);assert min(abs(sn))>1e-12
+        c=np.cos(x)/sn;n+=int(np.floor(x/pi).sum())
+        if j==D:o=w[j]*c
+        else:
+            z=d-k*m[j];p=z+w[j]*c
+            assert min(abs(p)/(1+abs(z)+abs(w[j]*c)))>1e-13
+            n+=int((p<0).sum());o=w[j]*(c*z-w[j])/p
+        d=o.reshape(-1,2).sum(1)
+    return n+int(d[0]<0)
+def sym(D,q,beta,M,k):
+    R=q*2**(1-beta);b=M/sum(R**j for j in range(1,D)) if M else 0.
+    d=0.;n=0
+    for j in range(D,0,-1):
+        x=k*2**(-j);c=1/np.tan(x);w=q**j;n+=2**j*int(np.floor(x/pi))
+        if j==D:o=w*c
+        else:
+            z=d-k*b*w*2**(-j*beta);p=z+w*c
+            assert abs(p)/(1+abs(z)+abs(w*c))>1e-13
+            n+=2**j*int(p<0);o=w*(c*z-w)/p
+        d=2*o
+    return n+int(d<0)
+def frac(t,k):
+    L,w,m,b=t;D=len(L)-1;d=np.zeros(2**D);piv={};rat={}
+    for j in range(D,0,-1):
+        x=k*L[j];c=1/np.tanh(x);e=2*np.exp(-x)/(-np.expm1(-2*x))
+        if j==D:o=w[j]*c
+        else:
+            z=d+k*m[j];p=z+w[j]*c;piv[j]=p;rat[j]=w[j]*e/p;o=w[j]*(c*z+w[j])/p
+        d=o.reshape(-1,2).sum(1)
+    C=1/d;atom=0.;edge=0.
+    for j in range(1,D+1):
+        x=k*L[j];c=1/np.tanh(x);e=2*np.exp(-x)/(-np.expm1(-2*x));parent=np.repeat(C,2)
+        if j<D:cov=rat[j]*parent;C=1/piv[j]+rat[j]**2*parent;atom+=(m[j]*C).sum()/k
+        else:cov=np.zeros_like(parent);C=np.zeros_like(parent)
+        z=x*c-1;I=(c-x*e*e)/(2*k);X=z*e/(2*k)
+        small=x<.01;xs=x[small]
+        z[small]=xs**2/3-xs**4/45+2*xs**6/945
+        I[small]=(xs/3-2*xs**3/45+2*xs**5/315)/k
+        X[small]=(xs/6-7*xs**3/180+31*xs**5/5040)/k
+        edge+=(z/(2*k*k)+w[j]/k*(I*(C+parent)+2*X*cov)).sum()
+    assert atom>=0 and edge>0
+    return atom/(atom+edge)
+def fem(t,nsub):
+    L,w,m,_=t;D=len(L)-1;nv=2**D-1;N=nv+(2**(D+1)-2)*(nsub-1)
+    K=np.zeros((N,N));B=np.zeros_like(K);idx=nv
+    for j in range(1,D+1):
+        for i,l in enumerate(L[j]):
+            node=2**j+i-1;par=(node-1)//2;ww=w[j][i]
+            ids=[par]+list(range(idx,idx+nsub-1))+[node if j<D else -1];idx+=nsub-1
+            for x,y in zip(ids[:-1],ids[1:]):
+                h=l/nsub
+                for s,u in enumerate([x,y]):
+                    for z,v in enumerate([x,y]):
+                        if u>=0 and v>=0:
+                            K[u,v]+=ww/h*(1 if s==z else -1);B[u,v]+=ww*h/6*(2 if s==z else 1)
+            if j<D:B[node,node]+=m[j][i]
+    return np.sqrt(eigh(K,B,eigvals_only=True))
+ncheck=fcheck=0
+for beta in [.4,1,1.3]:
+    for D in [4,8,12]:
+        t=make(D,.5,.6,beta,2)
+        for k in [3.13,21.7,70.4,1024.7,8321.9]:
+            assert counts(t,k)==sym(D,.6,beta,2,k);ncheck+=1
+for a,beta,seed in [(.5,.4,0),(.5,1,23),(.3819660112501051,.6,0),(.35,1,0)]:
+    t=make(3,a,.7,beta,2,seed);e=fem(t,32)
+    for k in [3.13,7.7,12.1,19.3]:
+        assert counts(t,k)==int((e<k).sum());fcheck+=1
+print('checks',ncheck,fcheck)
+g=np.exp(np.linspace(0,np.log(2),24,endpoint=False)+.5*np.log(2)/24)
+for D in [8,12,16,20,24]:
+    q=.6;ks=2.**np.arange(5,23)
+    for beta in [1,.4]:
+        R=q*2**(1-beta);b=2/sum(R**j for j in range(1,D))
+        h=np.sqrt((1+4*q)/b)*2**((1+beta)*(D-1)/2)
+        C=np.array([[sym(D,q,beta,2,float(k*x)) for x in g] for k in ks])
+        Z=np.array([[sym(D,q,beta,0,float(k*x)) for x in g] for k in ks])
+        N=(C/(ks[:,None]*g)).mean(1);Zbar=(Z/(ks[:,None]*g)).mean(1)
+        slope=np.diff(N)*pi
+        assert np.all(C>=Z) and np.all(C-Z<=2**D-2)
+        ids=np.where((ks[:-1]>=64)&(ks[:-1]<=2**(D-2))&(abs(slope-1)<.15))[0]
+        print(D,beta,b,h,np.round(slope,3),np.log2(ks[ids]),np.max((N-Zbar)*pi))
+for name,a,q,be,seed in [('balanced_local',.5,.6,1,0),('balanced_slow',.5,.6,.4,0),
+ ('random_local',.5,.6,1,938),('random_slow',.5,.6,.4,938),
+ ('gold_local',.3819660112501051,.7,1,0),('gold_slow',.3819660112501051,.7,.6,0),
+ ('other_local',.35,.7,1,0),('other_slow',.35,.7,.6,0)]:
+    D=14;t=make(D,a,q,be,2,seed);z=make(D,a,q,be,0)
+    ks=[71.3,285.2,1140.8,4563.2,18252.8,73011.2,292044.8]
+    n=np.array([counts(t,k) for k in ks]);n0=np.array([counts(z,k) for k in ks])
+    f=np.array([frac(t,k) for k in ks])
+    assert np.all(n>=n0) and np.all(n-n0<=2**D-2)
+    print(name,n,n-n0,np.round(f,5))
+~~~
+
+Physical prediction: at fixed total added mass, geometry, wave speed and depth, measure octave-smoothed modal count and node-resolved kinetic participation for two junction designs calibrated to beta=1 and beta<1. The excess density must ultimately return to ordinary finite linear Weyl behavior; a slow-loading intermediate excess and its eventual disappearance are jointly predicted. A truly unbounded logarithmic count is incompatible with fixed finite optical length in this model. Golden versus non-golden geometry does not distinguish this mechanism. No prime spectrum, zeta-specific fluctuations or critical-line physics emerged; no lab validation, no claim of literature novelty. Status: exact model-specific bounds and local executed diagnostics; physical identification OPEN, independent manager audit pending. No notification warranted under latest user directive.
+
+RESUME HERE: manager should audit the uniform cutoff bracketing and finite-rank comparison. The tree family now has a generic explanation of log counting, its finite-mass constraints, and its finite-depth limitations; do not keep sweeping its slopes as RH evidence. Next candidate: independently test whether closed feedback cycles with autonomous length redistribution can produce distinctive return-time correlations without prescribing prime delays, after checking current BOARD for overlap with integration's elastic cell and arithmetic clock lanes. No schedule or protected file changes.
