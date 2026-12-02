@@ -1371,3 +1371,128 @@ the two characteristic velocities equal while allowing the log operator only
 in the scale sector.  Derive radiative/constitutive corrections and curvature
 before factor scoring.  If no compatible symmetry exists, retire L14 as a
 fine-tuned effective construction rather than a candidate fundamental law.
+
+## L16. Internal-symmetry no-go for protecting the L14 velocity lock
+
+L15 left one precise escape route: an exact symmetry might force the two
+chiral velocities to agree while still allowing the logarithmic operator to
+act only in the scale sector.  For an ordinary momentum-independent linear
+internal symmetry, these two requirements are incompatible.
+
+### Exact commutant obstruction
+
+Let the two chiral sectors span a complex internal space
+\(\mathcal H_{AB}\cong\mathbb C^2\), and let a group \(G\) act by unitaries
+\(U_g\) which do not depend on momentum.  Its Hermitian commutant is
+\[
+\mathcal C_G=\{X=X^\dagger:[X,U_g]=0\text{ for every }g\in G\}.
+\tag{L75}
+\]
+Every symmetry-allowed first-derivative velocity matrix belongs to
+\(\mathcal C_G\).  Thus symmetry protects a common velocity against every
+allowed quadratic counterterm precisely when
+\[
+\mathcal C_G=\mathbb R I.
+\tag{L76}
+\]
+This is the finite-dimensional Schur condition; positivity of the unperturbed
+velocity matrix does not remove sufficiently small Hermitian counterterms.
+
+The L14 logarithmic term is sector selective:
+\[
+H_{\log}=\nu\,\Psi^\dagger P_A\log|D|\Psi,
+\qquad P_A=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\tag{L77}
+\]
+Because \(\log|D|\) is a scalar in the internal space and the symmetry is
+momentum independent, (L77) is symmetry allowed only if
+\(P_A\in\mathcal C_G\).  But \(P_A\) is Hermitian and non-scalar.  The very
+same commutant then allows the differential velocity counterterm
+\[
+\delta H=\delta v\,\Psi^\dagger P_A D\Psi,
+\tag{L78}
+\]
+which splits the two characteristic velocities.  Consequently
+\[
+\boxed{
+P_A\log|D|\text{ symmetry allowed}
+\quad\Longrightarrow\quad
+\mathcal C_G\ne\mathbb RI
+\quad\Longrightarrow\quad
+V=vI\text{ is not symmetry protected}.}
+\tag{L79}
+\]
+Conversely, an irreducible internal symmetry with scalar commutant protects
+the common velocity but forbids the sector-selective logarithmic term.  This
+is an exact incompatibility, not a numerical failure to find a group.
+
+### Executed representative actions and radiative-counterterm controls
+
+The reproducible certificate is `log_time_symmetry_protection.py`.  It was
+executed locally on 2 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_symmetry_protection.py
+    exit 0
+
+The script constructs the real Hermitian commutant in the Pauli basis for
+four representative actions.  It then draws 10,000 Gaussian
+symmetry-allowed velocity counterterms per action, with fixed seed 20261202
+and coefficient scale \(10^{-4}\), and compares their eigenvelocity splitting
+with the L15 \(N=256\) lock tolerance
+\(1.2133417430\times10^{-5}\).  The random control illustrates typical size;
+the no-go (L79) does not depend on it.
+
+| internal action | \(\dim_\mathbb R\mathcal C_G\) | \(P_A\log|D|\) allowed | all allowed velocities scalar | mean split | fraction within L15 tolerance |
+|---|---:|:---:|:---:|---:|---:|
+| common phase only | 4 | yes | no | \(3.19483\times10^{-4}\) | 0.0000 |
+| sector \(U(1)\times U(1)\) | 2 | yes | no | \(1.60320\times10^{-4}\) | 0.0495 |
+| exchange \(\mathbb Z_2\) | 2 | no | no | \(1.56829\times10^{-4}\) | 0.0485 |
+| irreducible \(SU(2)\) | 1 | no | yes | 0 | 1.0000 |
+
+The controls expose both sides of (L79).  Sector symmetry preserves the
+projector but also permits differential propagation.  Irreducible mixing
+eliminates every differential velocity counterterm but necessarily mixes
+away the projector.  Exchange symmetry forbids the desired logarithmic term
+without making the full commutant scalar, so it solves neither requirement.
+
+### Physical consequence and scope
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (symmetry-class
+no-go):** no ordinary momentum-independent linear internal symmetry can both
+protect the equal chiral velocities required by L14 and allow the logarithmic
+operator to select only the \(A\) sector.  Hence the “add an internal
+symmetry” escape left by L15 is decisively falsified within this standard
+class.  A symmetry-compatible radiative or constitutive correction already
+contains (L78), and L15 quantified how its unprotected effect sharpens as
+\(N^{-2}\).
+
+The scope is important.  This argument does not exclude a spacetime or
+topological constraint, a common dynamical metric, a momentum-dependent or
+nonlocal transformation intertwining internal and scale spaces, or an
+emergent low-energy equality with an independently derived Ward identity.
+Those mechanisms are not ordinary internal symmetries and must be tested on
+their own dynamics.  Spontaneous breaking does not by itself protect the
+equality; it generally permits the same counterterm in the broken phase.
+
+No laboratory system, zeta-zero spectrum, critical-line law, golden mode, or
+RH result follows.  The exact finite L14 resonance theorem remains valid, but
+under standard internal-symmetry protection it is a fine-tuned effective
+construction rather than a candidate fundamental law.
+
+## Updated result and remaining obstruction
+
+**Result:** the only conventional internal symmetry strong enough to protect
+all velocity counterterms also forbids the asymmetric logarithmic sector.
+The obstruction follows from one shared commutant and is independent of the
+representative random controls.
+
+**Not established:** whether a spacetime/topological/common-metric mechanism
+can protect the linear light cone while permitting a scale-selective
+pseudodifferential operator, or whether any such mechanism has an independent
+physical realization.
+
+**RESUME HERE:** pursue L14 only if an explicit spacetime, topological, or
+common-metric action yields a Ward identity protecting the common linear
+velocity while deriving the asymmetric log operator.  Otherwise retain L14
+solely as a fine-tuned effective resonance and move to an independently
+generated physical mechanism.
