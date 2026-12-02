@@ -2985,3 +2985,73 @@ console.log(JSON.stringify(experiment()));
 ~~~
 
 Physical prediction: prepare a closed-shell low-temperature conducting ring, measure independently calibrated hopping dispersion and elastic stiffness, use weak bond-modulation drive to measure electronic susceptibility vs frequency and subsequently quench stiffness just below threshold. At fixed K and filling, increase mechanical inertia: growth slows without changing the static threshold in this model. Measure short-time exponential rate before nonlinear saturation and independently monitor the spatial Fourier mode, electronic occupation and energy budget. Finite temperature, phonon quantization, electron relaxation, open boundaries and nonlinear saturation can change this result. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for linearized exact model, no evidence of RH-specific physical law. No user notification. Manager handoff: AS27 completes requested finite-frequency test; retire this linear Peierls feedback as autonomous arithmetic selector, not the broader hypothesis. Next only with board agreement: nonlinear coupled electron-lattice quench and conserved energy redistribution with independently calibrated lattice stiffness, test whether secondary frequencies carry a new structural invariant rather than conventional harmonics; avoid repeating AS26 or other lanes. Preserve schedules and prior records.
+
+
+## AS28 — 2026-12-02 UTC — nonlinear reciprocal electron-lattice quench and translation-protected secondary modes
+
+P1 OPEN. Preflight: AGENTS 8db0201d, state c5e6349c, log c0004434, protocol ca67d897, continuity 61459cf, board P-M23 dc0758a7, AS27 c95e3e46. Latest Cathedral CI summary f56634d5 (run 46929341407, PASS before this note, not a test of this note). P-M23 assigns nonlinear electron-lattice quench at fixed filling and secondary spectral energy. AS27 found ordinary linear Peierls feedback, not arithmetic selection. Current work is finite-amplitude, not another linear response calculation. No protected or Cathedral gate files or schedules changed.
+
+Hypothesis: nonlinear reciprocal energy transfer could independently generate a new arithmetic-like spectral support or invariant. Use a periodic N=30 site spinless noninteracting electron band coupled to N classical bond extensions u_j and their conjugate momenta p_j with fixed total extension and total momentum zero. Time hbar/J, energy J; u is dimensionless bond-hopping modulation and M is dimensionless effective inertia. h(u)=h0-sum_j u_j (|j><j+1|+h.c.); h0 dispersion -2(cos k+t2 cos 2k+t3 cos 3k). Hamiltonian H=Tr(hP)+sum p_j²/(2M)+u^T A u/2+beta sum u_j^4/4 with P the spinless rank-F one-body projector. A positive circulant stiffness has Fourier eigenvalues K or K[1+.6 |sin(k/2)|^power]. Mixed quantum/classical dynamics i Pdot=[h,P], udot=p/M, pdot=Pi[2 Re P_(j+1,j)-Au-beta u³] where Pi removes uniform component. Fixed filling, no reservoir or prescribed time-varying clock after preparation. Norm, projector rank and H conserved exactly in continuous time: Tr(h Pdot)=0, Tr(hdot P) cancels electronic force work, elastic and kinetic changes cancel because p lies in range Pi. The quadratic spectral energy (kinetic plus harmonic stiffness) is an observable, NOT the full conserved energy, since quartic energy and electron energy are separate. Fermi projector prepared at uniform chain; stiffness K=.65 after preparation, M=1, beta=2, seed displacement .001 cos(2pi m j/N) at t=0 unless stated. This is a model quench, not a claimed experimentally calibrated material.
+
+Exact scope: for g=gcd(m,N), d=N/g, the initial pure m seed is invariant under shift by d sites, as is the uniform closed-shell P. Hamiltonian vector field is equivariant under simultaneous shifts of u,p and conjugation of P by the site-shift unitary. Uniqueness of finite smooth ODE solutions then preserves this symmetry. A positive quartic/elastic potential and bounded electronic rank imply no finite-time blowup (negative electronic term grows at most linearly with ||u||). Fourier support of u,p consequently lies in indices divisible by g. Nonlinear dynamics may populate these allowed harmonics, not necessarily all of them. For half filling with m=N/2, only the staggered mode is allowed, since the uniform mode is constrained out. This invariant is ordinary translation symmetry of the prepared state, not multiplicative prime factorization; it applies equally to all seeds and translation-invariant random hopping controls. Exact symmetry need not be stable against perturbations, nor does it select m by itself. The result is not a statement about temporal resonances or the zeta zero spectrum.
+
+Executed 31 local Python/SciPy trajectories T=60, sampled every .2. Strang splitting: half drift u at fixed p; full frozen-u electronic unitary with exact time-integrated electronic force and fixed-u elastic kick; half drift. Fixed-u kick is exact for its split Hamiltonian: diagonalize h=V diag(e)V^T and integrate density matrix in eigenbasis with sinc of half energy gap times step. No external damping. Final assertions on projector and per-site absolute energy error passed. A first version of the certificate overconstrained numerical leakage for off-target pure seeds; it failed at m=5 where the exact sector had very small energy and roundoff/unstable amplification can contaminate a relative fraction. Do not suppress this result; corrected assertion covers only the physically seeded m=F cases and reports all off-target leakage. Exact equivariance statement is independent of numerical tolerance. No CI or laboratory replication.
+
+Results, time-integrated quadratic spectral energy fractions on t in [30,60], denominator all lattice Fourier energy in that interval:
+- m=F=5,7,9,15: secondary allowed fractions .09851875,.57290012,.17323914,1.36e-29 respectively. Outside symmetry fraction <=1.30e-19 (g=1 makes outside empty). Peak late-time mode m in all four.
+- F=m=9, steps .04,.02,.01: secondary .1732391365,.1732387508,.1732386541; max absolute H error per site 4.24145e-7,1.06065e-7,2.65182e-8; electronic energy peak-to-peak per site .03751156,.03751390,.03751448, lattice total energy ranges .03751127,.03751383,.03751446. Approximate second-order convergence of energy error, no rigorous time-discretization error bound.
+- Four stiffness powers .5,1,2,4: secondary .00500776,.01198145,.01867996,.06040965. beta=0,.5,5 controls: .04288163,.02580389,.11076895. Eight random t2,t3 controls: secondary .07252777 to .17604852, allowed support retained.
+- Symmetry-breaking noise RMS parameter 1e-8,1e-5,1e-3 at F=m=9: outside fractions 1.65585e-12,1.65072e-6,.01046514; first two approximately quadratic in seed amplitude, not an all-time law.
+- Same filling F=9 but alternative pure m=5,7,8,10: strongest late modes 10,9,8,10. Outside fractions 1.97370e-6,0,2.44620e-14,7.80245e-11. For m=5 absolute electronic energy transfer range only 9.45057e-7 per site; relative outside fraction not evidence against exact symmetry. For m=7 no sector restriction, m=9 wins; for m=8 or 10, sector excludes m=9. This demonstrates preparation dependence, not universal mode selection. Three unbiased broadband noise-only preparations, F=9, seeds 12/13/14, all selected strongest late mode 9 but outside-g=3 fractions .12338848,.06274352,.12792060; this is ordinary filling-linked instability followed by imperfect nonlinear selection. The exact g=3 invariant does not apply to these preparations.
+- Max across 31 runs: absolute energy error per site 1.21419e-5 (half filling, dt=.04), projector/trace residual max 1.57240e-11. These are not relative conservation errors. Positive total elastic energy varies substantially, compensated by electronic energy. No prime labels or zeta amplitudes in evolution, no arithmetic-specific signal.
+
+Reproduce: save as as28.py and run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python as28.py. Actual executed final source:
+
+~~~python
+import numpy as np
+import json
+from scipy.linalg import eigh
+
+def run(F=9,N=30,K=.65,M=1.,beta=2.,power=0.,t2=0.,t3=0.,noise=0.,dt=.04,T=60.,seed=12,m=None,amp=1e-3):
+    j=np.arange(N); jp=(j+1)%N; k=2*np.pi*j/N
+    U=np.exp(1j*j[:,None]*k[None,:])/np.sqrt(N)
+    e=-2*(np.cos(k)+t2*np.cos(2*k)+t3*np.cos(3*k)); occ=U[:,np.argsort(e)[:F]]; P=occ@occ.conj().T
+    h0=(U*e)@U.conj().T; h0=h0.real
+    stiffness=K*(1+(.6*np.abs(np.sin(k/2))**power if power else 0))
+    m=F if m is None else m; g=np.gcd(N,m); d=N//g; rng=np.random.default_rng(seed)
+    u=amp*np.cos(k[m]*j)+noise*rng.normal(size=N); u-=u.mean(); p=np.zeros(N)
+    def Ku(u):return np.fft.ifft(stiffness*np.fft.fft(u)).real
+    def h(u):
+        H=h0.copy(); H[j,jp]-=u; H[jp,j]-=u; return H
+    def energy(u,p,P):return np.sum(h(u)*P.T).real+np.dot(p,p)/(2*M)+np.dot(u,Ku(u))/2+beta*np.sum(u**4)/4
+    E0=energy(u,p,P); err=0; proj=0; times=[]; prim=[]; sec=[]; leak=[]; electronic=[]; lattice=[]; mode_sum=np.zeros(N); band=np.arange(N)%g==0; primary=(j==m)|(j==N-m)
+    for step in range(round(T/dt)):
+        u+=dt*p/(2*M)
+        ev,V=eigh(h(u),check_finite=False); A=V.T@P@V; diff=ev[:,None]-ev[None,:]; z=diff*dt/2
+        integ=V@(A*(dt*np.exp(-1j*z)*np.sinc(z/np.pi)))@V.T
+        P=V@(A*np.exp(-2j*z))@V.T
+        impulse=2*integ[jp,j].real-dt*(Ku(u)+beta*u**3); p+=impulse-impulse.mean()
+        u+=dt*p/(2*M)
+        if (step+1)%round(.2/dt)==0:
+            energy_now=energy(u,p,P); err=max(err,abs(energy_now-E0)/N)
+            proj=max(proj,np.linalg.norm(P@P-P),abs(np.trace(P)-F))
+            uh=np.fft.fft(u)/N; ph=np.fft.fft(p)/N; w=(stiffness*abs(uh)**2+abs(ph)**2/M)/2
+            if (step+1)*dt>=T*.5: mode_sum+=w
+            times.append((step+1)*dt);prim.append(w[primary].sum());sec.append(w[band&~primary].sum());leak.append(w[~band].sum()); electronic.append(np.sum(h(u)*P.T).real/N);lattice.append((np.dot(p,p)/(2*M)+np.dot(u,Ku(u))/2+beta*np.sum(u**4)/4)/N)
+    times=np.array(times); prim=np.array(prim);sec=np.array(sec);leak=np.array(leak);late=times>=T*.5
+    return dict(F=F,N=N,m=m,amp=amp,best=int(np.argmax(mode_sum[:N//2+1])),K=K,M=M,beta=beta,power=power,t2=t2,t3=t3,noise=noise,dt=dt,g=int(g),period=int(d),err=float(err),proj=float(proj),primary_max=float(prim.max()),secondary_fraction=float(sec[late].sum()/np.sum((prim+sec+leak)[late])),outside_fraction=float(leak[late].sum()/np.sum((prim+sec+leak)[late])),electron_range=float(np.ptp(electronic)),lattice_range=float(np.ptp(lattice)))
+
+if __name__=='__main__':
+    cases=[dict(F=f) for f in [5,7,9,15]]+[dict(F=9,dt=h) for h in [.02,.01]]+[dict(F=9,power=p) for p in [.5,1,2,4]]+[dict(F=9,beta=b) for b in [0.,.5,5.]]+[dict(F=9,noise=s) for s in [1e-8,1e-5,1e-3]]
+    rng=np.random.default_rng(26120228)
+    cases += [dict(F=9,t2=float(rng.uniform(-.08,.08)),t3=float(rng.uniform(-.04,.04))) for _ in range(8)]
+    cases += [dict(F=9,m=m) for m in [5,7,8,10]]+[dict(F=9,amp=0.,noise=1e-3,seed=s) for s in [12,13,14]]
+    for c in cases:
+        r=run(**c); assert r["proj"]<1e-8 and r["err"]<2e-5
+        if r["noise"]==0 and r["m"]==r["F"]: assert r["outside_fraction"]<1e-12
+        print(json.dumps(r),flush=True)
+~~~
+
+Physical prediction: in a closed finite electron-lattice ring with fixed total length, prepare a spatially periodic weak bond deformation, quench effective stiffness below the measured instability and resolve lattice momentum occupation while monitoring electronic and lattice energy. With pure period-d preparation, no forbidden momentum sector can appear in deterministic equivariant dynamics. Controlled weak symmetry breaking allows leakage; at F=9,N=30 the finite-time simulated allowed secondary fraction is .17324 but broadband perturbations give 6–13% outside support. Compare same filling with different seed periods and same period with varying stiffness. This distinguishes translation-symmetry memory from intrinsic arithmetic selection. Real electron interactions, finite temperature, quantum phonons, dissipation, disorder, nonuniform ring, finite observation time and model parameters limit translation to apparatus. No test of the prime counting law or zeta zeros claimed; only spatial Fourier mode support was measured, not frequency ladder. No literature-priority claim for standard equivariance.
+
+RESUME HERE / manager handoff: AS28 fulfills P-M23 assignment. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact conservation and prepared symmetry invariant of specified finite Hamiltonian; numerical results local only. Retire linear and nonlinear electron-lattice branch as autonomous arithmetic selector within tested models; no need for further stiffness sweeps. P1 OPEN. Next distinct candidate subject to manager board: independently generated localized nonlinear excitation with a directly measured collision/return spectrum and matched integrable versus nonintegrable controls; avoid existing vortex, cusp, cone and thermal lanes. No substantial discovery or decisive broad falsification warrants user notification. Preserve schedules and all earlier records.
