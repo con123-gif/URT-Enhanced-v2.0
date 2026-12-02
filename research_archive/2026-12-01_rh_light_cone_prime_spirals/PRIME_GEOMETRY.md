@@ -2507,3 +2507,87 @@ if __name__=='__main__':
 ### Manager handoff and physical discriminator
 
 Calibrate c0, ell and native critical coupling independently. Prepare finite, radially correlated gauge and condensate disturbance satisfying delta a=s delta f; compare fixed-flux preparations at different radii and amplitude, measure both fields, energy, integrated total flux and far-aperture second-harmonic power versus amplitude. Predict leakage at 2sqrt(2)c0/ell and weak-drive power proportional to epsilon^4 with above coefficient in specified units, while compensation preparation cost drops exponentially in b. Test a scalar surrogate with suppressed quadratic vertex to separate leakage from finite-window artifacts; such a surrogate does not implement the native vortex. Nonradial stability, exact nonzero overlap proof, long-time outgoing energy evolution, actual material implementation and nonlinear solution existence beyond local smooth regime remain limitations. No zeta/prime or golden spectrum generated. This is a model-specific nonlinear result, and generic controls also radiate; not evidence of a fundamental arithmetic law or decisive global falsification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the exact invariant subspace and finite-time compensation statement, numerical radiation coefficient provisional pending audit. P1 OPEN. No user notification. RESUME HERE: test a genuinely distinct native mechanism after the manager reviews the vortex family; if continuing this family, derive winding-dependent harmonic opening thresholds from the independently derived lambda_k and measure actual on-shell coupling, not further wall or cutoff sweeps. Preserve all prior records, schedules and protected workflows.
+
+
+## P-G23 — 2026-12-02 UTC — native winding-dependent harmonic radiation threshold and cancellation control
+
+P1 OPEN. Preflight AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD dc0758a7 (P-M23 specific handoff), PRIME_GEOMETRY 3e468862 (P-G19 partner operator, P-G22 exact nonlinear k=2 channel). Current explicit user correction controls; unrelated Cathedral queues/gates untouched, earlier full conversation transcripts not retrieved. Literature: established BPS bound-state factorization https://arxiv.org/abs/1509.06632 ; flat degree-one nonlinear radiation/asymptotic stability https://arxiv.org/abs/2608.10610 ; dynamics of excited vortices https://doi.org/10.1103/PhysRevD.110.056050 . This is not a claim of novelty for harmonic radiation generally.
+
+### Native equations and exact threshold theorem
+
+Use P-G19/22 dimensionless time tau=c0*t/ell, curvature -1, suppressed angular factor 2pi. Write s=sinh r, f=|phi_0|=k sinh(x)/sinh(kx), x=2 atanh(exp(-r)), k=N+1, N integer winding >=1, a_0 angular gauge background, b=(1-a_0)/s=f'/f. Background obeys BPS equations. Full radial equations and Gauss constraint as P-G22, now phi=(f+X) exp(i N theta), A=(a_0+sY)dtheta; replace its (1-a) by (N-a). In particular b=(N-a_0)/s=f'/f, i.e. the preceding shorthand 1-a_0 applies only at N=1. The exact regular radial ansatz solves temporal Gauss constraint (zero scalar charge density and divergence-free angular electric field). Linear kinetic metric is diag(2,1) on (X,Y). Define L=-Delta_r+2 f^2 and Q* v=(f v,-v'). Then H Q* v=Q* L v and norm^2(Q* v)=<v,Lv> in that metric. Lowest eigenvalue lambda_k decreases strictly with k, tends to 1/4, and equals 2 at k=2 by P-G19. Also lambda_k>1/4 for every finite k since the positive potential 2 f^2 contributes a strictly positive integral for the normalized eigenfunction, while hyperbolic Laplacian form >=1/4. The far-field radial Hessian has both kinetic-normalized diagonal potentials tending to 2, off-diagonal tending to 0. After conjugation by sqrt(s), it tends to 9/4 times the identity. Thus its propagating continuum starts at Omega=3/2 in these units; essential spectrum statement follows from compactness of decaying bounded perturbations outside a fixed radius and compact resolvent of the regular finite-radius radial problem. This is a statement about the radial ansatz, not all nonradial interactions.
+
+The jth harmonic is kinematically open only when j^2 lambda_k>9/4. Hence the second harmonic is open for an initial interval of k and closed for a terminal interval, with at most one threshold equality. The third harmonic is strictly above the continuum for every finite k. The transition is NOT a repeated prime/composite selection: it follows solely from monotonicity and the two independent physical energy scales. This does not imply the third harmonic actually radiates, nor exclude discrete resonances, nonlinear frequency shifts, or higher channels. At threshold equality the zero-wavenumber case needs separate treatment. The actual integer boundary is numerically bracketed below, not rigorously certified.
+
+### Second-order native coupling to an outgoing channel
+
+Expansion of the native radial equations at (f,a_0) yields the quadratic force components
+N_X=2 b X Y-f Y^2-3 f X^2,
+N_Y=2 b X^2-4 f X Y.
+They follow from the cubic energy U3=-2 b X^2 Y+2 f X^3+2 f X Y^2 in the above kinetic metric. Therefore multiplying U3 by any bounded real radial profile is a conservative scalar-model control with the identical background and linear Hessian (not another native BPS system). The true cubic force terms and other channels are not included in the following second-order frequency calculation.
+
+Choose v real positive, integral s v^2 dr=1. Linear excitation (X,Y)=epsilon (f v,-v') cos(sqrt(lambda_k) tau). Its first-order energy at turning point is epsilon^2 lambda_k^2/2; for k>=3 the flux perturbation -s v' tends to zero as P-G19. The second-order source at Omega=2 sqrt(lambda_k) is (N_X,N_Y)/2 evaluated at (f v,-v'), because cos^2 has harmonic coefficient 1/2. Let w be the regular real scattering solution of Lw=Omega^2 w with sqrt(s) w unit standing-wave amplitude at infinity, and sign w(0)>0. Set q=sqrt(Omega^2-9/4)>0. Project the source onto the Q* channel by the kinetic metric:
+I=int_0^infty s [2 f w N_X - w' N_Y]/2 dr.
+The isometry Q* L^(-1/2) identifies the scalar spectral channel with its image in the coupled Hessian, so its normalized on-shell source overlap is I/Omega. Outgoing Wronskian magnitude q implies outgoing amplitude |I|/(Omega q); the averaged outgoing energy current in this normalized channel is Omega q/2 times squared amplitude, yielding P_Q/epsilon^4=I^2/(2 Omega q). Equivalently sqrt(lam)*I^2/(2*q*lam), lam=Omega^2. This is one orthogonal spectral channel, not total radiation. In particular k=2 this channel alone gives about half the invariant-channel total in P-G22, not a contradiction or a replication of full power. No assumption of nonlinear periodicity, lifetime law, exact nonzero overlap proof, or no leakage into orthogonal modes. Closed second-harmonic continuum has zero outgoing propagating power at that frequency in all radial branches, but transients and higher-order radiation remain possible.
+
+### Executed physical-model calculations
+
+Local Python NumPy/SciPy container, OPENBLAS_NUM_THREADS=1 python /tmp/pg23.py. Initial implementation timed out due to unstable evaluation of -log(tanh(r/2)) near r=30; replaced by exact stable expression x=2 atanh(exp(-r)), final execution exit 0. 36 eigenvalue calculations over 18 windings/two resolutions, plus 18 near-threshold eigenvalue refinements at R=36 (6 windings/3 resolutions), total 54 eigensolves. 32 independent open-channel scattering ODE integrations (20 in first series, 12 in second); four vertices evaluated per integration: native, inverse power, seeded positive random trigonometric, zero. Total 128 overlaps including controls. No prime or zeta frequencies inserted, no fitted constants. Largest residual <5.0e-11. k labels are map degrees, NOT winding N. Selected fine values:
+| k | N | lambda | native I | native P_Q/epsilon^4 |
+|---:|---:|---:|---:|---:|
+|2|1|1.999990555|.516198|.01964383|
+|3|2|1.615063160|.46330873|.02057937|
+|4|3|1.378791529|.32198248|.01221526|
+|16|15|.755571392|.01856171|.0001127585|
+|32|31|.619262888|.001769989|.00000208873|
+|40|39|.587099054|.0004048019|.000000170443|
+|45|44|.571821814|.00005397860|4.98853e-9|
+|46|45|.569088583|.00001662298|5.64082e-10|
+|47|46|.566448472|-.00000866261|1.98341e-10|
+|48|47|.563896291|-.00001759320|1.37883e-9|
+|49|48|.561427246|closed|0 kinematic|
+|50|49|.559036898|closed|0 kinematic|
+|4096|4095|.343672973|closed|0 kinematic|
+The final four rows around threshold use h=.005, R=36; rows k=45..50 all use same refinement. Other fine rows h=.01,R=30. The computed k=48 vs 49 values lie on either side of 9/16=.5625, separated by far more than observed refinement changes (~7e-7), but numerical residual controls do not certify continuum discretization error. The native signed overlap changes sign between k=46 and 47, whereas the power and random controls do not change sign there. At k=46 fine I_native=1.66229837e-5, I_power=-1.00514734e-5, I_random=-4.346908e-4; k=47 I_native=-8.66260609e-6, I_power=-8.47351612e-6, I_random=-3.53254720e-4. Thus destructive interference can suppress the native channel well before the kinematic threshold; cancellation is sensitive to local interaction profile. The phase convention is fixed by positive w at origin; no exact zero at any integer is asserted. Continuous k interpolation would not be a physical noninteger winding state. Not a prime-specific phenomenon: suppressed native k=46 corresponds to composite winding 45 and the sign reversal k=47 to composite winding 46. Other channel power is unmeasured. Zero vertex gives exactly zero second-order overlap by construction. No full nonlinear time-domain run or laboratory measurements this cycle.
+
+### Reproduction (same executed functions and both sweeps)
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.integrate import solve_ivp
+
+def bg(k,r):
+ x=2*np.arctanh(np.exp(-r));z=k*x
+ f=np.exp(np.log(k)-np.log(np.sinh(r))-z-np.log(-np.expm1(-2*z))+np.log(2))
+ b=(k/np.tanh(z)-np.cosh(r))/np.sinh(r)
+ return f,b
+
+def solve(k,h,R=30):
+ n=round(R/h);h=R/n;r=(np.arange(n)+.5)*h;s=np.sinh(r);mass=s*h;edge=np.sinh(np.arange(1,n)*h)/h
+ f,b=bg(k,r);d=(np.r_[0,edge]+np.r_[edge,0])/mass+2*f*f;d[-1]+=2*np.sinh(R)/(h*mass[-1]);e=-edge/np.sqrt(mass[:-1]*mass[1:]);val,U=eigh_tridiagonal(d,e,select='i',select_range=(0,0));l=val[0];u=U[:,0];u*=np.sign(u[0]);v=u/np.sqrt(mass)
+ res=(d-l)*u;res[1:]+=e*u[:-1];res[:-1]+=e*u[1:];assert np.linalg.norm(res)<1e-7
+ if 4*l<=2.25:return l,None,np.linalg.norm(res)
+ vp=np.gradient(v,h,edge_order=2);vp[0]=-l*r[0]*v[0]/2
+ X=f*v;Y=-vp;Nf=2*b*X*Y-f*Y*Y-3*f*X*X;Ny=2*b*X*X-4*f*X*Y
+ lam=4*l;q=np.sqrt(lam-2.25)
+ r0=1e-4;root=np.sqrt(np.sinh(r0));w0=1-lam*r0*r0/4;wp0=-lam*r0/2
+ def ode(t,y):
+  f,_=bg(k,t);return [y[1],(.25-.25/np.sinh(t)**2+2*f*f-lam)*y[0]]
+ sol=solve_ivp(ode,[r0,R],[root*w0,root*(wp0+.5/np.tanh(r0)*w0)],t_eval=np.r_[r,R],rtol=2e-10,atol=1e-12);assert sol.success
+ W,D=sol.y;norm=np.hypot(W[-1],D[-1]/q);w=W[:-1]/np.sqrt(s)/norm;wp=(D[:-1]-.5/np.tanh(r)*W[:-1])/np.sqrt(s)/norm
+ integrand=s*(2*f*w*Nf-wp*Ny)/2
+ c=np.random.default_rng(20261202).uniform(-.2,.2,4)
+ mods=[np.ones(n),1/(1+r*r),1+sum(a*np.cos((j+1)*r) for j,a in enumerate(c)),np.zeros(n)]
+ I=np.array([np.sum(integrand*m)*h for m in mods]);P=np.sqrt(lam)*I**2/(2*q*lam)
+ return l,(I,P),np.linalg.norm(res)
+if __name__=='__main__':
+ for k in [2,3,4,5,8,16,24,32,40,48,56,64,80,96,128,256,1024,4096]:
+  for h in [.02,.01]: print(k,h,solve(k,h),flush=True)
+ for k in [45,46,47,48,49,50]:
+  for h in [.02,.01,.005]: print(k,h,solve(k,h,36),flush=True)
+~~~
+
+### Physical discriminator and manager handoff
+
+Calibrate c0, ell and vacuum mass independently, prepare small fixed-flux radial breathing excitations with identical normalization at consecutive winding charges around N=47/48. Measure fundamental frequency, outgoing current and phase-resolved second/third harmonics using both magnetic and condensate probes, resolving the Q* polarization if testing the overlap cancellation. Predicted weak-amplitude second-harmonic propagation shuts off at a single winding-dependent crossover; numerical candidate N=47 to 48; third harmonic kinematically remains open. Test power dependence epsilon^4 in the open Q channel and distinguish low coupling from actual kinematic closure. Finite apparatus, noncritical coupling, imperfect radial symmetry, boundary flux, finite amplitude detuning and orthogonal channels are limitations. This route gives a monotonically varying geometric threshold and profile-sensitive interference, not a prime-specific generator. No user notification: model-specific incremental result only. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for analytic monotone harmonic opening; numerical integer bracket and on-shell overlap provisional pending independent audit. P1 OPEN. Manager: the assigned winding-dependent radiation test is completed; recommend retiring the radial vortex family as a candidate for universal prime-selective stability (not the broader physical hypothesis), pivot to distinct autonomous mechanism. RESUME HERE: choose a different native geometry with physical composition of independent excitations, rather than another radial vortex parameter scan; preserve all previous notes and protected workflows.
