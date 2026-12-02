@@ -1668,3 +1668,129 @@ for name,w in weights.items():
 ~~~
 
 Conditional lab discriminator: a local wave simulator realizing hyperbolic spatial metric (or actual intrinsic curved surface over sufficient radius) and independently calibrated flux, curvature radius and wave speed, with a neutral probe channel. Measure flux radius and actual low radial resonances across winding, compare against equal-area flat mass profiles with identical vacuum threshold and probe controls. Predict saturation at c_wave/(2 ell) only in the infinite constant-curvature model with stated curvature/core normalization, versus vanishing frequencies in the flat control. Finite boundaries, curvature inhomogeneity, loss, vortex splitting, probe backreaction and realizability are not controlled by this analysis. Model result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING. Multiplicative map composition, logarithmic radius and curvature floor coexist but no autonomous prime discrimination or RH-specific physics. The geometric ingredients are known and floor is generic, so no significant new fundamental discovery warranting user notification. Manager handoff: independently audit BPS conventions, degree-weighted flux chain rule, monotone quantile and min-max bounds; distinguish exact solution composition from actual physical time evolution. RESUME HERE: no repeat radial hyperbolic sweeps. If distinct from other lanes, investigate whether noncommuting holomorphic maps yield independently observable differences under controlled physical preparation, rather than inferring dynamics from map composition. No schedule changes.
+
+
+## P-G15 — 2026-12-02 UTC — noncommuting hyperbolic vortex maps: measurable order, but no universal arithmetic decomposition
+
+P1 OPEN; physics first. Preflight root AGENTS 8db0201d, continuity 61459cfd, leading RESEARCH_STATE 81eb3257, manager BOARD 56512160 P-M15, own P-G14 e465be9b; follows exact manager assignment. Full original 23 Nov–1 Dec transcripts not independently retrieved this cycle. No old queues/gates/workflow changes. Known construction: Manton–Rink https://doi.org/10.1088/1751-8113/43/43/434024. Finite Blaschke critical-point uniqueness and decomposition are established mathematics; see https://arxiv.org/abs/1803.06211 and https://arxiv.org/abs/2206.07466 (Aksoy et al.). In particular do not claim the critical-value obstruction itself as novel mathematics. This cycle derives a physical magnetic-energy composition observable, tests it, and supplies an explicit indecomposable family to limit the physical arithmetic hypothesis.
+
+### Exact prediction of order-dependent physical magnetic energy at fixed total energy
+
+Use P-G14 curvature -1, core length ell, BPS normalization and ultrastatic wave time ell/c_wave. For any finite Blaschke product F of degree k, define f_F=(1-|z|²)|F'|/(1-|F|²) and B_F=1-f_F². The exact holomorphic BPS solution has flux 2pi(k-1), total static energy 2pi(k-1)E0. Schwarz-Pick gives 0<=B_F<=1. These are equilibrium fields, not an autonomous preparation protocol. Use two proper disk maps F and G, with inner degree b=deg G. Chain rule gives
+f_(F o G)²=f_G² (f_F² o G),
+B_(F o G)=B_G+f_G² (B_F o G).
+For any integrable target function V, degree-weighted area pullback is integral f_G² V(G) dA=b integral V dA (critical sets measure zero). Define I(F)=integral B_F² dA, twice the magnetic contribution in units E0. Expanding the square and using that area pullback gives the exact new model identity:
+I(F o G)=I(G)+b I(F)+integral f_G² B_G [2 B_F(G)-B_F(G)²] dA.
+The last term is nonnegative, strictly positive for two nonautomorphism finite Blaschke products because each has B>0 in the open disk (strict Schwarz-Pick) and the derivative zeros are discrete. It is finite by comparison with 2B_G, whose integral is the finite flux. Thus the magnetic contribution has a measurable composition interaction, even though total BPS energy depends only on degree. This is not a prime-specific effect, and is not energy production: the other positive static energy contributions redistribute to keep the same total at fixed degree.
+
+Let A(z)=z², M_d(z)=(z-d)/(1-dz), D(z)=(M_d(z))² for 0<d<1. Both degrees 2. A o D=(M_d)^4 has one triple vortex at z=d. D o A=(M_d(z²))² has three simple vortices at z=0,+sqrt(d),-sqrt(d). Both carry flux 6pi and energy 6pi E0. Their morphology is gauge invariant; neither a gauge transformation nor a spatial isometry can identify the different multiplicities. Their composition order is physically distinguishable in prepared equilibrium fields, not simply a map label. Since M_d is a domain isometry, I(A o D)=I(z^4), I(D)=I(A). For D o A the overlap term above tends to zero as d->1: at any fixed w in disk, |M_d(w)|->1, so B_D(w)->0, and the integrand is bounded by 2B_A, integrable. Hence
+lim_(d->1) I(D o A)=3 I(A)=2pi,
+while I(A o D)=I(z^4)>3 I(A).
+Here I(A)/(2pi)=1/3 by direct radial integration: B_A=(1-r²)^2/(1+r²)^2 and I(A)/(2pi)=2 integral_0^1 (1-y)^2/(1+y)^4 dy=1/3. For the normalized observable J=I/[2pi(k-1)], twice the magnetic fraction of BPS energy, J(D o A)->1/3; J(A o D)=J(z^4)>1/3. This limit follows from dominated convergence rather than a finite numerical fit. No claim of real-time composition of maps or formation of bound states from their collision.
+
+### Decisive obstruction to universal prime decomposition of physical solutions
+
+All simple critical points with distinct critical values suffice for indecomposability: if F=P o Q with both degrees >1, choose a critical point w of P in disk. The full Q-fiber over w has deg Q preimages counting multiplicities. Each is critical for F. If any preimage is ramified or w is a higher-order critical point, F has a nonsimple critical point; otherwise the fiber contains multiple distinct simple critical points with identical F-value. Therefore no such factorization for F with all simple critical points and distinct critical values.
+
+Explicit family for EVERY integer k>=2 (not only primes):
+F_k(z)=z (z^(k-1)-a)/(1-a z^(k-1)), 0<a<1.
+This is a finite Blaschke product degree k. Set y=z^(k-1); derivative numerator is -a y²+[k-(k-2)a²] y-a. Its reciprocal roots are positive and distinct (coefficient C=k-(k-2)a²>2a); small root y0 is in (0,a) since polynomial negative at zero and positive at a. Thus the k-1 distinct ring roots z_j=y0^(1/(k-1)) exp(2pi i j/(k-1)) are all the interior critical points and simple. F_k(z_j)=z_j (y0-a)/(1-a y0) are nonzero and all distinct. This supplies indecomposable physical BPS solutions for EVERY composite degree, as well as prime degrees; z^k at the same degree is decomposable when k is composite. Gauge-invariant profile f determines the map up to target disk automorphism: away from critical points use a local inverse branch of one map; identical pullback hyperbolic metrics imply the transition is a local orientation-preserving hyperbolic isometry, which extends to a disk automorphism, and the identity theorem extends equality over the disk. Thus changing unobservable target gauge of the map cannot rescue a missing decomposition. Decomposability of static solution maps does not universally coincide with integer compositeness, even though degrees multiply exactly. The proposed mechanism that all composite-degree equilibria physically factor into prime constituents is ruled out in this full finite Blaschke model. This does not rule out dynamically selected special sectors; no dynamics selecting the decomposable family or prime-only elementary objects has been identified.
+
+### Executed physical observables and controls
+
+Local container: OPENBLAS_NUM_THREADS=1 python /tmp/pg15.py, exit 0. 41 configuration evaluations (one power4 reference, eight order variants, 32 degree controls; power4 repeated), each with two polar quadrature resolutions (120x480 and 240x960), 82 integrations. All fields exact analytic solutions; finite quadrature only. Measured total flux, J=I/[2pi(k-1)], and an independently specified neutral wave pulse first spectral moment. As P-G14 use L=-Delta_g+f² with positive conserved quadratic energy, physical frequencies c_wave/ell times dimensionless. Choose radial C² initial pulse chi=(1-(r/.8)²)_+³, zero initial velocity, no field-dependent adjustment. Normalize its L² norm and use m1=<chi,L chi>/||chi||², equivalently negative second derivative of normalized return amplitude at dimensionless t=0. Physical acceleration scales (c_wave/ell)²; this is an initial wave moment, NOT an eigenfrequency or time-stepped simulation. Same initial pulse center for all maps, so displacement matters; J is independently invariant under domain isometries.
+
+Maximum coarse/fine absolute discrepancy over flux,J,m1 = 2.6774748374e-7; exact target flux within 3e-6 asserted; B in [0,1] up to numerical tolerance; chain rule and target isometry invariance checked at three complex points per order pair. Controls: pure power maps, explicit ring family at a=.25,.65, independently seeded random zeros (seed 20261202) at k=3,4,5,6,7,8,9,12, no prime or zeta input to profiles or probe.
+| d | J(A o D) | J(D o A) | m1(A o D) | m1(D o A) |
+|---:|---:|---:|---:|---:|
+| .05 | .45820998 | .45778422 | 2.75011540 | 2.75072520 |
+| .20 | .45820998 | .45129686 | 2.77543161 | 2.78129049 |
+| .45 | .45820998 | .42237026 | 2.92569654 | 2.87973820 |
+| .70 | .45820998 | .37599386 | 3.29964683 | 2.96630469 |
+At d=.70 the magnetic contribution differs by 17.94% relative to A o D magnetic contribution, at exactly equal total flux and energy; no assertion of monotone difference outside these samples needed for the exact limiting result.
+| k | J(power) | J(ring a=.25) | J(ring a=.65) | J(random) |
+|---:|---:|---:|---:|---:|
+| 3 | .41839915 | .41024688 | .36902343 | .41824653 |
+| 4 | .45820998 | .44693718 | .38804045 | .45732827 |
+| 5 | .48139599 | .46907641 | .40209054 | .48063780 |
+| 6 | .49659555 | .48411645 | .41363351 | .49641311 |
+| 7 | .50733608 | .49509148 | .42352781 | .50691711 |
+| 8 | .51533154 | .50349435 | .43218808 | .51530575 |
+| 9 | .52151626 | .51015460 | .43986348 | .52137694 |
+| 12 | .53380079 | .52387861 | .45849193 | .53370250 |
+All ring critical derivative residuals <1e-12; minimum value separations .0913 or greater over tested parameters. Analytic proof, not finite test, establishes indecomposability. Generic shape variation affects magnetic and wave observables smoothly across prime and composite k. No prime or zeta selection test passed, no inference from finite samples about universal spectral statistics.
+
+### Reproduction (complete executed code)
+
+~~~python
+import numpy as np
+from scipy.special import roots_legendre
+rng=np.random.default_rng(20261202)
+# Complex analytic value and derivative pairs.
+def power(z,k): return z**k,k*z**(k-1)
+def mob(z,b): return (z-b)/(1-np.conj(b)*z),(1-abs(b)**2)/(1-np.conj(b)*z)**2
+def bp(z,zeros):
+    f=np.ones_like(z,dtype=complex); d=np.zeros_like(f)
+    for b in zeros:
+        g,e=mob(z,b); d,f=d*g+f*e,f*g
+    return f,d
+def comp(F,G,z):
+    g,d=G(z); f,e=F(g); return f,e*d
+def ring(z,k,a):
+    y,d=power(z,k-1); m,e=mob(y,a);return z*m,m+z*e*d
+
+def field(F,z):
+    f,d=F(z); return ((1-abs(z)**2)*abs(d)/(1-abs(f)**2))**2
+
+def grid(n):
+    q,w=roots_legendre(n);r=(q+1)/2;dr=w/2;t=np.arange(4*n)*2*np.pi/(4*n)
+    z=r[:,None]*np.exp(1j*t[None,:]); area=4*r[:,None]*dr[:,None]/(1-r[:,None]**2)**2/(4*n) # dA / 2pi
+    # Smooth localized pulse, chosen independent of map, compactly supported disk r<.8.
+    chi=np.maximum(1-(r/.8)**2,0)**3; grad=-6*r/.8**2*np.maximum(1-(r/.8)**2,0)**2
+    norm=np.sum(area*chi[:,None]**2)*4*n
+    kinetic=np.sum(area*(1-r[:,None]**2)**2/4*grad[:,None]**2)*4*n/norm
+    return z,area,chi[:,None]**2/norm,kinetic
+G=[grid(n) for n in [120,240]]
+def obs(F,k):
+    out=[]
+    for z,w,p,g in G:
+        f2=field(F,z);B=1-f2
+        assert np.min(B)>-2e-9 and np.max(B)<1+1e-10
+        flux=np.sum(w*B);mag=np.sum(w*B*B)/(k-1) # magnetic term is half of this fraction of BPS energy
+        moment=g+np.sum(w*p*f2)
+        assert abs(flux-(k-1))<3e-6,(k,flux)
+        assert 0<mag<1 and g<=moment<=g+1
+        out.append(np.array([flux,mag,moment]))
+    err=abs(out[1]-out[0]);assert max(err)<3e-6,err
+    return out[1],max(err)
+maxerr=0
+A=lambda z:power(z,2)
+ref,e=obs(lambda z:power(z,4),4);maxerr=max(maxerr,e);print('power4',ref)
+for b in [.05,.2,.45,.7]:
+    B=lambda z:comp(A,lambda x:mob(x,b),z)
+    AB=lambda z:comp(A,B,z); BA=lambda z:comp(B,A,z)
+    assert abs(field(AB,np.array([b+0j]))[0])<1e-24
+    assert np.max(field(BA,np.array([0,np.sqrt(b),-np.sqrt(b)],complex)))<1e-24
+    # verify gauge invariant pullback composition and target automorphism invariance
+    z=np.array([.13+.1j,-.3+.4j,.2-.6j]);v,_=B(z)
+    assert max(abs(field(AB,z)-field(A,v)*field(B,z)))<1e-12
+    assert max(abs(field(BA,z)-field(lambda x:comp(lambda y:mob(y,.31+.22j),BA,x),z)))<1e-12
+    x,e=obs(AB,4);y,h=obs(BA,4);maxerr=max(maxerr,e,h)
+    assert abs(x[1]-ref[1])<1e-7
+    print('order',b,'AB',x,'BA',y,'mag difference',x[1]-y[1])
+for k in [3,4,5,6,7,8,9,12]:
+    x,e=obs(lambda z:power(z,k),k);maxerr=max(maxerr,e)
+    print('degree',k,'power',x)
+    for a in [.25,.65]:
+        C=k-(k-2)*a*a;y=2*a/(C+np.sqrt(C*C-4*a*a));assert 0<y<a
+        z=y**(1/(k-1))*np.exp(2j*np.pi*np.arange(k-1)/(k-1));v,d=ring(z,k,a)
+        gap=np.min(abs(v[:,None]-v[None,:])+np.eye(k-1)*2)
+        assert np.max(abs(d))<1e-12 and gap>1e-3
+        o,e=obs(lambda z:ring(z,k,a),k);maxerr=max(maxerr,e)
+        print('ring',k,a,'rcrit',abs(z[0]),'critical value gap',gap,'obs',o)
+    zeros=rng.uniform(0,.65,k)*np.exp(2j*np.pi*rng.random(k));o,e=obs(lambda z:bp(z,zeros),k);maxerr=max(maxerr,e)
+    print('random',k,o)
+print('max grid error',maxerr)
+~~~
+
+Conditional discriminator: prepare equal-flux hyperbolic BPS vortices with calibrated intrinsic curvature, magnetic and total energy, resolve vortex multiplicities, and independently measure neutral pulse initial return curvature. Compare one triple core and three single cores at specified positions with the same flux. Finite surface extent, pinning, non-BPS corrections, material loss, calibration and backreaction are not covered; especially d->1 sends cores to large physical separation and is an infinite-plane result. Prepared maps do not establish a physical operation realizing the compositions. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact magnetic composition law and explicit order effect. RETIRED / SUPERSEDED for universal arithmetic factorization of this solution sector; no general RH-as-physics falsification. No substantial fundamental physics discovery warranting notification: known vortex/moduli mathematics, model-level physical predictions. Manager handoff: audit degree pullback, cross-term sign, separated limit, ring critical-value proof and normalized observables; distinguish field preparation from actual causal composition. RESUME HERE: retire universal prime decomposition in hyperbolic BPS model; do not repeat map geometry sweeps. If independently justified, test a dynamic selection mechanism (e.g. non-BPS perturbation with independently specified local potential and moduli stability) against generic indecomposable equilibria, not an imposed map factorization or preset spectral target. No protected edits or schedule changes.
