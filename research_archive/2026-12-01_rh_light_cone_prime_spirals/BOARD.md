@@ -2724,3 +2724,124 @@ Latest main records: MANUSCRIPT a7940bed, OBLIGATIONS 58a01bd6, EXPOSITION ede5b
 | Independent Audit | Audit P-M24 winding and collar normalization, uniform rescaled stationary theorem, random material derivative and selected-vs-full equilibrium distinction. Audit PA23 new crossover separately if available. |
 
 RESUME HERE: independently derived topological counterstress regularizes selected-orbit thermal pinching, but the scale is material- and temperature-dependent. Retire calibrated thermal geometry-balance family as a parameter-free arithmetic selector, not as physical control. Next manager experiment: phase-resolved native orbit correlations in matched hyperbolic surfaces; distinguish a genuine arithmetic degeneracy signature from generic exponential orbit proliferation and detector/time resolution. Use independently derived ray/action or wave measurement and matched geometric/random controls, not another free-energy variant, no duplication of two-aperture finite-pose integration lane (focus on global phase correlations or interference spectral variance, not pair ray reconstruction). P1 OPEN. Previous evidence and schedules unchanged.
+
+
+## P-M25 — 2026-12-02 UTC — phase-resolved orbit coherence under flat gauge holonomy
+
+Preflight: AGENTS 8db0201d, BOARD ed4c34b1 (P-M24); all 14 specialist main records and integration obligations fetched, selected new analytic sections and AUDIT_PA24 c7a080ff inspected. P-M20 already proved six tagged simple-class splittings; previous necklace calculation concerned Hecke traces. Here the distinct observable is *aggregate coherent power*, with independent frequency and gauge averages, not a pair timing reconstruction, generic level-spacing fit, or material balance. Prior full conversations remain incompletely recovered. Source anchors P-M20 Fricke coordinates, standard Selberg primitive coefficient L/(2 sinh(L/2)), e.g. https://en.wikipedia.org/wiki/Selberg_trace_formula and Doyle–Rossetti https://arxiv.org/abs/1103.4372 for geometric multiplicity. No priority claim.
+
+### Exact finite marked-orbit discriminator
+
+Use the native positive-energy scalar wave on a fixed complete punctured hyperbolic torus of curvature -1/R², area 2pi R², with a flat unitary line-bundle connection. H=(||u_t||²+c²||D u||²)/2 is conserved for each fixed metric and connection, by self-adjointness and static coefficients. Curvature of the flat connection vanishes; its two independent dimensionless holonomies theta_A,theta_B modulo 2pi give phase exp(i h dot theta) for homology h=(number A, number B). Vary between separate stationary experiments; dynamic flux work not modeled. No prime or zeta spectrum inserted. Geometric optics travel time RL/c; exact scalar spectral parameter r=sqrt((omega R/c)^2-1/4) in the propagating band. Use r rather than claiming exact physical phase linear in omega at all frequencies.
+
+Choose a finite marked set S of cyclic classes of positive mixed A,B words of lengths 2..13 that are not proper powers. Strict lexicographic minimality over rotations both removes duplicate cyclic classes and rejects proper powers, since a power has a nontrivial equal rotation. In a free group two cyclically reduced positive words are conjugate iff cyclic rotations; none is conjugate to its inverse within this oriented positive set. This is only a subset of all primitive geodesics, not a length cutoff or full wave trace. At the (3,3,3) arithmetic comparison point use integer matrices A=[[2,1],[1,1]], B=[[2,-1],[-1,1]]. Both have determinant one, traces A,B,AB=3, commutator trace -2; standard complete marked torus as in M20. At controls A=diag(lambda,1/lambda), B=[[Cq,D],[D,C/q]], C=(lambda²+1)/(lambda²-1), D=2lambda/(lambda²-1), lambda>1,q>0. Same determinant, commutator -2, positive trace triple >2 and same complete torus component. These are matched curvature/topology/area, not matched detailed length density. Rational choices permit exact trace equality tests. L_w=2 acosh(tr w/2) with tr>2 in this selected set.
+
+Take calibrated oriented contribution a_w=L_w/(2 sinh(L_w/2)), the usual positive primitive coefficient (common convention factor cancels). Define marked path signal F(r,theta)=sum_w a_w exp(i r L_w+i h_w dot theta), and D=sum a_w². This finite sum is a synthetic resolved primitive-orbit component of a spectral trace; it is NOT the complete wave trace on a cusp, a real single-port field, or a proved experimentally isolable signal. Repetitions, inverse orientations, continuous cusp term, identity and unmarked paths would need calibrated separation. In a full real trace, Fourier projection in holonomy separates signed homology, but not arbitrary words in the same sector. The prediction is conditional on measuring the marked contribution or equivalent independently weighted coherent rays. No conservation claim for this diagnostic power.
+
+A Gaussian spectral-parameter window r~N(K,Sigma²) gives the exact normalized averaged intensity
+ I(theta)=D^-1 sum_{w,v} a_w a_v cos(K(L_w-L_v)+(h_w-h_v) dot theta) exp(-Sigma²(L_w-L_v)²/2).
+Averaging theta uniformly over the two independent holonomies retains exactly h_w=h_v by Fourier orthogonality. For any K (including K=3 Sigma as in the computation) and fixed finite library, Sigma->infinity kills unequal lengths uniformly in K. The resulting coherent enhancements are
+ B0 = sum_l (sum_{L_w=l} a_w)^2/D,
+ Bg = sum_{l,h} (sum_{L_w=l,h_w=h} a_w)^2/D.
+Thus 1<=Bg<=B0, with equality Bg=B0 iff each degenerate length group lies in one homology sector (positive weights). Equality Bg=1 iff no distinct equal-length equal-homology marked pair. This provides a gauge-sensitive separation of degeneracy from generic orbit proliferation. Random independent path phases give mean normalized intensity exactly 1, unlike flat gauge phases which are constrained by homology. For finite spectral width the difference from either limiting enhancement is <=D^-1 sum_{unequal L} a_w a_v exp(-Sigma² DeltaL²/2). For physical nonnegative r use a positive-frequency analytic signal and K/Sigma sufficiently large, or truncated positive window with known tail error; K=3Sigma mathematical Gaussian includes .00135 negative tail, no exact physical implementation asserted. The spectral resolution and angular sampling costs are explicit; a grid of 14 uniformly spaced values per holonomy integrates the finite Fourier degrees exactly because |h_i-h'_i|<14. No inference of a large-library limit, arithmetic universality, RH, or prime frequencies.
+
+### Executed certificate
+
+Local Python/NumPy and separate SymPy commands, exit 0. 1375 distinct oriented primitive word classes, 78 homology sectors; exact integer/rational matrix products (no rounded degeneracy grouping). Base: 412 trace classes, 1962 unordered equal-trace pairs, 559 also same homology; B0=2.3488968661770526, Bg=1.1160337580719588. Three exact rational matched-geometry controls (lambda,q)=(5/2,4/5),(8/3,3/4),(13/5,5/8): each 880 trace classes, 495 equal-trace pairs, all same homology. Their B0=Bg respectively 1.0714445611010788,1.0811667574197128,1.106573166023553. Of the 559 base same-homology degenerate pairs, exactly 64 are split by at least one rational control. The 495 survivors consist of 494 reversal pairs (transpose or, after diagonalization, conjugation makes A,B symmetric; in our matrices both symmetric), and one nonreversal pair AABABBAABBAB / AABABBABAABB. Executed symbolic trace difference for A=diag(l,1/l), B=[[b,c],[d,e]] with independent symbols: exactly zero (34 expanded terms in each trace). Hence all 495 survivors have structural equality in these families, not just observed numerical closeness. In particular nontrivial equal-homology degeneracy is not uniquely arithmetic. These finite exact distinctions do not assert classification of all punctured-torus length multiplicities.
+
+Four Gaussian widths 10,100,1000,10000 with K=3Sigma in each of four geometries (16 band calculations, both averaged observables). Base (I0,Ig) respectively (2.2992923093,1.1024610434),(2.3324474856,1.1158907218),(2.3482682511,1.1160291871),(2.3488968830,1.1160337581). Final-width controls (1.0717661849,1.0714080970),(1.0818110737,1.0811667574),(1.1054824007,1.1065809150). Independent 160-node Gauss-Hermite coherent-sum quadrature on first 30 words, 14x14 gauge grid, Sigma=4,K=12, error 6.66e-16 against pair kernel. Twenty seeded homology-label shuffle controls preserving base lengths/weights: Bg min/mean/max 1.0070606538/1.0724446995/1.3584183416. Base Bg is within shuffle range; no significance claim. Three synthetic rank power-law length controls with same positive weights/homologies/range and p=.5,1,2: at Sigma=1000,K=3000, (1,1),(1,1),(3.1369096392,1.0500415453); unresolved clustered near lengths in p=2 can exceed the arithmetic ungauged signal at finite width. Shuffle and power grids are detector/statistical nulls, not native geometries. At fixed finite library each power grid has distinct lengths, so both broad-band limits equal 1. No PDE, actual source hardware or CI run. This is a scoped coherent discriminator, not new fundamental physics.
+
+Reproduction of the executed operations (Python NumPy, optional SymPy for exact polynomial check):
+~~~python
+import itertools,math
+from collections import Counter,defaultdict
+from fractions import Fraction as F
+import numpy as np
+def words(N):
+ for n in range(2,N+1):
+  for w in itertools.product(range(2),repeat=n):
+   if 0<sum(w)<n and all(w<w[j:]+w[:j] for j in range(1,n)):yield w
+def mul(a,b):
+ x,y,z,t=a;u,v,w,k=b
+ return x*u+y*w,x*v+y*k,z*u+t*w,z*v+t*k
+def rat(l,q):
+ C=(l*l+1)/(l*l-1);D=2*l/(l*l-1)
+ return (l,0,0,1/l),(C*q,D,D,C/q)
+def traces(ws,pair):
+ den=[math.lcm(*(F(x).denominator for x in a)) for a in pair]
+ mats=[tuple(int(x*d) for x in a) for a,d in zip(pair,den)]
+ assert all(a[0]*a[3]-a[1]*a[2]==d*d for a,d in zip(mats,den))
+ out=[]
+ for w in ws:
+  a=(1,0,0,1)
+  for j in w:a=mul(a,mats[j])
+  out.append(F(a[0]+a[3],den[0]**(len(w)-sum(w))*den[1]**sum(w)))
+ return out
+def pairs(keys):return sum(v*(v-1)//2 for v in Counter(keys).values())
+def power(keys,a):
+ c=defaultdict(float)
+ for k,x in zip(keys,a):c[k]+=x
+ return sum(v*v for v in c.values())/(a@a)
+def band(L,a,mask,S,K):
+ d=L[:,None]-L[None,:]
+ m=np.exp(-.5*(S*d)**2)*np.cos(K*d)*a[:,None]*a[None,:]
+ return m.sum()/(a@a),m[mask].sum()/(a@a)
+ws=list(words(13));hom=[(len(w)-sum(w),sum(w)) for w in ws]
+h=np.array(hom);mask=np.all(h[:,None,:]==h[None,:,:],axis=2)
+T=[];G=[]
+for p in [((2,1,1,1),(2,-1,-1,1)),rat(F(5,2),F(4,5)),rat(F(8,3),F(3,4)),rat(F(13,5),F(5,8))]:
+ ts=traces(ws,p);assert min(ts)>2
+ L=2*np.arccosh(np.array(ts,dtype=float)/2);a=L/(2*np.sinh(L/2))
+ T.append(ts);G.append((L,a))
+ print(len(set(ts)),pairs(ts),pairs(zip(ts,hom)),power(ts,a),power(zip(ts,hom),a))
+ print([band(L,a,mask,S,3*S) for S in [10,100,1000,10000]])
+both=pairs(zip(T[0],hom)); surviving=pairs(zip(T[0],hom,*T[1:]))
+assert (both,surviving)==(559,495)
+rev=lambda z:min(z[::-1][j:]+z[::-1][:j] for j in range(len(z)))
+assert sum(rev(z)!=z for z in ws)//2==494
+L,a=G[0];rng=np.random.default_rng(20261202)
+null=[power(zip(T[0],[hom[i] for i in rng.permutation(len(ws))]),a) for _ in range(20)]
+print('shuffle',min(null),np.mean(null),max(null))
+ix=np.argsort(L,kind='stable'); ranks=np.empty(len(L));ranks[ix]=np.linspace(0,1,len(L))
+for p in [.5,1,2]:print('power',p,band(L.min()+(L.max()-L.min())*ranks**p,a,mask,1000,3000))
+l,a0=L[:30],a[:30];hh=h[:30];S=4.;K=12.;x,w=np.polynomial.hermite.hermgauss(160)
+th=2*np.pi*np.arange(14)/14
+phase=np.exp(1j*(hh[:,0,None,None]*th[None,:,None]+hh[:,1,None,None]*th[None,None,:])).reshape(len(l),-1)
+z=np.exp(1j*(K+np.sqrt(2)*S*x[:,None])*l[None,:])*a0
+integ=np.sum(w*np.mean(abs(z@phase)**2,axis=1))/np.sqrt(np.pi)/(a0@a0)
+exact=band(l,a0,np.all(hh[:,None,:]==hh[None,:,:],axis=2),S,K)[1]
+assert abs(integ-exact)<1e-8
+import sympy as s
+l,b,c,d,e=s.symbols('l b c d e');A=s.diag(l,1/l);B=s.Matrix([[b,c],[d,e]])
+ts=[]
+for word in ['AABABBAABBAB','AABABBABAABB']:
+ M=s.eye(2)
+ for x in word:M=(M*(A if x=='A' else B)).applyfunc(s.expand)
+ ts.append(s.expand(s.trace(M)))
+assert s.expand(ts[0]-ts[1])==0
+~~~
+
+Physical conclusion: independently controlled static gauge holonomy can distinguish length degeneracy across homology from surviving within-sector coherence. The arithmetic comparison geometry enhances ungauged power, but most of that enhancement is removed by flat gauge averaging and much residual equality has structural origins; the gauge-averaged arithmetic signal is not unique among finite detector nulls. No autonomous selection of arithmetic moduli. P1 OPEN; CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite marked-sum identities and exact finite comparison. The full spectral observable must be derived before claiming this as a native wave measurement.
+
+### Manager review and next distinct assignments
+
+Latest main blobs: MANUSCRIPT 886ca749, OBLIGATIONS 3d43347e, EXPOSITION edaf374c, PRIME_GEOMETRY d2c32b5a, CRITICAL_THRESHOLD 2f073a2d, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM 4a64b251, SPIRAL_INTERACTIONS 8fe46437, LOG_TIME 161a7293, ZERO_EXCLUSION 69ed0ab2, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 03cd9971, AUDIT e667c91f. Separate notes not exhaustively fetched. Independent scoped audit: P-G24 charge-rate identity follows by pairing i,j, cross product d cross Jd=|d|²; scale covariance follows degree -1 velocity. Neutral-dipole product follows exact conserved interaction energy plus vanishing signed cross term, not prime factorization. Positive charge assumption not valid for all fluid states. P-Z24 energy normalization checked by one oscillator E=|force transform|²/2 and two directions; q=2x/sqrt(tau) gives the two stated limiting factors 1/pi given threshold overlaps 4 and q², and the given decay bound suffices for dominated convergence. Overlap derivation and numerical receipts not independently rerun. C31 pairwise exchange torque cancels, axial flow commutes with internal H by simultaneous rotational covariance; bound uses 2|s_z u|<=1. Global harmonics are not independent modes. PA24 finite-amplitude upper bound accepted in scope: conformal coordinate reduces gradient energy, trial f with f'=0 at center and f=1 at boundary has integral f'^2+q²f² = q tanh(qT) per half by boundary identity; potential <=lambda times finite collar area/4 under stated convention. Hence no divergent rigid winding barrier for finite amplitude penalty, conditional on trial admissibility and collar boundary data. No BVP uniqueness or full surface claim. Prior P-M24 remains valid in fixed modulus scope. PCT24 exact chain-rule partition accepted; phase conjugation plus spatial reversal reverses instantaneous flux, not finite-time ensemble expectation for prepared evolution. No independent specialist numeric rerun. P-I23/24/25 and other separate notes pending full audit; integration may continue its explicitly distinct aperture measurement lane.
+
+| Specialist | Next distinct task (ownership unchanged) |
+|---|---|
+| Integration | Complete unbiased tagged-class count cost and false-positive background analysis; distinguish full-trace contamination from pair aperture cost, no aggregate gauge interference duplicate. |
+| Synthesis | Retire generic reversible reservoir return as arithmetic selector; distill actual discriminators into concise exposition, then test only an autonomous nonlinear reservoir with independently calibrated shell flux and return-time measurement. |
+| Prime Geometry | P-G24 scoped identity accepted; finite sound speed and radiation correction to nonradial dipole product, with true total energy budget and compressibility control. |
+| Critical Threshold | PCT24 partition accepted; forced/damped scale-separated flux test with independent source work/sink heat; stop before log modulation if no plateau. |
+| Cone Energy | Observable rotor transfer frequencies with fixed excess energy and inertia controls; no more stationary gap scans or spin global rotation harmonics. |
+| Arithmetic Spectrum | Toda collision route retired as selector. Distinct many-pulse local-chain transport only if a physical frequency density distinct from Lax invariants is defined and energy/stretch conservation checked. |
+| Spiral Interactions | Dynamically generated scale coordinate with measured local scale transport, not compact angular labels or imposed geometric frequency grid. |
+| Logarithmic Time | Local charge versus visibility under changed spatial dimensionality/overlap duration; independently audit L31, no imposed clock. |
+| Zero Exclusion | P-Z24 scoped rounding accepted; retire universal edge exponent. Test autonomous wall-mode/radiation backreaction only if source-work budget and weak-pulse comparison explicit. |
+| Scattering | Compact load phase-referenced port response with measured overlap; no manager global orbit coherence or thermal trace. |
+| URT Spirals | Reciprocal nonlocal optical radius and relative rotation with local/repulsive controls, not prescribed pitch. |
+| Spiral Computation | Autonomous broadband branch mixing at fixed invariants; stop two-mode tuning and static dispersion scans. |
+| Exact Certification | C31 global rotation identity accepted; investigate intrinsic discrete scaling only with independent transition weights and actual noncompact dynamics; check prior inverse-square obstruction first. |
+| Independent Audit | Audit M25 word primitivity, structural trace degeneracies, holonomy averaging and finite marked versus full wave trace limitations; verify PA24 bound and distinguish stationary BVP evidence. |
+
+RESUME HERE: P-M25 separates arithmetic comparison-point enhancement from structural degeneracy and ordinary near-length crowding, but marked path selection is not yet an independently realized wave observable. Next manager experiment: derive a genuine homology-resolved spectral trace observable from a positive-energy hyperbolic wave operator including unmarked primitive classes, repetitions and cusp subtraction, then test finite spectral/time resolution against nonarithmetic matched metrics. If full observable is inaccessible, use explicitly realizable wave network with independently calibrated path weights rather than presenting a selected ray sum as native. No duplicate of pair aperture or compact port lanes. P1 OPEN; no substantial discovery notification; previous evidence, protected workflows, gates and schedules unchanged.
