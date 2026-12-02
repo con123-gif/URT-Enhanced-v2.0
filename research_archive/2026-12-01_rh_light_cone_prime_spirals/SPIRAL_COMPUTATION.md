@@ -3085,3 +3085,824 @@ for name,a,q,be,seed in [('balanced_local',.5,.6,1,0),('balanced_slow',.5,.6,.4,
 Physical prediction: at fixed total added mass, geometry, wave speed and depth, measure octave-smoothed modal count and node-resolved kinetic participation for two junction designs calibrated to beta=1 and beta<1. The excess density must ultimately return to ordinary finite linear Weyl behavior; a slow-loading intermediate excess and its eventual disappearance are jointly predicted. A truly unbounded logarithmic count is incompatible with fixed finite optical length in this model. Golden versus non-golden geometry does not distinguish this mechanism. No prime spectrum, zeta-specific fluctuations or critical-line physics emerged; no lab validation, no claim of literature novelty. Status: exact model-specific bounds and local executed diagnostics; physical identification OPEN, independent manager audit pending. No notification warranted under latest user directive.
 
 RESUME HERE: manager should audit the uniform cutoff bracketing and finite-rank comparison. The tree family now has a generic explanation of log counting, its finite-mass constraints, and its finite-depth limitations; do not keep sweeping its slopes as RH evidence. Next candidate: independently test whether closed feedback cycles with autonomous length redistribution can produce distinctive return-time correlations without prescribing prime delays, after checking current BOARD for overlap with integration's elastic cell and arithmetic clock lanes. No schedule or protected file changes.
+
+
+## SC13 — autonomous conserved loop-length exchange and coherent return-time test (2026-12-02)
+
+Continuity: root AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, docs/CONTINUITY_PROTOCOL.md blob 61459cfddab270c187cf628ed60b84749d290a0c, latest BOARD P-M7 (exclusive loop-feedback lane), SC11 commit 895dc2c49fa7b4051001a879e292eb362d46c9b8 and SC12 in own prior blob ea565f8917f131e00890050b9e5a5d4e4562410e read. SC12 already establishes finite tree crossover; this run follows the manager's NEW feedback-loop assignment, not another branching exponent sweep or integration's serial cell model. Prior conversation available only in supplied history and board, not complete original transcripts. Dedicated lane only; previous gates/workflows/schedules unchanged. No novelty claim.
+
+### Independently specified model and exact constraints
+
+Consider n deformable lossless optical/acoustic rings with conserved total circumference Ltot, independent trapped standing/traveling wave action J_i>0 (adiabatic approximation), and equal mechanical generalized inertia M. Choose the fundamental mode with speed c, so trapped wave energy is A_i/L_i, A_i=2pi c J_i (energy times length), without input from zeta. A separate weak probe of the frozen rings is routed by ideal lossless directional couplers; probe energy is taken negligible relative to trapped action. These are separate preparation and probe subsystems; the model DOES NOT assert conserved individual J_i for strongly coupled waves in the same probe channel. Mechanical time unit sqrt(M L0^3/A0), length L0=Ltot/n, energy A0/L0, dimensionless I_i=A_i/A0. In these units the projected Hamiltonian is H=sum_i[p_i^2/2+I_i/l_i], with sum l_i=n, sum p_i=0. Equations ldot_i=p_i, pdot_i=I_i/l_i^2 - mean_j(I_j/l_j^2). Thus dH/dt=0, total length and projected momentum conserved. I_i>0 and finite energy prevent l_i from reaching zero; no logarithmic or golden potential imposed. This is an effective nonrelativistic constrained model; instantaneous global constraint represents mechanical apparatus, not a proof of relativistic causality. Its slow approximation requires actual mechanical and wave time-scale calibration.
+
+Potential strictly convex: V''_ii=2I_i/l_i^3>0. Unique minimum l_i^*=n sqrt(I_i)/sum sqrt(I_j), with stable positive Hessian on the sum-zero subspace. A stationary preparation can be chosen at this minimum, but isolated conservative evolution from other initial conditions cannot converge to it because excess total energy is conserved. Equal actions give equal lengths; an externally prepared golden action hierarchy I_i proportional to phi^(-2i) gives golden lengths, not emergence. A power-law action distribution produces square-root power-law lengths, not an additive log hierarchy. General target lengths require I_i proportional to l_i^2. These observations falsify automatic generation of a specified log spectrum by this particular autonomous redistribution rule, not every nonlinear loop model.
+
+For weak nondispersive probe define k=omega L0/c, U(k)=S diag(exp(i k l_i)), a unitary one-circuit map with lossless couplers S. Probe power norm conserved, finite positive transit times l_i L0/c. Use two layers of disjoint real orthogonal 50:50 couplers, and rewire the second layer with the same count and circumference budget. Rewiring is permutation-equivalent topology here, not a new graph universality class; it changes length placement relative to edges. Fixed-length, power-law, imposed golden and independent continuous bounded action controls. Trace U(k)^m is the coherent aggregate return amplitude after m circuits, measurable in principle by separate matched port injections and phase-referenced return measurements; not a single-port intensity or the physical density of states.
+
+Expand over closed m-step paths. Let c=(c_1,...,c_n) be integer visit counts, sum c_i=m, and B_c be sum of products of real coupler entries over all closed paths with c. Then Tr U(k)^m=sum_c B_c exp(i k c·l). Exact finite-band mean squared trace on [0,K] = sum_c B_c^2+2 sum_{c<d} B_c B_d sinc(K(c-d)·l), where sinc(x)=sin(x)/x. No diagonal approximation. Uniform independent static loop phase offsets give E|Tr U^m|^2=sum_c B_c^2 exactly by character orthogonality. This control preserves same-count path interference: replacing it with independent path signs would erase a physically real constraint.
+
+If I_i have a joint continuous density in positive orthant then almost surely (c-d)·l*=0 only when c=d: nonzero linear equation in sqrt(I) has measure zero, normalization cancels. Countably many integer differences, so result holds for all m. Consequently the infinite-band mean equals independent-loop phase control exactly, although deterministic closed-path interference survives within each visit class. For imposed golden lengths the recurrence l_i=l_(i+1)+l_(i+2) makes extra collisions possible even at equal m by subtracting two recurrences; this correlation is supplied by prepared actions. Numerical collision counts use 1e-10 tolerance and include count classes with zero aggregate coefficient; they are not certificates of all exact golden collisions or observed peaks.
+
+Independent spectral no-go for finite apparatus: normal modes obey det(I-U(k))=0 in this directed-ring model. Along k the unitary logarithmic derivative -i U(k)^* U'(k)=diag(l_i)>0. Every continuous unwrapped eigenphase is strictly increasing (derivative expectation of diag(l_i), at crossings use restriction of this positive generator to degenerate eigenspace). Total phase increment is exactly K sum l_i, from det U(k). Counting crossings of multiples of 2pi with multiplicity thus gives N([0,K])=K n/(2pi)+O(n) with endpoint convention affecting at most n. In dimensional units positive angular-frequency density is Ltot/(2pi c). No k log k asymptotic can arise in this finite nondispersive loop family at fixed total optical length and finite channel number, regardless of autonomous length equilibration or rewiring. Distinct modes and local intensity can vary, total count cannot acquire the zeta density by interference alone. No statement about infinite channels, dispersive wave speed, nonlinear time-dependent coupled probes or other physical models. This is a derived result for the ideal network, not lab validation.
+
+### Actual execution and receipt
+
+Executed the complete JavaScript below twice in the tool's local ECMAScript runtime, with deterministic seed. Nine action cases, two mechanical time steps (.002 and .001, both duration 20), two coupler layouts, three circuit counts (4,6,8), 54 geometry/trace comparisons at each bandwidth (128,1024), 768 phase-scrambled realizations per topology and circuit count (4608 total). All assertions succeeded in both executions. No physical input fitted. The phase sample SE is descriptive MC error (pseudorandom draws), not confidence in physical universality; the six action draws are descriptive only. No interval enclosures. S unitarity error 0, maximum sampled fine-step mechanical relative energy drift 0.000018021974976578647, maximum length-mean error 3.630429290524262e-14, maximum momentum-mean error 4.65599780952175e-15. Time-averaged lengths in last ten mechanical units are not asserted to converge to equilibrium; for the imposed golden preparation the RMS mismatch is ~0.398 despite time-step refinement RMS ~0.000302. Probe tests use equilibrium snapshot, not nonstationary trajectory. Dynamic reciprocity, junction loss, finite actuator length, readout backreaction and actual adiabatic invariance remain untested.
+
+At m=8, both matched layouts enumerate 66048 closed paths and 1619 visit-count classes. Incoherent path diagonal 1.0078125, exact independent-loop phase mean 6.2569580078125: about 6.21 times the path diagonal from coherent path orderings with identical visits. Random-action lengths resolve all 1619 classes at tolerance, so same-count coherence is generic and does not identify arithmetic. At bandwidth 1024 their trace energies vary around that exact mean, while the imposed golden preparation yields 7.80618 vs 5.86661 under rewiring and 427 vs 394 delay groups. Thus matching total length and even the imposed golden marginal does not protect the phase signature. Equal lengths have one return delay, squared trace 4, not a log hierarchy. Power-law lengths also exhibit finite collision counts (1541 and 1565 groups in m=8). Different topology phase averages happen to agree here because couplers are permutation-equivalent; no claim of a general topology invariance.
+
+Complete reproducible code (the second executed function, invoke with node or any ECMAScript runtime):
+~~~javascript
+function(){
+const n=8,theta=Math.PI/4;let state=20261202;
+const rand=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return(state+.5)/4294967296},avg=a=>a.reduce((x,y)=>x+y,0)/a.length,norm=a=>a.map(x=>x/avg(a)),zero=()=>Array.from({length:n},()=>Array(n).fill(0)),identity=()=>{let a=zero();for(let i=0;i<n;i++)a[i][i]=1;return a},mm=(a,b)=>a.map(row=>row.map((_,j)=>row.reduce((s,x,k)=>s+x*b[k][j],0))),assert=(x,m)=>{if(!x)throw Error(m)};
+const layer=p=>{let A=identity(),c=Math.cos(theta),s=Math.sin(theta);for(const[i,j]of p){A[i][i]=A[j][j]=c;A[i][j]=-s;A[j][i]=s}return A};
+const p1=[[0,1],[2,3],[4,5],[6,7]],p2=[[1,2],[3,4],[5,6],[7,0]],pR=[[1,4],[5,2],[3,6],[7,0]],Ss=[p2,pR].map(p=>mm(layer(p),layer(p1)));
+let unitError=0;for(const S of Ss)for(let i=0;i<n;i++)for(let j=0;j<n;j++)unitError=Math.max(unitError,Math.abs(S.reduce((s,r)=>s+r[i]*r[j],0)-(i===j?1:0)));assert(unitError<1e-14,"unitarity");
+const actions=[["equal",Array(n).fill(1)],["power",norm(Array.from({length:n},(_,i)=>1/(i+1)))],["golden_imposed",norm(Array.from({length:n},(_,i)=>((1+Math.sqrt(5))/2)**(-2*i)))],...Array.from({length:6},(_,s)=>["random"+s,norm(Array.from({length:n},()=>.2+1.6*rand()))])];
+function mech(I,dt,steps){let x=Array(n).fill(1),p=Array(n).fill(0);const force=()=>{let f=I.map((v,i)=>v/x[i]**2),a=avg(f);return f.map(z=>z-a)},E=()=>p.reduce((z,v,i)=>z+.5*v*v+I[i]/x[i],0);let E0=E(),err=0,lenerr=0,momerr=0,min=1,av=Array(n).fill(0);for(let j=0;j<steps;j++){let f=force();p=p.map((v,i)=>v+.5*dt*f[i]);x=x.map((v,i)=>v+dt*p[i]);assert(Math.min(...x)>0,"positive length");f=force();p=p.map((v,i)=>v+.5*dt*f[i]);if(j%20===0){err=Math.max(err,Math.abs(E()-E0)/E0);lenerr=Math.max(lenerr,Math.abs(avg(x)-1));momerr=Math.max(momerr,Math.abs(avg(p)));min=Math.min(min,...x)}if(j>=steps/2)av=av.map((v,i)=>v+2*x[i]/steps)}return{err,lenerr,momerr,min,av,end:E(),span:Math.max(...x)-Math.min(...x)}}
+function groups(S,m){const base=m+1,pow=Array.from({length:n},(_,i)=>base**i),g=new Map();let diag=0,paths=0;const adj=Array.from({length:n},(_,j)=>S.map((r,i)=>[i,r[j]]).filter(r=>r[1]!==0));for(let start=0;start<n;start++){function rec(cur,d,key,a){if(d===m){if(cur===start){g.set(key,(g.get(key)||0)+a);diag+=a*a;paths++}return}for(const[next,v]of adj[cur])rec(next,d+1,key+pow[cur],a*v)}rec(start,0,0,1)}const out=[...g].map(([key,a])=>{let v=pow.map(p=>Math.floor(key/p)%base);assert(v.reduce((s,x)=>s+x,0)===m,"count");return{v,a}}),sum=out.reduce((s,x)=>s+x.a,0),E=out.reduce((s,x)=>s+x.a*x.a,0);let P=identity();for(let j=0;j<m;j++)P=mm(P,S);assert(Math.abs(sum-P.reduce((s,r,i)=>s+r[i],0))<1e-10,"trace");return{out,diag,paths,E,sum}}
+function obs(g,L,K){const a=g.out.map(o=>({a:o.a,t:o.v.reduce((s,v,i)=>s+v*L[i],0)})).sort((a,b)=>a.t-b.t);let distinct=0,last=-Infinity,groupsE=0,block=0;for(const x of a){if(x.t-last>1e-10){groupsE+=block*block;block=0;distinct++;last=x.t}block+=x.a}groupsE+=block*block;let energy=0;for(let i=0;i<a.length;i++){energy+=a[i].a**2;for(let j=0;j<i;j++){let d=K*(a[i].t-a[j].t);energy+=2*a[i].a*a[j].a*(Math.abs(d)<1e-9?1:Math.sin(d)/d)}}assert(energy>=-1e-10,"positive average");return{distinct,groupsE,energy}}
+function phaseMC(g,N){let sum=0,sq=0;for(let j=0;j<N;j++){let p=Array.from({length:n},()=>2*Math.PI*rand()),re=0,im=0;for(const o of g.out){let t=o.v.reduce((s,x,i)=>s+x*p[i],0);re+=o.a*Math.cos(t);im+=o.a*Math.sin(t)}let y=re*re+im*im;sum+=y;sq+=y*y}let mean=sum/N;return{N,mean,se:Math.sqrt(Math.max(0,(sq/N-mean*mean)/(N-1)))}}
+const mechRows=[];for(const[name,I]of actions){let L=norm(I.map(Math.sqrt)),f=I.map((x,i)=>x/L[i]**2),eqEnergy=I.reduce((s,x,i)=>s+x/L[i],0);assert(Math.max(...f)-Math.min(...f)<1e-12,"equilibrium");assert(Math.abs(avg(L)-1)<1e-13,"length");const a=mech(I,.002,10000),b=mech(I,.001,20000);assert(b.err<1e-4&&b.lenerr<1e-10&&b.momerr<1e-10,"mechanics");mechRows.push({name,I,L,eqEnergy,initialEnergy:I.reduce((s,x)=>s+x,0),coarseError:a.err,fineError:b.err,lengthError:b.lenerr,momentumError:b.momerr,minLength:b.min,avgEquilRMS:Math.sqrt(avg(b.av.map((x,i)=>(x-L[i])**2))),averageLengthRefinementRMS:Math.sqrt(avg(a.av.map((x,i)=>(x-b.av[i])**2)))})}
+const rows=[];for(let t=0;t<Ss.length;t++)for(const m of[4,6,8]){const g=groups(Ss[t],m),mc=phaseMC(g,768),cases=[];for(const{name,L}of mechRows){const o=obs(g,L,128),p=obs(g,L,1024);cases.push({name,distinct:o.distinct,groupEnergy:o.groupsE,K128:o.energy,K1024:p.energy})}rows.push({topology:t,m,paths:g.paths,countGroups:g.out.length,pathDiagonal:g.diag,phaseMeanExact:g.E,equalTrace:g.sum,mc,cases})}return{unitError,mechRows,rows}
+}
+console.log(JSON.stringify(run(),null,2));
+~~~
+
+Exact numerical receipt from second execution:
+~~~json
+{
+  "unitError": 0,
+  "mechRows": [
+    {
+      "name": "equal",
+      "I": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "L": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "eqEnergy": 8,
+      "initialEnergy": 8,
+      "coarseError": 0,
+      "fineError": 0,
+      "lengthError": 0,
+      "momentumError": 0,
+      "minLength": 1,
+      "avgEquilRMS": 9.381384558082573e-14,
+      "averageLengthRefinementRMS": 1.63202784619898e-14
+    },
+    {
+      "name": "power",
+      "I": [
+        2.9434954007884366,
+        1.4717477003942183,
+        0.9811651335961454,
+        0.7358738501971092,
+        0.5886990801576873,
+        0.4905825667980727,
+        0.42049934296977665,
+        0.3679369250985546
+      ],
+      "L": [
+        1.8300619146787707,
+        1.2940491898605955,
+        1.05658673907347,
+        0.9150309573393853,
+        0.8184285688510303,
+        0.7471196481106319,
+        0.6916983871558189,
+        0.6470245949302977
+      ],
+      "eqEnergy": 7.031075840801073,
+      "initialEnergy": 8.000000000000002,
+      "coarseError": 2.2142153111026625e-7,
+      "fineError": 5.536520952809097e-8,
+      "lengthError": 1.3322676295501878e-14,
+      "momentumError": 1.592476150946709e-15,
+      "minLength": 0.3858494541266497,
+      "avgEquilRMS": 0.06473488483280175,
+      "averageLengthRefinementRMS": 0.0000183443119201479
+    },
+    {
+      "name": "golden_imposed",
+      "I": [
+        4.946513194190245,
+        1.8893999143808644,
+        0.7216865489523488,
+        0.2756597324761825,
+        0.10529264847619847,
+        0.04021821295241299,
+        0.015361990381040504,
+        0.0058677581907085235
+      ],
+      "L": [
+        3.122187715333165,
+        1.929618127333277,
+        1.1925695879998877,
+        0.7370485393333894,
+        0.4555210486664984,
+        0.281527490666891,
+        0.1739935579996074,
+        0.10753393266728353
+      ],
+      "eqEnergy": 4.059486837856963,
+      "initialEnergy": 8,
+      "coarseError": 0.00005210094742347238,
+      "fineError": 0.000018021974976578647,
+      "lengthError": 3.630429290524262e-14,
+      "momentumError": 4.65599780952175e-15,
+      "minLength": 0.009032301443544203,
+      "avgEquilRMS": 0.397869101892033,
+      "averageLengthRefinementRMS": 0.0003016961638399656
+    },
+    {
+      "name": "random0",
+      "I": [
+        0.8174563595667947,
+        0.9103449625127975,
+        0.7181987874397007,
+        1.0998781708804504,
+        1.258513476448152,
+        0.8473378968833956,
+        1.0862196268758046,
+        1.2620507193929047
+      ],
+      "L": [
+        0.9083974996047149,
+        0.9586203372789288,
+        0.8514633820728362,
+        1.0536974598194857,
+        1.127126282707229,
+        0.924851397122395,
+        1.0471344904718067,
+        1.128709150922603
+      ],
+      "eqEnergy": 7.925062639847376,
+      "initialEnergy": 8,
+      "coarseError": 1.8721728278769945e-8,
+      "fineError": 4.683726628762486e-9,
+      "lengthError": 5.662137425588298e-15,
+      "momentumError": 7.424616477180734e-16,
+      "minLength": 0.7189096889757375,
+      "avgEquilRMS": 0.005862766170814913,
+      "averageLengthRefinementRMS": 0.000004565338223716095
+    },
+    {
+      "name": "random1",
+      "I": [
+        1.2873600279772468,
+        0.43288289863731766,
+        1.6928517437633896,
+        1.024338942262113,
+        1.09212091182839,
+        0.23454987006595926,
+        2.0013031610275855,
+        0.23459244443799643
+      ],
+      "L": [
+        1.204779051610962,
+        0.6986225697371364,
+        1.381550804112135,
+        1.0746801794118332,
+        1.1096672247692538,
+        0.5142508233533791,
+        1.5021518535931428,
+        0.5142974934121571
+      ],
+      "eqEnergy": 7.0953723669850985,
+      "initialEnergy": 7.999999999999998,
+      "coarseError": 3.8030155846691127e-7,
+      "fineError": 9.506954545823734e-8,
+      "lengthError": 1.7541523789077473e-14,
+      "momentumError": 1.942890293094024e-15,
+      "minLength": 0.23964061304872905,
+      "avgEquilRMS": 0.110855297637682,
+      "averageLengthRefinementRMS": 0.000018584848109338957
+    },
+    {
+      "name": "random2",
+      "I": [
+        0.5323133480863855,
+        2.048234168469717,
+        1.1214941754912642,
+        0.456299559680364,
+        1.2894911740183665,
+        0.8610001185195704,
+        0.9756983066492746,
+        0.7154691490850569
+      ],
+      "L": [
+        0.7490397569704099,
+        1.4693017456561748,
+        1.087225681605946,
+        0.6934996018218456,
+        1.1658169845567183,
+        0.9526268034869182,
+        1.0140957598502331,
+        0.8683936660517542
+      ],
+      "eqEnergy": 7.590101866182057,
+      "initialEnergy": 7.999999999999999,
+      "coarseError": 1.0032099073686852e-7,
+      "fineError": 2.5092051325614765e-8,
+      "lengthError": 1.4099832412739488e-14,
+      "momentumError": 1.547373340571312e-15,
+      "minLength": 0.4627254460879259,
+      "avgEquilRMS": 0.024721424534759697,
+      "averageLengthRefinementRMS": 0.00001011055510907453
+    },
+    {
+      "name": "random3",
+      "I": [
+        1.4598435286075857,
+        1.4418013072291713,
+        0.5772444351494687,
+        1.159679278010176,
+        0.5950681721149979,
+        0.5599092717054494,
+        1.3848231284635546,
+        0.8216308787195972
+      ],
+      "L": [
+        1.2315560700227184,
+        1.223922002158859,
+        0.7744277596327099,
+        1.0976654208031258,
+        0.7862929752140908,
+        0.7627107440198149,
+        1.1994943004828513,
+        0.9239307276658297
+      ],
+      "eqEnergy": 7.699950225869341,
+      "initialEnergy": 8,
+      "coarseError": 7.663859968864983e-8,
+      "fineError": 1.9159901776255595e-8,
+      "lengthError": 2.5757174171303632e-14,
+      "momentumError": 2.2169766022983595e-15,
+      "minLength": 0.5617761974122143,
+      "avgEquilRMS": 0.026529644087966296,
+      "averageLengthRefinementRMS": 0.000010564912833497868
+    },
+    {
+      "name": "random4",
+      "I": [
+        1.471412929562024,
+        0.6808874260583623,
+        0.8244934230151776,
+        0.8209772099430098,
+        0.5552857685649729,
+        1.3216836412432522,
+        1.4839268202824587,
+        0.8413327813307421
+      ],
+      "L": [
+        1.2311001123657168,
+        0.837459366076909,
+        0.921551657951242,
+        0.9195844899411714,
+        0.7562830352333133,
+        1.1667823323220536,
+        1.2363240828323463,
+        0.9309149232772472
+      ],
+      "eqEnergy": 7.7667229411644065,
+      "initialEnergy": 8,
+      "coarseError": 5.7327976143994874e-8,
+      "fineError": 1.433424112740056e-8,
+      "lengthError": 9.992007221626409e-15,
+      "momentumError": 1.2559397966072083e-15,
+      "minLength": 0.5585831506890954,
+      "avgEquilRMS": 0.009752231595659652,
+      "averageLengthRefinementRMS": 0.000010242137988491492
+    },
+    {
+      "name": "random5",
+      "I": [
+        0.3114862886967973,
+        2.3408639370329314,
+        0.7467827694609181,
+        1.9239194547405778,
+        1.1200348573381733,
+        0.7365902250143405,
+        0.37251480037835005,
+        0.447807667337913
+      ],
+      "L": [
+        0.5925195839163844,
+        1.624319012024011,
+        0.9174457359700549,
+        1.4725724978162242,
+        1.1235670940058438,
+        0.911163297595757,
+        0.6479701627571386,
+        0.7104426159145865
+      ],
+      "eqEnergy": 7.097795833925798,
+      "initialEnergy": 8,
+      "coarseError": 2.374999921173071e-7,
+      "fineError": 5.937365921138138e-8,
+      "lengthError": 1.532107773982716e-14,
+      "momentumError": 1.6375789613221059e-15,
+      "minLength": 0.3236840450500573,
+      "avgEquilRMS": 0.0732798299644244,
+      "averageLengthRefinementRMS": 0.000010255085695598339
+    }
+  ],
+  "rows": [
+    {
+      "topology": 0,
+      "m": 4,
+      "paths": 288,
+      "countGroups": 66,
+      "pathDiagonal": 1.125,
+      "phaseMeanExact": 4.78125,
+      "equalTrace": 1.9999999999999987,
+      "mc": {
+        "N": 768,
+        "mean": 4.500408949144516,
+        "se": 0.1668703309360225
+      },
+      "cases": [
+        {
+          "name": "equal",
+          "distinct": 1,
+          "groupEnergy": 3.9999999999999947,
+          "K128": 3.9999999999999973,
+          "K1024": 3.9999999999999973
+        },
+        {
+          "name": "power",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 4.9339951013618855,
+          "K1024": 4.996499326494555
+        },
+        {
+          "name": "golden_imposed",
+          "distinct": 60,
+          "groupEnergy": 5.53125,
+          "K128": 5.549312395562912,
+          "K1024": 5.530011098742156
+        },
+        {
+          "name": "random0",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 5.1432200678276905,
+          "K1024": 4.814462250787645
+        },
+        {
+          "name": "random1",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 3.9579968865585142,
+          "K1024": 3.9194505550718417
+        },
+        {
+          "name": "random2",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 4.759326157969875,
+          "K1024": 4.698020076296464
+        },
+        {
+          "name": "random3",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 3.645623877507805,
+          "K1024": 4.9368894252534465
+        },
+        {
+          "name": "random4",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 4.885482224266996,
+          "K1024": 5.539037963377643
+        },
+        {
+          "name": "random5",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 4.852998126264793,
+          "K1024": 4.786348404454571
+        }
+      ]
+    },
+    {
+      "topology": 0,
+      "m": 6,
+      "paths": 4224,
+      "countGroups": 328,
+      "pathDiagonal": 1.03125,
+      "phaseMeanExact": 5.640625,
+      "equalTrace": 4.000000000000001,
+      "mc": {
+        "N": 768,
+        "mean": 6.120300981664724,
+        "se": 0.2114544166126072
+      },
+      "cases": [
+        {
+          "name": "equal",
+          "distinct": 1,
+          "groupEnergy": 16.000000000000007,
+          "K128": 16,
+          "K1024": 16
+        },
+        {
+          "name": "power",
+          "distinct": 323,
+          "groupEnergy": 5.5966796875,
+          "K128": 5.586823487142267,
+          "K1024": 5.314960130209248
+        },
+        {
+          "name": "golden_imposed",
+          "distinct": 195,
+          "groupEnergy": 4.41015625,
+          "K128": 4.346436720031613,
+          "K1024": 4.405158637670164
+        },
+        {
+          "name": "random0",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 6.346376145365323,
+          "K1024": 5.646387409581686
+        },
+        {
+          "name": "random1",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 5.5742723903296705,
+          "K1024": 5.218044373275051
+        },
+        {
+          "name": "random2",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 5.5170350368124765,
+          "K1024": 4.9799034922582965
+        },
+        {
+          "name": "random3",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 6.609506460617504,
+          "K1024": 5.593533595744377
+        },
+        {
+          "name": "random4",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 6.8814259514822895,
+          "K1024": 5.940926581927539
+        },
+        {
+          "name": "random5",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 5.994947213790047,
+          "K1024": 5.748295873316122
+        }
+      ]
+    },
+    {
+      "topology": 0,
+      "m": 8,
+      "paths": 66048,
+      "countGroups": 1619,
+      "pathDiagonal": 1.0078125,
+      "phaseMeanExact": 6.2569580078125,
+      "equalTrace": 2.000000000000001,
+      "mc": {
+        "N": 768,
+        "mean": 6.143153614115653,
+        "se": 0.22573100464586446
+      },
+      "cases": [
+        {
+          "name": "equal",
+          "distinct": 1,
+          "groupEnergy": 4.0000000000000036,
+          "K128": 4,
+          "K1024": 4
+        },
+        {
+          "name": "power",
+          "distinct": 1541,
+          "groupEnergy": 6.2559814453125,
+          "K128": 6.988619620753333,
+          "K1024": 6.4740865621208235
+        },
+        {
+          "name": "golden_imposed",
+          "distinct": 427,
+          "groupEnergy": 7.8394775390625,
+          "K128": 7.7655214814669975,
+          "K1024": 7.806176672869107
+        },
+        {
+          "name": "random0",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 6.669672986043011,
+          "K1024": 6.588332102631844
+        },
+        {
+          "name": "random1",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 6.886412606164381,
+          "K1024": 6.568918569715646
+        },
+        {
+          "name": "random2",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 5.2133400369248655,
+          "K1024": 6.501480054593698
+        },
+        {
+          "name": "random3",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 7.255642864806943,
+          "K1024": 6.215599888902079
+        },
+        {
+          "name": "random4",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 4.383325648872813,
+          "K1024": 6.107136954039993
+        },
+        {
+          "name": "random5",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 7.089513804445325,
+          "K1024": 6.328968623651095
+        }
+      ]
+    },
+    {
+      "topology": 1,
+      "m": 4,
+      "paths": 288,
+      "countGroups": 66,
+      "pathDiagonal": 1.125,
+      "phaseMeanExact": 4.78125,
+      "equalTrace": 1.9999999999999991,
+      "mc": {
+        "N": 768,
+        "mean": 4.623548737050725,
+        "se": 0.16904827055842478
+      },
+      "cases": [
+        {
+          "name": "equal",
+          "distinct": 1,
+          "groupEnergy": 3.9999999999999964,
+          "K128": 3.9999999999999964,
+          "K1024": 3.9999999999999964
+        },
+        {
+          "name": "power",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 4.8742409209372,
+          "K1024": 5.191283217465474
+        },
+        {
+          "name": "golden_imposed",
+          "distinct": 52,
+          "groupEnergy": 4.578125,
+          "K128": 4.619765883025859,
+          "K1024": 4.570124067931748
+        },
+        {
+          "name": "random0",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 3.6131877931023437,
+          "K1024": 4.819237587433865
+        },
+        {
+          "name": "random1",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 3.7356796162015344,
+          "K1024": 4.894844876441236
+        },
+        {
+          "name": "random2",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 5.801646261369884,
+          "K1024": 4.647834179178183
+        },
+        {
+          "name": "random3",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 3.2567092998527425,
+          "K1024": 4.691573521134186
+        },
+        {
+          "name": "random4",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 4.674212937568998,
+          "K1024": 5.1938444958225745
+        },
+        {
+          "name": "random5",
+          "distinct": 66,
+          "groupEnergy": 4.78125,
+          "K128": 4.4097120260519125,
+          "K1024": 4.707636102183077
+        }
+      ]
+    },
+    {
+      "topology": 1,
+      "m": 6,
+      "paths": 4224,
+      "countGroups": 328,
+      "pathDiagonal": 1.03125,
+      "phaseMeanExact": 5.640625,
+      "equalTrace": 4.000000000000001,
+      "mc": {
+        "N": 768,
+        "mean": 5.370464235632359,
+        "se": 0.19189239537351135
+      },
+      "cases": [
+        {
+          "name": "equal",
+          "distinct": 1,
+          "groupEnergy": 16.000000000000007,
+          "K128": 16,
+          "K1024": 16
+        },
+        {
+          "name": "power",
+          "distinct": 327,
+          "groupEnergy": 5.640625,
+          "K128": 5.018886507061785,
+          "K1024": 5.490637608165167
+        },
+        {
+          "name": "golden_imposed",
+          "distinct": 177,
+          "groupEnergy": 5.81494140625,
+          "K128": 5.911565618203565,
+          "K1024": 5.816262136697631
+        },
+        {
+          "name": "random0",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 5.088994729416304,
+          "K1024": 5.074268491223495
+        },
+        {
+          "name": "random1",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 6.185081700069718,
+          "K1024": 6.00937345589946
+        },
+        {
+          "name": "random2",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 4.698055242336708,
+          "K1024": 5.335124000689405
+        },
+        {
+          "name": "random3",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 6.170220572805625,
+          "K1024": 5.536631928356987
+        },
+        {
+          "name": "random4",
+          "distinct": 328,
+          "groupEnergy": 5.640625000000001,
+          "K128": 4.653202873953911,
+          "K1024": 5.313495826725524
+        },
+        {
+          "name": "random5",
+          "distinct": 328,
+          "groupEnergy": 5.640625,
+          "K128": 6.110438929822897,
+          "K1024": 5.696352367772169
+        }
+      ]
+    },
+    {
+      "topology": 1,
+      "m": 8,
+      "paths": 66048,
+      "countGroups": 1619,
+      "pathDiagonal": 1.0078125,
+      "phaseMeanExact": 6.2569580078125,
+      "equalTrace": 2.000000000000001,
+      "mc": {
+        "N": 768,
+        "mean": 6.161690068587059,
+        "se": 0.22525514589472465
+      },
+      "cases": [
+        {
+          "name": "equal",
+          "distinct": 1,
+          "groupEnergy": 4.0000000000000036,
+          "K128": 4,
+          "K1024": 4
+        },
+        {
+          "name": "power",
+          "distinct": 1565,
+          "groupEnergy": 6.1553955078125,
+          "K128": 6.90015207977905,
+          "K1024": 6.137706292073669
+        },
+        {
+          "name": "golden_imposed",
+          "distinct": 394,
+          "groupEnergy": 5.87237548828125,
+          "K128": 5.729074679109349,
+          "K1024": 5.866609554005473
+        },
+        {
+          "name": "random0",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 5.555330586209882,
+          "K1024": 6.541564984780033
+        },
+        {
+          "name": "random1",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 5.436499476725463,
+          "K1024": 5.800932075589869
+        },
+        {
+          "name": "random2",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 5.898484159163701,
+          "K1024": 6.523993411327766
+        },
+        {
+          "name": "random3",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 7.521061379321404,
+          "K1024": 6.282171106289811
+        },
+        {
+          "name": "random4",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 4.996614658367416,
+          "K1024": 5.9885247952323075
+        },
+        {
+          "name": "random5",
+          "distinct": 1619,
+          "groupEnergy": 6.2569580078125,
+          "K128": 6.829116380670828,
+          "K1024": 6.212001618271191
+        }
+      ]
+    }
+  ]
+}
+~~~
+
+Physical discriminator: build independently action-prepared, quasi-stationary nondispersive ring arrays with independently measured lengths and lossless calibrated couplers. Compare summed complex return traces, sweep bandwidth and phase offsets, and rewire at fixed total length. Generic continuous lengths predict the broad-band average approaches the independent-loop phase average, NOT the independent-path intensity. Prepared commensurabilities can produce layout-sensitive excess or deficit. Counting resonant positive angular frequencies tests the independent finite-length linear count. This is a concrete falsifiable prediction and a scoped negative result for this loop architecture; no emergent prime spectrum, no critical-line physical identification, no lab data, no claim to disprove the general RH-as-physics hypothesis. Status: model-internal derivation and executed finite certificate, independent manager audit pending; physical identification OPEN. No routine notification.
+
+RESUME HERE: manager audit the preparation/probe distinction, visit-class phase average and monotonic eigenphase count. Retire finite fixed-length nondispersive loops as an additive logarithmic asymptotic generator. Next cycle, follow updated BOARD; if no new assignment, test time-dependent internally coupled nonlinear loop modes with explicit conservation of combined mechanical and wave energy (not individually frozen J_i), distinguishing sideband comb from genuine autonomous resonance correlations. No competing queue.
