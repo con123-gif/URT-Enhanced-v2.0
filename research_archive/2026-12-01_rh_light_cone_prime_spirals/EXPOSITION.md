@@ -921,3 +921,83 @@ Coarse-grid err in same order: .142246573,.160127095,.0219057408,.00956893517,.1
 **Interpretation and manager handoff:** derivative coupling gives genuine local dynamical screening in this particular model (at s=4 fine grid, ~2.6-2.9% of frozen q-weighted residual remains, but total residual remains ~0.89 times q). Pair shape discrepancy decreases by ~92.7% relative to bare frozen baseline; homogeneous and linear nulls give exact shift covariance by construction, and random material also improves with response. Therefore this is generic strain relaxation, not arithmetic specificity. Near speed matching it worsens instead. The exact integral sum rule explains why locally suppressed residual does not mean global elimination. No independently generated logarithmic spectrum, prime law, zeta modes or empirical result; no RH inference. This partially escapes X10-X11's amplitude compensation obstruction by changing the interaction, not disproving it. Status: exact conditional model identities, independently unaudited; physical identification OPEN. No routine notification.
 
 RESUME HERE: manager may use this distinct compensator as a control on local vs global screening. Next test whether an autonomously propagating nonlinear packet can support a self-consistent comoving strain plus compensating radiation without a prescribed q; only retain it as a candidate generator if the independently measured normal mode spacing departs from generic acoustic or power-law controls. Avoid repeating speed sweeps or declaring generic screening a discovery. Preserve old research.
+
+
+## X13 — 2026-12-02: autonomous packet obstruction and outgoing strain energy
+
+Read AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager P-M7 BOARD 2100a17d0be461ab72791ab14ecd9a8feb80a28a, and X12 EXPOSITION a96f5b3795ff29078fdc7b8afc00312ea9c59ba2. Exclusive assignment: autonomous packet and radiative energy balance, not manager boundary mediation. All previous work retained. The prior conversation and X12 establish local screening but not global cancellation or arithmetic generation. No claim of external novelty.
+
+**Physical hypothesis:** the X12 positive-energy strain Hamiltonian might support stable freely travelling localized pulses, with a self-generated strain, rather than requiring an externally imposed moving source. Compare the autonomous continuum equations with the exactly driven internal field, Gaussian, smooth power-law and seeded random source shapes. No arithmetic quantities are inputs.
+
+**Exact conditional obstruction (homogeneous g>0, m>0, s>0):** write v=V(z), c=C(z), z=x-Ut, d=V'-mV, q=g d², r=s C'-q. Assume smooth real profiles, V,V',C' tending to zero at both infinities, finite energy; C itself may have unequal limiting values (so the obstruction is not just zero winding). The kinetic metric is the identity. The internal wave equation gives (s²-U²) C'=s q, after integrating once and using the zero-gradient far fields. For U²=s² the equation instead gives q'=0, hence q=0 and V=0. For U²!=s² put A=U²/(s²-U²); r=A q. The reduced travelling action density is L=U² V'²/2-d²/2+A g² d⁴/2. This substitution is legitimate because the eliminated cyclic C momentum dL_full/dC'=(U²-s²)C'+s q is zero. The autonomous profile equation has conserved first integral V' dL/dV'-L=0 (zero at infinity). At any nonzero extremum V'=0, d=-mV and the first integral forces A g² m² V²=1. Such an extremum exists for any nonzero continuous decaying V. For U²>s² or U=0 this equality is impossible. For 0<U²<s², the equality forces g r=1 at that extremum. The potential Hessian in (d,C') is
+
+H=[[1-2gr+4g²d²,-2sgd],[-2sgd,s²]], det H=s²(1-2gr).
+
+At the necessary extremum det H=-s², hence one negative principal squared characteristic speed. Lower-order m terms do not change this principal symbol. A smooth finite-energy travelling profile in the locally hyperbolic/convex constitutive regime therefore cannot exist at ANY U under these assumptions, even allowing unequal far-field C values. This does not establish nonexistence of all weak/dispersive/unstable waves, breathers, radiating approximate packets or models with other gradient terms. The linear g=0 control with m>0 also has no nontrivial smooth localized rigid travelling profile: (U²-1)V''+m²V=0, including U²=1. With m=0 that control admits ordinary arbitrary-profile waves at |U|=1; the m>0 premise matters. In an exactly nonconstant static material g(x), the simultaneous rigid profile assumption would additionally force q(z,t)=g(z+Ut)d(z)^2 independent of t: the internal equation fixes q_z independently of t and decay fixes the integration constant. Thus for U!=0 and all t on the full line any nonzero d requires globally constant g. This excludes rigid two-field profiles in the nonconstant material, not deforming or asymptotically travelling packets.
+
+**Independent driver/radiation control:** fix a translating smooth source q=f(x-Ut), zero initial c,c_t, |U|!=s. The internal equation c_tt-s²c_xx=-s q_x has an exact particular and two outgoing terms. With f_j=f(x-jt),
+
+r=A f_U - s f_s/[2(s-U)] - s f_{-s}/[2(s+U)],
+c_t=-Us f_U/(s²-U²)+s f_s/[2(s-U)]-s f_{-s}/[2(s+U)].
+
+The sum reproduces r(0)=-f and c_t(0)=0, and the spatial integral of c_x is zero. Thus a moving prescribed q necessarily emits two compensating wave packets; their squared-energy weights relative to Q2=integral f² are s²/[4(s-U)²], s²/[4(s+U)²]. The co-moving weight is (U²s²+U⁴)/[2(s²-U²)²]. On the line the energy E_int=(1/2) integral (c_t²+r²) tends to the sum of these three weights times Q2 as the translates separate (L² cross-correlations vanish). For compact support this is exact after separation. The driven internal energy obeys dE_int/dt=-integral r q_t: the energy is supplied by the driver, not created by screening. For nonzero Q2, the separated weights diverge as |U| approaches s, with nonuniform separation time. No assertion about divergence at finite time or spontaneous excitation. Measurable prediction: at fixed calibrated source norm, compare outgoing energy ratios [(s+U)/(s-U)]² and supplied work while varying U; repeat with source shape changes. Ordinary power-law and random shapes share the law; it is not a prime signature.
+
+**Executed local numerical experiment:** independent Fourier-space Verlet evolution of driven field, periodic length 80, time 12, s=1, source norm Q2=1, N=512 and 1024. Gaussian at U=.25,.5,.75,1.5 and tapered power/random controls at .5. Exact translated solution evaluated independently from source phases. No claim of unforced nonlinear evolution here: that case is excluded in the stated smooth hyperbolic rigid-profile class analytically. All 12 driven runs and six local Hessian controls completed, exit zero. Thresholds: relative L² residual and velocity errors and relative work imbalance <.002. Fine-grid results (E_int initial=.5):
+
+| U | shape | computed final E | exact finite-time E | separated energy on line | relative r error | relative work imbalance |
+|---:|---|---:|---:|---:|---:|---:|
+|.25|Gaussian|.642221196|.642222222|.642222222|2.04e-5|1.56e-6|
+|.5|Gaussian|1.388763313|1.388765479|1.388888889|1.95e-5|9.97e-7|
+|.75|Gaussian|5.745113684|5.745155673|6.377551020|1.88e-5|9.23e-7|
+|1.5|Gaussian|3.379634113|3.379629771|3.380000000|4.85e-6|4.33e-7|
+|.5|power|1.386093305|1.386099274|1.388888889|1.42e-4|2.80e-6|
+|.5|random|1.388713214|1.388718597|1.388888889|2.26e-4|2.51e-6|
+
+Coarse grid E in same order: .642218124,1.388756821,5.744987876,3.379647142,1.386075417,1.388697082. Max coarse residual error .000904, max velocity error .000803, max work imbalance 1.12e-5. Coarse-to-fine errors decrease approximately fourfold (dt changes with dx, not an independent time-only convergence test). At .75 the waves still overlap, so the exact finite-time and separated energies should not be conflated. Local Hessian test at d=1, s=1, g=.5,1,2 gives min eigenvalues .381966,.171573,.055728 for r=0 and -.618034,-.236068,-.062258 for r=1/g; determinants exactly +/-1 analytically, numerically within floating error. Separate actual-peak evaluations g=s=1, U=.25,.5,.75, d=1/sqrt(A) give min eigenvalues -.01666204,-.08276253,-.29370189. No continuum error enclosure, no CI, no laboratory identification.
+
+Reproduction (OPENBLAS_NUM_THREADS=1 python):
+~~~python
+import numpy as np
+def run(N,s,U,shape):
+    L=80.; x=(np.arange(N)-N//2)*L/N; dx=L/N
+    k=2*np.pi*np.fft.fftfreq(N,dx)
+    base=np.exp(-x*x/2)
+    if shape=='power': base=(1+x*x)**-2 * np.exp(-(x/12)**8)
+    elif shape=='random':
+        phase=np.random.default_rng(20261202).uniform(0,2*np.pi,4)
+        base*=np.exp(.25*sum(np.cos(j*x+phase[j-1]) for j in range(1,5)))
+    base/=np.sqrt(dx*np.sum(base**2)); Q=np.fft.fft(base); qnorm=dx*np.sum(base**2)
+    def source(t):return Q*np.exp(-1j*k*U*t)
+    def real(a):return np.fft.ifft(a).real
+    def norm(a):return dx*np.sum(a*a)
+    def energy(c,w,t):
+        r=real(s*1j*k*c-source(t)); return .5*(norm(real(w))+norm(r)),r
+    T=12.; steps=int(np.ceil(T/(.07*dx/max(s,abs(U)))));dt=T/steps
+    c=np.zeros(N,complex);w=c.copy(); q=source(0);acc=-s*1j*k*q
+    E0=.5*qnorm;work=0.;prev=-dx*np.dot(-base,real(-1j*k*U*q))
+    for j in range(steps):
+        w+=dt/2*acc;c+=dt*w;q=source((j+1)*dt);acc=-s*s*k*k*c-s*1j*k*q;w+=dt/2*acc
+        r=real(s*1j*k*c-q); power=-dx*np.dot(r,real(-1j*k*U*q));work+=dt*(prev+power)/2;prev=power
+    E,r=energy(c,w,T)
+    A=U*U/(s*s-U*U); B=-s/(2*(s-U)); C=-s/(2*(s+U))
+    qm=real(source(T)); qr=real(Q*np.exp(-1j*k*s*T));ql=real(Q*np.exp(1j*k*s*T))
+    rex=A*qm+B*qr+C*ql
+    wex= -U*s/(s*s-U*U)*qm + s/(2*(s-U))*qr -s/(2*(s+U))*ql
+    Eex=.5*(norm(wex)+norm(rex)); asym=(U*U*s*s+U**4)/(2*(s*s-U*U)**2)+B*B+C*C
+    err=np.sqrt(norm(r-rex)/norm(rex)); werr=np.sqrt(norm(real(w)-wex)/norm(wex)); balance=abs(E-E0-work)/Eex
+    assert err<.002 and werr<.002 and balance<.002,(err,werr,balance)
+    print(f'{N} {s} {U} {shape} E={E:.9f} exact={Eex:.9f} separate={asym:.9f} rerr={err:.3g} werr={werr:.3g} workerr={balance:.3g}')
+for N in [512,1024]:
+    for U in [.25,.5,.75,1.5]:run(N,1.,U,'gaussian')
+    for shape in ['power','random']:run(N,1.,.5,shape)
+for g in [.5,1,2]:
+    for r in [0.,1/g]:
+        s=1.;d=1.;H=np.array([[1-2*g*r+4*g*g*d*d,-2*s*g*d],[-2*s*g*d,s*s]])
+        ev=np.linalg.eigvalsh(H); assert (ev[0]<0)==(r>0)
+        print(f'Hessian g={g} r={r} min={ev[0]:.9f} max={ev[1]:.9f} det={np.linalg.det(H):.9f}')
+for U in [.25,.5,.75]:
+    A=U*U/(1-U*U);d=1/np.sqrt(A);H=np.array([[-1+4*d*d,-2*d],[-2*d,1]])
+    ev=np.linalg.eigvalsh(H); print(U,d,ev,np.sqrt(-ev[0]))
+~~~
+
+**Manager handoff:** retire smooth localized rigid travelling pulses as the X12 constitutive model's stable generator (m>0, positive g, local convexity, unforced, zero far-field gradients), subject to independent audit; retain only the generic externally driven radiation law and transient screening. No arithmetic specificity, no zeta-mode data, no RH inference. Physical identification OPEN. This is a model-specific obstruction, not universal falsification; no routine notification. RESUME HERE: if assigned a distinct follow-on, seek independently justified dispersive regularization or an alternative autonomous field with a demonstrably stable packet, then test its collision spectrum against matched nulls; do not repeat screening or source speed sweeps. Manager owns overall coordination and significance decisions.
