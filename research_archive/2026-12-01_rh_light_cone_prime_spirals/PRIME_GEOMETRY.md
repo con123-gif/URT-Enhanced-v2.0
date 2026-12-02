@@ -1561,3 +1561,110 @@ for name,pars in shapes.items():
 ~~~
 
 Conditional experimental discriminator: stabilize a flux bundle in a planar gauge material with independently measured energy, flux quantum and penetration/core scale; measure magnetic flux radius at fixed fraction and calibrated neutral wave channel resonances, compare materials or parameter changes with equal probe vacuum threshold. Test the exact energy/area inequality rather than fitting log radius; avoid confusing boundary pinning energy, probe backreaction, finite sample, splitting, dissipation and material-specific coupling with fundamental arithmetic. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for energy/geometry inequality and specified probe model; no RH evidence. Manager handoff: audit flux Cauchy bound, trial energy, virial and one probe matrix; separate topological charge from geometric volume. RESUME HERE: no further Euclidean flux-radius sweeps; consider curved metric only if distinct from manager's graph-volume work, or an independent scale-dependent physical coupling derived from reciprocal local dynamics. No schedule, board or protected edits.
+
+
+## P-G14 — 2026-12-02 UTC — exact hyperbolic flux composition, emergent logarithmic radius, and independent wave threshold
+
+P1 OPEN; physics first. Read AGENTS 8db0201d, continuity 61459cfd, leading RESEARCH_STATE a2ad7c67, BOARD 724c5791 (P-M14), and prior P-G13. Follow manager's curved-surface/equal-area control assignment, distinct from graph-volume and root spectroscopy. Older full transcripts not freshly recovered; no Cathedral or protected file edits. Prior literature: Witten's holomorphic vortex construction, Manton–Rink https://doi.org/10.1088/1751-8113/43/43/434024 (2010); Sutcliffe https://arxiv.org/abs/1204.0400 (2012) already studies exact large-flux hyperbolic magnetic bags. No claim of novelty for known vortex family or logarithmic bag radius. Use own derivation and probe test to discriminate arithmetic versus geometry.
+
+### Exact local field system and genuine multiplicative composition of solution maps
+
+In P-G13 normalization set the curvature radius equal to the independently specified Abelian Higgs core length ell, so spatial metric in dimensionless geodesic coordinates is dR²+sinh²(R)dtheta² (Gaussian curvature -1). The spacetime is ultrastatic with time scale ell/c_wave, not a dynamic gravitational metric. Static energy E/E0=integral[|D phi|²+B²/2+(1-|phi|²)²/2] dA; positive relativistic kinetic terms as in P-G13. With finite-energy vacuum boundary, magnetic flux Phi=2pi N, and the BPS bound E/E0>=2pi N for N>=0 is saturated by D_1 phi+i D_2 phi=0, B=1-|phi|². No prime input or fitted scales. This is the curvature -1 convention because our magnetic equation lacks the factor 1/2 of another common convention.
+
+For disk coordinate r=tanh(R/2), u=-log r, and k=N+1, choose the holomorphic map z->z^k. Its conformal dilation is
+f_k = k r^(k-1)(1-r²)/(1-r^(2k)) = k sinh(u)/sinh(k u).
+Set phi=f_k exp(i(k-1)theta), A=a_k dtheta, with
+a_k=k-1+coth(u)-k coth(k u).
+Indeed r dlog(f_k)/dr=-coth(u)+k coth(k u), so the first BPS equation holds. The curvature pullback identity (or direct differentiation) gives Delta_g log f_k=f_k²-1 off the origin; thus B=a'_k(R)/sinh R=1-f_k². Limits are a(0)=0, a(infinity)=k-1; total flux 2pi(k-1) and exact energy 2pi(k-1)E0. All integers k>=2 occur; k=1 is vacuum. Degree is a property of the solution map, not an oscillator eigenvalue.
+
+The composition of holomorphic maps yields EXACT multiplicative-degree composition:
+f_(ab)(u)=f_a(u) f_b(a u);
+B_(ab)(u)=B_a(u)+f_a(u)² B_b(a u).
+The chain rule supplies the conformal area factor f_a². Integrating the second term over the original disk gives a times the b-map flux by the degree-a covering (branch point of measure zero). Consequently N_(ab)=(a-1)+a(b-1); order interchange yields the same total field f_(ab), B_(ab). This is neither ordinary superposition of two vortices nor a demonstrated dynamical process composing configurations. It is a physical family of minimum-energy field solutions whose *maps* compose multiplicatively. This is more relevant to arithmetic than previous independent additive winding charges, but all local gauge-invariant equilibrium observables of the radial final solution and all probes specified solely by that solution are insensitive to how it was factorized: the final fields are the same, whether prepared from one map or several. There is no distinguished prime-only constituent mode or history variable in this sector. Factorization labels would have to be carried by additional independently observable degrees of freedom. No argument that nonradial solutions share this obstruction.
+
+### Radius law and physical energy bound
+
+As before Cauchy-Schwarz on a geodesic disk carrying q of the signed flux, with area 2pi(cosh R-1), gives E/E0>=pi q² N²/(cosh R-1). Since the exact energy is 2pi N, cosh R_q-1>=q² N/2. There is now an exact solution that realizes logarithmic radius, not merely the previous necessary bound. q=a_k/(k-1) is increasing from 0 to 1 because B>=0 (sinh(k u)>=k sinh u). Set v=k u. At fixed v>0, q -> 1+1/v-coth v as k->infty. The function decreases continuously from 1 to 0 in v, strictly since sinh(v)>v, so each fixed q in (0,1) determines unique v_q by coth(v_q)-1/v_q=1-q. Monotone inversion of the pointwise limit gives k u(R_q)->v_q. As R=2 atanh(exp(-u))=log coth(u/2)=log(2/u)+o(1), obtain
+R_q = log k + log(2/v_q)+o(1).
+This is a geometric, dimensionally normalized radius law, not a log energy law. Flux energy is linear in k-1. A front traveling at the calibrated local wave speed c_wave in the ultrastatic metric has radial null travel time ell R_q/c_wave, conditional on actual preparation/detection at that radius. For fixed integer b and a->infty, radius/time increments R_q(ab)-R_q(a)->log b, but this holds for *every* b, not specifically primes. No implication for RH or zeta-mode spacing.
+
+### Independent dynamical observable: curvature controls a universal half-scale frequency floor
+
+Add neutral real probe chi with positive reciprocal kinetic terms and potential chi² F(|phi|²)/2. F(y)=sum_(j=1..4) w_j y^j, nonnegative weights summing to one. The background chi=0 is exact; gauge/phi backreaction begins at second order in chi. Linear probe obeys chi_tt+L_k chi=0, L_k=-Delta_g+F(f_k²); conserved positive quadratic energy integral[(chi_t)²+|grad chi|²+F(f_k²)chi²]/2. Dimensionless omega=sqrt(lambda), physical omega=(c_wave/ell)sqrt(lambda). No assigned spectral labels. For any smooth compact supported psi on hyperbolic plane, integration by parts with unit radial field (small origin circle boundary vanishes) yields ||psi||² <= integral coth(R)|psi|² <=2||psi|| ||grad psi||, hence -Delta_g>=1/4. Since F>=0, all modes have lambda>=1/4, omega>=1/2. This is a curvature floor, not a zeta zero constraint. In the radial sector the substitution y=sqrt(sinh R) chi gives the ordinary half-line operator -d²/dR²+1/4-1/(4 sinh² R)+F(f_k²), with the regular-origin radial domain. Its potential tends to 5/4, so the continuum starts at lambda=5/4 (the usual half-line compact-tail perturbation argument). No identification of above-threshold finite-box states as bound modes.
+
+For each fixed radial mode index m, choose the first m Dirichlet sine modes supported in [1, (log k)/2], zero elsewhere, for sufficiently large k. On this interval f_k ->0 uniformly: u>=2 exp(-R)>=2/sqrt(k), and f_k increases with R (from derivative of log f); evaluation at R=(log k)/2 bounds it by O(sqrt(k) exp(-2 sqrt(k))). With L=(log k)/2-1, the min-max principle bounds the m-th eigenvalue from above by 1/4+(pi m/L)²+sup F, because the curvature correction is negative. Together with exact lower bound this gives fixed-m radial bound eigenvalues lambda_m ->1/4, with excess O_m((log k)^(-2)), eventually strictly below the continuum. Thus a nonzero frequency floor AND logarithmic radius emerge in one conservative continuum system, but the half-scale is fixed by spatial curvature. Changing curvature or restoring units changes the floor c_wave/(2 ell). No zeta phases, complex growth rates, RH zeros, or prime-specific structure are implied.
+
+Equal-area flat control: prescribe the same local probe mass profile as a function of cumulative area, using r_flat=2 sinh(R/2), hence pi r_flat²=2pi(cosh R-1). This preserves the enclosed area at each profile level, with identical potential coefficients and vacuum mass. It is an engineered neutral-probe profile, NOT asserted to solve the flat Abelian Higgs equations. The flat operator -Delta_flat+F has lower bound zero, essential threshold 1; fixed radial eigenvalues tend to zero by min-max on a flat disk of radius 2 sinh((log k)/4), where F goes uniformly to zero and the Dirichlet Laplacian eigenvalues scale as radius^-2. Thus the contrast cannot be explained by core area or local mass profile alone. Real spatial geometry controls the floor. This is distinct from the manager's tree finite-volume dark modes.
+
+### Executed experiment and controls
+
+Local container OPENBLAS_NUM_THREADS=1 python /tmp/pg14.py, exit 0. Exact analytic profiles, 11 k values (N=1,4,16,64,256,1024,4096,16384,10^6,10^9,10^12), flux-radius root and direct integral test at q=.9 for each. Five composition pairs on 200 log-spaced u samples each, max abs error 1.89e-15. 88 curved radial eigenproblems (11 k x 4 probe potentials x 2 resolutions) and 64 flat equal-area control eigenproblems (8 k x 4 x 2), 152 total. Curved FV uses exact cell mass integral sinh R dR and edge flux sinh R/h; flat mass r h. Outer homogeneous Dirichlet at R90+14 or flat equivalent R90 mapped to r plus 14. Regular central zero radial flux, symmetric mass-weighted matrix. Grid h<=.05/.025, worst coarse-fine absolute lambda difference 1.41e-4, lowest eigenvector residual <1e-7 asserted. Curved finite-grid floor tolerance scales h²; no continuum exactness claimed for finite difference. Fixed box buffer not independently extrapolated; near-continuum finite levels not identified as bound solely from numbers. Base F(y)=y, power F=y², two seeded random convex polynomial controls (seed 20261202) maintain vacuum mass and positivity, no prime labels. Representative fine-grid eigenvalues lambda (squared angular frequencies):
+| k | curved base first three | flat equal-area base first three |
+|---:|---|---|
+| 65 | .493180,1.175573,1.301548 | .082457,.380498,.718510 |
+| 257 | .412044,.915578,1.287236 | .027091,.134031,.294022 |
+| 1025 | .365754,.730902,1.240550 | .008470,.043068,.099524 |
+| 16385 | .317786,.529662,.882825 | .000749523,.00389046,.00932090 |
+| 1000001 | .287489,.402693,.598456 | not run |
+| 1000000000001 | .260898,.293774,.349009 | not run |
+At largest k, other curved first lambda values .260624 (power), .260579 and .260589 (random). At k=16385 corresponding flat first lambda values .000500363, .000641101, .000635842. Radius offsets R50-log k and R90-log k approach .10716437234 and 1.89108109174 respectively at k=10^12+1; exact analytic limiting equation above, no fit. Numerically integrated flux fraction agrees with .9 to <1e-8 asserted. No real-time trajectory or laboratory data; these are conservative model eigenfrequency predictions. The sampled winding grid is chosen for scale coverage, not generated by dynamics.
+
+### Reproduction (complete executed code)
+
+~~~python
+import numpy as np
+from scipy.optimize import brentq
+from scipy.linalg import eigh_tridiagonal
+from scipy.integrate import quad
+rng=np.random.default_rng(20261202)
+weights={'base':np.array([1.,0,0,0]),'power':np.array([0.,1.,0,0])}
+for j in range(2): weights['random'+str(j)]=rng.dirichlet(np.ones(4))
+def logsinh(x):
+ return x+np.log(-np.expm1(-2*x))-np.log(2.)
+def u(R):return 2*np.arctanh(np.exp(-R))
+def f_u(x,k):return np.exp(np.log(k)+logsinh(x)-logsinh(k*x))
+def f(R,k):return f_u(u(R),k)
+def q(R,k):
+ x=u(R);v=k*x
+ if v<.01:
+  def c(z):return z*(1/3+z*z*(-1/45+z*z*(2/945-z*z/4725)))
+  a=k-1+c(x)-k*c(v)
+ else:a=k-1+1/np.tanh(x)-k/np.tanh(v)
+ return a/(k-1)
+def radius(k,z):return brentq(lambda R:q(R,k)-z,1e-5,np.log(k)+15,xtol=1e-12)
+def solve(k,w,h0,curved):
+ R=radius(k,.9);L=R+14 if curved else 2*np.sinh(R/2)+14
+ M=int(np.ceil(L/h0));h=L/M;rc=(np.arange(M)+.5)*h;edges=np.arange(1,M)*h
+ if curved:
+  mass=2*np.sinh(rc)*np.sinh(h/2);conduct=np.sinh(edges)/h;outer=2*np.sinh(L)/h;profile=f(rc,k)
+ else:
+  mass=rc*h;conduct=edges/h;outer=2*L/h;profile=f(2*np.arcsinh(rc/2),k)
+ off=-conduct/np.sqrt(mass[:-1]*mass[1:]);diag=np.zeros(M)
+ diag[:-1]+=conduct/mass[:-1];diag[1:]+=conduct/mass[1:];diag[-1]+=outer/mass[-1]
+ pot=sum(c*profile**(2*i) for i,c in enumerate(w,1));diag+=pot
+ ev,U=eigh_tridiagonal(diag,off,select='i',select_range=(0,2));z=diag*U[:,0];z[:-1]+=off*U[1:,0];z[1:]+=off*U[:-1,0]
+ assert np.linalg.norm(z-ev[0]*U[:,0])<1e-7
+ assert min(ev)>0 and (not curved or min(ev)>.25-2*h*h)
+ return ev, M
+for k in [2,5,17,65,257,1025,4097,16385,10**6+1,10**9+1,10**12+1]:
+ R50,R90=[radius(k,z) for z in [.5,.9]]
+ assert np.cosh(R90)-1>=.9**2*(k-1)/2
+ v=quad(lambda R: np.sinh(R)*(1-f(R,k)**2)/(k-1),0,R90,epsabs=1e-10)[0]
+ assert abs(v-.9)<1e-8,(k,v)
+ print('radius',k,R50,R90,R50-np.log(k),R90-np.log(k),v)
+for a,b in [(2,3),(3,7),(5,19),(13,17),(101,103)]:
+ x=np.geomspace(1e-7,3,200)
+ err=np.max(abs(f_u(x,a*b)-f_u(x,a)*f_u(a*x,b)))
+ assert err<1e-11; print('compose',a,b,err)
+for name,w in weights.items():
+ print('shape',name,w)
+ for k in [2,5,17,65,257,1025,4097,16385,10**6+1,10**9+1,10**12+1]:
+  a,_=solve(k,w,.05,True);b,m=solve(k,w,.025,True)
+  assert np.max(abs(a-b))<.001
+  if k<=16385:
+   c,_=solve(k,w,.05,False);d,mf=solve(k,w,.025,False);assert np.max(abs(c-d))<.001
+   print('modes',k,*b,*d,'grid error',max(np.max(abs(a-b)),np.max(abs(c-d))),'M',m,mf)
+  else:print('modes',k,*b,'grid error',np.max(abs(a-b)),'M',m)
+~~~
+
+Conditional lab discriminator: a local wave simulator realizing hyperbolic spatial metric (or actual intrinsic curved surface over sufficient radius) and independently calibrated flux, curvature radius and wave speed, with a neutral probe channel. Measure flux radius and actual low radial resonances across winding, compare against equal-area flat mass profiles with identical vacuum threshold and probe controls. Predict saturation at c_wave/(2 ell) only in the infinite constant-curvature model with stated curvature/core normalization, versus vanishing frequencies in the flat control. Finite boundaries, curvature inhomogeneity, loss, vortex splitting, probe backreaction and realizability are not controlled by this analysis. Model result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING. Multiplicative map composition, logarithmic radius and curvature floor coexist but no autonomous prime discrimination or RH-specific physics. The geometric ingredients are known and floor is generic, so no significant new fundamental discovery warranting user notification. Manager handoff: independently audit BPS conventions, degree-weighted flux chain rule, monotone quantile and min-max bounds; distinguish exact solution composition from actual physical time evolution. RESUME HERE: no repeat radial hyperbolic sweeps. If distinct from other lanes, investigate whether noncommuting holomorphic maps yield independently observable differences under controlled physical preparation, rather than inferring dynamics from map composition. No schedule changes.
