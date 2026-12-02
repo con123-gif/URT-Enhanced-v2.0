@@ -5330,3 +5330,91 @@ print('network checks',dyncount,'max relative energy drift',energy_drift,'max co
 ~~~
 
 Manager handoff: M26 filter can be implemented at the level of causal physical wave recordings with an explicitly calibrated positive weighting, no actual unstable dynamics needed. Keep geometric identification separate from dynamic selection. I27 owns spectral truncation and finite boundary realization; this is a complementary time-readout identity only. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identity and finite numerical tests, not literature novelty or independent hyperbolic apparatus verification. P1 OPEN. RESUME HERE: await manager's distinct dynamic geometry result; no repetitive generic sweep. No prior evidence, schedules, gates, workflows or board ownership changed. Independent audit pending. No substantial fundamental discovery notification.
+
+
+## X34 — 2026-12-02 UTC — calibrated viscous time readout and nonuniform damping countercontrol
+
+Preflight: AGENTS, continuity protocol, BOARD 6449b529 (M28), EXPOSITION fb24b24b (X33), OBLIGATIONS 2c85ea5b (I28), selected M26 source and earlier manuscript/audit tails inspected. No prior damping correction for this time filter located in the three main records by term search; other historical notes not exhaustively recovered. M28 rules out annealed harmonic electric-flux-only shape stabilization, independently of this instrument work. Manager explicitly assigned time-readout audit rather than spatial quadrature or shape stress. Hypothesis: real local viscous losses can distort the calibrated curvature-shifted overlap, even when the entire energy including heat is accounted for; independently calibrated uniform damping may admit exact finite-time correction. No prime or zeta input.
+
+Use dimensionless t=c t_phys/R, positive mass-normalized D, a=.5 for M26, and independently calibrated uniform b>=0 in x''+2b x'+Dx=0, x(0)=q, x'(0)=0. Physical viscous rate is b c/R (equation coefficient twice that). Mechanical energy E=(||x'||²+<x,Dx>)/2 satisfies E'=-2b||x'||²; dissipated heat Q'=2b||x'||², E+Q constant in the ideal fixed-temperature dashpot model, not a closed reversible mechanical subsystem. For real scalar k=sqrt(lambda), set y=e^(bt)x and C_b(t)=cos(t sqrt(k²-b²)), using the entire power series including overdamped and repeated-root cases. Then y=C_b+b integral_0^t C_b(u)du for unit initial displacement. The inverse Volterra identity is C_b(t)=y(t)-b integral_0^t exp(-b(t-u))y(u)du, verified by substitution, with no differentiated data.
+
+Set d=a²-b² and define G_d(u) as X33's g_C plus its triangular correction with kernel t s I1(s sqrt(t²-u²))/sqrt(t²-u²) if d>=0, s=sqrt(d); for d<0 use -t s J1(s sqrt(t²-u²))/sqrt(t²-u²), s=sqrt(-d). At diagonal the kernel is d t/2; at d=0 it vanishes. The X33 proof extends by real power series in d. Transmute from k²-b² to k²-a² and substitute the inverse Volterra identity. Fubini yields the exact causal readout:
+ W_b(u)=exp(bu)[G_d(u)-b integral_u^C G_d(t)exp(-b(t-u))dt],
+ <q,H_C(sqrt(D-a²))q>=2 integral_0^C W_b(u)<q,x(u)>du.
+No physical negative-energy mode is required. Both kernels have time support [0,C]; W can be computed before acquisition. For b=0 exactly X33. The assumptions require damping proportional to mass in the entire observed operator, no frequency dependence, no unknown noise forcing, and repeatable initial state. Nonuniform local damping need not commute with D. A mean damping value is not sufficient.
+
+Calibration bound for scalar b, b+delta>=0: subtract the two oscillator equations, with forcing -2delta x'_actual and zero initial error. Positive oscillator energy gives |x'_actual|<=k and |k times impulse Green function of model b|<=1 (unit initial velocity); hence |x_actual(t)-x_model(t)|<=2|delta|t. The k=0 case is constant and exact. Spectral calculus gives the normalized-overlap error <=4|delta| integral_0^C |W_b(u)|u du, multiplied by ||q||² for general preparation. Bound is absolute per normalized overlap, not a trace-level bound. White additive detector noise SD multiplier versus bare g is sqrt(integral W_b²/integral g²); does not account for thermal force fluctuations or acquisition correlations.
+
+Executed local Python NumPy/SciPy /tmp/x34.py exit 0. 1845 scalar comparisons including zero frequency, both thresholds, power-spaced and random frequencies, a=0,.5,1; b=0,.1,.5,1,2; C=1,2.279381547,4; nested quadrature 48/80 nodes. Max absolute compensated error 1.27279e-14; max refinement difference 2.34924e-13. At a=.5, C=2.279381547, ideal additive white measurement-noise multipliers relative to bare g for b=0,.1,.5,1,2: 1.0455593,1.0272190,.96455085,.91067218,.87820796. All sampled W nonnegative at those inputs (not a positivity theorem); L1 ratio to undamped shifted kernel was 1 within floating precision, consistent with exact constant-mode response. Noise reduction in this ideal detector model does NOT imply real damped apparatus has less total noise (fluctuation-dissipation forcing omitted).
+
+At calibrated b=.25, actual b=.25+delta, 257 frequency samples per delta, maximal normalized scalar errors for delta=-.05,-.01,-.001,.001,.01,.05: .024701835,.004865000,.000484860,.000484497,.004828701,.023788442. All below derived bound, which equals 1.690845975*|delta| here. For context M26 ideal individual orbital coefficient .0004799259; the .001 mismatch produces scalar error of comparable magnitude, but these are different observables and this is NOT a numerical estimate of actual trace contamination or a requirement on its calibration.
+
+24 independent DOP853 time-domain network evolutions, 12 uniform local dashpot arrays and 12 equal-mean nonuniform arrays (6 power-law, 6 random), grounded 12-site spring rings with uniform/power/random springs. Accounted heat as independent integrated state. Uniform corrected maximum absolute error 2.95320e-14, uncompensated X33 error .084950154. Nonuniform mean-rate correction errors .001827591 to .038992374, all 12 exceed 1e-6; no assertion for all nonuniform patterns. Maximum normalized mechanical-plus-heat discrepancy 5.81351e-12. No laboratory experiment, thermal reservoir fluctuations, hyperbolic spectral trace simulation or actual electromagnetic attenuation model. This identifies a falsifiable calibration control, not a new fundamental law or broad RH falsification.
+
+Reproduction (executed):
+~~~python
+import numpy as np
+from scipy.special import i1,j1
+from scipy.integrate import solve_ivp
+from scipy.linalg import eigh
+from numpy.polynomial.legendre import leggauss
+from functools import lru_cache
+rng=np.random.default_rng(20261202)
+@lru_cache(None)
+def rule(N):return leggauss(N)
+def nodes(C,N):
+ x,w=rule(N);return C*(1+x)/2,C*w/2
+def G(u,C,d,N):
+ x,w=rule(N);t=u[...,None]+(C-u[...,None])*(1+x)/2
+ v=np.sqrt(np.maximum(t*t-u[...,None]**2,0));s=np.sqrt(abs(d));fun=i1 if d>=0 else j1
+ f=np.divide(fun(s*v),v,out=np.full_like(v,s/2),where=v>0)*np.sign(d)*s*t
+ g=lambda z:np.maximum(1-(z/C)**2,0)**6
+ return g(u)+(C-u)/2*np.sum(w*g(t)*f,axis=-1)
+def weight(C,a,b,N):
+ u,w=nodes(C,N);x,z=rule(N);t=u[:,None]+(C-u[:,None])*(1+x)/2;d=a*a-b*b
+ W=np.exp(b*u)*(G(u,C,d,N)-b*(C-u)/2*np.sum(z*G(t,C,d,N)*np.exp(-b*(t-u[:,None])),axis=1))
+ return u,w,W
+def target(k,C,a):
+ t,w=nodes(C,256);return 2*(w*(1-(t/C)**2)**6)@np.cos(t[:,None]*np.sqrt(k*k-a*a+0j)).real
+def trace(t,k,b):
+ z=t[:,None]*np.sqrt(k*k-b*b+0j);return (np.exp(-b*t[:,None])*(np.cos(z)+b*t[:,None]*np.sinc(z/np.pi))).real
+maxerr=refine=0.;count=0
+C0=2.2793815470440233;a0=.5
+for C in [1.,C0,4.]:
+ for a in [0.,a0,1.]:
+  for b in [0.,.1,.5,1.,2.]:
+   k=np.r_[0.,a,b,.25,1.,np.geomspace(.01,15,20),rng.uniform(0,15,16)];want=target(k,C,a)
+   u,w,W=weight(C,a,b,48);v,z,V=weight(C,a,b,80)
+   r=2*(w*W)@trace(u,k,b);r2=2*(z*V)@trace(v,k,b)
+   maxerr=max(maxerr,np.max(abs(r2-want)));refine=max(refine,np.max(abs(r2-r)));count+=len(k)
+   assert np.max(abs(r2-want))<2e-10
+   if C==C0 and a==a0:
+    G0=G(v,C,a*a,80);g=np.maximum(1-(v/C)**2,0)**6
+    print('b',b,'noise gain vs g',np.sqrt(np.dot(z,V*V)/np.dot(z,g*g)),'L1 gain vs undamped shifted',np.dot(z,abs(V))/np.dot(z,G0),'min W',V.min())
+print('scalar checks',count,'max corrected error',maxerr,'refine',refine)
+C=C0;a=a0;b=.25;u,w,W=weight(C,a,b,80);k=np.r_[0.,np.geomspace(.01,15,256)];want=target(k,C,a)
+for delta in [-.05,-.01,-.001,.001,.01,.05]:
+ err=np.max(abs(2*(w*W)@trace(u,k,b+delta)-want));bound=4*abs(delta)*np.dot(w,abs(W)*u)
+ assert err<=bound+1e-12
+ print('calibration delta',delta,'max scalar bias',err,'bound',bound)
+Eerr=0.;good=0.;bad=[];rawmax=0.
+for j in range(24):
+ n=12;edge=np.eye(n)-np.roll(np.eye(n),1,axis=1);spr=np.ones(n) if j==0 else np.geomspace(.2,3,n) if j%3==0 else rng.uniform(.2,3,n)
+ D=edge.T@np.diag(spr)@edge+np.diag(rng.uniform(.05,.3,n));lam,V=eigh(D);k=np.sqrt(lam);q=rng.normal(size=n);q/=np.linalg.norm(q)
+ if j<12: bv=np.full(n,b)
+ elif j<18: bv=np.geomspace(.03,.9,n);bv*=b/bv.mean()
+ else: bv=rng.uniform(.03,.9,n);bv*=b/bv.mean()
+ def f(t,y):
+  x,p=y[:n],y[n:2*n];return np.r_[p,-D@x-2*bv*p,2*np.dot(bv,p*p)]
+ sol=solve_ivp(f,[0,C],np.r_[q,np.zeros(n+1)],t_eval=np.r_[u,C],rtol=2e-12,atol=2e-14,method='DOP853');assert sol.success
+ x,p,Q=sol.y[:n],sol.y[n:2*n],sol.y[-1];E=(np.sum(p*p,axis=0)+np.sum(x*(D@x),axis=0))/2;E0=q@D@q/2
+ drift=np.max(abs(E+Q-E0))/E0;Eerr=max(Eerr,drift);assert drift<1e-9 and Q[-1]>0
+ want=(V.T@q)**2@target(k,C,a);obs=q@x[:,:-1];err=abs(2*np.dot(w*W,obs)-want)
+ raw=abs(2*np.dot(w*G(u,C,a*a,80),obs)-want)
+ if j<12:good=max(good,err);rawmax=max(rawmax,raw);assert err<2e-10
+ else:bad.append(err)
+print('uniform cases 12 max corrected',good,'uncorrected',rawmax,'nonuniform cases 12 error range',min(bad),max(bad),'max total energy drift',Eerr)
+assert min(bad)>1e-6
+~~~
+
+Manager handoff: causal instrument compensation for uniform calibrated damping is exact; test local rate uniformity independently, not just overall heat or quality factor. For nonuniform loss, the simple scalar correction is invalid in these controls even with exact mean and energy balance. I28 finite-domain causal support and spatial receiver quadrature remain separate. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped readout identities, P1 OPEN. Numerical checks were local; CI and independent audit not run. RESUME HERE: no more generic apparatus sweeps unless manager identifies a concrete limitation of the live geometric observable; follow independently generated geometry results and discriminate observable versus selection. No board, schedules, gates, workflows or earlier evidence changed. No substantial fundamental discovery notification.
