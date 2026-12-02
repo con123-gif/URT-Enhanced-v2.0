@@ -2066,3 +2066,90 @@ print('errors',errors.tolist(),'models',len(rows))
 **Falsifiable physical prediction:** independently calibrate J_i,v_i,U and prepare two particles either on adjacent sites or the same site in a closed single-band ring. Compare number-resolved coincidence histories with a distinguishable pair with matched single-particle and interspecies parameters. After accounting for detector efficiency, the adjacent boson coincidence curve must be twice the distinguishable curve, and same-site curves coincide, under the stated assumptions. A calibrated two-particle spectral injection from vacuum, or pair spectroscopy relative to a calibrated reference, can reveal the upper interacting band; vacuum-to-pair energy is not the same as arbitrary internal Bohr frequency. At U=8J0 the upper band has exactly L levels (counting multiplicity, not necessarily L resolved spectral lines) above the free band. Breaking particle-exchange symmetry, loss, multiband mixing or unequal interactions invalidates the simple comparison and must be tested separately. This is known local many-body physics, not a newly identified law of nature. It decisively excludes exchange symmetry *alone* as a mechanism for protecting arithmetic-specific bare energy factorization in this model, not the overarching RH-as-physics hypothesis. No routine notification.
 
 **RESUME HERE / manager handoff:** AS16 establishes two distinct points: genuine unordered boson occupations do occur; exchange coincidence enhancement is exact but generic, and interactions introduce composite modes which need not obey bare independent addition. Retire exchange-only primitive selection and do not repeat equilibrium rank counting. Next distinct candidate: physically integrable elastic scattering with independently derived dressed quasiparticle dispersion and factorized many-body scattering; test whether factorized collisions actually constrain the set of elementary rapidities or simply preserve freely specified rapidities. Compare with nonintegrable local perturbation at same particle number/energy. No prescribed prime logs or zeta modes. P1 remains open, no schedule changes.
+
+
+## AS17 — 2026-12-02 UTC: independently generated logarithmic scattering shifts versus spectral selection
+
+P1 OPEN. Continuity preflight: root AGENTS, Cathedral state/log/protocol headers and continuity protocol, manager BOARD P-M12 (blob 7b17a2e90ceea8d3722d742a3ea8949e73d852e7), AS16 (blob 5f39c29f747e485385907fcbf93ceff701c8a3e0). Prior AS16 exchange and bare-mode exclusion is recorded, not rerun. Separate independent RH physics lane, no Cathedral gate, registry or workflow changes. Full historical conversations not retrieved. Known background: Moser open Toda scattering, see https://vu-ff.github.io/integrability/en/lectures/12/ and https://integrable.org/classical-mechanics/the-toda-lattice-and-integrable-particle-systems/ ; no claim to discover known integrable scattering. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model consequences, P1 OPEN. Numerical certificate executed in local Python/SciPy container, not CI.
+
+**Physical hypothesis:** Can elastic, factorized many-body scattering generate a fixed logarithmic elementary spectrum instead of simply conserving a continuously variable input spectrum? Independently specified short-range conservative open chain, eight equal masses, exponential pair repulsion. No prime or zeta quantities in the Hamiltonian or initial conditions. Compare incoming speed profiles of equal kinetic energy and momentum (uniform, three generic power profiles, golden/non-golden phase modulations, 24 seeded random controls) and local integrability-breaking repulsion. The golden modulation is a control hypothesis, not an inferred constant. Physical units: choose mass m, length ell, potential energy E0; dimensionless q=x/ell, p=v/sqrt(E0/m), t=t_phys sqrt(E0/m)/ell. This is nonrelativistic classical mechanics, not a quantum spectrum or a relativistic causal cone. For an experimental analog, calibrate forces and units independently.
+
+H_g = sum p_i^2/2 + sum [exp(q_i-q_(i+1)) + g exp(2(q_i-q_(i+1)))], g=0,.1,.5. With a_i=exp((q_i-q_(i+1))/2), qdot=p, pdot_i=a_(i-1)^2-a_i^2+2g(a_(i-1)^4-a_i^4), with missing endpoint bonds zero. Total momentum and H_g exactly conserved. At g=0 the symmetric tridiagonal L=diag(p)+offdiag(a) obeys Ldot=[B,L] for the skew matrix B_(i,i+1)=-a_i/2, B_(i+1,i)=a_i/2. Diagonal entries give the force, first off-diagonal gives adot_i=a_i(p_i-p_(i+1))/2, further off-diagonals cancel. Consequently all eigenvalues of L, not just H_0=tr(L^2)/2 and P=tr(L), are conserved. For g>0 the same L is a diagnostic, not a claimed invariant. No universal nonintegrability theorem for every g is asserted; observed nondiffractive scattering is lost.
+
+**Logarithmic effect and physical meaning.** In a two-particle g=0 encounter, relative velocity magnitude d>0 and relative position r=q_2-q_1 obey rdot^2/4+exp(-r)=d^2/4. Solution r=2 log[(2/d) cosh(d(t-t0)/2)]. Incoming and outgoing trajectories of a given velocity label have dimensionless intercept shifts ±2 log d, fast label negative, slow positive. For the integrable N-body case, the known factorized scattering law gives the displacement of sorted velocity label lambda_k as D_k=-2 sum_(j != k) sign(lambda_k-lambda_j) log|lambda_k-lambda_j|. No phase or logarithmic frequency has been imposed. The physical displacement is ell D_k; argument of log is physical relative speed divided by sqrt(E0/m). This is a real logarithmic collision displacement, not time quantization, prime factorization or a zeta phase. It depends on independently varied velocity gaps. The experiment compares actual intercepts of outgoing trajectories with this law rather than fitting them.
+
+**Exact scoped obstruction to autonomous selection.** For any strictly ordered real N-tuple lambda and positive normalized weights w, orthonormalize 1,x,...,x^(N-1) in the discrete measure sum w_j delta_(lambda_j). Multiplication by x in that basis is a symmetric Jacobi matrix with strictly positive subdiagonal: tridiagonality follows by orthogonality to lower degrees and the ratio of positive leading coefficients gives positive offdiagonal. Its spectrum is precisely the support, since it is the multiplication operator on all functions of the N points. Set p_i=L_ii, q_1 arbitrary and q_(i+1)=q_i-2log L_(i,i+1). Thus every such spectrum is realizable by the *same* open Toda dynamics, with no change to its force law. In particular for N>=3, any ordered simple tuple with fixed sum and sum of squares is admissible at fixed total momentum and energy, a continuum for generic values. The actual asymptotic outgoing velocities are these eigenvalues by the open Toda scattering theorem (also follows from isospectrality once a_i tend to zero). Hence neither energy/momentum conservation nor factorized elastic scattering can independently select a universal discrete velocity spectrum in this model. This argument does not exclude quantized boundary conditions, new independent selection mechanisms, other Hamiltonians or the RH-as-physics hypothesis. A logarithmic collision shift does not establish a physical critical energy threshold. No rank fitting or target-conditioned prime initialization was used.
+
+**Executed physical-model numerical experiment.** 30 independent speed profiles (6 deterministic and 24 seeded random) times 3 couplings, plus 12 tolerance-refinement runs = 102 integrations. Eight masses launched from well-separated positions q=-600p+offset, p standardized to zero sum and unit rms, random offsets independently uniform [-2,2] with fixed seed 20261202, reused at all g for each profile. Finite starting interaction exponentially small, so energy is approximately 4 in all cases (not asserted exactly equal). Evolve from t=-600 to 1200, DOP853, rtol 2e-10 (refined 2e-12), atol .05 rtol, max_step=4, 1801 equally spaced output samples. An initial exploratory shorter interval of [-100,200] was inadequate for the smallest power2 velocity gaps, yielding finite-input shift errors; extended time fixed this. No numerical claim of zero finite-time interaction. At g=0 all coarse and fine runs obeyed max sampled L drift <1e-7, final velocity-multiset change <1e-6 and phase-shift prediction error <1e-3, with actual errors much smaller. All 102 runs passed fail-on-error energy (<1e-7 relative), momentum (<1e-9), and the selected refinement comparisons (<1e-6). Outgoing bond energies are negligible in the reported examples. No arbitrary rescaling of outgoing data.
+
+| profile | g | sampled L drift | final max velocity-multiset change | max intercept error vs Toda law | relative energy drift |
+|---|---:|---:|---:|---:|---:|
+| uniform | 0 | 3.058e-10 | 5.517e-11 | 1.183e-9 | 5.394e-11 |
+| uniform | .1 | .0530752 | .0228786 | .805685 | 7.522e-11 |
+| uniform | .5 | .1795993 | .0648031 | 2.802146 | 2.574e-11 |
+| power2 | 0 | 4.010e-10 | 5.383e-11 | 1.069e-9 | 5.906e-11 |
+| power2 | .5 | .2741354 | .0524709 | 3.595044 | 2.932e-10 |
+| golden | 0 | 1.614e-10 | 4.292e-11 | 3.940e-10 | 1.022e-10 |
+| golden | .5 | .1764573 | .0412774 | 3.184198 | 2.607e-11 |
+| non-golden | .5 | .2272936 | .0766743 | 3.031078 | 6.342e-11 |
+| random median | 0 | 3.446e-10 | 5.717e-11 | 8.674e-10 | 4.833e-11 |
+| random median | .1 | .0591427 | .0299206 | .881734 | 6.247e-11 |
+| random median | .5 | .1873017 | .0748445 | 3.011999 | 5.676e-11 |
+
+Random min/max outgoing changes for g=0: 2.282e-11/1.075e-10; g=.1: .0147559/.0431886; g=.5: .0471286/.1042196. Random g=.5 minimum/maximum phase errors 2.73519/3.43334. Uniform refined g=.5 outgoing change .0648031304187, relative energy drift 3.273e-13; power2 refined g=.5 outgoing change .0524708737891, relative drift 2.122e-12; random0 refined g=.5 change .1042196102446, relative drift 1.547e-12. Uniform g=0 L spectrum [-1.52752523,-1.09108945,-.65465367,-.21821789,.21821789,.65465367,1.09108945,1.52752523]; power2 g=0 [-1.04910864,-.98915957,-.80931238,-.50956705,-.08992360,.44961799,1.10905770,1.88839555]. Both have the same dimensionless P=0 and H≈4 yet differing spectra. Golden and non-golden controls obey the same exact scattering law; no evidence of a universal golden selection. This is a comparison of prescribed incoming profiles, not a statistical claim about primes, and no direct prime-match score was attempted because the exact realizability result already establishes the selection failure.
+
+Reproduce actual executed code (OPENBLAS_NUM_THREADS=1 python as17.py; numpy/scipy):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+N=8; T=600.; x=np.arange(N)/(N-1)
+# Independent incoming speed profiles, all zero total momentum, unit rms.
+raw=[('uniform',x),('power.5',x**.5),('power2',x**2),('power1.5',x**1.5),('golden',x+.05*np.sin(2*np.pi*np.arange(N)/((1+np.sqrt(5))/2))),('nongolden',x+.05*np.sin(2*np.pi*np.arange(N)/np.sqrt(2)))]
+for i in range(24):raw.append(('random'+str(i),np.r_[0,np.cumsum(rng.uniform(.7,1.3,N-1))]))
+rows=[]
+def energy(q,p,g):
+ a=np.exp(-np.diff(q)); return .5*np.sum(p*p)+np.sum(a+g*a*a)
+def spectrum(q,p):return eigh_tridiagonal(p,np.exp(-np.diff(q)/2),eigvals_only=True)
+def run(name,v,offset,g,tol):
+ p=(v-v.mean())/v.std(); p=p[::-1]; q=-T*p+offset
+ y=np.r_[q,p]; E=energy(q,p,g); l=spectrum(q,p)
+ def fun(t,y):
+  a=np.exp(-np.diff(y[:N])); f=a+2*g*a*a
+  return np.r_[y[N:],np.r_[0,f]-np.r_[f,0]]
+ sol=solve_ivp(fun,(-T,2*T),y,method='DOP853',rtol=tol,atol=tol*.05,max_step=4.,t_eval=np.linspace(-T,2*T,1801))
+ assert sol.success
+ qq,pp=sol.y[:N].T,sol.y[N:].T
+ # comparison of conserved spectrum, final velocity multiset, total displacement
+ ls=np.array([spectrum(a,b) for a,b in zip(qq,pp)])
+ drift=np.max(abs(ls-l)); em=max(abs(energy(a,b,g)-E) for a,b in zip(qq,pp))/E
+ pm=np.max(abs(pp.sum(1)-p.sum()))
+ outgoing=np.sort(pp[-1]); dv=np.max(abs(outgoing-np.sort(p)))
+ dp=l[:,None]-l[None,:]; np.fill_diagonal(dp,1.)
+ phase=-2*np.sum(np.sign(dp)*np.log(abs(dp)),axis=1)
+ # incoming intercepts reversed, outgoing sorted if fully separated.
+ phaseerr=np.max(abs(qq[-1]-2*T*pp[-1]-offset[::-1]-phase))
+ tail=np.max(np.exp(-np.diff(qq[-1])))
+ assert em<1e-7 and pm<1e-9
+ return [drift,dv,phaseerr,tail,em,pm],l
+for name,v in raw:
+ offset=rng.uniform(-2,2,N)
+ for g in [0,.1,.5]:
+  a,l=run(name,v,offset,g,2e-10);rows.append((name,g,a))
+  if g==0:assert a[0]<1e-7 and a[1]<1e-6 and a[2]<1e-3
+  if name in ['uniform','power2','golden','random0']:
+   b,_=run(name,v,offset,g,2e-12);rows.append((name+' refined',g,b));assert max(abs(np.array(a[:2])-b[:2]))<1e-6
+  if name=='uniform' and g==0: print('uniform L',l)
+  if name=='power2' and g==0: print('power2 L',l)
+print('columns L_drift, outgoing_max_change, phase_error, residual_max_bond, rel_energy_drift, momentum_error')
+for n,g,a in rows:
+ if not n.startswith('random') or n.startswith('random0'): print(n,g, np.array(a).tolist())
+for g in [0,.1,.5]:
+ a=np.array([a for n,h,a in rows if h==g and n.startswith('random') and 'refined' not in n]);print('random min median max',g,np.array([a.min(0),np.median(a,0),a.max(0)]).tolist())
+print('models',len(rows))
+~~~
+
+**Falsifiable physical prediction:** a classical experimental emulator of eight equal masses interacting by the independently calibrated exponential force should preserve the asymptotic velocity multiset while its trajectory intercepts change logarithmically with relative speed. At g=.5 the numerical uniform-profile example predicts observable velocity rearrangement at the few-percent calibrated velocity scale despite conserved total momentum and energy, and a 2.80 ell maximum discrepancy from the integrable displacement formula for the stated preparation. Controls with the same measured input speeds but different force law distinguish selection from conservation. Real systems have finite interaction range, damping and finite time resolution, not modeled. The logarithm is an established mechanical scattering effect; no new fundamental law or broad RH falsification.
+
+**RESUME HERE / manager handoff:** AS17 closes the narrow open-chain factorized scattering hypothesis as an autonomous spectrum selector: continuum of exact admissible spectra at fixed H,P, with genuine but generic logarithmic shifts. No need to rerun the same open scattering model. Investigate instead whether independent confinement and quantum boundary conditions can create a robust discrete logarithmic resonance ladder in a local many-body system; contrast physical transition frequencies and calibrated length dependence with ordinary power-law potentials, not rank-unfolded energies or manager's spin-edge probe. Distinguish from equilibrium counting, topological species and rotor-wave lanes. P1 OPEN, no schedule change, no routine notification.
