@@ -2026,3 +2026,96 @@ if __name__=='__main__':
 ~~~
 
 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact variational inequality and local finite-discrete receipt; independent audit pending. RETIRED / SUPERSEDED for a universal arithmetic clock based solely on unexcited BPS radial moduli inertia. P1 OPEN. Manager handoff: audit smooth gauge, temporal constraint, positive weights, degree vs flux, boundary and energy scope. No user notification: known polygon moduli physics, negative control on a scoped mechanism. RESUME HERE: do not repeat static tangent sweeps; if independently justified and manager agrees, examine localized excited shape-mode backreaction on relative motion versus inertial control (existing literature explicitly shows such modes can vary with moduli, https://doi.org/10.1103/PhysRevD.111.105021). Need independent dynamical excitation and measurable selection, not a prime-conditioned mode. No old gate, queue, workflow or schedule edits.
+
+
+## P-G18 — 2026-12-02 UTC — excitation-induced force can reverse at fixed topological charge
+
+P1 OPEN. Follow manager P-M18 handoff on excited localized modes, not another static inertia sweep. Preflight root AGENTS 8db0201d, continuity 61459cfd, leading RESEARCH_STATE 81eb3257, BOARD e201b242, own P-G17 4816c675; dedicated AGENTS absent. Current conversation supplies recovered mission and previous summaries, not full old transcripts; unrelated Cathedral queues not reread or modified. P-G17 kinetic projection is an input concept, not recomputed. Literature: excited *intrinsic* Abelian-Higgs modes and spectral walls already known, https://doi.org/10.1103/PhysRevD.110.065004 and https://doi.org/10.1103/PhysRevD.111.105021; no novelty claim for mode-generated forces. Here use a deliberately distinct, independently calibrated neutral scalar probe to isolate what winding conservation can and cannot determine. This is NOT the intrinsic Abelian-Higgs Hessian.
+
+### Conservative model and exact force discriminator
+
+Use P-G17 polygon family F=z(z^(k-1)-a)/(1-a z^(k-1)), with simple vortex zeros at disk radius r_c, rho=2 atanh(r_c), a=2 k y/[1+y²+sqrt((1+y²)²+4k(k-2)y²)], y=r_c^(k-1). B=1-|phi|², phi=(1-r²)F'/(1-|F|²). N=k-1 is fixed winding. In units tau=c0*t/ell and energy E0, add independent real neutral field u on a fixed Dirichlet region D to the gauge-invariant static field action. Quadratic wave Lagrangian is 1/2 int_D [w u_tau²-|grad_g u|²-(m²-gB)u²] dA/ell², m²=2, g=1.5, w>0 time-independent. These are illustrative unfitted dimensionless material constants, not universal constants. Coupling through B is gauge invariant; local scalar speed c0/sqrt(w), finite positive energy since 0<=B<=1. The full field action is autonomous, energy conserving, and preserves the winding sector with appropriate boundary conditions. Restrict original vortex field to its polygon moduli and let probe backreact by variation of this same Lagrangian; this is a conservative reduced model, no assertion of full PDE accuracy. Probe region and material are fixed in space; their engineering does not represent spontaneous selection. Gauss-projected inertia G>0 from P-G17, free collective Lagrangian G rho_dot²/2, no static potential in the BPS limit.
+
+At fixed rho, simple normalized real eigenmode v satisfies (-Delta_g+m²-gB)v=omega² w v, int w v²=1. Differentiate, using self-adjointness and fixed boundaries and w, to obtain exact Hellmann-Feynman relation
+  omega' = -g/(2 omega) int_D v² partial_rho B dA/ell².
+At instant rho_dot=0, excite field u=q v with independent preparation, then G rho_ddot=(g/2)q² int v² partial_rho B. This follows from varying the action with the field held fixed; not an externally prescribed force. A fast oscillator q has action J=(q_dot²+omega² q²)/(2 omega). Its frozen cycle average <q²>=J/omega yields <G rho_ddot>=-J omega'. This is the leading slow-motion force, requiring small excitation, isolated mode, slow parameter variation, negligible intermode excitation; no proof of global adiabatic invariance near continuum or crossings. In the single-mode adiabatic description H=G rho_dot²/2+J omega is the conserved leading energy. Physical generalized force for length ell*rho is -E0 J omega'/ell. Uniform w -> b w changes omega and omega' by b^-1/2 exactly; at fixed action the force scales that way, at fixed *mode energy* E=J omega the force -E partial_rho log omega is invariant under uniform scaling. Distinguish these preparations. Zero excitation gives zero mode force.
+
+**Exact sign reversal at identical winding.** For k>=3 the central B=1-a², so partial_rho B(0)=-2a a'<0, since a increases strictly with r_c. Thus a sufficiently small fixed central Dirichlet probe has omega'>0 for EVERY eigenmode and produces inward mean force when excited. On the positive real ray just beyond the moving simple zero, smoothness gives |phi(r,rho)|²=C(rho)(r-r_c(rho))²+O((r-r_c)^3), C>0, hence partial_rho B=2 C r_c' (r-r_c)+O((r-r_c)^2)>0 sufficiently close on the outward side. A sufficiently small fixed probe region there has omega'<0 for every eigenmode and produces outward mean force. This is local at the specified reference configuration (not a globally moving detector). Both signs occur in the same topological sector, without a change in BPS static energy or degree. No need to assume a prime classifier. This rules out winding charge ALONE fixing the direction of excitation-mediated force across these passive probes. It does not rule out special intrinsic modes of an independently fixed underlying field theory, or prove RH. A central and an outer externally confined wave are controls, not evidence of emergent prime dynamics.
+
+### Executed local numerical experiments
+
+Python NumPy/SciPy in local container, OPENBLAS_NUM_THREADS=1, exit 0. Full angular dependence of B on a truncated hyperbolic disk, positive finite-volume Dirichlet stiffness, polar grids 24x96 and 36x144; k=3,4,5,6 and r_c=.35,.60. Four inertia profiles (1,2,1+.5r², seeded positive smooth random exponential), each three eigenvalue solves at rho and rho±.002 =192 solves (two eigenvalues each); plus three cutoff calculations at R=.94,.96,.98. Ground mode normalized in discrete weighted mass. Max ground residual 7.57547e-13; max absolute centered spectral slope vs independent field-derivative HF expression 4.41341e-7; max absolute grid frequency change .000412949; max uniform scaling discrepancy 7.9492e-14; smallest sampled ground-to-next frequency gap .0711672. Fine-grid all slopes positive, [.00207637,.197344]; generic power and random controls reproduce attraction, no arithmetic specificity. Ground frequency ranges [.880603,1.467181]. Baseline fine-grid omega and omega' for k=3: (1.406534,.0649922),(1.467181,.0978761); k=4: (1.329855,.0378505),(1.403951,.158656); k=5: (1.279718,.0120797),(1.340718,.188158); k=6: (1.245360,.00293643),(1.285796,.174077), in order of r_c. Baseline k=4 r_c=.60 cutoff sequence omega 1.421585,1.403951,1.389527; outer r>.85 mass fraction .03583,.07912,.14219. This appreciable boundary dependence prohibits a full-plane localized eigenmode claim. Discrete captured flux varies with cutoff and separation; full continuum winding is fixed, not truncated flux. No nonlinear time integration performed.
+
+Second experiment: fixed square Dirichlet patches side .06 in disk coordinates, centered at 0 and .72 on real axis, r_c=.60; 20x20 and 40x40 interior grid, conformal Cartesian stiffness; three eigensolves per patch/degree, 48 total. All sampled central dB<0, outer dB>0. Fine-grid slopes (center,outer) k=3 (+.01318881,-.02784986), k=4 (+.01626430,-.02615092), k=5 (+.01669973,-.02308330), k=6 (+.01440181,-.01882619). Finite-difference frequency slopes agreed with HF to <1e-9 in all 16 cases; analytic proof above covers sufficiently small patches without relying on sampled signs. These are confined high-frequency modes, not intrinsic shape modes. No prime or zeta data supplied.
+
+### Reproduction code (disk and patch calculations combined; removed print-only columns, same arithmetic)
+
+~~~python
+import numpy as np
+from scipy.sparse import coo_matrix,diags,kronsum
+from scipy.sparse.linalg import eigsh
+rng=np.random.default_rng(20261202)
+coeff=rng.uniform(-.12,.12,3)
+def field(k,rc,r,t):
+ m=k-1;y=rc**m;b=1+y*y;a=2*k*y/(b+np.sqrt(b*b+4*k*(k-2)*y*y))
+ z=r*np.exp(1j*t);v=z**m;d=1-a*v;F=z*(v-a)/d;Fp=(v-a)/d+m*v*(1-a*a)/d**2
+ return 1-((1-r*r)*abs(Fp)/(1-abs(F)**2))**2
+def operators(n,R):
+ M=4*n;dr=R/n;dt=2*np.pi/M;r=(np.arange(n)+.5)*dr;rr=r[:,None];tt=(np.arange(M)*dt)[None,:];idx=np.arange(n*M).reshape(n,M)
+ area=np.broadcast_to(4*rr*dr*dt/(1-rr**2)**2,idx.shape).ravel();ii=[];jj=[];vv=[]
+ def edge(a,b,w):
+  a=a.ravel();b=b.ravel();w=np.broadcast_to(w,(len(a)//M,M)).ravel();ii.extend([a,b,a,b]);jj.extend([a,b,b,a]);vv.extend([w,w,-w,-w])
+ edge(idx[:-1],idx[1:],np.arange(1,n)[:,None]*dt)
+ edge(idx,np.roll(idx,-1,axis=1),dr/(rr*dt))
+ ii.append(idx[-1]);jj.append(idx[-1]);vv.append(np.full(M,2*R*dt/dr))
+ K=coo_matrix((np.concatenate(vv),(np.concatenate(ii),np.concatenate(jj))),shape=(n*M,n*M)).tocsr()
+ return rr,tt,area,K
+def solve(op,k,rc,profile):
+ r,t,area,K=op;B=field(k,rc,r,t).ravel();assert min(B)>-1e-9 and max(B)<=1+1e-9
+ w=np.broadcast_to([1+0*r,2+0*r,1+.5*r*r,np.exp(sum(a*np.cos((j+1)*np.pi*r) for j,a in enumerate(coeff)))][profile],(len(r),t.size)).ravel()
+ mass=area*w;V=2-1.5*B;A=K+diags(area*V);d=diags(1/np.sqrt(mass));L=d@A@d
+ vals,vec=eigsh(L,k=2,sigma=0,which='LM',tol=1e-10,v0=np.ones(len(mass)));u=vec[:,0]/np.sqrt(mass);assert vals[0]>0
+ res=np.linalg.norm(A@u-vals[0]*mass*u)/np.linalg.norm(vals[0]*mass*u)
+ return np.sqrt(vals[0]),np.sqrt(vals[1]),u,B,res,np.sum(area*B),np.sum(mass*u*u*(np.broadcast_to(r,(len(r),t.size)).ravel()>.85))
+def main():
+ maxres=0;maxhf=0;maxgrid=0;maxscale=0;min_gap=99;rows=[];step=.002
+ for n in [24,36]:
+  op=operators(n,.96);r,t,area,K=op
+  for k in [3,4,5,6]:
+   for rc in [.35,.60]:
+    rho=2*np.arctanh(rc);rcp=np.tanh((rho+step)/2);rcm=np.tanh((rho-step)/2)
+    der=(field(k,rcp,r,t).ravel()-field(k,rcm,r,t).ravel())/(2*step)
+    for p in range(4):
+     o=solve(op,k,rc,p);plus=solve(op,k,rcp,p);minus=solve(op,k,rcm,p)
+     freq,gap,u,B,res,flux,outer=o;hf=-1.5*np.dot(area*u*u,der)/(2*freq);fd=(plus[0]-minus[0])/(2*step)
+     maxres=max(maxres,res,plus[4],minus[4]);maxhf=max(maxhf,abs(hf-fd));min_gap=min(min_gap,gap-freq)
+     if p==0:base=(freq,hf)
+     if p==1:maxscale=max(maxscale,abs(freq*np.sqrt(2)-base[0]),abs(hf*np.sqrt(2)-base[1]))
+     rows.append((n,k,rc,p,freq,hf,fd,gap-freq,outer,flux));print(*rows[-1])
+ D={(k,r,p):(f,h) for n,k,r,p,f,h,*_ in rows if n==24}
+ for n,k,r,p,f,h,*_ in rows:
+  if n==36:maxgrid=max(maxgrid,abs(f-D[k,r,p][0]))
+ for R in [.94,.96,.98]:
+  o=solve(operators(36,R),4,.60,0);print('cutoff',R,o[0],o[1],o[-1],o[-2])
+ print('SUMMARY',maxres,maxhf,maxgrid,maxscale,min_gap,'profiles',coeff)
+ assert maxres<1e-7 and maxhf<1e-4 and maxscale<1e-8 and maxgrid<.03
+def patch(n,k,x0,rc=.6):
+ h=.06/(n+1);x=x0-.03+h*np.arange(1,n+1);y=-.03+h*np.arange(1,n+1);z=x[:,None]+1j*y[None,:];r=abs(z);t=np.angle(z);area=(4*h*h/(1-r*r)**2).ravel()
+ T=diags([-np.ones(n-1),2*np.ones(n),-np.ones(n-1)],[-1,0,1]);K=kronsum(T,T,format='csr')
+ rho=2*np.arctanh(rc);e=.002
+ def B(q):return field(k,np.tanh(q/2),r,t).ravel()
+ dB=(B(rho+e)-B(rho-e))/(2*e);d=diags(1/np.sqrt(area))
+ def sp(q):
+  A=K+diags(area*(2-1.5*B(q)));v,u=eigsh(d@A@d,k=1,sigma=0,v0=np.ones(n*n));return np.sqrt(v[0]),u[:,0]**2
+ w,p=sp(rho);hf=-1.5*np.dot(p,dB)/(2*w);fd=(sp(rho+e)[0]-sp(rho-e)[0])/(2*e)
+ return w,hf,fd,dB.min(),dB.max()
+if __name__=='__main__':
+ main()
+ for n in [20,40]:
+  for k in [3,4,5,6]:
+   for x in [0,.72]:
+    a=patch(n,k,x);print(n,k,x,*a)
+    assert np.sign(a[1])==(1 if x==0 else -1) and abs(a[1]-a[2])<1e-5
+~~~
+
+Physical prediction: prepare the same winding/polygon and initial slow collective velocity, then excite one fixed central or outer wave cavity with calibrated action; measure initial cycle-averaged radial acceleration, including no-excitation control. At fixed J, calibrated uniform inertial doubling reduces force by sqrt(2); at fixed energy the uniform scaling has no effect on force. Finite stiffness, loss, actual intrinsic mode spectrum, mode mixing, radiation, finite excitation, external trapping and any metric changes require separate tests. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for force identity and opposite-sign local probe theorem; numerical local certificate executed as above, independent audit pending. P1 OPEN. Manager handoff: no fundamental discovery; do not promote probe force as intrinsic selection. RESUME HERE: avoid another probe parameter sweep; next independently derive intrinsic (not neutral added) fluctuation Hessian with gauge constraint or select a different collective mechanism if manager approves. No user notification; no prior file, gate, workflow or schedule change.
