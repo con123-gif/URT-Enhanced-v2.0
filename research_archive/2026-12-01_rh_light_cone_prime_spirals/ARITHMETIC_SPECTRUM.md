@@ -2486,3 +2486,90 @@ if __name__=='__main__':
 Physical prediction: in calibrated soft confinement with reciprocal mobile wall and two repelling bosons, independently weakly modulate a0 and a quadratic particle potential and measure energy-weighted force and density spectra in the same bandwidth. Predicted at central parameters: within first three positive lines density captures about .877 of full density moment, force only .019 of force moment; the two probes share poles but not spectral weights. The first 17 computed transitions capture .9705 density and .1216 force (actual common upper frequency must be matched using the complete printed spectrum; here count only, not fixed cutoff across geometries). A broadband force measurement and independently measured constitutive shape are required. Missing high-frequency force response can masquerade as a new spectral law; no real apparatus measured. Nonrelativistic two-particle model does not address causal light-cone construction.
 
 RESUME HERE / manager handoff: AS21 fulfills P-M16 assignment, exact scoped moment identities CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, finite-grid numerical result, P1 OPEN. Ordinary local force spectral redistribution rather than arithmetic selection; no discovery warranting notification. Do not repeat AS20/21 bound-state hybridization. Next distinct experiment if board permits: physically open escape-channel threshold with energy-resolved force versus emitted flux, independently calibrated finite-depth potential and barrier; compare Weyl/threshold law against generic/random boundary, do not duplicate PS14 cusp scattering or C22 causal carrier. If no distinct prediction, retire this subroute and take manager assignment. No schedule or protected file edits.
+
+
+## AS22 — 2026-12-02 UTC: escape-channel threshold, local force response versus emitted flux
+
+P1 OPEN. Preflight AGENTS, state 81eb3257, log 1310dd58, protocol ca67d897, continuity 61459cfd, board P-M17 eb517b14, AS21 08394cec. Board explicitly assigns finite-depth escape channel with force/flux comparison. AS21 confined response, AS20 reciprocal regulator; this uses a true open line with analytic exterior and no box-discretized continuum. Not PS15 cusp propagation or manager modular multiport. Standard 1D half-bound scattering background https://arxiv.org/abs/quant-ph/9608032 ; no novelty claim for threshold laws. No Cathedral changes; separate RH task, no CI claim.
+
+Physical hypothesis: the same half-power critical threshold might occur in independent force and escape flux measurements, and its stability may distinguish arithmetic physics from ordinary threshold phenomena. No primes, zeta, or golden parameters used. H=-d²/dx²+V, units E0=hbar²/(2m ell²), x in ell, V=-g f(|x|) for |x|<=1 and 0 outside. f(x)=(1-x²)^p[1+a cos(2pi x)+b cos(4pi x)], p>=1, |a|+|b|<1. Potential continuous, piecewise differentiable. Even ground state represented normalized on half-line, Neumann at 0; odd final states Dirichlet at 0. Half-line states correspond to full-line normalized parity states under sqrt(2) rescaling, odd probe matrix elements unchanged. Free exterior continuum E=k²>=0; incident driving energy is k²-Eb, Eb<0. F=-V' in E0/ell, X=x in ell. Hamiltonian conserves norm and energy without external drive; weak periodic probe supplies energy, emitted flux is a response, not spontaneous energy generation.
+
+Exact derivation: odd regular solution u(0)=0,u'(0)=1, write U=u(1,k),D=u'(1,k). Exterior u=U cos(kt)+D sin(kt)/k with t=x-1. Delta(k-k') normalized continuum state is sqrt(2/pi)*k*u/sqrt(D²+k²U²). For source f_B=B psi_bound, I_B=int_0^infty u f_B dx, the energy spectral density is rho_B(E)=k |I_B|²/[pi(D²+k²U²)] (Jacobian dE/dk=2k). For compact force source, solve (H-E)w=f_F, w(0)=0, outgoing w=A exp(ik(x-1)) beyond 1. Wronskian with u gives A=I_F/(D-ikU) (overall sign depends on source convention; with stated equation this is positive). Probability flux j=2k|A|²=2pi rho_F. For a physical real periodic drive include its positive-frequency amplitude squared and E0/hbar for rate; emitted kinetic energy flux further multiplies by E0*k². Conservation does not fix absolute threshold amplitude. Outgoing response is not a stationary normalizable state.
+
+For H=-d²+V, [H,[H,X]]=2V'=-2F, so on a bound-to-continuum transition F_k=-(k²-Eb)² X_k/2 (dimensionless); integrations by parts legitimate with exponentially decaying bound and continuous piecewise smooth V, boundary terms vanish at 0 because odd final/Neumann initial and X=0. Thus rho_F=(k²-Eb)^4 rho_X/4. This exact relationship means agreement of two probes is not independent arithmetic evidence in this model. Note this differs from AS21 force versus quadratic density: X is a linear displacement and F is total force.
+
+Near k=0, U,D,I_F analytic in k² by regular ODE and compact force. Generic D0 !=0, I0 !=0 gives rho_F~k I0²/(pi D0²); tuned D0=0 has U0!=0 by ODE uniqueness, I0!=0 gives rho_F~I0²/(pi U0² k). Thus exponents in excess energy E are +1/2 and -1/2 respectively. At critical first odd threshold, u0 positive on (0,infty) with constant exterior, ground psi positive, so I_X(0)>0; commutator implies I_F(0)!=0 since Eb<0. Exact divergence integrable in E; no discrete spectral delta at zero because exterior constant is not square integrable. Detuned crossover k_c~|D0/U0| when near threshold and U0 nonzero; not exact at larger k. The pole condition at k=iq is D(iq)+qU(iq)=0, q>0 bound, q<0 virtual on continued sheet, q=0 threshold. The half-power can therefore be switched by changing ordinary well depth, without altering the physical dimension or imposing arithmetic amplitudes. Threshold position in drive frequency depends on ground binding, not a universal constant. Width ell rescales E0; density has physical units force²/energy or length²/energy respectively.
+
+Executed local Python scipy DOP853 shooting with analytic exterior, independent inhomogeneous driven ODE, continuum overlap, analytic dipole tail and pole matching. 39 runs, 31 k values each (1,209 force/flux pairs), 4 power-law shapes + 8 seeded randomized shapes, depth g/gc=.9,1,1.1, three refined central repeats. g_c computed from odd zero-energy derivative root, not fitted to zeta; resonance intentionally tuned for mechanism discrimination, not emergent. Initial uniform-x Simpson quadrature failed force/flux comparison for p=1.00975 (relative .000517/.001035), traced to edge derivative regularity; transformed quadrature x=1-(1-t)^4, with Jacobian, resolved it. Final local exit 0, maximum force commutator relative error 3.85566046e-9; emitted flux versus 2pi rho discrepancy 6.83068357e-9. No time-domain energy-drift claim.
+
+Measured low-k slopes across controls: g/gc=.9: .9999997425.. .9999998773; g/gc=1: -1.000000000493..-.999999999861; g/gc=1.1: .9999997043.. .9999998605. g_c ranged 5.1216693..13.1552432. Critical rho*k ranged 3.48450..38.51395, not universal. Detuned crossover scale .140821.. .244368. Pole q below threshold -.2222395..-.1534499, above .1431651.. .2084041; at tuned threshold |q|<4e-15 in computed matching. All 12 shapes show the exponent reversal, including every random control. Numerical pole roots found in specified search interval, not proof of exhaustive pole classification.
+
+Central p=2 refined (rtol 2e-12, N=2001):
+ratio .9: Eb=-3.8043084264596754, q=-.1806686847775504, rho(k=1e-5)=.0024778782703363833, crossover=.16181559062791617.
+ratio 1: Eb=-4.372044993616948, q=6.12e-16, rho=898140.59015075, rho*k=8.9814059015075.
+ratio 1.1: Eb=-4.9506650677546515, q=.16893395840180442, rho=.003447945906586297, crossover=.18941420658180458.
+Refined g_c=7.7953626580977335 versus 7.795362658340756 at coarse tolerance; central critical rho relative change about 6.1e-10. Refined force error <=1.08e-11 and flux error <=3.41e-11. These checks are numerical, no interval bounds. Arbitrarily close to zero, solver root error and finite resolution invalidate the computed asymptotic fit; exact law established separately under hypotheses.
+
+Reproduce OPENBLAS_NUM_THREADS=1 python as22.py. Executed source:
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, simpson
+from scipy.optimize import brentq
+from math import pi
+
+def experiment(p,a,b,ratio=1.,tol=2e-10,N=1001):
+    def profile(x): return (1-x*x)**p*(1+a*np.cos(2*pi*x)+b*np.cos(4*pi*x))
+    def dprofile(x):
+        c=1+a*np.cos(2*pi*x)+b*np.cos(4*pi*x)
+        return -2*p*x*(1-x*x)**(p-1)*c+(1-x*x)**p*(-2*pi*a*np.sin(2*pi*x)-4*pi*b*np.sin(4*pi*x))
+    def ode(g,E,y0,dense=False):
+        return solve_ivp(lambda x,y:[y[1],(-g*profile(x)-E)*y[0]],(0,1),y0,rtol=tol,atol=tol*.01,dense_output=dense,method='DOP853')
+    def edge(g):return ode(g,0,[0,1]).y[1,-1]
+    hi=1.
+    while edge(hi)>0:hi*=1.25
+    gc=brentq(edge,hi/1.25,hi,xtol=1e-13)
+    g=gc*ratio
+    def match(E):
+        u,d=ode(g,E,[1,0]).y[:,-1];return d+np.sqrt(-E)*u
+    Eb=brentq(match,-g*(1+abs(a)+abs(b))-.01,-1e-10,xtol=1e-13)
+    ground=ode(g,Eb,[1,0],True); t=np.linspace(0,1,N); x=1-(1-t)**4; jac=4*(1-t)**3; h=ground.sol(x)[0];kap=np.sqrt(-Eb)
+    norm=np.sqrt(simpson(h*h*jac,x=t)+h[-1]**2/(2*kap));h/=norm
+    k=np.geomspace(1e-5,.2,31);n=len(k)
+    y0=np.zeros((4,n));y0[1]=1
+    def rhs(t,z):
+        u,d,w,e=z.reshape(4,n);v=-g*profile(t)-k*k;f=g*dprofile(t)*ground.sol(t)[0]/norm
+        return np.array([d,v*u,e,v*w-f]).ravel()
+    s=solve_ivp(rhs,(0,1),y0.ravel(),rtol=tol,atol=tol*.01,method='DOP853',t_eval=x)
+    u,d,w,e=s.y.reshape(4,n,N);U,D=u[:,-1],d[:,-1];W,E=w[:,-1],e[:,-1]
+    I=simpson(u*(g*dprofile(x)*h)*jac,x=t,axis=1)
+    J=simpson(u*x*h*jac,x=t,axis=1)
+    z=1/(kap-1j*k)+1/(kap-1j*k)**2
+    J+=h[-1]*(U*z.real+D/k*z.imag)
+    den=D*D+k*k*U*U
+    rho=k/pi*I*I/den; rhoX=k/pi*J*J/den
+    A=W+U*(1j*k*W-E)/(D-1j*k*U)
+    flux=2*k*abs(A)**2
+    frc=np.max(abs(I/(-.5*(k*k-Eb)**2*J)-1)); flx=np.max(abs(flux/(2*pi*rho)-1))
+    assert frc<3e-6 and flx<3e-6,(p,a,b,ratio,frc,flx)
+    slope=np.polyfit(np.log(k[:9]),np.log(rho[:9]),1)[0]
+    u0,d0=ode(g,0,[0,1]).y[:,-1]
+    if ratio==1:assert abs(slope+1)<.001
+    else:assert abs(slope-1)<.001
+    def pole(q):
+        v,d=ode(g,-q*q,[0,1]).y[:,-1];return d+q*v
+    qpole=brentq(pole,-.8,.8,xtol=1e-13)
+    assert abs(qpole)<1e-9 if ratio==1 else np.sign(qpole)==np.sign(ratio-1)
+    return dict(qpole=qpole,p=p,a=a,b=b,ratio=ratio,gc=gc,Eb=Eb,slope=slope,rho0=rho[0],rho_end=rho[-1],crossover=abs(d0/u0),force_error=frc,flux_error=flx,threshold_amplitude=rho[0]*k[0] if ratio==1 else rho[0]/k[0])
+if __name__=='__main__':
+    import json
+    rng=np.random.default_rng(20261202)
+    shapes=[(p,0.,0.) for p in [1,2,3,4]]+[(float(rng.uniform(1,4)),float(rng.uniform(-.35,.35)),float(rng.uniform(-.25,.25))) for _ in range(8)]
+    for p,a,b in shapes:
+        for ratio in [.9,1.,1.1]:print(json.dumps(experiment(p,a,b,ratio)),flush=True)
+    for ratio in [.9,1.,1.1]:print('refine',json.dumps(experiment(2,0,0,ratio,2e-12,2001)),flush=True)
+~~~
+
+Physical prediction: cold atom in an independently calibrated symmetric finite-depth 1D trap. Sweep odd ionization channel through zero binding by adjusting depth, use weak dipole and trap translation drives, detect atom number flux energy-resolved. Threshold excess energy exponent changes from +1/2 to -1/2 only at tuned half-bound state; dipole/force ratios fixed by squared energy gap in amplitude. Kinetic-energy flux instead adds one power of excess energy, so measuring atom count vs kinetic power matters. Need finite drive duration/strength and resolution, sufficiently low transverse excitation and temperature; weak-drive result cannot predict unlimited emission from a single bound particle. No lab data, no relativistic causal model, no evidence of RH law. Generic controls show the half-power is not an arithmetic discriminator. This is standard threshold physics with a concrete probe comparison, not substantial novel discovery.
+
+RESUME HERE / manager handoff: AS22 fulfills P-M17. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped probe relation and asymptotic continuum flux; P1 OPEN. Retire simple tuned threshold as independent arithmetic selection. No user notification. Next distinct candidate pending board: reciprocal multichannel threshold mixing with symmetry-protected dark channel, investigate whether an exponent is robust under symmetry-preserving perturbations rather than externally depth-tuned, using independently calibrated local force and escape response; avoid manager multi-cusp and PS scattering assignments. No schedule or protected edits.
