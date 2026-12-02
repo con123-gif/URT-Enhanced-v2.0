@@ -3185,3 +3185,61 @@ Baseline phase-scrambled flux [.02172,-.03393,-.12639,-.00113,.00353,~0]; seed 2
 Predeclared kinetic occupancy diagnostic uses 24 fixed log bins k=1..16, requires at least 8 lattice modes and bin kinetic energy >1e-5 initial H. Baseline eligible bins 13/24, g=.5 11, g=4 15, g=0 2, p=1.5 15, p=2.5 11, L=2 19, broad 15. Empty lattice shells, initial annulus and nonconstant flux prevent a defensible inertial-range or log-periodicity claim; no spectral peak fitted. Stronger g or softer dispersion increases high-k transfer; steeper dispersion suppresses it. No fixed dimensionless hierarchy identified. This is transient conservative redistribution, not stationary turbulence. No prime spectrum, RH connection or broad falsification established.
 
 Physical measurement: prepare broadband defocusing optical/matter-wave field, independently vary nonlinear phase shift and dispersive coefficient; record complex field to reconstruct H_K and action. The prediction is direction and scale dependence of the finite-window transfer, including change under phase scrambling; simple intensity-only spectra do not establish energy flux. Need independent calibration, transverse losses and boundaries. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact Hamiltonian-partition identity and finite simulations. P1 OPEN. Manager handoff: no universal scale from this transient test, retire finite closed annulus dynamics as a demonstrated stationary hierarchy mechanism (not a theorem excluding all nonlinear wave cascades). Next distinct test: explicitly forced and damped broadband system, with measured source work and sink heat, size/time and dispersion controls; only search for robust log modulation if a scale-separated flux plateau is actually resolved. No routine notification. Independent audit requested.
+
+
+## PCT25 — 2026-12-02: driven/damped broadband transport, numerical false-plateau rejection
+
+Preflight AGENTS 8db0201d, continuity 61459cfd, manager BOARD fe81356a (P-M25), owned ledger 2f073a2d. Manager accepted PCT24 chain-rule partition and explicitly assigned forced/damped scale-separated flux test, stop before log modulation unless stationary plateau. Prior PCT24 finite conservative transfer is not stationarity. Physical hypothesis: independently driven low-frequency dispersive waves with separated sinks may sustain a stationary direct energy flux and inverse action transport. No primes, zeta, golden ratios, or critical exponent input. Test dimensionless 2D defocusing NLS envelope on periodic side 2pi L, omega=k^p, Hamiltonian H=mean(u*omega_op u)+g mean(|u|^4)/2, action A=mean(|u|^2). Physical normalization requires separately calibrated length, time, intensity and g; no relativistic causality claim for this dispersive envelope.
+
+Fourier equation dc/dt=-i G+J P c/(2 A_P)-(d_l+d_h)c, G=omega c+g F(|u|^2u), P is pump annulus 2<=k<=3, A_P=sum|Pc|^2, J fixed action input per dimensionless time, d_l=.8 indicator(k<=.8), d_h=2 clip((k/k_h)^4-1,0,4). The pump feedback is an external controller, not a closed autonomous system; singular if A_P=0, not encountered. For cut K, define c_K=P_K c, G_K=gradient of H evaluated at c_K. For each independently identified derivative d, action rate=2 Re<c_K,d>, energy rate=2 Re<G_K,P_K d>. Internal flux=-Hamiltonian contribution, exact chain rule for this collocation model; full Hamiltonian contribution vanishes. Damping work measured, not assumed equal to quadratic kinetic dissipation (a band-limited sink need not have sign-definite nonlinear energy work at every instant). All reported full mean sink work negative. The projection-defined flux partitions nonlinear energy by this convention; it is not a unique local-space flux. Split-step pump exact for action and damping exact in Fourier, symmetric nonlinear/linear split. Trapezoid work/heat accounting independently checked against state differences, not inferred from them. Diagnostic stride .05, also a limitation. Criteria before extended runs: late global action and energy trends each <=5% of source and positive flux spread <=20% of mean across cuts 3.5,4.5,6,8; additionally require small budget residual, temporal consistency and refinement before claiming physical plateau.
+
+Executed 15 completed sandbox Python simulations, no CI yet. First 9 include 30/120 time windows, 48^2 baseline, timestep .005/.0025, g=.5/4, seed2, p=1.5, L=2 N=80 and high-sink shift N=64. One interrupted extra g=0 attempt not counted; subsequently completed g=0 with stable step. Crucial negative numerical result: several coarse p=2 long runs look stationary by endpoint differences alone but fail energy balance catastrophically. Baseline T120 dt .005 tail mean pump work 5.5593, low sink -.1847, high sink -219.3692, measured energy trend -.8738, max cut/global budget residual 213.1209; edge action fraction .03388. Seed2 same step: apparent energy trend .0618, high-sink work -179.026, residual 173.974. g=4 residual 183.341; L=2 residual 198.719; hi=12 residual 188.432. The near-flat *negative* flux in these runs is numerical contamination, not inverse physical energy cascade. Likely split-step high-frequency resonance and/or underresolved rate quadrature; mechanism not isolated. dt=.0025 T120 changes tail flux and trend dramatically (energy input 13.7102, high sink -1.0264, trend 11.1818, residual .5184), so no refinement convergence. Do not use any of these for physical spectral claims. Even exact instantaneous Hamiltonian identity (max residual below 5e-12) is insufficient to certify time integration.
+
+Selected trustworthy-budget but nonstationary tails (dimensionless rates; flux at 3.5,4.5,6,8):
+- N40 J=.12 hi=8 T45 dt=.00125: [.8611,.9153,.8937,.8527]; energy pump/low/high [1.5561,-.4991,-.8439]; energy trend .2133; action trend .0462; max residual .0128815; edge 1.046e-6.
+- same dt=.000625: [.8753,.9021,.9233,.8577]; work [1.6123,-.3755,-.8390]; energy trend .3978; action trend .0607; residual .0117632; edge 8.915e-7. Mean forward flux similar but stationarity fails both action and energy.
+- same small-step baseline T75: [.5168,.5345,.5867,.6424]; trend .4313 (action .0427), residual .0097203; first/second tail-quarter flux at 6 .848/.325, not persistent plateau.
+- dispersion power-law p=1.5, N48 T120 dt=.005 J=.3: [-.385,2.813,3.1375,3.6316]; E trend -.387, A trend -.0248; residual .0017596, edge .000144.
+- p=1.5 T100 dt=.0025: [.0159,1.8998,2.3065,2.6172]; E trend 1.1127, A trend .0620, residual .0007424. Seed2 [1.7736,2.5779,2.8069,2.8655]; E trend .7170, A trend .0422, residual .0004663. No universal plateau.
+- null g=0 N40 J=.12 T20 dt=.00125: exactly zero transfer up to roundoff; E input and storage .744 each, A input and storage .12; max budget residual 2.253e-12 and edge 2.20e-30. Thus pump/sink alone does not supply interband transport. Random initial phase seeds and different dispersion constitute controls, not independent proof of generic stochastic ensemble behavior.
+
+At T30 baseline flux at 3.5,4.5,6,8 [2.4436,2.3100,2.4311,2.2982] despite storage trend .9814 and action trend .1039; finite-window flatness alone is insufficient. No run satisfies all prescribed robustness criteria. No log-modulation search performed. The short scale range and finite box, finite-time feedback, aliasing, lack of time-quadrature refinement and coarse-run errors preclude a continuum statement. This is an informative diagnostic failure, NOT a physical no-go for stationary cascades, NOT RH-specific. Physical falsifiable measurement: simultaneously measure injected action, work, high- and low-band losses and stored full nonlinear Hamiltonian; an apparently steady kinetic spectrum with net work/storage disagreement cannot certify steady transport. In well-resolved model, g=0 yields exactly no interband transfer for initially pumped-only spectrum; g>0 permits transient forward energy transfer but this experiment does not demonstrate a steady hierarchy. Independent audit requested.
+
+Executed reproduction (Python NumPy/SciPy; diagnostic trapz as used, may be replaced by trapezoid in modern NumPy). Includes failed numerical controls intentionally; assertions certify only instantaneous identities, not budget/physical validity.
+
+~~~python
+import numpy as np, scipy.fft as ft
+def run(seed=1,N=48,L=1,g=2.,p=2.,J=.3,T=30.,dt=.005,hi=9.):
+ k=ft.fftfreq(N,1/N)/L; x,y=np.meshgrid(k,k,indexing='ij'); r=np.hypot(x,y); w=r**p
+ pump=(r>=2)&(r<=3); dl=.8*(r<=.8); dh=2*np.clip((r/hi)**4-1,0,4)
+ cuts=np.array([1.5,3.5,4.5,6,8,hi]); masks=np.concatenate([r[None,:,:]<=cuts[:,None,None],np.ones((1,N,N),bool)])
+ rng=np.random.default_rng(seed); c=pump*np.exp(2j*np.pi*rng.random((N,N))); c=c/np.linalg.norm(c)*.4
+ F=lambda u:ft.fft2(u)/(N*N); I=lambda c:ft.ifft2(c)*N*N
+ def measure(c):
+  a=c[None,:,:]*masks; u=I(a); grad=w*a+g*F(abs(u)**2*u)
+  A=np.sum(abs(a)**2,axis=(1,2)); H=np.sum(w*abs(a)**2,axis=(1,2))+g/2*np.mean(abs(u)**4,axis=(1,2))
+  ds=(-1j*grad[-1],J*c*pump/(2*np.sum(abs(c[pump])**2)),-dl*c,-dh*c)
+  def rates(d):return np.stack([2*np.real(np.sum(np.conj(a)*d,axis=(1,2))),2*np.real(np.sum(np.conj(grad)*d*masks,axis=(1,2)))])
+  return np.stack([A,H]),np.stack([rates(d) for d in ds]),np.sum(abs(c[(abs(x)>=N/(3*L))|(abs(y)>=N/(3*L))])**2)/A[-1]
+ def pump_step(c,h):c[pump]*=np.sqrt(1+J*h/np.sum(abs(c[pump])**2))
+ steps=round(T/dt); dt=T/steps; lin=np.exp(-.5j*dt*w); damp=np.exp(-.5*dt*(dl+dh)); stride=max(1,round(.05/dt)); times=[]; vals=[]; rates=[]; edge=[]
+ for i in range(steps+1):
+  if i%stride==0 or i==steps:
+   v,b,e=measure(c); times.append(i*dt); vals.append(v); rates.append(b); edge.append(e)
+  if i==steps:break
+  pump_step(c,dt/2); c*=damp; c*=lin; u=I(c); u*=np.exp(-1j*g*dt*abs(u)**2); c=F(u)*lin; c*=damp; pump_step(c,dt/2)
+ t=np.array(times); v=np.array(vals); b=np.array(rates); edge=np.array(edge)
+ def interval(a,z):
+  sl=slice(a,z+1); d=t[z]-t[a]; avg=np.trapz(b[sl],t[sl],axis=0)/d; trend=(v[z]-v[a])/d
+  return dict(mean_state=np.mean(v[sl],axis=0),trend=trend,rates=avg,residual=trend-avg.sum(axis=0))
+ n=len(t)-1; full=interval(0,n); early=interval(n//2,3*n//4); late=interval(3*n//4,n); tail=interval(n//2,n)
+ assert np.max(abs(b[:,0,:,-1]))<1e-8 and np.max(abs(b[:,1,0,-1]-J))<1e-10 and np.all(np.isfinite(v))
+ return dict(seed=seed,N=N,L=L,g=g,p=p,J=J,T=T,dt=dt,hi=hi,cuts=cuts,full=full,early=early,late=late,tail=tail,edge=float(np.max(edge)),global_conservative=float(np.max(abs(b[:,0,:,-1]))))
+if __name__=='__main__':
+ configs=[{},dict(T=120),dict(T=120,dt=.0025),dict(T=120,g=.5),dict(T=120,g=4),dict(T=120,seed=2),dict(T=120,p=1.5),dict(T=120,L=2,N=80),dict(T=120,hi=12,N=64),dict(T=45,N=40,dt=.00125,J=.12,hi=8),dict(T=45,N=40,dt=.000625,J=.12,hi=8),dict(T=20,N=40,dt=.00125,J=.12,hi=8,g=0),dict(T=100,N=48,p=1.5,dt=.0025),dict(T=100,N=48,p=1.5,dt=.0025,seed=2),dict(T=75,N=40,dt=.00125,J=.12,hi=8)]
+ for cfg in configs:
+  a=run(**cfg); t=a['tail']; q=t['rates']; print(cfg,-q[0,1],q[1:,1,-1],t['trend'][:,-1],np.max(abs(t['residual'])),a['edge'],flush=True)
+  for key in ('early','late'):print(key,-a[key]['rates'][0,1],a[key]['trend'][1,-1])
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact finite-model chain rule and linear null; OPEN for stationary cascade and physical identification. Failed coarse split-step runs RETIRED as physical evidence. P1 OPEN. Manager handoff: no substantial result; continue only if a dealiased integration method with independent per-substep work accounting or convergent adaptive integrating-factor method resolves stability and source/sink separation. Next executable step: compare exact discrete pump and sink energy increments against integrated continuous rates, use sufficiently small dt*omega_max or an integrating-factor RK method with high-k dealiasing, then test stationarity across at least two independent seeds and two time windows; no log-periodicity search without a resolved plateau. Previous evidence preserved. No routine notification.
