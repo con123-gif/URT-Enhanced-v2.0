@@ -2242,3 +2242,69 @@ print('N',tot,'max trace/bound',mx,'max pose/bound',maxbound,'max clean pose',ma
 Physical measurement: independently calibrate timing resolution, common frame and both local angular sensors; select marked classes by full pose where separation is certified, then compare trace intervals and independent count rates, not rounded integer histograms. Absolute time uncertainty = (R/c)e_L. A near-degenerate time control can have well-separated traces; an equal-trace control can have different measured times. Real sensors may correlate errors; deterministic bounds do not require independence but the sampling receipt assumes it. This result does not identify wave trace amplitudes or prime logs; geometric arithmetic remains input. No universal physics claim. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped deterministic reconstruction bound, numerical test and finite-library discriminator; independent manager audit requested. P1 and G1 OPEN.
 
 RESUME HERE: P-I25 bounds finite-resolution trace/pose separation under cosine-flux pair sampling; manager audit P-I23/24/25 and PA24 finite-modulus extension still pending. Next distinct obligation: derive conservative measurement cost of *unbiased* tagged-class multiplicity estimation under known finite aperture and independently calibrated classification errors, with false-positive background controls; if cost defeats physically resolved long-orbit statistics, retire this pair-based family as direct arithmetic selector and leave global interference to manager. No routine notification.
+
+
+## P-I26 — 2026-12-02 UTC — unbiased marked-count cost with independently calibrated background
+
+Preflight: AGENTS.md and CONTINUITY_PROTOCOL.md read; BOARD latest P-M25 handoff blob fe81356a60377363e69642cdf1f6926f767b424b; MANUSCRIPT 886ca7498cf59c716d339d0559cd65b379a8fef9; OBLIGATIONS 3d43347e98dff419ee4fc6c4a72515edae1384a7; AUDIT_PA24.md c7a080ff28f68a2e11a50639bc1f832ccb6245a4. P-I23/24/25 remain pending full independent audit per manager; P-I26 is a follow-up under explicitly stipulated pair kernel, not independent validation of those results. Available conversation and user correction read; full 23 Nov–1 Dec transcripts and unrelated Cathedral queues not recovered or used. No old gate, workflow, board, schedule or other lane edit. Accepted PA24 finite-amplitude upper bound integrated into MANUSCRIPT only in manager's audited scope.
+
+### Exact pair-capture asymptotic and counting model
+
+Independently calibrated two identical radius-r disks in H² of curvature -1 in dimensionless units (physical lengths Rr,Rd), center distance d>2r, uniform outward Liouville flux launch at source; tag unobstructed individual image, not aggregate returns. With length L between boundary points, positive outward source and inward receiver direction cosines a_+,b_+, and boundary perimeter P=2pi sinh r, stipulate pair probability p=(1/(2P)) integral_boundaryA integral_boundaryB a_+ b_+/sinh L dsB dsA (P-I24 kernel). Thus p<=pi sinh r/sinh(d-2r), since L>=d-2r and cosines <=1. This is a finite aperture bound on a tagged probability, not an amplitude. In flat space replace sinh L by L, P by 2pi r, giving p<=pi r/(d-2r).
+
+A sharper fixed-r limit follows directly from the hyperboloid. Write c=cosh r, s=sinh r, X(theta)=(c,s cos theta,s sin theta), Y(phi)=Boost(d)X(phi), Lorentz product diag(-1,1,1). As d->infinity, cosh L~ e^d (c-s cos theta)(c+s cos phi)/2 uniformly (each factor >=exp(-r)). The two untruncated cosines converge uniformly to (c cos theta-s)/(c-s cos theta) and (-s-c cos phi)/(c+s cos phi). Since the asymptotic denominator factors are uniformly positive, bounded convergence applies to the angular pair integrals. The integral of (c cos theta-s)_+/(c-s cos theta)^2 is exactly 2: it is the derivative of sin theta/(c-s cos theta) on |theta|<acos(tanh r), with endpoint values +/-1, and zero outside. The receiver integral is the same by shift phi->phi+pi. Hence for fixed r>0,
+ p_H(d,r) ~ 2 sinh(r) exp(-d)/pi.
+For flat disks, L/d->1 uniformly, cosines ->cos theta,-cos phi; integrals of their positive parts equal 2, so p_flat~r/(pi d). These are independent geometry predictions, without prime/log-frequency inputs. They concern a single tagged, directly visible pair; other images, occlusion, dead time and correlations can invalidate an actual detection model.
+
+Assume a finite mark library with m_j=0 or 1 indicating a detectable class; for known capture p_j and independently calibrated classification efficiency eta_j>0 let q_j=eta_j p_j. True labels are retained or missed (no cross-talk unless explicitly included in a different calibrated mixing model). A Poisson launch count with expectation N and mutually exclusive class tags, plus independent Poisson background of rate b_j per expected launch, produces independent C_j~Pois(N(m_j q_j+b_j)). Independent matched blank control with exposure N0 gives D_j~Pois(N0 b_j). A shared exposure unit is one launched pulse; N,N0 dimensionless, b_j dimensionless expected false counts per launch. A background-only blank must preserve false-positive statistics; this is an assumption, not an established property of any hyperbolic wave detector. The same formulas describe separately interrogated independent channels with N exposures each, but then total source cost is larger. The library and tag resolution are assumptions, not claims of reconstructing unknown fundamental geometry. Under these assumptions inverse detection weighting yields
+ Mhat=sum_j (C_j/N-D_j/N0)/q_j,
+ E[Mhat]=sum_j m_j,
+ Var(Mhat)=sum_j [(m_j q_j+b_j)/N + b_j/N0]/q_j^2.
+This follows from Poisson thinning and independent Poisson variance; the estimator need not be integer or positive. Blank calibration is necessary for unbiasedness if b_j unknown. When N=N0, one occupied long class already contributes 1/(N q_j), or at least 2b_j/(N q_j²) if its background is nonzero. If eta is fixed, fixed absolute variance requires N of order exp(d) with no background and exp(2d) with fixed nonzero background; flat controls give orders d and d². These lower costs are only for tagged statistics, not total flux, time-correlated information, coherent waves or other detectors. A known finite library is especially favorable; unobserved classes outside it are not bounded.
+
+A stronger estimator-independent binary necessary exposure: distinguish absent vs one additional class in a specified tag, with known b, q and otherwise identical independent data. With equal priors, b=0 gives exact optimal Bayes error exp(-Nq)/2 (zero observed counts is the only ambiguous outcome). With b>0, Hellinger affinity of Pois(Nb) and Pois(N(b+q)) is A=exp[-N(sqrt(b+q)-sqrt(b))²/2], from summing the square roots of their mass functions. By Cauchy-Schwarz, TV<=sqrt(1-A²). Thus error <=epsilon<1/2 requires
+ N >= log(1/[4epsilon(1-epsilon)]) (sqrt(b+q)+sqrt(b))²/q².
+This is a necessary, not sufficient, exposure bound. It holds even with perfectly known b, so unknown b and independent blank data cannot reduce it within this statistical model. It is not a universal lower bound for other measurements with extra discriminating information. Background-dominated asymptotic is 4b log(1/[4epsilon(1-epsilon)])/q². For b=0 use exact expression above. At fixed launch rate f, expected time N/f; source work E_pulse*N for independently prepared pulses with cost E_pulse. Do not claim the count model is an energy conservation test of a wave equation. Passive ray speed is constant by geodesic flow, but actual actuator, receiver and blank costs are separate.
+
+### Executed certificate
+
+Local Python/NumPy command OPENBLAS_NUM_THREADS=1 python /tmp/pi26.py, exit 0. Midpoint aperture quadrature: 36 geometries (2 curvatures x 3 radii x 6 distances), 256² and 512² angular grids =72 pair evaluations. Maximum relative refinement discrepancy 3.999052e-5. All analytical upper-bound assertions passed. d=[2,4,6,8,10,12], r=[.02,.1,.25]. For r=.02 hyperbolic p at d=2,6,12 = .0017554250773, .00003156249505, .00000007823512245; flat p=.0031832008788,.0010610350305,.0005305216612. Illustrative instrument parameters eta=.8, b=1e-4 and target equal-prior binary error .05, independently specified test controls not empirical constants. At curved d=12,r=.02 necessary mean launch exposure is 36,789,504.2 in dark case; background-bound exposure is 169,633,532,909.4 even if b known. Flat same radius and distance gives 5425.29 and 9979.51 respectively. At r=.25,d=12 curved dark/background necessary exposures 2,912,868.6 and 1,067,286,966.4. These are estimates using finite quadrature p, not rigorous rounded exact hardware bounds. No real launches took place.
+
+24 Monte Carlo configurations (2 curvatures x 3 radii x 4 background controls: dark, constant, seeded independent uniform random, inverse-square power-law). Six mark slots with fixed m=[1,0,1,1,0,1], corresponding to the six independent pair distances. This is a synthetic, calibrated counting channel experiment, not a simultaneous full hyperbolic deck enumeration. Each uses 30,000 independent active+blank count-vector draws, 720,000 vector trials total. N=N0 set from predicted variance <=.04 (not fit to simulation). Maximum standardized mean discrepancy 2.247241; maximum relative sample variance discrepancy .01924992. All five-standard-error mean and six-percent variance assertions passed. Poisson aggregation means those vector draws are not counts of actually simulated launch trajectories. No physical apparatus or CI replay.
+
+Reproduction (executed operations):
+~~~python
+import numpy as np
+from math import pi,sinh,cosh,log,sqrt,ceil
+def pair(d,r,N,curved=True):
+ t=(np.arange(N)+.5)*2*pi/N;c=np.cos(t);s=np.sin(t)
+ if curved:
+  X=np.column_stack([np.full(N,cosh(r)),sinh(r)*c,sinh(r)*s]);n=np.column_stack([np.full(N,sinh(r)),cosh(r)*c,cosh(r)*s]);B=np.array([[cosh(d),sinh(d),0],[sinh(d),cosh(d),0],[0,0,1]])
+  Y=X@B.T;m=n@B.T;metric=np.array([-1,1,1]);C=-(X*metric)@Y.T;S=np.sqrt(C*C-1);a=(n*metric)@Y.T/S;b=(X*metric)@m.T/S;P=pi*sinh(r)*np.mean(np.maximum(a,0)*np.maximum(b,0)/S)
+  assert P<=pi*sinh(r)/sinh(d-2*r)
+ else:
+  n=np.column_stack([c,s]);X=r*n;Y=X+[d,0];V=Y[None,:,:]-X[:,None,:];S=np.linalg.norm(V,axis=-1);a=np.einsum('ik,ijk->ij',n,V)/S;b=-np.einsum('jk,ijk->ij',n,V)/S;P=pi*r*np.mean(np.maximum(a,0)*np.maximum(b,0)/S)
+  assert P<=pi*r/(d-2*r)
+ return P
+rng=np.random.default_rng(261202);ds=[2,4,6,8,10,12];rs=[.02,.1,.25];err=0;rows=[];eta=.8;b=1e-4;eps=.05
+for curved in [True,False]:
+ for r in rs:
+  ps=[]
+  for d in ds:
+   p=pair(d,r,512,curved);p0=pair(d,r,256,curved);err=max(err,abs(p/p0-1));ps.append(p)
+  q=eta*np.array(ps);N0=np.log(1/(2*eps))/q;N1=np.log(1/(4*eps*(1-eps)))*(np.sqrt(b+q)+sqrt(b))**2/q**2
+  rows.append((curved,r,ps,N0.tolist(),N1.tolist()));print('pair',curved,r,ps,'N dark',N0.tolist(),'N background bound',N1.tolist())
+print('max refinement',err);assert err<.001
+maxmean=0;maxvar=0;R=30000;cnt=0
+for curved,r,ps,_,_ in rows:
+ for mode in ['dark','constant','random','power']:
+  q=eta*np.array(ps);m=np.array([1,0,1,1,0,1]);bg={'dark':np.zeros(6),'constant':np.full(6,b),'random':b*rng.uniform(.1,2,6),'power':b*(np.array(ds)/2.)**(-2)}[mode]
+  N=ceil(np.sum((m*q+2*bg)/q**2)/.04);C=rng.poisson(N*(m*q+bg),(R,6));D=rng.poisson(N*bg,(R,6));est=np.sum((C-D)/(N*q),axis=1);var=np.sum((m*q+2*bg)/q**2)/N
+  z=abs(est.mean()-m.sum())/sqrt(var/R);ve=abs(est.var(ddof=1)/var-1);maxmean=max(maxmean,z);maxvar=max(maxvar,ve);cnt+=R
+  assert z<5 and ve<.06
+print('replicates',cnt,'max standardized mean deviation',maxmean,'max relative variance deviation',maxvar)
+~~~
+
+Physical prediction: compare measured exposure cost and calibrated capture probabilities versus physical separation dR at fixed rR and constant detector efficiency. Vary background independently (including blank, randomized and decaying power law). The geometric exponential penalty already occurs without arithmetic identifications, and fixed false-positive background squares that penalty in the binary detection limit. This falsifies a cheap long-orbit *tag-counting* selector in this explicitly restricted measurement model; it does not falsify other physical mechanisms or RH-as-physics. Distinguish exact native pair response from synthetic counting statistics, and distinguish actual arrival rate from independent tag probability. No evidence of arithmetic selection, no claim of novel general Poisson theory. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for conditional pair asymptotic and count-cost math; independent manager audit requested. RETIRED / SUPERSEDED as direct arithmetic-selection candidate: pair-aperture tagged counting without an independently specified arithmetic-generating mechanism (prior positive reconstruction results preserved). P1 and G1 OPEN.
+
+RESUME HERE: P-I26 answers manager P-M25 unbiased-count and false-positive task. P-I23/24/25/26 full independent audit pending. Recommend pivot away from repeated aperture tests to a distinct autonomous physical system only after continuity check and manager assignment; global homology/interference belongs to manager, no duplicate. Candidate independent discriminator if assigned: energy-normalized multiport coherent time-delay counting with fixed blind-port nulls and experimentally specified calibration, not imposed arithmetic spectral data. No substantial discovery notification. 
