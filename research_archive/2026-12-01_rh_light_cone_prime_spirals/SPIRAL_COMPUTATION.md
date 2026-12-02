@@ -3906,3 +3906,105 @@ Exact numerical receipt from second execution:
 Physical discriminator: build independently action-prepared, quasi-stationary nondispersive ring arrays with independently measured lengths and lossless calibrated couplers. Compare summed complex return traces, sweep bandwidth and phase offsets, and rewire at fixed total length. Generic continuous lengths predict the broad-band average approaches the independent-loop phase average, NOT the independent-path intensity. Prepared commensurabilities can produce layout-sensitive excess or deficit. Counting resonant positive angular frequencies tests the independent finite-length linear count. This is a concrete falsifiable prediction and a scoped negative result for this loop architecture; no emergent prime spectrum, no critical-line physical identification, no lab data, no claim to disprove the general RH-as-physics hypothesis. Status: model-internal derivation and executed finite certificate, independent manager audit pending; physical identification OPEN. No routine notification.
 
 RESUME HERE: manager audit the preparation/probe distinction, visit-class phase average and monotonic eigenphase count. Retire finite fixed-length nondispersive loops as an additive logarithmic asymptotic generator. Next cycle, follow updated BOARD; if no new assignment, test time-dependent internally coupled nonlinear loop modes with explicit conservation of combined mechanical and wave energy (not individually frozen J_i), distinguishing sideband comb from genuine autonomous resonance correlations. No competing queue.
+
+
+## SC14 — reciprocal mechanical/wave instability and autonomous return decoherence (2026-12-02)
+
+Manager handoff P-M8: internally coupled nonlinear loop modes, explicit combined energy, time-dependent return correlations; no frozen action assumption. Read current BOARD (blob 9b179049b18b19544a0de88bc3c0f664dc9ff40b), AGENTS (8db0201da965541e0487d6dd1271e010bdaa0972), continuity (61459cfddab270c187cf628ed60b84749d290a0c), own SC13 (6d5cd394b067548e668605747448a88c2caa06d3). SC13 prepared lengths with individually fixed actions and passive probe did not generate arithmetic. New model is reciprocal, with interloop action exchange and autonomous mechanical feedback. This is a reduced classical coupled-mode Hamiltonian, not a continuum Maxwell derivation or an experimentally calibrated device; the board's other lanes remain untouched.
+
+### Exact internal derivation
+
+N loop lengths L_i>0 in units ell0, sum L_i=N, conjugate constrained momenta p with sum p=0. z_i complex canonical wave amplitudes; G is the positive weighted graph Laplacian of a ring (positive hopping coefficients). In dimensionless time t, energy H is
+
+H = (1/2) sum p_i^2 + (kappa/2) sum (L_i-1)^2/L_i + sum |z_i|^2/L_i + z^* G z.
+
+Choose energy unit E0 and time unit t0=ell0/c_eff, canonical mechanical momentum unit E0*t0/ell0 and wave action unit E0*t0. Mechanical inertia, baseline wave frequency and elastic coefficient are model units/parameters, not measured constants or fitted to zeta. Kappa>0 and the inverse length oscillator term model a repulsive restoring elastic energy and fundamental loop frequency; hopping describes phenomenological coherent exchange. G fixed in time (constant couplers idealization). No arithmetic in dynamics. Hamilton equations are Ldot=p; pdot=P[(|z|^2+kappa/2)/L^2-kappa/2] where P removes mean; i zdot=diag(1/L)z+Gz. H, sum |z|^2, sum L, sum p conserved by Hamiltonian structure and U(1). Every finite energy trajectory stays away from L=0 by the divergent positive mechanical potential, and bounded p,z; this is globally defined finite-dimensional dynamics. No claim of local relativistic field completion.
+
+Homogeneous rotating solution L=1,p=0,z=A exp(-it) for connected graph, A real positive. Let x=L-1 and z=e^-it(A+a+ib). For nonconstant graph eigenmode with eigenvalue d>0, linearization reads adot=d b, bdot=-d a+A x, xdot=p, pdot=-(kappa+2A^2)x+2A a. Hence
+
+(omega^2-d^2)(omega^2-K)=2 A^2 d, K=kappa+2A^2.
+
+Two squared mode frequencies are [d^2+K +/- sqrt((d^2-K)^2+8 A^2 d)]/2. The lower branch is strictly negative iff 0<d<2A^2/K. At equality it is marginal; above it both branches positive. This is a finite, model-specific modulational instability: the homogeneous wave becomes unstable when the graph spectral gap is below the threshold, despite positive total energy. Positivity of H is not positivity of its constrained second variation about an excited rotating state. Fixed lengths remove this feedback and the homogeneous wave stays coherent. The transition is a continuous function of the mechanical stiffness and prepared action density, not a universal half-exponent or arithmetic selection rule. Exact algebra only; independent audit pending.
+
+Physical discriminator: independently measure the uncoupled loop frequency-length derivative, elastic stiffness, hopping Laplacian and wave action. Prepare equal loop actions, lengths and phases; seed a small zero-mean mechanical velocity eigenmode, measure exponential growth or bounded oscillation, then change mean hopping or stiffness. The formula predicts the transition and growth rate, and nonlinear depletion of coherent return is a separate observable. Absolute calibration, nonlinear coupling validity, dissipative losses and higher loop harmonics require lab work.
+
+### Executed certificate
+
+Ran OPENBLAS_NUM_THREADS=1 python /tmp/sc_loop.py in local container, exit 0. 28 small-perturbation cases (seven independently specified graphs, two hopping strengths, two time steps) and 16 larger random-momentum/control cases (four graphs, two steps, dynamic vs frozen). All have matched H initially within each perturbation class, exactly H=N+amp^2/2, with identical wave action. Equal, alternating golden, generic power w_i proportional sqrt(i), and four seeded random positive edge weights, all normalized to same mean hopping. Golden ratio is only an imposed comparison geometry. Seeded random zero-mean momentum perturbation is a control for spatial preparation, not a random-phase assumption about dynamics. Frozen control keeps mechanical momentum as a spectator bookkeeping energy, not a reciprocal physical actuator; it removes length feedback. Time integrator is Strang composition of exact hopping unitary half-step, local combined force/phase half-step, length drift, reverse half-steps. At fixed lengths local wave intensity is preserved during kick, so force constant. Numerical convergence checked by dt .04 vs .02, no interval enclosures. Sampled every .1 nominal time (actual .08 at coarse dt due to integer rounding); long-time means consequently are not exact uniform-continuous averages. Fits restricted to approximately linear amplitudes, can be biased by transient admixture.
+
+Fine dt=.02 results at mean hopping .6, initial momentum norm 1e-5, T=60: graph, lowest nonzero d, exact growth, fitted growth, minimum squared return coherence:
+equal .35147186 .32094243 .32336 .390051
+golden .32814897 .32213368 .32480742 .31205360
+power .28656895 .32032192 .32349880 .32812571
+random0 .26646886 .31758771 .32053945 .25322540
+random1 .31761444 .32215493 .32494989 .38121777
+random2 .27500643 .31890100 .32172524 .12165237
+random3 .27485341 .31887945 .32170870 .26783392
+
+At mean hopping 1.5, d = .87867966,.82037242,.71642236,.66617216,.79403611,.68751609,.68713352 respectively. Six graphs are linearly stable (threshold 2/3) and max projected length excursion 8.85e-6 to 1.66e-5; random0 is just unstable, exact growth .016939664, max excursion 9.28e-5 at T=60; no reliable exponent fit in this short record. This near-threshold result discriminates actual graph eigenvalue, not golden geometry or mean hopping alone. For the seven unstable strong-growth cases, fine fit error about 0.0024–0.0032 absolute, dominated by finite transient; coarse/fine fit difference below .00028. No statistical inference from these fixed configurations.
+
+Larger perturbation amp=.12, seed=11, T=120, mean hopping .6. Squared return C=|sum z|^2/(N sum |z|^2) = |<z(0),z(t)>|^2/||z(0)||^4. IPR=sum |z|^4/(sum |z|^2)^2. Fine dt dynamic: graph, latter-half mean C, minimum C, latter-half mean IPR:
+equal .67241272 .38985289 .27172666
+golden .61832254 .35137508 .30428734
+power .53350062 .21422490 .36513298
+random0 .60922389 .29928509 .27885335.
+All frozen controls C=1, IPR=.125. Dynamic power control loses more coherence than golden by these metrics. Largest fine/coarse latter-half C difference .003151 and IPR difference .003694. Minimum sampled length across cases >.38. Maximum sampled relative energy drift across all runs <6.0e-5 coarse and <1.5e-5 fine; wave action relative error <1e-11 and total length / momentum absolute error <2e-13. These errors are finite numerical diagnostics only. 44 cases completed without assertion failure. No spectrum claim from finite return traces, and no lab data. Exact linear instability gives a concrete physical discriminator but is not a new fundamental law or decisive broad falsification; no routine notification.
+
+Reproduction (executed source):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+N=8; A=1.; kappa=1.; K=kappa+2*A*A
+phi=(1+np.sqrt(5))/2
+
+def lap(w):
+ D=np.zeros((N,N))
+ for i,v in enumerate(w):
+  j=(i+1)%N;D[i,i]+=v;D[j,j]+=v;D[i,j]-=v;D[j,i]-=v
+ return D
+
+def rate(d):
+ lo=(d*d+K-np.sqrt((d*d-K)**2+8*A*A*d))/2
+ return np.sqrt(max(0,-lo))
+
+def run(w,dt,T,amp,seed=0,mode=True,frozen=False):
+ G=lap(w); ds,V=eigh(G); j=1+np.argmax([rate(d) for d in ds[1:]]) if not mode else 1
+ rng=np.random.default_rng(seed); p=V[:,j].copy() if mode else rng.normal(size=N);p-=p.mean();p*=amp/np.linalg.norm(p)
+ L=np.ones(N);z=np.ones(N,dtype=complex)*A
+ def H():return .5*np.dot(p,p)+.5*kappa*np.sum((L-1)**2/L)+np.sum(abs(z)**2/L)+np.vdot(z,G@z).real
+ E0=H();U=(V*np.exp(-.5j*dt*ds))@V.T
+ def kick(h):
+  nonlocal z,p
+  force=(abs(z)**2+.5*kappa)/L**2-.5*kappa
+  p+=h*(force-force.mean());z*=np.exp(-1j*h/L)
+ ts=[];ys=[];corr=[];ip=[];minL=1.;drift=0.;norm=0.;tot=0.
+ steps=round(T/dt); stride=round(.1/dt)
+ for m in range(steps+1):
+  if m%stride==0:
+   ts.append(m*dt);ys.append(abs(V[:,j]@(L-1)));corr.append(abs(z.sum())**2/(N*np.vdot(z,z).real));ip.append(np.sum(abs(z)**4)/np.sum(abs(z)**2)**2)
+   minL=min(minL,L.min());drift=max(drift,abs(H()-E0)/E0);norm=max(norm,abs(np.vdot(z,z).real-N)/N);tot=max(tot,abs(L.sum()-N),abs(p.sum()))
+  if m==steps:break
+  if frozen: z=U@(np.exp(-1j*dt/L)*(U@z));continue
+  z=U@z;kick(dt/2);L+=dt*p;assert L.min()>0;kick(dt/2);z=U@z
+ ts=np.array(ts);ys=np.array(ys);corr=np.array(corr);ip=np.array(ip);g=rate(ds[j]);mask=(ts>=max(4,3/g) if g else ts>4)&(ys>1e-10)&(ys<.005)&(ts<.7*T)
+ fit=np.polyfit(ts[mask],np.log(ys[mask]),1)[0] if g and mask.sum()>10 and mode else float('nan')
+ assert norm<1e-8 and tot<1e-8 and drift<.002
+ return dict(d=ds[j],g=g,fit=fit,maxx=ys.max(),corrmin=corr.min(),tailcorr=corr[ts>=T/2].mean(),tailipr=ip[ts>=T/2].mean(),minL=minL,drift=drift,norm=norm,tot=tot)
+
+if __name__=='__main__':
+ rng=np.random.default_rng(20261202)
+ patterns={'equal':np.ones(N),'golden':np.tile([1,phi],N//2),'power':np.arange(1,N+1)**.5}
+ for i in range(4):patterns[f'random{i}']=rng.uniform(.5,1.5,N)
+ for name,w in patterns.items():
+  w=w/w.mean();d0=eigh(lap(w),eigvals_only=True)[1]
+  for J in [.6,1.5]:
+   for dt in [.04,.02]:
+    r=run(J*w,dt,60,1e-5);print(name,J,dt,*(f'{r[k]:.8g}' for k in ['d','g','fit','maxx','corrmin','tailcorr','tailipr','minL','drift','norm','tot']))
+ for name in ['equal','golden','power','random0']:
+  w=patterns[name]/patterns[name].mean()*.6
+  for dt in [.04,.02]:
+   for frozen in [False,True]:
+    r=run(w,dt,120,.12,seed=11,mode=False,frozen=frozen);print('nonlinear',name,dt,frozen,*(f'{r[k]:.8g}' for k in ['tailcorr','corrmin','tailipr','minL','drift','norm','tot']))
+~~~
+
+RESUME HERE / manager handoff: independently audit Hamiltonian normalization and modulational eigenvalues. At fixed local parameters, ring gap tends to zero with size and the uniform rotating state is generically unstable; test nonlinear stationary branches with action constraint and whether stable localization frequencies remain smooth functions of preparation versus generic discrete soliton states. If no arithmetic-selective invariant, retire this architecture rather than accumulate equivalent spectra. No protected files, old projects, gates, schedules, or manager board modified. Status: exact internal model result and executed local numerical receipt; physical identification OPEN, CI and independent audit not asserted.
