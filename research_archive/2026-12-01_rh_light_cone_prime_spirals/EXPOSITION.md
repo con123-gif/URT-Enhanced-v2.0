@@ -4027,3 +4027,166 @@ console.log(JSON.stringify(experiment()));
 Physical discriminator: independently calibrate the gap and mechanical oscillator with phase modulation off, measure both complex mode quadratures and shape velocity, compare coherent round-trip return (reverse mechanical velocity and complex-conjugate amplitudes) with an ensemble receiving calibrated energy-neutral phase shifts. Monitor energy before and after each intervention, absolute mode actions, and population versus phase, not just population averages. Identical instantaneous action/energy do not imply identical subsequent populations. Deliberately random-phase samples cannot demonstrate bathless equilibration. No lab measurements, CI rerun or independent audit.
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact Hamiltonian reversal, ideal kick invariants and finite numerical control. No user-facing discovery. Retain as population-vs-coherence control; retire interpreting 1/2 average from generic random phase as arithmetic selection. RESUME HERE: test genuinely autonomous third-mode phase memory and distinguish phase averaging from transport of conserved energy into a separately measurable mode; avoid another externally randomized two-mode sweep. No board or schedule changes.
+
+
+## X29 — 2026-12-02 UTC: autonomous phase-memory oscillator, independent energy transport and failed long-horizon resolution
+
+Manager BOARD latest tail assigns X28 continuation to synthesis (third mode as phase-memory reservoir). Exposition preflight blob 63b049844e7259c7e381cd8e14c91e89395a5703. Root AGENTS read, previous X28 receipt and latest board handoff read. No old proof work. Hypothesis: a third, independently dynamical harmonic mode can disperse the observable two-state phase without external intervention; if there is real energy transport, its separately measurable bare oscillator energy must satisfy a local work law. Test with coupling off, power-tail detuning, material frequency sweeps, and randomized parameters, not arithmetic data.
+
+Hamiltonian H=M(v²+Omega²q²)/2 + m(w²+nu²r²)/2 + N[omega0+g Sx+(d(q)+k r)Sz]. q,r dimensionless generalized coordinates, v,w inverse time, M,m energy*time², Omega,nu,g,d,k,omega0 inverse time, N action. d(q)=a tanh(q) or a q/sqrt(1+q²) or a atan(q); omega0=3 and Omega=.04. Equations qdot=v, vdot=-Omega²q-N d'(q)Sz/M, rdot=w, wdot=-nu²r-N k Sz/m, Sdot=2(g,0,d+k r) cross S. Conserves H, N and |S|². Exact third-mode bare energy Er=m(w²+nu²r²)/2 has work law dEr/dt=-N k Sz w. This is a physically measurable local port power, not population or spectral phase. Interaction energy N k r Sz must be included in H; reservoir bare energy increase is not by itself irreversible heating. Completing the square in r bounds H below (bounded spin and d, positive masses/frequencies); wave contribution by itself need not be globally positive for arbitrarily large r, model valid as a local constitutive approximation. Time reversal flips v,w,Sy and leaves all else invariant, so apparent phase dispersion can coexist with exact dynamical reversibility. No bath or imposed time-dependent drive.
+
+FIRST EXECUTION FAILED acceptance: T=8pi/Omega, 20480 steps with one 40960 refinement, 54 forward and 22 reversed trajectories. Sampled maximum H drift 3.066e-14 and work residual 4.502e-15, but baseline final population changed by .264026 and reservoir energy by .000169322 under refinement; max return discrepancy 1.07658, squared spin norm error 2.206e-5. Do not use these long-horizon populations, energies or echoes as converged; tiny conservation error did not diagnose trajectory accuracy. The baseline long-horizon run was repeated at three resolutions in the second experiment. No claim of chaos from these discrepancies alone.
+
+SECOND EXECUTION V8 RK4 at T=2pi/Omega, 32768 steps (65536 refinements), same models. Initial spin ground instantaneous, reservoir initially at rest for material tests; also two phase ensembles of 16 evenly spaced initial oscillator phases with same bare reservoir energy and matched total H using q velocity, one with k=.35 and one uncoupled; coupled ensemble repeated at double resolution. These are deterministic phase samples, not a statistical confidence interval. At eight fixed sample times define transverse spin coherence in instantaneous local basis e=(d+k r,0,-g)/sqrt(g²+(d+k r)²), e_y; ensemble visibility is magnitude of mean complex transverse spin divided by mean individual transverse magnitude. This measures phase dispersion in a consistent local basis, not purity of a common reduced density matrix if q,r differ across trials. Compare with direct Er and integrated work; no identification of physical irreversibility.
+
+Executed summary (dimensionless units, sampled maxima, no continuum error certificate; accepted flag covers short-time suite only):
+```json
+{
+  "shortForward": 70,
+  "shortReverse": 22,
+  "maxE": 1.4137996329210978e-16,
+  "maxNorm": 4.5494275013879815e-10,
+  "maxWork": 1.7564075194265172e-17,
+  "maxEcho": 1.6695453902370644e-9,
+  "refP": 1.8108613497602732e-9,
+  "refEr": 4.527961664467506e-14,
+  "ensembleRefMaxP": 3.622719901841265e-9,
+  "ensembleRefMaxEr": 1.3757502081990225e-12,
+  "baselinePeakEr": 0.0001556471949084193,
+  "baselineFinalEr": 0.000115047953088624,
+  "baselineFinalP": 0.6853327267498593,
+  "baselineInitialE": 0.004309748967940515,
+  "baselineWork": 0.00011504795308862516,
+  "controlPeakEr": 0,
+  "randomPeakRange": [
+    0.000006562111821541845,
+    0.0009498021747712905
+  ],
+  "on": {
+    "k": 0.35,
+    "visibility": [
+      0.9265507634714629,
+      0.32098169507172997,
+      0.12457082702071866,
+      0.15580141940073808,
+      0.25777612470311423,
+      0.2514373513011254,
+      0.2713033536407632,
+      0.22454896923113682
+    ],
+    "meanP": 0.4997894207188441,
+    "meanErChange": 0.00016698765803895073,
+    "meanAbsErChange": 0.00018100425687525847,
+    "meanPeakDelta": 0.00022445240124949428,
+    "initialESpread": 1.734723475976807e-18
+  },
+  "off": {
+    "k": 0,
+    "visibility": [
+      1.0000000000000002,
+      0.9999999999999998,
+      1,
+      0.9999999999999998,
+      0.9999999999999998,
+      0.9999999999999996,
+      1.0000000000000004,
+      1
+    ],
+    "meanP": 0.7811847187824233,
+    "meanErChange": -1.9735867671025198e-19,
+    "meanAbsErChange": 4.396100996249819e-19,
+    "meanPeakDelta": 1.1240127210064565e-18,
+    "initialESpread": 0
+  },
+  "onRef": {
+    "k": 0.35,
+    "visibility": [
+      0.9265507634810501,
+      0.32098169507103874,
+      0.12457082706442618,
+      0.1558014192867334,
+      0.25777612455748933,
+      0.2514373509378041,
+      0.2713033507650591,
+      0.22454897238131571
+    ],
+    "meanP": 0.49978942006374394,
+    "meanErChange": 0.00016698765818559793,
+    "meanAbsErChange": 0.0001810042569929447,
+    "meanPeakDelta": 0.00022445260848664623,
+    "initialESpread": 1.734723475976807e-18
+  },
+  "long": [
+    {
+      "steps": 20480,
+      "P": 0.8408682757557501,
+      "Er": 0.00021134302770230818,
+      "maxE": 1.1240140762591722e-14,
+      "maxWork": 1.4669255393728875e-15,
+      "maxNorm": 0.000004309688567794012,
+      "echo": 1.0044443164222812
+    },
+    {
+      "steps": 40960,
+      "P": 0.5768421903879523,
+      "Er": 0.0003806647743858158,
+      "maxE": 7.225123277443402e-16,
+      "maxWork": 7.128629284092192e-17,
+      "maxNorm": 1.297218804596767e-7,
+      "echo": 0.0569960127799721
+    },
+    {
+      "steps": 81920,
+      "P": 0.5586192441075183,
+      "Er": 0.0003916624733992574,
+      "maxE": 7.806255641895632e-17,
+      "maxWork": 1.3227266504323154e-17,
+      "maxNorm": 4.074180548485629e-9,
+      "echo": 0.00028674640001330465
+    }
+  ],
+  "accepted": true
+}
+```
+
+Short-time material run receipts:
+```json
+[{"spec":{"g":0.12,"a":0.8,"N":0.0005,"M":1,"m":0.12,"nu":0.065,"k":0.35,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004309748967940515,"finalP":0.6853327267498593,"finalEr":0.000115047953088624,"peakEr":0.0001556471949084193,"work":0.00011504795308862516,"maxE":2.7755575615628914e-17,"maxNorm":8.887346414354624e-11,"maxWork":2.4936649967166602e-18,"echo":9.852044180469477e-11},{"spec":{"g":0.12,"a":0.8,"N":0.0005,"M":1,"m":0.12,"nu":0.065,"k":0,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004309748967940515,"finalP":0.9082885674154824,"finalEr":0,"peakEr":0,"work":0,"maxE":6.418476861114186e-17,"maxNorm":2.241273833192281e-11,"maxWork":0,"echo":2.2541413180476866e-11},{"spec":{"g":0.12,"a":0.8,"N":0.0005,"M":1,"m":0.12,"nu":0.0325,"k":0.35,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004309748967940515,"finalP":0.13537407968815207,"finalEr":0.0008657443579584634,"peakEr":0.0008657443579584634,"work":0.0008657443579584588,"maxE":3.642919299551295e-17,"maxNorm":1.0389467064442215e-12,"maxWork":6.5052130349130266e-18,"echo":1.4792027083597582e-12},{"spec":{"g":0.12,"a":0.8,"N":0.0005,"M":1,"m":0.12,"nu":0.13,"k":0.35,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004309748967940515,"finalP":0.9996596373524975,"finalEr":0.00003008594500322088,"peakEr":0.0000441981145269903,"work":0.00003008594500322162,"maxE":5.637851296924623e-17,"maxNorm":1.942890293094024e-11,"maxWork":8.538092108323347e-19,"echo":1.9059753775252375e-11},{"spec":{"g":0.12,"a":0.8,"N":0.0005,"M":1,"m":0.12,"nu":0.26,"k":0.35,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004309748967940515,"finalP":0.867412997639221,"finalEr":0.0000044907442843572516,"peakEr":0.000011003358332137643,"work":0.000004490744284357539,"maxE":2.3418766925686896e-17,"maxNorm":2.3363422307909332e-11,"maxWork":6.191810844428935e-19,"echo":2.260069908999185e-11},{"spec":{"g":0.12,"a":0.8,"N":0.0005,"M":1,"m":0.12,"nu":0.065,"k":0.35,"shape":1,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004337232857055659,"finalP":0.41945842166951147,"finalEr":0.00015635489455680161,"peakEr":0.00016265725271493985,"work":0.00015635489455679847,"maxE":1.2836953722228372e-16,"maxNorm":8.054834577109204e-11,"maxWork":3.144186300207963e-18,"echo":1.817230255163338e-10},{"spec":{"g":0.12,"a":0.8,"N":0.0005,"M":1,"m":0.12,"nu":0.065,"k":0.35,"shape":2,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.0042530945006714555,"finalP":0.33291823687658306,"finalEr":0.0001788934043346638,"peakEr":0.0001884081513937623,"work":0.00017889340433466269,"maxE":4.2500725161431774e-17,"maxNorm":1.7471613045216827e-10,"maxWork":1.81603863891322e-18,"echo":4.1158226610354744e-10},{"spec":{"g":0.12,"a":0.8,"N":0.0005,"M":1,"m":0.12,"nu":0.065,"k":0.175,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004309748967940515,"finalP":0.8181307313275636,"finalEr":0.0000303507212798412,"peakEr":0.00003157513418768635,"work":0.00003035072127984092,"maxE":4.2500725161431774e-17,"maxNorm":3.109001944778811e-11,"maxWork":6.403569081242511e-19,"echo":3.0295987940576197e-11},{"spec":{"g":0.12,"a":0.8,"N":0.0005,"M":1,"m":0.12,"nu":0.065,"k":0.525,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004309748967940515,"finalP":0.8094406164475054,"finalEr":0.0002659391932781412,"peakEr":0.0005666678835653793,"work":0.00026593919327814515,"maxE":7.28583859910259e-17,"maxNorm":4.5494275013879815e-10,"maxWork":7.37257477290143e-18,"echo":1.6695453902370644e-9},{"spec":{"g":0.12,"a":0.817814778117463,"N":0.0005,"M":1,"m":0.15574654477648436,"nu":0.09132591497153045,"k":0.1866687572491355,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004301261910779982,"finalP":0.7985395953416581,"finalEr":0.000019849547507292873,"peakEr":0.00002610368616525677,"work":0.000019849547507293154,"maxE":2.42861286636753e-17,"maxNorm":2.8712476840553336e-11,"maxWork":3.7608262858090935e-19,"echo":2.8380853223097802e-11},{"spec":{"g":0.12,"a":0.7275838332716376,"N":0.0005,"M":1,"m":0.17035874574445187,"nu":0.07673427345231176,"k":0.2564193135523237,"shape":1,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004369128957314712,"finalP":0.8145547743924814,"finalEr":0.00007984943013944868,"peakEr":0.00007984943013944868,"work":0.00007984943013944772,"maxE":3.9898639947466563e-17,"maxNorm":1.1795009413617663e-11,"maxWork":1.1248597539537109e-18,"echo":1.0947132089711431e-11},{"spec":{"g":0.12,"a":0.7835085900034755,"N":0.0005,"M":1,"m":0.15263837079517542,"nu":0.13951984725892547,"k":0.1995204476569779,"shape":2,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004262139356501116,"finalP":0.4164390942163809,"finalEr":5.04643951068329e-7,"peakEr":0.000006562111821541845,"work":5.046439510683074e-7,"maxE":8.933825901280557e-17,"maxNorm":4.409295151219794e-11,"maxWork":4.404571325722362e-20,"echo":4.386568885905717e-11},{"spec":{"g":0.12,"a":0.9376684159506112,"N":0.0005,"M":1,"m":0.14635223320685325,"nu":0.13122199548408392,"k":0.19520665234187617,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004244065713445084,"finalP":0.4247860856399223,"finalEr":9.987638754485471e-7,"peakEr":0.00000742379741411034,"work":9.987638754485615e-7,"maxE":3.469446951953614e-17,"maxNorm":7.046763172979809e-11,"maxWork":6.522153693858113e-20,"echo":7.04672986628907e-11},{"spec":{"g":0.12,"a":0.7929937377106399,"N":0.0005,"M":1,"m":0.09883327784948051,"nu":0.09252459321171047,"k":0.411413096350152,"shape":1,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.0043403226256634175,"finalP":0.1317199980194847,"finalEr":0.00009009004070556174,"peakEr":0.00009747381789026287,"work":0.0000900900407055604,"maxE":2.6020852139652106e-17,"maxNorm":2.7718494166606433e-11,"maxWork":1.938011383317839e-18,"echo":2.599498394317834e-11},{"spec":{"g":0.12,"a":0.9290411873254925,"N":0.0005,"M":1,"m":0.09126134290359914,"nu":0.035163990501314406,"k":0.468346791381482,"shape":2,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004182218501330107,"finalP":9.710875514823414e-8,"finalEr":0.00012837548180921488,"peakEr":0.0009498021747712905,"work":0.0001283754818092311,"maxE":1.1275702593849246e-16,"maxNorm":1.0436096431476471e-14,"maxWork":1.7564075194265172e-17,"echo":3.848310559106949e-14},{"spec":{"g":0.12,"a":0.6784523425158113,"N":0.0005,"M":1,"m":0.17249860907904802,"nu":0.08764556512236596,"k":0.4008370559592731,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004367517978950358,"finalP":0.46658113654942335,"finalEr":0.000052574122399015994,"peakEr":0.00007061590382045724,"work":0.000052574122399017376,"maxE":3.209238430557093e-17,"maxNorm":1.5356604876615165e-11,"maxWork":1.5788694136820158e-18,"echo":1.545430450278218e-11},{"spec":{"g":0.12,"a":0.7775335606653243,"N":0.0005,"M":1,"m":0.15835473633371294,"nu":0.15820636903867127,"k":0.45618402617285025,"shape":1,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004347137863192749,"finalP":0.04220760539635665,"finalEr":5.373381451359115e-9,"peakEr":0.00002551534825179518,"work":5.3733814513710365e-9,"maxE":1.1535911115245767e-16,"maxNorm":1.173217079042388e-11,"maxWork":1.0987605512664377e-19,"echo":1.1403322730529908e-11},{"spec":{"g":0.12,"a":0.7893944065552205,"N":0.0005,"M":1,"m":0.14815668809227645,"nu":0.12346136864274741,"k":0.3017239632946439,"shape":2,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004258911628650595,"finalP":0.8928121988570878,"finalEr":0.00001691336343693527,"peakEr":0.000019749546971267626,"work":0.00001691336343693546,"maxE":2.862293735361732e-17,"maxNorm":3.490008282369672e-11,"maxWork":2.0328790734103208e-19,"echo":3.576716700592897e-11},{"spec":{"g":0.12,"a":0.7730821738485247,"N":0.0005,"M":1,"m":0.14049824296496807,"nu":0.04617077874019743,"k":0.40383010827237736,"shape":0,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004322564192614684,"finalP":0.6041774042834913,"finalEr":0.0004787723573369845,"peakEr":0.0005724303525098806,"work":0.00047877235733697807,"maxE":5.551115123125783e-17,"maxNorm":5.914380096783134e-11,"maxWork":8.565197162635485e-18,"echo":6.550323267656492e-11},{"spec":{"g":0.12,"a":0.8471500003244727,"N":0.0005,"M":1,"m":0.1600441939663142,"nu":0.10056599028408528,"k":0.3775678330962546,"shape":1,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.00431642129280948,"finalP":0.013249890413656706,"finalEr":0.00011444881429730973,"peakEr":0.00011444881429730973,"work":0.00011444881429731003,"maxE":9.80118763926896e-17,"maxNorm":2.0212498341720675e-11,"maxWork":4.0657581468206416e-19,"echo":1.9785617588752302e-11},{"spec":{"g":0.12,"a":0.7710960768628865,"N":0.0005,"M":1,"m":0.177264235233888,"nu":0.05867159185931087,"k":0.39372283904114735,"shape":2,"amp":0,"phase":0,"match":false,"steps":32768,"halves":2,"reverse":true},"initE":0.004268944760059972,"finalP":0.7841679475081502,"finalEr":0.00006606395059762042,"peakEr":0.000173726909053291,"work":0.00006606395059762192,"maxE":9.454242944073599e-17,"maxNorm":9.118505950311828e-11,"maxWork":3.4423418976414766e-18,"echo":1.6679901904126382e-10}]
+```
+
+The zero-coupling reservoir remains unexcited exactly when prepared at rest; coupled reservoir obtains finite bare energy, matched by signed work within sampled numerical tolerance. The phase-ensemble comparison separates phase dispersion from actual energy exchange, subject to the resolution checks above. Short-time acceptance met. Material-dependent coherent transfer and dephasing do not establish equilibration. Exact reversal excludes treating this finite reversible Hamiltonian as intrinsically dissipative; numerical reversal can be ill-conditioned. No prime or zeta data enter dynamics; no arithmetic-specific spectrum measured or predicted. No fundamental RH law established. These results are generic controls, not an arithmetic falsification.
+
+Reproduce with Node.js (prints full individual receipts; accepted flag explicitly reports numerical gate, long runs intentionally retained as resolution diagnostics):
+```js
+function experiment(){
+const O=.04,A=2;
+function run({g=.12,a=.8,N=.0005,M=1,m=.12,nu=.065,k=.35,shape=0,amp=0,phase=0,match=false,steps=32768,halves=2,reverse=false}={}){
+const T=halves*Math.PI/O,dt=T/steps,det=q=>shape===0?[a*Math.tanh(q),a/Math.cosh(q)**2]:shape===1?[a*q/Math.sqrt(1+q*q),a/(1+q*q)**1.5]:[a*Math.atan(q),a/(1+q*q)];
+let q=-A,r=amp*Math.cos(phase),w=-nu*amp*Math.sin(phase),d=det(q)[0]+k*r,b=Math.hypot(g,d),v=0;
+if(match){let excess=.0003+N*(b-Math.hypot(g,det(q)[0]));if(excess<0)throw Error("negative matched kinetic");v=Math.sqrt(2*excess/M);}
+let y=[q,v,r,w,-g/b,0,-d/b,0],start=y.slice();
+function obs(s){let [q,v,r,w,x,j,z]=s,d=det(q)[0]+k*r,b=Math.hypot(g,d),Er=m*(w*w+nu*nu*r*r)/2,Eq=M*(v*v+O*O*q*q)/2,Ew=N*(3+g*x+det(q)[0]*z),Ei=N*k*r*z;return {Er,Eq,Ew,Ei,E:Er+Eq+Ew+Ei,P:(1+(g*x+d*z)/b)/2,cx:(d*x-g*z)/b,cy:j,norm:x*x+j*j+z*z};}
+function f([q,v,r,w,x,j,z]){let [d,dp]=det(q);d+=k*r;return [v,-O*O*q-N*dp*z/M,w,-nu*nu*r-N*k*z/m,-2*d*j,2*(d*x-g*z),2*g*j,-N*k*z*w];}
+function step(s){let add=(v,k,h)=>v.map((x,i)=>x+h*k[i]),u=f(s),v=f(add(s,u,dt/2)),w=f(add(s,v,dt/2)),z=f(add(s,w,dt));return s.map((x,i)=>x+dt*(u[i]+2*v[i]+2*w[i]+z[i])/6);}
+let init=obs(y),maxE=0,maxNorm=0,maxWork=0,peakEr=init.Er,peakDelta=0,records=[];
+for(let i=0;i<steps;i++){y=step(y);if(i%32===0||i===steps-1){let p=obs(y);maxE=Math.max(maxE,Math.abs(p.E-init.E));maxNorm=Math.max(maxNorm,Math.abs(p.norm-1));maxWork=Math.max(maxWork,Math.abs(p.Er-init.Er-y[7]));peakEr=Math.max(peakEr,p.Er);peakDelta=Math.max(peakDelta,Math.abs(p.Er-init.Er));}if((i+1)%(steps/8)===0)records.push(obs(y));}
+let final=obs(y),work=y[7],echo=null;
+if(reverse){y[1]*=-1;y[3]*=-1;y[5]*=-1;for(let i=0;i<steps;i++)y=step(y);y[1]*=-1;y[3]*=-1;y[5]*=-1;echo=Math.max(...y.slice(0,7).map((x,i)=>Math.abs(x-start[i])));}
+return {spec:{g,a,N,M,m,nu,k,shape,amp,phase,match,steps,halves,reverse},init,final,work,peakEr,peakDelta,maxE,maxNorm,maxWork,echo,records};
+}
+let specs=[{}, {k:0},{nu:.0325},{nu:.13},{nu:.26},{shape:1},{shape:2},{k:.175},{k:.525}];let seed=429;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+for(let i=0;i<12;i++)specs.push({nu:.035+.14*rnd(),k:.12+.35*rnd(),a:.65+.3*rnd(),m:.09+.12*rnd(),shape:i%3});
+let rows=specs.map(s=>run({...s,reverse:true})),ref=run({steps:65536,reverse:true});
+function ensemble(k,steps=32768){let r=Array.from({length:16},(_,i)=>run({k,amp:.5,phase:2*Math.PI*i/16,match:true,steps}));let mean=f=>r.reduce((s,x)=>s+f(x),0)/r.length,vis=j=>{let x=mean(t=>t.records[j].cx),y=mean(t=>t.records[j].cy),m=mean(t=>Math.hypot(t.records[j].cx,t.records[j].cy));return m?Math.hypot(x,y)/m:0;};return {k,rows:r,visibility:Array.from({length:8},(_,j)=>vis(j)),meanP:mean(x=>x.final.P),meanErChange:mean(x=>x.final.Er-x.init.Er),meanAbsErChange:mean(x=>Math.abs(x.final.Er-x.init.Er)),meanPeakDelta:mean(x=>x.peakDelta),initialESpread:Math.max(...r.map(x=>x.init.E))-Math.min(...r.map(x=>x.init.E))};}
+let on=ensemble(.35),off=ensemble(0),onRef=ensemble(.35,65536),long=[20480,40960,81920].map(steps=>run({steps,halves:8,reverse:true})),all=[...rows,ref,...on.rows,...off.rows,...onRef.rows],max=k=>Math.max(...all.map(x=>x[k]??0));
+function strip(e){let {rows,...r}=e;return r}
+let summary={shortForward:all.length,shortReverse:rows.length+1,maxE:max("maxE"),maxNorm:max("maxNorm"),maxWork:max("maxWork"),maxEcho:max("echo"),refP:Math.abs(ref.final.P-rows[0].final.P),refEr:Math.abs(ref.final.Er-rows[0].final.Er),ensembleRefMaxP:Math.max(...on.rows.map((x,i)=>Math.abs(x.final.P-onRef.rows[i].final.P))),ensembleRefMaxEr:Math.max(...on.rows.map((x,i)=>Math.abs(x.final.Er-onRef.rows[i].final.Er))),baselinePeakEr:rows[0].peakEr,baselineFinalEr:rows[0].final.Er,baselineFinalP:rows[0].final.P,baselineInitialE:rows[0].init.E,baselineWork:rows[0].work,controlPeakEr:rows[1].peakEr,randomPeakRange:[Math.min(...rows.slice(9).map(x=>x.peakEr)),Math.max(...rows.slice(9).map(x=>x.peakEr))],on:strip(on),off:strip(off),onRef:strip(onRef),long:long.map(x=>({steps:x.spec.steps,P:x.final.P,Er:x.final.Er,maxE:x.maxE,maxWork:x.maxWork,maxNorm:x.maxNorm,echo:x.echo}))};
+summary.accepted=summary.maxE<1e-9&&summary.maxNorm<2e-5&&summary.maxWork<1e-10&&summary.maxEcho<2e-4&&summary.refP<5e-5&&summary.refEr<1e-8&&summary.ensembleRefMaxP<5e-5&&summary.ensembleRefMaxEr<1e-8&&summary.controlPeakEr===0&&summary.baselinePeakEr>1e-7&&summary.on.initialESpread<1e-14&&summary.off.initialESpread<1e-14;
+return {summary,rows,ref,on,off,onRef,long};
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Independent laboratory discriminator: measure the third oscillator's velocity and displacement and the spin quadrature Sz, verify integrated force-times-velocity against its energy, measure complex coherence independently, then reverse both mechanical velocities and conjugate wave amplitudes. Matched-energy preparations are necessary; a reduction in ensemble visibility without the work signature is not evidence of energy transport, and work with an exact echo symmetry is not evidence of irreversibility. No physical experiment or CI rerun claimed.
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact conservation/work identity; short numerical gate accepted, long numerical convergence not established. No substantial discovery notification. Retain as a control against conflating coherence loss, transport and equilibration, and against using energy conservation as a trajectory error certificate. RESUME HERE: retire this generic reversible family instead of accumulating parameter sweeps; if manager identifies physical need, test a genuinely many-mode local reservoir with independent density-of-states and finite-size return-time scaling. No board, schedule, workflow or previous result changes.
