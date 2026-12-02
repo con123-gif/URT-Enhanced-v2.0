@@ -3151,3 +3151,103 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (selection, repeated-sector scale identity, eventual-sign obstruction under stated assumptions). P1 OPEN. Unlike continuous GP dipole separation, this model really responds to integer gcd, but material-dependent torque and prepared winding counts are insufficient to identify prime-log physics. No substantial fundamental discovery notification; prior research and schedules preserved. Independent audit requested. RESUME HERE: test whether non-repeated perturbation modes destabilize repeated relaxed windings, by deriving Bloch-sector Hessian and comparing actual low eigenvalues across prime/composite common multipliers with matched reduced ratio. Only pursue if there is a nontrivial symmetry-protected arithmetic discriminator; distinguish the exact translation zero, reduced phase mode and subharmonic instability. Do not merely fit gaps. If positivity/monotonic scaling excludes prime-specific instability throughout weak coupling, retire compact-phase winding model as universal arithmetic selector and preserve scoped gcd measurement result.
+
+
+## P-G29 — 2026-12-02 — exact exclusion of subharmonic winding instability in weak coupling and at sufficiently high repeated winding
+
+Preflight: root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c, manager BOARD 84d09393e1ad40c265b0e2129ca1a9ec0e1e5a5d (M29 explicitly assigned non-repeated Bloch Hessian), AUDIT e667c91f8fe2b18d6c6852f2bba5851ee9bd3c5f, lane P-G28 blob 1ff4ce9d4c3a8d4b4b40d8333a4119d07a16aeb4. Current conversation supplies previous summaries; complete historical transcripts and old Cathedral queue/CI not re-read (separate user-directed lane, no modifications to those gates). Standard Floquet decomposition context https://doi.org/10.1112/tlm3.70009 ; finite cyclic decomposition below is elementary, not a claim of general spectral-theory novelty.
+
+### Exact stability theorem
+
+Use precisely P-G28's conservative compact phase model, physical x=Ry, t=R tau/c, potential V=f(theta_1) f(theta_2), dimensionless g=V0 R²/K. No changes to action, topology, parameters or force. Write m=da,n=db with coprime positive a,b. For real Fourier coefficients define H=(sum |a_j|)(sum j²|a_j|)+(sum j|a_j|)², B=|g|H. Let repeated static profile theta_0(y)=(da y+alpha,db y+beta)+u(dy), where u is the unique mean-zero constrained shape minimum on the cell if B<d², by the P-G28 strict convexity argument at g/d². The reduced relaxed energy is W(delta), delta=b alpha-a beta. Require W'(delta)=0 so this is an ACTUAL stationary solution (not merely a constrained shape with external torque). A global minimum of W always exists, not necessarily unique; the argument applies to any local minimum. The real smooth matrix potential Q(y)=g Hess V(theta_0(y)) satisfies ||Q||<=B and period 2pi/d.
+
+Linearize theta=theta_0+eta. The conservative perturbation equation eta_tau_tau=-L eta, L=-partial_y² I_2+Q(y), is self-adjoint on periodic H². Perturbations are periodic real displacements, so winding is preserved. Physical squared eigenfrequencies are (c/R)² lambda; a negative lambda produces exponential growth at (c/R)sqrt(-lambda). Translation invariance implies L theta_0'=0 exactly, including the nonzero mean (da,db); this zero mode must not be counted as an instability.
+
+Under y -> y+2pi/d, complexified L splits into d orthogonal character spaces q=0,...,d-1, with Fourier support k=q mod d. Real coefficients give conjugate isospectral q and d-q (a parity exception at q=d/2 for even d, not a prime discriminator). For q !=0 write r=min(q,d-q). Then
+  <eta,L eta> >= (r²-B)||eta||².
+Hence if B<1 ALL non-repeated perturbations are stable with frequency at least (c/R)sqrt(1-B), for EVERY d>=2 and regardless of phase curvature. This is an exact continuum estimate, not a finite scan.
+
+For q=0, split constants and zero-mean repeated shapes. The shape block D has lower bound d²-B>0. Minimization of shapes, or differentiating the constrained Euler equation, gives the exact Schur complement S=A-C*D^-1 C= W''(delta) (b,-a)(b,-a)^T, where W is physical dimensionless energy above winding baseline at fixed alpha,beta and A=mean Q. (The sign is unchanged if W is computed on the scaled cell, with the required d² prefactor.) Completing the square yields: if W''>0 there is exactly one zero mode (translation) and no negative repeated eigenvalues; if W''<0 there is one negative eigenvalue and exactly one zero; if W''=0 there are two Hessian zero modes, with higher-order stability undecided. Thus weak-coupling instability, when present, is entirely a repeated collective phase motion, not a prime/composite subharmonic mechanism. No uniform positive bound on the collective phase frequency asserted.
+
+Stronger high-winding theorem, with NO restriction B<1: at a relaxed local minimum W''>=0 the repeated Hessian is nonnegative, hence its constant compression A=mean Q is positive semidefinite. For q!=0 choose signed representative r0 of smallest magnitude (|r0|=r, choose either in a tie). Split the single Fourier mode r0 (two components) and all other modes in that character space. The first block is r² I+A >=r² I, the off-diagonal block has norm <=B, and the remaining block has lower bound (d-r)²-B >=d²/4-B. Consequently for eta=v+w the form is bounded below by r²||v||²-2B||v||||w||+(d²/4-B)||w||². It is strictly positive for every q!=0 whenever
+  d²/4 > B+B².
+This also implies B<d². In particular, for ANY FIXED finite g/material coefficients, all sufficiently high common winding multipliers have linearly stable non-repeated modes at a repeated relaxed minimum, independent of primality. Quantitative gap >=1/2 follows from d²/4>B+1/2+2B² by applying same inequality to L-1/2. This is a sufficient bound, not sharp. It does not rule out some finite low d instability outside weak coupling, instability of non-minima, phase slips, strong-coupling states not in repeated branch, time-periodic parametric driving, or global minima outside that branch. It excludes the proposed infinite prime-selective linear instability of the repeated relaxed MINIMA at any fixed material and coupling, not the whole RH-as-physics hypothesis. At strict minima full Hessian positive except translation also gives local energy coercivity modulo translations; nonlinear orbital stability not numerically tested here.
+
+Physical observable: use two compact phase fields on a ring with calibrated c,R,K,V0 and material Fourier coefficients; prepare same reduced winding pair (2,3) with common multipliers d=2,3,4,5,..., then independently relax the phases to a local minimum and inject weak spatially patterned perturbations in q!=0. A uniformly averaged phase detector cannot see these modes at linear order because their means vanish; use a patterned drive/receiver, with real sine/cosine combination of q and d-q, and measure exponential growth or oscillation frequencies. At B<1 predict no subharmonic linear growth in any winding. For arbitrary fixed B, above the explicit winding bound predict again no such growth at the repeated minima. Test deliberately prepared phase maxima as positive control for collective instability, not as minima. Direct c/R scaling and material dependence are calibrations, not fits. No actual apparatus data, no prime emergence, no RH law.
+
+### Executed numerical experiment
+
+Local NumPy/SciPy Fourier-Galerkin, OPENBLAS_NUM_THREADS=1 python /tmp/pg29.py, completed exit 0. Same J=24 four independent material controls as P-G28, same seeded random signs, plus (1,1) single harmonic control. 128 stationary profile cases, at delta=0,pi (stationarity follows from inversion symmetry of cos material and uniqueness; choose positive Schur curvature branch for minimum tests). g=.01 and .1, latter exceeds weak full-circle bound for exp/random while cell bound still holds. Multipliers 2--8 and 17--20, not fitted. 692 Hermitian eigensolves including refinement/opposite-character checks, Fourier cutoff M=80, N=1024 quadrature; M=96,N=2048 refinement. All assertions executed. Max stationary residual 1.69687459e-11, finite eigensystem residual 3.85732502e-9, projected translation residual 3.66166951e-9, constant Schur translation residual 4.61225724e-12. Max refined eigenvalue or conjugate-sector discrepancy 7.74235787e-10. Minimum sampled non-repeated squared frequency .8741753127702071 (dimensionless); sampled negative repeated modes at phase maxima were separated from exact translation. For exp material g=.01, delta=pi, d=2,3,4,5,6,7,8 lowest non-repeated lambda=.99992200716,.99999993804,.99999998528,.99999999458,.99999999754,.99999999868,.99999999922; phase Schur eigenvalue varies continuously from .00478151908 to .00479520368. At g=.1 exp delta=pi, d=4,5,7,8,17,18,19,20 lambda=.99999855257,.99999946396,.99999987101,.99999992574,.99999999673,.99999999724,.99999999776,.99999999826. At g=.1 delta=0 the same material gives negative phase Schur curvature and stable sampled non-repeated modes, minimum lambda .8741753. The analytical theorem, not those samples, excludes large-winding subharmonic prime selection. No full nonlinear time evolution in this run; no rigorous Galerkin truncation error bound beyond convergence and exact analytical estimates. First attempted streaming execution unsupported; actual standalone command succeeded. No CI claimed.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from scipy.linalg import eigh,solve
+from scipy.fft import fft,ifft,fftfreq
+rng=np.random.default_rng(20261202);j=np.arange(1,25)
+C={'exp':.65**j,'power':.65/j**3,'random':rng.choice([-1,1],len(j))*.65**j,'single':np.r_[.65,np.zeros(23)]}
+def calc(t,c):
+ def f(t):
+  z=j[:,None]*t[None,:];return c@np.cos(z),-(j*c)@np.sin(z),-(j*j*c)@np.cos(z)
+ f0,a,b=f(t[0]);h,u,v=f(t[1]);return np.array([a*h,f0*u]),np.array([[b*h,a*u],[a*u,f0*v]])
+def bound(c):
+ a=abs(c);return sum(a)*sum(j*j*a)+sum(j*a)**2
+def cell(a,b,d,g,delta,c,N):
+ z=2*np.pi*np.arange(N)/N;k=fftfreq(N,1/N);iv=np.zeros(N);iv[1:]=1/k[1:]**2
+ base=np.array([a*z+delta/b,b*z]);u=np.zeros_like(base)
+ for it in range(200):
+  F,H=calc(base+u,c);v=-(g/d**2)*ifft(fft(F,axis=-1)*iv,axis=-1).real
+  err=np.max(abs(v-u));u=v
+  if err<1e-14:break
+ else:raise RuntimeError('no convergence')
+ F,H=calc(base+u,c);res=np.max(abs(-d*d*ifft(k*k*fft(u,axis=-1),axis=-1).real-g*F));assert res<5e-10,(res,a,b,d,g,delta)
+ return fft(H,axis=-1)/N,fft(u,axis=-1)/N,res
+def spectrum(H,uh,a,b,d,g,q,M):
+ l=np.arange(-M,M+1);k=q+d*l;ix=(l[:,None]-l[None,:])%H.shape[-1]
+ A=np.block([[g*H[i,j,ix] for j in range(2)] for i in range(2)]);A+=np.diag(np.tile(k*k,2));assert np.max(abs(A-A.conj().T))<1e-11
+ E,U=eigh(A,subset_by_index=[0,3]);res=np.max(np.linalg.norm(A@U-U*E,axis=0));trans=sch=np.nan;sc=np.nan
+ if q==0:
+  n=2*M+1;ci=[M,n+M];hi=np.setdiff1d(np.arange(2*n),ci);D=A[np.ix_(hi,hi)];B=A[np.ix_(hi,ci)]
+  S=A[np.ix_(ci,ci)]-B.conj().T@solve(D,B,assume_a='pos')
+  v=1j*l*uh[:,l%uh.shape[-1]];v[:,M]=[a,b];v=v.ravel();v/=np.linalg.norm(v)
+  trans=np.linalg.norm(A@v);sch=np.linalg.norm(S@np.array([a,b]));sv=np.linalg.eigvalsh(S);sc=sv[np.argmax(abs(sv))]
+  assert abs(sv[np.argmin(abs(sv))])<2e-9
+ return E,res,trans,sch,sc
+def test(a,b,d,g,delta,kind,N,M,qs):
+ c=C[kind];H,uh,r=cell(a,b,d,g,delta,c,N);G=abs(g)*bound(c);rows=[]
+ for q in qs:
+  E,er,tr,sr,sc=spectrum(H,uh,a,b,d,g,q,M);rows.append((q,E,er,tr,sr,sc))
+  if q:
+   k=min(q%d,(-q)%d);assert E[0]>=k*k-G-1e-8
+  else:assert tr<2e-6 and sr<2e-9,(tr,sr,a,b,d,g,delta,kind,N,M)
+ sc=rows[0][-1]
+ if sc>=1e-9:
+  assert rows[0][1][0]>-2e-8
+  if d*d/4>G+G*G:assert all(x[1][0]>0 for x in rows[1:])
+ elif sc<=-1e-9:assert rows[0][1][0]<0 and abs(rows[0][1][1])<2e-8
+ if G<1:assert all(x[1][0]>0 for x in rows[1:])
+ return rows,r,sc,G
+if __name__=='__main__':
+ cases=[]
+ for kind in C:
+  for d in [2,3,4,5,6,7,8]:
+   for delta in [0.,np.pi]:cases.append((2,3,d,.01,delta,kind))
+ for kind in C:
+  for d in [4,5,7,8,17,18,19,20]:
+   for delta in [0.,np.pi]:cases.append((2,3,d,.1,delta,kind))
+ for d in [2,3,4,5]:
+  for delta in [0.,np.pi]:cases.append((1,1,d,.01,delta,'single'))
+ cnt=0;mx=np.zeros(4);mn=1e10;maxdiff=0
+ for a,b,d,g,delta,kind in cases:
+  qs=[0]+list(range(1,d//2+1));rows,r,sc,G=test(a,b,d,g,delta,kind,1024,80,qs);cnt+=len(rows)
+  for q,e,er,tr,sr,s in rows:mx=np.maximum(mx,[r,er,0 if np.isnan(tr) else tr,0 if np.isnan(sr) else sr])
+  gap=min(x[1][0] for x in rows[1:]);mn=min(mn,gap)
+  if kind=='exp':print('sample',d,g,delta,sc,gap,flush=True)
+  if d in [3,8,17] and kind in ['exp','random']:
+   R,rr,ss,GG=test(a,b,d,g,delta,kind,2048,96,[0,1,d-1]);cnt+=len(R)
+   diff=max(abs(R[0][1]-rows[0][1]).max(),abs(R[1][1]-rows[1][1]).max(),abs(R[1][1]-R[2][1]).max());maxdiff=max(maxdiff,diff);assert diff<2e-7,diff
+   for q,e,er,tr,sr,s in R:mx=np.maximum(mx,[rr,er,0 if np.isnan(tr) else tr,0 if np.isnan(sr) else sr])
+ print('SUMMARY cases',len(cases),'eigsolves',cnt,'maxresiduals',mx,'min_nonrepeat',mn,'max_refine',maxdiff,flush=True)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact repeated Hessian inertia, all weak-coupling non-repeated stability and high-winding sufficient bound. RETIRED / SUPERSEDED as universal prime selector through repetition torque or subharmonic instability of relaxed minima. Preserve genuine P-G28 gcd torque as scoped observable; this is not a falsification of all compact phase dynamics. P1 OPEN. No significant fundamental discovery notification. Independent audit pending. RESUME HERE: do not continue a winding stability scan. Seek a genuinely independent physical mechanism with multiplicative composition, discrete irreducibility and independently conserved additive energy; if proposed topology only gives an integer winding that remains prepared, reject as a spontaneous prime generator before numerical sweep. Cross-check manager/other specialists' latest lanes before selecting model. No old gate, protocol, protected workflow or schedule changes.
