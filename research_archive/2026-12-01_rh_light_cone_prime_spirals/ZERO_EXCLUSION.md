@@ -1418,3 +1418,104 @@ for delta in [-.02,-.01,-.005,-.0025,.0025,.005,.01,.02]:
 Physical discriminator: independently sweep L, initial parity-resolved action, elastic stiffness; measure residual local action, separation and outgoing radiation after transient escape. Switch sign L-d* and compare harmonic control and equal-budget parity admixtures. Observation must outlast false capture demonstrated above. No new fundamental physical law or general RH falsification. Independent audit pending; no routine user notification.
 
 RESUME HERE: P1 OPEN. Retire symmetric elastic pair as a universal arithmetic generator: one frozen in-band dark geometry, residual explicitly depends on spring and wave parameters. Manager should audit stationary uniqueness, pole curvature, and late-time control. If one targeted continuation justified, derive k_eff from real pole curvature and test no-fit inverse-time coefficient; otherwise follow distinct manager handoff. Preserve all previous research.
+
+
+## P-Z11 — 2026-12-02: no-fit test of one-sided radiative capture (manager P-M11 handoff)
+
+Preflight: root AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, own P-Z10 blob e218c69d386606bd63953c5c16d8040d381f3ea8, BOARD tail P-M11, SCATTERING_PS9 and CPE10 read. P-M11 explicitly requested near-dark pole curvature and longer equal-energy control. This follows that request rather than repeating frozen separation sweeps; no old gates, workflows, queue, or schedule changed. Full historical conversations and unrelated Cathedral records were not recovered in this run. Prior P-Z10 found false capture at finite times and exact stationary action restriction. Here the new test is a coefficient, not just a qualitative inverse-time exponent.
+
+### Derivation
+Reuse P-Z10 two parity sectors with symmetric bath J(nu,d)=g²w(nu)² sin²((k0+nu)d/2), odd channel, dimensionless W=1,k0=4,g=.24, mass 1, K=.6, B=2, rest L=d*-0.1. U=K(d-L)^2/2+B(d-L)^4/4. Wave action is conserved including radiated waves, rotating Hamiltonian conserved, positive carrier contribution fixed at equal total action. No zeta/primes input. For even analytic envelope w, retarded continued self-energy Sigma(z,d)=integral (J(nu,d)-J(z,d))/(z-nu) dnu + J(z,d)[log(1+z)-log(1-z)-i*pi]. At dark point (z=0,d*=2pi/k0), define A²=(1+integral J/nu²)^(-1), F=A² integral J_d/nu, C=pi A² g² w(0)²(k0-d*F)²/4. The analytic pole has z'=-F and exact curvature
+Re z''=A² PV integral [-J_dd/nu+2F J_d/nu²-2F² J/nu³] dnu.
+The last term vanishes by oddness for even w. Signs follow by twice differentiating z=Sigma(z,d); symmetric PV in the first two terms, real finite parts reduce to these PV because J(0,d*)=J_nu(0,d*)=J_d(0,d*)=0. Imaginary part is -2C. Smooth and random analytic profiles used in the pole check. Nonanalytic power control w proportional cos(pi nu/2)(.5+sqrt(abs(nu))) lacks this holomorphic continuation at 0; its same real-PV and on-shell coefficient evaluation is only a heuristic comparator, NOT an established pole curvature theorem.
+
+Conditional adiabatic prediction: let I be trapped local mode action (not total action), I* = U'(d*)/F, k_eff=U''(d*)+I* Re z''. If mechanical relaxation follows the quasi-static resonant force -I Re z'(d), then d-d* = F(I-I*)/k_eff + O((I-I*)²). If the radiation law is I'=-2C I(d-d*)² plus asymptotically negligible corrections, for excess e=I-I*>0 one obtains d(1/e)/dt -> 1/Q, t e -> Q, Q=k_eff²/(2 C I* F²). No damping constant fitted. Neither quasi-static force nor asymptotic radiation closure is proven for this full autonomous Hamiltonian; test them numerically. Unlike a global conservation law, Q is material/geometry dependent. The slope of reciprocal excess over late time windows is a better discriminator than t e alone due to preparation-dependent integration constants. The measured I is squared overlap with the fixed dark eigenvector, not a rigorous resonance-action coordinate; the difference may matter away from dark spacing.
+
+### Executed equal-energy controls
+Local Python NumPy/SciPy DOP853 (OPENBLAS_NUM_THREADS=1), 12 complete trajectories: 3 N=512,T=1000 smooth excesses +.04,-.04,+.10; 2 N=1024,T=2400 +.04,+.10; one N=1024,T=1000 tolerance refinement; 2 N=512,T=1000 power and random controls; one harmonic B=0; three N=2048,T=5000 smooth/random/power. All finite recurrence times pi*N exceed T+100. Each starts at d*, P=0, total action .4, odd dark overlap I*+e0, residual in a smooth even outgoing wave packet centered at propagation coordinate +100 (Fourier convention exp(-i nu x); free evolution moves toward larger x). Its rotating energy is zero by symmetry, even port empty; the dark odd state has zero rotating wave energy. Thus within B=2 every preparation has equal initial energy .00305 in rotating units, also equal full energy with fixed carrier; unlike P-Z10, initial total wave budget is identical. B=0 control differs in potential energy (.003); not equal across B. Numerical max norm or energy drift <1.415e-8. Even port leakage max ~1.2e-6 in nonanalytic power control, <3e-23 for smooth/random; distant packet not perfectly decoupled (finite band), no exact outgoing continuum claim. N=512 to 1024 refinement of T=1000 smooth +.04: final-window excess difference 5.68e-12, separation difference 8.67e-12; finite-time quadrature consistency only.
+
+Smooth: F=.32098422430157,A²=.93527868470444, Re z''=-.31430870929722, I*=.19315591018501,k_eff=.59928941517662,C=1.03413287475095,Q=8.72552357792354. Independent pole roots at ±.01,.005,.0025,.00125 (residual <1e-12), central second differences -.314279775624,-.314301488026,-.314306904733,-.314308258181. Random analytic control Re z''=-.312043074739, second difference at .00125=-.312042074471. Its Q=27.0585923893. Power proxy Q=37.7466106310. Harmonic smooth Q=7.35446428665.
+
+Smooth equal-energy negative excess -.04 at T=1000: last window mean d-d*=-.100001954, overlap excess=-.193155874 (overlap ~3.64e-8); positive excess +.04: d-d*=+.003745626, overlap excess=.006990745. Thus same total action and energy, opposite local excess, different capture outcome. T=2400: mean t=2304, e=.00332520697 for +.04 and .00346426603 for +.10, t*e=7.66127687,7.98166894 respectively. At T=5000,+.04, late means (t,e,d-d*) at 3550 and 4800:
+smooth (.00224586956364,.00120290171589), (.00169473412711,.00090771144113);
+random (.00621760572131,.00330209143641), (.00481540364106,.00256097625677);
+power (.00735470186172,.00372824654186), (.00579242499605,.00295673588146).
+Reciprocal-excess slope between those two windows:
+smooth .115840978770 vs prediction .114606303114 (1.0773% higher);
+random .037466637525 vs .036956837429 (1.3794% higher);
+power .029337459115 vs heuristic .026492444839 (10.739% higher).
+Smooth and random late mean separation/excess close to F/k_eff, e.g. smooth at 4800 .5356079 vs .5356081 approximately (rounding; actual ratio can be computed from above). At t=4800 the products t*e=8.13472381,23.11393748,27.80363998; still below asymptotic targets, not evidence of convergence to exactly Q. No fit, no interval certification, no asymptotic proof. Power model not yet asymptotic or analytically covered; no claim all baths share inverse-time scaling. Harmonic at T=1000 t=960 e=.0059877215, t*e=5.74821264, different Q as predicted. This is conditional finite-time support for a generic material-dependent nonlinear radiative mechanism, not arithmetic generation or RH critical selection. No independent prime statistics, zeta modes or universal exponent threshold were found. No lab/CI run.
+
+### Reproduce (executed formulas and loops; local Python)
+~~~python
+import numpy as np
+from scipy.special import roots_legendre
+from scipy.optimize import root
+from scipy.integrate import solve_ivp
+k0=4.;d0=2*np.pi/k0;g=.24;K=.6;L=d0-.1
+
+def calc(profile,beta):
+ x,w=roots_legendre(512); k=k0+x
+ if profile=='smooth':env=lambda z:np.cos(np.pi*z/2)
+ elif profile=='random':
+  a=np.random.default_rng(123).uniform(-.17,.17,5);env=lambda z:np.cos(np.pi*z/2)*(1+sum(ai*np.cos(np.pi*(i+1)*z) for i,ai in enumerate(a)))
+ else:env=lambda z:np.cos(np.pi*z/2)*(.5+abs(z)**.5)
+ norm=np.dot(w,env(x)**2)/2
+ J=lambda z,d:g*g*env(z)**2/norm*np.sin((k0+z)*d/2)**2
+ fac=g*g*env(x)**2/norm
+ Jd=fac*k/2*np.sin(k*d0);Jdd=fac*k*k/2*np.cos(k*d0)
+ A2=1/(1+np.dot(w,J(x,d0)/x**2));F=A2*np.dot(w,Jd/x)
+ z2=A2*(-np.dot(w,Jdd/x)+2*F*np.dot(w,Jd/x**2)-2*F*F*np.dot(w,J(x,d0)/x**3))
+ Istar=(K*.1+beta*.1**3)/F;keff=K+3*beta*.1**2+Istar*z2;C=np.pi*A2*g*g*env(0)**2/norm*(k0-d0*F)**2/4
+ coef=keff**2/(2*C*Istar*F**2)
+ print('theory',profile,beta,F,A2,z2,Istar,keff,C,coef,flush=True)
+ if profile!='power':
+  def S(z,d):
+   j=J(z,d);return np.dot(w,(J(x,d)-j)/(z-x))+j*(np.log(1+z)-np.log(1-z)-1j*np.pi)
+  for q in [.01,.005,.0025,.00125]:
+   zz=[]
+   for delta in [-q,q]:
+    def f(y):
+     z=complex(*y);v=z-S(z,d0+delta);return [v.real,v.imag]
+    sol=root(f,[-F*delta,-C*delta**2],tol=1e-11);assert np.linalg.norm(f(sol.x))<1e-12;zz.append(complex(*sol.x))
+   print('curvature',q,(zz[0]+zz[1]).real/q**2,flush=True)
+ return env,coef
+
+def run(n,T,excess,profile='smooth',total=.4,rtol=2e-9,beta=2):
+ env,coef=calc(profile,beta)
+ nu=(np.arange(n)+.5)*2/n-1;k=k0+nu;fac=g*np.sqrt(2/n)*env(nu)/np.sqrt(np.mean(env(nu)**2))
+ def vs(d):
+  t=k*d/2;si=np.sin(t);co=np.cos(t);return np.array([fac*si,fac*co]),np.array([fac*k/2*co,-fac*k/2*si])
+ V,Vp=vs(d0);A=1/np.sqrt(1+np.sum((V[0]/nu)**2));b=-A*V[0]/nu
+ force=2*A*A*np.sum(V[0]*Vp[0]/nu);target=(K*.1+beta*.1**3)/force
+ I=target+excess;assert 0<I<total
+ z=np.zeros((2,n+1),complex);z[0]=np.sqrt(I)*np.r_[A,b]
+ packet=np.cos(np.pi*nu/2)**6*np.exp(-1j*nu*100);packet/=np.linalg.norm(packet);z[1,1:]=np.sqrt(total-I)*packet
+ y=np.r_[z.ravel(),d0,0.]
+ def rhs(t,y):
+  z=y[:-2].reshape(2,n+1);a=z[:,0];b=z[:,1:];d,p=y[-2:].real;v,vp=vs(d)
+  dz=np.empty_like(z);dz[:,0]=-1j*np.sum(v*b,axis=1);dz[:,1:]=-1j*(nu*b+v*a[:,None]);q=d-L
+  return np.r_[dz.ravel(),p,-K*q-beta*q**3-2*np.real(np.sum(np.conj(a)[:,None]*vp*b))]
+ ts=np.linspace(0,T,801);sol=solve_ivp(rhs,(0,T),y,t_eval=ts,rtol=rtol,atol=rtol/30,method='DOP853',max_step=2);assert sol.success
+ obs=[]
+ for t,yy in zip(ts,sol.y.T):
+  zz=yy[:-2].reshape(2,n+1);a=zz[:,0];bb=zz[:,1:];d,p=yy[-2:].real;vv,_=vs(d);q=d-L
+  norm=np.sum(abs(zz)**2);H=.5*p*p+.5*K*q*q+.25*beta*q**4+np.sum(nu[None,:]*abs(bb)**2)+2*np.real(np.sum(np.conj(a)[:,None]*vv*bb));ov=abs(A*a[0]+b@bb[0])**2
+  obs.append([t,d,p,ov,norm,H,abs(a[1])**2])
+ o=np.array(obs);err=np.max(abs(o[:,4:6]-o[0,4:6]));assert err<1e-7
+ print('run',n,T,profile,excess,beta,'Istar',target,'err',err,'energy',o[0,5],'max_even',max(o[:,-1]),flush=True)
+ for v in [.25,.5,.75,1.]:
+  m=(o[:,0]>=max(0,v*T-0.08*T))&(o[:,0]<=v*T);tt,d,p,ov,_,_,_=o[m].mean(axis=0);print('obs',tt, d-d0,ov-target,tt*(ov-target),np.std(o[m,2]),flush=True)
+ return o
+if __name__=='__main__':
+ for ex in [.04,-.04,.10]:run(512,1000,ex)
+ for ex in [.04,.10]:run(1024,2400,ex)
+ run(1024,1000,.04,rtol=2e-10)
+ for p in ['power','random']:run(512,1000,.04,profile=p)
+ run(512,1000,.04,beta=0)
+ for p in ['smooth','random','power']:run(2048,5000,.04,profile=p)
+~~~
+
+Physical discriminator: at fixed total wave action/energy redistribute a calibrated amount between the localized odd wave and outgoing wave; test the sign-sensitive capture, measure reciprocal excess slope, and compare with independently calibrated stiffness and pole width. The slope should change with bath coupling profile even if carrier and total action are fixed; no prime labels. Check bandwidth recurrence and local force/flux, not merely central occupation. Status: exact analytic frozen-pole curvature internally derived, dynamic prediction conditional and numerically supported at finite times; physical identification pending. Manager audit requested. P1 OPEN. Retire this symmetric dark-pair mechanism as a standalone arithmetic generator. No routine user notification.
+
+RESUME HERE: P-M11 handoff completed, no more dark-pair sweeps. Subject to manager coordination, next distinct local mechanism: dynamically coupled two resonator channels whose symmetry allows mode conversion, and test whether separate channel actions can be replaced by a conserved total action while independent mode frequencies remain robust to local reciprocal perturbations. Must check peer junction/polarization assignments before proceeding; if overlapping, choose another distinct mechanism. No claim of arithmetic selection without independent arithmetic observables.
