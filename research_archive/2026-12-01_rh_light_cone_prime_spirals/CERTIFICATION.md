@@ -5614,3 +5614,78 @@ print('phase sample',rows[0],rows[6],rows[12],rows[24])
 ~~~
 
 RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the cone-wave threshold cancellation, angular reflection identity and pulse-flux calibration. P1 OPEN. Exact negative control: spatial hyperbolic threshold and logarithmic clock can coexist with gapless physical dilation dynamics on an actual future light cone. This invalidates their identification without deriving the time action; does not rule out interacting matter, quotients, or other physical candidates. No arithmetic-specific law established. Retire free flat future-cone scalar as a direct arithmetic-spectrum generator. Next distinct experiment: derive physically constrained interaction term that survives cone rescaling (e.g. positive quartic in 3+1), test new nonlinear spectral selection rather than another free angular sweep; coordinate with LOG_TIME long-range nonlinear phase lane before selecting model. No routine user notification, no schedule changes. Independent audit requested. Previous evidence preserved.
+
+
+## C28 — 2026-12-02 UTC — charged conformal cone wave: nonlinear gap bound and moving-wall energy audit
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, BOARD 753a93f9 (P-M21 assigns positive quartic cone action to exact certification), CERTIFICATION b7b4db22 through C27, LOG_TIME ec462d86. Log-time lane studies massive 1+1 radiation polarization precession, not the massless 3+1 constrained charge ground-state problem below. No further free cone or two-plaquette sweep. Other unrelated Cathedral records not checked. Background context, not a novelty assertion: https://arxiv.org/abs/2306.04162 and https://arxiv.org/abs/1809.08284 concern defocusing conformal/cubic wave physics.
+
+Physical hypothesis: a positive local scale-invariant interaction plus a conserved internal angular momentum/charge could restore a finite minimum logarithmic frequency after C27's free cone threshold cancellation. Test with a spherical expanding reflecting cavity, not an imposed arithmetic clock, and audit actual inertial energy separately. Natural units c=hbar=1, physical field Phi has inverse-length dimension, lambda>=0 dimensionless. Minkowski equation Phi_tt-Laplacian Phi+lambda |Phi|² Phi=0 from two real components with kinetic density |dPhi|²/2 and potential lambda|Phi|⁴/4. Set t=tau cosh chi, r=tau sinh chi, eta=log(tau/tau0), w=r Phi. The radial equation is exactly w_etaeta-w_chichi+lambda g(chi)|w|² w=0 with g=csch² chi. It follows either by direct null-coordinate differentiation or reduction of the radial action. No -1 or +1/4 threshold remains. Regular origin and Dirichlet mirror at chi=R (inertial wall speed tanh R); no flux of charge through wall. These are physical boundary conditions but the moving wall is externally supported, not an isolated matter-plus-wall Hamiltonian. All following energies and charge are per unit solid angle (divide physical integrals by 4pi).
+
+Conformal energy E=1/2 int (|w_eta|²+|w_chi|²)+lambda/4 int g|w|⁴ and Q=int Im(conj(w) w_eta) are conserved, with respective local outward fluxes -Re(conj(w_eta) w_chi) and -Im(conj(w)w_chi). These fluxes vanish at fixed chi boundaries. E is dimensionless dilation energy, not ordinary energy. At fixed Q>0, minimizing over momenta gives w_eta=i Q w/M, M=int |w|², by Cauchy-Schwarz. Phase gradients can only increase energy, so minimize over real f in H^1_0(0,R), f>=0:
+F[f]=Q²/(2M)+K/2+lambda P/4, K=int f'^2, P=int g f⁴.
+Finite R minimizer exists by direct method: bounded H1 via Poincare, M bounded away from 0 by Q term, strong L², lower semicontinuity of positive P by Fatou. Hardy behavior at origin makes smooth trial finite, nonnegative f can be taken by modulus. Euler-Lagrange equation -f''+lambda g f³=omega² f, omega=Q/M; regularity on interior and ODE uniqueness give positive interior minimizer. Rotating solution w=f exp(i omega eta), frequency omega/tau measured in local proper time, not constant inertial frequency. Multiplying equation by f gives K+lambda P=omega²M and omega>=k=pi/R. Exact identity omega Q=E+lambda P/4. Since kinetic plus gradient energy >=kQ by Poincare and AM-GM, lambda P/4<=E-kQ; thus omega-k<=2(E-kQ)/Q.
+
+Trial f0=sqrt(2Q/pi) sin(pi chi/R), M=Q/k. Consequently E-kQ<=lambda P0/4 and omega-k<=lambda P0/(2Q). Native g gives P0 <= (2Q/pi)^2 (pi/R)^4 int_0^infty chi^4 csch² chi dchi = 2 Q² pi^6/(15 R^4). The elementary integral is pi^4/30 (expand csch² into positive exponentials; no zeta spectrum in input). Hence the exact charge-ground-state bounds:
+    k Q <= E <= k Q + lambda Q² pi^6/(30 R^4),
+    k <= omega <= k + lambda Q pi^6/(15 R^4).
+In particular any fixed lambda,Q has gapless minimum log-frequency in the R->infty sequence. There is no normalizable Q>0 zero-energy minimum on the half-line; infimum is zero, approached by broad trial states. This is a scoped obstruction to a nonzero ground-state dilation threshold, not a proof about all excited solutions or nonlinear spectra. For bounded positive multiplicative random controls g<=C csch² the same bound holds with C. For power tail g~chi^-3.2 and uniform g, positive interaction still gives no charge-ground-state gap: power case use same sin trial and dominated split estimate P0=O(R^-2.2); uniform case use f=A_R sin(pi chi/R) with A_R proportional R^-1/3, so M~R^1/3 and F=O(R^-1/3), omega<=2E/Q ->0. Uniform coefficient control is an engineered reduced medium, not native 3+1 quartic geometry.
+
+Independent physical readout: canonical inertial energy inside moving wall, per solid angle, is E_lab(t)=C/t. With w=0 at both endpoints, integrate radial gradient by parts to remove w/r term. Substitution of rotating profile yields
+C=int_0^R [.5 cosh(2 chi)(f'^2+omega² f²)+lambda g f⁴/4] dchi = sinh(2R) f'(R)^2/4.
+The second equality follows differentiating sinh(2chi)/4 times (f'^2+omega²f²-lambda g f⁴/2) and using g'=-2 coth chi g. This identity is native g only. Wall condition Phi_t=-v Phi_r there, v=tanh R; outward energy flux -Re(conj(Phi_t) Phi_r) plus moving-boundary transport gives dE_lab/dt=-v(1-v²)r_wall²|Phi_r|²/2=-C/t². Thus field loses inertial energy to the expanding mirror while conserving dilation energy and charge. The apparent low log-frequency limit is not a finite laboratory energy gap closure: at fixed t the wall approaches light speed and C grows strongly with R for these profiles. State preparation and wall energy supply must be independently accounted for. The ordinary canonical scalar energy is used, not an improved stress tensor; boundary contributions matter for other conventions.
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/c28.py exit 0. 101 BVP solves (70 base nonlinear, 28 refinements, three linear), independent quadrature of charge, stationary identity, trial energy and wall flux; max identity relative discrepancy 4.306340173343415e-9, wall balance relative discrepancy 3.607047993625656e-11, maximum absolute omega refinement difference 2.0701146352664068e-10. R=2,4,8,16,32 and Q=1,10, lambda=1, four deterministic random coefficient sets. No time integration claimed: these are stationary BVPs with exact phase evolution, numerically measured conservation identities, not an independent stability trajectory. At Q=1 native omega at R=2/4/8/16/32: 1.70938214668, .828787968795, .400370677221, .197126153310, .098232100105. Excess omega-k at R=32: 5.73296800063e-5 (native), .000813945188378 (power), .249194638246 (uniform), random range 5.70852501028e-5 to 5.91337270276e-5. Native Q=10 excess .000493235344488, power .00649327299642, uniform .611208545698, random .000491356520865 to .000506145308771. Native last doubling slopes -3.75984 and -3.44609 for Q=1 and 10; finite-size slopes not claimed asymptotic equalities. Power slopes -2.08364,-1.88000. All trial and exact bound assertions succeeded. For comparison, Q=1 R=32 native E=.09820362129165, trial=.09820400101386. No prime, zeta or golden input. Random controls test robustness, not a population inference. No quantum anomalies, gravity, wall dynamics, laboratory data or CI claimed.
+
+Reproduction (executed Python, complete):
+~~~python
+import numpy as np
+from scipy.integrate import solve_bvp, simpson
+from math import pi
+rng=np.random.default_rng(20261202)
+seeds=rng.uniform(-.15,.15,(4,4))
+def run(R,Q,mode='native',b=None,lam=1.,tol=1e-8):
+    def g(x):
+        if mode=='flat':return np.ones_like(x)
+        z=np.maximum(x,1e-100)
+        if mode=='power':return 1/(z*z*(1+z*z)**.6)
+        a=1/np.sinh(z)**2
+        if mode=='random':a*=1+x*x*np.exp(-x)*sum(c*np.sin((j+1)*x) for j,c in enumerate(b))
+        return a
+    x=np.linspace(0,R,401); k=pi/R; A=np.sqrt(2*Q/(k*R))
+    y=np.array([A*np.sin(k*x),A*k*np.cos(k*x),Q*(x/R-np.sin(2*k*x)/(2*pi))])
+    def fun(x,y,p):
+        w,d,_=y;om=p[0];return np.array([d,lam*g(x)*w**3-om**2*w,om*w*w])
+    def bc(a,b,p):return np.array([a[0],b[0],a[2],b[2]-Q])
+    sol=solve_bvp(fun,bc,x,y,p=[k],tol=tol,max_nodes=30000);assert sol.success,sol.message
+    x=np.linspace(0,R,16001);w,d,_=sol.sol(x);om=sol.p[0]; P=simpson(g(x)*w**4,x=x); M=simpson(w*w,x=x); K=simpson(d*d,x=x)
+    E=.5*(om**2*M+K)+lam*P/4
+    P0=simpson(g(x)*(A*np.sin(k*x))**4,x=x);trial=k*Q+lam*P0/4
+    err=max(abs(om*M/Q-1),abs((K+lam*P)/(om*om*M)-1)); assert err<2e-7 and E<=trial+1e-8*Q and om>=k-1e-9 and om-k<=2*(trial-k*Q)/Q+1e-8
+    if mode in ('native','random'):
+        bound=(1 if mode=='native' else 1+4*.15*4/np.exp(2))*lam*Q*pi**6/(15*R**4)
+        assert om-k<=bound+1e-9
+    wallerr=0.
+    if mode=='native':
+        C=simpson(.5*np.cosh(2*x)*(d*d+om**2*w*w)+lam*g(x)*w**4/4,x=x)
+        wall=np.sinh(2*R)*d[-1]**2/4
+        wallerr=abs(C/wall-1);assert wallerr<2e-7
+    return om,E,trial,err,wallerr,len(sol.x)
+if __name__=='__main__':
+    count=0;errs=[];walls=[];refs=[]
+    for mode,bs in [('native',[None]),('power',[None]),('flat',[None]),('random',seeds)]:
+        for b in bs:
+            for Q in [1.,10.]:
+                shifts=[]
+                for R in [2.,4.,8.,16.,32.]:
+                    a=run(R,Q,mode,b);count+=1;errs.append(a[3]);walls.append(a[4]);shifts.append(a[0]-pi/R)
+                    if R in [4.,32.]:
+                        c=run(R,Q,mode,b,tol=1e-10);count+=1;refs.append(abs(c[0]-a[0]));errs.append(c[3]);walls.append(c[4])
+                    if mode=='native':print('native',R,Q,'omega',a[0],'E',a[1],'trial',a[2], 'shift*R^4',shifts[-1]*R**4,'wall err',a[4],flush=True)
+                print(mode,Q,'shifts',shifts,'tail slope',np.log(shifts[-1]/shifts[-2])/np.log(2),flush=True)
+    for R in [2.,8.,32.]:
+        a=run(R,1.,lam=0.);count+=1;assert abs(a[0]-pi/R)<1e-10
+    print('counts',count,'identity max',max(errs),'wall max',max(walls),'refine max',max(refs))
+~~~
+
+RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for native radial conformal charge-ground-state gap obstruction and canonical inertial wall energy balance. No universal arithmetic law or RH proof. P1 OPEN. This rules out a specific natural mechanism for retaining a nonzero minimum dilation frequency: the charge can delocalize, and the native quartic density decreases rapidly in rapidity. Ordinary energy is not constant in the moving cavity. No routine notification. Retire this direct charge-ground-state route rather than sweep lambda or random coefficients. Next distinct question: seek a self-consistent scale-generating *material* mechanism with no imposed expanding mirror and independent energy/flux; coordinate with critical-threshold and manager lanes first. Independent audit requested; previous evidence and schedules preserved.
