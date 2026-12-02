@@ -1990,3 +1990,95 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff / RESUME HERE: P1 OPEN. Finite compressible simulations yield no distinctive response in selected longitudinal mode; do not confuse common sound dispersion with arithmetic spectrum. Next targeted experiment: vortex-coordinate displacement response under independent transverse/phase perturbation, with matched sound probe, check perturbation-amplitude convergence and time-window limits; use smaller grids/limited batch for timely reproducibility. No need to rerun point-core necklaces. No routine notification. No physical gate closure. Historical records preserved.
+
+
+## PCT12 — 2026-12-02 — phase versus density gradient: slow transverse vortex displacement, not an arithmetic frequency
+
+P1 OPEN. Read root AGENTS.md, PCT11 and latest manager P-M12 board (blob 7b17a2e90ceea8d3722d742a3ea8949e73d852e7). The lane-specific task is a transverse displacement probe with matched sound and amplitude/window controls. Prior PCT11 had only longitudinal density response, and its conclusion did not exclude vortex motion. No RH inputs or fitted frequency scale.
+
+Physical hypothesis: a compressible neutral vortex population may carry an independently observable slow response, distinguishable from longitudinal acoustic waves. Use the same periodic defocusing Gross–Pitaevskii field i psi_t=-Delta psi/2+g(|psi|^2-1)psi, L=32, mean mass one. Fixed physical grid offsets x0=.185,y0=.205 for all resolutions. Initial four-vortex field prepared, not stationary. Energy and mass conserved by continuum equation; numerical drift measured. Physical units as PCT11. Positive-energy field, no imposed log ladder or zeta amplitudes.
+
+Exact initial velocity identities: at a simple zero r, write D psi(v)=v dot grad psi as an invertible real-linear map R^2 to C. Moving zero obeys D psi(v)=-psi_t=-i Delta psi/2 at the core. Under a phase kick psi→exp(i eps f)psi, the Laplacian at a zero gains 2i eps D psi(grad f) in addition to the rescaled original Laplacian. Thus the vortex velocity increment is exactly eps grad f, independent of circulation sign and g. For an amplitude kick psi→C exp(eps f)psi, with constant normalization C, the increment satisfies D psi(delta v)=-i eps D psi(grad f). For the prepared isotropic cores with circulation sign s=±1, D psi(v) is a nonzero complex scalar times vx+i s vy, so delta v=eps s (f_y,-f_x). This is transverse to the gradient, unlike the phase kick. In physical units the phase and isotropic density-gradient increments acquire hbar/m (amplitude logarithm = half log density away from core). Identity holds at t=0, not a closed equation for subsequent vortex motion. Existing general vortex-velocity theory: Groszek et al., Phys Rev A 97,023617 (2018), https://doi.org/10.1103/PhysRevA.97.023617 ; no novelty claim.
+
+Choose f=sin(q(x-x0)), q=2pi mode/L, odd modes 1 and 3. At each initial zero, cos(q(x-x0))=±1. The phase kick therefore drives x displacement, the amplitude kick drives signed y displacement. Project displacement relative to unperturbed trajectory onto these patterns and divide by eps; compare eps=.005 and .0025. This is genuinely transverse for the density kick, not a purported transverse plane-wave velocity. Independent flat phase-kick density projection predicts q² sin(omega t)/(2 omega), omega=q sqrt(g+q²/4), by linearized continuity/GP. Random smooth phase background with exactly matched initial energy and mass is a longitudinal control, not a transverse-vortex control (it lacks initially prepared cores). Additional exact Galilean control: for b=2pi/L, periodic boost exp(i b x)psi0 evolves as exp(i(bx-b²t/2))psi(x-bt,y,t). Tests numerical propagation without fitting.
+
+### Executed measurements (local Python/NumPy/SciPy, not CI)
+
+Seven completed nine-trajectory configurations (63 total; preliminary shorter runs also executed but not counted). First batch timed out during the 96-grid long run; it was rerun separately and completed. The subsequent g=.5 long run timed out before output and is NOT counted; mode 3 long not attempted. All assertions in the seven completed runs succeeded. A preliminary diagnostic included the DC bin in the near-sound numerator but not denominator, producing fractions >1; fixed and all reported configurations rerun. Fractions below exclude DC. Vortex positions obtained by plaquette winding and bilinear complex zero interpolation, matched by sign and nearest periodic distance. Each record had four matched cores in base and four kicked vortex states. This is sampled persistence, not all-time stability. Near fraction = non-DC Hann-window power within 1.5 FFT bins of predicted sound frequency. Finite windows and nonstationary background preclude eigenmode identification.
+
+Rows: N,dt,T,g,mode; sound prediction; peak bins for phase-displacement / density-kick transverse displacement / flat phase density; corresponding near fractions:
+- 64,.04,40,1,1: .19729351; .155524/.155524/.155524; .993328/.897143/.996398.
+- 96,.025,40,1,1: .19729351; .155524/.155524/.155524; .993189/.897336/.996398.
+- 64,.04,40,1,3: .61406576; .622098/.622098/.622098; .810833/.626985/.999863.
+- 64,.04,40,.5,1: .14017188; .155524/.311049/.155524; .994008/.725502/.999829.
+- 64,.04,80,1,1: .19729351; .234447/.078149/.234447; .981547/.375365/.998308.
+- 64,.04,160,1,1: .19729351; .195860/.039172/.195860; .969997/.291379/.999943.
+- 96,.025,160,1,1: .19729351; .195860/.039172/.195860; .968692/.299579/.999943.
+
+At 96-grid T=160, vortex phase kick density near fraction .994786, amplitude kick density .996980, matched random phase density .990597. Thus the selected density measurement alone misses the slow transverse component. Its apparent peak moves from .1555 to .0781 to .03917 as duration increases 40→80→160, exactly the lowest nonzero FFT bin. This is NOT evidence of a stationary low-frequency resonance, much less a zeta line. The normalized transverse displacement at t=40,80,160 is -5.88543,-7.46916,-12.90428 at N=96 (last two from T=160); actual last displacement projection is -.06452 length units at eps=.005. The phase displacement remains bounded in this window (max normalized 1.31357). Relative L² difference between full- and half-amplitude normalized displacement histories at T=160 is 3.19e-5 for phase and .003644 for density kick (N=96), indicating approximate linear response over this tested amplitude interval, not proof of linear limit. At N=96, initial phase and density velocity projections divided by eps are .192659 and -.192687 versus exact continuum ±.196350. At N=64 they are .189650 and -.186725. Initial finite-step plus interpolation error decreases on combined grid/time refinement; not separated. Maximum across completed configurations: mass drift 2.92e-12, energy drift 2.287e-5, exact Galilean field rms error 2.433e-5 (N=96 long 7.53e-8), flat linear density-response absolute error 9.92e-5 (normalized by eps). Energy-matched random and vortex preparations agree initially within 1e-10; no assertion of matched mode weights or late-time absence of random vortices. No lab or CI validation.
+
+Interpretation: the slow transverse response is reproducible at both grid sizes, and persists while the longitudinal channel remains acoustic. Its lowest-bin drift strongly cautions against interpreting finite-window Fourier peaks as physical lines. A possible near-neutral rearrangement or secular response must be distinguished from a very slow oscillation or instability using a truly stationary field and its linearization. No arithmetic spectrum, universal critical energy, fundamental discovery or broad falsification. The existing exact vortex velocity theory accounts for initial motion, and no novelty beyond this particular numerical comparison is established. No user notification.
+
+### Executable reproduction (completed configurations only)
+
+~~~python
+import numpy as np
+from scipy.optimize import brentq, linear_sum_assignment
+L=32.; x0=.185; y0=.205
+def vort(a,dx):
+    p=np.angle(a); ax=np.angle(np.exp(1j*(np.roll(p,-1,0)-p))); ay=np.angle(np.exp(1j*(np.roll(p,-1,1)-p)))
+    w=np.rint((ax+np.roll(ay,-1,0)-np.roll(ax,-1,1)-ay)/(2*np.pi)).astype(int)
+    ids=np.argwhere(w!=0); i,j=ids.T; s=w[i,j]; n=len(a)
+    z=a[i,j]; b=a[(i+1)%n,j]-z; c=a[i,(j+1)%n]-z; d=a[(i+1)%n,(j+1)%n]-z-b-c
+    u=np.full(len(i),.5); v=u.copy()
+    for _ in range(8):
+        f=z+b*u+c*v+d*u*v; bu=b+d*v; cv=c+d*u; det=bu.real*cv.imag-bu.imag*cv.real
+        u-=(cv.imag*f.real-cv.real*f.imag)/det; v-=(-bu.imag*f.real+bu.real*f.imag)/det
+    assert np.all((u>=-1e-7)&(u<=1+1e-7)&(v>=-1e-7)&(v<=1+1e-7))
+    return np.column_stack(((i+u)*dx,(j+v)*dx)),s
+def wrap(x):return (x+L/2)%L-L/2
+def match(a,s,ref,rs):
+    assert len(a)==len(ref)==4
+    c=np.sum(wrap(a[None]-ref[:,None])**2,axis=2)+1e6*(rs[:,None]!=s[None]); ii,jj=linear_sum_assignment(c)
+    assert np.all(s[jj]==rs)
+    return a[jj]
+def run(n,dt,T,g,mode,seed=142,eps=.005):
+    dx=L/n; x=np.arange(n)*dx; X,Y=np.meshgrid(x,x,indexing='ij'); k=2*np.pi*np.fft.fftfreq(n,d=dx); K2=k[:,None]**2+k[None,:]**2; q=2*np.pi*mode/L
+    fft=lambda a:np.fft.fft2(a,axes=(-2,-1)); ifft=lambda a:np.fft.ifft2(a,axes=(-2,-1)); norm=lambda a:np.mean(abs(a)**2,axis=(-2,-1)); normalize=lambda a:a/np.sqrt(norm(a))[...,None,None]
+    def energy(a):return .5*np.mean(K2*abs(fft(a))**2,axis=(-2,-1))/n**2+.5*g*np.mean((abs(a)**2-1)**2,axis=(-2,-1))
+    z=np.sin(2*np.pi*(X-x0)/L)+1j*np.sin(2*np.pi*(Y-y0)/L); r=abs(z)*L/(2*np.pi); v=normalize(z/abs(z)*np.tanh(r*np.sqrt(g)))
+    rng=np.random.default_rng(seed); ph=ifft(fft(rng.normal(size=(n,n)))*np.exp(-K2/2)).real;ph/=ph.std(); a=brentq(lambda a:energy(np.exp(1j*a*ph))-energy(v),0,3); rnd=np.exp(1j*a*ph)
+    f=np.sin(q*(X-x0)); pk=lambda v,e:v*np.exp(1j*e*f); boost=2*np.pi/L
+    states=np.stack([v,pk(v,eps),pk(v,eps/2),normalize(v*np.exp(eps*f)),pk(np.ones_like(v),eps),rnd,pk(rnd,eps),v*np.exp(1j*boost*X),normalize(v*np.exp(eps*f/2))])
+    E0=energy(states); N0=norm(states); K=np.exp(-.5j*dt*K2); steps=round(T/dt); stride=round(.4/dt); rows=[]; ref,rs=vort(v,dx); prev=ref; expected=np.cos(q*(ref[:,0]-x0)); signs=rs*expected; energyerr=masserr=0.; boosterr=0.; initial=None
+    for i in range(steps+1):
+        if i%stride==0 or i==1:
+            t=i*dt; p,s=vort(states[0],dx); p=match(p,s,prev,rs);prev=p
+            pos=[]
+            for j in (1,2,3,8):
+                a,s=vort(states[j],dx);pos.append(match(a,s,p,rs))
+            d=wrap(np.array(pos)-p[None]); disp=np.array([np.mean(d[0,:,0]*expected)/eps,np.mean(d[1,:,0]*expected)/(eps/2),np.mean(d[2,:,1]*signs)/eps,np.mean(d[3,:,1]*signs)/(eps/2)])
+            den=np.array([np.mean((abs(states[j])**2-abs(states[b])**2)*f)/eps for j,b in [(1,0),(2,0),(3,0),(6,5)]]); den[1]*=2; den=np.r_[den,np.mean((abs(states[4])**2-1)*f)/eps]
+            if i==1:initial=disp/dt
+            elif i%stride==0:rows.append(np.r_[t,disp,den])
+            if i%stride==0:
+                energyerr=max(energyerr,np.max(abs(energy(states)-E0)));masserr=max(masserr,np.max(abs(norm(states)-N0)))
+                target=ifft(fft(states[0])*np.exp(-1j*k[:,None]*boost*t))*np.exp(1j*(boost*X-.5*boost**2*t));boosterr=max(boosterr,np.sqrt(np.mean(abs(target-states[7])**2)))
+        if i==steps:break
+        states*=np.exp(-.5j*dt*g*(abs(states)**2-1));states=ifft(K*fft(states));states*=np.exp(-.5j*dt*g*(abs(states)**2-1))
+    R=np.array(rows); t=R[:,0]; h=t[1]-t[0]; freq=2*np.pi*np.fft.rfftfreq(len(t),h); w=np.hanning(len(t)); sig=R[:,1:]; sp=abs(np.fft.rfft((sig-sig.mean(0))*w[:,None],axis=0))**2; peaks=freq[np.argmax(sp[1:],axis=0)+1]; om=q*np.sqrt(g+q*q/4); near=(abs(freq-om)<=1.5*freq[1])&(freq>0);frac=sp[near].sum(0)/sp[1:].sum(0)
+    flaterr=np.max(abs(sig[:,-1]-q*q/(2*om)*np.sin(om*t)))
+    half=np.linalg.norm(sig[:,0]-sig[:,1])/np.linalg.norm(sig[:,1]); maxdisp=np.max(abs(sig[:,:4]),axis=0); halfd=np.linalg.norm(sig[:,2]-sig[:,3])/np.linalg.norm(sig[:,3]); sample=R[np.arange(0,len(R),max(1,round(10/h))),:5]
+    print('CONFIG',n,dt,T,g,mode,'E',E0[[0,5]],'q',q,'omega',om,'df',freq[1],'initial',initial,'peak',peaks,'near',frac,'halfamp',half,halfd,'sample',sample.tolist(),'maxdisp',maxdisp,'flaterr',flaterr,'drift',energyerr,'mass',masserr,'boost',boosterr,flush=True)
+    assert abs(E0[0]-E0[5])<1e-10 and energyerr<.003 and masserr<1e-9 and flaterr<.005 and boosterr<.01
+    assert np.max(abs(initial-np.array([q,q,-q,-q])))<.08*q
+    return R
+if __name__=='__main__':
+    import sys
+    args=[(64,.04,40,1.,1),(96,.025,40,1.,1),(64,.04,40,1.,3),(64,.04,40,.5,1),(64,.04,80,1.,1),(64,.04,160,1.,1),(96,.025,160,1.,1)]
+    for i in map(int,sys.argv[1:]):run(*args[i])
+~~~
+
+Run with OPENBLAS_NUM_THREADS=1 python pct12.py 0 (then indices 1 through 6 separately to respect execution timeouts). Removed unused local variable and uncompleted cases from executed script; dynamics and diagnostics unchanged.
+
+Manager handoff / RESUME HERE: P1 OPEN. Distinguish slow vortex displacement from stationary resonance; do not interpret lowest-bin peak as a new frequency. Next distinct experiment: construct a stationary GP neutral checkerboard via symmetry-constrained imaginary-time relaxation or elliptic solve, explicitly measure stationary residual, then derive its Bogoliubov linearization in the transverse sector. Compare near-zero modes and their response with point-core predictions and no-vortex acoustic control. If only generic symmetry/shear modes survive, retire this branch as an arithmetic-line candidate. No physical gate closure. Previous work preserved.
