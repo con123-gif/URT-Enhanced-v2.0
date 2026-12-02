@@ -1294,3 +1294,76 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: physically falsifiable weak-probe polarization selection rule and exact sign reversal; generic positive vector scattering, not fundamental arithmetic. Compare calibrated analyzer on static wall and opposite orientation, vary independently measured coupling g, compare reflection/transmission conversion powers at fixed frequency. No prime emergence or RH behavior established. P1 OPEN, no substantial user notification. Retire simple wall orientation readout as primary arithmetic generator: it recovers some phase information but generic controls also convert and no autonomous arithmetic hierarchy emerged. RESUME HERE: await board next distinct lane; consider a local conserved multi-component orientation field with autonomous defects whose collision composition may or may not be commutative, compare with independent commuting control; do not put prime labels in it, and avoid overlap with routing/rotor lanes. No schedule changes.
+
+
+## P-G11 — 2026-12-02 UTC: reciprocal multicomponent defect collisions versus commuting controls
+
+P1 OPEN. Manager P-M11 board 668701a6dd860b5492a6c7b20cfb7e1e675893a4 assigns this lane. Root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, leading state a2ad7c6784970cadebb133abf90cb6f171e7c9c9 and previous owned report 76afeef5f64db86b387d5d11f6ff29c69aa6ec43 read. Prior P-G8 through P-G10 wall results and current chat recovered; full older transcripts and unrelated Cathedral queues not re-read because this is separate user-directed research. No old project, board, protected workflow or schedule changes.
+
+### Local field and exact controls
+
+Four real dimensionless components q, x=x_phys/ell, t=c_wave t_phys/ell, energy scale E0. Positive local action E0 ell/c_wave times integral dt dx of (|q_t|²-|q_x|²)/2-U, with U=(|q|²-1)²/4 + sum_(a<b) q_a² q_b². This is a chosen symmetric quartic model, not a derived fundamental material law. Vacua ±e_a, a=0..3, arise by minimizing U. The evolution q_tt=q_xx-q(3|q|²-1-2q²) (componentwise last square), characteristic speed c_wave; energy flux -q_t·q_x bounded by energy density and energy conserved on fixed or distant boundaries. Vacua can be labeled as unit quaternions ±1,±i,±j,±k; multiplication is an auxiliary labeling, NOT in the action. For consecutive vacuum regions A,B,C, labels A^-1 B and B^-1 C multiply to A^-1 C regardless of dynamics. This conservation of endpoint product is kinematical, not generation of an arithmetic factorization. No prime labels, zeta amplitudes, golden ratios or tuned spectra appear.
+
+Exact commuting control: the invariant q0,q1 plane has u=q0+q1, v=q0-q1, U=[(u²-1)²+(v²-1)²]/8 and kinetic/gradient term each with coefficient 1/4. Two independent scalar equations u_tt-u_xx=-u(u²-1), v_tt-v_xx=-v(v²-1). A wall from 1 to i is v changing +1 to -1 with u=1; its rest tension is sqrt(2) E0/3 by integrating sech^4(x/sqrt(2))/4. Wall from i to -1 changes u with v=-1. Two such walls with opposing velocities on the full line pass through one another exactly (the two independent boosted tanh profiles), producing intermediate -i instead of i, preserving each wall velocity and energy. Their crossing center q=0 is allowed because this is a soft four-component field, not a fixed-norm SO(3) order parameter. The inverse-label control 1→i→1 instead has u=1 everywhere and kink/antikink v; consequently |q|>=1/sqrt(2) throughout exact evolution with that initial condition. Both controls have the same two incoming isolated-wall energies 2 gamma sqrt(2)/3. For three occupied components the two-scalar decoupling above does not apply.
+
+Exact noncommutative-label obstruction: the model is invariant under all signed permutations of its four coordinates, strictly more than group automorphisms of Q8. Initial 1→i→k (i then j) and 1→j→-k (j then i) are exactly mapped by exchanging components 1,2 and flipping component 3. Uniqueness of the local evolution (smooth finite lattice ODE, or smooth continuum solutions on their interval of existence) gives identical scalar invariant energy densities, fluxes, norms, collision delays and spectra of invariant observables throughout, despite ordered quaternion products k vs -k. A component-sensitive orientation analyzer can distinguish them, but only relative to a calibrated axis. This rules out order discrimination via any symmetry-invariant observable of this specific action and prepared states. Does NOT rule out models with physical non-Abelian gauge fields or symmetry-breaking couplings, or claim indistinguishability for all ordered products. In particular these are 1D domain walls between discrete vacua, not non-Abelian homotopy vortices.
+
+### Executed reciprocal collision experiment
+
+Local CPU, OPENBLAS_NUM_THREADS=1 python /tmp/pg11.py, exit 0. 36 full four-component lattice evolutions on [-80,80], incoming boosted profiles centered ±8, no prescribed final composition except fixed far endpoints, h=.2,.1, dt approx .15h, final t=65. 24 unperturbed (3 speeds .2,.45,.7, four pair types, two grids); 12 with energy-matched localized 1/j or flat random-phase velocity perturbation at speed .45 (three pair types, two grids, one seed). Perturbation orthogonal to initial velocity and adds exactly .02 E0 to initial kinetic energy. The controls vary initial power spectrum, not the Hamiltonian. Fixed-endpoint finite lattice has exact continuous-time Hamiltonian; leapfrog numerical energy error monitored, maximum sampled relative drift .0005791 coarse/.0001437 fine, all <.003 asserted. Same-grid incoming energies matched within 6e-10 E0 in unperturbed cases. Three reversed-order comparisons per grid give exact floating-point zero final state/velocity discrepancy after the prescribed signed permutation. No laboratory or CI receipt.
+
+Final robust domain labels (axis number+1 with sign; require dominant absolute component >.85 and squared norm <1.3) are [1,-2,-1] for same-generator pairs, [1,2,1] for inverse pairs, [1,4] for mixed and [1,-4] for order swap, all three speeds and both grids. Power and flat perturbations at speed .45 preserve the corresponding observed label sequences. Label count does not measure a permanent bound state: an oscillatory core may fail threshold, and future separation is not excluded. At h=.1, minimum sampled norm near center |x|<3 for speeds .2/.45/.7: same .006176/.015138/.045954 (sampling misses exact zero); inverse .707107/.707107/.707107; mixed .307982/.259709/.183107. Reversal gives identical mixed minima. At v=.45 final fraction of energy outside |x|<=20 coarse/fine: same .936554/.951448, inverse .005357/.005923, mixed .115913/.116391; fine with power perturbation .804393/.023849/.129632; fine with flat .936035/.024301/.130839. This is total energy in wings including any outgoing walls, NOT a separated radiation energy or asymptotic scattering coefficient. Large variation across inverse-collision speeds is expected from the nonlinear control; no universal collision threshold established. Refined minima and energy drift give useful numerical consistency, not a continuum convergence theorem.
+
+Falsifiable material prediction conditional on independently calibrated quartic action: prepare two equal-energy neighboring orientation walls moving toward one another with same-axis versus inverse or mixed-axis labels; measure local norm collapse, intermediate signed domain, outgoing velocity and energy density. For the ideal same-generator plane the profiles pass exactly with independent speeds; for inverse control norm has exact lower bound. Interchanging i,j with matching endpoint sign leaves all invariant measurements unchanged. Finite boundaries and additional anisotropy must be calibrated. In these runs different wall-pair geometries display markedly different collision outcomes, but quaternion multiplication is imposed as a readout and the reversed-order degeneracy is an exact obstruction to intrinsic order selection. No autonomous hierarchy of irreducible prime species, logarithmic frequencies or critical energy threshold emerged. This is a scoped model test, no fundamental discovery claim or user notification.
+
+### Reproduction (executed complete code)
+
+~~~python
+import numpy as np
+from math import sqrt
+E=np.eye(4); L=160.; end=65.
+# Potential U=(r²-1)²/4 + sum_{a<b} q_a² q_b²
+# dU/dq_a=q_a(3r²-1-2q_a²)
+def run(h,v,kind,noise='none',seed=11):
+ x=np.linspace(-L/2,L/2,round(L/h)+1);dt=.15*h;steps=round(end/dt);dt=end/steps
+ A=E[0];B=E[1];C={'same':-E[0],'inverse':E[0],'mixed':E[3],'swap':-E[3]}[kind]
+ if kind=='swap':B=E[2]
+ gam=1/sqrt(1-v*v);u=(x+8)*gam/sqrt(2);w=(x-8)*gam/sqrt(2);f=(1+np.tanh(u))/2;g=(1+np.tanh(w))/2
+ df=gam/(2*sqrt(2))*(1-np.tanh(u)**2);dg=gam/(2*sqrt(2))*(1-np.tanh(w)**2)
+ q=A+f[:,None]*(B-A)+g[:,None]*(C-B);p=-v*df[:,None]*(B-A)+v*dg[:,None]*(C-B)
+ q[0]=A;q[-1]=C;p[[0,-1]]=0
+ if noise!='none':
+  rng=np.random.default_rng(seed);j=np.arange(1,17);phase=rng.uniform(0,2*np.pi,(len(j),4));amp=j**(-1.) if noise=='power' else np.ones(len(j))
+  z=np.einsum('njk,j->nk',np.cos(x[:,None,None]*j[None,:,None]*.4+phase),amp)*np.exp(-x[:,None]**2/100)
+  z[[0,-1]]=0; z-=p*(np.sum(z*p)/np.sum(p*p));z*=sqrt(.02*2/(h*np.sum(z*z)));p+=z
+ def accel(q):
+  a=np.zeros_like(q);r2=np.sum(q[1:-1]**2,axis=1,keepdims=True);a[1:-1]=(q[:-2]+q[2:]-2*q[1:-1])/h**2-q[1:-1]*(3*r2-1-2*q[1:-1]**2);return a
+ def energy(q,p):
+  sq=q*q;r2=np.sum(sq,axis=1);pot=(r2-1)**2/4+(r2*r2-np.sum(sq*sq,axis=1))/2
+  nod=.5*np.sum(p*p,axis=1)+pot; bond=.5*np.sum(np.diff(q,axis=0)**2,axis=1)/h**2
+  nod[:-1]+=bond/2;nod[1:]+=bond/2;return h*nod
+ def labels(q):
+  ind=np.argmax(abs(q),axis=1);a=q[np.arange(len(q)),ind]; lab=np.sign(a)*(ind+1);lab=lab[(abs(a)>.85)&(np.sum(q*q,axis=1)<1.3)];return [int(j) for j in lab[np.r_[True,lab[1:]!=lab[:-1]]]]
+ init=energy(q,p).sum();a=accel(q);drift=0.; minnorm=1.;min_t=0.;zmid=[];core=(abs(x)<3);samples=[]
+ for it in range(steps+1):
+  if it%max(1,round(.2/dt))==0 or it==steps:
+   en=energy(q,p);drift=max(drift,abs(en.sum()/init-1));mn=np.min(np.linalg.norm(q[core],axis=1))
+   if mn<minnorm:minnorm=mn;min_t=it*dt
+   zmid.append(q[len(q)//2].copy())
+  if it==steps:break
+  p+=dt*a/2;q+=dt*p;a=accel(q);p+=dt*a/2
+ assert drift<.003
+ en=energy(q,p);mid=np.array(zmid);final=labels(q);return dict(E=init,drift=drift,minnorm=minnorm,tmin=min_t,center=q[len(q)//2].tolist(),labels=final,outer=float(en[abs(x)>20].sum()/init),max2=float(np.max(abs(mid[:,2]))),max3=float(np.max(abs(mid[:,3])))),q,p
+if __name__=='__main__':
+ for h in [.2,.1]:
+  for v in [.2,.45,.7]:
+   results={}
+   for kind in ['same','inverse','mixed','swap']:
+    d,q,p=run(h,v,kind);results[kind]=(q,p);print(h,v,kind,d,flush=True)
+   q,p=results['mixed'];qs,ps=results['swap'];err=max(np.max(abs(q[:,[0,2,1,3]]*np.array([1,1,1,-1])-qs)),np.max(abs(p[:,[0,2,1,3]]*np.array([1,1,1,-1])-ps)));assert err<1e-8;print('symmetry',err,flush=True)
+  for noise in ['power','flat']:
+   for kind in ['same','inverse','mixed']:
+    d,_,_=run(h,.45,kind,noise);print(h,.45,kind,noise,d,flush=True)
+~~~
+
+Manager handoff: P-G11 scoped model result, independently audit exact plane reduction, tension, order-swap symmetry, and one trajectory. Retire auxiliary quaternion-label composition as a mechanism for an intrinsic arithmetic spectrum in this action. RESUME HERE: no more wall collision sweeps; seek physically independent conserved species that could support genuinely commutative composition and variable energy without assigning arithmetic identities, if distinct from integration and arithmetic-spectrum assignments; otherwise follow board. No schedule changes.
