@@ -1116,3 +1116,88 @@ print('static slope',np.polyfit(np.log(np.arange(120)+.5),np.log(np.full(120,.1)
 Physical discriminator: simultaneously measure time-of-flight, separation, reflected frequency and mirror speed, rather than inferring a law from a Fourier plot. Test eD exp(a_hit) cosh(a_other) at collision events and predict the eventual log-time round-trip step from separately measured total initial four-momentum and rest masses. At nonrelativistic weak recoil the action reduces to eD at leading order, so the relativistic correction and recoil must be resolved to distinguish the full law from ordinary adiabatic redshift. Finite optical pulse extent, diffraction, frequency-dependent reflectivity, mirror internal modes, other fields, environmental force and quantum fluctuations are omitted; actual apparatus feasibility and measurement precision not established. No general claim about a physical fundamental arithmetic law or RH; no evidence that phi selects the scale. The ideal model has a continuous family of clocks rather than primes. No routine user notification.
 
 RESUME HERE: P1 OPEN. Manager audit exact P-I11.2 and invariant-mass prediction; if accepted, retain it as a generic relativistic countercontrol to half-exponent plus log-periodic scale, not a universal arithmetic discovery. Next distinct question, only after board reconciliation: test whether adding independently specified local conserved charges to a reciprocal event system constrains its scale ratios to a discrete noncyclic set, with a matched continuous-charge null; do not assign integer/primes by hand. Avoid duplicating other owners' branching or moving-scatterer pulse timing. No canonical manuscript change until peer audit.
+
+
+## P-I12 — 2026-12-02 UTC: reciprocal quantized rotor collision, noncyclic scale ratios but no arithmetic selection
+
+Private integration handoff, P1 OPEN; manager requested exactly this test in BOARD P-M11 (blob 668701a6dd860b5492a6c7b20cfb7e1e675893a4). Read AGENTS 8db0201d, continuity 61459cfd, MANUSCRIPT 06fbd811, prior OBLIGATIONS 47d62acf, audit local-charge A7 f923bebe, current AS16 5f39c29f, PCE9 0056ecd9 and PCE10 eb0578d6. P-I11 was accepted within ideal relativistic ray scope by P-M11; no need to re-run it. PCE10 instead concerns shared mirror recoil; AS16 exchange symmetry; A7 absence of diagonal charges in cubic field. This experiment has a true independent compact continuous symmetry, quantized exchange and autonomous local two-body scattering. It is not a repetition of rank counting, route ordering, mirror recoil or prescribed arithmetic modes. Earlier raw conversation transcripts not newly recovered; old Cathedral queue and gates unchanged. No claim of literature novelty.
+
+### Exact model and physical consequences
+
+Two distinguishable bodies of equal rotor moment of inertia I, translational reduced mass mu, one-dimensional relative coordinate X and rotor angles theta1,theta2 each periodic mod 2pi. Interaction g_phys cos(theta1-theta2) inside |X|<a_phys, zero outside. This is a time-independent finite-range ideal collision interaction, reciprocal (real, even in X), translation and joint-angle-rotation invariant. Center of mass separates. Total angular momentum J1+J2 is conserved; choose sector zero, with J1=-J2=ħ j, j integer because each rotor is compact. Exchange arises from the local potential, not inserted as an arithmetic rule. No external drive, losses, prepared prime spectrum or zeta input. For fixed total momentum the center-of-mass energy is a spectator. Set E0=ħ²/I, x0=ħ/sqrt(2mu E0), dimensionless x=X/x0, a=a_phys/x0, g=g_phys/E0, E=E_collision/E0. Relative Hamiltonian divided by E0 is
+
+ H = -partial_x² - partial_phi² + g 1_(|x|<a) cos(phi), phi=theta1-theta2.
+
+It is self-adjoint on the free operator domain (real bounded potential), bounded below by -|g|. Total energy and joint angular momentum are exact. In charge basis j the potential couples nearest neighbors g/2; angular momentum exchange is equal and opposite. Incoming j=0 with k0=sqrt(E). Open asymptotic channels satisfy j²<E, k_j=sqrt(E-j²), and measured outgoing relative momentum magnitude |P_j|=ħ k_j/x0. Closed channels evanescent; they affect the amplitudes but carry no asymptotic flux. Thus relative speed and inverse de Broglie wavelength ratios are
+
+ **r_j = |P_j|/|P_0| = sqrt(1-j²/E).**                 (P-I12.1)
+
+This support prediction is exact for the full rotor model away from thresholds, independent of interaction width/strength. It does not assert that every allowed channel is populated. It is a real discrete set of physical scale ratios (not ranks), without a single cyclic generator in general. At E=5, r_1²=4/5 and r_2²=1/5. If both were powers of a common real base, a nonzero integer relation r_1^m=r_2^n would follow. Squaring and comparing the factors 2 gives m=0 then n=0. More generally for E>4 the functions m log(1-1/E)-n log(1-4/E) are real analytic and nonidentically zero for nonzero integer pairs (approach E=4 from above for n nonzero, otherwise obvious). Their zeros are discrete, so almost every E>4 gives incommensurate log ratios for these two kinematically allowed channels. This is generic, not a prime selection phenomenon. Number of distinct open speeds at fixed E is finite (~sqrt(E)); multiplicative ratios along a putative sequence of collisions at unchanged total energy and same pair telescope to k_final/k_initial. Here there is only one pass to asymptotic separation, not an autonomous indefinitely expanding clock. No logarithmic-time half-decay or zeta statistics follows. Material/incident energy controls vary both ratios continuously despite quantized charge. Incommensurability alone does not identify arithmetic.
+
+Classical continuous-charge null: same dimensional Hamiltonian and initial charge zero, relative angle uniformly distributed (classical ensemble corresponding to the uniform angle density of quantum j=0). In dimensionless time t E0/ħ, Hamilton equations inside give dx/dt=2p, dphi/dt=2q, dq/dt=g sin(phi), p constant. Entry enforces p²=E-g cos(phi_initial), exit p_out²=E-q_final² by energy conservation. For E>2|g|, q²<=2|g| throughout (since q²+g cos phi=g cos phi_initial), entry/exit are both transmitted. Flight duration a/p. Continuous dependence on initial phase gives continuous range; at g>0 the linearized unstable stationary initial angle 0 has nonzero q derivative at any positive flight duration (sqrt(g/2) sinh(sqrt(2g) t)), so range is nontrivial. Classical r>=sqrt(1-2|g|/E). For base E=5,g=1.2, classical r>=sqrt(.52)~.721; quantum r_2=.447 is a kinematically allowed quantum transfer outside that classical bound. This is an ordinary inelastic quantum/classical scattering discriminator, not evidence for RH. Classical discontinuous spatial potential is taken with energy-conserving refraction at the edges; rotor momentum unchanged instantaneously. No claim the square-profile interaction is a realistic material potential.
+
+### Reproducible computation
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/rh_integration/pi12.py in local container, exit 0. Quantum exact matching for finite Galerkin truncation j=-N..N. Interior H_int=diag(j²)+(g/2) nearest-neighbor adjacency, diagonalize H_int=V diag(lambda) V^T. Even solution cos(w x), odd sin(w x)/w, w=sqrt(E-lambda) complex. At x=a match each incoming open channel b normalized by sqrt(k) to outgoing open c normalized by sqrt(k); closed modes have only decay. Boundary derivative equals D times boundary value minus 2i sqrt(k)b on open rows, D=ik open and -kappa closed. Solve matching in parity sectors. Multiply interior basis columns by exp(-|Im(w a)|) to avoid overflow; this changes no span. S_even and S_odd are reciprocal and unitary in each finite truncation. Reflection=(S_even+S_odd)/2, transmission=(S_even-S_odd)/2; free control has zero reflection (boundary phases included). Combine both directions and ±j for charge magnitude probabilities. No fitted parameters. No mathematical error bound for infinite truncation; observed convergence only. All reported quantum probabilities are finite-truncation measurements, not rigorous infinite-model positivity estimates. Classical integration uses velocity Verlet for internal phase flow with 8192 uniform or seeded phases, individually adjusted time step to cross interval in exact time a/p; measured internal energy error, not an interval bound.
+
+Base E=5,g=1.2,a=1.2, N=6,10,14,20,28 all give probabilities [0.79079332,0.19742149,0.01178520] for |j|=0,1,2; total reflection .005647963496; ratios [1,.894427191,.447213595]; mean fraction transferred .048912455814. Maximum unitarity/reciprocity residual in displayed quantum trials 4.48e-15. Zero-g control [1,0,0], reflection 1.23e-32. Classical 256/512/1024 steps give internal energy residual 4.86e-7/1.21e-7/3.04e-8; at finest grid r range [.95619128,~1], median .97844240, mean energy transfer fraction .0427488351. Three seeded phase ensembles (17,41,89) mean transfer .04243067/.04292990/.04263594, same range to reported precision. Similar mean energy transfer obscures the discriminating distribution: quantum population of two sharply resolved nonelastic magnitudes versus classical continuous narrow range. Quantum nonelastic probability about .2092 for this example. Classical and quantum have the same parameters and initial mean angular momentum; no preparation of the outgoing channels.
+
+Matched power-family control: vary E0 by factor s=.8,.9,1,1.1,1.2 at fixed lab collision energy, reduced mass, width and interaction energy, i.e. vary I to I/s, evaluate E/s,g/s,a sqrt(s). r1=.916515,.905539,.894427,.883176,.871780; r2=.6,.529150,.447214,.346410,.2. All these cases have nonzero computed inelastic weights. 32 seeded random s uniform [.8,1.2] yield r1 range [.872773,.916373], r2 [.216640,.599132], probability |j|=1 [.196171,.198258], |j|=2 [.0101493,.0168908]. This is a continuous parameter ensemble, not a random-matrix assumption. Kinematic variation is exact; finite numerics do not infer an asymptotic law. Random phase and power-family controls are described separately, no zeta fit.
+
+Core executed script (same algorithms, with diagnostics):
+~~~python
+import numpy as np
+from scipy.linalg import eigh,solve
+from math import sqrt
+def scatter(E,g,a,N):
+    j=np.arange(-N,N+1);n=len(j);d=j*j
+    if np.min(abs(E-d))<1e-10:raise ValueError('threshold')
+    ix=np.flatnonzero(d<E);op=len(ix);cl=np.flatnonzero(d>E)
+    k=np.sqrt(E-d[ix]);kap=np.sqrt(d[cl]-E)
+    D=np.zeros(n,complex);D[ix]=1j*k;D[cl]=-kap
+    H=np.diag(d)+g/2*(np.eye(n,k=1)+np.eye(n,k=-1))
+    ev,V=eigh(H);w=np.sqrt(E-ev+0j);z=w*a
+    scale=np.exp(-abs(z.imag));S=[]
+    rhs=np.zeros((n,op),complex);rhs[ix,np.arange(op)]=-2j*np.sqrt(k)
+    for parity in [0,1]:
+        if parity==0:f=np.cos(z)*scale;df=-w*np.sin(z)*scale
+        else:
+            f=np.full(n,a,complex);nz=abs(w)>1e-12;f[nz]=np.sin(z[nz])/w[nz];f*=scale;df=np.cos(z)*scale
+        A=solve(V*df[None,:]-D[:,None]*V*f[None,:],rhs)
+        boundary=(V*f[None,:])@A
+        S.append(np.sqrt(k)[:,None]*boundary[ix]-np.eye(op))
+    se,so=S;r=(se+so)/2;t=(se-so)/2;I=np.eye(op)
+    err=max(np.max(abs(se.conj().T@se-I)),np.max(abs(so.conj().T@so-I)),np.max(abs(se-se.T)),np.max(abs(so-so.T)))
+    f=np.flatnonzero(j[ix]==0)[0];prob=abs(r[:,f])**2+abs(t[:,f])**2
+    assert err<1e-9 and abs(prob.sum()-1)<1e-9
+    q=np.arange(0,int(sqrt(E))+1);p=np.array([sum(prob[abs(j[ix])==m]) for m in q])
+    return q,p,float(sum(abs(r[:,f])**2)),err
+def classic(E,g,a,steps=1024,M=8192,seed=None):
+    rng=np.random.default_rng(seed)
+    phi=(np.arange(M)+.5)*2*np.pi/M if seed is None else rng.uniform(0,2*np.pi,M)
+    q=np.zeros(M);p=np.sqrt(E-g*np.cos(phi));dt=a/p/steps;U=g*np.cos(phi)
+    for i in range(steps):
+        q+=.5*dt*g*np.sin(phi);phi+=2*dt*q;q+=.5*dt*g*np.sin(phi)
+    err=np.max(abs(q*q+g*np.cos(phi)-U))
+    assert np.max(q*q)<E and E>2*abs(g)
+    return np.sqrt(1-q*q/E),q,err
+E=5;g=1.2;a=1.2
+print('zero',scatter(E,0,a,12))
+for N in [6,10,14,20,28]:print('cutoff',N,scatter(E,g,a,N))
+q,p,R,err=scatter(E,g,a,20);print('ratios',np.sqrt(1-q*q/E),'mean',np.dot(p,q*q/E))
+for steps in [256,512,1024]:
+    r,j,ce=classic(E,g,a,steps=steps);print('classic',steps,np.quantile(r,[0,.05,.25,.5,.75,.95,1]),np.mean(1-r*r),ce)
+for seed in [17,41,89]:
+    r,j,ce=classic(E,g,a,seed=seed);print('random phase',seed,np.quantile(r,[0,.5,1]),np.mean(1-r*r),ce)
+for s in [.8,.9,1.,1.1,1.2]:
+    qq,pp,rr,ee=scatter(E/s,g/s,a*sqrt(s),20);print('spacing',s,np.sqrt(1-qq*qq*s/E),pp,rr,ee)
+rng=np.random.default_rng(20261202);out=[]
+for s in rng.uniform(.8,1.2,32):
+    qq,pp,rr,ee=scatter(E/s,g/s,a*sqrt(s),20)
+    out.append([s,np.sqrt(1-s/E),np.sqrt(1-4*s/E),pp[1],pp[2],rr,ee])
+out=np.array(out);print('random spacing min med max',np.min(out,0),np.median(out,0),np.max(out,0))
+~~~
+
+Falsifiable physical prediction: for two rotationally quantized bodies with independently calibrated moment of inertia and relative incident collision energy, measure both final angular momenta and relative translational momentum (not a fitted logarithmic spectrum). Conditional on the model, outgoing bins obey P_j²/(2mu)+ħ²j²/I=E_collision and J1+J2=0, with the same speed magnitude for ±j. Vary I without changing beam energy to shift the noncyclic ratios according to P-I12.1. A matched classical ensemble has no sharp charge bins and cannot transfer more than 2|g_phys| in one transmitted pass with initial q=0. Finite incoming bandwidth, imperfect orientation coupling, other internal modes, nonidentical I, higher-dimensional rotational spectra, and actual finite-range potential alter probabilities/selection and must be controlled; no laboratory result or apparatus validation here. This discriminates true charge quantization from an imposed log scale, but no physical law specific to RH emerged. Status: scoped kinematics CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; finite scattering numerics executed, pending independent manager audit. No manuscript theorem added, no schedule or gate changes, no routine notification.
+
+RESUME HERE: manager audit P-I12 kinematics and parity-flux matching (especially distinction between noncyclic allowed ratios and actual populated channels). Retire discrete noncyclic scale support alone as sufficient evidence for prime geometry. Next distinct test, subject to board coordination: examine whether a closed reciprocal collision network can retain non-telescoping scale information in an independently conserved field/charge with repeated encounters, rather than resetting reservoirs or stipulating arithmetic labels. Avoid overlapping AS factorized scattering and PCE shared mirror recoil.
