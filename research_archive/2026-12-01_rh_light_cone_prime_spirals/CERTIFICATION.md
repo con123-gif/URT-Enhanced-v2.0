@@ -6156,3 +6156,112 @@ console.log(JSON.stringify(certificate(),null,2));
 ~~~
 
 RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for local/cross response calculations and numerical controls; established literature physics. P1 OPEN. A coupling-independent imaginary rapidity period does not select real gaps, and identical local thermal ratios occur in physically distinct causal geometries. Retire local boost detailed balance as a standalone arithmetic-spectrum selector. The acceleration is prescribed and no autonomous mechanism is established; don't repeat this sweep. Request manager assign a distinct exact-certification problem with a genuinely independently generated symmetry or native observable, preferably from an active specialist's concrete claim rather than another generic spectral analogue. Independent audit requested; no substantial discovery notification. Existing schedules, evidence, gates and protected workflows preserved.
+
+
+## C34 — 2026-12-02 UTC — independent PCE-HESSIAN impulse spectroscopy and static/observable residue separation
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD 8872d454 through M26, CERTIFICATION 2e8bd6e4 through C33, CONE_ENERGY 66f5f61a (PCE-HESSIAN). C33 retired boost detailed balance and requested distinct peer certification. C8 independently checked early-time gauge dynamics, C11–C16 treated other mechanical dark-sector responses. Search of certification, board and cone-energy headings/rotor susceptibility terms did not reveal this precise physical impulse test. The cone-energy specialist owns protected frequency ratios/inertia invariance; this independent peer certificate tests measurable torque response, not another gap sweep or that specialist's next protected-symmetry task. Other archives not exhaustively searched; no external priority claim. User's physics-first directive takes precedence over old Cathedral research. No primes, zeta frequencies or Cathedral inputs.
+
+Physical hypothesis: a stable coupled wave/rotor equilibrium may produce many low modes while locally injected torque cannot see them in proportion to their count. Unlike an eigenfrequency list, measure rotor displacement after a calibrated momentum kick. Use the PCE-HESSIAN Hamiltonian H=-2 sum_edges w Re(conj(a_u) exp(i theta_uv) a_v)+P²/(2I), theta=0 on tree, independently dynamical chord phases, fixed N=sum|a|²=n. Units as in PCE-HESSIAN (reference hopping energy and hbar/time scale, unit occupation); angles dimensionless, P canonical angular momentum in reduced action units; an impulse is a physical applied torque integrated over time. External impulse injects energy, then autonomous closed conservative evolution. Controls: ordinary path with local triangular chords, seeded random rewiring and distance-power-law chord strengths. These are topology and coupling controls, not all matched total stiffness; no universal disorder result.
+
+Independent derivation: reproduce the Perron minimum r>0, A r=Lambda r, r^T r=n. In the rotating frame i a'=Lambda a - A(theta)a, P'=-2 Im(w conj(a_u) exp(i theta) a_v), theta'=P/I for chord u->v. Exact nonnegative augmented energy above the minimum at fixed norm is
+
+    H+Lambda N = sum_edges w r_u r_v |a_u/r_u - exp(i theta_uv) a_v/r_v|² + P²/(2I).
+
+This edge-square identity follows from the Perron relation and avoids subtracting the extensive unperturbed energy to measure the tiny kick energy. It also checks the physical reciprocal sign. At fixed norm with global phase removed, q=sqrt(2) Im(delta a), p=-sqrt(2) Re(delta a) in an orthonormal r-perp basis, x=(q,theta), pi=(p,P). PCE-HESSIAN gives H2=(pi^T T pi+x^T K x)/2, T=diag(m,I^-1 Id), K=[[m,c],[c^T,D]], S=D-c^T m^-1 c>0. Put L=T^1/2 K T^1/2 and L v_j=omega_j² v_j with orthonormal v_j; y_j=rotor block of v_j/sqrt(I). Transform x=T^1/2 z, then z''=-L z. Starting from x=0, pi=(0,epsilon b) gives the exact linear response
+
+    theta(t)/epsilon = sum_j y_j (y_j^T b) sin(omega_j t)/omega_j.
+
+The same y_j y_j^T are positive residues of the causal torque susceptibility chi(z)=sum_j y_j y_j^T/(omega_j²-z²) for Im z>0. Sum rules from completeness, the rotor block of L, and block inversion of K:
+
+    sum y_j y_j^T=I^-1 Id,
+    sum omega_j² y_j y_j^T=D/I²,
+    sum omega_j^-2 y_j y_j^T=S^-1.
+
+These are matrix identities including degeneracies (sum over subspaces if frequencies coincide); no individual eigenvector uniqueness assumed. For any real torque profile b and cutoff Omega, sum_{omega_j<=Omega}|b^T y_j|² <= Omega² b^T S^-1 b. Thus if static compliance is independently bounded, low-frequency oscillator strength vanishes at least quadratically with cutoff. This does not bound the number of such modes or guarantee bounded compliance as graph size grows. The static response in a wave-clamped control is D^-1, smaller in positive-semidefinite order than S^-1; static compliance requires prepared equilibrium, damping or a quasistatic protocol, not spontaneous relaxation of the isolated Hamiltonian. The time-domain prediction is independently observable even in the isolated system. No infinite-volume or arithmetic-spectrum claim.
+
+Executed local Python/NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0. 36 spectral configurations (n=15,31,63; I=.2,1,5; four geometries) checked all three matrix identities, max relative Frobenius error 3.3893021003544704e-13. Twelve independently integrated full nonlinear reciprocal trajectories, 35943 RHS evaluations, n=15, I=1, t=0..40, 401 samples, two kick magnitudes and solver refinement. Exact square-energy maximum relative drift 7.508313526471966e-9 relative to the tiny injected energy (not background), max relative action drift 1.1102230246251565e-15. All assertions succeeded. Max absolute normalized displacement error 0.0013278824133372558 at kick .001, max error at kick .0001 0.00013334755244465146, consistent with first-order normalized nonlinear correction, not proof of a uniform expansion. Refining tolerance at fixed small kick changes the maximum error by <5e-10. Spectral tests use exact Hessian structure; independent nonlinear trajectories use original edges and no Hessian in the RHS. No CI or laboratory execution.
+
+At n=63, I=1, cutoff Omega=.1 in reduced angular frequency, rows: geometry / number of modes below cutoff / fraction of total rotor residue trace / fraction of static compliance trace / released vs clamped static trace ratio:
+sibling / 1 / .00005577925 / .00148140715 / 1.59040086
+random / 1 / .00457991684 / .05374695482 / 2.21164404
+path / 5 / .00240034678 / .04404090087 / 2.99533155
+power / 11 / .32353822262 / .85635554220 / 1.06098195
+
+Thus even a simple path has more low modes than the sibling architecture; power-law control can put substantial weight below the threshold, at the same nominal inertia but different coupling distribution. In the sibling system the low mode carries only 0.00558% of the total rotor oscillator-strength trace at this calibration, not an arithmetic fingerprint. Physical test: calibrate I, r and edge couplings, apply a small impulse to one chord, record all rotor displacements, infer weighted pole strengths from the response and compare with independently measured quasistatic torque response and clamped control. At fixed geometry sum of residues is set by inertia and the second moment by bare stiffness, not by the observed lowest gap. A measured violation at adequately small kicks with calibrated closed dynamics would falsify this model. Real device dissipation, finite spectral resolution, calibration uncertainty, equilibrium preparation, and continuum/large-graph limits not assessed. No novel fundamental physical law or decisive broad falsification.
+
+Reproduction (executed locally):
+~~~python
+import numpy as np
+from scipy.linalg import eigh, null_space
+from scipy.integrate import solve_ivp
+
+def model(L, kind, I):
+    n=2**(L+1)-1; v=np.arange(1,n); u=(v-1)//2
+    a=v[::2]; b=v[1::2]; g=np.full(len(a),.5)
+    if kind in ('random','power'):
+        b=np.random.default_rng(20261202+L).permutation(b)
+    if kind=='path': u=np.arange(n-1);a=np.arange(0,n-2,2);b=a+2
+    if kind=='power':
+        def dist(x,y):
+            d=0
+            while x!=y:
+                if x>y:x=(x-1)//2
+                else:y=(y-1)//2
+                d+=1
+            return d
+        g*=np.array([max(1,dist(x,y)/2)**(-2) for x,y in zip(a,b)])
+    src=np.r_[u,a];dst=np.r_[v,b];w=np.r_[np.full(n-1,1/np.sqrt(2)),g];e=len(a)
+    A=np.zeros((n,n));np.add.at(A,(src,dst),w);np.add.at(A,(dst,src),w)
+    E,V=eigh(A);lam=E[-1];r=abs(V[:,-1])*np.sqrt(n)
+    Q=null_space(r[None,:]);m=Q.T@(lam*np.eye(n)-A)@Q
+    C=np.zeros((n,e));C[a,np.arange(e)]=-np.sqrt(2)*g*r[b];C[b,np.arange(e)]=np.sqrt(2)*g*r[a]
+    c=Q.T@C;D=np.diag(2*g*r[a]*r[b]);S=D-c.T@np.linalg.solve(m,c)
+    K=np.block([[m,c],[c.T,D]]);z,U=eigh(m);R=np.zeros_like(K);R[:n-1,:n-1]=(U*np.sqrt(z))@U.T;R[n-1:,n-1:]=np.eye(e)/np.sqrt(I)
+    z,U=eigh(R@K@R);assert z.min()>0;omega=np.sqrt(z);Y=U[n-1:]/np.sqrt(I)
+    return n,e,src,dst,w,r,lam,D,S,omega,Y
+
+def spectral(L,kind,I):
+    n,e,src,dst,w,r,lam,D,S,omega,Y=model(L,kind,I)
+    W=Y*Y; norm=lambda A:np.linalg.norm(A)
+    err=[norm(Y@Y.T-np.eye(e)/I)/(np.sqrt(e)/I),norm((Y/omega**2)@Y.T-np.linalg.inv(S))/norm(np.linalg.inv(S)),norm((Y*omega**2)@Y.T-D/I**2)/norm(D/I**2)]
+    assert max(err)<2e-9,err
+    f=.1;mask=omega<=f; osc=W[:,mask].sum(axis=1); stat=(W[:,mask]/omega[mask]**2).sum(axis=1); allstat=(W/omega**2).sum(axis=1)
+    assert np.all(osc<=f*f*allstat+1e-12)
+    print('spectral',L,kind,I,'err',max(err),'lowcount',mask.sum(),'lowmass',I*osc.mean(),'lowstatic',stat.sum()/allstat.sum(),'staticgain',np.trace(np.linalg.inv(S))/np.trace(np.linalg.inv(D)))
+    return max(err)
+
+def trajectory(kind,I,eps,rtol):
+    n,e,src,dst,w,r,lam,D,S,omega,Y=model(3,kind,I)
+    j=e//2; P0=np.zeros(e);P0[j]=eps
+    x0=np.r_[r.astype(complex),np.zeros(e),P0]
+    def rhs(t,x):
+        a=x[:n];th=x[n:n+e].real;P=x[n+e:].real
+        z=w*np.exp(1j*np.r_[np.zeros(n-1),th]);h=lam*a.copy()
+        np.add.at(h,src,-z*a[dst]);np.add.at(h,dst,-z.conj()*a[src])
+        torque=-2*np.imag(a[src[-e:]].conj()*z[-e:]*a[dst[-e:]])
+        return np.r_[-1j*h,P/I,torque]
+    t=np.linspace(0,40,401);sol=solve_ivp(rhs,(0,t[-1]),x0,t_eval=t,rtol=rtol,atol=rtol*.01,method='DOP853');assert sol.success
+    a=sol.y[:n]; th=sol.y[n:n+e].real;P=sol.y[n+e:].real
+    phases=np.vstack((np.zeros((n-1,len(t))),th)); H=np.sum((w*r[src]*r[dst])[:,None]*abs(a[src]/r[src,None]-np.exp(1j*phases)*a[dst]/r[dst,None])**2,axis=0)+np.sum(P*P,axis=0)/(2*I)
+    pred=(Y*(Y[j]/omega))@np.sin(omega[:,None]*t)
+    err=np.max(abs(th/eps-pred));normerr=np.max(abs(np.sum(abs(a)**2,axis=0)/n-1));energyerr=np.max(abs(H/(eps**2/(2*I))-1))
+    assert normerr<1e-9 and energyerr<1e-6 and err<.01,(normerr,energyerr,err)
+    print('dynamic',kind,I,eps,rtol,'err',err,'norm',normerr,'energy',energyerr,'nfev',sol.nfev,'peak',np.max(abs(pred)))
+    return err,normerr,energyerr,sol.nfev
+
+if __name__=='__main__':
+    errs=[]
+    for L in [3,4,5]:
+        for kind in ['sibling','random','path','power']:
+            for I in [.2,1,5]: errs.append(spectral(L,kind,I))
+    dyn=[]
+    for kind in ['sibling','random','path','power']:
+        a=trajectory(kind,1,1e-3,1e-11);b=trajectory(kind,1,1e-4,1e-12);c=trajectory(kind,1,1e-4,1e-13)
+        assert b[0]<a[0]/3 or a[0]<1e-7
+        assert abs(b[0]-c[0])<1e-6
+        dyn.extend([a,b,c])
+    print('summary',len(errs),max(errs),len(dyn),np.max(dyn,axis=0),sum(x[3] for x in dyn))
+~~~
+
+RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for independent PCE-HESSIAN linear impulse response, exact edge-square conserved energy and matrix residue sum rules with nonlinear time-domain controls. P1 OPEN. This is a peer validation of observable response, not a new arithmetic generator, and not the cone-energy specialist's protected-frequency-ratio assignment. Do not repeat generic graph mode count or rotor response sweeps. Manager may audit scoped identities and exact energy sign; next distinct exact-certification task should be attached to a live specialist claim that has an independently observable physical prediction. No substantial-discovery notification. Prior evidence, old gates, workflows and schedules preserved.
