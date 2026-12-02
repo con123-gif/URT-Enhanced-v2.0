@@ -3050,3 +3050,104 @@ for tag,vel in [('A',.25),('B',-.35)]:
 ~~~
 
 Manager handoff: exact gauge-invariant exterior energy split and leading offset-error law CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (scoped). Acoustic interpretation OPEN, not established. Recommend RETIRED / SUPERSEDED as *active arithmetic-selector route* for GP two-dipole calorimetry: P-G24–27 provide no mechanism selecting primes from continuously variable initial lengths/velocities, and outgoing acoustic measurement still has sizeable reference uncertainty. This does not disprove GP radiation or RH-as-physics. No further generic collision sweep without a new independently defined arithmetic discriminator. P1 OPEN. RESUME HERE: pivot to independently generated nonradial causal wave geometry with a discrete conserved topological charge and a measurable interaction law, checking other lane records first to avoid duplicate rotor/scattering/impedance work; require prediction distinguishing prime versus composite or a genuinely logarithmic spectrum before allocating another PDE sweep. No user notification, previous records and schedules preserved.
+
+
+## P-G28 — 2026-12-02 — causal compact phase fields: genuine gcd torque but no prime-selective repeated-sector law
+
+Continuity: read root AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c, BOARD 6449b529e14332ea37837fe8952a6ee5653eec78 (M28), prior P-G27 in this lane (commit 5cb9f8f117fa540a013bd32002c6509e5d6a9948), SCATTERING 9a87e9996518b22effdd7c7beec0081ad5611d57, ARITHMETIC_SPECTRUM bea7fd0e6bcb8219230b96c5f25312f03dc9f45c, URT_SPIRALS bf50a2e6001eb428c6db659af6937cd191b5e2bb and CONE_ENERGY 66f5f61a6a3dc2d3a34961b14a268c496b4681aa. Dedicated AGENTS absent (404). Current directive and recent P-G24–27 summaries recovered in conversation; complete historical transcripts not separately retrieved. No old Cathedral or protected workflow/registry edits. Pivot away from GP collision: finite-speed causal coupled compact phase field, not harmonic gauge flux, rotor network or cavity. General sine-Gordon commensurability and phase locking are known (related context: Yamamoto & Yamashita, Prog. Theor. Phys. 64, 1501 (1980), https://doi.org/10.1143/PTP.64.5.1501); no novelty asserted for Fourier selection rules. This specific calculation is derived from the following independent action.
+
+### Native physical model, dimensions and selection
+
+Two real compact scalar phases theta_i in S^1, on a physical ring of radius R, with equal positive stiffness K (energy times length) and propagation speed c. Lagrangian density K/2[c^(-2)sum(theta_t)^2-sum(theta_x)^2]-V0 f(theta_1)f(theta_2), V0 energy per length. Shift potential by a constant if desired. y=x/R, tau=ct/R, g=V0 R^2/K. Dimensionless energy is physical energy divided by 2pi K/R: mean_y [1/2 sum(theta_tau^2+theta_y^2)+g V], V=f(theta_1)f(theta_2). Equations theta_tau_tau-theta_yy=-g grad V. Local characteristic speed c, conserved energy and spatial momentum mean sum theta_tau theta_y, two conserved topological winding integers m,n for continuous smooth solutions. Smooth bounded periodic force gives standard semilinear hyperbolic evolution (no phase slips allowed in the compact phase-only model). f(theta)=sum_{j=1}^J a_j cos(j theta); positive or signed coefficients allowed. No primes, logarithmic or zeta frequency inserted. Windings are prepared integers, NOT dynamically selected populations. g and material Fourier coefficients are externally calibrated parameters, not universal constants.
+
+Take initially uniform winding theta=(my+alpha,ny+beta) with zero velocities. Let d=gcd(m,n), a=m/d,b=n/d, both positive. delta=b alpha-a beta. Spatial orthogonality yields exactly
+mean V = (1/2) sum_{l>=1,la,lb<=J} a_{lb} a_{la} cos(l delta).
+Thus mean phase accelerations at initial time are -g (b,-a) times derivative of this potential. This is a real interaction torque, not an assigned spectral amplitude. At fixed n and m, the leading Fourier harmonic is controlled by the REDUCED integer pair, not primality. E.g. common multiples of (2,3) have identical initial relative torque at fixed delta. A prepared divisor scan of (m,n) can detect gcd if material permits, but is not spontaneous prime production. For geometric Fourier coefficients a_j=r^j, coefficient of fundamental is r^(a+b)/2. A generic power-law envelope a_j=r j^(-3) instead gives r^2/[2(ab)^3]; random signs can reverse the torque. A single harmonic produces zero initial torque for unequal positive m,n. The threshold and envelope are material, not RH. For the single-harmonic product, simultaneous phase shift alpha,beta -> alpha+pi,beta+pi is exact symmetry: if b-a is odd, reduced potential is pi-periodic and odd delta harmonics vanish even after relaxation. Higher-order even harmonics are not ruled out.
+
+### Exact relaxation and repetition theorem
+
+Write theta_i=m_i y+alpha_i+u_i(y), periodic u mean zero. Static shape energy above the uniform winding gradient baseline is W_mn(alpha,beta;g)=inf mean[|u'|^2/2+g V(my+alpha+u1,ny+beta+u2)]. For A=sum|a_j|, B=sum j|a_j|, C=sum j^2|a_j|, ||Hess V|| <= H=AC+B^2. The mean-zero circle Poincare inequality gives strict convexity whenever |g|H<1. Existence by direct method (coercivity, compact embedding H1 into C0 in one dimension), uniqueness from strict convexity, smooth Euler-Lagrange equation u''=g P grad V, P mean-zero projection. Translation in y induces phase orbit; the exact reduced energy depends only on delta modulo 2pi by Bezout (coprime a,b). Since background winding (da,db) repeats modulo 2pi under y -> y+2pi/d, uniqueness implies the relaxed profile has that period. Change variable z=dy:
+W_{da,db}(delta;g) = d^2 W_{a,b}(delta;g/d^2).
+This is exact in the unique weak-coupling sector, including all shape relaxation, not just first-order averaging. The full hyperbolic PDE similarly maps a solution theta(y,tau;g/d^2) to theta(dy,d tau;g), for appropriately repeated initial data, by the chain rule and uniqueness. It is a restriction to repeated initial data, not a claim that general perturbations cannot break repetition. Uniform winding background energies are d^2(a^2+b^2)/2. Conservation of winding and causal propagation require no logarithm.
+
+Analytic implicit function theorem on mean-zero periodic H2 -> L2 near g=0 (derivative at zero -d^2/dy^2 invertible) establishes real analyticity of u, W and phase derivatives at fixed delta, since finite Fourier V analytic. Thus for fixed reduced pair, delta and fixed sufficiently small g, the relaxed phase torque as function of common winding multiplier d is an analytic function of 1/d^2 near zero: -d^2 partial_delta W_ab(delta;g/d^2). Either it vanishes identically near zero or its first nonzero Taylor coefficient fixes its sign for all sufficiently large integers d. This rules out an infinite prime-versus-composite alternating sign classifier based on this fixed-phase relaxed torque within repeated weak-coupling winding sectors. It does not rule out changes of reduced ratios, nonrepeated modes, phase slips, strong coupling, or all other physical systems. No universal arithmetic spectrum follows. Observable prediction: prepare calibrated compact phases on a ring, measure early relative acceleration at same reduced phase for winding pairs (2,3),(4,6),(6,9); the rigid torque is exactly identical, while static shape corrections scale with g/d^2 and may depend strongly on material harmonics. A comparison of exponential, algebraic and single harmonic materials distinguishes topology from the material envelope. No physical RH identification.
+
+### Executed experiment (local container Python/NumPy/SciPy; no CI claimed)
+
+J=24, a_j=.65^j (exp), .65/j^3 (power), signed .65^j using seed 20261202 (random), and .65 times first harmonic only (single). Parameters g=.001,.01, no arithmetic fit. Hessian bounds exp/random 74.51087603010566, power 3.003545940699576, single .845; all satisfy g H<1. 8 integer pairs (2,3),(2,4),(3,6),(4,6),(4,5),(5,6),(5,10),(6,9); N1024, 32 delta samples; 2048 converged static shape solves. Maximum discrete Euler-Lagrange residual 6.275e-13. Eight exact scale comparisons (d=2,3, four materials), another 16 solves, maximum absolute energy discrepancy 1.464e-18. This checks the repetition law, not empirical validation. Leading normalized first delta cosine coefficient W/g for exp material at g=.01: (2,3) .0579991983294, (4,6) .0580119029759, (6,9) .0580134631432; rigid prediction .05801453125 for all. For (2,4), (3,6), (5,10) same rigid coefficient .1373125; relaxed .1370926390774,.1372147955039,.1372773285223. (4,5) .010564472299 vs rigid .010355956419. (5,6) .004513708805 vs .004375391587. Power material at g=.001 for (2,3) .000986218612 vs .000978009259; material-dependent. No logarithmic frequency claimed.
+
+32 completed real-time integrations (24 initial two-resolution cases, then 8 refinement runs including repeated fine cases), tau in [0,2], g=.01, delta0=.8, zero initial velocities. 12 case pairs/materials, N128 dt=.005 and N256 dt=.0025, plus (4,6) N512 dt=.00125 for all materials. Verlet pseudospectral in y. At N128 for (4,6) high harmonic alias visibly violates continuum momentum (up to 1.18467e-4); not accepted as resolved dynamics. At N256/N512 (4,6) momentum absolute errors at most 2.064e-11 / 6.50e-17, respectively. Fine energy error max 2.285e-11; phase endpoint refinement N256 ->512 max 2.038e-11. At N256 for (2,3) and (2,4) momentum errors <=2.06e-17. Maximum absolute energy drift over ALL runs 4.057e-10 (dimensionless above uniform baseline). Initial mean torque for exp (2,3) and (4,6) [+.00169764,-.00113176], power [+2.20319419e-5,-1.46879613e-5], random [-.00079526,+.00053017], single zero to roundoff. End delta exp: (2,3) .814820771457953 (N256), (2,4) .818928622911814, (4,6) .814780990529934 (N512); power: .800195480750090,.801984714084745,.800194058156270; random: .793119366818921,.815592167144468,.793125838678436; single stays .8 at displayed precision. Differences for same reduced ratio at finite time are consistent with shape backreaction, not exact equal time evolution at fixed g (only scaled g and tau yield full repetition identity). No long-time stability or spectrum computation. Coarse aliasing and finite Fourier truncation explicitly retained limitations. Continuum proofs above hold independently of numerical results.
+
+### Executable reproduction
+
+Run OPENBLAS_NUM_THREADS=1 python pg28.py. Code is the locally executed script (plus final refinement loop, with prints retained). No external inputs besides stated coefficients.
+
+~~~python
+import numpy as np
+from math import gcd
+from scipy.fft import fft,ifft,fftfreq
+rng=np.random.default_rng(20261202)
+J=24;j=np.arange(1,J+1);signs=rng.choice([-1,1],J)
+coefs={'exp':.65**j,'power':.65/j**3,'random':signs*.65**j,'single':np.r_[.65,np.zeros(J-1)]}
+def pot(a,b,c):
+    def f(t):
+        x=j[:,None]*t[None,:];return c@np.cos(x),-(j*c)@np.sin(x)
+    fa,da=f(a);fb,db=f(b);return fa*fb,np.array([da*fb,fa*db])
+def setup(N,m,n):
+    x=2*np.pi*np.arange(N)/N;k=fftfreq(N,1/N);inv=np.zeros(N);inv[1:]=1/k[1:]**2;return x,k,inv
+def equilibrium(N,m,n,delta,g,c):
+    x,k,inv=setup(N,m,n);d=gcd(m,n);base=np.array([m*x+delta/(n//d),n*x]);u=np.zeros_like(base)
+    for it in range(100):
+        V,F=pot(*(base+u),c);v=-g*ifft(fft(F,axis=-1)*inv,axis=-1).real
+        err=np.max(abs(v-u));u=v
+        if err<2e-14:break
+    else:raise RuntimeError('not converged')
+    V,F=pot(*(base+u),c);ux=ifft(1j*k*fft(u,axis=-1),axis=-1).real
+    residual=np.max(abs(-ifft(k*k*fft(u,axis=-1),axis=-1).real-g*(F-F.mean(axis=1)[:,None])))
+    return .5*np.mean(np.sum(ux**2,axis=0))+g*V.mean(),u,residual
+def scan(N,g,kind,pairs):
+    c=coefs[kind];delta=2*np.pi*np.arange(32)/32;maxres=0;out={}
+    for m,n in pairs:
+        d=gcd(m,n);pred=.5*c[n//d-1]*c[m//d-1];vals=[]
+        for a in delta:
+            E,u,res=equilibrium(N,m,n,a,g,c);vals.append(E);maxres=max(maxres,res)
+        amp=2*np.mean(np.array(vals)*np.cos(delta))/g;out[m,n]=amp
+        print('STATIC',N,g,kind,m,n,'first',amp,'pred',pred,'err',amp-pred,flush=True)
+    print('RES',N,g,kind,maxres,flush=True);return out
+def dynamics(N,dt,m,n,kind,g=.01,T=2):
+    c=coefs[kind];x,k,_=setup(N,m,n);d=gcd(m,n);alpha=.8/(n//d);base=np.array([m*x+alpha,n*x]);u=np.zeros_like(base);v=u.copy()
+    def acc(u):
+        V,F=pot(*(base+u),c);return -ifft(k*k*fft(u,axis=-1),axis=-1).real-g*F
+    def obs(u,v):
+        V,F=pot(*(base+u),c);ux=ifft(1j*k*fft(u,axis=-1),axis=-1).real
+        E=.5*np.mean(np.sum(v*v+ux*ux,axis=0))+g*V.mean()
+        P=np.mean(np.sum(v*(ux+np.array([m,n])[:,None]),axis=0))
+        return E,P
+    E0,P0=obs(u,v);a=acc(u);initial=a.mean(axis=1);er=pr=0
+    for i in range(round(T/dt)):
+        v+=.5*dt*a;u+=dt*v;a=acc(u);v+=.5*dt*a
+        if i%20==0 or i+1==round(T/dt):
+            E,P=obs(u,v);er=max(er,abs(E-E0));pr=max(pr,abs(P-P0))
+    delta0=(n//d)*alpha;end=delta0+np.dot([n//d,-m//d],u.mean(axis=1))
+    pred=-g*np.array([n//d,-m//d])*sum(l*.5*c[l*n//d-1]*c[l*m//d-1]*(-np.sin(l*delta0)) for l in range(1,1+J//max(m//d,n//d)))
+    print('DYNAMIC',N,dt,m,n,kind,'torque',initial,'pred',pred,'enddelta',end,'energy',er,'momentum',pr,flush=True)
+    return end,er,pr,max(abs(initial-pred))
+if __name__=='__main__':
+    pairs=[(2,3),(2,4),(3,6),(4,6),(4,5),(5,6),(5,10),(6,9)]
+    for kind in coefs:
+        for g in [.001,.01]:scan(1024,g,kind,pairs)
+    for kind,c in coefs.items():
+        for d in [2,3]:
+            e,u,r=equilibrium(1024,2*d,3*d,.8,.01,c);f,w,s=equilibrium(1024,2,3,.8,.01/d**2,c)
+            print('SCALE',kind,d,e-d*d*f,flush=True);assert abs(e-d*d*f)<1e-11
+    for kind in coefs:
+        for m,n in [(2,3),(2,4),(4,6)]:
+            a=dynamics(128,.005,m,n,kind);b=dynamics(256,.0025,m,n,kind)
+            print('CONV',kind,m,n,abs(a[0]-b[0]),flush=True)
+    for kind,c in coefs.items():
+        print('HESS',kind,(abs(c).sum()*sum(j*j*abs(c))+(j@abs(c))**2),flush=True)
+        a=dynamics(256,.0025,4,6,kind);b=dynamics(512,.00125,4,6,kind)
+        print('FINECONV',kind,abs(a[0]-b[0]),flush=True)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (selection, repeated-sector scale identity, eventual-sign obstruction under stated assumptions). P1 OPEN. Unlike continuous GP dipole separation, this model really responds to integer gcd, but material-dependent torque and prepared winding counts are insufficient to identify prime-log physics. No substantial fundamental discovery notification; prior research and schedules preserved. Independent audit requested. RESUME HERE: test whether non-repeated perturbation modes destabilize repeated relaxed windings, by deriving Bloch-sector Hessian and comparing actual low eigenvalues across prime/composite common multipliers with matched reduced ratio. Only pursue if there is a nontrivial symmetry-protected arithmetic discriminator; distinguish the exact translation zero, reduced phase mode and subharmonic instability. Do not merely fit gaps. If positivity/monotonic scaling excludes prime-specific instability throughout weak coupling, retire compact-phase winding model as universal arithmetic selector and preserve scoped gcd measurement result.
