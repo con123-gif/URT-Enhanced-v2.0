@@ -2830,3 +2830,180 @@ which a gauge-invariant local observable remains recurrent while its phase
 grows logarithmically, or treat recurrence as the discriminator and move to a
 distinct physical generator.  Any next model must distinguish true metric
 dynamics from cavity-length modulation and must report spatial energy flux.
+
+## L26. Spatial gauge-metric clock transports energy but still produces linear, not logarithmic, local phase
+
+P-M16 accepted L25's recurrence exclusion and asked for one genuinely spatial,
+locally conserved metric/field model with a gauge-invariant local clock and
+measured spatial flux.  This run constructs and executes that minimal model.
+It is not another cavity-length sweep: the scale, compact gauge connection,
+electric field and rotor charge are local lattice fields, and a gauge-invariant
+energy current crosses physical bonds.
+
+The predeclared discriminator was whether adding local propagation and exact
+Gauss conservation changes the bounded clock from linear drift plus waves into
+a logarithmic phase.  A log fit had to beat a linear fit at multiple sites and
+survive uniform, seeded-random and power-profile link controls.  It did not.
+
+The prime spiral image supplied during this run, labelled
+\((r,\vartheta)=(p,p)\), was kept as a visualization control only: both plotted
+coordinates explicitly receive the prime as input, so its rays cannot count as
+an independently generated physical spectrum or clock.  No coordinate or
+parameter from that plot entered the Hamiltonian below.
+
+### Positive local gauge Hamiltonian
+
+On a periodic chain, let \(a_j>0\) be a local scale field with momentum
+\(p_j\).  Let \((\theta_j,Q_j)\) be a compact rotor clock and charge, and let
+\((A_j,E_j)\) be the compact gauge phase and electric field on bond
+\(j\to j+1\).  With all coefficients positive,
+\[
+\begin{aligned}
+H={}&\sum_j\left[
+ \frac{p_j^2}{2M}+\frac{\kappa}{2}(a_j-a_0)^2
+ +\frac{Q_j^2}{2I a_j^2}\right]\\
+&+\sum_j\left[
+ \frac{K^a_j}{2}(a_{j+1}-a_j)^2
+ +K^\theta_j\{1-\cos\delta_j\}
+ +\frac{E_j^2}{2C}\right],                         \tag{L139}
+\end{aligned}
+\]
+where
+\[
+ \delta_j=\theta_{j+1}-\theta_j-A_j.                \tag{L140}
+\]
+Every term is nonnegative.  Under the local transformation
+\[
+ \theta_j\mapsto\theta_j+\chi_j,\qquad
+ A_j\mapsto A_j+\chi_{j+1}-\chi_j,                  \tag{L141}
+\]
+both \(\delta_j\) and \(H\) are invariant.  Temporal gauge \(A_{0,j}=0\) is
+used in the integration.  The local clock rate
+\[
+ \omega_j=\dot\theta_j-A_{0,j}=\frac{Q_j}{I a_j^2}  \tag{L142}
+\]
+is gauge invariant; equivalently, its accumulated phase is a temporal Wilson
+line.  A uniform neutralizing background \(Q_b\) permits a nonzero common
+clock direction on the periodic chain without violating Gauss law.
+
+Hamilton's equations are
+\[
+\begin{aligned}
+\dot a_j&=p_j/M,\\
+\dot p_j&=K^a_j(a_{j+1}-a_j)-K^a_{j-1}(a_j-a_{j-1})
+          -\kappa(a_j-a_0)+Q_j^2/(Ia_j^3),\\
+\dot\theta_j&=Q_j/(Ia_j^2),\\
+\dot Q_j&=I_j-I_{j-1},\qquad I_j=K^\theta_j\sin\delta_j,\\
+\dot A_j&=E_j/C,\qquad \dot E_j=I_j.                \tag{L143}
+\end{aligned}
+\]
+Therefore
+\[
+ G_j=E_j-E_{j-1}-(Q_j-Q_b),\qquad \dot G_j=0.       \tag{L144}
+\]
+This is exact local gauge-charge conservation, not a postprocessed norm.
+
+### Exact spatial energy current
+
+Assign half of each adjacent bond energy to each endpoint and call the
+resulting gauge-invariant site energy \(e_j\).  Direct differentiation of
+(L139)--(L143) gives
+\[
+ \dot e_j+\mathcal J_j-\mathcal J_{j-1}=0,          \tag{L145}
+\]
+with bond current
+\[
+ \mathcal J_j=-\frac12\left[
+ K^a_j(a_{j+1}-a_j)(v_j+v_{j+1})
+ +I_j(\omega_j+\omega_{j+1})\right],                \tag{L146}
+\]
+where \(v_j=p_j/M\).  The first term is metric-wave energy flux; the second
+is gauge-matter energy flux.  The electric-link contribution is already
+included: \(d(E_j^2/2C)/dt=(E_j/C)I_j\) cancels the gauge-potential work in
+the Josephson bond derivative.  Both (L145) and (L146) are invariant under
+(L141).
+
+### Executed experiment and controls
+
+The fail-on-error certificate is
+`log_time_spatial_gauge_metric_clock.py`.  It was compiled and executed
+locally on 2 December 2026:
+
+    python -m py_compile research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_spatial_gauge_metric_clock.py
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_spatial_gauge_metric_clock.py
+    exit 0
+
+The run used 14 sites, \(M=1.2,I=0.9,C=1.1,\kappa=0.75,a_0=3\), and
+\(Q_b=0.8\).  A localized metric displacement/momentum packet and a smooth
+zero-net charge modulation were prepared without an arithmetic target.
+Uniform nearest-neighbour links, seeded independent link variations of
+\(\pm22\%\), a bounded power-profile material control, and a fully
+disconnected control were evolved to time 180.
+
+For the three connected controls, maximum boundary energy fluxes were
+0.04878897, 0.04659954 and 0.04135960.  The first-half chain energy changed
+over ranges 0.38756--0.54554, 0.33947--0.54514 and 0.34897--0.54710.
+The disconnected control had exactly zero
+bond flux and constant regional energy to \(1.63\times10^{-10}\).
+
+The integrated continuity receipt
+\[
+ E_{[0,6]}(t)-E_{[0,6]}(0)
+ =\int_0^t(\mathcal J_{13}-\mathcal J_6)\,dt         \tag{L147}
+\]
+held with maximum errors \(1.05\times10^{-7}\), \(1.05\times10^{-7}\)
+and \(9.97\times10^{-8}\) for the connected controls.  Relative total-energy
+drift was at most \(2.42\times10^{-10}\).  Maximum Gauss residual was
+\(2.95\times10^{-15}\).  A seeded random local gauge transformation at a
+dynamical snapshot changed local energies by at most
+\(9.72\times10^{-17}\) and bond currents by at most
+\(8.16\times10^{-17}\).
+
+At sites 0,3,7,10, phases were fitted after time 45 to either
+\(c_0+c_1t\) or \(d_0+d_1\log(1+t)\), with no fitted Hamiltonian parameter.
+For uniform links, the log/linear RMS ratios were
+65.01, 46.93, 70.18 and 49.65.  For seeded-random links they were
+29.86, 50.12, 34.28 and 20.07; for the power-profile control they were
+40.05, 39.18, 20.47 and 23.80.  The disconnected controls ranged from
+34.06 to 501.59.  Thus every measured gauge-invariant local clock was a
+linear-drift signal with bounded wave modulation; the logarithmic fit was
+worse by at least a factor 20 in every connected case.  Connected mean clock
+frequencies remained material values near 0.097, not a selected arithmetic
+constant.
+
+The first code attempt contained an inconsistent `np.roll` expression in a
+redundant force cross-check and halted at the first RHS evaluation.  The
+bond-by-bond Hamiltonian derivative was re-derived, the erroneous duplicate
+expression was removed, and the final current identity (L145) supplied the
+independent indexing check.  No failed numerical result was discarded.
+
+### Scope and physical discriminator
+
+A ring of superconducting islands or coupled mechanical rotors with a
+compliant local substrate can test these statements: measure compact phase,
+link voltage/electric energy, local scale and calorimetric energy on a
+subregion.  Equations (L144) and (L147) are independent observables.  If a
+bounded run shows a local temporal-Wilson phase whose logarithmic fit remains
+superior under link randomization and power-profile variation while energy
+and Gauss law close, this Hamiltonian class is falsified.
+
+The experiment is classical, finite and one-dimensional.  It has no magnetic
+plaquettes, quantum particle creation, dissipation, continuum limit or
+general-relativistic constraint.  Finite-time fit failure is not an
+asymptotic theorem for all spatial metrics.  The neutralizing background is
+physical bookkeeping, not a source of arithmetic.  No prime label, zeta
+amplitude, golden frequency or critical-line value enters.
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (scoped
+falsification):** the minimal positive spatial extension demanded after L25
+has genuine local gauge symmetry, exact Gauss conservation and nonzero
+spatial energy flux, yet it retains the ordinary linear clock rather than a
+logarithmic one.  Locality and gauge conservation alone do not generate the
+prime-log spectrum.
+
+**RESUME HERE:** retire the one-dimensional pinned gauge-metric rotor as a
+primary generator.  Reopen only with a new spatial ingredient that changes
+the clock law before arithmetic comparison--for example curvature with
+propagating constraints or a two-dimensional gauge plaquette--and require a
+gauge-invariant local phase, independently measured flux and controls.  Do
+not encode primes through coordinates such as \((r,\vartheta)=(p,p)\).
