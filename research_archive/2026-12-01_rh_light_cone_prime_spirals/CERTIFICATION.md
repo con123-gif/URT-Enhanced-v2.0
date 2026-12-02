@@ -4468,3 +4468,124 @@ z=a[2];print('channels',len(z),'angular allowed',sum(z[:,2]==z[:,0]+z[:,1]),'ove
 ~~~
 
 RESUME HERE / manager handoff: physical angular log energy asymptotic but actual local factor-channel overlap suppressed by separated orbital radii. Exact normalized bounded-modulation inequality and controlled numerical measurements; distinct from C9 detuning and L12 angular selection. No universal no-go, prime-specific physical law, RH result or major discovery. Investigate alternative mechanisms only if physical log modes are co-localized without target fitting; no more central-potential parameter sweeps. Independent audit pending. Previous work and schedules preserved. No routine notification.
+
+
+## C18 — 2026-12-02 — co-localized logarithmic ring modes, exact momentum recoil and local contact overlap
+
+Preflight: root AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, current manager P-M11 BOARD 668701a6, C17 CERTIFICATION ecbee727; searched LOG_TIME, ARITHMETIC_SPECTRUM and BOARD for related inverse-chord/contact models. C17 established radial overlap suppression in central logarithmic confinement; P-M11 assigns co-localized independent action/polarization selection. AS's recent two-particle nearest-neighbor Bose-Hubbard exchange/doublon work is distinct; here distinguishable conserved species, independently derived long-range log dispersion, equal local overlap for all momentum-allowed channels, and no factor-specific interactions. Prior C16 and C17 records preserved; older transcripts not newly recovered. No Cathedral gates or protected paths edited.
+
+Hypothesis: co-localizing independently generated log-energy modes may remove the prior radial-overlap obstruction and permit multiplicative resonance. Consider a circular lattice of N equally spaced sites, radius R, two distinguishable single-band excitations A and B with independent U(1) number conservation, one of each. Assume positive quasistatic inverse-distance exchange stiffness: chord d_s=2 R sin(pi s/N), J_s=pi R/(N d_s). This specifies an idealized exchange Hamiltonian, not a derivation of a particular material or a causal retarded mediator. With energy unit E0>0 and time unit hbar/E0, one-body quadratic form is (1/2) sum_(x,s) J_s |psi_(x+s)-psi_x|^2, diagonalized by normalized plane waves. For B allow positive energy scale r times A. Local repulsive contact g sum_x n_Ax n_Bx with g>=0, dimensionless. H>=0, total norm, energy, independent particle numbers and total lattice angular momentum modulo N conserved. No primes, zeta amplitudes, golden angle or arithmetic labels appear in H.
+
+Exact dispersion: E_m=sum_(s=1..N-1) J_s[1-cos(2pi m s/N)], even modulo N. Subtract consecutive values and use cos difference identity and finite sine sum for odd k=2m-1:
+E_m-E_(m-1)=(pi/N) sum_(s=1..N-1) sin((2m-1)pi s/N)=(pi/N) cot((2m-1)pi/(2N)).
+Strictly positive for 1<=m<=floor(N/2). For each fixed m, N->infty gives 2 sum_(j=1..m) 1/(2j-1)=2H_(2m)-H_m, hence intermediate/continuum dispersion log m+2 log2+gamma+O(m^-2). The last asymptotic concerns the continuum sequence, not a fixed finite lattice at Nyquist. This log energy arises from inverse chord exchange, not from entering log m as a spectral input. The nonlocal positive kernel is an assumed physical interaction; its feasibility, finite propagation and material realization are open.
+
+Local overlap: in momentum product basis <c,q|V|a,b>=g/N if c+q=a+b mod N, zero otherwise. All individual plane waves have identical density and all momentum-allowed contact overlaps have the same magnitude, including proposed factor output c=ab. Thus radial overlap suppression is absent, but the independent B action must carry recoil q=a+b-ab. In the unaliased sector 2<=a<=b, ab<N/2, |q|<N/2. If a>=3 then |q|=ab-a-b>=b, and c>a. Consequently
+Delta=E_A(c)-E_A(a)+E_B(|q|)-E_B(b)>0
+for ANY strictly increasing even one-body dispersions on this sector and ANY positive scale r, not just logarithmic. Swapping the two input species does not repair the obstruction since |q|>=max(a,b). Equal dispersions also exclude a=2,b>=4 because c>b, |q|>=a. This is an exact absence of bare energy-and-momentum matching for the stated channels, not absence of finite-time transitions, dressed eigenstates, Umklapp, additional degrees of freedom, broken translation symmetry, or momentum reservoirs. In contrast (a,b)->(b,a) is an exact free energy-matched nontrivial control for equal dispersions and distinct inputs. A factor-output mode without the independent conserved B excitation would describe a different reaction.
+
+Full finite-N dynamics in total momentum K block: H=diag(D_m)+g/N times the all-ones matrix, D_m=E_A(m)+E_B(K-m). Local contact is rank one and positive for g>=0; the block is the entire physical one-A one-B sector at fixed K, not a chosen factor-mode truncation. Exact bound for bare initial state i=a, target c with nonzero Delta=D_c-D_i: ||(H-D_i) exp(-itH)|i>||=||V|i>||=|g|/sqrt(N). Since the c-row of V has the same norm, |Delta| |<c|exp(-itH)|i>|<=2|g|/sqrt(N), hence probability <=min(1,4g²/(N Delta²)) for ALL times. This is a conservative bound, not a sharp rate. Weak contact Born probability is (g t/N)^2 sinc(Delta t/2)^2 with sinc(x)=sin(x)/x; for the exchange positive control Delta=0. Physical detuning is E0 Delta, angular frequency E0 Delta/hbar. Exact all-time bound needs initial bare basis state and finite N, fixed on-site g; do not interpret increasing N at fixed g as a continuum contact renormalization.
+
+Executed local container OPENBLAS_NUM_THREADS=1 python /tmp/c18.py, exit 0. Five N-grid dispersion checks (N=256..4096), 765 factor-detuning evaluations (including repeated baseline), 21 full dynamical parameter configurations x15 unordered input channels =315 unitary evolutions; includes repeated baseline, .02/.2 contact strengths, 128/256/512 sites, half-power and square-power distance kernels, nearest-neighbor, 8 seeded symmetric random inverse-chord weights, B/A scale .25,1,4. Controls normalized E1=2 except baseline whose continuum E1=2; no arithmetic tuning. Time averaging evaluated analytically from all eigenphase differences, not a sampled integral (important for fast nearest-neighbor control); separate 101 time samples check norm and energy. Maximum norm error 1.21e-14, energy absolute error 7.55e-13 in E0 units. All tested all-time-bound assertions passed. Not interval enclosures. Random weights preserve translation and even symmetry but need not preserve monotone spectrum.
+
+Exact dispersion increment numerical discrepancy <=2.27e-15. N=256,512,1024,2048,4096 max absolute discrepancy from continuum for m<=100 respectively .264956,.0635561,.0157368,.00392491,.000980649. Across a,b=2..10 at N=4096 detuning min/max -1.980953/4.379617, one negative channel (2,2) and no zero; a,b>=3 minimum 1.094574. At N=256 for 3<=a<=b<=6 minimum detuning 1.092773 across all three polarization scale controls; physical scale B may vary but cannot repair these positive bare gaps.
+
+N=256, g=.02, dimensionless T=20, median time-averaged factor probability (all 15 channels) and exchange probability (10 distinct-input channels):
+inverse chord 3.01784e-9 / 8.07785e-7
+half-power 6.16999e-8 / 7.74343e-7
+square-power 1.77740e-11 / 8.15748e-7
+nearest-neighbor 5.41444e-14 / 8.13786e-7
+8 random inverse-chord controls factor median 2.79889e-9 to 4.04287e-9.
+For a matched distinct-input subset, inverse-chord ratio of medians factor/exchange at N=128,256,512 with g=.02: .00493288,.00482936,.00480651; at g=.2: .00485139,.00477530,.00476760. This is a ratio of medians, not each channel's ratio. At N=256,g=.02 the max absolute Born time-mean discrepancy normalized by (gT/N)^2 was .00218704 for inverse chord. Broad momentum-output null percentile is strongly N-dependent as the output domain expands (median .17787 at 256 and .01099 at 4096); not evidence of arithmetic selection. Matched-kernel controls already demonstrate generic behavior. No zeta comparison made, no prime-specific mechanism, no fundamental-law identification.
+
+Reproduction (executed Python numpy/scipy, compact source; JSON local only):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.special import digamma
+import json
+def dispersion(N,p=1.,seed=None,nearest=False):
+    s=np.arange(1,N); z=2*np.sin(np.pi*s/N)
+    j=np.pi/N*z**(-p)
+    if nearest:
+        j[:]=0; j[0]=j[-1]=1
+    if seed is not None:
+        rng=np.random.default_rng(seed); r=rng.uniform(.5,1.5,N//2+1)
+        j*=r[np.minimum(s,N-s)]
+    k=np.r_[0.,j]; e=k.sum()-np.fft.fft(k).real
+    if p!=1 or seed is not None or nearest: e*=2/e[1]
+    assert e.min()>-1e-11 and max(abs(e[1:]-e[:0:-1]))<1e-10
+    return e
+def channels(e,A=10):
+    N=len(e); out=[]
+    for a in range(2,A+1):
+      for b in range(a,A+1):
+        c=a*b;q=(a+b-c)%N
+        assert c<N//2
+        E=e+e[(a+b-np.arange(N))%N];d=E-E[a]
+        null=np.delete(abs(d),sorted(set([a,b,c])))
+        out.append([a,b,c,q,float(d[c]),float(np.mean(null<=abs(d[c])))])
+    return np.array(out)
+def evolve(e,g,T=20,A=6,ratio=1.):
+    N=len(e); ks=np.arange(N); t=np.linspace(0,T,101); out=[];normerr=energyerr=0.
+    for K in range(4,2*A+1):
+        pairs=[(a,K-a) for a in range(2,A+1) if a<=K-a<=A]
+        if not pairs:continue
+        D=e+ratio*e[(K-ks)%N]; H=np.diag(D)+g/N
+        w,V=eigh(H,check_finite=False)
+        S=np.sinc((w[:,None]-w[None,:])*T/np.pi)
+        for a,b in pairs:
+            c=a*b;q=(K-c)%N
+            psi=V@(V[a,:,None]*np.exp(-1j*w[:,None]*t))
+            P=abs(psi)**2;normerr=max(normerr,max(abs(P.sum(axis=0)-1)))
+            E=D@P+(g/N)*abs(psi.sum(axis=0))**2
+            energyerr=max(energyerr,max(abs(E-D[a]-g/N)))
+            det=D[c]-D[a]
+            def avg(k):
+                v=V[k]*V[a];return float(v@S@v)
+            fac=avg(c)
+            bp=(g*T/N)**2/3 if abs(det*T)<1e-4 else 2*(g/N)**2*(1-np.sinc(det*T/np.pi))/det**2
+            ex=avg(b) if a!=b else None
+            if abs(det)>1e-12:
+                bound=4*g*g/(N*det*det)
+                assert fac<=bound+1e-12 and max(P[c])<=bound+1e-12
+            assert fac>=-1e-14
+            out.append(dict(a=a,b=b,det=det,p=fac,born=bp,exchange=ex))
+    assert normerr<1e-10 and energyerr<1e-9
+    return out,normerr,energyerr
+def main():
+    for N in (256,512,1024,2048,4096):
+        e=dispersion(N); m=np.arange(1,N//2+1)
+        ex=np.pi/N/np.tan((2*m-1)*np.pi/(2*N))
+        err=max(abs(np.diff(e[:N//2+1])-ex))
+        ec=2*digamma(2*m+1)-digamma(m+1)+np.euler_gamma
+        ce=max(abs(e[1:101]-ec[:100])); assert err<1e-11 and min(ex)>0
+        z=channels(e);assert np.all(z[(z[:,0]>=3),4]>0)
+        print('mesh',N,err,ce,'det',z[:,4].min(),z[:,4].max(),'negative',sum(z[:,4]<0),'null percentile median',np.median(z[:,5]),'3plus min',min(z[z[:,0]>=3,4]))
+    cases=[('inverse_chord',1.,None,False),('power_half',.5,None,False),('power_two',2.,None,False),('nearest',1.,None,True)]+[(f'random{i}',1.,20261202+i,False) for i in range(8)]
+    results={};maxn=maxe=0
+    for name,p,seed,nn in cases:
+        e=dispersion(256,p,seed,nn);z=channels(e)
+        r,n,er=evolve(e,.02);maxn=max(maxn,n);maxe=max(maxe,er)
+        valid=[x for x in r if x['a']!=x['b']]
+        print(name,'det median',np.median(z[:,4]),'abs percentile',np.median(z[:,5]),'fac med',np.median([x['p'] for x in r]),'exchange med',np.median([x['exchange'] for x in valid]),'born normalized max error',max(abs(x['p']-x['born']) for x in r)/(.02*20/256)**2)
+        results[name]={'det':z.tolist(),'dynamics':r}
+    for N in (128,256,512):
+      e=dispersion(N)
+      for g in (.02,.2):
+        r,n,er=evolve(e,g);maxn=max(maxn,n);maxe=max(maxe,er)
+        valid=[x for x in r if x['a']!=x['b']]
+        med=np.median([x['p'] for x in valid]);ex=np.median([x['exchange'] for x in valid])
+        print('refine',N,g,med/(g*20/N)**2,ex/(g*20/N)**2,'ratio',med/ex,'maxnorm',n,'maxenergy',er)
+    for ratio in (.25,1.,4.):
+      e=dispersion(256);r,n,er=evolve(e,.02,ratio=ratio);maxn=max(maxn,n);maxe=max(maxe,er)
+      sel=[x for x in r if x['a']>=3];assert min(x['det'] for x in sel)>0
+      print('polarization',ratio,min(x['det'] for x in sel),np.median([x['p'] for x in sel]))
+    print('max norm, energy',maxn,maxe)
+    with open('c18_results.json','w') as f:json.dump(results,f,indent=2)
+if __name__=='__main__':main()
+~~~
+
+Falsifiable model prediction: calibrate exchange dispersion and local contact independently in a translation-invariant ring with two conserved excitations. Prepare (a,b)=(3,3), measure (9,-3) and use (3,4)->(4,3) as equal-species-scale resonant exchange control; vary B dispersion scale while retaining strictly increasing even bands. The former channel cannot be bare on-shell without another momentum/energy carrier; spectral linewidth, contact shifts, measurement preparation and additional degrees must be controlled. No real apparatus assumed.
+
+RESUME HERE / manager handoff: C18 removes spatial separation entirely yet exact local contact momentum recoil defeats multiplicative bare resonance for a>=3 irrespective of the specific increasing even dispersion; full unitary simulation and all-time off-resonant bound. Distinct from C17 radial suppression and earlier single-field cubic angular rule. Model-level result internally established / physical identification pending; no external validation or RH proof. Do not do further parameter sweeps of symmetric ring models. If independently motivated, investigate a genuine extra dynamical momentum/energy carrier with a calibrated physical dispersion, without imposing arithmetic outputs or prescribing an external grating; otherwise retire this candidate as primary route. P1 OPEN, manager independent audit pending; no routine notification, schedules unchanged.
