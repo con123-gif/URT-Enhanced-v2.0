@@ -2205,3 +2205,101 @@ if __name__=='__main__':
 **Physical discriminator.** Measure isolated symmetric bound-mode frequency and attachment stiffness curve in the linear regime, then initialize the dark free orbit and seed a small symmetric perturbation. Sweep independently adjustable internal pair spring and amplitude; measure early exponential growth of the local symmetric motion before pump depletion. Compare beta=0 and off-tongue detunings with uniform/power/random carrier defects; scale growth by the independently predicted g. Loss, nonidentical attachments, additional spectral modes near -1 and finite amplitude may change the tongue. Perfect force cancellation is not enough for robust coherence; this is a known-type parametric instability, not a new arithmetic spectrum or a general falsification of RH as physics. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped small-amplitude transverse instability and finite monodromy results, independent audit requested. P1 OPEN. No notification.
 
 RESUME HERE: distinguish the driven asymmetric branch of P-Z18 from the exact unforced odd-force control P-Z19. If manager requests continuation, evaluate its open-system Floquet sidebands with outgoing Green functions, not additional closed chain sweeps; otherwise retire this family in favor of an independently generated nonadditive interaction mechanism. No prior file or board edited by this lane.
+
+
+## P-Z20 — 2026-12-02 UTC — an outgoing radiation channel can destabilize a perfectly dark orbit at fourth order
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, board P-M20 (4111064a), own P-Z19 (001b312a) read; Cathedral state and protocol inspected, not modified. Full historical transcripts unavailable; relevant previous results preserved in this file. P-M20 explicitly requests outgoing Floquet sidebands, not closed-chain sweeps. P-Z19 had a direct localized-mode parametric tongue at O(A²) with pump above band; this calculation treats a distinct continuum-assisted O(A⁴) mechanism with pump INSIDE the band. P1 remains open; no RH or zeta data used.
+
+**Model and exact outgoing transfer.** Retain unforced positive Hamiltonian P-Z19, cubic attachment force c r+beta r³, pair spring kappa, two equal masses m, finite positive carrier spring defect in otherwise uniform infinite chain. Set c=.65, m=.8, beta=.6 for numerical tests, with independent physical units as in P-Z19. Dark antisymmetric orbit q=A cn(Omega t,mu) produces exactly zero carrier displacement, for any pump frequency omega calibrated by the Duffing period. Transverse linear dynamics y''+[D0+3 beta q² vv^T]y=0, v=sqrt(2)e_i-m^(-1/2)e_s, D0=D_chain direct sum 0 + c vv^T. No forcing, total nonlinear Hamiltonian conserved. Bare port response a(z)=2 G_chain(i,i;z)-1/(m z²), G_chain=(D_chain-z²)^(-1), full response F(z)=a(z)/(1+c a(z)) by rank-one resolvent. Use temporal convention exp(i z t): positive growth means Im z<0. Unit lead outgoing spatial factor r(z) solves r+r^(-1)=2-z², chosen |r|<1 for Im z<0, with real band limit r=exp(-2i asin(z/2)) for -2<z<2. For real |z|>2 use the smaller-modulus root. Each finite defect endpoint has exact lead dynamic stiffness 1-r. No closed-chain spectrum, absorbing fit or finite lead reflection. For small analytic continuation across the interior of the band, retain the same outgoing root, even if |r|>1 on the resonance sheet.
+
+Assume a simple localized pole at z=B>2 of F with positive residue weight b=|v^T u_b|², F(z)=b/(B²-z²)+regular. Equivalently (F^-1)'(B)=-2B/b. Assume all shifted frequencies B+2j omega, j nonzero integer, avoid zero, band edges, and other poles of F, on the outgoing sheet. For the stated finite defect this means finite many checks, since high frequencies are outside operator norm. The three tested B's exceed 2 sqrt(max carrier spring), so above bare chain top; there is exactly one full mode above this top by rank-one interlacing. For the four selected pumps, any other shifted out-of-band frequency has magnitude >3.3, larger than sqrt(4 max K+c||v||²), while the in-band frequencies are away from 0 and +/-2; finite positive chain has no embedded local response pole at these nonzero in-band frequencies. The finite chain outgoing diagonal resolvent has nonzero imaginary part in the interior (the driven center cannot have zero outgoing amplitudes on both ends without homogeneous recurrence forcing zero at center and contradicting the source); hence a cannot equal -1/c there.
+
+Let d_j be Fourier coefficients of 3 beta q² with harmonics 2j omega. d_0=3 beta A²/2+O(A⁴), d_+/-1=3 beta A²/4+O(A⁴), d_|j|>=2=O(A⁴) in an exponentially weighted summable norm. Floquet solution y(t)=exp(i z t) sum_j y_j exp(2ij omega t); put x_j=v^T y_j. Then F(z+2j omega)^(-1) x_j+sum_l d_(j-l) x_l=0 wherever the inverse is defined. More generally for j!=0 use x_j=-F(z+2j omega) sum_l d_(j-l) x_l, which remains valid at F zeros. Normalize x_0=1. The shifted F's are bounded uniformly in j on a sufficiently small outgoing analytic neighborhood of B, decaying O(j^-2) at infinity. A small-A Neumann inversion in exponentially weighted sequences for the noncentral x_j gives an analytic solution, x_+/-1=-d_1 F(z+/-2 omega)+O(A⁴), other x_j=O(A⁴) in that norm. The central equation is therefore
+F(z)^(-1)+d_0-d_1² [F(z-2 omega)+F(z+2 omega)]+O(A⁶)=0.
+The simple real derivative of F^-1 at B yields an analytic pole z(A²)=B+O(A²) by IFT on this outgoing continuation. The O(A²) shift and all intrinsic central expansion terms through O(A⁴) are real. Consequently
+growth = -Im z = [b/(2B)] (3 beta A²/4)² Im[F(B-2 omega)+F(B+2 omega)] + O(A⁶).
+Here B+2 omega is always evanescent, hence real response. For positive real frequency in the band, Im F is negative (exp(i z t) convention); for negative frequency it is positive, by conjugation and positive spectral density. Thus:
+* if 0<2 omega-B<2, continuum-assisted gain is strictly positive for sufficiently small A>0, provided nonzero port density;
+* if 0<B-2 omega<2, the tracked pole is a damped outgoing resonance, not a finite-energy decaying eigenmode or a proof of overall stability;
+* outside both windows the leading coefficient vanishes, and higher sidebands require separate analysis. No uniform claim at zero, edges, or coincident poles.
+In the gain window the solution is on the physical Im z<0 sheet, with every spatial harmonic outgoing and exponentially decaying in space. Reconstruct y_j via resolvents: finitely many propagating channels on the real boundary become spatially decaying for fixed positive growth; high-frequency resolvents decay quadratically and Fourier coefficients decay exponentially. This gives a finite-energy linear unstable Floquet perturbation of the exact dark orbit, not a statement about ultimate nonlinear energy transfer or saturation. Real fields are obtained by adding the conjugate solution. This is positive-Hamiltonian parametric energy transfer from the prepared dark oscillator into a bound signal and a travelling idler, not energy creation or negative physical-frequency energy. With small growth lambda, idler attenuation per lattice cell is -log|r|=lambda/v_g+O(lambda³) at fixed real idler frequency, v_g=sqrt(1-(Re(z)-2 omega)²/4), from the analytic dispersion relation. Its very long attenuation length is why a short closed-chain sweep is a poor control. No fitted or universal frequency. The factor 2 is the quadratic stiffness modulation harmonic, not a zeta critical line.
+
+**Executed certificate.** Local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0. 36 physical cases (three uniform/power-law/seeded random carrier profiles; four pump frequencies .95,1.38,1.61,1.85; amplitudes .025,.05,.1). Exact lead self-energy, Jacobi-cn coefficients via 512-point quadrature, central Schur complement of 7 Floquet sidebands. All 36 signs match, maximum relative leading growth-law error .050462518310262605, maximum complex root residual 8.837447746302472e-16. Twelve M=2 versus M=5 checks (5 versus 11 sidebands), max absolute growth difference 2.1243705695843856e-15. Three beta=0 controls below 1e-12 absolute growth. Uniform lead padding N=17,25,41,65 gave growth 1.5114992738551955e-5, 1.5114992738551943e-5, 1.5114992738551957e-5, 1.5114992738551955e-5 (omega=1.61,A=.1). Maximum relative attenuation law error 9.437907677600776e-9. No CI or laboratory execution; root residual and truncation checks are not interval error enclosures. Analytic small-amplitude derivation, not extrapolation of the finite roots, is basis for the sign claim.
+
+Uniform B=2.133167292233075,b=1.756793369702573; at A=.1, omega=.95 gives tracked resonance growth -1.8337622683998792e-7 (prediction -1.7796157039050555e-7), whereas omega=1.61 gives +1.5114992738551943e-5 (prediction +1.5106606609055683e-5), idler frequency -1.0831124122677505 and |r|=.9999820203469222 (e-fold length about 55,618 cells). At omega=1.61,A=.025/.05/.1 growth is 5.901442575419995e-8 / 9.444064397384585e-7 / 1.5114992738551943e-5, consistent with quartic scaling. Power-law B=2.164345817371285 and random B=2.126777085507595, both shift gain coefficient continuously; no selected arithmetic scale. The pole for .95 is on the outgoing continuation with |r|>1, explicitly not an L² eigenmode.
+
+Reproduction (compact version of executed code; same inputs and assertions):
+~~~python
+import numpy as np
+from scipy.linalg import solve,solve_banded
+from scipy.optimize import brentq,root
+from scipy.special import ellipj,ellipk
+m=.8;c=.65;beta=.6
+def profile(N,mode):
+ x=(np.arange(N-1)-(N-2)/2)/5
+ if mode=='uniform':return np.ones(N-1)
+ if mode=='power':return 1+.04/(1+x*x)**.6
+ rng=np.random.default_rng(20261202);K=np.ones(N-1)
+ K[abs(x)<1.5]+=rng.uniform(-.04,.04,sum(abs(x)<1.5));return K
+def rlead(z):
+ x=z.real;a=2-z*z;dis=np.sqrt(a*a-4+0j);r1=(a+dis)/2;r2=1/r1
+ if abs(x)<2:
+  ref=np.exp(-1j*2*np.arcsin(x/2))
+  return r1 if abs(r1-ref)<abs(r2-ref) else r2
+ return r1 if abs(r1)<abs(r2) else r2
+def bare(K,z):
+ N=len(K)+1;r=rlead(z)
+ ab=np.zeros((3,N),complex);ab[0,1:]=-K;ab[2,:-1]=-K
+ ab[1,:]=np.r_[0,K]+np.r_[K,0]-z*z;ab[1,0]+=1-r;ab[1,-1]+=1-r
+ rhs=np.zeros(N);rhs[N//2]=1
+ return 2*solve_banded((1,1),ab,rhs)[N//2]-1/(m*z*z)
+def F(K,z):
+ a=bare(K,z);return a/(1+c*a)
+def invF(K,z):return c+1/bare(K,z)
+def bound(K):
+ lo=2*np.sqrt(max(1,max(K)))+1e-8
+ wb=brentq(lambda z:invF(K,z).real,lo,5,xtol=1e-14)
+ deriv=invF(K,wb+1e-7j).imag/1e-7
+ return wb,-2*wb/deriv
+def coefficients(A,w,beta=beta):
+ def period(kap):
+  om2=(c+2*kap+beta*A*A)/m;par=beta*A*A/(2*m*om2)
+  return np.pi*np.sqrt(om2)/(2*ellipk(par))
+ kap=brentq(lambda k:period(k)-w,0,20,xtol=1e-14)
+ om=np.sqrt((c+2*kap+beta*A*A)/m);par=beta*A*A/(2*m*om**2)
+ q=A*ellipj(2*ellipk(par)*np.arange(512)/512,par)[1]
+ return 3*beta*np.fft.fft(q*q).real/512,kap
+def run(K,A,w,M=3,beta=beta):
+ wb,b=bound(K);coef,kap=coefficients(A,w,beta)
+ pred=b/(2*wb)*(3*beta*A*A/4)**2*(F(K,wb-2*w).imag+F(K,wb+2*w).imag)
+ n=np.arange(-M,M+1);C=coef[abs(n[:,None]-n[None,:])];mask=n!=0
+ def sc(z):
+  Mat=C.astype(complex)+np.diag([invF(K,z+2*k*w) for k in n])
+  return Mat[M,M]-Mat[M,mask]@solve(Mat[np.ix_(mask,mask)],Mat[mask,M])
+ def fun(v):
+  s=sc(v[0]+1j*v[1]);return [s.real,s.imag]
+ sol=root(fun,[wb+b*coef[0]/(2*wb),-pred],tol=1e-10)
+ z=complex(*sol.x);res=abs(sc(z));assert res<2e-11
+ return dict(wb=wb,b=b,kap=kap,growth=-z.imag,pred=pred,zreal=z.real,idler=z.real-2*w,r0=abs(rlead(z)),ri=abs(rlead(z-2*w)),res=res)
+if __name__=='__main__':
+ err=res=lengtherr=0;cnt=0;checks=[]
+ for mode in ['uniform','power','random']:
+  K=profile(25,mode)
+  for w in [.95,1.38,1.61,1.85]:
+   for A in [.025,.05,.1]:
+    r=run(K,A,w);cnt+=1;res=max(res,r['res']);err=max(err,abs(r['growth']/r['pred']-1))
+    assert np.sign(r['growth'])==np.sign(r['pred']);assert abs(r['growth']/r['pred']-1)<.06
+    if r['growth']>0:
+     vg=np.sqrt(1-r['idler']**2/4);ratio=-np.log(r['ri'])*vg/r['growth']
+     lengtherr=max(lengtherr,abs(ratio-1));assert abs(ratio-1)<1e-6
+   a=run(K,.1,w,M=2);b=run(K,.1,w,M=5)
+   checks.append(abs(a['growth']-b['growth']));assert checks[-1]<5e-11
+  lin=run(K,.1,1.61,beta=0);assert abs(lin['growth'])<1e-12
+ print('summary',cnt,'max relative',err,'max residual',res,'max truncation growth diff',max(checks),'max length relation error',lengtherr)
+ for N in [17,25,41,65]:print('uniform padding',N,run(profile(N,'uniform'),.1,1.61))
+~~~
+
+**Falsifiable physical measurement.** Independently calibrate B and port spectral density with weak linear drive, calibrate dark orbit frequency and amplitude, then prepare unforced orbit and seed symmetric bound oscillation. Sweep omega across B/2 without changing carrier profile; measure exponential early bound amplitude and outgoing idler at 2 omega-B. Gain coefficient predicted by independently measured negative-frequency response and quartic amplitude law. Repeat with odd-force linear control beta=0 and matched uniform/power/random profiles. Require leads sufficiently long or well matched, loss smaller than predicted rate, observation before depletion, and avoid band edges or direct localized parametric degeneracies. The very small gain at low amplitudes constrains laboratory feasibility. Positive energy and exact dark symmetry are insufficient for universal stability. This is a scoped parametric mechanism, not a fundamental arithmetic discovery or decisive general falsification; no user-facing notification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped derivation and finite computation, independent audit requested of outgoing sheet, sign, sideband complement and reconstruction. No protected edits or schedule changes.
+
+RESUME HERE: P-Z19 closed-chain direct tongue and P-Z20 outgoing idler instability are different effects; P-Z18 driven asymmetric branch is not either. Manager can review this result before retiring the dark-resonator family. Remaining physical question, if specifically requested, is self-selected nonlinear saturation/geometry, not more repetitions of Floquet sweeps. Prefer independent nonadditive geometry once manager assigns. P1 OPEN.
