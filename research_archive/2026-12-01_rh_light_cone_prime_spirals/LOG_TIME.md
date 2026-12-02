@@ -2387,3 +2387,150 @@ quantity that fixes a dimensionless ratio of carrier to spacing across
 changes of \(F,\kappa,M\).  Without such protection, retire confined
 proper-time combs as an RH-spectrum generator; do not tune trap parameters
 to zeta or prime targets.
+
+## L23. A conserved many-body action does not protect the confined clock ratio
+
+L22 showed that autonomous confinement turns a proper-time chirp into a
+stationary sideband comb, but its carrier and spacing move with trap
+parameters.  The current handoff asked whether an independently conserved
+many-body quantity can protect their dimensionless ratio.  A reciprocal
+many-oscillator model gives an exact negative answer for ordinary global
+\(U(1)\) action conservation.
+
+### Reciprocal body plus internal oscillator ring
+
+Let \(a_j\) be complex canonical oscillator amplitudes on a periodic ring of
+\(N\) sites.  In physical units, \(|a_j|^2\) has action units, \(\Omega\)
+and \(K\) are angular frequencies, and \(g\) has angular-frequency/action
+units.  The internal energy is
+\[
+ H_{\rm int}=\Omega\sum_j|a_j|^2
+ -K\sum_j(a_j^*a_{j+1}+a_{j+1}^*a_j)
+ +\frac g2\sum_j|a_j|^4.                              \tag{L118}
+\]
+The global phase symmetry gives the independently conserved Noether action
+\[
+ Q=\sum_j|a_j|^2.                                     \tag{L119}
+\]
+Couple the ring reciprocally to the L22 body by allowing its entire internal
+energy to contribute to invariant mass:
+\[
+ H_{\rm tot}=\sqrt{p^2c^2+(M_0c^2+H_{\rm int})^2}
+ +\frac{\kappa x^2}{2}-Fx.                            \tag{L120}
+\]
+This Hamiltonian is autonomous.  With
+\(M=M_0+H_{\rm int}/c^2\), its internal equation is
+\[
+ i\frac{da_j}{dt}=\frac{d\tau}{dt}
+ \left[\Omega a_j-K(a_{j-1}+a_{j+1})+g|a_j|^2a_j\right],
+ \qquad
+ \frac{d\tau}{dt}=\frac{Mc^2}{\sqrt{p^2c^2+M^2c^4}}. \tag{L121}
+\]
+Thus the internal lattice evolves in the body's proper time, while its
+conserved energy changes the body's inertia.  Both \(Q\) and
+\(H_{\rm int}\) Poisson-commute with the full Hamiltonian; total energy is
+also conserved.  This is not a prescribed redshift or one-way clock.
+
+For a nonlinear Bloch mode
+\[
+ a_j=\sqrt{Q/N}\,e^{i(qj-\mu\tau)},\qquad q=2\pi r/N,
+\]
+the proper-time frequency and internal energy are
+\[
+ \mu=\Omega-2K\cos q+\frac{gQ}{N},\qquad
+ H_{\rm int}=(\Omega-2K\cos q)Q+\frac{gQ^2}{2N}.       \tag{L122}
+\]
+If \(T\) and \(\Delta\tau\) are the mechanical orbit and proper-time
+increments, the observed stationary comb has carrier
+\(\bar\omega=\mu\Delta\tau/T\) and spacing \(\omega_o=2\pi/T\).  Therefore
+\[
+ \boxed{\frac{\bar\omega}{\omega_o}
+ =\frac{\mu\Delta\tau}{2\pi}}.                        \tag{L123}
+\]
+Conservation of \(Q\) does not fix either factor on the right.  In particular,
+at fixed \(Q\), total invariant mass and mechanical orbit, changing the
+internal hopping \(K\) changes \(\mu\) continuously.  At fixed internal
+model and mass, changing trap stiffness changes \(\Delta\tau\) continuously.
+Hence ordinary many-body action conservation cannot protect the ratio.
+
+### Executed matched controls
+
+The reproducible certificate is `log_time_manybody_protection_test.py`.  It
+was executed locally on 2 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_manybody_protection_test.py
+    exit 0
+
+The dimensionless reference used \(N=6,r=1,Q=1,\Omega=3,K=0.4,g=0.2\),
+\(F=\kappa=1\), and total mass 4.  These normalize the test and were not
+chosen against an arithmetic target.  It gave
+\[
+ H_{\rm int}=2.61666666667,\quad \mu=2.63333333333,
+\]
+\[
+ T=13.1443162404,\quad \Delta\tau=12.3766380284,
+ \quad \frac{\bar\omega}{\omega_o}=5.18714821885.      \tag{L124}
+\]
+Relative total-energy drift was \(4.44\times10^{-16}\).  The harmonic-trap
+half-period symmetry again eliminated odd sidebands; their total numerical
+weight was \(7.59\times10^{-30}\).
+
+Holding \(Q=1\), internal parameters, force and total mass fixed while
+changing \(\kappa=0.7,1.0,1.3\) moved (L123) through
+6.16100740, 5.18714822 and 4.56510640.  More decisively, a mass-matched
+control changed \(K=0.2,0.4,0.6\) while adding inert ballast so that
+\(Q=1\) and total mass remained exactly 4.  The ratios moved through
+5.58110884, 5.18714822 and 4.79318759.  The conserved many-body quantity and
+the mechanical trajectory therefore remained fixed while the line ratio
+changed.
+
+At common total mass 8, changing the separately conserved charge
+\(Q=0.5,1,2\) gave ratios 7.34422510, 7.39100361 and 7.48456061.  Twelve
+seeded controls with \(N=4\ldots9\), independently varied positive charge,
+hopping, nonlinearity and stiffness gave minimum/median/maximum ratios
+4.91658768/5.67280973/6.27932505.  This is smooth material variation, not a
+universal constant.
+
+A generic seeded superposition, rather than a pure Bloch mode, was integrated
+with the full reciprocal equations through laboratory time 80.  Relative
+drifts were \(2.62\times10^{-14}\) for \(Q\),
+\(2.78\times10^{-14}\) for \(H_{\rm int}\), and
+\(2.16\times10^{-14}\) for total energy.  This control confirms that the
+conservation statements are not artifacts of the pure-mode solution.
+
+### Physical prediction, falsification and limits
+
+Place a calibrated ring of coupled oscillators on a harmonically confined
+body, measure its conserved total oscillator action and mechanical proper-time
+modulation, and weakly read one site.  At fixed total action and fixed total
+mass, independently vary nearest-neighbour coupling while compensating only
+with inert ballast.  Equation (L123) predicts that the carrier/spacing ratio
+moves with the measured Bloch frequency even though the conserved charge and
+body orbit do not.  Varying trap stiffness instead moves the same ratio via
+\(\Delta\tau\).  Persistence of a fixed ratio under both controls would
+falsify this Hamiltonian and signal an additional constraint, not confirm
+arithmetic by itself.
+
+The model assumes a rigid common body, classical coherent amplitudes, weak
+readout and instantaneous internal hopping.  It omits field retardation,
+radiation, dissipation, quantum occupation selection and apparatus noise.
+The inert ballast is a matched control, not a proposed tuning mechanism.  No
+prime label, zeta amplitude, golden frequency or critical-line law enters.
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (scoped
+falsification):** an exact independently conserved many-body \(U(1)\) action
+does not protect the confined proper-time carrier/spacing ratio.  The line
+comb remains continuously tunable even under mass-matched, energy-conserving
+controls.
+
+## Updated result and remaining obstruction
+
+**Result:** conservation alone protects total action and energy, not a
+dimensionless spectral ratio.  The L22 trap comb is therefore retired as an
+RH-spectrum generator unless a new topological or gauge constraint quantizes
+the proper-time increment or internal dispersion independently.
+
+**RESUME HERE:** do not add another ordinary conserved norm.  Test only a
+genuinely topological/gauge holonomy whose integer sector survives smooth
+changes of hopping, stiffness and mass and whose local readout has actual
+spectral weight.  Otherwise move to a different physical generator.
