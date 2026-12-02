@@ -1830,3 +1830,121 @@ if __name__=='__main__':
 Physical discriminator: calibrate both reciprocal port vectors, gap and bare transition, prepare opposed population actions with a controlled small seed. Vary mismatch sign and spatial location at fixed mismatch norm; measure total mediator action and the collective Bloch vector, not merely one port. For exact matching the invariant predicts a bath-independent small-action upper bound even beyond RWA; a nonzero measured collective length drift in a genuinely closed identical-coupling system would refute this Hamiltonian. Real loss, nonlinear mediator interactions, unequal transition frequencies and noise are not included. No universal arithmetic threshold or zeta modes demonstrated. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the analytic symmetry and bounds; P1 OPEN. Manager independent audit requested, particularly the spin sign, quadratic energy inequality and norm derivative at R=0. No user-facing notification: restricted model result.
 
 RESUME HERE: The gapped common-port symmetry mechanism has been controlled with full carrier. Subject to manager coordination, next examine gapless distributed mediator with a physically local displacement coupling, test whether the inverse-energy weighted port susceptibility remains finite (rather than assuming an infrared divergence or putting in a power law), and whether a robust measurable spectrum appears. Do not duplicate manager tree infrared bound or scattering lane. No schedule or protected-file changes.
+
+
+## P-Z16 — 2026-12-02 UTC — gapless elastic radiation: compliance-weighted cancellation, not universal spectral selection
+
+Preflight: root AGENTS.md (8db0201d), continuity protocol (61459cfd), board through P-M16 (2445f8e96324b9986f550cc2f02538c27bae54c6), own P-Z15 (8dcf01ab6cb03ea0ca48520ba104d68fe7184fc4), integration P-I16 in OBLIGATIONS.md (ecfccc2889f44ff5329cf5cdf53de65be203e589). Follow manager's gapless local-displacement handoff. P-I16 already derives uniform-chain imaginary-frequency two-probe cross response and covariance; here the distinct observable is on-shell real-frequency radiative power for multipoint loads on a finitely nonuniform elastic carrier, with exact outgoing infinite leads. No duplicate Schur or tree spectral bound, no claim of literature novelty. Earlier raw historical transcripts and unrelated Cathedral state not freshly recovered. No other lane, gate, schedule or workflow changed.
+
+### Exact model and response
+
+Infinite one-dimensional nearest-neighbor elastic chain, equal masses m, positive spring constants, all springs outside a finite defect equal K0. Unforced energy is the sum of kinetic energies and positive bond elastic energies; equations conserve total energy and total momentum. Weak prescribed sinusoidal real force with spatial profile b and complex amplitude F measures the response; a nonneutral applied load exchanges momentum with an external source and is a control, not a closed internal actuator. Natural units: time sqrt(m/K0), displacement F0/K0, force F0, power F0²/[K0 sqrt(m/K0)]; below set dimensionless m=K0=F=1, all profiles have Euclidean norm 1. No arithmetic frequencies, fitting or imposed power-law bath spectral density. A power-law spring profile is merely a finite defect control.
+
+Write w=2 sin(k/2), 0<k<pi. Adopt exp(-i w t) convention and outgoing waves exp(ik distance) on both uniform semi-infinite leads. For finite interior indices 0,...,N-1, positive internal springs K_j, define the real free-end Laplacian L, P=e0 e0^T+e_(N-1)e_(N-1)^T and outgoing matrix
+D(k)=L-w² I+(1-exp(ik))P.
+Interior complex displacement u solves D(k)u=b. This follows directly by eliminating the adjacent exterior displacement, which equals exp(ik) times the terminal displacement, with no artificial loss. D is invertible for 0<k<pi: imaginary part of u* D u forces both endpoints zero for a homogeneous solution, then the positive nearest-neighbor recurrence forces all entries zero. The power carried by the leads is
+P_rad(w)=(w sin k/2)(|u_0|²+|u_(N-1)|²)
+         =(w/2) Im(b^T u).
+The second equality follows from the imaginary part of u* D u; it also equals cycle-averaged force work. This is a conservative radiation channel, not phenomenological damping. Positive real-frequency work is a local mechanical observable.
+
+### Three different low-frequency exponents
+
+Let Q=sum b_j. The inverse D(k)^(-1) has only a simple pole at k=0: split off the normalized constant null eigenvector of L; the remaining block is invertible at 0, and the scalar Schur denominator is -2ik/N+O(k²). Its pole term in u is i Q/(2k) times the constant vector. Thus for Q != 0, P_rad -> Q²/4. In particular, one local force gives 1/4; a coherent equal-sign two-site force divided by sqrt(2) gives 1/2. Equal-budget independent random-phase excitation of these two sites instead has mean power equal to half the sum of their individual powers, tending to 1/4.
+
+For Q=0, the pole cancels. Let q=lim_(k->0)u(k). Then L q=b, and summing the exact dynamic equations gives
+(1-exp(ik))(u_0+u_(N-1))=w² sum u_j.
+Consequently q_0+q_(N-1)=0. The static bond tension is -B_j where B_j=sum_(i<=j)b_i, so q_(j+1)-q_j=-B_j/K_j. Define the compliance-weighted displacement jump
+Delta=q_(N-1)-q_0=-sum_(j=0)^(N-2) B_j/K_j.
+The static susceptibility b^T q=sum B_j²/K_j is finite for any finite neutral load support, independent of appending additional unloaded uniform sites. By contrast the nonneutral response has the above infrared pole; for a fixed-end static finite chain the energy compliance grows unbounded as both boundaries recede (a unit net tension must be carried to the boundaries, and minimizing over left/right tension still gives a linearly growing weighted squared tension). This is a force-conservation distinction, not an exponent assumed from a spectral ansatz.
+
+If Delta != 0, u endpoints tend to -Delta/2,+Delta/2 and
+P_rad(w)/w² -> Delta²/4.
+
+If Delta=0, both static endpoints vanish. Write u=q+k u1+O(k²). The order-k equation L u1=iPq=0 implies u1 is constant. The summed equation implies u1=i(sum q_j)/2 times the constant vector. Therefore
+P_rad(w)/w^4 -> (sum q_j)²/4.
+If sum q_j also vanishes, this leading coefficient is zero and power is of higher order; no blanket quartic lower bound. The powers follow from k/w->1. The three corresponding nonzero leading dissipative susceptibilities Im(b^T D^-1 b)=2P_rad/w have exponents -1,1,3. The statements are for a fixed finite defect with fixed positive springs; no uniformity in defect length or simultaneous infinite-disorder limit claimed.
+
+Physical discriminator: with three load sites i<j<l, let R1=sum_(n=i)^(j-1)1/K_n and R2=sum_(n=j)^(l-1)1/K_n. An ordinary equal-spacing quadrupole b proportional to (1,-2,1) has zero net force but Delta proportional to R2-R1. Thus ordinary geometric symmetry of load positions need not protect the fourth-power radiative suppression in an inhomogeneous elastic medium. Independently measure the two segment compliances, and set the actuator force ratios to (R2,-(R1+R2),R1), normalized to the same total squared force. This exactly cancels Delta for ANY positive finite spring profile. For this three-site control with nonzero force, q has one sign on the loaded intervals and is zero outside, so sum q_j !=0 and the fourth-power coefficient is strictly positive. The power scaling is restored without altering the carrier. This is compensation by physically measured parameters, not spontaneous selection or a fitted arithmetic law. Exact quadrupole cancellation is conditional on matching; weak uncompensated disorder can give a long finite-frequency apparent quartic regime followed by the true quadratic asymptote.
+
+For the all-uniform chain the independent Fourier solution gives
+P_rad=|sum b_j exp(ik j)|²/[2 sqrt(4-w²)].
+It agrees with all three limiting laws and gives a direct analytic control. At fixed frequency the incoherent pair identity P(a)+P(c)=P((a+c)/sqrt(2))+P((a-c)/sqrt(2)) follows from quadratic response; the radiated power of equal-budget random relative phases has the corresponding half-sum. No log-frequency ladder, primes, zeta modes or distinguished half-energy exponent follows from these dynamics.
+
+### Executed local experiment and receipts
+
+Python NumPy/SciPy in local container, OPENBLAS_NUM_THREADS=1. N=33, load sites 8,16,24 (zero based); 10 finite spring profiles: uniform, finite power-law (1+n/8)^(-.7), eight independent seeded log-uniform positive profiles exp(U[-.7,.7]). Five equal-norm load types per profile: single, coherent plus, coherent minus, ordinary quadrupole, compliance-balanced quadrupole. Nine frequencies geometrically spaced .02 to .00005. 450 primary direct complex matrix solves, 360 additional incoherent-pair identity solves. First run failed a slope assertion at w_min=.0001 for random5 ordinary quadrupole (slope 2.017777243, coefficient ratio 1.003837078); small residual Delta delays asymptotic convergence. Repeated with lower minimum frequency .00005 and nine points, unchanged theory and tolerances, full execution exit 0. All final assertions passed. Maximum relative linear equation residual 2.3925073171802186e-11, maximum relative work-flux discrepancy 6.770336152952048e-9, maximum relative difference to independent uniform Fourier formula 1.7576368138705334e-9, maximum relative error of final-frequency coefficient 0.0009592697029217057. Maximum real static-displacement difference at minimum frequency across neutral controls 2.882803320503058e-5.
+
+Representative coefficient C where P_rad ~ C w^r and local two-point measured slope at the two lowest frequencies:
+- Uniform: single (r=0,C=.25), coherent plus (0,.5), minus (2,32), ordinary and balanced quadrupole (4,170.6666666667).
+- Power-law: minus (2,143.4628930412), ordinary quadrupole (2,.689788986956), balanced quadrupole (4,729.4932716796).
+- Random0: minus (2,29.7206490551), ordinary quadrupole (2,.0823359841333), balanced quadrupole (4,185.9283849165).
+- Random5 (near geometric compensation): ordinary quadrupole C=.000344533112538, observed slope 2.004435640959; balanced quadrupole C=132.5091362721, slope 3.999999780829.
+- All eight random ordinary quadrupoles revert to r=2; all eight compensated controls restore r=4. Numerical tests check the analytic limits for these finite controls, not a probabilistic or universal physical law. There is no laboratory or CI receipt.
+
+Executed reproduction (final successful run):
+
+~~~python
+import numpy as np
+from scipy.linalg import solve
+from math import sqrt
+
+N=33; i,j,l=8,16,24
+rng=np.random.default_rng(20261202)
+profiles={'uniform':np.ones(N-1),'power':(1+np.arange(N-1)/8.)**(-.7)}
+for h in range(8): profiles[f'random{h}']=np.exp(rng.uniform(-.7,.7,N-1))
+
+def ports(K):
+    e=np.eye(N); a,b,c=e[[i,j,l]]
+    R1=sum(1/K[i:j]); R2=sum(1/K[j:l]); v=R2*a-(R1+R2)*b+R1*c
+    return {'single':a,'plus':(a+c)/sqrt(2),'minus':(a-c)/sqrt(2),'quad':(a-2*b+c)/sqrt(6),'balanced_quad':v/np.linalg.norm(v)}
+
+def static(K,b):
+    q=np.r_[0.,np.cumsum(-np.cumsum(b)[:-1]/K)];q-=(q[0]+q[-1])/2
+    return q
+
+def theory(K,b):
+    Q=sum(b)
+    if abs(Q)>1e-12:return 0,Q*Q/4
+    q=static(K,b);delta=q[-1]-q[0]
+    if abs(delta)>1e-10:return 2,delta*delta/4
+    return 4,sum(q)**2/4
+
+def response(K,b,w):
+    k=2*np.arcsin(w/2);diag=np.r_[K[0],K[:-1]+K[1:],K[-1]]-w*w
+    D=np.diag(diag.astype(complex))-np.diag(K,1)-np.diag(K,-1)
+    D[0,0]+=-np.expm1(1j*k);D[-1,-1]+=-np.expm1(1j*k)
+    u=solve(D,b,assume_a='gen');res=np.linalg.norm(D@u-b)/np.linalg.norm(b)
+    flux=w*np.sin(k)/2*(abs(u[0])**2+abs(u[-1])**2)
+    work=w/2*np.imag(b@u)
+    return flux,work,res,u
+
+if __name__=='__main__':
+    ws=np.geomspace(2e-2,5e-5,9);maxres=maxerr=maxcoef=maxuniform=maxstatic=0.;count=0
+    for name,K in profiles.items():
+        for port,b in ports(K).items():
+            assert abs(np.linalg.norm(b)-1)<1e-12
+            r,C=theory(K,b); ps=[]
+            for w in ws:
+                p,work,res,u=response(K,b,w);count+=1;ps.append(p)
+                maxres=max(maxres,res);maxerr=max(maxerr,abs(work-p)/max(p,1e-20))
+                if name=='uniform':
+                    k=2*np.arcsin(w/2);B=b@np.exp(1j*k*np.arange(N));exact=abs(B)**2/(2*np.sqrt(4-w*w));maxuniform=max(maxuniform,abs(p/exact-1))
+                if abs(sum(b))<1e-12 and w==ws[-1]:
+                    q=static(K,b);maxstatic=max(maxstatic,np.max(abs(u.real-q)))
+            slope=np.log(ps[-2]/ps[-1])/np.log(ws[-2]/ws[-1]);ratio=ps[-1]/(C*ws[-1]**r)
+            maxcoef=max(maxcoef,abs(ratio-1));assert abs(slope-r)<.015 and abs(ratio-1)<.015,(name,port,r,slope,ratio)
+            print(name,port,'r',r,'coef',C,'slope',slope,'ratio',ratio)
+    for name,K in profiles.items():
+        a,c=np.eye(N)[[i,l]]
+        for w in ws:
+            pa=response(K,a,w)[0];pc=response(K,c,w)[0];pp=response(K,(a+c)/sqrt(2),w)[0];pm=response(K,(a-c)/sqrt(2),w)[0]
+            assert abs((pa+pc)-(pp+pm))<1e-10*max(pa+pc,1)
+    assert maxres<1e-9 and maxerr<.01 and maxuniform<1e-5
+    print('main solves',count,'control solves',len(profiles)*len(ws)*4,'max residual',maxres,'max work flux relerr',maxerr,'max uniform relerr',maxuniform,'max coefficient relerr',maxcoef,'max static real error',maxstatic)
+~~~
+
+Lab test: use independently calibrated springs and identical masses, localized synchronized actuators, two long matched elastic leads with absorption only far from the device; compare equal squared-force profiles and the measured flux on both leads. The drive supplies the radiated energy. Neutral forces are realizable as internal reaction pairs. Measure frequency-dependent power, static compliance and both end displacement phases; repeat after altering one spring, first with original quadrupole and then independently compliance-compensated forces. Need lead lengths/time windows sufficient to exclude returns at the lowest frequency; loss, thermal noise, nonlinear elasticity and drive phase error can mask the quartic signal. Finite impedance or grounding changes the infrared model. This is a known-type multipole-radiation mechanism derived explicitly here, not a fundamental discovery.
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for fixed finite-defect analytic laws and executed finite-frequency certificate; P1 OPEN. Manager audit requested: simple pole and neutral boundary sum, compliance-weighted moment, order-k expansion, exact energy-flux sign, near-compensated control. No routine notification.
+
+RESUME HERE: The gapless scalar elastic port response is now explained by force conservation and compliance-weighted moments. Do not repeat power sweeps. Await manager lane selection for a genuinely interacting mediator with dynamical force profiles (not prescribed cancellations), or retire this family for spontaneous arithmetic selection. No schedule changes, no old research modified.
