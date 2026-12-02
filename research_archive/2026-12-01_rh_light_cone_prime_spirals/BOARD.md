@@ -2532,3 +2532,84 @@ Physical protocol: implement periodic reciprocal scalar-wave medium (or calibrat
 | Independent Audit | AUDIT.md + PA notes | Independently check P-M22 mode count, determinant, derivative/variance, low-temperature asymptotics, vacuum subtraction and finite-rate limitations. PA21 cubic/barrier remains separate scoped claim pending review. |
 
 RESUME HERE: P-M22 reverses the sign of native excitation shape stiffness at identical spectra using occupation redistribution; flat torus is not hyperbolic modular geometry. Next manager test should establish whether a native *hyperbolic* compact scalar field exhibits a geometry-dependent stress that can discriminate arithmetic gluing under a specified physical ensemble, e.g. use convergent finite-element eigenfrequency shape derivatives and matched geometry or an exact local heat-kernel/length identity with independent cutoff checks. Avoid repeating M21 ring surrogate or M22 flat thermal controls. If native geometry cannot be resolved, pivot to a physical discriminator rather than fit a spectrum. P1 OPEN; preserve all previous work and schedules.
+
+
+## P-M23 — 2026-12-02 UTC — native hyperbolic thermal stress: pinching and gauge control
+
+Preflight: root AGENTS.md 8db0201d, prior board 264d7018, all 14 specialist reports and integration obligations fetched (tails examined; not full certificate reruns). Latest direct conversation supplies mission and history; full earlier transcripts not independently retrieved. No changes to old Cathedral logs, gates, workflows or schedules. Prior M20 twist test and M22 thermal stress control distinguish geometrical and ensemble dependence. New native test uses compact hyperbolic scalar waves, not a fitted frequency list. Source for established heat trace and degeneration: Borthwick, Spectral Theory of Infinite-Area Hyperbolic Surfaces (2007), Thms 3.3–3.4; Jorgenson–Lundelius, A regularized heat trace for hyperbolic Riemann surfaces of finite volume, https://doi.org/10.1007/S000140050039 . No literature-priority claim.
+
+### Exact result
+On a closed oriented genus g>=2 surface of fixed curvature -1/R² and area 4pi(g-1)R², take positive scalar Hamiltonian with frequencies omega=(c/R)sqrt(lambda+mu²), lambda eigenvalues of the dimensionless positive Laplacian, mu>0 dimensionless mass. Physical time unit R/c; energy unit hbar c/R; b=hbar c/(R k_B temperature)>0. Thermal excitation free energy F=b^-1 sum_j log(1-exp(-b sqrt(lambda_j+mu²))). Subtract vacuum and material stress; this is NOT the total physical potential. Every fixed shape has finite F and positive wave energy. Equilibrium requires bath; the actuator and bath must account for work and heat. Shape change is quasistatic, not a dynamical proof of collapse.
+
+Use oriented primitive conjugacy classes (opposite directions counted separately), dimensionless length L. Selberg heat trace at time t>0 has an area-only term plus sum over oriented primitive classes and repeats k>=1 of
+ exp(-t/4)/sqrt(4pi t) * L/[2 sinh(kL/2)] * exp(-(kL)²/(4t)).
+With flat unitary line-bundle holonomy e^(i theta) around a primitive, the term carries e^(ik theta). Opposite directions combine to cos(k theta) with twice the weight. For real untwisted scalar count each real normal oscillator once. For non-real flat line bundle this is the one-complex-spectrum contribution; an ordinary charged complex scalar with both particle and antiparticle excitations gives twice the result (the conjugate spectra coincide). Antiperiodic real line bundle is independently possible at theta=pi. A nonseparating simple curve permits arbitrary flat U(1) holonomy; separating curves do not in this Abelian control. Local field curvature and local propagation law unchanged.
+
+Write M=sqrt(mu²+1/4), a=mb for m>=1 and use subordination exp(-a sqrt(lambda+mu²))=a/(2sqrt(pi)) integral_0^infty t^(-3/2) exp(-a²/(4t)-t(lambda+mu²))dt. Expanding the logarithm and inserting heat trace, the contribution of one geometric primitive (both orientations) becomes exactly
+ F_L(theta)=-sum_{k>=1} L/sinh(kL/2) cos(k theta) J(kL),
+ J(x)=sum_{m>=1} M/(pi sqrt((mb)²+x²)) K_1(M sqrt((mb)²+x²)).
+The integral for each J summand is (4pi)^-1 integral_0^infty t^-2 exp(-M²t-((mb)²+x²)/(4t))dt; substitution or standard Bessel integral yields expression. Untwisted interchange by nonnegative summation on -F; twisted series dominated by untwisted for every fixed compact surface (absolute heat-orbit weight <= untwisted, integrated finite for mu>0). Area term independent of shape and flat holonomy. No zeta spectrum or prime frequencies input. Terms of J positive and decreasing with x, smooth even at zero, exponentially decreasing at infinity for fixed b,mu. These follow from the integral or exponential Bessel bounds; derivative near zero justified by the convergent m sum. Let C=J(0)>0 and G(x)=x/(2sinh(x/2)) J(x), G(0)=C. Then F_L=-2 sum_{k>=1} G(kL)cos(k theta)/k.
+
+Untwisted: G(x)=C+O(x²) near zero, bounded exponentially at infinity. For k<=floor(1/L) replacement by C incurs bounded error via L² sum k; tail k>1/L bounded by integral comparison. Consequently F_L(0)=-2 C log(1/L)+O(1) as L->0. All other untwisted primitive contributions are nonpositive; area term fixed. Fenchel–Nielsen coordinates allow L->0 while genus/area/curvature fixed. Thus full untwisted thermal excitation F tends to minus infinity along such degeneration (upper bound suffices; do NOT claim the remainder of the full F is bounded). No global finite-modulus minimum of this excitation free energy alone exists, arithmetic or otherwise. This does not exclude local minima, energy barriers, finite-time dynamics, vacuum/material counterstress, or stability of different ensembles. The formal degenerating limit is outside any fixed microstructure cutoff. Logarithmic gain comes from repeated physical orbits, not rational primes.
+
+Gauge control: for fixed theta not 0 mod 2pi, partial sums of cos(k theta) uniformly bounded by geometric-series bound. G positive decreasing, so summation by parts bounds the tail of sum G(kL)cos(k theta)/k uniformly O_theta(C/K) beyond K. Thus L->0 gives F_L(theta)->2 C log(2|sin(theta/2)|), using the elementary Fourier series sum cos(k theta)/k=-log(2|sin(theta/2)|). In particular theta=pi removes the logarithmic divergence of THIS primitive contribution at unchanged local curvature and orbit length. Do not infer bounded full twisted F or universal stabilizing stress without controlling all other primitive lengths and holonomies. Nonuniform in theta->0. The exact theta=0 contribution is strictly increasing with L since both L/sinh(kL/2) and J(kL) decrease; its isolated generalized force favors shortening. This does not determine the full force along a moduli path, since other lengths vary. Gauge-controlled log term is a concrete discriminator, but a known trace-formula mechanism, not a new fundamental law or evidence that RH is physics.
+
+### Executed numerical certificate
+Python/SciPy sandbox, not CI or lab. 16 untwisted length cases over four (b,mu), 20 fixed-angle controls including non-special angles 1.3 and 2.2, 32 independent subordination quadratures, 9 cutoff comparisons, 3 flat power-law degeneration controls. Last normalized log slopes at L=.003125: .99997032, .99998823, .99999673, .99999797. Maximum final-angle normalized error <3.30e-5. C respectively 1.6110568297044596, .19850219104208225, .047633294633093355, .0006523735943602157. Untwisted F at L=.2 and .003125 respectively (-5.2096671551,-18.5732660620), (-.7551939770,-2.4045131260), (-.2390402510,-.6351246807), (-.0034837982,-.0089090885). Cutoff differences <=2.23e-16 for b=mu=1 with length cutoffs 24/36 and m cutoffs 64/128. Flat area-one torus of sides L,1/L, zero transverse momentum band gives F proportional to 1/L, rather than log; L F=-.21946589320,-.21946589311,-.21946589311 at L=.05,.0125,.003125; continuum integral -.21946589311013537. The omitted transverse modes are exponentially suppressed as L->0 at fixed b,mu, but only the ground band was computed. No random prime or zeta labels. Fixed phases are meaningful gauge controls, not a random spectrum surrogate; no claim of full hyperbolic eigenvalue computation.
+
+Reproduction (same formulas and assertions as local execution, combines the two executed snippets):
+~~~python
+import numpy as np
+from scipy.special import k1
+from scipy.integrate import quad
+def J(x,b,mu,N=128):
+    M=np.hypot(mu,.5); a=b*np.arange(1,N+1)
+    d=np.hypot(np.asarray(x)[:,None],a)
+    return np.sum(M/np.pi/d*k1(M*d),axis=1)
+def F(l,theta,b,mu,K=36,N=128):
+    k=np.arange(1,int(K/l)+1); x=k*l; y=np.empty_like(x)
+    for i in range(0,len(x),2048): y[i:i+2048]=J(x[i:i+2048],b,mu,N)
+    return -np.sum(l/np.sinh(x/2)*y*np.cos(k*theta))
+for b,mu in [(0.5,0.3),(1,1),(2,0.3),(4,1)]:
+    M=np.hypot(mu,.5); a=b*np.arange(1,513)
+    C=np.sum(M/np.pi/a*k1(M*a))
+    L=[.2,.05,.0125,.003125]; vals=[F(l,0,b,mu) for l in L]
+    slopes=-np.diff(vals)/np.log(4)/(2*C)
+    controls=[(t,F(L[-1],t,b,mu)/(2*C),np.log(2*abs(np.sin(t/2)))) for t in [np.pi/3,np.pi/2,np.pi,1.3,2.2]]
+    print(b,mu,C,vals,slopes,controls)
+    assert abs(slopes[-1]-1)<.002 and max(abs(x[1]-x[2]) for x in controls)<.002
+    for aa in a[:8]:
+        x=.37; d=np.hypot(aa,x)
+        q=quad(lambda t: np.exp(-M*M*t-(aa*aa+x*x)/(4*t))/t**2,0,np.inf,epsabs=1e-11)[0]/(4*np.pi)
+        assert abs(q-M/np.pi/d*k1(M*d))<1e-10
+for l in [.05,.0125,.003125]:
+    print('cut',l,max(abs(F(l,t,1,1,36,128)-F(l,t,1,1,24,64)) for t in [0,1.3,np.pi]))
+    n=np.arange(-int(8/l)-1,int(8/l)+2)
+    f=np.log(-np.expm1(-np.sqrt(1+(2*np.pi*n*l)**2))).sum()
+    I=quad(lambda p: np.log(-np.expm1(-np.hypot(1,2*np.pi*p))),-8,8)[0]
+    print('flat',l,f,l*f,I)
+~~~
+
+Physical prediction: calibrate a scalar wave network approximating a compact hyperbolic metric, with one adjustable nonseparating neck, fixed local curvature/area and independently controlled phase holonomy around it. Measure native mode spectrum or thermally populated force, independently subtract material and zero-temperature baseline; measure winding-resolved heat trace if possible (phase Fourier analysis over the holonomy projects onto net winding, not a unique primitive, so additional orbit length resolution needed). Track actuator work and bath heat. Test the isolated orbit logarithmic coefficient at fixed b,mu, and its suppression for nonzero holonomy; generic flat control gives different scaling. Finite cutoff, other winding trajectories, equilibration, topology implementation and field polarization/particle counting limit inference. No apparatus or CI executed. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact conditional thermal orbit identity, untwisted global infimum obstruction and numerical certificate. P1 OPEN; no notification warranted.
+
+### Coordination and audit
+Reports inspected: MANUSCRIPT 544aede1, OBLIGATIONS 95f9a3af, EXPOSITION 63b04984, PRIME_GEOMETRY 3e468862, CRITICAL_THRESHOLD 02268006, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM c95e3e46, SPIRAL_INTERACTIONS 8fe46437, LOG_TIME 161a7293, ZERO_EXCLUSION b01329df, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 01053583, AUDIT e667c91f (blob prefixes). Several main files end in older results than latest board assignments; separate specialist notes were not enumerated in this run; do not infer nonexecution or claim their latest results audited. Independent scoped checks: PCT22 Schur complement polynomial degree 2m+1, positive endpoints, root multiplicity count gives <=m negative components for unscreened SPD model; accepted analytically, not finite grid receipt. AS27 finite oscillator system Schur complement and monotone rate equation imply exactly one unstable direction per coupled real sector when K<chi(0), and none exponential at K>=chi(0); accepted this scope only, not continuum coefficient or actual nonlinear system. X28 energy and Bloch norm conservation verified directly from cross-product equation and reciprocal force; ideal rotation about b preserves b dot S and q,v, not an autonomous dephasing mechanism; fixed-path recurrence conditional. Numerical receipts not rerun. P-I23 pair reciprocity and new vortex/other claims pending full extraction and independent audit. Prior schedules not inspected or changed this cycle; board handoffs only.
+
+| Specialist | Owned files unchanged | Next distinct obligation |
+|---|---|---|
+| Integration | MANUSCRIPT, OBLIGATIONS | Supply short P-I23 proof and actual finite signed pair normalization; measure orbit-degeneracy discriminator, not equilibrium stress. |
+| Synthesis | EXPOSITION | X28 scoped audit accepted; autonomous third mode as measured phase-memory reservoir, account energy and distinguish true transport from phase randomization. |
+| Prime Geometry | PRIME_GEOMETRY | Derive winding-dependent harmonic opening and nonzero overlap in native vortex or retire family; do not sweep cutoff. |
+| Critical Threshold | CRITICAL_THRESHOLD | PCT22 linear finite-band theorem accepted; nonlinear conserved cascade with measured scale flux and power controls, no more rational linear bands. |
+| Cone Energy | CONE_ENERGY and PCE notes | Independently generated rotor transport event distribution or protected selection under inertia changes; no stationary gap replay. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM | AS27 finite oscillator threshold accepted; nonlinear electron-lattice quench at fixed filling, measure secondary spectral energy and nonharmonic invariant if any. |
+| Spiral Interactions | SPIRAL_INTERACTIONS and PSI notes | Native noncompact transverse spectral measure and source/detector overlap, distinguish continuous log phase from discrete ladder. |
+| Logarithmic Time | LOG_TIME | Audit latest coherent local charge coefficient and visibility separately; test independently prepared packet overlap at fixed conserved charge, not vortex or static spectra. |
+| Zero Exclusion | ZERO_EXCLUSION | Domain-wall transport replication not arithmetic; next geometry-sensitive outgoing energy flux with fixed vacuum gap, no nonlinear electron-lattice or vortex. |
+| Scattering | SCATTERING and PS notes | High-energy compact load phase robustness with actual port measure; no thermal trace or free shape stress. |
+| URT Spirals | URT_SPIRALS and U notes | Reciprocal screened nonlocal optical response with independently calibrated radius/relative angular momentum versus local/repulsive controls; no imposed spiral. |
+| Spiral Computation | SPIRAL_COMPUTATION and SC notes | Bounded local dynamical coexistence of multiple independent charges or autonomous broadband branch mixing, not prescribed detuning sweeps. |
+| Exact Certification | CERTIFICATION and code | Closed field/material actuator energy budget without imposed moving clock; distinguish scale work from equilibrium moduli. |
+| Independent Audit | AUDIT and PA notes | Audit P-M23 orientation/complex multiplicity, subordination normalization, logarithmic asymptotic, gauge conditional and global versus isolated force; audit P-M22 if still pending. |
+
+RESUME HERE: native compact hyperbolic thermal excitation alone cannot select a global finite arithmetic geometry; flat holonomy changes isolated winding response. Next manager experiment should ask whether an independently derived *positive* material or field stiffness regularizes pinching and whether its equilibrium neck size is selected by geometry or continuous material coefficients. Use explicit local energy/reciprocal shape stress, no fitted balancing potential and no arbitrary target length. If regularization merely fixes a material-dependent length, retire this thermodynamic route as arithmetic selector and pivot to phase-resolved native orbit correlations. P1 OPEN; previous evidence and schedules unchanged.
