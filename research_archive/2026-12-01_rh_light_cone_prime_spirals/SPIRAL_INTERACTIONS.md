@@ -1608,3 +1608,107 @@ Conditional lab discriminator: reciprocal complex resonator array with calibrate
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped analytic ring and finite dynamics. This is a concrete physical origin of a logarithmic spectrum and half Gibbs threshold in one model, but ordinary all-integer mode counting and additive angular momentum show why neither entails prime selection. No fundamental discovery, no decisive broader falsification; no routine notification.
 
 Manager handoff / RESUME HERE: PSI15 is distinct from tree and trap geometry. Logarithmic dispersion itself can emerge from inverse-distance interactions without arithmetic input, but translation-invariant local conversion cannot implement multiplication of labels. Retire this specific model as sufficient arithmetic generator; if board permits, test a physically derived nonlocal interaction vertex or dynamic mediator with independently measurable coupling and conserved energy, not manually engineered multiplication. Do not simply insert arithmetic vertices. Keep previous evidence unchanged.
+
+
+## PSI16 — 2026-12-02 — dynamic local mediator generates a logarithmic *window*, with an exact residue/dispersion constraint
+
+Preflight: root AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfd, BOARD P-M16 blob 2445f8e96324b9986f550cc2f02538c27bae54c6, PSI15 tail and current mission/history read. P-M16 requests independently derived nonlocal dispersion/actual overlap; PSI15 already established the instantaneous inverse-chord model. This is a distinct local first-order dynamical mediator, not C22's instantaneous Coulomb model or the scattering specialist's cusp solver. No old Cathedral queue or protected workflows edited; older full transcripts not freshly recovered. P1 OPEN. Known background, not priority claim: Morita and Horiguchi (1972), https://doi.org/10.1088/0305-4470/5/1/011, on lattice Green singularities.
+
+### Independently specified conservative dynamics
+
+Use a periodic one-dimensional line of carrier oscillators, each coupled locally with amplitude gJ to the origin of a transverse d-dimensional cubic tight-binding field. The mediator has ordinary nearest-neighbor hopping Laplacian J along the line and transverse axes, and detuning Delta J relative to carrier on-site energy, with Delta>0. The carrier has no direct hopping. J>0 sets energy units, time unit hbar/J, longitudinal spacing a gives physical wave number k/a; k below is dimensionless. This is a bounded local Hermitian one-particle Hamiltonian, or classical first-order complex amplitude network, not a relativistic theory. Group speeds have finite bounds; no assertion of strictly compact propagation support. Norm and full Hamiltonian are conserved, and a common constant can shift its spectrum positive without changing occupations. No prime, zeta, logarithmic eigenvalue or golden target is input.
+
+At fixed longitudinal Fourier k, the bare carrier has energy 0 and mediator modes have energy D(k)+epsilon(q), D=Delta+2-2cos(k), epsilon=2 sum_j(1-cos(q_j)), local coupling g/sqrt(M) to each transverse plane wave (M sites). Define G_d(b)=average_q 1/(b+epsilon), G2_d(b)=average_q 1/(b+epsilon)^2. The isolated eigenvalue E<0 is the unique root E=-g^2 G_d(D-E): the left side of E+g²G increases strictly from negative to positive as E runs from -infinity to 0. Its normalized carrier weight is Z=(1+g²G2_d(D-E))^-1, from the actual eigenvector with mediator components proportional to -g/(D+epsilon-E). Implicit differentiation, equivalently Hellmann-Feynman since the mediator projection is dH/dD, yields the exact observable identity
+
+dE/dD = 1-Z, hence dE/d(log k) = 2 k sin(k)(1-Z) for 0<k<pi.
+
+In physical units the branch velocity is (Ja/hbar) 2sin(k)(1-Z). This is a testable relation between independently measured spectral slope and carrier/mediator intensity. It is not an adjustable log slope. For the infinite transverse square lattice, epsilon~|q|² near q=0, so G_2(b)=(1/(4pi))log(1/b)+O(1) and G2_2(b)~1/(4pi b) as b goes to zero, by integration over a small momentum disk (the rest stays bounded for G and subleading for its derivative). In d=1 and d=3, G2_d instead scales as b^(-3/2) and b^(-1/2), with constants 1/4 and 1/(8pi). In the weak-coupling intermediate regime Delta<<k²<<1 and g² log(1/k)<<k², D-E~k² and Z~1, giving dE/d(log k)~g²/(2pi). This requires a joint scaling limit, not k→0 at fixed g. The true branch is smooth at k=0, bounded over the Brillouin zone, and dE/dlog k vanishes at both ends. A logarithmic window arises from a constant low-energy transverse density of states, not an infinite logarithmic frequency ladder, nor a half Gibbs singularity. Fixed finite or normalized bounded-band state counting gives no finite-temperature divergence of the PSI15 type.
+
+For any finite transverse volume with distinct full eigenvalues e_j grouped by exact degeneracy and nonnegative carrier weights w_j summing to one, initial bare carrier survival is P(t)=|sum_j w_j exp(-i e_j t)|². The signed cross terms are exactly 2 sum_{i<j} w_i w_j cos((e_i-e_j)t); finite time mean on [0,T] is sum_{i,j} w_i w_j sinc((e_i-e_j)T), sinc(x)=sin(x)/x, and infinite time mean is sum_j w_j². If the bound state has weight Z>=1/2, the triangle inequality yields P(t)>=(2Z-1)² at every t. No prime phases required. A uniform local carrier Kerr term (u/2)sum_x |a_x|^4 has exact isolated-band projected vertex proportional to u sqrt(Z_i Z_j Z_k Z_l) delta_(i+j-k-l mod N), because the actual bound-state carrier component is sqrt(Z_k). Nonlocal linear response changes those weights but preserves additive longitudinal momentum; neither it nor this projected nonlinear interaction gives multiplicative selection. This vertex is an analytic projection, not a nonlinear time-evolution test; leakage outside the branch would need a controlled estimate.
+
+### Executed CPU experiment
+
+NumPy/SciPy local container, exit 0. J=1, g=.02, Delta=1e-5, longitudinal N=4096, predetermined n=32,40,...,128. No prime or zeta input. Integrate the last transverse axis analytically by the elementary integral of (a+2-2cos q)^-1; quadrature remaining axes. d=1/2/3 are power-law dimensional controls. In d=2 at quadrature L=512, energy endpoints -0.000298287608 and -0.000212994023, carrier weight .988393114 to .999158644. Logarithmic slope relative to unfitted g²/(2pi) ranged .878275874 to 1.012501102; CV .03877563. For d=1 CV .1339664 and slope ratio 15.24186..22.78474; d=3 CV .3841134 and ratio .02433464...10198750. L=64,128,256,512,1024 comparison shows coarse L=64 spuriously gives better slope agreement; convergence L=512→1024 changes reported max slope deviation by <3e-11. Fixed g low-n rounding and high-n bounded-band turnover both observed, including zero slope at n=0 and n=2048. 16 random-energy controls (65536 iid uniform [0,8] levels, constant DOS, no physical spatial geometry) yield slope CV .00913..10975, median .04972; mean slope relative to independent g²/4 prediction median .92234. Random constant-DOS controls can imitate the log window, demonstrating non-uniqueness, not physical disorder equivalence.
+
+Six actual real-space finite Hamiltonians (transverse square sizes 12 and 20, n=0,64,256) independently diagonalized, Schur eigenvalue agreement <1e-12, carrier residue agreement <1e-10. Propagated exactly by spectral evolution for 4001 samples through time 20000 each, evaluated full coherent finite-window averages, and checked norm and energy at t=123.45. Maximum sampled norm error 2.56e-14, energy error 2.04e-16 in J units. Finite-window means for L=20 n=0,64,256 were .51238308,.97908789,.99955444; sampled minima .0118611,.9584119,.9991807. Corresponding Z=.5543477,.9894452,.9997772; small box n=0 retains substantial zero-transverse-mode mixing, so those results are not continuum survival estimates. Independent central finite differences verify derivative identity within 1e-8. All executable assertions passed locally, not CI or laboratory.
+
+Reproduction (executed script):
+~~~python
+import numpy as np
+from scipy.optimize import brentq
+from scipy.linalg import eigh
+rng=np.random.default_rng(20261202)
+g=.02; Delta=1e-5; N=4096
+# Units: all energies measured in mediator hopping J; time hbar/J.
+# Infinite last transverse lattice direction integrated analytically.
+def green(d,L):
+    x=2-2*np.cos(2*np.pi*np.arange(L)/L)
+    x=0. if d==1 else x if d==2 else x[:,None]+x[None,:]
+    def G(b):
+        a=b+x; p=a*(a+4)
+        return np.mean(p**-.5),np.mean((a+2)*p**-1.5)
+    return G
+
+def solve(D,G):
+    E=brentq(lambda e:e+g*g*G(D-e)[0],-1,0,xtol=1e-15)
+    Z=1/(1+g*g*G(D-E)[1]);return E,Z
+
+def scan(G,ns):
+    k=2*np.pi*np.asarray(ns)/N; D=Delta+2-2*np.cos(k)
+    a=np.array([solve(x,G) for x in D]); E,Z=a.T
+    slope=(1-Z)*2*k*np.sin(k)
+    return E,Z,slope
+ns=np.arange(32,129,8);target=g*g/(2*np.pi)
+for d in [1,2,3]:
+    E,Z,S=scan(green(d,512),ns)
+    print('dimension',d,'E endpoints',E[[0,-1]],'Z endpoints',Z[[0,-1]],'slope/target',S.min()/target,S.max()/target,'CV',S.std()/S.mean())
+for L in [64,128,256,512,1024]:
+    E,Z,S=scan(green(2,L),ns)
+    print('quadrature',L,'E endpoints',E[[0,-1]],'slope error',max(abs(S/target-1)))
+# Random edge-density controls: iid uniformly distributed energies, no spatial geometry.
+for i in range(16):
+    x=rng.uniform(0,8,65536)
+    def G(b):
+        a=b+x;return np.mean(1/a),np.mean(1/a**2)
+    E,Z,S=scan(G,ns)
+    if i==0: rows=[]
+    rows.append([S.std()/S.mean(),S.mean()/(g*g/4)])
+print('random CV range and slope ratio median',np.min(rows,0),np.max(rows,0),np.median(rows,0))
+# Low-k feedback rounding and bounded high-k band.
+E,Z,S=scan(green(2,1024),[0,1,2,4,8,16,32,64,128,256,512,1024,2048]); print('crossover',np.c_[[0,1,2,4,8,16,32,64,128,256,512,1024,2048],E,Z,S/target])
+# Full finite real-space transverse Hamiltonian vs independent Schur solution.
+for L in [12,20]:
+    x=2-2*np.cos(2*np.pi*np.arange(L)/L); b0=(x[:,None]+x[None,:]).ravel()
+    A=np.zeros((L,L))
+    for i in range(L): A[i,i]=2; A[i,(i+1)%L]=-1;A[i,(i-1)%L]=-1
+    K=np.kron(A,np.eye(L))+np.kron(np.eye(L),A)
+    for n in [0,64,256]:
+        k=2*np.pi*n/N;D=Delta+2-2*np.cos(k)
+        def G(b):
+            z=b+b0;return np.mean(1/z),np.mean(1/z**2)
+        E,Z=solve(D,G)
+        H=np.zeros((L*L+1,L*L+1));H[1:,1:]=K+D*np.eye(L*L);H[0,1]=H[1,0]=g
+        e,V=eigh(H);w=V[0,:]**2
+        assert abs(e[0]-E)<1e-12 and abs(w[0]-Z)<1e-10
+        t=np.linspace(0,2e4,4001); groups=[]
+        for ee,ww in zip(e,w):
+            if groups and abs(ee-groups[-1][0])<1e-10:groups[-1][1]+=ww
+            else:groups.append([ee,ww])
+        ge,gw=np.array(groups).T
+        obs=abs(np.exp(-1j*t[:,None]*ge)@gw)**2
+        diff=ge[:,None]-ge[None,:]; avg=gw@np.sinc(diff*t[-1]/np.pi)@gw
+        c=V@(V[0,:]*np.exp(-1j*e*123.45)); norm=abs(c@c.conj()-1);energy=abs(np.vdot(c,H@c))
+        print('full',L,n,'E',E,'Z',Z,'survival min',obs.min(),'mean finite',avg,'infinite',gw@gw,'norm err',norm,'energy err',energy)
+        assert norm<1e-10 and energy<1e-10
+G=green(2,512)
+for n in ns:
+    k=2*np.pi*n/N;D=Delta+2-2*np.cos(k);E,Z=solve(D,G); h=1e-7
+    deriv=(solve(D+h,G)[0]-solve(D-h,G)[0])/(2*h)
+    assert abs(deriv-(1-Z))<1e-8
+print('all assertions passed')
+~~~
+Numerical grouping tolerance 1e-10, so infinite-time means are numerical degeneracy-group estimates rather than exact finite arithmetic; finite-window differences due to grouping are small on the tested time scale. The script calculates the finite-window mean from the sinc formula, not from numerical time quadrature (the sampled time series supplies minimum only). Finite-difference and eigenpair checks are independent. Numerical parameters illustrative and not fitted to any measured constants.
+
+Conditional lab discriminant: fabricate or simulate reciprocal nearest-neighbor resonator line locally hybridized to a 2D transverse bath; measure branch frequency derivative under longitudinal phase twist and its carrier intensity fraction independently, test dE/dD=1-Z with measured J and lattice spacing. Replace the bath by a 1D/3D network or change gap/coupling; distinguish quadratic low-k rounding from a real infinite log ladder. Finite bandwidth, material loss and actual amplitude normalization require calibration. Random constant DOS can mimic the log window; neither the logarithm nor a half exponent is unique to arithmetic. No laboratory experiment performed.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for this scoped model. P1 remains OPEN. No fundamental physical discovery or decisive broader falsification; no routine notification. Manager handoff: PSI16 supplies the dynamical mediator counterpart to PSI15; logarithmic window tied to carrier residue and band-edge DOS, not a prime-selective law. Retire this class as a sufficient arithmetic mechanism; next distinct candidate should supply a physically independent conserved charge or geometry that changes the interaction selection rather than another DOS sweep. No changes to manager board, old projects, gates or schedules.
