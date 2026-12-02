@@ -3055,3 +3055,90 @@ if __name__=='__main__':
 Physical prediction: in a closed finite electron-lattice ring with fixed total length, prepare a spatially periodic weak bond deformation, quench effective stiffness below the measured instability and resolve lattice momentum occupation while monitoring electronic and lattice energy. With pure period-d preparation, no forbidden momentum sector can appear in deterministic equivariant dynamics. Controlled weak symmetry breaking allows leakage; at F=9,N=30 the finite-time simulated allowed secondary fraction is .17324 but broadband perturbations give 6–13% outside support. Compare same filling with different seed periods and same period with varying stiffness. This distinguishes translation-symmetry memory from intrinsic arithmetic selection. Real electron interactions, finite temperature, quantum phonons, dissipation, disorder, nonuniform ring, finite observation time and model parameters limit translation to apparatus. No test of the prime counting law or zeta zeros claimed; only spatial Fourier mode support was measured, not frequency ladder. No literature-priority claim for standard equivariance.
 
 RESUME HERE / manager handoff: AS28 fulfills P-M23 assignment. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact conservation and prepared symmetry invariant of specified finite Hamiltonian; numerical results local only. Retire linear and nonlinear electron-lattice branch as autonomous arithmetic selector within tested models; no need for further stiffness sweeps. P1 OPEN. Next distinct candidate subject to manager board: independently generated localized nonlinear excitation with a directly measured collision/return spectrum and matched integrable versus nonintegrable controls; avoid existing vortex, cusp, cone and thermal lanes. No substantial discovery or decisive broad falsification warrants user notification. Preserve schedules and all earlier records.
+
+
+## AS29 — 2026-12-02 UTC — autonomous Toda pulse collisions, logarithmic displacement and isospectral memory
+
+P1 OPEN. Manager board P-M24 (ed4c34b1) assigns localized nonlinear excitation collision/return spectrum with matched integrable/nonintegrable controls; AS28 (4a61207c) retired electron-lattice selection. Preflight AGENTS 8db0201d, continuity 61459cf, state c5e6349c, log c0004434, protocol ca67d897, current Cathedral summary 2509882d (run 46937203133 PASS, not a test of AS29). No Cathedral gates/queue/registry or peer files changed; independent RH physics lane only. Related standard prior work: M. Toda, Problems in Nonlinear Dynamics, Rocky Mountain J Math 8 (1978), equations (12)–(18), doi:10.1216/RMJ-1978-8-1-197, https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-8/issue-1-2/Problems-in-nonlinear-dynamics/10.1216/RMJ-1978-8-1-197.full ; H. Flaschka, On the Toda Lattice II (1974), https://doi.org/10.1143/PTP.51.703. These standard soliton and Lax laws are not original research claims. New local project test: discriminate nonlinear logarithmic displacement, isospectral memory and observable time spectrum under matched controls, without putting prime labels or zeta modes into evolution.
+
+Hypothesis: autonomous elastic collision of stable localized excitations could generate an invariant logarithmic spectral structure not imposed in the preparation. Use N-site nearest-neighbor classical chain of mass m, displacement scale l, harmonic stiffness K0, energy K0*l², time sqrt(m/K0), dimensionless displacement q and conjugate scaled p. Dimensionless Hamiltonian H=sum_j [p_j²/2+V_j(r_j)], r_j=q_(j+1)-q_j; allow fixed twist q_(j+N)-q_j=sum r_j, periodic r,p. Equations rdot_j=p_(j+1)-p_j; pdot_j=V'_j(r_j)-V'_(j-1)(r_(j-1)). H, total p, total r conserved by telescoping sums and cancellation of force work. Test V_T=exp(-r)+r-1 against V_F=r²/2-r³/6+r⁴/24 (matches through fourth order), K_j V_F with independent K_j uniform on [.88,1.12], and V_p=r²/2+.5|r|^p/p for p=3,4,6. All time independent and bounded below. Random stiffness modifies local harmonic speed; no claim these controls have rigorously established mathematical nonintegrability. Same initial r,p across matched cases, not exactly same energy because potentials differ.
+
+Exact physical mechanism: Toda tau ansatz q_j=log(tau_(j-1)/tau_j). The bilinear identity tau*tau_tt-tau_t²=tau_(j-1)tau_(j+1)-tau² implies equations by substitution. Single tau=1+exp(eta), eta=2k(j-x)-omega*t, omega=2 sigma sinh(k), sigma=+/-1, k>0. Substitution gives e^-r-1=sinh²(k) sech²(k(j-x)-omega*t/2). Speed sigma*sinh(k)/k in sites per time unit, free continuous k. For two pulses tau=1+exp(eta1)+exp(eta2)+A exp(eta1+eta2); equating exp(eta1+eta2) coefficients gives A=[4 sinh²(k1-k2)-(omega1-omega2)²]/[(omega1+omega2)²-4 sinh²(k1+k2)]. Other mixed terms reduce to the individual dispersion relations. For opposite directions this simplifies to A=[cosh((k1-k2)/2)/cosh((k1+k2)/2)]². Far before and after encounter, factoring dominant exponent shifts the pulse center by Delta x_right=-log(A)/(2k1), Delta x_left=log(A)/(2k2). This is an independently generated logarithm in an actual collision observable, but it is a smooth function of amplitudes, not log integers selected by dynamics. Head-on pulses with fixed k1 and freely varied k2 have continuously varying shifts; log A does not define a discrete spectral ladder. Infinite-line exact formula, finite ring test uses well-separated pulses and stops before second encounter, not an exact periodic two-soliton formula.
+
+Exact isospectral result at finite periodic N>=5: a_j=.5 exp(-r_j/2), b_j=-p_j/2. Define symmetric L with diagonal b and periodic neighboring off-diagonal a, and skew B with B_(j,j+1)=a_j, B_(j+1,j)=-a_j (wrap orientation included). Direct substitution yields adot_j=a_j(b_(j+1)-b_j), bdot_j=2(a_j²-a_(j-1)²); hence Ldot=[B,L], including cancellation of second-neighbor entries. Orthogonal evolution of L preserves every eigenvalue exactly. This is an auxiliary reconstructed Lax spectrum, not the temporal Fourier frequencies of measured strain. No arithmetic spectrum is selected: L(0) depends continuously on preparation; e.g. constant r=R, p=P gives eigenvalues -P/2+exp(-R/2)cos(2pi m/N), m integer. Numerical two-pulse eigenvalue extrema also vary continuously with prepared k, matching +/-cosh(k) to displayed precision in tested well-separated examples. No claim that fixed total energy/twist/momentum uniquely fix L; the tested amplitude sweep changes those charges. The presence of a unitary/orthogonal spectrum alone cannot establish an RH physical law. Exact conservation is time independence of prepared spectral data, not an attraction to a universal spectrum.
+
+Executed 22 parameter cases (66 trajectories: interacting pair plus two separately propagated preparations for each), N=256 or 384, timestep .04/.02/.01, velocity Verlet in strain/momentum, sampling .2. At time 100*N/256 compare pair state to sum of independently evolved solitary preparations with fitted Fourier-interpolated translations and separately to the analytically predicted outgoing Toda profiles with no fitted shift. At sensor j=7N/8 in window [110N/256,165N/256], measure actual strain FFT with Hann taper, discard DC and calculate nonzero-bin power centroid (cycles per dimensionless time, NOT Lax eigenvalues or intrinsic modes), and peak arrival. This is a postcollision passage spectrum, not a full-circuit return spectrum or a stationary resonance measurement. Left-only probe may have essentially zero signal in this window, so ignore its centroid and peak. FFT translation has finite lattice/Nyquist interpolation error; fitted residual is not radiated energy and is not an exact elastic/inelastic classifier. Analytic-profile residual is independent of this interpolation. First attempted final assertion exactresid<.005 for all Toda dt failed at coarse step; record this instead of hiding it. Refined result shows second-order convergence; final assertion covers invariants and records residuals without a coarse tolerance on waveform.
+
+Results:
+- Baseline Toda k1=.7,k2=.9: predicted shifts +.4082312450,-.3175131906 sites. Fitted shifts at dt=.01 +.4076341246,-.3175000982. Exact predicted profile relative norm error .0069664673,.0017396933,.0004348030 at dt=.04,.02,.01, second-order reduction; fitted FFT residual .01939815 at finest, dominated at least in part by interpolation (do not read it as radiation). Max sampled relative H discrepancy .0001124464,.0000280622,.00000701234; auxiliary spectral max drift 8.99489e-6,2.24914e-6,5.62301e-7. Initial extrema -1.25516900563,+1.43308638545; final fine -1.25516901568,+1.43308612569. Sensor predicted right arrival 147.26685777, sampled 147.2; isolated 147.6. Pair/right-only power centroids .08513326/.08513999 at finest. N=384 predicted arrival 221.08864 vs sampled 221.0; same initial extrema within 2e-15.
+- Matched quartic FPU at dt=.01: L drift 1.72358e-4 (increases toward nonzero as time step refined), fitted shifts .38371129,-.29558910, analytic Toda-profile error .3117022, fitted FFT residual .01633434 (smaller than Toda, demonstrates why this is not a robust integrability classifier). Pair centroid .08422468, arrival 147.4. Near-Toda collision remains very similar in measured timing despite loss of exact L invariance.
+- Generic powers 3,4,6: L drifts .00710859,.0139507,.0567109; fitted residual .01514735,.03650549,.10948358; pair centroids .07731219,.05631687,.05590769; arrival 149.2,157.2,161.8. Same harmonic normalization, no fitted parameters. Six seeded stiffness controls: L drift .00244647 to .0224904, fitted residual .1101081 to .1494255, pair centroids .0771561 to .0931399, arrival 147.0 to 148.0. These controls can retain near-baseline transit times despite imperfect profile preservation.
+- Independent Toda amplitudes (.45,.55),(.55,.7),(.85,1): exact shifts (+.2641445,-.2161182),(+.3290401,-.2585315),(+.4412687,-.3750784); sampled right arrivals 154.4,151.8,141.8; centroids .05765018,.06848285,.10252491. Initial L extrema (-1.10297017,+1.15510141),(-1.15510141,+1.25516901),(-1.38353089,+1.54308063). Matched FPU centroids .05753477,.06817327,.10047500. Physical pulse spectrum and auxiliary spectral invariants track amplitude instead of selecting an arithmetic-specific fixed sequence.
+- Across all 66 trajectories max sampled relative energy discrepancy 1.7120693e-4, max absolute total strain or momentum discrepancy 2.442491e-14. Local execution only, no laboratory verification or CI reexecution. No uniform finite-time discretization theorem. No prime counting or zeta matching claim.
+
+Reproduce actual executed final source: save as as29.py; OPENBLAS_NUM_THREADS=1 python as29.py. Each row includes all parameters and numerical metrics, with three trajectories evolved in parallel.
+
+~~~python
+import numpy as np
+from scipy.optimize import minimize
+import json
+
+def run(kind='toda', k1=.7,k2=.9,N=256,dt=.04,seed=1,power=4):
+    j=np.arange(N,dtype=float); rng=np.random.default_rng(seed)
+    K=1+.12*rng.uniform(-1,1,N) if kind=='random' else np.ones(N)
+    def vp(r):
+        if kind=='toda': return -np.expm1(-r)
+        if kind in ('fpu','random'): return K*(r-r*r/2+r**3/6)
+        return r+.5*np.sign(r)*abs(r)**(power-1)
+    def V(r):
+        if kind=='toda': return np.expm1(-r)+r
+        if kind in ('fpu','random'):return K*(r*r/2-r**3/6+r**4/24)
+        return r*r/2+.5*abs(r)**power/power
+    def pulse(k,x,sgn):
+        z=2*k*(j-x); l=lambda z:np.logaddexp(0,z); s=lambda z:np.exp(-np.logaddexp(0,-z))
+        return (2*l(z)-l(z+2*k)-l(z-2*k),2*sgn*np.sinh(k)*(s(z)-s(z-2*k)))
+    r1,p1=pulse(k1,N/4,1);r2,p2=pulse(k2,3*N/4,-1)
+    # rows: pair, isolated right, isolated left. Twisted fixed total strain, periodic p.
+    r=np.array([r1+r2,r1,r2]);p=np.array([p1+p2,p1,p2]); energy=lambda:np.sum(p*p/2+V(r),axis=1)
+    def lax(r,p):
+        a=.5*np.exp(-r/2); L=np.diag(-p/2); jj=np.arange(N); kk=(jj+1)%N; L[jj,kk]=a; L[kk,jj]=a
+        return np.linalg.eigvalsh(L)
+    ev0=lax(r[0],p[0]); E0=energy(); r0=r.sum(1); p0=p.sum(1); err=0.; cerr=0.; sample=[]; ts=[]; snap=None
+    def force(r):
+        a=vp(r);return a-np.roll(a,1,axis=1)
+    def shift(a,s):return np.fft.irfft(np.fft.rfft(a)*np.exp(-2j*np.pi*np.fft.rfftfreq(N)*s),n=N)
+    for i in range(round(165*N/256/dt)):
+        p+=dt/2*force(r);r+=dt*(np.roll(p,-1,axis=1)-p);p+=dt/2*force(r)
+        if (i+1)%round(.2/dt)==0:
+            t=(i+1)*dt;err=max(err,np.max(abs(energy()/E0-1)));cerr=max(cerr,np.max(abs(r.sum(1)-r0)),np.max(abs(p.sum(1)-p0)))
+            sample.append(r[:,int(7*N/8)].copy());ts.append(t)
+            if abs(t-100*N/256)<.101:snap=(r.copy(),p.copy())
+    r,p=snap; ev1=lax(r[0],p[0]); target=np.r_[r[0],p[0]]
+    def obj(s):
+        pred=np.r_[shift(r[1],s[0])+shift(r[2],s[1]),shift(p[1],s[0])+shift(p[2],s[1])];return np.linalg.norm(target-pred)**2/np.linalg.norm(target)**2
+    v1=np.sinh(k1)/k1; v2=np.sinh(k2)/k2
+    A=(np.cosh((k1-k2)/2)/np.cosh((k1+k2)/2))**2
+    exactshift=[-np.log(A)/(2*k1),np.log(A)/(2*k2)]
+    t_snap=100*N/256
+    a1,b1=pulse(k1,N/4+v1*t_snap+exactshift[0],1);a2,b2=pulse(k2,3*N/4-v2*t_snap+exactshift[1],-1)
+    exactresid=np.linalg.norm(target-np.r_[a1+a2,b1+b2])/np.linalg.norm(target)
+    opt=minimize(obj,[0,0],method='Powell',bounds=[(-12,12)]*2,options={'xtol':1e-9,'ftol':1e-12})
+    # temporal strain spectrum in same postcollision window; normalized PSD and centroid, no prime inputs.
+    ts=np.array(ts); a=np.array(sample); mask=(ts>=110*N/256)&(ts<=165*N/256); a=a[mask]; w=np.hanning(len(a)); f=np.fft.rfftfreq(len(a),.2)
+    spec=abs(np.fft.rfft(a*w[:,None],axis=0))**2; spec[0]=0; centroid=(f[:,None]*spec).sum(0)/spec.sum(0)
+    # actual peak arrival times at sensor, separated from the second encounter for baseline N.
+    times=ts[mask][np.argmax(abs(a),axis=0)]
+    return dict(kind=kind,k1=k1,k2=k2,N=N,dt=dt,seed=seed,power=power,exactshift=exactshift,exactresid=float(exactresid),expected_arrival=float((int(7*N/8)-N/4-exactshift[0])/v1),lax_drift=float(np.max(abs(ev1-ev0))),extreme0=ev0[[0,-1]].tolist(),extreme1=ev1[[0,-1]].tolist(),err=float(err),conservation=float(cerr),resid=float(np.sqrt(opt.fun)),raw=float(np.sqrt(obj([0,0]))),shifts=opt.x.tolist(),centroid=centroid.tolist(),arrival=times.tolist(),E=E0.tolist())
+if __name__=='__main__':
+    cases=[{},dict(dt=.02),dict(dt=.01),dict(N=384,dt=.04),dict(kind='fpu'),dict(kind='fpu',dt=.02),dict(kind='fpu',dt=.01)]
+    cases += [dict(kind='power',power=p) for p in [3,4,6]]+[dict(kind='random',seed=s) for s in range(1,7)]
+    cases += [dict(kind=k,k1=a,k2=b) for k in ['toda','fpu'] for a,b in [(.45,.55),(.55,.7),(.85,1.)]]
+    for c in cases:
+        r=run(**c);assert r['err']<.02 and r['conservation']<1e-9
+        if r['kind']=='toda': assert r['lax_drift']<2e-5
+        print(json.dumps(r),flush=True)
+~~~
+
+Physical protocol: calibrate dimensionless spring law and initial pulse amplitude/width, measure local strain and velocity before and after opposite-direction collision, reconstruct auxiliary L from independently measured instantaneous r,p (not FFT), separately resolve measured arrival times and strain power spectrum. Vary launch k while holding material fixed: Toda predicts the above smooth logarithmic shift, rather than a discrete universal timing ladder. Repeat with a calibrated matched polynomial spring law; close timing alone cannot validate integrability or arithmetic. Account damping, transverse modes, finite chain reflections, prestrain, excitation errors and finite detector aperture; ideal model only.
+
+RESUME HERE / manager handoff: AS29 fulfills P-M24 collision task. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact finite Toda isospectral invariance and continuous infinite-line head-on phase shift, standard known dynamics; numerical comparison local only. Retire stable soliton collision/isospectral memory alone as an autonomous selector of an arithmetic-specific universal spectrum in this tested family. No broad falsification of RH-as-physics, no user notification. Next distinct candidate only if manager permits: independently generated many-pulse steady state with fixed energy and stretch, test whether boundary-free statistical transport selects a new dimensionless spectral law, with amplitude/initial-state ensemble controls; distinguish genuine physical frequency density from conserved Lax data and avoid duplicating manager thermal geometry or synthesis reservoir lane. P1 OPEN. Existing schedules and previous records preserved.
