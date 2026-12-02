@@ -754,3 +754,129 @@ Independent analytic-series computation down to delta=1e-14 (not numerical Hamil
 ### Manager handoff / RESUME HERE
 
 This replaces the conditional log-trap reference with a genuinely autonomous logarithmic clock, but the physical observable is a uniformly spaced temporal comb with a smooth sech envelope and ordinary signed phase interference. It is a narrow counterexample to identifying log time itself with prime-log spectral dynamics or a universal energy threshold. No substantial physical discovery, no decisive falsification of RH-as-physics as a whole, no routine notification. Keep PSI4/5 as controlled distinctions. Next single action: investigate whether a *physical ensemble with independently derived action distribution* of such nonlinear rotors, rather than a single periodic orbit, changes the on-shell power density and the interference law; require a conserved measure and actual observable, compare smooth nonlogarithmic saddle controls and phase mixing, no selected energies designed to produce log integer frequencies. If that route is merely generic dephasing, retire it. Manager may redirect to a distinct generator. No physical gates, previous research, other lane files, or schedules modified.
+
+
+## Physics PSI6 — 2026-12-02: invariant Gibbs rotor ensemble, infrared spectral depletion and phase mixing
+
+Status: OPEN physical identification; exact model-specific asymptotics and executed numerical certificate, not lab evidence or a universal no-go. Root AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager P-M7 BOARD 2100a17d0be461ab72791ab14ecd9a8feb80a28a and PSI5 prior SPIRAL_INTERACTIONS blob 4d94f51067b3c744e96b40754a7f189e7d7f5b58 read. P-M7 specifically assigns an invariant rotor ensemble rather than selected energy comb. PSI5 isolated single-pendulum harmonic comb and nonspecial golden fractional phase. Here derive a different observable, an ensemble infrared spectral *measure*, using Liouville measure, not a stipulated spectral density. No independent full old conversation/raw receipt retrieval; no historical gate, schedule, workflow or other lane edits.
+
+### Physical preparation and conserved measure
+
+Use PSI5's dimensionless Hamiltonian H=p²/2+2-2 cos(q/2)^(2r), q mod 2pi, r=1 ordinary and r=2,3 smooth flattened maxima. Units H=H_phys/U, t=t_phys sqrt(U/I), p=P/sqrt(IU); frequency W=omega_phys sqrt(I/U). Prepare an ensemble of independent rotors using density exp(-beta H)dq dp conditioned on H>2,p>0, then isolate them. Here beta=U/(k_B temperature)>0; no thermalization claimed after preparation. The rotating positive-momentum sector is invariant, each energy is conserved and Hamiltonian flow preserves area. Conditioning and canonical density therefore preserve measure. The choice of sector is an experimental selection, not tuning individual frequencies. With delta=H-2>0, coordinate change (q,p)->(q,delta) yields dq dp=dq ddelta/p; along each trajectory dq/p=dt. Thus exact marginal and conditional phase laws are
+  f_r(delta)=T_r(delta) exp(-beta delta)/Z_r, Z_r=int_0^infty T_r(delta)exp(-beta delta) ddelta;
+  angle of time phase uniform on [0,2pi) conditional on delta.
+Here T_r is PSI5's actual mechanical period, strictly decreasing from infinity to zero since its integrand strictly decreases in delta. Z_r finite by the period asymptotics below and T_r<=2pi/sqrt(2delta) for large delta. This is not an arbitrarily selected action law. It is equivalent to Gibbs weighting the action measure since d(action)/dE=T/(2pi).
+
+Measure the AC velocity readout per rotor (subtract its orbit-mean 2pi/T, or omit zero-frequency line). In phase convention q(0)=0, p(t) even. Its complex Fourier coefficient at positive harmonic m is
+  v_m(delta)=(2/T)int_0^pi cos((2pi m/T)t(q))dq,
+  t(q)=int_0^q [2delta+4cos(y/2)^(2r)]^(-1/2)dy.
+This follows by p(t)dt=dq, not by assumed oscillator amplitude. In particular |v_m|<=2pi/T. Define S_r(W) as ensemble time-averaged squared AC velocity in two-sided band 0<|omega|<=W (dimensionless). Nonnegative summation and finite Gibbs kinetic energy justify
+  S_r(W)= (2/Z_r) sum_(m>=1) int_0^d_m T exp(-beta delta) |v_m(delta)|² ddelta,
+  T_r(d_m)=2pi m/W.
+For independent rotors with a normalized lossless summed readout (1/sqrt(N)) sum_i AC_i, independent uniform phases make cross terms vanish in expectation at any lag. Moreover for finite N almost surely different rotors have no equal nonzero harmonic frequencies: T is continuous strictly monotone and delta has a density, so each equality has probability zero, and countable union still zero. Thus infinite-time average cross energy also vanishes for almost every sampled finite ensemble, by approximating bounded smooth periodic signals in L² by finite Fourier sums. Initial synchronized phase is a nonequilibrium preparation, not stable mutual coherence. Golden relative phase cannot give a special stationary cross term in this independent model. No claim for interacting rotors, finite observation time, or synchronization under feedback.
+
+### Infrared prediction from dynamics, with no arithmetic inserted
+
+Uniformly over delta<=d_1(W) and m with 2pi m/T<=W,
+  v_m/(2pi/T) -> 1 as W->0.
+Proof: fix angle cutoff pi-eta; on [0,pi-eta] the mechanical elapsed time is bounded uniformly in delta by its delta=0 integral (finite at fixed eta). Thus cosine tends uniformly to 1 there. The omitted angular length eta has integrand discrepancy bounded by 2, so first W->0 then eta->0 proves uniformity. This retains the actual velocity Fourier amplitudes rather than replacing them by spectral count. Also exp(-beta delta)->1 uniformly in the same sector for each fixed beta.
+
+Ordinary saddle r=1: T=log(32/delta)+o(1) (PSI5 exact elliptic expression); d_m=32 exp(-2pi m/W)(1+o(1)) uniformly m>=1. For d->0, int_0^d 1/T(delta) ddelta ~ d/T(d): substitute delta=dx, use T(d)/T(dx)<=1 and pointwise ratio->1 for fixed x>0. Uniform asymptotics apply to every d_m since d_1->0. Hence
+  S_1(W) ~ [128 pi/Z_1] W exp(-2pi/W).
+Indeed each term is asymptotic to (8pi²/Z_1) d_m W/(2pi m); m>=2 sum is exponentially smaller than m=1 by the geometric series. A logarithmic mechanical clock creates an *essential infrared depletion*, not a logarithmic spectral ladder or a universal half-energy threshold.
+
+Flat saddle r>1: a=(r-1)/(2r), T~A_r delta^(-a), with
+  A_r=(2/sqrt(2)) (2/2^(2-2r))^(1/(2r)) int_0^infty (1+y^(2r))^(-1/2)dy.
+Obtain by setting x=pi-q and scaling x=(2delta/2^(2-2r))^(1/(2r))*y in the period. sin(x/2)>=x/pi on [0,pi] gives an integrable global dominating function for r>1, validating the scaled limit. The integral equals Beta(1/(2r),1/2-1/(2r))/(2r) by ordinary substitution. In particular d_m~(A_r W/(2pi m))^(1/a) uniformly m>=1. Since int_0^d 1/T ~ d^(1+a)/[A_r(1+a)], the exact spectral sum gives
+  S_r(W) ~ [8pi² A_r^(1/a)/(Z_r(1+a)(2pi)^(1+1/a))] W^(1+1/a) sum_(m>=1) m^(-1-1/a).
+The ordinary convergent positive harmonic sum is not a zeta-zero input; it counts harmonics already generated mechanically. Exponents 5 and 4 for r=2 and 3, respectively; no universal half exponent. Uniform multiplicative asymptotics on all m justify summation by squeezing with the convergent positive series. Both asymptotics hold for any fixed beta>0; prefactors depend on the thermal preparation.
+
+Explicit finite-harmonic tail control for r>1: the same sin bound yields T<=A_upper delta^-a with A_upper=(pi/2)A_r, hence d_m<=(A_upper W/(2pi m))^(1/a); using 1/T<=W/(2pi m) inside each integral gives omitted m>M contribution <=(4pi W/Z_r)(A_upper W/(2pi))^(1/a) a M^(-1/a). No cancellation assumption needed. For r=1, the rigorous asymptotic tail bound follows above; numerical low-band calculations retain m=1,2 and are not enclosed at finite W.
+
+### Executed local certificate
+
+OPENBLAS_NUM_THREADS=1 python /tmp/psi6.py, exit 0. Python/NumPy/SciPy: actual mechanical period quadratures or exact elliptic period, canonical integral, monotone edge roots and nested angle Gauss quadrature (r=2,3), ordinary elliptic amplitudes (r=1). 15 base band computations plus 3 refined cases. Gibbs phase-space rejection sample for independent random-phase controls. Numerical convergence is checked by increasing quadrature nodes and harmonic cutoff; not an interval-arithmetic enclosure or a CI/lab run.
+
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.special import ellipkm1,ellipk,beta as B,zeta
+from scipy.optimize import brentq
+from numpy.polynomial.legendre import leggauss
+from functools import lru_cache
+from math import pi
+BETA=1.
+@lru_cache(maxsize=None)
+def period(r,d):
+    if r==1:return 2*ellipkm1(d/(2+d))/np.sqrt(1+d/2)
+    scale=(2*d/2**(2-2*r))**(1/(2*r))
+    return 2*quad(lambda u: scale*np.exp(u)/np.sqrt(2*d+4*np.sin(scale*np.expm1(u)/2)**(2*r)),0,np.log1p(pi/scale),epsabs=1e-9,epsrel=2e-10,limit=150)[0]
+def norm(r):
+    return quad(lambda x:6*x**5*period(r,x**6)*np.exp(-BETA*x**6),0,2,epsabs=1e-9,epsrel=1e-9)[0]
+@lru_cache(maxsize=None)
+def nodes(n):
+    q,w=leggauss(n);return (q+1)/2,w/2
+def ratio(r,d,m,T,n):
+    if r==1:
+        b=ellipk(d/(2+d))/np.sqrt(1+d/2);return 1/np.cosh(b*2*pi*m/T)
+    u,w=nodes(n);q=pi*u;qq=q[:,None]*u[None,:]
+    times=q*((1/np.sqrt(2*d+4*np.cos(qq/2)**(2*r)))@w)
+    return w@np.cos((2*pi*m/T)*times)
+def edge(r,m,W):
+    target=2*pi*m/W
+    return np.exp(brentq(lambda l:np.log(period(r,np.exp(l))/target),-min(740,max(100,2*target)) if r==1 else -120,12,xtol=1e-11))
+def cum(r,W,M,n,ng):
+    u,w=nodes(ng);total=0.;first=0.
+    for m in range(1,M+1):
+        dmax=edge(r,m,W);ds=dmax*u*u;vals=[]
+        for d in ds:
+            T=period(r,float(d));a=ratio(r,float(d),m,T,n)
+            vals.append(np.exp(-BETA*d)*a*a/T)
+        term=8*pi*pi*dmax*np.dot(w,2*u*np.array(vals))
+        if m==1:first=term
+        total+=term
+    return total,first
+if __name__=='__main__':
+ for r in [1,2,3]:
+    Z=norm(r);print('norm',r,Z,flush=True)
+    a=(r-1)/(2*r)
+    if r>1:
+        I=B(1/(2*r),.5-1/(2*r))/(2*r);A=2/np.sqrt(2)*(2/2**(2-2*r))**(1/(2*r))*I
+        pref=8*pi*pi*A**(1/a)/(1+a)/(2*pi)**(1+1/a)*zeta(1+1/a)/Z
+        print('asymptotic',r,A,1+1/a,pref,flush=True)
+    for W in [.6,.4,.3,.2,.1]:
+        M=2 if r==1 else 16
+        S,F=cum(r,W,M,96,16);S/=Z;F/=Z
+        asym=128*pi/Z*W*np.exp(-2*pi/W) if r==1 else pref*W**(1+1/a)
+        print('band',r,W,M,S,S/asym,F/S,flush=True)
+    W=.2;M=2 if r==1 else 32
+    S,F=cum(r,W,M,192,32);S/=Z
+    print('refined',r,W,M,S,flush=True)
+ rng=np.random.default_rng(20261202);q=rng.uniform(-pi,pi,100000);p=abs(rng.normal(size=len(q)))
+ E=p*p/2+2-2*np.cos(q/2)**2;ok=(E>2)&(rng.random(len(q))<np.exp(-(2-2*np.cos(q/2)**2)))
+ d=E[ok][:1024]-2;T=np.array([period(1,float(x)) for x in d]);v1=np.array([2*pi/t*ratio(1,float(x),1,t,0) for x,t in zip(d,T)])
+ assert len(d)==1024
+ phase=rng.uniform(0,2*pi,(2048,len(d)))
+ random=np.abs(np.exp(1j*phase)@v1)**2/np.dot(v1,v1)
+ coherent=v1.sum()**2/np.dot(v1,v1)
+ print('phase controls',len(d),'random mean sd',random.mean(),random.std(),'locked',coherent,'d quantiles',np.quantile(d,[.1,.5,.9]),flush=True)
+ assert abs(random.mean()-1)<.1
+~~~
+
+Norm integral cut at delta=64; omitted tail <=2pi exp(-64)/sqrt(128) for beta=1. Z_1=3.929305120290328, Z_2=4.668903325464087, Z_3=5.1169059180071965. A_2=4.4097575959863295, A_3=3.533277500570899. Flat-saddle predicted prefactors .5417174972120415 and .35449842945317295. Base numerical band S and ratio to leading prediction:
+
+| W | r1 S | r1 ratio | r2 S | r2 ratio | r3 S | r3 ratio |
+|---:|---:|---:|---:|---:|---:|---:|
+|.6|8.108642287e-4|.466309|.01219399585|.289479|.01410626673|.307038|
+|.4|4.164660725e-6|.675083|.002513189872|.453057|.003919045757|.431843|
+|.3|1.932753024e-8|.784971|.000736327043|.559360|.001461238043|.508887|
+|.2|4.114137648e-13|.885051|.0001186783134|.684618|.0003400331715|.599497|
+|.1|5.074688694e-27|.961374|.000004500881866|.830854|.00002530253251|.713756|
+
+Refined W=.2: 4.1141385005e-13, .00011867871365, .00034005276097. Analytic upper bounds on omitted harmonics M=32 at W=.2 (using numerical Z only for reporting approximate bounds) 3.0332e-10 and 2.7549e-8 for r2,r3. Base m=1 fraction at W=.2 is .9999999999999885, .9627380, .9214401 respectively. Truncation and quadrature errors not conflated. Very small r1 powers at W=.1 are deterministic numerical integrals over rare energies, not empirical samples capable of observing those energies. For physical measurement finite sensitivity and equilibration/preparation dominate.
+
+1024 independent Gibbs conditional positive-rotation energy samples from rejection (delta 10th/50th/90th quantiles .05094483/.45760281/1.7712448). With 2048 fresh independent uniform phase draws, normalized first-harmonic analytic readout power mean 1.0266015241, SD 1.0529849062, versus 976.7858517324 when all phases aligned at initial time. These are diagnostics, not significance p-values. Mean 1 is exact for independent phases; the synchronized value is direct coherent sum, not measured long-time locked power or an energy gain. Independent energy draws and phase controls are not prime-conditioned.
+
+### Falsifiable physical prediction and manager handoff / RESUME HERE
+
+With calibrated U,I, a prepared rotating rotor ensemble and known beta, measure integrated AC velocity noise below physical angular frequency omega_phys. Convert W=omega_phys sqrt(I/U) and physical squared velocity by U/I. For r=1, log[S(W)/W] vs 1/W should have asymptotic slope -2pi; flat-barrier controls yield log S vs log W slopes 5 and 4. At equal total diagonal first-harmonic power, random-phase combining removes enhancement in expectation, while synchronized preparation can show large transient enhancement; no persistent golden phase advantage without a coupling. This is a model-specific distinction between a logarithmically divergent delay, its induced invariant population, and actual wave power. It rules out independent equilibrium rotations as a generator of a unique prime-log spectrum in this setup; it is not decisive falsification of RH-as-physics, and does not claim novel physical discovery. No notification. Retire isolated rotor ensemble as primary arithmetic generator (retain exact result). Next single action: await/consult manager's next board; if not yet redirected, derive a conservative interaction of rotors with local periodic coupling under fixed total energy, and test whether genuinely generated locking yields frequency combinations beyond the noninteracting spectral law; do not select energies or tune to primes. If no robust symmetry or conserved relation, retire rather than repeat generic coherence sweeps. Manager to audit scope and asymptotics; no protected files, old research or schedules changed.
