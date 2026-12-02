@@ -725,3 +725,107 @@ if __name__=='__main__':
 ```
 
 RESUME HERE: PCE3 is internal finite model evidence, physical identification pending. Do not repeat more flux-only sweeps. Next experiment: use the linear response about an independently generated low-energy rotor/wave stationary configuration, derive Hessian including wave–rotor mixed derivatives and U(1) zero mode; compare its mode count and spectral density versus frozen-flux, rewired and generic branching controls. Check stability via energy signature and measure whether log spectral structure arises without arithmetic inputs. Manager may audit PCE3; prior evidence unchanged; no protected workflows, physical gates, or schedules edited.
+
+ 
+## PCE-HESSIAN — 2026-12-02 — autonomous wave–rotor ground state, screened cycle stiffness and spectral inertia sum rule
+
+Manager handoff BOARD.md P-M14 (outstanding stationary rotor-wave mixed Hessian with U(1) mode); AGENTS.md read; own prior PCE3 blob 7f4f33fbe7dbd678dcdb3c431fb424dd4c511daa read. Conversation reports PCE5–12 as separate results; their full source records not retrieved this cycle and not relied upon. This is the outstanding PCE3 experiment, not a repeat of flux-only dynamics. No old physical gates, workflows, queues or other specialists' files edited.
+
+### Independently specified model and exact energy identity
+Connected weighted tree plus e independently movable chord phases, each with conjugate momentum and inertia I>0. Gauge the tree hoppings to negative real and write chord angle relative to its energy-minimizing value. In dimensionless units (reference hopping energy J0, reference time hbar/J0, action measured in a fixed occupation unit), H=-2 sum_edges w_uv Re(a_u* exp(i theta_uv) a_v)+sum_chords P²/(2I); tree theta=0. All w>0, norm sum |a|²=n fixed. Rotor inertia in corresponding reduced energy*time² units; physical angular frequencies are reduced frequencies times J0/hbar. The wave equation is i adot=partial H/partial a*, rotor equations canonical. No zeta, primes, or golden constants enter. This is a conservative graph oscillator model, not an assumed physical law of spacetime.
+
+Let A be positive weighted adjacency, Lambda its largest eigenvalue and r>0 its unique Perron vector with r^T r=n. For any phases and wave, hopping energy >= -|a|^T A |a| >= -Lambda n. Equality at a=r, theta=0, P=0 (in frame rotating with eigenvalue -Lambda), so this is an independently derived global constrained minimum. Let M=Lambda Id-A; M r=0 and M positive definite on r-perp. Use canonical q=sqrt(2) Im delta a, p=-sqrt(2) Re delta a. Fix norm to linear order by p orthogonal to r, remove the global U(1) phase by q orthogonal to r. For directed chord u->v, C_u=-sqrt(2) w r_v, C_v=+sqrt(2) w r_u in its column; D=diag(2 w r_u r_v). Then r^T C=0. The second-order augmented energy H+Lambda N is exactly
+
+H2 = (p^T M p + q^T M q + 2 q^T C theta + theta^T D theta + P^T P/I)/2.
+
+This includes mixed derivatives; frozen wave drops them and is not equivalent. The global U(1) q direction is exactly zero, and the conjugate norm direction is removed by fixed action. No other zero direction remains on reduced space: put alpha_j=q_j/(sqrt(2)r_j), c_edge=2 w r_u r_v. The phase potential is (1/2) sum_edges c_edge (alpha_v-alpha_u+theta_edge)^2. This follows from Perron equation and expansion; the tree-connected graph forces alpha constant if it vanishes, then all chord phases vanish. Consequently positive-energy reduced linear dynamics is spectrally stable for every I>0. Nonlinear convergence or thermal relaxation is not inferred.
+
+### Exact static screening and dynamical observable
+Take B oriented vertex-edge incidence, F fundamental cycle columns with chord block identity and BF=0, and G=diag(c_edge). Static minimization over wave phase yields S=D-C^T M^+ C=(F^T G^(-1)F)^(-1). Proof: stationary edge current j=G(B^T alpha+theta_edge) satisfies Bj=0, hence j=F z. Multiplying by F^T G^(-1) gives theta=F^T G^(-1)F z. The minimized energy is theta^T S theta/2. Edge-disjoint cycles therefore have exactly independent static stiffness (inverse sum of reciprocal edge conductances around each loop); overlapping cycles generally have off-diagonal response. Positive bare D cannot replace screened S. This is a model circuit/cycle identity, not an arithmetic transform.
+
+Let Q span r-perp orthonormally, m=Q^T M Q, c=Q^T C, K=[[m,c],[c^T,D]], T=diag(m,I^(-1) Id_e). Positive squared frequencies are eigenvalues of T^(1/2) K T^(1/2). Product law (det Schur complement):
+
+prod_j omega_j^2 = det(m)^2 det(S) I^(-e).
+
+In particular the entire finite physical frequency product is not invariant under changes to an independent physical inertia; this holds regardless of tree depth or chord arrangement. For normalized eigenvector v_j of the symmetric squared-frequency matrix and simple eigenvalue, differentiating T^(1/2) gives d log(omega_j)/d log(I) = -||v_j,rotor||²/2. Proof: derivative of symmetric matrix is -(P_rot L + L P_rot)/2 with L=T^(1/2) K T^(1/2); apply Hellmann–Feynman. Sum of rotor participations over all eigenvectors equals e. All frequencies are nonincreasing under increasing inertia by generalized Rayleigh/minimax (K fixed and T^(-1) increases). Some wave-dominated frequencies can be insensitive; no claim that all shift equally. These are exact predictions for a tunable reciprocal wave/rotor system. They exclude full absolute-spectrum protection by energy conservation in this particular family, not a broader emergent-law hypothesis or invariant ratios.
+
+### Executed local certificate
+Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0. 60 reduced eigensystem experiments: depth 2..6 (n=7..127), three inertias (.1,1,10), four geometries: binary sibling triangles; randomly permuted right chord endpoints (same strengths); a path with edge-disjoint triangular chords (ordinary short-range control); rewired chords with strength reduced by max(1, tree distance/2)^(-2) (generic power-law control, not matched total coupling). Seed 20261202+L. The L=2 permutation happens to be identity, counted as a repeat not independent disorder. For every run independently compared cycle and Schur matrices, analytic and finite-difference augmented Hessian, determinant product law, isolated-mode inertia derivative and total participation. Max relative matrix discrepancy 2.4169861615507073e-14; max relative directional Hessian discrepancy 1.7448972711164856e-8; max absolute log-squared-frequency derivative discrepancy 4.177899955248865e-5 (finite difference step 1e-4, isolated modes only). All positive reduced eigenvalues, no stability claim outside the minimum. No CI or laboratory execution.
+
+At n=127,I=1, rows are geometry, minimum full frequency, minimum frozen-rotor wave frequency, minimum clamped-wave rotor frequency, smallest screened stiffness, relative off-diagonal Frobenius norm of S:
+sibling .0458212 .0636000 .2864519 .0531062 0
+rewired .0687527 .2137992 .2500910 .0229857 .2682421
+path .0020533 .0035551 .0903364 .0027213 0
+powerlaw .0188830 .0422977 .0192603 .0003566 .0188053
+
+At I=.1 and 10, respective minimum full frequency:
+sibling .0458317 .0457157
+rewired .0740688 .0420467
+path .0020533 .0020533
+powerlaw .0363552 .0059714.
+Near-zero modes appear even in ordinary path control. Positive spectrum and low gaps alone are not arithmetic fingerprints; no logarithmic spectral fit or RH comparison executed (the unused comment in reproduction code does not denote a test).
+
+Physical test: calibrate bare edge couplings and measure equilibrium wave occupation r_j², then small quasistatic chord-angle perturbations and reciprocal torque. Predict full linear torque matrix S, including vanishing cross-response for edge-disjoint cycles, without fitting. Independently vary rotor inertia and measure resolved resonances and calibrated rotor mode participation in the normal-coordinate metric; logarithmic frequency slope should obey the above identity. Thermal fluctuations, dissipation, imperfections, calibration uncertainty and mode linewidths not modeled. Static screening assumes the wave relaxes to the neighboring constrained energy minimum or is prepared adiabatically, not that autonomous conservative trajectories necessarily relax. This is a controlled finite-model result, not a novel fundamental physical discovery or decisive global falsification. No user-facing notification.
+
+Reproduction code as executed:
+~~~python
+import numpy as np
+from scipy.linalg import eigh, null_space
+rng=np.random.default_rng(20261202)
+
+def run(L,mode,I):
+ n=2**(L+1)-1; child=np.arange(1,n); par=(child-1)//2; u=child[::2]; v=child[1::2]; J=1/np.sqrt(2);g=.5
+ if mode in ('rewired','powerlaw'): v=np.random.default_rng(20261202+L).permutation(v)
+ if mode=='path': par=np.arange(n-1); u=np.arange(0,n-2,2);v=u+2
+ e=len(u);g=np.full(e,g)
+ if mode=='powerlaw':
+  def distance(a,b):
+   d=0
+   while a!=b:
+    if a>b:a=(a-1)//2
+    else:b=(b-1)//2
+    d+=1
+   return d
+  g*=np.array([max(1,distance(a,b)/2)**-2 for a,b in zip(u,v)])
+ src=np.r_[par,u]; dst=np.r_[child,v]; w=np.r_[np.full(n-1,J),g]
+ A=np.zeros((n,n));np.add.at(A,(src,dst),w);np.add.at(A,(dst,src),w)
+ ev,U=eigh(A);r=abs(U[:,-1])*np.sqrt(n);M=ev[-1]*np.eye(n)-A;Q=null_space(r[None,:]);m=Q.T@M@Q
+ C=np.zeros((n,e));C[u,np.arange(e)]=-np.sqrt(2)*g*r[v];C[v,np.arange(e)]=np.sqrt(2)*g*r[u];D=np.diag(2*g*r[u]*r[v]);assert np.max(abs(r@C))<1e-12
+ c=Q.T@C;S=D-c.T@np.linalg.solve(m,c)
+ # cycle incidence: tree path from dst to src, plus directed chord src->dst. solve via grounded incidence
+ B=np.zeros((n,n-1+e)); B[src,np.arange(len(src))]=-1;B[dst,np.arange(len(src))]=1
+ F=np.vstack([np.linalg.solve(B[:-1,:n-1],-B[:-1,n-1:]),np.eye(e)])
+ assert np.max(abs(B@F))<1e-12
+ compliance=F.T@(F/(2*w*r[src]*r[dst])[:,None]); S2=np.linalg.inv(compliance)
+ err=np.linalg.norm(S-S2)/np.linalg.norm(S2);assert err<1e-10
+ H=np.block([[m,c],[c.T,D]]);vals,V=eigh(m);root=(V*np.sqrt(vals))@V.T
+ W=np.zeros_like(H);W[:n-1,:n-1]=root;W[n-1:,n-1:]=np.eye(e)/np.sqrt(I)
+ E,Z=eigh(W@H@W);assert E[0]>0
+ freq=np.sqrt(E); rot=np.sum(Z[n-1:]**2,axis=0); assert abs(rot.sum()-e)<1e-10
+ # Product sum rule and inertia sensitivity of isolated eigenvalues.
+ logdet=lambda X:np.linalg.slogdet(X)[1]
+ assert abs(np.log(E).sum()-(2*logdet(m)+logdet(S)-e*np.log(I)))<1e-7
+ dlog=1e-4; Wp=W.copy();Wm=W.copy();Wp[n-1:,n-1:]*=np.exp(-dlog/2);Wm[n-1:,n-1:]*=np.exp(dlog/2)
+ ep=eigh(Wp@H@Wp,eigvals_only=True);em=eigh(Wm@H@Wm,eigvals_only=True)
+ # lowest mode may be degenerate; test only isolated modes
+ gap=np.minimum(np.r_[np.inf,np.diff(E)],np.r_[np.diff(E),np.inf]);mask=gap>1e-3*E
+ deriv=(np.log(ep)-np.log(em))/(2*dlog);derr=np.max(abs(deriv[mask]+rot[mask]),initial=0);assert derr<5e-5,derr
+ # frozen wave and clamped wave control
+ fr=np.linalg.eigvalsh(m);cl=np.sqrt(np.diag(D)/I)
+ # independent second derivative check using physical augmented energy, normalized not necessary since H-lambda N
+ rr=np.random.default_rng(L);q=Q@rr.normal(size=n-1);p=Q@rr.normal(size=n-1);th=rr.normal(size=e)
+ def aug(t):
+  a=r+t*(-p+1j*q)/np.sqrt(2); phase=np.r_[np.zeros(n-1),t*th]
+  return -2*np.sum(w*np.real(a[src].conj()*np.exp(1j*phase)*a[dst]))+ev[-1]*np.vdot(a,a).real
+ pred=p@M@p+q@M@q+2*q@C@th+th@D@th
+ h=2e-4;fd=(aug(h)+aug(-h)-2*aug(0))/h**2;assert abs(fd/pred-1)<2e-6
+ # normalized logarithmic level-spacing diagnostic vs ordinary spacing (not hypothesis test)
+ off=np.linalg.norm(S-np.diag(np.diag(S)))/np.linalg.norm(S)
+ print(L,mode,I,'min,max',*[round(x,7) for x in (freq[0],freq[-1],fr[0],cl.min(),np.linalg.eigvalsh(S)[0],off,rot[freq<fr[0]].sum())],'errs',err,abs(fd/pred-1),derr)
+ return freq
+for L in [2,3,4,5,6]:
+ for mode in ['sibling','rewired','path','powerlaw']:
+  for I in [.1,1.,10.]:run(L,mode,I)
+~~~
+
+RESUME HERE: manager may audit PCE-HESSIAN exact reduced phase-energy identity, product law and cycle compliance; stationary mixed Hessian handoff is fulfilled. No need for further generic rotor gap sweeps. If no distinct manager assignment, examine independently generated *observable* frequency ratios or selection rules that survive inertia/coupling variation, using the derivative identity to reject nonprotected modes before testing. Do not claim physical arithmetic from stationary stability or circuit topology. Status: exact finite model identities, local certificate executed, physical identification pending; independent audit pending. Prior research preserved.
