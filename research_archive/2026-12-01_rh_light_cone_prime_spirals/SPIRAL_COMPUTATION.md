@@ -2725,3 +2725,194 @@ At k=1126.4, balanced uniform D16 count 3284 with dimensionless mass 16; tapered
 Status: exact internal model derivation (independent audit pending), local numerical receipts, physical identification OPEN. No CI or experimental verification asserted. No substantial new fundamental physical discovery or decisive falsification of the broad RH-as-physics hypothesis, so no routine user notification.
 
 RESUME HERE: test physical robustness of finite-mass taper to unavoidable positive junction inertia, using mass-matched taper vs constant per-junction mass controls; derive count and localization consequences without altering the independent root-residue lane. Manager may audit the weighted frontier bound and compressed resolvent inequality. Preserve all old research, prior SC9 evidence and physical gates.
+
+
+## SC11 — junction inertia changes the spectral universality class (2026-12-02)
+
+Manager P-M5 single-board assignment SC11; BOARD blob 3520c09cd7f586845a98c8ce035ad5ca864e4c39, AGENTS.md read, continuity blob 61459cfddab270c187cf628ed60b84749d290a0c, SC10 own blob 7cd68d4846c78c7130a969514edfe5ad88f00829 and previous commit 32d5e02f734e921fbd5d71686e6bffde1a01a680 read. Current conversation corrections supersede old proof objective. No older records edited, no changes to BOARD, physical gates, or workflows. Distinct from certification's root response: this is total spectral count and distributed vertex kinetic norm with independently specified positive point inertia.
+
+### Model and exact result (independent audit pending)
+
+Metric binary tree as SC10; child lengths aL,(1-a)L, root length scale 1, w_j=q^j, r=max(a,1-a)<q<1. String tension F_0 w_j, linear mass density mu_0 w_j; c=sqrt(F_0/mu_0), dimensionless frequency k=omega ell_0/c. At each non-root node v at the end of its incoming edge length L_v, add a point mass mu_0 ell_0 m_v, with m_v=b_v w_j L_v^beta, beta>0 and 0<b_min<=b_v<=b_max<infinity (fixed, independent of frequency). No mass at the free root. Infinite model is the closure of compactly supported continuous functions in the form plus norm, fixed leaves in finite truncations. Positive conserved energy is (dimensionless) 1/2[sum_e w_j int(u_t^2+u_x^2) dx+sum_v m_v |u_t(v)|^2]. Newton's junction equation m_v u_tt(v)=sum outward w_e u'_e(v) cancels boundary work exactly; root flux zero. Real nonnegative squared frequencies via positive form, no arithmetic terms. Finite total mass: edge contribution q/(1-q), node sum bounded by b_max sum_j R^j, R=q[a^beta+(1-a)^beta]. Assume R<1. With constant b_v=b, node total bR/(1-R). These are material idealizations: no minimum feature size, damping, nonideal 3D supports or finite apparatus claim.
+
+**Theorem (idealized infinite system):**
+- beta>=1: N(k)=k log(k)/(pi H)+O(k), H=-a log(a)-(1-a) log(1-a).
+- 0<beta<1 with R<1: N(k)=Theta(k^d), d=2/(1+beta)>1. Moreover the average mass-normalized modal norm in the junction point masses tends to 1.
+The second result applies even for arbitrarily small but fixed positive b_min. Finite material mass alone does NOT protect logarithmic spectral growth; the local inertia scaling does. No asserted universality outside this model.
+
+Proof. For a subtree beginning at a node with incoming length L and weight w, all relative level j descendants have L_v<=L r^j, weights w q^j. Resistance from a node along a descending ray to its endpoint is at most (L_v/w_v)*(r/q)/(1-r/q); from a point on its incoming edge the bound is (L_v/w_v)/(1-r/q). For finite-support u, Cauchy-Schwarz along a ray bounds |u|^2 by resistance times descendant derivative energy. At each relative level descendant subtrees are disjoint (up to zero-measure vertices). Multiplying the vertex bound by m_v yields <= C L_v^(1+beta) times descendant energy. Integrating the edge bound against w_v dx yields <= C L_v^2 times derivative energy. Sum the geometric level bounds (r<1, beta>0), extend by closure. Thus the subtree edge norm squared <= C L^2 Q_sub and atom norm squared <= C L^(1+beta) Q_sub, where Q_sub is derivative form on descending edges (including the incoming edge if included in region). Root atom of subtree uses descendants only. Constants may depend on a,q,b_max,beta. For a fixed threshold on length, cut at the first incoming length <=B along each path, including that cut vertex's atom in its descendant subtree; no double-counting that atom. The subtree estimates imply uniform compactness of the form embedding since maximal frontier length B tends to zero and the finite prefix has compact embedding (including finite atoms).
+
+Set s=min(2,1+beta). Use B=c_* k^(-2/s) with c_* small enough so every descendant subtree has Rayleigh quotient strictly greater than k^2. Cutting permits independent Neumann endpoints in the finite prefix, and independent zero-form vertex mass coordinates there (each adds at most one to the count). These enlarge the form domain without altering it on the original continuous functions. Conversely, Dirichlet interval modes with all vertex displacements zero are valid trial functions. The prefix consists of O_a(1/B) edges/vertices, since terminal lengths lie in [min(a,1-a)B,B], sum to 1, and a full binary tree has proportional total vertices. Its total unweighted length is log(1/B)/H+O_a(1) from SC9's length-weighted stopping-time proof (endpoint conventions change only O(1)). Thus lower/upper bracketing bounds for beta>=1 both equal k log(k)/(pi H)+O(k), using interval Dirichlet/Neumann counts kL/pi+O(1); finite vertex masses alter only the O(k) term. For beta<1 the upper bound is O(k log k + k^d)=O(k^d).
+
+For the lower bound when beta<1, choose instead frontier scale B=C_* k^(-d) with C_* sufficiently large. At every frontier node use a piecewise linear hat equal to 1 at that node and 0 at its parent and children, zero elsewhere. Distinct frontier hats have disjoint edge interiors and distinct nonzero atom coordinates (antichain property). Energy of a hat is (w_v/L_v)[1+q/a+q/(1-a)], norm squared at least m_v>=b_min w_v L_v^beta. Thus its Rayleigh quotient <=[1+q/a+q/(1-a)]/(b_min L_v^(1+beta))<k^2 by L_v>=min(a,1-a)B and appropriate C_*. The span has the same quotient bound; number of hats >=1/B. Min-max gives N(k)>=c k^d. Bounded positive random factors do not affect the result. No assertion of an exact leading coefficient for the superlinear law, which may have log-periodic structure.
+
+### Physical participation, not just available modes
+
+Let P_edge denote projection onto the entire continuous string part of the mass Hilbert space, E_k the spectral projection <=k^2. For beta<1, set B=k^(-alpha) with 1<alpha<d. For every normalized eigenmode <=k^2 the total edge norm in descendant subtrees is <=C B^2 k^2 (sum disjoint subtree estimates). In the prefix use E_k<=2k^2(A+k^2)^(-1), then decouple all edges into Neumann intervals and all atoms into zero-form coordinates, as a quadratic-form enlargement. Compressed resolvent order and the elementary Neumann trace sum yield prefix EDGE trace of E_k <= 2 #prefix_edges + k length_prefix = O(k^alpha+k log k). No global trace of the fully decoupled zero coordinates is taken. Dividing by N(k) gives mean edge norm squared O(k^(alpha-d)+k log(k)/k^d + k^(2-2alpha)) ->0. Taking alpha=(d+2)/3 even gives O(k^(-2(d-1)/3)) (the log term is lower order since d>1). The complementary mean kinetic norm lies in the junction masses. This is a global statement, not a claim that any particular node has strong visibility. A finite-energy drive and a finite apparatus may sample only part of the spectral window; no root residue or damping inference.
+
+Physical prediction: hold wave speed, geometry and total limiting added mass fixed, vary scaling of junction inertia relative to wL by changing the junction design. If measured material loading follows beta<1 rather than beta>=1, the intermediate asymptotic should change from k log k to a power k^(2/(1+beta)), and mode-shape measurements should show increased mass-normalized motion in junctions rather than strings. For fixed finite depth the ultimate large-k law is ordinary linear Weyl plus finite junction DOFs, so require increasing depth and compare a common converged window. For a finite total but arbitrarily small junction inertia with beta<1, crossover may be well beyond attainable frequencies; this is an asymptotic singular perturbation, not instantaneous destruction. A test must measure node and line masses independently; no fitted arithmetic constants.
+
+### Executed local numerical receipt
+
+Executed /tmp/sc11.py with OPENBLAS_NUM_THREADS=1 python, NumPy and SciPy, exit 0; second run corrected random control to a levelwise shuffle preserving total mass but not restricting each sibling pair to one high/one low mass. Such sibling-only shuffles in the first run were isomorphic and are not evidence of independent randomness. Below is equivalent to the executed second-run code (compact output formatting only). Mesh-free inertia counts from edge Dirichlet modes plus signed vertex Schur pivots of (A-k^2) form divided by k. At node j set z=d-k*m_j, pivot p=z+w cot(kL), parent contribution w*(cot(kL)*z-w)/p. For negative resolvent use z=d+k*m_j, coth and plus sign in numerator; positive pivot. Vertex inverse covariance uses ratio w*csch/p and diagonal recurrence as SC10. Atom trace contribution m_j C_j/k; continuous trace uses SC10's harmonic interpolation plus edge Dirichlet resolvent. Ratio is a RESOLVENT-WEIGHTED mean over finite model modes, not the hard-cutoff mean in the theorem. Rounding safeguards for real poles, no interval arithmetic; very short edges can suffer cancellation in hyperbolic trace formulas. FEM is an independent finite-dimensional approximation comparison, not a proof of exact frequencies. Code:
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from math import pi, log, floor
+
+def tree(D,a,q,beta,M,seed=0):
+    L=[np.array([1.])]; w=[np.array([1.])]; m=[np.array([0.])]
+    R=q*(a**beta+(1-a)**beta)
+    assert R<1
+    c=M*(1-R)/R
+    rng=np.random.default_rng(seed)
+    for j in range(1,D+1):
+        L.append((L[-1][:,None]*[a,1-a]).ravel()); w.append(np.full(2**j,q**j))
+        z=c*w[-1]*L[-1]**beta
+        if seed:
+            assert a==.5
+            factors=np.repeat([.5,1.5],2**(j-1)); rng.shuffle(factors); z=z*factors
+        m.append(z)
+    return L,w,m,R
+
+def count(t,k,D,rootmass=0.):
+    L,w,m,R=t;d=np.zeros(2**D); v=0
+    for j in range(D,0,-1):
+        x=k*L[j]; s=np.sin(x); assert np.min(abs(s))>1e-12
+        c=np.cos(x)/s; v+=int(np.floor(x/pi).sum())
+        if j==D: out=w[j]*c
+        else:
+            z=d-k*m[j]; p=z+w[j]*c
+            assert np.min(abs(p)/(1+abs(z)+abs(w[j]*c)))>1e-14
+            v+=int((p<0).sum());out=w[j]*(c*z-w[j])/p
+        d=out.reshape(-1,2).sum(axis=1)
+    p=d[0]-k*rootmass;assert abs(p)>1e-12
+    return v+int(p<0)
+
+def resolvent_fraction(t,k,D):
+    L,w,m,_=t;d=np.zeros(2**D);piv={};rat={}
+    for j in range(D,0,-1):
+        x=k*L[j]; c=1/np.tanh(x); e=2*np.exp(-x)/(-np.expm1(-2*x))
+        if j==D:out=w[j]*c
+        else:
+            z=d+k*m[j];p=z+w[j]*c;piv[j]=p;rat[j]=w[j]*e/p
+            out=w[j]*(c*z+w[j])/p
+        d=out.reshape(-1,2).sum(axis=1)
+    C=1/d; atom=0.; edge=0.
+    for j in range(1,D+1):
+        x=k*L[j]; c=1/np.tanh(x);e=2*np.exp(-x)/(-np.expm1(-2*x));parent=np.repeat(C,2)
+        if j<D:
+            cov=rat[j]*parent; C=1/piv[j]+rat[j]**2*parent;atom+=(m[j]*C).sum()/k
+        else:cov=np.zeros_like(parent);C=np.zeros_like(parent)
+        I=(c-x*e*e)/(2*k); X=(x*c-1)*e/(2*k)
+        edge+=((x*c-1)/(2*k*k)+w[j]/k*(I*(C+parent)+2*X*cov)).sum()
+    assert atom>=0 and edge>0
+    return atom/(atom+edge)
+
+def fem(t,D,nsub):
+    L,w,m,_=t;nvert=2**D-1; N=nvert+(2**(D+1)-2)*(nsub-1)
+    K=np.zeros((N,N));B=np.zeros_like(K);idx=nvert
+    for j in range(1,D+1):
+        for i,l in enumerate(L[j]):
+            node=2**j+i-1;parent=(node-1)//2; ww=w[j][i]
+            ids=[parent]+list(range(idx,idx+nsub-1))+[node if j<D else -1];idx+=nsub-1
+            for x,y in zip(ids[:-1],ids[1:]):
+                h=l/nsub
+                for s,u in enumerate([x,y]):
+                    for z,v in enumerate([x,y]):
+                        if u>=0 and v>=0:
+                            K[u,v]+=ww/h*(1 if s==z else -1);B[u,v]+=ww*h/6*(2 if s==z else 1)
+            if j<D:B[node,node]+=m[j][i]
+    return np.sqrt(eigh(K,B,eigvals_only=True))
+
+checks=0
+for a in [.5,.3819660112501051,.35]:
+    for k in [1.7,5.3,11.1,29.4,71.7]:
+        t=tree(1,a,.7,1,0)
+        assert count(t,k,1)==floor(k/pi);checks+=1
+for mass in [.1,1,10]:
+    t=tree(1,.5,.7,1,0)
+    for k in [1.7,5.3,11.1,29.4,71.7]:
+        x=k/2; n=floor(x/pi);r=x-n*pi
+        expected=2*n+int(r>=pi/2 or 2*.7/np.tan(r)<k*mass)
+        assert count(t,k,1,mass)==expected;checks+=1
+femchecks=0
+for a,q,beta in [(.5,.6,.4),(.3819660112501051,.7,.6),(.35,.7,1)]:
+    t=tree(3,a,q,beta,2)
+    eig=fem(t,3,24)
+    for k in [3.1,7.3,12.7,19.1]:
+        assert count(t,k,3)==int((eig<k).sum());femchecks+=1
+print('reference checks',checks,'FEM count checks',femchecks)
+ks=np.array([70.4,140.8,281.6,563.2,1126.4,2252.8,4505.6,9011.2])
+for name,a,q,beta,M,seed in [
+ ('zero',.5,.6,1,0,0),('local',.5,.6,1,2,0),
+ ('fast',.5,.6,1.3,2,0),('slow',.5,.6,.4,2,0),
+ ('slow_tiny',.5,.6,.4,.02,0),('slow_random1',.5,.6,.4,2,991),
+ ('slow_random2',.5,.6,.4,2,7823),('golden_local',.3819660112501051,.7,1,2,0),
+ ('golden_slow',.3819660112501051,.7,.6,2,0),('nongolden_slow',.35,.7,.6,2,0)]:
+    D=19;t=tree(D,a,q,beta,M,seed);L,w,m,R=t
+    actual=sum(z.sum() for z in m[1:D]);assert abs(actual-M*(1-R**(D-1)))<1e-10
+    n=np.array([count(t,k,D) for k in ks]);s=np.array([count(t,k,D-2) for k in ks]);assert np.all(n>=s)
+    hats=[]
+    for k in ks:
+        best=0
+        for j in range(1,D):
+            stiffness=w[j]/L[j]+(w[j+1]/L[j+1]).reshape(-1,2).sum(axis=1)
+            best=max(best,int((stiffness<k*k*m[j]).sum()))
+        hats.append(best)
+    assert np.all(n>=hats)
+    frac=[round(float(resolvent_fraction(t,k,D)),5) for k in ks[::2]]
+    print(name,'atom_resolvent_fraction',frac,'R',round(R,6),'mass',round(actual,6),
+          'counts',n.tolist(),'depthdelta',(n-s).tolist(),'hatlower',hats,
+          'last doubling exponent',round(log(n[-1]/n[-2],2),5))
+~~~
+
+Actual second execution, 30 analytical reference checks (15 fixed-line, 15 midpoint point mass), 12 independent finite element count comparisons, 10 model configurations x 8 frequencies x 2 depths (plus four resolvent trace ratios per configuration), all assertions succeeded. Columns: R; actual interior junction mass D19; N(D19); N(D19)-N(D17); hat lower bounds; atom resolvent fractions at k=70.4,281.6,1126.4,4505.6. Exact numerical values from output, formatted:
+
+~~~text
+zero 0.6 0
+N [118,281,651,1480,3318,7354,16142,35152]
+delta [0,0,0,0,0,0,0,4] hats [0,0,0,0,0,0,0,0]
+atom [0,0,0,0]
+local 0.6 1.999797
+N [168,382,855,1889,4136,8991,19416,41702]
+delta [0,0,0,0,0,0,0,0] hats [32,64,128,256,512,1024,2048,4096]
+atom [0.33791,0.27937,0.23635,0.20307]
+fast 0.487351 1.999995
+N [136,318,727,1633,3624,7967,17368,37094]
+delta [0,0,0,0,0,0,0,0] hats [32,32,64,128,256,512,1024,2048]
+atom [0.22393,0.14785,0.09811,0.06562]
+slow 0.90943 1.63786
+N [200,574,1495,3169,8744,22303,46040,160486]
+delta [0,0,0,0,0,0,0,65536] hats [32,128,256,1024,2048,4096,16384,32768]
+atom [0.59908,0.67406,0.73131,0.75575]
+slow_tiny 0.90943 0.016379
+N [118,281,653,1485,3335,7390,16792,36966]
+delta [0,0,0,0,0,0,0,0] hats [2,4,8,32,64,256,512,2048]
+atom [0.01941,0.0335,0.0576,0.09433]
+slow_random1 0.90943 1.63786
+N [199,534,1339,3475,8711,21375,56661,129855]
+delta [0,0,0,5,150,210,2468,14489] hats [32,64,256,512,1024,4096,8192,32768]
+atom [0.59037,0.66611,0.72415,0.74806]
+slow_random2 0.90943 1.63786
+N [200,530,1330,3477,8707,21451,56672,129930]
+delta [0,0,0,3,140,218,2481,14466] hats [32,64,256,512,1024,4096,8192,32768]
+atom [0.59031,0.66609,0.72415,0.74806]
+golden_local 0.7 1.996743
+N [168,337,839,1783,3759,8847,17600,42538]
+delta [0,0,0,0,0,0,0,138] hats [16,26,64,99,256,386,638,1586]
+atom [0.25282,0.20599,0.172,0.14576]
+golden_slow 0.91738 1.576442
+N [163,334,894,2160,4369,10444,25351,59516]
+delta [0,0,0,0,0,0,138,4115] hats [16,26,64,163,386,1024,1586,4096]
+atom [0.30601,0.3386,0.37183,0.39402]
+nongolden_slow 0.913417 1.608194
+N [160,383,888,2078,4916,10968,25295,56942]
+delta [0,0,0,0,0,3,733,2277] hats [16,29,64,163,386,794,1586,4096]
+atom [0.30804,0.339,0.3689,0.38365]
+~~~
+
+Interpretation: M=2 matches LIMITING total added masses, not finite D19 masses; slower loading leaves more mass beyond the truncation. Random controls match finite masses exactly at each level in balanced geometry. At k=4505.6, balanced local loading count 19,416, slow 46,040, zero 16,142, each count identical at D17/D19 for this sample. Weighted atom fractions 0.20307 vs 0.75575 are model diagnostics, not observed experimental participation. The slow balanced model has d=10/7; last numerical doubling ratio cannot estimate it reliably because of degeneracy and finite-depth sensitivity (e.g. 65,536 extra modes at D19 relative D17 at k=9011.2). The two randomized controls are descriptive, not a statistical confidence interval. Tiny loading illustrates crossover delay rather than a contradiction. Non-golden examples behave similarly. No primes or zeta entered the model, no empirically fitted constants, no CI or lab test. Status: exact model-internal derivation, independent audit pending; physical identification OPEN. This is a scoped robustness falsification, not evidence for or against every possible RH-as-physics mechanism, and no literature novelty claim. No routine user notification requested.
+
+RESUME HERE: independently quantify the finite-depth crossover as a function of calibrated junction-to-edge mass ratio, and determine whether a physically realizable bounded fabrication hierarchy leaves a measurable logarithmic regime at all (compare beta=1 and beta<1 with equal finite mass, same geometry and depth). Do not duplicate certification root response. Manager may audit SC11 cut form, node mass localization estimate and random control. Previous research unchanged.
