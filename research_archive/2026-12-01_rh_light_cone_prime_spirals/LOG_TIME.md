@@ -1631,3 +1631,181 @@ it only upon presentation of an explicit positive-energy action with a
 nonstandard Ward identity that both permits the scale-selective log operator
 and forbids differential linear propagation.  Otherwise move to an
 independently generated wave mechanism with its own conserved observable.
+
+## L18. A conservative cusp clock generates logarithmic waits and a universal rate-burst threshold
+
+After retiring the stipulated L14 dispersion, the next question was whether
+two genuinely local relativistic fields can generate logarithmic clock
+behavior autonomously.  A warped nonlinear sigma model does so, but its
+critical moment is geometric and not the RH half threshold.
+
+### Positive local action and conserved observables
+
+Let \(\phi\) be a radial field and \(\theta\) a periodic clock field with
+target-space metric
+\[
+ds_{\rm target}^2=d\phi^2+F(\phi)^2d\theta^2,
+\qquad F(0)=1,\quad F(\phi)\downarrow0\text{ as }\phi\to+\infty.
+\tag{L85}
+\]
+The local Lorentzian action is
+\[
+S=\frac12\int dt\,dx\,
+\left[(\partial_t\phi)^2-(\partial_x\phi)^2
++F(\phi)^2\big((\partial_t\theta)^2-(\partial_x\theta)^2\big)\right].
+\tag{L86}
+\]
+It has positive energy density
+\[
+\mathcal E=\frac12\left[\phi_t^2+\phi_x^2
++F^2(\theta_t^2+\theta_x^2)\right],
+\tag{L87}
+\]
+conserved stress-energy, unit characteristic speed, and the shift current
+\(j^\mu=F^2\partial^\mu\theta\).  No forcing, logarithmic Hamiltonian, prime
+label, or prescribed frequency appears.
+
+The homogeneous sector is an exact autonomous solution sector.  Start at
+\(\phi=0\) with fixed field-space speed \(a>0\) and direction
+\(\alpha\in(-\pi/2,\pi/2)\):
+\[
+\dot\phi(0)=a\cos\alpha,
+\qquad \dot\theta(0)=a\sin\alpha.
+\tag{L88}
+\]
+Every member of this microcanonical directional ensemble has energy
+\(a^2/2\).  The conserved clock charge and radial energy equation are
+\[
+J=F^2\dot\theta=a\sin\alpha,
+\qquad
+\dot\phi^2+\frac{J^2}{F^2}=a^2.
+\tag{L89}
+\]
+
+For every nonradial trajectory, the shrinking clock circle produces a
+centrifugal turn at \(F(\phi_*)=|\sin\alpha|\).  At that turn,
+\[
+\boxed{\max_t|\dot\theta|
+=\frac{|J|}{F(\phi_*)^2}
+=\frac{a}{|\sin\alpha|}.}
+\tag{L90}
+\]
+This result is independent of the detailed throat profile \(F\).  Large
+coordinate clock rates cost finite energy because the physical kinetic term
+is \(F^2\dot\theta^2/2\); a rate burst is not an energy divergence.
+
+### Exact ensemble tail and moment threshold
+
+For a uniform initial direction \(\alpha\), write
+\(R=\max|\dot\theta|\).  Equation (L90) gives, for \(r\ge a\),
+\[
+\Pr(R>r)=\frac2\pi\arcsin\frac ar
+=\frac{2a}{\pi r}+O(r^{-3}).
+\tag{L91}
+\]
+Hence
+\[
+\mathbb E[R^p]
+=\frac{a^p}{\sqrt\pi}
+\frac{\Gamma((1-p)/2)}{\Gamma(1-p/2)}
+\quad(0\le p<1),
+\qquad
+\mathbb E[R^p]=\infty\quad(p\ge1).
+\tag{L92}
+\]
+At \(p=1\) the divergence is logarithmic; above it the cutoff divergence is
+algebraic.  The critical moment \(p=1\) is a consequence of one conserved
+angular charge and one uniformly sampled direction.  It is not
+\(\sigma=1/2\), not a prime-energy transition, and not evidence for RH.
+
+### Exponential, power-law, random and flat controls
+
+For the constant-negative-curvature cusp
+\(F(\phi)=e^{-\kappa\phi}\), the turning distance and time are
+\[
+\phi_* =\kappa^{-1}\log\frac1{|\sin\alpha|},
+\qquad
+t_* =\frac1{a\kappa}\operatorname{arcosh}
+\frac1{|\sin\alpha|}.
+\tag{L93}
+\]
+Thus the independently conserved geometry produces a logarithmic waiting
+time.  It does not produce logarithmic energy levels.
+
+For the power throat \(F=(1+\phi)^{-q}\), both turning distance and time grow
+as \(|\sin\alpha|^{-1/q}\), while the same Pareto rate tail (L91) remains.
+A bounded random modulation of \(\log F=-\phi\) retains the leading
+logarithmic waiting coefficient.  The flat control \(F=1\) has no throat, no
+turning burst, and \(|\dot\theta|\le a\).  Therefore the rate threshold is a
+robust cusp-geodesic effect, whereas logarithmic waiting specifically
+diagnoses an exponential cusp.
+
+### Executed certificate and failed route
+
+The reproducible certificate is `log_time_relational_clock.py`.  It was
+executed locally on 2 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_relational_clock.py
+    exit 0
+
+It used one million deterministic midpoint directions, seed 20261202 only
+for six bounded random monotone-cusp controls, and no fitted values.  At
+thresholds \(r=10,100,1000,10000\), the measured products
+\(r\Pr(R>r)\) were 0.63769, 0.63660, 0.63700, and 0.64000, converging to
+\(2/\pi=0.63661977\ldots\).  The cutoff \(p=1\) moment grew with slope
+0.6366197723745701 against \(\log(1/\epsilon)\), compared with exact
+\(2/\pi\).  The \(p=1.5\) log-log slope was 0.50052288, compared with 0.5.
+Midpoint convergence becomes deliberately slow near \(p=1\), as the exact
+heavy tail predicts.
+
+For \(F=e^{-\phi}\), the numerical turning time agreed with
+\(\operatorname{arcosh}(1/|\sin\alpha|)\) to
+\(5.12\times10^{-13}\), and its fitted logarithmic slope was
+1.00000000003.  Power throats \(q=1,2,3\) produced fitted time exponents
+1.0000030, 0.5006660, and 0.3371427, approaching the predicted
+\(1,1/2,1/3\).  Six random monotone exponential throats gave log-waiting
+slopes from 0.97666 to 1.01327.  The flat target remained bounded at rate 1.
+
+The first implementation directly integrated the singular truncated
+\(p=1.5\) moment down to \(\epsilon=10^{-7}\); adaptive quadrature warned of
+apparent divergence and returned invalid values.  The executed certificate
+replaced it with the explicit logarithmic coordinate
+\(\alpha=\epsilon e^u\), which regularizes the cutoff integral and recovered
+the exact exponent.  The failed route is retained here to distinguish a
+numerical singularity from the proved cutoff law.
+
+### Falsifiable physical prediction and limitations
+
+If a physical two-field system realizes (L86) with a monotone shrinking
+clock circle, prepare equal-energy homogeneous trajectories with uniformly
+random field-space direction.  Measure the largest phase rate and turning
+time.  The former must have the profile-independent survival law (L91); an
+exponential cusp additionally gives the logarithmic wait (L93), while a
+power throat changes that wait to a power without changing the rate tail.
+The simultaneous rate and time measurements discriminate geometry from a
+generic fitted log clock.
+
+This is a classical homogeneous-sector prediction.  No material realization,
+spatial stability analysis, quantization, finite-temperature invariant
+ensemble, damping model, laboratory result, zeta spectrum, golden selection,
+or RH implication is established.  Uniform direction is a stated
+microcanonical preparation, not a derived cosmological or thermal measure;
+changing its density near the radial direction changes the moment threshold.
+
+## Updated result and remaining obstruction
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (relational-clock
+theorem):** a positive local two-field theory can autonomously generate
+logarithmic waiting and unbounded finite-energy clock-rate bursts.  The exact
+burst threshold is generic cusp geometry and therefore fails as an
+arithmetic discriminator by itself.
+
+**Result:** this supplies a conservative physical origin for a logarithmic
+relational time without stipulating a log spectrum, while simultaneously
+showing that its critical moment is preparation-dependent and non-prime.
+
+**RESUME HERE:** test spatial perturbations of the cusp-clock homogeneous
+sector and derive whether the Pareto burst law survives finite wavelength,
+positive energy transport and weak damping.  Do not compare with zeta modes
+unless an independently generated discrete spectral observable first
+appears.
