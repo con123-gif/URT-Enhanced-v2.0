@@ -1496,3 +1496,138 @@ common-metric action yields a Ward identity protecting the common linear
 velocity while deriving the asymmetric log operator.  Otherwise retain L14
 solely as a fine-tuned effective resonance and move to an independently
 generated physical mechanism.
+
+## L17. Standard topological and common-light-cone protections do not rescue L14
+
+L16 excluded ordinary internal symmetry as the protection mechanism for the
+equal chiral velocities in L14.  The two remaining conventional candidates
+were topology and a common spacetime light cone.  Each has a sharp conflict
+with the required dynamics.
+
+### Abelian topological edge: the invariant data do not contain the velocity matrix
+
+The general quadratic action for two Abelian chiral edge fields is
+\[
+S_{\rm edge}=\frac1{4\pi}\int dt\,dx\,
+\left(K_{IJ}\partial_t\phi_I\partial_x\phi_J
+-V_{IJ}\partial_x\phi_I\partial_x\phi_J\right),
+\tag{L80}
+\]
+where the integral matrix \(K\) and charge vector \(t\) specify the
+topological data, while \(V=V^T>0\) is a constitutive edge matrix.  For a
+co-propagating pair take \(K=I_2\).  The quantized Hall coefficient and net
+chirality are
+\[
+\sigma_H\ \propto\ t^TK^{-1}t,
+\qquad c_-=\operatorname{signature}K,
+\tag{L81}
+\]
+but the propagation velocities are the eigenvalues of \(K^{-1}V=V\).
+Keeping \(K\) and \(t\) fixed therefore leaves every positive symmetric
+\(V\) topologically allowed.  In particular, topology permits both a
+differential diagonal velocity and off-diagonal mixing.  It fixes the number
+and chirality of edge modes, not their equal speeds.
+
+Adding a sector-selective spatial kernel to one edge does not change \(K\) or
+\(t\), so it cannot convert (L81) into a constraint on \(V\).  This is an
+exact obstruction within the standard Abelian edge theory, independent of
+how the logarithmic kernel is generated.
+
+### Common Lorentzian light cone: an additive logarithm is not a mass shell
+
+An exact common metric can protect a universal right-moving massless cone
+when the on-shell energy obeys boost homogeneity.  A boost rescales a
+right-moving null momentum by a positive factor \(\lambda\), so invariance of
+the dispersion graph requires
+\[
+E(\lambda k)=\lambda E(k),\qquad k>0.
+\tag{L82}
+\]
+The continuous solutions are homogeneous of degree one; in one branch this
+gives \(E(k)=v k\).  The L14 form
+\[
+E_A(k)=v k+\nu\log(k/\mu)
+\tag{L83}
+\]
+has scaling defect
+\[
+E_A(\lambda k)-\lambda E_A(k)
+=\nu\left[(1-\lambda)\log(k/\mu)+\log\lambda\right].
+\tag{L84}
+\]
+Even an arbitrary momentum-independent energy offset cannot remove the
+\((1-\lambda)\log k\) term.  Thus exact Lorentz/common-null-cone symmetry
+protects the linear dispersion only by forbidding the additive logarithmic
+mass shell.  If a preferred frame or nonlocal spatial constitutive law is
+introduced to allow (L83), that boost protection is broken and a
+sector-dependent linear counterterm is again symmetry allowed, as in L16.
+
+This does not prove that every possible dynamical-metric or topological model
+fails.  It excludes the two standard realizations: Abelian \(K\)-matrix edge
+topology and exact Lorentzian common-cone protection.  A remaining proposal
+would need an explicit nonstandard Ward identity which permits (L83) while
+forbidding the same-sector \(k\) counterterm.
+
+### Executed fixed-topology and boost controls
+
+The reproducible certificate is `log_time_topological_metric_no_go.py`.  It
+was executed locally on 2 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_topological_metric_no_go.py
+    exit 0
+
+The topology control fixed \(K=I_2\), \(t=(1,1)\), hence
+\(t^TK^{-1}t=2\) and \(\operatorname{signature}K=2\), throughout 10,000
+positive velocity-matrix perturbations.  The Gaussian constitutive scale
+\(10^{-4}\) is an illustrative control matched to L15, not a fitted physical
+constant.  Mean eigenvelocity splitting was
+\(2.5017592\times10^{-4}\), with standard deviation
+\(1.3013866\times10^{-4}\); only 0.0013 of samples lay below the L15
+\(N=256\) tolerance \(1.2133417\times10^{-5}\).  The two topological
+invariants remained exactly unchanged because they do not depend on \(V\).
+
+The metric control used dimensionless \(v=\nu=\mu=1\) solely to normalize
+the exact scaling comparison, over
+\(k\in[e^{-6},e^6]\).  The linear dispersion had zero numerical defect for
+\(\lambda=1/2,2\).  For the additive-log dispersion, regression of (L84)
+against \(\log k\) returned slopes \(0.4999999999999996\) and
+\(-0.9999999999999998\), respectively, matching the exact
+\(1-\lambda\).  After removing the best constant offset, RMS defects were
+1.7363755 and 3.4727511.  The numerical controls illustrate the two exact
+statements; neither no-go depends on sampling or regression.
+
+### Falsifiable physical consequence and limitations
+
+For an Abelian topological edge realization, a topology-preserving boundary
+or electrostatic perturbation should change differential time of flight while
+the quantized Hall response and net chiral mode count remain fixed.  Observed
+velocity equality persisting under all such perturbations would require an
+additional non-topological symmetry.  Conversely, a system with an exact
+Lorentzian common light cone cannot show (L83): measuring additive
+\(\log k\) dispersion would diagnose a preferred frame or broken boost
+symmetry, after which the common-cone speed lock needs a separate protection
+mechanism.
+
+No laboratory edge, material, radiative loop calculation, zeta-zero mode,
+critical-line law, golden mode, or RH result is supplied.  Non-Abelian or
+nonlocal topological constraints and a specifically derived mixed
+spacetime/internal Ward identity are outside the theorem.  They cannot be
+invoked as protection without an explicit action and counterterm audit.
+
+## Updated result and remaining obstruction
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (standard-protection
+no-go):** L14's equal velocities are protected by neither conventional
+internal symmetry (L16), standard Abelian edge topology, nor an exact common
+Lorentzian light cone compatible with the asymmetric additive log term.
+
+**Result:** within these standard physical protection classes, L14 must be
+retained only as an exact fine-tuned effective resonance and retired as a
+candidate fundamental law.  Its algebraic factor-channel theorem is not
+discarded.
+
+**RESUME HERE:** do not run further L14 parameter or log-grid sweeps.  Reopen
+it only upon presentation of an explicit positive-energy action with a
+nonstandard Ward identity that both permits the scale-selective log operator
+and forbids differential linear propagation.  Otherwise move to an
+independently generated wave mechanism with its own conserved observable.
