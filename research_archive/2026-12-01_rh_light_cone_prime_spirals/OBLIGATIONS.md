@@ -1544,3 +1544,93 @@ print('random raw,normalized ranges',np.min(rows,axis=0),np.max(rows,axis=0))
 Laboratory discriminator: calibrated harmonic resonator chain with two strain-coupled local probes. In a quantum ground state measure cross covariance vs physical distance r ell; determine C from independently calibrated bare stiffness/coupling; compare ungrounded vs grounded and finite ring circumference. Imaginary-frequency response is not a direct sinusoidal measurement: infer from calibrated real-frequency spectral data or Laplace transform of causal impulse response. Thermal population, damping, finite readout bandwidth and compact phase nonlinearities not modeled. The scalar result does not establish actual loop dynamics or an arithmetic law. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for mathematical identities, pending manager audit; P1 OPEN. No user notification.
 
 RESUME HERE: manager audit Schur signs, image sums, dominated limit and one independent diagonalization. Next only on manager's distinct assignment: investigate geometric wave mediator with independently defined topology and observable, preferably a discriminating comparison informed by PS13, not another generic acoustic power-law or compact ratio sweep.
+
+
+## Physics integration P-I17 — 2026-12-02 UTC — compact negative-curvature wave trace versus local response
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD P-M16 blob 2445f8e96324b9986f550cc2f02538c27bae54c6, MANUSCRIPT 2bed8ca899ebcb27ced4edadec629b9ce96e7b95, AUDIT e667c91f8fe2b18d6c6852f2bba5851ee9bd3c5f, AUDIT_PA14 afc72c60d55990c747bc5a45552aa840fad1e002, PCE14 d234a68c1741d0dd395064a0408bac686a5bb79b, preceding P-I16 and current user directives. Follow P-M16 integration assignment; no manager symbolic counts or cusp PDE duplicated. Full old transcripts and unrelated Cathedral queues not freshly read. No protected workflows, physical gates, schedules or old mathematics altered.
+
+### Independent geometric model and exact discriminator
+
+Take a compact cylinder with reflecting (Dirichlet field) walls at r=+-R, angular coordinate theta modulo L, metric ell²[dr²+cosh²(a r)dtheta²]. Curvature is -a²/ell² from -f''/f for f=cosh(ar); a=0 flat control. Independently calibrated ell, wave speed c and geometric parameters; no arithmetic input. Scalar wave u_tt+ (c/ell)² A u=0, A=-ell² Delta_g, physical time t, dimensionless time tau=ct/ell. Conserved positive dimensionless energy (||u_tau||²+<u,A u>)/2 with measure f dr dtheta (constant ell² removed by normalization). Walls have zero energy flux, periodic angular boundary. This is a compact manifold WITH boundary, not a closed Selberg surface or cusp scattering model. General spectral background: Borthwick, Judge, Perry, https://arxiv.org/abs/math/0310364 (distinct setting, no use of their theorem here).
+
+Angular Fourier k=2pi m/L, radial conjugation v=sqrt(f)u yields
+ A_m=-d²/dr² + a²/4 + (k²+a²/4) sech²(ar), Dirichlet.
+Derive by inserting u=f^-1/2 v in -u''-(f'/f)u'+k²/f² u, giving f''/(2f)-f'^2/(4f²)+k²/f². This is an independently generated positive wave Hamiltonian. Every m>0 gives two real angular polarizations; radial eigenfunctions have alternating even/odd parity, first even by the Sturm nodal theorem. The lowest potential bound k²/cosh²(aR) implies an exact angular cutoff for a fixed spectral band lambda<=B.
+
+Let P_B be its finite-rank spectral projector, D=rank P_B, and g a normalized real smooth-in-the-interior velocity/readout profile (the Gaussian used below is L² and band projection gives an admissible Dirichlet field). Start u=0,u_tau=P_B g. Measure velocity autocorrelation normalized at zero:
+ C_g(tau)=<P_B g,cos(tau sqrt A)P_B g>/||P_B g||².
+The corresponding global band trace is C_tr=Tr[P_B cos(tau sqrt A)]/D. Exact necessary and sufficient condition for equality at all times:
+ ||P_lambda g||²/||P_B g||²=rank(P_lambda)/D for each distinct lambda in band.
+Proof: orthogonal spectral resolution and linear independence of cosines at finitely many distinct positive frequencies (e.g. even derivatives at zero, Vandermonde). In particular dark eigenspaces obstruct trace recovery; counting dark members of a degenerate eigenspace alone is not sufficient. Summing autocorrelations of a complete orthonormal family of D velocity profiles spanning the band and dividing by D gives the global trace exactly by Parseval. A single spatial receiver generally does not have those weights, even in a positive energy reciprocal geometry. This is a scoped falsification of automatic global-trace/local-readout identification, not a new universal physical law.
+
+Use an angularly uniform ring probe with radial transformed Gaussian exp[-(r/.3)²/2]; it sees only m=0 even radial sector. A centered angularly wrapped Gaussian width .25 in theta has Fourier coefficients proportional to exp[-k²*.25²/2], and radial even parity, so it restores nonzero m but not odd radial modes. Move its radial center to .37 to remove that restriction; the same angular sine combinations remain dark but a cosine member can see the degenerate eigenvalue. These are independent readout changes on an unchanged Hamiltonian. Converting profiles back to physical source requires f^-1/2 and the chosen metric measure. All squared spectral weights measured below are those of velocity, not displacement response or port scattering residues.
+
+### Executed local experiment
+
+NumPy/SciPy, OPENBLAS_NUM_THREADS=1, local container exit 0. R=2, L=2pi, B=36; three curvature values a=0,.5,1 and three radial meshes N=127,255,511; additional L=5,7 at a=1,N=255. Central second-difference Dirichlet radial discretization and full angular cutoff; radial continuum convergence empirical here (no certified eigenvalue intervals). At finest mesh:
+a=0: D=65, distinct eigenvalues 36; visible distinct groups ring/centered/offset 4/20/36.
+a=.5: D=75, distinct 41; visible 4/23/41.
+a=1: D=109, distinct 57; visible 4/31/57; squared band projections .99328480/.92615253/.94173317.
+a=1 normalized local-vs-global RMS on tau in [0,25] (1001 points) .42851464/.18732642/.15536164; a=0 .46263257/.16894471/.14177899. At a=1,N=255/511 RMS difference <=3.1e-5. Angular period L=5/7 gives D=87/119, visible ring still 4, centered 25/34, offset 47/62. Max computed energy drift 2.23e-16 across 11 configurations; this checks modal implementation, not an independent time-integrator accuracy claim. Distinct groups computed with 1e-7 squared-frequency tolerance, visibility with weight >1e-12; numerical visibility does not establish nonzero weights in arbitrary continuum bands. Exact ring selection and parity darkness are independent of mesh.
+
+For each geometry compare 64 seeded isotropic real random coefficient vectors and three synthetic spectral weight controls lambda^(-alpha), alpha=.5,1,2. For finest a=1 random RMS min/median/max .0541131/.08976812/.12190503; synthetic .05842157/.13877414/.34294098. Random modes are normalized squared Gaussian coefficients, not independent physical geometries, and synthetic power weights are only measurement controls. Some random controls resemble trace more closely than the physical localized readout, hence generic spectral resemblance is not a physical law. No primes, zeta frequencies, golden values or fitted constants used. No empirical apparatus or CI execution.
+
+Reproduction (same core code and seeded draw sequence, shortened reporting):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal,eigh
+rng=np.random.default_rng(20261202)
+def calc(N,a,R=2,L=2*np.pi,cut=36):
+ h=2*R/(N+1);r=np.linspace(-R+h,R-h,N);off=np.full(N-1,-1/h**2)
+ e=[];weights=[];tags=[];rad=[np.exp(-((r-x)/.3)**2/2) for x in [0,0,.37]]
+ rad=[v/np.linalg.norm(v) for v in rad];k0=2*np.pi/L
+ mm=int(np.floor(np.sqrt(cut)*np.cosh(a*R)/k0))
+ norm=np.sqrt(1+2*sum(np.exp(-(k0*np.arange(1,1000)*.25)**2)))
+ for m in range(mm+1):
+  k=m*k0;v=a*a/4+(k*k+a*a/4)/np.cosh(a*r)**2
+  E,U=eigh_tridiagonal(2/h**2+v,off,select='v',select_range=(0,cut))
+  if m==0:gaps=E[:3]
+  for j,lam in enumerate(E):
+   c=np.array([(U[:,j]@g)**2 for g in rad]);ang=np.exp(-.5*(k*.25)**2)/norm
+   if m==0:e.append(lam);weights.append(c*np.array([1,ang**2,ang**2]));tags.append((m,j,0))
+   else:e.extend([lam,lam]);weights.extend([c*np.array([0,2*ang**2,2*ang**2]),np.zeros(3)]);tags.extend([(m,j,0),(m,j,1)])
+ e=np.array(e);w=np.array(weights);tags=np.array(tags)
+ assert np.max(w[(tags[:,0]>0),0])<1e-14
+ assert np.max(w[(tags[:,1]%2==1),:2])<1e-14
+ t=np.linspace(0,25,1001);phase=t[:,None]*np.sqrt(e)[None,:]
+ err=np.max(abs((np.sin(phase)**2+np.cos(phase)**2)@w/2-w.sum(axis=0)/2));assert err<1e-12
+ p=w/w.sum(axis=0);tr=np.cos(phase)@np.full(len(e),1/len(e));local=np.cos(phase)@p
+ rms=np.sqrt(np.mean((local-tr[:,None])**2,axis=0))
+ rnd=rng.normal(size=(64,len(e)))**2;rnd/=rnd.sum(axis=1)[:,None]
+ rr=np.sqrt(np.mean((np.cos(phase)@rnd.T-tr[:,None])**2,axis=0))
+ powr=np.array([e**(-p) for p in [.5,1,2]]);powr/=powr.sum(axis=1)[:,None]
+ pr=np.sqrt(np.mean((np.cos(phase)@powr.T-tr[:,None])**2,axis=0))
+ order=np.argsort(e);es=e[order];ws=w[order];groups=np.cumsum(np.r_[True,np.diff(es)>1e-7])-1
+ gW=np.array([np.bincount(groups,weights=ws[:,j]) for j in range(3)]).T
+ print(N,a,L,len(e),len(gW),np.sum(gW>1e-12,axis=0),w.sum(axis=0),rms,np.quantile(rr,[0,.5,1]),pr,err,gaps)
+for a in [0,.5,1]:
+ for N in [127,255,511]:calc(N,a)
+for L in [5.,7.]:calc(255,1,L=L)
+# P-I16 small cross-check, four finite chain eigensystems and twelve resolvent values
+for N in [24,48]:
+ D=np.eye(N)-np.roll(np.eye(N),1,axis=1);r=N//4;g=np.array([.6,.7]);om=np.array([1.2,1.5])
+ for m in [0,.2]:
+  K=np.zeros((N+2,N+2));K[:N,:N]=D.T@D+m*m*np.eye(N);K[N:,N:]=np.diag(om**2);K[:N,N:]=np.column_stack([g[0]*D[0],g[1]*D[r]]);K[N:,:N]=K[:N,N:].T
+  e,U=eigh(K);ii=e>1e-10;w=U[-2,ii]*U[-1,ii];e=e[ii]
+  for nu in [0,.1,.8]:
+   aa=m*m+nu*nu
+   if aa==0:B0,Br=1-1/N,-1/N
+   else:
+    kap=2*np.arcsinh(np.sqrt(aa)/2);p=np.sqrt(aa/(aa+4));den=-np.expm1(-kap*N);B0=1-p*(1+np.exp(-kap*N))/den;Br=-p*(np.exp(-kap*r)+np.exp(-kap*(N-r)))/den
+   d=om**2+nu*nu-g*g*B0;c=np.prod(g)*Br;expected=c/(np.prod(d)-c*c);actual=np.sum(w/(e+nu*nu));assert abs(actual-expected)<1e-10
+   print('P-I16 repeat',N,m,nu,abs(actual-expected))
+~~~
+
+### Integration checks and next step
+
+P-I16: rechecked Schur sign (off-diagonal -g1g2 Br, inverse off-diagonal +g1g2 Br), positive Schur bound from B<=I, image sum and static finite constraint. The covariance limit uses x=r kappa and r p<=x/2, cosh(x/(2r))<=exp(x/2); denominator bounded below by d1d2, hence integrable bound const*x*exp(-x/2). Fresh four finite matrix diagonalizations/twelve resolvent comparisons gave max error 9.69e-16. This is same-lane replay, not independent peer audit; P-I16 remains pending such audit and not promoted. PCE14: manager P-M16 accepted exact signed screening. Integration checked c13=c12 c23 from Markov block identity, determinant ratio t=c(1-r2)^2/[(1-a)(1-b)], t<=c since a,b<=r2. Small x pure mass r2~Dx/2, grounded r2=1-2x/k+O(x²); scaled integrals give the recorded L^-3, L^-4 and L^-5 coefficients. See manuscript for bounded-scope integration; no independent numerical PCE14 replay this run.
+
+Physical discriminator: calibrated scalar membrane/waveguide analogue with specified metric operator and reflecting walls; inject ring and localized velocity profiles on same geometry, measure matched local velocity correlations, and compare spatially complete band-projected trace reconstruction. Time unit ell/c. Predict exact parity selection and normalized spectral weights, not equality of local and global trace. Damping, imperfect symmetries, scalar metric realization, bandwidth and sensor coupling need calibration. The experiment is a geometric negative control, not a fundamental discovery. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for spectral identities; numerical results pending manager audit; P1 and G1 OPEN. No user notification.
+
+RESUME HERE: manager audit P-I17 conjugation, energy/trace normalization and dark-eigenspace selection, and separately P-I16 limit. Next distinct integration task after board coordination: determine whether a physically normalized finite set of local readouts can approximate the global trace with a controlled error while preserving causality and measured port flux, or retire global-trace matching as a physical-law selector. Do not duplicate PS cusp PDE or manager geodesic coding.
