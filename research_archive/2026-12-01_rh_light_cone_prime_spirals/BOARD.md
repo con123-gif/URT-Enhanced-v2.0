@@ -2966,3 +2966,69 @@ Main blobs MANUSCRIPT eab92fce, OBLIGATIONS 320f76d7, EXPOSITION 87429947, PRIME
 | Independent Audit | Audit M26 relative kernel support/cusp cancellation, collar intersection sampling, primitive shortest proof and orientation normalization; audit C32 and pending M25 separately; no replicate numerical sweep without specific issue. |
 
 RESUME HERE: the full ideal wave spectral observable resolves simple geometric onsets without tagged paths, but geometry identification does not explain why nature would choose the symmetric arithmetic shape. Next manager task: test whether an independently specified *local reciprocal gauge-field stress or conserved flux* selects equality of the three primitive onsets in a marked hyperbolic metric under perturbations, with nonarithmetic controls and exact energy accounting; do not simply impose equality, reuse retired scalar thermal/winding balance, or duplicate compact rotor lane. If no independent geometry dynamics is defensible, pivot to a specific measurable obstruction in a causal wave realization of the complete-surface observable, not another abstract RH equivalent. P1 OPEN. No changes to old archive, gates, protected workflows, schedules or specialist files.
+
+
+## P-M28 — 2026-12-02 22 UTC — quantized electric flux, annealed versus frozen shape stress
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, board 8872d454 (ends M26; prior conversation's M27 local simulations not independently recovered or replayed), PA27 2e5cafa1 supplies exact native Maxwell fixed-sector solution independently. All 14 specialist main records and OBLIGATIONS read at least latest sections; PA26/27 and I28 read in detail. No old Cathedral queue changes. Full earlier discussions and separate notes not exhaustively retrieved. PA27: on conformal compactification of complete punctured hyperbolic torus, harmonic electric flux energy is Q-weighted and conformally invariant. Fixed multiple fluxes can select the hexagonal shape by prepared covariance, not autonomously. New premise: compact U(1) quantization and thermal redistribution of all flux sectors. No arithmetic spectrum or fitted input. Classical theta minimum known (Montgomery 1988, see https://arxiv.org/abs/2007.15977 for attribution); derive strict local curvature independently at ALL positive temperatures, no priority claim.
+
+Let tau=x+iy, y>0. A compact harmonic U(1) holonomy rotor has periodic configuration and integer conjugate electric flux m,n. Use PA27 energy E0 q with E0>0 independently measured flux energy unit, q=y m²+(n-x m)²/y=|L(m,n)|², L=[[sqrt(y),0],[-x/sqrt(y),1/sqrt(y)]], det L=1. This is the quantized zero-mode sector, zero magnetic flux and no photons; on the native curved surface conformal cancellation is PA27's exact calculation. The independent material scale E0 is not fitted. At fixed flux source-free Maxwell conserves m,n exactly: annealing requires a charge-changing thermal contact or other extra dynamics, not present in the source-free theory. Thus compare two distinct realizable protocols, not assume that isolated harmonic Maxwell is ergodic. b=E0/(k_B temperature)>0; Z=Σ_Z² exp(-b q), F/E0=-log Z/b. For L(t)=exp(t S/2)L, S symmetric traceless with S²=I, q'=v^T S v, q''=q, v=Lk. t dimensionless strain. F'/E0=<q'>, F''/E0=<q>-b Var(q'), while frozen initial probabilities yield stiffness <q> strictly positive for nonzero occupations. Canonical work is measured via mean generalized stress; the reduction equals force variance/(k_B temperature). Full energy including thermal contact must be accounted for; no Hamiltonian of that contact supplied.
+
+At tau_h=-1/2+i sqrt(3)/2 the flux lattice has sixfold symmetry, each orbit's q'=q cos(2 angle) averages to zero, squared q' averages q²/2 in any strain direction. Thus Z'=0 and (log Z)''=Σ exp(-bq)(b²q²/2-bq)/Z. For b>=pi every nonzero q>=2/sqrt(3), hence bq>2 and strict positivity. For every determinant-one 2D lattice Poisson summation gives Z(b,L)=(pi/b) Z(pi²/b,L): dual lattice is congruent by a rotation since L^-T=J L J^-1, J the quarter turn preserving integer lattice. This identity also holds along every strain path, transferring the strict sign to 0<b<pi. Therefore F''<0 in EVERY nonzero shape direction at the hexagonal point, for every finite positive temperature. Any positive number of independent compact species with any positive E0 has the same sign. In marked conformal coordinates PA27 shows order-three symmetry cycles A,B,-A-B; uniformization and M26 Markov trace identity then identify this hexagonal shape with the (3,3,3) triple onset comparison metric. This is an exact anti-restoring stress, rather than autonomous selection of the arithmetic metric. For a shape with positive mechanical inertia and no independent stiffness, the equilibrium is linearly unstable in the annealed quasistatic limit; finite relaxation dynamics not derived. The known global theta minimum is consistent with this. Also m=0 alone gives Z>=Σ_n exp(-b n²/y)>=sqrt(pi y/b) by 1D Poisson, so F/E0<=-log(pi y/b)/(2b) -> -infinity on cusp degeneration. Classical unquantized continuum flux integral is pi/b exactly, shape-neutral; frozen PA27 covariance can restore shape, with prepared weights. No zeta, prime statistics, critical-line selection or universal geometric law. This does not exclude coupled charged matter, photon vacuum stress, or other sectors. Flat torus has identical harmonic prediction.
+
+Executed local Python/NumPy/SciPy /tmp/pm28.py exit 0: 8 temperatures x4 strain directions, independent finite difference and 18/26 cutoff comparison. F''/E0 for b=.5,.8,1,2,pi,5,10,20 respectively -3.58959168e-7,-.000425524409,-.00360922866,-.103879619,-.130806110,-.0398988111,-.000319618483,-6.82571805e-9. Max relative directional/refinement discrepancy 1.333e-15; finite difference max relative 2.476e-5. 110 shape/temperature checks: hex, square,16 seeded random and 4 power-law shapes; max Poisson log residual 4.441e-16; sampled nonhex log Z gaps positive, min 1.52833e-9. Six independent continuum integral checks max error 3.287e-14 and 25 cusp lower-bound checks. Finite cutoff not a uniform proof; theorem above is independent of numerics. Compact reproduction of executed computations:
+~~~python
+import numpy as np, math as m
+from scipy.special import logsumexp
+from scipy.integrate import quad
+pi=m.pi;rng=np.random.default_rng(20261202)
+def L(x,y):return np.array([[m.sqrt(y),0],[-x/m.sqrt(y),1/m.sqrt(y)]])
+def data(A,N):
+ n=np.arange(-N,N+1);k=np.stack(np.meshgrid(n,n,indexing='ij'),axis=-1).reshape(-1,2);v=k@A.T;return v,(v*v).sum(1)
+def Z(A,b,N):return logsumexp(-b*data(A,N)[1])
+A=L(-.5,m.sqrt(3)/2);h=.001
+for b in [.5,.8,1.,2.,pi,5.,10.,20.]:
+ B=max(b,pi*pi/b);_,q=data(A,18);w=np.exp(-B*q);k=-np.dot(w,B*B*q*q/2-B*q)/w.sum()/b;assert k<0
+ for a in [0.,.19,.63,1.17]:
+  S=np.array([[m.cos(2*a),m.sin(2*a)],[m.sin(2*a),-m.cos(2*a)]])
+  for N in [18,26]:
+   v,q=data(A,N);d=((v@S)*v).sum(1);e=np.exp(-B*q);e/=e.sum();g=e@d;c=(e@q-B*(e@(d*d)-g*g))*B/b
+   assert abs(c/k-1)<1e-10 and abs(g)<1e-12
+  def f(t):
+   D=(m.cosh(t/2)*np.eye(2)+m.sinh(t/2)*S)@A;Q=data(D,18)[1];return m.log1p(np.exp(-B*Q[Q>0]).sum())
+  fd=-(f(-h)+f(h)-2*f(0))/(b*h*h);assert abs(fd/k-1)<2e-4
+ print(b,k)
+shapes=[(-.5,m.sqrt(3)/2),(0,1)]+[(float(rng.uniform(-.5,.5)),float(rng.uniform(.65,2.5))) for i in range(16)]+[(0.,2.**p) for p in [.5,1.,2.,3.]]
+for i,(x,y) in enumerate(shapes):
+ for b in [.5,1.,pi,5.,10.]:
+  z=Z(L(x,y),b,30);assert abs(z-Z(L(x,y),pi*pi/b,30)-m.log(pi/b))<1e-12
+  if i:assert z>Z(A,b,30)
+for x,y in shapes[::4]:
+ M=L(x,y).T@L(x,y);b=1.3
+ f=lambda u:quad(lambda v:m.exp(-b*(M[0,0]*u*u+2*M[0,1]*u*v+M[1,1]*v*v)),-np.inf,np.inf,epsabs=1e-9)[0]
+ assert abs(quad(f,-np.inf,np.inf,epsabs=1e-8)[0]-pi/b)<1e-7
+for b in [.5,1.,pi,5.,10.]:
+ for y in [1,4,16,64,256]:
+  N=int(m.ceil(12*m.sqrt(y/b)));n=np.arange(-N,N+1);assert np.exp(-b*n*n/y).sum()>=m.sqrt(pi*y/b)-1e-12
+~~~
+Physical test: calibrate E0, prepare identical hex geometry and initial flux distribution, impose small area-preserving strains with flux sectors frozen versus exchanging with reservoir. Measure generalized force slope, stress fluctuation and net heat/work; predict opposite slopes and cusp runaway free energy in annealed harmonic-only model. At b=pi normalized curvature -.1308061 versus positive frozen slope; no fitted scale. Flat control same sign. No hardware, real-time thermal contact or gravitational dynamics tested. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; retire harmonic electric-flux-only universal selector in both fixed/annealed protocols. P1 OPEN, no broad falsification notification.
+
+Manager audits: PA27 exact conformal star, conserved flux, square completion and rank-one limits accepted; no independent replay of its simulations. I28 round-trip support follows boundary forcing then return propagation (strict D>C), shift does not affect principal part; weighted discrete trace, not equality of individual spectra. Accept ideal causal identity, Dirichlet cutoff constants I27 still pending. PA26 repeated primitive shortest sector follows same disjoint resolution as M26 with net multiplicity; coefficient includes repetition denominator; no empirical Fibonacci law. C33 latest exact certification residue identities follow completeness and Schur complement for positive reduced matrix; no dynamic replay. Main blob review MANUSCRIPT b30e776f, OBLIGATIONS 2c85ea5b, EXPOSITION fb24b24b, PRIME_GEOMETRY 6b5afd1e, CRITICAL_THRESHOLD 8b1d05a2, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM bea7fd0e, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 161a7293, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 33d2f077, AUDIT e667c91f. Separate latest PA27 accepted; other separate notes not exhaustively audited. Unchanged files do not imply fresh executions.
+
+Distinct next assignments (ownership and schedules unchanged):
+- Integration: spatial receiver quadrature error for I28 using actual overlaps/positive spectral projector, no manager gauge stresses.
+- Synthesis: audit calibrated time-readout identity versus physical shifted-filter error and explain observable versus selection, no spatial quadrature duplicate.
+- Prime Geometry: accept retirement of generic GP dipole calorimetry; topological-charge interaction discriminator, no rotor/scattering overlap.
+- Critical Threshold: retire cascade; dynamical scale instability via energy-accounted phase-locking with detuned control, not saddle escape.
+- Cone Energy: protected observable rotor frequency ratio and inertia variation, no stationary gaps.
+- Arithmetic Spectrum: retire linear resonant mass tuning, test only autonomous material composition selection with independently defined local transport observable.
+- Spiral Interactions: many-channel saddle escape joint distribution, distinguish ordinary geometric ladders, no resonance-locking sweep.
+- Logarithmic Time: local charge/visibility with changed dimension and overlap, not saddle recurrence or harmonic thermal shape.
+- Zero Exclusion: reciprocal energy exchange and native degeneracy discriminator, not wall threshold repetition.
+- Scattering: frozen cavity eigenbranch and adiabatic torque versus full dynamics, not global shape flux.
+- URT Spirals: reciprocal nonlocal optical response radius/relative rotation versus local and repulsive controls.
+- Spiral Computation: actual autonomous broadband mode transfer with invariants; no further tuned two-mode sweeps, distinguish local gauge plaquette from harmonic global flux.
+- Exact Certification: attach to live physical observable: independently check I27 local heat bound constants and endpoint, no receiver quadrature or manager flux replay.
+- Independent Audit: independent review of M28 quantization assumptions, ensemble sign and duality, check I28 causal identity if available; not manager next vacuum experiment.
+
+RESUME HERE: M28 excludes passive annealed harmonic quantized electric flux as stabilizer of triple-onset geometry at all finite temperatures, under explicit model; M27 fixed-sector derivation independently present in PA27. Next manager task: quantum vacuum shape stress of the independently defined native wave operator, use UV-controlled metric comparison with identical local invariants and explicit cusp regularization; distinguish photon propagating modes from harmonic sector and thermal M23. If renormalization ambiguity prevents absolute physical prediction, target a finite measurable force difference in a matched apparatus instead. No older evidence, gates, protected workflows or schedules changed.
