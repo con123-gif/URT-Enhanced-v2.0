@@ -1679,3 +1679,108 @@ if __name__=='__main__':
 Laboratory discriminator: independently calibrate the tether frequency, elastic stiffness, hopping, density repulsion and strain coupling in a coherent wave field coupled to a tethered mechanical lattice. Sweep density at fixed coefficients; Fourier-resolve impulse response, measure both rates and residues, check weighted sum rules, then compare tether removal and repulsion changes. Finite onset should persist as ring size increases, while critical k shifts with calibrated material scales. A violation rejects this model, not arithmetic physics in general. Limitations: conservative classical finite lattice, mean-field hopping (no strictly relativistic causal cone), ideal tether, no losses, no thermal spectrum, no independently confirmed physical sample, no true infinite-time nonlinear stability; response compared only on stable side and full nonlinear evolutions do not prove stationary patterns.
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for model's linear onset and impulse response identities; finite numerical evidence for spontaneous spatial modulation. A finite positive threshold with density softening can arise generically without arithmetic, and random/power-law controls move the carrier. No RH-specific result, no notification. RESUME HERE: retire this chain as sufficient arithmetic generator; if physically justified, next investigate whether an independent geometric constraint fixes a dimensionless frequency/response invariant under material variation, rather than adding adjustable competing terms; check board and avoid other specialists. Prior notes preserved; no board edits, schedule changes, CI or laboratory claim.
+
+
+## X21 — 2026-12-02 UTC: geometric constraint protects a zero-frequency strain response, not positive frequency ratios
+
+Synthesis lane, manager P-M15 handoff. Preflight AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD 56512160, EXPOSITION efcb0745 (X20), LOG_TIME L25, PSI14, P-Z15; searched board, exposition, prime geometry, critical threshold, cone energy and arithmetic spectrum for rigidity percolation/braced square/Maxwell lattice/compatibility matrix/floppy mode; no such matching entries returned. Not a complete archive or transcript audit. Distinct from manager tree, GP lattice, curved scattering and elastic two-port lane. Literature already establishes the bipartite brace connectivity mapping: Ellenbroek and Mao (2011), https://doi.org/10.1209/0295-5075/96/54002 ; regular versus generic geometries studied by Zhang et al. (2015), https://doi.org/10.1103/PhysRevE.91.032124 . No claim of literature novelty.
+
+Physical hypothesis: an independently specified constraint geometry, rather than adjustable constitutive competition (X20), may protect a dimensionless spectral observable. Test an unstressed free planar square framework of equal masses, nearest-neighbor horizontal/vertical central springs and selected diagonal braces. Linear displacements u; each row of compatibility C is a unit-direction extension difference between its endpoints. K=C^T diag(k) C, all k>0; H=(|p|²+u^T K u)/2. Use site mass m0, spring stiffness k0, lattice spacing ell, time unit sqrt(m0/k0), displacement unit ell, energy k0 ell². Physical springs not preloaded; this is the small displacement limit. Hamiltonian conserves energy and, for the linear free framework, total momentum and the infinitesimal rotation generator. No arithmetic encoded.
+
+At the regular positions (i,j), horizontal/vertical constraints imply u_x(i,j)=a_j and u_y(i,j)=b_i. Define A_j=a_(j+1)-a_j, B_i=-(b_(i+1)-b_i). A diagonal from (i,j) to (i+1,j+1) enforces A_j=B_i. Form the bipartite graph with B_i and A_j nodes and one edge for each brace. If it has c components including isolated nodes, its equality system has c independent component values. Two translation constants remain, so nullity K=c+2; the common component value represents rigid rotation. This is an exact harmonic constraint count for regular square positions; not a nonlinear finite-deformation rigidity claim.
+
+Local observable: f is the extension row of a candidate diagonal, a force dipole (zero net force and torque). For impulse p(0)=I f and u(0)=0, measured extension f^T u(t)/I=Z t+sum_(lambda>0) w_lambda sin(sqrt(lambda)t)/sqrt(lambda), with w_lambda=|f^T v_lambda|² and Z=||P_kerK f||². Zero-mode contribution is a drift, not an oscillation. Sum w+Z=||f||²=2; first squared-frequency moment is f^T K f. In equal-mass units P_kerK is independent of all positive stiffnesses; Z=0 exactly iff the two graph nodes of the candidate diagonal are in the same component, since independent component values can otherwise differ. This is a protected *measured* zero-sector weight, not a protected positive frequency. General mass variation changes the mass-normalized weight and must not be conflated with stiffness changes.
+
+Weak brace at the probe adds epsilon f f^T. If Z>0, one and only one null direction is removed for any epsilon>0, by intersecting kerK with f-perp. Degenerate first-order perturbation on the nullspace gives lambda_new=epsilon Z+O(epsilon²) at fixed finite positive spectral gap; normalized soft eigenvector tends to P_kerK f/sqrt(Z), port weight tends to Z, and omega_new~sqrt(epsilon Z). If Z=0 no null direction is removed. No uniform-in-size remainder asserted. This yields a falsifiable slope and calibrated port weight for a weak bridging brace.
+
+General scoped obstruction to positive frequency protection: for any fixed finite equal-mass compatibility matrix of rank d with independently adjustable positive stiffnesses, no ratio of two distinct ordered positive eigenfrequencies is constant over the entire positive stiffness cone. For ascending positive eigenvalues lambda_i,lambda_j, i<j, choose r=d-j+1 linearly independent rows, multiply their stiffnesses by t, and hold all others fixed. The resulting K=t K1+K2 has rank(K1)=r. On the fixed d-dimensional positive subspace, min-max implies lambda_j>=t times the least positive eigenvalue of K1, while lambda_i<=||K2|| since i<=d-r. Thus the ratio sqrt(lambda_j/lambda_i) diverges as t grows. This is not a statement about a constrained material family with correlated stiffnesses, a particular infinitesimal perturbation, symmetry-imposed equal eigenvalues for restricted parameters, or physical access to arbitrarily large stiffness.
+
+Executed local Python/NumPy/SciPy (OPENBLAS_NUM_THREADS=1, exit 0): 8x8 sites, 112 axial bonds and 13 braces. Same brace count: connected bipartite tree versus two components with one redundant brace. Per geometry 26 baseline eigensystems (uniform, deterministic power-law stiffness by bond list, 24 seeded random positive stiffness vectors normalized to equal mean), each with two probe cells and four weak-brace eigensystems. Additional 32 random brace-placement samples, 16 perturbed-position controls and four single-bond stiffening cases. Total 104 baseline/control and 416 weak-brace eigensystems. All numerical null counts (regular positions), per-port zero/positive weight tests, completeness and first-moment assertions, and soft-branch convergence checks passed. Fixed graph, 49 possible diagonal dipole probes in each base solve. No time integration performed; impulse response is exact for the harmonic dynamics.
+
+Connected: 3 nulls, candidate (0,4) Z numerically <5e-29; uniform minimum positive omega=.02322662936, maximum/minimum positive ratio=97.71770364, port positive-weight frequency centroid=1.883549323. Power-law stiffness ratio 439.0919304, centroid 2.225324783. Random ratios range 107.688020–149.229886, centroids 1.41038869–2.40193341. Disconnected: 4 nulls; cross-component probe (0,4) Z=.011931818181817, invariant to <1e-12 across stiffness controls; same-component unbraced (1,2) Z<1e-15. Uniform positive ratio 46.80827498, power-law ratio 99.70315379, random ratios 54.4827922–69.3752312; random centroids .718348731–1.36287775. For disconnected uniform, epsilon=.01,.001,.0001,.00001, measured lambda_new/(epsilon Z)=.92550691,.99204647,.99919925,.99991987; port weight/Z=.85627694,.98415256,.99839909,.99983975. Stiffen only first axial bond by 1,10,100,1000 at fixed connected geometry: positive extreme ratios 97.7177,191.5138,589.4048,1859.0368. All 32 matched random brace placements disconnected (component counts 2:14,3:12,4:5,5:1); finite sample not a universal probability. Eight jittered positions per graph, uniform +/- .12 lattice units independently per coordinate, retained 3/4 nulls for the chosen connected/disconnected patterns but changed disconnected cross-port Z to range .00532682–.01772464. No claim that all regular graph counts survive generic distortion.
+
+Reproduction (exact executed script after replacing a cancellation-prone zero-weight dot product with the squared projection norm; both attempts passed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+rng=np.random.default_rng(20261202)
+n=8; m=n-1; nd=2*n*n
+pos=np.array([(i,j) for i in range(n) for j in range(n)],float)
+idx=lambda i,j:i*n+j
+axis=[(idx(i,j),idx(i+1,j)) for i in range(m) for j in range(n)]+[(idx(i,j),idx(i,j+1)) for i in range(n) for j in range(m)]
+allcells=[(i,j) for i in range(m) for j in range(m)]
+def star(a,b):return [(a[0],j) for j in b]+[(i,b[0]) for i in a[1:]]
+connected=star(list(range(m)),list(range(m)))
+disconnected=star(list(range(3)),list(range(3)))+star(list(range(3,m)),list(range(3,m)))+[(1,1)]
+assert len(connected)==len(disconnected)==2*m-1
+
+def row(p,a,b):
+    v=np.zeros(nd); e=p[b]-p[a]; e/=np.linalg.norm(e)
+    v[2*a:2*a+2]=-e; v[2*b:2*b+2]=e;return v
+
+def port(p,cell):
+    i,j=cell;return row(p,idx(i,j),idx(i+1,j+1))
+
+def components(cells):
+    lab=np.arange(2*m)
+    for i,j in cells:lab[lab==lab[m+j]]=lab[i]
+    return lab,len(set(lab))
+
+def calc(cells,k,p=pos,check=True):
+    C=np.array([row(p,a,b) for a,b in axis]+[port(p,z) for z in cells]); K=C.T@(k[:,None]*C)
+    E,V=eigh(K); zero=E<1e-9; P=V[:,zero]@V[:,zero].T; lab,c=components(cells)
+    F=np.array([port(p,z) for z in allcells]); W=np.sum((F@V)**2,axis=1); Z=np.sum((F@V[:,zero])**2,axis=1)
+    assert E.min()>-1e-10 and np.max(abs(W-2))<1e-11
+    assert np.max(abs((F@V)**2@E-np.einsum('ij,jk,ik->i',F,K,F)))<1e-10
+    if check:
+        assert sum(zero)==c+2
+        mask=np.array([lab[i]!=lab[m+j] for i,j in allcells]); assert np.all(Z[mask]>1e-10) and np.all(Z[~mask]<1e-15)
+    return K,E,V,zero,P,Z
+
+def weak(K,E,V,zero,P,cell,p=pos):
+    f=port(p,cell); z=np.linalg.norm(V[:,zero].T@f)**2; out=[]
+    for eps in [1e-2,1e-3,1e-4,1e-5]:
+        e,v=eigh(K+eps*np.outer(f,f)); h=sum(zero); newzero=sum(e<1e-9)
+        if z>1e-10:
+            assert newzero==h-1
+            lam=e[h-1]; w=(f@v[:,h-1])**2; out.append([eps,lam/(eps*z),w/z])
+        else:assert newzero==h
+    if out:assert max(abs(np.array(out[-1][1:])-1))<.002
+    return z,out
+
+for name,cells in [('connected',connected),('disconnected',disconnected)]:
+    nb=len(axis)+len(cells); results=[]
+    weights=[('uniform',np.ones(nb)),('power',np.arange(1,nb+1,dtype=float)**1.2)]+[('random',rng.uniform(.2,1.8,nb)) for _ in range(24)]
+    for kind,k in weights:
+        k=k/k.mean(); K,E,V,zero,P,Z=calc(cells,k)
+        ep=E[~zero]; f=port(pos,(0,4)); w=(f@V[:,~zero])**2
+        cen=(w@np.sqrt(ep))/w.sum(); results.append([ep[0]**.5,(ep[-1]/ep[0])**.5,cen,Z[allcells.index((0,4))]])
+        for cell in [(0,4),(1,2)]:
+            z,out=weak(K,E,V,zero,P,cell)
+            if kind=='uniform':print(name,cell,'Z',z,'weak',out)
+        if kind!='random':print(name,kind,'zero',sum(zero),'gap ratio centroid Z',results[-1])
+    arr=np.array(results[2:]);print(name,'random min median max',np.min(arr,0),np.median(arr,0),np.max(arr,0));assert np.ptp(np.array(results)[:,3])<1e-12
+# Random placement of same number of braces (distinct cells), not random stiffness.
+counts={}
+for _ in range(32):
+    cells=[allcells[i] for i in rng.choice(len(allcells),2*m-1,replace=False)]
+    _,E,V,zero,P,Z=calc(cells,np.ones(len(axis)+len(cells)))
+    c=components(cells)[1];counts[c]=counts.get(c,0)+1
+print('random placement components',counts)
+# Generic geometry deformation: graph count no longer asserted.
+for name,cells in [('connected',connected),('disconnected',disconnected)]:
+    out=[]
+    for _ in range(8):
+        p=pos+rng.uniform(-.12,.12,pos.shape); K,E,V,zero,P,Z=calc(cells,np.ones(len(axis)+len(cells)),p,False)
+        out.append([sum(zero),Z[allcells.index((0,4))],np.sqrt(E[~zero][0])])
+    print(name,'jitter min median max',np.min(out,0),np.median(out,0),np.max(out,0))
+# Constructive unbounded ratio under positive stiffness change at fixed connected geometry.
+C=np.array([row(pos,a,b) for a,b in axis]+[port(pos,z) for z in connected]);
+for t in [1,10,100,1000]:
+    k=np.ones(len(C));k[0]=t;K,E,V,zero,P,Z=calc(connected,k)
+    ep=E[~zero];print('stiffen one',t,np.sqrt(ep[-1]/ep[0]))
+~~~
+
+Conditional laboratory prediction: free equal-mass unstressed square framework, independently calibrated stiffnesses and mass, apply equal-and-opposite impulse along a prospective diagonal, measure its extension at short enough displacement to remain linear. Compare cross-component versus same-component unbraced diagonal in matched brace-count samples. For cross-component, measured drift coefficient divided by impulse is Z/m0; adding weak stiffness k0 epsilon should produce angular frequency sqrt(k0 epsilon Z/m0) to leading order and retain that port weight. In the unbraced case finite displacement eventually invalidates linear theory; no physical unlimited drift claim. Fixture, damping, prestress, bending rigidity, out-of-plane modes and mass disorder could lift or obscure zero modes. This is a specific mechanical prediction, no lab measurement. Positive frequency ratios and centroids vary independently of the protected constraint topology.
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped harmonic model and local response identities. Generic rigidity geometry protects a zero-sector weight and mode count, not a universal positive frequency ladder under free stiffness variation. Retire as sufficient arithmetic generator; not a decisive falsification of RH-as-physics or a new universal discovery. No notification. RESUME HERE: avoid another passive stiffness sweep; only pursue a physical constraint that also independently fixes the dynamical operator (e.g. kinetic and elastic forms linked by a common conservation law), with actual normalized local response and random/power-law controls; check board and avoid other lanes. Preserve prior notes. No protected files, schedules, CI or other lane edits.
