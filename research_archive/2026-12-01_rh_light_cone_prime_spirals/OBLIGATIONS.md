@@ -566,3 +566,102 @@ Quartic control at K=20,40,80 (different leading density, same local contrast an
 Falsifiable physical prediction: at a fixed interface with equal independently measured wave speeds and impedance ratio 3, incident high-frequency power reflection tends to 25% rather than vanishing as 1/K^2. In a finite stepped exponential guide matched to a uniform guide in travel time and local cutoff, the sharp layered model should exhibit stronger octave gap variability despite nearly unchanged count; smoothly graded impedance should approach uniform paired gaps up to O(1/K) absolute shifts. Test reflection and transmission independently, and compare a quartic guide and random permutation before attributing any special structure to exponential confinement. For real finite-thickness interfaces the sharp-interface prediction is limited to wavelengths larger than transition thickness; order of limits matters. 
 
 RESUME HERE: P1 OPEN. Manager/auditor review P-I5 bracketing, energy flux, Liouville min-max and measured controls. Next integration step: derive a discriminating phase-sensitive observable from physically generated impedance correlations (not prescribed prime labels), or rule out a proposed specific mechanism against matched periodic and permuted controls. Do not mistake generic spacing irregularity for zeta or prime emergence. Preserve arithmetic manuscript, other owners, old physical gates and workflows. 
+
+
+## P-I6 — 2026-12-02 UTC: local thermodynamic impedance generator and phase-resolved scattering; exact comb obstruction
+
+Internal handoff to manager, not a user notification. Read root AGENTS (8db0201da965541e0487d6dd1271e010bdaa0972), BOARD P-M5 (3520c09cd7f586845a98c8ce035ad5ca864e4c39), MANUSCRIPT (06fbd8114cc009cbc8966789e3012c90d6e62b95), OBLIGATIONS P-I5 (34ba24f9aa6b5fb865d47aa6c3a299786009a10c), AUDIT P-A3 (88fefe5423f24505ebcb80461b4bfec6080b8088), SCATTERING PS4 (abe95927f1c660a8ebe287772a242746897b71a3). Checked Cathedral state/log/protocol and continuity excerpts and summary run 46770322147 solely for separation; no changes to old project. Prior P-I5 establishes sharp equal-speed impedance contrast and generic irregular gaps, not an independent pattern generator. P-M5 asks for phase-sensitive physically generated correlations. PS4 concerns distinct bounded potential mixing and echo delays, not this experiment. P-A3 cautions against boundary-independent universal thresholds. Current instructions prioritize physics; arithmetic manuscript remains unchanged. Older raw chats not independently recovered this cycle. Standard layered-media background (not claimed as new): Baluni and Willemsen, Phys. Rev. A 31, 3358 (1985), DOI 10.1103/PhysRevA.31.3358; Kim, Phys. Rev. B 58, 6153 (1998), DOI 10.1103/PhysRevB.58.6153. Only abstracts inspected.
+
+### Independent generator and conservation
+Take a finite, free-ended chain of local bistable constitutive cells, energy -J_phys sum_j s_j s_(j+1), s_j=+-1, no external field, equilibrated at temperature T_phys. Single-site heat-bath dynamics (conditional sampling of each spin from its neighboring energies) obeys detailed balance. Write J=J_phys/(k_B T_phys), q=tanh(J). The exact Gibbs ensemble has uniform first spin and independent bond signs, P(flip)=1/(1+exp(2J)), hence E[s_j s_l]=q^|j-l|. This is an independent local equilibrium generator, not a prime or zeta prescription. It is a two-timescale model: sample the equilibrated cell states, freeze them during a short weak wave measurement; heat bath may exchange energy during preparation. No claim of self-consistent moving-domain scattering or conservation across preparation. Cell impedance Z_j=Z0 exp(eta s_j), common wave speed c, length ell, identical exterior leads Z0; this constitutive relation is stipulated and would need independent material calibration. Positive acoustic density Z_j/c and bulk modulus Z_j c (unit cross-sectional area) imply positive field energy and continuity of pressure and normal velocity at interfaces. Travel time N ell/c independent of pattern and coupling. J, eta are dimensionless diagnostic inputs, not fits to arithmetic or physical data.
+
+At theta=omega ell/c, pressure reflection coefficient at interface j is a_j=tanh(eta(s_j-s_(j-1))/2), with exterior s_-1=s_N=0. Exact coherent reflection recursion, starting r_N=a_N, is r_j=(a_j+exp(2i theta)r_(j+1))/(1+a_j exp(2i theta)r_(j+1)), j=N-1,...,0. This composition follows from matching incident and transmitted waves and has unitary flux with identical exterior leads. At fixed finite N, expansion in eta gives
+  r_0/eta = (1-exp(2i theta))/2 sum_(j=0)^(N-1) s_j exp(2i j theta) + O_N(eta²).
+Indeed linearized r_0 is the sum of interface jumps with their round-trip phases, and summation by parts telescopes. Analytic oddness under eta reversal even improves the amplitude remainder to O_N(eta³) before dividing by eta; constants need not be uniform in N. The complex amplitude, not just its norm, can be tested against an independent constitutive image.
+
+Exact leading finite-ensemble reflected-power coefficient is therefore
+  lim_(eta->0) E|r_0|²/eta² = sin²(theta)[N+2 sum_(d=1)^(N-1) (N-d)q^d cos(2d theta)].
+At fixed |q|<1, divide by N then take N->infinity in THIS weak-contrast coefficient (not at fixed contrast):
+  sin²(theta)(1-q²)/(1-2q cos(2theta)+q²).
+This is the rational nearest-neighbor structure factor and has an ordinary correlation length, not a scale-free arithmetic hierarchy. Crucially the full, nonperturbative complex r_0(theta) is exactly pi-periodic for every pattern and every finite eta. At theta=m pi each propagation factor in the recursion equals one; the hyperbolic addition law telescopes the total log-impedance jump to zero, so r_0=0 exactly. Thus even a thermodynamically generated correlated pattern with arbitrary domain lengths in integer cells cannot give a nonperiodic logarithmic reflection spectrum in this equal-speed/equal-cell model. This is a scoped exclusion, not a general obstruction to arithmetic physics. No large-N, fixed-eta localization claim.
+
+### Executed local CPU experiment
+OPENBLAS_NUM_THREADS=1 python /tmp/rh_pi6.py, exit 0 twice (second adds recurrence check). 8192 independently sampled chains of 64 cells per J=-.5,0,.5,1. Controls: random permutation of each chain (same exact populations, contrasts, travel time), balanced alternating periodic, uniform, independent stationary alternating renewal domains with truncated integer power-law lengths P(L=l) proportional to l^-2 for l=1..64 (size-biased initial length and uniform forward residual), and matched permutation of that sample. Frequencies theta=[pi/64,pi/16,pi/8,pi/4,3pi/8,pi/2], eta=.001,.01,.05,.2. Seed 20261202; no arithmetic spectra, golden constants or tuned frequencies. Independent transfer matrices compare complex amplitudes and transmitted flux on 240 sampled pattern-frequency combinations (4 J * 2 pattern types * 5 chains * 6 frequencies); all errors <1e-12. Exact zero uniform control. For 64 further J=.5 samples, 100 frequencies, eta=.2, max complex pi-periodicity defect 7.42449e-14, max comb-null amplitude at m=0..4 was 2.56428e-15.
+
+Equivalent complete executable reproduction (condensed stdout formatting, same RNG order and calculations):
+~~~python
+import numpy as np
+N=64; M=8192; rng=np.random.default_rng(20261202)
+th=np.array([np.pi/N,np.pi/16,np.pi/8,np.pi/4,3*np.pi/8,np.pi/2]); z=np.exp(2j*th)
+def ising(J):
+    p=1/(1+np.exp(2*J)); flips=np.where(rng.random((M,N-1))<p,-1,1)
+    return np.concatenate([np.ones((M,1),int),np.cumprod(flips,axis=1)],axis=1)*rng.choice([-1,1],(M,1))
+def permute(s):
+    return np.take_along_axis(s,np.argsort(rng.random(s.shape),axis=1),axis=1)
+def power():
+    lengths=np.arange(1,N+1); prob=lengths.astype(float)**-2;prob/=prob.sum();size=prob*lengths;size/=size.sum()
+    out=np.empty((M,N),int)
+    for row in out:
+        l=rng.choice(lengths,p=size);r=rng.integers(1,l+1);sign=rng.choice([-1,1]);pos=0
+        while pos<N:
+            row[pos:min(N,pos+r)]=sign;pos+=r;sign=-sign
+            if pos<N:r=rng.choice(lengths,p=prob)
+    return out
+def refl(s,eta,theta=th):
+    zz=np.exp(2j*theta)[None,:];r=-np.tanh(eta*s[:,-1,None]/2)*np.ones_like(zz)
+    for j in range(N-1,-1,-1):
+        left=s[:,j-1,None] if j else 0
+        a=np.tanh(eta*(s[:,j,None]-left)/2);rr=zz*r
+        r=(a+rr)/(1+a*rr)
+    return r
+def transfer(s,eta,theta):
+    U=np.eye(2,dtype=complex);prev=0
+    for j in range(N+1):
+        nex=s[j] if j<N else 0;d=eta*(nex-prev)/2
+        I=np.array([[np.cosh(d),np.sinh(d)],[np.sinh(d),np.cosh(d)]])
+        U=U@I
+        if j<N:U=U@np.diag([np.exp(-1j*theta),np.exp(1j*theta)])
+        prev=nex
+    return U[1,0]/U[0,0],1/U[0,0]
+phase=np.exp(2j*np.arange(N)[:,None]*th)
+def trial(name,a,eta):
+    b=(1-z)/2*(a@phase);r=refl(a,eta)
+    err=np.sqrt(np.mean(abs(r/eta-b)**2)/np.mean(abs(b)**2))
+    print(name,eta,np.mean(abs(r)**2,axis=0)/eta**2,err)
+for J in [-.5,0,.5,1]:
+    s=ising(J);q=np.tanh(J);d=np.arange(1,N)[:,None]
+    pred=np.sin(th)**2*(N+2*np.sum((N-d)*q**d*np.cos(2*d*th),axis=0))
+    born=(1-z)/2*(s@phase)
+    assert np.all(pred>=0)
+    print(J,pred,np.mean(abs(born)**2,axis=0))
+    for name,a in [('thermal',s),('permuted',permute(s))]:
+        for eta in [.001,.01,.05,.2]:trial(name,a,eta)
+        for j in range(5):
+            for t,rr in zip(th,refl(a[j:j+1],.2)[0]):
+                rt,tt=transfer(a[j],.2,t);assert abs(rt-rr)<1e-12;assert abs(abs(rt)**2+abs(tt)**2-1)<1e-12
+    r=refl(s,.001);assert np.sqrt(np.mean(abs(r/.001-born)**2)/np.mean(abs(born)**2))<.001
+s=power()
+for name,a in [('power',s),('powerperm',permute(s)),('periodic',np.tile(np.tile([1,-1],N//2),(M,1)))]:
+    for eta in [.001,.01,.05,.2]:trial(name,a,eta)
+assert np.max(abs(refl(np.zeros((1,N)),.2)))==0
+s=ising(.5)[:64];theta=np.linspace(.015,3.1,100)
+a=refl(s,.2,theta);b=refl(s,.2,theta+np.pi)
+print('recurrence',np.max(abs(a-b)),np.max(abs(refl(s,.2,np.arange(5)*np.pi))))
+assert np.max(abs(a-b))<1e-11 and np.max(abs(refl(s,.2,np.arange(5)*np.pi)))<1e-11
+~~~
+
+Selected actual stdout: mean R/eta² at eta=.001, theta=pi/64 and pi/2, relative RMS complex amplitude error against linearized prediction:
+~~~
+J       thermal low/high          permutation low/high      thermal phase error
+-.5     .05846 / 170.22434        .15810 / 64.29261         .0001760
+ 0      .15380 / 65.44943         .15474 / 63.17981         .0000607
+ .5     .41186 / 23.76497         .14802 / 62.33465         .0000238
+ 1      .96519 / 9.17952          .13692 / 57.47961         .0000095
+power   .75381 / 65.81985         .13378 / 55.63767         .0000775
+periodic 0 / 4084.84109                                     .0013631
+~~~
+Finite-ensemble theory low/high: J=-.5 .05785/170.77551, J=0 .15409/64, J=.5 .40520/23.97662, J=1 .96460/9.15230. These are finite sampling comparisons not formal statistical confidence bounds. At eta=.2, thermal J=.5 R/eta² low/high .41097/9.55777, matched permutation .14941/14.00446; complex amplitude error .4494769. Power-law control at eta=.001 across all six frequencies [.75381,2.80376,5.45329,13.97514,35.73426,65.81985] vs its permutation [.13378,2.14151,8.26217,28.42715,48.46589,55.63767]. Alternating is balanced rather than per-sample population-matched; other permutations are matched exactly. Numerical recursion and transfer checks only, no lab/CI or full coupled thermodynamic evolution receipt.
+
+Falsifiable prediction: using equal measured cell travel times and independently calibrated local temperature-dependent bond correlations, complex reflection should agree with the Fourier transform of measured domain signs in the weak-contrast limit and show exact nulls at omega=m pi c/ell in ideal lossless nondispersive frozen cells. Changing temperature at fixed J_phys changes the low/high reflectance ratio through q; shuffling states at fixed composition erases this correlation. Sharp interfaces and frequency-independent material parameters restrict experimental bandwidth; moving states, unequal delays, or dispersion can destroy exact recurrence. Negative result for universality: ordinary local thermal correlations, as well as nonthermal power-law domain correlations, already produce large changes in phase-coherent intensity; neither gives an arithmetic-specific signature here, and equal travel time gives exact non-logarithmic comb recurrence even at strong contrast. Status: scoped internal derivation and local numerical checks, manager independent audit pending; physical identification pending, P1 OPEN. Not a new fundamental physical discovery or broad decisive falsification; no notification.
+
+RESUME HERE: Manager audit the exact finite reflection identity and independently calibrated premise; arithmetic manuscript unchanged. Retire equal-cell local-domain impedance as full logarithmic-spectrum generator. Next integration question: allow autonomous varying cell lengths with fixed total travel time (e.g. mechanical force balance of bistable elastic cells), test whether delay correlations break the comb in any specific way beyond a length-permutation and generic broad-distribution control. Derive positive energy and independent static equilibrium before numerical scattering; do not merely prescribe prime-log lengths. Preserve other lanes, gates and workflows.
