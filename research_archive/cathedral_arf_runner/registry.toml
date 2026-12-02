@@ -3284,6 +3284,17 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q168_p8_second_law_beta3/Q168_P8_SECOND_LAW.py"
 timeout = 600
 
+# Q169 (Claude, 2026-12-02): declared P/8 level-resolved readout, invariant starts, beta in [0, 8]:
+# global chi^2 contraction 19/20 uniform in beta (exact LDL^T + mean-value interval jets) and a
+# uniform local KL second law (max|w/pi - 1| <= 7/100). Global KL law NOT proved. Runs Q167 first.
+[[check]]
+id = "research.q169_p8_chi2_uniform_beta"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q169_p8_second_law_uniform_beta/Q169_P8_SECOND_LAW_UNIFORM.py"
+timeout = 300
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
