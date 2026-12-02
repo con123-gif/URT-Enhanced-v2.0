@@ -2724,3 +2724,1263 @@ console.log(JSON.stringify(experiment(),null,2));
 Interpretation: 480 perturbed cases, including 96 uniform controls, and 8 independent two-edge formula comparisons. All fail-on-error assertions completed. Maximum relative measured root gain divided by rigorous bound 0.1219083374745633; maximum baseline dark energy divided by its bound 0.11889426865429008; maximum physical energy quadrature relative discrepancy 0.000001948773912241464. Quadrature refinement reduces the physical energy error; impedance itself is independent of quadrature. No numerical enclosure claimed. At D=10,r=.5,s=16,e=.2 the maximal-amplitude balanced case gains ~0.509% root compliance and dark baseline energy ~0.518% of H0. Golden and shuffled controls have identical level mass and amplitudes, and their maximum absolute response difference over 96 paired configurations is 1.5115323437342454e-8; no evidence of a unique golden mechanism or arithmetic law. The inequality is a generic conservative resolvent estimate, not a novel physical law. The static sum rule is standard spectral theory. These results refine C10's physical accessibility limitation, not the RH hypothesis itself. P1 remains OPEN; empirical identification, finite linewidth real-axis readout and actual length-split spectral weights remain open. No routine notification.
 
 RESUME HERE / manager handoff: C11 supplies uniform quadratic Laplace-domain response/dark-energy bounds and conserved static compliance budget for mass-only balanced perturbations. Do not infer absence of new real-axis poles. SC owns length-split spectroscopy. Next independent certification question if assigned: test an experimentally resolvable frequency-window integral of root spectral weights under matched positive damping, against the exact compliance budget, without repeating SC's modal enumeration.
+
+
+## C12 — real-frequency dissipative root-weight budget (2026-12-02 UTC)
+
+Read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL.md 61459cfddab270c187cf628ed60b84749d290a0c, BOARD.md 3520c09cd7f586845a98c8ce035ad5ca864e4c39 (P-M5 handoff), SC10 SPIRAL_COMPUTATION.md 7cd68d4846c78c7130a969514edfe5ad88f00829 and own C11. SC owns bulk counts and junction inertia, not this root measurement. No old physical gates, workflows or prior notes changed. Full 23 Nov historical transcripts not recovered in this run.
+
+**Hypothesis:** disorder that activates dark modes in the logarithmic-count tree might make high-frequency resonances collectively strong in experimentally measurable root absorption. Test matched linewidth, not just pole counts. Same fixed-leaf finite binary waveguide, constant tension, level j length r^j, density m in [1-e,1+e] with balanced sibling perturbations. Dimensionless units as C11, damping force 2 gamma M u_t (gamma has units inverse time before nondimensionalizing). Energy derivative is input force times root velocity minus 2 gamma ||u_t||_M^2; positive damping, not a conservative closed apparatus, but the underlying wave model is conservative at gamma=0. Uniform gamma across all modes, no arbitrary zeta or prime inputs. Under harmonic root force exp(-i omega t), response H(-i omega), where H(s)=f*(K+(s^2+2 gamma s)M)^(-1)f. Mean absorbed power under unit peak force is omega Im H(-i omega)/2. The measured weighted absorption density is dnu/domega=(2/pi) Im H(-i omega)/omega, i.e. 4/(pi omega^2) times absorbed power.
+
+**Exact model bound:** finite positive stiffness, positive mass, gamma>0. Expand in M-normalized normal modes. For each modal frequency lambda>0, transfer is 1/(s^2+2 gamma s+lambda^2). Its causal dispersion identity for s>0 is
+H(s)= integral_0^infty omega^2/(omega^2+s^2) dnu(omega).
+Proof for each mode: Im H(-i omega)=2 gamma omega / ((lambda^2-omega^2)^2+4 gamma^2 omega^2); integrating the rational function (or Cauchy integral in Re s>0 with vanishing arc) gives 1/(s^2+2 gamma s+lambda^2). At s=0 the integral is 1/lambda^2. Nonnegative modal coefficients and Tonelli justify summation; static compliance finite because leaves fixed and root evaluation bounded in the stiffness energy norm. Thus total nu=H(0)=sum_{j=1}^D r^j/2^j, exactly independent of mass and damping. For any cutoff W>0, positivity gives
+nu([W,infty)) <= 2 H(W) <= 1/(a_min tanh(a_min r)), a_min=sqrt((1-e) W (W+2 gamma)).
+Second inequality: at real s=W each first edge has positive child load, hence input stiffness at least a*tanh(a r), its free-end value. a>=a_min and a*tanh(a r) increasing, and the two root branches add. No eigenmode enumeration, no high-frequency asymptotic assumptions. Consequently the weighted high-frequency root absorption budget decays at least as O(1/W) uniformly in depth (for fixed first-edge r and e<1), even with arbitrary bounded density disorder and a bulk k log k count. This does NOT bound raw unweighted absorbed power, pointwise peak heights, number of resolved poles, or non-root probes. Fixed finite damping is not required to create the bound; lossless limit holds distributionally for the modal compliance measure. No claim of novelty for standard dispersion/sum-rule theory.
+
+**Executed experiment:** continuum edge impedances, no spatial meshing. Complex propagation constant sqrt(m*s*(s+2 gamma)); positive real branch. Child loads combined exactly as C11. Integration midpoint on [0,8,32,128,512] with spacing .25, finer .125 and .0625 for selected cases. Two depths, three geometric power ratios, symmetric/constant balanced/golden/shuffled/random density controls and gamma=1,4. Normalize weights by H(0), check positivity, total budget, reconstruction at s=32 with unresolved-tail allowance, analytic tail inequality, independent two-edge closed form. Quadrature tolerance 2e-4 is a diagnostic, not rigorous numerical enclosure. Golden vs shuffled preserve amplitude sets each generation; random control not amplitude matched. No fitted physical constants, no experimental hardware or CI.
+
+Reproducible executed JS (functions runtime; invoke with Node):
+```javascript
+function experiment(){
+ const phi=(1+Math.sqrt(5))/2;
+ const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]], div=(a,b)=>{let d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+ function sq(z){let R=Math.hypot(...z);return [Math.sqrt((R+z[0])/2),Math.sign(z[1])*Math.sqrt((R-z[0])/2)]}
+ function th(z){let e=Math.exp(-2*z[0]),c=Math.cos(2*z[1]),d=1+2*e*c+e*e;return [(1-e*e)/d,2*e*Math.sin(2*z[1])/d]}
+ function model(D,r,e,kind,seed=1202){
+  let n=2**(D+1),leaf=2**D,L=new Float64Array(n),M=new Float64Array(n),state=seed>>>0;
+  const rng=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+  let H0=0;
+  for(let j=1;j<=D;j++){let first=2**j;H0+=r**j/first;let amps=Array.from({length:first/2},(_,p)=>Math.cos(2*Math.PI*(first/2+p)/phi**2));
+   if(kind==="shuffle")for(let p=amps.length-1;p>0;p--){let q=Math.floor(rng()*(p+1));[amps[p],amps[q]]=[amps[q],amps[p]]}
+   for(let i=first;i<2*first;i+=2){let b=kind==="random"?2*rng()-1:kind==="golden"||kind==="shuffle"?amps[(i-first)/2]:1;
+    for(let z=0;z<2;z++){L[i+z]=r**j;M[i+z]=Math.sqrt(1+e*b*(1-2*z))}}
+  }
+  function H(s,g){
+   let z=mul(s,add(s,[2*g,0])),a0=sq(z),Z=new Array(n);
+   for(let i=n-1;i>=2;i--){let a=[a0[0]*M[i],a0[1]*M[i]],t=th([a[0]*L[i],a[1]*L[i]]);
+    if(i>=leaf)Z[i]=div(a,t);else{let Y=add(Z[2*i],Z[2*i+1]);Z[i]=mul(a,div(add(Y,mul(a,t)),add(a,mul(Y,t))))}}
+   return div([1,0],add(Z[2],Z[3]));
+  }
+  return {H,H0,D,r,e,kind};
+ }
+ const bands=[0,8,32,128,512], rows=[];let minDensity=Infinity,maxBudgetExcess=-Infinity,maxReconExcess=-Infinity,maxAnalyticRatio=0,intervalErr=0,pass=0;
+ function integrate(m,g,h){
+  let B=Array(4).fill(0),rec=0;
+  for(let j=0;j<4;j++){let steps=Math.round((bands[j+1]-bands[j])/h),dx=(bands[j+1]-bands[j])/steps;
+   for(let i=0;i<steps;i++){let w=bands[j]+(i+.5)*dx, v=m.H([0,-w],g),density=2*v[1]/(Math.PI*w);
+    minDensity=Math.min(minDensity,density);if(!Number.isFinite(density)||density< -1e-10)throw Error("passivity");
+    B[j]+=dx*density/m.H0;rec+=dx*density*w*w/(w*w+32*32)/m.H0;
+   }
+  }
+  let sum=B.reduce((a,b)=>a+b,0),target=m.H([32,0],g)[0]/m.H0,tailBound=2*m.H([512,0],g)[0]/m.H0;
+  maxBudgetExcess=Math.max(maxBudgetExcess,sum-1,1-sum-tailBound);
+  maxReconExcess=Math.max(maxReconExcess,rec-target,target-rec-tailBound);
+  for(let j=1;j<4;j++){
+   let W=bands[j],a=Math.sqrt((1-m.e)*W*(W+2*g)),actual=2*m.H([W,0],g)[0]/m.H0,upper=1/(a*Math.tanh(a*m.r)*m.H0);
+   let tail=B.slice(j).reduce((a,b)=>a+b,0);
+   if(actual>upper+1e-12||tail>actual+2e-4)throw Error("tail bound");
+   maxAnalyticRatio=Math.max(maxAnalyticRatio,actual/upper);
+  }
+  if(sum>1+2e-4||1-sum>tailBound+2e-4||rec>target+2e-4||target-rec>tailBound+2e-4)throw Error("budget or reconstruction");
+  pass++;
+  return {B,sum,rec,target,tailBound};
+ }
+ for(let D of [5,7])for(let r of [.4,.5,.6])for(let [kind,e] of [["symmetric",0],["balanced",.2],["golden",.2],["shuffle",.2],["random",.2]])for(let g of [1,4]){
+  let m=model(D,r,e,kind),v=integrate(m,g,.25);rows.push({D,r,kind,e,g,...v});
+ }
+ let refinement=[];
+ for(let [r,kind,e,g] of [[.5,"symmetric",0,1],[.5,"balanced",.2,1],[.5,"golden",.2,1],[.6,"random",.2,4]]){
+  let m=model(7,r,e,kind),v=integrate(m,g,.25),w=integrate(m,g,.125),u=integrate(m,g,.0625);
+  refinement.push({r,kind,g,maxCoarse:Math.max(...v.B.map((x,i)=>Math.abs(x-w.B[i]))),maxFine:Math.max(...w.B.map((x,i)=>Math.abs(x-u.B[i]))),fine:u.B});
+ }
+ for(let g of [1,4])for(let w of [1,8,32,128]){let m=model(1,.5,0,"symmetric"),a=sq(mul([0,-w],[2*g,-w])),expected=div(th([a[0]*.5,a[1]*.5]),[2*a[0],2*a[1]]),v=m.H([0,-w],g);intervalErr=Math.max(intervalErr,Math.hypot(v[0]-expected[0],v[1]-expected[1]));}
+ if(intervalErr>1e-12)throw Error("interval");
+ const sample=rows.filter(x=>x.D===7&&x.r===.5&&x.g===1);
+ let maxGoldenShuffle=0;for(let a of rows.filter(x=>x.kind==="golden")){let b=rows.find(x=>x.kind==="shuffle"&&x.D===a.D&&x.r===a.r&&x.g===a.g);maxGoldenShuffle=Math.max(maxGoldenShuffle,...a.B.map((v,i)=>Math.abs(v-b.B[i])))}
+ return {configurations:rows.length,pass,intervalChecks:8,intervalErr,minDensity,maxBudgetExcess,maxReconExcess,maxAnalyticRatio,maxGoldenShuffle,sample,refinement,allRows:rows};
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Actual executed receipt (all rows):
+```json
+{
+  "configurations": 60,
+  "pass": 72,
+  "intervalChecks": 8,
+  "intervalErr": 5.594315114139762e-17,
+  "minDensity": 6.003996988891477e-7,
+  "maxBudgetExcess": -0.0014503851487263075,
+  "maxReconExcess": -0.0014485025073100455,
+  "maxAnalyticRatio": 1.0000000000000002,
+  "maxGoldenShuffle": 0.000021957498402211395,
+  "sample": [
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 1,
+      "B": [
+        0.8768731597627699,
+        0.09332393459621212,
+        0.0223276620433187,
+        0.0056101782444306384
+      ],
+      "sum": 0.9981349346467314,
+      "rec": 0.043615562568004376,
+      "target": 0.04547820546368874,
+      "tailBound": 0.005848321280251314
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8779520505810391,
+        0.09214902814427536,
+        0.022388497948565768,
+        0.0056358908196660635
+      ],
+      "sum": 0.9981254674935464,
+      "rec": 0.04383757441110938,
+      "target": 0.04570967225014717,
+      "tailBound": 0.005878087013510299
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8774103698670445,
+        0.09268460955908354,
+        0.02243628772120235,
+        0.005597453939465048
+      ],
+      "sum": 0.9981287210867954,
+      "rec": 0.0437341870187572,
+      "target": 0.04560303258033907,
+      "tailBound": 0.005864373564531661
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8774106388939675,
+        0.0926918130892643,
+        0.02242973544413593,
+        0.005596547016166114
+      ],
+      "sum": 0.9981287344435339,
+      "rec": 0.04373420032420392,
+      "target": 0.04560303258033906,
+      "tailBound": 0.005864373564531661
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "random",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8770961107028734,
+        0.09306516305129037,
+        0.022366021435126268,
+        0.005606077005054771
+      ],
+      "sum": 0.9981333721943448,
+      "rec": 0.04365118775746085,
+      "target": 0.0455153909993115,
+      "tailBound": 0.005853103196272047
+    }
+  ],
+  "refinement": [
+    {
+      "r": 0.5,
+      "kind": "symmetric",
+      "g": 1,
+      "maxCoarse": 0.000012592875136205328,
+      "maxFine": 0.0000031309436946680425,
+      "fine": [
+        0.8768883424951307,
+        0.09330821077738125,
+        0.022328305136385555,
+        0.005610071977498538
+      ]
+    },
+    {
+      "r": 0.5,
+      "kind": "balanced",
+      "g": 1,
+      "maxCoarse": 0.000005840470506252027,
+      "maxFine": 0.000001451112754763395,
+      "fine": [
+        0.8779588452428171,
+        0.09214173656101435,
+        0.022388969241614088,
+        0.005635915095659882
+      ]
+    },
+    {
+      "r": 0.5,
+      "kind": "golden",
+      "g": 1,
+      "maxCoarse": 0.000009288662152995286,
+      "maxFine": 0.0000023063395162559175,
+      "fine": [
+        0.8774219648687137,
+        0.09267338221268878,
+        0.022435898129802092,
+        0.005597478276661853
+      ]
+    },
+    {
+      "r": 0.6,
+      "kind": "random",
+      "g": 4,
+      "maxCoarse": 0.0001186034956901505,
+      "maxFine": 9.354334086220106e-7,
+      "fine": [
+        0.9154357939049046,
+        0.06150735101091652,
+        0.01725106041761642,
+        0.004353716688543119
+      ]
+    }
+  ],
+  "allRows": [
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 1,
+      "B": [
+        0.8441998518365271,
+        0.11631761156788975,
+        0.029542063952816004,
+        0.007451804487483436
+      ],
+      "sum": 0.9975113318447163,
+      "rec": 0.05816788282717443,
+      "target": 0.060653315319845476,
+      "tailBound": 0.007799781699541419
+    },
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 4,
+      "B": [
+        0.8552055816305029,
+        0.10528930465758252,
+        0.02955785854990794,
+        0.007459589569022681
+      ],
+      "sum": 0.9975123344070159,
+      "rec": 0.05343515999932702,
+      "target": 0.05591959370746729,
+      "tailBound": 0.0077546524005937196
+    },
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8437369964609126,
+        0.11610561879339919,
+        0.030180982360658866,
+        0.007476466726020351
+      ],
+      "sum": 0.997500064340991,
+      "rec": 0.05846532869609028,
+      "target": 0.06096201764868816,
+      "tailBound": 0.007839479624881266
+    },
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8546167270590831,
+        0.1057009491328419,
+        0.029687989371355233,
+        0.007494038249668682
+      ],
+      "sum": 0.9974997038129488,
+      "rec": 0.05370715522298577,
+      "target": 0.056204203192772306,
+      "tailBound": 0.007794120634948705
+    },
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8439084473867264,
+        0.11618294328702922,
+        0.029933683353111903,
+        0.0074796909382177385
+      ],
+      "sum": 0.9975047649650852,
+      "rec": 0.05832780305912078,
+      "target": 0.060819794589876054,
+      "tailBound": 0.007821190289659146
+    },
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.85489338576509,
+        0.10551345515122525,
+        0.029619674648167893,
+        0.007479066862245256
+      ],
+      "sum": 0.9975055824267285,
+      "rec": 0.053581902896853655,
+      "target": 0.05607308001092469,
+      "tailBound": 0.007775937121262187
+    },
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8439082859526901,
+        0.11616267079936406,
+        0.02995234913287947,
+        0.0074822717969612275
+      ],
+      "sum": 0.9975055776818949,
+      "rec": 0.058328612611630096,
+      "target": 0.06081979458987605,
+      "tailBound": 0.007821190289659146
+    },
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8548933906874889,
+        0.10551305855034276,
+        0.029620082915997426,
+        0.00747906746692419
+      ],
+      "sum": 0.9975055996207532,
+      "rec": 0.053581920023994624,
+      "target": 0.05607308001092469,
+      "tailBound": 0.007775937121262187
+    },
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "random",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8441526945921203,
+        0.11621640778576682,
+        0.0296964358312813,
+        0.007446375140154941
+      ],
+      "sum": 0.9975119133493233,
+      "rec": 0.058218050368646065,
+      "target": 0.06070290887768679,
+      "tailBound": 0.00780615923922844
+    },
+    {
+      "D": 5,
+      "r": 0.4,
+      "kind": "random",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8551097483925747,
+        0.10536113694927,
+        0.029577192827348373,
+        0.007462449327069673
+      ],
+      "sum": 0.9975105274962627,
+      "rec": 0.053479077851209415,
+      "target": 0.05596531670867458,
+      "tailBound": 0.007760993040030687
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 1,
+      "B": [
+        0.8767113896934207,
+        0.09349236879480273,
+        0.02231603057119835,
+        0.005613541562673367
+      ],
+      "sum": 0.9981333306220951,
+      "rec": 0.04365563759323245,
+      "target": 0.04551988270476617,
+      "tailBound": 0.005853680812216354
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 4,
+      "B": [
+        0.8910469833193966,
+        0.07930386934479967,
+        0.02218458325645832,
+        0.005597655825152066
+      ],
+      "sum": 0.9981330917458067,
+      "rec": 0.0401028151341551,
+      "target": 0.041967258228735045,
+      "tailBound": 0.00581981159362855
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8778218613073964,
+        0.09221937574933614,
+        0.022440419956391146,
+        0.0056421381388457315
+      ],
+      "sum": 0.9981237951519694,
+      "rec": 0.04387779348417449,
+      "target": 0.045751561612546475,
+      "tailBound": 0.005883473823456698
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8905352597471122,
+        0.07967629816774754,
+        0.02228552654650064,
+        0.0056265176406286345
+      ],
+      "sum": 0.998123602101989,
+      "rec": 0.040306941293975614,
+      "target": 0.04218085562774675,
+      "tailBound": 0.0058494322234148195
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8772663472051163,
+        0.09276008503878443,
+        0.022498929988001258,
+        0.005601525523022758
+      ],
+      "sum": 0.9981268877549248,
+      "rec": 0.0437741480129397,
+      "target": 0.04564482421576827,
+      "tailBound": 0.005869747807167779
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8907673556689308,
+        0.07951477799623952,
+        0.022234013166127466,
+        0.005611773703990977
+      ],
+      "sum": 0.9981279205352889,
+      "rec": 0.04021284434254757,
+      "target": 0.04208244861026024,
+      "tailBound": 0.0058357856254373786
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8772666263393643,
+        0.09276818497896494,
+        0.02249161441945738,
+        0.005600663781302428
+      ],
+      "sum": 0.998127089519089,
+      "rec": 0.04377434899144631,
+      "target": 0.04564482421576827,
+      "tailBound": 0.005869747807167779
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.890767332149276,
+        0.07951483769866642,
+        0.022233977028882867,
+        0.005611774222623256
+      ],
+      "sum": 0.9981279210994485,
+      "rec": 0.04021284490456081,
+      "target": 0.042082448610260226,
+      "tailBound": 0.0058357856254373786
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "random",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8769410348049629,
+        0.0932062223920385,
+        0.02237498773330017,
+        0.005609366702687357
+      ],
+      "sum": 0.9981316116329888,
+      "rec": 0.04369114092999145,
+      "target": 0.045557102318042525,
+      "tailBound": 0.005858467110491505
+    },
+    {
+      "D": 5,
+      "r": 0.5,
+      "kind": "random",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.890964022708932,
+        0.07936866064798748,
+        0.022196968123397574,
+        0.00560191605951303
+      ],
+      "sum": 0.99813156753983,
+      "rec": 0.04013560865935568,
+      "target": 0.04200157301666366,
+      "tailBound": 0.005824570198527908
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 1,
+      "B": [
+        0.9070933737166563,
+        0.06960272238811868,
+        0.01748166537670505,
+        0.004368615213686075
+      ],
+      "sum": 0.9985463766951661,
+      "rec": 0.034004200172270925,
+      "target": 0.035455936577014034,
+      "tailBound": 0.0045594962747629204
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 4,
+      "B": [
+        0.9152194371916235,
+        0.06157680580661483,
+        0.017278061248742767,
+        0.0043597819314661
+      ],
+      "sum": 0.9984340861784472,
+      "rec": 0.031236555385194795,
+      "target": 0.03268875835467378,
+      "tailBound": 0.004533115168424163
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.9064500381230213,
+        0.07022867323844574,
+        0.017481868637973776,
+        0.004377652775095741
+      ],
+      "sum": 0.9985382327745365,
+      "rec": 0.03417652600714151,
+      "target": 0.03563639382278174,
+      "tailBound": 0.004582702378430347
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.9147309814707323,
+        0.0619440096657384,
+        0.017363259594298037,
+        0.004381679647425448
+      ],
+      "sum": 0.9984199303781942,
+      "rec": 0.03139552035014064,
+      "target": 0.03285513171467339,
+      "tailBound": 0.00455618700228377
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.9067001038581338,
+        0.07003660375601228,
+        0.017428836090114926,
+        0.004376274747624394
+      ],
+      "sum": 0.9985418184518854,
+      "rec": 0.03409696763725592,
+      "target": 0.03555325489214868,
+      "tailBound": 0.0045720110335920605
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.9149552205031524,
+        0.06177922895781765,
+        0.017320462124744113,
+        0.0043716505415619476
+      ],
+      "sum": 0.9984265621272761,
+      "rec": 0.031322274311363675,
+      "target": 0.03277848140796306,
+      "tailBound": 0.004545557517240535
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.9066989853511551,
+        0.07004374112338774,
+        0.017423963509769786,
+        0.004375116325653165
+      ],
+      "sum": 0.9985418063099658,
+      "rec": 0.03409695554258397,
+      "target": 0.035553254892148674,
+      "tailBound": 0.0045720110335920605
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.9149552132582428,
+        0.06177923951356356,
+        0.017320459326725105,
+        0.004371649764868247
+      ],
+      "sum": 0.9984265618633997,
+      "rec": 0.03132227431588552,
+      "target": 0.03277848140796306,
+      "tailBound": 0.004545557517240535
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "random",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.9070030954920831,
+        0.06973076615137971,
+        0.017440726111842317,
+        0.004370428752341745
+      ],
+      "sum": 0.9985450165076469,
+      "rec": 0.0340318329628747,
+      "target": 0.03548492734257273,
+      "tailBound": 0.004563224375056655
+    },
+    {
+      "D": 5,
+      "r": 0.6,
+      "kind": "random",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.9151401906781486,
+        0.06163901118827408,
+        0.01728919433917248,
+        0.004363366155979318
+      ],
+      "sum": 0.9984317623615745,
+      "rec": 0.03126209606326435,
+      "target": 0.03271548651986573,
+      "tailBound": 0.00453682169804334
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 1,
+      "B": [
+        0.8443312420014143,
+        0.11621311961368459,
+        0.029483291101357723,
+        0.007483099822636798
+      ],
+      "sum": 0.9975107525390935,
+      "rec": 0.058148674819592266,
+      "target": 0.06063468238287761,
+      "tailBound": 0.007797385575932937
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 4,
+      "B": [
+        0.8552503811628169,
+        0.1052569032230469,
+        0.029547912448614298,
+        0.0074578848514896805
+      ],
+      "sum": 0.9975130816859679,
+      "rec": 0.05341872763234263,
+      "target": 0.05590241498839275,
+      "tailBound": 0.007752270140883333
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.843852403090774,
+        0.11599107342306399,
+        0.030181380788215684,
+        0.007474240648414355
+      ],
+      "sum": 0.9974990979504681,
+      "rec": 0.05844564029095942,
+      "target": 0.060943289877151,
+      "tailBound": 0.00783707130591402
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8546620483038009,
+        0.10566780821449485,
+        0.029678870801288514,
+        0.007491726113531432
+      ],
+      "sum": 0.9975004534331157,
+      "rec": 0.05369063776501861,
+      "target": 0.056186937040544734,
+      "tailBound": 0.007791726250441527
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8440318838187829,
+        0.11606346132351968,
+        0.029940381529114227,
+        0.007469104178679636
+      ],
+      "sum": 0.9975048308500964,
+      "rec": 0.05830918658823634,
+      "target": 0.06080111050982182,
+      "tailBound": 0.007818787589247598
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8549385030244097,
+        0.10548055351544985,
+        0.029610662293123466,
+        0.007476622999305961
+      ],
+      "sum": 0.9975063418322889,
+      "rec": 0.05356543546300003,
+      "target": 0.056055854140254185,
+      "tailBound": 0.0077735483228019145
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8440317166040775,
+        0.11604150382511746,
+        0.029961351945039762,
+        0.007471092878263448
+      ],
+      "sum": 0.9975056652524982,
+      "rec": 0.058310017754036374,
+      "target": 0.06080111050982182,
+      "tailBound": 0.007818787589247598
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8549385082305483,
+        0.1054801620656805,
+        0.029611030051132914,
+        0.007476658868209571
+      ],
+      "sum": 0.9975063592155713,
+      "rec": 0.05356545277884444,
+      "target": 0.056055854140254185,
+      "tailBound": 0.0077735483228019145
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "random",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8442810074541568,
+        0.11610345642250934,
+        0.029685406764425853,
+        0.007441795448647237
+      ],
+      "sum": 0.9975116660897392,
+      "rec": 0.058199157878804794,
+      "target": 0.06068426070538296,
+      "tailBound": 0.007803761156414689
+    },
+    {
+      "D": 7,
+      "r": 0.4,
+      "kind": "random",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8551546302865474,
+        0.10532852591382263,
+        0.029567970126429498,
+        0.007460160304187706
+      ],
+      "sum": 0.9975112866309872,
+      "rec": 0.05346264324908953,
+      "target": 0.0559481239433143,
+      "tailBound": 0.007758608832450932
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 1,
+      "B": [
+        0.8768731597627699,
+        0.09332393459621212,
+        0.0223276620433187,
+        0.0056101782444306384
+      ],
+      "sum": 0.9981349346467314,
+      "rec": 0.043615562568004376,
+      "target": 0.04547820546368874,
+      "tailBound": 0.005848321280251314
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 4,
+      "B": [
+        0.8911474987285479,
+        0.07923030715389383,
+        0.022164456878563034,
+        0.005592535922558123
+      ],
+      "sum": 0.9981347986835629,
+      "rec": 0.040066097550695706,
+      "target": 0.04192883371103798,
+      "tailBound": 0.005814483071751945
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8779520505810391,
+        0.09214902814427536,
+        0.022388497948565768,
+        0.0056358908196660635
+      ],
+      "sum": 0.9981254674935464,
+      "rec": 0.04383757441110938,
+      "target": 0.04570967225014717,
+      "tailBound": 0.005878087013510299
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.890636076236851,
+        0.07960275087915007,
+        0.022265124468470777,
+        0.005621365746082335
+      ],
+      "sum": 0.9981253173305541,
+      "rec": 0.04027003672235973,
+      "target": 0.042142235543853906,
+      "tailBound": 0.005844076581386423
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8774103698670445,
+        0.09268460955908354,
+        0.02243628772120235,
+        0.005597453939465048
+      ],
+      "sum": 0.9981287210867954,
+      "rec": 0.0437341870187572,
+      "target": 0.04560303258033907,
+      "tailBound": 0.005864373564531661
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8908680733925336,
+        0.07944137168044955,
+        0.02221355007257585,
+        0.005606637286244643
+      ],
+      "sum": 0.9981296324318036,
+      "rec": 0.04017602639971893,
+      "target": 0.042043918626181995,
+      "tailBound": 0.005830442478005189
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8774106388939675,
+        0.0926918130892643,
+        0.02242973544413593,
+        0.005596547016166114
+      ],
+      "sum": 0.9981287344435339,
+      "rec": 0.04373420032420392,
+      "target": 0.04560303258033906,
+      "tailBound": 0.005864373564531661
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8908680509329467,
+        0.07944142949015684,
+        0.022213514890517778,
+        0.005606637260845035
+      ],
+      "sum": 0.9981296325744664,
+      "rec": 0.040176026541883125,
+      "target": 0.04204391862618198,
+      "tailBound": 0.005830442478005189
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "random",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.8770961107028734,
+        0.09306516305129037,
+        0.022366021435126268,
+        0.005606077005054771
+      ],
+      "sum": 0.9981333721943448,
+      "rec": 0.04365118775746085,
+      "target": 0.0455153909993115,
+      "tailBound": 0.005853103196272047
+    },
+    {
+      "D": 7,
+      "r": 0.5,
+      "kind": "random",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.8910645793655314,
+        0.07929523785432065,
+        0.022176670530888495,
+        0.0055967882692507555
+      ],
+      "sum": 0.9981332760199914,
+      "rec": 0.04009886124559728,
+      "target": 0.04196311708092234,
+      "tailBound": 0.005819237319752475
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 1,
+      "B": [
+        0.907531248707208,
+        0.06923589343647632,
+        0.017423603085796012,
+        0.004358869621793276
+      ],
+      "sum": 0.9985496148512737,
+      "rec": 0.03392901320650846,
+      "target": 0.0353775157138185,
+      "tailBound": 0.004549411655144227
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "symmetric",
+      "e": 0,
+      "g": 4,
+      "B": [
+        0.9153972519975839,
+        0.061440691306468384,
+        0.017239840376921448,
+        0.0043501389906996785
+      ],
+      "sum": 0.9984279226716735,
+      "rec": 0.031167467942378884,
+      "target": 0.03261645789121274,
+      "tailBound": 0.004523088898106908
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.9067477407355596,
+        0.06997911742959564,
+        0.017447431302362284,
+        0.004367181688710138
+      ],
+      "sum": 0.9985414711562276,
+      "rec": 0.0341009401755795,
+      "target": 0.03555757382718839,
+      "tailBound": 0.004572566431929424
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "balanced",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.9149095182177692,
+        0.06180699900029759,
+        0.01732485581570608,
+        0.00437198817870035
+      ],
+      "sum": 0.9984133612124733,
+      "rec": 0.03132608133630742,
+      "target": 0.032782463269323735,
+      "tailBound": 0.004546109702060061
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.9070674253825802,
+        0.06971285222048888,
+        0.017398301093654207,
+        0.0043664574452810185
+      ],
+      "sum": 0.9985450361420043,
+      "rec": 0.03402154506116507,
+      "target": 0.03547461878188835,
+      "tailBound": 0.004561898734033566
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "golden",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.9151334381613595,
+        0.06164261629027519,
+        0.017282154304378402,
+        0.004361981396950158
+      ],
+      "sum": 0.9984201901529633,
+      "rec": 0.03125299728315266,
+      "target": 0.03270598249651369,
+      "tailBound": 0.004535503727138765
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.9070674058830112,
+        0.06971881964281086,
+        0.01739291769266322,
+        0.004365890912583568
+      ],
+      "sum": 0.9985450341310689,
+      "rec": 0.03402154305782012,
+      "target": 0.03547461878188835,
+      "tailBound": 0.004561898734033566
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "shuffle",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.9151334309212513,
+        0.06164262675633666,
+        0.017282151500773196,
+        0.004361980667753362
+      ],
+      "sum": 0.9984201898461146,
+      "rec": 0.031252997287499404,
+      "target": 0.03270598249651369,
+      "tailBound": 0.004535503727138765
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "random",
+      "e": 0.2,
+      "g": 1,
+      "B": [
+        0.9074020055962234,
+        0.06938467387650939,
+        0.01740109026331131,
+        0.004360487050925773
+      ],
+      "sum": 0.9985482567869698,
+      "rec": 0.033956583997187886,
+      "target": 0.03540644235807399,
+      "tailBound": 0.004553131509686436
+    },
+    {
+      "D": 7,
+      "r": 0.6,
+      "kind": "random",
+      "e": 0.2,
+      "g": 4,
+      "B": [
+        0.9153181258426231,
+        0.06150273250585058,
+        0.01725095492725086,
+        0.0043537153221589525
+      ],
+      "sum": 0.9984255285978835,
+      "rec": 0.031192952129812882,
+      "target": 0.032643126939484124,
+      "tailBound": 0.0045267872296842265
+    }
+  ]
+}
+```
+
+Interpretation: 60 main configurations, 72 integrations including refinement, 8 independent analytic interval comparisons, maximum interval discrepancy 5.594315114139762e-17. All passivity and budget assertions completed; max signed budget inequality excess -0.0014503851487263075 (negative means slack), max signed reconstruction excess -0.0014485025073100455. Max golden/shuffled absolute band-weight difference 0.000021957498402211395. No evidence that the golden ordering creates distinct high-frequency root-accessible weight. This supplies a rigorous window-integrated physical constraint under specified damping and geometry, not a universal obstruction to observing individual resonances or a new physical law. Status: model-level exact bound, local numerical experiment, independent audit pending; P1 physical identification OPEN. No routine notification.
+
+RESUME HERE / manager handoff: C12 translates C11's static budget into a directly measurable real-frequency weighted absorption tail bound, robust to arbitrary bounded mass disorder and finite depth. Do not interpret this as a raw-power or linewidth bound. Next consider independently normalized distributed forcing with fixed total actuation energy, if manager assigns; avoid repeating SC bulk counts or standard root sum rules. 
