@@ -748,3 +748,103 @@ Band outputs (P,C,P+C,P-C,C/P):
 Seeded 10000 uniform relative-phase draws applied to analytic leading response (not 10000 PDE runs): exp mean .549557058 (MC SE .001086529), power .533978101 (SE .001140081). Incoherent response not zero; only cross term disappears. Coarse-to-fine stability supports comparative result over chosen band, not all bands. Physical omega=c/ell times dimensionless omega; eps is fractional angular radius modulation. Prediction: relative rotation switches angular conversion at fixed conserved flux, and contrast occurs with matched entrance radius/slope even when asymptotic threshold differs. This is a scoped exclusion of this two-bump interference signature as evidence for special arithmetic physics. No prime statistics or zeta modes emerge; no claim of novelty in general Born interference, no routine user notification.
 
 RESUME HERE PS6: P1 OPEN. Manager can audit derivative/phase convention and compare threshold controls. Retire externally prescribed two-bump geometry as direct arithmetic generator. Next investigate a genuinely autonomous geometric degree of freedom (e.g. elastic angular phase field coupled by metric variation to the scalar wave) with positive conserved total energy, rather than optimizing fixed phases. Derive backreaction and test whether any relative phase locking arises without input arithmetic and survives initial-condition/random controls; coordinate with manager to avoid duplicate strain or rotor experiments. No other files or gates changed.
+
+
+## PS7 — 2026-12-02: autonomous metric phase backreaction, conserved wave–rotor energy
+
+Manager checkpoint, P1 OPEN. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD 9b179049b18b19544a0de88bc3c0f664dc9ff40b (P-M8 distinct lane), PS6 blob 3c00c66fc5ef73c0fe6a2b12c5ad5e025a08e61e, old state/log/protocol headers and continuity. Latest separate physics-first priority supersedes old queue; no changes elsewhere. Earlier complete transcripts unavailable; supplied mission and prior lane records sufficient for this experiment.
+
+PS6 imposed two orientations and found interference generic to both tapers. Here their orientations are canonical dynamical variables coupled reciprocally to the scalar wave by the same action, not imposed phases or adjustable spectral frequencies. Take closed 0<=x<=2, periodic theta, homogeneous Dirichlet wave endpoints. Dimensionless x=physical axial distance/ell, time=c t_phys/ell. Let a=a0(x)[1+eps sum_j f_j(x) cos(theta+q_j)], j=0,1, f_j=sin^4(pi(x-j)) for j<=x<=j+1 and zero otherwise. a0=e^-x or (1+x/2)^-2, matched entrance radius and slope. eps=.3, dimensionless inertia I=1 for both phase coordinates; these are declared model parameters, not measured constants or fits. Energy unit E0, physical inertia for angle q is I E0 ell²/c². This is an ideal scalar-wave medium with internally mobile metric parameters, not Einstein dynamics, Maxwell, or a validated material. Closed finite cavity makes energy exchange unambiguous but does not measure open cusp resonances. No zeta, prime or golden frequencies in action.
+
+Action density integrated over x,theta is [a u_t² - a u_x² - a^-1 u_theta²]/2 plus I sum qdot²/2. Consequently p=a u_t, P_j=I qdot_j and
+H= sum P_j²/(2I) + integral [p²/a + a u_x² + u_theta²/a]/2.
+Hamilton equations: u_t=p/a, p_t=partial_x(a u_x)+partial_theta(a^-1 u_theta); qdot=P/I;
+Pdot_j= (1/2) integral (partial_qj a)[p²/a²-u_x²+u_theta²/a²].
+In particular the time-dependent metric wave equation is partial_t(a u_t)=partial_x(a u_x)+partial_theta(a^-1 u_theta), not a u_tt=... . Omitting a_t u_t would violate reciprocal exchange. The boundary flux vanishes; H is exactly conserved by Hamilton's equations and positive (eps<1). Wave-only Hdot=-sum qdot_j Pdot_j, rotor Hdot=+same. Under simultaneous q_j->q_j+delta and u,p(theta)->u,p(theta+delta) action invariant, so continuum J=sum P_j+integral p u_theta is conserved; the finite angular lattice retains discrete rotation, not exact continuous J, and J was not tested. Hamiltonian Liouville volume preservation rules out an attracting synchronized lower-dimensional set with positive phase-volume basin in this closed finite model, but permits libration or statistical locking. On bounded energy sublevel the lattice wave and momenta are bounded by positivity and Dirichlet endpoints; this is not a claim about irreversible open systems.
+
+Discretize with axial/angle arithmetic edge means A=(a_i+a_neighbor)/2; H_wave=sum p_i²/(2 vol a_i)+ (vol/2) sum [A_x (du/dx)² + (du/dtheta)²/A_theta]. Canonical nodal p includes vol. The exact split flows of rotor kinetic, wave kinetic, and wave potential are elementary shears, including reciprocal forces. Symmetric composition R(h/2) V(h/2) K(h) V(h/2) R(h/2) is symplectic and reversible, second order, not exactly energy-conserving at finite h. No numerical damping or imposed phase difference. Initial q independent uniform [-pi,pi], P independent uniform [-.5,.5], same seed for each geometry; initial wave angularly uniform sine fundamental, zero momentum, amplitude normalized to wave energy 1 in each case (same total energy per paired seed). At t=20..40 measure R=|mean exp(i(q1-q0))| (temporal coherence) and unwrapped relative winding. Prespecified finite-window proxy R>.9 and phase range<pi; not proof of asymptotic locking. Uncoupled exact drift q=q0+Pt shows high R can arise merely from close initial velocities. No population inference from 16 paired seeds.
+
+Executed local NumPy split-step experiment: coarse nx=nt=16, h=.01 for exponential, power and eps=0; refined nx=nt=32,h=.005 for both coupled geometries. First shell command reached timeout after refined exponential completed; independently reran refined power exit 0. No refined uncoupled claim (exact rotor drift is grid-independent). Central finite-difference torque checked for nonzero test wave momentum and angular dependence, max error <1e-8; short 100-step reversal residual <1e-9; energy drift asserted <.005. No CI or lab run. Receipts below, in order R mean, proxy count/16, mean absolute winding over last 20 units, mean/max over ensemble of max wave energy excursion from 1, maximum sampled relative total H drift:
+exp coarse .328861056,1,1.101942628,.005697789/.008273522,8.924415e-5
+power coarse .319160132,0,1.121591459,.004748260/.008658531,8.188137e-5
+uncoupled coarse .322228059,1,1.099059367,.000090568/.000090568,8.852537e-5 (wave energy variation is numerical error; rotor P constant)
+exp fine .327967461,1,1.103468671,.005847983/.008396956,2.302597e-5
+power fine .319354004,0,1.121084185,.004654776/.009086441,2.063749e-5.
+Short reversal residuals respectively 7.77e-16,3.89e-16,2.22e-16,6.66e-16,3.89e-16.
+Only proxy-positive trajectory is ID12 in exp and also uncoupled; R=.95221 (fine exp) vs .94835 uncoupled. Power fine R=.89041 for same ID. No new locked ID. Other refined exp R by seed: .06760,.34077,.28392,.21954,.25713,.08943,.18372,.14590,.12521,.21833,.18441,.67182,.95221,.64996,.12738,.73013; power fine .07164,.46412,.18499,.21909,.18854,.14089,.20239,.15461,.10513,.21381,.19580,.68018,.89041,.54964,.12958,.71885. The modest reciprocal wave energy exchange is numerically resolved; it does not produce a robust new locked population in this preparation. No spectral/arithmetic claim; no prime or zeta mode test justified by the result. It is a weak-backreaction finite-window negative control, not a general no-go or decisive falsification of RH-as-physics.
+
+Reproduction (executed algorithm; run individual cases with sufficient time):
+~~~python
+import numpy as np
+def run(kind, eps, nx, nt, dt, T=40., seeds=16):
+    rng=np.random.default_rng(20261202)
+    q=rng.uniform(-np.pi,np.pi,(seeds,2)); P=rng.uniform(-.5,.5,(seeds,2))
+    x=np.linspace(0,2,nx+1); dx=x[1]; dth=2*np.pi/nt; vol=dx*dth
+    th=np.arange(nt)*dth
+    a0=np.exp(-x) if kind=='exp' else (1+x/2)**-2
+    f=np.stack([np.where((x>=j)&(x<=j+1),np.sin(np.pi*(x-j))**4,0.) for j in [0,1]])
+    f[:,[0,-1]]=0
+    u=np.broadcast_to(np.sin(np.pi*x/2)[None,:,None],(seeds,nx+1,nt)).copy(); u[:,[0,-1]]=0
+    p=np.zeros_like(u)
+    def geom(q):
+        z=th[None,None,:]+q[:,:,None]
+        a=a0[None,:,None]*(1+eps*np.einsum('jx,bjt->bxt',f,np.cos(z)))
+        da=-eps*a0[None,None,:,None]*f[None,:,:,None]*np.sin(z)[:,:,None,:]
+        return a,da
+    def potential(u,a):
+        A=(a[:,1:]+a[:,:-1])/2; B=(a+np.roll(a,-1,axis=2))/2
+        du=np.diff(u,axis=1); dv=np.roll(u,-1,axis=2)-u
+        kx=vol/dx**2; kt=vol/dth**2
+        E=.5*(kx*np.sum(A*du**2,axis=(1,2))+kt*np.sum(dv**2/B,axis=(1,2)))
+        gu=np.zeros_like(u); g_a=np.zeros_like(a)
+        w=kx*A*du; gu[:,1:]+=w;gu[:,:-1]-=w
+        w=kt*dv/B; gu+=np.roll(w,1,axis=2)-w
+        w=.25*kx*du**2;g_a[:,1:]+=w;g_a[:,:-1]+=w
+        w=-.25*kt*(dv/B)**2;g_a+=w+np.roll(w,1,axis=2)
+        gu[:,[0,-1]]=0
+        return E,gu,g_a
+    def energy(q,P,u,p):
+        a,_=geom(q); V,_,_=potential(u,a)
+        W=V+.5*np.sum(p*p/(vol*a),axis=(1,2)); return W+.5*np.sum(P*P,axis=1),W
+    V,_,_=potential(u,geom(q)[0]);u/=np.sqrt(V)[:,None,None]
+    H0,_=energy(q,P,u,p)
+    def step(q,P,u,p,h):
+        q+=.5*h*P
+        a,da=geom(q)
+        _,g,ga=potential(u,a);p-=.5*h*g;P-=.5*h*np.einsum('bxt,bjxt->bj',ga,da)
+        v=p/(vol*a);u+=h*v;P+=.5*h*vol*np.einsum('bxt,bjxt->bj',v*v,da)
+        _,g,ga=potential(u,a);p-=.5*h*g;P-=.5*h*np.einsum('bxt,bjxt->bj',ga,da)
+        q+=.5*h*P
+    a,da=geom(q); testu=u+.1*np.sin(th)[None,None,:]*u; testp=.07*vol*a*testu
+    _,_,ga=potential(testu,a); ga-=.5*testp**2/(vol*a*a)
+    analytic=np.einsum('bxt,bjxt->bj',ga,da)
+    for j in range(2):
+        delta=np.zeros_like(q);delta[:,j]=1e-5
+        fd=(energy(q+delta,P,testu,testp)[0]-energy(q-delta,P,testu,testp)[0])/2e-5
+        assert np.max(abs(fd-analytic[:,j]))<1e-8
+    initial=tuple(v.copy() for v in (q,P,u,p))
+    n=round(T/dt);dt=T/n; errors=0.;hist=[];max_exchange=np.zeros(seeds)
+    for i in range(n+1):
+        if i%max(1,round(.1/dt))==0 or i==n:
+            H,W=energy(q,P,u,p);errors=max(errors,np.max(abs(H/H0-1)));max_exchange=np.maximum(max_exchange,abs(W-1))
+            hist.append((i*dt,(q[:,1]-q[:,0]).copy()))
+        if i<n:step(q,P,u,p,dt)
+    times=np.array([v[0] for v in hist]);dif=np.array([v[1] for v in hist]); tail=dif[times>=T/2]
+    R=abs(np.mean(np.exp(1j*tail),axis=0)); winding=abs(tail[-1]-tail[0])/(2*np.pi)
+    locking=(R>.9)&(np.ptp(tail,axis=0)<np.pi)
+    print(kind,eps,nx,nt,dt,'Rmean',R.mean(),'lock',locking.sum(),'windingmean',winding.mean(),'exchange mean/max',max_exchange.mean(),max_exchange.max(),'error',errors,flush=True)
+    print('R',np.round(R,5),'locked IDs',np.flatnonzero(locking),flush=True)
+    assert errors<.005
+    if eps==0:assert max_exchange.max()<.005 and np.max(abs(P-initial[1]))<1e-12
+    q,P,u,p=[v.copy() for v in initial]
+    for i in range(100):step(q,P,u,p,dt)
+    for i in range(100):step(q,P,u,p,-dt)
+    rev=max(np.max(abs(v-w)) for v,w in zip((q,P,u,p),initial)); print('reverse',rev,flush=True);assert rev<1e-9
+    return R,locking
+for kind,eps in [('exp',.3),('power',.3),('exp',0.)]:run(kind,eps,16,16,.01)
+for kind in ['exp','power']:run(kind,.3,32,32,.005)
+~~~
+
+Physical discriminator: independently calibrate c,ell,E0,I, modulate two mechanically free annular deformation orientations rather than driving their phase, measure their relative angular velocity and scalar cavity energy; model predicts opposite signed energy exchange and time-dependent mass term. This preparation does not discriminate arithmetic physics from generic wave mechanics. For meaningful follow-up do not merely increase the coupling until something locks. Compute frozen metric cavity eigenfrequencies versus relative orientation and derive the adiabatic rotor potential from conserved wave action, with controlled scale separation and independently tested frequency curvature; compare exponential/power and phase-random controls to actual dynamical libration boundary. If phase selection remains a generic wave-action effect, retire it as arithmetic generator. No routine notification; manager audit requested. No other lane or schedule modified.
+
+RESUME HERE PS7: P1 OPEN. Derive adiabatic wave-action torque from a single independently computed instantaneous scalar eigenbranch, then measure the trapping separatrix against full reciprocal dynamics at slow rotor speed. Keep finite-cavity eigenvalues separate from open scattering poles. 
