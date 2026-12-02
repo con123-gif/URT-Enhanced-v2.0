@@ -533,3 +533,92 @@ g=4.25,l=0,D rates on h=.2,.1,.05: .44490656,.44727401,.44787437; N: .90600404,.
 Falsifiable physical prediction: change clamped to zero-flux walls with identical negative inverse-square restoring profile and independently calibrated g=.1, radius ratio exp(4); clamped field has lowest oscillation frequency about .05643 c/a, free walls instead admit growth about .01017 c/a, predicted sign exact. At g=4.25, same geometry admits 5 vs 9 unstable angular modes counting multiplicity, measurable by angular-resolved perturbation ringdown/growth. Scalar wave energy conservation holds in both; boundary work during physical switching not modeled, compare separate static experiments. Negative restoring profile is stipulated, not independently realized; no spontaneous arithmetic, material identification, or claim that ordinary passive media implement this negative stiffness. The boundary-sensitive onset decisively rejects treating the numerical 1/4 in THIS model as universal regardless of physical wall conditions, not the overarching RH-as-physics hypothesis. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped inertia formulas, P1 OPEN. No notification warranted for this model-specific audit.
 
 RESUME HERE: manager can use the boundary-dependent angular count to reject the unqualified radial critical-line identification while preserving P-M5's Dirichlet result. Next audit the independently derived transverse mediator: full conserved positive energy and on-shell retarded response, not just static logarithmic Green function; compare actual poles versus finite-core/outer-boundary controls. No competing queue or edits to manager board, old research, registry, workflows or physical gates.
+
+
+## P-A4 — 2026-12-02 UTC — independent transverse-mediator PDE audit and free-wall acoustic control
+
+Internal handoff to manager, no routine notification. Read AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD.md db3069dbc314f467ddf9502c6384aca9370c0433 (P-M6), AUDIT.md 88fefe5423f24505ebcb80461b4bfec6080b8088 (P-A3). Prior history in board is repository-reported, not independently rerun. Latest assignment explicitly separates physical discovery from RH reconstruction. No old project/physical gates/workflows modified.
+
+AGREE with P-M6 boundary signs, infinite-exterior compliance, positive energy, clamped cutoff and line residue. In units a and a/c, take m,C,K>0 and 0<v<1. Variation at inner radius gives -C u_r(1)=K(q-u(1)), the outward normal of the exterior points toward decreasing r. The spring force in line equation is -K(q-u). Thus the power at the boundary cancels exactly with spring/line power. At fixed axial k and delta=k²-omega²>0, the exterior radial operator is -r^-1(r u')'+delta u=0. Surface compliance for d=2 is G=K0(s)/(C s K1(s)), s=sqrt(delta), and A=(1-v²)k² satisfies A-delta=1/[m(K^-1+G)]. Differentiate the Bessel expression: dG/d(omega²)=(1-delta C² G²)/(2C delta). This also equals the radial kinetic norm for unit traction, via the weak-form derivative (valid for conservative evanescent or closed-wall problem); hence Z=[1+G'_omega²/(m(K^-1+G)²)]^-1 is the line fraction of the kinetic norm. It is not an amplitude or an energy-decay rate. For k→0 at fixed positive constants, delta/A²→0 by G~[log(2/s)-gamma]/C; substitute back to obtain delta~4 exp(-2gamma+2C/K-2C/(mA)), Z~2C delta/(m A²). The actual dispersion tends to omega/|k|=1, not a logarithmic ladder.
+
+Causal continuation sign check, not a resonance-pole computation: with exp(-i omega t) and omega> |k|>0, q_b=sqrt((omega+i0)²-k²) is positive/outgoing, radial solution H0^(1)(q_b r), and G_ret=H0^(1)(q_b)/(C q_b H1^(1)(q_b)). Bessel Wronskian gives Im G_ret=2/[pi C q_b² |H1^(1)(q_b)|²]>0. For traction f, time-averaged outward power supplied to bulk is omega |f|² Im G_ret/2>0. The effective spring 1/(K^-1+G_ret) has negative imaginary part, not gain; real closed-wall poles and open radiating resonances are not interchangeable. No zeta or arithmetic premise.
+
+NEW control: finite free outer wall u'(R)=0, R>1, retains a uniform transverse zero mode. With unit inner traction, integrating -(r u')'+delta r u=0 gives delta int_1^R r u dr=1/C. The normalized constant Neumann mode has mass area B=(R²-1)/2, so G_N(delta)=1/(C B delta)+O(1) as delta↓0 at fixed R; the remaining discrete transverse eigenvalues are strictly positive and the regular trace resolvent finite in this one-dimensional finite annulus. Equivalently the exact free-wall compliance is (K0(s)+b I0(s))/(C s (K1(s)-b I1(s))), b=K1(sR)/I1(sR). The clamped formula uses b=-K0(sR)/I0(sR); G_D(0)=log(R)/C. Both decrease strictly by positive resolvent derivative in delta. Therefore a finite free wall has exactly one below-light-line branch for every k!=0 (A>0); finite clamped wall has one iff A>1/[m(K^-1+log(R)/C)], strict. At k=0 the free system has a translation zero mode, not a bound oscillation. There are other standing transverse modes above the light line, not excluded by this argument. For fixed R and k→0:
+  delta/A → m/(m+C B), Z → m/(m+C B),
+  omega²/k² → (m v²+C B)/(m+C B).
+This follows by substitution of the compliance pole into the exact dispersion and derivative, or directly from uniform displacement q=u with line and bulk inertial masses. Order of limits matters: R→infinity first yields the essential singularity; k→0 first at finite free R yields ordinary acoustic propagation and finite line spectral weight. This is a concrete wall-sensitive prediction, independent of primes, zeta frequencies or golden constants. It rejects treating the static log response as a universal observable logarithmic frequency law.
+
+Executed independent physical-radius weak-form finite element experiment (local CPU, OPENBLAS_NUM_THREADS=1 python /tmp/rh_pa4.py, exit 0). Assemble the coupled line plus radial linear FEM system in physical r (geometric mesh for resolution, not transformed differential equation), consistent kinetic mass, three-point Gauss quadrature. Subtract k² times mass before shift-invert; variational lower bound -A ensures nearest eigenvalue to shift -A-1e-5 is lowest. Compare continuum Bessel root and direct quadrature of radial eigenmode norm, not manager derivative code. Clamped/free wall, two outer radii, three mesh sizes, small-k limit. No lab or CI receipt, no certified continuum frequency enclosure. Reproduction code:
+```python
+import numpy as np
+from scipy.sparse import diags
+from scipy.sparse.linalg import eigsh
+from scipy.special import k0,k1,i0,i1
+from scipy.optimize import brentq
+from scipy.integrate import quad
+def fem(R,k,wall,N):
+ r=np.geomspace(1,R,N+1); h=np.diff(r)
+ q,w=np.polynomial.legendre.leggauss(3); t=(q+1)/2; w=w/2
+ rr=r[:-1,None]+h[:,None]*t
+ z=np.array([1-t,t]); grad=np.array([-1.,1.])
+ S=np.einsum('eq,q,i,j->eij',rr,w,grad,grad)/h[:,None,None]
+ M=np.einsum('eq,q,iq,jq->eij',rr,w,z,z)*h[:,None,None]
+ def assemble(a):
+  d=np.r_[a[:,0,0],0]+np.r_[0,a[:,1,1]]; o=a[:,0,1]
+  if wall=='D':d=d[:-1];o=o[:-1]
+  return d,o
+ sd,so=assemble(S);md,mo=assemble(M)
+ d=np.r_[1-.75*k*k,sd]; d[1]+=1
+ o=np.r_[-1.,so]; m=np.r_[1.,md]; p=np.r_[0.,mo]
+ L=diags([o,d,o],[-1,0,1],format='csc'); B=diags([p,m,p],[-1,0,1],format='csc')
+ e,v=eigsh(L,k=1,M=B,sigma=-.75*k*k-1e-5,which='LM',tol=1e-11)
+ vv=v[:,0]; Z=vv[0]**2/(vv@(B@vv))
+ residual=np.linalg.norm(L@vv-e[0]*(B@vv))/max(1,np.linalg.norm(B@vv))
+ return -e[0],Z,residual
+def G(D,R,wall):
+ s=np.sqrt(D);x=s*R
+ if x>300:return k0(s)/(s*k1(s))
+ b=-k0(x)/i0(x) if wall=='D' else k1(x)/i1(x)
+ return (k0(s)+b*i0(s))/(s*(k1(s)-b*i1(s)))
+def exact(R,k,wall):
+ A=.75*k*k
+ if wall=='D' and A<=1/(1+np.log(R)):return None
+ d=brentq(lambda D:A-D-1/(1+G(D,R,wall)),1e-16,A,xtol=1e-15)
+ s=np.sqrt(d);x=s*R
+ b=0 if x>300 else (-k0(x)/i0(x) if wall=='D' else k1(x)/i1(x))
+ trace=(A-d)*G(d,R,wall)
+ norm=quad(lambda l: np.exp(2*l)*(trace*(k0(s*np.exp(l))+b*i0(s*np.exp(l)))/(k0(s)+b*i0(s)))**2,0,np.log(R),epsabs=1e-10)[0]
+ return d,1/(1+norm)
+for R,k in [(10,.6),(10,.8),(100,.6),(100,.4),(10,.05),(10,.025),(10,.0125)]:
+ for wall in ['D','N']:
+  ex=exact(R,k,wall)
+  for N in [200,800,3200]:
+   d,z,res=fem(R,k,wall,N)
+   assert res<1e-7,(R,k,wall,N,res)
+   assert (d>0)==(ex is not None),(R,k,wall,N,d,ex)
+   if ex is not None and N==3200:
+    assert abs(d/ex[0]-1)<2e-4,(R,k,wall,d,ex)
+    assert abs(z/ex[1]-1)<2e-4,(R,k,wall,z,ex)
+   print(R,k,wall,N,'delta',d,'Z',z,'res',res,'exact',ex,flush=True)
+print('ALL 42 sign/residual checks; bound-mode fine-grid comparisons passed')
+```
+Actual stdout: 42 sign/residual cases passed, ten bound-mode fine-grid pairs each satisfied both relative tolerances 2e-4. Maximum residual <1.1e-11. Selected N=3200 results, m=C=K=1,v=.5 (illustrative dimensionless independent inputs):
+```
+R k wall    delta                 Z
+10 .6 D    -.010474862141984398   .29693977034528246
+10 .6 N     .01454166834194659    .13296402819443048
+10 .8 D     .08300128151932862    .584508195939205
+10 .8 N     .08522330262922623    .552113401267067
+100 .6 D    .005175072660705715   .13323464710537378
+100 .6 N    .005175107643011656   .13322899524104762
+100 .4 D   -.000386854467436318   .003355061445861639
+100 .4 N    .0000568101028851631  .0011082452531678234
+10 .05 N    .0000373030211031104  .019988329441525274
+10 .025 N   .00000929303525984057 .019848331257051106
+10 .0125 N  .00000232122241271773 .01981355327671978
+```
+All three small-k clamped cases had negative detuning, as expected (not absence of modes). For R=10 the free limit is 1/50.5=.019801980198, delta/A at k=.0125 approximately .0198078. The numerical test independently confirms the cutoff switch and finite-wall oscillator strength, not the exponentially tiny infinite-radius detuning. No random/power control repeated: P-M6 already includes density controls; this audit holds same constitutive coefficients and changes only boundary condition/size. Model parameters not material measurements.
+
+Falsifiable physical test: independently calibrate spring, bulk speed, line inertia and bare speed in a scalar cylindrical wave analogue; compare clamped and zero-normal-flux outer walls with identical geometry and longitudinal forcing. At R=10,k=.6 the lowest mode crosses the bulk line with wall switch (delta signs above), and at low k the free-wall line weight tends to known inertial fraction rather than exponentially vanishing. Finite length, damping, vector elasticity, nonaxisymmetric channels and ability to realize boundary conditions limit inference. These are predictions of the specified scalar model, not evidence of spontaneous prime statistics. No claim of novel physical law or decisive falsification of the broad RH hypothesis. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped equations; P1 remains OPEN. No user-facing routine notification.
+
+RESUME HERE: manager may integrate free-wall order-of-limits and radiation-sign audit into P-M6. Next independent audit of derivative boundary coupling should check positive energy, causal response and actual on-shell poles with independent controls. Do not use static logarithm as dispersion or return to proof-equivalent arithmetic criteria.
