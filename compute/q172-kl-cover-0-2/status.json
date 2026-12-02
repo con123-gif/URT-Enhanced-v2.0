@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 2053.66,
+  "tail": ", 1/16] not certified (stalled at [(0.10529771188841913, 0.1052), 33 s\n    slab [1/32, 3/64] CERTIFIED: 443781 boxes, 60 s\n    slab [3/64, 1/16] CERTIFIED: 421327 boxes, 57 s\n    slab [1/16, 3/32] not certified (stalled at [(0.10006474721725336, 0.1000), 28 s\n    slab [1/16, 5/64] CERTIFIED: 400697 boxes, 55 s\n    slab [5/64, 3/32] CERTIFIED: 380983 boxes, 53 s\n    slab [3/32, 1/8] not certified (stalled at [(0.09929945701725826, 0.0992), 43 s\n    slab [3/32, 7/64] CERTIFIED: 362903 boxes, 49 s\n    slab [7/64, 1/8] CERTIFIED: 345755 boxes, 47 s\n    slab [1/8, 5/32] not certified (stalled at [(0.0969105230538363, 0.09691), 41 s\n    slab [1/8, 9/64] CERTIFIED: 330107 boxes, 44 s\n    slab [9/64, 5/32] CERTIFIED: 315493 boxes, 43 s\n    slab [5/32, 3/16] CERTIFIED: 809801 boxes, 111 s\n    slab [3/16, 7/32] CERTIFIED: 545429 boxes, 75 s\n    slab [7/32, 1/4] CERTIFIED: 446081 boxes, 62 s\n    slab [1/4, 9/32] CERTIFIED: 384341 boxes, 52 s\n    slab [9/32, 5/16] CERTIFIED: 338269 boxes, 46 s\n    slab [5/16, 11/32] CERTIFIED: 303025 boxes, 41 s\n    slab [11/32, 3/8] CERTIFIED: 273455 boxes, 38 s\n    slab [3/8, 13/32] CERTIFIED: 248891 boxes, 35 s\n    slab [13/32, 7/16] CERTIFIED: 228131 boxes, 31 s\n    slab [7/16, 15/32] CERTIFIED: 209983 boxes, 29 s\n    slab [15/32, 1/2] CERTIFIED: 194257 boxes, 27 s\n    slab [1/2, 17/32] CERTIFIED: 180783 boxes, 25 s\n    slab [17/32, 9/16] CERTIFIED: 168631 boxes, 23 s\n    slab [9/16, 19/32] CERTIFIED: 158521 boxes, 22 s\n    slab [19/32, 5/8] CERTIFIED: 148835 boxes, 21 s\n    slab [5/8, 21/32] CERTIFIED: 140061 boxes, 19 s\n    slab [21/32, 11/16] CERTIFIED: 132711 boxes, 19 s\n    slab [11/16, 23/32] CERTIFIED: 125701 boxes, 17 s\n    slab [23/32, 3/4] CERTIFIED: 119893 boxes, 17 s\n    slab [3/4, 25/32] CERTIFIED: 113785 boxes, 16 s\n    slab [25/32, 13/16] CERTIFIED: 108761 boxes, 15 s\n    slab [13/16, 27/32] CERTIFIED: 104111 boxes, 15 s\n    slab [27/32, 7/8] CERTIFIED: 99633 boxes, 14 s\n    slab [7/8, 29/32] CERTIFIED: 96045 boxes, 13 s\n    slab [29/32, 15/16] CERTIFIED: 92535 boxes, 13 s\n    slab [15/16, 31/32] CERTIFIED: 89187 boxes, 12 s\n    slab [31/32, 1] CERTIFIED: 85913 boxes, 12 s\n    slab [1, 33/32] CERTIFIED: 83205 boxes, 12 s\n    slab [33/32, 17/16] CERTIFIED: 80347 boxes, 11 s\n    slab [17/16, 35/32] CERTIFIED: 77789 boxes, 11 s\n    slab [35/32, 9/8] CERTIFIED: 75751 boxes, 11 s\n    slab [9/8, 37/32] CERTIFIED: 73575 boxes, 11 s\n    slab [37/32, 19/16] CERTIFIED: 71633 boxes, 10 s\n    slab [19/16, 39/32] CERTIFIED: 70063 boxes, 10 s\n    slab [39/32, 5/4] CERTIFIED: 68419 boxes, 10 s\n    slab [5/4, 41/32] CERTIFIED: 66931 boxes, 10 s\n    slab [41/32, 21/16] CERTIFIED: 65467 boxes, 9 s\n    slab [21/16, 43/32] CERTIFIED: 64231 boxes, 9 s\n    slab [43/32, 11/8] CERTIFIED: 63399 boxes, 9 s\n    slab [11/8, 45/32] CERTIFIED: 62301 boxes, 9 s\n    slab [45/32, 23/16] CERTIFIED: 61695 boxes, 9 s\n    slab [23/16, 47/32] CERTIFIED: 61529 boxes, 9 s\n    slab [47/32, 3/2] CERTIFIED: 60637 boxes, 9 s\n    slab [3/2, 49/32] CERTIFIED: 59997 boxes, 9 s\n    slab [49/32, 25/16] CERTIFIED: 59795 boxes, 9 s\n    slab [25/16, 51/32] CERTIFIED: 59281 boxes, 9 s\n    slab [51/32, 13/8] CERTIFIED: 59235 boxes, 8 s\n    slab [13/8, 53/32] CERTIFIED: 58531 boxes, 8 s\n    slab [53/32, 27/16] CERTIFIED: 58495 boxes, 9 s\n    slab [27/16, 55/32] CERTIFIED: 57607 boxes, 8 s\n    slab [55/32, 7/4] CERTIFIED: 57611 boxes, 8 s\n    slab [7/4, 57/32] CERTIFIED: 57217 boxes, 8 s\n    slab [57/32, 29/16] CERTIFIED: 57951 boxes, 8 s\n    slab [29/16, 59/32] CERTIFIED: 57113 boxes, 8 s\n    slab [59/32, 15/8] CERTIFIED: 57121 boxes, 8 s\n    slab [15/8, 61/32] CERTIFIED: 56469 boxes, 8 s\n    slab [61/32, 31/16] CERTIFIED: 56129 boxes, 8 s\n    slab [31/16, 63/32] CERTIFIED: 56179 boxes, 8 s\n    slab [63/32, 2] CERTIFIED: 55799 boxes, 8 s\n[4] COVER of [0, 2]: 69 slabs certified, 0 uncovered: \n[4] THEOREM: for every real beta in [0, 2] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta\nALL CHECKS PASSED: Q172 (2054 s)\n",
+  "id": "q172-kl-cover-0-2",
+  "question": "Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certify Dt(Tw) <= Dt(w) for every real beta in [0, 2] (slabs of width 1/32, bisected to 1/2048 on failure)? Exit 0 = THEOREM on [0, 2]; non-zero = the printed slabs are uncovered.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py --cover 0 2",
+  "utc": "2026-12-02T13:20:14Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "26d317e070b3e7fc36a8a148bb623eedf8b4b06c",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46884288681",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}

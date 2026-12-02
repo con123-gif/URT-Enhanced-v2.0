@@ -1,0 +1,82 @@
+[0] Q168 (runs Q167, Q166, Q165) and Q169 certificates executed unmodified; all assertions passed (133 s). Q169 A: chi2(LTw||q) <= (19/20) chi2(Lw||q) for all beta in [0, 8]
+[1] phi = h/t^2 table: 3486 grid points on [-1, 10], rigorous enclosures, monotone-consistent
+[2] THEOREM (beta = 0, every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_0. Boxes {'boxes': 418121, 'neg': 206634, 'def': 1, 'chi2': 0, 'outside': 2426, 'maxdepth': 44} in 56 s (Q170 C needed 2.74M boxes / 1002 s on CI)
+[3] THEOREM (every real beta in [1, 33/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 83205, 'neg': 39749, 'def': 1, 'chi2': 1379, 'outside': 474, 'maxdepth': 38} in 13 s
+[3] THEOREM (every real beta in [3, 97/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 111619, 'neg': 53629, 'def': 1, 'chi2': 669, 'outside': 1511, 'maxdepth': 54} in 16 s
+    slab [0, 1/32] not certified (stalled at [(0.10316465131914271, 0.1031), 39 s
+    slab [0, 1/64] CERTIFIED: 493193 boxes, 66 s
+    slab [1/64, 1/32] CERTIFIED: 468519 boxes, 63 s
+    slab [1/32, 1/16] not certified (stalled at [(0.10529771188841913, 0.1052), 33 s
+    slab [1/32, 3/64] CERTIFIED: 443781 boxes, 60 s
+    slab [3/64, 1/16] CERTIFIED: 421327 boxes, 57 s
+    slab [1/16, 3/32] not certified (stalled at [(0.10006474721725336, 0.1000), 28 s
+    slab [1/16, 5/64] CERTIFIED: 400697 boxes, 55 s
+    slab [5/64, 3/32] CERTIFIED: 380983 boxes, 53 s
+    slab [3/32, 1/8] not certified (stalled at [(0.09929945701725826, 0.0992), 43 s
+    slab [3/32, 7/64] CERTIFIED: 362903 boxes, 49 s
+    slab [7/64, 1/8] CERTIFIED: 345755 boxes, 47 s
+    slab [1/8, 5/32] not certified (stalled at [(0.0969105230538363, 0.09691), 41 s
+    slab [1/8, 9/64] CERTIFIED: 330107 boxes, 44 s
+    slab [9/64, 5/32] CERTIFIED: 315493 boxes, 43 s
+    slab [5/32, 3/16] CERTIFIED: 809801 boxes, 111 s
+    slab [3/16, 7/32] CERTIFIED: 545429 boxes, 75 s
+    slab [7/32, 1/4] CERTIFIED: 446081 boxes, 62 s
+    slab [1/4, 9/32] CERTIFIED: 384341 boxes, 52 s
+    slab [9/32, 5/16] CERTIFIED: 338269 boxes, 46 s
+    slab [5/16, 11/32] CERTIFIED: 303025 boxes, 41 s
+    slab [11/32, 3/8] CERTIFIED: 273455 boxes, 38 s
+    slab [3/8, 13/32] CERTIFIED: 248891 boxes, 35 s
+    slab [13/32, 7/16] CERTIFIED: 228131 boxes, 31 s
+    slab [7/16, 15/32] CERTIFIED: 209983 boxes, 29 s
+    slab [15/32, 1/2] CERTIFIED: 194257 boxes, 27 s
+    slab [1/2, 17/32] CERTIFIED: 180783 boxes, 25 s
+    slab [17/32, 9/16] CERTIFIED: 168631 boxes, 23 s
+    slab [9/16, 19/32] CERTIFIED: 158521 boxes, 22 s
+    slab [19/32, 5/8] CERTIFIED: 148835 boxes, 21 s
+    slab [5/8, 21/32] CERTIFIED: 140061 boxes, 19 s
+    slab [21/32, 11/16] CERTIFIED: 132711 boxes, 19 s
+    slab [11/16, 23/32] CERTIFIED: 125701 boxes, 17 s
+    slab [23/32, 3/4] CERTIFIED: 119893 boxes, 17 s
+    slab [3/4, 25/32] CERTIFIED: 113785 boxes, 16 s
+    slab [25/32, 13/16] CERTIFIED: 108761 boxes, 15 s
+    slab [13/16, 27/32] CERTIFIED: 104111 boxes, 15 s
+    slab [27/32, 7/8] CERTIFIED: 99633 boxes, 14 s
+    slab [7/8, 29/32] CERTIFIED: 96045 boxes, 13 s
+    slab [29/32, 15/16] CERTIFIED: 92535 boxes, 13 s
+    slab [15/16, 31/32] CERTIFIED: 89187 boxes, 12 s
+    slab [31/32, 1] CERTIFIED: 85913 boxes, 12 s
+    slab [1, 33/32] CERTIFIED: 83205 boxes, 12 s
+    slab [33/32, 17/16] CERTIFIED: 80347 boxes, 11 s
+    slab [17/16, 35/32] CERTIFIED: 77789 boxes, 11 s
+    slab [35/32, 9/8] CERTIFIED: 75751 boxes, 11 s
+    slab [9/8, 37/32] CERTIFIED: 73575 boxes, 11 s
+    slab [37/32, 19/16] CERTIFIED: 71633 boxes, 10 s
+    slab [19/16, 39/32] CERTIFIED: 70063 boxes, 10 s
+    slab [39/32, 5/4] CERTIFIED: 68419 boxes, 10 s
+    slab [5/4, 41/32] CERTIFIED: 66931 boxes, 10 s
+    slab [41/32, 21/16] CERTIFIED: 65467 boxes, 9 s
+    slab [21/16, 43/32] CERTIFIED: 64231 boxes, 9 s
+    slab [43/32, 11/8] CERTIFIED: 63399 boxes, 9 s
+    slab [11/8, 45/32] CERTIFIED: 62301 boxes, 9 s
+    slab [45/32, 23/16] CERTIFIED: 61695 boxes, 9 s
+    slab [23/16, 47/32] CERTIFIED: 61529 boxes, 9 s
+    slab [47/32, 3/2] CERTIFIED: 60637 boxes, 9 s
+    slab [3/2, 49/32] CERTIFIED: 59997 boxes, 9 s
+    slab [49/32, 25/16] CERTIFIED: 59795 boxes, 9 s
+    slab [25/16, 51/32] CERTIFIED: 59281 boxes, 9 s
+    slab [51/32, 13/8] CERTIFIED: 59235 boxes, 8 s
+    slab [13/8, 53/32] CERTIFIED: 58531 boxes, 8 s
+    slab [53/32, 27/16] CERTIFIED: 58495 boxes, 9 s
+    slab [27/16, 55/32] CERTIFIED: 57607 boxes, 8 s
+    slab [55/32, 7/4] CERTIFIED: 57611 boxes, 8 s
+    slab [7/4, 57/32] CERTIFIED: 57217 boxes, 8 s
+    slab [57/32, 29/16] CERTIFIED: 57951 boxes, 8 s
+    slab [29/16, 59/32] CERTIFIED: 57113 boxes, 8 s
+    slab [59/32, 15/8] CERTIFIED: 57121 boxes, 8 s
+    slab [15/8, 61/32] CERTIFIED: 56469 boxes, 8 s
+    slab [61/32, 31/16] CERTIFIED: 56129 boxes, 8 s
+    slab [31/16, 63/32] CERTIFIED: 56179 boxes, 8 s
+    slab [63/32, 2] CERTIFIED: 55799 boxes, 8 s
+[4] COVER of [0, 2]: 69 slabs certified, 0 uncovered: 
+[4] THEOREM: for every real beta in [0, 2] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta
+ALL CHECKS PASSED: Q172 (2054 s)
