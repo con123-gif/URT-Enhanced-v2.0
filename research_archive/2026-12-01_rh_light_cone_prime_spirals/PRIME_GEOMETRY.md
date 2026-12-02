@@ -1794,3 +1794,111 @@ print('max grid error',maxerr)
 ~~~
 
 Conditional discriminator: prepare equal-flux hyperbolic BPS vortices with calibrated intrinsic curvature, magnetic and total energy, resolve vortex multiplicities, and independently measure neutral pulse initial return curvature. Compare one triple core and three single cores at specified positions with the same flux. Finite surface extent, pinning, non-BPS corrections, material loss, calibration and backreaction are not covered; especially d->1 sends cores to large physical separation and is an infinite-plane result. Prepared maps do not establish a physical operation realizing the compositions. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact magnetic composition law and explicit order effect. RETIRED / SUPERSEDED for universal arithmetic factorization of this solution sector; no general RH-as-physics falsification. No substantial fundamental physics discovery warranting notification: known vortex/moduli mathematics, model-level physical predictions. Manager handoff: audit degree pullback, cross-term sign, separated limit, ring critical-value proof and normalized observables; distinguish field preparation from actual causal composition. RESUME HERE: retire universal prime decomposition in hyperbolic BPS model; do not repeat map geometry sweeps. If independently justified, test a dynamic selection mechanism (e.g. non-BPS perturbation with independently specified local potential and moduli stability) against generic indecomposable equilibria, not an imposed map factorization or preset spectral target. No protected edits or schedule changes.
+
+
+## P-G16 — 2026-12-02 UTC — universal convex near-BPS splitting stiffness, no prime-selective local stability
+
+P1 OPEN; physics first. Preflight root AGENTS 8db0201d, continuity 61459cfd, leading RESEARCH_STATE 81eb3257, manager BOARD 2445f8e9 P-M16, own P-G15 (prior recorded commit 6dc099b6). Dedicated AGENTS not found; root rules and user's lane override applied. Earlier full conversation transcripts not independently retrieved; prior exact equations from own record and board. No old gate/queue/workflow edits. Prior known literature: Manton–Rink https://doi.org/10.1088/1751-8113/43/43/434024 (hyperbolic BPS construction); Shah https://arxiv.org/abs/hep-th/9402075 (near-critical moduli potential approximation), Krusch et al. https://doi.org/10.1103/PhysRevD.110.056050 (ordinary vortex dynamics). No priority claim for vortex attraction/repulsion or for the exact integral formula without a fuller literature audit.
+
+### Exact signed Hessian in the whole relative tangent space
+
+Retain curvature -1/ell², dimensionless spatial coordinate z in the disk, physical time unit ell/c_wave, flux 2pi(k-1), energy unit E0, q=|phi|²=f_F², B=1-q. At critical coupling all proper holomorphic maps of degree k have identical BPS energy. Introduce a small, independently specified local scalar-potential detuning epsilon E0 int U(1-|phi|²)dA. On the BPS family it gives effective potential 2pi epsilon E0 J_U, J_U=int U(B)dA/(2pi). Require U in C²[0,1], U(0)=U'(0)=0, U''>0 on (0,1). Standard detuning U(B)=B²; controls B³, B⁴ and positive convex combinations. For controls choose a bounded smooth continuation outside the interval of BPS values if needed to maintain full field potential bounded below for negative epsilon; only BPS values are used in the derivation. Positive kinetic energy and time-independent detuning conserve energy; moduli approximation is leading order for weak detuning and slow motion, not the full non-BPS PDE. Winding flux is unchanged. No arithmetic amplitudes, prime labels or fitted constants enter.
+
+At coincident core F_0=z^k consider F_a=z^(k-m)(z^m-a)/(1-a z^m), 1<=m<=k, small real a (complex mode obtained replacing a by complex a in numerator and conjugate in denominator). The monic numerator coefficients of a general degree-k Blaschke product and conjugate reciprocal denominator supply all complex tangent coordinates at the power map; m=k is a target automorphism (two gauge coordinates), m=1 is infinitesimal domain translation, m=2..k-1 span the 2(k-2) real relative vortex directions. Rotation multiplies each by a distinct weight m, so the rotationally invariant energy is stationary there and the Hessian is diagonal in these complex coordinates, with identical real and imaginary stiffness in each. The m=k-1 direction is exactly the generic indecomposable ring family of P-G15 for a nonzero sufficiently small.
+
+Use x=-log |z|>0; dA/(2pi) after angular average is dx/sinh²x. Define q=(k sinh x/sinh(kx))², B=1-q, A=sinh(mx)/sinh(kx). Expand log q_a at fixed x>0:
+log q_a=log q+a w cos(m theta)+a² u+other angular harmonics of order a²+O(a³),
+where w=4[(m/k)cosh(mx)-coth(kx)sinh(mx)]=4 sinh(kx) A'/k and u=2[A²-(m/k)²].
+Direct expansion uses F_1=z^(k+m)-z^(k-m), F_2=z^(k+2m)-z^k; the angular mean of the log derivative squared at order a² is -2(m/k)², not -2. Then the angle-averaged q_a second Taylor coefficient is q_2=q(u+w²/4). Independently the radial Taubes equation away from zeros is Delta_g log q_a=2(q_a-1) with Delta_g=sinh²x(partial_x²+partial_theta²), implying q_2/sinh²x=u''/2. The identity is pointwise for x>0 in Taylor coefficients at a=0, not a claim the perturbed log has no zeros. q_a itself is regular at moving zeros. Differentiation under the integral is justified by the smooth rational expression for q_a, analytic in a in a neighborhood of 0 on compact r<1; near r=1 the finite Blaschke maps and all these derivatives extend with 1-q_a=O((1-r)²) uniformly for small a (expand boundary Taylor or use Schwarz reflection and q_a=1, radial derivative zero at boundary). Thus U integrable there with dominated second parameter derivatives; near r=0 q_a and its derivatives are bounded and hyperbolic area finite. u' vanishes at x=0 and infinity, so the integration-by-parts boundary term is zero.
+
+Write J_U(a)=J_U(0)+a² C_U(k,m)+o(a²). Taylor and integrate by parts once:
+C_U = int_0^infty [-U'(B) u''/2 + U''(B) q² w²/(4 sinh² x)] dx
+= int U''(B) [B' u'/2 + 4 q (A')²] dx.
+Using B'=2q[k coth(kx)-coth x], u'=4 A A', we obtain the exact sign-definite stiffness law
+C_U(k,m) = 4 int_0^infty U''(B) q A²
+ [m coth(mx)-k coth(kx)] [m coth(mx)-coth x] dx.
+For x>0, t coth(tx) strictly increases with t>0, since its derivative has sign sinh(2tx)-2tx>0. Hence C_U<0 for EVERY integer k>=3, EVERY genuine splitting mode 2<=m<=k-1, and EVERY such strictly convex local detuning. C_U=0 at m=1 and m=k, as translation/gauge require. U(B)=B gives zero by flux conservation (not a strictly convex control). This is an exact all-degree result, not an extrapolation from the numerical sweep. Physical Hessian in the real a coordinate is 4pi epsilon E0 C_U, not C_U alone. A positive moduli metric implies at leading order all genuine relative modes have squared-frequency sign sign(epsilon C_U); no absolute frequency without computing that metric. Negative detuning stabilizes coincident cores locally (modulo translations), positive detuning destabilizes them, independent of primality of degree k OR winding k-1. In particular positive detuning lowers energy in the indecomposable ring direction even at composite degrees, not toward an enforced prime factorization. This rules out prime-dependent local stability at the radial configurations by this entire class of convex local potential perturbations. It does not exclude global minima at other configurations, nonconvex potentials, other fields, or genuinely dynamical nonlinear selection. No full time-dependent simulation or claim of finite-epsilon spectral gap.
+
+### Executed independent numerical checks
+
+Local container command OPENBLAS_NUM_THREADS=1 python /tmp/pg16.py, exit 0. 741 genuine complex relative mode coefficients (k=3..40); six potential controls (B²/B³/B⁴ and three seeded positive random convex mixtures). Two Gauss-Legendre radial quadratures of 48 and 96 nodes evaluate the raw Taylor coefficients including flux; the independent sign-definite integral was evaluated separately on the fine grid. Thus 4446 relative mode/control sign comparisons, all negative, plus 76 translation/gauge controls. Maximum raw coarse/fine absolute difference 1.5873e-11; maximum absolute flux/zero-mode residual 1.6013e-11; raw vs sign-integral discrepancy 6.7015e-14. Independent nonlinear finite-displacement polar integrations (eight k,m pairs, three potentials, two radial/angular grids 48x192 and 96x384, baseline and two displacements .01,.005) yield 24 extrapolated curvature checks at each resolution, 144 integrations total; maximum extrapolated-vs-Taylor discrepancy 1.2263e-9, maximum grid discrepancy 9.1779e-11. These are numerical checks, not interval certificates. An initial raw formula error (-2 instead of -2(m/k)² in log derivative coefficient) triggered the sign assertion and was corrected by re-derivation before final run; the direct displacement and sign-integral checks are independent of that Taylor expansion.
+
+| degree k | B² coefficient range over genuine modes |
+|---|---|
+|3| -.265073 |
+|4| -.547203 to -.127583 |
+|5| -.793009 to -.068115 |
+|6| -.999092 to -.040183 |
+|12| -2.016581 to -.005166 |
+|17| -2.841556 to -.001825 |
+|32| -5.406769 to -.000274 |
+|40| -6.755558 to -.000141 |
+
+No prime classifier or frequency fitting performed. No inference of physical RH. Model-level conditional lab test: tune scalar self-coupling on either side of BPS at independently calibrated curvature/flux and probe all angular splitting perturbations of prepared coincident vortices; expect reversal of relative-mode restoring-force sign at critical coupling for all degrees, with neutral translations and fixed total flux. For fixed k, epsilon must be small enough that corrections to the effective Hessian do not dominate; the observed small high-degree coefficients prohibit uniform-in-k finite-detuning conclusions. Real material loss, pinning, finite boundary, backreaction, and kinetic calibration are unresolved. This is a local, near-critical prediction not an actual laboratory result.
+
+### Executed reproduction code (removed unused import and comments misdescribing phase test; arithmetic unchanged)
+
+~~~python
+import numpy as np
+from scipy.special import roots_legendre
+rng=np.random.default_rng(20261202)
+def coeff(k,m,y,j):
+    y=np.asarray(y,dtype=np.longdouble)
+    v=np.log(y); P=np.exp(k*v); den=-np.expm1(k*v)
+    rp=np.exp(m*v/2); rm=1/rp; diff=rp-rm
+    q=(k*(1-y)/den)**2*y**(k-1); B=1-q
+    p=2*P*diff/den
+    d=2*((k+m)*rp-(k-m)*rm)/k
+    w=d+2*p
+    u=-2*(m/k)**2+2*P*diff**2/den+p*p/2
+    q2=q*(u+w*w/4)
+    return 2/(1-y)**2*(-j*B**(j-1)*q2+j*(j-1)/4*B**(j-2)*q*q*w*w)
+def sign_integrand(k,m,y,j):
+    x=-np.log(np.asarray(y,dtype=np.longdouble))/2
+    def ls(v):return v+np.log(-np.expm1(-2*v))-np.log(2.)
+    A=np.exp(ls(m*x)-ls(k*x));q=(k*np.exp(ls(x)-ls(k*x)))**2
+    U=m/np.tanh(m*x)-k/np.tanh(k*x)
+    V=m/np.tanh(m*x)-1/np.tanh(x)
+    return 4*j*(j-1)*(1-q)**(j-2)*q*A*A*U*V/(2*y)
+def actual(k,m,a,j,n):
+    y,w=roots_legendre(n); y=(y+1)/2;w=w/2
+    z=np.sqrt(y[:,None])*np.exp(2j*np.pi*np.arange(4*n)[None,:]/(4*n)); t=z**m
+    F=z**(k-m)*(t-a)/(1-a*t)
+    d=(k-m)*z**(k-m-1)*(t-a)/(1-a*t)+z**(k-m)*m*z**(m-1)*(1-abs(a)**2)/(1-a*t)**2
+    q=((1-y[:,None])*abs(d)/(1-abs(F)**2))**2; B=1-q
+    assert np.min(B)>-1e-8
+    return np.sum(2*w/(1-y)**2*np.mean(B**j,axis=1))
+N=[48,96]; grids=[tuple((v+1)/2 if i==0 else v/2 for i,v in enumerate(roots_legendre(n))) for n in N]
+weights=np.vstack([np.eye(3),rng.dirichlet(np.ones(3),3)])
+mx=0.;zero=0.;agree=0.;signs=[];rows=[]
+for k in range(3,41):
+    for m in range(1,k+1):
+        arr=[]
+        for y,w in grids:
+            arr.append(np.array([np.sum(w*coeff(k,m,y,j)) for j in range(1,5)],float))
+        a,b=arr;agree=max(agree,max(abs(b[1:]-np.array([np.sum(w*sign_integrand(k,m,y,j)) for j in range(2,5)]))));mx=max(mx,max(abs(a-b)));zero=max(zero,abs(b[0]))
+        if m in [1,k]:
+            zero=max(zero,max(abs(b)));continue
+        vals=weights@b[1:];signs.append(vals);rows.append((k,m,*b[1:]))
+        assert np.all(vals<0),(k,m,vals)
+assert mx<1e-5 and zero<1e-5 and agree<1e-5,(mx,zero,agree)
+print('shape weights',weights,'count',len(signs),'grid diff',mx,'zero max',zero,'sign form discrepancy',agree)
+S=np.array(signs);print('ranges',S.min(axis=0),S.max(axis=0))
+for k in [3,4,5,6,7,8,11,12,16,17,24,31,32,40]:
+    A=np.array([r[2:] for r in rows if r[0]==k]);print('k',k,'B2 low high',A[:,0].min(),A[:,0].max(),'m2',A[0], 'm(k-1)',A[-1])
+err=0.;err2=0.
+for k,m in [(3,2),(4,2),(4,3),(5,4),(6,3),(8,7),(12,2),(17,16)]:
+    for j in [2,3,4]:
+        y,w=grids[1];ref=float(np.sum(w*coeff(k,m,y,j)))
+        obs=[]
+        for n in [48,96]:
+            base=actual(k,m,0,j,n)
+            v=[(actual(k,m,a,j,n)-base)/a**2 for a in [.01,.005]]
+            obs.append((4*v[1]-v[0])/3)
+        e=abs(obs[1]-ref);err=max(err,e);err2=max(err2,abs(obs[0]-obs[1]))
+        assert e<1e-5 and abs(obs[0]-obs[1])<1e-5,(k,m,j,ref,obs)
+        print('FD',k,m,j,ref,obs)
+print('FD max err',err,'grid max',err2)
+~~~
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for signed leading moduli stiffness theorem, independent audit pending; RETIRED / SUPERSEDED for prime-selective local stability via convex detuning of coincident hyperbolic vortices. P1 remains OPEN. Manager handoff: audit Taubes normalization, moving-zero differentiation, tangent basis, integration by parts and near-critical limitation. This is a decisive restriction of one particular local model, but no new fundamental RH physics; ordinary attraction/repulsion known. No user notification pending manager significance audit. RESUME HERE: retire this convex radial selection route rather than sweep more powers. If manager approves, investigate a different independent observable: kinetic moduli metric or nonlocal field-mediated splitting with independently derived causal mediator; avoid other lanes' existing multichannel scattering models. No schedules changed.
