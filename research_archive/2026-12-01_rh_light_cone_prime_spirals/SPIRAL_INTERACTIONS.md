@@ -2011,3 +2011,86 @@ for v0 in [.5,1.5,3.5,4.5]:
 Physical discriminator: calibrate bead masses, total radial inertia, torsional stiffness and initial energy separately. Observe R(t), angle mode phases and radial kinetic gain. Test whether sqrt(R/R0) times a propagating angle mode has constant asymptotic amplitude and phase slope b_j versus log(R/R0), and whether increasing initial radial energy crosses the mode-specific speed 2c_j. Finite range, nonideal constraints, actuator work, nonlinear torsion and drag must be measured separately. A frozen radius control has ordinary harmonic phases in physical time and no radial work; random and generic spectral controls show the half-envelope is insensitive to arithmetic. This is a rigorous scoped explanation of logarithmic phase and 1/2 amplitude exponent from ordinary geometry and energy exchange, not evidence for RH, not a claim of literature novelty, and not the earlier squared-prime-energy threshold.
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 OPEN. Manager handoff: independently emerging log coordinate AND half exponent coexist in a positive conservative model, but are generic across spectra and do not generate prime statistics. Do not promote coincident half factors to physical RH. No routine user notification; manager should audit the Lyapunov/variation-of-constants derivation and distinguish it from other scale-law experiments. Next distinct test, if manager agrees: allow local radial degrees of freedom and finite propagation of scale perturbations, check whether synchronization and half-envelope survive without an infinitely rigid common radial constraint; stop if only the same generic expansion law is reproduced. RESUME HERE: read current board, retain the executed local-work identity as discriminator, no further fixed-spectrum sweeps.
+
+
+## PSI20 — 2026-12-02 — local radial transport and robustness of the half-envelope (no arithmetic selection)
+
+Preflight: root AGENTS 8db0201d, continuity protocol 61459cfd, current BOARD 8872d454 (P-M26 spiral lane: dynamic scale with measured scale flux), owned PSI19 blob 160332f939ae807ef7022b6fe8084110927ab3e3, supplied conversation. The dedicated directory has no AGENTS.md (404). Other full transcripts and unrelated Cathedral records not exhaustively read; this is the separately directed RH physics project. PSI19 used an infinitely rigid common radius. This run specifically removes that assumption, calculates actual radial work and finite-stiffness bond currents, and compares disconnected expansion. No old gates, workflows, peer notes, schedules or Cathedral queues edited.
+
+### Model, local conservation and asymptotic prediction
+
+N independently moving radial coordinates R_i>0 and angular displacement q_i on ideal fixed reference guides; equal unit masses in dimensionless variables, conjugate momenta v_i,p_i. Positive Hamiltonian
+H = sum_i (v_i^2+p_i^2/R_i^2)/2 + kr ||B R||^2/2 + q^T K q/2.
+B is oriented incidence of a cycle; K=G^T diag(k_e) G is a connected positive torsion graph (unit nearest-neighbor springs in the native model). In physical units radial stiffness is energy/length^2, angular stiffness is energy, radial momentum is mass times speed and p is angular momentum; scale length and time by independent mechanical units before using the dimensionless equations. No arithmetic amplitudes, phi, zeta, prescribed expansion or fitted frequency law. This is an ideal guide/torsion mechanism, not a claim about ordinary Cartesian springs or relativistic causality. The radial spring has finite stiffness, not a rigid constraint; small radial perturbations on the uniform cycle have dispersion omega_r(k)=2 sqrt(kr)|sin(k/2)| and bounded group velocity in site-index units. No strict finite propagation support for a lattice ODE is asserted.
+
+Rdot=v; vdot=-kr B^T B R + p^2/R^3; qdot=p/R^2; pdot=-K q (componentwise powers). Total H and sum p conserved; set sum p=0. Per-site radial energy e_r,i=v_i^2/2+kr sum_incident (BR)_e^2/4, angular energy e_a,i=p_i^2/(2 R_i^2)+sum_incident k_e (Gq)_e^2/4. Work W_i=v_i p_i^2/R_i^3 transfers angular to radial energy and may have either sign. Radial edge current J_r,e=kr (BR)_e(v_plus+v_minus)/2, angular J_a,e=k_e (Gq)_e(qdot_plus+qdot_minus)/2. With plus/minus following incidence convention:
+dot e_r = W - B^T J_r; dot e_a = -W - G^T J_a.
+These identities follow from product rule, and distinguish mechanical scale energy transport from a phase-interference detector. Summing cancels currents. Integrate each of the three terms independently as part of the ODE certificate.
+
+For kr>0 and a globally positive outward solution with initial mean speed vbar_0>0, mean acceleration = mean(p_i^2/R_i^3)>=0; energy bounds vbar, so vbar tends to v_inf>0 and Rbar/t -> v_inf. The connected radial graph and energy bound give ||R-Rbar|| <= sqrt(2H/(kr lambda_2(B^TB))) at all times. A sufficient global no-collision condition is initial Rbar greater than this bound (not claimed for the numerical initial condition). Hence R_i/t -> v_inf even if individual radial velocities never converge. For kr=0 and all initial v_i>0, each speed is monotone bounded, so R_i/t -> its own v_i,infty>0; global positivity automatic. Distinct ballistic speeds generically allowed in disconnected case; no universal synchronization of velocities.
+
+Use s=log(1+t), A_i=R_i/(1+t), w=p/(1+t), P=I-11^T/N, Q=Pq. This is a derived asymptotic scale coordinate, not the assumed prime log time. Exactly
+ Q'=P diag(A_i^-2) P w, w'=-KQ-w,
+and mean acceleration in s is mean(w_i^2/A_i^3) (each individual acceleration for kr=0). A_i tends to the independently determined positive ballistic speed a_i as above. Restricted to mean-zero space, D_inf=P diag(a_i^-2)P is positive definite. Set C=D_inf^(1/2) K D_inf^(1/2); its positive eigenvalues lambda_j give limit matrix roots -1/2 +/- sqrt(1/4-lambda_j). All roots strictly stable. Since the coefficient matrix tends to this Hurwitz limit, a constant positive Lyapunov matrix solving the limiting Lyapunov equation gives eventual exponential decay of Q,w in s. This gives exponential decay of the acceleration of the relevant limiting speeds in s, hence exponential convergence of A_i to a_i (solve Abar'=vbar-Abar, or individual A_i'=v_i-A_i for kr=0; bounded relative radius contributes O(exp(-s)) for kr>0). The coefficient error is therefore integrable in s.
+
+If ALL nonzero lambda_j>1/4, the shifted limiting state matrix after multiplying (Q,w) by exp(s/2) is similar to a direct sum of pure rotations. By variation of constants its bounded rotating propagator and inverse converge after removing the integrable perturbation. Every nonzero initial angular state has a nonzero total asymptotic rotating vector, though an individual mode's limiting coefficient may vanish. In the C eigenbasis, projected angle transformed by D_inf^(-1/2) obeys
+ Y_j(t)=(1+t)^(-1/2)[a_j cos(b_j log(1+t))+c_j sin(b_j log(1+t))+o(1)],
+ b_j=sqrt(lambda_j-1/4).
+Mixed overdamped regimes not covered by this all-mode envelope assertion. In the coupled ring the frequencies are b_j=sqrt(4 sin^2(pi j/N)/v_inf^2-1/4), with v_inf measured independently; in the uncoupled ring use the full generalized matrix with individually measured limiting speeds. The half envelope and logarithmic oscillation survive finite local radial stiffness and even its removal; arithmetic is not selected. A linear coherent detector has cross term 2 Re(c_j conj(c_l) exp(i(b_j-b_l)s))/(1+t) in its squared complex signal. Degenerate b can enhance or cancel depending on excitation; no privileged golden phase. This half exponent is not the prime-energy convergence boundary or a claim about RH.
+
+Additional discriminating prediction: in coupled case the bounded radial difference r=P R satisfies rddot+kr B^TB r=P(p^2/R^3). The forcing is absolutely integrable in physical t from exponential decay of w in s and A bounded away from zero (force O((1+t)^(-1-2alpha)) for some alpha>0). Duhamel on the mean-zero radial graph yields asymptotically free oscillations in r and rdot with finite energy, possibly zero for special data. Thus equality of asymptotic *relative radii* does not imply synchronized velocities or complete conversion to mean expansion; local radial internal energy can survive. The limits kr->0 and t->infty need not commute for relative radius growth: at fixed positive kr the relative spread /t tends to zero, whereas disconnected trajectories can have different limiting velocities. This is a physical distinction measurable without a prime detector.
+
+### Executed certificate
+
+Local container Python/NumPy/SciPy DOP853, OPENBLAS_NUM_THREADS=1, exit 0. Eighteen direct physical-time integrations: four radial stiffness settings 0,.1,1,4; three distance-power angular controls 1,2,4 at kr=.5 (deliberately nonlocal angular controls, radial graph remains local); four random positive nearest-neighbor spring controls; four tighter tolerance repeats; three longer-window repeats. Initial N=8, nonuniform R and v, seeded initial angular state, all seven nonzero modes underdamped and observable in every run. All positivity and conservation checks passed over the executed time interval (not a proof of global positivity for kr>0). Maximum relative energy drift 1.508313585e-9, max absolute per-site radial integrated balance residual 4.228872807e-10, max angular residual 1.558146017e-11. Tighter runs max total drift 9.899081554e-12. At t=600 coupled native ring kr=.1,1,4 total angular work .208517935,.208522987,.208518311; l1 norm of NET integrated radial current divergence .602628723,.125266402,.186204593, respectively. These are not absolute time-integrated current magnitudes. Radial internal energy (subtract mean translational kinetic) .020669996,.036637385,.090092430, nonzero; initial .01663,.03310,.08800. Disconnected case radial work .208515163 and exactly zero radial current; individual final velocities .563563315 to .810480571. At t=600 radial spreads kr=0,.1,1,4 are 148.241568,.237527,.103240,.100343. At t=1200 spreads for 0,.1,1 are 296.391674,.363155,.081598, respectively. Coupled mean speed .6882-.6886, not all energy divided into mean kinetic; all measured values dimensionless.
+
+Using terminal speed estimates (not exact infinite-time measurements), compare measured late log-phase slope to independently calculated generalized spectrum. At t=600 disconnected max fractional phase slope error .0056684, coupled native ring <=.0004659 including tolerance refinements; at t=1200 disconnected .0044236, coupled .0001182. Late envelope span (max-min / median for sqrt(1+t) times analytic phasor magnitude over last half of physical time) <=.01234 across runs; exact finite-sample extrema not converged uniformly with solver tolerance, e.g. kr=1 .00183 to .00670, likely sensitivity of small modal amplitude to degenerate eigenbasis / phase sample; do NOT treat span as a numerical precision estimate. All seven modes exceeded the chosen 1% relative visibility cut in each run. Random and power-law controls produce the same envelope without prime selection. No laboratory, CI or independent manager replay in this run.
+
+Executed reproduction (save as psi20.py; all 18 runs included):
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import null_space
+N=8; B=np.roll(np.eye(N),-1,axis=0)-np.eye(N); U=null_space(np.ones((1,N))); rng=np.random.default_rng(20261202)
+R0=1+np.array([.05,-.04,.03,-.02,.01,-.05,.04,-.02]);v0=.65+np.array([.08,-.1,.05,-.03,.07,-.06,.02,-.03]);q0=.12*(U@rng.normal(size=N-1));p0=.09*(U@rng.normal(size=N-1))
+def run(kr,kind='ring',tol=2e-10,T=600,seed=0):
+    if kind=='ring': K=B.T@B; G=B; k=np.ones(N)
+    elif kind=='random':
+        G=B;k=np.random.default_rng(seed).uniform(.65,1.35,N);K=G.T@(k[:,None]*G)
+    else:
+        pairs=[(i,j) for i in range(N) for j in range(i+1,N)];G=np.zeros((len(pairs),N));k=[]
+        for n,(i,j) in enumerate(pairs):G[n,i]=-1;G[n,j]=1;k.append(min(j-i,N-j+i)**(-float(kind)))
+        k=np.array(k);K=G.T@(k[:,None]*G);K*=2*N/np.trace(K);k*=2*N/np.trace(G.T@(k[:,None]*G))
+    def f(t,y):
+        R,v,q,p=y[:4*N].reshape(4,N); qd=p/R**2;work=v*p*p/R**3;rad=-kr*B.T@(B@R)
+        d=B@R; dv=B@v; edge_power=kr*d*(v[np.argmax(B,axis=1)]+v[np.argmin(B,axis=1)])/2
+        rf=-B.T@edge_power
+        da=G@q; ae=k*da*(qd[np.argmax(G,axis=1)]+qd[np.argmin(G,axis=1)])/2; af=-G.T@ae
+        return np.r_[v,rad+p*p/R**3,qd,-K@q,work,rf,af]
+    def es(R,v,q,p):
+        er=.5*v*v+.25*kr*(abs(B).T@(B@R)**2); ea=.5*(p/R)**2+.25*(abs(G).T@(k*(G@q)**2));return er,ea
+    t=np.unique(np.r_[0,np.geomspace(.01,T,1600)]); y0=np.r_[R0,v0,q0,p0,np.zeros(3*N)]
+    sol=solve_ivp(f,[0,T],y0,t_eval=t,rtol=tol,atol=tol*.01,method='DOP853');assert sol.success
+    R,v,q,p,work,rf,af=sol.y.reshape(7,N,-1);er0,ea0=es(R0,v0,q0,p0); energies=np.array([es(R[:,i],v[:,i],q[:,i],p[:,i]) for i in range(len(t))]); er,ea=energies[:,0].T,energies[:,1].T;E0=sum(er0+ea0)
+    energy_drift=np.max(abs((er+ea).sum(axis=0)/E0-1)); local=np.max(abs(er-er0[:,None]-work-rf)); local_a=np.max(abs(ea-ea0[:,None]+work-af));assert min(R.ravel())>0 and max(energy_drift,local,local_a)<2e-6
+    vlim=v[:,-1] if kr==0 else np.full(N,v[:,-1].mean()); D=np.diag(1/vlim**2); Dt=U.T@D@U;Kt=U.T@K@U
+    dl,dv=np.linalg.eigh(Dt);root=(dv*np.sqrt(dl))@dv.T;inv=(dv/np.sqrt(dl))@dv.T;lam,F=np.linalg.eigh(root@Kt@root);om=np.sqrt(lam-.25);assert min(lam)>.25
+    s=np.log1p(t); Q=F.T@inv@U.T@q; Qdot=F.T@inv@U.T@(p/R**2*(1+t)); Z=np.sqrt(1+t)*(Q-1j*(Qdot+.5*Q)/om[:,None]); phase=np.unwrap(np.angle(Z),axis=1);ix=(t>=T/5); ix1=(t>=T/2);
+    slopes=np.array([np.polyfit(s[ix],ph[ix],1)[0] for ph in phase]); amp=np.abs(Z); med=np.median(amp[:,ix],axis=1); good=med>.01*np.max(med); phaseerr=max(abs(slopes[good]/om[good]-1)); envspan=max(np.ptp(amp[good][:,ix1],axis=1)/np.median(amp[good][:,ix1],axis=1));
+    mean=v.mean(axis=0); radialint=er.sum(axis=0)-N*mean**2/2
+    return dict(kr=kr,kind=kind,seed=seed,T=T,tol=tol,energy_drift=energy_drift,local_rad=local,local_ang=local_a,radial_flux_l1=float(np.abs(rf[:,-1]).sum()),angular_work=float(work[:,-1].sum()),initial_radial_internal=float(radialint[0]),final_radial_internal=float(radialint[-1]),radial_spread=float(np.ptp(R[:,-1])),vmin=float(min(vlim)),vmax=float(max(vlim)),phaseerr=float(phaseerr),envelope_span=float(envspan),min_omega=float(min(om)),max_omega=float(max(om)),good=int(sum(good)))
+if __name__=='__main__':
+    rows=[]
+    for kr in [0,.1,1,4]: rows.append(run(kr))
+    for kind in ['1','2','4']:rows.append(run(.5,kind))
+    for seed in range(4):rows.append(run(.5,'random',seed=seed))
+    for kr in [0,.1,1,4]:rows.append(run(kr,tol=2e-12))
+    for kr in [0,.1,1]:rows.append(run(kr,T=1200))
+    for x in rows:print(x,flush=True)
+    print('max errors',max(r['energy_drift'] for r in rows),max(r['local_rad'] for r in rows),max(r['local_ang'] for r in rows))
+~~~
+
+Physical test: independently calibrate the radial and torsional springs, guide geometry and starting energy; measure local radius, speed, angular displacement and both types of bond current. Test coupled vs disconnected scale transport, relative-radius collapse without velocity locking, and independently predicted log-phase slope and amplitude. Measure damping/actuator work and nonideal guides separately; extrapolation to infinite radius is not lab evidence. No literature priority asserted. Scoped result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 OPEN. It strengthens the generic nonarithmetic countermodel rather than indicating a new fundamental law. No routine notification.
+
+Manager handoff: PSI20 shows that neither infinite common-radius rigidity nor radial synchronization is necessary for the half-amplitude/log-time pair. Positive conservative local scale dynamics supports independent residual mechanical waves, with measured current balance; disconnected and random/power-law cases retain the half-envelope. Retire further expansion-envelope sweeps unless an independent discriminating mechanism emerges. Next, subject to board: investigate a different autonomous mechanism for discrete scale selection (e.g. collision-induced internal wave resonance with independently measured scale transition flux and an explicit non-arithmetic null), not a preassigned logarithmic ladder or another imposed clock. RESUME HERE: consult latest board and avoid duplicate lanes. 
