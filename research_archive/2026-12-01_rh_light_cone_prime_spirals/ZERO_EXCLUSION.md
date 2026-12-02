@@ -2388,3 +2388,87 @@ if __name__=='__main__':
 ~~~
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for this energy budget and leading flux identity. P1 OPEN. Manager: signed flux audit complete; no fundamental discovery or broad falsification, no user notification. The prepared dark family is no longer a productive standalone selector; do not repeat pole sweeps or pump-depletion fits. RESUME HERE: manager review requested. If assigned a distinct next physical model, seek native self-generated interaction channels with energy transport and measurable signed response, compare matched random/power controls; avoid duplicating spiral, scattering, or cone lanes. No previous record, gate, workflow or schedule modified.
+
+
+## P-Z22 — 2026-12-02 UTC — native topological interface, matched nonlinear pulse and signed stress
+
+Preflight: root AGENTS.md and continuity read (8db0201d, 61459cfd); own P-Z21 and manager P-M22 final handoff fetched. Manager requests nonlinear outgoing energy transport through an independently formed interface, not another dark-pump/Floquet sweep. Prior signed pump-budget result is not reused as a premise. Full earlier transcripts and unrelated Cathedral queue not recovered this cycle; no inference from those missing records. Literature check: Forgács, Lukács and Romańczukiewicz, Phys. Rev. D 77, 125012 (2008), https://doi.org/10.1103/PhysRevD.77.125012 explicitly establishes negative radiation pressure of phi4 kinks and zero average force for integrable sine-Gordon monochromatic scattering. This is an independent matched-pulse physical discriminator / replication, not a priority claim. No prime, zeta or golden data used.
+
+**Native dynamics and exact observable.** Take a dimensionless real scalar field u with action integral [u_t²/2-u_x²/2-V(u)] dx dt. In dimensional units let physical distance=x0*x, time=x0/c*t, and overall energy E0; energy flux scales as E0*c/x0, momentum E0/c, force E0/x0. Two potentials with the same stable vacuum values ±1 and same linear gap m=2: V4=(1-u²)²/2 and VSG=4(1+cos(pi*u))/pi². Static interfaces are determined by the positive-energy variational problem in the topological sector u(-infinity)=-1,u(+infinity)=1. Completing the square yields u_x=sqrt(2V(u)), with solutions U4=tanh x, USG=4 atan(exp(2x))/pi-1. Rest energies respectively 4/3 and 16/pi², not matched; do not compare displacement as if equal masses. Linearized operators -d²/dx²+4-6 sech² x and -d²/dx²+4-8 sech²(2x) are reflectionless (the Darboux chains for l=2 with scale 1 and l=1 with scale 2 respectively; apply first-order d/dx-j*a*tanh(a*x) operators to a plane wave, which remain pure plane waves at each infinity). Both have dispersion omega²=k²+4. This matches transmission magnitude and vacuum dispersion, not transmission phase or nonlinear coefficients. No physical lattice of arithmetic sites supplied.
+
+Exact continuum conservation for u_tt=u_xx-V'(u):
+e=(u_t²+u_x²)/2+V, j=-u_t*u_x, Pi=-u_t*u_x, S=(u_t²+u_x²)/2-V.
+Then e_t+j_x=0 and Pi_t+S_x=0 directly by differentiation. For a fixed interval [a,b], change in energy and momentum equals integrated differences j(a)-j(b), S(a)-S(b). Unlike energy flux, momentum flux S of either signed traveling direction is positive in linear far-field averages. For a right-moving small harmonic at positive omega, Pflux/Eflux=k/omega, increasing strictly with omega at fixed nonzero gap. If a fraction T2 of incident power goes into transmitted second harmonic at 2omega, with other outgoing power at the fundamental and reflected fundamental fraction R, the time-averaged force divided by incident power is 2R*k/omega - T2*(sqrt(4omega²-m²)/(2omega)-k/omega). Reflected higher harmonics contribute additional positive terms. This is a leading separated-linear-channel budget (no assertion that these fractions have been measured; finite nonlinear pulses also carry bound harmonics and phase-dependent stresses). It explains why conservation allows pulling as well as pushing. In SG, nonlinear integrability imposes additional constraints; it is not fixed by energy positivity or reflectionlessness.
+
+**Executed numerical experiment, local Python/NumPy, no CI or laboratory claim.** Full nonlinear PDE evolved on [-240,240), fixed outer two points at each end, 4th order centered Laplacian, velocity Verlet dt=.3 dx, to t=210. Incident right-moving packet centered at -65, carrier k=1.7, width parameter 15, peak amplitude A. Initial velocity constructed from exact vacuum dispersion via FFT (linear right-going preparation, not an exact finite-amplitude nonlinear traveling wave). Gaussian, truncated power-law, seeded smoothly randomized Gaussian envelope; all cut off smoothly near the interface. For each envelope and A the exact same incident displacement/velocity is applied to both potentials. Matching momentum to numerical accuracy, incident excitation energies differ at higher nonlinear orders; not an exact nonlinear energy match. Core momentum measured directly in |x-X|<12, X the interpolated zero, not inferred from X. Fourth order discrete Hamiltonian monitored (positive total spatial quadratic form despite negative next-neighbor weight); continuum total momentum diagnostic has discretization error. Initial core overlap <3.3e-7 in Gaussian cases. At final time outgoing packet mostly separated. Results (A, phi4 Pcore, SG Pcore):
+ .08, -.0006183517922853682, 7.08645723116342e-8
+ .12, -.0033502443981898626, 2.42279072888772e-7
+ .18, -.0216098842282194, 6.094274347854221e-7.
+At A=.12 and dx=.1, matched power-law: initial P=.3732996891, phi4 Pcore=-.0018404732910, SG=-1.3924046625e-8; random: initial P=.7096029724, phi4=-.0028770745448, SG=8.6393003758e-8. Gaussian initial P=.8539160467. Refined dx=.05: phi4 Pcore=-.0033404482620, SG=2.5337330623e-7. Phi4 kick changes 0.293% with resolution. SG final displacement -.47129 despite near-zero momentum, so displacement alone would falsely suggest a persistent force. Phi4 Gaussian final displacement -1.34162 at A=.12; no drift extrapolation. Largest absolute energy error over initial amplitude and envelope sweeps 1.532e-4 (A=.18 phi4); largest global momentum diagnostic error 2.143e-4, smaller than corresponding core kick. No rigorous discretization error bound; refinement and independent flux below are controls. Packet amplitude dependence is not a clean asymptotic exponent fit.
+
+Independent boundary stress and energy-flux quadrature (continuum expression approximated by fourth order gradients at x=-20,+20, trapezoidal time quadrature) for Gaussian A=.12:
+model dx   int j_L   int j_R   int S_L   int S_R   net S
+phi4 .1  1.313531656 1.313464023 .852307661 .855605462 -.0032978011
+phi4 .05 1.314310712 1.314286801 .853490675 .856816612 -.0033259376
+SG .1    1.314976974 1.314969859 .852379835 .852376158 +.0000036766
+SG .05   1.315742852 1.315736625 .853553339 .853549919 +.0000034193
+At fine resolution phi4 net stress and independently measured core momentum differ by 1.4511e-5 (0.435% of core kick); residual includes different integration windows, finite tails and discrete errors. Energy flux almost equal across the interface but momentum flux larger downstream. SG small stress residual not claimed resolved; it is far below phi4 signal. Fourteen trajectory executions in amplitude/envelope/refinement group (including duplicate Gaussian .12 runs), four further flux-instrumented runs; no independent second solver. This demonstrates topology, linear transmission and mass gap do not determine nonlinear signed transport. No universal critical exponent, prime spectrum or arithmetic mode inferred.
+
+Reproduction (the flux-instrumented code; first group omitted only the boundary diagnostics, which do not modify the evolution):
+~~~python
+import numpy as np
+def run(model,A,k=1.7,dx=.1,env='gauss',seed=20261202):
+    L=240.; n=int(2*L/dx); x=np.arange(n)*dx-L
+    dt=.30*dx; steps=round(210/dt); dt=210/steps
+    if model=='phi4':
+        U=np.tanh(x); V=lambda u:.5*(1-u*u)**2; dV=lambda u:2*u*(u*u-1)
+    elif model=='sg':
+        U=np.where(x<0,4/np.pi*np.arctan(np.exp(np.minimum(2*x,500)))-1,1-4/np.pi*np.arctan(np.exp(np.minimum(-2*x,500))))
+        V=lambda u:4/np.pi**2*(1+np.cos(np.pi*u)); dV=lambda u:-4/np.pi*np.sin(np.pi*u)
+    else: raise ValueError(model)
+    y=(x+65)/15
+    if env=='gauss': e=np.exp(-y*y/2)
+    elif env=='power': e=(1+y*y)**-3*np.exp(-(y/3)**8)
+    else:
+        r=np.random.default_rng(seed)
+        e=np.exp(-y*y/2)*(1+sum(.1*np.cos(j*.7*y+r.uniform(0,2*np.pi)) for j in range(1,5)))
+    e*=np.exp(-(y/2.7)**16); f=e*np.cos(k*(x+65)); f*=A/np.max(abs(f))
+    kk=2*np.pi*np.fft.fftfreq(n,dx)
+    vel=np.fft.ifft(-1j*np.sign(kk)*np.sqrt(4+kk*kk)*np.fft.fft(f)).real
+    u=U+f; v=vel.copy()
+    def lap(u):
+        a=np.zeros_like(u)
+        a[2:-2]=(-u[:-4]+16*u[1:-3]-30*u[2:-2]+16*u[3:-1]-u[4:])/(12*dx*dx)
+        return a
+    def accel(u):
+        a=lap(u)-dV(u); a[:2]=a[-2:]=0.; return a
+    def grad(u): return (-u[4:]+8*u[3:-1]-8*u[1:-3]+u[:-4])/(12*dx)
+    def diag(u,v):
+        g=grad(u); vv=v[2:-2]; xx=x[2:-2]; mom=-vv*g
+        E=dx*(np.sum(.5*v*v+V(u))+(2/3)*np.sum((np.diff(u)/dx)**2)-(1/24)*np.sum(((u[2:]-u[:-2])/dx)**2))
+        ids=np.where((x[:-1]>-12)&(x[:-1]<12)&(u[:-1]*u[1:]<=0))[0]
+        j=ids[np.argmin(abs(x[ids]))]; pos=x[j]-dx*u[j]/(u[j+1]-u[j]); mask=abs(xx-pos)<12
+        return E,dx*mom.sum(),dx*mom[mask].sum(),pos,dx*mom[xx<pos-12].sum(),dx*mom[xx>pos+12].sum()
+    ini=diag(u,v); a=accel(u); maxE=0.; maxP=0.; samples=[]
+    ii=np.array([np.argmin(abs(x+20)),np.argmin(abs(x-20))]); flux=np.zeros((2,2))
+    def boundary(u,v):
+        g=(-u[ii+2]+8*u[ii+1]-8*u[ii-1]+u[ii-2])/(12*dx)
+        return np.array([-v[ii]*g,.5*(v[ii]**2+g*g)-V(u[ii])])
+    prev=boundary(u,v)
+    for j in range(steps):
+        v+=.5*dt*a;u+=dt*v;a=accel(u);v+=.5*dt*a
+        curr=boundary(u,v);flux+=dt*(prev+curr)/2;prev=curr
+        if j%max(1,steps//20)==0 or j==steps-1:
+            z=diag(u,v);maxE=max(maxE,abs(z[0]-ini[0]));maxP=max(maxP,abs(z[1]-ini[1]))
+            samples.append(((j+1)*dt,*z))
+    return ini,samples[-1],maxE,maxP,flux
+if __name__=='__main__':
+    for model in ['phi4','sg']:
+        for A in [.08,.12,.18]:
+            i,z,e,p,f=run(model,A); print(model,A,i,z,e,p,f)
+        for env in ['power','random']:
+            i,z,e,p,f=run(model,.12,env=env); print(model,env,i,z,e,p,f)
+        i,z,e,p,f=run(model,.12,dx=.05); print(model,'fine',i,z,e,p,f)
+~~~
+
+Falsifiable physical protocol: compare two calibrated scalar-wave media with bistable and periodic on-site potentials respectively, equal linear mass gap and wave speed, prepare stable domain walls by boundary vacuum choice, inject matched incident envelopes. Measure incident/transmitted/reflected energy and stress, interface momentum and rest mass separately, and track force until after pulse departure. Signed stress budget above predicts a pulling recoil when the conversion criterion holds. Test nonlinear harmonic spectra independently, using finite-amplitude dispersion calibration and absorbing ends; avoid interpreting displacement as terminal momentum. Hardware lattice discreteness, imperfect integrability, damping, finite pinning and frequency shifts can alter signs. No actual hardware measurement, no RH implication. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped conservation identity and numerical observations (not a mathematical theorem of finite-amplitude force sign); P1 OPEN. No user notification: established physical phenomenon and model-specific control, not a new fundamental law. Manager audit requested. RESUME HERE: if assigned, independently vary nonlinear local potential at fixed vacuum gap and measure how pulling changes; otherwise retire this replication and seek a genuinely new geometry-sensitive outgoing transport mechanism. Preserve old records and schedules.
