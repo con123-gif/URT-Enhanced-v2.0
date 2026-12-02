@@ -2082,3 +2082,82 @@ if __name__=='__main__':
 Run with OPENBLAS_NUM_THREADS=1 python pct12.py 0 (then indices 1 through 6 separately to respect execution timeouts). Removed unused local variable and uncompleted cases from executed script; dynamics and diagnostics unchanged.
 
 Manager handoff / RESUME HERE: P1 OPEN. Distinguish slow vortex displacement from stationary resonance; do not interpret lowest-bin peak as a new frequency. Next distinct experiment: construct a stationary GP neutral checkerboard via symmetry-constrained imaginary-time relaxation or elliptic solve, explicitly measure stationary residual, then derive its Bogoliubov linearization in the transverse sector. Compare near-zero modes and their response with point-core predictions and no-vortex acoustic control. If only generic symmetry/shear modes survive, retire this branch as an arithmetic-line candidate. No physical gate closure. Previous work preserved.
+
+
+## PCT13 — 2026-12-02 — stationary compressible checkerboard: resolved slow transverse mode
+
+P1 OPEN. Follow manager P-M13 BOARD blob 8d91a45ee059771b97ceab1ae0c8c9796df54a91 and PCT12 blob 54a9562f8fff336188ea5494406367cd73db9f21. Root AGENTS, state/log heads, protocol/continuity preflight checked. Dedicated project AGENTS absent. PCT12 moving-background finite-window lowest-bin drift did not establish a line. This run tests a stationary field instead; no imposed primes, zeta, golden parameter or critical exponent. Existing GP vortex tracking literature e.g. https://doi.org/10.1088/1751-8113/49/41/415502; novelty of this specific spectrum not established.
+
+### Model and prediction
+Dimensionless periodic square L=32, mean density 1. i psi_t=-Delta psi/2 + F(d)psi, d=|psi|², F(d)=g(d^p-1)/p, p=1 GP and p=2 generic defocusing quintic control with the same bulk compressibility F'(1)=g. Conserved norm and energy E=mean[|grad psi|²/2 + g/p (d^(p+1)/(p+1)-d+p/(p+1))]. Units t=m ell²/hbar, lengths ell; physical angular frequencies hbar/(m ell²) times dimensionless. Stationary ansatz psi=e^(-i mu t)(u+i v), v(x,y)=u(y,x), u odd x/even y, anti-periodic under half x translation, periodic under half y translation. These symmetries are invariant for stationary equation; solve preconditioned projected residual and normalize, verify full collocation residual and four plaquette windings, net zero. Arrangement is prepared by symmetry, not selected from generic initial data.
+
+Linearization in rotating frame for real perturbation (a,b): A=[[C,L2],[-L1,-C]], Lj=-Delta/2 + F(d)-mu+2F'(d)*[u² or v²], C=2F'(d)uv. A=J S, S=[[L1,C],[C,L2]], J=[[0,I],[-I,0]]; quadratic energy proportional to z^T S z conserved exactly in Galerkin linear dynamics. A nonzero imaginary eigenpair can have negative energy curvature; imaginary eigenvalues alone do not imply nonlinear or dissipative stability. Simultaneous half translation in x,y preserves coefficients; even/odd total Fourier parity are invariant, span full Galerkin space. Flat control has omega(k)=k sqrt(g+k²/4), independent of p, derived by linearizing at psi=1. At q=2pi/L=.19634954, flat omega=.19729351 (g=1) or .14017188 (g=.5). Phase/number and translations give continuum neutral modes by differentiating symmetries. Finite collocation and truncated Galerkin matrices break exact continuous translation; treat small numerical gaps cautiously.
+
+Probe: f=sin(qx); density/amplitude kick delta psi=f psi; phase kick delta psi=i f psi. Core displacements linearized by evaluating perturbation at each zero and dividing by its signed local derivative. Average signed y displacement for density kick and signed x displacement for phase kick reduce to -mean_core b/du_dx(0,0) and -mean_core a/du_dx(0,0), respectively. Exact initial slopes -q and +q (PCT12 core identity), used as independent calibration. Project each kick into full even sector, eigen-expand, multiply coefficients by output projection; report actual response residues, not just eigenvalue presence.
+
+### Executed local numerical results
+Preliminary collocation spectra N=24,32,48 (two half-translation sectors each) all imaginary up to spurious phase splitting ~1.6e-7. Low modes varied substantially with grid; phase-symmetry residual small but translation residual at 48 was .0277. Do not use those grids for converged frequencies. Replaced with fine stationary grids and separate trigonometric Galerkin cutoff M, retaining both sine/cosine for each |k| <= M per direction. Code below is final refined experiment. Initial 64/M16 even run failed strict 3% slope tolerance (density slope -.208476); report failure rather than claim pass. At 96/M24 slope errors <1%; 96/M28 <.4%. M28 odd-sector run timed out; no receipt, not counted. Final completed configurations: 96/M24 both sectors, 96/M28 even, 96/M20 even for g=.5,p=1 and g=1,p=2. Five refined spectral calculations plus six preliminary collocation calculations. All final completed assertions succeeded; no CI or actual experiment. Max completed refined eigenvector residual 7.18e-13 (absolute); stationary collocation residual <=2.84e-12, not a rigorous continuum enclosure. At N=96 g=1 p=1 translation residual 4.16e-5, phase 2.83e-12; p=2 translation 1.68e-5; g=.5 translation 8.60e-8. Mean density normalized; four winding counts and net zero asserted. No nonlinear time integration this run; linear quadratic conservation follows algebraically, not from a nonlinear energy-drift measurement.
+
+At N=96,g=1,p=1, mu=.041762618739, E=.036261131200, even M24 lowest frequencies .01322512145 and .01369055168; M28 .01324330928 and .01366066288. The first branch negative quadratic energy for unit Euclidean eigenvector (-.00355313 at M28), second positive (+.00767165). M28 first branch shifts .138% relative to M24; second .218%. No positive real parts beyond 1.4e-14 in even sectors. At M24 odd sector tiny gaps .0002390 and .0006380 (doubly degenerate) consistent with unresolved phase and translations, no extrapolated finite frequencies. No proof of full continuum spectral stability; no M28 odd result.
+
+Density-kick output at M28 slow-mode residue magnitude 4.82527 per member of the conjugate pair, versus .112461 phase-kick residue at same mode: 42.9-fold selectivity in these equally specified amplitude/phase logarithmic kicks. Slow mode predicts signed transverse displacement contribution -9.65054 sin(.01324330928 t) per unit kick; period ~474.4, much longer than PCT12 T=160. Thus low-bin drift in PCT12 does NOT exclude a real slow line in a stationary preparation; do not retroactively identify the nonstationary trajectory with this eigenmode. Acoustic-like density/phase residues at .20412445 and .20760225 also substantial. Initial slopes -.19703794,+.19626446, independent target +/- .19634954. No fit to zeta or to PCT12 time traces.
+
+Generic controls at N96 M20: g=.5,p=1 slow .01313796354, other .01382615948, energy curvature -.00393722, density residue 4.64925, phase .185046, flat sound .14017188; g=1,p=2 slow .01319545024, other .01371706758, curvature -.00364184, residues 4.81091/.124659, same flat sound .19729351. These support a slow vortex rearrangement scale distinct from ordinary acoustic scale, not an arithmetic law. Changes small and may partly reflect unequal cutoffs; no exact invariance claimed. Randomized stationary topology and point-vortex quantitative comparator not completed; do not assert exclusion or selection from them. No statistically meaningful prime/zeta comparison for two low modes. No emergent critical 1/2 threshold. Independent audit needed. No user notification.
+
+Physical discriminator: prepare stationary neutral vortex checkerboard, apply weak amplitude and phase gradients of equal dimensionless magnitude, monitor signed transverse/longitudinal core displacement for several predicted periods and compare with vortex-free sound. Vary g independently; test whether slow mode scales with circulation and lattice spacing rather than sound speed. Negative-energy branch could be destabilized by coupling to positive-energy modes or a bath, but this must be measured/derived, not inferred from its sign alone.
+
+### Reproduction (final refined code, local)
+~~~python
+import numpy as np
+from scipy.linalg import eig, solve
+from scipy.fft import fft2, ifft2
+L=32.
+def stationary(n,g,power=1):
+ x=(np.arange(n)+.5)*L/n; X,Y=np.meshgrid(x,x,indexing='ij'); k=2*np.pi*np.fft.fftfreq(n,L/n); K=k[:,None]**2+k[None,:]**2
+ def proj(u):
+  u=(u-u[::-1,:]+u[:,::-1]-u[::-1,::-1])/4
+  u=(u-np.roll(u,n//2,axis=0))/2;return (u+np.roll(u,n//2,axis=1))/2
+ def norm(u):return u/np.sqrt(2*np.mean(u*u))
+ sx,sy=np.sin(2*np.pi*X/L),np.sin(2*np.pi*Y/L);r=np.hypot(sx,sy)
+ u=norm(proj(sx/r*np.tanh(np.sqrt(g)*L/(2*np.pi)*r)))
+ lap=lambda a:ifft2(K*fft2(a)).real/2
+ for j in range(15001):
+  v=u.T;d=u*u+v*v;f=lap(u)+g/power*(d**power-1)*u;mu=2*np.mean(u*f);res=f-mu*u
+  if np.sqrt(2*np.mean(res*res))<3e-12:break
+  u=norm(proj(u-.7*ifft2(fft2(res)/(1+.7*K/2)).real))
+ E=np.mean(u*lap(u)+v*lap(v)+g/power*(d**(power+1)/(power+1)-d+power/(power+1)))
+ print('stationary',n,g,mu,E,np.sqrt(2*np.mean(res*res)),j,flush=True);assert j<15000
+ dx=lambda a:ifft2(1j*k[:,None]*fft2(a)).real
+ dy=lambda a:ifft2(1j*k[None,:]*fft2(a)).real
+ A=lambda a,b:(2*g*d**(power-1)*u*v*a+lap(b)+(g/power*(d**power-1)-mu+2*g*d**(power-1)*v*v)*b,-lap(a)-(g/power*(d**power-1)-mu+2*g*d**(power-1)*u*u)*a-2*g*d**(power-1)*u*v*b)
+ for a,b in [(-v,u),(dx(u),dx(v)),(dy(u),dy(v))]:
+  z=A(a,b);print('symmetry residual',np.sqrt(np.mean(z[0]**2+z[1]**2))/np.sqrt(np.mean(a*a+b*b)),flush=True)
+ psi=u+1j*v;ph=np.angle(psi);ax=np.angle(np.exp(1j*(np.roll(ph,-1,0)-ph)));ay=np.angle(np.exp(1j*(np.roll(ph,-1,1)-ph)));w=np.rint((ax+np.roll(ay,-1,0)-np.roll(ax,-1,1)-ay)/(2*np.pi));assert np.sum(abs(w))==4 and np.sum(w)==0
+ return x,u,v,mu
+
+def spectrum(x,u,v,mu,g,M,sector,power=1):
+ n=len(x);k=2*np.pi/L;freq=np.r_[0,np.repeat(np.arange(1,M+1),2)];F=np.column_stack([np.ones(n)]+[f(i*k*x)*np.sqrt(2) for i in range(1,M+1) for f in (np.cos,np.sin)])
+ parity=(freq[:,None]+freq[None,:])%2;ii,jj=np.where(parity==sector);B=(F[:,None,ii]*F[None,:,jj]).reshape(n*n,-1)/n;q=len(ii)
+ d=u*u+v*v;local=(g/power*(d**power-1)-mu).ravel();diag=lambda a:B.T@(a.ravel()[:,None]*B)
+ H=np.diag(k*k*(freq[ii]**2+freq[jj]**2)/2);L1=H+diag(local+2*g*(d**(power-1)).ravel()*u.ravel()**2);L2=H+diag(local+2*g*(d**(power-1)).ravel()*v.ravel()**2);C=diag(2*g*d**(power-1)*u*v);A=np.block([[C,L2],[-L1,-C]])
+ assert np.max(abs(B.T@B-np.eye(q)))<1e-12
+ w,V=eig(A);idx=np.argsort(abs(w))[:10];i=np.argmax(w.real);z=V[:,i];err=np.linalg.norm(A@z-w[i]*z);assert err<1e-8
+ print('spectrum',n,g,M,sector,'maxgrowth',w[i], 'low',w[idx], 'res',err,flush=True)
+ if sector==0:
+  f=np.sin(k*x)[:,None];dprobe=np.r_[B.T@(u*f).ravel(),B.T@(v*f).ravel()];pprobe=np.r_[B.T@(-v*f).ravel(),B.T@(u*f).ravel()]
+  fac=np.r_[1,np.tile([np.sqrt(2),0],M)];fac[freq%2==1]=0;W=fac[ii]*fac[jj]/n
+  grad=np.real(np.sum(1j*2*np.pi*np.fft.fftfreq(n,L/n)[:,None]*fft2(u)*np.exp(-1j*np.pi*(np.fft.fftfreq(n)*1)[:,None]-1j*np.pi*np.fft.fftfreq(n)[None,:]))/n**2)
+  assert grad>0
+  coef=solve(V,np.column_stack([dprobe,pprobe])); obs=np.stack([np.r_[np.zeros(q),-W/grad],np.r_[-W/grad,np.zeros(q)]])@V
+  residue=obs*coef.T;order=np.argsort(-abs(residue),axis=1)[:,:6]
+  for j in range(2):print('probe',j,'modes',[(complex(w[l]),complex(residue[j,l])) for l in order[j]],'initial derivative',np.sum(w*residue[j]),flush=True)
+  S=np.block([[L1,C],[C,L2]]);print('slow energies',[(complex(w[l]),float(np.vdot(V[:,l],S@V[:,l]).real)) for l in idx[:4]],flush=True)
+  assert abs(np.sum(w*residue[0]).real+k)<.1*k and abs(np.sum(w*residue[1]).real-k)<.1*k
+if __name__=='__main__':
+ import sys
+ n,g,M=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]);power=int(sys.argv[4]) if len(sys.argv)>4 else 1;x,u,v,mu=stationary(n,g,power)
+ for s in ([0] if len(sys.argv)>5 else [0,1]):spectrum(x,u,v,mu,g,M,s,power)
+~~~
+Run separately with OPENBLAS_NUM_THREADS=1 python pct13.py 96 1 24; 96 1 28 1 only; 96 .5 20 1 only; 96 1 20 2 only. In the second command the 'only' flag skips the previously timed-out odd sector; the completed even computation is unchanged. No claim of all-mode continuum verification.
+
+Manager handoff / RESUME HERE: P1 OPEN. A real candidate slow transverse mode now resolved in stationary Galerkin model, with opposite energy signatures for neighboring branches. Not a fundamental discovery or arithmetic spectrum. Next independent discrimination: derive torus point-vortex Green-function prediction of the two low branches, compare GP with physical size at fixed core scale, and test the negative-energy mode under independently specified energy-dissipating dynamics at fixed norm. Retire vortex line as arithmetic candidate if ordinary geometric scaling accounts for it. Avoid further nonstationary traces unless validating stationary-mode prediction. Preserve all prior records and gates.
