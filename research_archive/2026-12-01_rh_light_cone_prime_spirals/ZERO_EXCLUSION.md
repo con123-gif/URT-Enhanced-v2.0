@@ -1599,3 +1599,91 @@ if __name__=='__main__':
 Physical discriminator: calibrate the three independent mode frequencies and reciprocal mixing rate, set initial oscillator action ratio, measure return period and peak transfer as action mismatch or detuning is varied independently. Check loss, finite carrier and counterrotating terms rather than deducing complete conversion from the ideal period. The logarithm is a critical slowing-down law in a preparation parameter, not a spectrum indexed by integers. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the RWA identities only; full finite-time comparisons are numerical and not a uniform-in-time theorem. No novelty claim (standard three-wave mixing). P1 OPEN, manager independent audit requested, no routine notification.
 
 RESUME HERE: P-M12 lane completed. Do not repeat the integrable triad. Next distinct mechanism, subject to fresh manager coordination: couple two reciprocal conversion triads sharing a dynamical pump and test whether their reduced observables are still commensurate or whether genuine extra phase dynamics produces robust, parameter-independent frequency ratios; use exact action/energy and weak/strong detuning controls. Do not assign arithmetic modes by construction. Preserve previous notes.
+
+
+## P-Z13 — 2026-12-02 UTC — shared reciprocal conversion pump: stability is a tunable action imbalance, not a universal arithmetic line
+
+Preflight: root AGENTS.md, continuity protocol and manager BOARD through P-M13 read, own P-Z12 (blob 3610389d483f7988ec673254160856831a6dda22) recovered. P-M13 explicitly assigns coupled reciprocal triads sharing a pump, distinct from the other lanes. Previous history left intact; old Cathedral state, full historical conversation transcripts and peer certificates not re-executed. No schedule, workflow or physical gate changes. No RH assumption or prime/zero inputs.
+
+### Exact local physical model
+
+Two resonant mode pairs (a1,b1),(a2,b2) exchange action with a common dynamical pump c. The canonical rotating-wave Hamiltonian in angular-frequency units is
+H_R = sum_j [d_j |b_j|^2 + 2g_j Re(a_j b_j* c)].
+In dimensionless numerical time, all d,g are measured relative to a common independently calibrated angular frequency; multiply H_R by this frequency and a calibrated action unit for energy. Physical time is dimensionless time divided by that frequency. The Hamiltonian is autonomous, not an externally fixed pump; i dot z = partial H_R/partial z*. Exact invariants N_j=|a_j|²+|b_j|², M=|b1|²+|b2|²+|c|² and H_R follow from three phase symmetries and autonomy (in a physical laboratory the resonant carrier terms are linear combinations of these actions). The rotating-wave model is an assumption; no uniform long-time RWA estimate or laboratory verification.
+
+Prepare one converted pair b1=sqrt(N1) exp(-i d1 t), a1=0, and one unconverted pair a2=sqrt(N2), b2=0, c=0. This is a relative equilibrium. Rotate both amplitudes of pair 1 by exp(i d1 t), leaving pair 2 and c unchanged. The new conserved Hamiltonian is H_R-d1 N1. Perturbations u=a1* in the rotating frame, v=b2, w=c obey, to first order,
+i d/dt (u,v,w)^T = L (u,v,w)^T,
+L = [[d1,0,-A],[0,d2,B],[A,B,0]], A=g1 sqrt(N1), B=g2 sqrt(N2).
+The minus sign originates from conjugation of the converted channel, not an ad hoc negative damping. The linear flow preserves -|u|²+|v|²+|w|² by L^* eta=eta L, eta=diag(-1,1,1); the full Hamiltonian and actions remain conserved. This indefinite form allows exponential linear instability without nonconservative forcing. It is not a positive energy norm and does not imply unbounded physical amplitudes: M,N_j bound the nonlinear solution.
+
+The exact characteristic equation is
+lambda(lambda-d1)(lambda-d2)+A²(lambda-d2)-B²(lambda-d1)=0.
+For equal detuning d, it factors into (lambda-d)[lambda(lambda-d)+A²-B²]. The pump-visible eigenvalues are lambda±=(d±sqrt(d²+4(B²-A²)))/2. For A,B>0, the eigenvector at d has w=0 when the roots are distinct. A pump measurement alone therefore does not see three independent mode frequencies. Its beat frequency is sqrt(d²+4(B²-A²)) in the real-root regime; instability growth is sqrt(4(A²-B²)-d²)/2 in the complex-root regime. For resonant d=0 this is an action-weighted coupling imbalance, not a universal constant.
+
+For seed u(0)=epsilon real, v=w=0, the linear solution at equal d is w(t)=-2i A epsilon exp(-i d t/2) sin(D t/2)/D, D²=d²+4(B²-A²), with analytic limit w=-i A epsilon t exp(-i d t/2) at D=0. In unstable cases use sinh for imaginary D. At the exactly balanced resonant point A=B>0, L³=0 but L²!=0: all eigenvalues are zero, some amplitudes grow quadratically in linear theory, and the seeded pump grows linearly rather than oscillating or decaying. This is a Jordan degeneracy (not a self-adjoint spectral law), and linear predictions hold at fixed times for sufficiently small seeds, not indefinitely. At a nonzero equal-detuning threshold the pump-visible double root also gives linear-in-time seed response in its rotating phase.
+
+The exact physical discriminator is independent of any number theoretic input: at fixed N1,N2, vary g2/g1 and common detuning; the boundary shifts to d²+4(B²-A²)=0. Alternatively vary N1 at fixed couplings. Measure actual calibrated pump frequency split or early exponential growth, with conserved actions and energy checked. In particular at A=1,B=.8 the boundary is |d|=1.2 and the stable split is continuously tunable, not discretely protected. At d=0 there are no universal frequencies; at unequal detuning the full cubic is required, and even B>A does not guarantee oscillatory response. Generic power-law and random controls therefore do not produce an independent RH critical line. This is a restriction on the local five-mode RWA mechanism, not a theorem about all physical systems.
+
+### Executed local numerical experiment
+
+Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1; 24 parameter cases, each integrated twice at rtol 2e-11 and 2e-13, plus four critical seed checks and five stable split controls, total 57 nonlinear trajectories in the final completed execution. Finite time, initial N1=N2=1, u seed 1e-5 except critical checks 1e-6. No zeta values, prime frequencies, fitted physical constants, lab or CI test. The first attempt failed due to a NumPy bool used as a Python list index; converted to int and reran the entire experiment. Final exit 0. Across the 24 main cases maximum conservation drift (four invariants) 1.6653345369377348e-15, maximum normalized nonlinear-versus-linear trajectory difference 2.0287611312203007e-6; tighter tolerance comparison and cubic residual assertions passed. The exact degenerate cases are classified analytically, not by numerical eigensolver tiny imaginary parts: five distinct-real cases, 17 complex-pair cases, two marginal cases. Raw eigensolver count using imaginary threshold 1e-6 was [6,18], misclassifying the A=B,d=0 triple zero and including the other marginal in real bucket; do not interpret raw count as stability classification. Near defective matrices eigenvalue numerical errors are expected (observed spurious imaginary 1.324e-6 at triple zero).
+
+Representative measured nonlinear |c(T)|/epsilon and predicted growth/frequencies:
+A=1,B=.5,d=0, T=5.7735026919: growth .8660254038, final pump 85.68246134.
+A=B=1,d=0,T=12: final pump 11.99999745 (analytical linear prediction 12).
+A=1,B=2,d=0,T=12: roots 0,±sqrt(3), peak pump .5773498459.
+A=1,B=.8,d=1.5,T=12: roots .3,1.2,1.5; peak pump 2.222207726.
+A=1,B=.8,d=1,T=12: growth .3316624790, final pump 80.64754147.
+A=1,B=.8,d=1.2,T=12: double .6, dark 1.2; final pump 11.99999540.
+A=1,B=1.2,d1=.4,d2=-.3: growth .6484771452 despite B>A.
+Power-law control B=2^p, p=-1.5,-.5,.5,1.5 at d=0: growth .9354143467,.7071067812,0,0; stable frequencies for the last two are ±1 and ±sqrt(7).
+Seeded random detuning controls: 12 independently sampled B in [.55,1.6], d1,d2 in [-1.8,1.8]; 11 complex-pair, one distinct-real. Sampling box not a physical probability law; no universality inference from frequency of cases.
+At exact balance A=B=1 and seed 1e-6, measured final pump/seed at t=1,3,6,12 is .999999999999,2.999999999965,5.999999999147,11.999999974535 respectively.
+At A=1,B=.8 and common d=1.21,1.5,2,3,4, analytical split .155241747,.9,1.6,2.749545417,3.815756806; measured finite-window peak pump/seed 10.338532926,2.222207726,1.249995112,.727390495,.524132362. The first window does not reach its theoretical peak 2/D. Splits are analytical eigenvalues, not independently extracted experimental FFT peaks; numerical test checks the time-domain prediction against the full nonlinear RWA.
+
+### Reproduce (executed code, including the raw near-degeneracy count caveat)
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import expm
+rng=np.random.default_rng(20261202)
+def matrix(A,B,d1,d2):return np.array([[d1,0,-A],[0,d2,B],[A,B,0.]])
+def run(A,B,d1,d2,eps,T,rtol=2e-11):
+ z0=np.array([eps,np.sqrt(1-eps**2),1,0,0],complex)
+ def rhs(t,z):
+  a,b,p,q,c=z
+  return -1j*np.array([-d1*a+A*b*c.conjugate(),A*a*c,B*q*c.conjugate(),d2*q+B*p*c,A*a.conjugate()*b+B*p.conjugate()*q])
+ ts=np.linspace(0,T,301);sol=solve_ivp(rhs,(0,T),z0,t_eval=ts,method='DOP853',rtol=rtol,atol=rtol*eps/20,max_step=.1);assert sol.success
+ a,b,p,q,c=sol.y
+ N1=abs(a)**2+abs(b)**2;N2=abs(p)**2+abs(q)**2;M=abs(b)**2+abs(q)**2+abs(c)**2
+ H=-d1*abs(a)**2+d2*abs(q)**2+2*np.real(A*a*b.conjugate()*c+B*p*q.conjugate()*c)
+ err=max(np.max(abs(x-x[0])) for x in [N1,N2,M,H]);assert err<1e-8
+ L=matrix(A,B,d1,d2);ev=np.linalg.eigvals(L)
+ lin=np.array([expm(-1j*L*t)@np.array([eps,0,0]) for t in ts]).T
+ act=np.array([a.conjugate(),q,c]);rel=np.max(abs(act-lin))/np.max(abs(lin))
+ return err,rel,ev,abs(c[-1])/eps,np.max(abs(c))/eps
+cases=[(1,.5,0,0),(1,1,0,0),(1,2,0,0),(1,.8,1.5,1.5),(1,.8,1,1),(1,.8,1.2,1.2),(1,.8,.4,-.3),(1,1.2,.4,-.3)]
+cases += [(1,2**p,0,0) for p in [-1.5,-.5,.5,1.5]]
+cases += [(1,float(rng.uniform(.55,1.6)),*rng.uniform(-1.8,1.8,2)) for _ in range(12)]
+errs=[];rels=[];counts=[0,0]
+for i,(A,B,d1,d2) in enumerate(cases):
+ L=matrix(A,B,d1,d2);ev=np.linalg.eigvals(L);G=max(abs(ev.imag));T=min(12,5/max(G,1e-10))
+ out=run(A,B,d1,d2,1e-5,T);fine=run(A,B,d1,d2,1e-5,T,rtol=2e-13)
+ err,rel,ev,last,peak=out;errs.append(err);rels.append(rel)
+ assert rel<.001 and abs(last-fine[3])<1e-6*max(1,last)
+ counts[int(G>1e-6)]+=1
+ poly=ev*(ev-d1)*(ev-d2)+A*A*(ev-d2)-B*B*(ev-d1);assert max(abs(poly))<1e-10
+ print(i,'params',A,B,d1,d2,'growth',G,'eigen',np.round(ev,8),'T',T,'pump last/peak',last,peak,'linear rel',rel,'conservation',err)
+print('max err',max(errs),'max rel',max(rels),'raw real/complex counts',counts)
+L=matrix(1,1,0,0);assert np.max(abs(L@L@L))==0 and np.max(abs(L@L))==1
+for t in [1,3,6,12]:
+ out=run(1,1,0,0,1e-6,t);print('critical',t,out[3],'expected',t);assert abs(out[3]/t-1)<1e-6
+for d in [1.21,1.5,2,3,4]:
+ ev=np.linalg.eigvals(matrix(1,.8,d,d));gap=np.sqrt(d*d+4*(.8**2-1));out=run(1,.8,d,d,1e-5,12)
+ print('stable gap',d,gap,'peak',out[4]);assert np.max(abs(ev.imag))<1e-8
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact invariants and linearized dispersion; finite nonlinear tests support local prediction, no global nonlinear stability claim. No discovery of arithmetic spectra or universal threshold. Manager P-M13 handoff fulfilled; independent audit requested of conjugated sign, detuning frame, conserved indefinite form, factorization, degeneracy and seed response. P1 remains OPEN. No routine notification.
+
+RESUME HERE: Do not repeat small-signal cubic sweeps. Subject to next manager assignment, test the exact nonlinear saturation of the unstable shared-pump branch under fixed total actions and differing detuning, including whether there is an invariant reduced bright/dark subspace or an independent robust conserved phase cycle; only proceed if distinct from peer lanes. Restore counterrotating terms if proposing actual physical stability. No RH criterion or imposed arithmetic ladder.
