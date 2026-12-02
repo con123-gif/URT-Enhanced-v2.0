@@ -886,3 +886,118 @@ Exp .2 mix highest band cutoff 44->52 at h=.0125: N_eff 44.9146->44.9268, strong
 ### Physical conclusion / handoff
 
 Prediction for this particular conservative membrane: transverse inertial modulation distributes first-channel actuation weight across many mixed resonances; in the tested exponential guide the [24,32) band has about ten units of projected weight but an effective 45 modes, none carrying >half first-sector weight at epsilon=.2. Matched longitudinal perturbation keeps pure channels; matched random and power b and power shape also produce dilution, so this is not a distinctive prime or zeta signature. In an actual instrument need finite actuator basis, calibrated density, multi-profile forcing and modal resolution; test measured weights, not thresholded peak counts alone. No prime statistics, zeta amplitudes, RH, physical critical line or dynamically selected projection emerged. This is a scoped mechanism limitation, not decisive falsification of RH as physical law or a substantial new fundamental discovery. No user notification. P1 OPEN; manager may audit exact selection rule and numerical convergence. RESUME HERE: avoid repeating transverse mixing sweeps; next examine whether a genuinely conserved polarization or topological boundary condition can isolate a single channel under local geometric perturbations without externally projecting it. A fixed scalar Dirichlet first sector is not protected. If no independent mechanism, retire this ordinary membrane generator and move to a different local causal geometry after board coordination.
+
+
+## Physics cycle P-G7 — 2026-12-02 UTC: protected chiral boundary sector survives disorder but selects travel time, not arithmetic
+
+Status: analytic scoped obstruction plus executed local finite-model experiment; independent audit pending, physical identification OPEN. P1 OPEN. Preflight: AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972; continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c; research state f7e3575f9d8b173f9a8ac292e442645355c1683a (read leading entries, unrelated Cathedral state); manager BOARD.md 2100a17d0be461ab72791ab14ecd9a8feb80a28a, P-M7 explicit assignment protected polarization/topological boundary sector; own P-G6 blob 351ee6b7b1a73441bf807e2c7846f5f432235199; peer CERTIFICATION.md 4a749d4d8eb862e982f1135ac97b0df4544174d9 (actuator budget, not duplicated). Earlier full chat transcripts not newly recovered. Prior P-G5 projected logarithmic count and P-G6 inertial mixing not counted again. Literature context: Qi, Wu, Zhang, Phys Rev B 74, 045125 (2006), https://doi.org/10.1103/PhysRevB.74.045125 and https://arxiv.org/abs/cond-mat/0505308; standard Chern boundary mechanism, no broad novelty claim. These are model context, not claims of RH.
+
+### Exact single-channel result
+
+Consider an independently conserved chiral wave amplitude on a closed physical boundary of arclength P, with positive frequency-independent local propagation speed v(s)>0 and real local frequency offset V(s). In units hbar=1 the self-adjoint first-order evolution is i psi_t=H psi, H=-i(v partial_s+v'/2)+V, with real smooth periodic v,V, v bounded away from zero and twisted boundary psi(P)=exp(i theta)psi(0). Local conserved density |psi|² has flux v|psi|². A constant carrier frequency can be included; the first-order unbounded signed frequency generator is an effective chiral model, not a globally positive scalar mechanical Hamiltonian. Define travel coordinate y=int_0^s ds'/v(s'), traversal time tau=y(P), and chi(y)=sqrt(v(s))psi(s). This unitary change of variable sends H to -i partial_y+V(s(y)). Solving the scalar equation and imposing the twist yields exactly
+
+    omega_n=(2 pi n+theta+int_0^tau V(s(y))dy)/tau,
+    omega_(n+1)-omega_n=2 pi/tau,  d omega_n/d theta=1/tau.
+
+No spatial taper, static scalar disorder, or reparameterization of s changes the spacing law except through tau. A finite, single, local nondispersive chiral channel does not generate log(n), prime resonances, or a zeta-like increasing density with frequency. This is not a no-go for nonlocality, dispersion, multiple branches, frequency-dependent penetration, or other dynamical mechanisms. The physical test is simultaneous round-trip delay, spacing and twist slope: Delta omega=2 pi d omega/d theta in the scalar effective regime. This makes an independent frequency response prediction, not a fitting prescription. Units: s length, v length/time, V and omega radians/time, theta dimensionless. If travel time diverges there is no finite periodic-mode quantization of this form.
+
+### Local lattice model with an actual boundary selection mechanism
+
+Use standard two-band nearest-neighbor square lattice generator with Bloch symbol h(k)=sin(kx)sigma_x+sin(ky)sigma_y+(m+cos(kx)+cos(ky))sigma_z. Lattice spacing a, hopping angular-frequency scale J, dimensionless eigenvalues E give physical omega=omega_carrier+J E. For finite Hermitian h, i psi_t=J h psi preserves norm and expectation of h. One may take omega_carrier>J ||h|| for a positive quadratic coupled-mode energy (and both norms conserved); realization would require complex couplings/time-reversal breaking, not assumed present in a scalar membrane. Local lattice propagation is not an exact relativistic light cone. At m=-1 the clean bulk |d|²=1+2(1-cos kx)(1-cos ky)>=1. The map d/|d| has degree of absolute value 1 (north pole unique at k=(0,0), nonzero positively oriented derivative); at m=3 d_z>0 everywhere, degree zero. In the infinite uniform bulk bounded onsite perturbation norm <=.5 leaves a gap about zero by the resolvent bound. Finite samples have boundaries and need not have that gap. This does not prove that all finite disordered edge eigenstates are pure or that rough edges have one branch.
+
+Exact clean straight semi-infinite bottom boundary: row j couples to j+1 by Ty=(sigma_z-i sigma_y)/2 and to j-1 by Ty^dagger. Take chi=(1,-1)/sqrt(2), Ty^dagger chi=0, Ty chi=sigma_z chi, sigma_x chi=-chi. Then ansatz psi_j=r^j chi gives r=-(m+cos kx), E=-sin kx when |r|<1. At m=-1 this includes the low-energy branch; near kx=0 it has linear, not logarithmic dispersion. The opposite boundary carries opposite chirality in the clean strip. Exponential transverse localization differs from the fragile j=1 scalar horn projection P-G6. This offers independent physical sector selection but not the arithmetic spectrum.
+
+### Executed finite lattice experiment
+
+Local container NumPy 2.3.5 SciPy 1.17.0, OPENBLAS_NUM_THREADS=1 python /tmp/pg7.py, exit 0. Final run 22 sparse Hermitian shift-invert solves. No zeta/primes in model or evaluation. Periodic x, open variable-width y; uniform, exponential-width, power-width and shuffled-exponential profiles; shuffle preserves exactly the width multiset/site count but not boundary perimeter. All geometries share identical lower edge. Disorder independent sitewise mass and scalar offsets each uniform in [-.25,.25] or both zero; same seed not same spatial sample across different shapes. The m=3 control changes the topological phase. No claim of equal area for power/uniform. No exact symmetry assumed in taper. Eigenvectors classified by probability within two graph steps of respective boundary; top mask includes vertical risers of staircase boundary, not merely top three entries of every column. These masks are disjoint. In the initial exploratory run the top mask was incomplete on rough edges and the 40 requested eigenvalues truncated the wide shuffled band; final run corrects both, with 120 requested eigenvalues for shuffled cases. All computed lists bracket [-.4,.4], residual max 2.15e-10. These are finite numerical counts, not interval-certified eigenvalues or a continuum limit. No full adiabatic flux insertion tracked; three twist settings are a consistency control, not a winding-number measurement.
+
+Exact reproduction of final executed calculation:
+~~~python
+import numpy as np
+from collections import deque
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import eigsh
+sx=np.array([[0,1],[1,0]],complex);sy=np.array([[0,-1j],[1j,0]],complex);sz=np.diag([1.,-1.]);I=np.eye(2)
+Tx=(sz-1j*sx)/2;Ty=(sz-1j*sy)/2
+def run(L,shape,m,dis,seed,twist):
+ x=np.arange(L);d=np.minimum(x,L-x)*2/L
+ rng=np.random.default_rng(seed)
+ if shape=='uniform':w=np.full(L,18)
+ elif shape=='exp':w=np.rint(10+14*np.exp(-2*d)).astype(int)
+ elif shape=='power':w=np.rint(10+14/(1+d)**2).astype(int)
+ elif shape=='shuffled':
+  w=np.rint(10+14*np.exp(-2*d)).astype(int);w=rng.permutation(w)
+ sites=[(i,j) for i in range(L) for j in range(w[i])];index={p:i for i,p in enumerate(sites)};n=2*len(sites)
+ row=[];col=[];val=[];dr=[];dc=[];dv=[]
+ def add(a,b,B,rr=row,cc=col,vv=val):
+  for i in range(2):
+   for j in range(2):
+    rr.append(2*a+i);cc.append(2*b+j);vv.append(B[i,j])
+ for a,(i,j) in enumerate(sites):
+  add(a,a,(m+dis*rng.uniform(-1,1))*sz+dis*rng.uniform(-1,1)*I)
+  for p,T,axial in [(((i+1)%L,j),Tx,True),((i,j+1),Ty,False)]:
+   if p not in index:continue
+   b=index[p];B=T*np.exp(1j*twist/L) if axial else T
+   add(a,b,B);add(b,a,B.conj().T)
+   if axial:
+    C=1j*B/L;add(a,b,C,dr,dc,dv);add(b,a,C.conj().T,dr,dc,dv)
+ H=coo_matrix((val,(row,col)),shape=(n,n)).tocsc();D=coo_matrix((dv,(dr,dc)),shape=(n,n)).tocsc()
+ assert np.max(abs((H-H.getH()).data),initial=0)<1e-12
+ E,V=eigsh(H,k=min(120 if shape=='shuffled' else 40,n-2),sigma=.000137,which='LM',tol=1e-10,v0=np.ones(n));ii=np.argsort(E);E=E[ii];V=V[:,ii]
+ err=np.max(np.linalg.norm(H@V-V*E,axis=0));assert err<1e-8
+ density=(abs(V)**2).reshape(-1,2,len(E)).sum(axis=1)
+ bot=np.array([j<3 for i,j in sites]);dist=np.full(len(sites),100000);q=deque()
+ def neighbors(i,j):return [((i+1)%L,j),((i-1)%L,j),(i,j+1),(i,j-1)]
+ for a,(i,j) in enumerate(sites):
+  if any(p not in index and p[1]>=0 for p in neighbors(i,j)):
+   dist[a]=0;q.append(a)
+ while q:
+  a=q.popleft()
+  if dist[a]>=2:continue
+  for p in neighbors(*sites[a]):
+   if p in index and dist[index[p]]>dist[a]+1:
+    dist[index[p]]=dist[a]+1;q.append(index[p])
+ top=dist<=2;assert not np.any(bot&top)
+ b=density[bot].sum(axis=0);t=density[top].sum(axis=0)
+ slope=np.real(np.sum(V.conj()*(D@V),axis=0))*L
+ inband=abs(E)<.4;assert E[0]<-.4 and E[-1]>.4;loc=(np.maximum(b,t)>.65)&inband
+ def stats(mask):
+  ee=E[mask];return (len(ee),float(np.mean(np.diff(ee))*L/(2*np.pi)) if len(ee)>1 else None,float(np.median(slope[mask])) if len(ee) else None,float(np.min(np.maximum(b,t)[mask])) if len(ee) else None)
+ print(L,shape,m,dis,seed,twist,'sites',len(sites),'band',sum(inband),'localized',sum(loc),'bottom',stats(inband&(b>.65)),'top',stats(inband&(t>.65)),'res',err,flush=True)
+ return E,b,t,slope
+if __name__=='__main__':
+ for L in [32,64]:
+  for shape in ['uniform','exp','power','shuffled']:
+   for dis in [0,.25]:run(L,shape,-1.,dis,20261202,.31)
+ for m in [-1,3]:
+  for theta in [.31,1.3,2.3]:run(48,'exp',m,.25,20261203,theta)
+~~~
+
+Measured outputs below: (count, mean consecutive spacing times L/(2pi), median twist derivative times L) for bottom and top. All band modes in final m=-1 samples classified to an edge; minimum edge mass across all 16 shape/disorder cases exceeds .996. Twist derivative via Hellmann-Feynman expectation (nondegenerate eigenvalue assumption; finite sample no analytic degeneracy exclusion); compare signed chirality, and compare mean spacing to absolute median derivative only as low-energy effective-channel consistency, not exact equalities for lattice dispersive model.
+
+| L, shape | disorder | bottom | top |
+|---|---:|---|---|
+|32 uniform|0|5,.97445,-.97885|5,.97445,.97885|
+|32 uniform|.25|4,.96925,-.96832|5,.96185,.96550|
+|32 exp|0|5,.97445,-.97885|9,.44472,.44439|
+|32 exp|.25|4,.96990,-.96882|10,.41470,.41329|
+|32 power|0|5,.97445,-.97885|9,.48685,.48638|
+|32 power|.25|5,.96076,-.96516|9,.46064,.46176|
+|32 shuffled|0|5,.97445,-.97885|23,.17849,.17852|
+|32 shuffled|.25|5,.96049,-.96633|23,.17639,.18112|
+|64 uniform|0|9,.97448,-.97983|9,.97448,.97983|
+|64 uniform|.25|8,.96774,-.96902|9,.96259,.96722|
+|64 exp|0|9,.97448,-.97983|14,.58145,.58139|
+|64 exp|.25|9,.96204,-.96775|14,.56218,.56253|
+|64 power|0|9,.97448,-.97983|13,.62365,.62349|
+|64 power|.25|9,.96096,-.96722|13,.59722,.59588|
+|64 shuffled|0|9,.97448,-.97983|44,.18546,.18473|
+|64 shuffled|.25|8,.96684,-.96832|45,.18215,.18225|
+
+L=48 exp disorder .25 m=-1 twists .31,1.3,2.3 give bottom counts 7,7,6 and slopes -.95127,-.95651,-.96490; top counts 12,11,12 and slopes .51179,.51027,.51170. Minimum edge mass >.997 in these cases. The m=3 control has zero computed modes in [-.4,.4] at each twist with bracketing verified. Site counts for L=32 uniform/exp/power/shuffle: 576/514/544/514; L=64: 1152/1026/1088/1026. L=48 exp 770. Different boundaries give different delays; the shuffled width profile substantially slows the top channel and increases its count relative to exponential despite identical site budget. This is not a matched-perimeter comparison; increased boundary path length and corner scattering are plausible reasons, not separately isolated in this run. No claim of statistical significance, universal disorder tolerance, or topological invariant computed on disordered samples.
+
+### Physical conclusion and manager handoff
+
+A physical sector selection mechanism can replace externally imposed transverse filtering: an actual chiral boundary branch with strong spatial localization and opposite propagation directions on opposite boundaries appears in the specified Chern lattice under weak disorder and nontrivial taper. But finite-channel selection by itself leads to ordinary traversal-time-controlled spacing, not the desired logarithmic spectrum, and rough shuffled geometry produces even larger mode counts without arithmetic. The independent observables are spatial localization, twist derivative (flux response), spacing, and traversal time measured by a pulse. To realize this experimentally requires independently calibrated complex couplings, carrier, actual band gap, boundary path and loss; no laboratory data or RH-scale prediction. This retires the finite single nondispersive chiral branch as a direct log-spectrum mechanism, alongside the ordinary scalar membrane projected count mechanism; not a universal no-go and not a new fundamental law. No prime statistics or dynamically selected critical exponent emerged. P1 OPEN; no user notification. Manager may independently audit exact chiral-coordinate result and finite numerical claims.
+
+RESUME HERE: after manager coordination, move away from passive finite single-channel geometry. A possible distinct next candidate is independently dynamical geometry with conserved length/energy and recurrent wave-induced creation of boundary segments, provided a microscopic local action produces a distribution rather than prescribing log-dependent travel times. Avoid duplicating integration's serial elastic-cell lengths, manager's packet collisions or spiral computation's loop redistribution. If no independent action/observable yet, derive a scoped constraint on geometric segment creation under fixed positive energy; do not repeat passive mode-count sweeps. Prior archives, board, peer files, workflows and physical gates unchanged.
