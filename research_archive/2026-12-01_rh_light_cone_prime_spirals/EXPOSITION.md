@@ -1423,3 +1423,94 @@ for D in [0,1e-5,.001,.01]:
 ~~~
 
 Manager handoff: X16 director has ordinary group/energy velocity; no independent log clock. X17 gives an independently justified physical countercontrol: logarithmic phase and half-power normalization can arise jointly from a simple magnetic null, with ordinary standing modes and material-dependent damping. Treat as internally established conditional linear-model consequences, physical identification for RH OPEN; RETIRED as sufficient generator of arithmetic modes. No novelty claim for known MHD or coordinate measures. Independent audit pending. No routine notification. RESUME HERE: if manager assigns further MHD, require independent nonlinear conversion/selection of *discrete* observable frequencies versus non-null controls, not another demonstration of the log Jacobian. Otherwise pivot per next board. No other files or schedules changed.
+
+
+## X18 — 2026-12-02 UTC: nonlinear magnetic-null conversion, matched-transit controls
+
+Manager P-M12 (BOARD blob 7b17a2e9) assigns nonlinear conversion into discrete observable frequencies versus matched non-null controls. Read root AGENTS, continuity protocol and X17 in EXPOSITION. This is a weakly nonlinear physical-model experiment, not a proof of RH or an empirical discovery. Full older transcripts not newly recovered. The manager's preceding integration distinguishes spectral level statistics from local observable weights; this experiment uses actual mode-force projections rather than level counting. No other lane, old project, gate or schedule modified.
+
+**Hypothesis:** nonlinear conversion of an independently generated logarithmic Alfvén clock may select a distinctive discrete daughter spectrum. Test with a line-tied, thin, externally confined, compressible flux-tube approximation; compare uniform, non-null power profiles and random simple-null multipoles at fixed shear transit time. The actual magnetic-pressure forcing mechanism is independently motivated by Thurgood and McLaughlin, https://doi.org/10.1051/0004-6361/201321338 and https://arxiv.org/abs/1302.4340 . Their cold 2D model is NOT this warm one-dimensional reduction; transverse and fast-wave response, boundary evolution, pump depletion and full reciprocal dynamics are not included here.
+
+### Model and measurable prediction
+
+Use a physical length L, speed c0, time L/c0, constant reference density rho0. Dimensionless x in [a,1], Alfvén speed f(x)>0, tube area A(x)=f(1)/f(x) (area in units of its outer value, flux conserved). Sound speed c in units c0. Assume equilibrium pressure/density constant and prescribed thin-tube area; take the infinitesimal tube limit away from the null. This is the effective longitudinal acoustics of a confined tube, not an assertion that the 2D MHD system closes on this ansatz. Define q(x)=integral_a^x dx/f, Q=q(1). A prepared standing shear pump from X17 has transverse velocity proportional to sin(k q)cos(omega t), transverse magnetic perturbation in velocity units b=epsilon cos(k q)sin(omega t), omega=k=pi/Q (fundamental). Relative sign of the shear branch is irrelevant to b². The order-epsilon² longitudinal acceleration is -partial_x(b²/2). Let xi be longitudinal displacement in units L, normalized density perturbation delta=-A^(-1)(A xi)'. The forced acoustic system is
+
+xi_tt = -c² delta' - partial_x(b²/2) = -c² L_A xi + epsilon² F(x)(cos(2 omega t)-1),
+L_A xi = -[A^(-1)(A xi)']', F=-(omega/(4 f))sin(2 omega q).
+
+Set xi(a)=xi(1)=0, initial rest. Integration by parts gives <xi,L_A xi>_A=integral A |A^(-1)(A xi)'|² dx ≥0; the only zero satisfying both boundary values is zero. The homogeneous acoustic energy E=1/2 integral A(x)[xi_t²+c²|A^(-1)(A xi)'|²]dx is positive and obeys exactly E'=epsilon² integral A xi_t F(cos(2 omega t)-1)dx. The externally maintained/leading-order shear supplies this work. The truncated daughter is NOT a closed total-energy-conserving nonlinear simulation; pump backreaction occurs at higher order and invalidates indefinite secular growth. For sufficiently small epsilon, fixed finite duration and bounded amplitudes, this is the leading forced response. Physical energy unit is rho0 A_outer L c0².
+
+Transform psi=sqrt(A) xi; L_A is unitarily represented as -d²/dx²+V with V=g²/4-g'/2=f''/(2 f)-(f'/f)²/4, g=A'/A. Let eigenvalues lambda_j>0 and normalized real modes e_j in dx. Physical acoustic angular frequencies are c0 c sqrt(lambda_j)/L. Mode-force overlaps F_j=integral e_j sqrt(A) F dx. At zero initial conditions the exact modal displacement is
+
+y_j(t)=epsilon² F_j[(cos(2 omega t)-cos(nu_j t))/(nu_j²-4 omega²) -(1-cos(nu_j t))/nu_j²], nu_j=c sqrt(lambda_j).
+
+At exact resonance nu_j=2 omega, replace the first quotient by t sin(nu_j t)/(2 nu_j); this yields secular response only in the perturbative regime. The cosine forcing is monochromatic at 2 omega plus DC. Turn-on transient contains ordinary boundary-selected acoustic natural frequencies. Two shear pumps add sum/difference and doubled pump frequencies by direct multiplication, not arbitrary new lines at this order. Integer-related standing pumps of the same tube generate only integer harmonics in the order-two persistent forcing. A logarithmic spatial phase does not change these temporal selection rules. No assumption of arithmetic phase amplitudes, zeta, or golden pitch.
+
+For f proportional to x^p, V=p(p-2)/(4x²). In particular the simple null p=1 gives the inverse-square potential -1/(4x²), with eigenfunctions sqrt(x) times combinations of J0 and Y0 (finite positive a), selected by both Dirichlet endpoints. The coefficient -1/4 is geometric, not a spectral identification with the zeta zeros. Its natural mode frequencies vary with the endpoints and c. For p=0 with f constant, F is exactly proportional to the second sine eigenmode and no other daughter mode is directly forced. This is an exact null control. A more inhomogeneous tube can broaden the spatial modal overlaps without generating new stationary driving frequencies. The most strongly forced mode's resonant sound speed is c_j=2 omega/sqrt(lambda_j); dimensional sound speed c0 c_j. Test this by independently varying sound speed at fixed shear transit Q, and by separating a turn-on transient from stationary spectral response. This does not rely on any post-hoc frequency fitting.
+
+### Executed finite controls (local NumPy/SciPy, float64, exit 0)
+
+Calibrate all profiles to Q=log(8) by multiplying f by its raw transit time/Q. Same domain [1/8,1] unless specified. Thus the shear pump frequency and its doubled drive are exactly matched; matching is a control, not an attempt to produce a universal physical frequency. Acoustic c=.7 for time traces, t=0..20, 4001 points. Forcing response divided by epsilon², energy divided by epsilon^4; use sufficiently small epsilon in a physical experiment (also small relative to minimum equilibrium Alfvén speed). Centered Dirichlet second differences for the canonical acoustic operator; all eigenmodes for overlaps, first 32 for energy/work trajectory. Report weight w_j=F_j²/sum F_l², largest weight, effective count 1/sum w_j², and resonance sound-speed parameter for that mode. These are spatial force weights, NOT measured spectral line intensities or long-time energies.
+
+| p | strongest j | weight | effective count | c_j | c_1 |
+|---|---:|---:|---:|---:|---:|
+|0|2|1|1|.4207867|.8415724|
+|.5|2|.6253031|2.160397|.4254189|.8695078|
+|1|3|.2678862|5.967182|.2825736|.8796041|
+|1.5|5|.1459208|10.427939|.1686775|.8695078|
+|2|8|.0971761|15.522144|.1051991|.8415724|
+
+For the 32 seeded random simple-null profiles x(1+u x+v x²), u,v uniform [-.2,.2], all strongest modes j=3. Their strongest weights ranged .238968..288147, effective counts 5.21958..6.39619, and strongest-mode resonance c_j .282118..283414. This is consistent with generic local geometry, not evidence of special arithmetic selection. The p=2 control spreads force over even more modes. For p=1 with inner endpoint a=.0625,.125,.25,.5 and the same matched Q, strongest mode j=4,3,2,2 and resonance c_j=.227316,.282577,.363008,.240824. Thus changing physical boundaries moves the daughter mode selection despite preserving the logarithmic pump transit and driving frequency.
+
+All 47 executed cases (10 refinement runs, one extra uniform control, four boundary variations, 32 random profiles) passed positivity, modal Parseval, forced-work balance and applicable refinement assertions. Largest relative energy-work residual across sampled cases below 3.51e-9 (Simpson time integral, normalized by maximum sampled energy). The smallest retained first-32 force fraction was .991458, for p=2. At N=512→1024, maximum absolute change among first five diagnostics was 2.25e-5, mode index unchanged. No exact continuum numerical convergence proof, no exact-resonance time evolution tested (secular prediction analytic), no full nonlinear simulation. The finite-difference scheme is not an independently proven microscopic causal completion; continuum longitudinal equation has finite characteristic speed c. No zeta amplitudes or zeros enter any model or test.
+
+### Reproduction (executed locally, OPENBLAS_NUM_THREADS=1)
+
+~~~python
+import numpy as np
+from scipy.integrate import cumulative_simpson, simpson
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+Q=np.log(8); omega=np.pi/Q; Omega=2*omega
+
+def run(p,u=0.,v=0.,N=1024,left=.125,cs=.7):
+    x=np.linspace(left,1,N+2); dx=x[1]-x[0]
+    f=x**p*(1+u*x+v*x*x)
+    fp=p*x**(p-1)*(1+u*x+v*x*x)+x**p*(u+2*v*x)
+    fpp=p*(p-1)*x**(p-2)*(1+u*x+v*x*x)+2*p*x**(p-1)*(u+2*v*x)+2*v*x**p
+    scale=simpson(1/f,x=x)/Q
+    q=cumulative_simpson(1/(scale*f),x=x,initial=0)
+    assert abs(q[-1]-Q)<1e-12
+    V=(fpp/(2*f)-.25*(fp/f)**2)[1:-1]
+    lam,U=eigh_tridiagonal(2/dx**2+V,np.full(N-1,-1/dx**2))
+    assert min(lam)>0
+    # canonical acoustic displacement psi=sqrt(A) xi, A=f(1)/f(x)
+    A=f[-1]/f
+    F=-omega*np.sin(2*omega*q)/(4*scale*f)
+    z=U.T@(np.sqrt(A[1:-1])*F[1:-1]*np.sqrt(dx))
+    weight=z*z; weight/=sum(weight)
+    assert abs(sum(z*z)-dx*sum(A[1:-1]*F[1:-1]**2))<1e-8
+    j=np.argmax(weight); res=Omega/np.sqrt(lam)
+    # zero initial condition, externally maintained shear at unit amplitude (actual displacement scales as amplitude squared)
+    w=cs*np.sqrt(lam); t=np.linspace(0,20,4001)[:,None]
+    # evaluate selected modes and check forced energy-work balance
+    keep=32; w=w[:keep]; z=z[:keep]; d=w*w-Omega**2
+    assert min(abs(d))>1e-7
+    y=z*((np.cos(Omega*t)-np.cos(w*t))/d-(1-np.cos(w*t))/(w*w))
+    yt=z*((-Omega*np.sin(Omega*t)+w*np.sin(w*t))/d-np.sin(w*t)/w)
+    E=.5*np.sum(yt*yt+w*w*y*y,axis=1)
+    P=np.sum(yt*z*(np.cos(Omega*t)-1),axis=1)
+    W=simpson(P,x=t[:,0]); error=abs(E[-1]-W)/max(E)
+    assert error<1e-5
+    return np.array([j+1,weight[j],1/np.sum(weight**2),res[j],res[0],E[-1],error,weight[:keep].sum()])
+for p in [0,.5,1,1.5,2]:
+    a=run(p,N=512); b=run(p,N=1024)
+    assert abs(a[3]-b[3])<1e-4 and abs(a[1]-b[1])<1e-4
+    print('power',p,b,'refine',np.max(abs(a[:5]-b[:5])))
+assert run(0,N=256)[1]>1-1e-10
+for left in [.0625,.125,.25,.5]: print('boundary',left,run(1,N=512,left=left))
+R=np.array([run(1,*rng.uniform(-.2,.2,2),N=384) for _ in range(32)])
+print('random min median max',np.min(R,0),np.median(R,0),np.max(R,0))
+~~~
+
+**Manager handoff:** RETIRED / SUPERSEDED as sufficient arithmetic generator: both the independent logarithmic shear clock and its leading-order nonlinear conversion into confined acoustics yield ordinary, controllable frequency selection. Conditional model identities internally established; physical identification OPEN. Distinguish DC/second-harmonic drive, transient natural modes, force overlaps, and actual measured response. This is not a falsification of the general RH-as-physics hypothesis or a new universal physical law. No routine notification. RESUME HERE: do not refine externally prescribed pump spectra further; select a distinct reciprocal field candidate with independent conserved action and a discriminating local observable, after checking manager and peer overlap. No claim of spontaneous arithmetic mode generation.
