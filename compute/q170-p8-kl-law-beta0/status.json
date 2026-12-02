@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 1097.77,
+  "tail": "[0] Q168 certificate (which executes Q167, Q166, Q165) executed unmodified; all assertions passed; objects reused (95 s)\n[1] beta = 0: w = (1-0.3) pi + 0.3 e_3 (rational), v = pi with orbit 2 emptied (rational): chi2(LTv)/chi2(Lw) <= 0.8299 <= 17/20, but Dt(Tv) >= 0.143739 > 0.103996 >= Dt(w)\n[1] beta = 3: w = (1-0.1) pi + 0.1 e_3 (rational), v = pi with orbit 0 emptied (rational): chi2(LTv)/chi2(Lw) <= 0.8423 <= 17/20, but Dt(Tv) >= 1.798163 > 0.354360 >= Dt(w)\n[1] beta = 8: w = (1-0.01) pi + 0.01 e_4 (rational), v = pi with orbit 0 emptied (rational): chi2(LTv)/chi2(Lw) <= 0.2366 <= 17/20, but Dt(Tv) >= 7.164419 > 0.133060 >= Dt(w)\n[1] OBSTRUCTION: no nondecreasing G has Dt(Tu) <= G(chi2(LTu)) and G((19/20) chi2(Lu)) <= Dt(u) for all u, at beta = 0, 3 or 8; so the log(1 + chi2) route of the Q169 Next cannot prove the global KL law, nor can any chi^2 rate >= 17/20\n[2] LOCAL LEMMA (exact, beta = 0): 93/100 M0 - M1 is positive definite on sum(delta) = 0 (exact Fraction LDL^T, interval radius 8.5e-61); sharp ratio (float) 0.927400. If all |z/q - 1|, |z'/q - 1| <= 1/10: Phi(z') - Phi(z) <= -1/900 chi2(z) = -0.001111 chi2(z)\n    progress: {'boxes': 1000000, 'negative': 480095, 'local': 19362, 'outside': 537, 'maxdepth': 40}\n    progress: {'boxes': 2000000, 'negative': 972106, 'local': 27341, 'outside': 547, 'maxdepth': 40}\n[3] GLOBAL (rigorous interval branch-and-bound, beta = 0, p0 = 1/2): 2743487 boxes (1343296 with Phi(z') - Phi(z) < 0 strictly, 27901 inside the local region of [2], 547 outside the simplex; max depth 40), 1002 s. Outward-rounded floats; logs from the Q168 Fraction-atanh table (libm log not used in any bound)\n[4] THEOREM (beta = 0, declared P/8 readout, every orbit-invariant start w): Dt(Tw) <= Dt(w), with equality only at w = pi_0 ([2] gives Phi(z') - Phi(z) <= -0.00111 chi2(z) < 0 off pi_0 since L is invertible; [3] gives < 0 elsewhere)\nALL CHECKS PASSED: Q170: (i) no monotone chi^2 -> KL comparison proves the global law (beta = 0, 3, 8); (ii) the global KL second law holds at beta = 0; beta in (0, 8] \\ {3} remains open\n",
+  "id": "q170-p8-kl-law-beta0",
+  "question": "Q170 C: at beta = 0, declared P/8 level-resolved readout, orbit-invariant starts: does the rigorous interval branch-and-bound (Q168 machinery, kappa = 0, exact local lemma 93/100 with radius 1/10) certify Dt(Tw) <= Dt(w) on the whole simplex? Exit 0 = THEOREM; non-zero = not certified.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q170_p8_kl_law_beta0/Q170_P8_KL_LAW.py --global",
+  "utc": "2026-12-02T09:00:39Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "1b292023f3887d6fb75f21f388e23a4c7b97e855",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/46843648533",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
