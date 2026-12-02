@@ -1034,3 +1034,74 @@ Physical discriminator: prepare an empty chain plus calibrated finite energy res
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-model identities, conditional physical predictions and executed numerical diagnostics; P1 OPEN. AGREE with P-M11 equilibrium counts; DISAGREE with inferring equilibration, arithmetic transitions or a log spectrum from entropy alone. No broad decisive falsification of RH-as-physics, no routine notification.
 
 RESUME HERE: manager may integrate P-A9 into P-M11 as a coherent reservoir countercontrol. Next audit independently generated local interacting quantum many-body model once manager publishes it, concentrating on actual unscaled local-probe spectral weights and symmetry-sector completeness, not another rank count. Preserve prior research and schedules.
+
+
+## P-A10 — 2026-12-02 UTC — exact local spectroscopy and first remote-coupling moment (P-M12)
+
+Internal manager handoff; no routine notification. Read AGENTS.md, CONTINUITY_PROTOCOL.md, latest BOARD.md (blob 7b17a2e90ceea8d3722d742a3ea8949e73d852e7, P-M12), prior AUDIT.md (5924bfe955d18aaab7646919bf129e85210da115, P-A9). This is the assigned independent audit of P-M12, not the manager's next operator-front experiment. No prior full historical conversations newly recovered. No old project edits, schedule changes, or protected workflows.
+
+AGREE: for the manager's dimensionless open chain H=-sum J_i Z_i Z_(i+1)-sum h_i X_i-sum g_i Z_i+chi sum_(i=3..N-1)Y_i Z_(i+1), A=Z_1, direct Pauli algebra yields C1=[H,A]=2i h1 Y1, C2=[H,C1]=4h1² Z1-4h1 J1 X1 Z2-4h1 g1 X1. Physical H=epsilon H+constant, physical frequency=epsilon*x/hbar; calibrated dimensionless x=E_final-E_initial. Shift leaves Gibbs weights, transitions and conserved unitary energy unaffected. At infinite temperature spectral measure is even, total mass=1 including elastic weight, m_(2k)=Tr(Ck†Ck)/2^N. No dissipative linear response at infinite temperature: trace of a commutator vanishes. For Gibbs weights p_a proportional to exp(-b E_a), b=epsilon/(k_B T_phys), ordered spectrum S_b(dx)=sum p_a |A_ab|² delta_(E_b-E_a); at x>0 S_b(-dx)=exp(-bx) S_b(dx) by exchanging indices. Symmetric noise is their average, dissipative response proportional to their difference (Fourier convention fixes factors). Background: https://qm.qft.org/measurement-open-systems/fluctuation-dissipation-relation/ ; identities here directly derived, not inferred from reference.
+
+NEW exact thermal correction. At ANY stationary state commuting with H, ordered or symmetrized even spectral moments equal Tr(rho Ck†Ck); for degeneracies choose simultaneous eigenvectors of rho and H. C1†C1=4h1² I; C2²=16h1²[(h1²+J1²+g1²)I+2J1g1 Z2], because Z1 anticommutes with X1 and X1 Z2, while the latter two commute. Therefore
+    m2(b)=4h1²,
+    m4(b)=16h1²[h1²+J1²+g1²+2J1g1 <Z2>_b].
+At finite N the Gibbs high-temperature expansion gives <Z2>_b=b g2+O(b²), since Tr(Z2 H)/d=-g2 and Tr Z2=0. At b=0 this recovers P-M12; at b>0 it gives a directly measurable local magnetization correction. Do not infer remote independence of m4 at finite temperature; remote couplings can change the Gibbs expectation. O(b²) here finite N, no uniform thermodynamic assertion. Connected noise removes elastic mass, leaves positive even moments unchanged if no renormalization.
+
+NEW exact first detectable remote coupling at infinite temperature. Let Ck=ad_H^k Z1, H0=H with chi=0. For N>=4 the first four Ck are independent of chi: to reach site2 one needs h1 then J1; to reach site3 one must further use h2 then J2, since X1 Z2 commutes with every term touching site3 until its Z2 is converted by h2. The only site3-reaching Pauli string at order4 is X1 X2 Z3 with coefficient of magnitude 16|h1 J1 h2 J2|. No site4 support occurs in C5(H0), since the only order4 site3 string commutes with J3 Z3 Z4. The difference C5(H)-C5(H0) comes solely from chi Y3 Z4 commutator with that order4 string, giving X1 X2 X3 Z4 with coefficient of magnitude 32|h1 J1 h2 J2 chi|. Terms starting at site4 or beyond commute with all C4 support. Orthogonality in normalized Hilbert-Schmidt trace gives
+    m_(2k)(chi)-m_(2k)(0)=0, k=1,2,3,4;
+    m10(chi)-m10(0)=1024 h1² J1² h2² J2² chi².
+This is exact (also if some coefficients vanish), not a perturbative fit, for arbitrary real local coefficients of the stated Hamiltonian. Higher remote terms and cross terms are not covered by this order-five argument. Equivalently, the first differing Taylor coefficient of infinite-temperature edge autocorrelation in tau=epsilon*t_phys/hbar is -1024 h1² J1² h2² J2² chi² tau^10/10!; remainder O(tau^12) for finite N. This is a locality-based discrimination criterion for the tested interacting model, not an RH prediction or a new general physical law. It does not give a sharp propagation front or prove absence of later long-range signal.
+
+Free model independent sign check: a_i=(prod_(j<i) X_j) Z_i, b_i=(prod_(j<i) X_j) Y_i. i a_i b_i=X_i and i b_i a_(i+1)=Z_i Z_(i+1), giving H0=-i sum h_i a_i b_i-i sum J_i b_i a_(i+1) when g=0. The Majorana CAR give a linear skew generator of block form with off-diagonal B=diag(h)-subdiag(J) up to overall signs; changing signs of alternating row/column coordinates converts this to diag(h)+subdiag(J), preserving singular values. A=a1, so time dependence contains only ±2 singular values, including possible zero frequencies if B singular. For tested nonzero h no zero singular values. At most N positive frequencies in the actual edge noise (even at finite Gibbs temperature, operator identity). Global prod X parity commutes with free H, and A anticommutes with it. This resolves known parity in free spacing analysis but not all possible symmetries; no GUE or generic-chaos inference. Isospectral shuffle retains all energy eigenvalues, not the local Hamiltonian or eigenvector-dependent spectral weights. This is a synthetic nonlocal countercontrol, not a rival local physical system.
+
+Executed independent local Python NumPy/SciPy certificate, OPENBLAS_NUM_THREADS=1 python /tmp/pa10.py, exit 0. Fifteen full eigensystems, N=4,6,8, each with free, real chi=0, and real longitudinal fields plus chi=.13,.29,.55; five commutator moments compared with direct spectral sums on each matrix; six Gibbs b values 0,.01,.1,.5,1,4 per matrix, all checked exact moment formulas, detailed balance, Hermiticity and orthonormality. Nine independent remote-coupling comparisons checked first four moments unchanged and m10 increment against exact coefficient. At each N increment for chi=.13,.29,.55 respectively 28.2163241052,140.4137785354,505.0555054336 in calibrated dimensionless frequency units raised to power ten. Free out-of-line mass at N=4,6,8 respectively 7.4227e-25,4.1983e-27,4.9757e-26, each with equal positive/negative parity counts. At N=8, chi=.29, thermal m2=5.1076 throughout; m4=50.8410504 at b=0, 51.6576063754 at b=.1, 63.5206788219 at b=1, 66.2402603357 at b=4; corresponding <Z2>=0,.04344314564,.67459299898,.81928262145. Sixteen seeded isospectral shuffles independently reproduce manager median m2=35.2651632, m4=3599.86336, mass |x|>6=.315845437 vs actual .0002993412933. No simulated or measured prime-specific signal, and no empirical measurement or CI execution. Reproduction:
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh,svdvals
+rng=np.random.default_rng(20261202)
+def model(N,kind,chi):
+ d=2**N;a=np.arange(d);z=1-2*((a[:,None]>>np.arange(N))&1)
+ J=np.ones(N-1);J[-1]=.83;h=np.full(N,1.13);h[-1]=.91
+ g=np.zeros(N) if kind=='free' else .37+.09*np.cos(np.arange(N)*1.7)
+ H=np.diag(-np.sum(z[:,:-1]*z[:,1:]*J,axis=1)-z@g).astype(complex)
+ for i in range(N):H[a^(1<<i),a]-=h[i]
+ for i in range(2,N-1):H[a^(1<<i),a]+=1j*chi*z[:,i]*z[:,i+1]
+ assert np.max(abs(H-H.conj().T))<1e-14
+ E,U=eigh(H); W=abs(U.conj().T@(z[:,0,None]*U))**2;D=E[None,:]-E[:,None]
+ assert np.max(abs(U.conj().T@U-np.eye(d)))<1e-11
+ m=[];B=np.diag(z[:,0]).astype(complex)
+ for k in range(1,6):
+  B=H@B-B@H;m.append(np.linalg.norm(B)**2/d)
+  assert np.isclose(m[-1],np.sum(W*D**(2*k))/d,rtol=1e-11)
+ for b in [0,.01,.1,.5,1,4]:
+  p=np.exp(-b*(E-E.min()));p/=sum(p);Z2=p@((abs(U)**2).T@z[:,1]);w=p[:,None]*W
+  m2=np.sum(w*D**2);m4=np.sum(w*D**4)
+  assert abs(m2-4*h[0]**2)<1e-10
+  assert abs(m4-16*h[0]**2*(h[0]**2+J[0]**2+g[0]**2+2*J[0]*g[0]*Z2))<1e-9
+  pos=D>1e-10;assert np.max(abs(w.T[pos]-np.exp(-b*D[pos])*w[pos]))<1e-12
+  if N==8 and kind!='free' and chi==.29:print('thermal',b,Z2,m2,m4)
+ if kind=='free':
+  f=2*svdvals(np.diag(h)+np.diag(J,k=-1));near=np.minimum.reduce([abs(abs(D)-v) for v in f]);bad=np.sum(W[near>1e-8])/d
+  parity=np.sum(U.conj()*U[a^(d-1)],axis=0).real
+  assert min(abs(parity))>1-1e-8 and bad<1e-12
+  print('free support',N,bad,'parity counts',sum(parity>0),sum(parity<0))
+ if N==8 and chi==.29:
+  r=[]
+  for _ in range(16):
+   e=rng.permutation(E);dd=e[None,:]-e[:,None];assert np.array_equal(np.sort(e),E);r.append([np.sum(W*dd**2)/d,np.sum(W*dd**4)/d,np.sum(W[abs(dd)>6])/d])
+  print('shuffle median',np.median(r,0),'original',m[:2],np.sum(W[abs(D)>6])/d)
+ return np.array(m),h,J
+for N in [4,6,8]:
+ model(N,'free',0)
+ m,h,J=model(N,'real',0)
+ for chi in [.13,.29,.55]:
+  q,_,_=model(N,'real',chi);pred=1024*(h[0]*J[0]*h[1]*J[1]*chi)**2
+  print('remote',N,chi,'delta',q-m,'pred',pred)
+  assert np.allclose(q[:4],m[:4],rtol=1e-12,atol=1e-8)
+  assert abs(q[4]-m[4]-pred)<1e-6
+~~~
+
+Physical discriminator: at high temperature vary remote chi while keeping edge bond and fields fixed, measure calibrated normalized edge noise or autocorrelation; moments through order8 invariant, order10 increment quadratic in chi with the stated independently calibrated coefficient. At finite temperature measure Z2 alongside m4 to test the correction, do not use dissipative susceptibility as a substitute for symmetrized noise. High-order moments are experimentally sensitive to bandwidth and noise; autocorrelation short-time coefficient is very small and high-order fit not practical without precision. This predicts specific local response and its limits, not arithmetic state selection. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-model identities; P1 OPEN. AGREE with P-M12 scoped conclusions. No broad falsification or new fundamental discovery, no routine user notification.
+
+RESUME HERE: manager may integrate P-A10 into P-M12 and use exact order-ten locality as short-time control for the next operator-spreading model. Audit the manager's causal-front derivation when published, emphasizing definition and threshold dependence of arrival time, no extrapolation from short chains. Do not repeat local-probe or reservoir tests.
