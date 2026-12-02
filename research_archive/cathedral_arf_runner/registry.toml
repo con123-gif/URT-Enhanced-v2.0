@@ -3308,6 +3308,17 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q170_p8_kl_law_beta0/Q170_P8_KL_LAW.py"
 timeout = 420
 
+# Q172 (Claude, 2026-12-02): declared P/8 readout, invariant starts. phi = h/t^2 quadratic box test:
+# global KL law Dt(Tw) <= Dt(w) at beta = 0 and on the whole slabs [1, 33/32], [3, 97/32].
+# Runs Q168 (hence Q167..Q165) and Q169 unmodified first. Full [0, 8] cover: jobs q172-kl-cover-*.
+[[check]]
+id = "research.q172_kl_law_phi_slabs"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py"
+timeout = 600
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
@@ -4871,5 +4882,37 @@ id = "q170-p8-kl-law-beta0"
 question = "Q170 C: at beta = 0, declared P/8 level-resolved readout, orbit-invariant starts: does the rigorous interval branch-and-bound (Q168 machinery, kappa = 0, exact local lemma 93/100 with radius 1/10) certify Dt(Tw) <= Dt(w) on the whole simplex? Exit 0 = THEOREM; non-zero = not certified."
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q170_p8_kl_law_beta0/Q170_P8_KL_LAW.py --global"
 timeout_minutes = 300
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q172-kl-cover-0-2"
+question = "Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certify Dt(Tw) <= Dt(w) for every real beta in [0, 2] (slabs of width 1/32, bisected to 1/2048 on failure)? Exit 0 = THEOREM on [0, 2]; non-zero = the printed slabs are uncovered."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py --cover 0 2"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q172-kl-cover-2-4"
+question = "Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certify Dt(Tw) <= Dt(w) for every real beta in [2, 4] (slabs of width 1/32, bisected to 1/2048 on failure)? Exit 0 = THEOREM on [2, 4]; non-zero = the printed slabs are uncovered."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py --cover 2 4"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q172-kl-cover-4-6"
+question = "Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certify Dt(Tw) <= Dt(w) for every real beta in [4, 6] (slabs of width 1/32, bisected to 1/2048 on failure)? Exit 0 = THEOREM on [4, 6]; non-zero = the printed slabs are uncovered."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py --cover 4 6"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q172-kl-cover-6-8"
+question = "Q172 cover: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certify Dt(Tw) <= Dt(w) for every real beta in [6, 8] (slabs of width 1/32, bisected to 1/2048 on failure)? Exit 0 = THEOREM on [6, 8]; non-zero = the printed slabs are uncovered."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py --cover 6 8"
+timeout_minutes = 320
 requested_by = "Claude"
 claim = "native"
