@@ -5175,3 +5175,357 @@ if __name__=='__main__':
 ~~~
 
 RESUME HERE / manager handoff: exact commuting invariant, central-flux saddle and zero-force bipartite balanced probe sector CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; finite dynamics executed, independent audit requested. This demonstrates genuine autonomous noncommutativity amplification with a generic mechanism and important control, not an arithmetic law. P1 OPEN. Retire static/dynamic two-plaquette gauge model as direct arithmetic generator unless a new independent arithmetic-specific discriminant is proposed; do not keep sweeping angles. Next distinct experiment: physical local scale dynamics that creates multiplicative propagation times and independent spectral readout without imposed log ladder (coordinate with log-time lane to avoid overlap). No routine notification or schedule changes. Prior evidence preserved.
+
+
+## C26 — 2026-12-02 UTC — reciprocal moving-boundary causal scale generation and independent Doppler readout
+
+Preflight root AGENTS 8db0201d, continuity 61459cfd, BOARD 8cca8650 (P-M19 assigns independently generated local scale propagation to certification), CERTIFICATION 8f2b521734150b9c0c03b402802fd08199233f8a through C25, LOG_TIME 01743efc (L21–29 clock phase and dilution; no moving-mirror experiment), SPIRAL_INTERACTIONS 8fe46437 (no photon recoil; PSI18 distinct conversion lane). No Cathedral operator, no redoing gauge saddle. Full older conversation archive and unrelated Cathedral ledgers not freshly recovered.
+
+Physical hypothesis: independently moving material boundaries and causal return propagation can produce multiplicative flight times with reciprocal, energy-conserving dynamics and a separate spectroscopic observable, without prescribing a scale ladder, primes, zeta or special spiral angles. Test exact relativistic single-photon elastic recoil from a finite mass M ideal reflecting mirror on a line, and an immobile left wall at x=0 (infinite-inertia limit, no work, momentum supplied by support). Photon is a geometrical-optics ray with positive energy; idealized perfectly reflecting point scatterer, no photon creation, losses, finite bandwidth, quantum mirror wavepacket or external pump. Between collisions mirror moves inertially and light travels at c. At nth right impact let L_n>0 be mirror distance, a_n=exp(eta_n)>=1 its pre-impact rapidity exponential, e_n=E_n/(Mc²)>0 incoming photon energy, K=cosh(eta_n)+e_n total energy /Mc². Left-wall reflection changes photon momentum but not energy. In c=L_0=M=1 units, time unit L_0/c; all recurrences below dimensionless.
+
+Exact energy–momentum conservation at the right impact in light-cone components gives
+ a_{n+1}=a_n+2 e_n,
+ e_{n+1}=e_n/(a_n a_{n+1}).
+The second equation follows from 1/a_n=1/a_{n+1}+2 e_{n+1}. Post-impact velocity v/c=(a_{n+1}²-1)/(a_{n+1}²+1). The right-to-left-to-right causal flight solves c Delta t_n=L_n+L_{n+1}, L_{n+1}=L_n+v Delta t_n. Hence
+ L_{n+1}=a_{n+1}² L_n, Delta t_n=2 L_n/(c-v),
+ J=e_n L_n/a_n=e_{n+1} L_{n+1}/a_{n+1} exactly.
+J has dimensions length when L is physical. This is a kinematic collision invariant, not general adiabatic wave action. It combines separate geometric and frequency measurements; not an imposed logarithmic spectrum. K is globally conserved (fixed wall does no work), while total momentum of photon+right mirror alone is not conserved at the left wall.
+
+Eliminate e: a_{n+1}=2K-1/a_n. K>1, A=K+sqrt(K²-1)>1, and 1<=a_0<A. Möbius iteration satisfies (a_{n+1}-A)/(a_{n+1}-1/A)=A^-2 (a_n-A)/(a_n-1/A). Thus a_n increases monotonically to A and e_n->0. Consecutive log-length spacings and log-flight-time spacings tend to q=2 log A=2 arcosh K, continuously tunable by the *initial physical energy*. This generates a logarithmic temporal comb, not a logarithmic eigenenergy spectrum or prime distribution. Exponential growth of arrival times coexists with geometrically declining photon energy. No unique q, no unique exponent 1/2.
+
+Independent observation: return photon from nth moving impact reaches fixed wall at T_n=t_n+L_n/c, with energy E_{n+1}. T_{n+1}-T_n=2L_{n+1}/c. From asymptotic geometric ratios and convergence of a_n, T_n/L_n -> 2A²/[c(A²-1)] (finite choice of time origin irrelevant). Therefore
+ lim E_{n+1} T_n = 2 A Mc J/(A²-1) = Mc J/sinh(eta_infinity).
+A calibrated weak non-invasive classical ray frequency readout (E=hbar omega in single-photon kinematics) and independently measured arrival times can test this inverse-time chirp; the constant has units action. A perfect destructive photon detector could not repeatedly observe the same photon; repeated identically prepared trials or a validated weak/ensemble measurement would be necessary. No direct phase-coherent optical field calculation: log-event phase concentration below is a timing statistic, not optical interference or an eigenfrequency measurement. Long times and extreme redshift may invalidate geometric optics/finite reflectivity. For the stationary limit e_0=0 there is no physical photon to test; the model uses e_0>0. Recoil-free externally prescribed constant speed gives the same geometric comb and energy-length invariant, confirming ordinary Doppler/ballistic geometry as the generic mechanism. Externally prescribed sublinear power law and random speed controls require external work/impulses; only timing comparisons are intended, not equivalent conservation assumptions.
+
+Executed JavaScript V8 numerical and independent BigInt rational certificate: 16 finite-recoil configurations, 192 collisions each; 9 rational configurations, 16 impacts each; 64 random controls of 192 impacts; 3 power-law controls of 192 impacts, independently solve the causal arrival equation by bisection. A first 128-impact run failed the stringent late log-spacing convergence assertion for a slow approach; increased the horizon to 192 rather than weakening the tolerance. All final assertions passed. Exact rational tests independently check total energy, impact momentum, J, causal flight and Möbius recurrence. Controls also include constant prescribed speed and stationary mirror. The log-phase statistic is concentration at the asymptotic log interval independently calculated from K, not a fit to data; random controls match the expected log interval but vary local spacing. Power-law control can have high phase concentration when its last 32 log locations occupy a short interval, so do not use that statistic alone as evidence of a comb; compare actual spacings.
+
+Full executed receipt (dimensionless):
+~~~json
+{
+  "rows": [
+    {
+      "beta": 0,
+      "e0": 0.005,
+      "K": 1.005,
+      "q": 0.1999167602773922,
+      "lateLogSpacing": 0.19991676027739302,
+      "firstLogSpacing": 0.019900661706336174,
+      "lateCoherence": 1.0000000000000002,
+      "pred": 0.04993761694389285,
+      "measured": 0.0499376169438928,
+      "eFinal": 4.286937756562862e-19
+    },
+    {
+      "beta": 0,
+      "e0": 0.05,
+      "K": 1.05,
+      "q": 0.629849513207696,
+      "lateLogSpacing": 0.6298495132076964,
+      "firstLogSpacing": 0.19062035960864987,
+      "lateCoherence": 1,
+      "pred": 0.15617376188860602,
+      "measured": 0.15617376188860693,
+      "eFinal": 6.195004156077855e-54
+    },
+    {
+      "beta": 0,
+      "e0": 0.25,
+      "K": 1.25,
+      "q": 1.3862943611198906,
+      "lateLogSpacing": 1.3862943611198906,
+      "firstLogSpacing": 0.8109302162163288,
+      "lateCoherence": 0.9999999999999999,
+      "pred": 0.3333333333333333,
+      "measured": 0.3333333333333301,
+      "eFinal": 2.855184566980216e-116
+    },
+    {
+      "beta": 0,
+      "e0": 1,
+      "K": 2,
+      "q": 2.633915793849633,
+      "lateLogSpacing": 2.6339157938496323,
+      "firstLogSpacing": 2.1972245773362196,
+      "lateCoherence": 0.9999999999999998,
+      "pred": 0.5773502691896257,
+      "measured": 0.5773502691896254,
+      "eFinal": 1.4134908372180632e-219
+    },
+    {
+      "beta": 0.1,
+      "e0": 0.005,
+      "K": 1.010037815259212,
+      "q": 0.28314048964274013,
+      "lateLogSpacing": 0.28314048964273975,
+      "firstLogSpacing": 0.2186800480141312,
+      "lateCoherence": 1.0000000000000002,
+      "pred": 0.031840010571831896,
+      "measured": 0.03184001057183205,
+      "eFinal": 1.6862623941833254e-26
+    },
+    {
+      "beta": 0.1,
+      "e0": 0.05,
+      "K": 1.0550378152592121,
+      "q": 0.6605466597373729,
+      "lateLogSpacing": 0.6605466597373713,
+      "firstLogSpacing": 0.37385784775927916,
+      "lateCoherence": 0.9999999999999998,
+      "pred": 0.13447898250564672,
+      "measured": 0.13447898250564724,
+      "eFinal": 1.0006111859584106e-56
+    },
+    {
+      "beta": 0.1,
+      "e0": 0.25,
+      "K": 1.255037815259212,
+      "q": 1.3996540681105036,
+      "lateLogSpacing": 1.3996540681105052,
+      "firstLogSpacing": 0.9469222862811336,
+      "lateCoherence": 0.9999999999999996,
+      "pred": 0.298184947684493,
+      "measured": 0.2981849476844943,
+      "eFinal": 1.662805299165975e-117
+    },
+    {
+      "beta": 0.1,
+      "e0": 1,
+      "K": 2.005037815259212,
+      "q": 2.6397232177665315,
+      "lateLogSpacing": 2.639723217766531,
+      "firstLogSpacing": 2.2663762549615387,
+      "lateCoherence": 0.9999999999999999,
+      "pred": 0.5204856256656557,
+      "measured": 0.5204856256656526,
+      "eFinal": 3.921754692198772e-220
+    },
+    {
+      "beta": 0.35,
+      "e0": 0.005,
+      "K": 1.0725210253672475,
+      "q": 0.757158064500225,
+      "lateLogSpacing": 0.7571580645002255,
+      "firstLogSpacing": 0.7447173553013893,
+      "lateCoherence": 0.9999999999999999,
+      "pred": 0.008949079329288154,
+      "measured": 0.0089490793292881,
+      "eFinal": 3.798396906966734e-66
+    },
+    {
+      "beta": 0.35,
+      "e0": 0.05,
+      "K": 1.1175210253672476,
+      "q": 0.9603694380167433,
+      "lateLogSpacing": 0.9603694380167442,
+      "firstLogSpacing": 0.8650621738215771,
+      "lateCoherence": 1,
+      "pred": 0.06954856070736022,
+      "measured": 0.06954856070736043,
+      "eFinal": 5.456603434967818e-82
+    },
+    {
+      "beta": 0.35,
+      "e0": 0.25,
+      "K": 1.3175210253672476,
+      "q": 1.5543743742635,
+      "lateLogSpacing": 1.5543743742634992,
+      "firstLogSpacing": 1.3265646487504985,
+      "lateCoherence": 0.9999999999999999,
+      "pred": 0.20222354395846143,
+      "measured": 0.20222354395845873,
+      "eFinal": 1.2400621980946768e-130
+    },
+    {
+      "beta": 0.35,
+      "e0": 1,
+      "K": 2.0675210253672476,
+      "q": 2.7101844704328553,
+      "lateLogSpacing": 2.7101844704328566,
+      "firstLogSpacing": 2.4716134026148757,
+      "lateCoherence": 1.0000000000000002,
+      "pred": 0.38344916932622364,
+      "measured": 0.3834491693262239,
+      "eFinal": 3.579315980240409e-226
+    },
+    {
+      "beta": 0.65,
+      "e0": 0.005,
+      "K": 1.320903389919538,
+      "q": 1.5622365385089716,
+      "lateLogSpacing": 1.5622365385089707,
+      "firstLogSpacing": 1.559787588925812,
+      "lateCoherence": 0.9999999999999999,
+      "pred": 0.0026683719736662853,
+      "measured": 0.0026683719736662584,
+      "eFinal": 2.7319162967004234e-133
+    },
+    {
+      "beta": 0.65,
+      "e0": 0.05,
+      "K": 1.365903389919538,
+      "q": 1.6626236409598243,
+      "lateLogSpacing": 1.6626236409598254,
+      "firstLogSpacing": 1.6406523982184105,
+      "lateCoherence": 1,
+      "pred": 0.024750292432252203,
+      "measured": 0.02475029243225184,
+      "eFinal": 1.2530778471874885e-140
+    },
+    {
+      "beta": 0.65,
+      "e0": 0.25,
+      "K": 1.565903389919538,
+      "q": 2.0383553147407576,
+      "lateLogSpacing": 2.0383553147407585,
+      "firstLogSpacing": 1.9650860124204006,
+      "lateCoherence": 0.9999999999999999,
+      "pred": 0.09555221540319511,
+      "measured": 0.09555221540319613,
+      "eFinal": 3.7430131578102507e-171
+    },
+    {
+      "beta": 0.65,
+      "e0": 1,
+      "K": 2.315903389919538,
+      "q": 2.965380957936741,
+      "lateLogSpacing": 2.96538095793674,
+      "firstLogSpacing": 2.8564269919393266,
+      "lateCoherence": 0.9999999999999999,
+      "pred": 0.22048503243455003,
+      "measured": 0.2204850324345516,
+      "eFinal": 1.2309842325375442e-247
+    }
+  ],
+  "control": [
+    {
+      "type": "constant prescribed speed",
+      "q": 1.5543743742635,
+      "energyLength": 1.0000000000000109,
+      "coherence": 1
+    },
+    {
+      "type": "stationary",
+      "q": 0,
+      "energyLength": 1
+    },
+    {
+      "type": "random externally changed speed",
+      "q": 1.5543743742635,
+      "mean": 1.5613237118989107,
+      "meanSpread": 0.5343957117838363,
+      "meanCoherence": 0.13819381429573277,
+      "maxCoherence": 0.29137022827825926
+    },
+    {
+      "type": "power-law prescribed length",
+      "alpha": 0.25,
+      "first": 0.30247952133162836,
+      "lateMean": 0.001806434521600045,
+      "lateSD": 0.000045133201175051305,
+      "coherenceAtMatchedQ": 0.9975262123613032,
+      "energyLength": 0.7259457925001128
+    },
+    {
+      "type": "power-law prescribed length",
+      "alpha": 0.5,
+      "first": 0.6931471805599453,
+      "lateMean": 0.005408778520691014,
+      "lateSD": 0.00013487426932570635,
+      "coherenceAtMatchedQ": 0.9779571836638986,
+      "energyLength": 0.5012987012987024
+    },
+    {
+      "type": "power-law prescribed length",
+      "alpha": 0.75,
+      "first": 1.3025250439959515,
+      "lateMean": 0.016117831374167703,
+      "lateSD": 0.00039924045479298515,
+      "coherenceAtMatchedQ": 0.8144002943092636,
+      "energyLength": 0.2873212232618541
+    }
+  ],
+  "maxE": 2.2148670038557384e-16,
+  "maxP": 1.9175636245581546e-16,
+  "maxJ": 1.432187701766452e-14,
+  "maxFlight": 1.3322676295501878e-15,
+  "maxLimit": 1.4765966227514582e-14,
+  "exact": 144,
+  "physicalCollisions": 3072,
+  "randomControls": 12288,
+  "powerCollisions": 576
+}
+~~~
+
+Reproduction (executed in V8; Node-compatible, no CI or Lean claim):
+~~~javascript
+function experiment(){
+ const abs=Math.abs, log=Math.log, max=Math.max,N=192;
+ function ok(x,msg){if(!x)throw Error(msg)}
+ const avg=x=>x.reduce((a,b)=>a+b,0)/x.length;
+ const sd=x=>Math.sqrt(avg(x.map(y=>(y-avg(x))**2)));
+ function coherence(logL,q){let x=0,y=0;for(const l of logL){const t=2*Math.PI*l/q;x+=Math.cos(t);y+=Math.sin(t)}return Math.hypot(x,y)/logL.length}
+ let maxE=0,maxP=0,maxJ=0,maxFlight=0,maxLimit=0;
+ const rows=[];
+ for(const beta of [0,.1,.35,.65])for(const e0 of [.005,.05,.25,1]){
+  let a=Math.sqrt((1+beta)/(1-beta)),e=e0,L=1,t=0;
+  const K=(a+1/a)/2+e, A=K+Math.sqrt(K*K-1),J=e*L/a;
+  const ls=[0],ratios=[],products=[];
+  for(let n=0;n<N;n++){
+   const b=a+2*e, f=e/(a*b), v=(b*b-1)/(b*b+1);
+   const En=(a+1/a)/2+e,Eo=(b+1/b)/2+f;
+   const Pn=(a-1/a)/2+e,Po=(b-1/b)/2-f;
+   maxE=max(maxE,abs(En-Eo)/K);maxP=max(maxP,abs(Pn-Po)/K);
+   const dt=2*L/(1-v), Ln=L*b*b;
+   maxFlight=max(maxFlight,abs((L+v*dt)/Ln-1),abs((L+Ln)/dt-1));
+   const tw=t+L; products.push(f*tw);ratios.push(log(Ln/L));ls.push(log(Ln));
+   maxJ=max(maxJ,abs(f*Ln/b/J-1));
+   t+=dt;L=Ln;e=f;a=b;
+  }
+  const q=2*log(A), pred=2*A*J/(A*A-1), tail=products.slice(-16), rel=abs(tail.at(-1)/pred-1);
+  maxLimit=max(maxLimit,rel);ok(rel<1e-9,"chirp limit");ok(abs(avg(ratios.slice(-16))/q-1)<1e-10,"spacing limit");
+  rows.push({beta,e0,K,q,lateLogSpacing:avg(ratios.slice(-16)),firstLogSpacing:ratios[0],lateCoherence:coherence(ls.slice(-32),q),pred,measured:tail.at(-1),eFinal:e});
+ }
+ ok(maxE<1e-12&&maxP<1e-12&&maxJ<1e-12&&maxFlight<1e-12,"invariants");
+ let seed=20261202;const rng=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+ const q=rows.find(r=>r.beta===.35&&r.e0===.25).q, control=[];
+ let L=1,e=1;for(let i=0;i<N;i++){L*=Math.exp(q);e*=Math.exp(-q)}
+ control.push({type:"constant prescribed speed",q,energyLength:e*L,coherence:1});
+ control.push({type:"stationary",q:0,energyLength:1});
+ const rs=[];
+ for(let k=0;k<64;k++){let l=0;const ls=[0],qs=[];for(let n=0;n<N;n++){const d=q*(1+.6*(2*rng()-1));l+=d;qs.push(d);ls.push(l)}rs.push({coh:coherence(ls.slice(-32),q),spread:sd(qs),mean:avg(qs)})}
+ control.push({type:"random externally changed speed",q,mean:avg(rs.map(r=>r.mean)),meanSpread:avg(rs.map(r=>r.spread)),meanCoherence:avg(rs.map(r=>r.coh)),maxCoherence:max(...rs.map(r=>r.coh))});
+ for(const alpha of [.25,.5,.75]){let t=0,L=1,e=1;const qs=[],ls=[0];const x=t=>(1+t)**alpha;
+  for(let n=0;n<N;n++){const v=alpha*(1+t)**(alpha-1);e*=(1-v)/(1+v);
+   let lo=t,hi=t+4*L/(1-v);
+   while(hi-t-L-x(hi)<0)hi=t+2*(hi-t);
+   for(let k=0;k<64;k++){const m=(lo+hi)/2;if(m-t-L-x(m)>0)hi=m;else lo=m}
+   const tn=(lo+hi)/2,Ln=x(tn);
+   ok(abs((tn-t-L-Ln)/(L+Ln))<1e-10,"prescribed flight");
+   qs.push(log(Ln/L));ls.push(log(Ln));t=tn;L=Ln;
+  }
+  control.push({type:"power-law prescribed length",alpha,first:qs[0],lateMean:avg(qs.slice(-16)),lateSD:sd(qs.slice(-16)),coherenceAtMatchedQ:coherence(ls.slice(-32),q),energyLength:e*L});
+ }
+ function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){let c=a%b;a=b;b=c}return a}
+ function R(a,b=1n){if(b<0n){a=-a;b=-b}const g=gcd(a,b);return [a/g,b/g]}
+ const add=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),inv=a=>R(a[1],a[0]),div=(a,b)=>mul(a,inv(b)),eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],two=R(2n),one=R(1n),half=R(1n,2n);
+ const energy=a=>mul(half,add(a,inv(a))),momentum=a=>mul(half,sub(a,inv(a)));
+ let exact=0;
+ for(const a0 of [one,R(3n,2n),two])for(const e0 of [R(1n,8n),R(2n,3n),one]){
+  let a=a0,e=e0,L=one;const K=add(energy(a),e),J=div(e,a);
+  for(let n=0;n<16;n++){
+   const b=add(a,mul(two,e)),f=div(e,mul(a,b)),Ln=mul(L,mul(b,b));
+   const v=div(sub(mul(b,b),one),add(mul(b,b),one)),dt=div(mul(two,L),sub(one,v));
+   ok(eq(add(energy(b),f),K),"exact energy");
+   ok(eq(add(momentum(a),e),sub(momentum(b),f)),"exact momentum");
+   ok(eq(div(mul(f,Ln),b),J),"exact invariant");
+   ok(eq(add(L,mul(v,dt)),Ln)&&eq(add(L,Ln),dt),"exact causal flight");
+   ok(eq(b,sub(mul(two,K),inv(a))),"exact mobius");
+   a=b;e=f;L=Ln;exact++;
+  }
+ }
+ return {rows,control,maxE,maxP,maxJ,maxFlight,maxLimit,exact,physicalCollisions:16*N,randomControls:64*N,powerCollisions:3*N};
+}
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact finite recoil and causal return invariants, numerical certificate executed. The hypothesis of multiplicative causal scaling succeeds in this model, but the continuous energy dependence and constant-speed control identify ordinary ballistic/Doppler physics rather than an arithmetic-specific law. P1 OPEN. Retire this mechanism as a direct arithmetic spectrum generator; no further velocity sweeps. Do not interpret the timing comb as zeta modes. Next distinct direction: physically independent spectral mode selection on a scale-invariant open system with a local flux observable, require a discriminating arithmetic signature rather than logarithmic timing alone; coordinate with log-time and scattering lanes. No schedule changes, no routine notification; independent manager audit requested.
