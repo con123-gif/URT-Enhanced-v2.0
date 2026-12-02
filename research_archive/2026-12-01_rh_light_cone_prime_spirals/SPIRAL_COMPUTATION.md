@@ -4593,3 +4593,451 @@ console.log(JSON.stringify(experiment(),null,2));
 ~~~
 
 RESUME HERE / manager handoff: SC17 satisfies P-M12 continuum-inertia assignment. Exact no-log difference-of-beats inequality for unique subsonic branch, including genuine compressible reciprocal fluid dynamics. Golden depth geometry is not distinguished; random and non-golden splits have comparable defects, and dry string already excludes log additivity. No arithmetic emergence; recommend retire the direct subsonic mode-index identification, not the wider RH physical hypothesis. Next distinct target if manager has no reassignment: test whether coupled *multiple* acoustic branches permit an independently selected physical beat spectrum (e.g. a pressure-displacement port measuring mode mixing, with an energy-conserving weak nonlinear coupling and matched uncoupled control). Check other lanes first; do not merely rerun depth sweeps or count modes. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped linear theorem; P1 OPEN. No routine user notification.
+
+
+## SC18 — Reciprocal acoustic/optical difference-frequency conversion and detuning (2026-12-02)
+
+P-M13 handoff: multiple wave branches, genuine energy-conserving mixing and a beat port. Preflight AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c, BOARD 8d91a45ee059771b97ceab1ae0c8c9796df54a91, prior owned report dbc6b97eed9aa2b0df44f1747134d156fce2ee7c (SC17). SC15 loop-frequency result recovered directly from commit 8e53114c1d76ddddf8d9693355779a2415adcfe7. Full old conversation transcripts not retrieved. Board P-M13 assigns different physical models to other lanes. No alteration to gates, registry, protected workflows, past projects, or schedules; no CI claim.
+
+### Autonomous two-branch model and exact leading-order selection
+
+On a periodic N-site lattice, with real canonical displacements x_i,y_i and momenta p_i,r_i, define forward difference D x_i=x_(i+1)-x_i. Choose positive dimensionless Hamiltonian
+
+H = (1/2) sum_i [p_i^2+r_i^2+c^2(Dx_i)^2+d^2(Dy_i)^2+Omega^2 (y_i+g(Dx_i)^2)^2].
+
+Take c=1 in the computation, d>0, Omega>0, g real. The completed square is important: the reciprocal cubic term alone could be unbounded below. Exact autonomous dynamics conserve H and sum p_i (uniform x translation), and the quadratic form about zero is positive except for x translation. Equations are x_ddot_i = stress_i-stress_(i-1) with stress_i=c^2 Dx_i+2 Omega^2 g Dx_i (y_i+g(Dx_i)^2), and y_ddot_i=d^2(y_(i+1)+y_(i-1)-2y_i)-Omega^2(y_i+g(Dx_i)^2). Thus the optical response acts back on the acoustic wave, not an external fixed pump.
+
+Linear dispersions omega_j=c B_j, nu_j=sqrt(Omega^2+d^2 B_j^2), B_j=|exp(2pi i j/N)-1|. Prepare acoustic traveling modes m,n with equal small amplitude A, arbitrary phases theta_m,theta_n, and zero optical initial data. For q=m-n modulo N, provided the other initial quadratic harmonics do not alias into q (true for N=64,m=11,n=5), the leading optical Fourier coefficient Y_q obeys
+Y_q''+nu_q^2 Y_q=F exp(-i delta t), delta=omega_m-omega_n>0,
+F=-2 Omega^2 g a_m conjugate(a_n), a_j=(A/2)(exp(i k_j)-1) exp(i theta_j).
+For fixed finite observation time the analytic finite-dimensional ODE gives x=x_linear+O(A^3), y=Y^(2)+O(A^4), by expansion in A and symmetry x->-x. Constants depend on time and parameters; this is not an infinite-time approximation.
+
+The zero-data solution for nu_q != delta is F [exp(-i delta t)-cos(nu_q t)+i delta/nu_q sin(nu_q t)]/(nu_q^2-delta^2). At exact resonance its limit is iF[t exp(-i nu_q t)-sin(nu_q t)/nu_q]/(2nu_q). This produces a measurable difference-frequency optical response, including resonant secular growth only at leading order and finite times before backreaction. It is not an intrinsic ladder: the frequency is selected by preparation and dispersion, and the natural optical frequency varies continuously with the gap and d. Phase randomization rotates F but leaves the leading magnitude unchanged. Uncoupled g=0 produces identically zero optical motion. No prime data or zeta modes in H.
+
+**Exact exclusion in the linear/weak-drive resonance condition:** by reverse triangle inequality on the unit circle, B_m-B_n <= B_(m-n). Thus if d>=c, nu_q>c B_q>=delta, and no same-acoustic-branch difference resonance is possible at any nonzero gap. For d<c, resonance requires the particular relation Omega^2=delta^2-d^2 B_q^2>0, not a preferred ratio. At fixed gap the matching d can be measured from independently calibrated acoustic and optical dispersion. This is an exact obstruction to resonant generation of all such difference tones in this model; it is not an exclusion of other branches, strong nonlinear dynamics, unordered frequencies or arithmetic-specific physics generally.
+
+Generic power-law spectral controls compare difference m^a-n^a against (m-n)^a; concavity for 0<a<=1 yields <=, whereas convexity for a>1 yields >=. These are diagnostics, not independently realized Hamiltonians. Log spectrum as a synthetic control uses log(m/n) vs log(m-n) and is not assumed in the dynamics. The physically conserved positive energy and actual phase conversion do not make the spatial difference-index rule multiplicative. In dimensional units, choose displacement unit u0, cell mass M, time t0, lattice spacing ell; energy unit M u0^2/t0^2, physical gap Omega/t0, wave speeds c ell/t0,d ell/t0 in long-wave limit, and coefficient g/u0 multiplying displacement differences squared. Predicted observable is a Fourier-resolved optical displacement at q, or calibrated port array measuring y_i, with complex amplitude in units u0. Finite lattice and ideal lossless classical model only.
+
+### Executed numerical receipt
+
+Standalone JavaScript, executed in local V8 tool runtime twice (second run includes additional non-golden fixed-gap resonance control). Velocity Verlet integrates the full reciprocal equations, not the forced approximation. N=64, m=11,n=5, A=.02,g=.2, T=200, timestep .04 and .02 on both resonant controls. Six independently seeded random speed controls and eight phase-scrambled equal-amplitude resonant controls. Fixed-gap controls use Omega=.4; exact-resonant positive controls deliberately set the gap or d by the independently derived condition (not an arithmetic fit). All run assertions completed: energy drift <.001 and maximum sampled complex response deviation <.15 of leading peak (observed errors much smaller). Sampling every 20 timesteps; convergence comparison is numerical evidence, not certified interval error or physical measurement. Two initial phases change neither leading magnitude nor observed peak at displayed precision; these are not independent random ensembles for uncertainty. Phase-sensitive complex response is compared, not just magnitudes.
+
+At d=1/phi, gap=.4, the large response is explained by proximity to the ordinary resonance. A non-golden speed with the SAME gap chosen by exact detuning zero gives larger response. This specifically removes any need for golden geometry in this difference-frequency enhancement. It does not establish a new fundamental physical law. The diagnostic comparison does not establish the physical spectrum of primes. Full receipt:
+
+~~~json
+{
+  "N": 64,
+  "m": 11,
+  "n": 5,
+  "A": 0.02,
+  "T": 200,
+  "g": 0.2,
+  "delta": 0.5422451285799156,
+  "b": 0.5805693545089247,
+  "rows": [
+    {
+      "name": "resonant-positive-control",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.0007742429773056762,
+      "theory": 0.0007736622151194638,
+      "errorFraction": 0.0080884552299497,
+      "drift": 2.0760811980657934e-7,
+      "final": 0.0007742429773056762,
+      "finalPred": 0.0007736622151194638
+    },
+    {
+      "name": "resonant-refined",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.02,
+      "detuning": 0,
+      "peak": 0.000774125609561242,
+      "theory": 0.0007736622151194638,
+      "errorFraction": 0.0024701186431994753,
+      "drift": 3.8374003974439574e-8,
+      "final": 0.000774125609561242,
+      "finalPred": 0.0007736622151194638
+    },
+    {
+      "name": "uncoupled",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0,
+      "theory": 0,
+      "errorFraction": 0,
+      "drift": 7.385715106167368e-8,
+      "final": 0,
+      "finalPred": 0
+    },
+    {
+      "name": "slow",
+      "d": 0.5,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": -0.04801320544187365,
+      "peak": 0.00013444756971992642,
+      "theory": 0.0001345752513524789,
+      "errorFraction": 0.0077792219939465225,
+      "drift": 7.628028342310245e-8,
+      "final": 0.0001340382196999376,
+      "finalPred": 0.00013421247657350815
+    },
+    {
+      "name": "equal",
+      "d": 1,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0.16278024358402965,
+      "peak": 0.00003146425378282569,
+      "theory": 0.0000314466093530485,
+      "errorFraction": 0.007768345155209797,
+      "drift": 7.300849436120416e-8,
+      "final": 0.000017700779653755042,
+      "finalPred": 0.00001780402417660592
+    },
+    {
+      "name": "golden-fast",
+      "d": 1.618033988749895,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0.47875270014366567,
+      "peak": 0.000008542858819089528,
+      "theory": 0.000008539109803363456,
+      "errorFraction": 0.01218385790660833,
+      "drift": 7.317538841533633e-8,
+      "final": 0.0000058240353321356704,
+      "finalPred": 0.000005839551334555513
+    },
+    {
+      "name": "golden-slow",
+      "d": 0.6180339887498948,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": -0.004894442410761091,
+      "peak": 0.0005674705652021999,
+      "theory": 0.0005676693639559575,
+      "errorFraction": 0.007882993656734649,
+      "drift": 1.4372420298336408e-7,
+      "final": 0.0005674705652021999,
+      "finalPred": 0.0005676693639559575
+    },
+    {
+      "name": "non-golden",
+      "d": 0.7,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0.02798270303084127,
+      "peak": 0.00020569632794579317,
+      "theory": 0.000205293604193983,
+      "errorFraction": 0.006668577475419318,
+      "drift": 8.282106800372446e-8,
+      "final": 0.0000715551375707173,
+      "finalPred": 0.00007039784904219154
+    },
+    {
+      "name": "random0",
+      "d": 0.9683034834684805,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0.14770567045013838,
+      "peak": 0.00003514935969785113,
+      "theory": 0.0000351350937272908,
+      "errorFraction": 0.008436186825306238,
+      "drift": 7.305134808177627e-8,
+      "final": 0.000027763673939139502,
+      "finalPred": 0.00002764519890258567
+    },
+    {
+      "name": "random1",
+      "d": 1.0627087370492518,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0.19305041705911197,
+      "peak": 0.000025831817486458254,
+      "theory": 0.00002581248433800666,
+      "errorFraction": 0.00826513637314522,
+      "drift": 7.246152455842036e-8,
+      "final": 0.000012386411677895625,
+      "finalPred": 0.000012466886921010019
+    },
+    {
+      "name": "random2",
+      "d": 0.867425270541571,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0.100882769442734,
+      "peak": 0.00005348741961554614,
+      "theory": 0.00005345774572704486,
+      "errorFraction": 0.0066789142774543436,
+      "drift": 7.3569586866995e-8,
+      "final": 0.00003326092235956633,
+      "finalPred": 0.00003344255837084893
+    },
+    {
+      "name": "random3",
+      "d": 1.2553365733008832,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0.2891175687731451,
+      "peak": 0.00001605262838980523,
+      "theory": 0.0000160493364617923,
+      "errorFraction": 0.009286317822107962,
+      "drift": 7.278088354212287e-8,
+      "final": 0.000009971077452043851,
+      "finalPred": 0.000010011726291449435
+    },
+    {
+      "name": "random4",
+      "d": 1.4165620172629134,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0.3722833365598772,
+      "peak": 0.000011789855512811106,
+      "theory": 0.000011787951927045918,
+      "errorFraction": 0.011169389775836647,
+      "drift": 7.30602311982409e-8,
+      "final": 0.000006132280927136725,
+      "finalPred": 0.000006120286770478515
+    },
+    {
+      "name": "random5",
+      "d": 0.9986729154363274,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0.16214592240423842,
+      "peak": 0.000031452219628894454,
+      "theory": 0.000031437330904111516,
+      "errorFraction": 0.007824597422894868,
+      "drift": 7.279541414106916e-8,
+      "final": 0.00001624517852114237,
+      "finalPred": 0.000016349514862431906
+    },
+    {
+      "name": "phase0",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.0007742429773056759,
+      "theory": 0.0007736622151194635,
+      "errorFraction": 0.008088455229947366,
+      "drift": 2.0760811603182106e-7,
+      "final": 0.0007742429773056759,
+      "finalPred": 0.0007736622151194635
+    },
+    {
+      "name": "phase1",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.0007742429773056763,
+      "theory": 0.0007736622151194642,
+      "errorFraction": 0.00808845522994717,
+      "drift": 2.0760811869635631e-7,
+      "final": 0.0007742429773056763,
+      "finalPred": 0.0007736622151194642
+    },
+    {
+      "name": "phase2",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.0007742429773056761,
+      "theory": 0.000773662215119464,
+      "errorFraction": 0.008088455229948546,
+      "drift": 2.0760811691999947e-7,
+      "final": 0.0007742429773056761,
+      "finalPred": 0.000773662215119464
+    },
+    {
+      "name": "phase3",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.0007742429773056763,
+      "theory": 0.0007736622151194635,
+      "errorFraction": 0.00808845522994801,
+      "drift": 2.076081180302225e-7,
+      "final": 0.0007742429773056763,
+      "finalPred": 0.0007736622151194635
+    },
+    {
+      "name": "phase4",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.0007742429773056742,
+      "theory": 0.0007736622151194643,
+      "errorFraction": 0.00808845522994967,
+      "drift": 2.0760811625386566e-7,
+      "final": 0.0007742429773056742,
+      "finalPred": 0.0007736622151194643
+    },
+    {
+      "name": "phase5",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.000774242977305677,
+      "theory": 0.000773662215119464,
+      "errorFraction": 0.008088455229948402,
+      "drift": 2.0760811714204408e-7,
+      "final": 0.000774242977305677,
+      "finalPred": 0.000773662215119464
+    },
+    {
+      "name": "phase6",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.0007742429773056769,
+      "theory": 0.0007736622151194646,
+      "errorFraction": 0.008088455229946123,
+      "drift": 2.0760811714204408e-7,
+      "final": 0.0007742429773056769,
+      "finalPred": 0.0007736622151194646
+    },
+    {
+      "name": "phase7",
+      "d": 0.5,
+      "O": 0.45800063932261253,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.0007742429773056754,
+      "theory": 0.0007736622151194649,
+      "errorFraction": 0.008088455229947448,
+      "drift": 2.076081178081779e-7,
+      "final": 0.0007742429773056754,
+      "finalPred": 0.0007736622151194649
+    },
+    {
+      "name": "non-golden-resonant-fixed-gap",
+      "d": 0.630589222297095,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.04,
+      "detuning": 0,
+      "peak": 0.0005904308588072755,
+      "theory": 0.000590118460908389,
+      "errorFraction": 0.007854301021570666,
+      "drift": 1.5048858537092258e-7,
+      "final": 0.0005904308588072755,
+      "finalPred": 0.000590118460908389
+    },
+    {
+      "name": "non-golden-resonant-fixed-gap-refined",
+      "d": 0.630589222297095,
+      "O": 0.4,
+      "G": 0.2,
+      "dt": 0.02,
+      "detuning": 0,
+      "peak": 0.0005903415156463418,
+      "theory": 0.000590118460908389,
+      "errorFraction": 0.0022128391447667132,
+      "drift": 2.4090254457931337e-8,
+      "final": 0.0005903415156463418,
+      "finalPred": 0.000590118460908389
+    }
+  ],
+  "powerControls": [
+    {
+      "a": 0.5,
+      "difference": 1.08055681285561,
+      "atDifferenceIndex": 2.449489742783178,
+      "ratio": 0.4411354715973832
+    },
+    {
+      "a": 1,
+      "difference": 6,
+      "atDifferenceIndex": 6,
+      "ratio": 1
+    },
+    {
+      "a": 1.5,
+      "difference": 25.30253280641045,
+      "atDifferenceIndex": 14.696938456699069,
+      "ratio": 1.7216192937704793
+    },
+    {
+      "a": 2,
+      "difference": 96,
+      "atDifferenceIndex": 36,
+      "ratio": 2.6666666666666665
+    },
+    {
+      "a": "log",
+      "difference": 0.7884573603642703,
+      "atDifferenceIndex": 1.791759469228055,
+      "ratio": 0.44004643140184546
+    }
+  ]
+}
+~~~
+
+Standalone reproduction:
+
+~~~javascript
+function experiment(){
+ const N=64,m=11,n=5,q=m-n,A=.02,T=200,g=.2,phi=(1+Math.sqrt(5))/2;
+ const k=j=>2*Math.PI*j/N,w=j=>2*Math.abs(Math.sin(k(j)/2)),delta=w(m)-w(n),b=w(q);
+ const gap=d=>Math.sqrt(delta*delta-d*d*b*b);
+ let seed=20261202;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ const co=Float64Array.from({length:N},(_,i)=>Math.cos(k(q)*i)),si=Float64Array.from({length:N},(_,i)=>-Math.sin(k(q)*i));
+ function run(name,d,O,G,dt,phase=[0,0]){
+  let x=new Float64Array(N),y=new Float64Array(N),p=new Float64Array(N),r=new Float64Array(N),a=new Float64Array(N),z=new Float64Array(N),s=new Float64Array(N);
+  for(let i=0;i<N;i++){let u=k(m)*i+phase[0],v=k(n)*i+phase[1];x[i]=A*(Math.cos(u)+Math.cos(v));p[i]=A*(w(m)*Math.sin(u)+w(n)*Math.sin(v));}
+  const O2=O*O,d2=d*d,nu=Math.sqrt(O2+d2*b*b);
+  function force(){for(let i=0;i<N;i++){let j=(i+1)%N,l=(i+N-1)%N,dx=x[j]-x[i],Y=y[i]+G*dx*dx;s[i]=dx+2*O2*G*dx*Y;z[i]=d2*(y[j]+y[l]-2*y[i])-O2*Y;}for(let i=0;i<N;i++)a[i]=s[i]-s[(i+N-1)%N];}
+  function energy(){let E=0;for(let i=0;i<N;i++){let j=(i+1)%N,dx=x[j]-x[i],dy=y[j]-y[i],Y=y[i]+G*dx*dx;E+=.5*(p[i]**2+r[i]**2+dx*dx+d2*dy*dy+O2*Y*Y);}return E;}
+  function project(v){let R=0,I=0;for(let i=0;i<N;i++){R+=v[i]*co[i];I+=v[i]*si[i];}return [R/N,I/N];}
+  let F=project(Float64Array.from(x,(v,i)=>-O2*G*(x[(i+1)%N]-v)**2));
+  function pred(t){let R,I;if(Math.abs(nu-delta)<1e-10){R=t*Math.sin(nu*t)/(2*nu);I=(t*Math.cos(nu*t)-Math.sin(nu*t)/nu)/(2*nu);}else{R=(Math.cos(delta*t)-Math.cos(nu*t))/(nu*nu-delta*delta);I=(-Math.sin(delta*t)+delta/nu*Math.sin(nu*t))/(nu*nu-delta*delta);}return [F[0]*R-F[1]*I,F[0]*I+F[1]*R];}
+  let E0=energy(),drift=0,peak=0,theory=0,err=0,final=0,finalPred=0;
+  force();let steps=Math.round(T/dt);for(let j=1;j<=steps;j++){for(let i=0;i<N;i++){p[i]+=.5*dt*a[i];r[i]+=.5*dt*z[i];x[i]+=dt*p[i];y[i]+=dt*r[i];}force();for(let i=0;i<N;i++){p[i]+=.5*dt*a[i];r[i]+=.5*dt*z[i];}if(j%20===0||j===steps){let t=j*dt,u=project(y),v=pred(t);final=Math.hypot(...u);finalPred=Math.hypot(...v);peak=Math.max(peak,final);theory=Math.max(theory,finalPred);err=Math.max(err,Math.hypot(u[0]-v[0],u[1]-v[1]));drift=Math.max(drift,Math.abs(energy()/E0-1));}}
+  if(drift>0.001||err>0.15*Math.max(theory,1e-12))throw Error(JSON.stringify({name,drift,err,theory}));
+  return {name,d,O,G,dt,detuning:nu-delta,peak,theory,errorFraction:theory?err/theory:0,drift,final,finalPred};
+ }
+ let rows=[run("resonant-positive-control",.5,gap(.5),g,.04),run("resonant-refined",.5,gap(.5),g,.02),run("uncoupled",.5,gap(.5),0,.04),run("slow",.5,.4,g,.04),run("equal",1,.4,g,.04),run("golden-fast",phi,.4,g,.04),run("golden-slow",1/phi,.4,g,.04),run("non-golden",.7,.4,g,.04),...Array.from({length:6},(_,i)=>run("random"+i,.3+1.3*rnd(),.4,g,.04)),...Array.from({length:8},(_,i)=>run("phase"+i,.5,gap(.5),g,.04,[2*Math.PI*rnd(),2*Math.PI*rnd()]))];
+ rows.push(run("non-golden-resonant-fixed-gap",Math.sqrt(delta*delta-.4*.4)/b,.4,g,.04));
+ rows.push(run("non-golden-resonant-fixed-gap-refined",Math.sqrt(delta*delta-.4*.4)/b,.4,g,.02));
+ const powerControls=[.5,1,1.5,2].map(a=>({a,difference:m**a-n**a,atDifferenceIndex:q**a,ratio:(m**a-n**a)/q**a}));
+ powerControls.push({a:"log",difference:Math.log(m/n),atDifferenceIndex:Math.log(q),ratio:Math.log(m/n)/Math.log(q)});
+ return {N,m,n,A,T,g,delta,b,rows,powerControls};
+}
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+RESUME HERE / manager handoff: audit the reciprocal force signs, triangle inequality and secular limit. SC18 fulfills the actual multiple-branch mixing and optical beat-port experiment; response determined by detuning and drive, not arithmetic. Test only a genuinely new physical selection mechanism on next cycle (e.g. autonomous broadband branch mixing with no two-mode preparation and independently fixed invariants); avoid depth sweeps, tuned resonance ladders, or redoing SC14-17. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped leading-order selection and conservation identities, numerical receipt local only, P1 OPEN. No user notification warranted.
