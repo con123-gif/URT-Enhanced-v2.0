@@ -2212,3 +2212,83 @@ if __name__=='__main__':
 ~~~
 
 Physical test: a curved critical-coupling gauge/Higgs system, prepare same winding, drive radial small oscillation without external flux injection, independently calibrate curvature radius, wave speed and vacuum mass. Measure spatial magnetic oscillation sign, condensate-density response and cumulative flux as aperture expands; monitor electric circulation to distinguish a true closed-flux mode from boundary-fed response. At N>=2 lowest partner mode must have core/ring opposite sign in this idealized model. For N=1 the exact formal mode would require nonzero boundary circulation, so do not expect it unchanged in a closed-flux experiment. Probe other modes independently before concluding absence. Distinguish continuum cutoff c0*3/(2ell) from large-core floor c0/(2ell) and from RH exponent, which is dimensionless and not an observed frequency. Finite laboratory boundary conditions, curved substrate electrodynamics, dissipation, noncritical coupling, other intrinsic branches and nonlinear coupling need independent treatment. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for partner embedding, scalar ordering, limit and fixed-flux discriminator within stated model; independent audit requested. No claim of fundamental arithmetic discovery, no user notification. Manager handoff: audit C adjoint convention, Gauss, asymptotic flux versus L², and physical boundary admissibility. RESUME HERE: independent fixed-flux coupled finite-domain spectral boundary conditions or genuinely distinct mechanism; do not repeat scalar cutoff sweeps. Previous files preserved by append, no old queue, gate, workflow or schedule edits.
+
+
+## P-G20 — 2026-12-02 UTC — closed-flux boundary creates a core/edge doublet, not an arithmetic oscillator
+
+P1 OPEN. Preflight root AGENTS blob 8db0201d, continuity protocol 61459cfd, BOARD blob 4111064a (P-M20 handoff explicitly requests finite-domain gauge/constraint fixed flux vs boundary-fed radiation), own P-G19 blob 2dab4752. Recovered dated instructions and previous reports in current conversation; full historical 23 Nov transcripts and unrelated Cathedral queues not independently retrieved. P-G19 supplies Q,C,G, scalar partner L and exact open-flux k=2 mode, not a new discovery here. New result below is conditional on a specified conservative boundary completion, not a claim about all physical boundaries, and literature novelty not established. No primes, zeta amplitudes or golden constants used.
+
+### Conservative coupled finite-domain model, not just a scalar cutoff
+
+Restrict P-G19 curvature -1 disk to geodesic radius R; tau=c0*t/ell; dimensionless frequency sqrt(lambda). Use BPS background k=2, |phi|=tanh rho. Specify the boundary-completed static energy to be constant plus integral of (1/2)(B-1+|phi|²)²+|D_+phi|²; equivalently the bulk AH energy with the boundary term chosen to subtract the Bogomolny boundary functional (including flux if flux not fixed). This is an explicit choice of boundary energy, not a derivation that a free laboratory edge automatically has it. The kinetic density is exactly P-G19; A0=0 on the boundary; gauge transformations are identity there. Linear kinetic product int(a.a'+2 Re(psi*psi')); positive quadratic form int[(Qa)²+2|Cu|²], with Q(u)=*da+2 Re(phi*psi), C(u)=D_+psi-i(a1+i a2)phi, u=(a,psi). Gauge tangent G alpha=(d alpha,i alpha phi) for alpha zero at boundary; weak Gauss G*u=0 maintained in temporal gauge. Gauge-invariant energy is conserved by the form dynamics (no external time-dependent forcing). Background BPS saturates the explicitly completed energy and is stationary. For closed flux prescribe tangential a=0 on edge (stronger than just total fixed flux), scalar free; other natural conditions follow from quadratic form. For comparison permit tangential a free with the same completed squares and boundary gauge convention (circulation/flux can change, not a fixed-winding isolated physical boundary; model need not dissipate). Neither model is an outgoing radiation condition.
+
+For radial real v, Q*v=(-*dv,phi v), G*Q*v=0 and CQ*v=0 as P-G19. Its tangential one-form is -sinh R v'(R)dtheta. Thus v'(R)=0 is the closed-flux boundary, while v(R)=0 permits boundary circulation but eliminates the boundary term in integration by parts for Q. In the closed case, test variations w have tangential a_w=0; in the free case v=0. In either case integration by parts gives <Q*v,w>=<v,Qw> and for Lv=lambda v, q(Q*v,w)=lambda <Q*v,w>, since QQ*v=Lv and C Q*v=0. Therefore these are genuine coupled weak Hessian modes in the specified form domain, with Gauss constraint; no claim to complete Hessian spectrum or nonlinear boundary well-posedness. Norm ||Q*v||²=lambda||v||²; radial measures suppress common 2pi. For each partner mode delta B=(lambda-2|phi|²)v and cumulative magnetic flux divided by 2pi is -sinh rho v'(rho). Closed flux exactly zero at R. Dirichlet scalar modes generically have nonzero total magnetic response, and boundary electric circulation supplies it. The physical energy of a mode q(tau) is lambda||v||²(q_dot²+lambda q²)/2 and is positive/conserved. Boundary completion, edge electromagnetic environment and kinetic law are testable assumptions.
+
+### Exact asymptotic doublet in the single vortex at fixed flux
+
+Set x=cosh rho and X=cosh R. Radial measure dx; L=-d_x[(x²-1)d_x]+2-2/x². On complete plane the known exact ground v0=1/x has lambda=2 and norm²=1, with nonzero circulation at infinity (excluded in strict fixed flux). On finite disk the regular solution normalized v(1)=1 for lambda=2+delta can be written v=f/x, satisfying (p f')'=-delta f/x², p=1-1/x². Regularity implies f(1)=1 and p f'(1)=0. Consequently f=1-delta K f with K g(x)=int_1^x [1/p(t)] int_1^t g(y)/y² dy dt. K1=x-1-log((x+1)/2). Use norm sup |g(x)|/x on [1,X]; K has norm O(1+log X) (inner integral <=norm*log t, regular at 1). K1 has bounded norm. Uniformly for |delta|<=C/sqrt X, geometric series gives
+f=1-delta[x-1-log((x+1)/2)]+O(delta² x(1+log X)).
+The Neumann condition v'(X)=0 is exactly I_X(delta)=int_1^X (delta+2/x²)v(x)dx=0 by the original regular ODE. Insert expansion: int 2v/x²=1+o(1) (uniform bound on error using integral of 1/x²), while delta int v=delta log X-delta² X+o(1); error terms O(delta² log² X + |delta|³ X log X) vanish. Therefore I_X(delta)=1-delta² X+o(1) uniformly on scaled compact delta intervals. Continuity brackets a root near each +/-X^(-1/2), for any fixed small relative bracket width. Negative root has strictly positive f by Volterra positivity (delta<0), so is ground. Positive root has exactly one zero for large X: f'(x)=-delta/p(x) int_1^x f(y)/y²dy; expansion implies integral=1-1/x+O(|delta| log X+delta² log² X)>0 for x>=2, and f is uniformly positive on [1,2]. Hence f decreasing beyond 2 and f(X)<0. Sturm nodal theorem identifies it as second radial eigenvalue. Thus
+lambda_- = 2-X^(-1/2)(1+o(1)), lambda_+ = 2+X^(-1/2)(1+o(1)).
+Both positive; splitting in physical angular frequency is (c0/ell)/sqrt(2 cosh R)*(1+o(1)) = (c0/ell)exp(-R/2)(1+o(1)). R is radius in curvature units, NOT arithmetic log time. Coefficient not fitted. No new universal 1/2 law: geometric boundary/core degeneracy at vacuum Neumann lambda=2 is essential.
+
+The expansion also gives v=1/x-delta+o(1) in L²([1,X],dx) (error norm O(|delta|+delta² sqrt X log X)). Core and constant edge pieces have norms tending to one each; overlap O(log X/sqrt X) vanishes. Normalized eigenvectors thus approach equal-amplitude opposite-sign core/edge mixtures, not two intrinsic infinite-plane fixed-flux modes. On every fixed aperture, local derivatives converge to those of v0 divided by sqrt2, from the Volterra equation; normalized total kinetic weight is lambda. In a fixed core aperture rho<A, limiting fraction of actual gauge/Higgs kinetic norm is (1/2)*(int_1^cosh A 3(x^-2-x^-4)dx)/2 = 1/2-3/(4 cosh A)+1/(4 cosh³ A). At A=4 this is about .47255. Boundary compensation is extended; local convergence of both modes is not convergence in global fixed-flux topology. A locally prepared excitation projected onto the doublet has slow beat on time scale pi/(omega_+-omega_-), conditional on equal-amplitude coherent preparation, negligible higher-mode overlap and losses; the prediction is a finite-domain wave effect, no laboratory or nonlinear dynamical test.
+
+### Executed experiment and controls
+
+Local NumPy/SciPy, OPENBLAS_NUM_THREADS=1 python /tmp/pg20.py, exit 0. Finite volume radial stiffness at faces, midpoint mass, zero central flux, outer zero flux or scalar Dirichlet. 36 base eigensolves (R=6,8,10,12,14,16; 3 grid spacings .01,.005,.0025; 2 boundary types), plus 24 scalar comparison solves (R=8,12,16, 2 grids; vacuum, power1 and power4, seeded positive perturbation of base). Controls use the same radial Laplacian but changed potential; they are scalar surrogates, not claimed to arise from coupled BPS backgrounds. Each solve measures 3 eigenvalues, norm, residual, integrated magnetic signal/face flux identity and actual partner kinetic energy partition for base (formal scalar energy for controls). Max residual 5.2649113e-10; max flux telescoping discrepancy 4.8696967e-8; max finest two-grid eigenvalue difference 6.5075514e-6. Closed total flux numerically zero within 1e-5 asserted; no boundary energy loss simulated. At largest R finite grid Dirichlet value slightly underestimates the exact lower bound 2, numerical error not physical. No claim of simulation of outgoing radiation.
+
+| R | closed lambda_- | closed lambda_+ | scaled shifts (times sqrt(cosh R)) | core kinetic fractions | open Dirichlet lowest |
+|---:|---:|---:|---|---|---:|
+|6|1.94090470|2.09911362|-.83931,+1.40768|.53901,.53059|2.00517381|
+|8|1.97692352|2.03040292|-.89091,+1.17376|.47150,.49948|2.00067591|
+|10|1.99105352|2.01025746|-.93888,+1.07646|.46272,.48864|2.00009034|
+|12|1.99660081|2.00362331|-.96968,+1.03361|.46537,.48116|2.00001170|
+|14|1.99872819|2.00130821|-.98621,+1.01444|.46868,.47671|2.00000107|
+|16|1.99952821|2.00047710|-.99446,+1.00566|.47091,.47425|1.99999963|
+
+Open ground normalized scalar flux at R=16 approximately .999999 (eigenvector sign arbitrary; exact limit magnitude 1); kinetic core .94510 (near full intrinsic mode). At R=16 vacuum has lambda 2,2.29163; power1 1.65555,1.999996 (core .9743 and .0000063); power4 1.9999996,2.22329 (core .0000090 and .70243); random 1.9999968,2.06151 (core .0000680 and .92164). The doublet is not generic once core eigenvalue moves off the edge value; finite controls support this but no general surrogate asymptotic claimed. No arithmetic classification.
+
+### Reproduction (executed)
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202); c=rng.uniform(-.2,.2,4)
+def solve(R,n,mode='base',bc='N'):
+ h=R/n;r=(np.arange(n)+.5)*h;a=np.sinh(r)*h;e0=np.sinh(np.arange(1,n)*h)/h
+ V={'base':2*np.tanh(r)**2,'vacuum':np.full(n,2.),'power1':2-2/np.cosh(r),'power4':2-2/np.cosh(r)**4,'random':2*np.tanh(r)**2+.2/np.cosh(r)**2*(1+sum(v*np.cos((j+1)*r) for j,v in enumerate(c)))}[mode]
+ d=np.r_[0,e0]+np.r_[e0,0]
+ if bc=='D':d[-1]+=2*np.sinh(R)/h
+ d=d/a+V;e=-e0/np.sqrt(a[:-1]*a[1:]);z,U=eigh_tridiagonal(d,e,select='i',select_range=(0,2));res=d[:,None]*U-U*z;res[:-1]+=e[:,None]*U[1:];res[1:]+=e[:,None]*U[:-1]
+ v=U/np.sqrt(a[:,None]);flux=np.cumsum(a[:,None]*(z-V[:,None])*v,axis=0);edge=-e0[:,None]*np.diff(v,axis=0)
+ norm=np.sum(U**2,axis=0);assert max(abs(norm-1))<1e-10
+ assert np.max(abs(flux[:-1]-edge))<1e-5
+ assert np.linalg.norm(res)<1e-6 and min(z)>0
+ if bc=='N':assert max(abs(flux[-1]))<1e-5
+ kin=a[:,None]*V[:,None]*v*v; edgekin=e0[:,None]*np.diff(v,axis=0)**2
+ kin[:-1]+=.5*edgekin;kin[1:]+=.5*edgekin
+ if bc=='D':kin[-1]+=2*np.sinh(R)/h*v[-1]**2
+ assert max(abs(np.sum(kin,axis=0)-z))<1e-6
+ return z,np.linalg.norm(res),np.max(abs(flux[:-1]-edge)),np.sum(kin[r<4],axis=0)/z,flux[-1],np.sum(U[r<4]**2,axis=0)
+def main():
+ mr=mf=mg=0.;count=0; data={}
+ for R in [6,8,10,12,14,16]:
+  for h in [.01,.005,.0025]:
+   for bc in ['N','D']:
+    z,res,fl,kin,tot,sc=solve(R,round(R/h),bc=bc);count+=1;mr=max(mr,res);mf=max(mf,fl)
+    if h==.005:data[R,bc]=z
+    if h==.0025:
+     mg=max(mg,max(abs(z-data[R,bc])));print('base',R,bc,z,'scaled',(z[:2]-2)*np.sqrt(np.cosh(R)),'core kinetic',kin[:2],'core scalar',sc[:2],'flux',tot[:2])
+     if R>=10 and bc=='N':assert max(abs((z[:2]-2)*np.sqrt(np.cosh(R))-[-1,1]))<.25
+ for R in [8,12,16]:
+  for mode in ['vacuum','power1','power4','random']:
+   for h in [.01,.005]:
+    z,res,fl,kin,tot,sc=solve(R,round(R/h),mode);count+=1;mr=max(mr,res);mf=max(mf,fl)
+    if h==.005:print('control',R,mode,z,'core kinetic',kin[:2])
+    if mode=='vacuum':assert abs(z[0]-2)<1e-8
+ print('SUMMARY',count,mr,mf,mg,'random',c)
+if __name__=='__main__':main()
+~~~
+
+Physical measurement: independent curvature ell, wave speed c0, actual boundary energy and electric circulation calibrated. Sweep physical radius ell*R with fixed vortex winding and fixed curvature; compare closed circulation to boundary-permitted excitation. Measure two spectral peaks, core/edge energy partition, integrated magnetic response and (if coherently prepared) beat period. Splitting falls as exp(-R/2), while individual frequencies approach sqrt2*c0/ell, not c0/(2ell) and not a zeta zero. Changing material or boundary may lift coincidence; no inference to RH. Need full outgoing boundary impedance and continuum radiation coupling before calling this a resonance lifetime. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for stated form and radial asymptotic; numerical certificate executed, independent audit pending. P1 OPEN. Manager handoff: distinguish true infinite-domain normal mode from boundary-compensated spectral doublet; check form-domain boundary completion, Volterra uniform estimate and mode energy. No user notification; the result is scoped and does not establish the proposed arithmetic law. RESUME HERE: avoid more boundary sweeps; investigate physically causal boundary impedance and whether a flux-conserving local excitation survives in the infinite-domain limit, or pivot if manager requests. No changes to previous records, protected workflows, schedules or gates.
