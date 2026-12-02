@@ -2067,3 +2067,107 @@ Full receipt:
 Physical protocol: nonabsorbing directional two-aperture optical/geodesic analog with matched R,c,area and detector perimeter, calibrated isotropic stationary rays. Measure time-tagged exit/entry events and angles, compare lag-resolved conditional counts and signed products under source swap and independent angular-label shuffling. Finite wavelength, cusp truncation, detector disturbance, overlap, timing error and missed events require separate calibrations; no physical apparatus or CI run performed. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact conditional pair reciprocity and executed finite comparison; pending independent manager audit. No substantial RH-specific discovery or broad falsification; P1 OPEN. Next: test whether the measured pair response, not just mean or low moments, can distinguish arithmetic length degeneracy from nonarithmetic gluing under calibrated directional resolution, without assuming coherent ray weights.
 
 RESUME HERE: P-I23 exact reciprocity and finite signed pair experiment ready for manager independent audit; P-I22 analytic scope integrated. Keep historical G1 and physics P1 open; no schedule changes.
+
+
+## P-I24 — finite two-aperture transport resolves marked length degeneracy only after pose correction (2026-12-02)
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, BOARD P-M23 dc0758a7, prior ledger 95f9a3af, manuscript 544aede1, AUDIT_PA23 46678c6a. Latest board requests explicit P-I23 normalization and orbit-degeneracy discriminator. P-I23 remains pending independent review. Earlier full conversations and unrelated Cathedral queues not freshly recovered. No changes to other owners, old gates, workflows or schedules. P-M23 independently audited scope integrated in manuscript; PA23's NEW force crossover is not yet independently audited.
+
+### Short P-I23 proof and normalization
+
+At stationary equilibrium the oriented ray crossing measure per physical time is c cos(alpha) ds d alpha/(2 pi A), where A is physical area. For each ordered pair of crossings (outward A at time t, inward B at t+lag) in any fixed positive lag bin, reverse velocity and time, then use stationarity to shift the origin. This is a bijection of ordered pairs including multiplicities, preserving crossing measure and changing signed tangential impacts (u,v) to (-v,-u). Thus the pair intensity and its uv-weighted version coincide under exchange. Divide by launch intensity c P_A/(pi A) or c P_B/(pi A) to get P_A C_AB=P_B C_BA and P_A S_AB=P_B S_BA. Not an identity for conditioned first-hit distributions without more restrictions.
+
+For P-I23 N=6000 launches per row, with per-trajectory count k_i and signed sum w_i, C=sum(k_i)/N, S=sum(w_i)/N, NOT signed sum divided by hit count. The latter is conditional on the event-weighted sample and equals S/C when C>0. Standard error of C or S is sqrt((sum(x_i²)-(sum x_i)²/N)/(N(N-1))) using whole trajectories. For the b=2 forward fine-step early bin, C=674/6000 and S=674*(-.006836170119425748)/6000; late [2,8) C=1006/6000 and S=1006*.00004795870642826626/6000. The per-bin second moments in prior receipt suffice for single-bin error, not for summed-bin errors without cross-bin covariance. Distinct directions used distinct seeds. This is clarification of existing code, not an independent replay or promotion.
+
+### Exact conditional pair transport and physical discriminator
+
+Use the same doubled ideal quadrilateral and two embedded disjoint disks A,B centered .5+i and .5+1.6i, equal radii r in curvature units, nonabsorbing. For a separately tagged deck image gB of the target, the covering geodesic joining boundary points x,y is unique. Let L be its dimensionless length, a the positive outgoing cosine at x, b the positive inward cosine at y, and u,v the signed tangential components at these endpoints. Count only outgoing/incoming pairs; convexity of each lifted disk ensures a given ray can enter each specified image at most once. The ray may have other intervening arrivals; this is a tagged component of all-pair counts, not a first-hit probability.
+
+For a fixed x, variation of target arclength changes launch angle by b ds_B/sinh L in absolute value: the perpendicular Jacobi field has norm sinh L for unit initial angular variation, while normal projection of target tangent has norm b. The entry map is one-to-one on the visible entering arc, up to measure-zero tangencies. Hence exact per-launch tagged intensity and signed intensity are
+ C_g = (1/(2 P_A)) integral_A integral_gB a_+ b_+ /sinh L ds_B ds_A,
+ S_g = same integral with extra factor uv.
+Here P_A, ds are dimensionless; using physical lengths replaces sinh L by R sinh L in denominator. The factor 1/(2 P_A) is normalized cosine launch flux, not isotropic angle at a boundary. Reverse g to g^-1, swap A and B and reverse velocity; yields P_A C_g=P_B C_reverse and same for S. In flat geometry use L rather than sinh L. These are exact geometric-optics predictions with no wave amplitudes assigned.
+
+As both radii r->0 at fixed distinct center distance d_g, P_A=P_B=2 pi sinh r. Outward normals turn uniformly around the centers and the connecting direction converges uniformly to the center-to-center tangent after smooth identification of tangent frames. The double circular mean of the product of positive cosines tends to (1/pi)^2, since each cosine positive part has circular mean 1/pi. Therefore
+ C_g/r -> 1/(pi sinh d_g), and S_g/r -> 0.
+The latter follows from the zero circular mean of positive cosine times signed sine for each independently integrated endpoint. Flat control gives 1/(pi d_g). No uniform statement for an infinite family or simultaneously changing d_g. For a finite selected family, weighted counts pi sinh(d_g) C_g/r recover one per tagged image in the small-aperture limit, but raw C_g weights depend on based distance, not closed translation length. This is a classical inverse-flux correction, NOT an orbit trace amplitude or a coherent sum; its exponentially growing weights amplify rare-event noise. With independent launches, relative sampling standard deviation for one tagged Bernoulli count is sqrt((1-C_g)/(N C_g)). Summing images introduces correlations; no universal finite-sample guarantee.
+
+Use source and target center frames F_A,F_B in PSL2(R), boundary bearings theta,phi, radial frame matrices S=F_A K(theta) D(r), U=F_B K(phi) D(r); K is the tangent rotation and D the unit-speed geodesic advance of P-I21. If measured launch and arrival tangent angles relative to the outward radial directions are eta_A and eta_B, respectively, then
+ g = S K(eta_A) D(L) K(-eta_B) U^-1
+up to SL2 sign. Here eta_B is the ACTUAL arrival direction (inward cosine is negative outward cosine). This follows by equating transported launch frame with lifted arrival frame. Thus J=|tr g| is recoverable from six local position/direction/time observables and calibrated R,c,r, with known local frames; need no group label as input to the reconstruction. Without a common chosen development/frame calibration, trace of an open transport matrix alone is not invariant under independent gauge rotations of the two local frames; choose the canonical common chart via the direct A–B geodesic, or calibrate it independently. No arbitrary phase offsets. A global orbit interpretation requires that calibration and the identification of the selected deck classes. Timing alone gives only L, not J.
+
+Concrete marked two-class test: Q_i are P-I20 side reflections; g1=Q0 Q2 and g2=Q1 Q3. They are distinct opposite-side products (distinct marked free reflection words even after inversion/cyclic permutation). J1=2(b+1)/(b-1), J2=4b-2, so J1=J2 iff b=2 for b>1. At that matched arithmetic gluing point both J=6 and closed translation lengths equal 2 acosh(3). But measured two-aperture center distances are unequal (3.74081977898 and 3.36804703518); physical time R/c times these values. At r=.02 the respective physical arrival intervals are contained in [d_g-2r,d_g+2r], already disjoint at b=2, and weights unequal. Equal orbit length does NOT imply equal local pair time, or raw equal pair weight, even in this exact arithmetic example. Pose reconstruction recovers equality despite separated arrival bins. Golden and power-law b controls split the trace while preserving local curvature, area, aperture and the exact flux law. No arithmetic frequency is put into the ray equation, but rational arithmetic gluing IS input at b=2. Cannot conclude the dynamics selects it, or identify these two classes with prime or zeta modes.
+
+### Executed deterministic numerical certificate
+
+Local Python/NumPy, OPENBLAS_NUM_THREADS=1 python /tmp/pi24.py, exit 0. 12 geometries (integer, golden, two power-law and eight seeded random b), two marked images, three radii .08,.04,.02, two quadrature sizes 256/512, plus 72 swapped/inverse integrations and 24 distance-matched flat controls. For each case independent direct launch-cone angular integration checks normalization against double boundary quadrature. Maximum relative difference pair versus direct cone 6.05851000e-6, max refinement difference 3.64150762e-5, reciprocal count discrepancy normalized by forward count 3.59144852e-15, signed reciprocity discrepancy normalized by forward count 6.39204580e-18. These are numerical consistency checks, not rigorous quadrature enclosures. All 2592 sampled endpoint frame reconstructions (72 cases x three evaluations x 12) had maximum absolute trace error 2.13162821e-14. Timing triangle bounds tested. At r=.02 max deviation of pi sinh(d) C/r from one .0000761378126542; flat counterpart max .00002257129345. No claim of a measured nonzero signed mean: it is tiny and quadrature-sensitive.
+
+Selected fine-grid r=.02 rows, b; J1,J2; d1,d2; C1,C2:
+2; 6,6; 3.74081977898,3.36804703518; .000302390907814,.000439273369075
+2.61803398875; 4.472135955,8.472135955; 3.11015248682,3.93958901884; .000568963630906,.000247836114222
+2.41421356237; 4.828427125,7.656854249; 3.27436893170,3.76526681666; .000482528881259,.000295077855725
+3.82842712475; 3.414213562,13.313708499; 2.53859022568,4.76500750979; .00101195705950,.000108531419149
+Random b: 2.56925347107,2.06719143077,1.87581076876,3.57579400981,2.54780895390,2.75231852605,1.70747753349,3.37947602104; all split J. At b=2 count ratio C2/C1 about 1.453 even though J equal. With independent launches and these tagged probabilities, about 3.31e5 and 2.28e5 launches respectively would be needed for 10% relative single-tag count noise (not full classification error). No empirical apparatus, CI, global group enumeration or unique experimental isolation demonstrated.
+
+Reproduction code (same executed formulas; redundant a*0 removed):
+~~~python
+import numpy as np
+from math import pi,sqrt,cosh,sinh,acosh
+def K(t): return np.array([[np.cos(t/2),np.sin(t/2)],[-np.sin(t/2),np.cos(t/2)]])
+def D(r):return np.diag([np.exp(r/2),np.exp(-r/2)])
+def F(z):return np.array([[sqrt(z.imag),z.real/sqrt(z.imag)],[0,1/sqrt(z.imag)]])
+def quad(b):return [np.array(q,float) for q in [[[-1,0],[0,1]],[[1,0],[2,-1]],[[(b+1)/(b-1),-2*b/(b-1)],[2/(b-1),-(b+1)/(b-1)]],[[-1,2*b],[0,1]]]]
+def md(a,b):return (a*np.array([-1,1,1]))@b.T
+def pose(G):
+ a,b,c,d=G.ravel();z=(a*1j+b)/(c*1j+d); x,y=z.real,z.imag
+ h=np.array([(x*x+y*y+1)/(2*y),x/y,(x*x+y*y-1)/(2*y)])
+ hx=np.array([x/y,1/y,x/y]);hy=np.array([(y*y-x*x-1)/(2*y*y),-x/y**2,(y*y-x*x+1)/(2*y*y)])
+ w=1j/(c*1j+d)**2;v=1j*w
+ return h,w.real*hx+w.imag*hy,v.real*hx+v.imag*hy
+def circle(G,r,N):
+ h,e,f=pose(G);t=(np.arange(N)+.5)*2*pi/N
+ a=np.cos(t)[:,None]*e+np.sin(t)[:,None]*f
+ return cosh(r)*h+sinh(r)*a,sinh(r)*h+cosh(r)*a,-np.sin(t)[:,None]*e+np.cos(t)[:,None]*f,t
+def pair(A,B,g,r,N):
+ X,n,T,th=circle(A,r,N);Y,m,U,ph=circle(g@B,r,N)
+ C=-md(X,Y); S=np.sqrt(C*C-1); co=md(n,Y)/S; ci=md(X,m)/S
+ u=md(T,Y)/S;v=-md(X,U)/S
+ W=np.maximum(co,0)*np.maximum(ci,0)/S
+ p=pi*sinh(r)*W.mean();s=pi*sinh(r)*(W*u*v).mean()
+ y0=pose(g@B)[0]; c=-md(X,y0[None,:])[:,0]; ds=np.sqrt(c*c-1)
+ theta=np.arctan2(md(T,y0[None,:])[:,0],md(n,y0[None,:])[:,0]);a=np.arcsin(sinh(r)/ds)
+ q=np.zeros(N)
+ for shift in [-2*pi,0,2*pi]:
+  l=np.maximum(-pi/2,theta-a+shift);h=np.minimum(pi/2,theta+a+shift);q+=np.where(h>l,(np.sin(h)-np.sin(l))/2,0)
+ direct=q.mean()
+ ix=np.argwhere(W>0);err=0
+ for i,j in ix[np.linspace(0,len(ix)-1,12,dtype=int)]:
+  ea=np.arctan2(u[i,j],co[i,j]);eb=np.arctan2(v[i,j],-ci[i,j]);L=acosh(C[i,j])
+  Z=A@K(th[i])@D(r)@K(ea)@D(L)@K(-eb)@np.linalg.inv(B@K(ph[j])@D(r))
+  err=max(err,abs(abs(np.trace(Z))-abs(np.trace(g))))
+ dc=acosh(-md(pose(A)[0][None,:],y0[None,:])[0,0])
+ return p,s,direct,dc,err,float(np.min(np.arccosh(C)[W>0])),float(np.max(np.arccosh(C)[W>0]))
+def flat(d,r,N):
+ t=(np.arange(N)+.5)*2*pi/N;n=np.column_stack([np.cos(t),np.sin(t)]);X=r*n;Y=r*n+np.array([d,0]);V=Y[None,:,:]-X[:,None,:];L=np.linalg.norm(V,axis=2);v=V/L[:,:,None];a=np.einsum('ik,ijk->ij',n,v);b=-np.einsum('jk,ijk->ij',n,v);return pi*r*np.mean(np.maximum(a,0)*np.maximum(b,0)/L)
+A=F(.5+1j);B=F(.5+1.6j);rng=np.random.default_rng(20261202);bs=[2,1+(1+sqrt(5))/2,1+2**.5,1+2**1.5,*rng.uniform(1.7,4,8)]
+mx=np.zeros(5);rows=[]
+for b in bs:
+ Q=quad(b);gs=[Q[0]@Q[2],Q[1]@Q[3]];J=[abs(np.trace(g)) for g in gs];res=[]
+ for g in gs:
+  for r in [.08,.04,.02]:
+   z=pair(A,B,g,r,512);q=pair(A,B,g,r,256);rev=pair(B,A,np.linalg.inv(g),r,256);p,s,di,d,e,lo,hi=z
+   mx=np.maximum(mx,[abs(p-di)/p,abs(p-q[0])/p,abs(q[0]-rev[0])/p,abs(q[1]-rev[1])/p,e])
+   assert lo>=d-2*r-1e-8 and hi<=d+2*r+1e-8
+   if r==.02:res.append([d,p,s/p,pi*sinh(d)*p/r,pi*d*flat(d,r,512)/r,lo,hi])
+ rows.append([float(b),J,res])
+assert max(mx[:4])<2e-3 and mx[4]<1e-7
+print('max relative integration/refinement/reciprocity/signed reciprocity, abs trace error:',mx)
+for x in rows:print(x)
+print('small aperture max curved / flat scaled deviation',max(abs(a[3]-1) for _,_,rs in rows for a in rs),max(abs(a[4]-1) for _,_,rs in rows for a in rs))
+~~~
+
+Technical receipt caveat: the code reconstructs traces in all 2592 evaluations, but the accumulated mx[4] and assertion above cover only the 864 fine-grid forward samples, not the coarse and inverse reconstructions. The quoted maximum applies to those 864; do not claim the other samples' residuals were separately logged. The initial description of sample coverage is therefore explicitly limited.
+
+Physical protocol: use sparse stationary cosine-flux launch events, calibrated positions, two time-resolved angular sensors and a nonabsorbing geodesic analog. Calibrate common frame via direct path, extract J independently per hit, group by reconstructed trace and measure event-weighted counts as well as temporal delay. Compare b=2 with same-area curvature/golden/power/random controls. Finite aperture, diffraction, missed events, imperfect direction/time and common-frame calibration, overlap with other deck classes and exponential cost are essential limitations. Directional tags may separate some paths; no claim that trace alone distinguishes classes with equal J. The result shows a model-specific distinction, not a discovery of an RH law. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact pair kernel, fixed-family limit and conditional marked discriminator; independent manager audit requested. P1 and G1 remain OPEN.
+
+RESUME HERE: P-I23 proof/normalization and P-I24 finite tagged pair measurement are ready for manager review. Next distinct obligation: test how independently specified finite angular and timing resolution (not arbitrary fitting) bounds discriminability of equal-J classes under the actual cosine flux measure; distinguish near-degenerate arithmetic trace from close based arrival times and compare background accidental coincidences. No notification warranted.
