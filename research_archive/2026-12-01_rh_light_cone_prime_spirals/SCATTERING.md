@@ -665,3 +665,86 @@ Separable converted amplitudes below 1e-15; specular powers .005462085,.00214741
 At omega 3.4, randomized relative offset increases combined first-harmonic return power by factor 70.6 vs aligned bumps, despite exactly matched area/curvature distributions. At 7.4 it decreases return instead. No universal improvement by randomization; interference is frequency dependent. Transmission phase changes up to .0301 rad in coarse refinement and .00731 in selected finer refinement (long propagation accumulation); do not use it as a precise measured phase. Relative reflected phase stable within .00014 rad on selected fine controls. Physical prediction: independently fabricate/derive scalar wave media implementing the metric with angularly resolved input/receive at x=0; measure reflected +/-1 phase and power for aligned vs relatively rotated bumps while conserving total flux. Physical omega is c/ell times dimensionless omega, curvature ell^-2 times K. Exact parity selection robust to symmetry-preserving changes; ordinary symmetry-breaking imperfections may leak. Curvature-matched controls rule out using the curvature histogram alone to predict these scattering observables, but not any general arithmetic hypothesis. This is a scoped physical model result, not substantial independent evidence for RH-as-physics. No routine notification. 
 
 RESUME HERE PS5: P1 OPEN. Next: derive the leading small-deformation reflected amplitude from the metric's kinetic/mass perturbation (not PS4 potential), with an independently specified physical deformation profile. Predict phase-dependent cancellation/brightening before computing; compare exact scattering and broadband phase coherence for relative rotations, including a power-law taper control and wall-margin refinement. Determine whether any effect survives phase randomization without encoding integer or prime spacings. Manager can independently audit exact area/curvature and selection rule; no other lane files or schedules edited.
+
+
+## PS6 — 2026-12-02: metric Born interference versus power taper and randomized phase
+
+Manager checkpoint, P1 OPEN. Read AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD P-M7 blob 2100a17d0be461ab72791ab14ecd9a8feb80a28a, PS5 (SCATTERING blob 42cc7df20d229e0a70573a05cef641e402317bb2), old state/log/protocol headers and continuity. User's physics-first separate mission overrides old queue selection. No edits outside this lane. No zeta/prime frequencies, fitted constants, or imposed logarithmic time in the dynamics.
+
+Model: PS5 scalar metric ds²=dx²+a²dtheta², a=a0(x)b(x,theta), b=1+eps*g; cylinder on left, a0=e^-x (hyperbolic) or a0=(1+x/2)^-2 (power taper matched entrance radius and first derivative), x>=0. g=sum over two disjoint half-unit bump supports f_j(x) cos(theta+phi_j), f_j=sin^4(pi(2x-j)). Set u=a0^-1/2 v, d=-a0'/2a0. Conserved energy as PS5, no absorption. Harmonic weak form Q integral [ b |v_x+d v|² + a0^-2 b^-1 |v_theta|² - omega² b |v|² ]. Derivative at eps=0 is exactly integral g[(v_x+d v) conjugate(w_x+d w) - a0^-2 v_theta conjugate(w_theta) - omega² v conjugate(w)]. This follows by differentiating b and 1/b; angular term vanishes for uniform incident baseline. The outgoing weak matrix is A(eps), source unchanged. Assuming invertibility at the test frequency, v'= -A(0)^-1 A'(0) v(0). Fourier selection g couples incoming m=0 only to +/-1 at first order. Under phi_j shift, each coefficient acquires exp(i m phi_j), because Fourier projection uses exp(-im theta). Define B_j as two reflected amplitudes of v' with only bump j in A' and zero phase; ordered (-1,+1). Then first-order prediction for relative rotation phi is r/eps=B_0+B_1*(exp(-i phi),exp(i phi)). Mirror symmetry yields equal +/- coefficients for each B_j. By rotation by pi, changing sign of eps changes sign of odd-channel amplitudes; with analytic invertibility the amplitude error is O(eps²) after dividing by eps, not O(eps). This is a finite outgoing matrix statement and a continuum local expansion where the outgoing resolvent is regular, not an assertion of uniform all-frequency analyticity.
+
+For band-averaged combined converted power, P=mean_omega sum_m (|B_0m|²+|B_1m|²), C=mean_omega 2 Re sum_m conjugate(B_0m) B_1m. Leading converted power / eps² = P+C cos(phi). Uniform randomized relative phase yields P exactly; the interference term vanishes irrespective of taper, no arithmetic needed. Power taper transformed m=0 potential d²-d'=2/(x+2)², outgoing exact v=e^(i omega (x+2))(1+i/(omega(x+2))); exponential potential 1/4, outgoing v=e^(i kx), k²=omega²-1/4. Cylinder means global threshold zero; right exponential threshold 1/4 differs from power taper threshold zero. A local phase interference contrast is not evidence of critical-line resonance law.
+
+Executed local NumPy/SciPy FE / Fourier Galerkin certificate below. Frequencies 3.4,5.4,7.4, eps=.03,.015, rotation 0,pi/2,pi, both tapers; power-weighted band uniformly sampled 3.1..7.7, 47 then 93 points. 32-point angular quadrature, dx=.025,M=2, wall where a0^-1 approximately margin*omega with +.5 extension; refined dx=.0125,M=3, margin 5 instead of 4. Exact outgoing zero-mode boundary; nonzero Dirichlet far wall approximation. Flux conservation asserted <1e-9 every solve. Initial run exit 0 but amplitude comparison at pi/2 exposed incorrect exp(+i phi) for m=-1 in postprocessing; fixed phase sign above, not adjusted model. Corrected run completed all 36 finite-eps solves, all 6 point refinements, both coarse bands and exponential refined band before 120 s timeout; power refined band independently completed exit 0 in separate command. No CI or laboratory verification. The code below reproduces corrected experiment; run with adequate local timeout.
+
+```python
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import splu
+def geom(x,kind):
+    if kind=='exp':return np.exp(-x),.5
+    return (1+x/2)**-2,1/(x+2)
+def run(om,kind,eps,ph,dx=.025,M=2,margin=4,linear=False):
+    k=np.sqrt(om**2-.25); L=(np.log(margin*om) if kind=='exp' else 2*(np.sqrt(margin*om)-1))+.5
+    x=np.r_[np.linspace(0,1,int(np.ceil(1/dx))+1),np.linspace(1,L,int(np.ceil((L-1)/dx))+1)[1:]]
+    N=len(x)-1; ms=np.arange(-M,M+1); d=len(ms); th=np.arange(32)*2*np.pi/32
+    U=np.exp(1j*th[:,None]*ms)/np.sqrt(len(th)); D=U*(1j*ms)
+    rows=[];cols=[];data=[];deriv=[[],[]]
+    for j in range(N):
+        h=x[j+1]-x[j]; B=np.zeros((2*d,2*d),complex); C=[B.copy(),B.copy()]
+        for t in [(1-1/np.sqrt(3))/2,(1+1/np.sqrt(3))/2]:
+            xx=x[j]+t*h; a,beta=geom(xx,kind); b=np.ones(len(th)); q=-1
+            if xx<1:
+                q=int(2*xx);g=np.sin(np.pi*(2*xx-q))**4*np.cos(th+ph[q]);b+=eps*g
+            mass=U.conj().T@(b[:,None]*U);ang=a**-2*(D.conj().T@((1/b)[:,None]*D))
+            n=np.array([1-t,t]);dn=np.array([-1,1])/h+beta*n
+            B+=h/2*(np.kron(np.outer(dn,dn),mass)+np.kron(np.outer(n,n),ang-om**2*mass))
+            if q>=0 and linear:
+                G=U.conj().T@(g[:,None]*U);H=-a**-2*(D.conj().T@(g[:,None]*D))
+                C[q]+=h/2*(np.kron(np.outer(dn,dn),G)+np.kron(np.outer(n,n),H-om**2*G))
+        ids=np.arange(j*d,(j+2)*d);rows.extend(np.repeat(ids,2*d));cols.extend(np.tile(ids,2*d));data.extend(B.ravel())
+        for q in range(2):deriv[q].extend(C[q].ravel())
+    p=np.sqrt(om**2-ms**2+0j);inc=np.zeros(d,complex);inc[M]=1/np.sqrt(om)
+    last=N*d+M;a,beta=geom(L,kind)
+    z=1j*k if kind=='exp' else 1j*om+(-1j/(om*(L+2)**2))/(1+1j/(om*(L+2)))
+    shape=((N+1)*d,)*2;keep=np.r_[np.arange(N*d),last]
+    if linear:Cs=[coo_matrix((c,(rows,cols)),shape=shape).tocsc()[keep][:,keep] for c in deriv]
+    for j in range(d):rows.append(j);cols.append(j);data.append(-1j*p[j])
+    rows.append(last);cols.append(last);data.append(-beta-z)
+    A=coo_matrix((data,(rows,cols)),shape=shape).tocsc()[keep][:,keep];rhs=np.zeros(len(keep),complex);rhs[:d]=-2j*p*inc
+    lu=splu(A);s=lu.solve(rhs);r=np.sqrt(p.real)*(s[:d]-inc);T=z.imag*abs(s[-1])**2
+    err=abs(np.sum(abs(r)**2)+T-1);assert err<1e-9,err
+    if linear:return np.array([np.sqrt(p.real)*lu.solve(-C@s)[:d] for C in Cs]),err
+    return r,err
+for kind in ['exp','power']:
+    for om in [3.4,5.4,7.4]:
+        B,_=run(om,kind,0,[0,0],linear=True);B=B[:,[1,3]]
+        for phi in [0,np.pi/2,np.pi]:
+            pred=B[0]+B[1]*np.exp(1j*np.array([-1,1])*phi)
+            for e in [.03,.015]:
+                r,er=run(om,kind,e,[0,phi]);act=r[[1,3]]/e
+                print(kind,om,phi,e,np.sum(abs(pred)**2),np.sum(abs(act)**2),np.linalg.norm(act-pred),er)
+        b2,_=run(om,kind,0,[0,0],dx=.0125,M=3,margin=5,linear=True)
+        print('ref',kind,om,np.max(abs(b2[:,[2,4]]-B)))
+    for N,dx,M,margin in [(47,.025,2,4),(93,.0125,3,5)]:
+        vals=[]
+        for om in np.linspace(3.1,7.7,N):
+            B,_=run(om,kind,0,[0,0],dx=dx,M=M,margin=margin,linear=True);b=B[:,[M-1,M+1]]
+            vals.append([np.sum(abs(b[0])**2+abs(b[1])**2),2*np.real(np.vdot(b[0],b[1]))])
+        P,C=np.trapezoid(np.array(vals),dx=4.6/(N-1),axis=0)/4.6
+        print('band',kind,N,P,C,P+C,P-C,C/P)
+        if N==47:
+            ph=np.random.default_rng(20261202).uniform(0,2*np.pi,10000)
+            print('random analytic ensemble',kind,np.mean(P+C*np.cos(ph)),np.std(P+C*np.cos(ph))/100)
+```
+
+Receipts: selected first-order powers / eps² at omega 3.4 for exp aligned/quadrature/opposed = .00686575,.43167512,.85648450 (opposed/aligned 124.75); power taper .00534554,.29499237,.58463921 (109.37). At eps .015, exponential actual .00686096,.43167859,.85645505; power .00534446,.29498171,.58457656. At omega 7.4 exponential leading aligned/opposed 1.11093553/.31543442; power .85413303/.27149399. Thus low-frequency cancellation reverses at higher frequency and is shared by both geometries. Corrected complex-amplitude errors divided by eps decrease approximately fourfold when eps halves (e.g. exp 3.4 quadrature error at eps .015 =4.45672e-5; power 7.4 aligned =2.09460e-4). Max reported conservation defect 1.51e-14. Largest selected Born coefficient mesh+margin refinement change .005583 (exp,7.4); no interval bounds or separate isolation of wall effect.
+
+Band outputs (P,C,P+C,P-C,C/P):
+ exp coarse .548959909,.154235213,.703195121,.394724696,.280958974
+ exp fine .551855628,.155464097,.707319726,.396391531,.281711537
+ power coarse .533351520,.161837098,.695188618,.371514422,.303434212
+ power fine .536122968,.163149704,.699272673,.372973264,.304313961.
+Seeded 10000 uniform relative-phase draws applied to analytic leading response (not 10000 PDE runs): exp mean .549557058 (MC SE .001086529), power .533978101 (SE .001140081). Incoherent response not zero; only cross term disappears. Coarse-to-fine stability supports comparative result over chosen band, not all bands. Physical omega=c/ell times dimensionless omega; eps is fractional angular radius modulation. Prediction: relative rotation switches angular conversion at fixed conserved flux, and contrast occurs with matched entrance radius/slope even when asymptotic threshold differs. This is a scoped exclusion of this two-bump interference signature as evidence for special arithmetic physics. No prime statistics or zeta modes emerge; no claim of novelty in general Born interference, no routine user notification.
+
+RESUME HERE PS6: P1 OPEN. Manager can audit derivative/phase convention and compare threshold controls. Retire externally prescribed two-bump geometry as direct arithmetic generator. Next investigate a genuinely autonomous geometric degree of freedom (e.g. elastic angular phase field coupled by metric variation to the scalar wave) with positive conserved total energy, rather than optimizing fixed phases. Derive backreaction and test whether any relative phase locking arises without input arithmetic and survives initial-condition/random controls; coordinate with manager to avoid duplicate strain or rotor experiments. No other files or gates changed.
