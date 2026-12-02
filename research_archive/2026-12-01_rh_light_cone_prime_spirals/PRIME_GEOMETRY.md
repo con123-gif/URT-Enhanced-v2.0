@@ -1367,3 +1367,106 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: P-G11 scoped model result, independently audit exact plane reduction, tension, order-swap symmetry, and one trajectory. Retire auxiliary quaternion-label composition as a mechanism for an intrinsic arithmetic spectrum in this action. RESUME HERE: no more wall collision sweeps; seek physically independent conserved species that could support genuinely commutative composition and variable energy without assigning arithmetic identities, if distinct from integration and arithmetic-spectrum assignments; otherwise follow board. No schedule changes.
+
+
+## P-G12 — 2026-12-02 UTC — conserved winding species, exact binding and independent relative oscillations
+
+P1 OPEN. Read root AGENTS 8db0201d, continuity 61459cfd, leading state a2ad7c67, board 7b17a2e9 (P-M12), and prior owned report 835de52f905938703c61118ae766bb4137f97e3d. Board assigns independently conserved topological species, not another auxiliary label collision, rotor exchange, spin-edge spectrum or wall scattering. Old projects and schedules unchanged. Full older transcripts not newly retrieved. Local sandbox experiment and exact model derivation; no laboratory or CI receipt. Related sine-Gordon internal mode literature, not a claim of novelty: Boesch and Willis, Phys Rev B 42, 2290 (1990), https://doi.org/10.1103/PhysRevB.42.2290 ; Gonzalez et al., https://arxiv.org/abs/nlin/0211038 . These discuss other internal/quasi modes; the following relative translation is for two coupled fields.
+
+### Dynamics, independent charges and a global energy theorem
+
+Take two compact angular fields u,v in R/(2pi Z), dimensionless x=x_phys/ell and t=c_wave t_phys/ell. Physical energy scale E0, action scale E0 ell/c_wave. Energy E/E0 = integral [ (u_t²+v_t²+u_x²+v_x²)/2 + V ] dx, V=A(u)+A(v)+g F(u)F(v), A=1-cos u, F=2 sum_{j=1..4} w_j (A/2)^j, w_j>=0, sum w_j=1. Choose g in [-.4,.4]; all parameters and control shapes chosen before calculating, no arithmetic target. F lies between 0 and A, V>= (1-|g|)(A(u)+A(v)) because AB<=A+B on [0,2]^2. Vacuum mass squared is 1 for both fields since F(0)=F'(0)=0. Local reciprocal equations u_tt-u_xx=-sin u-gF'(u)F(v), similarly v. Energy flux -u_t u_x-v_t v_x has absolute value bounded by nonnegative energy density. Characteristic speed c_wave. On the full line with vacuum endpoints, the winding charges (N,M)=(Delta u,Delta v)/(2pi) are integers, separately conserved by the identically conserved topological currents j^0=u_x/(2pi), j^1=-u_t/(2pi) and corresponding v current. On fixed endpoints they are exactly conserved without a dynamical symmetry assumption. They add commutatively under concatenation, without assigning labels to walls. Yet charges alone do not determine energy or frequency: radiation and continuous relative displacements change energy without changing them.
+
+For single charge (1,0) or (0,1), exact rest-energy minimum 8 E0 throughout this g interval: V>=A(u) since A(v)+gF(u)F(v)>= (1-2|g|)A(v)>=0. Complete the square in u_x²/2+A(u), integrate sqrt(2A)du from 0 to 2pi, and attain 8 with v=0 and standard kink u=4 arctan exp(x). Orientation signs give identical energies. For g<0 the mixed (1,1) sector has exact GLOBAL rest-energy minimum, not just stationary trial energy:
+V >= [A(u)+g F(u)^2/2]+[A(v)+g F(v)^2/2],
+by -|g| F(u)F(v)>= -|g|(F(u)^2+F(v)^2)/2. Each bracket nonnegative; each field energy >= integral_0^{2pi} sqrt(2A+g F²) du by square completion and the endpoint winding, also for nonmonotone profiles. Both inequalities saturate simultaneously on u=v=q, q'=sqrt(2A(q)+gF(q)^2), q(0)=pi. Hence mixed tension E_pair/E0=2 integral_0^{2pi} sqrt(2A+g F²) dq <16. This holds also for opposite mixed charges by independent field sign symmetry. For g>0, V>=A(u)+A(v), so infimum is 16, approached by two infinitely separated kinks. It is not attained: equality forces each standard first-order kink and these have overlapping nonzero F on finite x. For g=0 any relative shift is an exact static solution. The independently conserved commutative charges do not force additive energies, let alone logarithmic quantization. For F=A, cot(q/2)=-sqrt(1+g)sinh x and E_pair/E0=16 integral_0^1 sqrt(1+g-g y²)dy, strictly increasing with g. This continuously variable ratio to single tension is a quantitative obstruction to a charge-only universal spectral rule in this model. The arithmetic cone has additive logarithmic T; physical rest energy here demonstrably fails that identification. No claim that every topological field theory behaves this way.
+
+### Independent fluctuation observable and exact stability switch
+
+Around u=v=q the symmetric and antisymmetric linearized normal coordinates have Schrödinger operators
+L_±=-d²/dx²+cos q+g[F F'' ± (F')²].
+L_+ q'=0, q'>0; integration by parts gives quadratic form integral q'^2 |(f/q')'|² on compactly supported f, hence L_+>=0, simple zero ground state. L_-=L_+-2g(F')². For g<0, L_->=0 and has no zero eigenvector because a zero requires f proportional to q' and F'f=0, impossible for nonconstant F. Potentials tend to 1, essential spectrum [1,infinity); thus positive spectral gap for each fixed g<0 (not a uniform gap as g→0). For g>0, q' is a strict negative Rayleigh trial for L_-, proving a negative discrete eigenvalue and exponential linear instability of the coincident solution. At g=0 the relative translation is a second zero. For small |g| perturb the isolated zero eigenvalue: common branch remains exactly zero, relative eigenvalue lambda_-(g)=-2g integral (F'(q0))² (q0')² dx / integral (q0')² dx + O(g²), using q0=4 arctan exp x and q0'=2 sin(q0/2). For F=A the coefficient is 16/15 (integral of sin² q q' dq =64/15, denominator 8). Thus the independently observable frequency on attractive side is omega_phys=(c_wave/ell) sqrt(16|g|/15+O(g²)); repulsive side has corresponding growth rate. This is an actual causal local oscillator generated by interactions, not a prescribed log spectrum. Power and random shape controls change the coefficient continuously. Positive relative eigenvalue need not remain below continuum for all possible g; tested moderate range only. No global nonlinear asymptotic stability claimed.
+
+### Executed physical model controls
+
+Local container command OPENBLAS_NUM_THREADS=1 python /tmp/pg12.py, exit 0. 80 static profiles (5 shapes x 8 couplings x 2 grids), 160 finite-difference channel eigensolves. Base F=A; power F=A²/2; three seeded random convex mixtures of powers (seed 20261202). All controls keep same vacuum mass, winding definition and single tension. Random shapes are fixed local potentials, not random matrices or measured materials. Dirichlet interval [-18,18], h=.1,.05; exact base profile/tension checked against ODE/quadrature; zero common mode discretization residual <.003, refined max .00046 for tested parameters. Attractive spectra positive and below continuum in all cases, repulsive negative; g=0 common and relative identical up to discretization. Fine-grid values at g=-.4 / -.1 / +.1:
+| shape | pair tension at -.4 | relative lambda at -.4 / -.1 / +.1 | weak coefficient |
+|---|---:|---|---:|
+| base |13.65793318| .4240254 / .1064623 / -.1068899 |1.06666667|
+| power |14.40450156| .6006366 / .1602076 / -.1645939 |1.62539683|
+| random0 |14.65827758| .6211649 / .1741023 / -.1830711 |1.78846232|
+| random1 |14.63001063| .6126710 / .1703725 / -.1785189 |1.74681588|
+| random2 |14.62609612| .6302122 / .1754641 / -.1837379 |1.79857073|
+At g=-.0025, base fine eigenvalue .00256978, common discretization -.00009657; their difference .00266635 approximates weak prediction .00266667. Not an exact finite-grid zero.
+
+Six reciprocal time evolutions of both fields (base, g=-.1,-.4,+.1, two grids); initialize opposite perturbations .01 times normalized relative eigenmode, zero velocity, no frozen spectator. Winding endpoints exactly (1,1) throughout, sampled total energy relative drift <=2.12e-10. Fine attractive predicted/measured dimensionless angular frequencies .32628566/.32639844 and .65117234/.65118808 from zero crossings over t≈100; coarse .32591593/.32638655 and .65108331/.65117229. The repulsive +.1 fine linear cosh prediction using sqrt(-lambda)=.32694021 differs by .001817 in normalized max residual until amplitude .07225 at t=8.15959 (coarse residual .005958). No independently fitted growth rate; test is actual trajectory against the unfit cosh curve. Script's 'meas' field for positive g repeats prediction and is not an independent measurement. This is a finite numerical experiment plus independent continuum sign and energy arguments, not a measured material law.
+
+### Reproduction (executed code)
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, quad
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+weights={'base':np.array([1.,0.,0.,0.]),'power':np.array([0.,1.,0.,0.])}
+for j in range(3):weights['random'+str(j)]=rng.dirichlet(np.ones(4))
+def f(q,w):
+ a=2*np.sin(q/2)**2;z=a/2
+ F=sum(2*c*z**k for k,c in enumerate(w,1));Fa=sum(k*c*z**(k-1) for k,c in enumerate(w,1));Faa=sum(.5*k*(k-1)*c*z**(k-2) for k,c in enumerate(w,1) if k>=2)
+ return a,F,Fa*np.sin(q),Faa*np.sin(q)**2+Fa*np.cos(q)
+def profile(h,g,w,L=18.):
+ x=np.linspace(-L,L,round(2*L/h)+1);mid=len(x)//2
+ def rhs(t,r):
+  a,F,_,_=f(r[0],w);return [-np.sqrt(max(0,2*a+g*F*F))]
+ sol=solve_ivp(rhs,[0,L],[np.pi],t_eval=x[mid:],rtol=2e-12,atol=1e-13);assert sol.success
+ r=sol.y[0];q=np.r_[r[:0:-1],2*np.pi-r];a,F,Fp,Fpp=f(q,w)
+ tension=2*quad(lambda q:np.sqrt(2*f(q,w)[0]+g*f(q,w)[1]**2),0,2*np.pi,epsabs=1e-11)[0]
+ if np.array_equal(w,weights['base']):
+  exact=2*np.arctan2(np.ones_like(x),-np.sqrt(1+g)*np.sinh(x));assert np.max(abs(q-exact))<1e-9
+  assert abs(tension-16*quad(lambda y:np.sqrt(1+g-g*y*y),0,1)[0])<1e-10
+ vals=[];vecs=[]
+ for sign in [1,-1]:
+  d=2/h**2+np.cos(q[1:-1])+g*(F[1:-1]*Fpp[1:-1]+sign*Fp[1:-1]**2)
+  ev,U=eigh_tridiagonal(d,np.full(len(d)-1,-1/h**2),select='i',select_range=(0,3));vals.append(ev);vecs.append(U[:,0])
+ assert abs(vals[0][0])<.003
+ mode=vecs[1];mode*=np.sign(mode[len(mode)//2]);mode/=np.max(abs(mode))
+ return x,q,tension,np.array(vals),np.r_[0,mode,0]
+def dynamic(h,g,w,end):
+ x,q,E,vals,mode=profile(h,g,w);dt=.12*h;steps=round(end/dt);dt=end/steps
+ Q=np.stack([q+.01*mode,q-.01*mode]);Q[:,0]=0;Q[:,-1]=2*np.pi;P=np.zeros_like(Q)
+ def acc(Q):
+  _,F,Fp,_=f(Q,w);a=np.zeros_like(Q);a[:,1:-1]=(Q[:,2:]+Q[:,:-2]-2*Q[:,1:-1])/h**2-(np.sin(Q)+g*Fp*F[::-1])[:,1:-1];return a
+ def energy(Q,P):
+  A,F,_,_=f(Q,w);return h*(np.sum(.5*P**2+A)+g*np.sum(F[0]*F[1]))+.5/h*np.sum(np.diff(Q,axis=1)**2)
+ H0=energy(Q,P);a=acc(Q);times=[];ys=[];dr=0.
+ for i in range(steps+1):
+  if i%max(1,round(.1/dt))==0:
+   t=i*dt;y=np.dot(Q[0]-Q[1],mode)/(2*np.dot(mode,mode));times.append(t);ys.append(y);dr=max(dr,abs(energy(Q,P)/H0-1))
+   if g>0 and abs(y)>.07:break
+  if i==steps:break
+  P+=.5*dt*a;Q+=dt*P;a=acc(Q);P+=.5*dt*a
+ t=np.array(times);y=np.array(ys);assert dr<1e-5
+ assert np.max(abs((Q[:,-1]-Q[:,0])/(2*np.pi)-1))==0
+ if g<0:
+  ix=np.flatnonzero(y[:-1]*y[1:]<0);zero=t[ix]-y[ix]*(t[ix+1]-t[ix])/(y[ix+1]-y[ix]);assert len(zero)>=4
+  freq=np.pi/np.mean(np.diff(zero));target=np.sqrt(vals[1,0])
+ else:
+  target=np.sqrt(-vals[1,0]);freq=target;err=np.max(abs(y/.01-np.cosh(target*t)))/np.max(np.cosh(target*t));assert err<.025
+  print('growth residual',h,g,err)
+ print('dyn',h,g,'pred',target,'meas',freq,'drift',dr,'end',t[-1],'amplitude',y[-1]);return freq,target
+if __name__=='__main__':
+ for name,w in weights.items():
+  print('shape',name,w)
+  coeff=2*quad(lambda q:f(q,w)[2]**2*2*np.sin(q/2),0,2*np.pi)[0]/8
+  print('weak coefficient',coeff)
+  for g in [-.4,-.1,-.025,-.0025,0,.025,.1,.4]:
+   for h in [.1,.05]:
+    x,q,E,vals,mode=profile(h,g,w)
+    if h==.05:
+     print('eig',name,g,h,'tension',E,'common',vals[0,0],'relative',vals[1,0],'relative next',vals[1,1])
+     if g<-0.001:assert vals[1,0]>0 and E<16
+     if g>0:assert vals[1,0]<0 and E>16
+ for h in [.1,.05]:
+  for g in [-.1,-.4,.1]:dynamic(h,g,weights['base'],100 if g<0 else 40)
+~~~
+
+Conditional physical experiment: two coupled compact phase fields with independently calibrated single-kink tension, velocity and vacuum mass, cross-energy proportional to (1-cos u)(1-cos v). Prepare one kink in each field; measure mixed rest tension and relative displacement oscillation after small opposite displacement; tune measured g through zero and compare against common translation and power-shape controls. For base at weak attractive g, fractional binding (16-E_pair/E0)/16 = |g|/3+O(g²), squared relative frequency in units of (c_wave/ell)² =16|g|/15+O(g²); ratio approaches 16/5 with no fit, but changes with interaction shape. Finite damping, boundary forces, unequal field masses, and ability to realize interaction must be tested. The base ratio follows expansion of tension integral; not an arithmetic constant. Results: internally established model consequences / physical identification pending. Exact conserved commutative composition does not give the arithmetic additive clock, and generic controls give the same stability switch. Retire independent winding charge alone as mechanism of prime or logarithmic spectrum. No substantial new prime-specific physical discovery or broad decisive falsification; no user notification. Manager handoff: audit global energy bound and relative stability, distinguish exact topology from physical energy composition. RESUME HERE: follow next board; avoid more two-field wall sweeps, seek independently generated scale hierarchy with conserved composition beyond finite topological charge species, only if distinct from other lanes. No schedule changes.
