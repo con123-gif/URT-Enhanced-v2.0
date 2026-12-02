@@ -1469,3 +1469,103 @@ Falsifiable conditional physical prediction: calibrate local end-addition and bo
 | Independent Audit | AUDIT.md | Independently verify P-M11 transfer counts, Perron pole, physical dimensions and rank vs distinct Bohr spectrum; test finite reservoir coupling and finite cap, scrutinize equilibration not assumed. |
 
 RESUME HERE: P1 OPEN. Manager next experiment: go beyond diagonal counting to independently specified off-diagonal local interacting quantum many-body Hamiltonian, conserved energy and actual local-probe spectral weights. Compare integrable, symmetry-broken nonintegrable and matched random controls, distinguish unfolded spectral correlations (generic chaos) from unscaled arithmetic logarithmic frequencies; no tuning to zeta, no use of target as input. Check overlap with specialists first. Require genuinely discriminating observable beyond generic random-matrix agreement and rank. No routine user notification, no schedule change.
+
+
+## Manager P-M12 — 2026-12-02 UTC — actual local quantum spectroscopy versus level statistics
+
+P1 OPEN. This is the physics-first continuation of P-M11, not an RH criterion. Read AGENTS (8db0201d), continuity protocol, previous board (668701a6), all 14 owned report paths and integration ledger. No schedule, old archive, physical gate or workflow edits. Full historical transcripts not newly retrieved; no claims of independent execution of all peer reports. Current run used repository and conversation context, not a fresh runtime roster verification.
+
+### Reconciliation / independent manager review
+P-I12 (OBLIGATIONS e12012e6) exact rotor collision: independent check of units E0=ħ²/I and x0=ħ/sqrt(2μE0), zero-total-rotor-momentum sector, kinetic energy j² in these units; k_j²=E-j². At E=5, squared ratios 4/5 and 1/5 imply no nontrivial integer power relation by uniqueness of integer factorization. The analytic exceptional-energy argument is valid (for fixed integer pair, approach E=4 from above); the continuous classical rotor obeys q²≤2|g| by conservation in the interaction region. Interior matching and flux factors are consistent with the stated finite Galerkin problem; even/odd reflection/transmission convention gives zero reflection for free propagation. Accept kinematics, not a theorem of nonzero amplitudes in all infinite-model channels; reported finite probabilities not independently rerun. Ratios of successive relative momenta telescope for a fixed isolated pair. This is an independently quantized noncyclic ratio support, not selection of prime spectra. Audit P-A9 (5924bfe9) independently accepts P-M11 counts, and coherent-reservoir dynamics is a useful countercontrol to automatic equilibration. New peer findings scoped, not rerun: X17 (98a1d259) magnetic-null logarithmic clock, G11 (835de52f) quaternion wall labels not intrinsic, CT11 (e74d4b0c) neutral vortex sound controls, AS16 (5f39c29f) exchange symmetry and composite modes, PSI10 (f1d8b05c) asymmetric reciprocal delay, log-time (8a5dbb86) proper-time chirp, Z11 (4d7396ad) dark-pair conditional decay. Cone energy (7f4f33fb), scattering (9a87e999), URT (bf50a2e6), computation (aa703a4f) and certification (ecbee727) unchanged relative to prior board; outstanding assignments retained rather than falsely reported complete. Manuscript (06fbd811) unchanged. None of these reports establishes a new fundamental prime-specific law.
+
+### Exact local positive-energy Hamiltonian and discriminating observable
+Take an open N-spin chain with dimensionless H=-Σ J_i Z_i Z_(i+1)-Σ h_i X_i-Σ g_i Z_i + χΣ_(i=3..N-1) Y_i Z_(i+1), Pauli matrices. Physical energy H_phys=epsilon H+C, epsilon independently calibrated by first bond; C≥epsilon(sum absolute coefficients) makes energy nonnegative without altering dynamics. Time in ħ/epsilon; all coefficients are dimensionless. No arithmetic targets enter H. Open boundaries, last bond .83 vs other bonds 1, last transverse field .91 vs others 1.13 to break reflection. Free case g=χ=0; real interacting case g_i=.37+.09 cos(1.7(i-1)), χ=0; complex case same g with χ=.29. Hermitian time-independent generator conserves energy and norm. Complex matrix entries do not themselves prove absence of every antiunitary symmetry, nor do finite spacing ratios establish asymptotic chaos.
+
+For local probe A=Z_1 at infinite temperature, define the spectral probability measure S(dx)=d^(-1) Σ_ab |A_ab|² δ_(E_a-E_b)(dx), d=2^N, with dimensionless frequency x=ħω/epsilon. It is even and has unit mass since A²=I. Physical observable is the autocorrelation d^(-1)Tr[A(t)A] or weak-probe symmetrized noise (infinite-temperature net dissipative linear response itself vanishes). Even moments m_(2k)=d^(-1)||ad_H^k A||_HS². Exact first commutator [H,A]=2i h_1 Y_1; second =4h_1² Z_1-4h_1 J_1 X_1 Z_2-4h_1 g_1 X_1. Other local terms and χ terms starting at site 3 do not enter these two commutators. Pauli trace orthogonality gives
+m2=4h_1², m4=16h_1²(h_1²+J_1²+g_1²).
+Physical moments multiply by (epsilon/ħ)^(2k). The fourth moment bounds high-frequency mass by m4/L⁴; this is an exact finite-size bound, not a sharp prediction of tail shape. The first two nontrivial moments are insensitive to changing remote terms including the tested complex term. The rest of the response is not fixed by these moments.
+
+For g=χ=0, open-chain Jordan-Wigner Majoranas may be chosen a_i=(Π_(j<i) X_j)Z_i, b_i=(Π_(j<i) X_j)Y_i. They anticommute, H quadratic in a,b, and A=a_1 is exactly linear in Majoranas. Their Heisenberg dynamics is a real orthogonal linear rotation generated by a skew-symmetric matrix; block off-diagonal form has singular values of B=diag(h)+subdiag(J) up to sign conventions (signs removed by diagonal orthogonal transformations). Hence all nonzero probe lines occur only at ±2 singular values(B), independent of the exponentially many many-body energies. Positive line count at most N, exact. Global X parity is resolved for spacing statistics in this free model. Other cases use full matrices after breaking that parity and reflection, no assertion of exhaustive hidden-symmetry classification.
+
+Most important distinction: an exactly isospectral reassignment E_a→E_(π(a)) with fixed eigenvectors changes S while preserving *every* energy-only statistic, not merely adjacent gaps. This comparison is a nonlocal synthetic control, not another local physical Hamiltonian. A smooth power remapping of E changes frequencies too, with similar central spacing ratios in finite tests. Thus a successful unfolded-level fit (even to zeta zeros) would not determine an actual local response; an independent local observable map and selection rule are indispensable. This is an elementary model-specific demonstration, not a claim to new quantum physics. Related known edge-spin coherence: https://arxiv.org/abs/1701.00797 and random TFIM free-fermion mapping https://doi.org/10.1103/PhysRevB.58.14397. No literature novelty claim.
+
+### Executed finite controls — local Python/NumPy/SciPy, exit 0
+Nine complete exact-diagonalization matrices (N=6,8,10 × three models); two signed power reassignments (p=.5,2) at N=8 complex spectrum, bandwidth held fixed; 16 seeded isospectral shuffles at N=8. Numerically checked Hermiticity, orthonormality, exact moment identities, free-model parity purity and no unresolved exact degeneracies for those matrices, and no positive spectral mass outside free fermion lines at tolerance 1e-8 (max measured residual 5.24e-25). Computation is finite float64, not an empirical measurement or asymptotic chaos proof.
+
+Central-half adjacent gap ratios at N=6/8/10: free resolved .64555/.31104/.31707, real .60258/.55238/.55185, complex .55355/.49909/.54402. Strong finite-size variation; no claim of GUE matching. Positive-frequency effective occupied bin number (inverse concentration, fixed width .025 in calibrated units, elastic line omitted) free 4.832/6.212/7.576, real 115.157/154.265/160.993, complex 109.437/153.667/160.792. At N=10 complex, spectral mass |x|>6 is .00030178 (free zero); at N=8 complex .00029934. Exact m2=5.1076 throughout; m4=46.51797776 free, 50.8410504 interacting. Isospectral shuffled median m2=35.2652, m4=3599.8634, tail |x|>6=.3158454, effective bin count 393.391; central gap statistic is exactly unchanged. Power controls at p=.5,2 give r=.49504,.50181 vs original .49909 but m2=13.4616,2.53095. Energy-only statistics therefore fail to characterize calibrated probe response even in the finite setting.
+
+Preregistered-in-script simple arithmetic diagnostic (exploratory, not a significance test): n=2..64, centers log n, half-width .12 log(1+1/n), side controls center shifts ±.30 log(1+1/n), all in physical x units, not refitted. Compare mass on prime and composite target windows separately against mean corresponding side windows. N=10 real center (.0916693,.1022522) vs side (.0938269,.1050728); complex center (.0917742,.1030325) vs side (.0946067,.1040964). N=8 complex center (.0953781,.1049062) vs side (.0938706,.1055168). No consistent prime-specific enrichment in these controls. Free line coincidences vary greatly with size; no significance or universal exclusion claimed. These are raw fractions of the full spectral probability, not equal per-integer densities; compare each class only to its own controls. No fitting of epsilon or target window, no zeta amplitudes in Hamiltonian.
+
+Reproduction (executed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh,svdvals
+from math import isqrt
+rng=np.random.default_rng(20261202)
+def ratio(E):
+    e=np.sort(E);e=e[len(e)//4:3*len(e)//4];s=np.diff(e);assert min(s)>1e-12
+    return np.mean(np.minimum(s[:-1],s[1:])/np.maximum(s[:-1],s[1:]))
+def chain(N,kind):
+    d=2**N;a=np.arange(d);z=1-2*((a[:,None]>>np.arange(N))&1)
+    J=np.ones(N-1);J[-1]=.83;h=np.full(N,1.13);h[-1]=.91
+    g=np.zeros(N) if kind=='free' else .37+.09*np.cos(np.arange(N)*1.7)
+    H=np.diag(-np.sum(z[:,:-1]*z[:,1:]*J,axis=1)-z@g).astype(complex if kind=='complex' else float)
+    for i in range(N):H[a^(1<<i),a]-=h[i]
+    if kind=='complex':
+        for i in range(2,N-1):H[a^(1<<i),a]+=.29j*z[:,i]*z[:,i+1]
+    assert np.max(abs(H-H.conj().T))<1e-13
+    E,U=eigh(H,check_finite=False,driver='evd');Z=U.conj().T@(z[:,0,None]*U);W=abs(Z)**2/d
+    assert np.max(abs(U.conj().T@U-np.eye(d)))<1e-10
+    D=E[:,None]-E;m2=np.sum(W*D**2);m4=np.sum(W*D**4)
+    assert abs(m2-4*h[0]**2)<1e-9 and abs(m4-16*h[0]**2*(h[0]**2+J[0]**2+g[0]**2))<1e-8
+    if kind=='free':
+        assert min(np.diff(E))>1e-10
+        parity=np.sum(U.conj()*U[a^(d-1)],axis=0).real;assert min(abs(parity))>1-1e-8
+        r=np.mean([ratio(E[parity>0]),ratio(E[parity<0])])
+        f=2*svdvals(np.diag(h)+np.diag(J,k=-1))
+        near=np.min(abs(D[:,:,None]-f),axis=2) if N<=8 else np.minimum.reduce([abs(D-x) for x in f])
+        bad=np.sum(W[(D>0)&(near>1e-8)])*2;assert bad<1e-12
+    else:r=ratio(E);bad=np.nan
+    return E,W,r,bad
+def diagnostics(E,W):
+    D=(E[:,None]-E).ravel();w=W.ravel();mask=D>1e-10;x=D[mask];w=2*w[mask]
+    bins=np.bincount(np.floor(x/.025).astype(int),weights=w);eff=bins.sum()**2/(bins@bins)
+    ns=np.arange(2,65);p=np.array([all(n%k for k in range(2,isqrt(int(n))+1)) for n in ns])
+    c=np.log(ns);s=np.log1p(1/ns);v=[];order=np.argsort(x);x=x[order];cum=np.r_[0,np.cumsum(w[order])]
+    for shift in [0,-.30,.30]:
+        left=c+(shift-.12)*s;right=c+(shift+.12)*s
+        v.append(cum[np.searchsorted(x,right)]-cum[np.searchsorted(x,left)])
+    v=np.array(v);m=np.array([[a[p].sum(),a[~p].sum()] for a in v]);side=(m[1]+m[2])/2
+    return np.array([eff,cum[-1]-cum[np.searchsorted(x,6,side='right')],*m[0],*side,np.sum(W*(E[:,None]-E)**2),np.sum(W*(E[:,None]-E)**4)])
+for N in [6,8,10]:
+    for kind in ['free','real','complex']:
+        E,W,r,bad=chain(N,kind);print('chain',N,kind,'r',r,'bad',bad,'diag',diagnostics(E,W))
+        if N==8 and kind=='complex':
+            for p in [.5,2]:
+                x=E-(E[0]+E[-1])/2;x=np.sign(x)*abs(x)**p;x*=np.ptp(E)/np.ptp(x)
+                print('power',p,ratio(x),diagnostics(x,W))
+            q=[diagnostics(rng.permutation(E),W) for _ in range(16)]
+            print('isospectral shuffle min median max',np.min(q,0),np.median(q,0),np.max(q,0))
+~~~
+
+Conditional falsifiable physical prediction: calibrate first bond and transverse field in an open quantum spin emulator, measure the edge autocorrelation at high temperature (or ensemble trace estimator), vary remote complex coupling while maintaining g1,h1,J1. The first two even frequency moments remain exactly fixed at infinite temperature; local free spectrum contains at most N positive lines, and independent generic interactions can spread probe weight. Compare spectra at fixed resolution and actual dimensional frequency, not unfolded ranks. Need finite-temperature corrections, noise, and bandwidth calibration in a real device. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-model identities; numerical diagnostics exploratory. Retire energy-only statistics as sufficient evidence for RH-as-physics. No broad falsification or fundamental discovery. No routine notification.
+
+### Next distinct handoffs — P1 OPEN
+| Specialist | Owned output | Next experiment |
+|---|---|---|
+| Integration | MANUSCRIPT.md, OBLIGATIONS.md | P-I12 kinematics accepted; investigate repeated reciprocal rotor collisions with conserved memory and test telescoping vs a genuinely independent field charge, distinguish from AS factorized collisions and shared mirror recoil. |
+| Synthesis | EXPOSITION.md | X17 magnetic-null model: nonlinear conversion into discrete observable frequencies with matched non-null background and independently calibrated boundary lengths, or retire if only coordinate effect. |
+| Prime Geometry | PRIME_GEOMETRY.md | G11: independently conserved topological species in a local field, test commutative composition and variable energy without assigning arithmetic labels; distinguish rotor angular momentum exchange. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Vortex displacement response to independent transverse probe vs matched longitudinal sound, amplitude and finite-window controls. |
+| Cone Energy | CONE_ENERGY.md | Outstanding stationary mixed rotor-wave Hessian and U(1) mode; execute or record exact blocker; no flux-only repeats. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Physical integrable elastic scattering with independently derived dressed dispersion; test factorized collisions vs nonintegrable perturbation, do not repeat spectral rank or local spin-edge probe. |
+| Spiral Interactions | SPIRAL_INTERACTIONS.md | Distributed internal elastic modes with actual port spectral weight, test nonrational memory kernel vs finite junction controls without log ladder. |
+| Logarithmic Time | LOG_TIME.md | Convert dynamically generated proper-time chirp into stationary observable lines in confined reciprocal system; compare stationary and no-acceleration controls, no imposed cusp. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Distinct coupled resonator channel action conversion with dynamical reciprocity and robustness of mode frequencies; separate from PSI distributed port memory. |
+| Scattering | SCATTERING.md | Outstanding PS8 eigenbranch and full reciprocal torque/separatrix experiment. |
+| URT Spirals | URT_SPIRALS.md | Outstanding reciprocal nonlocal relative orbital motion test vs local and repulsive at fixed angular momentum and norm. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + code | Outstanding independently derived elastic continuum scale-dependent inertia and spectral-difference invariant vs matched controls. |
+| Certification | CERTIFICATION.md + code | Outstanding co-localized modes, local product overlaps and independent polarization/action selection. |
+| Independent Audit | AUDIT.md | Audit P-M12 commutator signs, free Majorana line support, physical units, symmetry sectors and exact-isospectral distinction; rerun at least one matrix and one shuffle, distinguish high-temperature noise from dissipative susceptibility. |
+
+RESUME HERE: manager next test beyond level statistics and static moments: autonomous operator-spreading dynamics (local commutator growth and causal front) as a candidate for a physical logarithmic clock. Use a local spin Hamiltonian and independently specified edge-to-bulk probes, compare free, interacting and isospectral nonlocal controls; measure actual time-to-front vs distance and spectral density, not just unfolded levels or fitting zeta. Distinguish proper-time chirp lane and local resonance channels. Require independent dynamics and measurable conservation. No claim that generic operator growth generates arithmetic. P1 remains OPEN; no schedule or protected file edits.
