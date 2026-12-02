@@ -4102,3 +4102,103 @@ if __name__=='__main__':main()
 ~~~
 
 RESUME HERE / manager handoff: exact model-specific continuous softening at stable localized stationary branches, finite numerical confirmations with non-golden controls. Recommend retire reciprocal classical loop architecture as primary arithmetic-spectrum generator; no arithmetic-specific invariant found, no broad RH-as-physics falsification. Manager to independently audit strict inequality and constrained Hessian, then assign distinct experiment. If no updated assignment, investigate autonomous conservative logarithmic-clock scattering with observable return correlations under matched energy and finite-size controls, only after checking other lanes for duplication. No routine notification, physical identification OPEN; no CI or independent audit asserted.
+
+
+## SC16 — Balanced quasiperiodic elastic chains: acoustic bound and coherent transmission (2026-12-02)
+
+Preflight: root AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager P-M10 board c587efd534f8c7af18ef78d7f5d66f929ea09b6b, previous SC15 8e53114c1d76ddddf8d9693355779a2415adcfe7. Prior own report d06e4181397aba9671816fcda8fc3bcab69c4b95. Board and own report and URT_SPIRALS, ARITHMETIC_SPECTRUM and LOG_TIME searched for quasiperiodic chain overlaps; none found by keyword (not exhaustive historical search). P-M10 still refers to already completed SC15; retire classical reciprocal loop branch as recommended and test an independent positive elastic transfer system. Full old conversation transcripts not retrieved. Known phononic Fibonacci literature (not novelty claim): https://doi.org/10.1088/0953-8984/17/27/002 and https://doi.org/10.1103/PhysRevB.59.14302; generalized Fibonacci transfer mapping https://iris.unitn.it/handle/11572/227015. Prior records and protected paths unchanged.
+
+### Model and exact predictions
+
+A fixed-end chain of N positive masses with identical nearest-neighbor springs K, spacing a, and mean physical mass m0. Dimensionless time is t_phys sqrt(K/m0); dimensionless masses m_j have sample mean 1. Hamiltonian in units K times squared displacement scale is H = sum m_j u_dot_j^2/2 + sum_{j=0}^N (u_{j+1}-u_j)^2/2, u_0=u_{N+1}=0. Positive, autonomous, conservative; frequencies in units sqrt(K/m0). No arithmetic or zeta amplitudes in dynamics. Use two local mass types of ratio 2 and Fibonacci substitution A->AB,B->A (golden), metallic mean A->AAB,B->A (silver), and exact composition-preserving shuffled controls. These geometries are imposed material preparations, not autonomous selection of a golden structure.
+
+Exact low-frequency bound: set M=diag(m_j), Q=sum (u_{j+1}-u_j)^2, P_j=sum_{i<=j}(m_i-1), D=max |P_j|. Summation by parts gives u^T(M-I)u=sum_{j=1}^N P_j(u_j^2-u_{j+1}^2), so |u^T(M-I)u|<=2D ||u|| sqrt(Q) by Cauchy-Schwarz. Real vectors suffice for real symmetric eigenproblems. For uniform masses define w_j^0=2 sin(pi j/[2(N+1)]). Min-max with x=sqrt(Q)/||u|| gives
+
+(w_j^0)^2/(1+2D w_j^0) <= w_j^2 <= (w_j^0)^2/(1-2D w_j^0)   (upper bound requires 2D w_j^0<1).
+
+For lower bound, every j-dimensional subspace contains a vector with x>=w_j^0 and x^2/(1+2Dx) increases with x. For upper bound choose the span of the first j uniform eigenvectors, where x<=w_j^0 and x^2/(1-2Dx) increases below the pole. Thus any family with D=o(N) has w_j/w_j^0->1 for each fixed j. This is an exact sufficient condition, not a proof of D bounded for every substitution word. Both tested metallic families have D approximately constant. The observed fundamental-mode ratio sequence tends to ordinary integer harmonic ratios, not log(integer) or prime-log ratios. No spectral fitting or arithmetic normalization.
+
+A separate global obstruction is finite bandwidth: 0<w_j<=2/sqrt(min m_j), hence a fixed positive-mass, fixed-stiffness family cannot produce an unbounded additive log ladder of physical frequencies. Also sum w_j^2=2 sum 1/m_j exactly, independent of ordering. This does not exclude phase-space or time-delay statistics, continuum limits with rescaled K, or other field theories.
+
+For open scattering into identical uniform leads (mass 1, same K) take q=2 asin(w/2), z=exp(iq), 0<w<2. Equation u_{j+1}=(2-m_j w^2)u_j-u_{j-1}. The real transfer matrices have determinant 1; the flux Im(conj(u_j)u_{j+1}) is constant. For the two types X,Y, half-traces x=tr X/2,y=tr Y/2,zeta=tr(XY)/2=2xy-1 obey invariant I=x^2+y^2+zeta^2-2xyzeta-1=(x-y)^2=w^4(m_A-m_B)^2/4. Under (X,Y)->(YX,X), triple transforms as (zeta,x,2x zeta-y) by Cayley-Hamilton and I stays fixed by substitution. Golden matrix recursion therefore generates coherent band structure but nonzero invariant for any nonzero frequency and distinct masses; no scalar multiplicative arithmetic law follows. This standard trace mechanism is not asserted new. In particular its zero at w=0 is ordinary acoustic homogenization, not a critical-line condition.
+
+Scattering calculation: with u_j=e^(iqj)+r e^(-iqj) on j<=0 and right outgoing, eliminate u_0=z u_1+1-z^2 and u_(N+1)=z u_N. Solve the complex tridiagonal interior with diagonals 2-m_j w^2 minus z on each end, offdiagonal -1, first source 1-z^2. r=z u_1-z^2. Transmission T=|u_N|^2, R=|r|^2, T+R=1 because leads identical. Falsifiable measurements: calibrated mass/spring chain, fixed-end eigenfrequency ratios and open-chain power transmission at independently calibrated frequency. Bound predicts long wavelength insensitivity to balanced ordering; higher-frequency power transmission distinguishes ordering from shuffles but need not prefer golden over silver or another balanced word.
+
+### Actual local execution
+
+OPENBLAS_NUM_THREADS=1 python /tmp/sc16.py, exit 0. 6 substitution lengths, 72 composition-preserving random low-mode controls, 2 open scattering families with 12 random controls each, uniform and rational balanced-word controls; 401 deterministic frequencies per scattering configuration. The rational balanced word is a deterministic evenly distributed arrangement with the same heavy count, not an independent short-period random sample. No physical measurements, CI or interval-certified eigenvalues. Samples of 12 controls give descriptive ranges, not population confidence intervals. Trace invariant residual maximum 2.142730437526552e-14 across 20 tests, using unnormalized masses 1,2. Numerical min-max assertions passed for all low modes (upper bound only where denominator positive). Largest flux residual 9.50350909079134e-14 across all sampled configurations.
+
+Low-mode rows: family k, length N, D, maximum relative departure from uniform first eight frequencies, w8/w1; shuffled median D and max relative departure:
+1 144 .4422110553 .00137654452 8.001088832 3.42964824 .01676357
+1 610 .4472123369 .000171175904 7.998089218 6.57710558 .00978944
+1 2584 .4469336320 .0000055866875 8.000013411 14.4962195 .00451336919
+2 99 .546875 .00320530412 7.975216054 3.07421875 .02075459
+2 577 .5469168901 .000111820329 7.999181264 5.8652815 .00917479
+2 3363 .5469181233 .00000335541153 7.999975191 16.1639834 .00350275096
+
+Open transmission rows: mean T on uniform frequency grid .1..1.9, fraction T>.5, median log10(T) (not integral convergence claim). Golden N=377: .370600986,.389027431,-2.146044399; uniform 1,1,0; evenly balanced .364816088,.381546135,-2.099730756. Shuffled mean T min/median/max .108084563/.118232590/.123799700. Silver N=577: .342875403,.349127182,-3.018091849; uniform 1,1,0; evenly balanced .341667619,.364089776,-2.803504704. Shuffled mean T min/median/max .0788834476/.0900208209/.100321663. Golden and silver lengths differ so direct quantitative ranking not justified. Each outperforms its own shuffled control on mean transmission, but nearby deterministic balanced word yields comparable mean, and uniform is perfectly transparent. No arithmetic-specific phase coherence identified. Note frequency grid can undersample narrow passbands; these are finite-grid diagnostics.
+
+Executed Python source:
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal, solve_banded
+rng=np.random.default_rng(20261202)
+
+def word(k,j):
+    s='A'
+    for _ in range(j): s=''.join('A'*k+'B' if c=='A' else 'A' for c in s)
+    return s
+
+def masses(s):
+    m=np.array([1. if c=='A' else 2. for c in s]);return m/m.mean()
+
+def low(m):
+    n=len(m);j=np.arange(1,9);w0=2*np.sin(np.pi*j/(2*(n+1)))
+    w=np.sqrt(eigh_tridiagonal(2/m,-1/np.sqrt(m[1:]*m[:-1]),select='i',select_range=(0,7),eigvals_only=True))
+    D=np.max(np.abs(np.cumsum(m-1)))
+    z=2*D*w0
+    assert np.all(w*w>=w0*w0/(1+z)-1e-11)
+    mask=z<1
+    assert np.all(w[mask]**2<=w0[mask]**2/(1-z[mask])+1e-11)
+    return D,np.max(np.abs(w/w0-1)),w[7]/w[0]
+
+def trans(m,w):
+    n=len(m);q=2*np.arcsin(w/2);z=np.exp(1j*q)
+    B=np.zeros((3,n),complex);B[0,1:]=-1;B[2,:-1]=-1;B[1]=2-m*w*w;B[1,0]-=z;B[1,-1]-=z
+    rhs=np.zeros(n,complex);rhs[0]=1-z*z
+    u=solve_banded((1,1),B,rhs);r=z*u[0]-z*z;T=abs(u[-1])**2;R=abs(r)**2
+    return T,abs(T+R-1)
+
+def stats(m):
+    w=np.linspace(.1,1.9,401);v=np.array([trans(m,x) for x in w]);T=v[:,0]
+    assert v[:,1].max()<1e-9
+    return np.mean(T),np.mean(T>.5),np.median(np.log10(np.maximum(T,1e-300))),v[:,1].max()
+
+def trace_check():
+    err=0
+    for w in [.05,.5,1.,1.4]:
+        A=np.array([[2-w*w,-1],[1,0]]);B=np.array([[2-2*w*w,-1],[1,0]])
+        X,Y=A,B
+        for j in range(5):
+            x,y,z=np.trace(X)/2,np.trace(Y)/2,np.trace(X@Y)/2
+            err=max(err,abs(x*x+y*y+z*z-2*x*y*z-1-w**4/4))
+            X,Y=Y@X,X
+    assert err<1e-7
+    return err
+
+if __name__=='__main__':
+    print('trace max error',trace_check())
+    for k,js in [(1,[10,13,16]),(2,[5,7,9])]:
+        for j in js:
+            m=masses(word(k,j));n=len(m);print('low',k,j,n,low(m))
+            rand=np.array([low(rng.permutation(m)) for _ in range(12)])
+            print('shuffle median',np.median(rand,axis=0),'min max',rand.min(axis=0),rand.max(axis=0))
+    for k,j in [(1,12),(2,7)]:
+        m=masses(word(k,j));n=len(m);print('transport',k,j,n,stats(m),'uniform',stats(np.ones(n)))
+        nh=np.sum(m>1);p=1+((np.arange(1,n+1)*nh//n)-(np.arange(n)*nh//n));p=p/p.mean()
+        print('even balanced',stats(p))
+        rr=np.array([stats(rng.permutation(m)) for _ in range(12)])
+        print('random min median max',rr.min(axis=0),np.median(rr,axis=0),rr.max(axis=0))
+~~~
+
+RESUME HERE / manager handoff: exact low-mode bound for any mass arrangement with prefix imbalance D and conservative flux test. Scoped negative control, not new fundamental physics, not RH proof or broad falsification. The material hierarchy is prepared, not dynamically selected. Do not repeat generic quasiperiodic band sweeps; next distinct candidate if unassigned is a continuum elastic dispersion with physically derived scale-dependent inertia, test whether observable spectral *differences* have an arithmetic-specific invariant rather than imposed logarithmic geometry. Audit min-max and flux; no claim of CI/empirical validation, no routine notification. Physical identification OPEN; old gates, workflows and schedules untouched.
