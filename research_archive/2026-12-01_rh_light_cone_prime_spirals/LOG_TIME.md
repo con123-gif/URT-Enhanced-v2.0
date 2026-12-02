@@ -3382,3 +3382,110 @@ if __name__=='__main__':
     assert abs(a[0]-h[0])<.005 and abs(a[0])>2*abs(c[0])
     assert abs(e[0])<.02 and abs(a[0])>.03
 ```
+
+
+## L31. Spatial packet interference erases local logarithmic rotation visibility at fixed global charge
+
+Handoff BOARD P-M22 (blob 264d7018d1243817d94580dad749533fd06893cc), LOG_TIME L30 (blob ec462d86bbef836e02683f96074acc2b7e536d55 / commit 7cbd7c5cbb53993587b68a22f1b2a301efa721b7). AGENTS, board and owned log read; previously recovered context reused, older complete conversations not refreshed. Manager explicitly asks spatially separated packet overlap at same total charge and independent flux. This is not another amplitude-only sweep. Use exactly L30's local reciprocal O(2) wave law and polarization observable, but prepare two initially separated packets with a relative physical orientation. The main discriminator is whether fixed global Noether charge guarantees an observable local log-frequency and nonzero residue under spatial interference.
+
+### Exact dark-channel obstruction and a weak-field coefficient prediction
+
+Use normalized positive complex Klein-Gordon field psi_tt-psi_xx+psi+g |psi|² psi=0, g>=0. Energy and SO(2) charge as L30: E=int[(|psi_t|²+|psi_x|²+|psi|²)/2+g|psi|⁴/4]dx and Q=int Im(conj psi psi_t)dx. They are separately conserved; currents are -Re(conj psi_t psi_x), -Im(conj psi psi_x). This is internal physical rotation, not an electromagnetic gauge field. Start psi(0,x)=a[f(x+d)+exp(i chi)f(x-d)] with f even localized Gaussian, psi_t(0,x)=i b psi(0,x), b>0, a fixed by measured Q. Thus Q=b ||psi(0)||² exactly, independent of chi by construction, not a fitted Hamiltonian. At chi=pi both data odd in x. The local equation commutes with reflection and global sign, so uniqueness forces psi(t,-x)=-psi(t,x), and psi(t,0)=psi_t(t,0)=0 for every time of existence. Center detector sees neither a polarization axis nor a local phase frequency, despite strictly positive global charge and energy and outgoing flux elsewhere. This is exact in the continuum and on a reflection-symmetric periodic spatial lattice. The odd channel is a spatial symmetry, not a numerical cancellation or proof of global suppression. A finite aperture need not be dark.
+
+For the free wave (g=0), stationary phase at x=0 gives sqrt(t)psi(t,0) ~ A exp(it)+B exp(-it), with A=(1+b)e^(i pi/4) int psi0/(2 sqrt(2pi)), B=(1-b)e^(-i pi/4) int psi0/(2 sqrt(2pi)), under the Fourier convention hat f(k)=int exp(-ikx) f(x)dx. Thus q_ray=|A|²-|B|²=b|int psi0|²/(2pi). Let f=exp(-x²/(2w²)), overlap epsilon=exp(-d²/w²). Since int |f(x+d)+exp(i chi) f(x-d)|²=2 w sqrt(pi)(1+epsilon cos chi), int psi0=a w sqrt(2pi)(1+exp(i chi)), the exact linear limiting ratio is
+
+    q_ray/Q = (w/sqrt(pi)) (1+cos chi)/(1+epsilon cos chi).
+
+Therefore a fixed global charge places no lower bound on central local charge profile even in the free propagation limit. Nonlinear scattering generally changes the profile; this linear formula is a weak-field reference, not an asserted nonlinear identity. L30's leading normal form gives central ellipse precession slope -g q_ray/4 only once a regular limiting local profile is reached; the observable tensor is proportional to AB. At chi=pi both vanish exactly by parity even in the nonlinear model. Near cancellation, finite-time phase estimates can be unstable and wrong in sign even though tensor and quadrature agree; do not force the leading formula onto finite-time data.
+
+### Executed experiment design
+
+Periodic local lattice, spacing dx=.2, length 1100, split exact linear unit mass oscillator and symmetric gradient/quartic kicks, dt=2pi/128, t_end=140pi. Refinement dx=.1,dt=2pi/256. Extended cases t_end=320pi, length 2400. Each box larger than the continuum causal propagation window from initially central packets (Gaussian tails and lattice tails not compact). f width w=4,d=10, b=.45, Q=.25, g=1; phases 0,pi/2,2.7,pi, random-shaped initial profiles with phase 1.1 and seed 20261202, linear control g=0. Energy not constrained to be exactly identical, but independently measured; near-separated nonlinear cases vary little in initial energy. Center tensor cycle average t psi²/2 from 16 samples per carrier cycle; direct A B diagnostic from quadratures as L30; do not unwrap phase if detector is dark. Region w(x)=exp[-(x/12)²], energy and charge weighted balance with discrete bond fluxes. Main outputs independently measured local q_ray estimate, tensor visibility, total charge/energy defects, local flux and finite-window log regression. Short window t>=250, extended t>=700.
+
+`OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_packet_overlap.py` final exit 0. The initial seven-case run exited 1 on the predeclared monotonic measured phase-slope assertion: near destructive case had positive slope +.13218 despite negative predicted -.01733, quadrature confirmed it. Do not count that assertion as passed. The subsequent experiment retained all values, separated asymptotic hypothesis from local coefficient/visibility, and ran longer without changing parameters. Results:
+
+| model | tensor phase slope | leading local prediction | tensor visibility | initial E |
+|---|---:|---:|---:|---:|
+| coherent | -.18085406 | -.21440277 | .32277410 | .34633077 |
+| quadrature | -.03283714 | -.14754064 | .17524428 | .34655346 |
+| near destructive | +.13217721 | -.01732703 | .03062978 | .34675560 |
+| exact odd | undefined | 3.57e-30 (roundoff) | 2.59e-30 | .34677709 |
+| linear coherent | +.00015744 | 0 | .49201584 | .34249642 |
+| random profiles | -.13020331 | -.18465638 | .25382916 | .34568627 |
+| refined coherent | -.18085003 | -.21439843 | .32277497 | .34633291 |
+| extended coherent | -.19041854 | -.20436623 | .29142451 | .34633077 |
+| extended near destructive | +.06867598 | -.01906440 | .04241427 | .34675560 |
+
+All Q=.25, max relative charge drift 1.08e-12; max relative energy drift 2.709e-5, refined coherent 6.695e-6. Max integrated regional energy and charge residual (normalized respectively by E,Q) 6.15e-5,8.36e-6. Exact odd case central displacement peak 4.02e-16, despite nonzero regional peak energy flux .00191115 and charge flux .00119620. Coherent peak flux .00088925 and charge flux .00041562. Center local coefficient and visibility are strongly reduced for destructive preparation, while regional flux is not suppressed. Coherent refinement changes slope 4.04e-6. Extended coherent measured slope approaches its leading profile estimate; near destructive measured slope remains opposite in sign even after extension, so asymptotic precession prediction is not numerically confirmed there. Finite time is not long enough to identify that coefficient from phase fitting. Near-destructive long-window visibility .04241 < .29142/4; local charge-based estimates differ by a factor 10.72 at the same total Q. Exact parity zero independent of all fitting. No claim of a general asymptotic nonlinear monotonicity theorem or inference from finite numerics.
+
+Physical test: two separated elliptical source packets in the L30 calibrated guide, same independently measured total angular momentum and nearly identical energy, vary relative physical axis orientation (chi), measure central tensor, local angular momentum density, outgoing energy and charge on either side, and off-center reference detectors. A point detector exactly at symmetry center must vanish for an odd preparation even with nonzero global Q; finite symmetric aperture averaging displacement may vanish while averaging quadratic energy does not. Small asymmetry and finite aperture require a separate bound. Measurement of unchanged visible central phase and amplitude for an exactly odd field would falsify this model or detector interpretation. No laboratory or CI claim, no prime-specific prediction. **CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING** for exact parity exclusion, linear reference ratio and executed fixed-charge visibility controls; nonlinear near-cancellation asymptotic slope remains unresolved. This excludes global charge as a sufficient guarantee of local spectral residue; does not falsify all RH-as-physics mechanisms. No routine notification.
+
+**RESUME HERE:** do not keep adjusting the fit until the wrong-sign transient matches. The exact parity result already resolves the manager's fixed-charge visibility question; preserve the failed slope hypothesis. Pursue only a distinct, independently derived route to global spectral visibility or quantization of a local scattering profile, as directed by manager. The local arithmetic bridge remains open.
+
+### Reproduction (executed locally)
+
+```python
+#!/usr/bin/env python3
+"""Separated coherent packets, matched SO(2) charge, local polarization readout."""
+import numpy as np
+from scipy.integrate import cumulative_trapezoid
+
+def run(name,chi,g=1.,dx=.2,steps=128,d=10.,random=False,cycles=70,box=1100.,late=250):
+    N=round(box/dx); x=(np.arange(N)-N//2)*dx; j=N//2
+    dt=2*np.pi/steps; c=np.cos(dt); s=np.sin(dt); b=.45; Q0=.25
+    left=np.exp(-(x+d)**2/32); right=np.exp(-(x-d)**2/32)
+    if random:
+        rng=np.random.default_rng(20261202)
+        left*=1+sum(rng.uniform(-.1,.1)*np.cos(k*(x+d)/5) for k in range(1,4))
+        right*=1+sum(rng.uniform(-.1,.1)*np.cos(k*(x-d)/5) for k in range(1,4))
+    u=left+np.exp(1j*chi)*right; u*=np.sqrt(Q0/(b*dx*np.sum(abs(u)**2))); p=1j*b*u
+    w=np.exp(-(x/12)**2); dw=np.roll(w,-1)-w; wb=(w+np.roll(w,-1))/2
+    def acc(u): return (np.roll(u,1)+np.roll(u,-1)-2*u)/dx**2-g*abs(u)**2*u
+    def obs(t):
+        du=np.roll(u,-1)-u; on=(abs(p)**2+abs(u)**2)/2+g*abs(u)**4/4
+        bo=abs(du)**2/(2*dx**2); q=np.imag(np.conj(u)*p)
+        flow=-np.sum(dw*np.real(np.conj((p+np.roll(p,-1))/2)*du))/dx
+        qflow=-np.sum(dw*np.imag(np.conj(u)*np.roll(u,-1)))/dx
+        V=np.sqrt(t)*u[j]; Vt=np.sqrt(t)*p[j]+u[j]/(2*np.sqrt(t)) if t else 0
+        A=(V-1j*Vt)/2; B=(V+1j*Vt)/2
+        return [t,dx*np.sum(on+bo),dx*np.sum(w*on+wb*bo),flow,dx*np.sum(q),dx*np.sum(w*q),qflow,A*B,abs(A)**2-abs(B)**2,t*u[j]**2,abs(u[j])]
+    rows=[obs(0.)]
+    for n in range(1,steps*cycles+1):
+        p+=dt/2*acc(u); u,p=c*u+s*p,c*p-s*u; p+=dt/2*acc(u)
+        if n%(steps//16)==0: rows.append(obs(n*dt))
+    R=np.array(rows); t=R[:,0].real; E=R[:,1].real; Q=R[:,4].real
+    i=np.arange(16,len(t),16); tt=t[i]; cut=tt>=late
+    tensor=np.array([np.mean(R[k-15:k+1,9])/2 for k in i]); vis=np.mean(abs(tensor[cut]))
+    pred=-g*np.mean(R[i,8].real[cut])/4
+    slope=np.nan; qslope=np.nan
+    if vis>1e-6 and np.min(abs(tensor[cut]))>1e-7:
+        slope=np.polyfit(np.log(tt[cut]),np.unwrap(np.angle(tensor))[cut]/2,1)[0]
+        qslope=np.polyfit(np.log(tt[cut]),np.unwrap(np.angle(R[i,7]))[cut]/2,1)[0]
+        assert abs(slope-qslope)<.03
+    ed=max(abs(E/E[0]-1)); qd=max(abs(Q-Q0))/Q0
+    ec=max(abs(R[:,2].real-R[0,2].real-np.r_[0,cumulative_trapezoid(R[:,3].real,t)]))/E[0]
+    qc=max(abs(R[:,5].real-R[0,5].real-np.r_[0,cumulative_trapezoid(R[:,6].real,t)]))/Q0
+    print(name,'chi',chi,'slope',slope,'quad',qslope,'pred',pred,'visibility',vis,'Q',Q[0],'E',E[0],
+          'localQlate',R[-1,5].real,'peak energy/charge flux',max(abs(R[:,3])),max(abs(R[:,6])),
+          'central peak',max(R[:,10].real),'drift',ed,qd,'continuity',ec,qc,flush=True)
+    assert ed<.002 and qd<1e-9 and max(ec,qc)<.002
+    return slope,pred,vis,max(R[:,10].real)
+
+if __name__=='__main__':
+    a=run('coherent',0.)
+    b=run('quadrature',np.pi/2)
+    c=run('near destructive',2.7)
+    d=run('odd dark',np.pi)
+    e=run('linear coherent',0.,g=0.)
+    f=run('random profile',1.1,random=True)
+    h=run('refined coherent',0.,dx=.1,steps=256)
+    assert abs(a[0]-h[0])<.005
+    # Finite-time phase slope near cancellation is not asymptotic: test
+    # the measured local charge coefficient and visibility independently.
+    assert abs(a[1])>abs(b[1])>abs(c[1]) and a[2]>b[2]>c[2]
+    assert d[3]<1e-10 and np.isnan(d[0])
+    assert abs(e[0])<.03
+    aa=run('long coherent',0.,cycles=160,box=2400.,late=700)
+    cc=run('long near destructive',2.7,cycles=160,box=2400.,late=700)
+    assert abs(aa[1])>4*abs(cc[1]) and aa[2]>4*cc[2]
+```
