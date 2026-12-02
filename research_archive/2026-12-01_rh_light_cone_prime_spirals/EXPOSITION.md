@@ -1863,3 +1863,128 @@ print('all assertions passed')
 Physical discriminator: compare periodic scalar wave analogues with the same independent c, layer thickness histogram and first-two-layer force/measurement patch, but permuted remaining layers. Measure small-q longitudinal and transverse phase speeds, then Bloch-resolved patch response at k=1.2 and integrated oscillator weights below independently calibrated angular rate 12 c/L. Both directional speeds are protected under permutations in the long-wave limit; higher resonances and weights are not. Change h contrast and independently compare the harmonic/arithmetic mean formula. Three-dimensional shear polarization, plate bending, interface boundary conditions and damping need experimental calibration; no true material has been tested. A simple scalar continuum is not a complete microscopic theory. This is a generic geometric countercontrol, not a claim of a novel homogenization theorem.
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for positive scalar wave model, common-geometry energy and directional dispersion, with numerical patch response. Retire common kinetic/elastic thickness as sufficient arithmetic generator: even exact causal speed and histogram-invariant long-wave threshold fail to select higher-band frequencies or local residues. No notification; no decisive general falsification. RESUME HERE: do not refine thickness sweeps. If justified, look for independent dynamical symmetry imposing an actual *weighted* mode selection rule beyond low-band speed, with physical port and matched symmetry-breaking controls; coordinate with P-M16 and other lanes first. Previous evidence preserved; no board, schedule, protected file or CI edits.
+
+
+## X23 — 2026-12-02 UTC: phase-referenced two-quadrature readout and independent stored-energy control
+
+Synthesis lane; BOARD P-M17 explicitly requests phase detection versus intensity with a conservative scalar system, no modular-matrix duplication. Read AGENTS, CONTINUITY_PROTOCOL, current BOARD, EXPOSITION X22, LOG_TIME, SPIRAL_INTERACTIONS, CRITICAL_THRESHOLD. Existing P-M17 slab equivalence concerns local modular power and common phase; X22 common geometry protects speed, not weights. This test uses a different physical topology: a lossless single-bus side-coupled ring with no modular construction. Known optics background: Heebner et al., JOSA B 21 (2004), https://www.hajim.rochester.edu/optics/sites/boyd/assets/pdf/publications/Heebner_JOSAB_04.pdf ; Schwelb, DOI 10.1109/JLT.2004.827666. No literature novelty claimed. Other archive/transcripts not exhaustively searched.
+
+Hypothesis: phase-sensitive measurement plus independently calibrated local energy storage can distinguish all-pass resonances from pure propagation even when port intensity is exactly identical. This is a discrimination protocol for the physics-first investigation, not arithmetic generation.
+
+Use scalar traveling-wave envelopes x (input), y (output), a (return), b (launched ring wave), with |x|² in watts. Lossless directional coupler [y,b]^T=[[r,t_c],[-t_c,r]][x,a]^T, t_c=sqrt(1-r²), 0<=r<1. Counterpropagating time-reversed sector has transpose coupler; ignore backscatter, no claim of unidirectional fundamental physics. Ring round-trip time tau=L/v with physical length L, speed v. For exp(i omega t) convention, a=z b with z=exp(-i omega tau); H=y/x=(r-z)/(1-rz). |H|=1 for every real omega. Causality: b(t)=-t_c x(t)+r b(t-tau); ring storage U(t)=integral_{t-tau}^t |b(s)|² ds, so Udot=|x|²-|y|² exactly by coupler orthogonality. Positive U and finite propagation delay; ideal instantaneous coupler and dispersionless envelope only within band. At steady state U/P_in=tau(1-r²)/(1+r²-2r cos(omega tau))=-d arg H/d omega, a time in seconds. This is independently measurable with calibrated weak noninvasive ring probe and input power, not inferred from transmission phase alone. A pure matched line of time tau has flat group delay tau and the same unit through power. Mean ring delay over free spectral range equals tau by geometric series (Poisson kernel), resonant peak tau(1+r)/(1-r), antiresonant tau(1-r)/(1+r). No prime or golden parameter.
+
+Two balanced reference interferometers: normalized differences D0=Re H, D90=Im H from intensities proportional to |H +/- exp(i theta)|²/4, theta=0,pi/2. Independently calibrate reference phase and delay using bypass, then phase increment arg(conj(H_minus)*H_plus) measures differential group delay with sign convention above. With a non-resolved uniform angular-frequency bin of full width B and mutually incoherent frequencies, difference returns complex average H_bar; visibility |H_bar| can be less than 1 even though through power is identically 1. Finite difference phase delay of H_bar need not equal mean stored energy or true monochromatic group delay. Shot-noise model conditions on N detected photons per quadrature per endpoint (binomial, balanced ports, ideal coherent illumination, no detector noise); variance Dtheta=(1-Dtheta²)/N. Quadrature counts independent; frequency endpoints independent. Phase wrapping avoided for selected small step and measured narrow bin. A shared reference delay error adds a constant to inferred group delay, so compare measured local U/P and resonance-minus-antiresonance differences; an arbitrary frequency-dependent reference phase cannot be removed without calibration. No claim this identifies the common modular phase uniquely.
+
+Executed deterministic JavaScript below in tool runtime, no laboratory data or CI execution. 37 parameter sets (baseline four, nine power-law ring lengths, 24 seeded random controls), 5957 frequency points; exact energy recurrence tested for 2048 bins per parameter set. Time recurrence applies unit pulse energy in one tau-wide time bin with piecewise constant input. Frequency finite difference relative derivative error, max flux deviation and cumulative energy balance reported below. r=.8, tau=1 gives peak 9, trough 1/9, mean 1, compared with straight delay 1. At center omega=0, averaged visibility and inferred delay strongly depend on bin width; 200 independent simulated shot records for each N, fixed full bin .02 and endpoint offset .02, compare against deterministic finite-bin reference (not ideal peak). Count 'wrong' means apparent delay below 5, a chosen separation threshold from the straight control, not a statistical p-value. This does not estimate false positives under real equipment or an uncertain reference. All asserted checks passed.
+
+Exact output:
+```json
+{
+  "sweep": {
+    "ns": 5957,
+    "flux": 7.227551890309769e-14,
+    "derr": 8.988233490825337e-10,
+    "pulse": 8.881784197001252e-16,
+    "tail": 6.15807066550934e-93
+  },
+  "finiteBins": [
+    {
+      "width": 0,
+      "visibility": 1,
+      "apparentDelay": 8.97611502034428
+    },
+    {
+      "width": 0.02,
+      "visibility": 0.9986516295492701,
+      "apparentDelay": 8.970223493455999
+    },
+    {
+      "width": 0.1,
+      "visibility": 0.967231740937495,
+      "apparentDelay": 8.836427652717036
+    },
+    {
+      "width": 0.3,
+      "visibility": 0.7588623102458292,
+      "apparentDelay": 8.137147631526846
+    },
+    {
+      "width": 0.8,
+      "visibility": 0.17806561163510923,
+      "apparentDelay": 11.67955418701615
+    },
+    {
+      "width": 2,
+      "visibility": 0.4084343360280717,
+      "apparentDelay": -0.9562803287295903
+    }
+  ],
+  "calibrated": {
+    "peak": 8.99999999999999,
+    "trough": 0.11111111111111106,
+    "straight": 1,
+    "mean": 0.9999999999999993
+  },
+  "shot": [
+    {
+      "N": 1000,
+      "n": 200,
+      "ref": 8.970223493455999,
+      "rmse": 1.1398702490195742,
+      "bias": -0.0189840071043992,
+      "wrong": 0
+    },
+    {
+      "N": 10000,
+      "n": 200,
+      "ref": 8.970223493455999,
+      "rmse": 0.3341402538107701,
+      "bias": 0.015194895047809753,
+      "wrong": 0
+    },
+    {
+      "N": 100000,
+      "n": 200,
+      "ref": 8.970223493455999,
+      "rmse": 0.11057306588050787,
+      "bias": -0.013890616176828826,
+      "wrong": 0
+    }
+  ]
+}
+```
+
+Exact executable reproduction (Node.js or ordinary JS runtime):
+```javascript
+function experiment(){
+let seed=20261202;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+.5)/4294967296}
+function check(x,msg){if(!x)throw Error(msg)}
+function H(r,t,w){const c=Math.cos(w*t),s=Math.sin(w*t),d=1+r*r-2*r*c;return [(2*r-(1+r*r)*c)/d,(1-r*r)*s/d]}
+function G(r,t,w){return t*(1-r*r)/(1+r*r-2*r*Math.cos(w*t))}
+function delay(a,b,d){return -Math.atan2(a[0]*b[1]-a[1]*b[0],a[0]*b[0]+a[1]*b[1])/(2*d)}
+function avg(r,t,w,width,n=512){let a=0,b=0;for(let j=0;j<n;j++){const v=H(r,t,w+width*((j+.5)/n-.5));a+=v[0];b+=v[1]}return [a/n,b/n]}
+const results={};let flux=0,derr=0,pulse=0,tail=0,ns=0;
+for(const [r,t] of [[0,1],[.4,1],[.8,1],[.95,1],...[.5,1,2].flatMap(p=>[1.2,2,3].map(x=>[.8,x**p])),...Array.from({length:24},()=>[.1+.85*rand(),.3+2.7*rand()])]){
+for(let j=0;j<=160;j++){const w=j*2*Math.PI/(160*t),v=H(r,t,w);flux=Math.max(flux,Math.abs(v[0]**2+v[1]**2-1));let d=1e-6/t;derr=Math.max(derr,Math.abs(delay(H(r,t,w-d),H(r,t,w+d),d)/G(r,t,w)-1));ns++}
+let a=0,E=0;for(let j=0;j<2048;j++){let x=j===0?1:0,y=r*x+Math.sqrt(1-r*r)*a,b=-Math.sqrt(1-r*r)*x+r*a;E+=y*y;pulse=Math.max(pulse,Math.abs(E+b*b-1));a=b}tail=Math.max(tail,a*a)
+}
+check(flux<1e-12&&derr<1e-7&&pulse<1e-12,"conservation or delay");
+results.sweep={ns,flux,derr,pulse,tail};
+const r=.8,t=1,w=0,delta=.02;
+results.finiteBins=[0,.02,.1,.3,.8,2].map(width=>{let z=avg(r,t,w,width);let a=avg(r,t,w-delta,width),b=avg(r,t,w+delta,width);return {width,visibility:Math.hypot(...z),apparentDelay:delay(a,b,delta)}});
+results.calibrated={peak:G(r,t,0),trough:G(r,t,Math.PI),straight:1,mean:0};
+for(let j=0;j<4096;j++)results.calibrated.mean+=G(r,t,2*Math.PI*(j+.5)/4096)/4096;
+check(Math.abs(results.calibrated.mean-1)<1e-12,"mean");
+function sample(v,N){let k=0;for(let j=0;j<N;j++)if(rand()<(1+v)/2)k++;return 2*k/N-1}
+results.shot=[];
+for(const N of [1000,10000,100000]){let ss=0,bs=0,wrong=0,n=200;const va=avg(r,t,-delta,.02),vb=avg(r,t,delta,.02),ref=delay(va,vb,delta);
+for(let j=0;j<n;j++){let est=delay(va.map(v=>sample(v,N)),vb.map(v=>sample(v,N)),delta);ss+=(est-ref)**2;bs+=est-ref;if(est<5)wrong++}
+results.shot.push({N,n,ref,rmse:Math.sqrt(ss/n),bias:bs/n,wrong})}
+return results;
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Physical discriminator: independently measure ring circumference, group velocity, coupler amplitude r, and calibrate phase reference. Compare a bypass line of equal transit time. Through powers agree ideally, while frequency-resolved delay and circulating stored energy agree with one another and show peak-to-trough contrast ((1+r)/(1-r))². Degrade spectral resolution on purpose and compare the two phase quadratures with predicted bin averages, not monochromatic delays; local stored energy is a separate observable. Actual tap loading, absorption, backscatter, thermal drift and coupler dispersion invalidate ideal equalities unless calibrated. This establishes a generic physical confounder and a useful control, not a novel fundamental result or decisive falsification of RH-as-physics.
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped ideal ring conservation and readout calculations. P-M17 common phase inference should require both calibrated phase reference and independently measured local energy/dwell observable when possible. Identical intensity does not imply identical causal dynamics; phase alone can also be generic. Retire ring as arithmetic generator. No user notification. RESUME HERE: coordinate with board; test a physically different phase constraint that survives local geometry variation, with finite resolution and independent physical observable, not another ring sweep. Preserve all prior results, no edits to board, schedules, CI or protected files.
