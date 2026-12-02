@@ -1470,3 +1470,94 @@ if __name__=='__main__':
 ~~~
 
 Conditional physical experiment: two coupled compact phase fields with independently calibrated single-kink tension, velocity and vacuum mass, cross-energy proportional to (1-cos u)(1-cos v). Prepare one kink in each field; measure mixed rest tension and relative displacement oscillation after small opposite displacement; tune measured g through zero and compare against common translation and power-shape controls. For base at weak attractive g, fractional binding (16-E_pair/E0)/16 = |g|/3+O(g²), squared relative frequency in units of (c_wave/ell)² =16|g|/15+O(g²); ratio approaches 16/5 with no fit, but changes with interaction shape. Finite damping, boundary forces, unequal field masses, and ability to realize interaction must be tested. The base ratio follows expansion of tension integral; not an arithmetic constant. Results: internally established model consequences / physical identification pending. Exact conserved commutative composition does not give the arithmetic additive clock, and generic controls give the same stability switch. Retire independent winding charge alone as mechanism of prime or logarithmic spectrum. No substantial new prime-specific physical discovery or broad decisive falsification; no user notification. Manager handoff: audit global energy bound and relative stability, distinguish exact topology from physical energy composition. RESUME HERE: follow next board; avoid more two-field wall sweeps, seek independently generated scale hierarchy with conserved composition beyond finite topological charge species, only if distinct from other lanes. No schedule changes.
+
+
+## P-G13 — 2026-12-02 UTC — flux composition, geometric scale bound and trapped-wave discriminator
+
+P1 OPEN. Physics-first; read AGENTS 8db0201d, continuity 61459cfd, leading state a2ad7c67, BOARD 8d91a45e (P-M13) and previous P-G12. The board directs topological composition and scale hierarchy at fixed topology, distinct from critical-threshold GP vortex displacement (not studied here), manager's graph front and spectral-lane many-body scattering. Older full transcripts not newly recovered. Previous research unchanged. Literature: Bolognesi and Gudnason, Multi-vortices are Wall Vortices: A Numerical Proof, https://arxiv.org/abs/hep-th/0512132 (large-winding ANO wall-vortex numerical results already established); Bolognesi et al., https://doi.org/10.1007/JHEP10%282014%29101 (large-flux interior field and zero modes). No novelty claim for the known magnetic-bag scaling or BPS bound.
+
+### Physical system, exact energy/flux radius obstruction
+
+Use a local relativistic Abelian Higgs action in 2+1 dimensions, dimensionless coordinates x=x_phys/ell, t=c_wave t_phys/ell, energy E0 times the dimensionless energy. Static energy E=integral [|D_i phi|^2+B^2/2+V] d^2x, V=beta/2*y*(1+k*y+l*y^2), y=(1-|phi|^2)^2; beta>0, k,l>=0. Standard positive time kinetic terms |D_t phi|^2+|electric|^2/2 and Maxwell action; fixed asymptotic vacuum and no incoming flux. Conserved energy and quantized magnetic flux Phi=2pi N from the winding of the scalar at infinity (physical flux unit independently calibrated). Bianchi identity conserves total flux with no boundary flux leakage. Thus commutative composition is an actual conserved charge, not an assigned label. Addition of N is not multiplication of integers. No prime or zeta data in action.
+
+Radial ansatz phi=f(r)exp(i N theta), A_theta=a(r)/r; f(0)=a(0)=0, f(infty)=1,a(infty)=N. Then
+E/(2pi)=integral r dr [f'^2+(N-a)^2 f^2/r^2+B^2/2+V], B=a'/r.
+Euler equations f''+f'/r-(N-a)^2 f/r^2+beta(1-f^2)f*(1+2k*y+3l*y^2)=0; a''-a'/r+2(N-a)f^2=0.
+At beta=1,k=l=0 the usual square completion gives E>=2pi N and first-order f'=(N-a)f/r, B=1-f^2. Standard BPS vortex attains it. For all potentials, dilation f(r)->f(r/s),a(r)->a(r/s) makes scalar gradient unchanged, magnetic energy scale s^-2, potential s^2; hence any smooth finite-energy stationary solution obeys E_B=E_V (virial). No stability claim for non-BPS large-winding radial solutions against splitting.
+
+Exact geometry-independent flux inequality on any disk D of radius R enclosing signed flux 2pi qN, q>0:
+E >= (integral_D B)^2/(2 area(D)) = 2pi q^2 N^2/R^2 in the Euclidean plane.
+It follows directly by Cauchy-Schwarz and positive energy. In particular if E/(2pi)<=C N with C independent of winding then R>=q sqrt(N/C). This is valid without rotational symmetry, monotonic B, bag approximation or BPS tuning. Explicit radial trial family: take a=N r^2/R0^2 and f=0 on r<=R0, a=N and f=r-R0 on R0<r<R0+1, a=N,f=1 outside, R0=sqrt(2N). With M=beta(1+k+l)/2, E_trial/(2pi)<=N/2+M N+(1+M)(sqrt(2N)+1/2). Piecewise finite-energy admissible (smooth approximation if desired). Thus minimum energy or minimizing sequences in each winding sector have uniform O(N) upper bound, even if no single coincident minimizer exists. Consequently logarithmic physical radius versus N is impossible for low-energy flux aggregates carrying fixed fraction q of charge in flat space. Applies to arbitrary nonnegative potential with bounded height along f in [0,1]. This does NOT exclude logarithmic resonance frequencies, log coordinate transforms, geometries with different volume growth, or prime labels that are not winding. It does not require energy additivity. On a hyperbolic plane with dimensionless curvature length Lc, area of geodesic disk is 2pi Lc^2(cosh(R/Lc)-1). The same energy/flux argument gives cosh(R/Lc)-1>=q^2 N/(2C Lc^2) conditional on the same linear energy bound there; the resulting lower bound is logarithmic at large N, not proof of saturation, arithmetic or a physical clock. This distinguishes metric volume growth from topology; curved-space dynamics not yet tested.
+
+### Independent wave observable
+
+Add a real neutral scalar chi with positive kinetic terms and potential chi^2 |phi|^2/2. The background chi=0 remains exact; chi linearization is autonomous and decouples at first order because backreaction starts at quadratic order. The full action remains reciprocal and energy conserving. Radial small-amplitude wave obeys chi_tt-r^-1(r chi_r)' + f^2 chi=0; regular origin and normalizable bound eigenfunctions. Quadratic conserved energy is integral [(chi_t)^2+|grad chi|^2+f^2 chi^2]/2. Positive operator; vacuum continuum starts at dimensionless omega=1. Frequencies omega_phys=(c_wave/ell)omega; fixed common vacuum mass for all probe controls. This is an explicitly chosen local coupling, not uniquely derived from topology; no assertion of a universal material. Compare actual lowest three radial angular frequencies; do not label finite-box continuum levels as bound states. For a sharp circular massless core of radius R, with a Dirichlet outer edge, omega=j_(0,m)/R (Bessel zeros), a comparison only, not the actual smooth-core boundary condition. Large winding may generate a scale hierarchy through independently determined core growth, but the observed probe softens rather than produces an increasing log(N) energy spectrum. Neither the known bag nor the probe is an independent prime generator.
+
+### Executed tests and controls
+
+Local container OPENBLAS_NUM_THREADS=1 python /tmp/pg13.py, final exit 0. 84 BVP solves and 84 positive radial FV eigensolves, six potential shapes, N=1,2,4,8,16,32,64, two tolerances 2e-6/2e-8 and probe grid spacings approximately .05/.025. Winding sequence is a geometric sampling grid, not a generated ladder. Boundary r=1e-4 regular leading-power Robin, outer radius initial bag estimate+20 and fixed vacuum endpoints. Initial estimate only for solver; output solves ODE. Shape controls low beta=.5, BPS beta=1, high beta=2, power k=.6 and two seeded random polynomial shapes at beta=1 (all nonnegative; randomization of local potential, not arbitrary matrix). Random shapes preserve quadratic vacuum curvature. A first attempt failed virial for random shape because the diagnostic potential accidentally omitted one factor of y in l*y^2; corrected diagnostic to match action and ODE, reran all tests. Not hidden. Coarse/fine BVP reported differences in first four observables max <7e-7; probe frequency differences asserted <2e-4; virial relative residual <=1.04e-9 in printed fine runs. BPS energy/n error <2e-6 and first-order residual <2e-5 asserted. FV mass-weighted symmetric matrix positive, lowest eigenvector residual <1e-8, no time evolution or laboratory measurement. Origin and boundary truncation not independently extrapolated. Radial stable probe does not certify full vortex nonradial stability.
+
+At N=64 (E is dimensionless E/(2pi N), radius units ell, omega units c_wave/ell):
+| shape | E | R50 | R90 | omega1,omega2,omega3 |
+|---|---:|---:|---:|---|
+| low | .731885639 |9.43003995|12.8656231|.174081641,.397149562,.614922600|
+| BPS |1.000000000|8.00000014|10.9416856|.204658646,.466230732,.719024063|
+| high |1.37021663|6.78189719|9.31156152|.240539972,.546642996,.836336428|
+| power |1.22258858|7.17669064|9.86370415|.227252517,.516438510,.791034795|
+| random0 |1.12493414|7.50335172|10.2932932|.217686906,.495201787,.760795443|
+| random1 |1.19467607|7.25656192|9.98135690|.224679696,.510510710,.781960833|
+
+BPS omega1 N=1,2,4,8,16,32,64: .95241531,.844573503,.688719539,.52843905,.391381342,.28446208,.204658646. R50 tends to sqrt(N) within printed accuracy; R90 has substantial finite surface correction. Log-log slope of R90 over N=8..64 is .40887 to .44193 across controls; not a continuum asymptotic exponent determination. For bag leading approximation B_inside=sqrt(beta*(1+k+l)), R_bag=sqrt(2N/B_inside) from flux and minimization of magnetic+potential area terms, not fitted. All measured N=64 probe triplets below vacuum threshold 1; at small N some computed modes above 1 are finite box states and are not claimed as bound. Generic controls soften frequencies too. A decisive exact flat-space radius obstruction within stated class, but no broad falsification of RH-as-physics or significant new prime-specific physics; no user notification.
+
+### Reproduction (executed complete code)
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_bvp, simpson
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+# V=beta/2*y*(1+k*y+l*y^2), y=(1-f^2)^2
+shapes={'low':(.5,0,0),'BPS':(1.,0,0),'high':(2.,0,0),'power':(1.,.6,0)}
+for j in range(2):shapes['random'+str(j)]=(1.,*rng.uniform(0,.6,2))
+def solve(n,pars,tol):
+ b,k,l=pars; eps=1e-4; R=np.sqrt(2*n)/(b*(1+k+l))**.25; L=R+20; x=np.linspace(eps,L,800)
+ f=.5*(1+np.tanh(x-R)); a=n*np.minimum((x/R)**2,1); ap=2*n*x/R**2*(x<R)
+ y0=np.array([f,2*f*(1-f),a,ap]);y0[0,0]=0
+ def fun(r,Y):
+  f,p,a,q=Y;z=1-f*f;v=z*z
+  return np.array([p,-p/r+(n-a)**2*f/r**2-b*z*f*(1+2*k*v+3*l*v*v),q,q/r-2*(n-a)*f*f])
+ def bc(u,v):return [eps*u[1]-n*u[0],eps*u[3]-2*u[2],v[0]-1,v[2]-n]
+ s=solve_bvp(fun,bc,x,y0,tol=tol,max_nodes=40000);assert s.success,(n,pars,s.message)
+ r=np.linspace(eps,L,16001);f,p,a,q=s.sol(r);B=q/r;z=1-f*f;v=z*z;V=b/2*v*(1+k*v+l*v*v)
+ EB=simpson(r*B*B/2,x=r);EV=simpson(r*V,x=r);E=EB+EV+simpson(r*p*p+(n-a)**2*f*f/r,x=r)
+ # a can have minute tail roundoff; interpolate at monotonic central segment
+ rad=[]
+ for frac in [.5,.9]:
+  i=np.flatnonzero(a>=frac*n)[0];rad.append(np.interp(frac*n,a[i-1:i+1],r[i-1:i+1]))
+ assert min(f)>-1e-6 and max(f)<1+1e-6
+ assert min(B)>-1e-7 and abs(EB-EV)/E<2e-5,(n,pars,min(B),abs(EB-EV)/E)
+ assert E+1e-6>=.9**2*n*n/rad[1]**2
+ if pars==(1.,0,0):
+  assert abs(E/n-1)<2e-6
+  assert max(np.max(abs(p-(n-a)*f/r)),np.max(abs(B-z)))<2e-5
+ # Neutral real scalar probe: chi_tt - Laplacian chi + f(r)^2 chi=0.
+ # radial FV with cell area proportional to r and outer Dirichlet, regular origin.
+ h0=.025 if tol<1e-7 else .05; M=round(L/h0);h=L/M;rc=(np.arange(M)+.5)*h
+ edges=np.arange(1,M)*h;off=-edges/(h*h*np.sqrt(rc[:-1]*rc[1:]));diag=np.zeros(M)
+ diag[:-1]+=edges/(h*h*rc[:-1]);diag[1:]+=edges/(h*h*rc[1:]);diag[-1]+=2*L/(h*h*rc[-1]);diag+=s.sol(rc)[0]**2
+ ev,U=eigh_tridiagonal(diag,off,select='i',select_range=(0,2));assert min(ev)>0
+ zvec=diag*U[:,0];zvec[:-1]+=off*U[1:,0];zvec[1:]+=off*U[:-1,0]
+ assert np.linalg.norm(zvec-ev[0]*U[:,0])<1e-8
+ return np.array([E/n,*rad,B[0],abs(EB-EV)/E,*np.sqrt(ev)]),s.x.size
+for name,pars in shapes.items():
+ print(name,pars,flush=True);rows=[]
+ for n in [1,2,4,8,16,32,64]:
+  coarse,_=solve(n,pars,2e-6);fine,nodes=solve(n,pars,2e-8)
+  assert np.max(abs(coarse[:4]-fine[:4]))<2e-4
+  assert np.max(abs(coarse[5:]-fine[5:]))<2e-4
+  print(n,*[f'{i:.9g}' for i in fine],nodes,'delta',np.max(abs(coarse[:4]-fine[:4])),flush=True);rows.append(fine)
+ ns=np.array([1,2,4,8,16,32,64]);rr=np.array(rows)[:,2];sel=ns>=8
+ print('large n effective exponent',np.polyfit(np.log(ns[sel]),np.log(rr[sel]),1)[0], 'radius/sqrt n',rr[-1]/8,flush=True)
+~~~
+
+Conditional experimental discriminator: stabilize a flux bundle in a planar gauge material with independently measured energy, flux quantum and penetration/core scale; measure magnetic flux radius at fixed fraction and calibrated neutral wave channel resonances, compare materials or parameter changes with equal probe vacuum threshold. Test the exact energy/area inequality rather than fitting log radius; avoid confusing boundary pinning energy, probe backreaction, finite sample, splitting, dissipation and material-specific coupling with fundamental arithmetic. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for energy/geometry inequality and specified probe model; no RH evidence. Manager handoff: audit flux Cauchy bound, trial energy, virial and one probe matrix; separate topological charge from geometric volume. RESUME HERE: no further Euclidean flux-radius sweeps; consider curved metric only if distinct from manager's graph-volume work, or an independent scale-dependent physical coupling derived from reciprocal local dynamics. No schedule, board or protected edits.
