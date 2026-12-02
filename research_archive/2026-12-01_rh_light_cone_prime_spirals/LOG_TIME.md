@@ -3277,3 +3277,108 @@ if __name__=='__main__':
     assert abs(a[0]-f[0])<.01
     assert abs(c[0])<.08 and abs(d[0])<.08 and a[0]>1.35*b[0]
 ```
+
+
+## L30. Reciprocal polarization generates a carrier-free logarithmic rotation, but conserved charge does not fix its frequency
+
+Handoff BOARD P-M21 blob 753a93f9cc893eb4eaebf903f7f386ee2b269f04; LOG_TIME L29 blob 01743efc287431d240239949d504ac36272aa140 / commit f6e50bb8f53ffcd15c413b587106678df3d6d16d. AGENTS, current board and log reviewed; earlier full transcripts not freshly recovered. L28/L29 established scalar nonlinear residual phase and dimension-dependent marginality. Here test the L29 resume obligation, not repeat dimension sweeps: reciprocal two-component field, no externally subtracted carrier in primary observable, compare chirality and total-charge-matched spatial preparation. Literature anchor Masaki, Segata, Uriya, On asymptotic behavior of solutions to cubic nonlinear Klein–Gordon systems in one space dimension, Trans AMS Series B 9 (2022) 517–563, arXiv:2104.02285, equations (1.5)–(1.6), discussion citing Segata [22], https://www.ams.org/btran/2022-09-18/S2330-0000-2022-00116-3/S2330-0000-2022-00116-3.pdf . The known modified scattering behavior concerns the complex two-component field; no priority claim. The following derives a carrier-independent measured polarization and tests its protection by Noether charge.
+
+Take two real transverse displacement components, psi=u+iv, normalized wave speed and gap c=m=1, local positive energy density (|psi_t|²+|psi_x|²+|psi|²)/2+g|psi|⁴/4, g>=0. The reciprocal Euler law is psi_tt-psi_xx+psi+g|psi|² psi=0. Physical units before normalization: g frequency²/displacement²; both components have identical inertia and speed, no chemical potential. The energy current is -Re(conj psi_t psi_x). Global rotation psi->exp(i theta)psi yields exact internal angular momentum density q=Im(conj psi psi_t), current -Im(conj psi psi_x), with local continuity for each conserved quantity. This is global SO(2), not a local gauge symmetry; axes are actual physical polarization axes, calibrated against probe orientation. No prime or zeta labels enter.
+
+Inside the forward cone put tau=sqrt(t²-x²), eta=atanh(x/t), V=sqrt(tau)psi. Then exactly V_tau_tau+V+g|V|²V/tau+(V/4-V_eta_eta)/tau²=0. Resolve V=A exp(i tau)+B exp(-i tau) into opposite circular components, where A,B vary on slow time. The fundamental coefficients of |V|²V are (|A|²+2|B|²)A and (2|A|²+|B|²)B respectively. The leading resonant balance gives, in T=log(tau/tau0),
+
+    dA/dT = i g (|A|²+2|B|²)A/2,
+    dB/dT = -i g (2|A|²+|B|²)B/2.
+
+These ODEs conserve the two magnitudes. This is the leading normal form, not an independent proof of full PDE long-time asymptotics or control of omitted oscillatory/hyperbolic derivative terms. Unlike single-component phase, the local polarization ellipse orientation can be read from the symmetric second moment of two real displacements. Average V² over one carrier period, so the leading tensor is 2AB. Provided both components nonzero, its unoriented principal axis is theta=arg(AB)/2 mod pi. The fast carrier cancels by actual relative circular motion, not by fitting a time-dependent carrier. The derived leading orientation frequency is
+
+    d theta/dT = g (|B|²-|A|²)/4 = -g q_ray/4,
+
+where q_ray=|A|²-|B|² is the leading central rescaled density tau q (at the central ray x=0). Conjugation reverses handedness and hence orientation motion exactly, while preserving energy; real initial data remain real and show no precession. Pure circular state AB=0 has no ellipse axis; it is not a nonzero residual detector. For generic elliptic radiation q_ray is a local profile, not total integrated conserved Q. Global SO(2) does not quantize it. This predicts a physical angle change -g q_ray log(2)/4 on doubling late proper time and provides a direct falsifier, independent of external demodulation. It is a logarithmic precession, not stationary lab-time spectrum or proof of RH.
+
+### Executed coupled spatial-field experiment
+
+Local periodic finite-volume chain length 900, dx=.2, exact unit-gap oscillator substep and symmetric gradient/quartic kicks, dt=2pi/128, end 110pi<450. Refined dx=.1, dt=2pi/256. Gaussian initial psi=f real, psi_t=i b f, f=amp exp[-x²/(2 width²)], default width=4. Standard .28,b=.45,g=1; conjugate b=-.45; half amplitude; balanced b=0; g=0 linear control; independently seeded radial-in-x profile cosine modulation of displacement and velocity; matched total Q wider Gaussian width=8,amp=.28/sqrt(2). Same Q analytically since Q=b amp² width sqrt(pi); equal charge is verified numerically, not same energy. Gaussian tails and numerical lattice mean no literal continuum finite-speed assertion. Both total energy and total charge conserved by exact continuous lattice law; charge also exactly conserved by each split substep up to rounding. Local energy and charge in exp[-(x/20)²] region checked against discrete bond fluxes from local continuity. Observable sampled at 16 readings per unit carrier cycle; primary tensor half cycle mean of t psi² and independent diagnostic A B from (V∓i V_t)/2 at full carrier cycles. At x=0, tau=t. Phase slopes fitted on t>=180. Nonzero tensor amplitude verified in each late window, no arbitrary phase unwrapping of vanishing polarization.
+
+Final executed `OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_polarization_precession.py` exit 0; first seven-case run also exit 0 before adding charge-matched control. Results:
+
+| Preparation | orientation slope from tensor | slope from quadrature | charge-profile leading prediction | total Q |
+|---|---:|---:|---:|---:|
+| elliptic | -.10802165 | -.10796755 | -.11349400 | .25012869 |
+| conjugate | .10802165 | .10796755 | .11349400 | -.25012869 |
+| half amplitude | -.03038781 | -.02955736 | -.03293169 | .06253217 |
+| real | 0 | 0 | 0 | 0 |
+| linear | .00098550 | .00125127 | 0 | .25012869 |
+| seeded | -.10095902 | -.10050010 | -.10603344 | .21685212 |
+| refined | -.10801458 | -.10796089 | -.11348988 | .25012869 |
+| wider, same Q | -.18121188 | -.18160948 | -.20451958 | .25012869 |
+
+Baseline relative energy drift 3.77e-5, refined 9.42e-6; maximum across all cases 5.47e-5. Maximum total charge defect normalized by energy 5.99e-13. Maximum integrated local energy and charge continuity residuals normalized by initial energy 7.21e-5 and 3.40e-6. Baseline peak weighted region energy flux .00229076 and remaining region fraction .17020236. Wide same-Q control flux .00126548, remaining fraction .31703918. Wider packet has different asymptotic convergence bias (leading prediction discrepancy about .023); nevertheless measured phase differs reproducibly by about .0736 at equal Q, tensor/quadrature agreement, conserved Q and nonzero local flux. The finite numerical result does not establish its exact asymptotic coefficient. Amplitude reduction yields about 0.27 of the baseline rotation; chirality reversal exact in floating output; real state no rotation. Linear control residual .00125 finite-window dispersive bias. No CI or laboratory claim.
+
+Physical test: two transverse polarizations of a gapped, nearly isotropic elastic or field guide with independently measured quartic interaction, launch local elliptical displacement/velocity packet. Read slow principal axis of the local measured displacement covariance, not just a scalar phase. Reverse initial angular momentum, vary amplitude and spatial widths at fixed total angular momentum, measure local charge density and outgoing energy. If the residual magnitude were unchanged across matched-Q but profile-varied preparations, or conjugation did not reverse the direction, this Hamiltonian would be inadequate. A single-axis phase readout may miss rotation; circular limit loses orientation visibility. Finite aperture, loss, disorder, anisotropy and small-data regime are limitations. No inferred arithmetic frequency, no universal fundamental discovery. **CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING** for exact energy and charge laws, leading resonance algebra and scoped executed control. This is stronger than an external phase correction: physical orientation actually rotates logarithmically in the model, but there is no protected nonzero rotation frequency fixed by total charge.
+
+**RESUME HERE:** retain physical logarithmic rotation as an independently generated phenomenon, but retire ordinary global-charge protection as arithmetic selector. No more dimension, amplitude or ordinary charge sweeps. Next only if manager identifies a physically distinct mechanism that quantizes a *local scattering profile* (with measured residue) rather than integrated charge, or a genuinely independent route connecting physical orientation dynamics to the normalized explicit-formula spectral measure without inserting it. No claim of closure of project.
+
+### Reproduction (executed locally)
+
+```python
+#!/usr/bin/env python3
+"""Reciprocal O(2) KG wave: carrier-free ellipse orientation and conserved charge."""
+import numpy as np
+from scipy.integrate import cumulative_trapezoid
+
+def run(name,amp,b,g=1.,seeded=False,dx=.2,steps=128,width=4.):
+    N=round(900/dx); x=(np.arange(N)-N//2)*dx; k=N//2
+    dt=2*np.pi/steps; c=np.cos(dt); s=np.sin(dt)
+    f=amp*np.exp(-x*x/(2*width**2)); u=f.astype(complex); p=1j*b*f
+    if seeded:
+        rng=np.random.default_rng(20261202)
+        u*=1+sum(rng.uniform(-.12,.12)*np.cos(j*x/5) for j in range(1,5))
+        p*=1+sum(rng.uniform(-.12,.12)*np.cos(j*x/5) for j in range(1,5))
+    w=np.exp(-(x/20)**2); dw=np.roll(w,-1)-w; wb=(w+np.roll(w,-1))/2
+    def accel(u): return (np.roll(u,1)+np.roll(u,-1)-2*u)/dx**2-g*abs(u)**2*u
+    def obs(t):
+        du=np.roll(u,-1)-u; on=(abs(p)**2+abs(u)**2)/2+g*abs(u)**4/4
+        bo=abs(du)**2/(2*dx**2); q=np.imag(np.conj(u)*p)
+        flow=-np.sum(dw*np.real(np.conj((p+np.roll(p,-1))/2)*du)/dx)
+        qflow=-np.sum(dw*np.imag(np.conj(u)*np.roll(u,-1))/dx)
+        z=np.sqrt(t)*u[k]; zp=np.sqrt(t)*p[k]+u[k]/(2*np.sqrt(t)) if t else 0
+        A=(z-1j*zp)/2; B=(z+1j*zp)/2
+        return [t,dx*np.sum(on+bo),dx*np.sum(w*on+wb*bo),flow,dx*np.sum(q),dx*np.sum(w*q),qflow,A*B,abs(A)**2,abs(B)**2,t*u[k]**2]
+    rows=[obs(0.)]
+    for n in range(1,steps*55+1):
+        p+=dt/2*accel(u); u,p=c*u+s*p,c*p-s*u; p+=dt/2*accel(u)
+        if n%(steps//16)==0: rows.append(obs(n*dt))
+    R=np.array(rows); t=R[:,0].real; E=R[:,1].real; Q=R[:,4].real
+    i=np.arange(16,len(t),16); tt=t[i]; cut=tt>=180
+    orientation=np.unwrap(np.angle(R[i,7]))/2
+    slope=np.polyfit(np.log(tt[cut]),orientation[cut],1)[0]
+    pred=np.mean(g*(R[i,9].real-R[i,8].real)[cut]/4)
+    # Carrier-free physical cycle-average of the polarization tensor.
+    tensor=np.array([np.mean(R[j-15:j+1,10])/2 for j in i]); angle=np.unwrap(np.angle(tensor))/2
+    tensor_slope=np.polyfit(np.log(tt[cut]),angle[cut],1)[0]
+    assert np.min(abs(tensor[cut]))>.02
+    err=max(abs(E/E[0]-1)); qerr=max(abs(Q-Q[0]))/E[0]
+    ec=max(abs(R[:,2].real-R[0,2].real-np.r_[0,cumulative_trapezoid(R[:,3].real,t)]))/E[0]
+    qc=max(abs(R[:,5].real-R[0,5].real-np.r_[0,cumulative_trapezoid(R[:,6].real,t)]))/E[0]
+    print(name,'slope',slope,'tensor',tensor_slope,'pred',pred,'charge',Q[0],'energy',E[0],
+          'flux',max(abs(R[:,3])),'remaining',R[-1,2].real/R[0,2].real,'drifts',err,qerr,'continuity',ec,qc,flush=True)
+    assert err<.002 and qerr<1e-9 and max(ec,qc)<.003
+    assert abs(slope-tensor_slope)<.025
+    return slope,tensor_slope,pred
+
+if __name__=='__main__':
+    a=run('elliptic',.28,.45)
+    b=run('reversed chirality',.28,-.45)
+    c=run('half amplitude',.14,.45)
+    d=run('balanced real',.28,0.)
+    e=run('linear',.28,.45,g=0.)
+    f=run('random profile',.28,.45,seeded=True)
+    h=run('refined',.28,.45,dx=.1,steps=256)
+    j=run('same total charge wider packet',.28/np.sqrt(2),.45,width=8.)
+    assert abs(j[0]-a[0])>.03
+    assert abs(a[0]+b[0])<1e-9 and abs(d[0])<1e-9
+    assert abs(a[0]-a[2])<.03 and abs(f[0]-f[2])<.03
+    assert abs(a[0]-h[0])<.005 and abs(a[0])>2*abs(c[0])
+    assert abs(e[0])<.02 and abs(a[0])>.03
+```
