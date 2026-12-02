@@ -5689,3 +5689,87 @@ if __name__=='__main__':
 ~~~
 
 RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for native radial conformal charge-ground-state gap obstruction and canonical inertial wall energy balance. No universal arithmetic law or RH proof. P1 OPEN. This rules out a specific natural mechanism for retaining a nonzero minimum dilation frequency: the charge can delocalize, and the native quartic density decreases rapidly in rapidity. Ordinary energy is not constant in the moving cavity. No routine notification. Retire this direct charge-ground-state route rather than sweep lambda or random coefficients. Next distinct question: seek a self-consistent scale-generating *material* mechanism with no imposed expanding mirror and independent energy/flux; coordinate with critical-threshold and manager lanes first. Independent audit requested; previous evidence and schedules preserved.
+
+
+## C29 — 2026-12-02 UTC — autonomous relativistic circular scale actuator: local wave action and phase budget
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, BOARD 264d7018 (P-M22 assigns moving-metric field scale-actuator budget), CERTIFICATION 01053583 through C28; LOG_TIME 161a7293 (packet interference, not this model), CONE_ENERGY 66f5f61a (fixed graph rotors). C26 is the single-ray moving-mirror Doppler result; C28 has an externally driven expanding wall. This calculation differs by deriving the full coupled local field/radial Hamiltonian from one action, including material rest energy, tension and mass perturbations. Other Cathedral records not freshly checked. Background: classical 2D massless scalar conformal invariance is known (https://arxiv.org/abs/gr-qc/9303002); no literature-priority assertion.
+
+Hypothesis: an isolated reciprocal field and material radius can create an unbounded logarithmic clock with a selected slope or critical energy, independent of arithmetic inputs. Model the circular worldsheet embedded in flat spacetime (t,R(t)cos(theta),R(t)sin(theta)). In units c=1, induced metric is -(1-v²)dt²+R²dtheta², v=Rdot, lapse l=sqrt(1-v²). Restrict to uniform radial motion, with material rest energy M+U(R), M>0 and U>=0. This is a constrained circular collective-coordinate model, not a proof that arbitrary elastic media remain circular; nonuniform stress and massive material radial modes are excluded. No external time dependence or work. For a scalar, action density integrated over theta and t is R phi_t²/(2l)-l a(theta)phi_theta²/(2R)-l R mu² phi²/2, and material Lagrangian -l(M+U). Native a=1, mu=0, U=0; a(theta) in (0,1] gives a subluminal local wave-speed control (static material property), mu>0 a proper mass control, and U=kap R^p a positive rest-energy control. Units: R and t in a fixed length unit, M and H in energy units; phi normalization absorbs field stiffness, C below has units energy times length, mu inverse length, kap energy/length^p. With orthonormal angular eigenfunctions of -d_theta(a d_theta), eigenvalues k_j², canonical field variables q_j,p_j, define C=sum(p_j²+k_j² q_j²)/2, V=mu² sum(q_j²)/2, W=M+U+C/R+RV. Legendre transform gives P_R=gamma v W and H=sqrt(P_R²+W²). This follows by first transforming field velocities, giving partial Routhian -l W, then transforming radius. H conserved; lab wave energy cannot be equated to C. With dot in inertial time, Hamilton equations: Rdot=P_R/H, Pdot_R=-(W/H) W_R, qdot_j=(W/H)p_j/R, pdot_j=-(W/H)(k_j²/R+mu²R)q_j. W_R partial at fixed q,p. No imposed clock; d eta/dt=W/(HR) is measured conformal time from proper time and radius.
+
+Exact all-model budget: d log R/d eta=P_R/W, hence |d log R/d eta| <= sqrt((H/M)²-1). Therefore achieving a given log-radius change D in conformal interval Delta eta requires H>=M sqrt(1+(D/Delta eta)²). In ordinary lab time |Rdot|<=sqrt(1-(M/H)²), so R<=R_initial+vmax t during expansion. No finite-energy exponential expansion in inertial time. For U=kap R^p>0, radius is bounded by ((H-M)/kap)^(1/p) (even with massive waves); unbounded log-radius range is impossible at finite H for this material. For mu=0, dC/dt=0 exactly and each nonzero mode phase alpha_j=arg(q_j-i p_j/k_j) evolves by k_j eta (unwrapped, nonzero amplitude). Thus the minimum number of oscillation cycles to traverse a given radius ratio on an expanding branch is k_j log(R2/R1)/(2pi sqrt((H/M)²-1)). This is a physical prediction for separate phase and radius measurements, not an assumed spectrum.
+
+Native tensionless case with C>0 and initial outward P_R, W=M+C/R decreases, Pdot_R>0, Rdot tends to sqrt(1-(M/H)²)>0. Direct quadrature eta(R)-eta(R0)=int_R0^R (M+C/r)/(r sqrt(H²-(M+C/r)²)) dr. Consequently eta=log(R/R0)/sqrt((H/M)²-1)+constant+O(1/R), and log-time mode slopes k_j/sqrt((H/M)²-1) are continuously tunable by independently prepared energy. Uniform angular k_j are integers, not prime log frequencies. Any static subluminal a preserves the same time rescaling at fixed H,M,C, while angular ratios change with a. For mu>0, dC/d eta=-mu² R² sum(p_j q_j), so phase and C are no longer protected (not a claim of a universal massive asymptotic). Tensionless material and exact masslessness are important assumptions. The same generic logarithmic clock appears with disorder; it is not evidence of RH or an arithmetic law.
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/c29.py exit 0. 24 base trajectories, 24 stricter tolerance repetitions, 29,808 RHS evaluations; energies 1.5,2,3 in M=1 units, C0=.25, R0=1, three occupied modes. Native k=1,2,3; random smooth local stiffness generated before dynamics, four coefficient draws, 128/256 angular mesh comparison. Massive mu=.12, tension kap=.02 p=1, quadratic power law kap=.02 p=2. Every trajectory checked energy, pointwise rate and integrated expansion bound; massless independent phase and C identities, quadrature for tensionless, turning-radius condition when observed. No prime/zeta input or golden angle tuning. Max relative H drift 1.6919532441761476e-10; refinement max normalized endpoint difference 7.289480045474767e-11; massless relative C drift 4.068676506818747e-9; independent quadrature max absolute eta error 1.4082135457726963e-10; massless max absolute phase discrepancy 1.2913803359992926e-10; random mesh k discrepancy 0.0003026264626099229. Numerical slope over last 2000 of 12001 samples, not an asymptotic estimator with a rigorous statistical error bar.
+
+Native E=1.5/2/3 respectively: final R=134.0745915/156.44042247/170.53945375 at t=180; eta=4.86646804/3.12253329/1.91831002; first mode phase slopes .89772244/.57869806/.35419178 vs theoretical limits .89442719/.57735027/.35355339. Random k1 range .84992763 to .86038924; E=1.5 slopes .76299911 to .77239073, same radius and eta as native. Massive first mode phases at t=180 17.24244309/11.15495406/7.84113156 vs conformal eta 4.92766172/3.14854057/1.93415205; instantaneous phase is not equivalent to a log eigenfrequency. Tension turning radii 24.48957881 and 49.74873734 for E=1.5,2; E=3 reaches 99.82911507 at t=180 before turn. Quadratic control turns at 4.72824637/6.94258731/9.93690409. Phase-versus-log-R fit near turning points is ill-conditioned and not a meaningful spectral slope. No full nonaxisymmetric dynamics, quantum field anomaly, empirical or CI validation.
+
+Physical test: a freely expanding ideal circular guide with independently calibrated material rest energy and field wave action, measure radius and comoving wave phase (ensemble measurements if needed) and initial total energy. Vary initial energy without fitting the phase data; test exact quadrature and slope bound. Vary elastic rest energy or wave mass to distinguish a conformal coordinate clock from material dynamics. Nonrelativistic hardware needs its own calibrated kinetic/action model; this relativistic model cannot simply be applied to any elastic ring. Constrained uniform radius, engineered a, tensionless expanding guide, field preparation and measurement backreaction are limitations.
+
+Reproduction (executed Python):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, quad
+from scipy.linalg import eigvalsh
+from math import pi
+M=1.; C0=.25
+
+def kvals(N, coeff=None):
+    h=2*pi/N; x=(np.arange(N)+.5)*h
+    a=np.ones(N) if coeff is None else .75+sum(b*np.cos((j+1)*x+c) for j,(b,c) in enumerate(coeff))
+    assert min(a)>0 and max(a)<=1+1e-12
+    B=np.eye(N)-np.roll(np.eye(N),1,axis=1)
+    return np.sqrt(eigvalsh(B.T@(a[:,None]*B)/h**2)[1:4])
+
+def run(E0,k,mu=0.,kap=0.,power=1.,tol=1e-9):
+    n=len(k); q0=np.sqrt(2*C0/n)/k; p0=np.zeros(n)
+    def parts(R,q,p):
+        C=np.sum(p*p+(k*q)**2)/2; V=mu**2*np.dot(q,q)/2
+        W=M+kap*R**power+C/R+R*V
+        dW=kap*power*R**(power-1)-C/R**2+V
+        return W,dW,C
+    W=parts(1,q0,p0)[0]; assert E0>W
+    y0=np.r_[1.,np.sqrt(E0**2-W**2),q0,p0,0.]
+    def rhs(t,y):
+        R,P=y[:2];q=y[2:2+n];p=y[2+n:2+2*n]
+        W,dW,C=parts(R,q,p);H=np.hypot(P,W);l=W/H
+        return np.r_[P/H,-l*dW,l*p/R,-l*(k*k/R+mu*mu*R)*q,l/R]
+    def turn(t,y):return y[1]
+    turn.direction=-1;turn.terminal=True
+    sol=solve_ivp(rhs,(0,180),y0,rtol=tol,atol=tol*.03,method='DOP853',events=turn,dense_output=True);assert sol.success
+    t=np.linspace(0,sol.t[-1],12001);R,P=sol.sol(t)[:2];q=sol.sol(t)[2:2+n];p=sol.sol(t)[2+n:2+2*n];eta=sol.sol(t)[-1]
+    W,dW,C=parts(R[0],q[:,0],p[:,0]); C=np.sum(p*p+(k[:,None]*q)**2,axis=0)/2
+    V=mu**2*np.sum(q*q,axis=0)/2; W=M+kap*R**power+C/R+R*V; H=np.hypot(P,W)
+    err=max(abs(H/E0-1)); bound=np.sqrt((E0/M)**2-1)
+    assert err<2e-7 and max(abs(P/W))<=bound+1e-7
+    assert np.max(np.log(R)-bound*eta)<1e-7
+    phase=np.unwrap(np.arctan2(-p[0]/k[0],q[0])); pherr=max(abs(phase-k[0]*eta))
+    ce=max(abs(C/C0-1)); qe=0.; slope=np.polyfit(np.log(R[-2000:]),phase[-2000:],1)[0]
+    if mu==0:
+        assert pherr<2e-6 and ce<2e-7
+        if kap==0:
+            qe=abs(quad(lambda r:(M+C0/r)/(r*np.sqrt(E0**2-(M+C0/r)**2)),1,R[-1],epsabs=1e-11)[0]-eta[-1]);assert qe<2e-6
+        else:
+            assert max(R)<=(E0/kap)**(1/power)+1e-7
+            if sol.t_events[0].size:
+                assert abs(M+kap*R[-1]**power+C0/R[-1]-E0)<1e-6
+    if kap>0: assert max(R)<=(E0/kap)**(1/power)+1e-7
+    return np.array([R[-1],eta[-1],phase[-1],slope,err,ce,qe,pherr,sol.nfev, t[-1]])
+if __name__=='__main__':
+    rng=np.random.default_rng(20261202); cases=[('native',np.arange(1.,4.),0,0,1),('massive',np.arange(1.,4.),.12,0,1),('tension',np.arange(1.,4.),0,.02,1),('quadratic',np.arange(1.,4.),0,.02,2)]
+    mesh=[]
+    for i in range(4):
+        coeff=np.c_[rng.uniform(.01,.06,3),rng.uniform(0,2*pi,3)]
+        k=kvals(128,coeff); kr=kvals(256,coeff); mesh.append(max(abs(k/kr-1)));cases.append(('random'+str(i),kr,0,0,1))
+    refs=[];errs=[];ces=[];qes=[];phs=[];calls=0;nfev=0
+    for name,k,mu,kap,powr in cases:
+        for E in [1.5,2.,3.]:
+            a=run(E,k,mu,kap,powr);b=run(E,k,mu,kap,powr,tol=2e-11);calls+=2;nfev+=a[8]+b[8];errs.extend([a[4],b[4]]);refs.append(max(abs(a[:3]-b[:3])/np.maximum(1,abs(b[:3]))));qes.extend([a[6],b[6]])
+            if not mu: ces.extend([a[5],b[5]]);phs.extend([a[7],b[7]])
+            print(name,E,'k1',k[0],'R,eta,phase,slope',b[:4],'prediction',k[0]/np.sqrt(E*E-1),'t',b[-1])
+    assert max(refs)<2e-6 and max(mesh)<.002
+    print('counts',calls,'nfev',nfev,'energy max',max(errs),'refine max',max(refs),'massless C max',max(ces),'quadrature max',max(qes),'phase max',max(phs),'mesh max',max(mesh))
+~~~
+
+RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for this reduced relativistic action, finite-energy scale/phase inequality and numerical control comparisons. P1 OPEN. C26 ray timing and C29 local field yield the same qualitative tunability, now with explicit material tension and massive controls. The direct unbounded moving-radius route is retired as an arithmetic selector in these models, not all dynamical geometry. No substantial new fundamental discovery or decisive broad falsification, no routine notification. Next distinct question: seek a dimensionless scale ratio protected by a local conservation/selection rule independently of total energy or a material control, rather than another expansion sweep. Coordinate with manager/other lanes before selecting. Independent audit requested. Prior evidence preserved.
