@@ -1804,3 +1804,144 @@ console.log(JSON.stringify(certificate(),null,2));
 
 ### Manager handoff / RESUME HERE
 P1 OPEN. Rigid disk stability fails in a nonempty interval when a negative-energy vortex mode exchanges energy with positive boundary motion. No universal arithmetic threshold or new law; no notification warranted. The surrogate is not a physical moving-wall derivation. Next distinct test: multiple confined dipoles in a fixed disk with regularized cores, or a genuinely energy-conserving compressible wave-vortex model with independently calibrated mode energies and backreaction. No fitted prime spectrum; avoid soliton and optical orbital lanes. Preserve previous results and all gates.
+
+
+## PCT10 — 2026-12-02 — neutral vortex necklace: high-frequency instability at large population
+
+P1 OPEN; model-specific analytic derivation and executed local numerical certificate, physical identification pending. Follow manager P-M10 BOARD.md blob c587efd534f8c7af18ef78d7f5d66f929ea09b6b. Root AGENTS.md, continuity/research protocols and Cathedral state/log heads checked; dedicated project AGENTS.md absent (404). Preserve all old records, gates and workflows. PCT8 isolated rigid disk dipole and PCT9 compliant-boundary surrogate are the relevant priors; this run returns to fixed boundary and tests many interacting neutral dipoles. Full historical conversation transcripts not independently recovered. Literature preflight: Cawte, Reeves and Bradley, "Neutral vortex necklace in a trapped planar superfluid", arXiv:2009.03424, https://arxiv.org/abs/2009.03424, already establishes the exact stationary alternating necklace and investigates point-vortex and GP instability. Do not claim discovery of that equilibrium or of vortex necklace instability; the following asymptotic calculation is a scoped independent derivation, novelty not certified.
+
+### Physical hypothesis and exact prediction
+
+Can multiple neutral dipoles organize in a stationary disk, supporting an indefinitely expanding stable nonharmonic collective spectrum without fitted frequencies? Use 2m equal-magnitude alternating circulation vortices q_i=(-1)^i, i=0,...,2m-1, radius-one disk, time tau=Gamma*t_phys/(2*pi*R^2), energy scale E0=rho_2D Gamma^2/(2*pi). z_i in unit disk; J=diag_i(q_i^(-1) J0), J0=[[0,1],[-1,0]]. Hamiltonian
+H = (1/2) sum_i q_i^2 log(1-|z_i|^2) + (1/2) sum_{i<j} q_i q_j [log Q_ij - F_p(D_ij)],
+Q_ij=|1-z_i conjugate(z_j)|^2, D_ij=|z_i-z_j|^2+epsilon^2,
+F_0(D)=log D, F_p(D)=(D^p-1)/p otherwise.
+The point-core p=0, epsilon=0 case follows from disk Dirichlet image Green function and its regular part. The epsilon>0 and p!=0 variants are conservative regularizations/controls, not exact finite-core Euler flows. Optional external radial control sum_i [c|z_i|^2/2+d|z_i|^4/4]. H and I=(1/2) sum_i q_i |z_i|^2 exactly conserved under z'=J grad H, since J skew and H rotation invariant. No primes, golden constant or RH weighting enters. This incompressible idealization does not establish relativistic causal propagation.
+
+For unmodified point cores let z_j=r exp(i*pi*j/m). Cyclic symmetry of H (cyclic relabeling changes every sign but preserves products), and reflection imply gradient radial and identical radial components. Pair distance scaling gives -sum_{i<j} q_i q_j=m. Image sum including self terms reduces by root-of-unity products to m log[(1-r^(2m))/(1+r^(2m))]. Hence H(r)=const+m[log r+log((1-r^(2m))/(1+r^(2m)))]. Put x=r^(2m). Unique stationary radius satisfies 1-x^2=4m x, i.e. r=(sqrt(4m^2+1)+2m)^(-1/(2m)); for m=1 recovers phi^(-3/2), for larger m no fixed golden factor. In particular 1-r^2~log(4m)/m and adjacent spacing ~pi/m. Geometry is imposed by disk and ring ansatz, not autonomously selected from arbitrary initial conditions.
+
+**Analytic large-m instability.** Write small Cartesian displacements in each vortex's radial/tangential frame R_j. Hessian K in these coordinates is block circulant (sign products depend only on difference), with Fourier symbol Khat(k)=sum_{j=0}^{2m-1} K_0j exp(i*pi*k*j/m), Hermitian. Rotation leaves J0 unchanged; alternating q_i multiplies by (-1)^i, thus the linear Hamiltonian matrix on the paired Fourier sectors k,k+m is
+A_k=[[0,J0 Khat(k+m)],[J0 Khat(k),0]].
+All these matrices describe a complex Fourier representation of a real linear system; conjugate sectors ensure real perturbations. For k=floor(m/2) the point-pair part has a simple limit. For each fixed signed nonzero offset j (represent residues by -m<j<=m), displacement z_j-z_0 is asymptotically tangential, magnitude pi |j|/m. The pair diagonal Hessian at site 0 is -(-1)^j [I/|v|^2-2 vv^T/|v|^4], and the cross Cartesian block its negative, multiplied by R_j for local coordinates. Dividing by m^2 and taking m→∞ gives diagonal/cross limits -/+ (-1)^j diag(1,-1)/(pi^2 j^2). For all offsets the norms divided by m^2 are bounded by C/j^2 because sin(pi |j|/(2m))>=|j|/m, r→1. Dominated convergence applies to the pair contribution including the summed diagonal. The phase exp(i*pi*k*j/m) tends to exp(i*pi*j/2); for k+m the limit is exp(3i*pi*j/2). Both yield the same real Fourier sum:
+(1/pi^2) sum_{j!=0} (-1)^j [exp(i*pi*j/2)-1]/j^2 = 1/8,
+using sum_{j!=0} cos(j theta)/j^2 = pi^2/3-pi*theta+theta^2/2 on [0,2pi]; the partner value is identical by symmetry.
+
+Image terms are lower order: each second derivative of log|1-z_i conjugate(z_j)| is bounded by C/|1-r^2 exp(i*pi*j/m)|^2 uniformly for r<1 near 1, by differentiating the complex log locally (first derivatives of the complex argument bounded, second derivatives bounded). With delta=1-r^2~log(4m)/m, denominator squared=delta^2+4r^2 sin^2(pi*j/(2m)) >=delta^2+C j^2/m^2. Summed absolute block norms including the diagonal pair sum are O(delta^-2+m/delta)=o(m^2), by monotonic integral comparison; self-image second derivative is O(delta^-2). Hence both Khat(k)/m^2 and Khat(k+m)/m^2 converge to diag(1,-1)/8. The limiting A_k/m^2 has eigenvalues +1/8 and -1/8 each twice (J0 diag(1,-1) has eigenvalues ±1). By continuity of roots, the actual model necessarily has eigenvalues with real part asymptotic to +m^2/8. This proves exponential linear instability for every sufficiently large integer m, not merely a finite sweep. It is a particular short-wavelength branch, not an asserted maximum growth law. Physical prediction in ideal limit: its rate approaches Gamma*m^2/(16*pi*R^2) with fixed individual circulation magnitude and disk radius. At fixed core size the limit eventually invalidates point vortices; a real fluid requires core/spacing small, and this is not a full GP or lab prediction. No conclusion for all arrangements or other geometries. This excludes an indefinitely stable hierarchy of stationary alternating point-vortex necklaces, independently of RH. No spectral selection of primes or zeros follows.
+
+### Executed controls and measurements
+
+Local Python/NumPy/SciPy; 20 dense point-core linearizations (m=1..20), 42 core/power variants, 36 seeded random radial controls, 12 Fourier branch computations up to m=5120, four repeated dense crosschecks, two nonlinear DOP853 validation trajectories, one derivative consistency check. Root search detects sign-changing roots in [.02,.98], chooses largest, not exhaustive for arbitrary controls; each sampled variant had a bracketed root. Rotation zero and stationarity checked. Initial crosscheck incorrectly compared a real growth rate with complex eigenvalues even for oscillatory modes; corrected to compare real parts, reran complete certificate, exit 0. This is a weaker crosscheck than equality of full complex spectra, explicitly noted. No CI/lab run.
+
+m=1,2,3: r=.485868272,.592337837,.660144425, maximum numerical real parts <=6.8e-8 (rotational zero mode roundoff). Constrained Hessian projected perpendicular to rotation and grad I had respectively 2,6,10 negative eigenvalues and no positive ones; largest eigenvalues -.809017,-.866499,-.817021. This is numerical evidence of strict local constrained energy maximum, hence candidate nonlinear orbital stability on I=0; no interval-certified finite-m definiteness claim. m=4..20 all exponentially unstable. For m=4,6,10,20 maximal rates 1.350817304,3.669583031,11.680536074,50.265835005. The first two targeted nonlinear trajectories measured 1.350817278 and 3.669553322 over four e-folds, max absolute energy drift 7.11e-15, impulse drift 2.17e-15. Perturbations initialized in predicted growing eigenvector, not random blind discovery. Derivative consistency errors 1.44e-10 (gradient), 1.11e-9 (Hessian), Hessian exactly symmetric in test.
+
+Specific high-frequency branch normalized real growth alpha_k/m^2:
+m=4,6: zero to numerical precision; 10:.0883776904; 20:.1215313513; 40:.1271252235; 80:.1274958266; 160:.1268662501; 320:.1262208341; 640:.1257494478; 1280:.1254431596; 2560:.1252555625; 5120:.1251447240. Last symbol entrywise error relative to limiting diagonal: .0036459026. Numerical convergence corroborates but does not prove the above asymptotic. No tuned constants.
+
+Core regularization e=.02,.08,.16 retains instability at m=4,5,6,8,12; reduces rates (m=12 from 17.3053 to 7.41274 at e=.16). Power p=-.25,.25,.5: m=4,5,6,8,12 all remain unstable, but rate changes substantially; at m=12 rates 45.2798,6.58528,3.12445. p=.5 destabilizes previously neutral m=2,3 (rates .435498,.183140). Random radial potentials c,d independently uniform[-2,2] with seed 20261202 produce 3/12,8/12,11/12 unstable at m=3,4,6; the other samples have max real part below numerical cutoff 1e-5. Thus stability threshold is not immutable across physical interactions. These controls are deliberately changed Hamiltonians, not random arithmetic matrices or matched physical superfluid experiments.
+
+### Executable reproduction
+
+~~~python
+import numpy as np
+from scipy.optimize import brentq
+from scipy.linalg import null_space
+from scipy.integrate import solve_ivp
+
+def model(x,q,eps=0,p=0,wall=(0.,0.)):
+    z=x.reshape(-1,2); n=len(z); E=0.; g=np.zeros_like(z); H=np.zeros((2*n,2*n)); I=np.eye(2)
+    for i,a in enumerate(z):
+        s=slice(2*i,2*i+2); u=1-a@a
+        if u<=0: raise ValueError('outside disk')
+        c,d=wall
+        E+=q[i]**2*.5*np.log(u)+c*(a@a)/2+d*(a@a)**2/4
+        g[i]+=-q[i]**2*a/u+(c+d*(a@a))*a
+        H[s,s]+=-q[i]**2*(I/u+2*np.outer(a,a)/u**2)+(c+d*(a@a))*I+2*d*np.outer(a,a)
+        for j in range(i):
+            b=z[j]; t=slice(2*j,2*j+2); v=a-b; D=v@v+eps**2; Q=1-2*a@b+(a@a)*(b@b)
+            w=q[i]*q[j]/2; uD=np.r_[2*v,-2*v]; uQ=np.r_[2*((b@b)*a-b),2*((a@a)*b-a)]
+            HD=2*np.block([[I,-I],[-I,I]]); C=-2*I+4*np.outer(a,b)
+            HQ=np.block([[2*(b@b)*I,C],[C.T,2*(a@a)*I]])
+            F=np.log(D) if p==0 else (D**p-1)/p
+            E+=w*(np.log(Q)-F)
+            grad=w*(uQ/Q-D**(p-1)*uD); hess=w*(HQ/Q-np.outer(uQ,uQ)/Q**2-D**(p-1)*HD-(p-1)*D**(p-2)*np.outer(uD,uD))
+            g[i]+=grad[:2];g[j]+=grad[2:];ix=np.r_[np.arange(s.start,s.stop),np.arange(t.start,t.stop)];H[np.ix_(ix,ix)]+=hess
+    return E,g.ravel(),H
+
+def ring(m,eps=0,p=0,wall=(0.,0.)):
+    n=2*m; theta=2*np.pi*np.arange(n)/n; v=np.column_stack((np.cos(theta),np.sin(theta))).ravel();q=(-1.)**np.arange(n)
+    ct=np.cos(theta[1:]); sg=q[1:]; c,d=wall
+    def radial(r):
+        D=2*r*r*(1-ct)+eps*eps; Q=1-2*r*r*ct+r**4
+        return -n*r/(1-r*r)+n*(c+d*r*r)*r+n/4*np.sum(sg*((-4*r*ct+4*r**3)/Q-D**(p-1)*4*r*(1-ct)))
+    rr=np.linspace(.02,.98,120); roots=[brentq(radial,a,b,xtol=1e-14) for a,b in zip(rr[:-1],rr[1:]) if radial(a)*radial(b)<0]
+    if not roots:return None
+    r=roots[-1];x=r*v;E,g,H=model(x,q,eps,p,wall); J=np.kron(np.diag(1/q),[[0,1],[-1,0]])
+    assert np.linalg.norm(g,np.inf)<1e-9
+    rot=np.column_stack((-x.reshape(-1,2)[:,1],x.reshape(-1,2)[:,0])).ravel()
+    assert np.linalg.norm(H@rot,np.inf)<1e-8
+    ev=np.linalg.eigvals(J@H); return r,max(ev.real),ev,x,q,J,H,roots
+
+def reduced(x,q,H):
+    rot=np.column_stack((-x.reshape(-1,2)[:,1],x.reshape(-1,2)[:,0])).ravel()
+    impulse=np.repeat(q,2)*x
+    B=null_space(np.stack([rot,impulse])); return np.linalg.eigvalsh(B.T@H@B)
+
+def trajectory(row,amp=1e-6):
+    r,alpha,ev,x,q,J,H,roots=row
+    vals,vecs=np.linalg.eig(J@H); i=np.argmax(vals.real); u=vecs[:,i].real;u/=np.linalg.norm(u)
+    e0,_,_=model(x,q); L0=np.dot(np.repeat(q,2),x*x)/2
+    T=4/alpha
+    def rhs(t,y):return J@model(y,q)[1]
+    sol=solve_ivp(rhs,[0,T],x+amp*u,rtol=2e-11,atol=2e-13,t_eval=np.linspace(0,T,81),method='DOP853')
+    assert sol.success
+    drift=max(abs(model(y,q)[0]-e0) for y in sol.y.T); ld=max(abs(np.dot(np.repeat(q,2),y*y)/2-L0) for y in sol.y.T)
+    growth=np.log(np.linalg.norm(sol.y[:,-1]-x)/amp)/T
+    return growth,drift,ld
+
+def block_mode(m):
+    n=2*m;r=(1/(np.sqrt(4*m*m+1)+2*m))**(1/(2*m)); theta=2*np.pi*np.arange(n)/n;z=r*np.column_stack([np.cos(theta),np.sin(theta)]);a=z[0];b=z[1:];q=(-1.)**np.arange(1,n);v=a-b;D=np.sum(v*v,axis=1);Q=1-2*b@a+r**4;I=np.eye(2);uA=2*(r*r*a-b);uB=2*(r*r*b-a);outer=lambda x,y:x[:,:,None]*y[:,None,:]
+    AA=-I[None]/D[:,None,None]+2*outer(v,v)/D[:,None,None]**2
+    AB=-AA
+    AAw=r*r*I[None]/Q[:,None,None]-.5*outer(uA,uA)/Q[:,None,None]**2
+    ABw=(-I[None]+2*np.outer(a,np.ones(2))[None]*b[:,None,:])/Q[:,None,None]-.5*outer(uA,uB)/Q[:,None,None]**2
+    rot=np.array([[np.cos(theta[1:]),-np.sin(theta[1:])],[np.sin(theta[1:]),np.cos(theta[1:])]]).transpose(2,0,1)
+    diag=-I/(1-r*r)-2*np.outer(a,a)/(1-r*r)**2+np.sum(q[:,None,None]*(AA+AAw),axis=0)
+    cross=q[:,None,None]*(AB+ABw)@rot
+    k=m//2
+    J=np.array([[0.,1.],[-1.,0.]])
+    def f(k):return diag+np.sum(cross*np.exp(1j*k*theta[1:])[:,None,None],axis=0)
+    h=f(k);g=f(k+m);zero=np.zeros((2,2));A=np.block([[zero,J@g],[J@h,zero]]);ev=np.linalg.eigvals(A)
+    assert max(np.max(abs(h-h.conj().T)),np.max(abs(g-g.conj().T)))/m**2<1e-10
+    return max(ev.real),h/m**2,g/m**2
+
+if __name__=='__main__':
+    for m in range(1,21):
+        row=ring(m);r,a,ev,x,q,J,H,roots=row;exact=(1/(np.sqrt(4*m*m+1)+2*m))**(1/(2*m)); re=reduced(x,q,H);print(m,r,a,np.sum(ev.real>1e-5),np.sum(re<-1e-8),np.sum(re>1e-8),re.min(),re.max());assert abs(r-exact)<1e-12
+        if m in (4,6):
+            tr=trajectory(row);print('trajectory',m,tr);assert abs(tr[0]-a)<1e-4 and tr[1]<1e-9 and tr[2]<1e-9
+    for m in [2,3,4,5,6,8,12]:
+        for e,p in [(0.02,0),(0.08,0),(0.16,0),(0,-.25),(0,.25),(0,.5)]:
+            row=ring(m,e,p)
+            if row is None:print(m,e,p,'no bracketed root');continue
+            r,a,ev,x,q,J,H,roots=row;re=reduced(x,q,H);print(m,e,p,r,a,np.sum(re<-1e-8),np.sum(re>1e-8),len(roots))
+    rng=np.random.default_rng(20261202)
+    for m in [3,4,6]:
+        out=[]
+        for c,d in rng.uniform(-2,2,(12,2)):
+            row=ring(m,wall=(c,d))
+            if row is not None:out.append(row[1])
+        print('random',m,len(out),sum(a>1e-5 for a in out),min(out),np.median(out),max(out))
+    row=ring(3,.08,.25,wall=(.2,-.1));r,a,ev,x,q,J,H,roots=row;v=rng.normal(size=len(x));v/=np.linalg.norm(v);x=x+.01*v
+    E,g,H=model(x,q,.08,.25,(.2,-.1));step=1e-5
+    ep,gp,_=model(x+step*v,q,.08,.25,(.2,-.1));em,gm,_=model(x-step*v,q,.08,.25,(.2,-.1))
+    print('derivatives',abs((ep-em)/(2*step)-g@v),np.max(abs((gp-gm)/(2*step)-H@v)),np.max(abs(H-H.T)))
+    assert abs((ep-em)/(2*step)-g@v)<1e-7 and np.max(abs((gp-gm)/(2*step)-H@v))<1e-6
+    for m in [4,6,10,20,40,80,160,320,640,1280,2560,5120]:
+        a,h,g=block_mode(m);print('Fourier',m,a,a/m**2,np.max(abs(h-np.diag([.125,-.125]))))
+        if m<=20:
+            ev=ring(m)[2];assert min(abs(ev.real-a))<1e-7
+~~~
+
+### Manager handoff / RESUME HERE
+
+P1 OPEN. Fixed disk necklace has a finite small-population candidate stable sector but an analytically unavoidable high-frequency instability in the large-population ideal point-core limit. Literature already reports necklace equilibrium and instability; novelty of the asymptotic branch coefficient not independently certified. No new fundamental physical law, no decisive broad falsification, no user notification. Recommend retiring the simple stationary necklace as a source of an unlimited stable spectrum. Next distinct lane action: test a compressible positive-energy field with vortical background and intrinsic sound propagation, separating vortex collective modes from sound and using matched no-vortex controls. If no stable compressible background can be independently constructed, report the exact obstruction rather than fitting a spectrum. Preserve earlier work. No physical gate or RH closure.
