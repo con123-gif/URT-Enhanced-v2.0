@@ -1988,3 +1988,154 @@ console.log(JSON.stringify(experiment(),null,2));
 Physical discriminator: independently measure ring circumference, group velocity, coupler amplitude r, and calibrate phase reference. Compare a bypass line of equal transit time. Through powers agree ideally, while frequency-resolved delay and circulating stored energy agree with one another and show peak-to-trough contrast ((1+r)/(1-r))². Degrade spectral resolution on purpose and compare the two phase quadratures with predicted bin averages, not monochromatic delays; local stored energy is a separate observable. Actual tap loading, absorption, backscatter, thermal drift and coupler dispersion invalidate ideal equalities unless calibrated. This establishes a generic physical confounder and a useful control, not a novel fundamental result or decisive falsification of RH-as-physics.
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped ideal ring conservation and readout calculations. P-M17 common phase inference should require both calibrated phase reference and independently measured local energy/dwell observable when possible. Identical intensity does not imply identical causal dynamics; phase alone can also be generic. Retire ring as arithmetic generator. No user notification. RESUME HERE: coordinate with board; test a physically different phase constraint that survives local geometry variation, with finite resolution and independent physical observable, not another ring sweep. Preserve all prior results, no edits to board, schedules, CI or protected files.
+
+
+## X24 — 2026-12-02 UTC: compensated mass in a reciprocal finite cavity, transmission blindness and local energy discrimination
+
+Synthesis lane, BOARD P-M18 assigned compensated sign-changing load in a finite reciprocal cavity. Read root AGENTS, docs/CONTINUITY_PROTOCOL, BOARD, latest EXPOSITION X23, CRITICAL_THRESHOLD and CONE_ENERGY records. P-M18 establishes compact cusp perturbation phase sensitivity; X23 calibrated ring delay versus stored energy; neither establishes arithmetic selection. This is a finite two-port symmetry test, not another cusp or ring. Other archives not exhaustively searched; no novelty claim. No primes, golden ratio or zeta data input.
+
+Hypothesis: an independently specified mirror-antisymmetric, mass-conserving redistribution in a reciprocal cavity protects complex transmission at first order while changing local kinetic energy readout and reflected phase/amplitude. This tests whether an apparent phase protection is generic parity rather than an arithmetic law.
+
+Physical model: string segment length L with constant tension T and density rho_phys=rho_lead*(rho(x)+e f(x)), x physical distance divided by L. Dimensionless time t=c_lead*t_phys/L, c_lead=sqrt(T/rho_lead). Fixed identical semi-infinite leads rho=1; inside 0<x<1 real rho>0, e dimensionless. Energy integral (rho_e u_t^2+u_x^2)/2 is positive and conserved on full line, flux -u_t u_x, finite speed 1/sqrt(rho_e) for bounded positive rho_e. Harmonic convention exp(-ikt), u''+k^2 rho_e u=0. Reference planes x=0 and x=1. Physical angular frequency c_lead*k/L. Unit-amplitude incidence, dimensionless mean incident power k^2/2. At each interface u,u' continuous. No damping, no nonlinear self-adjustment; load prepared externally, then fixed.
+
+Transfer state (u,u'/k) maps across each homogeneous cell h with real determinant-one matrix [cos(k sqrt(rho_e) h), sin(k sqrt(rho_e) h)/sqrt(rho_e); -sqrt(rho_e) sin(k sqrt(rho_e) h), cos(k sqrt(rho_e) h)]. Let total matrix be [A,B;C,D]. Then t=2/(A+D+i(C-B)), r_L=(D-A-i(B+C))/(A+D+i(C-B)), r_R=(A-D-i(B+C))/(A+D+i(C-B)). S=[r_L,t;t,r_R], symmetric unitary. Reversing the layer order sends A<->D, leaves B,C unchanged, equivalently swaps ports. For rho(x)=rho(1-x) and f(x)=-f(1-x), mass is exactly conserved and profile at -e is reversal of +e. Thus t(e)=t(-e) EXACTLY at every k and finite allowed e, r_L(e)=r_R(-e). Complex transmission (both phase and amplitude) has no linear response, not merely intensity. Local reflection differential can respond at O(e); no claim it is always nonzero. Equal-power or equal-mass controls without parity need not share this property.
+
+Independent readout: unperturbed complex fields u_i for incidence i=L,R; U=(u_L,u_R). Differentiate Helmholtz and integrate the unconjugated Green identity between reference planes; boundary outgoing Wronskian is 2ik S'_{ji}, volume term -k^2 integral f u_i u_j, so S'= i k/2 integral f U^T U. Time reversal and unitarity give H=-i S^dagger S'= (k/2) integral f U^dagger U. This signed Hermitian overlap is not positive for general compensated f; H_ii equals k times the signed kinetic energy integral (weighted by f/rho) divided by incident power. For mirror-odd f, in even/odd incident standing-wave basis H has zero diagonal, but may have nonzero off-diagonal; even+odd coherent incident combinations or separate one-sided incidence recover local cross-overlap. The trace vanishes, so total scattering determinant phase also has no linear response. Equal mass alone does not guarantee trace cancellation. The signed local observable is independently measurable by a calibrated displacement amplitude scan and known density change, not a phase-derived proxy. For arbitrary amplitude units multiply numerator and power by same squared amplitude. This is symmetry and conservation, not a universal critical exponent.
+
+Executed JS twice in tool runtime; 144 cases (40,80,160 cells, slab or randomized mirror-symmetric base, six profiles, four frequencies). Three odd profiles (linear, signed power, random mirror); controls even compensated power, generic random compensated, positive load. Random cells at different n are newly seeded profiles, NOT convergence of a fixed random material. Exact cell propagation, 32 midpoint subcells per cell for overlap quadrature, centered difference 1e-5; positive density checked; finite ±.08 symmetry and unitarity. Six finite-resolution uniform spectral bins with 256 midpoint frequencies, complex coherent quadrature response averaged across mutually incoherent frequencies with calibrated references; not averaged power. First-order transmission null survives averaging, but reflected differential changes substantially, so finite bandwidth must be calibrated. Max overlap discrepancy normalized by max(1,Frobenius norm) 1.86e-6, not a relative error for vanishing responses; largest flux defect 7.33e-15. All stated code assertions passed; no laboratory or CI data. The sample slab at k=4 has |r_L'-r_R'|=.0516855 for odd linear load, while |t'|<4.5e-11. Generic compensated even/random controls all 48 cases have |t'|>1e-4. The bin widths 0 and 4 give .0516855 and .353273 respectively; bandwidth can amplify or suppress depending on frequency/profile; here amplification is observed. Positive density and finite propagation do not impose a protected arithmetic spectrum.
+
+Exact output:
+```json
+{
+  "stats": {
+    "cases": 144,
+    "flux": 7.327471962526033e-15,
+    "deriv": 0.000001860191488947929,
+    "energy": 0.0000018601914896425303,
+    "oddT": 7.947987303456222e-11,
+    "oddSwap": 1.9134243711942564e-15,
+    "oddParityDiag": 1.1093231069234066e-10,
+    "oddReflection": 1.773615975897036,
+    "controlT": 0.33511151229875735,
+    "controlNonzero": 48
+  },
+  "samples": [
+    {
+      "name": "oddLinear",
+      "dt": 4.475452091311809e-11,
+      "drDiff": 0.05168554023688618,
+      "signedLeft": -0.01546752216059599,
+      "signedRight": 0.015467522205909452
+    },
+    {
+      "name": "oddPower",
+      "dt": 1.1188630228279523e-11,
+      "drDiff": 0.07807874791728069,
+      "signedLeft": -0.023366008351980532,
+      "signedRight": 0.023366008375175714
+    },
+    {
+      "name": "oddRandom",
+      "dt": 1.6711069443220836e-11,
+      "drDiff": 0.024124290431718393,
+      "signedLeft": -0.007219485275247143,
+      "signedRight": 0.007219485303279823
+    },
+    {
+      "name": "evenPower",
+      "dt": 0.12643017675872362,
+      "drDiff": 2.728538609085807e-11,
+      "signedLeft": 0.09433017094889581,
+      "signedRight": 0.09433017093265578
+    },
+    {
+      "name": "randomComp",
+      "dt": 0.0075320636648142855,
+      "drDiff": 0.012062145090856189,
+      "signedLeft": -0.0058361815208977565,
+      "signedRight": 0.001383303693548399
+    },
+    {
+      "name": "positive",
+      "dt": 0.8297452927066352,
+      "drDiff": 5.342948306008566e-11,
+      "signedLeft": 0.9992732368212165,
+      "signedRight": 0.9992732367893957
+    }
+  ],
+  "bin": [
+    {
+      "B": 0,
+      "reflectionDifference": 0.05168554023765092,
+      "transmissionDerivative": 2.2239560899848855e-10
+    },
+    {
+      "B": 0.1,
+      "reflectionDifference": 0.05196939205733195,
+      "transmissionDerivative": 1.1123893155135927e-11
+    },
+    {
+      "B": 0.5,
+      "reflectionDifference": 0.06419510583977493,
+      "transmissionDerivative": 1.1295700899707568e-11
+    },
+    {
+      "B": 1,
+      "reflectionDifference": 0.12778538425635638,
+      "transmissionDerivative": 5.928593550334434e-12
+    },
+    {
+      "B": 2,
+      "reflectionDifference": 0.3444341004386224,
+      "transmissionDerivative": 2.0816681711721685e-12
+    },
+    {
+      "B": 4,
+      "reflectionDifference": 0.35327284834066924,
+      "transmissionDerivative": 5.857261128322602e-12
+    }
+  ]
+}
+```
+
+Exact executable reproduction (ordinary JS / Node):
+```javascript
+function experiment(){
+let seed=24061202;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+.5)/4294967296}
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],sc=(a,s)=>[a[0]*s,a[1]*s],con=a=>[a[0],-a[1]],ab=a=>Math.hypot(...a),div=(a,b)=>sc(mul(a,con(b)),1/ab(b)**2);
+const mm=(a,b)=>[a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]];
+const step=(rho,k,h)=>{let q=Math.sqrt(rho),c=Math.cos(k*q*h),s=Math.sin(k*q*h);return [c,s/q,-q*s,c]};
+function solve(rho,f,k,e){let P=[1,0,0,1],h=1/rho.length;for(let j=0;j<rho.length;j++){let z=rho[j]+e*f[j];if(z<=0)throw Error("negative density");P=mm(step(z,k,h),P)}let [A,B,C,D]=P,d=[A+D,C-B],t=div([2,0],d),l=div([D-A,-B-C],d),r=div([A-D,-B-C],d);return [l,t,t,r]}
+function fields(rho,f,k,S){const n=rho.length,h=1/n;let v=[add([1,0],S[0]),mul([0,1],sub([1,0],S[0])),S[1],mul([0,-1],S[1])],I=Array.from({length:4},()=>[0,0]),J=Array.from({length:4},()=>[0,0]);
+function prop(v,P){return [add(sc(v[0],P[0]),sc(v[1],P[1])),add(sc(v[0],P[2]),sc(v[1],P[3])),add(sc(v[2],P[0]),sc(v[3],P[1])),add(sc(v[2],P[2]),sc(v[3],P[3]))]}
+for(let j=0;j<n;j++){let small=step(rho[j],k,h/32),half=step(rho[j],k,h/64),w=prop(v,half);for(let m=0;m<32;m++){let u=[w[0],w[2]];for(let a=0;a<2;a++)for(let b=0;b<2;b++){let p=2*a+b;I[p]=add(I[p],sc(mul(u[a],u[b]),h*f[j]/32));J[p]=add(J[p],sc(mul(con(u[a]),u[b]),h*f[j]/32))}w=prop(w,small)}v=prop(v,step(rho[j],k,h))}
+return {d:I.map(z=>mul([0,k/2],z)),H:J.map(z=>sc(z,k/2))}}
+const mx=a=>Math.max(...a.map(ab)),norm=a=>Math.sqrt(a.reduce((s,z)=>s+ab(z)**2,0)),diff=(a,b)=>a.map((z,i)=>sub(z,b[i]));
+function adjprod(a,b){return [0,1,2,3].map(p=>{let i=p>>1,j=p%2;return add(mul(con(a[i]),b[j]),mul(con(a[2+i]),b[2+j]))})}
+const id=[[1,0],[0,0],[0,0],[1,0]];
+function centered(rho,f,k,e=1e-5){return diff(solve(rho,f,k,e),solve(rho,f,k,-e)).map(z=>sc(z,1/(2*e)))}
+let stats={cases:0,flux:0,deriv:0,energy:0,oddT:0,oddSwap:0,oddParityDiag:0,oddReflection:0,controlT:0,controlNonzero:0}, samples=[];
+for(let n of [40,80,160]){
+let x=Array.from({length:n},(_,j)=>(j+.5)/n),base=x.map(y=>Math.abs(y-.5)<.3?4:1),randHalf=Array.from({length:n/2},()=>1+3*rnd()),randomSym=[...randHalf,...randHalf.slice().reverse()];
+for(let rho of [base,randomSym]){
+let raw=x.map(()=>rnd()),mean=raw.reduce((s,v)=>s+v,0)/n;let profiles=[["oddLinear",x.map(y=>2*y-1)],["oddPower",x.map(y=>Math.sign(y-.5)*Math.abs(2*y-1)**2)],["oddRandom",raw.map((v,j)=>v-raw[n-1-j])],["evenPower",x.map(y=>((2*y-1)**2)-x.reduce((s,z)=>s+(2*z-1)**2,0)/n)],["randomComp",raw.map(v=>v-mean)],["positive",x.map(()=>1)]];
+for(let [name,f] of profiles)for(let k of [1,2.5,4,7]){let S=solve(rho,f,k,0),d=centered(rho,f,k),pred=fields(rho,f,k,S),H=adjprod(S,d).map(z=>mul([0,-1],z)),odd=name.startsWith("odd"),e=.08;
+let plus=solve(rho,f,k,e),minus=solve(rho,f,k,-e);
+stats.cases++;stats.flux=Math.max(stats.flux,mx(diff(adjprod(plus,plus),id)));
+stats.deriv=Math.max(stats.deriv,norm(diff(d,pred.d))/Math.max(1,norm(d)));
+stats.energy=Math.max(stats.energy,norm(diff(H,pred.H))/Math.max(1,norm(H)));
+if(odd){stats.oddT=Math.max(stats.oddT,ab(d[1]));stats.oddSwap=Math.max(stats.oddSwap,mx(diff(plus,[minus[3],minus[1],minus[2],minus[0]])));stats.oddParityDiag=Math.max(stats.oddParityDiag,ab(add(add(H[0],H[3]),add(H[1],H[2])))/2,ab(sub(add(H[0],H[3]),add(H[1],H[2])))/2);stats.oddReflection=Math.max(stats.oddReflection,ab(sub(d[0],d[3])))}else if(name!=="positive"){stats.controlT=Math.max(stats.controlT,ab(d[1]));if(ab(d[1])>1e-4)stats.controlNonzero++}
+if(n===80&&rho===base&&k===4)samples.push({name,dt:ab(d[1]),drDiff:ab(sub(d[0],d[3])),signedLeft:H[0][0],signedRight:H[3][0]});
+}}}
+let n=80,rho=Array.from({length:n},(_,j)=>Math.abs((j+.5)/n-.5)<.3?4:1),f=Array.from({length:n},(_,j)=>2*(j+.5)/n-1);
+function avg(k,B,e){let z=Array.from({length:4},()=>[0,0]);for(let j=0;j<256;j++){let S=solve(rho,f,k+B*((j+.5)/256-.5),e);z=z.map((v,i)=>add(v,sc(S[i],1/256)))}return z}
+let bin=[];for(let B of [0,.1,.5,1,2,4]){let d=diff(avg(4,B,1e-5),avg(4,B,-1e-5)).map(z=>sc(z,50000));bin.push({B,reflectionDifference:ab(sub(d[0],d[3])),transmissionDerivative:ab(d[1])})}
+if(!(stats.flux<1e-12&&stats.deriv<2e-5&&stats.energy<2e-5&&stats.oddT<1e-8&&stats.oddSwap<1e-12&&stats.oddParityDiag<1e-8&&stats.controlNonzero>0))throw Error(JSON.stringify(stats));
+return {stats,samples,bin}
+}
+console.log(JSON.stringify(experiment(),null,2));
+```
+
+Experimental discriminator: use a mechanically calibrated symmetric string or scalar acoustic analogue with matched leads; redistribute equal mass in mirrored patches, then deliberately break mirror symmetry at fixed total mass. Measure calibrated complex t,r_L,r_R and independently map both one-sided internal displacement intensities. Compare signed local kinetic overlap against -i S^dagger S' using the correct time convention and reference planes. Repeat with finite bin averaging and unequal sensor loading. Actual tension changes, nonidentical lead impedances, losses, multi-mode effects, and nonlinear material redistribution violate assumptions; calibrate or separately model. Neither local parity protection nor a null transmission response indicates arithmetic specificity.
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite positive scalar cavity and signed-overlap relation; independent audit pending. This gives a distinct generic control: exact reversal protection can hide internal redistribution from complex transmission, but two-sided reflection/local energy exposes it. Do not treat a first-order common phase null as arithmetic evidence. No user notification. RESUME HERE: retire this cavity as arithmetic generator; await board, or test an independently specified symmetry-breaking reciprocal dynamical internal coordinate with measurable energy exchange, not another static load sweep. Preserve all prior evidence; no board, schedule, CI or protected edits.
