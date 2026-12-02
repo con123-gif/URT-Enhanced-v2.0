@@ -4589,3 +4589,92 @@ if __name__=='__main__':main()
 Falsifiable model prediction: calibrate exchange dispersion and local contact independently in a translation-invariant ring with two conserved excitations. Prepare (a,b)=(3,3), measure (9,-3) and use (3,4)->(4,3) as equal-species-scale resonant exchange control; vary B dispersion scale while retaining strictly increasing even bands. The former channel cannot be bare on-shell without another momentum/energy carrier; spectral linewidth, contact shifts, measurement preparation and additional degrees must be controlled. No real apparatus assumed.
 
 RESUME HERE / manager handoff: C18 removes spatial separation entirely yet exact local contact momentum recoil defeats multiplicative bare resonance for a>=3 irrespective of the specific increasing even dispersion; full unitary simulation and all-time off-resonant bound. Distinct from C17 radial suppression and earlier single-field cubic angular rule. Model-level result internally established / physical identification pending; no external validation or RH proof. Do not do further parameter sweeps of symmetric ring models. If independently motivated, investigate a genuine extra dynamical momentum/energy carrier with a calibrated physical dispersion, without imposing arithmetic outputs or prescribing an external grating; otherwise retire this candidate as primary route. P1 OPEN, manager independent audit pending; no routine notification, schedules unchanged.
+
+
+## C19 — 2026-12-02 — charge-additive local conversion, Landau-level product closure and collective dark states
+
+Preflight: AGENTS 8db0201d, continuity protocol 61459cfd, manager P-M12 BOARD 7b17a2e9, prior C18 CERTIFICATION a55cc911. C17 separated orbital radii; C18 logarithmic ring co-localizes plane waves but has additive recoil obstruction. P-M12 assigns independent polarization/action selection and local products. Here use a different physical action: gauge-charge-additive conversion in a uniform magnetic field with two distinguishable atomic species and one molecule, no central log potential or inverse-chord interaction. Existing LLL/Feshbach physics context: https://doi.org/10.1103/PhysRevLett.100.030404 ; no originality claim for LLL or two-channel physics. Earlier full conversations not all newly retrieved. P1 OPEN.
+
+Hypothesis: exact local product closure when gauge charges add could yield a distinct physical arithmetic mode composition, independently of log dispersion. Model: A,B have mass M and gauge charge q>0, C has 2M,2q. Uniform Bfield>0, symmetric gauge, cyclotron omega=q Bfield/M, magnetic length l=sqrt(hbar/(q Bfield)). Local conversion Hamiltonian g_phys integral C† A B + h.c. (real g_phys, units energy*length in 2D); molecular internal offset epsilon. Two independent conserved charges N_A+N_C and N_B+N_C, both set to 1. Total gauge charge and canonical angular momentum conserved, Hamiltonian time-independent and Hermitian; energy and norm conserved. The finite total angular momentum LLL block is bounded below; a constant shift makes its energy nonnegative. No claim of positive cubic energy on arbitrary occupation Fock space. Physical starting point is minimal coupling kinetic energy (p-qA)^2/(2M); no prime or zeta input.
+
+For a>=0, normalized lowest Landau orbitals phi_a^l=(2pi l² a!)^(-1/2)(z/(sqrt(2)l))^a exp(-|z|²/(4l²)), z=x+iy. Molecular length l/sqrt(2) follows from gauge charge, not fitting. With s=a+b the local product is EXACTLY
+phi_a^l phi_b^l = C_ab phi_s^(l/sqrt(2)),
+C_ab = [binom(s,a) 2^(-s)/(4pi l²)]^(1/2).
+All other molecular angular labels vanish and all higher molecular radial levels have zero overlap for this product. Local multiplication composes additive indices, not multiplicative integer labels. Product closure therefore can be physically realized, but does not imply logarithmic energies: each atomic LLL energy hbar omega/2 and molecular LLL energy hbar omega/2+epsilon independent of angular label. With identical positive isotropic harmonic trap frequency omega0 for all species, Omega=sqrt(omega0²+omega²/4), replace l by sqrt(hbar/(2M Omega)). Lowest radial positive-angular branch E_a=hbar Omega+(hbar Omega-hbar omega/2)a, linear. Product closure and angular-independent detuning epsilon-hbar Omega persist. Untrapped detuning epsilon-hbar omega/2. These are separate measured internal offsets, not arbitrary energy zeros in a conversion problem.
+
+Exact projected dynamics in fixed total angular momentum s: s+1 pair states |a,s-a> and one molecular |C_s>. Subtract common pair energy. Matrix has zero pair block, molecular diagonal delta, off-diagonal vector v_a=g_phys C_a,s-a. Its norm G=|g_phys|/(sqrt(4pi) l) is EXACTLY independent of s by binomial theorem. One bright pair state couples to C_s, s orthogonal dark states do not. Eigenvalues (delta±sqrt(delta²+4G²))/2 plus zero with multiplicity s (if g nonzero). Define R=sqrt(G²+delta²/4). Starting from bare pair a, molecule probability = |v_a|²/R² sin²(R t/hbar). Starting molecule, total pair probability = G²/R² sin²(R t/hbar). On resonance, maximum conversion from central pair is binom(s,floor(s/2))/2^s ~ sqrt(2/(pi s)); edge pair max=2^-s, while bright superposition converts completely. Thus increasing pair multiplicity does not increase collective Rabi frequency or generate logarithmic lines. This is exact in the specified projected two-charge sector. It is not an exclusion of interacting higher Landau levels, finite boundaries, different species charges, or nonuniform fields. In particular, projection neglects coupling from C to higher atomic levels; zero overlap of a lowest-branch pair with higher molecular states does NOT imply all reverse transitions to higher atomic levels vanish. Full continuum point conversion can require regularization/renormalization. No lab realization or novel fundamental physical law claimed.
+
+Independent geometric control: allow molecule oscillator length b=r*l/sqrt(2), e.g. different isotropic confinement, with trap frequencies calibrated independently. The normalized product has width b0=l/sqrt(2), angular s. Expanding in molecular radial oscillator states of width b at angular s, generalized Laguerre integral yields
+|A_j|²=binom(s+j,j) p^(s+1)(1-p)^j, p=[2r/(1+r²)]².
+Proof: set y=|z|²/(2b²); integral proportional to integral y^s exp(-c y) L_j^s(y)dy = Gamma(s+j+1)/j! * (c-1)^j/c^(s+j+1), c=(1+r²)/2; normalized prefactor r^(s+1)*sqrt(j!/[Gamma(s+j+1)Gamma(s+1)]). Sum over j is one by negative binomial generating function. Lowest molecular radial branch retains p^(s+1), exponentially decreasing for fixed r!=1. This diagnostic is spatial overlap only; no mismatched-trap full dynamics claimed. To physically achieve all tested r in harmonic confinement may need a nonzero atomic trap large enough that b is below the untrapped maximum length; this does not affect overlap identity.
+
+Executed local container OPENBLAS_NUM_THREADS=1 python /tmp/c19.py exit 0. 54 width/angular configurations, 1350 squared radial overlaps via independent generalized Gauss-Laguerre quadrature orders 48 and 80 vs negative-binomial expression; analytic max abs error 1.732e-14, refinement max 4.094e-15. Exact tail beyond j=24 included in normalization check. For s=64, r=.7,.85,1,1.15,1.4 lowest-level fractions .00030368948,.18099218,1,.28208159,.00072882227; for s=16 .12023200,.63951316,1,.71821067,.15116627. 24 additional seeded random widths among the 54 cases.
+
+72 full projected Hamiltonian diagonalizations and three initial states each, 129 time samples each. Dimensionless l=1, energy unit hbar omega, g_phys/(hbar omega l)=.1, detunings 0,.02,.1; s=2,8,16,32,64,128. Compare physical binomial weights, uniform, generic power-law and seeded random weights with matched Euclidean coupling norm (latter three are synthetic star Hamiltonian controls, not alternative Landau materials). All have G=.0282094791774 and identical collective transfer; distinct individual pair weights. Max sampled norm error 7.55e-15, energy error 1.12e-16, exact probability comparison 6.44e-15. On resonance s=2,8,16,32,64,128 central pair peaks .5,.2734375,.19638062,.13994993,.09934675,.07038609; edge analytical peaks 2^-s. At s=128 numerical edge peak rounded to zero, not a certified relative value. s=64 molecular conversion maxima at detuning 0,.02,.1: 1,.8883647883,.2414530070; uniform central on-resonance .0153846154; power central .0063671519. Random vectors independently drawn at each detuning, not same-vector detuning sweep. No arithmetic-specific enhancement or independent log mode spectrum. No primes/zeta needed even to evaluate this exact result. Numerical residuals are not interval bounds.
+
+Reproduction (executed Python core; full results regenerated by script; JSON local only):
+~~~python
+import numpy as np
+from scipy.special import roots_genlaguerre, eval_genlaguerre, gammaln
+from scipy.linalg import eigh
+from scipy.stats import binom, nbinom
+from math import pi
+import json
+def coefficients(s):
+    a=np.arange(s+1)
+    return np.exp(.5*(gammaln(s+1)-gammaln(a+1)-gammaln(s-a+1)-s*np.log(2)))/np.sqrt(4*pi)
+def projection(s,j,ratio,order):
+    t,w=roots_genlaguerre(order,s);c=(1+ratio**2)/2
+    norm=np.exp(.5*(gammaln(j+1)-gammaln(s+j+1)+gammaln(s+1)))
+    return ratio**(s+1)*c**(-s-1)*norm*np.dot(w/np.exp(gammaln(s+1)),eval_genlaguerre(j,s,t/c))
+def analytic(s,j,ratio):
+    p=(2*ratio/(1+ratio**2))**2
+    return nbinom.pmf(j,s+1,p) if p<1 else float(j==0)
+def dyn(s,kind,det,g,rng):
+    c=coefficients(s)
+    if kind=='uniform':c[:]=np.linalg.norm(c)/np.sqrt(s+1)
+    elif kind=='random':
+        c=rng.normal(size=s+1);c*=1/np.sqrt(4*pi)/np.linalg.norm(c)
+    elif kind=='power':
+        c=(1+np.arange(s+1))**(-.5);c*=1/np.sqrt(4*pi)/np.linalg.norm(c)
+    v=g*c;G=np.linalg.norm(v);H=np.zeros((s+2,s+2))
+    H[-1,:-1]=v;H[:-1,-1]=v;H[-1,-1]=det
+    e,U=eigh(H);R=np.sqrt(G*G+det*det/4)
+    t=np.linspace(0,pi/R,129);err=0.;enerr=0.;pred=0.;peak=[]
+    for i in [0,s//2,s+1]:
+        psi=U@(U[i,:,None]*np.exp(-1j*e[:,None]*t));p=abs(psi[-1])**2
+        exact=(1-G*G/R**2*np.sin(R*t)**2) if i==s+1 else (v[i]**2/R**2*np.sin(R*t)**2)
+        pred=max(pred,max(abs(p-exact)));err=max(err,max(abs(np.sum(abs(psi)**2,axis=0)-1)))
+        enerr=max(enerr,max(abs(np.sum(psi.conj()*(H@psi),axis=0)-H[i,i])))
+        peak.append(float(p.max()) if i!=s+1 else float(1-p.min()))
+    assert pred<1e-10 and err<1e-10 and enerr<1e-10
+    return [s,kind,det,G,*peak,err,enerr,pred]
+def main():
+    rng=np.random.default_rng(20261202);rows=[];ov=[];err=0.;ref=0.
+    for s in [0,2,8,16,32,64]:
+        c=coefficients(s);assert abs(c@c-1/(4*pi))<1e-14
+        assert max(abs(4*pi*c*c-binom.pmf(np.arange(s+1),s,.5)))<1e-13
+        for r in [.7,.85,1.,1.15,1.4,*rng.uniform(.7,1.4,4)]:
+            v=[]
+            for j in range(25):
+                a=projection(s,j,r,48)**2;b=projection(s,j,r,80)**2;d=analytic(s,j,r)
+                err=max(err,abs(b-d));ref=max(ref,abs(a-b));v.append(b)
+            p=(2*r/(1+r*r))**2;tail=nbinom.sf(24,s+1,p) if p<1 else 0
+            assert abs(sum(v)+tail-1)<1e-10
+            ov.append([s,r,v[0],sum(v),float(tail)])
+    for s in [2,8,16,32,64,128]:
+        for kind in ['physical','uniform','random','power']:
+            for d in [0.,.02,.1]:rows.append(dyn(s,kind,d,.1,rng))
+    print('overlap cases',len(ov),'coefficients',len(ov)*25,'max analytic error',err,'refinement',ref)
+    print('dynamics',len(rows),'max norm/energy/pred',np.max(np.array([x[-3:] for x in rows]),axis=0))
+    for x in rows:
+        if x[1]=='physical' and x[2]==0:print('resonance',x)
+    with open('c19_results.json','w') as f:json.dump(dict(overlaps=ov,dynamics=rows,analytic_error=err,refinement=ref),f,indent=2)
+if __name__=='__main__':main()
+~~~
+
+Falsifiable physical prediction: in weak conversion, with independently calibrated charge-additive magnetic lengths and internal detuning, measure conversion from a prepared molecule or coherent bright state across s; constant collective frequency 2G/hbar on resonance, contrasting the s-dependent peak from an individual atomic pair. With a molecular width mismatch, measure radial branching fractions at weak coupling after accounting for each radial energy mismatch; overlap sum rule predicts oscillator strengths, not raw off-resonant probabilities. Need actual gauge equivalence for both species and molecule, Landau gap, finite size and contact calibration, negligible additional interactions, and control of readout. This is a model-level exact result / physical identification pending. No claim of experimental confirmation or fundamental discovery.
+
+Small C16 audit correction: simultaneous total dark energy is <=E by positivity, but sum of individual time maxima at different times need not be <=E. The derived inverse-square sum bound holds for both; the additional trivial E bound only for simultaneous energy. No change to C16 inverse-square result or executed values.
+
+RESUME HERE / manager handoff: exact local product closure does arise from independent physical gauge-charge composition; however additive angular momentum and constant/linear bare energies plus s-independent collective conversion defeat a logarithmic-spectrum interpretation in this model. C19 is distinct from C18 recoil and C17 radius suppression. Retire this as a direct arithmetic generator absent a different independently specified physical mechanism; no repetitive width sweeps. P1 OPEN, independent audit pending, no routine notification. No schedule or protected workflow changes.
