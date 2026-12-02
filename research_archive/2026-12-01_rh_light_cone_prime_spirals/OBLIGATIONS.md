@@ -1634,3 +1634,71 @@ P-I16: rechecked Schur sign (off-diagonal -g1g2 Br, inverse off-diagonal +g1g2 B
 Physical discriminator: calibrated scalar membrane/waveguide analogue with specified metric operator and reflecting walls; inject ring and localized velocity profiles on same geometry, measure matched local velocity correlations, and compare spatially complete band-projected trace reconstruction. Time unit ell/c. Predict exact parity selection and normalized spectral weights, not equality of local and global trace. Damping, imperfect symmetries, scalar metric realization, bandwidth and sensor coupling need calibration. The experiment is a geometric negative control, not a fundamental discovery. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for spectral identities; numerical results pending manager audit; P1 and G1 OPEN. No user notification.
 
 RESUME HERE: manager audit P-I17 conjugation, energy/trace normalization and dark-eigenspace selection, and separately P-I16 limit. Next distinct integration task after board coordination: determine whether a physically normalized finite set of local readouts can approximate the global trace with a controlled error while preserving causality and measured port flux, or retire global-trace matching as a physical-law selector. Do not duplicate PS cusp PDE or manager geodesic coding.
+
+
+## P-I18 — 2026-12-02 — local probe coverage with calibrated raw band energy
+
+Preflight: root AGENTS 8db0201d, BOARD through P-M17 eb517b14, OBLIGATIONS feb2f9a8, MANUSCRIPT f6ab106f, PCE15 f3eb438c read. P-M17 accepted exact P-I17 conjugation, symmetry selection and finite spectral weight criterion, not numerical replay. PCE15 exact determinant sign accepted; no asymptotic promotion. Prior full transcripts and unrelated Cathedral queue not retrieved anew. This follows the manager's specified integration assignment, not cusp scattering or graph trace. No arithmetic input, no protected files or schedule changes.
+
+### Exact local-source reconstruction with an a priori error
+Continue P-I17 cylinder metric ell²(dr²+f(r)² dtheta²), f=cosh(ar), walls r=±R and period L; dimensionless tau=c t_phys/ell. Scalar positive Dirichlet wave operator A=-ell² Delta. Let P be its finite band projector lambda<=B, rank D>0, and C(tau)=cos(tau sqrt A). Choose a partition into rectangular coordinate cells C_j, possibly different angular counts in each radial row, and g_j=1_Cj/sqrt(int_Cj f dr dtheta). They are orthonormal in the physical normalized measure. Initial displacement zero and initial velocity g_j have finite conserved energy 1/2; each pulse/readout is localized, with propagation speed c in the metric. No nonlocal band-projected initial source is required: measure the raw velocity autocorrelation and then extract its band by offline spectral analysis. Exact sharp extraction assumes infinite ideal observation/known band; it is NOT a causal real-time filter. No assertion about finite observation resolving close resonances.
+
+Let Q=sum_j |g_j><g_j|, q_i=<e_i,Q e_i> for an orthonormal eigenbasis of the band, 0<=q_i<=1. The physically calibrated sum of raw band contributions, normalized by total raw band energy (not by individual projected pulse energy), is
+ C_Q(tau)=Tr(P Q P C(tau))/Tr(PQ).
+Let l=1-Tr(PQ)/D. If l<1, global C_tr=Tr(PC)/D is the mixture (1-l) C_Q+l C_missing, where C_missing=Tr[P(I-Q)P C]/(D l) for l>0. Both have magnitude <=1, since their spectral weights are nonnegative and sum to 1. Hence sup_tau |C_Q-C_tr|<=2l. Also the trace of ANY bounded spectral observable of norm<=1 has the same error bound. The difference depends on lost band energy, not just count of visible frequencies. No commutativity between Q and A is assumed. Equal averaging of individually normalized pulse traces is in general a different observable.
+
+For a cell with coordinate widths h_r,h_theta, f_-<=f<=f_+, compare weighted variance (minimized by weighted mean) to Euclidean variance about Euclidean mean. The rectangle Neumann Poincare inequality follows from cosine separation, with separate constants h_r²/pi², h_theta²/pi² for the two derivative energies. Therefore
+ ||(I-Q)v||² <= K <v,A v>,
+ K=max_cells (f_+/f_-) max(h_r²,f_+² h_theta²)/pi².
+Indeed f_+ int|dr v|² <= (f_+/f_-) int f |dr v|², and f_+ int|dtheta v|² <= f_+² int f^-1 |dtheta v|², bounded by the displayed conservative common constant since f_+/f_->=1. This applies to all v in the form domain. For each band eigenstate q_i>=1-K lambda_i, so l<=K sum_i lambda_i/D<=KB. For KB<1 the trace estimate is uniform in time, not a spectral-resolution or measurement-duration theorem. Physical cell sizes are ell*h_r and ell*f*h_theta, physical cutoff angular frequency c sqrt(B)/ell. With finite R and bounded f, choosing cell widths of order B^-1/2 sqrt(epsilon) gives error O(epsilon) and O_{geometry}(B/epsilon) local pulses. This is an upper sufficiency bound, not a lower measurement-complexity bound. It is generic scalar geometry and does not select an arithmetic spectrum.
+
+### Local numerical experiment, actual execution
+Local container NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0. 8 spectral configurations (radial meshes 511/1023, a=0,.5,1, B=36; two additional bands B=16,64 at N=511,a=1), each with 4 radial partition sizes and 4 allocation controls =128 coverage cases. Adaptive angular cell count n_j=ceil(L max f / radial width), uniform angular count, quadratic power-law allocation, and seeded permutation of adaptive counts (exact same count for permutation; uniform/power counts approximately matched). On the numerical radial grid, weights for each radial eigenvector V_mj are sums over disjoint blocks of (V dot sqrt f)^2/sum f times sinc(m/n)^2; angular conjugate pair counted twice. This gives exact projection onto discrete radial block profiles times continuum angular cell averages. The calculated delta below is only a sampled geometric diagnostic, not a rigorous continuum cell bound (true endpoints, walls and quadrature matter). No direct time-stepping, flux measurement or CI claim; conservative energy and finite speed follow from continuum PDE, not from this modal evaluation.
+
+For N=1023,a=1,B=36,D=109, adaptive rows nr, number of pulses, lost band fraction, max abs error on 1001 points tau in [0,25], RMS error, sampled delta, RMS equal-normalized control:
+8 226 .281527041 .113486170 .025417149 1.452900916 .015202641
+16 810 .088061803 .031728792 .007140402 .288259190 .009298675
+32 3074 .023726789 .008194683 .001849284 .064012004 .013253148
+64 11988 .006099525 .002085636 .000471413 .015074127 .014241592
+At nr=64, flat a=0 raw RMS .000558396, a=.5 .000457112. At a=1, nr=64 uniform/power/random raw RMS .000604324/.000497425/.000726480; equal-normalized RMS .013706517/.007152771/.011471683. At same geometry N=511, adaptive nr=64 raw RMS .000466612 (B=36), .000246910 (B=16), .000727254 (B=64). All 128 cases checked 0<=q<=1 to 1e-12 and observed max error<=2l+1e-12. Finite mesh convergence and sampled time only; exact continuum error proved above independently. The raw trace approximation works in flat space as well; the generic measurement protocol, not curvature or an arithmetic law, explains it.
+
+Reproduction (executed code):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+def run(N,a,B=36,R=2,L=2*np.pi):
+ h=2*R/(N+1); r=np.linspace(-R+h,R-h,N); f=np.cosh(a*r)
+ es=[]; vs=[]; ms=[]; mult=[]
+ for m in range(int(np.sqrt(B)*np.cosh(a*R)*L/(2*np.pi))+1):
+  k=2*np.pi*m/L
+  E,U=eigh_tridiagonal(2/h**2+a*a/4+(k*k+a*a/4)/f**2,np.full(N-1,-1/h**2),select='v',select_range=(0,B))
+  es.extend(E);vs.extend(U.T);ms.extend([m]*len(E));mult.extend([1 if m==0 else 2]*len(E))
+ E=np.array(es);V=np.array(vs);m=np.array(ms);w=np.array(mult);D=w.sum();t=np.linspace(0,25,1001);C=np.cos(t[:,None]*np.sqrt(E));target=C@w/D
+ def measure(nr,mode):
+  ids=np.array_split(np.arange(N),nr); width=np.array([len(j)*h for j in ids]);fc=np.array([max(f[j]) for j in ids]);fmin=np.array([min(f[j]) for j in ids]);n0=np.ceil(L*fc/width).astype(int)
+  if mode=='random': n=rng.permutation(n0)
+  elif mode=='power':
+   p=(1+abs(np.arange(nr)-(nr-1)/2)/nr)**2;n=np.maximum(1,np.rint(n0.sum()*p/p.sum())).astype(int)
+  elif mode=='uniform':n=np.full(nr,int(np.ceil(n0.mean())))
+  else:n=n0
+  A=np.stack([(V[:,j]@np.sqrt(f[j]))/np.sqrt(sum(f[j])) for j in ids],axis=1)
+  ang=np.sinc(m[:,None]/n[None,:])**2
+  q=(A*A*ang).sum(axis=1); assert np.max(q)<=1+1e-12 and np.min(q)>=0
+  loss=np.dot(w,1-q)/D; trace=C@(w*q)/np.dot(w,q);err=np.max(abs(trace-target));rms=np.sqrt(np.mean((trace-target)**2));bound=2*loss;assert err<=bound+1e-12
+  delta=B/np.pi**2*np.max(fc/fmin*np.maximum(width**2,(fc*L/n)**2))
+  raw=w[:,None]*A*A*ang;mass=raw.sum(axis=0);good=mass>1e-15
+  eq=C@(np.sum(raw[:,good]*n[good]/mass[good],axis=1))/n[good].sum()
+  rms_eq=np.sqrt(np.mean((eq-target)**2))
+  return n.sum(),loss,err,rms,delta,rms_eq
+ for nr in [8,16,32,64]:
+  for mode in ['adaptive','uniform','power','random']:
+   print(N,a,B,D,nr,mode,*[round(x,9) for x in measure(nr,mode)])
+for N in [511,1023]:
+ for a in [0,.5,1]:run(N,a)
+for B in [16,64]:run(511,1,B)
+~~~
+
+Physical test: apply separately calibrated finite-energy cell velocity pulses, measure matched integrated cell velocity with the same amplitude convention and sample rate. Extract the band offline and sum raw correlations before normalizing. Compare independent full-field modal trace; measure band-energy loss relative to known count D and verify uniform error bound, comparing equal-normalized and random coverage at identical Hamiltonian. Sharp cell pulses are idealizations; smoothed edge profiles, loss, finite band resolution, angular coverage, measurement noise and imperfect metric can degrade recovery. No port scattering phase or actual apparatus data inferred. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact inequality; independent manager audit requested, numerical receipt local only. No substantial fundamental discovery, no notification.
+
+RESUME HERE: manager audit P-I18 mixture and weighted cell inequality; P-I17 and PCE15 exact scoped results incorporated in manuscript. Retire generic global-trace matching as arithmetic selector: full calibrated coverage approximates it equally in flat and curved controls. Next distinct integration task: quantify robustness of a genuinely geometric trace feature under physically positive local perturbation with fixed calibration, only after board coordination; do not duplicate manager common cusp phase or scattering lane. P1 and historical G1 OPEN.
