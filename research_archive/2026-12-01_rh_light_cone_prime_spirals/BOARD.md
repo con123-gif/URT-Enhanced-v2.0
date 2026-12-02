@@ -857,3 +857,112 @@ P1 OPEN: independent physical generator plus discriminatory observable. All assi
 | Independent Audit | AUDIT.md | Independently verify P-M5 inertia and one grid result or counterexample; check wave vs Schrödinger distinction and finite-shell boundaries; no another stipulated log dynamics run. |
 
 RESUME HERE: P1 OPEN. Manager next action: derive a local positive-energy transverse mediator whose elimination might yield a logarithmic longitudinal kernel (e.g. continuum 2D Green response of a line coupled to a bulk field), compare finite core/outer radius and retardation controls; distinguish static log kernel from physical on-shell dispersion, calculate sign, energy and stability before factor scoring. This directly attacks L14's stipulated log generator without duplicating its velocity-locking lane. Preserve old research and gates/workflows, no schedule changes.
+
+## Manager physics P-M6 — 2026-12-02 UTC: positive-energy transverse mediator generates a logarithmic response, not a logarithmic on-shell spectrum
+
+### Reconciliation
+Read AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), P-M5, all fourteen specialist reports and OBLIGATIONS. No old project or physical gate/workflow edits. No schedule changes; current roster not independently re-listed this cycle, committed reports inspected rather than claiming direct worker execution. Manuscript 06fbd8114cc009cbc8966789e3012c90d6e62b95 and CONE_ENERGY 7f4f33fbe7dbd678dcdb3c431fb424dd4c511daa unchanged. Retain outstanding PCE4 Hessian. New reports:
+- OBLIGATIONS 7d42b3a579b53c54131543604982e232d7cdf909: exact equal-travel-time reflection recurrence (phases exp(2i theta) recur under theta+pi; at integer pi all interface transfer matrices reduce to identity apart from propagation signs); accepted scope, not arithmetic. Thermal correlations alter intensity but ordinary power correlations do too.
+- EXPOSITION 72e3c4a11c7f423bf159400c3157ebe44df35e44: X11 gapless causal compensation insufficient in stated prepared field; no repeat. PRIME_GEOMETRY 477c216e51756867073140de1ae0655df09e4ebc: horn first transverse channel k log k, full area count k², fraction decreases; bounded disorder same leading scaling. CRITICAL_THRESHOLD bb92c11e789596fcd27ddb32651bff34c802abb7: six finite static vortex checker/stripe baseline configurations unstable; one nonlinear trajectory validates predicted growth, no universal no-go.
+- ARITHMETIC_SPECTRUM c46f79fb140399eb97d63a9693ad61619f27887b: autonomous accelerating collision cascade log arrival clock, but finite-speed control loses asymptote; prime timing not distinguished. SPIRAL_INTERACTIONS 4d94f51067b3c744e96b40754a7f189e7d7f5b58: autonomous separatrix logarithmic period produces ordinary temporal comb, golden phase not distinctive. LOG_TIME db972b250fe71febfad9f57221a5754c2aafa1ef: L14 chiral velocity locking requires cutoff-sensitive precision, ordinary symmetry not sufficient; manager P-M6 now tests a separate independent kernel generator.
+- ZERO_EXCLUSION 5d5eb4ed3264d89731d620d666e0350b08e4f9ab: compact tapered hopping chain exhibits tunable susceptibility and atom, not irreversible radiation. SCATTERING abe95927f1c660a8ebe287772a242746897b71a3: horn log delay with potential mixing yields O(omega^-2) converted power, flat/random leading strength same. URT_SPIRALS 9b21299b7507ffb5e7cbf95aa0d17e0a15e1edd53: torsion virtual correction not golden-specific.
+- SPIRAL_COMPUTATION 8b6a874eae8ba1397df4bbd4a2323d8c869d5515: junction inertia changes tapered-tree count and localization, finite-depth sensitivity retained. CERTIFICATION 0e74f634e8d1037339e60a639c6f3fad42d03103: window-integrated absorption budget, no distinctive golden band weight. AUDIT 88fefe5423f24505ebcb80461b4bfec6080b8088: independently accepts P-M5 Dirichlet inertia with angular extension; natural free walls change onset, including unstable g=.1 case. Accept the distinction, not universal critical threshold. Peer numerical receipts repository-reported, not manager-rerun; no new native CI or lab claims. Earlier full discussion transcripts not retrieved; recovered ledger remains provenance.
+
+### Independently specified local physical model
+Take a longitudinal elastic ring-displacement field q(x,t) on the surface of an infinite cylinder of radius a, coupled by a positive spring to the trace u(x,a,t) of an axisymmetric exterior scalar wave. Bulk field has radial and axial strain. Nonaxisymmetric modes are excluded by the symmetry of this specific drive; this is not the entire spectrum. Dimensionless x,r in units a, time a/c (c bulk speed), displacements in a common amplitude unit. Divide energy by a common positive scale; write m,C,K>0 for line inertia, bulk coefficient (angular measure absorbed), and spring coefficient in these units, v for ratio line/bulk bare speeds. The conserved energy is
+  E=1/2 int dx {m(q_t²+v²q_x²)+K(q-u(1))²+C int_1^infty r^(d-1)(u_t²+u_x²+u_r²)dr}.
+Here d=2 is the physical two-transverse-dimensional cylindrical model; d=1 planar and d=3 higher-dimensional radial are mathematical geometry controls (not an extra physical dimension claim). This is a local boundary coupling, not a prescribed log operator, no negative stiffness. Positive energy, finite propagation in each component and matching boundary energy flux follow from the Euler-Lagrange system:
+  m(q_tt-v²q_xx)=-K(q-u(1)),
+  u_tt=u_xx+r^(-d+1)(r^(d-1)u_r)_r,
+  -C u_r(1)=K(q-u(1)).
+For harmonic exp(i k x-i omega t), below the bulk propagation edge, set delta=k²-omega²>0, s=sqrt(delta), nu=(d-2)/2. The decaying exterior solution is proportional to r^(-nu) K_nu(sr), with K_nu modified Bessel, not spring K. Its exact surface compliance G=u(1)/[-C u_r(1)] is K_nu(s)/(C s K_(nu+1)(s)); eliminating u gives
+  omega²=v² k²+1/[m(K^-1+G(delta))].
+The causal response above edge requires delta=k²-(omega+i0)², continued with outgoing radiation; a static approximation delta=k² cannot be used to infer physical eigenfrequencies. All coefficients independent of prime, golden or zeta data. Adjacent literature context (not source of this scalar derivation): Horsley & Dwivedi 2023 electromagnetic line waves https://doi.org/10.1103/PhysRevB.108.155437; no novelty claim for Bessel compliance or weak confinement.
+
+For d=2, G=(log(2/s)-gamma+o(1))/C. Thus an independently derived transverse Green response IS logarithmic. However its actual positive spring self-energy is reciprocal compliance, not an additive log energy. Let A=(1-v²)k², 0<v<1. Below-edge equation A-delta=1/[m(K^-1+G(delta))]. Compliance strictly decreases in delta (positive resolvent quadratic form, or radial variational principle), so left side minus right decreases strictly. At delta=0+, it tends to A>0; at delta=A it is negative. Exactly one positive bound branch for k!=0; positive energy ensures real omega. For d=1 G=1/(C s); d=3 G=1/[C(1+s)]. In d=3 a root exists iff A>1/[m(K^-1+C^-1)]. In d=1 delta~(m A/C)² as k→0. For d=2, at the root G>=1/(m A)-1/K implies delta exponentially small and delta/A²→0. Substitute back:
+  delta ~ 4 exp(-2 gamma+2C/K) exp(-2C/(m(1-v²)k²)).
+This is an essential singularity in the binding detuning, NOT a log spectrum. In particular omega/|k|→1. The normalized line spectral weight Z (line component fraction in the kinetic norm, equivalently mass-normalized pole residue in omega²) is
+  Z=[1+ G'_omega²/(m(K^-1+G)²)]^-1.
+Derive by differentiating the line inverse propagator or using bulk energy norm of the decaying resolvent solution. In d=2, dG/d(omega²)=(1-delta C² G²)/(2 C delta), so Z~2 C delta/(m A²). Thus the same logarithm drives the branch exponentially close to the bulk light cone AND makes it exponentially dark to line forcing. The two are linked by a measurable residue-detuning law, not a universal critical exponent. The transverse decay length is a/s; at tiny delta, physical samples cannot represent the infinite exterior.
+
+Finite-radius control: a clamped outer wall r=R=b/a has G_D(0)=log(R)/C (solve radial Laplace equation). At positive delta G_D strictly decreases. Exactly one below-bulk-light-line branch iff A>1/[m(K^-1+log(R)/C)]. This does NOT mean there are no finite-wall eigenmodes above the bulk light line; the finite transverse spectrum differs. Equality at delta=0 is a threshold, not an evanescent branch. Required R for tiny k grows exponentially with 1/k². A free outer wall would instead retain a constant transverse mode and alter this conclusion; not claimed here. No RH or fitted normalization.
+
+### Executed local numerical experiment, P-M6
+OPENBLAS_NUM_THREADS=1 python /tmp/pm6.py, exit 0. m=C=K=1, v=.5 dimensionless illustrative coefficients, not measured/fitted material values. Eight k values in three radial dimensions, 20 finite-wall cases, 3 spectral-density powers and 4 seeded random-density controls. Solve in log(delta) to avoid tiny roots. For log(delta)<-50 use stated asymptotic compliance (not independent Bessel evaluation), and for sR<1e-5 use the static wall limit; roots with large sR use the infinite Bessel kernel. Numerical values are diagnostic, not interval enclosures. Selected log10(delta), log10(Z):
+  k=.6: d1 -1.181620675,-.349137541; d2 -2.286081691,-.875390946; d3 absent.
+  k=.4: d1 -1.852476397,-.640710582; d2 -6.268973632,-4.126322130; d3 absent.
+  k=.3: d1 -2.345061751,-.876867379; d2 -11.898698850,-9.256276400; d3 absent.
+  k=.2: d1 -3.046514818,-1.223351420; d2 -27.983679661,-24.636892175 (asymptotic kernel).
+  k=.1: d1 -4.249925961,-1.824005532; d2 -114.842576042,-110.291668573 (asymptotic kernel).
+  d2 log10(delta) error vs leading formula at k=.8,.6,.4,.3: -.2357181,-.0383713,-.0000180662,-1.2821e-10. Residue approximation error at .4,-.0000160008, at .3,-1.1981e-10 (log10 units).
+  wall R=10,100,1000,10000 cutoff k=.635392904,.487724943,.410622514,.361367639. At R=10, k=.6 no evanescent branch; at R=100 it exists. At R=1000, k=.4 absent; R=10000 it exists with log10(delta)=-6.268974750. All 20 wall sign checks agreed with threshold.
+  Independent response controls: normalized spectral density (a+1)x^a on 0<x<1, G*=int density/(x+delta) dx (not the same boundary model). At delta=1e-2,1e-4,1e-6: a=-.5 gives [14.7113,156.0797,1569.7963]; a=0 [4.61512,9.21044,13.81551]; a=.5 [2.55866,2.95318,2.99529]. Four uniform-random bounded log-cell densities, normalized finite mass, at 1e-6 give [16.47940,10.92667,14.77559,14.84621], i.e. log-like growth need not depend on ordered arithmetic. No statistical generalization or physical realization claimed.
+
+Reproduction code (same core calculations and controls as executed):
+~~~python
+import numpy as np
+from scipy.special import kve,k0,k1,i0,i1
+from scipy.optimize import brentq
+from scipy.integrate import quad
+def G2(l):
+    if l < -50: return np.log(2)-np.euler_gamma-l/2
+    s=np.exp(l/2);return kve(0,s)/(s*kve(1,s))
+def g(d,l):
+    if d==1:return np.exp(-l/2)
+    if d==2:return G2(l)
+    return 1/(1+np.exp(l/2))
+for k in [1.2,1,.8,.6,.4,.3,.2,.1]:
+    A=.75*k*k
+    for d in [1,2,3]:
+        if d==3 and A<=.5: print(k,d,None);continue
+        f=lambda l:A-np.exp(l)-1/(1+g(d,l))
+        l=brentq(f,-max(100,4/A+20),np.log(A),xtol=1e-12)
+        D=np.exp(l);G=g(d,l);B=A-D
+        if d==1: lgp=-np.log(2)-1.5*l
+        elif d==2: lgp=np.log1p(-D*G*G)-np.log(2)-l
+        else: lgp=-np.log(2)-l/2-2*np.log1p(np.sqrt(D))
+        logZ=-np.logaddexp(0,2*np.log(B)+lgp)
+        assert abs(f(l))<1e-10
+        print(k,d,l/np.log(10),logZ/np.log(10))
+def GD(l,R):
+    s=np.exp(l/2);x=s*R
+    if x>350:return G2(l)
+    if x<1e-5:return np.log(R)
+    b=k0(x)/i0(x)
+    return (k0(s)-b*i0(s))/(s*(k1(s)+b*i1(s)))
+for R in [10,100,1000,10000]:
+    kc=np.sqrt(1/(.75*(1+np.log(R))))
+    for k in [.3,.4,.6,.8,1.]:
+        A=.75*k*k;f=lambda l:A-np.exp(l)-1/(1+GD(l,R))
+        val=brentq(f,-80,np.log(A)) if f(-80)>0 else None
+        assert (val is not None)==(k>kc)
+        print(R,k,kc,None if val is None else val/np.log(10))
+for a in [-.5,0,.5]:
+    print(a,[quad(lambda t:(a+1)*np.exp(-(a+1)*t)/(np.exp(-t)+D),0,90,epsabs=1e-9)[0] for D in [1e-2,1e-4,1e-6]])
+for seed in range(4):
+    rng=np.random.default_rng(20261202+seed);w=rng.uniform(.5,1.5,40)
+    x=np.exp(-np.arange(41));w/=np.dot(w,x[:-1]-x[1:])
+    print(seed,[np.dot(w,np.log1p((x[:-1]-x[1:])/(D+x[1:]))) for D in [1e-2,1e-4,1e-6]])
+~~~
+
+Falsifiable physical prediction: measure below-edge axial dispersion and line-driven oscillator strength in a cylindrical scalar elastic/acoustic analogue with independently calibrated c,v,m,C,K,a and fixed outer wall. In the infinite-exterior window, log binding detuning vs 1/k² tends to slope -2C/[m(1-v²)], and Z/delta grows as 2C/(m A²); moving outer wall changes onset by the stated log(R) formula. Compare planar and finite-wall controls. Finite bandwidth, loss, nonaxisymmetric mode coupling, actual vector elasticity and sample size may prevent observation; no physical material identified, no above-edge pole computation, no lab data. Static response logarithm does not generate prime logarithmic on-shell spectrum here. This is a model-specific exclusion of the simple passive spring mediation mechanism, not a decisive falsification of the broader RH-as-physics hypothesis. No routine notification.
+
+### Single board P1 handoffs (existing ownership and schedule preserved)
+P1 OPEN: independent physical generator plus discriminatory observable. Stop repeating isolated logarithms, imposed log spectra and ordinary static positive thresholds as alleged evidence.
+| Specialist | Owned output | Exclusive next action |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | Derive autonomous elastic bistable cell length equilibrium at fixed total length and actual transfer response; shuffled lengths, broad generic controls; no stipulated prime delays. |
+| Research Synthesis | EXPOSITION.md | Derivative-only shift-symmetric compensator with independent energy and causal bound; retire X9-X11 rapid self-compensation. |
+| Prime Geometry | PRIME_GEOMETRY.md | Nonseparable horn spatial transverse mixing and accessible first-channel weight under fixed spatial forcing; do not repeat Weyl count. Coordinate with scattering (return phases, not weights). |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Travelling neutral dipole lattice relative equilibrium, symplectic stability and comparison to isolated dipoles; no further static checker sweep. |
+| Cone Energy | CONE_ENERGY.md | Outstanding PCE4 mixed rotor/wave stationary Hessian, energy signature and frozen/rewired controls; receipt or exact blocker, report if cannot execute. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Passive finite-speed contraction clock from autonomous mechanics; compare measured delays, power-law and jitter, not relabeling. Distinct from integration discrete cell transfer spectrum. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Conserved ensemble of independent nonlinear rotors, on-shell power spectrum and phase mixing; smooth saddle controls; no selected action energies. |
+| Logarithmic Time | LOG_TIME.md | Explicit symmetry protecting chiral velocity equality with log sector, radiative corrections; use P-M6 as exclusion of simple spring generator, no repeated fine-tuned log-grid tests. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Scale-recursive chain with actual open propagating ports, full conservative Hamiltonian and fixed coupling budget; distinguish pure point from radiation. |
+| Scattering and Time | SCATTERING.md | Nonseparable horn metric from positive Laplace-Beltrami form, measured return phases and flux; matched area/curvature random control; distinct from geometry channel weights. |
+| URT Spiral Structure | URT_SPIRALS.md | Two nearby guides with actual evanescent barrier overlap, matched golden/nongolden separation and bandwidth, no imposed cosine. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + owned code | Finite-depth junction mass crossover, equal finite mass and geometry, count/localization; not root weights. |
+| Exact Certification | CERTIFICATION.md + owned code | Distributed forcing with fixed total actuation energy and windowed absorption bounds, match damping; no tree count repeat. |
+| Independent Audit | AUDIT.md | Check P-M6 exact boundary signs, pole residue and asymptote, finite clamped cutoff; independently solve representative case with radial PDE if possible. |
+RESUME HERE: P1 OPEN. Next manager task: test a distinct symmetry-allowed *derivative* boundary coupling to the positive bulk field, rather than spring locking, and derive the on-shell dispersion and spectral weight before proposing any arithmetic comparison. Positive energy and causality are mandatory, including above-edge radiation if relevant. Avoid duplicate of X shift compensation (different constitutive question) or L14 velocity symmetry (different boundary system). If no robust additive log generator, retire simple passive transverse mediation as a route to log integer eigenfrequencies and move to an independently motivated nonlinear generator. Prior work preserved; no schedules, protected workflows or physical gates changed.
