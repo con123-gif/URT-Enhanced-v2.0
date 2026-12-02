@@ -1514,3 +1514,87 @@ print('random min median max',np.min(R,0),np.median(R,0),np.max(R,0))
 ~~~
 
 **Manager handoff:** RETIRED / SUPERSEDED as sufficient arithmetic generator: both the independent logarithmic shear clock and its leading-order nonlinear conversion into confined acoustics yield ordinary, controllable frequency selection. Conditional model identities internally established; physical identification OPEN. Distinguish DC/second-harmonic drive, transient natural modes, force overlaps, and actual measured response. This is not a falsification of the general RH-as-physics hypothesis or a new universal physical law. No routine notification. RESUME HERE: do not refine externally prescribed pump spectra further; select a distinct reciprocal field candidate with independent conserved action and a discriminating local observable, after checking manager and peer overlap. No claim of spontaneous arithmetic mode generation.
+
+
+## X19 — 2026-12-02 UTC: reciprocal exciton/strain action, spontaneous modulation and the finite-volume instability threshold
+
+Manager P-M13 handoff, synthesis lane only. Previous X18 externally maintained magnetic pump is retired. Preflight read AGENTS.md, BOARD.md (blob 8d91a95ee059771b97ceab1ae0c8c9796df54a91), X18, LOG_TIME L23, PCE13, PS12 and U12b, checked ZERO_EXCLUSION and SPIRAL_INTERACTIONS headings for overlap. The current model is a spatial reciprocal exciton/strain chain, not the shared triad, proper-time ring, externally forced acoustic daughter or GP vortex lattice. No prior Zakharov/Langmuir/ponderomotive matches in board or these searched reports; not a claim of literature novelty. Physical literature context: https://doi.org/10.1103/PhysRevA.100.043610 (pumped polariton/acoustic system, not our autonomous model); https://arxiv.org/abs/1103.2003 (coupled condensate/phonon dispersion); https://doi.org/10.1103/PhysRevA.46.3198 (generic lattice modulation instability).
+
+Hypothesis: reciprocal self-generated strain might select discrete modes or a universal stability threshold while conserving independent wave action, without encoding primes. Test in an autonomous classical periodic ring of N sites. In nondimensional canonical units, a_j complex wave amplitude, q_j displacement, p_j conjugate momentum, s_j=q_(j+1)-q_j, L=2I-shift-shift^(-1). H=J a* L^alpha a + sum_j [p_j²/2+c² s_j²/2+g s_j |a_j|²], J,c>0, g real. Physical primary alpha=1 is nearest-neighbor hopping; fractional alpha controls are deliberately nonlocal spectral power-law couplings, not causal local alternatives. For units, choose lattice spacing ell, time t0, energy E0, q scale ell (or any chosen displacement unit), wave amplitude scale sqrt(E0 t0) in canonical action units, p scale E0 t0/ell; the mechanical mass scale E0 t0²/ell² sets dimensionless mass to one. Angular rates in units 1/t0, wavenumber in 1/ell, no universal numerical constants inferred.
+
+Hamilton equations i a_t=J L^alpha a+g s a, q_t=p, p_t=-c² L q+g (|a_j|²-|a_(j-1)|²). The independent invariants are H, Q=sum |a|² and P=sum p (global phase and displacement symmetries). The coupling is reciprocal, not a driven source. H >= -g² Q²/(2c²) at fixed Q, by completing the strain square and sum |a|⁴<=Q². In particular this is bounded below at fixed action but not globally nonnegative without a density interaction or fixed-Q offset. The homogeneous A real, q=p=0 is stationary.
+
+For a perturbation u+iv about A, mode k=2pi m/N, l=4 sin²(k/2), d=l^alpha, the linearization yields u_t=J d v, v_t=-J d u-g A s, s_tt=-c² l s-2g A l u. Hence
+    (omega²-J² d²)(omega²-c² l)-2J g² A² d l=0.
+For m nonzero the sum of the two squared frequencies is positive and discriminant nonnegative, so a negative squared frequency occurs iff J c² d < 2 g² A². Growth gamma=sqrt(-omega_minus²). The zero mode is excluded from strain because periodicity forces sum s=0; it is not an unstable mode. The exact finite-volume onset is A_c=c sqrt(J/(2g²)) (4 sin²(pi/N))^(alpha/2) for g nonzero. Thus for alpha=1 A_c~sqrt(2) pi c sqrt(J)/(|g| N); fixed nonzero A has no positive onset in infinite volume. The mode at the first onset is marginal (zero eigenvalue); no nonlinear stability statement at equality. Frozen strain instead yields only real J d frequency. These are actual dynamical growth rates (not zeta frequencies or level ranks). Small seeds in an unstable mode imply a logarithmic waiting time gamma^(-1) log(target/seed) within the linear regime, an ordinary instability clock, not a logarithmic spectrum.
+
+Executed locally in Python/NumPy/SciPy, float64, OPENBLAS_NUM_THREADS=1, exit 0. Twelve nonlinear ODE integrations (including a frozen strain, a below-onset, a refinement, a broadband seed and repeated controls); five N spectra, 32 seeded random parameter spectra and four onset-size comparisons. Reference N=64,J=c=1,g=.7,A=.8, maximal growth m=6, predicted .2530634137373, measured log density Fourier slope .2530634005178; refined .2530634102767. Frozen strain same initial real perturbation but no growing eigenvector (q=p=v=0) gives fit slope -.0428424 over the finite window, an oscillatory amplitude, NOT true exponential decay. Below onset A=.04, m=1, gamma=0, similarly bounded oscillations over sampled duration. Broadband noise eps=.005 with q=p=0 gives density coefficient of variation .0128352 initially, max 2.59777 and final 2.04452 at t=50: autonomous inhomogeneity appears, not a proven stationary packet. Largest sampled normalized energy drift 1.44e-9, Q relative drift 9.71e-10, P absolute drift 1.58e-14; energy normalization is a reference extensive scale, not division by near-zero H. For growing-mode cases gamma fit relative error <.002 (actual reference much smaller). All assertions executed successfully.
+
+N=32,64,128,256,1024 peak k=.589049,.589049,.539961,.564505,.558369 and growth=.253063,.253063,.253999,.254439,.254491; unstable positive k counts 4,8,16,33,132, so widening volume fills a band rather than a fixed isolated ladder. A=.4,.6,.8,1 at N=64 shifts peak m=3,4,6,7 and gamma=.072826,.152913,.253063,.368993. Spectral power-law alpha=.5,1,1.5 shifts peak m=4,6,7 with gamma=.201937,.253063,.268362; measured slopes agree. 32 seeded random global parameter controls J∈[.6,1.4], c∈[.7,1.3], g∈[.4,1], A∈[.5,1] at N=128: peak k min/median/max=.343612/.613592/1.472622; gamma=.083366/.267017/.812769; unstable counts 9/17.5/64. Random parameters are not random spatial disorder, no claim about disorder. Finite onset A_c at N=16,32,64,128: .3941419704,.1980245274,.09913167215,.04958076888. In each case .99 A_c yields no growing mode; 1.01 A_c yields peak gamma=.0200844,.00534464,.00135871,.000341128. These thresholds and mode selection depend on independently adjustable density, stiffness, coupling and size. No prime labels, zeta amplitudes, golden pitch or fitted constants entered the model.
+
+Falsifiable physical prediction: prepare a coherent nearly uniform band-bottom field in a freely responding elastic ring; independently measure hopping, stiffness, deformation potential and density. Seed a spatial Fourier perturbation and measure growth in density and strain, including their predicted relative sign s/u=-(gamma²+J² d²)/(J d g A). Increase size at fixed density, clamp the strain, and vary independently calibrated coupling. The onset scales as 1/N for local hopping and disappears with clamping. If the measured growth/phase and threshold fail these matched predictions, this simple reciprocal model is falsified; additional physics would be required. No direct lab measurement; mean-field nondissipative approximation, finite classical lattice, no radiation/quantum depletion, no exact light cone for Schrödinger hopping, no continuum nonlinear stability or long-time spectrum inferred.
+
+Reproduction (exact executed script; the density Fourier slope for stable/frozen cases is only a diagnostic):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(20261202)
+N=64
+
+def spectrum(J,c,g,A,N,alpha=1):
+    k=2*np.pi*np.arange(N//2+1)/N; l=4*np.sin(k/2)**2; d=l**alpha
+    b=(J*d)**2; e=c*c*l; z=2*J*g*g*A*A*d*l
+    lower=.5*(b+e-np.sqrt((b-e)**2+4*z))
+    lower[1:]=(b[1:]*e[1:]-z[1:])/(.5*(b[1:]+e[1:]+np.sqrt((b[1:]-e[1:])**2+4*z[1:])))
+    return k,l,np.sqrt(np.maximum(0,-lower))
+
+def run(J=1,c=1,g=.7,A=.8,N=64,mode=None,alpha=1,freeze=False,eps=1e-5,tol=1e-9,nonlinear=False):
+    k,l,grow=spectrum(J,c,g,A,N,alpha); m=int(np.argmax(grow)) if mode is None else mode
+    lam=l[m]; d=lam**alpha; gamma=grow[m]; x=np.arange(N); D=(4*np.sin(np.pi*np.fft.fftfreq(N))**2)**alpha
+    L=lambda a: np.fft.ifft(D*np.fft.fft(a))
+    diff=lambda a: np.roll(a,-1)-a
+    back=lambda a: a-np.roll(a,1)
+    lap=lambda a: np.roll(a,-1)+np.roll(a,1)-2*a
+    u=eps*np.cos(k[m]*x); v=np.zeros(N); q=np.zeros(N); p=np.zeros(N)
+    if gamma>0 and not freeze and not nonlinear:
+        v=gamma*u/(J*d); strain=-(gamma**2+(J*d)**2)*u/(J*d*g*A)
+        q=np.fft.ifft(np.fft.fft(strain)/np.where(np.arange(N)==0,1,np.exp(2j*np.pi*np.fft.fftfreq(N))-1)).real; p=gamma*q
+    if nonlinear:
+        u=eps*rng.normal(size=N);u-=u.mean();v=eps*rng.normal(size=N);v-=v.mean()
+    a=A+u+1j*v
+    def rhs(t,z):
+        a=z[:N]+1j*z[N:2*N];q=z[2*N:3*N];p=z[3*N:];s=diff(q)
+        at=-1j*(J*L(a)+g*s*a)
+        pt=c*c*lap(q)+g*back(abs(a)**2)
+        if freeze: pt*=0;p=p*0
+        return np.r_[at.real,at.imag,p,pt]
+    def obs(z):
+        a=z[:N]+1j*z[N:2*N];q=z[2*N:3*N];p=z[3*N:];s=diff(q)
+        H=J*np.vdot(a,L(a)).real+.5*(p@p+c*c*(s@s))+g*np.dot(s,abs(a)**2)
+        Q=np.vdot(a,a).real
+        return H,Q,p.sum(),np.std(abs(a)**2)/np.mean(abs(a)**2),abs(np.fft.fft(abs(a)**2- Q/N)[m])/N
+    tmax=50 if nonlinear else min(30,4/max(gamma,0.01));ts=np.linspace(0,tmax,301)
+    s=solve_ivp(rhs,(0,tmax),np.r_[a.real,a.imag,q,p],t_eval=ts,rtol=tol,atol=tol*.01,method='DOP853');assert s.success
+    R=np.array([obs(z) for z in s.y.T]); scale=N*(J*A*A+c*c*A*A+g*A**4)
+    err=np.max(abs(R[:,0]-R[0,0]))/scale; qerr=np.max(abs(R[:,1]/R[0,1]-1));perr=np.max(abs(R[:,2]-R[0,2]));assert max(err,qerr,perr)<2e-7
+    slope=np.polyfit(ts,np.log(np.maximum(R[:,4],1e-30)),1)[0]
+    if gamma>0 and not freeze and not nonlinear: assert abs(slope/gamma-1)<.002
+    return [m,gamma,slope,err,qerr,perr,R[0,3],R[-1,3],R[:,3].max()]
+
+if __name__=='__main__':
+    print('reference',run());print('refine',run(tol=1e-11)); print('frozen',run(freeze=True));print('below',run(A=.04,mode=1));print('nonlinear',run(eps=.005,nonlinear=True))
+    for N in [32,64,128,256,1024]:
+        k,l,g=spectrum(1,1,.7,.8,N);m=np.argmax(g);print('size',N,'peak k, growth, unstable count',k[m],g[m],np.count_nonzero(g>0))
+    for a in [.5,1,1.5]:
+        print('power',a,run(alpha=a))
+    for A in [.4,.6,.8,1.]: print('density',A,run(A=A))
+    out=[]
+    for i in range(32):
+        J,c,g,A=rng.uniform([.6,.7,.4,.5],[1.4,1.3,1.,1.]); k,l,b=spectrum(J,c,g,A,128); m=np.argmax(b);out.append([k[m],b[m],np.count_nonzero(b>0)])
+    print('random spectra min median max',np.min(out,0),np.median(out,0),np.max(out,0))
+    for N in [16,32,64,128]:
+        k,l,b=spectrum(1,1,.7,1,N); ac=np.sqrt(l[1]/(2*.7**2));print('threshold',N,ac, spectrum(1,1,.7,.99*ac,N)[2].max(),spectrum(1,1,.7,1.01*ac,N)[2].max())
+        assert spectrum(1,1,.7,.99*ac,N)[2].max()==0 and spectrum(1,1,.7,1.01*ac,N)[2].max()>0
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-model dispersion, linear onset and finite numerical evolution. Count as ordinary reciprocal modulational instability, not novel fundamental physics. Independent audit pending. No notification: this is a scoped generic control, not decisive against the broader RH-as-physics hypothesis. RESUME HERE: retire uniform reciprocal strain onset as a universal threshold; only if independently motivated, test nonlinear spatial self-organization with a positive repulsive density term and independently measured local dynamical structure factor (not rank or growth-rate fit), or move to a distinct physical mechanism. Do not tune to primes or re-run ordinary uniform instability. No changes to other files, gates or schedules.
