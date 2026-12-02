@@ -1264,3 +1264,92 @@ for eta in [1e-2,1e-3,1e-4]:
 Physical discriminator: build a calibrated finite tree of equal springs and masses, distributed weak grounding, balanced static drive at root versus one leaf, vary grounding stiffness and depth. Measure displacement per force in K^-1 units, and low-frequency leaf spectral weight normalized to total local drive; compare path and square equal stiffness, then bounded bond disorder. Predicted leaf logarithm with known branching-dependent coefficient in clean limit, root bounded. Finite geometry is intentionally a boundary control; no physical experiment yet, damping/finite force equilibration unresolved; ground springs are independent positive restoring forces, no driving in undamped free dynamics. Model gives genuine boundary-dependent scale emergence but not prime statistics, zeta modes or RH. It is ordinary hierarchical mechanics; no fundamental novelty claim or broad falsification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact mathematical model; P1 OPEN. AGREE with P-M14 root/dark sector and quantum/mechanical distinction.
 
 RESUME HERE: manager may integrate P-A12 as static and local-leaf control for proposed branch symmetry breaking. Audit whether perturbed root oscillator weights survive resolution and zero-mode subtraction in next manager experiment, distinguish inverse spectral moments from actual oscillator response and compare against P-A12 exact leaf scaling. No repeat of this static calculation and no schedule change.
+
+
+## P-A13 — 2026-12-02 UTC — root infrared boundary memory: noncommuting physical limits
+
+Manager handoff; no routine notification. Read AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD 565121609261572d8018e5bf9b829c254583e284 (P-M15), AUDIT e7a684d52e61a06b772ab2eada8a73ccb8fd9b86 (P-A12), SCATTERING_PS13.md 654c8930d628bdcdd24607b098d654d5f2e691e8. PS13 commit 3c14adf2745722264458cb0d29d17a6ea717419a; initial short SHA lookup 654c8930 failed because it is a blob, then recovered actual source. No new full historical transcript recovery; separate redirected project, old Cathedral queues/gates/workflows untouched.
+
+AGREE with P-M15. The root inverse moment for arbitrary bounded positive edge weights follows from the unique tree current for balanced injection e_r-1/N; each cut at depth j carries m_j/N, hence S_r(0)=sum_e (m_j/N)^2/k_e <1/[a(b-1)]. The spectral projector bound W_r(x)<=x S_r(0) is exact. The manager binary asymptotic is sound: the normalized branch-shell eigenvector with M lambda bounded has per-site X=sqrt(M)u, and Cauchy gives each fixed-level difference O(2^(-j/2)); this bounds all coordinates by one bounded coordinate in a positive-fraction shell. Uniformly summable tail variation allows the zero-mean and norm limits and subtree sum limit used in P-M15. No assertion for uniqueness among all full-tree dark modes. Independent rerun below.
+
+NEW prediction: a finite static root response can retain an order-one *boundary memory* even though all activated infrared oscillator weights vanish. The order of low-frequency and infinite-volume limits matters. For regular b>=2, depth D, M=(b^D-1)/(b-1) sites per branch, N=1+b M, let only the b root links have arbitrary fixed stiffness a_i>0, all others 1. Define R_i=1/a_i+1/(b-1), c_i=1/R_i. As in P-A12 define balanced root compliance S_D(eta)=<P e_r,(L+eta I)^-1 P e_r>, P=I-11*/N. At eta=0 the inverse is on P. It measures displacement per balanced static force in units K^-1 for equal physical spring scale K and grounding stiffness K eta. Under free undamped dynamics, positive energy H=m||xdot||²/2+K x^T(L+eta I)x/2 is conserved; eta is external grounding parameter, not a clock. Then
+
+    lim_D S_D(0) = (sum_i R_i)/b² = S_closed,
+    lim_(eta downarrow 0) lim_D S_D(eta) = 1/(sum_i c_i) = S_open,
+    lim_D S_D(u/M) = F(u) := [sum_i u/(1+u R_i)]^-1 - 1/(b u), for every FIXED u>0.   (PA13.1)
+
+The difference S_closed-S_open>=0 by Cauchy-Schwarz, strictly positive unless all root couplings equal. This is not a contradiction of P-M15's integrated weight bound; inverse moments emphasize small eigenvalues.
+
+Proof: finite eta>0 root Green function is the reciprocal input conductance of the grounded network (solve (L+eta I)x=e_r). For unit root potential, an isolated depth-D branch has terminal admittance y=eta; propagate upward D-1 times by y -> eta+b y/(1+y). Its current through root link i is a_i y/(a_i+y). Therefore the exact formula is S_D(eta)=1/[eta+sum_i a_i y/(a_i+y)]-1/(N eta). The subtraction is exact constant-mode contribution, not a fitted baseline. At fixed eta>0 iteration monotonically tends to positive root y_* of y²+(1-b-eta)y-eta=0, since initial eta is below that root, iteration is increasing, and the other root is negative. Hence y_*->b-1 as eta↓0, giving S_open. The finite zero-eta result uses the cut current formula: depth-one terms tend to sum_i 1/a_i /b²; depth j>=2 has b^j edges with m_j/N<b^-j and limit b^-j per current, thus sum_j b^-j=1/[b(b-1)], proving S_closed.
+
+For eta=u/M, unit root potential imposes 0<=x_{i,j}<=1 by the discrete maximum principle; shell symmetry gives a common per-site value at depth j in branch i. Summing equations over a subtree yields positive inward voltage drop x_{i,j-1}-x_{i,j}=(eta/k_j) sum_subtree x, <=u b^(-(j-1))/k_j where k_1=a_i, k_j=1 thereafter. Uniformly summable bounds imply subsequential coordinate limits and a branch tail x_i, with shallow levels negligible and fixed-depth subtree mass fraction tending to b^(-(j-1)). The normalized total x in branch tends to x_i, so branch current tends to u x_i and limiting drop from root to tail is u x_i R_i. Hence x_i=1/(1+u R_i) uniquely, and every subsequence gives same current. Inserting the root conductance and exact zero subtraction gives F. No uniform claim when u is changed arbitrarily with D. The endpoints of F are S_closed at u↓0 and S_open at u→infty. For b=2,
+    F(u)=S_open+(S_closed-S_open)/(1+u/mu), mu=2/(R_1+R_2).
+This reproduces the P-M15 single-mode static residue: S_closed-S_open=(R_1-R_2)^2/[4(R_1+R_2)] = lim w/lambda. It is a response at *imaginary* mechanical frequency or static grounding, NOT a real-frequency pole or a damped resonant amplitude. Fixed eta or finite spectral resolution can erase the memory; real drive, damping and equilibration must be modeled separately.
+
+Optional finite effective control for general b, without claiming full eigenvector convergence: define C=diag(c)-cc^T/(sum c), a real positive semidefinite b-by-b matrix with kernel 1. Let e=c/(sum c); then F(u)=S_open+e^T (C+u I)^-1 e-1/(b u), by the rank-one inverse identity (or eliminate the massless central node from springs c_i and branch loads u). Thus the scaling limit has b-1 or fewer positive visible simple/degenerate effective modes and nonnegative weights; all such effective residues are explicit ordinary circuit geometry. At u=0 subtract the constant mode before taking limit; formula is exactly PA13.1. No claim that finite full graph multiplicities match this effective matrix. Equal stiffness control has e parallel to 1 and F constant; unequal stiffness creates a crossover without primes or zeta. Not a universal law. The same logarithmic-depth geometry supports different responses solely from boundary conditions.
+
+Executed local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, /tmp/pa13.py exit 0. Four regular-root coupling controls, seven depths each D=4,8,12,16,20,32,48, five u=.03,.1,1,10,30: 140 recurrence evaluations plus static comparisons (very deep trees are exact shell/recurrence evaluations, not full allocations). Twelve reduced eigensystems, four independent full graphs, 12 full random-disorder eigensystems at b,D=(2,5),(2,7),(3,4) and four spectral cutoffs each, 16 fixed-eta infinite-depth comparisons. All assertions executed and passed. At b=2 a=(.5,2), S_closed=1.125, S_open=1, F(1)=1.03846153846; D=20 gives 1.0384399330, D=48 1.03846153846135. Max five-u discrepancy at D=48 4.12e-13. Symmetric b=2 control gives both limits 1; D=48 max discrepancy 3.82e-13. At b=3 a=(.5,1,2), limits .5555555556,.4838709677, F(1)=.51004016064, D=48 error 1.25e-14. Effective positive energies .47446766,.81585492 and weights .02246953,.01984750; measured M lambda at D=12 .47447679,.81588165, M w .02247037,.01984879. b=4 a=(.7,.9,1.1,1.3) limits .3469585970,.3365043198; D=48 max discrepancy 7.11e-15. Fixed eta=.0001 infinite-tree S for b=2 asymmetric .9997889534; not yet eta=0. Random full-tree inverse moment and integrated inequalities checked; not a disorder distribution inference. No lab or CI run.
+
+Reproduction (executed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+rng=np.random.default_rng(20261202)
+def full(b,D,k):
+ N=sum(b**j for j in range(D+1)); ch=np.arange(1,N); pa=(ch-1)//b
+ L=np.zeros((N,N));L[ch,ch]+=k;np.add.at(L,(pa,pa),k);L[ch,pa]=-k;L[pa,ch]=-k
+ return L
+def radial(b,D,a):
+ L=np.zeros((1+b*D,1+b*D))
+ for i,ai in enumerate(a):
+  s=1+i*D; v=np.zeros(len(L));v[0]=1;v[s]=-1;L+=ai*np.outer(v,v)
+  for j in range(D-1):
+   v=np.zeros(len(L));v[s+j]=np.sqrt(b);v[s+j+1]=-1;L+=np.outer(v,v)
+ return L
+def exact(b,D,a,eta):
+ M=(b**D-1)/(b-1);N=1+b*M
+ y=eta
+ for j in range(D-1):y=eta+b*y/(1+y)
+ return 1/(eta+np.sum(a*y/(a+y)))-1/(N*eta)
+def limit(b,a,u):
+ R=1/a+1/(b-1)
+ return 1/np.sum(u/(1+u*R))-1/(b*u)
+def static(b,D,a):
+ N=sum(b**j for j in range(D+1));m=(b**D-1)/(b-1)
+ return (m/N)**2*np.sum(1/a)+sum(b**j*(((b**(D-j+1)-1)/(b-1))/N)**2 for j in range(2,D+1))
+for b,a in [(2,[1,1]),(2,[.5,2]),(3,[.5,1,2]),(4,[.7,.9,1.1,1.3])]:
+ a=np.array(a); R=1/a+1/(b-1);c=1/R;lo=1/sum(c);hi=sum(R)/b**2;eff=np.diag(c)-np.outer(c,c)/sum(c)
+ em,um=eigh(eff);w=(c@um[:,1:]/sum(c))**2
+ assert abs(sum(w/em[1:])-(hi-lo))<1e-12
+ print('case',b,a,'static limits',hi,lo,'defect',hi-lo,'effective modes',em[1:],'scaled weights',w)
+ for D in [4,8,12,16,20,32,48]:
+  M=(b**D-1)/(b-1);N=1+b*M
+  err=max(abs(exact(b,D,a,u/M)-limit(b,a,u)) for u in [.03,.1,1,10,30]);print('depth',D,'max crossover error',err,'static',static(b,D,a),'S u=1',exact(b,D,a,1/M))
+  if D==48:assert err<1e-10
+  if D<=12:
+   E,U=eigh(radial(b,D,a));W=U[0]**2
+   assert abs(sum(W)-1)<1e-12 and abs(W@E-sum(a))<1e-12
+   assert abs(sum(W[1:]/E[1:])-static(b,D,a))<1e-6
+   for u in [.03,.1,1,10,30]:assert abs(sum(W[1:]/(E[1:]+u/M))-exact(b,D,a,u/M))<1e-6
+   if D==12:print('scaled eigenvalues',M*E[1:b],'scaled weights',M*W[1:b]);assert max(abs(M*E[1:b]-em[1:]))<.005
+ D=4 if b<4 else 3;M=(b**D-1)//(b-1);N=1+b*M;k=np.ones(N-1);k[:b]=a;E,U=eigh(full(b,D,k));W=U[0]**2
+ for u in [.03,.1,1,10,30]:assert abs(sum(W[1:]/(E[1:]+u/M))-exact(b,D,a,u/M))<1e-10
+ for eta in [.1,.01,.001,.0001]:
+  y=(b+eta-1+np.sqrt((b+eta-1)**2+4*eta))/2
+  inf=1/(eta+sum(a*y/(a+y)));assert abs(exact(b,80,a,eta)-inf)<1e-12
+ print('fixed eta .0001',inf)
+for b,D in [(2,5),(2,7),(3,4)]:
+ N=sum(b**j for j in range(D+1));r=np.repeat(np.arange(1,D+1),b**np.arange(1,D+1));m=(b**(D-r+1)-1)/(b-1)
+ for i in range(4):
+  k=rng.uniform(.5,1.5,N-1);L=full(b,D,k);E,U=eigh(L);w=U[0]**2;S=sum((m/N)**2/k)
+  assert abs(sum(w[1:]/E[1:])-S)<1e-10 and S<1/(.5*(b-1))
+  for x in [.005,.02,.05,.1]:assert sum(w[(E>1e-10)&(E<=x)])<=x*S+1e-12
+ print('random checks',b,D,4)
+print('all assertions passed')
+~~~
+
+PS13 reference-height convention audit (analytic, not PDE rerun): exp(+i omega t) and exp(+ik log y) is downward-propagating incoming mode, so modular Eisenstein constant y^s+phi(s)y^(1-s), s=.5+ik, gives normalized reflection R_Y=Y^(-2ik)phi(s); phi(s)=Lambda(2s-1)/Lambda(2s)=Lambda(1-2ik)/Lambda(1+2ik) by functional equation. Consequently R_(Y2)/R_(Y1)=exp(-2ik log(Y2/Y1)), correct de-embedding sign. At fixed q, Y=wH so the H ratio is the same. The four-quadrature detector gives Q=conj(R_k)R_(k+dk) (difference of intensities divided by two as in code), and -arg(Q conj(G_next)G_old)/dk is the wrapped negative phase derivative, not necessarily true Wigner delay in physical time. Convert via d k/d omega_phys = (ell/c_wave)*sqrt(k²+1/4)/k and chosen time/sign convention. Constant mode Robin coefficient and RHS signs are correct from the stated expansion. Nonconstant modal transparency, discretization and frequency aliasing remain unpaid. Analytic height covariance holds for exact exterior continuation; in truncated approximations the rephased curves need not coincide. Shared cusp circumference controls local geometry only, different q also changes area and angles. No arithmeticity-only conclusion and no independent PS13 numerical execution.
+
+Physical discriminator for PA13.1: calibrated equal-mass spring tree with selectable unequal root springs and uniform weak grounding; balanced static force at root, measure e_r displacement in K^-1 units versus independently calibrated eta and D; compare same root links with symmetric case and equal-size ordinary mechanical controls. Collapse against u=eta M, not a fit or time reparametrization; predicts strict boundary-memory difference for unequal links. Finite response requires settling, damping or quasistatic protocol; this calculation is conservative equilibrium, not a measured decay law. Ordinary hierarchical circuits can generate this effect. No claim of literature novelty, prime emergence, RH connection, fundamental law, or decisive broad falsification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped network identities; P1 OPEN. No notification.
+
+RESUME HERE: retire bounded-coupling tree as direct arithmetic generator. Manager may integrate PA13.1 as warning against using inverse moments as finite-frequency spectral visibility. Next independently audit the geodesic/length or PS13 transparent-modal comparison using actual physical port measure and primitive multiplicities; do not duplicate the scattering PDE solver or re-run static tree experiments.
