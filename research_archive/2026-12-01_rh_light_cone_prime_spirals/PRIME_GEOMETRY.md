@@ -1203,3 +1203,94 @@ for h in [.25,.125]:
 ~~~
 
 Manager handoff: retire this particular even-spectator wall model as a direct arithmetic detector: exact sign blindness and generic delays under controls. A lab analogue would calibrate stiffness, g, ell,c,E0 independently; compare sign-sensitive imaging against frozen transmission for equal squared profiles; measure simultaneous probe/background exchange. No prime or zeta spectrum emerged, no fundamental-law inference, no user notification. RESUME HERE: follow updated manager board, seek genuinely phase-sensitive local observable and autonomous hierarchy; avoid another coupling sweep or delay test. No schedule changes.
+
+
+## P-G10 — 2026-12-02 UTC: sign-sensitive two-channel scattering from autonomous field geometry
+
+P1 OPEN. Preflight root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, state f7e3575f9d8b173f9a8ac292e442645355c1683a, manager P-M10 board c587efd534f8c7af18ef78d7f5d66f929ea09b6b; previous geometry blob 209eea36f3b56da320cc79f15371695d3f8b7fd1. P-G9 even spectator has exact sign blindness; P-M10 asks sign-sensitive positive-action replacement, no repeat of delay/count sweep. Full earlier transcripts not independently recovered. No other lane, old project, workflow or schedule changes.
+
+### Model, symmetry and falsifiable polarization prediction
+
+Dimensionless x=x_phys/ell, t=c_wave t_phys/ell; energy scale E0 and action scale E0 ell/c_wave. Background scalar q and real two-component probe r. Local potential U(q,r)=(q²−1)²/4 + r^T V(q)r/2 with V(q)=g(q²−1)² n(q)n(q)^T, n(q)=(1,q)/sqrt(1+q²). Both fields have standard positive kinetic and gradient terms, equal characteristic speed c_wave. g=.25 selected for a model test, not fitted. Full reciprocal equations q_tt=q_xx−q(q²−1)−r^T V'(q)r/2, r_tt=r_xx−V(q)r. Energy conserved with flux −q_t q_x−r_t·r_x, bounded in magnitude by local energy density. Probe energy including interaction has derivative (1/2) integral q_t r^T V'(q)r, opposite background change for closed boundaries. Frozen measurements are weak spectator snapshots, not the full evolving reciprocal system.
+
+V has eigenvalues 0 and g(q²−1)², so q and |q| have equal local eigenvalues and frozen scalar P-G9 readout, but not equal polarization axes. J=diag(1,−1) gives V(−q)=J V(q)J. The frozen 4-port S obeys S[−q]=diag(J,J) S[q] diag(J,J) exactly. For e1 incident, each cross-polarized output reverses sign, the corresponding copolarized output stays unchanged. All pure channel intensity measurements are invariant under a global sign flip. A calibrated coherent analyzer of (e1±e2)/sqrt(2), or (e1±i e2)/sqrt(2), gives signed difference 2 Re(a* b) or 2 Im(a* b) (appropriate order convention). Both reverse. Absolute sign is relational to analyzer orientation, not a spontaneous violation of Z2. Unlike P-G9, folding individual negative domains is generically observable even in pure-channel intensities. It does not uniquely recover a full wall sequence.
+
+Analytic isolated wall q=tanh(x/sqrt(2)), endpoints at ±infinity: V12 odd and integrable. First Born formula for e1->e2 transmission t21=−i/(2k) integral V21 dx + O(g²)=O(g²), reflection r21=−i/(2k) integral exp(2ikx) V21 dx + O(g²), generally O(g); coordinate choice multiplies by common reflection phase. Proof from outgoing Green function exp(ik|x−y|)/(2ik), Neumann series for fixed k>0 and small g using L1 matrix norm; odd Fourier transform not identically zero because V21 not identically zero. This predicts polarization conversion predominantly in reflection in weak coupling; probabilities scale g² and g⁴ respectively at nonvanishing reflection Fourier coefficient. The model has no arithmetic input. Standard vector-scattering context: Byrnes & Foreman, Phys Rev Research 3, 013129 (2021), https://doi.org/10.1103/PhysRevResearch.3.013129 ; no novelty claimed for reciprocity or polarization conversion.
+
+### Executed controls
+
+Executed in local container OPENBLAS_NUM_THREADS=1 python /tmp/pg10.py, exit 0; code below. 12 matched-energy conservative background evolutions E_q=12E0 at h=.25,.125, 48 frozen snapshots at t=6,12,18,24; single cosine, localized pulse, 1/j spectral amplitudes and flat random-phase controls, seeds 20261202 and 3 for broadband cases. No zeta, prime, golden-ratio, or target spectrum inserted. Frozen probe open-line piecewise constant layers (not periodic probe), k ell=.7..3 on 121-point grid; 6 models per snapshot. Signed actual, folded, 3-unit block shuffled sign at fixed local eigenvalues and |q| (does not preserve wall counts or sign fractions exactly), inverse-square power envelope with random block orientations at same integrated trace, common diagonal axis, global reversal. Actual and folded same underlying q energy snapshot; random power probe is trace-matched not a dynamically generated background. Each matrix checks all-port unitarity and reciprocity; max errors coarse/fine 3.85e−14/7.02e−14, global symmetry and zero conversion in common-axis control asserted. Max sampled background relative energy drift .0007591/.0001929. No lab or CI claimed.
+
+Mean across 24 snapshots per grid: total cross-polarized fraction (reflection+transmission for e1), quadrature analyzer RMS (four readouts r/t and real/imag equally pooled), mean phase-insensitive output-vector distance 1−|<actual,test>|². Each frequency contributes equally; not iid. 
+| model | coarse fraction/RMS/distance | fine fraction/RMS/distance |
+|---|---|---|
+| actual | .065273/.189595/0 | .063044/.179578/0 |
+| folded | .165873/.326113/.124648 | .166304/.324210/.121419 |
+| shuffled sign | .073463/.211251/.011744 | .076756/.214443/.014875 |
+| inverse-square/random orientation | .025749/.116316/.161744 | .025316/.112778/.147308 |
+| common axis | 0/0/.072620 | 0/0/.070449 |
+| global reversal | .065273/.189595/.205637 | .063044/.179578/.195261 |
+
+Notably the simple nonnegative folded control yields more conversion than the actual signed system; the signed response is not an enhancement uniquely selecting a hierarchy. Fine actual median fraction .0269344 vs shuffled .0512790 and folded .1515906. No significance claim, no fine convergence theorem for late backgrounds. For independently prepared static kink, grid h=.0625, k=.9,1.2,1.8: |r21|/g at g=.25/.025/.0025 respectively [.226022,.131914,.036224]/[.208330,.120838,.033121]/[.206534,.119780,.032828]; |t21|/g [.029110,.016452,.006437]/[.002744,.001559,.000624]/[.0002725,.0001550,.00006224]. h=.125 comparable. At smallest g fine |r−r_Born|/g [.0002854,.0001178,.0000427] (midpoint approximation to integral, fixed finite wall interval [−12,12], not exact infinite wall). Reflection and transmission scaling match analytic weak-coupling orders. Full dynamic reciprocal probe evolution not executed this cycle; conservation is analytic and only background numerical energy audited.
+
+Executable reproduction (same executed code):
+
+~~~python
+import numpy as np
+L=48.;g=.25
+def lap(q,h): return (np.roll(q,1)+np.roll(q,-1)-2*q)/h**2
+def energy(q,p,h):return h*np.sum(.5*p*p+.25*(q*q-1)**2)+.5/h*np.sum((np.roll(q,-1)-q)**2)
+def prep(h,kind,seed):
+ x=np.arange(round(L/h))*h;q=np.ones_like(x);f=2*np.pi*np.arange(1,25)/L;rng=np.random.default_rng(seed)
+ if kind=='single':p=np.cos(4*2*np.pi*x/L)
+ elif kind=='local':p=-np.exp(-(x-L/2)**2/2)
+ else:p=np.cos(x[:,None]*f+rng.uniform(0,2*np.pi,len(f)))@np.arange(1,25)**(-1. if kind=='power' else 0.)
+ p-=p.mean();p*=np.sqrt(24/(h*(p@p)));dt=.1*h;a=lap(q,h)-q*(q*q-1);dr=0;out=[]
+ for i in range(round(24/dt)+1):
+  if i in [round(t/dt) for t in [6,12,18,24]]:out.append(q.copy())
+  if i%20==0:dr=max(dr,abs(energy(q,p,h)/12-1))
+  if i==round(24/dt):break
+  p+=dt*a/2;q+=dt*p;a=lap(q,h)-q*(q*q-1);p+=dt*a/2
+ assert dr<.002
+ return out,dr
+def scatter(w,theta,h,k):
+ K=len(k);P=np.broadcast_to(np.eye(4),(K,4,4)).copy();k=k[:,None,None];I=np.eye(2)
+ for v,a in zip(w,theta):
+  n=np.array([np.cos(a),np.sin(a)]);B=np.outer(n,n);C=I-B;z=k*k-v;u=np.sqrt(z.astype(complex))
+  co=np.cos(u*h).real;si=h*np.sinc(u*h/np.pi).real;cf=np.cos(k*h);sf=np.sin(k*h)
+  A=co*B+cf*C;H=k*si*B+sf*C;J=-z*si/k*B-sf*C
+  P=np.concatenate([np.concatenate([A,H],axis=2),np.concatenate([J,A],axis=2)],axis=1)@P
+ F=np.block([[I,I],[1j*I,-1j*I]]);M=np.linalg.inv(F)@P@F;A,B,C,D=M[:,:2,:2],M[:,:2,2:],M[:,2:,:2],M[:,2:,2:]
+ Dinv=np.linalg.inv(D);r=-Dinv@C;t=A+B@r;S=np.concatenate([np.concatenate([r,Dinv],axis=2),np.concatenate([t,B@Dinv],axis=2)],axis=1)
+ err=np.max(abs(S.conj().transpose(0,2,1)@S-np.eye(4)));rec=np.max(abs(S-S.transpose(0,2,1)))
+ assert max(err,rec)<2e-8,(err,rec)
+ return S,err,rec
+def measures(S):
+ r=S[:,:2,0];t=S[:,2:,0];C=np.concatenate([2*np.real(r[:,0].conj()*r[:,1]),2*np.imag(r[:,0].conj()*r[:,1]),2*np.real(t[:,0].conj()*t[:,1]),2*np.imag(t[:,0].conj()*t[:,1])]);return np.mean(abs(r[:,1])**2+abs(t[:,1])**2),np.sqrt(np.mean(C*C))
+def test(q,h,seed,k):
+ w=g*(q*q-1)**2;th=np.arctan(q);fold=abs(th);rng=np.random.default_rng(seed);b=round(3/h);sh=np.sign(q).reshape(-1,b);sh=sh[rng.permutation(len(sh))].ravel();x=np.arange(len(q))*h
+ wp=(1+np.minimum(x,L-x))**-2;wp*=w.sum()/wp.sum()
+ theta_rand=rng.uniform(-np.pi/2,np.pi/2,len(sh)//b).repeat(b)
+ models=[(w,th),(w,fold),(w,fold*sh),(wp,theta_rand),(w,np.zeros_like(th)),(w,-th)]
+ out=[scatter(v,t,h,k) for v,t in models];S=out[0][0];U=np.diag([1,-1,1,-1]);assert np.max(abs(out[-1][0]-U@S@U))<2e-8
+ assert measures(out[-2][0])[0]<1e-22
+ distances=[np.mean(1-abs(np.sum(S[:,:,0].conj()*z[0][:,:,0],axis=1))**2) for z in out]
+ return np.array([measures(z[0]) for z in out]),distances,max(max(z[1:]) for z in out)
+if __name__=='__main__':
+ k=np.linspace(.7,3,121)
+ for h in [.125,.0625]:
+  x=np.arange(-12+h/2,12,h);q=np.tanh(x/np.sqrt(2));theta=np.arctan(q);k0=np.array([.9,1.2,1.8]);w=(q*q-1)**2
+  for G in [.25,.025,.0025]:
+   S,er,rc=scatter(G*w,theta,h,k0);v=G*w*np.cos(theta)*np.sin(theta);born=-1j*h/(2*k0)* (np.exp(2j*k0[:,None]*(x+12))@v);r=S[:,1,0];t=S[:,3,0];print('kink',h,G,'r/G',abs(r/G),'t/G',abs(t/G),'born err/G',abs(r-born)/G)
+ for h in [.25,.125]:
+  allm=[];alld=[];errs=[]
+  for kind in ['single','local','power','random']:
+   for seed in ([20261202,3] if kind in ['power','random'] else [20261202]):
+    snapshots,dr=prep(h,kind,seed)
+    for i,q in enumerate(snapshots):
+     m,d,e=test(q,h,seed,k);allm.append(m);alld.append(d);errs.append(e)
+    print('prep',h,kind,seed,dr)
+  print('summary',h,len(allm),'mean measures',np.mean(allm,axis=0),'median',np.median(allm,axis=0),'mean distance',np.mean(alld,axis=0),'maxerr',max(errs))
+~~~
+
+Manager handoff: physically falsifiable weak-probe polarization selection rule and exact sign reversal; generic positive vector scattering, not fundamental arithmetic. Compare calibrated analyzer on static wall and opposite orientation, vary independently measured coupling g, compare reflection/transmission conversion powers at fixed frequency. No prime emergence or RH behavior established. P1 OPEN, no substantial user notification. Retire simple wall orientation readout as primary arithmetic generator: it recovers some phase information but generic controls also convert and no autonomous arithmetic hierarchy emerged. RESUME HERE: await board next distinct lane; consider a local conserved multi-component orientation field with autonomous defects whose collision composition may or may not be commutative, compare with independent commuting control; do not put prime labels in it, and avoid overlap with routing/rotor lanes. No schedule changes.
