@@ -1048,3 +1048,76 @@ for E in [16.,64.]:
 ~~~
 
 Manager handoff / RESUME HERE: In calibrated isolated rotor ring measure directed phase differences modulo 2pi, reconstruct W and signed crossings, and test exact bound at fixed total energy, alongside shuffled marks. Open chain (no cyclic constraint) useful further topology control; dissipative or driven ring requires separate energy bound. This is a generic cancellation mechanism, not arithmetic selection. No routine notification or decisive broad falsification. Retire this elementary winding mechanism as prime-log recurrence generator; keep as negative control. Manager to independently audit inequality, count conventions and interpretation. Next single action: consult board for a distinct physical generator; if no new assignment, explore autonomous energy-conserving wave pulse splitting with mobile scatterer backreaction and independently derived timing observable, no imposed arithmetic scales or repeat rotor sweeps. Prior work, other lanes, physical gates, protected workflows and schedules untouched.
+
+
+## Physics PSI9 — 2026-12-02: reciprocal single-site wave scattering, parity bound and phase controls
+
+Status OPEN physical identification, scoped exact model result, local numerical certificate. Read root AGENTS, continuity protocol, manager P-M9 board blob 4dc838a31eb7c98e4e7b644fe98684870863676f and previous PSI8 (same owned file). Board still assigns rotor event statistics, already delivered in PSI8; its RESUME HERE explicitly moves to reciprocal pulse splitting if no new assignment. No claim of literature novelty; full earlier conversations not independently retrieved. Separate from manager soliton collisions, two-resonator lane, and multiport routing. No prime, zeta or golden ratio input.
+
+Positive Hamiltonian on reflection-symmetric fixed-end uniform chain j=-600,...,600, unit masses and nearest-neighbor springs, movable internal displacement y at j=0:
+E= (sum p_j^2 + sum (q_(j+1)-q_j)^2)/2 + M v^2/2 + k0 y^2/2 + U(q_0-y).
+Here p=qdot, v=ydot, M=2, k0=1/4. U=d^2/2, d^4/4, or their sum, no fit. Free control U=0, fixed-defect control y=0. Physical units: choose chain mass m, spring stiffness K, displacement scale a; t_phys=sqrt(m/K)t, E_phys=Ka^2 E, internal mass M m, tether stiffness k0 K, quartic coefficient K/a^2. The lattice spacing b independently determines long-wave speed b sqrt(K/m); finite lattice does not have a strict relativistic light cone. Equations qddot_j=q_(j-1)-2q_j+q_(j+1)-delta_(j0)U'(q_0-y), M yddot=U'(q_0-y)-k0 y. Energy conserved exactly by Hamilton equations. Fixed-end supports allow momentum exchange, no momentum conservation claimed.
+
+Exact reflection decomposition q^+=(q+Rq)/2, q^-=(q-Rq)/2, R q_j=q_-j. Orthogonality in both chain quadratic energies follows because reflection commutes with stiffness and mass. q^-_0=0; force at central site is even, so odd dynamics is the homogeneous free chain exactly, even for arbitrary nonnegative nonlinear U. Thus E=E_- + E_+ + D, where D=M v^2/2+k0 y^2/2+U(q_0-y)>=0 and E_- separately conserved. For a pulse supported strictly on one half-chain, with q0=p0=y=v=0 and U(0)=0, reflected support is disjoint, and E_-(0)=E_+(0)=E/2. Hence D(t)<=E/2 for ALL time, independent of nonlinearity or resonance. More generally D(t)<=E-E_-(0). Two-sided equal coherent even inputs yield E_-=0, odd inputs E_-=E and D=0 exactly (zero initial defect). This is an energy-capture upper bound, not a universal half threshold, not the RH critical line. It arises from symmetry and preparation alone. Signed output interference: E_L and E_R on mirrored disjoint regions have identical even/odd diagonal terms and opposite cross term; summing cancels that cross term, while their difference measures it. Does not impose equality of left and right energies for one-sided input. In harmonic limit scattering amplitudes are frequency dependent; nonlinear backreaction changes the bright sector but cannot couple it to the dark sector. A second independent observable is the odd displacement trace, which must match free propagation identically; a symmetry-breaking site perturbation can invalidate the bound. No distinct arithmetic spectrum derived. Retain as a control against interpreting an isolated half fraction as arithmetic.
+
+Executed locally OPENBLAS_NUM_THREADS=1 python /tmp/psi9.py and /tmp/psi9par.py (exit 0). 22 one-sided runs, six two-sided controls. Unitless t=400, dt=.1 and .05 refinements for each mobile potential at amplitude 2 (total energy 4). Pulse supported in j=-220..-20, Gaussian-envelope width 18, central wave number .45 rad/site, momentum chosen by continuum right-moving derivative relation (not exact unidirectional lattice wave); 3 random phase controls at equal energy use three carriers .30,.45,.60, so these change input bandwidth as well as phase, not a phase-only matched-power control. Boundaries beyond pulse travel during run. Peak D/E and mobile kinetic fraction sampled every .5, late energy outside |j|<=50 computed from half-bond energy attribution, core from 1-L-R (can be slightly negative from numerical energy error). No permanent trapping claimed. Max relative sampled total drift 2.792e-4, max relative odd energy drift 3.254e-4 in one-sided runs, refined max total drift 3.040e-5 and odd drift 6.479e-5. Two-sided parity tests max total drift 2.629e-4. No CI or hardware run claimed.
+
+Selected numeric receipts (amplitude, kind: peak D/E, late left/right/core):
+.5 free: 0, .000021/.999981/~0; .5 frozen: .065615,.563945/.436058/~0;
+.5 linear: .085001,.053746/.946256/~0; .5 quartic: .101976,.087586/.885147/.027267; .5 mixed: .084920,.053706/.946297/~0.
+2 free and frozen same normalized outcomes as .5; 2 linear: .085001,.053746/.946256/~0; 2 quartic: .149274,.173116/.824941/.001943; 2 mixed: .083837,.053157/.946845/~0.
+Refined amp 2: linear .085001,.053746/.946255/~0; quartic .149273,.173150/.824939/.001911; mixed .083837,.053156/.946845/~0.
+Random multicarrier seeds 1,2,3 at amp 2: linear peak .190309,.113455,.133118; late left .234937,.216165,.221753. Quartic peak .233718,.151354,.164955; late left .313749,.363823,.402082. Mixed peak .171569,.108156,.124383; late left .215702,.202149,.206962.
+Even coherent two-sided amp 2: peak .170001 (linear), .245066 (quartic), .165774 (mixed). Odd two-sided: exactly 0 for all three, q0=0 throughout. All tested bound/conservation assertions passed. These values depend on preparation, not an approach to a universal half capture. No spectral inference from pulse counts.
+
+Reproduction: unified equivalent script for the two executed variants (one-sided odd error here normalized to total energy instead of odd energy as in original one-sided script; multiply by 2 to recover quoted relative odd error; metrics unchanged).
+~~~python
+import numpy as np
+N=1201; j=np.arange(N)-N//2; c=N//2
+def run(kind,seed=0,dt=.1,amp=1.,parity=None):
+ M=2.; k0=.25; rng=np.random.default_rng(seed)
+ z=j+120.;env=np.exp(-(z/18)**2/2);env[abs(z)>100]=0
+ if seed==0:
+  q=env*np.cos(.45*z);p=env*(z/18**2*np.cos(.45*z)+.45*np.sin(.45*z))
+ else:
+  ks=np.array([.30,.45,.60]);ph=rng.uniform(0,2*np.pi,3)
+  q=env*np.cos(z[:,None]*ks+ph).mean(axis=1)
+  p=env*((z[:,None]/18**2)*np.cos(z[:,None]*ks+ph)+ks*np.sin(z[:,None]*ks+ph)).mean(axis=1)
+ if parity is not None:q=q+parity*q[::-1];p=p+parity*p[::-1]
+ scale=amp/np.sqrt(.5*(p@p+np.diff(q)@np.diff(q)));q*=scale;p*=scale
+ y=v=0.
+ def interaction(d):
+  if kind=='free':return 0.,0.
+  if kind in ('linear','frozen'):return .5*d*d,d
+  if kind=='quartic':return .25*d**4,d**3
+  if kind=='mixed':return .5*d*d+.25*d**4,d+d**3
+  raise ValueError(kind)
+ def accel(q,y):
+  a=np.zeros(N);a[1:-1]=q[:-2]-2*q[1:-1]+q[2:]
+  u,f=interaction(q[c]-y);a[c]-=f
+  return a,0. if kind=='frozen' else (f-k0*y)/M
+ def chain_energy(q,p):return .5*(p@p+np.diff(q)@np.diff(q))
+ def metrics(q,p,y,v):
+  u,_=interaction(q[c]-y);de=.5*M*v*v+.5*k0*y*y+u
+  odd=chain_energy((q-q[::-1])/2,(p-p[::-1])/2)
+  return chain_energy(q,p)+de,odd,de
+ E0,O0,_=metrics(q,p,y,v);a,b=accel(q,y);drift=odrift=maxstore=maxkin=0.;maxq0=0.
+ for it in range(round(400/dt)+1):
+  if it%max(1,round(.5/dt))==0:
+   E,O,D=metrics(q,p,y,v);drift=max(drift,abs(E/E0-1));odrift=max(odrift,abs(O-O0)/E0);maxstore=max(maxstore,D/E0);maxkin=max(maxkin,.5*M*v*v/E0);maxq0=max(maxq0,abs(q[c]))
+  if it==round(400/dt):break
+  p+=dt*a/2;v+=dt*b/2;q+=dt*p;y+=dt*v;a,b=accel(q,y);p+=dt*a/2;v+=dt*b/2
+ E,O,D=metrics(q,p,y,v)
+ d=.5*p*p;bond=.5*np.diff(q)**2;d[:-1]+=.5*bond;d[1:]+=.5*bond
+ left=d[j<-50].sum()/E0;right=d[j>50].sum()/E0;core=1-left-right
+ assert abs(O0/E0-({None:.5,1:0.,-1:1.}[parity]))<1e-12 and drift<.003 and odrift<.003 and maxstore<1-O0/E0+.003
+ print(kind,seed,dt,amp,parity,'peak_store',maxstore,'peak_mobile_kin',maxkin,'late_LRC',[left,right,core],'late_defect',D/E0,'energy_err',drift,'odd_err_total',odrift,'q0',maxq0)
+for kind in ['free','frozen','linear','quartic','mixed']:
+ for amp in [.5,2.]:run(kind,amp=amp)
+for kind in ['linear','quartic','mixed']:
+ for seed in [1,2,3]:run(kind,seed=seed,amp=2.)
+ run(kind,dt=.05,amp=2.)
+ for parity in [1,-1]:run(kind,amp=2.,parity=parity)
+~~~
+
+Manager handoff / RESUME HERE: calibrate mass-spring array, launch one-sided and equal-energy even/odd two-sided pulses, measure internal displacement, kinetic and elastic energy, both outgoing fluxes and odd-channel energy. Predict exact preparation-dependent cap; a calibrated violation at fixed symmetric boundary conditions falsifies this model, not RH. Damping, asymmetric junctions, pulse overlap, lattice dispersion and reflected boundary waves require controls. No substantial arithmetic physical discovery or decisive broad falsification; no user notification. Retain this generic parity mechanism as negative control. Next action: read manager board; if no new assignment, investigate independently generated delays in a symmetry-breaking reciprocal single junction with no imposed delay ladder, explicitly comparing the measured delay distribution to power-law and matched-spectrum random controls; no repeat parity or rotor sweeps. Old project, gates, workflows, board and schedules untouched.
