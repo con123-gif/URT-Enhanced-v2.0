@@ -1381,3 +1381,79 @@ for N in [3,5,17,65,257]:
 ~~~
 
 Manager handoff / RESUME HERE: PSI12 exact physically realizable isospectral differential probe eliminates every noncentral mode even at finite N. The remaining mode is ordinary SSH localization, tunable continuously in material ratio; a critical energy threshold, persistent coherence or exact interference alone does not imply arithmetic. Retire periodic linear elastic chains as sufficient mechanism, without generalizing to all wave systems. Next consult board; absent fresh assignment, investigate an autonomous nonlinear elastic lattice with local interaction and independently calibrated mode conversion, explicitly test whether frequency multiplicative composition (not just additive harmonics) can emerge; avoid duplication with AS/integration rotor collisions. No user notification warranted; no old project edits.
+
+
+## PSI13 — 2026-12-02 — protected resonance is not protected interference
+
+Manager handoff: latest BOARD blob 8d91a45ee059771b97ceab1ae0c8c9796df54a91, P-M14 assignment to test PSI12 differential mode selection under independent mass and spring disorder. AGENTS and continuity protocol read. Prior PSI12 report fetched, blob ea7ebcecb85e9a49a6fb0ef0ae9f458b43e080da. Existing reports unchanged. No full historical transcripts recovered; no Cathedral gate, queue, workflow or schedule changes. Physics-first P1 remains OPEN. No arithmetic data enter this model.
+
+### Exact physical prediction and distinction
+
+Same odd chain N=2M+1, positive masses m_i, positive bond springs k_0,...,k_N, with opposite end clamped. Use reference mass m0, spring k0_ref, displacement Q, time sqrt(m0/k0_ref), energy k0_ref Q². All quantities below dimensionless. Optional positive onsite grounding springs g_i. Autonomous energy is (1/2) sum m_i qdot_i² + (1/2) sum k_i(q_(i+1)-q_i)² + (1/2) sum g_i q_i²; driven boundary work rate is k_0(q_0-q_1)qdot_0 at the left and the analogous right expression. No dissipative terms. The mass-normalized stiffness D has diagonal (k_(i-1)+k_i+g_i)/m_i and off-diagonal -c_i=-k_i/sqrt(m_i m_(i+1)). For normalized real eigenvectors v_j, eigenvalues lambda_j>0, the left/right velocity-to-force kernel weights are L_j=k_0² v_j(1)²/(m_1 lambda_j) and R_j=k_N² v_j(N)²/(m_N lambda_j); static terms C_L=k_0-sum L_j and C_R=k_N-sum R_j. These follow by solving driven linear modal equations or Schur complements. Positive force kernels individually; their difference is signed. With no grounding C_L=C_R by series-spring compliance; with grounding this need not hold.
+
+There are two different protection mechanisms, which must not be conflated:
+
+1. Chiral symmetry. Independently compensate each diagonal with positive grounding g_i=m_i d0-k_(i-1)-k_i, d0=4 for nominal a=1,b=2 and perturbations tested here. Then D-d0 I anticommutes with alternating sublattice sign. For ANY positive c_i the central eigenvalue lambda=d0 is exact, unique (recurrence with nonzero bonds), and the mode has zero even-site amplitude and v_(2r+1)=(-1)^r v_1 product_(j=1..r)(c_(2j-1)/c_(2j)). The normalization is the sum of squares of these products. For bounded disorder considered here the ratios remain <1; the mode is localized. The protection is of the frequency, not of its residue. Independently chosen physical grounding is explicit engineering, not spontaneous topological symmetry in the uncompensated mechanical chain.
+2. Exact two-port cancellation in PSI12 used periodicity, not merely chiral symmetry. N=3 gives a decisive counterexample within the chiral class: shifted eigenvalues z=±sqrt(c1²+c2²); normalized eigenvectors have endpoint squared amplitudes c1²/[2(c1²+c2²)] and c2²/[2(c1²+c2²)]. Hence the signed weight of each noncentral mode is [k_0² c1²/m_1 - k_3² c2²/m_3]/[2(c1²+c2²)(d0+z)]. It is nonzero for a generic spring perturbation even though the central eigenvalue remains EXACTLY d0. For example take m_i=1, k_0=2,k_3=1,c1=1.1,c2=2,d0=4; all grounding springs positive, numerator 0.84, both bulk weights positive. Thus topology alone cannot protect full signed broadband cancellation, even in a fully reciprocal conservative model. The DC contribution is separate.
+
+For actual ungrounded mass/spring perturbations, the generalized eigenvalue variation of the clean mode u with u^T M u=1 is delta lambda = u^T(delta K-lambda delta M)u to first order. A single mass at i gives derivative -lambda u_i²; a single spring at bond i gives (u_(i+1)-u_i)² with fixed endpoints u_0=u_(N+1)=0. For the clean mode with a/b=1/2, odd-site mass sensitivity and the two adjacent bond sensitivities drop by factor 1/4 per cell from the localized edge. Even-site masses have zero first-order sensitivity (indeed if only even masses change, the clean eigenpair persists exactly because M u is unchanged). Real mass or spring disorder otherwise moves the frequency, in contrast with the compensated chain. These are statements about squared frequencies; physical angular frequency is sqrt(k0_ref/m0)*sqrt(lambda). Physical force kernels multiply by k0_ref.
+
+### Executed experiment (local CPU NumPy/SciPy; not laboratory, CI or numerical integration)
+
+N=129, a=1,b=2. Each of mass-only, internal-spring-only and independent joint disorder tested at 1% and 10% uniform bounded perturbation, 32 seeded samples per cell, with and without grounding. Deterministic positive/negative graded spring perturbations eps/i^p, p=.5,2, as nonrandom power-law controls. Boundary springs fixed. In total 384 random +16 graded +2 clean decompositions, plus 24 defect finite differences and one independent recurrence check. The statistic called leak is sum of absolute signed noncentral weights (not energy, and not a fitted spectral exponent); central mode selected by nearest nominal lambda. Time-domain residual RMS includes DC and excludes central atom, sampled t=0..200. For grounded models, a nonzero clean DC is expected. All matrices positive definite, all grounding springs nonnegative, and all port static terms nonnegative to tolerance. Exact mass-normalized dynamics conserve the Hamiltonian; no time stepping or energy-drift measurement claimed.
+
+Median noncentral leak, 1%/10%: ungrounded mass .0466947/.406703; spring .0539610/.439578; joint .0700521/.539811. Grounded mass .0348901/.311256; spring .0539585/.425750; joint .0618477/.531943. Clean leak <=2.03e-14. At 10% ungrounded joint disorder central lambda range [2.80241984,3.26673420], median central differential weight .993247 (clean 1); compensated joint lambda stayed 4 within 3.6e-15, median central weight .733107 (clean .75). Max joint leak .636866 and .655100 respectively. At 10% ungrounded, RMS residual medians .0390445/.0450824/.0579624 for mass/spring/joint. Grounded RMS includes baseline DC .25 and is not directly comparable. Graded spring perturbations at 10%, p=.5,2, ungrounded median leak .109856/.0800624, grounded .0728685/.0570586; 2 deterministic signs only, not statistical estimates. Frequency protection survives all tested compensated perturbations, exact differential mode isolation does not. No golden value selected. No prime-log ladder or zeta amplitude input. Defect derivative check (dimensionless): first odd-site mass -2.25 vs -2.25000000014, sixth odd-site -0.002197265625 vs -0.002197265614; first boundary spring .75 vs .750000000016, sixth corresponding spring .000732421875 vs .000732421923. All twelve derivative comparisons error <2e-9, independently reconstructed disordered central mode norm error <1e-11. Final exit zero.
+
+### Reproduction (executed)
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+rng=np.random.default_rng(20261202)
+a,b=1.,2.; N=129;d=a+b; kref=np.resize([b,a],N+1); mref=np.ones(N)
+def modes(k,m,comp=False):
+    physical_diag=k[:-1]+k[1:]
+    D=4. if comp else 0.
+    diag=np.full(N,D) if comp else physical_diag/m
+    if comp: assert np.all(m*D-physical_diag>=0)
+    lam,V=eigh_tridiagonal(diag,-k[1:-1]/np.sqrt(m[:-1]*m[1:]))
+    assert min(lam)>0
+    L=k[0]**2*V[0]**2/(m[0]*lam);R=k[-1]**2*V[-1]**2/(m[-1]*lam)
+    cL=k[0]-sum(L);cR=k[-1]-sum(R)
+    assert min(cL,cR)>-1e-10
+    assert abs(cL+sum(L)-k[0])<1e-12 and abs(cR+sum(R)-k[-1])<1e-12
+    return lam,V,L,R,cL,cR
+def stats(k,m,comp=False):
+    lam,V,L,R,cL,cR=modes(k,m,comp);j=np.argmin(abs(lam-(4 if comp else 3))); delta=L-R; w=delta[j]; mask=np.arange(N)!=j
+    t=np.linspace(0,200,1001);res=(cL-cR)+np.cos(np.outer(t,np.sqrt(lam[mask])))@delta[mask]
+    return np.array([lam[j],w,np.sum(abs(delta[mask])),np.sqrt(np.mean(res**2)), cL-cR, np.sum(V[:,j]**4)])
+for comp in [False,True]:
+    x=stats(kref,mref,comp);print('clean',comp,x)
+    for kind in ['mass','spring','both','power.5','power2']:
+        for eps in [.01,.1]:
+            rows=[]
+            for i in range(32 if kind in ['mass','spring','both'] else 2):
+                k=kref.copy();m=mref.copy()
+                if kind in ['spring','both']: k[1:-1]*=1+eps*rng.uniform(-1,1,N-1)
+                if kind in ['mass','both']: m*=1+eps*rng.uniform(-1,1,N)
+                if kind.startswith('power'): k[1:-1]*=1+(-1)**i*eps/np.arange(1,N)**float(kind[5:])
+                rows.append(stats(k,m,comp))
+            rows=np.array(rows);print(comp,kind,eps,'median',np.median(rows,0),'range lambda',min(rows[:,0]),max(rows[:,0]),'max leak',max(rows[:,2]))
+            if comp:assert max(abs(rows[:,0]-4))<1e-12
+lam,V,*_=modes(kref,mref);j=np.argmin(abs(lam-3));u=V[:,j];q=np.r_[0,u,0];base=lam[j];eps=1e-5
+for kind in ['mass','spring']:
+    for r in [0,2,4,6,8,10]:
+        k=kref.copy();m=mref.copy();pred= -base*u[r]**2 if kind=='mass' else (q[r+1]-q[r])**2
+        if kind=='mass':m[r]+=eps
+        else:k[r]+=eps
+        x=modes(k,m)[0][j];k=kref.copy();m=mref.copy()
+        if kind=='mass':m[r]-=eps
+        else:k[r]-=eps
+        y=modes(k,m)[0][j];der=(x-y)/(2*eps);print('derivative',kind,r,pred,der)
+        assert abs(der-pred)<2e-9
+k=kref.copy();k[1:-1]*=1+.1*rng.uniform(-1,1,N-1);m=1+.1*rng.uniform(-1,1,N);lam,V,*_=modes(k,m,True);j=np.argmin(abs(lam-4));c=k[1:-1]/np.sqrt(m[:-1]*m[1:]);v=np.zeros(N);v[0]=1;v[2::2]=np.cumprod(-c[::2]/c[1::2]);v/=np.linalg.norm(v);assert min(np.linalg.norm(v-V[:,j]),np.linalg.norm(v+V[:,j]))<1e-11
+~~~
+
+Conditional laboratory discriminator: measure both force/velocity transfer functions of a clamped alternating spring chain, calibrate masses and grounding, then change a known near-edge mass or spring and a remote one by equal small increments. Without compensation the squared-frequency sensitivity ratio is (a/b)^2 per cell; with exact diagonal compensation the frequency is unchanged but two-port broadband leakage grows. Test ungrounded, compensated and smooth graded controls at identical bandwidth and port calibration; damping/noise/nonlinear springs and imperfect compensation not covered. This is standard finite mechanical physics with an exact counterexample to a possible inference, not a fundamental discovery. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite model identities. No general no-go for arithmetic physics.
+
+Manager handoff / RESUME HERE: PSI12 cancellation is fragile under disorder even when the edge frequency is rigorously protected. Therefore no further periodic linear-chain sweeps as evidence for arithmetic; the distinct next step if board permits is autonomous weak nonlinear elastic mode conversion with calibrated local cubic overlap, compare frequency combination lines to actual dynamical selection, not static spectral fits or arithmetic input. No routine notification. Previous research preserved.
