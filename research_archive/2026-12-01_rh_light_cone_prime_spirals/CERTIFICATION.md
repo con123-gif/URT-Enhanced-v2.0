@@ -3984,3 +3984,90 @@ Actual executed receipt (all rows):
 Interpretation: 60 main configurations, 72 integrations including refinement, 8 independent analytic interval comparisons, maximum interval discrepancy 5.594315114139762e-17. All passivity and budget assertions completed; max signed budget inequality excess -0.0014503851487263075 (negative means slack), max signed reconstruction excess -0.0014485025073100455. Max golden/shuffled absolute band-weight difference 0.000021957498402211395. No evidence that the golden ordering creates distinct high-frequency root-accessible weight. This supplies a rigorous window-integrated physical constraint under specified damping and geometry, not a universal obstruction to observing individual resonances or a new physical law. Status: model-level exact bound, local numerical experiment, independent audit pending; P1 physical identification OPEN. No routine notification.
 
 RESUME HERE / manager handoff: C12 translates C11's static budget into a directly measurable real-frequency weighted absorption tail bound, robust to arbitrary bounded mass disorder and finite depth. Do not interpret this as a raw-power or linewidth bound. Next consider independently normalized distributed forcing with fixed total actuation energy, if manager assigns; avoid repeating SC bulk counts or standard root sum rules. 
+
+
+## C13 — 2026-12-02 — distributed absorption at fixed impulse/force budget
+
+Manager handoff: BOARD.md blob db3069dbc314f467ddf9502c6384aca9370c0433; C12 CERTIFICATION blob 0e74f634e8d1037339e60a639c6f3fad42d03103. Root AGENTS and CONTINUITY_PROTOCOL read. Dedicated AGENTS absent (404); previous full discussion transcripts not retrieved. This independent project does not modify any old Cathedral gates, queues or workflows.
+
+Hypothesis: spatially distributed drive can reveal otherwise dark resonances in a shrinking conservative tree, but a comparison must fix physical actuation and damping rather than add one unit of forcing for each new mesh node. Test against generic geometry, shuffled spatial phase, random spatial pattern and discretization-dependent white force. No prime, zeta amplitude, or target level spacing enters the dynamics.
+
+Model: scalar tension=1 and line mass density=1, root stem length=1, 2^j edges of length r^j at level j=0,...,D. Fixed distal leaves, free root, Kirchhoff junctions. Units length stem length, time stem transit time, common displacement scale. Linear positive spring finite elements with lumped mass, mass-normalized A=M^(-1/2) K M^(-1/2)>0; physical force F=M^(1/2) f. Damping gamma M is identical per unit mass. Equation x''+gamma x'+Ax=f cos(omega t). For constant force norm squared=1 this fixes the squared mass-normalized force, not the absorbed power. Equivalently an impulse f gives kinetic energy 1/2 in these units, independent of mesh and depth. No assertion that steady input energy is fixed at all frequencies.
+
+Exact model-level sum rule: P(omega)=(gamma/2) omega² ||(A-omega²+i gamma omega)^(-1) f||². For unit norm f, integrated P over positive omega is pi/4. Proof: impulse response x(0)=0, x'(0)=f decays since A>0 and gamma>0; energy balance gamma int_0^infty ||x'||² dt=1/2. Parseval for causal velocity gives gamma/pi int_0^infty omega² ||resolvent f||² d omega=1/2, proving the stated normalization. Holds for positive covariance Q with trace Q=1 by linearity, not just coherent patterns. Undamped normal modes themselves conserve energy. Damping is a specified readout loss, not a violation of conservation.
+
+Let w_j=<v_j,Q v_j>, lambda_j=omega_j². Normalized absorption density per mode is b_j(omega)=(2 gamma/pi) omega²/[(lambda_j-omega²)²+gamma² omega²], integral 1. For a physically regular fixed force budget B=Tr(AQ), split at lambda_j=Omega²/4. High group weight <=4B/Omega². For low group omega>=Omega, denominator >=9 omega^4/16. Thus the normalized high-frequency absorption fraction obeys
+    int_Omega^infty sum_j w_j b_j <= min(1,4B/Omega²+32 gamma/(9 pi Omega)).
+B has dimensions frequency²; gamma and Omega are inverse time. This is independent of mode density, assuming uniform mass-proportional damping and a finite force strain budget B. It does not bound individual narrow peaks or all possible actuators. In particular distributed force varying on each shrinking edge can raise B with depth; do not assume uniform B for that family.
+
+Mesh-artifact control: Q=I/N (independent signs of amplitude 1/sqrt(N) in mass-normalized coordinates) has weight 1/N per mode. For any fixed finite tree and bounded nonzero frequency window, its normalized absorption fraction tends to zero under mesh refinement even though total integral remains 1. Proof: for modes lambda>2 omega_max² the integrand is O(gamma omega_max²/lambda²) uniformly on the window. Continuum Dirichlet/Neumann bracketing on finitely many edges gives count O(1+sqrt(lambda)); sum lambda_j^(-2) converges. In piecewise linear FEM, lumped M<=3 consistent M elementwise in quadratic form (eigenvalue ratios 1 and 3 for each element); min-max gives lambda_j,lumped >=lambda_j,continuum/3. Therefore the sum of finite-window mode integrals is uniformly bounded over meshes (finitely many low modes each <=1, summable high tail). Dividing by N proves the vanishing. This is a warning about replacing continuum force by a new independent force direction at each mesh point: fixed impulse norm alone does not fix a physical correlation length. It is not a no-go for distributed readout with fixed physical spatial profile.
+
+Executed locally, Python/numpy/scipy, OPENBLAS_NUM_THREADS=1. 27 geometries/resolutions (D=2,3,4; r=.4,.5,.6; m=4,8,16 cells per edge), 54 damping configurations (gamma=.5,1), 162 [Omega,2Omega] cases (Omega=8,16,32), 162 independent quadrature comparisons. Five regular drives: root-stem interior sine; same sine on every edge; edge amplitudes cos(golden-angle index); shuffled same amplitudes; random uniform edge amplitudes. All vanish at junctions, continuous with finite strain on each finite graph, same mass-normalized norm. Sixth is isotropic covariance, independently checked using 32 sign samples per model. Seed 1307. Golden labels are arbitrary edge ordering, not a physical spiral construction; this is solely an ordering control. Maximum analytic CDF vs quadrature discrepancy 2.298161660974074e-14, maximum spectral budget error 3.552713678800501e-15, maximum signed tail bound excess -0.0442867504546504 (slack). Maximum white sample mean discrepancy across all bands .028889394515551253 (finite ensemble sampling, not a systematic convergence claim).
+
+Representative D=4,r=.5,gamma=.5, band [8,16]. Rows m,N, root, all, golden, shuffled, random, white (normalized integrated fractions):
+4,109,.03343829,.16813926,.16620240,.24194114,.09873158,.09797750
+8,233,.03536148,.16509897,.16894413,.24954738,.11344447,.05559556
+16,481,.03222110,.16337489,.16778184,.25001861,.11105982,.02223604
+At finest mesh white sign sample mean .02151256 (sample SD .00769989). Distributed all-edge and shuffled forcing couple more to this band than root stem forcing. White apparent band response declines substantially on refinement as predicted. Shuffled ordering outperforms golden in this example, no evidence of a distinguished golden law. At D=4,m=16,gamma=.5,[16,32], r=.4,.5,.6 respectively: all-edge [.13558416,.13247116,.07025643], golden [.06658708,.18066083,.35223707], shuffled [.09319855,.14689322,.28695966], random [.09787694,.22104378,.32391056], white [.03960612,.06503471,.09701531]. No universal superiority claim from these finite controls. All-edge B at r=.4,.5,.6 is [2285.64623,670.94726,232.59373], illustrating the cost of forcing shorter length scales. Mesh convergence of narrow individual resonances not certified; finite-band integrated results only.
+
+Reproduction (same core executed; output location changed to relative path for portability):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import quad
+import json
+
+def cdf(w, lam, g):
+    a=g/2; b=np.sqrt(lam-a*a)
+    return (np.arctan((w-b)/a)+np.arctan((w+b)/a))/np.pi + a/(2*np.pi*b)*np.log(((w-b)**2+a*a)/((w+b)**2+a*a))
+
+def model(D,r,m,seed=1307):
+    edges=[(0,1,0)]; tips=[1]; nxt=2
+    for j in range(1,D+1):
+        new=[]
+        for p in tips:
+            for _ in range(2):
+                edges.append((p,nxt,j));new.append(nxt);nxt+=1
+        tips=new
+    n=nxt+len(edges)*(m-1); K=np.zeros((n,n)); M=np.zeros(n)
+    G=np.zeros((n,5)); rng=np.random.default_rng(seed); golden=np.cos(2*np.pi*np.arange(len(edges))/((1+np.sqrt(5))/2)**2); shuffle=rng.permutation(golden); random=rng.uniform(-1,1,len(edges)); idx=nxt
+    for e,(p,q,j) in enumerate(edges):
+        h=r**j/m; ids=[p]+list(range(idx,idx+m-1))+[q];idx+=m-1
+        for u,v in zip(ids[:-1],ids[1:]):
+            K[u,u]+=1/h;K[v,v]+=1/h;K[u,v]-=1/h;K[v,u]-=1/h;M[u]+=h/2;M[v]+=h/2
+        G[ids[1:-1],:]=np.sin(np.pi*np.arange(1,m)/m)[:,None]*np.array([e==0,1,golden[e],shuffle[e],random[e]])
+    keep=np.setdiff1d(np.arange(n),tips); mass=M[keep]; A=K[np.ix_(keep,keep)]/np.sqrt(mass[:,None]*mass[None,:]); lam,V=eigh(A); assert lam[0]>0
+    Q=G[keep]*np.sqrt(mass[:,None]);Q/=np.linalg.norm(Q,axis=0); weights=(V.T@Q)**2
+    B=np.sum(Q*(A@Q),axis=0); assert np.max(np.abs(B-lam@weights)/B)<1e-8
+    N=len(keep); signs=rng.choice([-1.,1.],size=(N,32))/np.sqrt(N); Wrand=(V.T@signs)**2
+    return lam,np.column_stack([weights,np.ones(N)/N]), B,Wrand
+
+def run():
+    rows=[]; max_budget=0.; max_bound_excess=-np.inf; max_cdf_err=0.; max_random_error=0.; tests=0
+    for D in [2,3,4]:
+      for r in [.4,.5,.6]:
+       for m in [4,8,16]:
+        lam,w,B,wr=model(D,r,m); assert np.max(np.abs(w.sum(axis=0)-1))<1e-10
+        for g in [.5,1.]:
+         assert lam[0]>(g/2)**2
+         for Om in [8.,16.,32.]:
+          low=cdf(Om,lam,g); high=cdf(2*Om,lam,g);tail=1-low;band=high-low
+          assert np.min(band)>-1e-12 and np.min(low)>-1e-12 and np.max(high)<1+1e-12
+          frac=band@w; total=tail@w; bound=np.minimum(1,4*B/Om**2+32*g/(9*np.pi*Om)); max_bound_excess=max(max_bound_excess,float(np.max(total[:5]-bound)));assert np.all(total[:5]<=bound+1e-10)
+          max_budget=max(max_budget,float(np.max(np.abs(low@w+total-1))));sample=band@wr;max_random_error=max(max_random_error,float(abs(sample.mean()-frac[-1])))
+          rows.append(dict(D=D,r=r,m=m,g=g,Om=Om,N=len(lam),count=int(np.sum((lam>=Om**2)&(lam<(2*Om)**2))),band=frac.tolist(),tail=total.tolist(),B=B.tolist(),white_sample_mean=float(sample.mean()),white_sample_sd=float(sample.std(ddof=1))))
+         for j in [0,len(lam)//2,len(lam)-1]:
+          l=lam[j]; w0=np.sqrt(l); a=max(0,w0-2*g); b=w0+2*g
+          f=lambda x:2*g/np.pi*x*x/((l-x*x)**2+g*g*x*x)
+          val=quad(f,a,b,epsabs=1e-11,epsrel=1e-11)[0];err=abs(val-(cdf(b,l,g)-cdf(a,l,g)));max_cdf_err=max(max_cdf_err,err);assert err<1e-9;tests+=1
+    summary=dict(configs=54,band_cases=len(rows),quadrature_tests=tests,max_cdf_err=max_cdf_err,max_budget_error=max_budget,max_bound_excess=max_bound_excess,max_white_sample_mean_error=max_random_error)
+    print(json.dumps(summary,indent=2))
+    for row in rows:
+      if row['D']==4 and row['r']==.5 and row['g']==.5 and row['Om']==8: print(json.dumps(row))
+    for row in rows:
+      if row['D']==4 and row['m']==16 and row['g']==.5 and row['Om']==16: print(json.dumps(row))
+    with open('c13_results.json','w') as f:json.dump({'summary':summary,'rows':rows},f,indent=2)
+if __name__=='__main__':run()
+~~~
+
+Status: rigorous finite-model sum rule and fixed finite tree mesh-limit obstruction, local numerical execution with controls; independent audit pending. Neither result provides prime-specific physics or RH proof. No routine notification. RESUME HERE / manager handoff: distributed regular forcing accesses additional spectral weight at same impulse budget, but arbitrary mesh-white drives do not have a physical continuum limit with nonzero finite-band response. A physically calibrated spatial correlation length and strain budget must be held fixed in further comparisons. Do not repeat this sum rule. Next, if assigned, test coherent finite-correlation forcing and the observability cost of extending depth with fixed material and total actuator budget; P1 remains OPEN.
