@@ -927,3 +927,97 @@ for om in [1,1.25]:
 Falsifiable physical prediction: independently calibrate the two linear dispersion branches, coupling stiffness derivative and inertias in an elastic/electromechanical resonator ring implementing this positive interaction. Prepare a traveling internal mode and weak displacement wave; scan detuning and measure the partner and pump depletion simultaneously. Compare physically isolated and actively sustained pump, and energy-matched distributed internal modes. Ordinary momentum matching predicts partner selection and near-resonant gain; the external receiver may show gain with no depletion, the isolated receiver cannot. This is not a fundamental discovery: conventional parametric conversion suffices to produce coherent sidebands, and the broad control can also find allowed resonances. No RH law, prime spectrum, or logarithmic hierarchy emerges from this experiment. P1 OPEN; no user notification. Independent audit pending, no CI/lab receipt.
 
 RESUME HERE: manager to audit the reciprocal energy balance and approximate triad coefficient. Subject to refreshed board, move beyond single prepared pump: test whether a broadband autonomous ensemble produces a persistent scale hierarchy under the full conserved energy, using mode-resolved transfer and size scaling versus phase-randomized matched spectra. Retire if only the standard dispersion/triad mechanism remains. No arithmetic manuscript change before audit.
+
+
+## P-I10 — broadband reciprocal strain/probe ensemble, 2026-12-02 UTC
+
+Private manager handoff for P-M9, exclusive integration lane. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD 4dc838a31eb7c98e4e7b644fe98684863676f, AUDIT cc3fec115ed6a3f09ca5dc59ebcbe83bd75041e6, MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95 and previous OBLIGATIONS blob as above. Recovered user corrections and prior discussion equations supplied in current prompt; older raw historical transcripts not newly retrieved. No edits to canonical arithmetic manuscript before audit, old physical gates, protected workflows or other owners. Prior-work distinction: P-I9 tested one prepared pump, not a broadband matched-spectrum ensemble; P-M9 concerns soliton collisions and is separate.
+
+### Exact mode energy balance and a physical discriminator
+
+Use the same positive periodic Hamiltonian as P-I9, with dimensionless time in units t0, energies E0 (physical conversion by a common energy unit), spacing a, w_m=2|sin(pi m/N)|, W_m=sqrt(Omega²+kappa w_m²). Parameters g=.5, Omega=1, kappa=.25 illustrate an independently definable elastic law, not fitted to arithmetic or empirical data. With unitary DFT, quadratic probe energy per signed mode e_m=(|p_hat_m|²+w_m²|x_hat_m|²)/2. Define extra stress S_j=(exp(g q_j)-1)D x_j, D x_j=x_(j+1)-x_j. Exact autonomous equations imply
+de_m/dt=Re(conj(p_hat_m)(1-exp(-2pi i m/N)) S_hat_m).
+Thus for a mode initially empty, sqrt(e_m(t)) <= w_m/sqrt(2) int_0^t |S_hat_m(u)|du. More generally subtract sqrt(e_m(0)) on the left; regularize sqrt(e_m+eta) and send eta to zero to cover zero crossings. For an initially empty set B of modes with w_m<=w*, Minkowski and Parseval give
+sum_(m in B) e_m(t) <= (w*²/2) [int_0^t ||S(u)||_2 du]².
+The zero translation mode is exactly protected, and finite-time long-wavelength excitation is derivative suppressed for bounded stress norm. This is an upper bound in measured finite-time stress, not a cutoff-uniform asymptotic decay law; S itself may grow with size/time and the estimate may be loose. The energy sum is quadratic, not full interacting energy, so use exact total H independently. No logarithmic spectrum or half-line law follows from this identity.
+
+### Executed experiment
+
+Local container command OPENBLAS_NUM_THREADS=1 python /tmp/rh_pi10.py, exit 0. 54 evolutions (six batches of nine), N=64,128,256, fixed reservoir energy per cell 4/64; N128 step halved; N128/256 fixed total reservoir energy 4 as dilution controls. T=400, dt=.05/.025. Each batch: broadband strain with traveling positive modes f=m/N in [.08,.40], modal energies proportional to 1/f or flat, quadratic phase chirp versus three seeded uniform random phases, with exactly identical modal energies within each phase comparison. One g=0 null. Same weak probe band [.04,.20], phase seed 913, actual initial probe energy 1e-4 times reservoir energy. Probe preparation amplitudes rescaled by actual coupled energy; consequently probe quadratic spectra are proportional rather than exactly identical across cases. No prescribed pump, damping, primes, zeta data or fitted constants. Velocity Verlet and periodic boundaries. Fixed density is not fixed total energy; doubling N length at fixed spacing doubles total energy. Observation horizon fixed, not thermodynamic equilibrium. All finite checks executed; no CI or lab receipt.
+
+Selected peak quadratic probe fraction ranges among coupled controls, min–max:
+N64 fixed density .000355672–.00135885;
+N128 fixed density .00027649–.000446969;
+N256 fixed density .000301698–.000464457;
+N128 refined .000276554–.000446879;
+N128 fixed total .000220329–.000270432;
+N256 fixed total .000181864–.000206997.
+Peak reservoir depletion ranges correspondingly remain below .001254. All uncoupled probes retain .0001 (rounded).
+Late mean total quadratic probe fractions, power chirp then random seeds 17,41,89:
+N64 .000353128,.000580676,.000694787,.000407414;
+N128 .000325219,.000285063,.000260865,.000361246;
+N256 .000292336,.000347285,.000340762,.000293888.
+Power chirp late octave-band fractions normalized by reservoir, bands (0,1/32), [1/32,1/16), [1/16,1/8), [1/8,1/4), [1/4,1/2]:
+N64 1.7784e-7,3.2711e-5,3.108e-5,1.6799e-4,1.2117e-4;
+N128 8.1105e-7,1.0685e-5,3.2255e-5,9.3902e-5,1.8757e-4;
+N256 1.0202e-6,1.3948e-5,2.224e-5,1.0101e-4,1.5412e-4.
+N128 refinement retains leading peaks and changes chirp late energy from .000325219 to .000325004. Highest late power-chirp mode f=.140625,.2734375,.140625 respectively; random peaks vary with N and seed. Flat controls overlap the power controls substantially; chirp not consistently favored. Max sampled relative total energy drift across batches 3.933e-7; independent trapezoidal integral of instantaneous mode power vs endpoint difference has max normalized L1 residual 4.059e-7 (refinement 6.419e-8). Numerical power-balance check is not interval certification. The lowest band has few modes at N64, so these integrated bands are not precise continuum scaling exponents.
+
+Result: no robust broadband conversion or persistent scale hierarchy at these energies and horizon; earlier strong single-pump selection is preparation-dependent within tested settings. Not a decisive exclusion of larger amplitudes, longer times, another constitutive law or arithmetic physics. Retire this specific weak broadband route as primary discovery candidate, subject to manager audit. P1 OPEN; no user notification.
+
+Reproduction (same executed algorithm, compacted):
+~~~python
+import numpy as np
+def run(N,dt=.05,T=400,density=True):
+ m=np.arange(1,N//2);f=m/N;w=2*abs(np.sin(np.pi*np.fft.fftfreq(N)));W=np.sqrt(1+.25*w*w)
+ E=4*N/64 if density else 4
+ specs=[(s,p,r,.5) for s in ('power','flat') for p,r in [('chirp',0),('random',17),('random',41),('random',89)]]+[('power','chirp',0,0.)]
+ def field(idx,amp,phi,omega):
+  A=np.zeros(N,complex);A[idx]=amp*np.exp(1j*phi);A[-idx]=np.conj(A[idx]);B=np.zeros(N,complex);B[idx]=-1j*omega[idx]*A[idx];B[-idx]=np.conj(B[idx]);return np.fft.ifft(A,norm='ortho').real,np.fft.ifft(B,norm='ortho').real
+ def d(z):return np.roll(z,-1,axis=-1)-z
+ def eq(q,P):return .5*np.sum(P*P+q*q+.25*d(q)**2,axis=-1)
+ qs=[];ps=[];xs=[];vs=[];g=[]
+ idx=m[(f>=.08)&(f<=.40)];si=m[(f>=.04)&(f<=.20)]
+ for s,ph,r,c in specs:
+  wt=(idx/N)**(-1 if s=='power' else 0);amp=np.sqrt(E*wt/(2*W[idx]**2*sum(wt)))
+  phase=np.pi*np.arange(len(idx))**2/len(idx) if ph=='chirp' else np.random.default_rng(r).uniform(0,2*np.pi,len(idx))
+  q,P=field(idx,amp,phase,W)
+  x,v=field(si,np.sqrt(.0001*E/(2*len(si)*w[si]**2)),np.random.default_rng(913).uniform(0,2*np.pi,len(si)),w)
+  ex=.5*np.sum(v*v+np.exp(c*q)*d(x)**2);fac=np.sqrt(.0001*E/ex)
+  qs.append(q);ps.append(P);xs.append(x*fac);vs.append(v*fac);g.append(c)
+ q,P,x,p=map(np.array,(qs,ps,xs,vs));g=np.array(g)[:,None]
+ def forces(x,q):
+  dx=d(x);a=np.exp(g*q);F=a*dx
+  return F-np.roll(F,1,axis=-1),.25*(np.roll(q,-1,axis=-1)+np.roll(q,1,axis=-1)-2*q)-q-.5*g*a*dx*dx
+ def energy(x,p,q,P):return eq(q,P)+.5*np.sum(p*p+np.exp(g*q)*d(x)**2,axis=-1)
+ def fft(a):return np.fft.fft(a,axis=-1,norm='ortho')
+ def mode(x,p):return .5*(abs(fft(p))**2+w*w*abs(fft(x))**2)
+ def power(x,p,q):
+  S=(np.exp(g*q)-1)*d(x);return (fft(p).conj()*fft(S-np.roll(S,1,axis=-1))).real
+ e=energy(x,p,q,P);assert np.max(abs(e/E-1.0001))<1e-12
+ assert np.max(abs(eq(q,P)/E-1))<1e-12
+ qm=.5*(abs(fft(P))**2+W**2*abs(fft(q))**2)
+ assert np.max(abs(qm[:4]-qm[0]))<1e-12 and np.max(abs(qm[4:8]-qm[4]))<1e-12
+ initial=mode(x,p);a,b=forces(x,q);steps=round(T/dt);sample=round(1/dt);dr=np.zeros(len(specs));dep=dr.copy();peak=dr.copy();tr=np.zeros_like(initial);prev=power(x,p,q);late=[]
+ for n in range(steps+1):
+  if n%sample==0 or n==steps:
+   cur=mode(x,p);dr=np.maximum(dr,abs(energy(x,p,q,P)/e-1));dep=np.maximum(dep,1-eq(q,P)/E);peak=np.maximum(peak,cur.sum(axis=-1)/E)
+   if n*dt>=T/2:late.append(cur/E)
+  if n==steps:break
+  p+=.5*dt*a;P+=.5*dt*b;x+=dt*p;q+=dt*P;a,b=forces(x,q);p+=.5*dt*a;P+=.5*dt*b
+  now=power(x,p,q);tr+=.5*dt*(now+prev);prev=now
+ final=mode(x,p);late=np.mean(late,axis=0);err=np.sum(abs(final-initial-tr),axis=-1)/E
+ assert max(dr)<.003 and max(err)<.005
+ print(N,dt,T,density,E,max(dr),max(err))
+ freq=abs(np.fft.fftfreq(N));edges=[0,.03125,.0625,.125,.25,.50001]
+ for i,s in enumerate(specs):
+  bins=[late[i,(freq>=a)&(freq<b)&(freq>0)].sum() for a,b in zip(edges[:-1],edges[1:])]
+  print(s,peak[i],dep[i],late[i].sum(),bins,(np.argmax(late[i,1:N//2])+1)/N,err[i])
+for N in [64,128,256]:run(N)
+run(128,.025)
+for N in [128,256]:run(N,density=False)
+~~~
+
+Physical discriminator: in a calibrated reciprocal elastic ring measure strain-dependent bond stress and directional displacement velocities, independently reconstruct mode power, compare initially empty low-frequency bands with the exact stress-integral bound, and vary ring length at fixed per-cell energy versus fixed total energy. Measure actual pump depletion in addition to quadratic spectral energy. The bound is falsifiable for this constitutive model, with frequency w_m dimensionless in t0^-1, physical bond strain and stress converted by calibrated scales; it need not hold for nonlocal force laws. These ordinary finite-time conservation and translation effects are not new evidence of a universal arithmetic law.
+
+RESUME HERE: manager to audit P-I10 modal work identity and energy-matched controls. Do not repeat weak strain/pump experiments; await shared-board distinct next physical model. Candidate next integration question only if assigned: whether an independently derived local conservation law can generate multiplicative composition of measurable events rather than additive Fourier momentum, with a direct physical control. No changes to historical manuscript, gates, peer files or schedule.
