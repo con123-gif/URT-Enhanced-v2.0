@@ -2308,3 +2308,97 @@ print('replicates',cnt,'max standardized mean deviation',maxmean,'max relative v
 Physical prediction: compare measured exposure cost and calibrated capture probabilities versus physical separation dR at fixed rR and constant detector efficiency. Vary background independently (including blank, randomized and decaying power law). The geometric exponential penalty already occurs without arithmetic identifications, and fixed false-positive background squares that penalty in the binary detection limit. This falsifies a cheap long-orbit *tag-counting* selector in this explicitly restricted measurement model; it does not falsify other physical mechanisms or RH-as-physics. Distinguish exact native pair response from synthetic counting statistics, and distinguish actual arrival rate from independent tag probability. No evidence of arithmetic selection, no claim of novel general Poisson theory. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for conditional pair asymptotic and count-cost math; independent manager audit requested. RETIRED / SUPERSEDED as direct arithmetic-selection candidate: pair-aperture tagged counting without an independently specified arithmetic-generating mechanism (prior positive reconstruction results preserved). P1 and G1 OPEN.
 
 RESUME HERE: P-I26 answers manager P-M25 unbiased-count and false-positive task. P-I23/24/25/26 full independent audit pending. Recommend pivot away from repeated aperture tests to a distinct autonomous physical system only after continuity check and manager assignment; global homology/interference belongs to manager, no duplicate. Candidate independent discriminator if assigned: energy-normalized multiport coherent time-delay counting with fixed blind-port nulls and experimentally specified calibration, not imposed arithmetic spectral data. No substantial discovery notification. 
+
+
+## P-I27 — 2026-12-02 — explicit finite-bandwidth error for native local spectral readout
+
+Preflight: AGENTS.md, CONTINUITY_PROTOCOL.md, RESEARCH_PROTOCOL.md, BOARD 8872d454d1dc5de21fbe52bef20d40681d9eb3c8 (P-M26), AUDIT_PA26 c1fd857bb1bc3690af098f887962b762631ebd17, MANUSCRIPT and OBLIGATIONS read. The current correction and previous integration runs are recovered in conversation; older full discussions and unrelated Cathedral queue/CI records not exhaustively recovered. The manager assigned explicit spectral cutoff error on finite region, not another tagged count, compact scattering or homology-projection derivation. M26 had asymptotic Weyl estimate only; PA26 explicitly identified lack of finite tolerance. Prior P-I26 Poisson variance/binary bound scoped manager acceptance recorded in manuscript, pair kernel not independently accepted. No old project or manager files changed.
+
+### Analytic bound (new project result; classical ingredients, no literature priority claim)
+
+Fix static complete curvature -1 hyperbolic surface, torsion-free deck group, flat unitary character, positive D. Same filter g_C and H_C as M26, physical omega=(c/R)sqrt(lambda), with r=sqrt(lambda-1/4). Integrate the exact relative diagonal over a compact region U of dimensionless area A_U with a certified injectivity radius lower bound iota>0. For the cusp-truncated region the exact full relative filtered diagonal is zero beyond depth C/2 by M26; do NOT assert this support for the spectrally truncated filter. Keep the spatial region fixed for both full and truncated measurements. Use full local spectral measure including continuum and low eigenvalues; retain all lambda<=1/4 exactly in both scans. No drive or flux work for static connections, and no claim for finite reflecting cusp termination.
+
+At each x in U let N_x(r) be local spectral mass of D on [0,r²+1/4]. The standard hyperbolic heat kernel formula (Davies–Mandouvalos, https://doi.org/10.1112/plms/s3-57.1.182; explicit integral also Theorem 4.7.16 at https://opus.lib.uts.edu.au/bitstream/10453/190937/1/thesis.pdf#page=182) is
+ p_t(d)=sqrt(2)*exp(-t/4)/(4*pi*t)^(3/2) integral_d^infinity u exp(-u²/(4t))/sqrt(cosh u-cosh d) du.
+Since cosh u-cosh d >= (u²-d²)/2, substitution v=sqrt(u²-d²) gives p_t(d)<=exp(-t/4)/(4*pi*t)*exp(-d²/(4t)). The inequality is independent of arithmetic. The quotient diagonal for the unitary flat character is the phase-weighted heat deck sum; its real nonnegative value is bounded above by the untwisted sum. Every nonidentity orbit center is at distance >=2 iota and centers have pair separation >=2 iota. In annulus [2j iota,2(j+1)iota), j>=1, disjoint radius-iota balls fit inside radius (2j+3)iota. Their count is <=(cosh((2j+3)iota)-1)/(cosh iota-1). With t=1/r², multiply heat kernel diagonal by exp(t(r²+1/4)) to bound N_x(r). The exp(-t/4) factor cancels. For r>=K and q=exp(2 iota-iota² K²)<1, use j²>=j and cosh u-1<=exp(u)/2 to sum:
+ N_x(r)<=a(K,iota) r²,
+ a(K,iota)=e/(4*pi)*[1+exp(3 iota)/(2(cosh iota-1))*q/(1-q)].
+This is a pointwise bound for the native complete spectral measure, not just discrete eigenvalue counting, and uniform in character.
+
+For real r>=K>0, integrate the degree-12 polynomial over [-C,C] repeatedly by parts; derivatives through order 5 vanish at both ends. Endpoint terms j=6,...,12 give
+ |H_C(r)|<=B(C,K) r^-7,
+ B(C,K)=2 sum_(j=0)^6 (6+j)! binom(6,j) 2^(6-j) C^(-6-j) K^(-j).
+This follows by expanding g_C(C+Cy)=y^6(2+y)^6 on the interior polynomial. Odd/even cancellation is not used. For any positive local spectral measure with N_x(r)<=a r² above K, Stieltjes integration by parts gives integral_(K,infinity) r^-7 dN_x(r) <= 7 a K^-5/5 (discard nonpositive boundary term; using the left limit instead at K gives the same bound if a cutoff atom is omitted). Therefore the absolute error of a relative LDOS measurement between two static characters, each truncated at r<=K and integrated only over U, satisfies the explicit uniform bound
+ |Q_K(theta,C)-Q(theta,C)| <= (14/5) A_U a(K,iota) B(C,K) K^-5.                 (I27)
+The same bound holds for each normalized phase-grid Fourier coefficient using the triangle inequality, even though truncated Q_K need not be a band-limited phase polynomial. This error concerns finite ideal spectral bandwidth only, not source/detector weighting, calibration, continuum approximation, phase sampling noise, spatial quadrature, boundary reflections or frequency measurement error. For the physical wave cutoff omega_max=(c/R)*sqrt(K²+1/4); dimensions restored, U area divided by R², and iota is physical injectivity radius divided by R. This is a sufficient upper bound, not an optimal bandwidth or necessary lower bound.
+
+### Base geometry calibration and falsifiable prediction
+
+For the M26 integer-matrix torsion-free one-cusp torus, hyperbolic traces are integers >=3 in absolute value, hence systole >= L3=2 acosh(3/2). Choose C=(L3+2 acosh(2))/2=2.2793815470440233. The base cusp can be normalized by an integral modular conjugation to infinity (parabolic fixed point rational); the embedded standard modular horoballs y>=1 have disjoint interiors under translates outside the stabilizer. The subgroup cusp width w is a positive integer. Taking y>=w gives an embedded neighborhood with boundary length 1. At depth <=C/2 in that cusp or anywhere outside it, any nonidentity parabolic element moves x by at least 2 asinh(exp(-C/2)/2) in curvature units: outside each lifted horoball of height w exp(C/2) its translation size is at least w, and cosh distance is 1+(translation/y)^2/2. All nonparabolic elements move x by at least L3. Thus iota=min(L3/2,asinh(exp(-C/2)/2))=.15928456189573725 valid for this ideal truncated region, A_U<=2pi. This argument uses the integral base and single cusp, not a guarantee for arbitrary moduli.
+
+For the three base primitive coefficients M26 obtains exact full ideal signal S=.0004799258993850351 from the single primitive with trace 3. Solving bound (I27)=S/4 gives K=30.868429500941392 in double precision. Integer K=31 is a conservative practical rounded spectral-parameter cutoff within this ideal model. For smaller certified injectivity bounds .05,.1,.25,.5 the corresponding conservative roots are 43.2257797515,30.9351795417,30.8684294848,30.8684294848. At K=100 the base bound is 2.741475885496882e-7; K=200 gives 8.182696406905203e-9. The base signal is not a measured spectrum. Distinguishing another metric with zero ideal coefficient at this C would additionally require its own certified geometry bound and noise budget; the arithmetic signal is not universal, and the bound does not select arithmetic geometry.
+
+### Executed certificate and controls
+
+Local container OPENBLAS_NUM_THREADS=1 python /tmp/pi27.py, exit 0. The first run labeled a non-equilateral rhombic control hex; corrected to equal-length 120-degree hexagonal basis and reran; final receipt below. Independently known flat wave spectra (not hyperbolic PDE) on twelve area-matched tori: hex, square, golden-ratio aspect parameter, three power-law shape controls, six seed-20261202 random shapes. Three phase settings each (zero, fixed nonzero, independent random), four band cutoffs 20,40,80,160: 144 relative readout comparisons. Flat physical spectral parameter is r=omega R/c, without hyperbolic 1/4 shift. Complete reference from flat Poisson summation with compact support (all contributing direct lattice points included by singular-value bound), and exact reciprocal eigenfrequencies truncated in numerical sum. For reciprocal cell radius D_c and cell area a_c, using the cell tiling gives
+ sum_(|r_n|>K)|r_n|^-7 <= (2*pi/a_c)[(K-2D_c)^-5/5+D_c (K-2D_c)^-6/6], K>2D_c.
+Indeed any point in a counted cell has |x|>K-D_c and |r_n|>=|x|-D_c; integrate radially. Multiply by 2 B for relative tail, uniformly in phase. All 144 numerical errors within bound plus 2e-13 rounding allowance, largest error/bound .01992095033080707; largest absolute error 7.454815344143384e-6; at K=160 largest 1.0735856648125264e-11. Twenty direct hyperbolic heat integral evaluations (4 diffusion times, 5 distances) also satisfy Gaussian inequality; max ratio .9999166812461572. These finite checks do not replace the analytic proof or independently compute full hyperbolic spectrum. No real apparatus or CI replay; no calibrated physical noise measurement.
+
+Reproduction (local executed operations):
+~~~python
+import numpy as np, math as m
+from scipy.special import jv,beta,gamma
+from scipy.integrate import quad
+from scipy.optimize import brentq
+from itertools import product
+L=2*m.acosh(1.5); C=(L+2*m.acosh(2))/2
+signal=L/(2*m.sinh(L/2))*(1-(L/C)**2)**6
+rho=m.asinh(m.exp(-C/2)/2)
+def B(C,K): return 2*sum(m.factorial(6+j)*m.comb(6,j)*2**(6-j)/C**(6+j)/K**j for j in range(7))
+def bound(C,K,rho,area=2*m.pi):
+ q=m.exp(2*rho-(rho*K)**2)
+ assert q<1
+ A=m.e/(4*m.pi)*(1+m.exp(3*rho)/(2*(m.cosh(rho)-1))*q/(1-q))
+ return 2*area*(7/5)*A*B(C,K)/K**5
+print('L,C,rho,signal',L,C,rho,signal)
+for rr in [rho,.05,.1,.25,.5]:
+ k=brentq(lambda k:bound(C,k,rr)-signal/4,max(5,1.01*m.sqrt(2/rr)),5000)
+ print('cut',rr,k,bound(C,k,rr),bound(C,100,rr),bound(C,200,rr))
+def H(r,C):
+ z=C*r; out=np.empty_like(z);ok=z>1e-4
+ out[ok]=C*m.sqrt(m.pi)*gamma(7)*(2/z[ok])**6.5*jv(6.5,z[ok]);out[~ok]=C*beta(.5,7)*(1-z[~ok]**2/30)
+ return out
+rng=np.random.default_rng(20261202); area=2*m.pi; phi=(1+m.sqrt(5))/2
+shapes=[('hex',m.sqrt(2/m.sqrt(3)),-m.sqrt(2/m.sqrt(3))/2),('square',1.,0.),('gold',phi,0.)]+[(f'power{p}',p**.5,.2) for p in [2,4,8]]+[(f'random{i}',rng.uniform(.7,2.5),rng.uniform(-.55,.55)) for i in range(6)]
+maxratio=0;maxerr=0;maxtail=0; rows=0
+for name,a,c in shapes:
+ V=np.array([[a,c],[0,1/a]])*m.sqrt(area); G=V.T@V; W=2*m.pi*np.linalg.inv(V).T
+ D=max(np.linalg.norm(W@np.array(v)) for v in product([-.5,.5],repeat=2));cell=abs(np.linalg.det(W));M=260
+ ns=np.array(list(product(range(-M,M+1),repeat=2)))
+ assert 9*min(np.linalg.svd(V,compute_uv=False))>C
+ direct=np.array(list(product(range(-8,9),repeat=2)));lens=np.linalg.norm(direct@V.T,axis=1);mask=(lens<C)&(lens>0);hh=direct[mask];dd=lens[mask]
+ weights=area*6*beta(.5,6)/(m.pi*C)*np.maximum(0,1-(dd/C)**2)**5.5
+ for th in [np.zeros(2),np.array([.17,.31]),rng.random(2)]:
+  r=np.linalg.norm((ns+th)@W.T,axis=1);f=H(r,C);r0=np.linalg.norm(ns@W.T,axis=1);f0=H(r0,C)
+  assert min(np.linalg.svd(W,compute_uv=False))*(M-1)>200
+  expected=np.sum(weights*(np.cos(2*m.pi*hh@th)-1))
+  for K in [20,40,80,160]:
+   assert K>2*D
+   q=f[r<=K].sum()-f0[r0<=K].sum();u=K-2*D
+   bb=2*B(C,K)*2*m.pi/cell*(u**-5/5+D*u**-6/6)
+   err=abs(q-expected);assert err<bb+2e-13
+   maxratio=max(maxratio,err/bb);maxerr=max(maxerr,err);rows+=1
+   if K==160:maxtail=max(maxtail,err)
+ print(name,'D',D)
+print('flat',rows,maxratio,maxerr,maxtail)
+rat=0; count=0
+for t,d in product([.001,.01,.1,1.],[0.,.1,.5,1.,3.]):
+ def integrand(w):
+  v=2*m.sqrt(t)*w;u=m.hypot(d,v);den=2*m.sinh((u+d)/2)*m.sinh(v*v/(2*(u+d))) if u+d else 0
+  return (v/m.sqrt(den) if den else m.sqrt(2))*m.exp(-w*w)
+ ratio=m.sqrt(2/m.pi)*quad(integrand,0,12,epsabs=1e-12)[0];assert 0<ratio<=1+1e-12
+ rat=max(rat,ratio);count+=1
+print('heat',count,rat)
+~~~
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite-band bound, pending manager audit of heat packing, base cusp certification and filter endpoint decay. No new fundamental physical discovery; no user notification. Manager next-step request: audit (I27); if valid, prioritize whether a finite open-boundary apparatus can realize the complete-region spectral measure to independent calibration, including explicit receiver overlap and absorbing cusp error. Do not repeat tagged ray exposure or homology onset experiments. P1 and G1 OPEN. All prior evidence unchanged.
