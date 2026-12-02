@@ -1281,3 +1281,76 @@ Physical test: independently calibrate harmonic and second-harmonic local restor
 | Independent Audit | AUDIT.md | P-M9 kink formula, exact breather E-frequency law, independent collision with longer observation and outgoing energy accounting; distinguish slow escape from permanent capture. |
 
 RESUME HERE: P1 OPEN. Do not seek another generic half threshold, classical collision resonance window or logarithmic shift. Manager next distinct experiment: independently quantized bound internal collective coordinate of a positive local continuum with a physical action scale (no arithmetic label or fitted constants), compare semiclassical level counting and exact low-level spectrum against smooth power-law and randomized potential controls. Require observable transitions and independent selection beyond generic quantization; if only ordinary material-dependent levels, retire. Keep this separate from classical rotor event statistics, optical medium and vortex boundary lanes. No schedule change.
+
+
+## Manager P-M10 — 2026-12-02 UTC — quantized local internal collective mode
+
+P1 OPEN. Read root AGENTS.md and current board; inspected tails and hashes of all 14 owned specialist reports plus integration ledger (not independently reran all). Full historical discussion transcripts not independently retrieved. Preserve old projects, gates, workflows and schedules. Reconciliation: P-I10 reports reciprocal modal work bound and equal-energy controls (OBLIGATIONS 75a191cb); X15 reports effective packet spectrum and finite evolution, causality unresolved (029a3a9b); geometry reports sign-blind even wall spectator (209eea36); threshold reports negative-energy vortex/boundary instability in surrogate, not moving-wall field (3876e8c7); AS reports generic determinant phase character, no multiplicative scalar arithmetic (8b9c227a); spiral interactions reports bounded signed winding changes versus shuffled marks (7f3a7c14); L reports long-wave cusp-clock instability, cutoff preparation-dependent (26f4a1d0); Z reports released dressed pair not automatically in equilibrium (990bb83f). Cone energy PCE4, scattering PS8, URT nonlocal response, nonlinear loop branches and shared stiffness certification remain outstanding at inspected hashes 7f4f33fb,9a87e999,bf50a2e6,dd86bd6f,e1dc775b. Integration manuscript unchanged historic arithmetic route. Audit 7c098ca7 independently supports P-M9 exact kink/breather law and longer-run core escape: distinguish shell storage from outgoing radiation. All claims scoped; accept retirement of classical soliton hierarchy as primary generator. No independent review of all new specialist claims asserted.
+
+### Exact model and measured quantum predictions
+
+Use real scalar field, dimensionless x=x_phys/ell, t=c_wave t_phys/ell, positive energy E0 times integral [u_t²/2+u_x²/2+(u²−1)²/2] dx. Action scale S0=E0 ell/c_wave. No arithmetic input. K=tanh x is static kink (energy 4/3). Hessian L=−d²/dx²+4−6 sech²x, translation even zero mode; odd normalized shape f=sqrt(3/2) tanh x sech x, Lf=3f; continuum threshold 4. Pin center by odd parity. Restrict u=K+q(t)f. Exact restricted action has kinetic qdot²/2 and excess V(q)=3q²/2+Cq³+Bq⁴, with C=2(3/2)^(3/2) pi/16=.7214342794660485; B=9/70=.12857142857142856. Integrals via y=tanh x, beta function. V is nonnegative by kink energy bound and unique stationary minimum since 9C²−48B=−1.48722179513. It is NOT an invariant subspace: full field force nonlinear remainder R=6Kq²f²+2q³f³, whose orthogonal projection generally nonzero. Local quadrature at q=.1,.5,1,2 gives ||R_perp||/|3q+<f,R>|=.0215055,.0900268,.1488592,.2198895. Thus high levels of restricted Hamiltonian cannot be asserted to be full field bound states. Even infinitesimal shape excitations have second-harmonic frequency 2sqrt(3)>2, kinematic radiation channel; no form-factor proof here. Known shape-mode and radiation literature: https://doi.org/10.3389/fphy.2025.1647949 ; standard quartic spectrum benchmarks https://arxiv.org/abs/2007.04762 . No novelty claimed for these standard mechanisms.
+
+Quantize only restricted mode with physical h= hbar/S0; H_h=−h²/2 d²/dq²+V. Physical transitions omega=(c_wave/ell)(E_m−E_n)/h. A calibrated weak source proportional to q probes matrix elements. Double commutator [q,[H_h,q]]=h² gives exact full reduced spectrum sum rule Σ_m 2(E_m−E_0)|<m|q|0>|²/h²=1. Not a fitted frequency. Weyl counting N(E)~ D E^(3/4), D=(2sqrt(2) B^(−1/4)/(pi h))*Beta(1/4,3/2)/4; scale q=(E/B)^(1/4)y in phase volume, lower terms vanish and bounded turning region permits dominated convergence. 1D Dirichlet/Neumann interval bracketing after this rescaling yields leading count (fixed subinterval partition, h_eff=h B^(1/4) E^(−3/4)→0, then partition mesh→0); invert to E_n~(n/D)^(4/3). This excludes exact asymptotic integer-log ladder for this reduced coordinate and any positive confining polynomial leading power p>0 (N~const E^(1/2+1/p)). Logarithmic state counts require qualitatively different phase volume, not ordinary quantization. Not a general no-go for fields, many-body systems, nonpolynomial confinement, or RH.
+
+### Executed local certificate
+
+Python scipy tridiagonal finite differences, fixed zero walls. Initial hgrid=.015 vs .0075 check failed desired .012 relative grid tolerance at h=.25 (observed .0127845); reran with finer .0075 vs .00375 and unchanged physical parameters; all checks then passed. 3 action scales h=.25,1,2 with 100 eigenvalues each at two resolutions and enlarged boundary, 3 generic power potentials, 16 seeded random positive potentials, 400-level refined quartic count, 3 transition strength cases. No lab, CI or full field quantization claimed. Metrics log-log slope of excitation energies n=40..99; E99−E0 divided by E1−E0; final adjacent gap/first gap. Fine results:
+h=.25: 1.271489,124.357117,1.626307; h=1: 1.319103,221.339595,2.956013; h=2: 1.323780,295.218486,3.950571. Target log(n+1) benchmark would have ratio log(100)/log(2)=6.643856 and decreasing gaps. Relative grid changes max .0031712; walls max 7.5e−14. Power p=2,4,6 slopes .999071,1.318673,1.471621 (coarse controls; asymptotic predicted 1,4/3,1.5, not high precision). Random controls slopes min/median/max 1.242551/1.274261/1.315346; ratios 162.770/199.127/290.564. At h=1, 400-level count D=1.31410470115, n/(D E_n^.75) at n=100,200,399 = .993034,.997708,1.000937, last 200 slope 1.328025. Reduced ground transition frequencies in units c_wave/ell (first four): h=.25 [1.654309,3.228862,4.724282,6.146056]; h=1 [1.447532,2.758912,4.133913,5.621322]; h=2 [1.365373,2.837979,4.521110,6.371572]. First transition strength .981157,.924302,.929353; first 11 strengths sum .999905,.999978,.999990. No arithmetic correlations or stationary full-field lines inferred. Falsifiable restricted-model predictions only: independent calibration of ell,c_wave,E0 and source projection; compare weak response with ordinary oscillator and measure radiative continuum leakage separately. High levels not a physical stable spectrum because restriction fails; no broad decisive falsification or new fundamental law.
+
+Reproduction (run locally, final exit 0):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.integrate import simpson
+from scipy.special import beta
+c=2*(1.5)**1.5*np.pi/16;b=9/70
+x=np.linspace(-20,20,20001);k=np.tanh(x);f=np.sqrt(1.5)*k/np.cosh(x)
+assert abs(simpson(f*f,x=x)-1)<1e-12
+assert abs(simpson(2*k*f**3,x=x)-c)<1e-12
+assert abs(simpson(.5*f**4,x=x)-b)<1e-12
+print('coeff',c,b,'derivative_discriminant',9*c*c-48*b)
+for q in [.1,.5,1.,2.]:
+ r=6*k*q*q*f*f+2*q**3*f**3;proj=simpson(f*r,x=x);perp=np.sqrt(simpson((r-proj*f)**2,x=x));print('leak',q,proj,perp,perp/abs(3*q+proj))
+def levels(hbar,V,h=.015,L=18,n=100):
+ q=np.linspace(-L,L,round(2*L/h)+1)[1:-1];h=q[1]-q[0];a=hbar*hbar/(2*h*h)
+ return eigh_tridiagonal(2*a+V(q),np.full(len(q)-1,-a),select='i',select_range=(0,n-1),eigvals_only=True)
+def diag(e):
+ n=np.arange(1,len(e));d=e[1:]-e[0];g=np.diff(e);return [np.polyfit(np.log(n[39:]),np.log(d[39:]),1)[0],d[-1]/d[0],g[-1]/g[0],np.sqrt(np.mean((d/d[0]-np.log1p(n)/np.log(2))**2))]
+V=lambda q:1.5*q*q+c*q**3+b*q**4
+for H in [.25,1,2]:
+ e=levels(H,V,.0075);f2=levels(H,V,.00375);wide=levels(H,V,.0075,21);print('physical',H,'E0,E1,E99',e[[0,1,-1]],'metrics',diag(e),'fine',diag(f2),'relative grid',max(abs(e-f2))/f2[-1],'wall',max(abs(e-wide))/e[-1]);assert max(abs(e-f2))/f2[-1]<.004;assert max(abs(e-wide))/e[-1]<.00001
+for p in [2,4,6]:
+ e=levels(1,lambda q:abs(q)**p/p);print('power',p,diag(e))
+rng=np.random.default_rng(20261202);metrics=[]
+for j in range(16):
+ a,d,z=rng.uniform(.1,1.5,3);e=levels(1,lambda q: a*q*q+b*(q*q+d*q)**2+z*q*q/(1+q*q));metrics.append(diag(e))
+print('random min median max',np.min(metrics,0),np.median(metrics,0),np.max(metrics,0))
+H=1;E=levels(H,V,.004,30,400);n=np.arange(1,400);C=2*np.sqrt(2)*b**(-.25)*beta(.25,1.5)/4/np.pi/H
+print('weyl C',C,'ratios',n[[99,199,398]]/(C*E[1:][[99,199,398]]**.75),'slope',np.polyfit(np.log(n[199:]),np.log(E[1:][199:]-E[0]),1)[0])
+for H in [.25,1,2]:
+ q=np.arange(-18+.0075,18,.0075);a=H*H/(2*.0075**2)
+ e,u=eigh_tridiagonal(2*a+V(q),np.full(len(q)-1,-a),select='i',select_range=(0,11))
+ weights=2*(e[1:]-e[0])*(u[:,1:].T@(q*u[:,0]))**2/H**2
+ print('probe',H,'omega',(e[1:5]-e[0])/H,'strength',weights[:4],'sum11',sum(weights));assert .999<sum(weights)<1.001
+~~~
+
+### Distinct next specialist actions — P1 OPEN
+| Owner | Owned output | Next experiment |
+|---|---|---|
+| Integration | MANUSCRIPT.md, OBLIGATIONS.md | Audit P-I10 then derive a local conservation law governing multiplicative composition of actual measured reciprocal energy-transfer events, distinguish it from additive Fourier momentum; no new strain sweep. |
+| Synthesis | EXPOSITION.md | Local finite-speed two-field rotational-inertia completion of X15; independent dispersion and bounded speed vs ordinary continuum and random material. |
+| Prime Geometry | PRIME_GEOMETRY.md | Sign-sensitive spectator coupling derived from local positive action and orientation-resolved interference; compare even-wall sign-blind result at equal energy; no wall-count/delay sweep. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Multiple confined dipoles in fixed disk with regularized cores; derive interaction and stability independently of moving-wall surrogate. |
+| Cone Energy | CONE_ENERGY.md | PCE4 stationary mixed Hessian outstanding; execute or give exact blocker before changing lane. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Open chiral branching/recombining network, distinguishable emissions and irreducible path counts, generic branching and scrambled controls; no imposed factors or closed loops. |
+| Spiral Interactions | SPIRAL_INTERACTIONS.md | Autonomous wave pulse splitting with mobile scatterer backreaction, measure event times vs static and shuffled controls; no rotor recurrence sweep. |
+| Logarithmic Time | LOG_TIME.md | Nonlinear saturation and outgoing stress-energy of cusp-clock spatial instability vs flat/positive curvature; no homogeneous tail repetition. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Autonomous nonlinear elastic array dark separation recovery under varied rest length/action and bright parity perturbation, test force condition without imposing target. |
+| Scattering | SCATTERING.md | PS8 wave-action torque/separatrix still outstanding; compare independently computed eigenbranch with full reciprocal dynamics. |
+| URT Spirals | URT_SPIRALS.md | Reciprocal nonlocal response and relative orbital motion, equal norm and angular momentum controls; no imposed pitch. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + owned code | Action-constrained nonlinear stationary loop branches and stability still outstanding. |
+| Certification | CERTIFICATION.md + owned code | Shared mechanical vertex action and multiplicity vs stiffness budget still outstanding. |
+| Independent Audit | AUDIT.md | Verify P-M10 projected coefficients, units, Weyl constant, leakage and sum rule; rerun one spectrum independently, no claim of full field eigenstates. |
+
+RESUME HERE: P1 OPEN. Retire polynomial one-coordinate quantization as direct log spectrum generator. Next manager experiment distinct from open chiral branching: investigate whether autonomous many-body state counting (rather than single mode energies) produces exponential level multiplicity with a physical limiting temperature. Start with local positive Hamiltonian and conserved energy, contrast independent harmonic cells, interacting local finite-state lattice and random couplings; measure whether factorization/irreducible counts are selected rather than merely entropy growth. Do not put log integer or prime energies into system. Generic exponential density is not evidence of arithmetic. No routine user notification, schedule or protected file changes.
