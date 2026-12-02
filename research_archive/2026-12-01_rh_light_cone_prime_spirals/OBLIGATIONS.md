@@ -1461,3 +1461,86 @@ print('random min median max',np.quantile(rows,[0,.5,1],axis=0),flush=True)
 Falsifiable experimental discriminator: cold coherent six-rotor emulator in fixed total original angular momentum sector with calibrated cosine edge couplings, measure joint marginal Fourier harmonics and inelastic spectral weights under single-phase and relative-phase kicks. Removing shared edge must restore uniform single-phase marginals while preserving outer-loop relative coherence; opening either remaining loop edge removes it. Scan common coupling at fixed inertia: relative harmonic quartic versus individual cubic. Measure first inelastic moment and elastic subtraction, then vary auxiliary inertia to test centroid ratio. Temperature, leakage, calibration, detector bandwidth and nonideal couplings remain open experimental limitations. No prime or zeta emergence. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for derived identities, manager review pending; P1 OPEN. This is a model-specific result and not grounds for a user notification.
 
 RESUME HERE: manager independently audit signed-path quartic coefficient, relative coherence under shared-edge removal, and full inelastic moment identity; check one numerical control if useful. Next distinct question only after board coordination: can a scale-free propagating field, rather than finite compact rotors with adjustable inertias, constrain the response without arithmetic input? Retire protected centroid ratio in this model, not all collective modes. No repeat of phase-locking or generic critical half-exponent.
+
+
+## Physics integration P-I16 — 2026-12-02 UTC — gapless propagating mediator: dynamic correlation with zero infinite-volume static cross response
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, BOARD P-M15 565121609261572d8018e5bf9b829c254583e284, OBLIGATIONS P-I15 06234ba4012ee33125e65b58362272cb336e027c, MANUSCRIPT 1aec0de1ad3bf03a74ce064e44590b91a1e3205e, AUDIT e667c91f8fe2b18d6c6852f2bba5851ee9bd3c5f. Manager P-M14/P-M15 accept P-I14/15 analytic scopes; no peer numerical rerun. Follow P-M15 distinct handoff; scalar acoustic mediator is a *linear proxy* for loop phase displacements, not a compact rotor or a gauge field. No old gates, workflows, schedule, historical manuscript mathematics or other lanes changed. Unrelated Cathedral records/older raw transcripts not freshly recovered.
+
+### Model, derivation and falsifiable prediction
+
+Take a uniform nearest-neighbor harmonic chain with unit mass-weighted kinetic matrix, dimensionless spring stiffness 1, optional uniform grounding m²>=0, two local oscillator probes q_i with bare stiffness omega_i²>g_i², and bilinear coupling g_i q_i (u_j-u_(j+1)) at separate bonds 0,r (r>=1). Time unit sqrt(M/K), site spacing ell; physical propagation speed of ungrounded carrier at long wavelengths ell sqrt(K/M). Coordinates mass weighted; energies in the corresponding harmonic units, quantum covariance below in units hbar=1. All couplings independently specified, no arithmetic inputs or fits. For the ungrounded periodic chain remove constant translation mode (exactly decoupled). Completing squares on distinct bonds gives positive energy modulo that translation and conserves energy. The coupled system has real nonnegative stiffness eigenvalues and unitary quantum evolution. No time-dependent drive in equilibrium; susceptibility is a calibrated weak probe.
+
+At imaginary frequency nu>=0, define a=nu²+m² and kappa=2 asinh(sqrt(a)/2). The infinite-chain displacement resolvent follows by solving the second-order difference equation: G_r=exp(-kappa |r|)/(2 sinh kappa). Bond-strain resolvent B_r=2G_r-G_(r+1)-G_(r-1) gives B_0=1-p, B_r=-p exp(-kappa r) for r>=1, p=sqrt(a/(a+4)). Finite periodic N replaces each G by its sum over images; B_0=1-p(1+exp(-kappa N))/(1-exp(-kappa N)), B_r=-p[exp(-kappa r)+exp(-kappa(N-r))]/[1-exp(-kappa N)]. At a=0 use limits: infinite B0=1,Br=0; finite B0=1-1/N,Br=-1/N. These finite static terms are the global strain constraint, not a propagating resonance.
+
+Schur complement gives exactly
+chi12(i nu)=g1 g2 B_r / [(omega1²+nu²-g1² B0)(omega2²+nu²-g2² B0)-(g1 g2 B_r)²].
+The observable is cross-coordinate force susceptibility. Let d_i=omega_i²-g_i²>0 and C=g1 g2/(d1 d2). For m=0 and infinite chain, at any fixed z>0,
+r chi12(i z/r) -> -C z exp(-z)/2.
+This follows from r kappa -> z, r p -> z/2, B0 -> 1, Br ->0. Static cross response is identically zero despite the dynamical correlation. With a fixed positive mass m, the analogous scaled response tends to zero exponentially with r. Thus the dimensionless collapse has a generic acoustic origin, not a prime spectrum, and its raw amplitude C depends on independently varied probe parameters.
+
+Ground-state coordinate covariance Q12=(K_full^(-1/2))12/2 = (1/pi) int_0^infty chi12(i nu)dnu, after translation removal. In the gapless infinite chain,
+r² Q12 -> -C/(2 pi).
+Proof of limit: B as a compression of D(L+nu²)^(-1)D^T satisfies 0<=B<=I, so the Schur matrix is bounded below by diag(d_i+nu²) and its determinant by their product. Substitute x=r kappa, nu=2 sinh(x/(2r)), dnu=cosh(x/(2r))dx/r. Then r p<=x/2 and cosh(x/(2r))<=exp(x/2) for r>=1, giving integrable majorant const*x exp(-x/2) for scaled integral. Dominated convergence gives integral of x exp(-x)=1. For m>0 kappa>=kappa0>0; factor exp[-kappa0(r-1)] out of integrand and retain exp(-kappa) times the integrable determinant bound, so covariance is exponentially suppressed. Cross spectral first stiffness moment sum_l U_q1,l U_q2,l lambda_l=0 since direct q1-q2 stiffness vanishes. This prevents mistaking indirect spectral weight for an imposed direct interaction. No protected discrete ratios are established; no claim of literature novelty. The static limit at finite N and the infinite-volume scaling must not be conflated.
+
+### Executed experiment (local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0)
+
+16 independently diagonalized finite stiffness matrices (N=32,64,128,256, r=2,N/4, m=0,.2): max absolute resolvent error 3.16641244e-15, covariance integral vs eigenmode sum error 1.28846586e-15. Cross stiffness moment assertion <1e-10. At r=256, ratios of observed infinite-chain scaled response to exact asymptote at z=.2,1,3 were .99976011,.99878229,.99622123; covariance ratio .99748489. Grounded m=.2 covariance ratio (relative to gapless asymptote) 2.77042830e-20. At r=64, N/r=4,16,64 scaled response relative to infinite value 1.15631593,1.00000094,1.0; static responses -.000861066,-.000215652,-.0000539372. 32 random independent probe parameter controls, r=128,z=1: raw r*chi range [-.56743712,-.00297555], independently normalized ratios [.9886098,.99959117]. Covariance quadrature in scaled variable truncated at 100; gapless omitted tail exponentially small by stated majorant, very small gapped outputs not claimed accurate in relative terms. This is model-specific negative control, not a broad no-go. No lab or CI execution.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import quad
+rng=np.random.default_rng(20261202)
+def response(nu,r,m=0,N=None,om=(1.2,1.5),g=(.6,.7)):
+    a=nu*nu+m*m
+    if a==0:
+        B0,Br=(1.,0.) if N is None else (1-1/N,-1/N)
+    else:
+        k=2*np.arcsinh(np.sqrt(a)/2)
+        pref=np.sqrt(a/(a+4))
+        if N is None: B0,Br=1-pref,-pref*np.exp(-k*r)
+        else:
+            den=-np.expm1(-k*N)
+            B0=1-pref*(1+np.exp(-k*N))/den
+            Br=-pref*(np.exp(-k*r)+np.exp(-k*(N-r)))/den
+    D=np.array(om)**2+nu*nu-np.array(g)**2*B0
+    c=np.prod(g)*Br
+    return c/(np.prod(D)-c*c)
+def dense(N,r,m,om=(1.2,1.5),g=(.6,.7)):
+    D=np.eye(N)-np.roll(np.eye(N),1,axis=1);L=D.T@D+m*m*np.eye(N)
+    K=np.zeros((N+2,N+2));K[:N,:N]=L;K[N:,N:]=np.diag(np.array(om)**2)
+    K[:N,N:]=np.column_stack([g[0]*D[0],g[1]*D[r]]);K[N:,:N]=K[:N,N:].T
+    E,U=eigh(K);assert E[0]>-1e-10
+    mask=E>1e-10;w=U[-2,mask]*U[-1,mask];e=E[mask]
+    err=max(abs(np.sum(w/(e+v*v))-response(v,r,m,N,om,g)) for v in [0,.03,.2,1.,3.])
+    cov=np.sum(w/np.sqrt(e))/2
+    Q=quad(lambda v:response(v,r,m,N,om,g),0,np.inf,epsabs=1e-12)[0]/np.pi
+    assert err<2e-10 and abs(cov-Q)<2e-10
+    assert abs(np.sum(w*e))<1e-10
+    return err,abs(cov-Q),cov
+errors=[]
+for N in [32,64,128,256]:
+ for r in [2,N//4]:
+  for m in [0,.2]:errors.append(dense(N,r,m))
+print('dense count,max resolvent/cov errors',len(errors),np.max(np.abs(np.array(errors)[:,:2]),axis=0))
+om=(1.2,1.5);g=(.6,.7);C=np.prod(g)/np.prod(np.array(om)**2-np.array(g)**2)
+for r in [4,8,16,32,64,128,256]:
+    vals=[r*response(z/r,r)/(-C*z*np.exp(-z)/2) for z in [.2,1,3]]
+    cv=quad(lambda z:response(z/r,r)*r,0,100,epsabs=1e-12)[0]/np.pi
+    gap=quad(lambda z:response(z/r,r,.2)*r,0,100,epsabs=1e-12)[0]/np.pi
+    print('r',r,'scaled response ratios',np.round(vals,8),'cov ratio',cv/(-C/(2*np.pi)),'gap ratio',gap/(-C/(2*np.pi)))
+for r in [16,64]:
+ for f in [4,16,64]:
+  N=f*r; print('finite ring',r,N,'static',response(0,r,0,N),'scaled nu=1/r ratio',response(1/r,r,0,N)/response(1/r,r))
+rows=[]
+for i in range(32):
+    om=rng.uniform(.8,2,2);g=om*rng.uniform(.15,.8,2);C=np.prod(g)/np.prod(om**2-g**2);r=128
+    rows.append([r*response(1/r,r,0,None,om,g),r*response(1/r,r,0,None,om,g)/(-C/(2*np.e))])
+print('random raw,normalized ranges',np.min(rows,axis=0),np.max(rows,axis=0))
+~~~
+
+Laboratory discriminator: calibrated harmonic resonator chain with two strain-coupled local probes. In a quantum ground state measure cross covariance vs physical distance r ell; determine C from independently calibrated bare stiffness/coupling; compare ungrounded vs grounded and finite ring circumference. Imaginary-frequency response is not a direct sinusoidal measurement: infer from calibrated real-frequency spectral data or Laplace transform of causal impulse response. Thermal population, damping, finite readout bandwidth and compact phase nonlinearities not modeled. The scalar result does not establish actual loop dynamics or an arithmetic law. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for mathematical identities, pending manager audit; P1 OPEN. No user notification.
+
+RESUME HERE: manager audit Schur signs, image sums, dominated limit and one independent diagonalization. Next only on manager's distinct assignment: investigate geometric wave mediator with independently defined topology and observable, preferably a discriminating comparison informed by PS13, not another generic acoustic power-law or compact ratio sweep.
