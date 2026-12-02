@@ -1387,3 +1387,97 @@ print('cavity',L,om[:3],np.diff(om)[-1],np.pi/L)
 ~~~
 
 **Manager handoff and limitation.** This is a constructive, parameter-derived causal log phase + half-power amplitude example, but the half-power is exactly cancelled in energy flux, and the actual eigenfrequencies are nonarithmetic. Constant-g external field, ideal isothermal preparation, adiabatic linear response, unbounded density for an infinite column, arbitrary equal-mass gauge unit, no self-gravity or transverse dynamics: all are explicit. It does not derive primes or zeta modes. No fundamental discovery or broad falsification; suppress routine notification. P1 remains open. RESUME HERE: stop pursuing isolated logarithmic clock/half-amplitude analogies; next investigate whether nonlinear conservative *mixing of physically distinguishable mass parcels* generates a measurable selection rule beyond the smooth all-index transfer, with controls that preserve local hydrodynamic conservation. If mixing only yields ordinary additive acoustic resonances, retire this candidate rather than relabel integer sites as primes. Manager to independently audit this scope; do not edit BOARD.md.
+
+
+## Physics AS12 — 2026-12-02 UTC: nonlinear mass-parcel acoustics generates tunable ordinary triads, not arithmetic selection
+
+**Continuity.** Read root AGENTS.md (8db0201da965541e0487d6dd1271e010bdaa0972), continuity protocol (61459cfddab270c187cf628ed60b84749d290a0c), latest BOARD.md P-M7 (2100a17d0be461ab72791ab14ecd9a8feb80a28a), and own AS11 (prior commit d07b3ccff8ab0b5492d5c889cf25db9c60390b4e; current pre-write blob 1125168e1e305676d222c5df751832b7e484c850). Follow exclusive assignment: local nonlinear mass-parcel mixing, not manager's transverse mediator or merger model. Historical full conversation transcripts not recovered; current directives and durable lane evidence sufficient. No old queue/gate/workflow/board edits. No RH proof, physical identification or novelty claim.
+
+**Physical hypothesis.** The conservative hydrostatic model AS11 produces causal log phase and half-power displacement for all gauges, not just primes. Could its intrinsic nonlinear pressure law select a new arithmetic class of resonances? Test sum-frequency generation by the actual parcel dynamics rather than imposing a product rule or a logarithmic spectrum.
+
+Take the downward dimensionless material coordinate X=x/H, time tau=c0*t/H, H=P0/(rho0*g), c0²=gamma*P0/rho0. Let displacement q(X,tau) be measured in H. For a one-dimensional adiabatic parcel with no crossing, its volume ratio is J=1+q_X>0. Eulerian pressure of that parcel is P_eq(X) J^(-gamma). Density and pressure backgrounds normalized by rho0,P0, satisfy P'=rho under constant gravity. Clamped q=0 at both ends. In units gamma P0 H per unit area, subtract the equilibrium energy and use hydrostatic balance to cancel the gravity term against the linear internal-energy term. Exact nonlinear Hamiltonian is
+ H=integral_0^L [rho q_tau²/2 + P (J^(1-gamma)-1+(gamma-1)(J-1))/(gamma*(gamma-1))] dX.
+This is positive for J>0 by convexity (gamma>1), with exact conservation for smooth clamped solutions. Momentum equation in material coordinates is rho q_tautau = partial_X[P*(1-J^(-gamma))/gamma]. Characteristic speed is sqrt(P/rho)*J^(-(gamma+1)/2) in material units; finite on a compact column while J stays bounded away from zero. No assumption of global shock-free continuum dynamics. A finite Galerkin truncation preserves the Hamiltonian exactly in continuous time by construction, and the integration below measures numerical drift, not continuum convergence after shock formation. Internal energy expansion is P[q_X²/2-(gamma+1)q_X³/6+O(q_X^4)].
+
+Isothermal rho=P=exp(X). The orthonormal-in-mass linear eigenfunctions are B_n=sqrt(2/L) exp(-X/2) sin(pi*n*X/L), frequencies omega_n=sqrt((pi*n/L)^2+1/4). Set D_n=B_n'. Cubic potential overlap C_ijk=integral P D_i D_j D_k dX. For two weak pumps q_i=A_i cos(omega_i*tau), q_j=A_j cos(omega_j*tau), the leading mixed forcing of receiver k is (gamma+1)C_ijk A_i A_j cos(omega_i*tau)cos(omega_j*tau). Thus direct sum-frequency transfer needs both nonzero overlap and omega_k=omega_i+omega_j (within finite bandwidth). In a homogeneous g=0 cavity the cosine triple integral vanishes unless one index is the sum of the others; in this stratified cavity the exp(-X/2) factor and sine derivative terms permit non-additive index overlaps. This is ordinary nonlinear frequency mixing, not multiplicative unique factorization.
+
+**Exact discriminating prediction.** Write r=L/(2*pi)>0. For k<=i+j, sqrt(i²+r²)+sqrt(j²+r²)>sqrt(k²+r²); square and compare, using sqrt((i²+r²)(j²+r²))>ij. Hence no exact positive-frequency additive-index triad in the isothermal cavity. For every k>i+j, the difference sqrt(i²+r²)+sqrt(j²+r²)-sqrt(k²+r²) starts negative at r=0, grows strictly (derivative r*(1/sqrt(i²+r²)+1/sqrt(j²+r²)-1/sqrt(k²+r²))>0), and tends to +infinity. There is exactly one resonant length per such triple, regardless of prime/composite labels; a nonzero cubic overlap is a separate condition. The union of exact positive-frequency triad lengths is at most countable. In particular (i,j,k)=(1,2,4) gives r²=-7+2sqrt(21), L0=9.245363743389884; no zeta/prime quantity used. Physical resonance length is H*L0 and frequencies scale as c0/H. At exact resonance leading mixed receiver displacement has a secular term (gamma+1) C_ijk A_i A_j*tau*sin(omega_k*tau)/(4 omega_k); valid only before appreciable pump depletion or other nonlinear corrections. Away from resonance the forced term is bounded at leading order with denominator omega_k²-(omega_i+omega_j)². A lab test would vary column length and measure the narrow resonance and its change with H, not expect a universal prime-log comb.
+
+**Executed local container Python/NumPy/SciPy certificate (exit 0).** 12 modes, Gauss-Legendre 192 points; full nonlinear Hamiltonian, not a cubic-only unstable energy. Pump strain max .008 per mode, integrate to tau=360. DOP853 rtol=2e-10, atol=2e-12, max_step .4. For each case run both pumps and each pump separately. Receiver mixed diagnostic is the squared energy norm of the *difference* of the three trajectories at mode 4 divided by initial both-pump energy; not an additive energy decomposition or conserved fraction. Also report actual total receiver linear modal energy, normalized likewise. Stable stratified controls use rho=exp(aX), P=1+(exp(aX)-1)/a, a=.8,1.2; four seeded smooth jittered log-density profiles with hydrostatic P independently integrated, stable entropy slopes checked. Uniform g=0 control is a different equilibrium with ordinary acoustic exact additive triads. Length controls at .9 and 1.1 times L0. All model parameters chosen from constitutive physics or illustrative perturbations, not fitted to arithmetic. Numerical receipts (detuning, peak mixed diagnostic, peak total receiver, relative energy drift):
+- Isothermal L0: 1.10e-14, .01703761149, .01737344477, 6.20e-10. omega=(.60453732,.84371883,1.44825615), |C124|=.01594568996.
+- Isothermal .9 L0: .05866145215, .00031196346, .00031262708, 9.22e-10.
+- Isothermal 1.1 L0: -.04955520166, .00012348256, .00014931497, 3.77e-10.
+- Uniform: .33980195272, .06956103169, .02396591427, 6.50e-9. Direct C124 numerical zero (2.99e-16); large late mixed signal arises in fully nonlinear multichannel dynamics, not direct 1+2->4 coupling. No attribution of all higher-order processes to one channel.
+- Power .8: .10758573395, .00012127374, .00012437020, 4.80e-10.
+- Power 1.2: -.09635726513, .00002573199, .00005062477, 7.00e-10.
+- Jitter seeds 0..3: detunings [-.0006391144,.0065177952,.0039841481,.0041260072]; mixed peaks [.01796652778,.01066386713,.01405196982,.01456365644]; total peaks [.01801321361,.01059976493,.01386318722,.01426831310]; drift <=6.16e-10. Similar ordinary resonance survives density disorder within linewidth. No prime-selective preference.
+- Refined 20 modes, 320 quadrature points, rtol=2e-12: isothermal mixed .01703033260, total .01736600832, relative drift 5.91e-12. Max strain .01652. Across main cases max strain <.021. Not an error enclosure or native CI.
+- 1128 ordered additive-index triads with i+j<=48 checked via numerical eigenvalues; minimum positive gap .02296437939, maximum .36535580057, consistent with exact proof.
+- Weak-pump scale controls to tau=180: strains .004,.002,.001, mixed peaks iso [.001076513059,.0002693657081,.00006735664889], approximately factor four per halving (second-order displacement, normalized energy proportional to strain squared); uniform [.001292339262,.00008720269979,.00000554812355], approximately factor 15-16 per halving (higher-order mixed displacement, consistent with vanishing direct cubic channel). No claim to isolate every nonlinear term.
+This is a reproducible nonlinear physical-model experiment with a scoped selection-law result. It rules out identifying this simple hydrostatic log transfer with a universal arithmetic resonance generator; it does not rule out all nonlinear media or the broad RH-as-law hypothesis. The cavity length is tuned to a constitutive sum-frequency resonance as a diagnostic, not fitted to primes or any zeta zero.
+
+Executed reproduction script (same equations, controls and diagnostic; eigenvector signs may differ across LAPACK versions):
+~~~python
+import numpy as np
+from scipy.special import roots_legendre
+from scipy.linalg import eigh
+from scipy.optimize import brentq
+from scipy.integrate import solve_ivp,quad
+G=5/3
+r=brentq(lambda r:np.hypot(1,r)+np.hypot(2,r)-np.hypot(4,r),0,10)
+L0=2*np.pi*r
+def setup(L,kind,a=1,seed=0,N=12,Q=192):
+    z,w=roots_legendre(Q); x=(z+1)*L/2; w=w*L/2
+    if kind=='uniform': rho=P=np.ones_like(x)
+    else:
+        if kind=='jitter':
+            rng=np.random.default_rng(seed); b=rng.uniform(-.06,.06,3); f=np.arange(1,4)/2; p=rng.uniform(0,2*np.pi,3)
+            def lr(t):return t+np.sum(b*(np.sin(f*t+p)-np.sin(p)))
+            rho=np.exp([lr(t) for t in x]); P=1+np.array([quad(lambda t:np.exp(lr(t)),0,v,epsabs=1e-9)[0] for v in x]); slope=1+np.sum((b*f)[:,None]*np.cos(f[:,None]*x+p[:,None]),axis=0)
+        else:
+            rho=np.exp(a*x); P=1+np.expm1(a*x)/a; slope=a
+        assert np.max(rho/P-G*slope)<1e-10
+    k=np.pi*np.arange(1,N+1)/L; s=np.sin(x[:,None]*k); c=np.cos(x[:,None]*k)
+    envelope=1 if kind=='uniform' else np.exp(-x[:,None]/2)
+    B=envelope*s; D=envelope*(c*k-(0 if kind=='uniform' else .5)*s)
+    M=B.T@((w*rho)[:,None]*B); K=D.T@((w*P)[:,None]*D)
+    om2,U=eigh(K,M); om=np.sqrt(om2); D=D@U; W=w*P
+    C=np.dot(W,D[:,0]*D[:,1]*D[:,3])
+    return om,D,W,C
+def run(L,kind,a=1,seed=0,N=12,Q=192,amp=.008,rtol=2e-10,tend=360):
+    om,D,W,C=setup(L,kind,a,seed,N,Q)
+    def rhs(t,y):
+        q,v=y[:N],y[N:]; e=D@q
+        return np.r_[v,D.T@(W*np.expm1(-G*np.log1p(e))/G)]
+    def energy(y):
+        q,v=y[:N],y[N:]; e=D@q
+        return .5*np.sum(v*v,axis=0)+W@((np.expm1((1-G)*np.log1p(e))+(G-1)*e)/(G*(G-1)))
+    t=np.linspace(0,tend,1801); outputs=[]; maxdr=0; maxstrain=0
+    for inds in [(0,1),(0,),(1,)]:
+        y=np.zeros(2*N)
+        for i in inds:y[i]=amp/np.max(abs(D[:,i]))
+        E0=energy(y); sol=solve_ivp(rhs,(0,tend),y,t_eval=t,method='DOP853',rtol=rtol,atol=rtol*1e-2,max_step=.4)
+        assert sol.success
+        dr=np.max(abs(energy(sol.y)-E0))/E0; maxdr=max(maxdr,dr)
+        maxstrain=max(maxstrain,np.max(abs(D@sol.y[:N])))
+        outputs.append((sol.y,E0))
+    mixed=outputs[0][0]-outputs[1][0]-outputs[2][0]
+    E4=.5*(mixed[N+3]**2+om[3]**2*mixed[3]**2)/outputs[0][1]
+    total4=.5*(outputs[0][0][N+3]**2+om[3]**2*outputs[0][0][3]**2)/outputs[0][1]
+    assert maxdr<1e-5 and maxstrain<.15
+    det=om[3]-om[0]-om[1]
+    print(kind,round(L,8),a,seed,N,Q,'omega',om[[0,1,3]],'det',det,'C',C,'mixed max/final',E4.max(),E4[-1],'total max',total4.max(),'energy drift',maxdr,'strain',maxstrain,flush=True)
+    return det,E4.max(),maxdr
+if __name__=='__main__':
+    print('resonant L',L0,'r',r,flush=True)
+    for L,kind,a,seed in [(L0,'iso',1,0),(.9*L0,'iso',1,0),(1.1*L0,'iso',1,0),(L0,'uniform',1,0),(L0,'power',.8,0),(L0,'power',1.2,0)]+[(L0,'jitter',1,s) for s in range(4)]:run(L,kind,a,seed)
+    run(L0,'iso',N=20,Q=320,rtol=2e-12)
+    om,*_=setup(L0,'iso',N=48,Q=384)
+    gaps=[om[i-1]+om[j-1]-om[i+j-1] for i in range(1,48) for j in range(1,49-i)]
+    print('additive triads',len(gaps),min(gaps),max(gaps),flush=True)
+    assert min(gaps)>0
+    for kind in ['iso','uniform']:
+        for a in [.004,.002,.001]:run(L0,kind,amp=a,tend=180)
+~~~
+
+**Manager handoff / RESUME HERE.** P1 OPEN. Retire this simple hydrostatic clock/pressure-mixing candidate as a direct arithmetic generator. It produces a physical log coordinate, a flux-normalized half exponent, and ordinary geometry-dependent nonlinear triads; these are not independent signatures of prime arithmetic. No substantial new fundamental discovery or decisive broad falsification, suppress routine notification. Next distinct lane action: test whether a conservative *scattering composition* (rather than mode frequencies of a fixed resonator) can generate a multiplicative family through autonomously interacting propagating pulses, with energy and independent physically observed labels; reject any design that names factors as primes in advance. Compare noninteracting and shuffled collision controls. Manager may audit AS12; do not edit manager board. Prior useful evidence preserved.
