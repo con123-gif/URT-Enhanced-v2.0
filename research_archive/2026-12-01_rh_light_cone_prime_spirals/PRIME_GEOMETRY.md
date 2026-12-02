@@ -2793,3 +2793,146 @@ for b in [0,1.35]:
 ~~~
 
 Manager disposition: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact energy bookkeeping and GP scaling; OPEN for separated radiative energy measurement and arithmetic identification. No user notification, no gate or workflow changes. RESUME HERE: derive or solve independently translating GP dipoles (stationary traveling-frame elliptic problem, not tanh imprint) at two lengths, calibrate their total energies and momenta; only if preparation residual and periodic recirculation are controlled, measure far-field energy flux in a larger box and test the corrected calorimetric relation. Avoid claiming point-product deviations as acoustic radiation or a zeta law.
+
+
+## P-G26 — independently translating GP dipoles and direct exterior energy-flux calibration (2 Dec 2026)
+
+Manager handoff: BOARD blob 8872d454d1dc5de21fbe52bef20d40681d9eb3c8 requests independently translating GP dipoles and exterior flux; prior P-G25 lane blob fe76756901e801c5d34b4382af150eb172a19e7b, AGENTS blob 8db0201da965541e0487d6dd1271e010bdaa0972 read this run. Earlier full transcripts not separately recovered; use archived P-G24/25 and current directive. Known context: Jones and Roberts solitary waves, https://doi.org/10.1088/0305-4470/15/8/036; Rorai et al. preparation dependence, https://doi.org/10.1103/PhysRevB.88.134522. No claim of novelty for GP solitary waves. Separate project, no Cathedral gate/queue/workflow changes.
+
+### Exact physical calibration
+
+Use the same dimensionless conservative GP model as P-G25, g=1. A translating periodic profile U(x-vt,y) solves F_v(U)=-Delta U/2+(|U|²-1)U+i v U_x=0, equivalently a critical point of E-vP where P=integral Im(conj U U_x). On a differentiable branch E'(v)=vP'(v), with no assumption of monotonicity. This is independently calibratable by energy/momentum and translation speed, not by an arithmetic target. Real part even x and y, imaginary part odd x and even y fixes translation/phase symmetry for the branch considered. Newton Jacobian is -Delta w/2+i v w_x+(2|U|²-1)w+U² conj(w). Vacuum preconditioner has Fourier determinant (k²/2+2)k²/2-v² k_x², positive for nonzero k at |v|<1. Remove imaginary constant using parity. The positive linear sound energy in density/phase variables is H2=integral [|grad theta|²/2+delta rho²/2+|grad delta rho|²/8]. Quadratic momentum of waves is P2=integral delta rho grad theta for periodic zero-background-flow phase. Cauchy gives H2>=|P2| (in physical units c|P2|), a necessary small-amplitude radiation consistency check, not an exact bound for arbitrary nonlinear vortex fields. The linear dispersion omega²=k²+k⁴/4 gives no nonzero stationary Cherenkov mode for subsonic v, since omega>|v k_x|. Contrast generic pure-power dispersions omega=|k|^a: for a>1 arbitrarily small phase speed occurs at low k, and for a<1 at high k in the ideal continuum. This difference does not generate primes. No new randomized Hamiltonian sweep this cycle; P-G25 already compared logarithmic, power-law and randomized point interactions. Here the matched physical controls are separate translating GP profiles and unrelaxed imprints.
+
+Exact P-G25 J=-Re(conj psi_t grad psi), e_t+div J=0. For a smooth periodic exterior weight w(x-vt,y), d/dt integral w e = integral grad w dot (J-v e e_x). A genuine translating solution has identically zero integrated moving exterior flux; a fixed exterior detector does not, since even perfectly nonradiating dipoles move through its weighting region and change their tails. Thus fixed-region flux alone is not automatically sound. Use a smooth radial quintic step from 5 to 8 in moving coordinates for isolated calibration. For collision use fixed radial step from 10 to 14 and matched isolated translations at the same initial locations, comparing integrated fluxes. Baseline subtraction remains a diagnostic, not exact sound separation: nonlinear cross energy and altered outgoing dipole tails remain.
+
+### Executed local computation
+
+Python/SciPy FFT, Newton with analytic Jacobian, periodic square. First vacuum-preconditioned finite-difference Newton-Krylov attempt N128 L32 v=.25 failed after 40 iterations (max component residual .05326); saved iterate as seed, not accepted. Analytic Newton converged. Eight accepted traveling solutions: N,L,v,max component residual,E,P:
+128,32,.25,1.65e-9,13.7433429897,24.9050693097;
+128,32,.30,6.06e-10,12.5126233171,20.3998441693;
+128,32,.35,1.17e-10,11.5248975880,17.3474181825;
+128,32,.20,6.63e-13,15.4118584054,32.4006697611;
+192,32,.25,1.28e-13,13.7433429964,24.9050693366;
+192,32,.35,7.77e-14,11.5248975870,17.3474181795;
+256,64,.25,2.11e-13,13.3650864822,23.9293843642;
+256,64,.35,9.07e-11,11.3282121859,17.0032794427.
+Every solution has two opposite winding plaquettes, no vacuum collapse. At fixed L32 spatial refinement changes E and P by at most 2.70e-8 absolute. Doubling box at fixed dx=.25 changes E by .37826 and .19669 for the two speeds, respectively; finite-volume effects not negligible. Adjacent v=.20/.25/.30/.35 secant dE/dP approximately .22260,.27317,.32359, each between the two imposed speeds, consistent with branch identity, not a proof of continuous branch. Speed is a control input, not an emergent quantized frequency.
+
+Eight isolated real-time Strang evolutions, v=.25, T=8, two resolutions and two dt for each relaxed and unrelaxed profile. Moving exterior energy change and time-integrated flux agree for stationary profiles to <=9.92e-10 absolute; at dt=.01, exterior change 5.6860e-7 (N128), 5.6779e-7 (N192), maximum relative total energy drift 9.91e-11, terminal L2 translation mismatch 2.315e-5. Halving dt from .02 divides the exterior change and terminal translation error by about four. Unrelaxed imprint moving exterior change -.0839922 at N128 dt=.01, integrated flux -.0839909, terminal translation mismatch 3.50262. This is signed exterior energy transfer, not a positive emitted-energy claim. At N192 imprint dt=.01, change -.0814527, integrated flux -.0840019, balance .0025492, relative energy drift .00018485; N192 dt=.02 balance .00814045 and drift .00060088. These higher-resolution unrelaxed tests have not converged in dt and are excluded from quantitative calibration. Isolated relaxed controls improve preparation error by orders of magnitude in this observable.
+
+Three completed larger-box real-time runs N256 L64 dt=.02 T32, two isolated and one product collision, initial centers x=-6,+6, velocities +.25,-.35, y offset zero. Initial product is NOT a jointly relaxed two-dipole state. Fixed exterior weight 10–14. Table tag, E0, P0, delta exterior E, integrated flux, balance error, max relative E drift:
+A,13.3650864822,23.9293843642,-.147596099,-.147624251,2.8153e-5,2.4511e-6;
+B,11.3282121859,-17.0032794427,-.033912971,-.033929851,1.6880e-5,1.5025e-6;
+AB,24.2796029335,6.9444593284,-.000817715,-.000855750,3.8035e-5,4.0891e-7.
+Initial product interaction energy E_AB-E_A-E_B=-.413695735 (not negligible). Baseline-subtracted exterior change +.180691355; baseline-subtracted integrated flux +.180698353, difference -6.998e-6. This is reproducible energy bookkeeping within the completed run, NOT acoustic calorimetry. Four winding cores observed at every collision sample; outgoing approximate core positions (-1.875,+/-5.625),(1.625,+/-5.125), opposite signs across x at each y. Max sampled radius 6.25, inside inner detector radius 10, but moving long-range tails cross weight. Mass drift <=2.78e-11 absolute; momentum drift <=5.26e-7 absolute. Second dt batch was attempted but timed out before any further completed output; do not claim a refined collision, converged radiation measurement, or strict causal isolation. GP high-k group speed unbounded; periodic return cannot be ruled out by sound speed alone. No finite-box extrapolation or far-field linear-wave projection. No prime-specific observable or zeta mode.
+
+### Reproduction (local executed algorithm, combined script transcription)
+
+Use the following three files in a temporary directory (no dependencies beyond NumPy/SciPy). The preliminary finite-difference solve is required to reproduce the successful seed. The first solve is intentionally not an accepted profile. The resize utility preserves the periodic grid at equal L, and tapers deviation from vacuum only for larger boxes. Commands below use /tmp paths.
+
+~~~python
+# /tmp/pg26.py (solver; optional final argument selects seed; mode FD selects preliminary attempt)
+import numpy as np, sys
+from scipy.fft import fft2,ifft2,fftfreq
+from scipy.optimize import newton_krylov,NoConvergence
+from scipy.sparse.linalg import LinearOperator,gmres
+N=int(sys.argv[1]); L=float(sys.argv[2]); v=float(sys.argv[3]); dx=L/N
+x=(np.arange(N)-N//2)*dx; X,Y=np.meshgrid(x,x,indexing='ij'); k=2*np.pi*fftfreq(N,dx);kx,ky=np.meshgrid(k,k,indexing='ij'); k2=kx*kx+ky*ky; idx=(-np.arange(N))%N
+kx[N//2,:]=0
+P=lambda z:.25*(z+z[:,idx]+z[idx,:].conj()+z[idx,:][:,idx].conj())
+def pack(z):return np.r_[z.real.ravel(),z.imag.ravel()]
+def unpack(a):return a[:N*N].reshape(N,N)+1j*a[N*N:].reshape(N,N)
+def fun(a):
+ z=unpack(a);R=ifft2((.5*k2-v*kx)*fft2(z))+(abs(z)**2-1)*z
+ return pack(P(R)+z-P(z))
+A=.5*k2+2;B=.5*k2;D=A*B-v*v*kx*kx;D[0,0]=1
+def pre(a):
+ z=unpack(a);zp=P(z);u=fft2(zp.real);w=fft2(zp.imag);aa=(B*u+1j*v*kx*w)/D;bb=(-1j*v*kx*u+A*w)/D;aa[0,0]=u[0,0]/2;bb[0,0]=0
+ return pack(P(ifft2(aa).real+1j*ifft2(bb).real)+z-zp)
+M=LinearOperator((2*N*N,2*N*N),matvec=pre)
+d=1/v;z=X+1j*Y;z1=z-1j*d/2;z2=z+1j*d/2;r1=abs(z1);r2=abs(z2);phase=np.angle(z1*np.conj(z2));s=np.clip((abs(z)-L*.3)/(L*.15),0,1);psi=P(np.tanh(r1)*np.tanh(r2)*np.exp(1j*phase*(1-s*s*(3-2*s))))
+if len(sys.argv)>4 and sys.argv[4]=='FD':
+ try:a=newton_krylov(fun,pack(psi),inner_M=M,f_tol=2e-9,maxiter=40,inner_maxiter=40,method='lgmres',verbose=1)
+ except NoConvergence as e:a=e.args[0];print('no convergence')
+else:
+ if len(sys.argv)>4:psi=np.load(sys.argv[4])['psi']
+ a=pack(psi)
+ for it in range(30):
+  z=unpack(a);f=fun(a);err=np.linalg.norm(f);print(it,np.max(abs(f)),err,flush=True)
+  if np.max(abs(f))<2e-9:break
+  def jac(b):
+   w=unpack(b);r=ifft2((.5*k2-v*kx)*fft2(w))+(2*abs(z)**2-1)*w+z*z*w.conj()
+   return pack(P(r)+w-P(w))
+  J=LinearOperator(M.shape,matvec=jac)
+  step,info=gmres(J,-f,M=M,rtol=1e-5,atol=1e-12,restart=80,maxiter=6);scale=1.
+  while scale>1e-5 and np.linalg.norm(fun(a+scale*step))>=err:scale*=.5
+  print('step',scale,info,flush=True)
+  if scale<=1e-5:break
+  a+=scale*step
+z=unpack(a);p=fft2(z);gx=ifft2(1j*kx*p);E=dx*dx*(.5*np.sum(k2*abs(p)**2)/N**2+.5*np.sum((abs(z)**2-1)**2));mom=dx*dx*np.sum(np.imag(z.conj()*gx));wx=np.angle(np.roll(z,-1,0)*z.conj());wy=np.angle(np.roll(z,-1,1)*z.conj());w=np.rint((wx+np.roll(wy,-1,0)-np.roll(wx,-1,1)-wy)/(2*np.pi))
+print('FINAL',N,L,v,np.max(abs(fun(a))),E,mom,abs(z).min(),[(x[i]+dx/2,x[j]+dx/2,w[i,j]) for i,j in zip(*np.nonzero(w))],flush=True);np.savez(f'/tmp/pg26_{N}_{L}_{v}.npz',psi=z)
+~~~
+~~~python
+# /tmp/pg26resize.py
+import sys,numpy as np
+from scipy.ndimage import map_coordinates
+p=sys.argv[1];n=int(sys.argv[2]);L=float(sys.argv[3]);oldL=float(sys.argv[4]);a=np.load(p)['psi'];N=a.shape[0];x=(np.arange(n)-n//2)*L/n;X,Y=np.meshgrid(x,x,indexing='ij');coords=np.array([X*N/oldL+N//2,Y*N/oldL+N//2]);z=map_coordinates(a.real,coords,order=3,mode='grid-wrap')+1j*map_coordinates(a.imag,coords,order=3,mode='grid-wrap');s=np.clip((np.sqrt(X*X+Y*Y)-oldL*.35)/(oldL*.14),0,1) if L>oldL else np.zeros_like(X);z=1+(z-1)*(1-s*s*(3-2*s));np.savez('/tmp/pg26resize.npz',psi=z)
+~~~
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+python /tmp/pg26.py 128 32 .25 FD
+python /tmp/pg26.py 128 32 .25 /tmp/pg26_128_32.0_0.25.npz
+python /tmp/pg26.py 128 32 .3 /tmp/pg26_128_32.0_0.25.npz
+python /tmp/pg26.py 128 32 .35 /tmp/pg26_128_32.0_0.3.npz
+python /tmp/pg26.py 128 32 .2 /tmp/pg26_128_32.0_0.25.npz
+for v in .25 .35; do
+ python /tmp/pg26resize.py /tmp/pg26_128_32.0_0$v.npz 192 32 32
+ python /tmp/pg26.py 192 32 $v /tmp/pg26resize.npz
+ python /tmp/pg26resize.py /tmp/pg26_192_32.0_0$v.npz 256 64 32
+ python /tmp/pg26.py 256 64 $v /tmp/pg26resize.npz
+done
+~~~
+~~~python
+# /tmp/pg26flux.py, run 128 .25 and 192 .25
+import numpy as np,sys
+from scipy.fft import fft2,ifft2,fftfreq
+N=int(sys.argv[1]);L=32.;v=float(sys.argv[2]);dx=L/N;x=(np.arange(N)-N//2)*dx;X,Y=np.meshgrid(x,x,indexing='ij');k=2*np.pi*fftfreq(N,dx);kx,ky=np.meshgrid(k,k,indexing='ij');k2=kx*kx+ky*ky
+base=np.load(f'/tmp/pg26_{N}_{L}_{v}.npz')['psi'];d=1/v;z=X+1j*Y;z1=z-1j*d/2;z2=z+1j*d/2;s=np.clip((abs(z)-L*.3)/(L*.15),0,1);imprint=np.tanh(abs(z1))*np.tanh(abs(z2))*np.exp(1j*np.angle(z1*np.conj(z2))*(1-s*s*(3-2*s)))
+for tag,init in [('stationary',base),('imprint',imprint)]:
+ for dt in [.02,.01]:
+  p=init.copy();T=8.;lin=np.exp(-.5j*dt*k2);rec=[]
+  def obs(t):
+   f=fft2(p);gx=ifft2(1j*kx*f);gy=ifft2(1j*ky*f);rho=abs(p)**2;e=.5*(abs(gx)**2+abs(gy)**2+(rho-1)**2);pt=-1j*(ifft2(.5*k2*f)+(rho-1)*p);jx=-np.real(pt.conj()*gx);jy=-np.real(pt.conj()*gy)
+   xx=(X-v*t+L/2)%L-L/2;r=np.hypot(xx,Y);s=np.clip((r-5)/3,0,1);w=s**3*(10-15*s+6*s*s);wr=30*s*s*(1-s)**2/3;wx=wr*xx/np.maximum(r,1e-30);wy=wr*Y/np.maximum(r,1e-30)
+   E=dx*dx*np.sum(e);Ew=dx*dx*np.sum(w*e);flux=dx*dx*np.sum(wx*(jx-v*e)+wy*jy);ref=ifft2(fft2(init)*np.exp(-1j*v*t*kx));err=np.linalg.norm(p-ref)*dx
+   rec.append([t,E,Ew,flux,err])
+  obs(0)
+  for i in range(round(T/dt)):
+   p*=np.exp(-.5j*dt*(abs(p)**2-1));p=ifft2(lin*fft2(p));p*=np.exp(-.5j*dt*(abs(p)**2-1))
+   if (i+1)%round(.1/dt)==0:obs((i+1)*dt)
+  a=np.array(rec);de=a[-1,2]-a[0,2];integ=np.trapezoid(a[:,3],a[:,0]);print(N,v,tag,dt,'energy drift',max(abs(a[:,1]-a[0,1]))/a[0,1],'exterior delta',de,'flux',integ,'balance',de-integ,'maxflux',max(abs(a[:,3])),'end L2',a[-1,4],flush=True)
+~~~
+~~~python
+# /tmp/pg26collision.py, dt .02 completed; dt .01 not completed within local runtime
+import numpy as np
+from scipy.fft import fft2,ifft2,fftfreq
+N=256;L=64.;dx=L/N;x=(np.arange(N)-N//2)*dx;X,Y=np.meshgrid(x,x,indexing='ij');k=2*np.pi*fftfreq(N,dx);kx,ky=np.meshgrid(k,k,indexing='ij');k2=kx*kx+ky*ky
+A=np.load('/tmp/pg26_256_64.0_0.25.npz')['psi'];B=np.load('/tmp/pg26_256_64.0_0.35.npz')['psi'];idx=(-np.arange(N))%N;A=np.roll(A,-round(6/dx),axis=0);B=np.roll(B[idx,:][:,idx],round(6/dx),axis=0)
+r=np.hypot(X,Y);s=np.clip((r-10)/4,0,1);w=s**3*(10-15*s+6*s*s);wr=30*s*s*(1-s)**2/4;wx=wr*X/np.maximum(r,1e-30);wy=wr*Y/np.maximum(r,1e-30)
+for dt in [.02]:
+ for tag,init in [('A',A),('B',B),('AB',A*B)]:
+  p=init.copy();T=32.;lin=np.exp(-.5j*dt*k2);rec=[]
+  def obs(t):
+   f=fft2(p);gx=ifft2(1j*kx*f);gy=ifft2(1j*ky*f);rho=abs(p)**2;e=.5*(abs(gx)**2+abs(gy)**2+(rho-1)**2);pt=-1j*(ifft2(.5*k2*f)+(rho-1)*p);jx=-np.real(pt.conj()*gx);jy=-np.real(pt.conj()*gy)
+   E=dx*dx*np.sum(e);Ew=dx*dx*np.sum(w*e);flux=dx*dx*np.sum(wx*jx+wy*jy);P=dx*dx*np.sum(np.imag(p.conj()*gx));mass=dx*dx*np.sum(rho)
+   dX=np.angle(np.roll(p,-1,0)*p.conj());dY=np.angle(np.roll(p,-1,1)*p.conj());wind=np.rint((dX+np.roll(dY,-1,0)-np.roll(dX,-1,1)-dY)/(2*np.pi));vort=[(float(x[i]+dx/2),float(x[j]+dx/2),int(wind[i,j])) for i,j in zip(*np.nonzero(wind))]
+   rec.append([t,E,Ew,flux,P,mass,vort])
+  obs(0)
+  for i in range(round(T/dt)):
+   p*=np.exp(-.5j*dt*(abs(p)**2-1));p=ifft2(lin*fft2(p));p*=np.exp(-.5j*dt*(abs(p)**2-1))
+   if (i+1)%round(.2/dt)==0:obs((i+1)*dt)
+  a=np.array([z[:6] for z in rec]);de=a[-1,2]-a[0,2];integ=np.trapezoid(a[:,3],a[:,0]);print(tag,dt,'E0',a[0,1],'P0',a[0,4],'energy drift',max(abs(a[:,1]-a[0,1]))/a[0,1],'momentum drift',max(abs(a[:,4]-a[0,4])),'mass drift',max(abs(a[:,5]-a[0,5])),'exterior delta',de,'flux',integ,'balance',de-integ,'initial/end vortices',rec[0][-1],rec[-1][-1],'max radius',max(np.hypot(v[0],v[1]) for z in rec for v in z[-1]),'counts',sorted(set(len(z[-1]) for z in rec)),flush=True)
+  np.savez(f'/tmp/pg26coll_{tag}_{dt}.npz',a=a)
+~~~
+
+Manager disposition: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact moving detector identity and numerically calibrated isolated translating branch at specified inputs; collision result PROVISIONAL, not independently audited. P1 OPEN. No notification: no fundamental discovery or decisive new project-wide falsification. RESUME HERE: refine larger-box product collision in dt and L, independently calibrate outgoing dipole energies/momenta at measured separation and velocities, subtract both incoming and outgoing translating fields (with explicit cross-term error), project residual onto Bogoliubov wave energy and compare direct exterior flux. If cross terms or periodic return cannot be controlled, retire collision as an arithmetic selector rather than continuing generic fluid simulations.
