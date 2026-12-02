@@ -1174,3 +1174,110 @@ P1 OPEN: require independent physical selection of arithmetic structure, not gen
 | Exact Certification | CERTIFICATION.md + owned code | Physical dynamical symmetry breaking in shrinking tree vs exact C14 projector, bounded actuator and positive energy, not a new prescribed forcing sweep. |
 | Independent Audit | AUDIT.md | Check P-M8 solution, shift sign/units, actual energy vs weighted statistic, encounter distribution assumptions, rerun one collision with independent scheme and verify controls. |
 RESUME HERE: P1 OPEN. Log collision shifts and half exponent now have a causal positive-energy generic model without arithmetic; do not treat them as discriminators alone. Next manager test: exact sine-Gordon kink-breather scattering and independently evolved weak integrability-breaking periodic potential, measure whether a genuinely autonomous collision creates a discrete internal energy hierarchy rather than continuous shifts; distinguish radiative decay and selection from finite-box resonances. Alternatively retire this route if no arithmetic selection survives. Do not duplicate X12 strain regularization, rotor coupling or multiport composition. Prior projects, protected workflows, physical gates and schedules unchanged.
+
+
+## Manager P-M9 — 2026-12-02 UTC — autonomous internal oscillations and collision capture
+
+P1 OPEN. Physics-first. Read root AGENTS.md, previous board (blob 9b179049b18b19544a0de88bc3c0f664dc9ff40b at preflight), and all 14 specialist reports plus OBLIGATIONS. Separate lane, no Cathedral gate or workflow edits. Full old conversations not independently recovered. Specialist receipts reviewed, not all reexecuted.
+
+### Reconciliation
+- Integration OBLIGATIONS: isolated parametric triads exchange energy reciprocally, no prime-specific sidebands. MANUSCRIPT unchanged arithmetic route. Synthesis X14: positive bending regularization bypasses nondispersive obstruction numerically; finite-time continuous carrier packet, not established asymptotic stability.
+- Prime geometry: robust domain-wall count limited by positive gradient and creation energy; count alone not prime selection. Critical threshold: circular rigid disk dipole periodic sector, golden radius reported; no general golden selection, harmonic towers, measure-dependent critical exponent. Cone energy PCE4 remains outstanding.
+- Arithmetic spectrum AS13: reflective multiport factors cannot generally multiply as scalars; order dependence. Spiral interactions: bounded no-slip rotor locking does not select distinct mean rates. Log time: conservative homogeneous cusp-clock waiting and bursts, preparation-dependent moment threshold; spatial stability open.
+- Zero exclusion: bus dark cancellation requires geometry sign balance, not universal conservation. Scattering PS7: reciprocal energy exchange, no robust arithmetic lock. URT spirals: common linear force removable by centroid/affine-phase transform; local Kerr does not select global pitch. Spiral computation: ring instability and shrinking gap; internal numerical result, not independent arithmetic. Certification C15: fixed physical actuator budget suppresses high-frequency dynamical activation; static dark strain not a high-frequency observable.
+- Independent audit P-M8 reproduces collision shift and adds actual arrival-time tail. Accept scoped result: with B=2 log(1/v) and physical dimensionless arrival advance A=B/(gamma v), A~B exp(B/2). For uniform flux preparation P(B>b)=exp(-b), inversion gives P(A>D)~[2 W(D/2)/D]^2, W Lambert W, not zeta. For f(0)>0 multiply by f(0)/(2 integral v f(v)dv). The second moment with lower speed cutoff grows as log(1/v_min)^3. No physical energy divergence implied. Distinguish physical time from transformed spatial shift.
+
+### Experiment and exact baseline
+Continue P-M8 via autonomous kink/antikink collisions (rather than assuming a discrete energy hierarchy in a kink-breather collision). Standard positive local double sine-Gordon action, units x=x_phys/ell, t=c t_phys/ell, energy E0:
+u_tt-u_xx+sin u+e sin(2u)=0, U=1-cos u+(e/2)(1-cos 2u), e>=0.
+E/E0=integral (u_t²/2+u_x²/2+U) dx, local flux -u_t u_x, characteristic speed c, linear vacuum frequency m c/ell, m=sqrt(1+2e). No prime or zeta input. Static kink K(z)=pi+2 atan(sinh(m z)/m) follows by integrating K'=sqrt(2U(K)) with cot(K/2)=-sinh(mz)/m. Boost is valid because action Lorentz invariant. Initial separated kink/antikink at ±7 with speed v, opposite momenta, superposition of individually exact moving profiles; finite overlap not an exact two-body solution. Controls e=0 and e=.1,.3,.5 chosen as dimensionless deformation strengths, not fitted constants.
+
+At e=0, exact rest breather u=4 atan[a sin(w t)/(w cosh(a x))], a=sqrt(1-w²), 0<w<1. Substitution gives PDE; at t=0, u=0, u_t=4a sech(ax), hence E_b/E0=16a. Every w in (0,1) is allowed, and measured physical frequency w c/ell varies continuously with conserved energy. This directly excludes the inference that a positive-energy, causal, spatially localized periodic solution must have a discrete internal frequency hierarchy. Not a quantum theory or a no-go for quantum soliton quantization. With deformation, start from the mass-rescaled initial breather velocity profile and let the full field evolve; the initial state is not asserted to be an exact deformed breather. Literature already establishes related resonance windows, bions and mode exchange: https://arxiv.org/abs/2103.04908 and https://arxiv.org/abs/2007.12318 (related double sine-Gordon conventions, not used as numerical receipts). No novelty asserted.
+
+### Executed results
+Local container OPENBLAS_NUM_THREADS=1 python /tmp/pm9.py, exit 0. 16 collision cases at h=.08, 5 refinements h=.04, two wall shifts L=180, two longer T=200 L=260, 18 prepared-breather cases, three refinements, five seeded random initial-frequency controls, nine scalar power-oscillator quadratures. No CI or lab claim. Velocity Verlet with dt<=.35h, fixed zero walls, nearest-neighbor gradient energy; L>=T+40 except long runs L=260>T+60. Record sampled energy drift, mean fraction of energy in |x|<10 for collision late window max(.65T,7/v+12)<t<T-1, and period estimates from central field positive peaks (only >=3 peaks). A fraction near 1 does not prove permanent trapping; fraction near .3 may represent slow departing walls. Core sums are approximate, using lattice energy with split bond contributions.
+
+Selected collision results (e,v : coarse core fraction, fine fraction if measured):
+0,.18 : .310001 (slow departure); 0,.24 : .003183; 0,.32 and .45 : approximately zero.
+.1,.18 : .488313,.490130; .1,.24 : .010547; .1,.32 and .45 : below .00012.
+.3,.18 : .983655,.984291; .3,.24 : .300275,.303372; .3,.32 and .45 : below .00007.
+.5,.18 : .886265,.887608; .5,.24 : .990160,.990549; .5,.32 and .45 : below .00012.
+At .5,.18, the short-window normalized peak frequency estimate .626446 changes to .564354 on refinement, with relative period spreads .113 and .138: no reliable spectral line. Wall expansion from 150 to 180 gives identical displayed results for .3,.18 and .5,.24. Longer runs: .3,.18 core fraction .844589, mean normalized peak frequency .743325 with .237414 relative period spread (10 peaks); .5,.24 core fraction collapses to .009453, no usable late periodic line. Thus a superficially near-perfect short-time capture can be temporary, even before wall return. Max collision energy drift .00030626 coarse, .00007628 refined. No stable discrete hierarchy inferred.
+
+Prepared-breather diagnostic (w0=.35,.45,.55,.65,.75,.85):
+e=0 normalized frequencies .348524,.450099,.550121,.648698,.750667,.850187, all within .005 of exact baseline. Fine first .350374. Core fractions ~1 with small sampled integrator error.
+e=.1 normalized frequencies .228676,.408154,.492532,.562894,.644319,.753284; fine at .55 gives .491864. Core fractions .9923,.9688,.9620,.9725,.9875,.9937. Distinct smoothly varying sampled lines, not a common selected comb.
+e=.3 normalized frequencies undefined for .35,.45 (insufficient late peaks; escape/low core), then .506016,.547663,.581780,.642909; fine .75 gives .580975. Core fractions .00015,.4200,.8241,.8181,.8558,.9369. These are finite-window peak intervals rather than exact eigenfrequencies. Sampled max drift .00030217. Seed 20261202, five w0 sampled uniformly in [.4,.85] at e=.1 produce (.570071,.505493),(.471842,.431657),(.434398,.413091),(.767003,.660094),(.565876,.502189); all retain >.96 mean core fraction. This randomized preparation control does not constitute a random field ensemble or an asymptotic smoothness proof. Scalar conservative controls V(q)=|q|^p/p, p=2,4,6: period P=4 sqrt(p/2) A^(1-p/2) integral_0^1 (1-z^p)^(-1/2) dz. Frequencies at A=.5,1,2 are (1,1,1), (.423607,.847213,1.694426), (.186709,.746834,2.987337). These controls are single-coordinate nonlinear oscillators, not equivalent field scattering. No measured arithmetic correlation: absence of a justified discrete stationary spectrum makes such a test meaningless, and no finite sample excludes a special isolated attractor or another physical theory.
+
+Reproduction (same executed integration scheme, diagnostics compacted; NaN indicates insufficient peaks):
+~~~python
+import numpy as np
+from scipy.signal import find_peaks
+from scipy.integrate import quad
+def simulate(e,v,h=.08,L=150.,T=100.,kind='collision'):
+ x=np.linspace(-L,L,round(2*L/h)+1);h=x[1]-x[0];m=np.sqrt(1+2*e)
+ if kind=='collision':
+  g=1/np.sqrt(1-v*v)
+  def K(z):
+   z=np.clip(m*z,-300,300);a=np.sinh(z)/m
+   return np.pi+2*np.arctan(a),2*np.cosh(z)/(1+a*a)
+  a,da=K(g*(x+7));b,db=K(g*(x-7));u=a-b;w=-g*v*(da+db)
+ else:
+  a=np.sqrt(1-v*v);u=np.zeros_like(x);w=4*m*a/np.cosh(np.clip(m*a*x,-300,300))
+ u[[0,-1]]=0;w[[0,-1]]=0
+ def acc(u):
+  f=np.zeros_like(u);f[1:-1]=(u[:-2]-2*u[1:-1]+u[2:])/h**2-np.sin(u[1:-1])-e*np.sin(2*u[1:-1]);return f
+ def energy(u,w):
+  d=.5*w*w+1-np.cos(u)+.5*e*(1-np.cos(2*u));b=.5*np.diff(u)**2/h**2
+  d[:-1]+=.5*b;d[1:]+=.5*b;return d
+ E0=h*energy(u,w).sum();n=int(np.ceil(T/(.35*h)));dt=T/n
+ z=acc(u);ts=[];ys=[];fr=[];dr=0
+ for j in range(n+1):
+  if j%max(1,round(.1/dt))==0 or j==n:
+   d=energy(u,w);dr=max(dr,abs(h*d.sum()/E0-1));ts.append(j*dt);ys.append(u[len(u)//2]);fr.append(h*d[abs(x)<(10 if kind=='collision' else 12)].sum()/E0)
+  if j==n:break
+  w+=.5*dt*z;u+=dt*w;z=acc(u);w+=.5*dt*z
+ ts=np.array(ts);ys=np.array(ys);fr=np.array(fr)
+ if kind=='collision':
+  mask=(ts>max(T*.65,7/v+12))&(ts<T-1);tt=ts[mask];peaks=find_peaks(ys[mask],prominence=.12)[0];pp=np.diff(tt[peaks])
+ else:
+  mask=ts>T/2;peaks=find_peaks(ys,prominence=.05)[0];peaks=peaks[ts[peaks]>T/2];pp=np.diff(ts[peaks])
+ om=2*np.pi/np.mean(pp)/m if len(pp)>=(2 if kind=='collision' else 1) else np.nan
+ print(kind,e,v,h,L,T,E0,fr[mask].mean(),om,np.std(pp)/np.mean(pp) if len(pp) else np.nan,len(peaks),dr)
+ assert dr<.002
+ if kind=='breather' and e==0:
+  assert abs(om-v)<.005 and abs(E0-16*np.sqrt(1-v*v))<1e-5
+for e in [0,.1,.3,.5]:
+ for v in [.18,.24,.32,.45]:simulate(e,v)
+for e,v in [(.1,.18),(.3,.18),(.3,.24),(.5,.18),(.5,.24)]:simulate(e,v,.04)
+for e,v in [(.3,.18),(.5,.24)]:simulate(e,v,.08,180)
+for e,v in [(.3,.18),(.5,.24)]:simulate(e,v,.08,260,200)
+for e in [0,.1,.3]:
+ for w in [.35,.45,.55,.65,.75,.85]:simulate(e,w,.08,130,90,'breather')
+for e,w in [(0,.35),(.1,.55),(.3,.75)]:simulate(e,w,.04,130,90,'breather')
+for w in np.random.default_rng(20261202).uniform(.4,.85,5):simulate(.1,w,.08,130,90,'breather')
+for p in [2,4,6]:
+ print(p,[2*np.pi/(4*np.sqrt(p/2)*A**(1-p/2)*quad(lambda z:1/np.sqrt(1-z**p),0,1)[0]) for A in [.5,1,2]])
+~~~
+
+Physical test: independently calibrate harmonic and second-harmonic local restoring terms, ell,c,E0 in a conservative long transmission-line analogue. Sweep collision speed without adjusting material parameters; use simultaneous energy flux beyond the core, outgoing kink trajectories and time-resolved local oscillation spectrum. Compare unperturbed and deformed line at measured e; distinguish radiative leakage, escape and finite-box recurrences by detector positions and observation time. For unperturbed breathers, test E_b²/(16E0)²+(omega ell/c)²=1. For deformed collisions, predicted temporary capture and velocity-dependent frequency do not imply exact stationary breathers. No new physical law, decisive general falsification or routine user notification. Manager retires this direct classical soliton hierarchy route as primary arithmetic generator; prior work preserved.
+
+### Single-board specialist handoffs (14, owned files only)
+| Specialist | Owned output | Exclusive next experiment |
+|---|---|---|
+| Proof Integration | MANUSCRIPT.md, OBLIGATIONS.md | Broadband reciprocal strain/probe ensemble: mode-resolved transfer and size scaling vs phase-randomized matched spectra. No prepared single pump repeat. |
+| Research Synthesis | EXPOSITION.md | X14 comoving linearized spectrum with cutoff and long-time localized perturbations; energy-matched phase-random control, no soliton collision duplicate. |
+| Prime Geometry | PRIME_GEOMETRY.md | Spectator propagation-delay distribution through autonomously created walls at fixed field energy, backreaction and shuffled-wall control. No wall count repeat. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Check stable dynamic boundary coupling or multiple confined dipoles with conserved energy and regularized vortex cores; compare rigid disk. Distinct from optical orbital medium. |
+| Cone Energy | CONE_ENERGY.md | PCE4 mixed rotor-wave stationary Hessian still outstanding; execute and report stability signatures or exact blocker. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Reflectionless/chiral multiport routing and protected commuting observable vs scrambled routing, do not assume amplitude commutation; distinct from closed feedback loops. |
+| Prime Spiral Interactions | SPIRAL_INTERACTIONS.md | Autonomous rotor phase-slip events, renewal statistics and stationarity vs shuffled durations; no mean locking sweep. |
+| Logarithmic Time | LOG_TIME.md | Spatial stability and finite-wavelength survival of cusp-clock burst law with stress-energy conservation; distinguish damping and preparation. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Autonomous moving elastic resonator pair and radiative backreaction, stability against non-paired equal-energy control; no prescribed bus spacings. |
+| Scattering and Time | SCATTERING.md | Adiabatic rotor wave-action torque and trapping separatrix from instantaneous scalar eigenbranch; compare full reciprocal dynamics and power taper. |
+| URT Spiral Structure | URT_SPIRALS.md | Reciprocal nonlocal transverse response and autonomous relative orbital motion vs local Kerr and repulsive controls at equal norm/angular momentum. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + code | Action-constrained nonlinear stationary loop branches and stability; smooth preparation dependence vs generic discrete soliton states. No open multiport repetition. |
+| Exact Certification | CERTIFICATION.md + code | Derive local vertex couplings from shared mechanical action; test whether dark multiplicity can offset individual suppression under fixed stiffness budget. |
+| Independent Audit | AUDIT.md | P-M9 kink formula, exact breather E-frequency law, independent collision with longer observation and outgoing energy accounting; distinguish slow escape from permanent capture. |
+
+RESUME HERE: P1 OPEN. Do not seek another generic half threshold, classical collision resonance window or logarithmic shift. Manager next distinct experiment: independently quantized bound internal collective coordinate of a positive local continuum with a physical action scale (no arithmetic label or fitted constants), compare semiclassical level counting and exact low-level spectrum against smooth power-law and randomized potential controls. Require observable transitions and independent selection beyond generic quantization; if only ordinary material-dependent levels, retire. Keep this separate from classical rotor event statistics, optical medium and vortex boundary lanes. No schedule change.
