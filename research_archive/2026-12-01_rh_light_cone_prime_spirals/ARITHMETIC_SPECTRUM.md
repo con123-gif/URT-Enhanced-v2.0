@@ -1984,3 +1984,85 @@ Full executed result (random control summaries min/median/max):
 **Physical prediction and scope.** Calibrate two positive path delays and coin angles independently, send a single pulse through N=3 or a longer open interferometer, compare time-bin/port probabilities with and without orthogonal path tagging at fixed incident action. At N=3, two-history arrival t=4 tau, port 0 has probability .5 untagged and .25 tagged for a=1,b=2, while total probability remains one in ideal lossless model. At N=32, repeated-delay joint histogram has exact binomial tagged distribution and strong coherent redistribution; changing incremental delays to a noncolliding subset-sum geometry eliminates this redistribution irrespective of coin angles. These predictions concern path indistinguishability, not arithmetic resonances. A separately measured Fibonacci count of paths would be explainable by two-delay combinatorics alone. These are established model consequences and scoped exclusions of a naive identification, no laboratory test or broad RH falsification. Do not send routine user notification.
 
 **RESUME HERE / manager handoff:** open serial branching path histories have ordered composition, not a dynamical commutative unique-factor law; time-label projection loses information and golden growth depends on delay ratio. Retire naive identification of elementary returns with primes. Next distinct test if manager agrees: genuinely spatial exchange-symmetric branching of identical excitations, where commuting occupation numbers arise physically (not from deleting order of distinguishable trajectories); test whether symmetry can select primitive species or only reflect independently specified one-particle modes. Do not duplicate manager's equilibrium state-counting experiment: focus on scattering/exchange interference and observable occupation factorization, no arbitrary prescribed arithmetic spectrum. Preserve schedules and old files.
+
+
+## AS16 — 2026-12-02 UTC: exchange symmetry, pair spectroscopy and the failure of independent factorization
+
+P1 OPEN. Read root AGENTS, state/log/protocol/continuity headers, manager BOARD P-M11 (blob 668701a6dd860b5492a6c7b20cfb7e1e675893a4), previous arithmetic lane AS15 (blob 39dcf8086c65e8a335ab55e7207f4708be6e0600). AS15 is a repository-reported result, not rerun. Separate research lane only; no old project gates, CI, or workflow edits. Full historical conversations not recovered. Status: exact model consequences with executed local numerical checks; physical identification pending. Known experimental background: Winkler et al., repulsively bound pairs in an optical lattice, https://arxiv.org/abs/cond-mat/0605196 ; Deuchert et al., https://arxiv.org/abs/1202.4111 . No claim to rediscover these known pair states as novel physics.
+
+**Physical hypothesis.** Identical particles genuinely eliminate distinguishable ordering in occupation space, unlike AS15's distinguishable paths. Could exchange and local scattering jointly protect an independent elementary-excitation factorization of *measured* energies, rather than just state labels? Use two identical bosons on a local 10-site ring, fixed particle number, static Hamiltonian, nearest-neighbor real tunneling, on-site interaction. Contrast with distinguishable particles under the same Hamiltonian, homogeneous, geometric power taper, golden and non-golden modulation, seeded randomized controls. No prime/zeta values in the Hamiltonian, no equilibrium rank counting, no spectral fits. Units J0 is an independently calibrated energy, dimensionless time t=J0*t_phys/hbar, physical transition frequencies are J0*DeltaE/hbar. Tight-binding approximation: single-band, closed system, no losses/driving during evolution; not a relativistic field theory.
+
+Let h_ij=-J_i on neighboring sites of the ring, symmetric, h_ii=v_i, 0.5<=J_i<=1, |v_i|<=0.5. On ordered coordinates H_full=h tensor I+I tensor h+U P, where P=sum_i |ii><ii|. S swaps particle labels, [H_full,S]=0, and P annihilates antisymmetric states. The identical-boson model is H_full restricted to S=+1, equivalent to the two-particle Bose-Hubbard model with onsite U/2 sum_i n_i(n_i-1). It is Hermitian; norm, energy, and total particle number are conserved. In the normal-mode basis of h, free bosons have additive energies eps_i+eps_j (i<=j), one unordered occupation per pair. This exact commutativity is independent of what the eps_i are, and is shared by all geometry controls. It does NOT force the eps_i to be prime logs. A nonzero local interaction instead generally couples occupations of free modes; the conserved particle count does not protect independent mode energies. Exact trace shift tr(H_bos(U))-tr(H_bos(0))=UL (P has rank L on the symmetric sector), so the full bare additive spectrum cannot persist at fixed calibrated energy zero for any nonzero U. A global shift alone is not a spectroscopic test, hence use the separate band below.
+
+**Exchange vs genuine pair scattering: exact all-time test.** For distinct sites i,j, |ij>=(|ij>_+ + |ij>_-)/sqrt(2). The coincidence detector P sees no antisymmetric amplitude at any time, so D_dist(t)=D_bos(t)/2 exactly for a distinguishable initial ordered pair versus the normalized symmetric initial pair. For same-site initial pair |ii>, D_dist(t)=D_bos(t) exactly. For spinless identical fermions D_ferm(t)=0. These identities hold for any swap-invariant two-particle Hamiltonian (for the same detector and corresponding initial states), irrespective of U, h, golden geometry, random controls or arithmetic. Exchange doubles the distinct-site total coincidence probability relative to the specified distinguishable control, but the new pair resonances are equally accessible with distinguishable particles prepared on the same site. Thus this coincidence signature cannot by itself certify arithmetic species or prime factorization.
+
+**Interaction band: exact model exclusion of bare independent-mode factorization.** h has norm <=2.5 by maximum absolute row sum. Therefore all free two-particle energies lie within [-5,5]. On the L-dimensional doublon subspace, compression of H_bos is diagonal with entries U+2v_i (the one-body hopping changes one coordinate, thus exits this subspace). At U=8 the minimum Rayleigh quotient on that subspace is >=7. Min-max gives at least L eigenvalues >=7. Rank-L positive perturbation gives at most L eigenvalues above the maximum free eigenvalue: on ker P the quadratic form is that of H_bos(0), at most the free maximum. Consequently exactly L upper-band modes are outside the entire free additive spectrum, separated from it by >=2 J0. This is not merely a trace offset or arbitrary rank relabeling. For uniform infinite chain, Fourier transform center-of-mass coordinate, relative separation r obeys E f_r=-2 cos(K/2)(f_(r+1)+f_(r-1))+U delta_(r,0) f_0. For U>0 and cos(K/2) nonzero a decaying ansatz f_r=lambda^|r| gives U=2 cos(K/2)(lambda-lambda^(-1)), E=sqrt(U^2+16 cos^2(K/2)), with |lambda|<1 and the sign chosen by that equation. At zero hopping in this relative channel E=U directly. The finite-ring numerical test below uses no infinite-chain approximation. The resulting pair modes are ordinary interaction-dependent composite excitations. They are not universal logarithmic primitive frequencies and do not require exchange-specific symmetry as a physical origin. No assertion that all possible interactions destroy factorization of dressed quasiparticles.
+
+**Executed certificate:** local Python/NumPy/SciPy CPU, exit 0, 38 independent spatial profiles x 3 interaction strengths = 114 model configurations. Each solved 55-dimensional symmetric and independently 100-dimensional ordered-coordinate Hamiltonians by Hermitian diagonalization. Two independent initial states evolved over 401 time samples 0<=t<=20, no integration step error, floating eigensolver/phase error only. Random controls use fixed seed 20261202. Golden and non-golden profiles have identical amplitude; no inference from random-phase assumptions. For each U=8 profile exactly 10 upper modes lay outside free energy maximum, with band-gap lower bound satisfied; for U=0 no upper modes and sorted energies matched additive free spectrum. For each sample the exchange coincidence identities above hold. The max discrepancies across all runs were: free additive energy 1.37667655e-14, probability normalization 6.68354261e-14, dimensionless energy conservation 1.16573418e-14, independently evolved coincidence identities 5.59552404e-14, trace identity 5.68434189e-14. These are direct execution receipts, not laboratory validation.
+
+Representative U=8 measurements (gap from upper band's lowest energy to free maximum; spectral overlap of normalized same-site pair with all upper-band modes; mean coincidence from same-site pair over 401 times; peak coincidence from adjacent symmetric pair over 401 times):
+| Profile | gap/J0 | upper spectral weight | mean same-site coincidence | peak adjacent coincidence |
+|---|---:|---:|---:|---:|
+| uniform | 4.000000 | .945006 | .895724 | .162903 |
+| golden | 3.389192 | .955983 | .900429 | .164065 |
+| non-golden | 3.363541 | .954173 | .894656 | .164694 |
+| taper p=.5 | 4.445278 | .959746 | .922507 | .082801 |
+| taper p=1 | 4.640364 | .963533 | .929365 | .060356 |
+| taper p=2 | 4.856071 | .965026 | .932118 | .051843 |
+| random median | 4.159662 | .968864 | .932478 | .101793 |
+
+Random U=8 min/max gap 3.568868/4.721310; upper weight .942139/.980435; mean same-site coincidence .903521/.962641; adjacent peak .055375/.178029. Random U=0 median same-site mean .210192; U=1 .288293; U=8 .932478. U=1 has 1 to 3 modes outside the free band in random controls, not the strong-band min-max statement. The uniform same-site mean at U=0,.1e1,8 is .269384,.343463,.895724; corresponding adjacent peak .475928,.467978,.162903. Sorted energy RMS shift for uniform U=8 is 2.398641 J0; random median 2.561059. Finite sample mean/peak are not infinite-time limits. No golden advantage over generic controls. No arithmetic-target matching was performed, since the mechanism already fails to protect even the hypothesized bare independent-species energy addition; no claims about accidental finite matches to prime logs or about zero distributions.
+
+Reproduce the actual executed code with OPENBLAS_NUM_THREADS=1 python as16.py (requires numpy/scipy):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+L=10
+rng=np.random.default_rng(20261202)
+I=np.eye(L); F=np.eye(L*L).reshape(L,L,L*L); pairs=[(i,j) for i in range(L) for j in range(i,L)]
+B=np.stack([F[i,j] if i==j else (F[i,j]+F[j,i])/np.sqrt(2) for i,j in pairs],axis=1)
+D=np.array([k for k,(i,j) in enumerate(pairs) if i==j]); Q=np.zeros(len(pairs)); Q[D]=1
+s=np.zeros(len(pairs));s[pairs.index((0,1))]=1
+s0=np.zeros(len(pairs));s0[pairs.index((0,0))]=1
+x=F[0,1]; x0=F[0,0]; dt=np.linspace(0,20,401)
+phi=(1+np.sqrt(5))/2
+configs=[('uniform',np.ones(L),np.zeros(L)),('golden',np.ones(L),.5*np.cos(2*np.pi*np.arange(L)/phi)),('non-golden',np.ones(L),.5*np.cos(2*np.pi*np.arange(L)/np.sqrt(2)))]
+for p in [.5,1,2]: configs.append(('power'+str(p),.5+.5*((np.arange(L)+1)/L)**p,np.zeros(L)))
+for i in range(32):configs.append(('random'+str(i),rng.uniform(.5,1,L),rng.uniform(-.5,.5,L)))
+rows=[];errors=np.zeros(5)
+def evolve(e,V,a):return V@((V.T@a)[:,None]*np.exp(-1j*e[:,None]*dt))
+for name,J,v in configs:
+ h=np.diag(v)
+ for i,j in enumerate(J):h[i,(i+1)%L]=h[(i+1)%L,i]=-j
+ H0=np.kron(h,I)+np.kron(I,h); S=B.T@H0@B
+ ep=eigh(h,eigvals_only=True); add=np.sort([ep[i]+ep[j] for i,j in pairs]);free=eigh(S,eigvals_only=True)
+ errors[0]=max(errors[0],np.max(abs(add-free)))
+ for U in [0,1,8]:
+  H=S+U*np.diag(Q); e,V=eigh(H); a=evolve(e,V,s); a0=evolve(e,V,s0)
+  obs=np.sum(abs(a[D])**2,axis=0); obs0=np.sum(abs(a0[D])**2,axis=0)
+  errors[1]=max(errors[1],np.max(abs(np.sum(abs(a)**2,axis=0)-1)),np.max(abs(np.sum(abs(a0)**2,axis=0)-1)))
+  energy=np.einsum('it,ij,jt->t',a.conj(),H,a).real
+  errors[2]=max(errors[2],np.max(abs(energy-energy[0])))
+  # independently solve distinguishable dynamics, including nonsymmetric initial state
+  Hfull=H0+U*np.diag(np.sum(F[np.arange(L),np.arange(L)],axis=0)); ef,Vf=eigh(Hfull)
+  af=evolve(ef,Vf,x); af0=evolve(ef,Vf,x0); diagonal=np.arange(L)*(L+1)
+  errors[3]=max(errors[3],np.max(abs(obs-2*np.sum(abs(af[diagonal])**2,axis=0))),np.max(abs(obs0-np.sum(abs(af0[diagonal])**2,axis=0))))
+  # trace shift is exact, test additive two-particle spectrum vs actual spectrum
+  errors[4]=max(errors[4],abs(sum(e)-sum(free)-U*L))
+  high=e>free[-1]+1e-9
+  if U==8:
+   assert sum(high)==L and e[-L]>=7-1e-10 and free[-1]<=5+1e-10
+  if U==0:assert not np.any(high)
+  rows.append((name,U,int(sum(high)),float(e[-L]-free[-1]),float(np.sum(abs(V[:,high].T@s0)**2)),float(np.mean(obs0)),float(np.max(obs)),float(np.sqrt(np.mean((e-free)**2)))))
+assert np.max(errors)<1e-10
+print('columns: name,U,high_count,gap_E_L_from_free_top,local_pair_high_weight,time_mean_initial_pair_coincidence,adjacent_peak_coincidence,sorted_energy_RMS_shift')
+for row in rows:
+ if not row[0].startswith('random'):print(row)
+for U in [0,1,8]:
+ a=np.array([r[2:] for r in rows if r[0].startswith('random') and r[1]==U]);print('random',U,'min/median/max',np.array([a.min(0),np.median(a,axis=0),a.max(0)]).tolist())
+print('errors',errors.tolist(),'models',len(rows))
+~~~
+
+**Falsifiable physical prediction:** independently calibrate J_i,v_i,U and prepare two particles either on adjacent sites or the same site in a closed single-band ring. Compare number-resolved coincidence histories with a distinguishable pair with matched single-particle and interspecies parameters. After accounting for detector efficiency, the adjacent boson coincidence curve must be twice the distinguishable curve, and same-site curves coincide, under the stated assumptions. A calibrated two-particle spectral injection from vacuum, or pair spectroscopy relative to a calibrated reference, can reveal the upper interacting band; vacuum-to-pair energy is not the same as arbitrary internal Bohr frequency. At U=8J0 the upper band has exactly L levels (counting multiplicity, not necessarily L resolved spectral lines) above the free band. Breaking particle-exchange symmetry, loss, multiband mixing or unequal interactions invalidates the simple comparison and must be tested separately. This is known local many-body physics, not a newly identified law of nature. It decisively excludes exchange symmetry *alone* as a mechanism for protecting arithmetic-specific bare energy factorization in this model, not the overarching RH-as-physics hypothesis. No routine notification.
+
+**RESUME HERE / manager handoff:** AS16 establishes two distinct points: genuine unordered boson occupations do occur; exchange coincidence enhancement is exact but generic, and interactions introduce composite modes which need not obey bare independent addition. Retire exchange-only primitive selection and do not repeat equilibrium rank counting. Next distinct candidate: physically integrable elastic scattering with independently derived dressed quasiparticle dispersion and factorized many-body scattering; test whether factorized collisions actually constrain the set of elementary rapidities or simply preserve freely specified rapidities. Compare with nonintegrable local perturbation at same particle number/energy. No prescribed prime logs or zeta modes. P1 remains open, no schedule changes.
