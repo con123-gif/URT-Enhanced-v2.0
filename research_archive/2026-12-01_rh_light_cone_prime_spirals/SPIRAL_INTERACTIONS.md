@@ -1712,3 +1712,86 @@ Numerical grouping tolerance 1e-10, so infinite-time means are numerical degener
 Conditional lab discriminant: fabricate or simulate reciprocal nearest-neighbor resonator line locally hybridized to a 2D transverse bath; measure branch frequency derivative under longitudinal phase twist and its carrier intensity fraction independently, test dE/dD=1-Z with measured J and lattice spacing. Replace the bath by a 1D/3D network or change gap/coupling; distinguish quadratic low-k rounding from a real infinite log ladder. Finite bandwidth, material loss and actual amplitude normalization require calibration. Random constant DOS can mimic the log window; neither the logarithm nor a half exponent is unique to arithmetic. No laboratory experiment performed.
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for this scoped model. P1 remains OPEN. No fundamental physical discovery or decisive broader falsification; no routine notification. Manager handoff: PSI16 supplies the dynamical mediator counterpart to PSI15; logarithmic window tied to carrier residue and band-edge DOS, not a prime-selective law. Retire this class as a sufficient arithmetic mechanism; next distinct candidate should supply a physically independent conserved charge or geometry that changes the interaction selection rather than another DOS sweep. No changes to manager board, old projects, gates or schedules.
+
+
+## PSI17 — 2026-12-02 — internal charge plus spatial rotation protects a dark nonlinear conversion channel, not arithmetic
+
+Preflight: root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c, current manager P-M18 BOARD e201b242f3872ab4eba4e0a10494e64860e64f37, owned record 9939b1e606ffd91a28a10e20754e111d2796de57 (PSI3,4,14,15,16 and prior headings), supplied conversation history read. P-M18 assigns independently conserved internal charge in two-dimensional mode conversion. PSI3 lacked particle-number conservation; PSI14 was a single elastic chain; PSI15/16 retained additive angular momentum. This is a two-charge, two-dimensional local conversion model, with an exact combined rotation/charge invariant subspace, not another fit of logarithmic frequencies. Earlier full transcripts and unrelated Cathedral state not freshly recovered. No old project gates, queues, workflows or peer files touched. P1 OPEN.
+
+### Independent conservative model and exact signed cancellation
+
+On a periodic square lattice with N sites per side and two complex canonical fields a,b, consider the autonomous Hamiltonian (per site, dimensionless)
+ H = mean[a* L_a a + b* L_b b + g(b* a² + b a*²)].
+L_a is the positive nearest-neighbor square lattice Laplacian with directional hoppings 1+delta,1-delta; L_b is half the isotropic Laplacian plus positive detuning nu. Real coupling g. Units: hopping J, time hbar/J, lattice spacing a0 for physical momentum, dimensionless classical canonical amplitudes in a fixed occupation unit; g is the conversion energy in J units for this amplitude normalization. This is a classical second-harmonic or two-species conversion Hamiltonian, not a claimed physical realization of arithmetic or a laboratory measurement. The fields have canonical equations
+ i a_t = L_a a + 2g a* b, i b_t = L_b b + g a².
+Independent U(1) charge symmetry (a,b)->(exp(i theta)a,exp(2i theta)b) gives Q=mean(|a|²+2|b|²). H conserved by Hamilton's equations. At finite N, positive conserved Q bounds all amplitudes, giving global solutions regardless of cubic energy sign across different Q sectors. This is bounded dynamics, not an assertion of spectral stability of every stationary state.
+
+With Fourier coefficient normalization a_k=N^-2 sum_x a_x exp(-ik.x), the b vertex is g sum_{p+q=k mod N} a_p a_q; the a vertex is 2g sum_{q-p=k mod N} a_p* b_q. Thus both internal charge and lattice momentum combine additively (charge 1+1=2), not by multiplication of mode labels. At delta=0 the model is invariant under 90-degree spatial rotation R, and R can be combined with the independent charge symmetry. Initially excite the four a modes (r,0),(0,r),(-r,0),(0,-r) with equal amplitude A and phases (1,i,-1,-i), b=0. With R acting on modes by counterclockwise rotation, Ra=-i a. Equivariance of the full coupled ODE and uniqueness then give Ra=-i a and Rb=-b for every time: apply the combined symmetry (i R a,-R b), which fixes the initial condition. Since R fixes the uniform b mode,
+ b_0(t)=0 exactly for all t, all g, all A, and any rotation-invariant linear dispersions. This is not a weak-pump approximation, and other b modes are allowed to carry charge. It is a physical mechanism for coherent signed cancellation with nonlinear backreaction, but comes from a prepared spatial representation and charge, not self-selection of prime modes. At fixed T, breaking the a hopping symmetry by delta reverses sign under R; the combined transformation maps delta to -delta with the same initial condition and opposite uniform b amplitude. Smooth ODE parameter dependence makes b_0 odd in delta, hence its intensity O(delta²) near zero even at finite pump strength (no uniform-in-T bound asserted).
+
+The independently chosen resonance readout is nu=2e, e=2-2cos(2pi r/N), which can be calibrated against linear a frequencies; it is explicitly an experimental tuning, not an emergent physical constant. At fixed finite T and small A, a_k is its free evolution plus O(A³); initially empty b is O(A²) with next correction O(A⁴) by smooth dependence and the equations. For arbitrary unit pump phases v_j in the stated ordering,
+ b_0(T) = -i 2g A² exp(-i nu T) [v_0 v_2 I(d_x)+v_1 v_3 I(d_y)]+O(A⁴),
+ I(d)=T exp(-idT/2) sinc(dT/2), d_x=2e(1+delta)-nu, d_y=2e(1-delta)-nu for the local hopping model; sinc(x)=sin(x)/x.
+Thus the signed cross term inside the intensity is 2 Re[v_0 v_2 conj(v_1 v_3) I(d_x) conj(I(d_y))], not a sum of independent pump intensities. For dark phases and small delta, d_x=-d_y=2e delta, yielding leading weak-pump intensity 16 g² A⁴ e² delta² T⁴ as delta->0, with a relative detuning correction O((e delta T)²) for this coefficient. For delta=0 the ratio to the weak bright intensity is cos²(theta/2), theta=arg(v_0 v_2 conj(v_1 v_3)). Golden-angle preparation has no distinguished zero; exact cancellation is at phase difference pi. Changing detuning without breaking rotation leaves the exact symmetry-protected zero. No prime or zeta input, and no golden ratio in the dynamics.
+
+### Executed CPU experiment
+
+NumPy local container, OPENBLAS_NUM_THREADS=1, exit 0. N=24, r=3, g=.3, T=24, 50 complete trajectories: 12 symmetric bright/dark across 3 spectral powers and 2 amplitudes; 10 anisotropy/refinement runs; 4 deterministic phase settings including golden angle; 16 random phase controls; 8 random dispersion controls. Split linear Fourier steps exactly and onsite nonlinear step by RK4, with independent full Hamiltonian and charge checks. The spectral powers p=.5,1,2 preserve the shell frequency and rotation but only p=1 is the stipulated nearest-neighbor model; random real Fourier spectra are Hermitian translation-invariant controls, not asserted to be local. At A=.06 local bright b0 intensity .0049873242, total b charge fraction .7019703; dark b0 intensity 7.3419e-31 but total b charge fraction .01904958. Across all dark C4-preserving tests b0 intensity <1.31e-30, including symmetric random dispersion controls. At weak A=.015, bright .00003943784, dark 4.0827e-34, total b charge fraction .0884891 vs .00093646. Weak prediction bright .0000419904; factor difference from finite backreaction measured rather than tuned. For delta=.005,.01,.02,.04,.08 the dark intensity at dt=.01 is 2.00072241e-7,7.92395870e-7,3.04607205e-6,1.03762891e-5,2.12196535e-5; first doubling ratio 3.96055, the last deviates from quadratic owing to finite detuning. Observed/weak prediction .96509..96745; max timestep-refinement relative intensity difference 2.11e-7. Weak phase controls: phase 0 intensity 3.94378426e-5; pi/2 1.97015543e-5; pi 6.72e-34; golden angle 2.39996323 intensity 5.17088165e-6 (not zero). Random phase median 3.21612217e-5 (range 1.68434227e-7..3.71637443e-5). Four symmetry-breaking random band controls give b0 intensities 2.91054e-7..2.03342e-5; four symmetry-preserving counterparts stay dark even at larger A. Maximum sampled relative full H drift 1.399335e-7, Q drift 1.30851e-12. All assertions passed locally; no CI execution or laboratory result claimed. Numerical dark residual is floating-point roundoff, not the analytic bound.
+
+Executed code:
+~~~python
+import numpy as np
+rng=np.random.default_rng(20261202)
+N=24; r=3; g=.3; T=24.; q=2*np.pi*np.fft.fftfreq(N); x=2-2*np.cos(q); ex=x[:,None];ey=x[None,:]; e=x[r]; nu=2*e
+modes=[(r,0),(0,r),(-r,0),(0,-r)]
+bright=np.ones(4,complex); dark=1j**np.arange(4)
+def run(A,phases,delta=0,p=1,dt=.02,random_band=None):
+    La=((1+delta)*ex+(1-delta)*ey)**p/e**(p-1);Lb=(ex+ey)/2+nu
+    if random_band is not None:La=La+random_band
+    aa=np.zeros((N,N),complex)
+    for v,ij in zip(phases,modes):aa[ij]=A*v
+    a=np.fft.ifft2(aa)*N*N;b=np.zeros_like(a)
+    def obs(a,b):
+        ca=np.fft.fft2(a)/(N*N);cb=np.fft.fft2(b)/(N*N)
+        H=np.sum(La*abs(ca)**2+Lb*abs(cb)**2)+2*g*np.mean((b.conj()*a*a).real)
+        Q=np.mean(abs(a)**2+2*abs(b)**2)
+        return H,Q,abs(cb[0,0])**2,2*np.sum(abs(cb)**2)
+    def f(a,b):return -2j*g*a.conj()*b,-1j*g*a*a
+    h0,Q0,*_=obs(a,b);ea=np.exp(-.5j*dt*La);eb=np.exp(-.5j*dt*Lb);dh=dQ=0.
+    def step_lin(a,b):return np.fft.ifft2(np.fft.fft2(a)*ea),np.fft.ifft2(np.fft.fft2(b)*eb)
+    for j in range(round(T/dt)):
+        a,b=step_lin(a,b);u,v=f(a,b);w,z=f(a+dt/2*u,b+dt/2*v);s,t=f(a+dt/2*w,b+dt/2*z);y,k=f(a+dt*s,b+dt*t)
+        a+=dt/6*(u+2*w+2*s+y);b+=dt/6*(v+2*z+2*t+k);a,b=step_lin(a,b)
+        if j%40==0 or j+1==round(T/dt):
+            h,Q,*_=obs(a,b);dh=max(dh,abs(h/h0-1));dQ=max(dQ,abs(Q/Q0-1))
+    h,Q,B,Btot=obs(a,b)
+    def I(d):return T*np.exp(-1j*d*T/2)*np.sinc(d*T/(2*np.pi))
+    pred=abs(2*g*A*A*(phases[0]*phases[2]*I(La[r,0]+La[-r,0]-nu)+phases[1]*phases[3]*I(La[0,r]+La[0,-r]-nu)))**2
+    assert dh<2e-5 and dQ<1e-8
+    return B,pred,Btot/Q0,dh,dQ
+rows=[]
+for A in [.06,.015]:
+    for p in [.5,1.,2.]:
+        for tag,ph in [('bright',bright),('dark',dark)]:
+            z=run(A,ph,p=p);rows.append(z);print('symmetric',A,p,tag,z)
+            if tag=='dark':assert z[0]<1e-24
+for delta in [.005,.01,.02,.04,.08]:
+    z=run(.015,dark,delta);zr=run(.015,dark,delta,dt=.01);rows.extend([z,zr]);print('broken',delta,z,zr,'relative weak',z[0]/z[1],'refine',abs(z[0]/zr[0]-1))
+for theta in [0, np.pi/2,np.pi,2*np.pi/((1+np.sqrt(5))/2)**2]:
+    ph=np.array([1,1,1,np.exp(1j*theta)]);z=run(.015,ph);rows.append(z);print('phase',theta,z)
+for j in range(16):
+    ph=np.exp(2j*np.pi*rng.random(4));z=run(.015,ph);rows.append(z)
+    if j==0:ran=[]
+    ran.append(z)
+print('random phase median',np.median(ran,axis=0),'range',np.min(ran,axis=0),np.max(ran,axis=0))
+for j in range(4):
+    f=rng.normal(size=(N,N));idx=(-np.arange(N))%N
+    rot=lambda a:a.T[idx,:]
+    f=(f+rot(f)+rot(rot(f))+rot(rot(rot(f))))/4;f=.05*(f-f[r,0]);z=run(.06,dark,random_band=f);rows.append(z);assert z[0]<1e-24
+    f2=.05*rng.normal(size=(N,N));z2=run(.015,dark,random_band=f2);rows.append(z2);print('random dispersion',j,z,z2)
+print('max H, Q drift',np.max(rows,axis=0)[-2:]);print('all assertions passed')
+~~~
+
+Conditional laboratory discriminator: a reciprocal square array of two nonlinear mode species with independently calibrated conversion coefficient, hopping anisotropy, charge accounting and detuning. Prepare four equal coherent incoming modes with the specified rotation phases; read the uniform converted mode and the total converted charge independently. Sweep small anisotropy and compare C4-preserving changes, randomized phase and golden-angle preparations. The exact dark constraint survives nonlinear depletion but not arbitrary symmetry breaking; the small-anisotropy coefficient depends on independently measured dispersion. Real material loss, phase preparation error, additional interaction terms and finite geometry would need independent calibration. This is a prepared symmetry selection and known nonlinear-optics/charge-conversion mechanism, not claimed as a new law.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the finite symmetry theorem and executed model; P1 OPEN. No substantial fundamental discovery, no notification. Manager handoff: independent internal U(1) charge in a spatially local two-dimensional conversion system can give exact phase-sensitive signed cancellation, but momentum and charge both compose additively, and no logarithmic or prime hierarchy emerges. Do not keep sweeping symmetric phases. Next distinct candidate if manager permits: test a geometry with a physically independently conserved non-additive group composition or topological fusion channel, and distinguish its actual selection from arithmetic factorization without inserting prime labels; coordinate with certification lane's non-Abelian gauge work before proceeding. Preserve prior evidence and schedule.
