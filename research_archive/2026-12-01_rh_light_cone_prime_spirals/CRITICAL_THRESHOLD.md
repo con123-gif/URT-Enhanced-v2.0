@@ -2644,3 +2644,163 @@ if __name__=='__main__':
 Save as pct18.py; run OPENBLAS_NUM_THREADS=1 python pct18.py. Independent audit pending. No protected files or other specialist notes edited.
 
 Manager handoff / RESUME HERE: P1 OPEN. Radial fixed-action material redistribution produces ordinary susceptibility, not an autonomously selected logarithmic density. Next distinct physical experiment: investigate whether coupled radial/angular mode occupations at fixed total action and independently conserved angular momentum can break radial symmetry and select a geometry; compare single-mode, zero-angular-momentum and generic elastic controls. Avoid claiming angular momentum quantization implies prime selection. If manager assigns a different lane-local experiment, follow that. Preserve all previous evidence.
+
+
+## PCT19 — 2026-12-02 — spontaneous angular deformation with conserved wave action and angular momentum
+
+P1 OPEN. P-M19 BOARD blob 8cca8650e457d0d9f615a705825dbad258a11c85 assigns coupled radial/angular occupations; PCT18 main blob 01dae0ee16386769fc19183df90b450b8c7ce054 establishes radial susceptibility. Root AGENTS, state/log heads, research and continuity protocols read. Prior PCT16–18: prescribed logarithmic travel time does not fix impedance cutoff; reciprocal travelling waves need not strain the material; single radial standing-wave loading gives ordinary susceptibility. Hypothesis here: independent angular symmetry breaking and exact action/angular-momentum conservation might select a universal threshold or stable geometry without arithmetic inputs. Separate physics-first mission, no Cathedral or proof-reconstruction tasks.
+
+### Physical model and exact results within the reduced model
+
+Circular membrane, uniform reference areal density and tension, clamped at radius R, uniform foundation restoring frequency b*c0/R where c0 is unloaded membrane speed. Time unit R/c0, energy unit E0 (e.g. pi R^2 K for independent material stiffness K), action unit E0 R/c0. All following variables dimensionless. Keep three real unloaded wave basis functions, radial ground U0=J0(a0 r)/abs(J1(a0)), first angular doublet Ux=R1 cos(theta), Uy=R1 sin(theta), R1=sqrt(2) J1(a1 r)/abs(J2(a1)), a0,a1 first positive zeros of J0,J1, r physical radius/R. Orthonormal under normalized disk area dnu. Frequencies o0,o1=sqrt(b^2+a_m^2); d=o1-o0>0. The radial density degree is frozen here, distinct from PCT18. Mass-conserving material density load is 1+F1(r)(q_x cos theta+q_y sin theta)+F2(r)(q_c cos 2theta+q_s sin 2theta). For the main case F1 proportional U0 R1, F2 proportional R1^2, normalized to unit disk mean square after angular factor. This maximizes corresponding overlaps, not a universal material choice; compare independent power and random radial profiles. Positivity requires small q, estimated by sup bounds; RWA only intended near carrier degeneracy and weak strain.
+
+Start from wave kinetic mass matrix M=I+delta M and fixed stiffness diag(o0^2,o1^2,o1^2). Expansion of canonical wave energy p^T M^-1 p/2 at small density perturbation, followed by averaging fast sum-frequency terms, gives interaction -sum_ij sqrt(o_i o_j) delta M_ij a_i* a_j/2. The projected dipole matrix element is c1=integral F1 U0 R1 cos^2 theta dnu, quadrupole diagonal c2=integral F2 R1^2 cos(2theta)cos^2 theta dnu. Signs can be absorbed in q; g1=sqrt(o0 o1)c1/2, g2=o1 c2/2. The slow material coordinates have independent positive harmonic restoring energies k1|q1|^2/2+k2|q2|^2/2 and inertias I1,I2. This is a finite, phenomenological RWA Hamiltonian, not a full wave-material microscopic theory. In a carrier rotating frame the exact model energy is
+
+ H=d(|ax|^2+|ay|^2)-2g1 q1 dot Re(a0* (ax,ay))
+   -g2[qc(|ax|^2-|ay|^2)+2qs Re(ax*ay)]
+   +sum_l (k_l |q_l|^2+|p_l|^2/I_l)/2.
+
+Canonical evolution i da/dtau=partial H/partial a*, qdot=p/I, pdot=-partial H/partial q conserves H. Global phase symmetry conserves J=|a0|^2+|ax|^2+|ay|^2. Spatial rotation acts by ordinary real rotation on (ax,ay), q1,p1 and double-angle rotation on q2,p2. Thus independently conserved angular momentum is
+ L=2 Im(ax* ay)+qx py-qy px+2(qc ps-qs pc).
+Physical L has units E0 R/c0. These invariants are exact for the effective Hamiltonian, not exact action conservation in a full non-averaged membrane. H bounded below on fixed J because positive material spring dominates linear coupling. Ordinary energy descent at fixed J,L would favor constrained minima, but no claim that conservative trajectories settle into them.
+
+At L=0 a global energy minimum can be realized with a0 and dipole vector real up to a common phase, p=0: for any prescribed wave dipole action J f, the dipole source norm squared <=4g1^2 J^2 f(1-f) and quadrupole source norm squared <=g2^2 J^2 f^2, both bounds saturated together by a real dipole, whose wave L is zero. Complete the square in q. With A=2g1^2/k1, B=g2^2/(2k2), the exact reduced energy relative to pure radial action is
+ E(f)=J(d-AJ)f+J^2(A-B)f^2, 0<=f<=1.
+For A>B, a continuous symmetry-breaking transition occurs at Jc=d/A, with f=clip((AJ-d)/(2J(A-B)),0,1). For B>A, energy is concave in f and the global minimum jumps from f=0 to f=1 at J=d/B, while radial local instability still begins at J=d/A. At A=B the energy is affine (degenerate at d/A). No-wave J=0 gives undeformed equilibrium. If both angular load channels are forbidden, radial minimum persists at all action in this truncated model. No angular quantization or prime labels inserted. Absolute orientation remains arbitrary; selection is a family, not an intrinsically preferred angle.
+
+Linearizing radial equilibrium in either angular direction gives xdot=d y, ydot=-d x+g1 sqrt(J) q, qdot=p/I1, pdot=-k1 q+2g1 sqrt(J) x. Thus squared normal frequencies are eigenvalues of [[d^2,-d g1 sqrt(J)],[-2g1 sqrt(J)/I1,k1/I1]]. Positive trace, determinant d^2 k1/I1-2d g1^2 J/I1; negative determinant exactly when J>Jc. For J<Jc the quadratic energy on the norm-constrained tangent is positive after quotienting global phase (the quadrupole sector is a positive harmonic oscillator). This proves local energetic stability within the effective model, not asymptotic attraction. Physical growth unit c0/R. Compare with independent exact finite-mass generalized eigenproblem K u=omega^2 M u, at fixed lowest-mode adiabatic action. With dipole load q and no quadrupole, determinant of radial/dipole block is (o0^2-lambda)(o1^2-lambda)-lambda^2 c1^2 q^2. Hence exact small-load curvature yields Jc_exact=k1(o1^2-o0^2)/(o0^3 c1^2), ratio to RWA Jc= o1(o1+o0)/(2o0^2). The two agree only close to degeneracy. This comparison omits higher radial/angular modes and does not establish threshold of full continuum material; higher modes may matter even when foundation is large. Physical falsifier: vary foundation, elastic moduli, or load overlap at independently calibrated wave action; monitor emergence of dipole material deformation and wave angular intensity, and independently monitor softening of the small oscillation. In the near-degenerate limit b large, fixed overlap/moduli, RWA Jc scales as b^-3; threshold is not universal.
+
+Nonzero conserved L: minimize H-O L at prescribed angular rotation rate O such that K1=k1-I1 O^2>0 and K2=k2-4I2 O^2>0. Eliminate p_l=I_l l O R90 q_l (l=1,2) and complete squares in q. At fixed f and wave angular action l_w=J f sin(t), 0<=t<=pi/2 for O>=0, optimize relative phase by choosing a0 real and dipole real and imaginary parts orthogonal with real norm squared J f(1+cos t)/2 (the maximum at fixed f,l_w by the determinant inequality). The quadrupole source norm is g2 J f cos t. The resulting reduced rotating-frame energy is
+ E_O(f,t)=J f(d-O sin t)-g1^2 J^2 f(1-f)(1+cos t)/K1-g2^2 J^2 f^2 cos^2 t/(2K2).
+Minimize quadratic in f exactly, then one-dimensional t numerically. A global minimizer of H-O L would also minimize H on its resulting fixed J,L leaf (not all leaves covered by this procedure). L=l_w+O(I1|q1|^2+4I2|q2|^2). For O<d the radial local boundary shifts to Jc(O)=K1(d-O^2/d)/(2g1^2) by completing square in dipole imaginary part. Actual finite rotating-frame minima below were numerical grid/refinement candidates, not interval-certified global minima. Mechanical inertia can carry most angular momentum; wave angular action alone is not the full conserved quantity.
+
+### Executed numerical certificate
+
+Local NumPy/SciPy, OPENBLAS_NUM_THREADS=1, final exit 0. Twenty analytic zero-L RWA minima compared to twenty 3-mode finite-mass minimizations (five starts each, density-positive rectangle restricted to aligned dipole/quadrupole), six overlap cases, eight elastic-control minimizations, twelve rotation-frame candidates, eight actual conservative trajectories and two overlap quadrature refinements. At b=0, Jc_RWA=.2157836994, Jc_exact=.4458171580, ratio 2.0660: uncontrolled RWA cannot be trusted. b=10 ratio 1.06267; b=20 Jc=.0007462669834, exact .0007585189654, ratio 1.01642; b=40 ratio 1.004154. At b=20 and J=1.2Jc, RWA f=.09651792649, q1=.006416572820, q2=.0007751338877, exact projected candidate q1=.005991308986, q2=.0006706068310. At b=40 the same relative action yields q1=.001633728347 vs .001605907066. Exact comparison is a finite-dimensional local optimization, not a bound on full PDE.
+
+For b=20 the alternative power profile shifts Jc to .002471944509; four independent random radial shapes give radial Jc=.002223432940,.05522059183,.01088640498,.001733315393 and two of them give discontinuous global RWA transitions. Soft quadrupole k2=.025 gives Jglobal=.0001365763452 vs Jlocal=.0007462669834, with f=0 at .9 Jglobal and f=1 at 1.1 Jglobal. Stiff quadrupole k2=4 gives continuous onset. At J=.7 Jc and O=.4d, rotating candidate f=.1779975339, L=.0004061792144, while O=0 yields f=L=0. At J=1.2 Jc and O=.2d, f=.1636228713, wave angular action .00004501651608, total L=.0002497560863. Rotation is not an independently selected universal geometry; the control parameter O changes the result.
+
+Dynamical checks in RWA: inertia scales chosen independently as sqrt(k1/I1)=.6d, sqrt(k2/I2)=1.5d (arbitrary controls, no claim of natural value); two seed orientations each at .8,1.2,1.5 Jc. First attempted growth fit from generic initial perturbations had a transient 2.8% discrepancy at 1.5Jc; corrected initialization to the growing eigenvector, not the model or tolerance. Final predicted growth at 1.2Jc .04962387246558; measured .04962386614241. At 1.5Jc predicted .07657334979125; measured .07657334452013. These fits measure linear growth before nonlinear saturation; generic nonzero-L trajectories only test conservation. Two elliptic initial conditions L=.00005373122281 and .0001791040760 preserve full L, not generally wave L alone. Largest absolute action, rotating-frame energy, total angular momentum deviations respectively 1.892e-15,1.504e-15,5.506e-15. Below threshold seeded perturbations did not grow beyond initial amplitude in sampled trajectories. No physical laboratory measurement, no zeta/prime comparison because no independently selected arithmetic frequencies emerged. Generic symmetry-breaking bifurcation; no priority claim, no RH-specific threshold or substantial fundamental discovery. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped model and executed finite simulation, independent audit pending.
+
+### Reproduction (local executed Python, pct19.py)
+
+~~~python
+import numpy as np
+from scipy.special import jn_zeros,jv,roots_legendre
+from scipy.optimize import minimize,minimize_scalar
+from scipy.integrate import solve_ivp
+from scipy.linalg import eigh,eigvals,eig
+
+def couplings(b=10,shape='matched',seed=0,n=128):
+    z,w=roots_legendre(n);r=(z+1)/2;w=w*r
+    a0=jn_zeros(0,1)[0];a1=jn_zeros(1,1)[0]
+    R0=jv(0,a0*r)/abs(jv(1,a0));R1=np.sqrt(2)*jv(1,a1*r)/abs(jv(2,a1))
+    P1=R0*R1;P2=R1**2
+    if shape=='power':F1=r;F2=r*r
+    elif shape=='random':
+        rng=np.random.default_rng(seed)
+        F1=r*(1-r)*sum(rng.normal()*np.cos(k*np.pi*r) for k in range(4));F2=r*r*(1-r)*sum(rng.normal()*np.cos(k*np.pi*r) for k in range(4))
+    else:F1=P1;F2=P2
+    F1=F1/np.sqrt(w@(F1**2)/2);F2=F2/np.sqrt(w@(F2**2)/2)
+    c1=abs(w@(F1*P1)/2);c2=abs(w@(F2*P2)/4)
+    assert abs(w@(R0**2)-1)<1e-12 and abs(w@(R1**2)/2-1)<1e-12
+    o0,o1=np.hypot(b,[a0,a1]);g1=.5*np.sqrt(o0*o1)*c1;g2=.5*o1*c2
+    return o0,o1,c1,c2,g1,g2,np.max(abs(F1)),np.max(abs(F2))
+
+def params(b=10,shape='matched',seed=0,k1=1,k2=1,n=128):
+    o0,o1,c1,c2,g1,g2,s1,s2=couplings(b,shape,seed,n);d=o1-o0
+    I1=k1/(.6*d)**2;I2=k2/(1.5*d)**2
+    return d,g1,g2,k1,k2,I1,I2,o0,o1,c1,c2,s1,s2
+
+def thresholds(P):
+    d,g1,g2,k1,k2,I1,I2,o0,o1,c1,c2,s1,s2=P
+    A=2*g1*g1/k1;B=g2*g2/(2*k2)
+    return A,B,d/A,d/max(A,B),k1*(o1*o1-o0*o0)/(o0**3*c1*c1)
+
+def exact_min(P,J):
+    d,g1,g2,k1,k2,I1,I2,o0,o1,c1,c2,s1,s2=P
+    K=np.diag([o0**2,o1**2,o1**2])
+    def energy(z):
+        q,t=z;M=np.array([[1,c1*q,0],[c1*q,1+c2*t,0],[0,0,1-c2*t]])
+        om=np.sqrt(eigh(K,M,eigvals_only=True)[0]);return .5*(k1*q*q+k2*t*t)+J*(om-o0)
+    lim=np.array([.48/s1,.48/s2]);sols=[]
+    for init in [[0,0],[.01,.001],[.1,.03],[0,.1],[.3,.3]]:
+        res=minimize(energy,np.minimum(init,lim*.9),method='L-BFGS-B',bounds=list(zip([0,0],lim)),options={'ftol':1e-15,'gtol':1e-10,'maxiter':500})
+        sols.append(res)
+    best=min(sols,key=lambda r:r.fun);return best.fun,*best.x,max(best.x/lim)
+
+def rotating(P,J,O):
+    d,g1,g2,k1,k2,I1,I2,*_=P;K1=k1-I1*O*O;K2=k2-4*I2*O*O
+    assert K1>0 and K2>0
+    def at(t):
+        c=np.cos(t);s=np.sin(t);A=g1*g1/K1*(1+c);B=g2*g2/(2*K2)*c*c
+        lin=J*(d-O*s)-J*J*A;quad=J*J*(A-B);cand=[0.,1.]
+        if quad>0:cand.append(np.clip(-lin/(2*quad),0,1))
+        f=min(cand,key=lambda f:lin*f+quad*f*f);return lin*f+quad*f*f,f
+    ts=np.linspace(0,np.pi/2,4097);es=np.array([at(t)[0] for t in ts]);i=es.argmin();t=ts[i]
+    if 0<i<len(ts)-1:t=minimize_scalar(lambda t:at(t)[0],bounds=(ts[i-1],ts[i+1]),method='bounded',options={'xatol':1e-13}).x
+    E,f=at(t);l=J*f*np.sin(t);q=2*g1*J*np.sqrt((1-f)*f*(1+np.cos(t))/2)/K1;v=g2*J*f*np.cos(t)/K2
+    L=l+O*(I1*q*q+4*I2*v*v)
+    return E,f,l,q,v,L,t
+
+def dynamics(P,J,seed=0,ell=0.):
+    d,g1,g2,k1,k2,I1,I2,*_=P
+    def mat(q):
+        x,y,c,s=q;return np.array([[0,-g1*x,-g1*y],[-g1*x,d-g2*c,-g2*s],[-g1*y,-g2*s,d+g2*c]])
+    def get(z):return z[:3]+1j*z[3:6],z[6:10],z[10:14]
+    k=np.array([k1,k1,k2,k2]);I=np.array([I1,I1,I2,I2])
+    def rhs(t,z):
+        a,q,p=get(z);a0,x,y=a;da=-1j*mat(q)@a
+        force=np.array([2*g1*np.real(a0.conjugate()*x),2*g1*np.real(a0.conjugate()*y),g2*(abs(x)**2-abs(y)**2),2*g2*np.real(x.conjugate()*y)])
+        return np.r_[da.real,da.imag,p/I,force-k*q]
+    def obs(z):
+        a,q,p=get(z);L=2*np.imag(a[1].conjugate()*a[2])+q[0]*p[1]-q[1]*p[0]+2*(q[2]*p[3]-q[3]*p[2]);E=np.real(a.conjugate()@mat(q)@a)+.5*np.sum(k*q*q+p*p/I)
+        return np.sum(abs(a)**2),E,L
+    M=np.array([[0,d,0,0],[-d,0,g1*np.sqrt(J),0],[0,0,0,1/I1],[2*g1*np.sqrt(J),0,-k1,0]])
+    growth=max(eigvals(M).real)
+    rng=np.random.default_rng(seed);theta=rng.uniform(0,2*np.pi);e=1e-6*np.sqrt(J) if ell==0 else np.sqrt(.1*J)
+    a=np.array([np.sqrt(J-e*e*(1+ell*ell)),e*(np.cos(theta)-1j*ell*np.sin(theta)),e*(np.sin(theta)+1j*ell*np.cos(theta))]);q=np.zeros(4);p=np.zeros(4)
+    if growth>1e-9 and ell==0:
+        ev,U=eig(M);v=U[:,np.argmax(ev.real)].real;v*=e/abs(v[0]+1j*v[1]);direction=np.array([np.cos(theta),np.sin(theta)])
+        a[1:]=(v[0]+1j*v[1])*direction;a[0]=np.sqrt(J-np.sum(abs(a[1:])**2));q[:2]=v[2]*direction;p[:2]=v[3]*direction
+    z=np.r_[a.real,a.imag,q,p]
+    tmax=(8/max(growth,1e-12)) if growth>1e-9 and ell==0 else 60/d
+    sol=solve_ivp(rhs,(0,tmax),z,method='DOP853',rtol=2e-10,atol=2e-12,t_eval=np.linspace(0,tmax,801),max_step=.15/d);assert sol.success
+    vals=np.array([obs(y) for y in sol.y.T]);err=np.max(abs(vals-vals[0]),axis=0)
+    amp=np.sqrt(np.sum(sol.y[1:3]**2+sol.y[4:6]**2,axis=0))
+    fit=(np.polyfit(sol.t[300:650],np.log(amp[300:650]),1)[0] if growth>1e-9 and ell==0 else None)
+    assert err[0]<1e-9 and err[1]<1e-9 and err[2]<1e-9
+    if fit is not None:assert abs(fit/growth-1)<.01,(growth,fit)
+    return growth,fit,err,amp.max()/amp[0],vals[0,2]
+
+if __name__=='__main__':
+    for b in [0,5,10,20,40]:
+        P=params(b);A,B,jc,gc,ex=thresholds(P);print('foundation',b,'gap,A,B,Jc,exactJc,ratio',P[0],A,B,jc,ex,ex/jc)
+        assert A>B
+        for frac in [.8,1.0,1.2,1.5]:
+            J=frac*jc;E,f,l,q,v,L,t=rotating(P,J,0);f0=np.clip((A*J-P[0])/(2*J*(A-B)),0,1)
+            assert abs(f-f0)<1e-8 and abs(L)<1e-10
+            em=exact_min(P,J);print('  action',frac,'f,q1,q2',f,q,v,'exact E,q1,q2,bound',em)
+    for shape in ['matched','power','random']:
+        for seed in range(4 if shape=='random' else 1):
+            P=params(20,shape,seed);print('shape',shape,seed,'g1,g2',P[1:3],'thresholds',thresholds(P))
+    for k2 in [.025,.1,1,4]:
+        P=params(20,k2=k2);A,B,jc,gc,ex=thresholds(P);print('elastic',k2,'A,B,Jc,global',A,B,jc,gc)
+        for frac in [.9,1.1]:
+            E,f,*_=rotating(P,frac*gc,0);print('   ',frac,E,f)
+            if B>A:assert abs(f-(1 if frac>1 else 0))<1e-10
+    P=params(20);d=P[0];jc=thresholds(P)[2]
+    for frac in [.7,.95,1.2,1.5]:
+        for o in [0,.2,.4]:
+            O=o*d;J=frac*jc;out=rotating(P,J,O);print('rot',frac,o,*out)
+            if O>0 and out[1]>1e-7:assert out[5]>0
+    for frac in [.8,1.2,1.5]:
+        for seed in [1,2]:print('dyn',frac,seed,dynamics(P,frac*jc,seed))
+    for ell in [.3,1]:print('dyn angular',ell,dynamics(P,1.2*jc,1,ell))
+    for n in [64,256]:assert np.allclose(params(20,n=n),P,rtol=1e-3,atol=1e-10)
+    print('all assertions succeeded')
+~~~
+
+Save as pct19.py; OPENBLAS_NUM_THREADS=1 python pct19.py. Code formatting compressed relative to local executed script, same calculations and assertions. Numerical radial maxima are quadrature sample maxima, not rigorous global density bounds; representative near-degenerate solutions are well inside small-load regime. At b=0 RWA candidate strains may be large and physically invalid; retained as explicit negative control. In exact minimizer code only candidates evaluated; solver convergence/globality not independently certified. No changes to protected files, gates or other lanes.
+
+Manager handoff / RESUME HERE: P1 OPEN. Conventional angular mode–material symmetry breaking genuinely occurs with independent action and angular momentum; elastic/overlap/foundation controls shift both onset and transition order, and arbitrary orientation remains unselected. Retire this three-mode route as a universal arithmetic threshold generator. Next distinct lane experiment: investigate whether a freely generated scale hierarchy can emerge under *spatially local* positive energy and conserved material mass in a multi-radius wave medium, without programmed geometric scales, by testing a finite-wavelength instability and nonlinear saturation versus coarsening; compare no-wave, gradient stiffness and random constitutive controls. First check manager BOARD and avoid other specialists' mobile junction, scale propagation and gauge-clock lanes. No user notification; independent audit pending.
