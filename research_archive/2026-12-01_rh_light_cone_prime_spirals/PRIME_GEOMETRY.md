@@ -1902,3 +1902,127 @@ print('FD max err',err,'grid max',err2)
 ~~~
 
 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for signed leading moduli stiffness theorem, independent audit pending; RETIRED / SUPERSEDED for prime-selective local stability via convex detuning of coincident hyperbolic vortices. P1 remains OPEN. Manager handoff: audit Taubes normalization, moving-zero differentiation, tangent basis, integration by parts and near-critical limitation. This is a decisive restriction of one particular local model, but no new fundamental RH physics; ordinary attraction/repulsion known. No user notification pending manager significance audit. RESUME HERE: retire this convex radial selection route rather than sweep more powers. If manager approves, investigate a different independent observable: kinetic moduli metric or nonlocal field-mediated splitting with independently derived causal mediator; avoid other lanes' existing multichannel scattering models. No schedules changed.
+
+
+## P-G17 — 2026-12-02 UTC — gauge-projected radial inertia of separated hyperbolic vortices
+
+P1 OPEN. Manager P-M17 assigns kinetic metric of separated vortices, not more convex splitting stiffness. Preflight read root AGENTS 8db0201d, continuity 61459cfd, leading RESEARCH_STATE 81eb3257, BOARD eb517b14, own PRIME_GEOMETRY 699a415e (P-G16); dedicated AGENTS absent. Previous conversation summary and exact prior repo equations available; full historical transcripts and unrelated old Cathedral queues not re-read for this separate lane. Prior P-G15/P-G16 established nonunique compositions and absence of prime-selective local stability under convex detuning. Literature check: Krusch and Speight, "Exact moduli space metrics for hyperbolic vortex polygons" (2010), https://doi.org/10.1063/1.3277189 and https://arxiv.org/abs/0906.2007; polygon moduli metrics and geodesic dynamics are already known. Our weighted kinetic probe is not a claim of discovery of those metrics or a verified match to the standard Lorentz-normalized metric. No prime data, zeta amplitudes, golden constants or fit.
+
+### Exact variational discriminator
+
+Take curvature -1/ell², spatial disk coordinate z=r exp(i theta), metric dA/ell²=4 dx dy/(1-r²)²=Omega dx dy. Use the degree k holomorphic map F=z(z^(k-1)-a)/(1-a z^(k-1)), 0<a<1, N=k-1 vortices on a regular polygon. This is the same nontrivial family as P-G15, now with actual gauge-projected field velocity instead of a potential or static field observable. Smooth gauge phi=C F', C=(1-r²)/(1-|F|²), A=(partial_y log C,-partial_x log C) with D=partial-iA. Its critical points satisfy a y²-[k-(k-2)a²] y+a=0 with y=r_c^(k-1); the inside root is r_c. For specified separation coordinate rho=2 atanh(r_c), the positive solution is a=2 k y/[1+y²+sqrt((1+y²)²+4k(k-2)y²)]. Its derivative is da/d rho=[k-(k-2)a²-2ya]/[2(k-2)ya+1+y²] times (k-1)r_c^(k-2)(1-r_c²)/2. No prime classification enters.
+
+Specify time-independent positive scalar and gauge kinetic weights c_phi(r), c_A(r), dimensionless; energy unit E0, time unit ell/c0 with arbitrary independent reference speed c0. Keep original BPS static energy fixed. This defines a gauge-invariant conservative field model (inertial controls need not retain Lorentz invariance). Gauss constraint follows by varying the temporal gauge component, rather than setting it to zero in the moving static ansatz. For tangent derivative delta=d/d rho, the reduced kinetic energy to quadratic order in velocity is (E0/2) G(rho)(d rho/d tau)², tau=c0 t/ell, with
+
+G = inf_alpha int [c_A |delta A-grad alpha|² + c_phi Omega |delta phi-i alpha phi|²] dxdy.
+
+The minimizer obeys [-div(c_A grad)+c_phi Omega |phi|²]alpha = c_phi Omega Im(conj(phi) delta phi)-div(c_A delta A). For truncated disk r<R use alpha=Im(conj(phi)delta phi)/|phi|² at r=R (no boundary zero here) to remove phase tangent there; this is a numerical cutoff convention, not a demonstration of full-plane Gauss projection or a physical moving-boundary experiment. On a finite disk it is coercive for bounded positive coefficients, so the unique minimizer gives the discrete kinetic metric in the continuum limit if the discretization converges. Gauge invariance under delta A -> delta A+grad beta, delta phi -> delta phi+i beta phi, alpha -> alpha+beta, with consistent boundary, holds exactly. This projects out pure gauge velocities; omitting alpha would measure a gauge-dependent quantity.
+
+At any point where phi is nonzero, |delta phi-i alpha phi|²=(delta |phi|)²+|phi|²(alpha-Im(conj(phi)delta phi)/|phi|²)². Therefore G>=L:=int c_phi Omega (delta |phi|)² dxdy. For any genuine polygon-radius change at nonzero separated radius L>0 since a moving simple zero changes the gauge-invariant field amplitude in an open neighborhood. The lower bound alone proves nonzero inertia independent of primality. Doubling scalar inertia at fixed gauge inertia gives the exact comparison
+
+G(c_A,c_phi)+L <= G(c_A,2c_phi) <= 2 G(c_A,c_phi).
+
+The lower bound follows before minimization for every alpha; the upper bound follows by bounding both positive terms by twice their old values. Thus collective kinetic response is tunable by independently specified local inertia, not fixed by the multiplicative degree. Physical radial generalized inertia is E0/c0² times G for coordinate ell rho. Full-plane model with fixed positive coefficients and no time dependence conserves energy and flux; finite-disk calculations here are static tangent probes, not time evolution. On a BPS moduli family the potential is constant, so the linearized collective-coordinate equation at rest is G(rho0) delta rho_ddot=0, not an oscillator with a nonzero fundamental frequency. At finite slow radial velocity in the one-coordinate constrained approximation, G rho_dot² is conserved and rho_ddot=-G' rho_dot²/(2G). This predicts travel-time dependence on prepared kinetic energy rather than a universal frequency. It says nothing about excited transverse shape modes, radiation, off-family motion, material damping, or independently generated non-BPS interactions. No claim of unique arithmetic configurations.
+
+### Executed kinetic probe
+
+Python local container, OPENBLAS_NUM_THREADS=1 python /tmp/pg17.py, exit 0. Four inertia controls: unit weights; double scalar; reciprocal positive quadratic radial weights (1+r²,1/(1+r²)); seeded smooth positive random Fourier profiles. For k=3..10, r_c=.35,.60, R=.96, use 32x128 and 64x256 polar grids; 128 sparse Gauss solves plus 6 boundary cutoff checks (R=.92,.96,.98; k=4 at both separations; includes two repeated baseline calculations). Spatial gauge gradients sampled on radial and azimuthal edges; periodic azimuth; cell-centered scalar mass; outer half-cell boundary. The radial center has no edge flux. This is a discrete quadratic minimization, not a full nonlinear time simulation. Scalar tangent and spatial curl tangent also checked by independent finite differences at 32 point cases (4 degrees, two radii, four points). Max absolute tangent discrepancy 7.30517e-6, max relative grid change of G .004291, max fine-grid linear residual 8.73e-16. All G>=L, minimum G/L 1.63088. Independently postprocessed all 16 fine-grid doubling comparisons: (Gdouble-G)/L in [1.40847,1.99938], Gdouble/G in [1.33712,1.77258]; exact inequality above satisfied. Random coefficients in reproduction. For baseline k=4, increasing cutoff R=.92,.96,.98 gave G=4.395676,4.347992,4.337441 at .35; G=17.734720,17.464412,17.398789 at .60. Finite cutoff sensitivity is not a rigorous bound on missing infinite-domain energy.
+
+| k | N=k-1 | G at r_c=.35 | G at r_c=.60 |
+|---:|---:|---:|---:|
+|3|2|8.008277|13.478673|
+|4|3|4.347992|17.464412|
+|5|4|1.570829|18.179331|
+|6|5|.447662|15.884234|
+|7|6|.109771|11.981042|
+|8|7|.024261|8.030077|
+|9|8|.004967|4.918538|
+|10|9|.000959|2.816240|
+
+No inference about prime dependence from these finite values. These are collective radial inertias, not individual vortex masses: as degree increases at fixed polygon radius the cores overlap and the coordinate becomes very soft. The change with inertia controls is expected from the variational inequality. Physical test: prepare equal-winding separated polygon configurations near BPS, calibrate scalar and gauge inertial response separately without changing static energy, probe radial slow velocity and kinetic energy (subtract static energy); measure inertia variation and velocity-dependent crossing time instead of assuming a resonance. Finite surfaces, pinning, radiation, physical calibration, moduli approximation and cutoff uncertainty matter. An exact continuum standard-metric comparison is not claimed. Related existing literature above precludes a novelty claim for polygon geodesics. No substantial fundamental discovery or decisive broader falsification.
+
+### Executed reproduction (unused constant accumulation removed; same numerical arithmetic)
+
+~~~python
+import numpy as np
+from scipy.sparse import coo_matrix, diags
+from scipy.sparse.linalg import spsolve
+from math import pi
+rng=np.random.default_rng(20261202)
+random_coeff=rng.uniform(-.15,.15,(2,4))
+def fields(r,t,k,a):
+ z=r*np.exp(1j*t);m=k-1;v=z**m;D=1-a*v
+ F=z*(v-a)/D;Fp=(v-a)/D+m*v*(1-a*a)/D**2
+ Fa=z*(v*v-1)/D**2;Fpa=(v*v-1)/D**2+2*m*v*(v-a)/D**3
+ d=1-abs(F)**2;C=(1-r*r)/d;f=2*np.real(F.conj()*Fa)/d
+ fz=(Fa.conj()*Fp+F.conj()*Fpa)/d+F.conj()*Fp*f/d
+ ar=2*np.real(1j*np.exp(1j*t)*fz);at=-2*np.real(np.exp(1j*t)*fz)
+ return C*Fp,C*(Fpa+f*Fp),ar,at
+def param(k,r):
+ m=k-1;y=r**m;b=1+y*y;a=2*k*y/(b+np.sqrt(b*b+4*k*(k-2)*y*y))
+ da=(k-(k-2)*a*a-2*y*a)/(2*(k-2)*y*a+b)*m*r**(m-1)*(1-r*r)/2
+ return a,da
+def calc(k,rc,R,n,profile):
+ M=4*n;dr=R/n;dt=2*pi/M
+ rr=(np.arange(n)+.5)*dr;tt=np.arange(M)*dt;r=rr[:,None];t=tt[None,:];idx=np.arange(n*M).reshape(n,M)
+ a,da=param(k,rc);P,dP,_,_=fields(r,t,k,a);dP*=da
+ Pb,dPb,_,_=fields(R,t,k,a);ab=np.imag(Pb.conj()*dPb*da)/abs(Pb)**2
+ def coeff(r):
+  if profile==0:return 1+0*r,1+0*r
+  if profile==1:return 1+0*r,2+0*r
+  if profile==2:return 1+r*r,1/(1+r*r)
+  return tuple(np.exp(sum(c*np.cos((j+1)*pi*r) for j,c in enumerate(row))) for row in random_coeff)
+ ga,gs=coeff(r);w=(4/(1-r*r)**2*r*dr*dt*gs)*np.ones((1,M))
+ mass=(w*abs(P)**2).ravel();rhs=(w*np.imag(P.conj()*dP)).ravel()
+ i=[];j=[];v=[];g_rhs=np.zeros(n*M)
+ def edges(src,dst,h,wt,target):
+  src=src.ravel();dst=dst.ravel();h=np.broadcast_to(h,idx.shape if len(src)==n*M else (n-1,M)).ravel();wt=np.broadcast_to(wt, h.shape if np.ndim(wt)==1 else ((n,M) if len(src)==n*M else (n-1,M))).ravel();target=target.ravel()
+  W=wt/h**2;Q=wt*target/h
+  i.extend([src,dst,src,dst]);j.extend([src,dst,dst,src]);v.extend([W,W,-W,-W]);np.add.at(g_rhs,src,-Q);np.add.at(g_rhs,dst,Q)
+ ra=np.arange(1,n)[:,None]*dr;gra,_=coeff(ra);_,_,ar,_=fields(ra,t,k,a)
+ edges(idx[:-1],idx[1:],dr,gra*ra*dr*dt,ar*da)
+ _,_,_,at=fields(r,t+dt/2,k,a)
+ edges(idx,np.roll(idx,-1,axis=1),r*dt,ga*r*dr*dt,at*da)
+ gb,_=coeff(R);_,_,arb,_=fields(R-dr/4,t,k,a);h=dr/2;wb=gb*(R-dr/4)*h*dt
+ bs=idx[-1];target=(ab/h-arb*da).ravel();W=np.full(M,wb/h**2);i.append(bs);j.append(bs);v.append(W);g_rhs[bs]+=wb*target/h
+ A=coo_matrix((np.concatenate(v),(np.concatenate(i),np.concatenate(j))),shape=(n*M,n*M)).tocsr()+diags(mass)
+ b=rhs+g_rhs;alpha=spsolve(A,b).reshape(n,M)
+ er=np.sum(gra*ra*dr*dt*((alpha[1:]-alpha[:-1])/dr-ar*da)**2)
+ et=np.sum(ga*r*dr*dt*((np.roll(alpha,-1,axis=1)-alpha)/(r*dt)-at*da)**2)
+ eb=wb*np.sum(((ab.ravel()-alpha[-1])/h-arb.ravel()*da)**2)
+ es=np.sum(w*abs(dP-1j*alpha*P)**2)
+ low=np.sum(w*(np.real(P.conj()*dP)**2/np.maximum(abs(P)**2,1e-300)))
+ G=er+et+eb+es;res=np.linalg.norm(A@alpha.ravel()-b)/np.linalg.norm(b)
+ assert G>=low-1e-10 and res<1e-8 and np.isfinite(G)
+ return G,low,res,es,er+et+eb
+if __name__=='__main__':
+ err=0.
+ for k in [3,4,7,10]:
+  for rc in [.35,.60]:
+   a,da=param(k,rc);r=np.array([.1,.3,.7,.9]);t=np.array([.2,.4,.8,1.1]);h=1e-6
+   P,dP,ar,at=fields(r,t,k,a)
+   dp=(fields(r,t,k,a+h)[0]-fields(r,t,k,a-h)[0])/(2*h)
+   def f(r,t):
+    z=r*np.exp(1j*t);v=z**(k-1)
+    def lc(a):
+     F=z*(v-a)/(1-a*v);return np.log((1-r*r)/(1-abs(F)**2))
+    return (lc(a+h)-lc(a-h))/(2*h)
+   arn=(f(r,t+1e-4)-f(r,t-1e-4))/(2e-4*r)
+   atn=-(f(r+1e-4,t)-f(r-1e-4,t))/(2e-4)
+   err=max(err,np.max(abs(dp-dP)),np.max(abs(ar-arn)),np.max(abs(at-atn)))
+   assert err<.0001,err
+ print('tangent FD max',err,'random coeff',random_coeff.tolist(),flush=True)
+ for k in [3,4,5,6,7,8,9,10]:
+  for rc in [.35,.60]:
+   fine=[]
+   for p in range(4):
+    x=calc(k,rc,.96,32,p);y=calc(k,rc,.96,64,p);fine.append(y)
+    print(k,rc,p,*[float(u) for u in y], 'relgrid',abs(x[0]/y[0]-1),flush=True)
+   G,L=fine[0][:2];G2=fine[1][0]
+   assert G+L<=G2+1e-10 and G2<=2*G+1e-10
+ for rc in [.35,.6]:
+  for R in [.92,.96,.98]:
+   x=calc(4,rc,R,64,0); print('boundary',rc,R,x,flush=True)
+~~~
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact variational inequality and local finite-discrete receipt; independent audit pending. RETIRED / SUPERSEDED for a universal arithmetic clock based solely on unexcited BPS radial moduli inertia. P1 OPEN. Manager handoff: audit smooth gauge, temporal constraint, positive weights, degree vs flux, boundary and energy scope. No user notification: known polygon moduli physics, negative control on a scoped mechanism. RESUME HERE: do not repeat static tangent sweeps; if independently justified and manager agrees, examine localized excited shape-mode backreaction on relative motion versus inertial control (existing literature explicitly shows such modes can vary with moduli, https://doi.org/10.1103/PhysRevD.111.105021). Need independent dynamical excitation and measurable selection, not a prime-conditioned mode. No old gate, queue, workflow or schedule edits.
