@@ -1809,3 +1809,144 @@ sector and derive whether the Pareto burst law survives finite wavelength,
 positive energy transport and weak damping.  Do not compare with zeta modes
 unless an independently generated discrete spectral observable first
 appears.
+
+## L19. Negative curvature makes the logarithmic cusp clock spatially unstable
+
+L18 established the homogeneous cusp-clock burst law.  The required next
+test was whether that law survives finite wavelength in the full local field
+theory.  Its exponential cusp has a covariant long-wave instability whose
+rate is fixed by the same curvature and background speed that fix the
+logarithmic waiting coefficient.
+
+### Exact Jacobi spectrum of the wave map
+
+Let \(X_0(t)\) be a homogeneous target-space geodesic of speed
+\(|\dot X_0|=a\).  Linearizing the wave-map equation from (L86) gives the
+covariant Jacobi wave equation
+\[
+D_t^2\eta-D_x^2\eta+R(\eta,\dot X_0)\dot X_0=0.
+\tag{L94}
+\]
+For a normal perturbation on a two-dimensional target of Gaussian curvature
+\(K\), a Fourier mode \(\eta\propto e^{ikx-i\omega t}\) therefore obeys
+\[
+\boxed{\omega^2=k^2+Ka^2.}
+\tag{L95}
+\]
+Tangential perturbations obey the ordinary massless wave equation.  For the
+hyperbolic cusp \(F=e^{-\kappa\phi}\), \(K=-\kappa^2\), so
+\[
+\gamma(k)=\sqrt{\kappa^2a^2-k^2},
+\qquad |k|<\kappa a,
+\tag{L96}
+\]
+is an exact exponential growth rate.  Modes above the threshold oscillate.
+Flat targets have \(\omega^2=k^2\), while positive curvature adds a stable
+gap.  The instability does not contradict positive total energy: it is the
+geodesic divergence of a time-dependent background, with energy transferred
+between background and perturbation.
+
+On a periodic interval of length \(L\), every nonzero spatial mode is stable
+only when \(2\pi/L\ge\kappa a\).  An extended system necessarily admits an
+unstable band.  For the power throat \(F=(1+\phi)^{-q}\),
+\(K=-q(q+1)/(1+\phi)^2\); along the radial background \(\phi=at\), the
+zero-mode Jacobi solutions scale as \((1+at)^{q+1}\) and
+\((1+at)^{-q}\).  Thus a power throat changes exponential growth to
+algebraic growth, paralleling the waiting-time control in L18.
+
+### Direct nonlinear equations and executed controls
+
+For \(F=e^{-\phi}\), the full equations used in the nonlinear check are
+\[
+\begin{aligned}
+\phi_{tt}-\phi_{xx}&=-e^{-2\phi}(\theta_t^2-\theta_x^2),\\
+\theta_{tt}-\theta_{xx}&=2(\phi_t\theta_t-\phi_x\theta_x).
+\end{aligned}
+\tag{L97}
+\]
+The radial solution \(\phi=at,\theta=0\) is exact.  Its physical normal
+coordinate is \(\eta=e^{-\phi}\delta\theta\), and (L97) reduces at linear
+order to \(\eta_{tt}-\eta_{xx}-a^2\eta=0\), agreeing with (L95).
+
+The reproducible certificate is `log_time_cusp_spatial_stability.py`.  It was
+executed locally on 2 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_cusp_spatial_stability.py
+    exit 0
+
+It evolved the full nonlinear periodic system using 128 Fourier grid points,
+\(L=4\pi\), \(a=1\), initial physical normal amplitude \(10^{-6}\), and
+adaptive DOP853 integration through \(t=6\).  These dimensionless values
+normalize the test and were not fitted.
+
+The \(k=1/2\) hyperbolic mode grew at measured rate
+0.8660254452, against exact \(\sqrt{3}/2=0.8660254038\), a relative error
+\(4.79\times10^{-8}\).  Its physical amplitude increased from
+\(10^{-6}\) to \(1.8057610\times10^{-4}\).  The hyperbolic \(k=3/2\)
+control remained oscillatory at predicted frequency \(\sqrt{5}/2\); its
+maximum amplitude error was \(4.84\times10^{-13}\), or
+\(4.83\times10^{-7}\) relative to the initial perturbation.
+
+Flat-target controls at \(k=1/2,3/2\) remained ordinary waves at frequencies
+1/2 and 3/2.  Their maximum relative amplitude errors were
+\(1.40\times10^{-10}\) and \(6.61\times10^{-6}\).  Across all four nonlinear
+runs, maximum relative total-energy drift was
+\(1.68\times10^{-11}\); the largest shift-charge residual divided by
+\(L\delta\) was \(6.80\times10^{-14}\).  Positive-curvature, flat and
+negative-curvature Jacobi spectra were also evaluated directly from (L95).
+No damping or randomized forcing was added.
+
+### Consequence for the L18 Pareto tail
+
+For a rare homogeneous trajectory with \(|\alpha|\ll1\), L18 gives
+\[
+t_*\sim\frac1{\kappa a}\log\frac2{|\alpha|},
+\qquad R_{\max}\sim\frac a{|\alpha|}.
+\tag{L98}
+\]
+A long-wave spatial normal perturbation of initial size \(\delta\) grows to
+approximately \(\delta e^{\kappa a t_*}\sim2\delta/|\alpha|\) before the
+nominal burst.  Remaining in the homogeneous regime therefore requires
+\(|\alpha|\gg\delta\), giving the physical cutoff
+\[
+R_{\max}\ll \frac a\delta.
+\tag{L99}
+\]
+For a finite nonzero mode, replace \(\kappa a\) in the growth exponent by
+\(\gamma(k)\), producing a corresponding weaker power of \(1/\delta\).
+Thus the infinite Pareto tail is an ideal homogeneous/preparation limit; an
+extended field with finite spatial noise truncates it.
+
+The model makes a joint parameter-free consistency prediction after
+independently measuring \(a\) and \(\kappa\): the log-wait slope is
+\((\kappa a)^{-1}\), the instability cutoff is \(k_c=\kappa a\), and their
+product is one in the dimensionless unit-speed coordinates.  Restoring wave
+speed \(c\) gives \(c k_c\) times the log-wait slope equal to one.  This
+links two independently measurable observables without prime or zeta input.
+
+### Scope and physical status
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (spatial-stability
+falsification):** the homogeneous logarithmic cusp clock is not robust in an
+extended negative-curvature field.  Long wavelengths grow at the exact rate
+(L96), and finite spatial preparation cuts off the burst distribution.
+
+This does not invalidate the homogeneous geodesic theorem, the exact
+finite-energy burst law before its cutoff, or short systems with no nonzero
+mode below \(k_c\).  It also does not include damping, nonlinear saturation,
+quantization, a thermal measure, laboratory realization, or rigorous
+late-time control once perturbations become order one.  No discrete
+arithmetic spectrum, golden selection, zeta mode, critical-line law, or RH
+result follows.
+
+## Updated result and remaining obstruction
+
+**Result:** the same exponential cusp that creates logarithmic relational
+waiting necessarily creates a negative-curvature long-wave instability.
+This supplies a falsifiable spatial signature but removes the unbounded L18
+tail from any finitely prepared extended realization.
+
+**RESUME HERE:** determine nonlinear saturation and outgoing stress-energy
+after a long mode reaches order one, using energy-matched flat and
+positive-curvature controls.  Do not interpret the pre-saturation rate tail
+as a stationary critical law.
