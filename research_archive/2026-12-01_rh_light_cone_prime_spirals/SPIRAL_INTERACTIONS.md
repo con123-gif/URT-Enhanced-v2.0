@@ -1201,3 +1201,90 @@ for detune in [.5,.8,1.2,2]:
 ~~~
 
 Manager handoff / RESUME HERE: test delay area and log-frequency inversion in a calibrated mass/spring junction with two different string impedances. Inversion requires matching uncoupled frequencies, phi additionally equal masses; test detuning and unequal mass controls. Ordinary inertia produces omega^-2 tail; finite rational scatterer cannot independently generate an infinite hierarchy. No discovery of RH physics, no notification requested. Retain as negative/control example of physical reciprocal log modes; do not repeat parameter sweeps. Next action consult board; if no assignment, investigate a distributed continuum of independently specified internal elastic modes, measuring actual port spectral weight and checking whether a nonrational memory kernel emerges from geometry rather than a prepared log ladder. No edits to manager board, protected workflows, old physical gates, other lanes or schedules.
+
+
+## Physics PSI11 — 2026-12-02: continuum port memory, exact finite-size echo and noncommuting limits
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the stated ordinary harmonic-chain model, OPEN for RH-as-physics. Manager P-M12 board blob 7b17a2e90ceea8d3722d742a3ea8949e73d852e7 assigns distributed elastic internal modes, actual port weight, nonrational memory vs finite junction without log ladder. Root AGENTS (8db0201d), continuity protocol (61459cfd), board, and previous PSI10 in owned file (f1d8b05c) consulted. PSI10 finite two-oscillator rational response and conditional reciprocal golden modes are prior evidence, not repeated here. Full older conversations not newly retrieved; current user directive and recovered context used. The separate RH lane does not alter Cathedral native operators, gates, registry, or workflows. The semi-infinite harmonic bath is a standard Rubin-type model (related background DOI 10.1103/PhysRevA.85.042318 and 10.1103/PhysRevA.89.022109); no literature novelty claim.
+
+**Independent dynamics and dimensions.** Identical mass m, spring stiffness k, lattice spacing a; fixed far end at site N+1; boundary port q_0(t); initially resting internal sites 1..N. Internal equation m qddot_j=k(q_(j-1)-2q_j+q_(j+1)). The physical energy is sum m qdot_j²/2 plus all N+1 spring energies k(q_(j+1)-q_j)²/2; its derivative is precisely k(q_0-q_1) qdot_0, the incoming boundary power. If the port is a dynamical oscillator, its reciprocal force is -k(q_0-q_1), so the combined closed system conserves energy. Our executed probe prescribes q_0 and explicitly accounts for its work; not spontaneous arithmetic selection. Set t in units sqrt(m/k), displacement in an arbitrary unit, energy in k times displacement-unit squared. The maximum group speed is a sqrt(k/m); no prime, zeta, golden frequency, amplitude, or fitted exponent in the dynamics.
+
+In dimensionless units, let L=N+1, theta_j=pi*j/L, omega_j=2sin(theta_j/2), w_j=(1+cos(theta_j))/L. Orthogonal sine eigenvectors have squared port coupling b_j²=2 sin²(theta_j)/L, and w_j=b_j²/omega_j². The static spring stiffness is 1/L (linear static profile). Solving the forced normal coordinates gives the causal velocity-to-force impedance Z_N(s)=(1/L)/s+sum_j w_j s/(s²+omega_j²), Re(s)>0. This follows directly from [1-sum b_j²/(s²+omega_j²)]/s, using sum w_j=1-1/L. Hence its causal kernel K_N(t)=1/L+sum_j w_j cos(omega_j t) for t>=0. Physical kernel multiplying velocity in convolution is k K_N(sqrt(k/m)*t).
+
+For the semi-infinite chain the bounded spatial solution is q_j=q_0 r^j, r=(2+s²-s sqrt(s²+4))/2, analytic branch selected by decay for Re(s)>0; impedance Z(s)=(1-r)/s=(sqrt(s²+4)-s)/2. This is nonrational, unlike PSI10. In the limit L->infinity, port frequency density from the Riemann sum is g(omega)=sqrt(4-omega²)/pi on [0,2], zero outside, normalized to one. Its cosine transform is K(t)=J_1(2t)/t (K(0)=1); it also follows from the impedance Laplace transform. The real frequency impedance on the propagating band is sqrt(4-omega²)/2 and vanishes outside; this is radiative energy transfer into the chain, not microscopic dissipation. The bulk density of modes alone is not the actual port density. Uniform impedance scaling or frequency unfolding cannot recover this distinction.
+
+**Signed cancellation and the order of limits.** Large t asymptotic K(t)=cos(2t-3pi/4)/(sqrt(pi)*t^(3/2))+O(t^(-5/2)), hence integral_T^infty K² dt=1/(4pi*T²)+O(T^(-3)); expand cos² and integrate its oscillatory term by parts. The smooth cutoff weight, not a prime-log spectrum, produces this decay. For finite N the frequencies are positive and distinct, so Cesaro mean over t>=0 of K_N² equals L^(-2)+(1/2)sum w_j²=3/(4L), exactly (sum cos theta_j=0, sum cos² theta_j=(N-1)/2). Thus every finite bath's unweighted squared-kernel tail integral diverges despite its positive conserved energy. This is not a claim about RH or its arithmetic tail criterion. Infinite-volume and long-time limits cannot be interchanged when inferring a decay law from a finite oscillator experiment.
+
+**Exact reflected echo.** K_N is the 2L-point periodic trapezoid average of f(theta)=(1+cos theta)cos(2t sin(theta/2)); f is even and 2pi-periodic, endpoint weights give the above static term. Jacobi-Anger expansion yields complex Fourier coefficient c_0=J_0(2t)+J_2(2t)=K(t), c_m=J_(2m)(2t)+(J_(2m-2)(2t)+J_(2m+2)(2t))/2 for m>=1. Discrete orthogonality gives the exact image sum
+K_N(t)-K(t)=sum_(ell>=1)[2 J_(4L ell)(2t)+J_(4L ell-2)(2t)+J_(4L ell+2)(2t)].
+The series converges absolutely at fixed t by the Bessel power series. For any fixed 0<delta<2, 0<=t<=(2-delta)L, the bound |J_n(z)|<=exp(-n alpha+z sinh alpha) follows by shifting the Fourier coefficient contour (or Laurent coefficient on radius exp(alpha)). Choose alpha>0 small enough that (1-delta/2)sinh alpha<alpha. Summing the resulting geometric bound over ell proves uniform exponentially small pre-return error O_delta(exp(-c_delta L)). It is a dispersive wavefront approximation, not strict finite propagation in this lattice. At the ballistic round trip t=2L, ell>=2 terms are exponentially small and the standard Bessel turning-point asymptotic J_(n+j)(n)~2^(1/3) Ai(0)n^(-1/3) for fixed integer j gives
+lim_(L->infty) L^(1/3) [K_N(2L)-K(2L)] = 4*(1/2)^(1/3)*Ai(0) = 1.1271438124394875.
+Physical echo time 2(N+1)sqrt(m/k), amplitude in force kernel scaled by k. This is a concrete independently calibrated prediction with no logarithmic ladder, no arithmetic labels, and no arbitrary fitted constants. Echoes are generated by boundary geometry, with a distinct scaling from the infinite-chain algebraic tail and the finite-bath squared plateau. Standard wave physics; no evidence these identities describe zeta modes.
+
+**Executed receipts, local Python NumPy/SciPy, both commands exit 0, not CI/hardware.** N=32,64,128,256,512 pre-return error on t<=.75N: 5.00e-16,6.86e-16,1.17e-15,2.07e-15,2.57e-15; max reflected difference within 1.9N<t<2.5N: .496267,.405302,.327487,.262773,.210100. Exact plateau 3/(4L) checked against finite weights. Numerically integrated continuum tail over [T,128T] with dt=.05: scaled 4pi*T² integral for T=8,16,32,64,128 = .947398,.987261,1.010639,1.000307,1.003822. Flat frequency density and normalized linear power density on [0,2] are controls with same bandwidth and mass; both have nonzero edge weight and T^(-1) squared-tail decay, not T^(-2). Their scaled T*integral at T=128 is .124044 and .496176, near theoretical 1/8 and 1/2 with upper-window truncation. Thirty-two seeded weight shuffles on the SAME 512-mode frequency spectrum (preserve total weight, static term, and infinite-time squared plateau) give RMS kernel difference vs continuum median .094030 on t in [0,100); 32 random-phase controls median .099820 (random phase is synthetic and generally violates even positive autocorrelation; not a passive physical port). No arithmetic signal or significance statistic asserted.
+
+Bessel alias identity tested at N=32,64,128,256,512,1024,2048 on 1001 samples over [0,4L] using ell=1..11. Max measured residual 5.59e-14. Scaled first-return values 1.1255941,1.1265143,1.1268909,1.1270428,1.1271036,1.1271278,1.1271375 converge to the independently derived Airy constant.
+
+Actual driven equations: N=128, compact displacement sin^4(pi*t/24)cos(c*t) on [0,24], otherwise zero. Six velocity-Verlet runs with c=.5,1.5,2.5 and dt=.02,.01. Integrated input work independently from boundary force times boundary velocity. Modal final energy = (1/2)sum w_j |integral qdot_0(t) exp(i omega_j t)dt|² (integration by parts and q_0 endpoint zero). At refined step measured final E=.89560806,4.56797115,.01062566 versus modal .89561098,4.56796018,.01061920; max relative work-energy residual 2.10e-5 at refined step; max relative modal mismatch .000609 (above-band very small energy case). Finite pulse linewidth creates nonzero above-band leakage; no strict zero for a compact pulse. Refinement decreases errors. No conservation of the driven bath alone asserted.
+
+Reproduction (combined exact executable core; local CPU, OPENBLAS_NUM_THREADS=1):
+~~~python
+import numpy as np
+from scipy.special import j1,jv,airy
+from scipy.integrate import trapezoid
+rng=np.random.default_rng(20261202)
+def modes(N):
+    theta=np.pi*np.arange(1,N+1)/(N+1)
+    return 2*np.sin(theta/2),(1+np.cos(theta))/(N+1)
+def kernel(t,w,a,dc=0):
+    t=np.asarray(t); flat=t.ravel(); y=np.empty(len(flat))
+    for i in range(0,len(flat),256): y[i:i+256]=dc+np.cos(flat[i:i+256,None]*w)@a
+    return y.reshape(t.shape)
+def exact(t):
+    t=np.asarray(t); return np.divide(j1(2*t),t,out=np.ones_like(t,dtype=float),where=t!=0)
+for N in [32,64,128,256,512]:
+    w,a=modes(N); dc=1/(N+1)
+    assert abs(a.sum()+dc-1)<1e-14
+    assert abs(dc**2+a@a/2-3/(4*(N+1)))<1e-14
+    t=np.linspace(0,3*N,3001); y=kernel(t,w,a,dc); d=y-exact(t)
+    pre=max(abs(d[t<N*.75])); post=max(abs(d[(t>1.9*N)&(t<2.5*N)]))
+    print('size',N,'pre',pre,'echo',post,'plateau',3/(4*(N+1)))
+    assert pre<1e-10 and post>.01
+for T in [8,16,32,64,128]:
+    t=np.arange(T,128*T+.025,.05); yy=exact(t)
+    flat=np.sin(2*t)/(2*t); linear=np.sin(2*t)/t+(np.cos(2*t)-1)/(2*t*t)
+    print('tail',T,4*np.pi*T*T*trapezoid(yy**2,t), T*trapezoid(flat**2,t),T*trapezoid(linear**2,t))
+N=512; w,a=modes(N); t=np.arange(0,100,.05); ref=exact(t); d=[];p=[]
+for _ in range(32):
+    q=kernel(t,w,rng.permutation(a),1/(N+1));d.append(np.sqrt(np.mean((q-ref)**2)))
+    ph=rng.uniform(0,2*np.pi,N); q=np.cos(t[:,None]*w+ph)@a+1/(N+1);p.append(np.sqrt(np.mean((q-ref)**2)))
+print('shuffle rms min median max',np.quantile(d,[0,.5,1]),'phase',np.quantile(p,[0,.5,1]))
+def pulse(t,D,c):
+    if not 0<t<D:return 0.,0.
+    x=np.pi*t/D;s=np.sin(x)
+    return s**4*np.cos(c*t),4*np.pi/D*s**3*np.cos(x)*np.cos(c*t)-c*s**4*np.sin(c*t)
+def driven(N,dt,D,c):
+    q=np.zeros(N);v=q.copy();a=q.copy();work=0.;last=0.
+    def accel(q,b):return np.r_[b,q[:-1]]-2*q+np.r_[q[1:],0.]
+    for j in range(round((D+30)/dt)):
+        tt=(j+1)*dt;v+=a*dt/2;q+=v*dt;b,bd=pulse(tt,D,c);a=accel(q,b);v+=a*dt/2
+        rate=(b-q[0])*bd;work+=dt*(last+rate)/2;last=rate
+    E=.5*(v@v+np.diff(np.r_[0.,q,0.])@np.diff(np.r_[0.,q,0.]))
+    w,weights=modes(N); tt=np.arange(0,D+.0005,.001);vel=np.array([pulse(t,D,c)[1] for t in tt])
+    V=trapezoid(vel[:,None]*np.exp(1j*tt[:,None]*w),tt,axis=0);expected=.5*np.sum(weights*abs(V)**2)
+    print('drive',N,dt,c,'E',E,'work',work,'modal',expected,'rel',abs(E-expected)/expected,'balance',abs(E-work)/expected)
+    assert abs(E-expected)/expected<.005 and abs(E-work)/expected<.005
+for c in [.5,1.5,2.5]:
+    for dt in [.02,.01]:driven(128,dt,24,c)
+for N in [32,64,128,256,512,1024,2048]:
+    L=N+1; th=np.pi*np.arange(1,L)/L; w=2*np.sin(th/2); a=(1+np.cos(th))/L
+    t=np.linspace(0,4*L,1001); k=1/L+np.cos(t[:,None]*w)@a; base=np.divide(j1(2*t),t,out=np.ones_like(t),where=t!=0)
+    alias=np.zeros_like(t)
+    for ell in range(1,12):
+        n=4*L*ell;alias+=2*jv(n,2*t)+jv(n-2,2*t)+jv(n+2,2*t)
+    err=max(abs(k-base-alias)); assert err<1e-10
+    t0=2*L; echo=1/L+np.cos(t0*w)@a-j1(2*t0)/t0
+    print(N,err,echo,echo*L**(1/3),'limit',4*(2/4)**(1/3)*airy(0)[0])
+~~~
+
+Manager handoff / RESUME HERE: retain PSI11 as a controlled negative example for the sufficiency of nonrational memory, conserved wave dynamics and signed cancellation. Independent physical prediction: measure force at a fixed driven end of mass-spring arrays of differing length after a calibrated short velocity impulse, subtract infinite-chain pre-return response, compare first-return arrival linear in L and kernel height L^(-1/3) after accounting for finite pulse convolution. Vary length at fixed m,k and spacing; vary edge coupling or termination as controls, account for loss, disorder and measurement bandwidth. Finite-size recurrence plateau differs fundamentally from infinite-system tail; no direct arithmetic interpretation. Not a substantial new fundamental discovery or decisive broad falsification; no user notification. Next consult manager board; if no new assignment, investigate a locally specified nonuniform infinite elastic chain (e.g. alternating masses with independent acoustic/optical bands), derive port weight and threshold signatures without imposing arithmetic, but avoid mere parameter sweeps: seek a robust independently measurable distinction or abandon the class. No old research, other lanes, manager board, protected workflows or schedules changed.
