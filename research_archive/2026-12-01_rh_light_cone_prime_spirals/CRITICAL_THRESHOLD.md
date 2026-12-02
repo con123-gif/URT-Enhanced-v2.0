@@ -2354,3 +2354,96 @@ if __name__=='__main__':
 Run OPENBLAS_NUM_THREADS=1 python pct15.py; separately run each of (80 18 24 1 1), (96 24 32 1 1), (96 28 32 1 1), (120 30 40 1 1), (80 18 24 1 2), (96 24 32 1 2) with trailing branch 0 and 1.
 
 Manager handoff / RESUME HERE: P1 OPEN. Retire simple neutral GP checkerboard slow-line arithmetic candidate: quantitative parameter-free classical comparator accounts for both modes and opposite energy signs, plus generic instability in PCT14. Preserve all results; no further vortex size sweeps absent a distinct physical discriminator. Move critical-threshold lane to a genuinely different candidate: derive the fluctuation spectrum and energy flux of a scale-invariant radial wave medium with independently specified local conservation, test the finite-band onset of dissipation against non-scale-invariant and random impedance controls. Coordinate with manager to avoid overlap with URT conformal cone or scattering lanes; focus on local energy transport and stability, not geometric zeta scattering. Do not insert a critical exponent or claim arithmetic specificity from a generic threshold. Independent audit of PCT15 pending.
+
+
+## PCT16 — 2026-12-02 — radial conservative transport: material-dependent cutoff, not arithmetic threshold
+
+P1 OPEN. Manager P-M16 BOARD blob 2445f8e96324b9986f550cc2f02538c27bae54c6 assigns local conserved radial flux, not moving-cone or cusp scattering. PCT15 prior blob 1fed0d417b5b7baa0cce5c39d8f1a4639cf7ad6a retired the neutral checkerboard. Root AGENTS, state/log heads, protocol and continuity checked; unrelated Cathedral gates untouched. No new CI run or laboratory claim. Hypothesis: a static scale-free radial wave medium may intrinsically select a logarithmic transport threshold. Test changing constitutive laws with fixed optical travel time, then positive local dissipation and fixed-endpoint random impedance.
+
+### Independent derivation
+Consider a scalar elastic-wave surrogate with positive density rho(r), stiffness rho c², radial area A proportional to r^(d-1), and local viscous rate gamma>=0. Its equation is A rho u_tt = partial_r(A rho c² u_r) - gamma A rho u_t. Physical energy integral is (1/2) integral A rho (u_t²+c²u_r²) dr; outward flux is -A rho c² u_t u_r. Define optical coordinate x=integral dr/c, with units of time, and q=A rho c (positive). Exact transformed equation q u_tt=(q u_x)_x-gamma q u_t. Local energy e=q(u_t²+u_x²)/2, F=-q u_t u_x obey partial_t e+partial_x F=-gamma q u_t². Thus passive damping always dissipates energy independent of the frequency cutoff. With v=sqrt(q)u, v_tt=v_xx-V v-gamma v_t, V=(sqrt(q))''/sqrt(q). The underlying Dirichlet operator is nonnegative by the original positive stiffness form, even when V is locally negative. No RH or spectral data used.
+
+Take c=c0(r/r0)^a, rho=rho0(r/r0)^b and use dimensionless x and time in units r0/c0, r in units r0. For a=1, r=exp(x) and q/q0=exp((d+b)x). Then V=(d+b)²/4 and exact bulk dispersion omega²=k²+(d+b)²/4. Angular cutoff in physical units is |d+b|c0/(2r0), not a universal half. A lossless propagating traveling wave has u amplitude proportional to r^(-(d+b)/2) because flux is omega*k*|v|²/2. In particular the geometric half factor in one dimension at constant density is simply square-root impedance normalization. A matched material control b=-d removes BOTH amplitude exponent and cutoff without changing the log optical coordinate or positive energy. The fixed-end normal modes are sqrt((n*pi/L)²+V), asymptotically evenly spaced, NOT logarithmically spaced. For a finite classical canonical ensemble with fixed ends and mass-normalized modes, equipartition gives variance k_B T/omega_n²; no arithmetic weights. This is an analytic equilibrium prediction, not a simulated heat bath. With gamma>0 and real drive omega>0, the bulk spatial attenuation is Im sqrt(omega²+i gamma omega-V), positive for every omega. Frequency cutoff is distinct from dissipative onset and temporal stability.
+
+For a!=1, r=[1+(1-a)x]^(1/(1-a)), q/q0=r^(d-1+b+a). V(x)=m(m-2(1-a))/(4[1+(1-a)x]²), m=d-1+b+a. For a<1 this tends to zero at large x, so no positive asymptotic uniform bulk cutoff; for a>1 optical distance to infinity is finite and boundary behavior matters. Thus changing the independent local material law changes the result without choosing any exponent to match zeta. Conventional exponential horn cutoff is a known analogue (https://ecs.syr.edu/faculty/zigunov/teaching/MAE600_Acoustics/Horns.html ; https://www.grc.com/acoustics/An-Introduction-to-Horn-Theory.pdf); not a novelty claim. Scalar model is not claimed to be full inhomogeneous vector elasticity or fluid acoustics.
+
+### Executed local experiment
+Finite-volume positive spring/mass chain in optical x: stiffness q_face/h, node mass q_node*h, last half-cell, prescribe complex amplitude 1 at x=0, terminate with passive dashpot q(L). Harmonic convention exp(-i omega t). Input mean power = omega*k0*Im(u1)/2; load power = omega² q(L)|uN|²/2; distributed loss = gamma omega² sum M|u|²/2. Left drive node excluded from dynamical system; no unaccounted input mass loss. Check exact discrete energy balance, not just amplitude. Normalize output by reference q0 omega²/2 (NOT incident power; ratio can exceed 1 with fixed displacement driving). Closed cavity separately fixes both endpoints, giving positive generalized eigenvalues.
+
+Executed 372 driven solves (180 scale-free, 45 power-law, 120 randomized, 27 refinements), 33 closed-cavity eigensolves (12 scale-free at two meshes, 9 power-law, 12 random). All assertions succeeded in local Python NumPy/SciPy, command exit 0. Maximum relative mean-power balance residual 3.4996e-12. At L=16, h=.02, first closed-cavity frequencies for (d,b)=(1,0),(2,0),(3,0),(2,-2),(1,.6),(1,-.4) respectively .53717332,1.01911061,1.51285222,.19634941,.82375163,.35854339. Across six families first 12 eigenvalues at h=.02 agree with independent closed formula within 9.26e-5 relative. The lossless attenuation extracted from L=8 vs 16 (minus log power ratio /16) for d=1,b=0,omega=.2 is .458414 vs .458258 predicted; d=2,b=0,omega=.4 .916521 vs .916515; d=3,b=0,omega=.7 1.326675 vs 1.326650. Finite termination ripples above cutoff mean two-length slopes are not reliable estimates there. At d=1,b=0,omega=.4,gamma=.08, L16 normalized output 9.20311e-5, fraction lost .999294. At same omega with b=-2,d=2, lossless output .99999978, damping .08 output .28472476, fraction lost .718645. Hence log optical time alone supplies no threshold and loss is not uniquely tied to a band edge.
+
+Power-law c controls at matched optical L=16 (physical radial spans differ): a=0,d=1/2/3 first closed frequencies .19634941/.18297302/.19634986; a=.7 first .20115680/.28871389/.39253561; a=1.03 first .68688781/1.22049525/1.74488460. Twelve smooth random log-impedance perturbations at d=1,a=1, amplitude .8, seeds 0..11, same endpoint q as baseline and same c, first closed frequency ranges .38567004 to .53428256; all below the clean first frequency, some below clean bulk cutoff .5. At omega=.7, gamma=0 normalized load power ranges .00085616 to 6.68543032 (driving source supplies more power at resonance). Fixed endpoint contrast does not fix spectral behavior. Refinements h=.04,.02,.01 for three materials and three frequencies with damping all met .003 final fractional output change criterion. This is finite-resolution evidence, not a stochastic asymptotic theorem or a measured physical spectrum.
+
+Physical discriminator: vary density gradient independently of measured radial wave speed c proportional r. With b=-d, the lossless impedance-matched scalar radial medium has no cutoff; with b=0, angular cutoff changes with dimension. For a local resistive medium measure attenuation even well above the cutoff. This falsifies the proposed universal log-coordinate-only critical threshold within the stated constitutive class by an exact positive-energy counterexample; it does not exclude other microscopic constraints that might select a particular constitutive law. No arithmetic-specific physics, prime statistics or new fundamental law established. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped derivation and simulation; retire the bare radial cutoff as arithmetic candidate. No notification.
+
+### Reproduction (executed code, local Python)
+~~~python
+import numpy as np
+from scipy.linalg import solve_banded,eigh_tridiagonal
+def logq(x,d=1,b=0,a=1,dis=0,seed=0):
+    lr=x if a==1 else np.log1p((1-a)*x)/(1-a)
+    v=(d-1+b+a)*lr
+    if dis:
+        rng=np.random.default_rng(seed)
+        for k in range(1,9):
+            v+=dis*rng.normal()*np.sin(k*np.pi*x/16)/np.sqrt(8)
+    return v
+def mesh(L,h,pars):
+    n=round(L/h);h=L/n;x=np.linspace(0,L,n+1)
+    q=np.exp(logq(x,**pars));k=np.exp(logq(x[:-1]+h/2,**pars))/h
+    m=q[1:]*h;m[-1]*=.5
+    return q,k,m
+def drive(L,h,w,gamma,pars):
+    q,k,m=mesh(L,h,pars);n=len(m)
+    diag=np.r_[k[:-1]+k[1:],k[-1]]/m-w*w-1j*gamma*w
+    diag[-1]-=1j*w*q[-1]/m[-1]
+    off=-k[1:]/np.sqrt(m[:-1]*m[1:])
+    ab=np.zeros((3,n),complex);ab[1]=diag;ab[0,1:]=off;ab[2,:-1]=off
+    rhs=np.zeros(n,complex);rhs[0]=k[0]/np.sqrt(m[0])
+    z=solve_banded((1,1),ab,rhs);u=z/np.sqrt(m)
+    pin=.5*w*k[0]*u[0].imag
+    pout=.5*w*w*q[-1]*abs(u[-1])**2
+    loss=.5*gamma*w*w*np.vdot(z,z).real
+    err=abs(pin-pout-loss)/max(pin,pout+loss,1e-280)
+    assert err<1e-7 and pin>0 and pout>0
+    return pout/(.5*w*w*q[0]),loss/pin,err
+def spectrum(L,h,pars,nm=12):
+    q,k,m=mesh(L,h,pars);m=m[:-1]
+    diag=(k[:-1]+k[1:])/m;off=-k[1:-1]/np.sqrt(m[:-1]*m[1:])
+    e=eigh_tridiagonal(diag,off,select='i',select_range=(0,nm-1),eigvals_only=True)
+    assert min(e)>0
+    return np.sqrt(e)
+if __name__=='__main__':
+    err=[];n=0
+    for d,b in [(1,0),(2,0),(3,0),(2,-2),(1,.6),(1,-.4)]:
+        p=dict(d=d,b=b);g=abs(d+b)/2
+        for h in [.04,.02]:
+            s=spectrum(16,h,p);exact=np.sqrt(g*g+(np.arange(1,13)*np.pi/16)**2)
+            rel=max(abs(s/exact-1));assert rel<.002
+            print('spec',d,b,h,'first',s[0],'rel',rel,'highspacing',s[-1]-s[-2])
+        for w in [.2,.4,.7,1.1,1.8]:
+            for gamma in [0,.08]:
+                vals=[drive(L,.02,w,gamma,p) for L in (8,12,16)];n+=len(vals);err.extend(v[2] for v in vals)
+                slope=-np.log(vals[-1][0]/vals[0][0])/16
+                pred=np.sqrt(complex(w*w-g*g,gamma*w)).imag
+                print('flux',d,b,w,gamma,'out',*(round(v[0],10) for v in vals),'slope',round(slope,6),'pred',round(pred,6),'loss',round(vals[-1][1],6))
+    for d in [1,2,3]:
+        for a in [0,.7,1.03]:
+            p=dict(d=d,a=a)
+            s=spectrum(16,.02,p)
+            vs=[drive(16,.02,w,0,p) for w in [.2,.4,.7,1.1,1.8]];n+=len(vs);err.extend(v[2] for v in vs)
+            print('power',d,a,'first',s[0],'out',*[round(v[0],8) for v in vs])
+    for seed in range(12):
+        p=dict(d=1,dis=.8,seed=seed)
+        s=spectrum(16,.02,p)
+        vs=[drive(16,.02,w,gamma,p) for gamma in [0,.08] for w in [.2,.4,.7,1.1,1.8]];n+=len(vs);err.extend(v[2] for v in vs)
+        print('random',seed,'first',s[0],'out',*[round(v[0],8) for v in vs])
+    for p in [dict(d=1),dict(d=3),dict(d=1,dis=.8,seed=3)]:
+        for w in [.4,.7,1.8]:
+            vs=[drive(16,h,w,.08,p) for h in [.04,.02,.01]];n+=len(vs);err.extend(v[2] for v in vs)
+            print('refine',p,w,'out',*[v[0] for v in vs]);assert abs(vs[-1][0]/vs[-2][0]-1)<.003
+    print('drive count',n,'max relative energy balance error',max(err))
+~~~
+Run OPENBLAS_NUM_THREADS=1 python pct16.py. Note printed rounded zeros are small positive outputs, not exact zero.
+
+Manager handoff / RESUME HERE: P1 OPEN. Distinguish amplitude normalization, geometric propagation cutoff, and passive loss: neither log travel time nor positivity selects one dimensionless threshold. Retire fixed constitutive radial family as direct arithmetic generator. Next distinct physical question: can local reciprocal constitutive dynamics autonomously select an impedance profile? Derive a bounded-below strain/material field plus wave action with actual energy exchange, check equilibrium and stability against generic power-law and random controls, rather than imposing exponential coefficients or a golden target. Coordinate with U13 mobile junction and LOG_TIME clock lanes; focus on static material feedback and local dissipation, no duplication of moving boundaries. Independent audit pending.
