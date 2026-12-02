@@ -1001,3 +1001,107 @@ for U in [.25,.5,.75]:
 ~~~
 
 **Manager handoff:** retire smooth localized rigid travelling pulses as the X12 constitutive model's stable generator (m>0, positive g, local convexity, unforced, zero far-field gradients), subject to independent audit; retain only the generic externally driven radiation law and transient screening. No arithmetic specificity, no zeta-mode data, no RH inference. Physical identification OPEN. This is a model-specific obstruction, not universal falsification; no routine notification. RESUME HERE: if assigned a distinct follow-on, seek independently justified dispersive regularization or an alternative autonomous field with a demonstrably stable packet, then test its collision spectrum against matched nulls; do not repeat screening or source speed sweeps. Manager owns overall coordination and significance decisions.
+
+
+## X14 — 2026-12-02 UTC: dispersive strain packets and the material-dependent carrier
+
+Read AGENTS (8db0201da965541e0487d6dd1271e010bdaa0972), continuity protocol (61459cfddab270c187cf628ed60b84749d290a0c), manager P-M8 BOARD (9b179049b18b19544a0de88bc3c0f664dc9ff40b), and X13 EXPOSITION (8b30929963017910c06224aef5fc2038eff87a33). Exclusive assignment: dispersive regularization of X12, single-packet existence and finite-time robustness before collisions; distinct from manager sine-Gordon kink scattering. Prior chat and X13 give a local-convexity obstruction in the nondispersive model. No older project edits.
+
+Physical hypothesis: positive elastic bending energy could allow a self-supported wave packet without entering the negative stiffness region required by the earlier nondispersive constitutive model. Use homogeneous m,g,s,kappa>0 and dimensionless x,t, d=(partial_x-m)v, q=g d², r=s c_x-q. H=1/2 integral [v_t²+c_t²+d²+r²+kappa v_xx²] dx. The added bending energy has ordinary mechanical motivation, not an arithmetic target. For physical length ell and reference speed c0, x=X/ell, t=c0 t_phys/ell, the physical coefficient of the fourth derivative in the v equation is c0² ell² kappa. The Euler-Bernoulli bending analogue is only a long-wave effective model: its continuum group speed is unbounded, so it does NOT establish a fundamental causal light cone. A finite-range lattice or rotational inertia is needed to address causal UV completion separately. Context for ordinary flexural dispersion: https://doi.org/10.1155/2021/6685852 ; related but externally loaded nonlinear beam study https://doi.org/10.1007/s11071-025-11493-6 . Neither supplies the following coupled model or its numerical solution. No novelty claim.
+
+Exact equations: v_tt=-D^*(d-2g d r)-kappa v_xxxx, c_tt=s partial_x r, D=partial_x-m, D^*=-partial_x-m. H is conserved by smooth periodic (allowing a conserved strain twist) or decaying-gradient solutions. The c shift charge integral c_t is conserved. In comoving z=x-Ut, with V,V',C' decaying at infinity, eliminate cyclic C using (s²-U²)C'=s g(DV)² for U²!=s², r=A g(DV)², A=U²/(s²-U²). The reduced stationary equation is
+    [kappa partial_z^4 -(1-U²)partial_z² + m²]V = 2 A g² D^*[(DV)^3].
+The bending term changes the first integral, so the X13 peak-Hessian obstruction does not transfer. The underlying local constitutive Schur complement remains 1-2g r.
+
+The linear displacement dispersion is omega²=m²+k²+kappa k⁴; its phase velocity has minimum at k0²=m/sqrt(kappa), Uc²=1+2m sqrt(kappa). For U²<Uc² the comoving linear symbol is strictly positive, L(k)=kappa(k²-k0²)²+delta k², delta=Uc²-U²>0. If U²>=s² and U²<Uc², multiplying the profile equation by V shows impossibility: for U²>s² the right hand quadratic pairing is 2A g² integral (DV)^4<=0 while the left is strictly positive; equality U²=s² forces q'=0 then V=0. U=0 likewise. For 0<U²<min(s²,Uc²) the nonlinearity has the focusing sign in the comoving functional, although the original energy is nonnegative. Linear g=0 control has no nonzero decaying profile in this band, by the same pairing. No claim of existence at every allowed U or exclusion above Uc.
+
+Leading multiple-scale prediction near delta=0 with s²>Uc² fixed: V~B(z)cos(k0 z+phase), B slowly varying. The leading fundamental harmonic satisfies
+    -4 kappa k0² B'' + delta k0² B = (3/2) A g² (k0²+m²)² B³.
+This is a formal asymptotic reduction, not an existence theorem. It predicts B(z)=B0 sech(z sqrt(delta)/(2 sqrt(kappa))), B0²=4 delta k0²/[3 A g²(k0²+m²)²]. RMS spatial width ~pi sqrt(kappa)/(sqrt(3 delta)) after averaging the carrier. The physical carrier wavenumber k0/ell and phase speed c0 Uc change continuously with mass and bending stiffness, independent of primes or zeta. Measuring width, carrier, stiffness and detuning is a falsifiable physical prediction. In particular increasing kappa by factor 16 halves k0, not an arithmetic rescaling; replacing g by a positive factor scales V inversely and q=g(DV)^2, C', r and both fields scale inversely by that same factor. These are exact parameter scalings of the profile model. A logarithmic or half-power dependence arising in this setting would not by itself be arithmetic evidence.
+
+Executed local numerical experiment: Fourier Petviashvili cubic iteration, m=.5,g=1,s=3,kappa=1, Uc²=2; relative Fourier equation residual criterion <1e-6 plus tail checks; periodic approximate profiles only. Then independently evolve v and c strain w=c_x with c velocity b=c_t, exact linear Fourier propagation and nonlinear force kicks, no driver. Strain mean is nonzero and conserved; this is the periodic twisted version of the unequal far-field C limits allowed in X13, NOT zero-winding spontaneous formation. Initial v_t=-U V', c_t=-U C'. Bending is a conventional power-law dispersion, not encoded logarithmic frequencies. Random perturbations are low-pass seeded displacement perturbations normalized to 1% in L², not random material or arithmetic labels. Linear g=0 control uses same initial displacement/velocity and strain data (not energy matched), and decoupled evolution. Physical mode cutoff |k|<=8, projection of forces as well as initial state; exact linear substep and symmetric kicks. For N=1024,L=160 the Nyquist ~20.1 exceeds 2*cutoff, so cubic convolution aliases cannot enter retained modes and quartic energy trapezoid is exact on bandlimited grid. This is a fixed-cutoff finite Hamiltonian calculation, not an unfiltered PDE convergence proof.
+
+An initial unfiltered split-step run (dt=.02,T=80,N=1024,L=160,delta=.2) overflowed with NaNs and failed energy acceptance; no physical instability inference. Subsequently seven cutoff runs completed, exit zero, T=30, all measured finite, energy drift <.002. Profile controls near threshold: delta, peak, minimum local Schur complement, RMS width, relative equation residual, peak/leading prediction, width/leading prediction:
+.01 (L480,N4096): .20457490, .98224259,18.11738665,5.89e-9,1.00121369,.99886388
+.025 (L360,N3072): .32567063,.95554324,11.43754983,2.34e-8,1.00317306,.99704270 (iteration cap reached, residual criterion met)
+.1 (L240,N2048): .67536603,.81705046,5.66792392,4.88e-10,1.01483102,.98817706
+.2 (L240,N2048): 1.00627148,.62429738,3.75609927,2.16e-10,1.03342048,.92611051
+.4 (L240,N2048): 1.45716172,.33711905,2.28474446,1.15e-10,.98407632,.79666985.
+The .04 and .05 profiles at L240 reached the iteration cap with residuals 3.00e-6 and 8.29e-6 respectively, excluded from accepted profile series. At delta=.01,L240 the edge amplitude was about .002 (box too short), increasing L to480 reduced sampled first-30-point maximum to 4.66e-6. Other accepted profile edge maxima <6e-7. RMS width is around nominal center x=0, not an independently recentered envelope fit.
+
+Evolution delta=.2, U=sqrt(1.8) at T=30: L,N,dt,random displacement fraction, model, relative comoving shape error, best integer-shift error, max sampled relative energy drift, min sampled constitutive Schur complement:
+160,1024,.005,0,full,.0002005504,.0002005504,7.37e-10,.62433456
+160,1024,.005,.01,full,.006974997,.006974997,1.92e-8,.62269449
+160,2048,.005,0,full,.0002005504,.0002005504,7.37e-10,.62433456
+160,2048,.005,.01,full,.005547981,.005547981,1.91e-8,.62171906
+160,2048,.0025,.01,full,.005560009,.005560009,4.67e-9,.62167132
+160,2048,.005,0,linear,1.53846895,.65805565,5.27e-14,1
+240,2048,.005,.01,full,.006725505,.006725505,1.23e-8,.62206505.
+The random perturbation changes discretely with N and L; only dt refinement holds its realization fixed. No claim of random-seed ensemble significance. All full runs gave best shift zero at final time and norm ratio .99939..1.00015. Linear best shift 2.734375 and peak fell to .56006 from ~1.00677. The unperturbed packet moves without prescribed ongoing forcing; the perturbed packet remains close for this finite horizon. Not orbital/asymptotic/spectral stability, not proven continuum existence, not generation from generic initial conditions. No cutoff variation performed; no causal or empirical claim. Finite numerical reproduction of the model-specific formal scaling, not a new fundamental law.
+
+Reproduction: compact same algorithm; locally executed with OPENBLAS_NUM_THREADS=1. The failed unfiltered experiment is described above and excluded. All values below are dimensionless.
+~~~python
+import numpy as np
+m=.5;g=1.;s=3.;kap=1.
+k0=np.sqrt(m/np.sqrt(kap));uc2=1+2*m*np.sqrt(kap)
+def solve(delta,L=160,N=2048,phase=0):
+ U=np.sqrt(uc2-delta);A=U*U/(s*s-U*U)
+ x=(np.arange(N)-N//2)*L/N;k=2*np.pi*np.fft.fftfreq(N,L/N)
+ D=1j*k-m;Da=np.conj(D);lin=kap*k**4+(1-U*U)*k*k+m*m
+ fft=np.fft.fft;inv=lambda y:np.fft.ifft(y).real
+ V=.1*np.cos(k0*x+phase)/np.cosh(x*np.sqrt(delta)/2)
+ for it in range(4000):
+  d=inv(D*fft(V));F=2*A*g*g*Da*fft(d**3);vf=fft(V)
+  M=np.vdot(vf,lin*vf).real/np.vdot(vf,F).real
+  W=inv(F/lin)*M**1.5;err=np.linalg.norm(W-V)/np.linalg.norm(W);V=W
+  if err<1e-11:break
+ vf=fft(V);d=inv(D*vf);rhs=2*A*g*g*Da*fft(d**3)
+ res=np.linalg.norm(lin*vf-rhs)/np.linalg.norm(rhs);q=g*d*d
+ Cgrad=s*q/(s*s-U*U);r=A*q
+ print('profile',delta,L,N,phase,it,err,res,np.max(abs(V)),np.min(1-2*g*r),np.max(abs(V[:30])),np.sqrt(np.sum(x*x*V*V)/np.sum(V*V)),flush=True)
+ return x,k,V,Cgrad,U,res
+def evolve(delta,L,N,dt,T,pert=0,control='full'):
+ x,k,V,w,U,res=solve(delta,L,N);assert res<1e-6
+ dx=L/N;fft=np.fft.fft;inv=lambda y:np.fft.ifft(y).real
+ D=1j*k-m;Da=np.conj(D);vf=fft(V);p=-U*1j*k*vf;wf=fft(w);b=-U*wf
+ if pert:
+  rng=np.random.default_rng(15);noise=inv(fft(rng.normal(size=N))*np.exp(-k*k))
+  noise/=np.linalg.norm(noise)/np.linalg.norm(V);vf+=pert*fft(noise)
+ mask=abs(k)<=8.;vf*=mask;p*=mask;wf*=mask;b*=mask
+ steps=int(np.ceil(T/dt));dt=T/steps;om=np.sqrt(m*m+k*k+kap*k**4)
+ co=np.cos(om*dt);si=np.sin(om*dt);cs=np.cos(s*k*dt);ss=np.sin(s*k*dt)
+ gg=0. if control=='linear' else g
+ def force(v,w):
+  d=inv(D*v);r=s*inv(w)-gg*d*d
+  return mask*2*gg*Da*fft(d*r),-mask.astype(float)*s*1j*k*fft(gg*d*d)
+ def energy(v,p,w,b):
+  d=inv(D*v);r=s*inv(w)-gg*d*d
+  return .5*dx*np.sum(inv(p)**2+inv(b)**2+d*d+r*r+kap*inv(-k*k*v)**2),np.min(1-2*gg*r)
+ e0,h0=energy(vf,p,wf,b);drift=0.;minh=h0;f,z=force(vf,wf)
+ for j in range(steps):
+  p+=dt/2*f;b+=dt/2*z
+  vf,p=co*vf+si/om*p,co*p-om*si*vf
+  wf,b=cs*wf+1j*ss/s*b,cs*b+1j*s*ss*wf
+  f,z=force(vf,wf);p+=dt/2*f;b+=dt/2*z
+  if (j+1)%max(1,steps//100)==0 or j==steps-1:
+   e,h=energy(vf,p,wf,b);drift=max(drift,abs(e/e0-1));minh=min(minh,h)
+   t=(j+1)*dt;vv=inv(vf*np.exp(1j*k*U*t));err=np.linalg.norm(vv-V)/np.linalg.norm(V)
+   corr=inv(fft(vv)*np.conj(fft(V)));ii=np.argmax(corr)
+   err2=np.linalg.norm(np.roll(vv,-ii)-V)/np.linalg.norm(V)
+   if j==steps-1:out=[err,err2,ii*dx if ii<N/2 else (ii-N)*dx,np.max(abs(vv)),np.linalg.norm(vv)/np.linalg.norm(V),drift,minh]
+ print('evol',delta,L,N,dt,T,pert,control,*out,flush=True)
+ assert drift<.002
+ return out
+for delta,L,N in [(.01,480,4096),(.025,360,3072),(.05,240,2048),(.1,240,2048),(.2,240,2048),(.4,240,2048)]:
+ x,k,V,w,U,res=solve(delta,L,N);A=U*U/(s*s-U*U)
+ B=np.sqrt(4*delta*k0*k0/(3*A*g*g*(k0*k0+m*m)**2))
+ width=np.pi/(2*np.sqrt(3))*2*np.sqrt(kap/delta)
+ print('asympt',delta,np.max(abs(V))/B,np.sqrt(np.sum(x*x*V*V)/np.sum(V*V))/width,res)
+for N in [1024,2048]:
+ for pert in [0,.01]:evolve(.2,160,N,.005,30,pert)
+evolve(.2,160,2048,.0025,30,.01)
+evolve(.2,160,2048,.005,30,0,'linear')
+evolve(.2,240,2048,.005,30,.01)
+~~~
+
+Manager handoff: X13's nondispersive obstruction can be bypassed numerically by a positive bending stiffness; do not generalize the old no-go. Retain X14 only as a generic physical control: a continuous material-dependent carrier and width, no arithmetic-specific signature. A finite-time packet is not a mechanism selecting primes. Status OPEN for existence/stability, physical identification and arithmetic discrimination; exact conditional equations, local numerics executed, independent audit pending. No user notification. RESUME HERE: test cutoff-refined comoving linearized spectrum and long-time localized perturbations with an energy-matched random-phase control before any collision experiment, or retire if the effective model's UV and winding assumptions cannot be independently justified. Do not repeat manager integrable soliton studies or amend the board.
