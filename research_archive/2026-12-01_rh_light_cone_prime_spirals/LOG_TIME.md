@@ -2247,3 +2247,143 @@ system in which the proper-time chirp is converted into stationary,
 observable transition lines without prescribing an acceleration history or
 arithmetic labels.  Require simultaneous energy conservation and a control
 showing that any line selection is not an ordinary cavity/material scale.
+
+## L22. Confinement converts the proper-time chirp into a material sideband comb
+
+L21 produced logarithmic laboratory phase from a dynamically accelerated
+reciprocal clock, but the unbounded trajectory was nonstationary.  The board
+asked whether autonomous confinement can convert that chirp into stationary
+observable lines without prescribing a cusp or acceleration history.  A
+positive static trap does so, but the resulting lines are ordinary
+material-dependent phase-modulation sidebands, not an arithmetic spectrum.
+
+Typographical correction to L21: the sentence after (L105) should read
+\(d\theta/dt=\Omega\,d\tau/dt\).
+
+### Autonomous confined Hamiltonian
+
+Retain the L21 invariant mass
+\(M(J)=m+\Omega J/c^2\), and add a calibrated harmonic trap:
+\[
+ H=\sqrt{p^2c^2+M(J)^2c^4}+U(x),\qquad
+ U(x)=\frac{\kappa x^2}{2}-Fx.                         \tag{L111}
+\]
+For \(\kappa>0\), this autonomous Hamiltonian is bounded below and conserves
+energy.  Hamilton's equations are
+\[
+ \dot x=\frac{pc^2}{\sqrt{p^2c^2+M^2c^4}},\qquad
+ \dot p=F-\kappa x,\qquad
+ \dot J=0,\qquad
+ \dot\theta=\frac{\Omega Mc^2}{\sqrt{p^2c^2+M^2c^4}}. \tag{L112}
+\]
+Release from rest at \(x=0\).  The conserved energy is \(Mc^2\), and the
+other turning point is \(x=2F/\kappa\).  At the trap centre
+\(x=F/\kappa\), the maximum Lorentz factor and minimum clock rate are
+\[
+ \gamma_{\max}=1+\frac{F^2}{2\kappa Mc^2},\qquad
+ \dot\theta_{\min}=\frac{\Omega}{\gamma_{\max}}.        \tag{L113}
+\]
+Thus the phase modulation is fixed by independently measurable force,
+stiffness, mass and rest-frame clock frequency.
+
+Let \(T\) be the orbital period, \(\omega_o=2\pi/T\), and
+\[
+ \bar\omega=\frac1T\int_0^T\dot\theta(t)\,dt
+             =\Omega\frac{\Delta\tau}{T}.              \tag{L114}
+\]
+Writing \(\theta(t)=\bar\omega t+\delta(t)\), periodic motion makes
+\(\delta\) periodic.  Therefore the measured complex clock signal has the
+stationary line decomposition
+\[
+ e^{i\theta(t)}=\sum_{n\in\mathbb Z}c_n
+ e^{i(\bar\omega+n\omega_o)t},\qquad
+ c_n=\frac1T\int_0^T e^{i\delta(t)}e^{-in\omega_ot}\,dt. \tag{L115}
+\]
+For the harmonic trap, \(U\) is reflection-symmetric about \(F/\kappa\).
+The speed, Lorentz factor and clock rate repeat after half an orbit.  Hence
+\(\delta(t+T/2)=\delta(t)\), so
+\[
+ c_{2n+1}=0                                                   \tag{L116}
+\]
+exactly.  This even-sideband rule is a symmetry prediction, not a fitted
+spectral pattern.  A generic asymmetric positive trap retains stationary
+lines but loses (L116).
+
+### Executed experiment and controls
+
+The reproducible certificate is `log_time_confined_proper_clock.py`.  It was
+executed locally on 2 December 2026:
+
+    OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_confined_proper_clock.py
+    exit 0
+
+In units \(c=m=\Omega=F=1\), the reference \(\kappa=1,J=0\) orbit gave
+\[
+ T=7.38068454944,\quad \omega_o=0.851301158462,\quad
+ \bar\omega=0.804484984274,                                  \tag{L117}
+\]
+with instantaneous clock rate from \(2/3\) to 1, as predicted by (L113).
+The weights \(|c_n|^2\) for \(n=-2,0,2\) were respectively
+0.00225205942, 0.99549662032 and 0.00221526209.  The \(n=-4,4\) weights were
+\(8.81284\times10^{-6}\) and \(2.65816\times10^{-5}\); total weight through
+\(|n|\le6\) was 0.999999983657.  Total odd-index weight was
+\(3.88\times10^{-31}\).  Maximum relative energy drift was
+\(8.88\times10^{-16}\), and position and momentum returned within
+\(1.1\times10^{-15}\).  Halving the phase grid changed every reported
+sideband weight by at most \(1.06\times10^{-21}\).
+
+The same physical model with \(\kappa=0.7,1.0,1.3\) moved the line spacing
+continuously from 0.67311877 through 0.85130116 to 1.00330393, and moved the
+carrier from 0.74430997 through 0.80448498 to 0.84169327.  Holding
+\(\kappa=1\) while changing stored action to \(J=0.25,1\) changed the
+spacing to 0.78349569, 0.64852339 and the carrier to 0.83650933,
+0.89034512.  This is the reciprocal mass-energy effect: the internal clock
+energy changes its own trajectory.
+
+Eight seeded asymmetric bounded controls used
+\[
+ U(x)=\frac{\kappa x^2}{2}+\frac{a_3x^3}{3}
+      +\frac{0.05x^4}{4}-Fx,
+\]
+with \(\kappa\in[0.75,1.25]\) and \(a_3\in[-0.12,0.12]\).  Their carriers
+ranged from 0.77411908 to 0.83198858, spacings from 0.82879072 to
+1.00707515, and odd-sideband weights from \(1.34\times10^{-5}\) to
+\(4.27\times10^{-4}\).  Thus stationary combs survive generic confinement,
+while the even rule is specifically the harmonic reflection symmetry.  A
+static clock at the tilted-trap equilibrium and an unforced clock at rest
+each give the single line \(\Omega\).  The unconfined constant-force model
+of L21 gives a continuous logarithmic chirp rather than a stationary comb.
+
+### Falsifiable prediction and scope
+
+Calibrate \(F,\kappa,M,\Omega\) independently, prepare the clock at the left
+turning point, and record position, momentum and internal phase over many
+orbits.  Equations (L113)--(L116) predict the redshift range, carrier,
+sideband spacing and exact absence of odd sidebands for a reflection-symmetric
+harmonic trap.  Add a separately measured asymmetric quartic/cubic component:
+odd sidebands must appear while energy remains conserved.  This joint
+mechanical-and-spectral test distinguishes proper-time modulation from an
+ordinary externally programmed frequency comb.
+
+The calculation is classical and one-dimensional.  A weak readout of the
+clock is assumed; radiation, dissipation, quantum transition selection and
+finite detector bandwidth are not included.  The line positions vary
+smoothly with ordinary trap parameters.  No prime labels, zeta amplitudes,
+golden frequency, critical-line law, or RH result is generated.
+
+**CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING:** autonomous
+confinement does convert the L21 proper-time chirp into stationary observable
+sidebands, and harmonic reflection symmetry protects an even-line selection
+rule.  It does not select a universal logarithmic or arithmetic spectrum.
+
+## Updated result and remaining obstruction
+
+**Result:** a local reciprocal clock can produce a stationary comb without
+prescribed motion, but its carrier and spacing are continuously tunable
+material scales.  Symmetry selects parity only, not arithmetic line values.
+
+**RESUME HERE:** require an independently conserved many-body or topological
+quantity that fixes a dimensionless ratio of carrier to spacing across
+changes of \(F,\kappa,M\).  Without such protection, retire confined
+proper-time combs as an RH-spectrum generator; do not tune trap parameters
+to zeta or prime targets.
