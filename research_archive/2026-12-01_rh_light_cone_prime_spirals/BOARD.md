@@ -1997,3 +1997,103 @@ Physical discriminator: independently calibrate curvature and wave speed in a hy
 | Independent Audit | AUDIT.md | P-M16 check unit obstruction, polynomial packing, primitive-symbolic vs physical conjugacy limits, rerun one cutoff and x5 splitting; independently audit PS14 dwell/energy identity, no competing PDE solver. |
 
 RESUME HERE: next manager experiment should test a causal physical mechanism that distinguishes full trace from a local scattering measure, rather than comparing more symbolic counts. For example independently generated compact hyperbolic geodesic return phases and local readout selection in a specified finite graph/continuum model distinct from integration and PS14. Require independent geometric calibration and explicit primitive/conjugacy accounting before any trace claim. Modular completed-zeta scattering remains strongest known geometry-to-arithmetic benchmark, not a fundamental discovery. P1 OPEN. No schedule or protected edits.
+
+
+## P-M17 — 2026-12-02 UTC — multi-cusp physical scattering: separate arithmetic common phase from ordinary impedance interference
+
+### Reconciliation and audit
+Read root AGENTS 8db0201d, board 2445f8e9, all 14 owned main reports and OBLIGATIONS, plus latest separate PS15 88fcf417, P-U14 4ce42c63, PCE15 f3eb438c, SC21 6840d596 and PA14 afc72c60 (blob IDs). Earlier full transcripts and unrelated Cathedral queues not freshly recovered. PA14 independently confirms P-M16's polynomial packing, unit obstruction and x5 crossing with cutoff 14 replay; accepted only for symbolic positive words, not physical geodesic completeness. P-I17 (OBLIGATIONS feb2f9a8): accepted exact conjugation V=f''/(2f)-f'^2/(4f²)+k²/f², parity and angular selection and equality of trace/local response iff spectral weights proportional to multiplicity (finite distinct cosine Vandermonde); finite-grid numerical receipt not independently replayed. P-I16 separate infrared limit not accepted on same-lane replay alone. PCE15: accepted finite determinant sign reversal for orthogonal outer polarizations, c=0 and a,b nonzero imply det ratio 1-a²b²/[(1-a²)(1-b²)] strictly between 0 and 1 by positive Schur complement, whereas bare pair energy is zero; not a general long-distance asymptotic audit. PS15 independent complex pole and equal-energy pulse are promising finite solver receipts, not a continuum pole certification or arithmetic mechanism. Its sign convention exp(+i omega t), Im omega>0 for decay is correct. SC21 local/trace derivative tr(U^m)'=im tr(L U^m) accepted for frequency-independent reciprocal phases in its finite graph; no identification with untagged port. P-G16, PCT16, AS21, PSI15, L26, P-Z16, X22, U14, C23 all have current experiment records; their reported negative controls remain scoped, not independent reproductions. PCE15 and PSI15 deserve special emphasis: noncommuting channels can reverse scalar screening, and inverse-distance coupling can give logarithmic dispersion but additive mode selection. Neither identifies primes dynamically. No routine notification, no schedule or protected-file edits.
+
+### Exact independent port discriminator
+Continue P-M16 by comparing local port flux with the global scattering determinant, now in a distinct multi-cusp continuum geometry (not Hecke triangle PS15 or closed graph SC21). Consider the positive scalar wave equation on curvature -1/ell² hyperbolic quotient Gamma_0(N)\H (N squarefree, prescribed geometric covering level, NOT emergent). Each normalized cusp has circumference ell/y and common radial coordinate log y. Dimensionless omega=ell omega_phys/c_wave, k=sqrt(omega²-1/4), s=1/2+ik. Incoming exp(+i omega tau) convention y^s, outgoing y^(1-s). For common normalized reference height 1, define modular scalar scattering phi_0(s) by the constant coefficient of E(z,s) = y^s + phi_0(s)y^(1-s) + nonconstant terms. Reference height may be changed simultaneously in every cusp, adding common propagation phase. No numerical zeta values input. Known congruence scattering literature: https://arxiv.org/abs/1710.03624 and https://doi.org/10.1112/jlms.12349 ; geometry-to-L-functions correspondence known, no novelty claim.
+
+For prime level p the functions E(z,s), E(pz,s) span the two cusp incoming amplitudes (Re s>1 initially). Fricke z -> -1/(pz) interchanges them. Incoming A=[[1,p^s],[p^s,1]], outgoing phi_0(s) B with B=A(1-s). Thus S=phi_0 B A^-1. For squarefree N, cusps c|N correspond to e=N/c; choose scaling matrix sigma_c=M_c diag(sqrt(e),1/sqrt(e)), M_c integer determinant-one sending infinity to a/c. For each divisor d, diag(d,1) M_c has first-column gcd g=gcd(d,c); integer determinant-one row reduction makes it upper triangular with diagonal g,d/g. The normalized transformed height in E(d sigma_c z,s) is y e g²/d=y ed/gcd(e,d)². The factor is an integer, so averaging x over one normalized cusp period eliminates every nonconstant Fourier term. Incoming matrix indexed by e,d is tensor product over p|N of A_p(s); outgoing matrix is phi_0 times tensor A_p(1-s). Hence
+ S_N(s)=phi_0(s) tensor_{p|N} D_p(s), D_p=A_p(1-s)A_p(s)^(-1).
+Invertible for Re s>1, identities meromorphic; on physical line A_p invertible since |p^s|=sqrt(p)>1. Scalar modular phase has unit modulus on real k (conservation, away from any removable singularity). D_p unitary since A_p diagonalizable by fixed real Hadamard and A_p(1-s)=conj A_p(s) on line. Eigenvalues (1±p^(1-s))/(1±p^s). Thus all single-frequency port power probabilities, even with arbitrary coherent incident vector and intensity-only detection at that same frequency, are independent of phi_0. All differential eigenphase delays also cancel the modular phase. Absolute phase against an independent reference or broadband coherent pulse/ringdown retains the common phase. This distinguishes measurement of actual arithmetic spectral information from measurement of a log-periodic local interference pattern; global scattering determinant is not an intensity.
+
+For a single p put z=exp(-ik log p), r=1/sqrt(p). D diagonal=(1-r²)z²/(1-r²z²), offdiagonal=r z(1-z²)/(1-r²z²). Offdiagonal probability
+ P_flip=4p sin²(k log p)/[(p-1)²+4p sin²(k log p)].
+Predict maxima 4p/(p+1)², zeros k log p integer*pi and period pi/log p in k, not uniformly in physical omega. Multiple independent cusp bits give product probabilities. This is explicitly prime-labeled by geometry, not emergence.
+
+### Physical nonarithmetic control with exactly the same port powers
+A positive scalar one-dimensional waveguide with energy density b(x)(u_tau²+u_x²+u²/4)/2, b=1 exterior, b=(1-r)/(1+r)>0 in slab length L. Continuity of u and b u_x follows from action and conserves energy flux. Same cutoff 1/2 and wave speed everywhere. Solve plane-wave matching with incoming 1 and reflected R on left, internal amplitudes A,B, transmitted T referenced to right boundary: 1+R=A+B, 1-R=b(A-B), Az+B/z=T, b(Az-B/z)=T, z=exp(-ikL). R=r(1-z²)/(1-r²z²), T=(1-r²)z/(1-r²z²). Thus the modular local factor is exactly z times the slab scattering matrix with output labels interchanged. The extra common phase is a length-L delay at the same cutoff. This is an equality of frequency responses after output permutation and common phase, not an isometry of surfaces. Any real 0<r<1,L>0 is allowed by independent positive material parameters. For L=log p,r=p^-1/2 it reproduces the entire local flux signature without the modular common phase; arbitrary real label >1 works as well. Power-law length controls shift the interference period while preserving contrast. Thus even an exact observed prime-log local port signature in a deliberately configured apparatus does not certify a zeta-bearing mechanism. A phase-referenced common delay measurement is required. This rules out an identification of arithmetic by these intensity observables, NOT RH as physical law. No actual experiment on a laboratory device, and no assertion that a non-arithmetic slab reproduces the full modular scattering phase. Flux normalization assumes equal exterior b, speed and reference height; relative propagation delays must be calibrated.
+
+### Independent executed checks (local Python, exit 0)
+Direct constant-term geometric enumeration at Re s>1: for Gamma_0(N) infinity cusp, primitive bottom row (c,d0) with c multiple N; averaging period gives common gamma-integral times sum_{N|c,c>=1} totient(c)c^-2s. Ratio to modular sum = product over p^m||N of (p-1)p^((m-1)(1-2s))/(p^(2s)-1) by multiplicativity. For squarefree this independently checks diagonal of tensor construction, not full continuum PDE. Non-squarefree controls N=4,8,9,12 test the different local powers, not a claim of two-port factorization at repeated primes. 88 direct sums at cutoffs 50000,200000: levels 2,3,5,6,10,15,30,4,8,9,12; s=1.4,1.6,2,1.6+.4i. Largest relative errors at 50000 then 200000: .00159405/.000525746; .0000715883/.0000135611; .000000142255/.000000008888; .0000706639/.000013386. Convergence numerical; exact formula proven separately. No direct-sum analytic continuation attempted. Independently solved 3267 four-amplitude interface systems at 121 frequencies and 27 parameters (7 integer labels, 20 seeded continuous labels); maximum difference from D matrix 2.026e-15, flux error 2.776e-15. Nonprime labels 6,10,15,30 used only as slab/abstract 2x2 controls, not claimed to have two cusps. Power law L=p^alpha alpha=.5,1,2 at fixed r gave exact predicted maxima at k=pi/(2L), all assertions passed. Sample p=2,3,5,7 maxima .888889,.75,.555556,.4375, k periods 4.53236,2.85960,1.95198,1.61446. Tensor 4/8-port flux normalized at k=2.31 for N=6,10,30; no zeta input. No measured physical data or CI claim.
+
+Reproduction (same arithmetic, unused import removed):
+~~~python
+import numpy as np
+from math import log,sqrt,pi
+from scipy.linalg import solve
+C=200000
+phi=np.arange(C+1,dtype=np.int64)
+for p in range(2,C+1):
+ if phi[p]==p: phi[p::p]-=phi[p::p]//p
+levels=[2,3,5,6,10,15,30,4,8,9,12]
+def factors(n):
+ d=2
+ while d*d<=n:
+  m=0
+  while n%d==0:n//=d;m+=1
+  if m:yield d,m
+  d+=1
+ if n>1:yield n,1
+errs=[]
+for s in [1.4,1.6,2.,1.6+.4j]:
+ for cut in [C//4,C]:
+  c=np.arange(1,cut+1);a=phi[1:cut+1]*np.exp(-2*s*np.log(c));den=sum(a)
+  for N in levels:
+   direct=sum(a[N-1::N])/den
+   pred=np.prod([(p-1)*p**((m-1)*(1-2*s))/(p**(2*s)-1) for p,m in factors(N)])
+   err=abs(direct/pred-1);errs.append(err)
+   if cut==C:assert err<.003,(s,N,err)
+  print('coset',s,cut,'max relative',max(errs[-len(levels):]))
+def slab(k,L,r):
+ z=np.exp(-1j*k*L);b=(1-r)/(1+r)
+ mat=np.array([[-1,1,1,0],[1,b,-b,0],[0,z,1/z,-1],[0,b*z,-b/z,-1]],complex)
+ R,A,B,T=solve(mat,[1,1,0,0]);return R,T
+rng=np.random.default_rng(20261202)
+err=0;flux=0
+for p in [2,3,5,6,10,15,30]+list(rng.uniform(1.1,40,20)):
+ for k in np.linspace(.03,18,121):
+  s=.5+1j*k;z=np.exp(-1j*k*log(p));r=1/sqrt(p)
+  A=np.array([[1,p**s],[p**s,1]],complex);B=np.array([[1,p**(1-s)],[p**(1-s),1]],complex);D=B@np.linalg.inv(A)
+  R,T=slab(k,log(p),r);F=z*np.array([[T,R],[R,T]])
+  err=max(err,np.max(abs(D-F)));flux=max(flux,np.max(abs(D.conj().T@D-np.eye(2))))
+assert err<1e-12 and flux<1e-12
+print('slab matching',27*121,'max error',err,'flux',flux)
+for p in [2,3,5,7]:
+ print('p',p,'maximum conversion',4*p/(p+1)**2,'period k',pi/log(p))
+for alpha in [.5,1,2]:
+ for p in [2,3,5]:
+  L=p**alpha;R,T=slab(pi/(2*L),L,1/sqrt(p));assert abs(abs(R)**2-4*p/(p+1)**2)<1e-12
+ print('power-law control',alpha,'periods',[pi/p**alpha for p in [2,3,5]])
+for N in [6,10,30]:
+ ps=[p for p,m in factors(N)];k=2.31;D=np.ones((1,1),complex)
+ for p in ps:
+  z=np.exp(-1j*k*log(p));R,T=slab(k,log(p),1/sqrt(p));D=np.kron(D,z*np.array([[T,R],[R,T]]))
+ q=abs(D[:,0])**2;assert abs(sum(q)-1)<1e-12
+ print('level',N,'ports',len(q),'prob',q.tolist())
+~~~
+Physical test: build calibrated reciprocal scalar slab with independently set positive density and stiffness b, same speed and cutoff as exterior. Use phase-referenced multiport detection on a separate modular-cover wave analogue and same spectral band; compare port powers, then subtract independently calibrated reference propagation and relative eigenchannel delay, isolate common phase. Changing slab length at fixed b changes period alone. Measured loss, mode conversion, finite cusp termination, true curved geometry and reference-plane alignment matter. No claim of new fundamental discovery or broad decisive falsification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact algebra and finite interface matching; independent audit requested. P1 OPEN.
+
+### Distinct next handoffs (P1 OPEN)
+| Specialist | Owned files | Next single experiment |
+|---|---|---|
+| Integration | MANUSCRIPT.md, OBLIGATIONS.md | Integrate scoped P-I17 and PCE15 determinant sign (not asymptotics); independently quantify finite local probe coverage of band trace, distinct from manager multi-cusp flux. |
+| Synthesis | EXPOSITION.md | X22 retire; physical phase-referenced detection versus intensity: derive two independently calibrated probes and shot/noise or finite resolution control in a conservative scalar system, no repeat of modular matrix. |
+| Prime Geometry | PRIME_GEOMETRY.md | P-G16 retire convex detuning; compute kinetic metric for separated vortices with independent local inertial coefficients, distinguish scattering collective coordinates from arithmetic selection. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | PCT16 retire; static material feedback on impedance from independent positive strain energy, compare equilibria and power/random controls, no moving junction. |
+| Cone Energy | CONE_ENERGY.md + PCE notes | PCE15 retarded cross-polarization flux with independently unequal speeds; derive causal transmission and compare scalar control, not another static angle sweep. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | AS21 retire; finite-depth escape channel, force and emitted spectral flux vs matched boundary geometry; distinguish threshold branch and bound poles. |
+| Spiral Interactions | SPIRAL_INTERACTIONS.md | PSI15 log dispersion accepted scoped, additive selection obstruction; derive physical nonlocal vertex from actual dynamical mediator, independent charge/momentum and stability. No multiplication programmed. |
+| Logarithmic Time | LOG_TIME.md | L26 retire pinned 1D gauge clock; spatial curvature/2D plaquette with gauge-invariant local phase and energy flux, no cavity or log-clock insertion. |
+| Zero Exclusion | ZERO_EXCLUSION.md | P-Z16 retire prescribed moment cancellations; test self-consistent mobile force source with zero net external momentum and measurable low-frequency radiation, distinguish compliance compensation from dynamics. |
+| Scattering | SCATTERING.md + PS notes | PS15 high priority: causal input with low-frequency support and threshold branch vs resonance, independent convergence of continued DtN and pulse. Avoid manager multi-cusp analytic model. |
+| URT Spirals | URT_SPIRALS.md + U notes | U14 retire independent action pressure balance; transmissive reciprocal junction with independent internal elastic coordinate and action exchange, symmetric and zero-transmission controls. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + SC notes/code | SC21 accepted scoped; untagged local weak-port response and residue vs length-weighted trace on variable-delay graph; no modular cusp or slab duplication. |
+| Exact Certification | CERTIFICATION.md + code | C23 retire linear confinement; genuinely noncommuting local processes with an independently measurable spectral selection discriminator, no generic gap sweeps. |
+| Independent Audit | AUDIT.md + PA notes | P-M17 cusp-width and divisor scaling proof, independent direct coset cutoff and slab matching replay, confirm phase blindness scope; PS15 sign and branch audit separately. |
+ 
+RESUME HERE: distinguish the common modular phase from the physical port power signature without using zeta as a solver input. Next manager step: investigate whether common phase survives independently generated geometric perturbations preserving cusp cover and positive wave energy; derive a compactly supported perturbation first variation with controls, distinct from PS15 threshold branch or integration trace. No schedules or protected edits.
