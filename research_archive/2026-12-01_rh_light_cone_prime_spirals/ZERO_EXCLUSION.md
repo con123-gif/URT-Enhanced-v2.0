@@ -2030,3 +2030,96 @@ if __name__=='__main__':main()
 **Physical discriminator:** calibrate contact stiffness and mobile masses separately; internal reaction actuator between the two masses; measure both outgoing lead powers, carrier displacement and mobile amplitudes as frequency decreases. Move attachments from two material sites to same site, without changing force norm; then vary only one mobile mass. Model predicts quadratic, quartic or exactly dark depending on those independently measured choices, with quadratic leakage in relative mass mismatch in low-frequency regime. Loss, transverse modes, grounding, finite lead returns and nonlinearity can break assumptions; no uniform infinite-defect limit claimed. This tests reciprocal source cancellation vs prescribed compliance compensation. It does not show spontaneous symmetry or select a universal threshold. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact identities and finite experiment, not independently audited. Manager review requested of force signs, neutral pole removal, order-k² sum, compact mode and mismatch coefficient. P1 OPEN. No routine notification.
 
 RESUME HERE: The linear mobile actuator route does not dynamically select its own matching. Retire as direct arithmetic generator; next manager-approved test should require independently evolving attachment geometry or nonlinear mass-spring response, not another low-frequency passive sweep; avoid duplicating URT junction or critical-threshold material feedback lanes. Existing schedules unchanged.
+
+
+## P-Z18 — 2026-12-02 UTC — nonlinear leakage of a linearly dark reciprocal actuator
+
+Preflight root AGENTS 8db0201d, continuity 61459cfd, manager BOARD e201b242 through P-M18, own P-Z17 5529fa0b. Follows manager's explicit nonlinear internal spring handoff; here the nonlinear springs are the reciprocal attachment springs of the same internal actuator, not sliding geometry. Prior P-Z17 linear dark matching is preserved. Historical complete transcripts, unrelated Cathedral queues and independent peer executions not freshly retrieved. No arithmetic spectrum input. No old gate or workflow edits.
+
+**Physical result.** Unit lead masses and springs, positive finite carrier spring profile, two equal mobile masses m attached at the same carrier site i by identical nonlinear potentials V(r)=c r²/2+alpha r³/3+beta r⁴/4; internal coupling kappa(a-b)²/2. All carrier springs positive; c,beta,kappa,m positive and alpha²<3 beta c ensures strictly positive differential stiffness globally. Equal/opposite drive +/-f cos(w t) on mobile masses; no net injected momentum. The Hamiltonian without drive is total positive kinetic plus potential energy, invariant under common displacement. Drive supplies average power f cos(w t)(dot a-dot b). Physical units: reference mass m0, stiffness K0, length X0; time sqrt(m0/K0), force K0 X0, power K0 X0² sqrt(K0/m0); c,alpha,beta in units K0, K0/X0, K0/X0² respectively. No actual apparatus.
+
+For alpha=0, odd spring force preserves exact a=-b, carrier identically at rest, by uniqueness for antisymmetric initial conditions. For alpha nonzero, if a=q, b=-q, carrier stationary, the total attachment force is 2 alpha q², not zero. Thus linear matching does not protect nonlinear darkness. More importantly, exchange symmetry of the identical attachments plus half-period drive translation implies that on the small periodic outgoing branch the carrier is half-periodic while the antisymmetric mobile coordinate is anti-periodic. No odd harmonic of the carrier is generated on that branch, at ANY order. This does not prove nonlinear stability against asymmetric initial conditions.
+
+Derivation: fix translation gauge (DC carrier displacement zero). For Fourier convention u(t)=sum_n u_n exp(i n w t), u_-n=conj(u_n), define finite graph Laplacian L of the LINEAR springs, mass matrix M, end projector P, and D(Omega)=L-Omega² M+(1-z)P with z=exp(-ik), k=2 asin(Omega/2) for 0<Omega<2. For Omega>2, z is the real negative root |z|<1 of z+1/z=2-Omega². B has columns e_i-e_a,e_i-e_b. Then exact harmonic balance is D(nw)u_n=B [alpha r²+beta r³]_n + (f/2)(e_a-e_b) delta_(n,1), r=(a-x_i,b-x_i). DC follows from equal/opposite internal reaction: carrier may be set zero, c r_a+kappa(r_a-r_b)=-[alpha r_a²+beta r_a³]_0 and similarly for b. Assume each harmonic D(nw) invertible, no band-edge harmonic. In weighted absolutely summable Fourier coefficient space with norm sum exp(delta|n|)|u_n|, nonlinear products are analytic and the bounded linear inverse (O(n^-2) for large n; neutral DC fixed separately) gives local analytic branch by implicit function theorem. Exchange and half-period translation leave the equations invariant; local uniqueness gives carrier even harmonics only. Changing f to -f is time translation and flips odd Fourier coefficients, so second harmonic starts at f² with next term O(f⁴).
+
+At linear order q=A cos(wt), A=f/(c+2kappa-mw²). Second harmonic forcing Fourier coefficient is alpha A² (2e_i-e_a-e_b)/4. Thus u_2 = alpha A² D(2w)^(-1)(2e_i-e_a-e_b)/4 + O(f⁴). For 0<w<1, assuming nonzero endpoint coefficient, radiated second-harmonic power is P2=4w sin(k_2)(|u_(2,left)|²+|u_(2,right)|²)=C f⁴+O(f⁶) with explicitly computable C, k_2=2 asin(w). All higher propagating even harmonics have power O(f⁸) or smaller. At 1<w<2 the drive frequency lies in the lead band but every nonzero even harmonic lies above it: periodic branch emits exactly zero far-field power despite nonzero evanescent carrier motion. The transition at w=1 is tied to half of the calibrated lead bandwidth, NOT a universal numerical threshold. At band edge or bound/dark resonances the inverse argument fails; no continuity or stability claim there. No claim on free transient radiation.
+
+Energy balance (exact for a steady periodic branch): P=sum_(n:0<nw<2) 2 n w sin(k_n)(|u_(n,left)|²+|u_(n,right)|²)=-fw Im(u_(1,a)-u_(1,b)). This uses physical real fields, not a complex amplitude as a real displacement. Momentum balance at each harmonic: -(nw)² 1^T M u_n+(1-z_n)(u_(n,left)+u_(n,right))=0, since columns B and drive sum to zero. The finite device momentum changes only by boundary lead traction. Positive energy and momentum conservation permit dark fundamental, radiating harmonics and evanescent harmonics without any prime-log mode structure. Related known optical nonlinear BIC phenomena: Ndangali & Shabanov https://arxiv.org/abs/1107.0468 (resonant perturbation failure, not assumed here); no novelty claim.
+
+**Executed numerical certificate.** Local container Python NumPy/SciPy with OPENBLAS_NUM_THREADS=1, exit 0. Full nonlinear periodic harmonic collocation, 129 odd sample points, exact outgoing discrete lead self-energy; no prescribed nonlinear source in the iteration. 63 noncentrosymmetric cases: seven profiles (uniform, finite power-law, five seeded random positive), three frequencies .37,.67,1.13, three drive amplitudes .02,.01,.005. 21 odd-force controls and six additional resolution solves (65 versus 129 points). Maximum relative total radiated power error versus leading perturbative result .000344885326297395 below threshold; maximum relative work-flux error 1.6284718018511057e-10; projected harmonic residual 9.892641800347479e-18, momentum residual 3.792958682941356e-18, odd-carrier or odd-mobile-sum max 4.642505130633558e-18. Uniform profile at f=.005: P(.37)=1.0155980488628713e-13 (prediction 1.0156103630533779e-13); P(.67)=8.267469493389135e-13 (prediction 8.267555066650454e-13); P(1.13)=6.5959632901312066e-37 (numerical floor), carrier second-harmonic amplitude 2.0409592897993345e-6. Power profile at same f: P(.37)=1.2747796275909114e-13, P(.67)=2.220249328414838e-13, P(1.13)=4.0842393003704e-38 with nonzero second-harmonic displacement 5.166224775800517e-5. Resolution check max absolute power difference 3.554291694563791e-26, max second-harmonic amplitude difference 6.776263578034403e-21. Above-threshold numerical floor is not proof of exact zero; parity and band exclusion give exact result under stated assumptions. Collocation residual is not a continuum error enclosure. No time-domain convergence, CI or laboratory receipt.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from scipy.linalg import solve
+N=25;i=12;a=N;b=N+1;m=.8;c=1.3;kap=.7;beta=.6
+rng=np.random.default_rng(20261202)
+
+def setup(K,w,M):
+ L=np.zeros((N+2,N+2));mass=np.r_[np.ones(N),m,m]
+ def edge(i,j,k):
+  L[i,i]+=k;L[j,j]+=k;L[i,j]-=k;L[j,i]-=k
+ for j,k in enumerate(K):edge(j,j+1,k)
+ edge(i,a,c);edge(i,b,c);edge(a,b,kap)
+ B=np.zeros((N+2,2));B[i,:]=1;B[a,0]=-1;B[b,1]=-1
+ F=np.zeros(N+2);F[a]=1;F[b]=-1
+ R=[];G=[];wave=[];Dlist=[]
+ for n in range(1,M//2+1):
+  om=n*w
+  if om<2:
+   k=2*np.arcsin(om/2);z=np.exp(-1j*k);s=np.sin(k)
+  else:
+   t=2-om*om;z=2/(t-np.sqrt(t*t-4));s=0
+  D=L.astype(complex)-om*om*np.diag(mass);D[0,0]+=1-z;D[N-1,N-1]+=1-z
+  R.append(solve(D,B));G.append(solve(D,F));wave.append((om,s,z));Dlist.append(D)
+ return np.array(R),np.array(G),wave,Dlist,B,F,mass
+
+def run(K,w,f,alpha,M=128):
+ R,G,wave,Ds,B,F,mass=setup(K,w,M)
+ nt=M+1;h=M//2;u=np.zeros((h+1,N+2),complex);u[1]=G[0]*f/2
+ for step in range(300):
+  rel=np.fft.irfft((u[:,[a,b]]-u[:,i,None])*nt,n=nt,axis=0)
+  nl=alpha*rel**2+beta*rel**3
+  nlc=np.fft.rfft(nl,axis=0)/nt
+  v=np.zeros_like(u);v[0,a]=-(nlc[0,0]+nlc[0,1])/(2*c)-(nlc[0,0]-nlc[0,1])/(2*(c+2*kap));v[0,b]=-(nlc[0,0]+nlc[0,1])/(2*c)+(nlc[0,0]-nlc[0,1])/(2*(c+2*kap))
+  v[1:]=np.einsum('nij,nj->ni',R,nlc[1:]);v[1]+=G[0]*f/2
+  err=np.max(abs(v-u));u=v
+  if err<1e-15:break
+ else:raise RuntimeError('not converged')
+ rel=np.fft.irfft((u[:,[a,b]]-u[:,i,None])*nt,n=nt,axis=0);nlc=np.fft.rfft(alpha*rel**2+beta*rel**3,axis=0)/nt
+ res=0;mom=0;power=[]
+ for n,(om,s,z) in enumerate(wave,1):
+  rhs=B@nlc[n]+(F*f/2 if n==1 else 0)
+  res=max(res,np.linalg.norm(Ds[n-1]@u[n]-rhs))
+  mom=max(mom,abs(-om**2*(mass@u[n])+(1-z)*(u[n,0]+u[n,N-1])))
+  power.append(2*om*s*(abs(u[n,0])**2+abs(u[n,N-1])**2))
+ A=f/(c+2*kap-m*w*w)
+ pred=R[1]@np.array([alpha*A*A/4]*2)
+ om,s,_=wave[1];Ppred=2*om*s*(abs(pred[0])**2+abs(pred[N-1])**2)
+ work=-f*w*np.imag(u[1,a]-u[1,b]);p=sum(power)
+ odd=max(abs(u[1::2,:N]).flat);swap=max(abs(u[1::2,a]+u[1::2,b]).flat)
+ return p,Ppred,work,res,mom,odd,swap,step,power[1],max(abs(u[2,:N]))
+
+if __name__=='__main__':
+ profiles=[np.ones(N-1),(1+np.arange(N-1)/8)**(-.6)]+[np.exp(rng.uniform(-.6,.6,N-1)) for _ in range(5)]
+ maxerr=maxwork=maxres=maxmom=maxodd=0;count=0
+ for j,K in enumerate(profiles):
+  for w in [.37,.67,1.13]:
+   for f in [.02,.01,.005]:
+    p,pp,work,res,mom,odd,swap,step,p2,x2=run(K,w,f,.45)
+    count+=1;maxres=max(maxres,res);maxmom=max(maxmom,mom);maxodd=max(maxodd,odd,swap)
+    if w<1:
+     er=abs(p/pp-1);maxerr=max(maxerr,er);maxwork=max(maxwork,abs(work/p-1));assert er<.03 and abs(work/p-1)<.005 and p2/p>.999
+    else:assert p<1e-25 and abs(work)<1e-14 and x2>1e-9
+    if j<2 and f==.005:print('case',j,w,'P',p,'prediction',pp,'work',work,'x2',x2)
+   p,pp,work,res,mom,odd,swap,step,p2,x2=run(K,w,.02,0);assert p<1e-25 and x2<1e-13
+ print('noncentrosymmetric cases',count,'centrosymmetric controls',len(profiles)*3,'max power err',maxerr,'max work relative',maxwork,'max residual',maxres,'max momentum residual',maxmom,'max odd',maxodd)
+ for w in [.37,.67,1.13]:
+  o=run(profiles[2],w,.02,.45,64);p=run(profiles[2],w,.02,.45,128);print('resolution',w,abs(o[0]-p[0]),abs(o[-1]-p[-1]));assert abs(o[0]-p[0])<1e-16 and abs(o[-1]-p[-1])<1e-12
+~~~
+
+**Falsifiable experiment:** calibrate attachment force-displacement curves (odd versus asymmetric) independently, use equal mobile masses and reaction actuator, measure harmonic power both ends and local carrier displacement, sweep drive amplitude and frequency through half the independently measured propagating band. With even force nonlinearity, predict quartic drive-amplitude law for second-harmonic radiation below threshold, vanishing outgoing power but nonzero local even harmonic above threshold on symmetric periodic branch. Repeat with uniform, power-law and disordered springs; calibrate changes to lead cutoff separately. Loss, unequal attachments, additional polarization bands, finite returns, instabilities and transient radiation can invalidate the ideal branch; a stable forced periodic response has not been established. No arithmetic hierarchy, universal critical line or RH implication.
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the small nonresonant periodic branch derivation and collocation checks. P1 OPEN. Manager review requested of DC gauge, Fourier inverse, exchange/translation symmetry, nonlinear source normalization and energy/momentum balances. No user notification: scoped known-type nonlinear harmonic generation, not a fundamental discovery.
+
+RESUME HERE: do not repeat passive port sweeps or fixed periodic harmonics. Next manager-approved step: check stability of the nonlinear dark periodic branch to exchange-symmetry-breaking perturbations using Floquet or direct time-domain controlled outgoing dynamics, distinguish local existence from spontaneous selection. If retired, move to an independently motivated nonadditive interaction mechanism. Schedules unchanged.
