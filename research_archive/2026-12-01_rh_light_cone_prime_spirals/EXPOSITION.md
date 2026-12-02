@@ -5418,3 +5418,68 @@ assert min(bad)>1e-6
 ~~~
 
 Manager handoff: causal instrument compensation for uniform calibrated damping is exact; test local rate uniformity independently, not just overall heat or quality factor. For nonuniform loss, the simple scalar correction is invalid in these controls even with exact mean and energy balance. I28 finite-domain causal support and spatial receiver quadrature remain separate. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped readout identities, P1 OPEN. Numerical checks were local; CI and independent audit not run. RESUME HERE: no more generic apparatus sweeps unless manager identifies a concrete limitation of the live geometric observable; follow independently generated geometry results and discriminate observable versus selection. No board, schedules, gates, workflows or earlier evidence changed. No substantial fundamental discovery notification.
+
+
+## X35 — 2026-12-02 UTC — phase-resolved vacuum energy versus measured thermal work
+
+Preflight: root AGENTS, continuity and protocol read; dedicated BOARD through P-M29, EXPOSITION through X34, PA28 and PSI23 inspected; latest branch commits through 971ee32c. Manager's distinct assignment is observable vs total apparatus energy, not another vacuum shape-minimization or generic damping sweep. M29 concerns relative hyperbolic scalar vacuum orbit energies, not an unsubtracted laboratory energy. X35 is a finite independent null apparatus, not an execution of M29's hyperbolic operator. Full historical archive and other recent specialist notes not exhaustively read. No prime/zero/golden inputs, no claim of literature novelty.
+
+Hypothesis: phase-dependent shape work observed in a classical wave simulator might be mistaken for the vacuum shape force even when independent calorimetry sees no phase-dependent internal energy. Test using a reciprocal, positive-energy complex oscillator ring (two real coordinates per site) with gap m>0, mass normalized, N=8, bond stiffness b_j exp(-2q), dimensionless shape q, twist theta on the closing bond only. H=(||p||^2+x* D x)/2; interpret complex variables as real pairs. D=m^2 I+B_theta* diag(b_j exp(-2q)) B_theta, B x are nearest-neighbor differences with x_N-exp(i theta)x_1 on last edge. For fixed q,theta energy is conserved by x''=-Dx. q and theta are externally controlled, not autonomous; changes in H are actuator work. Frequency units set time, energy unit hbar times frequency, temperature in same energy units (kB=hbar=1 for the following). Each positive frequency w_i counts twice in the real Hamiltonian. A canonical equilibrium protocol requires actual thermal contact and quasistatic work, not arbitrary prepared oscillation amplitudes.
+
+Exact distinction: F=sum_i [w_i+2T log(1-exp(-w_i/T))], U=sum_i w_i coth(w_i/(2T)), generalized force Q=-d_q F=-sum_i coth(w_i/(2T)) d_q w_i. U=F-T d_T F. At T=0, U=F=sum w_i. In the classical canonical model F_cl=2T sum log(w_i/T) up to q/theta-independent constants, U_cl=2NT by equipartition, Q_cl=-2T sum d_q w_i/w_i. Thus a nonzero phase-resolved equilibrium work need not indicate a zero-point force, and phase-independent calorimetry does not disprove phase-dependent free energy. Classical energy conservation at fixed q and theta is exact; during isothermal work the reservoir supplies/absorbs heat. The phase contrast is Delta A=A(pi)-A(0); isothermal work difference along q0 to q1 equals integral Delta Q dq=-[Delta F(q1)-Delta F(q0)]. In a cut-ring null control, changing closing phase has no effect (gauge-removable in any tree). For a background potential C(q)+J(theta), double contrast cancels it exactly; mixed term a q cos(theta) survives as -2a(q1-q0). A phase-only subtraction cannot ensure absence of phase-dependent mechanical or electromagnetic background. Mixed nuisance therefore requires independent calibration, e.g. cut/disconnected reference with identical actuators and material, not an assertion of automatic cancellation.
+
+Executed in local container: OPENBLAS_NUM_THREADS=1 python /tmp/x35.py, exit zero. Uniform ring, 3 power-law stiffness controls, 12 independent seeded random stiffness arrays; 192 force vs free-energy finite difference checks, 160 thermodynamic internal-energy comparisons, 192 cut controls, 48 integrated work contrasts, 16 high-T classical comparisons. Max absolute errors respectively 9.079804286e-8, 6.264326657e-8, 0, 3.801403636e-13, 7.882135833e-8. All predeclared assertions passed. For uniform q=0 the (Delta F,Delta U,Delta Q) at T=0: (.27055250,.27055250,.32160780); T=.1: (.26971050,.27186540,.31863962); T=.5: (.41922932,.08687645,.15698761); T=2: (1.56851582,.00262950,.27920490); T=10: (7.83923735,2.21727465e-5,1.38288962); T=100: (78.3923180,2.22216840e-8,13.8286745). At T=100 classical Delta U=0 exactly and Delta Q=13.82867446. Vacuum double contrast from q=0 to .25 is -.07271902714; example uncalibrated a=.03 gives mixed nuisance -.015 (20.6% of magnitude). No physical measurements, CI, independent audit or hyperbolic spectrum execution; high-T numbers involve cancellation, not rigorous interval error bounds. Model choices N,gap,b,T,q and test tolerances are independent demonstration values, not fitted constants.
+
+Reproduction (executed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import quad
+rng=np.random.default_rng(20261202)
+N=8; gap=.35; h=2e-5
+def spectrum(q,theta,bonds,cut=False):
+    b=np.array(bonds)*np.exp(-2*q); b[-1]*=(not cut)
+    B=np.eye(N,dtype=complex)-np.roll(np.eye(N,dtype=complex),-1,axis=1)
+    B[-1,0]=-np.exp(1j*theta)
+    D=gap**2*np.eye(N)+B.conj().T@np.diag(b)@B
+    l,V=eigh(D); w=np.sqrt(l)
+    dq=np.real(np.diag(V.conj().T@(-2*(D-gap**2*np.eye(N)))@V))/(2*w)
+    return w,dq
+def obs(q,th,b,T,cut=False,cl=False):
+    w,dw=spectrum(q,th,b,cut)
+    if cl:
+        F=2*T*np.log(w/T).sum();U=2*N*T;Q=-2*T*np.dot(dw,1/w)
+    elif T==0:
+        F=U=w.sum(); Q=-dw.sum()
+    else:
+        x=w/T; n=1/np.expm1(x)
+        F=np.sum(w+2*T*np.log(-np.expm1(-x))); U=np.sum(w*(1+2*n));Q=-np.dot(dw,1+2*n)
+    return np.array([F,U,Q])
+def contrast(q,b,T,cut=False,cl=False):return obs(q,np.pi,b,T,cut,cl)-obs(q,0,b,T,cut,cl)
+sets=[np.ones(N)]+[np.geomspace(.4,2.5,N)**p for p in [.5,1,1.5]]+[rng.uniform(.4,2.5,N) for _ in range(12)]
+maxforce=0;maxtherm=0;maxcut=0;maxwork=0;maxhigh=0
+for b in sets:
+    for T in [0,.1,.5,2,10,100]:
+        for q in [0,.25]:
+            a=contrast(q,b,T); fd=-(contrast(q+h,b,T)[0]-contrast(q-h,b,T)[0])/(2*h)
+            maxforce=max(maxforce,abs(a[2]-fd)); assert abs(a[2]-fd)<1e-7
+            if T>0:
+                dt=h*T; u=a[0]-T*(contrast(q,b,T+dt)[0]-contrast(q,b,T-dt)[0])/(2*dt)
+                maxtherm=max(maxtherm,abs(u-a[1]));assert abs(u-a[1])<1e-7
+            c=contrast(q,b,T,True);maxcut=max(maxcut,np.max(abs(c)));assert np.max(abs(c))<1e-10
+        if T in [0,.5,10]:
+            work=quad(lambda q:contrast(q,b,T)[2],0,.25,epsabs=1e-11)[0]
+            err=abs(work+contrast(.25,b,T)[0]-contrast(0,b,T)[0]);maxwork=max(maxwork,err);assert err<1e-10
+    cl=contrast(0,b,100,cl=True);qu=contrast(0,b,100)
+    maxhigh=max(maxhigh,abs(qu[2]-cl[2]));assert abs(qu[2]-cl[2])<1e-7
+    assert cl[1]==0 and abs(cl[2])>1e-4
+print('sets',len(sets),'force checks',len(sets)*6*2,'max FD',maxforce,'max thermo',maxtherm,'cut max',maxcut,'work max',maxwork,'high T force difference',maxhigh)
+for T in [0,.1,.5,2,10,100]:print('uniform',T,contrast(0,sets[0],T), 'classical', contrast(0,sets[0],T,cl=True) if T else None)
+q=.25; a=.03
+wall=lambda q,th: 17*q*q+2*np.cos(th)+a*q*np.cos(th)
+mixed=wall(q,np.pi)-wall(q,0)-wall(0,np.pi)+wall(0,0)
+assert abs(mixed+2*a*q)<1e-14
+print('mixed nuisance',mixed,'ideal vacuum double contrast',contrast(q,sets[0],0)[0]-contrast(0,sets[0],0)[0])
+~~~
+
+Manager handoff: a matched geometry/holonomy force contrast in M29 requires a quantum ground-state or independently calibrated finite-T protocol; an ordinary classical mode spectrometer can estimate candidate zero-point spectral sums mathematically but does not thereby measure a vacuum force. Measure temperature dependence, heat/actuator work and mixed nuisance in independently characterized reference apparatus. Isolated primitive contributions are not individually observable without justified subtraction of the other orbits. The flat ring result is an ordinary equilibrium control, not evidence of curvature or arithmetic selection. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite oscillator identities; P1 OPEN. No new fundamental discovery or decisive falsification of the overall hypothesis. RESUME HERE: await concrete live geometry/coupled gauge model and identify its independently measurable mixed response; do not repeat generic thermal ring sweeps. No changes to board, schedules, prior evidence, protected workflows or Cathedral gates.
