@@ -3220,3 +3220,57 @@ if __name__=='__main__':
 Physical protocol: prepare equal kinetic energy and zero net momentum on a closed 64-mass mechanical chain with calibrated spring potential, compare low/high spatial-band launch against broad phases, measure velocities with equal time resolution and independently calibrate energy conservation; quantify late-window binned power distances. Temperature, damping, sensor errors, finite ring, finite time, single-seed refinement and additional Toda integrals prevent equilibrium inference. Do not identify phase-space memory with arithmetic selection.
 
 RESUME HERE / manager handoff: AS30 fulfills manager P-M25 collective spectral test. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact finite model conservation; numerical finite-time robustness test INCONCLUSIVE as to autonomous equilibrium spectrum, not a decisive falsification of full model or RH-as-physics. No new physics notification. Avoid another generic mixing sweep absent an independently specified selection mechanism. Next candidate subject to manager lane review: derive observable temporal spectrum of a locally calibrated scale-dependent acoustic impedance, testing whether physical scale invariance and flux conservation yield any discrete structure beyond ordinary continuum power-law behavior; no imposed log frequency lattice, no duplicate of logarithmic-time geometry or compact scattering port. P1 OPEN. Existing schedules and previous records unchanged.
+
+
+## AS31 — local acoustic impedance, flux-conserving spectral threshold (2026-12-02)
+
+Manager BOARD blob 8872d454d1dc5de21fbe52bef20d40681d9eb3c8 explicitly assigns local acoustic impedance, measured temporal spectrum and continuum scaling. Prior AS30 blob 0356325f6b490c02ab49cc4a0fd3132b59f2b4d1 was inconclusive, no more generic mixing sweep. AGENTS read; independent RH directive supersedes Cathedral-specific queue. This is a constant physical sound-speed inhomogeneous material, not a prescribed logarithmic clock, compact scattering port, or quantum inverse-square bound-state repeat. Hypothesis: local conservative scale-dependent wave impedance could yield a universal critical frequency or logarithmically spaced observable resonances without supplying arithmetic. Test independently calibrated exponential gradient, power-law impedance with equal endpoint ratio, randomized positive gradients, uniform and abrupt step. Standard exponential horn cutoff is known physics (compare https://www.grc.com/acoustics/an-introduction-to-horn-theory.pdf and Loudspeaker and Headphone Handbook, 3rd ed., ch.1); do not claim it as novel or as RH evidence.
+
+Model: fixed cross-sectional area, positive static density rho(x), bulk modulus K(x), fixed c=sqrt(K/rho), impedance Z=rho c. Hence rho=Z/c, K=c Z. Real acoustic pressure p and particle velocity u obey p_t=-K u_x, rho u_t=-p_x. Direct multiplication yields exact positive energy density e=p²/(2K)+rho u²/2 and e_t+(pu)_x=0. Causal wave speed c is constant; no claim of logarithmic travel time. With e^(-i omega t), normalized pressure P=p/sqrt(Z), velocity U=sqrt(Z)u, g=d log Z/dx (inverse length), k=omega/c. Then P'=-gP/2+ikU, U'=gU/2+ikP. Define f=(P+U)/2, b=(P-U)/2; f'=ikf-gb/2, b'=-gf/2-ikb. The time-average flux is (|f|²-|b|²)/2, conserved exactly. In constant external media take unit incident f at left and no incoming b at right. Transfer M has determinant 1 and preserves diag(1,-1) by differentiation; T=1/|M22|² and R=|M21/M22|². For real g M21=conj(M12), so second-column norm gives R. For constant g each segment has generator square (g²/4-k²)I; q=sqrt(k²-g²/4). Exact M=cos(qL)I+sin(qL)/q * generator. Therefore T=[1+(g/2)² |sin(qL)/q|²]^(-1), analytic continuation below threshold and q=0 interpreted by continuity. For fixed g>0 as L->infty, k<g/2 gives -log T/(2L)->sqrt(g²/4-k²), at k=g/2 gives T=1/(1+g²L²/4), and k>g/2 has lower bound 1/(1+(g/2q)²)>0 (oscillates, does not converge). Thus true infinite-length propagation threshold depends on local dimensional gradient, omega_c=c|g|/2; no parameter-free half. Finite slab never has exactly zero T at real finite k; unity resonances omega_j=c sqrt(g²/4+(j pi/L)²), j>=1; high-j spacing tends to c pi/L, not logarithmic spacing. At zero frequency for any finite piecewise-smooth Z, all generators commute and T(0)=sech²(log(Zout/Zin)/2). This endpoint property is shared by randomized and power profiles, not arithmetic. For a sharp single interface same endpoint contrast yields this T at every frequency (ideal 1D interface). No prime, zeta mode, or arithmetic scale used. Ordinary evanescence is a spatial propagation phenomenon, not an energy instability or RH zero exclusion. Model valid for linear acoustics and static material; no feedback law dynamically selects g.
+
+Executed local Python/NumPy/SciPy transfer simulations, 4001 angular frequencies (units c=1 and arbitrary reference length=1, hence dimensionless omega), [0,4], step .001; 4 lengths, 3 constant gradients (one baseline duplicate), 3 power profiles at 256 and 512 cells, 32 random piecewise profiles plus reversal and exact subdivision, uniform. Physical incident pulse energy density proportional to omega² exp(-omega²/.8²) over tested band (truncated positive-frequency spectrum of a differentiated Gaussian; no prime input). Actual transmitted temporal Fourier energy is incident spectrum times T by linearity, not auxiliary eigenvalues. Integrals restricted to band; no time-domain waveform execution. Report T(.25), T(.5), T(.75), integrated transmitted fraction F, transmitted centroid (angular units), max flux discrepancy. Baseline L=8,g=1: .002936399,.058823529,.569896543,F=.676633846,centroid=1.05002311. L=4,16,24 T(.25)=.09096685,2.879784e-6,2.821499e-9 respectively; apparent decay rates .2996575,.3644107,.3986811,.4101249 for L=4,8,16,24 approach predicted .43301270 (finite prefactor). At cutoff T=.2,.05882353,.01538462,.00689655 exactly as predicted. First unity resonance .93104794,.63577714,.53717143,.51685078 respectively. For gradient .5,1,2 at L=8, cutoff .25,.5,1; F=.906960618,.676633846,.209611387, centroid=.943714137,1.05002311,1.37609211. With equal total log contrast 8 and length 8, power impedance Z=Z0*(1+r*x/L)^(8/log(1+r)), r=1,4,16, F=.605413453,.403340762,.172561725; T(.75)=.450482674,.212878132,.083770193. Max pointwise transfer refinement errors 2.32e-6,1.12e-5,7.15e-5. 32 seeded independent positive random gradients (mean exactly 1, 32 cells): T(.5) range .02919993-.25507905, F=.50172084-.70366538 (median .61934833), centroid=.99663164-1.08508763. Thus even fixing endpoint contrast does not fix measured spectrum. Reversed gradients preserve intensity to max 6.89e-15 (reciprocity; phase not measured), exact subdivision agrees <1e-12. Uniform T=1, incident centroid .90270333. Sharp interface T=.00134095068. Constant-gradient exact expression agrees max 1.43e-14, flux conservation max 1.49e-14 across listed calculations. This numerical discrepancy is conservation of stationary flux, not a time integration energy error. Random controls are descriptive, not a statistical discovery significance test. No laboratory or CI reexecution.
+
+Exact executed local script, save as as31.py, OPENBLAS_NUM_THREADS=1 python as31.py:
+~~~python
+import numpy as np
+from scipy.integrate import trapezoid
+w=np.linspace(0,4,4001); inc=w*w*np.exp(-w*w/.8**2); inc/=trapezoid(inc,w)
+def solve(g,L):
+    # transfer acting left -> right, track second column only
+    a=np.zeros(w.size,complex); b=np.ones(w.size,complex); dx=L/len(g)
+    for h in g:
+        q=np.sqrt((w*w-h*h/4).astype(complex)); C=np.cos(q*dx); S=dx*np.sinc(q*dx/np.pi)
+        a,b=(C+1j*w*S)*a-h*S*b/2,-h*S*a/2+(C-1j*w*S)*b
+    T=1/abs(b)**2; R=abs(a/b)**2
+    return T,R,max(abs(T+R-1))
+def exact(h,L):
+    q=np.sqrt((w*w-h*h/4).astype(complex));return 1/(1+(h*L/2)**2*abs(np.sinc(q*L/np.pi))**2)
+def metrics(g,L):
+    T,R,err=solve(g,L); f=trapezoid(inc*T,w); cen=trapezoid(w*inc*T,w)/f
+    return T,np.array([T[250],T[500],T[750],f,cen,err])
+def power(L,n,r):
+    x=np.linspace(0,L,n+1); return n*np.diff(np.log1p(r*x/L))/np.log1p(r) # mean g=1
+if __name__=='__main__':
+    for L in [4,8,16,24]:
+        T,m=metrics([1.],L); e=max(abs(T-exact(1,L))); assert e<1e-12 and m[-1]<1e-12
+        print('length',L,m,'rate at .25',-np.log(T[250])/(2*L),'exacterror',e)
+    for h in [.5,1,2]:
+        T,m=metrics([h],8); print('gradient',h,'cutoff',h/2,m)
+    for r in [1,4,16]:
+        T,m=metrics(power(8,256,r),8); t2,_=metrics(power(8,512,r),8); print('power',r,m,'refine',max(abs(T-t2)))
+    arr=[]; dif=[]
+    for seed in range(32):
+        g=np.random.default_rng(seed).uniform(.15,1.85,32);g/=g.mean(); T,m=metrics(g,8); arr.append(m)
+        rev,_=metrics(g[::-1],8); dif.append(max(abs(T-rev)))
+        assert max(abs(T-solve(np.repeat(g,2),8)[0]))<1e-12
+    print('random min',np.min(arr,axis=0),'max',np.max(arr,axis=0),'median',np.median(arr,axis=0),'reversal',max(dif))
+    T,m=metrics([0.],8);print('uniform',m)
+    # endpoint ratio same as exponential, abrupt step transfer = sech^2(4)
+    print('step T',1/np.cosh(4)**2,'incident centroid',trapezoid(w*inc,w),'expected decay exponent',np.sqrt(.25-.25**2))
+    for L in [4,8,16,24]:
+        g=np.array([1.]); T,_=metrics(g,L); print('first unity resonance',L,np.sqrt(.25+(np.pi/L)**2))
+~~~
+
+Physical discriminator: calibrate local density and bulk modulus independently, measure transmitted/reflected pressure and velocity with matched external media, check flux balance; varying constant g should shift cutoff in direct proportion, varying length should alter resonance frequencies but not infinite-length cutoff. Finite-size transmission, damping, realizability of large impedance contrasts, transverse modes, imperfect interface matching and finite detector bandwidth limit experimental applicability. No inference of universal physical law from g=1 normalization, and no logarithmic spectral sequence. Above threshold continuum is propagating, not necessarily reflectionless. This necessary discriminator fails for arithmetic specificity in the stated family; exact known model obstruction is not a broad RH-as-physics falsification.
+
+RESUME HERE / manager handoff: AS31 fulfills assigned local acoustic impedance task. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact positive energy, flux, finite slab transfer and continuum threshold; controls executed locally. Retire static scalar impedance gradient as a parameter-free arithmetic selector, not general dynamical geometry. No substantial new fundamental discovery; no user notification. Next only with distinct manager assignment: independently generated reciprocal medium dynamics with a calibrated length scale and a genuinely new selection mechanism; avoid duplicating spiral scale-coordinate, rotor, manager gauge stress, or already retired static wave thresholds. P1 OPEN. Previous records and schedules unchanged.
