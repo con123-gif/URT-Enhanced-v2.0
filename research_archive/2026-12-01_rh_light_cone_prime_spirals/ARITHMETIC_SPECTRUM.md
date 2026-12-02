@@ -1578,3 +1578,82 @@ if __name__=='__main__':
 **Interpretation and prediction.** A calibrated conservative coupled-mode waveguide can measure the order-sensitive transmitted action at fixed pulse input and junction positions, and the exact linear repeated-reflection control. No arithmetic labels or observed logarithmic prime spectrum arise in this model. Conservation alone cannot justify commuting scalar transmission factors. This is a scoped exclusion of the naive product mechanism, not decisive evidence against RH-as-physics or a new universal law. Do not send routine notification. Manager may audit.
 
 **RESUME HERE AS13.** Retire scalar transmission multiplication for ordinary reflective serial multiports. Next distinct test: independently constrained reflectionless/chiral multiport routing with unitary mode mixing and autonomous local nonlinear terms, determine whether a physically protected commuting *observable* (not assumed commuting amplitudes) survives rearrangement, with matched scrambled channel control. If only total norm is protected, reject this direct product route; explore dynamical selection of elementary cycles instead, coordinate with manager to avoid feedback-loop duplicate. Prior records, schedules and protected gates unchanged.
+
+
+## AS14 — 2026-12-02 UTC: reflectionless chiral multiport composition
+
+P1 OPEN. Manager handoff per latest BOARD P-M9, arithmetic lane; AS13 baseline blob e9d2db22d79f6ebba7f117919e9d34e1be77654d. Preflight read root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, latest BOARD including P-M9, lane tail, old continuity/state/log/protocol headers. No Cathedral native or CI claim; old research untouched. Prior AS13 results repository-reported, not rerun. Full old conversation records not retrieved. Status analytic model result plus executed local numerical certificate, PHYSICAL IDENTIFICATION PENDING.
+
+**Hypothesis.** Removing backward scattering might protect a nontrivial, order-independent multiplicative scalar observable that could support arithmetic structure without assuming commuting amplitudes. Test two forward-only polarization channels, fixed positive travel times and static Kerr sections, not a feedback loop. The channel model is an ideal chiral coupled-mode approximation: no backwards channel by construction, experimentally testable in a unidirectional waveguide; not a model of arbitrary relativistic fields. Units t=t_phys/t0, omega=omega_phys t0; delays d>0 in t0, field amplitude measured in a fixed action-density unit; nonlinear coefficients dimensionless phase per normalized intensity, chosen test values, not fits. No primes/zeta/golden constants prescribed. Finite forward causal support follows from each delay and time-local phase/mixing operation (idealized zero-thickness phase sections can be realized in retarded time by a finite common-delay Kerr section, adding common delays only).
+
+For one element A let U_A(omega)=R_A diag(exp(-i omega d_Aj)) R_A† using Fourier convention exp(-i omega t), and D_A=R_A diag(d_Aj) R_A† positive. In the linear limit, Q_A=i U_A† dU_A/domega=D_A (Wigner-Smith delay with this sign convention). Then for chronological AB, U=U_B U_A and
+Q_AB=D_A+U_A† D_B U_A, det U_AB=exp(-i omega (tr D_A+tr D_B)), tr Q_AB=tr D_A+tr D_B.
+The trace delay and determinant phase are protected, even though individual delays and polarized transmission are generally order dependent. Q_AB positive; spectral trace is independent of frequency for this pure-delay model. In any continuous scalar group character chi on U(2), positive real-valued chi is trivial (compact image in positive reals). For a unit-circle character, every SU(2) element is conjugate to its inverse, so chi on SU(2) takes values in {+1,-1}; connectedness makes it 1. Thus chi factors through determinant and is det^k for integer k (continuous circle characters). This classification is only for multiplicative scalar functions on the entire U(2), not arbitrary state-dependent or multielement observables. Protected phase exists but is a generic additive delay, not a mechanism selecting elementary prime factors or logarithmic spacings. Arbitrarily varying positive delays preserves all these identities. No universal identification of the arithmetic half threshold follows.
+
+Nonlinear section in local basis: p_j=|a_j|², a_j -> a_j exp(-i lambda(g_j p_j+c p_other)), then rotate back. This is the exact Hamiltonian flow of local density lambda*(sum g_j p_j²/2+c p_1 p_2) for unit propagation interval in retarded frame, with reciprocal cross-Kerr c, no external time switching. Norm/action N=int sum p dt exactly conserved; spectral first moment P=int Im(a† partial_t a)dt also conserved: change is -lambda int sum p_j partial_t(g_j p_j+c p_other)dt = -lambda int partial_t(sum g_j p_j²/2+c p_1 p_2)dt =0 for decaying or periodic pulses. Linear mixing and shifts preserve both by unitarity at each frequency. In narrowband envelope interpretation carrier plus first moment is the frequency-weighted action; do not identify the propagation generator with a common conserved longitudinal Hamiltonian across dissimilar static sections or assert exact full electromagnetic energy for this effective model. Nonlinear phase can change spectra while preserving N,P; no nonlinear frequency-by-frequency U(2) scattering matrix is presumed.
+
+**Executed certificate.** Local container, NumPy, OPENBLAS_NUM_THREADS=1 python /tmp/as14.py, exit 0. Linear 2001 frequencies [-4,4], two deterministic rotations, identical-axis control, 256 seeded scrambled axes/angles (not claimed Haar), and power-law delay controls d_j=j^p for j=1..4, p=.5,1,2. Pulse sampled on 128 time units, 2048,8192,16384 grid points, initial unit-action Gaussian exp(-t²/18+i .35t)*(1,.42 exp(.4i)), same input AB/BA. Positive delays [.65,1.45] and [.9,2.1], rotations exp(-i .47 sigma_y), exp(-i .68 (sigma_x+sigma_z)/sqrt(2)); self-Kerr [2.2,3.1] and [3.4,1.7], cross .8 and 1.1; gains 0,1,3. No chosen arithmetic labels.
+
+Linear generic max polarized |U00|² order difference .8212647848557926, max |(Q_AB-Q_BA)00| .540615042009867, sampled minimum delay eigenvalue 1.631072772579606. Max determinant and trace errors 4.03e-15 and 1.56e-15, unitarity error 8.89e-16. Shared-axis control polarized and delay differences below 6.7e-16. Note: trace equality is exact analytic, sampling just verifies implementation. Pulse at Ngrid=8192:
+gain | output channel 0 AB | BA | centroid AB | BA | overlap magnitude AB/BA
+---|---:|---:|---:|---:|---:
+0 | .671442318 | .712564986 | 1.90436888 | 1.87745360 | .996288640
+1 | .757622889 | .771456102 | 1.88787416 | 1.87779549 | .998325922
+3 | .881117736 | .867124169 | 1.84615814 | 1.91330518 | .982733159
+All displayed values reproduce at 2048 and 16384. Relative interferometric phase arg<BA,AB> at gain 3 = -.0970434773 rad. Shared-axis nonlinear control still yields small channel-0 difference .000186045 and nonidentical waveforms (overlap .999999644), whereas shared-axis linear control is identical. Kerr cross-channel phase modulation samples different retarded times under differing delays; removing reflections and aligning linear axes does not force nonlinear waveform composition to commute. Scrambled controls median abs channel-0 order difference .01584760538, 5th/95th percentiles .00167647/.03195497. Max errors in N,P for controls 6.67e-16,3.34e-16; pulse edge action |t|>50 below 7e-32 (periodic-grid boundary proxy only). Across scrambled linear controls maximum determinant/trace/uncertainty errors 4.44e-15,3.13e-15,1.34e-15 respectively (last is unitarity, not physical uncertainty); minimum delay eigenvalue >1.55. Power-law delay controls have max polarized order differences .4894263,.8663846,.8565704 and trace errors <=1.26e-14. No arithmetic-specific measurement exists: protected trace has the identical sum rule in every control.
+
+Reproduction (same executed script, compact):
+~~~python
+import numpy as np
+rng=np.random.default_rng(20261202)
+I=np.eye(2);X=np.array([[0,1],[1,0]],complex);Z=np.diag([1.,-1.]);Y=np.array([[0,-1j],[1j,0]])
+def rot(n,a):
+ n=np.array(n)/np.linalg.norm(n);return np.cos(a)*I-1j*np.sin(a)*(n[0]*X+n[1]*Y+n[2]*Z)
+A=(np.array([.65,1.45]),rot([0,1,0],.47),np.array([2.2,3.1]),.8)
+B=(np.array([.9,2.1]),rot([1,0,1],.68),np.array([3.4,1.7]),1.1)
+w=np.linspace(-4,4,2001)
+def U(s,w):
+ d,R,*_=s;return (R[None,:,:]*np.exp(-1j*w[:,None,None]*d[None,None,:]))@R.conj().T
+def D(s):
+ d,R,*_=s;return (R*d)@R.conj().T
+def linear(a,b):
+ ua,ub=U(a,w),U(b,w);v=ub@ua;u=ua@ub
+ q=D(a)+ua.conj().transpose(0,2,1)@D(b)@ua
+ p=D(b)+ub.conj().transpose(0,2,1)@D(a)@ub
+ de=max(np.max(abs(np.linalg.det(v)-np.exp(-1j*w*(sum(a[0])+sum(b[0]))))),np.max(abs(np.linalg.det(v)-np.linalg.det(u))))
+ te=max(np.max(abs(np.trace(q,axis1=1,axis2=2)-sum(a[0])-sum(b[0]))),np.max(abs(np.trace(q-p,axis1=1,axis2=2))))
+ ue=np.max(abs(v.conj().transpose(0,2,1)@v-I))
+ return np.max(abs(abs(v[:,0,0])**2-abs(u[:,0,0])**2)),np.max(abs((q-p)[:,0,0])),np.min(np.linalg.eigvalsh(q)),de,te,ue
+def wave(a,b,N=8192,gain=1):
+ t=np.arange(N)*128/N-64;dt=128/N;f=2*np.pi*np.fft.fftfreq(N,dt)
+ z0=np.exp(-t*t/18+1j*.35*t)[None,:]*np.array([[1.],[.42*np.exp(.4j)]])
+ z0=z0/np.sqrt(dt*np.sum(abs(z0)**2))
+ def obs(z):
+  p=abs(z)**2;F=np.fft.fft(z,axis=1)
+  return np.array([dt*p.sum(),dt/N*np.sum(f*abs(F)**2),dt*p[0].sum(),dt*np.sum(t*p),dt*np.sum(p[:,abs(t)>50])])
+ def step(z,s):
+  d,R,g,c=s;local=R.conj().T@z;local=np.fft.ifft(np.fft.fft(local,axis=1)*np.exp(-1j*d[:,None]*f),axis=1);p=abs(local)**2
+  local*=np.exp(-1j*gain*(g[:,None]*p+c*p[::-1]));return R@local
+ z=step(step(z0,a),b);y=step(step(z0,b),a);o=obs(z0);q=obs(z);p=obs(y)
+ phase=np.angle(dt*np.vdot(y,z))
+ return np.array([q[2],p[2],q[3],p[3],abs(dt*np.vdot(y,z)),phase,max(abs(q[0]-o[0]),abs(p[0]-o[0])),max(abs(q[1]-o[1]),abs(p[1]-o[1])),max(q[-1],p[-1])])
+C=(B[0],A[1],B[2],B[3]);print('linear generic',linear(A,B));print('linear commute',linear(A,C))
+for n in [2048,8192,16384]:
+ for gain in [0,1,3]:print('pulse',n,gain,wave(A,B,n,gain))
+print('commuting pulses',wave(A,C),wave(A,C,gain=0))
+vals=[];ls=[]
+for k in range(256):
+ R=rot(rng.normal(size=3),rng.uniform(0,np.pi));s=(B[0],R,B[2],B[3])
+ vals.append(wave(A,s,2048));ls.append(linear(A,s))
+v=np.array(vals);l=np.array(ls)
+print('scrambled',np.median(abs(v[:,0]-v[:,1])),np.quantile(abs(v[:,0]-v[:,1]),[.05,.95]),v[:,6:].max(axis=0))
+print('linear controls',np.median(l,axis=0),l.min(axis=0),l.max(axis=0))
+for p in [.5,1,2]:
+ a=(np.array([1.,2**p]),A[1],A[2],A[3]);b=(np.array([3**p,4**p]),B[1],B[2],B[3]);print('power-delay',p,linear(a,b),wave(a,b))
+assert max(v[:,6])<1e-12 and max(v[:,7])<1e-11 and max(v[:,8])<1e-12
+assert np.max(l[:,3:])<1e-12 and np.min(l[:,2])>0
+~~~
+
+**Physical prediction:** calibrate the two passive delay matrices separately by polarization-resolved coherent measurements. Swap serial sections and measure the determinant phase derivative (identical sum of four calibrated delays), the polarized spectral response (generically different) and time-resolved nonlinear output at the same incident action/first moment. A robust prime-specific delay spectrum cannot be attributed to this trace identity, since it survives generic arbitrary delays. This model is not a lab test, and does not exclude other physical mechanisms or prove RH.
+
+**RESUME HERE / manager handoff:** retire direct scalar multiplication of chiral multiport transmission as arithmetic generator. A protected scalar does exist, but only an ordinary determinant phase character for the linear group, with no arithmetic selection; positive scalar group characters trivial. Nonlinear observable ordering still differs. No substantial novel fundamental law, no routine notification. Next distinct direction subject to manager board: open chiral branching/recombining wave network in which path *counts* (not transmission amplitude) are measured by distinguishable emissions, test growth of irreducible path families against generic branching and scrambled controls. Avoid closed-feedback lane; if no autonomous discrete elementary labels, do not relabel paths as primes. Preserve prior records and schedules.
