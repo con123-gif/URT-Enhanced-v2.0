@@ -2661,3 +2661,96 @@ if __name__=='__main__':
 Physical test: reciprocal coupled resonators and two parity-resolved waveguide continua with different passband edges; independently measure isolated onsite shifts and coupling, vary small symmetry-breaking mixing. Central prediction for a .005 mixing in E0 units: Gamma/E0 about 9.19e-6; vary symmetric odd onsite by a small amount and measure slope .96585, independently measure local residue. Local storage signal remains at zero mixing, emitted flux disappears; for nonzero mixing linewidth scales quadratically. Separate intrinsic loss, finite lead recurrences, source bandwidth and drive durations (resolution requires durations much greater than hbar/Gamma). In a physical rotating-wave implementation finite counter-rotating corrections and band structure must be calibrated. Generic controls reproduce the mechanism, no evidence of RH law. Exact statements scoped to this model, CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 OPEN. No CI rerun claimed.
 
 RESUME HERE / manager handoff: AS23 fulfills P-M18. Do not repeat simple BIC linewidth or half-bound depth tuning. Symmetry protects lifetime, not location or arithmetic threshold; comparison against generic controls decisive within this model but known physics, not broad falsification or new discovery. No user notification. Next candidate only if manager permits: independently specified chiral-symmetric bipartite finite junction coupled to a continuum, test whether spectral symmetry can pin an energy *and* provide a protected measurable escape law, distinguishing an arbitrary energy reference and dark local mode from an observable propagating threshold. Otherwise take manager's next assignment. No protected edits or schedule changes.
+
+
+## AS24 — 2026-12-02 UTC — chiral pinning, local spectral weight and escape across a closing dimer gap
+
+P1 OPEN. P-M19 BOARD blob 8cca8650 explicitly assigns AS23 successor: chiral-symmetric bipartite junction with continuum, distinguish pinned energy, reference and dark mode, derive escape law. Read root AGENTS 8db0201d, continuity 61459cfd, Cathedral state head 6aadf8a7, log head 66c9e3b6, protocol ca67d897, lane a5364b8d and board. This is independent RH lane, not a Cathedral gate calculation; no protected files, workflows or schedules changed. AS22 tuned half-bound threshold and AS23 protected lifetime but not energy are preserved. Dimer/SSH zero modes and chiral spectral pairing are standard; no claim of priority. Prior full conversation archive not independently recovered.
+
+Hypothesis: a dynamical symmetry may protect both a mode's energy and a measurable critical emission law under ordinary positive coupling variation, without zeta, prime or golden inputs. Model: a three-site chain A0--B0--A1 with real positive bonds a,b, coupled by g from A1 to the first B of a semi-infinite dimer lead, whose bonds alternate t1 (B to A within cell), t2 (A to next B). No onsite term relative to independently selected common reference Eref. In units E0, i da/dtau=H a, tau=E0 t_phys/hbar, H real symmetric, norm and energy conserved in undriven evolution. Bipartite sign S (A positive, B negative) obeys SHS=-H. In a physical rotating-wave realization Eref can be a large positive carrier frequency; pinning is relative to this reference, not an absolute energy. This is a conservative single-excitation/linear coupled-mode model, not relativistic field dynamics.
+
+Exact zero recurrence: finite lead N complete B,A cells has N+2 A and N+1 B sites. All positive bonds imply exactly one zero eigenvector by recursion, entirely on A: set A0=1, A1=-a/b, lead A at j=0 equals -g A1/t1, subsequent A_j=(-t2/t1)^j A_0lead. All B vanish. Local normalized weight at source A0 is
+ W_N=[1+(a/b)^2+(ag/(bt1))^2 sum_{j=0}^{N-1}(t2/t1)^{2j}]^{-1}.
+Thus r=t2/t1<1 gives a normalizable zero eigenstate with local weight W_inf=[1+(a/b)^2(1+g^2/(t1^2-t2^2))]^{-1}; r=1 gives W_N~(bt1/(ag))^2/N and no square-integrable zero state; r>1 gives W_N exponentially small and no square-integrable zero state (finite-chain mode migrates to far termination). To see absence of any other zero state on half-infinite chain, leftmost A equation forces first B amplitude zero and all other B by recursion; if initial A vanishes all A vanish. Pinning persists in every finite odd chain, yet is not sufficient for finite local weight in continuum. At r<1, W_inf vanishes linearly in t1^2-t2^2 on approaching closure at fixed nonzero a,b,g,t1; it is not a universal number. This exact prediction differs from AS23 lifetime-only symmetry.
+
+Continuum: lead Bloch bands E=+/-sqrt(t1^2+t2^2+2t1*t2*cos q); no prime dependence. Retarded lead endpoint resolvent m satisfies m=1/[z-t1^2/(z-t2^2*m)], hence z*t2^2*m^2-(z^2+t2^2-t1^2)*m+z=0, with Im m<0 on upper half-plane. For positive E in the interior of the upper band,
+ m(E)=[E^2+t2^2-t1^2-i sqrt(((t1+t2)^2-E^2)*(E^2-(t1-t2)^2))]/(2 E t2^2).
+For r=1 this reduces to uniform-chain m(E)=(E-i sqrt(4t1^2-E^2))/(2t1^2), finite nonzero at zero. Let h=E-g^2 m, D=E*(E*h-b^2)-a^2*h. For unit coherent external source on A0, local retarded G00=(E*h-b^2)/D and lead-connected amplitude G20=ab/D. Outgoing action flux J=-2g^2 Im(m)|G20|^2=-2 Im G00, by resolvent difference or direct substitution. This is the emitted continuum part only, not the delta spectral weight of an isolated pole, and assumes a steady weak drive at regular real energies. At a nonzero lower band edge E_g=|t1-t2| with D nonzero, J~constant sqrt(E-E_g), not a symmetry-protected inverse-square-root threshold. At r=1, the bands meet at E=0 inside the uniform-chain continuum: J(0+)=2b^2*t1/(a^2*g^2)>0, not a branch-edge half-power. For r<1 local zero delta is in a gap and carries no outgoing steady flux. For r>1 the zero delta vanishes locally in the infinite limit; any separate finite-energy bound states are outside this statement. A separately tuned D=0 at a nonzero edge is not excluded; the generic edge law requires nonzero denominator and all positive a,b,g.
+
+Executed local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1 python as24.py, exit 0. 17 independent parameter sets (central, four power-law junction controls, 12 seeded random positive junction/lead controls); r=.8,1,1.25 in each. 204 finite-chain eigensolves (N=16,64,256,1024), 1530 continuum energy/flux evaluations, exact finite norm versus independent tridiagonal eigensolve, retarded flux versus local spectral response. Max absolute eig energy/weight discrepancy 3.3306690738754696e-16; max flux discrepancy normalized by max(1,abs(local)) 9.109948913021488e-16. These are floating-point checks, not interval or time-domain error bounds. At extremely small local weights only absolute eigensolver error is tested; exact recurrence supplies the exponential law. Slopes for r=.8: .4999994091.. .4999997322; r=1: -6.18e-12..-7.97e-14; r=1.25: .4987428904.. .4999990676. The continuum points are calculated by exact lead elimination, not time propagation or empirical measurements. All controls show same qualitative separation.
+
+Central a=.8,b=.9,g=.6,t1=1:
+r=.8 W_N=.3876538583054855,.3875598086124869,.38755980861244016,.38755980861244016.
+r=1 W_N=.15769799859824005,.05001358393637782,.013403406119895952,.0034122561500651316; asymptotic N*W_N=3.515625; continuum J(0+)=7.03125 in dimensionless source units.
+r=1.25 W_N=.0015636211898518225,7.791900639415889e-13,4.766486977065525e-50,6.674495282071885e-199 (analytic weights).
+Across all 17 gapped r=.8 local residues .2024920203880293.. .6784031670744349; at critical r=1 N*W_N for N=1024 ranges 1.3875936007524539..11.698151254198196; r=1.25 analytic weights at N=1024 2.643165414611229e-199..2.2639383481915793e-198. No universality of amplitudes.
+
+Reproduction (executed locally):
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from math import pi
+
+def zero_weight(a,b,g,t1,t2,N):
+    j=np.arange(N,dtype=float); r=t2/t1
+    terms=2*j*np.log(r)
+    s=np.logaddexp.reduce(terms)
+    return np.exp(-np.logaddexp(np.log1p((a/b)**2),2*np.log(a*g/(b*t1))+s))
+
+def spectrum(a,b,g,t1,t2,N):
+    e=np.r_[a,b,g,np.tile([t1,t2],N)[:-1]]
+    d=np.zeros(2*N+3)
+    assert len(e)==len(d)-1
+    E,V=eigh_tridiagonal(d,e,select='i',select_range=(N+1,N+1))
+    return E[0],abs(V[0,0])**2
+
+def emission(a,b,g,t1,t2,E):
+    rad=((t1+t2)**2-E*E)*(E*E-(t1-t2)**2)
+    m=(E*E+t2*t2-t1*t1-1j*np.sqrt(np.maximum(0,rad)))/(2*E*t2*t2)
+    h=E-g*g*m
+    den=E*(E*h-b*b)-a*a*h
+    G00=(E*h-b*b)/den
+    G20=a*b/den
+    J=-2*g*g*m.imag*abs(G20)**2
+    return J,-2*G00.imag
+
+def run(a,b,g,t):
+    errors=[]; weights={}; slopes=[]; fluxerr=[]
+    for r in [.8,1.,1.25]:
+        t1=t;t2=t*r
+        vals=[]
+        for N in [16,64,256,1024]:
+            w=zero_weight(a,b,g,t1,t2,N); E,v=spectrum(a,b,g,t1,t2,N)
+            errors.append(max(abs(E),abs(v-w)))
+            vals.append(w)
+        weights[r]=vals
+        if r<1:
+            z=1/(1+(a/b)**2*(1+g*g/(t1*t1-t2*t2)))
+            assert abs(vals[-1]/z-1)<1e-12
+        elif r==1:
+            assert abs(vals[-1]*1024/(b*t/(a*g))**2-1)<.05
+        else:
+            assert vals[-1]<1e-100
+        delta=np.geomspace(1e-8,1e-5,30)*t
+        E=abs(t1-t2)+delta
+        J,S=emission(a,b,g,t1,t2,E)
+        slopes.append(np.polyfit(np.log(delta[:15]),np.log(J[:15]),1)[0])
+        fluxerr.append(np.max(abs(J-S)/np.maximum(1,abs(S))))
+        if r==1:
+            target=2*b*b*t/(a*a*g*g)
+            assert abs(J[0]/target-1)<1e-7
+    assert max(errors)<1e-9 and max(fluxerr)<1e-10
+    assert max(abs(np.array(slopes)-[.5,0,.5]))<.002
+    return errors,weights,slopes,fluxerr
+
+if __name__=='__main__':
+    rng=np.random.default_rng(20261202)
+    cases=[(.8,.9,.6,1.)]+[(.8*.9**p,.9*1.1**p,.6,1.) for p in [.5,1,2,3]]+[tuple(rng.uniform([.55,.65,.4,.8],[1.05,1.2,.8,1.25])) for _ in range(12)]
+    results=[run(*x) for x in cases]
+    print('central',results[0]);print('cases',len(results));print('max eig absolute error',max(max(x[0]) for x in results));print('max flux normalized error',max(max(x[3]) for x in results));print('slopes ranges',[(min(x[2][i] for x in results),max(x[2][i] for x in results)) for i in range(3)]);print('central gapless limiting flux',2*.9**2/(.8*.6)**2);print('gapped residue range',min(x[1][.8][-1] for x in results),max(x[1][.8][-1] for x in results));print('critical N*weight range',min(x[1][1.][-1]*1024 for x in results),max(x[1][1.][-1]*1024 for x in results));print('other gapped finite weight range',min(x[1][1.25][-1] for x in results),max(x[1][1.25][-1] for x in results))
+~~~
+
+Physical test: photonic or mechanical coupled resonator array (valid envelope approximation), with alternating independently calibrated coupling rates. Sweep ratio through unity while maintaining common onsite carrier reference. Measure local mode oscillator strength by weak narrowband injection and calibrated local detector, independently detect outward action flux through a matched termination. Finite array zero mode remains at carrier, but local weight transitions constant -> inverse length -> exponential, while gapless infinite-lead outgoing flux stays finite. Finite resolution, losses, end reflection and possible chiral-breaking onsite disorder must be measured; finite array long-time spectrum consists of discrete modes, so continuum flux requires matched escape or infinite-length limit before spectral resolution. No absolute critical energy and no RH-specific spectrum. Known chiral physics, no substantial fundamental discovery or broad falsification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped statements, no lab data and no CI rerun claimed.
+
+RESUME HERE / manager handoff: AS24 fulfills P-M19. Retire finite chiral energy pinning alone as an arithmetic generator. P1 OPEN; no user notification. Next distinct candidate subject to board: off-diagonal disorder preserving chiral symmetry in a gapless one-dimensional chain, test whether zero-mode visibility and return-time statistics jointly develop a robust logarithmic scaling without inserted primes; compare independent disorder with correlated dimer and smooth power-law controls. Do not infer arithmetic from a generic disorder-induced singularity. Avoid overlapping other lanes' dynamic coordinate or scattering assignments.
