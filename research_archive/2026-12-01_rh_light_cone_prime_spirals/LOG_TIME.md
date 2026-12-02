@@ -3169,3 +3169,111 @@ if __name__=='__main__':
     assert abs(c[0])<.03 and abs(d[0])<.04
     assert a[0]>2*b[0] and a[0]>.05
 ```
+
+
+## L29. Two-dimensional wave dilution changes the marginal restoring law: the half exponent is not universal to logarithmic phase
+
+Handoff BOARD P-M19, L28 receipt dd194d57911bebf3707de8a144c4bf336cc2dd63 / log blob fe549d86b5d4d71da6d10c475d2fe89c2017ba27. AGENTS and current handoff/log reviewed. Older complete transcripts not retrieved this run. The manager requested a different spatial dimension, after L28 established 1D cubic residual phase with outgoing flux. Independent comparison: same local scalar field in 2D, compare cubic, linear, critical absolute-value quadratic restoring force, amplitude controls, random initial condition and smooth regularization. No prime, golden, or zeta inputs. Literature check: Masaki and Segata, Modified scattering for the quadratic nonlinear Klein-Gordon equation in two dimensions, Trans AMS 370 (2018), 8155–8170, https://doi.org/10.1090/tran/7262, arXiv:1612.00109v2 equations (1.1)–(1.6), Theorem 1.1 (final-state problem, small weighted data). Their theorem concerns construction from asymptotic data; it is not invoked to certify the finite Cauchy runs here. Known modified-scattering mechanism, not a new literature-priority result.
+
+### Critical dimension versus power
+
+Normalize cutoff frequency m and wave speed c to 1, use dimensionless field u after independently chosen displacement normalization. In d flat spatial dimensions take the positive Hamiltonian density
+
+    e=(u_t²+|grad u|²+u²)/2 + g |u|^(q+1)/(q+1), q>1, g>=0,
+
+and field equation u_tt-Delta u+u+g |u|^(q-1)u=0. Physical units before normalization: g has frequency²/displacement^(q-1), c length/time, m inverse time. Local energy current j=-u_t grad u and e_t+div j=0 follow by multiplication by u_t. No chemical potential, rotating background or prescribed logarithm.
+
+In hyperbolic coordinates inside the forward cone, tau=sqrt(t²-|x|²), y in unit hyperbolic d-space, let v=tau^(d/2)u. The exact equation is
+
+    v_tau_tau+v+g tau^[-d(q-1)/2] |v|^(q-1)v
+      + tau^-2 [d(2-d)v/4-Delta_Hd v]=0.
+
+Thus if the rescaled amplitude approaches a nonzero regular profile, the nonlinear phase correction at leading order is logarithmic precisely at d(q-1)/2=1, provided there is nonzero projection of restoring force onto the fundamental. The leading phase derivative from resonant balance is g A^(q-1) C_q/(2 tau) at this marginal exponent, where C_q=(1/pi) int_0^(2pi) |cos x|^(q+1) dx and v=A cos(Phi); other terms and integrable error require separate estimates. L28 d=1,q=3 gives C_3=3/4 and half-power dilution. In d=2,q=2, C_2=8/(3pi) so
+
+    u ~ A/tau cos[tau + (4g A/(3pi)) log(tau/tau0)+phase].
+
+Here the amplitude decays as tau^-1, NOT tau^-1/2, even though the residual log remains. Cubic q=3 in d=2 is short range at leading order (tau^-2). A smooth signed u² force is not the force |u|u: its cos² fundamental vanishes. The logarithmic effect depends on the actual constitutive response and dimensional spreading, not merely any quadratic energy or a critical half value.
+
+To test a physically smooth near-zero response, replace |u|u with u(sqrt(u²+delta²)-delta), delta>0. The positive potential is g[(u²+delta²)^(3/2)-delta³]/3-g delta u²/2, obtained by integrating the force, nonnegative since its derivative has sign u and value zero at u=0. For |u|<<delta the restoring force is g u³/(2delta)+O(g u⁵/delta³), so fixed nonzero delta reverts to the 2D short-range cubic power at late time. The order of t->infinity and delta->0 matters: a finite window with |u|>>delta may appear marginal while any fixed smoothing suppresses the secular log asymptotically under the regular scattering assumptions. This yields an experimental discriminator for apparently log-periodic response in a smooth physical medium.
+
+### Local radial full-field simulation
+
+2D radial reduction, radius 430, cell-center r_i=(i+1/2)dr, finite volume laplacian with zero normal flux at center and outer boundary, exact unit-mass oscillator step between symmetric gradient/nonlinearity kicks. Lattice energy is onsite radial mass r_i dr times local displacement/velocity/potential energy plus positive face gradients r_face*(u_{i+1}-u_i)^2/(2dr). Overall 2pi factor cancels all ratios. Continuous-time lattice energy exactly conserved by symmetric face form. Region energy with w=exp[-(r/20)^2] and half-sum face weights has incoming rate -sum Delta w * r_face Delta u/dr * mean neighboring p. This is local energy flow, no imposed phase. End 100pi<430, so outer boundary no continuum reflection from compact central preparation; Gaussian data not compact and discrete wave tails not literally bounded by continuum causal cone. Displacement .12 exp(-r²/32), half .06, initial p=0 except seeded random radial cosine profile and localized velocity. g=.4 for absolute-value quadratic, cubic g=1, free g=0; smooth delta=.02. dr=.1, dt=2pi/256 and baseline refinement dr=.05, dt=2pi/512. Local phase from z=t u-i(t p+u) at r≈0 after full carrier periods. Fit on t>=90 and >=180; compare independent mean |z| to predicted leading coefficient. No fit to arithmetic targets. Spatial and temporal refinement both performed together, not isolated separately.
+
+Final execution `OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_radial_critical_dimension.py`, exit 0. Initial six-case execution also exit 0 before adding smoothing control; no failed runs. Results (late window t>=180):
+
+| model | measured log slope | asymptotic leading prediction | late normalized amplitude | final region energy fraction |
+|---|---:|---:|---:|---:|
+| critical | .33092074 | .28653681 | 1.68784116 | .04624052 |
+| half amplitude | .20397037 | .15210346 | .89596334 | .05246028 |
+| linear | .06254368 | 0 | 1.91733036 | .06037285 |
+| cubic | .06436832 | 0 | 1.87413988 | .05767672 |
+| random critical | .33754971 | .29182042 | 1.71896415 | .05081483 |
+| refined critical | .33091688 | .28653151 | 1.68780993 | .04623964 |
+| smooth near-zero | .09106640 | 0 | 1.72499172 | .04874475 |
+
+Max relative total-energy drift 1.640e-5 (refined baseline 4.100e-6), max normalized integrated regional energy discrepancy .0009602. Baseline peak regional flux .00059245 in radial energy units; all cases nonzero. Refined slope difference 3.86e-6. The linear control retains finite-window residual .06254, so absolute coefficient accuracy remains limited by incomplete asymptotics. Nevertheless full minus half-amplitude slope change .12695037 versus prediction .13443335; smooth slope is 27.5% of unsmoothed, even with comparable late normalized amplitude. For smooth case the late actual field amplitude <= about .01, below delta=.02, consistent with crossover. Neither numerical finite-time control proves asymptotic absence of log; the leading short-range scaling gives the separate conditional explanation. The initial shapes are matched, not total energy across different potentials. No lab or CI claim.
+
+Physical test: radial gapped elastic sheet with calibrated positive restoring law, launch a localized radial packet, measure actual displacement decay and residual phase relative to measured gap. Compare a nonanalytic restoring law to an independently characterized rounded near-zero law, changing cutoff delta while retaining large-displacement stiffness. As wave dilutes, crossover should occur when |u| comparable to delta, and residual phase accumulation should be suppressed without suppressing outgoing energy flux. Different amplitude changes the residual coefficient rather than selecting a universal frequency. This gives a quantitative falsifier; a stationary universal residual across physical power laws, smoothing and amplitude controls would require another mechanism. Known modified-scattering theory; no new fundamental physical discovery, nor broad RH-as-physics falsification. **CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING** for exact PDE transform and finite certificates, conditional leading-order phase balance. L28 half exponent is dimension-specific, not necessary for log time itself. No prime-specific inference or proof of RH.
+
+**RESUME HERE:** do not repeat dimension/power sweeps. Test a genuinely reciprocal reference and nonlinear phase comparison in two fields with a symmetry that constrains relative phase, with independently measured flux and amplitude variations. Require a nonzero protected residual, not ordinary identical-channel cancellation. Otherwise retire dispersive phase as arithmetic selector while retaining it as physical log-time mechanism. Manager owns subsequent prioritization.
+
+### Reproduction (executed locally)
+
+```python
+#!/usr/bin/env python3
+"""2D radial local KG, power-law discriminator for logarithmic phase."""
+import numpy as np
+from scipy.integrate import cumulative_trapezoid
+
+def run(name,g,q,amp,random=False,dr=.1,steps=256,smooth=0.):
+    N=round(430/dr); r=(np.arange(N)+.5)*dr; faces=np.arange(1,N)*dr
+    dt=2*np.pi/steps; c=np.cos(dt); s=np.sin(dt)
+    u=amp*np.exp(-r*r/32); p=np.zeros(N)
+    if random:
+        rng=np.random.default_rng(20261202)
+        u*=1+sum(rng.uniform(-.12,.12)*np.cos(j*r/5) for j in range(1,5))
+        p=.02*np.exp(-r*r/32)*np.cos(r/3)
+    w=np.exp(-(r/20)**2); wb=(w[:-1]+w[1:])/2
+    def accel(u):
+        f=faces*np.diff(u)/dr
+        restoring=g*(np.sqrt(u*u+smooth*smooth)-smooth)*u if smooth else g*np.abs(u)**(q-1)*u
+        return np.diff(np.r_[0.,f,0.])/(r*dr)-restoring
+    def observe(t):
+        V=g*((u*u+smooth*smooth)**1.5-smooth**3)/3-g*smooth*u*u/2 if smooth else g*np.abs(u)**(q+1)/(q+1)
+        on=r*dr*((p*p+u*u)/2+V)
+        bond=faces*np.diff(u)**2/(2*dr)
+        E=on.sum()+bond.sum(); region=w@on+wb@bond
+        flux=-np.diff(w)@(faces*np.diff(u)/dr*(p[:-1]+p[1:])/2)
+        # nearest-cell readout; radial origin limit checked by grid refinement.
+        return t,E,region,flux,t*u[0],t*p[0]+u[0]
+    rows=[observe(0.)]
+    for n in range(1,steps*50+1):
+        p+=dt/2*accel(u)
+        u,p=c*u+s*p,c*p-s*u
+        p+=dt/2*accel(u)
+        if n%(steps//8)==0: rows.append(observe(n*dt))
+    R=np.array(rows); tt=R[::8,0][1:]; z=(R[::8,4]-1j*R[::8,5])[1:]; ph=np.unwrap(np.angle(z))
+    out=[]
+    for lo in [90,180]:
+        cut=tt>=lo; slope=np.polyfit(np.log(tt[cut]),ph[cut],1)[0]
+        A=np.mean(abs(z[cut])); pred=4*g*A/(3*np.pi) if q==2 and not smooth else 0
+        out.append((slope,pred,A))
+    drift=np.max(abs(R[:,1]/R[0,1]-1)); cont=np.max(abs(R[:,2]-R[0,2]-np.r_[0,cumulative_trapezoid(R[:,3],R[:,0])]))/R[0,1]
+    print(name,'dr',dr,'slopes/pred/A',out,'energy drift',drift,'region fraction',R[-1,2]/R[0,2],'flux',max(abs(R[:,3])),'continuity',cont,flush=True)
+    assert drift<.003 and cont<.003 and R[-1,2]<.3*R[0,2]
+    return out[-1]
+
+if __name__=='__main__':
+    a=run('critical quadratic',.4,2,.12)
+    b=run('half amplitude',.4,2,.06)
+    c=run('linear',0.,2,.12)
+    d=run('cubic control',1.,3,.12)
+    e=run('seeded critical',.4,2,.12,True)
+    f=run('refined critical',.4,2,.12,dr=.05,steps=512)
+    s=run('smoothed quadratic',.4,2,.12,smooth=.02)
+    assert s[0]<.6*a[0]
+    assert abs(a[0]-a[1])<.06 and abs(e[0]-e[1])<.06
+    assert abs(a[0]-f[0])<.01
+    assert abs(c[0])<.08 and abs(d[0])<.08 and a[0]>1.35*b[0]
+```
