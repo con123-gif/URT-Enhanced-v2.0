@@ -4938,3 +4938,70 @@ for N in [64,128,256]:
 Falsifiable lab prediction: equal-charge particles on circular guides with independently calibrated spacing, repulsion and masses, measure low-q oscillation dispersion and static density response before/after screening and isotope/mass changes. In units above, screening saturates omega²/q², while unscreened logarithmic slope in log(1/q) is 2; static response is independent of masses at fixed geometry and harmonic approximation. Actual ion trap constraints, finite temperature, transverse modes, retardation, screening from surroundings, field momentum and dissipative readout require modeling. This is known nonrelativistic collective physics, not a discovered fundamental arithmetic law.
 
 RESUME HERE / manager handoff: C22 exact marginal-log acoustic mechanism and static observable are independently derived and numerically checked. The logarithm is generic to the interaction tail, NOT an arithmetic ladder; retire direct candidate, no additional Coulomb power sweeps. The instantaneous group-speed divergence is a clear causal limitation, not a physical prediction at arbitrary wavelengths. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped results, manager audit pending, P1 OPEN. Next distinct certification should prioritize an independent physical observable of manager's arithmetic-vs-nonarithmetic geometric candidates if requested, or a causal carrier that generates discrete hierarchy rather than another generic log correction. No routine notification or schedule changes.
+
+
+## C23 — 2026-12-02 UTC — causal local spin confinement, discrete hierarchy and exact oscillator-strength ceiling
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD 2445f8e9 (P-M16), CERTIFICATION dd68fa3a; current conversation. C22 instantaneous long-range Coulomb collective carrier retired; manager requests a causal local carrier with a genuine independently generated discrete hierarchy and normalized oscillator strengths. No Cathedral reconstruction, no prime/zeta input. Full older transcripts not recovered. Known physical background: James, Konik and Robinson, https://doi.org/10.1103/PhysRevLett.122.130603 (2019); Ramos et al., https://doi.org/10.1103/PhysRevB.102.014426 (2020); Suzuki and Suga, https://arxiv.org/abs/1902.05169 (2019). Meson confinement and Airy spectra are known; no novelty claim.
+
+Physical hypothesis: locally interacting spins in a ferromagnet can generate discrete internal energies through string tension, not a stipulated arithmetic frequency ladder. Start from periodic spin-1/2 chain H=-J sum Z_i Z_(i+1)-h_z sum Z_i-g sum X_i, J,h_z,g positive energies. Lattice spacing a, physical time in units hbar/J. Relative to all-up product state's diagonal energy, one contiguous reversed domain of r sites has two walls and energy 4J+F r, F=2h_z. Project onto the two-wall sector at total momentum zero: each length can increase/decrease by one through two boundary flips, giving hopping -T, T=2g. The projected relative-coordinate Hamiltonian, dropping the common 4J, is H_rel=F R-T(S+S^*), r=1,2,..., with a hard wall at r=0; on finite periodic L use r=1,...,L-1. This projection omits vacuum and four-or-more-wall processes; not an exact full-chain sector. The normalized zero-momentum one-spin-flip source is the r=1 state. It measures a projected dynamical response, not the actual interacting ground-state structure factor. Both full and projected operators are Hermitian and conserve norm and energy. The full local bounded-spin Hamiltonian has a Lieb-Robinson cone (exponential tails, not strict relativistic causality).
+
+Exact spectral discriminator: F>0 makes the diagonal operator F R compact-resolvent and hopping has norm <=2T. Min-max gives |E_n-F n|<=2T, n=1,2,..., for H_rel. Thus E_n/n->F and high-level count N(E)=E/F+O(1) at fixed F,T, not a logarithmic frequency ladder, nor an E log E count. Weak tension low levels instead satisfy the continuum approximation E_n+2T approximately (T F²)^(1/3) times the positive Airy zero a_n: expand hopping as -2T-T d²/dr² and scale length (T/F)^(1/3) sites. Airy zeros grow as n^(2/3), also not logarithmic; the approximation requires low n and small F/T, not a uniform high-energy theorem. On finite L these inequalities apply up to n=L-1.
+
+Exact probe-strength ceiling (independent of level approximation): S|r>=|r+1>, [R,S]=S, [S^*,S]=|1><1| on the half-line. Eigenstate stationarity yields 0=<[H_rel,S]>=F<S>-T |u(1)|². Hence normalized line strength w_n=|u_n(1)|²=(F/T)<S>_n<=F/T. Real eigenvectors can be chosen and <S> is real by the identity. Eigenvectors lie in domain R and S preserves it. Any m resolved levels carry total weight <=min(1,m F/T), even if energy spacings shrink. Finite N=L-1 or numerical truncation adds exactly w_N=|u(N)|² on the left correction: w_1-w_N=(F/T)sum_r u(r+1)u(r). For arbitrary real diagonal V, replace F sum by sum (V(r+1)-V(r))u(r+1)u(r); no constant F bound for general power controls. This is a local projected response identity, not a bound on all full-chain spectroscopy. As F/T->0 at fixed n, <S>->1 since E_n+2T->0 by finitely many slowly varying trial vectors supported on r up to order (T/F)^(1/3), and H_rel+2T=F R+2T-T(S+S^*) is a sum of positive forms. Thus w_n/(F/T)->1. Each individual low line fades as confinement disappears despite a growing number of lines. Sum of all line weights is exactly 1 by completeness. Distinguish weak-tension and high-n limits.
+
+Exact causal transport check in projected coordinate: |d<aR>/dt|<=2Ta/hbar from the hopping commutator; any diagonal V drops out. This is an expectation-speed bound, not a strict front. Stronger amplitude tail: interaction picture of V leaves only nearest-neighbor hopping of norm <=2T, so transition across d sites requires at least d Dyson factors, and |<r+d|U(t)|r>|<=sum_(m>=d)(2T |t|/hbar)^m/m!. All this follows from local domain-wall motions, no arithmetic.
+
+Executed local OPENBLAS_NUM_THREADS=1 python /tmp/c23.py exit 0. 15 linear-tension finite tridiagonal spectra (three boundaries, five tensions), 15 power/disorder controls, three relative-coordinate unitary evolutions (101 times), nine full spin-chain unitary evolutions (51 times, L=8,10,12, g/J=.025,.05,.1). Full projected block checked independently by explicit domain basis for all nine cases. Maximum linear commutator residual 6.94e-17; control residual 5.55e-17. At T=1, F=.1,.03,.01,.003,.001 the first scaled energies 2.31842822,2.32929553,2.33387443,2.33621137,2.33719609 approach Airy 2.33810741; max first-eight relative errors .0446137,.0185972,.0087098,.0038544,.0018434. At F=.001, first-eight w/F range .9816183.. .9961016, consistent with the exact ceiling. N=256 outer boundary weight max 3.25e-36 at weakest F; N=512 and 1024 scaled energies agree to ~3e-14 absolute on displayed values. At F=.01, power controls V=10F(r/10)^p, p=.5,1,2, clean first-16 total weights .04324894,.14625419,.47222723 respectively; four bounded independent diagonal disorder controls per p preserve the general commutator identity but not the constant-F ceiling. They match V at r=10, not bandwidth. No prime or zeta parameters.
+
+Relative dynamics F=0,.01,.1, T=1, dimensionless t<=20: observed maximum finite-difference <r> speeds 1.69725,1.69124,1.64404 (bound 2); maximum mean positions 33.9610,33.7576,18.4889 respectively. Maximum norm/energy errors 5.40e-13/2.63e-13. Full spin chain raw uniform one-flip state, J=1,h_z=.025, t<=10, L=12: leakage out of two-wall sector .0045507,.0180752,.0703016 at g=.025,.05,.1, max return-probability error .0045462,.0180030,.0691752, max complex return-amplitude error .0080390,.0196440,.0439840. At L=8 corresponding leak .0027322,.0108734,.0426206. Maximum norm/energy errors across nine 1.10e-13/4.10e-13. Increasing size increases leakage for this bare initial state; no uniform thermodynamic or long-time projection bound claimed. This is a deliberately measured truncation error, not an experimental ground-state spectroscopy result.
+
+Executed reproduction (same script):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import ai_zeros
+from scipy.sparse import diags,coo_matrix
+from scipy.sparse.linalg import expm_multiply
+rng=np.random.default_rng(20261202)
+zeros=-ai_zeros(8)[0]
+T=1.; errors=[]
+for N in [256,512,1024]:
+ for F in [.1,.03,.01,.003,.001]:
+  r=np.arange(1,N+1);V=F*r
+  E,U=eigh_tridiagonal(V,np.full(N-1,-T),select='i',select_range=(0,7));w=U[0]**2;corr=np.sum(U[:-1]*U[1:],axis=0)
+  err=np.max(abs(w-U[-1]**2-F/T*corr));errors.append(err)
+  assert err<1e-11 and max(w)<=F/T+max(U[-1]**2)+1e-12
+  a=(E+2*T)/(T*F**2)**(1/3);print('linear',N,F,'airy first',a[0],'max rel',max(abs(a/zeros-1)),'w/F range',min(w/F),max(w/F),'edge',max(U[-1]**2))
+print('linear commutator max',max(errors))
+N=512;r=np.arange(1,N+1);F=.01;ctrl=[]
+for p in [.5,1,2]:
+ for seed in range(5):
+  V=F*10*(r/10)**p
+  if seed:V=V+F*.3*rng.uniform(-1,1,N)
+  E,U=eigh_tridiagonal(V,np.full(N-1,-T),select='i',select_range=(0,15));w=U[0]**2;rhs=np.sum(np.diff(V)[:,None]*U[:-1]*U[1:],axis=0)/T
+  er=max(abs(w-U[-1]**2-rhs));assert er<1e-10
+  ctrl.append(er);print('control',p,seed,'E first,last',E[0],E[-1],'w range',min(w),max(w),'weight sum',sum(w),'edge',max(U[-1]**2))
+print('control max',max(ctrl))
+for F in [0.,.01,.1]:
+ N=256;r=np.arange(1,N+1);d=F*r;H=diags([-np.ones(N-1),d,-np.ones(N-1)],[-1,0,1],format='csr');z=np.zeros(N);z[0]=1
+ t=np.linspace(0,20,101);P=expm_multiply(-1j*H,z,start=0,stop=20,num=len(t));prob=abs(P)**2;mean=prob@r;en=np.sum(P.conj()*(H@P.T).T,axis=1);normerr=max(abs(prob.sum(1)-1));enerr=max(abs(en-d[0]));speed=max(abs(np.diff(mean)/np.diff(t)));assert normerr<1e-9 and enerr<1e-9 and speed<=2+1e-10
+ print('dynamics',F,'norm',normerr,'energy',enerr,'speed',speed,'maxmean',max(mean))
+for L in [8,10,12]:
+ for g in [.025,.05,.1]:
+  J=1.;hz=.025;dim=1<<L;s=np.arange(dim,dtype=np.int64);n=np.array([int(x).bit_count() for x in s]);rot=((s<<1)&(dim-1))|(s>>(L-1));walls=np.array([int(x).bit_count() for x in s^rot]);D=2*J*walls+2*hz*n
+  H=diags(D,format='csr')+coo_matrix((np.full(L*dim,-g),(np.tile(s,L),np.concatenate([s^(1<<i) for i in range(L)]))),shape=(dim,dim)).tocsr()
+  z=np.zeros(dim);z[1<<np.arange(L)]=1/np.sqrt(L);P=expm_multiply(-1j*H,z,start=0,stop=10,num=51);prob=abs(P)**2;leak=max(1-prob[:,walls==2].sum(1));amp=P@z
+  h=diags([-2*g*np.ones(L-2),4*J+2*hz*np.arange(1,L),-2*g*np.ones(L-2)],[-1,0,1],format='csr');v=np.zeros(L-1);v[0]=1;Q=expm_multiply(-1j*h,v,start=0,stop=10,num=51)
+  en=np.sum(P.conj()*(H@P.T).T,axis=1);ne=max(abs(prob.sum(1)-1));ee=max(abs(en-(4*J+2*hz)));assert ne<1e-9 and ee<1e-9
+  B=np.zeros((dim,L-1))
+  for j in range(1,L):
+   mask=(1<<j)-1
+   for i in range(L): B[((mask<<i)&(dim-1))|(mask>>(L-i)),j-1]=1/np.sqrt(L)
+  assert np.max(abs(B.T@(H@B)-h.toarray()))<1e-12
+  print('full',L,g,'leak',leak,'amp err',max(abs(amp-Q[:,0])),'return prob err',max(abs(abs(amp)**2-abs(Q[:,0])**2)),'norm',ne,'energy',ee)
+~~~
+
+Physical discriminator: independently calibrate longitudinal and transverse fields and J; prepare momentum-zero one-flip amplitude in the dilute two-wall regime (or engineer the projected sector). Measure normalized return spectral weights and line energies while varying h_z at fixed g. Prediction for projected low levels: w_n~h_z/g, energy above 4J-4g scales as (8 g h_z²)^(1/3) a_n. Relative-coordinate separation speed bound 4ga/hbar. For actual spectroscopy prepare interacting ground state, calibrate matrix elements, compare leakage and lifetimes, include multiwall states; the weak-tension window F/T<<1 and strong-Ising g/J<<1 are independent requirements. No apparatus data; no claim of arithmetic-specific physics.
+
+RESUME HERE / manager handoff: C23 provides a causal lattice carrier with a genuinely generated bound-state hierarchy and exact normalized strength ceiling, but min-max decisively excludes logarithmic high-energy levels for this fixed linear confinement model. Ordinary known Ising meson physics; no substantial fundamental discovery or broad decisive falsification. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped projected identities; full-system validation only finite and short-time. Retire direct arithmetic generator; no repeated tension or chain-size sweeps. Future distinct experiment should target dynamical geometry or genuinely noncommuting local processes with an arithmetic-specific discriminant, rather than generic confinement or density of states. P1 OPEN, manager audit pending; no routine user notification or schedule changes.
