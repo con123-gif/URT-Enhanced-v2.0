@@ -2447,3 +2447,85 @@ if __name__=='__main__':
 Run OPENBLAS_NUM_THREADS=1 python pct16.py. Note printed rounded zeros are small positive outputs, not exact zero.
 
 Manager handoff / RESUME HERE: P1 OPEN. Distinguish amplitude normalization, geometric propagation cutoff, and passive loss: neither log travel time nor positivity selects one dimensionless threshold. Retire fixed constitutive radial family as direct arithmetic generator. Next distinct physical question: can local reciprocal constitutive dynamics autonomously select an impedance profile? Derive a bounded-below strain/material field plus wave action with actual energy exchange, check equilibrium and stability against generic power-law and random controls, rather than imposing exponential coefficients or a golden target. Coordinate with U13 mobile junction and LOG_TIME clock lanes; focus on static material feedback and local dissipation, no duplication of moving boundaries. Independent audit pending.
+
+
+## PCT17 — 2026-12-02 — reciprocal material-wave dynamics: null travelling source and nonuniversal instability
+
+P1 OPEN. Manager P-M17 BOARD blob eb517b145b73c80b2300e113dc270b75429112ae assigns reciprocal material feedback, no moving junction. PCT16 prior commit 20d5fd612a5d4d50fbd728dee4815816d7beacb2 retired imposed impedance gradients. Root AGENTS, state/log heads, protocol and continuity inspected; separate RH mission supersedes Cathedral queue; no protected or unrelated files changed. Hypothesis: a positive-energy reciprocal material field driven by waves might autonomously develop impedance gradients and a universal critical threshold. No arithmetic input.
+
+### Independent dynamics and exact discriminator
+
+Use periodic 1D scalar medium (also local optical-coordinate surrogate, not full radial elasticity). In units where carrier wave speed is one, Lagrangian density is q(s)(u_t^2-u_x^2)/2 + (s_t^2-v^2 s_x^2)/2 - V(s), q>0, V=mu^2 s^2/2+s^4/4, mu>0, v>0. Physical dimensionalization: take length L0, time L0/c, positive reference energy density and field scales; v is material/carrier speed ratio, mu is physical restoring angular frequency times L0/c, and g is dimensionless strain sensitivity. q=exp(g s) or positive polynomial 1+g s+(g s)^2. The latter never falls below 3/4. These are phenomenological local constitutive hypotheses, not derived microscopic materials. Equal changes of inertial and elastic coefficients keep carrier speed fixed.
+
+Canonical p=q u_t,w=s_t. Equations u_t=p/q, p_t=(q u_x)_x, s_t=w, w_t=v^2 s_xx - V'(s)+q'(s)(u_t^2-u_x^2)/2. Total E=integral [p^2/(2q)+q u_x^2/2+w^2/2+v^2 s_x^2/2+V] is nonnegative and conserved; separate wave and material energies exchange at opposite rates integral q'(s) w (u_t^2-u_x^2)/2. Translation invariance conserves P=-integral(p u_x+w s_x). For passive material damping -gamma w, E_dot=-gamma integral w^2, no fixed energy threshold. Static periodic equilibrium with no winding or imposed strain has q u_x=constant, hence u_x=0; multiply static strain equation by s and integrate to get integral(v^2 s_x^2+mu^2 s^2+s^4)=0, so s=0 uniquely.
+
+For ANY smooth right-moving pulse u=f(x-t), s=0 is an exact solution for either constitutive law, arbitrary amplitude and shape. The material source vanishes pointwise because u_t^2=u_x^2. Thus local reciprocity by itself cannot force a logarithmic impedance ramp. Stronger nonlinear result: conserved E-P=integral [q(u_t+u_x)^2/2+(s_t+s_x)^2/2+(v^2-1)s_x^2/2+V]. For v>=1 and mu>0 this bounds integral s^2 by 2(E-P)/mu^2 for all smooth solutions. Exact chiral wave has E-P=0 and cannot generate strain from zero, and small perturbations cannot grow to finite material RMS at fixed mu. This does NOT claim full norm stability of u or regularity; v>1 means faster than carrier, not necessarily superluminal (carrier need not be light). For v<1 this moving-frame energy is indefinite, so exchange instability is possible despite positive lab energy.
+
+Test background u=A sin(x-t), s=0. In comoving y=x-t let U,S be perturbations. With C=g A cos y, linear equations U_tt-2U_ty=C S_t, S_tt-2S_ty+(1-v^2)S_yy+mu^2 S=-C U_t, derivatives now at fixed y. Passive damping adds -gamma(S_t-S_y) to the latter. Fourier truncation N modes each side gives first-order matrix in U,S,U_t,S_t. No critical exponent inserted. Dispersion at g=0 is conventional wave plus massive elastic branches. A contrasting falsifiable small-amplitude standing-wave prediction: u=A cos x cos t produces time-averaged source g A^2 cos(2x)/4; static mean strain at leading order is g A^2 cos(2x)/[4(4v^2+mu^2)], rather than a selected ramp. This is a perturbative prediction for a maintained small-amplitude standing wave; oscillatory strain and backreaction remain, not a full equilibrium or a simulated measurement.
+
+### Executed controls and measurements
+
+Local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0. 84 Fourier configurations (7 speed ratios, 3 restoring frequencies, 4 coupling-amplitudes), 20 refinement solves (N=8,12,18,28,40), 15 damping solves, and 18 full nonlinear pseudospectral trajectories including 12 random initial perturbation controls. No zeta frequencies/prime labels. At v=.25, mu=.15, gA=.4, growth .119746448433; changing mu to .4 eliminates resolved growth at same gA, increasing gA to 1 gives .437345201. At v=.5, mu=.15, gA=1 growth .083806765, while at v=.75, mu=.4, gA=1 growth .128913345. At v=.9, mu=.4, gA=1 growth .057919571793 stable to all five truncations within 2e-15. At v>=1 no resolved growth above roundoff in the 36 sampled conservative settings; at g=0 all 21 cases neutral. These are finite periodic perturbations, not exhaustive Bloch or continuum stability results for v<1. With passive lab-frame material damping gamma=0,.01,.1,.4,1, growth at v=.25,mu=.15,A=.4 is .11974645,.11697412,.10199190,.09151142,.08293470; at v=.9,mu=.4,A=1 it is .05791957,.05280516,.00875383,0,0 (resolved). Damping threshold is therefore not universal even in this family. No nonlinear damped trajectory asserted.
+
+Nonlinear DOP853 integration of the canonical field equations at v=.25,mu=.15,A=.4,g=1 using a real eigenmode seed of strain RMS 1e-6, N=49,65,97, t=35: exponential law fitted growth .11974762416, polynomial law .11974751196; final RMS amplification 66.28715 / 66.28608. Material energy gain .85915e-9 matches carrier loss in absolute normalized energy units (initial E about .08); finest exponential drift 4.61e-11 relative, finest polynomial 5.68e-11. Across all 18 trajectories maximum relative E and P drift below 7.40e-10. Note momentum is not an exact invariant of aliased finite pseudospectral dynamics; the measured drift is reported, not assumed. At random strain seeds 0..2, t=55, v=.25,g=1, RMS amplification 133.113,78.056,61.494; uncoupled same v controls .639,.542,.404; equal-speed coupled controls .887,.568,.366 and equal-speed uncoupled .908,.488,.374. Fitted random unstable growth .1152-.1185, limited by mixed modes. Seed amplitudes small, so linear exchange corroborated, no nonlinear saturation or selected stationary profile claimed. Absolute exchange is small by design and finest energy drift is smaller than exchange.
+
+Conclusion: exact null-source and conserved moving-energy bound exclude mandatory self-induced impedance growth for chiral waves in this reciprocal class; counterpropagating interference can source material strain but its strength and stability depend on independent material parameters. The numerical instability is conventional coupled-wave energy transfer, not an arithmetic signature. No new fundamental law, RH proof or general no-go. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact statements and simulations. No user notification.
+
+### Reproduction (executed local Python; damping block was separate script)
+
+~~~python
+import numpy as np
+from scipy.linalg import eigvals,eig
+from scipy.integrate import solve_ivp
+def growth(N,v,mu,gak,k=1,shift=0):
+    n=np.arange(-N,N+1)+shift; D=1j*np.diag(n); I=np.eye(len(n)); Z=np.zeros_like(I)
+    C=gak/2*(np.eye(len(n),k=k)+np.eye(len(n),k=-k))
+    M=np.block([[Z,Z,I,Z],[Z,Z,Z,I],[Z,Z,2*D,C],[Z,-((1-v*v)*D@D+mu*mu*I),-C,2*D]])
+    ev=eigvals(M); return max(ev.real),ev
+def nonlinear(v,mu,A,g=1,law='exp',N=65,seed=None,eps=1e-6,tmax=35):
+    n=np.fft.fftfreq(N,1/N); x=2*np.pi*np.arange(N)/N
+    def D(x):return np.fft.ifft(1j*n*np.fft.fft(x)).real
+    def coeff(s):
+        if law=='exp':
+            q=np.exp(g*s);return q,g*q
+        return 1+g*s+(g*s)**2,g+2*g*g*s
+    def rhs(t,z):
+        u,p,s,w=z.reshape(4,N);q,dq=coeff(s);ux=D(u);ut=p/q
+        return np.r_[ut,D(q*ux),w,v*v*D(D(s))-mu*mu*s-s**3+.5*dq*(ut**2-ux**2)]
+    if seed is None:
+        K=12; j=np.arange(-K,K+1); B=1j*np.diag(j); I=np.eye(len(j)); Z=np.zeros_like(I); C=g*A/2*(np.eye(len(j),k=1)+np.eye(len(j),k=-1))
+        M=np.block([[Z,Z,I,Z],[Z,Z,Z,I],[Z,Z,2*B,C],[Z,-((1-v*v)*B@B+mu*mu*I),-C,2*B]])
+        ev,vec=eig(M); idx=ev.real.argmax(); lam=ev[idx]; f=(vec[:,idx].reshape(4,-1)@np.exp(1j*np.outer(j,x))).real
+        f*=eps/np.sqrt(np.mean(f[1]**2));du,ds,ut,st=f
+        u=A*np.sin(x)+du;s=ds;p=coeff(s)[0]*(-A*np.cos(x)+ut-D(du));w=st-D(ds)
+    else:
+        rng=np.random.default_rng(seed);s=sum(rng.normal()*np.cos(i*x+rng.uniform(0,2*np.pi)) for i in range(1,5));s*=eps/np.sqrt(np.mean(s*s));u=A*np.sin(x);p=coeff(s)[0]*(-A*np.cos(x));w=np.zeros(N);lam=complex('nan')
+    t=np.linspace(0,tmax,141); sol=solve_ivp(rhs,(0,tmax),np.r_[u,p,s,w],t_eval=t,method='DOP853',rtol=2e-10,atol=2e-12);assert sol.success
+    energies=[]; amps=[]
+    for z in sol.y.T:
+        u,p,s,w=z.reshape(4,N);q,dq=coeff(s);ux=D(u);sx=D(s)
+        ew=np.mean(.5*(p*p/q+q*ux*ux));es=np.mean(.5*(w*w+v*v*sx*sx+mu*mu*s*s)+.25*s**4);mom=-np.mean(p*ux+w*sx)
+        energies.append((ew,es,mom));amps.append(np.sqrt(np.mean(s*s)))
+    en=np.array(energies);total=en[:,:2].sum(1);err=np.max(abs(total-total[0]))/total[0];pe=np.max(abs(en[:,2]-en[0,2]))/total[0];fit=np.polyfit(t[t>tmax/3],np.log(np.array(amps)[t>tmax/3]),1)[0]
+    assert err<1e-6 and pe<1e-6
+    return lam,fit,err,pe,amps[-1]/amps[0],en[-1,1]-en[0,1],en[-1,0]-en[0,0]
+if __name__=='__main__':
+    for v in [.25,.5,.75,.9,1,1.25,1.5]:
+        for mu in [.15,.4,1.1]:
+            for a in [0,.1,.4,1]:
+                r,_=growth(18,v,mu,a); print(v,mu,a,round(r,9))
+    for v,mu,a in [(0.5,.4,.4),(.75,.15,.4),(.9,.4,1),(1.25,.4,1)]:
+        print(v,mu,a,[growth(N,v,mu,a)[0] for N in [8,12,18,28,40]])
+    for law in ['exp','poly']:
+        for N in [49,65,97]:
+            print(law,N,nonlinear(.25,.15,.4,law=law,N=N))
+    for v,g in [(.25,1),(.25,0),(1,1),(1,0)]:
+        for seed in [0,1,2]:print('random',v,g,seed,nonlinear(v,.15,.4,g=g,seed=seed,N=65,tmax=55))
+    for v,mu,A in [(.25,.15,.4),(.9,.4,1),(1,.15,.4)]:
+        N=18;n=np.arange(-N,N+1);D=1j*np.diag(n);I=np.eye(len(n));Z=np.zeros_like(I);C=A/2*(np.eye(len(n),k=1)+np.eye(len(n),k=-1))
+        for gamma in [0,.01,.1,.4,1]:
+            M=np.block([[Z,Z,I,Z],[Z,Z,Z,I],[Z,Z,2*D,C],[Z,-((1-v*v)*D@D+mu*mu*I)+gamma*D,-C,2*D-gamma*I]])
+            print(v,mu,A,gamma,max(eigvals(M).real))
+~~~
+
+Manager handoff / RESUME HERE: P1 OPEN. Retire mandatory chiral strain/ramp generation and universal damping threshold in this local constitutive class. Next physical candidate: independent two-dimensional radial geometry with conserved material mass and reciprocal standing-wave pressure (not a fitted impedance or moving junction); test whether finite-radius material redistribution has any equilibrium scaling beyond ordinary elastic susceptibility. Alternative if manager directs: independently generated thermal material fluctuations, compare canonical equilibrium energy transport to random constitutive null. Do not treat the above instability as evidence for RH. Independent audit pending.
