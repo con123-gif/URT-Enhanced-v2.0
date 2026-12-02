@@ -2390,3 +2390,120 @@ if __name__=='__main__':
 ### Physical discriminator and handoff
 
 At calibrated curvature radius ell, speed c0 and critical coupling, compare (a) reflecting fixed-circulation wall, (b) locally prepared compact flux-neutral perturbation in a much larger transmitting exterior. Measure core magnetic response at fixed aperture, compensating exterior annular signal, outward energy current and frequency response around sqrt(2)c0/ell and 3c0/(2ell). Increase preparation radius ell*b without changing winding, and test energy cost of compensation falling as exp(-b) while local bound signal persists. No signal beyond causal front. Wall doublet vs single localized below-continuum oscillation is distinguishable, and total flux must be measured independently of core aperture. Real curved magnetic media, losses, finite apparatus, nonlinear backreaction and nonradial or other Hessian branches not addressed. This is a scoped physical result, not a new prime spectrum; no notification requested. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact radial factorization, exterior and finite-energy flux discontinuity, independent audit pending. P1 OPEN. Manager handoff: no infinite-domain outgoing doublet, but compact fixed-flux data DO access the local bound response; audit flux functional discontinuity and factorization domain. RESUME HERE: test whether nonlinear corrections can retain or obstruct the inexpensive remote flux compensation (without assuming a conserved linear mode at finite amplitude), or pivot to a distinct mechanism rather than further linear boundary sweeps. Previous records and schedules unchanged.
+
+
+## P-G22 — 2026-12-02 UTC — exact nonlinear invariant radial vortex channel, remote compensation and second-harmonic leakage
+
+P1 OPEN. Preflight AGENTS 8db0201d, CONTINUITY_PROTOCOL, BOARD 264d7018 (P-M22 handoff), own P-G21 blob 2a8473948; previous P-G21 commit f92e0eee6b0cd06f507fa120b3b5ca306451b664. Read P-G19 native action and P-G21 causal compensation. Earlier full conversation transcripts and unrelated Cathedral research queues not retrieved this run; current redirection controls. Related established flat-space excited-vortex second-harmonic radiation: https://doi.org/10.1103/PhysRevD.110.065009 (2024); excited-vortex scattering https://doi.org/10.1103/PhysRevD.110.056050. The general radiation mechanism is not a novelty claim. Derive the particular curved-space channel below from the native action, not from a fitted oscillator.
+
+### Exact nonlinear reduction
+
+Use P-G19 units, curvature -1, dimensionless time tau=c0*t/ell, energy in E0; write s=sinh(r), f0=tanh(r), v0=sech(r), a0=1-v0. In temporal gauge take phi=f(r,tau)exp(i theta), A=a(r,tau)dtheta, real f. Radial electric field vanishes, angular electric field is divergence-free, and scalar charge density is zero, so the full Gauss constraint and radial gauge equation hold. Suppress 2pi. The native radial action is kinetic minus potential with densities under s dr:
+K=f_t^2+a_t^2/(2s^2);
+U=f_r^2+f^2(1-a)^2/s^2+a_r^2/(2s^2)+(1-f^2)^2/2.
+The Euler equations are
+f_tt=f_rr+coth(r)f_r-f(1-a)^2/s^2+f(1-f^2);
+a_tt=a_rr-coth(r)a_r+2f^2(1-a).
+Here a0'/s=sech^2(r), and f0'=(1-a0)f0/s, so this is precisely the unit-flux BPS background, not a new external potential.
+
+Define x=f-f0 and y=(a-a0)/s. The linear diagonal spatial Hessians in their equations are Hf=-Delta_r+(v0/s)^2+3f0^2-1 and Hy=-Delta_r+1/s^2+2f0^2, with Hf-Hy=-2v0^2 and offdiagonal forces +2f0 v0 y/s in the f equation and +4f0 v0 x/s in the y equation. Since f0/s=v0, on x=y both linear forces agree. Their quadratic sources are Nf=2(v0/s)xy-f0 y^2-3f0 x^2 and Ny=2(v0/s)x^2-4f0 xy, and cubic sources are -xy^2-x^3 and -2x^2y. They also agree identically at x=y. Thus initial x=y and x_t=y_t define an **exact invariant nonlinear subspace** of the full radial field equations (by smooth solution uniqueness), not merely linear projection. On this subspace:
+x_tt+H x=B x^2-2x^3,
+H=-Delta_r+V, V=1/s^2+2-6 sech^2(r), B=2 sech(r)/s-4 tanh(r).
+Regular fields have x=O(r) with odd smooth expansion at origin; a-a0=s x=O(r^2), so the apparently singular coefficients are compatible with smooth fields. Direct action restriction, or multiplying by 3 x_t and integrating by parts, gives conserved reduced excess energy
+E=3 int s[(x_t^2+x_r^2+V x^2)/2-B x^3/3+x^4/2]dr
+for compact finite-energy disturbances. Local outward current -3s x_t x_r. This energy is the actual native radial energy minus the background energy for compact perturbations, not an assigned mode energy. Transform u=sqrt(s)x: H_u=-d^2+9/4+3/(4s^2)-6 sech^2(r); regular u~r^(3/2). The linear exact bound profile x0=f0 v0 has H x0=2x0 (follows from P-G19 Q* embedding or direct differentiation), integral s x0^2 dr=2/3. Hence mode energy at turning point x=epsilon x0 is 2 epsilon^2 to leading order; physical frequency sqrt(2)c0/ell. Continuous channel starts at lambda=9/4 by asymptotic constant potential. No arithmetic frequencies entered.
+
+### Nonlinear fixed-flux compensation
+
+Prepare x=y=epsilon chi_b x0, zero velocities, with chi_b=1 for r<=b, zero for r>=b+1 and uniformly bounded first two derivatives. The perturbation flux/(2pi) is s x evaluated at infinity, exactly zero at each finite time by finite propagation (where a smooth solution exists), even at finite amplitude. The outgoing magnetic and condensate signals are delta B=(s x)'/s and delta|phi|^2=2f0 x+x^2. The uncut profile has s x0=tanh^2(r) ->1, and changes total flux by epsilon at preparation. The quadratic perturbation norm cost of cutting off the tail, 3/2 int s[((epsilon(chi_b-1)x0)')^2+V(epsilon(chi_b-1)x0)^2]dr, is Theta(epsilon^2 exp(-b)) as b grows: x0,x0' are O(exp(-r)), s~exp(r)/2, V->2, derivatives of cutoff bounded, and the uncut discarded tail beyond b+1 gives a matching positive lower bound for sufficiently large b. For bounded epsilon the difference of the reduced initial energies is O(epsilon^2 exp(-b)), including the cubic and quartic terms whose tail weights decay faster. This is a statement about preparation cost, not a conserved nonlinear difference norm. Finite propagation makes cut and uncut solutions *exactly identical* inside r<b-|tau| while both are smooth, independently of amplitude; no instantaneous compensation. P-G21's uniform-in-time linear energy-distance estimate does not carry over automatically. Finite-energy smoothness for all time and nonlinear asymptotic stability are not claimed.
+
+### Second-harmonic radiation calculation
+
+For the uncut weak excitation, formal first-order x=epsilon x0 cos(sqrt(2)tau); second-order source has DC and frequency Omega=2sqrt(2), with spatial coefficient B x0^2/2. This lies strictly above the continuum threshold 3/2. The outgoing forced transformed equation at lambda=8 has source S=sqrt(s)B x0^2/2. Let w be its real regular homogeneous solution normalized to unit standing-wave amplitude at infinity, so w~sin(kr+phase) or cos with k=sqrt(23)/2. By Green identity/Wronskian with outgoing exp(ikr), the complex outgoing amplitude modulus is |I|/k, I=int w S dr (overall phase arbitrary). The predicted leading cycle-averaged reduced outgoing power is epsilon^4 * 3 Omega |I|^2/(2 k), since the averaged current of a real sinusoid with unit complex amplitude is 3 Omega k/2. This is a driven, second-order outgoing coefficient, not an all-time nonlinear decay theorem. Nonzero numerical overlap below refutes a generic no-leakage inference from exact linear localization, subject to numerical accuracy; no rigorous certified lower bound or exclusion of all nonlinear periodic orbits. The known flat-space literature already exhibits harmonic emission; here the exact invariant curved-space channel and fixed-flux preparation make this independently specified comparison possible.
+
+### Executed experiment and controls
+
+Local container NumPy/SciPy, OPENBLAS_NUM_THREADS=1 python /tmp/pg22.py; initial arange endpoint exceeded t_span by floating rounding, corrected with linspace, final execution exit 0. 8 outgoing-overlap integrations (two cutoffs/grids, four vertices) and 18 conservative nonlinear time trajectories (two resolutions). Controls retain the same linear operator and quartic potential, modify ONLY B by 1/(1+r^2), seeded positive trigonometric modulation or zero. They are conservative scalar surrogates, not other Abelian-Higgs solutions. No parameters chosen to fit observed frequencies. Transform regular solution with initial series u=r^(3/2)(1-1.5r^2+O(r^4)) at lambda=8, integrate out to R=24,30, normalize by hypot(u(R),u'(R)/k), integrate overlap with trapezoid. Results (R=30, h=.005):
+base I=.14901237866, predicted P/epsilon^4=.03928683337;
+power I=.04484030597, P/epsilon^4=.00355745541;
+random I=.15686581296, P/epsilon^4=.04353704406;
+zero I=0, P=0.
+Largest two-grid overlap change 1.55e-8 (absolute), not a certified quadrature error. Native predicted transformed far-field amplitude per epsilon^2=.14901237866/k=.0621427 (approx).
+
+Finite-volume radial stiffness, Dirichlet far wall at R=58, midpoint s dr mass; dt=h/5, duration 40, so exact PDE support front remains below 50 for every b tested. Use velocity Verlet. Measure windowed Fourier amplitude of sqrt(s)x at r~12 over tau 22..40, at independently predicted Omega, plus energy drift, tail preparation cost, ground projection and outside-front weighted leakage. Finite-window amplitude includes initial cutoff transients and does not measure asymptotic energy flux directly. Fine h=.02:
+| b | epsilon | vertex | E initial | quadratic cost | second harmonic amplitude |
+|---:|---:|---|---:|---:|---:|
+|3|.08|base|.012582887|.00188290009|.00025855409|
+|5|.08|base|.012996666|.00025586101|.00038620609|
+|7|.08|base|.013051783|.00003462960|.00039171887|
+|9|.08|base|.013059231|.00000468661|.00041958753|
+|7|.04|base|.003230068|.00000865740|.00009431895|
+|7|.12|base|.029667676|.00007791661|.00089644214|
+|7|.08|power|.012868066|.00003462960|.00010829163|
+|7|.08|random|.013084343|.00003462960|.00041433543|
+|7|.08|zero|.012795785|.00003462960|.00001253527|
+For b=7 native observed harmonic amplitudes /epsilon^2 = .05895,.06121,.06225 at epsilon .04,.08,.12; compare perturbative .06214. Zero quadratic vertex retains small finite-window contamination, not exact absence of all radiation. Successive compensation cost ratios .13589,.13535,.13534 match exp(-2) as predicted. Largest relative sampled energy drift 3.896e-5 (fine 9.772e-6), largest weighted outside-front leakage 5.594e-14 (fine 1.474e-20), largest fine/coarse absolute harmonic amplitude discrepancy 8.88e-7. Outer cell circulation proxy effectively zero (max <6e-71); Dirichlet face exactly fixed, no claim of exact lattice finite propagation. The far-wall term in the numerical quadratic cost for uncut difference is artificial and exponentially small at R=58. Native linear ground squared frequency discretized 1.99982198,1.99995548 versus exact 2. No physical measurements or CI run. Time interval short compared with possible O(epsilon^-2) decay time, hence no claimed lifetime law.
+
+### Reproduction (executed)
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, trapezoid
+from scipy.linalg import eigh_tridiagonal
+
+def coeff(r):
+ s=np.sinh(r); f=np.tanh(r); v=1/np.cosh(r)
+ return 1/s**2+2-6*v*v,2*v/s-4*f,f*v
+
+def outgoing(R,h,kind='base'):
+ r=np.linspace(h,R,round(R/h));s=np.sinh(r);V,B,x=coeff(r);k=np.sqrt(8-2.25)
+ def rhs(t,y):return [y[1],(2.25+3/(4*np.sinh(t)**2)-6/np.cosh(t)**2-8)*y[0]]
+ e=1e-5;a=-1.5
+ sol=solve_ivp(rhs,[e,R],[e**1.5*(1+a*e*e),e**.5*(1.5+3.5*a*e*e)],t_eval=r,rtol=2e-11,atol=1e-13)
+ u,du=sol.y;norm=np.hypot(u[-1],du[-1]/k)
+ if kind=='power': B=B/(1+r*r)
+ if kind=='random': B=B*(1+sum(c*np.cos((i+1)*r) for i,c in enumerate(np.random.default_rng(20261202).uniform(-.2,.2,4))))
+ if kind=='zero': B=0*B
+ I=trapezoid(u*np.sqrt(s)*B*x*x/2,r)/norm
+ P=3*np.sqrt(8)*I*I/(2*k)
+ return I,P,norm
+
+def evolve(b,h,amp,kind='base',R=58,T=40):
+ n=round(R/h);h=R/n;r=(np.arange(n)+.5)*h;s=np.sinh(r);a=s*h;root=np.sqrt(a);edge=np.sinh(np.arange(1,n)*h)/h
+ V,B,x0=coeff(r);d=(np.r_[0,edge]+np.r_[edge,0])/a+V;d[-1]+=2*np.sinh(R)/(h*a[-1]);e=-edge/np.sqrt(a[:-1]*a[1:])
+ if kind=='power':B=B/(1+r*r)
+ if kind=='random':B=B*(1+sum(c*np.cos((i+1)*r) for i,c in enumerate(np.random.default_rng(20261202).uniform(-.2,.2,4))))
+ if kind=='zero':B=0*B
+ z=np.clip(r-b,0,1);cut=1-10*z**3+15*z**4-6*z**5;u=amp*x0*cut*root;v=np.zeros(n)
+ def H(u):
+  y=d*u;y[:-1]+=e*u[1:];y[1:]+=e*u[:-1];return y
+ def force(u):return H(u)-B*u*u/root+2*u**3/a
+ def energy(u,v):return 3*(.5*(v@v+u@H(u))-np.sum(B*u**3/root)/3+.5*np.sum(u**4/a))
+ eig,g=eigh_tridiagonal(d,e,select='i',select_range=(0,0));g=g[:,0];g*=np.sign(g[0]);E0=energy(u,v);initial=g@u
+ diff=amp*x0*(cut-1)*root;cost=1.5*(diff@H(diff))
+ dt=h/5;steps=round(T/dt);dt=T/steps;F=force(u);drift=leak=0.;tseries=[];signals=[]
+ ix=np.argmin(abs(r-12));core=r<4
+ for j in range(steps+1):
+  t=j*dt
+  if j%round(.1/dt)==0 or j==steps:
+   drift=max(drift,abs(energy(u,v)/E0-1));leak=max(leak,np.linalg.norm(u[r>b+1+t+1.5]));tseries.append(t);signals.append([g@u,u[ix]/np.sqrt(h),np.sinh(r[-1])*u[-1]/root[-1],np.linalg.norm(u[core])])
+  if j==steps:break
+  v-=dt*F/2;u+=dt*v;F=force(u);v-=dt*F/2
+ t=np.array(tseries);sig=np.array(signals);sel=t>=22;tt=t[sel];w=np.hanning(len(tt));freq=np.sqrt(8);rad=2*abs(np.sum(w*sig[sel,1]*np.exp(1j*freq*tt)))/sum(w)
+ assert drift<.001 and leak<1e-5
+ return eig[0],E0,cost,initial,drift,leak,rad,np.max(abs(sig[:,2])),np.max(abs(sig[:,0]))
+
+if __name__=='__main__':
+ for kind in ['base','power','random','zero']:
+  for R,h in [(24,.01),(30,.005)]:print('out',kind,R,h,outgoing(R,h,kind),flush=True)
+ for b in [3,5,7,9]:
+  for h in [.04,.02]:print('time',b,h,.08,'base',evolve(b,h,.08),flush=True)
+ for amp in [.04,.12]:
+  for h in [.04,.02]:print('time',7,h,amp,'base',evolve(7,h,amp),flush=True)
+ for kind in ['power','random','zero']:
+  for h in [.04,.02]:print('time',7,h,.08,kind,evolve(7,h,.08,kind),flush=True)
+~~~
+
+### Manager handoff and physical discriminator
+
+Calibrate c0, ell and native critical coupling independently. Prepare finite, radially correlated gauge and condensate disturbance satisfying delta a=s delta f; compare fixed-flux preparations at different radii and amplitude, measure both fields, energy, integrated total flux and far-aperture second-harmonic power versus amplitude. Predict leakage at 2sqrt(2)c0/ell and weak-drive power proportional to epsilon^4 with above coefficient in specified units, while compensation preparation cost drops exponentially in b. Test a scalar surrogate with suppressed quadratic vertex to separate leakage from finite-window artifacts; such a surrogate does not implement the native vortex. Nonradial stability, exact nonzero overlap proof, long-time outgoing energy evolution, actual material implementation and nonlinear solution existence beyond local smooth regime remain limitations. No zeta/prime or golden spectrum generated. This is a model-specific nonlinear result, and generic controls also radiate; not evidence of a fundamental arithmetic law or decisive global falsification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the exact invariant subspace and finite-time compensation statement, numerical radiation coefficient provisional pending audit. P1 OPEN. No user notification. RESUME HERE: test a genuinely distinct native mechanism after the manager reviews the vortex family; if continuing this family, derive winding-dependent harmonic opening thresholds from the independently derived lambda_k and measure actual on-shell coupling, not further wall or cutoff sweeps. Preserve all prior records, schedules and protected workflows.
