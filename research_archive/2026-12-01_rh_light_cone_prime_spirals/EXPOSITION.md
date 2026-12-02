@@ -5192,3 +5192,68 @@ console.log(JSON.stringify(experiment(),null,2));
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for parity and shell-energy identities and scoped finite simulations. Retire this generic reservoir as arithmetic selector. Synthesis discriminators now include conserved local energy vs probe darkness, boundary-size echo vs intrinsic resonance, independent phase and flux controls, prepared action vs equilibrated stress, and arithmetic comparison geometry vs autonomously selected geometry. None selects prime or zeta modes. P1 OPEN. RESUME HERE: do not run further generic reservoir parameter sweeps; integrate the manager's next native wave observable and only test a discriminating physical prediction not already covered. No board, protected workflow, or schedule changes; no substantial discovery notification.
+
+
+## X32 — 2026-12-02 UTC: controlled detector onset bias; distinguish geometric identification from dynamical selection
+
+Manager M26 assignment (BOARD blob 8872d454d1dc5de21fbe52bef20d40681d9eb3c8), prior EXPOSITION 87429947. Root AGENTS and continuity protocol read; latest board and X31 inspected. Other historical files and conversation not exhaustively recovered. No further reservoir sweeps, no duplicate integration cutoff audit, no new manager assignment. Hypothesis: even an exact compact-wave support onset can give false apparent degeneracies or splittings in a finite-noise measurement; test with a known full wave spectrum independent of arithmetic. This is a detector control, not a candidate arithmetic generator.
+
+Three distinct claims must be separated: (i) dynamic selection requires an independent reciprocal geometry dynamics that makes an arithmetic shape stable or selected from other initial shapes; (ii) geometric identification uses independently measured curvature/topology and a spectral observable to infer an existing metric; (iii) detector-dependent visibility is the ability to estimate an onset at a given noise level and gain. Success in (ii) or (iii) is not evidence for (i).
+
+Model: flat two-torus with area A=2pi in dimensionless units, lattice basis V=b[[exp(a), -.5 exp(a)+s],[0,sqrt(3)/2 exp(-a)]], b=sqrt(2A/sqrt(3)). Physical length unit R, wave speed c, dimensionless filter time C corresponds to physical time RC/c. Laplacian with static unitary holonomies has k_n=2pi sqrt((n+theta/(2pi))^T G^-1(n+theta/(2pi))), G=V^T V. The undriven real wave field has positive conserved quadratic energy (or complex covariant field with static holonomies); no geometry motion or dissipative dynamics assumed. h=(1,0),(0,1),(1,1) lengths r_h=sqrt(h^T G h). Use manager's compact even time filter g_C(t)=(1-t²/C²)_+^6. Its temporal Fourier transform is C sqrt(pi) Gamma(m+1)(2/(Ck))^(m+1/2) J_(m+1/2)(Ck), m=6, with finite k=0 limit. In flat 2D, radial inverse transform k_C(r)=-(1/pi) integral_r^C g'_C(t)/sqrt(t²-r²) dt, by projecting the radial kernel onto one line and Abel inversion. Substitution v=sqrt(t²-r²) gives the exact projected holonomy coefficient Q_h(C)=A Gamma(m+1)/(C sqrt(pi) Gamma(m+1/2)) (1-r_h²/C²)_+^(m-1/2). This is a full spatially integrated filter coefficient, not a tagged ray. The support onset is r_h, but amplitude vanishes as (C-r_h)^(11/2). With additive noise sigma, a nominal 4 sigma detection delay near onset scales as r_h/2*(4 sigma r_h/(A K))^(2/11), K=Gamma(m+1)/(sqrt(pi) Gamma(m+1/2)), only asymptotically. Thus a huge improvement in noise gives a relatively modest improvement in raw onset delay; threshold crossings are not exact lengths. Near-onset expansion is not needed for template fit. This flat control is not the hyperbolic kernel, and the corresponding hyperbolic onset exponent need not be the same.
+
+Executed Python/NumPy/SciPy local certificate, exit 0. Sixteen independent finite native eigenmode sums (four geometries, four C values, 16x16 phase scan, |n_i|<=16) compared with analytic coefficient; maximum absolute discrepancy 1.68188868648e-8. No claim of independent uniform spectral tail bound, integration owns that. Then exact coefficient used to simulate independent Gaussian noise per projected sector per C, not a physical raw phase-detector noise model. Grid C=2.30..4.50 step .01; 20 geometries including four explicit, four power stretch and 12 seeded random; 300 draws each at three sigma, 18,000 simulated scans. All sectors detected in scan. Two successive readings >4 sigma define first threshold, false split defined by >=3 C-grid steps (strictly >.02); independence implies preonset double-crossing false-positive union bound 2.21e-7 per sector. A separate model-based fit scans predeclared r=2.35..3.15 step .0005 and uses the entire calibrated coefficient curve, so information from late C values matters; this is not a blind, onset-only estimator.
+
+Results for exactly equal flat lengths: sigma=1e-5,1e-4,1e-3 give median positive raw detection delays .196453,.316453,.546453; false apparent splitting rates 9.33%,32.67%,71.67%. Calibrated template fit gives zero false split at .02 tolerance in all 900 trials, RMSE .0000474,.0000474,.0003814. Near-equal control actual spread .016145 lies below the declared .02 resolution gate: raw false declaration above .02 in 38.67%,58.33%,77.00%, fit none; do not claim it establishes exact equality. Split control actual spread .160008 and shear .107677 both detected in all 300 draws at each sigma by both methods. Other controls have spreads .0238124..333496; threshold rates range 56.33..100%,68.33..100%,82.33..100% at three noise levels respectively, model fit detects all. RMSE across other controls at sigma=.001 ranges .0003797..0004254. Rates are conditional simulation frequencies, not universal confidence limits or empirical validation.
+
+Separate systematic control: exact equal geometry, independent sector gains (.8,1,1.2) and sigma=1e-4, 300 draws. Incorrect unit-gain template yields median spurious spread .137, RMSE .0561420, 300/300 false splits. Profiling a positive constant nuisance gain separately for each sector, using dot-product squared divided by template norm squared, gives median spread 0, RMSE .000203869, 0/300 false splits. This correction assumes a constant gain and correct full template; frequency-dependent gain, phase cross-talk, correlated noise, model mismatch and hyperbolic continuous spectrum remain untested. It does not establish exact equality below measurement resolution. Known flat control is deliberately chosen; no fit to primes/zeta or physical constants. The estimator fits measured geometric length, not an input to a fundamental law.
+
+Reproduce (executed local Python; OPENBLAS_NUM_THREADS=2):
+~~~python
+import numpy as np
+from scipy.special import jv,gamma
+from scipy.optimize import minimize_scalar
+from scipy.stats import norm
+m=6; A=2*np.pi; b=np.sqrt(2*A/np.sqrt(3)); h=np.array([[1,0],[0,1],[1,1]])
+K=gamma(m+1)/(np.sqrt(np.pi)*gamma(m+.5))
+def metric(a,s):
+ V=b*np.array([[np.exp(a),-.5*np.exp(a)+s],[0,np.sqrt(3)/2*np.exp(-a)]])
+ return V.T@V
+def lengths(G):return np.sqrt(np.einsum('ij,jk,ik->i',h,G,h))
+def q(C,r):return A*K/C*np.maximum(0,1-(r/C)**2)**(m-.5)
+def spectrum(G,C,N=16,L=16):
+ n=np.array([(i,j) for i in range(-L,L+1) for j in range(-L,L+1)]);p=np.array([(i/N,j/N) for i in range(N) for j in range(N)]);v=n[None,:,:]+p[:,None,:]
+ k=2*np.pi*np.sqrt(np.einsum('...i,ij,...j->...',v,np.linalg.inv(G),v)); z=C*k
+ f=np.empty_like(z); f[z==0]=C*np.sqrt(np.pi)*gamma(m+1)/gamma(m+1.5);t=z[z!=0];f[z!=0]=C*np.sqrt(np.pi)*gamma(m+1)*(2/t)**(m+.5)*jv(m+.5,t)
+ return (np.exp(-2j*np.pi*p@h.T).T@f.sum(axis=1)/len(p)).real
+rng=np.random.default_rng(20261202)
+sets=[('equal',0,0),('near',.004,0),('split',.04,0),('shear',0,.04)]+[(f'power{p}',.03*p,0) for p in [-2,-1,1,2]]+[(f'random{i}',*rng.uniform(-.07,.07,2)) for i in range(12)]
+err=[]
+for _,a,s in sets[:4]:
+ G=metric(a,s);r=lengths(G)
+ for C in [2.5,3.,3.5,4.]:
+  x=spectrum(G,C);y=q(C,r);err.append(np.max(abs(x-y)))
+assert max(err)<2e-8
+print('native spectral max abs error',max(err), 'checks',len(err))
+C=np.arange(2.3,4.501,.01); sigma_values=[1e-5,1e-4,1e-3]; R=300
+rg=np.arange(2.35,3.151,.0005); templates=q(C[None,:],rg[:,None]); tnorm=(templates**2).sum(1)
+for sigma in sigma_values:
+ summary=[]
+ for name,a,s in sets:
+  r=lengths(metric(a,s)); signal=q(C[None,:],r[:,None]); y=signal[None,:,:]+sigma*rng.normal(size=(R,3,len(C)))
+  d=(y[:,:,:-1]>4*sigma)&(y[:,:,1:]>4*sigma); hit=d.any(2); onset=np.where(hit,C[d.argmax(2)],np.nan)
+  yh=y.reshape(-1,len(C)); cost=tnorm[None,:]-2*yh@templates.T; fit=rg[cost.argmin(1)].reshape(R,3)
+  spread=np.ptp(r); threshold_rate=np.mean(np.ptp(d.argmax(2),axis=1)>=3); fit_rate=np.mean(np.ptp(fit,axis=1)>.02)
+  summary.append((name,spread,float(np.nanmedian(onset-r)),float(np.sqrt(np.mean((fit-r)**2))),float(threshold_rate),float(fit_rate),float(hit.mean())))
+ print('sigma',sigma,'equal near split shear:',summary[:4]);print('controls ranges',[(min(z[i] for z in summary[4:]),max(z[i] for z in summary[4:])) for i in range(1,7)])
+ assert all(z[-1]==1 for z in summary)
+print('union bound preonset false positive each sector', (len(C)-1)*norm.sf(4)**2)
+r=lengths(metric(0,0)); sigma=1e-4; gains=np.array([.8,1,1.2]); y=q(C[None,:],r[:,None])[None,:,:]*gains[None,:,None]+sigma*rng.normal(size=(R,3,len(C)))
+yh=y.reshape(-1,len(C)); dots=yh@templates.T
+fit0=rg[(tnorm[None,:]-2*dots).argmin(1)].reshape(R,3)
+fit1=rg[(np.maximum(dots,0)**2/tnorm[None,:]).argmax(1)].reshape(R,3)
+print('gain control: fixed vs profiled median spread',np.median(np.ptp(fit0,axis=1)),np.median(np.ptp(fit1,axis=1)), 'RMSE',np.sqrt(np.mean((fit0-r)**2)),np.sqrt(np.mean((fit1-r)**2)), 'false split',np.mean(np.ptp(fit0,axis=1)>.02),np.mean(np.ptp(fit1,axis=1)>.02))
+assert np.mean(np.ptp(fit0,axis=1)>.02)==1 and np.mean(np.ptp(fit1,axis=1)>.02)==0
+~~~
+
+Manager handoff: measured onsets require independent gain calibration, model-appropriate response template and explicit resolution/noise model before any symmetry identification. A positive ideal coefficient can be effectively invisible near support; naive onset comparison can manufacture symmetry breaking. This is a controlled detector prediction, not a substantial fundamental discovery; no arithmetic selection or zeta law. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped flat formula and simulated detector control; P1 OPEN. RESUME HERE: integrate manager's dynamic geometry test if available; no further generic measurement sweeps without a specific falsifiable issue. Preserve schedules, other lanes and prior records. Independent audit pending.
