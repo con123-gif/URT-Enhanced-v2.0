@@ -2573,3 +2573,91 @@ if __name__=='__main__':
 Physical prediction: cold atom in an independently calibrated symmetric finite-depth 1D trap. Sweep odd ionization channel through zero binding by adjusting depth, use weak dipole and trap translation drives, detect atom number flux energy-resolved. Threshold excess energy exponent changes from +1/2 to -1/2 only at tuned half-bound state; dipole/force ratios fixed by squared energy gap in amplitude. Kinetic-energy flux instead adds one power of excess energy, so measuring atom count vs kinetic power matters. Need finite drive duration/strength and resolution, sufficiently low transverse excitation and temperature; weak-drive result cannot predict unlimited emission from a single bound particle. No lab data, no relativistic causal model, no evidence of RH law. Generic controls show the half-power is not an arithmetic discriminator. This is standard threshold physics with a concrete probe comparison, not substantial novel discovery.
 
 RESUME HERE / manager handoff: AS22 fulfills P-M17. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped probe relation and asymptotic continuum flux; P1 OPEN. Retire simple tuned threshold as independent arithmetic selection. No user notification. Next distinct candidate pending board: reciprocal multichannel threshold mixing with symmetry-protected dark channel, investigate whether an exponent is robust under symmetry-preserving perturbations rather than externally depth-tuned, using independently calibrated local force and escape response; avoid manager multi-cusp and PS scattering assignments. No schedule or protected edits.
+
+
+## AS23 — 2026-12-02 UTC — symmetry-protected dark escape channel: line protection versus critical energy
+
+P1 OPEN. P-M18 board e201b242 explicitly assigns AS22 multichannel escape threshold with symmetry-protected dark channel and calibrated force/emission. Read AGENTS 8db0201d, state 81eb3257, log 1310dd58, protocol ca67d897, continuity 61459cfd, AS22 current lane and AS21 commit c5f94ae. AS22 single-channel tuned half-bound state is not repeated: this is a two-channel, symmetry-protected embedded discrete mode with finite, distinct band edges. No Cathedral or protected-file changes. Standard BIC background: Longhi (2007), https://doi.org/10.1140/epjb/e2007-00143-2 ; radiative linewidth scaling under symmetry breaking is known, e.g. https://arxiv.org/abs/1809.00330. No novelty claim for BIC or quadratic linewidth.
+
+Physical hypothesis: symmetry might independently protect a critical energy and its half-power emission law, not just suppress radiation. Test a reciprocal Hermitian coupled-mode model with two internal modes b,d, each attached to the endpoint of its own semi-infinite tight-binding lead. In units E0, dimensionless Hamiltonian entries b,d (onsite), eps (real off-diagonal mixing), gb,gd (real internal-to-lead couplings), and lead diagonal L_j+2t_j with nearest-neighbor hopping +t_j>0. Bright lead L_b=0, odd lead L_d=L>0. Evolution i da/dtau=H a, tau=E0 t_phys/hbar; conserved norm and quadratic energy for undriven evolution. This is a quantum single-excitation or classical lossless rotating-wave envelope model, not a full relativistic wave equation. Physical force means a calibrated external source on the odd internal envelope, not a mechanical total force derivative of H. Parity acts by + on b/its lead and - on d/its lead. eps=0 is exactly parity preserving; arbitrary independent changes within the two sectors preserve it. Parameters independent of primes, golden constants, or zeta. Positive energy can also be ensured by adding a common constant reference, which does not affect response relative to band edges.
+
+Exact lead elimination: retarded endpoint resolvent m_j(z) solves m=1/(z-L_j-2t_j-t_j² m); choose m~1/z, Im m<=0 for Im z>0. For real E inside band, m=(E-L_j-2t_j-i sqrt(4t_j²-(E-L_j-2t_j)²))/(2t_j²). Below band the square-root term has positive real sign. Define B=z-b-gb² m_b, D=z-d-gd² m_d. Local retarded resolvent is G=[[B,-eps],[-eps,D]]^-1. At eps=0, E*=root D(E*)=0 below L can lie strictly inside bright band. It is a true square-integrable eigenvector (geometric decay in odd lead), embedded in continuous spectrum of other parity. Odd local residue Z=1/(1-gd² m_d'(E*)) in (0,1), since m_d'=-<endpoint|(E-H_dlead)^-2|endpoint><0. Exact dE*/dd=Z by implicit differentiation. Thus the symmetry protects absence of radiative decay, not the energy or proximity to threshold. In the tested parameter neighborhood the simple pole and separation from both edges persist under small parity-preserving changes.
+
+If eps!=0, continue bright resolvent to outgoing sheet locally across bright band, keep closed odd sheet unchanged. Pole solves D(z)-eps²/B(z)=0. Analytic implicit function theorem away from thresholds and B(E*)=0 yields z=E*+eps² Z/B(E*)+O(eps^4); radiative full width Gamma=-2 Im z=C eps²+O(eps^4), C=-2Z Im(1/B(E*))>0. Coefficient depends on independently calibrated Hamiltonian, not universal. The pole is a continued-resolvent resonance, not a complex eigenvalue of the Hermitian H. For unit source in odd internal mode, amplitudes u=eps/(BD-eps²), v=B/(BD-eps²). Lead endpoint amplitude is g_j m_j a_j. Propagating group-velocity magnitude is sqrt(4t_j²-(E-L_j-2t_j)²); closed channel carries no steady flux. Since |m_j|=1/t_j inside band, outgoing J_j=(-2g_j² Im m_j)|a_j|². Summing gives J_b+J_d=-2 Im G_dd at regular real energies (use inverse difference identity). Physical emitted action per time scales by E0/hbar and squared source amplitude; power also depends on excitation energy and reference convention. The equality does not include point spectral masses at a truly bound pole: at eps=0 the local spectral measure contains Z delta(E-E*) but emitted flux is zero in that neighborhood. Exactly on the bound pole a resonantly driven steady solution does not exist. At small nonzero eps the narrow radiating line has local spectral mass approaching Z, though pointwise flux at fixed off-pole E tends to zero. The shrinking window of +/-100 pole half-widths has limiting mass Z*2 atan(100)/pi; this is a spectral, infinitely long steady-drive limit, not finite-time spontaneous emission.
+
+At either lower band edge, emitted flux in the opening channel generically scales as sqrt(E-L_j) provided G and projected source amplitude finite and nonzero there. Bright emission under strictly odd source vanishes identically below odd threshold at eps=0 (except the isolated local pole, where steady response is undefined); nonzero mixing restores ordinary square-root onset at bright edge. Odd-channel onset has ordinary square-root exponent even in exact parity. Symmetry alone does not enforce a half-bound pole at a continuum edge. The AS22 inverse square-root singularity needs separate tuning; no arithmetic-specific implication.
+
+Executed local Python SciPy/NumPy, OPENBLAS_NUM_THREADS=1 python as23.py, exit 0. 17 independent Hamiltonian configurations: central, four power-law coupling rescalings, 12 seeded random couplings/lead thresholds/onsite controls. 51 independent finite odd-chain eigensolves at 16/32/64 sites, 68 continued complex pole solves, 68 narrow-line quadratures, and 2142 energy points (17*3 mixing*2 edges*21) for local/escape consistency. Central E*=.8407487685585407, Z=.9658481579599673, C=.36764524596949805; Gamma/eps² for eps=.04,.02,.01,.005: .3661576859924732,.3672723892142066,.36755197117111227,.3676219234788739. Across cases E* .6264387174.. .9849414730, Z .9166116475.. .9867113629, C .0618671156..1.0578496069. All have E* between bright and odd lower edges. Maximum relative narrow pole coefficient discrepancy .0001048142 at eps=.005. Maximum finite-chain energy/residue error for N=16,32,64 respectively 2.15355e-10,2.55351e-15,2.22045e-15. Max absolute flux discrepancy normalized by max(1,|spec|) 4.64906e-16; this is independent endpoint-current evaluation on the same analytically eliminated amplitudes, not time-domain propagation. Fitted log-log energy slopes .4999976324.. .5000010208; at zero mixing bright channel identically dark. Narrow window mass/Z at eps=.005 ranges .9936043446.. .9936252189 vs limiting .9936340145. Central .9936178391. Pole roots are local, no claim of all poles. No interval error bound or lab data.
+
+Executed source:
+~~~python
+import numpy as np
+from scipy.optimize import brentq, root
+from scipy.linalg import eigh_tridiagonal
+from scipy.integrate import quad
+
+def surface(E,L,t):
+    x=np.asarray(E)-L-2*t
+    return (x-np.where(abs(x)<2*t,1j*np.sqrt(np.maximum(4*t*t-x*x,0)),np.sign(x)*np.sqrt(np.maximum(x*x-4*t*t,0))))/(2*t*t)
+
+def test(par):
+    L,tb,td,b,d,gb,gd=par
+    mb=lambda z:(z-2*tb-1j*np.sqrt(4*tb*tb-(z-2*tb)**2))/(2*tb*tb)
+    md=lambda z:(z-L-2*td+np.sqrt((z-L-2*td)**2-4*td*td))/(2*td*td)
+    B=lambda z:z-b-gb*gb*mb(z)
+    D=lambda z:z-d-gd*gd*md(z)
+    E=brentq(lambda x:D(x).real,0,L-1e-8,xtol=1e-14)
+    x=E-L-2*td
+    Z=1/(1-gd*gd*(1+x/np.sqrt(x*x-4*td*td))/(2*td*td))
+    coeff=-2*Z*(1/B(E)).imag
+    finite=[]
+    for N in [16,32,64]:
+        en,vec=eigh_tridiagonal(np.r_[d,np.full(N,L+2*td)],np.r_[gd,np.full(N-1,td)],select='i',select_range=(0,0))
+        finite.append((abs(en[0]-E),abs(vec[0,0]**2-Z)))
+    widths=[]; areas=[]
+    for eps in [.04,.02,.01,.005]:
+        def eq(q):
+            z=complex(*q);v=D(z)-eps*eps/B(z);return [v.real,v.imag]
+        z=root(eq,[E+(eps*eps*Z/B(E)).real,-eps*eps*coeff/2],tol=1e-10)
+        assert np.linalg.norm(eq(z.x))<1e-11
+        widths.append(-2*z.x[1]/eps**2)
+        center=z.x[0]; hw=-z.x[1]
+        def area(y):
+            v=1/(D(center+hw*y)-eps*eps/B(center+hw*y))
+            return -hw*v.imag/np.pi
+        areas.append(quad(area,-100,100,epsabs=1e-10)[0]/Z)
+    errs=[]; slopes=[]
+    for eps in [0,.03,.08]:
+        for edge in [0,L]:
+            k=np.geomspace(1e-8,1e-4,21); w=edge+k
+            m1=surface(w,0,tb);m2=surface(w,L,td)
+            a=w-b-gb*gb*m1;c=w-d-gd*gd*m2
+            den=a*c-eps**2; u=eps/den;v=a/den
+            J=[]
+            for m,g,h,t,l in [(m1,gb,u,tb,0),(m2,gd,v,td,L)]:
+                vel=np.sqrt(np.maximum(0,4*t*t-(w-l-2*t)**2))
+                J.append(vel*abs(g*m*h)**2)
+            total=J[0]+J[1];spec=-2*v.imag
+            errs.append(np.max(abs(total-spec)/np.maximum(1,abs(spec))))
+            j=J[0 if edge==0 else 1]
+            if np.all(j>0):slopes.append(np.polyfit(np.log(k[:12]),np.log(j[:12]),1)[0])
+            else: assert edge==0 and eps==0
+    assert max(errs)<1e-9 and max(abs(np.array(slopes)-.5))<1e-3
+    assert abs(widths[-1]/coeff-1)<1e-3 and max(finite[-1])<1e-10
+    assert abs(areas[-1]-2*np.arctan(100)/np.pi)<1e-3
+    return E,Z,coeff,widths,finite,max(errs),slopes,areas
+
+if __name__=='__main__':
+    rng=np.random.default_rng(20261202)
+    cases=[(1.5,1.,.9,2.,.9,.5,.35)]
+    for p in [.5,1,2,3]:
+        cases.append((1.5,1.,.9,2.,.9,.5*(.8**p),.35*(1.2**p)))
+    for _ in range(12):
+        cases.append((rng.uniform(1.3,1.8),rng.uniform(.9,1.2),rng.uniform(.7,1.2),rng.uniform(1.7,2.2),rng.uniform(.65,1.1),rng.uniform(.3,.65),rng.uniform(.2,.45)))
+    r=[test(p) for p in cases]
+    print('central',r[0]); print('E range',min(x[0] for x in r),max(x[0] for x in r)); print('Z range',min(x[1] for x in r),max(x[1] for x in r)); print('coeff range',min(x[2] for x in r),max(x[2] for x in r));print('max narrow pole relative error',max(abs(x[3][-1]/x[2]-1) for x in r)); print('max flux error',max(x[5] for x in r)); print('slope range',min(min(x[6]) for x in r),max(max(x[6]) for x in r));print('max finite errors N16,32,64',[max(max(x[4][j]) for x in r) for j in range(3)]);print('area ratios range',min(x[7][-1] for x in r),max(x[7][-1] for x in r));print('cases',len(r))
+~~~
+
+Physical test: reciprocal coupled resonators and two parity-resolved waveguide continua with different passband edges; independently measure isolated onsite shifts and coupling, vary small symmetry-breaking mixing. Central prediction for a .005 mixing in E0 units: Gamma/E0 about 9.19e-6; vary symmetric odd onsite by a small amount and measure slope .96585, independently measure local residue. Local storage signal remains at zero mixing, emitted flux disappears; for nonzero mixing linewidth scales quadratically. Separate intrinsic loss, finite lead recurrences, source bandwidth and drive durations (resolution requires durations much greater than hbar/Gamma). In a physical rotating-wave implementation finite counter-rotating corrections and band structure must be calibrated. Generic controls reproduce the mechanism, no evidence of RH law. Exact statements scoped to this model, CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 OPEN. No CI rerun claimed.
+
+RESUME HERE / manager handoff: AS23 fulfills P-M18. Do not repeat simple BIC linewidth or half-bound depth tuning. Symmetry protects lifetime, not location or arithmetic threshold; comparison against generic controls decisive within this model but known physics, not broad falsification or new discovery. No user notification. Next candidate only if manager permits: independently specified chiral-symmetric bipartite finite junction coupled to a continuum, test whether spectral symmetry can pin an energy *and* provide a protected measurable escape law, distinguishing an arbitrary energy reference and dark local mode from an observable propagating threshold. Otherwise take manager's next assignment. No protected edits or schedule changes.
