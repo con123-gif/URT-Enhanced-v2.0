@@ -4202,3 +4202,394 @@ if __name__=='__main__':
 ~~~
 
 RESUME HERE / manager handoff: exact low-mode bound for any mass arrangement with prefix imbalance D and conservative flux test. Scoped negative control, not new fundamental physics, not RH proof or broad falsification. The material hierarchy is prepared, not dynamically selected. Do not repeat generic quasiperiodic band sweeps; next distinct candidate if unassigned is a continuum elastic dispersion with physically derived scale-dependent inertia, test whether observable spectral *differences* have an arithmetic-specific invariant rather than imposed logarithmic geometry. Audit min-max and flux; no claim of CI/empirical validation, no routine notification. Physical identification OPEN; old gates, workflows and schedules untouched.
+
+
+## SC17 — Compressible fluid-loaded elastic membrane: a no-log beat-frequency invariant (2026-12-02)
+
+Preflight: root AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972; continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c; manager P-M12 board 7b17a2e90ceea8d3722d742a3ea8949e73d852e7; own SC16 report blob aa703a4f57da31e4ac8baa142c83db33df497e88. Manager's independently derived continuum scale-dependent inertia assignment is addressed here. Searched own record, board, SPIRAL_INTERACTIONS, CRITICAL_THRESHOLD and ARITHMETIC_SPECTRUM for fluid-added-mass, fluid-loaded plate and subsonic membrane overlaps: no direct overlap found (keyword search only; previous own branching point-mass results distinct). No new historical transcript recovery or exhaustive literature search. Known background: Segawa 1993, DOI https://doi.org/10.1299/jsmeb.36.26 (wall-dependent virtual mass); independent compressible added-mass expression is given in https://cpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/5/8051/files/2017/06/jam_added_mass-28apjy1.pdf (indexed equation 27, not an independent PDF inspection). Derivation below is self-contained; no novelty claim. No gate or protected workflow changes.
+
+### Model and physical dynamics
+
+A uniform thin elastic membrane/plate, no flow or gravity, periodic in x of period L=2pi/k1, with small transverse displacement eta, surface mass m>0 (kg/m^2), tension tau>0 (N/m), bending modulus D>=0 (N m). On each side is an inviscid compressible fluid of density rho_i>0 and sound speed c_i>0 between membrane and a rigid parallel wall at distance h_i>0. Linear acoustics, irrotational velocity grad Phi_i, pressure perturbation p_i=-rho_i Phi_{i,t}, wave equation Phi_{i,tt}=c_i^2 Delta Phi_i. At the walls normal velocity vanishes; at the membrane vertical fluid velocity equals eta_t on both sides. The plate equation is m eta_tt-tau eta_xx+D eta_xxxx=p_bottom-p_top. Assume periodic mean-zero modes, no viscosity or background flow. Positive total conserved quadratic energy per unit transverse width:
+
+E=1/2 integral [m eta_t^2+tau eta_x^2+D eta_xx^2] dx + sum_i (rho_i/2) integral [|grad Phi_i|^2+c_i^(-2) Phi_{i,t}^2] dxdy.
+
+Multiply the plate equation by eta_t and the acoustic equation by rho_i Phi_{i,t}/c_i^2, integrate by parts; the two pressure-work terms cancel exactly, and periodic/rigid-wall fluxes vanish. This is autonomous reciprocal linear dynamics, not a prescription of an arithmetic spectrum. The plate approximation itself is not a relativistic finite-front-speed field theory.
+
+For k>0, harmonic displacement eta proportional to exp(i(kx-omega t)). On the subsonic branch 0<v=omega/k<c_*:=min_i c_i, set q_i=k sqrt(1-v^2/c_i^2). The fluid shape as a function of distance y from the membrane is F_i(y)=cosh(q_i(h_i-y))/(q_i sinh(q_i h_i)); F_i'(0)=-1, F_i'(h_i)=0. Phi_top=-F_top eta_t, Phi_bottom=+F_bottom eta_t (distance coordinates). Direct substitution gives
+
+omega^2 [m+sum_i rho_i coth(q_i h_i)/q_i]=tau k^2+D k^4.
+
+The scale-dependent inertia is derived from acoustic energy and boundary conditions, not assigned as a function of n or zeta. At fixed k the function v^2 [m+sum_i rho_i coth(q_i h_i)/q_i] strictly increases from zero to infinity as v approaches c_* (assuming positive density in the slowest fluid), since coth(qh)/q is strictly decreasing in q>0. Thus the subsonic root is unique. At fixed v this function strictly decreases with k, while the required right side tau+D k^2 is nondecreasing. Consequently v(k) strictly increases, and omega(k)/k increases, for all positive k; dry plate has nondecreasing v. This proof covers the incompressible limit when its unique root is interpreted without a sonic bound. For positive D in the compressible model the limiting v must be c_*: if bounded below that value, the inertia tends to m and the left side stays bounded while D k^2 diverges. For D=0 and sqrt(tau/m)<c_*, v tends to sqrt(tau/m) by the same comparison, now with finite right side. Hence ordinary acoustic scaling persists or re-emerges, not a logarithmic frequency ladder. Other, supersonic/acoustic branches are not analyzed.
+
+### Exact discriminator using actual spectral differences
+
+Set omega_n=omega(n k1), n positive integer, with no fitted calibration. Monotonic phase velocity implies omega_mn >= n omega_m and >= m omega_n. For m,n>=2, max(n omega_m,m omega_n)>=2 max(omega_m,omega_n)>=omega_m+omega_n. Therefore
+
+(omega_mn-omega_m)-(omega_n-omega_1) >= omega_1 > 0.
+
+A shifted log ladder omega_n=omega_1+C log n gives exactly zero for the same difference-of-beats identity, by multiplication. The bound therefore excludes that ladder on this independently derived physical branch for every permitted depth, material coefficient and sound speed. It is stronger than a finite fit: an offset or choice of frequency units cannot turn the nonzero difference into zero. In particular, compare the measured difference frequencies omega_4-omega_2 and omega_2-omega_1; their difference is at least omega_1. A local displacement detector at x=0 can resolve the pair frequencies; quadratic detection of two prepared modes produces the difference-frequency component without asserting intrinsic nonlinear interaction. Scrambling the phases changes its phase, not its frequency. A dry nondispersive string already has this nonzero defect; it is not an arithmetic-specific invariant. This does not exclude an unordered subsequence, a different branch, nonlinear mixing, scattering delays, or the general RH-as-physics hypothesis.
+
+Dimensionless calibration: k measured in k1, time in sqrt(m/tau)/k1, depths in 1/k1, velocities in sqrt(tau/m), rho_i in m*k1 and b=D k1^2/tau. Controls hold total depth 1.2, both densities .4 and sound speeds 2 and 3 fixed across loaded bending cases; depth ratios equal, golden, golden reversed, 2, and 8 seeded random splits. Dry and tension-only cases separate other effects. Power-law and exact log curves are diagnostic controls with w1=1, not alternative fluid Hamiltonians. All settings fixed independently of target. Measurable prediction is a lower bound in calibrated angular frequency (rad/s) or equivalent ordinary frequency; no lab test. At high k, plate thinness, linear amplitude and lossless continuum approximations constrain applicability.
+
+### Executed numerical receipt
+
+Executed standalone JavaScript in the tool's V8 runtime twice; assertions completed, not CI. 14 configurations x 64 positive modes, 49 integer pairs per configuration, 5 mode energy-integral checks per configuration, 128 equal-energy phase-scrambled configurations per physical setting. Bisection in x=1-v^2/c_*^2 keeps the near-sonic branch well conditioned. Independently integrate F_i^2 and F_i'^2 by composite Simpson at 1024 and 4096 intervals per fluid. At maximum displacement, Phi=0 but Phi_t nonzero, so four times energy per unit length at unit amplitude is K+sum rho_i omega^4/c_i^2 int F_i^2; at maximum velocity, four times energy is m omega^2+sum rho_i omega^2 int(k^2 F_i^2+F_i'^2), K=tau k^2+D k^4. These are equal analytically by integrating F_i''=q_i^2 F_i, whose boundary term gives int(q_i^2 F_i^2+F_i'^2)=F_i(0), and using the dispersion relation. At arbitrary phase energy is their cos^2/sin^2 combination. Spatial orthogonality of distinct k gives additivity, used for equal-energy random-phase controls; these are static exact-mode phase samples, not a nonlinear time integrator. No arithmetic input into the dynamics.
+
+Actual double-precision outputs below; 'defect' array is min over 49 pairs, value at (2,2), max. 'beatRatio' is (w4-w2)/(w2-w1), expected 1 on an offset log ladder. Residuals normalized as in code. Descriptive random range only, not confidence intervals. Quadrature refinement is numerical error evidence, not interval certification. Finite numbers do not establish a law of nature; analytic obstruction is model-specific. No routine notification; manager audit pending.
+
+~~~json
+{
+  "rows": [
+    {
+      "name": "dry",
+      "h": [
+        0.6,
+        0.6
+      ],
+      "w1": 1,
+      "w64": 64,
+      "v64": 1,
+      "beatRatio": 2,
+      "defect": [
+        1,
+        1,
+        49
+      ]
+    },
+    {
+      "name": "equal_tension",
+      "h": [
+        0.6,
+        0.6
+      ],
+      "w1": 0.6212572243195158,
+      "w64": 63.562165736937395,
+      "v64": 0.9931588396396468,
+      "beatRatio": 2.004963566313596,
+      "defect": [
+        1.6131935196571288,
+        1.6131935196571288,
+        78.86239562727027
+      ]
+    },
+    {
+      "name": "equal_bending",
+      "h": [
+        0.6,
+        0.6
+      ],
+      "w1": 0.6257076608311832,
+      "w64": 127.99928268946778,
+      "v64": 1.999988792022934,
+      "beatRatio": 2.266916806501808,
+      "defect": [
+        2.1035812460363226,
+        2.1035812460363226,
+        171.77645927899866
+      ]
+    },
+    {
+      "name": "golden",
+      "h": [
+        0.45835921350012615,
+        0.7416407864998737
+      ],
+      "w1": 0.615091932244608,
+      "w64": 127.99906224814711,
+      "v64": 1.9999853476272986,
+      "beatRatio": 2.2782435134429493,
+      "defect": [
+        2.153354749139517,
+        2.153354749139517,
+        174.72984526750574
+      ]
+    },
+    {
+      "name": "ratio2",
+      "h": [
+        0.4,
+        0.8
+      ],
+      "w1": 0.6045580886092179,
+      "w64": 127.99892600770102,
+      "v64": 1.9999832188703284,
+      "beatRatio": 2.2887325914098966,
+      "defect": [
+        2.2034410805681284,
+        2.2034410805681284,
+        177.7650748919912
+      ]
+    },
+    {
+      "name": "golden_reversed",
+      "h": [
+        0.7416407864998737,
+        0.45835921350012615
+      ],
+      "w1": 0.617318762405408,
+      "w64": 127.99941892875928,
+      "v64": 1.9999909207618638,
+      "beatRatio": 2.2715508468962597,
+      "defect": [
+        2.139940239193733,
+        2.139940239193733,
+        174.09819197019883
+      ]
+    },
+    {
+      "name": "random0",
+      "h": [
+        0.6112636821344495,
+        0.5887363178655505
+      ],
+      "w1": 0.625740155464704,
+      "w64": 127.9992958344817,
+      "v64": 1.9999889974137766,
+      "beatRatio": 2.266702515721625,
+      "defect": [
+        2.1033061372959203,
+        2.1033061372959203,
+        171.7674804163591
+      ]
+    },
+    {
+      "name": "random1",
+      "h": [
+        0.6693592227995395,
+        0.5306407772004604
+      ],
+      "w1": 0.624042169759903,
+      "w64": 127.99935660803531,
+      "v64": 1.9999899470005518,
+      "beatRatio": 2.267120485171504,
+      "defect": [
+        2.110234824224831,
+        2.110234824224831,
+        172.23204313315014
+      ]
+    },
+    {
+      "name": "random2",
+      "h": [
+        0.5491847818717361,
+        0.6508152181282638
+      ],
+      "w1": 0.6241125123012032,
+      "w64": 127.99921668319548,
+      "v64": 1.9999877606749294,
+      "beatRatio": 2.2690703183516545,
+      "defect": [
+        2.111300466446753,
+        2.111300466446753,
+        172.21390380615884
+      ]
+    },
+    {
+      "name": "random3",
+      "h": [
+        0.7878994297236204,
+        0.4121005702763796
+      ],
+      "w1": 0.6099831791706034,
+      "w64": 127.99945281194726,
+      "v64": 1.999991450186676,
+      "beatRatio": 2.2772048908643487,
+      "defect": [
+        2.1735497529738264,
+        2.1735497529738264,
+        176.1819777972819
+      ]
+    },
+    {
+      "name": "random4",
+      "h": [
+        0.8871150875464082,
+        0.31288491245359173
+      ],
+      "w1": 0.5839919748414133,
+      "w64": 127.99951356699896,
+      "v64": 1.9999923994843587,
+      "beatRatio": 2.3007896488839363,
+      "defect": [
+        2.300764392496807,
+        2.300764392496807,
+        183.99363306661851
+      ]
+    },
+    {
+      "name": "random5",
+      "h": [
+        0.6299525633454324,
+        0.5700474366545676
+      ],
+      "w1": 0.6255369615338807,
+      "w64": 127.99931660785494,
+      "v64": 1.9999893219977334,
+      "beatRatio": 2.266556102823532,
+      "defect": [
+        2.1039971351920967,
+        2.1039971351920967,
+        171.8228366123249
+      ]
+    },
+    {
+      "name": "random6",
+      "h": [
+        0.7793569339439272,
+        0.4206430660560727
+      ],
+      "w1": 0.6115354582432992,
+      "w64": 127.99944685762094,
+      "v64": 1.9999913571503272,
+      "beatRatio": 2.2759630282122485,
+      "defect": [
+        2.166350346902303,
+        2.166350346902303,
+        175.73679546287383
+      ]
+    },
+    {
+      "name": "random7",
+      "h": [
+        0.8893273938447237,
+        0.31067260615527625
+      ],
+      "w1": 0.5832145245989638,
+      "w64": 127.9995147672007,
+      "v64": 1.9999924182375108,
+      "beatRatio": 2.301569976090212,
+      "defect": [
+        2.3047667466003454,
+        2.3047667466003454,
+        184.23821572242616
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "a": 0.5,
+      "defect": [
+        0.1715728752538097,
+        0.1715728752538097,
+        3.34314575050762
+      ]
+    },
+    {
+      "a": 1,
+      "defect": [
+        1,
+        1,
+        49
+      ]
+    },
+    {
+      "a": 1.5,
+      "defect": [
+        3.34314575050762,
+        3.34314575050762,
+        467.74516600406093
+      ]
+    },
+    {
+      "a": 2,
+      "defect": [
+        9,
+        9,
+        3969
+      ]
+    },
+    {
+      "a": 3,
+      "defect": [
+        49,
+        49,
+        261121
+      ]
+    },
+    {
+      "a": "log",
+      "defect": [
+        -8.881784197001252e-16,
+        0,
+        4.440892098500626e-16
+      ]
+    }
+  ],
+  "maxRes": 1.3125789453696434e-15,
+  "maxEnergy": 6.314174677841039e-12,
+  "maxCoarse": 1.6157095296293168e-9,
+  "maxPhase": 1.2745360322696797e-12,
+  "checks": 2773
+}
+~~~
+
+Reproduce as standalone JavaScript (e.g. Node.js, no dependencies):
+
+~~~javascript
+function experiment(){
+ const phi=(1+Math.sqrt(5))/2;
+ let seed=20261202;
+ function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+ const coth=x=>1/Math.tanh(x);
+ function mode(k,P){
+   const K=k*k*(1+P.b*k*k);
+   if(!P.rho.some(x=>x>0))return {w:Math.sqrt(K),q:[],M:1,K,res:0};
+   const cs=Math.min(...P.c.filter((_,i)=>P.rho[i]>0));
+   function at(x){
+     const v2=cs*cs*(1-x);
+     const q=P.c.map(c=>k*Math.sqrt((1-cs*cs/(c*c))+cs*cs/(c*c)*x));
+     const M=1+P.rho.reduce((a,r,i)=>a+(r? r*coth(q[i]*P.h[i])/q[i]:0),0);
+     return {w:k*Math.sqrt(v2),q,M,K,res:v2*M-(1+P.b*k*k)};
+   }
+   let l=0,r=1;
+   for(let j=0;j<90;j++){let m=(l+r)/2;if(at(m).res>0)l=m;else r=m;}
+   return at((l+r)/2);
+ }
+ function shape(q,h,y){const a=Math.exp(-q*y),b=Math.exp(-q*(2*h-y)),d=-Math.expm1(-2*q*h);return [(a+b)/(q*d),(-a+b)/d];}
+ function integrals(q,h,N){let a=0,b=0;for(let j=0;j<=N;j++){let [f,g]=shape(q,h,h*j/N),w=(j===0||j===N)?1:j%2?4:2;a+=w*f*f;b+=w*g*g;}return [a*h/(3*N),b*h/(3*N)];}
+ function energy(k,P,z,N){
+   let E0=z.K,E1=z.w*z.w;
+   for(let i=0;i<P.rho.length;i++){if(!P.rho[i])continue;const [a,b]=integrals(z.q[i],P.h[i],N);E0+=P.rho[i]*z.w**4/P.c[i]**2*a;E1+=P.rho[i]*z.w**2*(k*k*a+b);}
+   return [E0/4,E1/4];
+ }
+ function pairs(w){let d=[];for(let m=2;m<=8;m++)for(let n=2;n<=8;n++)d.push((w[m*n]-w[m]-w[n]+w[1])/w[1]);return [Math.min(...d),d[0],Math.max(...d)];}
+ const configs=[{name:"dry",h:[.6,.6],rho:[0,0],c:[2,3],b:0},
+ {name:"equal_tension",h:[.6,.6],rho:[.4,.4],c:[2,3],b:0},
+ {name:"equal_bending",h:[.6,.6],rho:[.4,.4],c:[2,3],b:.015},
+ {name:"golden",h:[1.2/(1+phi),1.2*phi/(1+phi)],rho:[.4,.4],c:[2,3],b:.015},
+ {name:"ratio2",h:[.4,.8],rho:[.4,.4],c:[2,3],b:.015},
+ {name:"golden_reversed",h:[1.2*phi/(1+phi),1.2/(1+phi)],rho:[.4,.4],c:[2,3],b:.015},
+ ...Array.from({length:8},(_,i)=>{let h=.2+.8*rnd();return {name:"random"+i,h:[h,1.2-h],rho:[.4,.4],c:[2,3],b:.015};})];
+ let rows=[],maxRes=0,maxEnergy=0,maxCoarse=0,maxPhase=0,checks=0;
+ function assert(b){checks++;if(!b)throw Error("assert "+checks);}
+ for(const P of configs){
+   let Z=Array.from({length:65},(_,i)=>i?mode(i,P):null),w=Z.map(z=>z?.w??0);
+   for(let i=1;i<=64;i++){
+     maxRes=Math.max(maxRes,Math.abs(Z[i].res)/(1+P.b*i*i));
+     assert(i===1||w[i]/i>=w[i-1]/(i-1)-1e-12);
+   }
+   const dd=pairs(w);assert(dd[0]>=1-1e-12);
+   let es=[];
+   for(const k of [1,2,4,16,64]){
+     const e=energy(k,P,Z[k],4096),co=energy(k,P,Z[k],1024);es.push(e);
+     maxEnergy=Math.max(maxEnergy,Math.abs(e[0]-e[1])/e[0]);
+     maxCoarse=Math.max(maxCoarse,Math.abs(co[0]-co[1])/co[0]);
+     assert(Math.abs(e[0]-e[1])/e[0]<1e-6);
+   }
+   for(let j=0;j<128;j++){
+     let e=0;
+     for(let i=0;i<5;i++){const phase=2*Math.PI*rnd();e+=(es[i][0]*Math.cos(phase)**2+es[i][1]*Math.sin(phase)**2)/(5*es[i][0]);}
+     maxPhase=Math.max(maxPhase,Math.abs(e-1));assert(Math.abs(e-1)<1e-6);
+   }
+   rows.push({name:P.name,h:P.h,w1:w[1],w64:w[64],v64:w[64]/64,beatRatio:(w[4]-w[2])/(w[2]-w[1]),defect:dd});
+ }
+ let controls=[.5,1,1.5,2,3].map(a=>({a,defect:pairs(Array.from({length:65},(_,n)=>n**a))}));
+ controls.push({a:"log",defect:pairs(Array.from({length:65},(_,n)=>n?1+Math.log(n):0))});
+ assert(maxRes<1e-6);
+ return {rows,controls,maxRes,maxEnergy,maxCoarse,maxPhase,checks};
+}
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+RESUME HERE / manager handoff: SC17 satisfies P-M12 continuum-inertia assignment. Exact no-log difference-of-beats inequality for unique subsonic branch, including genuine compressible reciprocal fluid dynamics. Golden depth geometry is not distinguished; random and non-golden splits have comparable defects, and dry string already excludes log additivity. No arithmetic emergence; recommend retire the direct subsonic mode-index identification, not the wider RH physical hypothesis. Next distinct target if manager has no reassignment: test whether coupled *multiple* acoustic branches permit an independently selected physical beat spectrum (e.g. a pressure-displacement port measuring mode mixing, with an energy-conserving weak nonlinear coupling and matched uncoupled control). Check other lanes first; do not merely rerun depth sweeps or count modes. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped linear theorem; P1 OPEN. No routine user notification.
