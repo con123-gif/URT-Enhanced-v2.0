@@ -1948,3 +1948,85 @@ Lab test: use independently calibrated springs and identical masses, localized s
 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for fixed finite-defect analytic laws and executed finite-frequency certificate; P1 OPEN. Manager audit requested: simple pole and neutral boundary sum, compliance-weighted moment, order-k expansion, exact energy-flux sign, near-compensated control. No routine notification.
 
 RESUME HERE: The gapless scalar elastic port response is now explained by force conservation and compliance-weighted moments. Do not repeat power sweeps. Await manager lane selection for a genuinely interacting mediator with dynamical force profiles (not prescribed cancellations), or retire this family for spontaneous arithmetic selection. No schedule changes, no old research modified.
+
+
+## P-Z17 — 2026-12-02 UTC — mobile neutral actuator: dipole, recoil and exact dark motion
+
+Preflight root AGENTS 8db0201d, continuity 61459cfd, own P-Z16 blob 188cea20, manager board eb517b14 through P-M17. Follows manager's explicit mobile force-source assignment, not prescribed chain force profiles. Prior lane P-Z16 established fixed-load compliance moments. P-Z17 derives the loads from reciprocal mobile internal masses. Other lanes and historical gates/workflows unchanged. Earlier full transcripts and unrelated Cathedral queue not freshly retrieved. No arithmetic target in the model.
+
+**Physical model.** Infinite ungrounded chain with unit lead masses and spring constants in dimensionless units, finite defect of arbitrary positive springs K_j and unit masses. Two freely moving additional masses m_a,m_b are joined by spring kappa and attached by springs c_a,c_b to chain sites i,j (possibly same). All springs positive, all masses positive. Drive equal opposite forces +f,-f on the mobile pair only (internally actuated; force norm fixed). No external net momentum injection; actuator does work. With drive off, energy and total momentum are conserved for finite-energy localized motions with suitable convergence of total momentum. No external pinning or imposed relation on the mobile coordinates. Attachment sites fixed as material labels; not sliding or geometry relaxation. Use physical scales lead spring K0, mass m0, displacement X0; time sqrt(m0/K0), force K0 X0, power K0 X0² sqrt(K0/m0). The model is linear longitudinal elastic dynamics, not an actual apparatus.
+
+For harmonic exp(-i w t), 0<w<2, k=2 asin(w/2), eliminate both outgoing uniform leads. D=L-w² M+(1-exp(ik))P where L is finite connected graph spring Laplacian including both mobile nodes, M diagonal masses, P projects onto the two chain ends. Solve Du=b, b=f(e_a-e_b). Exact outgoing power P_rad=w sin(k)(|u_left|²+|u_right|²)/2=w Im(b^*u)/2; latter from imaginary part of u^*Du. At isolated dark eigenfrequencies the undamped driven response may be singular; limits below are near w=0 and avoid those frequencies.
+
+**Derivation.** Since L has simple constant kernel, projection onto it and its orthogonal complement gives a simple k=0 inverse pole (scalar reduced leading -2ik/n, n=number of finite nodes). Net b=0 eliminates pole. The bounded analytic solution has u=q+k u1+O(k²), Lq=b and sum of endpoint q=0 (sum exact equations to order k). At static equilibrium the transmitted force at i is F and at j -F, with
+R=sum_{h=i}^{j-1}1/K_h for i<=j,
+F=f/[1+kappa(1/c_a+1/c_b+R)].
+Indeed q_a-q_i=F/c_a, q_b-q_j=-F/c_b, q_i-q_j=FR, and internal mass force balance f=F+kappa(q_a-q_b). Exterior static displacements constant. Thus for separated attachments (R>0), q_left=FR/2,q_right=-FR/2, and
+P_rad/w² -> F²R²/4.
+This dipole coefficient follows from dynamics and static compliance, not a prescribed source load. If both attachments coincide, chain q=0, q_a=F/c_a,q_b=-F/c_b. At order k, L u1=iPq=0, hence u1 is constant. Summing equations to order k² gives u1=i sum Mq/2. Thus
+P_rad/w^4 -> [F(m_a/c_a-m_b/c_b)]²/4.
+A zero net force by itself does not force a fourth-order power threshold; topology and mobile recoil select it. For co-located matched c_a/m_a=c_b/m_b, define v_a=1/m_a,v_b=-1/m_b, all chain components zero. L v=Omega² Mv, Omega²=c_a/m_a+kappa(1/m_a+1/m_b). Therefore for every nonsingular drive frequency u=f v/(Omega²-w²), identically zero lead radiation, independent of the entire carrier disorder. With drive off this is an exact compact internal oscillation, not asymptotic convergence of generic motions. Matching is not selected dynamically: freely varying positive masses at fixed springs breaks the cancellation. In particular with m_b=(m_a c_b/c_a)(1+eta), co-located low-frequency P_rad coefficient is exactly F²(m_a/c_a)² eta²/4, with F independent of eta. This is a specific falsifiable reciprocal-motion mechanism; it has no logarithmic stationary mode ladder or prime/zeta selection. No RH inference.
+
+**Executed experiment (local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0).** Eight finite profiles of 25 unit chain masses, uniform, power-law (1+n/8)^(-.6), six seeded independent exp(U[-.7,.7]) springs. Five independent positive mobile parameters per profile. Nine frequencies .005 to .0001 for each separation 0,1,6,12: 288 complex solves. 32 independent matched dark-mode solves, four mismatch controls. Maximum final coefficient relative error 3.6712669782e-6, local slope absolute error 7.1247621494e-6, linear residual 5.7824614218e-16, relative work/flux discrepancy 3.5551278294e-7 (primary solves); matched mode max absolute displacement error 6.6168973163e-15. Uniform coefficients for L=0,1,6,12: .00801891534209, .0109724656055, .0940577464602, .144348897929. Power-law coefficients .0000696469868758, .0103882117952, .0596186135909, .0799145362298. At w=.02 mismatch eta=.001,.01,.1,.5 gives P/eta² = 2.767215269e-9,2.767226054e-9,2.767331940e-9,2.767760725e-9 (ratio to asymptotic prediction about 1.0071). No experimental hardware, CI or universal convergence claims.
+
+Reproduction (executed; exact local script):
+~~~python
+import numpy as np
+from scipy.linalg import solve
+N=25; a,b=N,N+1; i=7; f=1/np.sqrt(2)
+rng=np.random.default_rng(20261202)
+
+def model(K,L,c1,c2,kappa,m1,m2):
+    A=np.zeros((N+2,N+2));m=np.r_[np.ones(N),m1,m2];B=np.zeros(N+2);B[a]=f;B[b]=-f
+    def edge(i,j,c):
+        A[i,i]+=c; A[j,j]+=c; A[i,j]-=c; A[j,i]-=c
+    for j,c in enumerate(K):edge(j,j+1,c)
+    edge(i,a,c1);edge(i+L,b,c2);edge(a,b,kappa)
+    R=sum(1/K[i:i+L]);den=1+kappa*(1/c1+1/c2+R)
+    F=f/den
+    if L: r=2;C=(F*R)**2/4
+    else:
+        qmass=F*(m1/c1-m2/c2);r=4;C=qmass*qmass/4
+    return A,m,B,r,C
+
+def response(A,m,B,w):
+    k=2*np.arcsin(w/2); D=A.astype(complex)-w*w*np.diag(m)
+    D[0,0]-=np.expm1(1j*k);D[N-1,N-1]-=np.expm1(1j*k)
+    u=solve(D,B);P=w*np.sin(k)/2*(abs(u[0])**2+abs(u[N-1])**2)
+    return P,w/2*np.imag(B@u),np.linalg.norm(D@u-B),u
+
+def main():
+    profiles=[np.ones(N-1),(1+np.arange(N-1)/8)**(-.6)]+[np.exp(rng.uniform(-.7,.7,N-1)) for _ in range(6)]
+    ws=np.geomspace(.005,.0001,9);errs=[];res=[];flux=[];dark=[];slopes=[];count=0
+    for j,K in enumerate(profiles):
+        c1,c2,kappa,m1,m2=np.exp(rng.uniform(-.6,.6,5))
+        for L in [0,1,6,12]:
+            A,m,B,r,C=model(K,L,c1,c2,kappa,m1,m2)
+            ps=[]
+            for w in ws:
+                P,W,R,u=response(A,m,B,w);ps.append(P);res.append(R);flux.append(abs(P-W)/max(P,1e-30));count+=1
+            slope=np.log(ps[-2]/ps[-1])/np.log(ws[-2]/ws[-1]);err=abs(ps[-1]/(C*ws[-1]**r)-1)
+            errs.append(err);slopes.append(abs(slope-r));assert err<.005 and abs(slope-r)<.005,(j,L,C,err,slope)
+            if j<2:print('case',j,L,'r,C,slope,ratio',r,C,slope,ps[-1]/(C*ws[-1]**r))
+        # matched contact-to-mass ratios, no imposed constraint on source motion
+        m2=m1*c2/c1;A,m,B,r,C=model(K,0,c1,c2,kappa,m1,m2)
+        mode=np.zeros(N+2);mode[a]=1/m1;mode[b]=-1/m2
+        om2=c1/m1+kappa*(1/m1+1/m2)
+        assert np.linalg.norm(A@mode-om2*m*mode)<1e-12
+        for w in [.013,.07,.21,.37]:
+            if abs(w*w-om2)<.001:continue
+            P,W,R,u=response(A,m,B,w);exact=f*mode/(om2-w*w)
+            dark.append(np.max(abs(u-exact)));assert np.max(abs(u-exact))<1e-11
+    print('cases',count,'dark',len(dark),'max coeff err',max(errs),'max slope err',max(slopes),'max residual',max(res),'max flux relative',max(flux),'max dark displacement err',max(dark))
+    # fixed geometry and weak symmetry breaking, avoid work precision cancellation at small radiation powers
+    K=profiles[2];c1=1.1;c2=.8;kappa=.9;m1=1.2;w=.02
+    for eta in [.001,.01,.1,.5]:
+        A,m,B,r,C=model(K,0,c1,c2,kappa,m1,m1*c2/c1*(1+eta));P,W,R,u=response(A,m,B,w)
+        print('mismatch',eta,'P/eta²',P/eta**2,'P/pred',P/(C*w**4))
+        assert abs(P/(C*w**4)-1)<.02
+if __name__=='__main__':main()
+~~~
+
+**Physical discriminator:** calibrate contact stiffness and mobile masses separately; internal reaction actuator between the two masses; measure both outgoing lead powers, carrier displacement and mobile amplitudes as frequency decreases. Move attachments from two material sites to same site, without changing force norm; then vary only one mobile mass. Model predicts quadratic, quartic or exactly dark depending on those independently measured choices, with quadratic leakage in relative mass mismatch in low-frequency regime. Loss, transverse modes, grounding, finite lead returns and nonlinearity can break assumptions; no uniform infinite-defect limit claimed. This tests reciprocal source cancellation vs prescribed compliance compensation. It does not show spontaneous symmetry or select a universal threshold. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact identities and finite experiment, not independently audited. Manager review requested of force signs, neutral pole removal, order-k² sum, compact mode and mismatch coefficient. P1 OPEN. No routine notification.
+
+RESUME HERE: The linear mobile actuator route does not dynamically select its own matching. Retire as direct arithmetic generator; next manager-approved test should require independently evolving attachment geometry or nonlinear mass-spring response, not another low-frequency passive sweep; avoid duplicating URT junction or critical-threshold material feedback lanes. Existing schedules unchanged.
