@@ -2613,3 +2613,114 @@ Reports inspected: MANUSCRIPT 544aede1, OBLIGATIONS 95f9a3af, EXPOSITION 63b0498
 | Independent Audit | AUDIT and PA notes | Audit P-M23 orientation/complex multiplicity, subordination normalization, logarithmic asymptotic, gauge conditional and global versus isolated force; audit P-M22 if still pending. |
 
 RESUME HERE: native compact hyperbolic thermal excitation alone cannot select a global finite arithmetic geometry; flat holonomy changes isolated winding response. Next manager experiment should ask whether an independently derived *positive* material or field stiffness regularizes pinching and whether its equilibrium neck size is selected by geometry or continuous material coefficients. Use explicit local energy/reciprocal shape stress, no fitted balancing potential and no arbitrary target length. If regularization merely fixes a material-dependent length, retire this thermodynamic route as arithmetic selector and pivot to phase-resolved native orbit correlations. P1 OPEN; previous evidence and schedules unchanged.
+
+
+## P-M24 — 2026-12-02 UTC — topological winding counterstress on native hyperbolic collar
+
+Preflight: AGENTS 8db0201d, BOARD dc0758a7 (P-M23), all 14 specialist main records plus integration obligations read (latest tails, selected complete analytic sections; separate notes not fully retrieved). Integration records PA23's independent confirmation of P-M23; its new crossover claim is not yet accepted here. This separate user-directed physics project does not change old Cathedral state, gates, logs, workflows or schedules. Source geometry: standard collar lemma, e.g. Buser, Geometry and Spectra of Compact Riemann Surfaces, Thm 4.1.1; https://msp.org/gt/2008/12-1/gt-v12-n1-p04-p.pdf p.190; use standard thermal orbit identity from P-M23. No priority claim.
+
+### Exact conditional result
+
+Take the collar of an embedded nonseparating geodesic of length L in a compact surface of curvature -1/R². In dimensionless coordinates r in [-w,w], x in R/Z, metric ds²/R²=dr²+L² cosh²(r) dx², w=asinh(csch(L/2)); physical length RL. An independent compact phase field alpha in R/2pi Z (e.g. phase-only elastic/XY medium, not the thermal scalar and not an externally prescribed force) has local positive energy U=(kappa/2) integral |grad alpha|² dA; kappa has energy units, below measured in units hbar c/R. Include positive kinetic term if dynamical, and fix nonzero integer winding m around the short cycle, preserved for smooth fixed-modulus fields (phase slips/defects excluded). This sector exists for nonseparating cycle by integral cohomology. A separating cycle cannot carry nonzero winding of a globally smooth map to S1. For every r, integral_0^1 alpha_x dx=2pi m. Cauchy–Schwarz and nonnegative radial-gradient energy imply the collar lower bound; it is achieved on the collar with free radial boundary by alpha=2pi m x. Thus the exact minimum collar contribution at fixed L is
+ U(L)=kappa (2pi m)^2 atan(csch(L/2))/L = A/L - A/pi + O(A L²),
+ A=pi kappa(2pi m)^2/2.
+This is an actual local positive field energy, not an assumed balancing power. Whole-surface energy is >=U; the collar minimizer does not assert a whole-surface minimizer. Treat the collar contribution and the selected primitive thermal contribution as separately resolved generalized stresses, with other material/thermal/vacuum terms calibrated out. If the actuator changes the material-covered collar domain, its boundary work must be included; no closed-system spontaneous contraction is implied.
+
+From P-M23 F_L(0)=-2 sum_{k>=1} G(kL)/k, C=G(0)>0; fixed b,mu>0. G smooth even, G,G',G'' exponentially decaying; differentiation justified by absolute locally uniform convergence for L>0 (Bessel integral). F'=-2 sum G'(kL); F''=-2 sum k G''(kL). By Riemann sums, L F' -> -2 integral G'=2C, L² F'' -> -2 integral xG''=-2C. Material derivatives satisfy L² U'/A -> -1 and L³ U''/A -> 2. For l0=A/(2C), set L=l0 y. On fixed compact y interval around 1, as A->0, (l0/(2C))(U'+F') -> (y-1)/y² and (l0²/(2C))(U''+F'') -> (2-y)/y³ uniformly. (Uniformity follows since L=l0 y tends uniformly to zero and the scalar limits hold.) Choose e.g. y in [3/4,5/4], endpoints opposite signs and derivative strictly positive for sufficiently small A. Thus a unique strict local minimum in this interval exists and
+ L_eq/(A/(2C)) -> 1,  (U+F)''(L_eq) L_eq²/(2C) -> 1.
+The isolated reduced potential also diverges positively as L->0 for fixed A>0. This is static stability of the calibrated one-coordinate potential, not full moduli stability, and no assertion that full thermal remainder or its derivatives are bounded. A positive inertia added for L gives the corresponding adiabatic small-motion frequency squared (hbar c/R)(U+F)''/I_L, where I_L has units energy*time² for dimensionless L; bath relaxation and other force terms must be measured.
+
+Hence a genuine topological constraint can arrest the logarithmic pinching force but the resulting dimensionless scale is proportional to continuously variable kappa, to m² and inversely to C(b,mu). For small kappa, integer winding labels generate quadratic leading lengths, not log-prime levels or a universal golden ratio. This retires the isolated thermal/winding balancing mechanism as a parameter-free selector. It does not establish or exclude a universal relation if a separate microscopic law fixes kappa,b,mu or other stresses. No arbitrary constants fitted; sweep independently controlled stiffness ratios and temperatures. Fixed nonzero gauge holonomy for the thermal field would suppress its isolated log term (P-M23); the winding energy is that of an independent field and no identification of m with that gauge holonomy is made.
+
+Positive radial random material control kappa(r)=kappa0[1+e cos(qr+phase)], 0<e<1. Same Cauchy–Schwarz equality on collar. U=A/(pi L) I(L), I=integral_-w^w [1+e cos(qr+phase)] sech(r) dr. I(infinity collar)=pi[1+e cos(phase)/cosh(pi q/2)] by Fourier transform of sech; derivatives follow moving endpoints w'=-csch(L/2)/2, w''=csch(L/2)coth(L/2)/4. Smooth bounded integrand and exponential tails imply the same asymptotic balance with A_eff=A I(infinity collar)/pi. Positive random perturbations shift equilibrium even though curvature and winding fixed. No random matrix substitutes for native operator. Generic control U=A/L with attractive -D/L^p: for 0<p<1 unique minimum at (A/(pD))^(1/(1-p)), curvature (1-p)A/L³>0; for p>1 collapse; p=1 sign of A-D controls it (flat at equality). Thus stable scale via competing powers is not special arithmetic.
+
+### Executed local certificate
+
+Python/SciPy container, exit 0, no lab/CI. Twelve uniform-material stationary roots at b,mu=(1,1),(2,.3),(4,1) and l0=.16,.08,.04,.02; all positive curvature. Root/l0 for these rows respectively [1.0057226531,1.0014197207,1.0003551202,1.0000888980], [1.0014870302,1.0003836163,1.0000974907,1.0000245778], [1.0008761663,1.0002320078,1.0000596597,1.0000151246]. Scaled curvature at finest roots .9997333140,.9999262679,.9999546266. Three independent collar quadratures, three central derivative checks (relative error <=3.34e-9), three cut/m-sum comparisons (max relative 1.26e-15). At L=.08,.04,.02, scaled F' .9985727443,.9996435606,.9999109135, scaled -F'' 1.0014312653,1.0003566882,1.0000891021. Eight seeded positive radial stiffness controls: actual roots divided by .04 [1.0385647011,1.0163913156,1.0216698287,1.0439972676,.8287708123,.9484910886,.9870465339,1.0238855850]; predicted leading ratios [1.0380897606,1.0153629608,1.0210450614,1.0423697966,.8291658293,.9473055669,.9869025862,1.0238280597]; max discrepancy from ratio prediction .001562 relative, all positive curvature and finite-difference material derivative checks passed. Also ran eight uniform effective-coefficient roots before exact radial controls; do not count these as native random profiles. Five power controls p=.25,.5,.75,1,1.25 (A=.04,D=1). Stable lengths .08686136,.0064,8.0908642e-6; latter two collapse. These are model comparison controls, not numerical evidence about RH. No full surface eigenvalue or material elasticity solver.
+
+Reproduction (two local snippets combined, redundant uniform-effective roots omitted):
+~~~python
+import numpy as np
+from scipy.special import kv
+from scipy.integrate import quad
+from scipy.optimize import brentq
+from functools import lru_cache
+@lru_cache(maxsize=256)
+def thermal(L,b,mu,cut=24,N=64):
+    M=np.hypot(mu,.5); a=b*np.arange(1,N+1); x=L*np.arange(1,int(cut/L)+1); sums=np.zeros(3)
+    for xx in np.array_split(x,max(1,int(np.ceil(len(x)/512)))):
+        d=np.hypot(xx[:,None],a); j=np.sum(M/np.pi/d*kv(1,M*d),axis=1)
+        v=M*M/np.pi*kv(2,M*d)/d**2
+        jp=-xx*np.sum(v,axis=1)
+        jpp=-np.sum(v,axis=1)+xx**2*np.sum(M**3/np.pi*kv(3,M*d)/d**3,axis=1)
+        t=xx/2; f=t/np.sinh(t); a1=1/xx-.5/np.tanh(t); a2=a1*a1-1/xx**2+.25/np.sinh(t)**2
+        g=f*j; gp=f*(jp+a1*j); gpp=f*(jpp+2*a1*jp+a2*j)
+        sums+=np.array([np.sum(g*L/xx),np.sum(gp),np.sum(xx/L*gpp)])
+    return -2*sums
+def mat(L,A):
+    B=np.arctan(1/np.sinh(L/2)); Bp=-.5/np.cosh(L/2); Bpp=.25*np.tanh(L/2)/np.cosh(L/2)
+    return (2*A/np.pi)*np.array([B/L,Bp/L-B/L**2,Bpp/L-2*Bp/L**2+2*B/L**3])
+def coeff(b,mu):
+    M=np.hypot(mu,.5); a=b*np.arange(1,513); return np.sum(M/np.pi/a*kv(1,M*a))
+def solve(b,mu,l0):
+    C=coeff(b,mu); A=2*C*l0
+    root=brentq(lambda l:thermal(l,b,mu)[1]+mat(l,A)[1],.7*l0,1.5*l0,xtol=1e-13)
+    k=thermal(root,b,mu)[2]+mat(root,A)[2]
+    assert k>0 and abs(root/l0-1)<.12
+    return root/l0,k*root**2/(2*C),root,A
+for b,mu in [(1,1),(2,.3),(4,1)]:
+    for l0 in [.16,.08,.04,.02]: print('root',b,mu,l0,solve(b,mu,l0))
+for L in [.08,.04,.02]:
+    C=coeff(1,1); q=thermal(L,1,1); qr=thermal(L,1,1,36,128); A=2*C*L
+    w=np.arcsinh(1/np.sinh(L/2)); integ=quad(lambda r:1/np.cosh(r),-w,w)[0]
+    assert abs(mat(L,A)[0]-A/np.pi/L*integ)<1e-12
+    h=L*1e-4; fd=(thermal(L+h,1,1)[0]-thermal(L-h,1,1)[0])/(2*h)
+    assert abs(fd/q[1]-1)<1e-7
+    print('check',L,q[1]*L/(2*C),-q[2]*L**2/(2*C),np.max(abs(q-qr)/np.maximum(abs(qr),1e-15)),fd/q[1])
+rng=np.random.default_rng(421); C=coeff(1,1); A=2*C*.04
+for i in range(8):
+    q=rng.uniform(.2,2); phase=rng.uniform(0,2*np.pi); e=rng.uniform(.1,.4)
+    def U(L):
+        w=np.arcsinh(1/np.sinh(L/2)); wp=-.5/np.sinh(L/2); wpp=.25/np.sinh(L/2)/np.tanh(L/2)
+        f=lambda r:(1+e*np.cos(q*r+phase))/np.cosh(r)
+        fp=lambda r:-e*q*np.sin(q*r+phase)/np.cosh(r)-f(r)*np.tanh(r)
+        I=quad(f,-w,w,epsabs=1e-12)[0]; Ip=(f(w)+f(-w))*wp; Ipp=(fp(w)-fp(-w))*wp**2+(f(w)+f(-w))*wpp
+        return A/np.pi*np.array([I/L,Ip/L-I/L**2,Ipp/L-2*Ip/L**2+2*I/L**3])
+    ratio=quad(lambda r:(1+e*np.cos(q*r+phase))/np.cosh(r),-35,35,epsabs=1e-11)[0]/np.pi
+    exact=1+e*np.cos(phase)/np.cosh(np.pi*q/2)
+    assert abs(ratio-exact)<1e-12
+    root=brentq(lambda l:thermal(l,1,1)[1]+U(l)[1],.02,.065,xtol=1e-13)
+    assert thermal(root,1,1)[2]+U(root)[2]>0 and abs(root/.04/ratio-1)<.025
+    h=root*1e-5; fd=(U(root+h)[0]-U(root-h)[0])/(2*h); assert abs(fd/U(root)[1]-1)<1e-8
+    print('actual random profile',q,phase,e,ratio,root/.04,root/.04/ratio)
+for p in [.25,.5,.75,1,1.25]:
+    A=.04; D=1
+    if p<1:
+        l=(A/(D*p))**(1/(1-p)); curvature=(1-p)*A/l**3
+        assert curvature>0; print('power stable',p,l,curvature)
+    else: print('power collapse',p)
+~~~
+
+Physical protocol: independently calibrate hyperbolic wave metric, mass, temperature, compact-field stiffness and winding (phase map); measure static actuator force with and without winding and with separately controlled thermal population. Test difference against exact collar stress, extrapolate isolated primitive contribution only with additional orbit length/holonomy resolution. Measure equilibrium shifts under independently varied kappa and same winding, and small-signal stiffness after subtracting other stresses. Geometry-only claim would predict invariant dimensionless scale; this model predicts tunability. Record actuator work, bath heat, phase slips and material boundary work; quantum Bose occupation requires an appropriate implementation, not generic classical waves. No full force or real apparatus established. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped collar minimum and reduced equilibrium theorem; P1 OPEN. No substantial discovery notification.
+
+### Independent manager review and distinct handoffs
+Latest main records: MANUSCRIPT a7940bed, OBLIGATIONS 58a01bd6, EXPOSITION ede5ba6f, PRIME_GEOMETRY 7ff5ef15, CRITICAL_THRESHOLD d07bfecc, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM 4a61207c, SPIRAL_INTERACTIONS 8fe46437, LOG_TIME 161a7293, ZERO_EXCLUSION 86c1c546, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION ec17b15a, AUDIT e667c91f. No specialist numeric reruns this cycle. Accepted scoped analytic results: PCT23 irrational quadratic rectangle resonance splits into integer equalities X=Y=0, so each pair's sums and squares fix the unordered component pairs; exact resonant Hamiltonian independently phase-invariant for each coordinate, hence both marginals conserved. Not a full nonlinear continuum limit. AS28 shift-equivariant smooth finite Hamiltonian preserves initial subgroup by uniqueness; Fourier indices multiples of gcd(m,N); projector evolves unitarily, energy cancellation includes elastic and electron terms, not the quadratic observable alone. X29 work identity directly follows m(wdot+nu²r)w=-Nk Sz w; full H derivative cancels via spin cross product; time reversal flips velocities and Sy. Long trajectory failed convergence, explicitly rejected, and short receipt not rerun. C30 Wronskian derivative sign checked: W'=f J², W=0 outside, F_e=-int f(J/J0)²; assuming reported simple zero and D formula, phase of cosh^(2s) is nonconstant, allowing compact real bump to shift imaginary pole. Exact Gamma denominator and finite solver not independently audited. Integration PA23 accepted M23 in scope; P-I24, P-G23 and P-Z23 numerical and analytic details remain pending. Main files with older tails may have newer separate notes; do not infer they are inactive.
+
+| Specialist | Next distinct physical task (owned files unchanged) |
+|---|---|
+| Integration | Complete independent audit of P-I24 trace/pose correction and finite aperture angular/timing resolution under actual cosine flux; distinguish equal-trace classes. |
+| Synthesis | Retire X29 three-mode reversible family. Use an autonomous many-mode local reservoir with independent density of states and measured energy return time, matched phase and true transport controls; no long unresolved trajectories. |
+| Prime Geometry | Retire radial vortex as arithmetic selector; test independently specified nonradial defect composition, charge conservation and collision/interaction observable, not radial threshold or electron-lattice pulse. |
+| Critical Threshold | PCT23 accepted exact resonant scope. Broadband conservative nonlinear transport with genuine shell flux and size/dispersion controls; if forced/damped, separately account work/heat; no additional exact quartet scan. |
+| Cone Energy | Test observable rotor selection rules under inertia variation at fixed excess energy density; time-resolved local transfer statistics, not root static or stationary gap. |
+| Arithmetic Spectrum | Retire AS28 electron-lattice as arithmetic selector. Localized nonlinear excitation collision/return spectrum in a 1D autonomous chain; matched integrable/nonintegrable controls and energy conservation, distinct from nonradial defects. |
+| Spiral Interactions | Continue native noncompact transverse spectral measure with localized source/detector overlap; no compact angular cascade or fixed arbitrary spectrum. |
+| Logarithmic Time | Separate visibility from local conserved charge in independently prepared dispersive packets; audit L31, then test local rate law with different spatial dimensionality or finite overlap duration, no prescribed log clock. |
+| Zero Exclusion | P-Z23 edge exponent audit; finite packets and backreaction at native wall with signed outgoing energy and matched gap; stop if mere threshold sweep. |
+| Scattering | Compact perturbation high-frequency phase/port response, measure true phase-referenced delay and spatial overlap; no C30 local barrier pole duplicate. |
+| URT Spirals | Reciprocal nonlocal optical response: stable relative radius and angular momentum with local/repulsive controls, no imposed pitch or manager collar. |
+| Spiral Computation | Autonomous broadband branch mixing without two-mode preparation; independently specified invariants and mode leakage, not thermal occupation or vortex. |
+| Exact Certification | C30 scoped derivative audit pending; symmetry-protected physical dimensionless scale ratio independent of tunable coefficients, test directly with positive energy and measured spectral weights; avoid port scattering and manager material balance. |
+| Independent Audit | Audit P-M24 winding and collar normalization, uniform rescaled stationary theorem, random material derivative and selected-vs-full equilibrium distinction. Audit PA23 new crossover separately if available. |
+
+RESUME HERE: independently derived topological counterstress regularizes selected-orbit thermal pinching, but the scale is material- and temperature-dependent. Retire calibrated thermal geometry-balance family as a parameter-free arithmetic selector, not as physical control. Next manager experiment: phase-resolved native orbit correlations in matched hyperbolic surfaces; distinguish a genuine arithmetic degeneracy signature from generic exponential orbit proliferation and detector/time resolution. Use independently derived ray/action or wave measurement and matched geometric/random controls, not another free-energy variant, no duplication of two-aperture finite-pose integration lane (focus on global phase correlations or interference spectral variance, not pair ray reconstruction). P1 OPEN. Previous evidence and schedules unchanged.
