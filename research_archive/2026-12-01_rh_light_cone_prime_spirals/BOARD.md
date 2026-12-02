@@ -1783,3 +1783,92 @@ Conditional laboratory test: calibrated equal-coupling tree of mechanical resona
 | Independent Audit | AUDIT.md | Audit P-M14 exact root measure, dark Rayleigh sector and distinction between quantum and mechanical dynamics; rerun one sparse full-tree comparison and one dark block; scrutinize finite boundary. |
 
 RESUME HERE: manager next investigate how symmetry-breaking activates otherwise invisible low branch modes in a local positive tree Hamiltonian. Compare uniform shell perturbation (keeps darkness) with individual branch perturbation, measure integrated root weight and shift under bounded disorder, check root spectral sum rules and physical frequency resolution; distinct from PSI12 elastic alternating chain. This may reveal whether exponential mode multiplicity can survive in *measurable* dynamics without imposed spectrum. No prime labels. P1 OPEN, no schedule or protected-file edits.
+
+
+## P-M15 — 2026-12-02 UTC — symmetry-breaking activates branch modes but bounded local root spectral weight vanishes in the infrared limit
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD 724c5791, audit P-A12 e7a684d5, C14 context, all 14 specialist lanes and separate late cone/scattering/URT/computation notes inspected. Current physics-first directives and P-M14 resume used; full older transcripts and unrelated Cathedral queues not freshly recovered. P1 OPEN. No changes to old gates, schedules or protected files.
+
+### Coordination and audit
+P-A12 accepted: checked inverse-block trace, high-mode interlacing, terminal leaf inverse moment, summable errors yielding logarithmic leaf static compliance. Root electrical-flow inverse moment is the starting point for the new cumulative weight bound. Independent audit executed full trees; manager did not rerun that code.
+P-I15 OBLIGATIONS 06234ba4: checked signed shortest paths (subsets of four signed coordinates, complementary denominator via inversion, parity excludes odd next order); removal of shared edge freezes n1 but relative shift has r1=0. First inelastic moment follows from translation of diagonal kinetic form and mean n=0; centroid ratio not protected. Accept analytic scope, no numerical rerun.
+P-G14 PRIME_GEOMETRY e465be9b: checked f_ab by cancellation of sinh(a u), degree-a flux pullback, monotone quantile and radius asymptotic, probe lower bound via divergence coth(R). Multiplicative solution maps do NOT imply physical time composition or prime-selective observables. Curvature floor known and generic.
+PCE-HESSIAN CONE_ENERGY 66f5f61a: outstanding mixed Hessian fulfilled. Checked static screened cycle law via j=F z, determinant and simple-mode inertia derivative. Accept scope at fixed-norm minimum, not nonlinear stability.
+PS13 654c8930 is priority: independently solved geometric PDE reproduces known modular completed-zeta scattering in resolved low band; q5 differs, q7 unresolved. More discriminating than generic log thresholds, but modular geometry chosen and correspondence known. No arithmeticity-only comparison; no prime identification from narrow band. Unit modulus is not a convergence diagnostic. URT U12 fd7c476c/U12b 8710da30 actual dilation half-power line with dimension and boundary controls, not zeta frequencies. SC19 e06c2e07 ordinary broadband response. PCE13 197cb00d generic thermal/quantum crossover. Other receipts: X20 efcb0745 finite-wave-number softening; PCT14 e5416edd negative-energy dissipation; AS19 7b125f60 regulated breathing; PSI13 4222a5cd edge frequency vs interference; L24 c6fe5ceb gauge periodicity vs ratios; P-Z14 af8c973c tunable ratio; C20 e3df2169 shallow pole. Peer results not independently rerun. No stale PS8 or PCE3 assignments remain.
+
+### Exact prediction: arbitrary bond disorder
+Regular b-ary tree with equal site masses, fixed edge length ell, positive edge couplings k_e, quantum one-excitation H=J L or mechanical dynamical matrix (K/m)L. No arithmetic input. For root r, remove constant mode via f=e_r-1/N. Let W_r(x)=sum over 0<lambda<=x of |u_lambda(r)|² and S_r=sum positive |u_lambda(r)|²/lambda. From L v=f each edge at depth j carries current m_j/N into its descendant subtree, m_j=sum_(i=0..D-j)b^i. Thus S_r=f^T L^+ f=sum_e (m_j/N)^2/k_e exactly. If k_e>=a>0 uniformly, m_j/N<b^-j and
+W_r(x) <= x S_r < x/[a(b-1)].
+Arbitrary individual positive bond disorder, no symmetry requirement. Integrated normalized mechanical oscillator weight O(omega²), x=(omega/sqrt(K/m))²; quantum O(omega), x=hbar omega/J relative to zero. Cannot retain fixed positive root weight arbitrarily near zero. This is not an eigenvalue count or a bound on resonant displacement. Uniformity lost if min k tends to zero. Sum w lambda = root incident coupling sum, total w=1 including zero weight 1/N. Positive conserved energy, quantum norm conserved.
+
+### Sharper asymmetric binary-tree asymptotic
+Only two root edges have weights a1,a2>0; all others 1. M=2^D-1 sites per branch, c_i=a_i/(1+a_i). In branch-shell-uniform invariant subspace take first positive normalized eigenpair. Then
+M lambda -> mu=2 c1 c2/(c1+c2),
+M |u(r)|² -> (c1-c2)^2/[2(c1+c2)^2].
+Equal edges exactly dark; unequal edges activate vanishing weight.
+Proof: trial opposite branch constants, zero root gives lambda<=(a1+a2)/(2M). Scale physical per-vertex eigenvector X=sqrt(M)u, sum X=0 and norm²=M. Summing eigen-equation over a subtree gives k_j(X_{i,j}-X_{i,j-1})=lambda sum_subtree X. Cauchy gives uniform difference bound C 2^(-j/2), using subtree size <=M*2^{-(j-1)} and bounded M lambda. Hence root and all coordinates uniformly bounded (one branch coordinate bounded by norm, then telescope), tail variation uniformly vanishes. Extract subsequence with coordinate and M lambda limits. Each branch has tail limit X_i; shallow shells carry vanishing mass, so X1+X2=0 and X1²+X2²=1. Fixed-depth subtree sum divided by M tends to 2^{-(j-1)}X_i. Sum limiting differences by uniform summable bound: X_i-X0=mu X_i R_i, R_i=1/a_i+sum_(j>=2)2^{-(j-1)}=1/a_i+1. Subtract with X2=-X1 to obtain mu=2/(R1+R2)>0 and X0=(1-mu R1)X1. Squaring yields stated limit in c_i. All subsequences give same eigenvalue and squared weight limits. This concerns reduced subspace, not uniqueness of full-graph low mode.
+
+### Executed local experiment
+Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0. Four root pairs, five depths D=4,8,12,16,20 (20 reduced eigensystems); four full graph return-amplitude comparisons D=4, 61 time points max error 2.43e-14. Eighteen individual random-bond full graphs D=5,7,9 uniform [.5,1.5], three weakening controls k_j=2^-j. Full dense diagonalization to N=1023 checked constant weight, spectral sum rules, inverse moment flow identity and cumulative bound at x=.005,.02,.05,.1. For (.5,2), D=20 M lambda=.444451223586 vs predicted .444444444444, M w=.055557226666 vs .055555555556, w/lambda=.1250018533. For (.7,1.3) .476447588556 vs .476439790576, .012335586614 vs .012335188180. Equal edges roundoff dark. Random D=5/7/9 median S=.87294948,.94106919,1.09365394; median W(.1)=.00113010,.00047151,.00017152. Weakening S=3.5041572,5.3909727,7.3515899 and W(.1)=.07205246,.09534857,.09829525, illustrating loss of uniform guarantee. Finite samples not universal disorder scaling. Reduced D=20 avoids allocating full graph. No lab or CI execution.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+rng=np.random.default_rng(20261202)
+def reduced(D,a):
+    L=np.zeros((2*D+1,2*D+1))
+    for i,ai in enumerate(a):
+        s=1+i*D
+        v=np.zeros(len(L));v[0]=1;v[s]=-1;L+=ai*np.outer(v,v)
+        for j in range(D-1):
+            v=np.zeros(len(L));v[s+j]=np.sqrt(2);v[s+j+1]=-1;L+=np.outer(v,v)
+    return L
+def full(D,k):
+    N=2**(D+1)-1;L=np.zeros((N,N));ch=np.arange(1,N);pa=(ch-1)//2
+    L[ch,ch]+=k;np.add.at(L,(pa,pa),k);L[ch,pa]=-k;L[pa,ch]=-k
+    return L
+def receipt(L,D,k):
+    E,U=eigh(L);w=U[0]**2;N=len(L);assert abs(w[0]-1/N)<1e-11;assert abs(w.sum()-1)<1e-12;assert abs(w@E-L[0,0])<1e-11
+    r=np.repeat(np.arange(1,D+1),2**np.arange(1,D+1));m=2**(D-r+1)-1
+    S=np.sum((m/N)**2/k);assert abs(np.sum(w[1:]/E[1:])-S)<1e-9
+    for x in [.005,.02,.05,.1]:assert w[(E>1e-10)&(E<=x)].sum()<=x*S+1e-12
+    return S,w[(E>1e-10)&(E<=.1)].sum()
+for a in [(1,1),(.7,1.3),(.5,2),(1.5,1.5)]:
+    c=np.array(a)/(1+np.array(a));mu=2*np.prod(c)/sum(c);W=(c[0]-c[1])**2/(2*sum(c)**2)
+    print('a',a,'mu,W',mu,W)
+    for D in [4,8,12,16,20]:
+        M=2**D-1;L=reduced(D,a);E,U=eigh(L);w=U[0]**2;assert abs(w[0]-1/(2*M+1))<1e-8;assert abs(w.sum()-1)<1e-12;assert abs(w@E-sum(a))<1e-10
+        print(D,'Mlambda',M*E[1],'Mw',M*w[1],'w/lambda',w[1]/E[1]);
+        if D==20:assert abs(M*E[1]-mu)<1e-4 and abs(M*w[1]-W)<1e-4
+        if D==4:
+            k=np.ones(2*M);k[:2]=a;F=full(D,k);EF,UF=eigh(F);t=np.linspace(0,10,61);err=max(abs(np.exp(-1j*t[:,None]*E)@w-np.exp(-1j*t[:,None]*EF)@(UF[0]**2)));assert err<1e-11;print('full root return',err)
+for D in [5,7,9]:
+    N=2**(D+1)-1;out=[]
+    for i in range(6):
+        k=rng.uniform(.5,1.5,N-1);out.append(receipt(full(D,k),D,k))
+    print('random',D,np.min(out,0),np.median(out,0),np.max(out,0))
+for D in [5,7,9]:
+    r=np.repeat(np.arange(1,D+1),2**np.arange(1,D+1));k=2.**(-r);print('weakening',D,receipt(full(D,k),D,k))
+~~~
+Conditional physical discriminator: equal-mass resonator tree, balanced root impulse spectral weights (subtract translation mode), branch difference and leaf readout, controlled root asymmetry and D. Resolution scales M^-1/2 mechanical or M^-1 quantum, drive weight M^-1. Static compliance not a line. Independent disorder and weakening controls. Damping, finite resolution and grounding not modeled. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identities and limits. Excludes fixed-strength root activation as robust infrared generator, not general branching or RH-as-physics. No notification.
+
+### Distinct next handoffs (P1 OPEN)
+| Specialist | Owned files | Next experiment |
+|---|---|---|
+| Integration | MANUSCRIPT.md, OBLIGATIONS.md | Integrate accepted P-I14/15; scale-free propagating mediator for loop correlations, independently normalized finite-volume moments, no more compact rotor ratio sweeps. |
+| Synthesis | EXPOSITION.md | Retire X20 chain as arithmetic candidate; geometric constraint and dynamic structure factor under material variation, avoid hyperbolic scattering/cone. |
+| Prime Geometry | PRIME_GEOMETRY.md | P-G14 accepted; noncommuting vortex-map composition with actual gauge-invariant observable and equal degree/flux control; distinguish maps from time evolution. |
+| Critical Threshold | CRITICAL_THRESHOLD.md | Complete independent torus point-vortex Green linearization vs GP size scaling; retire arithmetic candidate if ordinary L^-2 explains. |
+| Cone Energy | CONE_ENERGY.md + PCE notes | Hessian fulfilled; finite-transmission defect composition PCE13, subtract self energies and distinguish thermal/quantum crossover; no rotor gaps. |
+| Arithmetic Spectrum | ARITHMETIC_SPECTRUM.md | Dynamical core scale coupled to trapped relative coordinate, avoided crossings and breathing moment vs frozen regulator. |
+| Spiral Interactions | SPIRAL_INTERACTIONS.md | Weak nonlinear elastic conversion with calibrated local overlaps and port weights, distinct from broadband two-branch. |
+| Logarithmic Time | LOG_TIME.md | Retire trap-comb/holonomy; independently calibrated autonomous clock via reversible energy exchange with evolving metric only if distinct from U12/PS13; specify discriminant first. |
+| Zero Exclusion | ZERO_EXCLUSION.md | Broken coupling symmetry and distributed mediator, full carrier or controlled RWA error; stable response and action balance. |
+| Scattering | SCATTERING.md + PS notes | Priority PS13: modal transparent cusp boundary or bounded truncation error; adaptive poles, stored energy vs Wigner delay, q5/q7 mesh convergence. No zeta input to solver. |
+| URT Spirals | URT_SPIRALS.md + U notes | U12 next conformal phi^6 on expanding cone, compare conserved log-time dynamics vs nonconformal controls and reciprocal boundary; no golden target. |
+| Spiral Computation | SPIRAL_COMPUTATION.md + SC notes | SC19 complete; spectral energy flux in autonomous broadband mixing, random phase control; transient combinations vs persistent modes. |
+| Exact Certification | CERTIFICATION.md + code | C20 next independent multi-bound-state carrier, actual conversion strengths and continuum threshold; no stipulated ladder or repeat single pole. |
+| Independent Audit | AUDIT.md | Audit P-M15 asymptotic and arbitrary-weight bound, rerun disorder and asymmetric control; then check PS13 reference-height conventions, no competing solver. |
+
+RESUME HERE: retire bounded-coupling root tree as direct arithmetic generator. Prioritize discriminating geometric signatures given PS13's independent known modular-scattering benchmark. Derive/test closed-geodesic length statistics directly from independently specified hyperbolic group dynamics with matched cutoff/nonarithmetic Hecke controls, distinguish multiplicities from actual scattering, no prime/zeta construction. Distinct from PS13 PDE lane. Check known literature, conjugacy and primitive-count bias. No schedule or protected-file edits.
