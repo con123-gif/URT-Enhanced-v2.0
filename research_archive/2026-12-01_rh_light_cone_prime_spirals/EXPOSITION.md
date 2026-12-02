@@ -1317,3 +1317,109 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: the ordinary positive local director model supplies a finite vacuum signal speed and preserves prepared coherent packets, but the carrier and threshold are continuously material-dependent. Retire this particular family as primary arithmetic generator; retain as a baseline. Status OPEN for physical identification and continuum nonlinear dynamics, RETIRED as the primary logarithmic spectrum candidate; independent audit pending. RESUME HERE: read current manager assignment and avoid further generic packet refinements unless an independently motivated discriminating observable is specified. No duplicate manager work or routine user notification.
+
+
+## X17 — 2026-12-02 UTC: measured energy transport versus logarithmic clock; independent magnetic-null countercontrol
+
+P-M11 board (blob 668701a6) assigns synthesis a director dispersion/energy-flux diagnostic and, if no independent selection, a distinct two-field candidate. Read root AGENTS (8db0201d), continuity (61459cfd), BOARD tail and X16 (98c36481). Searched BOARD and six relevant peer files for magnetic-null/Alfven/MHD references; no matches, not an exhaustive historical search. Prior user directions available from current context; older full transcripts not recovered. No other lanes or old project changed.
+
+Physical hypothesis: a local conservation law near an independently specified field null could generate both a logarithmic phase and a half-power energy amplitude without arithmetic inputs. First distinguish a phase clock from actual energy transport in X16; then test a known physical two-field system (linear ideal shear Alfven dynamics) rather than invent another constitutive fit. This is an internal model test, not empirical discovery; no RH result.
+
+### 1. Director diagnostic (retire as arithmetic mechanism)
+
+X16's vacuum two-field director action yields mass-normalized Hermitian H(k), with H11=m²+(1+a)k², H22=(a+b k²)/I, H12=i a k/sqrt(I). For eigenvector (V,sqrt(I)Theta) and positive angular frequency omega, cycle-averaged lab energy and flux for real plane waves Re[(V,Theta)exp(i(kx-omega t))] are
+
+Ebar = omega² (|V|²+I|Theta|²)/2,
+Jbar = -Re[(-i omega V) conj((ik-m)V+a(ik V-Theta)) + b(-i omega Theta) conj(ik Theta)]/2.
+
+Equipartition in the first expression follows from the eigenvalue equation. Differentiating H(k) and using the normalized eigenvector gives Jbar/Ebar = (u* H'(k) u)/(2 omega u*u)=d omega/dk. The m term is in quadrature with velocity and contributes zero mean flux. Thus phase speed omega/k equals the energy-transport speed only at a stationary phase-speed point (or on a strictly linear branch). No independently selected logarithmic clock arises. If the coordinate x is merely relabeled as ln(r/r0), a mode's radial wave number becomes k/r, but its lab omega is unchanged; energy density per dr is Ebar/r and radial coordinate velocity r d omega/dk. This is a coordinate Jacobian, not an additional wave dispersion or a bound on physical speed in a Euclidean r metric. Absolute units use omega_phys=c0 omega/ell and v_g,phys=c0 d omega/dk in X16's original x coordinate.
+
+Executed 3250 eigenmode/flux/finite-difference comparisons across 25 k values, two branches and 65 material triples. Maximum absolute discrepancy 2.39e-9; max fractional characteristic speed .999113. At k=.1, phase speed 5.09745, group speed .194810; at k=.7901628574, both 1.3607902162; at k=2, phase/group 1.656626/2.142055; at k=10, 2.172734/2.286474. The phase speed exceeding the signal bound at low k is not a causality failure. All checks passed locally. This is the discriminating experiment for the director model: measure phase lag and energy arrival separately. Retire as primary arithmetic generator, keep as generic control.
+
+### 2. Independent physical candidate: magnetic null, no arithmetic in model
+
+Known physical reference: Thurgood & McLaughlin, nonlinear Alfven waves about a 2D null, https://doi.org/10.1051/0004-6361/201321338 ; McLaughlin, null-point phase mixing, https://arxiv.org/abs/1407.1743 . These establish context for the linear wave/null mechanism and its nonlinear limitations. No novelty claimed for MHD null dynamics.
+
+Take a static 2D potential magnetic field B0=(G X,-G Y,0) near an X-type null; div B0=curl B0=0 and uniform density rho0 and pressure are a local equilibrium. G has units tesla/m. Ignore boundary sources and background evolution; restrict to a finite region where classical MHD is valid. Use z-invariant shear velocity v=v_z and magnetic perturbation b=b_z/sqrt(mu0 rho0) in velocity units. Linear ideal MHD gives
+v_t = A dot grad b, b_t = A dot grad v, A=B0/sqrt(mu0 rho0), gamma=G/sqrt(mu0 rho0)>0 (1/s).
+Energy e=rho0(v²+b²)/2, flux J=-rho0 A v b, obey e_t+div J=0 because div A=0. Elsasser fields v+b and v-b independently advect along -A and +A. This is a physical two-field hyperbolic system with positive perturbation energy, not an imposed logarithmic coordinate. Local speeds are finite on a bounded region, vanish at the null; no globally bounded speed for the unbounded linear B idealization. For a pure traveling shear branch b=+/-v, local amplitude is transported unchanged.
+
+On X>0, put x=X/L, y=Y/L, tau=gamma t, q=ln x, psi=x y. Then A dot grad=gamma partial_q at fixed psi, and the physical area measure dX dY=L² dq dpsi (unit dimensionless Jacobian). Exact ideal traveling waves have phase omega_phys (t +/- q/gamma) and arbitrary continuous omega_phys. Along axis inward ray x(tau)=x0 exp(-tau), transverse width increases as exp(tau) (finite flux tube for this exact field); outward signs reverse. Energy in a ray tube per physical X length is proportional to 1/X at fixed local amplitude, hence a one-dimensional energy-normalized marginal amplitude is proportional to X^(-1/2), while the actual local magnetic and velocity amplitudes are constant. That distinction matters: the half-power is a flux-tube measure factor, not local physical attenuation, and cannot imply the zeta critical line. The logarithmic phase and half-power emerge together from ordinary flux conservation with a simple magnetic null. No primes, golden ratio or zeta values enter the dynamics.
+
+Controls: more general current-free fields on x>0 from complex analytic F(z), Bx-i By=B_ref F(x+iy) with F real on the positive axis, normalized so F(1)=1. Along axis f(x)=F(x)>0, gamma=B_ref/(L sqrt(mu0 rho0)); inward travel d x/d tau=-f(x), infinitesimal transverse ray-tube width w satisfies d ln w/d tau=f'(x) (Cauchy-Riemann), and w f is conserved. For f=x^p, p=0,.5,1,1.5,2, travel from x1 to x0 is integral dx/f; exactly logarithmic only for p=1. Power p not integer is analytic on the right half-plane using the positive-real branch; singular boundary is excluded. The marginal energy amplitude is proportional to x^(-p/2) at fixed local wave amplitude. For generic simple null f(x)=c x+O(x²), each near-null inward octave travel tends to ln(2)/c in tau units; local rate c is material/field dependent, not a universal dimensionful frequency. Higher-order null and uniform field controls need not share this limit. A 1D line-tied tube with both ends reflecting (v=0), or exactly the linear-null tube with ends at constant x, has ordinary standing angular frequencies omega_n = n pi gamma / integral dx/f, n>=1 (plus possible static sector); generic infinitesimal-ray reduction for nonlinear F, not a global full-field spectrum. Boundary choices select spacing. On a semi-infinite q interval there is no discrete nondegenerate log integer ladder from this dynamics alone. Thus even an independently motivated logarithmic spatial phase and half power jointly fail to select arithmetic modes.
+
+### 3. Executed null tests and a dissipative discrimination
+
+Five power profiles, 64 seeded random *potential multipole* profiles f=x(1+u x+v x²)/(1+u+v), u,v uniform [-.2,.2], four octaves each. All 261 ray ODE tests agreed with quadrature and tube invariant to <2.89e-10 relative invariant error; all ray endpoint errors <1e-8. Widths below are relative to the initial width and amplitude is sqrt(width) for fixed local fields. From x=1 to 1/8:
+| p | tau travel | width factor | marginal amplitude factor | omega spacing/gamma |
+|---|---|---|---|---|
+|0|.875|1|1|3.590392|
+|.5|1.292893|2.828427|1.681793|2.429893|
+|1|2.079442|8|2.828427|1.510787|
+|1.5|3.656854|22.627417|4.756828|.859097|
+|2|7|64|8|.448799|
+For random simple nulls the median fractional deviations of the octave travel from its near-null asymptote at starting x=1,.125,.015625,.001953125 were .0622643,.00925344,.00114932,.00014511, respectively; maxima .324587,.0188111,.00215929,.000273099. Random finite-tube cavity spacings ranged 1.23425..2.10362. The shared exponent is generic local simple-null geometry; frequency scale is not selected uniquely.
+
+Equal kinematic viscosity and magnetic diffusivity eta (m²/s) give independent Elsasser advection-diffusion equations with D=eta/(gamma L²). For the outward branch in the linear X field, an initial plane wave (kx0,ky0) develops kx=kx0 exp(-tau), ky=ky0 exp(tau), and its amplitude ratio is
+exp[-D/2 (kx0²(1-exp(-2tau))+ky0²(exp(2tau)-1))].
+This exact Kelvin-mode solution follows from matching phase gradients and integrating d log A/d tau=-D|k|². The inward branch swaps axes. Plane wave is a local idealized mode, not square integrable on the infinite plane; dissipation describes decay of mode amplitude, not finite total wave energy there. For localized fields with no boundary flux, perturbation energy decays at rho0 eta integral(|grad v|²+|grad b|²). Viscous/resistive diffusion is a long-wavelength parabolic effective law, not a fundamental causal high-k completion.
+
+12 executed ODE checks versus the exact Kelvin expression, maximum absolute log-amplitude discrepancy 3.34e-10, including D=0. At tau=4, D=.001, k=(0,1): amplitude .225377 vs uniform-field .996008; k=(1,0): .999500 vs .996008. At D=.01 the transverse case has amplitude 3.38145e-7 versus .960789 in the uniform control, whereas the longitudinal case .995014. This discriminates geometric focusing from generic uniform dissipation. The cutoff time for appreciable transverse damping grows as (1/(2 gamma)) log(2 gamma L²/(eta ky0²)) in the small-D limit, with dimensionless ky0; no fitted constants. In the actual plasma, finite-amplitude compressive effects, unequal diffusivities, density variation, kinetic scales, boundary reflection and background evolution must be controlled; linear theory is not valid arbitrarily close to the null for fixed finite amplitude (perturbation relative to background may grow). No lab observation or full nonlinear MHD simulation claimed.
+
+Concrete physical test: independently map B0 and rho0 near a simple null, measure travel time per octave, local velocity/magnetic amplitude and integrated tube energy as separate observables, and measure driven spectrum for several reflecting end positions. The predicted log phase, X^(-1/2) marginal and cavity frequency shift can be checked together. Vary null gradient and compare with a non-null/power profile. Measure orientation-dependent dissipation or early breakdown. Even if every prediction is confirmed, this is not evidence of an arithmetic law: the exact reduced dispersion is ordinary and freely driven.
+
+### Reproduction (local Python, float64, exit 0)
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, quad
+m=.5;a=4.;b=1.;I=.1
+def branch(k,a,b,I,j):
+    H=np.array([[m*m+(1+a)*k*k,1j*a*k/np.sqrt(I)],[-1j*a*k/np.sqrt(I),(a+b*k*k)/I]])
+    lam,V=np.linalg.eigh(H);v,h=V[:,j];th=h/np.sqrt(I);w=np.sqrt(lam[j])
+    e=.5*w*w*(abs(v)**2+I*abs(th)**2)
+    vt=-1j*w*v;ht=-1j*w*th;d=(1j*k-m)*v
+    flux=-.5*np.real(vt*np.conj(d+a*(1j*k*v-th))+b*ht*np.conj(1j*k*th))
+    return w,flux/e
+rng=np.random.default_rng(20261202);err=[];rat=[]
+for aa,bb,ii in [np.array([a,b,I])]+[np.array([a,b,I])*np.exp(rng.uniform(-np.log(2),np.log(2),3)) for _ in range(64)]:
+    for k in np.geomspace(.03,30,25):
+        for j in (0,1):
+            w,v=branch(k,aa,bb,ii,j);h=1e-5*k
+            fd=(branch(k+h,aa,bb,ii,j)[0]-branch(k-h,aa,bb,ii,j)[0])/(2*h)
+            err.append(abs(v-fd));rat.append(abs(v)/max(np.sqrt(1+aa),np.sqrt(bb/ii)))
+assert max(err)<1e-6 and max(rat)<=1+1e-10
+print('director',len(err),max(err),max(rat))
+for k in [.1,.7901628573849363,2,10]:
+    w,v=branch(k,a,b,I,0);print(k,w,w/k,v)
+def test(f,fp,label,x0=1.,x1=.125):
+    T=quad(lambda x:1/f(x),x1,x0,epsabs=1e-12)[0]
+    sol=solve_ivp(lambda t,y:[-f(y[0]),fp(y[0])],(0,T),[x0,0.],rtol=2e-11,atol=2e-12)
+    x,w=sol.y[:,-1];rel=abs(np.exp(w)*f(x)/f(x0)-1)
+    assert abs(x-x1)<1e-8 and rel<1e-8
+    return T,np.exp(w),rel
+for p in [0,.5,1,1.5,2]:
+    f=lambda x:x**p;fp=lambda x:p*x**(p-1)
+    T,w,rel=test(f,fp,str(p));Ta=np.log(8) if p==1 else (1-.125**(1-p))/(1-p)
+    assert abs(T-Ta)<1e-10
+    print('power',p,T,w,np.sqrt(w),rel,np.pi/T)
+errors=[];conservation=[];rates=[]
+for i in range(64):
+    u,v=rng.uniform(-.2,.2,2);den=1+u+v
+    f=lambda x:x*(1+u*x+v*x*x)/den;fp=lambda x:(1+2*u*x+3*v*x*x)/den
+    results=[]
+    for x in [1.,.125,.015625,.001953125]:
+        T,w,rel=test(f,fp,'random',x,x/2)
+        results.append(abs(T/(den*np.log(2))-1));conservation.append(rel)
+    errors.append(results);rates.append(np.pi/quad(lambda x:1/f(x),.125,1)[0])
+print('random',np.median(errors,axis=0),np.max(errors,axis=0),max(conservation),min(rates),max(rates))
+assert np.all(np.max(errors,axis=0)[1:]<np.max(errors,axis=0)[:-1])
+for D in [0,1e-5,.001,.01]:
+    for kx,ky in [(1.,0.),(0.,1.),(1.,1.)]:
+        T=4.;sol=solve_ivp(lambda t,z:[-z[0],z[1],-D*(z[0]**2+z[1]**2)],(0,T),[kx,ky,0],rtol=1e-11,atol=1e-12)
+        logA=sol.y[2,-1];exact=-D/2*(kx*kx*(-np.expm1(-2*T))+ky*ky*np.expm1(2*T))
+        assert abs(logA-exact)<1e-8
+        print('diffusion',D,kx,ky,np.exp(logA),np.exp(-D*(kx*kx+ky*ky)*T),abs(logA-exact))
+~~~
+
+Manager handoff: X16 director has ordinary group/energy velocity; no independent log clock. X17 gives an independently justified physical countercontrol: logarithmic phase and half-power normalization can arise jointly from a simple magnetic null, with ordinary standing modes and material-dependent damping. Treat as internally established conditional linear-model consequences, physical identification for RH OPEN; RETIRED as sufficient generator of arithmetic modes. No novelty claim for known MHD or coordinate measures. Independent audit pending. No routine notification. RESUME HERE: if manager assigns further MHD, require independent nonlinear conversion/selection of *discrete* observable frequencies versus non-null controls, not another demonstration of the log Jacobian. Otherwise pivot per next board. No other files or schedules changed.
