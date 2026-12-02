@@ -1105,3 +1105,90 @@ evolve(.2,240,2048,.005,30,.01)
 ~~~
 
 Manager handoff: X13's nondispersive obstruction can be bypassed numerically by a positive bending stiffness; do not generalize the old no-go. Retain X14 only as a generic physical control: a continuous material-dependent carrier and width, no arithmetic-specific signature. A finite-time packet is not a mechanism selecting primes. Status OPEN for existence/stability, physical identification and arithmetic discrimination; exact conditional equations, local numerics executed, independent audit pending. No user notification. RESUME HERE: test cutoff-refined comoving linearized spectrum and long-time localized perturbations with an energy-matched random-phase control before any collision experiment, or retire if the effective model's UV and winding assumptions cannot be independently justified. Do not repeat manager integrable soliton studies or amend the board.
+
+
+## X15 — 2026-12-02 UTC: comoving perturbation spectrum, cutoff and energy-matched controls
+
+Read root AGENTS, continuity protocol, P-M9 BOARD and X14 EXPOSITION (preflight blob c6be641f605f1a2713367efcca76757c69dab481). Current conversation directives prioritize independent physical discovery, not RH equivalences. Exclusive P-M9 assignment: cutoff-refined comoving spectrum and longer localized perturbation, distinct from manager soliton collisions. No changes to board, other lanes or protected files. Earlier full conversations not independently recovered.
+
+Hypothesis: X14's autonomous dispersive packet may be spectrally stable even after removing numerical cutoff artifacts. This is a prerequisite to considering the model as a candidate physical generator, not an arithmetic prediction. Same positive Hamiltonian and dimensionless parameters as X14: m=.5,g=1,s=3,kappa=1,U=sqrt(1.8). Physical rates are c0/ell times dimensionless rates. Use a periodic Fourier Galerkin approximation with conserved strain twist. Unlike X14, solve the EXACT projected stationary equations for each cutoff P: d=D V, w=s P(g d²)/(s²-U²), r=s w-g d², L V=2g P D* (d r); L=kappa partial^4-(1-U²)partial²+m². This avoids confusing projection of the continuum solution with the stationary solution of the finite Hamiltonian. The cubic fixed point is homogeneous; Petviashvili exponent 3/2. No externally imposed ongoing forcing or prime data. Fourier grid Nyquist exceeds 2K, so quartic energy quadrature and retained convolution are exact up to roundoff.
+
+Comoving coordinate z=x-Ut. Perturb displacement and cyclic field by y=(delta v,delta c) and lab velocities by p=(delta v_t,delta c_t). Exclude cyclic mean displacement/velocity (neutral sector), hold winding fixed. Let J=partial_z on the retained modes, D=J-m, and Jb=diag(J,J_c). The lab potential Hessian is
+ Hvv=D* (1-2gr+4g²d²) D+kappa J^4,
+ Hvc=D* (-2sgd) J_c,
+ Hcc=s² J_c* J_c,
+where multiplication operators are projected, Hcv=Hvc*. The comoving generator is G=[[U Jb,I],[-H,U Jb]]. The eigenvalues of G, not those of H alone, test linear exponential instability. Translation gives a zero mode y=(V',w-mean(w)), p=-U Jb y. The vacuum control has imaginary frequencies U k +/- sqrt(m²+k²+kappa k^4), U k +/- s|k| (with k=0 cyclic mode excluded). The acoustic branch is gapless as box length increases; a finite Fourier discretization cannot establish an isolated spectral gap or an infinite-line stability theorem. Bending remains a noncausal high-k effective dispersion. The Hamiltonian is positive in the lab, but the comoving augmented Hamiltonian is not thereby proven positive.
+
+Executed locally: OPENBLAS_NUM_THREADS=1 python /tmp/x15.py plus two extra refinement calls. Exit zero. Seven packet spectra, one vacuum control, six autonomous evolutions. Profile residuals <9.4e-14; translation residuals <2e-13 for packet cases. Maximum positive real eigenvalue by (L,K,dimension): (80,3,306) 8.24e-9; (80,4,402) 7.11e-15; (80,6,610) 9.97e-9; (120,4,610) 6.89e-15; (120,6,914) 9.04e-9; (160,4,810) 6.87e-9; (160,6,1218) 2.22e-14. The order 1e-8 eigenvalues are real and near the translation zero; consistent with numerical splitting of a neutral eigenvalue, not a certified enclosure. Vacuum (80,4) max real 2.49e-14. No positive growth resolved above 1e-8. Local constitutive Schur complements .6243..6367. Finite-box edge diagnostic (first 20 grid points) ranges 2.44e-4 to 5.57e-8.
+
+Nonlinear evolution: exact linear Fourier substeps, symmetric force kicks, L=160,N=1024,T=150. Add a localized velocity perturbation exp(-x²/18) cos(.9x+.37) or phase-randomized version, subtract projection onto baseline velocity, normalize to added lab energy 5e-5 times unperturbed energy. Thus energies match exactly to displayed numerical precision; the orthogonalization changes Fourier amplitudes, so controls are not EXACTLY power-spectrum matched after it. Single seed, not ensemble. Best integer translation aligned displacement errors sampled every 15 units. Baseline K4 E=3.69132368597; both perturbed E=3.69150825216. Baseline K6 E=3.69123188122; both perturbed E=3.69141644281.
+| K | dt | preparation | max sampled relative shape error | final error | max sampled relative energy drift |
+|---|---|---|---|---|---|
+|4|.01|none|.00479454|.00479454|1.43935e-8|
+|4|.01|local|.00713287|.00386797|6.07937e-8|
+|4|.01|random phase|.00777350|.00732995|8.28615e-8|
+|6|.005|local|.00838033|.00537380|1.24957e-8|
+|6|.005|random phase|.00643788|.00567346|1.81217e-8|
+|6|.0025|local|.00870714|.00603319|2.95582e-9|
+
+At finest step, local errors at t=15,30,...150: .00543582,.00658819,.00782674,.00870714,.00815596,.00800343,.00782177,.00743829,.00671777,.00603319. All energy assertions <.002 passed. Changes with dt are not negligible compared to small perturbation; no convergence enclosure. The shape metric permits only integer shifts, and radiation can wrap the periodic box over this horizon. No claim of orbital stability in a continuum, generic formation, lab reproduction, or arithmetic structure. Finite numerical evidence extends X14's short robustness to these tested cutoffs and small disturbances. Neither phase choice produces an arithmetic-specific effect. The linear vacuum control contains ordinary massive flexural and acoustic dispersion. No prime or zeta amplitudes were encoded or compared because no independent arithmetic observable was generated.
+
+Reproduction (same executed algorithm; SciPy eigvals, numpy, float64; local run only):
+~~~python
+import numpy as np
+from scipy.linalg import eigvals
+m=.5;g=1.;s=3.;kap=1.;delta=.2;U=np.sqrt(1.8)
+fft=np.fft.fft; inv=lambda a:np.fft.ifft(a).real
+def setup(L,N,K):
+ x=(np.arange(N)-N//2)*L/N;k=2*np.pi*np.fft.fftfreq(N,L/N);D=1j*k-m;mask=abs(k)<=K;lin=kap*k**4+(1-U*U)*k*k+m*m
+ v=fft(.1*np.cos(np.sqrt(m)*x)/np.cosh(x*np.sqrt(delta)/2))*mask
+ def nonlin(v):
+  d=inv(D*v);wg=s*mask*fft(g*d*d)/(s*s-U*U);r=s*inv(wg)-g*d*d;return mask*2*g*np.conj(D)*fft(d*r),wg,r
+ for i in range(5000):
+  F,_,_=nonlin(v);M=np.vdot(v,lin*v).real/np.vdot(v,F).real;w=F/lin*M**1.5;err=np.linalg.norm(w-v)/np.linalg.norm(w);v=w
+  if err<1e-13:break
+ F,wg,r=nonlin(v);res=np.linalg.norm(lin*v-F)/np.linalg.norm(F)
+ print('profile',L,N,K,i,res,np.max(abs(inv(v)[:20])),np.min(1-2*g*r),flush=True);assert res<1e-7
+ return x,k,D,mask,v,wg,r
+def spectrum(L,N,K,control=False):
+ x,k,D,mask,v,wg,r=setup(L,N,K);d=inv(D*v);M=int(np.floor(K*L/(2*np.pi)));ks=2*np.pi*np.arange(1,M+1)/L
+ B=np.empty((N,2*M+1));B[:,0]=1;B[:,1::2]=np.sqrt(2)*np.cos(x[:,None]*ks);B[:,2::2]=np.sqrt(2)*np.sin(x[:,None]*ks)
+ J=np.zeros((2*M+1,2*M+1));i=np.arange(1,2*M,2);J[i,i+1]=ks;J[i+1,i]=-ks;Dmat=J-m*np.eye(len(J));DD=J@J
+ if control:d*=0;r*=0
+ a=1-2*g*r+4*g*g*d*d;b=-2*s*g*d;Q=lambda w:B.T@(w[:,None]*B)/N
+ Hvv=Dmat.T@Q(a)@Dmat+kap*DD.T@DD;Jc=J[1:,1:];Hcc=s*s*Jc.T@Jc;Hvc=Dmat.T@Q(b)[:,1:]@Jc
+ H=np.block([[Hvv,Hvc],[Hvc.T,Hcc]]);Z=np.zeros((len(Hvv),len(Hcc)));Jb=np.block([[J,Z],[Z.T,Jc]])
+ G=np.block([[U*Jb,np.eye(len(H))],[-H,U*Jb]]);ev=eigvals(G,overwrite_a=True,check_finite=False);order=np.argsort(ev.real)[-4:][::-1];print('spec',L,K,control,len(ev),ev[order],flush=True)
+ coeff=lambda f:B.T@f/N;y=np.r_[coeff(inv(1j*k*v)),coeff(inv(wg))[1:]];z=-U*Jb@y
+ print('transres',np.linalg.norm(G@np.r_[y,z])/np.linalg.norm(np.r_[y,z]),flush=True)
+def evolve(L,N,K,dt,T,kind):
+ x,k,D,mask,v,w,r=setup(L,N,K);v0=v.copy();p=-U*1j*k*v;b=-U*w
+ def E():
+  d=inv(D*v);rr=s*inv(w)-g*d*d
+  return .5*L/N*np.sum(inv(p)**2+inv(b)**2+d*d+rr*rr+kap*inv(-k*k*v)**2)
+ base=E();rng=np.random.default_rng(20261202);noise=np.exp(-x*x/18)*np.cos(.9*x+.37);f=fft(noise)*mask
+ if kind=='random':
+  phases=rng.uniform(-np.pi,np.pi,N//2-1);f[1:N//2]*=np.exp(1j*phases);f[N//2+1:]=np.conj(f[1:N//2][::-1])
+ if kind!='none':
+  f-=p*np.vdot(p,f).real/np.vdot(p,p).real;f*=np.sqrt(.00005*base*2*N*N/L/np.vdot(f,f).real);p+=f
+ e0=E();print('init',kind,base,e0,e0/base-1,flush=True)
+ steps=int(np.ceil(T/dt));dt=T/steps;om=np.sqrt(m*m+k*k+kap*k**4);co=np.cos(om*dt);si=np.sin(om*dt);cs=np.cos(s*k*dt);ss=np.sin(s*k*dt)
+ def force(v,w):
+  d=inv(D*v);r=s*inv(w)-g*d*d
+  return mask*2*g*np.conj(D)*fft(d*r),-mask.astype(float)*s*1j*k*fft(g*d*d)
+ f,z=force(v,w);dr=0.;sample=[]
+ for j in range(steps):
+  p+=dt/2*f;b+=dt/2*z;v,p=co*v+si/om*p,co*p-om*si*v;w,b=cs*w+1j*ss/s*b,cs*b+1j*s*ss*w;f,z=force(v,w);p+=dt/2*f;b+=dt/2*z
+  if (j+1)%max(1,steps//10)==0 or j==steps-1:
+   t=(j+1)*dt;dr=max(dr,abs(E()/e0-1));vv=inv(v*np.exp(1j*k*U*t));V=inv(v0);corr=inv(fft(vv)*np.conj(v0));ii=np.argmax(corr);err=np.linalg.norm(np.roll(vv,-ii)-V)/np.linalg.norm(V);sample.append((round(t,4),err))
+ print('evol',L,N,K,dt,kind,'drift',dr,'samples',sample,flush=True);assert dr<.002
+if __name__=='__main__':
+ for L,N,K in [(80,512,3),(80,512,4),(80,512,6),(120,1024,4),(120,1024,6),(160,1024,4)]:spectrum(L,N,K)
+ spectrum(80,512,4,True)
+ for kind in ['none','local','random']:evolve(160,1024,4,.01,150,kind)
+ for kind in ['local','random']:evolve(160,1024,6,.005,150,kind)
+ spectrum(160,1024,6)
+ evolve(160,1024,6,.0025,150,'local')
+~~~
+
+Manager handoff: retain X14-X15 as generic prepared-packet controls only; no new arithmetic discriminator, no notification. Status OPEN physical identification, continuum stability and causality. Recommend not pursuing collisions of this noncausal effective model as a primary arithmetic route. RESUME HERE if manager retains the lane: derive a local finite-speed two-field rotational-inertia completion with independently calibrated positive kinetic and strain terms, test whether phase-velocity minimum and bounded propagation can coexist without prescribed twist; compare to ordinary acoustic continuum and random material, then retire if only material-dependent modes. Prior evidence preserved; independent audit pending.
