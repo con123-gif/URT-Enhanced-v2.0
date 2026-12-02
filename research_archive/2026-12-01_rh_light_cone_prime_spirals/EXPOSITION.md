@@ -1784,3 +1784,82 @@ for t in [1,10,100,1000]:
 Conditional laboratory prediction: free equal-mass unstressed square framework, independently calibrated stiffnesses and mass, apply equal-and-opposite impulse along a prospective diagonal, measure its extension at short enough displacement to remain linear. Compare cross-component versus same-component unbraced diagonal in matched brace-count samples. For cross-component, measured drift coefficient divided by impulse is Z/m0; adding weak stiffness k0 epsilon should produce angular frequency sqrt(k0 epsilon Z/m0) to leading order and retain that port weight. In the unbraced case finite displacement eventually invalidates linear theory; no physical unlimited drift claim. Fixture, damping, prestress, bending rigidity, out-of-plane modes and mass disorder could lift or obscure zero modes. This is a specific mechanical prediction, no lab measurement. Positive frequency ratios and centroids vary independently of the protected constraint topology.
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped harmonic model and local response identities. Generic rigidity geometry protects a zero-sector weight and mode count, not a universal positive frequency ladder under free stiffness variation. Retire as sufficient arithmetic generator; not a decisive falsification of RH-as-physics or a new universal discovery. No notification. RESUME HERE: avoid another passive stiffness sweep; only pursue a physical constraint that also independently fixes the dynamical operator (e.g. kinetic and elastic forms linked by a common conservation law), with actual normalized local response and random/power-law controls; check board and avoid other lanes. Preserve prior notes. No protected files, schedules, CI or other lane edits.
+
+
+## X22 — 2026-12-02 UTC: common kinetic/elastic thickness protects a causal speed, not a spectral measure
+
+Synthesis lane, manager P-M16 handoff. Preflight AGENTS.md, CONTINUITY_PROTOCOL.md, BOARD.md (P-M16), EXPOSITION.md (X21); searched board, exposition, LOG_TIME, SPIRAL_INTERACTIONS, CRITICAL_THRESHOLD for homogenization/thickness/weighted membrane/Webster/common kinetic/acoustic effective. No prior matching experiment in those checked notes; other archive and older transcripts not exhaustively searched. Distinct from manager hyperbolic orbits, PS cusp scattering, X21 passive stiffness variations and U13 expanding cone. Known homogenization context: https://arxiv.org/abs/1309.6666 and https://arxiv.org/abs/math/0604380 ; ordinary layered waves, no literature novelty claimed.
+
+Hypothesis: a physically common geometric factor in both kinetic and elastic energy might protect not only the wave's characteristic speed but the dimensionless spectral measure. Test a scalar conservative membrane/anti-plane shear analogue on periodic layered geometry with independent common thickness h(x)>0. This is the reduced scalar model, not a full 3D elastic plate; uniform volumetric density rho and shear coefficient mu, c=sqrt(mu/rho). Energy H=1/2 integral h(rho u_t²+mu |grad u|²) dx dy. Field equation rho h u_tt=mu div(h grad u). At layer interfaces, u and h u_x continuous, so energy flux is continuous. Time translation conserves energy; uniform shift of u conserves integral rho h u_t in closed real periodic domain. Local energy flux J=-mu h u_t grad u obeys |J|<=c e by the elementary quadratic inequality, giving the usual finite continuum energy cone. No prime or zeta amplitude, prescribed ladder or golden pitch. Thickness variation changes both inertia and elastic coefficients together, so cannot use X21 independent-stiffness obstruction directly.
+
+Use length of a layer period L, time L/c, thickness reference h0, and arbitrary small displacement U0; normalize energy per transverse length by rho h0 c² U0²/L. For Bloch phase k in x (physical q_x=k/L), transverse plane-wave number ky=q_y L, use dimensionless periodic envelope v. Weighted operator A=-(1/h)(d_x+ik)h(d_x+ik)+ky². Thus transverse dispersion is exactly shifted by ky² for every band; at k=0 the lowest mode is constant, omega=|ky|, independent of thickness. For smooth h, psi=sqrt(h)u gives ordinary Schrödinger form -d_x²+(sqrt(h))''/sqrt(h) at k=0, with protected nonnegative operator and zero mode; at jumps use original flux matching, not naive multiplication of distributions. The variable thickness alters potential rather than just a clock.
+
+Long-wave x dispersion: omega²/k² -> [mean(h)mean(1/h)]^(-1). Justification: lowest eigenvalue at k=0 simple, eigenfunction constant; second-order variational cell problem from v=1+ik chi+O(k²), minimizes integral h(1+chi')² with periodic chi. Euler equation h(1+chi')=constant=1/mean(1/h); divide minimum energy by mean(h). Equivalent discrete cell calculation replaces integral by series resistances sum 1/edge and total mass sum m. Therefore c_eff,x/c=[mean(h)mean(1/h)]^(-1/2)<=1, with equality only constant h (Cauchy-Schwarz); c_eff,y=c. Both low-frequency speeds and microscopic local cone are invariant under permutation of equal-width layers with the same thickness histogram. This does NOT imply equivalent higher bands or local response. The equality of transverse band shifts is exact, not an RH half-power law: the square root simply converts squared speed to speed.
+
+Additional continuum reference: two equal-width layers h=1,r, each has phase omega/2. The displacement/flux transfer matrix gives cos k=cos²(omega/2)-(r+1/r)sin²(omega/2)/2. Lowest band for 0<=k<=pi: omega=2 arcsin(sqrt((1-cos k)/(1+(r+1/r)/2))). No fitting, speed calibrated independently. Piecewise-constant finite-volume cells have masses h dx and face conductance harmonic mean(h_i,h_j)/dx, exactly the static series resistance. Twisted difference B includes exp(ik) at cell boundary; mass-normalized Hermitian matrix M=diag(m^-1/2) B*diag(edge)B diag(m^-1/2)+ky² I. Hamiltonian positive, no strict continuum cone claimed for finite ODE discretization. A force impulse with mass-normalized vector f proportional to sqrt(m) over first 1/8 period, norm 1, reads the same averaged displacement. Its response is f* q(t)=sum w_j sin(omega_j t)/omega_j, w_j=|v_j*f|². It has sum w=1, first squared-frequency moment f*M*f and initial energy 1/2. Physical forcing of real Bloch wave combines conjugate sectors; normalized complex-sector response calculated here. This is a specified finite-patch linear response, not the trace, quantum thermal structure factor or actual single laboratory port covering a whole repeated Bloch array.
+
+Executed Python NumPy/SciPy in local container, OPENBLAS_NUM_THREADS=1, exit 0. 16 equal-width layers (ordered exponential cosine samples, monotone power-law samples, reversed and uniform controls), each subdivided at n=128. 24 seeded spatial permutations for each nonconstant family, first two layers held fixed to preserve identical local port geometry. Three eigensystems per report, 4 baseline reports +48 permutations +6 resolution reports=174 solves; 12 exact two-layer benchmarks and two additional impulse eigensystems, two direct ODE integrations. All assertions passed. At k=.01 low-band speed relative errors <2e-5 in every case (small eigenvalue cancellation at finest grid, no convergence rate claimed for this estimate). At k=0,ky=1.2, all lowest squared frequencies equal 1.44 within 1e-8. Two-layer benchmark r=1,2,8 at k=1.2 exact frequencies 1.2,1.1227484832,.7256142462, n=256 relative errors 9.16e-7,8.02e-7,3.35e-7, approximately second-order refinement. n=128 smooth-sampled profile c_eff=.6072666045, measured .6072650872; power-law c_eff=.8439528303, measured .8439520486. Uniform c_eff=1.
+
+Same histogram, different local spectral response: at k=1.2, ordered smooth-sampled second frequency 6.4446460 and normalized patch spectral weight W(omega<12)=.51531945. 24 random layer permutations with exactly same first two layers: second frequency range 2.7393288..4.4797130, W range .56109892..96637491, long-wave c_eff unchanged. Power-law controls second frequency range 3.9603772..4.8418705 and W range .10083872..32645418, c_eff unchanged. Reversing the ordered power profile preserves all frequencies (reflection + complex conjugation), but moves material relative to fixed physical probe: lowest-band weight changes .03629048 to .24980318, W .21853627 to .72821489. This is not a same-port-mass comparison; normalized ports reflect different patch thickness, explicitly distinguished from the fixed-first-two-layer permutation controls. At n=256 ordered vs representative final smooth permutation: second frequency 6.4451567 vs 2.8523012, W .51524506 vs .89383434. Two direct impulse integrations at n=64: maximum absolute response discrepancy from spectral formula 3.35e-12, maximum absolute energy drift 8.60e-11 from initial energy .5. Finite cells and linear dynamics only, no material fabrication or experimental measurements. No spectrum fitted to arithmetic.
+
+Reproduction (exact executed local script):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(20261202)
+
+def operator(h0,n,k,ky=0.):
+    h=np.repeat(np.asarray(h0,dtype=float),n//len(h0)); assert len(h)==n
+    dx=1/n;m=h*dx;edge=2*h*np.roll(h,-1)/(h+np.roll(h,-1))/dx
+    B=np.zeros((n,n),complex);j=np.arange(n);B[j,j]=-1;B[j,(j+1)%n]=1;B[-1,0]=np.exp(1j*k)
+    K=B.conj().T@(edge[:,None]*B);M=K/np.sqrt(m[:,None]*m[None,:])+ky**2*np.eye(n)
+    return M,m,edge
+
+def modes(h0,n,k,ky=0.):
+    M,m,edge=operator(h0,n,k,ky);E,V=eigh(M);assert E.min()>-1e-8
+    f=np.sqrt(m)*(np.arange(n)<n//8);f/=np.linalg.norm(f);w=abs(V.conj().T@f)**2
+    assert abs(w.sum()-1)<1e-12;assert abs(w@E-np.vdot(f,M@f).real)<1e-8
+    return E,w,M,f
+
+def report(h,n=128):
+    pred=1/np.sqrt(np.mean(h)*np.mean(1/h));e,w,_,_=modes(h,n,.01)
+    speed=np.sqrt(e[0])/.01;assert abs(speed/pred-1)<2e-5
+    e0,w0,_,_=modes(h,n,0,1.2);assert abs(e0[0]-1.2**2)<1e-8
+    e,w,_,_=modes(h,n,1.2);return [pred,speed,np.sqrt(e[0]),np.sqrt(e[1]),np.sqrt(e[2]),w[0],w[e<12**2].sum()]
+
+h=np.exp(1.5*np.cos(2*np.pi*(np.arange(16)+.5)/16));power=(1+(np.arange(16)+.5)/16)**3
+profiles=[('uniform',np.ones(16)),('smooth samples',h),('power',power),('power reversed',power[::-1])]
+for name,hh in profiles:
+    print(name,report(hh))
+for name,hh in [('smooth',h),('power',power)]:
+    out=[]
+    for j in range(24):
+        p=hh.copy();p[2:]=rng.permutation(p[2:]);out.append(report(p))
+    out=np.array(out);print(name,'permutations min median max',np.min(out,0),np.median(out,0),np.max(out,0))
+    assert np.ptp(out[:,0])<1e-14 and np.ptp(out[:,1])<2e-5
+    assert np.ptp(out[:,3])>.05 and np.ptp(out[:,6])>.005
+    if name=='smooth':example=p.copy()
+for n in [32,64,128,256]:
+    for r in [1.,2.,8.]:
+        hh=np.array([1.,r]);e,w,_,_=modes(hh,n,1.2)
+        exact=2*np.arcsin(np.sqrt((1-np.cos(1.2))/(1+(r+1/r)/2)))
+        err=abs(np.sqrt(e[0])/exact-1);print('two layer',n,r,exact,np.sqrt(e[0]),err)
+        if n==256:assert err<3e-6
+for n in [64,128,256]:
+    print('resolution',n,'ordered',report(h,n),'permuted',report(example,n))
+# Direct reciprocal time integration vs eigensystem impulse response for two profiles.
+for name,hh in [('ordered',h),('permuted',example)]:
+    E,w,M,f=modes(hh,64,1.2);om=np.sqrt(E);t=np.linspace(0,2,201)
+    y0=np.r_[np.zeros(len(f)),f].astype(complex)
+    def rhs(t,y):return np.r_[y[len(f):],-M@y[:len(f)]]
+    s=solve_ivp(rhs,(0,t[-1]),y0,t_eval=t,rtol=1e-10,atol=1e-12,method='DOP853');assert s.success
+    q,p=s.y[:len(f)],s.y[len(f):];energy=(np.sum(abs(p)**2,0)+np.sum((q.conj()*(M@q)).real,0))/2
+    response=f.conj()@q;ref=(np.sin(t[:,None]*om)/om)@w;err=np.max(abs(response-ref));drift=np.max(abs(energy-.5))
+    print('impulse',name,'response max',max(abs(ref)),'err',err,'drift',drift);assert max(err,drift)<1e-8
+print('all assertions passed')
+~~~
+
+Physical discriminator: compare periodic scalar wave analogues with the same independent c, layer thickness histogram and first-two-layer force/measurement patch, but permuted remaining layers. Measure small-q longitudinal and transverse phase speeds, then Bloch-resolved patch response at k=1.2 and integrated oscillator weights below independently calibrated angular rate 12 c/L. Both directional speeds are protected under permutations in the long-wave limit; higher resonances and weights are not. Change h contrast and independently compare the harmonic/arithmetic mean formula. Three-dimensional shear polarization, plate bending, interface boundary conditions and damping need experimental calibration; no true material has been tested. A simple scalar continuum is not a complete microscopic theory. This is a generic geometric countercontrol, not a claim of a novel homogenization theorem.
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for positive scalar wave model, common-geometry energy and directional dispersion, with numerical patch response. Retire common kinetic/elastic thickness as sufficient arithmetic generator: even exact causal speed and histogram-invariant long-wave threshold fail to select higher-band frequencies or local residues. No notification; no decisive general falsification. RESUME HERE: do not refine thickness sweeps. If justified, look for independent dynamical symmetry imposing an actual *weighted* mode selection rule beyond low-band speed, with physical port and matched symmetry-breaking controls; coordinate with P-M16 and other lanes first. Previous evidence preserved; no board, schedule, protected file or CI edits.
