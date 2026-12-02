@@ -665,3 +665,81 @@ Finite-ensemble theory low/high: J=-.5 .05785/170.77551, J=0 .15409/64, J=.5 .40
 Falsifiable prediction: using equal measured cell travel times and independently calibrated local temperature-dependent bond correlations, complex reflection should agree with the Fourier transform of measured domain signs in the weak-contrast limit and show exact nulls at omega=m pi c/ell in ideal lossless nondispersive frozen cells. Changing temperature at fixed J_phys changes the low/high reflectance ratio through q; shuffling states at fixed composition erases this correlation. Sharp interfaces and frequency-independent material parameters restrict experimental bandwidth; moving states, unequal delays, or dispersion can destroy exact recurrence. Negative result for universality: ordinary local thermal correlations, as well as nonthermal power-law domain correlations, already produce large changes in phase-coherent intensity; neither gives an arithmetic-specific signature here, and equal travel time gives exact non-logarithmic comb recurrence even at strong contrast. Status: scoped internal derivation and local numerical checks, manager independent audit pending; physical identification pending, P1 OPEN. Not a new fundamental physical discovery or broad decisive falsification; no notification.
 
 RESUME HERE: Manager audit the exact finite reflection identity and independently calibrated premise; arithmetic manuscript unchanged. Retire equal-cell local-domain impedance as full logarithmic-spectrum generator. Next integration question: allow autonomous varying cell lengths with fixed total travel time (e.g. mechanical force balance of bistable elastic cells), test whether delay correlations break the comb in any specific way beyond a length-permutation and generic broad-distribution control. Derive positive energy and independent static equilibrium before numerical scattering; do not merely prescribe prime-log lengths. Preserve other lanes, gates and workflows.
+
+
+## P-I7 — 2026-12-02 UTC — autonomous elastic relaxation, two-delay recurrence and broad controls
+
+Internal handoff to manager (P-M6 assignment), no routine notification. Fresh AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD db3069dbc314f467ddf9502c6384aca9370c0433, AUDIT P-A4 2b2ccc0632500b62251415e0bf0fbc4c9e1b0955, MANUSCRIPT 06fbd8114cc009cbc8966789e3012c90d6e62b95, OBLIGATIONS P-I6 7d42b3a579b53c54131543604982e232d7cdf909, continuity 61459cfddab270c187cf628ed60b84749d290a0c. Reviewed current old-project state/log/protocol excerpts solely for separation; no changes. P-I6's equal-delay comb is prior work, not claimed again; P-M6/A4 concern distinct transverse fields. The new test derives unequal delays by force balance rather than arithmetic prescription. Prior full transcripts and raw older execution receipts not newly recovered; current repository notes and user-supplied history used. Arithmetic manuscript unchanged, physics status pending independent audit.
+
+### Model and exact obstruction
+
+Let x_0=0, x_N=L fixed, l_j=x_(j+1)-x_j>0, spin s_j=+-1 labeling two metastable constitutive branches. For fixed spins take elastic energy (kappa/2) sum_j [l_j-ell(1+delta s_j)]^2, kappa>0 (energy/length²), 0<delta<1/2, plus optional fixed-spin Ising energy and positive node kinetic energy. The energy on the constrained length space has Hessian kappa I, so unique stable equilibrium for L=N ell is l_j=ell[1+delta(s_j-mean s)]. The common elastic force is -kappa ell delta mean s. Positivity follows from delta<1/2. Variation with respect to internal positions gives equal neighboring tensions. The minimal elastic energy is (kappa N ell² delta²/2)(mean s)²; it is constant at fixed composition, but changes the unconstrained spin equilibrium. Do NOT use the free Ising distribution as the full coupled equilibrium without this extra term. For the experiment prepare one finite free Ising chain at J=.5, freeze its states and allow mechanical relaxation at fixed endpoints (a preparation stage, not claimed conservative during relaxation); then probe frozen equilibrium in the linear acoustic approximation. Equal speed c and impedance Z_j=Z0 exp(eta s_j), with positive density Z_j/c and bulk modulus Z_j c in unit area, are assumed independent constitutive inputs, not derived from the slow elastic generator. No claim of a single material implementing all three relations, moving-interface dynamics, or thermodynamic equilibrium during wave measurement. Lossless probe energy is positive and conserved including flux in matched exterior leads.
+
+Write dimensionless w=omega ell/c, a_j=tanh[eta(s_j-s_(j-1))/2], exterior signs zero. At each layer use exact recursion r_j=(a_j+exp(2iw l_j/ell)r_(j+1))/(1+a_j exp(2iw l_j/ell)r_(j+1)), starting from r_N=a_N (P-I6). In mechanical equilibrium there are AT MOST TWO delays tau_- and tau_+ (units ell/c). In the lossless finite chain the reflection function is a rational continuous function F(z_-,z_+) on the unit torus with z_±=exp(2iw tau_±), no poles there: by induction the Möbius maps with real |a|<1 preserve the open unit disk, so their denominators never vanish. Compactness and differentiability give a finite chain-dependent Lipschitz constant. If tau_+/tau_- is rational, exact periodic recurrence follows; if irrational, simultaneous approximate recurrences follow from rational approximation. In particular at Delta w=pi q/tau_- and integer p, the minus phase is unchanged and plus phase changes by exp(2pi i(q tau_+/tau_--p)). Uniformly in w,
+  |r(w+Delta w)-r(w)| <= C_N,eta |q tau_+/tau_--p|.
+At w=0, interfaces telescope to r=0, so the same bound predicts near-transparency. The rational approximation theorem supplies arbitrarily large q with error <=1/q for irrational ratio. This is a finite-device prediction, no uniformity in N or physical high-frequency constitutive validity. Permuting lengths relative to impedance states preserves the two-delay torus and these return frequencies, though not the actual amplitudes.
+
+The entire reflection signal has additive phase/delay module generated by two numbers. Every geometrical multiple-reflection path length is an integer linear combination of these delays, and a continuous torus function has frequencies in the corresponding integer module (e.g. uniform trigonometric polynomial approximations). No THREE distinct prime logarithms times the same nonzero scale can be members of this module: they are rationally independent by unique prime factorization, while the module has rational rank <=2. This excludes identifying all prime logarithms with physical path delays of this particular model, even allowing arbitrary repeated paths. It does NOT exclude a relationship involving zeros of F, nonlinear observables beyond this delay module, finite approximations, or other physical systems. In particular resonance locations are not themselves asserted to belong to the delay module. Removing equal-length periodicity alone is not evidence of a prime hierarchy.
+
+### Executed local numerical experiment
+
+OPENBLAS_NUM_THREADS=1 python /tmp/rh_pi7.py, exit 0. N=64, J=.5, eta=.2, delta=sqrt(2)/5, illustrative independent dimensionless inputs, not fitted. Same impedance sequence for all cases. Matched length permutation, equal-length control, generic power-law graded rest lengths and independent uniform random rest lengths, both rescaled to exactly match total length and RMS strain of equilibrium. Peak lengths are not matched. The latter are controls, not outcomes of the two-state mechanical law. Use one seeded preparation, no statistical inference. Independently evaluate pressure reflection and transmitted flux with transfer matrices over 125 cases, then measure complex reflection recurrence RMS over 1201 probe frequencies [0.03,10], and absolute reflection at the return itself. Select return frequencies by rational approximation of the independently computed physical delay ratio, never by fitting a reflection peak. No prime, zeta or golden data used.
+
+Executable reproduction:
+~~~python
+import numpy as np
+N=64; rng=np.random.default_rng(2026120207); eta=.2; delta=np.sqrt(2)/5
+s=np.r_[1,np.cumprod(np.where(rng.random(N-1)<1/(1+np.exp(1)),-1,1))]
+s=s*rng.choice([-1,1]); l=1+delta*(s-s.mean())
+assert min(l)>0 and abs(sum(l)-N)<1e-12
+def match(a):
+    a=a-a.mean();return 1+a*np.std(l)/np.std(a)
+controls={'equilibrium':l,'permuted':rng.permutation(l),'equal':np.ones(N),'power':match((np.arange(1,N+1)/N)**2),'random':match(rng.uniform(-1,1,N))}
+assert all(min(a)>0 and abs(sum(a)-N)<1e-12 for a in controls.values())
+print('count+',sum(s==1),'lengths',l.min(),l.max(),'rms',np.std(l))
+def reflect(length,w):
+    w=np.atleast_1d(w);r=np.full(w.shape,-np.tanh(eta*s[-1]/2),complex)
+    for j in range(N-1,-1,-1):
+        a=np.tanh(eta*(s[j]-(s[j-1] if j else 0))/2);u=r*np.exp(2j*w*length[j]);r=(a+u)/(1+a*u)
+    return r
+def transfer(length,w):
+    U=np.eye(2,dtype=complex);prev=0
+    for j in range(N+1):
+        nex=s[j] if j<N else 0;d=eta*(nex-prev)/2
+        U=U@np.array([[np.cosh(d),np.sinh(d)],[np.sinh(d),np.cosh(d)]])
+        if j<N:U=U@np.diag([np.exp(-1j*w*length[j]),np.exp(1j*w*length[j])])
+        prev=nex
+    return U[1,0]/U[0,0],1/U[0,0]
+err=flux=0
+for name,a in controls.items():
+    for w in np.linspace(.05,60,25):
+        rt,tt=transfer(a,w);err=max(err,abs(rt-reflect(a,w)[0]));flux=max(flux,abs(abs(rt)**2+abs(tt)**2-1))
+assert max(err,flux)<1e-10
+print('transfer/flux',err,flux)
+lo,hi=l.min(),l.max();ratio=hi/lo;q=np.arange(1,10001)
+e=np.abs(q*ratio-np.rint(q*ratio));ix=np.flatnonzero(e<np.r_[np.inf,np.minimum.accumulate(e)[:-1]])
+w=np.linspace(.03,10,1201);base={k:reflect(a,w) for k,a in controls.items()}
+for i in ix:
+    d=np.pi*q[i]/lo
+    print(q[i],int(round(q[i]*ratio)),e[i],d,[(k,float(np.sqrt(np.mean(abs(reflect(a,w+d)-base[k])**2))),float(abs(reflect(a,d)[0]))) for k,a in controls.items()])
+assert np.max(abs(reflect(l,np.array([0.]))))<1e-12
+assert np.max(abs(reflect(controls['equal'],w+np.pi)-base['equal']))<1e-12
+stress=l-(1+delta*s);assert np.ptp(stress)<1e-14
+print('force_balance',stress[0],'elastic_energy/kappa',.5*stress@stress)
+~~~
+
+Actual stdout selected: 31 positive spins, tau_- .7259961222902128, tau_+ 1.2916815472394507, RMS strain .28270457194746595. Maximum complex transfer difference 3.1264164235997256e-15; flux defect 6.772360450213455e-15. Stress/kappa in units ell .008838834764831827; elastic energy/(kappa ell²) .00249999999999999. All assertions executed.
+
+| q | delay mismatch | return Delta w | equilibrium complex RMS | length permutation RMS | equal length RMS | power RMS | random RMS |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|9|.012666691|38.94557149|.546352223|.558545763|.920501074|1.019631717|.882757762|
+|77|.002740533|333.2010005|.140896122|.151800632|.876285443|.929284845|.938389291|
+|394|.001035974|1704.950574|.053729422|.058064449|.939048976|.854673766|1.07140052|
+|1105|.000367389|4781.650722|.019079255|.020627200|.858667320|.773584063|1.001070497|
+|2921|.000066193|12640.00159|.003438239|.003717363|1.004420288|.958381097|.730279033|
+
+At final return, |r| for equilibrium .001297900, permuted .000041873, equal .876025338, power .699058750, random .556202990. Equal-length device independently passes its own pi-periodic test; its large RMS at the two-delay device's chosen return is not evidence of aperiodicity. Broad controls may have unrelated returns; no global exclusion claimed. At final q the RMS/mismatch ratio ~51.94 (equilibrium) vs ~56.16 (permuted), consistent with finite-device Lipschitz behavior; no asymptotic fitted law asserted. High dimensionless frequencies in the ideal nondispersive recursion would likely exceed real acoustic bandwidth. No lab or CI receipt, no numerical error enclosure or extrapolation to infinite devices. Reproduction above uses same algorithm/RNG order as executed, condensed formatting.
+
+Falsifiable prediction: independently measure force-balanced cell lengths and acoustic transit times after preparing bistable cells at fixed total length, then test the complex spectrum shift and transparency near rational delay recurrences. Permuting lengths at fixed total should retain the recurrence shifts despite altering phases and null depths. Compare broad matched distributions and check constitutive speed dispersion independently; physical perturbations accumulate over many cells and especially at large q. This is a model-specific limitation of a plausible autonomous geometry generator, not a fundamental physical discovery or decisive broad falsification. P1 OPEN; no user-facing notification. Manager may audit the equilibrium, module rank and recurrence proof. No arithmetic manuscript or other owner file changed.
+
+RESUME HERE: retire the two-rest-length equilibrium as an unrestricted prime-delay generator. Next integration candidate, subject to board coordination: independently derive a continuous relaxation spectrum from a local nonlinear elastic constitutive law with spatially varying stresses or a conserved internal field (not independently assigned random delays); test whether delay rank grows with system size and whether the resulting spectral statistics differ from a matched generic broad law. Avoid duplicate of the arithmetic-spectrum contraction clock lane. Physical identification and peer audit remain pending.
