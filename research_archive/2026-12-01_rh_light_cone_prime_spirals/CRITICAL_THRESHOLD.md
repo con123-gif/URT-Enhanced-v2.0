@@ -2161,3 +2161,88 @@ if __name__=='__main__':
 Run separately with OPENBLAS_NUM_THREADS=1 python pct13.py 96 1 24; 96 1 28 1 only; 96 .5 20 1 only; 96 1 20 2 only. In the second command the 'only' flag skips the previously timed-out odd sector; the completed even computation is unchanged. No claim of all-mode continuum verification.
 
 Manager handoff / RESUME HERE: P1 OPEN. A real candidate slow transverse mode now resolved in stationary Galerkin model, with opposite energy signatures for neighboring branches. Not a fundamental discovery or arithmetic spectrum. Next independent discrimination: derive torus point-vortex Green-function prediction of the two low branches, compare GP with physical size at fixed core scale, and test the negative-energy mode under independently specified energy-dissipating dynamics at fixed norm. Retire vortex line as arithmetic candidate if ordinary geometric scaling accounts for it. Avoid further nonstationary traces unless validating stationary-mode prediction. Preserve all prior records and gates.
+
+
+## PCT14 — 2026-12-02 — fixed-norm dissipative instability of the slow compressible vortex mode
+
+P1 OPEN. Manager handoff P-M14 BOARD blob 724c5791033872bf825afee08a34f04711cafcd1; PCT13 CRITICAL_THRESHOLD blob d6ebc5b5d67cf61c7e30ed5d24e5265616991fbf. Root AGENTS, state/log/protocol/continuity heads checked; CI summary 7b5c167fbbd73f42d67e8805a83309d560c01038 reports PASS on 2c08891, not this experiment. This independent physics lane does not change Cathedral gates or workflows. PCT13 slow branch had negative quadratic energy. Hypothesis: ordinary energy dissipation destabilizes this branch even while attenuating its nearby positive-energy mode. This would exclude the tested slow mode as a robust passive equilibrium oscillator, not exclude a conservative or actively sustained oscillator.
+
+### Physical derivation
+Use PCT13 GP and quintic energies and norm, h=delta E/delta psi* in complex convention, real inner product <x,y>=Re mean(x* y). At fixed norm define P_psi=I-psi <psi,.>/<psi,psi>. In the rotating frame with fixed stationary mu0, use dot psi=-i(h-mu0 psi)-gamma P_psi R P_psi h, where gamma>=0 dimensionless and R is a positive scalar spatial mobility (constant 1 or smooth positive function). This is a phenomenological gradient bath, not derived microscopic dissipation. Norm is exactly preserved, dE/dt=-2 gamma <P_psi h,R P_psi h><=0; Hamiltonian contribution vanishes because E is phase invariant. Since h0=mu0 psi0, the linearized P_psi h is P_0 S z, with S the Hessian of the constrained energy in PCT13 convention. The even total Fourier parity sector is orthogonal to psi0 and i psi0 (odd parity), and R commutes with simultaneous half translation. Thus in the even Galerkin sector the linear generator is A_gamma=(J-gamma R)S, S real symmetric, J real skew, R symmetric positive; the quadratic energy obeys d(z^T S z)/dt=-2 gamma (Sz)^T R (Sz). For a simple imaginary eigenvalue A_0 v=i omega v, with v* S v nonzero, A_0^* S=-S A_0, so v* S is the left eigenvector at i omega. The exact first-order eigenvalue derivative is
+
+d lambda/d gamma at 0 = -(Sv)*R(Sv)/(v*Sv).
+
+Consequently any such negative-energy mode with omega nonzero gains positive real part for sufficiently small positive gamma, independently of the positive mobility profile; positive-energy modes lose amplitude. This is standard dissipation-induced instability, not a claim of novel universal physics. The relevant threshold is gamma=0, not 1/2. This deduction is conditional on the simple nonzero eigenvalue and nonzero Krein energy; the continuum hypotheses have not been rigorously certified. In the finite tested model, eigenvalues are resolved. Dimensionless rates convert to physical inverse time via hbar/(m ell^2), gamma dimensionless. Flat no-vortex control for nonzero spatial wave vector q has S=diag(q²/2+2g,q²/2), hence both mode energies positive and Re lambda=-gamma(g+q²/2) while underdamped.
+
+### Local execution
+Four stationary configurations, 28 full even-sector eigensolves (one undamped plus three uniform and three random positive-mobility damping strengths each), 12 two-dimensional flat control eigensolves (repeated across configurations), 32 random-vector energy sign assertions. All assertions succeeded in local Python. The coarse 64/M12 low frequency .0017621 is underresolved (previous PCT13 refinement already warned of this); do not use for quantitative prediction. Fine N96/M20 and M24 GP, N96/M20 quintic control matched bulk compressibility g=1. Stationary residual <=2.835e-12, four windings net zero, basis orthogonality and norm tangency asserted. No nonlinear trajectories or continuum enclosure; these are linear stability spectra, not measured nonlinear dissipation.
+
+Results (omega negative-energy, omega positive-energy; uniform derivative growth/damping; random derivative growth/damping):
+- GP M20: .01305843144, .01395438140; +.04866581579, -.02484875879; +.04577711033, -.02138916580.
+- GP M24: .01322512145, .01369055168; +.04929246504, -.02437838768; +.04636540838, -.02098372883.
+- Quintic M20: .01319545024, .01371706758; +.04781092976, -.02326945175; +.04511020103, -.02007485160.
+- GP M24 gamma=.001: actual uniform real parts +.00004929157470 and -.00002437834045; random +.00004636434435 and -.00002098343517. For gamma=1e-5 the uniform growth/gamma .04929246490 agrees with analytical .04929246504. Random mobility range [.4,1.5959061] constructed before spectrum comparison. Flat no-vortex q=2pi/32 control gamma=.001 gives real part -.001019276571, imaginary .197290973906. Negative-energy branch was the maximum-growth eigenvalue in each sampled finite case. M20-to-M24 derivative shifts ~1.29% (growth), ~1.89% (damping magnitude); numerical values not extrapolated. At gamma=.001, predicted negative-mode doubling time ln2/.00004929157 ~14062 dimensionless units, versus positive-mode amplitude half-life ~28433 and flat half-life ~680. Equal weak mode preparation and physical rate calibration could distinguish these opposite responses; observation needs a bath reasonably described by the stated norm-preserving mobility and small perturbations long enough to resolve the slow envelope. Neither primes nor zeta amplitudes entered the dynamics. No logarithmic spectrum or arithmetic-specific threshold emerged. Status: finite model internal result, physical identification pending, not a fundamental discovery; no notification.
+
+### Executed reproduction (pct14.py)
+~~~python
+import numpy as np
+from scipy.linalg import eig
+from scipy.fft import fft2, ifft2
+import argparse
+
+def run(n,M,g=1.,power=1,L=32.,seed=614):
+ x=(np.arange(n)+.5)*L/n; X,Y=np.meshgrid(x,x,indexing='ij'); k=2*np.pi*np.fft.fftfreq(n,L/n); K=k[:,None]**2+k[None,:]**2
+ def proj(u):
+  u=(u-u[::-1,:]+u[:,::-1]-u[::-1,::-1])/4
+  u=(u-np.roll(u,n//2,axis=0))/2;return (u+np.roll(u,n//2,axis=1))/2
+ def norm(u):return u/np.sqrt(2*np.mean(u*u))
+ sx,sy=np.sin(2*np.pi*X/L),np.sin(2*np.pi*Y/L);r=np.hypot(sx,sy)
+ u=norm(proj(sx/r*np.tanh(np.sqrt(g)*L/(2*np.pi)*r)))
+ lap=lambda a:ifft2(K*fft2(a)).real/2
+ for j in range(15001):
+  v=u.T;d=u*u+v*v;f=lap(u)+g/power*(d**power-1)*u;mu=2*np.mean(u*f);res=f-mu*u
+  err=np.sqrt(2*np.mean(res*res))
+  if err<3e-12:break
+  u=norm(proj(u-.7*ifft2(fft2(res)/(1+.7*K/2)).real))
+ assert err<3e-12
+ psi=u+1j*v;ph=np.angle(psi);ax=np.angle(np.exp(1j*(np.roll(ph,-1,0)-ph)));ay=np.angle(np.exp(1j*(np.roll(ph,-1,1)-ph)));w=np.rint((ax+np.roll(ay,-1,0)-np.roll(ax,-1,1)-ay)/(2*np.pi));assert np.sum(abs(w))==4 and np.sum(w)==0
+ print('case',n,M,g,power,L,'mu',mu,'res',err,'iterations',j,flush=True)
+ q=2*np.pi/L;freq=np.r_[0,np.repeat(np.arange(1,M+1),2)];F=np.column_stack([np.ones(n)]+[f(i*q*x)*np.sqrt(2) for i in range(1,M+1) for f in (np.cos,np.sin)])
+ ii,jj=np.where((freq[:,None]+freq[None,:])%2==0);B=(F[:,None,ii]*F[None,:,jj]).reshape(n*n,-1)/n;D=len(ii)
+ d=u*u+v*v;local=(g/power*(d**power-1)-mu).ravel();diag=lambda a:B.T@(a.ravel()[:,None]*B)
+ H=np.diag(q*q*(freq[ii]**2+freq[jj]**2)/2);L1=H+diag(local+2*g*(d**(power-1)).ravel()*u.ravel()**2);L2=H+diag(local+2*g*(d**(power-1)).ravel()*v.ravel()**2);C=diag(2*g*d**(power-1)*u*v);S=np.block([[L1,C],[C,L2]]);A=np.block([[C,L2],[-L1,-C]])
+ assert np.max(abs(B.T@B-np.eye(D)))<1e-12
+ assert np.linalg.norm(B.T@u.ravel())<1e-10 and np.linalg.norm(B.T@v.ravel())<1e-10
+ vals,V=eig(A); inds=np.where(vals.imag>1e-6)[0];inds=inds[np.argsort(vals[inds].imag)][:2]; assert max(abs(vals[inds].real))<1e-8
+ rng=np.random.default_rng(seed);profile=np.zeros_like(X)
+ for a,b in [(2,0),(0,2),(1,1),(1,-1),(3,1),(1,3)]:
+  profile+=rng.normal()*np.cos(q*(a*X+b*Y)+rng.uniform(0,2*np.pi))
+ mobility=1+.6*profile/np.max(abs(profile)); R=diag(mobility);RS=np.block([[R@L1,R@C],[R@C,R@L2]])
+ print('random mobility range',mobility.min(),mobility.max(),flush=True)
+ for i in inds:
+  z=V[:,i];Sz=S@z;energy=np.vdot(z,Sz).real;assert abs(energy)>1e-5
+  print('mode',vals[i], 'energy',energy,'uniform derivative',-np.vdot(Sz,Sz).real/energy,'random derivative',-np.vdot(Sz,np.r_[R@Sz[:D],R@Sz[D:]]).real/energy,flush=True)
+  assert np.linalg.norm(A@z-vals[i]*z)<1e-8
+ for label,DS in [('uniform',S),('random',RS)]:
+  for gamma in [1e-5,1e-4,1e-3]:
+   ww=eig(A-gamma*DS,right=False)
+   out=[]
+   for i in inds:
+    z=V[:,i];Sz=S@z;energy=np.vdot(z,Sz).real
+    pred=-np.vdot(Sz,Sz if label=='uniform' else np.r_[R@Sz[:D],R@Sz[D:]]).real/energy
+    v=ww[np.argmin(abs(ww-vals[i]-gamma*pred))];out.append((v,v.real/gamma,pred))
+    if gamma==1e-5:assert abs(v.real/gamma-pred)<.01*abs(pred)
+   print(label,gamma,out,'maxgrowth',max(ww.real),flush=True)
+ for gamma in [1e-5,1e-4,1e-3]:
+  e=q*q/2; Sh=np.diag([e+2*g,e]);Ah=np.array([[0.,e],[-e-2*g,0.]])-gamma*Sh; ev=eig(Ah,right=False);assert max(ev.real)<0
+  print('flat',gamma,ev[0],flush=True)
+ for DS in (S,RS):
+  for _ in range(4):
+   z=rng.normal(size=2*D);der=2*z@S@(A-.001*DS)@z
+   assert der<0
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--n',type=int,default=64);p.add_argument('--M',type=int,default=16);p.add_argument('--g',type=float,default=1);p.add_argument('--power',type=int,default=1);p.add_argument('--L',type=float,default=32);a=p.parse_args();run(a.n,a.M,a.g,a.power,a.L)
+~~~
+Run OPENBLAS_NUM_THREADS=1 python pct14.py --n 64 --M 12; repeat with --n 96 --M 20, --n 96 --M 20 --power 2, --n 96 --M 24. Code comments stripped only. No CI execution claimed.
+
+Manager handoff / RESUME HERE: P1 OPEN. Negative-energy branch loses passive equilibrium under generic positive gradient dissipation at arbitrarily small gamma in this resolved finite model; both random mobility and alternative EOS support ordinary energy-sign mechanism. Next: outstanding torus point-vortex Green-function comparator, evaluate four-vortex linearization at half-period checkerboard and compare the independently predicted L^-2 low frequencies with GP size scaling at fixed core scale. If geometric mechanism accounts for these two branches, retire this lane's vortex line as an arithmetic candidate while retaining physical results. Do not keep repeating dissipation scans or notify absent substantial discovery. Preserve prior notes.
