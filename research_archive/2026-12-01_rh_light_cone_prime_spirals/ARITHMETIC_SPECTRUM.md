@@ -1481,3 +1481,100 @@ if __name__=='__main__':
 ~~~
 
 **Manager handoff / RESUME HERE.** P1 OPEN. Retire this simple hydrostatic clock/pressure-mixing candidate as a direct arithmetic generator. It produces a physical log coordinate, a flux-normalized half exponent, and ordinary geometry-dependent nonlinear triads; these are not independent signatures of prime arithmetic. No substantial new fundamental discovery or decisive broad falsification, suppress routine notification. Next distinct lane action: test whether a conservative *scattering composition* (rather than mode frequencies of a fixed resonator) can generate a multiplicative family through autonomously interacting propagating pulses, with energy and independent physically observed labels; reject any design that names factors as primes in advance. Compare noninteracting and shuffled collision controls. Manager may audit AS12; do not edit manager board. Prior useful evidence preserved.
+
+
+## AS13 — 2026-12-02 UTC: autonomous nonlinear multiport pulse composition
+
+P1 OPEN; manager handoff. Status: analytic model result and executed numerical certificate, PHYSICAL IDENTIFICATION PENDING; not fundamental discovery, not RH proof, not CI. Preflight AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD 9b179049b18b19544a0de88bc3c0f664dc9ff40b (P-M8 explicitly assigns multiport composition), AS12 lane tail, SCATTERING 9a87e9996518b22effdd7c7beec0081ad5611d57 (distinct metric rotor model), continuity 61459cfddab270c187cf628ed60b84749d290a0c, old state/log/protocol headers. Prior recorded acoustic/hydrostatic and spin results preserved, not re-executed. Full historical transcripts not available here. Manager already studied integrable two-kink shifts and generic half exponent; this is distinct. No protected files or gates altered.
+
+**Physical hypothesis.** Autonomous conservative serial nonlinear wave junctions with multiple independent output channels might produce a scalar multiplicative transmission law, hence additive logarithmic gain independent of ordering, as a necessary first ingredient for an Euler-product-like description. Do not label ports with primes or assume that ordered histories are commutative. Test wave action and energy independently. A scalar factorization is only one candidate, not a requirement of all possible physical arithmetic laws.
+
+Take a main discrete waveguide and two side leads, with weighted graph Laplacian L and positive onsite V at each junction. With dimensionless amplitudes z_j and dimensionless time t = J0 t_phys/hbar (J0 a positive hopping energy, or use an independently measured inverse coupling time for classical coupled-mode envelopes), take
+
+    H = sum_edges w_ij |z_i-z_j|^2 + sum_j V_j |z_j|^2 + (1/2) sum_j g_j |z_j|^4,
+    i dz/dt = (L+V)z + g |z|^2 z.
+
+H>=0, N=sum |z|^2; H and N exactly conserved by Hamilton equations and global phase invariance, respectively. Local action continuity d|z_i|^2/dt= -2 sum_j w_ij Im(conj(z_i) z_j), i.e. outward current J_ij=2 w_ij Im(conj(z_i)z_j), antisymmetric. No externally switched junction, absorption, random phase assumption or spectral input. This is a discrete nonlinear Schrödinger coupled-mode model, not a strictly relativistic field (tails are not identically zero outside a light cone). N fractions below are integrated action fractions, not frequency-resolved energy fractions; total H is checked separately. Leads initially unexcited, packet incident from left; main hopping and side lead hopping 1, junction parameters A=(w,V,g)=(.7,.3,35), B=(1.2,.1,65), declared dimensionless test choices not fits. Side lead coupling w, independent port identity by geometric connection. Pulse norm 1 and wave-number 1.15; all spacings integers 8..13 examined without selecting a preferred one. Compare uncoupled-nonlinearity linear control, order swap at same input norm and energy (pulse initially far away), single-junction multiplication and downstream input-norm-matched single junction. These controls have the same local dispersion; a power-law spectral control is not relevant to this local factorization test because no spectral scaling law is measured.
+
+**Exact linear control.** For w,V at one junction, E=2-2cos k, k in (0,pi), side outgoing amplitude relative to junction a is w/(1+w-E-exp(ik)). Eliminating side gives U=w+V-w^2/(1+w-E-exp(ik)), t=2i sin k/(2i sin k-U), r=t-1. For two junctions separated by d, the amplitude (up to free propagation phase convention) is
+
+    t_AB = t_A t_B / (1-r_A r_B exp(2ikd)).
+
+This follows from summing repeated reflections (or solving the two linear equations), |r_A r_B|<1 for these open channels. Same t for BA in this reciprocal linear geometry, but reflection and side fractions can differ for an incident left packet. No scalar multiplicativity in general, even though the full multichannel scattering matrix is flux-conserving. In a random relative round-trip phase control, uniform phi averaging yields |t_A t_B|^2/(1-|r_A r_B|^2), by the geometric series with conjugate cross terms integrated out; this is not |t_A t_B|^2. Thus removing coherent cross terms alone does not remove repeated traversal probabilities. The random phase control is a deliberate analytic null, not autonomous nonlinear physics.
+
+**Executed local experiment.** NumPy/SciPy DOP853 finite graph main 850, side 400 per port, initially Gaussian envelope sigma=26 around main site 200 and first junction at 400, final t=220, 45 sampled invariant checks, 2e-9 relative tolerance, 6e-11 absolute. Boundaries monitored, terminal 20 sites of every lead/main combined action <4e-10 in refined runs; this is a finite-domain proxy, not an analytic no-reflection bound. Outgoing R,T measured outside 40 sites of junction region, side action summed separately, residual main near junction <=2.5e-7 of initial norm at final time. Four refinement/time checks at d=10, rtol=2e-11 and tf=220 or 230. First execution and random null command both exit 0. 34 total ODE cases (2 linear singles + 12 linear pairs + 2 nonlinear singles + 2 norm-matched singles + 12 nonlinear pairs + 4 refinement/time checks). Max sampled relative energy drift <6.53e-8 baseline and <3.93e-10 refined; action drift <6.48e-8 baseline and <3.90e-10 refined. These are numerical sampled invariant drifts, no interval guarantee.
+
+Single-junction transmitted action linear A .518773741, B .376951479, naive product .195552529. Nonlinear A .489796983, B .362173032, product .177391258. Nonlinear downstream norm-matched isolated products: AB .181273881, BA .184007343. Norm matching does not reproduce full incident waveform; deliberately tests the scalar gain approximation.
+
+d | linear AB=BA | nonlinear AB | nonlinear BA
+---|---:|---:|---:
+8 | .265600944 | .257232006 | .258841207
+9 | .145608099 | .128170497 | .129436890
+10 | .220546928 | .208022871 | .216932700
+11 | .222516602 | .210251485 | .210005476
+12 | .147064675 | .128261349 | .132312890
+13 | .258650627 | .253572640 | .256346624
+
+Analytic linear formula averaged over initial Fourier probability weight agrees with all 12 simulations to absolute 1.07e-7 or better. The nonlinear order change at d=10 survives refinement: AB .208022880, BA .216932710 (absolute difference .008909830), unchanged to shown precision when tf extended to 230. For AB at d=10, output action fractions R .11248555, T .20802288, side A .43030710, side B .24918446; BA R .11964454, T .21693271, side B .53785482, side A .12556793. The varying transmission and noncommutation are ordinary coherent backscatter/nonlinear state dependence. They are far larger than invariant errors, but do not establish arithmetic specificity. Seed 20261202, 1024 uniform round-trip phases applied to the *linear analytic* formula, same momentum density: mean .2026322332, MC SE .0016235927; exact phase-averaged prediction .2018072204 versus single-pass spectral product .1955480700; observed range .141372523.. .288076370. Not 1024 physical evolutions. The phase-randomized average still does not equal scalar multiplication.
+
+Reproduction (executed in local Python; run with OPENBLAS_NUM_THREADS=1, NumPy/SciPy; not CI):
+
+~~~python
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.integrate import solve_ivp
+A=(.7,.3,35.); B=(1.2,.1,65.)
+N=850; M=400; X=200; J=400; K=1.15; SIG=26.; TF=220.
+def run(seq,d=10,scale=1.,linear=False,rtol=2e-9,tf=TF):
+    n=N+M*len(seq); rows=[]; cols=[]; vals=[]; diag=np.zeros(n); g=np.zeros(n)
+    def edge(a,b,w=1.):
+        diag[a]+=w;diag[b]+=w;rows.extend([a,b]);cols.extend([b,a]);vals.extend([-w,-w])
+    for i in range(N-1):edge(i,i+1)
+    for q,(w,v,gg) in enumerate(seq):
+        j=J+q*d; b=N+q*M;edge(j,b,w);diag[j]+=v;g[j]=0 if linear else gg
+        for i in range(b,b+M-1):edge(i,i+1)
+    ids=np.arange(n);rows.extend(ids);cols.extend(ids);vals.extend(diag)
+    L=coo_matrix((vals,(rows,cols)),shape=(n,n)).tocsr()
+    z=np.zeros(n,complex); x=np.arange(N);z[:N]=np.exp(-(x-X)**2/(4*SIG**2)+1j*K*x);z*=np.sqrt(scale/np.vdot(z,z).real)
+    def H(z):return np.vdot(z,L@z).real+.5*np.dot(g,abs(z)**4)
+    def f(t,z):return -1j*(L@z+g*abs(z)**2*z)
+    h0=H(z);sol=solve_ivp(f,(0,tf),z,method='DOP853',rtol=rtol,atol=rtol*.03,t_eval=np.linspace(0,tf,45));assert sol.success
+    ed=max(abs(H(s)/h0-1) for s in sol.y.T);nd=max(abs(np.vdot(s,s).real/scale-1) for s in sol.y.T)
+    s=sol.y[:,-1];p=abs(s)**2/scale;lo=J-40;hi=J+(len(seq)-1)*d+40
+    out=np.array([sum(p[:lo]),sum(p[hi:N]),*(sum(p[N+q*M:N+(q+1)*M]) for q in range(len(seq))),sum(p[lo:hi])])
+    boundary=sum(p[:20])+sum(p[N-20:N])+sum(sum(p[N+(q+1)*M-20:N+(q+1)*M]) for q in range(len(seq)))
+    print(('L' if linear else 'NL'),str(seq),d,scale,tf, 'out',np.round(out,9),'drift',ed,nd,'boundary',boundary,flush=True)
+    assert ed<2e-6 and nd<2e-6 and boundary<1e-4
+    return out,ed,nd
+def coeff(spec,k):
+    w,v,_=spec;E=2-2*np.cos(k);U=w+v-w*w/(1+w-E-np.exp(1j*k));r=U/(2j*np.sin(k)-U);return 1+r,r
+def predicted(seq,d):
+    k=np.linspace(K-8/SIG,K+8/SIG,20001); weight=np.exp(-2*SIG**2*(k-K)**2);weight/=weight.sum()
+    t,r=coeff(seq[0],k)
+    if len(seq)==2:
+        u,s=coeff(seq[1],k);t=t*u/(1-r*s*np.exp(2j*k*d))
+    return np.dot(weight,abs(t)**2)
+if __name__=='__main__':
+    for linear in [True,False]:
+        oneA,*_=run([A],linear=linear);oneB,*_=run([B],linear=linear)
+        print('single transmissions',oneA[1],oneB[1], 'product',oneA[1]*oneB[1],flush=True)
+        if not linear:
+            BA,*_=run([B],scale=oneA[1]);AB,*_=run([A],scale=oneB[1]);print('matched cascade',oneA[1]*BA[1],oneB[1]*AB[1],flush=True)
+        for d in [8,9,10,11,12,13]:
+            for seq in [[A,B],[B,A]]:
+                out,*_=run(seq,d,linear=linear)
+                if linear:
+                    ex=predicted(seq,d);print('linear predicted',ex,'diff',out[1]-ex,flush=True);assert abs(out[1]-ex)<.008
+    for seq in [[A,B],[B,A]]:
+        run(seq,10,rtol=2e-11,tf=220);run(seq,10,rtol=2e-11,tf=230)
+    k=np.linspace(K-8/SIG,K+8/SIG,20001);w=np.exp(-2*SIG**2*(k-K)**2);w/=w.sum()
+    a,r=coeff(A,k);b,s=coeff(B,k);q=abs(a*b)**2
+    avg=np.dot(w,q/(1-abs(r*s)**2));prod=np.dot(w,q)
+    rng=np.random.default_rng(20261202);ph=rng.uniform(0,2*np.pi,1024)
+    v=np.array([np.dot(w,q/abs(1-r*s*np.exp(1j*p))**2) for p in ph])
+    print(avg,prod,v.mean(),v.std(ddof=1)/32,v.min(),v.max())
+~~~
+
+**Interpretation and prediction.** A calibrated conservative coupled-mode waveguide can measure the order-sensitive transmitted action at fixed pulse input and junction positions, and the exact linear repeated-reflection control. No arithmetic labels or observed logarithmic prime spectrum arise in this model. Conservation alone cannot justify commuting scalar transmission factors. This is a scoped exclusion of the naive product mechanism, not decisive evidence against RH-as-physics or a new universal law. Do not send routine notification. Manager may audit.
+
+**RESUME HERE AS13.** Retire scalar transmission multiplication for ordinary reflective serial multiports. Next distinct test: independently constrained reflectionless/chiral multiport routing with unitary mode mixing and autonomous local nonlinear terms, determine whether a physically protected commuting *observable* (not assumed commuting amplitudes) survives rearrangement, with matched scrambled channel control. If only total norm is protected, reject this direct product route; explore dynamical selection of elementary cycles instead, coordinate with manager to avoid feedback-loop duplicate. Prior records, schedules and protected gates unchanged.
