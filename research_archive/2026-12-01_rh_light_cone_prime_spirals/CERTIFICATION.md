@@ -5093,3 +5093,85 @@ assert mx<1e-12;print('gauge max',mx)
 ~~~
 
 RESUME HERE / manager handoff: C24 establishes scoped exact spectral moment selection and a robust physically measurable loop-order witness that excludes every commuting control in this architecture, even when the fourth spectral moment is exactly matched. This is known gauge interferometry, not a discovery of arithmetic law. It supplies a diagnostic for future physically generated noncommuting geometry: test order witness separately from scalar spectral statistics; require a genuinely arithmetic-specific independent observable before escalating. Do not sweep more static regular lattice angles or confuse noncommutativity with primes. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, P1 OPEN, independent audit pending. Prior work preserved; no routine user notification or schedule changes.
+
+
+## C25 — 2026-12-02 UTC — autonomous gauge rotor, conserved matter and instability of nearly commuting flux
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, BOARD e201b242 (P-M18 specifically assigns dynamic non-Abelian holonomy with autonomous gauge energy and conserved matter current), CERTIFICATION 1279af36 through C24, prior C24 commit 35aa4b88. This is the independent RH-as-physics project, not a Cathedral operator. Older unrelated ledgers and full conversation transcripts not freshly recovered. C24 fixed-field witness is retained and not repeated as a static sweep.
+
+Physical hypothesis: reciprocal autonomous gauge and carrier dynamics could amplify arbitrarily weak transverse flux seeds into large order-sensitive interference. Test whether the effect requires matter backreaction, whether it is robust under changes in local magnetic stiffness, and whether it indicates arithmetic structure. No primes, zeta inputs, spiral angles, or imposed logarithmic spectrum. Model: classical SU(2) lattice rotors on two adjacent squares and classical complex two-component matter amplitudes (two identical flavors). This is a finite Hamiltonian lattice model, not quantized Yang–Mills or continuum spacetime. Set energy unit E0, time unit hbar/E0, link inertia hbar²/E0, so all displayed variables dimensionless; physical hopping J E0 and magnetic stiffness K E0. Link q_e in S³, U_e=q0 I+i qvec·sigma, p_e tangent. Matter psi_v is a 2x2 matrix (spin x flavor), normalized sum Frobenius norms squared=1. Hamiltonian H=sum |p|²/2 + sum K_a(1-Re tr P_a/2) - J sum_edges 2 Re tr(psi_tail† U_e psi_head). For positive K and finite graph, bounded below at fixed matter norm, no external energy source. Can add a constant shift for positive total energy. Equations qdot=p, pdot=-g+q(q·g-|p|²), i psidot=H_m(q) psi, g=partial_q H. Both matter force and hopping derive from same Hamiltonian. Under local G_v, U_e->G_tail U_e G_head† and psi_v->G_v psi_v; Noether Gauss charges p·delta q minus sum_flavor psi†sigma psi at each vertex and generator conserved. Initial p=0, each occupied site's psi psi† proportional to I, hence all initial charges zero. Norm, energy, constraints and all 18 charges tested. Hopping and magnetic forces are local on this graph, no continuum causal limit claimed.
+
+Use C24 loop witness D=||PQ-QP||_F²/4=1-Re tr(PQ P†Q†)/2, where second plaquette Q parallel transported to P base. Thus D in [0,2] and balanced output probability 1-D/2, if frozen sufficiently fast relative to gauge evolution and dynamical phases calibrated. Commuting sector exactly invariant for initial links in the same embedded U(1) and chosen matter states: global conjugation by exp(i alpha sigma_z), with compensating right flavor rotation on psi, fixes initial data and Hamiltonian. Uniqueness then keeps every link and matter matrix diagonal. No transverse seed, no order witness. Smooth finite ODE with bounded p and matter norm also implies on each fixed finite time interval D=O(eps²) as eps->0 near the commuting trajectory (uniform constants may grow rapidly with time). Numerical order-one amplification is therefore NOT spontaneous seed-free noncommutativity or discontinuous finite-time transition.
+
+Exact interpretation of strong flux: in pure magnetic system expand about static central plaquettes P_a=-I, p=0. Write U_e=U_e^0 exp(i x_e·sigma), all U_e^0 central, so to first order plaquette Lie coordinate is oriented incidence L x. Energy K(1-Re tr P/2)=2K-K|L x|²/2+O(|x|³). Linear acceleration xddot=K L^T L x for equal K. Two four-edge faces share oppositely oriented edge, L L^T=[[4,-1],[-1,4]], eigenvalues 3,5. Physical cycle-space perturbations satisfy linearized Gauss law (div L^T=0). Growth rates sqrt(3K),sqrt(5K) for each color; restoring sign at all +I instead. This is a generic magnetic energy saddle instability, not an arithmetic-specific exponent or RH critical line. Unequal positive K changes rates via sqrt(K) L L^T sqrt(K). This local central-background linearization is not a prediction of exact growth rate on noncentral time-dependent trajectories used below.
+
+Executed OPENBLAS_NUM_THREADS=1 python /tmp/c25.py, exit 0 after correcting a matrix/scalar syntax error in the Gauss diagnostic. 52 integrated trajectories, 10,452 saved samples, 48,752 RHS evaluations. DOP853 tolerances 2e-9 and selected refinements 2e-11; maximum absolute deviations energy 7.09446e-7, norm 9.64996e-9, q² 2.24879e-6, q·p 1.07324e-6, Gauss 1.05269e-8 (unprojected numerical integrator; constraint drift explicitly measured). Initial equal flux magnitudes theta=.5,1.4,2.5; axes differ by eps, random direction controls, matter-free and zero-magnetic controls, unequal power-law K at fixed total stiffness. No use of zeta. Initial witness 2 sin(theta)^4 sin(eps)^2. In exactly commuting controls D<=6.17e-33. At theta=2.5, eps=1e-4, equal K=1, J=.5, single-site initial carrier: D grows from 2.56570e-9 to 1.97802760 (minimum output probability .0109862). Matter-free control J=0 gives 1.97802766, zero magnetic K=0 keeps D fixed; single-site initial balanced two-flavor matter has exactly zero backreaction for the bipartite graph: psi on even sites remains a real quaternion matrix, on odd sites i times a real quaternion, so real cross-link energy and its q derivative vanish (real quaternion trace). Thus that test is NOT active reciprocal matter forcing. With adjacent-site real balanced matter initial condition, which removes this invariant zero-force sector, theta=2.5 eps=1e-4 yields peak D=.0106836481 (refined .0106836486); eps=.01 yields peak 1.79068301. theta=.5 and 1.4 show no peak enhancement over initial D in active controls over t<=10. Power-law controls K=2(1,2^alpha)/(1+2^alpha), alpha=.5,1,2 give peaks 2.96321e-5,1.90090e-5,4.80490e-7 respectively at theta=2.5 eps=1e-4 active. These change initial magnetic energy only through sum K, fixed here. Random-axis tests show large D can occur without any special angle. Tightening tolerance in single-site eps=.01 cases changes sampled D and remote occupancy by at most 3.78686e-7. Peaks are sampled, not certified continuous extrema; no finite-size/continuum scaling or laboratory data. Strong amplification observed in a generic magnetic saddle, not arithmetic-specific, not evidence for RH-as-physics.
+
+Reproduction (executed Python; code included in single checkpoint, no CI claim):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(20261202)
+I=np.eye(2); S=np.array([[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]); B=np.concatenate([I[None],1j*S]); E=np.array([(0,1),(1,2),(3,4),(4,5),(0,3),(1,4),(2,5)]); ne=len(E); nv=6
+loops=[[(0,1),(5,1),(2,-1),(4,-1)],[(1,1),(6,1),(3,-1),(5,-1)]]; D=B.conj().transpose(0,2,1)
+def mat(q):return np.einsum('ea,aij->eij',q,B)
+def coords(U):return np.einsum('aij,ij->a',B.conj(),U).real/2
+def loop(U,w):
+ W=I.copy()
+ for e,s in w:W=W@(U[e] if s==1 else U[e].conj().T)
+ return W
+def setup(theta,axis,active=False):
+ q=np.zeros((ne,4));q[:,0]=1
+ for e,vec in [(2,np.array([0.,0,1.])),(3,axis)]:q[e]=np.r_[np.cos(theta),np.sin(theta)*vec]
+ p=np.zeros_like(q);psi=np.zeros((nv,2,2),complex);psi[0]=I/np.sqrt(2)
+ if active:psi[0]=I/2;psi[1]=I/2
+ return pack(q,p,psi)
+def pack(q,p,psi):return np.r_[q.ravel(),p.ravel(),psi.real.ravel(),psi.imag.ravel()]
+def unpack(z):return z[:28].reshape(ne,4),z[28:56].reshape(ne,4),z[56:80].reshape(nv,2,2)+1j*z[80:].reshape(nv,2,2)
+def quantities(z,K,J):
+ q,p,psi=unpack(z);U=mat(q);g=np.zeros_like(q); Hp=np.zeros_like(psi);mag=0
+ for w,kappa in zip(loops,np.broadcast_to(K,(2,))):
+  W=loop(U,w);mag+=kappa*(1-np.trace(W).real/2)
+  for j,(e,s) in enumerate(w):
+   A=loop(U,w[:j]);C=loop(U,w[j+1:]);g[e]-=kappa*np.einsum('ij,ajk,ki->a',A,B if s==1 else D,C).real/2
+ for e,(a,b) in enumerate(E):
+  Hp[a]-=J*U[e]@psi[b];Hp[b]-=J*U[e].conj().T@psi[a]
+  g[e]-=2*J*np.einsum('if,kij,jf->k',psi[a].conj(),B,psi[b]).real
+ return q,p,psi,U,g,Hp,mag
+def rhs(t,z,K,J):
+ q,p,psi,U,g,Hp,mag=quantities(z,K,J);return pack(p,-g+(np.sum(q*g,1)-np.sum(p*p,1))[:,None]*q,-1j*Hp)
+def obs(z,K,J):
+ q,p,psi,U,g,Hp,mag=quantities(z,K,J);P=loop(U,loops[0]);Q=U[0]@loop(U,loops[1])@U[0].conj().T
+ witness=np.linalg.norm(P@Q-Q@P)**2/4
+ G=-np.einsum('vif,kij,vjf->vk',psi.conj(),S,psi).real
+ for e,(a,b) in enumerate(E):
+  for k in range(3):G[a,k]+=p[e]@coords(1j*S[k]@U[e]);G[b,k]+=p[e]@coords(-1j*U[e]@S[k])
+ return np.array([.5*np.sum(p*p)+mag+np.vdot(psi,Hp).real,np.vdot(psi,psi).real,np.max(abs(np.sum(q*q,1)-1)),np.max(abs(np.sum(q*p,1))),np.max(abs(G)),witness,np.sum(abs(psi[5])**2)])
+def run(theta,eps,K,J,rtol=2e-9,axis=None,active=False):
+ if axis is None:axis=np.array([np.sin(eps),0,np.cos(eps)])
+ z=setup(theta,axis,active);t=np.linspace(0,10,201);sol=solve_ivp(rhs,(0,10),z,args=(K,J),t_eval=t,method='DOP853',rtol=rtol,atol=rtol*.03);assert sol.success
+ a=np.array([obs(v,K,J) for v in sol.y.T]);err=np.max(abs(a[:,:5]-np.r_[a[0,:2],0,0,0]),axis=0);assert max(err)<3e-6,err
+ return a,err,sol.nfev
+if __name__=='__main__':
+ errors=[];ns=0
+ for th in [.5,1.4,2.5]:
+  for K,J in [(1,.5),(1,0),(0,.5)]:
+   for eps in [0,1e-4,.01]:
+    a,e,n=run(th,eps,K,J);errors.append(e);ns+=n;print('case',th,K,J,eps,'initial/max/final witness',a[0,5],a[:,5].max(),a[-1,5],'remote',a[-1,6],flush=True)
+    if eps==0:assert a[:,5].max()<1e-22
+ for th in [.5,1.4,2.5]:
+  for _ in range(2):
+   axis=rng.normal(size=3);axis/=np.linalg.norm(axis);a,e,n=run(th,0,1,.5,axis=axis);errors.append(e);ns+=n;print('random',th,axis.tolist(),a[0,5],a[:,5].max(),a[-1,6],flush=True)
+ for th in [.5,1.4,2.5]:
+  a,e,n=run(th,.01,1,.5);b,f,m=run(th,.01,1,.5,rtol=2e-11);errors.extend([e,f]);ns+=n+m;print('refine',th,np.max(abs(a[:,5:]-b[:,5:])),flush=True)
+ for th in [.5,1.4,2.5]:
+  for eps in [0,1e-4,.01]:
+   a,e,n=run(th,eps,1,.5,active=True);errors.append(e);ns+=n;print('active',th,eps,a[0,5],a[:,5].max(),a[-1,5],a[-1,6],flush=True)
+   if eps==0:assert a[:,5].max()<1e-22
+ a,e,n=run(2.5,1e-4,1,.5,rtol=2e-11,active=True);errors.append(e);ns+=n;print('active refine',a[:,5].max(),flush=True)
+ for alpha in [.5,1.,2.]:
+  K=2*np.array([1.,2**alpha])/(1+2**alpha);a,e,n=run(2.5,1e-4,K,.5,active=True);errors.append(e);ns+=n;print('power',alpha,K.tolist(),a[:,5].max(),a[-1,6],flush=True)
+ print('max errors E,N,q²,qp,Gauss',np.max(errors,0),'nfev',ns)
+~~~
+
+RESUME HERE / manager handoff: exact commuting invariant, central-flux saddle and zero-force bipartite balanced probe sector CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; finite dynamics executed, independent audit requested. This demonstrates genuine autonomous noncommutativity amplification with a generic mechanism and important control, not an arithmetic law. P1 OPEN. Retire static/dynamic two-plaquette gauge model as direct arithmetic generator unless a new independent arithmetic-specific discriminant is proposed; do not keep sweeping angles. Next distinct experiment: physical local scale dynamics that creates multiplicative propagation times and independent spectral readout without imposed log ladder (coordinate with log-time lane to avoid overlap). No routine notification or schedule changes. Prior evidence preserved.
