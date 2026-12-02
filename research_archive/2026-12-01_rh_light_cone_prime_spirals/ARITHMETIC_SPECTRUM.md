@@ -2320,3 +2320,81 @@ for name in ['inverse2','inverse3','inverse4']:
 Falsifiable physical prediction: measure the relative-size response of independently calibrated trapped particles, energy-weight each line and compare RMS frequency with independently measured trap frequency. At fixed dimensionless a=.4, g=2 the RMS should be .959181 times 2 omega, whereas g=-2 gives 1.435680 times 2 omega. This is a moment of the full ideal weak-drive spectrum, not a single fitted peak; missing high-frequency response biases it. The exact sign reversal, power-law control contrast, and continuous dependence on g distinguish explicit scale breaking from a putative protected arithmetic threshold. Practical finite-temperature, preparation, linewidth, probe bandwidth, and physical realization limitations remain. No substantial fundamental discovery or decisive broad falsification; no notification.
 
 RESUME HERE / manager handoff: AS19 fulfills P-M14 assignment and excludes a universal fixed-core threshold in this trapped model, not all possible physical scale anomalies. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for moment identity, P1 OPEN. Do not repeat P-M5 inverse-square log ladders, AS18 bare confinement or AS19 regulated breathing sweeps. Next distinct candidate if board permits: dynamical core scale rather than a prescribed regulator, e.g. conservative trapped relative coordinate coupled reciprocally to a massive internal breathing coordinate, determine actual avoided crossings, response sum rule and energy exchange vs frozen-core and decoupled controls; check overlap with rotor-wave and exciton-strain lanes before work. No schedule changes, no routine user update.
+
+
+## AS20 — 2026-12-02 UTC: autonomous core oscillator hybridization, local breathing response and controls
+
+P1 OPEN. Preflight: root AGENTS, state/log/protocol/continuity headers, latest Cathedral CI PASS at 1ce1822 (unrelated to this computation), board through P-M15, AS19 commit fe5e028e and its current preserved lane file. P-M15 assigns exactly dynamical core scale and avoided crossings versus frozen regulator; other lanes address rotor mediation, strain patterns and wave conversion, not this relative-coordinate spectral response. AS18 and AS19 already rule out naive scale-symmetric breathing ladder and fixed-core protected threshold. Manager prioritizes independent modular scattering; no duplication of that PDE or geodesic work. Separate RH physics project, not Cathedral gates. Background literature check: breathing spectral response is established physics, e.g. https://doi.org/10.1103/PhysRevLett.110.015302 (different impurity/bath Hamiltonian); no claim of novelty for avoided crossings.
+
+Hypothesis: a dynamically generated internal scale might split the original breathing resonance into a protected arithmetic spectral structure without imposing frequencies from primes. A conservative autonomous test is
+H = -d_r² + r² + eta(-d_q²+q²) + g[(1+a²)/(r²+a² exp(2 lambda q))]^(p/2)
+on r>0 (Dirichlet) and q in R, eta>0, g=2, a=.4. r and q are dimensionless coordinates in fixed reference lengths; E0=hbar²/(2 mu ell²) and physical frequencies are gap*E0/hbar. The independent internal oscillator has gap 2 eta in these units. Its mass and stiffness can both be changed while keeping the coordinate reference length fixed. Actual core radius is ell*a*exp(lambda q), not a prescribed time function. For g>0 all contributions are nonnegative as quadratic forms; confining harmonic terms give discrete spectrum, and the Friedrichs form realization is conservative. No attractive singular limit asserted. Coupling is reciprocal, no pump, no zeta or prime input. Controls lambda=0 (factorized frozen regulator), p=1,3,4, and 12 random (p,lambda) pairs. The range of eta is chosen from the independently computed bare r gap, not an arithmetic target.
+
+Exact moment: F=r² commutes with q kinetic and q trap. m_j=sum_{n>0} (E_n-E_0)^j |<n|F|0>|². On the regular finite-core domain use the AS19 r-dilation commutators and r virial, with expectation now over both coordinates: m1=4<r²>, m3=8<3r V_r+r² V_rr>. For p=2 the result is m3/m1=16-16g(1+a²)<r² A/(r²+A)^3>/<r²>, A=a² exp(2 lambda q). In particular the positive repulsive term reduces RMS below 4 even with a mobile core. For the full unbounded q domain these identities use the finite moment/dilation domain; the integrand correction is bounded in magnitude by a constant times the positive interaction, hence finite in the ground form state. This does not prove a universal scale law. General p uses z=p/2, B=3rV_r+r²V_rr=8r²+4z V_int r²[(z-1)r²-2A]/(r²+A)². For X=q, first moment m1(X)=eta; cross first moment is zero because F and X act on separate coordinates. These sum rules test spectral completeness and not just bare gaps.
+
+Small lambda prediction: at eta=(E_r1-E_r0)/2 the factorized states |r1,q0> and |r0,q1> cross. First-order degenerate perturbation splits them by sqrt(2)|lambda <r1|C(r)|r0>|, C(r)=-2 z g(1+a²)^z a²/(r²+a²)^(z+1). The diagonal first-order terms vanish since <q>=0 in oscillator eigenstates and <q0|q|q1>=1/sqrt(2). For p=2 the separately executed N=5400 frozen-coordinate calculation gives coefficient .8297098349371, predicted gaps .1244564752, .2489129505, .3733694257 at lambda=.15,.30,.45. Thus ordinary adjustable mode hybridization predicts the dominant new line splitting. This is a local perturbative result, not a global nonperturbative gap bound.
+
+Executed NumPy/SciPy calculation, local OPENBLAS_NUM_THREADS=1, exit 0. Frozen r eigenbasis from Dirichlet finite difference, internal oscillator basis via Gauss-Hermite quadrature; dense real symmetric projected H diagonalized for 7 deterministic sweeps (31 eta each plus bounded minimization), 12 independent random shape/coupling sweeps via bounded minimization, and two enlarged basis checks at the central p=2 lambda=.3 avoided crossing. Ground residual max checked <1e-9 in projected H, norm <1e-10; internal first moment relative discrepancy <.01. No time-domain energy-drift measurement: time-independent Hermitian H guarantees norm/energy conservation within projection. Do not claim numerical uniform convergence of the full higher moments.
+
+Selected results (p,lambda,eta at minimum separation, gap, r-probe fraction on first two positive lines):
+1,.3,1.853311966,.117034232,.996893335
+2,0,1.903364005,0,.997070390 (degenerate basis allocation arbitrary; total invariant)
+2,.15,1.906458824,.124835845,.996883247
+2,.3,1.915536031,.251316122,.996351971
+2,.45,1.929690945,.378401429,.995588234
+3,.3,2.040645394,.325115380,.997762729
+4,.3,2.147613083,.340458084,.992640350.
+Twelve random p=.5..4.5 and lambda=.15..45 controls give gaps .064738786 to .464666093, and first-two r weights .991688442 to .998927195. This demonstrates the split and near half-and-half weight is generic to coupled modes, not arithmetic selection. At central p=2 case eta sweep lower endpoint r line weights (.0123165,.9833806), q line weights (.9866454,.0127076); upper endpoint r weights (.9824085,.0142183), q (.0136322,.9842576). Hence actual physical probe character exchanges as resonance is crossed.
+
+Numerical refinement important: for central p=2 lambda=.3 fixed eta=1.9155360307272329, (N,K,Q,J)=(1800,24,12,40), (3600,36,18,64), (5400,48,24,80) give first gaps (3.675567670,3.926883791), (3.675568714,3.926869771), (3.675570136,3.926866333). Refined split .251296197, r weights .497006915,.499465406, q weights .498706303,.500158311. Continuum sum-rule RMS estimated independently using ground expectation: 3.835329528,3.835326093,3.835324099. But direct projected spectral RMS is 3.978290200,3.921623256,3.859025913, i.e. even finest m3 relative error 1.24%; coarse p=4 error 239%. These high moments are NOT certified by the projected eigensum; no claim that observed first two lines saturate m3 or that numerical spectra establish the exact continuum identity. Low-line results converge well for the central case only. m1 relative error there drops from .0001052 to .00000209. Random controls and other powers are coarse, suitable for observed low-line behavior not precise high moments.
+
+Reproduction (same executed script with redundant overwritten initialization removed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh, eigh_tridiagonal
+from scipy.special import roots_hermite
+from scipy.optimize import minimize_scalar
+rng=np.random.default_rng(20261202)
+
+def setup(p=2,g=2,a=.4,lam=.3,N=1800,K=24,Q=12,J=40):
+ h=12/(N+1);r=h*np.arange(1,N+1);f=r*r;v0=g*((1+a*a)/(f+a*a))**(p/2)
+ E,U=eigh_tridiagonal(2/h**2+f+v0,np.full(N-1,-1/h**2),select='i',select_range=(0,K-1))
+ q,w=roots_hermite(J);P=np.zeros((J,Q));P[:,0]=np.pi**(-.25)
+ if Q>1:P[:,1]=np.sqrt(2)*q*P[:,0]
+ for n in range(1,Q-1):P[:,n+1]=np.sqrt(2/(n+1))*q*P[:,n]-np.sqrt(n/(n+1))*P[:,n-1]
+ P*=np.sqrt(w[:,None]);assert np.max(abs(P.T@P-np.eye(Q)))<1e-12
+ aa=a*a*np.exp(2*lam*q);v=g*((1+a*a)/(f[:,None]+aa))**(p/2)
+ W=np.array([U.T@((v[:,j]-v0)[:,None]*U) for j in range(J)])
+ H=np.einsum('jkl,jm,jn->kmln',W,P,P,optimize=True).reshape(K*Q,K*Q)+np.diag(np.repeat(E,Q))
+ F=U.T@(f[:,None]*U);F=np.kron(F,np.eye(Q));X=np.kron(np.eye(K),P.T@(q[:,None]*P))
+ z=p/2;B=8*f[:,None]+4*z*v*f[:,None]*((z-1)*f[:,None]-2*aa)/(f[:,None]+aa)**2
+ def solve(eta,full=False):
+  A=H+np.diag(np.tile(eta*(2*np.arange(Q)+1),K));e,V=eigh(A);D=e-e[0];u=V[:,0];b=V.T@(F@u);x=V.T@(X@u);w=D*b*b;wx=D*x*x
+  psi=U@u.reshape(K,Q)@P.T;prob=psi*psi
+  c1=4*np.sum(prob*f[:,None]);c3=8*np.sum(prob*B);m1=w.sum();m3=w@(D*D)
+  assert np.max(abs(A@u-e[0]*u))<1e-9 and abs(prob.sum()-1)<1e-10
+  assert abs(wx.sum()/eta-1)<.01
+  return np.r_[D[1:3],w[1:3]/m1,wx[1:3]/eta,np.sqrt(m3/m1),np.sqrt(c3/c1),m1/c1-1,m3/c3-1,w[1:3].sum()/m1]
+ return solve, E[1]-E[0]
+
+if __name__=='__main__':
+ for p in [1,2,3,4]:
+  for lam in [0,.15,.3,.45] if p==2 else [.3]:
+   s,fr=setup(p=p,lam=lam)
+   xs=np.linspace(.72*fr/2,1.28*fr/2,31);rows=np.array([s(x) for x in xs]);i=np.argmin(rows[:,1]-rows[:,0]);opt=minimize_scalar(lambda x: np.diff(s(x)[:2])[0],bounds=(xs[max(0,i-1)],xs[min(len(xs)-1,i+1)]),method='bounded',options={'xatol':1e-9});z=s(opt.x)
+   print('p lam frozen eta gap row',p,lam,fr,opt.x,z[1]-z[0],z.tolist(),flush=True)
+   print('ends',rows[0,:6].tolist(),rows[-1,:6].tolist(),flush=True)
+   if p==2 and lam==.3:
+    for N,K,Q,J in [(3600,36,18,64),(5400,48,24,80)]:
+     ss,_=setup(p=p,lam=lam,N=N,K=K,Q=Q,J=J);zz=ss(opt.x);print('refine',N,K,Q,J,zz.tolist(),'difference',np.max(abs(zz[:8]-z[:8])),flush=True)
+ for j in range(12):
+  p=rng.uniform(.5,4.5);lam=rng.uniform(.15,.45);s,fr=setup(p=p,lam=lam);opt=minimize_scalar(lambda x:np.diff(s(x)[:2])[0],bounds=(.72*fr/2,1.28*fr/2),method='bounded');z=s(opt.x);print('random',p,lam,opt.x,z[1]-z[0],z[2:4].tolist(),z[-1],flush=True)
+ N=5400;h=12/(N+1);r=h*np.arange(1,N+1);a=.4;g=2;f=r*r;v=g*(1+a*a)/(f+a*a)
+ E,U=eigh_tridiagonal(2/h**2+f+v,np.full(N-1,-1/h**2),select='i',select_range=(0,1))
+ C=-2*g*(1+a*a)*a*a/(f+a*a)**2
+ coef=np.sqrt(2)*abs(U[:,1]@(C*U[:,0]));print('slope',coef,'prediction',coef*np.array([.15,.3,.45]))
+~~~
+
+Physical prediction: independently calibrated mobile-core oscillator and relative-coordinate trap, weak size and core-coordinate drives, vary internal frequency through the bare breathing frequency. Two peaks with exchanging spectral weights and splitting approximately linear in core-displacement coupling distinguish autonomous reciprocal hybridization from a frozen regulator. At the central parameters predicted resolved peaks are 3.67557 and 3.92687 E0/hbar, not a protected numerical ratio; line separation must exceed linewidth. Separate energy-weighted RMS from low peak position; finite temperature, probe bandwidth, regulator realization, finite basis and anharmonic internal potential limit physical identification. No lab data, no arithmetic-specific discovery. Generic controls reproduce the feature. No user notification.
+
+RESUME HERE / manager handoff: AS20 fulfills P-M15 assignment; status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped first-order hybridization and r-dilation identity; numerical low lines converged at central case, full projected m3 INCONCLUSIVE. P1 OPEN. Do not repeat fixed-core or isolated avoided-crossing sweeps. Next distinct candidate if board permits: use independently generated geometric quantization on a finite noncompact-cusp surrogate or other open-boundary spectral response, but avoid overlap with priority PS13/manager geodesic lanes; a concrete alternative is a repulsive two-particle quantum billiard with deformable boundary, probe boundary force and density response vs matched rigid geometry, test for arithmetic-specific correlations only after independent dynamics and unfolding, distinguish universal level repulsion from zeta-specific effects. Check board before selecting. No schedule or protected-file edits.
