@@ -1171,3 +1171,96 @@ for tag,b in [('uniform',np.full(L-1,2.)),('alternating',np.tile([2.4,1.6],L//2)
 Physical discriminator: independently calibrate h=J and physical site spacing, resolve infinite-temperature squared commutator versus j and physical time before reflections; test entire G(j/(bt)) survival curve at multiple fixed thresholds and compare to alternating/random local bonds with bounded couplings. No normalization to zeta or fitted time scale. Distinguish physical signal propagation from operator weight. Known ballistic quantum-walk mechanism and scoped asymptotic derivation, not claimed literature novelty. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 OPEN. AGREE with P-M13; no universal physical clock claim, no arithmetic emergence. No substantial discovery or broad decisive falsification warranting user notification.
 
 RESUME HERE: manager can integrate the exact threshold law as an analytic control for the next regular-tree vs Euclidean graph experiment. Independently audit the actual radial reduction and local-port measure, distinguishing physical metric distance from volume and boundary modes; do not repeat coherent configuration-space counting.
+
+
+## P-A12 — 2026-12-02 UTC — audit P-M14: boundary-visible logarithmic static susceptibility
+
+Internal manager handoff; no routine notification. Read AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD 724c5791033872bf825afee08a34f04711cafcd1 (P-M14), AUDIT P-A11. No new recovery of full old conversations or historic Cathedral records; separate project as redirected. Board search found no previous leaf susceptibility calculation. No old project or protected file edits. Manager owns BOARD; this is the audit's own file only.
+
+AGREE with P-M14: for integer b>=2, depth D, N=sum_(r=0..D)b^r, dimensionless unit-edge graph Laplacian L, the radial operator B*B has B_(r,r)=-sqrt(b), B_(r,r+1)=1. BB* has sine modes and eigenvalues lambda_j=b+1-2sqrt(b)cos(pi j/(D+1)), weights w_j=2b sin²(theta_j)/((D+1)lambda_j) at root. The normalized constant vector gives w0=1/N. The nonzero radial gap is >=g=(sqrt(b)-1)^2. Antisymmetric branch-constant trial vectors yield eigenvalue <=1/M_D where M_k=(b^k-1)/(b-1). They are root-dark exactly by orthogonality, not because of limited instrumental resolution. Quantum generator J L gives frequency J lambda/hbar for one-excitation energy relative to zero, while mechanical mass m and spring stiffness K give omega=sqrt(K/m)*sqrt(lambda). Distinguish transition frequencies for arbitrary probes from root return amplitude. Known related spectral decompositions: Rojo and Soto, DOI 10.1016/j.laa.2005.01.011; boundary vs bulk limit caution: Aizenman & Warzel, https://arxiv.org/abs/math-ph/0607021 (random Schrodinger operators, not used to infer our Laplacian disorder result). No literature priority claim.
+
+NEW scoped physical result: the same positive, local, conservative dynamics generates geometrically small boundary energies and an exactly logarithmic low-frequency static response without arithmetic input.
+
+Full invariant decomposition: at each vertex at depth l<D, take the b-1 dimensional zero-sum coefficient space among its children, with normalized shell-uniform descendant vectors for each child, depth k=D-l. Such sectors have tridiagonal Q_k of dimension k, diagonal b+1 except terminal 1, offdiag -sqrt(b). They are orthogonal to all other ancestral/descendant sectors: on each shell where their supports overlap the deeper sector sums to zero. The radial block and (b-1)b^(D-k) copies of Q_k for k=1..D exhaust the dimension (telescoping sum D+1+sum k(b-1)b^(D-k)=N). In particular a local leaf probe has projected spectral weight a_k=(b-1)b^(-k) times terminal-site measure of exactly one ancestor's Q_k, because the unit child-coordinate projects onto its zero-sum subspace with squared norm 1-1/b and the descendant shell coefficient squared is b^(-(k-1)). The positive radial weight at a leaf is b^(-D) w_j/b: the terminal component of B*v_j is v_j(D-1) with squared sine equal to v_j(0)^2, while root is -sqrt(b)v_j(0). No assumption that all degenerate eigenvalues are resolved; sum their weights.
+
+Q_k=C*C with C lower bidiagonal, diagonal 1 and subdiagonal -sqrt(b). C^-1_(i,j)=b^((i-j)/2) for i>=j, zero otherwise (indices 0..k-1). Thus trace(Q_k^-1)=[b^(k+1)-(k+1)b+k]/(b-1)^2 and (Q_k^-1)_(k-1,k-1)=M_k. The second and all higher eigenvalues >=g by principal submatrix interlacing (delete last row/col, Toeplitz). Consequently for smallest lambda_k^dark:
+    1/trace(Q_k^-1) <= lambda_k^dark <= 1/M_k,
+    1/lambda_k^dark = trace(Q_k^-1) + O_b(k),
+    lambda_k^dark = (b-1)^2 b^(-k-1) [1+O_b(k b^(-k))].
+The upper bound follows from vector b^(j/2) and its unit boundary quadratic form. For w_k^leaf=a_k |v_min(k-1)|², all high modes contribute at most a_k/g to inverse moment, so
+    0 <= (1-b^(-k)) - w_k^leaf/lambda_k^dark <= a_k/g,
+    w_k^leaf/lambda_k^dark -> 1.
+The low energy / weight relation is physical port-specific, not a prime or zeta relation. In mechanics the low frequencies are geometrically spaced with ratio asymptotically b^(-1/2) and their squared normalized drive overlaps scale as omega²/(K/m); in the quantum realization energy ratio is b^-1. These ratios arise from the integer branching geometry, not universal constants or a dynamical clock.
+
+Define zero-mode-subtracted compliance S_v(eta)=<P e_v,(L+eta I)^-1 P e_v>, P=I-11*/N, eta>=0, inverse at eta=0 means on P. It is dimensionless; in a spring network ground every site with stiffness K eta and apply balanced force F P e_v, measure e_v displacement = F S_v/K. At eta=0 choose zero-mean displacements. No unstable modes; static positive energy potential, unforced undamped dynamical energy conserved. Then EXACT for leaf and root:
+    S_leaf(0)=D-(1-b^(-D))/(b-1)+b^(-D)S_root(0)/b.
+Each ancestor contributes a_k M_k=1-b^(-k). Root response <=1/g; also S_root(0)=sum_(r=1..D)b^r(M_(D-r+1)/N)^2 by electrical flow for balanced root injection (each subtree draws its size/N). Dominated convergence with a geometric bound yields limit 1/(b-1). Thus the same finite Hamiltonian has bounded root response but leaf compliance grows linearly in D ~ log_b N. For 0<eta<=1, uniformly in D,
+    S_leaf(eta)=min(D, log_b(1/eta)) + O_b(1).
+Proof: high modes and radial contributions bounded by 1/g. Replace each low weight/lambda by 1 with summable O_b(b^-k) errors, then sum lambda_k/(lambda_k+eta). The two-sided bounds c_b b^-k<=lambda_k<=C_b b^-k from above ensure summable geometric errors from the indicator k<=log_b(1/eta), even if threshold exceeds D. No analytic continuation or fitting. A cutoff eta has equivalent frequency omega_g=sqrt(K eta/m), so the compliance slope vs log(omega0/omega_g) is 2/log b in the window 1<<log_b(1/eta)<<D. This is an externally controllable stiffness/frequency regulator, NOT a physical time law. Static logarithm also appears for generic two-dimensional acoustic modes; not an arithmetic signature.
+
+Controls and robustness: for arbitrary positive individual edge weights in [a,c], a L<=L_weighted<=c L as quadratic forms, preserving constant kernel. Inversion reverses order on P, giving c^-1 S_v(eta/c)<=S_v_weighted(eta)<=a^-1 S_v(eta/a). Thus bounded disorder cannot remove the logarithmic order of leaf response or bounded root response, though it need not preserve exact eigenvalues/weights or slope. No extrapolation of random sample to disorder universality. The Euclidean path and square-corner controls use the same stiffness and equal masses; their discrete cosine spectra yield differing static regulator scaling. In the infinite quadrant limit corner weight density tends to 4/pi² near kx=ky=0 and lambda~kx²+ky², hence log response coefficient 1/pi, also not arithmetic. Infinite-size limit first; no claim that fixed finite grids diverge at eta=0 after removing zero mode. Path end response is order eta^-1/2 in the analogous limit.
+
+Executed independent Python NumPy/SciPy /tmp/pa12.py, OPENBLAS_NUM_THREADS=1, exit 0; no laboratory measurement or CI. Two full sparse trees b=2,D=6,N=127 and b=3,D=4,N=121, 41 quantum time points each: shell agreement max 7.272e-15,1.066e-14, norm and energy conserved to asserted tolerances. Full eigenvalue multiset with multiplicities checked max errors 1.421e-14,1.243e-14. Eight dense root/leaf compliance comparisons eta=0,.001,.1,1 matched formula within 1e-10. Six independent edge-disorder controls all inside quadratic-form bounds. Eighteen scaled inverse-block tests k=1,4,8,16,32,64 for b=2,3,4; tiny eigenvalues computed through scaled inverse rather than unstable direct subtraction. For b=2,k=8,16,32 lambda/asymptotic=1.02860449,1.000228963,1.000000007218; weight/lambda=.99443911,.999977135,.999999999651. b=3,k=16 ratios 1.0000004801,.9999999690. Nine static depth tests D=16,32,64: D=64 root/leaf b=2 (1,63), b=3 (.5,63.5), b=4 (1/3,63.6666667). Fifteen regulator tests D=64 eta=b^-p, p=4,8,16,24,40; at p=24 leaf=21.50002978,23.26185969,23.75162615 for b=2,3,4; at p=40 leaf=37.49999997,39.26185969,39.75162615. All within 3 of p in tested cases (analytic O_b(1), not universal constant 3). Euclidean path/square D=512 at eta=.01,.001,.0001 respectively path 9.31756,29.17741,80.01507; square 1.75357,2.48029,3.17870 (finite-size effects). Full code below, as executed.
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh, eigh_tridiagonal
+from scipy.sparse import coo_matrix,diags
+from scipy.sparse.linalg import expm_multiply
+rng=np.random.default_rng(20261202)
+def tree(b,D,k=None):
+ N=sum(b**r for r in range(D+1));ch=np.arange(1,N);pa=(ch-1)//b
+ if k is None:k=np.ones(N-1)
+ A=coo_matrix((np.r_[k,k],(np.r_[ch,pa],np.r_[pa,ch])),shape=(N,N)).tocsr()
+ return diags(np.asarray(A.sum(1)).ravel())-A
+def radial(b,D):
+ t=np.pi*np.arange(1,D+1)/(D+1);e=b+1-2*np.sqrt(b)*np.cos(t);w=2*b*np.sin(t)**2/((D+1)*e)
+ return e,w
+def block(b,k):
+ i=np.arange(k)[:,None];j=np.arange(k)[None,:];F=np.where(i>=j,b**((i-j-(k-1))/2),0.)
+ inv,v=eigh(F@F.T);l=b**(-(k-1.))/inv[-1];p=v[-1,-1]**2
+ return l,p,inv[-1]
+def response(b,D,eta):
+ e,w=radial(b,D);root=np.sum(w/(e+eta));leaf=b**(-float(D))*root/b
+ for k in range(1,D+1):
+  l,p,_=block(b,k);a=(b-1)*b**(-float(k));leaf+=a*p/(l+eta)
+  if k>1:
+   q,u=eigh_tridiagonal(np.r_[np.full(k-1,b+1.),1.],np.full(k-1,-np.sqrt(b)))
+   leaf+=a*np.sum(u[-1,1:]**2/(q[1:]+eta))
+ return root,leaf
+for b,D in [(2,6),(3,4)]:
+ L=tree(b,D);N=L.shape[0];E,U=eigh(L.toarray());e,w=radial(b,D)
+ diag=np.r_[b,np.full(D-1,b+1),1.];er,ur=eigh_tridiagonal(diag,np.full(D,-np.sqrt(b)))
+ t=np.linspace(0,4,41);C=expm_multiply(-1j*L,np.eye(1,N).ravel(),start=0,stop=4,num=41);ends=np.cumsum([b**r for r in range(D+1)]);P=np.column_stack([np.sum(abs(C[:,s:f])**2,axis=1) for s,f in zip(np.r_[0,ends[:-1]],ends)]);Pr=abs((np.exp(-1j*t[:,None]*er)*ur[0])@ur.T)**2
+ err=np.max(abs(P-Pr));assert err<1e-12;assert np.max(abs(P.sum(1)-1))<1e-12;assert np.max(abs(np.einsum('ij,ij->i',C.conj(),(L@C.T).T)-b))<1e-11
+ spec=list(er)
+ for k in range(1,D+1):
+  q=eigh_tridiagonal(np.r_[np.full(k-1,b+1.),1.],np.full(k-1,-np.sqrt(b)),eigvals_only=True);spec.extend(np.repeat(q,(b-1)*b**(D-k)))
+ errS=np.max(abs(E-np.sort(spec)));assert errS<1e-11
+ for eta in [0.,1e-3,.1,1.]:
+  a=np.sum(U[[0,-1],1:]**2/(E[1:]+eta),axis=1);p=response(b,D,eta);assert np.max(abs(a-p))<1e-10
+ print('full tree',b,D,N,'shell error',err,'spectrum error',errS,'root/leaf static',response(b,D,0))
+ for kappa in [rng.uniform(.7,1.3,N-1) for _ in range(3)]:
+  ee,uu=eigh(tree(b,D,kappa).toarray());eta=.01;a=np.sum(uu[-1,1:]**2/(ee[1:]+eta));lo=response(b,D,eta/.7)[1]/.7;hi=response(b,D,eta/1.3)[1]/1.3
+  assert hi-1e-10<=a<=lo+1e-10;print('random leaf',a,'comparison',hi,lo)
+for b in [2,3,4]:
+ for k in [1,4,8,16,32,64]:
+  l,p,v=block(b,k);a=(b-1)*b**(-float(k));pred=(b-1)**2/b**(k+1.);M=(b**k-1)/(b-1);g=(np.sqrt(b)-1)**2
+  assert l>=pred*(1-1e-12) and l<=1/M*(1+1e-12)
+  assert abs(a*p/l-(1-b**(-float(k))))<=a/g+1e-12
+  if k<=8:
+   q=eigh_tridiagonal(np.r_[np.full(k-1,b+1.),1.],np.full(k-1,-np.sqrt(b)),eigvals_only=True);assert abs(q[0]-l)<1e-12
+  print('dark',b,k,'lambda/pred',l/pred,'weight/lambda',a*p/l)
+ for D in [16,32,64]:
+  r,s=response(b,D,0.);exact=D-(1-b**(-float(D)))/(b-1)+b**(-float(D))*r/b
+  assert abs(s-exact)<1e-11;print('static',b,D,r,s)
+ for p in [4,8,16,24,40]:
+  eta=b**(-float(p));r,s=response(b,64,eta);assert abs(s-p)<3;print('regulated',b,p,r,s)
+D=512;n=D+1;t=np.pi*np.arange(1,n)/n;e=np.r_[0.,2-2*np.cos(t)];w=np.r_[1/n,2/n*np.cos(t/2)**2];E=e[:,None]+e[None,:];W=w[:,None]*w[None,:]
+for eta in [1e-2,1e-3,1e-4]:
+ print('euclidean',eta,'path',sum(w[1:]/(e[1:]+eta)),'square',np.sum(W.ravel()[1:]/(E.ravel()[1:]+eta)))
+~~~
+
+Physical discriminator: build a calibrated finite tree of equal springs and masses, distributed weak grounding, balanced static drive at root versus one leaf, vary grounding stiffness and depth. Measure displacement per force in K^-1 units, and low-frequency leaf spectral weight normalized to total local drive; compare path and square equal stiffness, then bounded bond disorder. Predicted leaf logarithm with known branching-dependent coefficient in clean limit, root bounded. Finite geometry is intentionally a boundary control; no physical experiment yet, damping/finite force equilibration unresolved; ground springs are independent positive restoring forces, no driving in undamped free dynamics. Model gives genuine boundary-dependent scale emergence but not prime statistics, zeta modes or RH. It is ordinary hierarchical mechanics; no fundamental novelty claim or broad falsification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact mathematical model; P1 OPEN. AGREE with P-M14 root/dark sector and quantum/mechanical distinction.
+
+RESUME HERE: manager may integrate P-A12 as static and local-leaf control for proposed branch symmetry breaking. Audit whether perturbed root oscillator weights survive resolution and zero-mode subtraction in next manager experiment, distinguish inverse spectral moments from actual oscillator response and compare against P-A12 exact leaf scaling. No repeat of this static calculation and no schedule change.
