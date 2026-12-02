@@ -2754,3 +2754,94 @@ if __name__=='__main__':
 Physical test: photonic or mechanical coupled resonator array (valid envelope approximation), with alternating independently calibrated coupling rates. Sweep ratio through unity while maintaining common onsite carrier reference. Measure local mode oscillator strength by weak narrowband injection and calibrated local detector, independently detect outward action flux through a matched termination. Finite array zero mode remains at carrier, but local weight transitions constant -> inverse length -> exponential, while gapless infinite-lead outgoing flux stays finite. Finite resolution, losses, end reflection and possible chiral-breaking onsite disorder must be measured; finite array long-time spectrum consists of discrete modes, so continuum flux requires matched escape or infinite-length limit before spectral resolution. No absolute critical energy and no RH-specific spectrum. Known chiral physics, no substantial fundamental discovery or broad falsification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped statements, no lab data and no CI rerun claimed.
 
 RESUME HERE / manager handoff: AS24 fulfills P-M19. Retire finite chiral energy pinning alone as an arithmetic generator. P1 OPEN; no user notification. Next distinct candidate subject to board: off-diagonal disorder preserving chiral symmetry in a gapless one-dimensional chain, test whether zero-mode visibility and return-time statistics jointly develop a robust logarithmic scaling without inserted primes; compare independent disorder with correlated dimer and smooth power-law controls. Do not infer arithmetic from a generic disorder-induced singularity. Avoid overlapping other lanes' dynamic coordinate or scattering assignments.
+
+
+## AS25 — 2026-12-02 UTC — chiral disorder, matched bond permutations and local return statistics
+
+P1 OPEN. P-M20 BOARD blob 4111064a explicitly assigns off-diagonal disorder with local return observable. Prior AS24 blob f30ffbc5 accepted by manager; its uniform/dimer zero recurrence and distinction between reference energy and escape threshold preserved. Read root AGENTS, Cathedral state/log/protocol, continuity, current CI summary (prior run 46897491716 PASS at 22b13fa, not a replay of AS25), main lane and board. This is independent RH research, not a Cathedral gate calculation. Known random hopping/Dyson singularities are not new discoveries; background: Krishna & Bhatt, https://arxiv.org/abs/2107.08518 and https://arxiv.org/abs/2004.00064; Markovic & Schulz-Baldes https://arxiv.org/abs/2609.28688 (logarithmic transport, preprint). No claim to reproduce their thermodynamic asymptotics.
+
+Hypothesis: chiral symmetry plus disorder might dynamically protect both a reference-energy resonance and a robust logarithmic physical return observable. Test against EXACT same coupling multiset arranged as adjacent equal pairs vs randomly shuffled, independent uniform log bonds and smooth power-law profiles. No primes, golden factors or zeta data supplied. Model is finite path of 2N+1 sites, real symmetric H_{j,j+1}=b_j>0, diagonal zero. Units E0, dimensionless tau=E0 t_phys/hbar; i dpsi/dtau=H psi. Norm and energy conserved, S H S=-H with S alternating signs. Static bounded random positive hopping is an autonomous linear evolution after preparation; no stochastic time-dependent forcing. The physical reference carrier remains arbitrary. Not a claim that the infinite random system is spectrally gapped or that physical signals propagate with strict relativistic support.
+
+Exact finite result: unique zero mode (all positive bonds, recursion starting at left endpoint) has amplitudes psi_{2k}=(-1)^k exp(S_k) psi_0, psi_{2k+1}=0 with S_0=0, S_k=sum_{j=0}^{k-1}(log b_{2j}-log b_{2j+1}). Local zero residue W=1/sum_{k=0}^N exp(2S_k). For M_N=max S_k, 2 M_N <= -log W <= 2 M_N+log(N+1). In adjacent equal-pair control S_k=0 for every k, W=1/(N+1) exactly for ANY positive pair values. Reordering the identical multiset changes S_k and in general W, with no breaking of chiral symmetry or change in mean, variance, histogram, or total bond sum. This is an exact matched control, not an assertion that all other structural properties remain fixed.
+
+For iid log b uniform[-a,a], increments are iid mean zero, variance sigma^2=2a^2/3. Functional CLT and continuous maximum map give (-log W)/sqrt(N) converging in distribution to 2 sigma max_{0<=u<=1} B(u), B standard Brownian motion. The latter maximum is distributed as |N(0,1)| by reflection. Thus typical zero visibility has stretched-exponential finite-size suppression, not a universal inverse-size or logarithmic law. This is a distributional scaling of local zero-mode weight, not time evolution and not an almost-sure asymptotic equivalence. Mean W cannot be inferred from this convergence because rare low maxima dominate; report it separately. For smooth controls b_j=(1+j/32)^(-p), p>=0, sum log ratios gives S_k=(p/2)log k+O(1) as k grows, and W is of order N^(-p-1), demonstrating yet another finite-size scaling. No arithmetic enters any of these exact results.
+
+Physical return test: prepare boundary excitation e_0; return probability R(tau)=|<e_0,exp(-iH tau)e_0>|^2. Eigenweights w_i=|v_i(0)|^2. The exponential observation-time average with independent positive observation time of mean T is
+ A(T)=integral_0^infty exp(-tau/T) R(tau) d tau/T = sum_ij w_i w_j/[1+T^2(E_i-E_j)^2].
+This is real time, not imaginary-time evolution. Positive hopping irreducible tridiagonal H has simple eigenvalues, so A(infty)=sum_i w_i^2; A(T) decreases monotonically to that plateau. Local low-frequency spectral weight L(T)=sum_{|E_i|<1/T} w_i is separately measurable by spectroscopy; it tends to W for each finite chain, not to the return plateau. In finite samples a pinned zero energy and local return intensity therefore are distinct quantities; the plateau includes ordinary localization of nonzero modes. Formula evaluated via spectral diagonalization, not an independent time-domain integrator. Exponential sampling is a measurement protocol, not intrinsic dissipation or a claim of exact log dynamics.
+
+Executed OPENBLAS_NUM_THREADS=1 python as25.py in local NumPy/SciPy, exit 0. Static ensemble: 4096 each iid, paired and exactly multiset-matched shuffled per N=16,64,256,1024 (49152 recurrence evaluations plus 12 deterministic smooth checks). Dynamics: 24 each iid, paired and matched shuffled plus four deterministic controls at each N=64,256 (152 full tridiagonal eigensolves). Maximum spectral check discrepancy 2.968458812091512e-14 across normalized source spectral weights, first/second source energy moments, zero eigenvalue and independent recurrence residue. Absolute floating-point discrepancy, not interval proof or long-time integration error. Pair permutation equality asserted exactly. Exact bound on -log W checked for all realizations.
+
+Static results (N, median -log W for iid / paired / shuffled, mean W for iid / paired / shuffled):
+16: 3.4650393 / 2.8332133 / 3.4552755; .0929590 / .05882353 / .09261239.
+64: 6.4910314 / 4.1743873 / 6.4196787; .04243083 / .01538462 / .04267792.
+256: 11.3862550 / 5.5490761 / 11.9585664; .01967712 / .00389105 / .02057378.
+1024: 23.1235264 / 6.9324479 / 22.4482233; .00850260 / .00097561 / .00980812.
+At N=1024 iid 10th/90th quantile of -log W 5.4635992 / 54.1257825; shuffled 5.4814695 / 53.0620596; paired both 6.9324479. For a=.6 asymptotic median coefficient 2 sigma Phi^{-1}(.75) approximately .66086; finite median /sqrt(N) at N=1024 .72261 (finite-size log correction not fitted). Paired control W exact .00097561; smooth p=.5,1,2 W=.000177755734,.0000291194402,.000000661271710. This illustrates sharp changes even within all-positive symmetry-preserving bonds. Mean and median W are very different in disordered cases.
+
+N=256 dynamic ensemble median W / plateau:
+iid .0002514191 / .1284658379; paired .0038910506 / .0646337611; same multiset shuffled .00000741036 / .1391838275; smooth p=.5 .0013430791 / .0060540953; p=1 .0004263764 / .0154044766; p=2 .00003689476 / .0359039012; uniform .0038910506 / .0029182879.
+Median A(T) at T=1,10,100,1000,10000:
+iid .6027947661,.2000958090,.1349804109,.1293616753,.1288020177;
+paired .5093842757,.1267443229,.0674900851,.0646877615,.0646343540;
+shuffled .5206932782,.2059319711,.1452560720,.1395978975,.1392030414;
+uniform .5315423119,.0802467502,.0085011091,.0030027604,.0029191395.
+Median L(10000) iid .0002767524; paired .0038910506; shuffled .00000741036; uniform .0038910506. Median at each T is taken separately (not necessarily same realization). At N=64 median A(10000) iid .1500568498, paired .0660250562, shuffled .1454704612, uniform .0115386732. Smooth taper controls have different bandwidths and no histogram matching to iid; the paired/shuffled comparison does have exact matching. No statistical significance or thermodynamic-limit real-time exponent inferred from 24 realizations per dynamic case, and no arbitrary fit of log-law made. The numerical results decisively separate symmetry and histogram from spatial ordering within this model, but are ordinary chiral localization physics. No prime- or zeta-specific observable established.
+
+Executed source:
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import logsumexp
+from scipy.stats import norm
+rng=np.random.default_rng(20261202)
+a=.6
+Ns=[16,64,256,1024]
+Ts=np.array([1,10,100,1000,10000.])
+
+def logw(logb):
+    s=np.r_[0,np.cumsum(logb[...,::2]-logb[...,1::2],axis=-1)] if logb.ndim==1 else np.c_[np.zeros(len(logb)),np.cumsum(logb[:,::2]-logb[:,1::2],axis=1)]
+    lw=-logsumexp(2*s,axis=-1); m=np.max(s,axis=-1)
+    assert np.all(-lw>=2*m-1e-12) and np.all(-lw<=2*m+np.log(s.shape[-1])+1e-12)
+    return lw
+
+def smooth(n,p): return -p*np.log1p(np.arange(2*n)/32)
+
+def dyn(logb):
+    b=np.exp(logb); n=len(b)+1
+    E,V=eigh_tridiagonal(np.zeros(n),b,lapack_driver='stev'); w=V[0]**2
+    z=n//2; lw=logw(logb)
+    err=max(abs(w.sum()-1),abs(w@E),abs(w@(E*E)-b[0]**2),abs(E[z]),abs(w[z]-np.exp(lw)))
+    assert err<1e-8,err
+    delta=(E[:,None]-E[None,:])**2; W=w[:,None]*w[None,:]
+    plateau=w@w
+    ret=np.array([np.sum(W/(1+T*T*delta)) for T in Ts])
+    assert np.all(ret>=plateau-1e-12) and np.all(np.diff(ret)<=1e-12)
+    mass=np.array([w[abs(E)<1/T].sum() for T in Ts])
+    return np.r_[np.exp(lw),plateau,ret,mass],err
+
+def main():
+    for n in Ns:
+        x=rng.uniform(-a,a,(4096,2*n)); paired=rng.uniform(-a,a,(4096,n)); paired=np.repeat(paired,2,axis=1)
+        shuffled=np.array([rng.permutation(row) for row in paired])
+        assert np.array_equal(np.sort(shuffled,axis=1),np.sort(paired,axis=1))
+        print('static',n,'iid,paired,shuffled logW median/meanW/q10,q90',[(float(np.median(-v)),float(np.mean(np.exp(v))),np.quantile(-v,[.1,.9]).tolist()) for v in map(logw,[x,paired,shuffled])], 'smooth',[(p,float(np.exp(logw(smooth(n,p))))) for p in [.5,1,2]])
+    mx=0
+    for n in [64,256]:
+        D={k:[] for k in ['iid','paired','shuffled','smooth.5','smooth1','smooth2','uniform']}
+        for i in range(24):
+            p=np.repeat(rng.uniform(-a,a,n),2); s=rng.permutation(p)
+            assert np.array_equal(np.sort(p),np.sort(s))
+            for k,b in [('iid',rng.uniform(-a,a,2*n)),('paired',p),('shuffled',s)]:
+                r,e=dyn(b); D[k].append(r); mx=max(mx,e)
+        for k,p in [('smooth.5',.5),('smooth1',1),('smooth2',2),('uniform',0)]:
+            r,e=dyn(smooth(n,p)); D[k].append(r); mx=max(mx,e)
+        for k,v in D.items():
+            print('dyn',n,k,'median',np.median(v,axis=0).tolist(),'mean',np.mean(v,axis=0).tolist())
+    print('max spectral check error',mx)
+if __name__=='__main__':main()
+~~~
+
+Physical test: nearest-neighbor identical-carrier resonator chain, independently calibrate all positive couplings; arrange exact same set in equal pairs and in randomized order; prepare unit action at one end, measure time-resolved return intensity and separately weak-drive source spectral weight near carrier. Compare averaged returns with exponential observation-time sampling and independently measure line areas. Equal-pair W=1/(N+1) versus sample-dependent W under shuffled order; this exact contrast survives any common scaling of couplings (time axis rescales). Require onsite disorder/loss below resolved mode separations; many near-zero modes may be experimentally indistinguishable, finite loss truncates large T. The ideal conservative finite-chain plateau is not an infinite open-system emission law. Results CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model claims, no lab data, no CI rerun claimed.
+
+RESUME HERE / manager handoff: AS25 fulfills P-M20. Retire chiral disorder alone as an arithmetic-spectrum generator. Logarithmic transport in disordered chains is known; finite boundary residue and local return are not evidence of RH law. No user notification. Next distinct candidate only if manager assigns: nonlinearly self-organized reciprocal hopping correlations, test whether matched local coupling statistics but different equilibrium ordering produce a stable physical spectral feature, without externally chosen adjacent pairs. Avoid overlapping threshold lane's material redistribution and manager's moduli selection. P1 OPEN. No protected edits or schedule changes.
