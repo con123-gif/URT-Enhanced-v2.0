@@ -2686,3 +2686,110 @@ if __name__=='__main__':
 ### Manager handoff and falsifiable physical discriminator
 
 Track circulation, core positions, and velocities of separated vortices in a large quasi-2D low-Mach fluid or superfluid; independently calibrate circulation, length, density and core size. Measure A from tracks, and test doubled length/fourfold time dilation in the far-core limit, holding all circulations fixed. Test dipole length product at incoming/outgoing detector planes, with finite-separation error bound above. Compare distinct positive charge partitions and a modified radial interaction if physically implemented; otherwise label simulation controls. Quantized circulation alone and exact multiplicative scattering do not yield arithmetic prime powers or zeta modes: the physical interaction variables are continuous and the total charge composition is additive. This is a scoped native physical realization of the cone-defect algebra, not a new fundamental law. Incompressible point-vortex approximation has instantaneous velocity response, not relativistic causality; finite sound speed, viscosity, core compressibility, boundary images, annihilation and phonon radiation are excluded. No log-prime or critical zeta energy spectrum measured. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact virial/dilation and conditional asymptotic product; independent audit pending, P1 OPEN. No notification (known model mechanism and no decisive project-wide falsification). RESUME HERE: test finite-sound-speed corrections using independently specified compressible wave/defect dynamics and quantify whether the logarithmic interaction observable survives energy exchange with radiative modes; alternatively move to distinct defect composition if manager identifies duplication. Preserve all historical files and schedules.
+
+
+## P-G25 — compressible dipole energy budget: point-product correction is not sound calorimetry (2 Dec 2026)
+
+Manager handoff: latest BOARD.md blob fe81356a60377363e69642cdf1f6926f767b424b explicitly requests finite sound speed and radiation correction to P-G24. Prior lane blob d2c32b5a923260b0d230465c89f8b89706627aa9; root AGENTS.md 8db0201d, continuity protocol 61459cfd, research state c5e6349c and protocol ca67d897 read. User's separate-project correction supersedes old Cathedral queue. Earlier P-G24 conservation is conditional on asymptotic separation for the logarithmic point Hamiltonian. No claim of new fundamental law. Related GP dipole preparations and sound energy decomposition already established: Rorai et al. Phys Rev B 88 134522 (2013), https://doi.org/10.1103/PhysRevB.88.134522; Bradley and Anderson Phys Rev X 2 041001 (2012), https://doi.org/10.1103/PhysRevX.2.041001; Øvereng et al., https://arxiv.org/abs/2510.01973. Full earlier conversation transcripts not independently recovered beyond present context and archived P-G24.
+
+### Native compressible dynamics and exact scope
+
+Take conservative two-dimensional repulsive Gross–Pitaevskii equation i psi_t=-Delta psi/2+g(|psi|²-1)psi, g>0, periodic square L. Units hbar=m=n0=1 (length chosen independently, time m length²/hbar). Unit winding circulation 2pi; physical energy unit hbar² n0/m. No arithmetic frequencies. Density rho=|psi|² and velocity grad arg psi. E=integral [|grad psi|²/2+g(rho-1)²/2]; N=integral rho and P=integral Im(conj psi grad psi) conserved by time, phase and translation symmetry. Exact local continuity: partial_t e = div Re(conj(psi_t) grad psi) because the remaining real part is Re(conj(psi_t)*2i psi_t)=0. Energy flux is minus that divergence vector's argument. Bogoliubov linearization around psi=1 gives omega²=g k²+k⁴/4, c=sqrt(g) long-wave sound speed, healing length 1/sqrt(2g). This is NOT strict causal relativity: high-k group velocity unbounded in this approximation. Scaling psi_a(x,t)=psi(x/a,t/a²) solves with g_a=g/a² and L_a=a L, not fixed material g. Thus the P-G24 quadratic scaling becomes exact at matched dimensionless Mach and healing-length ratios, not a universal fixed-medium law. At fixed g and changing lengths there is no such symmetry.
+
+Define density-weighted flow u=Im(conj psi grad psi)/|psi|; decompose by Fourier Helmholtz projection (zero mode assigned to transverse), E_i+E_c=integral |u|²/2, E_q=integral |grad |psi||²/2, E_p=g integral (rho-1)²/2. Exact total energy E=E_i+E_c+E_q+E_p, with numerical E_q taken as kinetic minus weighted-flow kinetic. E_c+E_q+E_p is NOT pure radiated energy: static core and preparation contribute. For four well-separated planar point vortices with charges q=+-1, H_pt=-sum_{i<j}q_i q_j log r_ij, and far-core interaction energy scale 2pi H_pt follows by integrating the cross term of phase gradients via Green's identity, using Delta log r=2pi delta. Write H_pt=log(d1*d2)+H_cross at any chosen neutral pairing. Define R=E_i-2pi H_pt (includes core, periodic image, background and density corrections; not assumed constant). Then exact bookkeeping identity for tracked positions and field energy is
+2pi Delta log(d1*d2) = Delta E - Delta(E_c+E_q+E_p) - Delta R - 2pi Delta H_cross.
+This is not a closed radiation law. Without independently controlling R, the product cannot be used to infer acoustic emission, even after accounting for finite-separation cross terms. For genuinely relaxed widely separated dipoles, a more defensible calorimetric relation would use separately measured E_dipole(d,g) instead of a log approximation and actual exterior energy flux. No claim such a separation is established here.
+
+### Executed local tests and controls
+
+Local Python/SciPy FFT Strang splitting, periodic L=48, T=40, initial centres (+/-6), lengths 3 and 4.2, transverse offset b=0 or 1.35; tanh(sqrt(g) r) core amplitude and smooth outer neutral phase taper, NOT relaxed traveling waves. Six completed GP runs, four collisions and two isolated-dipole controls; 21 recorded snapshots each. Initial trial dt=.05 failed energy guard, discarded (not evidence); subsequent batch with dt=.008 timed out after three completed cases, only those retained. Then three 128-grid cases completed with dt=.02. Six additional DOP853 planar point controls at same initial positions (native logarithmic, alpha=.5 power, seeded positive pair-radial modulation), all completed. No CI, laboratory or infinite-volume claim. No fitted constants.
+
+Table (Ngrid,g,b,collision, final lengths, delta log product for collision, delta H_pt for collision, delta(E_c+E_q+E_p), maximum relative E drift):
+192,1,0,yes,3.47707970/3.47707970,-.04142065,-.00798119,3.04874203,3.5581e-7;
+192,2,0,yes,3.52436851/3.52436851,-.01452606,+.00905837,2.80386498,1.4941e-6;
+192,1,1.35,yes,3.21006578/3.77270913,-.03948986,-.01068548,3.00262289,3.5941e-7;
+128,1,0,yes,3.45644420/3.45644420,-.05279591,-.01880538,2.95374065,2.2250e-6;
+128,1,0,no,2.93193536,NA,NA,1.80498593,2.2312e-6;
+128,2,0,no,3.02227433,NA,NA,1.03508689,9.4606e-6.
+
+All collision snapshots had 4 detected unit vortices; all isolated snapshots had 2. No assertion about unsampled times. Maximum absolute sampled mass drift 1.38e-9; maximum momentum component drift 3.76e-5 (coarse isolated g=2), maximum relative total energy drift 9.47e-6. At g=1,b=0, N128->192 end-length change .02064 (~.6%), product log change .01138, so not converged to high precision. Final centroid separation 14.18–15.34 (only about 4x length). Finite-separation effects measurable: 2pi delta H_pt = -.0501473,+.0569154,-.0671389,-.1181577 respectively, much smaller than the non-transverse energy change and opposite in sign for g=2. Thus treating all non-transverse energy growth as point-interaction loss is empirically inconsistent in these prepared states. For example g=1,b=0,N192, delta E_i=-3.04873466 but 2pi delta H_pt=-.05014727, giving delta R=-2.99858739. Single-dipole controls have substantial non-transverse growth without collision; cannot attribute measured growth to collision radiation. Acoustic wave crossing times L/c comparable to run duration, periodic return possible. No radiation-isolated experiment, continuum extrapolation, matched preparation between both dipoles, or strong convergence bound. Scoped diagnostic only, not decisive falsification of project hypothesis.
+
+Point controls: b=0 log/power/random final log product changes -.02449574,+.21729524,-.43902973; b=1.35 respectively -.01811509,+.24103599,-.42426026. Native point H drift <=2.23e-15 for all six respective Hamiltonians. These are synthetic Hamiltonian comparisons, not alternative GP fluids. In particular even the exact native point Hamiltonian does not preserve finite-time length product. Neither quantized circulation nor sound yields multiplicative prime factorization; no prime-specific observables computed.
+
+### Reproduction of completed GP calculations (executed)
+
+~~~python
+import numpy as np
+from scipy.fft import fft2,ifft2,fftfreq
+import json
+L=48.; q=np.array([1,-1,-1,1])
+def run(N,g,dt,b,coll=True,T=40.):
+ dx=L/N;x=(np.arange(N)-N/2)*dx;X,Y=np.meshgrid(x,x,indexing='ij');z=X+1j*Y;k=2*np.pi*fftfreq(N,dx);kx,ky=np.meshgrid(k,k,indexing='ij');k2=kx*kx+ky*ky
+ pos=np.array([[-6,1.5],[-6,-1.5],[6,b+2.1],[6,b-2.1]]);n=4 if coll else 2;phase=np.ones_like(z);a=np.ones_like(X)
+ for (xx,yy),s in zip(pos[:n],q[:n]):
+  v=z-xx-1j*yy;r=abs(v);phase*=np.where(r>0,v/np.maximum(r,1e-30),1)**s;a*=np.tanh(np.sqrt(g)*r)
+ u=np.clip((abs(z)-14)/7,0,1);psi=a*np.exp(1j*np.angle(phase)*(1-u*u*(3-2*u)));steps=round(T/dt);dt=T/steps;lin=np.exp(-.5j*dt*k2);rec=[]
+ def record(t):
+  p=fft2(psi);gx=ifft2(1j*kx*p);gy=ifft2(1j*ky*p);r=abs(psi);rho=r*r;den=np.maximum(r,1e-14);ux=np.imag(psi.conj()*gx)/den;uy=np.imag(psi.conj()*gy)/den;dot=kx*fft2(ux)+ky*fft2(uy);ec=.5*dx*dx/N**2*np.sum(abs(dot)**2/np.where(k2>0,k2,1));kin=.5*dx*dx*np.sum(abs(gx)**2+abs(gy)**2);ef=.5*dx*dx*np.sum(ux*ux+uy*uy);ep=.5*g*dx*dx*np.sum((rho-1)**2)
+  e=[kin+ep,dx*dx*np.sum(rho),ef-ec,ec,kin-ef,ep,dx*dx*np.sum(np.imag(psi.conj()*gx)),dx*dx*np.sum(np.imag(psi.conj()*gy))]
+  dX=np.angle(np.roll(psi,-1,axis=0)*psi.conj());dY=np.angle(np.roll(psi,-1,axis=1)*psi.conj());w=np.rint((dX+np.roll(dY,-1,axis=0)-np.roll(dX,-1,axis=1)-dY)/(2*np.pi)).astype(int);out=[]
+  for i,j in zip(*np.nonzero(w)):
+   A=psi[i,j];B=psi[(i+1)%N,j]-A;C=psi[i,(j+1)%N]-A;D=psi[(i+1)%N,(j+1)%N]-A-B-C;u=v=.5
+   for _ in range(5):
+    F=A+B*u+C*v+D*u*v;du=B+D*v;dv=C+D*u;det=du.real*dv.imag-du.imag*dv.real
+    if abs(det)<1e-14:break
+    u-=(F.real*dv.imag-F.imag*dv.real)/det;v-=(du.real*F.imag-du.imag*F.real)/det
+   out.append([float(x[i]+np.clip(u,0,1)*dx),float(x[j]+np.clip(v,0,1)*dx),int(w[i,j])])
+  pair=None
+  if len(out)==n:
+   pp=np.array([a[:2] for a in out if a[2]==1]);mm=np.array([a[:2] for a in out if a[2]==-1]);delta=lambda a,b:(a-b+L/2)%L-L/2
+   if len(pp)==len(mm)==n//2:
+    if n==2:pair=[float(np.linalg.norm(delta(pp[0],mm[0]))),0,0]
+    else:
+     cs=[]
+     for m in [mm,mm[::-1]]:
+      ds=delta(pp,m);d=np.linalg.norm(ds,axis=1);center=m+ds/2;R=np.linalg.norm(delta(center[0],center[1]));cs.append([*sorted(d),R])
+     pair=min(cs,key=lambda a:sum(a[:2]))
+  rec.append([t,[float(v) for v in e],out,pair])
+ record(0.)
+ for it in range(steps):
+  psi*=np.exp(-.5j*dt*g*(abs(psi)**2-1));psi=ifft2(lin*fft2(psi));psi*=np.exp(-.5j*dt*g*(abs(psi)**2-1))
+  if (it+1)%max(1,round(2/dt))==0 or it==steps-1:record((it+1)*dt)
+ aa=np.array([a[1] for a in rec]);drift=np.max(abs(aa-aa[0]),axis=0)
+ print(N,g,dt,b,coll,'initial',rec[0][3],'end',rec[-1][3],'counts',sorted(set(len(a[2]) for a in rec)),'E0',aa[0],'dE',aa[-1]-aa[0],'drift H,N,P',drift[[0,1,6,7]],flush=True)
+ return dict(N=N,g=g,dt=dt,b=b,coll=coll,records=rec,drift=drift.tolist())
+jobs=[(192,1,.008,0,True),(192,2,.008,0,True),(192,1,.008,1.35,True),(128,1,.02,0,True),(128,1,.02,0,False),(128,2,.02,0,False)]
+if __name__=='__main__':
+ for j in jobs:
+  a=run(*j);r=a['records'];e=np.array(r[-1][1])-r[0][1]
+  print('relative energy drift',a['drift'][0]/r[0][1][0],'nontransverse change',sum(e[3:6]))
+  if a['coll']:
+   def H(r):
+    v=np.array(r[2]);ii,jj=np.triu_indices(len(v),1);return -sum(v[ii,2]*v[jj,2]*np.log(np.linalg.norm(v[ii,:2]-v[jj,:2],axis=1)))
+   print('dlogprod',np.log(np.prod(r[-1][3][:2])/np.prod(r[0][3][:2])),'delta Hpoint',H(r[-1])-H(r[0]))
+~~~
+
+Point controls (executed separately):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+q=np.array([1,-1,-1,1]);i,j=np.triu_indices(4,1)
+rng=np.random.default_rng(20261202);amp=rng.uniform(.12,.28,6);ph=rng.uniform(-np.pi,np.pi,6)
+for b in [0,1.35]:
+ x=np.array([[-6,1.5],[-6,-1.5],[6,b+2.1],[6,b-2.1]])
+ for kind in ['log','power','random']:
+  def pair(x):
+   d=x[i]-x[j];s=np.sum(d*d,axis=1)
+   if kind=='log':f,V=1/s,-.5*np.log(s)
+   elif kind=='power':f,V=s**(-1.25),2*s**(-.25)
+   else:f,V=(1+amp*np.cos(np.log(s)+ph))/s,-.5*(np.log(s)+amp*np.sin(np.log(s)+ph))
+   return d,f,np.sum(q[i]*q[j]*V)
+  def rhs(t,y):
+   d,f,H=pair(y.reshape(4,2));J=np.stack([-d[:,1],d[:,0]],axis=1);v=np.zeros((4,2));np.add.at(v,i,(q[j]*f)[:,None]*J);np.add.at(v,j,-(q[i]*f)[:,None]*J);return v.ravel()
+  r=solve_ivp(rhs,[0,40],x.ravel(),rtol=1e-11,atol=1e-13,method='DOP853',max_step=.1);assert r.success
+  y=r.y[:,-1].reshape(4,2);ds=min([[np.linalg.norm(y[0]-y[a]),np.linalg.norm(y[3]-y[c])] for a,c in [(1,2),(2,1)]],key=sum)
+  err=max(abs(pair(z.reshape(4,2))[2]-pair(x)[2]) for z in r.y.T);assert err<1e-7
+  print('control',b,kind,ds,np.log(np.prod(ds)/12.6),err)
+~~~
+
+Manager disposition: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact energy bookkeeping and GP scaling; OPEN for separated radiative energy measurement and arithmetic identification. No user notification, no gate or workflow changes. RESUME HERE: derive or solve independently translating GP dipoles (stationary traveling-frame elliptic problem, not tanh imprint) at two lengths, calibrate their total energies and momenta; only if preparation residual and periodic recirculation are controlled, measure far-field energy flux in a larger box and test the corrected calorimetric relation. Avoid claiming point-product deviations as acoustic radiation or a zeta law.
