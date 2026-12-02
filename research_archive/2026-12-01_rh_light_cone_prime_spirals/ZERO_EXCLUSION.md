@@ -2651,3 +2651,96 @@ print('max limiting error',worst)
 ~~~
 
 Physical protocol: impose calibrated odd normal force with the above envelopes on a planar wall at zero tangential momentum, independently measure bulk gap, force profile, duration and deposited continuum energy or integrated outgoing flux far enough from the wall after the pulse. Distinguish bound shape energy, local reversible energy, drive work, and emitted energy. For autonomous wall packets measure tangential depletion and require a weak-drive limit at each duration; do not substitute the above prescribed source for the full nonlinear dynamics. Near-edge group velocity tends to zero, so long observation and large absorbing region are required. Test equal local gaps and equal force envelopes in two materials; the duration exponents should differ. No laboratory data or novel fundamental law; no arithmetic statistics emerge. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped linear response and asymptotics; P1 OPEN. No user notification. Manager audit requested. RESUME HERE: this finite-pulse calculation settles the leading receiver rounding, not autonomous energy depletion; retire this family as a universal exponent selector, or if specifically assigned derive a controlled coupled wall-mode/radiation energy budget that predicts when the prescribed-source scaling fails. Preserve all old research and schedules.
+
+
+## P-Z25 — 2026-12-02 UTC — conservative wall-mode depletion and signed receiver flux at the radiation edge
+
+Preflight: AGENTS 8db0201d, continuity 61459cf, protocol ca67d897, research state c5e6349 opening, BOARD P-M25, own P-Z24 blob 69ed0ab2 checked. Manager accepts P-Z24 scoped finite-pulse rounding and requests explicit reciprocal source-work budget, weak-pulse comparison and signed flux before retiring universal edge exponent. Full historical discussions not recovered beyond supplied context and prior ledger. Separate Cathedral queue, CI and protected workflows not modified or run. No literature priority asserted.
+
+**Autonomous model and exact budget.** Use the native stable planar scalar walls U(x) and odd normal operators L from P-Z23/24, gap m=2. Take a standing wall displacement q(t) cos(ky), transverse average over one period, wall mass M=∫U'^2 dx/2 (8/pi² SG, 2/3 phi4). The linear standing mode frequency k and cubic mean source follow by expanding V'(U-q U' cos ky+chi): mean source -q² V'''(U) U'^2/4=q² L U''/4, using differentiated static equation L U''=-V'''(U)U'^2. Set b=U''/4. Retain only the standing translation coordinate and odd mean normal field chi; use the positive square-completed Hamiltonian
+ H=M(qdot²+k²q²)/2 + (||chi_dot||²+<chi-q²b,L(chi-q²b)>)/2 .
+The quartic counterterm is a chosen positive completion, not the full scalar-wall fourth-order expansion; omitted 2k tangential field, nonlinear chi terms, and full wall geometry prevent interpreting this as an exact truncation of the PDE. It is an independently defined conservative reduced physical oscillator/field model with the native mean cubic source, no prime or zeta amplitudes. Time and lengths scaled as in P-Z23. For q(0)=a, qdot=0, chi(0)=a²b, chi_dot=0, H0=M k² a²/2; initially receiver residual r=chi-q²b is zero. Equations chi_tt=-L r, M q_tt=-M k²q+2q<b,Lr>. Exact signed budget E_wall'=2q qdot<b,Lr>, E_receiver'=-2q qdot<b,Lr>; each energy is nonnegative since L on odd sector is positive. Hence receiver energy never exceeds H0; no unbounded near-edge amplification in this autonomous model. This is not an assertion of irreversible relaxation.
+
+With external prescribed q=a cos kt, r_tt+Lr=-(q²)'' b=2a²k² b cos(2kt), precisely the mean source in P-Z23 for the standing-wave geometry. Initial r=r_dot=0. In eigenmode λ=w² the exact solution is r=(a²/2)b (2k)² [cos(2kt)-cos(wt)]/[w²-(2k)²], with resonant continuous limit. chi_dot=r_dot+2q qdot b. Prescribed oscillator wall energy remains H0, and external work into receiver equals integral of -2q qdot<b,Lr>, which need not be bounded by H0. For fixed time and finite mode model, scaling q=a Q, chi=a² C gives regular equations with feedback coefficient a²; smooth dependence proves prescribed leading receiver energy O(a⁴), with relative corrections O(a²) when leading coefficient is nonzero. The perturbation is not uniform in time. The smooth finite-pulse edge growth of P-Z24 and the budget give a necessary breakdown of undepleted forcing as predicted receiver energy approaches H0; no autonomous critical exponent or universal saturation time follows. A finite switched-on standing oscillation is not the previous smooth prescribed pulse.
+
+**Physical flux**: in the finite-difference normal coordinate on x>0 with odd Dirichlet boundary at x=0,Lbox, measure the signed outward energy across the bond X,X+dx and multiply by two for the other side. For physical samples u_j=chi(x_j), v_j=chi_dot(x_j), the free local quadratic energy density is e_j=(v_j²+V_j u_j²)/2+[(u_j-u_(j-1))²+(u_(j+1)-u_j)²]/(4 dx²), where V_j=V''(U(x_j)). Discrete chain rule gives outward bond current J=-(v_j+v_(j+1))(u_(j+1)-u_j)/(2dx). The exact exterior energy identity includes the source q² Lb (projected into retained modes): ΔE_ext=2 integral J dt+2dx integral sum_(j>X/dx) v_j q²(Lb)_j dt. This is different from continuum-sector energy in r; neither a finite-time exterior flux nor a spectral projection is infinite-time radiation. Both measured. Finite cutoff causes small nonlocal source tails, explicitly included in budget. Static boundaries at ±Lbox; no claim of infinite-line limit. Native wall mass is continuum value, not adjusted to the finite grid.
+
+**Executed local NumPy/SciPy numerical receipt, not CI or laboratory.** 18 autonomous native amplitude/detuning cases, 4 matched coupling-budget power/random controls, 8 time/grid/cutoff refinement runs (first script; each model 2 amplitudes, two resolutions per amplitude, plus base already counted), each native/control accompanied by exact prescribed response. Additional 12 paired free/prescribed flux runs and 2 independent finer flux runs (second script). Base Lbox=180, dx=.1, odd spectrum truncated at ω<=8, 455 retained modes per model. Fine Lbox=240, dx=.075, cutoff 10, dt=.0125 in flux test; base dt=.025. T=120, X=12. Time integrator symmetric fourth-order composition of exact linear flow and nonlinear momentum kicks. All assertions passed. Maximum normalized total-energy drift across first script <=1.78e-6; second script free runs <=1.03e-7. Independent integrated signed exchange vs receiver energy error <=8.76e-9 H0; integrated exterior current + local source vs exterior energy error <=2.42e-9 H0. These are numerical consistency checks, not error bounds for the full PDE.
+
+At k=1 (edge), entries are (autonomous continuum residual energy/H0, prescribed continuum residual energy/H0, autonomous integrated outward flux/H0, prescribed outward flux/H0):
+ SG a=.005: (.01083510,.01095096,.00107097,.00107502)
+ SG a=.025: (.21423902,.27377408,.02453404,.02687548)
+ SG a=.2: (.44487783,17.52154103,.22346354,1.72003075)
+ phi4 a=.005: (.0001232644,.0001232413,.00004094934,.00004093809)
+ phi4 a=.025: (.0030951721,.0030810331,.0010304509,.0010234522)
+ phi4 a=.2: (.20389114,.19718612,.08414819,.06550094)
+ Fine a=.2 autonomous (continuum, flux): SG (.44357259,.22287609); phi4 (.20407421,.08437268). At final time SG has no odd bound mode; phi4 a=.2 residual bound mode accounts for .09281353 H0. Source exterior contribution at a=.2 SG -.0001427034 H0; fine -.0000437163. Signed current can include inward motion; reported time integrals are net, not absolute flux. At a=.2, k=.95/1.05, continuum fractions SG .14228699/.88505130, phi4 .01434987/.40650219. The observed nonmonotonic SG edge depletion with amplitude is a finite-time observation, not a steady-state prediction. Controls at a=.2, k=1 multiply b_mode by (1+λ)^(-1/2) or seeded uniform [.5,1.5], then match b^T Lb; these are synthetic spectral-profile controls, not native local wall potentials. Their autonomous/prescribed residual continuum fractions: SG power .45943729/26.08036861, random .44540132/17.97585349; phi4 power .19709950/.17132111, random .17220910/.13874915. No prime statistics or critical-line selection.
+
+Reproduction of executed flux code (imports NumPy, SciPy; loop below retains same seed, mode construction, integrator, exact reference and checks):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.integrate import simpson
+
+def run(model,a,k=1.,dt=.025,L=180,dx=.1,cut=8,T=120,X=12,free=True,profile='native',rng=None):
+ n=round(L/dx)-1;g=dx*np.arange(1,n+1)
+ if model=='sg':
+  s=1/np.cosh(2*g);V=4-8*s*s;F=-8/np.pi*s*np.tanh(2*g);M=8/np.pi**2
+ else:
+  s=1/np.cosh(g)**2;V=4-6*s;F=-2*s*np.tanh(g);M=2/3
+ lam,U=eigh_tridiagonal(2/dx**2+V,np.full(n-1,-1/dx**2),select='v',select_range=(.01,cut**2))
+ b=np.sqrt(2*dx)*(U.T@(F/4))
+ if profile!='native':
+  bb=b*((1+lam)**(-.5) if profile=='power' else rng.uniform(.5,1.5,len(b)))
+  b=bb*np.sqrt((b@(lam*b))/(bb@(lam*bb)))
+ w=np.sqrt(lam);lb=lam*b;B=b@lb;rad=lam>=4
+ j=round(X/dx)-1;rows=U[j:j+2]/np.sqrt(2*dx);source=U@lb/np.sqrt(2*dx)
+ out=U[j+1:].T@source[j+1:]*np.sqrt(2*dx)
+ q=a;p=0.;x=a*a*b.copy();v=np.zeros_like(b);E0=M*k*k*a*a/2
+ def ext(x,v):
+  u=U@x/np.sqrt(2*dx);vt=U@v/np.sqrt(2*dx);du=np.diff(np.r_[0,u,0])/dx
+  return 2*dx*np.sum((vt**2/2+V*u*u/2+(du[:-1]**2+du[1:]**2)/4)[j+1:])
+ initial=ext(x,v);z=2**(1/3);h0=[1/(2-z),-z/(2-z),1/(2-z)]
+ N=round(T/dt);dt=T/N
+ rot=[(np.cos(w*h*dt),np.sin(w*h*dt),np.cos(k*h*dt),np.sin(k*h*dt),h*dt/2) for h in h0]
+ times=np.linspace(0,T,N+1);flux=[];work=[];exchange=[];err=0
+ def collect():
+  uv=rows@x;vv=rows@v
+  flux.append(-vv.sum()*(uv[1]-uv[0])/dx);work.append(q*q*(out@v))
+  r=x-q*q*b;exchange.append(-2*q*p*(lb@r))
+  return .5*(M*(p*p+k*k*q*q)+np.sum(v*v+lam*r*r))
+ collect()
+ for i in range(N):
+  if free:
+   for c,s,cq,sq,h in rot:
+    p+=h*2*q*(lb@x-q*q*B)/M;v+=h*q*q*lb
+    x,v=c*x+s/w*v,c*v-w*s*x;q,p=cq*q+sq/k*p,cq*p-k*sq*q
+    p+=h*2*q*(lb@x-q*q*B)/M;v+=h*q*q*lb
+  else:
+   t=times[i+1];O=2*k;A=a*a*b/2;S=np.sinc((w-O)*t/(2*np.pi))
+   r=A*O*O*t*np.sin((w+O)*t/2)*S/(w+O)
+   rd=A*O*O*(np.sin(w*t)+O*t*np.cos((w+O)*t/2)*S)/(w+O)
+   q=a*np.cos(k*t);p=-a*k*np.sin(k*t);x=r+q*q*b;v=rd+2*q*p*b
+  e=collect();err=max(err,abs(e/E0-1))
+ r=x-q*q*b;rr=.5*(v*v+lam*r*r);integ=lambda v:simpson(v,x=times)/E0
+ f=integ(flux);sw=integ(work);ex=integ(exchange);outside=(ext(x,v)-initial)/E0;res=rr.sum()/E0
+ return dict(rad=rr[rad].sum()/E0,wall=M*(p*p+k*k*q*q)/2/E0,flux=f,source_out=sw,outside=outside,flux_error=outside-f-sw,exchange=ex,exchange_error=res-ex,energy_error=err)
+
+for m in ['sg','phi4']:
+ for a in [.005,.025,.2]:
+  for free in [True,False]:
+   d=run(m,a,free=free);print(m,a,free,d)
+   assert abs(d['flux_error'])<2e-4 and abs(d['exchange_error'])<2e-4
+   if free:assert d['energy_error']<2e-6
+ d=run(m,.2,dt=.0125,L=240,dx=.075,cut=10);print('refine',m,d)
+ assert abs(d['flux_error'])<2e-4 and abs(d['exchange_error'])<2e-4
+# To reproduce first-script final-time native/control residual energies use run
+# with dt=.05, T=120, k=.95,1,1.05, a=.025,.075,.2;
+# use profile=power or random at k=1,a=.2 and rng=np.random.default_rng(20261202).
+# For paired random comparisons reset generator to same state before prescribed run.
+~~~
+The combined reproduction adds optional control profile to the executed flux code; those controls were executed in the first script without spatial reconstruction, not asserted as separately flux-tested. No fitted parameters.
+
+Physical discriminator: prepare opposite wall modes at measured k, release drive, measure wall amplitude/velocity and mean normal field at a pair of probes, integrate signed flux and compare to externally maintained drive with independent work measurement. Scan gap and amplitude, reduce amplitude for weak-source agreement. Need calibrate actual nonlinear wall Hamiltonian, 2k channel, bound shape mode, finite-packet tangential leakage, finite length, and measure energy not simply local displacement. The finite reduced model decisively excludes unbounded passive edge response for this prepared energy budget, but this is a consequence of its explicit positive Hamiltonian, not a novel general physical law. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact reduced energy identity and measured finite model results. P1 OPEN. Manager audit requested; no user notification, no old files/gates/workflows/schedules changed.
+
+RESUME HERE: retire this reduced wall edge family as a universal arithmetic selector; only pursue a full nonlinear PDE if manager identifies a new discriminator not already implied by positive energy and material-dependent overlap. Next distinct candidate after coordination: independent physical mechanism for native frequency degeneracy with local reciprocal energy exchange, not another threshold scan or echo reformulation.
