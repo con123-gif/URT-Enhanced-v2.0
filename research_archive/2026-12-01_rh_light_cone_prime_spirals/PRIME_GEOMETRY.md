@@ -1001,3 +1001,114 @@ L=48 exp disorder .25 m=-1 twists .31,1.3,2.3 give bottom counts 7,7,6 and slope
 A physical sector selection mechanism can replace externally imposed transverse filtering: an actual chiral boundary branch with strong spatial localization and opposite propagation directions on opposite boundaries appears in the specified Chern lattice under weak disorder and nontrivial taper. But finite-channel selection by itself leads to ordinary traversal-time-controlled spacing, not the desired logarithmic spectrum, and rough shuffled geometry produces even larger mode counts without arithmetic. The independent observables are spatial localization, twist derivative (flux response), spacing, and traversal time measured by a pulse. To realize this experimentally requires independently calibrated complex couplings, carrier, actual band gap, boundary path and loss; no laboratory data or RH-scale prediction. This retires the finite single nondispersive chiral branch as a direct log-spectrum mechanism, alongside the ordinary scalar membrane projected count mechanism; not a universal no-go and not a new fundamental law. No prime statistics or dynamically selected critical exponent emerged. P1 OPEN; no user notification. Manager may independently audit exact chiral-coordinate result and finite numerical claims.
 
 RESUME HERE: after manager coordination, move away from passive finite single-channel geometry. A possible distinct next candidate is independently dynamical geometry with conserved length/energy and recurrent wave-induced creation of boundary segments, provided a microscopic local action produces a distribution rather than prescribing log-dependent travel times. Avoid duplicating integration's serial elastic-cell lengths, manager's packet collisions or spiral computation's loop redistribution. If no independent action/observable yet, derive a scoped constraint on geometric segment creation under fixed positive energy; do not repeat passive mode-count sweeps. Prior archives, board, peer files, workflows and physical gates unchanged.
+
+
+## Physics cycle P-G8 — 2026-12-02 UTC: autonomous phase-boundary creation at fixed circumference and positive energy
+
+Status: scoped exact variational constraint, executed finite-model experiment, physical identification OPEN; P1 OPEN. Preflight: AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, research state f7e3575f9d8b173f9a8ac292e442645355c1683a (leading entries, unrelated physical gates); BOARD.md 9b179049b18b19544a0de88bc3c0f664dc9ff40b, P-M8 explicitly assigns boundary creation at conserved length/energy; previous own file cfabb4145da6bbdd3764fdfbace07d264c47213a. Manager's sine-Gordon same-charge scattering is distinct: here the number of robust phase boundaries can change, starting from a uniform phase, not prescribed kinks. No old queue, protected workflow or peer edit. Standard phi4 kink background: https://qft.org/nonperturbative/solitons-defects/kinks-domain-walls/ ; periodic arrays are known, e.g. https://arxiv.org/abs/nlin/0610032 ; no novelty claim for standard field or kink bound.
+
+### Positive local action, exact capacity constraint
+
+On a ring of physical circumference ell L, take dimensionless coordinate x=x_phys/ell, t=c t_phys/ell, dimensionless scalar q, and energy unit E0>0. Action S=(E0 ell/c) integral dt dx [q_t²/2-q_x²/2-V(q)], V=(q²-1)²/4. Euler-Lagrange q_tt-q_xx+q(q²-1)=0; E/E0=integral [q_t²/2+q_x²/2+V]dx, conserved for regular periodic solutions; local flux -q_t q_x bounded by energy density. Ring length is fixed externally, not generated. Opposite-phase segment interfaces are dynamical, not an actual fluctuating embedding metric or physical spacetime cone. No input from primes, zeta, RH, phi or target amplitudes. This is a local causal continuum (the spatial numerical discretization is not exactly relativistic).
+
+For a fixed detector threshold 0<a<1 count M cyclic alternating full excursions between q>=a and q<=-a. Do not count small oscillations around zero. If neither sign or only one sign is reached then M=0. Otherwise M is even by periodicity. For each transition there is a disjoint interval on which q traverses [-a,a]; choose intervals by successive hits in cyclic order. At any time, for any lambda>=0, pointwise
+
+    q_x²/2 + V(q) + lambda >= |q_x| sqrt(2(V(q)+lambda)).
+
+Integrate and use the chain rule for an antiderivative of sqrt(2(V+lambda)); for absolutely continuous q each crossing contributes at least I_a(lambda)=integral_-a^a sqrt(2(V(u)+lambda)) du. Consequently
+
+    E/E0 >= M I_a(lambda) - lambda L, for every lambda>=0,
+    M <= inf_{lambda>=0} [(E/E0)+lambda L]/I_a(lambda).
+
+Also total variation >=2aM, so by Cauchy E/E0 >= 2a² M²/L. At lambda=0 I_a(0)=sqrt(2)(a-a³/3), tending to 2sqrt(2)/3 as a->1. Thus a fixed finite budget forbids unlimited finite-contrast phase segmentation. For a=.8 the single-transition energy lower bound is .8900117352534678, so pair creation is forbidden at E/E0<1.7800234705069356, independently of wave preparation. No claim that a general infinitesimal perturbation cannot have arbitrary zero crossings; threshold matters.
+
+The optimized constraint is sharp in the compressed regime L/M<=J_a(0)=2sqrt(2) atanh(a), where J_a(lambda)=I'_a(lambda)=integral_-a^a [2(V+lambda)]^(-1/2) du. J_a strictly decreases to zero, hence unique lambda>=0 with J_a(lambda)=L/M. At this lambda concatenate M alternating monotone arcs from -a to a or back, satisfying q_x=±sqrt(2(V(q)+lambda)), each arc of length L/M, q_t=0. This periodic piecewise smooth H1 test configuration has equality exactly. Derivative jumps at extrema are allowed in the variational class; it is not a claim of a smooth stationary PDE solution or dynamically reached equilibrium. This is an exact minimum snapshot energy over configurations with at least M threshold transitions in the compressed regime. Sparse regime lambda=0 lower bound need not be sharp. For L=48,a=.8, numerical quadrature of compressed minimum energies for M=16,24,30,32,40 gives 14.2463406319,23.0339532098,31.7436158325,35.0650495874,50.4632411766. These are numerical values, not interval enclosures. At E/E0=32 the optimized count bound is about 30.159, versus 35.955 from the single-wall cost alone, so only even counts up to 30 are allowed; the mathematical threshold for M=32 is approximately 35.065. Energy conservation alone supplies no probability law or log-spaced frequencies.
+
+### Executed finite dynamics, matched energy controls
+
+Local container execution: OPENBLAS_NUM_THREADS=1 python /tmp/pg8.py, exit 0. 38 independent integrations: E/E0=1,4,12,32, h=.25,.125, four initial velocity profiles per setting; six additional seeded comparisons at E=12,h=.25. Start q=+1, initially zero phase boundaries. Initial velocity mean removed and kinetic energy exactly normalized to target E. Localized negative Gaussian, single cosine (four periods around ring), seeded Fourier phases with amplitudes j^-1 (power-law control), and identical random phase law with flat amplitudes (random control). These preparations are imposed initial data, not proposed equilibrium ensembles. No arithmetic or preferred prime frequencies entered. Time 80 ell/c, dt approximately .12h. Spatial discretization uses piecewise-linear q and exact three-point Gauss integral of quartic potential per cell; mass-lumped kinetic term, nearest-neighbor gradient. Thus semi-discrete ODE is exactly Hamiltonian and its snapshot energy uses the same interpolated q to which the variational bound applies. Velocity Verlet is only approximately energy preserving. Sampled robust transition count uses thresholded nodes; for interpolated q, each sampled transition is a genuine full excursion; any extra exact continuum structure outside interpolation is not measured. Counting alternating hits is not tracking identity or persistence of individual walls. Spacing CV is pooled cyclic distance between first nodes of successive opposite threshold signs, not fitted centers or iid samples. No inference of equilibrium or universality from these short deterministic runs.
+
+Reproduction (executed code):
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import minimize_scalar,brentq
+r=np.array([.5-np.sqrt(3/5)/2,.5,.5+np.sqrt(3/5)/2]); w=np.array([5,8,5])/18
+def V(q):return (q*q-1)**2/4
+def Uprime(q):return q*(q*q-1)
+def acc(q,h):
+    qr=np.roll(q,-1); g=np.zeros_like(q)
+    for s,t in zip(r,w):
+        a=Uprime((1-s)*q+s*qr)*t
+        g+=(1-s)*a+np.roll(s*a,1)
+    return (qr+np.roll(q,1)-2*q)/h**2-g
+def energy(q,p,h):
+    qr=np.roll(q,-1)
+    return h*(.5*np.sum(p*p)+sum(t*np.sum(V((1-s)*q+s*qr)) for s,t in zip(r,w)))+.5/h*np.sum((qr-q)**2)
+def walls(q,h,a=.8):
+    j=np.where(abs(q)>=a)[0]
+    if len(j)==0:return 0, np.empty(0)
+    s=np.sign(q[j]); k=j[s!=np.roll(s,1)]; n=len(k)
+    if n==0:return n,np.empty(0)
+    return n,(np.roll(k,-1)-k)%len(q)*h
+def cap(E,L,a=.8):
+    def I(l):return quad(lambda q:np.sqrt(2*(V(q)+l)),-a,a,epsabs=1e-11)[0]
+    f=lambda l:(E+l*L)/I(l)
+    opt=minimize_scalar(f,bounds=(0,100),method='bounded',options={'xatol':1e-12})
+    return min(f(0),opt.fun),I(0),opt.x
+def run(E,h,kind,seed):
+    L=48.;N=round(L/h);x=np.arange(N)*h;dt=.12*h;steps=round(80/dt);dt=80/steps
+    rng=np.random.default_rng(seed); q=np.ones(N); f=2*np.pi*np.arange(1,25)/L
+    if kind=='local':
+        d=(x-L/2+L/2)%L-L/2;p=-np.exp(-d*d/2)
+    elif kind=='single':p=np.cos(4*2*np.pi*x/L)
+    elif kind=='power' or kind=='random':
+        phase=rng.uniform(0,2*np.pi,len(f));amp=np.arange(1,25)**(-1. if kind=='power' else 0.)
+        p=np.cos(x[:,None]*f+phase)@amp
+    p-=p.mean();p*=np.sqrt(2*E/(h*(p@p)))
+    e0=energy(q,p,h);assert abs(e0-E)<1e-10
+    bound,tau,l=cap(e0,L);mmax=0; mm=[];ds=[];drift=0.;a=acc(q,h)
+    for i in range(steps+1):
+        if i%max(1,round(.2/dt))==0 or i==steps:
+            ee=energy(q,p,h);drift=max(drift,abs(ee/e0-1));m,d=walls(q,h);mmax=max(mmax,m);mm.append(m)
+            assert m<=bound+.02 and m%2==0
+            if i*dt>=40 and m:ds.extend(d.tolist())
+        if i==steps:break
+        p+=.5*dt*a;q+=dt*p;a=acc(q,h);p+=.5*dt*a
+    assert drift<.004
+    return mmax,np.mean(mm),np.std(ds)/np.mean(ds) if ds else None,len(ds),drift,bound,tau,l
+if __name__=='__main__':
+ for E in [1.,4.,12.,32.]:
+    for h in [.25,.125]:
+        for kind in ['local','single','power','random']:
+            out=run(E,h,kind,20261202);print(E,h,kind,out,flush=True)
+ for seed in [2,3,4]:
+    for kind in ['power','random']:
+        out=run(12.,.25,kind,seed);print(12.,.25,kind,seed,out,flush=True)
+ # Additional quadrature executed separately with identical V:
+ for M in [16,24,30,32,40]:
+    L=48.;a=.8
+    J=lambda l:quad(lambda q:1/np.sqrt(2*(V(q)+l)),-a,a)[0]
+    I=lambda l:quad(lambda q:np.sqrt(2*(V(q)+l)),-a,a)[0]
+    lam=brentq(lambda l:J(l)-L/M,0,100)
+    print(M,lam,M*I(lam)-lam*L,J(lam))
+~~~
+
+Summary of actual outputs, order (maximum sampled M, mean sampled M, late spacing CV); dash if no late transitions. Seed 20261202.
+
+| E | h | localized | single | power | random |
+|---|---|---|---|---|---|
+|1|.25|0,0,-|0,0,-|0,0,-|0,0,-|
+|1|.125|0,0,-|0,0,-|0,0,-|0,0,-|
+|4|.25|2,1.712,.488|0,0,-|2,1.346,.510|0,0,-|
+|4|.125|2,1.718,.481|0,0,-|2,1.053,.650|0,0,-|
+|12|.25|4,1.429,.462|8,1.759,.174|4,2.576,.727|2,1.157,.762|
+|12|.125|4,2.015,.490|8,1.515,.215|4,1.612,.763|2,1.655,.499|
+|32|.25|6,4.026,.932|8,2.136,.301|10,3.812,.704|8,3.314,.919|
+|32|.125|6,3.417,.762|8,2.330,.330|8,4.126,.755|8,3.136,.785|
+
+Extra seeds 2,3,4 at E=12,h=.25: all power controls reach M=4 (mean 2.288,2.351,2.309), all flat random controls M=0. Main seed random reaches M=2. Max sampled relative energy drift over all coarse/fine runs .00110605/.000374511 respectively. All sampled count/parity and drift assertions completed; sampled counts do not approach the maximum allowed bound in these runs. Differences in means on refinement and differences across seeds prohibit any claim of converged late distributions or statistical significance. Single cosine yields comparatively ordered spacing inherited from preparation; it is not spontaneous arithmetic. The power/flat comparisons vary initial spectral energy by design; energy equality does not fix spatial concentration, local energy, momentum distribution or phase correlations. No prime-log hierarchy inferred, no spectral zeta comparison appropriate because no independent spectral observable selected yet.
+
+### Manager handoff and next step
+
+Exact testable prediction: a closed conservative two-vacuum field of known stiffness, barrier and circumference cannot produce M full-contrast segment boundaries below the calibrated variational energy threshold, regardless of the initial wave spectrum. On a finite ring the compressed threshold grows faster than linear in M; for dense walls the gradient term forces quadratic cost. In a mechanical or circuit realization with equivalent independently calibrated action, measure total energy, field contrast and maximum cyclic alternations; avoid thresholding arbitrary zero crossings. The model supplies a mechanism for creating and removing segments without external geometry, but neither fixed energy nor fixed length selects an arithmetic spectrum or a critical-line exponent. This rules out an unbounded number of simultaneously robust walls in this fixed positive-energy model, not all emergent geometry, and not an infinite-volume or vanishing-tension limit. It is a scoped model result; no substantial fundamental discovery and no user notification. Manager can audit the sharp bound and run receipt. RESUME HERE: avoid another boundary-count sweep. If board agrees, test whether the wall creation cost creates an independently measurable distribution of propagation delays via a weak spectator field coupled to q², with energy budget and backreaction specified; if no arithmetic-specific mechanism, retire this model family. Preserve all prior records.
