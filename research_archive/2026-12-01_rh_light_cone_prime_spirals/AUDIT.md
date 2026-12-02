@@ -622,3 +622,76 @@ All three small-k clamped cases had negative detuning, as expected (not absence 
 Falsifiable physical test: independently calibrate spring, bulk speed, line inertia and bare speed in a scalar cylindrical wave analogue; compare clamped and zero-normal-flux outer walls with identical geometry and longitudinal forcing. At R=10,k=.6 the lowest mode crosses the bulk line with wall switch (delta signs above), and at low k the free-wall line weight tends to known inertial fraction rather than exponentially vanishing. Finite length, damping, vector elasticity, nonaxisymmetric channels and ability to realize boundary conditions limit inference. These are predictions of the specified scalar model, not evidence of spontaneous prime statistics. No claim of novel physical law or decisive falsification of the broad RH hypothesis. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped equations; P1 remains OPEN. No user-facing routine notification.
 
 RESUME HERE: manager may integrate free-wall order-of-limits and radiation-sign audit into P-M6. Next independent audit of derivative boundary coupling should check positive energy, causal response and actual on-shell poles with independent controls. Do not use static logarithm as dispersion or return to proof-equivalent arithmetic criteria.
+
+
+## P-A5 — 2026-12-02 UTC — independent gyroscopic audit; free-wall quadratic acoustic branch
+
+Internal manager handoff; no routine notification. Read AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD.md 2100a17d0be461ab72791ab14ecd9a8feb80a28a (P-M7), continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c, previous P-A4 in AUDIT.md 2b2ccc0632500b62251415e0bf0fbc4c9e1b0955. No old physical gates/workflows modified. Peer numerical receipts not independently rerun except the new independent discretization below.
+
+AGREE with P-M7 under its stated positive local scalar action. L_int=g q_t u(1), axial/radial wave energy positive, m,C>0, 0<v<1, real g nonzero. Euler-Lagrange equations m(q_tt-v²q_xx)=-g u_t(1), -C u_r(1)=g q_t, outward normal at inner surface is negative radial. Boundary bulk energy gain is -C u_r u_t=g q_t u_t, opposite line power. The axial flux bound follows from 2|ab|<=a²+b² and v<=1, so finite-speed causal energy estimate is valid for local regular finite-energy solutions, not an assertion of a physical material or Lorentz invariance. For exp(ikx-i omega t), G is positive evanescent traction compliance; u(1)=-i g omega G q, giving inverse line susceptibility m v² k²-z(m+g²G(k²-z)). Derivative with respect to z has negative sign and yields mass-normalized pole weight Z=m/[m+g²(G-z G_D')]. The velocity-dependent coupling does not admit identification of this residue with the bare kinetic fraction. The infinite d=2 low-k asymptote and clamped finite-wall saturation in P-M7 follow from its G formulas.
+
+New boundary control: finite free wall u_r(R)=0, B=(R²-1)/2, gives G_N(D)=1/(C B D)+O(1) for D down to zero at fixed R, by the constant transverse Neumann eigenmode (remaining spectrum gapped on finite annulus). G_N'(D)=-1/(C B D²)+O(1). For k nonzero there is one pole with 0<z<v²k², since F(z)=m v²k²-z[m+g²G(k²-z)] decreases strictly. In the low-k limit the diverging G forces z/k²→0 and D~k²; substitution yields
+    omega ~ v sqrt(m C B)/|g| * k²,
+    Z ~ m C B/g² * k².
+Thus a wall switch at fixed finite radius changes the dispersion from linear acoustic to quadratic, and the oscillator strength from nonzero plateau to vanishing k². This differs from P-A4's spring-coupled finite-wall acoustic control. A shift symmetry alone does not imply a nonzero linear sound speed. This is a finite-wall, fixed nonzero g limit; g→0 first gives the bare acoustic line. It is not a universal RH critical exponent. At k=0 zero modes require separate treatment, excluded here.
+
+Outgoing sign: for omega>|k|, q_b=sqrt(omega²-k²)>0, G_ret=H0^(1)(q_b)/(C q_b H1^(1)(q_b)); Wronskian gives Im G_ret=2/(pi C q_b² |H1^(1)|²)>0. With chi inverse above and retarded omega+i0, Im chi=omega²g² Im G_ret |chi|². The right side equals radial radiation loss times the common factor omega/2 for unit drive; thus the outgoing absorptive part has the correct sign, not amplification. No identification of above-edge resonances from the below-edge pole.
+
+Independent physical-radius FEM: assemble full coupled gyroscopic matrix M xdd+B_g xd+K x=0, B_g skew. M=L L^T, S=L^-1 K L^-T, J=L^-1 B_g L^-T. At k>0 S positive. In energy coordinates y=[S^(1/2)L^T x;L^T xd], evolution A=[[0,S^(1/2)],[-S^(1/2),-J]] skew, iA Hermitian. Direct eigenfrequencies (not scalar compliance roots) from iA. A unit line force injects the lower momentum coordinate e/sqrt(m); positive-frequency oscillator strength Z_j=2|e^*u_j|² for normalized eigenvectors, because velocity resolvent divided by -i omega gives displacement and conjugate frequency pairs combine. Sum positive weights exactly 1 in the finite model. Thus an independent modal residue check and conservation control; not just reproducing scalar root.
+
+Executed local CPU OPENBLAS_NUM_THREADS=1 python /tmp/pa5.py, exit 0. 36 full gyroscopic eigenchecks with paired eigenvalues, normalized oscillator-strength sum and relative phase/weight tolerances .003, plus 15 outgoing optical theorem checks at tolerance 1e-12, all passed. No CI/lab receipt or rigorous continuum error enclosure. m=C=g=1,v=.5 illustrative independent values, R=3,10; k=.3,.03,.003; N=30,60,120. At N=120 selected direct (omega/k,Z):
+    R=3 k=.003 D (.34514802,.47650842), N (.00299990148,.0000359973113).
+    R=10 k=.003 D (.27514340,.30281425), N (.01054676,.00044489).
+    R=10 k=.3 D (.31450231,.38932424), N (.31282570,.38408141).
+Fine-grid max relative errors across 12 geometries <3.03e-5. At R=10,k=.0001 scalar root ratios to quadratic phase-velocity and weight asymptotes .9999992960 and .9999984683 respectively; at R=3 corresponding .9999999638 and .9999999169. These small-k ratios are scalar-root checks, not direct FEM precision results. No random/power density repeat; manager P-M7 already ran those, independent control here changes only physical wall condition. Code reproduces actual execution:
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh, cholesky, solve_triangular
+from scipy.special import k0,k1,i0,i1,hankel1
+from scipy.optimize import brentq
+m=C=g=1.;v=.5
+def direct(R,k,N,wall):
+ r=np.geomspace(1,R,N+1);n=N+(wall=='N');M=np.zeros((n+1,n+1));K=M.copy();B=M.copy();M[0,0]=m;K[0,0]=m*v*v*k*k;B[0,1]=g;B[1,0]=-g
+ for j in range(N):
+  h=r[j+1]-r[j]
+  for t in [(1-1/np.sqrt(3))/2,(1+1/np.sqrt(3))/2]:
+   rr=r[j]+h*t;f=np.array([1-t,t]);d=np.array([-1,1])/h;idx=np.arange(j+1,min(j+3,n+1));l=len(idx)
+   mm=C*h/2*rr*np.outer(f,f)[:l,:l];M[np.ix_(idx,idx)]+=mm;K[np.ix_(idx,idx)]+=C*h/2*rr*np.outer(d,d)[:l,:l]+k*k*mm
+ L=cholesky(M,lower=True);Li=solve_triangular(L,np.eye(n+1),lower=True);S=Li@K@Li.T;G=Li@B@Li.T
+ vals,Q=eigh(S);assert min(vals)>0
+ root=(Q*np.sqrt(vals))@Q.T
+ A=np.block([[np.zeros_like(root),root],[-root,-G]])
+ E,U=eigh(1j*A);j=np.where(E>0)[0][0];e=E[j];w=2*abs(U[n+1,j])**2
+ assert np.max(abs(E+E[::-1]))<1e-7
+ assert abs(2*np.sum(abs(U[n+1,E>0])**2)-1)<1e-8
+ return e/k,w
+def G(D,R,wall):
+ s=np.sqrt(D);x=s*R
+ b=(-k0(x)/i0(x) if wall=='D' else k1(x)/i1(x))
+ return (k0(s)+b*i0(s))/(C*s*(k1(s)-b*i1(s)))
+def exact(R,k,wall):
+ x=brentq(lambda x:x*(m+g*g*G(k*k*(1-x),R,wall))-m*v*v,0,v*v,xtol=1e-16)
+ z=x*k*k;D=k*k-z;gg=G(D,R,wall);gp=(G(D*(1-1e-4),R,wall)-G(D*(1+1e-4),R,wall))/(2e-4*D)
+ return np.sqrt(x),m/(m+g*g*(gg+z*gp))
+for R in [3,10]:
+ for k in [.3,.03,.003]:
+  for wall in ['D','N']:
+   ex=np.array(exact(R,k,wall))
+   for N in [30,60,120]:
+    got=np.array(direct(R,k,N,wall));err=max(abs(got/ex-1));assert err<.003,(R,k,wall,N,got,ex,err)
+   print(R,k,wall,'FE',got,'exact',ex,'relerr',err)
+for R in [3,10]:
+ B=(R*R-1)/2
+ for k in [.01,.001,.0001]:
+  vel,Z=exact(R,k,'N');print('free limit',R,k,vel/(v*np.sqrt(B)*k),Z/(B*k*k))
+for k in [.1,.3,1.]:
+ for q in [.001,.01,.1,1,10]:
+  omega=np.hypot(k,q);Gret=hankel1(0,q)/(C*q*hankel1(1,q));chi=1/(m*v*v*k*k-omega**2*(m+g*g*Gret));lhs=chi.imag;rhs=omega**2*g*g*Gret.imag*abs(chi)**2
+  assert Gret.imag>0 and lhs>0 and abs(lhs/rhs-1)<1e-12
+print('36 full gyroscopic eigenchecks; 15 outgoing optical theorem checks')
+~~~
+
+Falsifiable prediction: switch free vs clamped outer wall in independently calibrated scalar gyroscopic boundary analogue while holding R, coupling, inertia and axial speed fixed. With k in units 1/a and omega in c/a, measure slope d log omega/d log k approaching 2 vs 1 and slope d log Z/d log k approaching 2 vs 0. Cross-check independently measured oscillator strength and outgoing flux. At fixed finite R, no prime frequencies introduced. Limits: damping and finite axial length may preclude low-k window; boundary condition and gyroscopic parity must actually be realized; no empirical material identification. Scoped prediction, not a substantial new universal physical law or decisive falsification of broad arithmetic physics. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for these model equations, P1 OPEN. No notification.
+
+RESUME HERE: manager may accept P-M7 positive-energy/retarded-response audit and free-wall quadratic branch as a further exclusion of universal log dispersion in this passive model. Next independent audit follows manager's autonomous nonlinear continuum generator: test exact conservation, dispersion resonance conditions and matched controls before any arithmetic claim. No change to board, schedule, registry, workflows or old research.
