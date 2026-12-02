@@ -4678,3 +4678,103 @@ Falsifiable physical prediction: in weak conversion, with independently calibrat
 Small C16 audit correction: simultaneous total dark energy is <=E by positivity, but sum of individual time maxima at different times need not be <=E. The derived inverse-square sum bound holds for both; the additional trivial E bound only for simultaneous energy. No change to C16 inverse-square result or executed values.
 
 RESUME HERE / manager handoff: exact local product closure does arise from independent physical gauge-charge composition; however additive angular momentum and constant/linear bare energies plus s-independent collective conversion defeat a logarithmic-spectrum interpretation in this model. C19 is distinct from C18 recoil and C17 radius suppression. Retire this as a direct arithmetic generator absent a different independently specified physical mechanism; no repetitive width sweeps. P1 OPEN, independent audit pending, no routine notification. No schedule or protected workflow changes.
+
+
+## C20 — 2026-12-02 UTC — reciprocal charge conversion into a dispersive two-particle continuum
+
+Preflight: AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, manager P-M13 BOARD 8d91a45e, previous C19 CERTIFICATION 4aa63fdc, P-I14 OBLIGATIONS 2d0e52b5. Follow assigned independent gauge-charge exchange with actual dispersive transition energies. C19 exact local product in LLL had flat/linear energy and constant collective coupling; C18 angular recoil excluded multiplicative bare resonance; C16–C17 branch/radius suppression preserved. This is a new physical model, not another sweep of those architectures or generic three-wave rotor. Complete historical transcripts not retrieved. Dedicated physics project, no Cathedral gate/workflow edits. P1 OPEN.
+
+Hypothesis: a charge-conserving two-species local conversion into dispersive relative motion could generate a logarithmic energy dependence autonomously. Use distinguishable atoms A,B and molecule C on a periodic d-dimensional rectangular lattice with spacing ell and N=L^d sites. Nearest-neighbor atomic hopping t_Ai,t_Bi>0 (energy units); local conversion g sum_R (C_R^dag A_R B_R + h.c.), g real, units energy. Molecule may have its own hopping; restrict to total crystal momentum zero so its bare energy relative to pair threshold is one independently specified detuning nu>0. Two exact conserved numbers N_A+N_C=N_B+N_C=1. Gauge charges may add q_C=q_A+q_B; no external gauge field needed. Subtract atomic threshold, set J_i=t_Ai+t_Bi. Pair dispersion epsilon(k)=2 sum_i J_i(1-cos(k_i ell)), molecule energy nu; local matrix element g/sqrt(N) for each pair (k,-k) from normalized Fourier transform. Finite sector Hamiltonian is Hermitian, bounded below by -|g| (and can be shifted by constant to be positive), energy and norm conserved; no imposed arithmetic. Set J=1 energy unit, time hbar/J, dimensionless k_i ell. No physical relation between g and J assumed.
+
+Exact below-band molecular-pair bound energy -B: eliminating all pair amplitudes yields B+nu=g^2 I_d(B), I_d(B)=average_k 1/(B+epsilon(k)). Molecular spectral residue Z=1/[1+g^2 average_k (B+epsilon(k))^(-2)]. These are actual energy and molecular transition weight from bare molecule, not rank-unfolded labels. Strict monotonicity ensures at most one below-band pole, existence iff g² I_d(0)>nu (in infinite lattice); finite lattice has the k=0 pair and always has a below-band pole for any g!=0. This does not classify above-band poles or all eigenstates.
+
+In infinite 1D, I_1(B)=1/sqrt(B(B+4J)). In 2D let D=(B+4J_x)(B+4J_y), m=16J_x J_y/D. Integrating one angle via integral (a-b cos y)^(-1) and the other with tangent half-angle gives I_2(B)=2 K(m)/(pi sqrt(D)), K uses parameter m not modulus. K(m)~log(4/sqrt(1-m)) gives I_2(B)=[1/(4pi sqrt(J_x J_y))] log[64J_x J_y/((J_x+J_y)B)]+o(1) as B->0. Therefore at fixed nu,J_i>0 as g->0,
+ B ~ [64 J_x J_y/(J_x+J_y)] exp[-4pi sqrt(J_x J_y) nu/g²],
+ Z ~ 4pi sqrt(J_x J_y) B/g².
+In 1D B~g^4/(4J nu²), Z~2B/nu. In 3D I_3(0)<infinity since integral near k=0 behaves as integral r² dr/r²; a nonzero critical coupling squared nu/I_3(0) is necessary for a strictly below-band pole. Thus genuine logarithmic threshold dependence in 2D arises from ordinary quadratic dispersion and phase-space measure, not arithmetic. No infinite ladder, universal critical-line exponent, or zeta spectrum follows. These are standard lattice two-body threshold mechanisms independently derived here, not claimed original physics.
+
+Exact finite-size diagnostic: zero momentum gives I_{d,L}(B)>=1/(L^d B), hence B(B+nu)>=g²/L^d. At fixed finite L and g->0, B~g²/(nu L^d) because other momenta have strictly positive gap. The limits of weak coupling and infinite size are nonuniform: a finite grid can overstate exponentially shallow 2D binding by orders of magnitude. Z can also be misleading; require convergence of both energy and spectral weight, rather than count an apparent isolated line. No continuum approximation used for finite dispersion.
+
+Executed local container OPENBLAS_NUM_THREADS=1 python /tmp/c20.py, final exit 0. 10 1D/2D continuum roots; six 3D coupling tests, nine anisotropy configurations (six seeded), 28 finite-grid roots L=16..1024, 12 synthetic power-law DOS tests, nine full finite Hermitian diagonalizations and 101 time samples per case, 15 independent angular quadratures. First run power DOS numerical endpoint integration warned; replaced that control by exact elementary integrals and reran all cases successfully. Maximum relative independent elliptic-integral comparison discrepancy 2.22e-16; max dynamic norm error 1.61e-14, energy error 1.71e-14; pole and residue assertion abs errors <1e-12 against full diagonalization. Numerical checks not interval bounds. Random control finite band energies uniform on [0,8] with one zero retained; shuffled dispersion exactly isospectral and same coupling weights, intentionally nonlocal synthetic control. Generic power-law threshold densities normalized on [0,1], synthetic controls with different bandwidth from lattice, only qualitative threshold class comparison. Seed 20261202.
+
+Representative results nu=J=1 (g² : 1D B, 2D B, 2D Z):
+ .5 : .05535011533, 3.891698104e-10, 9.780904033e-9
+ .75 : .1108800446, 1.692241455e-6, 2.835288532e-5
+ 1 : .1738689288, .0001114208618, .001397992679
+ 1.5 : .3062292004, .006901115515, .05436980846
+ 2 : .4367498280, .04396990646, .2123286189
+3D critical g²=3.956776023; at 0.9 times threshold no below-band pole, at 1.1 times threshold B=.03430798503. Nine anisotropy controls J_x J_y=1, g²=.75 agree with their predicted weak-coupling B asymptote ratio between .9999683 and .9999835. Generic DOS density proportional to epsilon^alpha has log divergence for alpha=0, power divergence for alpha<0, finite threshold for alpha>0; confirms nonspecific mechanism.
+
+At g²=.5, L=16 finite B=.002573477264, a factor 6.61 million larger than infinite; L=1024 still 1.118688201e-6, factor 2874.55. At g²=.75, L=1024 B=4.789754288e-6 vs continuum 1.692241455e-6 (2.83042 times), even though Z=2.96638e-5 vs continuum 2.83529e-5. At g²=1, L=1024 B relative error 6.1453e-5; at g²=1.5, L=128 relative error 6.9777e-5. Thus the finite-size artifact can persist even when one spectral weight appears converged. Dense L=15 physical B=.005136858161, Z=.007813154772; shuffled same to rounding; random B=.005915341073, Z=.01024084285. No prime or zeta input, no arithmetic-specific outcome.
+
+Reproduction (executed final Python):
+~~~python
+import numpy as np
+from scipy.special import ellipkm1
+from scipy.optimize import brentq
+from scipy.integrate import quad
+from scipy.linalg import eigh
+rng=np.random.default_rng(20261202)
+def I2(B,x=1.,y=1.):
+    D=(B+4*x)*(B+4*y)
+    return 2/np.pi/np.sqrt(D)*ellipkm1(B*(B+4*(x+y))/D)
+def I1(B,J=1.):return 1/np.sqrt(B*(B+4*J))
+def I3(B):return quad(lambda k:I2(B+4*np.sin(k/2)**2),0,np.pi,epsabs=2e-10,limit=250)[0]/np.pi
+def bind(f,g2,nu=1):
+    return brentq(lambda u:np.exp(u)+nu-g2*f(np.exp(u)),-80,5,xtol=2e-13)
+def residue(f,B,g2):
+    h=1e-4
+    deriv=(f(B*np.exp(h))-f(B*np.exp(-h)))/(2*h*B)
+    return 1/(1-g2*deriv)
+def finite(B,L,x=1.,y=1.):
+    e=4*np.sin(np.pi*np.arange(L)/L)**2
+    return np.mean(1/(B+x*e[:,None]+y*e[None,:]))
+for d,f in [(1,I1),(2,I2)]:
+ for g2 in [.5,.75,1.,1.5,2.]:
+    B=np.exp(bind(f,g2));Z=residue(f,B,g2)
+    print('continuum',d,g2,B,Z,'asym ratio',B/(32*np.exp(-4*np.pi/g2)) if d==2 else 0)
+crit=1/I3(0);print('3D critical g2',crit)
+for g2 in [.5,1.,2.,.9*crit,1.1*crit,2*crit]:
+ if g2>crit:
+    B=np.exp(bind(I3,g2));print('3D',g2,B,residue(I3,B,g2))
+ else:print('3D',g2,'no below-band root')
+for x,y in [(1,1),(.5,2),(.25,4),*[(np.exp(v),np.exp(-v)) for v in rng.uniform(-1.4,1.4,6)]]:
+ B=np.exp(bind(lambda b:I2(b,x,y),.75));A=64*x*y/(x+y)*np.exp(-4*np.pi*np.sqrt(x*y)/.75)
+ print('anisotropy',x,y,B,B/A)
+for g2 in [.5,.75,1.,1.5]:
+ B=np.exp(bind(I2,g2));print('finite baseline',g2,B)
+ for L in [16,32,64,128,256,512,1024]:
+    b=np.exp(bind(lambda b:finite(b,L),g2));print('finite',L,b,b/B,b*L*L,residue(lambda b:finite(b,L),b,g2))
+for a in [-.5,0,.5,1.]:
+ def f(b):
+    if a==-.5:return np.arctan(1/np.sqrt(b))/np.sqrt(b)
+    if a==0:return np.log1p(1/b)
+    if a==.5:return 3*(1-np.sqrt(b)*np.arctan(1/np.sqrt(b)))
+    return 2*(1-b*np.log1p(1/b))
+ for g2 in [.2,.5,1.]:
+    crit=a/(a+1) if a>0 else 0
+    if g2<=crit:print('power',a,g2,'no root');continue
+    b=np.exp(bind(f,g2));print('power',a,g2,b,residue(f,b,g2))
+for L in [5,9,15]:
+ e=4*np.sin(np.pi*np.arange(L)/L)**2;e=(e[:,None]+e[None,:]).ravel();g2=.75
+ for kind in ['physical','shuffle','random']:
+    x=e.copy()
+    if kind=='shuffle':rng.shuffle(x)
+    if kind=='random':x=rng.uniform(0,8,len(e));x[0]=0
+    H=np.diag(np.r_[1.,x]);H[0,1:]=H[1:,0]=np.sqrt(g2)/L
+    E,U=eigh(H);b=-E[0];r=np.exp(bind(lambda b:np.mean(1/(b+x)),g2));z=1/(1+g2*np.mean(1/(b+x)**2));assert abs(b-r)<1e-12 and abs(U[0,0]**2-z)<1e-12
+    p=U[0,:];psi=U@(p[:,None]*np.exp(-1j*E[:,None]*np.linspace(0,30,101)))
+    n=np.max(abs(np.sum(abs(psi)**2,axis=0)-1));en=np.max(abs(np.sum(psi.conj()*(H@psi),axis=0)-1));assert n<1e-10 and en<1e-10
+    print('dense',L,kind,b,z,n,en)
+err=0.
+for b in [1e-9,1e-6,.001,.1,1.]:
+ for x,y in [(1.,1.),(.5,2.),(.25,4.)]:
+    q=quad(lambda k:1/np.sqrt((b+4*x*np.sin(k/2)**2)*(b+4*y+4*x*np.sin(k/2)**2)),0,np.pi,epsabs=1e-11,epsrel=1e-11,limit=200)[0]/np.pi
+    err=max(err,abs(q/I2(b,x,y)-1))
+assert err<1e-9
+print('independent quadrature max relative error',err)
+~~~
+
+Physical discriminator: calibrate atomic hopping and molecular detuning independently; measure molecule spectral weight and bound-pair energy relative to independently measured two-particle continuum, as local conversion is varied. In 2D weak conversion predict log B linear in 1/g² with absolute slope -4pi sqrt(J_x J_y) nu and residue scaling B/g²; matched 1D and 3D devices instead show power or finite threshold. Finite size, temperature, lifetime, trap, other interactions, contact model validity and resolution must be included before comparing to lab. In particular the tiny B and Z could be experimentally inaccessible. No lab experiment performed, no arithmetic specificity, no RH proof.
+
+RESUME HERE / manager handoff: C20 established a physical logarithmic singularity without any arithmetic data, but it is the generic 2D threshold density-of-states mechanism and gives one below-band pole, not a logarithmic arithmetic ladder. Exact finite-grid lower bound and executed L refinement expose a large false enhancement of shallow binding. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identities; no claimed novelty or substantial fundamental discovery. Retire as direct arithmetic-spectrum generator; avoid additional g/mesh sweeps. If independently motivated next, use a different physical carrier that actually produces a hierarchy of multiple bound states and a distinct selection observable, not a prescribed spectral ladder or generic DOS alone. Manager audit pending; P1 OPEN, no routine notification or schedule changes.
