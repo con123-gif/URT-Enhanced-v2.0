@@ -1529,3 +1529,82 @@ for n in [24,48,96,192]:
 Conditional physical prediction: in a calibrated periodic mechanical resonator ring, independently measure the linear mode shapes, local cubic elastic coefficients and two pump phases; prepare small displacements then release (no driven energy input). Track kinetic and linear elastic energy at unpumped modal ports at fixed time. Halving both pump displacements predicts a fourfold reduction of absolute modal amplitudes and approximately sixteenfold reduction of transferred modal energy. Alter relative pump phase to change coherent output; this experiment used only zero initial phases, so phase variation remains a prediction. Exact uniform-chain three-wave resonance is excluded by dispersion and translation symmetry even without damping. Finite linewidth, degeneracy, higher-order channels and long-time nonlinear redistribution not modeled.
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped analytic exclusion and finite model response. This is a standard-type elastic-wave negative control, not a fundamental physical discovery or decisive exclusion of RH-as-physics. No routine notification. Manager handoff / RESUME HERE: do not pursue more local additive frequency mixing without independently generated log spectrum. If board assigns, test distinct long-range or curved geometry with actual independently derived dispersion, compare low-order interaction conservation and physical observable to uniform/local and random controls. Preserve previous work.
+
+
+## PSI15 — 2026-12-02 — inverse-chord wave geometry produces a logarithmic ladder, but its local nonlinear selection is additive
+
+Preflight: AGENTS.md, CONTINUITY_PROTOCOL.md, BOARD P-M15 and PSI14 (lane blob 795879e86df116962407d59997cb0302f9825c62) read. P-M15 calls for weak nonlinear elastic conversion; PSI14 already completed that test and specifies the next distinct long-range/curved geometry. No older transcripts or unrelated Cathedral queues re-read; no protected edits. Known background: Andreucci et al., arXiv:2305.00536 (long-range harmonic chains, distinct open-chain geometry); no claim of priority for harmonic-sum spectra. P1 OPEN.
+
+### Physical model and exact discriminants
+Consider N equally spaced sites on a circle of radius R, with reciprocal positive couplings inversely proportional to chord distance. Let theta_j=2pi*j/N and set J_r=J*(2pi/N)/(2 sin(pi*r/N)), r=1..N-1; J is an energy scale and can absorb the physical radius and interaction prefactor. The factor 2pi/N is quadrature weight for a fixed-radius continuum, not an arithmetic fit. The Hermitian positive graph Laplacian divided by J has Fourier eigenvalues
+lambda_n(N)=(2pi/N) sum_(r=1..N-1) (1-cos(2pi*n*r/N))/(2sin(pi*r/N)).
+Thus lambda_0=0 and lambda_(N-n)=lambda_n. Direct subtraction and the finite sine sum give
+lambda_n-lambda_(n-1)=(2pi/N) cot((2n-1)pi/(2N)).
+For 1<=n<=floor(N/2) these increments are positive and strictly decreasing. As N tends to infinity at fixed n,
+lambda_n=4 sum_(j=1..n) 1/(2j-1)=2[digamma(n+1/2)-digamma(1/2)]
+=2 log n + 2 gamma + 4 log 2 + O(n^-2).
+This follows also from integrating sin((2n-1)theta/2) over a circle. In the regime n/N small, cot expansion gives discretization error O(n^2/N^2). All integer Fourier modes appear, not only primes, and multiplicities are two except for zero (and finite even Nyquist). No zeta zeros, golden ratio or logarithmic eigenvalues were specified. The independently chosen inverse-chord law is itself a model assumption, not a derivation of a universal interaction. Other powers of chord distance are controls.
+
+For a first-order conservative complex amplitude field i*hbar*psi_dot=J L psi, the frequencies are J lambda_n/hbar. A mechanical mass-spring realization with the same dimensionless Laplacian has angular frequencies sqrt(K/m)*sqrt(lambda_n); hence it does NOT have logarithmic frequencies. A uniform shift of the first-order Hamiltonian is a global phase and cannot affect the onsite U(1)-invariant nonlinear mixing below. The physical one-excitation Gibbs trace on the ideal continuum converges precisely for beta J>1/2, since exp(-beta J lambda_n)~const*n^(-2 beta J). At equality the harmonic sum diverges. This half-threshold is generic state counting with a logarithmic energy scale, not RH. Every finite ring has a finite trace, and bounded-bandwidth normalization of the Laplacian by its diverging degree changes the scaling; no assertion of a fixed-density thermodynamic limit or relativistic causality (instantaneous long-range couplings).
+
+Now add repulsive local onsite interaction H/J = sum_n lambda_n |a_n|^2 + (g/2N) sum_j |psi_j|^4, psi_j=sum_n a_n exp(i n theta_j), g=1 in illustrative amplitude units. Time unit hbar/J. Conserves H and sum |a|^2; mode coupling is exactly
+i da_l/dt=lambda_l a_l+g sum_(i+j-k=l mod N) a_i a_j conjugate(a_k).
+Therefore it is the additive angular momentum index that must be conserved, not multiplicative index. For example, factor-pair labels 2,3 and 6 do not define an allowed direct three-wave process. The model has no cubic Hamiltonian three-wave term in the first place. More generally, even an additional translation-invariant three-wave term would have no exact nonzero-frequency sum resonance with this dispersion: on the cyclic group define d(n)=min(n mod N,(-n) mod N). d(i+j)<=d(i)+d(j); strict decreasing positive increments imply strict subadditivity when the sum of distances is <=floor(N/2), and when it is larger, truncate the second distance to floor(N/2)-d(i) (or use positivity if d(i) is already maximal). Thus lambda_(i+j)<lambda_i+lambda_j for nonzero i,j. A zero mode can change this assertion and is excluded. Four-wave scattering among positive indices whose common sum is <=floor(N/2) has only permutation resonances: lambda_i+lambda_(s-i) strictly increases for i=1..floor(s/2), by decreasing increments. This statement does not cover counterpropagating or wrapped quartets, finite linewidth, strong nonlinearities, nonlocal interaction vertices or all possible physical mechanisms.
+
+With two excited modes i,j and initial amplitudes A,A exp(i*0.37), the first unpumped sidebands are l=2i-j and 2j-i mod N. At fixed T their leading occupation is A^6 T^2 sinc^2(delta*T/2), using sinc(x)=sin(x)/x, delta=2lambda_i-lambda_j-lambda_(2i-j), analogously for the other sideband. This follows by integrating the actual cubic modal equation along free pump evolution. At fixed N,T the leading amplitude is order A^3, next correction order A^5. The onsite phase term is solved exactly in the numerical split-step scheme; conserved energy is checked separately. No arithmetic is in the initial conditions or evolution.
+
+### Executed local CPU experiment
+NumPy/SciPy, exit zero. Four mesh refinements N=128,512,2048,8192, exact finite cotangent increments agree within 1e-11. Max continuum error on n=1..32 respectively .210016,.0128676,.000803255,.0000501997. The asymptotic log formula error for n=16..32 at N=8192 is .000312749, no fitted intercept or slope. At N=512, n=8..64, coefficient of variation of local log slopes for chord powers .5,1,1.5,2 is .302706,.0151968,.216150,.389610. Reference-subtracted multiplicative residual f(i)+f(j)-f(ij), f(n)=lambda_n-lambda_1, RMS .704670,.0508316,8.51396,61.4760 respectively on prespecified small pairs. Reference subtraction is only a diagnostic; it cannot be used to alter the energy-momentum selection rules. Even the inverse-chord continuum reference has nonzero asymptotic offset 2 gamma+4 log 2-4. N=512 all nonzero three-wave detunings positive (excluding output zero), min 2.66669177; tested positive quartet monotonicity for sums 4..99.
+
+48 autonomous two-mode trajectories (4 powers x 3 pairs x 2 amplitudes x 2 steps), and 16 random-spectrum control trajectories preserving even symmetry and the physical eigenvalue multiset but permuting its association with momentum. For inverse-chord N=128, at i=11,j=14,A=.02,T=20, output occupations 1.04569936e-8 and 1.86775724e-8 vs predictions 1.02665741e-8 and 1.84379809e-8. Total is 2.9134566e-8 vs random-spectrum median 9.17282607e-11; the random control is a different translation-invariant Hermitian linear Hamiltonian, not a realizable positive inverse-chord spring geometry. It shows frequency placement influences local conversion, not arithmetic selectivity. For inverse chord max relative occupation-vector error .059044 at A=.04 and .014503 at A=.02. Across all powers max errors .111227 and .027352 respectively. Largest timestep-refinement relative error 3.7e-5; sampled energy drift <2.3e-11, norm drift <4e-13. Numerical experiments only, no laboratory or CI execution.
+
+Reproduction (executed core):
+~~~python
+import numpy as np
+from scipy.special import digamma
+rng=np.random.default_rng(20261202)
+def disp(N,p=1):
+    j=np.arange(1,N);r=2*np.sin(np.pi*j/N);a=np.zeros(N);a[1:]=(2*np.pi/N)/r**p
+    return a.sum()-np.fft.fft(a).real
+for N in [128,512,2048,8192]:
+    l=disp(N);n=np.arange(1,33);ex=2*(digamma(n+.5)-digamma(.5));d=(2*np.pi/N)/np.tan((2*n-1)*np.pi/(2*N));assert max(abs(np.diff(l[:33])-d))<1e-11
+    print('grid',N,max(abs(l[n]-ex)),max(abs(l[n[15:]]-2*(np.log(n[15:])-digamma(.5)))))
+N=512;n=np.arange(8,65);pairs=np.array([(i,j) for i in range(2,9) for j in range(i+1,10) if i*j<=64])
+for p in [.5,1,1.5,2]:
+    l=disp(N,p);scaled=np.diff(l[n])/np.log(n[1:]/n[:-1]);f=l-l[1];a,b=pairs.T
+    print('power',p,np.std(scaled)/np.mean(scaled),l[64],np.sqrt(np.mean((f[a]+f[b]-f[a*b])**2)))
+    if p==1:
+        q=np.arange(1,N);d=l[q,None]+l[None,q]-l[(q[:,None]+q[None,:])%N];mask=(q[:,None]+q[None,:])%N!=0;print('min triad',d[mask].min());assert d[mask].min()>0
+        for s in range(4,100):
+            j=np.arange(1,s//2+1);v=l[j]+l[s-j];assert np.all(np.diff(v)>0)
+def run(l,i,j,A,dt,T=20):
+    N=len(l);a=np.zeros(N,complex);a[i]=A;a[j]=A*np.exp(.37j);dr=0;nd=0
+    def H(a):
+        x=np.fft.ifft(a)*N;return l@abs(a)**2+.5*np.mean(abs(x)**4)
+    E0=H(a);norm=abs(a)@abs(a);phase=np.exp(-.5j*dt*l)
+    for k in range(round(T/dt)):
+        a*=phase;x=np.fft.ifft(a)*N;x*=np.exp(-1j*dt*abs(x)**2);a=np.fft.fft(x)/N;a*=phase
+        if k%50==0:dr=max(dr,abs(H(a)/E0-1));nd=max(nd,abs((abs(a)@abs(a))/norm-1))
+    outs=np.array([(2*i-j)%N,(2*j-i)%N]);delta=np.array([2*l[i]-l[j]-l[outs[0]],2*l[j]-l[i]-l[outs[1]]]);pred=A**6*T*T*np.sinc(delta*T/(2*np.pi))**2;actual=abs(a[outs])**2
+    mask=np.ones(N,bool);mask[[i,j]]=False;other=mask.copy();other[outs]=False
+    return actual,pred,dr,nd,abs(a[other])@abs(a[other]),abs(a[mask])@abs(a[mask])
+N=128
+for p in [.5,1,1.5,2]:
+    l=disp(N,p)
+    for i,j in [(4,7),(11,14),(18,23)]:
+        for A in [.04,.02]:
+            a,b,d,e,o,t=run(l,i,j,A,.02);ar,br,dr,er,oo,tt=run(l,i,j,A,.01)
+            print('dyn',p,i,j,A,a,b,np.linalg.norm(a-b)/np.linalg.norm(b),np.linalg.norm(a-ar)/np.linalg.norm(ar),max(d,dr),max(e,er),oo/tt)
+            assert max(d,dr)<1e-4 and max(e,er)<1e-10
+l=disp(N);out=[]
+for k in range(16):
+    lr=l.copy();perm=rng.permutation(np.arange(1,N//2));lr[1:N//2]=l[perm];lr[N//2+1:]=lr[1:N//2][::-1]
+    a,b,d,e,o,t=run(lr,11,14,.02,.02);out.append([sum(a),sum(b),d,e]);assert d<1e-4 and e<1e-10
+print('random medians',np.median(out,axis=0),'physical',run(l,11,14,.02,.02)[:2])
+~~~
+
+Conditional lab discriminator: reciprocal complex resonator array with calibrated inverse chord couplings vs inverse square and screened links, measure angular Fourier frequencies and sideband occupations under independently prepared two-mode excitation; repeat using mechanical second-order oscillators to test the square-root rather than logarithmic frequency law. Ring radius, coupling energy, and mode rank are independently measurable; no fit to zeta. Include finite coupling bandwidth, dissipation and retardation in any actual apparatus.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped analytic ring and finite dynamics. This is a concrete physical origin of a logarithmic spectrum and half Gibbs threshold in one model, but ordinary all-integer mode counting and additive angular momentum show why neither entails prime selection. No fundamental discovery, no decisive broader falsification; no routine notification.
+
+Manager handoff / RESUME HERE: PSI15 is distinct from tree and trap geometry. Logarithmic dispersion itself can emerge from inverse-distance interactions without arithmetic input, but translation-invariant local conversion cannot implement multiplication of labels. Retire this specific model as sufficient arithmetic generator; if board permits, test a physically derived nonlocal interaction vertex or dynamic mediator with independently measurable coupling and conserved energy, not manually engineered multiplication. Do not simply insert arithmetic vertices. Keep previous evidence unchanged.
