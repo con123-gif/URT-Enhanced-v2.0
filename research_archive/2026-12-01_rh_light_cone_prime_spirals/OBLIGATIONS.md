@@ -1869,3 +1869,61 @@ for name,b in [('golden',1+(1+sqrt(5))/2),('power-half',1+2**.5),('power-threeha
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identity, matched geometric family and finite ray calculation; new result pending independent audit. P1 and G1 OPEN. Manager audit requested: verify angle convention, reflection group completeness and congruence, distinguish inherited arithmetic from independently selected gluing. No notification: model-specific known-type geometry and new observable control, not fundamental physical discovery or decisive broad falsification.
 
 RESUME HERE: P-I20 is the local angle-return lane; do not duplicate manager primitive length correlations. Next distinct step if manager agrees: derive finite-aperture, angularly tagged wave return in a controlled small geodesic disk with matched metric and compare distinguishability of J classes, or identify an autonomous physical mechanism that could select the gluing moduli without imposing integer coordinates. Avoid treating ideal point-ray identities as measured wave amplitudes. No schedule changes.
+
+
+## P-I21 — 2026-12-02 — finite-aperture return pose and capture cost
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, BOARD P-M20 4111064a, MANUSCRIPT 8081af25, OBLIGATIONS 30ce9ede, AUDIT_PA20 2dab8a83 (including independent P-I20 agreement), current branch read. Recent conversation directives used; full earlier transcripts and unrelated Cathedral queue records not freshly recovered. Manager explicitly assigns finite-aperture angular tagging; no duplicate of manager moduli selection, primitive orbit length-splits, or PA20 metaplectic overlap. Integrate only scoped audited claims in manuscript. No old gates/workflows/board/schedule edits.
+
+### Exact geometric-optics prediction
+
+Assume an oriented constant negative curvature surface of radius R with nondispersive ray speed c, source at regular basepoint z and local receiver disk of radius R r (embedded when r is less than injectivity radius). Consider a separately tagged image gz, at dimensionless distance d>r. Work with dimensionless length L=ct/R and angles in radians; conjugate z to i, vertical upward is zero angle. Use K(theta)=[[cos(theta/2),sin(theta/2)],[-sin(theta/2),cos(theta/2)]] and D(s)=diag(exp(s/2),exp(-s/2)). The source-oriented ray starts at angle theta and reaches its receiver entry at elapsed L. Locally measure the position of entry by radius r and bearing beta from the center, and the tangent angle eta relative to outward radial direction at entry. These four observables are independently measurable (L,theta,beta,eta, plus calibrated r). The oriented frame at entry, represented in PSL2(R), is K(beta) D(r) K(eta). Lifting it along the ray gives K(theta) D(L). The exact frame identity is
+    g = K(theta) D(L) K(-eta) D(-r) K(-beta)          (PI21.1)
+up to conjugacy by the source frame and the irrelevant SL2 sign. This gives |tr g| for ANY entry angle, not only center hits, and yields the P-I20 formula when r=0 with the combined arrival direction. Pose measurements at any interior point can be used with its actual radius in place of r. The frame group acts simply transitively on oriented orthonormal frames of H²; equality follows from propagation and deck isometry, not an inverse fit to zeta. No wave coherence, global trace weights, or prime frequencies assumed. In particular treating measured entry time plus r as the center travel time and transported entry tangent as the center-hit tangent is NOT generally valid; off-axis ray and central geodesic differ.
+
+Now let launch directions have a calibrated uniform angular density, a physical classical isotropic ray ensemble, and count a hit of the given lifted receiver disk, whether or not a real apparatus would have stopped it at an earlier disk. The right triangle to a tangent ray has sin(alpha_max)=sinh(r)/sinh(d). Therefore the exact geometrical acceptance fraction for this tagged image is
+    P_hit = arcsin(sinh(r)/sinh(d))/pi ~ (2 sinh r/pi) exp(-d).
+This also follows from hyperbolic cosine rule: for an offset alpha relative to the central direction, distance s(t) from image center satisfies cosh s=cosh d cosh t-sinh d cos(alpha) sinh t. Its minimum cosh is A=sqrt(1+sinh²d sin²alpha); along accepted rays the first entry is at L=atanh(tanh d cos alpha)-acosh(cosh r/A). The angular branch near the central launch direction is required; the backward extension of the geodesic is not an accepted ray. A ray count for one tagged image decreases exponentially; its square-root fraction would give a half-exponent as an offline power-to-amplitude conversion, NOT a coherent return amplitude. Uniform-source acceptance is not the total response over all deck images: overlap, earlier intersections, finite detector load, attenuation, multiplicities and a nonuniform source change the sum. No conclusion about aggregate asymptotic or signal-to-noise without those extra premises. For independent uniform rays the expected count is N P_hit, and probability of no hit (1-P_hit)^N in the ideal tagged, nonabsorbing sampling model; thus fixed expected hits require N of order exp(d) at fixed aperture, absent directed preparation. Steering the source to a known return class changes this cost and is a different physical preparation.
+
+Flat comparison with same calibrated r,d: Euclidean disk has P_hit=arcsin(r/d)/pi ~ r/(pi d), not exponential; ordinary imposed power-law and randomized geometry controls below preserve the hyperbolic law while their traces shift. The exponential scale is geometric transport, not arithmetic. In the arithmetic b=2 double, PI21.1 retains the exact mod-4 trace restriction given audited P-I20; the gold and random controls retain the aperture law while losing that imposed restriction. The model does not dynamically select b. Ray speed and geometry are fixed independently; ideal nondispersive rays conserve energy on propagation, but the fraction of rays entering a finite receiver is not decay of full wave energy.
+
+Physical test: use a known curved optical/acoustic ray analog, calibrate R,c and r, launch sparse independently controlled directions, measure time, entry position, and direction using position-resolved angular sensors; compare raw point-receiver estimator with PI21.1 and measure angular acceptance for a tagged image. Vary aperture and path length at fixed geometry, then use flat and curvature-matched changed-gluing controls. Tagging or unique time-angle class isolation is necessary; a real receiver disk may be reached earlier or through overlapping images. Finite-wavelength diffraction, phase/front ambiguity, beam waist, losses, uncertainty in calibration, finite cusp truncation and overlap are unpaid. The simulation below is exact-ray geometry at finite floating precision, not a full-wave solver or empirical experiment. No claim of new fundamental physics.
+
+### Executed finite-ray controls
+
+Local Python NumPy, /tmp/pi21.py, exit 0. 15 geometries (integer b=2, golden b=1+phi, power-law b=1+2^1.5, 12 deterministic-seed random b in [1.5,4.5]); same marked group word Q0 Q2 and its first three powers with d<=12; r=.02,.08,.2, seven offsets within angular aperture. 903 pose samples; trace reconstructed from independently computed position and tangent at pulled-back entry; known trace compared only afterward. Maximum relative trace residual 7.86190416920822e-13; maximum entry radius residual 3.294362665995365e-08; maximum angular grid count discrepancy from analytic expectation 0.8096896338241066 counts (2^18 directions). The grid check tests geometric angular measure, not physical shot noise. No global aperture embedding or first-return isolation check for the randomized geometry; simulations treat a single tagged lifted disk. Integer sample naive estimator correct nearest-integer recovery 0.6507936507936508, maximum absolute error 22.017557563046523; pose-corrected samples all match trace at the stated precision (hence integer recovery). These finite directed samples are not an unbiased measurement statistic. At b=2, n=1, r=.2, d=3.636892918, J=6, acceptance .003377758; at n=3 same aperture d=10.694260411, J=198, acceptance 2.906e-6. Golden control n=1, r=.2, d=3.088969905, J=4.472135955, acceptance .005850667; power control n=1 d=2.608836244, J=3.414213562, acceptance .009489055. The finite ray samples are independent of zeta and do not quantify actual optical detector errors.
+
+Reproduction, executed:
+~~~python
+import numpy as np
+from math import *
+rng=np.random.default_rng(20261202)
+R=lambda t:np.array([[cos(t/2),sin(t/2)],[-sin(t/2),cos(t/2)]])
+D=lambda l:np.diag([exp(l/2),exp(-l/2)])
+def quad(b):return [np.array(x,float) for x in [[[-1,0],[0,1]],[[1,0],[2,-1]],[[(b+1)/(b-1),-2*b/(b-1)],[2/(b-1),-(b+1)/(b-1)]],[[-1,2*b],[0,1]]]]
+def pose(F):
+ a,b,c,d=F.ravel(); w=complex(a*c+b*d,1)/(c*c+d*d); v=(w-1j)/(w+1j); beta=np.angle(v); r=2*atanh(abs(v)); tangent=-2/(w+1j)**2/(d+1j*c)**2; eta=np.angle(tangent)-beta
+ return r,beta,eta
+def trace(th,L,r,beta,eta):return abs(np.trace(R(th)@D(L)@R(-eta)@D(-r)@R(-beta)))
+maxerr=0.;maxrad=0.;maxflux=0.;count=0
+for name,b in [('integer',2),('golden',1+(1+sqrt(5))/2),('power',1+2**1.5)]+[('random'+str(i),b) for i,b in enumerate(rng.uniform(1.5,4.5,12))]:
+ Q=quad(b); g0=Q[0]@Q[2]; rows=[]
+ for n in [1,2,3]:
+  g=np.linalg.matrix_power(g0,n); d,theta,_=pose(g); J=abs(np.trace(g))
+  if d>12:continue
+  for r in [.02,.08,.2]:
+   a=asin(sinh(r)/sinh(d)); N=2**18; hits=np.sum(abs((2*pi*(np.arange(N)+.5)/N-theta+pi)%(2*pi)-pi)<=a); maxflux=max(maxflux,abs(hits-N*a/pi)); assert abs(hits-N*a/pi)<=1.000001
+   for f in [-.99,-.8,-.4,0,.4,.8,.99]:
+    al=f*a; th=theta+al; A=hypot(1,sinh(d)*sin(al)); t0=atanh(tanh(d)*cos(al)); L=t0-acosh(cosh(r)/A)
+    G=np.linalg.solve(g,R(th)@D(L)); rr,beta,eta=pose(G); jj=trace(th,L,rr,beta,eta); naive=2*cosh((L+rr)/2)*abs(cos((th-beta-eta)/2)); e=abs(jj-J)/J;maxerr=max(maxerr,e);maxrad=max(maxrad,abs(rr-r));assert e<1e-8 and abs(rr-r)<1e-5; count+=1
+    rows.append((n,r,d,J,jj,naive,a/pi))
+ if name in ['integer','golden','power']:
+  print(name,'n,r,d,J,corrected,naive,acceptance',*[tuple(round(x,9) for x in rows[k]) for k in [0,6,14,20,-1]])
+ if name=='integer':
+  print('integer naive error max',max(abs(x[5]-x[3]) for x in rows),'naive correct rounding',np.mean([round(x[5])==round(x[3]) for x in rows]))
+print('configurations',count,'relative trace max',maxerr,'radius max',maxrad,'grid count residual max',maxflux)
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for tagged geometric frame identity and aperture measure; independent manager audit requested. No user notification warranted. P1 OPEN, historical G1 OPEN. This does not establish a universal arithmetic spectrum or disprove the broad physical hypothesis.
+
+RESUME HERE: finite aperture bias is correctable if full local pose is measured, but uniform angular capture for a tagged return is exponentially suppressed. Next distinct integration investigation after manager coordination: multiple tagged returns with independently normalized angular and temporal resolution, and whether their physical phase-space flux weighting agrees with global trace weights; avoid repeating PA20 metaplectic or scattering-lane PDE calculations. Need independent mechanism for selecting gluing, owned by manager.
