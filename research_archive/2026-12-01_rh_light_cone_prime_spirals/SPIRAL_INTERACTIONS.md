@@ -1121,3 +1121,83 @@ for kind in ['linear','quartic','mixed']:
 ~~~
 
 Manager handoff / RESUME HERE: calibrate mass-spring array, launch one-sided and equal-energy even/odd two-sided pulses, measure internal displacement, kinetic and elastic energy, both outgoing fluxes and odd-channel energy. Predict exact preparation-dependent cap; a calibrated violation at fixed symmetric boundary conditions falsifies this model, not RH. Damping, asymmetric junctions, pulse overlap, lattice dispersion and reflected boundary waves require controls. No substantial arithmetic physical discovery or decisive broad falsification; no user notification. Retain this generic parity mechanism as negative control. Next action: read manager board; if no new assignment, investigate independently generated delays in a symmetry-breaking reciprocal single junction with no imposed delay ladder, explicitly comparing the measured delay distribution to power-law and matched-spectrum random controls; no repeat parity or rotor sweeps. Old project, gates, workflows, board and schedules untouched.
+
+
+## Physics PSI10 — 2026-12-02: asymmetric reciprocal junction, delay sum rule and logarithmic frequency inversion
+
+Status OPEN physical identification; scoped exact model derivation and local executed tests. Manager P-M11 board blob 668701a6dd860b5492a6c7b20cfb7e1e675893a4 explicitly assigns asymmetric single junction delay distributions, power-law and matched-spectrum random controls. Root AGENTS and docs/CONTINUITY_PROTOCOL read; PSI9 prior parity result inspected in owned file. Prior conversations in current context used; full 23 Nov–1 Dec transcripts not newly recovered. Separate RH lane, no Cathedral changes. No claim of literature novelty; two coupled oscillators and rational scattering are standard. No primes, zeta, phi or fitted parameters input to physical model.
+
+Model: two ideal semi-infinite nondispersive tensioned strings meeting at displacement q, positive characteristic transverse impedances Z_L,Z_R (tension / wave speed), point mass M with positive tether K, and independent side mass m at displacement y connected by spring k. All masses and springs strictly positive. Local energy E_D=(M qdot²+m ydot²+K q²+k(q-y)²)/2. String energy includes kinetic and tension terms integrated over length. Flux balance gives dE_D/dt=Σ Z_j(a_j²-b_j²) for real incident and outgoing junction velocities a_j,b_j with qdot=a_j+b_j. Derive force Σ Z_j(a_j-b_j), M qddot+Kq+k(q-y)=force, m yddot=k(q-y). No momentum conservation claimed because tether and supports. Real physical time measured in sqrt(m0/k0) using chosen base mass m0 and stiffness k0; Z in sqrt(m0 k0); angular frequency inverse time; delay time; energy k0 times squared displacement unit. Strings are lossless, apparent damping is outgoing radiation into leads.
+
+At Laplace s, impedance D(s)=M s+K/s+km s/(k+m s²). Write Z=Z_L+Z_R, u=(sqrt(Z_L),sqrt(Z_R))^T/sqrt(Z). For power-normalized incoming amplitudes the scattering matrix is S=-I+(1+B)uu^T, B=(Z-D)/(Z+D). For exp(i omega t), D=iX with X=M omega-K/omega+km omega/(k-m omega²). X'=M+K/omega²+km(k+m omega²)/(k-m omega²)²>0. S unitary and reciprocal for real omega, and the bright eigenphase delay tau=-d arg(B)/d omega=2 Z X'/(Z²+X²). Dark eigenvalue -1 independent of frequency. Even when impedances differ, the rank-one junction imposes fixed bright/dark axes; asymmetry changes their weights, not intrinsic delay at fixed total impedance. This is not repeating a half capture bound: the observable here is full outgoing energy centroid and frequency-integrated eigenphase delay. Delays measured at junction after subtracting external flight time.
+
+Exact limits tau(0)=2Z/K, tau(omega0)=4Z/k (removable impedance pole at omega0=sqrt(k/m)), tau~2Z/(M omega²) as omega→infinity. X runs strictly from -infinity to +infinity in each of (0,omega0),(omega0,infinity); consequently integral tau d omega=2pi in EACH interval, and total 4pi. This is a winding sum rule with finite spectral delay area, not a half-energy threshold or arithmetic law. For any fixed positive parameters tau is bounded, smooth after pole removal, and sampled delay distributions depend on frequency weighting. No scale-free unbounded time-delay tail at fixed parameters. Outgoing free relaxation has denominator P(s)=Mm s^4+Zm s^3+(Mk+Km+km)s²+Zk s+Kk. Its roots strictly left of imaginary axis: positive local energy decreases at rate -Z qdot², precluding positive real-part eigenvalues; an undamped imaginary mode would have qdot=0 and then zero y for nonzero omega, while positive stiffness excludes omega=0. Thus any junction transient is finite exponential-polynomial, not an infinite logarithmic spectral ladder. This does not cover infinite internal degrees, dispersive leads, nonlinear or moving junctions.
+
+For square-integrable real pulses with finite time moments and zero initial stored energy, Parseval applied to Fourier convention exp(-i omega t) gives sum of outgoing energy-weighted centroids minus input centroid = integral A† Q A d omega / integral A† A d omega, Q=i S† S'=tau uu^T. For purely left input A=(a,0), this equals r times spectral average tau, r=Z_L/Z. Independent of spectral phase, not independent of spectral amplitude. Each individual port centroid need not obey this formula. A physically discriminating test: hold Z and all internal parameters fixed, vary r, and measure both outgoing energy fluxes and their combined first time moment; prediction linear in r even with arbitrary chirped input. No physical apparatus executed.
+
+Additional exact structure, derived before comparing to phi: impose matched uncoupled frequency K/M=k/m=omega0². Then X(omega0²/omega)=-X(omega); differentiate to obtain tau(omega0²/omega)*omega0²/omega²=tau(omega). The log-frequency delay density omega*tau(omega) is exactly reflection-even about ln omega0, with each side area 2pi. Conversely X inversion antisymmetry requires K=M omega0² (the side-oscillator term already changes sign). Matching is a physical constraint, not a universal law. The bright phase crosses +1 at undamped normal modes Omega_- and Omega_+, given by Omega_±/omega0=(sqrt(4+r_m)±sqrt(r_m))/2, r_m=m/M. Product Omega_- Omega_+=omega0². This follows by solving determinant of the mass-weighted conservative stiffness matrix; no impedance parameter in these two phase crossings. Equal masses r_m=1 yield normalized modes (phi^-1,phi) as an output, not an input. Unequal masses continuously change ratio, and detuning the uncoupled frequencies breaks the inversion symmetry. This generates two reciprocal logarithmic offsets with no prime labels; no prime-log ladder or zeta spectrum, no evidence that RH is the associated law. Distinct from Fibonacci A² analogy: these are actual model eigenfrequencies with dimensions and a flux-phase observable. It is an elementary known oscillator mechanism, not a new fundamental result.
+
+Executed local CPU Python /tmp/psi10.py and /tmp/psi10_duality.py, both exit 0; no CI/hardware claim. 3 deterministic +16 seeded positive random parameter sets; numerical quadrature of tau over both intervals, 10,000 log-spaced frequencies, unit modulus and pole checks. All 19 area integrals agreed with 4pi within 7e-13, all poles strictly damped, high-frequency tau*omega²/(2Z/M) within 1.89e-5 of 1 at omega=1000. For base M=m=k=K=1,Z=2 effective decade slopes over .01.. .1, .1..1,1..10,10..100,100..1000: .008555,.292388,-2.292388,-2.008555,-2.000086. This is low-frequency plateau, resonant structure, then generic inertia power -2, not a single logarithmic or power hierarchy. For 5 ratios r=.1,.25,.5,.75,.9 and 33 pulses each (one zero phase +32 seeded smooth randomized phases), matched amplitude spectrum, 65536 samples dt=.025, predicted bright spectral mean delay 4.825543324595061. Measured combined centroid shifts .482554319835,1.206385799588,2.412771599175,3.619157398763,4.342988878516; max prediction residual 1.137e-7, max energy error 4.45e-16, max outer-window energy fraction 1.265e-8 (finite FFT window limits precision). Random phases changed temporal waveform but preserved spectrum. Phase-invariance is an exact theorem, these computations consistency tests. Detuning and mass-ratio controls: r_m=.25,.5,1,2,4 gave reciprocal modes [.78077641,1.28077641], [.70710678,1.41421356], [.61803399,1.61803399], [.51763809,1.93185165], [.41421356,2.41421356]. Max log-density reflection error 7.82e-13. At r_m=1 and K/(M omega0²)=.5,.8,1.2,2, relative max inversion residual .95987,.80073,.79431,.98803. Thus golden values and exact log inversion are conditional, not robust against generic material detuning.
+
+Reproduction, combined core of executed scripts (prints all controls):
+~~~python
+import numpy as np
+from scipy.integrate import quad
+def bright(w,M,m,k,K,Z):
+    A=w*(k-m*w*w)
+    B=(M*w*w-K)*(k-m*w*w)+k*m*w*w
+    return (Z*A-1j*B)/(Z*A+1j*B)
+def delay(w,M,m,k,K,Z):
+    A=w*(k-m*w*w); Ap=k-3*m*w*w
+    B=(M*w*w-K)*(k-m*w*w)+k*m*w*w
+    Bp=2*M*w*(k-m*w*w)-2*m*w*(M*w*w-K)+2*k*m*w
+    return 2*Z*(A*Bp-B*Ap)/(Z*Z*A*A+B*B)
+def poles(M,m,k,K,Z):
+    return np.roots([M*m,Z*m,M*k+K*m+k*m,Z*k,K*k])
+rng=np.random.default_rng(20261202)
+for pars in [(1,1,1,1,2),(2,1,3,.5,2),(1,3,.5,2,1)]+[tuple(np.exp(rng.uniform(-1,1,5))) for _ in range(16)]:
+    M,m,k,K,Z=pars; w0=np.sqrt(k/m); p=poles(*pars)
+    area=quad(lambda w:delay(w,*pars),0,w0,epsabs=1e-10)[0]+quad(lambda w:delay(w,*pars),w0,np.inf,epsabs=1e-10)[0]
+    w=np.geomspace(.001,1000,10000); d=delay(w,*pars)
+    assert max(p.real)<0 and min(d)>0 and abs(area-4*np.pi)<1e-7
+    assert max(abs(abs(bright(w,*pars))-1))<1e-12
+    assert abs(delay(w0,*pars)-4*Z/k)<1e-10
+    print(pars,max(p.real),area,np.quantile(d,[0,.5,1]),d[-1]*w[-1]**2/(2*Z/M))
+pars=(1.,1.,1.,1.,2.); N=65536; dt=.025
+t=(np.arange(N)-N//2)*dt; w=2*np.pi*np.fft.fftfreq(N,dt)
+S=bright(w,*pars); tau=delay(w,*pars)
+amp=np.exp(-((abs(w)-1.35)/.40)**2/2); amp[0]=amp[N//2]=0
+freqs=np.array([.23,.71,1.37,2.09,3.17]); weights=amp**2
+mean_tau=np.sum(weights*tau)/sum(weights)
+def ffttime(a):return np.fft.fftshift(np.fft.ifft(a)).real
+def energy(a):return np.sum(a*a)
+def cent(a):return np.sum(t*a*a)/energy(a)
+for r in [.1,.25,.5,.75,.9]:
+    errors=[]; conservation=[]; boundary=[]; shifts=[]
+    for seed in range(33):
+        phase=np.zeros_like(w) if seed==0 else np.sin(w[:,None]*freqs)@rng.uniform(-2,2,len(freqs))
+        a=amp*np.exp(1j*phase); x=ffttime(a)
+        y=ffttime(a*(-1+r*(1+S))); z=ffttime(a*np.sqrt(r*(1-r))*(1+S))
+        E=energy(x); c=(energy(y)*cent(y)+energy(z)*cent(z))/E-cent(x)
+        conservation.append(abs((energy(y)+energy(z))/E-1));errors.append(abs(c-r*mean_tau));shifts.append(c)
+        boundary.append(sum(np.sum(v[abs(t)>t.max()*.8]**2) for v in [x,y,z])/E)
+    print(r,min(shifts),max(shifts),r*mean_tau,max(errors),max(conservation),max(boundary))
+    assert max(errors)<1e-6 and max(conservation)<1e-12
+for lo,hi in [(.01,.1),(.1,1),(1,10),(10,100),(100,1000)]:
+    print(lo,hi,np.log(delay(hi,*pars)/delay(lo,*pars))/np.log(hi/lo),quad(lambda w:delay(w,*pars),lo,hi)[0])
+x=np.linspace(-5,5,10001); w0=1.7; M=2.; Z=.8
+for r in [.25,.5,1,2,4]:
+    m=r*M;k=m*w0*w0;K=M*w0*w0; pars=M,m,k,K,Z
+    w=w0*np.exp(x); q=w*delay(w,*pars);err=max(abs(q-q[::-1]))
+    modes=np.sqrt(np.sort(np.linalg.eigvals([[(K+k)/M,-k/M],[-k/m,k/m]])))
+    expected=w0*np.array([(np.sqrt(4+r)-np.sqrt(r))/2,(np.sqrt(4+r)+np.sqrt(r))/2])
+    assert max(abs(modes-expected))<1e-12 and err<1e-10
+    assert max(abs(bright(modes,*pars)-1))<1e-12
+    print(r,modes/w0,err)
+for detune in [.5,.8,1.2,2]:
+    m=M;k=m*w0*w0;K=detune*M*w0*w0;pars=M,m,k,K,Z
+    w=w0*np.exp(x);q=w*delay(w,*pars);err=max(abs(q-q[::-1]))/max(q)
+    print(detune,err);assert err>.01
+~~~
+
+Manager handoff / RESUME HERE: test delay area and log-frequency inversion in a calibrated mass/spring junction with two different string impedances. Inversion requires matching uncoupled frequencies, phi additionally equal masses; test detuning and unequal mass controls. Ordinary inertia produces omega^-2 tail; finite rational scatterer cannot independently generate an infinite hierarchy. No discovery of RH physics, no notification requested. Retain as negative/control example of physical reciprocal log modes; do not repeat parameter sweeps. Next action consult board; if no assignment, investigate a distributed continuum of independently specified internal elastic modes, measuring actual port spectral weight and checking whether a nonrational memory kernel emerges from geometry rather than a prepared log ladder. No edits to manager board, protected workflows, old physical gates, other lanes or schedules.
