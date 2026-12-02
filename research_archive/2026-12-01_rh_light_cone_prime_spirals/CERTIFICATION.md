@@ -4778,3 +4778,91 @@ print('independent quadrature max relative error',err)
 Physical discriminator: calibrate atomic hopping and molecular detuning independently; measure molecule spectral weight and bound-pair energy relative to independently measured two-particle continuum, as local conversion is varied. In 2D weak conversion predict log B linear in 1/g² with absolute slope -4pi sqrt(J_x J_y) nu and residue scaling B/g²; matched 1D and 3D devices instead show power or finite threshold. Finite size, temperature, lifetime, trap, other interactions, contact model validity and resolution must be included before comparing to lab. In particular the tiny B and Z could be experimentally inaccessible. No lab experiment performed, no arithmetic specificity, no RH proof.
 
 RESUME HERE / manager handoff: C20 established a physical logarithmic singularity without any arithmetic data, but it is the generic 2D threshold density-of-states mechanism and gives one below-band pole, not a logarithmic arithmetic ladder. Exact finite-grid lower bound and executed L refinement expose a large false enhancement of shallow binding. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identities; no claimed novelty or substantial fundamental discovery. Retire as direct arithmetic-spectrum generator; avoid additional g/mesh sweeps. If independently motivated next, use a different physical carrier that actually produces a hierarchy of multiple bound states and a distinct selection observable, not a prescribed spectral ladder or generic DOS alone. Manager audit pending; P1 OPEN, no routine notification or schedule changes.
+
+
+## C21 — 2026-12-02 UTC — independent Coulomb hierarchy and contact spectral weight across the ionization threshold
+
+Preflight: AGENTS 8db0201d, manager P-M14 BOARD 724c5791, C20 CERTIFICATION e3df2169. P-M14 assigns a genuine multi-bound-state carrier, local conversion overlap and continuum threshold, no imposed ladder or 2D single-pole repeat. Manager P-M5 and arithmetic lane already cover inverse-square scale symmetry; do not duplicate. C17-C20 covered angular log confinement, ring recoil, Landau product and dispersive local pair conversion; this is a different physical interaction with an infinite bound-state sequence. Earlier complete conversation records not all recovered. P1 OPEN.
+
+Hypothesis: a long-range physical interaction can create an infinite hierarchy of resolved lines, and the actual local conversion strengths might exhibit a discriminating threshold law. Start from a two-body attractive Coulomb Hamiltonian, center-of-mass separated, reduced mass mu and attraction -C/r, C>0 (energy times length). Use a_B=hbar²/(mu C), E_B=hbar²/(mu a_B²), time hbar/E_B. Dimensionless s-wave reduced radial H=-1/2 d²/dr²-1/r on r>0 with u(0)=0, standard regular Coulomb realization. The operator is self-adjoint and lower bounded by -1/2, hence H+1/2 nonnegative. Physical interaction is fixed independently of arithmetic. No prime or zeta inputs. The infinite s-wave energies E_n=-1/(2n²) and normalized reduced radial eigenfunctions u_n(r)=2r n^(-5/2) exp(-r/n) L_(n-1)^1(2r/n) are ordinary hydrogenic states. They are not logarithmic energies, and log of orbital time or level rank would be a postprocessed observable, not independent physical frequency.
+
+Probe: a normalized finite-radius conversion form factor f_a(r)=2r a^(-3/2) exp(-r/a), a dimensionless radius, 0<a<=1. For weak conversion from an auxiliary state, a reciprocal coupling g(|aux><f_a|+|f_a><aux|) is bounded, Hermitian, g has units energy; the total single-excitation norm and energy are conserved. The leading weak-probe spectral measure of the uncoupled pair Hamiltonian is d< f_a,P_H(E) f_a >, and actual transition line strengths carry g². A full finite-g conversion experiment is NOT claimed; executed time evolution below tests the pair Hamiltonian only. No arbitrary delta-function or mesh-dependent normalization.
+
+Exact bound spectral weight: with s=1/a+1/n and t=2/n,
+c_n=<u_n,f_a>=8(1/a-1)/(n^(3/2) a^(3/2) s^4) (1-t/s)^(n-2) for n>=2, and c_1=8 a^(3/2)/(1+a)^3. For a=1 all n>=2 vanish. Derivation: use integral r exp(-s r)L_(n-1)^1(t r)dr=n(s-t)^(n-1)/s^(n+1), differentiate negatively in s, simplify. Thus n³|c_n|² -> A(a)=64 a³(1-a)² exp(-4a). Since E_(n+1)-E_n~n^-3, the bound spectral density per energy tends to A(a). In particular sum_{-q<=E_n<0}|c_n|² / q -> A(a) as q->0 by integral comparison of n^-3. Infinite line count does not produce divergent local oscillator strength. Probe radius a=1 is exactly the ground state, and annihilates the entire threshold response while the bound-state hierarchy remains unchanged.
+
+Independent positive-energy continuum: let k=sqrt(2E), eta=-1/k, C0²=2pi/[k(1-exp(-2pi/k))]. Regular Coulomb F0= C0 kr exp(-ikr) 1F1(1+i/k;2;2ikr); u_E=sqrt(2/(pi k)) F0 is energy-normalized, as follows from unit-amplitude asymptotic radial sine with Coulomb logarithmic phase and momentum-to-energy Jacobian. With s=1/a+ik, z=2ik/s, Laplace integral of r² exp(-s r) 1F1(A;2;2ikr) equals 2/s³ times 2F1(A,3;2;z), A=1+i/k. Use 2F1(A,3;2;z)=(1-z)^(-A-1)(1+(A/2-1)z); continue from small z along positive real k, using the continuous log of (1-z)=(1/a-ik)/(1/a+ik), with argument -2 arctan(ak). Then
+dmu/dE = 64(1/a-1)²/[a³(a^-2+k²)^4] * exp[-4 arctan(ak)/k]/[1-exp(-2pi/k)].
+As E↓0 this tends to the SAME A(a), including zero for a=1. Hence the two-sided integrated window average has an exact matching nonnegative threshold for this physical Hamiltonian and probe, not a logarithmic arithmetic spectrum. This is familiar Coulomb threshold physics, no originality claim; derivation and finite form factor are independently checked here. The numerical sum rule below tests normalization and branch choices. Actual finite resolution bound-window densities oscillate due to line edges, and finite boxes discretize the continuum.
+
+Executed local OPENBLAS_NUM_THREADS=1 python /tmp/c21.py, final exit 0. First draft had removable 0/0 for n=a=1; corrected with explicit n=1 and a=1 branches, then reran all. 32 independent Laguerre quadratures, four complete bound+continuum sum-rule checks with n<=10000, 16 two-sided exact window comparisons, 12 radial finite-difference boxes including 7 controls, and three complete unitary time evolutions at 101 times. Max overlap quadrature absolute error 5.55e-16; bound+continuum normalization max deficit 1.49e-9 (omitted n>10000 tail order 1/n²). At a=.2,.4,.7,1 exact A=.147236114962,.297708529574,.120141224527,0 respectively. At a=.4,n=1000, n³w_n=.297708694703. Exact continuum window averages at q=.04,.02,.01,.005 are .29122625,.29443693,.29606502,.29688483; corresponding bound averages .30442525,.36802066,.26475663,.32996977, illustrating line-edge error. No fit parameters.
+
+Box refinement R=200,400,800,800,1600; h=.1,.1,.1,.05,.05; Coulomb negative-state counts 12,17,25,25,35. At R=1600,h=.05, q=.005, negative/positive slopes .3287884/.2921179; q=.01 .2643031/.2979720. First five energy max abs discretization error at h=.1 is .001243789; at h=.05 .000312110. Weight error .001086023 vs .000286342. Selected-state eigen residual max across all cases 1.21e-13, not a continuum error bound. Three full unitary evolutions (Coulomb, screened, free) maximum norm error 2.67e-15, energy error 3.82e-14. All assertions succeeded.
+
+Null controls R=800,h=.1: free, screened Coulomb V=-exp(-r/20)/r, generic power laws V=-r^-0.8 or -r^-1.2, and three deterministic phase-modulated attractive Coulomb potentials with positive factors (not stochastic ensembles). At q=.005, free had no negative levels and positive slope .043466; screened 5 negative levels, slopes .4768019/.3262959; power .8 (41 levels) .3550516/.3346232, power 1.2 (15) .1822017/.1901616. Phase-modulated controls 24-25 negative levels, positive slopes .2407623,.5243517,.3922411. The screened finite-window resemblance does not establish a nonzero threshold limit (finite-range threshold behavior can depend on near-zero poles). None of these finite-window controls proves a continuum asymptote, but they reject uniqueness of a near-threshold finite-window plateau to Coulomb. Power-law coefficients fixed in Coulomb units, not equal ground-state or bandwidth normalization.
+
+Reproduction (executed final script, no external data):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.integrate import quad
+from scipy.special import eval_genlaguerre
+rng=np.random.default_rng(20261202)
+def overlap(n,a):
+    if n==1:return 8*a**1.5/(1+a)**3
+    if a==1:return 0.
+    s=1/a+1/n;t=2/n
+    return 8*(1/a-1)/(n**1.5*a**1.5*s**4)*np.exp((n-2)*np.log1p(-t/s))
+def asym(a):return 64*a**3*(1-a)**2*np.exp(-4*a)
+def cont(E,a):
+    k=np.sqrt(2*E)
+    if k==0:return asym(a)
+    return 64*(1/a-1)**2/a**3/(a**-2+k*k)**4*np.exp(-4*np.arctan(a*k)/k)/(-np.expm1(-2*np.pi/k))
+def numerical(n,a):
+    return quad(lambda r:4*r*r*np.exp(-r*(1/a+1/n))*eval_genlaguerre(n-1,1,2*r/n)/(n**2.5*a**1.5),0,np.inf,epsabs=1e-12)[0]
+err=0
+for a in [.2,.4,.7,1.]:
+ for n in [1,2,3,5,10,20,40,80]:
+    err=max(err,abs(overlap(n,a)-numerical(n,a)))
+ print('analytic',a,asym(a),[(n,n**3*overlap(n,a)**2) for n in [10,100,1000]])
+assert err<1e-10
+for a in [.2,.4,.7,1.]:
+    total=sum(overlap(n,a)**2 for n in range(1,10001))+quad(lambda E:cont(E,a),0,np.inf,epsabs=1e-10)[0]
+    assert abs(total-1)<1e-8
+    print('continuum sum rule',a,total)
+    for q in [.04,.02,.01,.005]:
+        ns=np.arange(int(np.ceil(np.sqrt(.5/q))),10001);bw=sum(overlap(int(n),a)**2 for n in ns)/q;cw=quad(lambda E:cont(E,a),0,q)[0]/q
+        print('exact slopes',a,q,bw,cw)
+print('overlap quad max',err)
+def solve(R,h,kind,a=.4,phase=0):
+ r=np.arange(1,round(R/h))*h;N=len(r)
+ if kind=='coulomb':v=-1/r
+ elif kind=='screen':v=-np.exp(-r/20)/r
+ elif kind=='free':v=np.zeros_like(r)
+ elif kind=='power08':v=-r**(-.8)
+ elif kind=='power12':v=-r**(-1.2)
+ elif kind=='random':v=-(1+.2*np.cos(np.log1p(r)*3+phase)+.1*np.cos(np.log1p(r)*7-2*phase))/r
+ d=1/h**2+v;off=np.full(N-1,-.5/h**2)
+ E,U=eigh_tridiagonal(d,off,select='v',select_range=(-2.,.12))
+ f=2*r/a**1.5*np.exp(-r/a)*np.sqrt(h);f/=np.linalg.norm(f);w=(U.T@f)**2
+ neg=E<0;windows=[.04,.02,.01,.005]
+ slopes=[(float(w[(E>=-q)&(E<0)].sum()/q),float(w[(E>=0)&(E<q)].sum()/q)) for q in windows]
+ k=min(5,neg.sum());res=[]
+ for j in range(k):
+    z=U[:,j];Hz=d*z+np.r_[0,off*z[:-1]]+np.r_[off*z[1:],0];res.append(np.linalg.norm(Hz-E[j]*z))
+ assert max(res,default=0)<1e-8 and w.sum()<=1+1e-10
+ if kind=='coulomb':
+    eerr=max(abs(E[:k]+.5/np.arange(1,k+1)**2));werr=max(abs(w[:k]-np.array([overlap(n,a)**2 for n in range(1,k+1)])))
+ else:eerr=werr=0
+ print('box',R,h,kind,'negative',neg.sum(),'slopes',np.round(slopes,7),'res',max(res,default=0),'eerr/werr',eerr,werr,'weight',w.sum(),flush=True)
+ return E,U,f,w,d,off
+for R,h in [(200,.1),(400,.1),(800,.1),(800,.05),(1600,.05)]:solve(R,h,'coulomb')
+for kind in ['free','screen','power08','power12','random']:
+ for phase in ([0.,1.,2.] if kind=='random' else [0.]):solve(800,.1,kind,phase=phase)
+for kind in ['coulomb','screen','free']:
+ r=np.arange(1,400)*.1;v={'coulomb':-1/r,'screen':-np.exp(-r/20)/r,'free':np.zeros_like(r)}[kind];d=100+v;off=np.full(len(r)-1,-50.);E,U=eigh_tridiagonal(d,off);f=2*r/.4**1.5*np.exp(-r/.4)*np.sqrt(.1);f/=np.linalg.norm(f);c=U.T@f;t=np.linspace(0,10,101);psi=U@(c[:,None]*np.exp(-1j*E[:,None]*t));Hpsi=d[:,None]*psi+np.vstack([np.zeros((1,len(t))),off[:,None]*psi[:-1]])+np.vstack([off[:,None]*psi[1:],np.zeros((1,len(t)))]);ne=np.max(abs(np.sum(abs(psi)**2,axis=0)-1));en=np.max(abs(np.sum(psi.conj()*Hpsi,axis=0)-np.dot(c*c,E)));assert ne<1e-10 and en<1e-9;print('unitary',kind,ne,en)
+~~~
+
+Falsifiable laboratory discriminator: at fixed independently calibrated Coulomb strength and reduced mass, prepare or engineer a spatial conversion profile f_a; in linear response measure bound integrated strength per energy bin on approach to ionization, and energy-resolved continuum strength above ionization. Calibrate overall coupling g separately. Prediction is matched limiting strengths A(a)/E_B (times g² for coupling spectral measure), with complete dark threshold for a=1 in the ideal model. Local contact limit a->0 has A~64a³, hence fixed normalized probe radius cannot be shrunk without losing integrated strength. Finite lifetimes, screening, external fields, higher partial waves, auxiliary preparation, backreaction at finite coupling and lab resolution need separate modeling. No actual apparatus or experiment claimed.
+
+RESUME HERE / manager handoff: C21 establishes that an infinite independently generated physical bound-state hierarchy can have a smooth matched bound/continuum threshold, and the measured coefficient can be tuned all the way to zero by probe geometry without changing the hierarchy. Exact standard Coulomb mechanism, not arithmetic-specific. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped derivation, manager audit pending; no routine notification. Retire central Coulomb spectrum as direct arithmetic generator (no log energies); do not repeat mesh or radial-power sweeps. If warranted next, examine a distinct many-body collective carrier with experimentally measurable correlations, not another single-particle central potential. P1 OPEN; preserve prior files and schedules.
