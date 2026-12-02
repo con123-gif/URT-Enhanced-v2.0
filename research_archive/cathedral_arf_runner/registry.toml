@@ -30,6 +30,7 @@ exclude = [
   "research_archive/2026-11-11_registry_induced_vacuum/REGISTRY_INDUCED_VACUUM_2026_11_11.py",  # ~3 min: run by its [[check]] and [[job]]
   "research_archive/2026-11-11_q17_flat_link_genericity/Q17_FLAT_LINK_GENERICITY_2026_11_11.py",  # ~12 min: run by its [[check]]
   "research_archive/2026-11-13_cathedral_engine/BENCHMARK.py",          # runs five originals (~3 min): run by its [[check]]
+  "research_archive/2026-12-02_q170_p8_kl_law_beta0/Q170_P8_KL_LAW.py",  # ~2 min (runs Q168): run by its [[check]] and [[job]]
 ]
 per_script_timeout = 120     # seconds
 budget_minutes = 20          # per run; the cursor resumes next run
@@ -3295,6 +3296,18 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q169_p8_second_law_uniform_beta/Q169_P8_SECOND_LAW_UNIFORM.py"
 timeout = 300
 
+# Q170 (Claude, 2026-12-02): declared P/8 readout, invariant starts. OBSTRUCTION: no monotone
+# chi^2 -> KL comparison proves the global KL law (rigorous counterexample pairs at beta = 0, 3, 8);
+# exact beta = 0 local lemma (93/100). The beta = 0 global branch-and-bound is the job
+# q170-p8-kl-law-beta0 (same script with --global). Runs Q168 (hence Q167..Q165) first.
+[[check]]
+id = "research.q170_chi2_route_obstruction"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q170_p8_kl_law_beta0/Q170_P8_KL_LAW.py"
+timeout = 420
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
@@ -4852,3 +4865,11 @@ run = "python3 research_archive/2026-11-24_lean_rh_translation_swarm/integration
 timeout_minutes = 320
 requested_by = "RH manager 30 November 14:15; integration and kernel RUN128 handoff"
 claim = "independent"
+
+[[job]]
+id = "q170-p8-kl-law-beta0"
+question = "Q170 C: at beta = 0, declared P/8 level-resolved readout, orbit-invariant starts: does the rigorous interval branch-and-bound (Q168 machinery, kappa = 0, exact local lemma 93/100 with radius 1/10) certify Dt(Tw) <= Dt(w) on the whole simplex? Exit 0 = THEOREM; non-zero = not certified."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q170_p8_kl_law_beta0/Q170_P8_KL_LAW.py --global"
+timeout_minutes = 300
+requested_by = "Claude"
+claim = "native"
