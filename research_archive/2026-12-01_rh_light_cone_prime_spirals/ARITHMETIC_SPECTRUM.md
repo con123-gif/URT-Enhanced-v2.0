@@ -2845,3 +2845,90 @@ if __name__=='__main__':main()
 Physical test: nearest-neighbor identical-carrier resonator chain, independently calibrate all positive couplings; arrange exact same set in equal pairs and in randomized order; prepare unit action at one end, measure time-resolved return intensity and separately weak-drive source spectral weight near carrier. Compare averaged returns with exponential observation-time sampling and independently measure line areas. Equal-pair W=1/(N+1) versus sample-dependent W under shuffled order; this exact contrast survives any common scaling of couplings (time axis rescales). Require onsite disorder/loss below resolved mode separations; many near-zero modes may be experimentally indistinguishable, finite loss truncates large T. The ideal conservative finite-chain plateau is not an infinite open-system emission law. Results CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model claims, no lab data, no CI rerun claimed.
 
 RESUME HERE / manager handoff: AS25 fulfills P-M20. Retire chiral disorder alone as an arithmetic-spectrum generator. Logarithmic transport in disordered chains is known; finite boundary residue and local return are not evidence of RH law. No user notification. Next distinct candidate only if manager assigns: nonlinearly self-organized reciprocal hopping correlations, test whether matched local coupling statistics but different equilibrium ordering produce a stable physical spectral feature, without externally chosen adjacent pairs. Avoid overlapping threshold lane's material redistribution and manager's moduli selection. P1 OPEN. No protected edits or schedule changes.
+
+
+## AS26 — 2026-12-02 — self-organized bond order, bulk gap versus boundary visibility
+
+P1 OPEN. BOARD blob 753a93f9 assigns local self-organized hopping correlations with matched reordered statistics; AS25 is manager-accepted (preserved). Read root AGENTS, current state/log/protocol/continuity and lane/board. AS25 showed imposed bond ordering changes local zero weight; AS26 replaces imposed order by reciprocal electron-lattice forces. This is ordinary Peierls/SSH physics, not a novelty claim (background https://arxiv.org/abs/2110.00559 and https://arxiv.org/abs/2407.03046). No Cathedral gate work, no primes, golden ratio or zeta targets inserted.
+
+Hypothesis: spontaneous local bond correlations could produce a protected spectral threshold independent of local coupling histogram and boundary placement. Test an even periodic ring N=4m+2 with N bonds, dimensionless deformation q_j, sum q_j=0, hopping b_j=1+q_j, nearest-neighbor spinless Hamiltonian h_{j,j+1}=-b_j=h_{j+1,j}. Electrons occupy lowest F eigenstates (adiabatic zero-temperature Born-Oppenheimer approximation). Effective mechanical Hamiltonian H=p²/2+U, U=sum_{l<F} e_l(h)+K sum q²/2+g sum q^4/4. Energy units J, q dimensionless (physical displacement divided by coupling scale), time sqrt(M_eff/J) where M_eff is inertia for dimensionless q; K,g dimensionless. Local bond force -dU/dq_j uses electronic projector P onto occupied subspace: dU/dq_j=-2P_{j,j+1}+Kq_j+gq_j³, projected to zero-sum tangent. Conservative reduced dynamics; adiabatic following and instantaneous electronic ground state are assumptions, not a full causal electron-phonon evolution or a mechanism for cooling. Independent equilibria by minimization, no claim of global optimality or trajectory convergence.
+
+Exact restricted curvature at half filling F=N/2: put q_j=(-1)^j d, k=2pi l/(N/2). Bloch energies +/- sqrt(4 cos²(k/2)+4d² sin²(k/2)). Thus U''(0)/N=K-Kc(N), Kc=(4/N) sum sin²(k/2)/(2|cos(k/2)|). Odd cell count excludes exact k=pi. The logarithmic growth of Kc with size is due to the near-Fermi denominators (leading 2/pi log N+O(1), via harmonic sums around k=pi), not a logarithmic energy ladder. Negative curvature gives a genuine unstable direction; positive curvature alone is not a global stability proof. The infinite periodic band gap for d!=0 is 4|d|, while finite ring gap is twice the minimum positive Bloch energy. Changing K,g or occupation changes the selected pattern and gap. At non-half-filling the numerical Fourier maximum occurs at index F, consistent with ordinary 2k_F selection, not arithmetic selection.
+
+For an independent boundary probe, freeze the equilibrium bond multiset and put it on an open chain of N+1 sites. Compare alternating placement, its exact reversal (unitarily equivalent full spectrum), random permutations, and sorted contiguous weak-to-strong domains. This is a static probe on the frozen structure, not a new self-consistent open-chain equilibrium. All positive bonds imply exactly one zero eigenvalue and boundary weight W as in AS25. For exact alternating bonds a<b and M=N/2, W_left=(1-r²)/(1-r^{2(M+1)}), r=a/b; W_right=r^{2M} W_left. Reversal leaves every eigenvalue unchanged but exchanges these residues. Hence even a spontaneously selected bulk gap and pinned zero frequency do not select a unique local oscillator response. Return plateau sum w_i² independently computed from boundary eigensystem. Sorted and shuffled controls preserve histogram exactly; smooth constitutive comparison via quartic elasticity (not a literal smooth power-law spatial taper).
+
+Executed OPENBLAS_NUM_THREADS=1 python as26.py locally, exit 0. Initial trial incorrectly compared finite ring gap to infinite band gap; corrected to finite Bloch formula and reran from identical seed. 75 minimizations (five seeded independent starts per 15 configurations), 9 curvature finite differences, 603 open-chain eigensolves (9 groups of 64 permutations plus alternating, reversed, sorted), 3 symplectic Verlet trajectories (same initial perturbation, refinement). Max stationarity residual 4.4137535148980334e-7; maximum curvature discrepancy 5.970497940488428e-8. No numerical CI replay asserted. No fitted target.
+
+N=30,62,94 Kc=2.04893007,2.51182010,2.77688436. At K=1.2,g=0, half-filled equilibrium |d|=.238756269,.238931243,.238931293, ring gap 1.037750725,.975762461,.964497630, Fourier pi fraction >.99999999999999. At K=1.6, |d|=.117495787,.122090386,.122146977. K=3.5 returns near-uniform (|d|<=1.75e-9); g=2 at K=1.2 gives |d|=.206002758,.206343734,.206344024. At fillings F=9,19,29 the peak index exactly F in all three sizes and pi Fourier fraction <1.2e-13. No special number implied. Spread of converged energies across five starts <=5.84e-12 in these tests.
+
+Matched frozen boundary controls at N=94,K=1.2,g=0: alternating weak-first W=.6226422428542293, reversed W=7.973390657174586e-21, median shuffle W=.005205120826078493, sorted W=.030251158176645084. Corresponding smallest positive energy .4820688131711985,.48206881317119654,.04954902294305684,.06505842195526683; plateaus .3899083450593287,.015624999922878392,.09310126405941219,.02030806178567002. N=30 weak-first/reverse W=.6223620626848059/2.819545055008073e-7; N=62 .6226421433946857/4.716211070194605e-14. N=94 K=1.6 W=.3880102612144859 vs reversed 3.679741825249095e-11 vs median shuffle .012687307904284033; g=2 K=1.2 W=.5671651113984805 vs reversed 4.579881333290627e-18 vs median shuffle .006586884042137321. These are finite ensemble medians, not inference of universal shuffle exponents.
+
+Conservative reduced trajectory N=30,K=1.2,g=0, initial q random amplitude .001, initial p=0; dt=.04,.02,.01: max absolute energy drift 3.548694742860903e-5,8.871407164434686e-6,2.2178759202517995e-6 in units J. At finest resolution |d| at t=4,8,12,16,20,24 is .0005371915747,.0213161636532,.3419625230134,.1156915137851,.00322913195393,.00000373683204523. Max |d|=.3884870379325. Thus autonomous instability grows from random perturbation and recurs instead of relaxing to the minimum: mechanical energy conservation does not by itself imply equilibration. Mean q and p preserved to 1e-12.
+
+Executed code (save as as26.py):
+~~~python
+import numpy as np
+from scipy.optimize import minimize
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import logsumexp
+rng=np.random.default_rng(26120226)
+
+def energy(x,K,g,F):
+    n=len(x); i=np.arange(n); j=(i+1)%n
+    q=x-x.mean(); b=1+q
+    H=np.zeros((n,n)); H[i,j]=H[j,i]=-b
+    E,V=np.linalg.eigh(H); P=V[:,:F]; Pedge=np.sum(P[i]*P[j],axis=1)
+    u=E[:F].sum()+K*(q@q)/2+g*np.sum(q**4)/4+n*x.mean()**2/2
+    G=-2*Pedge+K*q+g*q**3; G=G-G.mean()+x.mean()
+    return u,G,E
+
+def obs(b):
+    E,V=eigh_tridiagonal(np.zeros(len(b)+1),-b,lapack_driver='stev'); w=V[0]**2
+    s=np.r_[0,np.cumsum(np.log(b[::2]/b[1::2]))]; lw=-logsumexp(2*s)
+    assert abs(w[len(b)//2]-np.exp(lw))<1e-9
+    assert abs(E[len(b)//2])<1e-12 and abs(w.sum()-1)<1e-12
+    return np.array([np.exp(lw),E[len(b)//2+1],w@w])
+
+def main():
+    maxgrad=0; cases=0; maxfd=0
+    for n in [30,62,94]:
+        k=2*np.pi*np.arange(n//2)/(n//2); kc=4*np.sum(np.sin(k/2)**2/(2*abs(np.cos(k/2))))/n
+        d=(-1.)**np.arange(n); eps=1e-5
+        for K in [1.2,1.6,3.5]:
+            h=(energy(eps*d,K,0,n//2)[1]-energy(-eps*d,K,0,n//2)[1])@d/(2*eps*n)
+            maxfd=max(maxfd,abs(h-(K-kc))); assert abs(h-(K-kc))<1e-6
+        for K,g,F in [(1.2,0,n//2),(1.6,0,n//2),(3.5,0,n//2),(1.2,2,n//2),(1.2,0,2*(n//6)-1)]:
+            best=None; vals=[]
+            for _ in range(5):
+                r=minimize(lambda x:energy(x,K,g,F)[:2],rng.normal(0,.03,n),jac=True,method='L-BFGS-B',options={'gtol':1e-10,'ftol':1e-14,'maxiter':2000})
+                q=r.x-r.x.mean(); U,G,E=energy(q,K,g,F); err=max(abs(G)); maxgrad=max(maxgrad,err); cases+=1
+                assert err<1e-5 and min(1+q)>0
+                vals.append(U)
+                if best is None or U<best[0]:best=(U,q,E)
+            U,q,E=best; b=1+q; spec=abs(np.fft.rfft(q)); peak=np.argmax(spec[1:])+1
+            delta=abs(q@d/n); frac=spec[n//2]**2/max(1e-28,np.sum(spec[1:]**2)); gap=E[F]-E[F-1]
+            if F==n//2 and K<kc:
+                assert frac>.99999 and abs(gap-2*np.min(np.sqrt(4*np.cos(k/2)**2+4*delta**2*np.sin(k/2)**2)))<1e-5
+                b=np.roll(b,int(b[0]>b[1])); A=obs(b); B=obs(b[::-1]); null=[]
+                for _ in range(64):
+                    z=rng.permutation(b); assert np.array_equal(np.sort(z),np.sort(b)); null.append(obs(z))
+                smooth=obs(np.sort(b)); r2=(b[0]/b[1])**2; pred=(1-r2)/(1-r2**(n//2+1))
+                assert abs(A[0]-pred)<1e-5
+                print('match',n,K,g,'W,gap,plateau',A.tolist(),B.tolist(),np.median(null,axis=0).tolist(),smooth.tolist())
+            print('eq',n,K,g,F,'kc',round(kc,8),'delta',delta,'gap',gap,'peak',peak,'pi_frac',frac,'energy gain/site',(energy(np.zeros(n),K,g,F)[0]-U)/n,'start spread',max(vals)-min(vals))
+    print('optimizations',cases,'max residual',maxgrad,'max curvature err',maxfd)
+    n=30; K=1.2; g=0; d=(-1.)**np.arange(n); x=rng.normal(0,1e-3,n); x-=x.mean(); x0=x.copy()
+    for dt in [.04,.02,.01]:
+        x=x0.copy(); v=np.zeros(n); U,G,_=energy(x,K,g,n//2); total=U; drift=0; maxd=0; rows=[]
+        for j in range(round(24/dt)):
+            v-=dt*G/2; x+=dt*v; U,G,_=energy(x,K,g,n//2); v-=dt*G/2
+            drift=max(drift,abs(U+v@v/2-total)); maxd=max(maxd,abs(x@d/n))
+            if (j+1)%round(4/dt)==0: rows.append(abs(x@d/n))
+        assert drift<.01 and max(abs(x.mean()),abs(v.mean()))<1e-12
+        print('trajectory',dt,'max drift',drift,'dimer at t4..24',rows,'max dimer',maxd)
+if __name__=='__main__':main()
+~~~
+
+Physical test: ring with tunable electron-lattice coupling, fixed mean bond length, calibrate mechanical stiffness, carrier hopping and particle density independently. Measure initial growth/restoring force of staggered distortion, band gap and distortion Fourier peak while varying filling and stiffness; distinguish quasi-static low-temperature equilibrium from isolated dynamics. Freeze calibrated bonds into odd resonator chain and swap endpoints, measure zero line integrated area and bulk gap separately. Reversal predicts identical eigenfrequencies but exponentially different endpoint line areas in dimer phase. Thermal fluctuations, finite electron relaxation, quantum lattice motion, real atomic displacement inertia rather than independent bond inertia, and loss can change the effective dynamics. No lab data. Exact model relations CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; numerical observations finite only.
+
+RESUME HERE / manager handoff: AS26 fulfills latest BOARD arithmetic spectrum assignment. Retire spontaneous Peierls bond order alone as arithmetic generator; the logarithmic instability susceptibility, energy gap and endpoint spectral response have separate causes and none is RH-specific. No user notification. Next candidate only if board agrees: coupled electronic/lattice finite-frequency response beyond instantaneous ground-state assumption, measure whether genuinely retarded reciprocal feedback changes the selected bulk frequencies or merely shifts the conventional 2k_F feature; avoid duplicating Cone Energy mobile polarizer and Log Time mediator lanes. P1 OPEN. Preserve history and schedules.
