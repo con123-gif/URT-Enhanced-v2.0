@@ -794,3 +794,95 @@ Random area 3.15309618159 versus pi for both other profiles. Random phases [2.48
 Use a curved membrane with the same total intrinsic area in the two taper shapes, calibrated c,L0 and Dirichlet sides. Excite first transverse mode with shaped forcing, then measure a full spatially resolved resonance spectrum with independent transverse channels; count frequencies below k=c-independent dimensionless Omega L0/c. As the band increases (within the finite-horn turning-point limit), the first-channel exponential count is logarithmically enhanced over a finite uniform guide, but the fraction of full modes it represents falls. Equal-area power taper changes the projected count to k^(3/2) without changing the leading total count. Bounded taper disorder leaves the leading logarithm. These controls distinguish a generic geometric logarithm from an arithmetic physical law. This is a scoped no-go for identifying the complete ordinary scalar membrane spectrum with zeta ordinates, not a falsification of the broader RH-as-physics hypothesis. No prime statistics, zeta fluctuations, or dynamically selected critical exponent generated. Familiar geometric/Weyl effects, no substantive fundamental discovery and no user notification. P1 remains open.
 
 RESUME HERE: retain the positive-energy continuum model and distinguish transverse filtering from actual dynamics. Next test whether weak local, nonseparable conservative coupling can make the first sector a robust *observable* rather than an imposed projection: measure mode-resolved spectral weights/leakage under a fixed independently chosen local coupling and realistic finite probe bandwidth, compare matched zero-coupling and random modulation. Do not count another fixed-sector k log k law as new. Coordinate with certification lane to avoid duplicating their compliance budget; this lane owns spatial transverse mixing and waveguide geometry, not abstract residue sums.
+
+
+## Physics cycle P-G6 — 2026-12-02 UTC: local inertial mixing destroys exact transverse isolation; finite-band spectral-weight experiment
+
+Status: model-level analytic result and executed local numerical experiment, independent audit pending; physical identification OPEN. P1 remains open. Read root AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c, research state 6f4970ee908da100443293f993485a28a1d34382, manager board 3520c09cd7f586845a98c8ce035ad5ca864e4c39 (P-M5 assigns transverse waveguide opening and accessible counts), own P-G5, peer CERTIFICATION.md 0e74f634e8d1037339e60a639c6f3fad42d03103 (tree port absorption budget; not duplicated). Prior full chat transcripts not recovered this cycle. P-G5 already derived fixed-sector logarithmic count vs full quadratic Weyl count, so neither counted as new. Old archives, physical gates, workflows, board and peer files unchanged.
+
+### Independent local positive-energy model and exact obstruction
+
+Take the P-G5 intrinsic membrane strip, now finite 0<x<L=6.5, 0<y<pi, all boundaries Dirichlet. Metric L0²(dx²+f(x)²dy²), dimensionless time ct_phys/L0; f=exp(-x) or (1+x)^(-2). Keep uniform tension and modulate the surface inertial density relative to its base value by m(x,y)=1+epsilon b(x)cos(y), with |epsilon| ||b||_infty<1. No arithmetic input; this is a specified, experimentally manufacturable perturbation, not a dynamically derived taper. Baseline b=exp(-x/2); random smooth b and power-law b are controls. For longitudinal control m=1+epsilon b(x)/sqrt(2), the same integrated squared density perturbation under area f dx dy. Energy is E=(1/2)int [m f u_t²+f u_x²+f^(-1)u_y²]dxdy, conserved by m u_tt=f^(-1)(f u_x)_x+f^(-2)u_yy; section flux remains J=-int f u_t u_x dy. Local intrinsic characteristic speed is 1/sqrt(m), positive and bounded. Physical frequencies Omega=ck/L0, with k dimensionless. No gain or nonconservative mode selection.
+
+Write u=f^(-1/2)sum_j v_j(x) sqrt(2/pi)sin(jy). The exact mass operator has diagonal I and nearest-sector entries epsilon b/2, since cos y sin(jy)=[sin((j+1)y)+sin((j-1)y)]/2. The stiffness is diagonal by sector H_j=-d²/dx²+j²/f²+q, q=(log f)''/2+((log f)')²/4. Real modes solve H v=k² M v, M positive. For every epsilon !=0 and b nonzero almost everywhere, NO nonzero eigenmode of positive frequency lies wholly in j=1: the j=2 equation would imply 0=k² epsilon b v_1/2, hence v_1=0. Likewise a finite-energy time-dependent solution remaining purely in j=1 would have b v_1,tt=0 and H_1 v_1=0; Dirichlet positivity then forces zero. This excludes exact first-channel isolation under even arbitrarily weak transverse inertial variation in this model, but not approximate isolation, a different symmetry, or other dynamics. In the longitudinal control the mass is diagonal by j and isolation is exact. This is not an RH claim.
+
+In the finite Galerkin model let B denote injection of the retained first-sector coordinates; G=B^T M B. Normalize real eigenvectors v_alpha by v_alpha^T M v_beta=delta. For an ensemble of M-orthonormal initial velocities spanning the first-sector retained basis with equal kinetic energy, the mode's total spectral weight across preparations is
+    w_alpha= v_alpha^T M B G^(-1) B^T M v_alpha.
+It is the squared M-orthogonal projection norm, 0<=w<=1, not the raw first-coordinate Euclidean norm. Completeness gives sum_alpha w_alpha=rank B exactly (finite basis). Each normalized initial velocity's energy fraction in mode alpha is its squared M-overlap; sum over preparations yields w. This defines a multi-profile impulse/velocity measurement, not the response of a single point transducer; frequency-resolved free oscillations or a spatially resolved modal fit could estimate it. No finite-band damping model needed for this mode-resolved observable; actual resolution, noise and probe efficiency must be measured. For band I use total S=sum_I w, effective number N_eff=S²/sum_I w², strong count #w>.5, and spread metric L_I=sum_I w(1-w)/S=1-S/N_eff. The latter measures weighted projection dilution, not literal lost energy. A fixed frequency-independent symmetry projector is not protected by positive energy alone. The first-sector sum rule by itself says nothing about zeta fluctuations.
+
+### Executed numerical experiment with controls
+
+Local container OPENBLAS_NUM_THREADS=1 python /tmp/pg6.py, exit 0. Full reproduction below (same algorithm, no repository CI claim). FD radial H_j with endpoint Dirichlet; retain all unperturbed grid eigenvectors below K² in each j. For these monotone potentials, first empty j guarantees all later empty. Solve full generalized symmetric eigenproblem on projected basis, not just first-order perturbation. The mass perturbation is integrated in retained radial basis; random and power b profiles are RMS matched under the discrete f area weight; longitudinal control has exact analytic angular RMS match. One seed, not population inference. Probe basis depends on cutoff; cutoff and radial resolution tested separately. Units chosen before spectral evaluation. No zeta values used. Coarse grid and finite Galerkin truncation are not certified continuum spectrum.
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal,eigh
+from scipy.integrate import trapezoid
+L=6.5
+bands=[(4,8),(8,16),(16,24),(24,32)]
+rng=np.random.default_rng(2026120201)
+phase=rng.uniform(0,2*np.pi,4)
+freq=np.array([.7,1.3,2.1,3.2])
+def basis(shape,h,K):
+ n=round(L/h); h=L/n;x=np.arange(1,n)*h
+ f=np.exp(-x) if shape=='exp' else (1+x)**-2
+ q=np.full_like(x,.25) if shape=='exp' else 2/(1+x)**2
+ B=[];lam=[]
+ for j in range(1,int(K)+1):
+  e,v=eigh_tridiagonal(2/h**2+q+(j/f)**2,np.full(n-2,-1/h**2),select='v',select_range=(0.,K*K))
+  if len(e)==0: break
+  B.append(v);lam.extend(e)
+ return x,h,f,B,np.array(lam)
+def model(shape,h,K,kind,eps):
+ x,h,f,B,lam=basis(shape,h,K);n=len(lam);sizes=[v.shape[1] for v in B];i=np.r_[0,np.cumsum(sizes)];m=sizes[0]
+ b=np.exp(-x/2)
+ if kind=='power_profile':
+  br=(1+x)**-1
+  b=br*np.sqrt(trapezoid(f*b*b,x)/trapezoid(f*br*br,x))
+ if kind=='random':
+  br=np.cos(x[:,None]*freq+phase).mean(axis=1)
+  b=br*np.sqrt(trapezoid(f*b*b,x)/trapezoid(f*br*br,x))
+ assert eps*np.max(abs(b))<1
+ M=np.eye(n)
+ if kind=='longitudinal':
+  for j,v in enumerate(B):M[i[j]:i[j+1],i[j]:i[j+1]]+=eps/np.sqrt(2)*v.T@(b[:,None]*v)
+ else:
+  for j in range(len(B)-1):
+   c=eps/2*B[j].T@(b[:,None]*B[j+1]);M[i[j]:i[j+1],i[j+1]:i[j+2]]=c;M[i[j+1]:i[j+2],i[j]:i[j+1]]=c.T
+ ev,V=eigh(np.diag(lam),M,check_finite=False,driver='gvd'); assert ev.min()>0
+ MV=M@V; err=np.max(abs(V.T@MV-np.eye(n)));res=np.max(np.linalg.norm(lam[:,None]*V-MV*ev,axis=0)/(1+ev));assert err<1e-9 and res<1e-9
+ G=M[:m,:m];C=np.linalg.cholesky(G); z=np.linalg.solve(C,MV[:m]);w=np.sum(z*z,axis=0);assert min(w)>=0 and max(w)<1+1e-9 and abs(w.sum()-m)<1e-8
+ k=np.sqrt(ev); out=[]
+ for a,b0 in bands:
+  ww=w[(k>=a)&(k<b0)]; s=ww.sum();out.append((len(ww),float(s),int(np.sum(ww>.5)),float(s*s/(ww@ww)) if s else 0.,float(np.sum(ww*(1-ww))/s) if s else 0.))
+ print(shape,h,K,kind,eps,'basis',n,m,'massbound',eps*np.max(abs(b)),'rms',np.sqrt(trapezoid(f*b*b,x)/trapezoid(f,x)),'err',err,res,'sum',w.sum(),'bands',out,flush=True)
+ return out
+print('phases',phase)
+for shape in ['exp','power']:
+ for kind,eps in [('mix',0),('mix',.08),('mix',.2),('longitudinal',.2),('random',.2),('power_profile',.2)]:model(shape,.0125,44,kind,eps)
+for K,h in [(52,.0125),(52,.00625)]:
+ for kind,eps in [('mix',0),('mix',.2),('random',.2)]:model('exp',h,K,kind,eps)
+~~~
+
+Actual output summary: 18 full eigenproblems, all positivity, mass orthogonality, residual and completeness assertions completed. Max normalized residual 9.43e-14; max entrywise orthogonality error 4.56e-15; sum-rule discrepancy at most 4.3e-14. Seed phases [3.82606553,4.74599472,3.25660056,.24593546]. Retained bases exp 441/49 first-sector, power 365/68; refined exp 625/61 and 622/60. Below, each entry is (mode count, S, strong count, N_eff, L_I), rounded, h=.0125 K=44 unless stated.
+
+| Shape/control | [4,8) | [8,16) | [16,24) | [24,32) |
+|---|---|---|---|---|
+| exp zero |9,3,3,3,0|39,8,8,8,0|70,10,10,10,0|105,10,10,10,0|
+| exp .08 mix |9,3.024,3,3.218,.0604|39,7.999,8,10.930,.2682|71,9.913,9,16.236,.3895|104,10.035,8,22.270,.5494|
+| exp .2 mix |8,3.011,3,3.711,.1886|40,8.178,4,15.802,.4825|71,9.548,2,29.876,.6804|103,10.446,0,44.915,.7674|
+| exp longitudinal .2 |11,4,4,4,0|42,8,8,8,0|79,10,10,10,0|115,10,10,10,0|
+| exp random .2 |8,3.020,3,3.405,.1133|40,8.121,8,11.452,.2909|70,9.538,8,19.945,.5218|104,10.709,8,26.052,.5889|
+| exp power b .2 |8,3.012,3,3.696,.1851|40,8.169,5,15.515,.4735|72,9.576,2,29.368,.6739|102,10.431,0,45.654,.7715|
+| power zero |5,2,2,2,0|30,9,9,9,0|60,13,13,13,0|83,15,15,15,0|
+| power .08 mix |5,2.018,2,2.633,.2335|31,9.889,10,11.600,.1475|57,12.002,11,16.981,.2932|85,14.994,14,25.015,.4006|
+| power .2 mix |5,2.111,2,2.996,.2955|30,9.582,10,13.685,.2998|58,11.920,9,26.662,.5529|86,15.576,9,40.265,.6132|
+| power longitudinal .2 |7,3,3,3,0|32,9,9,9,0|64,13,13,13,0|95,16,16,16,0|
+| power random .2 |5,2.052,2,2.759,.2563|31,9.841,10,12.590,.2183|57,11.948,11,20.577,.4193|85,15.282,12,32.876,.5352|
+| power power b .2 |5,2.111,2,2.995,.2953|30,9.592,10,13.611,.2952|58,11.928,5,27.763,.5704|86,15.573,11,39.825,.6090|
+
+Exp .2 mix highest band cutoff 44->52 at h=.0125: N_eff 44.9146->44.9268, strong count 0 in both; refining h=.00625 gives (102,10.2307,0,45.3976,.77464). Exp random .2 same band N_eff 26.0518->25.9299->25.0276, strong count 8 throughout; finest result (103,10.2905,8,25.0276,.58884). Exp zero highest band unchanged (105,10,10,10,0). At finest exp .2 mix first three bands (8,3.0107,3,3.7099,.18847), (40,8.1734,5,15.7343,.48054), (71,9.5453,2,29.8826,.68057). Finite-grid band-boundary sensitivity and small changes in strong count remain; no rigorous continuum numerical enclosure. All measured b perturbations bounded (maximum grid eps|b| .338435); continuum random profile positivity also follows from |mean cos|<=1 and finite RMS normalization, with these sampled profiles giving scaling <~2; for actual manufactured specimen must independently check max density contrast. Equal RMS is not equal peak or spectral correlation: random profile has higher peak and less high-band dilution than smooth monotonic control, so RMS alone does not fix accessibility.
+
+### Physical conclusion / handoff
+
+Prediction for this particular conservative membrane: transverse inertial modulation distributes first-channel actuation weight across many mixed resonances; in the tested exponential guide the [24,32) band has about ten units of projected weight but an effective 45 modes, none carrying >half first-sector weight at epsilon=.2. Matched longitudinal perturbation keeps pure channels; matched random and power b and power shape also produce dilution, so this is not a distinctive prime or zeta signature. In an actual instrument need finite actuator basis, calibrated density, multi-profile forcing and modal resolution; test measured weights, not thresholded peak counts alone. No prime statistics, zeta amplitudes, RH, physical critical line or dynamically selected projection emerged. This is a scoped mechanism limitation, not decisive falsification of RH as physical law or a substantial new fundamental discovery. No user notification. P1 OPEN; manager may audit exact selection rule and numerical convergence. RESUME HERE: avoid repeating transverse mixing sweeps; next examine whether a genuinely conserved polarization or topological boundary condition can isolate a single channel under local geometric perturbations without externally projecting it. A fixed scalar Dirichlet first sector is not protected. If no independent mechanism, retire this ordinary membrane generator and move to a different local causal geometry after board coordination.
