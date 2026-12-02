@@ -1006,3 +1006,101 @@ Measured F at eta=1e-13 and slopes for q=.8 (d=1.4,1,.75,.5,.25): 2.92769507 / .
 Physical test: identical coupled optical/microwave resonators with attached transmission lines (same band, no absorbing onsite terms). Measure port quadrature versus drive switch-on rate and frequency-window integrated spectral weight, compare odd-only versus equal split at fixed interface sum, then flat/power taper and fabrication jitter. Frequency and time units measured using A; finite cell depth, finite lead reflection time, loss floor and bandwidth constrain observable scaling. A measured d=.5 alone is not evidence of RH or arithmetic. Mechanism predicts it can be changed continuously by dimer ratio and removed by redistribution of radiative access. Independent audit pending, internal model only. No routine user notification.
 
 RESUME HERE: P1 OPEN. Next single action: test whether radiation through one shared propagating channel (rather than independent per-cell leads) causes coherent cross-cell self-energy and selects an exponent robust to phase delay and dimer perturbation. Derive from a real conservative bus, compare equal budget independent leads, distinguish dark states and propagating flux; do not stipulate zeta or fit a critical exponent. Manager may consolidate this owned note. Preserve previous work and existing schedule.
+
+
+## P-Z7 — 2026-12-02: common conservative waveguide makes the marginal response phase-sensitive
+
+Preflight: read AGENTS, continuity, current state/log/protocol headers, BOARD P-M7 and ZERO_EXCLUSION P-Z6 (blob 4e39bca82e6c489a6b0a0b99f7c7ba7daf6fdcfe). No older project edits. This is the exact manager shared-bus handoff, not a new RH criterion. Internal theorem / physical identification pending; independent audit pending. No laboratory, CI or novelty claim.
+
+### Model, physical flux and exact phase distinction
+Use e_n,o_n chain with a_n=q^n,b_n=r q^n, 0<q<1, frequency unit A=1. Attach o_n to site x_n=L n of ONE doubly-infinite tight-binding bus (hopping B=2) by g_n=sqrt(2B kappa q^n), kappa=.25. Integer L=2 or 4. Compare independent identical infinite buses, one for each o_n, at same total interface sum 2B kappa/(1-q) and same local density of states; bare chain is additional control. This is a different per-site coupling normalization from P-Z6's semi-infinite buses, explicitly matched here. Bus geometry differs by physical spacing, not by arbitrary phase insertion. All hoppings are real; full bounded self-adjoint Hamiltonian conserves norm and quadratic energy, positive after common carrier shift; time units A^-1. The bus carries lattice current 2B Im(conj(psi_j) psi_(j+1)) up to orientation, with bounded group speed 2B lattice sites per unit time. No prime, golden, zeta or RH inputs.
+
+For z in upper half-plane let R=sqrt(z^2-4B^2) with branch R~z. Solve the second-order lattice recurrence and the point source jump to get bus resolvent G_d(z)=((z-R)/(2B))^|d|/R. At real E=2B cos k, 0<k<pi, self-energy Sigma_nm=g_n g_m G_(x_n-x_m)(E+i0). The exact outgoing spectral flux quadratic form is
+ -2 Im(y* Sigma y) = ( |sum g_n y_n exp(i k x_n)|^2 + |sum g_n y_n exp(-i k x_n)|^2 )/(2B sin k).
+Here y are odd-site amplitudes; sums converge by Cauchy-Schwarz for l2 y. This is the outgoing two-channel flux, not a dissipative term in the full Hamiltonian. Vanishing radiation requires BOTH amplitudes vanish, not a scalar norm argument. At E=0 k=pi/2 and even L, flux rank collapses to one. L=2 is alternating and L=4 constant phase at band center. A zero-energy l2 eigenstate must have every odd amplitude zero by even equations (a0 nonzero then recursion). The bus is then homogeneous, hence zero by l2. Odd equations require even amplitudes (-1/r)^n times initial. Thus a dark zero atom exists iff r>1, with port weight 1-r^-2; r<=1 has no zero atom. Nonzero embedded poles are NOT ruled out; no claim of complete irreversible relaxation in this shared-bus model.
+
+For z=i eta, let alpha=asinh(eta/(2B)). Bus elimination gives odd block i D with
+ D_nm=eta delta_nm + [g_n g_m/sqrt(eta^2+4B^2)] (-1)^((L/2)(n-m)) exp(-L alpha |n-m|).
+D>=eta I (the Toeplitz exponential is positive, by geometric Fourier series). Define (Cy)_n=a_n y_n+b_(n-1)y_(n-1), omitting second term at n=0. Exactly as P-Z6,
+ F(eta)=-Im <e0,(i eta-H)^-1 e0>
+ = min_y { ||e0-Cy||^2/eta + y* D y }.
+This follows by completing the positive quadratic; minimizer exists for eta>0. F is driven quadrature per unit drive, units inverse frequency. Compare at fixed eta, not arbitrary time reparametrization.
+
+### Three different critical laws at identical local coupling budget
+At r=sqrt(q), define M=floor(log(1/eta)/log(1/q)), so q^M comparable to eta. In what follows constants depend on fixed q,B,kappa,L. For trial y_n=(-r/q)^n for 0<=n<M, zero elsewhere, residual norm r^M; eta||y||^2=O(1). Put t_n=(-1)^n q^(n/2)y_n; for this trial t_n=1 on first M sites. The radiative quadratic equals K_eta sum u_n* u_m exp(-L alpha|n-m|), K_eta=2B kappa/sqrt(eta^2+4B^2), with u_n=t_n for L=2 and u_n=(-1)^n t_n for L=4. Since |1-exp(-L alpha d)|<=L alpha d, trial error relative to rank-one sum is O(eta M^3)=o(1). L=2 gives O(M^2), L=4 gives O(1). Independent buses have diagonal radiative cost comparable to M; P-Z6 marginal proof applies to give asymp M.
+
+Proof of L=2 lower bound, retaining coherence: let y be minimizer and e=Cy-e0, then ||e||<=sqrt(eta F), eta||y||^2<=F. At criticality the exact recurrence is t_n-t_(n-1)=(-1)^n r^-n e_n for n>=1 and t0=1+e0 (e0 here denotes residual component). Thus |t_n-1|<=C sqrt(eta F) r^-n. Sum on n<M gives O(sqrt F) total deviation, using r^M comparable to sqrt eta. Tail sum on n>=M is <= (sum_(n>=M) q^n /eta)^1/2 sqrt F = O(sqrt F). Similarly first absolute moment is O(M^2+(M+1)sqrt F), by geometric Cauchy-Schwarz for tail. Consequently S=sum t_n satisfies |S|>=M-C sqrt F; sum |t_n|=O(M+sqrt F). For minimizer F<=C M^2 from trial, so the radiative quadratic differs from K_eta |S|^2 by at most C eta M^3=o(1), using |n-m|<=n+m. Hence M<=|S|+C sqrt F<=C' sqrt(F+o(1)), yielding F>=c M^2. For L=4 lower bound, D>=eta I gives F>=bare F. Bare lower: use equivalent variational supremum |x0|^2/[eta||x||^2+||C*x||^2/eta], choose x_n=(-1/r)^n through M then zero. Norm squared O(r^-2M); C*x only terminal (q/r)^M; denominator O(1). This proves bare and L=4 F>=c>0. Therefore the actual same-budget critical response is
+ L=2 shared F asymp log^2(1/eta), independent F asymp log(1/eta), L=4 shared F asymp 1.
+The log factors are not chosen by fitting a spectral density. They arise from coherent radiation of the physical lattice modes. Off critical r^2>q, same truncated y upper bound using sum |q^(n/2)y_n| geometric gives F<=C eta^(d-1), d=log(r^2)/log q in (0,1); bare variational test x as above gives matching lower for either shared spacing. Thus exponent still continuously tunable, and marginal enhancement can be removed by phase geometry. For r^2<q trial bounds F above uniformly; no positive lower or exact limit claimed. For fixed finite N and then eta->0, C invertible and minimization converges to y=C^-1e0 by residual term; D converges. Exact F(0+) at criticality is kappa N^2 for L=2, kappa N for independent, kappa (N mod 2)^2 for L=4. This is an additional sharp even/odd dark control. Limits N->infty and eta->0 do not commute. Finite-array zero output is destructive interference, not a zero atom.
+
+### Executed certificate (local Python, no CI)
+OPENBLAS_NUM_THREADS=1 python /tmp/pz7.py exit 0 for main run. Bus finite segment from first to last attachment, with exact semi-infinite endpoint self-energies (z-R)/2, so this is exact infinite bus elimination for finite N. 15 critical parameter points times four architectures, two shared depth extensions at each, 156 off-critical comparisons, six profile controls; exact current/resolvent identity checked for shared sparse solves. In a separate finite-parity test, the original 1e-9 relative current identity assertion failed near dark response ~1e-10 (cancellation). Re-ran with scaled absolute identity tolerance 1e-9 and all parity assertions below passed; do NOT claim the original strict relative check passed for these dark cases. No other failed assertions. Reproducible code (main and separate parity check):
+
+~~~python
+import numpy as np
+from scipy.sparse import coo_matrix,diags
+from scipy.sparse.linalg import spsolve
+B=2.;kap=.25
+def model(q,r,N,eta,mode='shared',L=2,profile='scale',seed=0,parity=False):
+ n=np.arange(N);f=q**n
+ if profile=='power': f=1/(1+n*(1/q-1))
+ if profile=='flat': f=np.ones(N)
+ if profile=='jitter':
+  u=np.exp(np.random.default_rng(seed).uniform(-.1,.1,N));u[0]=1;f*=u
+ a=f;b=r*f;g=np.sqrt(2*B*kap*q**n)
+ z=1j*eta;root=1j*np.sqrt(eta**2+4*B**2);surf=(z-root)/2
+ if mode in ['independent','bare']:
+  D=eta+(g*g/abs(root) if mode=='independent' else 0);h=0.
+  for k in range(N-1,-1,-1):
+   h=1/((D[k] if np.ndim(D) else D)+b[k]**2*h)
+   h=1/(eta+a[k]**2*h)
+  return h
+ M=L*(N-1)+1;size=2*N+M;i=[];j=[];v=[]
+ def edge(x,y,t):i.extend([x,y]);j.extend([y,x]);v.extend([t,t])
+ for k in range(N):
+  edge(2*k,2*k+1,a[k]);edge(2*k+1,2*N+L*k,g[k])
+  if k+1<N:edge(2*k+1,2*k+2,b[k])
+ for k in range(M-1):edge(2*N+k,2*N+k+1,B)
+ J=coo_matrix((v,(i,j)),shape=(size,size)).tocsc()
+ d=np.full(size,z);d[2*N]-=surf;d[-1]-=surf
+ e=np.zeros(size);e[0]=1
+ x=spsolve(diags(d,format='csc')-J,e);F=-x[0].imag
+ check=eta*np.vdot(x,x).real-surf.imag*(abs(x[2*N])**2+abs(x[-1])**2)
+ if parity:assert abs(F-check)<1e-9*max(1.,abs(F),abs(check)) and F>0
+ else:assert abs(F/check-1)<1e-9 and F>0
+ return F
+for q in [.55,.7,.85]:
+ r=np.sqrt(q)
+ for eta in [1e-4,1e-6,1e-8,1e-10,1e-12]:
+  N=int(np.ceil(3*np.log(1/eta)/np.log(1/q)))+20
+  vals=[model(q,r,N,eta,L=L) for L in [2,4]]+[model(q,r,N,eta,mode=m) for m in ['independent','bare']]
+  vals2=[model(q,r,N+40,eta,L=L) for L in [2,4]]
+  assert max(abs(np.array(vals2)/vals[:2]-1))<1e-8
+  print('critical',q,eta,N,*vals)
+for d in [.4,.7,1.3]:
+ q=.7;r=q**(d/2);z=np.logspace(-6,-12,13)
+ for mode,L in [('shared',2),('shared',4),('independent',2),('bare',2)]:
+  vals=[model(q,r,300,e,mode,L) for e in z]
+  print('off',d,mode,L,vals[-1],-np.polyfit(np.log(z[-7:]),np.log(vals[-7:]),1)[0])
+for profile in ['flat','power','jitter']:
+ for seed in (range(4) if profile=='jitter' else [0]):
+  print('control',profile,seed,[model(.7,np.sqrt(.7),300,1e-12,L=L,profile=profile,seed=seed) for L in [2,4]])
+for N in [2,3,4,7,8,12]:
+ q=.7;r=np.sqrt(q);eta=1e-10
+ a=model(q,r,N,eta,L=2,parity=True);b=model(q,r,N,eta,L=4,parity=True)
+ c=model(q,r,N,eta,mode='independent')
+ assert abs(a/(kap*N*N)-1)<1e-6 and abs(c/(kap*N)-1)<1e-6
+ if N%2:assert abs(b/kap-1)<1e-6
+ else:assert b<1e-6
+ print('finite',N,a,b,c)
+~~~
+
+Measured critical eta=1e-12, columns L2,L4,independent,bare:
+ q=.55: 166.7423490,.9065550,11.5916088,.8611736
+ q=.7: 213.5789759,.9537079,18.3832759,.9146912
+ q=.85: 239.7911443,.9878607,37.4509197,.9601846
+At q=.7 eta=1e-4 same columns 19.5302127,.9540404,5.4810542,.9146531. At q=.7,d=.4 slopes from last seven points .600572,.599959,.599935,.599959; d=.7 slopes .310477,.299980,.300396,.300000 (finite slope deviation for bright case retained, no fitting of inputs). For d=1.3 shared bright/dark F at eta=1e-12 are 16.12698/.041232, not claimed limiting constants. Flat/power controls at q=.7 critical eta=1e-12: bright/dark 2.7777778/.0865052 and 11.1111111/.0586679; four bounded correlated jitter seeds bright 213.4788..217.1188, dark .89927..1.02752. Jitter is finite control only: no claim of uniform destructive law under arbitrary correlated disorder (alternating sum can acquire coherent bias). Finite N parity at N=2,3,4,7,8,12 bright F 1.0000000001,2.2499999994,3.9999999965,12.2499999192,15.9999998230,35.9999976537; dark F 2.93e-10,.2500000004,8.38e-10,.2500000025,4.01e-9,1.69e-8; independent .5000000002,.7500000003,1.0000000005,1.7500000009,2.0000000010,3.0000000003.
+
+Physical test: couple calibrated dimer resonators to a common lossless transmission lattice with spacing two or four bus periods, same calibrated g_n and same bus dispersion. Drive at band center with finite switch-on rate eta A, measure port quadrature AND power carried by left/right output channels. Compare independent lines and flat/power taper; keep r^2=q calibrated by hopping ratios. Finite-array parity provides a discrimination independent of fitted exponent. The infinite scaling window requires sufficiently deep chain and bus without returning reflections; disorder, loss, finite carrier bandwidth and phase mismatch can spoil it. The flux identity is mathematical, not a hardware measurement. This is a specific counterexample to selection of a universal threshold from conservation plus recursive hierarchy plus coherent radiation: same local budgets yield three different marginal laws. No prime statistics or zeta modes generated; no general falsification of RH as a physical law. Manager may independently audit. No routine notification.
+
+RESUME HERE: P1 OPEN. Next action: quantify robustness of dark marginal scaling to physically generated spacing disorder and detuning, distinguishing finite parity output from infinite-depth response. Use same bus recurrence, compare independent and correlated spacing controls; identify whether a symmetry can enforce cancellation without prescribing phase. If no protection, retire shared passive recursive bus as a universal arithmetic generator. No protected workflow, gate, board or schedule edits.
