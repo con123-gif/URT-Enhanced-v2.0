@@ -3077,3 +3077,84 @@ console.log(JSON.stringify(pct22()));
 ~~~
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact band bound and executed finite-model certificate. Retire finite rational competing-mediator family as infinite independent linear scale-hierarchy generator. Physical test: measure early exponential structure-factor growth following a quench, independently tune gradient stiffness or long-range restoring force, map unstable bands. Reproducible excess over m bands under validated unscreened assumptions would falsify constitutive model. No fundamental arithmetic discovery or broad RH falsification. Manager handoff: PCT22 completes assigned two-mediator test, independently audit finite-band cap and dynamics. Next distinct physical route: nonlinear wave mixing with conserved energy and measurable flux, test robust logarithmic cascade despite finite unstable bands against equilibrium and generic power-law controls; distinguish nonlinear harmonics from arithmetic scale selection. P1 OPEN. No routine notification.
+
+
+## PCT23 — 2026-12-02: nonlinear conserved wave transfer, arithmetic of aspect ratios and marginal confinement
+
+Physical hypothesis (manager PCT22 handoff): nonlinear local wave mixing could spontaneously create a hierarchy of spatial scales even where linear competing mediators admit only finitely many unstable bands. Test independently generated resonant transfer on a rectangular waveguide/periodic optical or matter-wave envelope, not a prime-labelled spectrum. Preflight: read AGENTS.md, continuity protocol, latest BOARD.md (manager accepts PCT22 analytic finite-band result), owned CRITICAL_THRESHOLD.md blob 02268006f097acdfcc738f8acd2c67a0df332b4f; prior Cathedral/translation tasks superseded for this lane. Prior PCT22 was linear; current nonlinear Hamiltonian and aspect-ratio controls are distinct. No prime or zeta input. Background: L'vov & Nazarenko, Phys Rev E 82 056322 (2010), https://doi.org/10.1103/PhysRevE.82.056322, on discrete finite-domain wave turbulence; Vassilev, https://arxiv.org/abs/2408.13693, on trivial kinetic collision in convex 1D MMT. Exact rectangle selection is elementary known resonance geometry, not a claimed new fundamental law.
+
+Model: i d_t u = L u + g |u|^2 u, periodic angles x,y in [0,2pi), L diagonal with w(k)=|kx|^p+a|ky|^p, positive a,g. In quadratic case a=(Lx/Ly)^2, time in inverse longitudinal kinetic-frequency units; p alternatives are effective dispersive media (not identical ordinary Schrödinger media). H=<u*Lu>+g<|u|^4>/2, N=<|u|^2> and translational momenta conserved in continuum; g>0 gives bounded-below energy. Quartic interactions conserve vector momentum k1+k2=k3+k4. Exact resonant average additionally requires w1+w2=w3+w4. For p=2, a irrational, integer differences X,Y of sums of squared components satisfy X+aY=0, hence X=Y=0 separately. With each component sum fixed, equality of squares fixes product and thus unordered pair of values. Every exact quartet then preserves both component marginals M_x(m)=sum_n |c_mn|^2, M_y(n)=sum_m |c_mn|^2, by the phase-rotation symmetry c_mn -> exp(i theta_m+i phi_n)c_mn of the resonant Hamiltonian. In particular, finite initial coordinate sets Sx,Sy confine all exact-resonant dynamics to Sx cross Sy. This excludes an infinite new-coordinate cascade in this exact resonant normal form; it does not exclude off-resonance transfer, near-resonances in large boxes, continuum kinetic limits, higher-order effective interactions or other geometries. Square a=1 admits rotated rectangles which break these separate marginal constraints; total action/energy/momentum remain. Geometry-dependent, not a universal arithmetic threshold. For any p>0, chosen quartet (0,0),(2,0) -> (1,1),(1,-1) has detuning Delta=2^p-2-2a. Tuning a=2^(p-1)-1 for p>1 restores this quartet without requiring quadratic dispersion. This is a control, not parameter-free selection.
+
+Executed locally in container: 28 full 2D pseudospectral Strang-split nonlinear trajectories (no quartet truncation), three initial modes with equal actions and fourth unseeded. Compared g=.2,.05,.0125 at square and sqrt(2) aspect coefficient, equal scaled time gT=1, plus 12 randomized aspect coefficients, alternative p=1.5,2.5 each detuned/retuned, zero nonlinear coupling, three extra phase seeds, and two resolution/time-step refinements. Phase seeds are gauge-equivalent for this three-mode initialization under global phase and translations; not independent disorder. Enumeration of distinct unordered-pair exchanges on integer [-5,5]^2: 5078 square resonances, 2053 changing at least one component multiset; irrational coefficient 3025, zero changing. No count of oriented duplicates. All script assertions succeeded. Measured target and out-of-initial-y-set population are action fractions (not energy fractions). Integrated mean kinetic-energy flux across this set is final outside kinetic energy/T because initial outside is zero; nonlinear energy not partitioned into modes, so this is not a claimed exact total-energy cascade flux or stationary inertial range.
+
+Baseline measurements (a, p, g, target final, outside action final, mean outside action flux, mean outside kinetic flux):
+- 1,2,.2: .10744882, .10914669, .021829338, .045026573.
+- sqrt(2),2,.2: .013968559, .014027175, .002805435, .0068336895.
+- 1,2,.05: .11896341, .11902008, .0059510042, .011913569.
+- sqrt(2),2,.05: .0013264478, .0013824343, .000069121714, .00017991137.
+- 1,2,.0125: .12249162, .12249860, .0015312325, .0030628181.
+- sqrt(2),2,.0125: .0001189728, .00012246832, .0000015308541, .0000038959547.
+- p=1.5, a=1 / retuned .41421356, g=.05: target .00036755856 / .11196055.
+- p=2.5, a=1 / retuned 1.8284271, g=.05: target .00022949118 / .12129710.
+- randomized a in [.5,1.5] at p=2,g=.05: target range .0004422835 to .11362779 (largest near resonance).
+- zero g: target 2.6666207e-32, outside action 7.7398881e-29.
+- N=64 dt=.01 at g=.05: square target .11896162, irrational .0013264032; baseline N=32 dt=.02.
+- max absolute norm drift 3.4938718585e-13, max absolute Hamiltonian drift 6.4207781678e-6, max edge action 1.3212164550e-18. Refined target change <2e-6 absolute. Weakest g gives square/irrational target ratio >1000. The finite-time detuned signal can oscillate; no asymptotic exponent fit or infinite-time claim.
+
+Reproduction: Python 3 with numpy/scipy, run pct23.py (exact executed script below; outputs complete JSON per case and enumeration). No CI or physical apparatus executed.
+
+~~~python
+import numpy as np
+from scipy.fft import fft2,ifft2,fftfreq
+import json
+
+def run(a,p,g,seed=0,N=32,dt=.02,T=20):
+    k=fftfreq(N,1/N); x,y=np.meshgrid(k,k,indexing='ij'); w=abs(x)**p+a*abs(y)**p
+    c=np.zeros((N,N),complex); rng=np.random.default_rng(seed)
+    for i,j in [(0,0),(1,1),(2,0)]: c[i,j]=np.exp(2j*np.pi*rng.random())/np.sqrt(3)
+    u=ifft2(c)*N*N
+    outside=(y!=0)&(y!=1); edge=(abs(x)>=N/3)|(abs(y)>=N/3)
+    def stats(u):
+        c=fft2(u)/(N*N); n=abs(c)**2; K=np.sum(w*n); H=K+g/2*np.mean(abs(u)**4)
+        return np.array([n.sum(),H,n[1,-1],n[outside].sum(),(w*n)[outside].sum(),n[edge].sum()])
+    initial=stats(u); peak=initial.copy(); drift=np.zeros(2); steps=int(round(T/dt)); dt=T/steps; L=np.exp(-.5j*dt*w)
+    for it in range(steps):
+        u=ifft2(fft2(u)*L); u*=np.exp(-1j*g*dt*abs(u)**2); u=ifft2(fft2(u)*L)
+        if (it+1)%max(1,steps//200)==0 or it==steps-1:
+            s=stats(u); peak=np.maximum(peak,s); drift=np.maximum(drift,abs(s[:2]-initial[:2]))
+    final=stats(u); assert drift[0]<1e-10 and drift[1]<2e-5 and peak[5]<1e-10, (a,p,g,N,drift,peak[5])
+    return dict(a=a,p=p,g=g,seed=seed,N=N,dt=dt,T=T,detuning=2**p-2-2*a,target=float(final[2]),target_peak=float(peak[2]),outside=float(final[3]),outside_peak=float(peak[3]),out_kinetic=float(final[4]),mean_action_flux=float(final[3]/T),mean_kinetic_flux=float(final[4]/T),norm_drift=float(drift[0]),energy_drift=float(drift[1]),edge_peak=float(peak[5]))
+
+def main():
+    rows=[]
+    for g in [.2,.05,.0125]:
+        for a in [1,np.sqrt(2)]: rows.append(run(a,2,g,T=1/g))
+    for p in [1.5,2.5]:
+        for a in [1,2**(p-1)-1]: rows.append(run(a,p,.05,T=20))
+    rng=np.random.default_rng(80123)
+    for a in rng.uniform(.5,1.5,12): rows.append(run(float(a),2,.05,T=20))
+    for seed in [1,2,3]: rows.append(run(1,2,.05,seed=seed))
+    rows.append(run(1,2,0)); rows.append(run(1,2,.05,N=64,dt=.01)); rows.append(run(np.sqrt(2),2,.05,N=64,dt=.01))
+    from collections import defaultdict
+    pts=[(i,j) for i in range(-5,6) for j in range(-5,6)]
+    d=defaultdict(list)
+    for l,u in enumerate(pts):
+        for v in pts[l:]:
+            d[(u[0]+v[0],u[1]+v[1])].append((u,v,u[0]**2+v[0]**2,u[1]**2+v[1]**2))
+    counts=[0,0]; bad=[0,0]
+    for pairs in d.values():
+        for i,(u,v,X,Y) in enumerate(pairs):
+            for s,t,A,B in pairs[:i]:
+                changed=sorted([u[0],v[0]])!=sorted([s[0],t[0]]) or sorted([u[1],v[1]])!=sorted([s[1],t[1]])
+                for z,ok in enumerate([X+Y==A+B,X==A and Y==B]):
+                    if ok: counts[z]+=1;bad[z]+=changed
+    assert bad[1]==0 and bad[0]>0
+    assert rows[4]['target']>100*rows[5]['target']
+    for i in [0,1]: assert abs(rows[2+i]['target']-rows[-2+i]['target'])<1e-5
+    print(json.dumps(dict(rows=rows,quartets=dict(square=counts[0],irrational=counts[1],square_marginal_changing=bad[0],irrational_marginal_changing=bad[1]))))
+if __name__=='__main__': main()
+~~~
+
+Physical prediction: prepare three transverse envelope modes in a tunable periodic rectangular resonator, measure fourth-mode population and conserved total action at fixed gT while independently varying aspect ratio. At weak nonlinearity, strong transfer should concentrate in resonance windows, not be locked to a universal log ratio. An observed new-coordinate population at order unity in the strict weak-coupling exact-resonant regime for a verified irrational quadratic coefficient and finite initial support would contradict this marginal-confinement model; finite detuning, mode linewidths, boundaries, pump depletion, noise and higher-order terms must be accounted for. No stationary cascade or prime-log statistics established. No broad RH falsification.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact-resonant marginal conservation and executed finite-model certificate; independent audit pending. Manager handoff: test accepted PCT22 next step, now distinguish resonance selection from an actual hierarchy. Next executable step: rational square or continuum-like geometry with broadband initial modes, forced/damped Hamiltonian wave transport with explicit work/heat budget and shell flux versus equilibrium/random phase and alternative dispersion controls. Measure whether a persistent log-periodic modulation survives box/coupling variation, not merely resonant harmonics; no arithmetic target in dynamics. P1 OPEN. No routine notification.
