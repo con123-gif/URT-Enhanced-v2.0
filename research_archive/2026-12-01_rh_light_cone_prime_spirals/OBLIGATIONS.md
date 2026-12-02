@@ -1776,3 +1776,96 @@ for N in (127,255):
 Physical test: use a scalar membrane or locally calibrated acoustic waveguide analog with independently measured stiffness and fixed density, same boundaries and metric, compensated stiffness redistribution, and an additional uniform calibration to equalize measured leading modal density. Measure modal frequencies and mode gradient energy independently; compare shifts with first variation and test changes in scale-free low-frequency ratios against flat, quadratic and seeded random controls. Calibration of local speed, density, damping, boundary loading and anisotropy are necessary; the heat-weighted observable is constructed offline. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for form sensitivity and Jensen discriminator, finite simulation local only; independent manager audit requested. P1 and historical G1 remain OPEN. No new RH-specific physical prediction or fundamental discovery warrants notification.
 
 RESUME HERE: audit P-I19 derivative, optical-area distinction and numerical cutoffs; next distinct integration task after board coordination should test genuine rigid geometric structure under independently determined dynamics (rather than further generic trace recovery or stiffness sweeps). Keep pure constant-curvature metric and material perturbation distinct.
+
+
+## P-I20 — 2026-12-02 — local directional return distinguishes arithmetic gluing from matched curvature
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD P-M19 8cca8650, MANUSCRIPT 5bcb9738, OBLIGATIONS 1eb1c3c4, AUDIT_PA19 19cdcb94, AUDIT_PA18 55c00e7e, PS17/PS17B and SC23 read in relevant scope. P-M16 already established a closed-geodesic length obstruction and integer trace at the modular point; no priority claim for that mathematics. P-M19 assigns integration the angular return lane, manager handles primitive length correlations. Earlier full transcripts and unrelated Cathedral queues not freshly recovered. Preserve historical gates, board ownership, schedules and protected workflows. New result is a local observable bridge and controlled ray-model counterexample, not a new theorem about RH or a repeat of closed-orbit statistics.
+
+### Derivation: local two-observable trace diagnostic
+
+Let a scalar geometric-optics ray propagate at speed c on curvature -1/R0², with independently calibrated length R0. For a nontrivial deck transformation g in PSL(2,R), a based geodesic segment from z to gz returns to the same point on the quotient. Assume d=d_H(z,gz)>0 in dimensionless curvature units and a regular base point. Let Delta in [0,pi] be the unsigned angle between the launch tangent and the arriving tangent, both in the same tangent plane at the base point (the latter pulled back by g^{-1}). In particular a smooth closed ray has Delta=0; the returning direction is NOT the direction pointing back along the incoming ray. Let t_phys=R0*d/c. The observable
+    J(t_phys,Delta)=2 cosh(c*t_phys/(2R0)) cos(Delta/2)=|tr g|.       (PI20.1)
+Derivation: conjugate z to i; in KAK decomposition g=R_alpha D R_beta, D=diag(exp(d/2),exp(-d/2)), R_theta=[[cos theta,sin theta],[-sin theta,cos theta]], with R_theta fixing i and rotating tangent by 2theta. The launch tangent is the vertical upward tangent rotated by 2alpha; the pulled-back arrival tangent is that tangent rotated by -2beta. Thus cos(Delta/2)=|cos(alpha+beta)|. Cyclic trace gives |tr g|=2 cosh(d/2)|cos(alpha+beta)|. KAK follows from real determinant-one singular-value decomposition. This is exact for the stated geodesic motion; does not require a primitive closed orbit or the base point on its axis. The signed trace in SL2 cannot be reconstructed from this unsigned angle. For hyperbolic g, J is also 2 cosh(l_g/2) with l_g the translation length, but the two local observables measure it without requiring a global closed-orbit search. This identity is universal in constant negative curvature, not arithmetic by itself.
+
+For the rigid modular quotient PSL(2,Z)\H, J is integral. This follows from the group defining the geometry; no prime frequencies or zeta amplitudes are assigned to the ray. This is inherited arithmetic, not independently emergent arithmetic from generic dynamics. To distinguish this geometry from negative curvature and area alone, use the complete double of an ideal quadrilateral with ideal vertices 0,1,b,infinity (b>1), gluing two mirror copies along corresponding geodesic edges. No cone points at the seams; each ideal vertex yields a cusp since the two adjacent side reflections compose to a parabolic. Curvature -1 and area 4pi for every b, genus zero with four cusps. The developing group is the even reflection subgroup (standard ideal polygon tiling, alternatively double the complete metric and use its simply connected hyperbolic cover). The side reflections act by anti-Mobius maps with determinant -1 matrices
+    Q0=[[-1,0],[0,1]], Q1=[[1,0],[2,-1]],
+    Q2=[[(b+1)/(b-1),-2b/(b-1)],[2/(b-1),-(b+1)/(b-1)]],
+    Q3=[[-1,2b],[0,1]].
+These are the two vertical and two circular sides respectively; each squares to I. At b=2 each is integral and congruent to I modulo 2, so every even product is determinant one, integral and congruent to I modulo 2. In fact odd diagonal entries a,d satisfy ad=1 mod 4 (off-diagonal product divisible by 4); a=d mod 4, so tr g=2 mod 4. Absolute trace retains this congruence. The double at b=2 is a torsion-free modular cover (index 12 by area), not the same orbifold as the rigid modular base. Its matched controls vary b within the four-cusp double family, NOT within PSL2Z itself. For hyperbolic returns J belongs to {6,10,14,...} as a necessary condition, not an assertion of realizing every such value. Thus even a rigid arithmetic example with this exact local arithmetic diagnostic need not emit prime trace values (all are composite for this cover). At the rigid modular base the integer trace spectrum likewise does not single out primes.
+
+A single independently marked path g=Q0 Q2 gives J(b)=2(b+1)/(b-1) >2, varying continuously with b while curvature, area and cusp count remain fixed. J'(b)=-4/(b-1)^2. In particular J(2)=6 and J(1+phi)=2 sqrt(5) (phi=(1+sqrt(5))/2). No special prime or critical-line value. This exact countercontrol isolates global gluing as the source of integrality: neither conserved geodesic speed nor constant negative curvature nor fixed area suffices. Not a proof about generic primes, normal modes, physical cusp scattering or the fundamental physical-law hypothesis. It is consistent with manager P-M16's distinction between trace values and actual geodesic periods, including the algebraic-unit obstruction.
+
+Physical observables: launch a narrow ray with known direction and measure first or tagged return flight time and signed arrival direction using two calibrated local angular channels in a constant-speed curved waveguide or independently validated optical/geodesic simulator. Compute J from these measurements, not from a trace input. Compare the marked class with same area/curvature/cusp count b=2 versus other b, and use rigid modular control. For angular and dimensionless timing errors <=e, first-order sensitivities are |partial_d J|=sinh(d/2)cos(Delta/2), |partial_Delta J|=cosh(d/2)sin(Delta/2); a safe finite bound |delta J|<=2 e cosh((d+e)/2) follows by derivative bounds along coordinate paths. Thus late-return integer inference may require exponentially increasing absolute measurement precision; independent calibration of c/R0 is crucial. Ray model assumes lossless nondispersive geodesic motion, exact point/angle resolution, no diffraction, finite cusp truncation or mode overlap. A finite return detector need not resolve the group element or tag the first return; exact based paths are a measure-zero set of ideal directions, so actual signal weights, detectability and finite aperture require separate calculation. No physical apparatus or full wave solver used here. No implication of zeta pole positions, zeta mode amplitudes, prime statistics or physical RH.
+
+### Executed ray calculation (local Python NumPy; exit 0, final run includes congruence assertion)
+
+Numerical launch and arrival tangents obtained independently from the disk map (w-z)/(w-conj z) applied to gz and g^{-1}z; latter direction is reversed for arrival. Travel time from hyperbolic distance formula. Compare to trace ONLY afterward. Three base points, words through length 6 (finite selection, approximate matrix deduplication; no conjugacy/primitive count or unbiased statistics), hyperbolic only, dimensionless travel cutoff d<=12. Four reflection letters with adjacent repetitions excluded, even lengths 2,4,6; modular base S,T,T^{-1} lengths 1..6. Controls b=1+phi, b=1+2^(.5), b=1+2^(1.5), four seeded random b. b=2 is a rational geometric input, not selected by model dynamics or fitted to zeta. All assertions passed, max identity residual 1.36e-9 across the finite sample; individual counts below (floating point not proof). Distances and angle observations in dimensionless curvature units and radians.
+
+| Geometry | Return samples | Fraction J within 1e-6 of integer | Median distance to integer |
+| modular | 144 | 1 | 8.88e-16 |
+| double b=2 | 2964 | 1 | 8.46e-13 |
+| golden | 2950 | .00610169 | .16718427 |
+| power-half | 2956 | 0 | .28427125 |
+| power-threehalf | 2870 | 0 | .28427125 |
+| random0 | 2946 | 0 | .24650384 |
+| random1 | 2956 | 0 | .19050947 |
+| random2 | 2816 | 0 | .29116154 |
+| random3 | 2964 | 0 | .23428009 |
+
+All b=2 samples also J=2 mod 4 after rounding. Independent uniform perturbations on d and Delta of magnitude e=.0001,.001,.01 yield correct nearest-integer recovery 100%,100%,93.6572% on the b=2 finite sample (modular sample 100% all three, shorter paths). This is an illustrative deterministic-seed noise stress test, not experimental uncertainty or universal performance. Marked J values: 6 at b=2 (analytic); golden 4.472135954999577, power-half 4.82842712474619, power-threehalf 3.414213562373096, randoms 4.376748081183038,4.913987697574822,3.2447081204384847,5.238322865751573. Neither the integer statistic nor its noise robustness is evidence for a fundamental RH law; construction already encodes an integer lattice at one geometric point.
+
+Reproduction, executed as /tmp/pi20.py, OPENBLAS_NUM_THREADS=1 python /tmp/pi20.py:
+~~~python
+import itertools as it, numpy as np
+from math import sqrt, asinh, cosh, cos, atan2, pi
+rng=np.random.default_rng(20261202)
+zs=[.31+1.21j,.73+1.71j,.51+2.41j]
+S=np.array([[0.,-1.],[1.,0.]])
+T=np.array([[1.,1.],[0.,1.]])
+def quad(b):
+ return [np.array(x) for x in [[[-1.,0.],[0.,1.]],[[1.,0.],[2.,-1.]], [[(b+1)/(b-1),-2*b/(b-1)],[2/(b-1),-(b+1)/(b-1)]],[[-1.,2*b],[0.,1.]]]]
+def words(gs,lengths):
+ seen=set()
+ for n in lengths:
+  for w in it.product(range(len(gs)),repeat=n):
+   if len(gs)==4 and any(a==b for a,b in zip(w,w[1:])):continue
+   g=np.eye(2)
+   for j in w:g=g@gs[j]
+   g=g/np.sqrt(np.linalg.det(g)); k=next(x for x in g.flat if abs(x)>1e-9)
+   if k<0:g=-g
+   key=tuple(np.round(g,8).flat)
+   if key not in seen:seen.add(key);yield g
+def mob(g,z):return (g[0,0]*z+g[0,1])/(g[1,0]*z+g[1,1])
+def observe(g,z):
+ p=mob(g,z); q=mob(np.array([[g[1,1],-g[0,1]],[-g[1,0],g[0,0]]]),z)
+ d=2*asinh(abs(p-z)/(2*sqrt(z.imag*p.imag)))
+ u=(p-z)/(p-z.conjugate()); v=-(q-z)/(q-z.conjugate())
+ u/=abs(u);v/=abs(v);angle=abs(atan2((u.conjugate()*v).imag,(u.conjugate()*v).real))
+ return d,angle,cosh(d/2)*abs(u+v)
+def run(name,gs,lengths):
+ rows=[]; count=0
+ for g in words(gs,lengths):
+  tr=abs(np.trace(g))
+  if tr<=2+1e-7:continue
+  for z in zs:
+   d,a,j=observe(g,z)
+   if d>12:continue
+   assert abs(j-tr)<1e-7, (name,d,a,j,tr)
+   rows.append((d,a,j,tr));count+=1
+ A=np.array(rows);res=np.abs(A[:,2]-np.rint(A[:,2]));print(name,count,'identity_err',np.max(abs(A[:,2]-A[:,3])),'integer_fraction_1e-6',np.mean(res<1e-6),'median_distance',np.median(res),'max_distance',max(res))
+ if name=='double-b2':assert np.all(np.rint(A[:,3]).astype(int)%4==2)
+ if name in ('modular','double-b2'):
+  for e in [1e-4,1e-3,1e-2]:
+   noisy=2*np.cosh((A[:,0]+rng.uniform(-e,e,len(A)))/2)*np.cos((A[:,1]+rng.uniform(-e,e,len(A)))/2)
+   print('noise',e,'correct_rounding',np.mean(np.rint(noisy)==np.rint(A[:,3])))
+ return A
+run('modular',[S,T,np.linalg.inv(T)],range(1,7))
+run('double-b2',quad(2),[2,4,6])
+for name,b in [('golden',1+(1+sqrt(5))/2),('power-half',1+2**.5),('power-threehalf',1+2**1.5)]+[('random'+str(i),b) for i,b in enumerate(rng.uniform(1.5,4.5,4))]:
+ A=run(name,quad(b),[2,4,6]);g=quad(b)[0]@quad(b)[2];d,a,j=observe(g,zs[0]);assert abs(j-2*(b+1)/(b-1))<1e-9;print(' b',b,'marked J',j)
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identity, matched geometric family and finite ray calculation; new result pending independent audit. P1 and G1 OPEN. Manager audit requested: verify angle convention, reflection group completeness and congruence, distinguish inherited arithmetic from independently selected gluing. No notification: model-specific known-type geometry and new observable control, not fundamental physical discovery or decisive broad falsification.
+
+RESUME HERE: P-I20 is the local angle-return lane; do not duplicate manager primitive length correlations. Next distinct step if manager agrees: derive finite-aperture, angularly tagged wave return in a controlled small geodesic disk with matched metric and compare distinguishability of J classes, or identify an autonomous physical mechanism that could select the gluing moduli without imposing integer coordinates. Avoid treating ideal point-ray identities as measured wave amplitudes. No schedule changes.
