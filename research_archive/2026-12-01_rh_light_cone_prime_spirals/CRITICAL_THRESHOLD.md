@@ -5665,3 +5665,92 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff M46/PCT46: independently conserved N and H permit a measurable sonic current scale at broad constriction but no universal action fraction. Full stationary dispersive wave calculation shows finite-gradient corrections; do not conflate local current maximum at fixed mu (variable twist and N) with a dynamical critical velocity at fixed boundary conditions. Scoped analytical result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, numerical stationary branch only, independent audit requested. No novel fundamental physics, P1/G1 OPEN. Retire routine barrier sweeps. Next investigate whether a native physical interaction generates the constriction geometry rather than prescribing it, only if board confirms distinct from nonlocal optics/self-gravity lanes; require independent energy and action ledger. Previous evidence and schedules preserved. No user notification.
+
+
+## PCT47 — 2026-12-03 — two mobile inclusions generate a reciprocal condensate constriction
+
+Manager M47 (BOARD blob 71263b0d) explicitly assigns a self-generated wave constriction, no imposed barrier sweep. Preflight: AGENTS 8db0201d, state 4b9a3263, log 27f612a6, protocol ca67d897, continuity 61459cfd, PCT46 74027d4f. Searched board and PCT history: manager M43 already covers homogeneous binary counterflow; PCT17–21 covers continuous material strain and finite-band formation; PCT46 fixed barrier; here two independently mobile localized inclusions with full reciprocal forces rather than a homogeneous second field or prescribed trajectory. Other auxiliary and specialist histories not exhaustively checked. Related known physics: Dehkharghani et al., Phys Rev Lett 121 080405 (2018), https://doi.org/10.1103/PhysRevLett.121.080405 (abstract and erratum notice inspected); Drescher et al., Phys Rev A 107 063301 (2023), https://doi.org/10.1103/PhysRevA.107.063301 (3D heavy-impurity abstract). No literature novelty claimed.
+
+Hypothesis: wave-mediated clustering of independently moving material inclusions can deepen a constriction without externally setting its location, separation or time history. Does it select a nonzero universal spacing or density? Model is a periodic 1D generalized defocusing GP field and two classical inclusions, no direct pair force, no externally applied barrier after release. Fix length ell, E0=hbar²/(m ell²), t0=hbar/E0, line density nref, Hamiltonian scale nref ell E0, inclusion mass unit nref ell m, momentum unit nref hbar. Below all variables dimensionless, f normalized integral 1 (physical inverse length), lambda dimensionless strength (physical energy times length / (E0 ell)), g positive self coefficient, p positive. H=int [|psi_x|²/2+g n^(p+1)/(p+1)+n V(x,X)] dx + sum P_i²/(2 M_i), n=|psi|², V=sum lambda_i f(x-X_i). Canonical i psi_t=-psi_xx/2+(g n^p+V)psi, Xdot_i=P_i/M_i, Pdot_i=lambda_i int n f'(x-X_i) dx. Wave action A=int n conserved exactly, as is H. Translation symmetry gives total momentum sum P_i + int Im(psi* psi_x) dx; field derivative is -int n V_x, cancels particle force. Wave-energy derivative (including interaction) is -sum Xdot_i Pdot_i. Thus induced forces do not add external energy. With bounded smooth f and g>0 H is bounded below at fixed A even for attractive inclusion. Finite width f is calibrated and prescribed; only particle separation and fluid density evolve. No arithmetic input. Physical model neglects impurity quantum dynamics, hard-core exclusion, internal structure and retardation beyond the GP approximation.
+
+Weak static response at fixed A, homogeneous density n0: Bernoulli mu=g n^p+V-(sqrt n)''/(2 sqrt n), hence delta n_k=-V_k/(h+k²/(4n0)), k nonzero, h=p g n0^(p-1); zero mode removed. Fourier convention V_k=(1/L)int V exp(-ikx). This follows by expanding H to second order in delta n and minimizing: quadratic correction -L/2 sum_(k!=0) |V_k|²/(h+k²/(4n0)). Pair cross contribution -lambda_1 lambda_2/L sum_(k!=0) |fhat(k)|² cos(kd)/(h+k²/(4n0)), where fhat is unnormalized transform of f. For pointlike inclusions on infinite line kernel is sqrt(n0/h) exp(-2 sqrt(n0 h)|d|), by inverting h-partial_x²/(4n0). At large distance relative to width and small relative to ring circumference, weak same-sign couplings attract, opposite signs repel; strength and screening length depend on independently calibrated compressibility. Periodic zero-mode subtraction adds constant, not a force. For equal shapes, same-sign weak pair correction globally minimized at d=0 (positive Fourier weights and cos<=1); no selected positive spacing from this interaction alone. For opposite signs do not claim arbitrary profile monotonicity. This is a perturbative static energy, not an exact effective force during fast motion. At d=0, identical positive-coupling inclusions reinforce density depletion, but finite inertia can overshoot and conservative dynamics need not settle. No stationary sonic current or stability threshold claimed for a moving time-dependent notch.
+
+Executed 19 full wave/particle real-time split integrations (16 configurations and 3 doubled-grid/halved-step refinements), plus fixed-norm initial stationary root solves. Initial two inclusions separated at rest; field initially a positive real stationary solution with particles held at their initial positions (prepared fluid, then autonomous release), not spontaneous nucleation from a completely homogeneous state. No direct particle repulsion, so modeled smooth inclusions can cross. n0=g=1,L=24, Gaussian periodic f of width .45 or random .35–.65. p=.7,1,2; equal positive couplings .4 or .8; opposite .4,-.4; zero-coupling control 0,.4; 4 independently seeded random positive masses, separations, couplings and p. Time 20, N=256, dt=.005, refined N=512 dt=.0025. Root residual max 9.66423e-11; sampled relative total energy error max 2.78673e-8, absolute total momentum error 3.51738e-13, relative norm error 1.86518e-14. All final assertions succeeded. Static force F_left versus linear prediction and dynamic minimum density (initial -> minimum over samples):
+```
+p   lambda       F_left       F_linear      n_min initial -> min(t)
+.7  .4,.4        .01871947    .01927802     .756654 -> .546018
+.7  .4,-.4      -.01916966   -.01927802     .759648 -> .735810
+.7  0,.4         0           0             .760723 -> .760720
+.7  .8,.8        .07178952    .07711209     .552151 -> .236129
+1   .4,.4        .01290605    .01257198     .808923 -> .621434
+1   .4,-.4      -.01252708   -.01257198     .801040 -> .788142
+1   0,.4         0           0             .806303 -> .806301
+1   .8,.8        .05279767    .05028792     .634920 -> .313746
+2   .4,.4        .00542211    .00496399     .883875 -> .747239
+2   .4,-.4      -.00497769   -.00496399     .871214 -> .868477
+2   0,.4         0           0             .877467 -> .877465
+2   .8,.8        .02391558    .01985598     .764842 -> .478612
+random p 1.75999,.79754,1.29797,1.52671:
+F_left .00132574,.01820822,.01773561,.01189327
+F_linear .00119525,.01765942,.01757907,.01148316
+minsep 1.83741,.01287,.00275,.00664
+n_min .801486,.385004,.739883,.761031
+```
+Initial distance 2 for deterministic rows. All six positive deterministic cases sampled separation <.011; all opposite cases monotonically? Only min separation 2 and final separations 5.234805,4.410010,3.214789 established, no monotonicity assertion. Zero controls distance remained 2. Same-sign final separations 1.87465,1.09785,1.98623,1.62350,1.52289,1.12050 in p/coupling order, showing no permanent coalescence during observed window. Three refinements final separation changes <=1.28e-5; max changes in sampled density minimum <=4.55e-4 (minima sampled on different grids/times, not exact extrema); sampled minimum distance differences reflect crossing/time sampling. No certified convergence for all cases. No spectral arithmetic measurements, no universal density threshold. In weak response the screening length is 1/(2 sqrt(p g n0^p)), not a logarithmic or prime-selected length. Physically measurable initial acceleration after release, density notch depth and fluid recoil distinguish this model from a prescribed static barrier. Calibrate EOS and inclusion profile independently; measure particle trajectory and density/phase via imaging, momentum and energy ledgers, opposite-sign and absent-inclusion controls. Direct interaction, thermal noise and finite transverse modes may alter outcome. Known condensate-mediated interaction, not a fundamental discovery. No laboratory data.
+
+Reproduction (executed local Python, compact equivalent):
+~~~python
+import numpy as np
+from scipy.optimize import root
+rng=np.random.default_rng(471203)
+L=24.;n0=g=1.
+def run(p,lam,sig,d,mass,N=256,dt=.005,T=20.):
+ dx=L/N;k=2*np.pi*np.fft.fftfreq(N,dx);k2=k*k
+ X=np.array([L/2-d/2,L/2+d/2]);P=np.zeros(2);lam=np.array(lam,dtype=float);mass=np.array(mass,dtype=float)
+ fk=np.exp(-.5*(sig*k)**2)/dx
+ def pot(X):
+  spec=fk[None,:]*np.exp(-1j*X[:,None]*k)
+  f=np.fft.ifft(spec,axis=1).real;df=np.fft.ifft(1j*k*spec,axis=1).real
+  return lam@f,df
+ def forces(n,df):return lam*dx*(df@n)
+ V,df=pot(X);dn=-np.fft.ifft(np.fft.fft(V)/(p+k2/4)).real;dn-=dn.mean()
+ def residual(z):
+  a=z[:-1];mu=z[-1]
+  return np.r_[.5*np.fft.ifft(k2*np.fft.fft(a)).real+(g*np.abs(a)**(2*p)+V-mu)*a,np.mean(a*a)-n0]
+ r=root(residual,np.r_[np.sqrt(np.maximum(.1,1+dn)),1+V.mean()],method='krylov',options={'fatol':1e-10,'maxiter':300});assert r.success
+ a=r.x[:-1];assert min(a)>0;err=np.max(abs(residual(r.x)))
+ n=a*a;F0=forces(n,df);Flin=forces(n0+dn,df)
+ psi=a.astype(complex);prop=np.exp(-.25j*dt*k2)
+ def ledger(psi,X,P):
+  n=abs(psi)**2;V,_=pot(X);dp=np.fft.ifft(1j*k*np.fft.fft(psi))
+  E=dx*np.sum(.5*abs(dp)**2+g*n**(p+1)/(p+1)+V*n)+np.sum(P*P/(2*mass))
+  return E,dx*np.sum(np.imag(np.conj(psi)*dp))+sum(P),dx*sum(n)
+ E0,M0,A0=ledger(psi,X,P);errors=np.zeros(3);minsep=maxsep=d;minrho=n.min();minrho0=minrho
+ for i in range(round(T/dt)):
+  psi=np.fft.ifft(prop*np.fft.fft(psi));X+=dt*.5*P/mass
+  n=abs(psi)**2;V,df=pot(X);P+=dt*forces(n,df);psi*=np.exp(-1j*dt*(g*n**p+V))
+  psi=np.fft.ifft(prop*np.fft.fft(psi));X+=dt*.5*P/mass
+  if i%max(1,round(.05/dt))==0 or i==round(T/dt)-1:
+   E,M,A=ledger(psi,X,P)
+   errors=np.maximum(errors,[abs(E-E0)/max(1,abs(E0)),abs(M-M0),abs(A-A0)/A0])
+   dist=abs((X[1]-X[0]+L/2)%L-L/2);minsep=min(minsep,dist);maxsep=max(maxsep,dist);minrho=min(minrho,(abs(psi)**2).min())
+ assert max(errors)<3e-5,errors
+ return dict(p=p,lam=lam.tolist(),sig=sig,d=d,mass=mass.tolist(),N=N,dt=dt,T=T,F=F0.tolist(),Flin=Flin.tolist(),minsep=minsep,maxsep=maxsep,finalsep=dist,minrho0=minrho0,minrho=minrho,err=errors.tolist(),res=err)
+if __name__=='__main__':
+ rows=[]
+ for p in [.7,1.,2.]:
+  for lam in [[.4,.4],[.4,-.4],[0.,.4],[.8,.8]]:
+   rows.append(run(p,lam,.45,2.,[1.,1.]));print(rows[-1])
+ for _ in range(4):
+  p=rng.uniform(.7,2.);sig=rng.uniform(.35,.65);d=rng.uniform(1.6,2.6);m=rng.uniform(.7,1.5,2);lam=rng.uniform(.3,.7,2)
+  rows.append(run(p,lam,sig,d,m));print(rows[-1])
+ for p,lam in [(1.,[.4,.4]),(1.,[.4,-.4]),(.7,[.8,.8])]:
+  rows.append(run(p,lam,.45,2.,[1.,1.],512,.0025));print(rows[-1])
+ assert max(max(r['err']) for r in rows)<3e-5
+ for r in rows:
+  if r['lam'][0]==0:assert abs(r['F'][0])<1e-15 and abs(r['minsep']-r['d'])<1e-6
+  else:assert np.sign(r['F'][0])==np.sign(r['lam'][0]*r['lam'][1])
+ print('summary',len(rows),np.max([r['err'] for r in rows],axis=0),max(r['res'] for r in rows))
+~~~
+
+Manager handoff M47/PCT47: scoped conservation and weak static response CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; autonomous cluster-induced constriction is possible, but no selected positive spacing from same-sign weak interaction alone; real-time trajectories not stationary. Audit kernel normalization and momentum force signs, sampled minima vs exact crossings, and prepared initial fluid. Independent audit pending. P1/G1 OPEN, no universal arithmetic law, no notification. RESUME HERE: do not repeat impurity/GP barrier sweeps; investigate a reciprocal propagating field whose *retarded* interaction distinguishes static force from real-time radiation, only if board confirms distinct from scattering and integration lanes; require conserved energy and independently measured radiation rather than assumed damping. No schedule or protected workflow changes.
