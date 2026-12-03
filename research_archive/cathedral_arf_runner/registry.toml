@@ -36,6 +36,7 @@ exclude = [
   "research_archive/2026-12-03_q176_beta_shape/Q176_BETA_SHAPE.py",  # ~1.5 min (runs Q168): run by its [[check]]
   "research_archive/2026-12-03_q177_tilt_slab/Q177_TILT_SLAB.py",  # ~3.5 min (runs Q168): run by its [[check]] and [[job]]
   "research_archive/2026-12-03_q178_tilt_slab_4d/Q178_TILT_SLAB_4D.py",  # ~4 min (runs Q177/Q168): run by its [[check]] and [[job]]
+  "research_archive/2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py",  # ~3.5 min (runs Q178/Q177/Q168): run by its [[check]]s and [[job]]
 ]
 per_script_timeout = 120     # seconds
 budget_minutes = 20          # per run; the cursor resumes next run
@@ -3391,6 +3392,24 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q178_tilt_slab_4d/Q178_TILT_SLAB_4D.py"
 timeout = 540
 
+# Q179: Q178 strip slab test with a gradient-guided split. Gating: negative control (~3.5 min).
+[[check]]
+id = "research.q179_strip_split"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py"
+timeout = 540
+
+# Q179 [2]: the 4-D strip slab theorem on [-9/10, -9/10 + 1/256] (~6 min in the Claude sandbox, so non-gating).
+[[check]]
+id = "research.q179_strip_slab"
+stage = "research"
+claim = "native"
+gating = false
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py --slab -9/10 1/256"
+timeout = 1200
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
@@ -5057,6 +5076,14 @@ claim = "native"
 id = "q178-strip-slab"
 question = "Q178 4-D tilt-chart mean-value beta-slab test, declared P/8 level-resolved readout, orbit-invariant starts: does the branch-and-bound certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -9/10 + 1/256] and every start with 0 <= w_barrier <= 1/256? Exit 0 = THEOREM on that 4-D strip slab; non-zero or timeout = not certified (the sandbox run had not finished after 1.7M boxes / 48 min, no box failed)."
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q178_tilt_slab_4d/Q178_TILT_SLAB_4D.py --slab -9/10 1/256"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q179-strip-cover"
+question = "Q179 4-D tilt-chart mean-value beta-slab test with the gradient-guided split, declared P/8 level-resolved readout, orbit-invariant starts with 0 <= w_barrier <= 1/256: does the adaptive strip cover (slabs from 1/256, doubled to at most 1/16 when a slab needs < 400k boxes, halved on failure down to 2^-14, 1.5M boxes per slab) certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -1/4]? Exit 0 = THEOREM on the strip for [-9/10, -1/4]; non-zero = the printed slabs are uncovered (or timeout: the printed certified slabs stand)."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py --strip -9/10 -1/4 1/256"
 timeout_minutes = 320
 requested_by = "Claude"
 claim = "native"
