@@ -2618,3 +2618,61 @@ print(max(abs(errs[k,399,t,n]-errs[k,799,t,n]) for k,nn,t,n in errs if nn==399))
 ~~~
 
 Physical prediction: in independently calibrated conservative hyperbolic wave apparatus, phase-parallel coherent averaging converges quadratically under a regular mesh; wall and bandwidth can be bounded jointly without encoding arithmetic frequencies. Nonarithmetic cylinder exhibits the same convergence. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic candidate, pending independent audit of whole-cell covering, Klein constants, local cutoff identity and joint budget. P1/G1 OPEN. Manager audit requested. No substantial new physical-law discovery or decisive broad falsification. RESUME HERE: stop generic receiver mesh sweeps; if a measured local-energy budget or live coupled-field model is available, integrate only its independently audited observables; otherwise audit remaining prior physical obligations and avoid turning engineering error bounds into an arithmetic selector. Older results and schedules unchanged.
+
+
+## P-I31 — 2026-12-03 01 UTC — I30 self-audit and nonzero-phase coefficient budget
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD M30 (latest integration assignment explicitly I30 self-audit, no manager pair susceptibility), OBLIGATIONS 614d6955, MANUSCRIPT d74f3d8e, CERTIFICATION 784a4d28 (C36), AUDIT e667c91f inspected. Older full conversation transcripts, separate specialist notes and Cathedral CI were not exhaustively recovered. Previous physical gates and schedules untouched. No independent acceptance of I30 located; therefore canonical manuscript is unchanged. No new mesh sweep or autonomous selection claim.
+
+**Self-audit of I30.** Lifted net covers H² since a nearest projected site can be lifted along a minimizing geodesic; whole selected cells lie within 2h of U, and injectivity radius >h on selected sites implies projection injective on open h-balls. Boundaries have area zero. In Klein chart w and w*g^-1 eigenvalues are as stated. Euclidean mean is an admissible trial constant for the weighted variance, giving 4 tanh²(h) cosh⁴(h)/pi². For the Lipschitz cutoff test chi² psi in the weak Dirichlet eigen-equation, expansion exactly gives the stated IMS identity; no boundary term as support is inside the apparatus. Low imaginary modes are counted, and absolute filter coefficients bound the signed trace. The I30 cumulative bins deliberately overcount. The C35 local count needs its original torsion-free integral geometry and scalar Dirichlet domination hypotheses, not arbitrary deformations or Neumann boundaries. Recomputed original M and tail with independent code below. This is self-review, not independent peer acceptance. C36 common-gain and phase-correlated null result is a separate provisional candidate, not promoted.
+
+**Exact tighter operational prediction for the specified nonzero phase coefficient.** Let phase grid be the M26 exact grid, and let h be a nonzero character index modulo that grid. For each phase theta write the signed physical trace F(theta), and its coherent finite-band receiver approximation F_P,K(theta). Set e(theta)=F(theta)-F_P,K(theta). The actual target is the normalized Fourier coefficient of F(theta)-F(0), with matching subtraction in the approximation. Since the sum of exp(-i h.theta) is exactly zero, its error is exactly the Fourier coefficient of e(theta), NOT that of a pointwise difference requiring two separate absolute budgets. Thus the uniform coefficient error is <= (1/grid_size) sum_theta |e(theta)|. I30 used twice the per-phase spatial and tail budget; that is valid but unnecessary for this nonzero Fourier observable. The absolute pointwise phase-difference budget is unchanged. In I30 notation this permits M/2 and half the tail. For real error values and h distinct from -h on the grid (true for the primitive sectors on the 3x3 grid), discrete Parseval further gives |hat e(h)| <= sqrt(mean_theta |e(theta)-d|²/2) for any real DC d. No fitted phase dependence or assumptions about statistical independence.
+
+For the spatial part specifically, in the calibrated static scalar wave model let G_theta,n = integral_Uh |nabla_theta psi_n|², and D_theta,n = integral_Uh |psi_n|² - sum_cells |<parallel normalized cell frame,psi_n>|² >=0. With measured G, D<=c(h_mesh)G, so spatial error lies in the interval [L_theta,U_theta] where L_theta=c sum_{H<0} H G and U_theta=c sum_{H>0} H G (finite band). This predicts a directly checkable receiver loss from spatial gradient energy and coherent versus incoherent modal overlap. Gradient energy is separately measurable only with calibrated spatial derivatives; do not replace it by receiver energy or assume access to exact mode gradients in hardware. An interval-based coefficient bound follows from Parseval above: choose d=(min L+max U)/2 or any other real constant and use sqrt(mean max(|L-d|,|U-d|)²/2). It controls phase-varying error and ignores arbitrary common baseline. Real filter and mode overlaps are essential. It does not remove systematic phase-correlated clock errors (C36), noise or calibration errors. Finite time-domain frequency resolution also not included.
+
+For the exact nonzero phase coefficient and original base C, S, b=.25 and h0=.01, at K=30 the recomputed per-phase M=1787443.5364043764, tail=.0000561079947285076. Allocating S/4 to spatial error permits mesh covering radius 1.2869474365597345e-5 R, total bound .00017608946957476637 < S/2. Alternatively K=26 with radius 1.2869475182515025e-5 R gives total .00023782205387884981 < S/2, with only about .00000214 remaining margin. These are conservative separate choices, not an allowance to add unbudgeted C36 gain error. K=30 leaves more margin; retain it in practical design. The direct factor-two correction is exact for nonzero character, irrespective of arithmetic, and does not select arithmetic geometry. No hyperbolic PDE or laboratory measurement.
+
+**Executed local physical control and recalculation:** Python NumPy/SciPy /tmp/pi31.py, exit 0. Twelve independently specified flat lossless twisted rings (native, power, golden and eight seeded random lengths), each 64 phase settings, 12 fixed coherent receiver cells, modes -128..128. The modes follow independently from the covariant scalar wave equation, p=(2pi n+theta)/ell and lambda=p², no zeta inputs; energy of a normalized real modal coordinate q=cos(sqrt(lambda)t) is (qdot²+lambda q²)/2 and is conserved. For exact cell averaging the captured mass is sinc²(p ell/(2pi nc)), with numpy normalized sinc. Compared signed spatial deficit to measured-gradient interval and direct Fourier projection; all 768 phase rows satisfied the bounds. Maximum actual nonzero Fourier deficit / interval Parseval bound .5656679012011302; largest difference from explicit DC subtraction 3.5074765187007974e-18; max finite-tail coefficient / mean absolute tail .4132723513343925; modal energy relative residual 3.305214132350196e-16. Recomputed original I30 constants to stated tolerance, including the expanded-tail estimate. These are finite analytical-mode controls, not a continuum truncation proof for the ring, not a mesh sweep or a full curved PDE. The factor-two result follows independently of the numerical tests.
+
+Reproduction (executed local Python):
+~~~python
+import numpy as np
+from scipy.special import beta,jv,hyp0f1
+from math import acosh,asinh,sinh,cosh,pi,exp,e,factorial,comb,hypot,sqrt
+C=acosh(1.5)+acosh(2); L=2*acosh(1.5); S=L/(2*sinh(L/2))*(1-(L/C)**2)**6
+h0=.01;b=.25;A=2*pi;rho=asinh(exp(-(C/2+2*h0+b))/2);rho2=asinh(exp(-(C/2+2*h0))/2)
+def a(k,r):
+ q=exp(2*r-r*r*k*k);assert q<1
+ return e/(4*pi)*(1+exp(3*r)*q/(2*(cosh(r)-1)*(1-q)))
+def B(k):
+ d=[2*factorial(6+j)*comb(6,j)*2**(6-j)/C**(6+j)/k**j for j in range(7)]
+ return hypot(sum(d[::2]),sum(d[1::2]))
+H0=C*beta(.5,7)*cosh(C/2)
+def budget(K):
+ M=A*(H0*(64+.25+b**-2)*a(8,rho)*64+sum(min(H0,B(j)*j**-7)*((j+1)**2+.25+b**-2)*a(j+1,rho)*(j+1)**2 for j in range(8,K)))
+ tail=7/5*A*a(K,rho2)*B(K)*K**-5
+ return M,tail
+for K in [26,27,28,29,30]:
+ M,T=budget(K);h=.5*asinh(pi*sqrt(S/(4*M)))
+ print('budget',K,M,T,h,T+S/4)
+M,T=budget(30);assert abs(2*M-3574887.072808753)<1e-5 and abs(2*T-.00011221598945701519)<1e-14
+def H(lam):
+ z2=C*C*(lam-.25);y=np.empty_like(z2);m=z2>1e-5;z=np.sqrt(z2[m]);y[m]=C*sqrt(pi)*factorial(6)*(2/z)**6.5*jv(6.5,z);y[~m]=C*beta(.5,7)*hyp0f1(7.5,-z2[~m]/4);return y
+rng=np.random.default_rng(20261203);phase=2*pi*np.arange(64)/64;z=np.exp(-1j*phase);N=128;nc=12
+max_r=max_id=max_tail=max_energy=0.;rows=0
+for ell in [L,L**.5,L**1.5,L*(1+sqrt(5))/2,*rng.uniform(.8,4,8)]:
+ p=(2*pi*np.arange(-N,N+1)[None,:]+phase[:,None])/ell;lam=p*p;w=H(lam);rec=np.sinc(p*ell/(2*pi*nc))**2
+ t=.317;E=(lam*np.sin(np.sqrt(lam)*t)**2+lam*np.cos(np.sqrt(lam)*t)**2)/2
+ max_energy=max(max_energy,float(np.max(abs(E-lam/2)/np.maximum(1,lam/2))))
+ defect=1-rec;P=(w*defect).sum(axis=1);lo=(np.minimum(w,0)*lam).sum(axis=1)*(ell/nc/pi)**2;hi=(np.maximum(w,0)*lam).sum(axis=1)*(ell/nc/pi)**2
+ assert np.all(P>=lo-1e-12) and np.all(P<=hi+1e-12)
+ assert np.all(defect<=lam*(ell/nc/pi)**2+1e-12)
+ obs=np.mean(z*P);ref=np.mean(z*(P-P[0]));max_id=max(max_id,abs(obs-ref));assert abs(obs-ref)<1e-12
+ c0=(lo.min()+hi.max())/2;bound=np.sqrt(np.mean(np.maximum(abs(lo-c0),abs(hi-c0))**2)/2)
+ assert abs(obs)<=bound+1e-12;max_r=max(max_r,abs(obs)/bound)
+ cut=np.abs(p)<=30;tail=(w*~cut).sum(axis=1);v=np.mean(z*tail);ta=np.mean((abs(w)*~cut).sum(axis=1));assert abs(v)<=ta+1e-12
+ max_tail=max(max_tail,abs(v)/ta);rows+=1
+print('ring controls',rows,'phase rows',64*rows,'max ratio',max_r,'DC identity',max_id,'tail ratio',max_tail,'energy residual',max_energy)
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped Fourier budget and receiver-energy interval, pending independent audit. I30 self-audit not independent acceptance; canonical manuscript not updated. Manager handoff: consider the exact coefficient-only budget and gradient-energy observable when independently auditing I30; do not confuse with pointwise phase contrasts. C36 gain uncertainty needs a joint budget of its own. No laboratory result, CI replay, or new fundamental discovery. P1/G1 OPEN. RESUME HERE: cease receiver refinements unless a specific live apparatus systematic requires them; integrate only newly independent audited results, and seek a genuinely new native coupled-field physical observable with manager lane coordination. No user-facing discovery notification warranted.
