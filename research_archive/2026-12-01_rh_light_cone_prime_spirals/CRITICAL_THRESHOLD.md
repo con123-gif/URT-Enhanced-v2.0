@@ -5581,3 +5581,87 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff M45/PCT45: scoped exact result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (known self-induced transparency, not new fundamental physics). Optical area selection does not imply energy or population selection: independent delay/population relation a=gT²P and F=8/T. Measured near-total transmission alone cannot certify coherent shape; dephasing breaks perfect return even in this idealized model. P1/G1 OPEN. Audit differentiation, finite-window energy units, symmetric detuning condition, and scope of dephasing and prepared-pulse stability. No notification. RESUME HERE: do not repeat SIT/soliton shape sweeps; investigate independently generated action selection with a noncommuting local transport mechanism only after checking latest board for overlap. Preserve previous evidence and schedules.
+
+
+## PCT46 — 2026-12-03 — conservative wave-action transport through a smooth constriction
+
+Manager M46 assigns independently conserved wave action under reciprocal nonlinear transport, not prepared pulses or internal rotors. Preflight: AGENTS 8db0201d, state 4b9a3263, research log cb7e2eb1, protocol ca67d897, continuity 61459cfd, BOARD 65843210 and PCT45 f70a0ad2 read/searched. Board contains local GP/nonlocal optical peers, DNLS self trapping, and fixed SIT pulses; no dedicated smooth current-constriction continuation located in main board/PCT (other specialist histories and auxiliary files not exhaustively checked). This is a different observable, spatially uniform conserved flux versus local sonic threshold. Known baseline, no literature novelty: Watanabe et al. Phys Rev A 80 053602 (2009), https://doi.org/10.1103/PhysRevA.80.053602 (abstract inspected). It explicitly reports local-density sonic criterion and quantum corrections.
+
+Physical hypothesis: a reciprocal lossless nonlinear wave can exhibit a geometry-generated critical current without a built-in amplitude fraction. Does the conserved action select a universal local density/energy fraction? Use generalized defocusing nonlinear Schrödinger field
+i hbar psi_t=-(hbar²/2m)psi_xx+V psi+g |psi|^(2p) psi, p>0.
+Wave action N=int |psi|² dx and energy H=int [(hbar²/2m)|psi_x|²+V n+g n^(p+1)/(p+1)] dx are conserved under fixed periodic/twisted-periodic boundaries. n=|psi|² is line density, g n^p energy, J=n v is particle number flux, v=hbar theta_x/m. Stationary ansatz psi=sqrt(n) exp(i theta-i mu t/hbar) gives exact J spatially constant and Bernoulli mu=V+g n^p +m J²/(2n²) -(hbar²/2m)(sqrt(n))''/sqrt(n). No dissipation or imposed arithmetic input. For broad smooth barrier omit gradient term: maximizing J²=(2/m)n²(mu-V-g n^p) over n yields n_c^p=(mu-Vmax)/(g(1+p/2)), J_c²=(pg/m)n_c^(p+2), v_c²=c_c²=pg n_c^p/m. Long-wave uniform-background dispersion (omega-vk)²=c²k²+hbar² k^4/(4m²), so local hydrodynamic counterpropagating speed vanishes at v=c. This is a physical energetic/causal threshold in LDA, not a universal amplitude share; kinetic energy per particle / available chemical potential at the sonic point is p/(p+2). For p=.7,1,2 this is .259259,.333333,.5; half is only the p=2 constitutive control, not imposed. Exact uniform no-barrier limit reproduces this family. At finite gradients the local algebraic bound need not hold.
+
+Numerical experiment: nondimensional m=hbar=g=mu=1, fixed chemical potential, even periodic V(x)=B sum_k w_k(1+cos(k*pi*x/L))/2, half period x in [0,L], weights positive sum 1. Full stationary amplitude boundary problem on half interval, unknown q=J² with a'(0)=a'(L)=0, prescribed a(0)=sqrt(n_center). Continue from high density through a local maximum of J along this symmetric solution family, refine by bounded scalar optimization. Twist is an OUTPUT theta(2L)-theta(0)=2 int_0^L J/a² dx; each stationary profile belongs to its own fixed twist boundary condition. Thus the maximum at fixed mu is not a claim of stability loss at fixed N and fixed winding or a globally maximal current across all possible stationary profiles. No time integration or BdG stability calculation undertaken. Model conserves N,H in real-time at fixed boundary conditions, not along the continuation family. The measured Mach number J/(sqrt(p)*n_center^(1+p/2)) is a local homogeneous estimate, not a true causal horizon for dispersive high-k waves.
+
+Executed local SciPy solve_bvp: 15 configurations and 2 tolerance refinements, 32 continuation points per configuration plus local peak optimizations. p=.7,1,2 and L=3,8,20, B=.35; deterministic and seeded random harmonic barrier shapes; B=.15,.55 controls. No fit to RH. All BVP solves and numerical assertions succeeded. Table columns p, B, L, weights case (0=single cosine; 1=.7,.3; 2=seeded random), peak density, peak J, J/J_LDA, local Mach:
+```
+.7 .35 3  0 .3530004455 .2907141545 1.42260750 1.41716548
+.7 .35 8  0 .3285434068 .2318901466 1.13475267 1.24546938
+.7 .35 20 0 .3313938415 .2124294494 1.03952189 1.12771853
+1  .35 3  0 .4145298819 .3661631231 1.28363473 1.37195807
+1  .35 8  0 .4040363178 .3108282334 1.08965073 1.21029114
+1  .35 20 0 .4113707244 .2928752915 1.02671424 1.11002475
+2  .35 3  0 .5308240971 .5268859403 1.14635268 1.32220974
+2  .35 8  0 .5382079133 .4805199998 1.04547369 1.17299541
+2  .35 20 0 .5495926831 .4659450082 1.01376269 1.09078154
+1  .35 5  1 .4093975367 .3463939191 1.21433109 1.32236828
+1  .35 20 1 .4084390118 .2967878938 1.04043041 1.13698663
+1  .35 5  2 .4136210280 .3524483662 1.23555578 1.32492589
+1  .35 20 2 .4069760445 .2999102700 1.05137632 1.15514916
+1  .15 8  0 .5358777417 .4411844102 1.03425745 1.12466086
+1  .55 8  0 .2809832211 .1978356780 1.20398959 1.32826288
+```
+Seeded random weights [.6609917134514446,.17668260631007154,.162325680238484]. Refined BVP tolerance from 2e-7 to 2e-9 in two cases (p=1,L=8 single, L=20 random); max absolute peak current difference 6.05e-12, center density difference 2.9e-11. Max independently finite-differenced Bernoulli residual on 4001-point dense half-grid excluding two points each end 1.087744e-7 in chemical potential units; this is a residual, not a rigorous global error bound. For all 3 exponents single-cosine J/J_LDA moves toward 1 with increasing L, but no asymptotic proof. Finite-gradient maxima 1.01376–1.42261 times LDA, local Mach 1.09078–1.41717. Local sonic ratio alone is not even a fixed threshold at finite gradient. LDA half fraction special to p=2; ordinary local wave dynamics does not imply arithmetic scale selection. No prime or zeta spectrum measured; do not infer broad falsification. Laboratory test: calibrate EOS, barrier, density, phase gradient independently; compare stationary J curves at fixed mu, with independently measured twist and norm, across widths and EOS. Distinguish energetic vs dynamical stability with excitation spectroscopy. No laboratory validation, no proof of global maximum or branch uniqueness, no dynamical stability or real-time energy ledger tested.
+
+Reproduction (executed local script, equivalent compact transcription; original np.trapz produced only deprecation warning):
+~~~python
+import numpy as np
+from scipy.integrate import solve_bvp
+from scipy.optimize import minimize_scalar
+rng=np.random.default_rng(461203)
+profiles=[np.array([1.]),np.array([.7,.3]),rng.dirichlet([4,2,1])]
+def solve(p,B,L,weights,nc,tol=2e-7,prev=None):
+ x=np.linspace(0,1,121); ks=np.arange(1,len(weights)+1)
+ def V(x):return B*((1+np.cos(np.pi*x[None,:]*ks[:,None]))*weights[:,None]).sum(axis=0)/2
+ def rhs(x,y,q):
+  a=np.maximum(y[0],1e-6)
+  return np.vstack((y[1],2*L*L*((V(x)-1+a**(2*p))*a+q[0]/(2*a**3))))
+ def bc(ya,yb,q):return np.array([ya[1],yb[1],ya[0]-np.sqrt(nc)])
+ if prev is None:
+  a=np.sqrt(nc+(1-B*(1+np.cos(np.pi*x))/2)**(1/p)-(1-B)**(1/p))
+  y=np.vstack((a,np.gradient(a,x)));q=[2*nc**2*(1-B-nc**p)]
+ else:
+  y=prev.sol(x);y[0]+=np.sqrt(nc)-y[0,0];q=prev.p
+ s=solve_bvp(rhs,bc,x,y,p=q,tol=tol,max_nodes=15000)
+ assert s.success and s.p[0]>=0 and np.min(s.y[0])>0
+ return s
+def scan(p,B,L,w,tol=2e-7):
+ ns=((1-B)/(1+p/2))**(1/p);jc=np.sqrt(p*ns**(p+2));nmax=(1-B)**(1/p)
+ s=None;rows=[]
+ for nc in np.linspace(.98*nmax,.78*ns,32):
+  s=solve(p,B,L,w,nc,tol,s);rows.append((nc,s))
+ j=np.array([np.sqrt(s.p[0]) for _,s in rows]);i=np.argmax(j);assert 0<i<len(j)-1
+ def obj(n):return -np.sqrt(solve(p,B,L,w,n,tol,rows[i][1]).p[0])
+ opt=minimize_scalar(obj,bounds=(rows[i+1][0],rows[i-1][0]),method='bounded',options={'xatol':1e-8});assert opt.success
+ n=opt.x;s=solve(p,B,L,w,n,tol,rows[i][1]);J=np.sqrt(s.p[0]);M=J/(np.sqrt(p)*n**(1+p/2))
+ xx=np.linspace(0,1,4001);a,da=s.sol(xx)
+ vv=B*((1+np.cos(np.pi*xx[None,:]*np.arange(1,len(w)+1)[:,None]))*w[:,None]).sum(axis=0)/2
+ bern=-np.gradient(da,xx,edge_order=2)/(2*L*L*a)+vv+a**(2*p)+J*J/(2*a**4)
+ err=np.max(abs(bern[2:-2]-1));assert err<2e-3
+ return dict(p=p,B=B,L=L,w=w.tolist(),n=n,J=J,ns=ns,jc=jc,ratio=J/jc,M=M,err=err,phase=2*L*np.trapz(J/a**2,xx),nodes=len(s.x))
+if __name__=='__main__':
+ rows=[]
+ for p in [.7,1.,2.]:
+  for L in [3.,8.,20.]:
+   r=scan(p,.35,L,profiles[0]);rows.append(r);print(r)
+ for w in profiles[1:]:
+  for L in [5.,20.]:
+   r=scan(1.,.35,L,w);rows.append(r);print(r)
+ for B in [.15,.55]:
+  r=scan(1.,B,8.,profiles[0]);rows.append(r);print(r)
+ for p,B,L,w in [(1.,.35,8.,profiles[0]),(1.,.35,20.,profiles[2])]:
+  r=scan(p,B,L,w,2e-9);rows.append(r);print('refined',r)
+ print('summary',len(rows),max(r['err'] for r in rows))
+~~~
+
+Manager handoff M46/PCT46: independently conserved N and H permit a measurable sonic current scale at broad constriction but no universal action fraction. Full stationary dispersive wave calculation shows finite-gradient corrections; do not conflate local current maximum at fixed mu (variable twist and N) with a dynamical critical velocity at fixed boundary conditions. Scoped analytical result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, numerical stationary branch only, independent audit requested. No novel fundamental physics, P1/G1 OPEN. Retire routine barrier sweeps. Next investigate whether a native physical interaction generates the constriction geometry rather than prescribing it, only if board confirms distinct from nonlocal optics/self-gravity lanes; require independent energy and action ledger. Previous evidence and schedules preserved. No user notification.
