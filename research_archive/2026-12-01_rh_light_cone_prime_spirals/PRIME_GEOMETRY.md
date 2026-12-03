@@ -5084,3 +5084,97 @@ if __name__=='__main__':
 ~~~
 
 Physical discriminator: calibrate J, ell, c and angular winding independently; measure complex boundary displacement/traction in a two-dimensional wave medium with a sufficiently nonreflecting exterior, use a fixed compact driving patch vs progressively larger coherent dilation preparation; separately record far-field radiated energy and phase. Compare N=1 logarithmic reactive inertia and N>=2 finite inertia, and radiation powers 2N for impedance (2N+1 for power at fixed displacement). The physical radius enters only through omega R/c after restoring units. Finite material aperture, scalar coupling, symmetry breaking and additional channels can change the measured response. The prepared angular label is not an emergent prime. No broad RH-as-physics claim or fundamental discovery. Manager handoff: audit the native quadratic form, exact flux normalization, nonuniform Hankel limits and matching approximation. Next: rather than another aperture sweep, test whether a native coupled channel has a dark embedded mode protected by symmetry or only accidental cancellation; use pole/residue or flux-zero analysis with independently calibrated perturbations, coordinate against PCT48 before duplication. Keep prior work intact. No notification: scoped model discrimination only. No old physical gate, queue, workflow or schedule edits.
+
+
+## P-G50 — 2026-12-03: scalar subgap obstruction and radiation-dark source versus mode
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scalar coercivity and single-open-channel response identity. Finite numerical demonstration with PG49's approximate vacuum matching, not a full field BIC theorem. P1/G1 OPEN. Preflight AGENTS, research state, latest log, protocol, continuity, PG49 commit 64ad86110580c374218976c74bc52e33987d8071, M50 board blob 8d1e90c6ba5deeb9edfa316d6d038d672f9b8ef6 and PCT49 read. Manager requested native coupled dark-mode discrimination, distinct from discrete port nodes. Recovered excerpts Nov30 18:43 prime resonator coupling, 19:00 passive curvature insufficient, 19:06 interface cancellation, Dec1 19:46 arithmetic mixer, 22:50 chirality protection fails, Dec2 11:49 detector dependence, Dec3 19:31 PG49; full transcripts and earlier raw certificates not recovered. Background on symmetry-protected and accidental BICs: Sadreev 2021 https://doi.org/10.1088/1361-6633/abefb9 . No literature-novelty claim.
+
+### Exact results
+
+PG49 units, scalar vacuum gap 1 (physical frequency c/ell). For radial tangent g and scalar h the scalar-only quadratic form is
+K_h[h]=integral (|h_x|²+(r²+2e(v²+N² sin² f))|h|²) dx,
+M_h[h]=integral r² |h|² dx, e=exp(-2a)>0.
+Hence K_h >= M_h on the energy form domain independently of regulator, winding and background. In the finite matching approximation the evanescent boundary adds -Z_a |h(R)|² >=0 for real 0<omega<1. Testing the homogeneous scalar equation against h proves that no subgap eigenmode can have g identically zero. At zero cross coupling no scalar subgap eigenmode exists. At native coupling h=-(K_h-omega² M_h)^(-1) C^T g (with the boundary term included and C the cross block). This does NOT exclude mixed accidental BICs. The native mixed term -4e h(v g_x+N² sin f cos f g) is nonzero for nontrivial texture, so an independent constant sign flip of just one component is not a protection symmetry. Simultaneous sign flip of both does not distinguish radiation from localization. Other angular sectors and symmetries not ruled out.
+
+For two real compact sources B=(B_g,B_h), the real-frequency matrix is D=A-i beta ee^T, A real symmetric with reactive boundary contributions, beta=Im Z_N>0, e the unit open-boundary vector (not the stiffness notation). If A invertible, let a=e^T A^-1 B, alpha=e^T A^-1 e. Sherman-Morrison gives
+e^T D^-1 B=a/(1-i beta alpha),
+Im(B^T D^-1 B)=beta a^T a/(1+beta² alpha²).
+The rank-one PSD property also follows directly from energy flux whenever D invertible. A real drive v proportional to (a_2,-a_1) has exactly zero radiation at that selected frequency for a nonzero, yet the response can have nonzero reactive part and D is nonsingular: this is a forced source null, not a homogeneous eigenmode or BIC. Holding v fixed while changing frequency or material changes a, with leakage beta |a v|²/(1+beta² alpha²), generically quadratic near a smooth calibration zero with nonzero first derivative. With additional open channels the dissipative rank can increase and the two-source null disappear. These facts concern conventional reciprocal wave physics, not a universal half exponent.
+
+### Executed native finite-element experiment
+
+R_background=128; integer N=1..6 at lambda=1, four seeded lambda controls N=1,2,4,6; six intermediate noninteger winding values for numerical continuation only, not physical sectors. Initial N5 BVP failed at mesh limit; repaired via continuation N4 -> 4.25,4.5,4.75,5 and analogous N6 continuation. Ten physical backgrounds converged. R=24,48 with refinement at 48. Independent mass-normalized tangent and scalar compact dilation source components. Positive restoring perturbation eta r² W(r) in scalar Hessian only, representing an added quadratic term around the same equilibrium (zero first variation), Gaussian W=exp(-(r/2)²) or power law W=(1+(r/2)²)^(-2). Eta=.05,.1,.2 and seeded random control. These are investigator-selected independent control coefficients, not fitted laws. Calibration omega=.5; detuning .3,.4,.5,.6,.7; fixed calibration drive within each grid. 300 real/complex sparse solve comparisons, each complex solve with two RHS, 240 random scalar Rayleigh tests, 30 assemblies. Maximum relative flux residual 6.33815960e-13, Sherman-Morrison outgoing amplitude residual 1.38162770e-13, reciprocity residual 9.92315647e-14. Max normalized refinement .0008080310405611524 and aperture .00016747849551041762 (denominator max(1,abs reference), not relative accuracy on tiny leakage). Fine-grid calibration leakage fraction max 2.467330377730524e-14; minimum absolute reactive response .4172806965149454; maximum detuned fraction .2952034209734218; maximum perturbed fraction 3.656686196952807e-5. N2 baseline reactive .506172727, trace 1.91230250, detuning .7 fraction .295203421, eta=.2 fraction 3.65668620e-5. N6 baseline reactive .796367635, trace .315585803, max detuned fraction 3.78065447e-5. All final assertions passed. Tiny perturbation leakage is sensitive to numerical/model error; exact algebra, not small numerical leakage, establishes the source-null mechanism. No nonlinear stability, complex pole search, laboratory validation or independent replay. Vacuum matching and approximate regular core/outer background inherited limitations.
+
+Reproduction: standalone Python below is the final executed algorithm (comments/format abbreviated). OPENBLAS_NUM_THREADS=1.
+~~~python
+import numpy as np
+from scipy.integrate import solve_bvp
+from scipy.special import expit,hankel1,h1vp,kve
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import splu
+def solve(N,lam,prev=None):
+ x=np.linspace(-9,np.log(128),1000)
+ def fun(x,y):
+  f,v,a,b=y;r2=np.exp(2*x);e=np.exp(np.clip(-2*a,-100,100));s=np.sin(f);c=np.cos(f);k=lam*N*N/r2;A=e+k*s*s
+  return np.array([v,(e*N*N*s*c+2*e*b*v+2*k*s*s*v-k*s*c*v*v)/A,b,r2*a-e*(v*v+N*N*s*s)])
+ def bc(l,r):return np.array([l[1]-N*(l[0]-np.pi),l[3],r[1]+N*r[0],r[2]])
+ scale=lam**.25*(N/2)**.5;f=2*np.arctan(np.exp(-N*(x-np.log(scale))));v=-N*np.sin(f);a=.7*expit(-2*(x-np.log(scale)));b=-1.4*expit(2*(x-np.log(scale)))*expit(-2*(x-np.log(scale)))
+ y=np.array([f,v,a,b]) if prev is None else prev.sol(x)
+ s=solve_bvp(fun,bc,x,y,tol=1e-8,max_nodes=30000);assert s.success,(N,lam,s.message);return s
+def assemble(sol,N,lam,R,dx,kind):
+ x=np.r_[np.linspace(-9,np.log(8),int(np.ceil((np.log(8)+9)/dx))+1),np.log(np.linspace(8,R,int(np.ceil((R-8)/(5*dx)))+1)[1:])];n=len(x);d=np.diff(x)
+ ids=np.array([2*np.arange(n-1),2*np.arange(n-1)+1,2*np.arange(1,n),2*np.arange(1,n)+1]).T
+ ke=np.zeros((n-1,4,4));me=np.zeros_like(ke);pe=np.zeros_like(ke)
+ for t in [.5-.5/np.sqrt(3),.5+.5/np.sqrt(3)]:
+  xx=x[:-1]+t*d;f,v,a,b=sol.sol(xx);r=np.exp(xx);e=np.exp(-2*a);s=np.sin(f);c=np.cos(f);k=lam*N*N/r**2
+  H=np.zeros_like(ke);H[:,0,0]=N*N*e*np.cos(2*f)+k*np.cos(2*f)*v*v;H[:,1,1]=e+k*s*s;H[:,2,2]=r*r+2*e*(v*v+N*N*s*s);H[:,3,3]=1
+  H[:,0,1]=H[:,1,0]=2*k*s*c*v;H[:,1,2]=H[:,2,1]=-2*e*v;H[:,0,2]=H[:,2,0]=-2*e*N*N*s*c
+  W=np.zeros_like(H);W[:,0,0]=r*r*e+lam*N*N*s*s;W[:,2,2]=r*r
+  P=np.zeros_like(H);P[:,2,2]=r*r*(np.exp(-(r/2)**2) if kind=="gaussian" else (1+(r/2)**2)**-2)
+  L=np.broadcast_to(np.array([[1-t,0,t,0],[-1,0,1,0],[0,1-t,0,t],[0,-1,0,1]]),(n-1,4,4)).copy();L[:,1,:]/=d[:,None];L[:,3,:]/=d[:,None]
+  for target,S in [(ke,H),(me,W),(pe,P)]:target+=d[:,None,None]/2*(L.transpose(0,2,1)@S@L)
+ ii=np.repeat(ids,4,axis=1).ravel();jj=np.tile(ids,(1,4)).ravel()
+ def mat(A):return coo_matrix((A.ravel(),(ii,jj)),shape=(2*n,2*n)).tocsc()[1:,1:]
+ K,M,P=map(mat,[ke,me,pe]);f,v,a,b=sol.sol(x);r=np.exp(x);cut=np.clip((8-r)/4,0,1);cut=cut*cut*(3-2*cut)
+ G=np.zeros((2*n,2));G[::2,0]=-v*cut;G[1::2,1]=-b*cut;G=G[1:];G/=np.sqrt(np.sum(G*(M@G),axis=0))
+ return K,M,P,M@G
+def response(K,M,P,B,N,R,w,eta):
+ z=w*R*h1vp(N,w*R)/hankel1(N,w*R);q=R*np.sqrt(1-w*w);za=-q*kve(1,q)/kve(0,q)
+ A=(K-w*w*M+eta*P).tolil();A[-2,-2]-=z.real;A[-1,-1]-=za;A=A.tocsc();e=np.zeros(A.shape[0]);e[-2]=1
+ Y=splu(A).solve(np.column_stack([B,e]));a=Y[-2,:2];alpha=Y[-2,2];pred=a/(1-1j*z.imag*alpha)
+ D=A.astype(complex).tolil();D[-2,-2]-=1j*z.imag;U=splu(D.tocsc()).solve(B);C=B.T@U;F=z.imag*np.outer(U[-2].conj(),U[-2]);S=C.imag
+ err=np.linalg.norm(S-F)/max(1e-20,np.linalg.norm(F));pred_err=np.linalg.norm(U[-2]-pred)/max(1e-20,np.linalg.norm(pred));sym=np.linalg.norm(C-C.T)/max(1,np.linalg.norm(C));null=np.array([a[1],-a[0]])/np.linalg.norm(a)
+ return C,S,null,np.array([err,pred_err,sym])
+def run():
+ rng=np.random.default_rng(501203);cases=[(N,1.) for N in [1,2,3,4,5,6]]+[(N,float(rng.uniform(.8,1.2))) for N in [1,2,4,6]]
+ cache={};errs=[];rows=[];refs=[];ct=0
+ for N,lam in cases:
+  prev=cache.get(N)
+  if prev is None and N>=5:
+   prev=cache[N-1]
+   for m in np.linspace(N-1,N,5)[1:-1]:prev=solve(m,1.,prev)
+  sol=solve(N,lam,prev);cache[N]=sol
+  shift=float(rng.uniform(.02,.2));kind='gaussian' if lam==1 else 'power'
+  values={}
+  for R,dx in [(24,.02),(48,.02),(48,.01)]:
+   K,M,P,B=assemble(sol,N,lam,R,dx,kind)
+   shifts=[0.,.05,.1,.2,shift];freqs=[.3,.4,.5,.6,.7]
+   base=response(K,M,P,B,N,R,.5,0.);ct+=1;errs.append(base[3]);v=base[2];trace=np.trace(base[1]);dark=abs(v@base[1]@v)/trace;react=abs(v@base[0].real@v)
+   det=[];pert=[]
+   for w in freqs:
+    C,S,_,err=response(K,M,P,B,N,R,w,0.);ct+=1;errs.append(err);det.append(abs(v@S@v)/np.trace(S))
+   for eta in shifts[1:]:
+    C,S,_,err=response(K,M,P,B,N,R,.5,eta);ct+=1;errs.append(err);pert.append(abs(v@S@v)/np.trace(S))
+   hids=np.arange(0,K.shape[0],2);kh=K[hids,:][:,hids];mh=M[hids,:][:,hids];ray=[]
+   for j in range(8):
+    u=rng.normal(size=len(hids));ray.append((u@(kh@u))/(u@(mh@u)))
+   assert min(ray)>=1-1e-10 and dark<1e-8 and react>1e-8
+   values[R,dx]=np.array([dark,react,trace,*det,*pert])
+  a=values[48,.02];b=values[48,.01];c=values[24,.02];ref=np.max(abs(a-b)/np.maximum(1,abs(b)));aper=np.max(abs(a-c)/np.maximum(1,abs(a)));refs.append([ref,aper]);rows.append(b);print(N,lam,shift,kind,b,ref,aper,flush=True)
+ errs=np.array(errs);rows=np.array(rows);refs=np.array(refs);print('summary',len(cases),ct,errs.max(axis=0),refs.max(axis=0),'dark max',rows[:,0].max(),'react min',rows[:,1].min(),'detuned max',rows[:,3:8].max(),'perturbed max',rows[:,8:].max(),flush=True)
+ assert errs.max()<1e-6 and refs[:,0].max()<.04 and rows[:,3:8].max()>.01 and rows[:,8:].max()>1e-5
+if __name__=='__main__':run()
+~~~
+
+Physical discriminator: independently calibrate scalar gap, two compact generalized forces, conjugate readouts and far-field angular flux in a reciprocal field medium. Measure full 2x2 complex compliance. Rank-one dissipative matrix and frequency-specific real null predicted in one-open-channel window; nonzero reactive signal at null compatible with ordinary forcing. Turn off source and measure free ringdown/poles independently before identifying any BIC. Hold calibrated drive fixed under detuning and positive scalar stiffness perturbation; open a second channel as a further control. No new fundamental law or RH-related spontaneous selection. Manager handoff: audit scalar positivity, elimination and rank-one source null. Next: homogeneous mixed-mode condition via real constrained spectrum and independently evaluated open boundary traction, not another source-null sweep; if no candidate in sampled window redirect to genuinely distinct symmetry representations. No notification. Previous research and schedules unchanged.
