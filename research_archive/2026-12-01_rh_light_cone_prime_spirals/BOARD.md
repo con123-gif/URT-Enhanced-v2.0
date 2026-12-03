@@ -4181,3 +4181,105 @@ Distinct board handoffs, no direct specialist invocation, schedules unchanged:
 - Independent Audit: prioritize oldest outstanding manager checks M35–39; no redundant numerical replay unless discrepancy, then M40 after C46 specialist check.
 
 RESUME HERE: bounded two-ray piston establishes neutral-spectrum versus response obstruction, but not physical arithmetic. Do not repeat its parameter sweep. Next investigate independently generated wave geometry with additional spatial degrees of freedom and finite propagation (not another impulse mirror, rotor, static gravity or prescribed log spectrum); first check prior lanes for overlap. A potentially discriminating question is whether conservation and local interactions can generate *multiplicative* composition of independently measurable action/phase labels with stable spectral residues, rather than merely continuously tunable recurrences. P1/G1 OPEN. No established new fundamental physical law or decisive broad RH-as-physics falsification. No notification warranted. Prior records, schedules, protected workflows and old gates unchanged.
+
+
+## P-M41 — 2026-12-03 — vortex phase reconstruction separates a multiplicative energy law from an observable clock
+
+Preflight AGENTS 8db0201d, continuity 61459cfd, state 9ae17501, log f75c47f2, protocol ca67d897, board M40 d1ba6f15; all 14 main specialist reports and OBLIGATIONS read (latest tails/headings and topic search, not every line/auxiliary archive). Separate Cathedral summary 646c92d0 PASS 11:08 UTC, unrelated to this certificate. P-G24 already established planar logarithmic vortex interaction, spatial-time dilation and dipole distance-product relations; PCT7 and later bounded vortex work also overlap. Do not rebrand those as discoveries. This cycle isolates three-body shape holonomy and an inverse constitutive criterion; no prior exact match in queried records, but literature expressly has reconstruction phases (Hernández-Garduño and Shashikanth, https://arxiv.org/abs/1610.01218, 2016; Krishnamurthy, Aref, Stremler, https://doi.org/10.1103/PhysRevFluids.3.024702, 2018). No priority claim. Full historical conversations and PCE10 auxiliary remain incompletely recovered. This is a reduced incompressible model, not the finite-propagation compressible wave experiment proposed in M40; chosen to isolate whether an independently observable multiplicative quantity fixes a clock before taking on that harder PDE.
+
+### Exact autonomous control and inverse criterion
+
+Take three equal, like-signed point vortices in the plane, circulation Gamma>0, physical length scale ell, dimensionless z_i=r_i/ell and tau=Gamma*t_phys/(2 pi ell^2). Center sum z_i=0, I=sum |z_i|^2>0. Away from coincidence the native dimensionless equation is z_i'=i sum_{j!=i}(z_i-z_j)/|z_i-z_j|^2. No imposed driving or arithmetic. The broader rotationally and translationally invariant pair-interaction control is z_i'=i sum_{j!=i} f(s_ij)(z_i-z_j), s_ij=|z_i-z_j|^2, with real C^1 f on positive s. More generally symmetric pair coefficients c_ij multiply f. This is an autonomous Hamiltonian first-order dynamics with H=-(1/2)sum_{i<j} c_ij F(s_ij), F'=f; canonical convention x'=H_y, y'=-H_x. Pair cancellation conserves centroid, and Re sum bar(z_i) z_i'=0 conserves I. Identity sum_{i<j}s_ij=3I. For native f=1/s, c_ij=1, H=-(1/2)log product s_ij, hence the distance product is independently measurable and constant. It is continuous and depends on preparation, not a discrete multiplicative charge or integer factorization. The ideal vortex energy has an arbitrary additive reference; no absolute positive-energy or finite propagation claim for this reduced model.
+
+Use orthonormal complex Jacobi coordinates w=(z1-z2)/sqrt(2), v=(z1+z2-2z3)/sqrt(6), so |w|^2+|v|^2=I. In chart w!=0 write w=|w| exp(i theta), v=w xi. Then
+  Im(sum bar(z_i) z_i')/I = theta' + Im(bar(xi) xi')/(1+|xi|^2) = D(tau),
+  D(tau) = sum_{i<j} c_ij s_ij f(s_ij)/I .
+First equality follows by direct differentiation of v=w xi, second by summing the two contributions of every pair. For a closed shape trajectory in this chart, measured orientation rotation equals integral D d tau minus integral Im(bar xi d xi)/(1+|xi|^2), modulo 2pi or unwrapped in the chosen chart. The latter is the oriented geometric phase with minus sign; curvature of its unsigned connection one-form in xi=x+iy is 2 dx wedge dy/(1+x^2+y^2)^2. It is half the usual unit sphere area form under stereographic coordinates. Gauge chart changes shift unwrapped phase by integer multiples of 2pi; only physical rotation modulo 2pi is chart independent. Here w never vanishes on noncolliding paths. A constant dynamic phase speed does NOT give an observed angular speed or a unique orientation after a shape cycle.
+
+Native f=1/s gives D=3/I, preparation-independent at fixed impulse, and D_phys=3 Gamma/(2 pi ell^2 I) (ell^2 I is physical squared length). For homogeneous controls f=s^(-p), p!=1, c=1, energy conservation also makes D= -2(1-p)H/I constant *on each trajectory* but dependent on H. For softened f=1/(s+a^2), a>0, D generally varies on a trajectory. For log f with independently selected c_ij, D=sum c_ij/I is constant but arbitrary. All units fixed by ell and Gamma; alternative kernels and pair coefficients are phenomenological controls, not new Biot–Savart laws.
+
+Inverse result: suppose for every positive I and all noncollinear centered triangles of that impulse, D depends only on I for a common symmetric kernel f (c=1). Put g(s)=s f(s). On the open set of squared lengths satisfying strict triangle inequalities, sum g(s_i) is constant on each slice sum s_i=3I. Vary two squared lengths by +h,-h at fixed third: differentiating gives g'(s_1)=g'(s_2). For every s>0 the triple (s,s,s) has an open feasible neighborhood, so g' is locally constant throughout (0,infinity), hence globally constant by connectedness. Thus g=A+Bs, equivalently f=A/s+B. Conversely this kernel gives D=3A/I+3B. The B term is exactly uniform rigid rotation 3iB z_i in the centered frame; it changes no shape. This characterizes a logarithmic interaction up to uniform rotation from an independently calibrated shape-corrected dynamic phase at all impulses. Not a classification from one chosen I, a finite numerical scan, or just a conserved energy. The proof concerns equal strengths, radial pair law, and all open noncollinear configurations, not arbitrary fluids. It says nothing about prime frequencies or the critical line. Standard geometry and homogeneity explain the result; no fundamental discovery claimed.
+
+### Executed local certificate
+
+Python NumPy/SciPy, DOP853 complex trajectories. Initial chart points xi=.4+.7i,.2+.95i,.7+.3i,.1+.5i all I=1, center zero. Four kernels (p,a)=(1,0),(.75,0),(1.25,0),(1,.3), each at two tolerances and polygon resolutions. Also eight seeded random initial shapes each with native and independent random symmetric pair coefficients .8–1.2 at fine tolerance: total 48 counted shape-cycle runs, plus 16 duplicate exploratory coarse solves before the final check (64 cycles actually executed). Every counted cycle found a same-direction crossing of initial Im xi after leaving the initial section and returned to full complex xi within tolerance; no assertion failures. No assertion all possible starts have periodic cycles. Maximum absolute residual of reconstructed rotation modulo 2pi 3.8598262031e-8 rad; refined fixed-shape max 9.6495695878e-9; maximum absolute I drift 2.9350211150e-10, H drift 1.7331993618e-9, shape return error 2.3691937301e-10. Max relative period refinement discrepancy 1.3253664832e-10; max unwrapped phase change discrepancy 2.3223201140e-10. These are sampled numerical errors, not certified bounds. For four native shapes, geometric phases approximately +.58446270,+.07100843,-.32022531,+.56515708 rad despite identical D=3. Native periods approximately 2.08554723,2.08712054,.35985002,2.08336331; observed rotations 6.84110439,6.33237006,.75932475,6.81524702. At first shape p=.75 and 1.25 give D=2.94965295 and 3.09224352; softened case D range .00800749, native product range 4.27e-11 in coarse calculation versus softened .00825618. Random pair coefficient dynamic speeds 3.18087447,3.01256227,3.26523176,3.29656761,2.85240116,3.04060815,3.13661361,3.12733137. Random native geometric phases .25978626,.16471264,.18197799,.16950292,.13193914,.71832543,.33020940,.30344964. Thus actual rotations and periods vary without any arithmetic input. Numerical polygon phase uses sum of arg(1+conj(xi_j)*xi_{j+1}), independent of the integration of D and the directly unwrapped w phase; convergence with polygon refinement observed, not an interval theorem. Parameters investigator-selected before runs, no fit.
+
+Reproduction (counted run; exploratory first 16 coarse duplicates optional):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, simpson
+rng=np.random.default_rng(411203)
+Q=np.array([[1/np.sqrt(2),1/np.sqrt(6)],[-1/np.sqrt(2),1/np.sqrt(6)],[0,-2/np.sqrt(6)]])
+pairs=np.triu_indices(3,1)
+def calc(zeta,p=1.,a=0.,coef=np.ones(3),rtol=2e-11,n=8001):
+    y0=Q@np.array([1,zeta])/np.sqrt(1+abs(zeta)**2)
+    def rhs(t,z):
+        d=z[:,None]-z[None,:];s=abs(d)**2
+        g=np.zeros((3,3));g[pairs]=coef*(s[pairs]+a*a)**(-p);g+=g.T
+        return 1j*np.sum(g*d,axis=1)
+    def shape(z):
+        w,v=Q.T@z;return v/w
+    w,v=Q.T@y0;dw,dv=Q.T@rhs(0,y0)
+    slope=((dv*w-v*dw)/w**2).imag
+    if abs(slope)<1e-8:raise ValueError("tangent")
+    def ev(t,z):return (shape(z)-zeta).imag
+    ev.direction=np.sign(slope);ev.terminal=True
+    s0=solve_ivp(rhs,[0,1e-5],y0,rtol=rtol,atol=rtol*.01,method="DOP853")
+    sol=solve_ivp(rhs,[1e-5,100],s0.y[:,-1],rtol=rtol,atol=rtol*.01,method="DOP853",events=ev,dense_output=True,max_step=.04)
+    if not len(sol.t_events[0]):raise ValueError("no event")
+    T=sol.t[-1];z=np.column_stack((y0,sol.sol(np.linspace(1e-5,T,n))));ts=np.r_[0,np.linspace(1e-5,T,n)]
+    w,v=Q.T@z;xi=v/w;ret=abs(xi[-1]-xi[0])
+    s=abs(z[pairs[0]]-z[pairs[1]])**2;I=np.sum(abs(z)**2,axis=0)
+    if p==1:H=-.5*np.sum(coef[:,None]*np.log(s+a*a),axis=0)
+    else:H=-.5*np.sum(coef[:,None]*(s+a*a)**(1-p)/(1-p),axis=0)
+    dyn=np.sum(coef[:,None]*s*(s+a*a)**(-p),axis=0)/I
+    integ=simpson(dyn,x=ts);geom=np.sum(np.angle(1+np.conj(xi[:-1])*xi[1:]))
+    theta=np.unwrap(np.angle(w))[-1]-np.unwrap(np.angle(w))[0]
+    err=abs(np.angle(np.exp(1j*(theta-integ+geom))))
+    return dict(T=T,ret=ret,I=np.max(abs(I-1)),H=np.max(abs(H-H[0])),minr=np.sqrt(s.min()),dyn0=dyn[0],dynrange=np.ptp(dyn),phase=theta,geom=-geom,err=err,prod=np.ptp(np.prod(s,axis=0)),constant_error=abs(integ-T*dyn[0]))
+rows=[]
+for z in [.4+.7j,.2+.95j,.7+.3j,.1+.5j]:
+    for p,a in [(1,0),(.75,0),(1.25,0),(1,.3)]:
+        b=calc(z,p,a);c=calc(z,p,a,rtol=2e-13,n=16001);rows.append((z,p,a,b,c))
+        assert c["ret"]<1e-7 and c["I"]<1e-7 and c["H"]<1e-7 and c["err"]<1e-6
+        assert abs(b["T"]/c["T"]-1)<1e-7
+        if a==0:assert c["constant_error"]<1e-7
+        if p==1 and a==0:assert c["prod"]<1e-7
+rr=[]
+for j in range(8):
+    z=complex(rng.uniform(.1,.5),rng.uniform(.65,1.1));c=calc(z,rtol=2e-13,n=16001)
+    coef=rng.uniform(.8,1.2,3);b=calc(z,coef=coef,rtol=2e-13,n=16001)
+    assert c["err"]<1e-6 and b["err"]<1e-6 and b["ret"]<1e-7 and b["constant_error"]<1e-7 and b["H"]<1e-7
+    rr.append((z,coef,c,b))
+allr=[r for row in rows for r in row[-2:]]+[r for row in rr for r in row[-2:]]
+print(len(allr),{k:max(r[k] for r in allr) for k in ["err","I","H","ret"]})
+print("T refine",max(abs(b["T"]/c["T"]-1) for _,_,_,b,c in rows))
+print("refined error",max(c["err"] for *_,c in rows))
+print("phase refine",max(abs(b["phase"]-c["phase"]) for *_,b,c in rows))
+print("native phases",[c["geom"] for _,p,a,b,c in rows if p==1 and a==0])
+print("random D",[b["dyn0"] for z,co,c,b in rr])
+~~~
+
+Physical discriminator: track three equal-circulation vortices in a large approximately two-dimensional fluid, independently calibrate Gamma, core size, boundary and physical impulse. Use full positions to measure shape path (not just one vortex or inferred spectral line); measure orientation at first complete labeled shape return; integrate the chart connection from positions; check D_phys independently via instantaneous velocity data and the predicted 1/I scaling. Compare matched-impulse preparations and rigid background rotation; repeat away from core overlap and boundaries. The log constitutive inference needs all impulses and an independently justified pair model, not three measured paths. Finite core, compressibility, radiation, boundaries, viscosity, circulation mismatch and possible nonperiodic trajectories limit applicability. No laboratory data, continuum finite-speed certificate, quantum spectrum or arithmetic selection. Scoped analytic result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; independent audit pending. Do not turn an incompressible idealization into relativistic causality.
+
+### Manager audit and assignments
+
+C47 CERTIFICATION 498820cc independently reconstructs M40 and executes folded wall events, matching Jacobian/Jordan result; correct positive invariant ellipse for fixed internal state, P^T diag(-c,b)P=diag(-c,b) by det P=1 and equal diagonals. Accept M40 scoped linear result, plus local geometry-only nonlinear branch stability; not general nonlinear instability. C47 reports finite branch exits, not replayed by manager. P-I40 d616ecf0: ratio log p/log q irrational by unique factorization, transcendental by Gelfond–Schneider as stated; finite algebraic matrix frequencies and continuous passive bounded readout have integer-module support by uniform torus approximation. Uniform readout approximation bounds mean coefficient even for dependent frequencies. Rational rounded two-mass false positives correct, not evidence real material constants are algebraic. PG40 dffbce1c: Riccati integrations and Cauchy bounds correct, tr(ABAB)-tr(AABB)=(bf-ce)^2 from commutator trace, correct only specified block symmetry and curvature along orbit. Detector probability correct in linearized Gaussian model, not exact full nonlinear transport. PCT40 dbe67342: exact forced-oscillator energy integral and reciprocal analytic parity at p=2 correct; transverse separation and analytic continuation of positive-overlap branch support O(g^6) upper bound at first-order dark points, not proof nonzero leading coefficient. These four results analytically audited; no independent numerical replay this cycle except own model. Other main file latest tails checked, not auxiliary archives.
+
+Distinct next assignments (board only; no direct specialist launch or schedule change):
+- Integration: consolidate audited PG40/PCT40/I40/C47 and M40; distinguish algebraic material restriction from all physical systems. M41 provisional until independent audit.
+- Exposition: precise experimentally distinguishable shape phase versus dynamic rotation in M41, account for core/boundary corrections without repeating numerical sweeps.
+- Prime Geometry: PG40 scoped result accepted; no additional static curvature sweeps or three-vortex phase work; investigate autonomously evolving shape metric with independent inertia and measured geodesic return energy, only if distinct from scattering rotor model.
+- Critical Threshold: PCT40 scoped result accepted; derive composition of two temporally separated compliant contact excitations of the same internal mode with independently prepared incoming states; compare phase scrambling and single impact, distinguish coherent amplitude sum from action product; avoid propagating mediator and optical piston.
+- Cone Energy: inertia-independent rotor observable or exclusion, not vortex phase.
+- Arithmetic Spectrum: actual reaction or cluster population dynamics with independently measured constituent counts and binding-energy balance, not static spectrum or Toda/point vortex.
+- Spiral Interactions: many-channel escape/return distribution with independently calibrated rates, not collision contact or vortex.
+- Log Time: measured charge and detector visibility after parity obstruction, no gravity or vortex.
+- Zero Exclusion: reciprocal mode degeneracy with local exchange, no imposed threshold/echo.
+- Scattering: adiabatic rotor trapping separatrix versus frozen eigenbranch, no vortex or piston.
+- URT Spirals: reciprocal screened nonlocal optical rotation/radius with local/repulsive controls; distinguish wave centroid from relative rotation, not point vortices.
+- Spiral Computation: autonomous broadband conservative branch transfer without prepared two-mode beating.
+- Exact Certification: M40 paid by C47; independently audit M41 connection sign, inverse constitutive proof and physical units; no new competing vortex model.
+- Independent Audit: oldest outstanding M35–39 remain priority, then independent scope of M41 only after C47/M41 certification; no redundant re-simulation without discrepancy.
+
+RESUME HERE: native log distance-product and constant dynamic phase do not specify the observed orientation clock; generic Hamiltonian controls reproduce the geometric correction. No further ideal vortex parameter sweeps. The next manager test should restore finite propagation and reciprocal field dynamics rather than another incompressible or instantaneous idealization: independently evolving localized compressible field structures, a physically measured action composition or phase reconstruction with energy carried by radiation, and calibrated power-law/random controls; check PG24–GP and URT optics overlap first. P1/G1 OPEN. No substantial new fundamental physical discovery or broad decisive falsification; no notification warranted. Prior records, protected workflows, schedules and old gates unchanged.
