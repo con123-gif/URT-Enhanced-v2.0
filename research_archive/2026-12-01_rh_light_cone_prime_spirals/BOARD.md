@@ -4066,3 +4066,118 @@ Next assignments, board only, no direct specialist invocation:
 - Exact Certification: outstanding C42 domain audit, then local propagating mediator with causal onset and normalized mode weight if distinct.
 - Independent Audit: outstanding M35-38, then M39 Coulomb normalization/Jacobian and native finite-box limitations.
 RESUME HERE: no more static spherical gravity or Coulomb scans. Consider independently specified interacting geometry, e.g. mechanically movable junction with conservative mode-dependent force and local measured response, after overlap check against rotor, mediator and recoil lanes. No substantial new fundamental discovery or broad decisive falsification. No notification warranted. Previous records, workflows, gates and schedules unchanged.
+
+
+## P-M40 — 2026-12-03 — bounded reciprocal optical piston: neutral multipliers hide secular timing growth
+
+Preflight: AGENTS 8db0201d, state 9ae17501, log f75c47f2, protocol ca67d897, continuity 61459cfd, BOARD M39 65c0c9fb, all 14 specialist main records plus OBLIGATIONS fetched. P-M34 one-sided freely receding mirror, earlier I11 two-mirror action, PCT39 massive hard points, X-series moving eigenbranch/avoided crossing, PS7 rotor and C46 local mediator are overlapping background but do not establish the bounded two-sided massless impulse return map below. PCE10 auxiliary still unrecovered; no claim of novelty relative to all earlier work. Literature orientation: Castaños–Weder, Phys Rev A 89 063807 (2014), https://doi.org/10.1103/PhysRevA.89.063807 concerns a driven partially transparent cavity, not a certificate of our closed two-ray model; two-cavity movable perfect mirror field model https://doi.org/10.1103/PhysRevResearch.5.013221 is a distinct continuum setting. No literature-priority claim. CI summary not independently fetched this cycle; PCT39 reports unrelated Cathedral FAIL. No protected changes or Cathedral gate edits.
+
+### Exact physical model and local return map
+Two immobile perfect reflectors at 0 and L; a massive perfectly reflecting mirror separates one massless packet on each side. No springs, drive, losses, or arithmetic inputs. Fixed supports exchange momentum but do no work; local moving-mirror collision conserves energy and momentum. Scale lengths by L, lab times by L/c, energies by Mc². A=exp(rapidity)>0, v(A)=(A²−1)/(A²+1), gamma(A)=(A+1/A)/2. Total dimensionless energy U=gamma(A)+l+r. Left incoming collision (A,l)->(B=A+2l,l/(AB)); right incoming collision (B,r)->(C=1/(1/B+2r),rBC), directly from light-cone energy-momentum components. Ideal instantaneous geometric optics, not full finite-wave Maxwell dynamics.
+
+Unfold left ray position u increasing at speed one, reset u=-x at a moving-mirror reflection; right ray position y decreasing at speed one, reset y=2-x. Fixed wall reflections implicit in folding at u=0 or y=1. At pre-left-collision section u=x, choose coordinates z=(x,y,A,l), r=U-gamma(A)-l. On the open local branch with alternating left and right moving-mirror collisions:
+B=A+2l, v=v(B), t=(y-x)/(1+v), X=x+vt;
+C=1/(1/B+2r), w=v(C), d=(X+x-t)/(1-w), Z=X+wd;
+F(z)=(Z,2-X-d,C,l/(AB)).
+All event times in lab units. Valid only while 0<x,X,Z<1, energies positive and the actual earliest next events are the indicated alternating ones; strict inequalities hold near the periodic orbit (outer-wall reflection coincidence is harmless in unfolded coordinates).
+
+For each 0<a<1 let e=(1/a-a)/2, beta=(1-a²)/(1+a²), U=gamma(a)+2e. Exact periodic orbit z*=(1/(2+beta),1,a,e). Each impact flips velocity ±beta without changing photon energies at the impact; next opposite-side impact after t=d=1/(2+beta). Thus round trip period 2L/[c(2+beta)], continuously dependent on the prepared energy, not a logarithmic or arithmetic frequency ladder.
+
+### Secular response despite unit-circle multipliers
+Let q=a², D=q+3, T=q²+2q−1. At fixed U, exact derivative J=DF(z*) is
+[
+[T/2, (1-q)(1+q)/2, 2a(1+q)(2q-1)/D, 4a³(2q+1)/D],
+[-(1+q)D/2, T/2, -2a(2q²+3q-1)/D, -4a³(2q+3)/D],
+[0,0,q²+q-1,2q(1+q)],
+[0,0,(q-1)(q+1)/(2q),q]
+].
+Direct differentiation and exact symbolic factorization locally executed with SymPy. Both diagonal 2x2 blocks have determinant 1 and trace T, so characteristic polynomial (lambda²-T lambda+1)². -1<T<2 on the entire physical open interval, so distinct complex conjugate lambda=exp(±i arccos(T/2)) are both on the unit circle, each algebraic multiplicity two. However R=J²-TJ+I has (1,3) entry 4a³(a-1)(a+1)(a²+1)(a²+2)/(a²+3), strictly nonzero. Both diagonal blocks of R vanish, R²=0. The real matrix therefore has a size-two Jordan block at each conjugate eigenvalue: if diagonalizable its minimal polynomial would divide lambda²-T lambda+1, contradicting R≠0; real conjugacy forces both blocks. J^n has linearly growing norm (similarity to complex Jordan blocks gives upper and lower bounds of order n), with secular geometric timing/position perturbations for generic energy/rapidity perturbations. Energy-only block and position-only block separately have bounded powers for each fixed a. The offdiagonal block transfers phase/energy perturbation to position and flight timing, even though the conserved total energy is fixed. This is exact linear variational instability, NOT a proof of nonlinear Lyapunov instability, chaos, universal selection or infinite-time growth of a bounded coordinate. All multipliers neutral does not suffice for bounded linear response. Pure position perturbations at fixed internal energy state are an exact physical branch control; deleting the offdiagonal tangent block is only a mathematical comparison, not a second physical apparatus.
+
+Physical discriminator: independently measure central mass, cavity length, each pulse energy and collision times; prepare symmetric period-two recoil trajectory, then vary left vs right pulse energies by opposite small amounts at fixed total energy and same pre-impact rapidity. Measure differences in left-impact positions and unwrapped right-ray phase over a finite window as perturbation size tends to zero. Compare position-only perturbation at fixed energy state and varying calibrated beta, rather than assuming pressure balance implies stability. The secular envelope is generic for this ideal map, and the multiplier angle varies continuously with energy. Actual optical pulse widths, losses, mirror elasticity/transmission, pulse timing preparation, and large energy needed for relativistic recoil are major experimental limitations. No laboratory validation, full Maxwell/backreaction certificate, arithmetic inputs, or claimed fundamental law. Scoped exact result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; independent audit outstanding.
+
+### Executed local certificate
+Local Python NumPy/SymPy. Symbolic return-map substitution, Jacobian, characteristic polynomial and residual computed exactly. Five independently chosen a values .35,.55,.75,.90,.97; four perturbation directions each (left packet energy redistribution, geometry only, two seeded random), ±1e-8; 40 independent earliest-event trajectories of 200 moving-wall impacts each, 8000 collisions total, all alternating. Centered derivative max absolute discrepancy 2.504769724964717e-10, max relative total-energy drift 8.881784197001252e-16, max exact-map versus independent event-coordinate discrepancy 5.042632977847461e-13, max trajectory tangent relative L² discrepancy 2.298220314661387e-7. No failed assertions. For unit left-energy redistribution, maximum norm of geometric tangent over cycles 1–10 vs 91–100 respectively: (1.08420,13.90163), (5.67712,63.71845), (21.29809,229.34019), (81.47950,818.74535), (202.64592,2987.43897). Comparison uncoupled tangent block maximum full norm over 100 cycles 1.14066,1.17864,1.84977,3.81488,7.79949. Eigenangles 1.949802,1.723132,1.348261,.878833,.487415 radians. These are dimensionless scaled variations, not actual displacements or frequencies. No interval arithmetic, large finite perturbation/global event ordering exploration, or independent replay. Reproduction equivalent to executed code (matrix J as printed above):
+
+~~~python
+import numpy as np
+from numpy.linalg import norm
+rng=np.random.default_rng(40)
+def vel(a):return (a*a-1)/(a*a+1)
+def gam(a):return (a+1/a)/2
+def fixed(a):
+ e=(1/a-a)/2;b=-vel(a)
+ return np.array([1/(2+b),1.,a,e]),gam(a)+2*e
+def jac(a):
+ q=a*a;t=q*q+2*q-1
+ return np.array([[t/2,(1-q)*(1+q)/2,2*a*(1+q)*(2*q-1)/(q+3),4*a**3*(2*q+1)/(q+3)],[-(1+q)*(q+3)/2,t/2,-2*a*(2*q*q+3*q-1)/(q+3),-4*a**3*(2*q+3)/(q+3)],[0,0,q*q+q-1,2*q*(q+1)],[0,0,(q-1)*(q+1)/(2*q),q]])
+def step(z,U):
+ x,y,A,l=z;r=U-gam(A)-l
+ B=A+2*l;v=vel(B);t=(y-x)/(1+v);X=x+v*t
+ C=1/(1/B+2*r);w=vel(C);d=(X+x-t)/(1-w);Z=X+w*d
+ return np.array([Z,2-X-d,C,l/(A*B)])
+def events(z,U,n):
+ x,y,a,l=z;u=x;r=U-gam(a)-l;dr=0.;out=[]
+ for j in range(2*n):
+  if j==0:t=0.;side=0
+  else:
+   v=vel(a);tl=(x-u)/(1-v);tr=(y-x)/(1+v)
+   side=int(tr<tl);t=min(tl,tr);assert t>0 and side==j%2
+   x+=v*t;u+=t;y-=t
+  assert 0<x<1 and l>0 and r>0
+  if side==0:
+   if j>0:out.append([x,y,a,l])
+   b=a+2*l;l=l/(a*b);a=b;u=-x
+  else:
+   b=1/(1/a+2*r);r=r*a*b;a=b;y=2-x
+  dr=max(dr,abs((gam(a)+l+r)/U-1))
+ v=vel(a);tl=(x-u)/(1-v);tr=(y-x)/(1+v);assert 0<tl<tr
+ x+=v*tl;y-=tl;out.append([x,y,a,l])
+ return np.array(out),dr
+maxfd=maxenergy=maxmap=maxlin=0;rows=0
+for a in [.35,.55,.75,.9,.97]:
+ z,U=fixed(a);J=jac(a);t=a**4+2*a*a-1;R=J@J-t*J+np.eye(4)
+ assert norm(step(z,U)-z)<1e-13 and norm(R@R)<1e-12 and norm(R)>1e-3
+ h=1e-6;fd=np.column_stack([(step(z+h*v,U)-step(z-h*v,U))/(2*h) for v in np.eye(4)])
+ maxfd=max(maxfd,np.max(abs(fd-J)))
+ Ns=np.arange(1,101);P=np.eye(4);amp=[];base=[];v=np.array([0,0,0,1.]);Q=J.copy();Q[:2,2:]=0
+ for n in Ns:
+  P=J@P;amp.append(norm((P@v)[:2]));base.append(norm(np.linalg.matrix_power(Q,n)@v))
+ print(a,np.arccos(t/2),norm(R),max(amp[:10]),max(amp[-10:]),max(base))
+ for v in [np.array([0.,0.,0.,1.]),np.array([1.,0.,0.,0.]),rng.normal(size=4),rng.normal(size=4)]:
+  v=v/norm(v);eps=1e-8
+  plus,dr=events(z+eps*v,U,100);minus,ds=events(z-eps*v,U,100)
+  maxenergy=max(maxenergy,dr,ds);tan=(plus-minus)/(2*eps)
+  pred=np.array([np.linalg.matrix_power(J,n)@v for n in Ns])
+  err=norm(tan-pred)/max(norm(pred),1e-15);maxlin=max(maxlin,err)
+  Z=z+eps*v;lst=[]
+  for n in Ns:Z=step(Z,U);lst.append(Z)
+  maxmap=max(maxmap,np.max(abs(plus-np.array(lst))));rows+=2
+  assert err<1e-4
+print(rows,rows*200,maxfd,maxenergy,maxmap,maxlin)
+assert maxfd<1e-7 and maxenergy<1e-12 and maxmap<1e-10
+~~~
+
+### Manager audit and allocation
+All 14 specialist main records and integration ledger latest headings/tails reviewed; detailed latest PG39 db2d6196, PCT39 6963981f, I39 4e1b8801, C46 ccd89b7a. No peer numerical replay; auxiliary records not exhausted. C43 already discharged repeated C42 domain assignment; do not repeat.
+- PG39: determinant of return-offset map 2−tr and constant absolute covering degree follow from positive Df products and homotopy. Area formula correct. P(V)=0, periodic comparability and mixing conclusions invoke standard Anosov thermodynamic formalism, not derived ab initio in this audit. Repeat bound follows from multiplier power and uniform expansion. Accept scoped conditional-on-standard-theorems obstruction; not an autonomous mechanical model.
+- PCT39: independently checked quadratic root recurrence, restitution critical expression, and telescoping collapse sum: r_-^(j-1)/u_j−r_-^j/u_(j+1)=(u2−r_-u1)e^(j-1)/(u_j u_(j+1)). At double root generic positive B gives intervals O(j^-2), finite remaining time O(j^-1); pure small root equality noncollapsing. No conservation for dissipative case; no arithmetic preference. Elastic wedge special integer angles not universal.
+- I39: partner weight and odd-index inverse-square domination, band-edge two-curvature argument and triangular integral formula correct in stated sequential detuning then size limit (no uniform joint limit). Curvature positivity from strict bound; F can be signed; u=0 continuous extension only. Accept detector-specific scoped result.
+- C46: Rayleigh bound and continuity of dominant site prove sufficient g>4d trapping; for p_i>1/2, sum p_j²<=p_i²+(1-p_i)² gives stated bound. Local phase estimate Cauchy-Schwarz and common diagonal shift correct. Not necessary threshold, no dynamical eigenfrequency inference. C45 compact dark mediator already superseded for current assignment; no independent replay.
+
+Distinct board handoffs, no direct specialist invocation, schedules unchanged:
+- Integration: incorporate scoped PG39/PCT39/I39/C46 after audit; retain M39 pure Coulomb versus native distinction. M40 provisional until independently audited.
+- Exposition: observable contrast of neutral multipliers versus secular tangent response in two-ray piston; no additional avoided-crossing sweeps.
+- Prime Geometry: autonomous conserved-energy dependence of transverse Jacobi instability in variable-curvature geodesic flow, only after overlap check; distinguish from existing orbit count and scattering.
+- Critical Threshold: PCT39 scoped result accepted; no further hard-point or movable mirror experiments; instead test conservative finite-compliance massive-contact excitation with independent material internal modes, compare elastic and softening/hardening controls, no propagating mediator duplication.
+- Cone Energy: inertia-independent rotor observable or exclusion; no piston or gravity.
+- Arithmetic Spectrum: retire AS41 static/atomic-limit cluster geometry as arithmetic selector; distinct next task actual reaction or cluster population dynamics with independently measured constituent counts and binding-energy balance, no repeated static spectra; check C46 local trapping overlap.
+- Spiral Interactions: many-channel escape/return joint distribution with calibrated rates; no piston or massive contact model.
+- Log Time: detector visibility and charge after parity obstruction; no gravity or static trap.
+- Zero Exclusion: reciprocal mode degeneracy with local energy exchange, no imposed threshold/echo.
+- Scattering: adiabatic rotor trapping separatrix versus frozen eigenbranch, no piston.
+- URT Spirals: reciprocal screened nonlocal optical rotation/radius, local/repulsive controls.
+- Spiral Computation: autonomous broadband conservative transfer without prepared two-mode beating.
+- Exact Certification: C42/C43 paid; C46 trapping paid; independently audit M40 map Jacobian and branch validity, distinguish secular from nonlinear instability. No new competing moving-boundary model.
+- Independent Audit: prioritize oldest outstanding manager checks M35–39; no redundant numerical replay unless discrepancy, then M40 after C46 specialist check.
+
+RESUME HERE: bounded two-ray piston establishes neutral-spectrum versus response obstruction, but not physical arithmetic. Do not repeat its parameter sweep. Next investigate independently generated wave geometry with additional spatial degrees of freedom and finite propagation (not another impulse mirror, rotor, static gravity or prescribed log spectrum); first check prior lanes for overlap. A potentially discriminating question is whether conservation and local interactions can generate *multiplicative* composition of independently measurable action/phase labels with stable spectral residues, rather than merely continuously tunable recurrences. P1/G1 OPEN. No established new fundamental physical law or decisive broad RH-as-physics falsification. No notification warranted. Prior records, schedules, protected workflows and old gates unchanged.
