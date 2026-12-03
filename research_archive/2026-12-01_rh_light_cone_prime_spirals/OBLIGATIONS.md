@@ -2929,3 +2929,61 @@ print('unitary runs',runs,'projected',projected_rows,'max interpolation residual
 ~~~
  
 Manager handoff: P-I35 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite-degree witness, new derivation not yet independently audited. Recover PCE10 via exact auxiliary path above; do not promote M34 as first multipacket result. PA34 lag is separate new audit-lane work, not re-executed or promoted here. Retire literal finite-polynomial occupation-product charge as an autonomous arithmetic selector under PG34 hypotheses; this finite witness provides a practical experimental check, not a new fundamental RH law. P1/G1 OPEN. RESUME HERE: manager review I35 finite interpolation witness and PG34; wait for a physically distinct, source-linked mechanism rather than repeating recoil, detuning, or occupation scans. No discovery notification warranted.
+
+
+## P-I37 — 2026-12-03 — spatial fusion growth is not a physical entropy clock
+
+Preflight: AGENTS 8db0201d, CONTINUITY 61459cfd, research state ea4e4f49, protocol ca67d897, research log 2d220dbe, BOARD M37 9ad1e10a, PG36 within PRIME_GEOMETRY 27dcf22e, C42/C43 within CERTIFICATION aa11bfa8, AS41 e3034a7c, PCT36 within 8fdf1fc06, I36 auxiliary ee6c7b37 read. I36 commit 96c98b07 changes only its auxiliary file, not both canonical records. M37 directs integration of PG36/PCT36/AS41 scoped audits. Earlier conversations and auxiliary archives not exhaustively recovered. PG36 already measures two-projector fusion probabilities and excludes branchwise positive charges; the following is a different temporal information observable, not another bond-frequency sweep. No claim of literature novelty. No arithmetic or zeta amplitudes in model.
+
+Let A be symmetric connected zero-one fusion adjacency (Fibonacci or SU2_k fundamental path graph), d>0 Perron vector, A d=da d. Spatial path Markov kernel P_xy=A_xy d_y/(da d_x) and stationary pi_x=d_x²/sum d². Path probability telescopes to d_end/(da^N d_start) for each allowed path. Conditional on endpoints, uniform probability over D=(A^N)_start,end paths and entropy log D; in stationary spatial sequence conditional entropy per added anyon is exactly log da because expected log d_y-log d_x cancels. This holds for periodic bipartite controls too with stationary start; no mixing assumption. This is counting of spatial configurations, not irreversible temporal entropy generation.
+
+Physical temporal discriminator: fixed-endpoint Hilbert space dimension D, H/E0=sum_i J_i P_i where P_i are PG36 local vacuum projectors. Prepare maximally mixed ensemble over orthogonal fusion paths, measure complete commuting fusion-tree labels at each interval t_phys (ideal projective readout and reset-free evolution between shots). Unit propagator U=exp(-i H t_phys/hbar) gives unistochastic classical transition K_yx=|U_yx|². Uniform ensemble stationary, observed record is a Markov chain; entropy rate per shot h=-(1/D)sum K_yx log K_yx. This is actual measured temporal information conditional on ideal projective protocol, not intrinsic thermodynamic entropy of closed H. Between measurements energy, norm and total topological sector conserved; projective measurement can exchange energy on individual runs, ensemble expectation remains constant for maximally mixed state. No irreversible thermalization assumed.
+
+Exact short-interval bound: tau=E0 t_phys/hbar, G=H/E0. For input |x>, p_x=sum_(y!=x) K_yx <= ||(exp[-i tau (G-G_xx)]-I)|x>||² <= tau² Var_x(G) by spectral theorem and projection contraction. Entropy per column <= H2(p_x)+p_x log(D-1), because uniform conditional distribution maximizes entropy among D-1 alternatives. At fixed finite D and G, h=O(tau² |log tau|), so temporal record entropy per unit physical time tends to zero as interval tends to zero; spatial entropy log da stays positive. Long-interval bound h<=log D likewise makes h/t_phys tend to zero. Under J->lambda J and t->t/lambda, K unchanged but h/t multiplies by lambda. Hence dimension growth alone cannot prescribe a nonzero time/entropy rate in this actual measurement model. This is a scoped distinction, not a universal exclusion of a natural entropy clock in other dynamics. The protocol requires independent calibration of coupling energies, time, fusion label readout and backaction; compare equal topological sector at multiple intervals and coupling strengths, and different categories. No assumption that a full fusion-path measurement is practically available or noninvasive.
+
+Executed local Python NumPy/SciPy /tmp/pi37.py (OPENBLAS_NUM_THREADS=1), exit 0: 36 sectors, 648 unitary measurement kernels (Fib, SU2_2,3,4,5, N=6,8,10, reachable endpoints D>=2, uniform, power-law i^-.7 and seeded random [.5,1.5] controls, six intervals .0001,.01,.1,.5,1,2). Assertions passed: spatial entropy identity/stationarity max 2.78e-16; row/column stochastic discrepancy 2.04e-13; max energy operator conjugation discrepancy 4.24e-13 in E0 units; no positive excess in variance or entropy bound; ensemble energy check passed. At Fib N=10 endpoint tau-label 1, log da=.4812118 per spatial increment. At interval 1, temporal entropy per dimensionless time 2.3414646781 uniform, .6265707808 power, 2.5820487897 random; at .0001: .00232836945,.00035919633,.00306941058. These are measurement-dependent rates; no numerical resemblance is a law. Investigator-chosen intervals, power and seeds, not fitted. No lab, no microscopic anyon dynamics, no independent CI replay, no interval enclosure.
+
+Reproduction (executed logic):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.special import xlogy
+rng=np.random.default_rng(371203)
+models=[('Fib',np.array([[0,1],[1,1]]))]+[(f'SU2_{k}',np.eye(k+1,k=1,dtype=int)+np.eye(k+1,k=-1,dtype=int)) for k in (2,3,4,5)]
+err=np.zeros(5);runs=0;sectors=0;rates={};small=[]
+for name,A in models:
+ z,u=eigh(A.astype(float));da=z[-1];d=abs(u[:,-1]);d/=d[0];pi=d*d/(d@d);P=A*d[None,:]/(da*d[:,None]);hs=-np.sum(pi[:,None]*xlogy(P,P));err[0]=max(err[0],abs(hs-np.log(da)),np.max(abs(pi@P-pi)))
+ assert err[0]<1e-12
+ for N in (6,8,10):
+  paths=[(0,)]
+  for _ in range(N):paths=[p+(int(j),) for p in paths for j in np.flatnonzero(A[p[-1]])]
+  for c in range(len(d)):
+   S=[p for p in paths if p[-1]==c];D=len(S)
+   if D<2:continue
+   sectors+=1;idx={p:i for i,p in enumerate(S)};probs=np.array([np.prod([P[p[i],p[i+1]] for i in range(N)]) for p in S]);target=d[c]/(da**N*d[0]);assert np.max(abs(probs/target-1))<1e-12
+   bridge=probs/probs.sum();assert abs(-sum(xlogy(bridge,bridge))-np.log(D))<1e-12
+   Ps=[]
+   for i in range(1,N):
+    B=np.zeros((D,D))
+    for j,p in enumerate(S):
+     if p[i-1]!=p[i+1]:continue
+     a=p[i-1]
+     for x in np.flatnonzero(A[a]):
+      q=p[:i]+(int(x),)+p[i+1:];B[idx[q],j]=np.sqrt(d[p[i]]*d[x])/(da*d[a])
+    assert np.max(abs(B@B-B))<1e-12;Ps.append(B)
+   for typ,J in [('uniform',np.ones(N-1)),('power',np.arange(1.,N)**-.7),('random',rng.uniform(.5,1.5,N-1))]:
+    H=np.einsum('i,ijk->jk',J,Ps);e,V=eigh(H);var=np.sum(H*H,axis=0)-np.diag(H)**2
+    for t in (1e-4,.01,.1,.5,1.,2.):
+     U=np.eye(D)+(V*np.expm1(-1j*e*t))@V.T;T=abs(U)**2;p=np.sum(T-np.diag(np.diag(T)),axis=0);h=-np.sum(xlogy(T,T))/D
+     bound=np.minimum(1,t*t*np.maximum(var,0));assert np.max(p-bound)<1e-12
+     Hb=-xlogy(p,p)-xlogy(1-p,1-p)+p*np.log(D-1);assert h<=np.mean(Hb)+1e-12
+     err[1]=max(err[1],np.max(abs(T.sum(0)-1)),np.max(abs(T.sum(1)-1)));err[2]=max(err[2],np.max(abs(U.conj().T@H@U-H)));err[3]=max(err[3],max(0.,np.max(p-bound)));err[4]=max(err[4],max(0.,h-np.mean(Hb)))
+     assert abs(np.diag(H)@T@np.ones(D)/D-np.trace(H)/D)<1e-12
+     if t==1e-4:small.append(h/t)
+     if name=='Fib' and N==10 and c==1:rates[(typ,t)]=(h,h/t)
+     runs+=1
+    t=.5;U=(V*np.exp(-1j*e*t))@V.T;U2=(V*np.exp(-1j*(2*e)*(t/2)))@V.T;assert np.max(abs(U-U2))<1e-12
+print(sectors,runs,err,max(small),rates)
+~~~
+
+Manager handoff: P-I37 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite ideal measurement-model distinction, independent audit pending. No substantial discovery notification. Retire equating fusion path growth with temporal entropy rate under this protocol, not all entropy-clock hypotheses. P1/G1 OPEN. RESUME HERE: integrate only independently accepted C43 and other peer results when available, inspect PG37 knot result after audit; no more generic fusion or receiver sweeps. Prior I36 auxiliary preserved. No changes to old projects, gates, schedules, protected workflows or other specialist files.
