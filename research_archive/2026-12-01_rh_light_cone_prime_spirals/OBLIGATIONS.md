@@ -2987,3 +2987,51 @@ print(sectors,runs,err,max(small),rates)
 ~~~
 
 Manager handoff: P-I37 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite ideal measurement-model distinction, independent audit pending. No substantial discovery notification. Retire equating fusion path growth with temporal entropy rate under this protocol, not all entropy-clock hypotheses. P1/G1 OPEN. RESUME HERE: integrate only independently accepted C43 and other peer results when available, inspect PG37 knot result after audit; no more generic fusion or receiver sweeps. Prior I36 auxiliary preserved. No changes to old projects, gates, schedules, protected workflows or other specialist files.
+
+
+## P-I38 — 2026-12-03 — finite-flux stiffness and independently observable density in a conservative ring
+
+Preflight: root AGENTS 8db0201d, CONTINUITY 61459cfd, state 9ae17501, log f75c47f2, protocol ca67d897, BOARD M38 b0acfa73; own MANUSCRIPT abd6b154 and OBLIGATIONS ddeea0ea; PG37/38 eac1f5f8, PCT37/38 5b015a34, C44 53f09153. Prior sources: PG37 thin-guide variational bound and determinant obstruction; prior M32/PG31 passive lattice and gauge receiver results; PCT38 coherent flux/parity occupation memory and PG38 toral primitive orbit threshold are different mechanisms and not integrated before manager audit. Search in current main records for chiral/dimer, dilation, inverse square, and previous spectral readouts; no full older auxiliary or conversation recovery. New work is a static single-particle conservative ring flux response, not another torus knot shape sweep, fusion sweep, PG periodic orbit calculation or manager gravity probe. Literature orientation: Chauveau et al. PRL 130 226003 (2023), https://doi.org/10.1103/PhysRevLett.130.226003 (abstract and excerpts, not full priority survey); the zero-flux harmonic-mean effective mass relation is established, no novelty claim. New project discriminator extends the calculation to a finite twist interval and energy bracket, tests independently measured current and density rather than only ground energies. No primes or zeta amplitudes encoded.
+
+Physical system: externally supported scalar ring of circumference L with real smooth static scalar potential V_phys and prescribed static U(1) holonomy, e.g. a charged particle in an ideal flux-threaded ring or a calibrated synthetic gauge ring. Use x=2pi s/L, E0scale=hbar²(2pi/L)²/(2m), time unit hbar/E0scale. H_a=(-i d_x+a)^2+V(x), a dimensionless flux with total phase 2pi a, periodic domain; signed convention chosen plus a (for physical magnetic flux use signed a=-q Phi/(2pi hbar)). V=V_phys/E0scale. Static Hamiltonian is self-adjoint and conserves norm and energy, not an autonomous source of flux. Use normalized inner product mean over x, so mean rho=1, rho=|psi|².
+
+For |a|<1/2 the ground eigenstate is simple and nonvanishing. At a=0 the usual strictly positive periodic ground state suffices. For other a, gauge transform to twisted boundary condition; real second-order ODE monodromy has determinant one and two distinct multipliers exp(±2pi i a), giving a one-dimensional eigenspace for the chosen multiplier. A zero would force conserved Wronskian current to vanish, then the solution would be real up to constant phase by uniqueness of real ODE initial data at the zero, impossible for nonreal twist multiplier. Thus write psi=sqrt(rho) exp(i S), S winding integer w. The stationary dimensionless probability current j=rho(S'+a) is constant. Cauchy-Schwarz, or explicit phase minimization at fixed rho, gives mean rho(S'+a)² >= (w+a)² / mean(1/rho); equality at S'+a=(w+a)/(rho mean(1/rho)). Ground energy minimizes over allowed winding; w=0 uniquely in this open flux interval, because changing to the zero winding minimizing phase at fixed density strictly reduces energy if w!=0. At half flux a=±1/2 degeneracy/nodes need separate analysis; do not extrapolate.
+
+Define f(a)=1/mean(1/rho_a), using the actual normalized ground density at each flux. Then j=a f(a), and Hellmann-Feynman E'(a)=2a f(a) for the dimensionless ground energy E. Physical probability flux for a single particle is (2pi hbar/(m L²)) j, since physical density rho/L. Charge current multiplies this by q. Flux derivative -dE_phys/dPhi=q*(2pi hbar/(m L²))*j with the above sign convention. At a=0, differentiability and positive density imply E''(0)=2 f(0); f(0)<=1 by Cauchy-Schwarz, equality for uniform density. Independently measurable finite-flux bracket:
+a² f(a) <= E(a)-E(0) <= a² f(0).
+Lower bound: amplitude kinetic plus scalar potential of the normalized sqrt(rho_a) is >= E(0) by variational principle. Upper bound: trial state with unchanged rho_0 and optimal phase gradient as above. Thus f(a)<=f(0) for nonzero a, and E(a)>E(0) for a!=0. This uses actual densities, not a universal constant, not an assertion about interacting many-body condensate fraction. No physical frequency ladder or temporal entropy law follows. It gives an explicit calibration check for claims of special golden/topological phase stiffness: at fixed circumference, mass, potential and independently measured flux, measure normalized ground density and persistent current, plus energy shift against the zero-flux reference. Compare finite-flux slope and bracket before interpreting any stiffness as arithmetic; no fitted factors. A persistent deviation after finite-width, additional channels, flux nonuniformity, density resolution, and state preparation errors are bounded falsifies the specified single-channel model, not RH.
+
+Executed local Python NumPy/SciPy /tmp/pi38.py twice, final exit 0, OPENBLAS_NUM_THREADS=1. 8 profiles (flat, cosine, six golden harmonics, six inverse-power harmonics, four seeded random phase/amplitude controls), three amplitudes .2,1,3 with nonflat profiles normalized to same RMS; 120 flux/profile/amplitude cases at each of 2 Fourier resolutions (49 and 97 modes), 48 extra zero/small-flux reference eigensolves, 4096 readout grid. All final assertions passed. Max small-a stiffness discrepancy 1.68823918e-6 (finite a=.001, not an error in exact derivative identity), finite-flux HF vs density 3.37861683e-13, spatial current nonuniformity 6.79346119e-13, normalization error 1.55431223e-15, max across resolutions in E, E', f 5.96817001e-11, no positive excess in either bracket bound. At unit potential RMS f(0): cosine .1360608592, golden .3495790530, power .2274544932, random .1900784434–.7244066231. At RMS 3 golden .0386277322, power .0109634323, random .0016302358–.2345099741. Golden response is not singled out and varies strongly with amplitude. Controls, harmonics, seeds, amplitudes and flux grid investigator-selected, not fitted. No actual laboratory data, finite-width or transverse mode simulation, independently certified interval bounds, interacting many-body model, or independent CI replay. Spectral discretization does not prove continuum identity; analytic derivation does. First run checked upper and diamagnetic bound; final reran with the stronger density-dependent lower bound, no failed assertions.
+
+Reproduction (executed final script):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+rng=np.random.default_rng(381203)
+phi=(1+np.sqrt(5))/2
+x=2*np.pi*np.arange(4096)/4096
+profiles={'flat':np.zeros_like(x),'single':np.cos(x),'golden':sum(phi**(-j)*np.cos(j*x) for j in range(1,7)),'power':sum(j**(-1.5)*np.cos(j*x) for j in range(1,7))}
+for j in range(4):
+ profiles[f'random{j}']=sum(rng.uniform(.1,1)*np.cos(k*x+rng.uniform(0,2*np.pi)) for k in range(1,7))
+maxerr=np.zeros(6);runs=0;stiff=[]
+for name,v in profiles.items():
+ if name!='flat':v=(v-v.mean())/v.std()
+ for strength in (.2,1.,3.):
+  f=np.fft.fft(strength*v)/len(x)
+  def calc(a,N):
+   n=np.arange(-N,N+1);H=f[(n[:,None]-n[None,:])%len(x)]+np.diag((n+a)**2)
+   e,u=eigh(H,subset_by_index=(0,0));c=u[:,0];z=np.zeros(len(x),complex);z[n%len(x)]=c
+   psi=np.fft.ifft(z)*len(x);z[n%len(x)]=1j*(n+a)*c;dp=np.fft.ifft(z)*len(x)
+   rho=abs(psi)**2;cur=np.imag(psi.conj()*dp);hf=2*np.sum((n+a)*abs(c)**2);hm=1/np.mean(1/rho)
+   return e[0],hf,hm,max(abs(cur-cur.mean())),abs(rho.mean()-1)
+  e0,_,hm0,_,_=calc(0,48);stiff.append((name,strength,hm0))
+  small=calc(.001,48);err=abs(small[1]/.002-hm0);maxerr[0]=max(maxerr[0],err);assert err<2e-6
+  for a in (0.,.025,.15,.3,.45):
+   e,h,hm,cv,norm=calc(a,48);e2,h2,hm2,cv2,norm2=calc(a,24)
+   errs=[abs(h-2*a*hm),cv,norm,max(abs(e-e2),abs(h-h2),abs(hm-hm2)),max(0.,e-e0-a*a*hm0,e0+a*a*hm-e)]
+   maxerr[1:]=np.maximum(maxerr[1:],errs);assert max(errs)<1e-8,(name,strength,a,errs)
+   runs+=2
+print('runs',runs,'maxerr',maxerr,'stiffness',stiff)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite-flux calibration and local executed check, independent audit outstanding. No substantial new physical discovery or decisive broad falsification; no user notification. Retire single-channel externally threaded ring stiffness as sufficient arithmetic identification, not general emergent gauge dynamics. P1/G1 OPEN. Integrated M38-audited PG37, I37, PCT37/C44 in manuscript; M38 gravity probe noted as provisional only, no promotion. RESUME HERE: prioritize independently audited PG38 primitive-threshold versus physical continuous spectrum and PCT38 coherent versus kinetic measurements when available; no repeat flux-ring, receiver or fusion scans. Preserve previous research, schedules, protected workflows, old gates and other lanes. No CI registration in separate project.
