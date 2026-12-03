@@ -3574,3 +3574,125 @@ if __name__=='__main__':
     assert abs(a[0][2]+1)<.35 and a[2]>.5
 
 ```
+
+
+## L33. Expanding proper-time aperture retains Noether charge but shears coherent polarization
+
+Manager P-M40 BOARD blob d1ba6f1528297c051a4b46eb5f1c80f15999f61c; AGENTS 8db0201d; L32 blob b320003fc8257542a77408ad29353f99e93d3c2b, commit f6df33c119fd0d7fc6ff018818adc6821532850b. Relevant continuity, state and protocol retrieved (61459cfd, 9ae17501, ca67d897), old log f75c47f2; independent Cathedral orchestrator summary blob 82815c4f run 47079726700 was PASS at retrieval, not CI evidence for this experiment. Earlier full transcripts and auxiliary specialist records not exhaustive. Follow L32 resume and manager's detector/charge handoff. L30 local ellipse orientation and L31 exact central dark node are prior; no point detector slope sweep here.
+
+### Physical mechanism and scope
+
+Same physical dimensionless reciprocal O(2) massive wave psi_tt-psi_xx+psi+g|psi|²psi=0, g>=0, with positive conserved energy and Q=integral Im(conj psi psi_t)dx. Natural forward cone coordinates tau=sqrt(t²-x²), eta=atanh(x/t), V=sqrt(tau)psi. Exactly
+
+    V_tau_tau+V+g|V|² V/tau+(V/4 - V_eta_eta)/tau²=0,
+    q_h = Im(conj V V_tau),
+    J_h = -tau^(-2) Im(conj V V_eta),
+    partial_tau q_h + partial_eta J_h = 0.
+
+In lab field variables q_h=tau Im(conj psi(cosh(eta)psi_t+sinh(eta)psi_x)), J_h=-Im(conj psi(sinh(eta)psi_t+cosh(eta)psi_x)). Integrating over fixed rapidity interval I gives exactly derivative of Q_I equal to J_h(left)-J_h(right). Charge on this proper-time hypersurface has induced length element tau d eta; hence q_h is its physical charge per rapidity, not a freely chosen weighting. In physical units tau measured in inverse gap units and eta dimensionless, allowing known wave speed/gap calibration. The tensor of interest is the normal-period mean of V², integrated over I, not displacement squared after spatial summation. Equivalent to integrated physical complex anisotropy psi² of the polarization covariance on an expanding array, with synchronized normal clocks and measure d ell=tau d eta. Independent quadrature of the slow tensor is (V²+V_tau²)/2, agreeing to leading order for harmonic carrier. Neither is the charge and neither is necessarily conserved.
+
+Use L30 leading normal form under a regular profile assumption: write V=A exp(i tau)+B exp(-i tau), T=log(tau/tau0). Then A_T=ig(|A|²+2|B|²)A/2, B_T=-ig(2|A|²+|B|²)B/2. Hence q_inf=|A|²-|B|², fixed in this leading reduced system, and the complex slow polarization 2AB evolves as m(eta,T)=m(eta,0) exp(-ig q_inf(eta)T/2). This is the same local measured coefficient as L30, now with different frequencies at different rapidities. Exact hyperbolic PDE does not itself assert uniform convergence to this form. Conditional on the leading representation with L1(I) remainder o(1), the integrated tensor is the Fourier-Stieltjes transform of the finite complex measure obtained by pushing m(eta,0)d eta forward by lambda(eta)=-g q_inf(eta)/2. If g>0 and q_inf is piecewise C1 with finitely many monotone intervals on which q_inf' never vanishes in the interior (isolated stationary endpoints permitted), change of variable on each interval gives an integrable pushforward density: its L1 norm is bounded by ||m||_1. Riemann-Lebesgue then gives integrated tensor o(1), even though each ray can have a persistent local log-time tensor and nonzero charge. Nondegenerate stationary points of a smooth q profile give ordinary T^-1/2 stationary-phase contributions when the amplitude is smooth, with endpoint contributions as appropriate. A discrete frequency contribution instead requires a positive-measure level set of q_inf with nonzero integral of the complex amplitude on that set; a constant-charge plateau is one possibility, not enforced by total Q. The statement is conditional, not a theorem that the nonlinear PDE necessarily has such a profile or that the integrated signal has exactly this asymptotic decay. In particular, finite observation windows cannot distinguish an arbitrarily narrow continuum line from an atom. Nor does an atom at a continuously adjustable q select a zeta frequency.
+
+### Executed physical-model discrimination
+
+Native local lattice split-step as L31/L32 (no zeta, prime or golden parameters). Periodic length 1800, dx=.2, dt=2pi/128; refinement dx=.1 and dt=2pi/256. Odd/even width-4 Gaussians launched at ±10, initial psi_t=i .45 psi, normalized independently to Q=1; g=1 nonlinear, g=0 free control. Seeded random even perturbation of initial shape uses seed 321. Sample 169 rapidities on [-.42,.42], tau from 24pi to 190pi, 12 equally spaced samples per unit carrier cycle; maximum lab time about 650. Use linear interpolation in lab time/space of displacement, velocity and centered spatial derivative. Actual proper-time derivative includes both lab-time and spatial derivatives, not just moving point lab sampling. Integrate measured q_h and J_h to check the exact transport law; leading normal form prediction uses independently measured early charge profile averaged for tau in [180,220] and one early tensor at nearest tau=200, predicts tensor at nearest tau=560 with no late fitting. Compare static tensor prediction and free control. Coherence C=|integral m|/integral |m|, direct cycle average, is a normalized phasor contrast, not energy or charge fraction. The latter is measured separately.
+
+Command OPENBLAS_NUM_THREADS=1 python ray_coherence.py, first full five-case run exit 0. Additional phase-only diagnostics were then added without changing model, parameters, or earlier pass conditions; command OPENBLAS_NUM_THREADS=1 python -c 'from ray_coherence import run; run("phase-only nonlinear"); run("phase-only free",g=0.)' exit 0. Final source below includes this diagnostic (not separately printed in other three cases). Results:
+
+| preparation | final Q_I/Q | C early, late | predicted C at target | actual C at target | local model L1 error, static L1 error |
+|---|---:|---|---:|---:|---|
+| even nonlinear | .948591 | .906657,.766674 | .724163 | .767473 | .276197,.870169 |
+| odd nonlinear | .922701 | .945960,.874653 | .846945 | .875124 | .285555,.840511 |
+| even linear | .993681 | .999966,.999995 | .999965 | .999995 | .031675,.031675 |
+| seeded even nonlinear | .963676 | .892868,.731710 | .684519 | .732627 | .300234,.902871 |
+| even refined | .948695 | .906730,.766762 | .724218 | .767564 | .276230,.870219 |
+
+L1 errors mean integral |pred-actual|/integral |actual|, not fit confidence. Relative L2 charge-profile variation early-to-target .139157,.104233,.032880,.148051,.139181 respectively, so the frozen profile remains an approximate calibration only. Late mean relative L1 discrepancy of direct tensor and independent quadrature .002951,.004089,.000165,.002943,.002956. Max normalized sampled cone charge balance residual .000161, even refined .00003535. Max global energy drift 5.42e-5, refined 1.36e-5; total charge drift <=1.59e-12. Refined even max absolute difference over returned metrics .000114. All executed assertions terminated successfully. No phase fitting or late calibration was used for the local model.
+
+To distinguish phase shear from redistribution of tensor magnitude or a common global rotation, freeze early nonzero bright-ray weights w=|m_i| (exclude rays below 15% of maximum or late near-zero tensor), calculate unit phasors exp(i arg(m_k conj m_i)); measured weighted increment coherence is .963086 nonlinear vs .999995 free, whereas early-charge-based prediction .936333 vs 1. The optimal single common phase has exact weighted chord RMS sqrt(2-2|integral w exp(i delta)/integral w|); even nonlinear observed .271713, while early-profile local prediction RMS .213993. Free control common and local RMS .003064. Thus measured relative phases themselves change in a profile-dependent way; the full-coherence loss is not just amplitude redistribution or global orientation. Local model improves this stronger phase-only control, though only moderately and is not quantitatively asymptotic. Bright-ray charge range .128712 to 2.467995 in even nonlinear, .077791 to 2.070523 odd, .101391 to 2.545652 seeded, indicating broad continuously differing local coefficients rather than a measured arithmetic atom. No continuum convergence theorem, uncertainty intervals, laboratory run, CI replay, or inference of long-time limiting coherence from these finite results.
+
+Physical test: in calibrated gapped two-polarization guide, synchronize receiver records at fixed proper-time/rapidity surfaces (known propagation speed), measure both components and velocities, charge flux at edge rays, and cycle-average orientation tensor before spatial integration. Compare free limit, nonlinear response and seeded initial shape with matched total charge. A common log-phase shift would not change the phase-increment coherence under any fixed bright-ray weighting. Measured local charge predicts shear and differs from a single global rotation. Strong interaction, finite aperture, boundary reflections, clock synchronization, dispersion, anisotropy and losses must be calibrated separately. Retaining >90% charge did not retain full coherent tensor; no new fundamental physical law claimed. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact transport law, conditional spectral pushforward statement and executed scoped detector controls; nonlinear profile theorem and independent arithmetic link OPEN.
+
+RESUME HERE: L30–33 have separated local rotation, point cancellation, charge recovery and coherent integration. Do not repeat generic packet scans or assert late coherence vanishing from finite data. Next only a distinct physical mechanism generating a genuinely protected local spectral measure/plateau from independently specified interacting dynamics; otherwise ask manager via board to redirect this lane to new native dynamics. Not sufficient evidence for notification.
+
+### Reproduction (local, final diagnostics included)
+
+```python
+import numpy as np
+
+def run(name, parity='even', g=1., Q0=1., dx=.2, steps=128, seed=False, cycles=95):
+    dt=2*np.pi/steps; c=np.cos(dt); s=np.sin(dt); b=.45
+    L=1800.; N=round(L/dx); x=(np.arange(N)-N//2)*dx
+    left=np.exp(-(x+10)**2/32); right=np.exp(-(x-10)**2/32)
+    u=(left+(-1 if parity=='odd' else 1)*right).astype(complex)
+    if seed:
+        rng=np.random.default_rng(321); u*=1+sum(rng.uniform(-.15,.15)*np.cos(j*x/5) for j in range(1,5))
+    u*=np.sqrt(Q0/(b*dx*np.sum(abs(u)**2))); p=1j*b*u
+    eta=np.linspace(-.42,.42,169); C=np.cosh(eta); S=np.sinh(eta)
+    # Simultaneous normal-time surfaces, not a lab-time average at moving points.
+    nphase=12; tau=2*np.pi*(np.arange(12*nphase,cycles*nphase+1)/nphase)
+    t=(tau[:,None]*C).ravel(); xx=(tau[:,None]*S).ravel()
+    ii=np.floor(xx/dx+N//2).astype(int); frac=xx/dx+N//2-ii
+    jj=np.floor(t/dt).astype(int); frac_t=t/dt-jj
+    order=np.argsort(jj); jjs=jj[order]; bounds=np.searchsorted(jjs,np.arange(jjs[-1]+2))
+    vals=np.empty((len(t),3),complex)
+    def sample(u,p,a):
+        k=ii[a]; f=frac[a]
+        interp=lambda v:(1-f)*v[k]+f*v[k+1]
+        ux=((1-f)*(u[k+1]-u[k-1])+f*(u[k+2]-u[k]))/(2*dx)
+        return np.array([interp(u),interp(p),ux]).T
+    def acc(u): return (np.roll(u,1)+np.roll(u,-1)-2*u)/dx**2-g*abs(u)**2*u
+    def energy(u,p):return dx*np.sum((abs(p)**2+abs(u)**2+abs(np.roll(u,-1)-u)**2/dx**2)/2+g*abs(u)**4/4)
+    E0=energy(u,p); ed=qd=0.
+    for j in range(jjs[-1]+1):
+        a=order[bounds[j]:bounds[j+1]]
+        if len(a): old=sample(u,p,a)
+        p+=dt/2*acc(u); u,p=c*u+s*p,c*p-s*u; p+=dt/2*acc(u)
+        if len(a): vals[a]=(1-frac_t[a,None])*old+frac_t[a,None]*sample(u,p,a)
+        if j%steps==0 or j==jjs[-1]:
+            ed=max(ed,abs(energy(u,p)/E0-1)); qd=max(qd,abs(dx*np.sum(np.imag(np.conj(u)*p))/Q0-1))
+    U,P,X=vals.reshape(len(tau),len(eta),3).transpose(2,0,1)
+    V=np.sqrt(tau[:,None])*U; D=np.sqrt(tau[:,None])*(C*P+S*X)+U/(2*np.sqrt(tau[:,None]))
+    q=np.imag(np.conj(V)*D); flux=-np.imag(np.conj(U)*(S*P+C*X))
+    integrate=lambda z:np.trapezoid(z,eta,axis=-1)
+    Q=integrate(q); flow=flux[:,0]-flux[:,-1]
+    qbal=np.max(abs(Q-Q[0]-np.r_[0,np.cumsum((flow[1:]+flow[:-1])*np.diff(tau)/2)]))/Q0
+    # Direct physical cycle-average of the tensor V^2 and independent quadrature.
+    jj=np.arange(nphase-1,len(tau),nphase); tt=tau[jj]-np.pi*(nphase-1)/nphase
+    avg=lambda z:np.array([z[k-nphase+1:k+1].mean(axis=0) for k in jj])
+    tensor=avg(V**2); quad=avg((V**2+D**2)/2); qq=avg(q)
+    coh=lambda z:abs(integrate(z))/integrate(abs(z))
+    early=(tt>=180)&(tt<=220); late=tt>=tt[-1]-60
+    i=np.argmin(abs(tt-200)); k=np.argmin(abs(tt-560))
+    qbase=qq[early].mean(axis=0); T=np.log(tt[k]/tt[i])
+    pred=tensor[i]*np.exp(-.5j*g*qbase*T)
+    # This prediction is calibrated only on early measured q and tensor, no late fit.
+    err=integrate(abs(tensor[k]-pred))/integrate(abs(tensor[k]))
+    staticerr=integrate(abs(tensor[k]-tensor[i]))/integrate(abs(tensor[k]))
+    qt=integrate(abs(tensor-quad))/integrate(abs(tensor))
+    qvar=np.sqrt(integrate((qq[k]-qbase)**2)/integrate(qbase**2))
+    c0=coh(tensor[early]).mean(); c1=coh(tensor[late]).mean()
+    # Resolve local tensor phases only in bright rays, no phase unwrap at nodes.
+    bright=abs(tensor[i])>.15*np.max(abs(tensor[i]));
+    w=abs(tensor[i])*bright*(abs(tensor[k])>1e-12)
+    phase=np.exp(1j*np.angle(tensor[k]*np.conj(tensor[i])))
+    phase_pred=np.exp(-.5j*g*qbase*T)
+    phmean=integrate(w*phase)/integrate(w)
+    phpred=integrate(w*phase_pred)/integrate(w)
+    err_common=np.sqrt(max(0.,2-2*abs(phmean)))
+    err_local=np.sqrt(max(0.,2-2*(integrate(w*phase*np.conj(phase_pred))/integrate(w)).real))
+    print(name,'increment coherence observed/pred',abs(phmean),abs(phpred),'phase RMS best common/local',err_common,err_local,flush=True)
+    print(name,'Qcone',Q[-1]/Q0,'coherence',c0,c1,'pred_coh',coh(pred),'actual_coh',coh(tensor[k]),'prediction L1',err,staticerr,'profile q drift',qvar,'quadrature err',qt[late].mean(),'flux residual',qbal,'conservation',ed,qd,'q_range_bright',qbase[bright].min(),qbase[bright].max(),flush=True)
+    assert ed<.002 and qd<1e-9 and qbal<.04 and qt[late].mean()<.12
+    return np.array([c0,c1,coh(pred),coh(tensor[k]),err,staticerr,qvar,qbal,Q[-1]/Q0])
+
+if __name__=='__main__':
+    a=run('even nonlinear')
+    b=run('odd nonlinear',parity='odd')
+    c=run('even linear',g=0.)
+    d=run('seeded even nonlinear',seed=True)
+    e=run('even refined',dx=.1,steps=256)
+    print('difference refined',a-e,flush=True)
+    assert np.max(abs(a-e))<.04
+
+```
