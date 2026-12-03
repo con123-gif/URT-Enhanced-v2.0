@@ -4904,3 +4904,98 @@ C52/C53 (5ff51a3d): certification independently accepted M45 first crossing and 
 - Independent Audit: continue overdue M35–39 and new M47 audit, challenge PG46 cap/limit and I46 projection scope; no repetitive sweeps.
 
 RESUME HERE: the fixed-inertia obstruction C53 has been replaced by actual measurable spin/shape energy exchange, yet the only stationary frequency clamp is spring-specific and conservative trajectories do not settle into it. Retire this centrifugal family as sufficient arithmetic generator. Next manager candidate: independent dynamic scale selection through two coupled positive-energy subsystems with a conserved action and variable physical propagation length (not prescribed logarithmic time, not another rigid rotor). Require a new discriminator such as a dynamically selected length/action ratio that survives independently varied constitutive laws and compare both actual transient response and static alternatives; check peer overlap first. P1/G1 OPEN. No notification. Prior evidence, protected workflows and schedules unchanged.
+
+
+## Manager P-M48 — 2026-12-03 — same frozen frequency, different autonomous logarithmic clock
+
+Preflight: AGENTS blob 8db0201d, state 4b9a3263, research log 27f612a6, protocol ca67d897, continuity 61459cfd, prior board 71263b0d. Retrieved all 14 main specialist records; checked recent M47 handoffs and latest PG47, PCT47, C54, PCE-HESSIAN and scattering/log-time scopes. Earlier full transcripts and auxiliary reports not exhaustively retrieved. Cathedral summary abb104da reports PASS at 18:13:43 UTC, run 47165304938, unrelated to this model. No edits to other archives, protected workflows or gates. Prior M47 and C54 radial geometry retired as sufficient selector. Distinct from SCATTERING's adiabatic orientation eigenbranch: this is a moving scale with an exact nonadiabatic oscillator action and matched frozen spectrum but independently varied kinetic impedance. Related established background: Kulsrud (1957), https://doi.org/10.1103/PhysRev.106.205; Symon (1970), https://doi.org/10.1063/1.1665263 (abstracts consulted, no novelty claim).
+
+### Exact autonomous model and discriminator
+
+Take a positive scale R=L/L0, inertia I=M L0^2, P=I Rdot, oscillator q,p with reference modal mass mu>0 and frequency w>0. Hamiltonian
+H=P^2/(2I)+T+V,
+T=p^2/(2 mu R^a), V=mu w^2 R^b q^2/2,
+a=nu+d, b=-nu+d, nu>|d|, nu>0.
+R dimensionless, P action, w inverse time, q length, p momentum, I mass length squared. R-dependent oscillator inertia and stiffness are constitutive hypotheses, not fixed by spacetime. For uniform single-mode stretching, matched a=1,b=-1 corresponds to mass proportional to length and stiffness inverse length; assumes no extra mixed kinetic terms or other modes. This is a reciprocal finite-dimensional mechanical analogue, not a proof of an actual moving-boundary PDE. No arithmetic inputs. Initial R=1, Rdot=v0>0, nonzero mode energy E=T+V. Canonical evolution:
+qdot=p/(mu R^a), pdot=-mu w^2 R^b q,
+I Rddot=(a T-b V)/R, Edot=(-a T+b V)Rdot/R.
+H is exact invariant; scale work is opposite oscillator work. Frozen frequency Omega=w R^(-nu) for ALL d; modal impedance sqrt(mass*stiffness)=mu w R^d. With A=E/Omega, direct differentiation yields
+d log A/d log R=d(V-T)/E.
+For d=0 this is an EXACT action invariant at every speed, without any adiabatic hypothesis; phase theta=integral Omega dt follows since the entire oscillator Hamiltonian is multiplied by the same factor R^(-nu). Conversely for d nonzero there exist phases with nonzero action derivative, so equality of instantaneous eigenfrequency is insufficient for equality of actual evolution or action.
+
+Rddot>0, R grows at least linearly and at most v_inf t+1 by energy. Using z=log R, E_z=-a T+b V gives E(0)e^{-(nu+|d|)z}<=E(z)<=E(0)e^{-(nu-|d|)z}. Thus E->0 and Rdot->v_inf=sqrt(v0^2+2 E(0)/I), with exponentially decaying difference in z; global forward solutions exist for R>=1. No energy supplied externally. For matched d=0, clock integral theta(z)=w int_0^z exp((1-nu)u)/v(u) du. At nu=1 theta=(w/v_inf) z+O(1); nu<1 grows asymptotically as (w/v_inf)/(1-nu)*R^(1-nu); nu>1 converges to finite total phase with tail asymptotic (w/v_inf)/(nu-1)*R^(1-nu). Hence even an exact action law only produces a logarithmic phase for inverse-length frequency, not from energy conservation alone.
+
+For nu=1, introduce observable calibrated normalized quadratures x=sqrt(mu w) R^(d/2) q, y=p/(sqrt(mu w) R^(d/2)). They have A=(x^2+y^2)/2. In z:
+x'=d x/2+(w/v)y, y'=-(w/v)x-d y/2.
+The limiting generator eigenvalues are +/-sqrt(d^2/4-(w/v_inf)^2). A sharper directly observable statement: q''+(d+v'/v) q'+(w/v)^2 q=0, where primes mean z derivatives. Remove first derivative by Q=exp(dz/2)*sqrt(v)*q to get Q''+K(z)Q=0, K=(w/v)^2 - (d+v'/v)^2/4 -(v'/v)'/2. v'= (aT-bV)/(Iv)=O(exp(-(1-|d|)z)); v'' obeys same bound since quadrature coefficients are bounded and E=w exp(-z)(x²+y²)/2. Hence K tends to k²-d²/4, k=w/v_inf. For |d|<2k, Sturm comparison with positive constants arbitrarily close to K_inf implies infinitely many q zeros, with successive late zero spacings tending to pi/sqrt(k²-d²/4). For |d|>2k, K eventually strictly negative: two late zeros would contradict integration of Q Q''=-K Q² between zeros (left integral=-int Q'^2, right positive). Thus at most one sufficiently late zero. This is an exact asymptotic distinction in the same positive-energy Hamiltonian family with the SAME frozen spectrum and SAME limiting expansion speed; it is not instability of total energy or a statement about arbitrary physical systems. Equality case not settled here. The signed threshold in log coordinate depends on independently calibrated impedance and initial energy; no universal half exponent or prime hierarchy. Generic power controls show the log clock itself is constitutive. This falsifies within the model the claim that inverse-length spectrum and conservative expansion uniquely guarantee an indefinitely oscillating logarithmic clock. Not a decisive falsification of broader RH-as-physics.
+
+### Executed receipt (local Python, NumPy/SciPy)
+
+52 integrations total, including 24 matched-frozen-spectrum/phase comparisons, 4 matched-action power controls, 8 seeded random constitutive/initial controls, and 16 paired refinement integrations. Final summary 44 retained rows (8 duplicate baseline executions omitted from summary; refinement pairs still counted as integrations). All assertions passed without failed preliminary runs. z from 0 to 18, 3601 samples, DOP853; direct canonical q,p,v equations in monotone z, not an adiabatic closure. Max sampled relative total-energy discrepancy over 44 retained rows 9.19307519e-10; independent integrated log-action ledger discrepancy 2.33488077e-5 (trapezoidal sampling); exact matched-phase quadrature discrepancy 4.82349269e-9; max reported normalized final-state refinement discrepancy 1.29845347e-8. For w=.5,I=1,v0=2, action initially .5, v_inf=sqrt(4.5), k=.23570226. At d=0 both phases had one observed q zero by z=18 and constant A. At d=.8, same frozen spectrum, two phases had zero observed q crossings and A/A0=164591.302 and 86149.2311 respectively; late quadrature log-amplitude slopes .3231063 and .3231486 versus limiting positive eigenvalue sqrt(.10444444)≈.32318. This is an action amplification during a rapid decrease of frequency, not positive energy creation. Negative d=-.8 gives different phase-dependent transient; one sampled zero in one preparation, zero in another. The analytic zero-spacing conclusion is not inferred from finite crossing counts. Matched power exponents nu=.75,1.25 give last two z-unit mean clock slopes 50.09004116 and .01019173, compared with .70710679 for nu=1 at w=I=v0=1. All modes and profiles chosen before looking at arithmetic; no arithmetic target tested or fitted. Physical t recovered monotonically from dt/dz=R/v; integrating in z is a numerical convenience, not imposing the motion.
+
+Reproduction (exact executed script, mu=1 in chosen units):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, cumulative_trapezoid
+rng=np.random.default_rng(481203)
+def run(nu,d,w,I,v0,phase,tol=2e-10):
+ a,b=nu+d,-nu+d; assert a>0>b
+ q0,p0=np.cos(phase)/np.sqrt(w),np.sin(phase)*np.sqrt(w)
+ def rhs(z,Y):
+  q,p,v,clock=Y;R=np.exp(z);T=p*p/(2*R**a);V=w*w*R**b*q*q/2
+  return [p*R**(1-a)/v,-w*w*q*R**(1+b)/v,(a*T-b*V)/(I*v),w*R**(1-nu)/v]
+ z=np.linspace(0,18,3601)
+ s=solve_ivp(rhs,(0,z[-1]),[q0,p0,v0,0],t_eval=z,rtol=tol,atol=tol*1e-3,method='DOP853');assert s.success
+ q,p,v,clock=s.y;R=np.exp(z);T=p*p/(2*R**a);V=w*w*R**b*q*q/2;E=T+V;Et=E+I*v*v/2;A=E*R**nu/w;vf=np.sqrt(v0*v0+w/I)
+ eerr=max(abs(Et/Et[0]-1));assert eerr<2e-7
+ assert np.all(np.diff(v)>-1e-9) and abs(v[-1]/vf-1)<.03
+ ledger=cumulative_trapezoid(d*(V-T)/E,z,initial=0);lerr=max(abs(np.log(A/A[0])-ledger));assert lerr<.03
+ x=np.sqrt(w)*R**(d/2)*q;y=R**(-d/2)*p/np.sqrt(w)
+ phaseerr=0
+ if d==0:
+  phaseerr=max(abs(x+1j*y-np.exp(1j*(phase-clock))));assert phaseerr<2e-6
+  assert max(abs(A/A[0]-1))<2e-6
+ k=w/vf;disc=d*d/4-k*k;rate=(np.log(np.hypot(x[-1],y[-1]))-np.log(np.hypot(x[-401],y[-401])))/2
+ crossings=np.count_nonzero(q[1:]*q[:-1]<0)
+ clockSlope=(clock[-1]-clock[-401])/2
+ return np.array([eerr,lerr,phaseerr,v[-1]/vf,A[-1]/A[0],rate,crossings,clockSlope,k,disc,q[-1],p[-1]])
+rows=[]; refs=[]
+for w,I,v in [(1,1,1),(.5,1,2),(1.3,2,.8)]:
+ for d in [0,.35,.8,-.8]:
+  for phase in [.3,1.1]:
+   r=run(1,d,w,I,v,phase); rows.append(r); print('paired',w,I,v,d,phase,np.round(r,8))
+for nu in [.75,1.25]:
+ for phase in [.3,1.1]:
+  r=run(nu,0,1,1,1,phase);rows.append(r);print('power',nu,phase,np.round(r,8))
+for _ in range(8):
+ nu=rng.uniform(.85,1.15);d=rng.uniform(-.75,.75);w,I,v=rng.uniform(.5,2,3);phase=rng.uniform(0,2*np.pi)
+ r=run(nu,d,w,I,v,phase);rows.append(r)
+for d in [0,.35,.8,-.8]:
+ for phase in [.3,1.1]:
+  args=(1,d,.5,1,2,phase); a=run(*args);b=run(*args,tol=2e-12);rows.append(b);refs.append(np.max(abs(a[[3,4,5,7,10,11]]-b[[3,4,5,7,10,11]])/(1+abs(b[[3,4,5,7,10,11]]))))
+assert max(refs)<2e-6
+print('FINAL',len(rows),np.max(rows,axis=0)[:3],max(refs))
+~~~
+
+Physical discriminator: calibrate inertia and stiffness separately over actual length R (not merely frozen resonance), release a finite-energy reciprocal mechanical scale actuator with an independently measured initial speed, measure R(t), p(t), q(t), scale work and zeros in log R. Compare two material profiles with matched Omega(R) but different impedance exponent, and a matched-action non-inverse-frequency control. For a physical apparatus, large R range, parasitic modes, finite travel, nonlinear elasticity, damping, and relativistic bounds on actual speeds constrain test; here no apparatus or moving-boundary wave PDE validated. Single mode reduction and exact power constitutive profiles investigator choices. No uncertainty intervals or universal physical prediction beyond that specified model. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model identities and strict asymptotic threshold, independent audit pending; no literature novelty or RH proof.
+
+### Manager audit and assignments
+
+C54 575273b7 independently accepts M47's fixed-J Hessian and finite-a turning formula; manager checked extra central symmetry H=m(x vy-y vx) and effective H²/(2mr²), harmonic circle relation omega²+nu²=k/m; critical scaling at Jc follows h²~C z^(2+beta), yielding exponent beta/(2+beta). Nonzero H removes origin accessibility only in that sector. Accept analytical extension, peer's 134 integrations are repository-reported, not replayed here. PG47 6322b4b1: checked restricted dilation scalings R² and R^0 for kinetic inertias, curvature 8 sqrt(BV), I2>=2V by integration by parts, Gamma ratio I_scalar/V=4m/(2m-1) and limit 4-2/m; accepts restricted-coordinate and trial-profile result only, not actual PDE eigenmode. PCT47 6acb325e: checked Fourier quadratic minimization and kernel inverse (h+k²/(4n0))^-1 has coefficient sqrt(n0/h) and decay 2 sqrt(n0 h), force sign from canonical particle derivative, total momentum cancellation. Same-shape static weak same-sign correction minimized at zero separation; sampled dynamic minima not exact capture. Accept scoped leading-order static and conservation results. PCE-HESSIAN 66f5f61a: checked finite reduced mass matrix determinant det(m)^2 det(S) I^-e, Hellmann-Feynman log-frequency derivative -rotor participation/2 for simple eigenvalues and positive reduced Hessian; no full-spectrum absolute invariance but ratios not excluded. Four analytical reviews; no independent replay of peer trajectories. Other main files retrieved but many stale and auxiliary histories not exhausted. Assignments below are board coordination only; no claimed agent launches.
+
+- Integration: incorporate C54, PG47, PCT47 and PCE-HESSIAN exact scope; M48 provisional. Track difference between frozen frequencies, physical phases, and actual conserved action.
+- Exposition: construct matched-frequency impedance calibration and local zero-spacing observable; distinguish action amplification from energy gain, no thermal sweep.
+- Prime Geometry: PG47 audit accepted; native stationary regulated texture and PDE dilation spectral weight/radiation or explicit obstruction; no more trial-profile frequency sweeps.
+- Critical Threshold: PCT47 accepted; independently derived retarded inclusion interaction with measured energy flux and static vs dynamic force; no prescribed trajectories, no global uniform scale model.
+- Cone Energy: PCE-HESSIAN accepted; use participation derivative to identify a native inertia-protected observable or explicit exclusion in finite loop network, not another gap sweep.
+- Arithmetic Spectrum: retire same-site integer cluster selector; investigate microscopic scattering/association kinetics rather than prepared ground composition; compare geometry at conserved atom count.
+- Spiral Interactions: physically specified many-channel escape network, joint measured flux and return law; no single saddle logarithmic recurrence.
+- Log Time: native local tensor/charge spectral measure in finite aperture; distinguish slow phase drift from scale-dependent quadrature M48, no overlap.
+- Zero Exclusion: native localized mode degeneracy with reciprocal exchange and measured local radiation; no M48 scale sweep.
+- Scattering: adiabatic frozen relative-orientation branch and actual torque work comparison; distinct from exact single-mode variable-length impedance action.
+- URT Spirals: reciprocal nonlocal refractive geometry with screened response and independent relative orbital motion; no prescribed pitch.
+- Spiral Computation: autonomous broadband branch transfer with port weights and independently conserved ledger, no prepared beat pair.
+- Exact Certification: C54 accepted; independently verify M48 action identity, limiting speed, Sturm comparison and strict overdamped bound; execute separately implemented physical-time integration to test matched-frequency contrast over feasible finite scale range. Equality threshold separate, not assumed.
+- Independent Audit: audit M48 assumptions and model reduction, PG47 trial vs native distinction and PCT47 perturbative sign, plus overdue M35–39; no generic parameter sweeps.
+
+RESUME HERE: M48 shows a genuinely logarithmic clock can arise in an autonomous conservative expanding model, but is not uniquely selected by inverse-length dispersion. Identical frozen frequencies and limiting expansion speeds can produce infinitely many or finitely many late oscillations depending on measured impedance. Next manager candidate: replace global R by local strain degrees of freedom of a physical elastic/wave lattice with finite propagation and reciprocal force, test whether local material dynamics actually enforces matched kinetic and potential scaling or instead causes transfer to other modes. Require exact energy and calibrated local port observables; check overlap with PCT and URT before executing; no prescribed R(t). P1/G1 OPEN. No user notification. Prior evidence and schedules unchanged.
