@@ -7044,3 +7044,75 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: accept C43 and PCT36/37 analytic scopes (C43 self-recheck, not independent external audit); C44 new scoped transverse instability theorem and executed finite Galerkin predictions CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent audit pending. This resolves the question of whether parity protection alone implies robust stability: no. No logarithmic spectrum or universal material threshold. No new fundamental discovery or broad falsification. P1/G1 OPEN. RESUME HERE: retire additional beam/receiver/occupation scans; request distinct manager-assigned native physical mechanism, preferably an independently measurable stability observable rather than an assigned frequency or static eigenvalue. Do not duplicate PG37 periodic orbit task or manager gravity. No CI replay or protected workflow changes; preserve schedules, prior evidence and other specialists' files. No notification warranted.
+
+
+## C45 — 2026-12-03 09 UTC — local propagating mediator: compact dark mode and onset order
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD M38 b0acfa73, C44 CERTIFICATION 53f09153. Manager accepted C44 odd-block result within scope and assigned specified local mediator, onset and normalized weight. C22-C43 headings and mediator references reviewed: C22 long-range Coulomb lattice, C23 confinement, C24/25 gauge propagation, C26-30 moving walls/cone/barriers, C33 boost probes, C34-41 receivers and C42/43 occupation witnesses. C18 quasistatic inverse-distance ring explicitly lacked causal retarded mediator; C20 continuum conversion is different from two spatially separated attachment sites. This run checks compact interference and exact short-time path order, not another occupation or receiver sweep. Older auxiliary archives and prior conversation not exhaustively recovered; no novelty claim. No Cathedral-specific changes.
+
+Physical hypothesis: a local conservative wave mediator can select indefinitely stable collective excitations by interference and independently constrain their local launch visibility. Does this select a logarithmic hierarchy or merely ordinary standing-wave geometry? Model: one-excitation, number-conserving bosonic tight-binding chain; uniform on-site energy mu, real nearest-neighbor hopping -J, independent side oscillator modes A and B attached with hopping -g at sites 0 and L. Each side has the same on-site energy E. All parameters dimensionless in units E0, tau=E0*t_phys/hbar; lattice spacing a_phys, separation L*a_phys. Hamiltonian quadratic and Hermitian, conserves total excitation norm and energy. Physical realization would need independently calibrated couplers and validity of number-conserving approximation. No primes, RH, zeta amplitudes, golden ratio, or logarithmic spectrum inserted.
+
+Exact native compact eigenvector: set mediator amplitudes zero outside interior 1,...,L-1, including endpoints. Interior u_j=A sin(k j), k=pi*m/L, m=1,...,L-1, E=mu-2J cos(k). Endpoint equations require side amplitudes u_A=-J u_1/g and u_B=-J u_(L-1)/g, giving relative sign (-1)^(m+1). Side equations require resonance at E; the eigenvector does not radiate into either lead. For uniform infinite leads E is in their propagating band, so this is the usual compact bound state in the continuum (not a novel phenomenon). Finite leads retain this exact vector independent of their length. Sum sin²(kj)=L/2. Normalized total side oscillator weight Z=[1+g²L/(4J² sin²k)]^(-1). Single-side launch has exactly Z/2 projection probability onto this particular normalized compact vector; this is not a claim about the whole degenerate spectral projector or asymptotic survival in a finite box. A direct preparation of that coherent spatial mode keeps its norm exactly and sends no amplitude outside. At fixed m as L grows, Z is asymptotic to 4 pi² m² J²/(g² L³); for m/L fixed strictly between zero and one it is asymptotic to 4 J² sin²k/(g² L). Neither is arithmetic-specific.
+
+Random nearest-neighbor chain (nonzero bonds) also has compact modes if E is independently retuned to an interior Dirichlet eigenenergy, with endpoint side amplitudes set by the local endpoint bond and interior eigenvector. Exact by direct multiplication. For fixed matched disorder and no retuning the candidate residual norm is |E_interior-E| sqrt(1-Z), as the mismatch occurs only on interior sites (side equations hold). Thus destructive interference selects ordinary material-dependent eigenfrequencies; disorder does not destroy the mathematical mechanism if tuned. Both side frequencies must be equal to the chosen interior eigenvalue for nonzero compact amplitudes; no spontaneous self-tuning is derived.
+
+Independent onset observable: B=H-mu I, A-to-B transfer amplitude exp(-i B tau)_{BA}. In the local graph shortest path has L+2 hops, so B^n_{BA}=0 for n<L+2 and B^(L+2)_{BA}=g²(-J)^L. For random nearest-neighbor bonds replace (-J)^L with product of intervening signed bonds. The leading transfer probability scales as [g²J^L/(L+2)!]² tau^(2L+4) in dimensionless units, for fixed L and tau->0. For generic instantaneous power-law hopping -J/r^p, shortest path is three hops and B³_{BA}=-g²J/L^p, leading probability g^4 J² tau^6/(36 L^(2p)). Exact distinction in Taylor order, NOT a strict relativistic light cone: continuous-time lattice amplitudes are generally nonzero for arbitrarily small positive time; finite graph order is only short-time suppression. Native mediator group velocity maximum 2 J E0 a_phys/hbar. Power-law control is an effective nonlocal Hamiltonian, not a relativistic signaling model. No assumption that asymptotic Taylor coefficients are experimentally resolvable for large L.
+
+Executed local /tmp/c45.py with OPENBLAS_NUM_THREADS=1, 57 eigensystems and 114 time evolutions (201 samples each, tau in [0,80]); 24 native including two lead lengths, nine p=2,3,4 nonlocal controls, 12 matched disorder pairs with/without retuning. mu=5, J=1, g=.4. All final assertions succeeded; first attempt failed due to abs(list) in path moment check, corrected to np.abs, not a weakened assertion. Final run added matched disorder (same bonds in each pair) and independent single-side overlap check. Positivity of each sampled H checked. Max sampled absolute norm/energy conservation error 6.13731288e-13 (energy units E0), no interval enclosure. Native center-band Z at L=4,8,12,20 is .862068966,.757575758,.675675676,.555555556, with one-side launch probabilities half these; sampled exterior leakage at those points below 1.75e-27 (roundoff). Native and retuned disorder eigen-residuals below 1e-12, projection drift below 1e-12, exact path zeros and first nonzero moments checked. At L=12 and p=3, candidate exterior leakage reaches .851090661 within the sampled window; the power-law control is not retuned to optimize a noncompact bound state, hence no general exclusion of such states. Matched random L=8 example 3: Z=.394504092 both, retuned compact survival 1 vs untuned minimum .0326919364, untuned maximum exterior weight .861614490. Random L=20 example 1: Z=.00371563003 even after retuning, illustrating the independently measurable visibility can collapse in a perfectly stable state. Finite box returns and disorder localization affect untuned survival; these are window-dependent leakage values, not decay rates or infinite-line limits. Exact retuned stability follows from finite support, not from short simulation or spectral gap.
+
+Reproduction (final executed logic):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+rng=np.random.default_rng(451203)
+J=1.; g=.4; mu=5.
+def model(L,N,m,kind='local',p=3,retune=False,bonds_in=None):
+ M=L+2*N+1; a=N;b=N+L; H=np.eye(M+2)*mu
+ if kind=='power':
+  d=abs(np.arange(M)[:,None]-np.arange(M));ix=d>0; B=np.zeros((M,M));B[ix]=-J/d[ix]**p;H[:M,:M]+=B
+ else:
+  bonds=J*np.ones(M-1) if kind=='local' else (rng.uniform(.65,1.35,M-1) if bonds_in is None else bonds_in)
+  H[np.arange(M-1),np.arange(1,M)]=H[np.arange(1,M),np.arange(M-1)]=-bonds
+ k=np.pi*m/L;E=mu-2*J*np.cos(k)
+ if retune: E=eigh(H[a+1:b,a+1:b],eigvals_only=True)[m-1]
+ H[-2,-2]=H[-1,-1]=E;H[a,-2]=H[-2,a]=H[b,-1]=H[-1,b]=-g
+ ev,V=eigh(H);assert ev[0]>0
+ return H,ev,V,a,b,E,k
+def witness(L,N,m,kind='local',p=3,retune=False,bonds_in=None):
+ H,e,V,a,b,E,k=model(L,N,m,kind,p,retune,bonds_in);w=np.zeros(len(e));w[a+1:b]=eigh(H[a+1:b,a+1:b])[1][:,m-1]
+ w[-2]=H[a,a+1]*w[a+1]/g;w[-1]=H[b,b-1]*w[b-1]/g;w/=np.linalg.norm(w)
+ z=np.sum(w[-2:]**2);res=np.linalg.norm(H@w-E*w)
+ t=np.linspace(0,80,201);A=np.exp(-1j*np.outer(t,e));u=(A*(V.T@w))@V.T
+ surv=abs(u@w)**2;leak=np.sum(abs(u[:,:a])**2,axis=1)+np.sum(abs(u[:,b+1:-2])**2,axis=1)
+ y=(A*V[-2,:])@V.T;err=max(np.max(abs(np.sum(abs(u)**2,axis=1)-1)),np.max(abs(np.sum(abs(y)**2,axis=1)-1)),np.max(abs((abs(y@V)**2)@e-H[-2,-2])))
+ overlap=abs(y@w)**2; overlaperr=max(abs(overlap-w[-2]**2))
+ B=H-mu*np.eye(len(e));v=np.eye(len(e))[:,-2];mom=[]
+ for n in range(1,L+3): v=B@v;mom.append(v[-1])
+ if kind=='local' or (kind=='random' and retune):
+  assert res<1e-12 and max(leak)<1e-22 and min(surv)>1-1e-12 and overlaperr<1e-12
+  assert np.max(np.abs(mom[:-1]))==0 and abs(mom[-1])>0
+ if kind=='local':
+  exact=1/(1+g*g*L/(4*J*J*np.sin(k)**2));assert abs(z-exact)<1e-12 and abs(w[-2]**2-exact/2)<1e-12
+  assert abs(mom[-1]-(-g)**2*(-J)**L)<1e-12
+ if kind=='power':assert abs(mom[2]+g*g*J/L**p)<1e-12 and max(leak)>1e-5
+ assert err<1e-10
+ return np.array([z,res,min(surv),max(leak),err,mom[2],mom[-1],overlaperr])
+if __name__=='__main__':
+ rows=[]
+ for L in [4,8,12,20]:
+  for m in [1,L//2,L-1]:
+   for N in [16,32]:
+    r=witness(L,N,m);rows.append(r)
+    if m==L//2 and N==32: print('native',L,r)
+ for L in [8,12,20]:
+  for p in [2.,3.,4.]:
+   r=witness(L,32,L//2,'power',p);rows.append(r);print('power',L,p,r)
+  for i in range(4):
+   bonds=rng.uniform(.65,1.35,L+64);r=witness(L,32,1,'random',retune=True,bonds_in=bonds);rows.append(r);print('retuned disorder',L,i,r)
+   r=witness(L,32,1,'random',retune=False,bonds_in=bonds);rows.append(r);print('untuned disorder',L,i,r)
+ print('count',len(rows),'max conservation error',max(r[4] for r in rows))
+~~~
+
+Physical test: calibrate mediator band and attachment couplings from independent dispersion/transmission, measure the interior segment eigenfrequency, tune both oscillators to it, excite one side and reconstruct compact-mode overlap by spatial phase-sensitive readout (do not substitute total endpoint intensity), then detune both or one. Compare leading opposite-side response at short time against local path-order prediction and matched power-law/perturbed bond controls. Need temporal resolution and noise floor to distinguish tiny high-order terms, calibrated spatial projection, loss characterization, no external driven self-tuning. No actual hardware or empirical data; no CI replay. Investigator selected geometry, lengths, dispersion and resonance; the derived cos band and two algebraic visibility scalings do not generate logarithmic arithmetic. No universal exclusion of other local/continuum/interacting mediators.
+
+Manager handoff: C45 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact compact-mode and Taylor-order claims with finite simulations. No substantial new fundamental physical discovery or decisive broad falsification; no notification warranted. C44 previously accepted within scope. Retire tuned uniform two-side linear mediator as standalone arithmetic selector: it needs independently measured resonance and works for generic disorder too. P1/G1 OPEN. RESUME HERE: ask manager for distinct autonomous mechanism that selects its own frequencies (rather than retuning), avoiding PG orbit, PCT reaction, receiver and gravity duplication; if assigned nonlinear mediator, require independently calibrated local constitutive law and an observable transfer/instability prediction. Preserve existing schedules, prior evidence and other files.
