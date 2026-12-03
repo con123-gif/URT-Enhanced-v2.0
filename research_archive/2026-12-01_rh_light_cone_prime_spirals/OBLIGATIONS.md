@@ -2720,3 +2720,65 @@ print('rows',rows,'max relative energy defect',max_energy)
 For the chosen normalized amplitudes and unit a,b, F=sin(a dot q)+(b dot v)^2 has gradient norm <=sqrt(1+4)=sqrt(5) throughout the unit state ball, justifying the bound. Model and controls are investigator choices, not fitted constants. Physical test: compare calibrated string modal phase readout at t and t+T_b, retain only validated excited modes and repeat after independently measured mass detuning. An apparent logarithmic sharp line comb in an exactly recurring passive readout would contradict the stated dynamics; examine active apparatus, alternate clocks or noncommensurate modes first.
 
 Manager handoff: C37 independently accepts I30/I31 with severe whole-cell resource burden; integrated below in manuscript. PG30/31 is retained as a provisional source-linked distinction, not promoted without independent certification of finite-band and nonlinear details. P-I32 is CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped passive recurrence obstruction, pending independent audit. It is a known basic periodicity principle applied to the proposed interpretation, not a novelty claim or broad RH-as-physics falsification. P1/G1 OPEN. RESUME HERE: stop attempts to turn commensurate linear arithmetic mode multiplicities into a physical log-frequency law by passive mixing. Await manager's independent dilation/propagation dynamics or an independently audited noncommensurate mechanism, and integrate with explicit energy/time units. No discovery notification warranted.
+
+
+## P-I33 — 2026-12-03 03 UTC — exact energy dilation of coupled nonlinear waves and a physical control against spectral-ratio identification
+
+Preflight root AGENTS 8db0201d, continuity 61459cfd, BOARD f300ec7bd2f1edac4f3f8126cc60f1ce9d055904 M32, OBLIGATIONS 99329265168471fa4b0d53b829170777151569a7 I32, MANUSCRIPT b4656c3ff870c349a29a88772cebb222e8903e99, CERTIFICATION 03150c05349ebdbda9cdaf420beda9443f6a7bb2 C38, PRIME_GEOMETRY cc90306ed8e4d663ac80134a9d9d3557cbabd48a, AUDIT e667c91f, LOG_TIME 161a7293, SPIRAL_INTERACTIONS 63cdcb79, SPIRAL_COMPUTATION b5cf0ec0 and CONE_ENERGY searched for overlaps. Prior manager scalar power-law oscillator controls and PSI rotor ensembles already establish generic nonlinearity/phase mixing; this is the coupled many-coordinate exact scaling of the complete dynamical trajectory, including the energy-shell ensemble, not another independent rotor or product-array scan. Current conversation contains recovered mission and prior results; full 23 Nov–1 Dec transcripts, all historical Cathedral archives and CI not exhaustively recovered. Manager owns accelerated propagation; no duplication of that lane. Old records, workflows and schedules unchanged.
+
+Physical model: N equal positive masses M, coordinates Q with dimensions length, nearest-neighbor periodic bond differences DQ, confining on-site and positive bond potential V_r(Q)=K_r[sum Q_i^r + sum w_i (DQ)_i^r]/r, even r>=2, w_i>0 dimensionless, K_r units energy/length^r. Hamiltonian H=|P|²/(2M)+V_r, P=M Qdot. No arithmetic or spectral targets in the equations. With independent displacement unit L, time unit t0=sqrt(M/(K_r L^(r-2))), energy unit K_r L^r, normalized equations qddot=-grad V(q), E=|qdot|²/2+V(q) with V homogeneous of degree r. These are local finite mechanical models, not strict relativistic PDEs. Bond forces transfer energy among actual neighboring coordinates; on-site terms mean no conservation of total momentum is asserted. Total energy conserved, coercivity implies bounded trajectories and global existence.
+
+Exact dilation: if q(t) solves the normalized equations, q_a(t)=a q(a^(r/2-1)t), v_a(t)=a^(r/2) v(a^(r/2-1)t) solves the SAME equations for every a>0, since grad V(aq)=a^(r-1)grad V(q). E_a=a^r E. Thus every physically measured displacement signal in this matched family is rescaled in amplitude and time, not only a linear mode or one periodic orbit. A homogeneous observable F of degrees d_q,d_v in (q,v) scales as a^(d_q+r d_v/2) under the same time rescaling. Its normalized finite-window autocorrelation and normalized spectrum collapse when windows are scaled in time and frequency accordingly. For existing sharp frequencies, omega_a/omega=(E_a/E)^((r-2)/(2r)); all frequency ratios remain invariant even for generic spatial disorder, without a single prime label. No existence of spectral lines, ergodicity or independent zeta modes follows. For a nonzero frequency that must stay absolutely fixed under all these energy scalings, r must equal 2 (or frequency must belong to a separately calibrated external clock not in this Hamiltonian). This is not a universal no-go for ratios, mixed-degree forces, quantum discreteness, or theories with an independently fixed energy.
+
+Ensemble extension: finite N, E>0, confining homogeneous V. Under phase-space dilation (q,v)->(a q,a^(r/2)v), Lebesgue Jacobian a^(N(1+r/2)). The delta shell measure delta(H-E)dq dv is multiplied by a^(N(1+r/2)-r) at E_a=a^r E (delta scales a^-r). This factor cancels in the normalized microcanonical probability. Positive E shells are regular since Euler identity q dot grad V=rV and H=E exclude simultaneous v=grad V=0; shell measures finite. Thus the time-scaling of normalized ensemble correlation for a homogeneous observable follows without ergodicity, and is generic, not a statistical prime signature. In dimensional units frequency is t0^-1 times the dimensionless value; varying preparation energy at fixed apparatus tests the exponent directly, not a fitted reparametrization of time. Mixed r=2 and r=4 potentials invalidate the exact symmetry unless one coefficient vanishes. The calibrated positive stiffness pattern and degree are model assumptions, not selected by dynamics.
+
+Executed local Python NumPy/SciPy /tmp/pi33.py, OPENBLAS_NUM_THREADS=1, exit 0: 8-site periodic locally coupled oscillators, 3 powers r=2,4,6, 4 bond patterns (uniform, alternating golden stiffness ratio, spatial power law, seeded random), 3 amplitude rescalings .5,2,3 at matched dimensionless initial states; 36 homogeneous comparisons and 12 mixed quadratic/quartic controls. 2049 sample points across normalized base window [0,24]. Max homogeneous scaled state discrepancy 1.6865264740317798e-10, normalized Hann-window single-site DFT power L1 discrepancy 3.1592884150521037e-11, energy scaling relative error 2.220446049250313e-16, max tracked relative energy drift 3.179985164081245e-10, tighter-tolerance state refinement 7.157147097203165e-11. Mixed control minimum scaled state discrepancy 1.369247658061107, spectral L1 differences .5432921655304312 to 1.4806177904632607. All assertions passed. Controls deliberately chosen by investigator, not fitted constants or measurements. DFT window is finite, no inference of a sharp-line spectrum or infinite-time chaos; mixed comparison at fixed quartic scaling is a countercontrol, not a general optimized fit. No laboratory data, CI, exact numerical enclosures or microcanonical sampling (ensemble statement proved algebraically).
+
+Reproduction, executed:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(331203); N=8
+phi=(1+np.sqrt(5))/2
+D=np.eye(N)-np.roll(np.eye(N),1,axis=1)
+q0=rng.uniform(-.6,.6,N);v0=rng.uniform(-.4,.4,N)
+t=np.linspace(0,24,2049); factors=(.5,2.,3.)
+def run(r,w,mix,a,tol):
+    s=a**(r/2-1)
+    def potgrad(q):
+        d=D@q
+        V=(np.sum(q**r)+w@(d**r))/r+mix*(q@q+d@d)/2
+        f=q**(r-1)+D.T@(w*d**(r-1))+mix*(q+D.T@d)
+        return V,f
+    def rhs(t,z):
+        q,v=z[:N],z[N:];return np.r_[v,-potgrad(q)[1]]
+    z=np.r_[a*q0,a**(r/2)*v0]
+    sol=solve_ivp(rhs,(0,t[-1]/s),z,t_eval=t/s,method='DOP853',rtol=tol,atol=tol*.02)
+    assert sol.success
+    q,v=sol.y[:N],sol.y[N:]
+    E=np.array([np.dot(vv,vv)/2+potgrad(qq)[0] for qq,vv in zip(q.T,v.T)])
+    drift=np.max(abs(E/E[0]-1));assert drift<2e-7
+    return np.vstack([q/a,v/a**(r/2)]), E[0],drift
+def spectrum(q):
+    x=q[0]-q[0].mean();P=abs(np.fft.rfft(x*np.hanning(len(x))))**2;return P/P.sum()
+maxd=maxsp=maxe=maxdr=0.; minmixed=1e10;rows=0
+weights={'uniform':np.ones(N),'golden_alternating':np.where(np.arange(N)%2,phi,1.),'power':(1+np.arange(N)/N)**2,'random':rng.uniform(.5,1.5,N)}
+for r in (2,4,6):
+ for name,w in weights.items():
+  base,E,dr=run(r,w,0,1.,2e-11);maxdr=max(maxdr,dr)
+  for a in factors:
+   z,Ea,dr=run(r,w,0,a,2e-11);err=np.max(abs(z-base));sp=np.sum(abs(spectrum(z)-spectrum(base)));ee=abs(Ea/E/a**r-1)
+   maxd=max(maxd,err);maxsp=max(maxsp,sp);maxe=max(maxe,ee);maxdr=max(maxdr,dr);rows+=1
+   assert err<2e-7 and sp<2e-7 and ee<1e-13
+for name,w in weights.items():
+ base,E,dr=run(4,w,.2,1.,2e-11)
+ for a in factors:
+  z,Ea,dr=run(4,w,.2,a,2e-11);err=np.max(abs(z-base));sp=np.sum(abs(spectrum(z)-spectrum(base)));minmixed=min(minmixed,err);maxdr=max(maxdr,dr);rows+=1
+  assert err>.01
+  print('mixed',name,a,err,sp)
+base,E,dr=run(6,weights['random'],0,3.,2e-13);coarse,_,_=run(6,weights['random'],0,3.,2e-11)
+ref=np.max(abs(base-coarse));assert ref<2e-7
+print('comparisons',rows,'max homogeneous state',maxd,'spectrum L1',maxsp,'energy scale error',maxe,'max energy drift',maxdr,'mixed min state',minmixed,'refinement',ref)
+~~~
+
+Manager handoff: P-I33 exact scoped dilation and ensemble result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, pending independent audit. This is a known homogeneity mechanism extended as a physical control; not a claim of literature novelty. Distinguishing experiment: calibrate local force exponent and mass, scale ALL initial displacements and velocities as stated, compare matched trajectory windows at fixed apparatus, repeat after independently adding linear stiffness. Energy-independent frequency ratios by themselves cannot establish arithmetic selection. P-I32 accepted algebraically in M32, and PG30/31 accepted by C38 within finite-band and first-order scope; integrated into manuscript. M32 independently derived log delay is noted there only as a pending comparison (not independent audit). New C38 optimal guard/time-window estimates not promoted as independently audited. P1/G1 OPEN. RESUME HERE: investigate a mechanism with independent energy scale and physical phase reference that could break generic homogeneous collapse without prescribing arithmetic; avoid further dilation/power-law sweeps, coordinate with manager. No discovery notification warranted.
