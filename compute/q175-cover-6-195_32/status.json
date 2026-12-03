@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 2670.92,
+  "tail": "[0] Q168 (runs Q167, Q166, Q165) and Q169 certificates executed unmodified; all assertions passed (177 s). Q169 A: chi2(LTw||q) <= (19/20) chi2(Lw||q) for all beta in [0, 8]\n[1] phi = h/t^2 table: 3486 grid points on [-1, 10], rigorous enclosures, monotone-consistent\n[2] THEOREM (beta = 0, every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_0. Boxes {'boxes': 418121, 'neg': 206634, 'def': 1, 'chi2': 0, 'outside': 2426, 'maxdepth': 44} in 77 s (Q170 C needed 2.74M boxes / 1002 s on CI)\n[3] THEOREM (every real beta in [1, 33/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 83205, 'neg': 39749, 'def': 1, 'chi2': 1379, 'outside': 474, 'maxdepth': 38} in 17 s\n[3] THEOREM (every real beta in [3, 97/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 111619, 'neg': 53629, 'def': 1, 'chi2': 669, 'outside': 1511, 'maxdepth': 54} in 22 s\n    slab [6, 193/32] not certified (branch-and-bound did not finish), 479 s\n    slab [6, 385/64] CERTIFIED: 789369 boxes, 152 s\n    slab [385/64, 193/32] CERTIFIED: 796275 boxes, 154 s\n    slab [193/32, 97/16] not certified (branch-and-bound did not finish), 482 s\n    slab [193/32, 387/64] CERTIFIED: 804513 boxes, 155 s\n    slab [387/64, 97/16] CERTIFIED: 812409 boxes, 158 s\n    slab [97/16, 195/32] not certified (branch-and-bound did not finish), 480 s\n    slab [97/16, 389/64] CERTIFIED: 820085 boxes, 157 s\n    slab [389/64, 195/32] CERTIFIED: 829221 boxes, 160 s\n[4] COVER of [6, 195/32]: 6 slabs certified, 0 uncovered: \n[4] THEOREM: for every real beta in [6, 195/32] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta\nALL CHECKS PASSED: Q172 (2671 s)\n",
+  "id": "q175-cover-6-195_32",
+  "question": "Q172 cover, re-queued by Q175 after q172-kl-cover-6-8 timed out: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certify Dt(Tw) <= Dt(w) for every real beta in [6, 195/32] (slabs of width 1/32, bisected to 1/2048 on failure)? Exit 0 = THEOREM on [6, 195/32]; non-zero = the printed slabs are uncovered.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py --cover 6 195/32",
+  "utc": "2026-12-03T05:29:56Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "43b31b542f3b695e8279c443559cc9dc88c65068",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47037467700",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}

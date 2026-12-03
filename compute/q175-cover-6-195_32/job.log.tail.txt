@@ -1,0 +1,17 @@
+[0] Q168 (runs Q167, Q166, Q165) and Q169 certificates executed unmodified; all assertions passed (177 s). Q169 A: chi2(LTw||q) <= (19/20) chi2(Lw||q) for all beta in [0, 8]
+[1] phi = h/t^2 table: 3486 grid points on [-1, 10], rigorous enclosures, monotone-consistent
+[2] THEOREM (beta = 0, every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_0. Boxes {'boxes': 418121, 'neg': 206634, 'def': 1, 'chi2': 0, 'outside': 2426, 'maxdepth': 44} in 77 s (Q170 C needed 2.74M boxes / 1002 s on CI)
+[3] THEOREM (every real beta in [1, 33/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 83205, 'neg': 39749, 'def': 1, 'chi2': 1379, 'outside': 474, 'maxdepth': 38} in 17 s
+[3] THEOREM (every real beta in [3, 97/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 111619, 'neg': 53629, 'def': 1, 'chi2': 669, 'outside': 1511, 'maxdepth': 54} in 22 s
+    slab [6, 193/32] not certified (branch-and-bound did not finish), 479 s
+    slab [6, 385/64] CERTIFIED: 789369 boxes, 152 s
+    slab [385/64, 193/32] CERTIFIED: 796275 boxes, 154 s
+    slab [193/32, 97/16] not certified (branch-and-bound did not finish), 482 s
+    slab [193/32, 387/64] CERTIFIED: 804513 boxes, 155 s
+    slab [387/64, 97/16] CERTIFIED: 812409 boxes, 158 s
+    slab [97/16, 195/32] not certified (branch-and-bound did not finish), 480 s
+    slab [97/16, 389/64] CERTIFIED: 820085 boxes, 157 s
+    slab [389/64, 195/32] CERTIFIED: 829221 boxes, 160 s
+[4] COVER of [6, 195/32]: 6 slabs certified, 0 uncovered: 
+[4] THEOREM: for every real beta in [6, 195/32] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta
+ALL CHECKS PASSED: Q172 (2671 s)
