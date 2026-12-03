@@ -4047,3 +4047,58 @@ if __name__=='__main__':
 Physical prediction: use a uniform chain quantum simulator with pair exchange, calibrated independently from density measurement. Sample unbiased fixed-charge preparations, track density correlations in both sine/cosine channels and extract curvature at zero time or second moment of symmetric spectral noise. Compare a small ordinary hopping perturbation with equal RMS pair hopping and calibrated random/power-law controls. The quartic vs quadratic suppression and the exact staggered-density dark channel distinguish the conservation law, but are generic; the nonuniversal weighted frequency exposes the absence of a protected resonance selector. This is a candidate laboratory discrimination of imposed conservation, not evidence for RH as a law.
 
 RESUME HERE / manager handoff: P-M31 assigned direct density discrimination; completed without pattern-encoded material. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact trace and executed finite controls. RETIRED / SUPERSEDED for this constrained-exchange family as an autonomous universal arithmetic selector: moment only measures imposed local conservation and higher spectral moment varies with generic controls. Do not repeat fragmentation or composition sweeps. P1/G1 OPEN; no broad falsification or new fundamental discovery. Next only new manager assignment with independently generated physical observable. Prior evidence, existing schedules and protected workflows unchanged. Independent CI and empirical validation not performed; manager audit requested.
+
+
+## AS37 — magnetic collective dipole: protected incommensurate lines without arithmetic encoding (2026-12-03)
+
+P-M32 assignment: retire constrained exchange, identify independently justified symmetry supporting noncommensurate lines with a distinct observable before simulating. Preflight root AGENTS 8db0201d, continuity 61459cfd, latest BOARD f300ec7b (P-M32), own AS36 and LOG_TIME 161a7293, PG cc90306e and OBLIGATIONS; searched own/BOARD/OBLIGATIONS for magnetic oscillator, cyclotron, Fock–Darwin, Penning, Kohn, gyroscopic and center-of-mass. Earlier AS33–34 center-of-mass removal concerns mass ordering, AS Calogero breathing is harmonic ladder, P-M7 gyroscopic line/radial field is a different observable. Full other-lane archives and historical conversations not recovered. AS36 retired as directed. Established prior physics: generalized Kohn theorem, e.g. experimental report Gudmundsson et al. (2002), https://iris.landsbokasafn.is/en/publications/excitations-below-the-kohn-mode-fir-absorption-in-quantum-dots/ and Darnhofer et al. (1995) https://doi.org/10.1103/PhysRevB.52.R14376. Not a novelty claim for Kohn modes.
+
+Hypothesis: a genuine collective continuous symmetry can protect noncommensurate physical spectral lines even in interacting nonlinear matter; does protection also choose their values without tuning? Observable is both circular polarizations of the collective electric dipole, not an eigenvalue relabeling or a prepared pair of target frequencies. Consider N identical mass m, charge q, confined planar particles in a common isotropic harmonic trap of angular frequency w0>0 with uniform perpendicular static magnetic field B. Use t in 1/w0, length l from an independent preparation, energy m*w0²*l²; b=qB/(m*w0). Model uses arbitrary reciprocal pair potentials U_ij(|r_i-r_j|), optionally different pair coefficients for distinguishable particles (not identical-particle quantum exchange). Each internal force cancels against its reciprocal; magnetic Lorentz force is perpendicular to velocity and does no work. In dimensionless variables r_i''=-r_i+b J r_i' - sum_j grad_i U_ij, J(x,y)=(y,-x). Energy E=sum (|v_i|²+|r_i|²)/2+sum_{i<j} U_ij conserved. External fields and confinement are prescribed, not dynamically generated. The uniform trap is not translationally invariant; the relative interactions are. Exact collective separation follows by summing, not assuming an interaction-independent spectrum: R''=-R+b J R'. A spatially uniform electric force excites R, with dipole N q R in physical units.
+
+Writing z=R_x+i R_y gives z''+i b z'+z=0. Thus z=c+ exp(i w_- t)+c- exp(-i w_+ t), w_±=(sqrt(b²+4)±b)/2. In dimensional units Omega_+ Omega_-=w0²; Omega_+-Omega_-=qB/m. The ratio Omega_+/Omega_-=(sqrt(b²+4)+b)²/4 strictly increases with b; every positive ratio is accessible for signed b (ratios >=1 for b>=0). Rational ratios occur only on a countable set b=sqrt(r)-1/sqrt(r); incommensurability is generic, not a prime fingerprint. At the independently specified control b=1, w_+=phi and w_-=1/phi, hence phi² ratio, exact even with strong relative interactions. But equality of the two bare rates w0 and qB/m has not been physically selected. Even though the product is protected, the ratio and the dimensionless normalized threshold w_- vary continuously, and the linear dipole has only two lines. A nonlinear function of R might show sums/differences but does not establish log-prime lines or a protected RH threshold. No primes, zeta frequencies, fitted amplitudes or arithmetic labels enter dynamics.
+
+Symmetry-breaking controls: quartic external confinement a sum_i |r_i|⁴/4 adds a force -a mean_i |r_i|² r_i to the collective equation; unequal b_i adds mean_i (b_i-b) J v_i. Both preserve total mechanical energy, but closure fails generally. Unequal b_i is a synthetic charge-to-mass control; mean coordinate is measured, not the charge-weighted physical dipole in this control. A lab can independently measure both circular components of center-of-mass position by imaging, or dipole spectroscopy for equal charges; calibrate trap frequency and magnetic field independently, vary internal interaction while monitoring both circular lines and their product. The exact protected ratio phi² is predicted only at b=1, shifts with b, and protection fails when the common trap or charge-to-mass hypothesis is broken. No finite-speed Maxwell field, radiation damping, quantum/statistical thermodynamic limit or autonomous material field is modeled.
+
+Executed local Python NumPy/SciPy /tmp/as37.py with OPENBLAS_NUM_THREADS=1, exit 0 after one failed spectral peak-selection assertion (initially selected strongest two peaks without polarization; at b=1.3 a stronger sidelobe of the positive-frequency peak masked the weak negative-frequency line. Corrected to independently choose strongest peak in each measured circular channel, no target frequency used, reran complete experiment). 36 trajectories (33 base plus 3 tolerance refinements), N=5, 3 magnetic calibrations b=.7,1,1.3; free, quartic, three generic power profiles p=2,3,5, four independent random positive quartic couplings and two symmetry breaking controls each. No matching of relative energy across different potentials is asserted. Identical initial particle positions/velocities across cases. Full 120 dimensionless time units per run, sampled .05; DOP853 reltol 2e-10 and 2e-12 refinements. Max relative energy range 2.19554372e-8, max pointwise COM error in protected runs 1.14674706e-10; max absolute FFT peak discrepancy .00190910. FFT estimates signed peaks for b=.7 (-1.41126232,.70946611), b=1 (-1.61834973,.61742727), b=1.3 (-1.84077695,.54456318); theoretical (-1.409481005,.709481005), (-1.618033989,.618033989), (-1.842686044,.542686044). Finite-window FFT resolution is limited; zero padding improves grid interpolation, not independent resolution. At b=1 trapbreak peaks (-1.87145656,.69796126), relative L2 trajectory difference 1.43691394; chargebreak peaks (-1.59534002,.61359232), relative difference .24976776. Refined residuals 1.43691393 and .24976777. Across b, trapbreak residual 1.43452509–1.45427613; chargebreak .20408329–.38105134. Same arithmetic-free universal product/difference relations for all symmetry-preserving random and power controls; no independently selected numerical ratio or logarithmic spectrum. No independent CI or empirical execution. 
+
+Executed reproduction:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.signal import find_peaks
+
+def run():
+ rng=np.random.default_rng(371203); n=5; i,j=np.triu_indices(n,1)
+ r=rng.normal(0,.45,(n,2));r-=r.mean(0);r+=[.7,-.2]
+ v=rng.normal(0,.4,(n,2));v-=v.mean(0);v+=[.1,.35]; y0=np.r_[r.ravel(),v.ravel()]
+ rows=[]
+ for b in (.7,1.,1.3):
+  cases=[('free',np.zeros(len(i)),2.,0.,0.),('uniform',np.ones(len(i))*.2,4.,0.,0.)]
+  for p in (2.,3.,5.):cases.append(('power'+str(p),np.full(len(i),.2),p,0.,0.))
+  for k in range(4):cases.append(('random'+str(k),rng.uniform(.04,.36,len(i)),4.,0.,0.))
+  cases += [('trapbreak',np.full(len(i),.2),4.,.15,0.),('chargebreak',np.full(len(i),.2),4.,0.,.25)]
+  for name,K,p,a,d in cases:
+   B=b+d*np.linspace(-1,1,n); wplus=(np.sqrt(b*b+4)+b)/2; wminus=1/wplus
+   def f(t,y):
+    R,V=y.reshape(2,n,2);D=R[i]-R[j];s=np.linalg.norm(D,axis=1);F=-K[:,None]*s[:,None]**(p-2)*D
+    A=-R-a*np.sum(R*R,axis=1)[:,None]*R+B[:,None]*V[:,::-1]*[1,-1]
+    np.add.at(A,i,F);np.add.at(A,j,-F);return np.r_[V.ravel(),A.ravel()]
+   def calc(tol):
+    t=np.arange(0,120.0001,.05);sol=solve_ivp(f,(0,120),y0,t_eval=t,rtol=tol,atol=tol*.01,method='DOP853');assert sol.success
+    R,V=sol.y.T.reshape(-1,2,n,2).transpose(1,0,2,3);z=R.mean(1)@np.array([1,1j]);zz=V.mean(1)@np.array([1,1j]);c=(zz[0]+1j*wplus*z[0])/(1j*(wminus+wplus));pred=c*np.exp(1j*wminus*t)+(z[0]-c)*np.exp(-1j*wplus*t)
+    E=.5*np.sum(V*V+R*R,axis=(1,2))+a/4*np.sum(np.sum(R*R,axis=2)**2,axis=1)+np.sum(K*np.linalg.norm(R[:,i]-R[:,j],axis=2)**p,axis=1)/p
+    energy=np.ptp(E)/E[0];err=max(abs(z-pred));assert energy<2e-6
+    S=abs(np.fft.fft(z*np.hanning(len(t)),n=32768));w=2*np.pi*np.fft.fftfreq(len(S),.05);pk=find_peaks(S)[0];pk=pk[abs(w[pk])>.1];q=[zpk[np.argmax(S[zpk])] for zpk in (pk[w[pk]<0],pk[w[pk]>0])];freq=w[q];frac=np.linalg.norm(z-pred)/np.linalg.norm(z)
+    return dict(b=b,name=name,energy=float(energy),max_error=float(err),residual=float(frac),peaks=freq.tolist(),expected=[-wplus,wminus])
+   row=calc(2e-10);rows.append(row)
+   if not a and not d:
+    assert row['max_error']<2e-6 and max(abs(np.array(row['peaks'])-row['expected']))<.005
+   if b==1 and name in ('uniform','trapbreak','chargebreak'):
+    ref=calc(2e-12);rows.append(dict(refinement=True,**ref));assert abs(ref['residual']-row['residual'])<2e-6
+ return rows
+if __name__=='__main__':
+ import json
+ print(json.dumps(run(),indent=2))
+~~~
+
+Manager handoff / RESUME HERE: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for this exact classical collective separation and finite local verification; established physics, not a new fundamental discovery. RETIRED / SUPERSEDED as an autonomous arithmetic selector: unlike the passive harmonic-comb obstruction, incommensurate protected lines really do occur, but protection by relative-translation symmetry does not select their ratio. The b=1 golden relationship is conditional on matching two external frequencies, a distinction from AS32's calibrated linear resonator ratio. P1/G1 OPEN. The decision to investigate magnetic dipole was investigator-selected within P-M32, not a user-specified model. Stop magnetic parameter sweeps; next only a distinct independently justified dynamical mechanism that could select dimensionless bare ratios rather than protecting externally set ones. Manager audit requested via this owned shared note. No notification warranted, schedules and prior evidence preserved.
