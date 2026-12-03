@@ -214,4 +214,5 @@ Large outputs stay in the run's artifact (90 days).
 | `q175-cover-29_4-61_8` | pass | 6903.14 | 2026-12-03T11:20:41Z | Claude | Q172 cover, re-queued by Q175 after q172-kl-cover-6-8 timed out: declared P/8 level-resolved readout, orbit-invariant st |
 | `q175-cover-61_8-8` | pass | 7653.7 | 2026-12-03T13:29:21Z | Claude | Q172 cover, re-queued by Q175 after q172-kl-cover-6-8 timed out: declared P/8 level-resolved readout, orbit-invariant st |
 | `q177-face-cover` | timeout | 19200.11 | 2026-12-03T18:50:35Z | Claude | Q177 tilt-chart mean-value beta-slab test, declared P/8 level-resolved readout, orbit-invariant starts on the barrier fa |
-| `q178-strip-slab` | queued | | | | |
+| `q178-strip-slab` | pass | 12731.28 | 2026-12-03T22:24:09Z | Claude | Q178 4-D tilt-chart mean-value beta-slab test, declared P/8 level-resolved readout, orbit-invariant starts: does the bra |
+| `q179-strip-cover` | queued | | | | |

@@ -1,0 +1,24 @@
+[0] Q177 module (runs Q168, Q167, Q166, Q165 unmodified) loaded; all assertions passed (144 s)
+[1] LEMMA check (float): Q177 dG/dbeta formula (as evaluated by the 4-D D_ad) = centred difference of G to 1.2e-10 at 6 interior (s, beta) with w_4 > 0
+    ... {'boxes': 200000, 'ival': 30414, 'taylor': 61444, 'outside': 8137, 'dneg': 0, 'centred': 31054} 409 s, stack 9
+    ... {'boxes': 400000, 'ival': 58247, 'taylor': 125176, 'outside': 16572, 'dneg': 0, 'centred': 57417} 801 s, stack 9
+    ... {'boxes': 600000, 'ival': 74791, 'taylor': 200674, 'outside': 24530, 'dneg': 0, 'centred': 95392} 1256 s, stack 9
+    ... {'boxes': 800000, 'ival': 130970, 'taylor': 229367, 'outside': 39657, 'dneg': 0, 'centred': 101627} 1501 s, stack 11
+    ... {'boxes': 1000000, 'ival': 184285, 'taylor': 259544, 'outside': 56162, 'dneg': 0, 'centred': 103878} 1730 s, stack 17
+    ... {'boxes': 1200000, 'ival': 201321, 'taylor': 338539, 'outside': 60130, 'dneg': 0, 'centred': 167461} 2322 s, stack 19
+    ... {'boxes': 1400000, 'ival': 203005, 'taylor': 436240, 'outside': 60744, 'dneg': 0, 'centred': 272100} 3132 s, stack 21
+    ... {'boxes': 1600000, 'ival': 210651, 'taylor': 526601, 'outside': 62741, 'dneg': 0, 'centred': 362902} 3869 s, stack 13
+    ... {'boxes': 1800000, 'ival': 218575, 'taylor': 615614, 'outside': 65803, 'dneg': 0, 'centred': 451651} 4591 s, stack 15
+    ... {'boxes': 2000000, 'ival': 220015, 'taylor': 713472, 'outside': 66505, 'dneg': 0, 'centred': 556844} 5405 s, stack 15
+    ... {'boxes': 2200000, 'ival': 225758, 'taylor': 805747, 'outside': 68487, 'dneg': 0, 'centred': 652674} 6169 s, stack 15
+    ... {'boxes': 2400000, 'ival': 258808, 'taylor': 860286, 'outside': 80901, 'dneg': 0, 'centred': 673882} 6521 s, stack 9
+    ... {'boxes': 2600000, 'ival': 268806, 'taylor': 946660, 'outside': 84523, 'dneg': 48, 'centred': 753489} 7197 s, stack 21
+    ... {'boxes': 2800000, 'ival': 270330, 'taylor': 1044527, 'outside': 85136, 'dneg': 309, 'centred': 860135} 8018 s, stack 13
+    ... {'boxes': 3000000, 'ival': 270786, 'taylor': 1143991, 'outside': 85214, 'dneg': 1550, 'centred': 972548} 8865 s, stack 17
+    ... {'boxes': 3200000, 'ival': 283332, 'taylor': 1225806, 'outside': 90855, 'dneg': 2194, 'centred': 1041403} 9487 s, stack 13
+    ... {'boxes': 3400000, 'ival': 283484, 'taylor': 1325562, 'outside': 90945, 'dneg': 5396, 'centred': 1153780} 10334 s, stack 17
+    ... {'boxes': 3600000, 'ival': 284194, 'taylor': 1424217, 'outside': 91580, 'dneg': 7098, 'centred': 1257847} 11140 s, stack 17
+    ... {'boxes': 3800000, 'ival': 284194, 'taylor': 1524219, 'outside': 91580, 'dneg': 16864, 'centred': 1369649} 11981 s, stack 13
+    ... {'boxes': 4000000, 'ival': 301265, 'taylor': 1601997, 'outside': 96733, 'dneg': 20901, 'centred': 1430579} 12550 s, stack 9
+[2] THEOREM (4-D strip slab): for every real beta in [-9/10, -1147/1280] and every orbit-invariant start with 0 <= w_barrier <= 1/256, Dt(Tw) < Dt(w) (s-chart covered: s4 <= 0.00396728515625). Boxes {'boxes': 4026869, 'ival': 308053, 'taylor': 1607777, 'outside': 97605, 'dneg': 20901, 'centred': 1430866} in 12585 s
+ALL CHECKS PASSED: Q178 slab (12731 s)
