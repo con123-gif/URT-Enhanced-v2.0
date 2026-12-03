@@ -6415,3 +6415,86 @@ a=1+.001*np.cos(th);lam=1.7;false=np.mean(H(a*a*lam)*np.exp(-1j*th));print('phas
 ~~~
 
 RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped common-gain transmutation, base triple equality and amplitude envelope, plus calibrated phase-correlated null counterexample. P1/G1 OPEN. Independent audit requested. The gain result is conditional on the marked geometry and conserved static wave operator, not autonomous arithmetic selection or a new fundamental physical law. Do not repeat I27 endpoint or I30 mesh sweep. Manager may use the exact common-gain prediction to plan a physical calibration control; next distinct task should arise from a native coupled-field observable, or from a specific unresolved measurement systematic. No substantial-discovery notification. Prior evidence, protected workflows and schedules preserved.
+
+
+## C37 — 2026-12-03 01 UTC — independent I30/I31 receiver covering and physical resource audit
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD c7ad2dba (M30 assigns independent I30 covering/receiver constants), OBLIGATIONS 315b8d8a (I30 and I31 self-audit), MANUSCRIPT d74f3d8e, CERTIFICATION 784a4d28 (C36). Independent RH lane. Older Cathedral-specific logs, CI and all separate specialist notes not exhaustively reviewed; no Cathedral gate changes. Physical hypothesis: whole-cell coherent wave receivers can measure the native geometric interference observable with a guaranteed finite detector array, and the number of independent spatial channels can be quantified from the certified mesh scale. This is an apparatus feasibility audit, not a new arithmetic selection mechanism. No prime or zeta amplitudes in the control.
+
+Independent analytic audit: a maximal h-separated net on the complete proper surface is locally finite and h-covering. Its full deck lift is h-covering because a minimizing projected path to a site lifts to an equally long path ending at one of its lifts. Full lifted Voronoi cells are convex intersections of hyperbolic half-planes and contained in the closed h-ball around the generating site. Distinct lifted cells have disjoint interiors; a deck transformation permutes them. If a projected cell meets U, its site lies at distance <=h from U and every cell point at distance <=2h. C35's injectivity estimate applies there, exceeds h for h<=.01, and ensures injectivity even on the closed cell (strictly less than injectivity radius). Compactness and local finiteness ensure only finitely many selected projected cells. Their boundaries are null, and since the connection is flat a covariantly constant unit section exists on each contractible lifted cell and descends injectively. All phases use the same geometry; local receiver phase convention cancels after taking modulus squared. The statement does NOT hold automatically for nonflat gauge fields, arbitrary overlapping receivers, clipped nonconvex cells or unknown calibration. Since D>C+2h the distance from U_h to the truncation wall is >C/2; D>C/2+2h+b makes the IMS cutoff supported away from the wall. The full relative trace vanishes outside U by the already audited M26 argument, not for individual truncated traces.
+
+In Klein coordinates x with |x|<=tanh h, write s=1-|x|². g=I/s+xx^T/s² gives det(g)=s^-3, g^-1=s(I-xx^T), and w*g^-1=s^-1/2(I-xx^T), with eigenvalues sqrt(s) and 1/sqrt(s). A coherent receiver's squared defect equals weighted variance about its weighted mean in a parallel frame. Replacing that minimizing mean by the ordinary Euclidean cell mean can only increase the variance. Euclidean Payne–Weinberger on the convex cell (also for real and imaginary parts separately) bounds the latter by (diam/pi)^2 times Euclidean gradient norm, with weight upper bound cosh³ h and energy conversion cosh h. The resulting c(h)=sinh²(2h)/pi² agrees exactly with I30. For physical curvature radius R the coefficient is R²c(h), as area scales by R² and two-dimensional gradient energy is scale invariant. The weak Dirichlet equation tested with chi² psi gives the claimed IMS identity by expanding the covariant product rule, including cross terms. The C35 cumulative local count is legitimately used as an upper bound for each positive bin, keeping low imaginary spectral parameters in the first bin. The uniform |H| bound is its positive compact-support time integral times cosh(C/2); signed H needs the absolute weights in the error. No invalid pointwise cancellation was used. I accept the I30 analytic constants and scope, conditional on the already audited M26/C35 geometry and scalar static operator.
+
+I31 independent audit: normalized discrete Fourier at a nonzero character annihilates any constant reference error. Therefore a one-phase bound suffices for a uniform bound on the nonzero coefficient; the factor two remains for arbitrary pointwise reference differences. Since real errors have conjugate coefficients, Parseval on a grid where h differs from -h yields |hat e(h)|² <= mean(|e-d|²)/2 for any real constant d. The stated positive/negative gradient-energy intervals follow by multiplying 0<=D<=cG by real signed H. This does not suppress phase-correlated C36 gain error. I31's coefficient-only refinement is accepted, not a bound on arbitrary phase contrast.
+
+**New physical resource consequence (scoped to the conservative sufficient mesh):** the length-one cusp above depth d has area exp(-d) in curvature-radius units. Thus area(U)=2pi-exp(-C/2). Every selected h-covering cell has area <= area(B_h)=4pi sinh²(h/2). Consequently the number of disjoint coherent receiver cells in this particular certified design is necessarily at least ceil((2pi-exp(-C/2))/(4pi sinh²(h/2))). Independent computation gives I30 h=9.10009259472272e-6, at least 22,921,486,909 cells. I31 K=30 h=1.2869474365597345e-5 requires at least 11,460,743,456 cells. K=26 h=1.2869475182515025e-5 requires at least 11,460,742,001 cells and nearly exhausts its half-S error budget. The area lower bound is scale independent; physical area numerator and denominator both multiply by R². This is a decisive resource limitation of implementing these particular worst-case certified radii by distinct whole-cell channels, NOT a lower bound on the number of detectors necessary to resolve the real signal using improved bounds, adaptive measurements, sequential scanning or other readout. The large count is a consequence of overconservative cumulative mode and energy estimates, not an impossibility theorem for the physical observable. Manager should not present the current worst-case certificate as a practical receiver design. No new hardware measurement, and no arithmetic inference.
+
+**Executed numerical certificate:** local Python/NumPy/SciPy /tmp/c37.py, exit 0. Independent budget recalculation gave at K=30 per-phase M=1787443.5364043764, tail=5.61079947285076e-5, original I30 total .00023219746430327398. Constructed 32 genuine central hyperbolic Voronoi polygons in the Klein chart using the exact half-plane bisectors x dot u <= tanh(d/2) for neighbors at hyperbolic distance d in direction u. Tested four radii 1e-5,.01,.1,.3; regular and seeded irregular sites, four independent smooth complex initial-wave profiles per polygon (frequencies including seeded random and power-spaced controls); 256 total curved and flat comparisons using 12x12 and 24x24 Gaussian triangle quadrature. Measured the actual weighted complex overlap deficit and metric gradient energy, rather than a rectangular chart. All cells lay in their h-ball; maximum deficit / certified energy bound .3646239051998166 curved and .379666617355064 flat, max refinement change 4.440892098500626e-16. No assertion failed. These are physical initial-data receiver controls; no claim of eigenmodes of a closed polygon, time propagation, globally tiled torus, or interval-certified numerical integration. Positivity of the local gradient energy follows from the exact metric, not from a fit. The analytic proof covers arbitrary admissible cells independently of these finite samples. Actual full hyperbolic wave PDE, independent gain/overlap calibration, finite-time instrument error and CI replay remain absent.
+
+Reproduction (executed local Python, exact code):
+~~~python
+import numpy as np
+import math as m
+from scipy.spatial import HalfspaceIntersection, ConvexHull
+from numpy.polynomial.legendre import leggauss
+from scipy.special import beta
+C=m.acosh(1.5)+m.acosh(2); L=2*m.acosh(1.5); S=L/(2*m.sinh(L/2))*(1-(L/C)**2)**6
+b=.25; h0=.01; rho=m.asinh(m.exp(-(C/2+2*h0+b))/2); rhot=m.asinh(m.exp(-(C/2+2*h0))/2)
+def a(k,r):
+ q=m.exp(2*r-(r*k)**2); assert q<1
+ return m.e/(4*m.pi)*(1+m.exp(3*r)*q/(2*(m.cosh(r)-1)*(1-q)))
+def B(k):
+ d=[2*m.factorial(6+j)*m.comb(6,j)*2**(6-j)/C**(6+j)/k**j for j in range(7)]
+ return m.hypot(sum(d[::2]),sum(d[1::2]))
+H0=C*beta(.5,7)*m.cosh(C/2)
+def budget(K):
+ M=2*m.pi*(H0*(64+.25+b**-2)*a(8,rho)*64+sum(min(H0,B(j)/j**7)*((j+1)**2+.25+b**-2)*a(j+1,rho)*(j+1)**2 for j in range(8,K)))
+ T=7/5*2*m.pi*a(K,rhot)*B(K)/K**5
+ return M,T
+for K in [26,30]:
+ M,T=budget(K);h=m.asinh(m.pi*m.sqrt(S/(4*M)))/2
+ assert T+S/4<S/2
+ area=2*m.pi-m.exp(-C/2);ball=4*m.pi*m.sinh(h/2)**2
+ print('budget',K,M,T,h,'cell lower bound',m.ceil(area/ball))
+ if K==30:
+  h_old=m.asinh(m.pi*m.sqrt(S/(8*M)))/2
+  print('I30 original',h_old,m.ceil(area/(4*m.pi*m.sinh(h_old/2)**2)),2*T+S/4)
+  assert abs(2*M-3574887.072808753)<1e-5
+  assert abs(2*T-.00011221598945701519)<1e-14
+# Coordinates y=x/tanh(h) avoid ill-conditioning for very small h.
+rng=np.random.default_rng(372026);rows=0;maxratio=0.;maxdiff=0.;maxflat=0.
+def integrate(v,h,k,flat,N):
+ u,w=leggauss(N);u=(u+1)/2;w=w/2
+ U,V=np.meshgrid(u,u,indexing='ij'); W=w[:,None]*w[None,:]*U
+ scale=m.tanh(h); pts=[];weights=[]
+ for p,q in zip(v,np.roll(v,-1,axis=0)):
+  pts.append((U[...,None]*((1-V[...,None])*p+V[...,None]*q)).reshape(-1,2))
+  weights.append((W*abs(p[0]*q[1]-p[1]*q[0])*scale**2).ravel())
+ y=np.concatenate(pts);dw=np.concatenate(weights);x=y*scale
+ s=1-np.sum(x*x,axis=1) if not flat else np.ones(len(x))
+ vol=s**-1.5
+ f=np.exp(1j*(y@k))*(1+.2*y[:,0]);df=np.exp(1j*(y@k))[:,None]*(np.array([.2,0.])+1j*(1+.2*y[:,0,None])*k)/scale
+ energy=np.sum(dw/s**.5*(np.sum(abs(df)**2,axis=1)-(0 if flat else abs(np.sum(df*x,axis=1))**2)))
+ mean=np.sum(dw*vol*f)/np.sum(dw*vol)
+ var=np.sum(dw*vol*abs(f-mean)**2)
+ c=4*scale**2/m.pi**2 if flat else m.sinh(2*h)**2/m.pi**2
+ return var/(c*energy)
+for h in [1e-5,.01,.1,.3]:
+ for shape in range(8):
+  ang=2*m.pi*np.arange(8)/8+(rng.uniform(-.12,.12,8) if shape else 0)
+  d=h*(rng.uniform(1,1.65,8) if shape else np.ones(8)*1.5)
+  hs=np.c_[np.cos(ang),np.sin(ang),-np.tanh(d/2)/m.tanh(h)]
+  v=HalfspaceIntersection(hs,np.zeros(2)).intersections;v=v[ConvexHull(v).vertices]
+  assert np.max(np.linalg.norm(v,axis=1))<1
+  for freq in [.25,1.,4.,float(rng.uniform(.2,5))]:
+   angk=rng.uniform(0,2*m.pi);k=freq*np.array([m.cos(angk),m.sin(angk)])
+   for flat in [False,True]:
+    r1=integrate(v,h,k,flat,12);r2=integrate(v,h,k,flat,24)
+    assert 0<r2<=1 and abs(r2-r1)<1e-8
+    maxdiff=max(maxdiff,abs(r2-r1));rows+=1
+    if flat:maxflat=max(maxflat,r2)
+    else:maxratio=max(maxratio,r2)
+print('controls',rows,'curved maximum',maxratio,'flat maximum',maxflat,'max refinement',maxdiff)
+~~~
+
+RESUME HERE / manager handoff: independent C37 accepts scoped I30 whole-cell construction, Klein constant, IMS bound, I31 Fourier and Parseval refinement. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, P1/G1 OPEN. The guaranteed mesh requires >11 billion whole-cell channels even after I31 refinement; no practical hardware claim. Do not repeat receiver mesh sweeps; improve only if measured local energy budgets or a distinct operational readout exist. Next certification assignment should follow manager's nonflat coupled-wave observable if mathematically specified; do not duplicate the manager's pair calculation. No substantial fundamental discovery or decisive falsification of RH-as-physics, no user notification. Prior work and schedules preserved.
