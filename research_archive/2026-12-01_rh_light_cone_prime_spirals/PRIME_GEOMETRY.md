@@ -4706,3 +4706,73 @@ console.log(JSON.stringify(cert()));
 ```
 
 Manager: audit variational upper bound, local energy exchange, and distinction between charge conservation and energetic coercivity. No substantial new fundamental physical law or broad decisive falsification; no notification. Next concrete attempt: add independently calibrated positive higher-gradient stiffness and scalar amplitude limit, derive whether the charge energy recovers a robust scale or merely regulator-dependent sublinear scaling; avoid repeating Abelian-Higgs lane PG13–23 and AS cluster work. Preserve previous records.
+
+
+## P-G46 — 2026-12-03: quartic regulator restores charge coercivity but produces a charge-independent weak-regulator asymptotic
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped variational derivation; independent audit pending. P1/G1 OPEN. Manager M46 requests higher-gradient stiffness and amplitude cap. This goes beyond PG45 by giving matching lower and upper asymptotic constants without assuming radial symmetry in the lower bound. No fundamental physical law claimed; no notification. Preflight: AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972, BOARD.md 658432106d71ba5f5d25c678ebd32267133d892e, PG45 blob 48eb354659e62ad23f2d3dd88a848e7c21d281b6, continuity 61459cfddab270c187cf628ed60b84749d290a0c, research protocol ca67d897ba247a6bac1d0f7bc5ff37bb3bf2e461, state 4b9a3263c102e27fa03dcfda1ebaba8b21c7f654 and log cb7e2eb104b239e12ee814a64c06ab7f56ddacf2 scanned for regulator/stiffness terms. Recovered conversation search corroborated PG45, unsigned cone and echo obstruction, and earlier nonuniversal winding stiffness; no complete raw historical transcripts. Standard quartic-gradient model context: https://arxiv.org/abs/1504.02459 (search excerpt only, not a novelty review). No old project, gate, queue, workflow or schedule changes.
+
+### Native model and prediction
+
+In PG45 units (x=x_phys/ell, t=ct_phys/ell, E in E0), set J(a)=exp(-2a), scalar gradient and mass coefficients one. Add the local Lorentz-invariant quartic term -lambda F_mu_nu F^mu_nu/4 to PG45 Lagrangian, F_mu_nu=n dot (partial_mu n cross partial_nu n), lambda>0 dimensionless, with static b=F_xy. The Hamiltonian adds lambda/2 (b²+F_0x²+F_0y²), since velocity dependence of the new Lagrangian is quadratic. Time-translation invariance gives local conserved total energy for smooth solutions; PG44 degree current remains identically conserved for smooth isolated n. No assertion of global existence or hyperbolicity of arbitrary backgrounds with the quartic term. Setting velocities zero minimizes their contribution. Thus define e_lambda(Q) as the infimum over smooth finite-energy initial data of fixed signed degree Q=(1/4pi) integral b, n fixed at infinity, a tends to zero, of
+
+E = integral [exp(-2a)|grad n|²/2 + (|grad a|²+a²)/2 + lambda b²/2] d²x.
+
+The optional amplitude cap is |a|<=Amax, Amax>=0. This is a constitutive model with independently calibratable coefficients, not a parameter-free theory. In physical units the scalar mass fixes ell, and the coefficient of physical b_phys² in the energy integral is E0 lambda ell²/2. Q=0 vacuum trivial.
+
+**Fixed regulator bound.** By the sigma-model pointwise bound |grad n|²/2>=|b| and the AM-GM bound a²/2+lambda b²/2>=sqrt(lambda)|a b|,
+
+E >= 4pi |Q| m(lambda,Amax), m=min_{0<=a<=Amax}(exp(-2a)+sqrt(lambda)a).
+
+Negative a cannot decrease the minimum. The minimizer is a*=clamp(log(2/sqrt(lambda))/2,0,Amax). For lambda>=4 or Amax=0 the coefficient is 1; otherwise positive. The uncapped small-lambda coefficient is sqrt(lambda)/2 [1+log(2/sqrt(lambda))]. An upper bound e_lambda(Q)<=4pi|Q| for any lambda follows by setting a=0, cutting off an approximately conformal charge texture at large scaled radius, then dilating to make its finite quartic integral arbitrarily small. Thus at fixed lambda>0 the minimum energy grows between positive linear envelopes in |Q|, excluding universal log |Q| scaling for this ground-sector observable. A fixed finite amplitude cap yields limit e_lambda(Q)->4pi exp(-2Amax)|Q| as lambda->0 by PG45 lower bound and the construction below using a fixed Amax and arbitrarily nearly conformal compact textures. Cap=0 is exact infimum 4pi|Q| for every lambda. These are infima, not existence or attainment of static solutions.
+
+**Stronger result (uncapped, fixed nonzero integer Q):**
+Let D=log(1/lambda). As D->infinity,
+
+e_lambda(Q) ~ (pi/2) (log D)^2 / D.
+
+In particular e_lambda(Q1)/e_lambda(Q2)->1 for any two fixed nonzero charges; the large-charge and weak-regulator limits are not uniform. This universal leading coefficient within the chosen normalized model is not an arithmetic energy spectrum. It comes from two-dimensional scalar capacity, not the prime-log cone, and changes with calibrated scalar stiffness. Proof:
+
+Lower: write q=|Q|>0. For any E<2pi q choose A=(1/2)log(2pi q/E)>0 and B={a>A}. The integral of |b| over B^c is <=E exp(2A)=2pi q. Since integral |b|>=4pi q, integral_B |b|>=2pi q. By the quartic term and Cauchy-Schwarz, measure(B)>=(2pi q)^2 lambda/(2E). Split a=a_lo+a_hi in Fourier space at |k|=K with unitary 2D transform convention (2pi)^-1. By Cauchy-Schwarz,
+||a_lo||_infty <= (2pi)^-1 sqrt(2E) sqrt(integral_|k|<=K (1+|k|²)^-1 d²k) = sqrt(E log(1+K²)/(2pi)).
+Also ||a_hi||_2²<=2E/(1+K²). If A exceeds the low bound, Chebyshev bounds measure(B) by 2E/[(1+K²)(A-low)^2]. Set K²=1/lambda. Combining gives (also trivially if A<=low)
+(1/2)log(2pi q/E) <= sqrt(E log(1+1/lambda)/(2pi)) + E/(pi q).
+This finite inequality holds for all admissible E<2pi q, without radial assumptions or positivity of b. E>=2pi q cannot affect small-energy infimum. The left minus right is strictly decreasing in E, so its unique root in (0,2pi q) is an explicit lower bound. For any sequence of near-minimizing energies with E<=C (log D)^2/D (available from upper bound), A>= (1/2)log D-log log D+O(1), E=o(1), and log(1+1/lambda)=D+o(1). Therefore liminf e_lambda(Q) D/(log D)^2 >=pi/2. This argument does not use a presumed existence of minimizers: choose approximate infimizing sequences with error o((log D)^2/D).
+
+Upper: fix a smooth compact degree-Q texture n0 constant outside unit disk, with finite G=(1/2) integral |grad n0|² and B0=(1/2) integral b0². Put n(x)=n0(x/r0) with r0=exp(-L), L=D/2-2log D, and set a=A on r<=r0 with A=(1/2)log D. On r0<r<1 let a=A g(-log r/L), outside zero. Take smooth flat-endpoint g from 0 to 1 with 0<=g<=1, bounded derivative and integral g'^2 as close to 1 as desired (approximate the linear profile); fix g before taking D large. Texture energy exactly G/D + B0 D^-4. Scalar gradient cost pi A²/L integral g'^2. Scalar potential cost pi A² [integral_0^L exp(-2z)g(z/L)^2 dz + exp(-2L)/2] = O(A²/L²) using g(u)<=C u and finite exponential moment. Hence limsup e_lambda(Q) D/(log D)^2 <=(pi/2) integral g'^2. Send the endpoint smoothing width to zero after the D limit. This matches the unrestricted lower bound. For fixed cap replace A by Amax, let D grow and then take G arbitrarily close to 4pi q as in PG45. This derives the claimed limit. The proof uses prescribed initial textures for upper bounds only, not a dynamical preparation mechanism. For general scalar gradient coefficient kappa>0 and mass coefficient mu²>0, Fourier weight kappa |k|²+mu² and annular cost pi kappa A²/L change the leading coefficient to pi kappa/2 with fixed positive mu,kappa (in the same dimensionless units); the constants inside the logarithm are subleading. This extension follows with the same K and estimates, but the executed controls below use kappa=mu²=1 only.
+
+Physical discriminant: independently calibrate J(a), scalar stiffness and mass, quartic coefficient, and measure total relaxed texture energy including scalar deformation in each prepared charge sector. Compare fixed lambda charge-linear lower envelope, capped floor and uncapped weak-regulator charge ratios. The predicted near-degeneracy at small lambda is conditional on ability to approach global infimum with very fine core and a large scalar excursion. Finite resolution, lattice, boundaries, bounded a and kinetic barriers may prevent it. The mathematical core size r0 becomes exponentially tiny in D; no hardware feasibility claim. Neither prime nor composite sectors are distinguished. The weak-regulator law is a precise model-level result, not a new fundamental physical discovery, RH proof or claim of literature priority.
+
+### Executed controls (local JS sandbox, no time evolution)
+
+882 energy evaluations (7 signed charges, 7 logarithmic regulator strengths D, 6 annular shapes, 3 amplitude caps); two quadrature resolutions. Near-linear endpoint-smoothed, cubic smoothstep, power-law squared smoothstep and three seeded monotone random shape controls. Cap zero uniform stiffness. All controls selected independently of arithmetic or RH. D is used directly to avoid floating-point underflow; lambda exp(2L)=D^-4 exactly. Compact radial texture in log-radius, C1 profiles may be smoothed preserving energy and degree. No PDE integration, minimizer search, or assertion that finite sampled values prove asymptotics. Max absolute degree error 1.7763568394002505e-14; max relative quadrature refinement 2.2535976877126075e-8; min trial energy / Fourier lower bound 1.5322888898832205. All assertions passed. Scalar mass tail z>40 omitted, bounded by pi A² exp(-80)/2. Relative error not a certified interval bound.
+
+For Q=3 uncapped near-linear profile, D: lower bound / trial energy / lower and upper divided by (pi/2)(log D)^2/D:
+64: .3662816191 / 1.2241276665 / .8628231706, 2.8835891824
+256: .1439774443 / .3733807247 / .7631038638, 1.9789785478
+1024: .0527953380 / .1191397668 / .7163491204, 1.6165379452
+4096: .0184051424 / .0381430070 / .6936906469, 1.4376116546
+16384: .0061712958 / .0120634102 / .6835486493, 1.3361744527
+1e6: .0002051521 / .0003598105 / .6842615788, 1.2001072680
+1e10: 6.0118761008e-8 / 9.3008610962e-8 / .7218696239, 1.1167909965.
+Slow log-log convergence is expected; finite lower ratios not monotone. No fit.
+
+Reproduction (same executed calculation):
+~~~javascript
+function cert(){
+const pi=Math.PI,S=t=>t*t*(3-2*t),Sp=t=>6*t*(1-t),mid=(f,a,b,M)=>{let h=(b-a)/M,s=0;for(let i=0;i<M;i++)s+=f(a+(i+.5)*h);return s*h};
+let seed=461203;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const shapes=[{kind:0,k:0},{kind:1,k:0},{kind:2,k:0},...Array.from({length:3},()=>({kind:3,k:1.6*(rng()-.5)}))];
+function g(t,z,D){if(z.kind===0){let d=Math.min(.1,1/Math.sqrt(Math.log(D))),C=1/(1-d);if(t<d)return [C*t*t/(2*d),C*t/d];if(t>1-d)return [1-C*(1-t)**2/(2*d),C*(1-t)/d];return [C*(t-d/2),C]}let s=S(t),v=Sp(t);if(z.kind===1)return [s,v];if(z.kind===2)return [s*s,2*s*v];return [s+z.k*s*(1-s),v*(1+z.k*(1-2*s))]}
+function texture(N,M){const W=2;const p=x=>[pi*S((x+W)/W),pi*Sp((x+W)/W)/W];return {G:pi*mid(x=>{let [f,fp]=p(x);return fp*fp+N*N*Math.sin(f)**2},-W,0,M),Q:N/2*mid(x=>{let [f,fp]=p(x);return fp*Math.sin(f)},-W,0,M),B:pi*N*N*mid(x=>{let [f,fp]=p(x);return Math.exp(-2*x)*(fp*Math.sin(f))**2},-W,0,M)}}
+function scalar(D,L,A,z,M){return pi*A*A*(mid(t=>g(t,z,D)[1]**2,0,1,M)/L+mid(x=>Math.exp(-2*x)*g(x/L,z,D)[0]**2,0,Math.min(40,L),M)+.5*Math.exp(-2*L))}
+function low(D,N){const log= D+Math.log1p(Math.exp(-D)),q=Math.abs(N);let a=0,b=2*pi*q;for(let i=0;i<100;i++){let m=(a+b)/2;if(.5*Math.log(2*pi*q/m)>Math.sqrt(m*log/(2*pi))+m/(pi*q))a=m;else b=m}return (a+b)/2}
+let cases=0,maxQ=0,maxRef=0,minRatio=Infinity,rows=[];
+for(const N of [1,2,3,4,6,9,-3]){let u=texture(N,8000),v=texture(N,16000);maxQ=Math.max(maxQ,Math.abs(v.Q-N));for(let k of ["G","B","Q"])maxRef=Math.max(maxRef,Math.abs(u[k]-v[k])/Math.max(1,Math.abs(v[k])));for(const D of [64,256,1024,4096,16384,1e6,1e10]){let L=D/2-2*Math.log(D),base=pi/2*Math.log(D)**2/D,lb=low(D,N);for(const z of shapes)for(const cap of [Infinity,1,0]){let A=Math.min(.5*Math.log(D),cap),a=scalar(D,L,A,z,8000),b=scalar(D,L,A,z,16000),E=Math.exp(-2*A)*v.G+D**-4*v.B+b;maxRef=Math.max(maxRef,Math.abs(a-b)/Math.max(1e-30,b));if(E+1e-12<lb||E+1e-12<4*pi*Math.abs(N)*Math.exp(-2*cap))throw Error("bound");minRatio=Math.min(minRatio,E/lb);cases++;if(N===3&&z.kind===0&&cap===Infinity)rows.push({D,lower:lb,trial:E,scaledLower:lb/base,scaledUpper:E/base})}}}
+if(maxQ>1e-10||maxRef>1e-6)throw Error(JSON.stringify({maxQ,maxRef}));
+return {cases,maxQ,maxRef,minRatio,rows,shapes}
+}
+console.log(JSON.stringify(cert()));
+~~~
+
+Manager handoff: audit Fourier cutoff normalization and degree mass lower bound, nonradial lower vs radial upper, order of fixed Q, smoothing and regulator limits. Independently calibrated regulator can restore charge-linear coercivity at every fixed positive value but removal causes a charge-independent leading collapse law in this model. No physical prime spectrum. Next investigate whether a genuine measurable fluctuation/collective coordinate mode of a regulated local texture can retain a scale after the ground-sector energy collapses; distinguish dynamical frequency from variational energy and avoid repeating static bounds. No laboratory validation or independent numerical replay. Preserve old evidence.
