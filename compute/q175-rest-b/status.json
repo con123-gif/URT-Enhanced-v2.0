@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 13352.23,
+  "tail": "[0] Q168 (runs Q167, Q166, Q165) and Q173 (runs Q169..Q165) executed unmodified; all assertions passed (182 s)\n    ... {'boxes': 1000000, 'outside': 81133, 'ival': 284268, 'taylor': 134594, 'local': 0} 442 s, stack 9\n    ... {'boxes': 2000000, 'outside': 107752, 'ival': 397011, 'taylor': 495229, 'local': 0} 1075 s, stack 15\n    ... {'boxes': 3000000, 'outside': 156001, 'ival': 589398, 'taylor': 754593, 'local': 0} 1617 s, stack 15\n    ... {'boxes': 4000000, 'outside': 221218, 'ival': 851142, 'taylor': 927636, 'local': 0} 2093 s, stack 7\n    ... {'boxes': 5000000, 'outside': 289967, 'ival': 1122552, 'taylor': 1087473, 'local': 0} 2554 s, stack 15\n    ... {'boxes': 6000000, 'outside': 350648, 'ival': 1370186, 'taylor': 1279159, 'local': 0} 3047 s, stack 13\n    ... {'boxes': 7000000, 'outside': 393751, 'ival': 1528979, 'taylor': 1577262, 'local': 0} 3628 s, stack 15\n    ... {'boxes': 8000000, 'outside': 430591, 'ival': 1688541, 'taylor': 1880859, 'local': 0} 4210 s, stack 17\n    ... {'boxes': 9000000, 'outside': 458243, 'ival': 1795073, 'taylor': 2246676, 'local': 0} 4843 s, stack 15\n    ... {'boxes': 10000000, 'outside': 467148, 'ival': 1829220, 'taylor': 2703623, 'local': 0} 5539 s, stack 17\n    ... {'boxes': 11000000, 'outside': 485116, 'ival': 1905464, 'taylor': 3109414, 'local': 0} 6200 s, stack 11\n    ... {'boxes': 12000000, 'outside': 488974, 'ival': 1926455, 'taylor': 3581102, 'local': 3458} 6908 s, stack 21\n    ... {'boxes': 13000000, 'outside': 488974, 'ival': 1926455, 'taylor': 4074988, 'local': 9571} 7636 s, stack 23\n    ... {'boxes': 14000000, 'outside': 488979, 'ival': 1926603, 'taylor': 4574834, 'local': 9571} 8364 s, stack 25\n    ... {'boxes': 15000000, 'outside': 488979, 'ival': 1926603, 'taylor': 5073408, 'local': 10994} 9090 s, stack 31\n    ... {'boxes': 16000000, 'outside': 488989, 'ival': 1926763, 'taylor': 5571986, 'local': 12253} 9820 s, stack 17\n    ... {'boxes': 17000000, 'outside': 488989, 'ival': 1926763, 'taylor': 6070584, 'local': 13650} 10549 s, stack 27\n    ... {'boxes': 18000000, 'outside': 488989, 'ival': 1926763, 'taylor': 6569750, 'local': 14483} 11277 s, stack 29\n    ... {'boxes': 19000000, 'outside': 489029, 'ival': 1927356, 'taylor': 7068833, 'local': 14772} 12004 s, stack 19\n    ... {'boxes': 20000000, 'outside': 489171, 'ival': 1928896, 'taylor': 7567151, 'local': 14772} 12730 s, stack 19\n[3] THEOREM (beta = -9/10, every orbit-invariant start w != pi_beta with 1/8 <= w_barrier <= 1): Dt(Tw) < Dt(w). Boxes {'boxes': 20763923, 'outside': 519793, 'ival': 2056741, 'taylor': 7790656, 'local': 14772} in 13170 s\n[3] Jobs [1/256, 1/8] and [1/8, 1] both passing, with the gating check [1] (0 <= w_barrier <= 1/256), give: at beta = -9/10 the P/8 KL law Dt(Tw) < Dt(w) on every orbit-invariant start w != pi_beta (Q171)\nALL CHECKS PASSED: Q175 rest (13352 s)\n",
+  "id": "q175-rest-b",
+  "question": "Q175/Q171: declared P/8 level-resolved readout, orbit-invariant starts, beta = -9/10: do the Q174 taylor/ival box tests in the 4-D Q172 chart, with the Q173 [3] local cube (max|w/pi - 1| <= 3/100), certify Dt(Tw) < Dt(w) for every start w != pi_beta with 1/8 <= w_barrier <= 1? Exit 0 = THEOREM on that region; non-zero = the stall point is printed.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q175_p8_beta_minus_09_strip/Q175_P8_STRIP.py --rest 1/8 1",
+  "utc": "2026-12-03T04:44:13Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "26bc87aec485de0b11c76ffa89333b3e468b6669",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47007956358",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
