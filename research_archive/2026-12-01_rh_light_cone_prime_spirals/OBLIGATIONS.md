@@ -3840,3 +3840,49 @@ print('nonlinear fine cases,errors',nnon,errmax,'selected',results)
 ~~~
 
 Experimental discriminator: calibrate canonical quadratures and linear exchange rate from a weak single-oscillator excitation, prepare independent Gaussian ensembles, measure full joint covariance and the marginal areas through a complete swap. For the nonlinear control independently measure frequency versus action to obtain kap, prepare elliptical and circular ensembles of equal mean action, record covariance and higher moments, then implement a calibrated inverse map (not assumed automatically feasible). True entropy conservation needs full density or known Hamiltonian transport, not covariance alone. Real nonlinear oscillators need not realize the exact radial Hamiltonian; dissipative effects, non-Gaussian preparation, finite samples and imperfect reversal can spoil comparison. All parameters, geometry and controls investigator-selected, no physical identification or arithmetic inputs. P1/G1 OPEN. Manager handoff: audit Gaussian moment branch, dimensionless normalization, mutual information and distinction of fine-grained versus rms volume. Retire covariance-log volume as a sufficient arithmetic mechanism. Next investigate independently quantized composition observable only if it is not already covered by AS or other lanes; distinguish discrete Hilbert-space dimension from actual conserved dynamical spectrum. Previous records, gates, protected workflows and schedules unchanged.
+
+
+## P-I52 — 2026-12-03 — equal multiplicative quantum dimension, unequal conserved spin-exchange response
+
+Preflight: root AGENTS 8db0201d; state 88bfe9fe, log b8574ef0, protocol ca67d897, continuity 61459cfd sampled; BOARD 591ef679 through M52, MANUSCRIPT 1efc18e1, OBLIGATIONS 0f7103c9 through I51; AS16 in ARITHMETIC_SPECTRUM e3034a7c, I36 fixed-sector note. Separate Cathedral CI 03afda8c PASS run 47214017795 at 22:46:25Z, unrelated. Recovered dated conversation excerpts Nov30 17:45–18:23 and Dec1 06:14–07:00, 14:19–14:48; full transcripts unavailable. Prior PG33 multiplicative counting vs additive energy, PG34 polynomial occupation protection, PG35 gcd gauge sectors, AS16 exchange/coincidence, AS37 magnetic collective dipole, C23 spin confinement and I51 continuous covariance invariants constrain this test. This is NOT a new discovery that dimension factorizes or that spin exchange has an angular momentum spectrum. It is a direct same-dimension dynamical comparison with a local normalized receiver, distinct from counting or bare occupation exchange. No claim of literature priority.
+
+Model: two fixed irreducible spins s1=(d-1)/2, s2=(e-1)/2, dimensionless angular momentum operators with [Sx,Sy]=i Sz, exchange H_phys=J0 g S1 dot S2, dimensionless t=J0 t_phys/hbar. J0 independently calibrated energy, g>0 investigator-selected. No drive during evolution. Energy, total spin vector and each Casimir conserved; total Hilbert dimension D=de fixed, log D=log d+log e. Dimension is a kinematic label, not itself a measured dynamical conserved charge. State at infinite temperature I/D, local observable Q=S1z; normalized symmetrized autocorrelation C(t)=Tr[Q(t)Q]/Tr[Q²] (real at infinite temperature), C(0)=1. Could measure via a weak initial local polarization proportional to Q and subsequent free evolution, or correlation spectroscopy, not by assuming log dimension is a clock.
+
+Exact derivation: a=s1(s1+1), b=s2(s2+1), total F ranges |s1-s2| to s1+s2 in unit steps, with each F irrep once. E_F=g[F(F+1)-a-b]/2. Q is the zero component of a vector operator under total rotations, so only F'=F,F±1 are allowed (tensor product with spin 1); therefore nonzero receiver lines are confined to gF for the allowed F above the lowest F. No logarithmic ladder. Define w as normalized nonnegative trace weights over transitions. C(t)=sum w cos(deltaE t). The exact second moment -C''(0)=Tr([H,Q]†[H,Q])/Tr Q²=2g² b/3: [H,Q]=i g(S1x S2y-S1y S2x), trace orthogonality Tr(Si Sj)/d=a delta_ij/3 and similarly for B. This is a direct physical curvature measurement, with physical second derivative multiplied by (J0/hbar)^2. No sensitivity to arbitrary energy zero. For g>0 the time-average plateau keeps only equal-F blocks. On F>0, P_F S1 P_F=c_F F_vector by rotational covariance and unique vector component in End(V_F), c_F=[F(F+1)+a-b]/[2F(F+1)], obtained by dotting with total spin. F=0 gives zero. Therefore Cbar=sum_{F>0}(2F+1)[F(F+1)+a-b]^2/[12 F(F+1) D(a/3)]. This is a dimensionless all-time spectral weight, not a thermalization claim or decay rate. At g=0 the time average is 1; this limit is singular if infinite time taken first.
+
+Same D=12, equal J0,g=1: 2x6 has plateau 19/54=0.3518518519 and one nonzero line at 3 with weight 35/54; second moment 35/6. 3x4 has plateau 19/45=0.4222222222 and lines 1.5 and 2.5 with weights 5/18 and 3/10; second moment 5/2. Equal D=16: 2x8 plateau .34375 and line 4; 4x4 plateau .5 and lines 1,2,3. Equal D=18: 2x9 plateau .3415637860 and line 4.5; 3x6 plateau .3714285714 and lines 2.5,3.5. This excludes dimension alone even for the dimensionless plateau and line count at a common calibration; rescaling time cannot fix these. All models are unitary; no energy loss is inferred from time averaging. Quantized spin sizes are chosen as independent control preparations, not generated from arithmetic or an emergent physical law. This is a narrow test of dimension-as-generator, not exclusion of all quantum geometry or RH-as-physics.
+
+Executed local NumPy exact finite Hamiltonian diagonalization: 42 cases (7 dimension pairs x 6 coupling controls, including golden, inverse-square-root power, and seeded random g). 2142 time-domain trace versus grouped-frequency comparisons; all assertions passed. Max errors [eigenvalues 3.55271368e-15, total weight 6.66133815e-16, second moment 1.42108547e-14, plateau 2.22044605e-16, forbidden transition weight 6.50474162e-32]. Direct time-domain and grouped-frequency computations share eigensystem; not an independent solver. Reproduction code below (the executed version had an unused itertools import and explanatory comment). No laboratory measurements or independent CI replay.
+
+~~~python
+import numpy as np
+from numpy.linalg import eigh
+rng=np.random.default_rng(521203)
+phi=(1+np.sqrt(5))/2
+
+def spin(d):
+ s=(d-1)/2;m=np.arange(-s,s+1);p=np.zeros((d,d),complex)
+ for k in range(d-1):p[k+1,k]=np.sqrt(s*(s+1)-m[k]*(m[k]+1))
+ return [(p+p.T)/2,(p-p.T)/(2j),np.diag(m)]
+rows=[];mx=np.zeros(5);count=0
+for d,e in [(2,6),(3,4),(2,8),(4,4),(2,9),(3,6),(3,3)]:
+ A=[np.kron(q,np.eye(e)) for q in spin(d)];B=[np.kron(np.eye(d),q) for q in spin(e)];D=d*e
+ a=(d*d-1)/4;b=(e*e-1)/4;Q=A[2];C0=a/3
+ F=np.arange(abs(d-e)/2,(d+e-2)/2+0.1,1.)
+ plateau=sum((2*f+1)*(f*(f+1)+a-b)**2/(12*f*(f+1)) for f in F if f>0)/(D*C0)
+ for g in [1.,phi,2.**-.5,*rng.uniform(.4,1.8,3)]:
+  H=g*sum(x@y for x,y in zip(A,B));E,U=eigh(H);R=U.conj().T@Q@U;W=abs(R)**2/(D*C0);delta=E[:,None]-E[None,:]
+  levels=np.repeat(g*(F*(F+1)-a-b)/2,np.rint(2*F+1).astype(int));valid=np.r_[0,g*F[1:]]
+  err=[np.max(abs(E-levels)),abs(W.sum()-1),abs(np.sum(W*delta**2)-g*g*2*b/3),abs(W[abs(delta)<1e-9].sum()-plateau),np.sum(W[np.min(abs(abs(delta)[:,:,None]-valid),axis=2)>1e-8])]
+  mx=np.maximum(mx,err);assert max(err)<1e-9
+  ww=np.array([W[abs(abs(delta)-v)<1e-8].sum() for v in valid])
+  for t in np.linspace(0,8,51):
+   V=(U*np.exp(-1j*E*t))@U.conj().T
+   c=np.trace(V.conj().T@Q@V@Q).real/(D*C0)
+   assert abs(c-ww@np.cos(valid*t))<1e-10;count+=1
+  if g==1:rows.append((d,e,plateau,valid.tolist(),ww.tolist(),float(np.sum(W*delta**2))))
+print('cases',7*6,'time comparisons',count,'max errors',mx)
+for r in rows:print(r)
+~~~
+
+Physical falsification test: independently calibrate each spin Casimir and exchange constant from spectroscopy, prepare a weak local polarization at high temperature with otherwise maximally mixed pair, measure normalized return and its long-time average over many exchange periods. Equal total dimension and calibrated J0 g do not give identical trace, line count or plateau. Finite temperature, anisotropic exchange, extra levels, decoherence and imperfect local addressing invalidate the ideal formula, so test these independently. Retire bare integer Hilbert dimension as sufficient arithmetic generator in this class. P1/G1 OPEN. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model identities only, manager independent I52 audit requested. Next investigate dynamical selection of an intrinsic composition label only if distinct from PG33–35, I35–36 and AS binding work; do not repeat spin-size sweeps. Previous research, protected workflows, gates and schedules unchanged.
