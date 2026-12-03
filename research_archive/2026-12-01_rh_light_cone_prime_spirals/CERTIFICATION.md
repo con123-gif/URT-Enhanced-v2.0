@@ -6686,3 +6686,64 @@ print('array cases',cases,'max vertex error',maxvertex,'max response error',maxn
 ~~~
 
 RESUME HERE / manager handoff: independently accept PG32 scoped vertex, detuning and tangent response; C39 finite-detuning correction CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, extension awaiting independent audit. P1/G1 OPEN. No more product-array sweeps; next distinct native physical prediction per board. No fundamental discovery, no user notification. Prior evidence, schedules, other lane files and protected workflows unchanged.
+
+
+## C40 — 2026-12-03 04 UTC — finite-strength complete-energy phase receiver
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD M33 096a9973 (explicit exact-certification assignment), CERTIFICATION e585c3d9 C39, PG33 and P-I34 latest tails. Searched certification for stochastic trace/shot noise/complete port overlap. Separate auxiliary files, older chats, Cathedral-only state and CI not exhaustively recovered. No product-array sweep. Hypothesis: a closed conservative pump/probe can measure the C39 squeezing observable at finite positive interaction strength using complete energy readout rather than a full matrix detector, with certified finite-strength and measurement error.
+
+Use dimensionless time tau=omega_ref t, energy unit M Q² omega_ref², with unit reference pump mass in normalized coordinates, local interaction Hamiltonian H=(p0²+q0²)/2+(p^T p+q^T diag(r²)q)/2+g q0² q^T K q/2, g>=0, K symmetric positive semidefinite. All coordinates are dynamical; full Hamiltonian conserved, no externally maintained pump. The zero-probe trajectory q0=A cos(tau) is exact, and its first probe variation has q''+(diag(r²)+eps cos²(tau)K)q=0, eps=g A². Pump backreaction enters at quadratic probe amplitude. Native K=3 diag(r²); power and random positive matrices are controls (random matrix not a claimed local material). Energy coordinates x=(diag(r)q,p) have bare probe energy ||x||²/2, and free motion is orthogonal rotation. At T=2pi let S_eps be the full tangent propagator, G_eps=(S_eps^T S_eps-I)/(2eps). H1=lim G_eps is the symmetric first-order Duhamel matrix. This is a complete bare probe energy receiver, not a claim of exact bare probe energy conservation during interaction; total energy includes pump and coupling. Actual finite-probe-amplitude backreaction has not been simulated.
+
+Independently re-derived C39 normalization: H1 diagonal 2x2 block is traceless with coefficient length (3r/2)|integral_0^T cos²(t) exp(2irt) dt|. Integrating the three exponentials gives F(r)=[sinc(2pi(r-1))*2(2r²-1)/(r+1)]², continuous at r=1, normalized by c=3pi/4. On [1,1.1], the log slope bound 8 follows from the C39 sign separation of sinc and rational factor derivatives. Thus accept C39 within calibrated nonzero-response band; offdiagonal response remains distinct from the selected diagonal-block count.
+
+New exact error bound: in the free interaction frame, perturbation generator has integrated operator norm at most L=pi||K diag(1/r)||_2. Time-ordered Dyson coefficients are bounded by L^n/n!; metric coefficients of S_eps^T S_eps bounded by (2L)^n/n!. The positive-strength extrapolate U=2G_(eps/2)-G_eps cancels the linear-in-eps error, with
+    ||U-H1|| <= B = (2 eps L)^3 exp(2 eps L)/(12 eps).
+Proof: nth metric coefficient multiplier after extrapolation is (2^(2-n)-1) eps^(n-1)/2, n>=3, absolute factor <=1. Sum exponential tail using n! >= 6 (n-3)!. Both strengths positive, obtainable by reducing pump amplitude by sqrt(2), not by an unstable negative stiffness. No asymptotic assumption in this bound for tangent evolution.
+
+Complete-port receiver: at each strength excite one mode in four unit-energy-coordinate directions e_q,e_p,(e_q+e_p)/sqrt(2),(e_q-e_p)/sqrt(2), measuring total final squared energy-coordinate norm, including all outgoing probe modes. Difference of the first two G quadratic readings divided by two yields a=(G_qq-G_pp)/2; second pair yields b=G_qp. No full output matrix tomography or off-diagonal mode inversion is required. 8d scalar energy readings for two strengths, excluding calibration, repeats and zero-probe subtraction. Missing output ports invalidate the finite-strength metric estimate; an entirely inaccessible uncoupled channel also cannot be inferred from other ports. The diagonal block's traceless projection has norm sqrt(a²+b²) <= full symmetric block operator norm, since its eigenvalues are plus/minus half the eigenvalue spread. With per-reading absolute error eta in normalized final squared norm, each extrapolated coefficient incurs <=5eta/(2eps) error (initial unit norm known; deterministic worst case). Thus for calibrated r, define W_b=(B+5sqrt(2)eta/(2eps))/(c sqrt(F(r_b))). If true count observable is Q=sum_b (a_b²+b_b²)/(c² F(r_b)), then |Qhat-Q| <= 2 sqrt(Q)||W||+||W||² by triangle/Cauchy. In the native model Q=d and strict <1/2 suffices to round. This is a sufficient receiver budget, not optimal information lower bound; frequency calibration, pump-strength error, gain, leakage, finite probe and all other errors must be separately accounted. At d=7, r=linspace(1,1.1,7), native L=3pi*1.1, ideal remaining absolute normalized squared-norm reading error must be strictly below 6.96997e-6 at eps=.01, 7.36099e-5 at .003, 2.63345e-5 at .001. Hence smaller drive is not automatically better when detector error is fixed.
+
+Executed local /tmp/c40.py, OPENBLAS_NUM_THREADS=1, exit 0; 108 full tangent propagator integrations over 3 sizes, 2 ratio profiles, 3 stiffness controls, 3 positive strength pairs; one additional tighter-tolerance pair. Independent composite Simpson Duhamel reference. Native d=7 linear ratios: at eps=.01 raw 7.0592915762, extrapolated 7.0086261607, certified ideal count error <=.4866529275; at .003 raw 7.0177455270, extrapolated 7.0007782942, bound .0372946253; at .001 raw 7.0059122061, extrapolated 7.0000865322, bound .0039708021. At .003 power control target 10.0486123457, extrapolated 10.0515343926; random PSD control target 7.0946848746, extrapolated 7.0966926328, again showing accidental integer proximity. Maximum symplectic form discrepancy 3.33489e-11, max extrapolated metric error .07139196, max error/bound .03633241, stricter replay max entry change 7.12142e-9. All assertions succeeded. Measurement phase protocol and bounded noise are analytical predictions, not actual detector runs. Symplectic check is not a numerical full nonlinear energy conservation check; exact Hamiltonian conservation is analytical only. No interval certification, hardware or CI run. Parameters selected for calibration not fit to arithmetic.
+
+Executed reproduction (same logic, print shortened):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, simpson
+from math import pi
+rng=np.random.default_rng(401203); T=2*pi;c=3*pi/4
+def F(r): return (np.sinc(2*(r-1))*2*(2*r*r-1)/(r+1))**2
+def stats(G,r):
+ d=len(r);a=(np.diag(G)[:d]-np.diag(G)[d:])/2;b=np.diag(G[:d,d:])
+ return np.sum((a*a+b*b)/(c*c*F(r))),np.stack([a,b],axis=1)
+def run(r,K,eps,tol):
+ d=len(r);D=np.diag(r);Z=np.zeros_like(D);A=np.block([[Z,D],[-D,Z]]);B=np.block([[Z,Z],[-K/r[None,:],Z]])
+ def rhs(t,y):return ((A+eps*np.cos(t)**2*B)@y.reshape(2*d,2*d)).ravel()
+ sol=solve_ivp(rhs,(0,T),np.eye(2*d).ravel(),rtol=tol,atol=tol*.02,method='DOP853');assert sol.success
+ S=sol.y[:,-1].reshape(2*d,2*d);G=(S.T@S-np.eye(2*d))/(2*eps)
+ J=np.block([[Z,np.diag(1/r)],[-np.diag(1/r),Z]])
+ return G,np.max(abs(S.T@J@S-J))
+def reference(r,K):
+ t=np.linspace(0,T,4097);C=np.cos(t[:,None]*r);S=np.sin(t[:,None]*r);B=K/r[None,:];w=np.cos(t)[:,None,None]**2
+ p=[sg*B*simpson(w*u[:,:,None]*v[:,None,:],x=t,axis=0) for u,v,sg in [(S,C,1),(S,S,1),(C,C,-1),(C,S,-1)]]
+ M=np.block([[p[0],p[1]],[p[2],p[3]]]);return (M+M.T)/2
+maxsym=maxerr=maxratio=maxref=0.;runs=0
+for d in (3,7,12):
+ for grid in ('linear','random'):
+  r=np.linspace(1,1.1,d) if grid=='linear' else rng.uniform(1,1.1,d)
+  R=np.diag(r);X=rng.normal(size=(d,d))/np.sqrt(d)
+  for kind,K in [('native',3*R@R),('power',3*R@np.diag(np.linspace(.6,1.4,d)**2)@R),('random',3*R@(.4*np.eye(d)+.6*X.T@X)@R)]:
+   H=reference(r,K);target,coeff=stats(H,r);L=pi*np.linalg.norm(K/r[None,:],2)
+   if kind=='native':assert abs(target-d)<1e-9
+   for eps in (.01,.003,.001):
+    G,sym=run(r,K,eps,2e-11);G2,sym2=run(r,K,eps/2,2e-11);U=2*G2-G
+    e=np.linalg.norm(U-H,2);x=2*eps*L;bound=x**3*np.exp(x)/(12*eps);assert e<bound+1e-7
+    q,co=stats(U,r);raw,_=stats(G,r)
+    dc=np.linalg.norm(co-coeff,axis=1);assert np.max(dc)<=bound+1e-7
+    W=bound/(c*np.sqrt(F(r)));bcount=2*np.sqrt(target)*np.linalg.norm(W)+np.dot(W,W);assert abs(q-target)<=bcount+1e-7
+    maxratio=max(maxratio,e/bound);maxerr=max(maxerr,e);maxsym=max(maxsym,sym,sym2);runs+=2
+    if d==7 and grid=='linear':print(kind,eps,target,raw,q,e,bound,bcount)
+    if d==7 and grid=='random' and kind=='random' and eps==.001:
+     h1,_=run(r,K,eps,2e-13);h2,_=run(r,K,eps/2,2e-13);ref=np.max(abs(U-(2*h2-h1)));maxref=max(maxref,ref);assert ref<1e-6
+print(runs,maxsym,maxerr,maxratio,maxref)
+~~~
+
+Manager handoff: C39 independently accepted in scoped derivative model; C40 positive-strength extrapolation, complete-energy phase readout and error budget CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, new extension awaiting independent audit. No arithmetic-specific dynamics, no evidence of fundamental physical RH law. P1/G1 OPEN. Do not repeat product or generic probe scans; no notification warranted. Await next distinct physical certification assignment, with previous evidence, other lane files, schedules and workflows unchanged.
