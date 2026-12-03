@@ -7764,3 +7764,462 @@ console.log(JSON.stringify(certificate(),null,2));
 ```
 
 Manager handoff: M44 analytically accepted and one nonmarginal transverse rate independently replayed; exact checkerboard dephasing makes the neutral-mode limitation experimentally explicit. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact invariant and shear; numerical receipt only for finite trajectories. No arithmetic-specific law or decisive broad falsification; no user notification warranted. P1/G1 OPEN. RESUME HERE: M44 audit paid; do not repeat compacton sweeps. Await next manager local-constraint/defect assignment and check whether discrete selection is dynamically generated rather than prepared. Preserve earlier results and existing schedules.
+
+
+## C52 — 2026-12-03 — independent M45 first-crossing audit and smooth-defect spectral discriminator
+
+Physical hypothesis: discrete defect creation might be encoded in native frequencies without putting arithmetic into the model. Independently audit M45 and test smoothly bistable control with exactly matched all-plus linear stiffness. Read root AGENTS, state/log/protocol/continuity, latest M45 BOARD (a088d721), C51 CERTIFICATION and OBLIGATIONS; historical auxiliary archives and conversations not exhaustively recovered. No priority claim; investigator selected ring size, couplings and weak-link control scales, no prime/zeta input.
+
+M45 audit: for H=I+L on connected positive spring graph, a negative minimum of Hx=e_j is impossible (Hx at minimum <= x<0), zero minimum propagates to all vertices, and any positive maximum away from j is impossible (Hx>=x>0). Thus G column strictly positive and strict maximum at j. H1=1 gives G1=1. Constrained minimization of (q-1)^T H(q-1)/2 at q_j=0 yields q*=1-G[:,j]/G_jj and energy B_j=1/(2G_jj), other coordinates positive. Equilibria q=Gs strict whenever G_ii>1/2 by row sum. Cusp force switches by -2 e_j, hence displacement relative to no-switch continuation has Taylor terms -2(-1)^m H^m e_j t^(2m+2)/(2m+2)!, velocity its derivative. Off-diagonal H=-w, leading term at distance d negative regardless of d. No strict cone, no permanent capture or momentum conservation with fixed substrate. Smooth onsite potential along trial segment has ratio to cusp (1+q)^2/4 <=1, strict at flipped site, proving strict upper bound on first-sector boundary minimum, not exact smooth trajectory threshold. M45 accepted within scope.
+
+Extension: smooth substrate force -q_i(q_i²-1)/2-Lq_i. At zero links each sign pattern s is strict stable equilibrium with Hessian I. For w_i=eps a_i, implicit function theorem yields unique local equilibrium q=s-eps L_a s+O(eps²), positive Hessian for sufficiently small eps at fixed finite N. At equilibrium divide by q_i (nonzero), giving q_i²-1=-2(Lq)_i/q_i. Exact difference in sum of squared normal frequencies relative to all-plus equilibrium:
+
+Delta tr K = (3/2)sum_i(q_i²-1) = 3 sum_edges w_i (q_i-q_j)²/(q_i q_j).
+
+Weak coupling gives -12 eps sum_{sign-changing edges} a_i + O(eps²). Thus rounded constitutive law generally makes weighted defect count visible in second spectral moment despite invisible cusp control. Same-sign terms positive, opposite-sign negative; no global monotonicity claim. Uniform weak springs count domain walls at leading order, not primes. Measure by preparing sign equilibria, independently calibrating matched all-plus stiffness, applying equal small local velocity impulses of both signs at each site, measuring same-site velocity early curvature and summing over sites (trace); equivalently sum squared normal mode frequencies. Physical difference multiplied by 1/t0². Finite-time Richardson correction is a numerical aid, not exact nonlinear identity. No autonomous preparation or spontaneous selection. This tests robustness of M45 invisibility, not contradiction. Exact uniform alternating pattern has q_i²=1-8w, hence zero higher-order remainder; initial numerical assertion of strict geometric remainder decrease failed on roundoff-sized remainders. Revised test retains relative bound for appreciable errors and adds 1e-10 absolute floor; all final assertions executed.
+
+Independent fixed-step RK4 and event bisection within old sector, then post-event actual/counterfactual evolution; 18 launches (12 above-threshold crossings), two resolutions; 36 smooth equilibrium cases, uniform, spatial power law and seeded random link/initial sign controls; local velocity impulse at every site at two times and both kick signs (1728 short trajectories). Gaussian elimination independent of manager spectral solver. No CI, interval enclosure or laboratory validation. Raw receipt:
+
+```json
+{
+  "cross": [
+    {
+      "a": {
+        "B": 0.6708203931251328,
+        "smooth": 0.29281842545534775,
+        "times": [
+          0.0026673897031682828,
+          0.0006221258275750188
+        ],
+        "energy": 4.440892098500626e-16,
+        "signal": 1.030218117089836e-15
+      },
+      "b": {
+        "B": 0.6708203931251328,
+        "smooth": 0.29281842545534775,
+        "times": [
+          0.0026673897031680555,
+          0.0006221258275752461
+        ],
+        "energy": 3.3306690738754696e-16,
+        "signal": 1.6023952965398496e-15
+      }
+    },
+    {
+      "a": {
+        "B": 0.6247870218055139,
+        "smooth": 0.24849213345131135,
+        "times": [
+          0.0027361965383429377,
+          0.0006387242394334861
+        ],
+        "energy": 5.551115123125783e-16,
+        "signal": 1.1124255154520136e-15
+      },
+      "b": {
+        "B": 0.6247870218055139,
+        "smooth": 0.24849213345131135,
+        "times": [
+          0.0027361965383427105,
+          0.0006387242394332588
+        ],
+        "energy": 5.551115123125783e-16,
+        "signal": 3.1146991651621796e-15
+      }
+    },
+    {
+      "a": {
+        "B": 0.68268019213566,
+        "smooth": 0.30375195388490445,
+        "times": [
+          0.002654633890872447,
+          0.0006189377169525871
+        ],
+        "energy": 3.3306690738754696e-16,
+        "signal": 1.2606863763166683e-15
+      },
+      "b": {
+        "B": 0.68268019213566,
+        "smooth": 0.30375195388490445,
+        "times": [
+          0.0026546338908722193,
+          0.0006189377169528144
+        ],
+        "energy": 2.220446049250313e-16,
+        "signal": 1.888451193942699e-15
+      }
+    }
+  ],
+  "rows": [
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0,
+        "tr": 0,
+        "pred": 0,
+        "read": -1.3374913028959174e-9,
+        "err": 1.3374913028959174e-9,
+        "asym": 0
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0,
+        "tr": 0,
+        "pred": 0,
+        "read": -1.2167458152134714e-9,
+        "err": 1.2167458152134714e-9,
+        "asym": 0
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0,
+        "tr": 0,
+        "pred": 0,
+        "read": -1.3151346678341724e-9,
+        "err": 1.3151346678341724e-9,
+        "asym": 0
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0.008,
+        "tr": -0.09599692778349089,
+        "pred": -0.096,
+        "read": -0.09599692912147499,
+        "err": 1.3379840985150437e-9,
+        "asym": 0.000003072216509109049
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0.004,
+        "tr": -0.04799961599316138,
+        "pred": -0.048,
+        "read": -0.04799961731262611,
+        "err": 1.319464724980346e-9,
+        "asym": 3.840068386190554e-7
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0.002,
+        "tr": -0.02399995199978555,
+        "pred": -0.024,
+        "read": -0.023999953313111888,
+        "err": 1.313326336571663e-9,
+        "asym": 4.8000214449006595e-8
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0.048000000000000015,
+        "tr": -0.5760000000000005,
+        "pred": -0.5760000000000002,
+        "read": -0.576000001267456,
+        "err": 1.2674554739078303e-9,
+        "asym": 3.3306690738754696e-16
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0.024000000000000007,
+        "tr": -0.28799999999998827,
+        "pred": -0.2880000000000001,
+        "read": -0.28800000127387726,
+        "err": 1.2738889942909282e-9,
+        "asym": 1.1823875212257917e-14
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0.012000000000000004,
+        "tr": -0.14400000000000013,
+        "pred": -0.14400000000000004,
+        "read": -0.1440000012237975,
+        "err": 1.2237973689988024e-9,
+        "asym": 8.326672684688674e-17
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0.032,
+        "tr": -0.3840017675420429,
+        "pred": -0.384,
+        "read": -0.38400176878454556,
+        "err": 1.2425026563178676e-9,
+        "asym": 0.0000017675420428964195
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0.016,
+        "tr": -0.19200020614004454,
+        "pred": -0.192,
+        "read": -0.19200020741732735,
+        "err": 1.2772828072993292e-9,
+        "asym": 2.0614004453411994e-7
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0.008,
+        "tr": -0.09600002487376114,
+        "pred": -0.096,
+        "read": -0.09600002614488783,
+        "err": 1.2711266900167217e-9,
+        "asym": 2.487376113413653e-8
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0,
+        "tr": 0,
+        "pred": 0,
+        "read": -1.3477616060223834e-9,
+        "err": 1.3477616060223834e-9,
+        "asym": 0
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0,
+        "tr": 0,
+        "pred": 0,
+        "read": -1.3296652667804665e-9,
+        "err": 1.3296652667804665e-9,
+        "asym": 0
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0,
+        "tr": 0,
+        "pred": 0,
+        "read": -1.333570883351361e-9,
+        "err": 1.333570883351361e-9,
+        "asym": 0
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0.0037778253999426834,
+        "tr": -0.04533346407912775,
+        "pred": -0.0453339047993122,
+        "read": -0.04533346544095155,
+        "err": 1.3618237995616234e-9,
+        "asym": 4.407201844511266e-7
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0.0018889126999713417,
+        "tr": -0.022666897239320416,
+        "pred": -0.0226669523996561,
+        "read": -0.02266689853979109,
+        "err": 1.3004706755914697e-9,
+        "asym": 5.516033568450651e-8
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0.0009444563499856709,
+        "tr": -0.011333469300348786,
+        "pred": -0.01133347619982805,
+        "read": -0.011333470615704519,
+        "err": 1.3153557323203335e-9,
+        "asym": 6.899479263952624e-9
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0.02580548630185837,
+        "tr": -0.309666181468117,
+        "pred": -0.30966583562230043,
+        "read": -0.30966618269933005,
+        "err": 1.2312130759362105e-9,
+        "asym": 3.458458165406242e-7
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0.012902743150929185,
+        "tr": -0.1548329598610822,
+        "pred": -0.15483291781115022,
+        "read": -0.15483296115946685,
+        "err": 1.2983846497949258e-9,
+        "asym": 4.2049931980869815e-8
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0.006451371575464593,
+        "tr": -0.07741646409050174,
+        "pred": -0.07741645890557511,
+        "read": -0.07741646541308296,
+        "err": 1.3225812250938773e-9,
+        "asym": 5.184926626933262e-9
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0.010305395762555554,
+        "tr": -0.12366528018523765,
+        "pred": -0.12366474915066664,
+        "read": -0.12366528147414257,
+        "err": 1.288904927232437e-9,
+        "asym": 5.3103457101078e-7
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0.005152697881277777,
+        "tr": -0.061832436314700534,
+        "pred": -0.06183237457533332,
+        "read": -0.061832437643152716,
+        "err": 1.3284521815926098e-9,
+        "asym": 6.173936721587392e-8
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0.0025763489406388884,
+        "tr": -0.030916194725948865,
+        "pred": -0.03091618728766666,
+        "read": -0.03091619603287536,
+        "err": 1.3069264941101277e-9,
+        "asym": 7.4382822054519515e-9
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0,
+        "tr": 0,
+        "pred": 0,
+        "read": -1.340974146539035e-9,
+        "err": 1.340974146539035e-9,
+        "asym": 0
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0,
+        "tr": 0,
+        "pred": 0,
+        "read": -1.3521776291251324e-9,
+        "err": 1.3521776291251324e-9,
+        "asym": 0
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0,
+        "tr": 0,
+        "pred": 0,
+        "read": -1.330022314505186e-9,
+        "err": 1.330022314505186e-9,
+        "asym": 0
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0.010414826443418861,
+        "tr": -0.12497190907056349,
+        "pred": -0.12497791732102634,
+        "read": -0.12497191036354612,
+        "err": 1.2929826237462194e-9,
+        "asym": 0.000006008250462846698
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0.0052074132217094305,
+        "tr": -0.06248820824107748,
+        "pred": -0.06248895866051317,
+        "read": -0.062488209553567486,
+        "err": 1.3124900055672128e-9,
+        "asym": 7.504194356883209e-7
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0.0026037066108547152,
+        "tr": -0.031244385563688526,
+        "pred": -0.031244479330256585,
+        "read": -0.031244386881968584,
+        "err": 1.3182800580324727e-9,
+        "asym": 9.37665680586508e-8
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0.05225573571585119,
+        "tr": -0.6270711495023203,
+        "pred": -0.6270688285902143,
+        "read": -0.6270711506891354,
+        "err": 1.1868150906479968e-9,
+        "asym": 0.000002320912106057449
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0.026127867857925594,
+        "tr": -0.3135346919114287,
+        "pred": -0.31353441429510714,
+        "read": -0.31353469315091037,
+        "err": 1.2394816839567113e-9,
+        "asym": 2.7761632154232885e-7
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0.013063933928962797,
+        "tr": -0.15676724110765428,
+        "pred": -0.15676720714755357,
+        "read": -0.15676724242942383,
+        "err": 1.3217695549183617e-9,
+        "asym": 3.3960100703778195e-8
+      }
+    },
+    {
+      "a": {
+        "h": 0.004,
+        "wall": 0.03583742674719542,
+        "tr": -0.4300556127158692,
+        "pred": -0.43004912096634507,
+        "read": -0.4300556139695182,
+        "err": 1.253649017929348e-9,
+        "asym": 0.000006491749524106805
+      },
+      "b": {
+        "h": 0.002,
+        "wall": 0.01791871337359771,
+        "tr": -0.2150253411236273,
+        "pred": -0.21502456048317253,
+        "read": -0.2150253423941114,
+        "err": 1.2704840790522809e-9,
+        "asym": 7.806404547783252e-7
+      },
+      "c": {
+        "h": 0.001,
+        "wall": 0.008959356686798856,
+        "tr": -0.10751237598143148,
+        "pred": -0.10751228024158627,
+        "read": -0.1075123773025286,
+        "err": 1.3210971205879218e-9,
+        "asym": 9.573984521837886e-8
+      }
+    }
+  ],
+  "maxEnergy": 5.551115123125783e-16,
+  "maxSignal": 3.1146991651621796e-15,
+  "maxTraceError": 1.3618237995616234e-9,
+  "maxFineRelativeSlope": 0.0000030010603494501353
+}
+```
+
+Reproduce with Node.js:
+
+```javascript
+function certificate(){
+const A=(x,m)=>{if(!x)throw Error(m)},dot=(x,y)=>x.reduce((a,b,i)=>a+b*y[i],0),mx=x=>Math.max(...x.map(Math.abs)),vec=(n,f)=>Array.from({length:n},(_,i)=>f(i));let seed=521203;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+function model(w){let n=w.length;function L(q){return q.map((x,i)=>w[i]*(x-q[(i+1)%n])+w[(i+n-1)%n]*(x-q[(i+n-1)%n]))}function H(q){let l=L(q);return q.map((x,i)=>x+l[i])}function mat(d){return vec(n,i=>vec(n,j=>L(vec(n,k=>+(k===j)))[i]+(i===j?d[i]:0)))}function solve(M,b){M=M.map((a,i)=>[...a,b[i]]);for(let i=0;i<n;i++){let j=i;for(let k=i+1;k<n;k++)if(Math.abs(M[k][i])>Math.abs(M[j][i]))j=k;[M[i],M[j]]=[M[j],M[i]];let u=M[i][i];A(Math.abs(u)>1e-12,"pivot");for(let k=i;k<=n;k++)M[i][k]/=u;for(let j=0;j<n;j++)if(j!==i){let c=M[j][i];for(let k=i;k<=n;k++)M[j][k]-=c*M[i][k]}}return M.map(a=>a[n])}
+function V(q,smooth=false){return q.reduce((a,x,i)=>a+(smooth?(x*x-1)**2/8:(Math.abs(x)-1)**2/2)+w[i]*(x-q[(i+1)%n])**2/2,0)}function F(q,s){let l=L(q);return q.map((x,i)=>(s?s[i]-x:-x*(x*x-1)/2)-l[i])}
+function step(y,h,s){let f=z=>[...z.slice(n),...F(z.slice(0,n),s)],add=(x,a,t)=>x.map((v,i)=>v+t*a[i]);let a=f(y),b=f(add(y,a,h/2)),c=f(add(y,b,h/2)),d=f(add(y,c,h));return y.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6)}function advance(y,t,s,dt){let k=Math.ceil(t/dt);for(let i=0;i<k;i++)y=step(y,t/k,s);return y}function E(y){return V(y.slice(0,n))+dot(y.slice(n),y.slice(n))/2}return {L,H,mat,solve,V,F,step,advance,E}}
+function crossing(w,dt){let n=w.length,m=model(w),j=2,e=vec(n,i=>+(i===j)),s=vec(n,()=>1),sn=s.map((v,i)=>i===j?-1:1),g=m.solve(m.mat(s),e),d=g.map(x=>x/g[j]),B=.5/g[j],qstar=d.map(x=>1-x);A(Math.abs(m.V(qstar)-B)<1e-12&&g.every(x=>x>0)&&qstar.every((x,i)=>i===j||x>0),"minimum");let smooth=m.V(qstar,true);A(smooth<B,"smooth bound");let times=[],energy=0,signal=0;for(let ratio of [.999,1.001,1.02]){let ep=ratio<1?.01:.0001,q=d.map(x=>1-(1-ep)*x),ke=B*ratio-m.V(q);A(ke>0,"initial kinetic");let v=d.map(x=>-x*Math.sqrt(2*ke/dot(d,d))),y=[...q,...v],t=0,hit=false;while(t<.3){let z=m.step(y,dt,s);if(z[j]<=0){A(ratio>1,"below hit");let a=0,b=dt;for(let k=0;k<40;k++){let mid=(a+b)/2;if(m.step(y,mid,s)[j]>0)a=mid;else b=mid}y=m.step(y,(a+b)/2,s);t+=(a+b)/2;hit=true;break}A(z.slice(0,n).every(x=>x>0),"other crossing");y=z;t+=dt}A(hit===(ratio>1),"event");if(!hit)continue;times.push(t);A(y[n+j]<0&&y.slice(0,n).every((x,i)=>i===j||x>0),"event sign");for(let T of [.025,.05,.1]){let a=m.advance(y,T,sn,dt),b=m.advance(y,T,s,dt);A(a.slice(0,n).every((x,i)=>i===j?x<0:x>0),"post sector");energy=Math.max(energy,Math.abs(m.E(a)/(B*ratio)-1));let term=e.map(x=>-T*T*x),pred=term.slice();for(let k=1;k<10;k++){term=m.H(term).map(x=>-x*T*T/((2*k+1)*(2*k+2)));pred=pred.map((x,i)=>x+term[i])}signal=Math.max(signal,mx(pred.map((x,i)=>a[i]-b[i]-x)))}}A(energy<1e-9&&signal<1e-9,"cross errors");return {B,smooth,times,energy,signal}}
+function trace(p,h,s){let n=s.length,w=p.map(x=>h*x),m=model(w),q=s.slice();for(let it=0;it<12;it++){let f=m.F(q,null);if(mx(f)<1e-14)break;let d=m.solve(m.mat(q.map(x=>(3*x*x-1)/2)),f);q=q.map((x,i)=>x+d[i])}A(mx(m.F(q,null))<1e-12&&q.every((x,i)=>x*s[i]>.8),"equilibrium");let tr=q.reduce((a,x)=>a+1.5*(x*x-1),0),id=3*w.reduce((a,x,i)=>a+x*(q[i]-q[(i+1)%n])**2/(q[i]*q[(i+1)%n]),0),wall=w.reduce((a,x,i)=>a+(s[i]!==s[(i+1)%n]?x:0),0),base=n+2*w.reduce((a,b)=>a+b,0),pred=-12*wall;A(Math.abs(tr-id)<1e-11,"trace identity");function meas(T){let z=0,amp=.01;for(let i=0;i<n;i++){let v=vec(n,j=>amp*(i===j)),a=m.advance([...q,...v],T,null,T/32),b=m.advance([...q,...v.map(x=>-x)],T,null,T/32);z+=2*(1-(a[n+i]-b[n+i])/(2*amp))/T**2}return z-base}let read=(4*meas(.01)-meas(.02))/3;A(Math.abs(read-tr)<1e-6,"receiver trace");return {h,wall,tr,pred,read,err:Math.abs(read-tr),asym:Math.abs(tr-pred)}}
+let n=12,profiles=[vec(n,()=>1),vec(n,i=>1/(1+i)**.4),vec(n,()=>.5+rand())],cross=[],rows=[];for(let p of profiles){let w=p.map(x=>.2*x),a=crossing(w,.001),b=crossing(w,.0005);A(mx(a.times.map((x,i)=>x-b.times[i]))<1e-9,"event refinement");cross.push({a,b});for(let s of [vec(n,()=>1),vec(n,i=>i<4?-1:1),vec(n,i=>i%2?1:-1),vec(n,()=>rand()<.5?-1:1)]){let a=trace(p,.004,s),b=trace(p,.002,s),c=trace(p,.001,s);if(a.wall>0){A(c.asym<.35*b.asym+1e-10&&b.asym<.35*a.asym+1e-10,"quadratic remainder");A(Math.abs(c.tr/c.pred-1)<.03,"wall slope")}else A(Math.abs(c.tr)<1e-12,"uniform null");rows.push({a,b,c})}}return {cross,rows,maxEnergy:Math.max(...cross.flatMap(x=>[x.a.energy,x.b.energy])),maxSignal:Math.max(...cross.flatMap(x=>[x.a.signal,x.b.signal])),maxTraceError:Math.max(...rows.flatMap(x=>[x.a.err,x.b.err,x.c.err])),maxFineRelativeSlope:Math.max(...rows.filter(x=>x.c.wall>0).map(x=>Math.abs(x.c.tr/x.c.pred-1)))}
+}
+console.log(JSON.stringify(certificate(),null,2));
+```
+
+Manager handoff: M45 accepted; spectral invisibility not robust to smooth matched-curvature substrate; trace discriminator yields ordinary weighted wall count at weak links. Scoped analytic result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; numerical certificate for selected finite cases; independent audit pending. P1/G1 OPEN. RESUME HERE: M45 audit paid; do not repeat defect sweeps, follow manager noncommuting constraint assignment. No substantial fundamental discovery or decisive broad falsification, no user notification. Prior evidence and schedules preserved.
