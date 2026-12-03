@@ -3475,3 +3475,511 @@ if __name__=='__main__':run()
 Physical prediction: identical harmonic springs and equal masses but independently calibrated different quartic stiffness by neighboring species; measure thermal composition before freezing, then apply equal opposite impulse pair and calorimetric right-half energy at fixed time. Switching the softer bond type reverses wall bias; changes to quartic coefficients affect nonlinear transport despite identical tangent spectra. Preparation assumes fully equilibrated mobile labels and independent cooling without label rearrangement. Finite boundaries, real material chemistry, nonlinear damping, microscopic label exchange, thermodynamic limit and quantum anharmonicity not modeled. The result is a specific equilibrium/transport separation, not a general falsification of RH physics or a new fundamental physical discovery.
 
 RESUME HERE / manager handoff: AS34 completes P-M29 conditional anharmonic assignment. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for classical permutation factorization, open-chain annealed bond integral, local energy continuity and executed finite controls. RETIRED / SUPERSEDED: mass-only classical nonlinear equilibrium as universal selector under stated constraints; species-dependent quartic entropy/transport alone not a universal arithmetic selector. No user-facing substantial-discovery notification warranted. P1 OPEN, prior evidence, existing schedules and protected workflows unchanged. Next only distinct manager assignment or a genuinely new mechanism with independent observable, not more composition permutations. Manager audit requested.
+
+
+## AS35 — conservation-constrained composition memory and independent pulse receiver (2026-12-03)
+
+P-M30 assignment: audit AS34 and identify a genuinely new composition constraint rather than another generic annealed sweep. Preflight AGENTS 8db0201d, continuity protocol, owned lane bc5214fdd7ae03a2aa9a838bf33bc6cf4f382406, BOARD c7ad2dba, PRIME_GEOMETRY b16a4a23; no dipole-conserving/pair-hopping/fragmentation match in these three checked files. Other peer archives not exhaustively searched; Cathedral queue is not this independent RH lane. Established background: Sala et al. https://arxiv.org/abs/1904.04266 ; Lydzba et al. https://arxiv.org/abs/2401.17097 ; no novelty claim for fragmentation.
+
+AS34 analytical audit: with r=u_(i+1)-u_i, f=V'(r), dot r=v_(i+1)-v_i and dot p_i=f_i-f_(i-1), differentiate e_i=p_i²/(2m_i)+(V_(i-1)+V_i)/2 to obtain dot e_i=J_(i-1)-J_i with J_i=-f_i(v_i+v_(i+1))/2, so the stated receiver identity and sign are correct. The first pulse deposits no energy in the right half for N>=8. The canonical momentum constrained integral has mass factor sqrt(prod m/sum m), independent of permutations; this assumes the stated translational quotient and mass-independent configuration measure, not nonergodic time averages. The exact annealed bond factor requires open boundaries and independent bonds. The prior numeric receipt is not an independent full rerun; the pulse integrator below independently reimplements the conservation test.
+
+New hypothesis: a physically constrained material exchange may preserve preparation memory in a mechanical energy receiver even if total composition, dipole and sublattice populations agree. Native effective label exchange on an open integer-spaced chain: 1001 <-> 0110, corresponding to the Hermitian pair-exchange term J(|1001><0110|+h.c.). Each move exactly conserves Q=sum s_j, D=sum j*s_j and even-site occupation Q_e; J has energy units, physical dipole is a times D for lattice spacing a (times charge if applicable). These conserved quantities are not sufficient to identify a connected component; diagonal interactions do not join components. For classical symmetric exchange in contact with an infinite-temperature bath, the uniform distribution on an accessible component is stationary; connectivity gives a unique stationary distribution on each finite component for positive continuous-time rates. Quantum coherent hopping shares the exact invariant subspaces but does not imply uniform equilibration. The constraint is a model premise, not a derived universal microscopic law. The independent receiver freezes labels and prepares the AS34 mechanical pulse with E=2, K=1 and dimensionless time T=N/2+1; equal opposite momenta enforce P=0. Two species have equal mass and different quartic neighboring stiffness .25/4 or swapped 4/.25, or mass-only m=1,3 and uniform quartic stiffness. Mechanical evolution is reciprocal, autonomous and energy-conserving after the freeze. This is a two-stage preparation/readout protocol, not a joint autonomous matter-field Hamiltonian. The finite time receiver is not DC conductivity.
+
+Exact discriminator: uniform sampling within each accessible component gives mean receiver R_C. Across uniform initial states, the variance of these conditional means divided by total receiver variance is the fraction B of preparation-dependent receiver variation remaining after complete uniform within-component equilibration (not a claim of quantum equilibration). B is between zero and one by total variance. Controls: random partitions of the same size profile (128 seeded permutations), extended pair exchange within span six with all three charges held fixed, generic spatial power-law quartic profiles with 32 permutations per exponent and size. Graph enumeration uses all half-filled strings with D=N(N-1)/4 and Q_e=N/4, so even trivial conserved charges cannot explain component differences. No primes, golden pitch or zeta amplitudes supplied. Physical prediction: compare preparation-specific ensemble receiver means after label exchange equilibration; changing accessible exchange range changes protection. At N=16, nearest exchange gives B=.492,.742,.844 for quartic, mass and swapped; longer exchange gives .000804,.001457,.007325, respectively. Random size-matched null maxima for nearest exchange .328,.407,.341. At N=20, graph components 513 versus 27 and largest component 252 versus 3612 out of 3656. Thus range changes receiver memory despite matching conserved charges; no universal arithmetic law. No prime-log spectrum measured, no evidence of arithmetic selection, and no broad falsification. Random partition is a statistical null, not a realizable exchange Hamiltonian; generic stiffness controls are independent pulse transport controls, not annealed label models. Laboratory, coherent many-body relaxation, finite-temperature exchange rates, and thermodynamic scaling remain unverified. The graph enumeration N=20 is not a pulse simulation at that size.
+
+Executed twice in local JavaScript V8, 3072 trajectories per execution including refinement and controls. First execution succeeded numerically but write rejected because an unsupported argument was passed to update_file; corrected on retry. Complete numeric receipt (random controls deterministic given seed; values around 1e-32 are roundoff for single-component cases):
+~~~json
+{
+  "graphs": [
+    {
+      "n": 8,
+      "span": 4,
+      "states": 8,
+      "components": 3,
+      "frozen": 2,
+      "largest": 6,
+      "edges": 6,
+      "moves": 5
+    },
+    {
+      "n": 8,
+      "span": 6,
+      "states": 8,
+      "components": 1,
+      "frozen": 0,
+      "largest": 8,
+      "edges": 14,
+      "moves": 11
+    },
+    {
+      "n": 12,
+      "span": 4,
+      "states": 48,
+      "components": 13,
+      "frozen": 6,
+      "largest": 20,
+      "edges": 48,
+      "moves": 9
+    },
+    {
+      "n": 12,
+      "span": 6,
+      "states": 48,
+      "components": 3,
+      "frozen": 2,
+      "largest": 46,
+      "edges": 116,
+      "moves": 23
+    },
+    {
+      "n": 16,
+      "span": 4,
+      "states": 390,
+      "components": 81,
+      "frozen": 36,
+      "largest": 70,
+      "edges": 472,
+      "moves": 13
+    },
+    {
+      "n": 16,
+      "span": 6,
+      "states": 390,
+      "components": 5,
+      "frozen": 4,
+      "largest": 386,
+      "edges": 1246,
+      "moves": 35
+    },
+    {
+      "n": 20,
+      "span": 4,
+      "states": 3656,
+      "components": 513,
+      "frozen": 142,
+      "largest": 252,
+      "edges": 5314,
+      "moves": 17
+    },
+    {
+      "n": 20,
+      "span": 6,
+      "states": 3656,
+      "components": 27,
+      "frozen": 16,
+      "largest": 3612,
+      "edges": 14466,
+      "moves": 47
+    }
+  ],
+  "pulses": [
+    {
+      "n": 8,
+      "mode": "quartic",
+      "span4": {
+        "Rmean": 0.07756319095520897,
+        "Rmin": 0.013553485286848809,
+        "Rmax": 0.2216528731245039,
+        "componentMeanMin": 0.029533296898777334,
+        "componentMeanMax": 0.2216528731245039,
+        "between": 0.9513323569462516,
+        "nullMean": 0.279557394804488,
+        "nullMin": 0.013732750486599494,
+        "nullMax": 0.9513323569462516,
+        "nullGE": 3
+      },
+      "span6": {
+        "Rmean": 0.07756319095520897,
+        "Rmin": 0.013553485286848809,
+        "Rmax": 0.2216528731245039,
+        "componentMeanMin": 0.07756319095520897,
+        "componentMeanMax": 0.07756319095520897,
+        "between": 0,
+        "nullMean": 4.7571419234317504e-33,
+        "nullMin": 0,
+        "nullMax": 2.647452896518538e-32,
+        "nullGE": 128
+      }
+    },
+    {
+      "n": 8,
+      "mode": "mass",
+      "span4": {
+        "Rmean": 0.08383431295547511,
+        "Rmin": 0.002281965485870166,
+        "Rmax": 0.3622516432735216,
+        "componentMeanMin": 0.002281965485870166,
+        "componentMeanMax": 0.3622516432735216,
+        "between": 0.8710468950499011,
+        "nullMean": 0.3328867308641651,
+        "nullMin": 0.0029287612104708714,
+        "nullMax": 0.9151356382361685,
+        "nullGE": 22
+      },
+      "span6": {
+        "Rmean": 0.08383431295547511,
+        "Rmin": 0.002281965485870166,
+        "Rmax": 0.3622516432735216,
+        "componentMeanMin": 0.08383431295547512,
+        "componentMeanMax": 0.08383431295547512,
+        "between": 1.480872833395697e-32,
+        "nullMean": 7.982830117523687e-33,
+        "nullMin": 0,
+        "nullMax": 5.923491333582788e-32,
+        "nullGE": 63
+      }
+    },
+    {
+      "n": 8,
+      "mode": "swapped",
+      "span4": {
+        "Rmean": 0.21958622296095648,
+        "Rmin": 0.014795145511591027,
+        "Rmax": 0.3392348684797535,
+        "componentMeanMin": 0.014795145511591027,
+        "componentMeanMax": 0.2878499154440783,
+        "between": 0.8853429303774079,
+        "nullMean": 0.31957622441062145,
+        "nullMin": 0.00009016197064391005,
+        "nullMax": 0.8853429303774079,
+        "nullGE": 5
+      },
+      "span6": {
+        "Rmean": 0.21958622296095648,
+        "Rmin": 0.014795145511591027,
+        "Rmax": 0.3392348684797535,
+        "componentMeanMin": 0.21958622296095645,
+        "componentMeanMax": 0.21958622296095645,
+        "between": 4.878779536569828e-32,
+        "nullMean": 1.982004186731494e-32,
+        "nullMin": 0,
+        "nullMax": 1.9515118146279312e-31,
+        "nullGE": 43
+      }
+    },
+    {
+      "n": 12,
+      "mode": "quartic",
+      "span4": {
+        "Rmean": 0.06661348680804986,
+        "Rmin": 0.0014763583976766552,
+        "Rmax": 0.2916004415130852,
+        "componentMeanMin": 0.007967567329445441,
+        "componentMeanMax": 0.2916004415130852,
+        "between": 0.7442459205299925,
+        "nullMean": 0.25026118033585776,
+        "nullMin": 0.09048113766823497,
+        "nullMax": 0.47135436022800614,
+        "nullGE": 0
+      },
+      "span6": {
+        "Rmean": 0.06661348680804986,
+        "Rmin": 0.0014763583976766552,
+        "Rmax": 0.2916004415130852,
+        "componentMeanMin": 0.06436306197791412,
+        "componentMeanMax": 0.11837325790117248,
+        "between": 0.014771985179549658,
+        "nullMean": 0.036991230643660916,
+        "nullMin": 0.010126345715090669,
+        "nullMax": 0.2017733184057803,
+        "nullGE": 120
+      }
+    },
+    {
+      "n": 12,
+      "mode": "mass",
+      "span4": {
+        "Rmean": 0.020877247370332152,
+        "Rmin": 0.00018864684219082283,
+        "Rmax": 0.26538315210411567,
+        "componentMeanMin": 0.00020603653227939029,
+        "componentMeanMax": 0.1947215911229252,
+        "between": 0.7518690577115635,
+        "nullMean": 0.27084142863680416,
+        "nullMin": 0.04537471772545836,
+        "nullMax": 0.9369646819480377,
+        "nullGE": 2
+      },
+      "span6": {
+        "Rmean": 0.020877247370332152,
+        "Rmin": 0.00018864684219082283,
+        "Rmax": 0.26538315210411567,
+        "componentMeanMin": 0.00020603653227939029,
+        "componentMeanMax": 0.035377710460279155,
+        "between": 0.004703870114994624,
+        "nullMean": 0.043745782584129665,
+        "nullMin": 0.0005736096313465984,
+        "nullMax": 0.460607986287334,
+        "nullGE": 62
+      }
+    },
+    {
+      "n": 12,
+      "mode": "swapped",
+      "span4": {
+        "Rmean": 0.13163908140778222,
+        "Rmin": 0.0045585522180584094,
+        "Rmax": 0.5259440638408399,
+        "componentMeanMin": 0.0045585522180584094,
+        "componentMeanMax": 0.5259440638408399,
+        "between": 0.7747408329844256,
+        "nullMean": 0.26426152053173174,
+        "nullMin": 0.09208229620479984,
+        "nullMax": 0.5935797156413481,
+        "nullGE": 0
+      },
+      "span6": {
+        "Rmean": 0.13163908140778222,
+        "Rmin": 0.0045585522180584094,
+        "Rmax": 0.5259440638408399,
+        "componentMeanMin": 0.0045585522180584094,
+        "componentMeanMax": 0.13716432180733537,
+        "between": 0.050359228535023795,
+        "nullMean": 0.04621135782709916,
+        "nullMin": 0.00009861333916641778,
+        "nullMax": 0.25876228561756154,
+        "nullGE": 15
+      }
+    },
+    {
+      "n": 16,
+      "mode": "quartic",
+      "span4": {
+        "Rmean": 0.05809444699153925,
+        "Rmin": 0.0003238107479015367,
+        "Rmax": 0.49939612126430705,
+        "componentMeanMin": 0.0003711490090144394,
+        "componentMeanMax": 0.3186344562930252,
+        "between": 0.49195252299429515,
+        "nullMean": 0.20503068397816798,
+        "nullMin": 0.114281000240384,
+        "nullMax": 0.3283185904003391,
+        "nullGE": 0
+      },
+      "span6": {
+        "Rmean": 0.05809444699153925,
+        "Rmin": 0.0003238107479015367,
+        "Rmax": 0.49939612126430705,
+        "componentMeanMin": 0.057864871836036606,
+        "componentMeanMax": 0.09047533836882231,
+        "between": 0.000803799650391357,
+        "nullMean": 0.010906148636650074,
+        "nullMin": 0.0010898185833033362,
+        "nullMax": 0.0775210530175813,
+        "nullGE": 128
+      }
+    },
+    {
+      "n": 16,
+      "mode": "mass",
+      "span4": {
+        "Rmean": 0.0029783564002705,
+        "Rmin": 0.00006739584781671375,
+        "Rmax": 0.04749797539992008,
+        "componentMeanMin": 0.00007043079775822191,
+        "componentMeanMax": 0.047497970098053566,
+        "between": 0.7422861128195589,
+        "nullMean": 0.21117501919703682,
+        "nullMin": 0.10241454330365109,
+        "nullMax": 0.4070624476877171,
+        "nullGE": 0
+      },
+      "span6": {
+        "Rmean": 0.0029783564002705,
+        "Rmin": 0.00006739584781671375,
+        "Rmax": 0.04749797539992008,
+        "componentMeanMin": 0.00008849464298495839,
+        "componentMeanMax": 0.005736381488681462,
+        "between": 0.0014566419775621869,
+        "nullMean": 0.010933409592643878,
+        "nullMin": 0.00043311451825634177,
+        "nullMax": 0.10368693046733427,
+        "nullGE": 52
+      }
+    },
+    {
+      "n": 16,
+      "mode": "swapped",
+      "span4": {
+        "Rmean": 0.0842642744648308,
+        "Rmin": 0.00032437435723040655,
+        "Rmax": 0.5000245952324848,
+        "componentMeanMin": 0.00032437435723040655,
+        "componentMeanMax": 0.5000245952324848,
+        "between": 0.8439676145974697,
+        "nullMean": 0.2057927689531127,
+        "nullMin": 0.11891737177919913,
+        "nullMax": 0.3414845793367733,
+        "nullGE": 0
+      },
+      "span6": {
+        "Rmean": 0.0842642744648308,
+        "Rmin": 0.00032437435723040655,
+        "Rmax": 0.5000245952324848,
+        "componentMeanMin": 0.00032437435723040655,
+        "componentMeanMax": 0.08512774151705035,
+        "between": 0.007325042954117877,
+        "nullMean": 0.01127520643630118,
+        "nullMin": 0.0001082953367184707,
+        "nullMax": 0.06474395943720043,
+        "nullGE": 41
+      }
+    }
+  ],
+  "controls": [
+    {
+      "n": 8,
+      "a": 0.5,
+      "randomMean": 0.2554780063931738,
+      "randomMin": 0.023749037401442387,
+      "randomMax": 0.9089624694004499,
+      "sorted": 0.7946677106623661
+    },
+    {
+      "n": 8,
+      "a": 1,
+      "randomMean": 0.1808687830730703,
+      "randomMin": 0.013878607866404604,
+      "randomMax": 0.8687015191646859,
+      "sorted": 0.4864366993980105
+    },
+    {
+      "n": 8,
+      "a": 2,
+      "randomMean": 0.2834717428249917,
+      "randomMin": 0.013109526218835654,
+      "randomMax": 0.8383368185422393,
+      "sorted": 0.30843827485454894
+    },
+    {
+      "n": 8,
+      "a": 4,
+      "randomMean": 0.225128112644554,
+      "randomMin": 0.012388158140142531,
+      "randomMax": 0.6290060636155453,
+      "sorted": 0.24688122390601025
+    },
+    {
+      "n": 12,
+      "a": 0.5,
+      "randomMean": 0.1614425332508091,
+      "randomMin": 0.0022157872547545997,
+      "randomMax": 0.9483411443750072,
+      "sorted": 0.9098641677866737
+    },
+    {
+      "n": 12,
+      "a": 1,
+      "randomMean": 0.15616263698505944,
+      "randomMin": 0.0011486022733645431,
+      "randomMax": 0.7379194242544406,
+      "sorted": 0.3089868184093333
+    },
+    {
+      "n": 12,
+      "a": 2,
+      "randomMean": 0.12293691806001161,
+      "randomMin": 0.00445314875186187,
+      "randomMax": 0.7679163467050272,
+      "sorted": 0.1587348983639522
+    },
+    {
+      "n": 12,
+      "a": 4,
+      "randomMean": 0.09645373073552066,
+      "randomMin": 0.003019036660130801,
+      "randomMax": 0.41211640597450966,
+      "sorted": 0.13112272524956545
+    },
+    {
+      "n": 16,
+      "a": 0.5,
+      "randomMean": 0.07053922030794575,
+      "randomMin": 0.0007068231201244783,
+      "randomMax": 0.868375075662564,
+      "sorted": 0.8472003028112963
+    },
+    {
+      "n": 16,
+      "a": 1,
+      "randomMean": 0.12171093614739235,
+      "randomMin": 0.0005510782199009366,
+      "randomMax": 0.7934654271459345,
+      "sorted": 0.18310055694331526
+    },
+    {
+      "n": 16,
+      "a": 2,
+      "randomMean": 0.06563531983441734,
+      "randomMin": 0.001361782524011148,
+      "randomMax": 0.5158797395068169,
+      "sorted": 0.0852444337157508
+    },
+    {
+      "n": 16,
+      "a": 4,
+      "randomMean": 0.04774299626008462,
+      "randomMin": 0.004568870418224029,
+      "randomMax": 0.17814587376935714,
+      "sorted": 0.07432869432301485
+    }
+  ],
+  "count": 3072,
+  "maxDrift": 0.00020245307731037165,
+  "maxFlux": 0.00004593206573316744,
+  "maxMomentum": 2.4977235880052176e-14,
+  "maxRefine": 0.00011630726439681993
+}
+~~~
+
+Executable source: save as as35.js and run node as35.js.
+~~~javascript
+function experiment(){
+ const assert=(x,m)=>{if(!x)throw Error(m)};
+ let seed=20261203;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ function graph(n,span){
+  const D=n*(n-1)/4,states=[];
+  for(let x=0;x<2**n;x++){let c=0,d=0,e=0;for(let j=0;j<n;j++)if((x>>j)&1){c++;d+=j;e+=1-j%2}if(c===n/2&&d===D&&e===n/4)states.push(x)}
+  const map=new Map(states.map((s,i)=>[s,i])),edges=states.map(()=>[]),moves=[];
+  for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)for(let d=c+1;d<n;d++)if(d-a<span&&a+d===b+c&&(a%2+d%2===b%2+c%2))moves.push([(1<<a)|(1<<d),(1<<b)|(1<<c)]);
+  for(let i=0;i<states.length;i++)for(const [a,b] of moves){const v=states[i]&(a|b);if(v===a||v===b){const j=map.get(states[i]^a^b);assert(j!==undefined,"conservation");edges[i].push(j)}}
+  const seen=new Set(),comps=[];
+  for(let i=0;i<states.length;i++)if(!seen.has(i)){let q=[i];seen.add(i);for(let j=0;j<q.length;j++)for(const k of edges[q[j]])if(!seen.has(k)){seen.add(k);q.push(k)}comps.push(q)}
+  assert(comps.reduce((a,c)=>a+c.length,0)===states.length,"partition");
+  return {states,comps,moves:moves.length,edges:edges.reduce((a,x)=>a+x.length,0)/2};
+ }
+ function pulse(g,m,E,dt){
+  let n=m.length,j=n/2-1,T=n/2+1,steps=Math.round(T/dt);dt=T/steps;
+  let u=new Float64Array(n),p=new Float64Array(n),f=new Float64Array(n-1),F=new Float64Array(n),v=new Float64Array(n-1);
+  p[0]=Math.sqrt(2*E/(1/m[0]+1/m[1]));p[1]=-p[0];
+  function fields(){F.fill(0);for(let i=0;i<n-1;i++){let r=u[i+1]-u[i];f[i]=r+g[i]*r**3;v[i]=r*r/2+g[i]*r**4/4;F[i]+=f[i];F[i+1]-=f[i]}}
+  function obs(){let H=0,R=v[j]/2,P=0;for(let i=0;i<n;i++){let K=p[i]**2/(2*m[i]);H+=K;P+=p[i];if(i>j)R+=K;if(i<n-1){H+=v[i];if(i>j)R+=v[i]}}return [H,R,-f[j]*(p[j]/m[j]+p[j+1]/m[j+1])/2,P]}
+  fields();let [H,R,J,P]=obs(),R0=R,Q=0,drift=0,mom=0;for(let k=0;k<steps;k++){for(let i=0;i<n;i++){p[i]+=dt*F[i]/2;u[i]+=dt*p[i]/m[i]}fields();for(let i=0;i<n;i++)p[i]+=dt*F[i]/2;let o=obs();Q+=dt*(J+o[2])/2;[H,R,J,P]=o;drift=Math.max(drift,Math.abs(H/E-1));mom=Math.max(mom,Math.abs(P))}
+  return {R:R/E,drift,flux:Math.abs(R-R0-Q)/E,mom};
+ }
+ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ function varianceBetween(y,comps){let mu=mean(y),den=y.reduce((a,b)=>a+(b-mu)**2,0);return comps.reduce((a,c)=>a+c.length*(mean(c.map(i=>y[i]))-mu)**2,0)/den}
+ function summary(y,comps){let sizes=comps.map(c=>c.length),b=varianceBetween(y,comps),nulls=[];for(let r=0;r<128;r++){let perm=shuffle(y.map((_,i)=>i)),k=0;nulls.push(varianceBetween(y,sizes.map(s=>{let c=perm.slice(k,k+s);k+=s;return c})))}
+ let means=comps.map(c=>mean(c.map(i=>y[i])));return {Rmean:mean(y),Rmin:Math.min(...y),Rmax:Math.max(...y),componentMeanMin:Math.min(...means),componentMeanMax:Math.max(...means),between:b,nullMean:mean(nulls),nullMin:Math.min(...nulls),nullMax:Math.max(...nulls),nullGE:nulls.filter(x=>x>=b).length}}
+ let out={graphs:[],pulses:[],controls:[],count:0,maxDrift:0,maxFlux:0,maxMomentum:0,maxRefine:0};
+ function track(o){out.count++;out.maxDrift=Math.max(out.maxDrift,o.drift);out.maxFlux=Math.max(out.maxFlux,o.flux);out.maxMomentum=Math.max(out.maxMomentum,o.mom);assert(o.drift<.002&&o.flux<.002&&o.mom<1e-10,"pulse audit");return o.R}
+ for(let n of [8,12,16,20]){
+  const A=graph(n,4),B=graph(n,6);
+  for(const [span,G] of [[4,A],[6,B]]){let sizes=G.comps.map(x=>x.length);out.graphs.push({n,span,states:G.states.length,components:sizes.length,frozen:sizes.filter(x=>x===1).length,largest:Math.max(...sizes),edges:G.edges,moves:G.moves})}
+  assert(A.states.every((s,i)=>s===B.states[i]),"same sector");
+  if(n>16)continue;
+  for(let mode of ["quartic","mass","swapped"]){
+   let y=[];
+   for(let s of A.states){let bits=Array.from({length:n},(_,j)=>(s>>j)&1),g=Array.from({length:n-1},(_,j)=>mode==="mass"?1:((bits[j]!==bits[j+1])===(mode==="quartic")?4:.25)),m=bits.map(b=>mode==="mass"?1+2*b:1);
+    let R=track(pulse(g,m,2,.01)),R2=track(pulse(g,m,2,.005));out.maxRefine=Math.max(out.maxRefine,Math.abs(R-R2));assert(Math.abs(R-R2)<.002,"refinement");y.push(R2)}
+   out.pulses.push({n,mode,span4:summary(y,A.comps),span6:summary(y,B.comps)});
+  }
+  for(let a of [.5,1,2,4]){let g=Array.from({length:n-1},(_,j)=>.25+3.75*(j/(n-2))**a),m=Array(n).fill(1),r=[];for(let k=0;k<32;k++)r.push(track(pulse(shuffle(g),m,2,.005)));out.controls.push({n,a,randomMean:mean(r),randomMin:Math.min(...r),randomMax:Math.max(...r),sorted:track(pulse(g,m,2,.005))})}
+ }
+ return out;
+}
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite graph enumeration, exact conservation and finite receiver certificate; fragmentation is established literature, this calculation tests a particular receiver not a new fundamental law. No user-facing discovery warranted. P1 OPEN. Manager handoff: distinguish conservation-constrained preparation memory from canonical bias; AS34 analytical audit consistent, complete independent AS34 rerun not performed. The decision to test dipole-constrained exchange was made within the manager's assignment, not a user-specified physical law. No generic further composition sweeps unless independent observable/physical constraint warrants them. Previous evidence and schedules unchanged.
