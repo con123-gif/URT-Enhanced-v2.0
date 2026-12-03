@@ -4102,3 +4102,87 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff / RESUME HERE: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for this exact classical collective separation and finite local verification; established physics, not a new fundamental discovery. RETIRED / SUPERSEDED as an autonomous arithmetic selector: unlike the passive harmonic-comb obstruction, incommensurate protected lines really do occur, but protection by relative-translation symmetry does not select their ratio. The b=1 golden relationship is conditional on matching two external frequencies, a distinction from AS32's calibrated linear resonator ratio. P1/G1 OPEN. The decision to investigate magnetic dipole was investigator-selected within P-M32, not a user-specified model. Stop magnetic parameter sweeps; next only a distinct independently justified dynamical mechanism that could select dimensionless bare ratios rather than protecting externally set ones. Manager audit requested via this owned shared note. No notification warranted, schedules and prior evidence preserved.
+
+
+## AS38 — autonomous orbital equilibrium: dimensionless shape modes and stability (2026-12-03)
+
+P-M33 assignment: independently fixed dimensionless bare ratio from equilibrium constraints, with distinct physical observable, not relative translation, local composition or pumped feedback. Read root AGENTS 8db0201d, continuity 61459cfd, current BOARD 096a9973, own AS37 blob 61170630, OBLIGATIONS, CONE_ENERGY, SPIRAL_INTERACTIONS, PRIME_GEOMETRY, SCATTERING; searched relevant records for Routh, Lagrange points, three-body, triangular orbit, central configuration and co-orbital. No direct duplicate found. Earlier AS18–20 breathing experiments and AS37 prescribed magnetic frequencies are different mechanisms. Two guessed board paths and README returned 404 before correct BOARD was located. Other historical archives and Cathedral-specific queue/CI not exhaustively retrieved; independent RH mission takes priority and no old gates touched. Established background: Santoprete, Celestial Mechanics and Dynamical Astronomy 94 (2006), DOI 10.1007/s10569-005-2288-9, https://arxiv.org/abs/0909.4907, general homogeneous Routh criterion. No novelty claim for that criterion.
+
+Hypothesis: a free gravitational central configuration generates its own orbital clock (unlike AS37), and equilibrium geometry plus conservation might select dimensionless internal frequency ratios. Distinct observable: three physical pair separations, measured over orbital time, including growth of a shape perturbation, not receiver postprocessing or arithmetic inputs. Three positive masses with total M, physical potential -G_p sum_{i<j} M_i M_j / r_ij^p, 0<p<2; G_p dimensions L^(p+2)/(M T²); p=1 Newtonian gravity. Equilateral circular orbit of side a, angular frequency Omega²=p G_p M/a^(p+2), obtained by summing pair forces toward barycenter. Normalize lengths by independently measured a, time by 1/Omega, mass by M, energy by M a² Omega²; m_i sum to 1. In rotating coordinates q_i, v_i=q_i', J counterclockwise quarter-turn, q_i''=q_i-2Jv_i-sum_{j != i}m_j(q_i-q_j)/|q_i-q_j|^(p+2). The triangle is an exact stationary solution after removing the barycenter. No external trap, prescribed rotation force, fitted constant, prime log or zeta line. Rotation of coordinates merely measures the inertial isolated orbit; the inertial velocities are v_i+Jq_i. Energy E=sum m_i |v_i+Jq_i|²/2 - sum m_i m_j/(p r_ij^p) and inertial angular momentum H=sum m_i q_i cross (v_i+Jq_i) are conserved.
+
+Exact linear shape calculation: in mass-normalized coordinates, restrict to the 4D relative subspace orthogonal to sqrt(m) in each planar component. Effective displacement Jacobian K=(p+2) sum w_ij w_ij^T, with w_ij having sqrt(m_j)e_ij in slot i and -sqrt(m_i)e_ij in slot j, e_ij=q_i-q_j a unit edge vector. The negative isotropic force derivative cancels the centrifugal term on this relative subspace. K/(p+2) sends radial mass-weighted q to itself, sends Jq to zero, and the radial-rotation plane is J-invariant. Its orthogonal 2D shape plane is also invariant under K and J. Put beta=sum_{i<j}m_i m_j. The rank-one Gram trace is 2; squared trace (trace of the square) is sum(m_i+m_j)^2 + (1/2)beta = 2-(3/2)beta, since edge angle cosine magnitude is 1/2. The two shape eigenvalues of K/(p+2) thus have sum 1 and product 3beta/4. In each invariant 2-plane the gyroscopic characteristic is det(lambda² I+2lambda J-K_2)=lambda^4+(4-tr K_2)lambda²+det K_2. Full reduced characteristic is
+
+lambda²(lambda²+2-p)[lambda^4+(2-p)lambda²+3(p+2)² beta/4].
+
+The first factor is rotation/phase degeneracy, the second is radial epicycle. Strict shape spectral stability for beta<beta_c=(2-p)²/[3(p+2)²]; beta>beta_c has a growing complex quartet. Equality not claimed stable (repeated roots need Jordan analysis), nor is strict spectral stability a nonlinear all-time stability theorem. The shape frequencies in orbital units are nu_±²=[(2-p)±sqrt((2-p)²-3(p+2)² beta)]/2. Thus nu_+²+nu_-²=2-p independent of mass distribution, but their ratio is not selected: with f=beta/beta_c, r=sqrt((1+sqrt(1-f))/(1-sqrt(1-f))). Varying masses spans every r>1 in the strict stable family; in particular r=phi occurs at f=4/5, and r=phi³ at f=1/5, both conditional on selecting a mass invariant, not a new physical selection law. At fixed f all power-law controls have the same ratio function; absolute dimensionless thresholds differ. This is an exact physical stability transition with independently generated clock, not a critical-line proof or a log-prime spectrum.
+
+Executed local Python NumPy/SciPy /tmp/as38.py, OPENBLAS_NUM_THREADS=1, exit 0. 63 independent Hessian constructions (three exponents .5,1,1.5, five fractions f=.2,.5,.9,1.1,2 each, 12 seeded Dirichlet random mass triples and 4 randomized stable mass splits per exponent); 27 nonlinear trajectories and six additional refined trajectories. Direct separation observable compared with a first-order shape eigenmode, no target frequency extraction or fitted amplitude. Maximum normalized characteristic determinant discrepancy 2.788409680873052e-15 at five real test points (not a formal polynomial certificate, analytical derivation above); max relative L2 separation discrepancy 2.412242624080978e-5, max relative energy range 5.594157949373353e-14, angular momentum range 9.243907722611034e-15. For f=.2,.5,.9 the ratios are 4.23606797750,2.41421356237,1.38742588672 for all three exponents. beta_c = .12, .037037037037, .006802721088 for p=.5,1,1.5. At f=1.1, growth rates are .135289755946,.110463623164,.078109577014 in units Omega, with pair separation perturbations reaching 3.04e-5,3.22e-5,3.32e-5; initial projected amplitude 1e-7. At f=2, growth rates .394119380252,.321797126453,.227544930281. Stable trajectories at time 80 remain around 1e-7 with a chosen single eigenmode perturbation. Refined errors at f=.5 were 5.14e-7,6.81e-7,8.99e-7; f=1.1 1.28e-5,1.82e-5,2.41e-5 (finite amplitude nonlinear error remains). Random mass controls were independent synthetic distributions, not physical empirical populations. No long-time nonlinear stability, general relativity, finite-size bodies, radiation, observational data or independent CI execution. Chosen model and perturbations are investigator decisions within assignment.
+
+Reproduction (executed Python):
+~~~python
+import numpy as np
+from scipy.linalg import null_space,eig
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(381203)
+J=np.array([[0.,-1.],[1.,0.]])
+I=np.eye(2); pairs=[(0,1),(0,2),(1,2)]
+tri=np.array([[0.,0.],[1.,0.],[.5,np.sqrt(3)/2]])
+def test(p,m,simulate=False,tol=2e-11):
+ m=np.array(m);m/=m.sum();q=tri-m@tri;B=np.kron(null_space(np.sqrt(m)[None,:]),I);sm=np.repeat(np.sqrt(m),2)
+ D=np.zeros((6,6))
+ for i,j in pairs:
+  d=q[i]-q[j];A=-I+(p+2)*np.outer(d,d)
+  D[2*i:2*i+2,2*i:2*i+2]+=m[j]*A;D[2*j:2*j+2,2*j:2*j+2]+=m[i]*A
+  D[2*i:2*i+2,2*j:2*j+2]-=m[j]*A;D[2*j:2*j+2,2*i:2*i+2]-=m[i]*A
+ K=B.T@(sm[:,None]*D/sm[None,:]+np.eye(6))@B;C=-2*B.T@np.kron(np.eye(3),J)@B
+ L=np.block([[np.zeros((4,4)),np.eye(4)],[K,C]])
+ ev,U=eig(L); beta=sum(m[i]*m[j] for i,j in pairs);crit=(2-p)**2/(3*(p+2)**2)
+ disc=(2-p)**2-3*(p+2)**2*beta
+ roots=np.roots([1.,2-p,3*(p+2)**2*beta/4]);expected=np.r_[0,0,1j*np.sqrt(2-p),-1j*np.sqrt(2-p),np.sqrt(roots.astype(complex)),-np.sqrt(roots.astype(complex))]
+ err=max(abs(np.linalg.det(x*np.eye(8)-L)-np.prod(x-expected))/max(1,abs(np.prod(x-expected))) for x in (-2.,-.5,0.,.7,1.3))
+ assert err<2e-12
+ growth=max(ev.real); assert abs(growth-max(expected.real))<2e-7
+ ratio=None if disc<0 else np.sqrt((2-p+np.sqrt(disc))/(2-p-np.sqrt(disc)))
+ row=dict(p=p,m=m.tolist(),beta=beta,crit=crit,ratio=ratio,growth=growth,err=err)
+ if not simulate:return row
+ candidates=np.where(ev.imag>1e-5)[0]
+ k=min(candidates,key=lambda i:abs(ev[i]-(max(expected,key=lambda z:(z.real,z.imag)) if disc<0 else 1j*np.sqrt((2-p-np.sqrt(disc))/2))))
+ lam=ev[k];u=U[:,k];dq=(B@u[:4]/sm).reshape(3,2);dv=(B@u[4:]/sm).reshape(3,2)
+ proj=np.array([(q[i]-q[j])@(dq[i]-dq[j]) for i,j in pairs]);assert np.linalg.norm(proj)>1e-5
+ a=1e-7/np.linalg.norm(proj);T=min(80.,6/max(lam.real,1e-12));t=np.linspace(0,T,1001)
+ def rhs(t,z):
+  R,V=z.reshape(2,3,2);F=R-2*V@J.T
+  for i,j in pairs:
+   d=R[i]-R[j];f=-d/np.linalg.norm(d)**(p+2);F[i]+=m[j]*f;F[j]-=m[i]*f
+  return np.r_[V.ravel(),F.ravel()]
+ z0=np.r_[(q+a*dq.real).ravel(),(a*dv.real).ravel()];sol=solve_ivp(rhs,(0,T),z0,t_eval=t,method='DOP853',rtol=tol,atol=tol*.001);assert sol.success
+ R,V=sol.y.T.reshape(-1,2,3,2).transpose(1,0,2,3);vel=V+R@J.T
+ dist=np.array([np.linalg.norm(R[:,i]-R[:,j],axis=1) for i,j in pairs]).T
+ E=.5*np.sum(m[None,:,None]*vel**2,axis=(1,2))-sum(m[i]*m[j]/p/dist[:,k]**p for k,(i,j) in enumerate(pairs))
+ H=np.sum(m[None,:]*(R[:,:,0]*vel[:,:,1]-R[:,:,1]*vel[:,:,0]),axis=1)
+ pred=a*np.real(np.exp(lam*t[:,None])*proj[None,:]);res=np.linalg.norm(dist-1-pred)/np.linalg.norm(pred)
+ ed=np.ptp(E)/abs(E[0]);hd=np.ptp(H)/abs(H[0]);assert ed<1e-8 and hd<1e-8 and res<.025
+ row.update(res=res,ed=ed,hd=hd,lam=[lam.real,lam.imag],T=T,shape_max=np.max(abs(dist-1)))
+ return row
+rows=[]
+for p in (.5,1.,1.5):
+ crit=(2-p)**2/(3*(p+2)**2)
+ for f in (.2,.5,.9,1.1,2.):
+  b=f*crit;s=(1-np.sqrt(1-3*b))/3
+  rows.append(test(p,[1-2*s,s,s],True))
+ for _ in range(12):
+  m=rng.dirichlet([1.,.3,.3]);rows.append(test(p,m))
+ for _ in range(4):
+  b=crit*rng.uniform(.15,.8);f=rng.uniform(.1,.9);s=(1-np.sqrt(1-4*(1-f*(1-f))*b))/(2*(1-f*(1-f)))
+  rows.append(test(p,[1-s,s*f,s*(1-f)],True))
+ref=[]
+for p in (.5,1.,1.5):
+ for f in (.5,1.1):
+  b=f*(2-p)**2/(3*(p+2)**2);s=(1-np.sqrt(1-3*b))/3
+  ref.append(test(p,[1-2*s,s,s],True,2e-13))
+sims=[r for r in rows if 'res'in r];print('rows',len(rows),'sims',len(sims),'ref',len(ref),'max determinant',max(r['err'] for r in rows),'max residual',max(r['res'] for r in sims+ref),'energy',max(r['ed'] for r in sims+ref),'ang',max(r['hd'] for r in sims+ref))
+for r in rows[:5]+rows[21:26]+rows[42:47]:print(r)
+for r in ref:print('ref',r['p'],r['beta'],r['res'])
+~~~
+
+Physical prediction: infer masses, orbital period and distance separately in a co-orbital gravitational configuration or controlled central-force analogue. Measure small shape librations from all three separations, resolve both shape modes by generic small excitations, and compare squared frequency sum to orbital frequency squared for Newtonian gravity; independently vary mass ratios in analog experiments. Test growth for beta>1/27. Spectral degeneracy at equality, nonlinear stability/resonances, environmental perturbations, inverse-force calibration and finite observational baselines require separate tests. No evidence of prime-specific dynamics in this finite model. Distinct from AS37: orbital clock is generated by forces with no independently applied clock, but conserved masses still set the dimensionless internal ratio. The shape-mode transition is known celestial mechanics. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped linear result and finite numerical certificate; RETIRED / SUPERSEDED as a universal arithmetic selector. P1/G1 OPEN; manager audit requested. RESUME HERE: no repeat of orbital ratio sweeps, no arithmetic-law promotion. Seek equilibrium that selects the material/mass invariant itself by an independent physical process only if a genuinely distinct observable and manager assignment exist; no reuse of retired composition family. No substantial new discovery or broad falsification; no notification, prior records and schedules unchanged.
