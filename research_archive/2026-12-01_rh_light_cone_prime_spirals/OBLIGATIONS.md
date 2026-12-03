@@ -3035,3 +3035,59 @@ print('runs',runs,'maxerr',maxerr,'stiffness',stiff)
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite-flux calibration and local executed check, independent audit outstanding. No substantial new physical discovery or decisive broad falsification; no user notification. Retire single-channel externally threaded ring stiffness as sufficient arithmetic identification, not general emergent gauge dynamics. P1/G1 OPEN. Integrated M38-audited PG37, I37, PCT37/C44 in manuscript; M38 gravity probe noted as provisional only, no promotion. RESUME HERE: prioritize independently audited PG38 primitive-threshold versus physical continuous spectrum and PCT38 coherent versus kinetic measurements when available; no repeat flux-ring, receiver or fusion scans. Preserve previous research, schedules, protected workflows, old gates and other lanes. No CI registration in separate project.
+
+
+## P-I39 — 2026-12-03 — finite-observation clock of reciprocal band-edge coherence
+
+Preflight: AGENTS 8db0201d, CONTINUITY 61459cfd, research state 9ae17501, log f75c47f2, protocol ca67d897, BOARD M39 65c0c9fb, MANUSCRIPT 6adda91d, OBLIGATIONS c77915a9; PG38/39 db2d6196 and PCT38/39 6963981f. Current conversation and recent integration records consulted; full auxiliary and 23 Nov–1 Dec transcripts not exhaustively recovered. M39 audits PG38/PCT38/I38, integrated separately. PCT38 explicitly noted divergent beating time but did not derive this detector-weighted large-ring crossover. I38 static ground-state flux stiffness is distinct; this is time-dependent local population in a single-particle lattice, not PG39 mixing, PCT39 collisions or M39 gravity. No claim of literature novelty.
+
+Model: even N sites on a fixed ring, a single conserved excitation, real translation-invariant hopping frequencies J_l (l=1,...,6, N>12), twisted boundary phase theta=pi+delta. Equivalent synthetic flux with link phases l theta/N. No primes or zeta amplitudes. Let J1>0, sum_(l>=2) l^2 |J_l|<J1; physical H/hbar eigenfrequencies e(k)=2 sum J_l cos(l k), k_m=(2pi m+theta)/N. Since |sin(l k)|<=l sin k on (0,pi), e strictly decreasing there; only reciprocal degeneracies at delta=0. Norm and full energy conserved. Controls compare nearest-neighbor to independently selected weak longer-range golden, power and signed random hopping.
+
+Prepare the uniform incoherent mixture of localized states in contiguous half A (L=N/2 sites), measure survival share R(T)=1/T integral_0^T Tr(P_A U(t) P_A/L U(t)^dagger) dt. This is a physical mean population, not a fitted exponential or the intrinsic entropy of a pure state. Exact Fourier weights w_mn=|sum_(x in A) exp(i 2pi(m-n)x/N)|^2/(N^2 L); diagonal gives 1/2 total, odd differences give 1/(N^2 L sin^2(pi(m-n)/N)), other nonzero even differences vanish. Weights nonnegative, sum 1. Hence R(T)=sum w_mn sinc((e_m-e_n)T), sinc x=sin x/x. Actual units: J_l inverse seconds, delta dimensionless, T physical seconds. No measurement backaction assumed in ideal ensemble averages (separate identical preparations at each time).
+
+At delta=0 reciprocal partner n=N-1-m; k_m^0=(2pi m+pi)/N. Partner weights w_mn=1/(N^2 L sin^2 k_m^0), summing to 1/N by PCT38. Exact partner splitting at nonzero delta is -4 sum J_l sin(l k_m^0) sin(l delta/N). For fixed N and u>0 choose T=u N^2/(4 J1 |delta|); as delta->0 nonpartner terms vanish individually (fixed nonzero gaps), and N(R-.5) tends to N sum_m w_(m,partner) sinc(u N sum_l (J_l/J1) l sin(l k_m^0)). This is a sequential limit; no uniform detuning limit claimed. Then N->infinity through even N: at each band edge two sides give weights tending individually to 2/(pi^2 r^2), r positive odd; their arguments tend in magnitude to pi r u c0/J1 or pi r u cpi/J1, where c0=sum l^2 J_l, cpi=sum (-1)^(l+1) l^2 J_l. Dominated convergence follows by bounding N^-2 csc^2 k by constant times inverse squared odd-index distance to nearest edge (sin x>=2x/pi for x in [0,pi/2]); tails vanish uniformly as edge index cutoff tends to infinity. Curvatures are strictly positive under stated hypothesis. Thus the detector-weighted limiting normalized excess equals [F(u c0/J1)+F(u cpi/J1)]/2, where F(v)=8/pi^2 sum_(r positive odd) sinc(pi r v)/r^2. At u=0 interpret by continuous extension of limit, not literal T=0 (where R=1).
+
+To evaluate F, the period-2 triangular function g(v)=1-2v for 0<=v<=1, g(v)=2v-3 for 1<=v<=2 has cosine coefficients 8/(pi^2 r^2) for odd r, zero for even r (integration by parts). Integrate its uniformly convergent series: F(v)=integral_0^v g(t)dt/v. Thus F(v)=1-v on 0<v<=1; for any v>0 set z=v mod 2, F(v)=(z-z^2)/v for z<=1, (z-1)(z-2)/v otherwise. In particular nearest-neighbor detector excess disappears first at scaled time u=1 in this sequential limit, not at T~N/(J1 |delta|) estimated from generic bulk splittings. It is band-edge dominated, T~N^2/(4 J1 |delta|), with a universal triangular-integral crossover for nearest neighbor; longer-range perturbations split the two curvature scales without changing the 1/N static memory. This does not imply pointwise population relaxation, universal physical time, an RH half threshold, or prime modes. F may become negative (a finite-time average relative to baseline). Physical discriminator: independently measure near-edge band curvatures, flux offset, ring size and ensemble population; plot normalized excess vs calibrated u and compare two curvature prediction. Coherence lifetime, disorder, finite observation window, preparation and readout errors must be controlled before extrapolating. Ideal single-particle hopping (not long-range interacting spin Jordan-Wigner extension).
+
+Executed local Python NumPy /tmp/pi39.py, OPENBLAS_NUM_THREADS=1, exit 0. Four hopping profiles, five even N=32,64,128,256,512, delta=1e-5, eight u=.1,.25,.5,.75,1,1.25,1.75,2: 160 analytic finite-time spectral population evaluations and 16 independent direct unitary checks at N=32, t=0,1,10,100. All assertions passed. Maximum normalized nonpartner discrepancy 1.2740356885032611e-5 at sampled delta; max norm drift 7.771561172376096e-16, mean-energy discrepancy 4.318953562775633e-16 in hbar J1 units, direct population difference 2.1094237467877974e-15. Max partner crossover discrepancy at N=32 to 512: nearest .01619309076 -> .00011069846; golden .02038444451 -> .00004498915; power .02025129487 -> .00004521205; random .01319205893 -> .00000567559. c0,cpi/J1: nearest 1,1; golden 1.25,.96365913897; power 1.25,.95179976553; random 1.09010947265,.86460798138. Model sizes, coupling amplitudes, phases, seed and detuning investigator-selected, not fitted. This tests ideal coherent evolution, no lab, finite-temperature or dephasing model, independent CI replay or novel fundamental law. No inferred asymptotics from finite numerics (sequential proof above).
+
+Reproduction (executed equivalent logic):
+~~~python
+import numpy as np
+rng=np.random.default_rng(391203)
+phi=(1+np.sqrt(5))/2
+l=np.arange(1,7,dtype=float)
+models={'nearest':np.array([1.,0,0,0,0,0])}
+for name,a in [('golden',phi**(-l[1:])),('power',l[1:]**-1.5),('random',rng.uniform(-1,1,5))]:
+ models[name]=np.r_[1., .25*a/np.sum(l[1:]**2*abs(a))]
+def F(u):
+ u=np.asarray(u); v=u%2
+ return np.divide(np.where(v<=1,v-v*v,(v-1)*(v-2)),u,out=np.ones_like(u,dtype=float),where=u!=0)
+max_background=0.;max_energy=0.;max_norm=0.;max_direct=0.;runs=0;checks=0
+for name,J in models.items():
+ c0=np.sum(l*l*J);cp=np.sum((-1.)**(l+1)*l*l*J);assert min(c0,cp)>.7
+ errs=[]
+ for N in (32,64,128,256,512):
+  m=np.arange(N);k=(2*np.pi*m+np.pi)/N;L=N//2;d=m[:,None]-m[None,:];w=np.zeros((N,N));odd=d%2!=0;w[odd]=1/(N*N*L*np.sin(np.pi*d[odd]/N)**2);np.fill_diagonal(w,L/N**2);pair=N-1-m;wp=w[m,pair];assert abs(w.sum()-1)<1e-12 and abs(wp.sum()-1/N)<1e-12
+  E0=2*np.cos(k[:,None]*l)@J
+  assert np.max(abs(E0-E0[pair]))<1e-12
+  delta=1e-5;k1=k+delta/N
+  ed=-4*np.sum(J*np.sin((k1[:,None,None]+k1[None,:,None])*l/2)*np.sin((k1[:,None,None]-k1[None,:,None])*l/2),axis=2)
+  ed[m,pair]=-4*np.sum(J*np.sin(k[:,None]*l)*np.sin(delta*l/N),axis=1)
+  ed[pair,m]=-ed[m,pair]
+  errors=[]
+  for u in (.1,.25,.5,.75,1.,1.25,1.75,2.):
+   T=u*N*N/(4*delta);R=np.sum(w*np.sinc(ed*T/np.pi));P=N*np.sum(wp*np.sinc(ed[m,pair]*T/np.pi));B=N*(R-.5)-P
+   target=(F(c0*u)+F(cp*u))/2;errors.append(abs(P-target));max_background=max(max_background,abs(B));assert abs(B)<.002,(name,N,u,B);runs+=1
+  errs.append(max(errors));assert errs[-1]<.15
+  if N==32:
+   V=np.exp(1j*np.arange(N)[:,None]*k1[None,:])/np.sqrt(N);E=2*np.cos(k1[:,None]*l)@J;H=(V*E)@V.conj().T
+   for t in (0.,1.,10.,100.):
+    U=(V*np.exp(-1j*E*t))@V.conj().T;D=U[:,:L]/np.sqrt(L);norm=np.sum(abs(D)**2);energy=np.trace(D.conj().T@H@D).real;ref=np.trace(H[:L,:L]).real/L
+    direct=np.sum(abs(D[:L])**2);spectral=np.sum(w*np.cos(ed*t));max_norm=max(max_norm,abs(norm-1));max_energy=max(max_energy,abs(energy-ref));max_direct=max(max_direct,abs(direct-spectral));assert max(abs(norm-1),abs(energy-ref),abs(direct-spectral))<1e-10;checks+=1
+ assert errs[-1]<.012 and errs[-1]<errs[0],(name,errs)
+ print(name,'curvature',c0,cp,'max errors',errs)
+print('runs',runs,'time checks',checks,'max background',max_background,'norm',max_norm,'energy',max_energy,'direct',max_direct)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, pending independent audit of sequential limit and detector weighting. PCT38's generic inverse splitting is not incorrect; it is insufficient to specify this particular averaged detector. No substantial physical discovery notification warranted. Retire reciprocal band-edge memory as sufficient arithmetic selector, not all coherent dynamics. P1/G1 OPEN. RESUME HERE: no additional static ring or flux scans. Integrate PG39 and PCT39 only after independent manager audit; prioritize truly distinct autonomous dynamics instead of generic detector refinements. Prior records, schedules, protected workflows and old gates unchanged.
