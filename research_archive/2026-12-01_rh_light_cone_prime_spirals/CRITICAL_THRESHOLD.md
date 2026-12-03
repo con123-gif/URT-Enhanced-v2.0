@@ -5328,3 +5328,88 @@ for g in [.05,.02,.01,.005]:
 ~~~
 
 Manager handoff M42/PCT42: autonomous conservative return clock yields N² coherent weak transfer and independently calculated tanh² slow-count depletion at calibrated resonance; phase scrambling yields ordinary additive mean, generic detuning produces predicted bounded geometric sums, near-resonant random control gives high gain. No universally selected threshold or arithmetic spectrum. P1/G1 OPEN. RESUME HERE: avoid further contact parameter sweeps; independently audit first-order timing cancellation, uniform slow-count expansion and modal share. Manager may allocate a genuinely different autonomous mechanism for dynamically changing clock/geometry, preferably an independently conserved quantity not already exhausted by other lanes. No substantial new fundamental discovery or decisive broad falsification, no routine user notification warranted. Previous evidence and schedules preserved.
+
+
+## PCT43 — 2026-12-03 — autonomous phase pinning with constitutive flatness and inertial bistability
+
+Preflight: AGENTS 8db0201d, docs/RESEARCH_STATE f6d32134, RESEARCH_LOG 4124ec61, RESEARCH_PROTOCOL ca67d897, CONTINUITY_PROTOCOL 61459cfd, BOARD 2ab28b6e latest M43, PCT42 c9c19f57 read; reviewed all PCT headings and searched main PCT and BOARD for Kuramoto, washboard, Josephson, synchronization. M43 assigns bounded autonomous noncommensurate phase selection, no fluid counterflow or tuned contact; this is distinct from PG's free geometric rotor. Separate Cathedral CI PASS 1ef939e run 47114113465, not PCT certificate. Auxiliary archives and historical chats not exhaustively searched. No Cathedral files or gates altered.
+
+Hypothesis: two continuously powered physical oscillators with independently measured incommensurate free rates can autonomously select a common clock through local reciprocal mechanical coupling, without conditioned phase preparation. Is the resulting critical exponent independent of the material torque law? Model two rotors with angles theta1,theta2, inertia I, equal viscous drag b, constant torques tau1>tau2>0 and interaction potential U(delta), delta=theta1-theta2, U'=K*g(delta), g odd periodic, max g=1. Physical units: theta dimensionless, I in kg m², b in kg m²/s, K and tau in N m. Equations I*theta1''=tau1-b*theta1'-K*g(delta), I*theta2''=tau2-b*theta2'+K*g(delta). Exact energy E=I*(w1²+w2²)/2+U, dE/dt=tau1*w1+tau2*w2-b*(w1²+w2²). Total mechanical angular momentum obeys I*d(w1+w2)/dt=tau1+tau2-b*(w1+w2); internal torque cancels, angular momentum is exchanged with motor and bath, not claimed conserved in driven subsystem. Zero drive/drag limit is conservative and not attracting. No externally timed torque or prescribed common phase. Bare rates tau_i/b measured with K=0; at a stable locked equilibrium they converge to (tau1+tau2)/(2b). Relative equation I*delta''+b*delta'=D-2K*g(delta), D=tau1-tau2. The numerical factor 2 comes from reciprocal torque and has no RH interpretation. Static lock exists for D<2K when a rising branch intersects D/(2K). Linear relative stability there follows from I*s²+b*s+2K*g'=0. Above threshold no stationary lock. Inertial coexistence can occur below threshold.
+
+Overdamped limit I=0, dimensionless time s=2Kt/b, d=D/(2K), excess e=d-1>0. Exact mean slip frequency v=2pi/[integral_0^{2pi} 1/(e+1-g(delta)) ddelta]. Physical slip rate (2K/b)*v. If a unique torque maximum has 1-g(delta0+x)=a*x^(2m)+o(x^(2m)), a>0, rescale x=(e/a)^(1/(2m))*z in the bottleneck integral; away from max integral bounded. Dominated convergence on a small max neighborhood (uniform comparable x^(2m)) gives T~e^(1/(2m)-1)*a^(-1/(2m))*(pi/m)*csc(pi/(2m)); hence v~2m*a^(1/(2m))*sin(pi/(2m))*e^(1-1/(2m)). The square-root onset emerges for ordinary quadratic maxima without being inserted into the dynamics. Quartic and sextic maxima give 3/4 and 5/6. Exact smooth realizable periodic torque family g_m(delta)=integral_0^{sin(delta)}(1-u²)^(m-1)du / J_m, J_m=integral_0^1(1-u²)^(m-1)du. Unique positive max at pi/2, a=1/(2m*J_m), J_m=2^(2m-2)*Beta(m,m). m=1 is ordinary sine with exact v=sqrt(e*(2+e)). m=2 g=(9 sin delta+sin 3delta)/8; m=3 polynomial sin delta*(1+cos² delta/2+3cos⁴ delta/8). These are deliberately chosen constitutive power controls, not generated arithmetic indices. Each odd torque has a periodic potential. Mix g2 with fraction r of g1; any fixed r>0 gives quadratic asymptote a=r/2, and for small r crossover excess scale of order r² from equating quadratic/quartic deficits. The mixed family shows that apparent critical exponents depend on measurement window. Random harmonic controls g=(sin delta+c sin 3delta)/(1-c), c in [-.09,.10], monotone as function of sin(delta) because derivative proportional to 1+3c-12c sin²(delta)>0. All generic quadratic maxima. At fixed e, phase slips dissipate relative work: relative drag loss (b/2)*integral delta_dot² dt = pi*D for a periodic running velocity over one full slip, because potential and relative kinetic energy return. This is independent of common motor power and is measurable; not an arithmetic law.
+
+Executed local Python NumPy/SciPy: 86 independent overdamped quadrature evaluations and 19 full two-rotor integrations (including two perturbed locked states and one refined running trajectory). Final assertions succeeded. For e=1e-8 to 1e-9, measured slopes .50000000098, .74998777658, .83321742818; prefactor relative errors at 1e-9: 2.50e-10, 1.30e-5, 2.31e-4. Eight random harmonic slopes .49998287–.50005047. r=.001 mixed slope .531351 in same window, r=.01 .503551, r=.1 .500333. Initial run failed fixed .003 tolerance at r=.01 because finite-window crossover not complete; refined excess window 1e-10 to 1e-11, not relaxed tolerance: slopes .50036023, .50003334, .50000000001 for r=.01,.1,1. Nine full integrations at d=.8, I=.15, b=1,K=.5, bare ratios phi, 2^.37, and seeded random controls, arbitrary initial phases and free-running initial velocities, all locked to within 2.3e-15 mean slip rate over final 50 time units. Same d=.8 and same hardware at I=5 or 10: initialized near the stable equilibrium, lock persisted (perturbed slip <=1.71e-7); independently initialized with high relative speed, running final-window slip .76078915 or .78535987. Thus existence of stable lock is not global dynamical selection; different initial states at identical drive give distinct late-time behavior on tested window. Not an analytical proof of a stable running limit cycle. At d=1.25,I=.15 all three torque controls slipped (.75630,.63664,.60753), estimates over finite window rather than exact asymptotic averages. Maximum absolute energy budget discrepancy 1.411e-10, momentum ledger 3.56e-15, physical units normalized to b=1,2K=1. Refined running trajectory agreed at displayed precision. No zeta or prime inputs. Golden bare ratio no privileged locking.
+
+Experiment proposal: two constant-torque motors with magnetic coupling or programmable passive torsional potential, calibrated torque curve from quasistatic angular scan, independently measured drag and inertia; sweep torque mismatch, measure mean relative revolution frequency and heat/power in relative coordinate. Test ordinary versus flattened max and perturb it by small sinusoidal component; the crossover scales as r². For low damping compare prepared slow and fast starts at identical control settings; record finite observation window and thermal noise. Finite inertia, torque ripple, higher modes, temperature and inability to resolve tiny excess limit applicability of asymptotic overdamped exponents. The ideal flat max is tuned and structurally unstable, not spontaneously generated. Ordinary Adler/driven pendulum physics known (background: https://elib.dlr.de/143823/1/PhysRevB.104.054517.pdf ; Strogatz Nonlinear Dynamics and Chaos, section 8.5). No assertion of novelty for synchronization or hysteresis. This run establishes a scoped constitutive counterexample to universal onset across passive reciprocal phase couplings, not broad falsification of RH-as-physics. No laboratory verification.
+
+Executed certificate (local Python, OPENBLAS_NUM_THREADS=1; minor comment clarifications):
+~~~python
+import numpy as np
+from scipy.integrate import quad, solve_ivp
+from scipy.special import betainc, beta
+from scipy.optimize import brentq
+from math import pi
+rng=np.random.default_rng(4307)
+def deficit(x,m): return 2*betainc(m,m,np.sin(x/2)**2)
+def a_m(m): return 1/(2*m*(2**(2*m-2)*beta(m,m)))
+def speed(e,f):
+    T=2*quad(lambda x:1/(e+f(x)),0,pi,epsabs=1e-9,epsrel=3e-11,limit=350,points=[.001,.01,.1])[0]
+    return 2*pi/T
+es=10.**np.arange(-2,-10,-1); errors=[]
+for m in [1,2,3]:
+    f=lambda x,m=m:deficit(x,m)
+    v=np.array([speed(e,f) for e in es]);p=1-1/(2*m);a=a_m(m);pref=2*m*a**(1/(2*m))*np.sin(pi/(2*m))
+    slope=np.log(v[-2]/v[-1])/np.log(10);err=abs(v[-1]/(pref*es[-1]**p)-1);errors.append(err)
+    print('flatness',m,'a',a,'slope',slope,'pred',p,'relative prefactor error',err)
+    assert abs(slope-p)<.002 and err<.003
+    if m==1: assert max(abs(v/np.sqrt(es*(2+es))-1))<2e-8
+for r in [0,.001,.01,.1,1]:
+    f=lambda x,r=r:(1-r)*deficit(x,2)+r*deficit(x,1)
+    vv=np.array([speed(e,f) for e in es]); slopes=np.log(vv[:-1]/vv[1:])/np.log(10)
+    print('mix',r,'slopes',np.round(slopes,6))
+    if r>=.01:
+        z1,z2=[speed(e,f) for e in [1e-10,1e-11]]; refined=np.log(z1/z2)/np.log(10);print("refined slope",refined);assert abs(refined-.5)<.003
+for c in rng.uniform(-.09,.10,8):
+    f=lambda x,c=c:2*(np.sin(x/2)**2-c*np.sin(3*x/2)**2)/(1-c)
+    v1,v2=[speed(e,f) for e in es[-2:]];p=np.log(v1/v2)/np.log(10)
+    print('random harmonic',c,'slope',p);assert abs(p-.5)<.001
+def U(delta,m,K):
+    c=np.cos(delta)
+    if m==1:return -K*c
+    if m==2:return -K*(c+c**3/6)
+    if m==3:return -K*(c+c**3/6+3*c**5/40)
+    raise ValueError(m)
+def run(m,d,r,I,initial,rtol=2e-9):
+    K=.5;t2=d/(r-1);tau=np.array([t2+d,t2]); y0=np.r_[initial,[0.,0.]]
+    def fun(t,y):
+        th=y[:2];w=y[2:4];g=1-deficit(th[0]-th[1]-pi/2,m);F=K*g
+        acc=(tau-w+np.array([-F,F]))/I
+        return np.r_[w,acc,tau@w,w@w]
+    def energy(y):return I/2*np.sum(y[2:4]**2,axis=0)+U(y[0]-y[1],m,K)
+    sol=solve_ivp(fun,(0,250),y0,rtol=rtol,atol=rtol/20,method='DOP853',max_step=min(.1,I/2),dense_output=True)
+    assert sol.success
+    y=sol.sol(np.linspace(0,250,1001));E=energy(y);res=E-E[0]-(y[4]-y[5]);err=max(abs(res))
+    slip=((y[0,-1]-y[1,-1])-(y[0,-201]-y[1,-201]))/50
+    mom=max(abs(y[2]+y[3]-tau.sum()-(initial[2]+initial[3]-tau.sum())*np.exp(-np.linspace(0,250,1001)/I)))
+    print('full',m,d,r,I,initial,'slip',slip,'energy err',err,'momentum err',mom)
+    assert err<2e-5 and mom<2e-7
+    return slip,err
+phi=(1+np.sqrt(5))/2
+out=[]
+for m in [1,2,3]:
+    for r in [phi,2**.37,1.4+float(rng.random())]:
+        d=.8; t=d/(r-1);out.append(run(m,d,r,.15,[float(rng.uniform(-pi,pi)),0,t+d,t]))
+assert max(abs(s) for s,e in out)<1e-6
+d=.8;r=phi;t=d/(r-1);delta=brentq(lambda q:np.sin(q)-d,0,pi/2)
+for I in [5,10]:
+    v=(2*t+d)/2
+    lock=run(1,d,r,I,[delta,0,v,v]);running=run(1,d,r,I,[0,0,t+d+1,t-1]);assert abs(lock[0])<1e-8 and running[0]>.3
+for m in [1,2,3]:
+    d=1.25;r=phi;t=d/(r-1);s,e=run(m,d,r,.15,[0,0,t+d,t]);assert s>.1
+d=.8;r=phi;t=d/(r-1);v=t+d/2
+for I in [5,10]:
+    s,e=run(1,d,r,I,[delta+.1,0,v+.02,v-.02]);assert abs(s)<1e-6
+s,e=run(1,d,r,5,[0,0,t+d+1,t-1],rtol=2e-11);assert abs(s-.7607891539008937)<1e-6
+~~~
+
+Manager handoff M43/PCT43: autonomous noncommensurate phase preparation works with continuous motor power and drag, but ordinary reciprocal dynamics yields constitutive-dependent onset exponent and inertia-dependent accessibility. Square-root generic, higher-order flatness controls give other exponents and revert with perturbation. Do not conflate slip exponent with critical-line energy or claim a discovery of standard synchronization. No arithmetic-specific observable. Independent audit requested on prefactor, power-control smoothness and finite-window vs asymptotic coexistence. P1/G1 OPEN. RESUME HERE: retire further two-rotor synchronization sweeps; ask manager to allocate a distinct locally self-generated scale constraint, e.g. a phase-slip process with dynamically evolving constitutive geometry only if nonoverlapping other lanes; do not simply add tunable harmonics or impose flatness. No substantial fundamental discovery or decisive broad falsification, no routine user notification. Previous evidence and schedules preserved.
