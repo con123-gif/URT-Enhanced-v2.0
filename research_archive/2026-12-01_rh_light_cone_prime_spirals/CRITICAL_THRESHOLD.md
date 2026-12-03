@@ -3745,3 +3745,78 @@ for W in [10,100,1000,10000]:
 Physical test: impedance-calibrated transmission line or acoustic waveguide, matched leads, measure flux S21 spectrum and direct arrival by short pulse time gating. Compare length changes without changing impedances, grading with same endpoint mismatch, and matched passive attenuation. Use finite bandwidth below higher-mode cutoff, calibrate source/detector and loss; exact full-period mean only in nondispersive commensurate ideal model. Incommensurate asymptotic mean may not be accessible in a real finite-band apparatus. Static externally prescribed material, no equilibrium or self-organized lengths; the ideal loss model is not a microscopic derivation. The measured log invariant is a generic composition law, not evidence that RH is a physical law.
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the finite scalar composition and numerical certificate. Manager handoff: M31 assignment completed; generic minimum-phase transmission invariant not a new physical discovery. P1 OPEN. No independent audit or CI verdict for this embedded code. No protected file, schedule or historical evidence changed. RESUME HERE: retire scalar series composition as an arithmetic generator. Investigate whether independently generated parallel-path interference introduces a measurable zero-sensitive composition correction (rather than another scalar impedance sweep); distinguish finite-network transmission zeros from zeta zeros and coordinate with manager/scattering lane first. No user notification warranted.
+
+
+## PCT32 — 2026-12-03: passive parallel-path transmission zeros and a measurable winding transition
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, M32 BOARD f300ec7b, PCT31 CRITICAL_THRESHOLD 532a8c54, SCATTERING 9a87e999 read. M32 explicitly assigned parallel-path zero-sensitive correction to this lane; SCATTERING works on cavity/rotor dynamics, not passive feed-forward interferometry. PCT31 established a scoped scalar series minimum-phase identity, manager accepted algebraically. No change to Cathedral queue, protected files or schedules; unrelated Cathedral histories and other specialist notes not exhaustively retrieved. Local script saved before execution, one append-only research commit per session. P1 OPEN.
+
+Hypothesis: causal wave propagation combined with passive parallel-path interference might independently protect a transmission-zero boundary, detectable in power and phase without any arithmetic input. Contrast PCT31's scalar series composition with a multiport lossless splitter, independent nondispersive delay lines and a lossless recombiner. Each line propagates a normalized traveling wave at positive speed, with transit time tau0+j Delta, tau0>0 and Delta>0. Unit input flux; splitter injects vector sqrt(p_j), recombiner selected port projects onto sqrt(q_j), p,q positive probability vectors. Real orthogonal completions exist, realizable ideally by beam splitters; independently adjustable constant phases phi_j and matched attenuators eta_j in (0,1]. At exp(-i omega t) convention the measured amplitude is exp(i omega tau0) P(z), z=exp(i omega Delta), P(z)=sum_j c_j z^j, c_j=sqrt(p_j q_j) eta_j exp(i phi_j). The common phase is removed by a calibrated direct reference delay, not an arbitrary gauge for winding. All times have time units, omega*Delta dimensionless; c_j are flux-normalized dimensionless amplitudes. Orthogonal output projection gives sum_port T=sum_j p_j eta_j^2, exactly one for eta=1. Loss here means actual absorption in matched arms; in lossless model single-port missing flux is routed into other ports. No arithmetic or golden parameters used. Commensurate lengths are a modeling choice, not a derived hierarchy.
+
+Exact prediction: for c_0,c_m nonzero and no roots on |z|=1, with roots a_k of P(z),
+  <log T> = 2 log|c_0| + 2 sum_(|a_k|<1) log(1/|a_k|),
+  W = (1/(2pi)) integral_0^(2pi) Re[z P'(z)/P(z)] dtheta = number of roots |a_k|<1 (multiplicity).
+The first average is over one frequency period 2pi/Delta; factorization into linear terms and the power-series average of log|1-b exp(i theta)|=0 for |b|<1 proves the formula (or Jensen's formula); argument principle gives W. The log identity remains valid as an integrable boundary limit at isolated real-axis zeros; W not defined on such a crossing. For each |a|<1, omega solutions have Im omega=-log|a|/Delta>0. These are transmission zeros, NOT growing modes or poles; the impulse response is finite and passive regardless of zero location. The mean excess group delay (d arg H/d omega with our convention, referenced to tau0) is Delta W, when no real-axis zero; local group delay need not be a front velocity. All of this is ordinary finite-impulse-response/minimum-phase theory (background https://en.wikipedia.org/wiki/Minimum_phase); no priority claim.
+
+Two-arm case: a=sqrt(p q) eta0, b=sqrt((1-p)(1-q)) eta1, c=(a,b exp(i phi)). With eta0=1, zero radius=a/b, and the winding changes 1->0 at p_c=eta1^2(1-q)/(q+eta1^2(1-q)), from balance a=b, not an imposed half. For p=p_c an output notch goes exactly dark at theta=pi-phi; power minimum=(a-b)^2 and maximum=(a+b)^2. Broadband geometric mean=max(a,b)^2, in contrast to earliest-pulse power a^2. The physically measurable threshold is nonuniversal: it shifts with recombiner and arm loss, while causality/passivity remain intact. No independent equilibrium critical exponent emerges. Even lossless symmetric geometries can have either winding. In the multiarm model each zero crossing changes W by signed multiplicity; no constraint forces the zeros onto the real-frequency axis or onto an RH-related line.
+
+Stronger control: reverse/conjugate coefficients, P_rev(z)=z^m conjugate(P(1/conjugate(z))). For |z|=1, |P_rev|=|P| exactly, yet roots reflect a->1/conjugate(a), so W_rev=m-W. Both devices physically realizable with reversed p,q,eta and negated reversed phases; delays remain positive and earliest reference fixed. They have identical power spectra at every real frequency but different pulse-onset energy and generally different phase winding. In particular no scalar power spectrum can infer the root-side count in this model, even with all-frequency data and strict passivity. This exact ambiguity does not require random noise or finite bandwidth. It is a known all-pass ambiguity, a scoped obstruction to interpreting a power spectrum as proof of a physical zero-exclusion law, not a no-go for other observables or for RH as physics. Need coherent phase or calibrated time-domain impulse response to distinguish the mirror devices.
+
+Executed local NumPy /tmp/pct32.py with OPENBLAS_NUM_THREADS=1, exit 0, 32768 offset frequency samples per case. 78 primary models: 30 two-arm split/loss controls, 16 power-law/flat splitter profiles of 3/5/8/12 arms and random static phases, 32 seeded random simplex profiles, phases and attenuation. All root gaps >.001 (minimum .00146964746), maximum output-flux discrepancy 1.11022e-15, mean-log/root-formula discrepancy 2.13163e-14 and winding/root-count discrepancy 6.21725e-15; W range 0..8. Independent calculations: output fields via full orthogonal recombiner, polynomial evaluation, polynomial root sum, sampled log average and sampled analytic phase derivative. 6 mirror systems and 12 bracketing threshold systems bring total to 96 spectral calculations; all assertions succeeded. Mirrored p=[.8,.2] gave power spectra differing by at most 1.33227e-15, W=0 vs 1, onset powers .64 vs .04 (both geometric mean .64); p=[.52,.31,.12,.05] max difference 1.88738e-15, W=0 vs 3, onset .2704 vs .0025 (geomean .2704); p=[.07,.2,.1,.63] max diff 1.11022e-15, W=3 vs 0, onset .0049 vs .3969 (geomean .3969). Thresholds for q=.2,.37,.79 with eta1=1 were .8,.63,.21; with eta1=.6 were .5901639344,.3800268097,.0873382625. All +/- .01 brackets gave W=1 then 0. Incoherent null: 100000 independently randomized phase vectors with p=q=[.52,.31,.12,.05] yielded mean port power .38531410 vs exact sum p_j^2=.3834, Monte Carlo SE .00080320; no coherent cancellation in phase-averaged intensity, not a statement about phase-averaged log power. No statistical significance claim beyond this check. The numerical certificate is not a validated error enclosure near the unit circle; exact crossing itself derived rather than quadrature-tested.
+
+Reproduction (executed Python):
+~~~python
+import numpy as np
+rng=np.random.default_rng(3212)
+# z=exp(+i omega Delta); actual delay convention exp(-i omega t)
+def calc(p,q,phase,eta,N=32768):
+    p=np.array(p);q=np.array(q);eta=np.array(eta);phase=np.array(phase)
+    assert abs(p.sum()-1)<1e-12 and abs(q.sum()-1)<1e-12
+    c=np.sqrt(p*q)*eta*np.exp(1j*phase)
+    Q,_=np.linalg.qr(np.column_stack((np.sqrt(q),np.eye(len(q))[:,1:])))
+    Q[:,0]*=np.sign(Q[:,0]@np.sqrt(q))
+    t=(np.arange(N)+.371)*2*np.pi/N
+    z=np.exp(1j*t);m=np.arange(len(c));A=np.sqrt(p)*eta*np.exp(1j*(t[:,None]*m+phase))
+    out=A@Q;H=out[:,0];T=abs(H)**2
+    flux=np.max(abs(np.sum(abs(out)**2,axis=1)-np.sum(p*eta**2)))
+    assert flux<1e-12 and max(abs(H-np.polynomial.polynomial.polyval(z,c)))<1e-12
+    roots=np.polynomial.polynomial.polyroots(c);r=abs(roots)
+    pred=2*np.log(abs(c[0]))-2*np.log(r[r<1]).sum()
+    inside=int(np.sum(r<1)); gap=min(abs(r-1))
+    hprime=np.polynomial.polynomial.polyval(z,m*c)
+    winding=np.mean(np.real(hprime/H))
+    mean=np.mean(np.log(T))
+    if gap>.001:
+        assert abs(mean-pred)<1e-8 and abs(winding-inside)<1e-8
+    return c,mean,pred,winding,inside,gap,flux,T
+rows=[]
+for p0 in [.13,.28,.42,.67,.84]:
+    for q0 in [.2,.37,.79]:
+        for eta1 in [1.,.6]:
+            p=[p0,1-p0];q=[q0,1-q0]
+            a=calc(p,q,[0,.37],[1,eta1]);b=abs(a[0]);assert abs(a[2]-2*np.log(max(b)))<1e-12
+            rows.append(a)
+for m in [3,5,8,12]:
+    for exponent in [-1.3,0.,.7,2.]:
+        p=np.arange(1,m+1)**exponent;p/=p.sum()
+        q=np.arange(1,m+1)**(-.7);q/=q.sum()
+        rows.append(calc(p,q,rng.uniform(-np.pi,np.pi,m),np.ones(m)))
+for _ in range(32):
+    m=int(rng.integers(3,13));p=rng.dirichlet(np.ones(m));q=rng.dirichlet(np.ones(m));phase=rng.uniform(-np.pi,np.pi,m);eta=rng.uniform(.5,1.,m)
+    rows.append(calc(p,q,phase,eta))
+print('cases',len(rows),'checked',sum(a[5]>.001 for a in rows),'max flux',max(a[6] for a in rows),'max mean error',max(abs(a[1]-a[2]) for a in rows if a[5]>.001),'max winding error',max(abs(a[3]-a[4]) for a in rows if a[5]>.001),'min gap',min(a[5] for a in rows),'winding range',min(a[4] for a in rows),max(a[4] for a in rows))
+for p in [np.array([.8,.2]),np.array([.52,.31,.12,.05]),np.array([.07,.2,.1,.63])]:
+    phase=rng.uniform(-np.pi,np.pi,len(p));a=calc(p,p,phase,np.ones(len(p)));b=calc(p[::-1],p[::-1],-phase[::-1],np.ones(len(p)))
+    err=max(abs(a[-1]-b[-1]));assert err<1e-12 and a[4]+b[4]==len(p)-1
+    print('mirror',p,'power diff',err,'winding',a[4],b[4],'direct power',abs(a[0][0])**2,abs(b[0][0])**2,'geomean',np.exp(a[1]))
+for q in [.2,.37,.79]:
+    for eta in [1.,.6]:
+        pc=eta**2*(1-q)/(q+eta**2*(1-q));lo=calc([pc-.01,1-pc+.01],[q,1-q],[0,.37],[1,eta]);hi=calc([pc+.01,1-pc-.01],[q,1-q],[0,.37],[1,eta]);assert lo[4]==1 and hi[4]==0
+        print('boundary',q,eta,pc,'winding',lo[4],hi[4])
+p=np.array([.52,.31,.12,.05]);phi=rng.uniform(-np.pi,np.pi,(100000,len(p)));y=abs(np.exp(1j*phi)@p)**2;pred=p@p;se=y.std(ddof=1)/np.sqrt(len(y));assert abs(y.mean()-pred)<5*se
+print('incoherent',y.mean(),pred,se)
+~~~
+
+Physical protocol: calibrated optical or microwave interferometer with two independently adjustable splitters, known differential delay Delta and matched attenuation. Measure complex S21 and all output power simultaneously, first pulse via time gating. Sweep p through predicted p_c at fixed q and eta, verify phase winding switches by one while total flux remains unchanged in lossless case and the output notch reaches zero. Reverse coupling weights and conjugate phases at identical delays, compare magnitude equality and group-delay difference Delta. With q=.2, eta1=.6, the prediction is p_c=.5901639344, not .5. Model is nondispersive feed-forward, prescribed delays and couplers, not autonomous scale selection; real coupler dispersion, reflections, bandwidth, measurement noise and phase reference can spoil exact identities. No empirical run or independent CI verdict. No zeta modes, primes or universal threshold generated.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite passive interferometer composition, zero correction, phase-only distinction and local certificate. Manager handoff: M32 assignment completed; ordinary interference yields tunable boundary, even full power spectra do not identify zero sides. Retire this passive fixed-geometry family as a source of universal zero exclusion; no fundamental discovery or decisive general falsification. P1 OPEN, independent audit requested. RESUME HERE: rather than sweep more splitters, investigate a self-consistent dynamical feedback mechanism that could select amplitude balance without prescribing symmetry, e.g. competition of two independently pumped modes sharing a finite resource with explicit power input/output, calibrated detuning and randomized controls. First coordinate with zero-exclusion/scattering/manager lanes to avoid repeating existing reciprocal-mode work; require stable balance against independently perturbed losses rather than merely an equal-amplitude engineered fixed point. No user notification warranted.
