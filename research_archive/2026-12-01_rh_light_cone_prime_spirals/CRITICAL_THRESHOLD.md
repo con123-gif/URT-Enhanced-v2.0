@@ -3820,3 +3820,679 @@ print('incoherent',y.mean(),pred,se)
 Physical protocol: calibrated optical or microwave interferometer with two independently adjustable splitters, known differential delay Delta and matched attenuation. Measure complex S21 and all output power simultaneously, first pulse via time gating. Sweep p through predicted p_c at fixed q and eta, verify phase winding switches by one while total flux remains unchanged in lossless case and the output notch reaches zero. Reverse coupling weights and conjugate phases at identical delays, compare magnitude equality and group-delay difference Delta. With q=.2, eta1=.6, the prediction is p_c=.5901639344, not .5. Model is nondispersive feed-forward, prescribed delays and couplers, not autonomous scale selection; real coupler dispersion, reflections, bandwidth, measurement noise and phase reference can spoil exact identities. No empirical run or independent CI verdict. No zeta modes, primes or universal threshold generated.
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite passive interferometer composition, zero correction, phase-only distinction and local certificate. Manager handoff: M32 assignment completed; ordinary interference yields tunable boundary, even full power spectra do not identify zero sides. Retire this passive fixed-geometry family as a source of universal zero exclusion; no fundamental discovery or decisive general falsification. P1 OPEN, independent audit requested. RESUME HERE: rather than sweep more splitters, investigate a self-consistent dynamical feedback mechanism that could select amplitude balance without prescribing symmetry, e.g. competition of two independently pumped modes sharing a finite resource with explicit power input/output, calibrated detuning and randomized controls. First coordinate with zero-exclusion/scattering/manager lanes to avoid repeating existing reciprocal-mode work; require stable balance against independently perturbed losses rather than merely an equal-amplitude engineered fixed point. No user notification warranted.
+
+
+## PCT33 — 2026-12-03: finite-resource pumped oscillator competition and fragility of balance
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, BOARD M33 096a9973, PCT32 CRITICAL_THRESHOLD f2281597, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, SC35 separate autonomous quartic pump read. Board explicitly assigns pumped finite-resource competition with variable losses to this lane. SC35 is a closed Hamiltonian field, not this externally energized open reservoir. Search of lane and two peer files for shared gain / mode competition / finite resource found only PCT32 handoff. Other historical files and full conversations not exhaustively searched. No Cathedral gate or schedule changes. P1 OPEN. Background (well-known laser gain competition, no priority claim): https://www.mdpi.com/2304-6732/8/8/340 and https://arxiv.org/abs/1301.3417 .
+
+Hypothesis: autonomous gain depletion can select equal wave energies even with independently perturbed decay rates, potentially stabilizing a dark interference boundary without tuning a splitter. Use pumped common energy reservoir R and two resonator energies I_j, all in energy units, with pump power P, reservoir loss rate k, linear modal loss a_j, stimulated transfer g_j R I_j, local nonlinear absorption b_j I_j^(q+1). g_j has units 1/(energy*time), b_j units 1/(energy^q*time), q>0. Example: two near-degenerate modes sharing a gain medium with local nonlinear absorbers, within a rate approximation (fast polarization, negligible spontaneous injection, no coherent mode conversion). A microscopic derivation for arbitrary b,q is not asserted. Frequencies do not come from this model, and phases are not modeled. No arithmetic inputs:
+ Rdot=P-k R-R sum g_j I_j,
+ Idot_j=I_j(g_j R-a_j-b_j I_j^q).
+Total energy derivative P-k R-sum(a_j I_j+b_j I_j^(q+1)), exact cancellation of internal transfers, positive dissipation. Assume P,k,g,a positive, R,I_j initially positive; b>=0. Nondimensionalize by arbitrary energy E0 and time t0 before comparing q; numerical parameters are dimensionless, not physical constants.
+
+Exact obstruction for b=0: d/dt[(log I1)/g1-(log I2)/g2]=a2/g2-a1/g1, independent of pump, resource trajectory, or its response time. No steady positive coexistence for distinct gain-normalized losses (also no coexistence bounded above and away from zero for arbitrary common reservoir forcing). Nonzero equilibrium, if P/k exceeds minimum threshold m=min(a_j/g_j), has R=m and I_winner=(P/m-k)/g_winner; if thresholds equal, continuum of equilibria instead of robust balance, and log combination is conserved. Even unequal gain but equal threshold leaves initial-data dependence. Below threshold both modes die. For unique winner or off equilibrium global convergence follows from Lyapunov expression below and invariant-set condition: R=R*, extinct components zero when strictly subthreshold, and Rdot=0 fixes remaining energy. At equal thresholds convergence to equilibrium manifold follows by same argument with any positive equilibrium and conservation of log combination fixing unique interior limit when above threshold. This is ordinary homogeneous gain competition, not new physics.
+
+For both b_j>0, I_j*(R)=[max(g_j R-a_j,0)/b_j]^(1/q), then P=R*(k+sum g_j I_j*(R)). RHS continuous strictly increasing for R>=0, unique equilibrium. For positive initial state define V=R-R*-R*log(R/R*)+sum_j [I_j-I_j*-I_j*log(I_j/I_j*)], extinct term I_j. Exactly
+ Vdot=-P (R-R*)²/(R R*) -sum_j b_j (I_j-I_j*)(I_j^q-I_j*^q) +sum_(I_j*=0) I_j(g_j R*-a_j).
+Cross terms cancel by reciprocal energy exchange. Each term nonpositive, strict away from equilibrium for both b_j>0. Positive R and live mode energies stay bounded away from zero on V sublevel; other energies bounded above. Global convergence by LaSalle (continuous positive-state dynamics, extinct coordinates allowed in closure). Stability does not imply equality. For g1=g2=g and both active, b1 I1^q-b2 I2^q=a2-a1. For q=1 and equal b, absolute energy imbalance exactly (a2-a1)/b, independent of pump, while relative imbalance can vanish at large P. For independently different b_j and common q, high pump limit I1/I2=(g1 b2/(g2 b1))^(1/q), so even unlimited pump does not give universal equal energies. Fractional balance with equal b is conditional on material identity. At q=1, equal g,b, a2>a1, second mode onset at P_c=(a2/g)[k+g(a2-a1)/b]. This varies with absorbers and reservoir loss. For equal-weight combiner, max/min output intensities of phase-coherent input proportional to (sqrt(I1)+/-sqrt(I2))²; balance necessary for perfect notch, not sufficient without phase locking. Phase-free rate equations cannot select winding, zeta modes or spectral phases.
+
+Executed local V8 JS RK4 log-energy variables for positivity, integrated net input-output extra coordinate; matched timestep pairs .01/.005 or .0025/.00125 at P=64. First attempted run stopped at P=64 equal absorber case with coarse energy-budget error .0052295031 exceeding .004 assertion; equilibrium still matched but no pass was claimed. Refined both high-power cases, kept original tolerance, extended randomized cases to T=600 to avoid premature stationarity claims. 28 parameter cases, 56 completed integrations including random Lorentzian gain detuning, losses, three nonlinear power laws, below threshold, equal threshold with unequal preparations and gains, opposite loss perturbations. All final assertions succeeded. Error absolute in dimensionless energy units, cumulative net input-output checked against total energy change, not relative to gross supply. Equal-threshold manifold rows have no single target. Below-pump energy share is not meaningful as both vanish. Lyapunov monotonicity sampled, not rigorous numerical enclosure. Maximum diagnostics:
+{"eq":2.105871033108997e-12,"energy":5.633477950794941e-7,"ref":2.948752353404416e-13,"lyap":2.380965695861558e-15,"log":1.1962697499257047e-10}
+Full outputs:
+~~~json
+[
+ {
+  "name": "linear asymmetry",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   0.7,
+   4.914285714285715,
+   0
+  ],
+  "x": [
+   0.7000000000000222,
+   4.914285714285528,
+   1.8120473633251644e-38
+  ],
+  "share": 1,
+  "err": 2.4330000236716387e-9,
+  "eqerr": 1.865174681370263e-13,
+  "lv": 3.402569527212726e-16,
+  "logerr": 1.0560086138866609e-10,
+  "coarseBudget": 4.051373769797806e-8,
+  "ref": 9.414691248821327e-14
+ },
+ {
+  "name": "linear reversed",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   0.7,
+   0,
+   4.914285714285715
+  ],
+  "x": [
+   0.700000000000022,
+   8.948382041237298e-40,
+   4.91428571428553
+  ],
+  "share": 1.8208916944378906e-40,
+  "err": 2.5100468370453655e-9,
+  "eqerr": 1.8474111129762605e-13,
+  "lv": 3.7194680147552867e-16,
+  "logerr": 1.1962697499257047e-10,
+  "coarseBudget": 4.177470547261919e-8,
+  "ref": 9.237055564881302e-14
+ },
+ {
+  "name": "below pump",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   0.37499999999999994,
+   0,
+   0
+  ],
+  "x": [
+   0.3749999999999948,
+   5.341134859482314e-44,
+   1.9694396906963436e-82
+  ],
+  "share": 1,
+  "err": 8.764544645600836e-12,
+  "eqerr": 5.162537064506978e-15,
+  "lv": 1.3727669881762228e-17,
+  "logerr": 1.1687006917782128e-10,
+  "coarseBudget": 1.4002132786572474e-10,
+  "ref": 2.609024107869118e-15
+ },
+ {
+  "name": "equal threshold initial A",
+  "dt": 0.005,
+  "T": 300,
+  "target": null,
+  "x": [
+   0.8000000000000056,
+   0.7636363636364116,
+   3.436363636363556
+  ],
+  "share": 0.18181818181819467,
+  "err": 2.4884601046437638e-9,
+  "eqerr": null,
+  "lv": 0,
+  "logerr": 8.598677325721837e-14,
+  "coarseBudget": 4.1421368557337246e-8,
+  "ref": 3.419486915845482e-14
+ },
+ {
+  "name": "equal threshold initial B",
+  "dt": 0.005,
+  "T": 300,
+  "target": null,
+  "x": [
+   0.8000000000000056,
+   3.436363636363556,
+   0.7636363636364115
+  ],
+  "share": 0.8181818181818055,
+  "err": 2.4884587723761342e-9,
+  "eqerr": null,
+  "lv": 0,
+  "logerr": 8.593126210598712e-14,
+  "coarseBudget": 4.1421369445515666e-8,
+  "ref": 3.419486915845482e-14
+ },
+ {
+  "name": "equal threshold unequal gains",
+  "dt": 0.005,
+  "T": 300,
+  "target": null,
+  "x": [
+   0.8000000000000048,
+   0.3987995543628149,
+   2.534133630424772
+  ],
+  "share": 0.13597294218337172,
+  "err": 2.497294815384521e-9,
+  "eqerr": null,
+  "lv": 0,
+  "logerr": 2.8380076066980564e-14,
+  "coarseBudget": 4.1434643271998084e-8,
+  "ref": 7.993605777301127e-15
+ },
+ {
+  "name": "loss perturb 0.02",
+  "dt": 0.005,
+  "T": 1500,
+  "target": [
+   0.8,
+   4.2,
+   0
+  ],
+  "x": [
+   0.8000000000000221,
+   4.1999999999980915,
+   1.7685907411014701e-12
+  ],
+  "share": 0.999999999999579,
+  "err": 2.4820567823269357e-9,
+  "eqerr": 1.908695423935569e-12,
+  "lv": 2.8419532729557046e-16,
+  "logerr": 6.80699940858176e-12,
+  "coarseBudget": 4.131100661552978e-8,
+  "ref": 6.927791673660977e-14
+ },
+ {
+  "name": "loss perturb 0.08",
+  "dt": 0.005,
+  "T": 375,
+  "target": [
+   0.8,
+   4.2,
+   0
+  ],
+  "x": [
+   0.8000000000000552,
+   4.199999999997894,
+   1.7685907411113977e-12
+  ],
+  "share": 0.999999999999579,
+  "err": 2.462039461192944e-9,
+  "eqerr": 2.105871033108997e-12,
+  "lv": 0,
+  "logerr": 1.0409451078885468e-12,
+  "coarseBudget": 4.098774786243098e-8,
+  "ref": 7.016609515630989e-14
+ },
+ {
+  "name": "loss perturb 0.2",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   0.8,
+   4.2,
+   0
+  ],
+  "x": [
+   0.8000000000000222,
+   4.199999999999858,
+   1.654980534237739e-25
+  ],
+  "share": 1,
+  "err": 2.424898948305554e-9,
+  "eqerr": 1.4210854715202004e-13,
+  "lv": 4.517370992926003e-16,
+  "logerr": 5.325517804521951e-11,
+  "coarseBudget": 4.0381401777978e-8,
+  "ref": 7.283063041541027e-14
+ },
+ {
+  "name": "equal nonlinear P=1",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   0.8377738446287804,
+   0.3936395560822297,
+   0
+  ],
+  "x": [
+   0.837773844628787,
+   0.3936395560822171,
+   2.321286401269428e-22
+  ],
+  "share": 1,
+  "err": 1.3907763829479336e-12,
+  "eqerr": 1.2601031329495527e-14,
+  "lv": 1.220683156664182e-16,
+  "logerr": 0,
+  "coarseBudget": 2.1895152357842562e-11,
+  "ref": 6.2727600891321345e-15
+ },
+ {
+  "name": "unequal nonlinear P=1",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   0.792398315464359,
+   0.4619915773217953,
+   0
+  ],
+  "x": [
+   0.792398315464367,
+   0.46199157732177987,
+   2.6993611071688407e-28
+  ],
+  "share": 1,
+  "err": 6.481926106971514e-12,
+  "eqerr": 1.5432100042289676e-14,
+  "lv": 1.1449619719015484e-16,
+  "logerr": 0,
+  "coarseBudget": 1.0373396586160766e-10,
+  "ref": 7.605027718682322e-15
+ },
+ {
+  "name": "equal nonlinear P=4",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   1.263859175010078,
+   1.6110262143145089,
+   0.7538833571716517
+  ],
+  "x": [
+   1.263859175010078,
+   1.611026214314493,
+   0.7538833571716669
+  ],
+  "share": 0.6812210638997455,
+  "err": 2.357593675839098e-9,
+  "eqerr": 1.5765166949677223e-14,
+  "lv": 3.9346331124359355e-16,
+  "logerr": 0,
+  "coarseBudget": 3.927313452223302e-8,
+  "ref": 7.771561172376096e-15
+ },
+ {
+  "name": "unequal nonlinear P=4",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   1.1761488243321616,
+   2.380744121660808,
+   0.22018603041520202
+  ],
+  "x": [
+   1.1761488243321645,
+   2.380744121660767,
+   0.22018603041523335
+  ],
+  "share": 0.9153433512086104,
+  "err": 2.31769181624486e-9,
+  "eqerr": 4.085620730620576e-14,
+  "lv": 3.8443022181488e-16,
+  "logerr": 0,
+  "coarseBudget": 3.860153796608756e-8,
+  "ref": 2.0872192862952943e-14
+ },
+ {
+  "name": "equal nonlinear P=16",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   2.06556277289084,
+   3.901607922545258,
+   3.0444650654024006
+  ],
+  "x": [
+   2.0655627728908392,
+   3.9016079225451916,
+   3.04446506540246
+  ],
+  "share": 0.5616998164739981,
+  "err": 5.633477950794941e-7,
+  "eqerr": 6.616929226765933e-14,
+  "lv": 1.0882104126284312e-15,
+  "logerr": 0,
+  "coarseBudget": 0.000010949336926024955,
+  "ref": 3.375077994860476e-14
+ },
+ {
+  "name": "unequal nonlinear P=16",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   1.9469064964000853,
+   6.234532482000426,
+   1.1836331205001065
+  ],
+  "x": [
+   1.9469064964000942,
+   6.23453248200036,
+   1.1836331205001211
+  ],
+  "share": 0.8404412648726597,
+  "err": 5.601846586600345e-7,
+  "eqerr": 6.572520305780927e-14,
+  "lv": 9.564959978275934e-16,
+  "logerr": 0,
+  "coarseBudget": 0.00001089493098049843,
+  "ref": 3.197442310920451e-14
+ },
+ {
+  "name": "equal nonlinear P=64",
+  "dt": 0.00125,
+  "T": 300,
+  "target": [
+   3.7204160218314763,
+   8.629760062375647,
+   7.77261720523279
+  ],
+  "x": [
+   3.720416021831469,
+   8.629760062375121,
+   7.77261720523327
+  ],
+  "share": 0.5261286166985851,
+  "err": 4.816620133851757e-7,
+  "eqerr": 5.258016244624741e-13,
+  "lv": 2.2353128555575266e-15,
+  "logerr": 0,
+  "coarseBudget": 0.000009607055815763488,
+  "ref": 2.611244553918368e-13
+ },
+ {
+  "name": "unequal nonlinear P=64",
+  "dt": 0.00125,
+  "T": 300,
+  "target": [
+   3.5315646471498594,
+   14.157823235749296,
+   3.164455808937324
+  ],
+  "x": [
+   3.53156464714992,
+   14.157823235748713,
+   3.1644558089375106
+  ],
+  "share": 0.8173187372877337,
+  "err": 4.811150517980423e-7,
+  "eqerr": 5.826450433232822e-13,
+  "lv": 2.380965695861558e-15,
+  "logerr": 0,
+  "coarseBudget": 0.000009598073699379484,
+  "ref": 2.948752353404416e-13
+ },
+ {
+  "name": "power law 0.5",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   1.3570082230188842,
+   10.791495127860799,
+   0.1991482364110959
+  ],
+  "x": [
+   1.3570082230189175,
+   10.79149512786044,
+   0.19914823641115784
+  ],
+  "share": 0.9818802021127763,
+  "err": 5.602017605355059e-7,
+  "eqerr": 3.588240815588506e-13,
+  "lv": 1.3498637883452754e-15,
+  "logerr": 0,
+  "coarseBudget": 0.00001089447622959483,
+  "ref": 1.8118839761882555e-13
+ },
+ {
+  "name": "power law 1",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   1.9469064964000853,
+   6.234532482000426,
+   1.1836331205001065
+  ],
+  "x": [
+   1.9469064964000942,
+   6.23453248200036,
+   1.1836331205001211
+  ],
+  "share": 0.8404412648726597,
+  "err": 5.601846586600345e-7,
+  "eqerr": 6.572520305780927e-14,
+  "lv": 9.564959978275934e-16,
+  "logerr": 0,
+  "coarseBudget": 0.00001089493098049843,
+  "ref": 3.197442310920451e-14
+ },
+ {
+  "name": "power law 2",
+  "dt": 0.005,
+  "T": 300,
+  "target": [
+   2.8546585332127368,
+   3.282269438370909,
+   1.5226040741164202
+  ],
+  "x": [
+   2.8546585332127346,
+   3.2822694383708915,
+   1.5226040741164213
+  ],
+  "share": 0.6831125584972532,
+  "err": 5.613977407392667e-7,
+  "eqerr": 1.7319479184152442e-14,
+  "lv": 6.904626050332924e-16,
+  "logerr": 0,
+  "coarseBudget": 0.000010915765061625393,
+  "ref": 9.325873406851315e-15
+ },
+ {
+  "name": "random 0",
+  "dt": 0.005,
+  "T": 600,
+  "target": [
+   1.612620788494528,
+   0.3932789394645233,
+   1.9207093809298803
+  ],
+  "x": [
+   1.6126207884945207,
+   0.3932789394644942,
+   1.9207093809299205
+  ],
+  "share": 0.16995718431174303,
+  "err": 3.619547328526096e-9,
+  "eqerr": 4.0190073491430667e-14,
+  "lv": 6.97885681670039e-16,
+  "logerr": 0,
+  "coarseBudget": 6.078527103881015e-8,
+  "ref": 2.1094237467877974e-14
+ },
+ {
+  "name": "random 1",
+  "dt": 0.005,
+  "T": 600,
+  "target": [
+   2.608408887289306,
+   0.6466911960275078,
+   4.081982184062357
+  ],
+  "x": [
+   2.608408887289296,
+   0.6466911960274934,
+   4.081982184062403
+  ],
+  "share": 0.13675953994843248,
+  "err": 1.6842500638603042e-7,
+  "eqerr": 4.529709940470639e-14,
+  "lv": 1.3872365361793666e-15,
+  "logerr": 0,
+  "coarseBudget": 0.000003129275854441005,
+  "ref": 2.3092638912203256e-14
+ },
+ {
+  "name": "random 2",
+  "dt": 0.005,
+  "T": 600,
+  "target": [
+   1.5570460411936962,
+   1.2632828468129402,
+   1.1762022858771986
+  ],
+  "x": [
+   1.5570460411936946,
+   1.263282846812935,
+   1.1762022858772012
+  ],
+  "share": 0.5178481433989528,
+  "err": 2.8186102341010155e-9,
+  "eqerr": 5.329070518200751e-15,
+  "lv": 4.4142862993869526e-16,
+  "logerr": 0,
+  "coarseBudget": 4.7196401009586e-8,
+  "ref": 2.6645352591003757e-15
+ },
+ {
+  "name": "random 3",
+  "dt": 0.005,
+  "T": 600,
+  "target": [
+   1.5148232366735939,
+   1.3133776546033955,
+   2.4774665670014793
+  ],
+  "x": [
+   1.5148232366735896,
+   1.3133776546033467,
+   2.4774665670015334
+  ],
+  "share": 0.34646046575011175,
+  "err": 1.630861623524993e-8,
+  "eqerr": 5.417888360170764e-14,
+  "lv": 8.416494946291658e-16,
+  "logerr": 0,
+  "coarseBudget": 2.811557799908826e-7,
+  "ref": 2.708944180085382e-14
+ },
+ {
+  "name": "random 4",
+  "dt": 0.005,
+  "T": 600,
+  "target": [
+   1.4752321231669763,
+   2.3643743225128397,
+   0.8073541154878875
+  ],
+  "x": [
+   1.4752321231669805,
+   2.3643743225128038,
+   0.8073541154878978
+  ],
+  "share": 0.7454529505694967,
+  "err": 5.639896993869797e-9,
+  "eqerr": 3.597122599785507e-14,
+  "lv": 7.008385941525654e-16,
+  "logerr": 0,
+  "coarseBudget": 9.525683042355126e-8,
+  "ref": 1.9095836023552692e-14
+ },
+ {
+  "name": "random 5",
+  "dt": 0.005,
+  "T": 600,
+  "target": [
+   3.0133630999334775,
+   1.33260767146922,
+   2.114576513925423
+  ],
+  "x": [
+   3.0133630999334864,
+   1.3326076714692205,
+   2.1145765139254333
+  ],
+  "share": 0.38657861019301926,
+  "err": 1.4295718209211827e-7,
+  "eqerr": 1.021405182655144e-14,
+  "lv": 8.441485353711034e-16,
+  "logerr": 0,
+  "coarseBudget": 0.0000026323443433895477,
+  "ref": 5.329070518200751e-15
+ },
+ {
+  "name": "random 6",
+  "dt": 0.005,
+  "T": 600,
+  "target": [
+   2.6361517231502507,
+   0.6815923338164085,
+   2.2540684326022666
+  ],
+  "x": [
+   2.636151723150245,
+   0.6815923338163857,
+   2.254068432602318
+  ],
+  "share": 0.23217680380961714,
+  "err": 1.2636940383004003e-8,
+  "eqerr": 5.1514348342607263e-14,
+  "lv": 9.260712724100626e-16,
+  "logerr": 0,
+  "coarseBudget": 2.1775568059823058e-7,
+  "ref": 2.6645352591003757e-14
+ },
+ {
+  "name": "random 7",
+  "dt": 0.005,
+  "T": 600,
+  "target": [
+   2.3141265748831987,
+   1.4187199728086433,
+   2.722811222758712
+  ],
+  "x": [
+   2.3141265748831903,
+   1.418719972808623,
+   2.722811222758771
+  ],
+  "share": 0.34255928684710946,
+  "err": 4.745854109700076e-8,
+  "eqerr": 5.906386491005833e-14,
+  "lv": 7.404391636166259e-16,
+  "logerr": 0,
+  "coarseBudget": 8.465818410741122e-7,
+  "ref": 3.019806626980426e-14
+ }
+]
+~~~
+Reproduce with node or JS engine (source executed in V8):
+~~~javascript
+function certificate(){
+ const rows=[];let seed=33012026;
+ function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
+ function eq(c){
+ const {P,k,g,a,b,q}=c;
+ if(b.every(x=>x===0)){
+ const m=Math.min(a[0]/g[0],a[1]/g[1]);
+ if(P/k<=m)return [P/k,0,0];
+ if(Math.abs(a[0]/g[0]-a[1]/g[1])<1e-12)return null;
+ const j=a[0]/g[0]<a[1]/g[1]?0:1,I=[0,0];I[j]=(P/m-k)/g[j];return [m,...I];}
+ const i=(R,j)=>Math.pow(Math.max(0,(g[j]*R-a[j])/b[j]),1/q);
+ let lo=0,hi=P/k;for(let z=0;z<100;z++){let m=(lo+hi)/2;if(m*(k+g[0]*i(m,0)+g[1]*i(m,1))>P)hi=m;else lo=m;}
+ const R=(lo+hi)/2;return [R,i(R,0),i(R,1)];}
+ function sim(c,dt,T){
+ const {P,k,g,a,b,q,init}=c,target=eq(c);let y=[...init.map(Math.log),0];const E0=init.reduce((x,y)=>x+y,0);
+ function f(y){let R=Math.exp(y[0]),I=Math.exp(y[1]),J=Math.exp(y[2]),l=b[0]*I**q,m=b[1]*J**q;
+ return [P/R-k-g[0]*I-g[1]*J,g[0]*R-a[0]-l,g[1]*R-a[1]-m,P-k*R-(a[0]+l)*I-(a[1]+m)*J];}
+ const add=(u,v,h)=>u.map((x,j)=>x+h*v[j]);let err=0,lv=0,logerr=0,prev=Infinity;
+ for(let n=0;n<Math.round(T/dt);n++){
+ const f1=f(y),f2=f(add(y,f1,dt/2)),f3=f(add(y,f2,dt/2)),f4=f(add(y,f3,dt));y=y.map((x,j)=>x+dt*(f1[j]+2*f2[j]+2*f3[j]+f4[j])/6);
+ const x=y.slice(0,3).map(Math.exp);err=Math.max(err,Math.abs(x.reduce((s,t)=>s+t,0)-E0-y[3]));
+ if(target){let v=x.reduce((s,t,j)=>s+(target[j]>0?t-target[j]-target[j]*Math.log(t/target[j]):t),0);lv=Math.max(lv,v-prev);prev=v;}
+ if(b.every(t=>t===0)){let L=y[1]/g[0]-y[2]/g[1]-Math.log(init[1])/g[0]+Math.log(init[2])/g[1]-(a[1]/g[1]-a[0]/g[0])*(n+1)*dt;logerr=Math.max(logerr,Math.abs(L));}
+ }
+ const x=y.slice(0,3).map(Math.exp),eqerr=target?Math.max(...x.map((v,j)=>Math.abs(v-target[j]))):null;
+ const z={name:c.name,dt,T,target,x,share:x[1]/(x[1]+x[2]),err,eqerr,lv,logerr};
+ if(!Number.isFinite(err)||err>0.004||lv>1e-7||logerr>1e-7||eqerr!==null&&eqerr>0.0002)throw Error(JSON.stringify(z));return z;}
+ const base={P:4,k:.8,g:[1,1],a:[.7,1.0],b:[0,0],q:1,init:[.5,.2,.9]};
+ function add(name,props,T=300){let c={...base,...props,name};let h=c.P>=64?.0025:.01;
+ const a=sim(c,h,T),b=sim(c,h/2,T),ref=Math.max(...a.x.map((x,j)=>Math.abs(x-b.x[j])));
+ if(ref>2e-5)throw Error("ref "+name+" "+ref);
+ rows.push({...b,coarseBudget:a.err,ref});}
+ add("linear asymmetry",{});add("linear reversed",{a:[1,.7]});add("below pump",{P:.3});
+ add("equal threshold initial A",{a:[.8,.8],init:[.5,.2,.9]});add("equal threshold initial B",{a:[.8,.8],init:[.5,.9,.2]});add("equal threshold unequal gains",{g:[1,1.5],a:[.8,1.2]});
+ for(let d of [.02,.08,.2])add("loss perturb "+d,{a:[.8,.8+d]},Math.max(300,30/d));
+ for(let P of [1,4,16,64]){add("equal nonlinear P="+P,{P,b:[.35,.35]});add("unequal nonlinear P="+P,{P,b:[.2,.8]});}
+ for(let q of [.5,1,2])add("power law "+q,{q,P:16,b:[.2,.8]});
+ for(let j=0;j<8;j++){const omega=[2*rnd()-1,2*rnd()-1],g=omega.map(w=>1/(1+w*w));add("random "+j,{g,a:[.55+.5*rnd(),.55+.5*rnd()],b:[.2+.6*rnd(),.2+.6*rnd()],P:4+8*rnd(),q:[.5,1,2][j%3]},600);}
+ return rows;
+}
+console.log(JSON.stringify(certificate(),null,2));
+~~~
+
+Physical protocol: two calibrated resonators sharing a rapidly mixed gain medium, independently measure decay rates and stimulated gain slopes, measure stored energy (not just emitted powers), net pump, reservoir decay and modal heat/output. Start from distinct energies and perturb either loss. Test linear absorbers for log-ratio drift; then independent local nonlinear absorbers for stable coexistence and onset shift. If same nonlinear coefficients yield fractional balance at higher pump, perturb coefficients independently and test high-power ratio; do not infer fundamental half from symmetric absorbers. Real spontaneous emission, gain dispersion, spatial hole burning, thermal saturation, coherent coupling and changing absorption law invalidate reduction, especially at high pump. No laboratory test, arithmetic spectrum, universal critical exponent or fundamental discovery.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped energy accounting, competitive-exclusion invariant, stable nonlinear equilibrium, parameter-dependent onset and executed certificate. Manager handoff M33: common gain cannot robustly balance independently lossy waves; independent saturation stabilizes coexistence but ratio material-dependent. Conventional open-system physics. Retire this scalar shared-resource architecture as universal amplitude selector, not all active feedback or RH-as-physics. No independent audit or CI verdict yet. RESUME HERE: coordinate with manager before moving to independent measurable constraint, e.g. reciprocal local exchange conserving an additional charge and equalizing a conjugate quantity without engineered equal losses; avoid closed rotor, scalar gain or product-array repeats. No user notification warranted.
