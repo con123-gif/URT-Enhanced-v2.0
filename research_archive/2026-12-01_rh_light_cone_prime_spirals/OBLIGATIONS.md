@@ -3785,3 +3785,58 @@ print('selected',selected)
 ~~~
 
 Manager handoff: scoped internal model derivation, PHYSICAL IDENTIFICATION PENDING, request independent I50 audit of matrix order, flux, uniform remainder, aperture covariance and limit order. No new arithmetic-specific observable or fundamental discovery. Retire additional prescribed reciprocal reflector parameter sweeps; next distinct candidate only after checking manager's and arithmetic spectrum lane's work: a microscopic conserved composition observable with an independently calibrated dynamical readout, rather than static arithmetic relabeling. Previous evidence and schedules unchanged. P1/G1 OPEN. No routine notification.
+
+
+## P-I51 — 2026-12-03: canonical composition volume versus measured rms volume
+
+Status: exact scoped internal derivation, PHYSICAL IDENTIFICATION PENDING, independent audit requested. Not a new fundamental discovery; no notification. Preflight AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD M51 e51ab7890, MANUSCRIPT 91eb3f0c, OBLIGATIONS 0b83f046, CERTIFICATION C57 5d95e6a4, PG50 c633efb8, AS41 e3034a7c. Searched returned BOARD/OBLIGATIONS/ARITHMETIC_SPECTRUM for covariance determinant, symplectic eigenvalue, emittance and phase-space volume; no equivalent dynamic covariance test located. Not exhaustive historical transcripts or auxiliary files; PA50 primary retrieval failed under guessed filename. This lane follows I50 retirement of prescribed reflectors and does not duplicate M51 chiral wave holonomy or AS41 occupation spectra. Known context (not a novelty claim): phase-space filamentation and distinction between true and rms emittance, https://doi.org/10.1103/PhysRevAccelBeams.23.114801 .
+
+Question: can an independently conserved multiplicative volume give a physical log composition law, and is that volume directly observable from oscillator quadrature moments? Use classical canonical x,p scaled by a common action unit, time by a fixed clock, so all covariance ratios dimensionless. No primes, zeta frequencies, or fitted constants.
+
+Two reciprocally coupled oscillators: H=omega(I1+I2)+g(x1*x2+p1*p2), Ij=(xj²+pj²)/2; omega>|g|. With z=x+ip, z1(t)=exp(-i omega t)[cos(gt) z1(0)-i sin(gt) z2(0)], similarly exchanging indices. Initial independent centered circular Gaussian covariance diag(a,a,b,b), a,b>0. Real symplectic propagator S gives C=S C0 S^T; det C=(ab)^2, trace C and expectation H conserved. Marginal quadrature variances d1=a cos²(gt)+b sin²(gt), d2=b cos²(gt)+a sin²(gt). Hence the exact Gaussian mutual information is
+I_mut= (1/2) log(det C1 det C2/det C)=log[1+(a-b)^2/(4ab) sin²(2gt)].
+The multiplicative global covariance volume sqrt(det C)=ab survives coupling, whereas the product of marginal rms areas d1*d2 does not. The log difference is correlation, not creation of phase volume; it vanishes at exchange and for a=b. It depends continuously on independently prepared variances and calibrated g, not integer arithmetic. A detector recording only one oscillator can misidentify this as a change of the invariant. Same result holds for Gaussian classical distributions, not automatically for arbitrary distributions (the determinant expression is then a Gaussian surrogate, not mutual information).
+
+Nonlinear control tests whether the global covariance determinant is truly protected by Hamiltonian conservation. Single oscillator H=omega I+kap I²/2 (omega>0, kap>=0), z(t)=z0 exp[-i(omega+kap I)t]. Every trajectory conserves I and energy, and the canonical shear preserves phase-space volume and fine-grained differential entropy. Start a centered elliptical Gaussian with variances a,b. E|z|²=a+b. Integrating independent Gaussian x,p gives E[z(t)^2]=exp(-2i omega t)(a-b)[(1+2i kap t a)(1+2i kap t b)]^(-3/2), using the branch continuous from t=0. Therefore
+det C(t)=[(a+b)^2-(a-b)^2/{(1+4 kap² t² a²)(1+4 kap² t² b²)}^(3/2)]/4.
+For kap>0 and a!=b this increases strictly with |t| from ab to (a+b)^2/4 as |t|→infinity, even though true phase volume, fine-grained entropy and microscopic action are exactly conserved. Reverse the canonical evolution to restore the original distribution. The rms logarithmic area is not a true microscopic invariant, and its apparent growth has a conventional dephasing mechanism. Entropy deficit relative to the same-covariance Gaussian is (1/2)log(det C(t)/(ab)); this follows from entropy conservation and the Gaussian cross-entropy identity. No physical time-as-entropy claim follows. Nonlinear phase wrapping depends on kap and the continuous prepared action distribution; it supplies neither a discrete multiplicative spectrum nor an RH threshold.
+
+Executed local Python NumPy Gauss-Hermite deterministic quadrature: 12 profiles (anisotropic, golden ratio, power-law, isotropic and 8 seeded random); 492 linear propagation snapshots, 288 nonlinear quadrature evaluations (144 at each order 96/192). Linear checks symplecticity, det, H, mutual information, total action maximum absolute/relative errors [2.22e-16,3.77e-15,4.44e-16,1.78e-15,4.44e-16]. Fine nonlinear checks max normalized covariance error 3.61e-9, energy error 2.22e-16, reverse flow normalized error 4.45e-13, mean error 1.13e-16. All asserted fine tests passed; coarse order was not asserted. For a=2,b=.5,t=1, kap=0,.12,.5, predicted det 1,1.159096945502789,1.5265 and rms-area ratios 1,1.0766136472768628,1.2355160864998884. Energy remains conserved. Exact trajectory maps, not numerical time integration. No lab measurements or independent CI.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from numpy.polynomial.hermite import hermgauss
+rng=np.random.default_rng(511203)
+phi=(1+np.sqrt(5))/2
+cases=[(2.,.5),(phi,1/phi),(4.,.25),(1.,1.)]+[tuple(rng.uniform(.35,2.2,2)) for _ in range(8)]
+I=np.eye(2); Z=np.zeros((2,2)); J=np.array([[0.,1.],[-1.,0.]])
+Om=np.kron(I,J); mx=np.zeros(5); nlin=nnon=0
+for a,b in cases:
+ C0=np.diag([a,a,b,b]); H=np.block([[2*I,.4*I],[.4*I,2*I]])
+ for t in np.linspace(0,np.pi/(2*.4),41):
+  c,s=np.cos(.4*t),np.sin(.4*t); u=np.cos(2*t)*I+np.sin(2*t)*J
+  S=np.block([[c*u,s*u@J],[s*u@J,c*u]]); C=S@C0@S.T
+  d1=a*c*c+b*s*s;d2=b*c*c+a*s*s
+  inf=.5*np.log(np.linalg.det(C[:2,:2])*np.linalg.det(C[2:,2:])/np.linalg.det(C))
+  err=[np.max(abs(S@Om@S.T-Om)),abs(np.linalg.det(C)/(a*b)**2-1),abs(np.trace(H@C)/np.trace(H@C0)-1),abs(inf-np.log(d1*d2/(a*b))),abs(np.trace(C)/np.trace(C0)-1)]
+  mx=np.maximum(mx,err);nlin+=1
+assert mx.max()<1e-12
+print('linear cases,timepoints,errors',len(cases),nlin,mx)
+errmax=np.zeros(4); results=[]
+for a,b in cases:
+ for kap in [0.,.12,.5]:
+  for t in [0.,.1,.4,1.]:
+   pred=((a+b)**2-(a-b)**2/((1+(2*kap*t*a)**2)*(1+(2*kap*t*b)**2))**1.5)/4
+   for N in [96,192]:
+    x,w=hermgauss(N); w=w/np.sqrt(np.pi); X=np.sqrt(2*a)*x[:,None]; P=np.sqrt(2*b)*x[None,:]; W=w[:,None]*w[None,:]; r2=X*X+P*P; action=r2/2; theta=(1.7+kap*action)*t
+    z0=X+1j*P;z=z0*np.exp(-1j*theta);zback=z*np.exp(1j*(1.7+kap*abs(z)**2/2)*t)
+    C=np.array([[np.sum(W*z.real**2),np.sum(W*z.real*z.imag)],[np.sum(W*z.real*z.imag),np.sum(W*z.imag**2)]])
+    E=lambda q:1.7*q+kap*q*q/2
+    err=[abs(np.linalg.det(C)-pred)/max(1,pred),abs(np.sum(W*E(abs(z)**2/2))/np.sum(W*E(action))-1),np.max(abs(zback-z0))/max(1,np.max(abs(z0))),abs(np.sum(W*z))]
+    if N==192:errmax=np.maximum(errmax,err);nnon+=1;assert max(err)<1e-8,(a,b,kap,t,N,err)
+   if a==2. and b==.5 and t==1.:results.append((kap,pred,np.sqrt(pred/(a*b))))
+print('nonlinear fine cases,errors',nnon,errmax,'selected',results)
+~~~
+
+Experimental discriminator: calibrate canonical quadratures and linear exchange rate from a weak single-oscillator excitation, prepare independent Gaussian ensembles, measure full joint covariance and the marginal areas through a complete swap. For the nonlinear control independently measure frequency versus action to obtain kap, prepare elliptical and circular ensembles of equal mean action, record covariance and higher moments, then implement a calibrated inverse map (not assumed automatically feasible). True entropy conservation needs full density or known Hamiltonian transport, not covariance alone. Real nonlinear oscillators need not realize the exact radial Hamiltonian; dissipative effects, non-Gaussian preparation, finite samples and imperfect reversal can spoil comparison. All parameters, geometry and controls investigator-selected, no physical identification or arithmetic inputs. P1/G1 OPEN. Manager handoff: audit Gaussian moment branch, dimensionless normalization, mutual information and distinction of fine-grained versus rms volume. Retire covariance-log volume as a sufficient arithmetic mechanism. Next investigate independently quantized composition observable only if it is not already covered by AS or other lanes; distinguish discrete Hilbert-space dimension from actual conserved dynamical spectrum. Previous records, gates, protected workflows and schedules unchanged.
