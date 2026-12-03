@@ -3983,3 +3983,67 @@ console.log(JSON.stringify(experiment(),null,2));
 ~~~
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite graph enumeration, exact conservation and finite receiver certificate; fragmentation is established literature, this calculation tests a particular receiver not a new fundamental law. No user-facing discovery warranted. P1 OPEN. Manager handoff: distinguish conservation-constrained preparation memory from canonical bias; AS34 analytical audit consistent, complete independent AS34 rerun not performed. The decision to test dipole-constrained exchange was made within the manager's assignment, not a user-specified physical law. No generic further composition sweeps unless independent observable/physical constraint warrants them. Previous evidence and schedules unchanged.
+
+
+## AS36 — direct quantum density receiver, without frozen material encoding (2026-12-03)
+
+P-M31 assignment: pause fragmentation sweeps; determine whether constrained exchange has a direct observable without encoding the binary pattern in the mechanical material, then retire the family if generic. Preflight: root AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, BOARD 54756110, owned AS35 d5ecba10, LOG_TIME 161a7293, PRIME_GEOMETRY b603d328. Checked those three specialist records for dynamic structure factor, density moment/commutator and quadrupole form factor; no direct duplicate found (one unrelated q^4 quartic hit). Other specialist archives and historical chats not exhaustively recovered. Initial attempt to read lane-local CONTINUITY_PROTOCOL returned 404; correct root docs protocol retrieved. Established background, not novelty: Feldmeier et al., Phys. Rev. Lett. 125, 245303 (2020), https://doi.org/10.1103/PhysRevLett.125.245303 (higher-moment conservation and anomalous hydrodynamics). The following short-time spectral moment is NOT a derivation of the late-time hydrodynamic exponent.
+
+Hypothesis: direct, pattern-independent density spectroscopy discriminates constrained dynamics from ordinary hopping. Take open N-site homogeneous lattice of spacing a, hard-core mobile identical particles, fixed Q=N/2, energy unit J0 and time unit hbar/J0. Quantum Hamiltonian H/J0=sum_j J_j (|1001><0110|+h.c.) + sum_j K_j (|10><01|+h.c.) + V sum_j n_j n_(j+1). Local moves act as identity on other sites. All couplings real; H Hermitian, exact energy and Q conservation. For K=0, D=sum j*n_j and even-site number are conserved. No binary mass/stiffness map, prepared pattern, primes or zeta amplitudes supplied. Infinite-temperature trace over the entire fixed-Q sector, not a claim of ergodicity within it. Readout R(q)=sum_j exp(i q j)(n_j-Q/N), with q=physical wavenumber times a; a weak spatially sinusoidal probe or density-correlation measurement does not require knowing the preparation pattern. At infinite temperature use symmetric fluctuation spectroscopy, not net absorption (net linear response vanishes in this state). Both quadratures of R can be measured; no apparatus assumed to measure complex density directly.
+
+Define dimensionless S(q,w)=1/d sum_ab |<a|R(q)|b>|² delta(w-(E_a-E_b)), energies dimensionless, d=binom(N,Q), physical angular frequency w*J0/hbar. Exact second moment M2 = Tr([H/J0,R]^dagger [H/J0,R])/d, also -C''(0) for the density autocorrelation with dimensionless time. In the occupation basis R diagonal and each allowed exchange contributes its squared hopping and squared density change. Distinct local flips connect distinct ordered state pairs, so no interference cross-terms in this trace. Pair displacement change = +/-exp(iqj)(1-exp(iq))(1-exp(2iq)); single-hop change = +/-exp(iqj)(1-exp(iq)). Two orientations of each move occur with probabilities p4=2 binom(N-4,Q-2)/d and p2=2 binom(N-2,Q-1)/d. Consequently
+
+M2(q)=16 A sin²(q/2) sin²(q) + 4 B sin²(q/2),
+A=p4 sum J_j², B=p2 sum K_j².
+
+This is exact at fixed filling, for any diagonal interaction and arbitrary real hopping amplitudes. For pair-only M2~4A q^4; for ordinary hopping M2~B q². At q=pi pair-only is strictly dark at ALL nonzero transition frequencies, a consequence of even-site-number conservation (not a critical energy threshold). Mixed hopping gives M2(pi)=4B; crossover where both contributions equal is sin²(q)=B/(4A), if B<=4A; for weak leakage q_cross~sqrt(B/(4A)). At N=10 uniform J=1 and K=eps, A=10/9, B=5 eps², so q_cross~1.06066 eps. The fourth/second moment ratio is an independently observable squared frequency averaged with second-moment weights; it need not be protected when M2 is. No inference about zeros or prime multiplicities from the form factor.
+
+Executed Python NumPy/SciPy full Hermitian diagonalization, OPENBLAS_NUM_THREADS=1 python /tmp/as36.py, exit 0. 34 Hamiltonians (N=8,10, sector dimensions 70,252), each at seven q values, 238 spectral moment evaluations; 8 seeded random and 4 power-law profiles per size with matched RMS pair hopping and V=.7; uniform pair, uniform single-hop and 3 mixed controls. All checked Hermiticity, pure-pair charge commutators, static density sum and exact independent second moment. Maximum absolute M2 discrepancy 7.105427357601002e-15. At N=10 q=.025,.05,.1,.2 pair M2 = [1.7356590497019012e-6,2.7748855610017677e-5,.0004425959224377586,.00699344236148111], hop [0.0031248372429741405,.01249739605033755,.0499583472197424,.1993342215875839]. Small-q doubling exponent 3.9988727946875953 vs 1.9997745730292757. Pair-only M2(pi) below numerical roundoff scale (8.81e-30 uniform; controls similar), hop exactly 20 to precision. Mixed eps=.01,.05,.2 gives doubling exponents 3.82359,2.62729,2.05782, and M2(pi)=.002,.05,.8. At q=.2, N=10 pure pair M4/M2=3.68047407647; power controls .5,1,2,4 give 4.72153198433,6.21909790417,9.55628369432,15.97797618894; all power/random control range 4.72153–15.97798. Uniform hop gives .55075602929. At N=8 combined power/random range 4.27692–14.73824. The matched second moments but different higher moments demonstrate lack of protected resonance energy, even under exact conserved charges. At small finite q a large static component arises in open chains because R overlaps conserved D and other operators; do not infer thermodynamic localization from that. No explicit finite-speed continuum limit, probe backreaction, microscopic mechanism enforcing constrained hopping, low-temperature state, or laboratory validation. No arithmetic-specific prediction or prime-log spectrum established.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from itertools import combinations
+from scipy.linalg import eigh
+from math import comb
+
+def run():
+ rng=np.random.default_rng(361203)
+ qs=np.array([.025,.05,.1,.2,.4,.8,np.pi]); rows=[]
+ for n in (8,10):
+  k=n//2; states=[sum(1<<j for j in c) for c in combinations(range(n),k)]; idx={s:i for i,s in enumerate(states)}; d=len(states)
+  bits=np.array([[(s>>j)&1 for j in range(n)] for s in states]); D=bits@np.arange(n); even=bits[:,::2].sum(axis=1)
+  P=np.exp(1j*np.arange(n)[:,None]*qs); rho=(bits-k/n)@P
+  pairP=2*comb(n-4,k-2)/d; hopP=2*comb(n-2,k-1)/d
+  cases=[('pair',np.ones(n-3),np.zeros(n-1),0),('hop',np.zeros(n-3),np.ones(n-1),0)]
+  for p in (.5,1,2,4):
+   a=(np.arange(1,n-2)/(n-3))**p; a/=np.sqrt(np.mean(a*a)); cases.append(('power'+str(p),a,np.zeros(n-1),.7))
+  for j in range(8):
+   a=rng.uniform(.15,2,n-3); a/=np.sqrt(np.mean(a*a)); cases.append(('random'+str(j),a,np.zeros(n-1),.7))
+  for eps in (.01,.05,.2):cases.append(('mixed'+str(eps),np.ones(n-3),np.full(n-1,eps),.7))
+  for name,J,K,V in cases:
+   H=np.diag(V*(bits[:,:-1]*bits[:,1:]).sum(axis=1).astype(float))
+   for i,s in enumerate(states):
+    for j,a in enumerate(J):
+     if a and ((s>>j)&15) in (6,9): H[i,idx[s^(15<<j)]]=a
+    for j,a in enumerate(K):
+     if a and ((s>>j)&3) in (1,2): H[i,idx[s^(3<<j)]]=a
+   assert np.max(abs(H-H.T))==0
+   if not np.any(K):assert np.max(abs(H*(D[:,None]-D)))==0 and np.max(abs(H*(even[:,None]-even)))==0
+   E,U=eigh(H); gap=E[:,None]-E; m2=[]; m4=[]; static=[]; zero=[]
+   for r in rho.T:
+    B=U.T@(r[:,None]*U); W=abs(B)**2/d
+    m2.append(np.sum(W*gap**2));m4.append(np.sum(W*gap**4));static.append(np.sum(W));zero.append(np.sum(W[abs(gap)<1e-9]))
+    assert abs(np.sum(W)-np.mean(abs(r)**2))<1e-11
+   m2=np.array(m2); pred=pairP*np.sum(J*J)*16*np.sin(qs/2)**2*np.sin(qs)**2+hopP*np.sum(K*K)*4*np.sin(qs/2)**2
+   err=np.max(abs(m2-pred));assert err<1e-10
+   ex=np.log(m2[1]/m2[0])/np.log(2);rows.append(dict(n=n,name=name,m2=m2.tolist(),m4_over_m2=float(m4[3]/m2[3]),static=static[3],zero_fraction=zero[3]/static[3],err=err,exponent=ex))
+ return rows
+if __name__=='__main__':
+ import json
+ print(json.dumps(run(),indent=2))
+~~~
+
+Physical prediction: use a uniform chain quantum simulator with pair exchange, calibrated independently from density measurement. Sample unbiased fixed-charge preparations, track density correlations in both sine/cosine channels and extract curvature at zero time or second moment of symmetric spectral noise. Compare a small ordinary hopping perturbation with equal RMS pair hopping and calibrated random/power-law controls. The quartic vs quadratic suppression and the exact staggered-density dark channel distinguish the conservation law, but are generic; the nonuniversal weighted frequency exposes the absence of a protected resonance selector. This is a candidate laboratory discrimination of imposed conservation, not evidence for RH as a law.
+
+RESUME HERE / manager handoff: P-M31 assigned direct density discrimination; completed without pattern-encoded material. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact trace and executed finite controls. RETIRED / SUPERSEDED for this constrained-exchange family as an autonomous universal arithmetic selector: moment only measures imposed local conservation and higher spectral moment varies with generic controls. Do not repeat fragmentation or composition sweeps. P1/G1 OPEN; no broad falsification or new fundamental discovery. Next only new manager assignment with independently generated physical observable. Prior evidence, existing schedules and protected workflows unchanged. Independent CI and empirical validation not performed; manager audit requested.
