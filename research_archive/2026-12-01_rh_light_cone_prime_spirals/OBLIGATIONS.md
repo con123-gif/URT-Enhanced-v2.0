@@ -2542,3 +2542,79 @@ print('max errors',maxerr,'max bounds',maxrel)
 ~~~
 
 Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped Poincare error bound, pending independent manager audit. Physical prediction: for fixed calibrated wave medium, gauge, filter and regular mesh, the coherent receiver readout error is bounded by a positive energy-weighted sum times squared mesh size, not solely by detector count. Controls show this is ordinary conservative wave physics, not arithmetic selection. No fundamental physical discovery or broad falsification. Manager audit requested for chart Poincare constant, gauge covariance, signed-filter error and full-band summability. I28 causal identity accepted by M28 and integrated; I27 constants still pending. PA27 accepted fixed-flux Maxwell obstruction integrated. M28 annealed quantized flux result awaits its independent audit. P1 and G1 OPEN. RESUME HERE: compute a concrete geometry-specific receiver budget by bounding c_i using actual finite hyperbolic chart geometry and the local heat gradient spectral moment, or test phase reference errors with independently calibrated finite receiver transfer; do not repeat flat mesh sweep. Prior records unchanged.
+
+
+## P-I30 — 2026-12-03 00 UTC — explicit hyperbolic receiver mesh and joint bandwidth budget
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, RESEARCH_STATE e081d2bb, old log 5f0b7dfe, protocol ca67d897 inspected; BOARD 84d09393 M29 explicitly assigns receiver chart constants and C35 integration; OBLIGATIONS eac16153 I29, MANUSCRIPT 507942c3, CERTIFICATION 96fead3a C35 read. Earlier conversations recovered to extent of current run context, separate older records and Cathedral CI not exhaustively reviewed (independent lane, no old gate edits). C35 independently accepts I27 Dirichlet constants and parity refinement, integrated below in manuscript. I29 chart constants still await independent acceptance. No vacuum or geometry selection sweep.
+
+**Concrete chart construction.** All lengths below dimensionless in curvature radius R. On complete specified M26 integral punctured torus take a maximal h-separated intrinsic net, hence h-covering. Lift it to H²; lifted Voronoi regions are intersections of hyperbolic half-planes, convex, contained in ball radius h about their site because the lifted net covers H². Select whole cells whose projections intersect the I28 U (core and cusp depth C/2), instead of clipping cells at a curved boundary. Every selected cell is within distance 2h of U, site within h; for h<=.01 the base injectivity lower bound from C35 at depth C/2+2h exceeds h. Consequently each selected lifted cell injects and admits a parallel unit frame; projected cells disjoint a.e., their union U_h contains U and lies at depth <= C/2+2h. Only finitely many are selected by properness and separation on this compact neighborhood. Use same cells for all gauge phases. Choose reflecting Dirichlet wall D>C+2h, and D>C/2+2h+b (e.g. D=C+.1 for b=.25 and h<=.01). I28 round-trip argument holds on U_h, and the full relative filtered diagonal vanishes on U_h minus U by M26. No change to the ideal Fourier coefficient.
+
+Use Klein disk coordinates centered at each lifted site. Cell is Euclidean convex, |x|<=tanh h, diameter <=2 tanh h. Metric g=I/(1-|x|²)+xx^T/(1-|x|²)², w=(1-|x|²)^(-3/2); w*g^-1 has radial eigenvalue sqrt(1-|x|²), tangential eigenvalue 1/sqrt(1-|x|²). Thus w<=cosh³ h, w*g^-1>=sech h I. The classical Payne–Weinberger convex-domain Euclidean mean Poincare inequality with squared constant diam²/pi² (see Esposito, Nitsch, Trombetti, J. Convex Anal. 20 (2013) 253–264, https://journalofconvexanalysis.com/articles/jca20016/) and weighted mean minimization give the explicit gauge-covariant cell variance bound
+ c(h)=4 tanh²(h) cosh⁴(h)/pi²=sinh²(2h)/pi².
+This controls each squared coherent receiver deficit by c(h) times covariant gradient energy on the cell, by I29; no rectangular chart assumption or arbitrary clipping. Physical squared-length coefficient R² c(h).
+
+**Local energy/count budget.** Let chi=max(0,1-dist(x,U_h)/b), real Lipschitz, with support V in depth <= C/2+2h+b. For each normalized Dirichlet eigenfunction psi of D_theta, eigenvalue lambda, the weak eigen-equation gives exact IMS identity integral |nabla_theta(chi psi)|²=lambda integral chi²|psi|²+integral |grad chi|² |psi|². Hence integral_Uh |nabla_theta psi|² <= (lambda+b^-2) integral_V |psi|². C35 pointwise bound N_x(r)<=a(r,rho) r² applies on V for all phase characters with rho=asinh(exp(-(C/2+2h0+b))/2), h0=.01, and r>=8 (q<1). The complete base group assumption and scalar Dirichlet domination are essential. For the signed filter H_C, low imaginary r has |Im r|<=1/2 and |H_C|<=H0=C Beta(1/2,7) cosh(C/2). On real r>=j use min(H0,B_perp(C,j) j^-7). Put K=30, A=2pi. For the difference of two phases and also each normalized phase Fourier coefficient of that difference, the total band-limited cell error is <= c(h) M where
+ M=2A[ H0(8²+1/4+b^-2) a(8,rho)8² + sum_(j=8)^29 min(H0,B_perp(C,j)j^-7)((j+1)²+1/4+b^-2)a(j+1,rho)(j+1)² ].
+Here the first count includes low imaginary and real <=8, bins (j,j+1], and cumulative count overestimates each bin deliberately. C35 tail must be evaluated at U_h rather than U; use rho_tail=asinh(exp(-(C/2+2h0))/2) and A<=2pi. Combined spatial and bandwidth error <= c(h) M+(14/5)A a(30,rho_tail) B_perp(C,30) 30^-5. No independent noise, wall material, phase sampling, timing or second geometry error is included. For actual comparison between different geometries compute each budget separately.
+
+Numerical base: C=2.2793815470440233; selected orbit signal S=.0004799258993850351. Chose b=.25 and h0=.01 as conservative engineering design scales, not fitted physical constants. rho=.12180795726007991; M=3574887.072808753. h=.5 asinh(pi sqrt(S/(4M)))=9.10009259472272e-6, cell diameter <=1.820018518944544e-5 R (geodesic distance). Spatial ceiling S/4=.00011998147484625878; expanded tail .00011221598945701519; total .00023219746430327396 < S/2=.00023996294969251756. These are sufficient worst-case design parameters for the ideal single-base readout, not necessary detector sizes or a claim of practical feasibility. In particular the conservative mesh may be extraordinarily expensive. Use measured calibrated overlaps and local energy moments instead of global cumulative ceilings to improve the bound; no prime amplitudes or RH were put into the wave equation.
+
+**Executed curved receiver control:** finite cylinder metric dz²+exp(-2 kappa z) dx², x mod 1, z in [-1,1.5], Dirichlet walls; transverse twist p=2pi n+theta. Normalized wave f=e^(kappa z/2)u(z) exp(i p x), operator -u''+kappa²/4+p²exp(2 kappa z), positive conservative dynamics. Independently integrate actual coherent cell overlap in separable physical area measure, not a point sampling approximation. In conformal rectangle y=exp(kappa z)/kappa, w=(kappa y)^-2, w*g^-1=I; compare to Euclidean mean to give tighter chart c_i=max(Delta x,Delta y)² exp(-2 kappa z_min)/pi². Flat limit standard. FD with trapezoid cell overlaps (not a rigorous continuum discretization bound), two resolutions 399,799; five geometries flat, half-power curvature, unit curvature, golden curvature and seeded random curvature; 3 twists; 3 meshes; 90 configs. Max summed absolute mode defect/conservative energy bound .8197996455822703. At kappa=1, theta=.37, N=799 readout errors .028930176825084253, .007308486077795884, .0018382913724335204 at (nx,nz)=(8,10),(16,20),(32,40); maximum absolute difference between FD resolutions 3.2906005391852844e-5 across cases. All executed assertions passed locally. Cylinder twist is not a permitted peripheral twist of M26 base; this is a generic control with no arithmetic geometry or zeta input. No full punctured-torus PDE, experimental hardware, explicit Voronoi mesh generation, or independent CI replay. FD controls test a separate exact conformal rectangle estimate, not the Klein proof.
+
+Reproduction (executed local Python /tmp/pi30.py, compact):
+~~~python
+import math as m
+import numpy as np
+from scipy.special import beta,jv
+from scipy.linalg import eigh_tridiagonal
+C=(2*m.acosh(1.5)+2*m.acosh(2))/2;L=2*m.acosh(1.5);S=L/(2*m.sinh(L/2))*(1-(L/C)**2)**6
+h0=.01;b=.25;rho=m.asinh(m.exp(-(C/2+2*h0+b))/2)
+def A(r):
+ q=m.exp(2*rho-(rho*r)**2);assert q<1
+ return m.e/(4*m.pi)*(1+m.exp(3*rho)*q/(2*(m.cosh(rho)-1)*(1-q)))
+def B(r):
+ v=np.array([2*m.factorial(6+j)*m.comb(6,j)*2**(6-j)/C**(6+j)/r**j for j in range(7)])
+ return m.hypot(v[::2].sum(),v[1::2].sum())
+H0=C*beta(.5,7)*m.cosh(C/2);K=30;area=2*m.pi
+M=2*area*(H0*(8**2+.25+b**-2)*A(8)*8**2+sum(min(H0,B(j)*j**-7)*((j+1)**2+.25+b**-2)*A(j+1)*(j+1)**2 for j in range(8,K)))
+h=.5*m.asinh(m.pi*m.sqrt(S/(4*M)))
+assert h<h0 and m.sinh(2*h)**2/m.pi**2*M<=S/4*(1+1e-12)
+print(C,S,rho,M,h,2*h)
+rho=m.asinh(m.exp(-(C/2+2*h0))/2);tail=14/5*area*A(30)*B(30)*30**-5
+print(tail,tail+S/4,S/2)
+def H(r):
+ z=C*r;out=np.empty_like(z);ok=z>1e-5
+ out[ok]=C*m.sqrt(m.pi)*m.factorial(6)*(2/z[ok])**6.5*jv(6.5,z[ok]);out[~ok]=C*beta(.5,7)*(1-z[~ok]**2/30)
+ return out
+a,d=-1.,1.5;max_ratio=0;rows=0;errs={};rng=np.random.default_rng(20261203)
+for kap in [0.,.5,1.,(1+m.sqrt(5))/2,float(rng.uniform(.5,1.5))]:
+ for N in [399,799]:
+  dz=(d-a)/(N+1);z=np.linspace(a,d,N+2)
+  for theta in [0.,.37,1.91]:
+   for nx,nz in [(8,10),(16,20),(32,40)]:
+    S0=SP=bound=defabs=0.
+    for n in range(-30,31):
+     p=2*m.pi*n+theta;V=kap**2/4+p*p*np.exp(2*kap*z[1:-1]);cut=14**2+.25
+     if V.min()>cut:continue
+     ev,v=eigh_tridiagonal(2/dz**2+V,np.full(N-1,-1/dz**2),select='v',select_range=(.25,cut))
+     if len(ev)==0:continue
+     u=np.pad(v/np.sqrt(dz),((1,1),(0,0)));f=H(np.sqrt(ev-.25));p_x=np.sinc(p/(2*m.pi*nx))**2
+     rec=np.zeros(len(ev));cmax=0.
+     for j in range(nz):
+      l=j*(N+1)//nz;r=(j+1)*(N+1)//nz;zz=z[l:r+1]
+      w=np.ones(len(zz))*dz;w[[0,-1]]*=.5
+      amp=(w*np.exp(-kap*zz/2))@u[l:r+1];area_z=w@np.exp(-kap*zz)
+      rec+=amp**2/area_z*p_x
+      if kap==0:ci=max(1/nx,zz[-1]-zz[0])**2/m.pi**2
+      else:ci=max(1/nx,(m.exp(kap*zz[-1])-m.exp(kap*zz[0]))/kap)**2*m.exp(-2*kap*zz[0])/m.pi**2
+      cmax=max(cmax,ci)
+     defect=1-rec;assert min(defect)>-1e-10;assert max(defect-cmax*ev)<1e-9
+     S0+=f.sum();SP+=f@rec;defabs+=abs(f)@defect;bound+=abs(f)@(cmax*ev)
+    err=abs(S0-SP);assert err<=defabs+1e-11 and defabs<=bound+1e-10
+    max_ratio=max(max_ratio,defabs/bound);rows+=1;errs[kap,N,theta,nx]=err
+print(rows,max_ratio,[(nx,errs[1.,799,.37,nx]) for nx in [8,16,32]])
+print(max(abs(errs[k,399,t,n]-errs[k,799,t,n]) for k,nn,t,n in errs if nn==399))
+~~~
+
+Physical prediction: in independently calibrated conservative hyperbolic wave apparatus, phase-parallel coherent averaging converges quadratically under a regular mesh; wall and bandwidth can be bounded jointly without encoding arithmetic frequencies. Nonarithmetic cylinder exhibits the same convergence. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic candidate, pending independent audit of whole-cell covering, Klein constants, local cutoff identity and joint budget. P1/G1 OPEN. Manager audit requested. No substantial new physical-law discovery or decisive broad falsification. RESUME HERE: stop generic receiver mesh sweeps; if a measured local-energy budget or live coupled-field model is available, integrate only its independently audited observables; otherwise audit remaining prior physical obligations and avoid turning engineering error bounds into an arithmetic selector. Older results and schedules unchanged.
