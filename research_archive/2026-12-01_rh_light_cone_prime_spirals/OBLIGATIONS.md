@@ -2782,3 +2782,81 @@ print('comparisons',rows,'max homogeneous state',maxd,'spectrum L1',maxsp,'energ
 ~~~
 
 Manager handoff: P-I33 exact scoped dilation and ensemble result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, pending independent audit. This is a known homogeneity mechanism extended as a physical control; not a claim of literature novelty. Distinguishing experiment: calibrate local force exponent and mass, scale ALL initial displacements and velocities as stated, compare matched trajectory windows at fixed apparatus, repeat after independently adding linear stiffness. Energy-independent frequency ratios by themselves cannot establish arithmetic selection. P-I32 accepted algebraically in M32, and PG30/31 accepted by C38 within finite-band and first-order scope; integrated into manuscript. M32 independently derived log delay is noted there only as a pending comparison (not independent audit). New C38 optimal guard/time-window estimates not promoted as independently audited. P1/G1 OPEN. RESUME HERE: investigate a mechanism with independent energy scale and physical phase reference that could break generic homogeneous collapse without prescribing arithmetic; avoid further dilation/power-law sweeps, coordinate with manager. No discovery notification warranted.
+
+
+## P-I34 — 2026-12-03 — massive local wave lattice: forbidden one-to-many resonances with calibrated gap
+
+Preflight: AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c, BOARD M33 096a9973ecb5b9393076a6e55e8b9039efe12fec, OBLIGATIONS I33 def7123fdc26eedd605926a7133f31e663a920cd, MANUSCRIPT 6fa55e3b037f565bf5988a9fbae802bf092c469b, PG32/33 and C39. Searched full returned BOARD, OBLIGATIONS, MANUSCRIPT, PRIME_GEOMETRY, ZERO_EXCLUSION and SPIRAL_COMPUTATION for KG/phonon/triad/subadditivity/one-to-three overlap. Earlier three-wave exchange and subsonic beat studies are distinct, as is M33 accelerated KG. This is static local finite-range harmonic dispersion plus actual quartic tangent, no prepared three-mode truncation or fixed redshift. The original complete historical conversations and other specialist auxiliary files were not exhaustively recovered. New result pending independent audit; M33 full count independently checked algebraically and PG32/C39 accepted scope plus I33 manager-accepted trajectory law appended to manuscript. No old physical gates, workflows, board or other lane files altered.
+
+### Model, dimensional calibration and exact detuning
+For a periodic N-site chain with equal physical mass M, lattice spacing a, reference angular frequency omega_ref>0 and displacement scale Q, use dimensionless time tau=omega_ref t and displacements q_j=u_j/Q. Energy unit M Q² omega_ref². Native Hamiltonian
+ H=1/2 sum_j (qdot_j²+m² q_j²)+1/2 sum_(j,r) c_r(q_(j+r)-q_j)²+beta/4 sum_j q_j^4,
+with m>0 (on-site harmonic gap m omega_ref), c_r>=0 finite positive spring set, beta>=0. Physical springs M omega_ref² c_r and quartic coefficient M omega_ref² beta/Q². Dot is tau derivative. Exact finite Hamiltonian dynamics conserves H, by antisymmetric canonical equations; no environment or target frequencies. Translation symmetry imposes momentum conservation modulo reciprocal lattice vector in the local quartic vertex. Free angular frequencies in units omega_ref:
+ w(k)=sqrt(m²+v(k)²), v(k)=||d(k)||, d_r(k)=sqrt(c_r)(exp(i r k)-1), B=2 sqrt(sum_r c_r).
+The identity d(k+l)=d(k)+diag(exp(i r k))d(l) yields v(sum_i k_i)<=sum_i v(k_i) by the triangle inequality. The Euclidean triangle inequality applied to vectors (m,v(k_i)) gives
+ sum_i w(k_i) >= sqrt(n²m²+(sum_i v(k_i))²) >= sqrt(n²m²+v(sum_i k_i)²).
+Thus any momentum-matched positive-frequency n-to-one mismatch for n>=2 obeys
+ Delta_n=sum_i w(k_i)-w(sum_i k_i) >= (n²-1)m²/[sqrt(n²m²+B²)+sqrt(m²+B²)] >0.
+The denominator bound follows by rationalizing the difference and v<=B. Physical detuning is omega_ref Delta_n; no dependence on N or integer arithmetic of mode indices. Negative momenta and Umklapp already included by periodicity. This excludes exact cubic one-to-two (if a weak cubic term is introduced) and quartic one-to-three linear resonances for every finite N, even for golden, power and random *range* weights preserving translation and positivity; not for arbitrary site disorder, nonuniform masses, extra branches, strong nonlinear frequency shifts, time-dependent drive, higher-order many-to-many exchange, or nonperturbative localized modes. The m=0 control loses strictness; it includes a free uniform zero mode, not a stable positive-gap chain. No implication that the total nonlinear dynamics has no additional frequencies or that all 2-to-2 processes are absent.
+
+### Executed physical tangent experiment and falsifiable readout
+At beta=0 prepare q_j=A cos(kj-w(k)tau) and its matching velocity, an exact free traveling wave. For r_j=partial_beta q_j|0, zero initial perturbation, r''+D r=-q³ by ODE parameter differentiation. With 3k distinct from +/-k and -3k on the grid, normalized spatial Fourier coefficient rhat at 3k is forced by F exp(-3 i w(k)tau), F=-A³/8. Set o=w(3k) and Z=exp(i o tau)(rhat'-i o rhat). Then Z'=F exp(-i Delta_3 tau), so Z=F(1-exp(-i Delta_3 tau))/(i Delta_3), |Z|<=2|F|/Delta_3. Physical displacement and velocity are independently measured; Z is a complex quadrature of the selected third harmonic after free propagation removal, not a new oscillator or conserved action. At first order no secular 3k amplitude in this demodulated channel. No claim about uniform finite-beta times or absence of the pump self-shift. A laboratory test would calibrate gap, range couplings, beta and phase reference, drive then release a traveling wave, vary small amplitudes or independently varied beta and measure third harmonic tangent by extrapolation, with selected wave numbers and finite observation duration, verify energy and momentum conservation within error, and check massless/weak-gap and independently changed range profiles. Observed secular first-order response at calibrated nonzero detuning would falsify this conservative single-branch model, not establish RH.
+
+Executed local /tmp/pi34.py, Python NumPy SciPy, OPENBLAS_NUM_THREADS=1, exit 0. 80 dispersion cases (N=32,64; five range profiles nearest/equal/golden/power/random; four gaps 0,.25,1,2; n=2,3); enumerated 6,000,640 momentum tuples including repeats; minimum positive-gap actual/bound ratio 1.0570731493968366. For N=64 nearest, equal, golden, power, random at m=.25, minima for n=2 respectively .1176146444,.1279860511,.1336638082,.1391456144,.1256340399; n=3 .2512869229,.2847712852,.2844633474,.2915457893,.2804063702. Gapless minima exactly zero in sampled cases (zero mode allowed). 30 full real-space harmonic+tangent integrations, 64 sites, 40 dimensionless time, 1001 samples, 3 gaps, 2 wave numbers and 5 range profiles, plus one stricter-tolerance replay. Max complex phasor absolute discrepancy 4.625724042264599e-10; max positive bound excess 0; max relative tracked harmonic energy drift 1.5128076569226323e-10; stricter-tolerance phasor change 2.46000797679758e-10. All assertions passed. This is the exact derivative of local autonomous quartic dynamics at beta=0, not full finite-beta integration or laboratory data. All controls and units selected by investigator, no target fit. Finite computations not interval enclosures and not proof of RH. No independent CI replay. Proof independent of enumerated finite sizes.
+
+Reproduction (exact executed script):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(341203)
+phi=(1+np.sqrt(5))/2
+W={'nearest':np.array([1.,0.,0.]),'equal':np.ones(3),'golden':phi**(-np.arange(3,dtype=float)),'power':np.arange(1.,4.)**-2,'random':rng.uniform(.2,1.8,3)}
+W={k:v/v.sum() for k,v in W.items()}
+mins={};ncheck=0;minratio=1e100;maxexcess=0.;maxphase=0.;maxdrift=0.;maxref=0.;runs=0
+for N in (32,64):
+ k=2*np.pi*np.arange(N)/N;ix=np.arange(N)
+ for name,w in W.items():
+  v2=4*(np.sin(k[:,None]*np.arange(1,4)/2)**2@w); B=2*np.sqrt(w.sum())
+  for m in (0.,.25,1.,2.):
+   om=np.sqrt(m*m+v2)
+   for n in (2,3):
+    if n==2:
+     s=ix[:,None]+ix[None,:];D=om[:,None]+om[None,:]-om[s%N]
+    else:
+     s=ix[:,None,None]+ix[None,:,None]+ix[None,None,:];D=om[:,None,None]+om[None,:,None]+om[None,None,:]-om[s%N]
+    bound=(n*n-1)*m*m/(np.sqrt(n*n*m*m+B*B)+np.sqrt(m*m+B*B))
+    assert D.min()>=bound-1e-12
+    if m>0:minratio=min(minratio,D.min()/bound)
+    else:assert abs(D.min())<1e-12
+    ncheck+=D.size
+    if N==64:mins[(name,m,n)]=float(D.min())
+for name,w in W.items():
+ N=64;k=2*np.pi*np.arange(N)/N;j=np.arange(N);v2=4*(np.sin(k[:,None]*np.arange(1,4)/2)**2@w)
+ for m in (0.,.25,1.):
+  om=np.sqrt(m*m+v2)
+  for mode in (1,5):
+   om0=om[mode];o=om[3*mode];delta=3*om0-o;A=.4
+   assert delta>0
+   q0=A*np.cos(k[mode]*j);v0=A*om0*np.sin(k[mode]*j)
+   def D(q):return m*m*q+sum(a*(2*q-np.roll(q,r)-np.roll(q,-r)) for r,a in enumerate(w,1))
+   def rhs(t,z):
+    q,v,r,u=z.reshape(4,N);return np.r_[v,-D(q),u,-D(r)-q**3]
+   def run(tol):
+    t=np.linspace(0,40,1001);sol=solve_ivp(rhs,(0,40),np.r_[q0,v0,np.zeros(2*N)],t_eval=t,method='DOP853',rtol=tol,atol=tol*.02);assert sol.success
+    q,v,r,u=sol.y.reshape(4,N,-1)
+    ph=np.exp(-1j*k[3*mode]*j)/N
+    Z=np.exp(1j*o*t)*(ph@u-1j*o*(ph@r));F=-A**3/8
+    pred=F*(-np.expm1(-1j*delta*t))/(1j*delta)
+    er=np.max(abs(Z-pred));ex=np.max(abs(Z))-2*abs(F)/delta
+    E=.5*np.sum(v*v+m*m*q*q,axis=0)+sum(.5*a*np.sum((q-np.roll(q,rr,axis=0))**2,axis=0) for rr,a in enumerate(w,1))
+    drift=np.max(abs(E/E[0]-1));assert er<2e-8 and ex<2e-8 and drift<2e-8
+    return er,ex,drift,Z
+   er,ex,dr,z=run(2e-10);maxphase=max(maxphase,er);maxexcess=max(maxexcess,ex);maxdrift=max(maxdrift,dr);runs+=1
+   if name=='random' and m==.25 and mode==5:
+    er2,ex2,dr2,z2=run(2e-12);maxref=max(abs(z-z2));assert maxref<2e-8
+print('massive min actual/bound',minratio,'enumerated',ncheck,'configs',2*len(W)*4*2,'tangent runs',runs,'max phasor abs error',maxphase,'max positive bound excess',maxexcess,'max energy drift',maxdrift,'refinement',maxref)
+for name in W:
+ print(name, 'min2',*[mins[name,m,2] for m in (0.,.25,1.,2.)], 'min3',*[mins[name,m,3] for m in (0.,.25,1.,2.)])
+~~~
+
+Manager handoff: P-I34 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped detuning and first-order third harmonic bound; numerical receipts local; independent audit pending. Known general wave-kinematic mechanism, no literature novelty claim. This rules out a simple first-order one-to-many resonance mechanism in the massive positive single-branch chain, not a universal obstruction. No emergent log spectrum or RH law. P1/G1 OPEN. RESUME HERE: do not repeat generic wall, product-array, dilation or triad sweeps. Follow manager integration assignments; if another experiment needed, inspect whether a second independently calibrated branch allows robust resonant exchange rather than an imposed frequency hierarchy, first checking overlap with zero exclusion and spiral computation lanes. No discovery notification warranted.
