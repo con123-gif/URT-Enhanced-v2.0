@@ -4961,3 +4961,126 @@ assert maxres<1e-7 and maxvir<1e-5 and maxref<1e-3 and maxslope<.01 and maxpow<.
 ~~~
 
 Manager handoff: audit conditional asymptotic integration and cutoff Hessian argument; do not infer full PDE eigenmodes, spontaneous arithmetic selection, or laboratory validation from BVP data. Next attempt: derive actual outgoing radial wave impedance and compute finite-frequency coupled fluctuation response with an outgoing boundary, contrasting a localized source against the truncated global dilation. Determine whether any apparent frequency persists as an aperture-independent resonance rather than box discretization. No notification: model-level infrared obstruction only. Old workflows, gates, queue, schedules unchanged.
+
+
+## P-G49 — 2026-12-03: outgoing radial impedance separates native local response from global dilation forcing
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact vacuum exterior and its radiation/infrared laws; native coupled radial finite-element response is numerical evidence with an approximate vacuum matching boundary, not a certified infinite-domain resonance or stability theorem. P1/G1 OPEN. Preflight AGENTS.md, research state, latest log, protocol, continuity and manager M49 board (blob c3b83207efdec0762f94b8ef615c22776abfbe71) read; PG48 commit 9838a53241c900746c6a05a4e39c5d28a61a4050, owned file blob 18f3860d380c2520def87eec09448a18bba67a25. Manager accepts PG48 conditionally and requests outgoing native response. Personal-context retrieval recovered excerpts of Nov30 18:10 prime resonator delay (arithmetic parameters inserted), Nov30 18:30 moving window capture, Dec1 07:17 scattering analogies only, and Dec2 11:49 detector-dependent k to k^5 scaling; no duplicate native radial calculation found in these excerpts. Full dated transcripts and old raw certificates not recovered. This study differs from PCT48 gapped source/threshold and M49 longitudinal strain. No claim of literature novelty. Bessel identities checked against NIST DLMF https://dlmf.nist.gov/10.5 and https://dlmf.nist.gov/10.7 ; small-argument expansions can also be checked via https://dlmf.nist.gov/10.8 .
+
+### Exact outgoing wave law and noncommuting infrared/aperture limits
+
+Use PG48 units: r in scalar length ell, time in ell/c, frequencies in c/ell, energy in reference stiffness J. Outside a matching radius R take the *vacuum* tangent angular-N channel of the same field, N>=1 integer. It solves u_rr+u_r/r+(omega^2-N^2/r^2)u=0 with outgoing e^(-i omega t) convention. At z=omega R the exact outgoing logarithmic derivative is Z_N(z)=z H_N^(1)'(z)/H_N^(1)(z). The Bessel Wronskian gives
+Im Z_N(z)=2/[pi(J_N(z)^2+Y_N(z)^2)]>0 for real z>0.
+No real positive frequency can have zero outgoing power if its boundary amplitude is nonzero. With the angular energy normalization of PG48 the time-average exterior flux is pi omega Im Z |u(R)|² in dimensionless units. For a localized driving vector with support inside R the input equals this flux provided other channels are evanescent and the real symmetric interior has no loss. The full field plus exterior wave conserves energy; the receiver alone does not. This does not exclude a dark embedded mode with zero exterior massless amplitude, nor a coupled system with asymptotic potential tails different from the exact vacuum.
+
+As z->0, Im Z_N~pi z^(2N)/[2^(2N-1)((N-1)!)²]. Also Re Z_1=-1+z²[-log(z/2)-gamma_E]+O(z^4 log² z), while Re Z_N=-N+z²/[2(N-1)]+o(z²) for N>=2. Use Z_N=-N+z H_(N-1)/H_N and the small-argument expansions to obtain these constants. Thus the effective boundary inertia, extracted from (Re Z+N)/omega², is R² log(1/(omega R)) at N=1 and R²/[2(N-1)] at N>=2 to leading order. This is a frequency-dependent radiation-reaction effect of the massless exterior, not a new clock or a prime number law. It connects PG48's static logarithmic infrared inertia to a physical impedance measurement without inserting primes.
+
+A separate exact whole-plane vacuum Hankel-transform discriminator: let g_R(r)=r^-N on a<=r<=R, zero elsewhere (sharp aperture, not a native stationary perturbation). The angular-N form factor is
+F_R(k)=int_a^R r^(1-N) J_N(kr) dr
+=k^(N-2)[(ka)^(1-N) J_(N-1)(ka)-(kR)^(1-N) J_(N-1)(kR)].
+This follows by differentiating x^(1-N)J_(N-1)(x). For each fixed finite aperture, F_R(k)~k^N (R²-a²)/(2^(N+1) N!) at k->0. For each fixed k>0 the upper boundary term vanishes as R->infinity, and then F_inf(k)~k^(N-2)/(2^(N-1)(N-1)!) as k->0, for fixed a>0. In N=1 the infinite-aperture transform diverges like 1/k and is not square integrable in radial measure k dk near zero, matching the non-L² physical dilation tail. In N=2 the extended form factor has constant limit. For N>=3 the extended form factor vanishes but with two fewer powers of k than a compact source with nonzero leading moment. The limits are nonuniform; this is a concrete difference between spatially compact driving and an ever-expanding dilation preparation, not a claim that the local radiated flux follows the global form factor. Smooth compact sources have the usual small-k Taylor expansion when moments exist. Detector and drive must be specified independently.
+
+### Native coupled radial fluctuation receiver (finite-domain experiment)
+
+Use PG48 native stationary equations and solve at R_background=256, with original approximate regular core and tail Robin boundary conditions. The quadratic static energy coefficient divided by pi for g=delta f,h=delta a, in x=log r and background v=f_x,b=a_x,e=exp(-2a),s=sin f,c=cos f,kappa=lambda N²/r², is
+e[g_x²+N² cos(2f)g²-4h(v g_x+N² s c g)+2h²(v²+N² s²)]
++ kappa[s² g_x²+4 s c v g g_x+cos(2f)v² g²] + h_x²+r²h².
+Obtain it by expanding the exact PG48 static energy to order epsilon². The kinetic coefficient divided by pi is (r² e+lambda N² s²)g_t²+r²h_t². Thus in Hessian and inertia units 2pi the matrices are real symmetric K,M. Inner g fixed zero at exp(-9), natural h_x=0; not a fully refined core. At matching R impose outgoing vacuum tangent Z_N(omega R) and massive scalar derivative Z_a=z_a K_0'(z_a)/K_0(z_a), z_a=R sqrt(1-omega²), since all tested omega<1. The actual background is only asymptotically vacuum; at finite R there is a small modeling error from neglecting exterior coupling and stiffness corrections; no certified bound on that error.
+
+Let d=(-v,-b); two drives are d times a fixed smooth cutoff equal to one below r=4 and zero above 8, or d times aperture-dependent cutoff tapering on [.8R,R]. Both force and readout use B=M G, not unit-norm rescaling, so increasing the global aperture changes the drive itself. Solve D U=B, D=K-omega² M-diag_outer(Z_N,Z_a), chi=B^T U. Then exact discrete flux identity Im chi=Im Z_N |U_g(R)|² follows by taking imaginary part of U*D U=B·conj U. With energy in original units, mean power injected and radiated are pi omega times the two sides. Hard-wall comparison fixes g=h=0 at R and gives real chi off exact eigenvalues; hard-wall large peaks are not themselves radiation poles.
+
+Executed 7 native BVP backgrounds (N=1,2,3,4 at lambda=1 plus seeded random lambda=.907577708005604,.8148243317824643,.7533320146029474 at N=1,2,4). Final experiment: 196 outgoing and 147 hard-wall linear solves, each for two RHS, at omega=.03,.07,.13,.21,.34,.55,.79; R=32,64,128 and additional mesh refinement at 128. Mesh uniform in x through r=8, then bounded physical spacing to resolve waves; two-point Gauss element integration. Max relative flux identity residual 1.0236545550858794e-10; max normalized mesh refinement discrepancy .004733781634758749 (denominator max(1,abs refined chi)); max same-mesh R64 vs R128 local-drive discrepancy .00012838507041759573, global-drive .8392862227114657, hard-wall vs outgoing local-drive discrepancy 188.53458397974927. These maxima are finite sampled diagnostics, not uniform frequency error bounds. N=1 lambda=1 at omega=.13, R128 coarse-local chi=99.71407317+322.1942908i and global=-4708.79744031+1659.97092753i. N=4 lambda=1: local=-2676.27271885+6.45854625i, global=-35950.5385465+17.06948369i. Global aperture discrepancy at lambda=1 for N=1,2,3,4 respectively .8335046455,.1444414953,.00174693747,.0000391374133. Clear finite-aperture distinction; no specific complex resonance pole isolated and no full-PDE stability claim.
+
+Executed independent 306 Wronskian/impedance evaluations and 96 direct Hankel form-factor quadratures for N=1..6 (includes composites and generic angular power-law controls); max relative Wronskian discrepancy 7.327471962526033e-15, max normalized direct transform discrepancy 5.959369676473511e-15, max leading radiation-law deviation 2.7201749500216366e-5 at z<.002, max leading reactive-law deviation .00017519109337638117 at .001<z<.01. All final assertions passed. Initial uniform-log mesh underresolved short wavelengths and a random N4 direct BVP failed; switched to hybrid physical mesh and continuation in lambda from N4 baseline, refined a second time rather than loosening acceptance tolerances. No primes, zeta amplitudes or golden constants used in the material model. The threshold depends on ordinary angular momentum power laws and preparation extent; no unique arithmetic resonance spectrum emerged. No experimental validation or independent replay.
+
+Reproduction (final executed Python, OPENBLAS_NUM_THREADS=1; final script):
+~~~python
+import numpy as np
+from scipy.integrate import solve_bvp
+from scipy.special import expit,hankel1,h1vp,kv,kvp
+from scipy.sparse import coo_matrix,diags
+from scipy.sparse.linalg import spsolve
+from math import pi
+def solve(N,lam,R=256,tol=1e-8,prev=None):
+ x=np.linspace(-9,np.log(R),1000)
+ def fun(x,y):
+  f,v,a,b=y;r2=np.exp(2*x);e=np.exp(np.clip(-2*a,-100,100));s=np.sin(f);c=np.cos(f);k=lam*N*N/r2;A=e+k*s*s
+  return np.array([v,(e*N*N*s*c+2*e*b*v+2*k*s*s*v-k*s*c*v*v)/A,b,r2*a-e*(v*v+N*N*s*s)])
+ def bc(l,r):return np.array([l[1]-N*(l[0]-pi),l[3],r[1]+N*r[0],r[2]])
+ scale=lam**.25*(N/2)**.5;f=2*np.arctan(np.exp(-N*(x-np.log(scale))));v=-N*np.sin(f);a=.7*expit(-2*(x-np.log(scale)));b=-1.4*expit(2*(x-np.log(scale)))*expit(-2*(x-np.log(scale)))
+ y=np.array([f,v,a,b])
+ if prev is not None:y=prev.sol(x)
+ s=solve_bvp(fun,bc,x,y,tol=tol,max_nodes=30000);assert s.success,(N,lam,s.message);return s
+def matrices(sol,N,lam,R,dx):
+ x=np.r_[np.linspace(-9,np.log(8),int(np.ceil((np.log(8)+9)/dx))+1),np.log(np.linspace(8,R,int(np.ceil((R-8)/(5*dx)))+1)[1:])];n=len(x);d=np.diff(x)
+ ids=np.array([2*np.arange(n-1),2*np.arange(n-1)+1,2*np.arange(1,n),2*np.arange(1,n)+1]).T
+ ke=np.zeros((n-1,4,4));me=np.zeros_like(ke)
+ for t in [.5-.5/np.sqrt(3),.5+.5/np.sqrt(3)]:
+  xx=x[:-1]+t*d;f,v,a,b=sol.sol(xx);r=np.exp(xx);e=np.exp(-2*a);s=np.sin(f);c=np.cos(f);k=lam*N*N/r**2
+  A=e+k*s*s;B=N*N*e*np.cos(2*f)+k*np.cos(2*f)*v*v;C=r*r+2*e*(v*v+N*N*s*s)
+  H=np.zeros_like(ke);H[:,0,0]=B;H[:,1,1]=A;H[:,2,2]=C;H[:,3,3]=1
+  H[:,0,1]=H[:,1,0]=2*k*s*c*v;H[:,1,2]=H[:,2,1]=-2*e*v;H[:,0,2]=H[:,2,0]=-2*e*N*N*s*c
+  W=np.zeros_like(H);W[:,0,0]=r*r*e+lam*N*N*s*s;W[:,2,2]=r*r
+  L=np.broadcast_to(np.array([[1-t,0,t,0],[-1,0,1,0],[0,1-t,0,t],[0,-1,0,1]]),(n-1,4,4)).copy();L[:,1,:]/=d[:,None];L[:,3,:]/=d[:,None]
+  ke+=d[:,None,None]/2*(L.transpose(0,2,1)@H@L);me+=d[:,None,None]/2*(L.transpose(0,2,1)@W@L)
+ ii=np.repeat(ids,4,axis=1).ravel();jj=np.tile(ids,(1,4)).ravel()
+ K=coo_matrix((ke.ravel(),(ii,jj)),shape=(2*n,2*n)).tocsc()[1:,1:];M=coo_matrix((me.ravel(),(ii,jj)),shape=(2*n,2*n)).tocsc()[1:,1:]
+ f,v,a,b=sol.sol(x);dil=np.stack([-v,-b],axis=1);dil[0,0]=0
+ rr=np.exp(x);loc=np.clip((8-rr)/4,0,1);loc=loc*loc*(3-2*loc)
+ cut=np.clip((R-rr)/(.2*R),0,1);cut=cut*cut*(3-2*cut)
+ G=np.stack([(dil*loc[:,None]).ravel()[1:],(dil*cut[:,None]).ravel()[1:]],axis=1)
+ return K,M,G
+def z_out(N,z):return z*h1vp(N,z)/hankel1(N,z)
+def response(K,M,G,N,R,w,wall=False):
+ B=M@G;D=(K-w*w*M).astype(complex).tolil()
+ if wall:
+  U=np.zeros_like(B,dtype=complex);U[:-2]=spsolve(D[:-2,:-2].tocsc(),B[:-2]);z=0j
+ else:
+  z=z_out(N,w*R);kappa=np.sqrt(1-w*w);zz=kappa*R
+  za=zz*kvp(0,zz)/kv(0,zz)
+  D[-2,-2]-=z;D[-1,-1]-=za;U=spsolve(D.tocsc(),B)
+ chi=np.sum(B*U,axis=0);flux=z.imag*abs(U[-2])**2
+ err=np.max(abs(chi.imag-flux))/max(1e-15,np.max(abs(chi.imag)),np.max(abs(flux)))
+ return chi,flux,err
+if __name__=='__main__':
+ from scipy.special import jv,jvp,yv,yvp
+ from scipy.integrate import quad
+ from math import factorial
+ errw=errtail=errlow=errreact=0.;ct=0
+ for N in range(1,7):
+  for z in np.geomspace(1e-4,10,51):
+   Z=z_out(N,z);exact=2/(pi*(jv(N,z)**2+yv(N,z)**2))
+   wr=z*(jv(N,z)*yvp(N,z)-yv(N,z)*jvp(N,z))/(jv(N,z)**2+yv(N,z)**2)
+   errw=max(errw,abs(wr/exact-1));assert exact>0
+   if z<.002:
+    pred=pi*z**(2*N)/(2**(2*N-1)*factorial(N-1)**2);errlow=max(errlow,abs(exact/pred-1))
+   if .001<z<.01:
+    pred=(-np.log(z/2)-np.euler_gamma) if N==1 else 1/(2*(N-1));errreact=max(errreact,abs((Z.real+N)/z**2/pred-1))
+  for R in [4,16,64,128]:
+   for w in [.02,.08,.3,1.]:
+    exact=w**(N-2)*((w)**(1-N)*jv(N-1,w)-(w*R)**(1-N)*jv(N-1,w*R))
+    num=quad(lambda r:r**(1-N)*jv(N,w*r),1,R,epsabs=1e-12,epsrel=1e-11,limit=300)[0];errtail=max(errtail,abs(num-exact)/max(1,abs(exact)));ct+=1
+ print('analytic checks',306,ct,errw,errtail,errlow,errreact)
+ assert errw<1e-12 and errtail<1e-10 and errlow<1e-4 and errreact<.001
+ rng=np.random.default_rng(491203);cases=[(n,1.) for n in [1,2,3,4]]+[(n,float(rng.uniform(.5,1.5))) for n in [1,2,4]]
+ ws=np.array([.03,.07,.13,.21,.34,.55,.79]);maxflux=0;maxref=0;allrows=[];cache={}
+ for N,lam in cases:
+  sol=solve(N,lam,256,prev=cache.get(N))
+  if lam==1:cache[N]=sol
+  rows={}
+  for R,dx in [(32,.01),(64,.01),(128,.01),(128,.005)]:
+   K,M,G=matrices(sol,N,lam,R,dx)
+   vals=[];walls=[]
+   for w in ws:
+    chi,flux,err=response(K,M,G,N,R,w);maxflux=max(maxflux,err);vals.append(chi)
+    if dx==.01:
+     cw,_,_=response(K,M,G,N,R,w,True);walls.append(cw)
+   rows[R,dx]=np.array(vals)
+   if walls:rows[R,'wall']=np.array(walls)
+  a=rows[128,.01];b=rows[128,.005];ref=np.max(abs(a-b)/np.maximum(1,abs(b)));maxref=max(maxref,ref)
+  loc=np.max(abs(rows[64,.01][:,0]-a[:,0])/np.maximum(1,abs(a[:,0])));glob=np.max(abs(rows[64,.01][:,1]-a[:,1])/np.maximum(1,abs(a[:,1])));wall=np.max(abs(rows[128,'wall'][:,0]-a[:,0])/np.maximum(1,abs(a[:,0])))
+  print('case',N,lam,'ref',ref,'local aperture',loc,'global aperture',glob,'wall',wall,'chi .13',a[2],flush=True);allrows.append([loc,glob,wall])
+ print('summary',len(cases),len(cases)*7*4,len(cases)*7*3,maxflux,maxref,np.array(allrows).max(axis=0));assert maxflux<1e-7 and maxref<.006
+~~~
+
+Physical discriminator: calibrate J, ell, c and angular winding independently; measure complex boundary displacement/traction in a two-dimensional wave medium with a sufficiently nonreflecting exterior, use a fixed compact driving patch vs progressively larger coherent dilation preparation; separately record far-field radiated energy and phase. Compare N=1 logarithmic reactive inertia and N>=2 finite inertia, and radiation powers 2N for impedance (2N+1 for power at fixed displacement). The physical radius enters only through omega R/c after restoring units. Finite material aperture, scalar coupling, symmetry breaking and additional channels can change the measured response. The prepared angular label is not an emergent prime. No broad RH-as-physics claim or fundamental discovery. Manager handoff: audit the native quadratic form, exact flux normalization, nonuniform Hankel limits and matching approximation. Next: rather than another aperture sweep, test whether a native coupled channel has a dark embedded mode protected by symmetry or only accidental cancellation; use pole/residue or flux-zero analysis with independently calibrated perturbations, coordinate against PCT48 before duplication. Keep prior work intact. No notification: scoped model discrimination only. No old physical gate, queue, workflow or schedule edits.
