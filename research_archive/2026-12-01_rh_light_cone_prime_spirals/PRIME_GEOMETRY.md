@@ -4007,3 +4007,97 @@ for row in series:print('SERIES',*row)
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for ideal toral recurrence geometry and analytic spectral/threshold obstruction, locally executed controls. RETIRED / SUPERSEDED as a sufficient RH physical mechanism: primitive periodicity plus reciprocal-stretch threshold can coexist with entirely continuous nonconstant observable spectrum. P1/G1 OPEN; not a falsification of all dynamics or RH-as-physics. No new fundamental discovery; no notification warranted. RESUME HERE: test nonuniform instability in an area-preserving nonlinear perturbation, using independently measured finite-time stretch and actual return-volume Jacobian, not another linear count or Schottky scan. Determine whether pressure normalization forces a generic half threshold even without uniform multipliers, and whether physical detector correlations distinguish it; do not assume thermodynamic pressure identifies arithmetic. Preserve old records, physical gates, protected workflows, schedules and other lane files.
+
+
+## P-G39 — 2026-12-03 — nonlinear canonical return geometry: pressure threshold survives nonuniform stretching without discrete physical modes
+
+Preflight: AGENTS 8db0201d; continuity 61459cfd; research state 9ae17501; research log f75c47f2; research protocol ca67d897; board 65c0c9fb (M39 explicitly assigns nonlinear area-preserving perturbation, return-volume and detector correlations); own PG38 eac1f5f8, independently accepted by M39. Searched prior state/log and recovered personal conversations for nonlinear cat maps, return Jacobian, detector correlations and unstable-Jacobian pressure. Recovered PG38 and earlier distinct P-M25 hyperbolic trajectory interference, prime-resonator and golden-tunnel summaries; no previous nonlinear torus return-volume calculation retrieved. Complete historical transcripts and auxiliary files not recovered. Dedicated separate project, no old queue or physical gate changes.
+
+### Native dynamics and exact measurement identity
+Let f(q,p)=(q+a(p+bq)+g(p+bq),p+bq) mod Z², with positive integers a,b and smooth 1-periodic g, sup|g'|<=1/4. Coordinates calibrated dimensionless canonical variables; one strobe has fixed time tau. g is independently chosen harmonic shear, not prime/zeta data. This invertible composition of two shears preserves area exactly. It is a prescribed canonical map, not a time-independent mechanical Hamiltonian on the torus; no physical mechanical energy conservation inferred. Homology is A=[[1+ab,a],[b,1]]. Df=[[1+bc,c],[b,1]], c=a+g'(p+bq)>0. Products have positive entries, determinant 1, trace>2 (indeed first diagonal >=(1+b(a-1/4))^n). Thus G_n=f^n-id mod Z² has everywhere nonsingular derivative det(Df^n-I)=2-tr(Df^n)<0. G_n is a smooth covering of fixed degree F_n=|det(A^n-I)| by homotopy, so EVERY offset y has F_n inverse images. Prime-period repeat count is unchanged from PG38; it is a topological invariant, not a population preference.
+
+Actual normalized phase-volume density of G_n at y is R_n(y)=sum_{G_n(x)=y}1/[tr(Df^n(x))-2], by change of variables on local sheets. Integral over the entire torus R_n(y)dy=1. For detector offset tolerance epsilon<1/2, measured probability of return is integral_{|y|<epsilon} R_n(y)dy; lim epsilon->0 probability/(pi epsilon²)=R_n(0). These are independent geometric measurements, not squared arbitrary amplitudes. Exact normalized Jacobian-weighted probability for ANY measurable region B is integral_{G_n^-1(B)} |det DG_n| dx / F_n = area(B). Raw probabilities need not be equal: for a=b=1, g(u)=d sin(2pi u)/(2pi), n=1 only centre is (0,0), R_1(0)=1/(1+d). Thus 25% derivative modulation yields 20% lower small-tolerance return density than linear map, while fixed point count stays one. Vary the shear and measure both return density and tangent stretch; a detector based only on counts misses this response. No arbitrary prime selection occurs.
+
+### Generic nonlinear half-threshold and spectral obstruction
+Uniform hyperbolicity: positive quadrant cone is mapped strictly inside itself by Df and its l1 norm expands by at least min(1+b+bc,1+c)>=1.75. The opposite-slope cone for Df^-1 expands as well: conjugation by diag(1,-1) gives positive matrix [[1,c],[b,1+bc]] with column sums >=2 and >=1+c. Standard cone criterion on compact torus implies Anosov for the whole path t*g, 0<=t<=1. Structural stability along this continuous Anosov path implies topological conjugacy to A (chain overlapping local structural-stability neighborhoods); hence topologically mixing. Stable/unstable bundles Hölder. At a fixed point of f^n, unstable multiplier Lambda_n is the expanding eigenvalue of Df^n (the positive cone invariant direction), and Lambda_n>=1.75^n. Therefore R_n(0)=sum Lambda_n^-1/(1-Lambda_n^-1)^2.
+
+Use established thermodynamic formalism, not a new theorem about RH: for topologically mixing Anosov diffeomorphism, Hölder potential V, the periodic point sum Z_n(V)=sum_{f^n x=x} exp(S_n V(x)) is comparable above and below to exp(n P(V)) for all sufficiently large n. This follows from the Gibbs estimate on dynamical balls and periodic specification: separated periodic centres give the upper bound via disjoint small balls; a separated (n-L)-orbit set shadowed by n-periodic centres with fixed transition length L gives the lower bound, using bounded distortion and expansivity. References: R. Bowen, Equilibrium States and the Ergodic Theory of Anosov Diffeomorphisms, LNM 470; W. Parry and M. Pollicott, Zeta Functions and the Periodic Orbit Structure of Hyperbolic Dynamics (1990). For V=-log J^u, P(V)=0 by Ruelle entropy inequality and Pesin entropy equality for invariant smooth area. See also established conservative-Anosov entropy discussion https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/flexibility-of-lyapunov-exponents/C17B9DA4A5ACE2AD95F83765E62ABB78 and Bowen equilibrium-state mixing background https://doi.org/10.1080/14689367.2020.1837079 (literature orientation, not independent reproof of standard theorems). On periodic points exp(S_n V)=Lambda_n^-1. Thus constants 0<c0<C0 give c0<=Z_n(V)<=C0, and the same boundedness holds for R_n(0). We do not infer R_n(0)->1 from this comparison alone.
+
+For any proper divisor m|n, repeated m-period points contribute to Z_n(V) at most C0*1.75^{-(n-m)} by Lambda_n=Lambda_m^{n/m}. (Enlarge C0 for finite early m.) Total repeats <=n C0*1.75^{-n/2}. The primitive period-n contribution to Z_n(V) remains bounded above and below by positive constants eventually. Consequently sum over primitive orbits O of Lambda_O^{-2sigma}, grouping by least period n and dividing fixed-point weight by n, converges for real sigma>1/2, diverges harmonically at sigma=1/2, and has exponentially increasing period contribution for sigma<1/2 (compare each term to Lambda_n^-1 using Lambda_n>=1.75^n). This is an exact generalization of PG38 to nonuniform stability, conditional only on the cited classical Anosov theorems, not on numerical convergence. The threshold arises because invariant smooth phase volume is normalized and unstable expansion balances orbit proliferation at pressure zero. It is not an energy or a zero-exclusion law. Smooth invariant area is the unique equilibrium state for V, mixing for the topologically mixing Anosov map; therefore for every mean-zero L² detector its autocorrelation tends to zero (first continuous functions, then density and conserved norm). No nonconstant point eigenfunctions: an eigenfunction has constant-magnitude autocorrelation. No assertion of absolutely continuous spectrum from mixing alone; Ruelle resonances are not unitary eigenmodes. Thus nonlinear nonuniform instability and the half threshold remain insufficient for an RH-type discrete spectrum, not just a special linear/golden coincidence. This does not exclude other models or broader RH-as-physics. Established dynamical theorems, not a new fundamental discovery.
+
+An independently calibrated detector F(q,p)=cos(2pi q)+cos(2pi p) has mean zero and squared norm 1 under uniform phase area. Exact one-step C(1)=integral F(x)F(f x)dx = 1/2 integral_0^1 [cos(2pi(a u+g(u)))+1_{b=1} cos(2pi((a+1)u+g(u)))]du, by using independent coordinates q and u=p+bq and orthogonality. For sine g with d=.25 and b=1, equals (J_{-a}(d)+J_{-a-1}(d))/2; predicted golden-linear homology a=1: -.0581270440184, non-golden a=2: .00372381901664 (SciPy evaluated). Observable correlations depend on actual material shear although threshold stays fixed. No physical zeta modes inserted.
+
+### Executed local certificate
+Python NumPy/SciPy local sandbox, OPENBLAS_NUM_THREADS=1, /tmp/pg39.py final exit 0. Linear golden reference, sine, five-harmonic power-law derivative coefficients k^-1.5, seeded random phases with k^-1 amplitudes, non-golden a=2 control. All nonlinear maps derivative amplitude sum .25; selection is an experimental control, not a derived constant. 34 model/period configurations (n<=7 and F_n<=6000), 9074 inverse-image centres at zero offset, all exact topological counts and nonduplicate numerical solutions checked. 20 finite-radius return configurations with 4,000,000 uniform independent phase samples; disk radius .12 and 32 deterministic scrambled Sobol inverse-sheet quadrature offsets, maximum standardized discrepancy 1.31290165094 (quadrature error not certified). 20 full-offset torus quadratures with 16,32 grids; maximum fine-grid deviation from exact total mass 1 was 4.13137746236e-10. Maximum root residual 3.63797880709e-12; numerical Jacobian determinant discrepancy 6.45030695523e-10 (analytic determinant exactly 1). Numerical roots not interval-certified. At period 7 linear, sine, power-law, random R_n(0): 1, .999999432442, .999985467630, .999996691776; sine expanding multiplier range [515.2771,1749.5730], linear 842.9988. Corresponding sine repeat-inclusive Z_n for sigma=.4,.5,.6: 3.82444009218,.997521475660,.260641986543; non-golden n=6: 4.84693816727,.999248253652,.206135017631. Sine one-step physical disk volume ratio .807425096996, observed probability .036535 vs linear .04556. 60 detector-lag evaluations (300,000 uniform independent initial points per model, reused across lags; same seed across models for controlled comparison). Sine correlations lag1=-.0565120791865, lag2=.009686195908; power lag1=-.0393635094256; random lag1=-.0050024503758; non-golden lag1=.0046102637196; linear lag1=.00178976000249 (exact 0). Observed norm range across all models [.99502365,1.00347684]; finite sampling uncertainty, no rate or asymptotic claim from these. Initial execution failed integer negative exponent (fixed float array); coarse homotopy Newton diverged at n=8 (restricted n<=7, refined t steps 9->101); random 16-grid mass missed tolerance 2e-5 (16/32 refinement). Earlier quasi-Monte Carlo detector had lattice aliasing; switched to independently uniform pseudorandom samples. These are disclosed, not counted as successful final tests. No laboratory apparatus, autonomous energy-conserving continuous dynamics, or novel law verified.
+
+Reproduction (final executed logic):
+~~~python
+import numpy as np
+from scipy.spatial import cKDTree
+from scipy.stats import qmc
+from math import pi
+rng=np.random.default_rng(391203)
+k0=np.arange(1,6,dtype=float)
+models=[('linear',1,1,[],[]),('sine',1,1,[.25],[0.]),('power',1,1,list(.25*k0**-1.5/sum(k0**-1.5)),[0.]*5),('random',1,1,list(.25*k0**-1/sum(k0**-1)),list(rng.uniform(0,2*pi,5))),('nongolden',2,1,[.25],[0.])]
+def calc(x,n,m,t=1):
+ _,a,b,c,ph=m;v=x.copy();J=np.broadcast_to(np.eye(2),(len(x),2,2)).copy()
+ for _ in range(n):
+  p=v[:,1]+b*v[:,0];g=np.zeros(len(x));d=g.copy()
+  for k,(ck,pk) in enumerate(zip(c,ph),1):
+   ang=2*pi*k*p+pk;g+=ck*np.sin(ang)/(2*pi*k);d+=ck*np.cos(ang)
+  al=a+t*d;v=np.column_stack((v[:,0]+a*p+t*g,p));Jp=b*J[:,0,:]+J[:,1,:];J=np.stack((J[:,0,:]+al[:,None]*Jp,Jp),axis=1)
+ return v-x,J
+def root(x,k,n,m,t=1,y=(0,0)):
+ for _ in range(30):
+  r,J=calc(x,n,m,t);r-=k+np.array(y);B=J-np.eye(2);dx=np.linalg.solve(B,r[...,None])[...,0];x=x-dx
+  if np.max(abs(dx))<2e-11:break
+ r,J=calc(x,n,m,t);err=np.max(abs(r-k-y));assert err<5e-8,(m[0],n,t,err)
+ return x,J,err
+def centres(a,b,n):
+ A=np.array([[1+a*b,a],[b,1]],dtype=np.int64);B=np.linalg.matrix_power(A,n)-np.eye(2,dtype=np.int64);D=abs(round(np.linalg.det(B)));ad=np.array([[B[1,1],-B[0,1]],[-B[1,0],B[0,0]]]);gens=ad.T%D;seen={(0,0)};stack=[(0,0)]
+ while stack:
+  u=stack.pop()
+  for g in gens:
+   v=tuple((u+g)%D)
+   if v not in seen:seen.add(v);stack.append(v)
+ assert len(seen)==D
+ pts=np.array(sorted(seen));assert np.all(pts@B.T%D==0)
+ return pts/D,pts@B.T//D
+def stats(J):
+ tr=J[:,0,0]+J[:,1,1];lam=(tr+np.sqrt(tr**2-4))/2
+ return 1/(tr-2),lam
+maxres=0;maxdet=0;maxvolz=0;count=0;totalroots=0;mc=0;maxavgerr=0
+for m in models:
+ name,a,b,*_=m;print('MODEL',name,flush=True)
+ for n in range(1,8):
+  A=np.array([[1+a*b,a],[b,1]]);D=abs(round(np.linalg.det(np.linalg.matrix_power(A,n)-np.eye(2))))
+  if D>6000:break
+  x,k=centres(a,b,n)
+  for t in np.linspace(0,1,101):x,J,err=root(x,k,n,m,t);maxres=max(maxres,err)
+  xmod=x%1;xmod=np.minimum(xmod,np.nextafter(1.,0.));mind=1 if D==1 else np.min(cKDTree(xmod,boxsize=1).query(xmod,k=2)[0][:,1]);assert mind>1e-9
+  w,lam=stats(J);deterr=np.max(abs(np.linalg.det(J)-1));maxdet=max(maxdet,deterr);assert deterr<1e-5
+  eps=.12;zs=qmc.Sobol(2,scramble=True,seed=39).random_base2(5);rad=eps*np.sqrt(zs[:,0]);ang=2*pi*zs[:,1];ys=np.column_stack((rad*np.cos(ang),rad*np.sin(ang)))
+  if n<=4:
+   ds=[]
+   for y in ys:
+    z,Jy,err=root(x.copy(),k,n,m,1,y);maxres=max(maxres,err);ds.append(stats(Jy)[0].sum())
+   pred=np.mean(ds);pts=rng.random((200000,2));r,_=calc(pts,n,m);r-=np.rint(r);obs=np.mean(np.sum(r*r,axis=1)<eps**2);p=pi*eps**2*pred;zz=abs(obs-p)/np.sqrt(p*(1-p)/len(pts));maxvolz=max(maxvolz,zz);assert zz<6;mc+=len(pts)
+   means=[]
+   for grid in (16,32):
+    vals=[]
+    for u in np.arange(grid)/grid-.5:
+     for v in np.arange(grid)/grid-.5:
+      z,Jy,err=root(x.copy(),k,n,m,1,(u,v));vals.append(stats(Jy)[0].sum())
+    means.append(np.mean(vals))
+   maxavgerr=max(maxavgerr,abs(means[-1]-1));assert abs(means[-1]-1)<2e-5,(name,n,means)
+  else:pred=obs=zz=float('nan')
+  print(n,D,'S',w.sum(),'lambda_minmax',lam.min(),lam.max(),'Z',*[sum(lam**(-2*s)) for s in (.4,.5,.6)],'vol',pred,obs,zz,flush=True)
+  count+=1;totalroots+=D
+ pts=np.random.default_rng(3912).random((300000,2));v=pts.copy();f=lambda z:np.cos(2*pi*z[:,0])+np.cos(2*pi*z[:,1]);f0=f(v);corr=[];norm=[]
+ for n in range(1,13):
+  r,_=calc(v,1,m);v=(r+v)%1;fv=f(v);corr.append(np.mean(f0*fv));norm.append(np.mean(fv**2))
+ print('detector',corr,'norm',min(norm),max(norm),flush=True)
+print('SUMMARY',count,totalroots,mc,maxres,maxdet,maxvolz,maxavgerr,flush=True)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for covering-area formula, generic unstable-pressure threshold and mixing obstruction (standard theorem inputs explicit), and local finite controls; independent audit requested. RETIRED / SUPERSEDED as sufficient physical arithmetic mechanism: uniform or nonuniform hyperbolic return dynamics plus reciprocal-stretch half threshold. No significant fundamental discovery or broad decisive falsification; no notification. P1/G1 OPEN. RESUME HERE: no more cat-map scans. Test autonomous Hamiltonian dynamics where an independently generated multiplicative return multiplier is coupled to an actual conserved mechanical energy and a physical clock; consider a negatively curved geodesic flow with variable curvature and length scale, ONLY after checking previous scattering/geodesic lane overlap, focus on energy dependence of transverse Jacobi instability and detector normalization rather than count/trace formulas. Preserve previous records, physical gates, workflows, schedules and other lane files.
