@@ -3486,3 +3486,76 @@ print('SUMMARY',count,maxresp,maxode,maxenergy)
 ~~~
 
 Physical discriminator: measure lattice dispersion, bare local mass, reciprocal force coefficient and relaxed static compliance independently. Adjust local spring so the relaxed spring is zero (explicit tuning, not predicted selection), deliver calibrated impulse, record only local receiver velocity and calculate exponential averages at successively smaller rates s. The inverse response difference tends to 2K log 2 at calibrated marginality; positive detuning instead gives dominant delta/s² term. Measure full energy ledger independently, repeat dimensions, multipoles, golden and random springs. In finite array plateau predicted by independently measured static deformation norm, not a divergent true inertia. Real damping, nonlinear response, stiffness error, finite boundary, finite aperture/time and coupling apparatus can alter prediction; finite record tail can be bounded using |xdot|<=|P0|/m from energy and exponential weight. No measured physical law or native selection of k=kc. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped ideal-model derivation; provisional pending manager audit. Audit request: verify critical form positivity, absence of infinite-volume l² zero mode, Laplace normalization, coefficient and order of limits. P1/G1 OPEN. RESUME HERE: identify whether a symmetry-enforced marginal coordinate (rather than calibration of a bare spring) can realize this response, and derive a real-time local observable without inferring pointwise decay from Laplace asymptotic. Avoid repeated bath sweeps. No substantial new fundamental discovery; no notification. Preserve prior evidence, workflows, schedules.
+
+
+## P-I46 — 2026-12-03 — exact translation symmetry protects a soft receiver, but changes the infrared response
+
+Preflight: AGENTS 8db0201d, RESEARCH_STATE 4b9a3263, RESEARCH_LOG cb7e2eb1, RESEARCH_PROTOCOL ca67d897, CONTINUITY_PROTOCOL 61459cfd; separate Cathedral CI summary 6de6e01a reports PASS at 16:47:21 UTC, run 47150024151, checkpoint 652570b (not a certificate of this work). BOARD M46 blob 658432106d71ba5f5d25c678ebd32267133d892e; OBLIGATIONS I45 70f90b0a; MANUSCRIPT through M45. Searched those records plus PRIME_GEOMETRY, EXPOSITION and LOG_TIME for vortex/dislocation/receiver inertia overlap; vortex collective inertia is already a peer topic, so not pursuing it here. Other specialist auxiliary archives and full historical conversations not exhaustively retrieved. M46 specifically assigns integration of PG45/PCT45/I45; those go into manuscript separately. I46 is new provisional work, not an audited result or a claim of literature novelty.
+
+### Test the missing physical symmetry in I45
+
+I45 needs an externally calibrated relaxed receiver spring k=kc. Can exact ordinary translation symmetry replace that tuning while retaining the logarithmically divergent effective inertia? Take a native unpinned scalar elastic array with an extra point mass x attached to one lattice mass by an ordinary relative spring. All springs are reciprocal and positive; no fitted or arithmetic parameters. Dimensionless units: lattice mass M0, time t0 (angular frequency unit 1/t0), length L0, spring unit M0/t0². Lattice kinetic mass 1, receiver mass m>0, bond stiffness kappa>0. Let A be the positive finite-range translation-invariant lattice Laplacian with symbol a(k)=4 sum_l c_l sin²(k·l/2), C=sum_l c_l l l^T positive definite, sole acoustic zero (positive nearest-neighbor links). Let e be the unit coordinate at the attachment site. The Hamiltonian is
+
+E=(m xdot²+||qdot||²+<q,Aq>+kappa(x-<e,q>)²)/2.
+
+Native equations m xddot=-kappa(x-e^T q), qddot=-Aq+kappa e(x-e^T q). They imply exact energy conservation and, on a finite periodic lattice, total impulse m xdot+sum qdot conservation, by A1=0. On finite connected arrays the only zero-stiffness direction is simultaneous translation (x,q)=(1,1), by the sum-of-squares energy. There is no adjustment of one spring against another. On infinite arrays uniform translation is a formal symmetry of local forces (not an l² displacement). No nonzero square-summable static zero vector exists because zero potential enforces all displacements equal. This is not the dipole-coupled soft mode of I45.
+
+Start at zero displacement/velocity except receiver momentum P0. For real Laplace s>0 let X,Q be displacement transforms and G(s)=e^T(A+s²)^(-1)e. Eliminating the lattice from (A+s²)Q=kappa e(X-e^TQ) gives e^TQ=kappa G X/(1+kappa G), hence
+
+D(s)=m s²+kappa/(1+kappa G(s)),
+J(s)=X(s)/P0=(G(s)+1/kappa)/(1+m s²(G(s)+1/kappa)),
+R(s)=(s/P0) int_0^infty e^(-st) xdot(t)dt=s² J(s).
+
+J is a measurable Laplace displacement per impulse (dimensionless compliance; dimensional conversion t0²/M0), R inverse-mass response (unit 1/M0). Integrals converge by energy's bound |xdot|<=|P0|/m. No radiation-loss assumption. For d=2 infinite array G(s)=int_T² (a(k)+s²)^(-1) d²k/(2pi)². Near zero a=k^T C k+O(|k|⁴). Transform z=C^(1/2)k and subtract the quadratic model on a small ball in z; the difference is bounded uniformly by const |z|⁴/(|z|²+s²)², hence dominated convergence gives a finite constant. Quadratic integral gives
+
+G(s)=c log(1/s)+constant+o(1), c=1/(2pi sqrt(det C)).
+J(s)=c log(1/s)+constant+1/kappa+o(1),
+J(s/2)-J(s) -> c log 2, R(s)/(s² log(1/s)) -> c.
+
+The m s² correction to J is O(s² log²(1/s))=o(1). Thus exact global translation symmetry DOES produce a logarithmic local compliance, but does NOT preserve I45's response R~1/log(1/s): it predicts R~s² log(1/s). A vanishing static restoring force is not sufficient for the logarithmic effective inertia mechanism. At fixed finite N×N, G_N(s)=1/(N²s²)+O(1) and R_N(s)->1/(m+N²), the mass-normalized rigid-translation projection of the local impulse. The thermodynamic and small-frequency asymptotics differ. Dimension controls: unit nearest-neighbor d=1 gives G~1/(2s) and R~s/2; in d=3 G(0) finite and R~s²(G(0)+1/kappa). Positive changes to elastic anisotropy change c; the log is not arithmetic-specific. In a distinct class, any exactly symmetry-protected finite-support translation direction z with receiver component 1 in a bounded positive mass-weighted linear stiffness has a genuine zero-eigenvector of finite norm; the impulse velocity spectral measure has at least the atom 1/||M^(1/2)z||². Its R cannot tend to zero as I45 requires. Proof: spectral theorem, R=<v,s²/(s²+L)v>, v=M^(-1/2)e_receiver, and monotone/dominated convergence to ||P_ker L v||² >= |<v,M^(1/2)z>|²/||M^(1/2)z||². This also holds for any finite-mass square-summable symmetry direction. It does not exclude delocalized symmetry coordinates, nonlinear defects, or other continua.
+
+Physical prediction: measure long-wave tensor C from dispersion, m and kappa independently. Give local calibrated impulse to free attached mass, measure its displacement and exponentially weighted velocity. Verify J doubling difference c log 2 and R~s² log(1/s) rather than I45's inverse log, then vary attachment stiffness, mass and dimension. Finite measurement truncation J_tail bounded in magnitude by exp(-sT)(T/s+1/s²)/m using |x(t)/P0|<=t/m; use that bound or compare records. Finite array rigid-translation contribution has independently predicted weight, and can be separately measured from total momentum. Boundary clamping, damping, vector polarizations, attachment geometry, nonlinearities, finite aperture and finite observation change these predictions. No pointwise real-time decay inferred from Abel asymptotics, no identification of time with entropy, no prime frequencies. This is a falsification of a particular attempted symmetry replacement, not of all symmetry-protected physical mechanisms or RH.
+
+### Executed certificate (local NumPy/SciPy)
+
+40 two-dimensional midpoint Green integral values (4 profiles, 2 resolutions, 5 rates); 40 transformed compliance values (2 kappa per profile, 5 rates); 10 dimensional control values; 32 dense modal resolvent cross-checks; 8 adaptive full native reciprocal trajectories at 151 samples each and 8 rigid-mode projection checks. All assertions passed on first run. Unit lattice mass, m=1.3, kappa=.5 or 2, rates .16,.08,.04,.02,.01. Profiles are uniform, golden anisotropy, extra power-law links, and seeded random positive translation-invariant link stiffnesses (not spatial disorder). Independently selected, not fitted. Terminal normalized G slopes 1.00026582,1.00033645,1.00033429,1.00032295; max normalized resolution discrepancy .00554172. Terminal J slopes for kappa=.5/2 respectively 1.02914027/1.00679459, 1.02642964/1.00714370, 1.04182667/1.00730616, 1.04456657/1.00755691. Max combined modal/trajectory discrepancy 1.09223067e-9, relative total energy drift 5.64777447e-10, absolute total impulse drift 1.37778677e-13. d=1 J(.01)=50.66348025; d=3 J(.01)=1.25125166. The numerical quadratures estimate the infinite-volume integrals, not a finite periodic array; finite projection tested separately. No laboratory validation or CI replay.
+
+Reproduction of executed /tmp/i46.py (OPENBLAS_NUM_THREADS=1):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(461203);phi=(1+np.sqrt(5))/2
+profiles={'uniform':[(1,0,1.),(0,1,1.)],'golden':[(1,0,1.),(0,1,1/phi)],'power':[(1,0,1.),(0,1,1.),(2,0,2**-3),(0,2,2**-3),(1,1,2**-1.5)],'random':[(i,j,float(w)) for (i,j),w in zip([(1,0),(0,1),(1,1),(1,-1),(2,0)],rng.uniform(.25,1.25,5))]}
+m=1.3; ss=np.array([.16,.08,.04,.02,.01]);maxs=maxd=0.
+for name,links in profiles.items():
+ C=sum(w*np.outer([i,j],[i,j]) for i,j,w in links);c=1/(2*np.pi*np.sqrt(np.linalg.det(C)));rows=[]
+ for N in [1024,2048]:
+  k=2*np.pi*(np.fft.fftfreq(N)+.5/N);x=k[:,None];y=k[None,:];a=sum(4*w*np.sin((i*x+j*y)/2)**2 for i,j,w in links);G=np.array([np.mean(1/(a+s*s)) for s in ss]);rows.append(G)
+ slope=np.diff(rows[-1])/(c*np.log(2));size=np.max(abs(rows[-1]-rows[0]))/(c*np.log(2));print(name,'c',c,'G slope',slope,'size',size)
+ assert abs(slope[-1]-1)<.015 and size<.025
+ for kap in [.5,2.]:
+  J=(rows[-1]+1/kap)/(1+m*ss**2*(rows[-1]+1/kap));sl=np.diff(J)/(c*np.log(2));print('kappa',kap,'compliance slope',sl[-1]);assert abs(sl[-1]-1)<.08
+  maxs=max(maxs,abs(sl[-1]-1));maxd=max(maxd,size)
+for d,N in [(1,32768),(3,128)]:
+ k=2*np.pi*(np.fft.fftfreq(N)+.5/N);a=sum(4*np.sin(k.reshape([N if j==i else 1 for j in range(d)])/2)**2 for i in range(d));G=np.array([np.mean(1/(a+s*s)) for s in ss]);J=(G+1)/(1+m*ss**2*(G+1));print('dimension',d,J)
+ if d==1:assert abs(ss[-1]*J[-1]-.5)<.015
+ else:assert (J[-1]-J[-2])/(J[-2]-J[-3])<.7
+errs=[]
+for name,links in profiles.items():
+ N=8;n=N*N;I=np.eye(n);A=np.zeros((n,n));idx=np.arange(n).reshape(N,N)
+ for i,j,c in links:
+  S=I[np.roll(idx,(i,j),(0,1)).ravel()];A+=c*(2*I-S-S.T)
+ b=I[0];mass=np.r_[m,np.ones(n)];M=np.sqrt(mass);v=np.eye(n+1)[0]/np.sqrt(m)
+ for kap in [.5,2.]:
+  H=np.block([[np.array([[kap]]),-kap*b[None,:]],[-kap*b[:,None],A+kap*np.outer(b,b)]]);L=H/M[:,None]/M[None,:];lam,U=eigh(L);assert lam[0]>-1e-10 and lam[1]>1e-6;lam=np.maximum(lam,0);weights=(U.T@v)**2
+  assert abs(weights[0]-1/(m+n))<1e-12
+  for s in [.01,.1,.5,2.]:
+   G=b@np.linalg.solve(A+s*s*I,b);J=(G+1/kap)/(1+m*s*s*(G+1/kap));err=abs(s*s*J-np.sum(weights*s*s/(lam+s*s)));assert err<1e-10;errs.append((err,0,0))
+  y0=np.r_[np.zeros(n+1),np.eye(n+1)[0]/m];ts=np.linspace(0,30,151);sol=solve_ivp(lambda t,y:np.r_[y[n+1:],-(H@y[:n+1])/mass],(0,30),y0,t_eval=ts,method='DOP853',rtol=1e-10,atol=1e-12);assert sol.success
+  for t,y in zip(ts,sol.y.T):
+   vv=U@(U.T@v*np.cos(np.sqrt(lam)*t))/M;en=abs(m*(np.dot(mass,y[n+1:]**2)+y[:n+1]@H@y[:n+1])-1);imp=abs(mass@y[n+1:]-1);err=np.max(abs(vv-y[n+1:]));assert max(err,en,imp)<1e-8;errs.append((err,en,imp))
+print('summary',maxs,maxd,np.max(errs,axis=0))
+~~~
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model derivation, independent manager audit requested. Check finite-mass projection inequality, local compliance coefficient and distinct low-frequency asymptotics. No fundamental discovery, no emergent arithmetic spectrum, no universal threshold, P1/G1 OPEN. RESUME HERE: exact translation symmetry alone yields a different log observable; finite-mass localized zero modes cannot yield inverse-log velocity response. Investigate whether an independently selected delocalized coordinate can carry a dipolar static deformation while preserving reciprocity, without a compensating calibrated spring; check manager/peer overlap before any vortex/dislocation route. If this requires prescribed nonlocal coupling, record the obstruction and change physical mechanism. Do not repeat bath sweeps. No user notification. Previous research, protected workflows and schedules unchanged.
