@@ -7418,3 +7418,73 @@ print('massive strip tests',len(merr),'max relative',max(merr),'slope error',max
 ~~~
 
 Manager handoff: accept M42 projection, physical units, null-front coefficient, readout distinction, variable-EOS asymptotic and fan balances; boost control and independent massive-fluid front counterexample strengthen scope. Experimentally independently measure the low-density EOS and front speed, distinguish mass-carrying fluid versus massless barotrope and compare integrated stress flux with boundary state; do not fit unresolved edge cells. No new prime, zeta or RH physics established, no substantial new fundamental discovery or broad decisive falsification; no notification warranted. Scoped M42 and added controls CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING. Added controls await independent audit. RESUME HERE: M42 assignment paid; do not repeat fluid EOS sweeps, follow manager's distinct coupled localized field and local stress-transfer assignment when published. Prior evidence, old gates, workflows and schedules unchanged.
+
+
+## C50 — 2026-12-03 — independent M43 counterflow certification and marginal algebraic-growth control
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, state f6d32134 (opening section), log 4124ec61 (newest entries), protocol ca67d897, BOARD 2ab28b6e assigns M43 certification; prior C49 1b8a4aa7. Separate Cathedral CI d1997284 PASS 14:07:30 UTC run 47117237896, head 12e806a; not a certificate of this research. M43 already credits Ishino/Tsubota/Takeuchi, PRA 83 063602 (2011), https://doi.org/10.1103/PhysRevA.83.063602. No priority claim or exhaustive auxiliary archive search. Latest explicit physics-first directive governs this separate lane.
+
+Physical hypothesis: does local reciprocal exchange between independently conserved wave populations select arithmetic modes or a universal threshold without imposed arithmetic? Independently audit M43 and check the physically important distinction between zero exponential growth and bounded motion at the marginal endpoints. Independent integrator for strong-amplitude impulse ledger, not another GP parameter sweep.
+
+ACCEPT M43 within its equal-mass, equal-background-density/curvature, uniform, periodic, nonrelativistic assumptions. For physical fields normalized by sqrt(n0) and X=ell x, the mechanical momentum unit is n0 hbar (n0 is line number density); H unit n0 ell E0, t0=hbar/E0, E0=hbar²/(M ell²). Differentiating P_j=Im integral conj(psi_j) psi_j,x and integrating by parts yields -integral n_j partial_x V_j where V_j=U'(n_j)+h n_other. Self term n_j U''(n_j)n_j,x is derivative of n_j U'(n_j)-U(n_j); its periodic integral vanishes, as does kinetic contribution. Hence dot P1=-h integral n1 n2,x = -dot P2. Physical force unit n0 hbar/t0; no external source and separate U(1) numbers conserved. Linear elimination using density perturbation d and V=diag(v,-v) gives d''+2ik V d'+k²[(B-v²)I+h sigma_x]d=0, B=g+k²/4. Its characteristic polynomial gives M43 omega² exactly, with strict growth iff |v²-B|<h. For h>0 and v²>g-h, define a=(L/pi)sqrt(max(0,v²-g-h)), b=(L/pi)sqrt(v²-g+h). Exact count of unstable positive integer indices is max(0,ceil(b)-max(1,floor(a)+1)); indices contiguous, endpoints excluded. Otherwise count zero, also zero for h=0. Squared width 8h applies only when lower root positive; physical units multiply k by 1/ell. At fixed flow the count grows linearly with L up to bounded rounding, not a logarithmic count. Winding preparation is not a prime-generating law.
+
+New scoped marginal control: for h>0, k>0, |v²-B|=h, let s=(v²-B)/h in {-1,+1}, d0=(1,s), K=k²[(B-v²)I+h sigma_x]. Then Kd0=0 and Vd0 is orthogonal to d0. Other eigenvalue of K is trace(K)=-2s h k², nonzero. In the density/velocity state (d,d'), A=[[0,I],[-K,-2ik V]]. Choose d1=-2ik Vd0/trace(K), z0=(d0,0), z1=(d1,d0). Exactly Az0=0 and Az1=z0, so exp(tA)z1=z1+t z0. The zero root has algebraic multiplicity two and geometric multiplicity one (the other pair is nonzero), a genuine length-two Jordan chain at each nonzero marginal endpoint. Real physical perturbations obtained by adding conjugate -k coefficient; phase reconstruction theta=(d'+ikVd)/k². No exponentially growing mode at the endpoint is therefore NOT equivalent to bounded small-signal response. For this particular preparation the density amplitude ratio is sqrt(1+(t h k/|v|)^2); physical time uses t/t0. In independent measurements seed both density and phase according to the reconstructed generalized eigenvector, calibrate g,h,v separately, and compare linear-in-time response with detuned oscillation or exponential growth. Linear result valid only while perturbations remain small, not a prediction of indefinite nonlinear growth. h=0 and k=0 excluded from this Jordan argument. Known counterflow physics, not arithmetic-specific.
+
+Executed local Python SciPy: 1856 independent second-order eigenvalue checks across 29 configurations (native, marginal, uncoupled/subcritical, 24 seeded rational random configurations), 8 Jordan matrix exponential checks, plus 10 full nonlinear adaptive method-of-lines DOP853 runs with independent integrated density-gradient impulse state, N=128 and 256, tighter tolerance and grid paired, 41 readout times. Native band 9..14; marginal controls g=.5 and 1, h=.25, v=k=1, j=8 both give density gain 7.566372975 at t=30, max Jordan evolution error 7.10e-14. Native strong-amplitude mean momentum change -0.008235030171 at fine grid, differs from M43 fine split-step by 2.04619e-7; curvature-matched r=3 power control -0.008220308114, uncoupled -1.28564e-13, subcritical +1.595221579e-5, separate material control -.000507812747. Subcritical finite reversible exchange is not proof of exponential instability. Max coarse relative energy error 3.413e-9; max coarse mean total momentum error 6.374e-10, mean charge error 4.717e-10, impulse discrepancy 1.883e-9. Fine max relative energy error 4.659e-13; total mean momentum error 9.149e-14, charge 7.395e-14, impulse 2.889e-13. Maximum paired momentum-change discrepancy 1.89e-9, fine final relative Fourier tail above 2/3 Nyquist 7.24e-10. All assertions succeeded on first execution. This is an independent time integrator, but both approaches use Fourier spatial differentiation. No rigorous continuum convergence or interval certification; final Fourier tail is not an all-time alias bound. Parameters and seed investigator-selected, not measured or fitted to zeta data; no laboratory data or CI execution of C50.
+
+Reproduction (executed local code, OPENBLAS_NUM_THREADS=1):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import eigvals,expm
+from fractions import Fraction as F
+rng=np.random.default_rng(501203)
+# independent second-order density reduction: d''+2ikV d'+k²[(B-v²)I+h sigma_x]d=0
+# exact ring index count via rational inequalities, v=m/8, k=j/8.
+for g,h,m in [(F(7,10),F(1,4),9),(F(1,2),F(1,4),8),(F(1),F(1,4),8),(F(7,10),F(0),9),(F(7,10),F(1,4),4)]+[(F(int(rng.integers(50,101)),100),F(int(rng.integers(5,40)),100),int(rng.integers(4,15))) for _ in range(24)]:
+ v=F(m,8); band=[]; edges=[]
+ for j in range(1,65):
+  k=F(j,8); B=g+k*k/4; a=v*v-B
+  if abs(a)<h:band.append(j)
+  if h and abs(a)==h:edges.append(j)
+  k=float(k); B=float(B); vv=float(v); hh=float(h)
+  A=np.block([[np.zeros((2,2)),np.eye(2)],[-k*k*np.array([[B-vv*vv,hh],[hh,B-vv*vv]]),-2j*k*np.diag([vv,-vv])]])
+  lam=eigvals(A); pred=k*np.sqrt(max(0,np.sqrt(4*B*vv*vv+hh*hh)-B-vv*vv))
+  assert abs(max(lam.real)-pred)<3e-7
+ assert not band or band==list(range(band[0],band[-1]+1))
+ if g==F(7,10) and h==F(1,4) and m==9:print('native band',band);assert band==list(range(9,15))
+# marginal exact Jordan: second order state (d,d_dot), A z0=0, A z1=z0
+for g in [.5,1.]:
+ h=.25;k=v=1.;B=g+k*k/4; s=(v*v-B)/h
+ d=np.array([1.,s]); V=np.diag([v,-v]); K=k*k*np.array([[B-v*v,h],[h,B-v*v]])
+ A=np.block([[np.zeros((2,2)),np.eye(2)],[-K,-2j*k*V]])
+ # K d=0, K d1=-2ikVd; solve with d1 perpendicular to d.
+ d1=-2j*k*(V@d)/np.trace(K);z0=np.r_[d,[0,0]];z1=np.r_[d1,d]
+ assert np.linalg.norm(A@z0)<1e-13 and np.linalg.norm(A@z1-z0)<1e-13
+ e=max(np.linalg.norm(expm(A*t)@z1-z1-t*z0) for t in [1,4,12,30]);assert e<1e-10
+ print('edge',g,'j',8,'Jordan error',e,'density gain at t=30',np.linalg.norm((z1+30*z0)[:2])/np.linalg.norm(d1))
+# Independent adaptive method-of-lines evolution in demodulated envelope, no splitting.
+def run(g,h,m,r,N,tol,seed=0,T=20):
+ L=16*np.pi; x=np.arange(N)*L/N;k=np.fft.fftfreq(N,L/N)*2*np.pi; v=np.array([m,-m])/8; kk=k[None,:]+v[:,None]
+ a=np.random.default_rng(seed).normal(size=(2,2,24)); j=np.arange(1,25); z=a[:,0]@np.cos(j[:,None]*x/8)+a[:,1]@np.sin(j[:,None]*x/8);u=(1+.002*z).astype(complex)
+ def dx(f):return np.fft.ifft(1j*k*np.fft.fft(f,axis=-1),axis=-1)
+ def obs(u):
+  n=abs(u)**2;du=np.fft.ifft(1j*kk*np.fft.fft(u,axis=1),axis=1);P=np.mean(np.imag(u.conj()*du),axis=1);E=np.mean(.5*np.sum(abs(du)**2,axis=0)+g/(r*(r-1))*np.sum(n**r,axis=0)+h*n[0]*n[1]);return n.mean(axis=1),P,E
+ def rhs(t,y):
+  u=y[:-1].reshape(2,N);n=abs(u)**2;ku=np.fft.ifft(.5*kk**2*np.fft.fft(u,axis=1),axis=1);du=-1j*(ku+(g/(r-1)*n**(r-1)+h*n[::-1])*u);force=-h*np.mean(n[0]*dx(n[1]).real);return np.r_[du.ravel(),force]
+ Q0,P0,E0=obs(u); sol=solve_ivp(rhs,[0,T],np.r_[u.ravel(),0j],method='DOP853',rtol=tol,atol=tol*.01,t_eval=np.linspace(0,T,41));assert sol.success
+ err=np.zeros(4)
+ for y in sol.y.T:
+  Q,P,E=obs(y[:-1].reshape(2,N));err=np.maximum(err,[max(abs(Q-Q0)),abs(sum(P-P0)),abs(E/E0-1),abs(P[0]-P0[0]-y[-1].real)])
+ # monitor top resolved Fourier coefficients relative to total (nonlinear alias risk)
+ U=np.fft.fft(sol.y[:-1,-1].reshape(2,N),axis=1)/N; tail=np.linalg.norm(U[:,abs(k)>max(abs(k))*2/3])/np.linalg.norm(U)
+ print('run',g,h,m,r,N,tol,'err',err,'dP',P[0]-P0[0],'tail',tail,'nfev',sol.nfev,flush=True)
+ assert max(err)<2e-7 and tail<1e-4
+ return P[0]-P0[0],err,tail
+for c in [(.7,.25,9,2),(.7,.25,9,3),(.7,0,9,2),(.7,.25,4,2),(.81,.17,10,2)]:
+ a=run(*c,128,1e-8); b=run(*c,256,1e-10);assert abs(a[0]-b[0])<2e-6
+ if c==(.7,.25,9,2):assert abs(b[0]-(-.00823523479))<3e-6
+ if c[1]==0:assert abs(b[0])<1e-8
+~~~
+
+Manager handoff: M43 independently accepted for stated model, with explicit warning that marginal linear growth is possible even at exactly zero exponential rate. Strong-amplitude density-force ledger independently reproduced. Scoped result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; new marginal control awaits independent audit. No arithmetic-specific physical law or decisive broad falsification, no user notification warranted. RESUME HERE: M43 assignment paid; do not repeat counterflow sweeps. Follow next manager nonlinear discrete-selection assignment, auditing whether arithmetic enters through a boundary or selected initial state. Prior evidence, protected workflows, and schedules unchanged.
