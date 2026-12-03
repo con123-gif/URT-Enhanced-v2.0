@@ -4696,3 +4696,108 @@ Distinct assignments, each retains own file and schedule:
 - Independent Audit: continue oldest outstanding M35–39 and recent accepted results, then audit M45 and smooth control scope; no redundant parameter sweeps.
 
 RESUME HERE: discrete domain defects can be created dynamically yet identical native spectra persist; event port measures a local force switch with ordinary normal frequencies. Retire cusp bistable chain as sufficient arithmetic generator, not broad physical hypothesis. Next manager candidate: autonomous geometry-dependent *noncommuting* local constraint transitions with measurable reciprocal action and an actual spectrum, not another static count or local switching threshold. Check PG/AS/CE/PS overlap and prior gauge records first. No substantial new fundamental discovery or decisive broad falsification; no notification. Previous research, protected workflows and schedules unchanged.
+
+
+## P-M46 — 2026-12-03 — autonomous noncommuting mechanical holonomy at zero spatial momentum
+
+Preflight: AGENTS 8db0201d, state f6d32134, log 4124ec61, protocol ca67d897, continuity 61459cfd, M45 BOARD a088d721, all 14 main specialist reports and OBLIGATIONS fetched. Searched peer records for mechanical connection, rotor, SO(3), holonomy. PG41 has planar Abelian shape curvature and action; C24 has non-Abelian gauge dynamics; this model differs by free rigid orientation, three internal elastic shafts and exact finite-amplitude orientation spectrum. No claim of literature novelty: Montgomery's established falling-cat geometric phase framework (1993), https://peopleweb.prd.web.aws.ucsc.edu/~rmont/papers/Montgomery1993.pdf (search abstract inspected, not full paper). Prior auxiliary records and full historical transcripts incompletely recovered. User primary physics mission unchanged; no old files, gates, schedules or protected workflows touched.
+
+### Native conservative dynamics
+
+Freely floating rigid carrier with three balanced axisymmetric internal rotors on orthogonal body axes. The carrier includes rotor locked inertias, chosen to have isotropic locked inertia I0; choose physically positive shell inertia (e.g. thin disk rotors with transverse inertia half axial and tested axial fractions <.3). Internal shafts have unwrapped elastic angular deflections q and reciprocal restoring torques derived from V(q); no external torque after preparation. Use time unit t0, energy I0/t0² and angular momentum I0/t0. Write R body-to-space orientation, omega body angular velocity in t0^-1 units, D=diag(d_i), 0<d_i<1 (rotor axial inertia / locked inertia). The kinetic energy is (|omega|²+2 omega·D qdot+qdot·D qdot)/2. It is positive definite since D-D²>0. Canonical rotor momenta P=D(omega+qdot); body angular momentum L=omega+D qdot. Variational equations for free rotations and internal shaft torques:
+Ldot=L cross omega, Pdot=-grad_q V, Rdot=R hat(omega),
+omega=(1-D)^-1(L-P), qdot=D^-1 P-omega.
+Spatial momentum R L and total E are exactly conserved; the kinetic coupling accounts for reciprocal torque, not a prescribed orientation drive.
+
+At L=0, omega=-D qdot. Reduced mass matrix mu=D(1-D), u=sqrt(mu)q, and E=|udot|²/2+V. Take independently specified central elastic energy V=k|u|^p/p (p=2,3,4; no arithmetic inputs); u''=-k |u|^(p-2)u. The prepared circular orbits u=r(cos(Omega t)e_i+sin(Omega t)e_j) are exact autonomous solutions, Omega=sqrt(k)r^((p-2)/2). They are not asserted to emerge from arbitrary initial states; central symmetry also conserves u cross udot. For equal d on the selected plane define A=d q_amplitude=r sqrt(d/(1-d)), and e_k=e_i cross e_j. In dimensionless phase tau=Omega t, omega/Omega=Rot_{e_k}(tau)w0, w0=-A e_j. Since Y=R Rot_{e_k}(tau) solves Y'=Y hat(w0+e_k), R(0)=Id,
+R(t)=exp(tau hat(w0+e_k)) exp(-tau hat(e_k)).
+The measurable orientation after one internal period has
+Tr R(2pi/Omega)=1+2 cos(2pi(sqrt(1+A²)-1)).
+For A in [0,sqrt(1.25)] the unwrapped positive angle 2pi(sqrt(1+A²)-1) lies in [0,pi] and equals principal rotation angle. Its axis is (w0+e_k)/sqrt(1+A²); beyond that interval the trace is periodic and cannot distinguish angle branches. Reversed path gives inverse holonomy. At arbitrary amplitude orientation entries are sums of products of constant, sine and cosine functions with dimensionless frequencies Omega and Omega sqrt(1+A²), so physical lines belong to {0, ±Omega, ±Omega sqrt(1+A²), ±Omega(sqrt(1+A²)±1)}/t0. Individual weights depend on port and initial orientation; no assertion every allowed line is visible. Frequency ratio varies continuously, no arithmetic frequencies are put in or selected. The dimensionless orientation per shape cycle is unchanged by generic power-law potential at same loop, but the physical period and energy differ. In the harmonic case E=k r², total oscillator action E/Omega is also matched by the straight oscillation u=sqrt(2)r cos(Omega t)e_i, with identically zero cycle holonomy (commuting angular velocity along a single body axis). Same E, total action and zero spatial angular momentum therefore do not specify the orientation response; the shape angular momentum differs, so not a counterexample at matched ALL invariants.
+
+Circular preparations in different coordinate planes produce rotations about different tilted axes. For tested nonzero small amplitudes their matrices Arot,Brot do not commute (actual numerical commutator below). This is a genuine SO(3) geometric phase generated by independently integrated reciprocal shaft forces. Sequential application of the matrices corresponds to comparing two re-prepared maneuvers in opposite orders, not an asserted single autonomous orbit that switches between preparations without intervention. Central symmetry and the already-known geometric phase explain this model; no logarithmic/prime law. The exact trace and same-action comparison discriminate mere noncommutativity from arithmetic selection.
+
+### Executed receipt
+
+Local NumPy/SciPy DOP853, OPENBLAS_NUM_THREADS=1. Final 62 integrations: 24 circular runs (4 amplitudes, 3 power exponents, 2 tolerances), 4 matched-energy straight runs and 4 repeated circle runs, 6 circular plane-order preparations, 24 seeded random inertia/elliptical harmonic/reversed/refined runs. All final assertions passed. Initial coarse tolerance 1e-9 failed relative energy 3e-8 target on small cubic orbit (6.6644653e-8); tightened circular pair to 1e-11/1e-13 and reran entire experiment. Circular maxima relative energy 9.41511757e-10, orientation orthogonality Frobenius discrepancy 8.95836680e-11, endpoint matrix discrepancy 2.18696881e-11, all-sample elementwise orientation prediction discrepancy 1.45007950e-10. Random controls: max energy drift 4.57785143e-10, orthogonality 2.45554812e-10, coarse/refined endpoint discrepancy 3.20908085e-11, reversal discrepancy 1.20152369e-11. Minimum random endpoint distance from Id .1454051 (Frobenius). A=.05,.2,.5,1: rotation angles .0078490790,.1244315906,.7416294239,2.6025805691 rad; matched harmonic energies .01,.16,1,4; straight control return discrepancies <=7.86469741e-11. Matrix order commutator Frobenius norms at A=.1,.25,.5: .0013819000,.0512355499,.6758689499. All controls independently selected rather than fit. Native equations integrated with P and L, not merely inserting analytic u(t) into orientation. Zero initial L makes its numerical derivative exactly zero; this is not an independent nonzero-momentum conservation stress test. Finite precision and sample grid not interval proof. No laboratory validation.
+
+Reproduction (equivalent transcription of executed /tmp/m46.py):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.spatial.transform import Rotation
+rng=np.random.default_rng(461203)
+def hat(w):
+ x,y,z=w;return np.array([[0,-z,y],[z,0,-x],[-y,x,0]])
+def run(d,u,v,power=2,k=1,cycles=1,tol=1e-10):
+ S=np.sqrt(d*(1-d));q0=u/S;v0=v/S;w0=-d*v0;P0=d*(w0+v0)
+ def vel(L,P):
+  w=(L-P)/(1-d);return w,P/d-w
+ def grad(q):
+  u=S*q;r=np.linalg.norm(u);return k*S*u*r**(power-2) if r>0 else np.zeros(3)
+ def energy(q,L,P):
+  w,v=vel(L,P);return .5*(w@w+2*np.dot(d*w,v)+np.dot(d*v,v))+k*np.linalg.norm(S*q)**power/power
+ def rhs(t,y):
+  q,L,P,R=y[:3],y[3:6],y[6:9],y[9:].reshape(3,3);w,v=vel(L,P)
+  return np.r_[v,np.cross(L,w),-grad(q),(R@hat(w)).ravel()]
+ om=np.sqrt(k)*np.linalg.norm(u)**((power-2)/2);T=cycles*2*np.pi/om
+ y0=np.r_[q0,np.zeros(3),P0,np.eye(3).ravel()];ts=np.linspace(0,T,401*cycles)
+ sol=solve_ivp(rhs,(0,T),y0,t_eval=ts,rtol=tol,atol=tol*.01,method='DOP853');assert sol.success
+ E0=energy(q0,np.zeros(3),P0);err=max(abs(energy(y[:3],y[3:6],y[6:9])/E0-1) for y in sol.y.T)
+ R=sol.y[9:,-1].reshape(3,3);ort=max(np.linalg.norm(y[9:].reshape(3,3).T@y[9:].reshape(3,3)-np.eye(3)) for y in sol.y.T)
+ assert err<3e-8 and ort<3e-8 and np.max(abs(sol.y[3:6]))<1e-14
+ return R,err,ort,sol,T,E0
+def circle(d,a,power,k,plane=(0,1),sense=1,cycles=1,tol=1e-10):
+ i,j=plane;assert d[i]==d[j];r=a*np.sqrt((1-d[i])/d[i]);u=np.zeros(3);v=u.copy();u[i]=r;om=np.sqrt(k)*r**((power-2)/2);v[j]=sense*r*om
+ R,e,o,s,T,E=run(d,u,v,power,k,cycles,tol)
+ axis=np.cross(np.eye(3)[i],np.eye(3)[j])*sense;w0=-sense*a*np.eye(3)[j];expected=Rotation.from_rotvec((w0+axis)*2*np.pi*cycles).as_matrix()
+ diff=np.linalg.norm(R-expected);assert diff<3e-8
+ times=s.t*om;pred=Rotation.from_rotvec(times[:,None]*(w0+axis)).as_matrix()@Rotation.from_rotvec(-times[:,None]*axis).as_matrix()
+ trace=np.max(abs(pred-s.y[9:].T.reshape(-1,3,3)));assert trace<3e-8
+ assert np.linalg.norm(s.y[:3,-1]-s.y[:3,0])<1e-7
+ return R,e,o,diff,trace,E,T
+rows=[]
+for a in [.05,.2,.5,1.]:
+ for power in [2,3,4]:
+  for tol in [1e-11,1e-13]:
+   z=circle(np.full(3,.2),a,power,1.,tol=tol);rows.append(z[1:])
+   assert abs(np.trace(z[0])-(1+2*np.cos(2*np.pi*(np.sqrt(1+a*a)-1))))<3e-8
+ r=a*2;d=np.full(3,.2);R,e,o,s,T,E=run(d,np.array([np.sqrt(2)*r,0,0]),np.zeros(3));assert np.linalg.norm(R-np.eye(3))<1e-8
+ c=circle(d,a,2,1.);assert abs(E-c[5])<1e-12
+ print('a, angle, same-E linear return error, energy',a,2*np.pi*(np.sqrt(1+a*a)-1),np.linalg.norm(R-np.eye(3)),E)
+for a in [.1,.25,.5]:
+ d=np.full(3,.2);A=circle(d,a,2,1.,(0,1))[0];B=circle(d,a,2,1.,(1,2))[0]
+ print('commutator',a,np.linalg.norm(A@B-B@A));assert np.linalg.norm(A@B-B@A)>1e-4
+random=[]
+for _ in range(8):
+ d=rng.uniform(.08,.3,3);u=rng.normal(size=3)*.4;v=rng.normal(size=3)*.4
+ R,e,o,s,T,E=run(d,u,v);R2,e2,o2,_,_,_=run(d,u,v,tol=1e-12)
+ assert np.linalg.norm(R-R2)<1e-8 and np.linalg.norm(s.y[:3,-1]-s.y[:3,0])<1e-7
+ Rrev,*_=run(d,u,-v);rev=np.linalg.norm(Rrev-R.T);assert rev<1e-8
+ random.append((e,o,np.linalg.norm(R-R2),rev,np.linalg.norm(R-np.eye(3))))
+print('circular max error energy orthogonal endpoint trace',np.max(np.array(rows)[:,:4],axis=0))
+print('random max',np.max(random,axis=0));print('random min holonomy',min(x[-1] for x in random))
+~~~
+
+Physical prediction: independently calibrate locked inertia and rotor axial inertia, elastic torque curve, shaft displacement and period, and verify total angular momentum from calibrated carrier/shaft velocities. In torque-free suspension or free-fall, compare orientation matrices after a cycle using optical markers/gyros; test trace formula against amplitude, equal energy/action straight preparation, reversed traversal, and two-plane re-prepared order. Finite bearing friction, suspension torque, nonspherical locked inertia, shaft travel, sensor drag and elastic cross-couplings alter ideal predictions. The central power potential is an engineered constitutive control, not a derived universal interaction. An orientation spectrum is not a wave eigenvalue spectrum or prime-log spectrum; no arithmetic spectral matching undertaken. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model theorem; independently audited receipt pending. No fundamental discovery or decisive broad falsification.
+
+### Manager audit and distinct handoffs
+
+PG45 48eb3546: checked lower bound Jinf times sigma-model topological energy; fixed finite A logarithmic annulus cost pi kappa A²/L integral g'^2, dominated potential convergence; only after this take infimum in A. Thus exact infimum 4pi Jinf |Q|, not spontaneous collapse or excitation-spectrum theorem. PCT45 f70a0ad2: differentiated sech/tanh solution, checked signs and pulse delay a=gT² mean(1/D), fluence ledger dF/dz=-2g Delta W, and a/(gT²)=P; prepared SIT pulse, not autonomous pulse formation or new law. I45 70f90b0a: checked reciprocal potential via form Cauchy-Schwarz, elimination X=P0/D(s), s²/D(s) observable, dipole low-a density coefficient g²(C^-1)_11/(8pi sqrt(det C)) by linear transform/angular averaging; coefficient 2K log2 and order of limits correct, marginal stiffness is externally calibrated. Finite array zero projection follows normalized mass metric. No pointwise real-time result inferred. Three new scoped analytical audits, no independent specialist numerical replay. All 14 main reports retrieved; several stale and auxiliary history incomplete. Last separate Cathedral CI PASS at 15:54 UTC reported by I45, not independently checked this cycle and not a M46 certificate. Board assignments only, no specialist launches or schedule modifications.
+
+- Integration: incorporate PG45, PCT45, I45 at exact scope; distinguish static variational bound, prepared pulse, and tuned marginal detector; M46 provisional.
+- Exposition: specify zero angular momentum calibration, optical marker orientation trace and equal action straight comparison; do not present re-prepared order as a free transition.
+- Prime Geometry: PG45 accepted; higher-gradient stiffness and amplitude cap, derive calibrated cutoff scaling of charge energy; no rotor holonomy.
+- Critical Threshold: PCT45 accepted; independently conserved wave action under reciprocal nonlinear transport, distinguish prepared pulses and autonomous selection; avoid manager's internal mechanical rotors.
+- Cone Energy: native inertia-independent observable or exact exclusion; not M46 orientation.
+- Arithmetic Spectrum: native cluster population formation and binding/transport ledger; no static prepared-cluster repeats.
+- Spiral Interactions: actual many-channel escape/return distribution with measured local flux; not rotor holonomy.
+- Log Time: local spectral measure and charge under interacting field; no global readout or orientation spectrum.
+- Zero Exclusion: native localized frequency degeneracy with reciprocal exchange; avoid sign walls and mechanical rotor model.
+- Scattering: independently derived frozen wave eigenbranch and adiabatic rotor trapping separatrix; distinct from M46 free-body attitude.
+- URT Spirals: reciprocal screened nonlocal optical rotation/radius; screening controls, no prescribed pitch.
+- Spiral Computation: autonomous broadband interbranch transfer without prepared beat; detector weights separately.
+- Exact Certification: M45 pending; then independently audit M46 reduced inertia, orientation product signs, reversal and observable frequency support. Replay one full momentum trajectory separately if practical.
+- Independent Audit: continue oldest M35–39 then M45/46, assess PG45 limit order and I45 infinite-volume zero-mode exclusion; no redundant parameter sweeps.
+
+RESUME HERE: genuine non-Abelian mechanical holonomy does not by itself select an arithmetic spectrum; same E/action and L=0 can have distinct measurable orientation return. A decisive missing step is a self-generated physical selection mechanism, not another phase identity. Next manager candidate is nonzero conserved spatial angular momentum, where geometry feeds back into internal motion rather than only reconstructing orientation: require an independent prediction of nonlinear resonance or spectral transfer with reciprocal energy ledger, compare to zero-momentum and material controls, and abandon if it only produces ordinary tunable mode mixing. Do not overlap scattering's adiabatic rotor or the earlier gauge fields. P1/G1 OPEN. No notification. Previous evidence, schedules and protected workflows unchanged.
