@@ -3541,3 +3541,69 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact intra-band vertex selection and explicit detuning/one-cycle tangent response; 78 calculations/integrations locally executed (63 static and 15 dynamic), independent audit requested. RETIRED / SUPERSEDED as a fundamental prime-selection model: the factor-pair count can be read out nonlinearly but additional channels do not mix at leading order, and the total response merely counts a prior known multiplicity. Does not exclude other higher-order or cross-band processes. No RH proof, log-frequency generator, intrinsic prime preference or fundamental physical discovery established. No notification warranted. P1 remains OPEN. RESUME HERE: stop further mixed-gradient array scans; choose a distinct local conserved physical composition process after checking M33 assignments, with multiplicative composition arising from the dynamics and additive physical energy rather than applying log as postprocessing. Do not duplicate manager dilation or arithmetic spectrum assignments. No changes to old evidence, other lane files, schedules or protected workflows.
+
+
+## P-G33 — 2026-12-03 — local quantum composition: multiplicative state count versus conserved energy exchange
+
+Preflight: AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972; CONTINUITY_PROTOCOL read; BOARD 096a9973ecb5b9393076a6e55e8b9039efe12fec M33 assigns local conserved multiplicative composition and additive physical energy, not dilation, scattering or pumped feedback; own P-G32 blob cc90306ed8e4d663ac80134a9d9d3557cbabd48a retires mixed-gradient array. Searched own full note, BOARD, ARITHMETIC_SPECTRUM 6117063096d4802df5560919041f068b4d4416b2 and SPIRAL_COMPUTATION b5cf0ec045a5b69b1d94193f72665477940b01a7 for related fusion, tensor dimensions and resonant reaction terms. P-AS1/early spin exchange work already tested prime-log return times; prior spiral lane studied three-wave trap overlap. Neither is re-run here. This is a different scoped obstruction concerning state-count composition and conserved energy exchange. Full historical conversations, other lane archives and external literature priority not exhaustively recovered. User explicitly separates this lane from Cathedral physical gates and old research queue.
+
+### Independently specified physical system and exact tradeoff
+
+Consider two locally coupled finite quantum ladders (e.g. effectively isolated adjacent qudits or truncated oscillator modes). Local dimensions d,e >= 2 are independently fixed by apparatus; dimensionless ladder gaps a,b>0 are measured relative to an independent energy unit E0. Subtract ground energy. H0/E0=a N_A+b N_B, N_A=0,...,d-1 and N_B=0,...,e-1, with tensor identities implicit. Pair composition multiplies the number of orthogonal states D=de, while bare physical energies add. Log D is an additive information capacity, not a measured energy. Dynamics H/E0=H0/E0+gV, V Hermitian, finite closed system, tau=E0 t_phys/hbar; g dimensionless and time independent. H is exactly conserved, but H0 is independently conserved iff [H0,V]=0 (for nonzero g and all states). This latter hypothesis is an additional physical restriction, not generic energy conservation.
+
+**Radix uniqueness lemma.** Suppose the complete bare-energy multiset is exactly D consecutive, equally spaced, distinct levels, including zero. Then, up to exchanging the two ladders, a is the measured smallest gap and b=d a. Conversely these gaps give the full nondegenerate ladder by Euclidean division. Proof: rescale by the observed gap, so min(a,b)=1 because each is an eigenenergy and the smallest nonzero energy is min(a,b). Exchange names if needed to set a=1. b is an integer as an eigenenergy. If b<d, the states (b,0) and (0,1) coincide in energy. If b>d, the level d is missing. Hence b=d. Conversely n+dm enumerates each integer 0,...,de-1 exactly once. The theorem assumes uniform local ladders with positive gaps and an exactly complete nondegenerate equally spaced product spectrum; it is not an argument about arbitrary spectra.
+
+**Conserved exchange obstruction.** For any Hermitian interaction (including arbitrary higher-order or strong interactions), in the bare occupation basis [H0,V]_(i,j)=(E_i-E_j)V_(i,j). In the radix case every E_i distinct, so exact conservation of H0 forces V diagonal and the occupations cannot change under the closed dynamics. More generally a nondegenerate bare spectrum, even a nonuniform one, gives the same obstruction. Resonant equal-gap ladders, by contrast, admit exchange; their distinct bare energies number d+e-1 rather than de. Their multiplicity at energy index k equals max(0,min(d-1,k)-max(0,k-e+1)+1), obtained by counting allowed n. Even for a fixed composite D, both the number of levels and the resonant-channel multiplicities depend on the chosen factorization (e.g. D=36 gives 19,14,12,11 distinct levels for 2x18,3x12,4x9,6x6). Thus tensor multiplication does not imply a dimension-only dynamical spectrum, logarithmic physical energy, or arithmetic irreducibility. The mathematical Hilbert dimension multiplies before any interaction, so it cannot be advertised as dynamically generated arithmetic. The maximum von Neumann entropy k_B log D follows from a maximally mixed state; the independent conserved energy H0 is an observable with a different spectrum.
+
+**Robust observable for approximate conservation.** Let U be the actual closed-system evolution, initial bare-energy eigenstate i, bare-energy rms change R_i(t)^2=sum_j (E_j-E_i)^2 |U_ji|^2. For the minimum nonzero separation Delta_i from E_i, the probability of leaving its entire degenerate energy subspace obeys P_esc <= R_i^2/Delta_i^2 (sum of nonnegative terms). Also H/E0 conserved implies U^dag H0 U-H0=-E0*g(U^dag V U-V); hence R_i/E0 <= 2|g| ||V|| for an initial eigenstate. Thus P_esc <= min(1,(2E0|g| ||V||/Delta_i)^2). A measured departure from the H0 eigenspace requires an energy-change signal in this model; small mean change alone is not sufficient (cancellation possible). In a nondegenerate radix spectrum Delta_i>=a E0. This is finite-system, norm-based and may be weak for high occupation or large systems. It does not prohibit transfer under conserved full H with interaction energy exchange, degeneracies, a dynamical ancillary system, or open driving.
+
+### Executed closed-system experiment and controls
+
+Use dimensionless a=1, V=A^dag B+B^dag A for truncated annihilation operators A,B. This is a locally coupled two-mode hopping Hamiltonian; total occupation N_A+N_B commutes with H, even at detuning and truncation, and no externally driven modulation is included. In one-excitation sector starting |1,0>, a two-level matrix [[1,g],[g,b]] yields P_(0,1)(tau)=4g^2/((b-1)^2+4g^2) sin^2(sqrt((b-1)^2+4g^2)*tau/2). Exact H0 rms change equals E0 |b-1| sqrt(P). Equal gaps give full energy-conserving transfer; radix gaps give detuned transfer only at expense of bare-energy change, with P<=4g^2/((d-1)^2+4g^2). Neither effect selects primes. A physical receiver can independently calibrate local bare gaps, prepare a single excitation, evolve an isolated coupled pair, then project onto the bare occupations; compare transition probability and H0-change variance, including the full conserved Hamiltonian's interaction-energy contribution. Higher occupation probes and random Hermitian projected interactions test the general distinction. The projected random controls are algebraic reference Hamiltonians, not proposed microscopic material laws.
+
+Local Python/NumPy/SciPy executable /tmp/pg33.py, OPENBLAS_NUM_THREADS=1, exit 0. Eight dimension pairs (including four factorizations of 36); six positive gap choices per pair (equal, radix, d+1, d-1, irrational, seeded random). 48 gap configurations, 192 trajectories (two g values and two initial occupations, 321 time samples, exact matrix exponential by eigendecomposition), 40 energy-projected symmetric random-interaction controls including independently random and quadratic local ladders, total 88 static configurations. Max probability normalization error 3.109e-15; max absolute conserved full-H expectation drift in E0 units 6.040e-14; maximum error versus independent one-excitation formula 6.995e-15; maximum positive excess above rms escape bound 1.111e-16 (roundoff); max projected-control probability leakage out of the initial bare-energy eigenspace 2.334e-27. For d=3,e=4,g=.2, sampled max transfer equal 1, radix b=3 .03846094545, b=4 .01746719628, b=2 .13793086086, irrational sqrt(2) .48254126740, random b=2.60560612256 .05843731957. The finite time sample is not a proof of global maxima; the exact formula supplies that bound. For D=36 projected random controls the radix/irrational/random ladder cases gave max population transfer <=2.23e-16 (roundoff); equal and power ladder cases allowed transfer through degeneracies. No numerical enclosure, laboratory measurements or CI execution. Numerical projections use a 1e-12 tolerance; exact statements proved separately. Finite truncation requires independent physical leakage calibration. Parameters, random seed and sample times chosen by investigator as dimensionless controls; no fitted arithmetic inputs. No identification with physical spacetime, zeta zeros or measured fundamental constants.
+
+### Executable reproduction (same script as executed)
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from itertools import product
+rng=np.random.default_rng(331203)
+max_unit=0.;max_cons=0.;max_formula=0.;max_bound=0.;max_proj=0.
+checks=0; runs=0
+for d,e in [(2,3),(3,4),(4,4),(5,6),(6,6),(2,18),(3,12),(4,9)]:
+ a=np.diag(np.sqrt(np.arange(1,d)),1); b=np.diag(np.sqrt(np.arange(1,e)),1)
+ A=np.kron(a,np.eye(e));B=np.kron(np.eye(d),b);V=A.T@B+B.T@A
+ n,m=np.array(list(product(range(d),range(e)))).T
+ for w in [1.,float(d),float(d+1),float(d-1),np.sqrt(2),rng.uniform(1.1,4.7)]:
+  E=n+w*m; uniq=np.unique(E); exact=np.array_equal(uniq,np.arange(d*e));assert exact==(w==d)
+  R=np.where(abs(E[:,None]-E[None,:])<1e-12,V,0.); assert np.max(abs(R-(V if w==1 else 0)))<1e-12
+  for g in [.05,.2]:
+   H=np.diag(E)+g*V; lam,U=eigh(H); ts=np.linspace(0,2*np.pi/g,321)
+   for i in [e,(d//2)*e+e//2]:
+    z=U.T[:,i];psi=U@(z[:,None]*np.exp(-1j*lam[:,None]*ts));p=abs(psi)**2
+    unit=np.max(abs(p.sum(0)-1)); energy=np.real(np.sum(psi.conj()*(H@psi),axis=0));cons=np.max(abs(energy-E[i]))
+    bare=E-E[i];rms2=(bare**2)@p; nonzero=abs(bare)>1e-12
+    gap=np.min(abs(bare[nonzero]));escape=p[nonzero].sum(0);bound=np.max(escape-rms2/gap**2)
+    assert unit<1e-12 and cons<1e-10 and bound<1e-12
+    max_unit=max(max_unit,unit);max_cons=max(max_cons,cons);max_bound=max(max_bound,bound)
+    if i==e:
+     delta=w-1;Omega=np.sqrt(delta*delta+4*g*g);pred=4*g*g/Omega**2*np.sin(Omega*ts/2)**2;err=np.max(abs(p[1]-pred));assert err<1e-10;max_formula=max(max_formula,err)
+     if d==3 and e==4 and g==.2:print('single',w,'maxtransfer',p[1].max(),'rms',np.sqrt(rms2.max()))
+    runs+=1
+  checks+=1
+ for w,kind in [(1.,'equal'),(float(d),'radix'),(np.sqrt(2),'irrational'),(1.,'power'),(1.,'random')]:
+  E=n+w*m
+  if kind=='power':E=n.astype(float)**2+m.astype(float)**2
+  if kind=='random':E=np.r_[0,rng.uniform(.5,1.5,d-1).cumsum()][n]+np.r_[0,rng.uniform(.5,1.5,e-1).cumsum()][m]
+  X=rng.normal(size=(d*e,d*e));X=(X+X.T)/2;R=np.where(abs(E[:,None]-E[None,:])<1e-12,X,0.);off=R-np.diag(np.diag(R));comm=np.max(abs((E[:,None]-E[None,:])*R));assert comm<1e-12
+  if kind in ('radix','irrational','random'):assert np.max(abs(off))<1e-12
+  if kind in ('equal','power'):assert np.linalg.norm(off)>0
+  l,u=eigh(R);t=.7;P=abs((u*np.exp(-1j*l*t))@u.T)**2
+  leak=np.max(np.sum(np.where(abs(E[:,None]-E[None,:])>1e-12,P,0),axis=0));assert leak<1e-12;max_proj=max(max_proj,leak)
+  if d*e==36:print('same dimension',d,e,kind,'levels',len(np.unique(E)),'max_population_transfer',np.max(1-np.diag(P)))
+  checks+=1
+print('summary',checks,runs,max_unit,max_cons,max_formula,max_bound,max_proj)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for radix uniqueness, exact conservation obstruction and approximate bare-energy escape bound. Local computations executed; independent audit not performed. RETIRED / SUPERSEDED as autonomous arithmetic candidate: product state count is kinematic, not a generated multiplicative charge; exact independent bare-energy conservation prevents population transport if that spectrum is nondegenerate. This is not a no-go for full energy conservation with a live mediating degree of freedom and not a fundamental physical discovery. No notification warranted. P1/G1 OPEN. RESUME HERE: do not repeat radix or product-array calculations. Seek a distinct native, dynamically carried multiplicative invariant in a closed local system (rather than dimensions or relabeling), with independently measured energy and no fixed-background dilation, pumped feedback or rotor-scattering duplication. If no such candidate can be derived, investigate a scoped obstruction in systems with actual mediating degrees of freedom rather than claiming universal impossibility. Preserve previous notes, other lane files, old gates, schedules and workflows.
