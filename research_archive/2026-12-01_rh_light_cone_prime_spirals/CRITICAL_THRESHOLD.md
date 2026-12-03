@@ -4783,3 +4783,77 @@ if __name__=='__main__':
 Physical test: independently calibrate E,A,I,L,mu,K, imposed end displacement and axial stress; excite circular transverse waves using two orthogonal directions, then remove external driving; measure modal transverse displacement and velocity, angular momentum, actual axial force and frequency. Prepared circular mixed-mode solutions predict common Omega and strain across independently chosen charges in the above interval. To test spontaneous scale selection instead of prepared equilibria, measure angular momentum transfer across modes and torque/energy flux of the actual dissipative mechanism; projected damping cannot be inferred from a measured reduction in energy alone. Exact symmetry can fail through anisotropic supports, bending/torsion, foundation loss, longitudinal inertia, nonlinear local elasticity and mode-dependent damping. Four-mode truncation, finite integrations, phenomenological nonlocal damping, no convergence in spatial mode count or experimental realization; analytic convex KKT for n⁴ beam with higher-mode inactive inequality does not establish validity of the beam approximation itself. No temporal spectrum beyond whirl frequency or RH-specific observable measured. The plateau is not an emergent logarithmic hierarchy.
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped beam energy, fixed-charge convex minimum, material-dependent plateau, exact modal-charge obstruction, executed simulations. Manager handoff M36/PCT36: a real elastic constitutive constraint can select a frequency plateau without inserting arithmetic, but its value and coexistence interval depend on foundation and compression; access to it requires breaking extra modal invariants without losing total charge. RETIRED / SUPERSEDED as sufficient universal threshold generator, not all elastic physics. Do not repeat artificial damping sweeps. RESUME HERE: if manager agrees, derive a native *local* charge-transferring interaction (e.g. local quartic bending/strain term from a justified constitutive law, not an engineered modal damping projector), check energy and angular momentum flux and distinguish true equilibrium from prethermal modal invariants. P1/G1 OPEN. No independent audit or CI yet, no user notification warranted. Prior evidence and schedules preserved.
+
+
+
+## PCT37 — 2026-12-03 — local central foundation torque exchange and residual spatial symmetry
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, research state ea4e4f49, log 2d220dbe, protocol ca67d897, PCT36 blob db6a13db and M37 BOARD 9ad1e10a. Manager explicitly assigns native local torque exchange, no projected damping repeat. PCT36 modal invariants are exact in its scope; this is a new constitutive term, not a correction of that result. No full peer/auxiliary archive search this run. Literature orientation: scalar cubic Winkler foundation with damping is conventional (https://doi.org/10.1155/2018/6531051); that source does not establish the specific two-component radial damper below.
+
+Physical hypothesis: a passive local nonlinear elastic foundation can redistribute modal angular momentum without external torque, and local dissipation may access lower energy at fixed global charge. Use normalized sine basis B_n=sqrt(2)sin(n z), z=pi x/L, spatial average on [0,pi], u=sum B_n q_n. Same nondimensional beam as PCT36 after basis/amplitude renormalization, b=1 selected as the unit of stretching coupling, d_n=n^4+6-6n² (dimensionless foundation and compression independently specified). Add isotropic local foundation potential g <|u|^4>/4 with g>=0 and Rayleigh function eta <(u dot u_t)^2>/2. The latter follows from viscous resistance to change in a radial spring extension proportional to |u|², e.g. a local mechanism with extension e=c|w|², damping force -c_d e_dot grad e. This is a specified effective constitutive law requiring independent material validation, not an established generic damping law. For physical displacement scale a and frequency omega0, cubic force per length coefficient K3 gives g=K3 a²/(mu omega0²); radial damping coefficient C3 gives eta=C3 a²/(mu omega0), with force per length -C3(w dot w_t)w. g, eta chosen independently, no arithmetic inputs.
+
+Hamiltonian H=sum |p|²/2+sum d_n|q_n|²/2+S²/4+g<|u|^4>/4, S=sum n²|q_n|². Dynamics qdot=p, pdot=-(d_n+n²S)q_n-<B_n(g|u|²+eta u dot u_t)u>. Exact J=sum q cross p conserved because sum modal torque equals <u cross F_local>=0 pointwise. Hdot=-eta<(u dot u_t)^2>. Individual J_n NOT conserved in general: in a two-mode truncation with eta=0, local torque J1dot=-2g(q1 dot q2)(q1 cross q2)=-J2dot, since <B1² B2²>=1, odd cross integrals vanish, <B1^4>=<B2^4>=3/2. Mixed-mode quartic energy =g[1.5(x1²+x2²)+2 x1x2+4(q1 dot q2)²]/4. Thus at fixed x1,x2 positive g favors orthogonal spatial mode polarizations, not a universal population ratio. For more than two modes these states need not be exact equilibria. Residual obstruction: u(pi-z)=-u(z) defines invariant even-mode subspace for the uniform beam and cubic/radial laws (both odd under simultaneous sign of u and u_t). Initial conditions supported solely on even n cannot reach a lower energy state with odd modes. This is exact under stated symmetry, not a universal dynamical obstruction; odd-only reflection-even subspace is also invariant. Even with local exchange and energy dissipation, total J does not alone guarantee global minimum accessibility. Local damping vanishes on rigid whirl and potentially other constant-local-radius trajectories. No assertion of convergence, asymptotic stability or proof of instability from energy alone.
+
+Executed 25 local Python SciPy DOP853 integrations, T=80, 401 sampled times, N=4/6, M=8N+1 midpoint spatial quadrature (exact for relevant even products by sine/cosine orthogonality up to quartic degree; finite Galerkin model). Numerical checks: max sampled energy+heat error 2.67491989e-8, total J error 1.07512219e-8, summed local torque 5.37730396e-17. Three initial relative phases, same total J=.8; g=eta=0 controls conserve each J_n; g=.2 eta=0 max transfer .04261049/.056004/.05363538 without dissipation. g=0 eta=.7 max transfer .11929751/.11707043/.11742827, so local damping itself exchanges modal charge; not attributed solely to elastic cubic. g=.2 eta=.7 max transfer .18320932/.17208696/.17267302, heat .14532028/.14306506/.14322058, final J1 .5562931/.5583286/.5578646. g=1 eta=.7 final J1 .4680513/.5099088/.5070857; finite-time and phase-dependent. N=6 matched seed37 g=.2 eta=.7 max transfer .18320987, final J1 .5562954, gap .00032627 vs N4 .00032615; tighter N4 tol=1e-11 reproduces .18320932. Reference energy obtained via four-start L-BFGS-B minimization of fixed-J functional, not a certified global minimum; gaps refer only to this feasible numerical reference. Even-mode start N4/N6 has odd population exactly zero in sampled numerical run, gap .14874339/.14874324 to feasible mixed-mode reference, despite heat 1.13724872/1.13724898; tiny odd seed 1e-4 gives maximum odd population 7.4e-7 over T=80, not a stability proof or infinite-time obstruction for perturbed data. N4 alternative power 3 and 5 final J1 .0015769/.7999912 respectively; random stiffness control .5324660. Random stiffness offsets and altered power dispersion are abstract controls not calibrated material. The random control also changes phase RNG stream, so is not a matched isolated stiffness intervention. Seed, coefficients and initial conditions investigator chosen. No RH or zeta amplitudes, no universal scale, no logarithmic spectrum. No empirical validation, only two finite mode resolutions; local dashpot is phenomenological, no axial inertia or true finite-speed beam continuum, no laboratory torque calibration.
+
+Reproduction (executed local Python script; stdout includes all rows):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import minimize
+import json
+
+def run(N,g,eta,seed,kind='mixed',tol=1e-9,power=4,random=False,T=80):
+    n=np.arange(1,N+1,dtype=float); k=n*n
+    M=8*N+1; z=np.pi*(np.arange(M)+.5)/M; B=np.sqrt(2)*np.sin(z[:,None]*n); BT=B.T/M
+    assert np.max(abs(BT@B-np.eye(N)))<1e-12
+    rng=np.random.default_rng(seed); d=n**power+6-6*k
+    if random:d=d+rng.uniform(-.5,.5,N)
+    q=np.zeros((N,2));q[:2]=[[.45,0],[.20,.32]]
+    if kind=='even':q[:2]=[[0,0],[.2,.32]]
+    if kind=='perturbed':q[:2]=[[1e-4,0],[.2,.32]]
+    if kind=='mixed':q[:2]=q[:2]@np.array([[np.cos(seed),-np.sin(seed)],[np.sin(seed),np.cos(seed)]])
+    if kind=='mixed':
+        a=rng.uniform(-1,1);q[1]=q[1]@np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
+    J=.8;p=J/np.sum(q*q)*np.column_stack((-q[:,1],q[:,0]))
+    y0=np.r_[q.ravel(),p.ravel(),0.]
+    def get(y):return y[:2*N].reshape(N,2),y[2*N:4*N].reshape(N,2)
+    def rhs(t,y):
+        q,p=get(y);x=np.sum(q*q,axis=1);u=B@q;v=B@p;r=np.sum(u*u,axis=1);a=np.sum(u*v,axis=1)
+        F=-(d+k*(k@x))[:,None]*q-BT@((g*r+eta*a)[:,None]*u)
+        return np.r_[p.ravel(),F.ravel(),eta*np.mean(a*a)]
+    def obs(y):
+        q,p=get(y);x=np.sum(q*q,axis=1);u=B@q;r=np.sum(u*u,axis=1);j=q[:,0]*p[:,1]-q[:,1]*p[:,0];H=.5*(np.sum(p*p)+d@x)+(k@x)**2/4+g*np.mean(r*r)/4
+        return H,j,x
+    def obj(a):
+        q=a.reshape(N,2);x=np.sum(q*q,axis=1);R=sum(x);u=B@q;r=np.sum(u*u,axis=1);S=k@x
+        val=J*J/(2*R)+d@x/2+S*S/4+g*np.mean(r*r)/4
+        grad=(d+k*S-J*J/R**2)[:,None]*q+g*BT@(r[:,None]*u)
+        return val,grad.ravel()
+    opts=[minimize(obj,q.ravel(),jac=True,method='L-BFGS-B',options={'ftol':1e-13,'gtol':1e-8,'maxiter':1000})]
+    for i in range(3):
+        a=np.zeros_like(q);a[:2]=rng.normal(0,.4,(2,2));opts.append(minimize(obj,a.ravel(),jac=True,method='L-BFGS-B',options={'ftol':1e-13,'gtol':1e-8,'maxiter':1000}))
+    best=min(opts,key=lambda z:z.fun)
+    s=solve_ivp(rhs,(0,T),y0,method='DOP853',rtol=tol,atol=tol*.01,t_eval=np.linspace(0,T,401));assert s.success
+    hs,js,xs=map(np.array,zip(*(obs(y) for y in s.y.T))); Eerr=max(abs(hs+s.y[-1]-hs[0]));Jerr=max(abs(js.sum(1)-J)); assert Eerr<1e-5 and Jerr<1e-6,(Eerr,Jerr)
+    assert np.min(hs)-best.fun>-1e-5 or not best.success
+    torques=[]
+    for y in s.y.T[::20]:
+        q,p=get(y);u=B@q;v=B@p;f=-(g*np.sum(u*u,axis=1)+eta*np.sum(u*v,axis=1))[:,None]*u
+        fm=BT@f;torques.append(abs(np.sum(q[:,0]*fm[:,1]-q[:,1]*fm[:,0])))
+    row=dict(N=N,g=g,eta=eta,seed=seed,kind=kind,power=power,random=random,tol=tol,T=T,errE=Eerr,errJ=Jerr,torque=max(torques),initialJ=js[0].tolist(),finalJ=js[-1].tolist(),max_transfer=float(np.max(abs(js-js[0]))),heat=float(s.y[-1,-1]),gap=float(hs[-1]-best.fun),ref=float(best.fun),refgrad=float(np.linalg.norm(best.jac)),odd_max=float(np.max(np.sum(xs[:,::2],axis=1))),finalx=xs[-1].tolist(),refx=np.sum(best.x.reshape(N,2)**2,axis=1).tolist())
+    if kind=='even':assert row['odd_max']<1e-15
+    print(json.dumps(row),flush=True);return row
+if __name__=='__main__':
+    rows=[]
+    for seed in [37,38,39]:
+        for g,eta in [(0,0),(.2,0),(0,.7),(.2,.7),(1,.7)]:rows.append(run(4,g,eta,seed))
+    for kind in ['even','perturbed','mixed']:
+        rows.append(run(4,.2,.7,37,kind));rows.append(run(6,.2,.7,37,kind,tol=1e-10))
+    rows.append(run(4,.2,.7,37,tol=1e-11));rows.append(run(4,.2,.7,37,power=3));rows.append(run(4,.2,.7,37,power=5));rows.append(run(4,.2,.7,37,random=True))
+    print('SUMMARY',len(rows),max(r['errE'] for r in rows),max(r['errJ'] for r in rows),max(r['torque'] for r in rows))
+~~~
+
+Physical discriminator: calibrate local radial foundation force versus displacement and extension rate independently; measure total transverse rotation charge and modal charge exchange with driving removed. In ideal symmetric supports, prepare pure reflection-odd displacement and velocity; prediction is zero reflection-even excitation, even while local heat grows. Introduce small measured symmetry breaking or controlled odd-mode seeds and measure escape rate, rather than claiming automatic equilibrium. Test separate g and eta controls, including zero torque leakage. Ordinary local mechanics explains result; no novelty claim or independent RH-specific physics.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped torque, energy and symmetry invariants and local numerical checks. Manager handoff M37/PCT37: local physically motivated central forces remove individual modal invariants without global torque, but parity sector remains and material variation changes observed selection. RETIRED / SUPERSEDED as sufficient universal scale selector. Do not repeat beam parameter sweeps. P1/G1 OPEN. RESUME HERE: manager to select a distinct physical mechanism with independently derived multiplicative composition of observable actions or causal lengths, or a discriminating perturbation experiment only if needed to resolve residual symmetry. No CI or independent audit yet. No user notification warranted. Previous records and schedules preserved.
