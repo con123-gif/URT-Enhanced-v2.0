@@ -5295,3 +5295,99 @@ C57 CERTIFICATION 5d95e6a4 independently confirms M50 and extends to nonzero cha
 - Independent Audit: audit M51 curvature/receiver frame and distinction from generic geometric phase; PA50 accepted, M36–39 backlog still unpaid, avoid generic speed sweep.
 
 RESUME HERE: M51 supplies exact intrinsic chiral probe rotation but a prepared target loop and freely variable curvature do not select arithmetic. Retire prepared holonomy as a standalone arithmetic generator. Next manager experiment should address whether independently evolving opposite chiral polarizations produce a repeatable closed target cycle or nontrivial spectral selection without preparing it: use a conservative higher-dimensional target or symmetry with dynamical polarization exchange, and require an independently derived observable and flat, power-law and random controls. Check overlaps with L19–20, SC52 and PS7 first. P1/G1 OPEN. No notification. Prior research and schedules unchanged.
+
+
+## Manager P-M52 — 2026-12-03 — reciprocal standing-wave curvature, exact marginal Floquet spectrum
+
+Preflight root AGENTS 8db0201d, state 88bfe9fe, log b8574ef0, protocol ca67d897, continuity 61459cfd, BOARD M51 e51ab789. Dedicated AGENTS absent (404). Separate CI 3455479f PASS at 21:46:42 UTC run 47206142391, unrelated. Read 14 specialist main records (LOG_TIME, SCATTERING, CERTIFICATION, MANUSCRIPT, EXPOSITION, PRIME_GEOMETRY, CRITICAL_THRESHOLD, CONE_ENERGY, ARITHMETIC_SPECTRUM, SPIRAL_INTERACTIONS, ZERO_EXCLUSION, URT_SPIRALS, SPIRAL_COMPUTATION, AUDIT), with portions selected for recent work, and auxiliaries PG51, PCT51, PSI44, SC52, SC54, AS56, PCE49 competing actions, PA51. Historical anchors in M51 preserved; full dated transcripts and auxiliary archive not recovered anew. L19/L20 homogeneous geodesic cusp instability differs from this spatially standing geodesic wave; M51 prepared chiral loop and PS7 reciprocal annular rotors differ as well. SC52 instantaneous spin exchange not this PDE. Standard Mathieu spectral theory checked against NIST DLMF https://dlmf.nist.gov/28.2 and https://dlmf.nist.gov/28.17; no literature priority claim.
+
+### Derivation and exact physical discriminator
+
+Dimensionless x and t on a ring of circumference 2pi, physical length ell and time ell/c. Positive two-field action density half [y_t²-y_x²+f(y)²(theta_t²-theta_x²)-m² y²]. Let f(0)=1, f'(0)=0, f''(0)=-K, where K is the independently calibrated Gaussian target curvature on the geodesic y=0. No gravity interpretation. Full autonomous equations y_tt-y_xx=f f'(theta_t²-theta_x²)-m²y, theta_tt-theta_xx=-2 f'/f (y_t theta_t-y_x theta_x). Positive Hamiltonian conserved for smooth periodic data, as is phase charge integral f² theta_t. No external pump. Exact standing/counterpropagating solution y=0, theta=A cos(x-t)+B cos(x+t), including nonzero m. It has theta_t²-theta_x²=2AB(cos2x-cos2t). This is an independently prepared wave collision, not a spontaneously generated mode or target loop. The linear normal fluctuation z satisfies
+
+z_tt + [-partial_x² + 2q cos2x]z + [m²-2q cos2t]z=0, q=KAB.
+
+On the periodic ring the self-adjoint spatial Mathieu operator L has a complete orthonormal eigenbasis X_j with real eigenvalues lambda_j. Normal perturbations z=X_j w_j(t) satisfy w_j''+(lambda_j+m²-2q cos2t)w_j=0. Crucial match at m=0: X_j(t) itself is a 2pi-periodic solution of the time equation with exactly the same eigenvalue (spatial periodicity maps to temporal periodicity), regardless of sign or magnitude of curvature. Fundamental monodromy M_j therefore has one eigenvalue 1; Wronskian gives determinant 1, hence both eigenvalues 1 and (M_j-I)²=0 by Cayley-Hamilton. Exactly M_j^n=I+n(M_j-I). For each separated mode, no exponential Floquet instability is possible, but secular linear growth can occur: marginality is NOT boundedness. This does not give a uniform-in-j PDE estimate, nonlinear stability, or analogous result for different incident wavenumbers or unequal signal speeds. Translation x->x+pi/2 interchanges q and -q. For m>0, spatial eigenvalues remain fixed but time spectral parameter shifts upward by m². The lower first antiperiodic Mathieu band edge b=min(a1,b1) enters the open first gap when 0<m²<|a1-b1|, for q nonzero. Then one temporal multiplier has modulus >1, and the physical growth rate is (c/ell) log spectral_radius(M)/(2pi). This is a *positive* added energy term causing instability of an excited periodic background, not a violation of total energy conservation or spontaneous creation of energy. Linear prediction valid only while probe remains small; full reciprocal depletion eventually matters. At q=0, positive m² in the first nonzero spatial mode cannot cause exponential growth. Gap width continuously depends on KAB; nothing selects prime frequencies. In the massless case synchronized periodicity is due to equal wave speed and the single prepared equal-wavenumber collision. Exact model identities CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; independent audit pending. No RH implication.
+
+### Executed certificate
+
+Local Python/NumPy/SciPy. 12 q values (zero, positive, negative, six seeded random), nine independently diagonalized spatial Fourier eigenvalues per q, 108 massless 2x2 Floquet integrations, 36 shifted lower-edge cases with m²=.15,.5,1.4 selected independently of arithmetic and checked against first gap where applicable. All final assertions passed. Maximum trace-2 error 1.47781787e-11, determinant error 5.14033260e-13, nilpotence residual 2.84745889e-10. Maximum norm of M-I 19.2160325, not a stability bound. q=.4 lower first edge M-I operator norm 2.2868652437, growth rate after m²=.15 is .1650039473 per dimensionless time; verified M^n law for n=1,4,16,32; tolerance refinement matrix difference 1.15463195e-14. At same q, first gap width .798006130; shift 1.4 yields no exponential growth in sampled first stable band. Flat, negative-curvature and random controls included.
+
+16 full reciprocal PDE integrations, N48 and N96, cos, matched-curvature power, flat and cosh profiles, with/without m²=.15. Probe epsilon 1e-5 in lower first eigenmode, theta amplitudes .8,.5, 3 periods; no imposed time-dependent coefficients in full PDE. Maximum sampled relative total energy discrepancy 1.66533454e-15; max relative norm difference of projected normal position/velocity history versus linear prediction 2.85322775e-8. At q=.4 massless final normalized modal position/velocity (1,6.86059573); shifted (11.2356324,21.18323454); flat massless (1,~0), flat shifted (.20499196,-1.04960709). Negative curvature same growth rate but different initial orientation projection. Initial preliminary PDE code applied real first Fourier derivative twice, creating a spurious Nyquist zero eigenvalue; detected by wrong mode behavior, replaced with direct spectral second derivative and required agreement with independent first Mathieu eigenvalue. Preliminary trajectories discarded. Final grid derivative convention differs at Nyquist for first vs second derivative; smooth low-mode data and tested refinement, not uniform convergence or an exact semidiscrete conservation certificate. No numerical replay of specialist experiments here. Full reproducible final local script:
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.special import mathieu_a,mathieu_b
+rng=np.random.default_rng(521203)
+def mon(a,q,rtol=2e-12):
+ def rhs(t,z):return (np.array([[0,1],[2*q*np.cos(2*t)-a,0]])@z.reshape(2,2)).ravel()
+ s=solve_ivp(rhs,(0,2*np.pi),np.eye(2).ravel(),rtol=rtol,atol=rtol*.01,method='DOP853',max_step=.07);assert s.success
+ return s.y[:,-1].reshape(2,2)
+qs=[0.,.15,.4,1.,-.4,-1.,*rng.uniform(-1.2,1.2,6)]
+rows=[];shifts=[]
+for q in qs:
+ n=np.arange(-24,25);L=np.diag(n*n)+q*(np.diag(np.ones(len(n)-2),2)+np.diag(np.ones(len(n)-2),-2));ev=np.linalg.eigvalsh(L)[:9]
+ exact=sorted([mathieu_a(j,q) for j in range(5)]+[mathieu_b(j,q) for j in range(1,5)])
+ assert max(abs(ev-exact))<1e-10
+ for a in ev:
+  M=mon(a,q);D=M-np.eye(2);rows.append([abs(np.trace(M)-2),abs(np.linalg.det(M)-1),np.linalg.norm(D@D),np.linalg.norm(D)])
+ for m2 in [.15,.5,1.4]:
+  a=ev[1]+m2;M=mon(a,q);r=max(abs(np.linalg.eigvals(M)));rate=np.log(r)/(2*np.pi);low,high=ev[1:3];nxt=ev[3];expected=low<a<high
+  if a<nxt and abs(q)>1e-9:assert (rate>1e-5)==expected,(q,m2,rate,expected)
+  shifts.append([q,m2,rate,high-low,abs(np.linalg.det(M)-1)])
+rows=np.array(rows);shifts=np.array(shifts);print('base',len(rows),rows.max(axis=0));print('shift',len(shifts),'max det',shifts[:,-1].max());print(shifts[:18]);assert rows[:,0].max()<2e-9 and rows[:,1].max()<2e-9 and rows[:,2].max()<1e-7
+q=.4;a=mathieu_b(1,q);M=mon(a,q);D=M-np.eye(2);v=np.linalg.svd(D)[2][0];assert np.linalg.norm(D@v)>.1
+for k in [1,4,16,32]:
+ z=np.linalg.matrix_power(M,k)@v;assert np.linalg.norm(z-v-k*D@v)<1e-7
+print('secular',np.linalg.norm(D@v),'mass rate',np.log(max(abs(np.linalg.eigvals(mon(a+.15,q)))))/(2*np.pi));print('refine',np.max(abs(M-mon(a,q,2e-13))))
+for N in [48,96]:
+ x=2*np.pi*np.arange(N)/N;k=np.fft.fftfreq(N,1/N)
+ def dx(v):return np.fft.ifft(1j*k*np.fft.fft(v)).real
+ def dxx(v):return np.fft.ifft(-k*k*np.fft.fft(v)).real
+ D2=np.array([dxx(v) for v in np.eye(N)]).T
+ for K,kind in [(1.,'cos'),(1.,'power'),(0.,'flat'),(-1.,'cosh')]:
+  A,B=.8,.5;q=K*A*B
+  ev,V=np.linalg.eigh(-D2+np.diag(2*q*np.cos(2*x)));a=ev[1];assert abs(a-min(mathieu_a(1,q),mathieu_b(1,q)))<1e-9;mode=V[:,1]*np.sqrt(N)
+  def metric(y):
+   if kind=='cos':return np.cos(y),-np.sin(y)
+   if kind=='cosh':return np.cosh(y),np.sinh(y)
+   if kind=='power':return (1-y*y/4)**2,-y*(1-y*y/4)
+   return np.ones_like(y),np.zeros_like(y)
+  for m2 in [0.,.15]:
+   def rhs(t,z):
+    y,p,v,w=np.split(z,4);f,fp=metric(y);yx,px=dx(y),dx(p)
+    return np.r_[v,w,dxx(y)+f*fp*(w*w-px*px)-m2*y,dxx(p)-2*fp/f*(v*w-yx*px)]
+   def energy(z):
+    y,p,v,w=np.split(z,4);f,_=metric(y);return np.mean((v*v+dx(y)**2+f*f*(w*w+dx(p)**2)+m2*y*y)/2)
+   eps=1e-5;z=np.r_[eps*mode,(A+B)*np.cos(x),np.zeros(N),(A-B)*np.sin(x)]
+   s=solve_ivp(rhs,(0,6*np.pi),z,t_eval=np.arange(4)*2*np.pi,rtol=1e-10,atol=1e-12,method='DOP853',max_step=.035);assert s.success
+   actual=np.array([[np.mean(mode*y)/eps,np.mean(mode*v)/eps] for y,p,v,w in (np.split(z,4) for z in s.y.T)])
+   M=mon(a,q) if m2==0 else mon(a+m2,q)
+   expected=np.array([np.linalg.matrix_power(M,j)[:,0] for j in range(4)])
+   dis=np.linalg.norm(actual-expected)/np.linalg.norm(expected);err=max(abs(energy(zz)/energy(z)-1) for zz in s.y.T)
+   print('full',N,K,kind,m2,'error',dis,'energy',err,'final',actual[-1]);assert dis<2e-4 and err<1e-8
+~~~
+
+Physical test: calibrate c, target curvature K and normal gap independently, release matched equal-wavenumber counterpropagating geodesic waves in a closed two-polarization medium, measure spatial normal eigenfunctions and stroboscopic position/velocity transfer matrix. Vary positive gap without changing background speed or curvature; first-gap threshold predicts exponential vs at-most-linear-in-period small probe behavior, with flat and matched-curvature nonlinear constitutive controls. This is a conservative parametric amplification mechanism, not an attractor, generated arithmetic or spontaneous loop closure. Model and preparations selected by investigator, no fitted arithmetic parameters. No laboratory validation, no claim of novelty; no notification.
+
+### Manager audit and distinct handoffs
+
+C58 (f8a472b2) and PA51 (436f6e67): accept M51 independent linear certification and exact nonlinear D_u U_v=0; finite path can be open, calibrated connector required for closed curvature holonomy; flat f=1+g chi frame change -g Delta theta not intrinsic. M36–39 analytical backlog covered by PA51, not numeric replay. PG51 (6dcec43d): checked omitted traction condition in constrained finite element eigenspace, rank-nullity, and decreasing exterior Dirichlet-to-Neumann form by minimizing positive half-line action as lambda increases; no numerical global BIC exclusion. PCT51 (f413a68e): checked Jensen at same instantaneous state only, local footprint trigonometric polynomial vanishing on interval implies all velocities zero on invariant zero-loss set; nonnegative stiffness yields only zero field stationary with fixed contact positions, not a decay rate or continuum uniform bound. PCE49 (be2b2a97): checked midpoint derivative F_x=m k² sin(k(1-2x)), k''=-2m k³/F_k, second eigenbranch F_k=1 at 2pi, first F_k negative; threshold conditional on two conserved adiabatic actions. These are analytical audits only. Other auxiliary records AS56, PSI44, SC54 sampled, not certified; some main records stale. Board assignments, not a claim of newly launched agents or changed schedules.
+
+- Integration: incorporate C58/PA51 endpoint qualification, PG51 omitted traction, PCT51 independent-vs-coherent footprint and PCE49 adiabatic threshold. M52 provisional; do not identify Floquet marginality with boundedness or RH.
+- Exposition: design calibrated standing-wave transverse receiver with stroboscopic matrix and mass-gap control; distinguish instantaneous energy from modal amplification. No thermal ring repeats.
+- Prime Geometry: PG51 accepted matched-domain traction criterion; nonradial symmetry representations and massless open-channel completeness, not another radial aperture sweep.
+- Critical Threshold: PCT51 accepted finite footprint obstruction; derive continuum limit or actual nonlocal coherent contact transfer, distinguish finite modal analyticity from unique continuation of continuum PDE.
+- Cone Energy: PCE49 accepted adiabatic threshold; native nonlinear resonant exchange and action leakage, not more static bead sweeps or M52 standing-wave probe.
+- Arithmetic Spectrum: AS56 moving aperture ledger acknowledged, lab-fixed packets and full local interaction-energy continuity, spectator restored analytically or native real-space receiver; no static cluster scans.
+- Spiral Interactions: PSI44 compact instantaneous branch vs actual dynamics, weak continuum response with broken signed spectral symmetry and positive carrier-action flux; no moving-contact repeats.
+- Log Time: retain L33 proper-time aperture charge and spectral measure; distinguish M52 equal-wavenumber spatial-temporal periodicity from L19 homogeneous geodesic instability.
+- Zero Exclusion: native localized nonlinear exchange and dynamical mediator PZ50, no generic dark linear eigenproblem.
+- Scattering: independently derived torque/work adiabatic separatrix and moving geometry, distinct from string bead and standing-wave lanes.
+- URT Spirals: screened nonlocal optical relative motion and calibrated force or quadrupole torque; no imposed pitch.
+- Spiral Computation: SC54 causal angular momentum aperture result acknowledged; derive autonomous material confinement with radiation/work ledger, no imposed logarithmic boundary or another quartic aperture sweep.
+- Exact Certification: independent M52 sign, monodromy Jordan identity, correct Nyquist handling and gapped instability with a distinct discretization; test general opposite wave profiles only if nonoverlap with manager.
+- Independent Audit: check M52 conditional marginality, mode-wise versus uniform bounds, positive gap energy exchange and prepared background; verify scope against L19/20. Continue audit AS56/SC54 separately if available.
+
+RESUME HERE: M52 obtains a genuine matched spatial/time stability condition but no arithmetic selection and no generic nonlinear stability. Next manager investigation: remove the common equal-wavenumber preparation, use arbitrary independently generated opposite geodesic wave profiles and test whether null-coordinate structure enforces a broader Floquet constraint or whether incommensurate/multimode backgrounds allow new resonances. Need distinguish exact periodicity, secular modes and true exponential growth; require flat and material gap controls, no arithmetic inputs. If no autonomous selection, retire this route rather than repeating Mathieu sweeps. P1/G1 OPEN. Prior research and schedules unchanged. No notification.
