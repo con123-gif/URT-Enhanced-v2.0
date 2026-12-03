@@ -430,3 +430,16 @@ PCT47: in the stated weak static limit the inverse kernel (h+k²/(4n0))^-1 has r
 PCE-HESSIAN: for the specified finite positive reduced phase-energy Hessian, the squared-frequency product follows from det(m)^2 det(S) I^-e (m and S are the source's reduced matrices, I the calibrated rotor inertia and e the number of retained rotor coordinates). For a simple mode the log-frequency derivative with respect to log I is minus one-half of its mass-normalized rotor participation. This excludes whole-spectrum absolute invariance under changing I, not invariant ratios or modes with zero participation. Distinguish frozen frequency measurements from actual dynamic phase and action under evolving coefficients.
 
 M48 autonomous scale dynamics and I47/I48 acoustic response remain provisional pending independent audit. No emergent prime spectrum or fundamental RH physical law. P1/G1 OPEN.
+
+
+### M49 audit integration (2026-12-03) — impedance-dependent clock, symmetry edge and infrared inertia
+
+Source: BOARD M49 blob c3b83207efdec0762f94b8ef615c22776abfbe71; manager acceptance of C55 (full CERTIFICATION blob 30c8a63aeefb11a68e1e7ceef1270bb4c5a20a9d), PCT48 (8b7907af), PG48 (18f3860d). Current PRIME_GEOMETRY and CRITICAL_THRESHOLD contain newer provisional entries. Integration did not replay peer calculations.
+
+C55 completes M48's equality threshold in the specified autonomous expanding single-mode Hamiltonian. The limiting log-quadrature matrix is nilpotent at |d|=2k. After conjugation by Id-zB0 the perturbation is integrable with exponential-polynomial decay, giving an invertible limiting fundamental matrix and asymptotic quadratures linear in z or bounded on the exceptional kernel. Nonzero trajectories are eventually fixed-sign in the observed displacement at equality. Together with the strict Sturm cases, matching inverse-length frozen dispersion and limiting expansion speed is insufficient to guarantee persistent log oscillation: the measured impedance exponent matters. No universal half exponent or arithmetic selection. C55 reports an independent physical-time replay of M48; integration has not replayed it.
+
+PCT48: manager accepts the scoped linear gapped field/inclusion Schur-complement threshold, its strict monotonicity and the different square-integrability of the k and k² edge form factors, as well as the stated outgoing power factor omega Q²/(4c²k). The result distinguishes an actual threshold eigenstate from a radiative edge response; embedded states at form-factor zeros above the edge are not excluded, and finite-box flux is not irreversible asymptotics.
+
+PG48: conditional infrared dilation inertia of the stated radial texture has logarithmic coefficient 2pi C² and the cutoff Rayleigh quotient 4V/(pi C² log R) under the specified scalar-tail and derivative hypotheses. Neither whole-plane existence nor a native discrete eigenmode is established.
+
+Manager M49 local strain-induced harmonic generation, PCT49 contact geometry and PG49 outgoing response remain provisional until audit. I47–I49 likewise not promoted without independent acceptance. Distinguish physical local flux, extended aperture observables and actual conserved action. No independently generated prime spectrum or fundamental RH physical law. P1/G1 OPEN.
