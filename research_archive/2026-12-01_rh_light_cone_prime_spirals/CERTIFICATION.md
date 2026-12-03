@@ -7255,3 +7255,78 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: accept M40 map, Jordan response and local branch scope; independent numerical replay above corroborates. Geometry-only invariant ellipse is analytic, not yet independently audited by another lane. Finite branch exits corroborate the response but do not prove general nonlinear Lyapunov instability. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model. No prime generation, critical-line mechanism, or substantial new fundamental law; no notification warranted. Do not repeat piston sweeps. RESUME HERE: M40 paid; seek manager assignment on an autonomous composition observable; maintain distinct lanes and preserve schedules. No protected changes or gate closures.
+
+
+## C48 — 2026-12-03 — independent audit of P-M41 vortex connection and inverse constitutive law
+
+Preflight: root AGENTS, state/log/protocol/continuity opening sections; BOARD blob b14ba552f6b4075488cca378efe1e414b58a02b1 (M41 assignment); CERTIFICATION previous C47 blob 498820cc9e2d33fd57a010083188c5fd8c4a01a1; SC44 and PCE40 excerpts checked for overlap. Manager's earlier P-G24 and literature provenance in M41 retained; no priority claim. Historical auxiliary archives not exhaustive; no CI run claimed. Independent project only.
+
+Physical hypothesis: does an independently conserved logarithmic pair energy and fixed impulse fix the observed rotation of three vortices, or only the dynamic contribution after removing shape motion? Audit uses the manager's physical model, not a new competing vortex model.
+
+Analytic audit: accept M41 within its stated assumptions. Let J rotate a real plane vector counterclockwise by 90 degrees and d_ij=x_i-x_j. Pair velocity c_ij f(s) J d_ij on i, opposite on j, with s=d_ij dot d_ij. The pair contributes c_ij f(s) s to sum x_i wedge x_i', zero to sum x_i' and zero to sum x_i dot x_i'. For H=-sum c_ij F(s)/2, F'=f, gradient in x_i equals -sum c_ij f(s)d_ij; x_i'=-J grad_i H, hence dH/dtau=0. Orthogonal Jacobi transform on centered subspace preserves the total wedge and squared norm. With w and v, xi=v/w, the wedge of v is |xi|^2 wedge(w,w')+|w|^2 Im(conj(xi)xi'); divide by I=|w|^2(1+|xi|^2). Thus D=theta'+G exactly, with G=Im(conj(xi)xi')/(1+|xi|^2); observed phase is D integral MINUS G integral, confirming sign. For xi=x+iy, connection (x dy-y dx)/(1+x²+y²), exterior derivative 2 dx wedge dy/(1+x²+y²)²; agrees with half unit-sphere oriented area form. Other chart eta=1/xi has connection G_eta=G_xi-d(arg xi); phase of v differs from phase of w by arg xi, hence D invariant. On closed labeled shape path in both charts the two phase reconstructions differ by 2pi times integer winding; nonclosed path orientation depends on the chosen body axis. Pair coincidence excluded; second chart excludes v=0 separately. Physical D_phys=Gamma/(2pi ell²) D; for native equal vortices D_phys=3 Gamma/(2pi sum |r_i-r_centroid|²). If angular impulse convention uses Gamma/2 times that sum, D_phys=3 Gamma²/(4pi impulse); convention explicitly specified. Units: Gamma length²/time, D_phys inverse time. No identification with physical energy units or causal wave frequency.
+
+Inverse proof audited: g(s)=s f(s) is C^1. Every positive equilateral squared-length triple (s,s,s) is interior to feasible strict triangle-length inequalities; independently varying two squared lengths opposite amounts keeps I fixed because sum s=3I. Realizability of these triples by centered planar positions follows from ordinary triangle construction and translation. Constancy of sum g on each fixed-I slice implies g'(s+h)=g'(s) by comparing the first two partial derivatives at nearby (s+h,s,s), with derivative taken along (1,-1,0) there. Thus g' locally constant for every s>0 and globally constant by connectedness: f=A/s+B. Conversely direct substitution gives D=3A/I+3B. This is a theorem on a universal impulse-independent preparation criterion (shape independence at each impulse, NOT independence of impulse itself). The B term on centered positions is 3B J x_i and commutes with rotation-equivariant A/s field, so exact trajectories are x_B(t)=Rot(3Bt)x_0(t) with the same A, initial shape and impulse. B therefore leaves all pair distances and shape history identical, while shifting lab rotation. Physical B shift equals 3B Gamma/(2pi ell²) with dimensionless B; no free physical background angular velocity inferred. Generic power-law kernel D=-2(1-p)H/I is constant on an individual orbit, not universally at fixed I. A single trajectory or fixed impulse cannot establish the inverse criterion. Native product invariant follows from logarithmic H; no integer labels, prime generation or critical line are selected. No contradiction to M41 detected.
+
+Independent numerical reproduction: local Python SciPy real pairwise velocities (not manager's complex event integrator); integrate real positions and four phase quadratures over fixed interval [0,2.4], not shape return. Impulse levels .5,1,2; four manager shapes; native, p=.75/1.25, softened and seeded random pair-coefficient controls; additionally A=.8 B=.27 and B=0 paired rigid-rotation checks. All parameters selected for audit and not fit. 84 trajectories plus four tighter tolerance repeats. Initial 1201-point spinor polygon failed preset error 5e-4 (first observed 0.00296968252), because phase sampling resolution inadequate; repeated at 12001 points without loosening assertions, final exit 0. Maximum errors in order: D-theta-G 2.10942375e-14; w-phase quadrature vs sampled angle 5.78852521e-10; v-phase 1.49671742e-9; relative-chart winding 1.69555503e-9; impulse drift 4.91985952e-10; H drift 4.84167106e-9; centroid sum 1.58206781e-15; independent normalized full-spinor overlap polygon dynamic phase 3.32900139e-4 (sampling error, not exact equality). Tolerance refinement maxima position 2.16180074e-10, integrated components 6.41295017e-10; refined four polygon discrepancies at most 1.90254208e-6. Rotation-control max position error 2.06469196e-10, dynamic phase shift error 1.10320642e-11 and shape connection error 9.10893583e-11.
+
+At I=1 first shape native D=3.0000000000000346, p=.75 D=2.94965294926915, p=1.25 D=3.0922435246533895, softened time-average D=2.7113521316568896, random coefficient sum 3.1804083185929404 and D=3.1804083185935736. Native four shape connection integrals over same interval: -.4774602217073423, -.019676763773683617, 1.8992466154062422, -.46500107769431687. They are open-path integrals, not closed-cycle holonomies. Same dynamic integral 7.2 gives different observed orientation changes; rigid control independently shows shape-insensitive dynamic shift. No general proof from finite simulations or interval-certified numerical errors. No prime data used in dynamics.
+
+Reproduction (final executed local script, OPENBLAS_NUM_THREADS=1):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(481203)
+pairs=[(0,1),(0,2),(1,2)]
+Q=np.array([[1,-1,0],[1,1,-2]],float)/np.sqrt([2,6])[:,None]
+R=np.array([[0,-1],[1,0]])
+
+def field(x,mode,c,A=1.,B=0.):
+    u=np.zeros_like(x); E=0.; ds=0.
+    for k,(i,j) in enumerate(pairs):
+        d=x[i]-x[j];s=d@d
+        if mode=='affine':f=A/s+B; F=A*np.log(s)+B*s
+        elif mode=='soft':f=1/(s+.09);F=np.log(s+.09)
+        else:
+            p=float(mode);f=s**(-p);F=np.log(s) if p==1 else s**(1-p)/(1-p)
+        v=c[k]*f*(R@d);u[i]+=v;u[j]-=v;E-=c[k]*F/2;ds+=c[k]*s*f
+    return u,E,ds
+
+def initial(xi,I):
+    q=np.array([[1,0],[xi.real,xi.imag]])*np.sqrt(I/(1+abs(xi)**2));return Q.T@q
+
+def run(x,mode,c,A=1.,B=0.,rtol=2e-11,T=2.4):
+    def rhs(t,y):
+        x=y[:6].reshape(3,2);u,_,ds=field(x,mode,c,A,B);q=Q@x;v=Q@u;I=np.sum(x*x)
+        w=np.linalg.det(np.stack([q[0],v[0]]))/np.sum(q[0]**2)
+        z=np.linalg.det(np.stack([q[1],v[1]]))/np.sum(q[1]**2)
+        # independent instantaneous connection from real 2D wedge product in xi chart
+        a=complex(*q[0]);b=complex(*q[1]);da=complex(*v[0]);db=complex(*v[1]);xi=b/a;dxi=(db*a-b*da)/a**2
+        G=(xi.conjugate()*dxi).imag/(1+abs(xi)**2)
+        return np.r_[u.ravel(),ds/I,w,z,G]
+    tt=np.linspace(0,T,12001);sol=solve_ivp(rhs,(0,T),np.r_[x.ravel(),0.,0.,0.,0.],method='DOP853',t_eval=tt,rtol=rtol,atol=rtol*.01,max_step=.025);assert sol.success
+    Y=sol.y.T;X=Y[:,:6].reshape(-1,3,2);qs=np.einsum('ij,tjk->tik',Q,X);u=qs[:,:,0]+1j*qs[:,:,1];I=np.sum(X*X,axis=(1,2));s=np.stack([np.sum((X[:,i]-X[:,j])**2,axis=1) for i,j in pairs],axis=1); F=(A*np.log(s)+B*s if mode=="affine" else np.log(s+.09) if mode=="soft" else np.log(s) if float(mode)==1 else s**(1-float(mode))/(1-float(mode)));E=-F@c/2;D=Y[:,6];theta=Y[:,7];eta=Y[:,8];G=Y[:,9];phase=np.unwrap(np.angle(u),axis=0);phase-=phase[0];xi=u[:,1]/u[:,0];ch=np.unwrap(np.angle(xi));ch-=ch[0]
+    # trapezoid not used; independent discrete polygon on normalized full spinor
+    spin=u/np.sqrt(I)[:,None];P=np.sum(np.angle(np.sum(spin[:-1].conj()*spin[1:],axis=1)))
+    # full spinor overlap measures dynamic phase to second order, independently of chart connection
+    err=np.array([np.max(abs(D-theta-G)),np.max(abs(phase[:,0]-theta)),np.max(abs(phase[:,1]-eta)),np.max(abs(eta-theta-ch)),np.max(abs(I-I[0])),np.max(abs(E-E[0])),np.max(abs(X.sum(axis=1))),abs(P-D[-1])]);
+    if np.max(err[:7])>=3e-7 or err[7]>=5e-4:print("FAIL",mode,c,A,B,err,np.min(abs(u),axis=0),flush=True);raise RuntimeError
+    return X,Y,err
+
+rows=[];ref=[];rigid=[];controls=[]
+for I in [.5,1.,2.]:
+ for xi in [.4+.7j,.2+.95j,.7+.3j,.1+.5j]:
+    x=initial(xi,I);c=np.ones(3)
+    for mode,cc in [('1',c),('.75',c),('1.25',c),('soft',c),('1',rng.uniform(.7,1.3,3))]:
+        X,Y,err=run(x,mode,cc);rows.append(err)
+        if mode=='1':assert abs(Y[-1,6]-2.4*cc.sum()/I)<1e-8
+        controls.append((I,xi,mode,cc.sum(),Y[-1,6]/2.4,Y[-1,9]))
+    A=.8; B=.27;X,Y,e=run(x,'affine',c,A,B);Z,W,f=run(x,'affine',c,A,0.);rows.extend([e,f]);t=np.linspace(0,2.4,len(Y));z=Z[:,:,0]+1j*Z[:,:,1];v=X[:,:,0]+1j*X[:,:,1];rot=np.max(abs(v-z*np.exp(3j*B*t[:,None])));rphase=abs(Y[-1,6]-W[-1,6]-3*B*2.4);rg=abs(Y[-1,9]-W[-1,9]);rigid.append([rot,rphase,rg]);assert max(rigid[-1])<1e-7
+    if I==1:
+        xx,yy,ee=run(x,'affine',c,A,B,rtol=2e-13);ref.append([np.max(abs(xx-X)),np.max(abs(yy-Y)),ee[-1]]);assert max(ref[-1][:2])<1e-7
+print('runs',len(rows),len(ref),'max errors',np.max(rows,axis=0),'ref',np.max(ref,axis=0),'rigid',np.max(rigid,axis=0))
+for row in controls:
+ if row[0]==1 and row[1]==.4+.7j:print(row)
+print('I1 native',[(str(xi),d,g) for I,xi,m,c,d,g in controls if I==1 and m=='1' and c==3])
+~~~
+
+Manager handoff: M41 analytic connection sign, chart behavior, inverse proof, and dimensional physical observable independently accepted. Rigid-rotation control is particularly important experimentally: same shape and pair-energy record, different orientation readout. Existing M41 closed-cycle numerical receipts were not rerun; this is independent finite-interval real-coordinate corroboration. Physical discriminator is to track all vortex positions, independently calibrate circulation and impulse, remove shape connection and known background rotation; test 1/I law across independent triangle shapes and multiple impulses. Finite-core effects, boundaries, viscosity, compressible radiation and laboratory calibration remain unresolved. The ideal point vortex dynamics does not establish finite propagation, arithmetic spectrum or RH. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic statement. No substantial fundamental discovery or broad decisive falsification; do not notify. RESUME HERE: M41 assigned audit paid, await distinct manager finite-propagation mechanism; no further vortex sweeps. Prior records, protected workflows and schedules unchanged.
