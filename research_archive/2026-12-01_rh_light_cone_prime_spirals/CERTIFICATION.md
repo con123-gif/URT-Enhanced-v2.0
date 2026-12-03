@@ -8672,3 +8672,638 @@ console.log(JSON.stringify(certificate(),null,2));
 ```
 
 Manager handoff: M46 independently accepted with full orientation/reversal replay; at nonzero spin the isotropic fixed locked inertia model has separate exact internal energy and an ordinary continuously tunable gyroscopic logarithmic frequency pair in the linear limit. Do not interpret geometric feedback as energy extracted from conserved rigid spin in this model. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped invariant and linear spectrum, numerical receipt for finite trajectories only. P1/G1 OPEN. RESUME HERE: M46 audit paid. Manager can use the invariant to decide whether to retire isotropic fixed-inertia spin pumping; if further physical exploration justified, change locked inertia dynamically or anisotropically and require an independently measured energy transfer channel, not additional gyroscopic sweeps. X50 correction is a separate result. No substantial fundamental physical discovery or decisive broad falsification; no user notification warranted. Prior evidence and schedules preserved.
+
+
+## C54 — 2026-12-03 — independent M47 audit and conserved internal circulation rounds centrifugal threshold
+
+Physical hypothesis: a torque-free variable-inertia carrier might select a universal spin clamp and critical frequency independently of its material and internal state. Test the extra conserved shape circulation, which is absent from M47's prepared straight-line motion. No arithmetic frequencies or logarithmic inputs. This is an independent extension of M47 and not a claim of novelty for central-force mechanics.
+
+Preflight: root AGENTS 8db0201d; state 4b9a3263; log 27f612a6; protocol ca67d897; continuity 61459cfd; M47 BOARD 71263b0d; C53 CERTIFICATION 5ff51a3d; OBLIGATIONS 232175b9; PSI 63cdcb79 and LOG_TIME 0e476ebd. Prior board separatrix lane and PSI5/PSI21 overlap means no new log-dwell calculation. Full auxiliary archives and old transcripts not exhausted. Attempted lane PROTOCOL.md returned 404, root protocol retrieved. Unrelated Cathedral summary f6d068d0 reports FAIL, run 47160778263, 17:48:58 UTC; no claim of CI success, and no changes to unrelated gates or workflows under explicit RH discovery directive. Single append-only certification commit.
+
+M47 audit ACCEPT: Lagrange theta equation d(I omega)/dt=0; radial kinetic metric m and I'=2m q dot qdot imply Erot'=-m omega² q dot qdot and Eshape' opposite. Fixed-J Hessian at origin diag(kx,ky)-mJ²/I0² Id; at x=r it has radial eigenvalue 2 lambda r²+4m²r² omega²/I and tangent ky-kx. Positive quartic radial equilibrium is unique by monotonicity; isotropic tangent is neutral, not attraction. Harmonic finite-a turning factor (b²-a²)[kx-mJ²/(I(a)I(b))]=0 follows by energy equality. Independent reduced velocity-Verlet replay below checks three turning preparations at two steps; J is held by exact analytical reduction, not independently measured in the integrator. Work ledger signs analytically accepted, no claim of independent full omega-ODE replay.
+
+Extension: isotropic V=k r²/2+c r^p/p, p>2, c>=0. In addition to spatial J=I omega, shape-plane rotational invariance implies H=m(x vy-y vx), because m qddot is parallel to q. H is a generalized shape angular momentum, not another physical-space angular momentum; its dimensions are mass length²/time. With q=(r cos psi,r sin psi), nu=psidot=H/(m r²). Reduced effective radial potential U_H=V+J²/(2I)+H²/(2m r²). For H nonzero, it diverges at zero and infinity, and the stationarity equation k/m+(c/m)r^(p-2)=J²/I²+H²/(m²r⁴) has exactly one positive root for every J: LHS nondecreasing, RHS strictly decreasing from infinity to zero. Its curvature divided by m is Omega_r²=4nu²+(p-2)c r^(p-2)/m+4m r² omega²/I, strictly positive. Consequently the radial circular branch exists below, at and above M47's zero-H threshold, and does not retain an onset bifurcation there. It is not an attraction statement and does not remove the origin equilibrium in the separate H=0 sector. The conserved finite-energy trajectory cannot reach r=0 at H nonzero. Harmonic exact circle balance omega²+nu²=k/m; a nonzero H eliminates exact M47 stationary spin plateau (|omega|<sqrt(k/m)), even without adding dissipation or changing the harmonic spring. The measured generalized circulation can be reversed by rail anisotropy, since Hdot=(kx-ky)xy in the quartic isotropic-added model, so this invariant is explicitly symmetry-dependent.
+
+Independent dimensionless scaling: length l0=sqrt(I0/m), t0=sqrt(m/k), Jc=I0/t0, energy I0/t0²; j=J/Jc, h=H/Jc, a=c l0^(p-2)/k. Set z=(r/l0)^2. At j=1, h²=z²[1-(1+z)^(-2)+a z^((p-2)/2)]. As h->0 nonzero, define beta=min(1,(p-2)/2) for a>0 and beta=1 for a=0. Leading coefficient C=a for beta<1, C=2+a for p=4, C=2 otherwise (including a=0). The bracket is C z^beta(1+o(1)); hence z~(h²/C)^(1/(2+beta)) and |nu|t0~C^(1/(2+beta)) |h|^(beta/(2+beta)). For harmonic or smooth quartic/higher even power control exponent is 1/3, whereas radial cubic (C² but not analytic at origin) gives 1/5. These are critical scaling laws in a particular mechanically calibrated family, not RH's half threshold, and their validity is asymptotic. The small-h root calculation is static algebraic evaluation, not simulation of spontaneous circulation or mode selection. Distinguish radial normal frequency from nu (configuration-plane phase) and omega (physical carrier rotation).
+
+Experiment: measure carrier angle, both slider coordinates and velocities with independent calibration of mass, baseline inertia and elastic forces. Prepare isolated initial q,v with H nonzero and J around Jc; circular motion at the predicted radius can be prepared but is not claimed to self-assemble. Compare spin and shape rates, radial perturbation period and critical scaling; reverse symmetry with deliberately anisotropic rails. Physical units and sign verified. Harmonic and power-law controls plus seeded random positive exponents/amplitudes; material parameters and initial states investigator-selected. No empirical validation, no global continuum or interval certification. Independent reduced symplectic integration (velocity Verlet) is distinct from manager full adaptive solver; relative energy residual is sampled, not a uniform bound. Finite step estimates checked by halving. The first independent exploratory script also passed; final script adds stable small-h arithmetic and material scaling controls, and was executed before writing. No initial failed assertions. No substantial fundamental discovery or decisive broad falsification.
+
+Final executed tool-local JS certificate (run with Node or standard JS console):
+```js
+function cert(){
+ const A=(b,m)=>{if(!b)throw Error(m)},abs=Math.abs;let seed=5403;const rand=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+ function acc(q,J,a,p,dy=0){let z=q[0]**2+q[1]**2,c=J*J/(1+z)**2-1-a*z**((p-2)/2);return [c*q[0],(c-dy)*q[1]]}
+ function inv(q,v,J,a,p,dy){let z=q[0]**2+q[1]**2;return [.5*(v[0]**2+v[1]**2+z+dy*q[1]**2)+a/p*z**(p/2)+.5*J*J/(1+z),q[0]*v[1]-q[1]*v[0]]}
+ function radius(J,h,a,p){let lo=0,hi=1;const f=z=>(1-J+z)*(1+J+z)/(1+z)**2+a*z**((p-2)/2)-h*h/(z*z);while(f(hi)<0)hi*=2;for(let i=0;i<150;i++){let mid=(hi+lo)/2;if(f(mid)>0)hi=mid;else lo=mid}return Math.sqrt((hi+lo)/2)}
+ let maxE=0,maxH=0,runs=0,maxCircle=0,maxFrequency=0,maxTurn=0,maxTurnRef=0,maxHess=0,rows=[];
+ function run(J,a,p,q,v,T,dt,dy=0,turn=false){runs++;q=q.slice();v=v.slice();const [E,h]=inv(q,v,J,a,p,dy),n=Math.ceil(T/dt);dt=T/n;let f=acc(q,J,a,p,dy),maxr=0,tt=null,prevv=v[0],prevq=q[0],cross=[],pv=(q[0]*v[0]+q[1]*v[1])/Math.hypot(...q);
+ for(let i=1;i<=n;i++){for(let k=0;k<2;k++){v[k]+=.5*dt*f[k];q[k]+=dt*v[k]}f=acc(q,J,a,p,dy);for(let k=0;k<2;k++)v[k]+=.5*dt*f[k];
+ let r=Math.hypot(...q),nv=(q[0]*v[0]+q[1]*v[1])/r,[e,l]=inv(q,v,J,a,p,dy);maxE=Math.max(maxE,abs(e/E-1));if(!dy)maxH=Math.max(maxH,abs(l-h));maxr=Math.max(maxr,r);
+ if(pv>0&&nv<=0)cross.push((i-1+pv/(pv-nv))*dt);pv=nv;
+ if(turn&&prevv>0&&v[0]<=0){let frac=prevv/(prevv-v[0]);tt=(i-1+frac)*dt;maxr=prevq+frac*(q[0]-prevq);break}prevv=v[0];prevq=q[0];
+ }return {q,v,maxr,tt,cross,hEnd:q[0]*v[1]-q[1]*v[0]}}
+ for(let J of [1.2,2,3]){let a0=.03,b=Math.sqrt(J*J/(1+a0*a0)-1),r1=run(J,0,4,[a0,0],[0,0],30,.002,0,true),r2=run(J,0,4,[a0,0],[0,0],30,.001,0,true);A(r1.tt&&r2.tt,"turn");maxTurn=Math.max(maxTurn,abs(r2.maxr/b-1));maxTurnRef=Math.max(maxTurnRef,abs(r1.tt-r2.tt));A(abs(r2.maxr/b-1)<1e-5,"turn radius")}
+ let profiles=[{name:"harmonic",a:0,p:4},{name:"quartic",a:.4,p:4},{name:"power3",a:.3,p:3},{name:"power6",a:.2,p:6}];for(let i=0;i<3;i++)profiles.push({name:"random"+i,a:.1+.8*rand(),p:3+3*rand()});
+ for(let {name,a,p} of profiles)for(let J of [.7,1,2])for(let h of [.03,.2]){
+ let r=radius(J,h,a,p),w=J/(1+r*r),nu=h/r**2,wr=Math.sqrt(4*nu**2+(p-2)*a*r**(p-2)+4*r*r*w*w/(1+r*r));A(abs(w*w+nu*nu-1-a*r**(p-2))<1e-12,"circle balance");
+ let force=x=>acc([x,0],J,a,p)[0]+h*h/x**3;let eps=1e-5*r,der=(force(r+eps)-force(r-eps))/(2*eps);maxHess=Math.max(maxHess,abs(der/wr**2+1));
+ let c=run(J,a,p,[r,0],[0,h/r],10,.001),err=abs(c.maxr/r-1)+abs(Math.hypot(...c.q)/r-1);maxCircle=Math.max(maxCircle,err);A(err<3e-5,"circle");
+ let rr=r*(1+1e-3),T=8*2*Math.PI/wr,s1=run(J,a,p,[rr,0],[0,h/rr],T,.004),s2=run(J,a,p,[rr,0],[0,h/rr],T,.002);A(s1.cross.length>=5&&s2.cross.length>=5,"radial cycles");const freq=s=>2*Math.PI*(s.cross.length-1)/(s.cross.at(-1)-s.cross[0]);let f1=freq(s1),f2=freq(s2);maxFrequency=Math.max(maxFrequency,abs(f2/wr-1));A(abs(f2/wr-1)<5e-5&&abs(f1/f2-1)<5e-5,"radial frequency");rows.push({name,J,h,r,w,nu,wr,f2});
+ }
+ let scaling=[];for(let {name,a,p} of profiles.slice(0,4)){let beta=a>0&&p<4?(p-2)/2:1,C=beta<1?a:2+(p===4?a:0);let vals=[];for(let h of [1e-3,1e-5,1e-7,1e-9,1e-11]){let z=radius(1,h,a,p)**2;vals.push({h,z,ratio:z/(h*h/C)**(1/(2+beta)),nu:h/z})}let v=vals.at(-1),u=vals.at(-2),slope=Math.log(v.nu/u.nu)/Math.log(v.h/u.h),target=beta/(2+beta);A(abs(v.ratio-1)<.001&&abs(slope-target)<.001,"critical scaling");scaling.push({name,target,slope,vals})}
+ let h=.2,J=2,r=radius(J,h,0,4),anis=run(J,0,4,[r,0],[0,h/r],20,.001,.3),iso=run(J,0,4,[r,0],[0,h/r],20,.001);A(abs(anis.hEnd-h)>1e-3&&abs(iso.hEnd-h)<1e-10,"anisotropic control");
+ A(maxE<2e-5&&maxH<1e-10&&maxHess<1e-7,"invariants/Hessian");
+ return {runs,maxE,maxH,maxHess,maxCircle,maxFrequency,maxTurn,maxTurnRef,scaling,anisH:anis.hEnd,isoH:iso.hEnd,rows}
+}
+console.log(JSON.stringify(cert(),null,2));
+```
+
+Exact numerical receipt:
+```json
+{
+  "runs": 134,
+  "maxE": 8.641290742961161e-7,
+  "maxH": 5.856426454897701e-15,
+  "maxHess": 2.5139801351770075e-10,
+  "maxCircle": 1.4257999536582133e-7,
+  "maxFrequency": 6.089394415376148e-7,
+  "maxTurn": 2.4063391279582902e-8,
+  "maxTurnRef": 2.717424063547469e-7,
+  "scaling": [
+    {
+      "name": "harmonic",
+      "target": 0.3333333333333333,
+      "slope": 0.33333325115828566,
+      "vals": [
+        {
+          "h": 0.001,
+          "z": 0.0079685447869659,
+          "ratio": 1.0039737314128392,
+          "nu": 0.1254934278132808
+        },
+        {
+          "h": 0.00001,
+          "z": 0.00036847101447035264,
+          "ratio": 1.0001842128829215,
+          "nu": 0.027139176779954303
+        },
+        {
+          "h": 1e-7,
+          "z": 0.00001709990566807054,
+          "ratio": 1.0000085499040994,
+          "nu": 0.005847985476710729
+        },
+        {
+          "h": 1e-9,
+          "z": 7.937008409644041e-7,
+          "ratio": 1.000000396850315,
+          "nu": 0.0012599205498950053
+        },
+        {
+          "h": 1e-11,
+          "z": 3.6840315665008276e-8,
+          "ratio": 1.0000000184201567,
+          "nu": 0.0002714417566594907
+        }
+      ]
+    },
+    {
+      "name": "quartic",
+      "target": 0.3333333333333333,
+      "slope": 0.3333332688919431,
+      "vals": [
+        {
+          "h": 0.001,
+          "z": 0.007492237388310845,
+          "ratio": 1.0031101155145714,
+          "nu": 0.1334714783010171
+        },
+        {
+          "h": 0.00001,
+          "z": 0.0003467307138374541,
+          "ratio": 1.0001444460888977,
+          "nu": 0.028840825461709626
+        },
+        {
+          "h": 1e-7,
+          "z": 0.000016091597633300045,
+          "ratio": 1.0000067047784011,
+          "nu": 0.006214423345576291
+        },
+        {
+          "h": 1e-9,
+          "z": 7.469010235348429e-7,
+          "ratio": 1.0000003112086429,
+          "nu": 0.001338865483497828
+        },
+        {
+          "h": 1e-11,
+          "z": 3.4668064218312826e-8,
+          "ratio": 1.0000000144450254,
+          "nu": 0.0002884499098948151
+        }
+      ]
+    },
+    {
+      "name": "power3",
+      "target": 0.2,
+      "slope": 0.2001554565327825,
+      "vals": [
+        {
+          "h": 0.001,
+          "z": 0.005493721689192499,
+          "ratio": 0.8525407687696196,
+          "nu": 0.18202596647137145
+        },
+        {
+          "h": 0.00001,
+          "z": 0.00015675742560924966,
+          "ratio": 0.9684487087415228,
+          "nu": 0.06379283125589898
+        },
+        {
+          "h": 1e-7,
+          "z": 0.0000040442497998691304,
+          "ratio": 0.9946870745922524,
+          "nu": 0.02472646472115445
+        },
+        {
+          "h": 1e-9,
+          "z": 1.0204269985645033e-7,
+          "ratio": 0.999149424553361,
+          "nu": 0.009799819109125502
+        },
+        {
+          "h": 1e-11,
+          "z": 2.5650323912944796e-9,
+          "ratio": 0.9998649755154243,
+          "nu": 0.0038985862455145678
+        }
+      ]
+    },
+    {
+      "name": "power6",
+      "target": 0.3333333333333333,
+      "slope": 0.33333325663663366,
+      "vals": [
+        {
+          "h": 0.001,
+          "z": 0.007966396118920388,
+          "ratio": 1.0037030162028615,
+          "nu": 0.12552727545457792
+        },
+        {
+          "h": 0.00001,
+          "z": 0.000368466485605501,
+          "ratio": 1.000171919652385,
+          "nu": 0.027139510350763653
+        },
+        {
+          "h": 1e-7,
+          "z": 0.000017099895920861408,
+          "ratio": 1.0000079798838513,
+          "nu": 0.005847988810154261
+        },
+        {
+          "h": 1e-9,
+          "z": 7.937008199656714e-7,
+          "ratio": 1.0000003703935696,
+          "nu": 0.00125992058322839
+        },
+        {
+          "h": 1e-11,
+          "z": 3.684031561976799e-8,
+          "ratio": 1.0000000171921464,
+          "nu": 0.000271441756992824
+        }
+      ]
+    }
+  ],
+  "anisH": -0.12891613377456124,
+  "isoH": 0.19999999999999837,
+  "rows": [
+    {
+      "name": "harmonic",
+      "J": 0.7,
+      "h": 0.03,
+      "r": 0.20136124447719816,
+      "w": 0.6727235163306475,
+      "nu": 0.7398939590074574,
+      "wr": 1.5034328548794182,
+      "f2": 1.50343313958768
+    },
+    {
+      "name": "harmonic",
+      "J": 0.7,
+      "h": 0.2,
+      "r": 0.492045034243237,
+      "w": 0.5635579370485948,
+      "nu": 0.826076540999399,
+      "wr": 1.7254653712733439,
+      "f2": 1.7254658936885519
+    },
+    {
+      "name": "harmonic",
+      "J": 1,
+      "h": 0.03,
+      "r": 0.2821402534259884,
+      "w": 0.9262663094088396,
+      "nu": 0.37686963801045037,
+      "wr": 0.9061831275927461,
+      "f2": 0.9061836281701862
+    },
+    {
+      "name": "harmonic",
+      "J": 1,
+      "h": 0.2,
+      "r": 0.5565128511940699,
+      "w": 0.7635298130668534,
+      "nu": 0.6457725795960182,
+      "wr": 1.4898041322196858,
+      "f2": 1.4898048078800508
+    },
+    {
+      "name": "harmonic",
+      "J": 2,
+      "h": 0.03,
+      "r": 1.000449393908447,
+      "w": 0.9995507070689854,
+      "nu": 0.029973054530548066,
+      "wr": 1.4151659077940835,
+      "f2": 1.4151661166050784
+    },
+    {
+      "name": "harmonic",
+      "J": 2,
+      "h": 0.2,
+      "r": 1.0189102819771327,
+      "w": 0.9812684860347074,
+      "nu": 0.19264516167075962,
+      "wr": 1.452686136347892,
+      "f2": 1.4526864384995215
+    },
+    {
+      "name": "quartic",
+      "J": 0.7,
+      "h": 0.03,
+      "r": 0.1999602640033487,
+      "w": 0.6730872088977508,
+      "nu": 0.7502981088143239,
+      "wr": 1.5340955350083993,
+      "f2": 1.5340958904701283
+    },
+    {
+      "name": "quartic",
+      "J": 0.7,
+      "h": 0.2,
+      "r": 0.47793133024831974,
+      "w": 0.569838440083763,
+      "nu": 0.8755863719679944,
+      "wr": 1.8683837744694989,
+      "f2": 1.8683846279431626
+    },
+    {
+      "name": "quartic",
+      "J": 1,
+      "h": 0.03,
+      "r": 0.2725142873517002,
+      "w": 0.9308698473875431,
+      "nu": 0.40396403546481,
+      "wr": 0.975586628448086,
+      "f2": 0.975587201617624
+    },
+    {
+      "name": "quartic",
+      "J": 1,
+      "h": 0.2,
+      "r": 0.530776785400416,
+      "w": 0.7801991717274649,
+      "nu": 0.709914678538046,
+      "wr": 1.6662758192817744,
+      "f2": 1.66627681807518
+    },
+    {
+      "name": "quartic",
+      "J": 2,
+      "h": 0.03,
+      "r": 0.8683790652395496,
+      "w": 1.1401974200074634,
+      "nu": 0.039783461222599285,
+      "wr": 1.6867630578770985,
+      "f2": 1.6867634649780625
+    },
+    {
+      "name": "quartic",
+      "J": 2,
+      "h": 0.2,
+      "r": 0.8878121364573678,
+      "w": 1.1184366289257068,
+      "nu": 0.2537393602374278,
+      "wr": 1.7588630061168644,
+      "f2": 1.7588636661972068
+    },
+    {
+      "name": "power3",
+      "J": 0.7,
+      "h": 0.03,
+      "r": 0.1964191823262766,
+      "w": 0.6739968671131487,
+      "nu": 0.7775949960098402,
+      "wr": 1.5953186532149501,
+      "f2": 1.5953190406818167
+    },
+    {
+      "name": "power3",
+      "J": 0.7,
+      "h": 0.2,
+      "r": 0.4709620661605731,
+      "w": 0.5729227221962022,
+      "nu": 0.9016918399539087,
+      "wr": 1.9057374016886344,
+      "f2": 1.905738149238236
+    },
+    {
+      "name": "power3",
+      "J": 1,
+      "h": 0.03,
+      "r": 0.2591250711822485,
+      "w": 0.9370790735839972,
+      "nu": 0.44678891123844144,
+      "wr": 1.0474858636760602,
+      "f2": 1.047486427193934
+    },
+    {
+      "name": "power3",
+      "J": 1,
+      "h": 0.2,
+      "r": 0.5219488243927038,
+      "w": 0.785897493681396,
+      "nu": 0.7341319886390396,
+      "wr": 1.6856252399063958,
+      "f2": 1.6856261242475994
+    },
+    {
+      "name": "power3",
+      "J": 2,
+      "h": 0.03,
+      "r": 0.8828182348186293,
+      "w": 1.1239945642731615,
+      "nu": 0.03849272567608768,
+      "wr": 1.576134292574608,
+      "f2": 1.576134586427736
+    },
+    {
+      "name": "power3",
+      "J": 2,
+      "h": 0.2,
+      "r": 0.9039935926394378,
+      "w": 1.1005916466547936,
+      "nu": 0.24473680782734963,
+      "wr": 1.6400282691249881,
+      "f2": 1.640028756229682
+    },
+    {
+      "name": "power6",
+      "J": 0.7,
+      "h": 0.03,
+      "r": 0.20133198027164484,
+      "w": 0.6727311352110975,
+      "nu": 0.7401090662397614,
+      "wr": 1.5042872471650812,
+      "f2": 1.5042875365850323
+    },
+    {
+      "name": "power6",
+      "J": 0.7,
+      "h": 0.2,
+      "r": 0.49015398557489276,
+      "w": 0.5644019152155748,
+      "nu": 0.8324629600969145,
+      "wr": 1.750708888772039,
+      "f2": 1.7507095474183794
+    },
+    {
+      "name": "power6",
+      "J": 1,
+      "h": 0.03,
+      "r": 0.2817085663947097,
+      "w": 0.9264751915642078,
+      "nu": 0.3780255445506992,
+      "wr": 0.9105457404199608,
+      "f2": 0.910546254325422
+    },
+    {
+      "name": "power6",
+      "J": 1,
+      "h": 0.2,
+      "r": 0.5519331454929532,
+      "w": 0.7665007311862366,
+      "nu": 0.6565337314161699,
+      "wr": 1.5320348943829858,
+      "f2": 1.5320357480349347
+    },
+    {
+      "name": "power6",
+      "J": 2,
+      "h": 0.03,
+      "r": 0.9305872882639921,
+      "w": 1.0718155536428489,
+      "nu": 0.03464232430901231,
+      "wr": 1.6544879677175046,
+      "f2": 1.6544885187391787
+    },
+    {
+      "name": "power6",
+      "J": 2,
+      "h": 0.2,
+      "r": 0.9472077423443067,
+      "w": 1.0541837217983892,
+      "nu": 0.22291511493179839,
+      "wr": 1.7160769224527823,
+      "f2": 1.7160777124285251
+    },
+    {
+      "name": "random0",
+      "J": 0.7,
+      "h": 0.03,
+      "r": 0.20018473698820335,
+      "w": 0.6730290804662588,
+      "nu": 0.7486163899131627,
+      "wr": 1.5293844660665925,
+      "f2": 1.5293848126127068
+    },
+    {
+      "name": "random0",
+      "J": 0.7,
+      "h": 0.2,
+      "r": 0.4795136195126446,
+      "w": 0.5691365487623016,
+      "nu": 0.8698174217162141,
+      "wr": 1.8530562863333868,
+      "f2": 1.853057113313133
+    },
+    {
+      "name": "random0",
+      "J": 1,
+      "h": 0.03,
+      "r": 0.27381551201832255,
+      "w": 0.9302542485344273,
+      "nu": 0.40013372670890757,
+      "wr": 0.9665213344578193,
+      "f2": 0.9665219004874567
+    },
+    {
+      "name": "random0",
+      "J": 1,
+      "h": 0.2,
+      "r": 0.5334065881075187,
+      "w": 0.7784993499981036,
+      "nu": 0.702931887551064,
+      "wr": 1.6489651354180652,
+      "f2": 1.648966110575337
+    },
+    {
+      "name": "random0",
+      "J": 2,
+      "h": 0.03,
+      "r": 0.8774768587715857,
+      "w": 1.1299654396804653,
+      "nu": 0.03896277772915595,
+      "wr": 1.6731022595535874,
+      "f2": 1.6731026630658403
+    },
+    {
+      "name": "random0",
+      "J": 2,
+      "h": 0.2,
+      "r": 0.8966610625602083,
+      "w": 1.1086467980055545,
+      "nu": 0.24875589059979913,
+      "wr": 1.7424188307553943,
+      "f2": 1.7424194755446825
+    },
+    {
+      "name": "random1",
+      "J": 0.7,
+      "h": 0.03,
+      "r": 0.2011172678787308,
+      "w": 0.6727870065804893,
+      "nu": 0.7416901877080468,
+      "wr": 1.5096521868123396,
+      "f2": 1.5096524951105519
+    },
+    {
+      "name": "random1",
+      "J": 0.7,
+      "h": 0.2,
+      "r": 0.4858214772427087,
+      "w": 0.5663327290650116,
+      "nu": 0.8473768112471731,
+      "wr": 1.798216640733354,
+      "f2": 1.7982174310359982
+    },
+    {
+      "name": "random1",
+      "J": 1,
+      "h": 0.03,
+      "r": 0.2796390020044279,
+      "w": 0.9274734570892887,
+      "nu": 0.3836416654649255,
+      "wr": 0.9276059262872465,
+      "f2": 0.9276064675442879
+    },
+    {
+      "name": "random1",
+      "J": 1,
+      "h": 0.2,
+      "r": 0.5435090534252572,
+      "w": 0.771961082066971,
+      "nu": 0.6770432775809632,
+      "wr": 1.593788626124729,
+      "f2": 1.593789596645485
+    },
+    {
+      "name": "random1",
+      "J": 2,
+      "h": 0.03,
+      "r": 0.8925031941589425,
+      "w": 1.1132374245356396,
+      "nu": 0.037661854097282475,
+      "wr": 1.710613490158262,
+      "f2": 1.7106139803469105
+    },
+    {
+      "name": "random1",
+      "J": 2,
+      "h": 0.2,
+      "r": 0.910021461829038,
+      "w": 1.0940086794696695,
+      "nu": 0.2415053333688189,
+      "wr": 1.7798870384218461,
+      "f2": 1.779887793196741
+    },
+    {
+      "name": "random2",
+      "J": 0.7,
+      "h": 0.03,
+      "r": 0.20082513091384133,
+      "w": 0.6728629441162653,
+      "nu": 0.7438496058663081,
+      "wr": 1.516134328524602,
+      "f2": 1.5161346518033414
+    },
+    {
+      "name": "random2",
+      "J": 0.7,
+      "h": 0.2,
+      "r": 0.4833314070219203,
+      "w": 0.5674406223523503,
+      "nu": 0.8561304864611532,
+      "wr": 1.8203588263419834,
+      "f2": 1.8203596315499746
+    },
+    {
+      "name": "random2",
+      "J": 1,
+      "h": 0.03,
+      "r": 0.27757543986434274,
+      "w": 0.92846361918224,
+      "nu": 0.38936703614382506,
+      "wr": 0.9420051951879547,
+      "f2": 0.9420057475016779
+    },
+    {
+      "name": "random2",
+      "J": 1,
+      "h": 0.2,
+      "r": 0.5394354641338569,
+      "w": 0.7745989665105941,
+      "nu": 0.6873073778936344,
+      "wr": 1.6162628541208934,
+      "f2": 1.6162638223224397
+    },
+    {
+      "name": "random2",
+      "J": 2,
+      "h": 0.03,
+      "r": 0.887628510986091,
+      "w": 1.118640572973714,
+      "nu": 0.038076653133943886,
+      "wr": 1.6871138381410409,
+      "f2": 1.687114279645569
+    },
+    {
+      "name": "random2",
+      "J": 2,
+      "h": 0.2,
+      "r": 0.9059093585370896,
+      "w": 1.0984956418147902,
+      "nu": 0.24370279119363053,
+      "wr": 1.7553753091533641,
+      "f2": 1.7553759982178216
+    }
+  ]
+}
+```
+
+Manager handoff: M47 accepted in scope, with independent turning replay and exact second circulation invariant. Critical threshold and frequency clamp depend on the zero-circulation preparation: generic isotropic nonzero shape circulation rounds the bifurcation even before changing constitutive law. At calibrated critical spin, internal phase exponent changes from 1/3 to 1/5 under a nonanalytic cubic control; no arithmetic-specific selection. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped mechanical invariant/branch and asymptotics; numerical receipt selected finite trajectories only. P1/G1 OPEN. RESUME HERE: M47 audit paid; retire centrifugal family as sufficient arithmetic generator and follow manager distinct propagation-length/action assignment, not repeated sweeps. Prior evidence and schedules preserved. Independent audit and laboratory validation pending. No user notification warranted.
