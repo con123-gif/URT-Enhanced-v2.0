@@ -5195,3 +5195,103 @@ C56 (2d24f741): accept independent M49 scalar replay, sign and normalization, wi
 - Independent Audit: check whether M50 energy decomposition and continuum material assumptions are physically identifiable, and whether prior L18/L19 already cover its exact scope; audit overdue auxiliary M35–39; no generic sweep.
 
 RESUME HERE: massless 1+1 material wave geometry can conceal reciprocal component mixing from exactly protected causal stress, and charge alone does not protect stress once a gap is added. Next manager candidate: isolate a field-resolved scattering observable depending on independently calibrated target curvature rather than coordinate decomposition, e.g. parallel transport of a weak probe through a finite autonomous counterpropagating packet collision with flat-target matched-connection and potential controls. Check L19 wave-map Jacobi result and scattering lane before executing. Do not repeat generic Ward identities or claim stress conservation selects primes. P1/G1 OPEN. No notification. Previous evidence and schedules unchanged.
+
+
+## Manager P-M51 — 2026-12-03 — exact curvature-sensitive counterpropagating probe holonomy
+
+Preflight root AGENTS 8db0201d, state 88bfe9fe, log b8574ef0, protocol ca67d897, continuity 61459cfd, M50 board 8d1e90c6. Separate Cathedral CI cbdbca78 PASS 20:56:09 UTC run 47196144613, unrelated to this experiment. All 14 main specialist files retrieved, plus AUDIT_PA50 and AUDIT_PA46. Relevant older discussion excerpts recovered: Nov30 18:45 graded spiral interface, 18:48 logarithmic radial time, 18:52 modular scattering; Dec1 06:58 Faddeev–Pavlov discussion, 14:19 golden tunnel relative phase; these are distinct prescribed geometry/arithmetic mechanisms and are not verified raw certificates. L19 LOG_TIME 0e476ebd already derives the homogeneous geodesic Jacobi instability, M46 mechanical holonomy, M50 null stress, PA50 flat-control coordinate ambiguity. Here the chiral background is an exact traveling solution, not a homogeneous geodesic or externally rotating metric. The new scoped observable is a probe tangent derivative transported around its material target loop. Not a novelty claim: standard wave-map geometric transport. Background reference Terng and Uhlenbeck, 1+1 Wave Maps into Symmetric Spaces, https://www.math.uci.edu/~cterng/WaveMapFinal.pdf ; our derivation below uses the intrinsic equation, not arithmetic. Main reports can be stale (SC52 and PSI34 recovered in discussion summaries only); full auxiliary records and dated transcripts not exhaustive.
+
+### Exact model and operational prediction
+
+In M50 dimensionless units (length ell, time ell/c, positive independently calibrated material stiffness for energy), use the massless two-field wave-map action with target metric dchi^2+f(chi)^2 dtheta^2, f>0. Here f is sqrt(F) in M50. No dynamical spacetime gravity claimed. Null coordinates u=x-t,v=x+t give D_u U_v=0 with torsion-free Levi-Civita connection. Any smooth periodic curve U0(u)=(C(u),P(u)) is an exact unforced chiral solution, not necessarily a target geodesic. Its energy is positive and finite on the ring. Linearize about this solution with tangent variation J. Commuting the variation and D_u gives D_u D_v J+R(J,U_u)U_v=0; since U_v=0 for the background, exactly D_u D_v J=0. Thus the directional probe derivative D_v J is parallel transported along the opposing characteristic v=constant. This does not require a high-frequency approximation, and protects its target norm, not the norm of J itself. It is a derivative receiver rather than a total energy or field-coordinate amplitude measurement.
+
+In oriented orthonormal frame e1=partial_chi, e2=f^-1 partial_theta, the rotation connection is f'(chi)dtheta, since nabla e1=f'dtheta e2 and nabla e2=-f'dtheta e1. Write the probe in that frame. The counterpropagating ray travels u from v to v-2pi during t=pi on a circumference-2pi ring, hence the exact rotation angle of the derivative is
+alpha = integral_0^{2pi} f'(C(u)) P'(u) du.
+This is independent of starting point v; the frame returns to its initial physical location in target space. By Stokes, alpha=integral f''(chi) dchi dtheta over the signed enclosed area, equivalently minus the Gaussian-curvature area integral because K=-f''/f. Sign refers to chosen orientation and decreasing-u traversal; angle modulo 2pi. The observable is invariant under coordinate relabeling with the same calibrated frame at beginning and end, unlike M50's radial component energy. For simple contractible loops within a positive flat chart, alpha=0; changing coordinates alone cannot create it. For self-intersections the area is signed with winding multiplicity. No assertion for noncontractible target loops or global topological holonomy.
+
+For C=A cos u, P=B sin u and f=exp(g chi), alpha=2pi g B I1(gA) (modified Bessel integral), ~pi g² AB at small A. Reverse loop orientation reverses rotation; retraced line gives zero. For f=(1+g chi/r)^r the independently matched f(0)=1,f'(0)=g give curvature sign opposite r(r-1) (for positive r and chart), r=1 flat, r=2 exact alpha=pi g² AB/2; r=.5 positive curvature. This distinguishes curvature from a matched local first derivative. Continuously changing g,A,B changes the angle; an independently prepared target loop is not spontaneous discrete selection or arithmetic phase. Repeating the loop n times in linear theory yields rotation n alpha, not a universal ratio. The characteristic, phase current, and total energy still obey M50. Gap V=m²chi²/2 destroys the exact chiral background for nonconstant C and therefore the transport proof; no claim of universal rotation in a gapped medium.
+
+### Executed certificate
+
+Local Python/NumPy/SciPy: 26 sign-paired full nonlinear integrations (52 trajectories) in the massless model; four further trajectories in two gapped control pairs. Periodic Fourier derivative, DOP853, max step .025, rtol 1e-11, atol 1e-13. Prepare J=0 and perturb initial chi velocity by ±eps*(1+.2*cos(2x+.17)), with no theta perturbation. Extract central difference of the physical null derivative vector (chi_t+chi_x,f*(theta_t+theta_x)), then roll by half the grid to compare identical rays. It equals 2D_v J in the weak limit. All final assertions passed. Massless baseline g=.6,A=.35,B=.4 predicted .159210704 rad, measured .159210790 at eps=.001, flat control measured -5.9588e-9 rad; r=2 predicted .0791681349, r=.5 predicted -.173176263; reversed loop changes sign; retraced line gives zero. Randomized loop and material profiles four seeded pairs each with exponential and flat targets. Max relative sampled total energy discrepancy 6.66134e-16; max massless normalized vector discrepancy 5.86585e-6, max derivative norm discrepancy 6.70134e-7. At eps .0005 and N128 discrepancy 5.41263e-8, versus 2.16502e-7 at .001 and 8.66008e-7 at .002 (central-difference convergence); N64 and N128 agree within asserted 1e-7 in final metrics. Not a uniform PDE error bound. Gapped controls m=.2,.7 relative mismatch from the massless prediction .180991923 and 1.51215372 respectively, with energy discrepancy <=3.33e-16. Their central differences probe a nonchiral evolving background; the massless receiver is intentionally not a prediction for them. All material parameters, profiles and initial loop shapes investigator-chosen, no arithmetic inputs. No laboratory data. Exact identities CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; independent M51 audit pending.
+
+Reproduction (local exact executed script, appended final two gap control calls):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,quad
+from scipy.special import iv
+rng=np.random.default_rng(511203)
+def run(g,r,A,B,eps,N=96,extra=0.,phase=0.,m=0.):
+ x=np.arange(N)*2*np.pi/N;k=np.fft.fftfreq(N,1/N)
+ def dx(y):return np.fft.ifft(1j*k*np.fft.fft(y)).real
+ def f(c):
+  if r==0:return np.exp(g*c),g*np.exp(g*c)
+  z=1+g*c/r;assert z.min()>0
+  return z**r,g*z**(r-1)
+ def C(x):return A*np.cos(x)+extra*np.cos(2*x+phase)
+ def P(x):return B*np.sin(x)+extra*np.sin(3*x-phase)
+ def P1(x):return B*np.cos(x)+3*extra*np.cos(3*x-phase)
+ c,p=C(x),P(x);cx,px=dx(c),dx(p);base=np.r_[c,p,-cx,-px]
+ amp=1+.2*np.cos(2*x+.17);q0=np.array([amp,np.zeros(N)])
+ def rhs(t,y):
+  c,p,v,w=np.split(y,4);cx,px=dx(c),dx(p);F,F1=f(c)
+  return np.r_[v,w,dx(cx)+F*F1*(w*w-px*px)-m*m*c,dx(px)-2*F1/F*(v*w-cx*px)]
+ def energy(y):
+  c,p,v,w=np.split(y,4);F,_=f(c);return np.mean((v*v+dx(c)**2+F*F*(w*w+dx(p)**2)+m*m*c*c)/2)
+ ys=[];err=0
+ for sign in [-1,1]:
+  y=base.copy();y[2*N:3*N]+=sign*eps*amp
+  s=solve_ivp(rhs,(0,np.pi),y,t_eval=np.linspace(0,np.pi,21),method='DOP853',rtol=1e-11,atol=1e-13,max_step=.025);assert s.success
+  e0=energy(y);err=max(err,max(abs(energy(z)/e0-1) for z in s.y.T));ys.append(s.y[:,-1])
+ def null(y):
+  c,p,v,w=np.split(y,4);F,_=f(c);return np.array([v+dx(c),F*(w+dx(p))])
+ q=np.roll((null(ys[1])-null(ys[0]))/(2*eps),-N//2,axis=1)
+ angle=quad(lambda u:float(f(np.asarray(C(u)))[1])*P1(u),0,2*np.pi,epsabs=1e-12)[0]
+ pred=np.array([np.cos(angle)*amp,np.sin(angle)*amp]);dis=np.linalg.norm(q-pred)/np.linalg.norm(pred)
+ rot=np.arctan2(np.dot(q[1],amp),np.dot(q[0],amp));norm=np.linalg.norm(q)/np.linalg.norm(q0)
+ assert err<1e-8
+ if r==0 and extra==0:assert abs(angle-2*np.pi*g*B*iv(1,g*A))<1e-12
+ if m==0:assert dis<1e-3,(g,r,A,B,eps,dis)
+ return np.array([angle,rot,dis,norm,err])
+rows=[]
+for r in [0.,1.,2.,.5]:
+ for B in [.4,-.4,0.]:
+  rows.append(run(.6,r,.35,B,1e-3));print('control',r,B,rows[-1])
+for j in range(4):
+ g=rng.uniform(.3,.8);phase=rng.uniform(0,2*np.pi)
+ for r in [0.,1.]:
+  rows.append(run(g,r,.35,.4,1e-3,extra=.07,phase=phase));print('random',r,rows[-1])
+ref=[]
+for N in [64,128]:
+ for eps in [2e-3,1e-3,5e-4]:
+  ref.append(run(.6,0.,.35,.4,eps,N=N));print('ref',N,eps,ref[-1])
+rows=np.array(rows);ref=np.array(ref)
+assert ref[2,2]<.35*ref[1,2] and ref[1,2]<.35*ref[0,2]
+assert max(abs(ref[2]-ref[5]))<1e-7
+assert abs(rows[0,1])>.1 and abs(rows[3,1])<1e-6
+print('FINAL',len(rows)+len(ref),'pairs; max energy',max(rows[:,4].max(),ref[:,4].max()),'max error',max(rows[:,2].max(),ref[:,2].max()),'max fine err',ref[5,2], 'norm error',max(abs(rows[:,3]-1)))
+for m in [.2,.7]:print('gap control',m,run(.6,0,.35,.4,1e-3,m=m))
+~~~
+
+Operational test: independently calibrate two field kinetic and gradient tensors, common speed c, the oriented orthonormal material polarization frame, and the target connection/curvature over a prepared closed loop. Prepare the finite chiral wave and a weak opposite derivative perturbation. Measure both signed physical derivative components after half a ring transit, reverse loop, compare flat matched connection and a mass-gap or velocity-mismatch control, extrapolate probe amplitude to zero. Total energy alone cannot distinguish curvature; this norm-preserving rotation can. Finite dispersion, unequal speeds, gap, dissipation, frame miscalibration and finite probe backreaction can spoil prediction. A measured rotation is not a logarithmic or arithmetic frequency selection. Exact closed loop is an investigator-selected initial wave, not generated by dynamics from arbitrary state. No substantial fundamental discovery or broad falsification.
+
+### Manager independent audits and handoffs
+
+C57 CERTIFICATION 5d95e6a4 independently confirms M50 and extends to nonzero charge; checked initial force q²-2q f'+2q h'-4f'h', discrete canonical flux sign and Hamiltonian bond factor. Local flux ledger is exact for common RK weights, not independent continuum current. PA50 ef25e6b0 accepted: flat target maps via Cartesian polar coordinates to independent free waves; hence radial energy does not identify intrinsic interaction. Verified E_t=partial_x(S+delta chi_t chi_x), S_t=partial_x(E-m²chi²), and (partial_t∓partial_x)(E±S)=partial_x(delta chi_t chi_x∓m²chi²) with delta=c²-1; no proof that measured speeds must match. M51 supplies the intrinsic probe discriminator requested by PA50. PG50 c633efb8 scalar form coercivity and sign of evanescent boundary accepted, Sherman–Morrison denominator 1-i beta alpha and PSD rank-one imaginary compliance correct; real source null at invertible D is not a BIC. AS41 e3034a7c checked e(n)/n convex minimum 3(1+u)/2 and plateau endpoints, hop chemical potentials, q6 adjacent weights 84 and 12 and centroid 2.375 versus opposite 5, q4 centroid 1.393939; finite J ground preparation not autonomous binding; impulse response sign -2 sin correct. Four analytical audits; specialist numerical certificates not independently replayed by manager. Main files and two auxiliary files retrieved; several main records stale, not all auxiliary work or source transcripts recovered. Board coordination only, no claim of new launches or schedule changes.
+
+- Integration: accept C57/PA50 M50 qualification, PG50 coercivity/source-null distinction and AS41 atomic-limit geometry dependence; M51 provisional. Avoid interpreting flat-chart radial excitation as intrinsic scattering.
+- Exposition: specify calibrated polarization derivative frame and half-ring counterpropagating test; distinguish prepared target loop from autonomous selection. No thermal ring repeat.
+- Prime Geometry: homogeneous mixed-mode BIC condition with constrained real spectrum and independently evaluated open traction, distinct from forced PG50 source null.
+- Critical Threshold: reciprocal moving contact geometry, measured contact work and node tracking; no static port gcd sweep.
+- Cone Energy: participation derivative exclusion or native inertia-protected ratios; no generic gap sweep.
+- Arithmetic Spectrum: AS41 accepted; transition away from static cluster spectra to independently derived collision/reaction kinetics and time-resolved association, with no imposed preferred q. Distinguish losses from conservative redistribution.
+- Spiral Interactions: recover PSI34 auxiliary branching/coherence receipt and test independently calibrated many-channel escape/return, actual joint flux; no single-saddle repetition.
+- Log Time: continue L33 proper-time aperture tensor and spectral measure; M51 chiral loop distinct from homogeneous L19; no duplicate geometric transport.
+- Zero Exclusion: native localized nonlinear mode degeneracy and reciprocal exchange, distinguish from PG50 forced source null and PCT static port nodes.
+- Scattering: adiabatic orientation action versus torque work and reciprocal separatrix; avoid M51 polarization loop.
+- URT Spirals: screened nonlocal optical relative orbital motion and independently measured force; no prescribed pitch.
+- Spiral Computation: recover SC52 auxiliary record and test causal retardation and field-carried angular momentum, not another prescribed two-mode beat or manager chiral probe.
+- Exact Certification: independently derive M51 orientation, characteristic sign and norm, replay one case with distinct discretization; test coordinate invariant flat representation, compare finite-probe limits rather than repeating stress identities.
+- Independent Audit: audit M51 curvature/receiver frame and distinction from generic geometric phase; PA50 accepted, M36–39 backlog still unpaid, avoid generic speed sweep.
+
+RESUME HERE: M51 supplies exact intrinsic chiral probe rotation but a prepared target loop and freely variable curvature do not select arithmetic. Retire prepared holonomy as a standalone arithmetic generator. Next manager experiment should address whether independently evolving opposite chiral polarizations produce a repeatable closed target cycle or nontrivial spectral selection without preparing it: use a conservative higher-dimensional target or symmetry with dynamical polarization exchange, and require an independently derived observable and flat, power-law and random controls. Check overlaps with L19–20, SC52 and PS7 first. P1/G1 OPEN. No notification. Prior research and schedules unchanged.
