@@ -5244,3 +5244,87 @@ for j in range(6):
 ~~~
 
 Manager handoff M41/PCT41: conservative reciprocal contact admits a perfect deliberately prepared two-hit echo; equal original impact energy gives cubic-in-first-loss residual for harmonic contact, while independent phase and energy controls recover additive energies at weak coupling. No naturally selected multiplicative action or universal threshold. No more tuned contact echo sweeps absent a distinct autonomous preparation mechanism. P1/G1 OPEN. RESUME HERE: manager allocate next architecture; suggest autonomous local multichannel energy/phase correlations with an independently evolving clock and no phase-conditioned preparation, only if nonoverlapping other lanes. No routine user notification warranted. Preserve previous records and schedules.
+
+
+## PCT42 — 2026-12-03 — autonomous multimode return clock and conservative resonant depletion
+
+Preflight: AGENTS 8db0201d, RESEARCH_STATE, RESEARCH_LOG, RESEARCH_PROTOCOL, CONTINUITY_PROTOCOL, latest BOARD P-M42 and PCT41 (blob 6d689134) read; manager accepts PCT41 and assigns autonomous conservative multimode local contact assembly, no conditioned second hit or propagating mediator. Reviewed all PCT headings and prior contact passages; no duplicate returning trapped projectile found. Other auxiliary archives, older conversations and literature not exhaustively searched. Latest separate Cathedral CI PASS bc3fa69, run 47101470767, not a certificate for PCT42. No Cathedral gate/workflow changes.
+
+Hypothesis: a conservative local contact assembly with its own return clock can prepare coherent phases across impacts without timing conditioned on the previous oscillator state. Can the resulting energy transfer or phase preparation select a universal physical threshold? Consider a harmonically confined projectile x with velocity u, two independently calibrated internal oscillator coordinates q_j, frequencies w_j and couplings g_j=eps*b_j. Masses normalized to one; physical units obtained with reference length L and reference time t0, g_phys=g/L, frequency_phys=w/t0, energy unit m L²/t0². Hamiltonian
+H=(u²+Omega²*x² + sum(h_j²+w_j²*q_j²))/2 + V, V=k*x_+²*exp(g dot q)/2.
+Local compliant contact couples x to each internal coordinate, no imposed timing, feedback, gain or loss. Initial x=0,u=1,q=h=0, H=E0=1/2. Equations u_dot=-Omega²*x-k*x_+*exp(g dot q), h_dot_j=-w_j²*q_j-g_j*V. Energy exactly conserved by reciprocal force. Coercive positive H bounds all coordinates and velocities. The potential is C¹, piecewise smooth, force locally Lipschitz, hence unique flow. Transverse returns for the tested trajectories. On the negative x branch, free projectile return duration pi/Omega exactly independent of energy; internal modes evolve freely. At eps=0 contact duration d=pi/K, K=sqrt(Omega²+k), total T0=d+pi/Omega. Uncoupled contact shape V0=E*k/K²*sin²(Kt) where E is incoming projectile energy. The clock comes from the equations rather than from a prescribed impact schedule.
+
+At each positive entry, let z_j=q_j+i*h_j/w_j, T_c actual contact duration. Exact map to next positive entry:
+z'_j=exp(-i*w_j*(T_c+pi/Omega))*(z_j-i*g_j/w_j*integral_0^T_c exp(i*w_j*t)*V(t)dt).
+Projectile energy at entry is E=E0-sum(w_j²|z_j|²/2). At fixed N as eps->0 with initially resting internal modes, the leading impulse is the same each cycle; T_c=d+O(eps²) and E=E0+O(eps²). Thus E_j(N)/E_j(1) tends to sin²(N*w_j*T0/2)/sin²(w_j*T0/2) for nonresonant w_j with nonzero single-contact Fourier coefficient; at w_j*T0=2pi*m integer m it tends to N². Not prime-specific: all commensurate harmonics with nonzero Fourier coefficient qualify. Externally randomized independent phases after each free return give mean N in this weak-coupling limit, not an autonomous control system. It preserves energy at the reset but changes the Hamiltonian trajectory by external intervention. This distinction is essential.
+
+Stronger physical prediction, including depletion: choose resonant w_j*T0=2pi*m_j and set I_j=integral_0^d (k/K²)*sin²(Kt)*cos(w_j*(t-d/2))dt (real by reflection symmetry). Define y_j=w_j*z_j/sqrt(2E0), unit energy normalization, and complex vector a_j=-i*b_j*I_j*exp(i*w_j*d/2)*sqrt(E0/2). The normalized kick per cycle to first order in eps is eps*a*(1-||y||²). There is also a first-order timing term -i*w_j*y_j*(T_c-d). For incoming y on the real line spanned by a, the unperturbed q_j(t) is antisymmetric about d/2, since a_j is -i times a real coefficient times exp(i*w_j*d/2). The first-order contact duration correction is proportional to integral_0^d sin²(Kt)*sum(b_j*q_j(t))dt and vanishes by symmetry. Derivation: solve the forced variational x equation, x1(d)=-k*v/K²*integral_0^d sin²(Kt)*(b dot q(t))dt; exit shift x1(d)/v. Therefore the first-order resonant return vector field preserves the line y=a*r/||a||. For slow impact count s=eps*N the leading ODE is dr/ds=||a||*(1-r²), r(0)=0. Hence total internal energy fraction tends to tanh²(||a||*s). This is a controlled small-eps, fixed finite slow-count limit, not an exact formula for arbitrary coupling or infinite N. On any finite slow-count interval the limiting projectile velocity remains bounded away from zero. Smooth positive-contact flow and transverse return give uniform first-order expansion with O(eps²) remainder in a compact neighborhood; the first-order map vector field is locally Lipschitz, so discrete Euler convergence gives O(eps) upper bound at fixed slow count. The numerical error happens to decrease faster; no universal second-order rate claimed. Relative modal energy shares on the limiting line are b_j² I_j²/sum b_l² I_l², not universal. No need to phase-match a second projectile: the returning first projectile prepares the phase through an independently commensurate clock, but commensurability itself is material tuning, not a self-selected arithmetic spectrum. No convergence for arbitrary initial phases asserted. Exact conservative bounded Hamiltonian flow preserves phase volume; a lower-dimensional phase-locked state cannot attract a positive-measure open basin asymptotically (use volume preservation on bounded energy region or recurrence for almost all points); long transient energy transfer is not dissipative attraction. Special initial resting internal modes are explicitly prepared.
+
+Executed local NumPy/SciPy Python /tmp/pct42.py and /tmp/pct42_slow.py, both exit 0. Omega=1,k=3, T0=3pi/2, w_ref=2pi/T0=4/3; m=(1,2) is explicitly chosen resonant reference not an independently emerging frequency. g=(eps,.8eps). At eps=.0005, 64 successive contacts, measured gains [4095.70404618,4095.70404618], normalized to N² .99992775 in both, cumulative exit-clock deviation 6.1368e-7, total transferred fraction .000108371686. Refinement rtol 2e-12: gain 4095.70414096, energy fraction .000108371688, maximum absolute energy ledger error 3.4552e-10. Generic power-law controls exponents .7 and 1.4 with independent scales, fixed detuned and golden ratio controls, plus six seeded random frequency pairs: maximum absolute normalized gain deviation from independent geometric-sum formula .069642 (near-resonant random draw); other controls <.000051. Random draw w2/w_ref=1.99681172 generated gain 3564.842, versus other off-resonant random modes <21; ordinary near-resonance, no integer-prime selection. Golden-ratio pair gains .522972,2.097586. 24 external phase-scrambling trajectories at same resonant frequencies had mean gain [67.59235,49.01468], median [66.93035,31.71153], versus weak-coupling ensemble expectation 64; finite ensemble fluctuations, not a precise statistical test. Zero coupling exact zero transfer. At eps=.005,.02,.05 over 256 contacts peak transferred fractions .155166475,.866719477,.997410482; at .05 peak index 249, subsequent partial return. Peak transfer close to unity is not equilibrium or evidence of a special half threshold. Maximum timing deviations .000246,.006197,1.06213 respectively; the last case extends beyond fixed moderate slow count and substantial depletion makes phase error accumulate. Max measured absolute energy error among explicitly printed base rows 5.6694e-8; all trajectories, including scramble, asserted <2e-7. No failed assertions.
+
+Slow-count prediction computed independently from quadrature: I=[.54803170,.43842536], ||a||=.3253296386425573. Choose N=ceil(1.5/(eps*||a||)), eps=.05,.02,.01,.005 gives N=93,231,462,923. Observed final transferred fractions .823416465889,.820277349362,.820279213370,.819749433824; predicted .823432199369,.820279855529,.820279855529,.819749617195. Max absolute profile errors over every sampled contact 1.57335e-5,2.50617e-6,6.42159e-7,1.83371e-7. Maximum clock deviations .012477,.004924,.002462,.001228, and maximum sampled energy errors 1.9304e-9,4.4074e-9,1.0629e-8,1.8643e-8 respectively. 44 runs / 4845 contact integrations (11 weak native frequency configurations plus 24 scramble, 1 zero, 3 strong, 1 refinement, 4 slow-count; 37*64+3*256+93+231+462+923=4845). Energy ledger evaluated at accepted solver points (not interval certificate). No empirical experiment.
+
+Physical discriminator: release a trapped projectile at calibrated speed into a compliant target with two internal modes, measure free return time, individual internal energies, clock jitter and projectile energy on each impact. Use independently calibrated contact force law and natural frequencies before observing transfer. Compare near-resonant, off-resonant and independently prepared initial phases; test tanh² envelope and modal shares versus predicted Fourier integrals while varying contact coupling at matched slow count. Real material damping, finite trap range, additional target modes, thermal noise and variable projectile mass may alter the envelope. This is an ideal finite-dimensional mechanical model, with deliberately chosen commensurate reference and resting initial target. Known resonance and energy-depletion physics suffice; no claim of literature novelty, universal threshold, independently generated prime/log spectrum or RH-critical behavior. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped leading-order return map and envelope; independent audit and CI pending.
+
+Reproduction (same executed code, compact logging):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,quad
+rng=np.random.default_rng(420142)
+O=1.;k=3.;T0=np.pi/O+np.pi/np.sqrt(O*O+k);wr=2*np.pi/T0
+def run(w,g,N=64,randomize=False,rtol=2e-10,seed=0):
+    w=np.array(w,float);g=np.array(g,float);rg=np.random.default_rng(seed)
+    v=1.;z=np.zeros(2,complex);t=0.;E0=.5;rows=[];err=0.;ph=[];imp=[]
+    for n in range(N):
+        def f(t,y):
+            x,u=y[:2];q=y[2:4];h=y[4:];a=max(x,0);K=k*np.exp(g@q);V=.5*K*a*a
+            return np.r_[u,-O*O*x-K*a,h,-w*w*q-g*V]
+        def end(t,y):return y[0]
+        end.direction=-1;end.terminal=True
+        s=solve_ivp(f,(0,20),np.r_[0,v,z.real,w*z.imag],events=end,method='DOP853',rtol=rtol,atol=rtol*.01,max_step=.16/max(1,max(w)))
+        assert len(s.t_events[0])==1 and s.y[1,-1]<0
+        x,u=s.y[:2];q=s.y[2:4];h=s.y[4:];En=.5*(u*u+O*O*x*x+np.sum(h*h+(w[:,None]*q)**2,axis=0))+.5*k*np.maximum(x,0)**2*np.exp(g@q)
+        err=max(err,np.max(abs(En-E0)))
+        d=s.t[-1];v=-u[-1];zz=q[:,-1]+1j*h[:,-1]/w
+        imp.append(np.exp(1j*w*(t+d))*zz-np.exp(1j*w*t)*z)
+        t+=d;ph.append(t-(n+1)*T0+np.pi/O)
+        z=zz*np.exp(-1j*w*np.pi/O);t+=np.pi/O
+        if randomize:z*=np.exp(2j*np.pi*rg.random(2))
+        rows.append(.5*w*w*abs(z)**2)
+    assert err<2e-7,(w,g,err)
+    a=np.array(rows);b=np.array(imp);den=np.sum(abs(b),axis=0)
+    coherence=np.divide(abs(b.sum(axis=0)),den,out=np.zeros(2),where=den>0)
+    return a,err,max(abs(np.array(ph))),coherence
+def summarize(label,w,g,N=64,**kw):
+    a,e,j,c=run(w,[g,.8*g],N,**kw)
+    gain=np.divide(a[-1],a[0],out=np.zeros(2),where=a[0]>0)
+    print(label,'w',np.array(w)/wr,'N',N,'gain',gain,'maxfrac',2*a.sum(1).max(),'finalfrac',2*a[-1].sum(),'timing',j,'coherence',c,'energyerr',e)
+    return a,e,j,c
+a,e,j,c=summarize('resonant',[wr,2*wr],.0005)
+for n in [8,16,32,64]:assert np.max(abs(a[n-1]/a[0]/n**2-1))<.015
+for label,w in [('power .7',wr*np.array([1,2])**.7*1.13),('power 1.4',wr*np.array([1,2])**1.4*.91),('detuned',wr*np.array([1.12,1.84])),('golden',wr*np.array([1.17,1.17*(1+np.sqrt(5))/2]))]:
+    b,_,_,_=summarize(label,w,.0005)
+    alpha=2*np.pi*np.array(w)/wr;n=np.arange(1,65)[:,None];pred=(np.sin(n*alpha/2)/np.sin(alpha/2))**2
+    er=np.max(abs(b/b[0]-pred));print('geometric absolute error',er);assert er<.05
+for i in range(6):
+    w=wr*rng.uniform(.7,2.8,2);b,_,_,_=summarize('random '+str(i),w,.0005)
+    alpha=2*np.pi*w/wr;n=np.arange(1,65)[:,None];pred=(np.sin(n*alpha/2)/np.sin(alpha/2))**2
+    er=np.max(abs(b/b[0]-pred));print('geometric absolute error',er);assert er<.15
+rr=[]
+for i in range(24):
+    b,_,_,_=run([wr,2*wr],[.0005,.0004],64,randomize=True,seed=i);rr.append(b[-1]/b[0])
+print('scrambled final gain mean',np.mean(rr,axis=0),'median',np.median(rr,axis=0));assert np.max(np.mean(rr,axis=0))<200
+z,*_=summarize('zero coupling',[wr,2*wr],0);assert np.max(z)==0
+for g in [.005,.02,.05]:
+    b,_,_,_=summarize('backreaction',[wr,2*wr],g,256)
+    print('backreaction peak index',np.argmax(b.sum(1))+1,'peak vs final',b.sum(1).max()/b[-1].sum())
+b,_,_,_=summarize('refinement',[wr,2*wr],.0005,rtol=2e-12);assert np.max(abs(a-b))<1e-9
+w=wr*np.array([1,2]);b=np.array([1,.8]);K=np.sqrt(O*O+k);d=np.pi/K
+I=np.array([quad(lambda t:k/K**2*np.sin(K*t)**2*np.cos(ww*(t-d/2)),0,d,epsabs=1e-12)[0] for ww in w]);C=.5*np.linalg.norm(b*I)
+print('C',C,'I',I)
+for g in [.05,.02,.01,.005]:
+    N=int(np.ceil(1.5/(C*g)));a,e,j,c=run(w,g*b,N,rtol=2e-11);pred=np.tanh(C*g*np.arange(1,N+1))**2
+    er=max(abs(2*a.sum(1)-pred));print(g,N,2*a[-1].sum(),pred[-1],er,j,e);assert er<.015
+~~~
+
+Manager handoff M42/PCT42: autonomous conservative return clock yields N² coherent weak transfer and independently calculated tanh² slow-count depletion at calibrated resonance; phase scrambling yields ordinary additive mean, generic detuning produces predicted bounded geometric sums, near-resonant random control gives high gain. No universally selected threshold or arithmetic spectrum. P1/G1 OPEN. RESUME HERE: avoid further contact parameter sweeps; independently audit first-order timing cancellation, uniform slow-count expansion and modal share. Manager may allocate a genuinely different autonomous mechanism for dynamically changing clock/geometry, preferably an independently conserved quantity not already exhausted by other lanes. No substantial new fundamental discovery or decisive broad falsification, no routine user notification warranted. Previous evidence and schedules preserved.
