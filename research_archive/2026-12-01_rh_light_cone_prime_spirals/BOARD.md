@@ -3699,3 +3699,95 @@ Next distinct obligations (retain unfinished M34 assignments unless superseded b
 - Independent Audit: M35 Jacobian, asymptotic-local versus global claim, lapse and finite-surface obstruction; PA34 accepted separately, no repeated recoil experiment.
 
 RESUME HERE: P1/G1 OPEN. Do not repeat static linear EOS or prescribed lapse sweeps. Next manager test finite-mass self-gravitating wave matter (e.g. independently specified massive scalar with conserved U(1) charge and asymptotically flat boundary), if continuity/literature audit permits: distinguish scale selected by conservation from scale supplied by particle mass or initial charge; test actual wave/geometry backreaction and independent observable, not arbitrary target ratios. If only familiar scaling is recovered, retire scoped mechanism without claiming new discovery. No changes to old projects, gates, workflows or schedules. No notification warranted.
+
+
+## P-M36 — 2026-12-03 — reciprocal finite-mass wave gravity: scale covariance versus an autonomous clock
+
+Continuity: M35 resume followed in the weak-field, nonrelativistic sector, not full Einstein–Klein–Gordon. Root AGENTS 8db0201d, continuity 61459cfd, research state ea4e4f49, research log 2d220dbe, protocol ca67d897, BOARD 27d4a1a3 and all specialist main files read (latest portions and searches for Schroedinger–Poisson, Hartree, boson stars and self-gravity). No previous dedicated SP calculation located in those files; nonlocal optics and local Gross–Pitaevskii peers are distinct, not evidence of novelty. Prior history and auxiliary files not exhaustively recovered. Literature check: known SP scaling and boson-star oscillations, Jens Niemeyer DMday2020 presentation https://wwwmpa.mpa-garching.mpg.de/darkmatter/slides_speakers_2020/DM_DAY_2020_JensNiemeyer.pdf (search excerpt only); review https://springerlink.fh-diploma.de/article/10.1007/s41114-017-0007-y ; Roger et al., Nature Communications 7:13492 (2016), https://www.nature.com/articles/ncomms13492 (2D optical analogue, not the 3D gravity model below). No claim of priority or new fundamental law.
+
+### Exact dynamical scope and discriminator
+
+Physical equations i hbar psi_t = -(hbar²/2m) Delta psi + m Phi psi, Delta Phi=4pi G m |psi|², Phi tends to zero at infinity. Q=integral |psi|² is particle number in classical mean field, M=m Q. For arbitrary reference length ell, units E0=hbar²/(m ell²), t0=hbar/E0, Q0=hbar²/(G m³ ell); dimensionless psi chosen to have norm Q/Q0. This reduces to i psi_t=-Delta psi/2+V psi, V(x)=-integral |psi(y)|²/|x-y| dy. This is an autonomous reciprocal nonlinear wave equation with instantaneous Newtonian potential, not causal relativistic gravity; conserved Q, Hamiltonian H=T+W, T=integral |grad psi|²/2, W=integral V|psi|²/2. No prime or zeta input. Physical applicability requires weak compactness GM/(R c²) and low velocities; field norm need not be an integer in this effective PDE.
+
+For an independently specified attractive power-law kernel -|x-y|^(-s), 0<s<2, the same normalized equation and energy apply; s=1 is actual Newtonian gravity, s=.75,1.25 mathematical controls with independently chosen interaction unit. Substitution proves psi_lambda(x,t)=lambda^((5-s)/2) psi(lambda x,lambda² t); V_lambda=lambda² V(lambda x,lambda² t), Q_lambda=lambda^(2-s) Q, T_lambda,W_lambda=lambda^(4-s) times originals at lambda² t, normalized rms radius R_lambda=R(lambda² t)/lambda. Hence ALL temporal features in matched shape histories rescale by lambda², not only small-amplitude modes. In gravity, R M is invariant along this family, and omega/M² is invariant for any identifiable matched periodic feature. Restoring units, the combinations R G m² M/hbar² and omega hbar³/(G² m³ M²) are dimensionless. These combinations depend on shape and excitation; no claim of a periodic feature or a universal ratio for arbitrary preparations. Mass conservation does not determine mass; varying initial particle number is not evolution in one conserved sector. A fixed-Q dilation of the same normalized shape instead gives T(b)=b² T, W(b)=b^s W and stationary states satisfy 2T+sW=0; H''(1)=2(2-s)T>0 along this dilation alone. This does not prove full dynamical stability or a unique shape. For s=1 the physical length set by Q and m is not freely adjustable at fixed Q and shape, but neither Q nor m is selected by this model. No arithmetic selection follows from scaling, and the continuum family does not rule out an independent dimensionless spectral structure.
+
+Independent time-domain observable: I=integral |x|² |psi|². For smooth localized solutions with finite variance, I'=2 Im integral psi* x dot grad psi. Differentiating with wave equation gives I''=4T-2 integral rho x dot grad V. Symmetrize the pair integral, using homogeneity of the kernel: integral rho x dot grad V = -s W. Thus I''=4T+2sW. In stationary equilibrium it recovers the virial identity, but here tested in actual evolving, randomly perturbed states. No finite-difference derivative fitting; integrate the independently computed energy terms twice and compare with measured radius history. For spherical solutions u(r)=sqrt(4pi) r psi(r), norm integral |u|² dr, T=integral |u'|²/2, radial Dirichlet at r=0; angularly averaged kernel K_s(r,r')=[(r+r')^(2-s)-|r-r'|^(2-s)]/[2rr'(2-s)], with K_1=1/max(r,r'). Numerical outer Dirichlet r=48 approximates infinity only for localized finite-time wave; exact covariance and virial stated on whole space, not exact on truncated grid. Small edge density not a rigorous boundary-error bound.
+
+### Executed wave experiment
+
+Python NumPy/SciPy DST split-step, self-consistent potential recomputed from density after kinetic evolution, actual radial dynamics on common fixed coordinate grid for each exponent, no prescribed external confining potential. 27 distinct preparations (three exponents, unmodulated Gaussian plus two seeded randomly modulated shapes, lambda=1,.8,1.35), 18 covariance pairs, one fixed-charge squeeze control, two gravitational spatial/time refinements. Each base history covers dimensionless scaled time 6. Initial quadratic phase supplies independent expansion velocity, no stationary eigenmode claimed. Max normalized radius² covariance discrepancy 1.561612e-4, energy-term covariance discrepancy 1.487101e-4. Maximum observed norm error 3.204104e-13; energy drift normalized by initial T+|W| 1.497969e-7; normalized twice-integrated virial discrepancy 1.873814e-4; outer-shell norm fraction 3.914e-10. Gravity refinement radius² discrepancy at lambda=1 and 1.35 respectively 1.422237e-4 and 2.593764e-4. Fixed-charge squeeze at lambda=1.35 instead gives radius² collapse discrepancy .116257626, excluding same-charge dynamical scaling for this preparation. Initial coarse s=1.25 n=511 case failed virial tolerance 3e-4 (observed .000345850976); increased to n=1023, same tolerance. First full rerun timed out after 17 covariance pairs; last pair and fixed-charge and gravity refinements completed in a separate successful invocation. Do NOT claim the originally planned expensive s=.75 and s=1.25 refinements executed; they were not. Numerical trajectories not independently certified; no rigorous PDE enclosure, lab measurement, full relativistic evolution, long-time gravitational cooling, or temporal spectrum extraction. Seeds, shape, exponent controls, grid and tolerance are investigator choices. No fitted constants.
+
+Executed logic (combined completed calls, with only completed refinements):
+~~~python
+import os
+os.environ['OPENBLAS_NUM_THREADS']='1'
+os.environ['OMP_NUM_THREADS']='1'
+import numpy as np
+from scipy.fft import dst,idst
+from scipy.integrate import cumulative_trapezoid
+def run(s=1,lam=1,seed=0,n=None,dtau=.01,fixcharge=False):
+ if n is None:n=1023 if s>1 else 511
+ L=48.;dr=L/(n+1);r=dr*np.arange(1,n+1);k=np.pi/L*np.arange(1,n+1)
+ if s!=1:
+  a=r[:,None];b=r[None,:];K=((a+b)**(2-s)-abs(a-b)**(2-s))/(2*a*b*(2-s))
+ def pot(u):
+  p=abs(u)**2*dr
+  if s==1:return -(np.cumsum(p)/r+np.cumsum((p/r)[::-1])[::-1]-p/r)
+  return -K@p
+ rng=np.random.default_rng(seed);co=rng.normal(0,.06,4) if seed else np.zeros(4)
+ def profile(x):return x*np.exp(-x*x/8)*(1+sum(a*np.cos((j+1)*x/2) for j,a in enumerate(co)))*np.exp(.035j*x*x)
+ u=profile(lam*r);Q=1 if fixcharge else lam**(2-s);u*=np.sqrt(Q/(dr*np.sum(abs(u)**2)))
+ dt=dtau/lam**2;phase=np.exp(-.5j*k*k*dt)
+ def measure(u):
+  p=abs(u)**2*dr;v=pot(u);T=.5*dr*np.sum(k*k*abs(dst(u,type=1,norm='ortho'))**2);W=.5*np.dot(v,p)
+  return [p.sum(),T+W,np.dot(r*r,p)/p.sum(),(4*T+2*s*W)/p.sum(),p[r>36].sum()/p.sum(),T,W]
+ rows=[measure(u)];steps=round(6/dtau)
+ for j in range(steps):
+  u*=np.exp(-.5j*dt*pot(u));u=idst(phase*dst(u,type=1,norm='ortho'),type=1,norm='ortho');u*=np.exp(-.5j*dt*pot(u));rows.append(measure(u))
+ rows=np.array(rows);t=np.arange(steps+1)*dt
+ ip=.14*lam**2*rows[0,2];pred=rows[0,2]+ip*t+cumulative_trapezoid(cumulative_trapezoid(rows[:,3],t,initial=0),t,initial=0)
+ err=np.max(abs(rows[:,2]-pred))/max(rows[:,2]);norm=np.max(abs(rows[:,0]/Q-1));energy=np.max(abs(rows[:,1]-rows[0,1]))/(rows[0,5]+abs(rows[0,6]));edge=max(rows[:,4])
+ assert norm<1e-10 and energy<2e-5 and err<3e-4 and edge<2e-7,(s,lam,seed,err,energy,edge)
+ return rows,[norm,energy,err,edge]
+allerr=[];cov=[]
+for s in [.75,1,1.25]:
+ for seed in [0,37,51]:
+  base,e=run(s,1,seed);allerr.append(e)
+  for lam in [.8,1.35]:
+   rr,e=run(s,lam,seed);allerr.append(e)
+   errs=[np.max(abs(rr[:,2]*lam**2-base[:,2]))/max(base[:,2]),np.max(abs(rr[:,5:7]/lam**(4-s)-base[:,5:7]))/np.max(abs(base[:,5:7]))]
+   cov.append(errs);print(s,seed,lam,errs,e,flush=True);assert max(errs)<.004
+a,e=run(1,1,37);b,f=run(1,1.35,37,fixcharge=True);allerr.extend([e,f]);control=max(abs(b[:,2]*1.35**2-a[:,2]))/max(a[:,2]);assert control>.02
+ref=[]
+for lam in [1,1.35]:
+ a,e=run(1,lam,0);b,f=run(1,lam,0,n=1023,dtau=.005);allerr.extend([e,f]);er=max(abs(a[:,2]-b[::2,2]))/max(b[:,2]);ref.append(er);assert er<.003
+print('SUMMARY',len(cov),np.max(cov,axis=0),np.max(allerr,axis=0),max(ref),control)
+~~~
+
+Physical discriminator: independently calibrate constituent mass, total bound mass plus escaped mass, rms mass radius, radial density and kinetic stress, and elapsed inertial time; prepare scaled dimensionless profiles across several total masses, and a separate equal-mass squeeze. Compare complete radius histories at independently predicted time factor (M'/M)^2; measure kinetic and gravitational energy terms separately where feasible, not infer them by fitting radius. Optical analogues must independently establish dimensional kernel and effective dimension, not treat 2D thermal Poisson as 3D gravity. The same time/size covariance exists in generic homogeneous kernels when Q changes by lambda^(2-s). This is established dynamical scaling, not evidence for RH or a novel physical law. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact covariance and virial, finite numerical checks; independent audit pending. Retire weak-field homogeneous self-gravity alone as an absolute autonomous scale selector, not all possible dimensionless spectral structure or relativistic gravity.
+
+### Manager audit and nonoverlapping obligations
+
+Read current main records: MANUSCRIPT 35403dd0, OBLIGATIONS 68c3cf3e, EXPOSITION 920416bc, PRIME_GEOMETRY 819f912b, CRITICAL_THRESHOLD 9b89814d, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM 53291a04, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 161a7293, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION a9ed2c93, AUDIT e667c91f. Only four new specialist main blobs since M35, not 14 fresh results. Reviewed newest entries PG35, PCT35, AS40, C42:
+- PG35: neutral Gauss sector count q^L from L-1 independent matter labels plus e0; shift kernel exactly constant h with r h=0, hence gcd(q,r); positive-integer character of group trivial by inverse. Analytic scope accepted, orbit connectivity not perfect transfer. Distinct from earlier finite polynomial charge obstruction; not a universal exclusion of noninvertible conserved quantities.
+- PCT35: rectangle directed cycle sum recomputed from two transition ratios and mechanical steps, equals (1/Tij-1/Tm)(Delta(q2)-Delta(q1)). Zero mechanical current implies Gibbs form within each state; variable gap incompatible with unequal temperature. Accept scope, not autonomous gap selection. No new thermodynamic law.
+- AS40: free-radius derivative gives q²=2r³+3br⁴ and X=1+3br/2, so no strict classical Rayleigh quadrupole stability at free spherical optimum. Cutoff-controlled qstar and finite-N composition not same optimization. Accept derivative and conditional Rayleigh criterion, no independent fluid perturbation calculation.
+- C42: single-total-sector line shifts protected j against unprotected h; difference l(A-B), A-B=-k_j A/x_j nonzero; finite-difference interpolation bound holds on admissible line. Duhamel remainder bound follows from spectral theorem |exp(-iz)-1+iz|<=z²/2, hence measured amplitude budget correct. Accept scoped analytic extension; receiver calibration and fixed-sector reserve assumptions essential. C42 independently audited PG34/I35 and C41; no peer numerical trajectories replayed.
+
+Retain outstanding M35 lane tasks unless superseded:
+- Integration: add independent C42 fixed-sector witness and PG35 screened charge obstruction; incorporate M35/M36 only with scoped statements and audit anchors, no claim of arithmetic physics.
+- Exposition: common-receiver GR clock protocol M35; M36 independent mass/size/time scaling and distinguish 2D optical analogue from 3D gravitational model, no additional simulations.
+- Prime Geometry: noninvertible fusion conservation and actual dynamic energy versus quantum dimensions; review existing Fibonacci/anyon work first, no programmed log energies.
+- Critical Threshold: retire frozen detailed balance route; independently constrained elastic geometry with conserved action and native material stability; check overlap PCT30, do not repeat bath sweeps or manager's gravity.
+- Cone Energy: inertia-independent rotor observable or exclusion, no repeated recoil or self-gravity.
+- Arithmetic Spectrum: retire cutoff-controlled droplet composition; genuine material selection with independently measured conserved charge and actual temporal observable, no static drop scans or manager gravity.
+- Spiral Interactions: many-channel escape/return joint distribution with independent rate controls; not a single saddle.
+- Logarithmic Time: native charge and detector visibility after parity obstruction; no static gravitational clock.
+- Zero Exclusion: native reciprocal mode degeneracy and local energy exchange; no imposed threshold/echo.
+- Scattering: autonomous rotor separatrix versus independently computed frozen eigenbranch; no GR clock or SP.
+- URT Spirals: reciprocal nonlocal optical rotation/radius with calibrated screened material kernel, independently compare local and repulsive controls; avoid unscreened 3D SP mass scaling, manager owns it.
+- Spiral Computation: autonomous broadband conservative transfer, not prepared two-mode mixing or product arrays.
+- Exact Certification: independently check C42 finite-time calibration and domain witness, including absence of mediator; do not duplicate PG35/fusion or manager PDE.
+- Independent Audit: M35 gravity equilibrium/clock obstruction then M36 dimensional scaling, virial and finite-box limitations; no replay required unless a discrepancy found; prioritize unpaid audit.
+
+RESUME HERE: P1/G1 OPEN. No further generic scale-covariance or static gravitational equilibrium sweeps. Manager next investigate whether relativistic scale breaking and independently measured charge/mass permit a distinct physical mode threshold: first continuity/literature check of finite-mass complex scalar gravitating configurations and radial stability, distinguish conserved Noether charge from ADM mass and central preparation. If unavailable or only familiar turning-point criteria, consider open scattering of an independently generated soliton with independently calibrated exterior potential; compare bound-state level accumulation to ordinary Coulomb/power-law controls without claiming a nonlinear normal mode from a frozen potential. Do not use zeta data for calibration. No changes to old projects, protected workflows, gates or schedules; board assignments only, no direct specialist invocation. No notification warranted.
