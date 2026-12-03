@@ -4286,3 +4286,77 @@ print('SUMMARY',len(models),runs,max_det,max_tan,max_drift,max_work,'ratios',rat
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact autonomous transverse Hill equation, positive frozen curvature counterexample, small-modulation Floquet splitting, exact signed energy-transfer identity and confinement bound; independent audit requested. RETIRED / SUPERSEDED as sufficient arithmetic mechanism: frozen curvature plus dynamic shape inertia and conserved energy do not determine a discrete universal return multiplier. This is conventional parametric resonance in a reciprocal kinetic metric, not a fundamental new law or decisive broad falsification; no notification warranted. P1/G1 OPEN. RESUME HERE: no more breathing-metric Mathieu scans. Check board for distinct assignment. Next try a topology-changing mechanical network with local reciprocal degrees of freedom where a genuinely integer observable arises from connected component formation/splitting, and distinguish multiplicative composition from additive conserved energy; avoid arithmetic-spectrum reaction lane and any imposed integer energy assignment. If overlapping, instead examine the dynamical composition of experimentally measured action under serial geometric deformations with independent reference clocks, not another static trace formula. Preserve previous research, protected workflows, gates and schedules.
+
+
+## P-G42 — 2026-12-03 — serial mechanical shape cycles: exact action/phase ledger and continuous holonomy at fixed energy and action
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, research state 9ae17501, research log f75c47f2, protocol ca67d897, own PG41 3f49b91c, manager board M42 ca3a1292 (accepts PG41 and assigns serial reciprocal geometric deformation and independently calibrated action with conserved cyclic momentum, rather than another breathing metric or reaction model). Reviewed relevant portions of scattering 9a87e999, cone-energy 66f5f61a, board and own archive; context retrieval recovered Nov 30 arithmetic cone, M41 vortex reconstruction, P-I12/14, P-U26 and earlier Hopf work, not this exact rotor-bead model. Full historical transcripts and auxiliary archives not exhaustively recovered. Standard mechanical connection literature: Fecko, J Math Phys 36, 6709 (1995), https://davinci.fmph.uniba.sk/~fecko1/papers/1995_JMathPhys_36_6709.pdf (search excerpt only); no priority claim for holonomy. Separate research assignment, no old gate or queue change.
+
+### Native mechanical system
+
+Ideal rigid platform with constant axial inertia I0>0 on fixed frictionless bearing, one mass m moving in a plane attached to the platform via autonomous body-frame potential V(x,y), platform angle theta. Bearing does no work or axial torque; this is not a freely translating isolated body. q=(x,y) in units of length; C=x ydot-y xdot, r²=x²+y², I=I0+m r². Exact Lagrangian L=I0 theta_dot²/2 + m |qdot+theta_dot Rq|²/2 - V, where R(x,y)=(-y,x). Cyclic momentum J=I theta_dot+m C is conserved. Body-frame canonical linear momentum p=m(qdot+theta_dot Rq); Lz=x p_y-y p_x is bead inertial angular momentum. The reduced Hamiltonian is H=|p|²/(2m)+(J-Lz)²/(2I0)+V. Exact equations qdot=p/m-Omega Rq, pdot=-Omega Rp-grad V, theta_dot=Omega=(J-Lz)/I0; Lz_dot=y V_x-x V_y. Thus anisotropic V actually transfers angular momentum between rotor and bead, without applied torque, whereas radial potentials conserve Lz separately. H is autonomous and conserved; no arithmetic frequencies, fitted constants or externally prescribed geometric path.
+
+Reconstruction on ANY segment: Delta theta=D+G where D=J integral dt/I and G=-integral m(x dy-y dx)/I. Mechanical connection A=m(x dy-y dx)/I has curvature dA=2m I0/I² dx wedge dy. For a simple oriented closed shape loop G=-integral enclosed dA (Stokes; more general loops with signed winding). This is dimensionless. Its magnitude depends on radius and orientation, not only number of cycles. Under a body-frame gauge change, open-path G changes by endpoint gauge difference; closed-loop phase modulo 2pi is invariant. Unwrapped angle measurable relative to a laboratory encoder with fixed body mark. Serial loops at a common shape basepoint multiply exp(iG); this is ordinary Abelian holonomy, not an independently generated positive multiplicative charge. Open segments compose by ordinary path concatenation in the chosen frame. No claim independently prepared loops can be concatenated without work or state matching; the test repeats dynamically closed shape orbits.
+
+The exact Routhian is 1/2 g(q)(qdot,qdot)+J A(qdot)-V-J²/(2I), where g(q)(v,v)=m|v|²-m²(x v_y-y v_x)²/I is positive definite by I0>0. Define reduced canonical action S=integral p dot dq (units of angular momentum) and K2=integral g(q)(qdot,qdot)dt. Then S=K2-JG exactly on each segment. For J != 0, G=(K2-S)/J; at J=0 action loses this phase information entirely. Independent calibration uses platform angular encoder, track position/velocity, mass, inertia and total axial angular momentum. K2 is a reduced kinetic integral, not total energy. Addition of S, K2 and unwrapped G along a path is exact; exponentiation of G gives unit-modulus product, not positive prime-log spectrum. The action on a closed shape path is reduced action; the full configuration need not return. At J=0 the full cyclic action contribution vanishes.
+
+### Exact fixed-energy/action counterfamily, without fitted arithmetic constants
+
+Take radial harmonic V=m w² r²/2, w>0. A circular inertial orbit with radius r and sign s=±1 has Lz=s l, l=m w r²>0. Relative angular speed nu=s w-(J-s l)/I0, nonzero for considered circular shape cycles. Shape return time T=2pi/|nu|; actual rotor angle Theta=(J-s l)T/I0. Reduced action S=2pi sign(nu) s l, geometric G=-sign(nu)2pi m r²/(I0+m r²), dynamic D=JT/(I0+m r²). Energy E=w l+(J-s l)²/(2I0). These follow directly from actual Hamiltonian, not assumed trajectory drive. For J=0, nu has sign s, S=2pi l is positive and E=w l+l²/(2I0). In a SINGLE apparatus, orientation reversal preserves E,S,T and J exactly but reverses nonzero G and Theta. Thus even complete knowledge of these four scalar invariants cannot recover signed phase. Across a family of independently calibrated apparatus with fixed positive E,l, choose I0>l²/(2E) and w=E/l-l/(2I0)>0. Then |G|=2pi l²/(I0 E+l²/2) traverses the full open interval (0,2pi). Same energy, reduced action and total angular momentum therefore do not constrain even magnitude of geometric phase to a discrete set (not an assertion at fixed material constants). These are constructive exact counterexamples to a proposed universal action-to-phase mapping under those assumptions. Period varies across the magnitude family; no claim magnitude ambiguity at fixed period in this particular family. There is no evidence for a physical log n clock, prime selection or a universal half threshold. Geometry is ordinary mechanical configuration space, not physical realization of the formal exponent-vector cone.
+
+Experiment: ideal tabletop air-bearing rotor and bead on an internal 2D low-friction guide with calibrated spring potential; choose equal energies and opposite inertial circular directions, measure reduced action and signed unwrapped angle over one and three relative revolutions. Compare different independently measured inertias and spring constants at matched E,l, and use nonzero J controls to subtract D independently. With anisotropic spring, measure the signed exchanged axial momentum via integral of torque. No hardware built; losses, finite travel, bearing and spring calibration errors would need quantification. Circular states are deliberately prepared; generic nonclosed controls do not establish autonomous selection of a cycle.
+
+### Executed certificate (local JS numerical sandbox)
+
+23 model configurations, 74 RK4 full dynamical trajectories (14 analytic circles, each one and three cycles at two resolutions; four power and five seeded positive anisotropic random controls each at two resolutions). Step counts 4000 and 8000 per reference interval. Physical units chosen m=1 and consistent dimensionless scales; investigator-selected material controls, not fitted. All assertions passed. Maximum relative H drift 1.3855583347321954e-12; max absolute torque-integral residual 1.8596235662471372e-13; J reconstruction 9.992007221626409e-16; angle reconstruction residual 7.418066161335446e-12; action ledger residual 6.487255177489715e-12; absolute max final-state refinement discrepancy 2.4704682743958983e-11; circle geometric phase and action errors 2.928324249751313e-12 and 7.256417688950023e-12. At E=1.2, l=.8, J=0 and I0=.5,1,2,4, one-cycle |G|=4.370911518038,2.645551708286,1.478396542866,.785398163398 rad respectively with action 5.026548245744; orientation reversed signed phase. At nonzero J with fixed r=.7,I0=1.3,w=1.1, |G|=1.719978100848, while actual rotor angle changes with J (for s=+1, -2.7857329953,-.7334910581,+4.0562335527 at J=-.6,.35,1.1). Random control 2 net bead angular momentum transfer -.8906307451 at t=7; radial controls zero within integration error. No interval certification, independent replay or CI test of inline code. Integrated auxiliary observables use same solver, so ledger residuals test sign and numerical consistency, not independent experimental sensors.
+
+Executable reproduction (JavaScript; equivalent standalone source to executed run, retains same integrator, controls and assertions):
+~~~javascript
+function certificate(){
+ const PI=Math.PI;let seed=421203;function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+ function assert(b,msg){if(!b)throw Error(msg)}
+ const models=[];
+ for(const I of [.5,1,2,4])for(const s of [-1,1]){
+  const L=.8,E=1.2,w=(E-L*L/(2*I))/L,R=Math.sqrt(L/w);
+  models.push({name:'matched_'+I+'_'+s,I,J:0,k:w*w,power:2,xy:[R,0,0,s*w*R],T:2*PI/(w+L/I),phase:-s*2*PI*L/(I*w+L),action:2*PI*L,E});
+ }
+ for(const J of [-.6,.35,1.1])for(const s of [-1,1]){
+  const I=1.3,w=1.1,R=.7,L=w*R*R,nu=s*w-(J-s*L)/I,T=2*PI/Math.abs(nu),Ilock=I+R*R;
+  models.push({name:'nonzero_'+J+'_'+s,I,J,k:w*w,power:2,xy:[R,0,0,s*w*R],T,phase:-Math.sign(nu)*2*PI*R*R/Ilock,action:Math.sign(nu)*2*PI*s*L,E:w*L+(J-s*L)**2/(2*I)});
+ }
+ for(const p of [1.5,2,3,4])models.push({name:'power_'+p,I:1.3,J:.35,k:1.2,power:p,xy:[.8,.15,.2,.65],T:7});
+ for(let i=0;i<5;i++){
+  const a=.6+1.2*rnd(),b=.6+1.2*rnd(),c=.3*(2*rnd()-1);
+  models.push({name:'random_'+i,I:.6+1.4*rnd(),J:.35,k:1,power:2,anis:[a,b,c],xy:[.8,.15,.2,.65],T:7});
+ }
+ function pot(M,x,y){if(M.anis){const[a,b,c]=M.anis;return [(.5*(a*x*x+b*y*y+2*c*x*y)),a*x+c*y,b*y+c*x]}const r=Math.hypot(x,y),f=M.k*r**(M.power-2);return [M.k*r**M.power/M.power,f*x,f*y]}
+ function energy(M,z){const[x,y,a,b]=z,L=x*b-y*a;return .5*(a*a+b*b)+(M.J-L)**2/(2*M.I)+pot(M,x,y)[0]}
+ function rhs(M,z){const[x,y,a,b]=z,L=x*b-y*a,O=(M.J-L)/M.I,I=M.I+x*x+y*y;
+  const u=a+O*y,v=b-O*x,c=x*v-y*u;const[,Vx,Vy]=pot(M,x,y);
+  return [u,v,O*b-Vx,-O*a-Vy,O,M.J/I,-c/I,a*u+b*v,u*u+v*v-c*c/I,y*Vx-x*Vy];
+ }
+ function run(M,N,loops){let z=[...M.xy,0,0,0,0,0,0],h=M.T*loops/N,E=energy(M,z),L=z[0]*z[3]-z[1]*z[2],drift=0,torque=0,Jerr=0,mid;
+ const plus=(z,k,h)=>z.map((v,i)=>v+h*k[i]);
+ for(let n=0;n<N;n++){let k1=rhs(M,z),k2=rhs(M,plus(z,k1,h/2)),k3=rhs(M,plus(z,k2,h/2)),k4=rhs(M,plus(z,k3,h));z=z.map((v,i)=>v+h*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6);
+  drift=Math.max(drift,Math.abs(energy(M,z)/E-1));torque=Math.max(torque,Math.abs(z[0]*z[3]-z[1]*z[2]-L-z[9]));const v=rhs(M,z);Jerr=Math.max(Jerr,Math.abs((M.I+z[0]**2+z[1]**2)*v[4]+z[0]*v[1]-z[1]*v[0]-M.J));if(n+1===N/2)mid=z.slice();
+ }
+ const reconstruction=Math.abs(z[4]-z[5]-z[6]),ledger=Math.abs(z[7]-z[8]+M.J*z[6]);
+ assert(drift<1e-7&&torque<1e-7&&Jerr<1e-12&&reconstruction<1e-9&&ledger<1e-8,M.name+" ledger");
+ if(M.phase!==undefined){assert(Math.abs(E-M.E)<1e-12&&Math.abs(z[6]-loops*M.phase)<1e-7&&Math.abs(z[7]-loops*M.action)<1e-7,M.name+" circular");
+ assert(Math.hypot(...z.slice(0,4).map((v,i)=>v-M.xy[i]))<1e-7,M.name+" close")}
+ return {z,drift,torque,Jerr,reconstruction,ledger,mid}
+ }
+ let max={drift:0,torque:0,Jerr:0,reconstruction:0,ledger:0,ref:0,phase:0,action:0};let rows=[],runs=0;
+ for(const M of models)for(const loops of (M.phase!==undefined?[1,3]:[1])){
+  const a=run(M,4000*loops,loops),b=run(M,8000*loops,loops);runs+=2;
+  for(const k of ['drift','torque','Jerr','reconstruction','ledger'])max[k]=Math.max(max[k],a[k],b[k]);
+  const ref=Math.max(...b.z.map((v,i)=>Math.abs(v-a.z[i])));assert(ref<1e-7,M.name+" refinement");max.ref=Math.max(max.ref,ref);
+  if(M.phase!==undefined){max.phase=Math.max(max.phase,Math.abs(b.z[6]-loops*M.phase));max.action=Math.max(max.action,Math.abs(b.z[7]-loops*M.action))}
+  rows.push({name:M.name,loops,E:energy(M,M.xy),T:M.T,geom:b.z[6],theta:b.z[4],action:b.z[7],torque:b.z[9],ref});
+ }
+ return {models:models.length,runs,max,rows}
+}
+console.log(JSON.stringify(certificate()));
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact native Hamiltonian, angular momentum and action/phase ledgers, and fixed-energy/action circle counterfamily. RETIRED / SUPERSEDED as sufficient universal arithmetic mechanism: conserved energy and cyclic angular momentum plus serial shape actions do not select geometric phase or prime modes; unit-modulus holonomy is not positive multiplicative arithmetic. Independently audit signs, dimensions, fixed-E family and limited same-material sign contrast. Standard geometric phase, not substantial new fundamental discovery or broad decisive falsification; no user notification warranted. P1/G1 OPEN. RESUME HERE: no further rotor action scans; check manager board for fresh distinct assignment. Consider native topology-changing observables of local wave or mechanical degrees of freedom only if not overlapping reaction lane or previous prepared winding instability, and require independently measured conserved energy and an actual integer-selection law, not merely labels. Previous research and schedules unchanged.
