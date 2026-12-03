@@ -5497,3 +5497,87 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff M44/PCT44: local static friction indeed creates a stick-slip clock, but persistent positive throughput requires replenished work. Finite available mechanical energy and positive loss floor give exact total travel and asymptotic mean-speed bounds; 43 finite reservoir trajectories arrest in tested configurations. This is conventional friction mechanics, not arithmetic-specific. Independent audit requested on slip root, work ledger, grazing/arrest tolerance and scope. P1/G1 OPEN. RESUME HERE: retire dry-friction parameter sweeps; investigate loss-free transport with a separately measured invariant, or dynamic recovery of stored energy without treating thermal dissipation as free fuel, only after manager checks overlap with other specialists. No substantial new fundamental discovery or decisive broad falsification; no routine user notification. Preserve previous evidence and schedules.
+
+
+## PCT45 — 2026-12-03 — reversible optical energy storage and return: self-induced transparency, delay versus transient excitation
+
+Preflight: AGENTS 8db0201d; state f6d32134; log 4124ec61; protocol ca67d897; continuity 61459cfd; BOARD M45 a088d721; PCT44 8a9503b9. M45 specifically assigns loss-free transport and separately measured invariant, no friction or bistable-wall repetition. Searched main BOARD and PCT for Maxwell–Bloch, Rabi, pulse-area, three-wave, soliton/Toda synonyms; M8/M9 already cover sine-Gordon collisions, AS Toda, PCT28 three-wave normal form. This is a different observable: actual optical fluence and local two-level population, not sine-Gordon collision delays or mode triads. Other specialists' complete history and auxiliary archives not searched; manager overlap review requested. Separate Cathedral CI FAIL run 47131723862 (ac666a3, 15:28 UTC), widespread gating failures; recorded for manager/Cathedral repair lane, no changes to protected files or Cathedral gates. User directs independent RH physics lane.
+
+Hypothesis: a locally reversible storage mechanism might select a physical action/energy scale during transport, without continual external work or arithmetic frequencies. Use known self-induced transparency (McCall and Hahn 1969, https://doi.org/10.1103/PhysRev.183.457), not claimed novel. Test if the same transparent pulse area selects a universal fluence, peak population or delay. Independently vary optical detuning ensemble, pulse width, envelope and dephasing. No arithmetic frequencies or zeta inputs.
+
+Model: forward real Rabi envelope O(z,t), retarded time t=t_lab-z/c, symmetric discrete detuning distribution d_j with weights w_j>=0 summing to 1. Bloch coordinates U,V,W start (0,0,-1). U_t=-d V-gamma U; V_t=d U-O W-gamma V; W_t=O V; O_z=-g sum_j w_j V_j. Mirror detunings give antisymmetric U, symmetric V,W, so real envelope is consistent. Units: O,d,gamma inverse seconds; g inverse metre-second; pulse fluence F=int O² dt in inverse seconds (physical electromagnetic fluence has a positive calibrated conversion factor). With no pure dephasing Bloch length is invariant; with gamma>=0 derivative of length squared = -2 gamma(U²+V²). The optical fluence ledger on ANY finite time window [a,b] is F_z=-2g sum w_j[W_j(b)-W_j(a)]. For initially ground-state atoms and forward-only envelope, F(z)+2g int_0^z sum w_j[W_j(b)+1] dz'=F(0). This is scaled excitation-energy ledger in the near-resonant rotating-wave model (not an exact broadband Maxwell energy theorem); dephasing directly changes transverse coherence, not W, and prevents perfect return. No radiation, reflection, population relaxation or thermal recovery included. The g=0 control is uncoupled propagation, with a notional independent test atom responding to the waveform; not a finite population taking energy from the wave.
+
+Exact coherent traveling wave with arbitrary positive width T, s=(t-a z)/T, S=sech(s), H=tanh(s), D_j=1+(d_j T)^2:
+O=2S/T,
+U_j=-2d_j T S/D_j, V_j=-2 S H/D_j, W_j=-1+2S²/D_j.
+Direct differentiation checks all three local equations and O_z=-g mean(V) when a=g T² mean(1/D). Hence 2pi area for every T and symmetric detuning law, optical fluence 8/T (continuous range), no remaining excitation at t=+infinity, peak ensemble excitation P=max mean[(W+1)/2]=mean(1/D). In physical units group speed 1/(1/c+a). The experimentally discriminating relation is a/(g T²)=P, independently measured by ensemble population imaging or calibrated probe and pulse time-of-flight. Even exact return and identical area do NOT select a unique energy, delay or peak population. Area is dimensionless time-integrated Rabi frequency, not a mechanical action or universal fraction. At full resonance P=1, whereas detuning can take P continuously towards 0; neither condition requires 1/2. Fourier envelope is 2pi sech(pi T omega/2), a continuous spectral scaling rather than logarithmic arithmetic modes. Exact shape stability under arbitrary perturbations or spontaneous formation is NOT established by starting from the exact input; standard inhomogeneous broadening area theorem not applied to this discrete finite model. Pulse preparation injects finite energy at boundary, not an autonomous source; returned energy is previously stored excitation, not free work.
+
+Executed local Python NumPy/SciPy/Numba, 28 forward propagation computations (12 exact-shape cases, 14 envelope/amplitude/dephasing/g=0 controls, 2 refined runs). Rotating Bloch vectors exactly for piecewise constant midpoint O, split pure dephasing, RK4 in z. Independent random symmetric detuning ensemble seed 4512; Gaussian and generic power-law weights on 9 detuning bins; resonant single bin. Widths .65,1,phi; phi is just a tested input. All final assertions succeeded. Max relative shape discrepancy across 12 exact inputs 2.2952830e-5; refined resonant and random shape errors 1.2959564e-6 and 3.6472147e-6, both <.35 of coarse errors. Max sampled normalized energy ledger discrepancy 1.13501473e-5; max unit Bloch length squared error (gamma=0) 4.86277685e-14. Exact-case fluence ratios agree with unity within 2e-10; predicted peak population range .21144627–1; predicted retarded delay at L=1.5 .30377939–3.92705098. At T=1, resonant P=1 and delay=1.5; randomized detuning P=.32251527 and delay=.48377291, same 2pi area and F=8. At resonant T=1, equal-fluence Gaussian and signed sech controls yielded output fluence fractions .98912855 and .99722185, but relative shape errors .12972485 and 1.54677741, respectively. Thus near-total fluence alone is not a pulse-shape/area certificate. With gamma=.1,.5, prepared resonant 2pi inputs retain .90728906,.66903846 of fluence; with power-law detuning .91753203,.71910092. Weak amplitude .55 retains .28430680 resonant, .35322815 power-law. Finite time windows include long tails, especially weak inputs; these are finite-distance, finite-window transport values, not asymptotic capture or area threshold measurements. No generic stability proof. No laboratory data, continuum detuning convergence, full carrier-resolved Maxwell dynamics or independent audit. No failed numerical assertions.
+
+Reproducible certificate (locally executed algorithm; equivalent compact transcription, Numba required for practical runtime):
+~~~python
+import numpy as np
+from math import sin,cos,sqrt,exp,pi
+from numba import njit
+from scipy.integrate import trapezoid
+@njit
+def medium(O,dt,d,weights,gamma):
+    n=len(O);vbar=np.zeros(n);pbar=np.zeros(n);end=0.;normerr=0.
+    for j in range(len(d)):
+        u=v=0.;w=-1.;delta=d[j];deph=exp(-gamma*dt/2)
+        for i in range(1,n):
+            a=(O[i]+O[i-1])/2;b=sqrt(a*a+delta*delta)
+            u*=deph;v*=deph
+            if b>0:
+                x=a/b;z=delta/b;c=cos(b*dt);s=sin(b*dt);dot=x*u+z*w
+                U=c*u-s*z*v+(1-c)*dot*x
+                V=c*v+s*(z*u-x*w)
+                W=c*w+s*x*v+(1-c)*dot*z
+                u,v,w=U,V,W
+            u*=deph;v*=deph
+            vbar[i]+=weights[j]*v;pbar[i]+=weights[j]*(w+1)/2
+            if gamma==0:normerr=max(normerr,abs(u*u+v*v+w*w-1))
+        end+=weights[j]*(w+1)
+    return vbar,pbar,end,normerr
+def run(T,d,weights,g=1.,gamma=0.,kind='sech',amp=1.,dt=.0125,dz=.01,L=1.5):
+    t=np.linspace(-15*max(1,T),15*max(1,T)+g*L*T*T,round((30*max(1,T)+g*L*T*T)/dt)+1);dt=t[1]-t[0]
+    O=2/T/np.cosh(t/T);F0=trapezoid(O*O,t)
+    if kind=='gauss':
+        O=np.exp(-t*t/(2*T*T));O*=sqrt(F0/trapezoid(O*O,t))
+    if kind=='signed':
+        O=O*np.cos(2.3*t/T);O*=sqrt(F0/trapezoid(O*O,t))
+    O*=amp;F0=trapezoid(O*O,t)
+    nstep=round(L/dz);dz=L/nstep;ledger=0.;err=norm=0.
+    def rhs(O):
+        v,p,e,n=medium(O,dt,d,weights,gamma)
+        return -g*v,2*g*e,n
+    for i in range(nstep):
+        a,e1,n1=rhs(O);b,e2,n2=rhs(O+dz*a/2);c,e3,n3=rhs(O+dz*b/2);q,e4,n4=rhs(O+dz*c)
+        O+=dz*(a+2*b+2*c+q)/6;ledger+=dz*(e1+2*e2+2*e3+e4)/6
+        err=max(err,abs(trapezoid(O*O,t)+ledger-F0)/F0);norm=max(norm,n1,n2,n3,n4)
+    v,p,e,n=medium(O,dt,d,weights,gamma)
+    shift=g*L*T*T*np.dot(weights,1/(1+(d*T)**2));pred=2/T/np.cosh((t-shift)/T)
+    F=trapezoid(O*O,t);centroid=trapezoid(t*O*O,t)/F
+    return dict(T=T,kind=kind,amp=amp,gamma=gamma,g=g,dt=dt,dz=dz,F_ratio=F/F0,area=trapezoid(O,t)/pi,delay=centroid,expected=shift,rel_shape=sqrt(trapezoid((O-pred)**2,t)/trapezoid(pred**2,t)),pop_peak=max(p),pred_pop=np.dot(weights,1/(1+(d*T)**2)),pop_end=e/2,ledger_err=err,norm_err=norm)
+if __name__=='__main__':
+    rng=np.random.default_rng(4512);phi=(1+sqrt(5))/2
+    x=np.linspace(-3,3,9);y=rng.uniform(.1,3,4);rand=np.r_[-y,0,y];w=rng.uniform(.3,1,4);rw=np.r_[w,.7,w];rw/=sum(rw)
+    ensembles=[(np.array([0.]),np.array([1.])),(x,np.exp(-x*x/2)/sum(np.exp(-x*x/2))),(x,(1+abs(x))**-2/sum((1+abs(x))**-2)),(rand,rw)]
+    rows=[];exact=[]
+    for T in [.65,1.,phi]:
+        for j,(d,w) in enumerate(ensembles):
+            r=run(T,d,w);exact.append(r);rows.append(r);print('exact',j,r)
+            assert r['rel_shape']<.002 and abs(r['F_ratio']-1)<.0001 and abs(r['pop_peak']-r['pred_pop'])<.0002
+    for j in [0,2]:
+        d,w=ensembles[j]
+        for kind,amp,gamma,g in [('gauss',1,0,1),('signed',1,0,1),('sech',.55,0,1),('sech',1.4,0,1),('sech',1,.1,1),('sech',1,.5,1),('sech',1,0,0)]:
+            r=run(1,d,w,g=g,gamma=gamma,kind=kind,amp=amp);rows.append(r);print('control',j,r)
+    for j in [0,3]:
+        d,w=ensembles[j];a=run(1,d,w,dt=.00625,dz=.005);b=exact[4+j];rows.append(a);print('refined',j,a)
+        assert a['rel_shape']<b['rel_shape']*.35
+    assert max(r['ledger_err'] for r in rows)<.0005
+    assert max(r['norm_err'] for r in rows)<1e-10
+    print('summary',len(rows),max(r['ledger_err'] for r in rows),max(r['norm_err'] for r in rows),max(r['rel_shape'] for r in exact))
+~~~
+
+Manager handoff M45/PCT45: scoped exact result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (known self-induced transparency, not new fundamental physics). Optical area selection does not imply energy or population selection: independent delay/population relation a=gT²P and F=8/T. Measured near-total transmission alone cannot certify coherent shape; dephasing breaks perfect return even in this idealized model. P1/G1 OPEN. Audit differentiation, finite-window energy units, symmetric detuning condition, and scope of dephasing and prepared-pulse stability. No notification. RESUME HERE: do not repeat SIT/soliton shape sweeps; investigate independently generated action selection with a noncommuting local transport mechanism only after checking latest board for overlap. Preserve previous evidence and schedules.
