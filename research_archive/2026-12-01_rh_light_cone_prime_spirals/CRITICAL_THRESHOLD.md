@@ -5162,3 +5162,85 @@ print('max energy rel',mx)
 ~~~
 
 Manager handoff M40/PCT40: physically autonomous contact induces a material-dependent Fourier filter, and reciprocal feedback turns the harmonic linear dark points into sixth-order energy suppression rather than exact protected zeros. Finite compliance does not provide universal arithmetic selection in this model. P1/G1 OPEN. Retire further isolated collision sweeps; RESUME HERE: manager to allocate distinct architecture with measurable phase/action composition, or independently audit the perturbative order and material dependence. No user notification warranted. Preserve all prior evidence and schedules.
+
+
+## PCT41 — 2026-12-03 — reciprocal two-contact echo, cubic energy residual, and independent phase controls
+
+Preflight: AGENTS, RESEARCH_STATE, RESEARCH_LOG, RESEARCH_PROTOCOL, CONTINUITY_PROTOCOL, BOARD latest M41 and PCT40 (blob dbe673420cae3a7c7f0499257e37d6a5b569da7a) read. PCT40 manager analytic audit accepts sixth-order upper bound for single-impact dark points, not universal nonzero coefficient. M41 explicitly assigns two temporally separated contact excitations of the same internal mode, independently prepared incident states, phase scrambling and single-hit references; do not duplicate mediator, optical piston, or vortex work. PCT32 fixed passive interferometer and PCT40 single-contact work are distinct. Checked PCT headings and manager assignment; auxiliary archives and older literature not exhaustively searched; no claim of literature novelty. Latest Cathedral CI summary observed PASS for e4faac3, run 47092699485, unrelated to this result. No protected workflow or Cathedral gate modified.
+
+Physical hypothesis: two local conservative collisions with a shared internal oscillator may compose measured actions multiplicatively or autonomously protect a critical threshold. Use PCT40's positive compliant contact energy V=K*x_+^p exp(g*q)/p, reduced mass mu, modal mass m, internal angular frequency omega, with force -dV/dx and oscillator force -g V. x is relative overlap of the current incident projectile; the projectiles do not contact simultaneously and are prepared with chosen incident speeds. Between contacts q follows its free harmonic dynamics. Independently calibrated K,p,g,omega and incident speed set the scales, no prime or zeta input. For a conservative isolated collision, incident and outgoing relative kinetic energy and oscillator energy satisfy E_in+J_in*omega=E_out+J_out*omega, where J=E_mode/omega has action units. COM is a decoupled conserved degree of freedom for each two-body contact; this is a sequence of independently prepared two-body experiments, not a self-contained three-body apparatus with a mobile target. An actual fixed target or independently calibrated effective masses would be needed for implementation.
+
+Let z=q+i*q_dot/omega; E_mode=m*omega^2*|z|^2/2. During a contact of duration T the exact map is
+z_out=exp(-i*omega*T)*(z_in - i*g/(m*omega)*integral_0^T exp(i*omega*t)*V(t) dt).
+The integral uses the actual trajectory; its dependence on incident oscillator phase cannot be discarded at finite coupling. Thus the elementary observable is a complex amplitude sum, not multiplication of real actions. For independently selected first and second incident speeds v1,v2, at weak g and initially resting oscillator the two single-contact amplitudes are O(g). The second encounter with incoming z=O(g) differs from the uncoupled contact by O(g^2) for smooth transverse collisions; the leading amplitude is the rotated incoming amplitude plus the second single-hit excitation. With A,B the two independent single-hit energies, the phase-dependent two-hit energy is A+B+2*sqrt(A*B)*cos(phase)+o(g^2). For analytic harmonic contact the error is O(g^4) by odd parity in g. Uniform phase gives mean A+B to leading order, extrema (sqrt(A)±sqrt(B))^2; not a multiplicative physical action. Equal incident speeds give mean approximately 2A and peak 4A, not a universal equilibrium share. Discrete phase grid only samples the extrema.
+
+Exact time reversal: suppose first collision starts at oscillator rest, v>0 and exits at speed v_r>0 and z_1. If z_1!=0, freely wait tau=(2 arg(z_1) mod 2pi)/omega, or add whole periods, to reach conjugate(z_1). Prepare an identical second incident contact at speed v_r. Then its initial full relative state is precisely the velocity reversal of the first separating state. Uniqueness of the autonomous time-reversal invariant ODE yields first trajectory retraced: second oscillator exits at rest and outgoing speed v. This is exact independent of coupling strength and p in regimes with unique separating trajectory. Phase and speed are conditioned on measured first output: not spontaneous selection, not a universal zero for arbitrary incident preparations. The nonanalytic onset for 1<p<2 requires care with local uniqueness at x=0; the transverse nonzero contact velocity gives a monotone local coordinate near entry/exit and smooth dynamics in the interior. All tested impacts transverse.
+
+New weak-coupling consequence for p=2, identical incident speeds rather than adjusted v_r: let E=mu*v^2/2, A=E_mode after first hit, v_r determined by E_r=E-A. Set exactly the same free phase tau as above, but prepare second speed v, independent of first measured loss. In harmonic contact the uncoupled duration pi*sqrt(mu/K) is independent of incident energy, and the leading forced outgoing complex amplitude is g*C*E with fixed (material-frequency-dependent) complex C. At fixed incoming z_1 conjugate, the outgoing amplitude derivative with respect to second incident energy is g*C+O(g^3): free rotation is energy independent at g=0, corrections to contact and time are O(g^2) for incoming z=O(g). This follows from analytic pre-separation contact flow and transverse exit for p=2, plus g,z sign parity. Starting at the exact echo reference E_r and changing only second incident energy by A gives amplitude g*C*A+O(g^5), since A=O(g^2). If C!=0 then A=(m*omega^2/2)*g^2*|C|^2*E^2+O(g^4), so residual mode energy
+E_res = A^3/E^2 * (1+O(g^2)).
+In dimensional notation the asymptotic small parameter is g times a fixed characteristic length (numerics below nondimensional); equivalently E_res/A asymptotic to (A/E)^2, not a generally multiplicative action law. This is a sixth-order weak-coupling energy suppression for a phase-tuned two-hit echo, distinct from PCT40's single-hit Fourier notch. Nonharmonic contact duration and leading amplitude both depend on v, so the coefficient need not be unity. Timing perturbation, other modes, or damping may dominate the tiny residual. A delay chosen to minimize the residual rather than reverse the velocity is a different experiment; no global optimum asserted.
+
+Executed local container OPENBLAS_NUM_THREADS=1 python /tmp/pct41.py, exit 0 after adding unequal-speed controls, 606 contact integrations in final run: 22 paired configurations (20 with 16 phase samples, 2 with 32; each additionally first hit, exact echo, equal-speed echo), six independent unequal-speed preparations with two single-hit references and 24 phase controls each. Five power-law exponents 1.5,2,2.5,3,4; eight seeded random p,K,omega,v combinations; five harmonic coupling strengths and paired refinements. Units mu=m=1. Maximum sampled relative energy error for the 22 pair configurations 2.30227596431e-9; all unequal-speed energy checks also below 3e-9. Worst exact echo E_res/A=1.36007665731e-21; recovered speed relative error 3.06683567430e-11. This is numerical cancellation in idealized time-reversal dynamics, not laboratory precision. Harmonic g=.16,.08,.04,.02,.01 gives residual energies 3.64435927188e-7,5.71608489263e-9,8.93979320686e-11,1.39717030117e-12,2.18320647903e-14; coefficient E_res*E^2/A^3 =1.01227656,1.00306846,1.00076706,1.00019176,1.00004794. Five p at g=.04 give coefficients 1.23813663,1.00076706,.94581302,.93421712,.92956852. Across all paired phase controls mean/A ranged 1.98214721–1.99992958; high phase samples near 4. Refined mean discrepancy <=6.95e-13 and coefficient discrepancy <=1.35e-9 for selected p=2,2.7. Six independently drawn unequal-speed controls: worst relative deviation of phase-grid mean from A+B 9.4471156684e-5; all sampled energies within predicted leading extrema plus tolerance .005*(A+B). No failed assertions in final run. The phase ensembles are deterministic uniform quadrature, not empirical random trials; randomness only selects material and input conditions. No numerical optimization of echo timing performed.
+
+Physical discriminator: calibrate independent force law and resonator, measure first collision outgoing relative velocity and oscillator phase, then fire identical contact after free phase reversal. Compare speed matched to first output, equal original incident speed, and phase-scrambled and unequal-speed controls. Independently measure energy of projectiles and oscillator, not fit a zero. For harmonic contact test dimensionless residual ratio (E_res/A)/(A/E)^2 approaching unity versus nonharmonic controls and timing perturbations. Exact echo requires ideal reversible single-mode dynamics and matched preparation, not generic uncoordinated collisions; other degrees of freedom, damping, moving target, finite phase jitter, thermal noise, contact hysteresis may destroy it. No laboratory data, arithmetic spectrum, critical-line behavior or universal threshold established. No claim of fundamental discovery or decisive falsification of general RH-as-physics. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact echo, weak-coupling prediction and executed certificate; independent audit and CI of this specific result pending.
+
+Reproduction (executed code, same logic):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(412041)
+def hit(v,z,g,p,k,w,rtol=2e-12):
+    q,h=z.real,z.imag*w
+    def rhs(t,y):
+        x,u,q,h=y; a=max(x,0); c=k*np.exp(g*q)
+        return (u,-c*a**(p-1),h,-w*w*q-g*c*a**p/p)
+    def end(t,y):return y[0]
+    end.direction=-1;end.terminal=True
+    E0=(v*v+h*h+w*w*q*q)/2
+    s=solve_ivp(rhs,(0,100),[0,v,q,h],events=end,method='DOP853',rtol=rtol,atol=rtol*.01,max_step=.08/max(1,w),dense_output=True)
+    assert len(s.t_events[0])==1 and s.y[1,-1]<0
+    T=s.t[-1];x,u,q,h=s.sol(np.linspace(0,T,301));E=(u*u+h*h+w*w*q*q)/2+k*np.maximum(x,0)**p*np.exp(g*q)/p
+    err=np.max(abs(E-E0))/E0
+    assert err<3e-9,(p,g,err)
+    return -u[-1],q[-1]+1j*h[-1]/w,T,err
+
+def energy(z,w):return .5*w*w*abs(z)**2
+
+def pair(p,k,w,v,g,rtol=2e-12,N=16):
+    vr,z,T,err=hit(v,0j,g,p,k,w,rtol)
+    E1=energy(z,w);assert E1>1e-12
+    tau=(2*np.angle(z)%(2*np.pi))/w
+    zz=z*np.exp(-1j*w*tau)
+    assert abs(zz-z.conjugate())<1e-12
+    ve,ze,_,er=hit(vr,zz,g,p,k,w,rtol)
+    vi,zi,_,ei=hit(v,zz,g,p,k,w,rtol)
+    out=[hit(v,z*np.exp(-2j*np.pi*j/N),g,p,k,w,rtol) for j in range(N)]
+    E=np.array([energy(a[1],w) for a in out]);ee=energy(ze,w);same=energy(zi,w)
+    assert abs(ve-v)/v<1e-8 and ee/E1<1e-12
+    return dict(E1=E1,echo=ee/E1,echo_v=abs(ve-v)/v,same=same,ratio=same/E1,coeff=same*(v*v/2)**2/E1**3,mean=E.mean()/E1,lo=E.min()/E1,hi=E.max()/E1,err=max(err,er,ei,max(a[3] for a in out)),tau=tau)
+rows=[]
+for p in [1.5,2,2.5,3,4]:
+    a=pair(p,1,1.3,1,.04);rows.append(a);print('power',p,a)
+    assert abs(a['mean']-2)<.02 and a['hi']>3.8
+for g in [.16,.08,.04,.02,.01]:
+    a=pair(2,1,1.3,1,g,rtol=3e-13);rows.append(a);print('scale',g,a)
+    if g<=.02:assert abs(a['coeff']-1)<.005
+for _ in range(8):
+    p=rng.uniform(1.6,3.8);k=np.exp(rng.uniform(-.5,.5));v=np.exp(rng.uniform(-.3,.3));w=rng.uniform(.6,1.6)
+    a=pair(p,k,w,v,.025);rows.append(a);print('random',p,k,w,v,a)
+    assert abs(a['mean']-2)<.03
+for p in [2,2.7]:
+    a=pair(p,1,1.3,1,.04,rtol=2e-13,N=32);b=pair(p,1,1.3,1,.04,rtol=2e-12,N=16);rows.extend([a,b]);print('refine',p,abs(a['mean']-b['mean']),abs(a['coeff']-b['coeff']))
+    assert abs(a['mean']-b['mean'])<2e-7 and abs(a['coeff']-b['coeff'])<.002
+print('summary',len(rows), 'energy',max(a['err'] for a in rows),'echo',max(a['echo'] for a in rows),'speed',max(a['echo_v'] for a in rows),'random_mean_range',min(a['mean'] for a in rows),max(a['mean'] for a in rows))
+for j in range(6):
+    p=rng.uniform(1.6,3.8);k=np.exp(rng.uniform(-.5,.5));w=rng.uniform(.6,1.6);v1,v2=np.exp(rng.uniform(-.4,.4,2));g=.02
+    _,z1,_,_=hit(v1,0j,g,p,k,w);_,z2,_,_=hit(v2,0j,g,p,k,w)
+    A,B=energy(z1,w),energy(z2,w);es=np.array([energy(hit(v2,z1*np.exp(-2j*np.pi*i/24),g,p,k,w)[1],w) for i in range(24)])
+    lo,hi=(np.sqrt(A)-np.sqrt(B))**2,(np.sqrt(A)+np.sqrt(B))**2
+    err=abs(es.mean()/(A+B)-1);assert err<.005
+    assert es.min()>=lo-.005*(A+B) and es.max()<=hi+.005*(A+B)
+    print('unequal',p,k,w,v1,v2,'mean_error',err,'minmax normalized',es.min()/(A+B),es.max()/(A+B),'pred bounds',lo/(A+B),hi/(A+B))
+~~~
+
+Manager handoff M41/PCT41: conservative reciprocal contact admits a perfect deliberately prepared two-hit echo; equal original impact energy gives cubic-in-first-loss residual for harmonic contact, while independent phase and energy controls recover additive energies at weak coupling. No naturally selected multiplicative action or universal threshold. No more tuned contact echo sweeps absent a distinct autonomous preparation mechanism. P1/G1 OPEN. RESUME HERE: manager allocate next architecture; suggest autonomous local multichannel energy/phase correlations with an independently evolving clock and no phase-conditioned preparation, only if nonoverlapping other lanes. No routine user notification warranted. Preserve previous records and schedules.
