@@ -3671,3 +3671,71 @@ print('summary',checks,len(rows),max_norm,max_energy,max_n,max_proj,max_exact)
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for canonical action product and global polynomial bosonic occupation-product obstruction, local numerical controls executed; independent audit requested. This is a decisive exclusion of the specifically proposed *global literal occupation-product charge with nontrivial population exchange* in ordinary finite polynomial bosonic Hamiltonians, including an actual mediator. It does not exclude emergent conserved multiplicative topological charges, noncanonical variables, constrained sectors or other physical RH candidates; not a fundamental-law discovery. Retire this literal oscillator occupation product route, do not merely add another polynomial mediator. P1/G1 OPEN. RESUME HERE: seek a physically justified noncanonical or constrained charge algebra whose multiplicative label is not simply a relabeling of additive occupation. One candidate is a genuinely local constrained quantum system with dynamically enforced relation rather than an externally programmed arithmetic projector; first check previous compact gauge/topological work to avoid duplication. Preserve all prior evidence, old project gates, other lane files, workflows and schedules. Routine notification suppressed.
+
+
+## P-G35 — 2026-12-03 — native local discrete gauge constraint, screening sectors and the positive multiplicative charge obstruction
+
+Preflight: root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c, BOARD 27d4a1a3b7881b977930cc53abe746851d24cc1f (M35 explicitly assigns local constrained quantum charge algebra), own P-G34 e928fe2f96e1ac7a06330bd183c3a8a6504e91a5. Read headings and latest portions of large board and own archive: earlier P-G19 magnetic flux, P-G28/29 winding and P-G34 polynomial product distinct from discrete local matter screening here; no repeat of hyperbolic gauge or oscillator scans. Literature check: standard charge-screening quotient and higher-form symmetries are known (see Bhardwaj et al. review as referenced at https://qft.org/symmetry-gauge/extended-operators-defects/genuine-lines-screening-charge-lattices/ ; the review itself not read in this run). No claim of priority. Full historical conversations and every peer file not recovered. User's separate project supersedes old Cathedral queue and CI registration; no protected file changes.
+
+### Native Hamiltonian and exact sector theorem
+
+On an oriented periodic ring of L>=3 sites take Z_q electric link labels e_i and Z_q matter clock momentum n_i, with q>=3 and fixed nonzero integer matter charge r modulo q. These are dimensionless discrete labels, not prime valuations. Restrict to the neutral total matter sector sum n_i=0 mod q, a separately conserved sector; Gauss law e_i-e_(i-1)=r n_i mod q is imposed at each vertex. For nonfaithful matter the Gauss law alone could permit additional total-matter sectors; they are NOT included in the theorem's state count. A local hopping operator U_i changes e_i by r, n_i by +1, n_(i+1) by -1 modulo q. It preserves both constraints exactly, acts only on one link and its endpoint sites, and is unitary on the physical basis. H/E0=D(e,n)+g sum_i (U_i+U_i^dagger), real g nonzero, D real diagonal local electric and matter energy, tau=E0 t_phys/hbar. No time drive. This is a discrete gauge clock matter toy Hamiltonian, not a claim about a laboratory material. D is allowed to be disordered; total H is exactly conserved. No arithmetic projection onto equal integer products.
+
+Put d=gcd(q,r). Gauss implies all e_i have the same residue j modulo d, and every hopping preserves it. Every physical configuration is determined by L-1 matter labels plus one initial electric label, so dimension q^L. The commuting shifts U_i generate translations by h in Z_q^L: e_i->e_i+r h_i, n_i->n_i+h_i-h_(i-1). Their kernel consists of constant h with r h=0 modulo q; precisely d such constants. Each orbit has q^L/d elements. Since the physical space has q^L elements and each of the d residues is attained, these orbits are exactly the residue classes, with no smaller components in the local hopping adjacency graph. This is reachability in the graph, not a guarantee of perfect coherent transfer or of spectral degeneracy. The gauge-invariant unitary observable exp(2pi i e_i/d) is conserved. It is a multiplicative phase with finite order d, not an unbounded positive integer. If q is prime every nonzero r gives d=1; composites can give d=1 as well (e.g. q=9,r=2) or d>1 depending on specified matter charge. Thus local gauge screening detects a subgroup property of the imposed charge group, not prime emergence. A global Wilson shift W changes all e_i by +1 and leaves n_i unchanged, preserving Gauss but cycling these residues; W+W^dagger connects all d sectors when added to H. It is deliberately a nonlocal control on a ring, not an admissible strictly local link hopping on a large ring. Distinguishes gauge invariance alone from locality and matter content. On L=3 the loop is only three links, so no macroscopic protection length is inferred.
+
+Exact scope extension: any composition-respecting map from an invertible group G to positive integers under ordinary multiplication is trivial, because f(1)=1 and f(g)f(g^-1)=1. Even a continuous homomorphism of a compact group into positive reals under multiplication is trivial: log of its image is a compact additive subgroup of R, hence {0}. Consequently neither finite gauge holonomy nor compact continuous holonomy supplies an unbounded positive multiplicative charge via a character. This does not exclude noninvertible fusion, noncompact groups, discontinuous positive-real homomorphisms, non-homomorphic observables or infinite topological superselection labels. Exponentiating an additive conserved charge is merely a reparameterization.
+
+### Independent physical discriminator and experiment
+
+Take q>=3 and r!=0 mod q. Starting all labels zero, the 2L distinct single-hop states have one nonzero electric representative r or q-r, hence ordinary positive product P=prod_i(e_i+1) differs from initial P=1. For the native local H with real entries, probability of leaving P=1 is 2L g^2 tau^2+O(tau^4) (real H makes probabilities even). This leading coefficient is identical for prime/composite q; residue leakage instead vanishes exactly for d>1. Measure electric labels and matter clocks in a closed gauge simulator, calibrate local hopping rate gE0/hbar independently, check Gauss and total energy, compare q fixed with distinct matter representations r. Compare power-law and randomized local diagonal energies, and a nonlocal Wilson-loop control breaking the residual symmetry without breaking Gauss. This contrasts a true conserved group phase with a nonconserved ordinary integer product. The latter depends on choice of residue representatives and is not a canonical gauge-group composition. No laboratory device, continuum limit, physical dimensions beyond chosen E0, or empirical fundamental constant inferred. No logarithmic energy or zeta spectrum derived.
+
+Executed local Python NumPy/SciPy /tmp/pg35.py, OPENBLAS_NUM_THREADS=1, exit 0. L=3, twelve (q,r) pairs, 48 unitary trajectories (four controls per pair), 81 time samples on [0,8], 36 extra short-time propagations. Independently enumerated all q^3 neutral physical states and computed connected components of sparse hopping graphs and global-loop controls. Max norm error 3.6004532688593827e-13, max total-H expectation drift 9.137266952178452e-14 E0, max error in measured leading coefficient P_escape/(g*tau)^2 versus 6 at tau=1e-4 was 4.514179519077288e-8. Native sector leakage exactly zero in numerical runs. Example q=6,r=2: 2 sectors of 108 states each, maximum sampled native clock product-escape .1768223090936, power .9801256061465, random .7515080160034; global-loop residue escape .0382308734822. q=12,r=6: 6 sectors of 288 states each, global-loop residue escape .3702319065141; native clock product escape .1844996650588. q=9,r=2: one sector, native clock product escape .5058568929984. q=9,r=3: three sectors, native clock product escape .2414694569787. No numerical enclosure or CI execution; sample maxima not exact extrema. All parameters and random seed independently selected as dimensionless controls, not fitted constants.
+
+### Reproduction (same executed script)
+~~~python
+import numpy as np
+from scipy.sparse import coo_matrix,diags
+from scipy.sparse.linalg import expm_multiply
+from scipy.sparse.csgraph import connected_components
+from math import gcd
+rng=np.random.default_rng(351203)
+L=3;g=.2;max_norm=max_energy=max_short=max_leak=0.; runs=0
+for q,r in [(5,1),(5,2),(6,1),(6,2),(6,3),(7,3),(8,2),(8,4),(9,2),(9,3),(10,4),(12,6)]:
+ d=gcd(q,r); states=[]
+ for n0 in range(q):
+  for n1 in range(q):
+   for e2 in range(q):
+    n=np.array([n0,n1,(-n0-n1)%q]); e=np.array([(e2+r*n0)%q,(e2+r*(n0+n1))%q,e2]);states.append(tuple(np.r_[e,n]))
+ S=np.array(states);D=len(S);idx={s:i for i,s in enumerate(states)}; e,n=S[:,:3],S[:,3:];assert np.all((e-np.roll(e,1,axis=1)-r*n)%q==0)
+ def make(kind):
+  rows=[];cols=[]
+  for j,s in enumerate(S):
+   for i in range(L if kind=='local' else 1):
+    for sign in [-1,1]:
+     v=s.copy()
+     if kind=='local':v[i]=(v[i]+sign*r)%q;v[L+i]=(v[L+i]+sign)%q;v[L+(i+1)%L]=(v[L+(i+1)%L]-sign)%q
+     else:v[:L]=(v[:L]+sign)%q
+     rows.append(idx[tuple(v)]);cols.append(j)
+  return coo_matrix((np.ones(len(rows)),(rows,cols)),shape=(D,D)).tocsr()
+ V=make('local');W=make('global');nc,lab=connected_components(V,directed=False);assert nc==d and np.all(np.bincount(lab)==q**L//d)
+ residue=e[:,0]%d;assert np.all(e%d==residue[:,None]);i,j=V.nonzero();assert np.all(residue[i]==residue[j]);assert connected_components(V+W,directed=False)[0]==1
+ P=np.prod(e+1,axis=1); assert np.any(P[i]!=P[j]);j0=idx[(0,)*6];psi0=np.zeros(D);psi0[j0]=1
+ E0=np.sum(1-np.cos(2*np.pi*e/q),axis=1)+.7*np.sum(1-np.cos(2*np.pi*n/q),axis=1)
+ for kind in ['clock','power','random','global']:
+  E=E0.copy();M=V*g
+  if kind=='power':E=np.sum((np.minimum(e,q-e)/q)**1.5,axis=1)+.7*np.sum((np.minimum(n,q-n)/q)**1.5,axis=1)
+  if kind=='random':
+   a=rng.uniform(.5,1.5,(L,q));b=rng.uniform(.5,1.5,(L,q));E=np.sum(a[np.arange(L),e]+b[np.arange(L),n],axis=1)
+  if kind=='global':M=M+.1*W
+  H=diags(E)+M;psi=expm_multiply(-1j*H,psi0,start=0,stop=8,num=81);p=abs(psi)**2
+  norm=np.max(abs(p.sum(1)-1));energy=np.max(abs(np.einsum('ti,ti->t',psi.conj(),(H@psi.T).T).real-E[j0]));leak=np.max(p[:,residue!=0].sum(1));pchange=np.max(p[:,P!=1].sum(1));assert norm<1e-10 and energy<1e-9
+  if kind!='global':
+   assert leak<1e-20;max_leak=max(max_leak,leak)
+   t=1e-4;ps=expm_multiply(-1j*t*H,psi0);coef=np.sum(abs(ps[P!=1])**2)/(g*t)**2;err=abs(coef-2*L);assert err<1e-5;max_short=max(max_short,err)
+  elif d>1:assert leak>1e-4
+  max_norm=max(max_norm,norm);max_energy=max(max_energy,energy);runs+=1
+  if q in (5,6,8,9,12):print(q,r,d,kind,'sectors',nc,'size',q**L//d,'residue_escape',leak,'product_escape',pchange)
+print('SUMMARY',runs,max_norm,max_energy,max_short,max_leak)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact neutral screening-sector count, gauge/locality discriminator, positive-character obstruction and short-time product leakage, local controls executed; independent audit pending. RETIRED / SUPERSEDED as a sufficient mechanism for emergent unbounded positive multiplicative charge: invertible compact gauge holonomy supplies phases and screening, not arithmetic primes or logarithmic energy. This is standard screening structure with a concrete model-specific certificate, not a fundamental discovery, so no notification warranted. P1/G1 OPEN. RESUME HERE: investigate physically motivated noninvertible fusion (quantum dimensions and conserved fusion channels) rather than another finite gauge scan; check known Fibonacci/anyon peer work first, and distinguish tensor-product dimensions from genuinely dynamically selected energy. No arithmetic input or imposed zeta fit. Preserve previous research, gates, protected workflows, other lane files and schedules.
