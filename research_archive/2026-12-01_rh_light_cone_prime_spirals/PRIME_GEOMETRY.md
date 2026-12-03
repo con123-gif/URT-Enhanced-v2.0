@@ -4101,3 +4101,95 @@ print('SUMMARY',count,totalroots,mc,maxres,maxdet,maxvolz,maxavgerr,flush=True)
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for covering-area formula, generic unstable-pressure threshold and mixing obstruction (standard theorem inputs explicit), and local finite controls; independent audit requested. RETIRED / SUPERSEDED as sufficient physical arithmetic mechanism: uniform or nonuniform hyperbolic return dynamics plus reciprocal-stretch half threshold. No significant fundamental discovery or broad decisive falsification; no notification. P1/G1 OPEN. RESUME HERE: no more cat-map scans. Test autonomous Hamiltonian dynamics where an independently generated multiplicative return multiplier is coupled to an actual conserved mechanical energy and a physical clock; consider a negatively curved geodesic flow with variable curvature and length scale, ONLY after checking previous scattering/geodesic lane overlap, focus on energy dependence of transverse Jacobi instability and detector normalization rather than count/trace formulas. Preserve previous records, physical gates, workflows, schedules and other lane files.
+
+
+## P-G40 — 2026-12-03 — autonomous geodesic energy, ordered curvature and calibrated transverse return
+
+Preflight: AGENTS 8db0201d; continuity 61459cfd; research state 9ae17501; research log f75c47f2; protocol ca67d897; board d1ba6f15 (M40 explicitly assigns transverse Jacobi instability in variable-curvature geodesic flow, not another orbit-count scan); own PG39 db2d6196 accepted by M40; scattering 9a87e999 (prior curvature histogram versus angular-channel scattering). Recovered conversation search identifies PSI28/P-U9 logarithmic circular-orbit dwell/angle, PSI21/23 saddle escape, Nov 22 prime geodesic and magnetic period rescaling, P-I17/20 global versus local spectra. Therefore deliberately do NOT repeat separatrix delay, scattering trace, or primitive orbit counting. Complete historical transcripts/auxiliary sources remain unrecovered. New discriminator is ordered curvature at exactly fixed curvature histogram *along a closed geodesic*, physical mechanical energy rescaling, and independently calibrated transverse position acceptance. Not a statement about full-surface curvature distributions. No old gates or workflows changed.
+
+### Autonomous mechanical model and theorem
+Take intrinsic cylinder coordinates (s mod L,y) with both coordinates lengths, metric dy²+f(s,y)² ds², f=1+q(s)y²/2, q>0 smooth periodic with units length^-2. This is a positive complete intrinsic metric (f>=1), not a claim of a particular global Euclidean embedding. Gaussian curvature K=-f_yy/f=-q(s)/f. H=(p_y²+p_s²/f²)/(2m) is an autonomous conservative free-particle Hamiltonian. The curve y=0, p_y=0, p_s=mv is a closed geodesic at any v>0, with E=mv²/2 and period P=L/v. Hamilton equations: ds/dt=p_s/(m f²), dy/dt=p_y/m, dp_s/dt=p_s² f_s/(m f³), dp_y/dt=p_s² f_y/(m f³). Linear transverse displacement J in arclength obeys J''=q(s)J, slope J'=delta p_y/(mv). Equivalently physical clock t gives d²J/dt²=v²q(vt)J. Unit consistency: q length^-2, J length, J' dimensionless, rate per arclength inverse length, rate per time inverse time. Standard Jacobi/Riccati background: https://warwick.ac.uk/fac/sci/maths/people/staff/mark_pollicott/p3/lisbon-lectures-2.pdf (section 4.4). All subsequent identities derived for this metric.
+
+M(s) fundamental matrix on (J,J'), determinant exactly one, positive entries for s>0 since q>0 (positive solution and derivative starting each coordinate vector), tr M(L)>2. Let Lambda>1 be its Perron eigenvalue and k=log Lambda/L. Positive unstable solution J(s+L)=Lambda J(s), r=J'/J>0 periodic. Riccati r'=q-r² yields <r²>=<q>, <q/r>=<r> by integrating r'/r, and <r>=k, where <> is arclength mean. Cauchy-Schwarz gives
+  <sqrt(q)>² <= <q/r><r> = k² <= <q>.
+Thus mean(sqrt(-K)) <= k <= sqrt(mean(-K)) along the reference orbit; both strict for nonconstant q (equality in upper Cauchy requires constant r hence q, equality in lower requires sqrt(q)/r constant then integration forces q=r² and r constant). This is a true time-independent dynamical law of this model, not a prime or RH law. Physical rate lambda_t=v k, and lambda_t P=log Lambda independent of energy. A change E -> cE multiplies the lab instability rate by sqrt(c), divides period by sqrt(c), and leaves per-loop instability and all arclength-normalized slopes unchanged. Energy conservation does not fix a discrete multiplier, a universal golden factor, or a zeta frequency.
+
+### Exact ordering discriminator
+Let two mirror-symmetric length-ell curvature blocks have q_A(u)=q_A(ell-u), q_B similarly, positive and joining at common endpoint value with matching derivatives. For the fundamental transfer matrix M of a mirror-symmetric block, reversal of slope R=diag(1,-1) gives M=R M^-1 R; hence equal diagonal entries. Write A=[[a,b],[c,a]], B=[[d,e],[f,d]], with det A=det B=1, positive off-diagonals. Form two rings with identical block counts AABB and ABAB, same length L=4ell and the same full arclength distribution of q. Their monodromies are B²A² and (BA)² (chronological composition). Exact trace contrast:
+  tr((BA)²)-tr(B²A²)=(bf-ce)².
+Proof: AB-BA=diag(bf-ce,ce-bf); expansion and cyclicity give tr((AB-BA)²)=2tr(ABAB)-2tr(AABB). Thus alternating blocks have strictly higher Floquet multiplier whenever bf!=ce. For ordered q_B>=q_A with strict inequality on positive measure, compare the positive periodic Riccati solutions for the periodically repeated single blocks: d=r_B-r_A satisfies d'+(r_B+r_A)d=q_B-q_A. Its unique periodic solution is strictly positive by the integrating-factor formula over a full period, since r_A+r_B>0. Equal diagonals give positive eigenvector slope r_A(0)=sqrt(c/b), r_B(0)=sqrt(f/e), proving bf>ce. Exact distinction survives continuous profiles, does not require sharp interfaces. Curvature histogram along orbit, conservation, and total length do not specify return instability. Unlike earlier scattering lane, this involves an actual mechanical Hamiltonian and tangent flow, not a wave scattering amplitude.
+
+### Detector normalization and testable prediction
+For a small transverse beam with independent zero-mean Gaussian initial (J/ell,J') of common standard deviation epsilon, let position acceptance |J|<ell*epsilon at the nominal return time nP. Work in length units ell so the dimensionless transfer is M. The linearized acceptance probability is exactly
+  P_n=erf(1/(sqrt(2)*||e_1^T M^n||_2)).
+Positive hyperbolic M has nonzero unstable projection onto detector, so P_n ~ C Lambda^-n for n->infinity in the linear model. Its square root decays with half that exponent by definition, not evidence for universal quantum amplitudes or RH. The physical nonlinear beam approximation is a *fixed-n, epsilon->0* limit (smooth dependence on initial conditions and negligible Gaussian tails); cannot infer its infinite-time nonlinear acceptance from linear theory. For n loops and fixed normalized initial covariance, acceptance depends on curvature ordering but not v; at fixed lab time the exponential envelope rate changes with v. Fixing physical transverse momentum instead of normalized angular slope changes initial covariance and thus prefactor, so distinguish those experimental preparations. Proposed test: measure geometry and q(s) along a calibrated closed guide, m, E, period, initial slope/displacement and transverse detector counts; compare grouped/alternating block sequence, constant curvature and energy controls. Intrinsic metric physically implementable only with appropriate constraints/effective kinetic metric; no apparatus or quantum readout demonstrated. The exponent is continuously tunable, with integer n counting traversals, not independently generated arithmetic energy levels. The result does not identify abstract X_p with physical spatial directions. It is a scoped obstruction to extracting prime-logarithmic multipliers or a universal half line from mechanical conservation and curvature statistics alone; not a falsification of RH as physics. Novelty not asserted.
+
+### Executed certificate (local Python; no CI or independent replay)
+Profiles q(u)=1+(Q-1)sin^4(pi u), unit block length, common q=1 at boundaries, C^3 or better as needed for the metric and local ODE (not asserted C-infinity at arbitrary joins). Five paired sequences with (Q_A,Q_B)=(.25,2.25),(.5,4),(1,1),(.8,1.2),(.25,1.5); plus power-law, seeded random, constant controls. Values chosen for discriminating contrasts, not fitted constants. 13 configurations, 156 full Hamiltonian trajectories (3 energies, 2 transverse basis directions, both signs), 26 independent-sampling detector comparisons (250000 Gaussian samples per configuration, reused for two lags), analytic detector evaluations at n=1..4. Energy initial conditions matched exactly via p_s=f sqrt(v²-p_y²) for m=1. Maximum relative energy drift 3.99680288865e-15; maximum relative numerical tangent-versus-full Hamiltonian discrepancy 2.73086681550e-10; max determinant discrepancy 2.03215222427e-12; max block diagonal asymmetry 1.07625020007e-12; max trace-identity absolute discrepancy 7.99360577730e-15. Max apparent bound violation 2.31370478332e-13 (constant equality, numerical tolerance). Max relative n=4 detector ratio discrepancy from Lambda^-1 2.41759945396e-11 (computed linear probabilities, NOT a measured nonlinear long-time decay). All detector Monte Carlo checks within 5 binomial standard errors, no failed assertions. For .25,2.25 grouped vs alternating, k=1.034369590344 vs 1.037801914283, Lambda=62.6446549322 vs 63.5106530967, identical bounds [1.01352946764,1.04582503317]; .5,4 group vs alternating k=1.185197832942 vs 1.191622628783, Lambda=114.524792938 vs 117.506131492. Constant q=1 k=1 exactly. Power-law k=1.056300502064, random k=1.042998871936. No interval-certified ODE numerics or laboratory verification.
+
+Reproduction (executed locally /tmp/pg40.py, OPENBLAS_NUM_THREADS=1; equivalent code with output lines):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, quad
+from scipy.special import erf
+from math import pi
+rng=np.random.default_rng(401203)
+def block(q,u):
+    z=np.sin(pi*u); c=np.cos(pi*u)
+    return 1+(q-1)*z**4, (q-1)*4*pi*z**3*c
+def profile(seq,s):
+    u=s%len(seq);j=min(int(u),len(seq)-1)
+    return block(seq[j],u-j)
+def mat(q):
+    def rhs(u,z):
+        a=block(q,u)[0];return (np.array([[0,1],[a,0.]])@z.reshape(2,2)).ravel()
+    return solve_ivp(rhs,(0,1),np.eye(2).ravel(),rtol=2e-12,atol=2e-14).y[:,-1].reshape(2,2)
+def prod(seq):
+    M=np.eye(2)
+    for q in seq:M=mat(q)@M
+    return M
+def rate(M):return np.arccosh(np.trace(M)/2)/4
+def trajectory(seq,v,z):
+    def rhs(t,x):
+        s,y,ps,py=x;q,qp=profile(seq,s);f=1+q*y*y/2
+        return [ps/f**2,py,ps**2*qp*y*y/(2*f**3),ps**2*q*y/f**3]
+    y,j=z;f=1+profile(seq,0)[0]*y*y/2;py=v*j;ps=f*np.sqrt(v*v-py*py)
+    sol=solve_ivp(rhs,(0,4/v),[0,y,ps,py],rtol=2e-11,atol=2e-14,max_step=.025/v)
+    assert sol.success
+    s,Y,PS,PY=sol.y
+    Q=np.array([profile(seq,x)[0] for x in s]);F=1+Q*Y*Y/2
+    drift=np.max(abs((PY**2+PS**2/F**2)/v**2-1))
+    return np.array([Y[-1],PY[-1]/v]),drift
+pairs=[(.25,2.25),(.5,4.),(1.,1.),(.8,1.2),(.25,1.5)]
+controls=[('power',tuple(0.5+2*np.arange(1,5)**-1.5)),('random',tuple(rng.uniform(.3,3.,4))),('constant',(1.,)*4)]
+models=[];maxid=maxdet=maxsym=maxbound=0
+for a,b in pairs:
+    A=mat(a);B=mat(b);G=prod((a,a,b,b));S=prod((a,b,a,b));delta=np.trace(S)-np.trace(G);pred=(A[0,1]*B[1,0]-A[1,0]*B[0,1])**2
+    maxid=max(maxid,abs(delta-pred));assert abs(delta-pred)<1e-9;print('ORDER',a,b,delta,pred,rate(G),rate(S))
+    models += [(f'group_{a}_{b}',(a,a,b,b)),(f'alt_{a}_{b}',(a,b,a,b))]
+models+=controls
+maxerr=maxdrift=0; runs=0; detchecks=0;maxrat=0
+for name,seq in models:
+    M=prod(seq);k=rate(M);d=abs(np.linalg.det(M)-1);maxdet=max(maxdet,d);assert d<1e-9
+    maxsym=max(maxsym,max(abs(np.diff(np.diag(mat(q))))[0] for q in seq))
+    low=sum(quad(lambda u:np.sqrt(block(q,u)[0]),0,1)[0] for q in seq)/4
+    high=np.sqrt(sum(quad(lambda u:block(q,u)[0],0,1)[0] for q in seq)/4)
+    maxbound=max(maxbound,low-k,k-high);assert low-1e-10<=k<=high+1e-10
+    for v in (.5,1.,2.):
+        cols=[];h=1e-7
+        for e in np.eye(2):
+            p,d1=trajectory(seq,v,h*e);m,d2=trajectory(seq,v,-h*e);runs+=2
+            maxdrift=max(maxdrift,d1,d2);cols.append((p-m)/(2*h))
+        N=np.column_stack(cols);err=np.linalg.norm(N-M)/np.linalg.norm(M);maxerr=max(maxerr,err);assert err<3e-6
+    rho=np.exp(4*k);w=rng.normal(size=(250000,2));last=None
+    for n in (1,2,3,4):
+        row=np.linalg.matrix_power(M,n)[0];p=erf(1/(np.sqrt(2)*np.linalg.norm(row)))
+        if n<=2:
+            obs=np.mean(abs(w@row)<1);z=abs(obs-p)/np.sqrt(p*(1-p)/len(w));assert z<5;detchecks+=1
+        if last is not None and n==4:maxrat=max(maxrat,abs((p/last)*rho-1))
+        last=p
+    print('MODEL',name,'bounds/rate',low,k,high,'rho',rho,'P4',p)
+print('SUMMARY',len(models),runs,detchecks,maxid,maxdet,maxsym,maxbound,maxerr,maxdrift,maxrat)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for mechanical energy scaling, Riccati inequalities, exact curvature-order trace contrast and linear detector formula. Independent audit requested. RETIRED / SUPERSEDED as sufficient mechanism: static curvature distribution and conserved energy cannot uniquely determine the instability multiplier or universal arithmetic thresholds. No new fundamental law, laboratory validation, decisive broad falsification or notification warranted. P1/G1 OPEN. RESUME HERE: do not sweep additional static geodesic metrics; check manager board for distinct allocation. Test whether genuine dynamical geometry (with its own inertia and independently conserved joint energy) can produce a nontrivial robust composition rule for independently measured return actions, rather than static orbit labels; avoid overlapping active rotor, piston and scattering lanes. Prior notes, protected workflows, gates and schedules unchanged.
