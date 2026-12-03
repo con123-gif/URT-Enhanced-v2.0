@@ -4360,3 +4360,225 @@ console.log(JSON.stringify(certificate()));
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact native Hamiltonian, angular momentum and action/phase ledgers, and fixed-energy/action circle counterfamily. RETIRED / SUPERSEDED as sufficient universal arithmetic mechanism: conserved energy and cyclic angular momentum plus serial shape actions do not select geometric phase or prime modes; unit-modulus holonomy is not positive multiplicative arithmetic. Independently audit signs, dimensions, fixed-E family and limited same-material sign contrast. Standard geometric phase, not substantial new fundamental discovery or broad decisive falsification; no user notification warranted. P1/G1 OPEN. RESUME HERE: no further rotor action scans; check manager board for fresh distinct assignment. Consider native topology-changing observables of local wave or mechanical degrees of freedom only if not overlapping reaction lane or previous prepared winding instability, and require independently measured conserved energy and an actual integer-selection law, not merely labels. Previous research and schedules unchanged.
+
+
+## P-G43 — 2026-12-03 — intrinsic nodal topology changes of a conservative causal wave, exact multiplicative component count versus energy invariance
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, state f6d32134, log 4124ec61, protocol ca67d897, own PG42 ba013e90, manager M43 board 2ab28b6e (PG42 accepted; distinct assignment topology-changing mechanical wave with actual integer selection, no reaction cluster or counterflow). Read own previous headings, relevant topic hits in manager and AS e3034a7c. PG8 concerns 1D nonlinear finite-contrast phase-boundary creation; PG28/29 phase winding and repeated-sector instability; PG30–32 prepared product-frequency band multiplicity. Here a different 2D causal wave with an actual changing integer domain count and independent energy ledger. Recovered Nov30/Dec1 cone and threshold discussions and recent PG41/42 history by context search, not full transcripts or auxiliary archives. Established nodal-set literature context, search excerpt only: Bérard and Helffer, Nodal sets of eigenfunctions, Antonie Stern's results revisited, https://www.numdam.org/item/10.5802/tsg.302.pdf (torus nodal lines); no novelty claim about standard nodal topology. No use of that reference as a proof below. Existing Cathedral CI failure reported by manager M43, not investigated or changed in this separate lane.
+
+### Independently defined mechanical wave
+
+Ideal scalar displacement u on periodic square of side 2pi L0, surface mass density rho, tension tau>0 and harmonic local foundation frequency Omega0>0. Wave speed c0=sqrt(tau/rho). With displacement unit U0, dimensionless x=X/L0, t=c0 t_phys/L0 and mu=Omega0 L0/c0, the native equation is u_tt=Delta u-mu²u, with conserved E=1/2 integral (u_t²+|grad u|²+mu²u²) dxdy in energy units rho c0² U0². The local energy flux is -u_t grad u; causal characteristic speed is one in these units. The torus is an ideal periodic sheet/field boundary condition, not a claim that an embedded curved physical torus has this flat metric. No primes, zeta amplitudes or golden parameter in equation. Integers m,n arise as ordinary spatial Fourier wave numbers; the preparation selects particular modes rather than dynamics selecting them.
+
+Exact solution u=A(t)cos(mx)+B(t)cos(ny)+C(t), where A,B,C independently solve oscillators with frequencies sqrt(m²+mu²), sqrt(n²+mu²), mu. Let amplitudes R_A,R_B,R_C>0 be fixed and phases arbitrary. Total mean energy is (w_m² R_A²+w_n² R_B²)/4+mu² R_C²/2, independent of all phases. All modal energies are conserved independently. Unlike PG8, zero is a displacement node, not a physical phase boundary with finite wall tension. Sign domains are measurable by calibrated spatial displacement imaging, not separate particles.
+
+### Exact topological classifier and robustness
+
+At any regular snapshot translate x,y to make a=|A|,b=|B| positive; set c=C, H=a+b, L=|a-b|. The four possible critical values of u are c±a±b. Exclude critical zero levels and vanishing a,b. On the base torus (m=n=1), the four critical points consist of a maximum, a minimum and two saddles. The excursion sets are: c>H all positive, c<-H all negative; L<c<H one negative disk and a positive punctured torus; -H<c<-L one positive disk and a negative punctured torus. Proof for disks: the strict superlevel or sublevel is between a saddle and extremum, hence is isotopic to the small disk near that unique nondegenerate extremum by gradient flow; complement is connected. In the central interval |c|<L with a>b, the equation cos(mx)=-(b cos(ny)+c)/a has exactly two smooth distinct branches per x period for every y, giving m positive and m negative annuli. For b>a exchange x,y. Pullback under the covering (x,y)->(mx,ny) gives mn disjoint contractible disks in the disk regime, with connected complement (torus minus disjoint open disks). Consequently the independently measurable tuple (number positive components, number negative components, Euler chi positive, Euler chi negative) is (1,0,0,0), (0,1,0,0), (1,mn,-mn,mn), (mn,1,mn,-mn), or (k,k,0,0), k=m or n in strip regime. At a=b the central interval is empty. Number of boundary loops is mn in the disk regime, 2k in the stripe regime, and zero in the uniform regime. No count conservation at critical events; since the sign interface bounds the positive region, its total oriented homology is always zero, but individual winding loops and disk counts are not preserved. Exact arithmetic-like multiplication mn comes from degree of the prepared spatial covering only. With exactly the same independently conserved modal energies, phases can change this count from zero to mn or 2k. If R_C>R_A+R_B, at a snapshot with both spatial modes at their maxima changing only the phase of C realizes all five regimes (four if a=b). For any fixed native square and allowed positive m,n this holds equally for prime/composite products. No energy proportional to log(mn); the modal energies involve squares of wave numbers, independent amplitudes and fixed material constants. Logarithm of a component count is not physical elapsed time.
+
+Robustness to small additional modes: let g be a smooth real perturbation at one snapshot, d=min|c±a±b|>0, epsilon=||g||inf<d, q=min(a m²,b n²)>0. At any point on f+lambda g=0, 0<=lambda<=1, |f|<=epsilon. Choose nearest sign extrema of each cosine (sign arbitrary at zero). Its critical value differs from f by at most a(1-|cos mx|)+b(1-|cos ny|) <= a sin²(mx)+b sin²(ny) <= |grad f|²/q. Thus |grad f|²>=q(d-epsilon). If ||grad g||inf<sqrt(q(d-epsilon)), the entire interpolation has regular zero levels and the sign domains are isotopic, by integrating a smooth spatial vector field equal to -g grad(f+lambda g)/|grad(f+lambda g)|² near the compact zero set, cut off away from it. Thus the multiplicative disk count and its failure to be an invariant are not artifacts of an exactly separable image at regular snapshots; they persist in an open neighborhood of preparations. This assertion does not protect the exact degeneracy or timing of simultaneous births. Generic perturbations split the synchronized events. It is not a general law for nonlinear waves or arbitrary perturbations.
+
+Physical test: ideal flat periodic wave simulator or a suitably coupled periodic acoustic/mechanical array in its continuum regime, independently calibrate wave speed and foundation frequency; choose standing modes and uniform displacement oscillator with independently prepared phases and matched modal energies; record time-resolved signed displacement over full spatial period, count positive/negative connected regions and winding loops, compare critical-value crossing and conserved energy/flux. In a material implementation discretization, curvature, damping, finite sensor resolution and finite displacement can spoil the ideal continuum model; a free membrane without foundation has a nonoscillatory zero mode, so this test specifically requires the foundation. No hardware built and no inference from finite counts about infinite prime statistics.
+
+### Executed numerical certificate
+
+Local JavaScript numerical sandbox, exact independent modal propagation (not numerical PDE time stepping); periodic triangular mesh connected-component and Euler-count algorithm applied at two resolutions (96² and 192²), independent spatial energy quadrature on 36² grid at every snapshot. Four mode pairs, three controls (native, extra modes with power-law amplitudes and seeded randomized amplitudes; extra mean energy matched at 0.0001 between the latter two). The preparations have fixed individual modal energies within each control, not equal energies across different m,n or the native versus extra-mode control. For each pair/control five fixed-energy phase changes and 26 time snapshots at t increments .23 in one independently evolving preparation. The sufficient analytic regularity/perturbation margin was applied before counting; near-critical snapshots omitted, not failed. All assertions passed. Grid counts are counts for piecewise-linear interpolation of sampled data; agreement at two resolutions is a finite numerical check, not rigorous continuum mesh certification. No independent audit or lab test. Exact receipts:
+```json
+{
+  "scans": 540,
+  "skipped": 102,
+  "staticCount": 60,
+  "timeCount": 210,
+  "energyChecks": 372,
+  "max": {
+    "energy": 7.549516567451064e-15
+  },
+  "minMargin": 0.19698127934964393,
+  "regimes": {
+    "negative": 102,
+    "positive_disks": 42,
+    "x_strips": 39,
+    "negative_disks": 54,
+    "positive": 27,
+    "y_strips": 6
+  },
+  "dynamic": {
+    "1,1,0": [
+      "negative_disks",
+      "x_strips",
+      "negative",
+      "positive_disks",
+      "positive"
+    ],
+    "1,1,1": [
+      "negative_disks",
+      "x_strips",
+      "negative",
+      "positive_disks",
+      "positive"
+    ],
+    "1,1,2": [
+      "negative_disks",
+      "x_strips",
+      "negative",
+      "positive_disks",
+      "positive"
+    ],
+    "2,3,0": [
+      "negative_disks",
+      "y_strips",
+      "positive_disks",
+      "negative",
+      "x_strips",
+      "positive"
+    ],
+    "2,3,1": [
+      "negative_disks",
+      "y_strips",
+      "positive_disks",
+      "negative",
+      "x_strips",
+      "positive"
+    ],
+    "2,3,2": [
+      "negative_disks",
+      "y_strips",
+      "positive_disks",
+      "negative",
+      "x_strips",
+      "positive"
+    ],
+    "4,5,0": [
+      "negative_disks",
+      "x_strips",
+      "negative",
+      "positive_disks"
+    ],
+    "4,5,1": [
+      "negative_disks",
+      "x_strips",
+      "negative",
+      "positive_disks"
+    ],
+    "4,5,2": [
+      "negative_disks",
+      "x_strips",
+      "negative",
+      "positive_disks"
+    ],
+    "6,4,0": [
+      "negative_disks",
+      "x_strips",
+      "y_strips",
+      "positive_disks",
+      "negative",
+      "positive"
+    ],
+    "6,4,1": [
+      "negative_disks",
+      "x_strips",
+      "y_strips",
+      "positive_disks",
+      "negative",
+      "positive"
+    ],
+    "6,4,2": [
+      "negative_disks",
+      "x_strips",
+      "y_strips",
+      "positive_disks",
+      "negative",
+      "positive"
+    ]
+  },
+  "rows": [
+    {
+      "c": -2.3,
+      "E": 12.1713,
+      "regime": "negative",
+      "counts": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "c": -1.1999999999999997,
+      "E": 12.1713,
+      "regime": "positive_disks",
+      "counts": [
+        20,
+        1,
+        20,
+        -20
+      ]
+    },
+    {
+      "c": 1.5308084989341916e-16,
+      "E": 12.1713,
+      "regime": "x_strips",
+      "counts": [
+        4,
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "c": 1.2000000000000002,
+      "E": 12.1713,
+      "regime": "negative_disks",
+      "counts": [
+        1,
+        20,
+        -20,
+        20
+      ]
+    },
+    {
+      "c": 2.3,
+      "E": 12.1713,
+      "regime": "positive",
+      "counts": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
+```
+
+Reproduction (executed same function in sandbox):
+```javascript
+function certificate(){
+ const pi=Math.PI,mu=.8,omega=(m,n)=>Math.sqrt(mu*mu+m*m+n*n),R=[1.3,.7,2.5];let seed=431203;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+ function assert(x,m){if(!x)throw Error(m)}
+ function extras(kind){if(kind===0)return[];const kk=[[1,1],[2,1],[1,3],[3,2]];const raw=kk.map(([m,n],j)=>({m,n,r:kind===1?(m*m+n*n)**(-.75):.2+rand(),p:2*pi*rand(),s:2*pi*rand()}));const e=raw.reduce((s,z)=>s+z.r*z.r*omega(z.m,z.n)**2/4,0);for(const z of raw)z.r*=Math.sqrt(.0001/e);return raw}
+ function state(m,n,ph,t,extra){const modes=[{m,n:0,r:R[0],p:ph[0],s:0},{m:0,n,r:R[1],p:ph[1],s:0},{m:0,n:0,r:R[2],p:ph[2],s:0},...extra].map(z=>({...z,w:omega(z.m,z.n)})).map(z=>({...z,a:z.r*Math.cos(z.w*t+z.p),b:-z.w*z.r*Math.sin(z.w*t+z.p)}));return modes}
+ function field(z,x,y){let f=0,ft=0,fx=0,fy=0;for(const o of z){let a=o.m*x+o.n*y+o.s,c=Math.cos(a),s=Math.sin(a);f+=o.a*c;ft+=o.b*c;fx-=o.a*o.m*s;fy-=o.a*o.n*s}return [f,ft,fx,fy]}
+ function energy(z,N=36){let s=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const[f,v,x,y]=field(z,2*pi*(i+.13)/N,2*pi*(j+.29)/N);s+=.5*(v*v+x*x+y*y+mu*mu*f*f)}return s/(N*N)}
+ function exactE(z){return z.reduce((s,o)=>s+o.w*o.w*o.r*o.r*(o.m||o.n?.25:.5),0)}
+ function predict(z,m,n){const a=Math.abs(z[0].a),b=Math.abs(z[1].a),c=z[2].a,hi=a+b,lo=Math.abs(a-b),d=Math.min(...[-1,1].flatMap(i=>[-1,1].map(j=>Math.abs(c+i*a+j*b))));if(Math.min(a,b)<.16||d<.10)return null;const eps=z.slice(3).reduce((s,o)=>s+Math.abs(o.a),0),grad=z.slice(3).reduce((s,o)=>s+Math.abs(o.a)*Math.hypot(o.m,o.n),0),margin=Math.sqrt(Math.max(0,(d-eps)*Math.min(a*m*m,b*n*n)))-grad;if(d<=eps||margin<=0)return null;
+ let val,regime;if(c>hi){val=[1,0,0,0];regime="positive"}else if(c< -hi){val=[0,1,0,0];regime="negative"}else if(c>lo){val=[1,m*n,-m*n,m*n];regime="negative_disks"}else if(c< -lo){val=[m*n,1,m*n,-m*n];regime="positive_disks"}else {let k=a>b?m:n;val=[k,k,0,0];regime=a>b?"x_strips":"y_strips"}
+ return {val,regime,d,margin,eps,grad}}
+ function grid(z,N){const V=N*N,sg=new Uint8Array(V),par=new Int32Array(V);let vp=0,vm=0,ep=0,em=0,fp=0,fm=0;
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){let k=i*N+j;let x=2*pi*(i+.137)/N,y=2*pi*(j+.293)/N;let f=0;for(const o of z)f+=o.a*Math.cos(o.m*x+o.n*y+o.s);sg[k]=f>0?1:0;par[k]=k;vp+=sg[k];vm+=1-sg[k]}
+ function root(i){while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i}
+ function edge(i,j){if(sg[i]!==sg[j])return;let a=root(i),b=root(j);if(a!==b)par[b]=a;if(sg[i])ep++;else em++}
+ function face(a,b,c){if(sg[a]===sg[b]&&sg[b]===sg[c]){if(sg[a])fp++;else fm++}}
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=i*N+j,b=((i+1)%N)*N+j,c=i*N+(j+1)%N,d=((i+1)%N)*N+(j+1)%N;edge(a,b);edge(a,c);edge(a,d);face(a,b,d);face(a,c,d)}
+ let cp=0,cm=0;for(let i=0;i<V;i++)if(root(i)===i){if(sg[i])cp++;else cm++}return [cp,cm,vp-ep+fp,vm-em+fm]}
+ const pairs=[[1,1],[2,3],[4,5],[6,4]],rows=[],max={energy:0},regimes={},dynamic={};let scans=0,skipped=0,staticCount=0,timeCount=0,minMargin=Infinity;
+ for(const[m,n]of pairs)for(let k=0;k<3;k++){const x=extras(k),phs=[-2.3,-1.2,0,1.2,2.3].map(c=>[0,0,Math.acos(c/R[2])]);const q=[.21,.53,1.03];const cases=[...phs.map(p=>({p,t:0,typ:"static"})),...Array.from({length:26},(_,j)=>({p:q,t:j*.23,typ:"time"}))];let rset=new Set(),base=null;
+ for(const v of cases){const z=state(m,n,v.p,v.t,x),E=exactE(z),e=energy(z);max.energy=Math.max(max.energy,Math.abs(e/E-1));assert(Math.abs(e/E-1)<1e-12,"energy");if(base===null)base=E;assert(Math.abs(E/base-1)<1e-13,"energy match");const pred=predict(z,m,n);if(!pred){skipped++;continue}const a=grid(z,96),b=grid(z,192);scans+=2;assert(a.every((v,i)=>v===pred.val[i]),"coarse "+JSON.stringify({m,n,k,v,a,pred}));assert(b.every((v,i)=>v===pred.val[i]),"fine "+JSON.stringify({m,n,k,v,b,pred}));regimes[pred.regime]=(regimes[pred.regime]||0)+1;minMargin=Math.min(minMargin,pred.margin);if(v.typ==="static")staticCount++;else{timeCount++;rset.add(pred.regime)}if(k===0&&m===4&&n===5&&v.typ==="static")rows.push({c:z[2].a,E,regime:pred.regime,counts:b});}
+ dynamic[`${m},${n},${k}`]=[...rset];assert(rset.size>=2,"no time topology contrast")
+ }
+ return {scans,skipped,staticCount,timeCount,energyChecks:4*3*31,max,minMargin,regimes,dynamic,rows}
+}
+console.log(JSON.stringify(certificate()));
+```
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact native wave energy, nodal domain classifier and explicit perturbation margin, including independently measurable multiplication via covering and topology changes at fixed modal energies. RETIRED / SUPERSEDED as sufficient arithmetic mechanism: multiplication of connected component counts from prepared periodic covering is not an invariant or an independently selected prime structure. No new fundamental physical law, no broad falsification of RH-as-physics and no user notification warranted. P1/G1 OPEN. Next: do not repeat scalar sign or rotor scans; check board, seek an integer-valued observable constrained by a local dynamical conservation law (not a prepared Fourier index or ordinary winding) with genuine changes to geometry and independent energy measurement, or establish a precise obstruction for a new class. Preserve previous research, old gates, workflows and schedules.
