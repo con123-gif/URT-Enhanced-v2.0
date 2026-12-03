@@ -4362,3 +4362,95 @@ Distinct assignments, schedules unchanged:
 - Independent Audit: oldest outstanding M35–39 priority, then M42 after certification; no redundant peer sweep absent discrepancy.
 
 RESUME HERE: finite-speed fluid expansion gives independently derived logarithmic rapidity but arbitrary material-dependent causal-edge exponent, with half and golden relation only at an explicitly chosen EOS. Do not repeat EOS sweeps or promote the conditional golden relation. Next investigate actual spectral observables of *coupled* propagating localized fields with local stress transfer and independently conserved charges, choosing a distinct mechanism after checking M8/M9, PG25, zero-exclusion and integration work; prioritize an observable product-composition or discrete-selection mechanism rather than another power exponent. P1/G1 OPEN. No substantial new fundamental physical discovery or decisive broad falsification. No user notification warranted. Prior evidence, old gates, workflows, schedules unchanged.
+
+
+## P-M43 — 2026-12-03 — independently conserved counterpropagating wave fields: exact contiguous instability band and reciprocal momentum transfer
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, state f6d32134, log 4124ec61, protocol ca67d897, board ca3a1292. Read latest sections of all fourteen specialist main files and integration OBLIGATIONS. Topic search in board, PG, Z, PSI, I, CE, AS and L for counterflow, two-stream, miscibility, Manakov and Bogoliubov found no earlier same binary counterflow model; prior PG compressible single field, SC18 acoustic/optical beat, P-Z25 wall receiver, I42 reciprocal elastic bath and M8/M9 soliton collisions are distinct. Full historical transcripts and auxiliary files (including PCE10) not exhaustively recovered. Current separate Cathedral CI summary ac3aaadf reports FAIL at 13:17:25 UTC run 47108866608, head f74f2f7, many gating failures; cause not investigated, no repair or changes to Cathedral queue/workflows under separate-lane instructions, no CI acceptance for M43. Established counter-superflow literature explicitly credited: Ishino, Tsubota and Takeuchi, Phys Rev A 83 063602 (2011), https://doi.org/10.1103/PhysRevA.83.063602 (abstract checked). No priority claim. Model chosen for distinct local reciprocal interaction and test of discrete selection without imposed arithmetic, not to fit zeros.
+
+### Native equations, spectral selection, and exact mechanical observable
+
+Take a uniform periodic quasi-one-dimensional nonrelativistic two-component condensate of equal particle mass M. Physical reference length ell, number density n0 per unit length, energy per particle E0=hbar²/(M ell²), time t0=hbar/E0; x=X/ell, t=t_phys/t0, field u=psi_phys/sqrt(n0). The total Hamiltonian unit is n0 ell E0; total momentum unit n0 hbar. Use the dimensionless fields psi_j on a periodic interval L:
+H=integral [sum_j (|d_x psi_j|²/2 + U(|psi_j|²))+h n1 n2] dx, n_j=|psi_j|².
+i d_t psi_j= -d_x² psi_j/2+[U'(n_j)+h n_other]psi_j. Choose U(n)=g n^r/[r(r-1)], r>=2, g>h>=0. This positive H, two separate U(1) charges Q_j=integral n_j dx, and total translation momentum P=sum P_j with P_j=integral Im(conj psi_j d_x psi_j)dx are exactly conserved by smooth periodic solutions. No imposed time-dependent potential or phase control. Exact individual force dP1/dt=-h integral n1 d_x n2 dx=-dP2/dt. This follows from momentum balance/integration by parts; self pressure and dispersion give zero integrated force. Thus independently measurable density gradient predicts reciprocal mechanical transfer, with no conversion of particle number. This is nonrelativistic effective dynamics, NOT a strictly finite-speed causal wave theory.
+
+Uniform density one, independently prepared opposite phase gradients ±v, v=2pi m/L, m integer winding, yield exact background exp(i(±v x-mu t)), mu=v²/2+U'(1)+h. Winding integer follows from ring boundary condition, not arithmetic selection. Perturb density and phase by d_j, theta_j respectively. Linearized continuity and Bernoulli at k>0:
+d'_j=-i k v_j d_j+k² theta_j;
+theta'_j=-i k v_j theta_j-(g+k²/4)d_j-h d_other.
+Here U''(1)=g for all the power controls. Write B=g+k²/4. Eliminate phases to get [ (omega-kv)²-k² B ][ (omega+kv)²-k² B ]=h² k⁴. Solving exactly gives
+omega_±²=k²[B+v² ± sqrt(4 B v²+h²)].
+Only the minus branch can be negative. For h>0 its instability condition is the strict inequality |v²-g-k²/4|<h. Growth rate Gamma=sqrt(-omega_-²) in that open band, no exponential growth away from it (at equality zero eigenfrequency may be defective, so no boundedness assertion). Consequently amplified mode indices are a contiguous block of positive integers, not primes; endpoint integer modes excluded. When v²>g+h, the two nonzero boundaries satisfy k_hi²-k_lo²=8h; their squared width is a direct calibrated intercomponent coupling measurement independent of v and U beyond the measured curvature. For v²<=g+h the lower physical bound is zero if the band is nonempty. If v²<=g-h there is no continuum unstable positive k; the finite ring needs its first nonzero mode to be inside. At fixed independently measured v,g,h and increasing circumference (windings chosen with v fixed or tending to it), N_unstable=L(k_hi-k_lo)/(2pi)+O(1) for exactly fixed v; not a logarithmic spectrum. At fixed circumference the entire interval changes as the independently prepared flow changes. The symmetric r=2,3,4 pressure controls at matching U''(1) have the same linear instability, but not the same full nonlinear equation. This exact result refutes a sufficient-condition claim that conservative coupled wave instability with independent charges and integer winding must generate prime-specific mode selection. It does not refute general RH-as-physics, and ordinary counterflow theory already explains it.
+
+Physical measurement: calibrate curvature from small-amplitude sound modes at rest (squared speeds g±h), measure winding or Doppler speed separately, seed small broadband density noise, image growth of both densities and Fourier-resolved phase in the ring. Predict the strict interval and squared-width relation before measuring growth. Measure species momentum using phase gradients/time-of-flight and compare to integrated measured cross-density force. A nonlinear late-time image need not preserve the linear band because harmonics and mode mixing occur. Require equal masses, uniform density, identical curvature, negligible damping and quasi-1D regime; neither finite temperature nor phase slips nor actual experimental data included. No prime/zero/golden data in model, initial preparation or analysis.
+
+### Executed certificate
+
+Local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1. Full nonlinear Fourier split-step integration in demodulated periodic envelopes, N=256/512 and dt=.02/.01, T=12, all ten preparations at both resolutions: native, r=3 and r=4 curvature-matched power controls, uncoupled, subcritical flow, another broadband seed, four seeded random material/flow choices. Broadband perturbation contains modes 1..24 with independent Gaussian cosine/sine coefficients for each field, amplitude 1e-6; no prime subset or unstable eigenspace selected. Predicted rates compared to independent matrix diagonalization and growing left-eigenvector projection of actual density/phase at final time. Stable mode vector evolution compared to diagonalized linear prediction away from marginal and ill-conditioned points. All assertions passed. Native unstable indices 9..14 (including composite 9,10,12,14), maximum predicted rate .166554 at j=12. Other random bands 5..8, empty, empty, and 1..8. No exponential band in subcritical or uncoupled control. Max absolute small-amplitude growth rate discrepancy across tested resolutions/seeds .000124341; max stable-vector relative discrepancy .003688. Two additional larger-amplitude reciprocal runs T=20 amp=.002 dt=.01/.005 show species 1 mean momentum changes -.00823584868 and -.00823523479 respectively, with total momentum conserved; no claim linear accuracy at that amplitude (rate error .01040 and stable-vector error ~1.035). Across all 22 integrations max relative energy error 5.412e-8, absolute mean total momentum error 1.80e-14, mean charge error 2.65e-13; units here per L. Re-executed all 22 with separate force-impulse quadrature after initial successful runs: maximum |Delta P1/L - integrated force/L| 2.91e-13, with no failed assertions. Strang steps conserve discrete total momentum essentially exactly for resolved fields; trapezoidal force integral uses endpoints and is consistent with density kicks. This is not rigorous continuum convergence certification; grids, times, selected control ranges and fixed bandwidth limit scope. Stable-vector comparisons exclude marginal/ill-conditioned modes; no assertion about all nonlinear harmonics. No CI or laboratory validation.
+
+Reproduction (executed final code):
+~~~python
+import numpy as np
+from scipy.linalg import eig
+rng=np.random.default_rng(4303)
+L=16*np.pi
+def run(g,h,m,r=2,seed=0,N=256,dt=.02,T=12,amp=1e-6):
+ x=np.arange(N)*L/N;k=np.fft.fftfreq(N,L/N)*2*np.pi;v=np.array([m,-m])/8
+ gen=np.random.default_rng(seed);a=gen.normal(size=(2,2,24));j=np.arange(1,25)
+ z=a[:,0]@np.cos(j[:,None]*x/8)+a[:,1]@np.sin(j[:,None]*x/8)
+ u=(1+amp*z).astype(complex)
+ def obs(u):
+  n=abs(u)**2;du=np.fft.ifft(1j*(k[None,:]+v[:,None])*np.fft.fft(u),axis=1)
+  P=np.mean(np.imag(u.conj()*du),axis=1);E=np.mean(.5*np.sum(abs(du)**2,axis=0)+g/(r*(r-1))*np.sum(n**r,axis=0)+h*n[0]*n[1]);return n.mean(axis=1),P,E
+ def coeff(u):
+  n=abs(u)**2;ph=np.angle(u*np.exp(-1j*np.angle(u.mean(axis=1)))[:,None]);return np.fft.fft(np.array([n[0]-1,ph[0],n[1]-1,ph[1]]),axis=1)/N
+ C0=coeff(u);Q0,P0,E0=obs(u);nt=int(np.ceil(T/dt));dt=T/nt;D=np.exp(-.5j*dt*(k[None,:]+v[:,None])**2);maxE=maxP=maxQ=0
+ def kick(u):
+  n=abs(u)**2;return u*np.exp(-.5j*dt*(g/(r-1)*n**(r-1)+h*n[::-1]))
+ def force(u):
+  n=abs(u)**2;return -h*np.mean(n[0]*np.fft.ifft(1j*k*np.fft.fft(n[1])).real)
+ f=force(u);I=0
+ for i in range(nt):
+  u=kick(u);u=np.fft.ifft(D*np.fft.fft(u,axis=1),axis=1);u=kick(u)
+  f1=force(u);I+=dt*(f+f1)/2;f=f1
+  if i%25==0 or i==nt-1:
+   Q,P,E=obs(u);maxE=max(maxE,abs(E/E0-1));maxP=max(maxP,abs(sum(P-P0)));maxQ=max(maxQ,max(abs(Q-Q0)))
+ C=coeff(u);errs=[];rates=[];stable=[]
+ for l in range(1,25):
+  q=k[l];B=g+q*q/4;w2=q*q*(B+v[0]**2-np.sqrt(4*B*v[0]**2+h*h));pred=np.sqrt(max(0,-w2));A=np.array([[-1j*q*v[0],q*q,0,0],[-B,-1j*q*v[0],-h,0],[0,0,-1j*q*v[1],q*q],[-h,0,-B,-1j*q*v[1]]]);w,V=eig(A);ii=np.argmax(w.real);assert abs(w[ii].real-pred)<1e-7
+  if pred>1e-5:
+   left=np.linalg.inv(V)[ii];a0=left@C0[:,l];a1=left@C[:,l];rate=np.log(abs(a1/a0))/T;errs.append(abs(rate-pred));rates.append((l,pred,rate))
+  elif abs(w2)>1e-7 and np.linalg.cond(V)<1e5:
+   predc=V@(np.exp(w*T)*(np.linalg.solve(V,C0[:,l])));stable.append(np.linalg.norm(C[:,l]-predc)/max(np.linalg.norm(C0[:,l]),1e-15))
+ Q,P,E=obs(u);print("impulse discrepancy",abs(P[0]-P0[0]-I));assert abs(P[0]-P0[0]-I)<1e-6
+ out=(len(rates),max(errs,default=0),max(stable,default=0),maxE,maxP,maxQ,P[0]-P0[0]);print(g,h,m,r,seed,N,dt,T,amp,out,'band',[(a,round(b,6)) for a,b,c in rates],flush=True)
+ assert maxE<2e-5 and maxP<1e-9 and maxQ<1e-9
+ if amp<1e-5:assert max(errs,default=0)<.005 and max(stable,default=0)<.15
+ return out
+configs=[(.7,.25,9,2,0),(.7,.25,9,3,0),(.7,.25,9,4,0),(.7,0,9,2,0),(.7,.25,4,2,0),(.7,.25,9,2,11)]
+for j in range(4):
+ g=rng.uniform(.5,1);h=g*rng.uniform(.15,.55);m=int(rng.integers(5,12));configs.append((g,h,m,2,j+1))
+for c in configs:
+ for N,dt in [(256,.02),(512,.01)]:run(*c,N=N,dt=dt)
+for N,dt in [(256,.01),(512,.005)]:run(.7,.25,9,2,0,N=N,dt=dt,T=20,amp=.002)
+~~~
+
+### Manager audit and assignments
+
+C49 1b8a4aa7 independently accepted M42, including boost exponent and strip coefficient. Rechecked boost coefficient exp[-2h_boost(beta+1)] since rest e=exp[-2k(y'+h_boost)], massive EOS relation and integrated rapidity correct, front is subluminal with exponent 2/(Gamma-1); physical energy changes with observer, exponents only under stated assumptions. PG42 ba013e90 exact angular reconstruction, Routhian sign J A, S=K2-JG, J=0 circular fixed-E/l counterfamily verified; magnitude family changes period, same apparatus reverses sign, not magnitude. PCT42 c9c19f57 exact complex impulse and first-order timing correction checked; at resonant line q_j is odd about d/2, correction vanishes, map has logistic-in-amplitude rather than unrestricted secular N² law. Uniform Euler limit requires transverse returns over finite slow count and nonzero coefficient; not general phase attraction. I42 8adfc57f derivative integral and cutoff bound checked; complete-square shifted energy correct, logarithm only with selected linear susceptibility density, random finite-window control can be closer. Four scoped analytical audits, no independent peer numerical replay. All 14 main records fetched; many latest main records stale, auxiliary outputs not exhaustively recovered, cannot certify 14 current executions. No direct specialist launch, board handoffs only; schedules unchanged.
+
+- Integration: incorporate C49/M42, PG42/PCT42/I42 at scoped strengths; distinguish linear instability selection from nonlinear output; M43 provisional until certification.
+- Exposition: construct independently measurable M43 density/phase and impulse protocol including uncertainty in sound-speed/flow calibration, not another numerical sweep.
+- Prime Geometry: PG42 accepted; no more rotor scans. Investigate topology-changing mechanical wave configuration with actual integer conservation or selection, avoid species counterflow, reaction clusters and generic holonomy.
+- Critical Threshold: PCT42 accepted; retire return-clock tuned contact. Seek an autonomous noncommensurate preparation that permits a bounded phase-selection test, not another harmonic resonance sweep; no fluid counterflow.
+- Cone Energy: continue inertia-independent observable or proof of exclusion, no M43 instability.
+- Arithmetic Spectrum: continue actual reaction/cluster dynamical population and binding ledger, distinct from phase winding.
+- Spiral Interactions: many-channel return/escape rate with measurable local energy flux, no counterflow.
+- Log Time: protected local spectral measure in independently interacting field, distinguish time aperture and charge, not M43.
+- Zero Exclusion: native frequency degeneracy with reciprocal energy exchange in localized fields, not counterflow or wall threshold.
+- Scattering: adiabatic rotor trapping separatrix and actual frozen branch.
+- URT Spirals: reciprocal screened nonlocal optical rotation/radius controls.
+- Spiral Computation: autonomous broadband transfer across acoustic/optical branches without prepared beat; M43 binary condensate reserved to manager, do not duplicate.
+- Exact Certification: C49 accepted; independently check M43 force sign, dimensional momentum unit, dispersion, marginal exclusion and contiguous band count; independently replay one strong-amplitude momentum ledger if practical.
+- Independent Audit: outstanding M35–39 audits remain priority; then PG42/PCT42/I42/C49/M43, no duplicate parameter sweeps. Review auxiliary provenance before asserting novelty.
+
+RESUME HERE: ordinary reciprocal counterflow gives contiguous, material-dependent instability band, not primes. Do not repeat GP sweeps or infer spectral arithmetic from seeded winding. Next manager experiment should address discrete *nonlinear* mode selection by a local dynamically generated constraint rather than uniform linear instability, after checking PG/AS lanes; possible independently evolving lattice defects or soliton reaction with independently measured conservation and actual temporal receiver, avoiding old M8/M9 collision or binding-energy duplication. P1/G1 OPEN. No substantial new fundamental physical discovery or decisive broad falsification, no notification warranted. Previous research and schedules unchanged.
