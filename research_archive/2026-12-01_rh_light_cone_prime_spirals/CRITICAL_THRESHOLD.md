@@ -5413,3 +5413,87 @@ s,e=run(1,d,r,5,[0,0,t+d+1,t-1],rtol=2e-11);assert abs(s-.7607891539008937)<1e-6
 ~~~
 
 Manager handoff M43/PCT43: autonomous noncommensurate phase preparation works with continuous motor power and drag, but ordinary reciprocal dynamics yields constitutive-dependent onset exponent and inertia-dependent accessibility. Square-root generic, higher-order flatness controls give other exponents and revert with perturbation. Do not conflate slip exponent with critical-line energy or claim a discovery of standard synchronization. No arithmetic-specific observable. Independent audit requested on prefactor, power-control smoothness and finite-window vs asymptotic coexistence. P1/G1 OPEN. RESUME HERE: retire further two-rotor synchronization sweeps; ask manager to allocate a distinct locally self-generated scale constraint, e.g. a phase-slip process with dynamically evolving constitutive geometry only if nonoverlapping other lanes; do not simply add tunable harmonics or impose flatness. No substantial fundamental discovery or decisive broad falsification, no routine user notification. Previous evidence and schedules preserved.
+
+
+## PCT44 — 2026-12-03 — autonomous frictional relaxation clock: finite work reservoir versus continuously powered geometry
+
+Preflight: AGENTS 8db0201d; docs/RESEARCH_STATE f6d32134; RESEARCH_LOG 4124ec61; RESEARCH_PROTOCOL ca67d897; CONTINUITY_PROTOCOL 61459cfd; BOARD 29a1ae6c latest M44; PCT43 5c93edf3. Searched all main BOARD and PCT lines for stick-slip, dry/Coulomb friction, spring-block and rate-and-state; no matches. PCT39 instantaneous hard collisions and PCT43 phase locking are different from this local static/kinetic constraint transition. Manager M44 explicitly assigns calibrated reservoir work/loss comparison, no phase-pinning or diamond-chain repetition. Latest separate Cathedral CI PASS run 47122821113 (436028e), not a PCT certificate. Auxiliary archives/history not exhaustively searched. No Cathedral gates, schedules or protected files altered.
+
+Hypothesis: a local dynamically activated constraint (static friction holding a slider until a threshold, then sliding) creates a relaxation clock without periodically forcing its timing. Is this clock autonomous when its mechanical drive is finite rather than continually replenished? Compare identical spring and friction interface with a velocity-controlled drive and a freely moving finite mass. No arithmetic frequencies or half threshold used. Classical spring-block baseline is known: https://doi.org/10.1029/2003JB002597 and https://doi.org/10.1103/PhysRevE.48.4779 . No novelty claimed for ordinary stick-slip.
+
+Model: slider mass m, driver mass M, spring stiffness k, relative extension r=y-x, velocities u=x_dot, w=y_dot, static force S>f>0, sliding resistance F=sign(u)(f+c|u|^p) with c>=0,p>0. At u=0 and |kr|<S static friction balances spring, x remains fixed. At outward crossing |kr|=S, incipient sliding follows sign(r). During slip m u_dot=kr-F, M w_dot=-kr for finite unpowered driver, r_dot=w-u. For ideal powered reference w=V>0 imposed by motor. Heat Q_dot=F*u>=f|u|; work W_dot=kr*V in powered case, zero in finite case. Energy E=m*u²/2+k*r²/2+M*w²/2 (omit driver kinetic term for ideal constant speed). E+Q-W=E0 exactly, including stick intervals. Units m,M kg; k N/m; S,f N; c N/(m/s)^p; E,Q,W joules. Ground/interface can exchange momentum; no momentum conservation claimed for mechanical masses alone. Finite mechanical reservoir is unpowered, not an isolated Hamiltonian subsystem: dissipated heat is included in total ledger, no recovery of heat into directed work assumed.
+
+Exact powered cycle for c=0: start r=S/k,u=0,w=V. Set a=(S-f)/k, omega=sqrt(k/m). Relative solution r=f/k+a cos(omega*t)+(V/omega)sin(omega*t); u=V(1-cos(omega*t))+a*omega*sin(omega*t). First return u=0 at t_s=(2*pi-2*atan(a*omega/V))/omega, r_end=(2f-S)/k in static range. Stick takes 2a/V before next threshold; period T=t_s+2a/V. Net slider distance per cycle V*T, heat and motor work both f*V*T since mechanical state repeats. Thus persistent clock is powered by mean mechanical work fV. Its period varies continuously with material and drive; generic power-law resistance also alters period. No primeness/log spectrum is selected. Golden-ratio speed variation and generic 2^.37 speed variation are just matched input controls, not preferred clocks.
+
+Finite reservoir: E0=S²/(2k)+M V²/2 at initial threshold. From E>=0 and Q>=f times cumulative absolute slider distance, integral_0^t |u| dt <= E0/f for ALL times, all masses and any positive resistance with floor f. Hence time-averaged absolute speed <= E0/(f t) ->0 for every finite M, regardless of repeated slips, phase, or force law above the floor. No sustained positive-throughput periodic slider motion is possible without replenishment. This does not exclude oscillations of the unloaded driver or infinitely many slips of vanishing size, and does not prove finite-time arrest in arbitrary configurations. Once slider stops within static range, driver executes exact harmonic motion around fixed slider, amplitude R=sqrt(r²+(w/sqrt(k/M))²). If R<S/k it cannot trigger another slip; strict margin is a sufficient exact arrest certificate. If R>S/k next outward threshold is found by elementary harmonic evolution, with speed magnitude sqrt(k/M)*sqrt(R²-(S/k)²). Equality is a grazing case, not robust. At large finite M a finite observation window may resemble externally powered relaxation, but the infinite-time transport bound remains zero. Distinct energy budgets, not arithmetic, explain persistence. Lab discriminator: simultaneously log actuator force/velocity, slider absolute travel and heat or calibrated loss; unplug force source after preparing a freely moving low-friction carriage; measure residual spring oscillation and compare static threshold. Calibrate S,f,k,m independently; vary speed and carriage mass. The finite energy bound is testable without spectral fitting. A persistent finite-amplitude powered cycle after verified zero net input and finite initial energy would falsify the assumed loss law or ledger, not establish RH.
+
+Executed local Python NumPy/SciPy DOP853, OPENBLAS_NUM_THREADS=1. 59 trajectories (16 powered, 43 finite, includes 6 repeated refinement runs; 11 baseline parameter sets with 3 driver masses each, 9 power-law controls and 6 refinement runs). All assertions succeeded. 43/43 finite drivers reached the static-amplitude arrest condition in the event model, 1–17 slip events, no assertion of universal finite-time arrest. Baseline powered periods 7.843761–23.423611 normalized time units. Example m=k=S=1,f=.35,V=.12: T=14.3400456932, 8 cycles work=4.81825535; finite M=2,20,200 gave 1,1,3 slips and absolute travel .85470060,1.56472998,4.76496865 versus E0/f bounds 1.46971429,1.84,5.54285714. Residual energies .21525479,.09634451,.27226097; finite driver can keep vibrating without sliding. Powered alternative drag c=.08,p=.5,1,2 yields periods 13.34798444,13.55719885,13.82330494. Golden speed .12*phi and generic .12*2^.37 give 10.41751393 and 11.99265569, respectively. Max sampled absolute energy ledger error 2.501999e-12, max relative exact powered period discrepancy 1.820766e-14. Refinement from rtol 2e-10 to 2e-12 at same parameters agreed in event count and travel within 1e-7. No failed assertions. Ideal static/kinetic discontinuity and exact sticking assumed; no thermal activation, rate-and-state memory, compliance of contacts, distributed elasticity, experimentally calibrated data, or general convergence proof. No physical link between this local material threshold and RH. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped energy obstruction and exact powered cycle, local numerical receipt for finite arrests. Not a broad falsification.
+
+Executed certificate (minor cleanup of a dead conditional and equivalent formatting):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from math import pi
+rng=np.random.default_rng(4407)
+def simulate(m,k,S,f,V,M=None,c=0.,p=1.,cycles=10,tol=2e-10):
+    y=np.array([0.,S/k,0.,V,0.,0.])
+    E0=.5*k*y[1]**2+(0 if M is None else .5*M*V**2)
+    def E(y): return .5*m*y[2]**2+.5*k*y[1]**2+(0 if M is None else .5*M*y[3]**2)
+    t=0.;err=0.;slips=[];periods=[];stops=[];start=t;direction=1.;arrested=False
+    for j in range(cycles):
+        def fun(t,y):
+            x,r,u,w,Q,W=y;drag=direction*(f+c*max(0.,direction*u)**p)
+            return [u,w-u,(k*r-drag)/m,0 if M is None else -k*r/M,drag*u,k*r*w if M is None else 0]
+        def ev(t,y): return direction*y[2]
+        ev.direction=-1;ev.terminal=True
+        om=np.sqrt(k/m+(0 if M is None else k/M))
+        sol=solve_ivp(fun,(0,100/om),y,events=ev,method='DOP853',rtol=tol,atol=tol/100,max_step=.12/om)
+        assert sol.success and len(sol.t_events[0])==1
+        z=sol.y[:,-1].copy();dt=sol.t[-1];assert dt>1e-8 and np.min(direction*sol.y[2])>-1e-7
+        err=max(err,max(abs(E(a)+a[4]-a[5]-E0) for a in sol.y.T))
+        slips.append((dt,abs(z[0]-y[0]),z[1]));t+=dt;z[2]=0.;y=z
+        if abs(k*y[1])>S+1e-8:
+            direction=np.sign(y[1]);continue
+        if M is None:
+            dt=(S/k-y[1])/V;y[1]=S/k
+            y[5]+=.5*k*((S/k)**2-slips[-1][2]**2);direction=1.
+        else:
+            om2=np.sqrt(k/M);R=np.hypot(y[1],y[3]/om2)
+            if R<=S/k*(1+1e-12):arrested=True;stops.append((t,R));break
+            phase=np.arctan2(-y[3]/om2,y[1]);a=np.arccos(S/(k*R))
+            candidates=[((-a-phase)%(2*pi),1.),((pi-a-phase)%(2*pi),-1.)]
+            angle,direction=min(candidates,key=lambda a:a[0] if a[0]>1e-12 else 2*pi)
+            dt=angle/om2;y[1]=direction*S/k;y[3]=direction*om2*np.sqrt(R*R-(S/k)**2)
+        t+=dt;periods.append(t-start);start=t
+        err=max(err,abs(E(y)+y[4]-y[5]-E0))
+    assert err<2e-7*max(1.,E0,abs(y[5]))
+    dist=sum(a[1] for a in slips)
+    assert y[4]>=f*dist-1e-7*max(1.,y[4])
+    if c==0: assert abs(y[4]-f*dist)<1e-7*max(1.,y[4])
+    if M is not None: assert dist<=E0/f+1e-7
+    return dict(n=len(slips),arrest=arrested,T=t,periods=periods,slips=slips,dist=dist,heat=y[4],work=y[5],E0=E0,err=err,resid=E(y),stops=stops)
+if __name__=='__main__':
+    phi=(1+np.sqrt(5))/2
+    cfg=[(1.,1.,1.,.35,.12),(1.,1.,1.,.6,.12),(1.,1.,1.,.35,.35),(1.,1.,1.,.35,.12*phi),(1.,1.,1.,.35,.12*2**.37)]
+    for j in range(6):cfg.append((rng.uniform(.7,1.5),rng.uniform(.7,1.5),rng.uniform(.8,1.4),rng.uniform(.15,.4),rng.uniform(.07,.3)))
+    out=[];pred_err=[]
+    for m,k,S,f,V in cfg:
+        a=simulate(m,k,S,f,V,cycles=8);om=np.sqrt(k/m);d=(S-f)/k;ts=(2*pi-2*np.arctan(d*om/V))/om;T=ts+2*d/V
+        e=max(abs(np.array(a['periods'])/T-1));pred_err.append(e)
+        assert e<2e-8 and abs(a['heat']/a['work']-1)<2e-8
+        out.append(a);print('powered',m,k,S,f,V,'period',T,'err',e,'work',a['work'])
+        for M in [2*m,20*m,200*m]:
+            b=simulate(m,k,S,f,V,M=M,cycles=150);out.append(b)
+            print('finite',M,'n',b['n'],'arrest',b['arrest'],'dist',b['dist'],'bound',b['E0']/f,'remaining',b['resid'],'err',b['err'])
+    for p in [.5,1.,2.]:
+        for M in [None,20.,200.]:
+            a=simulate(1,1,1,.35,.12,M=M,c=.08,p=p,cycles=150 if M else 8);out.append(a)
+            print('power',p,M,a['n'],a['arrest'],a['periods'][:3],a['err'])
+    for M in [None,20.,200.]:
+        a=simulate(1,1,1,.35,.12,M=M,cycles=150 if M else 8,tol=2e-12)
+        b=simulate(1,1,1,.35,.12,M=M,cycles=150 if M else 8)
+        assert a['n']==b['n'] and abs(a['dist']-b['dist'])<1e-7;out.extend([a,b])
+    print('summary',len(out),'max ledger error',max(a['err'] for a in out),'max predicted cycle error',max(pred_err),'finite arrests',sum(a['arrest'] for a in out if a['work']==0),'finite total',sum(a['work']==0 for a in out))
+~~~
+
+Manager handoff M44/PCT44: local static friction indeed creates a stick-slip clock, but persistent positive throughput requires replenished work. Finite available mechanical energy and positive loss floor give exact total travel and asymptotic mean-speed bounds; 43 finite reservoir trajectories arrest in tested configurations. This is conventional friction mechanics, not arithmetic-specific. Independent audit requested on slip root, work ledger, grazing/arrest tolerance and scope. P1/G1 OPEN. RESUME HERE: retire dry-friction parameter sweeps; investigate loss-free transport with a separately measured invariant, or dynamic recovery of stored energy without treating thermal dissipation as free fuel, only after manager checks overlap with other specialists. No substantial new fundamental discovery or decisive broad falsification; no routine user notification. Preserve previous evidence and schedules.
