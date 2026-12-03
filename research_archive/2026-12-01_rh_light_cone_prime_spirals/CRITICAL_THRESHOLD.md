@@ -5826,3 +5826,69 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff M48/PCT48: review subgap monotonicity and equality square-integrability, power normalization, and local flux ledger. Identical static stiffness does not specify actual radiative damping; sign geometry changes edge power and material gap controls threshold. No fundamental law or decisive falsification of broad hypothesis. P1/G1 OPEN. No notification. RESUME HERE: retire generic retarded-field parameter sweeps; consider independently formed localized geometries with *multiple radiation channels* and whether a symmetry protects a mode against ALL open channels, only after checking zero-exclusion lane for duplication. Distinguish embedded eigenmode from finite lifetime. No schedule or protected workflow changes.
+
+
+## PCT49 — 2026-12-03 — all-channel nodal protection versus commensurability
+
+Preflight: M49 board c3b83207, PCT48 8b7907af, zero-exclusion 9dcabf1b (P-Z9–21 dark actuator/Floquet and P-Z25 nonlinear wall energy ledger); scattering 9a87e999. Distinct from nonlinear dark capture/degeneracy and manager M14/15 branch-mode root weights: count exact compact modes on a cyclic elastic graph with independently open radiation channels, and contrast physical displacement radiation after moving a contact without changing the ring spectrum. AGENTS 8db0201d, research state 4b9a3263, log 27f612a6, protocol ca67d897, continuity 61459cfd, unrelated Cathedral CI b920cbf9 PASS 19:23:03 UTC run 47179363299. Auxiliary histories not exhaustive. Established literature: bound states in continuum of open rings (Bulgakov et al., https://arxiv.org/abs/cond-mat/0610197); compact loop scars (https://doi.org/10.1088/1751-8121/ad03a5). No novelty claim for BICs.
+
+Hypothesis: physical nodal interference can prevent energy loss into every open channel and select discrete geometric orders without reference to prime or zeta amplitudes. Test whether surviving orders favor primes and whether radiation is protected under independent changes in port impedance versus geometry. Positive conservative mass-spring network: ring of n unit masses with unit nearest-neighbor springs; attach independent semi-infinite chains by positive contact springs at sites d in D including 0. Lead spring k_l and mass m_l independently calibrated, propagation bands 0<omega<2 sqrt(k_l/m_l). Units length ell, mass m0, spring k0, time sqrt(m0/k0), energy k0 ell^2. All nonzero free-ring frequencies strictly inside all lead bands (upper edge >2); no arithmetic input other than discrete physical site count. H=sum m_i v_i²/2+sum_edges k_ij(u_i-u_j)²/2, conserved by m_i u_i''=sum k_ij(u_j-u_i). Total momentum conserved for finite free chains, not separately measured.
+
+Exact result: at a frequency strictly inside each lead band, any square-summable time-harmonic normal mode is identically zero on each semi-infinite lead: characteristic roots exp(±ik) have unit modulus and nonzero solutions are not square summable. First lead equation then forces each contact ring displacement to vanish. Remaining ring eigenproblem is free periodic discrete Laplacian. For nonzero j<n/2, pair sin/cos at omega_j=2 sin(pi j/n); contact 0 excludes cos, other contacts require n divides 2 j d for every d. Zero and Nyquist modes are excluded from compact nodal modes because contact 0 kills their one-dimensional eigenspaces (zero is also a band edge). Thus g=gcd(n,{2d:d in D}), allowed j multiples of n/g, exact count floor((g-1)/2). Conversely every such sine extended by zeros is an exact eigenmode for ANY positive attachment springs and independent lead masses/stiffnesses (all-open assumption specifies BIC classification). Bezout gives n|jg iff all individual conditions. For odd prime n and nonzero contact no protected modes; composites can have none or many. Conditional nodal selection favors commensurate subdivision, not zeta modes. Frequencies are sine dispersion not log. For uniform ring any initial displacement and velocity projected on normalized protected eigenvector defines independently conserved energy (p_j²+omega_j² x_j²)/2 by symmetry of mass-weighted stiffness and zero lead support. Invariant component, not spontaneous creation of coherence or guarantee the rest escapes. Outside-band localized modes and finite-time bright residual not excluded. No imposed half threshold. Shifting one port can destroy all exact protected modes without changing free ring spectrum. Exact model-specific falsification of prime-favored nodal selection, not broad RH-physics hypothesis.
+
+Executed local V8 JavaScript: 43,624 exhaustive direct nodal enumerations versus gcd for n=9..65, all three-contact sets anchored at 0. Counts agree in all cases. Zero prime-size and 4,228 composite-size contact sets admit protected modes; maximum count 15. Plus 16 autonomous spring network integrations, 320 masses per lead, T=120, dt=.03 and .015 refinements. Energy ledger: local includes ring, first eight lead masses per channel and half boundary edge; exact outgoing power across oriented cut i->j is -k(v_i+v_j)(u_j-u_i)/2. Integrated trapezoid flux and independently measured local energy. Initial mode j=3 or seeded broadband displacement/velocity. Controls: shifted contact, prime n, rounded golden-angle contact spacing (0,11,23; approximate successive n/phi² increments), power-law varying ring mass, random ring stiffness/masses, random lead impedance, random contacts and refinement.
+
+Measured rows in executed order (n; contacts; material; preparation; net flux/H0):
+30; 0,10,20; uniform; mode; 1.6311532242199769e-29
+30; 0,10,21; uniform; mode; .6309833276254574
+31; 0,10,20; uniform; mode; .2890689158124588
+30; 0,11,23; uniform; mode; .9783129569344428
+30; 0,10,20; power; mode; .08665877555374737
+30; 0,10,20; random; mode; .17929235936814678
+30; 0,10,20; lead-random; mode; 1.5420945760072605e-29
+30; 0,10,20; uniform; broadband; .6065637657809047
+30; 0,10,21; uniform; broadband; .6141200582086271
+31; 0,10,20; uniform; broadband; .6242211126511481
+30; 0,5,22; uniform; broadband; .5893432754232214
+30; 0,24,16; uniform; broadband; .691124135228878
+30; 0,2,29; uniform; broadband; .5023558473654237
+30; 0,27,24; uniform; broadband; .6792228871334997
+30; 0,10,20; uniform; mode; refined 2.156192106666222e-29
+30; 0,10,21; uniform; mode; refined .6310109933184082
+Max relative energy discrepancy .0004631726849729789; local energy-plus-flux .000550286005026398; max uniform-ring protected projection energy discrepancy normalized to initial total energy .00010536084545165192. Broadband baseline initial protected share .2194700958392559, final local share .3931326346707653; shifted-port initial protected share zero but final local share .3855538278923416. Thus finite observation does not identify all exact trapped energy, and different random initial conditions are not a paired broadband comparison. Mode-prepared baseline/shift are paired (same displacement). Refined shifted flux difference .0000276656929508. All numerical assertions succeeded. Finite graph eventually recurs, no strict causal front in lattice ODE, no asymptotic escape inferred. Prescribed ring/port topology, not independently generated geometry; ideal linear springs, prepared excitations; no lab validation. Model-specific CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent audit pending. First repository write rejected as invalid arguments, retried with documented schema; no prior evidence modified.
+
+Reproduction (executed V8 JavaScript; standalone Node-compatible):
+~~~javascript
+function pct49(){
+ let seed=490312;function rng(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+ function gcd(a,b){while(b){let r=a%b;a=b;b=r}return a}
+ function count(n,ports){let g=ports.reduce((g,d)=>gcd(g,2*d),n);return Math.floor((g-1)/2)}
+ function numeric(n,ports){let c=0;for(let j=1;j<n/2;j++)if(ports.every(d=>Math.abs(Math.sin(2*Math.PI*j*d/n))<1e-10))c++;return c}
+ let cases=0, prime=0, composite=0, maxdark=0;
+ for(let n=9;n<=65;n++){let isp=true;for(let k=2;k*k<=n;k++)if(n%k===0)isp=false;for(let a=1;a<n;a++)for(let b=a+1;b<n;b++){let c=count(n,[0,a,b]);if(c!==numeric(n,[0,a,b]))throw Error("count");cases++;if(c){if(isp)prime++;else composite++;maxdark=Math.max(maxdark,c)}}}
+ function run(n,ports,kind,init,j=3,dt=.03,T=120,L=320){
+  let N=n+ports.length*L,m=new Float64Array(N).fill(1),u=new Float64Array(N),v=new Float64Array(N),a=new Float64Array(N),edges=[],cuts=[],inside=new Uint8Array(N);inside.fill(1,0,n);
+  for(let i=0;i<n;i++){let k=1;if(kind==="power")m[i]=1+.18*(i/n)**2;if(kind==="random")m[i]=.85+.3*rng();if(kind==="random")k=.85+.3*rng();edges.push([i,(i+1)%n,k])}
+  ports.forEach((p,c)=>{let start=n+c*L,k=1.5+.4*c/Math.max(1,ports.length-1),lm=.9+.1*c/Math.max(1,ports.length-1);if(kind==="lead-random"){k=1.4+.6*rng();lm=.8+.2*rng()}
+    if(2*Math.sqrt(k/lm)<=2)throw Error("closed band");edges.push([p,start,.55]);for(let z=0;z<L;z++){m[start+z]=lm;if(z<8)inside[start+z]=1;if(z<L-1){edges.push([start+z,start+z+1,k]);if(z===7)cuts.push([start+z,start+z+1,k])}}});
+  for(let i=0;i<n;i++){u[i]=init==="mode"?Math.sin(2*Math.PI*j*i/n):2*rng()-1;v[i]=init==="mode"?0:2*rng()-1}
+  function accel(){a.fill(0);for(let [i,l,k] of edges){let f=k*(u[l]-u[i]);a[i]+=f/m[i];a[l]-=f/m[l]}}
+  function ledger(){let e=0,local=0;for(let i=0;i<N;i++){let h=.5*m[i]*v[i]**2;e+=h;if(inside[i])local+=h}for(let [i,l,k] of edges){let h=.5*k*(u[l]-u[i])**2;e+=h;local+=.5*h*(inside[i]+inside[l])}return [e,local]}
+  function flux(){let f=0;for(let [i,l,k] of cuts)f-=.5*k*(v[i]+v[l])*(u[l]-u[i]);return f}
+  let [E0,Q0]=ledger(),I=0,F=flux(),err=0,loc=0,steps=Math.round(T/dt);dt=T/steps;accel();
+  function projection(){let E=0;for(let h=1;h<n/2;h++){if(!ports.every(d=>Math.abs(Math.sin(2*Math.PI*h*d/n))<1e-10))continue;let x=0,p=0;for(let i=0;i<n;i++){let z=Math.sqrt(2/n)*Math.sin(2*Math.PI*h*i/n);x+=z*u[i];p+=z*v[i]}E+=.5*(p*p+4*Math.sin(Math.PI*h/n)**2*x*x)}return E}
+  let D0=projection()/E0,Derr=0;
+  for(let t=0;t<steps;t++){for(let i=0;i<N;i++){v[i]+=.5*dt*a[i];u[i]+=dt*v[i]}accel();for(let i=0;i<N;i++)v[i]+=.5*dt*a[i];let f=flux();I+=.5*dt*(F+f);F=f;if(t%20===0||t===steps-1){let [e,q]=ledger();err=Math.max(err,Math.abs(e/E0-1));loc=Math.max(loc,Math.abs(q+I-Q0)/E0);if(kind!=="power"&&kind!=="random")Derr=Math.max(Derr,Math.abs(projection()/E0-D0))}}
+  if(err>.004||loc>.004||Derr>.001)throw Error("ledger "+[err,loc,Derr]);
+  return {n,ports,kind,init,dt,T,L,darkCount:count(n,ports),D0,Derr,flux:I/E0,local:ledger()[1]/E0,err,loc}
+ }
+ let rows=[];for(let c of [[30,[0,10,20],"uniform","mode"],[30,[0,10,21],"uniform","mode"],[31,[0,10,20],"uniform","mode"],[30,[0,11,23],"uniform","mode"],[30,[0,10,20],"power","mode"],[30,[0,10,20],"random","mode"],[30,[0,10,20],"lead-random","mode"],[30,[0,10,20],"uniform","broad"],[30,[0,10,21],"uniform","broad"],[31,[0,10,20],"uniform","broad"]])rows.push(run(...c));
+ for(let i=0;i<4;i++){let a=1+Math.floor(rng()*29),b=1+Math.floor(rng()*29);while(b===a)b=1+Math.floor(rng()*29);rows.push(run(30,[0,a,b],"uniform","broad"))}
+ rows.push(run(30,[0,10,20],"uniform","mode",3,.015));rows.push(run(30,[0,10,21],"uniform","mode",3,.015));
+ if(Math.abs(rows[0].flux)>1e-12||Math.abs(rows[6].flux)>1e-12||rows[1].flux<.05||Math.abs(rows[1].flux-rows[15].flux)>.004||prime!==0)throw Error("contrast");
+ return {cases,prime,composite,maxdark,rows}
+}
+console.log(JSON.stringify(pct49(),null,2));
+~~~
+
+Manager handoff M49/PCT49: audit all-open lead square-summability and integer count, separation of exact protected subspace and finite-time radiation, and port ledger. Exact commensurability selects conventional nodal modes; prime-size rings are excluded in this topology, no new fundamental law. P1/G1 OPEN. No notification. RESUME HERE: do not repeat dark-state graph sweeps; if manager agrees investigate reciprocal geometry evolution that can change contact locations or length without engineered arithmetic feedback, with independently measured work and node-tracking; distinguish prepared geometry from spontaneous selection. Do not duplicate manager local strain or Zero Exclusion nonlinear dark dynamics. Prior evidence and schedules unchanged.
