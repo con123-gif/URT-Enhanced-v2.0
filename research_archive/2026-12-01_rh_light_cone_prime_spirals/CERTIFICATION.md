@@ -7488,3 +7488,279 @@ for c in [(.7,.25,9,2),(.7,.25,9,3),(.7,0,9,2),(.7,.25,4,2),(.81,.17,10,2)]:
 ~~~
 
 Manager handoff: M43 independently accepted for stated model, with explicit warning that marginal linear growth is possible even at exactly zero exponential rate. Strong-amplitude density-force ledger independently reproduced. Scoped result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; new marginal control awaits independent audit. No arithmetic-specific physical law or decisive broad falsification, no user notification warranted. RESUME HERE: M43 assignment paid; do not repeat counterflow sweeps. Follow next manager nonlinear discrete-selection assignment, auditing whether arithmetic enters through a boundary or selected initial state. Prior evidence, protected workflows, and schedules unchanged.
+
+
+## C51 — 2026-12-03 — M44 independent certification: nonlinear checkerboard dephasing at exact marginality
+
+Physical hypothesis: exact mechanical compactness and neutral Floquet multipliers might ensure robustness and select a discrete arithmetic spectrum. Test the actual full conservative diamond chain against harmonic, alternative onsite power and independently chosen detuned-material controls. M44 BOARD and C50 (blob fa295311) read; root AGENTS, continuity, state/log/protocol and integration obligations fetched; historical auxiliary archives not exhaustively reviewed. M44's known compacton literature and no-priority caveat remain binding. The initial connector preflight used an invalid repository argument and was corrected; initial large directory listing was truncated; direct file retrieval succeeded. No old Cathedral gate, workflows, schedule or other lane file edited.
+
+Audit: differentiating the stated H gives exactly the manager's force signs, including the previous-cell contribution to hub force. Units t0=sqrt(M/K0), E0=K0 ell^2, k=K/K0, g=g_phys ell^(r-2)/K0 correct. The energy identity on q and -q with stationary hubs gives qdot²=2k(A²-q²)+(2g/r)(A^r-q^r); q=A sin(theta) yields the stated period. P'(A)<0 for g>0,r>2,A>0, zero for harmonic. Positive energy alone does not guarantee transverse stability. Fourier H_j Hermitian, conjugate paired, symplectic in the stated Hermitian convention. At even-N j=N/2 coupling vanishes; the arm common-mode variational equation is the scalar tangent equation and hub is independent. Unit multipliers are exact but do not imply bounded perturbations: differentiation of q(P(A),A)=A and qdot(P(A),A)=0 gives monodromy [1,0; f(A)P'(A),1] on the arm scalar coordinate and its velocity, f(A)=2kA+g A^(r-1). Second column follows from time-translation tangent normalized by qddot(0)=-f(A). Hence after m periods an initial displacement has velocity increment m f(A)P'(A) times displacement. Harmonic control has no shear. This establishes the marginal algebraic effect without numerical eigenvalue interpretation.
+
+Stronger finite-amplitude invariant: for even N, let a_even=q_+, a_odd=q_-, b_even=-q_-, b_odd=-q_+, with c_j=0 and matching velocities. Neighbor sums cancel exactly, and both q_± obey independent same-material nonlinear oscillator equations. Start with A±eps at rest. This is an exact real-space nonlinear solution, not a linearized instability claim: hub displacement identically zero while opposite arm cancellation within each cell fails. The two frequencies are continuously amplitude dependent; beat half-time pi/|omega_+-omega_-| scales as pi/(2 eps |omega'(A)|) for g>0, with physical time multiplied by t0. Measurable common arm displacement (a+b)/2 grows to order A through dephasing, not dissipative energy exchange or an exponentially unstable Floquet mode. Harmonic null stays at most eps. Not an attracting selection mechanism; checkerboard symmetry and initial conditions are prepared. This gives an explicit experiment distinguishing hub compactness from individual arm phase coherence, with zero net hub motion, conserved total energy and independently measurable arm zero crossings. No RH or arithmetic input. The j=N/2 shear is a scoped refinement of M44 rather than a claim of novel compacton physics.
+
+Executed JS sandbox independent fixed-step RK4 in real space, Simpson quadrature plus analytic derivative, finite-difference physical initial perturbations, two step resolutions. Eight one-period shear runs and eight finite-amplitude trajectories plus sixteen real-space one-period trajectories reconstructing the j=5 transverse monodromy via centered finite differences. Harmonic and sextic power controls and a detuned material control (.71,.83,1.23; investigator-selected, not randomly sampled) included; no random ensemble in this limited replay. No continuum, interval enclosures, long-time generic perturbation stability, apparatus or CI validation. All assertions executed. Full results:
+
+```json
+{
+  "rows": [
+    {
+      "A": 0.6,
+      "k": 1,
+      "g": 1,
+      "r": 4,
+      "steps": 512,
+      "P": 4.171526757715216,
+      "pred": -1.1607271871895841,
+      "shear": -1.1607271826072352,
+      "max": 0.5999898388552027,
+      "amplification": 29.999491942760137,
+      "T": 291.9129657001344,
+      "wp": 1.5122122373430875,
+      "wm": 1.5003739419434283,
+      "measured": [
+        1.512212236988079,
+        1.500373941489328
+      ],
+      "freqerr": 4.541003129077126e-10,
+      "hub": 0,
+      "energy": 1.9301580334030177e-9
+    },
+    {
+      "A": 0.6,
+      "k": 1,
+      "g": 1,
+      "r": 4,
+      "steps": 1024,
+      "P": 4.171526757715216,
+      "pred": -1.1607271871895841,
+      "shear": -1.1607271871444478,
+      "max": 0.5999955505459407,
+      "amplification": 29.999777527297034,
+      "T": 291.9129657001344,
+      "wp": 1.5122122373430875,
+      "wm": 1.5003739419434283,
+      "measured": [
+        1.5122122373114983,
+        1.5003739419311897
+      ],
+      "freqerr": 3.158917571965958e-11,
+      "hub": 0,
+      "energy": 6.139155850348743e-11
+    },
+    {
+      "A": 0.6,
+      "k": 1,
+      "g": 1,
+      "r": 6,
+      "steps": 512,
+      "P": 4.355914654979773,
+      "pred": -0.7163108167360352,
+      "shear": -0.7163108142310345,
+      "max": 0.5999878767210309,
+      "amplification": 29.999393836051546,
+      "T": 464.9455308098929,
+      "wp": 1.4463443705078947,
+      "wm": 1.438911775311358,
+      "measured": [
+        1.446344370035153,
+        1.438911775000521
+      ],
+      "freqerr": 4.727416236249837e-10,
+      "hub": 0,
+      "energy": 2.6862394530979827e-9
+    },
+    {
+      "A": 0.6,
+      "k": 1,
+      "g": 1,
+      "r": 6,
+      "steps": 1024,
+      "P": 4.355914654979773,
+      "pred": -0.7163108167360352,
+      "shear": -0.716310817175424,
+      "max": 0.5999966859034829,
+      "amplification": 29.999834295174143,
+      "T": 464.9455308098929,
+      "wp": 1.4463443705078947,
+      "wm": 1.438911775311358,
+      "measured": [
+        1.4463443704885417,
+        1.4389117752947997
+      ],
+      "freqerr": 1.935296367605588e-11,
+      "hub": 0,
+      "energy": 8.368672421710244e-11
+    },
+    {
+      "A": 0.6,
+      "k": 1,
+      "g": 0,
+      "r": 4,
+      "steps": 512,
+      "P": 4.442882938158273,
+      "pred": 0,
+      "shear": 1.6584823792076262e-9,
+      "max": 0.020000000000000018,
+      "amplification": 1.0000000000000009,
+      "T": 133.28648814474818,
+      "wp": 1.4142135623731247,
+      "wm": 1.4142135623731247,
+      "measured": [
+        1.4142135621058187,
+        1.4142135621058187
+      ],
+      "freqerr": 2.6730595514834476e-10,
+      "hub": 0,
+      "energy": 7.286381498161631e-10
+    },
+    {
+      "A": 0.6,
+      "k": 1,
+      "g": 0,
+      "r": 4,
+      "steps": 1024,
+      "P": 4.442882938158273,
+      "pred": 0,
+      "shear": 1.0343288725511711e-10,
+      "max": 0.020000000000000018,
+      "amplification": 1.0000000000000009,
+      "T": 133.28648814474818,
+      "wp": 1.4142135623731247,
+      "wm": 1.4142135623731247,
+      "measured": [
+        1.41421356235639,
+        1.4142135623563896
+      ],
+      "freqerr": 1.673505778398976e-11,
+      "hub": 0,
+      "energy": 2.2779667041561424e-11
+    },
+    {
+      "A": 0.71,
+      "k": 0.83,
+      "g": 1.23,
+      "r": 4,
+      "steps": 512,
+      "P": 4.314509636914328,
+      "pred": -2.121926618316349,
+      "shear": -2.121926610024801,
+      "max": 0.7099894141631669,
+      "amplification": 35.49947070815834,
+      "T": 195.28422257729991,
+      "wp": 1.4652347791362643,
+      "wm": 1.4475387672754962,
+      "measured": [
+        1.4652347786377322,
+        1.4475387668009139
+      ],
+      "freqerr": 4.985321044870261e-10,
+      "hub": 0,
+      "energy": 1.5569610045673699e-9
+    },
+    {
+      "A": 0.71,
+      "k": 0.83,
+      "g": 1.23,
+      "r": 4,
+      "steps": 1024,
+      "P": 4.314509636914328,
+      "pred": -2.121926618316349,
+      "shear": -2.1219266178892564,
+      "max": 0.7099930001788723,
+      "amplification": 35.49965000894362,
+      "T": 195.28422257729991,
+      "wp": 1.4652347791362643,
+      "wm": 1.4475387672754962,
+      "measured": [
+        1.465234779124053,
+        1.4475387672442077
+      ],
+      "freqerr": 3.1288527324591087e-11,
+      "hub": 0,
+      "energy": 5.10782527385345e-11
+    }
+  ],
+  "modes": [
+    {
+      "steps": 512,
+      "rate": 0.07588596647463883,
+      "energy": 6.174316613538622e-11,
+      "columns": [
+        [
+          0.8206063308304414,
+          0.6990927471007203,
+          -0.6285117654001865,
+          0.44078255740696887
+        ],
+        [
+          0.50412870018753,
+          -0.482332840359824,
+          0.4407825573094178,
+          -1.2747431336421295
+        ],
+        [
+          -0.17810381291079241,
+          -0.1953636165298147,
+          0.8206063298864676,
+          0.504128699900058
+        ],
+        [
+          -0.1953636166975084,
+          0.2579417216879303,
+          0.6990927469500552,
+          -0.48233284037814733
+        ]
+      ]
+    },
+    {
+      "steps": 1024,
+      "rate": 0.07588596666920297,
+      "energy": 3.2326363808010683e-12,
+      "columns": [
+        [
+          0.8206063300760222,
+          0.6990927487964768,
+          -0.6285117671749718,
+          0.4407825532911477
+        ],
+        [
+          0.5041287012987126,
+          -0.4823328437216679,
+          0.4407825532711122,
+          -1.2747431271390717
+        ],
+        [
+          -0.17810381235622777,
+          -0.19536361577597725,
+          0.8206063299427884,
+          0.5041287013654723
+        ],
+        [
+          -0.19536361584159675,
+          0.2579417200799122,
+          0.6990927488522978,
+          -0.48233284373489616
+        ]
+      ]
+    }
+  ]
+}
+```
+
+Reproduction (Node.js or equivalent JS runtime; execute certificate and print its return):
+
+```javascript
+function certificate(){
+const N=12,assert=(x,m)=>{if(!x)throw Error(m)},norm=x=>Math.hypot(...x),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+function period(A,k,g,r){let P=0,D=0;const n=2048,h=Math.PI/2/n;for(let i=0;i<=n;i++){let s=Math.sin(i*h)**2,S=0;for(let l=0;l<r/2;l++)S+=s**l;let B=2*k+2*g/r*A**(r-2)*S,Bp=2*g/r*(r-2)*A**(r-3)*S,w=i===0||i===n?1:i%2?4:2;P+=w/Math.sqrt(B);D+=w*Bp/B**1.5;}return [4*h/3*P,-2*h/3*D]}
+function force(x,k,g,r,d=0){let f=new Float64Array(3*N);for(let j=0;j<N;j++){let next=(j+1)%N,prev=(j+N-1)%N,a=x[j],b=x[N+j],c=x[2*N+j],cn=x[2*N+next];f[j]=-(k+d)*(2*a-c-cn)-g*a**(r-1);f[N+j]=-(k-d)*(2*b-c-cn)-g*b**(r-1);f[2*N+j]=-4*k*c+(k+d)*(a+x[prev])+(k-d)*(b+x[N+prev]);}return f}
+function energy(y,k,g,r,d=0){let E=0;for(let j=0;j<N;j++){let a=y[j],b=y[N+j],c=y[2*N+j],cn=y[2*N+(j+1)%N];E+=.5*(y[3*N+j]**2+y[4*N+j]**2+y[5*N+j]**2)+.5*(k+d)*((a-c)**2+(a-cn)**2)+.5*(k-d)*((b-c)**2+(b-cn)**2)+g/r*(a**r+b**r)}return E}
+function evolve(y,T,steps,k,g,r,d=0,observe=()=>{}){let h=T/steps,E0=energy(y,k,g,r,d),err=0;function rhs(z){let f=force(z,k,g,r,d),v=new Float64Array(6*N);v.set(z.subarray(3*N),0);v.set(f,3*N);return v}function add(x,a,s){return x.map((v,i)=>v+s*a[i])}observe(y,0);for(let i=1;i<=steps;i++){let a=rhs(y),b=rhs(add(y,a,h/2)),c=rhs(add(y,b,h/2)),e=rhs(add(y,c,h));y=y.map((v,j)=>v+h/6*(a[j]+2*b[j]+2*c[j]+e[j]));if(i%20===0||i===steps)err=Math.max(err,Math.abs(energy(y,k,g,r,d)/E0-1));observe(y,i*h)}return {y,err}}
+function init(A,eps=0){let y=new Float64Array(6*N);for(let j=0;j<N;j++){let e=eps*(-1)**j;y[j]=A+e;y[N+j]=-A+e;}return y}
+function check(A,k,g,r,steps){let [P,D]=period(A,k,g,r),pred=(2*k*A+g*A**(r-1))*D,eps=1e-5,z=evolve(init(A,eps),P,steps,k,g,r),shear=(z.y[3*N]+z.y[4*N])/(2*eps);assert(Math.abs(shear-pred)<3e-6,"shear");let ep=.02,wp=2*Math.PI/period(A+ep,k,g,r)[0],wm=2*Math.PI/period(A-ep,k,g,r)[0],T=g?1.1*Math.PI/Math.abs(wp-wm):30*P;let max=0,hub=0,zeros=[[],[]],prev=[A+ep,A-ep],pt=0;let b=evolve(init(A,ep),T,Math.ceil(T/P*steps),k,g,r,0,(y,t)=>{max=Math.max(max,Math.abs(y[0]+y[N])/2);for(let j=0;j<N;j++)hub=Math.max(hub,Math.abs(y[2*N+j]));let q=[y[0],-y[N]];if(t>0)for(let j=0;j<2;j++)if(prev[j]>0&&q[j]<=0)zeros[j].push(pt+(t-pt)*prev[j]/(prev[j]-q[j]));prev=q;pt=t;});let measured=zeros.map(a=>2*Math.PI*(a.length-1)/(a.at(-1)-a[0]));let freqerr=Math.max(Math.abs(measured[0]-wp),Math.abs(measured[1]-wm));assert(hub<1e-10&&freqerr<2e-6&&b.err<1e-7,"beat checks");assert(g?max/ep>10:max/ep<1.00001,"beat control");return {A,k,g,r,steps,P,pred,shear,max,amplification:max/ep,T,wp,wm,measured,freqerr,hub,energy:Math.max(z.err,b.err)}}
+function transverse(steps){const A=.6,k=1,g=1,r=4,j=5,P=period(A,k,g,r)[0],eps=1e-5;const w=2*Math.PI*j/N,arm=Array.from({length:N},(_,i)=>Math.cos(w*i)),hub=Array.from({length:N},(_,i)=>Math.cos(w*(i-.5))),n=dot(arm,arm);let E=0;const columns=[];for(let col=0;col<4;col++){let outs=[];for(const sign of [-1,1]){let y=init(A);for(let i=0;i<N;i++){let e=sign*eps;if(col===0||col===2){let o=col===2?3*N:0;y[o+i]+=e*arm[i]/Math.sqrt(2);y[o+N+i]+=e*arm[i]/Math.sqrt(2)}else y[(col===3?5:2)*N+i]+=e*hub[i];}let z=evolve(y,P,steps,k,g,r);E=Math.max(E,z.err);outs.push(z.y)}let dy=outs[1].map((v,i)=>(v-outs[0][i])/(2*eps));columns.push([dot(arm,arm.map((_,i)=>(dy[i]+dy[N+i])/Math.sqrt(2)))/n,dot(hub,dy.subarray(2*N,3*N))/n,dot(arm,arm.map((_,i)=>(dy[3*N+i]+dy[4*N+i])/Math.sqrt(2)))/n,dot(hub,dy.subarray(5*N))/n])}let v=[.3,.5,.7,.11],l=0;for(let i=0;i<100;i++){let z=Array.from({length:4},(_,j)=>columns.reduce((s,c,k)=>s+c[j]*v[k],0));l=norm(z);v=z.map(x=>x/l)}let rate=Math.log(l)/P;assert(Math.abs(rate-.075886)<2e-5,"M44 rate");return {steps,rate,energy:E,columns}}
+let cases=[[.6,1,1,4],[.6,1,1,6],[.6,1,0,4],[.71,.83,1.23,4]],rows=[];for(const c of cases){let a=check(...c,512),b=check(...c,1024);assert(Math.abs(a.shear-b.shear)<1e-6&&Math.abs(a.max-b.max)<.0002,"refine");rows.push(a,b)}let modes=[transverse(512),transverse(1024)];assert(Math.abs(modes[0].rate-modes[1].rate)<1e-6,"rate refine");return {rows,modes}}
+console.log(JSON.stringify(certificate(),null,2));
+```
+
+Manager handoff: M44 analytically accepted and one nonmarginal transverse rate independently replayed; exact checkerboard dephasing makes the neutral-mode limitation experimentally explicit. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact invariant and shear; numerical receipt only for finite trajectories. No arithmetic-specific law or decisive broad falsification; no user notification warranted. P1/G1 OPEN. RESUME HERE: M44 audit paid; do not repeat compacton sweeps. Await next manager local-constraint/defect assignment and check whether discrete selection is dynamically generated rather than prepared. Preserve earlier results and existing schedules.
