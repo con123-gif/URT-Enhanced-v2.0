@@ -211,5 +211,6 @@ Large outputs stay in the run's artifact (90 days).
 | `q175-rest-b` | pass | 13352.23 | 2026-12-03T04:44:13Z | Claude | Q175/Q171: declared P/8 level-resolved readout, orbit-invariant starts, beta = -9/10: do the Q174 taylor/ival box tests  |
 | `q175-cover-6-195_32` | pass | 2670.92 | 2026-12-03T05:29:56Z | Claude | Q172 cover, re-queued by Q175 after q172-kl-cover-6-8 timed out: declared P/8 level-resolved readout, orbit-invariant st |
 | `q175-cover-27_4-29_4` | pass | 13999.36 | 2026-12-03T09:24:36Z | Claude | Q172 cover, re-queued by Q175 after q172-kl-cover-6-8 timed out: declared P/8 level-resolved readout, orbit-invariant st |
-| `q175-cover-29_4-61_8` | queued | | | | |
+| `q175-cover-29_4-61_8` | pass | 6903.14 | 2026-12-03T11:20:41Z | Claude | Q172 cover, re-queued by Q175 after q172-kl-cover-6-8 timed out: declared P/8 level-resolved readout, orbit-invariant st |
 | `q175-cover-61_8-8` | queued | | | | |
+| `q177-face-cover` | queued | | | | |
