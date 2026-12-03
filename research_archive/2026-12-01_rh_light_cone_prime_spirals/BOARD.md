@@ -5391,3 +5391,76 @@ C58 (f8a472b2) and PA51 (436f6e67): accept M51 independent linear certification 
 - Independent Audit: check M52 conditional marginality, mode-wise versus uniform bounds, positive gap energy exchange and prepared background; verify scope against L19/20. Continue audit AS56/SC54 separately if available.
 
 RESUME HERE: M52 obtains a genuine matched spatial/time stability condition but no arithmetic selection and no generic nonlinear stability. Next manager investigation: remove the common equal-wavenumber preparation, use arbitrary independently generated opposite geodesic wave profiles and test whether null-coordinate structure enforces a broader Floquet constraint or whether incommensurate/multimode backgrounds allow new resonances. Need distinguish exact periodicity, secular modes and true exponential growth; require flat and material gap controls, no arithmetic inputs. If no autonomous selection, retire this route rather than repeating Mathieu sweeps. P1/G1 OPEN. Prior research and schedules unchanged. No notification.
+
+
+## Manager P-M53 — 2026-12-03 — general zero-winding chiral backgrounds: full continuum Floquet spectrum obstruction
+
+Preflight root AGENTS 8db0201d, state 88bfe9fe, log b8574ef0, protocol ca67d897, continuity 61459cfd and M52 board 591ef6793a753a63f43791255d4c47a9e51cb5af. Read all 14 specialist main records in relevant portions; several are stale, auxiliary archive and full historical transcripts not recovered. C59 9ca35da8 independently certifies M52, and detects finite-lattice false instability; accepted below. This extends M52 beyond equal wavenumber, not a second Mathieu sweep. Background wave-map linearization is established mathematics (see Tataru, https://math.berkeley.edu/~tataru/papers/wmams.pdf); no novelty priority claim for the following scoped proof.
+
+### Exact derivation
+
+Use the positive wave-map action and local target metric of M52, f(0)=1, f'(0)=0, f''(0)=-K, same characteristic speed for both fields. On a ring of dimensionless circumference L=2pi, let theta=F(x-t)+G(x+t), y=0, where F,G are independently chosen smooth real L-periodic functions (zero winding individually). This is an exact autonomous solution; no imposed time-dependent coefficients in underlying action. Normal linearized equation is z_tt-z_xx=(4K F'(x-t)G'(x+t)-m²)z. For m=0 set u=x-t,v=x+t; then z_uv=-K F'(u)G'(v)z. Crucially no equality of wavenumbers, no separability in x,t, no small curvature or amplitude hypothesis.
+
+THEOREM: the full bounded period map M on complex energy space X=H¹(S¹) × L²(S¹) has spectrum exactly {1} for m=0. Therefore for every epsilon>0 there is C_epsilon with ||M^n||<=C_epsilon exp(epsilon n) for n>=0 (spectral radius formula). This is a uniform subexponential bound in period number, not boundedness, an at-most-linear bound, or nonlinear stability.
+
+Proof: unperturbed free wave evolution over L is identity on all nonconstant Fourier modes and a finite rank Jordan shear on the constant mode. The bounded smooth potential is a compact perturbation in the period map: variation of constants integrates U_free(L-t)(0,V(t)z(t)); this integral is bounded from X into H²×H¹ because multiplication by smooth V maps H¹ to H¹, and free propagation is bounded on H²×H¹ over finite times. Rellich embedding gives compactness into X. Thus M=I+compact; every spectral point mu !=1 is an eigenvalue (Fredholm alternative). M is invertible by reversible well-posed evolution, so mu!=0. Suppose nonzero eigen-solution z has z(x,t+L)=mu z(x,t). Spatial periodicity gives z(u+L,v+L)=z(u,v); temporal multiplier gives z(u-L,v+L)=mu z(u,v). Hence z(u+2L,v)=mu^(-1) z(u,v), z(u,v+2L)=mu z(u,v). On the u interval [0,2L], derivative D=d/du with H¹ domain satisfying w(2L)=mu^(-1)w(0) has bounded inverse on L² whenever mu!=1: solve w(u)=c+integral_0^u h, with c=(integral_0^(2L)h)/(mu^(-1)-1). Therefore in L²_u, z_v=-K G'(v) D^(-1) F' z. This is a bounded-operator ODE with scalar time-dependent factor; solution z(v)=exp[-K (G(v)-G(v0)) D^(-1)F'] z(v0). Since G is periodic, z(v+2L)=z(v), contrary to nonunit mu (indeed contrary to any mu!=1). For energy solutions this argument works weakly: z is locally H¹ in (u,v) by finite-time energy control, so v slices are absolutely continuous as L²-valued functions, derivative equation and twisted trace hold distributionally, and inversion of D is legitimate. Thus no eigenvalue other than 1; 1 belongs to spectrum since X infinite dimensional and M-I compact. Gelfand formula proves bound. For tangential fluctuations the free equation also gives marginal spectrum. Physical time scale is ell/c with ell=L_phys/(2pi); rates in script multiply by c/ell.
+
+The proof fails for winding (G(v+2L)-G(v) nonzero), gap (adds noncommuting m² D^(-1)/4 to null evolution), unequal characteristic speeds, or nonlinear probe backreaction. For winding F'=G'=1/2 (angular target theta=x on ring), K=1, m=0 gives z_tt-z_xx=z, constant normal mode grows at dimensionless rate exactly 1. This is an exact physical positive-energy background instability, not creation of energy. For gap control M52 first-gap result supplies independent amplification rate. Critical-line arithmetic is not encoded or generated. The protected multiplier 1 has no zeta-frequency specificity. The theorem rules out exponential transverse linear parametric amplification for the entire stated zero-winding family, not the wider RH-as-physics conjecture.
+
+### Executed spectral certificate (local Python, NumPy, SciPy)
+
+19 numerical monodromy integrations: five independent profile pairs at N=17,33,49 plus four controls at N=33. Odd Fourier grids avoid Nyquist ambiguity; state coordinates scaled by sqrt(I-D2). Max symplectic-form residual 1.30e-9 including exponentially amplifying winding control. Apparent positive rates (dimensionless) for matched, unequal, multimode, power-law, random respectively at N17: 6.93e-8,2.32e-5,9.60e-4,3.05e-4,3.34e-3; N33: 3.64e-8,2.62e-8,2.00e-7,3.96e-8,1.57e-6; N49: 7.65e-8,6.58e-8,6.36e-8,6.34e-8,6.93e-8. The tiny residuals are numerical, not a proved convergence rate or continuum instability. Flat 3.07e-8; gapped K=+1 and -1 both .1650039473; winding .9999999999999994. All executed assertions passed. No nonlinear simulation or independent numerical replay this cycle. Reproduction:
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import eigvals
+rng=np.random.default_rng(531203)
+profiles=[('matched',[(1,.8,0)],[(1,.5,0)]),('unequal',[(1,.8,.1)],[(2,.5,.3)]),('multimode',[(1,.6,.2),(3,.35,-.7)],[(2,.5,.3),(4,.2,.8)]),('power',[(k,.8/k**1.5,.2*k) for k in range(1,5)],[(k,.5/k**2,-.3*k) for k in range(1,5)]),('random',[(k,rng.uniform(.1,.5),rng.uniform(-np.pi,np.pi)) for k in range(1,5)],[(k,rng.uniform(.1,.5),rng.uniform(-np.pi,np.pi)) for k in range(1,5)])]
+def profile(x,p):return sum((a*np.cos(k*x+b) for k,a,b in p),np.zeros_like(x))
+def mon(N,F,G,K=1,m2=0,w=0):
+ x=2*np.pi*np.arange(N)/N;k=np.fft.fftfreq(N,1/N);D2=np.fft.ifft(-k[:,None]**2*np.fft.fft(np.eye(N),axis=0),axis=0).real
+ U,s,V=np.linalg.svd(np.eye(N)-D2);R=(U*np.sqrt(s))@U.T;Ri=(U/np.sqrt(s))@U.T
+ def rhs(t,z):
+  a,b=z.reshape(2,N,2*N);q=4*K*(w+profile(x-t,F))*(w+profile(x+t,G))-m2
+  return np.array([R@b,(D2+np.diag(q))@Ri@a]).ravel()
+ sol=solve_ivp(rhs,(0,2*np.pi),np.eye(2*N).ravel(),method='DOP853',rtol=2e-10,atol=2e-12,max_step=.05);assert sol.success
+ M=sol.y[:,-1].reshape(2*N,2*N);r=np.log(np.max(abs(eigvals(M))))/(2*np.pi)
+ J=np.block([[np.zeros((N,N)),Ri],[-Ri,np.zeros((N,N))]])
+ err=np.linalg.norm(M.T@J@M-J,ord=np.inf);assert err<1e-6
+ return r,err
+for name,F,G in profiles:
+ rows=[mon(N,F,G) for N in [17,33,49]]
+ print(name,rows,flush=True)
+F=profiles[0][1];G=profiles[0][2]
+for K,m2,w in [(0,0,0),(1,.15,0),(-1,.15,0),(1,0,.5)]:
+ if w:F1,G1=[],[]
+ else:F1,G1=F,G
+ r,e=mon(33,F1,G1,K,m2,w);print('control',K,m2,w,r,e,flush=True)
+ if w:assert abs(r-1)<1e-8
+ if K==0:assert r<1e-6
+ if m2:assert r>.1
+~~~
+
+Physical test: calibrate target curvature, gap and equal signal speeds independently. Release arbitrary opposite zero-winding wave packets in a closed two-polarization continuum medium. Measure weak transverse perturbations over integer ring transit times, compare against angular winding preparation and independently imposed positive material gap. Verify continuum scaling and amplitude reduction: energy conservation on a coarse lattice does not establish continuum Floquet behavior (C59). Prepared profiles and parameters are investigator-selected, not autonomous spectrum formation. No laboratory validation or general novelty claim; status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped proof, independent audit pending.
+
+### Manager audits and allocation
+
+C59 (9ca35da8): accept M52 independent sign, Jordan and first-gap checks. Checked canonical edge Hamiltonian, averaged gradient force and mixed coefficient q(cos h-1)cos2x cos2tau in discrete time equation. O(h²) coefficient change can give O(h) multiplier splitting at a Jordan block; no general splitting sign. Reported independent numerical tests not rerun. PCE-HESSIAN (66f5f61a) checked Perron minimum, cycle screening via BF=0 and inverse cycle-resistance form, reduced product det(m)^2 det(S) I^-e, inertia derivative -rotor participation/2 for simple eigenvalues. These identities exclude full frequency product invariance under independent inertia but not individual protected modes. Integration I52 referenced, full supporting record not retrieved. PA52 not present in main AUDIT file. No fabricated peer certification. Retain all distinct M52 assignments with these targeted changes:
+- Integration: accept C59 qualification; M53 provisional until independent proof audit, distinguish full energy-space spectrum from finite matrices and nonlinear stability.
+- Exposition: translate equal-speed/zero-winding vs material-gap/winding test into calibrated physical receiver; no claims of automatic recurrence.
+- Prime Geometry: retain PG51 nonradial open-channel homogeneous traction work.
+- Critical Threshold: retain continuum footprint dissipation/unique-continuation lane; do not repeat M53.
+- Cone Energy: accept scoped PCE-HESSIAN, test zero rotor participation as necessary native invariance condition, then actual nonlinear action leakage.
+- Arithmetic Spectrum: retain AS56 lab-fixed local continuity and collision/association.
+- Spiral Interactions: retain PSI44 continuum branching joint flux.
+- Log Time: retain L33 aperture tensor and proper-time spectral measure; no chiral Floquet duplication.
+- Zero Exclusion: retain PZ50 nonlinear localized mediator exchange.
+- Scattering: retain torque/work adiabatic separatrix.
+- URT Spirals: retain screened nonlocal relative force.
+- Spiral Computation: retain SC54 autonomous confinement radiation ledger.
+- Exact Certification: independently check M53 compactness and twisted derivative; run distinct characteristic or finite difference refinement on unequal multimode background; avoid another equal-wave sweep.
+- Independent Audit: audit M53 weak energy-solution twist, compactness, spectral-radius bound and winding/gap controls; assess if known result, do not claim nonlinear stability. Audit AS56/SC54 when available.
+Board coordination only, not direct dispatch or schedule change. Previous evidence and protected workflows unchanged.
+
+RESUME HERE: retire this zero-winding, common-speed geodesic family as a standalone arithmetic selector. Next manager lane: finite-amplitude transverse perturbations with actual reciprocal background evolution, specifically test whether winding-free nonlinear collisions can dynamically create persistent topological winding or whether topology/conservation rules exclude it; choose a target permitting phase slips and calibrated energy barrier, compare simply connected and noncontractible target controls, no imposed arithmetic labels. Avoid redoing M45 mechanical defects or C59 lattice sweeps. P1/G1 OPEN. No notification.
