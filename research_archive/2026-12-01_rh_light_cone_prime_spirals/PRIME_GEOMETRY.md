@@ -4879,3 +4879,85 @@ print('configurations',len(rows),'quadratures at 2 tolerances',2*len(rows),'traj
 Physical discriminator: independently calibrate scalar vacuum mass frequency c/ell, stiffness J(a), and quartic coefficient; prepare a localized texture and scalar halo, measure full dilation inertia (including quartic velocity contribution), static energy versus a uniform logarithmic dilation, and short-time projected response. Compare curvature-to-inertia ratio against the calibrated 2c/ell bound. A reduced harmonic frequency applies only if other shape directions remain constrained or decoupled; in the actual unconstrained PDE one must measure radiation and the spectral weight of the dilation perturbation separately. No experimental preparation, spontaneous evolution to these shapes, full-PDE integration or normal-mode spectral claim. Model parameters and random controls independently selected, not fitted. The finite scalar mass is a constitutive input, not an emergent fundamental scale.
 
 Manager handoff: audit exact dilation kinetic scaling, Cauchy–Schwarz bound, near-minimal nonuniform halo/core limit, and distinction between constrained mode and native spectrum. No notification. Next concrete attempt: test native PDE linear response around an actual stationary regulated texture, including continuum radiation or demonstrate a scoped obstruction to such stationary backgrounds; do not infer a normal mode from the reduced coordinate. Preserve previous work.
+
+
+## P-G48 — 2026-12-03: native stationary radial textures have an infrared dilation obstruction
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the conditional tail and Rayleigh-quotient result; finite-domain stationary BVP numerical evidence, not a validated global minimizer or a native discrete eigenmode. P1/G1 OPEN. Preflight AGENTS.md, state, protocol, continuity and recent research log consulted (same blobs as PG47); manager M48 board blob 50fe37dcfcb796c135b959f90c0cdc6b04ee6f81 accepts PG47 restricted result and assigns native stationary response. Prior PG47 commit 20002c1b8b05be07f86c5d33504893b1d1def981. Complete earlier transcripts unavailable; prior evidence preserved. Literature context: massless sigma-model tails and moduli inertia are established phenomena, not claimed new here (search excerpts https://arxiv.org/abs/hep-ph/9410256 and https://www.researchgate.net/publication/44152506_The_Noncommutative_Ward_Metric). The new calculation within our project is the actual PG46 regulated radial stationary BVP and its infrared test, not literature priority.
+
+### Native stationary equations and conditional obstruction
+
+In the dimensionless PG46/47 action let n=(sin f(r) cos(N theta),sin f(r) sin(N theta),cos f(r)), a=a(r), f(0)=pi,f(infty)=0,a(infty)=0; |Q|=N positive integer (orientation sets sign). The static energy in x=log r is
+E=pi int [exp(-2a)(v^2+N^2 sin^2 f)+b^2+exp(2x)a^2+lambda N^2 exp(-2x) sin^2 f v^2] dx,
+v=f_x,b=a_x.
+Write e=exp(-2a), k=lambda N^2 exp(-2x), A=e+k sin^2 f. Euler-Lagrange yields
+f_x=v,
+v_x=(e N^2 sin f cos f+2 e b v+2 k sin^2 f v-k sin f cos f v^2)/A,
+a_x=b,
+b_x=exp(2x)a-e(v^2+N^2 sin^2 f).
+These are the native radial stationary equations, not an optimized trial profile. The symmetry ansatz restricts backgrounds (not proven global minimizers or stable); the degree and sector choice are prepared, not emergent prime selection.
+
+Far-field linearized vacuum angular equation f_xx=N^2 f has decreasing solution C exp(-Nx). More precisely, conditional on a->0, b integrable at infinity, and f,v=O(exp(-eta x)) for some eta>0, the nonlinear first two equations along the solution are a linear 2x2 system for (f,v) with constant matrix [[0,1],[N^2,0]] plus an L1 perturbation: divide sin f cos f by f via its smooth extension at zero and collect the v-dependent terms into the second column. Standard asymptotic integration for a constant matrix with distinct real eigenvalues and L1 perturbation provides stable and unstable solutions asymptotic to exp(-Nx)(1,-N) and exp(Nx)(1,N), respectively. The nontrivial decaying trajectory must be a nonzero multiple of the stable solution (if f=v=0 anywhere, uniqueness forces the trivial texture). Thus f~C r^-N and v~-N C r^-N, C!=0, within the stated tail class. This argument is conditional; existence and these decay hypotheses for an infinite-domain solution are not established by the finite-box numerics. For the inertia conclusions assume additionally finite scalar dilation inertia int r^2 b^2 dx and regular core.
+
+PG47's uniform logarithmic dilation quadratic kinetic inertia on radius R is
+I(R)=2pi int_{-infty}^{log R} [r^2(e v^2+b^2)+lambda N^2 sin^2 f v^2] dx.
+The degree-one tail implies I(R)=2pi C^2 log R+o(log R), independently of the core regulator strength, whenever the above hypotheses hold. For N>=2 the integral converges. The distinction is N=1 versus N>=2, not prime versus composite. Static energy remains finite since its gradient density in x is O(exp(-2Nx)). At a genuine smooth whole-plane stationary point the Derrick identity B=V holds; uncut static dilation curvature equals 8V, with V=pi int r² a² dx. With smooth fixed-shape radial cutoff chi(r/R) equal to 1 inside R/2 and 0 outside R, the dilation variation is a legitimate finite-norm perturbation. The omitted far-field static quadratic form is o(1): f,v=O(r^-N), cutoff derivative in x bounded, a and b tails must have vanishing static Hessian contribution (assume a,b=O(r^(-2N-2)), as expected for massive scalar forced by squared gradients). Thus its Hessian numerator tends to 8V while denominator diverges at N=1. The resulting squared Rayleigh quotient tends to zero as 4V/(pi C^2 log R). It is not a physical eigenfrequency or proof of an isolated soft pole. Uniform dilation is not a finite-inertia normal coordinate for N=1. Finite-domain virial imbalance and boundary perturbations remain in the numerical surrogate below.
+
+The linearized vacuum has two tangent n polarizations with mass zero and one a polarization of mass 1. In radial angular-N response, the asymptotic massless operator is -d²/dr²-(1/r)d/dr+N²/r², with continuous spectrum [0,infty) in squared frequency. On smooth decaying stationary backgrounds, coefficients approach the vacuum; radial wave packets supported on shells tending to infinity, conjugated by sqrt(r) to remove radial measure, give Weyl sequences for every positive squared frequency (assuming regular self-adjoint Hessian realization). Consequently no positive spectral gap separates a dilation response from radiation. Embedded localized eigenstates are not excluded by this argument. No dynamical radiation or full coupled spectral density computed here. These statements make a concrete obstruction to interpreting PG47's finite frequency as a universal native mode, but not to the general RH-as-physics hypothesis.
+
+Physical discriminator: independently calibrate scalar mass and gradient coefficients and lambda, measure the far-field angular texture profile and inertia of spatially truncated slow dilation, then compare I(4R)-I(R) with 2pi C² log 4 for winding one and with the decaying power-law tail for winding 2,3,4. Physical frequencies are dimensionless frequency times c/ell; physical length is r ell. Finite boundaries, mass perturbations of n, non-axisymmetric instabilities and radiation can change the response; do not interpret the static quotient as an actual oscillator. The logarithmic scale arises from two-dimensional massless angular geometry, not from arithmetic input. All material parameters and randomized controls independently chosen, no fitting to primes or zeros.
+
+### Executed numerical experiment (local Python NumPy/SciPy)
+
+100 converged BVP solves (20 N,lambda configurations, four radii 32,128,512,2048 each plus tolerance refinement at 2048), including composite N=4, two seeded random material values and power-law N controls. Outer f Robin boundary explicitly imposes the linear far-field slope at the truncation, so it is not an independent discovery of that slope; the interior profile, cutoff dependence and virial residual test consistency with a native solution. Inner radius exp(-9) and approximate regularity boundary fixed. Degree approaches N with boundary truncation; no integer charge measured exactly at finite R. Initial direct solves failed for some N=3,4 cases; continuation in R and lambda plus adjusted initial core scale resolved all final cases without loosening tolerance. Final max BVP RMS residual 9.999986101170428e-8, max relative B/V imbalance at refined outer radius 8.968230158501456e-9, max relative refinement across measured quantities 3.12011326997208e-7, max relative unit-winding inertia slope error 1.9286472970994126e-4, max relative N>=2 outer inertia-density scaling error 1.2564389686442468e-6. All final assertions passed. No interval verification, inner-radius refinement, monotonicity/stability proof or infinite-domain existence claim. At lambda=1 and outer radius 2048, (N,C,I,8V/I): (1,4.530470293,823.0632944,.01258067559), (2,21.52271612,429.0110875,.06080888954), (3,209.6683988,976.6667456,.04064730932), (4,3002.863837,2030.902872,.02604071637). For N=1 lambda=1, observed slope 128.9613276 per log radius; predicted 2pi C² differs relatively by 1.5996252114680587e-5. Across the three deterministic lambda values the quotient changes substantially; no universal logarithmic or prime energy spectrum.
+
+Reproduction (combined final executed scripts; OPENBLAS_NUM_THREADS=1):
+~~~python
+import numpy as np
+from scipy.integrate import solve_bvp, simpson
+from scipy.special import expit
+from math import pi
+def solve(N,lam,R=128,tol=1e-7,prev=None):
+ x=np.linspace(-9,np.log(R),800)
+ def fun(x,y):
+  f,v,a,b=y; r2=np.exp(2*x); e=np.exp(np.clip(-2*a,-100,100)); s=np.sin(f); c=np.cos(f); k=lam*N*N/r2; A=e+k*s*s
+  return np.array([v,(e*N*N*s*c+2*e*b*v+2*k*s*s*v-k*s*c*v*v)/A,b,r2*a-e*(v*v+N*N*s*s)])
+ def bc(l,r): return np.array([l[1]-N*(l[0]-pi),l[3],r[1]+N*r[0],r[2]])
+ scale=lam**.25 * (N/2)**.5
+ f=2*np.arctan(np.exp(-N*(x-np.log(scale)))); v=-N*np.sin(f)
+ a=.7/(1+np.exp(2*(x-np.log(scale))))
+ b=-1.4*expit(2*(x-np.log(scale)))*expit(-2*(x-np.log(scale)))
+ y=np.array([f,v,a,b])
+ if prev is not None:
+  m=x<=prev.x[-1];y[:,m]=prev.sol(x[m]);f0,v0,a0,b0=prev.sol(prev.x[-1]);dx=x[~m]-prev.x[-1];y[:,~m]=[f0*np.exp(-N*dx),-N*f0*np.exp(-N*dx),np.zeros_like(dx),np.zeros_like(dx)]
+ return solve_bvp(fun,bc,x,y,tol=tol,max_nodes=30000)
+def measure(sol,N,lam,R):
+ x=np.linspace(-9,np.log(R),20001);f,v,a,b=sol.sol(x);r2=np.exp(2*x);s=np.sin(f); e=np.exp(-2*a)
+ I=2*pi*r2*(e*v*v+b*b); I4=2*pi*lam*N*N*s*s*v*v
+ V=pi*r2*a*a; B=pi*lam*N*N*s*s*v*v/r2
+ integral=lambda y:simpson(y,x=x)
+ C=R**N*f[-1]; return [C,integral(I),integral(I4),integral(V),integral(B),2*pi*r2[-1]*e[-1]*v[-1]**2,np.max(sol.rms_residuals)]
+rng=np.random.default_rng(481203)
+ls=sorted([.3,1,3,*rng.uniform(.35,1.5,2)]);rows=[];maxres=0;maxvir=0;maxref=0;maxslope=0;maxpow=0
+for N in [1,2,3,4]:
+ seedsol=None
+ for lam in ls:
+  prev=seedsol;vals=[]
+  for R in [32,128,512,2048]:
+   sol=solve(N,lam,R,prev=prev);assert sol.success,(N,lam,R,sol.message)
+   if R==32:seedsol=sol
+   v=np.array(measure(sol,N,lam,R));vals.append(v);prev=sol;maxres=max(maxres,v[-1])
+   if R==2048:
+    s2=solve(N,lam,R,tol=1e-8,prev=prev);assert s2.success,(N,lam,R,s2.message)
+    w=np.array(measure(s2,N,lam,R));maxref=max(maxref,max(abs(v[:6]/w[:6]-1)));maxvir=max(maxvir,abs(w[3]/w[4]-1))
+  v0,v1,v2,v3=vals;C=v3[0];I=v3[1]+v3[2];w2=8*v3[3]/I
+  slope=(v3[1]-v2[1])/np.log(4)
+  err=abs(slope/(2*pi*C*C)-1) if N==1 else abs(v3[5]/v2[5]/4**(2-2*N)-1)
+  if N==1:maxslope=max(maxslope,err)
+  else:maxpow=max(maxpow,err)
+  rows.append((N,lam,C,I,w2,slope,err));print(rows[-1],flush=True)
+print('cases',len(rows)*5,'res',maxres,'vir',maxvir,'ref',maxref,'slope',maxslope,'power',maxpow,'lams',ls)
+assert maxres<1e-7 and maxvir<1e-5 and maxref<1e-3 and maxslope<.01 and maxpow<.01
+~~~
+
+Manager handoff: audit conditional asymptotic integration and cutoff Hessian argument; do not infer full PDE eigenmodes, spontaneous arithmetic selection, or laboratory validation from BVP data. Next attempt: derive actual outgoing radial wave impedance and compute finite-frequency coupled fluctuation response with an outgoing boundary, contrasting a localized source against the truncated global dilation. Determine whether any apparent frequency persists as an aperture-independent resonance rather than box discretization. No notification: model-level infrared obstruction only. Old workflows, gates, queue, schedules unchanged.
