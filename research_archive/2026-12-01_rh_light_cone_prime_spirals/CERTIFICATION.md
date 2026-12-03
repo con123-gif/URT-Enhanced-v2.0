@@ -6876,3 +6876,84 @@ print('sharp',sharp);print('m2',counts)
 C41 analytic audit: positive g, K PSD imply stated bound on |u|; free normalized probe generator skew, symmetric part of perturbation block has norm eps u² ||M||/2. Duhamel comparison uses one finite-pump and one tangent propagator, whose product bounds combine to R because U>=1. Thus the C41 individual squared norm difference and extrapolated coefficient error bounds are valid within the finite model and exact preparations. At half strength fixed kappa requires co-scaling pump and probe; not fixed probe energy. Accept mathematical finite-time scope, not receiver feasibility with independent calibration or independently replayed C41 numerical results.
 
 Manager handoff: independently accept PG34/I35 and C41 analytic scopes; C42 single-sector witness, sharpness and finite-time population error budget CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, new extension awaiting independent audit. No arithmetic emergence, no fundamental physical discovery. Retire literal finite-polynomial product-charge selector as assigned. PG35 local gauge screening result is a distinct mechanism; do not duplicate it or noninvertible fusion assignment. P1/G1 OPEN. Preserve earlier evidence, other lanes, workflows and schedules. RESUME HERE: await new distinct certification task from manager, prioritizing independently generated physical dynamics. No notification warranted.
+
+
+## C43 — 2026-12-03 07 UTC — no-mediator fixed-sector witness and symmetric calibration
+
+Preflight: read root AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD M36 994bc4df, C42 CERTIFICATION a9ed2c93 and relevant I35/PG34 material. M36 specifically assigns fixed-sector witness without mediator and finite-time calibration. C42 accepted analytically by manager M36. This is the redirected physics project; no Cathedral-specific queue or gate changes. Earlier full conversations and all historical auxiliary archives not independently recovered. No repeat of PG35/fusion or manager gravity.
+
+Hypothesis: a closed ordinary bosonic mixer with all modes included in the conserved product might preserve it in a single total-number sector, evading C42's unprotected-mediator test. Independent physical observable: number-state conversion probability under the same time-independent, finite-degree Hamiltonian, with symmetric input preparations. No prime energies, zeta amplitudes, or target frequency calibration.
+
+Let all modes be protected, P(n)=product_i(n_i+1), and nonzero number-conserving shift k with sum k=0. Choose j,h with k_j>0 and k_h<0. At any admissible accidental product-preserving base n0, take n(t)=n0+t(e_j-e_h). For real t on the admissible interval, put x_i=n0_i+1 and R(t)=P(n(t)+k)/P(n(t)). Then
+    d log R/dt = -k_j/[(x_j+t)(x_j+t+k_j)] + k_h/[(x_h-t)(x_h-t+k_h)] < 0.
+The other factors are constant and positive. Thus R(t)=1 exactly at t=0 on this interval: every nonzero integer preparation is product-changing, despite ALL modes being protected and total N being identical. This also works when other protected occupations participate in the shift. Sufficient bilateral reserve: n0_j>=r and n0_h>=r+|k_h|. Other modes must already be admissible. There is no general finite-sector obstruction without sufficient preparations: N=1 two-mode P=2 identically, and an ordinary degree-two hopping Hamiltonian preserves P while transferring population. No claim for a sparse sector with insufficient reserve.
+
+For degree D, let m=floor((D-|k|_1)/2). As in C42, normalized coupling Q(t) after dividing the minimal ladder factor is a polynomial of degree <=m. Choose r=ceil((m+1)/2), all 2r nonzero nodes t=+-1,...,+-r. Their interpolation at zero gives
+    Q(0)=sum_(j in {-r,...,-1,1,...,r}) w_j Q(j),
+    w_j=(-1)^(|j|+1) (r!)^2/[(r-j)!(r+j)!].
+Proof: Lagrange basis product over all other nodes, evaluated at zero, yields this factorial expression; symmetry gives w_-j=w_j. Summing the absolute values using the binomial theorem gives
+    L_r=4^r/binom(2r,r)-1,
+    max_(j!=0)|Q(j)| >= |Q(0)|/L_r.
+The bound is sharp: prescribe Q(+-j)=sign(w_j)/L_r, whose even interpolant in t has degree <=2r-2<=m and Q(0)=1. Hence the exponential one-sided witness cost 2^(m+1)-1 is replaced by O(sqrt(m)) for this symmetric domain (Stirling), not a new fundamental law. At m=9, neighbor amplitude lower bound .326424870466 rather than 1/1023=.0009775171, a factor 333.9326425 stronger; requires bilateral reserve and 10 neighbors. Sharp polynomial deliberately engineered, not selected by nature. For m even the symmetric test uses one extra preparation compared with the one-sided count. At insufficient reserve one must use a smaller certified degree or an admissible alternative grid, not extrapolate this result.
+
+Finite-time calibration audit: C42's spectral theorem bound is valid, including nonresonant complex amplitudes. Avoid an assumed global g calibration by using raw H matrix elements in energy units and calibrated positive ladder F. For each state i let E_i=<i|H|i>, B_i=||(H-E_i)^2|i>||; B_i <= W sigma_i, with W independently bounded spectral width and sigma_i independently calibrated energy standard deviation. Then | |H_ji|/F_i - hbar sqrt(p_i)/(t_i F_i) | <= t_i B_i/(2 hbar F_i). If observed population p_i has certified absolute error epsilon_i, bound true amplitude between sqrt(max(0,p_i-epsilon_i)) and sqrt(min(1,p_i+epsilon_i)), not by treating probability error as amplitude error. For known positive t_i,F_i, define lower A_i=max(0,hbar sqrt(max(0,p_i-epsilon_i))/(t_i F_i)-t_i B_i/(2 hbar F_i)) and upper U_i=hbar sqrt(min(1,p_i+epsilon_i))/(t_i F_i)+t_i B_i/(2 hbar F_i). The degree-limited mixer necessarily satisfies A_0 <= sum |w_j| U_j. Different observation times allowed if calibrated and H unchanged. With uncertain positive t,F, use conservative interval endpoints (lower inverse product uses upper t,F, upper inverse product uses lower t,F; remainder upper uses upper t and lower F). A measured violation with validated preparation, loss and omitted-mode controls excludes this finite-degree class, not RH. No actual independent detector or energy-bandwidth calibration performed.
+
+Executed /tmp/c43.py, OPENBLAS_NUM_THREADS=1, exit 0. 1120 unitary preparations over two- and three-mode invariant full total-N sectors, m=0,...,9, ordinary flat/power/random coefficient profiles and sharp interpolation profiles, with explicitly projected product-preserving positive controls. No unprotected mediator. Two-mode n0=(9,10), k=(1,-1); three-mode n0=(7,9,8), k=(1,-2,1), P=720 on base input and output. Independent exact rational interpolation identities checked through degree 2r-1; 160 finite Hamiltonians, 560 native and 560 projected preparations. H/E0=diag(E)+g V, g=.03, time tau=E0 t_phys/hbar; ladder-weighted shift plus Hermitian reverse, Q polynomial in source occupation n_j. Actual finite-time unitary obtained from full sector eigensystem; expm1 avoids cancellation in offdiagonal signal at short times. All assertions succeeded. Max interpolation residual 3.3306690738754696e-16, normalized finite-time amplitude error 2.604041783893507e-5, error/bound .0030052130394465646 (excluding bounds <=1e-12), norm error 2.220446049250313e-16, relative energy error 3.759485374392065e-16. At m=9 three-mode sharp native, tau=1.5110632613919676e-7, measured base .9999999999999653, neighbors .32642487045 to .32642487047; largest finite-time B bound .00200021499 in g-normalized units. Projected control tau=2.6050954904339608e-5, measured base .999999999472274, all neighbors exactly zero, largest bound .0000281350313; it violates native inequality as intended. Projector engineered outside global polynomial assumption, not spontaneous physical selection. High-degree sharp interpolant grows strongly outside test nodes, forcing very short measurement times; practical detector feasibility does NOT improve automatically with mathematical bound. No experimental calibration, no CI replay, no numerical enclosure, no continuum inference. Coefficients, bases, times and seed investigator-selected.
+
+Reproduction (executed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from math import comb, factorial
+from fractions import Fraction
+rng=np.random.default_rng(431203)
+maxid=maxerr=maxratio=maxnorm=maxenergy=0.;runs=0;sharp=[];examples=[]
+for m in range(10):
+ r=(m+2)//2; nodes=np.r_[np.arange(-r,0),np.arange(1,r+1)]
+ wq=[Fraction((-1)**(abs(int(j))+1)*factorial(r)**2,factorial(r-int(j))*factorial(r+int(j))) for j in nodes]
+ L=Fraction(4**r,comb(2*r,r))-1
+ assert sum(map(abs,wq))==L
+ for k in range(2*r):assert sum(w*int(j)**k for w,j in zip(wq,nodes))==(1 if k==0 else 0)
+ w=np.array(list(map(float,wq)))
+ pc=np.polynomial.polynomial.polyfit((np.arange(1,r+1)/r)**2,(-1.)**(np.arange(1,r+1)+1)/float(L),r-1)
+ assert abs(pc[0]-1)<1e-10
+ for base,k in [(np.array([9,10]),np.array([1,-1])),(np.array([7,9,8]),np.array([1,-2,1]))]:
+  N=sum(base);dim=len(k)
+  S=np.array([(a,N-a) for a in range(N+1)] if dim==2 else [(a,b,N-a-b) for a in range(N+1) for b in range(N-a+1)])
+  idx={tuple(s):i for i,s in enumerate(S)};P=np.prod(S+1,axis=1);E=S@np.linspace(.9,1.2,dim);g=.03
+  prof={'flat':np.r_[1.,np.zeros(m)],'power':(1.+np.arange(m+1))**-2,'random':rng.uniform(-.5,.5,m+1),'sharp':None}
+  def fac(s):
+   f=1.
+   for n,d in zip(s,k):
+    for z in range(1,d+1):f*=n+z
+    for z in range(-d):f*=n-z
+   return np.sqrt(f)
+  for name,p in prof.items():
+   V=np.zeros((len(S),len(S)))
+   for i,s in enumerate(S):
+    if np.all(s+k>=0):
+     j=idx[tuple(s+k)];x=(s[0]-base[0]);q=np.polynomial.polynomial.polyval((x/r)**2,pc) if name=='sharp' else np.polynomial.polynomial.polyval(x/N,p)
+     V[j,i]=V[i,j]=fac(s)*q
+   for proj in [False,True]:
+    W=np.where(P[:,None]==P[None,:],V,0.) if proj else V;H=np.diag(E)+g*W;lam,U=eigh(H,driver='evd');tau=.03/max(1.,np.ptp(lam));true=[];obs=[];bounds=[]
+    for l in np.r_[0,nodes]:
+     s=base.copy();s[0]+=l;s[1]-=l;i=idx[tuple(s)];j=idx[tuple(s+k)];F=fac(s)
+     assert (P[i]==P[j])==(l==0)
+     psi=U@(U[i,:]*np.expm1(-1j*(lam-E[i])*tau));psi[i]+=1
+     M=abs(psi[j])/(g*tau*F);q=W[j,i]/F;v=H[:,i].copy();v[i]-=E[i];B=tau*np.linalg.norm(H@v-E[i]*v)/(2*g*F)
+     err=abs(M-abs(q));assert err<=B+1e-9
+     norm=abs(np.vdot(psi,psi).real-1);en=abs(np.vdot(psi,H@psi).real-E[i])/max(1.,abs(E[i]));assert norm<1e-12 and en<1e-10
+     maxerr=max(maxerr,err);maxratio=max(maxratio,err/max(B,1e-20) if B>1e-12 else 0);maxnorm=max(maxnorm,norm);maxenergy=max(maxenergy,en);runs+=1;true.append(q);obs.append(M);bounds.append(B)
+    if not proj:
+     res=abs(true[0]-w@true[1:]);maxid=max(maxid,res);assert res<1e-10
+     assert obs[0]-bounds[0]<=abs(w)@(np.array(obs[1:])+bounds[1:])+1e-9
+     if name=='sharp':
+      ratio=max(abs(np.array(true[1:])))/abs(true[0]);assert abs(ratio-1/float(L))<1e-10;sharp.append((m,dim,ratio))
+    else:assert max(obs[1:])<1e-9
+    if m==9 and dim==3 and name=='sharp':examples.append((proj,tau,obs,bounds))
+ print('m',m,'r',r,'gain',float(Fraction(2**(m+1)-1,1)/L),'bound',1/float(L),flush=True)
+print('runs',runs,'interpolation',maxid,'amplitude error',maxerr,'error/bound',maxratio,'norm',maxnorm,'relative energy',maxenergy)
+print('examples',examples)
+~~~
+
+Manager handoff: C43 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped no-mediator bilateral witness, sharpness and calibration intervals. Independently accept C42 finite-time analytic bound; no independent replay of its original code. M36 assignment satisfied, new C43 result awaits independent audit. Literal finite-degree product occupation as primary arithmetic selector retired under stated domain, but small sectors, nonpolynomial, constrained and topological mechanisms not excluded. No arithmetic emergence, no substantial new fundamental physical discovery or decisive broad falsification. P1/G1 OPEN. RESUME HERE: no further occupation/receiver sweeps; request distinct manager-assigned mechanism after fusion, geometry or gravity lanes produce a concrete independently testable prediction. Preserve other lanes, prior evidence, schedules and workflows. No user notification warranted.
