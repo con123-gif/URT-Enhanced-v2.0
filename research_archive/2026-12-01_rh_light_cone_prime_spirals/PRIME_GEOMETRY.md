@@ -4193,3 +4193,96 @@ print('SUMMARY',len(models),runs,detchecks,maxid,maxdet,maxsym,maxbound,maxerr,m
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for mechanical energy scaling, Riccati inequalities, exact curvature-order trace contrast and linear detector formula. Independent audit requested. RETIRED / SUPERSEDED as sufficient mechanism: static curvature distribution and conserved energy cannot uniquely determine the instability multiplier or universal arithmetic thresholds. No new fundamental law, laboratory validation, decisive broad falsification or notification warranted. P1/G1 OPEN. RESUME HERE: do not sweep additional static geodesic metrics; check manager board for distinct allocation. Test whether genuine dynamical geometry (with its own inertia and independently conserved joint energy) can produce a nontrivial robust composition rule for independently measured return actions, rather than static orbit labels; avoid overlapping active rotor, piston and scattering lanes. Prior notes, protected workflows, gates and schedules unchanged.
+
+
+## P-G41 — 2026-12-03 — reciprocal breathing metric, positive frozen curvature and autonomous transverse instability
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, research state 9ae17501, research log f75c47f2, protocol ca67d897; M41 board b14ba552 explicitly assigns autonomous evolving shape metric with independent inertia and measured return energy. PG40 dffbce1c accepted by manager. Scattering 9a87e999 is a scalar cavity with free rotor orientations, cone-energy 66f5f61a is a rotor/wave stationary Hessian; neither is the following single-particle constrained kinetic metric. Personal-context retrieval identified SC43 inverse-square log phase, P-Z37 reciprocal spring lattice, PSI20/28 radial scattering, PG40 static negative curvature, and M41 vortex phase; no duplicate exact model found. Full historical transcripts and auxiliary archives remain unrecovered. No old gate, workflow or queue modification.
+
+### Autonomous model and exact discriminator
+
+Consider generalized configuration coordinates Q and y (length), theta (angle). Q is a mechanical shape coordinate with inertia M, y is particle transverse coordinate with inertia m, theta cyclic. Take Lagrangian kinetic energy M Qdot²/2 + m ydot²/2 + m a(Q)² cos²(y/R) thetadot²/2, and potential M w0² Q²/2. a(Q)=a0/sqrt(F(Q)), F positive and dimensionless. This is a positive kinetic metric on |y|<pi R/2; no claim that it is a freely embedded time-varying Euclidean surface with no extra kinetic terms. A realization would need calibrated constraints or an effective mechanical metric. For each frozen Q the intrinsic particle metric dy²+a(Q)² cos²(y/R)dtheta² has Gaussian curvature -f_yy/f=+1/R² everywhere in the chart. All models thus have exactly the same *frozen* curvature, unlike PG40. The full three-coordinate metric need not have this curvature.
+
+The exact cyclic momentum J=m a(Q)² cos²(y/R) thetadot is conserved. Reduced Hamiltonian at fixed J:
+H=P²/(2M)+p²/(2m)+M w0² Q²/2+C F(Q) sec²(y/R), C=J²/(2m a0²).
+This is autonomous and positive; no imposed drive, primes, zeta phases, or arithmetic energies. Invariant plane y=p=0. With F=1+g Q², g>0 (units inverse length²), the exact reference shape is Q=A cos(Omega t), Omega²=w0²+2Cg/M. Define omega_b²=2C/(mR²). The transverse variation has no first-order coupling into Q,P because sec² is even:
+d²y/dt²+omega_b²(1+gA² cos²(Omega t))y=0.
+Time u=Omega t gives y_uu+(a+b cos(2u))y=0, a=omega_b²(1+gA²/2)/Omega², b=omega_b² gA²/(2Omega²). This is standard Mathieu physics (NIST DLMF https://dlmf.nist.gov/28.2 and https://dlmf.nist.gov/28.17); the autonomous metric and energy ledger above are derived here. Coefficient period T=pi/Omega is half the shape period, not an integer angular-orbit return. It is a true period of the linear transverse coefficient because F is even. A complete labeled Q,P return is 2T. Cyclic orientation advances continuously rather than necessarily closing.
+
+At a=1 (choose positive w0²=omega_b²(1+gA²/2)-2Cg/M if allowed), the unperturbed fundamental F0(u)=[[cos u,sin u],[-sin u,cos u]]. Duhamel expansion of the monodromy at pi in coordinates (y,y_u) gives -[I+b K+O(b²)], where K=integral_0^pi F0^-1 [[0,0],[-cos(2u),0]] F0 du = [[0,-pi/4],[-pi/4,0]]. The eigenvalues of K are distinct ±pi/4. The analytic divided difference of the monodromy has real simple eigenvalues near these, giving real reciprocal multipliers in modulus exp(±pi b/4+O(b²)) for small b>0 (Wronskian determinant exactly one). Thus positive curvature of *every* frozen particle geometry, positive instantaneous transverse stiffness, and exact conservation of mechanical energy coexist with transverse instability. This is not an assertion of instability at every amplitude. The physical instability rate is Omega[b/4+O(b²)], tunable continuously. For fixed J and g=0, transverse stiffness is constant, so there is no exponential growth at any positive w0. Off resonance, the trace can lie strictly between -2 and 2 and boundedness persists on an open neighborhood by continuous dependence. The small-b resonant family therefore has no nontrivial fixed universal multiplier protected by the common frozen curvature. A half-exponent in a square-root detector amplitude would be a choice of readout; no RH zero constraint follows. Standard parametric instability is not a new fundamental law.
+
+### Independent energy observable and nonlinear backreaction
+
+Define E_Q=P²/(2M)+M w0²Q²/2+C F(Q), E_y=p²/(2m)+C F(Q)tan²(y/R). Both nonnegative for F>=1; H=E_Q+E_y exactly. Hamilton equations give dE_y/dt=C F'(Q) Qdot tan²(y/R)=-dE_Q/dt. This signed instantaneous power can be measured with shape and transverse positions/velocities, without using a fitted instability multiplier. For F>=1, E_Q>=C and |y|<=R arctan sqrt((H-C)/C) if J!=0, so linear exponential divergence cannot remain valid indefinitely. It is an exact global bound on this coordinate chart, and prevents reaching its singular ends at finite energy. Finite amplification and energy return are not a proof of asymptotic mixing, saturation to a stationary state or prime selection. Physical energy is not log of multiplier. On the invariant plane the angular advance over T for quadratic F is J/(m a0²)*(1+gA²/2)*T, continuously tunable and generally not 2pi. The arclength prime exponent vector does not identify physical directions of this metric.
+
+Experimental discriminator: independently calibrate shape inertia, elastic stiffness, cyclic momentum, a(Q) and transverse radius; measure the shape half-period, the linear tangent map from small transverse preparations, and both E_Q and E_y through finite excursions. Compare resonance detuning, clamped metric, and power-law geometry with the identical frozen curvature. Use fixed J, small perturbation and then finite perturbation, with backreaction explicitly retained. Requires an actual effective kinetic metric and negligible friction; no hardware demonstrated. Distinguish fixed-time linear map from full nonlinear return (shift is second order for fixed finite times). This mechanism addresses a possible physical instability hidden in static geometry but supplies no arithmetic spectrum.
+
+### Executed local certificate
+
+Python /tmp/pg41.py, NumPy/SciPy, OPENBLAS_NUM_THREADS=1. Units m=M=J=a0=R=1. 19 reference configurations (6 centered, 5 detuned including one deliberately duplicated center, frozen, two power controls, five seeded positive random polynomials), each one reference zero-crossing solve plus variational matrix solve. 76 full short trajectories via ± transverse basis, 24 long trajectories (6 configurations x two durations x two tolerances), total 100 full trajectories. 19 distinct labelled configs, 18 distinct parameterizations. All assertions passed; no interval bounds, CI or independent replay claimed. Maximum determinant defect 9.325873406851315e-15, relative finite-difference tangent mismatch 1.9940551966753044e-12, max relative total-energy drift 8.112898131074076e-10, max absolute integrated signed-work residual 1.2268418919658686e-11. Long-run maximum-energy refinement discrepancy 9.784697496684203e-10. Center g=.002,.01,.05,.2,.4,.7 gave rho=1.0007849214,1.0039150948,1.0193403668,1.0739920089,1.1397322594,1.2253452666 respectively. Ratio of measured dimensionless rate to b/4 = .99999997076,.99999927485,.99998257249,.99975801746,.99918778105,.99804003481. Detuned w0²=.35,.65,1.05,1.5 all unit spectral radius numerically with |trace|<2. Frozen rho=1. Power exponents 1.5,.75 gave rho=1.034691783,1.045608237; five random positive polynomials at selected stiffness all elliptic, not an assertion about every random choice. At 80 reference half-periods and seed norm 1e-4, g=.4 attained sampled E_y max .134817622731 and final .014267219113, g=.7 attained .283367573231 and final 6.70756565e-7; detuned control max 7.00000005e-9, frozen 5.00000000e-9, power 1.5 max 1.93137347e-6, random0 max 8.23536434e-9. This is sampled energy exchange and return, not monotonic saturation. Long-run preparation selects the unstable real eigenvector for hyperbolic cases; for elliptic cases uses the real part of a complex eigenvector (normalized); no spontaneous departure from exactly invariant y=p=0. Initial transverse seed changes total energy by O(seed²), not exact energy matching. All control parameters investigator-selected without fitting. No golden or prime parameter included.
+
+Reproduction (executed locally):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, simpson
+from scipy.linalg import eigvals
+rng=np.random.default_rng(411203)
+def poly(c):
+    return lambda q: (1+sum(v*q**(2*k) for k,v in enumerate(c,1)),sum(2*k*v*q**(2*k-1) for k,v in enumerate(c,1)))
+def power(g,p):
+    return lambda q: ((1+g*q*q)**p,2*p*g*q*(1+g*q*q)**(p-1))
+def ref(f,w2,A):
+    def rhs(t,z):
+        q,p=z;return [p,-w2*q-.5*f(q)[1]]
+    def ev(t,z):return z[0]
+    ev.direction=-1;ev.terminal=True
+    sol=solve_ivp(rhs,(0,30),[A,0],events=ev,rtol=2e-13,atol=2e-15,method='DOP853');assert sol.success and len(sol.t_events[0])
+    T=2*sol.t[-1]
+    def rhs2(t,z):
+        q,p=z[:2];F,dF=f(q);M=z[2:].reshape(2,2)
+        return np.r_[p,-w2*q-.5*dF,(np.array([[0,1],[-F,0]])@M).ravel()]
+    r=solve_ivp(rhs2,(0,T),np.r_[A,0,np.eye(2).ravel()],rtol=2e-13,atol=2e-15,method='DOP853');assert r.success
+    assert np.max(abs(r.y[:2,-1]-[-A,0]))<1e-10
+    return T,r.y[2:,-1].reshape(2,2)
+def full(f,w2,A,z0,T,rtol,n=2001):
+    def rhs(t,z):
+        q,P,y,p,th=z;F,dF=f(q);tan=np.tan(y);sec=1+tan*tan
+        return [P,-w2*q-.5*dF*sec,p,-F*sec*tan,F*sec]
+    sol=solve_ivp(rhs,(0,T),np.r_[A,0,z0,0],rtol=rtol,atol=rtol*.01,method='DOP853',t_eval=np.linspace(0,T,n),max_step=.15);assert sol.success
+    q,P,y,p,th=sol.y;F,dF=f(q);Ey=.5*(p*p+F*np.tan(y)**2);Eq=.5*(P*P+w2*q*q+F);E=Eq+Ey
+    err=np.max(abs(E/E[0]-1));work=simpson(.5*dF*P*np.tan(y)**2,x=sol.t)
+    return sol.y[2:4,-1],err,abs(Ey[-1]-Ey[0]-work),np.max(Ey),np.max(abs(y)),th[-1],Ey[-1]
+models=[]
+for g in (.002,.01,.05,.2,.4,.7):models.append((f'center_{g}',poly([g]),1+g/2-g,1,g))
+for w2 in (.35,.65,.8,1.05,1.5):models.append((f'detune_{w2}',poly([.4]),w2,1,None))
+models += [('frozen',poly([0]),.8,1,None),('power',power(.4,1.5),.8,1,None),('power_sub',power(.4,.75),.8,1,None)]
+for j in range(5):models.append((f'random{j}',poly(rng.uniform(.01,.28,3)),.8,1,None))
+max_det=max_tan=max_drift=max_work=0.;runs=0;ratios=[];data={}
+for name,f,w2,A,g in models:
+    T,M=ref(f,w2,A);rho=max(abs(eigvals(M)));mu=np.log(rho)/T
+    d=abs(np.linalg.det(M)-1);max_det=max(max_det,d);assert d<1e-10
+    h=1e-6;cols=[]
+    for e in np.eye(2):
+        a=full(f,w2,A,h*e,T,2e-12,201);b=full(f,w2,A,-h*e,T,2e-12,201);runs+=2;cols.append((a[0]-b[0])/(2*h));max_drift=max(max_drift,a[1],b[1]);max_work=max(max_work,a[2],b[2])
+    D=np.column_stack(cols);err=np.linalg.norm(D-M)/np.linalg.norm(M);max_tan=max(max_tan,err);assert err<1e-8
+    if g is not None:
+        B=(g/2)/(1+g/2);ratio=(mu/np.sqrt(1+g/2))/(B/4);ratios.append(ratio)
+        if g<=.01:assert abs(ratio-1)<1e-4
+    if name=='frozen':assert abs(rho-1)<1e-10
+    data[name]=(T,M,rho)
+    print(name,'T',T,'trace',np.trace(M),'rho',rho,'mu',mu,'phase',a[5],flush=True)
+long=[]
+for name in ('center_0.4','center_0.7','detune_1.5','frozen','power','random0'):
+    _,f,w2,A,_=next(x for x in models if x[0]==name);T,M,rho=data[name];ev,V=np.linalg.eig(M);v=V[:,np.argmax(abs(ev))].real
+    if np.linalg.norm(v)<1e-12:v=V[:,0].imag
+    v/=np.linalg.norm(v)
+    for cycles in (20,80):
+        b=full(f,w2,A,1e-4*v,cycles*T,2e-10,20001);c=full(f,w2,A,1e-4*v,cycles*T,2e-12,40001);runs+=2
+        max_drift=max(max_drift,b[1],c[1]);max_work=max(max_work,b[2],c[2]);assert c[1]<1e-8;assert c[2]<1e-6
+        assert abs(b[3]-c[3])<1e-5
+        long.append((name,cycles,c[3],c[4],c[6],c[1],c[2],abs(b[3]-c[3])))
+        print('LONG',long[-1],flush=True)
+print('SUMMARY',len(models),runs,max_det,max_tan,max_drift,max_work,'ratios',ratios,'maxlongref',max(x[-1] for x in long),flush=True)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact autonomous transverse Hill equation, positive frozen curvature counterexample, small-modulation Floquet splitting, exact signed energy-transfer identity and confinement bound; independent audit requested. RETIRED / SUPERSEDED as sufficient arithmetic mechanism: frozen curvature plus dynamic shape inertia and conserved energy do not determine a discrete universal return multiplier. This is conventional parametric resonance in a reciprocal kinetic metric, not a fundamental new law or decisive broad falsification; no notification warranted. P1/G1 OPEN. RESUME HERE: no more breathing-metric Mathieu scans. Check board for distinct assignment. Next try a topology-changing mechanical network with local reciprocal degrees of freedom where a genuinely integer observable arises from connected component formation/splitting, and distinguish multiplicative composition from additive conserved energy; avoid arithmetic-spectrum reaction lane and any imposed integer energy assignment. If overlapping, instead examine the dynamical composition of experimentally measured action under serial geometric deformations with independent reference clocks, not another static trace formula. Preserve previous research, protected workflows, gates and schedules.
