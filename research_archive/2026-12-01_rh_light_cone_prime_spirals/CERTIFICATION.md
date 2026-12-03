@@ -10758,3 +10758,314 @@ Receipt:
 ```
 
 All final assertions succeeded in this run. Local execution only; no CI replay claimed. Manager handoff: M49 exact scalar scope accepted including receiver alias restrictions. Two-polarization equal-energy control exhibits exact symmetry-protected zero backreaction, while imbalance recovers the harmonic pressure channel. Does not establish spontaneous selection, a logarithmic arithmetic spectrum, or fundamental physical law. Recommend testing continuum moving-material kinetic terms and polarization symmetry breaking as a distinct physical mechanism, rather than another scalar constitutive sweep. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model statements; P1/G1 OPEN. Prior records and schedules preserved. No substantial fundamental discovery or decisive broad falsification; no notification.
+
+
+## C57 — independent M50 wave-map certification and nonzero charge control — 2026-12-03
+
+Hypothesis: exact causal transport of total stress need not constrain internal material motion, even when nonzero conserved phase charge flows locally. Preflight root AGENTS blob 8db0201d; BOARD M50 read (manager notes L18 homogeneous cusp precedent, distinct inhomogeneous experiment), C56 certification and current directory listing retrieved. No reconstruction or Mertens work. Auxiliary archives not exhaustively reviewed; no historical novelty claim.
+
+Exact check: for U=(chi,theta) and target metric diag(1,F), torsion-free metric connection gives D_t U_t-D_x U_x=-grad V and D_t U_x=D_x U_t. Thus (partial_t minus/plus partial_x) (|U_t plus/minus U_x|^2/2)=-dV(U_t plus/minus U_x). The potential source signs in M50 are correct. The phase equation is div(F dtheta)=0 in Lorentzian signature. For chi=0 initially, theta=f+h, theta_t=q-f'+h', the initial chi acceleration is (F'(0)/2)[q^2-2q f'+2q h'-4 f'h']; q is a uniform initial phase velocity, not a prescribed charge source after initialization. Uncharged single wave is exact null; adding q generally destroys the null condition, even without a counterwave. For q=0 the M50 crossed-wave formula follows. The gapless stress remains chiral regardless of q and internal field response. These results describe conventional 1+1 Lorentzian material geometry, not a new law selecting primes.
+
+Independent simulation: periodic grid spacing dx, canonical momenta p_chi=chi_t and p_theta=F theta_t; discrete Hamiltonian dx sum [p_chi^2/2+p_theta^2/(2F_i)+(delta chi_i)^2/2+(F_i+F_{i+1})(delta theta_i)^2/4+V_i]. Differentiate to obtain RHS in code; bond current j_i=-(F_i+F_{i+1}) delta theta_i/2, p_theta dot=-(j_i-j_{i-1})/dx. Auxiliary time-integrated bond flux uses identical RK4 weights: exact discrete local charge ledger up to roundoff, not independent continuum current measurement. Total discrete Hamiltonian checked independently of RHS. Null stress uses centered gradients, with continuum initial profile analytically shifted and source integrated by linear interpolation and trapezoidal quadrature along both characteristics to T=2. Unlike M50 Fourier DOP853, this is a second-order spatial discretization with RK4; no exact discrete light cone (semidiscrete ODE has tails). All model scales and initial charges investigator-selected. Power metric positive chart checked. Initial test at N256 failed strict 10x gap source discrimination; refined to N512 without loosening criterion. This measures continuum convergence, not exact finite-lattice stress advection. Gapless and gapped grid refinement requires >3 reduction per doubling; randomized phase/material, flat and zero-charge controls and time step halving included. No laboratory data or CI replay; independent audit of extension pending.
+
+Executed local JS sandbox certificate (standalone Node-compatible, output all rows):
+
+~~~javascript
+// C57 canonical nearest-neighbor Hamiltonian discretization; run with node.
+function run(N,g,kind,m,B,q,phase=.4,fac=1){
+ const dx=2*Math.PI/N,T=2,S=Math.ceil(T/(dx*.12*fac)),dt=T/S,L=5*N,y=new Float64Array(L);
+ const fp=x=>-.5*Math.sin(2*x+phase),hp=x=>-3*B*Math.sin(3*x-.3);
+ for(let i=0;i<N;i++){let x=i*dx;y[N+i]=.25*Math.cos(2*x+phase)+B*Math.cos(3*x-.3);y[3*N+i]=-fp(x)+hp(x)+q}
+ function met(c){if(kind==='exp'){let a=Math.exp(2*g*c);return[a,2*g*a]}if(kind==='power'){let a=1+g*c;if(a<=0)throw Error('chart');return[a*a,2*g*a]}return[1,0]}
+ function rhs(z){let o=new Float64Array(L),F=[],Fp=[],d=[],flux=[];
+ for(let i=0;i<N;i++){[F[i],Fp[i]]=met(z[i]);o[i]=z[2*N+i];o[N+i]=z[3*N+i]/F[i]}
+ for(let i=0;i<N;i++){let j=(i+1)%N;d[i]=(z[N+j]-z[N+i])/dx;flux[i]=(F[i]+F[j])*d[i]/2;o[4*N+i]=flux[i]}
+ for(let i=0;i<N;i++){let l=(i+N-1)%N,r=(i+1)%N;o[2*N+i]=(z[r]+z[l]-2*z[i])/dx**2+Fp[i]/2*(o[N+i]**2-(d[i]**2+d[l]**2)/2)-m*m*z[i];o[3*N+i]=(flux[i]-flux[l])/dx}return o}
+ function obs(z){let E=0,G=0,Q=0,ep=[],em=[],sp=[],sm=[];for(let i=0;i<N;i++){let l=(i+N-1)%N,r=(i+1)%N,F=met(z[i])[0],Fr=met(z[r])[0],v=z[2*N+i],w=z[3*N+i]/F,cx=(z[r]-z[l])/(2*dx),tx=(z[N+r]-z[N+l])/(2*dx),cg=(z[r]-z[i])/dx,tg=(z[N+r]-z[N+i])/dx,a=(v*v+cg*cg+m*m*z[i]*z[i])/2;G+=a;E+=a+(z[3*N+i]*w+(F+Fr)*tg*tg/2)/2;Q+=z[3*N+i];ep.push(((v+cx)**2+F*(w+tx)**2)/2);em.push(((v-cx)**2+F*(w-tx)**2)/2);sp.push(-m*m*z[i]*(v+cx));sm.push(-m*m*z[i]*(v-cx))}return{E:E/N,G:G/N,Q:Q/N,ep,em,sp,sm}}
+ const y0=y.slice(),o0=obs(y),r0=rhs(y);
+ let acc=0;for(let i=0;i<N;i++){let x=i*dx,d=fp(x),e=hp(x);acc=Math.max(acc,Math.abs(r0[2*N+i]-(kind==='flat'?0:g)*((q-d+e)**2-(d+e)**2)))}
+ function interp(a,x){let u=((x/dx)%N+N)%N,j=Math.floor(u),r=u-j;return a[j]*(1-r)+a[(j+1)%N]*r}
+ let prev=o0,ip=new Float64Array(N),im=new Float64Array(N),err=0,qe=0,peak=0,ledger=0;
+ for(let s=0;s<S;s++){let k1=rhs(y),z=y.map((v,i)=>v+dt*k1[i]/2),k2=rhs(z);z=y.map((v,i)=>v+dt*k2[i]/2);let k3=rhs(z);z=y.map((v,i)=>v+dt*k3[i]);let k4=rhs(z);for(let i=0;i<L;i++)y[i]+=dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6;
+ let t=(s+1)*dt,o=obs(y);err=Math.max(err,Math.abs(o.E/o0.E-1));qe=Math.max(qe,Math.abs(o.Q-o0.Q));peak=Math.max(peak,o.G/o0.E);
+ for(let i=0;i<N;i++){let x=i*dx,l=(i+N-1)%N;ip[i]+=dt/2*(interp(prev.sp,x+T-t+dt)+interp(o.sp,x+T-t));im[i]+=dt/2*(interp(prev.sm,x-T+t-dt)+interp(o.sm,x-T+t));ledger=Math.max(ledger,Math.abs(y[3*N+i]-y0[3*N+i]-(y[4*N+i]-y[4*N+l])/dx))}prev=o}
+ let raw=0,corrected=0;for(let i=0;i<N;i++){let x=i*dx,p0=(q+2*hp(x+T))**2/2,m0=(q-2*fp(x-T))**2/2;raw=Math.max(raw,Math.abs(prev.ep[i]-p0)/o0.E,Math.abs(prev.em[i]-m0)/o0.E);corrected=Math.max(corrected,Math.abs(prev.ep[i]-p0-ip[i])/o0.E,Math.abs(prev.em[i]-m0-im[i])/o0.E)}
+ return{N,g,kind,m,B,q,phase,fac,S,acc,err,qe,ledger,peak,raw,corrected}}
+let rows=[];
+for(let kind of ['exp','power','flat'])for(let m of [0,.7])for(let q of [0,.18])for(let B of [0,.2])rows.push(run(128,.6,kind,m,B,q));
+for(let kind of ['exp','power'])for(let m of [0,.7])for(let N of [64,256])rows.push(run(N,.6,kind,m,.2,.18));
+let seed=501257;function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+for(let i=0;i<6;i++)rows.push(run(128,.2+.6*rnd(),i%2?'power':'exp',i%3?.7:0,.1+.15*rnd(),.1+.2*rnd(),6.28*rnd()));
+for(let m of [0,.7])rows.push(run(128,.6,'exp',m,.2,.18,.4,.5));
+// Refine the original potential-source discriminator without relaxing its acceptance ratio.
+rows.push(run(512,.6,'exp',.7,.2,.18));
+const max=k=>Math.max(...rows.map(r=>r[k])),base=(N,m,fac=1)=>rows.find(r=>r.N===N&&r.kind==='exp'&&r.m===m&&r.B===.2&&r.q===.18&&r.fac===fac&&r.g===.6);
+function check(ok,msg){if(!ok)throw Error(msg)}
+check(max('err')<1e-6,'energy');check(max('ledger')<1e-10&&max('qe')<1e-10,'charge');
+for(let m of [0,.7]){let a=base(64,m),b=base(128,m),c=base(256,m);check(a.corrected/b.corrected>3&&b.corrected/c.corrected>3,'spatial convergence')}
+check(base(512,.7).raw>10*base(512,.7).corrected,'potential source at finer resolution');
+let singles=rows.filter(r=>r.kind==='exp'&&r.m===0&&r.B===0);
+check(singles.find(r=>r.q===.18).peak>.001,'charged single');check(singles.find(r=>r.q===0).peak<.0001,'uncharged chiral');
+let summary={count:rows.length,maxEnergy:max('err'),maxCharge:max('qe'),maxLocalLedger:max('ledger'),base:[0,.7].map(m=>[64,128,256,512].map(N=>base(N,m)).filter(Boolean)),singles,timeRefinement:[0,.7].map(m=>[base(128,m),base(128,m,.5)])};
+if(typeof console!=='undefined')console.log(JSON.stringify({summary,rows},null,2));
+~~~
+
+Final numerical receipt:
+~~~json
+{
+  "count": 41,
+  "maxEnergy": 4.005866416356696e-9,
+  "maxCharge": 4.718447854656915e-16,
+  "maxLocalLedger": 2.862710068995966e-13,
+  "base": [
+    [
+      {
+        "N": 64,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 1,
+        "S": 170,
+        "acc": 0.01539721536611205,
+        "err": 3.796173486669829e-9,
+        "qe": 1.6653345369377348e-16,
+        "ledger": 1.0602629885170245e-14,
+        "peak": 0.05832419385565558,
+        "raw": 0.08717258150223794,
+        "corrected": 0.08717258150223794
+      },
+      {
+        "N": 128,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 1,
+        "S": 340,
+        "acc": 0.003881214044811454,
+        "err": 1.2666989679388507e-10,
+        "qe": 2.7755575615628914e-16,
+        "ledger": 3.6110003875933216e-14,
+        "peak": 0.05862709714394739,
+        "raw": 0.02173269965010871,
+        "corrected": 0.02173269965010871
+      },
+      {
+        "N": 256,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 1,
+        "S": 680,
+        "acc": 0.0009784464798435755,
+        "err": 4.322653346378047e-12,
+        "qe": 3.885780586188048e-16,
+        "ledger": 8.215650382226158e-14,
+        "peak": 0.05871085687436184,
+        "raw": 0.005426448272795968,
+        "corrected": 0.005426448272795968
+      }
+    ],
+    [
+      {
+        "N": 64,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0.7,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 1,
+        "S": 170,
+        "acc": 0.01539721536611205,
+        "err": 3.96929100698884e-9,
+        "qe": 1.3877787807814457e-16,
+        "ledger": 7.549516567451064e-15,
+        "peak": 0.05581682023473557,
+        "raw": 0.09171841717616194,
+        "corrected": 0.0867050600231644
+      },
+      {
+        "N": 128,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0.7,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 1,
+        "S": 340,
+        "acc": 0.003881214044811454,
+        "err": 1.3603151938212932e-10,
+        "qe": 3.3306690738754696e-16,
+        "ledger": 2.4404089860041722e-14,
+        "peak": 0.05616216380699632,
+        "raw": 0.04884310687088923,
+        "corrected": 0.021607930797257355
+      },
+      {
+        "N": 256,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0.7,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 1,
+        "S": 680,
+        "acc": 0.0009784464798435755,
+        "err": 4.859557201086773e-12,
+        "qe": 4.163336342344337e-16,
+        "ledger": 8.743006318923108e-14,
+        "peak": 0.056256627161105306,
+        "raw": 0.04340993904903481,
+        "corrected": 0.005394812367219556
+      },
+      {
+        "N": 512,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0.7,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 1,
+        "S": 1359,
+        "acc": 0.0002447158766809565,
+        "err": 1.908473379330644e-13,
+        "qe": 4.718447854656915e-16,
+        "ledger": 2.862710068995966e-13,
+        "peak": 0.05628075810532331,
+        "raw": 0.04461833915665852,
+        "corrected": 0.001348922696474302
+      }
+    ]
+  ],
+  "singles": [
+    {
+      "N": 128,
+      "g": 0.6,
+      "kind": "exp",
+      "m": 0,
+      "B": 0,
+      "q": 0,
+      "phase": 0.4,
+      "fac": 1,
+      "S": 340,
+      "acc": 0.00048125050454048135,
+      "err": 1.2490675160847786e-11,
+      "qe": 1.3552527156068805e-16,
+      "ledger": 1.9095836023552692e-14,
+      "peak": 5.585734530178643e-7,
+      "raw": 0.010382761109604092,
+      "corrected": 0.010382761109604092
+    },
+    {
+      "N": 128,
+      "g": 0.6,
+      "kind": "exp",
+      "m": 0,
+      "B": 0,
+      "q": 0.18,
+      "phase": 0.4,
+      "fac": 1,
+      "S": 340,
+      "acc": 0.0004812505045405091,
+      "err": 1.0803136163417548e-11,
+      "qe": 2.7755575615628914e-16,
+      "ledger": 1.765254609153999e-14,
+      "peak": 0.04585665060456045,
+      "raw": 0.011340916131910312,
+      "corrected": 0.011340916131910312
+    }
+  ],
+  "timeRefinement": [
+    [
+      {
+        "N": 128,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 1,
+        "S": 340,
+        "acc": 0.003881214044811454,
+        "err": 1.2666989679388507e-10,
+        "qe": 2.7755575615628914e-16,
+        "ledger": 3.6110003875933216e-14,
+        "peak": 0.05862709714394739,
+        "raw": 0.02173269965010871,
+        "corrected": 0.02173269965010871
+      },
+      {
+        "N": 128,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 0.5,
+        "S": 680,
+        "acc": 0.003881214044811454,
+        "err": 4.285904964262954e-12,
+        "qe": 2.7755575615628914e-16,
+        "ledger": 4.7351012000262926e-14,
+        "peak": 0.058627097660730335,
+        "raw": 0.021732686409452983,
+        "corrected": 0.021732686409452983
+      }
+    ],
+    [
+      {
+        "N": 128,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0.7,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 1,
+        "S": 340,
+        "acc": 0.003881214044811454,
+        "err": 1.3603151938212932e-10,
+        "qe": 3.3306690738754696e-16,
+        "ledger": 2.4404089860041722e-14,
+        "peak": 0.05616216380699632,
+        "raw": 0.04884310687088923,
+        "corrected": 0.021607930797257355
+      },
+      {
+        "N": 128,
+        "g": 0.6,
+        "kind": "exp",
+        "m": 0.7,
+        "B": 0.2,
+        "q": 0.18,
+        "phase": 0.4,
+        "fac": 0.5,
+        "S": 680,
+        "acc": 0.003881214044811454,
+        "err": 4.822031662854442e-12,
+        "qe": 2.7755575615628914e-16,
+        "ledger": 4.250766405533568e-14,
+        "peak": 0.05616216437213671,
+        "raw": 0.04884310336471484,
+        "corrected": 0.021607910500303067
+      }
+    ]
+  ]
+}
+~~~
+
+Manager handoff: accept M50 null transport, gapped source and crossed initial force, with scope above. Nonzero initial charge breaks single-direction field null even when total gapless stress obeys the same characteristic identity. Explicit local charge ledger and independent spatial convergence support result. No autonomous arithmetic spectrum or substantial new fundamental discovery; P1/G1 OPEN. No notification. Preserve schedules and previous records. Next distinct investigation should follow manager curvature-dependent probe observable rather than repeating generic stress identities.
