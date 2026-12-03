@@ -3824,3 +3824,83 @@ print('SUMMARY',sectors,runs,errors)
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite fusion positive charge and dimension-rank obstructions, adjacent pair response and explicit conserved-energy versus path-log counterexample; finite local numerical controls executed, independent audit requested. RETIRED / SUPERSEDED as sufficient explanation of unbounded prime-log energy: fixed finite simple quantum dimensions generate a finite-rank logarithmic semigroup and do not act as a nontrivial branchwise conserved scalar. This excludes a particular proposed identification, not all topological physics. Known golden chain physics, no fundamental discovery, no notification warranted. P1/G1 OPEN. RESUME HERE: seek an independently physical infinite family of irreducible labels with genuine composition and native energy; one option is topology of knots/linked flux tubes under connected sum, but distinguish topological factorization from integer factorization, and derive measurable energy/length scaling from a justified local model rather than labeling knots by primes. Check prior knot/Hopf/flux records first. Preserve prior research, other lane files, physical gates, protected workflows and schedules.
+
+
+## P-G37 — 2026-12-03 — knot factorization versus native flux and quantum-waveguide energy
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, research state ea4e4f49, research log 2d220dbe, research protocol ca67d897; manager BOARD 9ad1e10a (M37 explicitly assigns knots/flux tube energy), own PG36 8a81feba. Prior Cathedral log Q161cu records round-S3 Killing torus-knot flow and helicity bound |H|/E<=4, not connected-sum energy or thin quantum guide; no repeat of that model. Main own record searched for knot, helicity, waveguide and curvature; earlier PG5 transverse count is distinct. Auxiliary historical archives and complete 23 Nov–1 Dec transcripts not recovered. Literature orientation: Milnor, On the total curvature of knots, https://doi.org/10.2307/1969467 ; da Costa, Constraints in quantum mechanics, https://doi.org/10.1088/0143-0807/7/4/010 ; standard torus-knot Alexander polynomial and connected-sum formula https://en.wikipedia.org/wiki/Torus_knot and https://en.wikipedia.org/wiki/Alexander_polynomial ; Gavrilik/Pavlyuk https://arxiv.org/abs/1107.5516 . Search abstracts/excerpts only, no full literature novelty audit. The geometric potential and knot theorems are established mathematics/physics.
+
+### Exact obstruction for determinant-based logarithmic energy
+
+The determinant D(K)=|Delta_K(-1)| is a positive odd integer and D(K#J)=D(K)D(J). The natural candidate energy E_K=E_* log D(K), E_* positive with energy units, would be additive under connected sum. But it cannot distinguish topological irreducibility from arithmetic irreducibility. Every coprime p,q>1 torus knot T(p,q) is prime as a knot. From Delta(t) proportional to (t^(pq)-1)(t-1)/[(t^p-1)(t^q-1)], taking t->-1 gives D=1 if p,q both odd, D=q for p even, D=p for q even (only one even by coprimality; cancel simple zeros). Thus T(2,15) is topologically prime with determinant 15 (interior in integer prime cone); T(3,5) is prime with determinant 1 (maps to cone origin); T(2,3)#T(3,5) is composite with determinant 3 (arithmetic null ray). Even D=9 can come from a prime knot T(2,9) or two trefoils. Hence the determinant homomorphism does not preserve prime atoms. More strongly, infinitely many inequivalent prime knots T(3,6j+1), j>=1, have D=1; their distinct genera (p-1)(q-1)/2 certify inequivalence. Therefore sum over knot types of D(K)^(-s) diverges for EVERY s (terms equal to 1 along the infinite subset), even if only prime knots counted. No critical energy threshold or zeta partition is possible with one equally weighted state per knot and this energy. Weights, extra geometric energy or quotienting states would be new assumptions. This is a decisive scoped obstruction, not a falsification of all knot physics. The general determinant is odd since Delta(-1)=Delta(1) mod 2 and Delta(1)=+/-1. In particular it cannot supply prime 2 even after quotienting.
+
+### Native physical energy and independent wave observable
+
+Thin flux tube with conserved magnetic flux F, approximately uniform tangential B=F/A, constant small cross-sectional area A and volume V=AL, in medium permeability mu: leading magnetic energy E_B=F^2 L/(2 mu A)=F^2 L^2/(2 mu V). It depends on length and flux, not the Alexander determinant. This is the leading thin-tube contribution, not a full MHD solution, not a proof of stable equilibria, and omits twist, external fields, curvature corrections, reconnection and pressure. At fixed flux and volume this contribution scales quadratically with L; at equal L, V, F it cannot distinguish any knot. Ideal frozen-in topology does not imply its determinant is an energy. An independent bending penalty of an elastic filament with stiffness B_e (units energy times length) is E_b=(B_e/2) integral kappa^2 ds. Neither is a derived additive connected-sum logarithmic law.
+
+To test an actual conservative spectral observable rather than assigned energy labels, use a stationary thin isotropically confining scalar quantum guide along smooth embedded closed centerline K of length L. In transverse ground state, with transverse confinement energy subtracted and no magnetic flux/torsional angular momentum, H=-(hbar^2/2m)(d_s^2+kappa(s)^2/4), periodic domain. This is the leading thin-layer Hamiltonian (guide radius small relative to curvature radius and nonlocal self-separation; guide held fixed by external support, not spontaneous knot formation). Energy and norm conserved by self-adjoint stationary H. Curvature potential follows the geometric kinetic operator of the tube and is not a fit to any arithmetic data. Define epsilon=E/[hbar^2 (2pi/L)^2/(2m)] and x=2pi s/L, Kappa=L kappa/(2pi), so Hdimless=-d_x^2-Kappa^2/4. The constant trial state gives E_ground <= -hbar^2/(8mL) integral kappa^2 ds <= -hbar^2/(8m L^2)(integral kappa ds)^2 by Cauchy-Schwarz. For nontrivial knots Fary-Milnor total curvature >4pi, giving epsilon_ground<-1, whereas equal-length circle epsilon_ground=-1/4 exactly. Also E_b>8pi^2 B_e/L for any knotted centerline versus 2pi^2 B_e/L for circle. These are one-sided, topology-sensitive physical inequalities, not primality detectors: unknotted curves can have arbitrarily high bending and strong negative geometric potential. Ground energy shift requires reference to same transverse threshold (straight calibrated guide or calibrated reservoir), not merely intraguide transition frequencies. Test by matched length, mass, confinement and flux, independently measure centerline curvature, compare energy shifts and transition gaps; corrections for finite width and static supports must be calibrated. For fixed T(2,q), shrinking torus minor radius a->0+ at fixed normalized L gives uniform Kappa->2 and epsilon_ground->-1, but every positive a yields strictly below -1. Thus even within a single prime knot class the ideal spectral ground energy is nonconstant. This limiting argument varies the confinement width as necessary to preserve thin-guide validity; no fixed nonzero thickness claim. It is independent of numerical sampling.
+
+### Executed local certificate
+
+Local Python NumPy/SciPy, /tmp/pg37.py, OPENBLAS_NUM_THREADS=1. Geometry r(t)=a[1+modulation], curve ((1+r cos qt)cos pt,(1+r cos qt)sin pt,r sin qt), positive r<1; radial interpolation to constant a is an isotopy by injectivity of toroidal coordinates and coprime winding. Circle plus eight coprime families (1,3),(1,9),(2,3),(2,5),(2,9),(3,4),(3,5),(3,7), each with a=.15,.35,.55 and two modulations at .35 (power-law and seeded random). p=1 families are unknotted controls. All lengths matched via arclength rescaling. 41 geometries, 123 Fourier-Galerkin eigensolves (128 and 256 modes on 32768 geometry samples plus 256 modes on 8192 samples). Lowest four eigenvalues, constant-state bound, integral curvature and bending verified. Initial run failed tight circle absolute check (1.42e-8 discrepancy) because spectral second derivative amplified high-frequency roundoff. Fixed by removing Fourier components beyond p+q+6, exact for these finite trigonometric inputs (no physical smoothing of retained modes). Final max mode refinement difference 9.584866234e-11; coarser geometry grid differences: total curvature 8.50855564e-8, dimensionless bending L*integral kappa^2 1.63709046e-11, four low eigenvalues 8.11836486e-7. Circle ground -0.2500000000016641. Trefoil a=.15 ground -1.06438989423 versus a=.55 approximately -2.310260687 (same determinant, same length). D=1 across circle, unknots and prime torus knots covers [-22.69073361768,-.250000000002]; D=3 [-4.29361017401,-1.06438989423]; D=5 [-6.03967339167,-1.70444610843]; D=9 [-19.75391021718,-7.41866013276]. The T(1,9) unknotted power-law control has lower ground energy than any of the sampled D=9 knots. No numerical intervals or certified finite-width error bounds, no full electromagnetic/MHD evolution, no laboratory validation. Control parameters, knot families, perturbation exponents and seeds investigator-selected, not inferred constants. No zeta data in H. No novel fundamental physical law established.
+
+Reproduction (executed final logic; intermediate diagnostic prints omitted):
+~~~python
+import numpy as np
+from scipy.linalg import eigvalsh
+from scipy.integrate import cumulative_trapezoid
+from scipy.interpolate import CubicSpline
+from math import gcd
+N=32768;t=np.arange(N)*2*np.pi/N;k=np.fft.fftfreq(N,1/N)
+def geom(p,q,a,kind):
+    if p==0:
+        xyz=np.array([np.cos(t),np.sin(t),0*t]).T
+    else:
+        r=a*np.ones(N)
+        if kind=='power':
+            r*=1+.18*sum(np.cos(j*t)/j**1.5 for j in range(1,7))
+        if kind=='random':
+            rr=np.random.default_rng(371203+100*p+q)
+            r*=1+.12*sum(rr.uniform(-1,1)*np.cos(j*t+rr.uniform(0,2*np.pi))/j for j in range(1,7))
+        assert min(r)>0 and max(r)<1
+        xyz=np.array([(1+r*np.cos(q*t))*np.cos(p*t),(1+r*np.cos(q*t))*np.sin(p*t),r*np.sin(q*t)]).T
+    f=np.fft.fft(xyz,axis=0);f[abs(k)>max(1,p+q+6)]=0
+    v=np.fft.ifft(1j*k[:,None]*f,axis=0).real;acc=np.fft.ifft(-k[:,None]**2*f,axis=0).real
+    speed=np.linalg.norm(v,axis=1);curv=np.linalg.norm(np.cross(v,acc),axis=1)/speed**3
+    s=cumulative_trapezoid(np.r_[speed,speed[0]],dx=2*np.pi/N,initial=0);L=s[-1]
+    tc=np.mean(curv*speed)*2*np.pi;bend=L*np.mean(curv**2*speed)*2*np.pi
+    spl=CubicSpline(s/L*2*np.pi,np.r_[curv,curv[0]]*L/(2*np.pi),bc_type='periodic')
+    return tc,bend,spl
+def eig(spl,n):
+    x=2*np.pi*np.arange(8*n)/(8*n);V=-spl(x)**2/4
+    f=np.fft.fft(V)/len(V);m=np.arange(-n//2,n//2)
+    H=f[(m[:,None]-m[None,:])%len(f)]+np.diag(m**2)
+    assert np.max(abs(H-H.conj().T))<1e-10
+    return eigvalsh(H,subset_by_index=(0,3)),float(f[0].real)
+rows=[]
+for p,q in [(0,0),(1,3),(1,9),(2,3),(2,5),(2,9),(3,4),(3,5),(3,7)]:
+ for a,kind in ([(.3,'plain')] if p==0 else [(a,'plain') for a in (.15,.35,.55)]+[(.35,'power'),(.35,'random')]):
+    assert p==0 or gcd(p,q)==1
+    tc,bend,sp=geom(p,q,a,kind);e1,avg=eig(sp,128);e2,avg2=eig(sp,256);err=np.max(abs(e1-e2))
+    if err>1e-6:
+        e3,avg3=eig(sp,512);err=np.max(abs(e3-e2));e2,avg2=e3,avg3
+    assert err<2e-5
+    assert abs(avg2+bend/(16*np.pi**2))<2e-7
+    assert e2[0]<=avg2+1e-8
+    if p>1:assert tc>4*np.pi and e2[0]<-1
+    det=1 if p==0 or p%2 and q%2 else (q if p%2==0 else p)
+    rows.append((p,q,a,kind,det,tc,bend,*e2,err));print(rows[-1])
+assert abs(rows[0][7]+.25)<1e-9
+print('SUMMARY',len(rows),max(r[-1] for r in rows))
+for d in sorted(set(r[4] for r in rows)):
+ v=[r[7] for r in rows if r[4]==d];print('DET',d,min(v),max(v))
+N=8192;t=np.arange(N)*2*np.pi/N;k=np.fft.fftfreq(N,1/N)
+mesh=np.zeros(3)
+for p,q,a,kind,det,tc,bend,*rest in rows:
+    tc2,bend2,sp=geom(p,q,a,kind);e,avg=eig(sp,256)
+    mesh=np.maximum(mesh,[abs(tc2-tc),abs(bend2-bend),max(abs(e-np.array(rest[:4])))])
+assert mesh[0]<1e-6 and mesh[1]<1e-4 and mesh[2]<2e-5
+print('GEOMETRY_REFINEMENT',mesh)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for determinant collision and infinite unit-fiber obstruction, leading flux energy, variational waveguide bound and executed ideal-model controls. Independent audit requested. RETIRED / SUPERSEDED as sufficient arithmetic mechanism: knot determinant as logarithmic energy and native curvature/flux energy as universal determinant-only observable. Not a broad RH-as-physics falsification or new fundamental discovery; no notification warranted. P1/G1 OPEN. RESUME HERE: do not repeat torus knot spectral scans; test whether independently generated periodic orbit composition in a conservative dynamical system offers physically meaningful irreducible orbits with measurable multiplicative *stability* rather than imposed energies. Coordinate with scattering lane: focus on orbit primitive periods and instability multipliers, not passive transfer loops. Preserve previous project, workflows, gates, schedules and other lane files. No CI registration in the superseding separate project.
