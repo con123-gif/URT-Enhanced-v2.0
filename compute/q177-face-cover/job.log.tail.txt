@@ -1,0 +1,20 @@
+[0] Q168 (runs Q167, Q166, Q165) executed unmodified; all assertions passed (149 s)
+[1] LEMMA check (float): dG/dbeta formula = centred difference of G to 1.2e-10 at 6 (s, beta)
+  slab [-9/10, -1147/1280] certified: {'boxes': 52665, 'ival': 6991, 'taylor': 16602, 'outside': 2740, 'dneg': 347} (101 s)
+  slab [-1147/1280, -1137/1280] certified: {'boxes': 68069, 'ival': 7606, 'taylor': 23636, 'outside': 2793, 'dneg': 0} (191 s)
+  slab [-1137/1280, -1117/1280] not certified (slab branch-and-bound did not finish); halving
+  slab [-1137/1280, -1127/1280] certified: {'boxes': 58977, 'ival': 7465, 'taylor': 19248, 'outside': 2776, 'dneg': 0} (146 s)
+  slab [-1127/1280, -1107/1280] not certified (slab branch-and-bound did not finish); halving
+  slab [-1127/1280, -1117/1280] certified: {'boxes': 55247, 'ival': 7377, 'taylor': 17513, 'outside': 2734, 'dneg': 0} (128 s)
+  slab [-1117/1280, -1097/1280] not certified (slab branch-and-bound did not finish); halving
+  slab [-1117/1280, -1107/1280] certified: {'boxes': 52937, 'ival': 7330, 'taylor': 16443, 'outside': 2696, 'dneg': 0} (119 s)
+  slab [-1107/1280, -1087/1280] not certified (slab branch-and-bound did not finish); halving
+  slab [-1107/1280, -1097/1280] certified: {'boxes': 51263, 'ival': 7287, 'taylor': 15684, 'outside': 2661, 'dneg': 0} (113 s)
+  slab [-1097/1280, -1077/1280] not certified (slab branch-and-bound did not finish); halving
+  slab [-1097/1280, -1087/1280] certified: {'boxes': 49753, 'ival': 7215, 'taylor': 15039, 'outside': 2623, 'dneg': 0} (107 s)
+  slab [-1087/1280, -1067/1280] not certified (slab branch-and-bound did not finish); halving
+  slab [-1087/1280, -1077/1280] certified: {'boxes': 48475, 'ival': 7116, 'taylor': 14536, 'outside': 2586, 'dneg': 0} (102 s)
+  slab [-1077/1280, -1057/1280] not certified (slab branch-and-bound did not finish); halving
+  slab [-1077/1280, -1067/1280] certified: {'boxes': 47223, 'ival': 6980, 'taylor': 14080, 'outside': 2552, 'dneg': 0} (98 s)
+  slab [-1067/1280, -1047/1280] not certified (slab branch-and-bound did not finish); halving
+  slab [-1067/1280, -1057/1280] certified: {'boxes': 46061, 'ival': 6803, 'taylor': 13723, 'outside': 2505, 'dneg': 0} (95 s)

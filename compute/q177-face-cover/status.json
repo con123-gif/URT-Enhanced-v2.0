@@ -1,0 +1,26 @@
+{
+  "status": "timeout",
+  "detail": "",
+  "returncode": -9,
+  "wall_s": 19200.11,
+  "tail": "[0] Q168 (runs Q167, Q166, Q165) executed unmodified; all assertions passed (149 s)\n[1] LEMMA check (float): dG/dbeta formula = centred difference of G to 1.2e-10 at 6 (s, beta)\n  slab [-9/10, -1147/1280] certified: {'boxes': 52665, 'ival': 6991, 'taylor': 16602, 'outside': 2740, 'dneg': 347} (101 s)\n  slab [-1147/1280, -1137/1280] certified: {'boxes': 68069, 'ival': 7606, 'taylor': 23636, 'outside': 2793, 'dneg': 0} (191 s)\n  slab [-1137/1280, -1117/1280] not certified (slab branch-and-bound did not finish); halving\n  slab [-1137/1280, -1127/1280] certified: {'boxes': 58977, 'ival': 7465, 'taylor': 19248, 'outside': 2776, 'dneg': 0} (146 s)\n  slab [-1127/1280, -1107/1280] not certified (slab branch-and-bound did not finish); halving\n  slab [-1127/1280, -1117/1280] certified: {'boxes': 55247, 'ival': 7377, 'taylor': 17513, 'outside': 2734, 'dneg': 0} (128 s)\n  slab [-1117/1280, -1097/1280] not certified (slab branch-and-bound did not finish); halving\n  slab [-1117/1280, -1107/1280] certified: {'boxes': 52937, 'ival': 7330, 'taylor': 16443, 'outside': 2696, 'dneg': 0} (119 s)\n  slab [-1107/1280, -1087/1280] not certified (slab branch-and-bound did not finish); halving\n  slab [-1107/1280, -1097/1280] certified: {'boxes': 51263, 'ival': 7287, 'taylor': 15684, 'outside': 2661, 'dneg': 0} (113 s)\n  slab [-1097/1280, -1077/1280] not certified (slab branch-and-bound did not finish); halving\n  slab [-1097/1280, -1087/1280] certified: {'boxes': 49753, 'ival': 7215, 'taylor': 15039, 'outside': 2623, 'dneg': 0} (107 s)\n  slab [-1087/1280, -1067/1280] not certified (slab branch-and-bound did not finish); halving\n  slab [-1087/1280, -1077/1280] certified: {'boxes': 48475, 'ival': 7116, 'taylor': 14536, 'outside': 2586, 'dneg': 0} (102 s)\n  slab [-1077/1280, -1057/1280] not certified (slab branch-and-bound did not finish); halving\n  slab [-1077/1280, -1067/1280] certified: {'boxes': 47223, 'ival': 6980, 'taylor': 14080, 'outside': 2552, 'dneg': 0} (98 s)\n  slab [-1067/1280, -1047/1280] not certified (slab branch-and-bound did not finish); halving\n  slab [-1067/1280, -1057/1280] certified: {'boxes': 46061, 'ival': 6803, 'taylor': 13723, 'outside': 2505, 'dneg': 0} (95 s)\n",
+  "id": "q177-face-cover",
+  "question": "Q177 tilt-chart mean-value beta-slab test, declared P/8 level-resolved readout, orbit-invariant starts on the barrier face w_barrier = 0: does the adaptive face cover (slabs from 1/256, doubled to at most 1/16 after cheap successes, halved on failure down to 2^-14) certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -1/4]? Exit 0 = THEOREM on the face for [-9/10, -1/4]; non-zero = the printed slabs are uncovered (or timeout: the printed certified slabs stand).",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q177_tilt_slab/Q177_TILT_SLAB.py --face -9/10 -1/4 1/16",
+  "utc": "2026-12-03T18:50:35Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "7f4213cd91651e7ced70ad9bc0034147d2f37552",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47116283501",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
