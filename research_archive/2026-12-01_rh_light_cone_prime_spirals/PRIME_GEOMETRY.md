@@ -4582,3 +4582,88 @@ console.log(JSON.stringify(certificate()));
 ```
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact native wave energy, nodal domain classifier and explicit perturbation margin, including independently measurable multiplication via covering and topology changes at fixed modal energies. RETIRED / SUPERSEDED as sufficient arithmetic mechanism: multiplication of connected component counts from prepared periodic covering is not an invariant or an independently selected prime structure. No new fundamental physical law, no broad falsification of RH-as-physics and no user notification warranted. P1/G1 OPEN. Next: do not repeat scalar sign or rotor scans; check board, seek an integer-valued observable constrained by a local dynamical conservation law (not a prepared Fourier index or ordinary winding) with genuine changes to geometry and independent energy measurement, or establish a precise obstruction for a new class. Preserve previous research, old gates, workflows and schedules.
+
+
+## P-G44 — 2026-12-03: locally conserved topological charge versus multiplicative map composition
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the following exact bound and smooth traveling solutions. RETIRED / SUPERSEDED as a sufficient logarithmic-energy mechanism. P1/G1 OPEN. Manager handoff: PG43 counted nonconserved nodes; here the local conserved integer itself distinguishes physical assembly from mathematical composition. Established sigma-model physics applied to the candidate, not a new fundamental law.
+
+Preflight: AGENTS.md blob 8db0201da965541e0487d6dd1271e010bdaa0972; BOARD.md 29a1ae6c5539b4404d1ccad2ae55cdcae4742bb7 (M44 explicitly requests a locally conserved integer, avoids diamond chain); PG43 b274f68aa725d8de243829e76c739ba7059fc067; continuity protocol 61459cfddab270c187cf628ed60b84749d290a0c; research protocol ca67d897ba247a6bac1d0f7bc5ff37bb3bf2e461; state f6d32134f0dcc41d334474fd536e17dabdd21b8a and log 4124ec6100e0725b0d5b88ccdd8777d662f4e9c9 scanned for sigma-model/rational-map/skyrmion terms, no matches. Recovered Dec1 06:14 and 13:12 cone and noncollapsed unsigned defect, Dec2 PG12 winding and PG14 vortex, PG43 handoff from conversation summaries; full transcripts and auxiliary files remain unrecovered. Standard Belavin–Polyakov bound and possible singularities: https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p04-p.pdf (search excerpt only, not full article analysis). No priority claim or old gate/workflow changes.
+
+Native field: n:R^(2+1)->S² smooth, approaches fixed direction at infinity, finite energy, no singularities or incoming flux. Lagrangian density J/2 (|n_t|²/c²-|grad n|²), stiffness J in energy units, speed c in length/time. Equation n_tt/c²-Delta n=(|grad n|²-|n_t|²/c²)n. Conserved E=J/2 integral (|n_t|²/c²+|grad n|²), P=-J/c² integral n_t dot grad n. Energy flux -J n_t dot grad n by dotting equation with n_t. Integer Q=integral q is oriented mapping degree on compactified plane, q=n dot(n_x cross n_y)/(4pi), j_x=n dot(n_y cross n_t)/(4pi), j_y=n dot(n_t cross n_x)/(4pi). q_t+div j=0 follows from mixed derivative cancellation and zero triple product of three tangent vectors to S². This is kinematic and independent of the field equation; charge cannot change during smooth isolated evolution.
+
+Choose x along P and a=n_t/c, b=n_x, d=n_y. For 0<=beta<1,
+E-beta c|P|=J/2 integral [|a+beta b|²+(1-beta²)|b|²+|d|²]
+>= J sqrt(1-beta²) integral |n dot(b cross d)|
+>= 4pi J |Q| sqrt(1-beta²).
+Maximizing beta c|P|+4pi J|Q|sqrt(1-beta²) gives E²-c²|P|² >= (4pi J Q)² (Q=0 via endpoint limit). This is an actual energy-momentum Minkowski norm, not the formal arithmetic exponent cone. Holomorphic maps saturate E_rest=4pi J |Q| because n_y=n cross n_x for positive orientation, with sign reversed for negative. Examples w=(z/R)^N or conjugated for negative charge, stereographic n=(sin f cos phase,sin f sin phase,cos f), f=2atan((r/R)^|N|), phase=N theta. These harmonic maps solve static wave-map equation. Lorentz boost n(x,y,t)=n_rest(gamma(x-vt),y) gives exact traveling solution, E=gamma E_rest, P_x=vE/c², Q invariant, j_x=vq,j_y=0. R arbitrary, not fitted. For nonconformal radial controls the boosted initial snapshot n_t=-v n_x is admissible initial data, not claimed to remain an exact traveling wave; equal integrated x and y gradient energies imply the same instantaneous boost formulas.
+
+Composition multiplies degree: deg(F composed G)=mn by signed preimage counting. For holomorphic degree m,n inputs and their composition, minimum rest energies are 4pi J m, 4pi J n and 4pi J mn. Thus log(E_min/(4pi J))=log N is a derived readout, not additive physical energy. E_rest=A log N+B with fixed finite A,B cannot satisfy the lower bound for unbounded N. Moreover spatially separated charges add, not multiply: construct smooth compactly supported degree maps in disjoint disks. An isolated smooth process beginning with charge m+n cannot end with a single charge mn and nothing else except m=n=2 (positive integers). An output charge mn requires net residual charge m+n-mn or external flux. When the output and compensation regions each have constant boundary values and integer degrees, E >= 4pi J (mn+|m+n-mn|) by the same local bound. Example: 3+3 ->9 requires residual -3 and at least 48pi J rather than the initial lower envelope 24pi J. The envelope does not assert existence of stationary isolated multicharge preparation or a physical assembly path. Prime and composite sectors obey the same bound; no native prime selection. Smoothness, no boundary flux and specified Lagrangian essential: wave-map singularities, reservoirs, modified terms or other theories may evade the charge/energy restrictions.
+
+Falsifiable physical test: in an inertial nearly isotropic planar vector-order medium independently calibrate J,c; image n and derivatives, measure E,P,q,j, compare the charge-linear rest-energy lower envelope and traveling branch; check local charge flux if combining prepared textures. A typical first-order ferromagnet, anisotropy, damping, lattice corrections and boundaries are not covered by this model. No hardware experiment.
+
+Executed local JS certificate: direct vector derivatives and quadrature for ten signed sectors, three profiles (harmonic branch, power-law and seeded random radial deformation coefficient norm matched), four velocities, 8 angular nodes, radial u=log(r/R) in [-16,16]. The angular dependence of the scalar inner/cross products reduces to trigonometric degree at most two, so angular trapezoidal samples are adequate. Initial 900/1800 radial comparison failed for N=12 (8.32e-9 > 1e-9); refined to 1800/3600, unchanged error criteria. Energy and cP in 4pi J units, c=1; native exact traveling solutions, controls instantaneous data not integrated PDE. Independently chosen velocities and deformation sizes, not fitted. Finite-window and quadrature checks, not global error certificate. No independent replay/CI/lab validation. Results:
+```json
+{
+  "cases": 120,
+  "quadratures": 270,
+  "max": {
+    "charge": 9.237055564881302e-14,
+    "flux": 1.1191048088221578e-13,
+    "boost": 4.973799150320701e-14,
+    "refinement": 4.2317598646012597e-14,
+    "massSaturation": 6.625811010962934e-13
+  },
+  "strict": 0.0025849410619649404,
+  "rows": [
+    {
+      "kind": 0,
+      "E": 11.389895949029949,
+      "P": 9.681411556675393,
+      "Q": 5.999999999999996,
+      "Jx": 5.100000000000026,
+      "Jy": 8.22431777990375e-18,
+      "mass": 6.000000000000082
+    },
+    {
+      "kind": 1,
+      "E": 11.41274769688788,
+      "P": 9.700835542354552,
+      "Q": 6.000000000000014,
+      "Jx": 5.1000000000000005,
+      "Jy": 1.9750501559565893e-17,
+      "mass": 6.012037905154148
+    },
+    {
+      "kind": 2,
+      "E": 11.430169418323992,
+      "P": 9.715644005575259,
+      "Q": 5.999999999999991,
+      "Jx": 5.100000000000042,
+      "Jy": 3.1263944358180473e-18,
+      "mass": 6.021215366395604
+    }
+  ]
+}
+```
+Reproduction:
+```javascript
+function cert(){
+ const pi=Math.PI;let seed=441203;function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mul=(a,k)=>a.map(x=>x*k),add=(a,b)=>a.map((x,i)=>x+b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ function profile(kind){if(!kind)return [];let a=Array.from({length:4},(_,i)=>({k:i+1,a:kind===1?1/(i+1)**2:2*rng()-1,b:kind===1?1/(i+1)**2:2*rng()-1,p:2*pi*rng(),q:2*pi*rng()}));let d=Math.sqrt(a.reduce((s,z)=>s+z.a*z.a+z.b*z.b,0));return a.map(z=>({...z,a:.55*z.a/d,b:.55*z.b/d}))}
+ function integrate(N,C,v,M){let E=0,P=0,Q=0,Jx=0,Jy=0;const G=1/Math.sqrt(1-v*v),du=32/M,dth=2*pi/8,w=du*dth/G/(4*pi);
+ for(let i=0;i<M;i++){let u=-16+(i+.5)*du,env=Math.exp(-u*u),g=Math.abs(N)*u,gp=Math.abs(N),h=0,hp=0;
+ for(const z of C){let t=z.k*u+z.p,s=z.k*u+z.q;g+=env*z.a*Math.sin(t);gp+=env*z.a*(z.k*Math.cos(t)-2*u*Math.sin(t));h+=env*z.b*Math.sin(s);hp+=env*z.b*(z.k*Math.cos(s)-2*u*Math.sin(s))}
+ let a=Math.exp(-Math.abs(g)),sf=2*a/(1+a*a),cf=-Math.tanh(g);
+ for(let j=0;j<8;j++){let th=(j+.37)*dth,p=N*th+h,cp=Math.cos(p),sp=Math.sin(p),ct=Math.cos(th),st=Math.sin(th),n=[sf*cp,sf*sp,cf],nf=[cf*cp,cf*sp,-sf],np=[-sf*sp,sf*cp,0],nu=add(mul(nf,sf*gp),mul(np,hp)),ntheta=mul(np,N),B=add(mul(nu,ct),mul(ntheta,-st)),D=add(mul(nu,st),mul(ntheta,ct)),b=mul(B,G),d=D,a0=mul(b,-v);
+ E+=.5*(dot(a0,a0)+dot(b,b)+dot(d,d))*w;P-=dot(a0,b)*w;Q+=dot(n,cross(b,d))*w;Jx+=dot(n,cross(d,a0))*w;Jy+=dot(n,cross(a0,b))*w;
+ }}
+ return {E,P,Q,Jx,Jy,mass:Math.sqrt(Math.max(0,E*E-P*P))}}
+ let max={charge:0,flux:0,boost:0,refinement:0,massSaturation:0},rows=[],cases=0,strict=Infinity;
+ for(const N of [1,2,3,4,6,8,9,12,15,-3])for(let k=0;k<3;k++){const C=profile(k),rest=integrate(N,C,0,3600);for(const v of [0,.3,-.65,.85]){const x=integrate(N,C,v,1800),y=integrate(N,C,v,3600),G=1/Math.sqrt(1-v*v);cases++;const qerr=Math.abs(y.Q-N),flux=Math.max(Math.abs(y.Jx-v*y.Q),Math.abs(y.Jy)),boost=Math.max(Math.abs(y.E/G/rest.E-1),Math.abs(y.P-v*y.E)/rest.E),ref=Math.max(...["E","P","Q","Jx","Jy"].map(z=>Math.abs(x[z]-y[z])/Math.max(1,Math.abs(y[z]))));max.charge=Math.max(max.charge,qerr);max.flux=Math.max(max.flux,flux);max.boost=Math.max(max.boost,boost);max.refinement=Math.max(max.refinement,ref);if(!(qerr<1e-10&&flux<1e-10&&boost<1e-10&&ref<1e-9))throw Error("quadrature "+JSON.stringify({N,k,v,qerr,flux,boost,ref}));if(y.mass<Math.abs(N)-1e-10)throw Error("mass");if(!k){max.massSaturation=Math.max(max.massSaturation,Math.abs(y.mass-Math.abs(N)));if(Math.abs(y.mass-Math.abs(N))>=1e-10)throw Error("saturation")}else{strict=Math.min(strict,y.mass-Math.abs(N));if(y.mass<=Math.abs(N)+1e-7)throw Error("strict")}if(N===6&&v===.85)rows.push({kind:k,...y});}}
+ return {cases,quadratures:2*cases+30,max,strict,rows}
+}
+console.log(JSON.stringify(cert()));
+```
+Manager: specific local-charge/energy obstruction, no novel physical law or broad falsification; no notification. Next check native local systems whose degree energy is not forced by this positive local square (dynamical stiffness or screening), with independently calibrated energy and explicit charge flux; coordinate with other lanes. Preserve old gates, workflows and schedules.
