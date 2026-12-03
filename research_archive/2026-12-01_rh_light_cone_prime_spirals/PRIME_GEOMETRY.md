@@ -3438,3 +3438,106 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact periodic charges, harmonic bulk factorization and first-order finite-box modal transfer, local certificate executed. RETIRED / SUPERSEDED for claim that exchange-pair transfer universally prefers primes; retain P-G30 linear divisor-counting as scoped receiver. More general composite-band internal transfer could have different kinematic connectivity, not tested; cannot infer long-time dynamics or spontaneous prime selection. No fundamental discovery notification. P1 OPEN. Independent audit requested. RESUME HERE: do not repeat swap transfer scans. If a physically independently justified observable distinguishes additional factor-pair channels within composite bands, derive a quantitative finite-size detuning and local vertex scaling before simulations; otherwise retire array as fundamental arithmetic candidate and pivot to independently generated multiplicative propagation with additive conserved energy, coordinating manager's separate dilation lane. No old gate, workflow, prior evidence or schedule changes.
+
+
+## P-G32 — 2026-12-03 — exact absence of intra-band mixing and divisor-counted parametric response
+
+Preflight: AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, BOARD f300ec7bd2f1edac4f3f8126cc60f1ce9d055904 (M32 explicit assignment: additional composite-band factor-pair coupling, not dilation), AUDIT e667c91f8fe2b18d6c6852f2bba5851ee9bd3c5f, ARITHMETIC_SPECTRUM e88afae1ea9bd53e474aa488006817f4cf6d70a2, own P-G31 blob b603d328af7d3e50974f0f1e9ae472e33a58f0d0. Recovered prior work from own note and board/peer tails; not an exhaustive recovery of old conversations or full Cathedral ledgers. Directory AGENTS absent. User explicitly separates this physics investigation from Cathedral queue and RH proof. No claims of literature priority. Investigator chose the following pump/weak probe protocol and test parameters, not fundamental inputs.
+
+### Exact finite vertex and detuning before computation
+
+Use P-G31 native fixed-end square plaquette Hamiltonian, dimensionless H=|p|²/2+|Aq|²/2+beta sum w_j(Aq)_j^4/4, A=D tensor D, D first difference on L edges and L-1 interior sites. Physical time unit sqrt(M/K), displacement unit d0, beta=B d0²/K for quartic strain. Fixed ends; not exact periodic subsystem charge protection. All native w=1; calibrated positive power-law and seeded random stiffness controls and ordinary gradient springs included below. No inserted prime frequencies. Set h=pi/L and lambda_m=4 sin²(mh/2); eigenmodes e_(m,k)=u_m tensor u_k, u_m(i)=sqrt(2/L)sin(mhi); omega_(m,k)=sqrt(lambda_m lambda_k). For a product band indexed by integer n>=2, take all pairs (m,k) with mk=n, choose pump a=(1,n), and probe the other d(n)-1 modes. Here d(n) is number of positive divisors, not physical dimension. The analysis of selected probes is not a proof that all these are isolated in a finite spectral window; P-G30 supplies a separate sufficient band-isolation inequality.
+
+Write f_b=Ae_b. Edge functions are sqrt(lambda_m) times normalized half-grid cosines (sign irrelevant here). If L>2n, no alias in products of four cosines of indices <=n. For pump a and band b,c the exact weighted vertex for uniform w is
+    sum_j f_a(j)^2 f_b(j) f_c(j) =
+    delta_bc omega_a² omega_b²/L² * (9/4 if b=a, 1 otherwise).
+Proof: for b=c distinct from a both coordinates differ, so each one-dimensional sum of squared normalized cosines is 1/L. For b=c=a each is 3/(2L). For b != c both their coordinates differ. Orthogonality with the constant and second harmonic of the squared pump cosine requires either sum or absolute difference of b,c mode indices to equal twice the corresponding pump index in BOTH coordinates. Put x=m_b/m_a, y=m_c/m_a positive rational with x>=y. By equal product the corresponding other-coordinate ratios are 1/x,1/y. Both sum conditions force x=y=1. Sum x+y=2 and reciprocal difference 2 force x-y=sqrt(5)-1, irrational. Difference x-y=2 and reciprocal sum 2 force x+y=1+sqrt(5), irrational. Both difference conditions force xy=1 and x=1+sqrt(2), irrational. Thus no off-diagonal vertex even for composite bands of arbitrary finite multiplicity satisfying L>2n. This proof works for any pump factor pair in the band. It is not a selection rule for couplings to different product bands, higher nonlinearities or nonuniform w.
+
+For native frequencies write omega_b/(h² n)=sinc(m_b h/2)sinc(k_b h/2). From 1-z²/6<=sinc(z)<=1 in the relevant interval and m²+k²<=n²+1, each ratio is in [1-epsilon,1], epsilon=h²(n²+1)/24. Hence r_b=omega_b/omega_a satisfies |r_b-1|<=epsilon/(1-epsilon), epsilon<1. This is explicit detuning, independent of primality except the available pairs. No tuning to zeta values.
+
+### Physical observable: one-cycle tangent squeezing, not spontaneous instability
+
+Prepare pump alone with amplitude L/omega_a; actual finite-beta pump evolves under full autonomous Hamiltonian. Linearize with respect to infinitesimal probe initial displacement and velocity, not beta. Let tau=omega_a t, u=omega_a q/L. At beta=0 pump is e_a cos(tau); use normalized modal probe quadratures (u_b, u'_b/r_b), where prime denotes tau derivative. Each free probe rotates by R(r_b tau)=[[cos,sin],[-sin,cos]]. Remove free propagation by applying R(-2pi r_b) to measured final quadratures. Let S_beta be this projected one-cycle probe tangent map after removal, with no probe in pump mode. Exact derivative at beta=0 exists by smooth finite-dimensional ODE dependence. Duhamel's formula gives diagonal 2x2 blocks in native band:
+    M_b = d S_beta/dbeta|0 =
+          integral_0^(2pi) R(-r_b tau) [[0,0],[-3 r_b cos²(tau),0]] R(r_b tau) d tau.
+The coefficient follows from 3 L²/omega_a^4 times the local vertex above, divided by r_b in the velocity quadrature. No two-mode truncation: at first order the initially absent modes outside the receiver cannot feed back until second order, for fixed finite L and period. The actual finite-beta pump differs from free pump by O(beta), multiplying the already beta-proportional vertex, so no assumption of periodic nonlinear pump. Cross-band amplitudes may be nonzero at order beta. This is a projected tangent map, not necessarily symplectic; do not infer Floquet exponents, net secular growth, long-time isolation, stability or spontaneous excitation.
+
+In limit r_b -> 1, M_b=[[0,3pi/4],[-9pi/4,0]], whose symmetric part has eigenvalues +/-3pi/4. The squared norm gain derivative for individual calibrated quadratures is therefore +/-3pi/2. Explicit bound: ||M_b-M(1)||_2 <= (3pi+6pi²)|r_b-1|, since unit rotations have Lipschitz bound tau*|r_b-1|, integral cos²=pi and integral tau cos²=pi². Thus at fixed n and L->infinity, the dimensionless total squared squeezing response
+    Q_n = ||(M+M^T)/2||_F² / [2(3pi/4)²]
+       -> d(n)-1.
+This is invariant under orthogonal rotations of the measured normalized quadratures. At finite detuning it is not identical to equal-total-energy normalization between distinct modes; that distinction vanishes at fixed n as L increases, and the native block diagonal response is unchanged by rescaling both coordinates of each mode by its r_b. There is an exact zero first-order inter-probe mixing vertex: additional factor pairs supply more independent squeezable channels rather than new same-band interaction paths. Prime bands have one such channel after removing the pump, composite bands at least two. Per-channel response is the same for every pair at fixed n in the continuum ratio limit. This is a nonlinear readout of the already known linear multiplicity, not a separate prime-selection principle. In particular no spontaneous emergence of primes or log energy.
+
+### Executed tests
+
+Local /tmp/pg32.py and /tmp/pg32dyn.py, OPENBLAS_NUM_THREADS=1 Python/NumPy/SciPy, exit 0. 48 native static vertex and one-cycle response calculations (L=64,128,256; n=5,6,7,8,9,10,11,12,15,16,17,18,20,24,25,30), 15 static matched controls, 14 full-grid autonomous pump + all probe tangent integrations (L=21, native n=5,6,8,9, gradient/random/power n=6, beta=.001,.0005) plus one tolerance repeat. All final assertions passed. Maximum native off-diagonal vertex operator norm 2.381e-15 across static tests. At L=256 Q_5=1.0000000000, Q_6=3.0021086469, Q_9=2.0028120122, Q_12=5.0197764697, Q_24=7.1283489451, Q_30=7.2030380913. Finite-detuning corrections are measurable, not rounded away: n=30 at L=64 gives Q=10.1028576926, compared with limiting 7; max detuning .0898310 vs .00529126 at L=256. At L=128 and n=12, native Q=5.0792253098; gradient 1.9205686147, random 5.1534025788, power 4.0882262655. Random offdiagonal vertex norm .0400267749 for this size and n; positive profile varied once per input, not disorder ensemble. Gradient mixes frequency scale but not spatial vertex orthogonality; power/random break material uniformity, not fitted controls. Static Q obtained by 96-point Gauss-Legendre Duhamel quadrature, no rigorous interval enclosure.
+
+Full ODE native L=21 beta=.0005: measured vs derivative Q for n=5 .9986655217 vs 1; n=6 3.3124416437 vs 3.3172450400; n=8 3.5882856351 vs 3.5928307616; n=9 2.4131757356 vs 2.4139970766. n=6 controls gradient 1.3728836512 vs 1.3746674513; random 3.1774891109 vs 3.1839051395; power 2.7044175307 vs 2.7118538781. Maximum derivative-map operator error .0317824694 at beta=.001 (random); .0159520836 at beta=.0005. Maximum absolute normalized pump endpoint energy discrepancy 1.443e-13 (not a bound over trajectory or on finite-probe energy). Refined n=6 native Q changed 9.185e-12. Tangent equations directly integrated with full grid pump; no finite-probe backreaction experiment, lab data or CI validation. The first-order approximation is a finite-time derivative, not a uniform nonlinear limit in L.
+
+Falsifiable measurement: prepare known pump displacement with calibrated plaquette stiffness and weak quartic coefficient; repeat infinitesimal two-quadrature probes in each selected standing-wave mode and record projected spatial displacement/velocity after one measured pump linear period. Subtract baseline harmonic rotations, measure matrix derivative by varying pump amplitude scale and normalized beta, form Q. Compare prime and composite band channels, independently measure finite-size frequency shifts, nonuniform quartic material and gradient stiffness. Measure cross-band leakage rather than interpreting the selected map as a conserved block. Equal channel squeezing and no leading cross-channel mixing are native predictions, while changing material changes Q. Apparatus, loss rates and coefficients not measured. Local finite lattice is not strict Lorentz-causal spacetime.
+
+### Reproduction (first executed script)
+~~~python
+import numpy as np
+from numpy.polynomial.legendre import leggauss
+from math import pi
+
+def run(L,n,kind='native'):
+ pairs=np.array([(m,n//m) for m in range(1,n+1) if n%m==0]); m,k=pairs.T; j=np.arange(L)+.5; h=pi/L
+ C=np.sqrt(2/L)*np.cos(h*j[:,None]*np.arange(1,n+1)); lam=lambda m:4*np.sin(h*m/2)**2
+ F=(C[:,None,m-1]*C[None,:,k-1]).reshape(L*L,-1)*np.sqrt(lam(m)*lam(k)); g=lam(m)*lam(k)
+ eta=.2*h*h if kind=='gradient' else 0; om=np.sqrt(g+eta*(lam(m)+lam(k))); r=om/om[0]; w=np.ones(L*L)
+ if kind=='random':w=np.random.default_rng(321203+L+n).uniform(.5,1.5,L*L)
+ if kind=='power':w=.5+np.linspace(0,1,L*L)**2
+ V=3*L**2/om[0]**4*(F.T@((w*F[:,0]**2)[:,None]*F)); d=len(r)-1; off=np.linalg.norm(V-np.diag(np.diag(V)),2)
+ if kind in ('native','gradient'):
+  expected=3*g[0]*g/om[0]**4;expected[0]*=9/4;assert np.max(abs(V-np.diag(expected)))<1e-10
+ if kind=='native':
+  eps=h*h*(n*n+1)/24;assert max(abs(r-1))<=eps/(1-eps)+1e-13
+ r=r[1:]; V=V[1:,1:]; eye=np.eye(d); z,ws=leggauss(96); M=np.zeros((2*d,2*d))
+ for t,wt in zip(pi*(z+1),pi*ws):
+  C=np.diag(np.cos(r*t));S=np.diag(np.sin(r*t));R=np.block([[C,S],[-S,C]]);J=np.block([[0*eye,0*eye],[-V/r[:,None],0*eye]])*np.cos(t)**2;M+=wt*(R.T@J@R)
+ if kind=='native':
+  for i,ri in enumerate(r):
+   ids=[i,d+i]; ref=np.array([[0,3*pi/4],[-9*pi/4,0]]);assert np.linalg.norm(M[np.ix_(ids,ids)]-ref,2)<(3*pi+6*pi*pi)*abs(ri-1)+1e-10
+ H=(M+M.T)/2; norm=np.linalg.norm(H,'fro')**2/(2*(3*pi/4)**2)
+ return d,norm,off,max(abs(r-1))
+if __name__=='__main__':
+ for L in (64,128,256):
+  for n in (5,6,7,8,9,10,11,12,15,16,17,18,20,24,25,30): print('vertex',L,n,*run(L,n))
+ for kind in ('gradient','random','power'):
+  for n in (5,6,12,17,24): print('control',kind,128,n,*run(128,n,kind))
+~~~
+
+### Reproduction (second executed script)
+~~~python
+import numpy as np
+from scipy import sparse
+from scipy.integrate import solve_ivp
+from numpy.polynomial.legendre import leggauss
+from math import pi
+
+def dyn(L,n,kind,beta,rtol=2e-10):
+ N=L-1;x=np.arange(1,L);h=pi/L; pairs=[(m,n//m) for m in range(1,n+1) if n%m==0];d=len(pairs)-1
+ D=sparse.diags([np.ones(N),-np.ones(N)],[0,-1],shape=(L,N),format='csr'); A=sparse.kron(D,D,format='csr'); B=D.T@D;I=sparse.eye(N,format='csr');K=A.T@A;eta=.2*h*h if kind=='gradient' else 0;K=K+eta*(sparse.kron(B,I)+sparse.kron(I,B))
+ U=np.stack([np.kron(np.sqrt(2/L)*np.sin(h*m*x),np.sqrt(2/L)*np.sin(h*k*x)) for m,k in pairs],axis=1);F=A@U;lam=lambda m:4*np.sin(h*m/2)**2
+ om=np.array([np.sqrt(lam(m)*lam(k)+eta*(lam(m)+lam(k))) for m,k in pairs]);a=om[0];r=om[1:]/a;Q=U[:,1:];w=np.ones(L*L)
+ if kind=='random':w=np.random.default_rng(321203+L+n).uniform(.5,1.5,L*L)
+ if kind=='power':w=.5+np.linspace(0,1,L*L)**2
+ V=3*L**2/a**4*(F[:,1:].T@((w*F[:,0]**2)[:,None]*F[:,1:]));eye=np.eye(d);z,ws=leggauss(96);M=np.zeros((2*d,2*d))
+ def R(t):
+  C=np.diag(np.cos(r*t));S=np.diag(np.sin(r*t));return np.block([[C,S],[-S,C]])
+ for t,wt in zip(pi*(z+1),pi*ws): M+=wt*(R(t).T@np.block([[0*eye,0*eye],[-V/r[:,None],0*eye]])@R(t))*np.cos(t)**2
+ z0=np.zeros((2,N*N,1+2*d));z0[0,:,0]=U[:,0];z0[0,:,1:1+d]=Q;z0[1,:,1+d:]=Q*r;K=K/a**2;scale=3*L**2/a**4
+ def fun(t,z):
+  u,v=z.reshape(z0.shape);f=A@u;out=-(K@u);out[:,0]-=beta*scale/3*(A.T@(w*f[:,0]**3));out[:,1:]-=beta*scale*(A.T@((w*f[:,0]**2)[:,None]*f[:,1:]));return np.stack([v,out]).ravel()
+ sol=solve_ivp(fun,(0,2*pi),z0.ravel(),method='DOP853',rtol=rtol,atol=rtol*.01);assert sol.success;u,v=sol.y[:,-1].reshape(z0.shape);meas=(R(2*pi).T@np.vstack([Q.T@u[:,1:],(Q.T@v[:,1:])/r[:,None]])-np.eye(2*d))/beta
+ E=lambda q,p:(p@p+q@(K@q))/2+beta*scale/12*np.sum(w*(A@q)**4);drift=abs(E(u[:,0],v[:,0])-E(z0[0,:,0],z0[1,:,0]));err=np.linalg.norm(meas-M,2);assert drift<2e-8 and err<.07*max(1,np.linalg.norm(M,2)),(L,n,kind,beta,err,drift)
+ norm=lambda X:np.linalg.norm((X+X.T)/2,'fro')**2/(2*(3*pi/4)**2)
+ return err,norm(meas),norm(M),drift,sol.nfev
+if __name__=='__main__':
+ for kind,n in [('native',5),('native',6),('native',8),('native',9),('gradient',6),('random',6),('power',6)]:
+  for beta in (1e-3,5e-4): print(kind,n,beta,*dyn(21,n,kind,beta),flush=True)
+ print('refine',*dyn(21,6,'native',5e-4,2e-12),flush=True)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact intra-band vertex selection and explicit detuning/one-cycle tangent response; 78 calculations/integrations locally executed (63 static and 15 dynamic), independent audit requested. RETIRED / SUPERSEDED as a fundamental prime-selection model: the factor-pair count can be read out nonlinearly but additional channels do not mix at leading order, and the total response merely counts a prior known multiplicity. Does not exclude other higher-order or cross-band processes. No RH proof, log-frequency generator, intrinsic prime preference or fundamental physical discovery established. No notification warranted. P1 remains OPEN. RESUME HERE: stop further mixed-gradient array scans; choose a distinct local conserved physical composition process after checking M33 assignments, with multiplicative composition arising from the dynamics and additive physical energy rather than applying log as postprocessing. Do not duplicate manager dilation or arithmetic spectrum assignments. No changes to old evidence, other lane files, schedules or protected workflows.
