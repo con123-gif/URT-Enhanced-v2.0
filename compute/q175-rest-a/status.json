@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 656.41,
+  "tail": "[0] Q168 (runs Q167, Q166, Q165) and Q173 (runs Q169..Q165) executed unmodified; all assertions passed (98 s)\n    ... {'boxes': 1000000, 'outside': 60271, 'ival': 213346, 'taylor': 226376, 'local': 0} 256 s, stack 13\n    ... {'boxes': 2000000, 'outside': 95104, 'ival': 373703, 'taylor': 531186, 'local': 0} 542 s, stack 13\n[3] THEOREM (beta = -9/10, every orbit-invariant start w != pi_beta with 1/256 <= w_barrier <= 1/8): Dt(Tw) < Dt(w). Boxes {'boxes': 2060641, 'outside': 97451, 'ival': 383588, 'taylor': 549282, 'local': 0} in 559 s\n[3] Jobs [1/256, 1/8] and [1/8, 1] both passing, with the gating check [1] (0 <= w_barrier <= 1/256), give: at beta = -9/10 the P/8 KL law Dt(Tw) < Dt(w) on every orbit-invariant start w != pi_beta (Q171)\nALL CHECKS PASSED: Q175 rest (656 s)\n",
+  "id": "q175-rest-a",
+  "question": "Q175/Q171: declared P/8 level-resolved readout, orbit-invariant starts, beta = -9/10: do the Q174 taylor/ival box tests in the 4-D Q172 chart, with the Q173 [3] local cube (max|w/pi - 1| <= 3/100), certify Dt(Tw) < Dt(w) for every start w != pi_beta with 1/256 <= w_barrier <= 1/8? Exit 0 = THEOREM on that region; non-zero = the stall point is printed.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q175_p8_beta_minus_09_strip/Q175_P8_STRIP.py --rest 1/256 1/8",
+  "utc": "2026-12-03T01:00:21Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "6ce017782380810cf26af8b354609033a481ee29",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47006335450",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}

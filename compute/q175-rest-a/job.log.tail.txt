@@ -1,0 +1,6 @@
+[0] Q168 (runs Q167, Q166, Q165) and Q173 (runs Q169..Q165) executed unmodified; all assertions passed (98 s)
+    ... {'boxes': 1000000, 'outside': 60271, 'ival': 213346, 'taylor': 226376, 'local': 0} 256 s, stack 13
+    ... {'boxes': 2000000, 'outside': 95104, 'ival': 373703, 'taylor': 531186, 'local': 0} 542 s, stack 13
+[3] THEOREM (beta = -9/10, every orbit-invariant start w != pi_beta with 1/256 <= w_barrier <= 1/8): Dt(Tw) < Dt(w). Boxes {'boxes': 2060641, 'outside': 97451, 'ival': 383588, 'taylor': 549282, 'local': 0} in 559 s
+[3] Jobs [1/256, 1/8] and [1/8, 1] both passing, with the gating check [1] (0 <= w_barrier <= 1/256), give: at beta = -9/10 the P/8 KL law Dt(Tw) < Dt(w) on every orbit-invariant start w != pi_beta (Q171)
+ALL CHECKS PASSED: Q175 rest (656 s)
