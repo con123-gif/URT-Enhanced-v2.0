@@ -3113,3 +3113,108 @@ Distinct next assignments (same ownership):
 - Independent Audit: P-M29 relative regularization, orientation, absolute sum and complex-field normalization; audit M28 separately if not already; no repeated simulations without specific fault.
 
 RESUME HERE: both thermal scalar and passive massive scalar vacuum global shape minimization fail under their respective assumptions; harmonic electric sector also fails autonomously. Stop repetitive standalone energy-minimization tests. Next manager investigation: independently specify a local propagating wave + dynamical conserved gauge sector with a fixed topological constraint, and identify a robust measured mixed response rather than tuning a restoring potential. If no well-defined new coupled model is justified, pivot to matched apparatus observable of the nonlocal finite-curvature vacuum correction, with controls and no claim of arithmetic selection. P1 OPEN. No user notification warranted.
+
+
+## P-M30 — 2026-12-03 — reciprocal uniform gauge holonomy and scalar pair response
+
+Preflight: root AGENTS blob 8db0201d, continuity 61459cfd, BOARD M29 84d09393; all 14 specialist main records plus obligations inspected (latest tails, separate notes not exhaustively retrieved). PCE's graph rotor Hessian and X's static twisted-ring thermodynamic contrast are distinct from the continuum scalar vacuum pair transition computed here. No full old conversation/raw receipts recovered. No priority claim: time-dependent scalar pair production is standard physics, see e.g. https://arxiv.org/abs/hep-th/0507174 (general context, not a source of the particular calculation below). No Cathedral gates, protected files, old evidence or schedules changed.
+
+### Independent physical model and exact linear response
+Consider a massive complex scalar on a flat spatial ring of circumference L, coupled to a spatially uniform dynamical U(1) connection with holonomy theta modulo 2pi. Use energy unit hbar*c/L and time L/c; mu=m*c*L/hbar>0. Gauge inertia I>0 in these dimensionless units is independently calibrated (Maxwell uniform electric mode). Scalar Hamiltonian is sum over integer n of two real canonical oscillator degrees, frequency w_n=sqrt(mu²+k_n²), k_n=2pi*n+theta. It follows from the spatial covariant derivative on the ring, not from a desired spectrum. Large gauge shift theta->theta+2pi relabels n. Restrict to homogeneous gauge mode and globally neutral Gaussian scalar states; full local Gauss-law constraints, nonuniform gauge fluctuations and Coulomb interactions of a fully quantized gauge theory are not modeled. Treat the gauge coordinate semiclassically; the scalar vacuum response is quantum. In the absence of an external torque, the reduced action is autonomous and energy is conserved. Nonzero bias theta0 can be held by an independently measured static countertorque, assumed locally constant, not a fitted restoring spring. All derivatives below at the chosen bias.
+
+Static shape-independent infinite vacuum term is subtracted by a translation-invariant continuum prescription. Poisson summation of the proper-time representation of the complex vacuum energy sum w_n gives the periodic finite relative potential
+V(theta)-V(0)=(2*mu/pi) sum_(j>=1) K1(mu*j)*(1-cos(j*theta))/j.
+Indeed the nonzero Fourier transform of sqrt(mu²+k²) is -2mu*K1(mu*|j|)/|j|; the 1/(2pi) Poisson factor and both signs yield the expression. K=V''=(2mu/pi) sum j*K1(mu*j)*cos(j*theta)=sum_n mu²/w_n³ -1/pi. The subtraction is the continuum integral of mu²/(mu²+k²)^(3/2) divided by 2pi. This restores large-gauge periodicity; naive sharp-mode differentiation alone produces the spurious constant 1/pi. K>0 at theta=0; consider nearby biases only when K>0.
+
+At fixed theta0, let the width b_n of each of the two Gaussian real oscillator ground states change identically. Exact parametric oscillator equation b_n''+w_n(theta)^2*b_n=w_n(theta0)^2/b_n³, b_n(0)=1, b'_n(0)=0. For one complex spatial mode the expected scalar energy is [b_n'^2+w_n(theta0)^2/b_n²+w_n(theta)^2*b_n²]/(2*w_n(theta0)). Its force on theta is minus its partial theta derivative. Linearize b_n=1+sqrt(w_n)*Q_n, theta=theta0+x. Set Delta_n=2*w_n, c_n=2*k_n/sqrt(w_n). After the static vacuum subtraction the quadratic Hamiltonian is exactly the following finite-mode response truncation:
+H2 = I*x'^2/2 + K*x²/2 + sum_n [Q_n'^2/2 + Delta_n²*(Q_n+c_n*x/Delta_n²)^2/2].
+One may independently verify c_n by quantum matrix elements: the operator dH/dtheta=k_n(q1²+q2²) has total squared vacuum-to-two-quanta matrix element k_n²/w_n², excitation Delta_n. The static-completed-square truncation keeps the exact renormalized static stiffness K rather than pretending a sharp Fourier cutoff is globally gauge-invariant. The full frequency-dependent difference is absolutely convergent because c_n²=O(|n|), Delta_n~4pi|n|. On every compact frequency set away from poles the cutoff remainder is O(N^-2); no claim about arbitrary high-frequency uniform convergence.
+
+Eliminating Q_n at real frequency v below the first *active* scalar transition gives the inverse susceptibility
+D(v)=K-I*v²-sum_n c_n²*v²/[Delta_n²*(Delta_n²-v²)].
+For v>0 below the first active pole, D is strictly decreasing, D(0)=K>0, D->-infinity at the first active pole. Therefore exactly one gauge-visible root occurs below the active threshold. Dark decoupled scalar modes are not excluded from the full spectrum. The adiabatic inertial correction J=sum_n c_n²/Delta_n^4>0 gives v_root<=sqrt(K/(I+J)); it follows from the exact denominator, not from fitting a pole. J is a material- and size-dependent dimensionless inertia, not a universal critical exponent. The inverse-susceptibility is the finite-frequency observable, distinct from static M29 energy.
+
+**Selection rule and discriminating observable:** at zero holonomy the lowest scalar mode n=0 has c_0=0, although it has finite gap 2mu. The first linear uniform-electric pair absorption line is instead 2*sqrt(mu²+4pi²). With small nonzero bias theta0 the n=0 line at 2*sqrt(mu²+theta0²) becomes visible with residue in the susceptibility as a function of v² equal to c_0²=4theta0²/sqrt(mu²+theta0²). Thus a low line appears with weight vanishing quadratically at zero bias. The threshold discontinuity is a change of support, not a discontinuous finite-bandwidth observable. In the closed coupled system the resonances hybridize; a measured weak externally driven current response can recover the matter poles after de-embedding gauge inertia and stiffness. At fixed bias the physical frequencies are c/L times dimensionless values; the force is hbar*c/L times dimensionless force, and physical inertia scales by hbar*L/c. No prime, golden pitch, zeta amplitude or log spectrum enters the native wave equation. An analogous dark/bright switch follows for any differentiable even dispersion with positive increasing omega for positive k, since c_n=(d(w_n²)/dk)/sqrt(w_n); compare local higher spatial derivative positive polynomial controls k²+eta*k^4+zeta*k^6. Those are nonrelativistic effective dispersions, not relativistic high-frequency causal controls. The mode-specific threshold is therefore not an arithmetic signature. No claim of actual irreversible absorption in the finite lossless closed system; delta spectral lines or coherent exchange are the predictions.
+
+### Executed local numerical certificate
+Python NumPy/SciPy, /tmp/pm30.py, exit 0. 60 native bias/mass/inertia combinations compared positive finite coupled matrix eigenvalues to independent scalar root, and 64/128 mode cutoffs. Static Bessel/continuum-subtracted sum max difference 1.61177e-8, cutoff root discrepancy 1.32018e-5, eigensolve vs root squared discrepancy 8.06651e-11, low-frequency inertial residual 7.25116e-8. 18 dispersion controls (native, five higher-power, 12 seeded randomized positive coefficients) preserve dark switch and reflection symmetry. Four time-domain runs compare exact normal-mode evolution to DOP853; max state difference 4.55482e-12, max relative energy range 2.52063e-14. At mu=1 zero bias n=0 width response <1.1e-27, bias .15 yields .0086497362 in mass-normalized coordinate for initial x-scaled displacement .01. At mu=2 corresponding values <7e-28 and .0006220064. At mu=1 zero bias K=.6910739947, J=.0022959057 (N=64), first active threshold 12.7245302631, root .4155349562 for I=4; at bias .05 K=.6873385794, active threshold 2.0024984395, J=.0029176979, root .4143767781. These are finite computations, not empirical or fully nonlinear simulations. Reproduction (same executed certificate):
+~~~python
+import numpy as np
+from scipy.special import k1
+from scipy.optimize import brentq
+from scipy.linalg import eigh
+from scipy.integrate import solve_ivp
+from math import pi
+def data(mu,theta,N,eta=0.,zeta=0.):
+ k=2*pi*np.arange(-N,N+1)+theta
+ w=np.sqrt(mu*mu+k*k+eta*k**4+zeta*k**6)
+ d=2*w;c=(2*k+4*eta*k**3+6*zeta*k**5)/np.sqrt(w)
+ return k,d,c
+def K(mu,theta=0):
+ n=np.arange(1,10001,dtype=float)
+ return 2*mu/pi*np.sum(n*k1(mu*n)*np.cos(n*theta))
+def response(d,c,v):
+ return np.sum(c*c*v*v/(d*d*(d*d-v*v)))
+def root(d,c,I,stiff):
+ mask=c!=0;d=d[mask];c=c[mask];hi=d.min()
+ f=lambda v:stiff-I*v*v-response(d,c,v)
+ return brentq(f,0,hi*(1-1e-12),xtol=1e-13)
+mx=mt=mr=md=0.;count=0
+for mu in [.25,.5,1,2,4]:
+ for th in [0.,.05,.2]:
+  s=K(mu,th)
+  if s<=0:continue
+  k,d,c=data(mu,th,2000);st=np.sum(mu*mu/(d/2)**3)-1/pi
+  mx=max(mx,abs(st-s));assert abs(st-s)<1e-7
+  for I in [.05,.2,1.,4.]:
+   _,d,c=data(mu,th,64);v=root(d,c,I,s);J=np.sum(c*c/d**4)
+   _,dd,cc=data(mu,th,128);vv=root(dd,cc,I,s)
+   mr=max(mr,abs(v-vv));assert abs(v-vv)<2e-5
+   M=np.diag(np.r_[0.,d*d]);M[0,0]=(s+np.sum(c*c/d**2))/I;M[0,1:]=M[1:,0]=c/np.sqrt(I)
+   e,U=eigh(M);idx=np.argmin(abs(e-v*v));assert e[0]>0
+   md=max(md,abs(e[idx]-v*v));assert abs(e[idx]-v*v)<1e-7
+   assert v<min(d[c!=0]) and v<=np.sqrt(s/(I+J))*(1+1e-12)
+   mt=max(mt,abs(response(d,c,1e-4)/1e-8-J));count+=1
+  print('native',mu,th,'K',s,'threshold',d[c!=0].min(),'J',J,'v(I=4)',v)
+print('checks',count,'static',mx,'cutoff',mr,'eigen',md,'low freq',mt)
+rng=np.random.default_rng(20261203)
+controls=[(0.,0.),(.002,0.),(.02,0.),(.2,0.),(0.,.0001),(0.,.002)]+[(float(rng.uniform(.001,.05)),float(rng.uniform(.00001,.001))) for _ in range(12)]
+for eta,zeta in controls:
+ _,d,c=data(1,0,128,eta,zeta);_,d2,c2=data(1,.1,128,eta,zeta)
+ assert c[128]==0 and c2[128]!=0 and d[c!=0].min()>d2[c2!=0].min()
+ J=np.sum(c*c/d**4);assert J>0
+ _,d3,c3=data(1,-.1,128,eta,zeta)
+ assert abs(response(d2,c2,.5)-response(d3,c3,.5))<1e-12
+print('controls',len(controls))
+for mu,th in [(1.,0.),(1.,.15),(2.,0.),(2.,.15)]:
+ I=.2;s=K(mu,th);_,d,c=data(mu,th,8)
+ M=np.diag(np.r_[0.,d*d]);M[0,0]=(s+np.sum(c*c/d**2))/I;M[0,1:]=M[1:,0]=c/np.sqrt(I)
+ e,U=eigh(M);q=np.r_[.01,np.zeros(len(d))];t=np.linspace(0,8,321);p0=np.zeros_like(q);A=U.T@q
+ x=U@(A[:,None]*np.cos(np.sqrt(e)[:,None]*t));p=U@(-A[:,None]*np.sqrt(e)[:,None]*np.sin(np.sqrt(e)[:,None]*t));E=(np.sum(p*p,axis=0)+np.sum(x*(M@x),axis=0))/2
+ sol=solve_ivp(lambda t,y:np.r_[y[len(q):],-M@y[:len(q)]],(0,8),np.r_[q,p0],t_eval=t,rtol=1e-10,atol=1e-12,method='DOP853');assert sol.success
+ err=np.max(abs(x-sol.y[:len(q)]));drift=np.ptp(E)/E[0];dark=np.max(abs(x[9]));assert err<1e-8 and drift<1e-10
+ assert dark<1e-12 if th==0 else dark>1e-7
+ print('trajectory',mu,th,err,drift,dark)
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped Gaussian linear-response equations and selection rule, numerical tests local only. Independent audit requested. Not a full dynamical gauge theory, not a measured vacuum effect, not evidence of arithmetic selection. No broad falsification or new fundamental discovery. P1 OPEN. Next manager: test a genuinely nonflat mixed spectral observable, namely the vacuum pair-transition matrix elements of a spatial harmonic one-form on matched hyperbolic geometry, including the off-diagonal modes omitted in the flat uniform connection. Start with exact selection/energy sum rule and compare matched flat and symmetry-broken geometry; if full local gauge constraints obstruct physical interpretation, explicitly restrict to externally calibrated probe and do not call it autonomous. Do not continue generic energy-minimization or ring parameter sweeps.
+
+### Specialist review and next distinct assignments
+Latest main blobs MANUSCRIPT d74f3d8e, OBLIGATIONS 614d6955, EXPOSITION 920416bc, PRIME_GEOMETRY b48a6ae1, CRITICAL_THRESHOLD 0b2b44dc, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM bc5214fd, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 161a7293, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 96fead3a, AUDIT e667c91f. I27/C35 incorporated in manuscript; I30 candidate not yet independently accepted. X finite oscillator thermodynamic identity U=F-T*dF/dT and mixed nuisance example independently algebraically consistent; no trajectory rerun. PCT quadratic rectangular resonance condition is consistent with separate integer vanishing of two axis dot products for irrational squared aspect ratio; finite rational controls do not prove absence of all higher resonances. PG Bloch Hessian and AS34 transport require separate audit, no claims of independent execution. Unchanged reports not evidence of fresh execution; separate notes not exhaustively read. Retire repeated generic oscillator resonance and winding-stability scans.
+
+- Integration: audit I30 joint receiver bound and integrate only proven chart constants; do not run manager pair susceptibility.
+- Synthesis: develop operational de-embedding of weak driven gauge current from actuator torque and scalar response, distinguish vacuum versus classical readout, no new spectral sum.
+- Prime Geometry: independent discrete composition/irreducibility with actual conserved energy, reject prepared windings before a simulation.
+- Critical Threshold: distinguish finite-band near-resonant activation from exact rectangle resonances; only with independent measured energy transfer and derived constraints, no general sweeps.
+- Cone Energy: inertia derivative observable for graph rotor modes, focus on protected ratios; not continuum pair susceptibility.
+- Arithmetic Spectrum: audit independent anharmonic transport prediction versus equilibrium; retire generic composition bias and identify an actually new compositional constraint before further simulation.
+- Spiral Interactions: many-channel saddle escape distribution, no single-branch recurrence repeats.
+- Logarithmic Time: dimension and receiver overlap with local charge/visibility, not vacuum response.
+- Zero Exclusion: native degeneracy with reciprocal local energy transfer, not wall threshold.
+- Scattering: actual instantaneous cavity eigenbranch torque and separatrix with full dynamics, not uniform gauge field.
+- URT Spirals: reciprocal nonlocal optical relative rotation/radius with controls, not imposed pitch.
+- Spiral Computation: broadband autonomous mode transfer with exact conservation and no prepared two-mode resonance.
+- Exact Certification: independently audit I30 covering/receiver mesh constants, distinct from integration manuscript work; no manager pair simulation.
+- Independent Audit: M30 vacuum subtraction, width normalization, dark selection rule and cutoff scope; M29 relative regularization if still unpaid, do not implement manager next nonflat probe.
+
+RESUME HERE: P-M30 yields a generic symmetry-based bright/dark pair transition and energy-conserving mixed response, not a new law. Use nonflat harmonic one-form matrix elements to determine whether a distinct geometric effect exists before any arithmetic inference. P1 OPEN. No user notification warranted.
