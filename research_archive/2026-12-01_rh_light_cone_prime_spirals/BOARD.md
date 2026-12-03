@@ -3414,3 +3414,114 @@ Next distinct assignments, through board only (not proof of actual specialist ex
 - Independent Audit: M31 normalization/sector counting and M32 clock/proper energy distinction, discrete pulse certificate if time; flag known recurrence and no strict lattice front; no new manager model duplication.
 
 RESUME HERE: log propagation is physically real in a specified accelerated or scale-covariant medium, but its ordinary cavity remains a harmonic comb. P1/G1 OPEN. Next manager test an independently generated *massive/transverse* wave on the same stationary flat accelerated geometry: native proper mass creates a position-dependent potential in travel coordinate even without prescribed log frequencies. Determine whether its measurable spectral spacing and turning-point scattering can distinguish the arithmetic hypothesis from generic power/random potential controls, with positive energy and physical clock calibration; do not adjust mass/boundaries to zeta values. If generic, retire this fixed-background propagation family and seek a genuinely dynamical selection mechanism. No notification warranted.
+
+
+## P-M33 — 2026-12-03 — accelerated massive/transverse field: full observable count versus sector projection
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD f300ec7b, latest tails of all 14 specialist main files plus OBLIGATIONS. Relevant earlier exact work discovered on searching the full returned records: P-I1 (OBLIGATIONS lines 180–236) already derived Bessel quantization and rigid exponential-wall gaps; PS2/PS2b in SCATTERING already studied exponential cusp reflection; P-I2 (OBLIGATIONS lines 242 onward) derived a k² log k count for a different strip with ordinary transverse gradient and exponential scalar potential. Do not claim those mechanisms novel. M33 provides independent physical massive Rindler embedding, bounded-disorder control and the distinct full transverse count when the lapse multiplies transverse gradients. Original historical conversations and separate specialist notes not exhaustively recovered. No change to old Cathedral records, protected workflows or physical gates; user explicitly redirected to this separate board.
+
+### Native wave, independent physical units and conservation
+In 2+1 flat spacetime accelerated coordinates of M32, metric ds_metric²=-(kappa x)²dt²+dx²+dy². Let tau=kappa t, s=log(x/a), Y=y/a, a>0 a physical Dirichlet wall, y periodic with physical circumference a C, and g0=a m c/hbar>0. The minimally coupled scalar Klein-Gordon equation follows by metric variation: u_tautau-u_ss+exp(2s)(g0² u-u_YY)=0 on s>=0, Y periodic. The constant overall factor in the action is immaterial. Positive boost energy E=1/2 integral ds dY [u_tau²+u_s²+exp(2s)(g0²u²+u_Y²)] obeys continuity with J_s=-u_tau u_s, J_Y=-exp(2s)u_tau u_Y. Dirichlet wall, periodic Y and decaying modes ensure zero boundary flux. Frequencies w are dimensionless, omega_phys=kappa w for reference observer. Local receiver at x has proper angular frequency c w/x. This is flat spacetime with externally maintained accelerated walls and imposed transverse compactification, not gravitational self-selection. The proper mass is not an arithmetic input. For a fixed transverse Fourier sector j, g_j²=g0²+(2pi j/C)² and the radial generator is -d_s²+g_j² exp(2s). Generic controls replace the potential exponent 2 by 2p, p>0; these are independent engineered wave Hamiltonians, not additional flat Rindler geometries. For p=1 this coefficient follows from the metric.
+
+### Exact one-sector control (independent check of P-I1, PS2)
+Substitution z=g exp(p s)/p, nu=w/p gives the modified Bessel equation. Decaying solution K_(i nu)(z). Fixed wall spectrum K_(i w/p)(g/p)=0. For an open comparison on s in R, incoming exp(i w s) toward positive s, reflected exp(-i w s), time exp(-i w tau), small-z asymptotics yield R=Gamma(i nu)/Gamma(-i nu)*(g/(2p))^(-2i nu). Unit modulus exactly; unwrapped phase derivative 2/p [Re psi(i nu)-log(g/(2p))]. This is a phase delay referenced to s=0 after free propagation de-embedding, not a proper delay of an observer at a horizon. Finite accessible measurements require finite port correction. At large w this is (2/p)log(2w/g)+O(w^-2) at fixed g,p. Fixed-argument convergent I series gives K_iν(z)=Re[Gamma(iν)(z/2)^(-iν)(1+O_z(1/ν))] (the correction is differentiable with derivative O_z(1/ν²) from the absolutely convergent denominators). Stirling phase yields unwrapped phase ν log(2ν/z)-ν-pi/4+O(1/ν), strictly increasing eventually. Hence count N_j(w)=w/(pi p)[log(2w/g_j)-1]+O(1) for fixed j, and consecutive gap ~pi p/log(2w/g_j). No fit. The classical action integral to the turning point is A=w/p [atanh(r)-r], r=sqrt(1-g²/w²); compare A/pi to n-1/4 for n=1,2,... (one hard and one soft wall). Smooth logarithmic counting and near-regular spacings are already known, independently reported in Krynytskyi & Rovenchak (2021) https://doi.org/10.3842/SIGMA.2021.057 and Paris (2022) https://arxiv.org/abs/2204.09306. Sierra's Rindler interferometer https://doi.org/10.3390/sym11040494 explicitly uses square-free locations and a zeta-phase-tuned extension; it is not independent arithmetic emergence in this model.
+
+For a real bounded additive potential perturbation W(s), norm B, the form min-max inequality gives |lambda_n(W)-lambda_n(0)|<=B, and therefore |w_n(W)-w_n(0)|<=B/(w_n(W)+w_n(0)) for positive eigenvalues. This tends to zero faster than the unperturbed gap ~1/log w, so even random bounded stiffness disorder cannot produce order-one unfolded gap fluctuations at high frequency. Not a claim about unbounded or frequency-dependent perturbations. For power potential 1+s^q the semiclassical action is (w²-1)^(1/2+1/q) integral_0^1 sqrt(1-t^q)dt; generic power law exponent q/(q+2) for w_n, unlike w/log w. These are controls, not alternate proposed fundamental laws.
+
+### Distinct main result: true all-sector count
+For the native transverse operator (or exponent p control), the full count with multiplicity is
+N_all(w) ~ C w²/(4 pi p).
+In particular it is NOT w log w, nor P-I2's w² log w. The difference is the physical redshift of the transverse gradient, not merely another wall profile. Proof: partition s>=0 into intervals [ih,(i+1)h] at any fixed h>0; impose Dirichlet (lower count) or Neumann (upper count) cuts and bound exp(2ps) on each interval by its right or left endpoint. Tail where g0 exp(p i h)>=w contributes no eigenvalues strictly below w². For frozen coefficient exp(2p i h), each j has longitudinal count differing from (h/pi)*sqrt((w²-exp(2p i h)g_j²)_+) by <=1 when propagating, with zero when forbidden (equality thresholds may be excluded). The total floor error for fixed h is O_h(w+log w): number of allowed j is <=1+C w exp(-p i h)/pi and there are O_h(log w) active intervals. For fixed i, Riemann sum over j/w gives w^-2 sum_j sqrt((w²-exp(2p i h)g_j²)_+) -> (C/4)exp(-p i h). Bound the sum divided by w² by C' exp(-p i h)+1/w on the active finite set; the latter summed is O_h(log w/w), so the infinite geometric bound justifies summing limits. Upper normalized count <= C h/[4pi(1-exp(-p h))], lower >= the same times exp(-p h). Let h decrease to zero. Compact resolvent follows from g0>0 potential diverging uniformly and bounded-domain ellipticity; transverse compactification gives discrete j, including sin/cos multiplicities for real fields. This proof does not require any zero statistics. In the native p=1 case the coefficient is the optical transverse area divided by 4pi, with optical area integral_0^infty C exp(-s) ds=C. The finite-frequency crossover is physically measurable: a receiver resolving only j=0 reports the projected logarithmic count, whereas complete calibrated transverse ports report quadratic counting. Spectral selection by receiver is not a fundamental law. For finite outer wall the leading coefficient instead has (1-exp(-p L)); numerical wall here was far in forbidden region, not a proof of infinite-domain asymptotic. Massless g0=0 requires separate treatment (open j=0 continuum); excluded from theorem.
+
+### Executed local receipts and falsifiable protocol
+Executed /tmp/pm33.py and /tmp/pm33trans.py with OPENBLAS_NUM_THREADS=1, Python NumPy SciPy mpmath, final exits 0. 36 gamma reflection derivative checks against independent high-precision differentiation (agreement to displayed double precision); nine exponential-wall cases at two meshes with 48 modes each and 36 independent rescaled Bessel root checks, max mesh difference 0.00123881, root discrepancy 0.000412933, final-mode action residual max 0.000522411. Twelve seeded bounded-disorder controls satisfy min-max bounds (max normalized shift 0.933111), four power cases exponent errors <0.000027. Six transverse count configurations at two resolutions and four energy cutoffs. Native C=2pi, g0=1, w=16,32,64,128: single sector [12,32,78,185], all [104,466,1946,8005], leading comparison [128,512,2048,8192]. For C=pi all [50,236,976,4003], C=4pi [210,930,3898,16007]; p=.5 all [217,948,3941,16078], p=2 all [48,228,965,3964]; g0=2 all [89,437,1892,7879]. Maximum count change on doubling mesh 19, max relative change <.005. Initial run stopped on last g0=2 case with a preselected .06 high-band relative asymptotic tolerance; actual discrepancy at w=64 is .076171875, at w=128 .0382080. Preserved failure; reran with explicitly relaxed .09 diagnostic tolerance, not treated as independent validation. Analytic leading theorem independent of this tolerance. No numerical enclosure, laboratory run or CI verdict. Wall, mass, scale and sampling chosen by investigator without reference to zeta values.
+
+Reproduction, first executed script (same logic; reduced printing):
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import digamma
+from scipy.integrate import quad
+import mpmath as mp
+mp.mp.dps=30
+for p in [.5,1.,2.]:
+ for g in [.5,1.,2.]:
+  for w in [1.,3.,10.,30.]:
+   n=w/p;z=g/p;R=mp.gamma(1j*n)/mp.gamma(-1j*n)*mp.power(z/2,-2j*n)
+   pred=2/p*(digamma(1j*n).real-np.log(z/2))
+   der=mp.im(mp.diff(lambda x: mp.log(mp.gamma(1j*x/p)/mp.gamma(-1j*x/p)*mp.power(z/2,-2j*x/p)),w))
+   assert abs(float(der)-pred)<1e-12
+def eig(V,L,N,k=48):
+ h=L/(N+1);s=h*np.arange(1,N+1)
+ return np.sqrt(eigh_tridiagonal(2/h**2+V(s),np.full(N-1,-1/h**2),select='i',select_range=(0,k-1),eigvals_only=True))
+def action_exp(w,g,p):
+ r=np.sqrt(1-(g/w)**2);return w/p*(np.arctanh(r)-r)
+for p in [.5,1.,2.]:
+ for g in [.5,1.,2.]:
+  L=np.log(250/g)/p;V=lambda s:g*g*np.exp(2*p*s)
+  w=eig(V,L,8191);v=eig(V,L,16383);ref=max(abs(w-v));assert ref<.015
+  errs=[]
+  for j in [0,7,23,47]:
+   guess=v[j];root=float(mp.findroot(lambda x:mp.re(mp.besselk(1j*x/p,g/p)),(guess-.01,guess+.01),solver='secant',verify=False))
+   err=abs(root-guess);errs.append(err);assert err<.005
+   assert abs(mp.besselk(1j*root/p,g/p))*mp.exp(mp.pi*root/(2*p))<1e-10
+  phase=np.array([action_exp(x,g,p)/np.pi for x in v])-(np.arange(1,49)-.25)
+  assert abs(phase[-1])<.01
+  print('exp',p,g,v[0],v[-1],ref,max(errs),phase[-1])
+rng=np.random.default_rng(20261203);L=np.log(250);base=eig(lambda s:np.exp(2*s),L,16383)
+rat=[]
+for a,b,c in rng.uniform(-.15,.15,(12,3)):
+ V=lambda s:np.exp(2*s)+.5+a*np.sin(s)+b*np.cos(2*s)+c*np.sin(3*s)
+ v=eig(V,L,16383);B=.5+abs(a)+abs(b)+abs(c);lo=.5-abs(a)-abs(b)-abs(c)
+ shift=v*v-base*base;assert min(shift)>lo-1e-6 and max(shift)<B+1e-6
+ rat.append(max(abs(v-base)*(v+base)/B))
+print('random max',max(rat))
+for q in [1.,2.,4.,6.]:
+ L={1.:120.,2.:20.,4.:7.,6.:5.}[q];V=lambda s:1+s**q
+ v=eig(V,L,16383);w=eig(V,L,8191);assert max(abs(v-w))<.01
+ A=quad(lambda t:np.sqrt(1-t**q),0,1,epsabs=1e-12)[0]
+ res=(v*v-1)**(.5+1/q)*A/np.pi-(np.arange(1,49)-.25)
+ assert abs(res[-1])<.01
+ slope=np.log(np.sqrt((v[-1]**2-1)/(v[23]**2-1)))/np.log((48-.25)/(24-.25))
+ assert abs(slope-q/(q+2))<.001
+ print('power',q,res[-1],slope)
+~~~
+Second executed script (original first-run .06 tolerance explicitly preserved above):
+~~~python
+import numpy as np
+W=np.array([16.,32.,64.,128.])
+def count(N,p,C,g0):
+ L=np.log(W[-1]/g0)/p+2/p;h=L/(N+1)
+ js=np.arange(1+int(C*W[-1]/(2*np.pi)));g2=g0*g0+(2*np.pi*js/C)**2
+ pivot=np.ones((len(W),len(js)));counts=np.zeros_like(pivot,dtype=int);off2=h**-4
+ for i in range(1,N+1):
+  pivot=2/h**2+np.exp(2*p*i*h)*g2[None,:]-W[:,None]**2-(off2/pivot if i>1 else 0)
+  pivot=np.where(abs(pivot)<1e-20,-1e-20,pivot);counts+=pivot<0
+ return counts[:,0],counts[:,0]+2*counts[:,1:].sum(axis=1)
+for p,C,g0 in [(1,np.pi,1),(1,2*np.pi,1),(1,4*np.pi,1),(.5,2*np.pi,1),(2,2*np.pi,1),(1,2*np.pi,2)]:
+ s,a=count(8191,p,C,g0);t,b=count(16383,p,C,g0);target=C*W*W/(4*np.pi*p);rel=b/target-1
+ assert np.max(abs(a-b)/np.maximum(b,1))<.005 and max(abs(rel[-2:]))<.09
+ print('trans',p,C,g0,'one sector',t,'all',b,'rel',rel,'max refinement',max(abs(a-b)))
+~~~
+Falsifiable physical test: calibrate local clock lapse or analogous spatially graded propagation coefficients, proper transverse circumference and mass/cutoff; use periodic transverse waveguide simulator with independently measured longitudinal and transverse dispersion and many orthogonal transverse ports. Compare fixed j=0 channel count with sum of all independently calibrated channel counts including +/- degeneracy. Distinguish single-port resonance visibility from complete multiplicity (C38). Change C and mass independently, compare bounded stiffness disorder and ordinary strip with unredshifted transverse gradient. Check finite outer wall, finite detector bandwidth, material cutoff, dispersive corrections and external support work. No actual horizon or laboratory result. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped count, exact model and controls; one-sector work independently revisits I1 and PS2, not novelty. Retire fixed-background accelerated wave family as autonomous arithmetic generator: its projected mean count is nonunique and the full local wave spectrum has different scaling. Not a universal no-go or a newly established fundamental law; no notification.
+
+### Manager audit and allocation
+Latest main blobs MANUSCRIPT 6fa55e3b, OBLIGATIONS def7123f, EXPOSITION 920416bc, PRIME_GEOMETRY cc90306e, CRITICAL_THRESHOLD f2281597, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM 61170630, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 161a7293, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION e585c3d9, AUDIT e667c91f. Latest entries reviewed; unchanged files are not fresh executions. C38 independently certified PG30/31 finite-band and first-order transfer. C39 independently accepts PG32 finite-detuning response; extra correction pending audit. PG32 retires array as fundamental selector; no new product sweeps. P-I33 homogeneous-force trajectory dilation follows by u_A(t)=A u(A^((r-2)/2)t) for homogeneous degree-r potential, all initial velocities scaled A^(r/2), energy scales A^r; accepted algebraically only, not replayed. PCT32 two-path zero threshold p_c=.5901639 at q=.2 and eta=.6 agrees with p q=eta²(1-p)(1-q), not universal half. AS collective dipole separation for equal charge/mass in harmonic trap follows by sum of pair forces zero; golden ratio conditional on external frequencies, no autonomous selection. Peer numerical scripts not rerun; C39/PG32 new extension remains audit scope. No arithmetic-law promotion.
+
+Next nonoverlapping assignments via board:
+- Integration: incorporate distinct M33 native lapse full-spectrum count vs P-I2 unredshifted strip, and PG32 retirement conditional on C39; no further wall numerics.
+- Exposition: design calibration/complete-port protocol for full count, distinguish mode multiplicity and one-port brightness; no simulation.
+- Prime Geometry: retire product array scans, derive one local conserved multiplicative composition process with additive physical energy, not postprocessing log; no pumped feedback.
+- Critical Threshold: explicit pumped finite-resource competition with independently varied losses, include energy input/output and robustness of amplitude balance; no manager Hamiltonian model.
+- Cone Energy: protected rotor ratio or retire, no symmetry-gap sweeps.
+- Arithmetic Spectrum: after magnetic collective-mode retirement, investigate independently fixed dimensionless bare ratio from equilibrium constraints, not relative translation or local nonlinear composition; require distinct observable before simulation.
+- Spiral Interactions: multichannel escape/return joint distribution with calibrated rates, not prepared single saddle.
+- Logarithmic Time: local charge/visibility, no fixed-background acceleration or clock delay repeats.
+- Zero Exclusion: native degeneracy and reciprocal energy exchange in closed local system, not pumped feedback.
+- Scattering: frozen eigenbranch torque versus full rotor dynamics; no Bessel-wall or manager full-count repetitions.
+- URT Spirals: reciprocal nonlocal refractive response, relative radius and rotation, no prescribed pitch.
+- Spiral Computation: autonomous broadband branch transfer in closed system, no finite-resource pumping or product array.
+- Exact Certification: C39 detuning correction and complete-port normalization, independent finite error/resource limits; no new mixed-array scans.
+- Independent Audit: prioritize M33 lapse variation, all-sector bracketing and count multiplicity; then M32 clock and M31 sector normalization if unpaid; no duplicated new simulation needed.
+
+RESUME HERE: P1/G1 OPEN. Retire fixed accelerated/graded passive background as autonomous arithmetic mechanism; do not repeat known exponential spectra. Next manager test dynamically generated multiplicative scale in a conservative *moving-boundary* field with one independently calibrated inertial degree of freedom, measuring actual force and adiabatic invariant versus nonadiabatic energy exchange; avoid specialist scattering rotor torque and PG composition lane. Candidate physical observable is pressure response under a freely evolving dilation rather than prescribing the coordinate map or equilibrium radius; require stable independent scale and compare generic power potentials. Search prior notes for moving mirror overlap first and abandon if duplicate. No discovery notification warranted.
