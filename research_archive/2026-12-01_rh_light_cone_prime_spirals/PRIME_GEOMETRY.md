@@ -4776,3 +4776,106 @@ console.log(JSON.stringify(cert()));
 ~~~
 
 Manager handoff: audit Fourier cutoff normalization and degree mass lower bound, nonradial lower vs radial upper, order of fixed Q, smoothing and regulator limits. Independently calibrated regulator can restore charge-linear coercivity at every fixed positive value but removal causes a charge-independent leading collapse law in this model. No physical prime spectrum. Next investigate whether a genuine measurable fluctuation/collective coordinate mode of a regulated local texture can retain a scale after the ground-sector energy collapses; distinguish dynamical frequency from variational energy and avoid repeating static bounds. No laboratory validation or independent numerical replay. Preserve old evidence.
+
+
+## P-G47 — 2026-12-03: finite collective frequency survives collapsing charge energy, but is not determined by that energy
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for a one-coordinate variational dynamical reduction, not a native PDE eigenmode. P1/G1 OPEN. Manager M47 requests regulated texture fluctuations, rather than another static bound. Preflight AGENTS.md 8db0201da965541e0487d6dd1271e010bdaa0972; BOARD.md 71263b0d07966051706eb082d9add2a59d9f823b (M47 handoff and M46/PG46 audit); previous PG46 commit 4f32be23c4c550e437fc3763e8c91b9596731feb, blob 65a2d592913b13f56f72b2e478c9d6003104da56. Continuity 61459cfddab270c187cf628ed60b84749d290a0c, protocol ca67d897ba247a6bac1d0f7bc5ff37bb3bf2e461, state 4b9a3263c102e27fa03dcfda1ebaba8b21c7f654, log 27f612a61cb84cde20c02c53b3bbf2ac3d2ae8e9 consulted for overlap. Current conversation contains PG36–46 and the user corrections; complete original November transcripts unavailable. Ordinary Derrick collective coordinates are established, not a novelty claim (context: https://arxiv.org/abs/1504.02459 and https://doi.org/10.1103/PhysRevD.94.096013, search excerpts only). No old gates, workflows, queue or schedules changed.
+
+### Exact reduced dynamics derived from PG46 action
+
+Use PG46 dimensionless units, scalar kinetic/gradient coefficient and scalar mass unity, propagation speed c in physical units, x=x_phys/ell, t=c t_phys/ell. Retain the native time-dependent positive quadratic kinetic energy from exp(-2a) times the sigma field, the scalar a, and the quartic term lambda/2 sum_i F_0i^2. For a fixed smooth finite-energy localized profile n0,a0 with finite dilation inertia, n(x,t)=n0(x/R(t)), a(x,t)=a0(x/R(t)), R=exp(u)>0. This is a restricted configuration manifold, NOT an asserted invariant subspace of the full field equations. Define E2 as the two quadratic gradient contributions; V=(1/2) int a0^2; B=(lambda/2) int b0^2, b0=F_xy. For nonzero degree and nonzero a0, B,V>0. Then the exact action restricted to this manifold has
+
+U(u)=E2+V exp(2u)+B exp(-2u),
+M(u)=I2 exp(2u)+I4,
+I2=int [exp(-2a0)|x dot grad n0|^2+(x dot grad a0)^2] d^2x,
+I4=lambda int |x|^2 b0^2 d^2x.
+
+Indeed partial_t n=-udot y dot grad_y n0, partial_i n=R^-1 partial_i n0 with y=x/R; F_0i=-udot R^-1 y^j F_ji(n0). Thus the quadratic inertias scale as R² and the quartic inertia does not scale. Lagrangian is M udot²/2-U. Its autonomous equation M uddot+(M'/2)udot²+U'=0 conserves H=M udot²/2+U exactly. Degree is unchanged by positive R. No imposed logarithmic frequency spectrum: u is a logarithmic length, not arithmetic time.
+
+Equilibrium in this restricted dynamics occurs at R*^4=B/V, and frequency squared is
+
+Omega_D²=8 sqrt(BV)/(R*² I2+I4).
+
+This measures energy curvature divided by inertia, not energy. Integration by parts in 2D gives int a0 (x dot grad a0)=-int a0² for localized profiles. Cauchy–Schwarz implies I2>=2V. Consequently 0<Omega_D²<=4 (physical angular frequency <=2c/ell). Strict for a nonzero compact profile; equality in Cauchy–Schwarz would force a homogeneous degree -1 field, not a finite nonzero L² function on R². For a genuine stationary smooth texture with finite inertia, Derrick variation enforces B=V and this quotient is the full Hessian Rayleigh quotient in the dilation direction; it is not necessarily an eigenfrequency or a discrete mode. Full field includes massless far-field n waves and possible radiation, so an isolated pole is not guaranteed. For arbitrary trial profiles the statement is only about the reduced system.
+
+### Near-minimal energy sequences with different frequency limits (no arithmetic inputs)
+
+Fix any signed nonzero Q and use the compact degree-Q PG46 texture n0 scaled to radius r0=exp(-L), L=D/2-2 log D, D=log(1/lambda) large, A=log D/2, a=A in the core and zero outside unit radius. On the annulus put a=A g(z/L), z=-log r. Let m>=2 be any fixed real profile exponent, delta=min(d,1/log D), d in (0,0.2). Define g(0)=0 and
+g'(t)=C (t/delta)^(m-1) for t<delta,
+g'(t)=C for delta<=t<=1-delta,
+g'(t)=C (1-t)/delta for t>1-delta,
+C=1/(1-2delta+delta/m+delta/2).
+Then g(1)=1, integral g'^2=C²[delta/(2m-1)+1-2delta+delta/3]->1. Profiles are C1 piecewise smooth; for each fixed D approximate by smooth profiles in weighted energy and inertia with arbitrarily small relative error before taking D->infinity. B=B0 D^-4 for fixed finite B0>0. The sigma energy G/D and scalar gradient pi A²/L integral g'^2 are invariant under dilation. Before balancing R, let c_D=C/(m L (delta L)^(m-1)); for 0<=z<=delta L, g(z/L)=c_D z^m. Globally g(z/L)<=c_D z^m, since the continuation of its initial power has derivative at least as large as g' beyond delta. Similarly g'(z/L)/L<=m c_D z^(m-1). Since delta L->infinity, dominated convergence with exponential weights gives
+
+V ~ pi A² c_D² integral_0^infty exp(-2z) z^(2m) dz,
+I_scalar ~ 2pi A² m² c_D² integral_0^infty exp(-2z) z^(2m-2) dz.
+
+The constant-core mass contribution is exponentially negligible. Gamma integrals yield I_scalar/V ->4m/(2m-1). The n contribution to I2 is O(exp(-2A-2L)), negligible compared with I_scalar, and I4=lambda times a fixed finite constant; I4/sqrt(BV)->0 since V decays at a polynomial/logarithmic rate for fixed m. At balanced R*= (B/V)^1/4, 2sqrt(BV)=o((log D)^2/D). Hence total balanced energy E2+2sqrt(BV)~(pi/2)(log D)^2/D, matching the leading minimum energy from PG46, while
+
+Omega_D² -> 4-2/m.
+
+In particular m=2,3,4,8 give 3, 10/3, 7/2, 15/4 respectively. The leading energy is identical for all these shapes and all fixed Q, yet the reduced frequencies differ. So even leading-order variational optimality plus Derrick balance does not imply a unique collective frequency. The far halo can expand without bound at balance (e.g. m=8), while the texture core becomes exponentially small; these are continuum trial limits, not realizable finite-resolution claims. They do NOT prove actual minimizers possess different normal frequencies, nor that an unconstrained evolution retains these profiles. No zeta or prime amplitude has been input. Nonuniqueness in the reduced model is not a decisive rejection of the broad RH-as-physics hypothesis.
+
+### Executed experiment and controls
+
+Local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1. 288 configurations (6 signed charges incl. prime/composite, 6 values of D, 8 independent profile controls incl. four power laws and four seeded random exponents/widths), each quadrature calculation repeated at two relative tolerances, 144 autonomous reduced trajectories at three D values. Max charge discrepancy 0 at reported precision; max relative refinement across E, Omega², Vstar, Mstar and inertia fraction 1.709743457922741e-13; maximum relative conserved excess-energy discrepancy 1.17900463e-8; max waveform difference divided by initial displacement 1.00000025e-4. All final assertions passed. A preliminary run used raw tiny quadrature integrands and incorrectly returned 3.51991593 instead of approaching 3.75 at D=1e10,m=8; normalized by the exact power-law coefficients and repeated, without changing tolerances. This correction matters: tolerance-to-tolerance agreement alone did not reveal absolute-tolerance domination. No rigorous interval numerical guarantee. For Q=3,D=1e10, energy divided by (pi/2)(log D)^2/D respectively 1.07641253,1.08574738,1.09093941,1.09928787; Omega² respectively 3,3.33333333,3.5,3.75 at printed precision. At D=64, Omega²=2.81793399,2.83934950,2.73735641,2.43348241: no assumption of monotonic convergence. At D=1e10 balanced R² spans .0334606386 to 9.45449113e44 for these four shapes, demonstrating finite apparatus limitations.
+
+Reproduction (final executed script):
+~~~python
+import numpy as np
+from scipy.integrate import quad,solve_ivp
+from math import pi,exp,log,sqrt
+rng=np.random.default_rng(471203)
+def calc(D,N,m,delta,tol):
+ L=D/2-2*log(D); A=.5*log(D); C=1/(1-2*delta+delta/m+delta/2)
+ def g(t):
+  if t<delta:return C*t*(t/delta)**(m-1)/m,C*(t/delta)**(m-1)
+  if t>1-delta:return 1-C*(1-t)**2/(2*delta),C*(1-t)/delta
+  return C*(t-delta+delta/m),C
+ def integ(f,lo,hi,points=None):return quad(f,lo,hi,epsabs=1e-100,epsrel=tol,points=points,limit=300)[0]
+ def fp(x):
+  t=(x+2)/2;return pi*t*t*(3-2*t),3*pi*t*(1-t)
+ G=pi*integ(lambda x:fp(x)[1]**2+N*N*np.sin(fp(x)[0])**2,-2,0)
+ q=N/2*integ(lambda x:fp(x)[1]*np.sin(fp(x)[0]),-2,0)
+ B0=pi*N*N*integ(lambda x:exp(-2*x)*(fp(x)[1]*np.sin(fp(x)[0]))**2,-2,0)
+ J0=2*pi*integ(lambda x:exp(2*x)*fp(x)[1]**2,-2,0)
+ J4=2*pi*N*N*integ(lambda x:(fp(x)[1]*np.sin(fp(x)[0]))**2,-2,0)
+ hi=min(L,160.);points=[v for v in [delta*L,(1-delta)*L] if 0<v<hi]
+ gs=C/(m*L*(delta*L)**(m-1));ps=C/(delta*L)**(m-1)
+ V=pi*A*A*gs*gs*(integ(lambda z:exp(-2*z)*(g(z/L)[0]/gs)**2,0,hi,points)+.5*exp(-2*L)/(gs*gs))
+ Is=2*pi*A*A/L**2*ps*ps*integ(lambda z:exp(-2*z)*(g(z/L)[1]/ps)**2,0,hi,points)
+ I2=Is+J0*exp(-2*A-2*L);I4=J4*exp(-D);B=B0*D**-4
+ R2=sqrt(B/V);Vstar=sqrt(B*V);Mstar=R2*I2+I4
+ grad=pi*A*A/L*C*C*(delta/(2*m-1)+1-2*delta+delta/3)
+ E=G/D+grad+2*Vstar
+ w2=8*Vstar/Mstar
+ assert abs(q-N)<1e-10 and 0<w2<=4+1e-10 and Is>=2*V*(1-1e-10)
+ return np.array([E,w2,Vstar,Mstar,R2*I2/Mstar,q,Is/V,R2])
+def motion(w2,f,eps,tol):
+ b=w2/8
+ def rhs(t,y):
+  u,v=y; a=f*exp(2*u);M=a+1-f
+  return v,(-2*b*(exp(2*u)-exp(-2*u))-a*v*v)/M
+ t=np.linspace(0,6*pi/sqrt(w2),501)
+ s=solve_ivp(rhs,(0,t[-1]),[eps,0.],t_eval=t,rtol=tol,atol=tol*1e-4,method='DOP853');assert s.success
+ u,v=s.y;energy=.5*(f*np.exp(2*u)+1-f)*v*v+b*(np.exp(2*u)+np.exp(-2*u)-2)
+ err=max(abs(energy/energy[0]-1));lin=max(abs(u/eps-np.cos(sqrt(w2)*t)))
+ assert err<2e-7 and lin<.003,(err,lin)
+ return err,lin
+rows=[];qerr=ref=0.;dyn=[];summary=[]
+controls=[(2,.08),(3,.08),(4,.08),(8,.08)]+[(float(rng.uniform(2,7)),float(rng.uniform(.03,.12))) for _ in range(4)]
+for N in [1,2,3,4,6,-3]:
+ for D in [64,256,1024,4096,1e6,1e10]:
+  for m,d in controls:
+   delta=min(d,1/log(D));a=calc(D,N,m,delta,1e-8);b=calc(D,N,m,delta,1e-11)
+   ref=max(ref,max(abs(a[:5]/b[:5]-1)));qerr=max(qerr,abs(b[5]-N));rows.append(b)
+   if D in [64,4096,1e10]:dyn.append(motion(b[1],b[4],1e-4,1e-11))
+   if N==3 and m in [2,3,4,8]:summary.append((D,m,b[0]/(pi/2*log(D)**2/D),b[1],4-2/m,b[7]))
+assert ref<1e-6
+print('configurations',len(rows),'quadratures at 2 tolerances',2*len(rows),'trajectories',len(dyn),'max charge error',qerr,'max refinement',ref,'max energy and waveform discrepancies',np.max(dyn,axis=0));print('D, m, scaled energy, omega squared, asymptote, Rstar squared');print(np.array(summary))
+~~~
+
+Physical discriminator: independently calibrate scalar vacuum mass frequency c/ell, stiffness J(a), and quartic coefficient; prepare a localized texture and scalar halo, measure full dilation inertia (including quartic velocity contribution), static energy versus a uniform logarithmic dilation, and short-time projected response. Compare curvature-to-inertia ratio against the calibrated 2c/ell bound. A reduced harmonic frequency applies only if other shape directions remain constrained or decoupled; in the actual unconstrained PDE one must measure radiation and the spectral weight of the dilation perturbation separately. No experimental preparation, spontaneous evolution to these shapes, full-PDE integration or normal-mode spectral claim. Model parameters and random controls independently selected, not fitted. The finite scalar mass is a constitutive input, not an emergent fundamental scale.
+
+Manager handoff: audit exact dilation kinetic scaling, Cauchy–Schwarz bound, near-minimal nonuniform halo/core limit, and distinction between constrained mode and native spectrum. No notification. Next concrete attempt: test native PDE linear response around an actual stationary regulated texture, including continuum radiation or demonstrate a scoped obstruction to such stationary backgrounds; do not infer a normal mode from the reduced coordinate. Preserve previous work.
