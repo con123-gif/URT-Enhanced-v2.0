@@ -1,8 +1,6 @@
-# Cathedral orchestrator — ❌ FAIL
+# Cathedral orchestrator — ✅ PASS
 
-2026-12-03T17:48:58Z · [run 47160778263](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47160778263) · `33a408b` · push on `newtons-cathedral` · checkpoint #1045
-
-**Gating failures:** `research.full_five_circulation_feedback`, `research.q161br_native_edge_clock_reversal`, `research.q161bs_native_clock_holonomy`, `research.q161bu_native_charge_clock_separation`, `research.q161bv_native_history_clock_charge`, `research.q161bw_native_sigma_spectrum`, `research.q161bx_native_charged_intertwiner`, `research.q161by_native_190_clock_determinant`, `research.q161bz_native_190_kernel`, `research.q161ca_native_harmonic_source_kernel`, `research.q161cb_native_source_gram`, `research.q161cc_native_source_schur`, `research.q161cd_native_five_solid_leverage`, `research.q161ce_native_source_deletion`, `research.q161cf_native_source_subset_ranks`, `research.q161ci_native_cube_octa_dual`, `research.q161cj_native_source_charge_commutant`, `research.q161ck_native_antipodal_defect`, `research.q161cm_native_q96_chiral_ward`, `research.q161cn_native_q96_majorana`, `research.q161co_native_q96_symmetric`, `research.q161cp_q96_hypercharge_anomaly`, `research.q161cq_native_vertex_leverage_classes`, `research.q161cr_q125_symbolic_charge`, `research.q161cs_q125_q96_hopf_curvature`, `research.q161ct_native_five_solid_cubic`, `research.q161cu_five_platonic_hopf_fluid`, `research.q161cv_source_axis_urt_flow`, `research.q161cx_native_ground_frame`, `research.q161cw_five_solid_kinetic_exact`, `research.q161cy_native_five_solid_response`, `research.q162a_original_chaos_to_five`, `research.q162b_native_platonic_golden_sphere`, `research.q162c_native_golden_quantum_transfer`, `research.q162d_native_h64_charge_four`, `research.q162e_five_solid_dynamic_three_classes`, `research.q162f_hidden_cubic_120_identity`, `research.q162g_original_ground_state_h64_density`, `research.q162h_native_frustration_entropy_selection`, `research.q162i_native_tetra_cubic_inversion`, `research.q161db_native_face_jacobian`, `research.q162j_established_physics_baseline`, `research.q161dc_q96_clock_spectrum`, `research.q161dd_q96_clock_green_trace`, `research.q161de_q96_antipodal_green`, `research.q161df_q96_clock_kirchhoff`, `research.q161dg_q96_clock_pseudodeterminant`, `research.q161dj_q96_clock_fourth_moment`, `research.q161do_native_face_jacobian_norm`, `research.prime_urt_magnetic_gap`, `research.prime_urt_vacuum_bridge`, `research.prime_urt_group_completion`, `research.prime_urt_zpe_gravity_bridge`, `research.urt_entropy_frustration_test`, `research.prime_urt_pair_information`, `research.urt_zpe_95percent_reaudit`, `research.urt_zpe_mismatch_reaudit`, `research.urt_zpe_gaussian_joint_vacuum`, `research.urt_zpe_gaussian_joint_independent`, `research.urt_zpe_lattice_area_law`, `research.urt_zpe_exact_flux_moment`, `research.urt_zpe_bulk_strict_sign_exact`, `research.urt_zpe_bulk_lanczos_independent`, `research.urt_zpe_interface_common_vacuum`, `research.urt_zpe_metric_pressure`, `research.urt_zpe_carrier_creation_thermodynamics`, `research.urt_zpe_complete_3d_cube_and_shell`, `research.urt_zpe_creation_fluid_symbolic`, `research.urt_zpe_three_layer_refinement`, `research.urt_zpe_covariant_constraint_action`, `research.urt_zpe_quantum_seam_dynamics`, `research.urt_zpe_quantum_battery_converter`, `research.urt_primitive_bogoliubov_gain`, `research.urt_local_conjugate_pump`, `research.urt_autonomous_local_rotor`, `research.urt_autonomous_rotor_gaussian_flow`, `research.urt_zpe_95percent_same_state_audit`, `research.urt_zpe_horizon_redshift_ledger`, `research.urt_zpe_horizon_redshift_boost`, `research.urt_zpe_horizon_redshift_strip`, `research.urt_zpe_horizon_central_thermal`, `research.urt_zpe_boost_stationarity`, `research.urt_zpe_exact_modular_operator`, `research.urt_zpe_horizon_orientation`, `research.urt_zpe_force_vacuum_accounting`, `research.urt_combined_vacuum_one_loop_benchmark`, `research.urt_whole_cosmological_entropy`, `research.urt_whole_trace_dynamics`, `research.urt_collective_metric_trace`, `research.urt_collective_scalar_virial`, `research.q161_hidden_complex_chiral_bridge`, `research.urt_zpe_audit_rectangular_cocycle`, `research.urt_zpe_dynamical_action`, `research.urt_zpe_metric_kernel`, `research.urt_zpe_bulk_work_3d`, `research.urt_zpe_diagonal_shear`, `research.urt_zpe_shape_relaxation`, `research.urt_zpe_native_scale_phase`, `research.urt_zpe_local_gravity_response`, `research.urt_zpe_physical_discriminant`, `research.urt_minimal_clock_horizon`, `research.urt_motion_entropy_feedback`, `research.q161dq_native_q96_charge_embedding`, `research.urt_zpe_integrated_physical_theory`, `research.urt_same_state_energy_entropy`, `research.urt_autonomous_join_energy_modular`, `research.urt_zpe_physical_root_causes`, `research.q161ds_native_plaquette_classes`, `research.q161dt_native_berry_orientation`, `research.urt_zpe_native_local_quantum_seam`, `research.urt_zpe_thermal_energy_transfer`, `research.q161eg_native_plaquette_volume`, `research.q161ei_normalized_native_pauli`, `research.q161ek_native_holonomy`, `research.q161el_inversion_q96`, `research.full_five_projective_hopf_join`, `research.native_k4_gravity_spin2_horizon_obstruction`, `research.native_hidden_source_13cell_stress_obstruction`, `research.native_weak_charge_background_obstruction`, `research.gauge_reduced_hopf_circulation_face_harmonic`, `research.face_harmonic_invariant_flow_obstruction`, `research.native_coexact_curl_stiffness`, `research.native_coupled_curl_vertex_bifurcation`, `research.native_mixed_vortex_kms_entropy`, `research.native_h64_relaxation_lyapunov`, `research.native_h64_clock_markov_obstruction`, `research.hidden_transfer_channel_audit`, `research.q165_heatbath_hidden_pushforward`, `research.q166_hidden_second_law`, `research.q167_level_resolved_second_law`, `research.q168_p8_second_law_beta3`, `research.q169_p8_chi2_uniform_beta`, `research.q170_chi2_route_obstruction`, `research.q172_kl_law_phi_slabs`, `research.q173_p8_neg_beta_chi2`, `research.q174_p8_barrier_face`, `research.q175_p8_beta_minus_09_strip`, `research.q176_beta_shape`, `research.q177_tilt_slab`, `research.q178_tilt_slab_4d`, `research.q179_strip_split`, `research.rh_full_source_scan_selftest`, `research.rh_b2_c2_saved_frontier_receipts`
+2026-12-03T18:13:43Z · [run 47165304938](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47165304938) · `976c7e4` · push on `newtons-cathedral` · checkpoint #1046
 
 ## Physical status
 
@@ -21,390 +19,392 @@
 
 | Stage | Check | Claim | Status | Passing runs | Wall |
 |---|---|---|---|---|---|
-| integrity | `integrity.h64_snapshot_sha256` | regression | ✅ pass | 1045 | 0.05s |
-| integrity | `integrity.arf_forward_manifest` | regression | ✅ pass | 1045 | 0.0s |
-| integrity | `integrity.handover_claims` | independent | ✅ pass | 1045 | 0.3s |
-| tests | `tests.suite` | regression | ✅ pass | 1045 | 14.51s |
-| geometry | `geometry.all_platonic_hidden_algebra` | regression | ✅ pass | 1045 | 10.83s |
-| geometry | `geometry.hidden_isometry_24clock_Q6` | regression | ✅ pass | 1045 | 0.38s |
-| history | `history.a4_third_cumulant_rate` | regression | ✅ pass | 1045 | 4.47s |
-| history | `history.a5_symmetric_cubic_source` | regression | ✅ pass | 1045 | 3.88s |
-| history | `history.a5_chronology_dirichlet_gap` | conditional | ✅ pass | 1045 | 0.37s |
-| history | `history.source_schur_ward_contacts` | regression | ✅ pass | 1045 | 0.27s |
-| history | `history.native_q6_fourth_cumulants` | native | ✅ pass | 1042 | 9.76s |
-| history | `history.native_24clock_fourier` | conditional | ✅ pass | 1045 | 0.53s |
-| native | `native.wilson_source` | native | ✅ pass | 1045 | 1.61s |
-| native | `native.output_gate` | native | ✅ pass | 1045 | 0.09s |
-| conditional | `conditional.source_moment_recurrence` | conditional | ✅ pass | 1045 | 0.42s |
-| conditional | `conditional.observable_nonuniqueness` | conditional | ✅ pass | 1045 | 0.21s |
-| conditional | `conditional.charged_ward_2x2` | synthetic | ✅ pass | 1045 | 0.51s |
-| conditional | `conditional.ward_13_51_random_blocks` | synthetic | ✅ pass | 1045 | 0.09s |
-| research_a | `research.sandbox_bound_scripts` | independent | ✅ pass | 868 | 0.22s |
-| research_b | `research.missing_intermediates` | independent | ✅ pass | 868 | 0.32s |
-| research_c | `research.q6_repair_structural_regression` | regression | ✅ pass | 868 | 0.02s |
-| research_d | `research.independent_native_five_k2` | independent | ✅ pass | 868 | 0.65s |
-| research_a | `research.unsigned_axis_order_k2` | independent | ✅ pass | 868 | 54.26s |
-| research_b | `research.signed_a5_covariance` | independent | ✅ pass | 868 | 3.33s |
-| research_c | `research.signed_dictionary_classes` | native | ✅ pass | 868 | 5.9s |
-| research_d | `research.native_signed_dictionary_k3` | native | ✅ pass | 868 | 10.2s |
-| research_a | `research.induced_photon_logdet_kernel` | native | ✅ pass | 868 | 1.92s |
-| research_b | `research.induced_photon_vacuum_selection` | native | ✅ pass | 868 | 3.0s |
-| research_c | `research.native_signed_dictionary_k23` | native | ✅ pass | 868 | 24.11s |
-| research_d | `research.icosahedral_induced_photon` | independent | ✅ pass | 868 | 0.15s |
-| research_a | `research.hodge_dirac_flux_vacuum` | independent | ✅ pass | 868 | 0.84s |
-| research_b | `research.hodge_dirac_photon_kernel` | independent | ✅ pass | 868 | 0.38s |
-| research_c | `research.hodge_dirac_19_mode_photon` | independent | ✅ pass | 868 | 0.68s |
-| research_d | `research.incidence_photon_a5_sectors` | independent | ✅ pass | 868 | 2.05s |
-| research_a | `research.platonic_hidden_sector_link` | independent | ✅ pass | 868 | 0.24s |
-| research_b | `research.q15_native_namespace_repair` | native | ✅ pass | 868 | 20.72s |
-| research_c | `research.chaos_invariant_refinement_audit` | independent | ✅ pass | 868 | 2.62s |
-| research_d | `research.hidden_parity_delta_selection` | native | ✅ pass | 868 | 0.49s |
-| research_a | `research.q4_native_matter_map` | native | ✅ pass | 868 | 1.67s |
-| research_heavy | `research.registry_induced_vacuum` | conditional | ✅ pass | 1022 | 1.46s |
-| research_b | `research.registry_maxwell_test` | conditional | ✅ pass | 868 | 3.15s |
-| research_c | `research.native_signed_dictionary_k4` | native | ✅ pass | 868 | 14.82s |
-| research_d | `research.q23_photon_gauge_typing` | native | ✅ pass | 868 | 0.47s |
-| research_a | `research.q3_twirled_chronology_classes` | native | ✅ pass | 868 | 61.75s |
-| research_b | `research.q7_review_q6_cumulants` | independent | ✅ pass | 868 | 1.65s |
-| research_c | `research.candidate1_induced_em_icosahedron` | conditional | ✅ pass | 868 | 0.14s |
-| research_d | `research.q25_4d_a5_photon` | native | ✅ pass | 868 | 0.38s |
-| research_a | `research.candidate1_4d_holonomy_instability` | conditional | ✅ pass | 868 | 0.1s |
-| research_b | `research.q22_tetrahedron_exact_kernel` | native | ✅ pass | 868 | 0.02s |
-| research_heavy | `research.q24_history_symmetries` | native | ✅ pass | 1016 | 56.61s |
-| research_c | `research.q27_twirled_orientation` | native | ✅ pass | 868 | 1.27s |
-| research_d | `research.q28_twirled_third_trace` | native | ✅ pass | 868 | 1.31s |
-| research_a | `research.q29_twirled_fourth_trace` | native | ✅ pass | 868 | 4.07s |
-| research_heavy | `research.q30_twirled_all_order_spectrum` | native | ✅ pass | 1011 | 64.51s |
-| research_heavy | `research.q31_rational_similarity` | native | ✅ pass | 1010 | 137.49s |
-| research_b | `research.q33_singular_spectrum` | native | ✅ pass | 868 | 21.66s |
-| research_c | `research.q34_seventh_mixed_words` | native | ✅ pass | 868 | 5.37s |
-| research_heavy | `research.q36_rational_star_intertwiners` | native | ✅ pass | 1004 | 78.42s |
-| research_d | `research.q35_eighth_mixed_words` | native | ✅ pass | 868 | 9.92s |
-| research_a | `research.q32_mixed_trace_meaning` | native | ✅ pass | 868 | 53.94s |
-| research_b | `research.q37_primitive_q2_trace` | native | ✅ pass | 868 | 0.19s |
-| research_c | `research.q38_primitive_q2_allpairs` | native | ✅ pass | 868 | 2.36s |
-| research_d | `research.q39_eight_image_q2` | native | ✅ pass | 868 | 3.13s |
-| research_a | `research.q40_cross_orbit_q2` | independent | ✅ pass | 868 | 1.51s |
-| research_b | `research.q40_review_operator_equality` | independent | ✅ pass | 868 | 1.83s |
-| research_c | `research.q42_middle_flip_orbitals` | native | ✅ pass | 868 | 1.41s |
-| research_d | `research.q43_native_character_criterion` | native | ✅ pass | 868 | 1.38s |
-| research_a | `research.q44_middle_flip_symmetry` | native | ✅ pass | 868 | 2.06s |
-| research_b | `research.q45_zero_coset_orders` | native | ✅ pass | 868 | 4.86s |
-| research_c | `research.q46_rotation_mechanism` | native | ✅ pass | 868 | 2.07s |
-| research_d | `research.q52_native_source_unitary` | native | ✅ pass | 868 | 0.35s |
-| research_a | `research.q53_native_onshell_ward_clock` | native | ✅ pass | 868 | 0.66s |
-| research_b | `research.q56_full_stationary_current` | native | ✅ pass | 868 | 0.38s |
-| research_c | `research.q58_native_coupling_curvature` | native | ✅ pass | 868 | 0.38s |
-| research_d | `research.q57_native_clock_geometry` | native | ✅ pass | 868 | 0.37s |
-| research_a | `research.q59_time_generator` | native | ✅ pass | 868 | 0.82s |
-| research_b | `research.q61_inverse_limit_lifts` | native | ✅ pass | 868 | 9.79s |
-| research_c | `research.q62_lift_carrier` | native | ✅ pass | 868 | 42.78s |
-| research_d | `research.q64_conditioned_selection` | conditional | ✅ pass | 868 | 11.0s |
-| research_a | `research.q65_horizon_selection` | conditional | ✅ pass | 868 | 23.95s |
-| research_b | `research.q72_time_reversal_bridge` | conditional | ✅ pass | 868 | 17.45s |
-| research_c | `research.q73_joint_clock_bridge` | conditional | ✅ pass | 868 | 13.08s |
-| research_d | `research.q77_exact_clock_split` | conditional | ✅ pass | 868 | 39.04s |
-| research_a | `research.q82_oriented_source_weights` | conditional | ✅ pass | 868 | 30.95s |
-| research_b | `research.q85_chronology_coefficient` | conditional | ✅ pass | 868 | 18.08s |
-| research_c | `research.q55_hopf_wilson_ward` | native | ✅ pass | 868 | 0.56s |
-| research_d | `research.q60_hopf_h64_frame` | native | ✅ pass | 868 | 0.76s |
-| research | `research.full_five_circulation_feedback` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research_a | `research.native_clock_rate_flux_quadrature` | conditional | ✅ pass | 868 | 8.67s |
-| research_b | `research.q49_fixed_source_gauge_obstruction` | conditional | ✅ pass | 868 | 1.52s |
-| research_c | `research.q49_haar_diagonal_transport` | conditional | ✅ pass | 868 | 0.77s |
-| research_d | `research.q49_native_ward_history_map` | native | ✅ pass | 868 | 1.82s |
-| research_a | `research.q50_uniform_history_gauge` | native | ✅ pass | 868 | 0.92s |
-| research_b | `research.q53_v61_internal_symmetry` | native | ✅ pass | 868 | 3.96s |
-| research_c | `research.hopf_charged_carrier` | conditional | ✅ pass | 868 | 0.54s |
-| research_d | `research.q69_native_lift_clock_spectrum` | native | ✅ pass | 868 | 0.01s |
-| research_a | `research.q70_native_clock_fixed_space` | native | ✅ pass | 868 | 0.64s |
-| research_b | `research.q68_native_bridge_polytope` | native | ✅ pass | 868 | 0.29s |
-| research_c | `research.q64_a2d_reversible_normalizer` | conditional | ✅ pass | 868 | 0.24s |
-| research_d | `research.q64_a2c_native_lift_partition` | conditional | ✅ pass | 868 | 0.2s |
-| research_a | `research.q71_q2_clock_mixing` | native | ✅ pass | 868 | 2.02s |
-| research_b | `research.q64_a2b_native_path_likelihood` | native | ✅ pass | 868 | 0.01s |
-| research_c | `research.q64_a2_native_conditioning` | conditional | ✅ pass | 868 | 0.01s |
-| research_d | `research.q60_native_coordinate_selection` | native | ✅ pass | 868 | 15.64s |
-| research_a | `research.q60_charge_tensor_ward` | conditional | ✅ pass | 868 | 0.34s |
-| research_b | `research.cross_archive_photon_join` | conditional | ✅ pass | 868 | 0.26s |
-| research_c | `research.q71_native_q3_clock` | native | ✅ pass | 868 | 0.66s |
-| research_d | `research.q75_native_q3_sigma_commutator` | native | ✅ pass | 868 | 0.46s |
-| research_a | `research.q76_native_hidden_commutator_overlap` | native | ✅ pass | 868 | 1.31s |
-| research_b | `research.q78_eight_dictionary_hidden` | native | ✅ pass | 868 | 1.94s |
-| research_c | `research.q79_native_nonlinear_pair_source` | native | ✅ pass | 868 | 0.66s |
-| research_d | `research.q80_native_hidden_source_selection` | native | ✅ pass | 868 | 2.38s |
-| research_a | `research.q81_native_all_five_source_radical` | native | ✅ pass | 868 | 13.64s |
-| research_b | `research.q83_native_hidden_clock_quotient` | native | ✅ pass | 868 | 0.61s |
-| research_c | `research.q89_exact_source_all_dictionaries` | native | ✅ pass | 868 | 11.92s |
-| research_d | `research.q90_exact_native_fourier` | native | ✅ pass | 868 | 17.48s |
-| engine | `research.q88_q89_engine_recovery` | independent | ✅ pass | 947 | 3.21s |
-| engine | `research.q90_source_clock_energies` | independent | ✅ pass | 947 | 2.01s |
-| engine | `research.q86_parity_history_energy` | native | ✅ pass | 942 | 21.95s |
-| research_a | `research.q91_bridge_loss_sequence` | native | ✅ pass | 868 | 38.05s |
-| research_b | `research.q92_clock_overlap_reading` | conditional | ✅ pass | 868 | 19.32s |
-| engine | `engine.evidence_ledger` | regression | ✅ pass | 947 | 0.06s |
-| engine | `engine.benchmark` | regression | ✅ pass | 947 | 76.23s |
-| research_c | `research.q87_coefficient_elimination` | conditional | ✅ pass | 868 | 0.28s |
-| research_d | `research.q87b_native_bridge_parity_rayleigh` | conditional | ✅ pass | 868 | 0.31s |
-| research_a | `research.q87c_native_bridge_singular_spectrum` | conditional | ✅ pass | 868 | 1.59s |
-| research_b | `research.q87d_native_parity_commutator` | conditional | ✅ pass | 868 | 0.28s |
-| research_c | `research.q87e_native_parity_energy` | conditional | ✅ pass | 868 | 0.99s |
-| research_d | `research.q87f_native_bridge_trace` | conditional | ✅ pass | 868 | 0.31s |
-| research_a | `research.q87g_native_second_moment` | conditional | ✅ pass | 868 | 0.94s |
-| research_b | `research.q93_primitive_clock_trace` | native | ✅ pass | 868 | 0.02s |
-| research_c | `research.q94_native_hidden_clock` | native | ✅ pass | 868 | 1.77s |
-| research_d | `research.q95_source_carrier_exact` | native | ✅ pass | 868 | 6.24s |
-| research_a | `research.q95_full_five_numeric` | native | ✅ pass | 868 | 0.09s |
-| research_b | `research.q96_original_action_mismatch` | native | ✅ pass | 868 | 0.05s |
-| research_c | `research.q96_original_source_chebyshev` | independent | ✅ pass | 868 | 0.04s |
-| research_d | `research.q97_face_locality_exact` | native | ✅ pass | 868 | 0.6s |
-| research_a | `research.q97_five_solid_locality` | native | ✅ pass | 868 | 0.3s |
-| research_b | `research.q98_recovered_asymmetry` | conditional | ✅ pass | 868 | 5.03s |
-| research_c | `research.q99_native_parity_rigidity` | native | ✅ pass | 868 | 1.5s |
-| research_d | `research.q101_moving_arf` | conditional | ✅ pass | 868 | 20.42s |
-| research_a | `research.q101_magnetic_factor` | conditional | ✅ pass | 868 | 38.52s |
-| research_b | `research.q102_born_current` | conditional | ✅ pass | 868 | 19.89s |
-| research_c | `research.q103_alltime_spectral_counting` | conditional | ✅ pass | 868 | 24.24s |
-| research_d | `research.q105_broken_charged_wilson` | conditional | ✅ pass | 868 | 27.62s |
-| research_a | `research.q106_exact_charged_berry` | native | ✅ pass | 868 | 4.47s |
-| research_b | `research.q106_joined_native_wilson` | conditional | ✅ pass | 868 | 22.06s |
-| research_c | `research.q107_chern_berry_wilson` | conditional | ✅ pass | 868 | 26.88s |
-| research_d | `research.q108_native_born_fisher` | conditional | ✅ pass | 868 | 23.15s |
-| research_a | `research.q109_full_joined_gauge` | conditional | ✅ pass | 868 | 45.9s |
-| research_heavy | `research.q109_2d_descent` | conditional | ✅ pass | 919 | 33.36s |
-| research_b | `research.q111_charge_bundle_period` | conditional | ✅ pass | 868 | 24.65s |
-| research_heavy | `research.q112_clock_g5_leak` | conditional | ✅ pass | 919 | 44.17s |
-| research_c | `research.q113_native_mixed_spectral_variance` | conditional | ✅ pass | 868 | 43.5s |
-| research_d | `research.q114_hidden_distance` | native | ✅ pass | 868 | 0.3s |
-| research_a | `research.q115_native_a5_four_pole_source` | conditional | ✅ pass | 868 | 70.72s |
-| research_b | `research.q116_local_wedge_golden_bridge` | independent | ✅ pass | 868 | 1.51s |
-| research_c | `research.q118_native_complement_spectrum` | native | ✅ pass | 868 | 0.87s |
-| research_heavy | `research.q117a_mixed_hidden_current` | conditional | ✅ pass | 908 | 45.54s |
-| research_d | `research.q119_native_contact_scale` | native | ✅ pass | 868 | 0.49s |
-| research_a | `research.q120_moving_reversal_barrier` | independent | ✅ pass | 868 | 0.98s |
-| research_heavy | `research.q122_moving_charged_branch_current` | conditional | ✅ pass | 910 | 24.57s |
-| research_b | `research.q123_golden_saddle_capacity` | conditional | ✅ pass | 868 | 0.39s |
-| research_c | `research.q124_native_charged_barrier` | conditional | ✅ pass | 868 | 0.44s |
-| research_d | `research.q126_kinetic_clock_no_go` | independent | ✅ pass | 868 | 0.27s |
-| research_a | `research.q118b_quartet_multiplicity` | native | ✅ pass | 868 | 71.26s |
-| research_b | `research.q104_clock_transport` | native | ✅ pass | 868 | 29.23s |
-| research_c | `research.q127_unitary_connection` | native | ✅ pass | 868 | 3.06s |
-| research_heavy | `research.q125_native_hidden_charged` | conditional | ✅ pass | 903 | 24.82s |
-| research_d | `research.q144_shell_equitable_recovery` | independent | ✅ pass | 868 | 0.04s |
-| research_a | `research.q139_q146_context_recovery` | independent | ✅ pass | 868 | 0.38s |
-| research_b | `research.q147_weighted_link_recovery` | conditional | ✅ pass | 868 | 0.21s |
-| research_c | `research.q149_original_528_flux` | native | ✅ pass | 868 | 0.19s |
-| research_d | `research.q160_native_gap_robustness` | conditional | ✅ pass | 868 | 0.01s |
-| research_a | `research.q161_native_gram_spectrum` | conditional | ✅ pass | 868 | 2.34s |
-| research_b | `research.q161e_native_hidden_rank` | native | ✅ pass | 868 | 0.47s |
-| research_c | `research.q161f_clock_hidden_rank` | conditional | ✅ pass | 868 | 0.5s |
-| research_d | `research.q161h_hidden_shift` | native | ✅ pass | 868 | 0.48s |
-| research_a | `research.q161i_hidden_second_order` | native | ✅ pass | 868 | 0.93s |
-| research_b | `research.q161j_two_vertex_hidden` | native | ✅ pass | 868 | 1.63s |
-| research_c | `research.q161k_native_stacked_sources` | native | ✅ pass | 868 | 1.15s |
-| research_d | `research.q161l_axis_orbit` | conditional | ✅ pass | 868 | 14.93s |
-| research_a | `research.q161n_parity_source` | conditional | ✅ pass | 868 | 0.22s |
-| research_b | `research.q161p_full_kernel_upstream` | conditional | ✅ pass | 868 | 0.66s |
-| research_c | `research.q161r_parity_source_selection` | native | ✅ pass | 868 | 0.19s |
-| research_d | `research.q161t_native_face_source` | conditional | ✅ pass | 868 | 1.47s |
-| research_a | `research.q161u_native_face_gram` | conditional | ✅ pass | 868 | 2.46s |
-| research_b | `research.q161v_six_axis_face` | conditional | ✅ pass | 868 | 4.66s |
-| research_c | `research.q161w_axis_subsets` | conditional | ✅ pass | 868 | 15.83s |
-| research_d | `research.q161x_axis_geometry` | conditional | ✅ pass | 867 | 6.58s |
-| research_a | `research.q161y_axis_orbit` | native | ✅ pass | 866 | 1.52s |
-| research_a | `research.q161z_uniform_face_source` | conditional | ✅ pass | 864 | 2.26s |
-| research_b | `research.q161aa_face_readout_gram` | conditional | ✅ pass | 863 | 1.23s |
-| research_c | `research.q161ac_face_source_channel` | conditional | ✅ pass | 862 | 1.6s |
-| research_d | `research.q161ae_face_dual_spectrum` | conditional | ✅ pass | 861 | 12.21s |
-| research_a | `research.q161af_native_face_projector` | conditional | ✅ pass | 860 | 20.81s |
-| research_b | `research.q161al_edge_hidden_hodge` | native | ✅ pass | 858 | 0.69s |
-| research_c | `research.q161am_joint_face_edge` | conditional | ✅ pass | 856 | 0.92s |
-| research_a | `research.urt_fibonacci_closure_recovered` | independent | ✅ pass | 855 | 1.82s |
-| research_b | `research.frustration_capacity_recovered` | conditional | ✅ pass | 855 | 0.58s |
-| research_c | `research.frustration_baryon_ward_recovered` | conditional | ✅ pass | 855 | 0.44s |
-| research_d | `research.urt_parity_history_recovered` | conditional | ✅ pass | 855 | 0.45s |
-| research_a | `research.frustration_collective_ness_recovered` | conditional | ✅ pass | 855 | 0.88s |
-| research_a | `research.q161_part21_native_grading_audit` | independent | ✅ pass | 854 | 0.33s |
-| research_a | `research.q161_step23_completion_audit` | independent | ✅ pass | 853 | 0.25s |
-| research_a | `research.q161_native_graded48` | native | ✅ pass | 851 | 41.83s |
-| research_b | `research.q161_graded_nonzero_flux_native` | native | ✅ pass | 848 | 22.15s |
-| research_a | `research.q161_flux_exact_stationarity` | independent | ✅ pass | 848 | 12.58s |
-| research_a | `research.q161as_native_edge_energy` | independent | ✅ pass | 847 | 2.41s |
-| research_b | `research.q161_ns4_curved_native` | native | ✅ pass | 846 | 37.17s |
-| research_b | `research.q161_graded_four_one_form_photon` | native | ✅ pass | 846 | 21.21s |
-| research_a | `research.q161_thermodynamic_photon_native` | native | ✅ pass | 845 | 97.79s |
-| research_c | `research.q161_source_selected_generation` | independent | ✅ pass | 844 | 2.0s |
-| research_c | `research.q161_direct_face_vertex_generation` | conditional | ✅ pass | 843 | 7.43s |
-| research_c | `research.q161_q96_hopf_three_generation_vertex` | native | ✅ pass | 843 | 24.59s |
-| research_c | `research.q161_full_ew_hopf_yukawa_covariance` | native | ✅ pass | 843 | 24.43s |
-| research_b | `research.q161_exact_hidden4_yukawa_isometry` | independent | ✅ pass | 842 | 1.49s |
-| research_a | `research.q161ax_face_orbit_covariance` | independent | ✅ pass | 841 | 4.37s |
-| research_a | `research.q161ay_native_face_covariance` | independent | ✅ pass | 840 | 11.71s |
-| research_a | `research.q161az_dual_face_covariance` | independent | ✅ pass | 839 | 3.95s |
-| research_a | `research.q161ba_dual_face_spectral_weights` | independent | ✅ pass | 837 | 0.67s |
-| research_a | `research.q161bb_native_covariance_purity` | independent | ✅ pass | 836 | 0.8s |
-| research_a | `research.q161bc_native_clock_covariance` | independent | ✅ pass | 835 | 0.81s |
-| research_a | `research.q161be_q96_clock_charge` | conditional | ✅ pass | 834 | 0.02s |
-| research_a | `research.q161bf_q96_twisted_clock` | conditional | ✅ pass | 833 | 1.64s |
-| research_a | `research.q161bh_q96_seam_nonselection` | conditional | ✅ pass | 831 | 0.73s |
-| research_a | `research.q161bi_native_face_flux_seam` | independent | ✅ pass | 829 | 4.11s |
-| research_a | `research.q161bj_native_face_intensity_mean` | independent | ✅ pass | 828 | 7.26s |
-| research_a | `research.q161bl_native_dual_face_distance` | independent | ✅ pass | 827 | 12.56s |
-| research_a | `research.q161bm_native_edge_covariance` | independent | ✅ pass | 826 | 13.37s |
-| research_a | `research.q161bn_native_edge_kernel` | independent | ✅ pass | 825 | 33.52s |
-| research_a | `research.q161bo_native_dual_integral_hodge` | independent | ✅ pass | 824 | 0.71s |
-| research_a | `research.q161bp_native_antipodal_hodge` | independent | ✅ pass | 822 | 0.92s |
-| research_a | `research.q161bq_native_edge_parity` | independent | ✅ pass | 821 | 0.96s |
-| research | `research.q161br_native_edge_clock_reversal` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161bs_native_clock_holonomy` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161bu_native_charge_clock_separation` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161bv_native_history_clock_charge` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161bw_native_sigma_spectrum` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161bx_native_charged_intertwiner` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161by_native_190_clock_determinant` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161bz_native_190_kernel` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161ca_native_harmonic_source_kernel` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cb_native_source_gram` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cc_native_source_schur` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cd_native_five_solid_leverage` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161ce_native_source_deletion` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cf_native_source_subset_ranks` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161ci_native_cube_octa_dual` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cj_native_source_charge_commutant` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161ck_native_antipodal_defect` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cm_native_q96_chiral_ward` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cn_native_q96_majorana` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161co_native_q96_symmetric` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cp_q96_hypercharge_anomaly` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cq_native_vertex_leverage_classes` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cr_q125_symbolic_charge` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cs_q125_q96_hopf_curvature` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161ct_native_five_solid_cubic` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cu_five_platonic_hopf_fluid` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cv_source_axis_urt_flow` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cx_native_ground_frame` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cw_five_solid_kinetic_exact` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161cy_native_five_solid_response` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162a_original_chaos_to_five` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162b_native_platonic_golden_sphere` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162c_native_golden_quantum_transfer` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162d_native_h64_charge_four` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162e_five_solid_dynamic_three_classes` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162f_hidden_cubic_120_identity` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162g_original_ground_state_h64_density` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162h_native_frustration_entropy_selection` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162i_native_tetra_cubic_inversion` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161db_native_face_jacobian` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q162j_established_physics_baseline` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161dc_q96_clock_spectrum` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161dd_q96_clock_green_trace` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161de_q96_antipodal_green` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161df_q96_clock_kirchhoff` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161dg_q96_clock_pseudodeterminant` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161dj_q96_clock_fourth_moment` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161do_native_face_jacobian_norm` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.prime_urt_magnetic_gap` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.prime_urt_vacuum_bridge` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.prime_urt_group_completion` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.prime_urt_zpe_gravity_bridge` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_entropy_frustration_test` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.prime_urt_pair_information` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_95percent_reaudit` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_mismatch_reaudit` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_gaussian_joint_vacuum` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_gaussian_joint_independent` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_lattice_area_law` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_exact_flux_moment` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_bulk_strict_sign_exact` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_bulk_lanczos_independent` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_interface_common_vacuum` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_metric_pressure` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_carrier_creation_thermodynamics` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_complete_3d_cube_and_shell` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_creation_fluid_symbolic` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_three_layer_refinement` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_covariant_constraint_action` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_quantum_seam_dynamics` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_quantum_battery_converter` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_primitive_bogoliubov_gain` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_local_conjugate_pump` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_autonomous_local_rotor` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_autonomous_rotor_gaussian_flow` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_95percent_same_state_audit` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_horizon_redshift_ledger` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_horizon_redshift_boost` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_horizon_redshift_strip` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_horizon_central_thermal` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_boost_stationarity` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_exact_modular_operator` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_horizon_orientation` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_force_vacuum_accounting` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_combined_vacuum_one_loop_benchmark` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_whole_cosmological_entropy` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_whole_trace_dynamics` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_collective_metric_trace` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_collective_scalar_virial` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161_hidden_complex_chiral_bridge` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_audit_rectangular_cocycle` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_dynamical_action` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_metric_kernel` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_bulk_work_3d` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_diagonal_shear` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_shape_relaxation` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_native_scale_phase` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_local_gravity_response` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_physical_discriminant` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_minimal_clock_horizon` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_motion_entropy_feedback` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161dq_native_q96_charge_embedding` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_integrated_physical_theory` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_same_state_energy_entropy` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_autonomous_join_energy_modular` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_physical_root_causes` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161ds_native_plaquette_classes` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161dt_native_berry_orientation` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_native_local_quantum_seam` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.urt_zpe_thermal_energy_transfer` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161eg_native_plaquette_volume` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161ei_normalized_native_pauli` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161ek_native_holonomy` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q161el_inversion_q96` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.full_five_projective_hopf_join` | conditional | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.native_k4_gravity_spin2_horizon_obstruction` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.native_hidden_source_13cell_stress_obstruction` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.native_weak_charge_background_obstruction` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.gauge_reduced_hopf_circulation_face_harmonic` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.face_harmonic_invariant_flow_obstruction` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.native_coexact_curl_stiffness` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.native_coupled_curl_vertex_bifurcation` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.native_mixed_vortex_kms_entropy` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.native_h64_relaxation_lyapunov` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.native_h64_clock_markov_obstruction` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.hidden_transfer_channel_audit` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q165_heatbath_hidden_pushforward` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q166_hidden_second_law` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q167_level_resolved_second_law` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q168_p8_second_law_beta3` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q169_p8_chi2_uniform_beta` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q170_chi2_route_obstruction` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q172_kl_law_phi_slabs` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q173_p8_neg_beta_chi2` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q174_p8_barrier_face` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q175_p8_beta_minus_09_strip` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q176_beta_shape` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q177_tilt_slab` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q178_tilt_slab_4d` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q179_strip_split` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.q179_strip_slab` | native | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.rh_full_source_scan_selftest` | synthetic | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.rh_compact_lattice_convergence_scalars` | independent | ⚠️ no_result — stage job produced no result | 0 |  |
-| research | `research.rh_b2_c2_saved_frontier_receipts` | regression | ⚠️ no_result — stage job produced no result | 0 |  |
+| integrity | `integrity.h64_snapshot_sha256` | regression | ✅ pass | 1046 | 0.05s |
+| integrity | `integrity.arf_forward_manifest` | regression | ✅ pass | 1046 | 0.0s |
+| integrity | `integrity.handover_claims` | independent | ✅ pass | 1046 | 0.27s |
+| tests | `tests.suite` | regression | ✅ pass | 1046 | 21.51s |
+| geometry | `geometry.all_platonic_hidden_algebra` | regression | ✅ pass | 1046 | 8.59s |
+| geometry | `geometry.hidden_isometry_24clock_Q6` | regression | ✅ pass | 1046 | 0.38s |
+| history | `history.a4_third_cumulant_rate` | regression | ✅ pass | 1046 | 6.25s |
+| history | `history.a5_symmetric_cubic_source` | regression | ✅ pass | 1046 | 6.0s |
+| history | `history.a5_chronology_dirichlet_gap` | conditional | ✅ pass | 1046 | 0.52s |
+| history | `history.source_schur_ward_contacts` | regression | ✅ pass | 1046 | 0.41s |
+| history | `history.native_q6_fourth_cumulants` | native | ✅ pass | 1043 | 14.85s |
+| history | `history.native_24clock_fourier` | conditional | ✅ pass | 1046 | 0.78s |
+| native | `native.wilson_source` | native | ✅ pass | 1046 | 1.47s |
+| native | `native.output_gate` | native | ✅ pass | 1046 | 0.09s |
+| conditional | `conditional.source_moment_recurrence` | conditional | ✅ pass | 1046 | 0.4s |
+| conditional | `conditional.observable_nonuniqueness` | conditional | ✅ pass | 1046 | 0.25s |
+| conditional | `conditional.charged_ward_2x2` | synthetic | ✅ pass | 1046 | 0.62s |
+| conditional | `conditional.ward_13_51_random_blocks` | synthetic | ✅ pass | 1046 | 0.14s |
+| research_a | `research.sandbox_bound_scripts` | independent | ✅ pass | 869 | 0.22s |
+| research_b | `research.missing_intermediates` | independent | ✅ pass | 869 | 0.53s |
+| research_c | `research.q6_repair_structural_regression` | regression | ✅ pass | 869 | 0.03s |
+| research_d | `research.independent_native_five_k2` | independent | ✅ pass | 869 | 1.1s |
+| research_a | `research.unsigned_axis_order_k2` | independent | ✅ pass | 869 | 55.47s |
+| research_b | `research.signed_a5_covariance` | independent | ✅ pass | 869 | 5.8s |
+| research_c | `research.signed_dictionary_classes` | native | ✅ pass | 869 | 7.66s |
+| research_d | `research.native_signed_dictionary_k3` | native | ✅ pass | 869 | 17.34s |
+| research_a | `research.induced_photon_logdet_kernel` | native | ✅ pass | 869 | 1.88s |
+| research_b | `research.induced_photon_vacuum_selection` | native | ✅ pass | 869 | 5.3s |
+| research_c | `research.native_signed_dictionary_k23` | native | ✅ pass | 869 | 31.21s |
+| research_d | `research.icosahedral_induced_photon` | independent | ✅ pass | 869 | 0.25s |
+| research_a | `research.hodge_dirac_flux_vacuum` | independent | ✅ pass | 869 | 0.9s |
+| research_b | `research.hodge_dirac_photon_kernel` | independent | ✅ pass | 869 | 0.66s |
+| research_c | `research.hodge_dirac_19_mode_photon` | independent | ✅ pass | 869 | 0.59s |
+| research_d | `research.incidence_photon_a5_sectors` | independent | ✅ pass | 869 | 3.39s |
+| research_a | `research.platonic_hidden_sector_link` | independent | ✅ pass | 869 | 0.24s |
+| research_b | `research.q15_native_namespace_repair` | native | ✅ pass | 869 | 35.97s |
+| research_c | `research.chaos_invariant_refinement_audit` | independent | ✅ pass | 869 | 3.49s |
+| research_d | `research.hidden_parity_delta_selection` | native | ✅ pass | 869 | 0.69s |
+| research_a | `research.q4_native_matter_map` | native | ✅ pass | 869 | 1.62s |
+| research_heavy | `research.registry_induced_vacuum` | conditional | ✅ pass | 1023 | 1.91s |
+| research_b | `research.registry_maxwell_test` | conditional | ✅ pass | 869 | 5.68s |
+| research_c | `research.native_signed_dictionary_k4` | native | ✅ pass | 869 | 19.85s |
+| research_d | `research.q23_photon_gauge_typing` | native | ✅ pass | 869 | 0.67s |
+| research_a | `research.q3_twirled_chronology_classes` | native | ✅ pass | 869 | 61.94s |
+| research_b | `research.q7_review_q6_cumulants` | independent | ✅ pass | 869 | 2.83s |
+| research_c | `research.candidate1_induced_em_icosahedron` | conditional | ✅ pass | 869 | 0.19s |
+| research_d | `research.q25_4d_a5_photon` | native | ✅ pass | 869 | 0.63s |
+| research_a | `research.candidate1_4d_holonomy_instability` | conditional | ✅ pass | 869 | 0.1s |
+| research_b | `research.q22_tetrahedron_exact_kernel` | native | ✅ pass | 869 | 0.03s |
+| research_heavy | `research.q24_history_symmetries` | native | ✅ pass | 1017 | 88.75s |
+| research_c | `research.q27_twirled_orientation` | native | ✅ pass | 869 | 1.6s |
+| research_d | `research.q28_twirled_third_trace` | native | ✅ pass | 869 | 2.35s |
+| research_a | `research.q29_twirled_fourth_trace` | native | ✅ pass | 869 | 3.99s |
+| research_heavy | `research.q30_twirled_all_order_spectrum` | native | ✅ pass | 1012 | 95.27s |
+| research_heavy | `research.q31_rational_similarity` | native | ✅ pass | 1011 | 193.94s |
+| research_b | `research.q33_singular_spectrum` | native | ✅ pass | 869 | 38.5s |
+| research_c | `research.q34_seventh_mixed_words` | native | ✅ pass | 869 | 6.17s |
+| research_heavy | `research.q36_rational_star_intertwiners` | native | ✅ pass | 1005 | 116.69s |
+| research_d | `research.q35_eighth_mixed_words` | native | ✅ pass | 869 | 18.66s |
+| research_a | `research.q32_mixed_trace_meaning` | native | ✅ pass | 869 | 53.8s |
+| research_b | `research.q37_primitive_q2_trace` | native | ✅ pass | 869 | 0.34s |
+| research_c | `research.q38_primitive_q2_allpairs` | native | ✅ pass | 869 | 2.88s |
+| research_d | `research.q39_eight_image_q2` | native | ✅ pass | 869 | 5.99s |
+| research_a | `research.q40_cross_orbit_q2` | independent | ✅ pass | 869 | 1.5s |
+| research_b | `research.q40_review_operator_equality` | independent | ✅ pass | 869 | 3.07s |
+| research_c | `research.q42_middle_flip_orbitals` | native | ✅ pass | 869 | 1.76s |
+| research_d | `research.q43_native_character_criterion` | native | ✅ pass | 869 | 2.52s |
+| research_a | `research.q44_middle_flip_symmetry` | native | ✅ pass | 869 | 2.04s |
+| research_b | `research.q45_zero_coset_orders` | native | ✅ pass | 869 | 8.85s |
+| research_c | `research.q46_rotation_mechanism` | native | ✅ pass | 869 | 2.62s |
+| research_d | `research.q52_native_source_unitary` | native | ✅ pass | 869 | 0.57s |
+| research_a | `research.q53_native_onshell_ward_clock` | native | ✅ pass | 869 | 0.66s |
+| research_b | `research.q56_full_stationary_current` | native | ✅ pass | 869 | 0.66s |
+| research_c | `research.q58_native_coupling_curvature` | native | ✅ pass | 869 | 0.54s |
+| research_d | `research.q57_native_clock_geometry` | native | ✅ pass | 869 | 0.61s |
+| research_a | `research.q59_time_generator` | native | ✅ pass | 869 | 0.84s |
+| research_b | `research.q61_inverse_limit_lifts` | native | ✅ pass | 869 | 17.42s |
+| research_c | `research.q62_lift_carrier` | native | ✅ pass | 869 | 55.77s |
+| research_d | `research.q64_conditioned_selection` | conditional | ✅ pass | 869 | 19.03s |
+| research_a | `research.q65_horizon_selection` | conditional | ✅ pass | 869 | 24.12s |
+| research_b | `research.q72_time_reversal_bridge` | conditional | ✅ pass | 869 | 30.64s |
+| research_c | `research.q73_joint_clock_bridge` | conditional | ✅ pass | 869 | 17.13s |
+| research_d | `research.q77_exact_clock_split` | conditional | ✅ pass | 869 | 68.73s |
+| research_a | `research.q82_oriented_source_weights` | conditional | ✅ pass | 869 | 31.51s |
+| research_b | `research.q85_chronology_coefficient` | conditional | ✅ pass | 869 | 31.6s |
+| research_c | `research.q55_hopf_wilson_ward` | native | ✅ pass | 869 | 0.73s |
+| research_d | `research.q60_hopf_h64_frame` | native | ✅ pass | 869 | 1.27s |
+| research | `research.full_five_circulation_feedback` | conditional | ✅ pass | 1 | 0.89s |
+| research_a | `research.native_clock_rate_flux_quadrature` | conditional | ✅ pass | 869 | 8.55s |
+| research_b | `research.q49_fixed_source_gauge_obstruction` | conditional | ✅ pass | 869 | 2.8s |
+| research_c | `research.q49_haar_diagonal_transport` | conditional | ✅ pass | 869 | 1.03s |
+| research_d | `research.q49_native_ward_history_map` | native | ✅ pass | 869 | 3.05s |
+| research_a | `research.q50_uniform_history_gauge` | native | ✅ pass | 869 | 0.9s |
+| research_b | `research.q53_v61_internal_symmetry` | native | ✅ pass | 869 | 6.98s |
+| research_c | `research.hopf_charged_carrier` | conditional | ✅ pass | 869 | 0.7s |
+| research_d | `research.q69_native_lift_clock_spectrum` | native | ✅ pass | 869 | 0.01s |
+| research_a | `research.q70_native_clock_fixed_space` | native | ✅ pass | 869 | 0.69s |
+| research_b | `research.q68_native_bridge_polytope` | native | ✅ pass | 869 | 0.49s |
+| research_c | `research.q64_a2d_reversible_normalizer` | conditional | ✅ pass | 869 | 0.32s |
+| research_d | `research.q64_a2c_native_lift_partition` | conditional | ✅ pass | 869 | 0.33s |
+| research_a | `research.q71_q2_clock_mixing` | native | ✅ pass | 869 | 2.0s |
+| research_b | `research.q64_a2b_native_path_likelihood` | native | ✅ pass | 869 | 0.02s |
+| research_c | `research.q64_a2_native_conditioning` | conditional | ✅ pass | 869 | 0.02s |
+| research_d | `research.q60_native_coordinate_selection` | native | ✅ pass | 869 | 24.0s |
+| research_a | `research.q60_charge_tensor_ward` | conditional | ✅ pass | 869 | 0.34s |
+| research_b | `research.cross_archive_photon_join` | conditional | ✅ pass | 869 | 0.45s |
+| research_c | `research.q71_native_q3_clock` | native | ✅ pass | 869 | 0.89s |
+| research_d | `research.q75_native_q3_sigma_commutator` | native | ✅ pass | 869 | 0.77s |
+| research_a | `research.q76_native_hidden_commutator_overlap` | native | ✅ pass | 869 | 1.3s |
+| research_b | `research.q78_eight_dictionary_hidden` | native | ✅ pass | 869 | 3.45s |
+| research_c | `research.q79_native_nonlinear_pair_source` | native | ✅ pass | 869 | 0.88s |
+| research_d | `research.q80_native_hidden_source_selection` | native | ✅ pass | 869 | 4.13s |
+| research_a | `research.q81_native_all_five_source_radical` | native | ✅ pass | 869 | 13.4s |
+| research_b | `research.q83_native_hidden_clock_quotient` | native | ✅ pass | 869 | 1.09s |
+| research_c | `research.q89_exact_source_all_dictionaries` | native | ✅ pass | 869 | 15.59s |
+| research_d | `research.q90_exact_native_fourier` | native | ✅ pass | 869 | 25.54s |
+| engine | `research.q88_q89_engine_recovery` | independent | ✅ pass | 948 | 5.41s |
+| engine | `research.q90_source_clock_energies` | independent | ✅ pass | 948 | 3.55s |
+| engine | `research.q86_parity_history_energy` | native | ✅ pass | 943 | 38.48s |
+| research_a | `research.q91_bridge_loss_sequence` | native | ✅ pass | 869 | 38.24s |
+| research_b | `research.q92_clock_overlap_reading` | conditional | ✅ pass | 869 | 34.05s |
+| engine | `engine.evidence_ledger` | regression | ✅ pass | 948 | 0.09s |
+| engine | `engine.benchmark` | regression | ✅ pass | 948 | 131.83s |
+| research_c | `research.q87_coefficient_elimination` | conditional | ✅ pass | 869 | 0.39s |
+| research_d | `research.q87b_native_bridge_parity_rayleigh` | conditional | ✅ pass | 869 | 0.52s |
+| research_a | `research.q87c_native_bridge_singular_spectrum` | conditional | ✅ pass | 869 | 1.53s |
+| research_b | `research.q87d_native_parity_commutator` | conditional | ✅ pass | 869 | 0.5s |
+| research_c | `research.q87e_native_parity_energy` | conditional | ✅ pass | 869 | 1.31s |
+| research_d | `research.q87f_native_bridge_trace` | conditional | ✅ pass | 869 | 0.51s |
+| research_a | `research.q87g_native_second_moment` | conditional | ✅ pass | 869 | 0.92s |
+| research_b | `research.q93_primitive_clock_trace` | native | ✅ pass | 869 | 0.04s |
+| research_c | `research.q94_native_hidden_clock` | native | ✅ pass | 869 | 2.36s |
+| research_d | `research.q95_source_carrier_exact` | native | ✅ pass | 869 | 9.19s |
+| research_a | `research.q95_full_five_numeric` | native | ✅ pass | 869 | 0.09s |
+| research_b | `research.q96_original_action_mismatch` | native | ✅ pass | 869 | 0.09s |
+| research_c | `research.q96_original_source_chebyshev` | independent | ✅ pass | 869 | 0.05s |
+| research_d | `research.q97_face_locality_exact` | native | ✅ pass | 869 | 1.0s |
+| research_a | `research.q97_five_solid_locality` | native | ✅ pass | 869 | 0.29s |
+| research_b | `research.q98_recovered_asymmetry` | conditional | ✅ pass | 869 | 9.73s |
+| research_c | `research.q99_native_parity_rigidity` | native | ✅ pass | 869 | 1.98s |
+| research_d | `research.q101_moving_arf` | conditional | ✅ pass | 869 | 30.36s |
+| research_a | `research.q101_magnetic_factor` | conditional | ✅ pass | 869 | 38.49s |
+| research_b | `research.q102_born_current` | conditional | ✅ pass | 869 | 37.95s |
+| research_c | `research.q103_alltime_spectral_counting` | conditional | ✅ pass | 869 | 32.39s |
+| research_d | `research.q105_broken_charged_wilson` | conditional | ✅ pass | 869 | 41.84s |
+| research_a | `research.q106_exact_charged_berry` | native | ✅ pass | 869 | 4.53s |
+| research_b | `research.q106_joined_native_wilson` | conditional | ✅ pass | 869 | 41.74s |
+| research_c | `research.q107_chern_berry_wilson` | conditional | ✅ pass | 869 | 36.28s |
+| research_d | `research.q108_native_born_fisher` | conditional | ✅ pass | 869 | 35.54s |
+| research_a | `research.q109_full_joined_gauge` | conditional | ✅ pass | 869 | 45.57s |
+| research_heavy | `research.q109_2d_descent` | conditional | ✅ pass | 920 | 46.97s |
+| research_b | `research.q111_charge_bundle_period` | conditional | ✅ pass | 869 | 46.57s |
+| research_heavy | `research.q112_clock_g5_leak` | conditional | ✅ pass | 920 | 71.26s |
+| research_c | `research.q113_native_mixed_spectral_variance` | conditional | ✅ pass | 869 | 57.66s |
+| research_d | `research.q114_hidden_distance` | native | ✅ pass | 869 | 0.49s |
+| research_a | `research.q115_native_a5_four_pole_source` | conditional | ✅ pass | 869 | 70.53s |
+| research_b | `research.q116_local_wedge_golden_bridge` | independent | ✅ pass | 869 | 2.78s |
+| research_c | `research.q118_native_complement_spectrum` | native | ✅ pass | 869 | 1.14s |
+| research_heavy | `research.q117a_mixed_hidden_current` | conditional | ✅ pass | 909 | 73.68s |
+| research_d | `research.q119_native_contact_scale` | native | ✅ pass | 869 | 0.8s |
+| research_a | `research.q120_moving_reversal_barrier` | independent | ✅ pass | 869 | 0.97s |
+| research_heavy | `research.q122_moving_charged_branch_current` | conditional | ✅ pass | 911 | 37.55s |
+| research_b | `research.q123_golden_saddle_capacity` | conditional | ✅ pass | 869 | 0.66s |
+| research_c | `research.q124_native_charged_barrier` | conditional | ✅ pass | 869 | 0.59s |
+| research_d | `research.q126_kinetic_clock_no_go` | independent | ✅ pass | 869 | 0.41s |
+| research_a | `research.q118b_quartet_multiplicity` | native | ✅ pass | 869 | 71.93s |
+| research_b | `research.q104_clock_transport` | native | ✅ pass | 869 | 52.6s |
+| research_c | `research.q127_unitary_connection` | native | ✅ pass | 869 | 3.92s |
+| research_heavy | `research.q125_native_hidden_charged` | conditional | ✅ pass | 904 | 39.03s |
+| research_d | `research.q144_shell_equitable_recovery` | independent | ✅ pass | 869 | 0.07s |
+| research_a | `research.q139_q146_context_recovery` | independent | ✅ pass | 869 | 0.37s |
+| research_b | `research.q147_weighted_link_recovery` | conditional | ✅ pass | 869 | 0.34s |
+| research_c | `research.q149_original_528_flux` | native | ✅ pass | 869 | 0.25s |
+| research_d | `research.q160_native_gap_robustness` | conditional | ✅ pass | 869 | 0.02s |
+| research_a | `research.q161_native_gram_spectrum` | conditional | ✅ pass | 869 | 2.45s |
+| research_b | `research.q161e_native_hidden_rank` | native | ✅ pass | 869 | 0.74s |
+| research_c | `research.q161f_clock_hidden_rank` | conditional | ✅ pass | 869 | 0.69s |
+| research_d | `research.q161h_hidden_shift` | native | ✅ pass | 869 | 0.79s |
+| research_a | `research.q161i_hidden_second_order` | native | ✅ pass | 869 | 0.93s |
+| research_b | `research.q161j_two_vertex_hidden` | native | ✅ pass | 869 | 2.85s |
+| research_c | `research.q161k_native_stacked_sources` | native | ✅ pass | 869 | 1.53s |
+| research_d | `research.q161l_axis_orbit` | conditional | ✅ pass | 869 | 26.23s |
+| research_a | `research.q161n_parity_source` | conditional | ✅ pass | 869 | 0.23s |
+| research_b | `research.q161p_full_kernel_upstream` | conditional | ✅ pass | 869 | 1.21s |
+| research_c | `research.q161r_parity_source_selection` | native | ✅ pass | 869 | 0.24s |
+| research_d | `research.q161t_native_face_source` | conditional | ✅ pass | 869 | 2.33s |
+| research_a | `research.q161u_native_face_gram` | conditional | ✅ pass | 869 | 2.49s |
+| research_b | `research.q161v_six_axis_face` | conditional | ✅ pass | 869 | 8.51s |
+| research_c | `research.q161w_axis_subsets` | conditional | ✅ pass | 869 | 20.04s |
+| research_d | `research.q161x_axis_geometry` | conditional | ✅ pass | 868 | 11.21s |
+| research_a | `research.q161y_axis_orbit` | native | ✅ pass | 867 | 1.52s |
+| research_a | `research.q161z_uniform_face_source` | conditional | ✅ pass | 865 | 2.23s |
+| research_b | `research.q161aa_face_readout_gram` | conditional | ✅ pass | 864 | 2.28s |
+| research_c | `research.q161ac_face_source_channel` | conditional | ✅ pass | 863 | 2.14s |
+| research_d | `research.q161ae_face_dual_spectrum` | conditional | ✅ pass | 862 | 18.72s |
+| research_a | `research.q161af_native_face_projector` | conditional | ✅ pass | 861 | 20.5s |
+| research_b | `research.q161al_edge_hidden_hodge` | native | ✅ pass | 859 | 1.22s |
+| research_c | `research.q161am_joint_face_edge` | conditional | ✅ pass | 857 | 1.22s |
+| research_a | `research.urt_fibonacci_closure_recovered` | independent | ✅ pass | 856 | 1.8s |
+| research_b | `research.frustration_capacity_recovered` | conditional | ✅ pass | 856 | 0.93s |
+| research_c | `research.frustration_baryon_ward_recovered` | conditional | ✅ pass | 856 | 0.58s |
+| research_d | `research.urt_parity_history_recovered` | conditional | ✅ pass | 856 | 0.71s |
+| research_a | `research.frustration_collective_ness_recovered` | conditional | ✅ pass | 856 | 0.86s |
+| research_a | `research.q161_part21_native_grading_audit` | independent | ✅ pass | 855 | 0.33s |
+| research_a | `research.q161_step23_completion_audit` | independent | ✅ pass | 854 | 0.25s |
+| research_a | `research.q161_native_graded48` | native | ✅ pass | 852 | 42.18s |
+| research_b | `research.q161_graded_nonzero_flux_native` | native | ✅ pass | 849 | 43.19s |
+| research_a | `research.q161_flux_exact_stationarity` | independent | ✅ pass | 849 | 12.71s |
+| research_a | `research.q161as_native_edge_energy` | independent | ✅ pass | 848 | 2.42s |
+| research_b | `research.q161_ns4_curved_native` | native | ✅ pass | 847 | 70.24s |
+| research_b | `research.q161_graded_four_one_form_photon` | native | ✅ pass | 847 | 40.76s |
+| research_a | `research.q161_thermodynamic_photon_native` | native | ✅ pass | 846 | 97.77s |
+| research_c | `research.q161_source_selected_generation` | independent | ✅ pass | 845 | 2.69s |
+| research_c | `research.q161_direct_face_vertex_generation` | conditional | ✅ pass | 844 | 10.01s |
+| research_c | `research.q161_q96_hopf_three_generation_vertex` | native | ✅ pass | 844 | 32.84s |
+| research_c | `research.q161_full_ew_hopf_yukawa_covariance` | native | ✅ pass | 844 | 33.18s |
+| research_b | `research.q161_exact_hidden4_yukawa_isometry` | independent | ✅ pass | 843 | 2.81s |
+| research_a | `research.q161ax_face_orbit_covariance` | independent | ✅ pass | 842 | 4.33s |
+| research_a | `research.q161ay_native_face_covariance` | independent | ✅ pass | 841 | 11.54s |
+| research_a | `research.q161az_dual_face_covariance` | independent | ✅ pass | 840 | 3.98s |
+| research_a | `research.q161ba_dual_face_spectral_weights` | independent | ✅ pass | 838 | 0.67s |
+| research_a | `research.q161bb_native_covariance_purity` | independent | ✅ pass | 837 | 0.82s |
+| research_a | `research.q161bc_native_clock_covariance` | independent | ✅ pass | 836 | 0.81s |
+| research_a | `research.q161be_q96_clock_charge` | conditional | ✅ pass | 835 | 0.02s |
+| research_a | `research.q161bf_q96_twisted_clock` | conditional | ✅ pass | 834 | 1.64s |
+| research_a | `research.q161bh_q96_seam_nonselection` | conditional | ✅ pass | 832 | 0.72s |
+| research_a | `research.q161bi_native_face_flux_seam` | independent | ✅ pass | 830 | 4.08s |
+| research_a | `research.q161bj_native_face_intensity_mean` | independent | ✅ pass | 829 | 7.25s |
+| research_a | `research.q161bl_native_dual_face_distance` | independent | ✅ pass | 828 | 12.57s |
+| research_a | `research.q161bm_native_edge_covariance` | independent | ✅ pass | 827 | 13.38s |
+| research_a | `research.q161bn_native_edge_kernel` | independent | ✅ pass | 826 | 33.07s |
+| research_a | `research.q161bo_native_dual_integral_hodge` | independent | ✅ pass | 825 | 0.71s |
+| research_a | `research.q161bp_native_antipodal_hodge` | independent | ✅ pass | 823 | 0.93s |
+| research_a | `research.q161bq_native_edge_parity` | independent | ✅ pass | 822 | 0.96s |
+| research | `research.q161br_native_edge_clock_reversal` | independent | ✅ pass | 1 | 0.7s |
+| research | `research.q161bs_native_clock_holonomy` | independent | ✅ pass | 1 | 0.95s |
+| research | `research.q161bu_native_charge_clock_separation` | conditional | ✅ pass | 1 | 0.43s |
+| research | `research.q161bv_native_history_clock_charge` | conditional | ✅ pass | 1 | 0.36s |
+| research | `research.q161bw_native_sigma_spectrum` | independent | ✅ pass | 1 | 0.28s |
+| research | `research.q161bx_native_charged_intertwiner` | independent | ✅ pass | 1 | 0.4s |
+| research | `research.q161by_native_190_clock_determinant` | independent | ✅ pass | 1 | 0.49s |
+| research | `research.q161bz_native_190_kernel` | independent | ✅ pass | 1 | 0.59s |
+| research | `research.q161ca_native_harmonic_source_kernel` | native | ✅ pass | 1 | 4.41s |
+| research | `research.q161cb_native_source_gram` | native | ✅ pass | 1 | 3.4s |
+| research | `research.q161cc_native_source_schur` | native | ✅ pass | 1 | 12.95s |
+| research | `research.q161cd_native_five_solid_leverage` | native | ✅ pass | 1 | 4.84s |
+| research | `research.q161ce_native_source_deletion` | native | ✅ pass | 1 | 13.38s |
+| research | `research.q161cf_native_source_subset_ranks` | native | ✅ pass | 1 | 27.11s |
+| research | `research.q161ci_native_cube_octa_dual` | native | ✅ pass | 1 | 0.29s |
+| research | `research.q161cj_native_source_charge_commutant` | native | ✅ pass | 1 | 6.54s |
+| research | `research.q161ck_native_antipodal_defect` | native | ✅ pass | 1 | 6.53s |
+| research | `research.q161cm_native_q96_chiral_ward` | native | ✅ pass | 1 | 0.02s |
+| research | `research.q161cn_native_q96_majorana` | native | ✅ pass | 1 | 0.02s |
+| research | `research.q161co_native_q96_symmetric` | native | ✅ pass | 1 | 0.03s |
+| research | `research.q161cp_q96_hypercharge_anomaly` | native | ✅ pass | 1 | 0.02s |
+| research | `research.q161cq_native_vertex_leverage_classes` | native | ✅ pass | 1 | 2.29s |
+| research | `research.q161cr_q125_symbolic_charge` | native | ✅ pass | 1 | 0.3s |
+| research | `research.q161cs_q125_q96_hopf_curvature` | native | ✅ pass | 1 | 0.75s |
+| research | `research.q161ct_native_five_solid_cubic` | native | ✅ pass | 1 | 0.57s |
+| research | `research.q161cu_five_platonic_hopf_fluid` | native | ✅ pass | 1 | 1.15s |
+| research | `research.q161cv_source_axis_urt_flow` | native | ✅ pass | 1 | 0.43s |
+| research | `research.q161cx_native_ground_frame` | native | ✅ pass | 1 | 0.69s |
+| research | `research.q161cw_five_solid_kinetic_exact` | native | ✅ pass | 1 | 0.53s |
+| research | `research.q161cy_native_five_solid_response` | native | ✅ pass | 1 | 0.68s |
+| research | `research.q162a_original_chaos_to_five` | native | ✅ pass | 1 | 2.74s |
+| research | `research.q162b_native_platonic_golden_sphere` | native | ✅ pass | 1 | 0.33s |
+| research | `research.q162c_native_golden_quantum_transfer` | native | ✅ pass | 1 | 0.29s |
+| research | `research.q162d_native_h64_charge_four` | native | ✅ pass | 1 | 2.27s |
+| research | `research.q162e_five_solid_dynamic_three_classes` | native | ✅ pass | 1 | 2.4s |
+| research | `research.q162f_hidden_cubic_120_identity` | native | ✅ pass | 1 | 2.29s |
+| research | `research.q162g_original_ground_state_h64_density` | native | ✅ pass | 1 | 2.19s |
+| research | `research.q162h_native_frustration_entropy_selection` | native | ✅ pass | 1 | 2.45s |
+| research | `research.q162i_native_tetra_cubic_inversion` | native | ✅ pass | 1 | 2.46s |
+| research | `research.q161db_native_face_jacobian` | native | ✅ pass | 1 | 5.85s |
+| research | `research.q162j_established_physics_baseline` | native | ✅ pass | 1 | 0.71s |
+| research | `research.q161dc_q96_clock_spectrum` | native | ✅ pass | 1 | 0.42s |
+| research | `research.q161dd_q96_clock_green_trace` | native | ✅ pass | 1 | 0.38s |
+| research | `research.q161de_q96_antipodal_green` | native | ✅ pass | 1 | 0.02s |
+| research | `research.q161df_q96_clock_kirchhoff` | conditional | ✅ pass | 1 | 0.02s |
+| research | `research.q161dg_q96_clock_pseudodeterminant` | conditional | ✅ pass | 1 | 0.02s |
+| research | `research.q161dj_q96_clock_fourth_moment` | conditional | ✅ pass | 1 | 0.02s |
+| research | `research.q161do_native_face_jacobian_norm` | native | ✅ pass | 1 | 8.74s |
+| research | `research.prime_urt_magnetic_gap` | conditional | ✅ pass | 1 | 1.17s |
+| research | `research.prime_urt_vacuum_bridge` | conditional | ✅ pass | 1 | 0.65s |
+| research | `research.prime_urt_group_completion` | conditional | ✅ pass | 1 | 0.04s |
+| research | `research.prime_urt_zpe_gravity_bridge` | conditional | ✅ pass | 1 | 0.51s |
+| research | `research.urt_entropy_frustration_test` | conditional | ✅ pass | 1 | 0.04s |
+| research | `research.prime_urt_pair_information` | conditional | ✅ pass | 1 | 0.4s |
+| research | `research.urt_zpe_95percent_reaudit` | conditional | ✅ pass | 1 | 0.38s |
+| research | `research.urt_zpe_mismatch_reaudit` | conditional | ✅ pass | 1 | 0.38s |
+| research | `research.urt_zpe_gaussian_joint_vacuum` | conditional | ✅ pass | 1 | 0.08s |
+| research | `research.urt_zpe_gaussian_joint_independent` | independent | ✅ pass | 1 | 0.23s |
+| research | `research.urt_zpe_lattice_area_law` | conditional | ✅ pass | 1 | 0.27s |
+| research | `research.urt_zpe_exact_flux_moment` | independent | ✅ pass | 1 | 0.28s |
+| research | `research.urt_zpe_bulk_strict_sign_exact` | conditional | ✅ pass | 1 | 0.95s |
+| research | `research.urt_zpe_bulk_lanczos_independent` | independent | ✅ pass | 1 | 0.24s |
+| research | `research.urt_zpe_interface_common_vacuum` | conditional | ✅ pass | 1 | 0.37s |
+| research | `research.urt_zpe_metric_pressure` | conditional | ✅ pass | 1 | 0.32s |
+| research | `research.urt_zpe_carrier_creation_thermodynamics` | conditional | ✅ pass | 1 | 0.63s |
+| research | `research.urt_zpe_complete_3d_cube_and_shell` | conditional | ✅ pass | 1 | 0.56s |
+| research | `research.urt_zpe_creation_fluid_symbolic` | independent | ✅ pass | 1 | 0.4s |
+| research | `research.urt_zpe_three_layer_refinement` | conditional | ✅ pass | 1 | 0.13s |
+| research | `research.urt_zpe_covariant_constraint_action` | conditional | ✅ pass | 1 | 0.43s |
+| research | `research.urt_zpe_quantum_seam_dynamics` | conditional | ✅ pass | 1 | 0.27s |
+| research | `research.urt_zpe_quantum_battery_converter` | conditional | ✅ pass | 1 | 0.57s |
+| research | `research.urt_primitive_bogoliubov_gain` | conditional | ✅ pass | 1 | 0.56s |
+| research | `research.urt_local_conjugate_pump` | conditional | ✅ pass | 1 | 0.25s |
+| research | `research.urt_autonomous_local_rotor` | conditional | ✅ pass | 1 | 0.58s |
+| research | `research.urt_autonomous_rotor_gaussian_flow` | conditional | ✅ pass | 1 | 0.49s |
+| research | `research.urt_zpe_95percent_same_state_audit` | independent | ✅ pass | 1 | 0.46s |
+| research | `research.urt_zpe_horizon_redshift_ledger` | conditional | ✅ pass | 1 | 3.26s |
+| research | `research.urt_zpe_horizon_redshift_boost` | conditional | ✅ pass | 1 | 10.67s |
+| research | `research.urt_zpe_horizon_redshift_strip` | independent | ✅ pass | 1 | 7.3s |
+| research | `research.urt_zpe_horizon_central_thermal` | conditional | ✅ pass | 1 | 2.12s |
+| research | `research.urt_zpe_boost_stationarity` | conditional | ✅ pass | 1 | 4.11s |
+| research | `research.urt_zpe_exact_modular_operator` | conditional | ✅ pass | 1 | 0.29s |
+| research | `research.urt_zpe_horizon_orientation` | conditional | ✅ pass | 1 | 0.77s |
+| research | `research.urt_zpe_force_vacuum_accounting` | conditional | ✅ pass | 1 | 0.34s |
+| research | `research.urt_combined_vacuum_one_loop_benchmark` | conditional | ✅ pass | 1 | 0.01s |
+| research | `research.urt_whole_cosmological_entropy` | conditional | ✅ pass | 1 | 0.35s |
+| research | `research.urt_whole_trace_dynamics` | conditional | ✅ pass | 1 | 0.39s |
+| research | `research.urt_collective_metric_trace` | conditional | ✅ pass | 1 | 0.79s |
+| research | `research.urt_collective_scalar_virial` | conditional | ✅ pass | 1 | 0.35s |
+| research | `research.q161_hidden_complex_chiral_bridge` | conditional | ✅ pass | 1 | 2.05s |
+| research | `research.urt_zpe_audit_rectangular_cocycle` | conditional | ✅ pass | 1 | 0.46s |
+| research | `research.urt_zpe_dynamical_action` | conditional | ✅ pass | 1 | 1.51s |
+| research | `research.urt_zpe_metric_kernel` | conditional | ✅ pass | 1 | 2.86s |
+| research | `research.urt_zpe_bulk_work_3d` | conditional | ✅ pass | 1 | 0.36s |
+| research | `research.urt_zpe_diagonal_shear` | conditional | ✅ pass | 1 | 1.47s |
+| research | `research.urt_zpe_shape_relaxation` | conditional | ✅ pass | 1 | 13.47s |
+| research | `research.urt_zpe_native_scale_phase` | conditional | ✅ pass | 1 | 2.42s |
+| research | `research.urt_zpe_local_gravity_response` | conditional | ✅ pass | 1 | 2.52s |
+| research | `research.urt_zpe_physical_discriminant` | conditional | ✅ pass | 1 | 0.39s |
+| research | `research.urt_minimal_clock_horizon` | conditional | ✅ pass | 1 | 0.01s |
+| research | `research.urt_motion_entropy_feedback` | conditional | ✅ pass | 1 | 0.02s |
+| research | `research.q161dq_native_q96_charge_embedding` | native | ✅ pass | 1 | 0.17s |
+| research | `research.urt_zpe_integrated_physical_theory` | conditional | ✅ pass | 1 | 0.08s |
+| research | `research.urt_same_state_energy_entropy` | conditional | ✅ pass | 1 | 0.55s |
+| research | `research.urt_autonomous_join_energy_modular` | conditional | ✅ pass | 1 | 0.66s |
+| research | `research.urt_zpe_physical_root_causes` | conditional | ✅ pass | 1 | 0.12s |
+| research | `research.q161ds_native_plaquette_classes` | native | ✅ pass | 1 | 0.05s |
+| research | `research.q161dt_native_berry_orientation` | native | ✅ pass | 1 | 0.05s |
+| research | `research.urt_zpe_native_local_quantum_seam` | conditional | ✅ pass | 1 | 0.16s |
+| research | `research.urt_zpe_thermal_energy_transfer` | conditional | ✅ pass | 1 | 0.39s |
+| research | `research.q161eg_native_plaquette_volume` | native | ✅ pass | 1 | 0.06s |
+| research | `research.q161ei_normalized_native_pauli` | native | ✅ pass | 1 | 0.09s |
+| research | `research.q161ek_native_holonomy` | native | ✅ pass | 1 | 3.6s |
+| research | `research.q161el_inversion_q96` | native | ✅ pass | 1 | 0.08s |
+| research | `research.full_five_projective_hopf_join` | conditional | ✅ pass | 1 | 0.45s |
+| research | `research.native_k4_gravity_spin2_horizon_obstruction` | native | ✅ pass | 1 | 0.73s |
+| research | `research.native_hidden_source_13cell_stress_obstruction` | native | ✅ pass | 1 | 0.74s |
+| research | `research.native_weak_charge_background_obstruction` | native | ✅ pass | 1 | 0.42s |
+| research | `research.gauge_reduced_hopf_circulation_face_harmonic` | native | ✅ pass | 1 | 0.44s |
+| research | `research.face_harmonic_invariant_flow_obstruction` | native | ✅ pass | 1 | 1.87s |
+| research | `research.native_coexact_curl_stiffness` | native | ✅ pass | 1 | 0.46s |
+| research | `research.native_coupled_curl_vertex_bifurcation` | native | ✅ pass | 1 | 3.62s |
+| research | `research.native_mixed_vortex_kms_entropy` | native | ✅ pass | 1 | 3.38s |
+| research | `research.native_h64_relaxation_lyapunov` | native | ✅ pass | 1 | 0.66s |
+| research | `research.native_h64_clock_markov_obstruction` | native | ✅ pass | 1 | 0.41s |
+| research | `research.hidden_transfer_channel_audit` | native | ✅ pass | 1 | 0.49s |
+| research | `research.q165_heatbath_hidden_pushforward` | native | ✅ pass | 1 | 4.96s |
+| research | `research.q166_hidden_second_law` | native | ✅ pass | 1 | 9.51s |
+| research | `research.q167_level_resolved_second_law` | native | ✅ pass | 1 | 10.33s |
+| research | `research.q168_p8_second_law_beta3` | native | ✅ pass | 1 | 108.04s |
+| research | `research.q169_p8_chi2_uniform_beta` | native | ✅ pass | 1 | 28.11s |
+| research | `research.q170_chi2_route_obstruction` | native | ✅ pass | 1 | 106.59s |
+| research | `research.q172_kl_law_phi_slabs` | native | ✅ pass | 1 | 217.61s |
+| research | `research.q173_p8_neg_beta_chi2` | native | ✅ pass | 1 | 30.59s |
+| research | `research.q174_p8_barrier_face` | native | ✅ pass | 1 | 143.48s |
+| research | `research.q175_p8_beta_minus_09_strip` | native | ✅ pass | 1 | 193.28s |
+| research | `research.q176_beta_shape` | native | ✅ pass | 1 | 117.22s |
+| research | `research.q177_tilt_slab` | native | ✅ pass | 1 | 233.25s |
+| research_c | `research.q178_tilt_slab_4d` | native | ✅ pass | 1 | 273.17s |
+| research_d | `research.q179_strip_split` | native | ✅ pass | 1 | 371.67s |
+| research_d | `research.q179_strip_slab` | native | ✅ pass | 1 | 610.16s |
+| research | `research.rh_full_source_scan_selftest` | synthetic | ✅ pass | 1 | 0.09s |
+| research | `research.rh_compact_lattice_convergence_scalars` | independent | ✅ pass | 1 | 0.03s |
+| research | `research.rh_b2_c2_saved_frontier_receipts` | regression | ✅ pass | 1 | 0.04s |
+
+**Changed since last run:** `research.full_five_circulation_feedback` no_result → pass; `research.q161br_native_edge_clock_reversal` no_result → pass; `research.q161bs_native_clock_holonomy` no_result → pass; `research.q161bu_native_charge_clock_separation` no_result → pass; `research.q161bv_native_history_clock_charge` no_result → pass; `research.q161bw_native_sigma_spectrum` no_result → pass; `research.q161bx_native_charged_intertwiner` no_result → pass; `research.q161by_native_190_clock_determinant` no_result → pass; `research.q161bz_native_190_kernel` no_result → pass; `research.q161ca_native_harmonic_source_kernel` no_result → pass; `research.q161cb_native_source_gram` no_result → pass; `research.q161cc_native_source_schur` no_result → pass; `research.q161cd_native_five_solid_leverage` no_result → pass; `research.q161ce_native_source_deletion` no_result → pass; `research.q161cf_native_source_subset_ranks` no_result → pass; `research.q161ci_native_cube_octa_dual` no_result → pass; `research.q161cj_native_source_charge_commutant` no_result → pass; `research.q161ck_native_antipodal_defect` no_result → pass; `research.q161cm_native_q96_chiral_ward` no_result → pass; `research.q161cn_native_q96_majorana` no_result → pass; `research.q161co_native_q96_symmetric` no_result → pass; `research.q161cp_q96_hypercharge_anomaly` no_result → pass; `research.q161cq_native_vertex_leverage_classes` no_result → pass; `research.q161cr_q125_symbolic_charge` no_result → pass; `research.q161cs_q125_q96_hopf_curvature` no_result → pass; `research.q161ct_native_five_solid_cubic` no_result → pass; `research.q161cu_five_platonic_hopf_fluid` no_result → pass; `research.q161cv_source_axis_urt_flow` no_result → pass; `research.q161cx_native_ground_frame` no_result → pass; `research.q161cw_five_solid_kinetic_exact` no_result → pass; `research.q161cy_native_five_solid_response` no_result → pass; `research.q162a_original_chaos_to_five` no_result → pass; `research.q162b_native_platonic_golden_sphere` no_result → pass; `research.q162c_native_golden_quantum_transfer` no_result → pass; `research.q162d_native_h64_charge_four` no_result → pass; `research.q162e_five_solid_dynamic_three_classes` no_result → pass; `research.q162f_hidden_cubic_120_identity` no_result → pass; `research.q162g_original_ground_state_h64_density` no_result → pass; `research.q162h_native_frustration_entropy_selection` no_result → pass; `research.q162i_native_tetra_cubic_inversion` no_result → pass; `research.q161db_native_face_jacobian` no_result → pass; `research.q162j_established_physics_baseline` no_result → pass; `research.q161dc_q96_clock_spectrum` no_result → pass; `research.q161dd_q96_clock_green_trace` no_result → pass; `research.q161de_q96_antipodal_green` no_result → pass; `research.q161df_q96_clock_kirchhoff` no_result → pass; `research.q161dg_q96_clock_pseudodeterminant` no_result → pass; `research.q161dj_q96_clock_fourth_moment` no_result → pass; `research.q161do_native_face_jacobian_norm` no_result → pass; `research.prime_urt_magnetic_gap` no_result → pass; `research.prime_urt_vacuum_bridge` no_result → pass; `research.prime_urt_group_completion` no_result → pass; `research.prime_urt_zpe_gravity_bridge` no_result → pass; `research.urt_entropy_frustration_test` no_result → pass; `research.prime_urt_pair_information` no_result → pass; `research.urt_zpe_95percent_reaudit` no_result → pass; `research.urt_zpe_mismatch_reaudit` no_result → pass; `research.urt_zpe_gaussian_joint_vacuum` no_result → pass; `research.urt_zpe_gaussian_joint_independent` no_result → pass; `research.urt_zpe_lattice_area_law` no_result → pass; `research.urt_zpe_exact_flux_moment` no_result → pass; `research.urt_zpe_bulk_strict_sign_exact` no_result → pass; `research.urt_zpe_bulk_lanczos_independent` no_result → pass; `research.urt_zpe_interface_common_vacuum` no_result → pass; `research.urt_zpe_metric_pressure` no_result → pass; `research.urt_zpe_carrier_creation_thermodynamics` no_result → pass; `research.urt_zpe_complete_3d_cube_and_shell` no_result → pass; `research.urt_zpe_creation_fluid_symbolic` no_result → pass; `research.urt_zpe_three_layer_refinement` no_result → pass; `research.urt_zpe_covariant_constraint_action` no_result → pass; `research.urt_zpe_quantum_seam_dynamics` no_result → pass; `research.urt_zpe_quantum_battery_converter` no_result → pass; `research.urt_primitive_bogoliubov_gain` no_result → pass; `research.urt_local_conjugate_pump` no_result → pass; `research.urt_autonomous_local_rotor` no_result → pass; `research.urt_autonomous_rotor_gaussian_flow` no_result → pass; `research.urt_zpe_95percent_same_state_audit` no_result → pass; `research.urt_zpe_horizon_redshift_ledger` no_result → pass; `research.urt_zpe_horizon_redshift_boost` no_result → pass; `research.urt_zpe_horizon_redshift_strip` no_result → pass; `research.urt_zpe_horizon_central_thermal` no_result → pass; `research.urt_zpe_boost_stationarity` no_result → pass; `research.urt_zpe_exact_modular_operator` no_result → pass; `research.urt_zpe_horizon_orientation` no_result → pass; `research.urt_zpe_force_vacuum_accounting` no_result → pass; `research.urt_combined_vacuum_one_loop_benchmark` no_result → pass; `research.urt_whole_cosmological_entropy` no_result → pass; `research.urt_whole_trace_dynamics` no_result → pass; `research.urt_collective_metric_trace` no_result → pass; `research.urt_collective_scalar_virial` no_result → pass; `research.q161_hidden_complex_chiral_bridge` no_result → pass; `research.urt_zpe_audit_rectangular_cocycle` no_result → pass; `research.urt_zpe_dynamical_action` no_result → pass; `research.urt_zpe_metric_kernel` no_result → pass; `research.urt_zpe_bulk_work_3d` no_result → pass; `research.urt_zpe_diagonal_shear` no_result → pass; `research.urt_zpe_shape_relaxation` no_result → pass; `research.urt_zpe_native_scale_phase` no_result → pass; `research.urt_zpe_local_gravity_response` no_result → pass; `research.urt_zpe_physical_discriminant` no_result → pass; `research.urt_minimal_clock_horizon` no_result → pass; `research.urt_motion_entropy_feedback` no_result → pass; `research.q161dq_native_q96_charge_embedding` no_result → pass; `research.urt_zpe_integrated_physical_theory` no_result → pass; `research.urt_same_state_energy_entropy` no_result → pass; `research.urt_autonomous_join_energy_modular` no_result → pass; `research.urt_zpe_physical_root_causes` no_result → pass; `research.q161ds_native_plaquette_classes` no_result → pass; `research.q161dt_native_berry_orientation` no_result → pass; `research.urt_zpe_native_local_quantum_seam` no_result → pass; `research.urt_zpe_thermal_energy_transfer` no_result → pass; `research.q161eg_native_plaquette_volume` no_result → pass; `research.q161ei_normalized_native_pauli` no_result → pass; `research.q161ek_native_holonomy` no_result → pass; `research.q161el_inversion_q96` no_result → pass; `research.full_five_projective_hopf_join` no_result → pass; `research.native_k4_gravity_spin2_horizon_obstruction` no_result → pass; `research.native_hidden_source_13cell_stress_obstruction` no_result → pass; `research.native_weak_charge_background_obstruction` no_result → pass; `research.gauge_reduced_hopf_circulation_face_harmonic` no_result → pass; `research.face_harmonic_invariant_flow_obstruction` no_result → pass; `research.native_coexact_curl_stiffness` no_result → pass; `research.native_coupled_curl_vertex_bifurcation` no_result → pass; `research.native_mixed_vortex_kms_entropy` no_result → pass; `research.native_h64_relaxation_lyapunov` no_result → pass; `research.native_h64_clock_markov_obstruction` no_result → pass; `research.hidden_transfer_channel_audit` no_result → pass; `research.q165_heatbath_hidden_pushforward` no_result → pass; `research.q166_hidden_second_law` no_result → pass; `research.q167_level_resolved_second_law` no_result → pass; `research.q168_p8_second_law_beta3` no_result → pass; `research.q169_p8_chi2_uniform_beta` no_result → pass; `research.q170_chi2_route_obstruction` no_result → pass; `research.q172_kl_law_phi_slabs` no_result → pass; `research.q173_p8_neg_beta_chi2` no_result → pass; `research.q174_p8_barrier_face` no_result → pass; `research.q175_p8_beta_minus_09_strip` no_result → pass; `research.q176_beta_shape` no_result → pass; `research.q177_tilt_slab` no_result → pass; `research.q178_tilt_slab_4d` no_result → pass; `research.q179_strip_split` no_result → pass; `research.q179_strip_slab` no_result → pass; `research.rh_full_source_scan_selftest` no_result → pass; `research.rh_compact_lattice_convergence_scalars` no_result → pass; `research.rh_b2_c2_saved_frontier_receipts` no_result → pass
 
 ## Archive sweep
 
 Executed at least once: **1104/1104** research scripts. Latest status: assertion_failed 1, error 304, missing_dependency 2, missing_file 45, pass 750, timeout 2.
-This run: 174 executed (assertion_failed 1, error 60, missing_file 6, pass 106, timeout 1).
-Regressions (passed before, failing now, same source): `research_archive/2026-11-15_q153_full_physical_stability/Q153_FULL_NATIVE_TRANSVERSE_HESSIAN.py`.
+This run: 247 executed (error 49, missing_dependency 2, missing_file 8, pass 187, timeout 1).
+Regressions (passed before, failing now, same source): none.
 Recovered: none.
 
 Full per-script table: `sweep.md` on this branch.
