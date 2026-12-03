@@ -3904,3 +3904,106 @@ print('GEOMETRY_REFINEMENT',mesh)
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for determinant collision and infinite unit-fiber obstruction, leading flux energy, variational waveguide bound and executed ideal-model controls. Independent audit requested. RETIRED / SUPERSEDED as sufficient arithmetic mechanism: knot determinant as logarithmic energy and native curvature/flux energy as universal determinant-only observable. Not a broad RH-as-physics falsification or new fundamental discovery; no notification warranted. P1/G1 OPEN. RESUME HERE: do not repeat torus knot spectral scans; test whether independently generated periodic orbit composition in a conservative dynamical system offers physically meaningful irreducible orbits with measurable multiplicative *stability* rather than imposed energies. Coordinate with scattering lane: focus on orbit primitive periods and instability multipliers, not passive transfer loops. Preserve previous project, workflows, gates, schedules and other lane files. No CI registration in the superseding separate project.
+
+
+## P-G38 — 2026-12-03 — conservative torus return dynamics: primitive orbit count, stability threshold and continuous physical spectrum
+
+Preflight: AGENTS 8db0201d; continuity 61459cfd; research state ea4e4f49; research log 2d220dbe; research protocol ca67d897; BOARD b0acfa73 (M38 assigns primitive periodic orbits/multipliers, not scattering); own PG37 27dcf22e. Searched these records for cat map, Anosov, Floquet, periodic orbits and dynamical zeta. Recovered conversation search returned previous hyperbolic geodesic/Schottky, arithmetic trace coincidences, golden cat-like stability factors and prime resonator controls; no actual toral return-volume or Koopman experiment recovered. Distinct from previous open hyperbolic ray paths and prescribed prime delays: here compact phase space, closed integer canonical discrete map, full Haar ensemble and exact observable evolution. Complete 23 Nov–1 Dec transcripts and auxiliary historical archives not recovered. No changes to old queue, CI registry or physical gates. Literature orientation (established orbit formula, not novelty claim): Baake, Roberts, Weiss, https://arxiv.org/abs/0808.3489 (2008), DOI 10.1088/0951-7715/21/10/012.
+
+### Independently specified dynamics and exact arithmetic repeat observable
+
+Phase coordinates x=(q,p) mod Z², dimensionless after calibration of position and conjugate momentum. A=U(a)L(b)=[[1+ab,a],[b,1]], U and L integer canonical shears with positive integer a,b. One iteration is a prescribed two-shear canonical return map (one fixed physical strobe interval tau); determinant 1 preserves area. No prime list, zeta frequencies or arithmetic energy assignment in this map. It is an ideal compact-phase-space symplectic discrete system, not claimed to arise as the time-tau map of a smooth autonomous Hamiltonian on the 2-torus (nontrivial induced action on homology prevents such a claim). No mechanical energy conservation is inferred from symplecticity; probability and Koopman L² norm are exactly conserved. Shears can be specified as phase-space identifications, and experimental realization would have to validate them independently.
+
+Let t=tr A=2+ab, lambda=(t+sqrt(t²−4))/2>1, ell=log(lambda), and B_n=A^n−I. Expanding eigenvalue lambda^n of the tangent map is an independently measurable dimensionless stretch, with Lyapunov rate ell/tau. Return points satisfy B_n x=0 mod Z². This full-rank integer torus covering has degree F_n=|det B_n|=lambda^n+lambda^(−n)−2. Exactly F_n distinct fixed points; each least-period-d orbit contributes d points whenever d divides n. If P_n is the number of distinct primitive period-n cycles, F_n=sum_(d|n)d P_d, so n P_n=sum_(d|n)mu(n/d)F_d. Mu is only an analytic inversion; orbit generation and measurement do not use it. Proper repeats D_n=F_n−nP_n. For prime n, D_n=F_1. For any composite n, largest proper divisor m>=2, F_m<=D_n<=sum_(d|n,d<n)F_d<=nF_m (union bound and monotonicity). In particular D_n>F_1 for composite n. Thus a native return experiment can measure arithmetic primality of the integer strobe count using the number of shorter-repeat centres, but this is period divisibility, not spontaneous selection of prime states: P_n~lambda^n/n for ALL n. To prove the latter, bound D_n<=n lambda^(n/2), since every proper divisor is <=n/2. Hence relative deficit is O(n lambda^(−n/2)), and the prime/composite signal becomes a rare subset of an exponentially growing return population. For composite n with smallest prime factor p, m=n/p, so log D_n=m ell+O(log n+1); for prime n D_n fixed. A normalized cone interpretation is not automatic: primitive orbits compose under repetition by integer time multiplication, log stretch =n ell, a single ray, whereas the arithmetic T=log n is additive under multiplication of integers and has independent prime rays.
+
+Physical finite-tolerance measurement: return set R_n(eps)={x: ||B_n x mod Z²||_2<eps}, 0<eps<1/2, using shortest wrapped residual. Pushforward of Haar measure under surjective integer torus covering is Haar (or direct Jacobian and covering argument), so its total probability is exactly pi eps², independent of n, lambda, or primality. There are F_n equally weighted components each of area pi eps²/F_n; conditional fraction with centre of least period n is exactly n P_n/F_n. For each proper divisor d, around a centre x0 write x=x0+B_n^(-1)y, ||y||<eps, modulo lattice. If x0 is d-fixed, d-return residual norm <=eps ||C_d||, C_d=B_d B_n^(-1); if not d-fixed, its wrapped centre residual has norm >=1/F_n (centre rational denominator divides F_n), and by triangle inequality perturbed residual is >=1/F_n−eps ||C_d||. Thus choose eps=1/[8F_n max(1,max_d||C_d||)] and independently calibrated divisor-specific thresholds eps||C_d||: repeated vs primitive centres are then exactly distinguishable in real arithmetic. This is a conditional recurrence experiment, not the probability of spontaneous capture; smaller eps requires finer measurement and the repeated-centre sampling requirement can grow exponentially. The unconditional return probability contains no prime signal. Fixed points themselves have measure zero. Measured return weight per fixed point is 1/F_n conditional on R_n; per primitive orbit n/F_n. No independently justified absolute energy or Born amplitude is supplied.
+
+### Exact half threshold WITHOUT a Riemann-type mode spectrum
+
+Candidate stability-weighted primitive count S(sigma)=sum_(n>=1)P_n lambda^(−2 sigma n), squared reciprocal-stretch weights (not a physical energy). From P_n~lambda^n/n it converges exactly for sigma>1/2, diverges logarithmically in maximum period at sigma=1/2, and exponentially in cutoff below 1/2. Repeat-inclusive fixed-point count has same threshold with a different divergence order. Golden map a=b=1 yields lambda=phi², but EVERY positive a,b gives identical normalized threshold; no special golden value needed. A polynomial count control (n² labels with the same stretch) converges for every sigma>0. Thus the half threshold arises from matching orbit proliferation to unstable stretching, not number-theoretic zero localization. No fitted amplitudes. A normalized empirical probability at fixed period has no divergence; summing different period ensembles without a probability normalization is not an energy measurement.
+
+The orbit product Z(s)=prod_(n>=1)(1−exp(−s n ell))^(−P_n) is initially absolutely convergent for Re s>1, and log Z(s)=sum_(n>=1)F_n exp(−s n ell)/n. With z=exp(−s ell), exact rational continuation Z=(1−z)^2/[(1−lambda z)(1−z/lambda)]. Zeros are double at s=2pi i k/ell, poles simple on Re s=+1 and −1 at the same imaginary spacing. No nontrivial Riemann zeros, no critical line at 1/2. These are dynamical count singularities, not wave eigenfrequencies.
+
+More strongly the physically specified conservative evolution of phase observables U f(x)=f(Ax) has no nonconstant L² eigenmodes at all. On the orthonormal Fourier basis e_k(x)=exp(2pi i k dot x), U e_k=e_(A^T k). Nonzero k has an infinite two-sided orbit without repetition because A^n has no eigenvalue 1. Thus L² orthogonal to constants is the orthogonal sum of bilateral shifts on ell²(Z), each equivalent under discrete Fourier transform to multiplication by exp(i theta) on L² of a circle. It has absolutely continuous unit-circle spectral type, no point spectrum; constants give the sole point eigenvalue 1. Exact single Fourier-mode autocorrelation is zero at every nonzero integer lag. The conservation law is norm, not an asserted microscopic energy. This is a decisive scoped obstruction: even a system with golden multiplier, physical invariant area, primitive cycles, an Euler-type product, a sharp 1/2 weighted stability threshold AND a measurable prime/composite repeat statistic need not have any nonconstant discrete physical spectral modes. Neither the threshold nor the prime repeat statistic establishes RH as a physical law. Classical map spectral result is standard mathematics, not a claimed new fundamental discovery.
+
+### Executed local experiment and controls
+
+Local Python NumPy /tmp/pg38.py, OPENBLAS_NUM_THREADS=1, exit 0. Five fixed choices (a,b)=(1,1),(1,2),(1,3),(1,4),(2,2), plus four seeded random choices (3,2),(3,2),(2,3),(1,3), seed 381203; duplicates retained and not counted as independent model types (seven distinct parameter pairs in total). The nonsymmetric shears and different trace controls change dynamics; same-trace controls intentionally share count formulas. Exact integer count recurrence and primitive subtraction through n=120 for each model. Enumerated 49 model/period configurations with F_n<=20000, n<=8, using adjugate-generated exact rational fixed point subgroups; independently classified least periods by modular residuals and compared to recurrence. 25,088 conditional near-return probes from uniformly selected centres with uniform disk perturbations, all classified exactly by calibrated shorter-period residual test. 1,960,000 independently uniform phase-space samples across 49 configs at eps=.18 checked total return area; max standardized discrepancy 2.6045029033 binomial standard deviations (not an independent confidence bound across all tests). Maximum coordinate residual reconstruction error 2.17904804346e-12; all 147 nonzero Fourier-mode index return tests yielded no recurrence; exact determinant discrepancy zero; maximum relative tangent multiplier discrepancy 8.881784197e-16. Golden F_n for n=1..6: 1,5,16,45,121,320; primitive P_n=1,2,5,10,24,50. Golden S(.4) at cutoff 60/120 =10838.68142594/533739627.8284741; S(.5)=3.7407629261/4.4297608005; S(.6)=1.03667286753/1.03667356283. Across non-golden controls S(.5) increases by .689 approximately (ln 2 asymptotically), S(.6) converges rapidly, S(.4) grows strongly; all n² count control tails beyond n=60 <1e-12 at tested sigma .4,.5,.6. At sigma=.5 all models obey |120*P_120*lambda^(−120)−1|<1e-10. Test parameters and threshold sweep investigator-selected, not inferred fundamental constants. No numerical interval enclosure, no laboratory demonstration or continuous-time energy claim, no actual quantum Hamiltonian, no fitting/comparison to zeta ordinates. The numerical checks support implementation, while asymptotic and spectral statements are analytic. Independent audit pending.
+
+Reproduction (executed local script):
+
+~~~python
+import numpy as np
+from collections import deque
+from math import sqrt,log,pi
+rng=np.random.default_rng(381203)
+def mul(A,B):return [[sum(A[i][k]*B[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+def powm(A,n):
+ R=[[1,0],[0,1]]
+ for _ in range(n): R=mul(R,A)
+ return R
+def subI(A):return [[A[i][j]-int(i==j) for j in range(2)] for i in range(2)]
+def det(A):return A[0][0]*A[1][1]-A[0][1]*A[1][0]
+def adj(A):return [[A[1][1],-A[0][1]],[-A[1][0],A[0][0]]]
+def points(B):
+ D=abs(det(B));a=adj(B);gens=[tuple(a[i][j]%D for i in range(2)) for j in range(2)]
+ seen={(0,0)};q=deque(seen)
+ while q:
+  x=q.popleft()
+  for g in gens:
+   y=((x[0]+g[0])%D,(x[1]+g[1])%D)
+   if y not in seen:seen.add(y);q.append(y)
+ assert len(seen)==D
+ return np.array(sorted(seen),dtype=np.int64),D
+models=[('golden',1,1),('power1',1,2),('power2',1,3),('power3',1,4),('anisotropic',2,2)]
+models += [('random'+str(i),int(rng.integers(1,4)),int(rng.integers(1,4))) for i in range(4)]
+records=0;probes=0;random_trials=0;max_area_z=0.;max_res=0.;max_sym=0.;max_trace=0.;freq_checks=0;series=[]
+for name,a,b in models:
+ A=[[1+a*b,a],[b,1]];Af=np.array(A,float);tr=2+a*b;lam=(tr+sqrt(tr*tr-4))/2
+ F=[0];t0,t1=2,tr;P=[0]
+ for n in range(1,121):
+  F.append(t1-2);t0,t1=t1,tr*t1-t0
+  primitive=F[n]-sum(d*P[d] for d in range(1,n) if n%d==0)
+  assert primitive>=0 and primitive%n==0;P.append(primitive//n)
+ for n in range(1,9):
+  if F[n]>20000:break
+  B=subI(powm(A,n));pts,D=points(B);assert D==F[n]
+  assert np.all((pts@np.array(B,dtype=np.int64).T)%D==0)
+  prim=np.ones(D,dtype=bool);divs=[d for d in range(1,n) if n%d==0]
+  for d in divs:prim &= np.any((pts@np.array(subI(powm(A,d)),dtype=np.int64).T)%D!=0,axis=1)
+  assert prim.sum()==n*P[n];records+=1
+  Bi=np.linalg.inv(np.array(B,float));C={d:np.array(subI(powm(A,d)),float)@Bi for d in divs}
+  eps=1/(8*D*max([1]+[np.linalg.norm(c,2) for c in C.values()]))
+  j=rng.integers(0,D,size=512);th=rng.uniform(0,2*pi,512);rr=eps*np.sqrt(rng.random(512));y=rr[:,None]*np.column_stack((np.cos(th),np.sin(th)))
+  x=pts[j]/D+y@Bi.T
+  def wrap(z):return z-np.rint(z)
+  res=wrap(x@np.array(B,float).T);max_res=max(max_res,np.max(abs(res-y)))
+  assert np.max(np.linalg.norm(res,axis=1)) <= eps+1e-9
+  inferred=np.ones(len(j),bool)
+  for d,c in C.items():
+   bound=eps*np.linalg.norm(c,2)
+   rd=np.linalg.norm(wrap(x@np.array(subI(powm(A,d)),float).T),axis=1)
+   inferred &= rd>bound+1e-10
+  assert np.array_equal(inferred,prim[j]);probes+=len(j)
+  z=rng.random((40000,2));r=.18;observed=np.mean(np.linalg.norm(wrap(z@np.array(B,float).T),axis=1)<r);p=pi*r*r
+  zz=abs(observed-p)/sqrt(p*(1-p)/len(z));max_area_z=max(max_area_z,zz);assert zz<5.5;random_trials+=len(z)
+  max_sym=max(max_sym,abs(det(powm(A,n))-1))
+  for k in [(1,0),(0,1),(1,-1)]:
+   v=np.array(k,dtype=np.int64)@np.array(powm(A,n),dtype=np.int64)
+   assert not np.array_equal(v,k);freq_checks+=1
+  ev,vec=np.linalg.eig(Af);u=vec[:,np.argmax(ev)];w=u.copy()
+  for _ in range(n):w=Af@w
+  err=abs(np.linalg.norm(w)/np.linalg.norm(u)/lam**n-1);max_trace=max(max_trace,err);assert err<1e-12
+ for sig in (.4,.5,.6):
+  terms=np.array([P[n]*np.exp(-2*sig*n*log(lam)) for n in range(1,121)])
+  series.append((name,sig,terms[:60].sum(),terms.sum()))
+  if sig==.5: assert abs(120*terms[-1]-1)<1e-10
+ for sig in (.4,.5,.6):
+  terms=np.array([n*n*np.exp(-2*sig*n*log(lam)) for n in range(1,121)])
+  assert terms[60:].sum()<1e-12
+ print(name,a,b,'lambda',lam,'fixed/primitive n1..6',[(F[i],P[i]) for i in range(1,7)])
+print('SUMMARY',records,probes,random_trials,freq_checks,max_res,max_area_z,max_sym,max_trace)
+for row in series:print('SERIES',*row)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for ideal toral recurrence geometry and analytic spectral/threshold obstruction, locally executed controls. RETIRED / SUPERSEDED as a sufficient RH physical mechanism: primitive periodicity plus reciprocal-stretch threshold can coexist with entirely continuous nonconstant observable spectrum. P1/G1 OPEN; not a falsification of all dynamics or RH-as-physics. No new fundamental discovery; no notification warranted. RESUME HERE: test nonuniform instability in an area-preserving nonlinear perturbation, using independently measured finite-time stretch and actual return-volume Jacobian, not another linear count or Schottky scan. Determine whether pressure normalization forces a generic half threshold even without uniform multipliers, and whether physical detector correlations distinguish it; do not assume thermodynamic pressure identifies arithmetic. Preserve old records, physical gates, protected workflows, schedules and other lane files.
