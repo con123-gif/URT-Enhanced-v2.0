@@ -37,6 +37,7 @@ exclude = [
   "research_archive/2026-12-03_q177_tilt_slab/Q177_TILT_SLAB.py",  # ~3.5 min (runs Q168): run by its [[check]] and [[job]]
   "research_archive/2026-12-03_q178_tilt_slab_4d/Q178_TILT_SLAB_4D.py",  # ~4 min (runs Q177/Q168): run by its [[check]] and [[job]]
   "research_archive/2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py",  # ~3.5 min (runs Q178/Q177/Q168): run by its [[check]]s and [[job]]
+  "research_archive/2026-12-03_q180_complement_slab/Q180_COMPLEMENT_SLAB.py",  # ~2.5 min (runs Q179/Q178/Q177/Q168): run by its [[check]] and [[job]]s
 ]
 per_script_timeout = 120     # seconds
 budget_minutes = 20          # per run; the cursor resumes next run
@@ -3410,6 +3411,17 @@ gating = false
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py --slab -9/10 1/256"
 timeout = 1200
 
+# Q180 (Gate E): complement w_barrier >= 1/256 of the beta-slab programme. Gating: exact algebra checks of the
+# inverse strip lemma (s4 >= w4) and the tilted cube lemma (max r <= 1.03 min r => Q173 [3] cube for every beta),
+# negative control (no certification around s = pi_beta0 without the cube). Box cover: jobs q180-rest-*.
+[[check]]
+id = "research.q180_complement_lemmas"
+stage = "research_d"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q180_complement_slab/Q180_COMPLEMENT_SLAB.py"
+timeout = 540
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
@@ -5084,6 +5096,38 @@ claim = "native"
 id = "q179-strip-cover"
 question = "Q179 4-D tilt-chart mean-value beta-slab test with the gradient-guided split, declared P/8 level-resolved readout, orbit-invariant starts with 0 <= w_barrier <= 1/256: does the adaptive strip cover (slabs from 1/256, doubled to at most 1/16 when a slab needs < 400k boxes, halved on failure down to 2^-14, 1.5M boxes per slab) certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -1/4]? Exit 0 = THEOREM on the strip for [-9/10, -1/4]; non-zero = the printed slabs are uncovered (or timeout: the printed certified slabs stand)."
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py --strip -9/10 -1/4 1/256"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q180-rest-a"
+question = "Q180 complement slab, declared P/8 level-resolved readout, orbit-invariant starts: does the tilt-chart mean-value branch-and-bound (Q178 bounds, Q179 split, tilted Q173 cube max r <= 1.03 min r) certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -9/10 + 1/256] and every start w != pi_beta whose tilt preimage has 1/256 <= s_4 <= 1/8? Exit 0 = THEOREM on that block; the four jobs q180-rest-a..d with Q179 [2] give the P/8 KL law on the whole simplex for every beta in the slab. Timeout = not certified (the printed progress shows where it stood)."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q180_complement_slab/Q180_COMPLEMENT_SLAB.py --rest -9/10 1/256 1/256 1/8"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q180-rest-b"
+question = "Q180 complement slab, declared P/8 level-resolved readout, orbit-invariant starts: does the tilt-chart mean-value branch-and-bound (Q178 bounds, Q179 split, tilted Q173 cube max r <= 1.03 min r) certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -9/10 + 1/256] and every start w != pi_beta whose tilt preimage has 1/8 <= s_4 <= 1/2? Exit 0 = THEOREM on that block; the four jobs q180-rest-a..d with Q179 [2] give the P/8 KL law on the whole simplex for every beta in the slab. Timeout = not certified (the printed progress shows where it stood)."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q180_complement_slab/Q180_COMPLEMENT_SLAB.py --rest -9/10 1/256 1/8 1/2"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q180-rest-c"
+question = "Q180 complement slab, declared P/8 level-resolved readout, orbit-invariant starts: does the tilt-chart mean-value branch-and-bound (Q178 bounds, Q179 split, tilted Q173 cube max r <= 1.03 min r) certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -9/10 + 1/256] and every start w != pi_beta whose tilt preimage has 1/2 <= s_4 <= 9/16? Exit 0 = THEOREM on that block; the four jobs q180-rest-a..d with Q179 [2] give the P/8 KL law on the whole simplex for every beta in the slab. Timeout = not certified (the printed progress shows where it stood)."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q180_complement_slab/Q180_COMPLEMENT_SLAB.py --rest -9/10 1/256 1/2 9/16"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q180-rest-d"
+question = "Q180 complement slab, declared P/8 level-resolved readout, orbit-invariant starts: does the tilt-chart mean-value branch-and-bound (Q178 bounds, Q179 split, tilted Q173 cube max r <= 1.03 min r) certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -9/10 + 1/256] and every start w != pi_beta whose tilt preimage has 9/16 <= s_4 <= 1? Exit 0 = THEOREM on that block; the four jobs q180-rest-a..d with Q179 [2] give the P/8 KL law on the whole simplex for every beta in the slab. Timeout = not certified (the printed progress shows where it stood)."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q180_complement_slab/Q180_COMPLEMENT_SLAB.py --rest -9/10 1/256 9/16 1"
 timeout_minutes = 320
 requested_by = "Claude"
 claim = "native"
