@@ -3386,7 +3386,7 @@ timeout = 480
 # The 4-D strip slab itself is job q178-strip-slab. ~4 min in the Claude sandbox.
 [[check]]
 id = "research.q178_tilt_slab_4d"
-stage = "research"
+stage = "research_c"   # moved out of the 30-min-capped "research" shard (Q179 follow-up)
 claim = "native"
 gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q178_tilt_slab_4d/Q178_TILT_SLAB_4D.py"
@@ -3395,7 +3395,7 @@ timeout = 540
 # Q179: Q178 strip slab test with a gradient-guided split. Gating: negative control (~3.5 min).
 [[check]]
 id = "research.q179_strip_split"
-stage = "research"
+stage = "research_d"   # moved out of the 30-min-capped "research" shard (Q179 follow-up)
 claim = "native"
 gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py"
@@ -3404,7 +3404,7 @@ timeout = 540
 # Q179 [2]: the 4-D strip slab theorem on [-9/10, -9/10 + 1/256] (~6 min in the Claude sandbox, so non-gating).
 [[check]]
 id = "research.q179_strip_slab"
-stage = "research"
+stage = "research_d"   # moved out of the 30-min-capped "research" shard (Q179 follow-up)
 claim = "native"
 gating = false
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py --slab -9/10 1/256"
