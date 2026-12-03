@@ -6747,3 +6747,70 @@ print(runs,maxsym,maxerr,maxratio,maxref)
 ~~~
 
 Manager handoff: C39 independently accepted in scoped derivative model; C40 positive-strength extrapolation, complete-energy phase readout and error budget CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, new extension awaiting independent audit. No arithmetic-specific dynamics, no evidence of fundamental physical RH law. P1/G1 OPEN. Do not repeat product or generic probe scans; no notification warranted. Await next distinct physical certification assignment, with previous evidence, other lane files, schedules and workflows unchanged.
+
+
+## C41 — 2026-12-03 05 UTC — reciprocal finite-probe backreaction and receiver validity
+
+Preflight: AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd (the lane-local path was absent), BOARD M34 82f66b32, CERTIFICATION C40 8ab7b6f3, PRIME_GEOMETRY PG34 e928fe2f, AUDIT e667c91f. C39 finite-detuning correction was independently audited in C40. Manager board still asks the C39 resource audit, now completed; this run closes a specific missing physical assumption in C40 rather than repeating product-array or tangent scans. Searched certification section titles and backreaction references. Other auxiliary records, older conversations, Cathedral-only ledgers and CI not exhaustively recovered.
+
+Hypothesis: a genuinely reciprocal positive-energy pump can retain the complete-energy phase receiver with finite probe energy; distinguish true backreaction from fixed external pumping and determine a sufficient probe preparation budget. No zeta, primes or log frequencies encoded. C40 independently checked analytically: metric Dyson coefficient bound follows by convolution of exponential majorants, Richardson weights cancel n=2, and each normalized reading difference has error at most eta/(2 eps); two strengths give 5 eta/(2 eps). Accept scoped tangent result, not nonlinear result or physical arithmetic.
+
+Use same conservative Hamiltonian as C40, H=(p0²+q0²)/2+(p^T p+q^T D² q)/2+g q0² q^T K q/2, D=diag(r)>0, K PSD. Dimensionless time and energy units as C40. Pump initial amplitude A>0, probe bare-energy norm h>0, kappa=h/A, eps=g A². Set u=q0/A, x=(Dq,p)/h=(z,w), C=D^-1 K D^-1, M=K D^-1, b=||M||, m=||C||. Then
+    u''+u=-eps kappa² u z^T C z,
+    z'=D w, w'=-D z-eps u² M z.
+Initial u=1,u'=0, ||x||=1. Exact conserved energy divided by A² is (u²+u'²+kappa²(||x||²+eps u² z^T C z))/2. At kappa=0 use the normalized tangent limit, not a physical finite probe. Positive energy implies |u|<=U=sqrt(1+kappa²(1+eps m)). Since the free generator is skew and the perturbation symmetric part has norm b/2, ||x(t)||<=R=exp(eps U² b T/2) for 0<=t<=T. Pump Duhamel gives |u(t)-cos(t)|<=d_u=eps kappa² U m T R². Difference of squared pump amplitudes <=(U+1)d_u. For normalized tangent x0 with pump cos(t), Duhamel and the same log-norm bound give ||x(T)-x0(T)||<=eps b T (U+1)d_u R: the two propagator factors combine to at most R since U>=1. Thus each final bare probe energy norm reading has error at most J(eps,kappa)=2 R² eps b T (U+1)d_u. This is a deterministic conservative bound, no small-kappa expansion required, not a necessary bound or an all-time stability guarantee.
+
+At two positive strengths eps and eps/2 maintain fixed kappa by scaling initial probe norm with pump amplitude (not fixed h). One may use fixed g and A reduced by sqrt(2). For the four phase readings per mode as in C40, each extrapolated coefficient differs from tangent by <=2 J(eps/2,kappa)/eps+J(eps,kappa)/(2eps). The weighted coefficient norm difference is bounded by ||W|| with W_i=sqrt(2)*(2 J(eps/2,kappa)/eps+J(eps,kappa)/(2eps))/(c sqrt(F(r_i))). Count difference <=2 sqrt(Q_tan)||W||+||W||², where Q_tan is the finite-strength extrapolated tangent count. Add C40 tangent error separately, plus any independent detector/gain/frequency/preparation errors. The bound is not an optimal engineering budget. Both pump and probe evolve, no externally maintained energy source. Comparing actual probe energy to bare energy is deliberate; the interaction energy is in total H, not in the receiver.
+
+Executed /tmp/c41.py locally, OPENBLAS_NUM_THREADS=1, exit 0. Seven C40 native modes r=linspace(1,1.1,7), eps=.003, positive half-strength, kappa=.01,.05,.2 and tangent control, matched power-law and seeded random PSD stiffness controls. 26 batched integrations of 28 independent preparations each (728 trajectories, 13,957 batched RHS evaluations). Each actual trajectory evolves full reciprocal pump and probe; 101 sampled energy checks per preparation. Random matrix is a synthetic control not a claim of spatial locality. Native tangent count 7.00077829594; actual counts 7.00077823895, 7.00077687516, 7.00075655498 respectively. Conservative backreaction-only count-error bounds .00381465248,.0958738733,1.6662908443; observed differences -5.69905e-8,-1.42078e-6,-2.17410e-5. At kappa=.05, combining C40's .0372946253 ideal tangent count bound and new .0958738733 bound gives .133168499<.5 before detector/systematic errors; at .2 the bound cannot guarantee integer rounding even though observed error small. Power control tangent 10.0515343949, at kappa=.2 10.0514869398; random tangent 6.63143815403, at .2 6.63140983366. Small-kappa observed log slopes 1.99826,1.99732,1.99862, consistent with generic quadratic pump backreaction and not arithmetic selection. Max observed individual energy-reading deviation / rigorous J = .0201472, max sampled relative total energy drift 1.09845e-11, max refined final reading difference 5.64882e-13. Refinement requested rtol=2e-14, SciPy warned and clipped to 2.220446e-14; not an arbitrary-precision enclosure. All assertions executed successfully. Preparation ratios and synthetic controls investigator-selected. No hardware, CI, spatial continuum, calibration errors or longer-time dynamics tested. No evidence for arithmetic-specific law.
+
+Reproduction (executed logic):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from math import pi
+rng=np.random.default_rng(411203);T=2*pi;d=7;r=np.linspace(1,1.1,d);D=np.diag(r);c=3*pi/4
+F=(np.sinc(2*(r-1))*2*(2*r*r-1)/(r+1))**2
+X=rng.normal(size=(d,d))/np.sqrt(d)
+models={'native':3*D@D,'power':3*D@np.diag(np.linspace(.6,1.4,d)**2)@D,'random':3*D@(.4*np.eye(d)+.6*X.T@X)@D}
+I=np.eye(2*d); V=np.stack([v for j in range(d) for v in [I[j],I[d+j],(I[j]+I[d+j])/np.sqrt(2),(I[j]-I[d+j])/np.sqrt(2)]])
+def run(K,eps,kappa,tol):
+ n=len(V);M=K/r[None,:];C=M/r[:,None];b=np.linalg.norm(M,2);m=np.linalg.norm(C,2)
+ y0=np.column_stack([np.ones(n),np.zeros(n),V])
+ def rhs(t,y):
+  z=y.reshape(n,-1);u,v=z[:,:2].T;x,p=z[:,2:2+d],z[:,2+d:];cx=x@C
+  return np.column_stack([v,-u-eps*kappa**2*u*np.sum(x*cx,axis=1),p*r,-x*r-eps*u[:,None]**2*(x@M.T)]).ravel()
+ sol=solve_ivp(rhs,(0,T),y0.ravel(),rtol=tol,atol=tol*.02,method='DOP853',t_eval=np.linspace(0,T,101));assert sol.success
+ z=sol.y.T.reshape(-1,n,2+2*d);u,v=z[:,:,:2].transpose(2,0,1);x,p=z[:,:,2:2+d],z[:,:,2+d:]
+ E=(u*u+v*v+kappa*kappa*(np.sum(x*x+p*p,axis=2)+eps*u*u*np.sum((x@C)*x,axis=2)))/2
+ err=np.max(abs(E/E[0]-1));assert err<2e-9
+ N=np.sum(z[-1,:,2:]**2,axis=1)
+ U=np.sqrt(1+kappa*kappa*(1+eps*m)); R=np.exp(eps*U*U*b*T/2)
+ du=eps*kappa*kappa*U*m*T*R*R
+ dx=eps*b*T*(U+1)*du*R; bound=2*R*dx
+ return N,err,bound,sol.nfev
+def coeff(N,eps):
+ v=N.reshape(d,4);return np.column_stack([v[:,0]-v[:,1],v[:,2]-v[:,3]])/(4*eps)
+def count(C):return np.sum(C*C/(c*c*F[:,None]))
+maxE=maxratio=maxref=0.;calls=0;evals=0
+for name,K in models.items():
+ eps=.003
+ n0,e,b,n=run(K,eps,0.,2e-12);n1,e1,b1,nf=run(K,eps/2,0.,2e-12);calls+=2;evals+=n+nf
+ C0=2*coeff(n1,eps/2)-coeff(n0,eps);q0=count(C0);rows=[]
+ for k in [.01,.05,.2]:
+  a,e,ba,n=run(K,eps,k,2e-12);v,e1,bv,nf=run(K,eps/2,k,2e-12);calls+=2;evals+=n+nf
+  actual=max(np.max(abs(a-n0)),np.max(abs(v-n1)))
+  ratio=max(np.max(abs(a-n0))/ba,np.max(abs(v-n1))/bv);maxratio=max(maxratio,ratio);assert ratio<1
+  C=2*coeff(v,eps/2)-coeff(a,eps);q=count(C)
+  W=np.sqrt(2)*(2*bv/eps+ba/(2*eps))/(c*np.sqrt(F));bound=2*np.sqrt(q0)*np.linalg.norm(W)+np.dot(W,W)
+  assert abs(q-q0)<=bound+1e-9
+  rows.append((k,q,q-q0,bound,actual));maxE=max(maxE,e,e1)
+  if name=='native' and k==.2:
+   aa,_,_,n=run(K,eps,k,2e-14);vv,_,_,nf=run(K,eps/2,k,2e-14);calls+=2;evals+=n+nf
+   maxref=max(np.max(abs(aa-a)),np.max(abs(vv-v)));assert maxref<1e-9
+ print(name,'tangent',q0,'rows',rows)
+ print('small-amplitude slope',np.log(abs(rows[1][2]/rows[0][2]))/np.log(5))
+print('batches',calls,'trajectories',calls*len(V),'RHS evaluations (batched)',evals,'energy',maxE,'ratio',maxratio,'refinement',maxref)
+~~~
+
+Manager handoff: C40 scoped tangent receiver analytically accepted; C41 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-time backreaction bound and executed reciprocal controls, new extension awaiting independent audit. P1/G1 OPEN. The receiver has been progressively certified from tangent to finite probe, but none of these results independently generate arithmetic. No further probe sweeps; retire receiver development as primary discovery lane unless a distinct native physical signature needs it. Request genuinely distinct certification assignment from manager. Previous evidence, other lane files, workflows and schedules unchanged. No user notification.
