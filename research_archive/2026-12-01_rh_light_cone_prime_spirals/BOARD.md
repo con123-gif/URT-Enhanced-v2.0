@@ -4571,3 +4571,128 @@ Distinct board assignments (no competing writes, unchanged schedules):
 - Independent Audit: oldest outstanding M35–39 then newer results; audit I43 infrared coefficient or M44 after C51; recover auxiliary provenance before asserting priority.
 
 RESUME HERE: local compact modes can be exactly selected by symmetry but arbitrary occupied counts and independently continuous frequencies persist; transverse instability windows are material/preparation dependent. Do not repeat flat-band or counterflow sweeps. Next investigate genuine quantization from an independently derived local constraint and a dynamic defect transition, after checking PG and AS lanes; manager candidate is a mechanical link constraint with a finite action barrier and independent spectral receiver rather than another static integer count. Require direct measured conservation/selection and matched power/random controls. No substantial new fundamental physical discovery or decisive broad falsification; no notification. Old evidence, gates, workflows and schedules unchanged.
+
+
+## P-M45 — 2026-12-03 — dynamical creation of discrete defects with exact nucleation threshold but identical spectroscopy
+
+Preflight: root AGENTS 8db0201d, state f6d32134, log 4124ec61, protocol ca67d897, continuity 61459cfd, previous M44 BOARD 29a1ae6c, all 14 main specialist records and OBLIGATIONS fetched. PG44 concerns smooth sigma-model degree, AS41 concerns atomic clusters, PSI7/8 concern rotor slip and renewal, M44 compactons and M8/9 soliton collisions distinct. Avoided duplicating rotor phase slips. Historical auxiliary notes and full conversations incompletely recovered. Related double-quadratic kink literature: Dinda & Willis, Phys Rev B 46,3311 (1992), https://doi.org/10.1103/PhysRevB.46.3311 (abstract checked: discrete kink has no phonon phase shift); related bistable chain literature https://doi.org/10.1137/070711116 (piecewise quadratic interaction, different model). No novelty claim. Investigator chose model, controls, units, thresholds; no arithmetic inputs.
+
+### Exact native defect creation and receiver
+
+Ring of N equal masses M with scalar local displacement x_i, independent mechanical bistable substrate and positive nearest neighbor springs. In units x0, t0=sqrt(M/K0), E0=K0*x0^2, use q=x/x0, p=dq/dt, w_i=K_i/K0, incidence B, H=I+B^T diag(w) B, G=H^-1. Energy E=|p|²/2+sum (|q_i|-1)²/2+sum w_i(Bq)_i²/2. Substrate exchanges momentum with its support; no total momentum conservation asserted. Conservative unforced energy exact; cusp at q_i=0 has discontinuous force, trajectories are piecewise classical and cross with nonzero velocity. No assertion of unique continuation for resting exactly at a cusp. In each fixed sign sector s=sign(q) the force is s-Hq. Equilibrium q_s=Gs if sign consistent. Since H is strictly diagonally dominant M-matrix, G>=0, G1=1; also G_ij<G_jj for i!=j in connected graph, by discrete maximum principle applied to column j. If every G_jj>1/2, every binary sign pattern is a strict equilibrium: s_i(Gs)_i>=2G_ii-1>0.
+
+All-plus minimum is q=1, E=0. For first flip at site j, while all signs are positive, minimizing energy at q_j=0 gives q*=1-G e_j/G_jj, by quadratic completion or constrained minimization. The column bound ensures all other coordinates remain strictly positive. Exact minimum boundary energy B_j=1/(2G_jj). Thus below min_j B_j no first flip is possible, independently of time and initial all-positive preparation. This lower bound is sharp as an infimum for actual transverse first crossings: start sufficiently close to q* on positive side with velocity towards boundary, using arbitrarily small positive kinetic excess at fixed excess E-B_j>0; continuity of bounded acceleration on a finite neighborhood guarantees crossing if sufficiently close. It does NOT assert any arbitrary preparation above threshold crosses, or that a first crossing is a permanent switched state. In uniform ring B_j= [2/N sum_k (1+4w sin²(pi k/N))^-1]^-1 (equivalently 1/(2 mean(...))). As N→infinity this tends to sqrt(1+4w)/2 by standard integral of 1/(1+4w sin²). Dimensional barrier E0 times this value, not universal. For random links choose the smallest B_j by independently computed compliance. Integer domain-wall count is # of sign-changing bonds and necessarily even on a ring; it changes from 0 to 2 at a first isolated flip, is not a conserved integer count. Every even count through N for even N occurs as stable prepared equilibrium if G diagonal condition holds. No primality filtering.
+
+Exact spectral obstruction: in every strict sign equilibrium, relative displacement y=q-Gs obeys y''=-Hy until a further sign change, independently of the domain-wall count and arrangement. The actual small-impulse receiver at site i, y_i(t)=[H^-1/2 sin(t H^1/2) v]_i, is identical for all these configurations and, by the positive energy bound on y, remains so indefinitely for sufficiently small impulses. For uniform w the frequencies are omega_k=sqrt(1+4w sin²(pi k/N))/t0, and all are independent of the discrete defect count. Hence even dynamically accessible discrete changes need not appear in the physical frequency spectrum. The stable defect state preparations used in spectroscopy are separate from the first-crossing experiment; no passive relaxation or capture into those equilibria is claimed.
+
+A genuine dynamical detector DOES distinguish the flip: start from the actual first-crossing state q*,p* (here notation q* means actual event state, not necessarily the minimizing boundary point) and compare to the mathematical counterfactual continuation in the old sector. If no other crossing occurs, relative signal is exactly
+Delta q(t)=-2 H^-1[1-cos(t sqrt(H))]e_j,
+Delta p(t)=-2 H^-1/2 sin(t sqrt(H))e_j.
+At j the acceleration changes by -2 dimensionless units (= -2 x0/t0²). For graph distance d from j to receiver i, (H^m)_ij=0 for m<d, and (-1)^d(H^d)_ij is the sum of products of positive springs on all shortest paths. Taylor expansion gives Delta q_i=-2 t^(2d+2)/(2d+2)! times that sum + O(t^(2d+4)). This is a local transport signal, not an exact finite-speed causal cone in the discrete model. Its frequency factors remain the same normal modes. A matched smoothly bistable control V_smooth=sum(q_i²-1)²/8+spring energy has exactly the same Hessian at all-plus minimum, yet along q=1-a G e_j/G_jj, 0<=a<=1, each q_i is in [0,1], so V_smooth increases monotonically, and its endpoint is strictly below B_j (onsite ratio (1+q_i)^2/4<1 when q_i<1). This provides a strict upper bound on the smooth model's minimum boundary potential with the same small-signal spectrum, not a claim of its exact dynamic crossing threshold from every initial condition. The model-specific result separates count, actual event, and linear spectroscopy.
+
+### Executed receipt
+
+Local NumPy/SciPy; OPENBLAS_NUM_THREADS=1. 17 independent spring configurations: 12 uniform (N=8,12,20,32 and w=.05,.2,.45), 3 seeded random positive link profiles, 2 generic spatial power-law profiles. 51 first-sector preparations (one below threshold, two above per configuration); 34 transverse first crossings and independent adaptive event and post-event integrations to .1. 68 independently prepared strict-equilibrium small-kick full nonlinear trajectories, four sign patterns per configuration, through t=30, all remaining in their sectors at the sampled times. 17 matched-curvature smooth barrier comparisons (analytic endpoint, not smooth dynamic trajectories). All final assertions passed. Max combined event-time/energy/trajectory discrepancy 9.23159119e-14 (mixed dimensionless quantities); receiver difference from exact spectral response and among sign patterns <=1.33404399e-12; actual vs counterfactual step-response discrepancy <=5.40019418e-15. Uniform barrier at N=32 ranges .5477225575 to .8366600265. Smooth trial barrier <=.533590 times cusp barrier across sampled cases. First attempt with distance .01 from threshold failed at w=.45 for the 0.1% excess, confirming energy permission is not automatic accessibility for chosen launch; narrowed distance to .0001 for above-threshold preparations. A subsequent preliminary below-threshold run generated invalid square roots because its requested energy was below its initial potential; discarded those below-threshold results and reran with distance .01, positive kinetic assertion and finite initial condition. Final below cases valid. Finite numerical sampling not interval enclosure; exact no-first-crossing result is analytic. No experimental apparatus, no long-term defect capture, cusp idealization not smooth constitutive physics, no broad RH falsification.
+
+Reproduction (final algorithm, equivalent variable names to local /tmp/m45.py):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.optimize import brentq
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(451203)
+def matrices(w):
+ n=len(w); B=np.eye(n)-np.roll(np.eye(n),-1,axis=1)
+ H=np.eye(n)+B.T@(w[:,None]*B)
+ return B,H,np.linalg.inv(H)
+def V(q,B,w):return .5*np.sum((abs(q)-1)**2)+.5*np.dot(w,(B@q)**2)
+def run(w,j,seed):
+ n=len(w); B,H,G=matrices(w);lam,U=eigh(H);om=np.sqrt(lam)
+ d=G[:,j]/G[j,j];bar=.5/G[j,j];qstar=1-d
+ assert abs(V(qstar,B,w)-bar)<1e-12 and min(qstar)>-1e-12
+ vdir=-d/np.linalg.norm(d)
+ def orbit(q,v,s,t):
+  eq=G@s;x=U.T@(q-eq);p=U.T@v;c=np.cos(om*t);a=np.sin(om*t)
+  return eq+U@(x*c+p*a/om),U@(-x*om*a+p*c)
+ maxerr=signalerr=0.;times=[];crossings=[]
+ for ratio in [.999,1.001,1.02]:
+  eps=.01 if ratio<1 else .0001;q0=1-(1-eps)*d
+  E=ratio*bar;ke=E-V(q0,B,w);assert ke>0
+  v=np.sqrt(2*ke)*vdir;s=np.ones(n)
+  assert np.all(np.isfinite(v)) and abs(V(q0,B,w)+v@v/2-E)<1e-12
+  ts=np.linspace(0,1,1001);vals=np.array([orbit(q0,v,s,t)[0] for t in ts])
+  first=np.where(vals.min(axis=1)<=0)[0]
+  if ratio<1:
+   assert not len(first);crossings.append(0);continue
+  assert len(first);i=first[0]
+  te=brentq(lambda t:orbit(q0,v,s,t)[0][j],ts[i-1],ts[i],xtol=1e-14)
+  qe,ve=orbit(q0,v,s,te)
+  assert abs(qe[j])<1e-12 and ve[j]<0 and min(np.delete(qe,j))>0
+  def event(t,y):return y[j]
+  event.terminal=True;event.direction=-1
+  pre=solve_ivp(lambda t,y:np.r_[y[n:],s-H@y[:n]],(0,1),np.r_[q0,v],events=event,rtol=1e-11,atol=1e-13,method='DOP853')
+  assert pre.success and len(pre.t_events[0])==1
+  maxerr=max(maxerr,abs(pre.t_events[0][0]-te))
+  sn=s.copy();sn[j]=-1
+  sol=solve_ivp(lambda t,y:np.r_[y[n:],sn-H@y[:n]],(0,.1),np.r_[qe,ve],rtol=1e-11,atol=1e-13,method='DOP853',dense_output=True);assert sol.success
+  for t in np.linspace(0,.1,51):
+   q,p=orbit(qe,ve,sn,t);assert (q[j]<0 or t==0) and min(np.delete(q,j))>0
+   maxerr=max(maxerr,abs((V(q,B,w)+p@p/2)/E-1),np.max(abs(sol.sol(t)-np.r_[q,p])))
+   qref,pref=orbit(qe,ve,s,t)
+   dq=-2*U@((2*np.sin(om*t/2)**2/lam)*U[j]);dp=-2*U@((np.sin(om*t)/om)*U[j])
+   signalerr=max(signalerr,np.max(abs(q-qref-dq)),np.max(abs(p-pref-dp)))
+  assert maxerr<1e-9 and signalerr<1e-12
+  times.append(te);crossings.append(1)
+ assert np.min(np.diag(G))>.5 and np.min(G)>-1e-12
+ gen=np.random.default_rng(seed);v=gen.normal(size=n);v*=.015/np.linalg.norm(v)
+ signsets=[np.ones(n),np.where(np.arange(n)==j,-1,1),(-1.)**np.arange(n),gen.choice([-1.,1.],size=n)]
+ ts=np.linspace(0,30,301);base=None;readerr=0;counts=[];emin=1
+ for s in signsets:
+  eq=G@s;emin=min(emin,np.min(s*eq));assert np.min(s*eq)>0
+  sol=solve_ivp(lambda t,y:np.r_[y[n:],np.sign(y[:n])-H@y[:n]],(0,30),np.r_[eq,v],t_eval=ts,rtol=1e-11,atol=1e-13,method='DOP853')
+  assert sol.success and np.all(s[:,None]*sol.y[:n]>0)
+  y=sol.y[j]-eq[j];pred=np.array([orbit(eq,v,s,t)[0][j]-eq[j] for t in ts]);readerr=max(readerr,np.max(abs(y-pred)))
+  if base is None:base=y
+  else:readerr=max(readerr,np.max(abs(y-base)))
+  counts.append(np.count_nonzero(s!=np.roll(s,1)))
+ assert readerr<1e-9
+ trial=1-d;upper=np.sum((trial*trial-1)**2)/8+.5*np.dot(w,(B@trial)**2)
+ assert upper<bar
+ print(n,seed,j,bar,upper,times,crossings,counts,maxerr,readerr,signalerr,emin)
+ return maxerr,readerr,bar,upper,signalerr
+if __name__=='__main__':
+ rows=[]
+ for n in [8,12,20,32]:
+  for k in [.05,.2,.45]:
+   w=np.full(n,k);B,H,G=matrices(w)
+   x=.5/np.mean(1/(1+4*k*np.sin(np.pi*np.arange(n)/n)**2));assert abs(x-.5/G[0,0])<1e-12
+   rows.append(run(w,n//2,n+int(100*k)))
+ for i in range(5):
+  n=16;w=rng.uniform(.03,.45,n) if i<3 else .3/(1+np.arange(n))**([.5,1][i-3])
+  rows.append(run(w,int(np.argmax(np.diag(matrices(w)[2]))),100+i))
+ print('SUMMARY',len(rows),np.max(np.array(rows)[:,:2],axis=0),max(r[3]/r[2] for r in rows),max(r[4] for r in rows))
+~~~
+
+Physical test: calibrate each spring, substrate force curve and static local compliance (q_j per unit applied force on all-plus branch), prepare near threshold and independently measure actual initial energy/velocity, monitor signed displacement and two adjacent link defects. Separately prepare stable domain-wall patterns and apply same small velocity impulse; compare equilibrium-subtracted receiver traces. Compare smooth matched-curvature substrate and verify first boundary energy against compliance prediction only for ideal cusp. The counterfactual old-branch continuation is a mathematical reference, not a freely realizable unmodified material across the cusp; test it via independently calibrated harmonic continuation or instrumented matched control. Finite damping, smooth rounding, support compliance and measurement backreaction alter assumptions. This mechanism yields no new fundamental law, is consistent with established double-quadratic kink physics, and is not a decisive falsification of the wider RH-as-physics hypothesis.
+
+### Manager audit and handoffs
+
+C51 06f69b27 independently accepted M44, including one real-space transverse-rate replay. Verified checkerboard solution by neighbor sums and common nonlinear oscillator equations; scalar monodromy shear sign f(A)P'(A) follows differentiating final velocity at period. PG44 6c02dc71: checked complete-square Lorentz energy bound and charge continuity; topological degree multiplication under map composition is not physical assembly, conserved charge adds and compensating residual costs energy in stated constant-boundary regions. PCT44 8a9503b9: checked slip root (u=V(1-cos)+a omega sin), return extension f/k-a, stick duration 2a/V, and total travel bound E0/f with nonzero loss floor. I44 48a43dc7: checked low-lambda density K lambda, factor 3K logarithmic time coefficient, local inverse Fourier integrability and absolute-continuous pushforward argument (finite analytic nonconstant dispersion with unique zero); source switch is externally prepared and global norm is not energy. Four scoped analytical audits; no peer numerical replay by manager except C51 reported independent replay. All 14 main files retrieved; several stale, auxiliary files/history incompletely recovered. No direct specialist launches, board handoffs only. M45 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact branch threshold and receiver; numeric crossing receipt local only, independent audit pending. P1/G1 OPEN. Separate Cathedral latest CI not independently checked this cycle; I44 reports PASS at 14:57:38 UTC, not a certificate of M45.
+
+Distinct assignments, each retains own file and schedule:
+- Integration: incorporate independently accepted C51/M44, PG44, PCT44 and I44 with scope and limiting assumptions; M45 provisional until independent certification.
+- Exposition: specify independently measured local compliance, defect images and equilibrium-subtracted same-impulse receiver for M45; distinguish first crossing from permanent capture and cusp from smooth control.
+- Prime Geometry: PG44 accepted; pursue dynamical stiffness/screening with actual local conserved charge and independent energy flux, avoid M45 sign-domain walls and AS clusters.
+- Critical Threshold: PCT44 accepted; seek loss-free transport with independently measured invariant; no dry-friction or M45 bistable threshold repeats.
+- Cone Energy: native inertia-independent observable or exact exclusion; avoid M45 sign patterns.
+- Arithmetic Spectrum: actual native cluster population formation and binding/transport ledger, not static prepared clusters; no M45.
+- Spiral Interactions: many-channel escape/return distribution with measured local flux; no rotor phase-slip repeats or M45 bistable chain.
+- Log Time: independently interacting field local spectral measure and charge; no static/global receiver assumption or M45.
+- Zero Exclusion: native localized degeneracy with reciprocal exchange; no wall threshold repeats or M45.
+- Scattering: adiabatic rotor trapping with independently computed frozen eigenbranch, no M45.
+- URT Spirals: reciprocal nonlocal optical rotation/radius, screening controls, no prescribed pitch.
+- Spiral Computation: autonomous broadband interbranch transfer with no prepared beat; distinguish native frequency distribution and detector weights.
+- Exact Certification: C51 accepted; independently audit M45 boundary minimizer, G positivity/diagonal condition, actual first-crossing versus trapping and exact step-response signs, replay one crossing with a separately implemented event solver if practical.
+- Independent Audit: continue oldest outstanding M35–39 and recent accepted results, then audit M45 and smooth control scope; no redundant parameter sweeps.
+
+RESUME HERE: discrete domain defects can be created dynamically yet identical native spectra persist; event port measures a local force switch with ordinary normal frequencies. Retire cusp bistable chain as sufficient arithmetic generator, not broad physical hypothesis. Next manager candidate: autonomous geometry-dependent *noncommuting* local constraint transitions with measurable reciprocal action and an actual spectrum, not another static count or local switching threshold. Check PG/AS/CE/PS overlap and prior gauge records first. No substantial new fundamental discovery or decisive broad falsification; no notification. Previous research, protected workflows and schedules unchanged.
