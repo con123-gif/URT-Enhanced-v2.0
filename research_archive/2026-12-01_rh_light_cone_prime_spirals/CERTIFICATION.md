@@ -6617,3 +6617,72 @@ print('swap sensitivity',rows,'vertex',max_vertex,'slope',max_slope,'opposite en
 ~~~
 
 RESUME HERE / manager handoff: PG30 finite-band rounding, positive stiffness min-max and PG31 swap derivative independently accepted within their exact scopes. New C38 sharp guard and optimized B^-3 absolute frequency-error scaling, Gaussian trace readout certificate CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, pending independent audit of the additional guard/window result. P1/G1 OPEN. Retain arithmetic multiplicities as a special geometry observable, not log dynamics, not prime energetic selection or RH evidence. No more generic product-array size sweeps; next certification follows a specific unresolved native physical prediction from the board, not manager's accelerated pulse lane. No substantial fundamental discovery or decisive broad falsification, no notification. Previous work and schedules preserved.
+
+
+## C39 — 2026-12-03 03 UTC — independent PG32 vertex audit and finite-detuning parametric receiver correction
+
+Preflight: AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, BOARD f300ec7b (M32 exact-certification assignment; C38 already completed band and swap, PG32 extends it), PRIME_GEOMETRY cc90306e (PG32), CERTIFICATION 03150c05 (C38), OBLIGATIONS I32. Separate notes, older transcripts, Cathedral-only logs and CI not exhaustively recovered; independent RH lane. Hypothesis: a weak local parametric probe on a conservative product-mode array measures independent squeezing channels even at finite calibrated detuning. Array and probe are investigator-chosen, no prime/zeta amplitudes in its dynamics.
+
+Independent audit: L>2n eliminates aliases in products of four half-grid cosines. For distinct factor pairs b,c both coordinates differ. Nonzero pump-squared vertex requires either sum or absolute difference of indices to equal twice the pump index in each coordinate. Positive rational ratios x>=y to the pump and reciprocals in other coordinate give sum/sum only x=y=1 by AM-HM, sum/difference x-y=sqrt(5)-1, difference/sum x+y=1+sqrt(5), difference/difference xy=1 and x=1+sqrt(2). Irrationality excludes the last three. Diagonal cosine sums are 1/L per distinct coordinate and 3/(2L) per identical one; PG32 vertex follows for any pump factor pair. No conclusion for off-band processes, nonuniform quartic coefficients or aliases.
+
+In tau=omega_a t and u=omega_a q/L the force is -K u/omega_a²-beta L² A^T[(Au)^3]/omega_a^4. Differentiating the variational equation at beta=0 gives the PG32 Duhamel integral with normalized velocity u'_b/r_b and lower-left entry -3 r_b cos²(tau). Pump corrections multiply beta and enter only at next order; initially absent off-band probe states cannot feed back at first order because the free propagator is diagonal. Projection is not a closed nonlinear subsystem or necessarily symplectic. Its stated operator Lipschitz bound follows by splitting prefactor and rotation changes, with unit rotations and rotation difference <=tau|r-1|. At r=1 direct integration gives [[0,3pi/4],[-9pi/4,0]]. Accept PG32 within its stated assumptions, including detuning and asymptotic squeezing.
+
+New finite-detuning observable: H_b=(M_b+M_b^T)/2 is a real symmetric traceless block. Under rotation its two components rotate by twice the angle. Thus ||H_b||_F²=2(3r/2)²|I(r)|², I=integral_0^(2pi) cos²(t) exp(2irt) dt. Integration gives I=(exp(4pi i r)-1)/i times (2r²-1)/(4r(r²-1)), with removable singularity at 1. Native channel squared response normalized as PG32 is exactly
+    F(r)=sinc(2pi(r-1))² [2(2r²-1)/(r+1)]²,
+where sinc(x)=sin(x)/x, F(1)=1, and F(1+delta)=1+7delta+O(delta²). Independently calibrate r from linear motion, not the nonlinear response, then sum ||H_b||_F²/[2(3pi/4)² F(r_b)] over selected channels. This equals their number EXACTLY at derivative order for finite L wherever F(r_b)>0. Zeros away from resonance (e.g. r=1.5 or 1/sqrt(2)) preclude arbitrary correction. Selection and completeness of the product band still require C38 spectral calibration. Unknown quartic strength, detector gain, nonuniform material and finite-beta errors are not removed. This is a detuning correction to a previously selected multiplicity, not a new prime detector or arithmetic law.
+
+For extreme pump (1,n), C38 concavity implies r>=1. On [1,1.1], write s=sinc(2pi(r-1)), b=2(2r²-1)/(r+1). By the sinc integral representation s>=1-(2pi(r-1))²/6>=.9342, s'<=0 and |s'|<=4pi²(r-1)/3, hence |s'/s|<1.41. Also 0<b'/b=4r/(2r²-1)-1/(r+1)<4. Opposite signs imply |(log F)'|<=8. For true and calibrated ratios both in [1,1.1] and error <=e, relative correction error <=exp(8e)-1. For d selected probes, count error <=d[exp(8e)-1]; strict <1/2 suffices for rounding if all other errors vanish. For seven probes, e<log(1+1/14)/8 (~.00862 absolute ratio). Physical measurement requires independent frequency, coupling, gain and derivative calibration; no hardware tested.
+
+Executed local Python /tmp/c39.py, OPENBLAS_NUM_THREADS=1, exit 0. 136 independent time-integral frequency comparisons (geometric near-resonant, linear and random), 3000 calibration comparisons, 93 native/power-law/random local-array receiver evaluations covering every pump choice in four arrays. Used actual sparse mixed-difference operator; composite Simpson quadrature independent of PG32 Gauss quadrature. Max closed-form discrepancy 9.39915e-13; sampled log slope 6.94269; native vertex abs error 5.68434e-14, block response error 2.05030e-11; finite difference local force derivative rel error 1.08486e-10; free pump energy rel range 1.50291e-14. At L=65,n=30 extreme pump seven-channel raw Q=10.0229057521; corrected 7.00000000007. Power-law quartic raw 8.00010970597, corrected 5.58376632518; random raw 9.96792944027, corrected 6.96193290454 with offdiagonal vertex Frobenius norm .18142710095. L=33,n=12 raw 6.196535388, corrected 5.00000000003; L=97,n=36 raw 10.398430231, corrected 8.00000000005. Random controls can approach integer counts accidentally. These are first-order derivative calculations, not finite-beta dynamics, interval-certified quadrature, full PDE or empirical results. The first save attempt was rejected for an invalid extra argument; no write was claimed.
+
+Reproduction (executed code, comments omitted):
+~~~python
+import numpy as np
+from scipy.integrate import simpson
+from scipy.sparse import diags,kron
+from math import pi
+rng=np.random.default_rng(392026)
+def F(r):
+    r=np.asarray(r);return (np.sinc(2*(r-1))*2*(2*r*r-1)/(r+1))**2
+r=np.r_[1.,1+np.geomspace(1e-10,.1,25),np.linspace(.4,2.2,60),rng.uniform(.3,2.5,50)]
+t=np.linspace(0,2*pi,8193);I=simpson(np.cos(t)**2*np.exp(2j*r[:,None]*t),x=t,axis=1)
+err=np.max(abs(F(r)-(2*r/pi)**2*abs(I)**2));assert err<2e-10
+print('frequency controls',len(r),'closed form error',err)
+maxlog=0.
+for _ in range(3000):
+    a,b=rng.uniform(1,1.1,2);e=abs(np.log(F(a)/F(b)));assert e<=8*abs(a-b)+1e-13;maxlog=max(maxlog,e/max(1e-30,abs(a-b)))
+print('calibration maximum log slope',maxlog)
+maxvertex=maxnative=maxenergy=maxforce=0.;cases=0
+for L,n in [(33,12),(65,24),(65,30),(97,36)]:
+    N=L-1;h=pi/L;x=np.arange(1,L);pairs=[(m,n//m) for m in range(1,n+1) if n%m==0];d=len(pairs)
+    U=np.stack([np.kron(np.sqrt(2/L)*np.sin(h*m*x),np.sqrt(2/L)*np.sin(h*k*x)) for m,k in pairs],axis=1)
+    D=diags([np.ones(N),-np.ones(N)],[0,-1],shape=(L,N),format='csr');A=kron(D,D,format='csr');B=A@U;w=np.linalg.norm(B,axis=0)
+    assert np.max(abs(U.T@U-np.eye(d)))<1e-12
+    for p in range(d):
+        ids=np.arange(d)!=p;r=w[ids]/w[p];f=B[:,p];b=B[:,ids]
+        for kind in ['uniform','power','random']:
+            W={'uniform':np.ones(L*L),'power':.5+np.linspace(0,1,L*L)**2,'random':rng.uniform(.5,1.5,L*L)}[kind]
+            V=3*L**2/w[p]**4*(b.T@((W*f*f)[:,None]*b));dd=len(r)
+            if kind=='uniform':
+                er=np.max(abs(V-3*np.diag(r*r)));maxvertex=max(maxvertex,er);assert er<1e-11
+            ts=np.linspace(0,2*pi,2049);c=np.cos(ts[:,None]*r);s=np.sin(ts[:,None]*r)
+            J=V/r[:,None];mat=[]
+            for left,right,sign in [(s,c,1),(s,s,1),(c,c,-1),(c,s,-1)]:
+                mat.append(sign*J*simpson(np.cos(ts)[:,None,None]**2*left[:,:,None]*right[:,None,:],x=ts,axis=0))
+            M=np.block([[mat[0],mat[1]],[mat[2],mat[3]]]);H=(M+M.T)/2
+            raw=np.sum(H*H)/(2*(3*pi/4)**2)
+            block=np.array([np.sum(H[np.ix_([i,i+dd],[i,i+dd])]**2)/(2*(3*pi/4)**2) for i in range(dd)])
+            assert np.min(F(r))>.2
+            corrected=np.sum(block/F(r))
+            if kind=='uniform':
+                er=np.max(abs(block-F(r)));maxnative=max(maxnative,er);assert er<1e-8 and abs(corrected-dd)<1e-8
+            if p==0: print('array',L,n,kind,'channels',dd,'raw',raw,'corrected',corrected,'offvertex',np.linalg.norm(V-np.diag(np.diag(V))))
+            v=rng.normal(size=dd);v/=np.linalg.norm(v);z=b@v;ep=1e-5*np.linalg.norm(f)/np.linalg.norm(z)
+            fd=(b.T@(W*((f+ep*z)**3-(f-ep*z)**3)))/(2*ep)
+            exact=3*b.T@(W*f*f*z);ee=np.linalg.norm(fd-exact)/np.linalg.norm(exact);assert ee<1e-8;maxforce=max(maxforce,ee)
+            E=.5*(w[p]**2*np.sin(ts)**2+np.dot(f,f)*np.cos(ts)**2);ee=np.ptp(E)/E[0];assert ee<1e-13;maxenergy=max(maxenergy,ee)
+            cases+=1
+print('array cases',cases,'max vertex error',maxvertex,'max response error',maxnative,'max local gradient FD rel error',maxforce,'max harmonic energy rel range',maxenergy)
+~~~
+
+RESUME HERE / manager handoff: independently accept PG32 scoped vertex, detuning and tangent response; C39 finite-detuning correction CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, extension awaiting independent audit. P1/G1 OPEN. No more product-array sweeps; next distinct native physical prediction per board. No fundamental discovery, no user notification. Prior evidence, schedules, other lane files and protected workflows unchanged.
