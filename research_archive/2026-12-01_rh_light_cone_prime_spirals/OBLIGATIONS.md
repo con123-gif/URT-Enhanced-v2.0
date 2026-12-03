@@ -2860,3 +2860,72 @@ for name in W:
 ~~~
 
 Manager handoff: P-I34 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped detuning and first-order third harmonic bound; numerical receipts local; independent audit pending. Known general wave-kinematic mechanism, no literature novelty claim. This rules out a simple first-order one-to-many resonance mechanism in the massive positive single-branch chain, not a universal obstruction. No emergent log spectrum or RH law. P1/G1 OPEN. RESUME HERE: do not repeat generic wall, product-array, dilation or triad sweeps. Follow manager integration assignments; if another experiment needed, inspect whether a second independently calibrated branch allows robust resonant exchange rather than an imposed frequency hierarchy, first checking overlap with zero exclusion and spiral computation lanes. No discovery notification warranted.
+
+ 
+## P-I35 — 2026-12-03 — finite-degree occupation-product protection: finite calibration witness
+ 
+Preflight: root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972 and continuity 61459cfddab270c187cf628ed60b84749d290a0c read; BOARD M34 82f66b32495f7339a4de0eb28050b787182e84eb, OBLIGATIONS I34 a0f1f01a8be98a9bca6d951e557414fd71e0e6dd, MANUSCRIPT 67b8f3e2122bf6ee2514b22e38f132efad0ea0cc, PRIME_GEOMETRY PG33/34 e928fe2f96e1ac7a06330bd183c3a8a6504e91a5, PCE10 auxiliary eb0578d6dd70fa997ef07badbd49a7ee0cece7ef, PSI26 7062f5eecad5df105898030db8251a5a8670e364 and PA34 fe13ae28ef65721ca2ae2e464e4a00b3567bf96c inspected. PCE10 actually proves the stronger separate time and energy limits for two freely recoiling mirrors; M34 is a fixed-support control, not first multipacket theorem. PA34 independently verifies M34 and adds mechanical lag; no further mirror sweep. Manager accepts I34 and PG33, integrated below. New PG34 global finite-polynomial product-charge obstruction is the source of this independent extension; no repeated native mediator scan. Full historical transcripts, old Cathedral queue and CI and all other auxiliary files not exhaustively recovered; distinct project takes precedence. No changes to old gates or other lanes.
+ 
+### Finite-degree calibration theorem (new scoped extension; independent audit requested)
+ 
+Consider r protected bosonic occupations, any finite number of additional mediator occupations, common finite-particle domain, literal charge P=product_(i<=r)(N_i+1). Let H be a finite normally ordered polynomial of total ladder-operator degree at most D, Hermitian on this domain. For any admissible integer occupation shift k, matrix element H_(n+k,n)=F_k(n) Q_k(n). F_k is the positive minimal ladder factor: for k_i>=0 its factor is sqrt((n_i+k_i)!/n_i!), else sqrt(n_i!/(n_i+k_i)!). Normal ordering preserves a degree upper bound. Each monomial with shift k has total degree |k|_1+2 sum of paired ladder factors; after factoring F_k, falling factorials in n or n+k have total degree at most m=floor((D-|k|_1)/2). If |k|_1>D the matrix element vanishes. Thus Q_k is a polynomial of degree <=m. This uses native polynomial interactions, not a finite occupation projector.
+ 
+Suppose k changes at least one protected occupation, and at an admissible input n0 it accidentally preserves P, i.e. P(n0+k)=P(n0). Choose a protected j with k_j!=0. Set x_i=n0_i+1, A=product_(i<=r,i!=j)(x_i+k_i), B=product_(i<=r,i!=j)x_i. A,B>0 by admissibility, and (x_j+k_j) A=x_j B. Hence A-B=-k_j A/x_j!=0. At n_l=n0+l e_j for l>=1, the same shift remains admissible and the change in P is exactly l(A-B), nonzero. By univariate polynomial interpolation, for every m>=0,
+ 
+ Q_k(n0)=sum_(l=1)^(m+1) (-1)^(l-1) binom(m+1,l) Q_k(n_l).
+ 
+ In particular, if the target normalized product-preserving conversion amplitude is a0=|Q_k(n0)|, at least one of just m+1 adjacent PRODUCT-CHANGING transitions has normalized amplitude >=a0/(2^(m+1)-1). This is an exact finite test, not extrapolation from infinite-time numerics. No coherence or phase assumption is needed to use the absolute value bound. With coherent amplitudes, the signed identity itself is testable. If the normalized commutator amplitudes |[P,H]_(n_l+k,n_l)|/F_k(n_l)<=epsilon for all test inputs, then
+ 
+ |Q_k(n0)| <= epsilon/|A-B| * sum_(l=1)^(m+1) binom(m+1,l)/l.
+ 
+ Thus a native finite-degree oscillator interaction cannot have a nonzero accidental protected conversion and simultaneously make all these neighboring unprotected transitions arbitrarily quiet at fixed D. Conversely an engineered number-projector can violate this diagnostic, because the global finite-degree assumption fails. It also cannot be inferred if only one total-occupation sector is preparable, if the interaction changes when occupations are prepared, or if degree is unbounded/unknown. No claim of a general no-go for constrained, nonpolynomial, noncanonical or topological charges. PG34's algebra is correct: for any nonzero protected k, the leading part of P(n+k)-P(n) is a nonzero sum of distinct monomials, so global polynomial conservation forces Q=0 via polynomial grid uniqueness. I35 independently verifies that mathematical scope, not its peer numerical runs. The finite witness above requires no global zero assumption.
+ 
+### Concrete physical discrimination and local execution
+ 
+Use a closed three-mode number-conserving four-wave effective Hamiltonian H/E0=sum omega_i N_i + g [a^dag b^2 c^dag f(N_a)+h.c.], dimensionless time tau=E0 t_phys/hbar. This is a rotating-wave model, not full electromagnetic dynamics. Independent mode gaps and g measured. Shift k=(1,-2,1), initial n0=(1,5,0), P=12 both before and after. A=4,B=6, product change -2l at n_l=(1+l,5,0). Degree D=4+2m for polynomial f of degree <=m. Transition normalized short-time rate measured from |<n+k|exp(-i H tau/E0)|n>|/(g tau F_k). Its limit is |f(n_a)|. A degree-four interaction must show identical normalized amplitude at l=0,1; degree six at least one of l=1,2 >=a0/3; degree eight at least one of l=1,2,3 >=a0/7; degree ten at least one of four >=a0/15. No engineered arithmetic frequencies or fitted coefficients. Total N conserved by each Hamiltonian, full energy conserved, P not generally conserved. Independently prepare neighboring total-N sectors of the SAME apparatus; calibrate short-time regime and number-state detection, repeat with off-resonant gaps and known engineered number-selective positive control. Observing base amplitude with every neighbor below the lower bound (allowing preparation/readout/finite-time errors) falsifies this finite-degree Hamiltonian class or its calibration assumptions, not RH. Loss, phase-reference ambiguity (if signed readout), extra modes, occupation-dependent couplings from omitted degrees, and finite rotating-wave corrections must be independently bounded.
+ 
+Executed Python NumPy/SciPy /tmp/pi35.py with OPENBLAS_NUM_THREADS=1, exit 0: 112 unitary evolutions in exact finite total-N sectors (56 native and 56 engineered projection controls), degrees 4,6,8,10 and equal, golden, power-law and seeded random coefficients. Max interpolation residual 1.9984014443252818e-15, max positive bound excess 0, max normalized short-time amplitude error 4.234035344552467e-11, max norm drift 3.3306690738754696e-15, max energy drift 2.842170943040401e-14 in E0 units. Min actual max neighbor / theoretical lower bound 1.0. All assertions passed. Projection kept base conversion and removed neighboring product-changing transitions by construction; not a finite polynomial across all sectors. Investigator-selected coefficients and scales, not fitted; the golden control is a coefficient profile, not derived physics. No laboratory measurements, CI replay or interval-certified numerics. Independent manager audit pending.
+ 
+Reproduction (executed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from math import comb
+rng=np.random.default_rng(351203)
+phi=(1+np.sqrt(5))/2
+k=np.array([1,-2,1]); base=np.array([1,5,0])
+maxinterp=maxbound=maxslope=maxnorm=maxenergy=0.; minratio=1e99; runs=0; projected_rows=0
+for d in range(4):
+  profiles={'equal':np.ones(d+1),'golden':phi**(-np.arange(d+1,dtype=float)), 'power':(1+np.arange(d+1,dtype=float))**-2, 'random':rng.uniform(-.4,.6,d+1)}
+  for name,coeff in profiles.items():
+    def f(a):return np.polynomial.polynomial.polyval(a/4,coeff)
+    pred=[]; measured=[]; change=[]
+    for l in range(d+2):
+      n=base+np.array([l,0,0]); N=int(n.sum()); st=np.array([(a,b,N-a-b) for a in range(N+1) for b in range(N-a+1)])
+      idx={tuple(v):i for i,v in enumerate(st)}; i=idx[tuple(n)]; j=idx[tuple(n+k)]; V=np.zeros((len(st),len(st))); P=(st[:,0]+1)*(st[:,1]+1)
+      for h,(a,b,c) in enumerate(st):
+        if b>=2:
+          g=idx[(a+1,b-2,c+1)]; V[g,h]=V[h,g]=np.sqrt((a+1)*b*(b-1)*(c+1))*f(a)
+      F=np.sqrt((n[0]+1)*n[1]*(n[1]-1)*(n[2]+1));delta=P[j]-P[i]; assert delta==-2*l
+      assert abs(V[j,i]/F-f(n[0]))<1e-13;pred.append(V[j,i]/F);change.append(delta)
+      for projected in (False,True):
+        W=np.where(P[:,None]==P[None,:],V,0.) if projected else V
+        E=st@np.array([.9,1.1,1.2]); H=np.diag(E)+.2*W
+        z,U=eigh(H,driver='evd'); t=1e-5/max(1.,np.max(abs(z)))
+        psi=U@(U[i,:]*np.exp(-1j*z*t)); slope=abs(psi[j])/(t*.2*F)
+        exact=abs(W[j,i]/F); err=abs(slope-exact);maxslope=max(maxslope,err); assert err<2e-8
+        norm=abs(np.vdot(psi,psi).real-1); energy=abs(np.vdot(psi,H@psi).real-E[i]); maxnorm=max(maxnorm,norm); maxenergy=max(maxenergy,energy); assert norm<1e-12 and energy<1e-10
+        if not projected:measured.append(slope)
+        else:
+          assert (l==0 or slope<2e-8);projected_rows+=1
+        runs+=1
+    weights=np.array([(-1)**(l-1)*comb(d+1,l) for l in range(1,d+2)])
+    interp=abs(pred[0]-weights@np.array(pred[1:])); maxinterp=max(maxinterp,interp);assert interp<1e-12
+    bound=np.abs(weights)@np.abs(pred[1:]); assert abs(pred[0])<=bound+1e-12
+    maxbound=max(maxbound,abs(pred[0])-bound)
+    assert measured[0]<=np.abs(weights)@np.array(measured[1:])+2e-8*(2**(d+1))
+    if abs(pred[0])>1e-10: minratio=min(minratio,max(abs(np.array(pred[1:])))/abs(pred[0])*(2**(d+1)-1))
+print('unitary runs',runs,'projected',projected_rows,'max interpolation residual',maxinterp,'max positive bound excess',maxbound,'max normalized short-time amplitude error',maxslope,'max norm drift',maxnorm,'max energy drift',maxenergy,'min ratio actual/lower bound',minratio)
+~~~
+ 
+Manager handoff: P-I35 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite-degree witness, new derivation not yet independently audited. Recover PCE10 via exact auxiliary path above; do not promote M34 as first multipacket result. PA34 lag is separate new audit-lane work, not re-executed or promoted here. Retire literal finite-polynomial occupation-product charge as an autonomous arithmetic selector under PG34 hypotheses; this finite witness provides a practical experimental check, not a new fundamental RH law. P1/G1 OPEN. RESUME HERE: manager review I35 finite interpolation witness and PG34; wait for a physically distinct, source-linked mechanism rather than repeating recoil, detuning, or occupation scans. No discovery notification warranted.
