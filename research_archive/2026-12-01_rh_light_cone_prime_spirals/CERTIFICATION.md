@@ -7330,3 +7330,91 @@ print('I1 native',[(str(xi),d,g) for I,xi,m,c,d,g in controls if I==1 and m=='1'
 ~~~
 
 Manager handoff: M41 analytic connection sign, chart behavior, inverse proof, and dimensional physical observable independently accepted. Rigid-rotation control is particularly important experimentally: same shape and pair-energy record, different orientation readout. Existing M41 closed-cycle numerical receipts were not rerun; this is independent finite-interval real-coordinate corroboration. Physical discriminator is to track all vortex positions, independently calibrate circulation and impulse, remove shape connection and known background rotation; test 1/I law across independent triangle shapes and multiple impulses. Finite-core effects, boundaries, viscosity, compressible radiation and laboratory calibration remain unresolved. The ideal point vortex dynamics does not establish finite propagation, arithmetic spectrum or RH. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic statement. No substantial fundamental discovery or broad decisive falsification; do not notify. RESUME HERE: M41 assigned audit paid, await distinct manager finite-propagation mechanism; no further vortex sweeps. Prior records, protected workflows and schedules unchanged.
+
+
+## C49 — 2026-12-03 — independent M42 relativistic rarefaction audit; massive-fluid causal-front control
+
+Preflight: AGENTS 8db0201d; continuity 61459cfd; state 9ae17501 as recorded by M42 (opening section fetched separately); log f75c47f2; protocol ca67d897; separate Cathedral summary a72a2d7e at 12:46:37 UTC, not a certificate of this work. BOARD ca3a1292 M42 explicitly assigns exact certification; previous C48 da67f8ff. M42 source credits standard relativistic Riemann theory; independently checked literature metadata/normal-flow rarefaction context in Martí/Müller https://doi.org/10.12942/lrr-2003-7 and https://doi.org/10.1007/LRCA-2015-3. No claim of novel hydrodynamics; no full auxiliary archive or earlier conversation review. No competing fluid model beyond the independent constitutive control below.
+
+Hypothesis: can conservation and finite-speed causal propagation select a half-power energy threshold independently of constitutive law and observer? Audit M42 and test independently specified massive-fluid power-law EOS, where even coincidence of the vacuum front with the null cone is not guaranteed.
+
+Analytic audit: ACCEPT M42 within stated 1D ideal barotropic assumptions. With signature (-,+), u=(cosh y,sinh y), n=(sinh y,cosh y), projections u and n of stress divergence give D e+(e+p) S y=0 and (e+p) D y+S p=0. For f(x/t), D f/S f=(v-xi)/(1-v xi)=a on the left characteristic fan xi=(v-a)/(1-av); dy/de=-a/(e+p). For p=a²e constant, y=-(a/(1+a²))log e. Define k=(1+a²)/(2a), beta=k-1, B=(1+a)/(1-a), r=exp(-2y). Then e=r^k, xi=(1-Br)/(1+Br), delta=2Br/(1+Br), E=r^beta[(1+a²)(1+r)²/4-a²r]. Hence M42's coefficient C=(1+a²)(2B)^(-beta)/4, beta=(1-a)^2/(2a) and the golden root a=(3-sqrt(5))/2 for beta=1/2 are correct. Rest energy exponent k, lab energy exponent beta, lab sqrt-energy exponent beta/2, integrated strip exponent beta+1 are distinct observables. For finite longitudinal observer rapidity h, y'=y-h and r'=exp(2h)r, delta'=2Br'/(1+Br'); E' has the SAME beta with coefficient C exp[-2h(beta+1)]. This is covariance of the leading exponent under fixed finite boosts, not equality of energy densities or Lorentz invariance of a detector signal. The projection units are correct: t=c t_phys/ell, energy per transverse area epsilon0 ell, momentum epsilon0 ell/c, energy flux c epsilon0 M. Half-space setup has infinite total energy; global balances refer only to finite fan strip with flux from left rest material.
+
+Exact finite strip control: for either EOS d(M-xi E)/dxi=-E and d(F-xi M)/dxi=-M, so integrate from xi to front to get integral E=M-xi E, integral M=F-xi M; all front terms vanish. No need to infer edge slope from grid cells. For constant EOS the latter quantities evaluated as delta E-(E-M), delta M-(M-F) avoid subtracting almost equal fluxes, with E-M=e[(1-w)+(1+w)r]/2 and M-F=e[(1-w)-(1+w)r]/2 for w=a². Leading strip energy is C delta^(beta+1)/(beta+1). M42 variable-EOS asymptotic also correct for e+p>0, positive subluminal sound speed and monotone fan: corrections O(e^q) to sound speed give an integrable correction to dy/dlog e, and a finite multiplicative prefactor change, not a forced beta. No independent variable-EOS grid replay.
+
+Distinct control: rest-mass-bearing isentropic relativistic gas p=K rho^Gamma, e=rho+p/g, g=Gamma-1 in (0,1), K>0; rho is rest mass energy density in c=1 units. Normalize initial rho=1, so initial e0=1+K/g, not 1. Then de/d rho=(e+p)/rho, a²=Gamma p/(e+p)=g(h_enthalpy-1)/h_enthalpy, h_enthalpy=(e+p)/rho. This is causal for all rho>0, with a→0 as rho→0. Riemann invariant gives y(rho)=integral_rho^1 a(s)ds/s. Direct substitution of a yields y(a)=2/sqrt(g)[atanh(a0/sqrt(g))-atanh(a/sqrt(g))], a0=sqrt(Gamma K/(1+Gamma K/g)). Front speed v_f=tanh(y(0))<1 for every finite K. The causal light cone bounds the domain but is not the vacuum material front. Monotonicity follows dxi/da=-(1-xi²)[2/(g-a²)+1/(1-a²)]<0. As a↓0, rho=[a²g/(Gamma K(g-a²))]^(1/g), v_f-xi~(1-v_f²)(1+2/g)a, and E~cosh²(y(0))rho. Thus the local lab energy vanishes with power 2/g relative to the material front, not a null-front half-power. This is a conventional physical counterexample to *universality* under conservation and finite signal speed alone, not evidence against RH or a new universal law. It also makes precise M42's rest mass caveat. No arithmetic inputs.
+
+Executed independent local Python SciPy adaptive quadrature of 32 constant-EOS strips, 8 whole-fan balances, 24 finite-boost comparisons, 32 massive-EOS strip integrals, 8 massive near-front slope estimates and 8 independent density-coordinate rapidity integrals. These are exact-profile checks, not new PDE time evolutions; M42 finite-volume runs not replayed. All assertions succeeded on first execution. Maximum constant-EOS strip relative balance error 3.6928571312e-11, limiting strip coefficient relative error 8.5391741234e-8 at delta=1e-7, boost slope absolute error 1.59720717e-6 and coefficient relative error 1.10441676e-8. Massive strip relative balance error 9.2276186692e-12, slope discrepancy 6.8081872814e-5. For Gamma=4/3 and K=.03, .2 the front speeds .8265699436 and .9924476207, exponent 6. For Gamma=5/3 same K choices speeds .5801615044 and .9235929342, exponent 3. Four random controls give front speeds .9112962736, .9795452079, .9965843700, .9986246379 and exponents 3.4415406467, 5.9611159337, 7.5468259025, 7.9944087856. All parameters investigator-selected; golden half deliberately targeted in constant EOS control. No numerical error interpreted as interval certification. No lab data, finite-mean-free-path modeling, or CI execution claimed.
+
+Reproduction (executed local code, OPENBLAS_NUM_THREADS=1):
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+rng=np.random.default_rng(491203)
+# dimensionless units c=1. Constant EOS fan parameter r=exp(-2y), 0 at front.
+def linear(r,a):
+    w=a*a; k=(1+w)/(2*a); B=(1+a)/(1-a)
+    e=r**k; ep=r**(k-1); xi=(1-B*r)/(1+B*r)
+    E=ep*((1+w)*(1+r)**2/4-w*r)
+    M=ep*(1+w)*(1-r*r)/4
+    F=ep*((1+w)*(1-r)**2/4+w*r)
+    dxi=2*B/(1+B*r)**2
+    return xi,E,M,F,dxi
+err=[]; slopes=[]; strip=[]
+for a in [.25,1/np.sqrt(3),.8,(3-np.sqrt(5))/2,*rng.uniform(.2,.85,4)]:
+    b=(1-a)**2/(2*a); B=(1+a)/(1-a)
+    C=(1+a*a)/4*(2*B)**(-b)
+    for delta in [.2,.02,1e-4,1e-7]:
+        r=delta/(B*(2-delta));xi,E,M,F,_=linear(r,a)
+        q=np.array([quad(lambda s:linear(s,a)[j]*linear(s,a)[4],0,r,epsabs=1e-25,epsrel=2e-10)[0] for j in [1,2]])
+        # cancellation-free M-xi E, F-xi M
+        k=(1+a*a)/(2*a); e=r**k; w=a*a
+        em=e*((1-w)+(1+w)*r)/2
+        mf=e*((1-w)-(1+w)*r)/2
+        rhs=np.array([delta*E-em,delta*M-mf])
+        # M-F = e*((1-w)-(1+w)r)/2
+        er=np.max(abs(q/rhs-1));err.append(er);assert er<1e-8
+        if delta==1e-7:
+            strip.append(abs(q[0]/(C*delta**(b+1)/(b+1))-1))
+            assert abs(E/(C*delta**b)-1)<1e-6
+    q=[quad(lambda s:linear(s,a)[j]*linear(s,a)[4],0,1,epsabs=1e-12)[0] for j in [1,2]]
+    assert max(abs(np.array(q)-[a,a*a]))<1e-9
+    # local exponent in boosted frame: transform r and characteristic gap without subtracting near 1
+    for h in [-.8,.4,1.1]:
+        ds=np.array([1e-6,1e-9]);r=ds/(B*(2-ds));rp=r*np.exp(2*h);dp=2*B*rp/(1+B*rp)
+        k=(1+a*a)/(2*a);Eprime=r**k*((1+a*a)*(1+rp)**2/(4*rp)-a*a)
+        sp=np.log(Eprime[1]/Eprime[0])/np.log(dp[1]/dp[0]);cp=C*np.exp(-2*h*(b+1));rel=abs(Eprime[-1]/(cp*dp[-1]**b)-1)
+        assert abs(sp-b)<1e-5 and rel<1e-6;slopes.append([abs(sp-b),rel])
+print('linear: strips',len(err),'max balance relative',max(err),'asymptotic strip relative',max(strip),'boost tests',len(slopes),'max slope and coefficient errors',np.max(slopes,axis=0))
+# Massive polytrope: rho0=1, p=K rho^Gamma, e=rho+p/g; a=sound speed.
+def mass(a,G,K):
+    g=G-1; a0=np.sqrt(G*K/(1+G*K/g));
+    H=g/(g-a*a); rho=(a*a*g/(G*K*(g-a*a)))**(1/g);p=K*rho**G;e=rho+p/g
+    Y=2/np.sqrt(g)*(np.arctanh(a0/np.sqrt(g))-np.arctanh(a/np.sqrt(g)))
+    xi=np.tanh(Y-np.arctanh(a));v=np.tanh(Y); E=(e+p)*np.cosh(Y)**2-p;M=(e+p)*np.cosh(Y)**2*v;F=M*v+p
+    jac=(1-xi*xi)*(2/(g-a*a)+1/(1-a*a))
+    vf=np.tanh(2/np.sqrt(g)*np.arctanh(a0/np.sqrt(g)))
+    # gap via tanh(A)-tanh(A-q) = tanh(q)*(1-vf^2)/(1-vf*tanh(q))
+    z=np.tanh(2/np.sqrt(g)*np.arctanh(a/np.sqrt(g))+np.arctanh(a));gap=z*(1-vf*vf)/(1-vf*z)
+    return xi,E,M,F,jac,vf,gap,a0
+merr=[];slopeerr=[]
+controls=[(4/3,.03),(5/3,.03),(4/3,.2),(5/3,.2),*zip(rng.uniform(1.2,1.8,4),rng.uniform(.02,.25,4))]
+for G,K in controls:
+    g=G-1;a0=mass(0,G,K)[-1];vf=mass(0,G,K)[5]
+    for f in [1,.4,.04,.004]:
+        a=a0*f;xi,E,M,F,_,_,_,_=mass(a,G,K)
+        q=np.array([quad(lambda s:mass(s,G,K)[j]*mass(s,G,K)[4],0,a,epsabs=1e-27,epsrel=2e-10)[0] for j in [1,2]])
+        rhs=np.array([M-xi*E,F-xi*M]);e=np.max(abs(q/rhs-1));merr.append(e);assert e<1e-8
+        if f==1:assert max(abs(q-[a0*(1+K/g),K]))<1e-10
+    c=[mass(a0*f,G,K) for f in [1e-5,1e-7]]
+    slope=np.log(c[1][1]/c[0][1])/np.log(c[1][6]/c[0][6]);slopeerr.append(abs(slope-2/g));assert abs(slope-2/g)<1e-4
+    assert vf<1 and vf>0
+    # independently integrate differential invariant in rho, using u=sqrt(rho**g)
+    yn=quad(lambda u:2*np.sqrt(G*K/(1+G*K/g*u*u))/g,0,1,epsabs=1e-12)[0]
+    assert abs(np.tanh(yn)-vf)<1e-12
+    print('massive',G,K,'a0',a0,'vf',vf,'exponent',2/g,'slope',slope)
+print('massive strip tests',len(merr),'max relative',max(merr),'slope error',max(slopeerr))
+~~~
+
+Manager handoff: accept M42 projection, physical units, null-front coefficient, readout distinction, variable-EOS asymptotic and fan balances; boost control and independent massive-fluid front counterexample strengthen scope. Experimentally independently measure the low-density EOS and front speed, distinguish mass-carrying fluid versus massless barotrope and compare integrated stress flux with boundary state; do not fit unresolved edge cells. No new prime, zeta or RH physics established, no substantial new fundamental discovery or broad decisive falsification; no notification warranted. Scoped M42 and added controls CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING. Added controls await independent audit. RESUME HERE: M42 assignment paid; do not repeat fluid EOS sweeps, follow manager's distinct coupled localized field and local stress-transfer assignment when published. Prior evidence, old gates, workflows and schedules unchanged.
