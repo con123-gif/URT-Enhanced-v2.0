@@ -7170,3 +7170,88 @@ print('runs',len(rows),len(ref),'maxerr',np.max(np.array(rows)[:,3:5],axis=0),'r
 Physical experiment: independently measure linear K and single-site nonlinear frequency versus excitation norm; prepare calibrated one-site excitation without driving after preparation, measure total norm/energy, time-resolved occupation and phase at launch site. Vary norm while keeping K, material and bare local frequency fixed. Compare site population with exact all-time lower bound and local phase residual with independently measured couplings; deliberately add known uniform detuning as a null control. Losses, finite dynamic range, preparation error and nonlinear coupling beyond onsite DNLS invalidate ideal bound unless accounted for. Power-law model is effective nonlocal, not a relativistic signal model. Finite simulations not actual device measurements, no independent CI replay or laboratory validation. No prime emergence or critical-line mechanism. Standard nonlinear trapping physics.
 
 Manager handoff: C42 domain audit already covered by C43; C46 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact sufficient trapping and phase inequalities and executed finite controls. Generic energy trapping occurs without arithmetic and persists in matched-energy-normalized nonlocal/disordered controls. No substantial new physical discovery or decisive broad falsification; no notification warranted. Retire local single-excitation Kerr trapping as sufficient arithmetic selector; do not repeat trap curves or tune to zeta modes. P1/G1 OPEN. RESUME HERE: request distinct native interaction where autonomous composition of excitations changes their measured conserved quantities, rather than a local frequency shift, after checking PG, PCT and scattering lane overlaps; independently audit assigned results if available. Preserve prior evidence, protected files, schedules and other specialists' notes.
+
+
+## C47 — 2026-12-03 — independent M40 optical-piston audit and finite-perturbation branch test
+
+Preflight: AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, state 9ae17501, research protocol ca67d897, BOARD M40 d1ba6f15, C46 ccd89b7a. M40 explicitly assigns independent Jacobian and event branch audit. Prior C45 tuned mediator and C46 nonlinear trapping are distinct; no new competing model. The archive-local CONTINUITY_PROTOCOL path returned 404; canonical docs path succeeded. Full auxiliary archives, Cathedral queue and CI summary not reviewed; no Cathedral modifications or CI replay. User's independent physics lane takes precedence.
+
+Physical hypothesis under audit: energy-conserving optical recoil may have neutral linear frequencies but secular observable timing/position response. Independently reconstruct two reflecting packets, a massive movable mirror and immobile boundaries, in units L, L/c, Mc². No springs, external power, prime or zeta inputs. Fixed walls exchange momentum but no energy. On the pre-left-impact section (x,y,A,l), y is the unfolded right-ray coordinate, A=exp(rapidity), r=U-gamma(A)-l. Physical right position is 1-|y-1|. Independent four-event simulation below folds both rays and resolves actual earliest wall or mirror event, rather than using the alternating-branch map to evolve.
+
+Analytic audit: left impact light-cone momentum gives B=A+2l, l'=l/(AB); right impact C=1/(1/B+2r), r'=rBC. Both conserve gamma+l+r and local total momentum of mirror and incident ray. Between moving impacts define v=(B²-1)/(B²+1), w=(C²-1)/(C²+1), t=(y-x)/(1+v), X=x+vt, d=(X+x-t)/(1-w), Z=X+wd. Strict sufficient branch requirements at physical section: 0<x<1, x<y<2-x, l,r>0; t>0 and t<2x/(1-v); d>0 and d<2(1-X)/(1+w); 0<X,Z<1. These compare candidate opposite-side impacts with next same-side impacts, including fixed-wall reflections in the unfolded times. At the periodic solution a in (0,1), e=(1/a-a)/2, beta=(1-a²)/(1+a²), p=1/(2+beta), (x,y,A,l)=(p,1,a,e), B=1/a, C=a, X=1-p, t=d=p. Both candidate-time margins equal 2p/(1-beta)-p=(a²+1)/(a²(a²+3))>0. Thus a genuine open neighborhood has this event order for one return; not an all-time claim for energy perturbations. Symbolic fixed point and full Jacobian independently obtained by differentiation, exactly matching M40. With T=a^4+2a²-1, charpoly=(lambda²-T lambda+1)^2, R=J²-TJ+I has R²=0 and R13=4a³(a²-1)(a²+1)(a²+2)/(a²+3) nonzero. Since -1<T<2 and J real, both conjugate multipliers have size-two Jordan blocks. Secular linear response follows, not nonlinear instability by itself.
+
+Additional exact physical null: hold pulse energies and pre-impact rapidity at the fixed internal state and perturb geometry only. The internal map stays fixed, and on the alternating branch the spatial return is exactly affine, not just tangent. With q=a², the position block P has diagonal T/2 and off-diagonal b=(1-q²)/2>0, c=-(q+1)(q+3)/2<0, det P=1. Direct multiplication gives P^T diag(-c,b) P=diag(-c,b); the corresponding positive quadratic geometry deviation is invariant. A sufficiently small invariant ellipse stays inside the open branch neighborhood, proving local nonlinear stability under geometry-only perturbations (not general perturbations). This supplies a physically realizable control instead of deleting a tangent block.
+
+Executed /tmp/c47.py with Python NumPy/SymPy, OPENBLAS_NUM_THREADS=1. Exact symbolic assertions succeeded; no failed run. Five a values .35,.55,.75,.90,.97, six directions each (geometry, internal energy redistribution at fixed U, four seeded random directions), centered ±1e-8 and 120 returns = 60 trajectories. Another 30 finite one-sided trajectories (geometry or energy redistribution, perturbation .001,.0001,.00001, up to 1000 returns). Independent folded event resolution processed 132716 fixed/moving-wall events (excluding initial impact and branch-exit event); maximum relative energy drift 1.3322676295501878e-15, maximum absolute moving-impact momentum residual 8.881784197001252e-16 in Mc units, maximum relative L² tangent discrepancy 1.8352129595518042e-7. At a=.9, .001 geometry displacement max norm .0044780137094 over all 1000 returns; matched internal-energy displacement reached .5296393712 before leaving alternating branch after 66 completed returns. At .0001 the same branch ended after 621 returns, max .50451357599; at .00001 no exit by 1000, max .08202655004. At a=.97 internal .001/.0001/.00001 gave 17/166/1000 completed returns (last censored), geometry controls all 1000 with maxima .0081658983/.00081658983/.00008165898. At a=.35 no finite run left branch by 1000. These are finite-window branch exits, not global Lyapunov instability, not chaotic divergence, nor evidence for universal inverse-amplitude scaling. Random directions are perturbation controls; generic power-law stiffness is not relevant to ideal massless recoil and was not substituted. No actual laboratory, full Maxwell field, finite pulse, exact interval error or broad arithmetic-specific conclusion. All values and horizons investigator-selected; no fit to RH.
+
+Executed reproduction:
+~~~python
+import numpy as np
+import sympy as s
+from numpy.linalg import norm
+
+def vel(a):return (a*a-1)/(a*a+1)
+def gam(a):return (a+1/a)/2
+
+def fixed(a):
+ b=-vel(a);e=(1/a-a)/2
+ return np.array([1/(2+b),1.,a,e]),gam(a)+2*e
+
+def audit_symbolic():
+ x,y,A,l,U,a=s.symbols('x y A l U a', positive=True)
+ r=U-gam(A)-l;B=A+2*l;v=vel(B);t=(y-x)/(1+v);X=x+v*t
+ C=1/(1/B+2*r);w=vel(C);d=(X+x-t)/(1-w)
+ f=s.Matrix([X+w*d,2-X-d,C,l/(A*B)])
+ e=(1/a-a)/2;beta=-vel(a);p=1/(2+beta)
+ sub={x:p,y:1,A:a,l:e,U:gam(a)+2*e}
+ J=f.jacobian([x,y,A,l]).subs(sub,simultaneous=True).applyfunc(s.factor)
+ q=a*a;T=q*q+2*q-1;R=(J*J-T*J+s.eye(4)).applyfunc(s.factor)
+ lam=s.symbols('lam'); assert s.factor(J.charpoly(lam).as_expr()-(lam**2-T*lam+1)**2)==0
+ assert (R*R).applyfunc(s.factor)==s.zeros(4)
+ assert s.factor(R[0,2]-4*a**3*(a*a-1)*(a*a+1)*(a*a+2)/(a*a+3))==0
+ assert (f.subs(sub,simultaneous=True)-s.Matrix([p,1,a,e])).applyfunc(s.factor)==s.zeros(4,1)
+ print('Jacobian',J,'R13',R[0,2]);print('first event margin',s.factor(2*p/(1-beta)-p));print('second event margin',s.factor(2*p/(1-beta)-p))
+ return s.lambdify(a,J,'numpy')
+
+def folded(z,U,cycles):
+ x,y,a,l=map(float,z);r=U-gam(a)-l;P=x;Q=1-abs(y-1);dl=1;dr=-1 if y<=1 else 1
+ b=a+2*l;l=l/(a*b);a=b;dl=-1
+ rows=[];energyerr=0.;momerr=0.;count=0;last=0;times=[];t=0.
+ while len(rows)<cycles:
+  v=vel(a);cand=[P if dl<0 else np.inf,1-Q if dr>0 else np.inf,(x-P)/(1-v) if dl>0 else np.inf,(Q-x)/(1+v) if dr<0 else np.inf]
+  event=int(np.argmin(cand));dt=cand[event];assert dt>=-1e-12 and np.isfinite(dt)
+  dt=max(0.,dt);x+=v*dt;P+=dl*dt;Q+=dr*dt;t+=dt
+  assert -1e-10<=P<=x+1e-10 and x-1e-10<=Q<=1+1e-10 and l>0 and r>0
+  if event==0:P=0.;dl=1
+  elif event==1:Q=1.;dr=-1
+  elif event==2:
+   if last==0:return np.array(rows),energyerr,momerr,count,np.array(times)
+   P=x;rows.append([x,Q if dr<0 else 2-Q,a,l]);times.append(t);last=0
+   old=(a-1/a)/2+l-r;b=a+2*l;l=l/(a*b);a=b;dl=-1
+   momerr=max(momerr,abs((a-1/a)/2-l-r-old))
+  else:
+   if last==1:return np.array(rows),energyerr,momerr,count,np.array(times)
+   Q=x;last=1;old=(a-1/a)/2-l-r;b=1/(1/a+2*r);r=r*a*b;a=b;dr=1
+   momerr=max(momerr,abs((a-1/a)/2-l+r-old))
+  energyerr=max(energyerr,abs((gam(a)+l+r)/U-1));count+=1
+ return np.array(rows),energyerr,momerr,count,np.array(times)
+
+if __name__=='__main__':
+ Jfun=audit_symbolic();rng=np.random.default_rng(471203);maxerr=maxe=maxm=0.;runs=events=0
+ for a in [.35,.55,.75,.9,.97]:
+  z,U=fixed(a);J=Jfun(a);n=120;Ns=np.arange(1,n+1);powers=np.array([np.linalg.matrix_power(J,k) for k in Ns]);p=z[0]
+  for v in [np.eye(4)[0],np.eye(4)[3],*rng.normal(size=(4,4))]:
+   v=v/norm(v);eps=1e-8
+   plus,e,m,c,tt=folded(z+eps*v,U,n);minus,ee,mm,cc,ttt=folded(z-eps*v,U,n)
+   assert len(plus)==len(minus)==n
+   maxe=max(maxe,e,ee);maxm=max(maxm,m,mm);events+=c+cc;runs+=2
+   err=norm((plus-minus)/(2*eps)-powers@v)/norm(powers@v);maxerr=max(maxerr,err);assert err<1e-4
+  for eps in [1e-3,1e-4,1e-5]:
+   for idx in [0,3]:
+    v=np.eye(4)[idx];out,e,m,c,tt=folded(z+eps*v,U,1000);maxe=max(maxe,e);maxm=max(maxm,m);runs+=1;events+=c
+    dev=norm(out[:,:2]-z[:2],axis=1) if len(out) else np.array([0.]); print('finite',a,eps,idx,len(out),max(dev))
+ assert maxe<1e-10 and maxm<1e-10
+ print('summary',runs,events,maxerr,maxe,maxm)
+~~~
+
+Manager handoff: accept M40 map, Jordan response and local branch scope; independent numerical replay above corroborates. Geometry-only invariant ellipse is analytic, not yet independently audited by another lane. Finite branch exits corroborate the response but do not prove general nonlinear Lyapunov instability. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model. No prime generation, critical-line mechanism, or substantial new fundamental law; no notification warranted. Do not repeat piston sweeps. RESUME HERE: M40 paid; seek manager assignment on an autonomous composition observable; maintain distinct lanes and preserve schedules. No protected changes or gate closures.
