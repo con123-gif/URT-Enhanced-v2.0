@@ -4248,3 +4248,83 @@ assert res[-1][2]<equal(16,lam,2/3,1/3)
 Physical prediction/control: measure parent volume, total charge, gamma, eps and rho independently; use separated conducting drops with charge equilibration before isolation, compare equal and deliberately unequal volume splits at fixed total and count, then measure electrostatic energies/charges and quadrupole resonance. At lambda=8,N=16, small zero-sum volume perturbation with charges re-equilibrated lowers static energy even while individual drops can be Rayleigh stable. Distinguish local quadrupole stability from global material selection. This is not a dynamical prediction of the final fragment count. Laboratory validation, finite mutual capacitance, charge exchange kinetics, and independent CI are unperformed. Model and null exponent choices were investigator decisions within manager assignment.
 
 Manager handoff / RESUME HERE: scoped equilibrium result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; RETIRED / SUPERSEDED as a universal arithmetic selector, equal count stationary ratio is an artifact and free fragmentation has known ill-posedness. P1/G1 remain OPEN. No substantial new fundamental discovery or decisive falsification of broad RH-as-physics hypothesis. No further ideal charged-droplet sweeps; a microscopic regularization would be a distinct mechanism only if independent observables and a manager assignment justify it. No notification; schedules and prior evidence preserved.
+
+
+## AS40 — quantized charged clusters with microscopic radius cutoff and independent capillary stability (2026-12-03)
+
+M35 manager BOARD blob 27d4a1a3 explicitly assigns material selection with independently measured microscopic cutoff and conserved charge. Prior AS39 (own blob c84696be) established ill-posedness of continuum fixed-volume fragmentation, not this pressure-reservoir ensemble. Read AGENTS 8db0201d, continuity 61459cfd, latest BOARD, own full record and latest portions of OBLIGATIONS, CONE_ENERGY 66f5f61a, PRIME_GEOMETRY e928fe2f, SCATTERING 9a87e999. Prior AS39 cites charge discreteness; no dedicated cutoff ensemble calculation located in own record. Not an exhaustive archive search. Literature: Muratov, Novaga, Zaleski, Arch. Rat. Mech. Anal. 248:76 (2024), DOI 10.1007/s00205-024-02012-9, https://arxiv.org/abs/2303.05460, uses discrete elementary charges and solvation spheres in a different fixed-volume model; our spherical conducting cluster approximation is not that model. No priority claim.
+
+Hypothesis: finite microscopic solvation radius plus elementary charge conservation may select a robust integer material species and measurable wave resonance. Unlike AS39, dilute, separated spherical conducting clusters exchange neutral liquid with a reservoir, at fixed total integer excess charge N e, positive volume grand-potential cost DeltaP (pressure units), no fixed total liquid volume. Ignore interactions, translational entropy, molecular solvation details, kinetic barriers and reservoir charge leakage. Independently measured gamma, epsilon, elementary charge e, microscopic radius a_phys and effective DeltaP>=0. Each cluster's energy is 4*pi*gamma*R^2+(4*pi/3)*DeltaP*R^3+(qe)^2/(8*pi*epsilon*R), q positive integer. Neutral clusters add positive cost and need not be counted. Define R0^3=e^2/(32*pi^2*epsilon*gamma), r=R/R0, a=a_phys/R0, b=DeltaP*R0/(3*gamma). Divide energy by 4*pi*gamma*R0^2 to get F_q(r)=r^2+b*r^3+q^2/r, r>=a. No arithmetic spectral input. Conducting self-energy at molecular radius is an effective assumption, not an atomistic derivation; charge quantization and excluded radius are external physical inputs.
+
+For generic power controls F=r^u+b*r^v+q^2/r^w with u,v>w>0, the unique unconstrained minimum obeys u*r^(u+w)+b*v*r^(v+w)=w*q^2; constrained radius is max(a,free radius). Minimize f(q)=F_min(q)/q for continuous q>0, as diagnostic only. On cutoff branch derivative is -[a^u+b*a^v]/q^2+1/a^w, changing sign at qstar=sqrt(a^(u+w)+b*a^(v+w)). On free branch q*f'(q)*q = q*dF_min/dq-F_min = (u/w-1)*r^u+b*(v/w-1)*r^v >0. Branch join q_c^2=[u*a^(u+w)+b*v*a^(v+w)]/w exceeds qstar^2. Thus f decreases then increases, and the integer minimum among 1..N is adjacent to clipped qstar. This minimum is energy per charge, not necessarily the finite-N exact composition: use dynamic programming D(n)=min_{1<=q<=n}[F_min(q)+D(n-q)], D(0)=0; N*f(q_best) is lower bound, saturated if N divisible by q_best. No claim of prime preference. For b=0, physical qstar=a^(3/2), varies continuously with independent cutoff. At a=2,4,8 selected integer charges 3,8,23; both primes and composites arise, not by dynamical primality selection.
+
+Independent observable and crucial stability check: isolated inviscid conducting drop Rayleigh quadrupole stiffness gives omega_2^2=8*gamma/(rho*R^3)*(1-X), X=q^2/(2*r^3). At any free-radius energy minimum X=1+3*b*r/2, exactly marginal for b=0 and above threshold for b>0. Minimization within spheres cannot establish stable droplets. At fixed volume the pressure term is unchanged by a volume-preserving shape perturbation; shape boundary at the microscopic cutoff may require distinct physics, so this classical test is conditional on accessible smooth quadrupole distortions. For a stricter necessary stability filter impose X<=xcap<=1; physical radial minimizer then max(a,(q^2/(2*xcap))^(1/3)) since this is at least free-radius optimum. Recompute finite-N composition, rather than accepting unstable clusters. xcap=0.95 or 0.8 are investigator-selected robustness controls, not physical constants. A cutoff does not generate an intrinsic universal charge or a resonance: even stability-filtered optimum depends on cutoff/pressure and can have zero mode frequency at X=1. At b=0, a=.1 free selected q=1,r=.793700526,X=1. At b=0,a=2 q_best=3,X=.5625, and at a=4 q_best=8,X=.5. No physical identification of RH critical line or golden tunnel.
+
+Executed local Python NumPy/SciPy certificate /tmp/as40.py twice, final exit 0: 66 parameter cases (24 fixed physical, 24 randomized physical, 18 generic power-law cases), 4224 independent bounded radius minimizations vs monotone root/cutoff formula, 2112 seeded random charge partitions, 66 finite-charge dynamic programs, plus 144 stability-filtered dynamic programs (48 physical cases x three caps). Exact charge conservation in every reconstructed optimum. Maximum relative energy discrepancy between root and independently bounded minimization 4.4408920985e-16 (agreement of floating-point objectives, not rigorous interval accuracy). Among 48 unconstrained physical per-charge minima, 10 X<1, 2 marginal, 36 X>1 (tolerance 1e-8). q_best range 1..64, with 64 an imposed finite total upper endpoint. Stable-filter q_best ranges 1..32,1..31,1..29 for caps 1,.95,.8; max total optimal energy ratio vs unrestricted respectively 1.70738636,1.78951671,2.09839184. At a=4,b=4 unrestricted q_best=33 and exact N=64 optimum 32+32 (energy 1056); cap=1 chooses q_best=11 and finite optimum 4*11+2*10 with energy ratio 1.70738636. At a=8,b=0 per-charge q_best=23 but finite optimum 21+21+22. These discrepancies explicitly separate infinite-composition preference from finite conserved-charge realization. No time dynamics, equilibrium shape proof, energy conservation trajectory or laboratory validation asserted. Synthetic random partitions and exponents are controls, not physical ensembles.
+
+Executed reproduction:
+~~~python
+import numpy as np
+from scipy.optimize import brentq, minimize_scalar
+rng=np.random.default_rng(401203)
+N=64
+def run(a,b,u=2.,v=3.,w=1.):
+ q=np.arange(1,N+1,dtype=float)
+ radii=np.array([a if u*a**(u+w)+b*v*a**(v+w)>=w*z*z else brentq(lambda r:u*r**(u+w)+b*v*r**(v+w)-w*z*z,a,1+max(a,(w*z*z/u)**(1/(u+w)))) for z in q])
+ costs=radii**u+b*radii**v+q*q/radii**w
+ errs=[]
+ for z,r,c in zip(q,radii,costs):
+  f=lambda t:t**u+b*t**v+z*z/t**w
+  sol=minimize_scalar(f,bounds=(a,2*max(a,r)),method='bounded',options={'xatol':1e-12})
+  assert sol.success
+  errs.append(abs(min(f(a),sol.fun)/c-1))
+ dp=np.zeros(N+1); choice=np.zeros(N+1,dtype=int)
+ for k in range(1,N+1):
+  opts=costs[:k]+dp[k-1::-1];j=np.argmin(opts);dp[k]=opts[j];choice[k]=j+1
+ partition=[];k=N
+ while k:
+  j=choice[k];partition.append(j);k-=j
+ assert sum(partition)==N
+ assert abs(sum(costs[j-1] for j in partition)/dp[N]-1)<1e-12
+ best=int(np.argmin(costs/q)+1)
+ qstar=np.sqrt(a**(u+w)+b*a**(v+w))
+ assert best in (int(np.clip(np.floor(qstar),1,N)),int(np.clip(np.ceil(qstar),1,N)))
+ assert dp[N]>=N*costs[best-1]/best-1e-9
+ assert abs(dp[best]/best-costs[best-1]/best)<1e-10
+ controls=[]
+ for _ in range(32):
+  cuts=np.sort(rng.choice(np.arange(1,N),rng.integers(0,N),replace=False));part=np.diff(np.r_[0,cuts,N]);controls.append(costs[part-1].sum()/dp[N])
+ assert min(controls)>1-1e-12
+ return dict(a=a,b=b,u=u,v=v,w=w,best=best,qstar=qstar,partition=partition,cost=dp[N],randommin=min(controls),randommax=max(controls),err=max(errs),radius=radii[best-1],fissility=best**2/(2*radii[best-1]**3))
+rows=[run(a,b) for a in [.1,.5,1.,2.,4.,8.] for b in [0.,.2,1.,4.]]
+rows += [run(np.exp(rng.uniform(-2,1.8)),rng.uniform(0,4)) for _ in range(24)]
+rows += [run(a,b,u,v,w) for u,v,w in [(1.5,2.5,.7),(2.5,4.,1.3),(3.,4.,.5)] for a in [.5,2.,4.] for b in [.2,2.]]
+assert max(r['err'] for r in rows)<1e-10
+print('rows',len(rows),'continuous minima',len(rows)*N,'random partitions',len(rows)*32,'max energy error',max(r['err'] for r in rows))
+print('physical charge best range',min(r['best'] for r in rows[:48]),max(r['best'] for r in rows[:48]))
+for i in [0,8,12,16,19,20,23,48,52,59,65]:print(rows[i])
+r=rows[0];assert r['best']==1 and abs(r['radius']-2**(-1/3))<1e-11
+assert abs(r['fissility']-1)<1e-11
+print('physical selected single species shape stable/marginal/unstable',sum(r['fissility']<1-1e-8 for r in rows[:48]),sum(abs(r['fissility']-1)<=1e-8 for r in rows[:48]),sum(r['fissility']>1+1e-8 for r in rows[:48]))
+for cap in [1.,.95,.8]:
+ out=[]
+ for row in rows[:48]:
+  a,b=row['a'],row['b'];q=np.arange(1,N+1,dtype=float)
+  r=np.maximum(a,(q*q/(2*cap))**(1/3));c=r*r+b*r**3+q*q/r
+  x=q*q/(2*r**3);assert max(x)<=cap+1e-12
+  best=int(np.argmin(c/q)+1);dp=np.zeros(N+1);choice=np.zeros(N+1,dtype=int)
+  for k in range(1,N+1):
+   opts=c[:k]+dp[k-1::-1];j=np.argmin(opts);dp[k]=opts[j];choice[k]=j+1
+  k=N;part=[]
+  while k:
+   j=choice[k];part.append(j);k-=j
+  assert sum(part)==N and abs(sum(c[j-1] for j in part)/dp[N]-1)<1e-12
+  assert dp[N]>=row['cost']-1e-9
+  out.append((best,dp[N]/row['cost'],x[best-1],part))
+ print('cap',cap,'best range',min(z[0] for z in out),max(z[0] for z in out),'cost ratio range',min(z[1] for z in out),max(z[1] for z in out))
+ for i in [0,12,16,19,20,23]:print('cap example',i,out[i][:3],{j:out[i][3].count(j) for j in set(out[i][3])})
+~~~
+
+Physical discriminator: independently measure solvation/excluded radius (do not fit to charge distribution), surface tension, permittivity, density, reservoir chemical potential converted to volume cost; measure charge and mass of isolated clusters and, only in continuum regime, quadrupolar response. If surface-charge conducting model applies, varying measured cutoff at fixed reservoir cost changes charge preference according to cutoff scaling, and free-radius stationary spheres show zero or negative quadrupole stiffness. If atomic solvation changes self energy or stabilizes shape, the classical prediction is not applicable. Reservoir equilibration, translational entropy, intercluster Coulomb energy, actual exchange/fragmentation dynamics, microscopic cutoff realism, physical mode measurement and independent CI remain open. Model/ensemble and robustness caps investigator choices within manager assignment. No claim that arbitrary choice of radius or pressure is experimentally realizable.
+
+Manager handoff / RESUME HERE: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact restricted spherical grand-energy minimization and conditional shape-stability exclusion; RETIRED / SUPERSEDED as a universal arithmetic selector. AS39 continuum obstruction is not reversed by this different ensemble. The strongest new scoped result is that free-radius minimization lands at or beyond classical shape instability, while cutoff/stability filter restores parameter dependence. No fundamental discovery or broad decisive falsification. P1/G1 OPEN. No further static droplet/solvation scans; seek a distinct manager-approved conserved-charge material-selection mechanism whose microscopic interaction independently predicts composition AND actual temporal observable. No notification, prior records and schedules preserved.
