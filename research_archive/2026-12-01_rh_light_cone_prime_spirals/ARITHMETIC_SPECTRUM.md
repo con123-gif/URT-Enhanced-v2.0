@@ -4328,3 +4328,90 @@ for cap in [1.,.95,.8]:
 Physical discriminator: independently measure solvation/excluded radius (do not fit to charge distribution), surface tension, permittivity, density, reservoir chemical potential converted to volume cost; measure charge and mass of isolated clusters and, only in continuum regime, quadrupolar response. If surface-charge conducting model applies, varying measured cutoff at fixed reservoir cost changes charge preference according to cutoff scaling, and free-radius stationary spheres show zero or negative quadrupole stiffness. If atomic solvation changes self energy or stabilizes shape, the classical prediction is not applicable. Reservoir equilibration, translational entropy, intercluster Coulomb energy, actual exchange/fragmentation dynamics, microscopic cutoff realism, physical mode measurement and independent CI remain open. Model/ensemble and robustness caps investigator choices within manager assignment. No claim that arbitrary choice of radius or pressure is experimentally realizable.
 
 Manager handoff / RESUME HERE: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact restricted spherical grand-energy minimization and conditional shape-stability exclusion; RETIRED / SUPERSEDED as a universal arithmetic selector. AS39 continuum obstruction is not reversed by this different ensemble. The strongest new scoped result is that free-radius minimization lands at or beyond classical shape instability, while cutoff/stability filter restores parameter dependence. No fundamental discovery or broad decisive falsification. P1/G1 OPEN. No further static droplet/solvation scans; seek a distinct manager-approved conserved-charge material-selection mechanism whose microscopic interaction independently predicts composition AND actual temporal observable. No notification, prior records and schedules preserved.
+
+
+## AS41 — conserved integer particles, native onsite many-body binding and actual hopping spectroscopy (2026-12-03)
+
+Continuity: latest manager M36 BOARD blob 994bc4df retains AS assignment of genuine material selection with independently calibrated conserved charge and temporal observable; no static drop scans or gravity. Read AGENTS 8db0201d, CONTINUITY 61459cfd, BOARD, OBLIGATIONS 68c3cf3e, complete own record 53291a04, and searched PRIME_GEOMETRY 8a81febac, CONE_ENERGY 66f5f61a, CRITICAL_THRESHOLD 9b89814d headings and relevant terms. AS16 studied two-particle exchange with onsite pair energy, not competing two/three-body cluster selection and spectroscopy. PG34/35 constrain literal multiplicative charges, whereas this model uses ordinary additive atom number. No claim of exhaustive search of auxiliary files or earlier chats. Literature context: Paul and Tiesinga, Phys Rev A 92 023602 (2015), DOI 10.1103/PhysRevA.92.023602 (effective three-body interactions from multiband double-well optical lattice); Singh and Mishra Phys Rev A 94 063610 (2016), DOI 10.1103/PhysRevA.94.063610 (extended Bose-Hubbard with local two/three-body interactions); Mark et al arXiv:2005.09763 (real doublon dynamics and three-body loss). Not a novelty claim or claim of an already realized lossless apparatus with arbitrary signs and magnitudes.
+
+Hypothesis: a conserved integer material count with native binding and repulsion may dynamically reveal an intrinsic charge species and corresponding frequency without imposed spectral targets. Use single-band effective Bose-Hubbard ring, H=-J_phys K + sum_i[-U N_i(N_i-1)/2 + W N_i(N_i-1)(N_i-2)/6 + v_i N_i], U,W>0, K=sum nearest unordered bonds(a_i^dag a_j+h.c.), W energy unit, u=U/W, J=J_phys/W, v in W units, t=W t_phys/hbar. Fixed total atom number 12, four sites, all 455 states enumerated, no projection onto desired occupations; Hamiltonian conserves total number and energy after pulse. Atoms carry integer atom number, not necessarily electrical charge. H includes prescribed lattice, effective coupling parameters; not microscopic emergence of U/W. Ground states computed, not autonomous relaxation in an isolated unitary system. Preparation by cooling or suitable adiabatic protocol is an independent experimental premise.
+
+Exact atomic (J=0, no disorder) result: e(n)/n= -u(n-1)/2+(n-1)(n-2)/6 for n>0 is a strictly convex quadratic with continuous minimizer 3(1+u)/2. Integer preferred q is nearest integer to this, clipped to [1,N], ties possible. Total energy >= N e(q)/q, saturated only if occupied sites all have minimizing sizes, which requires compatible site count and number (unique q must divide N). Thus every admissible q, prime or composite, can be selected over a finite interval of u; no primality discrimination. For q=3,4,6 with u=1,5/3,3, respectively, N=12 and L=4 permit saturation. These ratios intentionally chosen as illustrative material controls, not measurements or target fits to RH. q persists over u interval [(2q-4)/3,(2q-2)/3] away from clipping, endpoints ties. Frequency does NOT remain constant on that plateau.
+
+Independent temporal observable: impulse hopping modulation exp(-i eps K), then evolve under original H. In physical units eps=-integral(delta J_phys dt)/hbar (signed pulse; ideal instantaneous approximation). With ground |g>, weights w_m=|<m|K|g>|² and dimensionless excitation omega_m=(E_m-E_g)/W if E in physical units. Derivative of <K(t)> at eps=0 is -2 sum_m w_m sin(omega_m t). Weighted spectral centroid Omega=sum w_m omega_m /sum w_m, not lowest gap; dark transitions excluded. First moment independently equals <g|K(H/W-E_g/W)K|g>. Exact J=0 single-hop cost from source with a atoms to target with b is mu(b+1)-mu(a), mu(n)=-u(n-1)+(n-1)(n-2)/2. Occupied q->q gives delta_qq=q-1-u and weight q(q+1) per directed edge; q->empty gives delta_q0=(q-1)[u-(q-2)/2], weight q. In the pure-q ground manifold q>=3, distinct Fock configurations differ by moving at least q particles, so their one-hop final states cannot coincide; the spectral weights of a coherent ground superposition are weighted sums of the Fock weights. This claim concerns atomic limit with compatible q, not arbitrary finite J.
+
+Exact geometry discriminator at q=6,u=3,N=12,L=4: two six-atom sites neighboring give two directed occupied-to-occupied hops (total weight 84 at frequency 2), two occupied-to-empty hops (weight 12 at frequency 5), centroid 2.375 and total weight 96. Opposite occupancy gives four occupied-to-empty hops (weight 24 at frequency 5), centroid 5. Both have identical conserved N, same cluster size and same unperturbed onsite energy. A weak onsite bias or independent preparation can change the occupied-site geometry; a splitting due to bias is independently calculable by adding v_target-v_source to each hop cost. Composition alone cannot specify the resonance spectrum. For q=3,u=1 all sites occupied, centroid 1, weight 96. For q=4,u=5/3 three occupied sites give centroid (80*4/3+8*2)/88=1.39393939, weight 88. These are exact atomic-limit statements, not a universal gap theorem.
+
+Executed local Python NumPy/SciPy /tmp/as41.py, OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1. Initial 30-case full run completed, expanded final 36-case full run completed: 35 distinct parameter cases plus half-pulse refinement, 72 sign-paired finite kick trajectories, each 161 samples to t=12, full 455-dimensional number sector, 12 seeded random onsite profiles, nine generic power-law energy-per-particle controls with exponents 1.5,2.5,3, five same-charge plateau cases, three hopping strengths. Maximum normalized energy-weighted sum-rule discrepancy 9.96744e-14; norm discrepancy 9.99201e-15; post-pulse relative energy drift 7.07348e-15 (normalizer max(1,|E_after|)); central-sign finite-pulse derivative discrepancy 1.04911e-6 normalized by max(1,max|linear response|). Finite pulse is unitary but injects energy; conservation asserted only afterward. Half-pulse refinement repeated H and yielded identical static line metrics, not a bound on discretization/linearization error; max normalized derivative error over cases including refinement reported. All assertions passed; exact diagonalization to floating precision, no interval certificate or independent CI.
+
+At J=.015, selected q=3,4,6 modes carry atom fractions .988841633,.993141572,.995280944; centroids .991733541,1.406119301,2.399737742; strongest computed discrete lines .872492784,1.252760306,2.017150056. Individual line peaks may be basis-dependent within exactly degenerate eigenspaces; spectral centroid and combined line weights are invariant. At fixed q=4 and J=.015, u=1.4,1.6,1.9 gives q fractions .994882514,.993721243,.990113525 and centroids 1.567238344,1.446553907,1.266164716. Thus continuous material dependence survives >99% occupancy plateau. At q=6,u=3,J=.06, uniform case q fraction .936206232, adjacency diagnostic .999826717, centroid 2.740172149, peak 2.257986152, weight 79.9022352. One random site profile with max absolute v=.0763907514 selects opposite clusters: q fraction .998250851, adjacency 4.27326e-14, centroid 5.023426862, peak 5.025048274, weight 24.4601932. Adjacency counts unordered nearest bonds whose endpoints have occupations at least q-1, so it is a proxy for cluster adjacency at nonzero J. At same u,J, all other random q6 profiles retained adjacency about one and centroids 2.7492–2.7668. Generic power controls centroid range .769526142–18.00821309; in some controls unconstrained e(n)/n optimum cannot be achieved at finite site count or total N (explicit atomic_excess); no claim these controls are physical few-body interactions or matched full material parameters. No logarithmic or zeta data input. No large-size spectrum or RH-specific prediction inferred.
+
+Executed reproduction (expanded final run):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from math import comb
+rng=np.random.default_rng(411203)
+L,N=4,12
+st=np.array([(a,b,c,N-a-b-c) for a in range(N+1) for b in range(N-a+1) for c in range(N-a-b+1)])
+assert len(st)==comb(N+L-1,L-1)
+idx={tuple(x):i for i,x in enumerate(st)}
+K=np.zeros((len(st),len(st)))
+for h,n in enumerate(st):
+ for i in range(L):
+  for j in ((i+1)%L,(i-1)%L):
+   if n[i]:
+    m=n.copy();m[i]-=1;m[j]+=1
+    K[idx[tuple(m)],h]=np.sqrt(n[i]*(n[j]+1))
+assert np.allclose(K,K.T) and np.all(st.sum(1)==N)
+k,V=eigh(K); eps=1e-4;t=np.linspace(0,12,161)
+maxerr=np.zeros(4); rows=[]
+def run(u,J,v=None,p=None):
+ global maxerr
+ n=np.arange(N+1,dtype=float)
+ e=-u*n*(n-1)/2+n*(n-1)*(n-2)/6 if p is None else n*(-u*(n-1)/2+np.maximum(n-1,0)**p/6)
+ v=np.zeros(L) if v is None else v
+ q=int(np.argmin(e[1:]/n[1:])+1)
+ d=e[st].sum(1)+st@v
+ H=np.diag(d)-J*K
+ E,Q=eigh(H,driver='evd');g=Q[:,0];K0=g@K@g
+ occ=np.bincount(st.ravel(),weights=np.repeat(g*g,L)*st.ravel()/N,minlength=N+1)
+ assert abs(occ.sum()-1)<1e-12
+ y=Q.T@(K@g);w=y[1:]**2;om=E[1:]-E[0];W=w.sum()
+ mean=w@om/W;peak=om[np.argmax(w)];
+ m1=(K@g)@((H-E[0]*np.eye(len(st)))@(K@g)); err=abs(m1-w@om)/max(1,abs(m1))
+ sig=[];norm=energy=0.
+ for s in [-1,1]:
+  z=Q.T@(V@(np.exp(-1j*s*eps*k)*(V.T@g)))
+  a=z[:,None]*np.exp(-1j*(E-E[0])[:,None]*t);psi=Q@a
+  sig.append(np.sum(psi.conj()*(K@psi),axis=0).real)
+  norm=max(norm,np.max(abs(np.sum(abs(psi)**2,axis=0)-1)))
+  en=np.sum(psi.conj()*(H@psi),axis=0).real
+  energy=max(energy,np.max(abs(en-en[0]))/max(1,abs(en[0])))
+ lin=-2*(w@np.sin(om[:,None]*t));resp=(sig[1]-sig[0])/(2*eps)
+ re=np.max(abs(resp-lin))/max(1,np.max(abs(lin)))
+ maxerr=np.maximum(maxerr,[err,norm,energy,re]);assert err<1e-10 and norm<1e-10 and energy<1e-10 and re<2e-5
+ adj=float((g*g)@np.sum((st>=q-1)&(np.roll(st,1,axis=1)>=q-1),axis=1))
+ row=dict(adj=adj,u=u,J=J,p=p,disorder=float(np.max(abs(v))),q=q,mode=int(np.argmax(occ)),fraction=float(occ[q]),mean=float(mean),peak=float(peak),W=float(W),atomic_excess=float(d.min()-N*e[q]/q))
+ rows.append(row);return row
+for u,q in [(1.,3),(5/3,4),(3.,6)]:
+ for J in [.015,.06,.24]:
+  r=run(u,J);print(r,flush=True)
+  if J==.015:assert r['mode']==q and r['fraction']>.98 and abs(r['atomic_excess'])<1e-10
+ for _ in range(4):
+  v=rng.uniform(-.12,.12,L);v-=v.mean();print(run(u,.06,v),flush=True)
+for p in [1.5,2.5,3.]:
+ for u in [1.,5/3,3.]:print(run(u,.06,p=p),flush=True)
+print('SUMMARY',len(rows),maxerr,'random range mean',min(r['mean'] for r in rows if r['disorder']),max(r['mean'] for r in rows if r['disorder']),'power range',min(r['mean'] for r in rows if r['p']),max(r['mean'] for r in rows if r['p']))
+for u in [1.4,1.6,1.9]:
+ r=run(u,.015);print('fixed q4',r,flush=True);assert r['mode']==4
+for u in [2.8,3.2]:
+ r=run(u,.015);print('fixed q6',r,flush=True);assert r['mode']==6
+eps/=2
+r=run(3.,.06);print('half kick',r,flush=True)
+print('FINAL',len(rows),maxerr)
+~~~
+
+Physical discriminator: calibrate onsite E(n) by independent few-body spectroscopy, tunnel coupling through one-atom dynamics, bias by independent site spectroscopy; measure total atom count and atom-weighted cluster histogram with site-resolved detection. Apply small hopping modulation and measure kinetic coherence or independently calibrated absorption spectral weight (absorption power weights additionally by energy/frequency; divide out that factor before comparing K spectral centroid). Test same q plateau at independently varied U/W, and neighbor versus opposite q6 clusters in weak tunneling with measured biases. In atomic limit frequencies and intensity ratio are as above in units W/hbar, provided loss and higher-band excitation are negligible. Practical sixfold occupancy may have strong recombination and breakdown of single-band truncation; no claim of experimental feasibility at these parameters, no kinetic equilibration experiment, no physical measurement, no thermodynamic limit, no CI. Model choice, units, controls and size investigator decisions within manager assignment. Ground preparation not itself unitary formation from arbitrary state; time response is actual finite closed quantum evolution after a specified impulse, not merely frozen static Hessian.
+
+Manager handoff / RESUME HERE: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact atomic-limit composition and distinct geometry-dependent hopping response; RETIRED / SUPERSEDED as a universal arithmetic selector. The decisive scoped counterexample is that equal conserved integer charge species and identical unperturbed onsite energy can have different resonance spectra even at fixed material constants and conserved count; adjacency controls actual lines. This does not falsify broad RH-as-physics, is not a substantial new fundamental discovery, and requires no notification. No further static cluster sweeps or repetitive Bose-Hubbard spectra. Seek a manager-assigned distinct mechanism with independently derived microscopic coefficients and directly accessible temporal observable; preserve all previous records and schedules. P1/G1 OPEN.
