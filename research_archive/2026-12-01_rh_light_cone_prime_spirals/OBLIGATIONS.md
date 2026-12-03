@@ -3633,3 +3633,63 @@ for a,rho,c in [(1.,1.,1.),(.7,1.8,2.),(1.3,2.,.8)]:
 ~~~
 
 Manager handoff: scoped derivation CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent I47 audit requested. Verify finite periodic monopole residual, balanced-source projection, gradient control and physical dimensions of cylindrical pressure load. This provides a constructive native pressure coupling in place of I45 calibrated cancellation but not an independently selected shell marginality or arithmetic law; known acoustic mechanism. P1/G1 OPEN. RESUME HERE: compare independent measurable radiative resistance and reactive logarithmic mass through analytic continuation of this same calibrated cylindrical impedance; test whether conservation fixes their relative coefficients and how finite apertures modify them. Do not infer prime selection from the log or repeat static bath sweeps; stop this lane's acoustic mechanism if only ordinary radiation physics survives. No notification. Prior evidence and schedules unchanged.
+
+
+## P-I48 — 2026-12-03 — radiative resistance and logarithmic inertia are jointly fixed by the net volume channel
+
+Preflight: read AGENTS.md, RESEARCH_STATE, RESEARCH_PROTOCOL, CONTINUITY_PROTOCOL, BOARD M48 50fe37dcfcb796c135b959f90c0cdc6b04ee6f81, prior manuscript 981c76ce3b692bbdbfa3f96ab50f432591bb4663 and I47 OBLIGATIONS 3f6dcb7ce2afa6ef955a28a53bd2c676148a29a5, current CERTIFICATION, PRIME_GEOMETRY, CRITICAL_THRESHOLD and CONE_ENERGY. I47 is the direct predecessor; prior turn summaries are available. Older auxiliary histories, complete November conversations, current Cathedral queue log and CI summary not fully retrieved; no Cathedral changes. PG48 concerns a regulated texture dilation resonance, PCT48 concerns a massive field/inclusion threshold; the present calculation is only the I47 cylindrical pressure port and its boundary controls. Manager M48 integration separately appended to manuscript. Classical exterior impedance independently corroborated by the published cylindrical Fourier formulation, eq. (6), at https://pubs.aip.org/asa/jasa/article/148/4/2311/995232/A-Fourier-transform-formulation-for-radiation-from ; no literature novelty claimed.
+
+### Derivation and discriminator
+
+Consider a linear inviscid compressible fluid outside an axially invariant cylinder radius a, density rho, speed c, e^(-i omega t) convention, x=omega a/c>0. The physically prescribed small radial wall velocity has angular profile v(theta)=V sum_j b_j e_j(theta), where real Fourier basis functions e_j are orthonormal for angular average dtheta/(2pi), e_0=1; j labels cosine/sine and m_j is its nonnegative angular order. Real fixed b_j with sum b_j²=1 calibrate RMS spatial velocity to |V|. For outgoing field, solving Helmholtz with derivative boundary gives pressure/velocity modal load per area rho c z_m(x), z_m=i H_m^(1)(x)/H_m^(1)'(x). Generalized force per axial length conjugate to V gives Z=2pi rho a c sum_j b_j² z_m. This is a prescribed small-signal response, not a spontaneous boundary mode. Cylinder dimensions and coefficients are independently measurable.
+
+Wronskian J_m Y_m'-J_m'Y_m=2/(pi x) implies Re z_m=2/(pi x |H_m'|²)>0 exactly. Fluid acoustic energy density (rho |u|²+p²/(rho c²))/2 for real fields obeys partial_t E+div(p u)=0; the time-averaged work of the wall equals the outgoing flux at EVERY enclosing radius. Explicitly, at r=B a, P_m/(rho c V b_j)=i H_m(Bx)/H_m'(x), U_m/(V b_j)=H_m'(Bx)/H_m'(x). Multiplying Re(P_m conjugate(U_m)) by B gives Re z_m independent of B, from the same Wronskian at Bx. Physical mean power per length is Re Z |V|²/2. Radiation is energy transport, not microscopic dissipation; no hidden energy creation.
+
+As x decreases to zero, z_0=x[pi/2-i(log(2/x)-EulerGamma)]+O(x³ log²x). For fixed m>=1 the leading imaginary part is -x/m, with o(x) error; real part is O(x^(2m+1)) by H_m' asymptotics. Thus for any fixed finite profile, w0=b0² is the squared mean velocity fraction and K=2pi rho a² w0. Reactive added mass M_a=-Im Z/omega has logarithmic coefficient K, with constant finite nonmonopole contributions. Radiative resistance satisfies Re Z/omega -> (pi/2) K. In particular the jointly testable limit
+  (Re Z(omega)/omega) - (pi/(2 log 2)) [M_a(omega/2)-M_a(omega)] -> 0.
+If K>0 the ratio of the two quantities tends to pi/(2 log 2). If w0=0 both limits vanish; do not divide by them. Units of both compared quantities are mass per axial length. The pi/2 follows from the *outgoing two-dimensional Green function* and causality, not energy conservation alone, and is not the RH critical line. Neither golden weighting nor randomized angular weighting changes the asymptotic ratio when w0>0. Measurement: determine complex pressure/velocity generalized impedance and independent far-field power, compare actual breathing fraction and known rho,a; repeat with zero net volume profile.
+
+Finite reflecting aperture is a decisive control against universal interpretation: place a lossless rigid outer cylinder b=B a, B>1. For uniform mode take potential proportional to J_0'(Bx)Y_0(kr)-Y_0'(Bx)J_0(kr), with zero normal velocity at b. Its input z is i times a real quotient at all nonresonant real frequencies, so time-averaged radiative resistance vanishes identically. Integrating Helmholtz over the annulus gives mean potential 2aV/[k²(b²-a²)], hence small-x normalized z=i 2/[x(B²-1)]+O(x) at fixed B. The physical equivalent spring per axial length is 4pi rho c² a²/(b²-a²), and -Im Z/omega is negative divergent (spring reactance, not negative inertial mass). This differs from an outgoing detector at finite r, which still sees the exact conserved flux. Infinite aperture and low frequency do not commute. A radiation-absorbing boundary or actual finite axial extent is a different problem; not modeled. This demonstrates the observed half-pi relation is boundary/channel dependent, not forced by conservative dynamics in general.
+
+### Executed certificate
+
+Local container /tmp/i48.py, NumPy/SciPy; 6 profiles * 81 frequency samples=486 weighted outgoing responses, 66 profile-frequency Wronskian checks (6 modes each), 198 weighted flux comparisons over 3 detector radii, 60 rigid aperture evaluations. All assertions passed. Mean weights and lowest-frequency measured mass slopes and Re z/x:
+monopole 1, 1.0000009378512773, 1.5707961724441897;
+dipole 0, -1.9715838989351352e-7, 1.570796471560894e-8;
+golden .6199593469062211, .6199598813685832, .9738297729109912;
+power .7510109607600503, .7510116368701106, 1.1796851448606063;
+random .2792503669014167, .27925061577200133, .43864540844629724;
+balanced random 0, -6.7527156207964866e-9, 4.1256285647674794e-10.
+Max absolute slope discrepancy 9.378512773050574e-7, resistance coefficient discrepancy 1.5435070688241126e-7, Wronskian discrepancy 5.551115123125783e-17, flux discrepancy 6.661338147750939e-16, rigid aperture real resistance exactly zero in this representation, compression asymptotic relative discrepancy .0004507781399044619. All normalized; these are numerical checks of analytic model, not experimental data.
+
+Exact executed script:
+~~~python
+import numpy as np
+from scipy.special import hankel1,h1vp,jv,yv,jvp,yvp
+rng=np.random.default_rng(481203);phi=(1+np.sqrt(5))/2
+# modal wall impedance normalized by rho*c, Fourier weights in orthonormal angular basis
+m=np.arange(6);xs=np.geomspace(1e-4,1,81)
+def z(x): return 1j*hankel1(m,x)/h1vp(m,x)
+profiles={'monopole':np.eye(6)[0], 'dipole':np.eye(6)[1], 'golden':phi**(-m), 'power':(1.+m)**(-1.2),'random':rng.normal(size=6),'balanced_random':np.r_[0,rng.normal(size=5)]}
+maxflux=0.;maxwr=0.;maxslope=0.;maxrad=0.
+for name,v in profiles.items():
+ w=v*v/(v@v);Z=np.array([w@z(x) for x in xs]);mass=-Z.imag/xs;rad=Z.real/xs
+ slope=(mass[0]-mass[1])/np.log(xs[1]/xs[0]); se=abs(slope-w[0]); re=abs(rad[0]-np.pi*w[0]/2);maxslope=max(maxslope,se);maxrad=max(maxrad,re)
+ assert max(se,re)<2e-5
+ for x in xs[::8]:
+  h=hankel1(m,x);hp=h1vp(m,x);W=2/(np.pi*x*abs(hp)**2);maxwr=max(maxwr,np.max(abs(z(x).real-W)));assert np.max(abs(z(x).real-W))<2e-12
+  for ratio in [2.,9.,31.]:
+   y=ratio*x;P=1j*hankel1(m,y)/hp;V=h1vp(m,y)/hp;flux=ratio*np.real(P*np.conj(V));err=abs(w@flux-w@z(x).real);maxflux=max(maxflux,err);assert err<2e-10
+ print(name,'mean weight',w[0],'mass slope',slope,'rad/x',rad[0])
+# Rigid outer wall: choose potential satisfying derivative zero at b. No time-averaged flux.
+# For m=0 low-frequency normalized load +i*2/[x*(B^2-1)] (compression).
+maxwall=0.;maxstatic=0.
+for B in [2.,5.,phi*5,20.,float(rng.uniform(3,12))]:
+ for x in np.geomspace(1e-5,1e-3,12):
+  q=jvp(0,B*x)*yv(0,x)-yvp(0,B*x)*jv(0,x)
+  dq=jvp(0,B*x)*yvp(0,x)-yvp(0,B*x)*jvp(0,x)
+  Z=1j*q/dq;pred=2/(B*B-1);err=abs(x*Z.imag/pred-1);maxwall=max(maxwall,abs(Z.real));maxstatic=max(maxstatic,err);assert err<.002 and Z.real==0
+print('FINAL',maxslope,maxrad,maxwr,maxflux,maxwall,maxstatic)
+~~~
+
+Manager handoff: independent I48 audit requested, especially angular normalization, force sign, Wronskian and annular compression coefficient. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped classical acoustic model. No laboratory measurement, independent CI replay or new arithmetic mechanism; the profile, radius ratios and test grid are investigator-selected, not fitted. This is ordinary radiation physics; retire I43–I48 acoustic logarithmic response as a sufficient RH/arithmetic mechanism, preserve its exact scoped predictions. P1/G1 OPEN. RESUME HERE: check manager M49/PG/PCT/zero-exclusion overlap before choosing a genuinely distinct microscopic selection mechanism. Candidate: a conserved composition invariant in physically realizable reciprocal multiport scattering, tested under reassociation of independently assembled components and generic/random controls rather than another acoustic impedance sweep. Do not equate scattering determinant multiplication with prime statistics or encode log integer labels. No notification. Prior gates, schedules and protected workflows unchanged.
