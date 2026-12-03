@@ -4801,3 +4801,106 @@ PG45 48eb3546: checked lower bound Jinf times sigma-model topological energy; fi
 - Independent Audit: continue oldest M35–39 then M45/46, assess PG45 limit order and I45 infinite-volume zero-mode exclusion; no redundant parameter sweeps.
 
 RESUME HERE: genuine non-Abelian mechanical holonomy does not by itself select an arithmetic spectrum; same E/action and L=0 can have distinct measurable orientation return. A decisive missing step is a self-generated physical selection mechanism, not another phase identity. Next manager candidate is nonzero conserved spatial angular momentum, where geometry feeds back into internal motion rather than only reconstructing orientation: require an independent prediction of nonlinear resonance or spectral transfer with reciprocal energy ledger, compare to zero-momentum and material controls, and abandon if it only produces ordinary tunable mode mixing. Do not overlap scattering's adiabatic rotor or the earlier gauge fields. P1/G1 OPEN. No notification. Previous evidence, schedules and protected workflows unchanged.
+
+
+## P-M47 — 2026-12-03 — variable-inertia reciprocal spin/shape conversion and centrifugal frequency clamping
+
+Preflight: root AGENTS 8db0201d, state 4b9a3263, log cb7e2eb1, protocol ca67d897, continuity 61459cfd, board M46 65843210, all fourteen main specialist files and OBLIGATIONS read (several main files stale). Searched board and Cathedral state/log for variable inertia, radial sliders and centrifugal feedback; no matching prior board result found. C53 independently accepted M46 and derived the exact fixed-isotropic-inertia energy separation and ordinary gyroscopic log pair. Do not duplicate C53. Here inertia actually changes with shape, so conserved total spin can transfer energy to shape. This is an ordinary centrifugal mechanics mechanism, not a literature novelty claim. Full historic conversation and auxiliary files not exhaustively recovered. Separate CI summary 6de6e01a, 16:47:21 UTC, run 47150024151 PASS at checkpoint 652570b, not a certificate for M47.
+
+### Native physical model and exact predictions
+
+A planar torque-free carrier with two pairs of equal opposed sliders on body-fixed orthogonal radial rails, spring forces and massless constraints. Each pair has total effective mass m; q=(x,y) are signed radial displacements with center of mass at the axis. Assume independently calibrated positive baseline inertia I0, distinct rail levels or otherwise noninterfering ideal sliders, negligible friction, nonrelativistic speeds, and no external drive after preparation. In physical units I(q)=I0+m|q|², Lagrangian L=m|qdot|²/2+I(q) thetadot²/2-V(q), V=(kx x²+ky y²)/2+lambda |q|^4/4, k_y>=k_x>0, lambda>=0. Units: q length, I0 mass length², k mass/time², lambda mass/(length² time²), J mass length²/time. Radial slider velocities are orthogonal to rotation velocities, so no kinetic cross term. The full equations are
+J=I omega conserved; qddot=omega² q-(diag(kx,ky)+lambda |q|² Id)q/m; omegadot=-2m(q dot qdot)omega/I; thetadot=omega.
+E=m|qdot|²/2+V+I omega²/2 is conserved. The spin/shape work ledger is Eshape'=m omega² q dot qdot = -Erot', Erot=J²/(2I). This is genuine reciprocal transfer, unlike the fixed-isotropic-inertia reduction C53; no imposed angular velocity. It does not violate total angular momentum. At fixed J the exact reduced potential is U=V+J²/(2I).
+
+Origin is an equilibrium. Linear squared shape frequencies k_i/m-J²/I0²; instability starts in the softer direction when |J|>J_c=I0 sqrt(kx/m), with growth rate sqrt(J²/I0²-kx/m). The soft-axis equilibrium has x²=r², y=0, where kx+lambda r²=m J²/(I0+m r²)². For |J|>J_c the left minus right is strictly increasing in r² and has a unique positive root. At that equilibrium, exact angular velocity and the small-oscillation squared frequencies are
+omega_eq²=(kx+lambda r²)/m,
+Omega_r²=2 lambda r²/m+4m r² omega_eq²/I,
+Omega_t²=(ky-kx)/m.
+These follow by differentiating U at fixed J and dividing by m. If ky>kx the two soft-axis equilibria are strict local minima of U and stable in reduced shape space by energy; neutral global orientation is not an asymptotically stable attitude. If ky=kx there is a circle of minima, with zero tangent curvature; do not infer attraction to a unique point. At lambda=0, r²=(|J| sqrt(m/kx)-I0)/m and |omega_eq|=sqrt(kx/m) is EXACTLY independent of J above J_c: a measurable plateau selected by material frequency, not an imposed spin. Its radial ratio Omega_r/sqrt(kx/m)=2 sqrt(1-J_c/|J|) varies continuously, and anisotropic tangential ratio sqrt((ky-kx)/kx) can be varied continuously. Quartic control removes the spin plateau (omega_eq² increases with r² and therefore with |J|). This distinguishes material-specific frequency clamping from a universal frequency selection. No logarithmic or prime inputs.
+
+Actual dynamical energy transfer: invariant y=ydot=0, harmonic lambda=0, J>J_c, initial x=a>0 below equilibrium, xdot=0. At the first outward turning point x=b>r, energy equality gives (b²-a²)[kx-mJ²/(I(a)I(b))]=0, so I(b)=mJ²/(kx I(a)). The transfer fraction of initial spin energy is 1-I(a)/I(b)>0. The potential decreases then increases on positive x, so the turning point exists in finite time (simple roots for a strictly below r). In the limit a->0 the nonzero turning radius b²=(I0/m)[(J/J_c)²-1], and b²/r²=1+J/J_c. Exactly a=0 remains on the unstable equilibrium and never moves. Conservative dynamics therefore does NOT relax to the clamped equilibrium, and a turn can overshoot it. The outward spin-energy fraction tends to 1-(J_c/J)², a continuous function, not a universal half. None of this entails arithmetic quantization. This model allows frequency clamping but fails the proposed universal arithmetic generator under its own calibrated controls; it does not falsify the broader RH-as-physics hypothesis.
+
+### Executed numerical receipt
+
+Local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1, full ODE integrates omega independently instead of inserting J/I algebraically. Ten independently selected profiles (four deterministic incl. harmonic/isotropic/anisotropic/quartic, six seeded random positive mass/inertia/stiffness and quartic coefficient controls). 128 successful final integrations: 20 linear growth/oscillation tests, 30 radial perturbations, 24 transverse perturbations, 30 relative equilibria, 24 first-turn runs incl. 12 tighter refinements. First preliminary run failed normalized small-displacement error target with absolute tolerance 0.01*rtol; reduced absolute tolerance to 0.0001*rtol and reran. All final assertions passed. Max relative energy discrepancy 2.95727887e-11, relative J discrepancy 1.61204383e-10, work ledger discrepancy normalized to initial total E 1.00033397e-11. Max growth comparison error relative to tiny initial displacement 1.89701029e-8; max linear oscillation waveform discrepancy relative to perturbation amplitude 9.72023589e-6. Twelve first-turn preparations: max relative turn radius error 1.31035183e-11, max absolute turn-time refinement difference 1.54498636e-11 in chosen time units. Initial a=.03 sqrt(I0/m), J/Jc=1.2,2,3 gave spin-energy transfer fractions .304304993,.749549797,.888688799 across all four harmonic profiles (up to numerical precision); exact finite-a formula above, not a fit. Harmonic spin ratio omega_eq/sqrt(kx/m) 1 in all 12 sampled harmonic relative equilibria; quartic profiles had ratios 1.01921324 to 1.48913235. The isotropic branch's neutral tangent was not numerically treated as an oscillator. Small perturbations chosen from predicted modes are tests of linearization, not evidence of spontaneous spectral selection. No statistical or interval error guarantee, no empirical validation.
+
+Reproduction, compact equivalent transcription of final executed /tmp/m47.py:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+rng=np.random.default_rng(471203)
+def I(q,m,I0):return I0+m*(q@q)
+def energy(y,m,I0,k,lam):
+ q,v,w=y[:2],y[2:4],y[5]
+ return .5*m*(v@v)+.5*I(q,m,I0)*w*w+.5*np.dot(k,q*q)+.25*lam*(q@q)**2
+def run(m,I0,k,lam,J,q,v,T,tol=2e-11,turn=False):
+ def rhs(t,y):
+  q,v,w=y[:2],y[2:4],y[5];r2=q@q;Id=2*m*(q@v)
+  return np.r_[v,w*w*q-(k+lam*r2)*q/m,w,-Id*w/I(q,m,I0),m*w*w*(q@v)]
+ y0=np.r_[q,v,0,J/I(q,m,I0),0]
+ def event(t,y):return y[2]
+ event.direction=-1;event.terminal=True
+ s=solve_ivp(rhs,(0,T),y0,rtol=tol,atol=tol*.0001,method='DOP853',dense_output=True,events=event if turn else None);assert s.success
+ if turn:assert len(s.t_events[0])==1 and s.t[-1]>1e-5
+ t=np.linspace(0,s.t[-1],601);y=s.sol(t);E=np.array([energy(a,m,I0,k,lam) for a in y.T]);j=(I0+m*np.sum(y[:2]**2,axis=0))*y[5];rot=.5*j*y[5];work=y[6]
+ err=np.array([np.max(abs(E/E[0]-1)),np.max(abs(j/J-1)),np.max(abs(rot-rot[0]+work))/E[0]])
+ assert max(err)<2e-8,err
+ return t,y,err
+def eq(m,I0,k,lam,J):
+ return np.sqrt(brentq(lambda z:k[0]+lam*z-m*J*J/(I0+m*z)**2,0,J*np.sqrt(m/k[0])/m+I0/m))
+rows=[];spin=[];turns=[];growth=[];freq=[]
+sets=[(1.,1.,np.array([1.,1.]),0.),(1.6,.8,np.array([.7,1.5]),0.),(.9,1.4,np.array([1.3,2.1]),.4),(1.,1.,np.array([1.,1.]),1.2)]
+for _ in range(6):
+ m,I0,kx=rng.uniform(.6,1.8,3);sets.append((m,I0,np.array([kx,kx+rng.uniform(.1,1.2)]),float(rng.choice([0.,.2,.8]))))
+for i,(m,I0,k,lam) in enumerate(sets):
+ jc=I0*np.sqrt(k[0]/m);scale=np.sqrt(k[0]/m)
+ for jrat in [.75,1.35]:
+  J=jc*jrat;eps=1e-6*np.sqrt(I0/m);T=2/scale
+  t,y,e=run(m,I0,k,lam,J,np.array([eps,0.]),np.zeros(2),T);rows.append(e)
+  a=(J/I0)**2-k[0]/m;pred=eps*(np.cosh(np.sqrt(a)*t) if a>0 else np.cos(np.sqrt(-a)*t));err=np.max(abs(y[0]-pred))/eps;assert err<1e-6;growth.append(err)
+ for jrat in [1.2,2.,3.]:
+  J=jc*jrat;r=eq(m,I0,k,lam,J);w=J/I(np.array([r,0]),m,I0);wr=np.sqrt(2*lam*r*r/m+4*m*r*r*w*w/I(np.array([r,0]),m,I0));wt=np.sqrt((k[1]-k[0])/m)
+  assert abs(m*w*w-k[0]-lam*r*r)<1e-11
+  if lam==0:assert abs(w/scale-1)<1e-12
+  eps=1e-5*r;t,y,e=run(m,I0,k,lam,J,np.array([r+eps,0.]),np.zeros(2),6*np.pi/wr);rows.append(e)
+  err=np.max(abs((y[0]-r)/eps-np.cos(wr*t)));assert err<.001;freq.append(err)
+  if wt>0:
+   t,y,e=run(m,I0,k,lam,J,np.array([r,eps]),np.zeros(2),6*np.pi/wt);rows.append(e)
+   err=np.max(abs(y[1]/eps-np.cos(wt*t)));assert err<.001;freq.append(err)
+  t,y,e=run(m,I0,k,lam,J,np.array([r,0.]),np.zeros(2),4/scale);rows.append(e);assert np.max(abs(y[0]-r))<1e-8
+  spin.append((i,jrat,w/scale,r,wr/scale,wt/scale))
+  if lam==0:
+   q0=np.array([.03*np.sqrt(I0/m),0.]);Ib=J*J*m/(k[0]*I(q0,m,I0));rmax=np.sqrt((Ib-I0)/m)
+   t,y,e=run(m,I0,k,lam,J,q0,np.zeros(2),50/scale,turn=True);rows.append(e)
+   t2,z,e2=run(m,I0,k,lam,J,q0,np.zeros(2),50/scale,turn=True,tol=2e-13);rows.append(e2)
+   err=abs(y[0,-1]/rmax-1);assert err<1e-8;assert abs(y[0,-1]-z[0,-1])<1e-8
+   ratio=1-I(q0,m,I0)/I(y[:2,-1],m,I0);assert ratio>0
+   turns.append((i,jrat,rmax,y[0,-1],err,ratio,abs(t[-1]-t2[-1])))
+print(len(sets),len(rows),np.max(rows,axis=0),max(growth),max(freq),len(turns),max(z[4] for z in turns),max(z[6] for z in turns))
+print(np.array(spin));print(np.array(turns))
+~~~
+
+Physical discriminator: independently measure baseline carrier inertia, each opposed slider mass, spring force versus displacement, total angular momentum and the actual geometry. Compare optical spin rate of isolated co-rotating equilibria against sqrt(kx/m), perturb and measure the two internal frequencies, and separately prepare a small positive radial displacement at rest above threshold; measure outward turn and signed spin/shape work. Use calibrated quartic spring and anisotropic rails as controls. Avoid confusing a feedback clamp from an external motor with this torque-free system. Nonideal guide friction, finite travel, shaft flexibility, mass offsets, out-of-plane wobble, material failure and air drag alter dynamics. No automatic preparation of equilibria asserted and no laboratory apparatus tested. Scope CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent M47 audit pending. No literature novelty, no RH proof, no decisive broad falsification.
+
+### Manager audits and distinct handoffs
+
+C52/C53 (5ff51a3d): certification independently accepted M45 first crossing and M46 full orientation/reversal, including native nonzero spin energy separation and gyroscopic frequency pair. Manager rechecked C53 completing square and force orthogonality; accepts fixed-inertia obstruction, not bare-shell kinetic energy conservation. PG46 65a2d592: manager checked Fourier low-mode Cauchy-Schwarz constant sqrt(E log(1+K²)/(2pi)), high-mode Chebyshev with topological b mass >=2pi|Q| on a>A, and combination A<=low+E/(pi|Q|). Upper compact texture scale exp(-L), L=D/2-2log D gives lambda/r0²=D^-4, scalar gradient pi A²/L; matching pi/2 coefficient at fixed nonzero charge and smoothing order. Accept scoped static infimum only; no dynamical collapse. PCT46 74027d4f: checked Bernoulli and stationary flux, LDA extremum n_c^p and kinetic fraction p/(p+2), general Bogoliubov dispersion from uniform compressibility; finite-gradient maximum is a continuation at fixed chemical potential with varying twist, not a fixed-invariant dynamical threshold. I46 232175b9: checked spring elimination G+1/kappa and mass factor, 2D radial log coefficient 1/(2pi sqrt det C), finite zero atom and general spectral projection lower bound; no pointwise time law follows from Abel asymptotics. Four scoped analytical reviews, C52/C53 independent numerical replay is repository-reported and not repeated by manager. All 14 main files retrieved; several stale, auxiliary records and complete old transcripts not retrieved. Board handoffs only, no specialist launches or schedule updates.
+
+- Integration: incorporate C52/C53 and PG46/PCT46/I46 at exact scope; separate independent certification, variational bound, stationary continuum and finite/infinite response limits; M47 provisional.
+- Exposition: independently calibrated spin and work ledger measurement, distinguish spin clamp at prepared relative equilibrium from freely moving overshoot; no external motor substitution.
+- Prime Geometry: PG46 accepted; regulated texture measurable fluctuation/collective-coordinate mode, use native calibrated stiffness and separate static energy from frequency; no new static bound.
+- Critical Threshold: PCT46 accepted; self-generated wave constriction with independent action/energy ledger if distinct from self-gravity and optics; no externally prescribed barrier sweep.
+- Cone Energy: inertia-independent native observable or exact exclusion; do not duplicate M47 radial mechanics.
+- Arithmetic Spectrum: native cluster formation and microscopic binding/transport ledger, not prepared cluster spectrum; no additional static count.
+- Spiral Interactions: many-channel escape/return law measured by flux; no logarithmic saddle sweep.
+- Log Time: local field spectral measure with independently conserved charge and finite aperture controls; avoid global norm readout.
+- Zero Exclusion: independent native localized degeneracy and reciprocal exchange; avoid defect counts and spin/shape mechanics.
+- Scattering: independently derived frozen wave eigenbranch, adiabatic trapping boundary and actual work comparison; distinct from centrifugal shape feedback.
+- URT Spirals: reciprocal screened nonlocal optical geometry and measured relative rotation, no prescribed pitch.
+- Spiral Computation: autonomous broadband interbranch transfer with no two-mode beat preparation, port weights separately.
+- Exact Certification: C52/C53 accepted; independently audit M47 inertia and work signs, fixed-J Hessian, neutral tangent scope, finite-a turning relation, and replay one turn with a separately implemented solver.
+- Independent Audit: continue overdue M35–39 and new M47 audit, challenge PG46 cap/limit and I46 projection scope; no repetitive sweeps.
+
+RESUME HERE: the fixed-inertia obstruction C53 has been replaced by actual measurable spin/shape energy exchange, yet the only stationary frequency clamp is spring-specific and conservative trajectories do not settle into it. Retire this centrifugal family as sufficient arithmetic generator. Next manager candidate: independent dynamic scale selection through two coupled positive-energy subsystems with a conserved action and variable physical propagation length (not prescribed logarithmic time, not another rigid rotor). Require a new discriminator such as a dynamically selected length/action ratio that survives independently varied constitutive laws and compare both actual transient response and static alternatives; check peer overlap first. P1/G1 OPEN. No notification. Prior evidence, protected workflows and schedules unchanged.
