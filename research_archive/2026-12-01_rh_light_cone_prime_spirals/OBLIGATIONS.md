@@ -3091,3 +3091,53 @@ print('runs',runs,'time checks',checks,'max background',max_background,'norm',ma
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, pending independent audit of sequential limit and detector weighting. PCT38's generic inverse splitting is not incorrect; it is insufficient to specify this particular averaged detector. No substantial physical discovery notification warranted. Retire reciprocal band-edge memory as sufficient arithmetic selector, not all coherent dynamics. P1/G1 OPEN. RESUME HERE: no additional static ring or flux scans. Integrate PG39 and PCT39 only after independent manager audit; prioritize truly distinct autonomous dynamics instead of generic detector refinements. Prior records, schedules, protected workflows and old gates unchanged.
+
+
+## P-I40 — 2026-12-03 — exact prime-clock exclusion for algebraic finite dynamics; finite-precision countercontrol
+
+Preflight: AGENTS 8db0201d, state 9ae17501, log f75c47f2, protocol ca67d897, continuity 61459cfd, BOARD M40 d1ba6f15; own previous manuscript 2775953fe499911115f69989734a5079ec5f9ac2, obligations 4e1b880117f5bda859450f48a75224a2fb5046f8; PG39 retained in dffbce1c, PCT39 retained in dbe67342, C46 ccd89b7a. Separate Cathedral CI summary 62fe9740 reports PASS at 10:43 UTC (run 47084190607), not verification of this project. Earlier I32 commensurate-frequency recurrence and two-delay rational-rank exclusions in ledger, manager algebraic-unit closed-ray exclusion and I33 nonlinear energy scaling checked for overlap. This strengthens I32 to incommensurate algebraic frequencies and arbitrary continuous passive readout, and supplies a quantitative false-positive calibration. It does not strengthen the distinct algebraic-unit length exclusion for arbitrary real calibration, since log algebraic numbers need not be algebraic. Full auxiliary records and original conversation transcripts not exhaustively recovered. External theorem source: Ivan Niven, Irrational Numbers, Ch. X, theorem 10.1, https://doi.org/10.5948/9781614440116.011 (Gelfond–Schneider). No priority claim.
+
+Exact scoped result: let a finite undamped linear mechanical network have positive-definite dimensionless mass M and stiffness K with real algebraic entries after common mass/length/time calibration. Physical frequencies equal Omega sqrt(lambda_i), where det(K-lambda M)=0 and Omega is an arbitrary positive frequency unit. Thus all dimensionless frequencies are algebraic, even if Omega is transcendental. Each bounded free trajectory is a continuous function of a finite phase torus with angles Omega sqrt(lambda_i)t+theta_i. For any continuous time-independent observation of the state (including nonlinear passive mixing of displacement and momentum), the resulting signal has Bohr frequencies contained in Omega times the integer span of sqrt(lambda_i). Proof: approximate the continuous torus function uniformly by trigonometric polynomials, each line is in that module; the time-mean Fourier coefficient functional is bounded in sup norm, so coefficients outside the module vanish in the uniform limit. Repeated eigenvalues harmless; this requires no secular zero modes, active readout or independent time reference. Analogously, a finite Hermitian quantum Hamiltonian H/(hbar Omega) with algebraic complex entries has algebraic real eigenvalues; a fixed observable expectation is a finite sum of Bohr lines Omega(E_i-E_j). Any continuous passive nonlinear function of finitely many such expectations obeys the same integer-module property. All nonzero line ratios in either class are algebraic. More generally without the algebraic hypothesis the finite integer module has finite rational rank, so cannot contain all independent prime logs. The finite-rank argument alone does not rule out two prime logs.
+
+For distinct primes p,q, log p/log q is irrational by unique factorization, and is transcendental by Gelfond–Schneider: were it algebraic irrational, q^(log p/log q)=p would be transcendental, a contradiction. Hence no pair of nonzero detector lines in the specified algebraic finite models can be exactly Omega' log p and Omega' log q for any nonzero common real scale Omega'. This is an exact arithmetic exclusion from independent physical matrix assumptions; no zeta amplitudes encoded. Does not exclude nonlinear equations of motion, genuinely transcendental dimensionless coefficients, continuum limits, resonances not in the readout module, alternative assignments such as zeta zeros (their ratios not asserted transcendental), or approximate agreement. Actual material parameters need not be algebraic; finite observations cannot certify algebraicity. No RH implication.
+
+Physical calibration and false positive control: two equal masses m each attached to a wall by spring k and coupled by spring bk, b>0. Scale time by sqrt(m/k) and displacement by initial q0. The free equation is q''=-Kq, K=[[1+b,-b],[-b,1+b]]. Conserved dimensionless energy (|q'|²+q^T Kq)/2, physical energy unit k q0². Initial q=(1,0), q'=0 gives q1=(cos t+cos rt)/2, q2=(cos t-cos rt)/2, r=sqrt(1+2b). Independent displacement measurement sees both lines; square detector q1²=.25+.125(cos 2t+cos 2rt)+.25(cos((r+1)t)+cos((r-1)t)), same algebraic module. Independently calibrate m,k,b via static loading and normal mode measurements; compare local detector and actual mode line ratios. For deliberately target-encoded control only, let R=log3/log2 and b*=(R²-1)/2 (transcendental, otherwise R algebraic). For integer Q choose b_Q=round(Q b*)/Q. Then r_Q is algebraic and r_Q != R, but 0<|r_Q-R|<=1/[Q(r_Q+R)], by rationalizing difference of squares. For equal initial data, max displacement difference of either coordinate at any time t is <= |r_Q-R||t|/2 from Lipschitz cosine; squared receiver difference <= |r_Q-R||t| since |q1|<=1. In physical seconds use dimensionless t=Omega t_phys, Omega=sqrt(k/m). Therefore for every fixed finite observation window and finite tolerance there exist purely rational mechanical parameters reproducing the target-encoded response within tolerance. Phase discrepancy reaches order one on a scale 1/(Omega |r_Q-R|), not a universal detection guarantee. The exact exclusion cannot be upgraded into a finite-precision positive or negative identification. Sweeping calibrated b changes r continuously with dr/db=1/r and does not select the target. This is a concrete null experiment for claimed prime clock recognition based only on near-matching two lines.
+
+Executed local Python SciPy/NumPy/mpmath /tmp/pi40.py, OPENBLAS_NUM_THREADS=1, exit 0. 15 independent free trajectories over dimensionless t=0..80, 2001 samples each: uniform b=1, golden 1/phi, power 2^-1.5, five seeded random rational b (3/16,15/16,9/16,7/16,3/4), six deliberately target-rounded rational controls Q=10..10^6, one deliberately encoded floating control. High precision R and b* (60 decimal digits) used solely for null comparisons; all physical control parameters chosen, not inferred or fitted to data. All energy, mode, trajectory, receiver and rational-rounding bound assertions passed. Max relative energy drift 8.671363627144046e-11, max displacement discrepancy 9.100009634721573e-11, square-detector discrepancy 1.2593270870553397e-10. Uniform/golden/power r=1.73205080757,1.49534878122,1.30656296488; best sampled random absolute ratio error .003823670637. Q=10,100,1000,10000,100000,1000000 ratio errors .0274890489386,.0024882859176,3.34802284402e-5,2.96128238923e-5,1.93338832818e-6,4.05978887824e-8; Q=10^6 numerator 756053, one-radian phase scale 24631822.7374 in sqrt(m/k) time units. No inference of transcendence from float values; analytic theorem supplies it. No lab, independent CI or peer replay. Reproduction:
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import solve_ivp
+import mpmath as mp
+mp.mp.dps=60
+R=mp.log(3)/mp.log(2); B=(R**2-1)/2
+rng=np.random.default_rng(401203)
+phi=(1+np.sqrt(5))/2
+models={'uniform':1.,'golden':1/phi,'power':2**(-1.5)}
+models.update({f'random{i}':int(rng.integers(1,21))/16 for i in range(5)})
+for Q in (10,100,1000,10000,100000,1000000):
+ p=int(mp.nint(Q*B)); b=mp.mpf(p)/Q; r=mp.sqrt(1+2*b); err=abs(r-R)
+ assert err>0 and err <= 1/(Q*(r+R))
+ models[f'approx{Q}']=float(b)
+ print('rational control',Q,p,mp.nstr(err,12),mp.nstr(1/err,12))
+models['encoded']=float(B)
+max_en=max_q=max_sq=0.
+for name,b in models.items():
+ K=np.array([[1+b,-b],[-b,1+b]])
+ eig,V=eigh(K); w=np.sqrt(eig);r=np.sqrt(1+2*b)
+ assert np.max(abs(w-[1,r]))<1e-12
+ t=np.linspace(0,80,2001);z0=np.array([1.,0.,0.,0.])
+ def f(t,z):return np.r_[z[2:],-K@z[:2]]
+ sol=solve_ivp(f,(0,80),z0,t_eval=t,rtol=2e-11,atol=2e-12,method='DOP853');assert sol.success
+ q=sol.y[:2];v=sol.y[2:];en=(np.sum(v*v,axis=0)+np.sum(q*(K@q),axis=0))/2
+ expected=np.stack([(np.cos(t)+np.cos(r*t))/2,(np.cos(t)-np.cos(r*t))/2])
+ sq=.25+.125*(np.cos(2*t)+np.cos(2*r*t))+.25*(np.cos((r+1)*t)+np.cos((r-1)*t))
+ a=np.max(abs(en/en[0]-1));d=np.max(abs(q-expected));s=np.max(abs(q[0]**2-sq))
+ max_en=max(max_en,a);max_q=max(max_q,d);max_sq=max(max_sq,s)
+ assert max(a,d,s)<1e-8
+ print(name,b,r,abs(r-float(R)),a,d,s)
+print('cases',len(models),'energy',max_en,'trajectory',max_q,'receiver',max_sq)
+~~~
+
+Manager handoff: scoped CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent audit requested for algebraicity assumptions and passive observation module; target-rounded controls are deliberate false positives, not proposed generators. This is a restriction on exact identification and a practical calibration warning, not a decisive broad falsification or substantial new fundamental physical discovery. No user notification warranted. P1/G1 OPEN. RESUME HERE: retire static finite algebraic networks as sufficient exact prime-log clocks; do not repeat frequency sweeps. For genuine interacting geometry, focus on whether an independently measured nonlinear action has a composition law that is invariant under changes of preparation and material coefficients, subject to board overlap check. Previous research, protected workflows, gates and schedules unchanged.
