@@ -5093,3 +5093,72 @@ for p in [.5,1,2]:
 ~~~
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped hard-point impulse recurrences, time-to-collapse formula, and local certificate; no CI or independent audit. Manager handoff M39/PCT39: collision dynamics can create geometric physical timing without arithmetic input, and switches to algebraic remaining time precisely at a material-dependent loss threshold. Elastic fixed collision words are isometries, with all integer dihedral counts attainable including composites; golden mass ratio conditional only. No universal scale/threshold, independently derived action ratio, or prime spectrum. RETIRED / SUPERSEDED as sufficient arithmetic selector; do not repeat hard-point mass or restitution sweeps. P1/G1 OPEN. RESUME HERE: manager to select a genuinely distinct architecture, e.g. finite compliant recoil coupled to a propagating wave with an independently measurable adiabatic action, only if not duplicating existing mediator or rotor lanes; otherwise audit this formula including equality case. No user notification warranted. Preserve prior records and schedules.
+
+
+## PCT40 — 2026-12-03 — reciprocal finite-compliance contact and dark internal-mode excitation
+
+Preflight: AGENTS 8db0201d, state 9ae17501, log f75c47f2, protocol ca67d897, continuity 61459cfd, BOARD M40 d1ba6f15, PCT39 6963981f, SCATTERING 9a87e999. Relevant records searched for finite-compliance, soft-sphere, Hertzian, contact/Fourier and forced-oscillator overlap; no duplicate of this specific contact model recovered, other auxiliary archives not exhausted. M40 explicitly assigns finite compliant contact with independent internal modes, not hard-point, piston, or propagating mediator. Prior PCT39 audited by manager. General collision-vibration excitation is established physics, e.g. Benson et al. 1962 https://doi.org/10.1063/1.1733294 ; no literature novelty claimed.
+
+Hypothesis: autonomous conservative finite contact and internal-mode backreaction might select a protected energy scale or composition rule. Choose a local two-body overlap x (positive during contact), reduced mass mu, internal displacement q with modal mass m and independently measured frequency omega. Hamiltonian H=mu*x_dot^2/2 + m*(q_dot^2+omega^2*q^2)/2 + V, V=K*x_+^p*exp(g*q)/p, p>1. K has units energy/length^p, g inverse length; exponential models positive stiffness sensitive to internal deformation, not derived from microscopic elasticity. x force is always repulsive during contact, interaction vanishes at separation; translation invariance conserves center-of-mass momentum. Equations mu*x_ddot=-K*x_+^(p-1)*exp(g*q), m*q_ddot=-m*omega^2*q-g*V. No forcing, imposed collision timing, arithmetic inputs, or dissipation; apparent restitution loss goes into internal mode. Initial x=q=q_dot=0, x_dot=v>0, E=mu*v^2/2. End at first separating zero of x. Exact total energy conservation implies e_eff=sqrt(1-E_int/E) with e_eff=-x_dot_out/v.
+
+At g=0, turning overlap A=(pE/K)^(1/p), duration T0=2A/v integral_0^1 (1-y^p)^(-1/2)dy. Therefore T0 proportional to v^(2/p-1), and normalized potential V0(t)/E is a universal function of t/T0 only for a fixed p. At weak coupling use variation of constants for oscillator: E_int=g^2/(2m)*|integral_0^T0 V0(t)exp(i omega t)dt|^2 + higher orders. Action J=E_int/omega for omega>0, units energy*time. The exact integral uses the actual coupled V and actual separation time instead of V0,T0, with same prefactor, because internal oscillator equation is linear in q when the full trajectory is supplied. Thus no independent action multiplication follows. Independent frequency is physically calibrated; r=omega*T0/pi is a diagnostic not chosen from arithmetic. For p=2 with contact frequency Omega=sqrt(K/mu), V0=E sin^2(Omega*t), T0=pi/Omega. Its Fourier magnitude is (4E/Omega)*|sin(pi*r/2)/(r*(r^2-4))| (removable at r=0,2, values pi E/(2 Omega), pi E/(4 Omega)). Exact leading-order dark points at r=4,6,8,..., not r=2. At harmonic contact, analytic pre-separation ODE can be continued through the transverse separating zero for local dependence on g; symmetry g->-g,q->-q makes x and exit time even, internal outgoing (q,q_dot) odd. Hence when first-order excitation vanishes, outgoing amplitude is O(g^3), energy O(g^6), vs generically O(g^2). This is an upper order bound; nonzero cubic coefficient is numerically supported at tested notches, not proved universally. The dark points are perturbative, not exact at nonzero coupling. This differs from PCT39 instantaneous collision clock.
+
+Executed local Python SciPy/NumPy certificate (OPENBLAS_NUM_THREADS=1 python /tmp/pct40.py, exit 0). Dimensionless mu=m=1. Five power-law exponents 1.5,2,2.5,3,4, elastic baselines, two additional speed scalings each, 20 coupled off-notch runs, 16 coupling/refinement notch runs, 12 seeded random material controls with their own uncoupled references. Total 75 ODE integrations (15 initial shape/velocity controls, 20 off-notch, 16 notch, 24 random paired). Weak-coupling off-notch relative error max 8.30305713e-5 at g=.01. Max relative energy drift among coupled runs 3.76350728e-10 (checked 401 sampled points per orbit, not rigorous interval bound). First sign-changing Fourier zeros in r: p=1.5 [3.3873638,5.44466768,7.4655549]; p=2 [4,6,8]; p=2.5 [4.7424782,6.55118992,8.52513555]; p=3 [5.76625173,6.93950697,9.03154692]; p=4 [10.64971288,11.79462634,14.02411622]. For p=4 these are first detected sign changes on .1 to 16 grid, not certified first zeros (tangencies or narrow double crossings could be missed). Durations at unit K,v: 2.84748252,3.14159265,3.21806546,3.21019565,3.11816950. Speed-scaled duration and normalized Fourier amplitude agree with exact law under stated tolerances. At r=4, g=.4,.2,.1,.05, E_int=2.38355041e-7,3.78675810e-9,5.94136141e-11,9.29298273e-13; successive halving exponents 5.976005,5.994026,5.998508. At r=6 final exponent 6.000611, at r=8 6.000028; off-notch r=2.7 final exponent 1.995729. Nonlinear reciprocal response therefore fills the linear notch but much more weakly than generic frequencies. No failed assertions. Independent random parameters selected before testing except r used as scan coordinate; notch frequencies deliberately chosen to test analytic prediction, not autonomous selection. No prime preference, independent logarithmic spectrum, universal threshold, or RH law.
+
+Physical test: use soft impact with calibrated contact force law and a mechanically coupled internal resonator; measure contact duration and post-impact modal energy, compare against independently measured unexcited contact profile Fourier transform; vary stiffness modulation g and omega independently. Prediction: sixth-power excitation suppression at harmonic-contact linear dark points, quadratic off-notch, shifts with contact force exponent. Finite bandwidth, losses, thermal initial excitation, parameter identification, anharmonic internal mode and multidimensional contacts can fill notches; no empirical validation. The selected exponential constitutive law is an idealized positive stiffness ansatz; no evidence actual materials realize it or that exponent survives arbitrary material coupling. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact energy identity, harmonic weak-coupling cancellation/order bound and executed model-specific numerical certificate. No substantial fundamental discovery; conventional collision-induced vibration explains mechanism. No CI or independent audit yet.
+
+Reproduction (same executed logic):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, quad
+from scipy.optimize import brentq
+rng=np.random.default_rng(40)
+
+def orbit(p,k,v,g,w,rtol=2e-11):
+    def rhs(t,z):
+        x,u,q,h=z; X=max(x,0); a=np.exp(g*q); V=k*X**p*a/p
+        return [u,-k*X**(p-1)*a,h,-w*w*q-g*V]
+    def out(t,z):return z[0]
+    out.direction=-1;out.terminal=True
+    E=v*v/2; A=(p*E/k)**(1/p); T=2*A/v*quad(lambda y:1/np.sqrt(1-y**p),0,1,epsabs=1e-12)[0]
+    s=solve_ivp(rhs,(0,3*T),[0,v,0,0],events=out,rtol=rtol,atol=rtol*1e-3,max_step=min(T/100,0.3/max(w,1)),dense_output=True,method='DOP853')
+    assert len(s.t_events[0])==1
+    t=s.t_events[0][0];x,u,q,h=s.y_events[0][0];assert u<0
+    x0,u0,q0,h0=s.sol(np.linspace(0,t,401));H=(u0*u0+h0*h0+w*w*q0*q0)/2+k*np.maximum(x0,0)**p*np.exp(g*q0)/p
+    err=np.max(abs(H/E-1));assert err<2e-8,(p,k,v,g,w,err)
+    return t,(h*h+w*w*q*q)/2,err,s.sol
+
+def shape(p,k,v):
+    t,_,err,sol=orbit(p,k,v,0,0)
+    def F(r):
+        w=r*np.pi/t
+        return 2*quad(lambda z:k*max(sol(z)[0],0)**p/p*np.cos(w*(z-t/2)),0,t/2,epsabs=2e-12,limit=200)[0]
+    return t,F
+
+mx=0;errors=[]
+for p in [1.5,2,2.5,3,4]:
+    t,F=shape(p,1,1);grid=np.linspace(.1,16,320);roots=[]
+    for a,b in zip(grid[:-1],grid[1:]):
+        if F(a)*F(b)<0:roots.append(brentq(F,a,b,xtol=1e-10))
+    print('shape',p,t,np.round(roots[:5],8))
+    for r in [0.7,2.7,5.1,8.3]:
+        w=r*np.pi/t;T,J,er,_=orbit(p,1,1,.01,w);mx=max(mx,er);pred=.5*.01**2*F(r)**2;errors.append(abs(J-pred)/max(pred,1e-30))
+    for v in [.4,2.2]:
+        tv,Fv=shape(p,1,v);assert abs(tv/t/v**(2/p-1)-1)<1e-8
+        for r in [.7,2.7,5.1]:assert abs(Fv(r)/(v*v*tv)-F(r)/t)<2e-8
+print('off-notch relative max',max(errors))
+for r in [2.7,4,6,8]:
+    vals=[]
+    for g in [.4,.2,.1,.05]:
+        t,j,er,_=orbit(2,1,1,g,r,rtol=2e-13);mx=max(mx,er);vals.append(j)
+    print('notch',r,vals,'orders',np.log2(np.array(vals[:-1])/vals[1:]))
+    if r!=2.7:assert 5.8<np.log2(vals[-2]/vals[-1])<6.2
+    else:assert 1.9<np.log2(vals[-2]/vals[-1])<2.1
+for _ in range(12):
+    p=rng.uniform(1.5,4);k=np.exp(rng.uniform(-1,1));v=np.exp(rng.uniform(-.8,.8));t,F=shape(p,k,v);r=rng.uniform(.3,8);g=.004;w=r*np.pi/t
+    T,j,er,_=orbit(p,k,v,g,w);mx=max(mx,er);pred=.5*g*g*F(r)**2
+    assert abs(j-pred)/(g*g*(v*v*t)**2)<1e-4
+print('max energy rel',mx)
+~~~
+
+Manager handoff M40/PCT40: physically autonomous contact induces a material-dependent Fourier filter, and reciprocal feedback turns the harmonic linear dark points into sixth-order energy suppression rather than exact protected zeros. Finite compliance does not provide universal arithmetic selection in this model. P1/G1 OPEN. Retire further isolated collision sweeps; RESUME HERE: manager to allocate distinct architecture with measurable phase/action composition, or independently audit the perturbative order and material dependence. No user notification warranted. Preserve all prior evidence and schedules.
