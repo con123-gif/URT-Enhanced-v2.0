@@ -3251,3 +3251,99 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact repeated Hessian inertia, all weak-coupling non-repeated stability and high-winding sufficient bound. RETIRED / SUPERSEDED as universal prime selector through repetition torque or subharmonic instability of relaxed minima. Preserve genuine P-G28 gcd torque as scoped observable; this is not a falsification of all compact phase dynamics. P1 OPEN. No significant fundamental discovery notification. Independent audit pending. RESUME HERE: do not continue a winding stability scan. Seek a genuinely independent physical mechanism with multiplicative composition, discrete irreducibility and independently conserved additive energy; if proposed topology only gives an integer winding that remains prepared, reject as a spontaneous prime generator before numerical sweep. Cross-check manager/other specialists' latest lanes before selecting model. No old gate, protocol, protected workflow or schedule changes.
+
+
+## P-G30 — 2026-12-03 — multiplicative spectral bands and divisor-counting in a local mixed-difference oscillator array
+
+Preflight: root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c, manager BOARD c7ad2dbae4415b7601ad5a3965440d650f4d1047 (M30 assigns independently conserved energy and discrete composition, no prepared winding), previous lane b48a6ae1e6aac1d3935d5655b3ba8de8e6927b31 (P-G29 retires winding instability), AUDIT e667c91f8fe2b18d6c6852f2bba5851ee9bd3c5f, ARITHMETIC_SPECTRUM bc5214fdd7ae03a2aa9a838bf33bc6cf4f382406, CRITICAL_THRESHOLD 0b2b44dcaffcbacea9c1edcec5f2744261378874; search for mixed derivative/plaquette/product dispersion in these and cone energy/certification revealed other gauge plaquettes and inverse-square work, not this mixed-difference spectral band count. Other archived records and complete old conversations not exhaustively retrieved. Mixed-difference plaquette Hamiltonians and product dispersion are established physics, not our invention: Paramekanti, Balents, Fisher, Phys Rev B 66 054526, https://doi.org/10.1103/PhysRevB.66.054526; https://arxiv.org/abs/cond-mat/0203171 . Below is a scoped finite-size multiplicity and robustness prediction, not a literature-priority claim.
+
+### Native conservative physical dynamics
+
+N by N equal-inertia real scalar oscillators q_ij with q=0 on exterior rows/columns, local four-corner stiffness K>0 and inertia M>0; H = M sum qdot²/2 + K sum (D_x D_y q)²/2 + K epsilon sum[(D_x q)²+(D_y q)²]/2, epsilon>=0. D is the fixed-end nearest-neighbor difference, including both boundary edges. This positive local Hamiltonian derives the dynamics M qddot=-K [L_x L_y+epsilon(L_x+L_y)]q, L=D^T D on each axis. It can be an idealized multilateral mechanical coupling or small-amplitude phase/LC model; no primes, logarithmic onsite spectrum, winding counts, zeta amplitudes or prescribed resonances are inputs. Fixed walls supply reactions but do no work, so H is conserved. No nonlinear compact-phase slips or autonomous geometry are modeled. Define omega0=sqrt(K/M), h=pi/(N+1), z_m=2 sin(h*m/2)/h, eta=epsilon/h². Independent sine standing waves give exact angular frequencies
+
+omega_mn = omega0*h² * sqrt(z_m² z_n² + eta*(z_m²+z_n²)), 1<=m,n<=N.
+
+The physical energy is additive over modes (and quantized excitations have energy hbar*omega_mn, not log omega). At epsilon=0, frequency ratios in the low-mode, large-N limit arise multiplicatively: w_mn=omega_mn/(omega0*h²)=z_m z_n -> m n. log(w_mn)=log(z_m)+log(z_n) is a spectral coordinate, not physical elapsed time. Unlike prepared winding numbers, integers m,n emerge as eigenfunction nodal indices of a boundary-value problem. No physical decomposition into prime modes or prime exponent coordinates X_p has yet been derived. This is a mechanism for arithmetic MULTIPLICITY, not for the desired additive logarithmic energy or prime oscillator frequencies.
+
+### Exact finite-band counting and material tolerance
+
+For integer r>=1 and m n=r<=N, w_mn<=r and w_mn>=w_1r. Proof: g(u)=log sin((h/2)*exp(u)) is strictly concave on u in [0,log N]; g''=x(cot x-x csc² x)<0 for x=(h/2)*exp(u) in (0,pi/2), since sin x cos x<x. For fixed log(m)+log(n)=log r, sum g is minimized at endpoints. Moreover for m n>=B+1, B+1<=N, choose real m'<=m,n'<=n in [1,N] with m'n'=B+1; monotonicity and concavity imply w_mn>=w_1,B+1. Using sin x>=x-x³/6 gives r-w_1r <= h² r(r²+1)/24 for r<=N (the product of lower bounds is valid because each factor is positive). Set e_B=h²(B+1)((B+1)²+1)/24. If e_B<1/2, all bands (r-1/2,r+1/2), 1<=r<=B, contain precisely tau(r) eigenmodes, where tau(r)=number of positive divisors, with no modes from outside r<=B. In particular prime r>=2 iff its band contains exactly two independent standing-wave modes, the interchanged pair (1,r),(r,1). Composite bands have at least three. A count distinguishes primes without putting a primality filter in H, but only as an eigenmode-counting identity in this special separable architecture. It is not an energetic preference for prime states. This sufficient bound predicts N=Omega(B^(3/2)) and the physical adjacent band separation scale omega0*pi²/(N+1)². No fitted constants.
+
+If individual local plaquette stiffnesses K_ij=K*(1+d_ij), |d_ij|<=delta<1, with fixed inertia, epsilon=0, then in positive matrix form (1-delta)K0<=K_dis<= (1+delta)K0. Min-max bounds each sorted frequency between sqrt(1-delta) and sqrt(1+delta) times the original sorted frequency, without relying on separability of eigenvectors. A sufficient rigorous band-count tolerance is e_B+delta*(B+1)<1/2: for r<=B the bound moves all members by at most delta*r and outside the last band the lower bound sqrt(1-delta)*(B+1-e_B)>=B+1-e_B-delta*(B+1)>B+1/2. This preserves band multiplicities, not exact equal frequencies, even when material inhomogeneity mixes the modes. Not valid for arbitrary ordinary spring perturbations or arbitrary mass disorder. A fixed positive epsilon changes eta=epsilon/h² without bound as N grows; for each fixed pair m,n, rescaling by the actual fundamental gives omega_mn/omega_11 -> sqrt((m²+n²)/2), not mn. Indeed the lowest frequency in the old omega0*h² units diverges. Thus fixed ordinary gradient stiffness is a relevant perturbation that destroys the product-spectrum infrared law; a universal claim of arithmetic robustness to conventional elastic couplings fails. Distinct ordinary gradient coupling is an experimental control, not a fitted nuisance. The chosen architecture enforces suppression of ordinary gradients; it has not been derived from fundamental physics.
+
+### Observable and spectral threshold
+
+Use a complete orthonormal set of local velocity impulses, measuring same-port velocity response at each site, and sum over ports. In units of initial velocity, trace C(t)=sum_mn cos(omega_mn t) since each normalized eigenvector has sum of squared port weights 1. The spectral measure of this trace assigns unit weight to each mode (half-weight at each signed frequency if using bilateral Fourier conventions). Integrate resolved positive-frequency line areas over bands to recover multiplicities. A single site can be dark for certain nodal modes; a single-port trace is not a multiplicity counter. Use controlled excitation, matched calibrated omega0 and fixed boundary, detector bandwidth substantially smaller than omega0*h²/2, observation time much longer than 1/(omega0*h²), and weak damping smaller than guard band. No damping or detector noise included in simulation. Numerical certificate below solves the conservative dynamics and eigenproblem, not an actual measured FFT or full hardware design. With lattice spacing fixed, finite-range operator has bounded group velocity, but continuous-time harmonic lattice need not have strictly zero tails outside a cone. The continuum mixed derivative dispersion |kx*ky| has unbounded group speed at high k if extrapolated; no Lorentz-causal physical cone is established.
+
+The Mellin moment of the measured mode count for epsilon=0 is exactly Z_N(s)=sum w_mn^(-s)=(sum_m z_m^(-s))². Because z_m >= (2/pi)m and tends to m for fixed m, dominated convergence gives Z_N(s)->zeta(s)² for Re s>1, uniformly on compact subsets. Thus squared inverse spectral weights w^(-2sigma) have threshold sigma=1/2 and a double pole in the limit (not the prime-power log-weighted energy). At s=1, sum 1/z_m=log N+O(1): each difference from 1/m is bounded by C*m/(N+1)² using sin x>=2x/pi and x-sin x<=x³/6. Hence Z_N(1)=(log N+O(1))². For real s<=1 divergence follows from z_m<=m. A generic single-axis ordinary acoustic ladder already gives zeta(s) and the same sigma threshold. Generic sum-type two-axis dispersion comparable to max(m,n) instead gives convergence only for Re s>2 (shell count 2r-1); the ordinary acoustic square control illustrates this. None of these positive moments is a complex wave cancellation law; analytic continuation of zeta(s)² is arithmetic, not a demonstrated mode stability or scattering-zero constraint. In particular the mode energies are products, not logarithmic; no RH-zero frequency emerges and the one-half threshold is a dimensional/dispersion convergence effect. No inference about RH.
+
+### Executed numerical experiment
+
+Local NumPy/SciPy script /tmp/pg30.py, OPENBLAS_NUM_THREADS=1 python /tmp/pg30.py completed exit 0. 21 uniform finite-size band scans (N=32..1024, B=16..128 when B<=N), 5 conventional-gradient and 4 sum-type spectral power controls, 32 sparse stiffness eigensolves independently constructed from local difference matrices (N=12,20,32,48; positive random plaquette perturbations at 0.1%,1%,5%,20% and gradient controls), 6 full matrix eigensolves and direct time-domain integrations. Uniform formula vs actual sparse operator max normalized frequency discrepancy 1.493e-11; no min-max violation for any random control. Maximum direct integration vs modal state discrepancy 2.824e-10, energy range <=2.261e-10 for initial energy .5, and trace-weight error <=1.555e-15. All assertions executed. No CI or apparatus run.
+
+N=512,B=64: 280 ordered modes in 64 correct bins, zero prime classification errors, zero outside intruders, maximum product detuning .40894536. N=256,B=64: two incorrect bins and two prime classification errors; N=1024,B=128: one incorrect bin and two intruders. Thus finite-size control matters. N=512,B=64, eta=.1: 23 incorrect bins, nine prime classification errors; eta=1: 47 and 23. eta=.01 happens to reduce finite-size errors; do not tune it to an arithmetic target. Sum-power controls p=1,2,4,6 have 63-64 incorrect bins in the same frequency units; these are spectral controls, only p=2 is ordinary acoustic dispersion. Randomized N=48,B=12 samples all retained the bin counts even up to 20% perturbation, but this is not a universal tolerance beyond the bound above. The eigensolver retrieved twice the target mode count from below; for these small matrices no claim about high frequencies beyond that subset. Native moments at s=1 for N=64,256,1024,4096,16384: 24.8111,40.5107,60.0697,83.4774,110.7305; sum 1/z_m-log N -> .818793 at final size; no extrapolated fit needed. Z_N(2) -> 2.705808064 (zeta(2)²). Ordinary sum acoustic moments at s=2 for N=64,256,1024: 12.9117,17.2697,21.6258, growing rather than approaching finite product limit. At s=3 ordinary values 3.00940,2.99433,2.98952.
+
+Executed reproduction (same script):
+~~~python
+import numpy as np
+from scipy import sparse
+from scipy.sparse.linalg import eigsh
+from scipy.integrate import solve_ivp
+from scipy.linalg import eigh
+from math import isqrt
+rng=np.random.default_rng(20261203)
+def matrices(N,eps=0,dis=0):
+    D=sparse.diags([np.ones(N),-np.ones(N)],[0,-1],shape=(N+1,N),format='csr')
+    A=sparse.kron(D,D,format='csr'); L=D.T@D; I=sparse.eye(N,format='csr')
+    w=1+dis*rng.uniform(-1,1,A.shape[0]); K=A.T@sparse.diags(w)@A+eps*(sparse.kron(L,I)+sparse.kron(I,L))
+    return K.tocsr(),A,w
+def vals(N,eta=0,power=None):
+    a=np.pi/(N+1); z=2*np.sin(a*np.arange(1,N+1)/2)/a; x=z[:,None]; y=z[None,:]
+    if power is not None: return (x**power+y**power)**(1/power)/2**(1/power)
+    return np.sqrt((x*y)**2+eta*(x*x+y*y))
+def dcount(B):
+    r=np.arange(1,B+1); return np.array([sum(n%i==0 for i in range(1,n+1)) for n in r])
+def counts(v,B):
+    k=np.rint(v).astype(int); return np.bincount(k.ravel(),minlength=B+1)[1:B+1]
+def bands(N,B,eta=0,power=None):
+    v=vals(N,eta,power); r=np.arange(1,N+1); R=r[:,None]*r[None,:]; true=dcount(B); obs=counts(v,B)
+    sel=R<=B; err=np.max(abs(v[sel]-R[sel])); mis=np.count_nonzero(obs!=true)
+    exact=np.count_nonzero((obs[1:]==2)!=(true[1:]==2)); intr=np.count_nonzero((R>B)&(v<B+.5))
+    print('bands',N,B,eta,power,'max_error',err,'wrongbins',mis,'prime_class_errors',exact,'intruders',intr,'modes',sum(obs))
+    return err,mis,exact,intr
+for N in [32,64,128,256,512,1024]:
+    for B in [16,32,64,128]:
+        if B>N:continue
+        e,m,p,i=bands(N,B)
+        a=np.pi/(N+1);P=int(np.ceil((np.pi**2/4)*(B+.5)))
+        if a*a*P*(P*P+1)/24<.5: assert m==p==i==0
+for eta in [.001,.01,.1,1,10]:bands(512,64,eta)
+for power in [1,2,4,6]:bands(512,64,power=power)
+max_spec=max_loewner=0; neig=0
+for N in [12,20,32,48]:
+    a=np.pi/(N+1); B=min(12,N); n=2*sum(dcount(B)); expected=np.sort(vals(N).ravel())[:n]
+    for eta,dis in [(0,0),(.01,0),(.1,0),(1,0),(0,.001),(0,.01),(0,.05),(0,.2)]:
+        K,A,w=matrices(N,eta*a*a,dis); e,U=eigsh(K,k=n,sigma=0,which='LM',tol=2e-12); e=np.sort(e); v=np.sqrt(e)/a**2; neig+=1
+        if dis==0:
+            err=max(abs(v-np.sort(vals(N,eta).ravel())[:n]));max_spec=max(max_spec,err);assert err<1e-7
+        else:
+            lo=np.sqrt(1-dis)*expected;hi=np.sqrt(1+dis)*expected; err=max(np.max(lo-v),np.max(v-hi),0);max_loewner=max(max_loewner,err);assert err<1e-7
+        print('operator',N,eta,dis,'wrongbins',np.count_nonzero(counts(v,B)!=dcount(B)),'prime_errors',np.count_nonzero((counts(v,B)[1:]==2)!=(dcount(B)[1:]==2)))
+for N in [8,12]:
+    for eta,dis in [(0,0),(.1,0),(0,.05)]:
+        a=np.pi/(N+1); K,A,w=matrices(N,eta*a*a,dis); e,U=eigh(K.toarray()); omega=np.sqrt(e); p0=np.zeros(N*N);p0[(N//2)*N+N//2]=1
+        t=np.linspace(0,50,501); coeff=U.T@p0; q=U@((coeff/omega)[:,None]*np.sin(omega[:,None]*t)); p=U@(coeff[:,None]*np.cos(omega[:,None]*t)); E=(np.sum(p*p,axis=0)+np.sum(q*(K@q),axis=0))/2
+        so=solve_ivp(lambda t,z:np.r_[z[N*N:],-K@z[:N*N]],(0,50),np.r_[np.zeros(N*N),p0],t_eval=t,rtol=1e-10,atol=1e-12,method='DOP853');assert so.success
+        err=np.max(abs(np.r_[q,p]-so.y));Ed=(np.sum(so.y[N*N:]**2,axis=0)+np.sum(so.y[:N*N]*(K@so.y[:N*N]),axis=0))/2
+        print('dynamic',N,eta,dis,'state_error',err,'energy_range',np.ptp(Ed),'spectral_energy_range',np.ptp(E),'trace_weight_error',max(abs(np.sum(U*U,axis=0)-1)))
+        assert err<1e-8 and np.ptp(Ed)<1e-8
+print('summary',neig,'max_spec',max_spec,'max_loewner_violation',max_loewner)
+from scipy.special import zeta
+for N in [64,256,1024,4096,16384]:
+ a=np.pi/(N+1); z=2*np.sin(a*np.arange(1,N+1)/2)/a
+ print('moment',N,[(s,float(np.sum(z**(-s))**2)) for s in [.8,1.,1.2,2.]],'S1_minus_logN',sum(1/z)-np.log(N))
+for N in [64,256,1024]:
+ v=vals(N,power=2); print('ordinary_moment',N,[(s,float(np.sum(v**(-s)))) for s in [1.,2.,3.]])
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-band divisor multiplicity, explicit stiffness-disorder tolerance and exact spectral moment, local certificate executed. No user notification: mixed-difference spectrum is known physics; the scoped arithmetic readout is not yet a new fundamental law or decisive falsification of broad RH physics. P1 OPEN. The prime discriminator genuinely arises from a local separable operator, but has a conventional product geometry explanation and lacks physical logarithmic energy. RESUME HERE: independently investigate whether a symmetry forbids ordinary gradient stiffness in a physically justified interacting local system (subsystem symmetry of plaquette rotor is a candidate, boundaries explicitly break it), and whether the arithmetic spectral multiplicities have a measurable nonlinear transfer consequence once mode occupations are not fixed. If no new protected physical observable survives, retire the product-array mechanism as a universal arithmetic selector, retaining its rigorous band-counting control. No old gates, prior evidence, other lane files, protected workflows or schedules changed. Independent audit requested, especially finite-band tolerance and actual detector measure.
