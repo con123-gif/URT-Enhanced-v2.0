@@ -3732,3 +3732,56 @@ print('FINAL',len(errs),len(errs)*len(z),np.max(errs,axis=0))
 ~~~
 
 Manager handoff: scoped CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; independent I49 audit requested, particularly cascade order, equal-delay conditions, determinant observable and exact variance monotonicity. PCT31 already has scalar mean result. This is an ordinary reciprocal interference discriminator, not substantial fundamental discovery. P1/G1 OPEN. RESUME HERE: no further prescribed scattering parameter sweeps. Investigate whether autonomous reciprocal motion of a mixer has a symmetry-protected measured orientation invariant or merely ordinary radiation torque, only if distinct from SCATTERING lane's orientation project; otherwise pivot to microscopic compositional invariants with independent measured observables, manager coordination first. No routine notification. Old gates, schedules and protected workflows untouched.
+
+
+## P-I50 — 2026-12-03 — finite spectral aperture separates coherent echo degeneracy from material invariance
+
+Preflight: root AGENTS and continuity, separate Cathedral research state/log/protocol inspected; BOARD M50 8d1e90c6ba5deeb9edfa316d6d038d672f9b8ef6, manuscript 38ce1eed0535ad2b44f6c32c6c80ef62e1046eff, I49 obligations 76bc1e0e672015abc3277d19dd6c6fb633526bb9, C56 2d24f741, PCT49 64f1e0be, PG current c633efb8, SCATTERING inspected. Prior PCT31 scalar mean and I49 equal-delay mean and variance are not new here. SCATTERING lane owns autonomous orientation dynamics; do not duplicate. Instead test a finite-band measurement ambiguity of the previous invariant, not another orientation optimization. Full historic transcripts, auxiliary files and latest unrelated CI not exhaustively recovered. No priority claim.
+
+Model: two independently calibrated reciprocal lossless flux-normalized reflectors A=eps A0, B=eps B0, real symmetric, operator norms of A0,B0 <=1, 0<eps<1. T=(I-A²)^1/2, S=(I-B²)^1/2, scattering blocks [A,T;T,-A] and [B,S;S,-B]. Intermediate channels have positive nondispersive one-way times tau1,tau2; D=diag(exp(i omega tau_j)), same D in both directions. Unlike I49 both reflector bases may be rotated relative to the delay basis, held fixed throughout measurement. For incoming x and forward a at first reflector, a=T x-A D B D a; t=S D (I+A D B D)^-1 T and r=A+T D B D (I+A D B D)^-1 T. Internal amplitudes cancel from the two unitary flux balances, so t* t+r* r=I exactly. Delay units time, omega inverse time, reflection and log determinant dimensionless. No prime or zeta input.
+
+Let q=eps² and L=log det(t* t), L0=log det(T²)+log det(S²). Since ||A D B D||<=q, convergent log determinant expansion gives L-L0=-2 Re tr log(I+A D B D). Leading term F=-2q sum_{j=1}^3 c_j cos(omega d_j), where d=(2tau1,tau1+tau2,2tau2), c=(A0_11 B0_11, 2 A0_12 B0_12, A0_22 B0_22). Uniform remainder <= E=2q²/(1-q), since |tr M^k|<=2q^k and 1/k<=1/2 for k>=2. This bound is independent of delay and aperture, not an assumed random-phase approximation. Higher-order echoes are not neglected without this explicit bound.
+
+For symmetric frequency aperture [-W/2,W/2] (negative frequencies reconstructed by real-signal conjugacy), let s(x)=sin(x)/x, s(0)=1. The exact leading variance is 4q² c^T C c where C_ij=[s(W(d_i-d_j)/2)+s(W(d_i+d_j)/2)]/2-s(W d_i/2)s(W d_j/2). The exact standard deviation differs from sqrt of this by <=E, using contraction of mean-centering in normalized L². For identical delays and W->infinity, leading variance/(2q²)=(sum c)^2. For distinct positive delays it is sum c². No incommensurability assumption needed at this leading order (higher echoes can coincide at rational ratios). In particular the weak-reflection normalized variance limit at exactly equal delay need not agree with arbitrarily small nonzero delay after infinite bandwidth. State limits precisely: take q->0 in the normalized variance first (uniform error O(q) for normalized std), then W->infinity. Physical resolution governed by W|tau1-tau2|, with ordinary sinc cross terms, not a universal logarithmic threshold. At fixed W the response is continuous at equal delays. Infinite bandwidth is an ideal model limit and need not be attainable in a real waveguide.
+
+Falsifiable test: calibrate both reflectors and one-way travel times separately; reconstruct the complex two-port transmission matrix using independent input modes; measure log determinant and progressively truncate the same frequency record (do not change material while estimating bandwidth dependence). Compare weak reflectors and isotropic, golden-ratio, power-law and random reflectivity controls. All reflection strengths, rotations and delay perturbations chosen independently of arithmetic. Reciprocal lossless dispersionless approximation; real apparatus may exhibit loss, dispersion and mode cutoffs, and not support the required symmetric broad baseband. Direct local phase and pulse time gating provide separate delay calibration. This is ordinary coherent echo resolution, not autonomous selection or a physical discovery of RH. It shows that even the variance at fixed material can appear to change discontinuously under an inappropriate order of limits, and gives an error-certified finite-band alternative to inferring a new physical threshold from that observation.
+
+Executed local Python NumPy, OPENBLAS_NUM_THREADS=1, /tmp/i50.py, exit 0. 324 configurations, 32768 midpoint frequencies each (10,616,832 response evaluations), subsampled flux comparisons. All assertions passed. Max flux closure 1.77651263947441e-15; max actual uniform remainder / E .2063698922843628; max absolute leading variance midpoint discrepancy 1.4336515164262154e-08 (checked against derivative quadrature bound). Strong anisotropy c=(.36900529041910746,.08242028507889948,.14530923158480988), eps=.03 and W=4000, delay half-split delta=0,.003,.03: measured variance/(2q²) .3561373226488743,.15626832356567175,.16493405211220902; predicted finite-aperture values .35613682473314007,.15626797012872296,.1649337462960503. No failed runs. The nonmonotonic intermediate values are sinc interference, not a fitted exponent. No lab or independent CI replay.
+
+Reproduction (executed code; comments retained):
+~~~python
+import numpy as np
+rng=np.random.default_rng(501203)
+phi=(1+np.sqrt(5))/2
+rot=lambda a:np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
+sinc=lambda x:np.sinc(x/np.pi)
+profiles=[(.8,.3,.7,.2),(.8,.8/phi,.7,.7/phi),(.8,.8/4,.7,.7/9),(.6,.6,.6,.6)]+[tuple(rng.uniform(.15,.9,4)) for _ in range(8)]
+maxflux=maxbound=maxvar=0.; count=0; selected=[]
+for j,(a,b,c,d) in enumerate(profiles):
+ V,W=rot(.37),rot(.68); A0=V@np.diag([a,b])@V.T; B0=W@np.diag([c,d])@W.T
+ weights=np.array([A0[0,0]*B0[0,0],2*A0[0,1]*B0[0,1],A0[1,1]*B0[1,1]])
+ for eps in [.03,.1,.3]:
+  A,B=eps*A0,eps*B0; T=V@np.diag(np.sqrt(1-eps**2*np.array([a,b])**2))@V.T; S=W@np.diag(np.sqrt(1-eps**2*np.array([c,d])**2))@W.T
+  L0=np.linalg.slogdet(T@T)[1]+np.linalg.slogdet(S@S)[1]; q=eps**2; E=2*q*q/(1-q)
+  for delta in [0,.003,.03]:
+   taus=np.array([1-delta,1+delta]); ds=np.array([2*taus[0],2,2*taus[1]])
+   for width in [40,400,4000]:
+    om=(np.arange(32768)+.5)*width/32768-width/2
+    D=np.zeros((len(om),2,2),complex);D[:,0,0]=np.exp(1j*om*taus[0]);D[:,1,1]=np.exp(1j*om*taus[1]); C=D@B@D; inv=np.linalg.inv(np.eye(2)+A@C)
+    L=L0-2*np.log(abs(np.linalg.det(np.eye(2)+A@C))); L1=-2*q*np.cos(om[:,None]*ds)@weights
+    err=np.max(abs(L-L0-L1)); assert err <= E+1e-12; maxbound=max(maxbound,err/E)
+    idx=slice(None,None,257); t=S@D[idx]@inv[idx]@T; r=A+T@C[idx]@inv[idx]@T; adj=lambda x:x.conj().swapaxes(-1,-2)
+    flux=np.max(abs(adj(t)@t+adj(r)@r-np.eye(2))); assert flux<1e-12; maxflux=max(maxflux,flux)
+    means=sinc(width*ds/2); cov=(sinc(width*(ds[:,None]-ds)/2)+sinc(width*(ds[:,None]+ds)/2))/2-np.outer(means,means)
+    pred=4*q*q*weights@cov@weights; sd=np.std(L)
+    discrete=np.std(L1); assert abs(sd-discrete)<=E+1e-12
+    m0=2*q*np.sum(abs(weights)); m1=2*q*np.sum(abs(weights)*ds); m2=2*q*np.sum(abs(weights)*ds**2); h=width/len(om)
+    vb=h*h/24*(2*m1*m1+2*m0*m2+2*m0*m2)
+    assert abs(discrete**2-pred)<=vb+1e-13
+    maxvar=max(maxvar,abs(discrete**2-pred)); count+=1
+    if j==0 and eps==.03 and width==4000:selected.append((delta,sd**2/(2*q*q),pred/(2*q*q),weights.tolist()))
+print('count',count,'flux',maxflux,'max_error_fraction',maxbound,'max_abs_quadrature_var_error',maxvar)
+print('selected',selected)
+~~~
+
+Manager handoff: scoped internal model derivation, PHYSICAL IDENTIFICATION PENDING, request independent I50 audit of matrix order, flux, uniform remainder, aperture covariance and limit order. No new arithmetic-specific observable or fundamental discovery. Retire additional prescribed reciprocal reflector parameter sweeps; next distinct candidate only after checking manager's and arithmetic spectrum lane's work: a microscopic conserved composition observable with an independently calibrated dynamical readout, rather than static arithmetic relabeling. Previous evidence and schedules unchanged. P1/G1 OPEN. No routine notification.
