@@ -35,6 +35,7 @@ exclude = [
   "research_archive/2026-12-03_q175_p8_beta_minus_09_strip/Q175_P8_STRIP.py",  # ~3 min (runs Q168): run by its [[check]] and [[job]]s
   "research_archive/2026-12-03_q176_beta_shape/Q176_BETA_SHAPE.py",  # ~1.5 min (runs Q168): run by its [[check]]
   "research_archive/2026-12-03_q177_tilt_slab/Q177_TILT_SLAB.py",  # ~3.5 min (runs Q168): run by its [[check]] and [[job]]
+  "research_archive/2026-12-03_q178_tilt_slab_4d/Q178_TILT_SLAB_4D.py",  # ~4 min (runs Q177/Q168): run by its [[check]] and [[job]]
 ]
 per_script_timeout = 120     # seconds
 budget_minutes = 20          # per run; the cursor resumes next run
@@ -3379,6 +3380,17 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q177_tilt_slab/Q177_TILT_SLAB.py"
 timeout = 480
 
+# Q178 (Gate E): 4-D lift of the Q177 tilt-chart beta-slab test. Gating part: float lemma check, exact strip
+# covering lemma (w_barrier <= delta => s4 <= delta e^{2 h g1}), negative control at -227/250.
+# The 4-D strip slab itself is job q178-strip-slab. ~4 min in the Claude sandbox.
+[[check]]
+id = "research.q178_tilt_slab_4d"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q178_tilt_slab_4d/Q178_TILT_SLAB_4D.py"
+timeout = 540
+
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
@@ -5037,6 +5049,14 @@ claim = "native"
 id = "q177-face-cover"
 question = "Q177 tilt-chart mean-value beta-slab test, declared P/8 level-resolved readout, orbit-invariant starts on the barrier face w_barrier = 0: does the adaptive face cover (slabs from 1/256, doubled to at most 1/16 after cheap successes, halved on failure down to 2^-14) certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -1/4]? Exit 0 = THEOREM on the face for [-9/10, -1/4]; non-zero = the printed slabs are uncovered (or timeout: the printed certified slabs stand)."
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q177_tilt_slab/Q177_TILT_SLAB.py --face -9/10 -1/4 1/16"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q178-strip-slab"
+question = "Q178 4-D tilt-chart mean-value beta-slab test, declared P/8 level-resolved readout, orbit-invariant starts: does the branch-and-bound certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -9/10 + 1/256] and every start with 0 <= w_barrier <= 1/256? Exit 0 = THEOREM on that 4-D strip slab; non-zero or timeout = not certified (the sandbox run had not finished after 1.7M boxes / 48 min, no box failed)."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-03_q178_tilt_slab_4d/Q178_TILT_SLAB_4D.py --slab -9/10 1/256"
 timeout_minutes = 320
 requested_by = "Claude"
 claim = "native"
