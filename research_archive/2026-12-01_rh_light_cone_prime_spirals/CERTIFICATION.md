@@ -6347,3 +6347,71 @@ print('cylinder',rows,max_ratio,max_packratio,maxref,'example',[(th,data[799,th,
 The omitted high transverse modes have potential minimum above the cutoff even on the complete finite interval; the FD check uses the grid minimum and finite n range which is ample for these parameters. The deck tail uses d_n>=2 log(n exp(-z)) and, for n>M, exp(-log(n exp(-z))²/t)<=(n exp(-z))^-p with p=log(M exp(-z))/t>1, then integral from M to infinity. Heat quadrature itself uses finite w<=10 (Gaussian tail negligible numerically, not interval-certified). This distinction matters: only the exact theorem guarantees the ceiling.
 
 RESUME HERE / manager handoff: independent C35 accepts scoped I27 constants, endpoint and base injectivity estimate, including I28 Dirichlet transfer, with the stronger parity envelope K=30 sufficient in the same ideal budget. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; P1 and G1 OPEN. Manager may integrate the independent audit, not claim measured cutoff or arithmetic selection. Next exact-certification task should be attached to a distinct live physical observable, not repeat this bandwidth or integration's receiver quadrature. No substantial-discovery notification. Previous evidence and schedules preserved.
+
+
+## C36 — 2026-12-03 00 UTC — common clock gain versus phase-correlated calibration error in native wave readout
+
+Preflight: AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, BOARD 84d09393 (M29 distinct exact-certification assignment: calibrated spectral observable error, not receiver chart or vacuum), OBLIGATIONS 614d6955 (I30 receiver budget), MANUSCRIPT d74f3d8e (M26, I28, C35), CERTIFICATION 96fead3a (C35). Independent RH lane; older Cathedral-specific logs, CI and separate specialist notes not exhaustively reviewed. Hypothesis: a physically common frequency-calibration error may preserve the geometric interference discriminator despite the tiny coefficient, whereas a calibration change correlated with holonomy can itself mimic a signal. No imposed prime or zeta frequencies, no new geometry selection model.
+
+Let a>0 be common frequency readout gain, omega_meas=a omega_true with physical omega=(c/R)sqrt(lambda), lambda>=0. In M26 the applied filter becomes H_C(sqrt(a²lambda-1/4)), not H_C(a sqrt(lambda-1/4)). Keep low imaginary modes. Write r²=lambda-1/4, q=(1-a^-2)/4, T=aC. An exact compact-time replacement g_a, even, zero for |s|>=T, is
+g_a(s)=a^-1 [g_C(s/a) - integral_(|s|)^T g_C(t/a) t q/2 * 0F1(2; -q(t²-s²)/4) dt].
+Its Fourier transform is H_C(a sqrt(r²+q)). Proof: the cosine transmutation identity
+cos(t sqrt(r²+q))=cos(tr)-integral_0^t t q/2 * 0F1(2;-q(t²-s²)/4) cos(rs) ds.
+Expand both entire functions on finite intervals; the beta integral integral_0^t (t²-s²)^j s^(2k) ds = t^(2j+2k+1) B(k+1/2,j+1)/2 gives the binomial coefficients of (r²+q)^n with n=j+k+1 for the correction. This works also for q<0 and imaginary r. Integrate against g_C(t/a)/a, exchange finite integrals. No physical negative mass assumed: this is a postprocessing kernel on the positive physical spectrum. g_a is compactly supported and sufficiently smooth for the same orbital Abel formula (leading endpoint order six, integral correction order seven); no positivity of g_a needed for the trace identity.
+
+**Common gain theorem:** in the specified integral punctured-torus base of M26, L=2acosh(3/2), L4=2acosh(2), C=(L+L4)/2. If L<aC<L4, the full nonzero primitive coefficient in each of the three selected sectors remains exactly S_a=L*g_a(L)/(2sinh(L/2)). All other same-homology orbits are excluded by strict shortest-curve minimality and integer trace gap. Triple equality survives common gain exactly, but amplitude and inferred length scale do not. Recompute phase grid bound with T; the base N=3 grid remains sufficient for all small gains considered. U must include cusp depth T/2 (not necessarily I30's original U_h), Dirichlet wall at depth >T; for uncertain gain bound use T_max. The equality is for the full filter on this enlarged region; no claim of exact finite bandwidth or unchanged finite-grid receiver budget. Uniform phase reference, geometry and overlap calibration are assumed.
+
+For s=L and T>s, g_C(t/a)<=g_C(s/a), nonnegative. From the entire series |0F1(2;z)|<=exp(|z|), correction relative to g_C(s/a) has modulus <=d(a)=|q|(T²-s²) exp(|q|(T²-s²)/4)/4. For |a-1|<=e and all gains in the isolation interval, set a_-=1-e, a_+=1+e, d= max_{a=a_-,a_+}|q| * ((a_+ C)²-L²)/4 times its exponential. Then
+(g_C(L/a_-)/(a_+ g_C(L)))(1-d) <= S_a/S <= (g_C(L/a_+)/(a_- g_C(L)))(1+d)
+when d<1. This is a uniform analytical sufficient envelope, no sampled-frequency assumption. At a=1, relative slope
+S'_1/S = [-g_C(L)-L g'_C(L)-(1/4) integral_L^C t g_C(t) dt]/g_C(L)
+=28.80173587067326; a common gain of .1% therefore changes amplitude by about 2.88% to first order. For e=.001, uniform ratio bounds [.9693444871,1.0313807190], sampled extrema [.9714934052,1.0290990683]; e=.005 bounds [.8537286005,1.1644145737], sampled [.8632598047,1.1515510371]; e=.01 bounds [.7241856218,1.3484755555]. Numerical root of envelope's quarter-S criterion e=.00739395638142; conservative round-down e=.0073 sufficient for this ONE error contribution. Isolation interval a in (.8444603330,1.1555396670) much wider. This is not an allowance to add S/4 to I30's nearly exhausted S/2 total: bandwidth, receiver, gain, phase sampling, reference and noise must be jointly re-budgeted, and the calibrated filter's tail rederived if a differs from one.
+
+**Calibration falsification control:** a single phase-independent positive-energy oscillator with dimensionless lambda=1.7 and unit overlap has exactly zero nonzero phase Fourier coefficient when correctly calibrated. Let readout gain vary as a(theta)=1+.001 cos(theta), independently of physical dynamics. On 32 uniform phase settings, H_C(sqrt(a(theta)^2*1.7-1/4)) gives spurious first Fourier coefficient -0.00036573705332444695, magnitude .7620698399338172 times the M26 ideal base signal S=.0004799258993850351. Subtracting the theta=0 reference does not remove this nonzero Fourier component. This is a deliberately adversarial measurement error, not observed instrument drift; one oscillator's overlap is prescribed, not the actual torus LDOS. No common-gain theorem applies to phase-dependent errors. Independent frequency references at each gauge setting, measured phase-correlated residuals and a separate error budget are required. No assumption that a real apparatus has this particular systematic.
+
+**Executed numerical certificate:** local Python/NumPy/SciPy /tmp/c36.py, final exit 0. 250 independent cosine transform quadratures vs Bessel/hypergeometric spectral filter, including lambda=0,.1,.25, geometric/power-law frequency grids and seeded random gains/frequencies; max discrepancy 2.886579864025407e-15. 404 gain scan values against analytic envelopes; numerical slope 28.801735871869074. 100 independent spectral Fourier projections on flat conservative rings, mass²=0 and .25, lengths varied by power laws and seeded random controls, 32 phase settings, two mode cutoffs 80/160; max error 4.82254249522495e-15, cutoff discrepancy 4.011460586475795e-13. Ring spectrum independently follows from twisted periodic boundary, physical wave energy positive, lambda=mass²+((2pi n+theta)/ell)^2. Its Poisson coefficient is ell*g_a(ell) with q=mass²-.25/a², not the hyperbolic q for a massless ring. Initial ring comparison failed (at ell=L, a=.98, observed .000579223085756482 vs erroneous .0005726216337084625); cause was comparing the massless ring to the kernel with mass²=.25. Corrected by generalizing q and testing BOTH masses, not by loosening tolerance. Ring phase alias absent since support T<32*ell-ell for all lengths tested. Numerical quadratures and mode truncation not interval-certified. No full hyperbolic PDE, hardware calibration, mesh replay or CI replay.
+
+Reproduction (executed local Python, final corrected version):
+~~~python
+import math as m
+import numpy as np
+from scipy.integrate import quad
+from scipy.special import jv, hyp0f1, beta
+from scipy.optimize import brentq
+C=(2*m.acosh(1.5)+2*m.acosh(2))/2; L=2*m.acosh(1.5); L4=2*m.acosh(2)
+def g(t):return max(0.,1-(t/C)**2)**6
+def H(lam):
+ x2=C*C*(np.asarray(lam)-.25);out=np.empty_like(x2,dtype=float);ok=x2>1e-5;x=np.sqrt(x2[ok]);out[ok]=C*m.sqrt(m.pi)*m.factorial(6)*(2/x)**6.5*jv(6.5,x);out[~ok]=C*beta(.5,7)*hyp0f1(7.5,-x2[~ok]/4);return out
+def ga(s,a,mass2=.25):
+ s=abs(s);T=a*C
+ if s>=T:return 0.
+ q=mass2-.25*a**-2
+ return (g(s/a)-quad(lambda t:g(t/a)*t*q/2*hyp0f1(2,-q*(t*t-s*s)/4),s,T,epsabs=1e-14,epsrel=1e-12)[0])/a
+def ratios(e):
+ lo=1-e;hi=1+e;u=(hi*C)**2-L*L;q=max(abs((1-lo**-2)/4),abs((1-hi**-2)/4));d=q*u/4*m.exp(q*u/4)
+ return g(L/lo)/hi/g(L)*(1-d),g(L/hi)/lo/g(L)*(1+d)
+for e in [.001,.005,.01,.02]:
+ b=ratios(e);v=[ga(L,a)/g(L) for a in np.linspace(1-e,1+e,101)];assert min(v)>=b[0] and max(v)<=b[1];print('clock',e,b,min(v),max(v))
+e=brentq(lambda e:max(1-ratios(e)[0],ratios(e)[1]-1)-.25,0,.03);print('quarter budget',e,ratios(e),'isolation interval',L/C,L4/C)
+s=L;gp=-12*s/C**2*(1-(s/C)**2)**5;der=(-g(s)-s*gp-.25*quad(lambda t:t*g(t),s,C,epsabs=1e-14)[0])/g(s)
+fd=(ga(s,1+1e-6)-ga(s,1-1e-6))/(2e-6*g(s));print('relative slope',der,fd);assert abs(der-fd)<1e-6
+rng=np.random.default_rng(20261203);maxerr=0;cnt=0
+for a in [.8,.95,1.,1.04,1.3,*rng.uniform(.8,1.3,5)]:
+ for lam in np.r_[0.,.1,.25,np.geomspace(.3,1000,14),rng.uniform(0,500,8)]:
+  x=lam-.25
+  f=(lambda t:m.cos(t*m.sqrt(x))) if x>=0 else (lambda t:m.cosh(t*m.sqrt(-x)))
+  v=2*quad(lambda t:ga(t,a)*f(t),0,a*C,epsabs=1e-12,epsrel=1e-11)[0];ref=float(H(a*a*lam));maxerr=max(maxerr,abs(v-ref));cnt+=1;assert abs(v-ref)<2e-10
+print('transform',cnt,maxerr)
+maxerr=0;maxref=0;cnt=0;th=2*m.pi*np.arange(32)/32
+for ell in [L,.7,C*1.001,*[L**p for p in [.5,1.5,2]],*rng.uniform(.7,3.5,4)]:
+ for a in [.98,1.,1.02,*rng.uniform(.97,1.03,2)]:
+  for mass2 in [0.,.25]:
+   def coef(N):
+    lam=mass2+((2*m.pi*np.arange(-N,N+1)[None,:]+th[:,None])/ell)**2
+    z=H(a*a*lam).sum(axis=1);return np.mean(z*np.exp(-1j*th))
+   v,w=coef(80),coef(160);ref=ell*ga(ell,a,mass2);maxerr=max(maxerr,abs(w-ref));maxref=max(maxref,abs(w-v));cnt+=1;assert abs(w-ref)<2e-10,(ell,a,v,w,ref)
+print('flat ring',cnt,maxerr,maxref)
+a=1+.001*np.cos(th);lam=1.7;false=np.mean(H(a*a*lam)*np.exp(-1j*th));print('phase-dependent false coefficient',false,'ratio to hyperbolic signal',abs(false)/(L/(2*m.sinh(L/2))*g(L)))
+~~~
+
+RESUME HERE / manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped common-gain transmutation, base triple equality and amplitude envelope, plus calibrated phase-correlated null counterexample. P1/G1 OPEN. Independent audit requested. The gain result is conditional on the marked geometry and conserved static wave operator, not autonomous arithmetic selection or a new fundamental physical law. Do not repeat I27 endpoint or I30 mesh sweep. Manager may use the exact common-gain prediction to plan a physical calibration control; next distinct task should arise from a native coupled-field observable, or from a specific unresolved measurement systematic. No substantial-discovery notification. Prior evidence, protected workflows and schedules preserved.
