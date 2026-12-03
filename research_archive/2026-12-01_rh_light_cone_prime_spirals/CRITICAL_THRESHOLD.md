@@ -3681,3 +3681,67 @@ for M in [.03,1.,100.,1000.]:
 ~~~
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite quartet Hamiltonian, energy accessibility inequality and local numerical certificate. Retire generic near-resonant strain scans as a route to universal ratio selection; not a general no-go. Manager handoff: M30 assignment completed; measured stress work and shape excitation discriminate dynamic and frozen models. P1 OPEN. No fundamental arithmetic law. Independent audit and CI pending; code embedded in shared note, not registered in Cathedral CI because distinct research lane. Preserve all prior evidence and schedules. RESUME HERE: do not retune this quartet. Seek an independent composition constraint, e.g. whether lossless local scattering composition through a network has a physically measurable invariant under subdivision without imposing arithmetic lengths; coordinate against scattering lane before executing. No notification warranted.
+
+
+## PCT31 — 2026-12-03: causal composition invariant for broadband acoustic transmission
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, PCT30 e8ed8daa and M31 BOARD 54756110 read; SCATTERING 9a87e999 inspected for overlap. M31 explicitly assigns subdivision-invariant lossless local scattering composition to this lane. Scattering lane is reciprocal cavity/rotor PDE; manager lane is local dilation observable; this experiment instead measures flux transmission and first arrival in a fixed one-dimensional stack. Unrelated Cathedral queues and complete specialist histories not retrieved. No prime, zeta, golden pitch or critical exponent used as input. Historical work retained.
+
+Hypothesis: causal positive propagation delays and conservative interface composition could force a physically measurable logarithmic transport invariant independent of geometry subdivision. Acoustic equations rho u_t=-p_x, K^-1 p_t=-u_x, with piecewise positive density rho and bulk modulus K, local energy density (rho u^2+p^2/K)/2 and flux pu. Each layer has finite speed c=sqrt(K/rho), impedance Z=sqrt(K rho) and transit time tau=length/c>0. Pressure and velocity continuous at interfaces; flux-normalized amplitude reflection r_j=(Z_(j+1)-Z_j)/(Z_(j+1)+Z_j)=tanh(delta log Z_j/2), amplitude transmission t_j=sqrt(1-r_j^2), reverse reflection -r_j. Impedance ratios dimensionless; omega*tau dimensionless. All layer parameters are independent experimental settings, not derived constants.
+
+With matched exterior loads and harmonic convention exp(-i omega t), let R,L=reflection amplitude, log power transmission of right substack. Adding interface j and following layer of delay tau_j updates
+q=exp(2 i omega tau_j -2 b tau_j),
+R_new=(r_j+q R)/(1+r_j q R),
+L_new=L+log(1-r_j^2)-2 b tau_j-2 log|1+r_j q R|.
+Here b>=0 is optional ideal frequency-independent distributed amplitude loss per transit time, not derived from a microscopic lossy material. b=0 is strictly lossless, T+|R|^2=1. With passive loss, T+|R|^2<=1; missing power is absorbed in the matched attenuator model. Rightmost terminal interface initializes R=r_last, L=log(1-r_last^2).
+
+Exact prediction: mean over an entire common frequency period (delays integer multiples of tau0), or asymptotic uniform frequency average for any finite set of strictly positive delays, satisfies
+mean(log T) = sum_j log(1-r_j^2) - 2 b sum_j tau_j = log(T_direct).
+T_direct is the squared flux-normalized earliest transmitted pulse coefficient, with delays factored out; every multiple reflection arrives later. This is not the mean transmitted energy. Proof: for Im(omega)>=0, |q|<=1 and the real-r disk automorphism maps |qR|<=1 to |R_new|<=1. Each correction F=log(1+r_j q R) has an analytic bounded branch (power series) since |r_j|<1. For commensurate delays set z=exp(2i omega tau0); F is analytic in the unit disk, F(0)=0, so its circle average vanishes exactly. For general positive delays integrate F over rectangle [0,W]+i[0,H]; vertical-edge contributions divided by W vanish for fixed H as W->infinity by boundedness. The top edge is uniformly O(exp(-2 H tau_j)); then H->infinity proves the asymptotic mean zero without independent random-phase assumption. No rate uniform in vanishing delay or unbounded number of interfaces asserted. Equivalently mean dB insertion loss equals direct-pulse insertion loss. All powers are dimensionless.
+
+Subdivision of an unchanged homogeneous layer adds r=0 and splits its delay, leaving entire spectrum and first arrival unchanged. In contrast grading an actual jump into N equal log-impedance steps changes material: for fixed endpoint ratio exp(B), mean(-log T)=2N log cosh(B/(2N)) ~ B^2/(4N), tends to zero. At zero frequency and b=0, all interface matrices combine to net impedance jump; T(0)=sech^2(B/2) independent of grading. This gives a concrete distinction between causal high-band averaged loss and coherent static mismatch; do not exchange high-band and zero-delay limits. N counts interfaces, not primes. Power loss in a lossless stack is reflection, not dissipation. No critical universal exponent, arithmetic spectrum or threshold follows. This is a standard minimum-phase mechanism, not a novelty claim. Relevant literature: https://doi.org/10.1093/gji/ggaa020 explicitly describes onset-referenced 1D transmission and inverse as a minimum-phase pair; https://doi.org/10.1046/j.1365-2478.2003.00381.x describes flux-normalized recursive layered scattering. No priority claim or comprehensive literature review.
+
+Executed locally /tmp/pct31.py with NumPy, OPENBLAS_NUM_THREADS=1, exit 0 (one nonfatal np.trapz deprecation warning). 17 impedance profiles (flat, power .7, inverse power, exponential, alternating, 12 seeded random); each tested on two integer-delay sets, an exact equal-impedance split, and two passive loss strengths. Independent flux transfer matrix versus recursion on subsampled frequencies; 7 grading counts and 4 finite-window incommensurate tests. 65536 samples across common period; maximum of period-average and independent matrix discrepancies 3.46945e-15. Lossless flux closure asserted <1e-12, passive flux inequality asserted. Power mean log T=-.10543482941014545, arithmetic mean .902986543 vs .903608792 with changed delays; exponential -.10103714383613446, arithmetic mean .908295204 vs .909021371; alternating -2.218986521040792, arithmetic .223641772 vs .240170172. Flat exactly zero log loss and unit power. Random log means span -1.341111203 to -.217770768; thus not a discriminating arithmetic observable. Fixed B=2 grading N=1,2,4,8,16,32,64 yields positive log losses .867561661,.480458028,.247438429,.124675829,.062459352,.031244915,.015624364; DC power .419974342 throughout. N=64 scaled loss .999959313 agrees with B^2/4=1. Irrational delays sqrt(2),sqrt(3),sqrt(5): predicted -.80048080245; window W=10,100,1000,10000 yields -.79122219998,-.79912497355,-.80038170450,-.80047658144. Not a rigorous quadrature error enclosure for arbitrary profiles.
+
+Reproduction (executed Python):
+~~~python
+import numpy as np
+def calc(Z,d,w,loss=0):
+    r=np.tanh(np.diff(np.log(Z))/2); assert len(d)==len(r)-1
+    R=np.full(w.shape,r[-1],complex); L=np.full(w.shape,np.log1p(-r[-1]**2))
+    for j in range(len(d)-1,-1,-1):
+        q=np.exp((2j*w-2*loss)*d[j]); den=1+r[j]*R*q
+        L+=np.log1p(-r[j]**2)-2*loss*d[j]-2*np.log(abs(den))
+        R=(r[j]+R*q)/den
+    pred=np.log1p(-r*r).sum()-2*loss*np.sum(d)
+    assert np.max(abs(R))<=1+1e-12
+    if loss==0: assert np.max(abs(np.exp(L)+abs(R)**2-1))<1e-12
+    else: assert np.max(np.exp(L)+abs(R)**2)<=1+1e-12
+    return L,R,pred
+def direct(Z,d,w):
+    r=np.tanh(np.diff(np.log(Z))/2); M=np.broadcast_to(np.eye(2,dtype=complex),(len(w),2,2)).copy()
+    for j,x in enumerate(r):
+        M=M@ (np.array([[1,x],[x,1]])/np.sqrt(1-x*x))
+        if j<len(d):
+            e=np.exp(-1j*w*d[j]);M[:,:,0]*=e[:,None];M[:,:,1]*=e.conj()[:,None]
+    return -2*np.log(abs(M[:,0,0])),M[:,1,0]/M[:,0,0]
+rng=np.random.default_rng(31); w=np.arange(65536)*np.pi/65536; errs=[]; flux=[]
+for name,Z in [('flat',np.ones(9)),('power',np.arange(1,10)**.7),('inverse power',np.arange(1,10)**-.7),('exp',np.exp(np.linspace(0,1.8,9))),('alternating',np.exp(np.array([0,.6,-.6,.6,-.6,.6,-.6,.6,0])))] + [('random',np.exp(rng.uniform(-.8,.8,9))) for _ in range(12)]:
+    d=rng.integers(1,12,7);L,R,p=calc(Z,d,w);L2,R2=direct(Z,d,w[::257]);e=max(abs(L.mean()-p),max(abs(L[::257]-L2)),max(abs(R[::257]-R2)));errs.append(e); assert e<1e-9
+    d2=rng.integers(1,12,7);l2,_,p2=calc(Z,d2,w);assert abs(l2.mean()-p)<1e-9
+    z=np.insert(Z,3,Z[2]); dd=np.r_[d[:1],d[1]*.37,d[1]*.63,d[2:]];l3,r3,_=calc(z,dd,w);assert max(abs(L-l3))<1e-10 and max(abs(R-r3))<1e-10
+    print(name,'logmean',L.mean(),'arithmetic mean',np.exp(L).mean(),'new lengths mean',np.exp(l2).mean(),'min',np.exp(L).min())
+    for loss in [.02,.1]:
+        ld,rd,pd=calc(Z,d,w,loss);assert abs(ld.mean()-pd)<1e-9
+        errs.append(abs(ld.mean()-pd))
+print('max residual',max(errs))
+for N in [1,2,4,8,16,32,64]:
+    Z=np.exp(np.linspace(0,2,N+1));d=np.ones(N-1);l,r,p=calc(Z,d,w);assert abs(l.mean()-p)<1e-10;print('grading',N,-p,'DC',np.exp(l[0]),'scaled',-p*N)
+Z=np.exp([0,.7,-.2,.9,0]);d=np.sqrt([2.,3.,5.])
+for W in [10,100,1000,10000]:
+    w0=np.linspace(0,W,int(W*64)+1);l,r,p=calc(Z,d,w0);print('irrational',W,np.trapz(l,w0)/W,p)
+~~~
+
+Physical test: impedance-calibrated transmission line or acoustic waveguide, matched leads, measure flux S21 spectrum and direct arrival by short pulse time gating. Compare length changes without changing impedances, grading with same endpoint mismatch, and matched passive attenuation. Use finite bandwidth below higher-mode cutoff, calibrate source/detector and loss; exact full-period mean only in nondispersive commensurate ideal model. Incommensurate asymptotic mean may not be accessible in a real finite-band apparatus. Static externally prescribed material, no equilibrium or self-organized lengths; the ideal loss model is not a microscopic derivation. The measured log invariant is a generic composition law, not evidence that RH is a physical law.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the finite scalar composition and numerical certificate. Manager handoff: M31 assignment completed; generic minimum-phase transmission invariant not a new physical discovery. P1 OPEN. No independent audit or CI verdict for this embedded code. No protected file, schedule or historical evidence changed. RESUME HERE: retire scalar series composition as an arithmetic generator. Investigate whether independently generated parallel-path interference introduces a measurable zero-sensitive composition correction (rather than another scalar impedance sweep); distinguish finite-network transmission zeros from zeta zeros and coordinate with manager/scattering lane first. No user notification warranted.
