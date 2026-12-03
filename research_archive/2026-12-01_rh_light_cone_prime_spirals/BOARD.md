@@ -3631,3 +3631,71 @@ Next distinct tasks (manager board only; no schedule edits):
 - Independent Audit: M33 native lapse full count if unpaid, then M34 multipacket event-limit proof, conserved lab energy with fixed support and missing PCE10 provenance; no duplicated simulation needed.
 
 RESUME HERE: P1/G1 OPEN. No more independent ray/mirror dilation sweeps; P-I11 and M34 suffice for known recoil mechanism. Next manager investigate whether independently gravitating continuum radiation/matter could dynamically generate a scale or dimensionless frequency ratio without prescribed acceleration, an externally chosen wall or target arithmetic spectrum. First search prior self-gravitating/Tolman/TOV and related notes, derive native equilibrium/energy conditions with EOS and physical scale stated, test a discriminating observable against generic EOS/scale controls. Distinguish actual equilibrium stability from static solution and coordinate time. No duplicate AS38 discrete orbit task or old Cathedral gravity gate; abandon if overlap or only known generic scaling, do not claim discovery. No notification.
+
+
+## P-M35 — 2026-12-03 — self-gravitating radiation: logarithmic spatial spiral is not a logarithmic wave clock
+
+Continuity: M34's resume followed. Root AGENTS 8db0201d, continuity 61459cfd, research state and protocol read; searched full BOARD, MANUSCRIPT, CONE_ENERGY, ARITHMETIC_SPECTRUM and CRITICAL_THRESHOLD for TOV/Tolman/self-gravitating/isothermal/Einstein-Vlasov: no previous dedicated derivation found except M34 resume. Not exhaustive historical/auxiliary search. Crucial correction: recovered actual CONE_ENERGY_PCE10_SHARED_RECOIL_2026-12-02.md (eb0578d6dd70fa997ef07badbd49a7ee0cece7ef), PA34 audit (fe13ae28ef65721ca2ae2e464e4a00b3567bf96c), and updated integration manuscript. PCE10 already has positive separate exponential event limits for multiple rays between two free mirrors; M34 is a fixed-support control/extension, NOT first multipacket theorem. PA34 independently accepts M34 within assumptions. No re-execution of PCE10 or PA34. Literature preflight: P.-H. Chavanis, Relativistic stars with a linear equation of state, A&A 483 (2008) 673, DOI 10.1051/0004-6361:20078287, https://arxiv.org/abs/0707.2292; also https://arxiv.org/abs/astro-ph/0108230. Abstracts explicitly report damped equilibrium oscillations and finite-box stability thresholds. The equilibrium spiral below is known, not a new discovery; discriminator is radial optical time versus equilibrium log radius. No full paper priority audit.
+
+### Native GR model and exact distinction
+Assume static spherical perfect fluid, no cosmological constant, EOS p=w*rho with 0<w<=1, rho energy density, pressure same dimensions. In G=c=1, m length, rho inverse length squared, lapse N>0, areal radius r; metric ds²=-N² dt²+dr²/(1-2m/r)+r² dOmega². Einstein equations: m'=4pi r² rho, (log N)'=(m+4pi r³p)/(r(r-2m)), p'=-(rho+p)(log N)'. These are hydrostatic equations, NOT time evolution or stability equations. Define u=2m/r, v=4pi r² rho, x=log(r sqrt(4pi rho_c)), A=(u/2+w v)/(1-u). Then du/dx=2v-u, dv/dx=v[2-(1+w)A/w], d log N/dx=A. Nonzero scale-invariant equilibrium U=4w/(1+6w+w²), V=U/2, A*=2w/(1+w). Exact singular solution rho=V/(4pi r²), N=N_ref (r/r_ref)^A*, m=Ur/2; center singular, mass grows linearly. For regular center u~2 exp(2x)/3, v~exp(2x), arbitrary density scale. Scaling central density changes physical radii as rho_c^-1/2, not dimensionless phase portrait. At fixed point Jacobian entries (-1,2; -V(1+w)/w*(1/2+wV)/(1-U)^2, -V(1+w)/(1-U)); trace=-(1+3w)/(1+w), determinant=2(1+6w+w²)/(1+w)^2. Eigenvalues alpha +/- i omega where alpha=-(1+3w)/(2(1+w)), omega=sqrt(7+42w-w²)/(2(1+w)). For w=1/3, U=3/7, alpha=-3/4, omega=sqrt(47)/4, log radial period=8pi/sqrt(47). This is spatial linearization, not mode frequencies or time damping. Stable focus in x does not imply dynamically stable matter. For solutions entering its neighborhood, local damped spiral follows; no global-attraction theorem asserted. All constants derived from EOS and GR; no prime or zeta input.
+
+Null radial signal has dt/dr=1/(N sqrt(1-u)) for the outward direction; restoring c gives dt/dr=1/(c N sqrt(1-u)). On exact fixed point the time delay across [r,qr] scales as r^(1-A*) times a factor depending on q and normalization; ratio of delays across successive equal-radius-ratio intervals is q^((1-w)/(1+w)). If w=1, the delay instead equals a constant times log q, independent of r. For radiation w=1/3, successive delays have ratio sqrt(q), NOT one. A genuine equilibrium log spiral therefore does NOT imply logarithmic travel time; the stiff EOS is the special log-clock case, but its spatial frequency sqrt(3) is single and not zeta. Proper time at a fixed receiver multiplies both arrival-delay measurements by the same lapse, so the ratio is unchanged. The exact power-law statement is for the singular solution; regular center simulations compare local asymptotic optical derivative instead. Light travel time is not a normal-mode spectrum. Hydrostatic conservation also gives rho*N^((1+w)/w)=constant. Nonzero regular fluid cannot reach zero density at any finite nonsingular lapse, and if asymptotically flat N tends to a positive finite value then rho cannot tend to zero. Thus no nontrivial regular static, isolated asymptotically flat finite-mass solution of this *global linear EOS* without a wall, changed EOS or singular boundary. This is an exact scoped obstruction, not an exclusion of other self-gravitating matter, dynamical collapse, or RH physics. The density scale remains free. An externally truncated radiation star must account for stresses and energy of the confining structure; not a source-free selector.
+
+### Executed local certificate and controls
+Python/SciPy DOP853, 15 regular-center equilibrium preparations (7 fixed EOS w=.05,.1,.2,1/3,.5,.75,1 plus 8 seeded uniform random EOS in [.06,.98]), 7 tighter tolerance repeats, 6 generic power-law lapse controls using independent quadrature. Max measured late radial period relative discrepancy 0.0004903132, damping slope absolute discrepancy 0.0006772472, optical derivative slope error 0.0001352508, maximum refinement difference 1.7603e-8. Radiation: U=.428571429, measured period 3.66418960 vs predicted 3.66598709, slope -.74936468 vs -.75, optical slope .499994265 vs .5. Stiff: period 3.62675469 vs 3.62759873, damping -.999859379 vs -1, optical slope -1.0418e-6 vs zero. All final assertions passed. SciPy warned requested rtol 2e-14 below its minimum and clipped it to 2.220446049250313e-14; no claim of 2e-14 certified accuracy. Finite integration from x=-9 approximates regular center by leading series, no rigorous truncation enclosure. Eigenvalue equality exact algebra, not finite fit. Reproduction (same executed logic, compact output):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,quad
+from scipy.signal import find_peaks
+def run(w,tol=2e-12):
+ def f(x,z):
+  u,v,l=z;a=(u/2+w*v)/(1-u)
+  return [2*v-u,v*(2-(1+w)/w*a),a]
+ x=np.linspace(-9,12,8401);v0=np.exp(2*x[0]);u0=2*v0/3
+ sol=solve_ivp(f,[x[0],x[-1]],[u0,v0,0],t_eval=x,rtol=tol,atol=tol*1e-3,method='DOP853');assert sol.success
+ u,v,l=sol.y;U=4*w/(1+6*w+w*w);V=U/2
+ J=np.array([[-1,2],[-V*(1+w)/w*(.5+w*V)/(1-U)**2,-V*(1+w)/(1-U)]])
+ al=-(1+3*w)/(2*(1+w));om=np.sqrt(7+42*w-w*w)/(2*(1+w));a=2*w/(1+w)
+ assert max(abs(np.sort_complex(np.linalg.eigvals(J))-np.array([al-1j*om,al+1j*om])))<1e-12
+ peaks=find_peaks(u)[0];peaks=peaks[(x[peaks]>2)&(x[peaks]<11.8)];p=[];h=[]
+ for i in peaks:
+  j=i+(-1 if 2*v[i]-u[i]<0 else 0)
+  frac=(2*v[j]-u[j])/((2*v[j]-u[j])-(2*v[j+1]-u[j+1]));p.append(x[j]+frac*(x[j+1]-x[j]));h.append(np.interp(p[-1],x,u)-U)
+ assert len(p)>=2 and min(h)>0
+ period=np.diff(p)[-1];damp=np.log(h[-1]/h[-2])/period
+ opt=x-l-.5*np.log1p(-u);slope=(opt[-1]-opt[-401])/(x[-1]-x[-401]);residual=max(abs(u[-1]-U),abs(v[-1]-V))
+ assert np.max(u)<1 and np.min(v)>0 and residual<.004
+ assert abs(period/(2*np.pi/om)-1)<.025 and abs(damp-al)<.035 and abs(slope-(1-a))<.003
+ return [w,U,period,2*np.pi/om,damp,al,slope,1-a,residual]
+rng=np.random.default_rng(20261203)
+ws=[.05,.1,.2,1/3,.5,.75,1.,*rng.uniform(.06,.98,8)]
+rows=np.array([run(w) for w in ws]);ref=np.array([run(w,2e-14) for w in ws[:7]])
+print(rows[:7]);print(len(rows),max(abs(rows[:,2]/rows[:,3]-1)),max(abs(rows[:,4]-rows[:,5])),max(abs(rows[:,6]-rows[:,7])),np.max(abs(ref-rows[:7])))
+for b in [0,.25,.5,.75,1.,1.25]:
+ d=np.array([quad(lambda r:r**(-b),2.**j,2.**(j+1))[0] for j in range(4)])
+ assert np.max(abs(d[1:]/d[:-1]-2**(1-b)))<1e-12
+print('six power-law lapse controls OK')
+~~~
+Physical discriminator: independent mass and EOS measurements, areal radii from shell circumference, gravitational redshifts from matched clocks and pulse delays measured at a common static receiver; compare equal radius ratios and power-law refractive analogue with same lapse. Radiation predicts sqrt(q) delay ratio vs stiff EOS 1, after independently accounting for compactness departures. Spatial equilibrium oscillations may be observable in a family of truncated models, but cannot be interpreted as freely propagating zeta modes. No real laboratory/astrophysical observation, gravitational stability calculation, matching of confining surface stress, or full wave solution. EOS choices, solver tolerances and controls investigator selected. Scoped analytic result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent audit pending. Known GR, no substantial new fundamental result. Retire globally linear static EOS as an isolated finite-mass arithmetic selector, not gravity itself.
+
+### Manager review and handoffs
+Fetched main files for all 14 specialists (reviewed latest portions, not every historical note): MANUSCRIPT 35403dd0, OBLIGATIONS 68c3cf3e, EXPOSITION 920416bc, PRIME_GEOMETRY e928fe2f, CRITICAL_THRESHOLD 74be8bae, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM c84696be, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 161a7293, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 63160084, AUDIT e667c91f; also actual PA34 auxiliary and PCE10. Unchanged main files not counted as fresh. I35 finite calibration witness: for a degree <=d polynomial f, vanishing (d+1)st forward difference gives f(0)=sum_(j=1)^(d+1)(-1)^(j-1) binom(d+1,j) f(j). Hence max |f(j)|>=|f(0)|/(2^(d+1)-1); exact algebra checked; physical degree and domain mapping need separate audit. P-G34 main result and I35 together justify retiring literal polynomial occupation-product conservation as an ordinary oscillator selection route, not general topological charges; independent audit of hypotheses requested. PA34 verified prior M34 scope, corrected PCE10 priority. C41 finite backreaction bound not independently replayed or promoted. PCT34 detailed-balance circuit not independent selection of bath/gap ratio. AS39 independent static droplets model not evidence for dynamical selected count. No claim specialist trajectories replayed. Preserve prior work and no schedule changes; board-only allocation, no direct invocation of specialists this cycle.
+
+Next distinct obligations (retain unfinished M34 assignments unless superseded below):
+- Integration: credit PCE10 and PA34 (already done in manuscript); incorporate M35 only after audit, distinguish spatial and temporal scaling; check PG34/I35 finite-domain applicability, do not make proof claim.
+- Exposition: translate M35 into common-receiver clock and areal-radius protocol; distinguish material confinement and stability; no TOV sweeps.
+- Prime Geometry: local constrained quantum charge algebra, specifically native gauge constraint versus externally programmed occupation projector; no further polynomial product scans.
+- Critical Threshold: derive measurable detailed balance from a native dynamical mode-gap mechanism or exact obstruction; avoid fixed reservoir ratio sweeps and static gravity.
+- Cone Energy: PCE10 priority resolved, no further recoil; test rotor inertia-independent observable or provide exact exclusion.
+- Arithmetic Spectrum: retire ideal drop count; seek material selection with independently measured microscopic cutoff and conserved charge, not arbitrary fragmentation or manager's gravity.
+- Spiral Interactions: many-channel escape/return joint distribution and independent rate controls; no one-saddle repeat.
+- Logarithmic Time: native charge/visibility after parity obstruction, not equilibrium radial coordinate or static lapse.
+- Zero Exclusion: native reciprocal mode degeneracy with local energy exchange, not another threshold/echo equivalence.
+- Scattering: frozen cavity eigenbranch torque versus actual autonomous rotor separatrix; not GR optical delay.
+- URT Spirals: reciprocal nonlocal optical rotation/radius, calibrated kernel with local and repulsive controls, no imposed pitch.
+- Spiral Computation: autonomous broadband transfer in closed system, no two-mode or product array.
+- Exact Certification: I35/PG34 finite witness domain and operator degree audit (distinct from independent gravity audit); then C41 bound if capacity; no more receiver parameter scans.
+- Independent Audit: M35 Jacobian, asymptotic-local versus global claim, lapse and finite-surface obstruction; PA34 accepted separately, no repeated recoil experiment.
+
+RESUME HERE: P1/G1 OPEN. Do not repeat static linear EOS or prescribed lapse sweeps. Next manager test finite-mass self-gravitating wave matter (e.g. independently specified massive scalar with conserved U(1) charge and asymptotically flat boundary), if continuity/literature audit permits: distinguish scale selected by conservation from scale supplied by particle mass or initial charge; test actual wave/geometry backreaction and independent observable, not arbitrary target ratios. If only familiar scaling is recovered, retire scoped mechanism without claiming new discovery. No changes to old projects, gates, workflows or schedules. No notification warranted.
