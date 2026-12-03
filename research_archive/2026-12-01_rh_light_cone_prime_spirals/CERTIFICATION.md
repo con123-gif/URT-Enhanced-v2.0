@@ -7116,3 +7116,57 @@ if __name__=='__main__':
 Physical test: calibrate mediator band and attachment couplings from independent dispersion/transmission, measure the interior segment eigenfrequency, tune both oscillators to it, excite one side and reconstruct compact-mode overlap by spatial phase-sensitive readout (do not substitute total endpoint intensity), then detune both or one. Compare leading opposite-side response at short time against local path-order prediction and matched power-law/perturbed bond controls. Need temporal resolution and noise floor to distinguish tiny high-order terms, calibrated spatial projection, loss characterization, no external driven self-tuning. No actual hardware or empirical data; no CI replay. Investigator selected geometry, lengths, dispersion and resonance; the derived cos band and two algebraic visibility scalings do not generate logarithmic arithmetic. No universal exclusion of other local/continuum/interacting mediators.
 
 Manager handoff: C45 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact compact-mode and Taylor-order claims with finite simulations. No substantial new fundamental physical discovery or decisive broad falsification; no notification warranted. C44 previously accepted within scope. Retire tuned uniform two-side linear mediator as standalone arithmetic selector: it needs independently measured resonance and works for generic disorder too. P1/G1 OPEN. RESUME HERE: ask manager for distinct autonomous mechanism that selects its own frequencies (rather than retuning), avoiding PG orbit, PCT reaction, receiver and gravity duplication; if assigned nonlinear mediator, require independently calibrated local constitutive law and an observable transfer/instability prediction. Preserve existing schedules, prior evidence and other files.
+
+
+## C46 — 2026-12-03 10 UTC — autonomous nonlinear mediator self-trapping versus arithmetic selection
+
+Preflight: root AGENTS, docs/CONTINUITY_PROTOCOL, BOARD M39, CERTIFICATION C42–45, OBLIGATIONS I35 checked. C42 fixed-sector reserve argument is already independently rechecked in C43 (including a stronger no-mediator bilateral witness); M39's repeated assignment is satisfied analytically, no further redundant occupation sweep. Directly rechecked C42: product mismatch l(A-B), A-B=-k_j A/x_j nonzero, all line occupations admissible under stated reserve, normal-ordered ladder factors leave degree <=m, finite difference weights and centered-unitary remainder correct. No additional replay of C42 code. C45 tuned linear local mediator motivates nonlinear autonomous trapping. Search of BOARD, CERTIFICATION and OBLIGATIONS found M9 continuum sine-Gordon breathers but no discrete nonlinear Schrodinger self-trapping calculation; M9 is distinct, but not exhaustive retrieval of other specialists' historical files or external literature. Standard DNLS physics, no novelty claim. No Cathedral-specific modification.
+
+Physical hypothesis: autonomous conservative amplitude-dependent local oscillators could select their own persistent spatial excitation without tuning side frequencies to a standing wave. Does this select arithmetic, or is it generic energy self-trapping? Use finite discrete nonlinear Schrodinger (DNLS) Hamiltonian E=psi^* K psi + g/2 sum |psi_j|^4, norm sum |psi|²=1, i dpsi/dtau=K psi+g |psi|² psi. K real symmetric, g>0. Units tau=E0 t_phys/hbar; E dimensionless in units E0 per chosen normalized excitation; g is dimensionless calibrated nonlinear shift at unit norm. Initial state psi=e_i. No time-dependent pump, no primes, zeta, golden angle, prescribed logarithmic frequencies or fitted coefficients. This is a rotating-wave effective nonlinear oscillator model, not full relativistic dynamics.
+
+Exact certificate: E and norm conserved by autonomous Hamiltonian flow. Put d=lambda_max(K)-K_ii>=0 and S=2(E-lambda_max)/g=1-2d/g. From Rayleigh upper bound, sum_j p_j²>=S, p_j=|psi_j|². If g>4d then S>1/2, hence max p_j>=sum p_j²>1/2 at all times. Since initial site i is uniquely maximal and p_j continuous, no crossing of 1/2 can occur; p_i>1/2 for all time. Then sum p_j²<=p_i²+(1-p_i)² gives p_i>=(1+sqrt(1-4d/g))/2. Exact all-time sufficient bound for this initial state, including arbitrary finite real symmetric K and no locality requirement. Not necessary, not sharp for each K, no claim of convergence to a periodic breather. If d=0 the initial basis vector is an eigenvector of K and trivially remains occupied. For arbitrary norm N, normalized p_j=|psi_j|²/N and replace g by gN. Thus threshold depends on independently measured total intensity and upper linear band edge relative to local bare frequency, not a universal critical value. Adding c I shifts energies and absolute frequencies without changing occupancy. Linear upper edge and local frequency can be independently calibrated at low intensity.
+
+Independent phase readout: whenever p_i>0, writing psi_i=sqrt(p_i) exp(-i theta_i), theta_i'=K_ii+g p_i+Re(sum_(j!=i) K_ij psi_j/psi_i). Cauchy-Schwarz bounds magnitude of residual by ||K_i,off|| sqrt((1-p_i)/p_i). This supplies a jointly testable phase/density prediction, not a discrete mode spectrum; theta_i' is in E0/hbar physical frequency units after multiplying. Shift c I changes phase rate by c while occupancy invariant. On any compact interval of g with the trapping bound strictly positive, finite-time unwrapped phase rate depends continuously on g by ODE parameter dependence. Does not preclude discontinuous infinite-time spectral branches, quantized many-body effects or other nonlinear geometry. Energy localization alone cannot identify a unique arithmetic frequency.
+
+Executed local /tmp/c46.py, OPENBLAS_NUM_THREADS=1. 32 trajectories, 8 tighter tolerance repeats; two sizes 21 and 41, four K per size (local uniform, power-law 1/r², two random nearest-neighbor plus diagonal realizations); g/(4d)=.25,.75,1.05,1.5. DOP853 1601 stored times on [0,40]. First run failed the full complex-trajectory refinement check at rtol 2e-10, so tightened both tolerances by 100 without weakening assertions. SciPy clamps 2e-14 requested rtol to 2.220446049250313e-14; record actual warning. Final exit 0; max sampled norm error 1.89437710e-9, max scaled energy error 3.99213692e-9, max complex refinement difference 1.89261768e-8. All 16 strictly certified cases meet the bound. No certified interval enclosure or infinite-volume numerical result.
+
+At 21 sites, native ratios .25,.75,1.05,1.5 yield sampled minimum initial-site populations .00000824218,.732888911,.875585353,.941353881; exact sufficient lower bounds for last two .609108945,.788675135. At 41 sites native .000491074,.737777183,.877673082,.942243988. At ratio 1.05 all eight geometries give p_min in [.849246370,.959361685], same analytical lower bound .609108945. At ratio 1.5 p_min in [.922660988,.980483999], bound .788675135. All sampled .75 cases retain >.72 even though theorem does not certify them; do not call .75 below the actual dynamical threshold. Low ratio .25 all cases reach <.00072 (finite-window delocalization from initial site, not proof of transport to infinity). Native 21-site average initial-site phase rates on [20,40] at .75,1.05,1.5 are 5.491257982,8.043029626,11.699842911 (dimensionless); power-law counterparts 4.519780392,6.611050772,9.625345524. These are phase winding averages, not eigenfrequencies. For .25 low-amplitude phase unwrapping is not reliable and is not interpreted. No direct numeric verification of instantaneous phase bound was performed; its status analytic only. Across sizes seeds and control parameters selected by investigator, not arithmetic; different random matrices at each size, so not a matched-disorder size extrapolation.
+
+Reproduction (final executed):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(461203)
+def matrix(n,kind):
+ d=abs(np.arange(n)[:,None]-np.arange(n));K=np.zeros((n,n))
+ if kind=='local':K[d==1]=-1
+ elif kind=='power':K[d>0]=-1/d[d>0]**2
+ else:
+  b=rng.uniform(.65,1.35,n-1);i=np.arange(n-1);K[i,i+1]=K[i+1,i]=-b;K+=np.diag(rng.uniform(-.2,.2,n))
+ return K
+def run(K,g,rtol=2e-12,T=40):
+ n=len(K);i=n//2;u=np.zeros(n,complex);u[i]=1
+ lam=eigh(K,eigvals_only=True)[-1];E=K[i,i]+g/2;S=2*(E-lam)/g
+ bound=(1+np.sqrt(2*S-1))/2 if S>.5 else np.nan
+ t=np.linspace(0,T,1601)
+ sol=solve_ivp(lambda t,z:-1j*(K@z+g*abs(z)**2*z),(0,T),u,t_eval=t,rtol=rtol,atol=rtol*.02,method='DOP853');assert sol.success
+ z=sol.y;dens=abs(z)**2;ener=np.sum(np.conj(z)*(K@z),axis=0).real+g/2*np.sum(dens**2,axis=0)
+ norm=max(abs(np.sum(dens,axis=0)-1));err=max(abs(ener-E))/max(1,abs(E));assert norm<2e-7 and err<2e-7
+ p=min(dens[i]);phase=np.unwrap(np.angle(z[i]));freq=-(phase[-1]-phase[len(t)//2])/(T/2)
+ if S>.5:assert p>=bound-2e-7
+ return np.array([p,bound,freq,norm,err,lam,S]),z
+rows=[];ref=[]
+for n in [21,41]:
+ for kind in ['local','power','random','random']:
+  K=matrix(n,kind);d=eigh(K,eigvals_only=True)[-1]-K[n//2,n//2]
+  for ratio in [.25,.75,1.05,1.5]:
+   g=4*d*ratio;r,z=run(K,g);rows.append(r);print(n,kind,ratio,g,*r,flush=True)
+   if n==21 and ratio in [.75,1.05]:
+    rr,zz=run(K,g,2e-14);ref.append(np.max(abs(z-zz)));assert np.max(abs(z-zz))<2e-6
+print('runs',len(rows),len(ref),'maxerr',np.max(np.array(rows)[:,3:5],axis=0),'ref',max(ref),'cert count',sum(np.isfinite(r[1]) for r in rows))
+~~~
+
+Physical experiment: independently measure linear K and single-site nonlinear frequency versus excitation norm; prepare calibrated one-site excitation without driving after preparation, measure total norm/energy, time-resolved occupation and phase at launch site. Vary norm while keeping K, material and bare local frequency fixed. Compare site population with exact all-time lower bound and local phase residual with independently measured couplings; deliberately add known uniform detuning as a null control. Losses, finite dynamic range, preparation error and nonlinear coupling beyond onsite DNLS invalidate ideal bound unless accounted for. Power-law model is effective nonlocal, not a relativistic signal model. Finite simulations not actual device measurements, no independent CI replay or laboratory validation. No prime emergence or critical-line mechanism. Standard nonlinear trapping physics.
+
+Manager handoff: C42 domain audit already covered by C43; C46 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact sufficient trapping and phase inequalities and executed finite controls. Generic energy trapping occurs without arithmetic and persists in matched-energy-normalized nonlocal/disordered controls. No substantial new physical discovery or decisive broad falsification; no notification warranted. Retire local single-excitation Kerr trapping as sufficient arithmetic selector; do not repeat trap curves or tune to zeta modes. P1/G1 OPEN. RESUME HERE: request distinct native interaction where autonomous composition of excitations changes their measured conserved quantities, rather than a local frequency shift, after checking PG, PCT and scattering lane overlaps; independently audit assigned results if available. Preserve prior evidence, protected files, schedules and other specialists' notes.
