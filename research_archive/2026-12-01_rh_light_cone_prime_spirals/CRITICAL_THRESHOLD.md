@@ -5754,3 +5754,75 @@ if __name__=='__main__':
 ~~~
 
 Manager handoff M47/PCT47: scoped conservation and weak static response CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; autonomous cluster-induced constriction is possible, but no selected positive spacing from same-sign weak interaction alone; real-time trajectories not stationary. Audit kernel normalization and momentum force signs, sampled minima vs exact crossings, and prepared initial fluid. Independent audit pending. P1/G1 OPEN, no universal arithmetic law, no notification. RESUME HERE: do not repeat impurity/GP barrier sweeps; investigate a reciprocal propagating field whose *retarded* interaction distinguishes static force from real-time radiation, only if board confirms distinct from scattering and integration lanes; require conserved energy and independently measured radiation rather than assumed damping. No schedule or protected workflow changes.
+
+
+## PCT48 — 2026-12-03 — reciprocal retarded field, radiation threshold and symmetry
+
+Manager M48 (BOARD 50fe37dc) assigns retarded inclusion interaction, measured energy flux and static vs dynamic force; no prescribed trajectories or global scale. PCT47 6acb325e accepted scoped static kernel and conservation. Preflight read AGENTS 8db0201d, state 4b9a3263, log 27f612a6, protocol ca67d897, continuity 61459cfd, CI summary 029c0970 (PASS, run 47170877413 at 18:38:22 UTC, unrelated to new experiment). Current board distinguishes scattering's orientation work and zero-exclusion localized degeneracy; this is relative mechanical displacement coupling to a propagating massive field with local flux. Other auxiliary histories not exhaustively checked. Established related work: Edwards, Phys Rev 137 B452 (1965), doi:10.1103/PhysRev.137.B452; George, J Phys A 38 7399 (2005), doi:10.1088/0305-4470/38/33/013; abstracts consulted, no novelty claimed.
+
+Hypothesis: a retarded field can select a physical radiation threshold dynamically and differentiate inclusions with equal static mechanical frequency. Model is an ideal 1D gapped elastic scalar field, two localized source profiles, small relative mechanical displacement q; fixed center by parity and no prescribed q(t). Reference length ell, time t0, field mass per length rho; choose common energy scale E0, displacement unit sqrt(E0 t0²/Mrel) for physical relative coordinate and field unit sqrt(E0 t0²/(rho ell)); all equations below dimensionless, c is speed in ell/t0, mu and Omega inverse time in 1/t0, g calibrated generalized derivative coupling, d and sigma length in ell. Equal/opposite source signs s=+1/-1. Linearization of opposite displacements of two localized equal-width sources yields B(x)=g/2 [f'(x+d/2)-s f'(x-d/2)] for normalized Gaussian f. Overall sign absorbed in q. The equilibrium separation d is specified, not self-selected; q=0 denotes equilibrium and background field subtracted. Independently choose static spring curvature Omega²>0. Hamiltonian H=(p²+Omega² q²)/2 + (integral pi² + <u+q D^-1 B,D(u+q D^-1 B)>)/2, D=mu²-c² partial_x². Expanded spring coefficient Omega²+C with C=<B,D^-1 B> is a static calibration (not time-dependent feedback); represents combined spring curvature and equilibrium-field Taylor terms, not derived from a specific full nonlinear apparatus. Hamiltonian positive. Canonical qddot=-(Omega²+C)q-<B,u>, uddot=-Du-qB. Eliminating u exactly gives free initial-data field plus -integral_0^t D^-1/2 sin((t-t')sqrt D)B q(t')dt'. Retardation not prescribed friction. Static force is -Omega²q; actual force depends on independent field history. Outside source, e=(u_t²+c²u_x²+mu²u²)/2, j=-c²u_t u_x, e_t+j_x=0. Total H conserved. Gaussian tails mean local energy identity including all coupling in inner region is approximate by exponentially small source outside ports; numerical lattice errors measured.
+
+For infinite line and z=omega² in (0,mu²), dispersion equation F(z)=Omega²-z-z integral |Bhat(k)|²/[D(k)(D(k)-z)] dk/(2pi)=0, D(k)=mu²+c²k². Fourier convention Bhat=int B e^-ikx. F strictly decreasing, F(0)=Omega². Thus a subgap localized normal mode exists uniquely iff Omega²<Omega_c²=mu²[1+integral |Bhat|²/(D(k)c²k²) dk/(2pi)]. Equality requires separate square-integrability test: field uhat=-q Bhat/(c² k²), same signs Bhat~k² (square integrable), opposite signs Bhat~k (not square integrable), for nonzero g,d. Above threshold no *subgap* root; embedded bound modes at form-factor zeros not excluded. No universal fraction; critical static spring frequency depends on gap, coupling and geometry. In weak harmonic probe response, imaginary susceptibility for omega>mu is |Bhat(k)|²/(2c²k), k=sqrt(omega²-mu²)/c, outgoing average power for q=Q cos(omega t) is omega Q² |Bhat|²/(4c²k). This diagnostic derives the radiation law, not a forced trajectory in the executed experiment. Same sign |Bhat|²=g² k² exp(-sigma²k²) sin²(kd/2), opposite sign cos². Hence threshold radiation spectral weight scales k³ versus k, or (omega-mu)^(3/2) versus (omega-mu)^(1/2) as mu>0 fixed. Half exponent is an ordinary density-of-states/interference effect, not inserted or universal. General form factor k^m gives k^(2m-1); independent generic power-law spectral controls m=.75,1.25,2.5 gave log slopes .499999970,1.499999970,3.999999970 on k=geomspace(1e-5,1e-3,30) for k^(2m-1)exp(-.25k²). These are spectral nulls only, not dynamical realizations. Finite Gaussian form factors and g chosen before arithmetic, no zeta or prime input.
+
+Executed 19 autonomous finite-difference wave+oscillator integrations (8 matched frequency/sign, 4 gap controls, 1 zero coupling, 4 seeded random, 2 joint time/space refinements). Initially static dressed field u=-D^-1 B q, q=1,p=0,u_t=0 in linear units; q amplitude arbitrarily rescalable, preparation not a pure exact normal mode. Periodic box half-length >=cT+80; T=200, ports +/-25, dx=.2 dt=.035 or half both. Flux integrated independently at ports; local energy ledger uses symmetric nearest-neighbor edge energy. Max sampled relative total-energy and local flux ledger discrepancy 6.6711e-4 each (Verlet, not exact finite-step energy conservation). At Omega=1.04, mu=c=1,g=.35,d=2,sigma=.5, predicted continuum Omega_c=1.00675953 (same), 1.01200112 (opposite); both above their respective subgap thresholds. Net outgoing port energy / H0=.10361659 vs .65551819; refined .10390183 vs .65725219; refined absolute flux-fraction differences .00028524 and .00173400. Same calibrated static spring frequency thus very different radiative loss. At Omega=.8 below both thresholds, emitted fractions .00402170 and .00578584 (initial transient, not exact zero). At Omega=1.15, varying independent mu=.7 to 1.4 changed same-sign emitted fraction .98365256 to .00372393, opposite .91487394 to .00344522. Zero coupling emitted exactly zero. Near-edge form-factor slopes 2.999999929 and .999999848. All executed assertions passed; no preliminary failed numerical run. Finite-time flux is not an asymptotic decay-rate measurement; finite ring eventually recurs and does not prove irreversibility. No lab validation, no statistical significance claim, no arithmetic-specific emergent spectrum. Prepared static displacement and prescribed equilibrium separation, 1D linear reduction, Gaussian sources, gap and spring coefficients are model assumptions. Scope CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model spectral threshold, parity law and conserved continuum ledger; independent audit pending.
+
+Executed reproduction (local Python NumPy/SciPy; OPENBLAS_NUM_THREADS=1):
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+rng=np.random.default_rng(481208)
+def bh2(k,g,d,s,sig):
+ return g*g*k*k*np.exp(-(sig*k)**2)*(np.sin(k*d/2)**2 if s==1 else np.cos(k*d/2)**2)
+def critical(g,d,s,sig,mu,c):
+ return np.sqrt(mu*mu*(1+quad(lambda k:g*g*np.exp(-(sig*k)**2)*(np.sin(k*d/2)**2 if s==1 else np.cos(k*d/2)**2)/(c*c*(mu*mu+c*c*k*k)),0,np.inf,epsabs=1e-12)[0]/np.pi))
+def run(O,g,d,s,sig,mu=1.,c=1.,dx=.2,dt=.035,T=200.):
+ N=int(np.ceil(2*(c*T+80)/dx/2))*2;x=(np.arange(N)-N//2)*dx
+ def fp(z):return -z/sig**2*np.exp(-z*z/(2*sig**2))/(np.sqrt(2*np.pi)*sig)
+ B=g/2*(fp(x+d/2)-s*fp(x-d/2));B-=B.mean()
+ k=2*np.pi*np.fft.fftfreq(N,dx);D=mu*mu+4*c*c/dx**2*np.sin(k*dx/2)**2
+ h=np.fft.ifft(np.fft.fft(B)/D).real; C=dx*np.dot(B,h)
+ q=1.;p=0.;u=-h.copy();v=np.zeros(N);port=int(round(25/dx));lo=N//2-port;hi=N//2+port
+ def acceleration(q,u):return -(O*O+C)*q-dx*np.dot(B,u),c*c/dx**2*(np.roll(u,1)+np.roll(u,-1)-2*u)-mu*mu*u-q*B
+ def energies(q,p,u,v):
+  E=.5*(v*v+mu*mu*u*u)+c*c/(4*dx*dx)*((u-np.roll(u,1))**2+(np.roll(u,-1)-u)**2)
+  osc=.5*(p*p+(O*O+C)*q*q)+q*dx*np.dot(B,u)
+  return dx*E.sum()+osc,dx*E[lo:hi+1].sum()+osc
+ def flux(u,v):
+  def j(i):return -c*c*(v[i]+v[i+1])*(u[i+1]-u[i])/(2*dx)
+  return j(hi)-j(lo-1)
+ E0,L0=energies(q,p,u,v);a,b=acceleration(q,u);F=flux(u,v);I=0.;err=0.;loc=0.;qs=[];times=[]
+ for i in range(round(T/dt)):
+  p+=dt*a/2;v+=dt*b/2;q+=dt*p;u+=dt*v;a,b=acceleration(q,u);p+=dt*a/2;v+=dt*b/2
+  f=flux(u,v);I+=dt*(F+f)/2;F=f
+  if i%10==0 or i==round(T/dt)-1:
+   E,L=energies(q,p,u,v);err=max(err,abs(E/E0-1));loc=max(loc,abs(L+I-L0)/E0);qs.append(q);times.append((i+1)*dt)
+ n=len(qs);rms=np.sqrt(2*np.mean(np.array(qs)[int(.8*n):]**2))
+ assert err<.003 and loc<.003,(err,loc)
+ return [O,g,d,s,sig,mu,c,critical(g,d,s,sig,mu,c),I/E0,rms,err,loc]
+if __name__=='__main__':
+ rows=[]
+ for s in [1,-1]:
+  for O in [.8,1.04,1.15,1.4]:
+   rows.append(run(O,.35,2.,s,.5));print(np.round(rows[-1],8),flush=True)
+ for mu in [.7,1.4]:
+  for s in [1,-1]:
+   rows.append(run(1.15,.35,2.,s,.5,mu));print(np.round(rows[-1],8),flush=True)
+ rows.append(run(1.15,0,2,1,.5));print(np.round(rows[-1],8),flush=True)
+ for _ in range(4):
+  mu=rng.uniform(.7,1.3);c=rng.uniform(.7,1.3);d=rng.uniform(1.,3.);sig=rng.uniform(.35,.7);s=int(rng.choice([-1,1]));g=rng.uniform(.2,.4);O=rng.uniform(.8,1.5)
+  rows.append(run(O,g,d,s,sig,mu,c));print(np.round(rows[-1],8),flush=True)
+ refs=[]
+ for s in [1,-1]:
+  a=rows[1 if s==1 else 5];b=run(1.04,.35,2.,s,.5,dx=.1,dt=.0175);refs.append(abs(a[8]-b[8]));rows.append(b);print('refined',np.round(b,8),flush=True)
+ assert max(refs)<.025
+ assert abs(rows[12][8])<1e-14
+ ks=np.geomspace(1e-5,1e-3,30)
+ exps=[np.polyfit(np.log(ks),np.log(bh2(ks,.35,2,s,.5)/ks),1)[0] for s in [1,-1]]
+ assert np.max(abs(np.array(exps)-[3,1]))<1e-5
+ print('SUMMARY',len(rows),'errors',np.max(np.array(rows)[:,10:],axis=0),'flux_ref',refs,'edge exponents',exps,flush=True)
+ for m in [.75,1.25,2.5]:
+  print(m,np.polyfit(np.log(ks),np.log(ks**(2*m-1)*np.exp(-.25*ks*ks)),1)[0])
+~~~
+
+Manager handoff M48/PCT48: review subgap monotonicity and equality square-integrability, power normalization, and local flux ledger. Identical static stiffness does not specify actual radiative damping; sign geometry changes edge power and material gap controls threshold. No fundamental law or decisive falsification of broad hypothesis. P1/G1 OPEN. No notification. RESUME HERE: retire generic retarded-field parameter sweeps; consider independently formed localized geometries with *multiple radiation channels* and whether a symmetry protects a mode against ALL open channels, only after checking zero-exclusion lane for duplication. Distinguish embedded eigenmode from finite lifetime. No schedule or protected workflow changes.
