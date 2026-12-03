@@ -4988,3 +4988,108 @@ for n in [6,8,10,12]:
 ~~~
 
 Code equivalent to executed script with unused imports omitted and first print formatting simplified. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped kinetic detailed balance, exact ideal spin-ring Cesaro kernel and locally executed certificate. Manager handoff M38/PCT38: multiplicative equilibrium weights arise from microstate counts, not physical action; coherent transport has an exact flux/parity-sensitive finite-size memory that disappears as 1/N and is not universal criticality. Retire this architecture as sufficient arithmetic action selector, not all exchange physics. P1/G1 OPEN. RESUME HERE: seek an actual independently measured dimensionless action ratio composed by local collisions (rather than probability ratios), e.g. momentum/energy transfer via autonomous elastic scattering with a closed energy budget, if not already assigned; avoid another exclusion equilibrium sweep. No fundamental discovery or decisive falsification of broad RH-as-physics, no user notification warranted. No independent audit or CI yet; prior evidence and schedules preserved.
+
+
+## PCT39 — 2026-12-03 — physical collision geometry and autonomous logarithmic clock at dissipative collapse
+
+Preflight: AGENTS 8db0201d, state 9ae17501, log f75c47f2, protocol ca67d897, continuity 61459cfd; manager M39 BOARD 65c0c9fb, PCT38 5b015a34. Latest Cathedral orchestrator summary 0a0b8a7b reports FAIL on 99be482, run 47070632953, numerous Cathedral gates; not a PCT certificate. The explicit physics-only specialist assignment supersedes diversion into unrelated Cathedral repair; flag existing failure for manager, do not change gates/workflows. Checked relevant PCT and BOARD headings and mass-weighted/Coxeter/hard-point/elastic-collision keywords plus SCATTERING and PRIME_GEOMETRY records. Other auxiliary archives not exhaustively searched. PCT38 multiplicative microstate weights are not actions; M39 explicitly assigns local elastic action ratios. Arithmetic-spectrum collision timing and manager internal-oscillator capture are distinct; no travel-time spectrum or nonlinear internal oscillator here. Conventional reference for elastic wedge mapping: https://arxiv.org/abs/physics/0402048 ; known equal-mass collapse threshold: https://doi.org/10.1103/PhysRevE.54.623; no novelty claim. 
+
+Physical hypothesis: repeated local mechanical scattering might generate a logarithmic physical clock or a protected scale without input of arithmetic amplitudes. Three ordered hard point masses on a line, force-free except instantaneous pair impulses. Positive m1,m2,m3; coefficient of restitution e in (0,1], separately specified. For elastic case e=1, momentum and kinetic energy conserved. Let w_i=sqrt(m_i)v_i; normals n1=(-1/sqrt(m1),1/sqrt(m2),0)/norm, n2=(0,-1/sqrt(m2),1/sqrt(m3))/norm. Both perpendicular to COM direction. For gap approaching, w'=w-(1+e)n_i(n_i·w). COM momentum invariant; kinetic loss per impact exactly (1-e²)(n_i·w)²/2. No physical action multiplication assumed: action would need an independently defined time or frequency scale, energy alone is not action. Any fixed elastic collision word is a product of orthogonal reflections, exactly isometric in mass metric. Alternating two reflections rotates the COM-relative plane by 2theta up to orientation, with cos(theta)=c=sqrt(mu12 mu23)/m2=sqrt(m1*m3/((m1+m2)(m2+m3))), muij reduced mass. This excludes exponential velocity-norm amplification by a prescribed collision word, not chaos of the full state-dependent event map. 
+
+For incoming v1>v2>v3 and generic positive gaps, unfold the two-dimensional wedge using mass-weighted positions; a straight ray from infinity to infinity sweeps angular interval pi, crossing equally spaced boundary rays theta apart (excluding simultaneous corner impacts and boundary tangencies). Thus actual collision count is floor or ceil(pi/theta). At theta=pi/k, the count is exactly k and the final relative velocity map is the longest dihedral word: -I for even k, bisector reflection taking incoming to outgoing cone for odd k. For symmetric outer masses m1=m3=M and central m2=b M, b=sec(pi/k)-1 gives this condition. Odd k output exchanges outer velocities, even k reflects each about COM velocity. k=5 gives b=sqrt(5)-2=phi^(-3), but every integer k>=3 is available by continuous externally chosen mass ratios. No prime restriction: composites 4,6,8 equally exact. Golden value is conditional, not selected dynamically. 
+
+Distinct physical test: introduce local loss, no imposed arithmetic times. Adjacent collisions alternate (a just-hit pair separates with speed e times incoming; without forces only the other pair can next collide). Define u_j=-n_(impact j)·w_before>0, a dimensionless ratio u_(j+1)/u_j and elapsed flight dt_j between impacts j and j+1. The actual gap in mass-weighted coordinate opened during dt_(j-1) at speed e u_(j-1), then closes at u_(j+1). Impulse law and free propagation therefore give exact recurrences
+u_(j+1)=(1+e)c u_j-e u_(j-1),
+dt_j/dt_(j-1)=e u_(j-1)/u_(j+1).
+Let A=(1+e)c, roots r±=(A±sqrt(A²-4e))/2. Critical restitution e_c=(1-sqrt(1-c²))/(1+sqrt(1-c²)) (other root reciprocal, outside e<1). At e>e_c roots are complex: a real nonzero solution is a sinusoid times positive decaying radius; it cannot stay strictly positive for all j, so the alternating sequence terminates. For 0<e<=e_c and u2>r_- u1>0 the sequence stays positive. For distinct roots this follows from u_j=B_+ r_+^(j-1)+B_- r_-^(j-1), B_+>0 and u1>0. At double root it is (u1+(j-1)B)r^(j-1), B=u2/r-u1>0. Flight product is dt_j=dt1*e^(j-1)u1*u2/(u_j*u_(j+1)). The measurable total time AFTER first impact to collapse is exactly
+T=dt1*u2/(u2-r_-*u1).
+For distinct roots, subtract r_-^(j-1)/u_j - r_-^j/u_(j+1) = (u2-r_-u1)*e^(j-1)/(u_j*u_(j+1)); summation telescopes and the final ratio tends to zero. Same identity works at double root by recurrence and final ratio tends to zero as 1/j. No fit. At equality u2=r_-u1 the pure small-root solution gives nonshrinking intervals, so existence of a collapse threshold is not automatic collapse for all initial states. For positive roots and u2<r_-u1, the dominant coefficient is negative and positivity eventually fails (double root also); termination. Below threshold generic collapse yields dt_(j+1)/dt_j -> q=e/r_+²=r_-/r_+ <1 and u_(j+1)/u_j -> r_+, and remaining time T-t_j decays geometrically. Thus log remaining physical time becomes asymptotically linear in event count, with spacing -log q that changes continuously with mass and restitution. At criticality intervals shrink as j^-2, remaining time ~j^-1, despite exponentially decaying normal-speed scale. The actual dynamical threshold therefore changes the clock from geometric to algebraic; energy and time exponents are not interchangeable. The threshold is determined by mass geometry and material loss, not an independently generated universal number. No zeta modes, arithmetic energies or prime-weighted inputs.
+
+Executed local container OPENBLAS_NUM_THREADS=1 python /tmp/pct39.py, complete rerun exit 0: 700 commensurate elastic trials, 800 generic/random mass trials, 300 power-law mass trials, eight independent random 1000-reflection word controls, 24 inelastic configurations plus three critical refinements and one initial-state null. Counts k=3,4,5,6,7,8,11 exactly across 100 randomized incoming preparations each; maximum velocity map error 6.09e-14, momentum/energy error <=7.11e-15 in chosen units. b=.3 yields 83/17 count 4/5; b=.7 yields 92/8 count 3/4; [1,2,4] yields 17/83 count 2/3. Power-law masses i^(.5),i,i² yield 17/83,34/66,58/42 count 2/3. Random words (not necessarily physically allowed) metric isometry error <=5.32e-13 after 1000 factors. Six restitution thresholds: [1,1,1] .0717967697245; [1,.2,1] .288020100629; [1,4,1] .0102051443364; [1,2,4] .0627460668062; [1,.5,3] .208712152522; [1,.73,2.18] .140917915236. At .8 e_c all lasted 1000 impacts, time and interval ratios match prediction to 1e-40 in 70-decimal arithmetic; ratios range .3854506822 to .4801682773. At e_c 1000-impact partial times converge with algebraic tail; measured last ratio .9979982–.9980004. Equal mass critical partial-time relative tails at 20,100,1000 impacts .0189003885,.00368360717,.000366257602. At 1.0001 e_c all terminate in 318–422 impacts; at 1.05 e_c in 15–19. Equal mass .8 e_c with u2=.01 (instead of 1) stops after 2 impacts. Max energy-plus-loss budget discrepancy <3e-70 in selected arbitrary units; this is numerical precision of ideal impulse law, not experimental accuracy. Initial gaps and velocities independently randomized for elastic tests; inelastic initial state and relative restitution values are deliberately selected to probe analytic boundary, not independent derivation of material parameters. No actual experiment, finite contact duration, restitution dependence on velocity, or many-body thermodynamic limit. Inelastic collapse is an ideal hard-point singularity, not literal infinite impacts in real hardware; finite compliant collisions can regularize it. 
+
+Physical discriminator: three air-track masses or independently calibrated restitution contacts; measure velocities and successive impact times, vary central mass and restitution separately, test predicted count or collapse crossover, and check energy transfer to internal heat. For real finite-duration collision stop testing asymptotic law when flight time comparable to contact duration. Measure log-time spacings rather than assume a logarithmic input. Both elastic and inelastic observations explained by conventional mechanics. No physical action law has been obtained; no substantial new fundamental discovery or broad falsification. 
+
+Reproduction (same executed logic; prints summarized):
+~~~python
+import numpy as np
+import mpmath as mp
+mp.mp.dps=70
+rng=np.random.default_rng(39)
+
+def normals(m):
+    a=np.array([-1/np.sqrt(m[0]),1/np.sqrt(m[1]),0]); b=np.array([0,-1/np.sqrt(m[1]),1/np.sqrt(m[2])])
+    return np.array([a/np.linalg.norm(a),b/np.linalg.norm(b)])
+
+def elastic(m,v,g):
+    m=np.asarray(m);v=v.copy();g=g.copy();E=.5*np.dot(m,v*v);P=m@v;n=0;err=0
+    while n<1000:
+        dv=np.diff(v);t=np.full(2,np.inf);i0=dv<-1e-12;t[i0]=g[i0]/(-dv[i0]);i=np.argmin(t)
+        if not np.isfinite(t[i]):break
+        g+=t[i]*dv;g[i]=0.;mu=m[i]*m[i+1]/(m[i]+m[i+1]);J=2*mu*(v[i]-v[i+1]);v[i]-=J/m[i];v[i+1]+=J/m[i+1];n+=1
+        err=max(err,abs(.5*np.dot(m,v*v)-E),abs(m@v-P))
+    assert n<1000 and min(np.diff(v))>=-1e-12 and err<1e-10
+    return n,v,err
+
+for k in [3,4,5,6,7,8,11]:
+    b=1/np.cos(np.pi/k)-1;m=np.array([1.,b,1.]);counts=[];err=0;maperr=0
+    for j in range(100):
+        v=np.sort(rng.normal(size=3))[::-1];g=rng.uniform(.1,3,2);n,w,e=elastic(m,v,g);counts.append(n);err=max(err,e)
+        target=v[::-1] if k%2 else 2*(m@v)/sum(m)-v
+        maperr=max(maperr,np.max(abs(w-target)))
+    assert set(counts)=={k} and maperr<1e-10
+    print('commensurate',k,b,min(counts),max(counts),maperr,err)
+for m in [np.array([1.,.3,1.]),np.array([1.,.7,1.]),np.array([1.,2.,4.])]+[np.exp(rng.uniform(-2,2,3)) for _ in range(5)]:
+    ns=normals(m);theta=np.arccos(-ns[0]@ns[1]);counts=[];maxerr=0
+    for j in range(100):
+        v=np.sort(rng.normal(size=3))[::-1];g=rng.uniform(.1,3,2);n,w,e=elastic(m,v,g);counts.append(n);maxerr=max(maxerr,e)
+    assert set(counts)<=set([int(np.floor(np.pi/theta)),int(np.ceil(np.pi/theta))])
+    W=np.eye(3);err=0
+    for i in rng.integers(0,2,1000):
+        R=np.eye(3)-2*np.outer(ns[i],ns[i]);W=R@W;err=max(err,np.linalg.norm(W.T@W-np.eye(3),ord=2))
+    assert err<1e-10
+    print('generic',m,np.pi/theta,np.unique(counts,return_counts=True),maxerr,err)
+
+def inelastic(m,e,limit,u2=mp.mpf('1')):
+    m=list(map(mp.mpf,m));e=mp.mpf(e);mu=[m[i]*m[i+1]/(m[i]+m[i+1]) for i in range(2)];c=mp.sqrt(mu[0]*mu[1])/m[1]
+    d=[-1/mp.sqrt(mu[0]),((1+e)*c-u2)/mp.sqrt(mu[1])];g=[mp.mpf(0),mp.mpf(1)]
+    def energy(d):
+        v=[mp.mpf(0),d[0],d[0]+d[1]];p=sum(a*b for a,b in zip(m,v))/sum(m)
+        return sum(a*(b-p)**2 for a,b in zip(m,v))/2
+    E=energy(d);loss=mp.mpf(0);err=mp.mpf(0);ts=[];us=[]
+    for n in range(limit):
+        times=[g[i]/(-d[i]) if d[i]<0 else mp.inf for i in range(2)];i=min(range(2),key=lambda i:times[i]);dt=times[i]
+        if not mp.isfinite(dt):break
+        assert i==n%2 and dt>=0
+        g=[g[j]+dt*d[j] for j in range(2)];g[i]=mp.mpf(0)
+        u=-d[i]*mp.sqrt(mu[i]);J=-(1+e)*mu[i]*d[i];d[i]=-e*d[i];d[1-i]-=J/m[1]
+        loss+=(1-e*e)*u*u/2;err=max(err,abs(energy(d)+loss-E));ts.append(dt);us.append(u)
+    assert err<mp.mpf('1e-60')*max(1,E)
+    A=(1+e)*c;disc=A*A-4*e;ec=(1-mp.sqrt(1-c*c))/(1+mp.sqrt(1-c*c));t=sum(ts);T=None;ratio=None
+    if disc>=-mp.mpf('1e-65'):
+        rm=(A-mp.sqrt(max(0,disc)))/2;rp=(A+mp.sqrt(max(0,disc)))/2
+        if u2>rm:
+            dt1=mp.sqrt(mu[1])/u2;T=dt1*u2/(u2-rm)
+            assert len(ts)==limit and t<=T*(1+mp.mpf('1e-60'))
+            ratio=e/(rp*rp)
+    elif e>ec:assert len(ts)<limit
+    rec=max([abs(us[i+1]-A*us[i]+e*us[i-1]) for i in range(1,len(us)-1)] or [0]);assert rec<mp.mpf('1e-60')
+    return ec,len(ts),t,T,ratio,(ts[-1]/ts[-2] if len(ts)>2 else mp.nan),err
+
+for m in [[1,1,1],[1,mp.mpf('.2'),1],[1,4,1],[1,2,4],[1,mp.mpf('.5'),3],[1,mp.mpf('.73'),mp.mpf('2.18')]]:
+    m=list(map(mp.mpf,m));c=mp.sqrt((m[0]*m[1]/(m[0]+m[1]))*(m[1]*m[2]/(m[1]+m[2])))/m[1];ec=(1-mp.sqrt(1-c*c))/(1+mp.sqrt(1-c*c))
+    for mult in ['.8','1','1.0001','1.05']:
+        e=ec*mp.mpf(mult);x=inelastic(m,e,1000);_,n,t,T,r,rmeas,err=x
+        if T is not None and mult=='.8':assert abs(r-rmeas)<mp.mpf('1e-40') and abs(t/T-1)<mp.mpf('1e-40')
+        if mult=='1':assert T is not None and abs(t/T-1)<mp.mpf('.005')
+        print('inelastic',list(map(float,m)),mult,float(ec),n,float(t),float(T) if T is not None else None,float(r) if r is not None else None,float(rmeas),float(err))
+for n in [20,100,1000]:
+    ec=7-4*mp.sqrt(3);x=inelastic([1,1,1],ec,n);print('critical refinement',n,float(1-x[2]/x[3]))
+x=inelastic([1,1,1],(7-4*mp.sqrt(3))*mp.mpf('.8'),1000,u2=mp.mpf('.01'));assert x[1]<1000 and x[3] is None;print('noncollapsing seed',x[1])
+for p in [.5,1,2]:
+    m=np.arange(1,4,dtype=float)**p;n=[];err=0
+    for j in range(100):
+        v=np.sort(rng.normal(size=3))[::-1];g=rng.uniform(.1,3,2);k,w,e=elastic(m,v,g);n.append(k);err=max(err,e)
+    theta=np.arccos(-normals(m)[0]@normals(m)[1]);assert set(n)<=set([int(np.floor(np.pi/theta)),int(np.ceil(np.pi/theta))]);print('power',p,np.pi/theta,np.unique(n,return_counts=True),err)
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped hard-point impulse recurrences, time-to-collapse formula, and local certificate; no CI or independent audit. Manager handoff M39/PCT39: collision dynamics can create geometric physical timing without arithmetic input, and switches to algebraic remaining time precisely at a material-dependent loss threshold. Elastic fixed collision words are isometries, with all integer dihedral counts attainable including composites; golden mass ratio conditional only. No universal scale/threshold, independently derived action ratio, or prime spectrum. RETIRED / SUPERSEDED as sufficient arithmetic selector; do not repeat hard-point mass or restitution sweeps. P1/G1 OPEN. RESUME HERE: manager to select a genuinely distinct architecture, e.g. finite compliant recoil coupled to a propagating wave with an independently measurable adiabatic action, only if not duplicating existing mediator or rotor lanes; otherwise audit this formula including equality case. No user notification warranted. Preserve prior records and schedules.
