@@ -3347,3 +3347,94 @@ for N in [64,256,1024]:
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-band divisor multiplicity, explicit stiffness-disorder tolerance and exact spectral moment, local certificate executed. No user notification: mixed-difference spectrum is known physics; the scoped arithmetic readout is not yet a new fundamental law or decisive falsification of broad RH physics. P1 OPEN. The prime discriminator genuinely arises from a local separable operator, but has a conventional product geometry explanation and lacks physical logarithmic energy. RESUME HERE: independently investigate whether a symmetry forbids ordinary gradient stiffness in a physically justified interacting local system (subsystem symmetry of plaquette rotor is a candidate, boundaries explicitly break it), and whether the arithmetic spectral multiplicities have a measurable nonlinear transfer consequence once mode occupations are not fixed. If no new protected physical observable survives, retire the product-array mechanism as a universal arithmetic selector, retaining its rigorous band-counting control. No old gates, prior evidence, other lane files, protected workflows or schedules changed. Independent audit requested, especially finite-band tolerance and actual detector measure.
+
+
+## P-G31 — 2026-12-03 — subsystem symmetry protects a mixed gradient, not prime-specific nonlinear transfer
+
+Preflight: root AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, continuity 61459cfddab270c187cf628ed60b84749d290a0c, manager BOARD 547561101f5d4c1a2ae3a5eb474734bf2227bab6 (M31 explicitly assigns subsystem symmetry and nonlinear transfer), AUDIT e667c91f8fe2b18d6c6852f2bba5851ee9bd3c5f, ARITHMETIC_SPECTRUM d5ecba10b6e5a11a4f92e1a6ffd0b6c4ac80eb88, CONE_ENERGY 66f5f61a6a3dc2d3a34961b14a268c496b4681aa, P-G30 lane blob b16a4a2345b0fa1c62a6f8a5efb4f87c91cb0051. Previous P-G30 band-counting and disorder tolerance preserved. Checked board and peer tails for overlapping assignments, not exhaustive old archive or full 23 Nov transcripts. Established context: Paramekanti, Balents, Fisher, Phys Rev B 66 054526 (2002), https://doi.org/10.1103/PhysRevB.66.054526 ; plaquette rotor and subsystem symmetry are known physics. Here the concrete discriminator is a nonlinear energy-transfer derivative, not a literature-priority claim. Model chosen by investigator, no fitting or assumption of RH.
+
+### Exact conservation, symmetry and its limits
+
+Use real displacements q and p=M qdot. In physical units H=sum p²/(2M)+K sum r²/2+B sum w r^4/4, r=D_x D_y q, B>=0, w positive. Additional controls include a sixth-power potential, ordinary gradient springs and varying quartic coefficients. K has stiffness units, B has stiffness/displacement² units for quartic. Set displacement unit d0, time sqrt(M/K), energy K d0², dimensionless beta=B d0²/K. Sixth power instead uses coefficient with units K/displacement^4. Finite local Hamiltonian, exact energy conservation. No primes or zeta encoded. Not a relativistic continuum.
+
+On periodic N by N lattice, r is unchanged by static shifts q_ij -> q_ij+c_i+d_j. The force -A^T V'(Aq), A=D_x D_y, has zero sum separately in every row and column. Therefore row and column momenta are independently conserved up to the one duplicated total momentum constraint, i.e. 2N-1 independent charges. The same number of harmonic zero modes lie in ker A (Fourier modes with either component zero); these are free coordinates, not stable oscillators to count in a positive-frequency trace. The compact rotor analogue uses periodic mixed phase potential with conserved row/column angular momenta; the polynomial here is a noncompact model and no phase-slip result follows. Ordinary gradient springs break subsystem symmetry but preserve global shift. In a translation-invariant periodic bulk, a real finite-range positive semidefinite harmonic stiffness symbol J(kx,ky) with this symmetry vanishes identically on both axes. Since nonnegative, its normal first derivatives also vanish there. In Laurent polynomial variables this means double roots at z_x=1 and z_y=1 for all other wavevectors; their coprime factors divide the polynomial. Thus J=ell_x ell_y F(kx,ky), ell=2-2cos k, with F a real Laurent symbol nonnegative away from axes (extends by continuity). If F(0,0)>0, the low-wavevector product dispersion is protected in this bulk class; no ordinary gradient term can be generated in an exactly invariant effective harmonic energy. But symmetry alone cannot fix F or enforce exact separability: local positive terms sum |D_x r|²+|D_y r|² give F=1+kappa(ell_x+ell_y), kappa>=0; the pure strain-gradient version has F(0,0)=0 and different infrared scaling. No claim of generic renormalization flow. Fixed Dirichlet exterior of P-G30 removes all nontrivial row/column shifts since c_i+d_j must vanish on every exterior row and column; boundary reactions can change interior row/column momentum. Hence no exact finite-box subsystem Ward identity protects prime band multiplicities against arbitrary boundary/material couplings. Interior potential still has mixed-gradient form. Finite periodic and fixed-end arrays below are separate tests, not interchangeable boundary conditions.
+
+### Nonlinear transfer: exact leading response for all swapped modes, no prime preference
+
+For fixed exterior N=L-1 use the normalized sine modes u_m(i)=sqrt(2/L)sin(pi*m*i/L), i=1..L-1. Let a=u_1 tensor u_n, b=u_n tensor u_1, 4<=n<=L-2. Frequencies equal by square exchange symmetry even with conventional isotropic gradient coefficient epsilon>=0: Omega²=lambda_1 lambda_n+epsilon(lambda_1+lambda_n), lambda_m=4sin²(pi*m/(2L)), omega0²=lambda_1 lambda_n (dimensionless). Put f_a=Aa, f_b=Ab. Edge vectors D u_m are sqrt(lambda_m) times normalized cosines sqrt(2/L)cos(pi*m*(i+1/2)/L), possibly an overall sign depending on D convention; all products below unaffected. Discrete cosine orthogonality gives sum f_a³ f_b=sum f_a f_b³=0 (the factor involving mode 1 cubed and mode n vanishes for n>=4), and sum f_a² f_b²=omega0^4/L² (the exceptional alias n+1=L is excluded). These are exact finite-grid identities.
+
+Take uniform quartic w=1 and two prepared modes of equal harmonic amplitude C=L/Omega in dimensionless displacement, phases 0 and theta; all other modes initially empty. Harmonic energy E_b=(p_b²+Omega² q_b²)/2, not total Hamiltonian energy of a nonlinear eigenmode. Exact equation dE_b/dt=-beta*p_b*sum f_b(Aq)^3. Smooth finite-dimensional ODE dependence on beta for the fixed finite period T=2pi/Omega implies that the first beta derivative of integrated transfer at beta=0 is the time integral along the unperturbed orbit q_a=C cos(Omega*t), q_b=C cos(Omega*t+theta). Only the mixed square term survives time averaging; <p_b q_b q_a²>=-Omega C^4 sin(2theta)/8. Thus
+
+lim_(beta->0+) [E_b(T)-E_b(0)]/(beta L²) = (3pi/4)*(omega0/Omega)^4*sin(2theta).
+
+Similarly E_a derivative is opposite, because total first-order energy exchange over a free period is zero. Energy in other initially empty harmonic modes is O(beta²) for fixed N and T, not necessarily uniformly in N or over long times. Total H is conserved exactly. Relative to initial harmonic E_b=L²/2, the fractional one-cycle transfer slope is (3pi/2)*(omega0/Omega)^4 sin(2theta). In the ideal plaquette array epsilon=0 this normalized response is independent of n, including prime AND composite n, exact at any finite L satisfying the above conditions. Reversing phase reverses transfer to leading order. This also holds with ordinary gradient coupling in the stated normalized form, even though product-band arithmetic is then lost (P-G30). No uncontrolled replacement of the full ODE by a two-mode truncation: the exact first derivative is computed on the beta=0 orbit and full ODE is integrated below. This falsifies a universal prime-specific leading transfer coefficient for these naturally exchange-degenerate pairs, not every possible nonlinear arithmetic observable. Requires externally prepared seed in both modes; no spontaneous selection or long-time mixing claim. General positive quartic spatial profile or sixth-power interactions change the derivative, computable by direct orbit quadrature, no universal value. The arithmetic degeneracy label is not a dynamical conserved charge. No physical log-energy, zeta zeros or RH implication.
+
+### Local execution
+
+OPENBLAS_NUM_THREADS=1 python /tmp/pg31.py, final exit 0, NumPy/SciPy, 24 native full-grid integrations N=15,23, n=4..9, beta=.001,.0005; 24 matched phase/control integrations (gradient, positive random quartic stiffness, power-law quartic stiffness, uniform sixth-power), 2 tolerance repeats, 4 periodic nonlinear conservation runs (54 total successful final-script integrations). No lab/CI run. Initial sixth-power beta=.0005 failed the first-order error target (n=5, theta=-pi/4, slope -17.077930 versus -17.671459); reducing to .0001 still failed near theta=0 (slope -.103496 vs zero). Reduced only sixth-power control to .00001 to test its derivative rather than finite-amplitude transfer. Report failures, not fitted constants or equal-nonlinearity comparison; couplings are experimental probes, not fundamental inputs.
+
+Native exact slope 2.35619449019234. At beta=.0005, N=15 n=5 (prime) 2.35369128181, n=6 (composite) 2.35388599909; N=23 n=5 2.35341312853, n=6 2.35371738736. Max absolute slope discrepancy across 24 native runs .0079794111; max other-mode terminal harmonic energy/L² 2.3471413e-5; max normalized energy range all 48 primary fixed-end runs 1.2371253e-9. Tolerance refinement changed slope by 1.014744e-10. For theta=-pi/4,0,+pi/4, N=15 n=5 at beta=.0005: gradient eta=epsilon/h²=.2 slopes (-1.612207,-.001659,1.609615), prediction (+/-1.611127); random quartic (-2.351100,-.004731,2.344786), prediction (+/-2.350266); power-law (-2.096912,-.006795,2.086015), prediction (+/-2.093101). Sixth power beta=.00001 (-17.658145,-.011183,17.646560), prediction (+/-17.671459). Corresponding n=6 positive slopes: 1.616065,2.441926,2.083016,17.643813. Zero-phase finite-amplitude corrections not zero, as expected. Random profile fixed per size/index and not a disorder ensemble inference. Periodic N=7,11 with positive random quartic coefficients: max row/column momentum errors 1.55e-15,2.66e-15; gradient epsilon=.1 controls 1.164759,3.079238. Max periodic absolute energy change 1.164e-10. Periodic row charges measured with nonzero randomly chosen initial momenta and no artificial projection. All final assertions passed.
+
+Physical prediction: equal-mass square array with calibrated plaquette stiffness and quartic coefficient, excite exchange-related standing waves with equal harmonic energy and controlled phase, measure their spatial projections and modal velocities after one independently calibrated linear cycle. Vary strain scale d0 and extrapolate beta=B d0²/K toward zero; compare prime and composite indices with same normalization and phase, and add independently calibrated conventional gradient springs. Native universal slope is geometric, not prime-selective. Check total energy, weak damping relative to period, detector calibration and population in other modes; apparatus and nonlinear coefficient not measured. Full fixed-end symmetry is absent and finite-range local lattice is not strict Lorentz-causal spacetime.
+
+Executable reproduction (final successful script):
+~~~python
+import numpy as np
+from scipy import sparse
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(20261203)
+def operators(N):
+ L=N+1;D=sparse.diags([np.ones(N),-np.ones(N)],[0,-1],shape=(L,N),format='csr');B=D.T@D;I=sparse.eye(N,format='csr');A=sparse.kron(D,D,format='csr');G=sparse.kron(B,I)+sparse.kron(I,B);K=A.T@A
+ return L,A,K.tocsr(),G.tocsr()
+def run(N,n,beta,theta,kind='quartic',eta=0,rtol=2e-10):
+ L,A,K,G=operators(N);h=np.pi/L;x=np.arange(1,L);mode=lambda m:np.sqrt(2/L)*np.sin(h*m*x);a=np.kron(mode(1),mode(n));b=np.kron(mode(n),mode(1));fa=A@a;fb=A@b;lam=lambda m:4*np.sin(h*m/2)**2;w0=np.sqrt(lam(1)*lam(n));eps=eta*h*h;K=K+eps*G;omega=np.sqrt(w0*w0+eps*(lam(1)+lam(n)));assert np.linalg.norm(K@a-omega**2*a)<1e-12
+ weights=np.ones(L*L);power=4
+ if kind=='random':weights=np.random.default_rng(20261203+N+n).uniform(.5,1.5,L*L)
+ if kind=='sixth':power=6
+ if kind=='powerlaw':weights=.5+np.linspace(0,1,L*L)**2
+ def force(u):
+  r=(L/omega)*(A@u);return -(K@u)/omega**2-beta/(L*omega)*(A.T@(weights*r**(power-1)))
+ def fun(t,z):return np.r_[z[N*N:],force(z[:N*N])]
+ u0=a+b*np.cos(theta);v0=-b*np.sin(theta);z0=np.r_[u0,v0];t=np.linspace(0,2*np.pi,257)
+ so=solve_ivp(fun,(0,2*np.pi),z0,t_eval=t,rtol=rtol,atol=rtol*.01,method='DOP853');assert so.success
+ u,v=so.y[:N*N],so.y[N*N:];r=(L/omega)*(A@u);H=(np.sum(v*v,axis=0)+np.sum(u*(K@u),axis=0)/omega**2)/2+beta*np.sum(weights[:,None]*r**power,axis=0)/(power*L*L)
+ tq=np.arange(128)*2*np.pi/128;ra=(L/omega)*(fa[:,None]*np.cos(tq)+fb[:,None]*np.cos(tq+theta));vp=-np.sin(tq+theta);pred=-2*np.pi*np.mean(vp*(fb@(weights[:,None]*ra**(power-1))))/(L*omega)
+ Eb=((b@u)**2+(b@v)**2)/2;Ea=((a@u)**2+(a@v)**2)/2;change=(Eb[-1]-Eb[0])/beta
+ if kind=='quartic':
+  exact=3*np.pi/4*(w0/omega)**4*np.sin(2*theta);assert abs(pred-exact)<2e-12,(N,n,pred,exact)
+  assert abs(np.dot(fa**2,fb**2)-w0**4/L**2)<1e-14
+ drift=np.ptp(H);assert drift<2e-7,(N,n,drift)
+ assert abs(change-pred)<.03*max(1,abs(pred)),(N,n,kind,beta,change,pred)
+ other=max(0,float((np.sum(v[:,-1]**2)+u[:,-1]@(K@u[:,-1])/omega**2)/2-Ea[-1]-Eb[-1]))
+ return change,pred,drift,other
+def periodic(N,eps=0):
+ def A(u):return np.roll(np.roll(u,-1,0),-1,1)-np.roll(u,-1,0)-np.roll(u,-1,1)+u
+ def AT(r):return np.roll(np.roll(r,1,0),1,1)-np.roll(r,1,0)-np.roll(r,1,1)+r
+ def grad(u):return 4*u-np.roll(u,1,0)-np.roll(u,-1,0)-np.roll(u,1,1)-np.roll(u,-1,1)
+ u=rng.normal(size=(N,N))*.2;v=rng.normal(size=(N,N))*.2;w=rng.uniform(.5,1.5,(N,N));c=rng.normal(size=N);d=rng.normal(size=N)
+ assert np.max(abs(A(u+c[:,None]+d[None,:])-A(u)))<3e-15
+ def f(t,z):
+  q=z[:N*N].reshape(N,N);p=z[N*N:];r=A(q);return np.r_[p,(-AT(r+.1*w*r**3)-eps*grad(q)).ravel()]
+ so=solve_ivp(f,(0,5),np.r_[u.ravel(),v.ravel()],rtol=1e-10,atol=1e-12,method='DOP853');assert so.success
+ q=so.y[:N*N,-1].reshape(N,N);p=so.y[N*N:,-1].reshape(N,N);err=max(np.max(abs(p.sum(0)-v.sum(0))),np.max(abs(p.sum(1)-v.sum(1))));H=lambda q,p:(np.sum(p*p)+np.sum(A(q)**2)+eps*np.sum(q*grad(q)))/2+.025*np.sum(w*A(q)**4)
+ drift=abs(H(q,p)-H(u,v));assert drift<1e-7
+ if eps==0:assert err<1e-12
+ else:assert err>1e-3
+ return err,drift
+if __name__=='__main__':
+ maxerr=maxdrift=maxother=0;count=0
+ for N in [15,23]:
+  for n in [4,5,6,7,8,9]:
+   for beta in [.001,.0005]:
+    change,pred,drift,other=run(N,n,beta,np.pi/4);count+=1;maxerr=max(maxerr,abs(change-pred));maxdrift=max(maxdrift,drift);maxother=max(maxother,other);print('native',N,n,beta,change,pred,drift,other,flush=True)
+ for kind in ['quartic','random','sixth','powerlaw']:
+  for n in [5,6]:
+   for theta in [-np.pi/4,0,np.pi/4]:
+    result=run(15,n,.00001 if kind=='sixth' else .0005,theta,kind,eta=.2 if kind=='quartic' else 0);count+=1;maxdrift=max(maxdrift,result[2]);print('control',kind,n,theta,*result,flush=True)
+ for N in [7,11]:
+  for eps in [0,.1]:print('periodic',N,eps,*periodic(N,eps),flush=True)
+ a=run(15,5,.0005,np.pi/4,rtol=2e-12);b=run(15,5,.0005,np.pi/4);assert abs(a[0]-b[0])<1e-5;count+=2
+ print('summary',count,'max_native_slope_err',maxerr,'max_energy_range',maxdrift,'max_native_other',maxother,'refine',abs(a[0]-b[0]),flush=True)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact periodic charges, harmonic bulk factorization and first-order finite-box modal transfer, local certificate executed. RETIRED / SUPERSEDED for claim that exchange-pair transfer universally prefers primes; retain P-G30 linear divisor-counting as scoped receiver. More general composite-band internal transfer could have different kinematic connectivity, not tested; cannot infer long-time dynamics or spontaneous prime selection. No fundamental discovery notification. P1 OPEN. Independent audit requested. RESUME HERE: do not repeat swap transfer scans. If a physically independently justified observable distinguishes additional factor-pair channels within composite bands, derive a quantitative finite-size detuning and local vertex scaling before simulations; otherwise retire array as fundamental arithmetic candidate and pivot to independently generated multiplicative propagation with additive conserved energy, coordinating manager's separate dilation lane. No old gate, workflow, prior evidence or schedule changes.
