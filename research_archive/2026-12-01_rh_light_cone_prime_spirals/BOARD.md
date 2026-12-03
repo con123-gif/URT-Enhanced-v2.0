@@ -3889,3 +3889,106 @@ Retain M36 obligations for unchanged lanes, no duplicate queues, no direct invoc
 - Independent Audit: outstanding M35-36 scope checks, then M37 Komar/charge normalization, finite boundary and phase visibility, NOT infer stability from sampled max.
 Status M37 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped stationary equations and local numerical results, independent audit pending. No broad RH falsification or fundamental discovery. Retire stationary mini-boson-star scale selection as sufficient arithmetic generator, not gravity or all dimensionless spectra. P1/G1 OPEN.
 RESUME HERE: no further stationary central-amplitude sweeps. Manager next investigate a genuinely discriminating temporal observable in independently calibrated exterior scattering of massive test waves on the self-consistent soliton background, compare Coulomb long-range accumulation, short-range and power-law controls, distinguish probe spectrum from full gravitating normal modes. If no arithmetic-specific invariant beyond known scattering, retire that channel rather than tuning a spectrum. No changes to old research, gates, protected workflows or schedules. No notification warranted.
+
+
+## P-M38 — 2026-12-03 — self-consistent stellar geometry, independently calibrated probe threshold and open phase
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, research state ea4e4f49, research log 2d220dbe, protocol ca67d897; M37 BOARD 9ad1e10a, all 14 specialist main files plus OBLIGATIONS fetched; topic checks for Coulomb, hydrogenic, boson-star, tortoise and Rydberg mechanisms. Prior M37 stationary EKG background and M36 self-gravitating wave evolution are preserved. M38 concerns a separate minimally coupled, weak-amplitude test field on that geometry, not the nonlinear perturbation spectrum of the gravitating source. Literature orientation: Bah et al., Gravitational atoms from topological stars, Phys Rev D 113, 084058 (28 Apr 2026), https://doi.org/10.1103/d1sr-qklw; Baumann et al., The spectra of gravitational atoms, JCAP 12 (2019) 006, https://doi.org/10.1088/1475-7516/2019/12/006. Search abstracts/excerpts, not a full priority survey. Hydrogenic accumulation and Coulomb scattering are established physics. Older auxiliary archives and all Nov 23–Dec 1 conversations not exhaustively recovered. No zeta or primes as inputs.
+
+### Derivation and cross-observable prediction
+Use M37 free complex-scalar EKG stationary source, units source constituent inverse Compton wavelength/time, dimensionless ADM mass M=G M_phys mu_source (natural units). Introduce a *different*, negligible-amplitude minimally coupled test scalar of dimensionless mass b=mu_probe/mu_source>0. It couples only to the metric; no backreaction, no charged mixing. Static metric ds²=-alpha² dt²+B^-1 dr²+r²dOmega², B=1-2m/r, A=alpha sqrt(B). Define physical radial optical coordinate x via dx/dr=1/A with x(0)=0. Decompose probe into u(x)Y_lm exp(-i omega t)/r. Substitution in KG gives H_l u=omega²u, H_l=-d²/dx²+V_l, V_l=alpha²[b²+l(l+1)/r²]+A A'/r, prime denotes r derivative. Einstein equations give A A'/r=alpha²(2m/r³+P_r-rho). Regular origin selects u~r^(l+1); at infinity bound modes square integrable or scattering states with incoming/outgoing flux. For a smooth regular horizonless source with alpha,B>0, the quadratic energy is positive in the original field variables (even if V has negative parts), radial Wronskian conserved; no absorption in this ideal static, lossless probe model. No claim of stability of the source branch or measurable source-field normal modes.
+
+For asymptotically flat localized source with exponentially decaying matter tail, alpha²=1-2M/r+o(r^-2), x=r+2M log r+O(1), V_l=b²-2Mb²/x+O(log x/x²) at fixed l. Hence the same independently measured M fixes two genuinely different asymptotic observables:
+1. Let delta=b²-omega²>0. Number of radial bound eigenvalues below b²-delta at fixed l obeys N_l(delta)~Mb²/sqrt(delta), equivalently lim_(n->infinity) n sqrt(b²-omega_n²)=Mb². This counts radial states only, not magnetic or all angular degeneracies. Proof: for any eta>0, sufficiently far out the shifted potential lies between -(2Mb²+eta)/x and -(2Mb²-eta)/x. Dirichlet/Neumann bracketing at that fixed x adds at most a bounded interior count as delta decreases to zero. The tail Coulomb counting constant is a/2 for potential -a/x, by the ordinary radial Coulomb spectrum -a²/(4n²) on the half-line. Changing the boundary at fixed positive x changes count by O(1) relative to the full regular half-line (finite inner interval and one-dimensional interlacing). Squeeze eta->0. No weak-field approximation required in the core; this is an asymptotic tail statement, not a formula for low modes.
+2. For k=sqrt(omega²-b²)>0 fixed, the real regular scattering solution has Prüfer angle defined by u=R sin(theta), u_x=kR cos(theta), theta(0)=0 for l=0, theta'=k+(b²-V_l)sin²(theta)/k. In the exterior theta=kx+(Mb²/k)log x+constant+o(1). Indeed theta'=k+O(1/x); the oscillating cos(2theta)/x integral converges by integration by parts (theta''=O(1/x) for smooth asymptotic metric), while the nonoscillating half of 2Mb²/x integrates to Mb² log x/k and residual O(log x/x²) is integrable. This is a one-way regular-solution phase; reflected phase contains twice the propagation phase with sign depending on incoming convention. Reference travel length is x, not r. No finite-range Wigner delay without subtracting Coulomb phase, and no zeta-like scattering poles follow. The observable cross-check is k times the coefficient of log x in theta-kx equals lim n sqrt(delta_n), both equal independently calibrated Mb². Dimensionful version with x_phys and k_phys: the common coefficient has units inverse length and is GM_phys mu_probe,SI²/c² with mu_probe,SI=m_probe c/hbar, i.e. G M_phys m_probe²/hbar². No free fit to relate bound and open observables. In natural units b=1 chosen for computation only (probe species could differ).
+3. Flat radial controls V=b²-a x^-p with smoothed core, 0<p<2, yield N(delta)~a^(1/p) delta^(1/2-1/p) I_p/pi, I_p=integral_0^1 sqrt(y^-p-1)dy, by 1D bracketing/Riemann sums over the classically allowed scaled interval x/(a/delta)^(1/p). Near y=0 truncate at epsilon, bound missing tail by dyadic intervals with contribution O(epsilon^(1-p/2)) to leading coefficient and O(log(1/delta)) boundary terms; finite core count bounded. Thus delta_n scales as n^(-2p/(2-p)); p=1 gives I_1=pi/2. Short-range screened attraction with finite integral x |V-b²| dx has finite radial bound count (Birman-Schwinger trace bound via Dirichlet zero-energy Green min(x,y)). Its open Prüfer phase approaches constant after subtracting kx. Logarithmic open phase and infinite bound accumulation here are ordinary Coulomb-tail consequences, not independently generated log n eigenfrequencies or RH critical-line dynamics.
+
+### Executed local certificate and controls
+Python SciPy solve_bvp and tridiagonal eigensolver, plus actual open regular wave phase ODE. Three independently generated free EKG backgrounds f0=.08,.19,.32, continued from .01 to .32 (10 central amplitudes per full run). Initial attempt starting at .04 with tolerance 1e-8 failed max mesh nodes; successful continuation from .01 at 2e-7. Exterior joined to Schwarzschild at finite boundary x_BVP=26 (scaled radial coordinate, not optical x); metric at tiny inner cutoff approximated constant. Not a rigorous infinite-domain solution, source branch stability not tested. Test mass b=1, l=0, optical outer boundary corresponding to areal radius 2800, grid steps near .08,.04. Six native spectra, nine seeded compact additive potential controls (not perturbed Einstein solutions), nine generic soft-core power controls with p=.75,1,1.25 matched tail strength at r=20, three screened controls and three pure Coulomb references (30 finite-box spectra), plus six domain-check eigensolves at 2800,4200. 18 lowest states per solve. Max relative spectral refinement discrepancy 1.183788e-4, outer-domain discrepancy 2.252392e-7, Coulomb-reference ratio error 6.607966e-5. Final n=18 normalized n sqrt(delta)/M = .99611064,1.02555532,1.04713398 for M=.55200335,.63298985,.58984663. Compact random controls n=18 range .99481752 to 1.04823656. Low-mode ratios strongly core dependent (native n=1 .66968566,.82192338,1.02776291). Last-six finite-window log-log slopes across the three mass controls: p=.75 [-1.1967563,-1.1953978], p=1 [-1.9570285,-1.9522140], p=1.25 [-3.1350537,-3.1190575]; asymptotic targets -1.2,-2,-10/3, not fitted exponents used in derivation. All screened controls have three negative shifted eigenvalues among first 18, finite box only. Eigh selections show finite-box levels; negative and converged ones approximate actual bound states, not interval-certified enclosures.
+
+Open phase: nine native and nine screened control integrations k=.3,.6,1, independently measured M from each background, solve_ivp relative tol 2e-9, max step .2 to optical x=2000, fit only a *diagnostic* slope against log x in [1000,2000], compare with independently predicted M/k or zero; no parameter adjusted to fit. Max native normalized slope discrepancy .006984723, screened normalized residual 1.853053e-12. E.g. M=.63298985,k=.3 gives observed 2.11901992 vs predicted 2.10996618; screened 3.735e-12. No amplitude-normalized detector, excitation weights, full scattering matrix, nonlinear probe backreaction, laboratory validation or independent numerical replay. Phase integration has no separate tolerance refinement; residual includes finite-window tail and interpolation. Grid/seed/control values independently investigator selected, not inferred from arithmetic. Core interpolation and approximate outer boundary are further model errors; do not identify finite-size errors with total accuracy.
+
+Reproduction (two completed local scripts combined; first loop plus domain and phase loop):
+~~~python
+import os
+os.environ['OPENBLAS_NUM_THREADS']='1'
+import numpy as np
+from scipy.integrate import solve_bvp,cumulative_trapezoid,solve_ivp
+from scipy.linalg import eigh_tridiagonal
+def star(f0,prev=None):
+ L=26.;x=np.linspace(1e-5,L,600)
+ def rhs(x,y,p):
+  F,D,M,A=y;z=2*f0*(p[0]-A);Z=np.exp(z);B=1-2*f0*M/x
+  rho=(Z+1)*F**2+f0*B*D**2;P=(Z-1)*F**2+f0*B*D**2
+  Md=x*x*rho;Ad=(M+x**3*P)/(x*x*B);Bd=2*f0*(M/x**2-Md/x)
+  return np.array([D,-(2/x+f0*Ad+Bd/(2*B))*D-np.expm1(z)*F/(f0*B),Md,Ad])
+ def bc(a,b,p):return [a[0]-1,a[1],a[2],b[0],b[3]-np.log1p(-2*f0*b[2]/L)/(2*f0)]
+ if prev is None:
+  F=np.exp(-x*x/2);D=-x*F;M=cumulative_trapezoid(2*x*x*F**2,x,initial=0);A=-M[-1]/L+cumulative_trapezoid((M/x**2)[::-1],x[::-1],initial=0)[::-1];y=np.array([F,D,M,A]);p=[-.7]
+ else:y=prev.sol(x);p=prev.p
+ s=solve_bvp(rhs,bc,x,y,p,tol=2e-7,max_nodes=20000);assert s.success,s.message
+ return s
+def metric(f,s,R):
+ rm=s.x[-1]/np.sqrt(f);M=np.sqrt(f)*s.y[2,-1]
+ r=np.r_[0,np.linspace(1e-5,rm,12000),np.linspace(rm,R,40000)[1:]]
+ ri=r[1:12001];F,D,mm,a=s.sol(np.maximum(ri*np.sqrt(f),1e-5));m=np.sqrt(f)*mm;al=np.exp(f*a);B=1-2*m/ri;z=np.exp(2*f*(s.p[0]-a));rho=f*f*((z+1)*F*F+f*B*D*D);P=f*f*((z-1)*F*F+f*B*D*D)
+ v=al*al*(1+2*m/ri**3+P-rho);A=al*np.sqrt(B);v[:4]=v[4];A[:4]=A[4]
+ re=r[12001:];be=1-2*M/re
+ v=np.r_[v[0],v,be*(1+2*M/re**3)];A=np.r_[A[0],A,be]
+ x=cumulative_trapezoid(1/A,r,initial=0)
+ return M,rm,x,r,v
+def eig(x,r,v,dx,n=18):
+ N=int(x[-1]/dx);h=x[-1]/N;xx=h*np.arange(1,N);vv=np.interp(xx,x,v)
+ d=2/h**2+vv-1;e=np.full(len(d)-1,-1/h**2)
+ return eigh_tridiagonal(d,e,select='i',select_range=(0,n-1),eigvals_only=True,lapack_driver='stebz')
+s=None;stars={}
+for f in [.01,.04,.08,.12,.16,.19,.22,.26,.30,.32]:
+ s=star(f,s)
+ if f in [.08,.19,.32]:stars[f]=s
+rng=np.random.default_rng(38)
+for f,s in stars.items():
+ M,rm,x,r,v=metric(f,s,2800);n=np.arange(1,19);E=eig(x,r,v,.08);Er=eig(x,r,v,.04)
+ rat=n*np.sqrt(-Er)/M;err=max(abs(E-Er)/abs(Er));print('star',f,M,rm,'rat',rat[[0,4,9,14,17]],'referr',err,flush=True);assert max(abs(rat[-5:]-1))<.13 and err<.004
+ for k in range(3):
+  coef=rng.normal(0,.01,4);p=sum(c*np.cos((j+1)*r/3) for j,c in enumerate(coef))*np.exp(-(r/10)**2);ee=eig(x,r,v+p,.08);rr=n*np.sqrt(-ee)/M
+  print('random',f,k,rr[[0,9,17]],flush=True);assert max(abs(rr[-5:]-1))<.15
+ a=2.;r0=20.;base=2*M/np.sqrt(r0*r0+a*a)
+ for p in [.75,1,1.25]:
+  vc=1-base*((r0*r0+a*a)/(r*r+a*a))**(p/2);ee=eig(r,r,vc,.08)
+  valid=ee<0;nn=n[valid];slope=np.polyfit(np.log(nn[-6:]),np.log(-ee[valid][-6:]),1)[0];print('power',f,p,'bound sampled',valid.sum(),'slope',slope,flush=True)
+ vc=1-2*M*np.exp(-r/20)/np.sqrt(r*r+a*a);ee=eig(r,r,vc,.08);print('screened',f,'negative',sum(ee<0),flush=True);assert sum(ee<0)<18
+ rc=r.copy();vc=1-2*M/np.maximum(rc,1e-5);ee=eig(rc,rc,vc,.04);rr=n*np.sqrt(-ee)/M;print('coulomb',f,max(abs(rr-1)),flush=True);assert max(abs(rr-1))<.003
+for f,s in stars.items():
+ M,rm,x,r,v=metric(f,s,4200);e=eig(x,r,v,.08);m,_,xx,rr,vv=metric(f,s,2800);e0=eig(xx,rr,vv,.08);err=max(abs(e-e0)/abs(e));print('outer',f,err,flush=True);assert err<.0002
+ for k in [.3,.6,1.]:
+  for name,coord,pot in [('native',x,v),('screened',r,1-2*M*np.exp(-r/20)/np.sqrt(r*r+4))]:
+   def rhs(t,z):return [k+(1-np.interp(t,coord,pot))/k*np.sin(z[0])**2]
+   ts=np.linspace(1000,2000,1001);z=solve_ivp(rhs,(0,2000),[0.],t_eval=ts,rtol=2e-9,atol=2e-10,max_step=.2);assert z.success
+   sl=np.polyfit(np.log(ts),z.y[0]-k*ts,1)[0];target=M/k if name=='native' else 0;er=abs(sl-target)/(M/k);print('phase',f,k,name,sl,target,er,flush=True);assert er<.04
+~~~
+
+Physical discriminator: measure source mass and probe rest mass independently, calibrate optical radial path from null propagation or metric, and compare fixed-l bound-frequency accumulation to open-phase excess between distant receivers at the same k, using phase-unwrapping and independent wavelength calibration. For ordinary Coulomb tail both infer identical coefficient, whereas screening removes the log phase and finite bound spectrum terminates. A physical laboratory analogue needs independent verification of the scalar mass gap, metric/dispersion and flux; no actual gravitational-wave measurement here. This is established long-range wave physics, not independent arithmetic discovery; CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for analytic scoped statements and locally executed checks, independent audit pending. Retire frozen spherical gravitational Coulomb tail as sufficient source of arithmetic log-spectrum/critical line; do not infer all gravitational mechanisms excluded.
+
+### Manager audit and allocation
+All 14 specialist main files plus integration ledger fetched; new main records relative to M37 include PG37 27dcf22e, PCT37 8fdf1fc0, C44 53f09153, I37 OBLIGATIONS ddeea0ea and MANUSCRIPT abd6b154. Main-file retrieval not exhaustive auxiliary audit; no independent peer numerical replay.
+- PG37: Alexander determinant torus-knot formula checked by cancellation at -1; both odd gives 1, p even gives q, q even gives p. Infinite prime T(3,6j+1) of different genus has determinant one, hence the equal-weight determinant partition diverges for all s; determinant does not preserve irreducibility. Thin-guide constant trial expectation -integral kappa²/(4L) in units hbar²/2m, Fary-Milnor gives normalized epsilon<-1 vs circle -.25. Accept scoped exact obstruction/variational result; no claim that actual flux-tube energy or knot spectra universally encode arithmetic.
+- PCT37: projection torque sums to zero pointwise, energy loss eta average (u dot u_t)². Two-mode cross torque from <B1² B2²>=1 is -2g dot(q1,q2) cross(q1,q2); reflection and odd force preserve pure even sector. Correct, no general stability or convergence. C44 extends this distinction, not duplicate equilibrium.
+- C44: re-derived determinant of rotating two-mode block, lambda^4+c lambda³+(a+b+4Omega²)lambda²+cb lambda+ab. For b>0 and a>=b, Routh determinants c(a+4Omega²)>0 and 4c² b Omega²>0; b<0 gives negative coefficient, excludes all roots in closed left half-plane. At b=0 zeros at least double (a+b+4Omega² nonzero in stated parameters). Exact xcrit and Jcrit correct for positive rotating branch. Accept odd-block linear scope, not global stability. For g=0 damping destabilization is compatible with exact invariant parity at zero seed. Higher-mode numerical claims peer-reported; no replay.
+- I37: telescoping path probabilities and stationary spatial entropy log da correct; fixed endpoint dimension D uniform bridge. Temporal offdiagonal bound follows by projection and spectral theorem after subtract diagonal expectation; entropy H2(p)+p log(D-1) bound gives rate O(t |log t|) tending to zero. Accept ideal projective record scope, not microscopic irreversibility or physical entropy production. C43 prior audit of finite-domain witness accepted only under reserve conditions; no fresh numerical replay. Manuscript latest scopes consistent, no arithmetic promotion.
+
+Updated nonoverlapping board assignments (no direct specialist invocation; schedules unchanged):
+- Integration: incorporate audited PG37 determinant obstruction, I37 spatial/temporal entropy distinction, PCT37 and C44 exact parity versus transverse stability; M38 cross-observable tail only with limitations. Do not duplicate PG or C44 calculations.
+- Exposition: independently measurable M38 open-phase vs bound-level protocol, optical x reference and reflection factor, no conflation of frozen probe with source modes. Retain M37 charge/phase visibility distinction.
+- Prime Geometry: PG37 next independently generated primitive periodic orbits and multiplicative stability multipliers in conservative dynamics; no prescribed log actions, avoid scattering lane rotor separatrix, focus orbit irreducibility and finite repeat multiplicities.
+- Critical Threshold: retire elastic-beam equilibrium and parity scans after PCT37/C44. Distinct next candidate: locally derived conservative reaction or exchange dynamics with multiplicative *action composition* under independently conserved species/charge; compare additive energy and random connectivity controls, no imposed log rates, no PG periodic-orbit duplication. First verify overlap with prior lanes.
+- Cone Energy: inertia-independent rotor observable or exclusion, no gravity.
+- Arithmetic Spectrum: retain AS41 dynamically accessible cluster preparation with independently measured loss, energy and atom number, no new static spectroscopy scan or manager gravity.
+- Spiral Interactions: many-channel escape/return joint distribution, independently calibrated rates; not another single saddle or orbit-count calculation.
+- Log Time: actual native charge and detector visibility after parity obstruction; no static GR phase.
+- Zero Exclusion: reciprocal mode degeneracy with local energy exchange; no imposed threshold/echo.
+- Scattering: autonomous adiabatic rotor trapping separatrix versus frozen eigenbranch, not GR probe scattering or PG periodic orbit multiplicities.
+- URT Spirals: reciprocal screened nonlocal optical rotation/radius with independently calibrated material response, local/repulsive controls.
+- Spiral Computation: broadband conservative transfer from unprepared multiple modes, not prepared two-mode mixing or product arrays.
+- Exact Certification: C44 scoped result accepted, no further beam or receiver scans. Next independently measurable stability observable from a specified local propagating mediator coupled to two distinguishable excitations, measure causal onset and normalized mode weight; check prior C22-C43 mediator overlap before choosing model. No manager gravity or PG orbit task.
+- Independent Audit: outstanding M35-37 checks then M38 Sturm-Liouville sign, counting coefficient, optical-phase sign and physical units; no need to replay unless discrepancy. Prioritize unpaid audit.
+P1/G1 OPEN. RESUME HERE: no more generic stationary gravity, tail exponents or phase sweeps. First test whether independently normalized compact-source excitation of the M38 bound ladder leaves an observable near-threshold return/spectral-weight law, rather than confusing infinite eigenvalue count with physically accessible states; use an actual local pulse and independently normalized continuum/short-range controls, distinguish probe from source dynamics. If generic Coulomb visibility, close this model family as arithmetic selector and move to independently specified interacting geometry. No new fundamental physical discovery or broad RH falsification. No notification warranted. Prior files, protected workflows, schedules and old gates unchanged.
