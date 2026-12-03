@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 7653.7,
+  "tail": "[0] Q168 (runs Q167, Q166, Q165) and Q169 certificates executed unmodified; all assertions passed (95 s). Q169 A: chi2(LTw||q) <= (19/20) chi2(Lw||q) for all beta in [0, 8]\n[1] phi = h/t^2 table: 3486 grid points on [-1, 10], rigorous enclosures, monotone-consistent\n[2] THEOREM (beta = 0, every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_0. Boxes {'boxes': 418121, 'neg': 206634, 'def': 1, 'chi2': 0, 'outside': 2426, 'maxdepth': 44} in 38 s (Q170 C needed 2.74M boxes / 1002 s on CI)\n[3] THEOREM (every real beta in [1, 33/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 83205, 'neg': 39749, 'def': 1, 'chi2': 1379, 'outside': 474, 'maxdepth': 38} in 8 s\n[3] THEOREM (every real beta in [3, 97/32], every orbit-invariant start): Dt(Tw) <= Dt(w), equality only at pi_beta. Boxes {'boxes': 111619, 'neg': 53629, 'def': 1, 'chi2': 669, 'outside': 1511, 'maxdepth': 54} in 11 s\n    slab [61/8, 245/32] not certified (branch-and-bound did not finish), 232 s\n    slab [61/8, 489/64] CERTIFIED: 1889711 boxes, 176 s\n    slab [489/64, 245/32] CERTIFIED: 1902765 boxes, 178 s\n    slab [245/32, 123/16] not certified (branch-and-bound did not finish), 235 s\n    slab [245/32, 491/64] CERTIFIED: 1915959 boxes, 182 s\n    slab [491/64, 123/16] CERTIFIED: 1929997 boxes, 182 s\n    slab [123/16, 247/32] not certified (branch-and-bound did not finish), 234 s\n    slab [123/16, 493/64] CERTIFIED: 1943513 boxes, 182 s\n    slab [493/64, 247/32] CERTIFIED: 1955361 boxes, 186 s\n    slab [247/32, 31/4] not certified (branch-and-bound did not finish), 232 s\n    slab [247/32, 495/64] CERTIFIED: 1970731 boxes, 188 s\n    slab [495/64, 31/4] CERTIFIED: 1982905 boxes, 186 s\n    slab [31/4, 249/32] not certified (branch-and-bound did not finish), 233 s\n    slab [31/4, 497/64] CERTIFIED: 1996245 boxes, 186 s\n    slab [497/64, 249/32] CERTIFIED: 2011255 boxes, 186 s\n    slab [249/32, 125/16] not certified (branch-and-bound did not finish), 232 s\n    slab [249/32, 499/64] CERTIFIED: 2024779 boxes, 190 s\n    slab [499/64, 125/16] CERTIFIED: 2036961 boxes, 193 s\n    slab [125/16, 251/32] not certified (branch-and-bound did not finish), 239 s\n    slab [125/16, 501/64] CERTIFIED: 2048537 boxes, 197 s\n    slab [501/64, 251/32] CERTIFIED: 2065105 boxes, 194 s\n    slab [251/32, 63/8] not certified (branch-and-bound did not finish), 234 s\n    slab [251/32, 503/64] CERTIFIED: 2077299 boxes, 198 s\n    slab [503/64, 63/8] CERTIFIED: 2092107 boxes, 200 s\n    slab [63/8, 253/32] not certified (branch-and-bound did not finish), 239 s\n    slab [63/8, 505/64] CERTIFIED: 2106975 boxes, 203 s\n    slab [505/64, 253/32] CERTIFIED: 2122475 boxes, 203 s\n    slab [253/32, 127/16] not certified (branch-and-bound did not finish), 236 s\n    slab [253/32, 507/64] CERTIFIED: 2136323 boxes, 205 s\n    slab [507/64, 127/16] CERTIFIED: 2150491 boxes, 215 s\n    slab [127/16, 255/32] not certified (branch-and-bound did not finish), 236 s\n    slab [127/16, 509/64] CERTIFIED: 2164609 boxes, 209 s\n    slab [509/64, 255/32] CERTIFIED: 2177143 boxes, 208 s\n    slab [255/32, 8] not certified (branch-and-bound did not finish), 241 s\n    slab [255/32, 511/64] CERTIFIED: 2193293 boxes, 214 s\n    slab [511/64, 8] CERTIFIED: 2205257 boxes, 214 s\n[4] COVER of [61/8, 8]: 24 slabs certified, 0 uncovered: \n[4] THEOREM: for every real beta in [61/8, 8] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta\nALL CHECKS PASSED: Q172 (7654 s)\n",
+  "id": "q175-cover-61_8-8",
+  "question": "Q172 cover, re-queued by Q175 after q172-kl-cover-6-8 timed out: declared P/8 level-resolved readout, orbit-invariant starts: does the phi-weighted quadratic box test certify Dt(Tw) <= Dt(w) for every real beta in [61/8, 8] (slabs of width 1/32, bisected to 1/2048 on failure)? Exit 0 = THEOREM on [61/8, 8]; non-zero = the printed slabs are uncovered.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py --cover 61/8 8",
+  "utc": "2026-12-03T13:29:21Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "3f0fee12575841a669c64819bb8a012237ee9372",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47095075625",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
