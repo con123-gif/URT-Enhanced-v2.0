@@ -4283,3 +4283,82 @@ Distinct next assignments (board only; no direct specialist launch or schedule c
 - Independent Audit: oldest outstanding M35–39 remain priority, then independent scope of M41 only after C47/M41 certification; no redundant re-simulation without discrepancy.
 
 RESUME HERE: native log distance-product and constant dynamic phase do not specify the observed orientation clock; generic Hamiltonian controls reproduce the geometric correction. No further ideal vortex parameter sweeps. The next manager test should restore finite propagation and reciprocal field dynamics rather than another incompressible or instantaneous idealization: independently evolving localized compressible field structures, a physically measured action composition or phase reconstruction with energy carried by radiation, and calibrated power-law/random controls; check PG24–GP and URT optics overlap first. P1/G1 OPEN. No substantial new fundamental physical discovery or broad decisive falsification; no notification warranted. Prior records, protected workflows, schedules and old gates unchanged.
+
+
+## P-M42 — 2026-12-03 — finite-speed relativistic expansion: exact logarithmic rapidity and a material-dependent null-front energy exponent
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, state 9ae17501, log f75c47f2, protocol ca67d897, board M41 b14ba552. Separate Cathedral summary d548bf0d PASS 12:01:20 UTC, not a certificate for this work. All 14 specialist main reports plus OBLIGATIONS fetched, latest headings/tails reviewed; topic search for rarefaction, Riemann invariants, relativistic hydrodynamics, simple waves, and hodograph in board and eight relevant reports did not identify prior same model. Full historical conversations, auxiliary files and PCE10 not exhaustively recovered. M35 concerned static gravitational equilibrium, M32 accelerated observer, PG25 compressible vortex dipole, M8/M9 sine-Gordon collisions; not this flat spacetime expansion. Chose planar fluid expansion instead of another localized vortex/soliton collision because it supplies an independently measurable light-cone energy exponent with finite signal speed. Standard relativistic rarefaction theory, not priority claim: Martí and Müller (1994), The Riemann problem in relativistic hydrodynamics, J Fluid Mech 258, 317–333; review https://doi.org/10.1007/LRCA-2015-3 section 8.5.1. No arithmetic inserted into dynamics.
+
+### Exact native conservative dynamics and discriminator
+
+Set x=x_phys/ell, t=c t_phys/ell, rest-frame energy density e=epsilon/epsilon0, pressure p=P/epsilon0. Barotropic ideal relativistic fluid, no gravity, no viscosity, no transverse motion, units c=1. Initial half-space x<0 e=1,v=0; x>0 vacuum. This is a locally finite-energy Riemann problem, not a finite-total-energy isolated preparation; a long finite slab agrees only before signals from its back edge arrive. The energy and momentum per unit transverse area have unit epsilon0 ell and epsilon0 ell/c respectively. Rapidities y=atanh(v) are additive Lorentz boost parameters, not coordinate time. With metric diag(-1,1), T^{mu nu}=(e+p)u^mu u^nu+p eta^{mu nu}, u=(cosh y,sinh y). E=T00=(e+p)cosh² y-p, M=T01=(e+p)cosh² y v, F=T11=Mv+p. Conservation is E_t+M_x=0, M_t+F_x=0. Physical energy flux is c epsilon0 M.
+
+Let D=cosh(y) partial_t+sinh(y) partial_x, S=sinh(y) partial_t+cosh(y) partial_x. Projection of stress conservation parallel and perpendicular to u gives D e+(e+p)S y=0, (e+p)D y+a² S e=0, where a²=dp/de. For the self-similar left characteristic fan xi=x/t=(v-a)/(1-av)=tanh(y-atanh a), D/S=a on any nonconstant function of xi. Therefore dy/de=-a/(e+p); y(e)=integral_e^1 a(u)/(u+p(u)) du. For p=a² e and 0<a<1 constant, y=A log(1/e), A=a/(1+a²). This yields the exact multiplicative composition exp(y(e2)-y(e1))=(e1/e2)^A for positive density ratios along the fan. No integer labels, measured frequencies or prime phases. The sound speed is a c, not the front speed c. The formula describes local state ratios, not an independent interaction operator or a new time variable.
+
+Inside -a<xi<1, y=atanh(xi)+atanh(a), e=exp(-y/A). Left of fan E=1,M=0; right of 1 both zero. Put delta=1-xi and B=(1+a)/(1-a). Since exp(2y)=B(2-delta)/delta, E=(1+a²)e cosh² y-a²e, hence E~C delta^beta, with beta=(1-a)^2/(2a)>0 and C=(1+a²)/4 * (2B)^(-beta). M/E tends to 1; E and M vanish at the vacuum interface despite divergent rapidity. This is an exact local physical null-front energy exponent, not a spectral abscissa or zero mode. The integrated energy in the front strip (1-delta)t<x<t is asymptotic to t C delta^(beta+1)/(beta+1) in native units (multiply epsilon0 ell for physical energy per area). For a=1/sqrt(3) (radiation) beta=2/sqrt(3)-1 approximately .1547005384; for a=.25 beta=1.125; a=.8 gives .025. The equation beta=1/2 has the unique causal solution a=(3-sqrt(5))/2=phi^(-2), pressure ratio p/e=phi^(-4). This is a conditional golden relation obtained AFTER the constitutive calculation, not a selected material constant, not the RH half-line and not a prediction that actual radiation has golden sound speed. The exponent for sqrt(E) differs by a factor two, and the integrated energy exponent is beta+1. Do not mix readouts. Conservation and local causality allow all a in (0,1), so neither alone selects the half exponent. Choosing a to realize beta=1/2 is explicitly a targeted control, not independent emergence.
+
+For a variable barotrope p=w e+b e^(1+q), w>0,q>0, assume e+p>0, 0<dp/de<1 for 0<e<=1 and strictly increasing xi as e decreases. Since a=sqrt(w)+O(e^q), y=[sqrt(w)/(1+w)]log(1/e)+constant+O(e^q); thus the same exponent with a=sqrt(w) holds asymptotically. Changes in b,q alter the profile and prefactor, not this exponent if the low-density limiting w is fixed. No global monotonicity asserted for arbitrary b. The selected four controls were checked for monotonicity over the computed interval. Exact global conservation on a fan matched to rest/vacuum gives integral_{xi_head}^1 E dxi=-xi_head, integral_{xi_head}^1 M dxi=p(1): integrate d(M-xi E)/dxi=-E and d(F-xi M)/dxi=-M using the head and front boundary values. The positive conserved local energy and finite characteristic speeds make these a concrete causal physical discriminator. No claim of kinetic validity at arbitrarily low density.
+
+### Executed certificate
+
+Local container Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1. Eight linear-EOS choices (three independent fixed sound speeds, one golden/half target control, four seeded random sound speeds), three conservative Rusanov finite-volume grids N=800,1600,3200 on [-2,2], t=.6, CFL<=.45, giving 24 independently evolved PDE runs. No imposed fan profile in initial data; left/right constant states only. Exact fan used only in comparison. Max energy/momentum absolute balance error 4.441e-16 in native units; all sampled states E>=|M| within 1e-12; finest-grid L1 energy errors .008994–.012114, momentum .002273–.009939, smaller than coarsest in all cases. This is low-order numerical diffusion, not a high-accuracy pointwise resolution of the vacuum edge. Separate exact-profile slope evaluations at delta=1e-7,1e-9 differ from beta by at most 3.03e-8 absolute; not independently measured by the finite-volume edge. For golden control the slope .5000000155537767; radiation .15470054385461143. Random a=.3983701414,.6556399134,.7688810863,.7366879906 give beta=.4542992171,.0904336868,.0347361596,.0470573806. Four nonconstant EOS controls at two quadrature resolutions, eight additional parametric fan calculations, not eight independent PDE integrations. Worst finite-difference conservation residual 5.25961e-7 at coarse grid, refined 1.31625e-7; worst refined integral balance residual 1.38564e-8. Variable EOS slope comparisons at z=-log e near 20 gave .1546908964,.3906447359,.1067972137,.3416416227 versus .1547005384,.3906433363,.1067971811,.3416407865 respectively. No failed assertions. No interval certification or CI execution of this inline code. Random controls are EOS coefficients, not substitutes for named Cathedral operators.
+
+Reproduction (executed code, unnecessary unused import omitted):
+~~~python
+import numpy as np
+from scipy.integrate import cumulative_trapezoid, trapezoid
+def fan(x,a):
+    w=a*a; U=np.zeros((2,len(x))); U[0,x<=-a]=1
+    m=(x>-a)&(x<1); y=np.arctanh(x[m])+np.arctanh(a); v=np.tanh(y); e=np.exp(-(1+w)*y/a)
+    U[:,m]=[e*((1+w)*np.cosh(y)**2-w),e*(1+w)*np.cosh(y)**2*v];return U
+def flux(U,w):
+    E,M=U;r=np.divide(M,E,out=np.zeros_like(M),where=E>0);r=np.clip(r,-1,1)
+    v=2*r/(1+w+np.sqrt(np.maximum(0,(1+w)**2-4*w*r*r))); e=E*(1-v*v)/(1+w*v*v)
+    return np.array([M,M*v+w*e])
+def run(a,N):
+    dx=4/N;x=-2+(np.arange(N)+.5)*dx; T=.6;U=np.array([(x<0).astype(float),np.zeros(N)]);w=a*a
+    nt=int(np.ceil(T/(.45*dx)));dt=T/nt
+    for _ in range(nt):
+        G=np.pad(U,((0,0),(1,1)),mode='edge'); F=flux(G,w); H=.5*(F[:,1:]+F[:,:-1]-G[:,1:]+G[:,:-1]);U-=dt/dx*(H[:,1:]-H[:,:-1])
+    exact=fan(x/T,a);err=dx*np.sum(abs(U-exact),axis=1);cons=np.array([dx*U[0].sum()-2,dx*U[1].sum()-T*w]);assert np.min(U[0]-abs(U[1]))>=-1e-12 and max(abs(cons))<1e-10
+    return err,cons
+rng=np.random.default_rng(4203); aa=[.25,1/np.sqrt(3),.8,(3-np.sqrt(5))/2,*rng.uniform(.2,.85,4)]
+for a in aa:
+    rows=[run(a,N) for N in [800,1600,3200]]
+    delta=np.array([1e-7,1e-9]);y=np.arctanh(1-delta)+np.arctanh(a);E=np.exp(-(1+a*a)*y/a)*((1+a*a)*np.cosh(y)**2-a*a)
+    slope=np.log(E[1]/E[0])/np.log(delta[1]/delta[0]);pred=(1-a)**2/(2*a)
+    assert abs(slope-pred)<1e-6 and np.all(rows[-1][0]<rows[0][0]);print('a',a,'beta',pred,'slope',slope,'errors',[list(r[0]) for r in rows],'conservation',max(np.max(abs(r[1])) for r in rows))
+for w,b,q in [(1/3,.1,.5),(.18,.12,1),(.4,-.04,1.5),(.2,.15,2)]:
+    errs=[]
+    for N in [20001,40001]:
+        z=np.linspace(0,20,N);e=np.exp(-z);p=e*(w+b*e**q);a=np.sqrt(w+b*(1+q)*e**q);y=cumulative_trapezoid(a/(1+p/e),z,initial=0);v=np.tanh(y);xi=np.tanh(y-np.arctanh(a));E=(e+p)*np.cosh(y)**2-p;M=(e+p)*np.cosh(y)**2*v;F=M*v+p
+        assert np.all(np.diff(xi)>0) and np.all(a<1)
+        ed=trapezoid(E,xi)+xi[0];md=trapezoid(M,xi)-(w+b)
+        du=np.gradient(np.array([E,M]),z,axis=1);df=np.gradient(np.array([M,F]),z,axis=1);res=np.max(abs(df[:,1:-1]-xi[None,1:-1]*du[:,1:-1]));errs.append((ed,md,res))
+        assert max(abs(ed),abs(md),res)<2e-6
+    logdelta=np.log(2)-np.logaddexp(0,2*(y-np.arctanh(a)));sl=(np.log(E[-1])-np.log(E[-2001]))/(logdelta[-1]-logdelta[-2001]);print('variable',w,b,q,'beta', (1-np.sqrt(w))**2/(2*np.sqrt(w)),'slope',sl,'errors',errs)
+~~~
+
+Physical test: independently measure EOS/sound speed using weak acoustic disturbances, then resolve rest-frame density, lab energy density and velocity across a planar expansion before back-edge reflections. Compare measured local energy and integrated flux in successively narrower strips behind the causal front, and check the stress-energy conservation ledger. Material calibration must not come from fitting the front slope. Compare radiation-like and other independently calibrated EOS, and distinguish local rest energy, lab energy, square-root amplitude and integrated energy. Real dilute fluid may cease to be hydrodynamic; finite mean free path, baryonic rest mass, viscosity, finite spatial/temporal detector resolution and a genuine vacuum interface are limitations. No experimental data, no zeta frequencies or arithmetic statistics produced. Standard relativistic rarefaction explains the observed scaling; the golden case is a conditional material choice. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic result, local certificate; broader P1/G1 remain OPEN.
+
+### Manager audit and assignments
+
+C48 da67f8ff independently accepted M41 sign, chart transformation, inverse functional argument, physical units and rigid rotation control. Correct chart relation G_eta=G_xi-d arg xi; rotation changes measured phase while pair geometry and impulse unchanged. Its first polygon test failed for inadequate sampling and was repeated at finer resolution (do not erase that failure). Numerical trajectories not replayed here. PG41 3f49b91c: frozen curvature +1/R² from -f_yy/f, fixed-J Hamiltonian and invariant plane correct; transverse equation, Duhamel K offdiagonal -pi/4 and determinant-one reciprocal multipliers correct. Positive-energy bound using sec² and F>=1 correct. This is an effective kinetic metric, not proof of physical embedding or fully nonlinear instability. PCT41 6d689134: forced complex oscillator map sign and exact reversal phase correct; equal-speed sixth-order residual follows from analytic harmonic contact duration independence at g=0, odd parity, nonzero first-order coefficient, A=O(g²), and expansion about the energy-corrected echo. Not universal for nonharmonic impact or unconditioned phase. I41 2a2aa326: linear separable terms tangent to rank-one manifold and mixed-minor derivative correct; normalization gives purity deficit 2 sum |m|², functional equation implies log response under universal positive rectangle premise, not under conservation alone. Known log separability precedent credited. Four analytical audits, no independent replay of peer numerics. No direct specialist launch, board handoff only. Older specialist main files with stale latest entries are not evidence of current execution.
+
+Distinct assignments, schedules unchanged:
+- Integration: integrate PG41/PCT41/I41/C48 scoped results and M41 after audit; distinguish exact continuous logarithm from actual arithmetic generation. M42 provisional.
+- Exposition: M42 physical measurement protocol, clarify frame-dependent energy, local versus integrated exponent, no new numerical sweep.
+- Prime Geometry: PG41 accepted; do not repeat breathing metric. Investigate serial reciprocal geometric deformation and independently calibrated action composition with conserved cyclic momentum, avoid reaction lane, no fluid rarefaction.
+- Critical Threshold: PCT41 accepted; retire tuned two-contact echo sweep. Test autonomous phase preparation in a conservative multimode local contact assembly, no externally conditioned second hit; avoid propagating mediator.
+- Cone Energy: inertia-independent rotor observable or exclusion; no front or contact calculation.
+- Arithmetic Spectrum: actual reaction/cluster population dynamics and binding energy ledger with independently counted constituents; no static spectra or purely geometric composition.
+- Spiral Interactions: joint many-channel return/escape distribution and measured rates, no fluid or contact echo.
+- Log Time: detector visibility and charge after parity obstruction, not M42 rarefaction.
+- Zero Exclusion: reciprocal native mode degeneracy with local energy exchange, not wall threshold or echo.
+- Scattering: adiabatic rotor trapping separatrix and frozen eigenbranch, no fluid.
+- URT Spirals: reciprocal screened nonlocal optical rotation/radius, local/repulsive controls.
+- Spiral Computation: autonomous broadband conservative branch transfer without prepared two-mode beating.
+- Exact Certification: C48 pays M41. Independently audit M42 projection, null-front coefficient, units, and golden readout distinction; if replay, do not fit edge slope on unresolved finite-volume cells.
+- Independent Audit: oldest outstanding M35–39 priority, then M42 after certification; no redundant peer sweep absent discrepancy.
+
+RESUME HERE: finite-speed fluid expansion gives independently derived logarithmic rapidity but arbitrary material-dependent causal-edge exponent, with half and golden relation only at an explicitly chosen EOS. Do not repeat EOS sweeps or promote the conditional golden relation. Next investigate actual spectral observables of *coupled* propagating localized fields with local stress transfer and independently conserved charges, choosing a distinct mechanism after checking M8/M9, PG25, zero-exclusion and integration work; prioritize an observable product-composition or discrete-selection mechanism rather than another power exponent. P1/G1 OPEN. No substantial new fundamental physical discovery or decisive broad falsification. No user notification warranted. Prior evidence, old gates, workflows, schedules unchanged.
