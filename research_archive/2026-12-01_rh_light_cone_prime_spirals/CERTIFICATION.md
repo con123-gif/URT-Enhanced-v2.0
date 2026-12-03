@@ -8223,3 +8223,452 @@ console.log(JSON.stringify(certificate(),null,2));
 ```
 
 Manager handoff: M45 accepted; spectral invisibility not robust to smooth matched-curvature substrate; trace discriminator yields ordinary weighted wall count at weak links. Scoped analytic result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; numerical certificate for selected finite cases; independent audit pending. P1/G1 OPEN. RESUME HERE: M45 audit paid; do not repeat defect sweeps, follow manager noncommuting constraint assignment. No substantial fundamental discovery or decisive broad falsification, no user notification. Prior evidence and schedules preserved.
+
+
+## C53 — 2026-12-03 — independent M46 audit: gyroscopic feedback without rigid-spin energy transfer
+
+Physical hypothesis: nonzero conserved spatial angular momentum may generate a native reciprocal logarithmic frequency pair by feeding back on internal shape. The distinction is between an actual dynamical split and a prescribed phase/readout. Preflight: root AGENTS 8db0201d, state 4b9a3263, log cb7e2eb1, protocol ca67d897, continuity 61459cfd, M46 BOARD 65843210, C52 CERTIFICATION e5d4c788, I45 OBLIGATIONS 70f90b0a, directory listing and X50 read. X50 already proves exact momentum correction of the optical attitude; C53 is an independent dynamical audit, not a new attitude de-embedding method. PG41 and C24 overlap context noted in M46. Auxiliary archives, full historical conversations and current unrelated Cathedral CI not exhaustively retrieved. No claim of literature priority. No Cathedral gate, workflow, or schedule changed.
+
+M46 accepted: the kinetic quadratic form completes the square as |L|²/2+qdot^T mu qdot/2, mu=D(I-D)>0. The canonical P=D L+mu qdot follows; Euler body equation Ldot=L cross omega follows from spatial conservation R L. At L=0 the reduced equation is the stated central force. With S=sqrt(mu), u=S q and phase tau=Omega t, omega/Omega=Rot_e(tau)w0. Differentiating Y=R Rot_e(tau) gives Y'=Y hat(w0+e), hence both exponent signs and trace correct. The reverse loop is inverse by uniqueness of the path-ordered ODE, not by negating a single constant generator along a general path. Rotation products yield the stated finite combination frequency support, not necessarily every line. The prepared straight and circular harmonic motions indeed have matched energy and E/Omega but different shape angular momentum. No autonomous plane switching follows from these preparations. Independent fixed-step RK4 reproduces full R(t), zero L and reversal with positive and negative orientations, not just endpoint trace.
+
+Extension: for isotropic locked carrier inertia (scaled to one), even NONZERO L has an exact split: E=|L|²/2+H_shape, H_shape=|udot|²/2+V(S^-1 u). Since Ldot=-L cross D qdot, |L|² is separately conserved and therefore H_shape is separately conserved, for ANY time-independent differentiable elastic potential. In physical units the rigid contribution is |J_phys|²/(2 I0), and both parts are multiplied by I0/t0² in dimensionless representation. The separate invariant is not the bare carrier kinetic energy |omega|²/2, which may change. Eliminating P gives mu qddot=-grad_q V+D(L cross D qdot). With B=D/S, u equation is uddot=-grad_u V+B(L cross B udot). The gyroscopic force does no work since (B udot)·(L cross B udot)=0; it can redistribute energy among internal modes but not pump the reduced shape energy from the conserved collective spin. This is a scoped exact obstruction to a spin-energy-pump interpretation, not a general no-go for anisotropic locked inertia, changing geometry inertia, external torque, nonlinear coupling, or the broad physical-law hypothesis.
+
+Linearize about steady spin L=ell e_z, u=udot=0 and harmonic shape potential k|u|²/2. L perturbations multiply udot and do not enter the first-order shape equation. Transverse gyroscopic coefficient g=ell sqrt[d_x d_y/((1-d_x)(1-d_y))] for ell>=0. Prepared circular linear normal modes have positive frequencies w_±=sqrt(k+g²/4)±g/2, with opposite signs of phase rotation; w_+ w_-=k, and log(w_±/sqrt(k))=±asinh(g/(2sqrt(k))). Axial oscillator frequency sqrt(k). This is a physically generated symmetric logarithmic pair and central frequency, but the split is continuously tunable by conserved spin and material parameters. No fixed half threshold, prime or zeta modes are generated. The harmonic frequency pair is a LINEARIZATION, not an exact claim for finite-amplitude full coupled motion. For pure higher-power central potentials the harmonic coefficient at the origin vanishes; no extrapolation of the positive-k frequency formula. The separate energy conservation still holds. These conventional gyroscopic normal-mode results are not claimed as novel physics.
+
+Discriminating test: independently calibrate I0, rotor inertias, zero-spin harmonic frequency and conserved spatial momentum. Prepare small opposite circular shaft deflections in mass-normalized axes, measure signed unwrapped shaft phase rate over multiple cycles; compare product to the squared zero-spin frequency and log offsets to the calibrated asinh law. At nonzero amplitude body L changes; repeat amplitude halvings instead of forcing the predicted motion. The initial velocity is chosen from linear eigenmode preparation, not independent emergence from arbitrary initial data; measured frequency is the finite-time signed phase rate rather than an FFT eigenvalue. Calibrate internal elastic and kinetic energy separately using q and qdot and check E-|J_phys|²/(2I0). At fixed isolated spin there is no way to change this reduced shape energy by gyroscopic coupling alone. Independent power-law and random inertia controls share the split; pure p=3,4 nonlinear controls verify energy separation only. The model assumes balanced rotors, fixed isotropic locked inertia, no dissipation and unwrapped elastic angles; real bearings, changing inertia, nonlinear detuning and finite detector precision could invalidate calibration.
+
+Executed twice in tool-local JS, no prime/zeta inputs, fixed-step RK4 full q,L,P,R system, no attitude renormalization. Final 138 integrations: 36 circle at two resolutions, 6 reversal repeats, 84 frequency measurements (7 profiles x 2 senses x 3 amplitudes x 2 resolutions), 12 full nonlinear random-material controls. All assertions executed. Max full-state difference across resolutions includes coarse rapidly rotating attitude and is not a uniform error enclosure; frequency refinement explicitly checked. Tested positive locked-inertia realization feasible for disk rotors at all d used (each <.3). Investigator-selected amplitudes, inertias, k and spin; no empirical validation or independent CI replay. The selected uniform case w_- ~.819804, w_+ ~1.219804, log offset .198690; material power law changes log offset to .332343; random controls range .042041–.176964. No arithmetic-specific discrete selection.
+
+Raw reproducible receipt:
+```json
+{
+  "runs": 138,
+  "maxE": 6.593137147348216e-11,
+  "maxShapeE": 6.597078439085635e-11,
+  "maxJ": 1.527842049742503e-10,
+  "maxOrth": 1.7124168134881547e-7,
+  "maxCircle": 6.605373029273927e-11,
+  "maxReverse": 1.0164016025335192e-12,
+  "maxRef": 0.000002628872562966741,
+  "maxFreqRef": 1.1459810878022836e-10,
+  "maxFineFreq": 0.0000016360107562007897,
+  "maxPair": 3.7935527141819136e-7,
+  "rows": [
+    {
+      "name": "zero",
+      "d": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "l": 0,
+      "k": 1,
+      "g": 0,
+      "logSplit": 0,
+      "freq": [
+        {
+          "sig": -1,
+          "target": 1,
+          "measured": [
+            0.9999999999937156,
+            0.9999999999937156,
+            0.9999999999937156
+          ],
+          "errors": [
+            6.284417430890699e-12,
+            6.284417430890699e-12,
+            6.284417430890699e-12
+          ]
+        },
+        {
+          "sig": 1,
+          "target": 1,
+          "measured": [
+            0.9999999999937156,
+            0.9999999999937156,
+            0.9999999999937156
+          ],
+          "errors": [
+            6.284417430890699e-12,
+            6.284417430890699e-12,
+            6.284417430890699e-12
+          ]
+        }
+      ],
+      "pair": -1.2568834861781397e-11
+    },
+    {
+      "name": "uniform",
+      "d": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "l": 1.6,
+      "k": 1,
+      "g": 0.4,
+      "logSplit": 0.19869011034924142,
+      "freq": [
+        {
+          "sig": -1,
+          "target": 0.8198039027185571,
+          "measured": [
+            0.8198132706512908,
+            0.8198062451276573,
+            0.8198044883437791
+          ],
+          "errors": [
+            0.000011427040909062214,
+            0.0000028572797623471757,
+            7.14347931252135e-7
+          ]
+        },
+        {
+          "sig": 1,
+          "target": 1.219803902718557,
+          "measured": [
+            1.2197892671939052,
+            1.2198002421703482,
+            1.2198029874719627
+          ],
+          "errors": [
+            0.00001199826022779682,
+            0.0000030009317076862274,
+            7.503227299476833e-7
+          ]
+        }
+      ],
+      "pair": -3.597533448918e-8
+    },
+    {
+      "name": "power-law inertias",
+      "d": [
+        0.26,
+        0.17153602840047627,
+        0.1344932830726645
+      ],
+      "l": 2.1,
+      "k": 0.7,
+      "g": 0.5664100764988255,
+      "logSplit": 0.3323429086962393,
+      "freq": [
+        {
+          "sig": -1,
+          "target": 0.600087152189205,
+          "measured": [
+            0.600102855693005,
+            0.6000910789698024,
+            0.6000881339382407
+          ],
+          "errors": [
+            0.000026168705233420297,
+            0.000006543683835014136,
+            0.0000016360107562007897
+          ]
+        },
+        {
+          "sig": 1,
+          "target": 1.1664972286880304,
+          "measured": [
+            1.166473778251299,
+            1.1664913653579476,
+            1.166495762805288
+          ],
+          "errors": [
+            0.000020103293993822824,
+            0.000005026441502464785,
+            0.0000012566534289826237
+          ]
+        }
+      ],
+      "pair": 3.7935527141819136e-7
+    },
+    {
+      "name": "random0",
+      "d": [
+        0.09891438568942248,
+        0.15033192107919602,
+        0.24342658389359711
+      ],
+      "l": 1.9704772486817093,
+      "k": 0.7596023739315569,
+      "g": 0.27461172619134344,
+      "logSplit": 0.15689733399387953,
+      "freq": [
+        {
+          "sig": -1,
+          "target": 0.7449952612218734,
+          "measured": [
+            0.7449965820107277,
+            0.7449955903993412,
+            0.7449953434491378
+          ],
+          "errors": [
+            0.0000017728822223617158,
+            4.4185176051314556e-7,
+            1.1037286884452158e-7
+          ]
+        },
+        {
+          "sig": 1,
+          "target": 1.019606987413217,
+          "measured": [
+            1.0196074537527324,
+            1.0196071007212653,
+            1.019607015531159
+          ],
+          "errors": [
+            4.5737183174132667e-7,
+            1.1112914055644296e-7,
+            2.757723538415746e-8
+          ]
+        }
+      ],
+      "pair": 1.379501075593481e-7
+    },
+    {
+      "name": "random1",
+      "d": [
+        0.23795655157882722,
+        0.17150898246094584,
+        0.23152304099407045
+      ],
+      "l": 1.3230289026163518,
+      "k": 0.8939165745396167,
+      "g": 0.3363781915337701,
+      "logSplit": 0.1769640119757932,
+      "freq": [
+        {
+          "sig": -1,
+          "target": 0.7921255123040841,
+          "measured": [
+            0.7921315826255637,
+            0.7921270274376807,
+            0.7921258909308838
+          ],
+          "errors": [
+            0.00000766333287494092,
+            0.0000019127443480204676,
+            4.779883917560568e-7
+          ]
+        },
+        {
+          "sig": 1,
+          "target": 1.1285037038378543,
+          "measured": [
+            1.1284984753999112,
+            1.128502392117667,
+            1.1285033756148715
+          ],
+          "errors": [
+            0.0000046330711412911896,
+            0.0000011623534622584586,
+            2.908479446173118e-7
+          ]
+        }
+      ],
+      "pair": 1.8714030813882232e-7
+    },
+    {
+      "name": "random2",
+      "d": [
+        0.12001463510096073,
+        0.08298366177361459,
+        0.1221059609297663
+      ],
+      "l": 0.8710885435808451,
+      "k": 1.3238479206338525,
+      "g": 0.09677193887970421,
+      "logSplit": 0.04204094541647138,
+      "freq": [
+        {
+          "sig": -1,
+          "target": 1.1032168799281437,
+          "measured": [
+            1.103219640110561,
+            1.103217570112949,
+            1.1032170524781868
+          ],
+          "errors": [
+            0.0000025019399789716346,
+            6.256111719782353e-7,
+            1.5640627548663133e-7
+          ]
+        },
+        {
+          "sig": 1,
+          "target": 1.1999888188078478,
+          "measured": [
+            1.1999856313366841,
+            1.1999880220418169,
+            1.1999886196174212
+          ],
+          "errors": [
+            0.0000026562507198235608,
+            6.639778791228679e-7,
+            1.6599356889024364e-7
+          ]
+        }
+      ],
+      "pair": -9.587319382831083e-9
+    },
+    {
+      "name": "random3",
+      "d": [
+        0.20530898650642482,
+        0.20325684192590415,
+        0.21729895072523503
+      ],
+      "l": 0.7844815697520972,
+      "k": 0.7276744225528091,
+      "g": 0.20139606876588448,
+      "logSplit": 0.11777385985972594,
+      "freq": [
+        {
+          "sig": -1,
+          "target": 0.7582632666553509,
+          "measured": [
+            0.7582659536452883,
+            0.7582639372749308,
+            0.7582634342363775
+          ],
+          "errors": [
+            0.000003543610847867029,
+            8.844152279419148e-7,
+            2.210063891894265e-7
+          ]
+        },
+        {
+          "sig": 1,
+          "target": 0.9596593354212354,
+          "measured": [
+            0.959658239966571,
+            0.9596590603618153,
+            0.9596592665773407
+          ],
+          "errors": [
+            0.000001141503681578726,
+            2.8662193962691873e-7,
+            7.173784710712283e-8
+          ]
+        }
+      ],
+      "pair": 1.4926852620611442e-7
+    }
+  ],
+  "nonlinear": [
+    {
+      "p": 3,
+      "d": [
+        0.08076818373985589,
+        0.24353181872982532,
+        0.08306349759921432
+      ],
+      "k": 1.0046309295576066,
+      "shapeE": 2.5357493882438575e-13,
+      "energy": 3.2085445411667024e-14,
+      "ref": 8.156955605283492e-10
+    },
+    {
+      "p": 3,
+      "d": [
+        0.08613617262803018,
+        0.1952359070489183,
+        0.1306728358566761
+      ],
+      "k": 0.7477587161120027,
+      "shapeE": 2.191580250610059e-13,
+      "energy": 1.2656542480726785e-14,
+      "ref": 7.925688654601305e-10
+    },
+    {
+      "p": 3,
+      "d": [
+        0.22634077475406228,
+        0.12058974065352232,
+        0.12055353933945298
+      ],
+      "k": 0.9586735449265689,
+      "shapeE": 2.3780977187470853e-13,
+      "energy": 2.4646951146678475e-14,
+      "ref": 7.792970295173448e-10
+    },
+    {
+      "p": 4,
+      "d": [
+        0.22731863657943902,
+        0.23604462588671593,
+        0.12339632097631692
+      ],
+      "k": 1.187029661377892,
+      "shapeE": 4.574118861455645e-13,
+      "energy": 2.653433028854124e-14,
+      "ref": 8.806538394887693e-10
+    },
+    {
+      "p": 4,
+      "d": [
+        0.1309711415041238,
+        0.2218043867917731,
+        0.18941681129857896
+      ],
+      "k": 0.5017722349148244,
+      "shapeE": 2.69562150378988e-13,
+      "energy": 1.2212453270876722e-14,
+      "ref": 8.14158021714759e-10
+    },
+    {
+      "p": 4,
+      "d": [
+        0.10977012275718152,
+        0.13607463269028813,
+        0.1904710369557142
+      ],
+      "k": 1.3071163629647344,
+      "shapeE": 5.055955654142963e-13,
+      "energy": 4.04121180963557e-14,
+      "ref": 7.987112801993729e-10
+    }
+  ]
+}
+```
+
+Reproduction (Node.js, same executed code):
+```javascript
+function certificate(){
+const A=(v,m)=>{if(!v)throw Error(m)},dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.sqrt(dot(a,a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],mv=(a,b)=>[dot(a.slice(0,3),b),dot(a.slice(3,6),b),dot(a.slice(6,9),b)],eye=[1,0,0,0,1,0,0,0,1],diff=(a,b)=>norm(a.map((x,i)=>x-b[i])),hat=w=>[0,-w[2],w[1],w[2],0,-w[0],-w[1],w[0],0],tr=a=>[a[0],a[3],a[6],a[1],a[4],a[7],a[2],a[5],a[8]],mm=(a,b)=>a.map((_,i)=>dot(a.slice(3*Math.floor(i/3),3*Math.floor(i/3)+3),[b[i%3],b[i%3+3],b[i%3+6]]));
+function rot(w){let r=norm(w);if(!r)return eye;let K=hat(w.map(x=>x/r)),K2=mm(K,K);return eye.map((x,i)=>x+Math.sin(r)*K[i]+(1-Math.cos(r))*K2[i])}
+let seed=531203;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+let runs=0,maxE=0,maxShapeE=0,maxJ=0,maxOrth=0,maxCircle=0,maxReverse=0,maxRef=0,maxFreqRef=0;
+function run(d,u,v,L0,k,p,T,N,observe){
+ let S=d.map(x=>Math.sqrt(x*(1-x))),q=u.map((x,i)=>x/S[i]),P=d.map((x,i)=>x*L0[i]+S[i]*v[i]);let y=[...q,...L0,...P,...eye];
+ function unpack(y){let q=y.slice(0,3),L=y.slice(3,6),P=y.slice(6,9),R=y.slice(9),w=L.map((x,i)=>(x-P[i])/(1-d[i])),v=P.map((x,i)=>x/d[i]-w[i]);return {q,L,P,R,w,v,u:q.map((x,i)=>x*S[i]),uv:v.map((x,i)=>x*S[i])}}
+ function f(y){let z=unpack(y),r=norm(z.u),G=k*(r===0&&p===2?1:r**(p-2));return [...z.v,...cross(z.L,z.w),...z.u.map((x,i)=>-G*x*S[i]),...mm(z.R,hat(z.w))]}
+ function en(z){let V=k*norm(z.u)**p/p,shape=.5*dot(z.uv,z.uv)+V,raw=.5*(dot(z.w,z.w)+2*z.w.reduce((s,x,i)=>s+x*d[i]*z.v[i],0)+z.v.reduce((s,x,i)=>s+d[i]*x*x,0))+V;A(Math.abs(raw-shape-.5*dot(z.L,z.L))<1e-10,"kinetic decomposition");return [raw,shape]}
+ let z=unpack(y),[E0,H0]=en(z),h=T/N,angle=0,prev=Math.atan2(z.u[1],z.u[0]),err=0,shapeErr=0,jerr=0,ort=0;const add=(a,b,c)=>a.map((x,i)=>x+b[i]*c);
+ for(let n=0;n<N;n++){let a=f(y),b=f(add(y,a,h/2)),c=f(add(y,b,h/2)),e=f(add(y,c,h));y=y.map((x,i)=>x+h*(a[i]+2*b[i]+2*c[i]+e[i])/6);z=unpack(y);let an=Math.atan2(z.u[1],z.u[0]),da=an-prev;if(da>Math.PI)da-=2*Math.PI;if(da< -Math.PI)da+=2*Math.PI;angle+=da;prev=an;if(n%20===0||n===N-1){let [E,H]=en(z);err=Math.max(err,Math.abs(E/E0-1));shapeErr=Math.max(shapeErr,Math.abs(H/H0-1));jerr=Math.max(jerr,diff(mv(z.R,z.L),L0));ort=Math.max(ort,diff(mm(tr(z.R),z.R),eye));if(observe)observe((n+1)*h,z)}}
+ A(err<2e-7&&shapeErr<2e-7&&jerr<2e-7&&ort<2e-7,"conservation");runs++;maxE=Math.max(maxE,err);maxShapeE=Math.max(maxShapeE,shapeErr);maxJ=Math.max(maxJ,jerr);maxOrth=Math.max(maxOrth,ort);return {y,z,frequency:angle/T,err,shapeErr,jerr,ort}
+}
+for(let p of [2,3,4])for(let a of [.1,.4,.8])for(let sig of [-1,1]){
+ let d=[.2,.2,.2],r=2*a,w=r**((p-2)/2),T=2*Math.PI/w,u=[r,0,0],v=[0,sig*w*r,0],L=[0,0,0],e=[0,0,sig],w0=[0,-sig*a,0],endpoint=rot(w0.map((x,i)=>2*Math.PI*(x+e[i])));
+ let check=(t,z)=>{let tau=w*t,target=mm(rot(w0.map((x,i)=>tau*(x+e[i]))),rot(e.map(x=>-tau*x)));maxCircle=Math.max(maxCircle,diff(z.R,target));A(diff(z.R,target)<1e-7,"M46 orientation")};
+ let x=run(d,u,v,L,1,p,T,1600,check),y=run(d,u,v,L,1,p,T,3200,check);A(diff(y.z.R,endpoint)<1e-8,"M46 endpoint");maxRef=Math.max(maxRef,diff(x.y,y.y))
+}
+for(let p of [2,3,4]){let a=.4,r=2*a,w=r**((p-2)/2),T=2*Math.PI/w,d=[.2,.2,.2];let x=run(d,[r,0,0],[0,r*w,0],[0,0,0],1,p,T,3200),y=run(d,[r,0,0],[0,-r*w,0],[0,0,0],1,p,T,3200);let e=diff(mm(x.z.R,y.z.R),eye);maxReverse=Math.max(maxReverse,e);A(e<1e-8,"reverse")}
+let profiles=[{name:"zero",d:[.2,.2,.2],l:0,k:1},{name:"uniform",d:[.2,.2,.2],l:1.6,k:1},{name:"power-law inertias",d:[.26,.26/2**.6,.26/3**.6],l:2.1,k:.7}];
+for(let i=0;i<4;i++)profiles.push({name:"random"+i,d:[0,1,2].map(()=>.08+.18*rand()),l:.4+1.8*rand(),k:.5+rand()});
+let rows=[],maxFineFreq=0,maxPair=0;
+for(let {name,d,l,k} of profiles){let g=l*Math.sqrt(d[0]*d[1]/((1-d[0])*(1-d[1]))),freq=[];
+ for(let sig of [-1,1]){let w=(Math.sqrt(g*g+4*k)+sig*g)/2,errors=[],fs=[];
+ for(let a of [.02,.01,.005]){let T=6*2*Math.PI/w,u=[a,0,0],v=[0,sig*w*a,0],L=[0,0,l],x=run(d,u,v,L,k,2,T,3600),y=run(d,u,v,L,k,2,T,7200);maxRef=Math.max(maxRef,diff(x.y,y.y));let f=Math.abs(y.frequency),er=Math.abs(f/w-1),fr=Math.abs(x.frequency-y.frequency);maxFreqRef=Math.max(maxFreqRef,fr);A(fr<1e-7,"frequency refinement");errors.push(er);fs.push(f)}
+ A(errors[2]<2e-4,"linear limit");A(errors[2]<.6*errors[1]+1e-8,"amplitude convergence");maxFineFreq=Math.max(maxFineFreq,errors[2]);freq.push({sig,target:w,measured:fs,errors})}
+ let pair=freq[0].measured[2]*freq[1].measured[2]/k-1;maxPair=Math.max(maxPair,Math.abs(pair));A(Math.abs(pair)<4e-4,"pair product");rows.push({name,d,l,k,g,logSplit:Math.asinh(g/(2*Math.sqrt(k))),freq,pair})
+}
+let nonlinear=[];
+for(let p of [3,4])for(let i=0;i<3;i++){let d=[0,1,2].map(()=>.08+.18*rand()),u=[.3,.1,-.2],v=[.1,.3,.2],L=[.3,.2,1.1],k=.5+rand(),T=20,x=run(d,u,v,L,k,p,T,3200),y=run(d,u,v,L,k,p,T,6400),e=diff(x.y,y.y);maxRef=Math.max(maxRef,e);A(e<1e-6,"nonlinear refinement");nonlinear.push({p,d,k,shapeE:y.shapeErr,energy:y.err,ref:e})}
+return {runs,maxE,maxShapeE,maxJ,maxOrth,maxCircle,maxReverse,maxRef,maxFreqRef,maxFineFreq,maxPair,rows,nonlinear}
+}
+console.log(JSON.stringify(certificate(),null,2));
+```
+
+Manager handoff: M46 independently accepted with full orientation/reversal replay; at nonzero spin the isotropic fixed locked inertia model has separate exact internal energy and an ordinary continuously tunable gyroscopic logarithmic frequency pair in the linear limit. Do not interpret geometric feedback as energy extracted from conserved rigid spin in this model. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped invariant and linear spectrum, numerical receipt for finite trajectories only. P1/G1 OPEN. RESUME HERE: M46 audit paid. Manager can use the invariant to decide whether to retire isotropic fixed-inertia spin pumping; if further physical exploration justified, change locked inertia dynamically or anisotropically and require an independently measured energy transfer channel, not additional gyroscopic sweeps. X50 correction is a separate result. No substantial fundamental physical discovery or decisive broad falsification; no user notification warranted. Prior evidence and schedules preserved.
