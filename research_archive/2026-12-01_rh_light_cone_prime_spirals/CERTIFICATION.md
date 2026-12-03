@@ -10040,3 +10040,721 @@ Numerical receipt:
 ```
 
 Manager handoff: M48 strict cases accepted and independently reproduced in physical time. Equality now closed within the model, with marginal log-quadrature drift or bounded exceptional branch; no infinite late zero sequence. For all d tested, conservative scale work matches oscillator loss; same frozen dispersion is insufficient. Continue with M48's distinct local strain/finite propagation proposal, not another single-mode parameter sweep. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact result; local numerical simulation only, independent review of extension pending. P1/G1 OPEN. No user notification warranted. Prior evidence and schedules preserved. RESUME HERE: audit the manager's local reciprocal lattice when available, including whether a frozen-mode truncation omits mixed kinetic terms or radiation.
+
+
+## C56 — 2026-12-03 — Independent M49 audit; polarization-symmetry protection of local reciprocal strain
+
+Physical hypothesis: a second physical polarization can remove the pressure modulation driving M49 mode mixing without externally fixing strain or encoding arithmetic. Compare equal-energy scalar, imbalanced two-polarization, balanced helical preparations; randomized longitudinal elastic constants and alternative constitutive powers. Preflight: root AGENTS 8db0201d, state 4b9a3263, log 27f612a6, protocol ca67d897, continuity 61459cfd, CI ab26093b PASS 19:45 run 47184012368 (unrelated Cathedral checks). Board M49 and prior C55 read; X53 traveling scalar resonance and PZ48 phase-charge model checked, neither is this polarization audit. Older auxiliary archive not exhaustively searched; no literature novelty asserted.
+
+### Independent scalar audit
+With R_i=1+u_(i+1)-u_i, S_i=(R_i+R_(i-1))/2, m_i=S_i^a, H=sum(P_i²/2+K_i(R_i-1)²/2+p_i²/(2m_i)+R_i^b (Dq_i)²/2), differentiate H w.r.t. link R_i. Each adjacent mass contributes -a p²/(4 m S); link potential contributes b R^(b-1)(Dq)^2/2. Since dR_i/du_i=-1 and dR_(i-1)/du_i=1, Pdot_i=D_i-D_(i-1). Canonical transverse equation has same flux sign. All three claimed scalar invariants follow from Hamilton evolution and translation symmetry.
+
+Initially p=P=u=0 and q_i=A cos(ki); Dq_i=-Aw sin(ki+k/2), w=2sin(k/2). D_i-D_(i-1)=b A² w² sin k sin(2ki)/2; r2_i=b A² w² sin² k cos(2ki+k), m2_i=a b A² w² sin² k cos k cos(2ki). Differentiation of qdot=p/m at rest gives q^(4)=p'''-3 p' m'', with p'=-w² q, p'''=w^4 q + difference(b r2 Dq). Use sin theta cos 2theta=(sin 3theta-sin theta)/2 and cos theta cos 2theta=(cos 3theta+cos theta)/2. Thus the normalized cosine-3k projection coefficient is exactly M49's B: A³ sin² k [-b² w³ sin(3k/2)+(3/2)ab w^4 cos k]/24. The t^4 coefficient is valid if j,3j neither zero nor Nyquist mod N and 3j != ±j mod N (equivalently 2j,4j not zero mod N for the latter). If 6j=0 mod N or 4j=0 mod N the receiver normalization or independence fails; no universal nonzero sideband assertion there. For 0<k<pi/3 all exceptions excluded. The sign and order are accepted. Independent finite-difference Hamilton-gradient comparisons and explicit physical-time RK4 replay below, not a replay of manager's DOP853 code.
+
+### Exact polarization control (extension)
+Replace q,p by two-component real vectors in the SAME isotropic Hamiltonian, replacing squares by squared Euclidean norms. Transverse momenta and global polarization rotation charge J=sum(q_x p_y-q_y p_x) conserved. No new force is prescribed. At t=0 choose q_i=(A1 cos ki,A2 sin ki), u=P=p=0 with A1=A sqrt((1+e)/2), A2=A sqrt((1-e)/2), e in [0,1]. Initial energy N A² w²/4 independent of e (assuming nonzero, non-Nyquist k). The acceleration coefficient is scalar result times e. For the x-polarization third-harmonic receiver, B replaces A³ by A1 A² e. This follows from the same link differentiation; the total initial pressure modulation is proportional to A1²-A2² and the x-coordinate is linear in A1. At e=0 an exact global trajectory exists:
+q_i(t)=(A/sqrt(2)) cos(wt) (cos ki,sin ki), p_i=qdot_i, u_i=P_i=0.
+Both |p_i|² and |Dq_i|² spatially uniform at every time, so each D_i is constant across i; even arbitrary positive K_i gives no longitudinal force because R_i-1=0. The vector wave equation reduces to the uniform discrete Laplacian. Smooth Hamiltonian uniqueness gives the trajectory for all time; no frozen strain approximation. The protection is from polarization preparation and isotropy, not matched impedance; works for all real a,b, positive K_i. Unequal polarization or transverse material anisotropy is not protected by this argument. Exact existence is not Lyapunov stability, nor attraction from random initial states. Direct experiment: two independently calibrated degenerate transverse polarizations on a deformable ring, same total prepared wave energy, vary imbalance and measure signed longitudinal 2k acceleration and x 3k receiver. Leading response proportional to imbalance; zero for balanced helix. This is a physically discriminating symmetry control but conventional harmonic dynamics, not prime selection. A material-coordinate toy model, not strict relativistic support or a calibrated continuum. Parameters and preparations investigator-selected. No prime or zeta inputs, no lab validation, no independent review of extension.
+
+### Executed reproducibility certificate (JavaScript, independent RK4)
+```js
+function certificate(){
+ const assert=(x,m)=>{if(!x)throw Error(m)};
+ let seed=561203;const rng=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+ function model(N,a,b,K){
+  function calc(y,deriv=true){
+   let R=[],S=[],m=[],d1=[],d2=[],h=[],D=[],F1=[],F2=[],out=new Float64Array(6*N),E=0,J=0;
+   for(let i=0;i<N;i++){let n=(i+1)%N;R[i]=1+y[n]-y[i];assert(R[i]>0,"positive length");d1[i]=y[2*N+n]-y[2*N+i];d2[i]=y[4*N+n]-y[4*N+i]}
+   for(let i=0;i<N;i++){S[i]=(R[i]+R[(i+N-1)%N])/2;m[i]=S[i]**a;h[i]=(y[3*N+i]**2+y[5*N+i]**2)/m[i]/S[i];F1[i]=R[i]**b*d1[i];F2[i]=R[i]**b*d2[i];E+=(y[N+i]**2+K[i]*(R[i]-1)**2+(y[3*N+i]**2+y[5*N+i]**2)/m[i]+R[i]**b*(d1[i]**2+d2[i]**2))/2;J+=y[2*N+i]*y[5*N+i]-y[4*N+i]*y[3*N+i]}
+   if(!deriv)return {E,J,minR:Math.min(...R)};
+   for(let i=0;i<N;i++){let n=(i+1)%N;D[i]=K[i]*(R[i]-1)-a*(h[i]+h[n])/4+b*R[i]**(b-1)*(d1[i]**2+d2[i]**2)/2}
+   for(let i=0;i<N;i++){let p=(i+N-1)%N;out[i]=y[N+i];out[N+i]=D[i]-D[p];out[2*N+i]=y[3*N+i]/m[i];out[3*N+i]=F1[i]-F1[p];out[4*N+i]=y[5*N+i]/m[i];out[5*N+i]=F2[i]-F2[p]}
+   return out;
+  }
+  return calc;
+ }
+ let grad=0;
+ for(let n=0;n<12;n++){let N=9,a=.4+rng(),b=-.4-rng(),K=Array.from({length:N},()=>.5+rng()),f=model(N,a,b,K),y=Float64Array.from({length:6*N},()=>.1*(2*rng()-1)),dy=f(y);for(let i=0;i<y.length;i++){let yp=y.slice(),ym=y.slice(),h=1e-6;yp[i]+=h;ym[i]-=h;let d=(f(yp,false).E-f(ym,false).E)/(2*h);let block=Math.floor(i/N),target=block%2===0?-dy[i+N]:dy[i-N];grad=Math.max(grad,Math.abs(d-target))}}
+ assert(grad<1e-8,"Hamilton gradient "+grad);
+ function run(N,j,A,a,b,K,e,h){
+  let k=2*Math.PI*j/N,w=2*Math.sin(k/2),A1=A*Math.sqrt((1+e)/2),A2=A*Math.sqrt((1-e)/2),f=model(N,a,b,K);
+  assert([j,3*j].every(x=>2*x%N!==0)&&2*j%N!==0&&4*j%N!==0,"nonalias");
+  let y=new Float64Array(6*N);for(let i=0;i<N;i++){y[2*N+i]=A1*Math.cos(k*i);y[4*N+i]=A2*Math.sin(k*i)}
+  let initial=y.slice(),d=f(y),accErr=0;
+  for(let i=0;i<N;i++)accErr=Math.max(accErr,Math.abs(d[N+i]-b*A*A*e*w*w*Math.sin(k)*Math.sin(2*k*i)/2));
+  let B=A1*A*A*e*Math.sin(k)**2*(-b*b*w**3*Math.sin(3*k/2)+1.5*a*b*w**4*Math.cos(k))/24;
+  let E0=f(y,false).E,J0=f(y,false).J,energy=0,mom=0,charge=0,peakR=0,peak3=0,exact=0,minR=1,short=0,steps=Math.round(3/h);
+  const add=(x,d,s)=>Float64Array.from(x,(v,i)=>v+s*d[i]);
+  for(let n=1;n<=steps;n++){
+   let d1=f(y),d2=f(add(y,d1,h/2)),d3=f(add(y,d2,h/2)),d4=f(add(y,d3,h));
+   y=Float64Array.from(y,(v,i)=>v+h*(d1[i]+2*d2[i]+2*d3[i]+d4[i])/6);
+   let t=n*h,calc=f(y,false),C=0,sP=0,sp1=0,sp2=0;
+   energy=Math.max(energy,Math.abs(calc.E/E0-1));charge=Math.max(charge,Math.abs(calc.J-J0));minR=Math.min(minR,calc.minR);
+   for(let i=0;i<N;i++){peakR=Math.max(peakR,Math.abs(y[(i+1)%N]-y[i]));C+=2*y[2*N+i]*Math.cos(3*k*i)/N;sP+=y[N+i];sp1+=y[3*N+i];sp2+=y[5*N+i];if(e===0){exact=Math.max(exact,Math.abs(y[2*N+i]-initial[2*N+i]*Math.cos(w*t)),Math.abs(y[4*N+i]-initial[4*N+i]*Math.cos(w*t)))}}
+   mom=Math.max(mom,Math.abs(sP),Math.abs(sp1),Math.abs(sp2));peak3=Math.max(peak3,Math.abs(C));if(n===Math.round(.08/h))short=C/t**4;
+  }
+  assert(accErr<1e-12&&energy<1e-8&&charge<1e-9&&mom<1e-9,"conservation");
+  if(e===0)assert(peakR<1e-12&&peak3<1e-12&&exact<1e-9,"balanced exact solution");
+  else assert(Math.abs(short/B-1)<.008,"third harmonic "+JSON.stringify({N,j,A,a,b,e,short,B}));
+  return {N,j,A,a,b,e,h,B,short,accErr,energy,mom,charge,peakR,peak3,exact,minR};
+ }
+ let rows=[],ref=0,settings=[];
+ for(let [N,j] of [[24,2],[32,3],[40,4]])for(let [a,b] of [[1,-1],[1.4,-.6],[.8,-.7]])for(let e of [0,.25,1])settings.push([N,j,.2,a,b,Array(N).fill(1),e]);
+ for(let n=0;n<6;n++){let N=32;settings.push([N,3,.2,.5+rng(),-.5-rng(),Array.from({length:N},()=>.5+rng()),n%2===0?0:.25])}
+ for(let s of settings){let a=run(...s,.005),b=run(...s,.0025);rows.push(b);ref=Math.max(ref,Math.abs(a.peakR-b.peakR),Math.abs(a.peak3-b.peak3))}
+ assert(ref<1e-8,"refinement "+ref);
+ let max=Object.fromEntries(["accErr","energy","mom","charge","exact"].map(k=>[k,Math.max(...rows.map(r=>r[k]))]));
+ return {runs:settings.length*2,gradientComparisons:12*54,grad,ref,max,maxShortError:Math.max(...rows.filter(r=>r.e!==0).map(r=>Math.abs(r.short/r.B-1))),balancedMaxR:Math.max(...rows.filter(r=>r.e===0).map(r=>r.peakR)),rows};
+}
+console.log(JSON.stringify(certificate(),null,2));
+```
+
+Receipt:
+```json
+{
+  "runs": 66,
+  "gradientComparisons": 648,
+  "grad": 2.244873731349628e-11,
+  "ref": 2.767031280753035e-9,
+  "max": {
+    "accErr": 6.938893903907228e-17,
+    "energy": 5.218048215738236e-15,
+    "mom": 8.326672684688674e-16,
+    "charge": 6.374177037972786e-17,
+    "exact": 1.1921019726912618e-14
+  },
+  "maxShortError": 0.0020128261945212556,
+  "balancedMaxR": 8.060633933872254e-17,
+  "rows": [
+    {
+      "N": 24,
+      "j": 2,
+      "A": 0.2,
+      "a": 1,
+      "b": -1,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -6.869882904591501e-13,
+      "accErr": 2.3418766925686896e-17,
+      "energy": 5.218048215738236e-15,
+      "mom": 1.457167719820518e-16,
+      "charge": 2.0901863442489676e-17,
+      "peakR": 3.585408834338887e-17,
+      "peak3": 3.484202052037498e-17,
+      "exact": 5.140419340188274e-15,
+      "minR": 1
+    },
+    {
+      "N": 24,
+      "j": 2,
+      "A": 0.2,
+      "a": 1,
+      "b": -1,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.000003151455935741407,
+      "short": -0.0000031474814248474885,
+      "accErr": 2.0491421059976034e-17,
+      "energy": 1.1102230246251565e-15,
+      "mom": 2.498001805406602e-16,
+      "charge": 5.89471403817949e-18,
+      "peakR": 0.0005299869550875352,
+      "peak3": 0.000027342153913405513,
+      "exact": 0,
+      "minR": 0.9994700543978947
+    },
+    {
+      "N": 24,
+      "j": 2,
+      "A": 0.2,
+      "a": 1,
+      "b": -1,
+      "e": 1,
+      "h": 0.0025,
+      "B": -0.00001594524592416014,
+      "short": -0.000015925127744302845,
+      "accErr": 3.005257746154316e-17,
+      "energy": 1.9984014443252818e-15,
+      "mom": 2.498001805406602e-16,
+      "charge": 0,
+      "peakR": 0.002120203288614609,
+      "peak3": 0.00013825210466498247,
+      "exact": 0,
+      "minR": 0.997880463383987
+    },
+    {
+      "N": 24,
+      "j": 2,
+      "A": 0.2,
+      "a": 1.4,
+      "b": -0.6,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -6.869882904591501e-13,
+      "accErr": 1.4094628242311558e-17,
+      "energy": 5.218048215738236e-15,
+      "mom": 1.457167719820518e-16,
+      "charge": 2.0901863442489676e-17,
+      "peakR": 3.437709869734989e-17,
+      "peak3": 3.484202052037498e-17,
+      "exact": 5.140419340188274e-15,
+      "minR": 1
+    },
+    {
+      "N": 24,
+      "j": 2,
+      "A": 0.2,
+      "a": 1.4,
+      "b": -0.6,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.0000018718624556314231,
+      "short": -0.00000186909277756667,
+      "accErr": 1.2305694657710475e-17,
+      "energy": 1.887379141862766e-15,
+      "mom": 1.5959455978986625e-16,
+      "charge": 7.300471093266408e-18,
+      "peakR": 0.00028550314750833865,
+      "peak3": 0.000010710328113338683,
+      "exact": 0,
+      "minR": 0.9997145394015888
+    },
+    {
+      "N": 24,
+      "j": 2,
+      "A": 0.2,
+      "a": 1.4,
+      "b": -0.6,
+      "e": 1,
+      "h": 0.0025,
+      "B": -0.00000947095812216188,
+      "short": -0.000009456951394415102,
+      "accErr": 1.7858074129328217e-17,
+      "energy": 1.7763568394002505e-15,
+      "mom": 1.3877787807814457e-16,
+      "charge": 0,
+      "peakR": 0.0011422686817965909,
+      "peak3": 0.0000541807301549664,
+      "exact": 0,
+      "minR": 0.9988584121033508
+    },
+    {
+      "N": 24,
+      "j": 2,
+      "A": 0.2,
+      "a": 0.8,
+      "b": -0.7,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -6.869882904591501e-13,
+      "accErr": 1.6263032587282567e-17,
+      "energy": 5.218048215738236e-15,
+      "mom": 1.457167719820518e-16,
+      "charge": 2.0901863442489676e-17,
+      "peakR": 2.6445713927474948e-17,
+      "peak3": 3.484202052037498e-17,
+      "exact": 5.140419340188274e-15,
+      "minR": 1
+    },
+    {
+      "N": 24,
+      "j": 2,
+      "A": 0.2,
+      "a": 0.8,
+      "b": -0.7,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.0000016517419133331147,
+      "short": -0.0000016496219246035188,
+      "accErr": 1.4474099002681484e-17,
+      "energy": 1.5543122344752192e-15,
+      "mom": 1.249000902703301e-16,
+      "charge": 9.871745483775243e-18,
+      "peakR": 0.0003573498712379784,
+      "peak3": 0.000013681375882490005,
+      "exact": 0,
+      "minR": 0.9996426560901532
+    },
+    {
+      "N": 24,
+      "j": 2,
+      "A": 0.2,
+      "a": 0.8,
+      "b": -0.7,
+      "e": 1,
+      "h": 0.0025,
+      "B": -0.000008357226484635333,
+      "short": -0.000008346494927509682,
+      "accErr": 2.1123540396879054e-17,
+      "energy": 2.1094237467877974e-15,
+      "mom": 5.412337245047638e-16,
+      "charge": 0,
+      "peakR": 0.0014294360141576601,
+      "peak3": 0.00006920066174606852,
+      "exact": 0,
+      "minR": 0.99857065960093
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 1,
+      "b": -1,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -1.0482032722271967e-12,
+      "accErr": 4.7704895589362195e-17,
+      "energy": 1.9984014443252818e-15,
+      "mom": 2.1510571102112408e-16,
+      "charge": 1.8943837601327956e-17,
+      "peakR": 5.91453395410642e-17,
+      "peak3": 1.1909960864753266e-16,
+      "exact": 8.954642582992278e-15,
+      "minR": 1
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 1,
+      "b": -1,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.000005957301459249369,
+      "short": -0.000005948087823529337,
+      "accErr": 4.580754178751256e-17,
+      "energy": 1.3322676295501878e-15,
+      "mom": 3.3306690738754696e-16,
+      "charge": 1.3691864075892138e-17,
+      "peakR": 0.0007559483271898924,
+      "peak3": 0.00003455606041489784,
+      "exact": 0,
+      "minR": 0.9992440530732873
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 1,
+      "b": -1,
+      "e": 1,
+      "h": 0.0025,
+      "B": -0.00003014182611115643,
+      "short": -0.0000300951884644153,
+      "accErr": 6.266688556966216e-17,
+      "energy": 1.5543122344752192e-15,
+      "mom": 4.3021142204224816e-16,
+      "charge": 0,
+      "peakR": 0.0030238088267637285,
+      "peak3": 0.00017470716033783152,
+      "exact": 0,
+      "minR": 0.9969762036867917
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 1.4,
+      "b": -0.6,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -1.0482032722271967e-12,
+      "accErr": 2.862293735361732e-17,
+      "energy": 1.9984014443252818e-15,
+      "mom": 2.1510571102112408e-16,
+      "charge": 1.8943837601327956e-17,
+      "peakR": 5.605083861241405e-17,
+      "peak3": 1.1909960864753266e-16,
+      "exact": 8.954642582992278e-15,
+      "minR": 1
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 1.4,
+      "b": -0.6,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.000003527659825308303,
+      "short": -0.0000035212773003367548,
+      "accErr": 2.74574200181954e-17,
+      "energy": 9.992007221626409e-16,
+      "mom": 3.469446951953614e-16,
+      "charge": 1.2121124193270293e-17,
+      "peakR": 0.0007749914633593655,
+      "peak3": 0.000017496398205843282,
+      "exact": 0,
+      "minR": 0.9992250085366406
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 1.4,
+      "b": -0.6,
+      "e": 1,
+      "h": 0.0025,
+      "B": -0.000017848703773193496,
+      "short": -0.000017816423419317762,
+      "accErr": 3.8272336688738307e-17,
+      "energy": 2.220446049250313e-15,
+      "mom": 3.608224830031759e-16,
+      "charge": 0,
+      "peakR": 0.0031014006063841554,
+      "peak3": 0.00008849128314660377,
+      "exact": 0,
+      "minR": 0.9968985993936158
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 0.8,
+      "b": -0.7,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -1.0482032722271967e-12,
+      "accErr": 3.3393426912553537e-17,
+      "energy": 1.9984014443252818e-15,
+      "mom": 2.1510571102112408e-16,
+      "charge": 1.8943837601327956e-17,
+      "peakR": 4.2492049737048244e-17,
+      "peak3": 1.1909960864753266e-16,
+      "exact": 8.954642582992278e-15,
+      "minR": 1
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 0.8,
+      "b": -0.7,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.0000031207697796123934,
+      "short": -0.0000031158592473446892,
+      "accErr": 3.198396408832238e-17,
+      "energy": 1.7763568394002505e-15,
+      "mom": 2.914335439641036e-16,
+      "charge": 1.4960931189115893e-17,
+      "peakR": 0.000510233923413526,
+      "peak3": 0.00001730008105575476,
+      "exact": 0,
+      "minR": 0.9994897660765865
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 0.8,
+      "b": -0.7,
+      "e": 1,
+      "h": 0.0025,
+      "B": -0.000015789984890554993,
+      "short": -0.000015765132210738474,
+      "accErr": 4.423544863740858e-17,
+      "energy": 2.1094237467877974e-15,
+      "mom": 3.0531133177191805e-16,
+      "charge": 0,
+      "peakR": 0.002041108317636068,
+      "peak3": 0.00008749910508240274,
+      "exact": 0,
+      "minR": 0.997958891682364
+    },
+    {
+      "N": 40,
+      "j": 4,
+      "A": 0.2,
+      "a": 1,
+      "b": -1,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -1.8687664398798e-12,
+      "accErr": 1.2576745200831851e-17,
+      "energy": 1.7763568394002505e-15,
+      "mom": 2.42861286636753e-16,
+      "charge": 1.4146096327392635e-17,
+      "peakR": 4.4191665843178236e-17,
+      "peak3": 9.389190813724468e-17,
+      "exact": 1.1921019726912618e-14,
+      "minR": 1
+    },
+    {
+      "N": 40,
+      "j": 4,
+      "A": 0.2,
+      "a": 1,
+      "b": -1,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.000008376914095079229,
+      "short": -0.000008362474533319715,
+      "accErr": 9.540979117872439e-18,
+      "energy": 1.5543122344752192e-15,
+      "mom": 2.498001805406602e-16,
+      "charge": 1.2858383655793906e-17,
+      "peakR": 0.0008741506081861311,
+      "peak3": 0.00003926746976154054,
+      "exact": 0,
+      "minR": 0.9992927441382127
+    },
+    {
+      "N": 40,
+      "j": 4,
+      "A": 0.2,
+      "a": 1,
+      "b": -1,
+      "e": 1,
+      "h": 0.0025,
+      "B": -0.000042384205286429856,
+      "short": -0.00004231111350099667,
+      "accErr": 4.228388472693467e-18,
+      "energy": 2.3314683517128287e-15,
+      "mom": 3.0531133177191805e-16,
+      "charge": 0,
+      "peakR": 0.0034960569446197795,
+      "peak3": 0.00019850862382658839,
+      "exact": 0,
+      "minR": 0.9971707943546466
+    },
+    {
+      "N": 40,
+      "j": 4,
+      "A": 0.2,
+      "a": 1.4,
+      "b": -0.6,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -1.8687664398798e-12,
+      "accErr": 7.37257477290143e-18,
+      "energy": 1.7763568394002505e-15,
+      "mom": 2.42861286636753e-16,
+      "charge": 1.4146096327392635e-17,
+      "peakR": 2.7734216832830924e-17,
+      "peak3": 9.389190813724468e-17,
+      "exact": 1.1921019726912618e-14,
+      "minR": 1
+    },
+    {
+      "N": 40,
+      "j": 4,
+      "A": 0.2,
+      "a": 1.4,
+      "b": -0.6,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.000004950041993477869,
+      "short": -0.000004940078419289417,
+      "accErr": 5.637851296924623e-18,
+      "energy": 3.9968028886505635e-15,
+      "mom": 2.1510571102112408e-16,
+      "charge": 1.4215648074650516e-17,
+      "peakR": 0.001139625066308278,
+      "peak3": 0.000029971874973122115,
+      "exact": 0,
+      "minR": 0.9988603749336917
+    },
+    {
+      "N": 40,
+      "j": 4,
+      "A": 0.2,
+      "a": 1.4,
+      "b": -0.6,
+      "e": 1,
+      "h": 0.0025,
+      "B": -0.00002504545154059266,
+      "short": -0.00002499506355090701,
+      "accErr": 2.4936649967166602e-18,
+      "energy": 3.3306690738754696e-15,
+      "mom": 2.3592239273284576e-16,
+      "charge": 0,
+      "peakR": 0.004561449149512797,
+      "peak3": 0.00015152286894315307,
+      "exact": 0,
+      "minR": 0.9954385508504873
+    },
+    {
+      "N": 40,
+      "j": 4,
+      "A": 0.2,
+      "a": 0.8,
+      "b": -0.7,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -1.8687664398798e-12,
+      "accErr": 8.673617379884035e-18,
+      "energy": 1.7763568394002505e-15,
+      "mom": 2.42861286636753e-16,
+      "charge": 1.4146096327392635e-17,
+      "peakR": 3.07451009276827e-17,
+      "peak3": 9.389190813724468e-17,
+      "exact": 1.1921019726912618e-14,
+      "minR": 1
+    },
+    {
+      "N": 40,
+      "j": 4,
+      "A": 0.2,
+      "a": 0.8,
+      "b": -0.7,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.000004386781040646018,
+      "short": -0.000004379089504174519,
+      "accErr": 6.938893903907228e-18,
+      "energy": 1.2212453270876722e-15,
+      "mom": 2.42861286636753e-16,
+      "charge": 2.5440211054309284e-17,
+      "peakR": 0.0005903757431342848,
+      "peak3": 0.00001966559463470062,
+      "exact": 0,
+      "minR": 0.9995223333047056
+    },
+    {
+      "N": 40,
+      "j": 4,
+      "A": 0.2,
+      "a": 0.8,
+      "b": -0.7,
+      "e": 1,
+      "h": 0.0025,
+      "B": -0.000022195551495816154,
+      "short": -0.0000221566294525321,
+      "accErr": 2.927345865710862e-18,
+      "energy": 1.5543122344752192e-15,
+      "mom": 2.7755575615628914e-16,
+      "charge": 0,
+      "peakR": 0.002361048549923442,
+      "peak3": 0.00009945874851214622,
+      "exact": 0,
+      "minR": 0.9980891904580765
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 1.2998728421516716,
+      "b": -1.0786504840943962,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -1.0482032722271967e-12,
+      "accErr": 5.117434254131581e-17,
+      "energy": 1.9984014443252818e-15,
+      "mom": 2.1510571102112408e-16,
+      "charge": 1.8943837601327956e-17,
+      "peakR": 6.607945256514182e-17,
+      "peak3": 1.1909960864753266e-16,
+      "exact": 8.954642582992278e-15,
+      "minR": 1
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 0.8303881930187345,
+      "b": -1.1430524818133563,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.0000067538671530009,
+      "short": -0.0000067436441433592706,
+      "accErr": 5.2258544713801314e-17,
+      "energy": 8.881784197001252e-16,
+      "mom": 6.800116025829084e-16,
+      "charge": 6.374177037972786e-17,
+      "peakR": 0.001273037972365765,
+      "peak3": 0.00004202324777505327,
+      "exact": 0,
+      "minR": 0.9987269620276342
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 1.1439061178825796,
+      "b": -0.5669364735949785,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -1.0482032722271967e-12,
+      "accErr": 2.710505431213761e-17,
+      "energy": 1.9984014443252818e-15,
+      "mom": 2.1510571102112408e-16,
+      "charge": 1.8943837601327956e-17,
+      "peakR": 4.690556866707454e-17,
+      "peak3": 1.1909960864753266e-16,
+      "exact": 8.954642582992278e-15,
+      "minR": 1
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 0.8656719792634249,
+      "b": -0.8873514251317829,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.000004635306109006498,
+      "short": -0.0000046282022804207905,
+      "accErr": 4.0657581468206416e-17,
+      "energy": 8.881784197001252e-16,
+      "mom": 8.326672684688674e-16,
+      "charge": 1.7649625521937856e-17,
+      "peakR": 0.0009743611851554205,
+      "peak3": 0.00002778886760158156,
+      "exact": 0,
+      "minR": 0.9990256388148446
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 0.5407874495722353,
+      "b": -1.4655671978835016,
+      "e": 0,
+      "h": 0.0025,
+      "B": 0,
+      "short": -1.0482032722271967e-12,
+      "accErr": 6.938893903907228e-17,
+      "energy": 1.9984014443252818e-15,
+      "mom": 2.1510571102112408e-16,
+      "charge": 1.8943837601327956e-17,
+      "peakR": 8.060633933872254e-17,
+      "peak3": 1.1909960864753266e-16,
+      "exact": 8.954642582992278e-15,
+      "minR": 1
+    },
+    {
+      "N": 32,
+      "j": 3,
+      "A": 0.2,
+      "a": 0.8164633950218558,
+      "b": -0.9686667274218053,
+      "e": 0.25,
+      "h": 0.0025,
+      "B": -0.000005165021979803621,
+      "short": -0.000005157175832994803,
+      "accErr": 4.4777549723651333e-17,
+      "energy": 8.881784197001252e-16,
+      "mom": 3.400058012914542e-16,
+      "charge": 2.7030515412779232e-17,
+      "peakR": 0.0010193923121827216,
+      "peak3": 0.000031498300861364985,
+      "exact": 0,
+      "minR": 0.9991168657412723
+    }
+  ]
+}
+```
+
+All final assertions succeeded in this run. Local execution only; no CI replay claimed. Manager handoff: M49 exact scalar scope accepted including receiver alias restrictions. Two-polarization equal-energy control exhibits exact symmetry-protected zero backreaction, while imbalance recovers the harmonic pressure channel. Does not establish spontaneous selection, a logarithmic arithmetic spectrum, or fundamental physical law. Recommend testing continuum moving-material kinetic terms and polarization symmetry breaking as a distinct physical mechanism, rather than another scalar constitutive sweep. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model statements; P1/G1 OPEN. Prior records and schedules preserved. No substantial fundamental discovery or decisive broad falsification; no notification.
