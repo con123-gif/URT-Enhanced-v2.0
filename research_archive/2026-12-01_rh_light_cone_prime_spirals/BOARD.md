@@ -3791,3 +3791,101 @@ Retain outstanding M35 lane tasks unless superseded:
 - Independent Audit: M35 gravity equilibrium/clock obstruction then M36 dimensional scaling, virial and finite-box limitations; no replay required unless a discrepancy found; prioritize unpaid audit.
 
 RESUME HERE: P1/G1 OPEN. No further generic scale-covariance or static gravitational equilibrium sweeps. Manager next investigate whether relativistic scale breaking and independently measured charge/mass permit a distinct physical mode threshold: first continuity/literature check of finite-mass complex scalar gravitating configurations and radial stability, distinguish conserved Noether charge from ADM mass and central preparation. If unavailable or only familiar turning-point criteria, consider open scattering of an independently generated soliton with independently calibrated exterior potential; compare bound-state level accumulation to ordinary Coulomb/power-law controls without claiming a nonlinear normal mode from a frozen potential. Do not use zeta data for calibration. No changes to old projects, protected workflows, gates or schedules; board assignments only, no direct specialist invocation. No notification warranted.
+
+
+## P-M37 — 2026-12-03 — relativistic scale breaking, same-charge stationary clocks and material controls
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, research state ea4e4f49, research log 2d220dbe, protocol ca67d897; M36 BOARD 994bc4df, all 14 specialist main records (including integration's two files), current main-file topic searches for boson stars, EKG, Noether charge and thin shells. No earlier dedicated EKG equilibrium calculation found in those files; older conversations and auxiliary archives not exhaustively recovered. Literature orientation (search excerpts, not full articles): Liebling/Palenzuela, Dynamical Boson Stars, Living Reviews in Relativity (2023), DOI 10.1007/s41114-023-00043-4; Mini boson stars in higher dimensions are radially unstable, DOI 10.1007/s10714-024-03287-9. The mini-boson-star mass maximum and the instability turning point are established literature, not discovery. M36 considered Newtonian reciprocal time evolution; this is an independent relativistic stationary boundary problem. No zeta/prime inputs or fitted constants.
+
+### Model and independent discriminator
+
+Use minimally coupled complex massive scalar, action integral sqrt(-g)[R/(16 pi G) - g^{ab} partial_a Phi* partial_b Phi - V(|Phi|²)], signature -+++, natural units. Write ds²=-alpha² dt²+B^-1 dr²+r² dOmega², B=1-2m/r, Phi=f(r) exp(-i omega t)/sqrt(4pi G); radius and time scaled by constituent inverse mass mu^-1, m in dimensionless units G mu M_ADM, omega in mu units, potential after rescaling U(f²)=f²+g f^{2p}/2 with g>=0, p=2 or 3. Physical mass and charge units hbar c/(G m_particle) and hbar c/(G m_particle²), radius hbar/(m_particle c), angular frequency m_particle c²/hbar. Couplings g dimensionless and independently varied; not asserted physical measured constants. With Z=omega²/alpha², rho=Z f²+B f'^2+U, P_r=Z f²+B f'^2-U, P_t=Z f²-B f'^2-U, Einstein and Klein-Gordon give m'=r² rho, alpha'/alpha=(m+r³ P_r)/(r² B), (alpha sqrt(B) r² f')'=alpha r² (U'(f²)-Z) f/sqrt(B). Require regular center m(0)=0, f'(0)=0; asymptotic alpha=1, f->0 and 0<omega<1. Time independent stress, nonzero conserved global U(1) charge Q=2 omega integral r² f²/(alpha sqrt(B)) dr, not the ADM mass. Classical field Q is continuous. Metric backreaction is solved, not prescribed. Spherical stationary ansatz does not simulate radial perturbations, gravitational collapse or spontaneous formation.
+
+Two integral cross-checks: multiply KG by f and integrate by parts to obtain integral alpha r² [sqrt(B) f'^2+(U'-Z) f²/sqrt(B)] dr=0. Komar mass for regular stationary asymptotically flat solution equals ADM mass, with active stress rho+P_r+2P_t=4Z f²-2U. Thus M=2 omega Q-2 integral alpha r² U/sqrt(B) dr in dimensionless units. Both independently quadrature-checked against the solved m and f derivatives. At finite outer boundary f=0 with residual f' not exactly zero, equality only approximate; no certified infinite-domain solution. Also checked the known equilibrium first-law relation dM/dQ=omega by centered finite differences along each smooth portion of the free branch, not an independent stability calculation or proof of the first law.
+
+Native frequency in stationary ansatz is the phase rotation rate of the complex field (relative to asymptotic normalized time), not a radial pulsation frequency, and phase is not directly visible to a stress-only detector. To discriminate a proposed universal scale, separately determine charge, mass and size, and a calibrated charge-sensitive phase reference if available; compare configurations with same Q but different ADM mass/size, and compare independent self-interaction measurements. A gravitational probe of static stress alone cannot infer omega by timing oscillations. Free model permits two stationary states with Q approximately .6, but M .58565424 vs .58987681, omega .91273656 vs .79531596 and R_99 11.60198 vs 5.64060, in native units. This is a numerical stationary counterexample to unique phase rate fixed by global charge alone (not a claim of two stable attractors). Along mini-boson-star family observed sampled mass maximum .63298985 near f0=.19, consistent with established .633 result. Adding independently chosen repulsive interactions changes sampled maxima to .78523703 (quartic g=10), 1.03153959 (quartic g=30), .71760619 (sextic g=100), and .84606534, .83468505, .66991558 for seeded random quartic coefficients 14.37890760,13.57170570,2.31087149 respectively. These are maxima on a finite central-amplitude sample, NOT certified extrema, marginal-stability frequencies, or global mass bounds. Even the first free turning point is familiar GR; charge-dependent branches and interaction-dependent scales do not identify arithmetic.
+
+### Executed certificate
+Local Python/SciPy BVP, OPENBLAS_NUM_THREADS=1. First attempted broader Gaussian seed failed maximum mesh nodes, preserved here; narrower Gaussian converged. Initial 15 free configurations then 77 configurations across seven groups (11 central values each), two matched-Q states with larger outer domain/tighter tolerances, 12 additional refined first-law runs, plus charge-root-search evaluations. All final checks completed. Across 77: largest relative Komar discrepancy 6.21916225e-10, KG integrated discrepancy 8.34429343e-10. Four first-law absolute discrepancies 5.04277996e-8, 8.16201449e-8, 1.23190937e-8, 6.49590048e-10. Matched Q errors below 3.4e-10. No dynamical stability eigenproblem, interval certificate, full infinite-domain error enclosure, independently replayed trajectories, experiment or physical observation. Central field amplitudes, seed, controls, target Q selected by investigator (Q=.6 chosen in observed overlapping branch range), no fit to zeta. Compactness sampled <1; regular-center BC at x=1e-5 approximates center; outer Dirichlet and Schwarzschild lapse matching are approximations. Sampled positive profile to tolerance does not certify node count between samples. For power control p=3 the model is an effective higher-order scalar theory, not a claim of a measured material.
+
+Reproduction (final executed logic):
+~~~python
+import numpy as np
+from scipy.integrate import solve_bvp,cumulative_trapezoid,simpson
+from scipy.optimize import brentq
+def run(f0,g,prev=None,L=22,tol=2e-7,pow=2):
+ x=np.linspace(1e-5,L,600)
+ def rhs(x,y,p):
+  F,D,M,A=y; w=p[0]; B=1-2*f0*M/x; z=2*f0*(w-A); Z=np.exp(z);U=F**2+g/2*f0**(2*pow-2)*F**(2*pow)
+  rho=Z*F**2+f0*B*D**2+U; P=Z*F**2+f0*B*D**2-U
+  Md=x*x*rho; Ad=(M+x**3*P)/(x*x*B); Bd=2*f0*(M/x**2-Md/x)
+  return np.array([D,-(2/x+f0*Ad+Bd/(2*B))*D+(-np.expm1(z)/f0+g*pow/2*f0**(2*pow-3)*F**(2*pow-2))*F/B,Md,Ad])
+ def bc(a,b,p):
+  return [a[0]-1,a[1],a[2],b[0],b[3]-np.log1p(-2*f0*b[2]/L)/(2*f0)]
+ if prev is None:
+  F=np.exp(-x*x/2); D=-x*F;M=cumulative_trapezoid(2*x*x*F**2,x,initial=0); A=-M[-1]/L+cumulative_trapezoid((M/x**2)[::-1],x[::-1],initial=0)[::-1]
+  y=np.array([F,D,M,A]);p=[-.7]
+ else:
+  y=prev.sol(np.minimum(x,prev.x[-1]));p=prev.p
+ s=solve_bvp(rhs,bc,x,y,p,tol=tol,max_nodes=16000)
+ if not s.success: print('FAIL',f0,g,pow,s.message,flush=True);return None,None
+ x=np.linspace(1e-5,L,10001);F,D,M,A=s.sol(x);B=1-2*f0*M/x;om=np.exp(f0*s.p[0]);Q=2*np.sqrt(f0)*simpson(x*x*F*F*np.exp(f0*(s.p[0]-A))/np.sqrt(B),x=x); mass=np.sqrt(f0)*M[-1]; rad=np.interp(.99*M[-1],M,x)/np.sqrt(f0)
+ assert np.min(B)>0 and np.min(F)>-1e-6 and om<1
+ U=F**2+g/2*f0**(2*pow-2)*F**(2*pow);al=np.exp(f0*A)
+ Iu=np.sqrt(f0)*simpson(x*x*al*U/np.sqrt(B),x=x);komar=abs(mass-(2*om*Q-2*Iu))/mass
+ grad=simpson(x*x*al*np.sqrt(B)*D*D,x=x);term=simpson(x*x*al/np.sqrt(B)*(-np.expm1(2*f0*(s.p[0]-A))/f0+g*pow/2*f0**(2*pow-3)*F**(2*pow-2))*F*F,x=x);kg=abs(grad+term)/grad
+ assert komar<2e-6 and kg<2e-6,(komar,kg)
+ row=[f0,g,pow,mass,Q,om,rad,1-min(B),max(s.rms_residuals),komar,kg]
+ print('ROW',row,flush=True);return s,row
+rng=np.random.default_rng(37);groups=[(0,2),(10,2),(30,2),(100,3),*[(float(g),2) for g in rng.uniform(1,20,3)]]
+out=[];base={}
+for g,pow in groups:
+ s=None;rows=[]
+ for f in [.01,.04,.08,.12,.16,.19,.22,.26,.30,.35,.40]:
+  s,r=run(f,g,s,pow=pow)
+  if s is None:break
+  rows.append(r)
+  if g==0:base[f]=s
+ a=np.array(rows);out.extend(rows);print('GROUP',g,pow,'sample peak',a[np.argmax(a[:,3]),:8],flush=True)
+assert len(base)==11
+pair=[]
+for lo,hi,seed in [(.08,.12,.12),(.30,.35,.32)]:
+ seed=min(base,key=lambda x:abs(x-seed));ss=base[seed]
+ def fun(f):
+  z,r=run(f,0,ss);assert z is not None;return r[4]-.60
+ root=brentq(fun,lo,hi,xtol=1e-10);z,r=run(root,0,ss,L=28,tol=5e-8);pair.append(r)
+ assert abs(r[4]-.60)<1e-6
+assert abs(pair[0][5]-pair[1][5])>.05
+print('PAIR',pair,flush=True)
+first=[]
+for f in [.08,.16,.26,.35]:
+ rs=[]
+ for d in [-.0001,0,.0001]:
+  z,r=run(f+d,0,base[f],L=26,tol=5e-8);rs.append(r)
+ a,b,c=rs;er=abs((c[3]-a[3])/(c[4]-a[4])-b[5]);first.append(er);assert er<2e-5
+print('SUMMARY',len(out),np.max(np.array(out)[:,9:11],axis=0),'first law',first,flush=True)
+~~~
+
+### Manager audit and allocation
+Retrieved all 14 main specialist records plus OBLIGATIONS. Three changed main blobs relative to M36: PG36 8a81febac, PCT36 db6a13db, AS41 e3034a7c. No claim 14 fresh results or exhaustive auxiliary inspection. Independent analytical checks:
+- PG36: bounded finite set of positive branchwise multiplicative charges forces q(a)^n bounded away from 0/infinity for all n, hence q(a)=1; rational rank bound on simple log dimensions correct, does not constrain path counts. From adjacent projectors P Q P=P/d², loss probability 4(d^-2-d^-4) sin²(Jt/2). Correct, not novel anyon physics or conserved log energy. No numerical peer replay.
+- PCT36: fixed charge kinetic minimization T>=J²/(2R) follows Cauchy; d2-d1=15-3P so tie gives bS=P-5, Omega²=f-4; nonnegative x requires Omega S/4<=J<=Omega S. Independent phase symmetries imply all J_n constants, projected damping sum torque zero, energy loss gamma times norm squared. Accept reduced beam scope, not physical damping realization.
+- AS41: e(n)/n strictly convex quadratic minimum 3(1+u)/2; nearest integer q with compatible N/L, q interval [(2q-4)/3,(2q-2)/3]. q=6,u=3 adjacent occupancy: two q->q directed hops 84 weight at 2 and two q->0 12 weight at 5, centroid 2.375, opposite four q->0 24 weight at 5. Independently correct atomic limit. Full finite hopping spectra are peer-reported and not independently replayed. Ground preparation is additional premise, not unitary attractor. Material-selected occupancy not primality.
+
+Retain M36 obligations for unchanged lanes, no duplicate queues, no direct invocation of specialists this cycle:
+- Integration: incorporate PG36, PCT36, AS41 only with analytical audit and scope; M35-37 as conventional controls, distinguish phase from pulsation; preserve previous priority anchors.
+- Exposition: add charge/mass/phase observability and fixed-Q two-branch protocol M37; avoid implying stress oscillates at omega; retain M35-36 measurement distinctions.
+- Prime Geometry: as PG36 proposes, continuity check physical connected-sum knot composition and native flux-tube energy; distinguish prime knots from integer primes, no arbitrary log length assignment; no fusion repeat.
+- Critical Threshold: test a justified local elastic interaction transferring modal angular momentum while preserving total, as PCT36 follow-up; no more projected damping sweep.
+- Cone Energy: retain inertia-independent rotor observable or exact exclusion; no gravity.
+- Arithmetic Spectrum: select a dynamically accessible preparation of AS41 clusters using independently measured losses/energy/atom number; no more static occupancy or mere spectroscopy sweep, avoid claiming relaxation in isolated unitary model.
+- Spiral Interactions: many-channel escape/return distribution with independent controls.
+- Log Time: detector visibility after parity obstruction, distinct from manager's stationary gravitating phase.
+- Zero Exclusion: reciprocal degeneracy with local energy exchange.
+- Scattering: actual adiabatic rotor separatrix versus frozen eigenbranch, not GR probe.
+- URT Spirals: reciprocal screened nonlocal optics with calibrated kernel, local/repulsive controls.
+- Spiral Computation: autonomous broadband conservative transfer, not prepared two-mode mixing.
+- Exact Certification: outstanding C42 finite-time/domain audit, then independently examine PCT36 local vs projected torque assumptions if capacity; no gravity duplication.
+- Independent Audit: outstanding M35-36 scope checks, then M37 Komar/charge normalization, finite boundary and phase visibility, NOT infer stability from sampled max.
+Status M37 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped stationary equations and local numerical results, independent audit pending. No broad RH falsification or fundamental discovery. Retire stationary mini-boson-star scale selection as sufficient arithmetic generator, not gravity or all dimensionless spectra. P1/G1 OPEN.
+RESUME HERE: no further stationary central-amplitude sweeps. Manager next investigate a genuinely discriminating temporal observable in independently calibrated exterior scattering of massive test waves on the self-consistent soliton background, compare Coulomb long-range accumulation, short-range and power-law controls, distinguish probe spectrum from full gravitating normal modes. If no arithmetic-specific invariant beyond known scattering, retire that channel rather than tuning a spectrum. No changes to old research, gates, protected workflows or schedules. No notification warranted.
