@@ -3141,3 +3141,81 @@ print('cases',len(models),'energy',max_en,'trajectory',max_q,'receiver',max_sq)
 ~~~
 
 Manager handoff: scoped CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent audit requested for algebraicity assumptions and passive observation module; target-rounded controls are deliberate false positives, not proposed generators. This is a restriction on exact identification and a practical calibration warning, not a decisive broad falsification or substantial new fundamental physical discovery. No user notification warranted. P1/G1 OPEN. RESUME HERE: retire static finite algebraic networks as sufficient exact prime-log clocks; do not repeat frequency sweeps. For genuine interacting geometry, focus on whether an independently measured nonlinear action has a composition law that is invariant under changes of preparation and material coefficients, subject to board overlap check. Previous research, protected workflows, gates and schedules unchanged.
+
+
+## P-I41 — 2026-12-03 — nonlinear product-field composition and a direct short-time correlation diagnostic
+
+Preflight AGENTS 8db0201d, continuity 61459cfd, state 9ae17501, log f75c47f2, protocol ca67d897; BOARD M41 b14ba552, previous MANUSCRIPT c3122857, OBLIGATIONS d616ecf0. Searched these and PRIME_GEOMETRY, CRITICAL_THRESHOLD, CERTIFICATION, LOG_TIME, SPIRAL_COMPUTATION, ARITHMETIC_SPECTRUM for logarithmic Schrödinger, gausson, tensor-product nonlinear separability: no exact match found; not exhaustive all auxiliary archives or original historical transcripts. I35/I36 product-changing occupation tests concern operator conversion in quantum Fock sectors, not this classical field amplitude composition. M41 assigns integration of PG40/PCT40/I40/C47/M40 (done), not a new vortex or piston. Separate Cathedral summary d548bf0d reports PASS 12:01:20 UTC, run 47096904041; unrelated to this certificate. Known precedent, not a new fundamental law: Bialynicki-Birula and Mycielski, Nonlinear wave mechanics, Annals of Physics 100 (1976), 62–93, DOI https://doi.org/10.1016/0003-4916(76)90057-9, selects logarithmic nonlinearity from composed-system factorization. The present contribution is a finite Cartesian lattice diagnostic of deviations from this constitutive law, not a novelty claim or fundamental nonlinear quantum mechanics.
+
+Model: a conservative classical complex envelope Z on an N by M Cartesian graph, norm sum |Z|²=1. Dimensionless time tau=Omega*t_phys for independently calibrated rate Omega>0, linear Hermitian real symmetric axes A,B (in units Omega), nonlinear onsite rate Omega F(r), relative cell density r=NM |Z_ij|² dimensionless. i Z'=AZ+Z B^T+F(r)Z elementwise, no time drive, arithmetic spectrum or zeta amplitude. Dimensionless energy H=<Z,AZ+ZB^T>+sum G(r)/(NM) with G'=F, real; multiply by common calibrated energy scale for a classical action-normalized field (e.g. total action times Omega). Norm and H conserved by Hamiltonian evolution iZ'=partial H/partial conjugate Z. Model is first-order envelope, not a relativistic local field theory or a physical tensor-product law for quantum particles. A Cartesian medium can have genuine nonlinear cross-coordinate correlations although its linear generator separates.
+
+For normalized product preparation Z_ij=a_i b_j, put x_i=N|a_i|², y_j=M|b_j|². At positive densities and i<k,j<l define minor m=Z_ij Z_kl-Z_il Z_kj. Linear terms cancel at this rank-one state because each axis gives a tangent vector to the rank-one manifold. Exact derivative
+ m'(0)=-i a_i a_k b_j b_l [F(x_i y_j)+F(x_k y_l)-F(x_i y_l)-F(x_k y_j)].
+With norm one, 1-Tr[(ZZ†)²]=2 sum |m|² by Cauchy–Binet (squared singular values sum to one), hence its leading tau² coefficient equals 2 sum |a_i a_k b_j b_l|² |D|² with D the bracket. This is measurable by coherent full-field tomography, not just intensities, and uses independently measured onsite response F. If F is C² on positive density and every positive rectangle has zero D, differentiating with respect to log x and log y implies rF'(r)+r²F''(r)=0, so F(r)=c log r+d. Conversely such F has all mixed differences zero. Universality requires all positive rectangles, not a single normalized finite preparation; arbitrary rectangles can be embedded in sufficiently large normalized arrays by reserving remaining weight, or by varying the physical intensity reference. For F=c log r with d=0 the full solution factorizes as a(t)b(t)^T when each separate axis follows the same constitutive law on its own relative density. This is exact wherever the solutions are defined and unique; for positive-density local trajectories ordinary smooth ODE uniqueness suffices. Additive constant d only changes common phase (avoid double-counting in factor solutions). The log form is derived from a strong separability premise, not from conservation itself. F(r)=(r^p-1)/p, p>0, has D=(x_i^p-x_k^p)(y_j^p-y_l^p)/p, generically nonzero. All compared laws have F(1)=0,F'(1)=1, so the leading correlation distinguishes nonlinear composition even under the same linearized onsite calibration. For log the density can approach zero; define Z log|Z|² continuously as zero at zero, and numerical clamp only at r<1e-300. No claim of arbitrary PDE well-posedness.
+
+Physical prediction: measure isolated-axis coupling rates and nonlinear phase-versus-local-intensity independently. Launch nonuniform separable input on a Cartesian waveguide/resonator array; phase-resolved reconstruction of the 2x2 minors at early calibrated times determines the mixed response and quadratic correlation coefficient without a fitted exponent. Compare equal linearized nonlinear slope, log constitutive hypothesis, power laws and random mixtures/axis couplings. Repeat with varied product preparation and intensity to test the functional equation rather than select a single special state. For uniform amplitude on either axis the diagnostic can vanish initially for nonlog F, so nonuniform input is essential. This exposes a route to a logarithm of multiplicatively composed *continuous* intensities under strong constitutive separability, not an integer factorization or independent prime log frequency law. Strong separability is not mandatory in a genuinely interacting material; local nonlinearity may legitimately make correlations. Finite lattice, ideal conservative envelope, investigator-selected response laws, no laboratory/CI or independent replay, no universal quantum claim. No inference of exact law from finite numerical controls.
+
+Executed local Python /tmp/pi41.py, NumPy/SciPy DOP853, OPENBLAS_NUM_THREADS=1, exit 0. Four axis coupling profiles (uniform, golden phi^-j, power j^-1.5, random), each 3 independently sampled normalized product preparations, 5 onsite response laws (log, powers .5,1,2 and random positive mixture with unit slope): 60 full product-grid integrations and 24 separate-axis integrations. Nine sample times through tau=2, all assertions passed. Max absolute dimensionless energy drift 9.37077637708228e-11; norm drift 1.538813521051452e-11; purity/minor identity discrepancy 3.077735288847805e-11 (mainly norm error); first derivative relative error at tau=1e-5 max 6.67259430449816e-5; log product independent-axis discrepancy 3.5603687806234483e-12. For power .5 coefficient range .0006027815580–.0581641748947, cubic .0023377361105–.289550512081, quintic .0119062274672–2.977949137655, random mixture .00357653105054–.566087527439. Final correlation ranges respectively .00397713798–.09163580023, .01156179318–.25356001751, .03253087852–.52257947507, .01488862220–.38581182639. Finite sampled errors, not certified interval bounds. No fit, no selected zeta targets. Model and controls chosen for diagnostic; the log law is explicitly a hypothesis/control, not generated from underlying microphysics.
+
+Reproduction (executed logic):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from itertools import combinations
+rng=np.random.default_rng(411203)
+N,M=3,4; C=N*M; phi=(1+np.sqrt(5))/2
+ij=list(combinations(range(N),2)); kl=list(combinations(range(M),2))
+def minors(z):
+ return np.array([z[i,j]*z[k,l]-z[i,l]*z[k,j] for i,k in ij for j,l in kl])
+def graph(n,kind):
+ v=np.arange(1,n,dtype=float)
+ w={'uniform':np.ones(n-1),'golden':phi**(-v),'power':v**(-1.5),'random':rng.uniform(.4,1.3,n-1)}[kind]
+ return np.diag(rng.uniform(-.4,.4,n))+np.diag(w,1)+np.diag(w,-1)
+models={'log':None,'sqrt':[(1,.5)],'cubic':[(1,1.)],'quintic':[(1,2.)]}
+w=rng.uniform(.1,1,3);w/=w.sum();models['random_power']=list(zip(w,rng.uniform(.3,2.,3)))
+def F(r,m):
+ if m is None:return np.log(np.maximum(r,1e-300))
+ return sum(w*(r**p-1)/p for w,p in m)
+def G(r,m):
+ if m is None:return r*(np.log(np.maximum(r,1e-300))-1)
+ return sum(w*(r**(p+1)/(p+1)-r)/p for w,p in m)
+def evolution(z0,lin,model,ts):
+ sh=z0.shape; S=z0.size
+ def rhs(t,z):
+  A=z.reshape(sh);return (-1j*(lin(A)+F(S*abs(A)**2,model)*A)).ravel()
+ sol=solve_ivp(rhs,(0,ts[-1]),z0.ravel(),t_eval=ts,rtol=2e-12,atol=2e-13,method='DOP853');assert sol.success
+ Z=sol.y.T.reshape((-1,)+sh)
+ e=np.array([np.vdot(z,lin(z)).real+G(S*abs(z)**2,model).sum()/S for z in Z]);n=np.array([np.sum(abs(z)**2) for z in Z])
+ return Z,max(abs(e-e[0])),max(abs(n-n[0]))
+me=mn=mp=mr=md=0.;rows=[];runs=0;sub=0
+for kind in ['uniform','golden','power','random']:
+ A=graph(N,kind);B=graph(M,kind)
+ for trial in range(3):
+  a=rng.uniform(.45,1.3,N)*np.exp(1j*rng.uniform(-np.pi,np.pi,N));a/=np.linalg.norm(a)
+  b=rng.uniform(.45,1.3,M)*np.exp(1j*rng.uniform(-np.pi,np.pi,M));b/=np.linalg.norm(b);z=a[:,None]*b[None,:]
+  x=N*abs(a)**2;y=M*abs(b)**2;ts=np.r_[0.,1e-5,2e-5,4e-5,.01,.1,.5,1.,2.]
+  for name,model in models.items():
+   Z,e,n=evolution(z,lambda u:A@u+u@B.T,model,ts);runs+=1;me=max(me,e);mn=max(mn,n)
+   f=F(x[:,None]*y[None,:],model);D=np.array([f[i,j]+f[k,l]-f[i,l]-f[k,j] for i,k in ij for j,l in kl])
+   pref=np.array([a[i]*a[k]*b[j]*b[l] for i,k in ij for j,l in kl]);d=-1j*pref*D
+   actual=np.array([minors(v) for v in Z]);pred=2*np.vdot(d,d).real
+   purity=np.array([1-np.trace((v@v.conj().T)@(v@v.conj().T)).real for v in Z])
+   check=np.max(abs(purity-2*np.sum(abs(actual)**2,axis=1)));mp=max(mp,check)
+   if name=='log':
+    aa,ea,na=evolution(a,lambda u:A@u,model,ts);bb,eb,nb=evolution(b,lambda u:B@u,model,ts)
+    sub+=2;me=max(me,ea,eb);mn=max(mn,na,nb)
+    sep=np.max(abs(Z-aa[:,:,None]*bb[:,None,:]));md=max(md,sep)
+    assert sep<2e-9 and np.max(abs(actual))<2e-9
+   else:
+    assert pred>0
+    err=np.linalg.norm(actual[1]/ts[1]-d)/np.linalg.norm(d);mr=max(mr,err);assert err<.005,(kind,trial,name,err)
+    rows.append((name,pred,2*np.sum(abs(actual[-1])**2)))
+   assert max(e,n,check)<2e-9
+print('full/sub',runs,sub,'energy',me,'norm',mn,'purity',mp,'derivative relative',mr,'product max',md)
+print('random law',models['random_power'])
+for name in models:
+ q=np.array([r[1:] for r in rows if r[0]==name])
+ if q.size:print(name,'coefficient range',q[:,0].min(),q[:,0].max(),'final correlation',q[:,1].min(),q[:,1].max())
+~~~
+
+Manager handoff: exact scoped mixed-minor identity and logarithmic constitutive characterization CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; independent audit requested. Not sufficient to infer RH as physics, neither decisive broad falsification nor substantial fundamental discovery. No user notification. P1/G1 OPEN. RESUME HERE: do not treat known logarithmic separability as new physical law, and do not sweep more static F functions. Investigate a specific microscopic reciprocal mechanism for such a constitutive response with independently measured conserved action and material coefficients only if distinct from manager finite-propagation field and specialist reaction/geometry lanes; integrate M41 only after audit. Previous research, old gates, protected workflows and schedules unchanged.
