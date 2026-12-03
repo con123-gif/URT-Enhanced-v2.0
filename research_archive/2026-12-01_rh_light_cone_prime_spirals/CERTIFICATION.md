@@ -6498,3 +6498,122 @@ print('controls',rows,'curved maximum',maxratio,'flat maximum',maxflat,'max refi
 ~~~
 
 RESUME HERE / manager handoff: independent C37 accepts scoped I30 whole-cell construction, Klein constant, IMS bound, I31 Fourier and Parseval refinement. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, P1/G1 OPEN. The guaranteed mesh requires >11 billion whole-cell channels even after I31 refinement; no practical hardware claim. Do not repeat receiver mesh sweeps; improve only if measured local energy budgets or a distinct operational readout exist. Next certification assignment should follow manager's nonflat coupled-wave observable if mathematically specified; do not duplicate the manager's pair calculation. No substantial fundamental discovery or decisive falsification of RH-as-physics, no user notification. Prior work and schedules preserved.
+
+
+## C38 — 2026-12-03 02 UTC — independently certified sharp product-band guard, physical readout resource scaling and swap derivative
+
+Preflight: root AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, latest BOARD f300ec7bd2f1edac4f3f8126cc60f1ce9d055904 (M32 explicitly assigns finite band and swap derivative, not manager pulse), PRIME_GEOMETRY b603d328af7d3e50974f0f1e9ae472e33a58f0d0 (PG30/31), CERTIFICATION 0dd3b4d814e0419c290fc969dab834116871d607 (C37), OBLIGATIONS I32 and MANUSCRIPT latest tails reviewed. Previous C37 preserved. Older Cathedral-only archives and full earlier transcripts and CI not exhaustively read; independent RH lane, no Cathedral changes. Physical hypothesis: native separable product modes can be reliably distinguished by their multiplicities using conservative local oscillators and calibrated finite-time readout; determine the maximum frequency-error guard, including bounded material uncertainty, without tuning to individual prime labels. This tests feasibility and generic controls, not a new arithmetic law. Model and Gaussian readout choices are investigator assumptions.
+
+### Independent exact audit and sharper guard
+For N by N equal inertia fixed-end mixed-difference array, h=pi/(N+1), z_j=2 sin(h j/2)/h, w_mn=z_m z_n, and physical frequency omega0 h² w_mn, omega0=sqrt(K/M). The PG30 concavity proof is valid: for x=h exp(u)/2, the second derivative of log sin x is x(cot x-x csc²x)<0 since sin x cos x < x. Hence at given product r<=N the smallest w is z_1 z_r, attained by (1,r), and every product r>=B+1 has w>=z_1 z_(B+1) for B+1<=N, by reducing indices continuously and monotonicity. The sine Taylor lower bound and PG30 sufficient e_B+delta(B+1)<1/2 follow. Min-max for positive plaquette stiffness disorder is valid since the perturbation obeys (1-delta) A^T A <= A^T diag(1+d_i) A <= (1+delta) A^T A. Not applicable to arbitrary conventional gradient or inertia perturbation. The impulse trace is a correct multiplicity observable with complete calibrated orthonormal ports, not one port. Positive Mellin threshold is a convergence property, not a stability law or log-energy generator.
+
+New sharp worst-case guard: let a=sqrt(1-delta), b=sqrt(1+delta), and g=a z_1 z_(B+1)-(B+1/2). For 1<=r<=B+1 the lower margin a z_1 z_r-(r-1/2) decreases with r because z_(r+1)-z_r <=1 and a z_1<=1. Every upper margin at r<=B is >=1/2-(b-1)B >=1/2-(1-a)(B+1) >=g, since a+b<=2 and z_1 z_(B+1)<=B+1. All outside lines lie at least g above B+1/2 after applying the lower min-max bound. Thus if g>0, g is the exact smallest guaranteed dimensionless distance to a relevant bin edge over all admissible stiffness choices, and is attained by uniform softening 1-delta at (1,B+1). This is for preservation of the nominal grouped band membership for every perturbation, not a claim about any compensated bin-count accident. Any additional uniformly bounded absolute line-frequency error strictly below omega0 h² g preserves all bins. If g<=0 there is no positive worst-case guard; uniform softening places the first outside group at or inside the last boundary. Necessary stiffness tolerance for a positive guard even at infinite N is delta < 1-((B+.5)/(B+1))², asymptotically 1/B. Exact equality never suffices at finite N. Frequencies, not logarithms, are measured.
+
+Physical tradeoff: holding omega0 fixed, increasing N too far also decreases the absolute guard G=omega0 h² g. Write delta=d/(B+1), 0<=d<1 fixed. For h² B³=c bounded, g=(1-d)/2-c/24+O(1/B). For feasible g>0, necessarily h² B³=O(1): from z_1 z_r/r<=sin(hr/2)/(hr/2) and the outside criterion this sinc must exceed 1-O(1/B), so hr=O(B^-1/2) by positivity and the quadratic expansion on [0,pi/2]. Uniform expansion on bounded c then reduces the optimization to maximizing c[(1-d)/2-c/24]. With integer N spacing asymptotically dense in c near the maximum, N_opt~pi B^(3/2)/sqrt(6(1-d)) and G_opt/omega0~(3/2)(1-d)²/B³. This is the resource scaling of the specified fixed-K/M architecture and worst-case band calibration, not an impossibility bound for all physical prime counters. At B=64,d=0 exact optimal N=671, G/omega0=5.46700964298e-6; d=.5 N=948, G/omega0=1.36595983399e-6. B=512,d=0 N=14900, G/omega0=1.11122247763e-8; d=.5 N=21070, G/omega0=2.77785296120e-9. The required number of physical coordinates is N². No physical K or M calibrated. The finite search is exhaustive within N>=B+1: after its cutoff the bound h²[a(B+1)-(B+.5)] is smaller than the achieved G/omega0. N<B+1 outside the theorem's design class.
+
+### Finite-time physical readout
+Take real impulse trace C(u)=sum cos(w_j u), normalized time u=omega0 h² t, for the positive oscillator frequencies including the allowed bounded stiffness perturbation. Gaussian time window exp(-s²u²/2) gives spectral Gaussian line spread of dimensionless std s. Double the signed spectral measure on a positive bin [k-.5,k+.5] so an isolated positive line has count one. With normal CDF Phi, line contribution equals Phi((k+.5-w)/s)-Phi((k-.5-w)/s)+Phi((k+.5+w)/s)-Phi((k-.5+w)/s). For g>0, every center is at least g from relevant edges, and negative-frequency centers are outside all positive bins; per-bin error from all N² modes is <=4N² exp(-g²/(2s²)). Choose s=g/sqrt(2 log(4N²/e)) for desired e=.02 count units. Finite symmetric time interval |u|<=T adds <=(2N²/pi)*sqrt(pi/2)/s*erfc(T s/sqrt(2)) by |C|<=N² and the unit bin width. Choosing T=10/s makes this negligible at tested sizes. This is a sufficient deterministic windowing construction for ideal complete trace, not a universal lower bound on acquisition time, no statistical or apparatus noise, no claim all positive/negative spectral weights could be read by a single local port. With T fixed this readout is falsifiable: compare calibrated trace and reconstructed positive-bin areas; independent error budget must include damping, sample aliasing, port normalization and receiver gain before any hardware count claim. At B=32,d=.5, N=342, normalized physical half-duration omega0*t=5.58146686501e6 and N²=116964. At d=0,N=242 half-duration 1.36505557098e6. Acquisition uses an analytic Gaussian transfer and an independently evaluated small time-domain cosine quadrature, not full high-band data capture. No guarantee of an efficient physical primality test compared with ordinary algorithms.
+
+### Independent PG31 derivative audit
+With L=N+1, cosine edge basis e_m=sqrt(2/L)cos(pi*m*(i+1/2)/L), D u_m=+/-sqrt(lambda_m)e_m; the two swapped modes a,b with indices (1,n),(n,1), 4<=n<=L-2, have identical omega²=w0²+epsilon(lambda_1+lambda_n). Product-to-sum orthogonality gives sum e_1³ e_n=0, sum e_1² e_n²=1/L, so f_a³ f_b and f_a f_b³ sum to zero, and mixed square vertex w0^4/L². Under uniform quartic force, equal mode amplitude L/omega and phase difference theta, the term in dE_b/dt with mixed vertex is -3 beta p_b q_b q_a² w0^4/L². Unperturbed time mean of p_b q_b q_a²=-omega (L/omega)^4 sin(2theta)/8; self term integrates to zero over cycle. Hence exact derivative of (E_b(T)-E_b(0))/L² with respect to beta at zero is (3pi/4)(w0/omega)^4 sin(2theta), E_a opposite. Smooth finite-dimensional flow permits differentiation on a fixed finite time interval, with other initially empty mode energies O(beta²) at fixed N,T. Does not justify uniform long-time, nonlinear eigenbranch, or size-independent remainder. This is a phase-dependent energy exchange, not a prime-specific response. Independent sensitivity ODE solves the derivative itself with full unperturbed strain forcing; no repeat of peer's full nonlinear finite-beta sweeps. Periodic subsystem charge conservation follows directly from row/column telescoping, and fixed outer zero rows/columns break these nontrivial shifts. Accept PG31 scoped result.
+
+### Executed numerical results
+Local Python 3, NumPy 2.3.5 SciPy 1.17.0, OPENBLAS_NUM_THREADS=1 python /tmp/c38.py and /tmp/c38_swap.py, both exit 0. 28 exact-in-formula discrete size optimizations and 9 exhaustive finite-band guard comparisons; 36 Gaussian-windowed native, extreme-soft/hard and independent bounded line-jitter controls, 27 ordinary acoustic/power/random frequency null comparisons, 9 independent sparse local stiffness eigensolves (uniform extreme, seeded random, spatial cubic power-law weights), 18 single-line direct cosine quadrature comparisons at two time refinements, and 96 independent swap sensitivity integrations with native/gradient controls and phase variations. Max guard comparison error 7.105427357601002e-15, line count error 6.689461473641245e-7, analytic finite-time truncation bound 6.659302142438321e-17, direct cosine quadrature/refinement discrepancy 3.3306690738754696e-16, normalized modal energy error 1.1102230246251565e-16. At B=32 both ordinary sum-type controls misclassified 31 of 32 bins in matched units, random bank 24--30; these controls are spectral nulls, random line jitter is not a local material disorder model (local disorder checked separately). At B=512 all four optimal guards were within 1.28% of asymptotic scaling. Sparse stiffness uniform-soft guard saturates (within 1e-11). Sensitivity: max normalized vertex discrepancy 2.64552654434621e-15, energy slope discrepancy 8.74927907901224e-12, opposite slope sum 1.7501389226737274e-11. All assertions succeeded. No CI, laboratory, calibrated dissipative dynamics, full large-array time-domain trace or interval arithmetic. No new physical-law discovery.
+
+Reproduction (executed /tmp/c38.py):
+~~~python
+import numpy as np
+from scipy.special import ndtr,erfc
+from scipy import sparse
+from scipy.sparse.linalg import eigsh
+rng=np.random.default_rng(381203)
+def guard(N,B,d):
+ h=np.pi/(np.asarray(N)+1);delta=d/(B+1);z=lambda j:2*np.sin(h*j/2)/h
+ return h*h*(np.sqrt(1-delta)*z(1)*z(B+1)-B-.5)
+def opt(B,d):
+ asym=np.pi*B**1.5/np.sqrt(6*(1-d));hi=max(B+2,int(np.ceil(4*asym)))
+ N=np.arange(B+1,hi+1);v=guard(N,B,d);j=np.argmax(v);n=int(N[j]);g=v[j]
+ tail=(np.pi/(hi+2))**2*(np.sqrt(1-d/(B+1))*(B+1)-B-.5)
+ assert g>0 and g>tail and n<hi
+ return n,g
+maxdev=0
+for B in [8,16,32,64,128,256,512]:
+ for d in [0,.25,.5,.9]:
+  N,G=opt(B,d); asym=1.5*(1-d)**2; ratio=G*B**3/asym
+  print('opt',B,d,N,G,ratio,flush=True)
+  if B==512: maxdev=max(maxdev,abs(ratio-1))
+assert maxdev<.1
+rows=0;maxgap=0.;maxmass=0.;maxtrunc=0.;maxnull=0
+for B in [8,16,32]:
+ for d in [0,.25,.5]:
+  N,G=opt(B,d);h=np.pi/(N+1);g=G/h**2;delta=d/(B+1);z=2*np.sin(h*np.arange(1,N+1)/2)/h
+  w=(z[:,None]*z[None,:]).ravel();r=(np.arange(1,N+1)[:,None]*np.arange(1,N+1)[None,:]).ravel();mask=r<=B
+  a=np.sqrt(1-delta);b=np.sqrt(1+delta)
+  measured=min(np.min(a*w[mask]-(r[mask]-.5)),np.min(r[mask]+.5-b*w[mask]),np.min(a*w[~mask]-(B+.5)))
+  maxgap=max(maxgap,abs(measured-g));assert abs(measured-g)<2e-12
+  target=.02;s=g/np.sqrt(2*np.log(4*N*N/target));T=10/s
+  trunc=(2*N*N/np.pi)*np.sqrt(np.pi/2)/s*erfc(T*s/np.sqrt(2));maxtrunc=max(maxtrunc,trunc)
+  def count(w):
+   out=[]
+   for k in range(1,B+1):
+    l,u=k-.5,k+.5
+    out.append(np.sum(ndtr((u-w)/s)-ndtr((l-w)/s)+ndtr((u+w)/s)-ndtr((l+w)/s)))
+   return np.array(out)
+  true=np.bincount(r[mask],minlength=B+1)[1:]
+  for lab,v in [('native',w),('uniform_soft',a*w),('uniform_hard',b*w),('independent_line_jitter',w*rng.uniform(a,b,w.size))]:
+   err=np.max(abs(count(v)-true));maxmass=max(maxmass,err);rows+=1;assert err+trunc<target
+  for lab,v in [('acoustic',np.sqrt((z[:,None]**2+z[None,:]**2)/2).ravel()),('power',((z[:,None]**4+z[None,:]**4)/2)**.25),('random_frequency',w*rng.uniform(.8,1.2,w.size))]:
+   err=np.count_nonzero(np.rint(count(v.ravel())).astype(int)!=true);maxnull=max(maxnull,err);print('null',B,d,lab,err)
+  print('readout',B,d,N,'gap',g,'maxerror',maxmass,'physical half-time omega0*t',T/h**2,'trunc_bound',trunc)
+for d in [.25,.5,.9]:
+ B=8;N,G=opt(B,d);h=np.pi/(N+1);delta=d/(B+1);g=G/h**2
+ D=sparse.diags([np.ones(N),-np.ones(N)],[0,-1],shape=(N+1,N),format='csr');A=sparse.kron(D,D,format='csr')
+ z=2*np.sin(h*np.arange(1,N+1)/2)/h;w=np.sort((z[:,None]*z[None,:]).ravel());r=np.sort((np.arange(1,N+1)[:,None]*np.arange(1,N+1)[None,:]).ravel());m=np.count_nonzero(r<=B)
+ for weights in [np.full(A.shape[0],1-delta),1+rng.uniform(-delta,delta,A.shape[0]),1+delta*np.linspace(-1,1,A.shape[0])**3]:
+  K=A.T@sparse.diags(weights)@A;freq=np.sqrt(np.sort(eigsh(K,k=m+2,sigma=0,which='LM',tol=1e-11,return_eigenvectors=False)))/h**2
+  margin=min(np.min(freq[:m]-(r[:m]-.5)),np.min(r[:m]+.5-freq[:m]),freq[m]-B-.5)
+  assert margin>=g-2e-8
+  print('local',d,N,margin,g)
+B=4;N,G=opt(B,.25);h=np.pi/(N+1);g=G/h**2;s=g/np.sqrt(2*np.log(4*N*N/.02));T=10/s
+z=2*np.sin(h*np.arange(1,N+1)/2)/h;w=(z[:,None]*z[None,:]).ravel()*np.sqrt(1-.25/(B+1));sel=np.r_[w[:B+1],w[-1]]
+maxquad=0.;maxenergy=0.
+for k in [1,2,4]:
+ l,u=k-.5,k+.5
+ def evalq(M):
+  t=np.linspace(0,T,M+1);ker=np.empty_like(t);ker[0]=u-l;ker[1:]=(np.sin(u*t[1:])-np.sin(l*t[1:]))/t[1:];ker*=np.exp(-.5*(s*t)**2)*2/np.pi
+  c=np.cos(sel[:,None]*t);ss=np.sin(sel[:,None]*t);E=(c*c+ss*ss)/2
+  return np.trapezoid(c*ker,t,axis=1),np.max(abs(E-.5))
+ M=int(np.ceil(T*(w.max()+B+1)*8));v,e=evalq(M);v2,e2=evalq(2*M)
+ exact=ndtr((u-sel)/s)-ndtr((l-sel)/s)+ndtr((u+sel)/s)-ndtr((l+sel)/s)
+ maxquad=max(maxquad,np.max(abs(v2-exact)),np.max(abs(v-v2)));maxenergy=max(maxenergy,e,e2)
+assert maxquad<1e-9 and maxenergy<1e-14
+print('summary',rows,'maxguard_error',maxgap,'maxline_mass_error',maxmass,'maxtrunc',maxtrunc,'maxquad',maxquad,'energy',maxenergy,'maxnull',maxnull,'asymptotic_B512_maxdev',maxdev)
+~~~
+
+Reproduction (executed /tmp/c38_swap.py):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy import sparse
+rng=np.random.default_rng(381204)
+max_vertex=0.;max_slope=0.;max_eq=0.;rows=0
+for L in [9,13,17]:
+ N=L-1;D=sparse.diags([np.ones(N),-np.ones(N)],[0,-1],shape=(L,N),format='csr');A=sparse.kron(D,D,format='csr');h=np.pi/L
+ for n in [4,5,6,L-2]:
+  a=np.kron(np.sin(h*np.arange(1,L)),np.sin(h*n*np.arange(1,L)))*2/L;b=a.reshape(N,N).T.ravel();fa=A@a;fb=A@b
+  w0=np.sqrt(np.dot(fa,fa));vertices=np.array([np.dot(fa**3,fb),np.dot(fa,fb**3),np.dot(fa**2,fb**2)-w0**4/L**2])/ (w0**4/L**2)
+  max_vertex=max(max_vertex,np.max(abs(vertices)))
+  for eta in [0,.3]:
+   lam=lambda m:4*np.sin(h*m/2)**2;w=np.sqrt(w0*w0+eta*h*h*(lam(1)+lam(n)))
+   for theta in [0,np.pi/4,-np.pi/4,float(rng.uniform(-np.pi,np.pi))]:
+    def f(t,z):
+     strain=L/w*(fa*np.cos(t)+fb*np.cos(t+theta));F=-np.array([fa@(strain**3),fb@(strain**3)])/(L*w)
+     return np.r_[z[2:],-z[:2]+F]
+    so=solve_ivp(f,(0,2*np.pi),np.zeros(4),rtol=2e-11,atol=2e-13,method='DOP853');assert so.success
+    z=so.y[:,-1];eb=np.cos(theta)*z[1]-np.sin(theta)*z[3];ea=z[0];exact=3*np.pi/4*(w0/w)**4*np.sin(2*theta)
+    max_slope=max(max_slope,abs(eb-exact));max_eq=max(max_eq,abs(ea+eb));rows+=1
+assert max_vertex<1e-10 and max_slope<1e-8 and max_eq<1e-8
+print('swap sensitivity',rows,'vertex',max_vertex,'slope',max_slope,'opposite energy slopes',max_eq)
+~~~
+
+RESUME HERE / manager handoff: PG30 finite-band rounding, positive stiffness min-max and PG31 swap derivative independently accepted within their exact scopes. New C38 sharp guard and optimized B^-3 absolute frequency-error scaling, Gaussian trace readout certificate CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, pending independent audit of the additional guard/window result. P1/G1 OPEN. Retain arithmetic multiplicities as a special geometry observable, not log dynamics, not prime energetic selection or RH evidence. No more generic product-array size sweeps; next certification follows a specific unresolved native physical prediction from the board, not manager's accelerated pulse lane. No substantial fundamental discovery or decisive broad falsification, no notification. Previous work and schedules preserved.
