@@ -33,6 +33,7 @@ exclude = [
   "research_archive/2026-12-02_q170_p8_kl_law_beta0/Q170_P8_KL_LAW.py",  # ~2 min (runs Q168): run by its [[check]] and [[job]]
   "research_archive/2026-12-02_q174_p8_barrier_face/Q174_P8_BARRIER_FACE.py",  # ~2 min (runs Q168): run by its [[check]]
   "research_archive/2026-12-03_q175_p8_beta_minus_09_strip/Q175_P8_STRIP.py",  # ~3 min (runs Q168): run by its [[check]] and [[job]]s
+  "research_archive/2026-12-03_q176_beta_shape/Q176_BETA_SHAPE.py",  # ~1.5 min (runs Q168): run by its [[check]]
 ]
 per_script_timeout = 120     # seconds
 budget_minutes = 20          # per run; the cursor resumes next run
@@ -3354,6 +3355,17 @@ claim = "native"
 gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q175_p8_beta_minus_09_strip/Q175_P8_STRIP.py"
 timeout = 420
+
+# Q176 (Claude, 2026-12-03): declared P/8 readout, invariant starts: T(beta) = T0 + u T1 exactly
+# (u = 1/(1 + e^{beta g1})); rigorous obstructions to per-start beta-quasiconvexity of H(w, beta) at the
+# Q168 D start (rise set not downward closed) and on [-9/10, -1/4]. Runs Q168 unmodified first. ~1.5 min.
+[[check]]
+id = "research.q176_beta_shape"
+stage = "research"
+claim = "native"
+gating = true
+run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q176_beta_shape/Q176_BETA_SHAPE.py"
+timeout = 300
 
 
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.

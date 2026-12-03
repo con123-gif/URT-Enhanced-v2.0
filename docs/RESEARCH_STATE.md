@@ -199,10 +199,11 @@ verdict is in `summary.md` on branch `cathedral-research-state`.
   - Readout χ² contraction: by 19/20 for every β ∈ [0, 8] (Q169 A), and by 39/40 for every β ∈ [−1, 0] (Q173, second-order x-pieces). So the local KL law (D̃ strictly decreasing when max|w/π − 1| ≤ 3/100) holds on all of [−1, 8], through β_c.
   - The global law D̃(Tw) ≤ D̃(w), with equality only at π_β, is proved on CI for **every real β ∈ [−1/4, 6] ∪ [195/32, 27/4]** (jobs `q173-kl-neg-0`, `q172-kl-cover-0-2`, `-2-4`, `-4-6`, and the retained tail of the timed-out `-6-8`; also β = 3 at rate 19/20, Q168).
   - Pending jobs: `q175-cover-*` for [6, 195/32] and [27/4, 8].
-  - On the barrier face w_barrier = 0 the law holds strictly at the points β = −9/10 and β = −1/2 (Q174: concave-tangent + second-order Taylor box test, 48k boxes). So the β_c failure at −0.908 does not reach −0.9 on that face. At β = −9/10 it also holds on the whole 4-D strip 0 ≤ w_barrier ≤ 1/256 (Q175, 135k boxes). The rest of the simplex at β = −9/10 (Q171) waits on jobs `q175-rest-a`, `-rest-b`.
+  - On the barrier face w_barrier = 0 the law holds strictly at the points β = −9/10 and β = −1/2 (Q174: concave-tangent + second-order Taylor box test, 48k boxes). So the β_c failure at −0.908 does not reach −0.9 on that face. At β = −9/10 it also holds on the whole 4-D strip 0 ≤ w_barrier ≤ 1/256 (Q175, 135k boxes). The rest of the simplex at β = −9/10 (Q171): `q175-rest-a` passed on CI (1/256 ≤ w_barrier ≤ 1/8, 2.06M boxes); `q175-rest-b` (1/8 ≤ w_barrier ≤ 1, contains π_β) was still running at Q176.
   - False at β = −0.908 (rigorous rise, Q168 D). The failure is far-field: the rise point and the float worst start sit on the face w_barrier = 0, while χ² and the local law still contract there (Q173). The float worst-ratio margin falls roughly linearly to 0 at β_c ≈ −0.907.
   - No χ²-only comparison can prove it (Q170 A). Not data processing (Q168).
-  - Sources: `research_archive/2026-12-0{1,2}_q16[7-9]*`, `2026-12-02_q17[0234]_*`.
+  - β-shape (Q176): T(β) = T₀ + u T₁ exactly, u = 1/(1+e^{βg₁}), so z′ is affine in u for a fixed start. But H(w, ·) is not quasiconvex in β: the Q168 D start rises at −23/25 and −227/250 yet descends at −1, −19/20, −9/10 (rigorous), and a start v breaks endpoint control on [−9/10, −1/4]. So β-slabs cannot be certified from endpoint theorems; β_c belongs to a moving maximiser.
+  - Sources: `research_archive/2026-12-0{1,2}_q16[7-9]*`, `2026-12-02_q17[0234]_*`, `2026-12-03_q17[56]_*`.
 
 - **24-clock holonomy.** For the 291,840-mode conditional operator, Tr K(θ)ⁿ is θ-independent for n < 24, and cos 24θ first appears at n = 24. This does **not** select the golden phase.
 
