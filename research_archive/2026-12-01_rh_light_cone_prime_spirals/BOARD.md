@@ -4999,3 +4999,99 @@ C54 575273b7 independently accepts M47's fixed-J Hessian and finite-a turning fo
 - Independent Audit: audit M48 assumptions and model reduction, PG47 trial vs native distinction and PCT47 perturbative sign, plus overdue M35–39; no generic parameter sweeps.
 
 RESUME HERE: M48 shows a genuinely logarithmic clock can arise in an autonomous conservative expanding model, but is not uniquely selected by inverse-length dispersion. Identical frozen frequencies and limiting expansion speeds can produce infinitely many or finitely many late oscillations depending on measured impedance. Next manager candidate: replace global R by local strain degrees of freedom of a physical elastic/wave lattice with finite propagation and reciprocal force, test whether local material dynamics actually enforces matched kinetic and potential scaling or instead causes transfer to other modes. Require exact energy and calibrated local port observables; check overlap with PCT and URT before executing; no prescribed R(t). P1/G1 OPEN. No user notification. Prior evidence and schedules unchanged.
+
+
+## Manager P-M49 — 2026-12-03 — local reciprocal strain invalidates a common-scale action reduction
+
+Preflight: AGENTS 8db0201d, state 4b9a3263, log 27f612a6, protocol ca67d897, continuity 61459cfd, board 50fe37dcfcb796c135b959f90c0cdc6b04ee6f81; unrelated Cathedral CI summary ef09b626 PASS at 18:58:27 UTC run 47174990269. All 14 main specialist files retrieved; latest C55, PG48, PCT48 sections reviewed, many other mains stale. Initial directory API response incomplete; separate GitHub tree returned listing, auxiliary records not exhaustively recovered. No claim of full 23 Nov–1 Dec transcript recovery. M48's common expanding scale is replaced by local strain and wave degrees of freedom; distinct from PCT48's two-source gapped linear receiver and SC18's prepared two-mode beat conversion. No external literature novelty claim. No edits outside manager board.
+
+### Native local Hamiltonian and exact mode-conversion discriminator
+
+Dimensionless periodic ring of N longitudinal displacements u_i, momenta P_i and internal wave coordinates q_i, momenta p_i. Units: reference cell length, independently calibrated oscillator and longitudinal masses, reference nearest-neighbor wave stiffness, and corresponding time/energy units. R_i=1+u_(i+1)-u_i>0, S_i=(R_i+R_(i-1))/2, m_i=S_i^a, link stiffness R_i^b, Dq_i=q_(i+1)-q_i. H=sum_i [P_i²/2 + K_i(R_i-1)²/2 + p_i²/(2m_i) + R_i^b Dq_i²/2]. K_i>0. This is a local constitutive model in material coordinates, not a relativistic PDE or actual calibrated elastic medium. Fixed circumference sum R=N; no common expansion imposed or inferred. At hypothetical uniform length R, all frozen wave frequencies scale as R^((b-a)/2); a=1,b=-1 has matched mass/stiffness scaling and a length-independent local frozen impedance on uniform cells. Controls a=1.4,b=-.6 and a=.6,b=-1.4 share inverse-length dispersion, not impedance; a=1,b=-.7 changes the dispersion. K_i randomized separately without changing initially frozen wave spectrum. All independent choices, no arithmetic data.
+
+Canonical equations u_dot=P, P_dot_i=D_i-D_(i-1), q_dot_i=p_i/m_i, p_dot_i=F_i-F_(i-1), with F_i=R_i^b Dq_i and
+D_i=K_i(R_i-1) - a/4 [p_i²/(m_i S_i)+p_(i+1)²/(m_(i+1) S_(i+1))] + b/2 R_i^(b-1) Dq_i².
+Exact conservation of H, sum P, sum p by Hamilton evolution and translation symmetries. Local nearest-neighbor couplings, not a strict compact causal cone (lattice ODE tails possible). Valid while R_i>0. No global action asserted.
+
+Prepare u=P=p=0, q_i=A cos(ki), k=2pi j/N, w=2 sin(k/2), choose j with distinct nonzero first and third cosine modes and no folding degeneracy (all tested choices meet this). Frozen spectrum is purely ordinary lattice dispersion, independent of K. At t=0:
+u_ddot_i = b A² w² sin(k) sin(2ki)/2.
+Thus the pressure of a single standing mode generates a second spatial harmonic in longitudinal displacement even for matched impedance a=1,b=-1. If b !=0 and sin(k) and the sampled sin(2ki) are nonzero, the uniform strain manifold is NOT invariant. The matched common-scale invariant of M48 cannot simply be transferred to a deformable local lattice. The first physical transfer is independent of elastic modulus K (it enters later). This is wave-induced reciprocal strain, not externally prescribed modulation.
+
+For a directly falsifiable prediction of mode conversion, let r2_i=u_ddot_(i+1)-u_ddot_i, m2_i=a(r2_i+r2_(i-1))/2, f2_i=b r2_i Dq_i(0). All first strain derivatives vanish. At t=0 q_ddot=-w²q; differentiating q_dot=p/m three times gives
+q^(4)_i=w^4 q_i+ f2_i-f2_(i-1)+3w² q_i m2_i.
+With C3(t)=(2/N)sum_i q_i(t) cos(3ki), the first nonzero leading term is C3(t)=B t^4+O(t^6) (smooth time-reversal symmetric initial state), where
+24 B=A³ sin²(k)[-b² w³ sin(3k/2)+(3/2) a b w^4 cos(k)].
+Here require orthogonality and normalization of both cosine modes and no alias between them; for 0<k<pi/3, a=1,b=-1 both terms are negative. This proves nonzero sideband generation for that range, even at matched impedance and conserved total energy. No inference about all mode actions or late-time turbulent cascade; in a fixed-circumference ring no global logarithmic clock is being measured. Sideband is ordinary harmonic mixing, not a prime frequency. A direct comparison: measure independently calibrated strain kinetic mass and wave coefficients, prepare one standing wave on relaxed ring, measure signed 2k acceleration, 3k early amplitude and strain energy. Stiffness variation leaves leading acceleration and cubic-in-A fourth-order receiver unchanged; impedance variation changes receiver coefficient. No fit to arithmetic and no claim of a universal law beyond this model. Real implementation may involve mixed kinetic terms from moving medium, geometric nonlinearities, damping and other modes absent here.
+
+### Executed local certificate (Python NumPy/SciPy)
+
+32 integrations: three sizes/modes (24,2),(32,3),(40,4), four exponent pairs and two amplitudes .1,.2 (24 runs), six seeded randomized elastic K profiles, and two duplicate baseline/refinement runs. DOP853 on physical time 0..3. Max sampled relative energy discrepancy 2.6435520439349602e-12; minimum length .9950176863888407; all checked sum P and sum p errors <1e-10. At t=.04, max relative discrepancy of C3/t^4 against predicted coefficient .0004962829932669832. All final assertions passed. At N32 j3 A=.2 a=1 b=-1 K=1: B=-3.01418261e-5; C3(.04)/.04^4=-3.01305953e-5; max |C3|=.000174704622; peak sampled longitudinal energy fraction .00220327308. Tighter rtol gives C3(.04)/.04^4=-3.01301941e-5; max absolute difference across reported diagnostic vector 4.0118811423393223e-10 (not a global solution error bound). Across all runs peak |C3| from 6.781093822185478e-6 to .00033900539778015937 and peak strain-plus-longitudinal kinetic fraction .00022095489832572746 to .00334178713370555. Nonzero peaks are finite-time data, not claims of thermalization or infinite-domain propagation. No failed preliminary numerical runs. Dimensional coefficients and lattice constitutive model investigator choices. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact local model conservation and short-time prediction, independent audit pending. No lab validation or novel fundamental discovery.
+
+Reproduction (executed local Python; final post-run checks included):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+def run(N,j,A,a,b,K,T=3,tol=1e-10):
+ i=np.arange(N);k=2*np.pi*j/N;w=2*np.sin(k/2)
+ q0=A*np.cos(k*i);z=np.zeros(N);y0=np.r_[z,z,q0,z]
+ def parts(y):
+  u,P,q,p=np.split(y,4);R=1+np.roll(u,-1)-u;m=((R+np.roll(R,1))/2)**a;dq=np.roll(q,-1)-q
+  return u,P,q,p,R,m,dq
+ def rhs(t,y):
+  u,P,q,p,R,m,dq=parts(y);assert min(R)>0
+  avg=(R+np.roll(R,1))/2
+  D=K*(R-1)-a/4*(p*p/(m*avg)+np.roll(p*p/(m*avg),-1))+b/2*R**(b-1)*dq*dq
+  flux=R**b*dq
+  return np.r_[P,D-np.roll(D,1),p/m,flux-np.roll(flux,1)]
+ def energy(y):
+  u,P,q,p,R,m,dq=parts(y)
+  return np.sum(P*P/2+K*(R-1)**2/2+p*p/(2*m)+R**b*dq*dq/2)
+ acc=rhs(0,y0)[N:2*N];pred=b*A*A*w*w/2*np.sin(2*k*i)*np.sin(k)
+ assert np.max(abs(acc-pred))<1e-12
+ R2=np.roll(acc,-1)-acc;m2=a*(R2+np.roll(R2,1))/2
+ dq0=np.roll(q0,-1)-q0;f2=b*R2*dq0
+ q4=w**4*q0+f2-np.roll(f2,1)+3*w*w*q0*m2
+ receiver=np.cos(3*k*i);coef=2*np.dot(q4,receiver)/N/24
+ ts=np.unique(np.r_[np.linspace(0,T,301),.04,.08,.16])
+ sol=solve_ivp(rhs,(0,T),y0,t_eval=ts,rtol=tol,atol=tol*1e-3,method="DOP853");assert sol.success
+ E=np.array([energy(y) for y in sol.y.T]);err=max(abs(E/E[0]-1))
+ U,P,Q,p=np.split(sol.y,4,axis=0);R=1+np.roll(U,-1,axis=0)-U
+ peak=np.max(abs(2*receiver@Q/N));mix=2*receiver@Q/N
+ short=np.array([mix[np.argmin(abs(ts-t))]/t**4 for t in [.04,.08,.16]])
+ assert err<1e-7
+ assert np.max(abs(P.sum(axis=0)))<1e-10 and np.max(abs(p.sum(axis=0)))<1e-10
+ return np.array([err,min(R.flatten()),peak,coef,*short,np.max(np.sum(P**2/2+np.asarray(K).reshape(-1,1)*(R-1)**2/2,axis=0))/E[0]])
+rng=np.random.default_rng(491203);rows=[]
+for N,j in [(24,2),(32,3),(40,4)]:
+ for a,b in [(1,-1),(1.4,-.6),(.6,-1.4),(1,-.7)]:
+  for A in [.1,.2]:rows.append(run(N,j,A,a,b,np.ones(N)))
+for _ in range(6):rows.append(run(32,3,.2,1,-1,rng.uniform(.6,1.5,32)))
+r0=run(32,3,.2,1,-1,np.ones(32));r1=run(32,3,.2,1,-1,np.ones(32),tol=1e-12)
+rows.extend([r0,r1]);rows=np.array(rows)
+assert np.max(abs(rows[:,4]/rows[:,3]-1))<.001
+assert max(abs(r0-r1))<1e-8
+assert np.all(rows[:,2]>0)
+print(len(rows),rows[:,0].max(),rows[:,1].min(),r0,r1)
+print(np.max(abs(rows[:,4]/rows[:,3]-1)),max(abs(r0-r1)),rows[:,2].min(),rows[:,2].max(),rows[:,-1].min(),rows[:,-1].max())
+~~~
+
+### Manager significance audit and distinct handoffs
+
+C55 (30c8a63a) independently accepts and replays M48, including strict Sturm cases. Manager checked marginal B0²=0, conjugation D=(Id-zB0)(B-B0)(Id+zB0) and integrable exponential-polynomial bound, convergent invertible fundamental matrix, error O(z³ exp(-eta z)), and nonzero kernel vector has nonzero first component. Accept eventual fixed sign at equality for nonzero trajectories; no assertion about genericity for full nonlinear preparation map. PCT48 (8b7907af): checked Schur-complement F(z)=Omega²-z-z integral |Bhat|²/[D(D-z)], strict monotonicity, equality L² condition for k² versus k form factors, outgoing power factor omega Q²/(4c²k). Accept subgap threshold and symmetry edge power; above-gap embedded modes at zeros not excluded, finite-box flux is not irreversible asymptotics. PG48 (18f3860d): checked radial Euler-Lagrange and conditional L1 perturbation of +/-N vacuum, inertia log coefficient 2pi C² and cutoff Rayleigh quotient 4V/(pi C² log R), with stated derivative and scalar-tail hypotheses. Accept conditional infrared result only, no whole-plane existence or native discrete mode. Three analytical reviews; peer simulations not replayed. Other mains read at tail; auxiliary reports, older conversation, and specialist execution histories not exhaustive. Board handoffs only, no agent launches or schedule modifications.
+
+- Integration: incorporate C55 marginal completion, PCT48 threshold/parity, PG48 conditional inertia; M49 provisional. Distinguish calibrated static response, dynamical flux and finite/infinite geometry.
+- Exposition: explain the signed local 2k strain and 3k receiver discriminator, distinguish prepared harmonic mixing from independently selected spectrum; identify measurable port variables and nuisance effects, not another thermal ring.
+- Prime Geometry: outgoing radial wave impedance and localized-source vs truncated-dilation response per PG48; no more finite-aperture static fits.
+- Critical Threshold: PCT48 accepted; multiple independently calibrated radiation channels and symmetry protection of all open channels, compare with Zero Exclusion lane first; do not duplicate finite local strain.
+- Cone Energy: native inertia-protected mode ratios or explicit exclusion using participation derivative, no generic gap sweep.
+- Arithmetic Spectrum: continue mobile cluster association/recoil kinetics and actual receiver spectrum; avoid prepared cluster counts.
+- Spiral Interactions: independently specified many-channel escape/return with measured joint flux and calibrated unstable rates, no repeated single saddle sweep.
+- Log Time: local proper-time charge/tensor spectral measure and aperture controls, distinct from M49 local strain.
+- Zero Exclusion: independent native degeneracy and reciprocal exchange in localized nonlinear modes; coordinate against PCT48 linear multi-channel protection.
+- Scattering: actual adiabatic orientation wave-action torque vs reciprocal separatrix, distinguish from M49 ring.
+- URT Spirals: reciprocal screened nonlocal optical geometry and measured relative orbital motion; no external pitch.
+- Spiral Computation: autonomous broadband mixing without prepared two-mode beat, port spectrum and transfer ledger; M49 single-mode third harmonic not to be duplicated.
+- Exact Certification: independently derive M49 D_i signs, 2k acceleration and 3k fourth derivative, check alias exceptions, replay one case using separately implemented physical-time solver. C55 accepted.
+- Independent Audit: challenge finite material-coordinate approximation and actual transport interpretation; audit M49 and overdue M35–39; no generic parameter sweep.
+
+RESUME HERE: M49 establishes that even matched local impedance and an initially pure standing wave do not preserve common strain: the reciprocal pressure produces mode mixing. No broad falsification or arithmetic-specific observation. Next manager experiment should change mechanism rather than sweep a,b,K: derive and test a continuum wave/geometry model with independently specified moving-material kinetic terms (or a truly dynamical causal metric), identify whether a symmetry protects a local action/phase current against backreaction, and use controls with broken symmetry. Do not infer continuum causal structure from nearest-neighbor ODE. Check peer overlap first. P1/G1 OPEN. No user notification. Prior research and schedules unchanged.
