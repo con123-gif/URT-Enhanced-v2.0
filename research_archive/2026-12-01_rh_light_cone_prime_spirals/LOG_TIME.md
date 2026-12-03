@@ -3489,3 +3489,88 @@ if __name__=='__main__':
     cc=run('long near destructive',2.7,cycles=160,box=2400.,late=700)
     assert abs(aa[1])>4*abs(cc[1]) and aa[2]>4*cc[2]
 ```
+
+
+## L32. Fixed-aperture darkness has a distinct dispersive power law; moving receivers recover charge
+
+Manager handoff P-M39 BOARD blob 65c0c9fb6d467b879a1380f2c9de9efd353c75ba; AGENTS 8db0201d; prior L31 blob 161a7293ce6195a5384c35ecd0de986966c1be93 / commit 4cdc2e355607f5ed798a0f8a3c5c52b48facba0e. Current board and owned record checked before model work; continuity 61459cfd, state 9ae17501, old log f75c47f2, protocol ca67d897 and summary 0a0b8a7b retrieved for provenance (old Cathedral CI FAIL run 47070632953, unrelated to this report; no change to old gates or registry). Older conversations not exhaustively recovered. L31 exact point parity obstruction remains intact; here investigate whether a spatially finite physically measurable charge detector is equally dark, and whether motion changes the law. No new phase fit or dimensional sweep.
+
+Take precisely L31 O(2) field, psi_tt-psi_xx+psi+g|psi|²psi=0, g>=0, c=m=1, q=Im(conj psi psi_t), j=-Im(conj psi psi_x); q_t+j_x=0 follows by multiplying equation by conjugate psi and taking imaginary part. Energy and total Q conserved. For a receiver centered at a(t), with half-width R, its independently measurable signed angular momentum Q_R=int_(a-R)^(a+R) q dx satisfies the exact transport identity Q_R'=j(a-R)-j(a+R)+a'(q(a+R)-q(a-R)). This is not a material charge loss law; flux across a moving boundary matters. A finite aperture integrating q or |psi|² differs from coherently averaging complex displacement, which vanishes by odd parity for any symmetric aperture.
+
+Exact free control: take real Schwartz f, psi0=f, psi_t0=i b f with b>0; Fourier convention F(k)=int f(x)e^(-ikx)dx, omega=sqrt(1+k²). Solution is integral [a_+(k)e^(it omega)+a_-(k)e^(-it omega)]e^(ikx)dk/(2pi), a_±=(1±b/omega)F/2. If f is odd, F(k)=-ik M1+O(k³), M1=int x f(x)dx. At fixed bounded x the odd Fourier term integrates to zero; first even term is x M1 k² from e^(ikx). Quadratic stationary phase at k=0 gives integral k² exp(±it k²/2)dk/(2pi) ~ (±i)e^(±i pi/4)/(sqrt(2pi)t^(3/2)); nonstationary tails integrate by parts. Thus psi=t^(-3/2)x M1/sqrt(2pi) [(1+b)i exp(i(t+pi/4))/2 -(1-b)i exp(-i(t+pi/4))/2]+O(t^(-5/2)), uniformly for bounded x. Differentiating the Fourier integral gives corresponding leading psi_t with factors ±i, so the interference terms in q have zero imaginary part. Hence
+
+    Q_R(t) = (b M1²/(2pi)) (2R³/3) t^(-3) + O(t^(-4))       (fixed a=0, M1!=0).
+
+By contrast real even f with M0=int f!=0 has Q_R(t)=(b M0²/(2pi))2R t^(-1)+O(t^(-2)). These are continuous-space asymptotics, not a statement about exact lattice dispersion at arbitrarily long times. Cycle-averaged local squared displacement shares these powers (leading coefficient obtained by replacing b by (1+b²)/2); the cycle-averaged polarization tensor psi² similarly scales with the corresponding power, but was not measured in the experiment below. At fixed v=a'(t), |v|<1, stationary points k=∓v/sqrt(1-v²), nondegenerate curvature omega^(-3). For real f, |F(k)|=|F(-k)|; difference of the two branch squared amplitudes times omega equals b|F(k)|². Therefore for a(t)=vt, fixed R, Q_R(t) ~ 2R b omega_v³ |F(v omega_v)|²/(2pi t), omega_v=(1-v²)^(-1/2), provided F(v omega_v)!=0. A finite aperture at rest can be asymptotically much darker than an otherwise identical moving receiver without changing total Q. At a Fourier node this leading moving-ray signal vanishes too. No logarithmic frequency selection follows. Units: in dimensionful coordinates time powers apply to dimensionless mt, spatial lengths in c/m units; q carries angular momentum density units, detector readings integrate over physical length. These asymptotics require free evolution; nonlinear continuation of exponent is an experimental hypothesis only.
+
+Executed local NumPy split-step continuous-lattice model, same as L31, periodic box 1500, dx=.2, dt=2pi/128, duration 200pi; refined dx=.1, dt=2pi/256. Odd/even initial superposition of two width-4 Gaussians at ±10, b=.45, Q=.25 exactly normalized; seeded odd control multiplies initial data by a real even random cosine modulation (seed 321). g=0 free power-law control, g=1 others. Charge and squared displacement measured by direct sums in fixed |x|<=4, |x|<=8, moving |x-.15t|<=4; charge fraction in |x|<=.30t measured without absolute value. Eight samples per carrier cycle, regress logarithms of cycle-averaged positive measured integrals on log t for t>=350. Gaussian and lattice tails preclude exact continuum finite-propagation assertion. No primes, zeta, or target frequencies in dynamics. Command OPENBLAS_NUM_THREADS=1 python aperture.py exit 0, NumPy 2.3.5 / SciPy 1.17.0 environment (SciPy not needed in script). Results:
+
+| preparation | charge slopes R4,R8,moving | squared-displacement slopes R4,R8,moving | final expanding-cone Q/Qtotal |
+|---|---|---|---:|
+| odd nonlinear | -2.81358,-2.78907,-1.04747 | -2.76151,-2.73438,-1.05783 | .935202 |
+| odd free | -2.99832,-2.98552,-.98863 | -3.00067,-2.98782,-.99920 | .944409 |
+| even nonlinear | -1.05829,-1.04996,-.68416 | -1.08173,-1.07477,-.59309 | .856507 |
+| seeded odd nonlinear | -2.81150,-2.78631,-1.04733 | -2.75862,-2.73073,-1.05813 | .948270 |
+| odd refined | -2.81380,-2.78948,-1.04747 | -2.76177,-2.73484,-1.05786 | .935180 |
+
+Odd-free discrete aperture coefficient medians t³ Q_R=5233.4881,40146.1522 vs sampled continuum predictions 5191.5392,40049.0164 (aperture edge sums not continuum exact). Odd nonlinear medians 6402.0046,48663.0102 vs free predictions at same preparation; refined 6173.6327,47780.5045 vs own discrete free predictions 5006.1271,39316.4124 (different aperture endpoints at two grid spacings; slopes are robust, raw coefficients should not be equated). Entire odd center exactly zero to printed precision; even center peak .164704. Max energy relative drift 2.71e-5, refined 6.78e-6; max charge relative drift 1.53e-12. Max absolute slope refinement difference .000464. All predeclared checks completed, including free odd coefficients within 20%, free exponent within .2, odd nonlinear fixed-aperture exponents within .35 of -3, even within .35 of -1, odd moving exponent within .35 of -1 and expanding-cone signed charge fraction >.5. No additional fitting attempt. Nonlinear exponents remain measurably distinct from exact free limits; do not promote to a nonlinear asymptotic theorem. Moving even control not near -1 in this window, consistent with possible near-node/transient; no assertion made for it. Regional current balance and tensor phase not numerically recorded in this run, so no claim of a new rotation measurement or numerical verification of transport identity. No CI replay or physical lab validation.
+
+Falsifiable physical discriminator: in calibrated gapped two-polarization guide, monitor finite-window angular momentum and displacement power at the symmetry center, at a translating aperture of the same physical width, and in a widening cone. In the linear odd preparation, compare fixed receiver decay t^-3 to moving t^-1 at a nonnode, measure M1 and Fourier component independently. Lossless model permits recovery of most charge in expanding aperture even as center signal decays faster. A common t^-1 law at the exactly odd fixed receiver in the free asymptotic regime, with independently controlled symmetry, would falsify this detector model. Imperfect parity introduces an even t^-1 contribution, finite bandwidth and boundaries may dominate, and nonlinear coefficients require separate analysis. This is a scoped conventional dispersive result, not a new fundamental law or RH evidence. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact free asymptotic and executed finite model comparison; nonlinear asymptotic and arithmetic link remain OPEN.
+
+RESUME HERE: manager should distinguish coherent displacement, finite-window quadratic charge, and expanding-cone charge. Retire detector motion as sufficient arithmetic selector: it can recover charge without fixing a log-phase spectral residue. The next genuinely different question is whether an expanding, physically calibrated detector has a nonvanishing *coherent polarization* residue after ray-dependent logarithmic rotations, with the predicted distinction between single-ray and integrated readouts; use actual native tensor and flux, not another point-aperture slope regression. No user notification warranted.
+ 
+### Executed reproduction
+
+```python
+import numpy as np
+
+def run(name, parity, g, dx=.2, steps=128, cycles=100, random=False):
+    L=1500.; n=round(L/dx); x=(np.arange(n)-n//2)*dx
+    dt=2*np.pi/steps; c=np.cos(dt); s=np.sin(dt); b=.45; Q0=.25
+    left=np.exp(-(x+10)**2/32); right=np.exp(-(x-10)**2/32)
+    u=(left-right if parity=='odd' else left+right).astype(complex)
+    if random:
+        rng=np.random.default_rng(321)
+        u*=1+sum(rng.uniform(-.15,.15)*np.cos(j*x/5) for j in range(1,5))
+    u*=np.sqrt(Q0/(b*dx*np.sum(abs(u)**2))); p=1j*b*u
+    m0=dx*np.sum(u).real; m1=dx*np.sum(x*u).real
+    masks=[abs(x)<=4,abs(x)<=8]; j=n//2
+    free=[b/(2*np.pi)*dx*np.sum(mask*(m1*x if parity=='odd' else m0)**2) for mask in masks]
+    rows=[]
+    def acc(u): return (np.roll(u,1)+np.roll(u,-1)-2*u)/dx**2-g*abs(u)**2*u
+    def obs(t):
+        q=np.imag(np.conj(u)*p); den=abs(u)**2
+        E=dx*np.sum((abs(p)**2+den+abs(np.roll(u,-1)-u)**2/dx**2)/2+g*den**2/4)
+        mov=abs(x-.15*t)<=4; cone=abs(x)<=.30*t
+        rows.append([t,E,dx*np.sum(q),*[dx*np.sum(q[m]) for m in masks],dx*np.sum(q[mov]),dx*np.sum(q[cone]),*[dx*np.sum(den[m]) for m in masks],dx*np.sum(den[mov]),abs(u[j])])
+    obs(0.)
+    for k in range(1,steps*cycles+1):
+        p+=dt/2*acc(u); u,p=c*u+s*p,c*p-s*u; p+=dt/2*acc(u)
+        if k%(steps//8)==0: obs(k*dt)
+    R=np.array(rows); t=R[8::8,0]; Y=np.array([R[k-7:k+1,3:10].mean(axis=0) for k in range(8,len(R),8)])
+    cut=t>=350; tt=t[cut]; yy=Y[cut]
+    # q positivity measured in selected apertures, not assumed locally
+    assert np.all(yy[:,[0,1,2,4,5,6]]>0)
+    slopes=np.array([np.polyfit(np.log(tt),np.log(yy[:,i]),1)[0] for i in [0,1,2,4,5,6]])
+    pred_power=3 if parity=='odd' else 1
+    coeff=np.median(yy[:,:2]*tt[:,None]**pred_power,axis=0)
+    ed=max(abs(R[:,1]/R[0,1]-1)); qd=max(abs(R[:,2]/Q0-1))
+    print(name,'slopes q/amp',slopes,'q coeff',coeff,'free',free,'cone frac',Y[-1,3]/Q0,'center peak',max(R[:,-1]),'E,Q drift',ed,qd,flush=True)
+    assert ed<.002 and qd<1e-9
+    if parity=='odd': assert max(R[:,-1])<1e-10
+    return slopes, coeff/np.array(free), Y[-1,3]/Q0
+
+if __name__=='__main__':
+    a=run('odd nonlinear','odd',1.)
+    b=run('odd free','odd',0.)
+    c=run('even nonlinear','even',1.)
+    d=run('seeded odd nonlinear','odd',1.,random=True)
+    e=run('odd refined','odd',1.,dx=.1,steps=256)
+    print('refinement',a[0]-e[0],flush=True)
+    assert max(abs(b[0][:2]+3))<.2 and max(abs(b[1]-1))<.2
+    assert max(abs(a[0]-e[0]))<.04
+    assert max(abs(a[0][:2]+3))<.35 and max(abs(d[0][:2]+3))<.35
+    assert max(abs(c[0][:2]+1))<.35
+    assert abs(a[0][2]+1)<.35 and a[2]>.5
+
+```
