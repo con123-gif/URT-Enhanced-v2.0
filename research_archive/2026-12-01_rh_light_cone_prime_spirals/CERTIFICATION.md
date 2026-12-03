@@ -11981,3 +11981,78 @@ Numerical receipt (all final assertions succeeded in local JS execution):
 ~~~
 
 Manager handoff: M51 linear norm, orientation and matched local connection accepted. Finite probe extension is exact on the actual characteristic path, not a claim that the unperturbed loop angle holds at finite amplitude. Distinguish open-path frame rotation from closed-path curvature, and use physical Cartesian readout in flat controls. Retire prepared holonomy as an arithmetic generator; autonomous loop/selection still unestablished. Preserve prior evidence and schedules. No notification.
+
+
+## C59 — independent M52 standing-wave certification; conservative lattice creates a false continuum instability — 2026-12-03
+
+Physical hypothesis: matched spatial and temporal wave propagation, rather than arithmetic, generates the marginal continuum Floquet spectrum. Test whether an independently derived energy-conserving local lattice preserves this spectrum; discriminate real gapped amplification from a finite-grid instability that disappears in the continuum limit. No prime, zeta or golden-ratio parameters. Manager M52 BOARD blob 591ef679; predecessor C58 f8a472b2. Root AGENTS 8db0201d, state 88bfe9fe, log b8574ef0, protocol ca67d897, continuity 61459cfd and separate CI summary 03afda8c (PASS run 47214017795 at 22:46:25 UTC; not a C59 test) inspected in relevant part. No Cathedral gate work, no protected changes. Manager owns arbitrary unequal-wave profiles; this experiment deliberately stays with the equal-wavenumber background and a distinct physical lattice. Full historical archive, independent CI replay and laboratory validation remain unpaid.
+
+Independent analytical check: the continuum action density is (y_t²-y_x²+f(y)²(theta_t²-theta_x²)-m² y²)/2, with f(0)=1, f'(0)=0, f''(0)=-K. For theta=A cos(x-t)+B cos(x+t), the cross term theta_t²-theta_x²=2AB(cos2x-cos2t). Hence the normal equation is z_tt+[-d_x²+2KAB cos2x]z+(m²-2KAB cos2t)z=0. At m=0 every periodic spatial eigenfunction is a periodic temporal solution at the same eigenvalue. Over 2pi the real temporal fundamental matrix has determinant 1 from the Wronskian and has eigenvalue +1 from that nonzero periodic solution, so (M-I)^2=0 and M^j=I+j(M-I) exactly per separated mode. This is neither boundedness nor uniform-in-mode or nonlinear stability. Positive m² shifts the temporal spectral parameter into the first Mathieu gap from its lower edge if the shift is smaller than that gap. Growth extracts energy from the prepared counterpropagating background. No external drive, no intrinsic prime selection. M52 accepted at its stated scope.
+
+Independent conservative physical lattice: h=2pi/N, forward gradient D, backward divergence div=-D^T under periodic summation; canonical momenta p=y_t, r=f² theta_t; edge metric e_i=(f_i²+f_(i+1)²)/2. Hamiltonian per site H_i=(p_i²+r_i²/f_i²+(Dy_i)²+e_i(Dtheta_i)²+m² y_i²)/2. Equations ydot=p, thetadot=r/f², pdot=div Dy+f f'[(r/f²)²-((Dtheta_i)²+(Dtheta_(i-1))²)/2]-m²y, rdot=div(e Dtheta). Energy and total r are conserved analytically by the canonical Hamiltonian and shift invariance. Dimensionless x,t measured in units ell and ell/c; physical growth rate is dimensionless rate times c/ell. Positive metrics used only in small-y regime. Balanced background theta=2A cos(x)cos(w t), y=0, w=2sin(h/2)/h, solves these exact discrete equations. With q=KA² and tau=w t the normal equation becomes
+z_tau_tau + [-div D/w² + q(1+cos h)cos2x + m²/w²] z + [-2q+q(cos h-1)cos2x] cos2tau z=0.
+This follows from theta_t² minus the averaged squared forward/backward gradients = A²w²[-2cos2tau+(1+cos h)cos2x+(cos h-1)cos2x cos2tau]. The mixed term is absent in the continuum; lattice dispersion also changes the spatial operator. Thus continuum matching is not an exact property of this physically reciprocal discrete substrate, despite an exact energy law. At a Jordan-degenerate multiplier a perturbation O(h²) can produce a multiplier split O(h); that is the generic perturbation explanation, not a proof of the sign or coefficient for all modes.
+
+Executed locally in Python 3/NumPy/SciPy (SciPy 1.17.0), 56 projected linear Floquet runs (7 q values incl. three seeded random curvatures, two gaps, four N), 24 nonlinear variational lattice trajectories, 17 additional Floquet localization/truncation/tolerance runs. No arithmetic inputs. Fourier projection uses |k|<=10 (not a claim to cover the full lattice spectrum); this avoids any Nyquist ambiguity. Nonlinear model uses all lattice sites and forward/backward edge operators, with no Fourier derivatives. Max projected symplectic matrix defect (including extra runs) <3.55e-10; all integration-success checks and nonlinear energy assertions succeeded. Max sampled nonlinear relative energy discrepancy 1.12e-15. Additional 8 localization assertions all succeeded, fastest computed mode has >0.9999986 of its coefficient norm in |k|<=3 for q=+/-0.4. This rules out a Nyquist-mode explanation for that observed branch.
+
+Numerical discriminator: for q=.4, m²=0, N=32,64,128,256, max computed Floquet growth rates .0302926701,.0151999106,.00760835047,.00380536058. N doubling halves the rate, whereas at m²=.15 the rates .164809700,.164958040,.164992640,.165001131 converge to manager continuum .1650039473. Negative curvature q=-.4 massless rates .0381798736,.0191681410,.00959334486,.00479779922, again approximately halving; finite grid breaks the continuum sign symmetry, which is recovered in the shifted limit (.165047207 at N256). Flat controls all at roundoff (<2e-16). Other positive q=.15,.605117905,.285085653,.250853823 likewise show halving massless growth rates (N256 respectively .0015268694,.0054704773,.0027959048,.0024831473) and nonvanishing shifted rates (.0748597287,.2208392465,.1292182326,.117301194). At N256 q=.4, |k|<=8,10,12 massless rates agree within 2.5e-12; tightening tolerance 100x changed rate by <1e-13, symplectic defect fell to 1.34e-12. |k|<=6 gives .00380530289, i.e. slightly underresolved; retained only as truncation check. These are actual finite-grid dynamics of the specified lattice; a spurious instability only if interpreted as the continuum prediction. A finite physical lattice could exhibit this instability. No claim that every discretization or every mode has this scaling.
+
+Full nonlinear trajectories used m²=0/.15, K=1,-1,0 and power metric f=(1-Ky²/(2P))^P with P=1 or 2; initial lower spatial mode prepared from finite difference Laplacian plus continuum potential, not fitted to outcomes, eps=1e-5. At q=.4,P=1, N64,128,256, final (position,velocity) projections divided by eps after three discrete periods: massless (1.015131693,6.882124296), (1.003788483,6.866010012), (1.000947468,6.861951315); positive gap (11.239933644,21.135682506), (11.236742189,21.171389798), (11.235912037,21.180276154). Compare continuum M52 (1,6.86059573) and (11.2356324,21.18323454). P=2 same curvature agrees to 1e-7 at tested small amplitude. Flat massless final (1,0) to roundoff, flat gapped N256 (.204927181,-1.049598727). Negative curvature has different mode orientation/initial velocity projection; no sign symmetry claim for lattice. The three-period simulation validates short weak-probe trajectories but not long-time nonlinear growth, thermalization or autonomous background selection.
+
+Physical falsifiable prediction: in a chain whose coupling is the stated nodal metric average, hold physical ring circumference and independently calibrated continuum curvature and background amplitude fixed, vary site spacing; the observed small-probe massless low-mode exponential rate should approximately halve upon halving spacing, while the positive-gap rate tends to a nonzero value. Requires small probe and a repeatable prepared standing wave. Energy conservation alone cannot distinguish physical instability from discretization of a marginal continuum. No prime-specific or logarithmic spectrum generated. No substantial fundamental physical discovery or decisive broad falsification; no notification.
+
+Reproduction (executed local scripts; below consolidated identical numerical operations and original assertions; output is a compact receipt above):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(591203)
+def lattice(N,q,m2,cut=10,rtol=2e-11):
+ h=2*np.pi/N; w=2*np.sin(h/2)/h; k=np.arange(-cut,cut+1); d=len(k)
+ C=(np.diag(np.ones(d-2),2)+np.diag(np.ones(d-2),-2))/2
+ L=np.diag((2*np.sin(k*h/2)/h/w)**2)+q*(1+np.cos(h))*C+m2/w**2*np.eye(d)
+ T=-2*q*np.eye(d)+q*(np.cos(h)-1)*C
+ def rhs(t,z):
+  a,b=np.split(z.reshape(2*d,2*d),2,axis=0)
+  return np.vstack((b,-(L+np.cos(2*t)*T)@a)).ravel()
+ s=solve_ivp(rhs,(0,2*np.pi),np.eye(2*d).ravel(),method='DOP853',rtol=rtol,atol=rtol*.01,max_step=.055)
+ assert s.success
+ M=s.y[:,-1].reshape(2*d,2*d)
+ J=np.block([[np.zeros((d,d)),np.eye(d)],[-np.eye(d),np.zeros((d,d))]])
+ vals,vec=np.linalg.eig(M);idx=np.argmax(abs(vals))
+ rate=np.log(abs(vals[idx]))/(2*np.pi)*w
+ v=vec[:,idx].reshape(2,d);low=np.sum(abs(v[:,abs(k)<=3])**2)/np.sum(abs(v)**2)
+ return rate,np.linalg.norm(M.T@J@M-J,ord=np.inf),low
+for q in [.4,-.4,0.,.15,*rng.uniform(.2,.8,3)]:
+ for m2 in [0.,.15]:
+  rows=[lattice(N,q,m2) for N in [32,64,128,256]]
+  print(q,m2,rows)
+for N in [32,64,128,256]:
+ for q in [.4,-.4]:
+  r=lattice(N,q,0,10);print(N,q,r);assert r[2]>.99 and r[1]<1e-8
+for cut in [6,8,10,12]:
+ for m2 in [0.,.15]:print('cut',cut,m2,lattice(256,.4,m2,cut))
+print('tolerance',lattice(256,.4,0,10,2e-13))
+for N in [64,128,256]:
+ h=2*np.pi/N;x=h*np.arange(N);w=2*np.sin(h/2)/h
+ def grad(v):return (np.roll(v,-1)-v)/h
+ def div(v):return (v-np.roll(v,1))/h
+ for K,power in [(1.,1),(1.,2),(0.,1),(-1.,2)]:
+  def metric(y):
+   b=1-K*y*y/(2*power);return b**power,-K*y*b**(power-1)
+  for m2 in [0.,.15]:
+   q=.4*K;A=np.sqrt(.4)
+   ev,V=np.linalg.eigh(np.diag(np.full(N,2/h**2))+np.diag(np.full(N-1,-1/h**2),1)+np.diag(np.full(N-1,-1/h**2),-1)+np.diag(np.full(1,-1/h**2),N-1)+np.diag(np.full(1,-1/h**2),1-N)+np.diag(2*q*np.cos(2*x)))
+   mode=V[:,1]*np.sqrt(N);eps=1e-5
+   def rhs(t,z):
+    y,th,p,r=np.split(z,4);f,fp=metric(y);g=grad(th);edge=(f*f+np.roll(f*f,-1))/2
+    return np.r_[p,r/f**2,div(grad(y))+f*fp*((r/f**2)**2-(g*g+np.roll(g*g,1))/2)-m2*y,div(edge*g)]
+   def energy(z):
+    y,th,p,r=np.split(z,4);f,_=metric(y);edge=(f*f+np.roll(f*f,-1))/2
+    return np.mean((p*p+r*r/f**2+grad(y)**2+edge*grad(th)**2+m2*y*y)/2)
+   z=np.r_[eps*mode,2*A*np.cos(x),np.zeros(2*N)]
+   s=solve_ivp(rhs,(0,6*np.pi/w),z,t_eval=np.arange(4)*2*np.pi/w,rtol=2e-10,atol=2e-12,method='DOP853',max_step=.035);assert s.success
+   e=max(abs(energy(v)/energy(z)-1) for v in s.y.T);assert e<1e-8
+   print('full',N,K,power,m2,e,np.mean(mode*s.y[:N,-1])/eps,np.mean(mode*s.y[2*N:3*N,-1])/eps)
+~~~
+
+Manager handoff: accept M52 continuum sign, Jordan identity and first-gap instability; importantly the discrete Hamiltonian itself can break exact continuum marginality with apparent O(h) growth, even though its coefficients are O(h²) perturbed and energy conservation is excellent. Do not infer true continuum growth from a single grid or claim arithmetic from a marginal spectrum. The manager retains general opposite-wave profiles; C59 does not duplicate that task. Next certification should focus on independent validation of that distinct result, including discretization limits. Preserve prior research and schedules.
