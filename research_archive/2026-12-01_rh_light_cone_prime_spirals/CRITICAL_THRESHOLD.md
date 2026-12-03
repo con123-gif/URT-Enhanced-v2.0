@@ -4699,3 +4699,87 @@ console.log(JSON.stringify(certificate(),null,2));
 Physical discriminator: compliant three-state resonator with state-dependent force and bath-assisted conversion. Independently calibrate U_i(q), transition rate ratios, mechanical diffusion, temperatures; verify clamped triangles at several displacements, then release and measure four heat currents and conditional occupation. Null remove deformation and equalize baths. Assumptions: classical Markov baths, single excitation, overdamped mechanics, bounded phenomenological deformation and rates; no coherent waves, no microscopic bath derivation, no empirical experiment, no emergent logarithmic gaps or prime/zeta spectrum. Strict EP statement exact within assumptions; numerical amplitudes model-specific. Independent audit/CI pending.
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for mixed-cycle obstruction and numerical controls. Manager handoff M35/PCT35: frozen detailed balance not inherited by reciprocal geometry; full equilibrium requires compatibility of each varying gap with mechanical bath. RETIRED / SUPERSEDED this thermal-feedback architecture as automatic universal equilibrium selector, not all dynamical gaps. Next: independently determined elastic geometry with conserved mode action and material stability, only if distinct from PCT30 and peers; measure spectrum/flux, no more bath sweeps. P1/G1 OPEN. No user notification warranted. Prior records and schedules preserved.
+
+
+
+## PCT36 — 2026-12-03: charge-constrained elastic beam mode coexistence and inaccessible minima
+
+Preflight: AGENTS 8db0201d, continuity 61459cfd, owned PCT35 blob 9b89814d, manager M36 BOARD 994bc4df, peer PG36, scattering, cone energy, arithmetic spectrum, logarithmic time and zero exclusion inspected. M36 assigns elastic geometry and independently conserved action; distinguish PCT30 four-mode anisotropy, PS reciprocal rotors and P-Z19/20 Floquet channels. No fixed bath, rotor geometry, gravity or arithmetic spectrum inserted. Search of these files for buckling/extensible beam found no prior equivalent native beam calculation; older archives/conversations and full literature not exhaustively checked. Literature orientation: scalar extensible Woinowsky–Krieger equation and axial end displacement documented at https://www.degruyterbrill.com/document/doi/10.1515/ans-2022-0024/html ; foundation buckling studied at https://arxiv.org/abs/1102.1259 . This is conventional elastic mechanics, no novelty/priority claim.
+
+Physical hypothesis: a fixed-length isotropic elastic beam with two transverse polarizations and freely evolving stretching strain can select stable wave scales under independently conserved angular momentum. Take length L, linear mass density mu, Young modulus E, area A, second moment I, compression displacement delta, isotropic Winkler foundation force per length -K w. Hinged ends, w(x)=a sum q_n sin(n k x), k=pi/L; small slopes, negligible axial inertia, axial end distance fixed, uniform bending, rotationally symmetric foundation. Potential bending EI integral |w''|²/2; axial strain energy EA/(2L)(-delta+integral |w'|²/2)²; foundation K integral |w|²/2. Mode mass M=mu L/2, time unit 1/omega0 with omega0²=EI k⁴/mu, energy unit M a² omega0². Dropping constant prestress energy, dimensionless H=sum |p_n|²/2 + sum d_n |q_n|²/2 + b S²/4, S=sum n² |q_n|², d_n=n⁴+f-P n², f=K/(EI k⁴), P=EA delta/(L EI k²), b=EA a²/(4 EI)>0. Hamilton equations qdot=p, pdot=-(d_n+b n² S)q_n. Independent transverse rotation Noether charge J=sum q_n cross p_n (physical angular momentum M a² omega0 J), and in this special model each modal J_n separately conserved. No half or prime frequencies set. This is two-component extensible beam approximation, not exact full three-dimensional elasticity.
+
+Exact equilibrium result: at fixed positive J, write x_n=|q_n|², R=sum x_n. Cauchy yields T>=J²/(2R) with equality iff p_n=(J/R) rot90(q_n). Thus global constrained energy minimum reduces to convex nonnegative x problem F=J²/(2R)+sum d_n x_n/2+b S²/4. KKT: active modes satisfy d_n+b n² S=Omega², Omega=J/R; inactive modes satisfy >=Omega². Sufficient by convexity. Relative equilibria are circularly polarized modes at common angular frequency Omega, with arbitrary constant relative phases. Energy minimum is constrained energetic stability (modulo degeneracies), not attraction or unrestricted asymptotic stability. For ordinary n⁴ beam plus foundation, d_n+b n² S is quadratic in n², so distinct adjacent modes alone can tie at the lowest value. For modes 1 and 2, tie gives S=(P-5)/b, Omega=sqrt(f-4), and two-mode minimum exists when f>4, P>5 and J lies between Omega S/4 and Omega S. For n>=3 stiffness excess at tie is (n²-1)(n²-4)>0. Inside interval x2=(S-J/Omega)/3, x1=(4J/Omega-S)/3. Frequency and stretching stress are fixed while J varies, by independent constitutive coefficients; modal amplitude fractions vary continuously. Exact physical plateau and two thresholds, not universal ratio. For no foundation, any fundamental relative equilibrium has stiffness excess (n²-1)(n²+Omega²)>0 for higher modes, so only fundamental minimizes. Generic dispersion n^p or shifted modal stiffness control changes threshold. Dimensionless f=6,P=6,b=1 gives J interval [.35355339,1.41421356], Omega=1.41421356; f=9,P=7 gives [1.11803399,4.47213595], Omega=2.23606798. No fit, the two parameter examples were chosen to put accessible intervals inside the test range.
+
+Crucial causal selection obstruction: undamped dynamics preserves each J_n, not just total J. Local-in-mode radial damping -gamma(p_n-(J_n/x_n)rot90(q_n)) also preserves every J_n while dissipating energy. Therefore these systems cannot generically approach a constrained minimum requiring angular momentum transfer; fixed total charge alone does not select the minimal-energy scales. As a *phenomenological sufficient control only*, introduce projected velocity damping F_n=-gamma(p_n-(J/R)rot90(q_n)), for which sum q_n cross F_n=0 and Hdot=-gamma sum |p_n-(J/R)rot90(q_n)|². It is nonlocal across modes, not derived from an actual elastic material or assumed to occur spontaneously. It permits redistribution while preserving J. The three dynamics share the same native elastic conservative force, same initial amplitudes and charge per paired run; no enforced final modal ratio. Energy balance integrated independently as a cumulative heat state. Individual J_n exchange in this artificial damping control does not establish a new physical law or arithmetic selection.
+
+Executed 21 local Python NumPy/SciPy integrations, four modes, seeded random initial positions and common initial angular velocity, 301 sampled times. Projected damping gamma=.7, T=180; conservative and radial controls T=60; DOP853 rtol 1e-9, controls 1e-10, three refinements 1e-11. All assertions succeeded. Earlier exploratory V8 fixed-step RK4 at h=.005 failed energy-budget bound (J=.8, discrepancy .00288066 vs .0003); not included as successful experiment. Changed integrator to adaptive DOP853 with explicit tolerances and independent heat accounting rather than loosening tolerance. Across successful runs max abs total J error 1.72395114e-7, energy+heat budget error 3.57422309e-7. Max sampled per-mode charge drift in conservative/radial runs <=3.0e-9. Numerical errors are sampled, not rigorous enclosures. Results (case f,P,p,J; damping; predicted Omega, final Omega; final x1,x2,x3,x4; energy excess above global constrained min):
+- beam 6,6,4,.15 projected: .870350,.870350; 0,.17234,0,0; 2.92e-11.
+- beam 6,6,4,.8 projected: 1.414214,1.414214; .42091,.14477,0,0; 3.08e-9. Refined energy gap 3.6e-11 and energy-budget error 3.97e-11.
+- beam 6,6,4,2 projected: 1.52138,1.52138; 1.31460,0,0,0; 5.33e-8.
+- paired .15,.8,2 conservative final energy gaps 6.50,6.48,23.7; radial gaps .424,2.33,14.6. Projected case max modal charge changes .106,.391,1.91, respectively. Different control times do not invalidate exact invariant obstruction; no inference of long-time radial convergence needed.
+- beam 9,7,4,.4/2/6 projected: Omega 1.336883/2.236068/2.355301; x1,x2=(0,.29920)/(.52590,.36852)/(2.54744,0); energy gaps 1.07e-9,3.37e-8,3.21e-7.
+- f=0 P=2 J=.15/.8/2 projected: Omega .146834/.592256/1; x1=1.02156/1.35077/2; higher modes negligible.
+- power p=3 and p=5 f=P=6 J=.8: Omega 1.134125 and 1.275600, pure mode 2 and pure mode 1 respectively.
+- fixed irregular modal stiffness offsets [.5,-.7,.3,1.1] J=.8: predicted Omega 1.702939, measured 1.702935, x1=.15970,x2=.31007, energy gap 6.41e-9. These offsets are abstract spectral controls, not a derived material disorder model.
+
+Reproduction (executed Python logic, local sandbox; stdout rows, no reliance on existing external files):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+n=np.arange(1,5,dtype=float)**2
+b=1.
+rng=np.random.default_rng(20261203)
+def predict(d,J):
+    out=[]
+    def accept(x,O):
+        S=n@x; R=sum(x); g=d+b*S*n-O*O
+        if min(x)<-1e-9 or min(g)<-1e-8 or max(abs(x*g))>1e-8 or abs(O*R-J)>1e-8:return
+        out.append((J*J/(2*R)+.5*d@x+b*S*S/4,x,O,S))
+    for i in range(4):
+        fun=lambda x:x*x*(d[i]+b*n[i]**2*x)-J*J
+        hi=1.
+        while fun(hi)<0:hi*=2
+        x=np.zeros(4);x[i]=brentq(fun,0,hi,xtol=1e-14);accept(x,J/x[i])
+    for i in range(4):
+        for j in range(i+1,4):
+            S=(d[i]-d[j])/(b*(n[j]-n[i]));O2=d[i]+b*S*n[i]
+            if O2<=0:continue
+            O=np.sqrt(O2); R=J/O;x=np.zeros(4);x[j]=(S-n[i]*R)/(n[j]-n[i]);x[i]=R-x[j];accept(x,O)
+    assert out
+    return min(out,key=lambda x:x[0])
+def measure(y,d):
+    q=y[:8].reshape(4,2);p=y[8:16].reshape(4,2);x=np.sum(q*q,axis=1);js=q[:,0]*p[:,1]-q[:,1]*p[:,0];S=n@x;H=.5*(np.sum(p*p)+d@x)+b*S*S/4
+    return H,x,js,sum(js)/sum(x)
+def initial(J):
+    r=rng.uniform(.12,.47,4);theta=rng.uniform(0,2*np.pi,4);q=r[:,None]*np.array([np.cos(theta),np.sin(theta)]).T
+    p=J/sum(r*r)*np.stack([-q[:,1],q[:,0]],axis=1)
+    return np.r_[q.ravel(),p.ravel(),0.]
+def run(d,J,kind,y0,T,rtol):
+    gamma=0 if kind=='none' else .7
+    def rhs(t,y):
+        q=y[:8].reshape(4,2);p=y[8:16].reshape(4,2);x=np.sum(q*q,axis=1);R=q[:,::-1].copy();R[:,0]*=-1
+        js=np.sum(R*p,axis=1);O=np.divide(js,x,out=np.zeros(4),where=x>1e-24)[:,None] if kind=='radial' else sum(js)/sum(x)
+        v=p-O*R
+        return np.r_[p.ravel(),(-(d+b*(n@x)*n)[:,None]*q-gamma*v).ravel(),gamma*np.sum(v*v)]
+    sol=solve_ivp(rhs,(0,T),y0,method='DOP853',rtol=rtol,atol=rtol*.01,t_eval=np.linspace(0,T,301));assert sol.success
+    H0,x0,js0,O0=measure(y0,d);Hmin,xstar,Ostar,Sstar=predict(d,J)
+    ms=[measure(y,d) for y in sol.y.T];H,x,js,O=ms[-1];je=max(abs(sum(m[2])-J) for m in ms);ee=max(abs(m[0]+y[-1]-H0) for m,y in zip(ms,sol.y.T));local=max(max(abs(m[2]-js0)) for m in ms)
+    assert je<3e-6 and ee<3e-5 and H-Hmin>-1e-5,(kind,je,ee,H-Hmin)
+    return dict(kind=kind,rtol=rtol,J=J,predO=Ostar,O=O,predx=xstar.tolist(),x=x.tolist(),gap=H-Hmin,xe=max(abs(x-xstar)),je=je,ee=ee,local=local,steps=sol.nfev,work=sol.y[-1,-1])
+if __name__=='__main__':
+    import json
+    rows=[]
+    for name,f,P,p,Js,extra in [('beam',6,6,4,[.15,.8,2],0),('beam',9,7,4,[.4,2,6],0),('no foundation',0,2,4,[.15,.8,2],0),('power',6,6,3,[.8],0),('power',6,6,5,[.8],0),('random stiffness',6,6,4,[.8],np.array([.5,-.7,.3,1.1]))]:
+        d=n**(p/2)+f-P*n+extra
+        for J in Js:
+            y=initial(J)
+            kinds=[('projected',180,1e-9)]
+            if name=='beam' and f==6:kinds += [('none',60,1e-10),('radial',60,1e-10),('projected',180,1e-11)]
+            for kind,T,tol in kinds:
+                r=dict(name=name,f=f,P=P,p=p,**run(d,J,kind,y,T,tol));rows.append(r);print(json.dumps(r),flush=True)
+~~~
+
+Physical test: independently calibrate E,A,I,L,mu,K, imposed end displacement and axial stress; excite circular transverse waves using two orthogonal directions, then remove external driving; measure modal transverse displacement and velocity, angular momentum, actual axial force and frequency. Prepared circular mixed-mode solutions predict common Omega and strain across independently chosen charges in the above interval. To test spontaneous scale selection instead of prepared equilibria, measure angular momentum transfer across modes and torque/energy flux of the actual dissipative mechanism; projected damping cannot be inferred from a measured reduction in energy alone. Exact symmetry can fail through anisotropic supports, bending/torsion, foundation loss, longitudinal inertia, nonlinear local elasticity and mode-dependent damping. Four-mode truncation, finite integrations, phenomenological nonlocal damping, no convergence in spatial mode count or experimental realization; analytic convex KKT for n⁴ beam with higher-mode inactive inequality does not establish validity of the beam approximation itself. No temporal spectrum beyond whirl frequency or RH-specific observable measured. The plateau is not an emergent logarithmic hierarchy.
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped beam energy, fixed-charge convex minimum, material-dependent plateau, exact modal-charge obstruction, executed simulations. Manager handoff M36/PCT36: a real elastic constitutive constraint can select a frequency plateau without inserting arithmetic, but its value and coexistence interval depend on foundation and compression; access to it requires breaking extra modal invariants without losing total charge. RETIRED / SUPERSEDED as sufficient universal threshold generator, not all elastic physics. Do not repeat artificial damping sweeps. RESUME HERE: if manager agrees, derive a native *local* charge-transferring interaction (e.g. local quartic bending/strain term from a justified constitutive law, not an engineered modal damping projector), check energy and angular momentum flux and distinguish true equilibrium from prethermal modal invariants. P1/G1 OPEN. No independent audit or CI yet, no user notification warranted. Prior evidence and schedules preserved.
