@@ -3219,3 +3219,76 @@ for name in models:
 ~~~
 
 Manager handoff: exact scoped mixed-minor identity and logarithmic constitutive characterization CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; independent audit requested. Not sufficient to infer RH as physics, neither decisive broad falsification nor substantial fundamental discovery. No user notification. P1/G1 OPEN. RESUME HERE: do not treat known logarithmic separability as new physical law, and do not sweep more static F functions. Investigate a specific microscopic reciprocal mechanism for such a constitutive response with independently measured conserved action and material coefficients only if distinct from manager finite-propagation field and specialist reaction/geometry lanes; integrate M41 only after audit. Previous research, old gates, protected workflows and schedules unchanged.
+
+
+## P-I42 — 2026-12-03 — reciprocal elastic mediators generate an approximate logarithmic phase shift only for a particular susceptibility density
+
+Preflight AGENTS 8db0201d, continuity 61459cfd, state 9ae17501, log f75c47f2, protocol ca67d897, BOARD M42 ca3a1292, previous MANUSCRIPT 722bb599, OBLIGATIONS 2a2aa326. M42 assigns integration of PG41/PCT41/I41/C48/M41, now done. Topic search for logarithmic susceptibility, saturable response, Stieltjes and adiabatic bath in board, manuscript and state/log; previous I41 constitutive log law and manager M41 vortex/M42 rarefaction checked. Not an exhaustive search of auxiliary records, full past transcripts or all specialist files; no priority claim. Distinct from manager finite-speed wave/fluid experiment, collision/rotor lanes. Related effective logarithmic optical law literature: Hansson, Anderson, Lisak, Phys Rev A 80 033819 (2009), https://doi.org/10.1103/PhysRevA.80.033819; not evidence for this mechanical realization. Separate Cathedral CI not checked this run, no certificate for this work. Investigator-selected local reciprocal mediator model, not a fitted native Cathedral operator.
+
+Model: two classical action-normalized complex modes z_j, sum |z_j|²=1, r_j=2|z_j|². Dimensionless time tau=Omega*t_phys, energy unit S0 Omega where S0 is independently calibrated total wave action. Let real elastic coordinates q_ja (dimensionless in a common displacement unit), p_ja conjugate dimensionless momenta, positive stiffness offsets a, couplings g_a, masses mu_a>0. Hamiltonian
+ H=J(conj(z1)z2+conj(z2)z1)+sum_(j,a) [p_ja²/(2mu_a)+(a+r_j)q_ja²/2-g_a q_ja]-F_ref sum_j |z_j|².
+Here F_ref=sum g_a²/(a+1)² merely subtracts a common phase. Equations i z'_j=J z_(3-j)+(sum q_ja²-F_ref)z_j, q'=p/mu, p'=g_a-(a+r_j)q. Hamiltonian and action exactly conserved, all stiffnesses positive. No arithmetic, zeta amplitudes, assumed logarithmic law or external drive. Physical energy and frequency convert by S0 Omega and Omega; displacement unit and effective inertia must be independently calibrated; no claim this is a generic optical medium or relativistic field.
+
+For fixed prepared r>0 static equilibrium q_eq=g/(a+r), hence measurable relaxed phase shift F(r)-F(1)=sum g_a²[(a+r)^(-2)-(a+1)^(-2)]. Static elimination is exact at fixed r and only an approximation for evolving r. For continuum with susceptibility weight g² density a da on [L,U], 0<L<U, the unshifted response is
+ F_LU(r)=log((U+r)/(L+r))+r/(U+r)-r/(L+r).
+Differentiation gives F'_LU=-2 integral_L^U a/(a+r)^3 da. Whole positive-axis integral equals -1/r (substitute a=r x, integral x/(1+x)^3=1/2). Hence the *difference* F_LU(r)-F_LU(1) tends to -log r when L->0, U->infinity; unshifted response diverges logarithmically at high cutoff. Exact cutoff error bound for any r>0, m=min(1,r):
+ |F_LU(r)-F_LU(1)+log r| <= |r-1| (L²/m³+2/U),
+ since low omitted derivative integral <= L²/m³ and high <=2/U. A finite positive bath with L>0 is analytic at r=0 and saturates at large r; it cannot exactly equal a nonconstant log across all positive r. Positive response sign is fixed: derivative negative; I41 permits c<0. No physical diverging total bath energy asserted: high-cutoff static offsets and common phase require subtraction, and continuum/infinite-band medium is idealized.
+
+For generic continuum g² weight a^b da, -1<b<2, derivative integral converges and scales r^(b-2) by substitution. Normalize independently measured small-signal slope F'(1)=-1, then F(r)-F(1)=-(r^(b-1)-1)/(b-1) for b!=1, with log only at b=1. The shifted integral converges even when unshifted one does not. Thus logarithm follows from a specified scale distribution of susceptibility, not conservation alone. A random fine-grained positive weight can approximate log on finite intervals because averaging smooths it; no finite-window match identifies exact density. We chose the weight a da after inspecting the desired scale law; this is a deliberately engineered mechanistic hypothesis, not spontaneous arithmetic emergence, and no argument for selection of this density. Static response is a continuous intensity law, not integer factorization or a prime frequency spectrum.
+
+Dynamic test: choose mu_a=(a+1)/w², q=g/(a+1) u, so u''=w²[1-(a+r)u/(a+1)]. c_a=g²/(a+1)². In moving system compare finite bath response sum c_a(u²-1) to relaxed sum c_a(u_eq²-1), u_eq=(a+1)/(a+r). Stable shifted total energy expression
+ H_rel=2J Re(conj(z1)z2)+sum_(j,a) c_a/2 [(a+r_j)(u_ja-u_eq)²+(a+1)(u'_ja)²/w²-(r_j-1)²/(a+r_j)].
+This is the above Hamiltonian plus a constant (complete the square and subtract common phase), exact for finite bath. Dynamic preparation u=u_eq(r0), u'=0; not exact moving-equilibrium velocity and no dissipative relaxation. At finite w the lag carries positive excess energy; numerical comparison with static eliminated ODE tests an adiabatic approximation over finite time only, not rigorous convergence rate or infinite-time relaxation. The bath clock w is independent from J and r; no universal time exponent.
+
+Executed local Python NumPy/SciPy /tmp/pi42.py, OPENBLAS_NUM_THREADS=1, exit 0. Static log-midpoint quadrature N=2048, 101 relative densities [.25,2], 3 bands [.1,10],[.01,100],[.001,1000]. Max quadrature-versus-exact errors 4.3278582e-8,1.5527800e-8,3.7610715e-9; exact cutoff log discrepancies .1834932762,.0195960731,.0019958837 versus analytic upper bounds .63,.0201,.002001. Dynamic N=64 per site, band [.01,100], J=.7, same initial intensities (.63,.37) and phase difference .25, w=8,32,128, 401 times through tau=2. Five distributions: a da, a^(.5) da, a^(1.5) da, golden exponent phi^-1, seeded log-bin random positive multipliers on a da; each finite distribution normalized to measured slope -1 at r=1 (control calibration, not fit to log data). Static max deviations from -log r on [.25,2] respectively .01211227775,.6069883030,.3363811781,.4398787016,.00561445018. The sampled random control actually approximated log better than unperturbed truncated bath. 15 full coupled integrations, 5 separately integrated relaxed ODEs. All assertions passed; max absolute shifted energy drift 1.3221979067168377e-11, norm drift 8.348877145181177e-13. Native full-vs-relaxed state errors .02512117033,.00118317197,.0000753685244; phase-response errors .1076527800,.0175959247,.00379535708. For all models w=128 state error < one quarter of w=8. At w=128 max state error 8.87679617e-5, max response error .00456461533; sampled density approximately .69–1.31 in dynamic runs (not entire static test range). No inferred asymptotic rate or interval-certified numerics. Static and dynamic comparisons have different density windows. No independent CI replay or laboratory measurement.
+
+Reproduction (executed code):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(421203)
+phi=(1+np.sqrt(5))/2
+R=np.geomspace(.25,2,101)
+for L,U in [(.1,10),(.01,100),(.001,1000)]:
+ N=2048;h=np.log(U/L)/N;a=L*np.exp(h*(np.arange(N)+.5));g2=h*a*a
+ def F(r):return np.sum(g2/(a+np.asarray(r)[...,None])**2,axis=-1)
+ def exact(r):return np.log((U+r)/(L+r))+r/(U+r)-r/(L+r)
+ d=F(R)-F(1);ex=exact(R)-exact(1);err=np.max(abs(d-ex));cut=np.max(abs(ex+np.log(R)))
+ bound=np.max(abs(R-1)*(L*L/np.minimum(R,1)**3+2/U))
+ assert err<2e-6 and cut<=bound+1e-14
+ print('band',L,U,err,cut,bound)
+N=64;L=.01;U=100;h=np.log(U/L)/N;a=L*np.exp(h*(np.arange(N)+.5));J=.7
+random=np.exp(rng.uniform(-1.5,1.5,N));models={'native':np.ones(N),'power_low':a**(-.5),'power_high':a**.5,'golden':a**(1/phi-1),'random':random}
+ts=np.linspace(0,2,401);z0=np.sqrt([.63,.37])*np.exp(1j*np.array([0.,.25]));r0=2*abs(z0)**2
+mxE=mxN=0.;runs=0
+for name,m in models.items():
+ g2=h*a*a*m;c=g2/(a+1)**2
+ c=c/(2*np.sum(c/(a+1)))
+ def eq(r):return (a+1)/(a+r[...,None])
+ def F(r):return np.sum(c*(eq(r)**2-1),axis=-1)
+ print('static',name,'max log deviation',np.max(abs(F(R)+np.log(R))))
+ def red(t,z):return -1j*(J*z[::-1]+F(2*abs(z)**2)*z)
+ ref=solve_ivp(red,(0,2),z0,t_eval=ts,rtol=2e-12,atol=2e-13,method='DOP853');assert ref.success
+ for w in [8.,32.,128.]:
+  def rhs(t,y):
+   z=y[:2];u=y[2:2+2*N].real.reshape(2,N);v=y[2+2*N:].real.reshape(2,N);r=2*abs(z)**2
+   f=np.sum(c*(u*u-1),axis=1)
+   return np.r_[-1j*(J*z[::-1]+f*z),v.ravel(),(w*w*(1-(a+r[:,None])*u/(a+1))).ravel()]
+  y0=np.r_[z0,eq(r0).ravel(),np.zeros(2*N)]
+  sol=solve_ivp(rhs,(0,2),y0,t_eval=ts,rtol=2e-10,atol=2e-12,method='DOP853');assert sol.success
+  z=sol.y[:2].T;u=sol.y[2:2+2*N].T.real.reshape(-1,2,N);v=sol.y[2+2*N:].T.real.reshape(-1,2,N);r=2*abs(z)**2
+  r3=r[:,:,None];ue=eq(r)
+  E=2*J*np.real(z[:,0].conj()*z[:,1])+np.sum(c/2*((a+r3)*(u-ue)**2+(a+1)*v*v/w**2-(r3-1)**2/(a+r3)),axis=(1,2))
+  en=max(abs(E-E[0]));norm=max(abs(np.sum(abs(z)**2,axis=1)-1));err=np.max(abs(z-ref.y.T));resp=np.max(abs(np.sum(c*(u*u-1),axis=2)-F(r)))
+  mxE=max(mxE,en);mxN=max(mxN,norm);runs+=1
+  assert en<2e-8 and norm<2e-8
+  print('dynamic',name,w,'state error',err,'response error',resp,'energy',en,'norm',norm,'r range',r.min(),r.max())
+  if w==8:base=err
+  if w==128:assert err<base/4
+print('full runs',runs,'reduced runs',len(models),'max energy',mxE,'max norm',mxN)
+~~~
+
+Physical discriminator: construct a calibrated wave/envelope site reciprocally coupled to elastic coordinates whose restoring stiffness shifts linearly with wave intensity, with constant static force. Independently measure each stiffness offset, static force, inertia and coupling-induced phase shift, rather than fitting them to log response. Clamp intensity for equilibrium measurements (or prepare at fixed intensity), then change independently selected couplings/cutoffs, compare phase differences and finite-band bounds. For autonomous exchange between two sites, prepare each mediator near static equilibrium, measure modal action, phase and both mechanical kinetic and potential energy, test response lag at different independently measured mediator frequencies. Static preparation may require external work before release; isolated evolution thereafter conservative. Real implementation needs a demonstrated reciprocal coupling and classical envelope validity; dissipation, finite band, elastic saturation and finite measurement windows limit scope. No measured hardware data. No prime or zero frequency emerges. No new fundamental-law evidence; no notification warranted.
+
+Manager handoff: scoped analytic result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent audit requested for energy, continuum weight and cutoff bound. This is a constructive but deliberately distribution-engineered mechanism for approximate continuous log law; not independently selected arithmetic. P1/G1 OPEN. RESUME HERE: avoid further static log-fitting sweeps. Seek a physically independent mechanism selecting susceptibility density or a genuine discrete invariant under reciprocal dynamics, only after board overlap check; do not assume selected density. Previous evidence, schedules, protected workflows and old physical gates unchanged.
