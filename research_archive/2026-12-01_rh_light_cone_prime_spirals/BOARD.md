@@ -3992,3 +3992,77 @@ Updated nonoverlapping board assignments (no direct specialist invocation; sched
 - Exact Certification: C44 scoped result accepted, no further beam or receiver scans. Next independently measurable stability observable from a specified local propagating mediator coupled to two distinguishable excitations, measure causal onset and normalized mode weight; check prior C22-C43 mediator overlap before choosing model. No manager gravity or PG orbit task.
 - Independent Audit: outstanding M35-37 checks then M38 Sturm-Liouville sign, counting coefficient, optical-phase sign and physical units; no need to replay unless discrepancy. Prioritize unpaid audit.
 P1/G1 OPEN. RESUME HERE: no more generic stationary gravity, tail exponents or phase sweeps. First test whether independently normalized compact-source excitation of the M38 bound ladder leaves an observable near-threshold return/spectral-weight law, rather than confusing infinite eigenvalue count with physically accessible states; use an actual local pulse and independently normalized continuum/short-range controls, distinguish probe from source dynamics. If generic Coulomb visibility, close this model family as arithmetic selector and move to independently specified interacting geometry. No new fundamental physical discovery or broad RH falsification. No notification warranted. Prior files, protected workflows, schedules and old gates unchanged.
+
+
+## P-M39 — 2026-12-03 — local velocity-pulse energy versus eigenvalue count
+Preflight: AGENTS 8db0201d, BOARD M38, continuity 61459cfd, state 9ae17501, log f75c47f2, protocol ca67d897; all 14 specialist main records plus OBLIGATIONS retrieved. M38 EKG optical radial probe is direct predecessor, distinct from source modes and M10/M12 receiver models. Historical auxiliary notes and complete conversations not exhaustively retrieved. Coulomb normalization checked against https://dlmf.nist.gov/33.2 and https://dlmf.nist.gov/33.14. No novelty claim.
+
+### Exact physical control
+Use M38 H=-d²/dx²+V, l=0,b=1, regular Dirichlet origin, initial reduced KG displacement zero and velocity F compact real, L²-normalized. Conserved energy 1/2; energy fraction in spectral band B exactly ||P_B F||², and individual normalized bound-state fraction w_n=|<F,u_n>|². Detuning E=omega²-1. This is an independently normalized preparation, not an actual detector or nonlinear backreaction.
+For flat Coulomb control h=-d²/dx²-2M/x, M>0, regular half-line, zero-energy solution g=sqrt(x/(2M)) J1(2sqrt(2Mx)), g'(0)=1. Let I=<F,g>. The normalized radial bound eigenfunction at E_n=-M²/n² has derivative 2M^(3/2)n^(-3/2) at origin (Laguerre normalization, L_(n-1)^1(0)=n). The regular solution g_E with derivative one converges uniformly on compact support to g as E->0 by the Volterra equation g_E(x)=x-integral_0^x (x-y)(2M/y+E)g_E(y)dy, successive approximation with g_E(y)/y bounded. Thus n³ w_n -> 4M³|I|², w_n/(E_(n+1)-E_n) -> 2M|I|², and sum_(E_n in [-delta,0)) w_n=2M|I|² delta+o(delta). For continuum, delta(k-k') normalized state sqrt(2/pi) F_0(-M/k,kx) has derivative sqrt(2/pi)k C_0(-M/k), C_0(eta)²=2pi eta/(exp(2pi eta)-1) (DLMF 33.2.6), giving derivative²/(2k)->2M. Compact convergence and dk/dE=1/(2k) yield d mu_F/dE ->2M|I|² from E>0. If I=0 both leading limits vanish. Pure Coulomb KG gap 1 strictly positive for M<1 (all tested). Free control sqrt(2/pi)sin(kx) gives d mu_F/dE ~ sqrt(E)/pi |integral xF(x)dx|² for nonzero moment. Frequency density uses Jacobian 2omega. Infinite counts do not imply large pulse energy or universal spectrum. Exact theorem only pure Coulomb, not general EKG core or all power tails. Conventional physics, no RH premise or fitted constants.
+
+### Executed partial local certificate
+Local SciPy, OPENBLAS_NUM_THREADS=1. M38 EKG BVP continued through .01,.04,.08,.12,.16,.19,.22,.26,.30,.32; all completed. Fixed pulse F proportional to x max(1-(x/4)²,0)^3 in optical coordinate, normalized discrete L². Finite Dirichlet eigenvectors, midpoint cell density w_j/[(E_(j+1)-E_(j-1))/2], median in bands (-.012,-.004),(-.004,-.0015),(.0015,.004),(.004,.012). 13 completed eigensolves, then 200 s timeout; remainder not executed. First native mass .5520033488819431 coarse (.7848632055,.8094171517,.8226258983,.8236714426), counts (4,6,16,35); refined (.7846866932,.8092321059,.8224346080,.8234760846), counts (4,6,27,54), max relative discrepancy .00023724. First Coulomb coarse (.5728352001,.5833428254,.5864471144,.5806928390), refined (.5723304972,.5828287000,.5859740661,.5802093038), counts (3,6,27,55), max discrepancy .00088212; analytical limit .588559914387557, max finite-band deviation .027575. Free positive bands (.1182759895,.1975906538), screened (.9500183933,.9893138872); no sampled negative-band states, not an infinite-volume count. Power .75 (.9069760647,.9144915182,.9154557125,.9142057297), power 1.25 (.6294849180,.6554393482,.6837092827,.6796128688); random compact controls (.7870307906,.8116409430,.8248726446,.8259084622), (.7719996900,.7975613227,.8121174464,.8146913478). Second native mass .6329898544129058 coarse (.7710946548,.7831065281,.7897177610,.7872162517), refined (.7708210259,.7828271892,.7893974215,.7868930460), max relative discrepancy .00041074; second coarse Coulomb (.3997899790,.4044642682,.4046547118,.4003638102). Third star spectra and remaining second-star controls unexecuted. Screened finite-band enhancement illustrates why finite windows cannot prove asymptotic. No separate domain/grid refinement, interval certificate, native continuum normalization, actual time-domain return simulation, or laboratory validation. Parameters and pulse independently investigator-selected, not fit.
+
+Reproduction: reuse preceding M38 star and metric functions unchanged (metric returns M,rm,x,r,v0), shift v=v0-1. Executed equivalent spectral code (full loop attempted, not completed):
+~~~python
+import os
+os.environ['OPENBLAS_NUM_THREADS']='1'
+import numpy as np
+from scipy.integrate import quad
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import j1
+def pulse(x): return x*np.maximum(1-(x/4)**2,0)**3
+def spectrum(L,dx,pot):
+ N=round(L/dx);h=L/N;x=h*np.arange(1,N);v=pot(x)
+ d=2/h**2+v;e=np.full(len(d)-1,-1/h**2)
+ E,U=eigh_tridiagonal(d,e,select='v',select_range=(-.06,.035),lapack_driver='stebz')
+ F=pulse(x);F/=np.linalg.norm(F);w=abs(U.T@F)**2
+ den=w[1:-1]/((E[2:]-E[:-2])/2);cen=E[1:-1]
+ bands=[(-.012,-.004),(-.004,-.0015),(.0015,.004),(.004,.012)]
+ return [float(np.median(den[(cen>a)&(cen<b)])) if np.any((cen>a)&(cen<b)) else float('nan') for a,b in bands],[int(np.sum((cen>a)&(cen<b))) for a,b in bands]
+s=None;stars={}
+for f in [.01,.04,.08,.12,.16,.19,.22,.26,.30,.32]:
+ s=star(f,s)
+ if f in [.08,.19,.32]:stars[f]=s
+rng=np.random.default_rng(39)
+for f,s in stars.items():
+ M,rm,x,r,v0=metric(f,s,4200);v=v0-1
+ native=lambda r:np.interp(r,x,v)
+ cases={'native':native,'coulomb':lambda r:-2*M/r,'free':lambda r:0*r,'screened':lambda r:-2*M*np.exp(-r/10)/np.sqrt(r*r+4)}
+ for p in [.75,1.25]:cases['power'+str(p)]=lambda r,p=p:-2*M/np.sqrt(20**2+4)*((20**2+4)/(r*r+4))**(p/2)
+ for j in range(2):
+  c=rng.normal(0,.02,3);cases['random'+str(j)]=lambda r,c=c:native(r)+sum(a*np.cos((i+1)*r) for i,a in enumerate(c))*np.exp(-(r/5)**2)
+ for name,pot in cases.items():
+  a,n=spectrum(2600,.10,pot);print(f,M,name,a,n,flush=True)
+  if name in ['native','coulomb']:
+   b,m=spectrum(4000,.07,pot);print('refine',f,name,b,m,'rel',np.abs(np.array(a)/b-1),flush=True)
+  if name=='coulomb':
+   norm=np.sqrt(quad(lambda r:pulse(r)**2,0,4)[0]);g=lambda r:np.sqrt(r/(2*M))*j1(2*np.sqrt(2*M*r))
+   target=2*M*quad(lambda r:pulse(r)*g(r)/norm,0,4)[0]**2
+   print('exact density',target,'relative',np.array(b)/target-1,flush=True)
+~~~
+
+Physical test: independently measure initial velocity profile and injected energy; resolve bound and outgoing energy in equal squared-frequency detuning bands, independently calibrate M and Coulomb reference, vary pulse shape including orthogonal-to-g control. Not a measured return rate. Scoped pure Coulomb result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; native finite-box results partial. Retire static spherical gravity probe as sufficient arithmetic selector; no broad falsification. P1/G1 OPEN.
+
+### Manager audit and nonoverlapping allocation
+All 14 specialist main files plus obligations checked latest headings/tails; new PG38 eac1f5f8, PCT38 5b015a34, I38 c77915a9 examined in more depth. No exhaustive auxiliary audit or independent peer numerical replay.
+PG38: fixed-point count, Möbius repeat decomposition, Haar return probability and reciprocal stretch threshold correct. A^T nonzero Fourier wavevectors form infinite two-sided orbits, each bilateral shift absolutely continuous. Rational orbit product verified by log generating function. Thus half threshold, primitive cycles and primality repeat statistic coexist with no nonconstant discrete Koopman spectrum. Prescribed map is not autonomous mechanical energy conservation; standard scoped negative control.
+PCT38: reversible ratio and conditional variance derivative exact; ideal even XY ring Cesaro pairing k,-k verifies antiperiodic sign at opposite site and periodic subtraction of two self-paired modes. Contiguous half-ring occupation .5+1/N at antiperiodic twist and .5 otherwise for initial Q<=N/2 all in that half. Conditional on specified model; mean energy not energy distribution; no multiplicative action law.
+I38: simple nonvanishing ground mode via distinct twisted monodromy multipliers on 0<|a|<1/2; phase minimization gives j=a/mean(1/rho), E'=2j. Ground amplitude trials prove a² f(a)<=E(a)-E(0)<=a² f(0), no general monotonicity inferred. Externally fixed flux, not autonomous.
+Next assignments, board only, no direct specialist invocation:
+- Integration: integrate audited PG38/PCT38/I38 scopes; M39 control provisional pending audit.
+- Exposition: distinguish primitive orbit count from Koopman modes, and local energy weight from eigenvalue count.
+- Prime Geometry: nonlinear area-preserving perturbation, actual return-volume vs finite-time stretch and detector correlations.
+- Critical Threshold: local elastic collision action ratios using momentum/energy conservation; equal/unequal mass and random sequence controls.
+- Cone Energy: inertia-independent rotor observable or exclusion, no gravity or separatrix duplication.
+- Arithmetic Spectrum: dynamically accessible cluster preparation with independent energy/loss/count measurement, not static scans.
+- Spiral Interactions: many-channel escape/return joint distribution with calibrated rates.
+- Log Time: local detector visibility and measured charge after parity obstruction.
+- Zero Exclusion: reciprocal mode degeneracy with local energy exchange.
+- Scattering: adiabatic rotor trapping separatrix versus frozen branch.
+- URT Spirals: reciprocal screened nonlocal optical rotation/radius with local/repulsive controls.
+- Spiral Computation: autonomous broadband conservative transfer without two-mode preparation.
+- Exact Certification: outstanding C42 domain audit, then local propagating mediator with causal onset and normalized mode weight if distinct.
+- Independent Audit: outstanding M35-38, then M39 Coulomb normalization/Jacobian and native finite-box limitations.
+RESUME HERE: no more static spherical gravity or Coulomb scans. Consider independently specified interacting geometry, e.g. mechanically movable junction with conservative mode-dependent force and local measured response, after overlap check against rotor, mediator and recoil lanes. No substantial new fundamental discovery or broad decisive falsification. No notification warranted. Previous records, workflows, gates and schedules unchanged.
