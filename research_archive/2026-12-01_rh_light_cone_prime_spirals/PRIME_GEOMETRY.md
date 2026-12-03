@@ -3739,3 +3739,88 @@ print('SUMMARY',runs,max_norm,max_energy,max_short,max_leak)
 ~~~
 
 Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact neutral screening-sector count, gauge/locality discriminator, positive-character obstruction and short-time product leakage, local controls executed; independent audit pending. RETIRED / SUPERSEDED as a sufficient mechanism for emergent unbounded positive multiplicative charge: invertible compact gauge holonomy supplies phases and screening, not arithmetic primes or logarithmic energy. This is standard screening structure with a concrete model-specific certificate, not a fundamental discovery, so no notification warranted. P1/G1 OPEN. RESUME HERE: investigate physically motivated noninvertible fusion (quantum dimensions and conserved fusion channels) rather than another finite gauge scan; check known Fibonacci/anyon peer work first, and distinguish tensor-product dimensions from genuinely dynamically selected energy. No arithmetic input or imposed zeta fit. Preserve previous research, gates, protected workflows, other lane files and schedules.
+
+
+## P-G36 — 2026-12-03 — noninvertible fusion: independent quantum-dimension measurement versus conserved energy and arithmetic rank
+
+Preflight: AGENTS 8db0201da965541e0487d6dd1271e010bdaa0972, CONTINUITY_PROTOCOL 61459cfddab270c187cf628ed60b84749d290a0c, BOARD 994bc4df79eb23e37388f1b77a9517a6925ee44b (M36 specifically assigns noninvertible fusion and accepts scoped PG35), own PG35 819f912b5291e2608a50459ccfbedeb7e2d1e997, URT_SPIRALS bf50a2e6001eb428c6db659af6937cd191b5e2bb. Searched these large files for anyon/fusion/Temperley-Lieb terms; no earlier native anyon-chain experiment found in those records. Prior winding/gauge and polynomial occupation obstructions are not applied to noninvertible fusion. Full historical conversations and every specialist file not recovered. Literature anchors checked: Feiguin et al., PRL 98 160409 (2007), https://doi.org/10.1103/PhysRevLett.98.160409 ; Trebst et al., introduction https://doi.org/10.1143/PTPS.176.384 ; Etingof et al., https://arxiv.org/abs/math/0203060 . Read abstracts, not full articles. Golden chain and TL structure are established; no novelty claimed for them. Separate research project supersedes old queue and CI registration.
+
+### Exact finite-fusion obstruction and positive observable
+
+For a unitary fusion category of finite simple rank r, positive quantum dimensions satisfy d_a d_b=sum_c N_ab^c d_c, with d_1=1 and d_a>=1. In Fibonacci fusion tau*tau=1+tau, hence d_tau^2=1+d_tau, d_tau=phi. Crucial distinction: dimension multiplication is a sum over alternative channels, NOT an event-by-event conservation law of a positive scalar charge. Indeed, suppose a positive scalar q(a) assigned to simple types obeys q(c)=q(a)q(b) for EVERY allowed outcome (N_ab^c>0). For each n, a^{tensor n} contains at least one simple c_n. Induction along a fusion tree gives q(c_n)=q(a)^n. Since the finite set of positive q(c) is bounded above and away from zero, q(a)=1. Thus any exactly branchwise conserved positive multiplicative simple charge is trivial, even when the fusion is noninvertible. This is independent of any physical Hamiltonian. It does not exclude conserved total topological sector, particle number, multi-particle observables, non-simple objects or infinite types.
+
+Even if one uses the total product of simple quantum dimensions (before choosing a fusion channel), its logarithms lie in the rational span of at most r numbers. Logarithms of distinct rational primes are Q-linearly independent by unique factorization (clear denominators then exponentiate). Hence fixed finite simple quantum dimensions cannot supply all prime logs as exact products or ratios. More quantitatively, with m non-unit dimensions, the number of distinct positive products of dimensions with nonnegative exponents and log <=T is at most product_j(1+floor(T/log d_j))=O((1+T)^m); it cannot equal the arithmetic state count floor(exp(T)) or prime count with PNT scaling. This is a scope-limited exclusion of finite-generator product labels, not a bound on the exponentially many fusion paths or arbitrary direct-sum objects. Fibonacci path multiplicities F_n can have prime factors; no claim that they are bounded to the simple-dimension generators. Those integer multiplicities are sums and have no established conserved physical energy interpretation.
+
+### Independent dynamical observable and physical discriminator
+
+Use an open chain of N identical anyons a in a multiplicity-free path model with a self-dual generator. A is its symmetric adjacency matrix, d a positive dimension eigenvector, A d=d_a d. Fusion path (x_0=vacuum,x_1,...,x_N=c), A_{x_i,x_{i+1}}=1. For Fibonacci A=[[0,1],[1,1]], d=(1,phi); non-golden controls SU(2)_k fundamental anyon path graph A_{k+1}, d_j=sin((j+1)pi/(k+2))/sin(pi/(k+2)), d_a=2cos(pi/(k+2)). These are physical effective topological models, not derivations of microscopic materials. The local projector P_i onto vacuum fusion of adjacent particles acts on x_i only, with fixed neighbors u=x_{i-1},v=x_{i+1}; zero if u!=v, otherwise block (P_i)_{xy}=sqrt(d_x d_y)/(d_a d_u) for allowed middle labels x,y. The eigenvector equation makes each nonzero block rank-one, Hermitian and idempotent. Adjacent projector relation P_i P_{i+1} P_i=P_i/d_a^2 follows by multiplying these blocks: for fixed external labels u,w, the middle projection P_{i+1} forces its neighbors equal, selecting x_i=w, and the two overlap factors reduce to d_w d_u/(d_a^2 d_u d_w); all disjoint projectors commute. Trace(P_i)=(A^(N-2))_{0c}, since deleting the backtracking pair at i gives exactly the paths of length N-2, one rank per remaining path. Total dim=(A^N)_{0c}. This predicts a vacuum-fusion fraction independent of coupling in maximally mixed fixed-endpoint states, not a thermodynamic ground-state claim. Fibonacci ratios approach phi^-2.
+
+Use H=E0 sum_i J_i P_i, real independently calibrated J_i, constant after preparation, tau=E0 t_phys/hbar. H, endpoint c, and anyon number N are conserved. For a single active neighboring bond H/E0=J P_{i+1}, start normalized psi in ran(P_i); then exp(-i tau J P_{i+1})=I+(exp(-i tau J)-1)P_{i+1}. The measured probability of losing vacuum fusion at bond i is exactly
+P_loss(tau)=4 d_a^(-2)(1-d_a^(-2)) sin^2(J tau/2).
+Proof: squared norm of (I-P_i)P_{i+1}psi = <P_{i+1}>-<P_{i+1}P_iP_{i+1}> = d_a^-2-d_a^-4 using adjacent relation and P_i psi=psi. This is a dimension-sensitive real-time observable independent of spectral fitting, and it exists for both golden and non-golden anyons. A laboratory implementation could prepare a fusion channel, independently calibrate J using a two-anyon energy splitting, isolate the neighboring interaction, read out the initial pair's fusion channel after evolution, and measure several oscillations. For Fib peak=4 phi^-2(1-phi^-2) ~ .94427, for Ising SU2_2 peak=1. Same total topological sector throughout. The ideal model assumes well-isolated anyons, leakage suppressed and calibrated static interactions; real device decoherence, residual bonds and control errors must be independently measured. Not a lab result.
+
+In a full static chain, define a path-diagonal quantity L=sum_{i=1}^{N-1} log d_{x_i}, the log product of intermediate dimensions. It depends on the chosen fusion tree, not an invariant physical charge. Fib blocks with neighbors tau mix x_i=1,tau, off-diagonal phi^(-3/2); the L difference is log phi. For nonzero J_i this matrix element of [H,L] is nonzero (other bonds change other middle labels), so L is not conserved even though H and total charge are. This is a direct native counterexample to identifying the intermediate product with a conserved logarithmic energy. SU2_2 has a constant L within each path sector by parity (odd positions have d=sqrt(2), even positions have d=1); that is a degenerate control, not emergent energy conservation. The product of individual anyon dimensions d_a^N is instead constant at fixed N, equally for every state, and cannot explain nontrivial energy differences. Scaling all J by lambda preserves quantum dimensions and rescales every energy difference by lambda. Thus the native dynamics exposes dimension ratios but cannot fix absolute logarithmic energies from fusion rules alone. No prime or zeta data enter the Hamiltonian. No RH inference.
+
+### Executed local experiment
+
+Local Python NumPy/SciPy /tmp/pg36.py, OPENBLAS_NUM_THREADS=1, exit 0. Six models (Fib and SU2 levels 2,3,4,5,8), N=6,8,10, all reachable endpoints with dimension>=2, 48 sectors. Checked Hermiticity, idempotence, adjacent TL relation, disjoint commutation and integer projector ranks. 48 exact one-bond time-evolution comparisons (65 time samples); 144 full-chain sparse unitary propagations (uniform, power-law J_i=i^-0.7, seeded random J_i in [.5,1.5]; 61 samples tau in [0,6]); one additional pair of full-chain trajectories checking time/coupling rescaling. Max algebra residual 2.22044605e-16, max trace/rank discrepancy 1.42108547e-14, max single-bond probability discrepancy 2.22044605e-16, max norm drift 5.92859095e-14, max conserved H expectation drift 1.90958360e-13 E0, max coupling-rescaling trajectory difference 4.33216547e-15. Fib rank data (N,end,D,rank): (6,0,5,2),(6,1,8,3),(8,0,13,5),(8,1,21,8),(10,0,34,13),(10,1,55,21). Max sampled rms change in L for Fib across sectors: uniform 1.370169588397, power 1.113578878731, random 1.352745418802; SU2_4 uniform 1.899003777422; SU2_8 uniform 2.070524504926; SU2_2 all below 8e-16. Prepared basis path maximizes local [H,L] column norm, a deliberately sensitive test not spontaneous selection. Control exponents, coupling unit, times and random seed investigator-selected, not fitted constants. Finite sampled maxima not global extrema. No numerical enclosure, continuum or microscopic simulation, spectral comparison to zeta, CI execution or laboratory validation. No new fundamental law.
+
+### Reproduction (executed logic)
+
+~~~python
+import numpy as np
+from scipy.sparse import csr_matrix,diags
+from scipy.sparse.linalg import expm_multiply
+from math import sqrt
+rng=np.random.default_rng(361203)
+phi=(1+sqrt(5))/2
+models=[('Fib',np.array([[0,1],[1,1]]),np.array([1.,phi]),phi)]
+for k in (2,3,4,5,8):
+ A=np.eye(k+1,k=1,dtype=int)+np.eye(k+1,k=-1,dtype=int)
+ d=np.sin(np.arange(1,k+2)*np.pi/(k+2))/np.sin(np.pi/(k+2));models.append((f'SU2_{k}',A,d,d[1]))
+errors=np.zeros(6);runs=0;sectors=0;max_changes={};rankrows=[]
+for name,A,d,da in models:
+ assert np.max(abs(A@d-da*d))<1e-12
+ for N in (6,8,10):
+  paths=[(0,)]
+  for _ in range(N):paths=[p+(j,) for p in paths for j in np.flatnonzero(A[p[-1]])]
+  for end in sorted(set(p[-1] for p in paths)):
+   ps=[p for p in paths if p[-1]==end];D=len(ps)
+   if D<2:continue
+   idx={p:j for j,p in enumerate(ps)};P=[];L=np.array([sum(np.log(d[list(p[1:-1])])) for p in ps]);Li=diags(L)
+   for i in range(1,N):
+    rows=[];cols=[];vals=[]
+    for j,p in enumerate(ps):
+     a=p[i-1];b=p[i+1]
+     if a!=b:continue
+     for x in np.flatnonzero(A[a]):
+      q=p[:i]+(x,)+p[i+1:];rows.append(idx[q]);cols.append(j);vals.append(sqrt(d[p[i]]*d[x])/(da*d[a]))
+    M=csr_matrix((vals,(rows,cols)),shape=(D,D));P.append(M)
+   def mx(x):return max(abs(x.data),default=0.)
+   algebra=max([mx(p@p-p) for p in P]+[mx(p-p.T) for p in P]+[mx(P[i]@P[i+1]@P[i]-P[i]/da**2) for i in range(N-2)]+[mx(P[i]@P[j]-P[j]@P[i]) for i in range(N-1) for j in range(i+2,N-1)])
+   rank=np.linalg.matrix_power(A.astype(np.int64),N-2)[0,end];rankerr=max(abs(p.diagonal().sum()-rank) for p in P)
+   assert algebra<1e-12 and rankerr<1e-10
+   errors[0]=max(errors[0],algebra);errors[1]=max(errors[1],rankerr);sectors+=1
+   rankrows.append((name,N,end,D,int(rank)))
+   p,q=P[0],P[1];j=int(np.argmax(p.diagonal()));v=p[:,j].toarray().ravel();v/=np.linalg.norm(v)
+   t=np.linspace(0,2*np.pi,65);w=q@v
+   y=v[None,:]+(np.exp(-1j*t)-1)[:,None]*w[None,:]
+   loss=1-np.einsum('ti,ti->t',y.conj(),(p@y.T).T).real
+   pred=4/da**2*(1-1/da**2)*np.sin(t/2)**2
+   er=np.max(abs(loss-pred));assert er<1e-12;errors[2]=max(errors[2],er)
+   for kind,J in [('uniform',np.ones(N-1)),('power',np.arange(1,N,dtype=float)**(-.7)),('random',rng.uniform(.5,1.5,N-1))]:
+    H=sum((j*p for j,p in zip(J,P)),csr_matrix((D,D)))
+    C=H@Li-Li@H;j=int(np.argmax(np.asarray(C.power(2).sum(axis=0)).ravel()));v=np.eye(1,D,j).ravel()
+    y=expm_multiply(-1j*H,v,start=0,stop=6,num=61);pr=abs(y)**2
+    norm=np.max(abs(pr.sum(axis=1)-1));energy=np.max(abs(np.einsum('ti,ti->t',y.conj(),(H@y.T).T).real-H[j,j]));change=np.max(np.sqrt(pr@((L-L[j])**2)))
+    assert norm<1e-10 and energy<1e-9
+    errors[3]=max(errors[3],norm);errors[4]=max(errors[4],energy);max_changes[name,kind]=max(max_changes.get((name,kind),0),change);runs+=1
+   if name=='Fib' and N==8 and end==1:
+    H=sum(P,csr_matrix((D,D)));v=np.eye(1,D,0).ravel();a=expm_multiply(-1j*H,v,start=0,stop=6,num=61);b=expm_multiply(-1j*2.3*H,v,start=0,stop=6/2.3,num=61);er=np.max(abs(a-b));assert er<1e-10;errors[5]=max(errors[5],er)
+for x in rankrows:
+ if x[0]=='Fib':print('rank',x)
+for x in max_changes:print('max_rms',x,max_changes[x])
+print('SUMMARY',sectors,runs,errors)
+~~~
+
+Manager handoff: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite fusion positive charge and dimension-rank obstructions, adjacent pair response and explicit conserved-energy versus path-log counterexample; finite local numerical controls executed, independent audit requested. RETIRED / SUPERSEDED as sufficient explanation of unbounded prime-log energy: fixed finite simple quantum dimensions generate a finite-rank logarithmic semigroup and do not act as a nontrivial branchwise conserved scalar. This excludes a particular proposed identification, not all topological physics. Known golden chain physics, no fundamental discovery, no notification warranted. P1/G1 OPEN. RESUME HERE: seek an independently physical infinite family of irreducible labels with genuine composition and native energy; one option is topology of knots/linked flux tubes under connected sum, but distinguish topological factorization from integer factorization, and derive measurable energy/length scaling from a justified local model rather than labeling knots by primes. Check prior knot/Hopf/flux records first. Preserve prior research, other lane files, physical gates, protected workflows and schedules.
