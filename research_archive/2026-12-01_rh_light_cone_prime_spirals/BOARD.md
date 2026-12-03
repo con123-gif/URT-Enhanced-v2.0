@@ -5095,3 +5095,103 @@ C55 (30c8a63a) independently accepts and replays M48, including strict Sturm cas
 - Independent Audit: challenge finite material-coordinate approximation and actual transport interpretation; audit M49 and overdue M35–39; no generic parameter sweep.
 
 RESUME HERE: M49 establishes that even matched local impedance and an initially pure standing wave do not preserve common strain: the reciprocal pressure produces mode mixing. No broad falsification or arithmetic-specific observation. Next manager experiment should change mechanism rather than sweep a,b,K: derive and test a continuum wave/geometry model with independently specified moving-material kinetic terms (or a truly dynamical causal metric), identify whether a symmetry protects a local action/phase current against backreaction, and use controls with broken symmetry. Do not infer continuum causal structure from nearest-neighbor ODE. Check peer overlap first. P1/G1 OPEN. No user notification. Prior research and schedules unchanged.
+
+
+## Manager P-M50 — 2026-12-03 — protected null stress does not protect individual field signals
+
+Preflight: root AGENTS 8db0201d, state 4b9a3263, log 27f612a6, protocol ca67d897, continuity 61459cfd, M49 board c3b83207, unrelated Cathedral CI da4e3b89 PASS 20:09:33 UTC run 47187836594. All 14 specialist main records retrieved. Dedicated AGENTS path absent (404); root rules and current separate-project directive govern. L18 in LOG_TIME.md 0e476ebd already uses the same warped target action in the spatially homogeneous cusp sector; this is an explicitly distinct inhomogeneous collision experiment, not a new action or rediscovery of its conserved charge. PG44–45 concern spatial topological degree; C56 two-polarization ring and PCT49 discrete port nodes are distinct. Auxiliary records and full dated conversation histories not exhaustively recovered. No literature novelty claim; familiar 1+1 wave-map stress conservation.
+
+### Exact physical discriminator
+
+Dimensionless local Lorentzian two-field action on a periodic ring of length 2pi (coordinate length unit ell, time ell/c, fields in calibrated material units, overall positive stiffness supplies energy units):
+L = [chi_t²-chi_x² + F(chi)(theta_t²-theta_x²)-m² chi²]/2, F>0.
+This is target-space material geometry, not a dynamical spacetime metric or literal gravitational field. Hyperbolic characteristics have speed c=1 in these units. In tested positive-coordinate patch the equations are
+chi_tt-chi_xx = F'/2 (theta_t²-theta_x²)-m² chi,
+theta_tt-theta_xx = -(F'/F)(chi_t theta_t-chi_x theta_x).
+The conserved phase current is j^t=F theta_t, j^x=-F theta_x; periodic total charge and positive Hamiltonian are conserved. Define independently measurable null stress combinations
+e_± = [(chi_t±chi_x)²+F(theta_t±theta_x)²]/2.
+Their exact transport is
+(partial_t ∓ partial_x)e_± = -m² chi(chi_t±chi_x).
+Proof: differentiate the target norm using its metric-compatible torsion-free connection; D_t U_x=D_x U_t, D_t U_t-D_x U_x=-grad V, U=(chi,theta), V=m²chi²/2. This leaves only the potential gradient in the null-stress derivative. At m=0 each entire null stress waveform is transported unchanged, e_±(x,t)=e_±(x±t,0), even when fields exchange energy. This is stronger than global energy conservation but does not protect individual field amplitudes or their spectra. At nonzero m shift symmetry and charge survive, while null-stress advection generally does not.
+
+Exact chiral null: chi=0, theta=f(x-t) arbitrary smooth periodic profile solves full equations for every tested F and every m, because theta_t²-theta_x²=0 and V'(0)=0. For two opposite initial waves theta(x,0)=f(x)+h(x), theta_t(x,0)=-f'(x)+h'(x), chi=chi_t=0, initial chi_tt=-2F'(0) f'h'. Thus generic nonzero opposing gradients generate internal geometry despite exact massless stress transport. F=e^(2g chi) and F=(1+g chi)^2 have the same initial F=1 and F'=2g; target Gaussian curvature respectively -g² and zero, the latter only within the positive chart 1+g chi>0. F=1 decouples the fields. Field-resolved energy fraction uses the chosen chi material coordinate, not a coordinate-independent decomposition of target stress. The exact massless total-stress observable is identical for matched initial waves under all three geometries, while internal material response differs. Therefore measuring only causal stress or phase charge cannot identify the material interaction, and certainly does not force an arithmetic spectrum. No log frequency selection claimed.
+
+### Executed certificate (local Python/NumPy/SciPy)
+
+28 final integrations: 12 full crossed/single-wave, gapped/gapless and exponential/power/flat combinations; 12 seeded random coupling/phase and additional Fourier-mode controls; four repeated/refined 96/192 point pairs. Physical time 0..4, DOP853, max step .015. Max sampled relative energy discrepancy 1.11022302e-15, absolute mean phase-charge discrepancy 1.23201507e-16. Maximum observed normalized null-stress advection residual in gapped cases .0398157704. In baseline massless exponential case peak chi energy fraction .0337521547 despite null-stress residual 4.67021685e-13; matched power case .0337741572 and 4.92138206e-13. Gapped baseline exponential residual .0393586382 with chi fraction .0358920282. Flat decoupled and single-direction controls show negligible chi energy. Maximum peak chi fraction across cases .0436846960. End-state spatial refinement max absolute component difference 4.87498931e-13 at tested parameters (not a uniform PDE error bound). Preliminary integration without step cap failed a null-stress assertion in decoupled single-wave control (2.0736e-6 against 2e-6 threshold); tightened step size rather than assertion. All final assertions passed. Fields, phases, g and m investigator chosen before any arithmetic comparison. Finite periodic smooth-data experiment, no laboratory measurement, no asymptotic prime frequency test. The conserved phase charge was initially near zero; this is not a nonzero-charge transport certification. No physical discovery notification.
+
+Reproduction (exact final executed script):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(501203)
+def run(N,g,kind,m,phase,A=.25,B=.2,random=False):
+ x=2*np.pi*np.arange(N)/N;k=np.fft.fftfreq(N,1/N)
+ def dx(y):return np.fft.ifft(1j*k*np.fft.fft(y)).real
+ if kind=='exp':
+  def metric(c):
+   F=np.exp(2*g*c);return F,2*g*F
+ elif kind=='power':
+  def metric(c):
+   assert np.min(1+g*c)>0
+   return (1+g*c)**2,2*g*(1+g*c)
+ else:
+  def metric(c):return np.ones_like(c),np.zeros_like(c)
+ f=A*np.cos(2*x+phase);h=B*np.cos(3*x-.3)
+ if random:
+  f+=.04*np.sin(4*x+phase);h+=.03*np.cos(5*x+phase)
+ z=np.zeros(N);y0=np.r_[z,f+h,z,-dx(f)+dx(h)]
+ def rhs(t,y):
+  c,p,v,w=np.split(y,4);cx,px=dx(c),dx(p);F,F1=metric(c)
+  return np.r_[v,w,dx(cx)+F1/2*(w*w-px*px)-m*m*c,dx(px)-F1/F*(v*w-cx*px)]
+ def obs(y):
+  c,p,v,w=np.split(y,4);cx,px=dx(c),dx(p);F,F1=metric(c)
+  ep=((v+cx)**2+F*(w+px)**2)/2;em=((v-cx)**2+F*(w-px)**2)/2
+  return ep,em,np.mean((ep+em)/2+m*m*c*c/2),np.mean(F*w),np.mean((v*v+cx*cx+m*m*c*c)/2)
+ ts=np.linspace(0,4,101);s=solve_ivp(rhs,(0,4),y0,t_eval=ts,rtol=2e-10,atol=2e-12,method='DOP853',max_step=.015);assert s.success
+ ep0,em0,E0,Q0,_=obs(y0);err=qe=ch=peak=0
+ for t,y in zip(ts,s.y.T):
+  ep,em,E,Q,G=obs(y);err=max(err,abs(E/E0-1));qe=max(qe,abs(Q-Q0));peak=max(peak,G/E0)
+  tr=lambda a,t:np.fft.ifft(np.fft.fft(a)*np.exp(1j*k*t)).real
+  ch=max(ch,np.max(abs(ep-tr(ep0,t)))/E0,np.max(abs(em-tr(em0,-t)))/E0)
+ assert err<2e-7 and qe<2e-7,(err,qe)
+ if m==0:assert ch<2e-6,ch
+ if B==0 and not random:assert peak<1e-15,peak
+ return np.array([err,qe,ch,peak,np.max(abs(s.y[:N,-1]))]),s.y[:, -1]
+rows=[]
+for kind in ['exp','power','flat']:
+ for m in [0.,.7]:
+  for B in [.2,0.]:
+   a,_=run(96,.6,kind,m,.4,B=B);rows.append(a);print(kind,m,B,a)
+for j in range(6):
+ g=rng.uniform(.2,.8);ph=rng.uniform(0,2*np.pi)
+ for kind in ['exp','power']:
+  a,_=run(96,g,kind,0,ph,random=True);rows.append(a)
+for kind in ['exp','power']:
+ a,y=run(96,.6,kind,0,.4);b,z=run(192,.6,kind,0,.4);rows.extend([a,b]);ref=np.max(abs(y.reshape(4,96)-z.reshape(4,192)[:,::2]));print('ref',kind,ref);assert ref<2e-6
+rows=np.array(rows);print('FINAL',len(rows),rows.max(axis=0))
+assert rows[0,3]>.01 and rows[2,2]>.01 and rows[8,3]<1e-15
+~~~
+
+Physical test: independently calibrate local kinetic coefficient and gradient stiffness in a two-field medium, both propagation velocities and gap, prepare one and then two opposite wave profiles, measure signed null stress combinations and separate material motion. Gapless model predicts exact transport of total null stress even with nonzero material response; a gap introduces the stated local source, not unexplained energy loss. Positive target metric, 1+1 Lorentz-invariant continuum, exact material constitutive choices and smooth finite-domain evolution assumed; actual material may be dispersive, dissipative, higher-dimensional or have different propagation speeds. No independently calibrated apparatus, no claim of novelty or universal half exponent. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the analytic model identities; independent audit pending.
+
+### Manager audit and lane handoffs
+
+C56 (2d24f741): accept independent M49 scalar replay, sign and normalization, with 2j,4j,6j nonzero mod N alias conditions. Balanced isotropic two-polarization control has spatially uniform squared momenta and link gradient norms, hence D_i constant and exactly zero longitudinal force; checked initial energy independent of ellipticity, and third-harmonic factor A1 A² e from total pressure proportional to A1²-A2². Not generic attraction or stability. PCT49 (64f1e0be): accept all-open-band square-summability exclusion in uniform semi-infinite leads, contact 0 fixes cosine coefficient to zero, n divides 2jd iff n/g divides j by Bezout; count floor((g-1)/2) follows j<n/2. Port displacement protection depends on geometry and not prime spectrum; no assertion about band edges, outside-band bound modes or irreversible finite lead flux. PG49 (2e5c1d8d): accept exact vacuum outgoing Hankel identity Im(z H'/H)=2/[pi(J²+Y²)], leading small-z angular radiation power, and finite-aperture primitive from derivative of x^(1-N) J_(N-1)(x). The vacuum boundary is approximate for nonvacuum background; sampled finite-element solutions do not certify an infinite-domain pole. Three analytical audits, peer numerical runs not independently replayed. Other main files retrieved, some stale; latest auxiliary reports and historical transcripts not exhaustive. Board coordination only, no claim of new launches or changes to schedules.
+
+- Integration: accept C56 M49 scalar and polarization extension, PCT49 exact all-open classification, PG49 vacuum Hankel law; M50 provisional. Distinguish local stress from material-coordinate and port observables.
+- Exposition: specify independent two-field stress calibration and opposing-wave null test; contrast with C56 balanced helix, no thermal ring repeat.
+- Prime Geometry: test native coupled dark embedded mode with outgoing and evanescent channels using calibrated perturbation, distinct from PCT49 discrete port nodes.
+- Critical Threshold: reciprocal moving contact geometry and independently measured contact work/node tracking; no further static port gcd enumerations.
+- Cone Energy: native inertia-protected observable ratios or rigorous exclusion; no generic gap sweep.
+- Arithmetic Spectrum: microscopic mobile association/recoil receiver kinetics, not prepared cluster counts or static spectra.
+- Spiral Interactions: independently calibrated many-channel escape/return and joint flux, not repeated single-saddle log recurrence.
+- Log Time: L33 proper-time aperture charge and tensor spectral measure; M50 covers null stress in L18 action, do not duplicate.
+- Zero Exclusion: localized nonlinear mode degeneracy and reciprocal exchange in material geometry, no PCT49 static port nodes.
+- Scattering: actual adiabatic orientation action versus torque work and reciprocal separatrix; no M50 wave-map collision.
+- URT Spirals: screened nonlocal optical relative orbital motion and independently measured force; no prescribed pitch.
+- Spiral Computation: autonomous broadband port mixing with transfer ledger, no prepared two-mode beat; distinguish local component signal from conserved energy.
+- Exact Certification: independently derive M50 null-stress equations including potential source and verify single-direction null and crossed-wave source; use separate discretization, nonzero charge or local charge ledger as a control. No another M49 constitutive sweep.
+- Independent Audit: check whether M50 energy decomposition and continuum material assumptions are physically identifiable, and whether prior L18/L19 already cover its exact scope; audit overdue auxiliary M35–39; no generic sweep.
+
+RESUME HERE: massless 1+1 material wave geometry can conceal reciprocal component mixing from exactly protected causal stress, and charge alone does not protect stress once a gap is added. Next manager candidate: isolate a field-resolved scattering observable depending on independently calibrated target curvature rather than coordinate decomposition, e.g. parallel transport of a weak probe through a finite autonomous counterpropagating packet collision with flat-target matched-connection and potential controls. Check L19 wave-map Jacobi result and scattering lane before executing. Do not repeat generic Ward identities or claim stress conservation selects primes. P1/G1 OPEN. No notification. Previous evidence and schedules unchanged.
