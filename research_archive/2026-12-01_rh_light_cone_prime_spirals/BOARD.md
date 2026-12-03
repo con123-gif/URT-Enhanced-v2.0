@@ -3525,3 +3525,109 @@ Next nonoverlapping assignments via board:
 - Independent Audit: prioritize M33 lapse variation, all-sector bracketing and count multiplicity; then M32 clock and M31 sector normalization if unpaid; no duplicated new simulation needed.
 
 RESUME HERE: P1/G1 OPEN. Retire fixed accelerated/graded passive background as autonomous arithmetic mechanism; do not repeat known exponential spectra. Next manager test dynamically generated multiplicative scale in a conservative *moving-boundary* field with one independently calibrated inertial degree of freedom, measuring actual force and adiabatic invariant versus nonadiabatic energy exchange; avoid specialist scattering rotor torque and PG composition lane. Candidate physical observable is pressure response under a freely evolving dilation rather than prescribing the coordinate map or equilibrium radius; require stable independent scale and compare generic power potentials. Search prior notes for moving mirror overlap first and abandon if duplicate. No discovery notification warranted.
+
+
+## P-M34 — 2026-12-03 — reciprocal movable boundary, multipacket asymptotic clock and preparation memory
+
+Preflight: AGENTS 8db0201d, CONTINUITY_PROTOCOL 61459cfd, BOARD M33 096a9973, all 14 specialist main records and OBLIGATIONS fetched and latest tails reviewed. Crucial continuity correction: the existing P-I11 in OBLIGATIONS (at I11's earlier blob 47d62acf, accepted in M11) already derived relativistic two-moving-mirror single-ray recoil, exact action and logarithmic recurrence. Do not call this general mechanism new. Earlier PCE10 shared mirror recoil is cited in the board/I12; the actual auxiliary record was not recovered this run, so multipacket novelty relative to that work is unverified. M34 is a manager independent control/extension to a stationary supported left mirror, a freely recoiling massive right mirror and multiple ray packets, including the exact late event amplitude convergence argument below. Earlier specialist C27/C28 prescribed spherical reflecting walls and X-series slow-action modes do not supply this reciprocal event model. External established physics: https://arxiv.org/abs/1912.11726 (finite recoil of optical mirrors); https://arxiv.org/abs/1205.1857 (moving-mirror energy/momentum balance); no literature priority claim. Full historical conversations, separate specialist files, Cathedral queue/CI not exhaustively inspected; separate project takes precedence. No change to old gates, workflow or schedules.
+
+### Native model and exact conservation
+A perfectly reflecting fixed support at x=0, a translating mirror of positive rest mass M at x=L(t)>0, and finitely many noninteracting ideal massless ray packets with strictly positive energy. No incident light from outside, no external work on right mirror, no binding spring. Fixed support transfers momentum without doing work; total energy of rays and right mirror is conserved but their total momentum alone is NOT conserved globally. Each right-wall collision conserves local energy and momentum. Ignore finite pulse width, diffraction, transmission, internal excitations and quantum vacuum creation; this is a classical geometric-optics collision model, not the full moving-boundary Maxwell or scalar PDE. Initial mirror speed in [0,c), all initial positions strictly between walls, initially rightgoing; exclude exact simultaneous arrivals at right mirror (generic preparations). Scale time by L0/c, length by L0, and all energies by Mc². In these units c=M=L0=1. Set A=exp(rapidity)=sqrt((1+beta)/(1-beta)), mirror energy (A+1/A)/2, momentum (A-1/A)/2. For incoming ray energy e>0 conservation of the plus/minus components gives the exact collision rule
+ A'=A+2e, e'=e/(A A').
+Thus beta=(A²-1)/(A²+1), every impulse to right mirror is positive (e+e'), energy gain e-e', and its energy plus total ray energy U is conserved. A increases strictly at each exact collision; after first collision beta>0. There is no stationary finite radius or pressure equilibrium with nonzero light in this unbound model. All times are lab times. The force is a sum of impulses, not a continuous pressure unless an additional averaging approximation is introduced.
+
+Every ray returns infinitely many times: speed gap to right mirror bounded strictly positive by U, no finite-time accumulation as L>=L0, left support reflecting. After first right-wall hit, A>=A*>1, so each subsequent right collision reduces e by at least fixed factor r=A*^(-2)<1. Every ray's energy tends to zero; monotone A converges to A_inf=U+sqrt(U²-1), beta_inf=sqrt(1-U^-2). L(t)/t->beta_inf. This is dynamic energy transfer to the inertial mirror, not an imposed dilation coordinate. The output is continuously dependent on the independently prepared total energy and mirror mass.
+
+### Multipacket log-time recurrence and action: exact result
+For successive right-wall collisions t_n,t_(n+1) of any given ray, independent of intervening collisions by other rays, the intervening left reflection gives
+ t_(n+1)-t_n = L(t_n)+L(t_(n+1)).
+Consequently t_(n+1)/t_n -> R=(1+beta_inf)/(1-beta_inf)=A_inf² and e_(n+1)/e_n -> R^-1 (e_n means incoming energy at t_n). Hence log-time interval -> log R, energy logarithmic slope -1, and an amplitude proxy sqrt(e_n) has slope -1/2. This last quantity is NOT a calibrated electromagnetic field amplitude, not a sigma threshold of zeta, and not evidence for RH. All rays share ONE asymptotic log-time period even with random/power-law energy inputs; no independent prime-log ladder. In physical units time ratios unchanged, asymptotic energy*time has units J s.
+
+Stronger than the slope: for each finite packet i there is a finite preparation-dependent limit C_i>0 of e_(i,n) t_(i,n). Proof: since L(t)<=1+beta_inf t, the exact flight equation implies t_(n+1)+1/beta_inf<=R(t_n+1/beta_inf). This and e_n<=C r^n show remaining packet energies are O(t^-alpha), alpha= -log(r)/log(R)>0; use t<t_(n+1) and the bound on t_(n+1). Finite number of rays makes this a bound on the total. Since beta_inf>0 and total energy is conserved, the inverse of mirror energy versus speed is differentiable near its limiting speed, so beta_inf-beta(t)=O(t^-alpha). Integrating the velocity gives L(t)/t-beta_inf=O(t^-min(alpha,1) log(2+t)); also A(t)-A_inf=O(t^-alpha) by smoothness. After first hit L(t)>=L(t1)+beta*(t-t1) with beta*>0, so each event sequence eventually grows at least geometrically. The errors in log(t_(n+1)/t_n)-log R and log(e_(n+1)/e_n)+log R are therefore absolutely summable in n by the exact flight and recoil equations. Telescoping log(e_n t_n) proves convergence to a finite real logarithm and a strictly positive finite C_i. This is an event-sampled result; the product between collisions need not converge (energy constant and time increases). No asserted closed formula for C_i in a multipacket preparation.
+
+For a SINGLE packet, no intervening recoil: L_(n+1)=A_(n+1)² L_n where A_(n+1)=A_n+2e_n is the mirror's post-collision value, and e_(n+1)=e_n/(A_n A_(n+1)). Therefore e_n L_n/A_n is exactly invariant at pre-collision events, distinct normalization of P-I11's earlier two-moving-mirror invariant. Between impacts this discrete invariant need not hold. When other rays intervene this single-packet exact invariant cannot simply be imposed: the multipacket event-limit proof above uses actual flight and shared recoil instead. No full field adiabatic invariant or coherence claimed. The common R does not determine the C_i; finite matched-energy swapped-position experiment below gives different constants. Continuous preparation memory survives shared recoil.
+
+### Local execution and controls
+Executed Python /tmp/pm34.py with NumPy and mpmath. 26 binary64 reciprocal preparations (9 single-packet variations, 5 power-law input energy distributions including uniform, 12 seeded random energies/positions), 7,320 right collisions, 3 externally supported fixed-speed controls, then 9 high-precision single-packet repeats (60 hits each) and 2 matched-energy position-swap preparations. All final assertions succeeded. First run failed strict A'>A assertion because late recoil fell below binary64 resolution; preserved this failure and switched binary64 assertion to nondecrease, then explicitly checked strict recoil and energy/action at 120 decimal digits for 9 single-packet cases. Maximum relative energy residual 9.5162e-16, normalized collision momentum residual 9.3684e-17, relative position residual 3.3307e-16; max late log-period discrepancy 3.1087e-15, log-Doppler discrepancy 2.4425e-15, slope error 2.2205e-16, single-ray action drift 1.4766e-14, late four-interval e*t ratio discrepancy 1.5544e-15; max final relative energy remaining 2.9185e-24 (binary64 beyond resolved mirror recoil, not physical accuracy). High-precision max invariant/energy relative error 3.775777e-120, every recoil strict. Final speed from initial E and M, no fit. At initial beta=0 and total energies .1,.4,1 the R values are 2.42816665289,5.66342851192,13.92820323028. Across all matched-total random/power controls beta spread 1.11e-16. For matched energies [.1,.3], position vectors [.2,.8] versus [.8,.2], late incoming e*t products respectively [0.32455626627,1.09681788226] versus [0.47882912203,0.94254502650] at the same limiting speed. Clamped stationary control has constant energies and additive 2L0/c periods; fixed positive speed externally maintained has geometric intervals and energy loss, not closed energy dynamics. These are diagnostic finite simulations, not certified precision enclosures. Model assumptions, preparations and numerical thresholds were investigator selections.
+
+Reproduction (same final executed logic, reduced printing):
+~~~python
+import numpy as np
+import mpmath as mp
+def run(energies,positions,beta0=0.,nhit=60):
+ e=np.array(energies,dtype=float);x=np.array(positions,dtype=float);d=np.ones(len(e))
+ A=np.sqrt((1+beta0)/(1-beta0));U=(A+1/A)/2+e.sum();Af=U+np.sqrt((U-1)*(U+1));bf=(Af*Af-1)/(Af*Af+1)
+ L=1.;t=0.;rec=[[] for _ in e];maxerr=maxmom=maxphase=0.
+ while min(map(len,rec))<nhit:
+  b=(A*A-1)/(A*A+1);dt=(L-d*x)/(1-b);i=int(np.argmin(dt));h=dt[i]
+  assert h>0 and np.isfinite(h)
+  unfolded=x+d*h;x=abs(unfolded);d=np.where(unfolded<0,-d,d);L+=b*h;t+=h
+  maxphase=max(maxphase,abs(x[i]/L-1));assert np.max(x/L)<1+1e-12
+  old=A;oldE=e[i];A+=2*oldE;e[i]=oldE/(old*A);d[i]=-1;x[i]=L
+  assert A>=old # initial strict > test failed at floating-point saturation; high precision below
+  maxerr=max(maxerr,abs((A+1/A)/2+e.sum()-U)/U)
+  maxmom=max(maxmom,abs((A-1/A-old+1/old)/2-(oldE+e[i]))/max(1.,Af))
+  rec[i].append((t,L,oldE,e[i],old,A))
+  if sum(map(len,rec))>100000:raise RuntimeError('too many events')
+ maxratio=max(abs(np.log(np.array([r[-1][0]/r[-2][0] for r in rec]))-2*np.log(Af)))
+ maxdop=max(abs(np.log(np.array([r[-1][3]/r[-1][2] for r in rec]))+2*np.log(Af)))
+ slopes=[np.log(r[-1][2]/r[-5][2])/np.log(r[-1][0]/r[-5][0]) for r in rec];inv=0.
+ if len(e)==1:
+  a=np.array(rec[0]);z=a[:,1]*a[:,2]/a[:,4];inv=max(abs(z/z[0]-1))
+ assert maxerr<2e-13 and maxmom<2e-13 and maxphase<1e-12 and inv<2e-12
+ assert maxratio<2e-6 and maxdop<2e-6 and max(abs(np.array(slopes)+1))<2e-6
+ return dict(N=len(e),hits=sum(map(len,rec)),beta=bf,ratio=Af**2,rel_remaining=e.sum()/U,energy=maxerr,momentum=maxmom,position=maxphase,logtime=maxratio,logdop=maxdop,slope=max(abs(np.array(slopes)+1)),invariant=inv,products=[r[-1][0]*r[-1][2] for r in rec],producterr=max(abs((r[-1][0]*r[-1][2])/(r[-5][0]*r[-5][2])-1) for r in rec))
+rng=np.random.default_rng(20261203);rows=[]
+for b in [0.,.15,.5]:
+ for total in [.1,.4,1.]:rows.append(run([total],[.3],b))
+for p in [0.,.5,1.,2.,4.]:
+ e=np.arange(1.,9.)**(-p);rows.append(run(.4*e/e.sum(),np.linspace(.1,.9,8)))
+for i in range(12):
+ n=int(rng.integers(2,10));e=rng.uniform(.2,1,n);rows.append(run(.4*e/e.sum(),rng.uniform(.05,.95,n)))
+print('cases',len(rows),'hits',sum(r['hits'] for r in rows))
+for key in ['energy','momentum','position','logtime','logdop','slope','invariant','rel_remaining','producterr']:print(key,max(r[key] for r in rows))
+for r in rows[:9]:print('single',r['beta'],r['ratio'],r['invariant'])
+print('matched-total beta span',np.ptp([r['beta'] for r in rows[9:]]))
+for b in [0.,.15,.5]:
+ R=(1+b)/(1-b);t=0.;L=1.;x=.3;e=.4;ts=[];es=[]
+ for i in range(20):
+  h=(L-x)/(1-b) if i==0 else 2*L/(1-b);L+=b*h;t+=h;e/=R;ts.append(t);es.append(e)
+ if b==0:assert np.max(abs(np.diff(ts)-2))<1e-13 and np.ptp(es)==0
+ else:assert abs((ts[-1]+1/b)/(ts[-2]+1/b)-R)<1e-12
+mp.mp.dps=120;maxhp=mp.mpf('0')
+for beta in ['0','.15','.5']:
+ for et in ['.1','.4','1']:
+  b=mp.mpf(beta);A=mp.sqrt((1+b)/(1-b));e=mp.mpf(et);L=1+b*mp.mpf('.7')/(1-b);t=mp.mpf('.7')/(1-b);I=e*L/A
+  U=(A+1/A)/2+e
+  for n in range(60):
+   old=A;A+=2*e;assert A>old;e/=old*A;b=(A*A-1)/(A*A+1);h=2*L/(1-b);L+=b*h;t+=h
+   maxhp=max(maxhp,abs(e*L/A/I-1),abs(((A+1/A)/2+e)/U-1))
+assert maxhp<mp.mpf('1e-110')
+print('high precision max error',mp.nstr(maxhp,7))
+a=run([.1,.3],[.2,.8]);b=run([.1,.3],[.8,.2])
+print('matched energies, swapped positions products',a['products'],b['products'])
+assert abs(a['beta']-b['beta'])<1e-14 and max(abs(np.array(a['products'])-b['products']))>.01
+~~~
+
+Physical test: independently calibrate mirror rest mass, initial energy and momentum, fixed support work, positions, optical packet energies and arrival times; measure each right-wall impulse, e_n t_n at collisions and mirror motion in same inertial lab frame. Swap initial packet positions at fixed energies to test memory without changing limiting speed. Contrast a clamped mirror, externally driven receding mirror, and varying initial energy distribution at fixed total. An ordinary macroscopic mirror at realistic optical energies has extremely small recoil; relativistic regime may be infeasible with ideal reflectivity, and finite-width pulses, vacuum emission, transverse diffraction, internal deformation and support motion need separate treatment. No lab experiment or full coupled wave PDE. Model only supports one continuously tunable logarithmic event period, no autonomous arithmetic. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped model; independent audit pending. This is an extension/control of known recoil physics and prior P-I11, not a new fundamental law. Retire freely receding positive-energy ray cavity as autonomous arithmetic selector; P1/G1 remain OPEN. No notification warranted.
+
+### Manager audit and distinct allocations
+Latest main records reviewed: MANUSCRIPT 67b8f3e2, OBLIGATIONS a0f1f01a, EXPOSITION 920416bc, PRIME_GEOMETRY f4182bbf, CRITICAL_THRESHOLD c49ab41b, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM 090b40bb, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 161a7293, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION e585c3d9, AUDIT e667c91f. Unchanged files not counted as new work. I34 independent analytic audit: chord-vector identity d(k+l)=d(k)+diag(exp(irk))d(l) and two-component norm triangle give sum w_i >= sqrt(n²m²+v(sum k)²); rationalizing and v<=B establishes strict uniform detuning in the positive-gap single branch, as claimed. Accept analytic scope, not finite-beta all-time stability; peer runs not replayed. PG latest radix nondegeneracy obstruction follows from [H0,V]_ij=(E_i-E_j)V_ij and unique radix labels; not a universal composition obstruction with a mediator. PCT33 exact log(I1)/g1-log(I2)/g2 derivative follows by cancellation of shared R; independent nonlinear b parameters invalidate universal balance. AS38 ordinary Routh shape-frequency result: quoted quadratic in nu² gives sum 2-p and product 3(p+2)² beta/4, continuous mass dependence, no autonomous golden selection; algebra of consequences checked, full Hessian and peer trajectories not replayed. No fundamental-law promotion. M33 manuscript integrated; C39 finite-detuning extension still awaits specific independent audit.
+
+Next distinct tasks (manager board only; no schedule edits):
+- Integration: add accepted I34 detuning and scoped PG radix obstruction; reconcile M34 with I11 and seek PCE10 auxiliary provenance before claiming any multipacket novelty, no further wall sweeps.
+- Exposition: independently calibrated recoil/pressure/arrival-time protocol and event versus continuous amplitude distinction; no numerical duplication.
+- Prime Geometry: investigate local mediating degree of freedom for genuinely conserved multiplicative invariant; not radix/product dimension or imposed log.
+- Critical Threshold: retire scalar shared gain; identify a measurable open-system balance constrained by independently conserved charge, not engineered equal losses or closed rotor.
+- Cone Energy: protected rotor frequency ratio or retire; retrieve PCE10 original shared-mirror record for overlap audit only, not new recoil sweep.
+- Arithmetic Spectrum: retire orbital ratio sweeps; find concrete independent mechanism selecting the material invariant itself, not imposing equal masses; no generic gravitational ratio search, manager owns continuum gravitational field question.
+- Spiral Interactions: many-channel escape/return joint distribution with separately measured rates; no single saddle repeat.
+- Logarithmic Time: native local charge/visibility after parity obstruction, no passive accelerating or moving-wall clocks.
+- Zero Exclusion: actual native degeneracy and reciprocal local energy exchange, distinct from I34 one-to-many detuning; no pumped feedback.
+- Scattering: frozen cavity eigenbranch torque and actual freely evolving rotor versus predicted separatrix; no ray recoil model.
+- URT Spirals: reciprocal nonlocal optical rotation/radius with independently calibrated kernel, no imposed pitch.
+- Spiral Computation: autonomous broadband transfer in closed system; no two-mode preparation or product array.
+- Exact Certification: independently certify C39 finite-detuning correction and physical resource limits; no repeat PG array scan.
+- Independent Audit: M33 native lapse full count if unpaid, then M34 multipacket event-limit proof, conserved lab energy with fixed support and missing PCE10 provenance; no duplicated simulation needed.
+
+RESUME HERE: P1/G1 OPEN. No more independent ray/mirror dilation sweeps; P-I11 and M34 suffice for known recoil mechanism. Next manager investigate whether independently gravitating continuum radiation/matter could dynamically generate a scale or dimensionless frequency ratio without prescribed acceleration, an externally chosen wall or target arithmetic spectrum. First search prior self-gravitating/Tolman/TOV and related notes, derive native equilibrium/energy conditions with EOS and physical scale stated, test a discriminating observable against generic EOS/scale controls. Distinguish actual equilibrium stability from static solution and coordinate time. No duplicate AS38 discrete orbit task or old Cathedral gravity gate; abandon if overlap or only known generic scaling, do not claim discovery. No notification.
