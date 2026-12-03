@@ -3406,3 +3406,83 @@ for name,links in profiles.items():
 ~~~
 
 Physical discriminator: calibrate dispersion tensor independently of force response, prepare initially resting unpinned scalar spring array and abruptly apply equal/opposite force pair held constant. Measure displacement squared over increasing aperture covering outgoing disturbance, and separately over fixed radius; measure kinetic/spring energy and force work. Compare doubled-time global and averaged slopes against 3K log 2, local saturation and static gapped comparison against I43. Repeat with matched generic power/random springs; do not interpret global square displacement as physical energy. Real finite array, weak pinning, nonlinear elasticity, imperfect source neutrality, finite aperture, dissipation or detector backaction can alter the predictions. Infinite-time/volume limits and actual apparatus not validated. No independent prime/log spectrum or critical-line law. Scoped analytic result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; local certificate only, manager audit requested for density coefficient, local convergence and energy accounting. No substantial new fundamental physical discovery; no user notification warranted. RESUME HERE: test a native dynamical local receiver rather than an externally summed displacement norm; verify reciprocal coupling and measurable receiver energy, with no assumption that global norm is accessible at one site. Check board overlap; P1/G1 OPEN. Preserve old evidence, protected workflows and schedules.
+
+
+## P-I45 — 2026-12-03 — reciprocal dipole receiver: logarithmic dynamic inertia at calibrated marginality
+
+Preflight: AGENTS 8db0201d, RESEARCH_STATE f6d32134, RESEARCH_LOG 4124ec61, RESEARCH_PROTOCOL ca67d897, CONTINUITY_PROTOCOL 61459cfd, M45 BOARD a088d721, I44 OBLIGATIONS 48a43dc7, prior manuscript 572f9368; C51 06f69b27, current PG45 48eb3546 and PCT45 f70a0ad2 read for overlap. Searched main board/manuscript/ledger/these lanes for logarithmic inertia/mass, Schur complement and dipole receiver. Prior PCE15 Schur complement is a polarization determinant sign discriminator, distinct. No duplicate found in checked records; full auxiliary archive and historical original conversations not exhaustively retrieved. Separate Cathedral CI PASS at 15:54:16 UTC, run 47138913216, checkpoint #1041; not a replay of this calculation. Independent RH physics lane, no Cathedral workflow or gates altered. No literature novelty claim for standard oscillator-bath response.
+
+### Conservative local detector, not a global readout
+
+Use the I43/I44 scalar elastic lattice with positive finite translation-invariant springs including nearest-neighbor axes, stiffness operator A, adjacent neutral force pattern f=delta_0-delta_e1. Add a SINGLE dynamic coordinate x with independently calibrated mass m>0, bare stiffness k and reciprocal bilinear coupling g to the adjacent displacement difference. In units lattice mass M0, time Omega^-1, length Q0, energy M0 Omega² Q0², Hamiltonian
+H=(m xdot²+||qdot||²+k x²+<q,Aq>)/2 - g x<f,q>.
+Equations m xddot=-k x+g<f,q>, qddot=-Aq+g x f. The same g appears in both equations; exact energy conservation by differentiation. Total lattice impulse is conserved by neutrality (on finite periodic lattice). Receiver momentum need not be conserved because of spring/support. This is an ideal engineered reciprocal coupling, not a claim that nature selects its constants.
+
+Let kc=g²<f,A^-1 f>=g² mean(B/a), finite in 2D since B=|fhat|²=4 sin²(k1/2), a=4 sum_l c_l sin²(k·l/2), and B/a bounded near sole zero. In finite periodic array use mean-zero subspace and inverse there. Weighted Cauchy-Schwarz |<f,q>|² <= <f,A^-1 f><q,Aq> gives nonnegative total potential iff k>=kc (sharp by approximate truncated inverse directions in infinite volume, exact in finite volume). For k<kc choose q=g x A^-1 f in finite volume or truncated spectral inverse in infinite volume to obtain negative potential. In infinite volume this proves a negative direction, not a nonlinear physical instability. At finite critical k=kc there is an exact zero mode z=(1,g A^-1 f), whereas in infinite 2D its lattice component is not square summable (I43 infrared divergence). The infinite critical bounded selfadjoint stiffness, on mass-weighted Hilbert space, is nonnegative with no zero eigenvector: A has no l² zero mode, and a receiver component would require that nonsquare-summable solution. No RH input.
+
+Prepare system at rest and give receiver a local momentum impulse P0 (dimensionless), x(0)=q(0)=qdot(0)=0, m xdot(0)=P0. Thereafter autonomous Hamiltonian with energy P0²/(2m). For real Laplace parameter s>0, eliminating q gives the exact denominator D(s)=m s²+k-g²<f,(A+s²)^-1 f>. Define observable R(s)=(s/P0) integral_0^infinity e^(-st) xdot(t)dt, the exponentially weighted velocity per initial impulse, not a Fourier amplitude or an energy. Then
+R(s)=1/[delta/s² + M(s)], delta=k-kc,
+M(s)=m+g² mean(B/[a(a+s²)]).
+This follows from X(s)=P0/D(s) and Laplace xdot=sX. In physical units M(s) multiplies M0 and the Laplace argument is s_phys/Omega. Valid for delta>=0 with velocities bounded by positive conserved energy. Negative detuning has unstable directions, not this all-s Laplace formula without a convergence restriction.
+
+At critical k=kc, use the independently derived I43/I44 weighted density W(lambda)=K lambda+O(lambda²) for lambda=a near 0, K=g²(C^-1)_11/(8pi sqrt(det C)). Then
+M(s)=m+2K log(1/s)+constant+o(1),
+M(s/2)-M(s)->2K log 2,
+lim_(s->0) [2K log(1/s)] R(s)=1.
+Proof: integral W(lambda)/[lambda(lambda+s²)] at low lambda equals K integral_0^lambda0 d lambda/(lambda+s²) + integrable remainder. Dominated convergence applies to remainder since W-Klambda=O(lambda²); away from zero denominator is bounded below. No arithmetic insertion, no damping, no prescribed log readout. The logarithmic coefficient is determined by independent elastic dispersion and reciprocal coupling, not by mass or a fit. However, the observable's logarithmic term dominates only at tuned relaxed-stiffness marginality. For fixed delta>0, R(s)~s²/delta; thus ordinary stability alone does not select the logarithmic critical response. At fixed finite N tuned to its OWN kc,N, M(0)=m+g²||A^-1 f||² finite and R(s)->1/M(0), which is exactly the mass-weighted projection of initial impulse onto z. No finite-N infinite-time logarithmic growth. Thermodynamic limit precedes s->0; midpoint quadrature estimates infinite-volume integrals, not periodic finite-array results.
+
+Dimension/source controls: d=1 adjacent dipole with uniform spring gives M(s)-m~1/(2s) at unit parameters, from a~k², B~k². In d=2 second-difference source B~k1^4 and d=3 adjacent dipole B~k1², the integrand B/a² is integrable and M(s) saturates. Generic positive finite spring profiles in d=2 share the logarithm with different calibrated coefficient. No real-time pointwise decay claim from Abel response alone, no actual prime frequencies, no half-line law or entropy-time identification.
+
+### Executed local numerical certificate
+
+NumPy/SciPy, OPENBLAS_NUM_THREADS=1. Unit m,g,P0, arbitrary investigator-selected control parameters. Four uniform/golden anisotropy/power-law/random positive translation-invariant link profiles; random seed 451203. Initial periodic quadrature 768/1536 failed uniform normalized size tolerance .04 (observed .1140347, terminal slope .9714502). Switched to shifted midpoint quadrature for thermodynamic integral, preserving the finite-size failure. Midpoint 1024/2048 passed first three but failed random size .08007625; repeated random at 2048/4096 with same tolerances and passed. Final 40 quadrature values, 15 dimensional/multipole values, 32 exact independent dense matrix response checks, 8 adaptive full reciprocal ODE integrations (81 time samples each), 4 negative-detuning eigenvalue checks, 4 finite critical zero-mode projection checks. Final normalized terminal doubling slopes uniform 1.00026582, golden 1.00511254, power 1.00215641, random 1.00707315; max refined normalized size difference .02473935. Coefficients K .03978873577, .05061205373, .01224315462, .004000947031 respectively. Max dense response discrepancy 1.1612932837579137e-13; full ODE-vs-modal trajectory error 9.352445207166937e-11; max relative total energy error 1.1931544641186065e-10. All final assertions passed, not an interval proof. No independent CI or laboratory measurement.
+
+Reproduction of final local run:
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(451203);phi=(1+np.sqrt(5))/2
+profiles={'uniform':[(1,0,1.),(0,1,1.)],'golden':[(1,0,1.),(0,1,1/phi)],'power':[(1,0,1.),(0,1,1.),(2,0,2**-3),(0,2,2**-3),(1,1,2**-1.5)],'random':[(i,j,float(w)) for (i,j),w in zip([(1,0),(0,1),(1,1),(1,-1),(2,0)],rng.uniform(.25,1.25,5))]}
+m=g=1.;svals=np.array([.16,.08,.04,.02,.01])
+for name,links in profiles.items():
+ C=sum(w*np.outer([i,j],[i,j]) for i,j,w in links);K=g*g*np.linalg.inv(C)[0,0]/(8*np.pi*np.sqrt(np.linalg.det(C)));rows=[]
+ for N in ([2048,4096] if name=='random' else [1024,2048]):
+  k=2*np.pi*(np.fft.fftfreq(N)+.5/N);x=k[:,None];y=k[None,:];a=sum(4*w*np.sin((i*x+j*y)/2)**2 for i,j,w in links);B=4*np.sin(x/2)**2;kc=g*g*np.mean(B/a)
+  M=np.array([m+g*g*np.mean(B/(a*(a+s*s))) for s in svals]);rows.append(M)
+ slope=np.diff(rows[-1])/(2*np.log(2)*K);size=np.max(abs(rows[-1]-rows[0]))/(2*np.log(2)*K)
+ print(name,K,kc,rows[-1],slope,size);assert abs(slope[-1]-1)<.04 and size<.04
+for d,multipole,N in [(1,1,32768),(2,2,1024),(3,1,128)]:
+ k=2*np.pi*np.fft.fftfreq(N);axes=[]
+ for j in range(d):
+  sh=[1]*d;sh[j]=N;axes.append(4*np.sin(k.reshape(sh)/2)**2)
+ a=sum(axes);a.flat[0]=1.;B=axes[0]**multipole
+ M=np.array([1+np.mean(B/(a*(a+s*s))) for s in svals]);print('control',d,multipole,M)
+ if d==1:assert abs(np.log((M[-1]-1)/(M[-2]-1))/np.log(2)-1)<.03
+ else:assert (M[-1]-M[-2])/(M[-2]-M[-3])<.65
+maxresp=maxenergy=maxode=0.;count=0
+for name,links in profiles.items():
+ N=10;n=N*N;I=np.eye(n);A=np.zeros((n,n));idx=np.arange(n).reshape(N,N)
+ for i,j,c in links:
+  S=I[np.roll(idx,(i,j),(0,1)).ravel()];A+=c*(2*I-S-S.T)
+ f=np.zeros(n);f[0]=1;f[N]=-1;kc=g*g*f@np.linalg.pinv(A,hermitian=True)@f
+ for detune in [0.,.1,-.03]:
+  H=np.block([[np.array([[kc+detune]]),-g*f[None,:]],[-g*f[:,None],A]])
+  l,U=eigh(H);weights=U[0]**2
+  if detune<0:
+   assert l[0]<-1e-5;continue
+  assert l[0]>-1e-10;l=np.maximum(l,0);w=np.sqrt(l)
+  for s in [.1,.3,1.,2.]:
+   exact=s*s/(s*s+kc+detune-g*g*f@np.linalg.solve(A+s*s*I,f))
+   modal=np.sum(weights*s*s/(s*s+l));direct=s*s*np.linalg.solve(H+s*s*np.eye(n+1),np.eye(n+1)[0])[0];err=max(abs(exact-modal),abs(direct-modal));maxresp=max(maxresp,err);assert err<1e-10
+  v=np.eye(n+1)[0];y0=np.r_[np.zeros(n+1),v];T=np.linspace(0,20,81)
+  sol=solve_ivp(lambda t,y:np.r_[y[n+1:],-H@y[:n+1]],(0,20),y0,t_eval=T,method='DOP853',rtol=1e-10,atol=1e-12);assert sol.success
+  for t,y in zip(T,sol.y.T):
+   q=U@(U[0]*t*np.sinc(w*t/np.pi));p=U@(U[0]*np.cos(w*t));er=np.max(abs(y-np.r_[q,p]));en=abs((y[n+1:]@y[n+1:]+y[:n+1]@H@y[:n+1])-1);maxode=max(maxode,er);maxenergy=max(maxenergy,en);assert er<1e-8 and en<1e-8
+  if detune==0:
+   z=np.r_[1.,g*np.linalg.pinv(A,hermitian=True)@f];assert np.linalg.norm(H@z)<1e-10;assert abs(np.sum(weights[l<1e-10])-1/(z@z))<1e-10
+  count+=1
+print('SUMMARY',count,maxresp,maxode,maxenergy)
+~~~
+
+Physical discriminator: measure lattice dispersion, bare local mass, reciprocal force coefficient and relaxed static compliance independently. Adjust local spring so the relaxed spring is zero (explicit tuning, not predicted selection), deliver calibrated impulse, record only local receiver velocity and calculate exponential averages at successively smaller rates s. The inverse response difference tends to 2K log 2 at calibrated marginality; positive detuning instead gives dominant delta/s² term. Measure full energy ledger independently, repeat dimensions, multipoles, golden and random springs. In finite array plateau predicted by independently measured static deformation norm, not a divergent true inertia. Real damping, nonlinear response, stiffness error, finite boundary, finite aperture/time and coupling apparatus can alter prediction; finite record tail can be bounded using |xdot|<=|P0|/m from energy and exponential weight. No measured physical law or native selection of k=kc. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped ideal-model derivation; provisional pending manager audit. Audit request: verify critical form positivity, absence of infinite-volume l² zero mode, Laplace normalization, coefficient and order of limits. P1/G1 OPEN. RESUME HERE: identify whether a symmetry-enforced marginal coordinate (rather than calibration of a bare spring) can realize this response, and derive a real-time local observable without inferring pointwise decay from Laplace asymptotic. Avoid repeated bath sweeps. No substantial new fundamental discovery; no notification. Preserve prior evidence, workflows, schedules.
