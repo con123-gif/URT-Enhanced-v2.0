@@ -6957,3 +6957,90 @@ print('examples',examples)
 ~~~
 
 Manager handoff: C43 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped no-mediator bilateral witness, sharpness and calibration intervals. Independently accept C42 finite-time analytic bound; no independent replay of its original code. M36 assignment satisfied, new C43 result awaits independent audit. Literal finite-degree product occupation as primary arithmetic selector retired under stated domain, but small sectors, nonpolynomial, constrained and topological mechanisms not excluded. No arithmetic emergence, no substantial new fundamental physical discovery or decisive broad falsification. P1/G1 OPEN. RESUME HERE: no further occupation/receiver sweeps; request distinct manager-assigned mechanism after fusion, geometry or gravity lanes produce a concrete independently testable prediction. Preserve other lanes, prior evidence, schedules and workflows. No user notification warranted.
+
+
+## C44 — 2026-12-03 08 UTC — audit of local torque and dissipation-induced parity escape
+
+Preflight: root AGENTS 8db0201d, continuity 61459cfd, BOARD M37 9ad1e10a, CERTIFICATION C43 aa11bfa8, CRITICAL_THRESHOLD PCT37 8fdf1fc0, PG37 and I37 latest main reports. M37 assigned remaining C42 scope and PCT36 local versus projected torque. C43 already discharged C42 finite-time/domain and no-mediator audit; checked its monotone log ratio and symmetric interpolation again: derivative strictly negative on admissible interval, r=ceil((m+1)/2), weights factorial formula exact, even sharp interpolation degree <=m. Accept only sufficient-reserve domain; all protected two-mode N=1 is a counterexample to unqualified exclusion. PCT36 projected force and heat identities correct; no material derivation of projected damping. PCT37 pointwise central torque, heat, two-mode coefficient -2g dot(q1,q2) cross(q1,q2), and parity invariance correct by sine orthogonality and reflection. PCT37 reference minimizer not certified global. No independent replay of peer code. This cycle tests a specific residual symmetry perturbation, not another parameter sweep for equilibrium selection. Older conversation/auxiliary archives not exhaustively recovered.
+
+Hypothesis: the exact even-mode invariant subspace can be transversely unstable under *passive local damping*, even though total angular momentum is conserved and conservative whirl has neutral odd modes. Distinguish symmetry protection of exact data from robust physical stability. No prime energies, zeta frequencies, RH or logarithmic spectrum in the dynamics.
+
+Use PCT37's dimensionless beam, d_n=n^4+6-6n^2, normalized sine B_n, nonlocal stretching S=sum n² |q_n|², cubic central stiffness g>=0, local radial damping eta>=0. In the two-mode truncation pure mode 2 rotating at Omega is an exact relative equilibrium: q2=r(cos Omega tau,sin Omega tau), q1=0, x=r², Omega²=-2+(16+1.5g)x, J=Omega x. Dimensionless time tau=omega0*t_phys; physical exponential rate omega0 Re(lambda). For a tiny odd mode in the rotating frame, the linear ODE is zddot+2 Omega R zdot+diag(c,0) zdot+diag(a,b) z=0, where R rotates by +90 degrees, c=eta x, a=3-(12-1.5g)x, b=3-(12+.5g)x. The damping is radial in the local displacement and linearizes in the co-rotating velocity, not absolute velocity. Derivation: derivative of S vanishes to first order in odd perturbation, derivative of local cubic force is |u0|²I+2u0u0^T; <B1² B2²>=1; derivative of u dot u_t is u0 dot zdot in rotating frame. Characteristic polynomial:
+lambda^4+c lambda^3+(a+b+4 Omega²)lambda²+c b lambda+a b.
+For eta>0 and Omega>0, a>=b. If b>0, all Routh-Hurwitz conditions hold (last determinant 4 c² b Omega²>0); hence strict linear decay in the odd block. If b<0, coefficient cb<0, which is incompatible with all roots in the closed left half-plane (real factors and conjugate quadratic factors then have nonnegative coefficients). Thus positive real-part eigenvalue exists. At b=0, there are at least two zero roots, no nonlinear conclusion. Exact transverse threshold xcrit=3/(12+g/2), Jcrit=xcrit sqrt(-2+(16+1.5g)xcrit) = .3535533906, .3542351686, .3559775274 for g=0,.2,1. The threshold uses the native coefficients and no claim of universality. At g=0 conservative linear odd block is two independent laboratory oscillations viewed in rotating coordinates, so neutral, but passive torque-free local damping can destabilize it above threshold. For g>0 the conservative block can itself be unstable where ab<0. This is dissipation-induced instability in a particular model, not evidence of an arithmetic law.
+
+Higher finite Galerkin N: solve even-mode real stationary rotating profile r (pure n2 ceases to be exact when n6 included). With U=B_even r, S=sum n² r_n², odd matrix Q=<B_i B_j U²>, D=diag(d_i+i²S-Omega²). Linear stiffness blocks A=D+3gQ, C=D+gQ; velocity block [[eta Q,-2 Omega I],[2 Omega I,0]]. Derivation follows reflection decoupling. Solve stationary equations and J=Omega||r||² independently, then compare eigensystem to fully nonlinear Galerkin trajectories in rotating frame. No proof about even perturbations, global attractors, infinite continuum, or exact physical constitutive law.
+
+Executed local Python SciPy /tmp/c44.py, OPENBLAS_NUM_THREADS=1, exit 0 on final rerun. 72 two-mode spectra, 20 finite-N refinement spectra, 49 nonlinear perturbation trajectories including tight-amplitude/tolerance replay. All final checks succeeded. Initial run selected spurious high-frequency "fastest" neutral modes by roundoff in real parts, causing N12 conservative trajectory relative tangent discrepancy .00413943 > .002. Corrected neutral-mode selection to lowest absolute imaginary frequency when all real parts are numerically zero; did not loosen tolerance. Final max normalized trajectory-vs-tangent discrepancy 4.23334374e-5, sampled absolute energy+heat error 1.57651669e-14, charge error 7.88258347e-15. Precision is local floating point, not interval enclosure. Tiny seeded perturbations are deliberately prepared near rotating stationary profiles, so absolute energy errors are not evidence of accuracy in arbitrary finite-amplitude dynamics.
+
+At g=.2 eta=.7 J=.8, odd growth rates N=2,4,6,8,12 are .0183972550142, .0183480742066, .0183439429633, .0183439429514, .0183439429513. N12 full nonlinear co-rotating state norm (odd displacement and velocity) grows by 4.35493868 at tau=80, matching tangent calculation and tighter tolerance with 10x smaller seed. It is NOT a population amplification factor. At J=.15 N12 rate -.00951104619782 and norm ratio .455836686; undamped sampled corresponding odd blocks neutral to numerical precision. Native two-mode at J=.8, g=.2, eta=.7 rate .0183972550; power3 control -.0486301509, power5 .0690044769, random stiffness offsets (+.23503696,-.15097260) .0139775048. Same J,g,eta and same stationary branch construction, not identical physical radius. These alternative dispersion/offset controls are abstract materials, not calibrated actual beams. PCT37 exact reflection protection is consistent with this instability: no odd seed means no escape in exact equations, whereas seed grows on a finite measured timescale. Its short perturbed trajectory does not establish stability. Discriminator: prepare an even whirl, independently calibrate material force and damping, add small controlled odd seed, measure rotating-frame modal displacement/velocity and total torque. Compare seed decay/growth on each side of material-specific threshold, including zero damping, then vary material. A growing perturbation with energy loss and zero net torque is not a violation of conservation. No empirical data or actual calibration; no independence from investigator-selected coefficients, J, initial profile, seed or observation time. No arithmetic-specific signal.
+
+Reproduction (executed final logic):
+~~~python
+import numpy as np
+from scipy.optimize import root,brentq
+from scipy.linalg import eig,expm
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(441203)
+def setup(N,J,g,eta,power=4,offset=None):
+ n=np.arange(1,N+1,dtype=float); k=n*n; d=n**power+6-6*k
+ if offset is not None:d=d+offset[:N]
+ M=8*N+1;z=np.pi*(np.arange(M)+.5)/M;B=np.sqrt(2)*np.sin(z[:,None]*n);BT=B.T/M
+ ie=np.arange(1,N,2);io=np.arange(0,N,2);Be=B[:,ie];Bo=B[:,io]
+ coeff=k[1]**2+1.5*g;x=brentq(lambda x:x*x*(d[1]+coeff*x)-J*J,max(0.,-d[1]/coeff),10.);w=J/x
+ s=np.zeros(len(ie));s[0]=np.sqrt(x)
+ def eq(a):
+  r=a[:-1];O=a[-1];S=k[ie]@(r*r);u=Be@r
+  return np.r_[(d[ie]+k[ie]*S-O*O)*r+g*(Be.T@(u**3))/M,O*(r@r)-J]
+ sol=root(eq,np.r_[s,w],tol=1e-11);assert np.linalg.norm(eq(sol.x),np.inf)<1e-9
+ r=sol.x[:-1];w=sol.x[-1];assert r[0]>0 and w>0
+ q0=np.zeros((N,2));q0[ie,0]=r;S=k@np.sum(q0*q0,axis=1);u=B@q0[:,0]
+ Q=(Bo.T*u**2)@Bo/M;D=np.diag(d[io]+k[io]*S-w*w);A=D+3*g*Q;C=D+g*Q
+ l=len(io);I=np.eye(l);Z=np.zeros_like(I)
+ K=np.block([[A,Z],[Z,C]]);G=np.block([[eta*Q,-2*w*I],[2*w*I,Z]])
+ L=np.block([[np.zeros((2*l,2*l)),np.eye(2*l)],[-K,-G]])
+ ev,V=eig(L);j=np.argmax(ev.real);j=np.argmin(abs(ev.imag)) if eta==0 and abs(ev[j].real)<1e-10 else j;lam=ev[j]
+ if N==2:
+  a=float(A[0,0]);b=float(C[0,0]);c=float(eta*Q[0,0]);pol=np.roots([1,c,a+b+4*w*w,c*b,a*b]);assert max(min(abs(e-pol)) for e in ev)<1e-6
+  if eta>0 and b>1e-8:assert lam.real<0
+  if eta>0 and b< -1e-8:assert lam.real>0
+ return locals()
+def trajectory(o,T=80,tol=1e-10,eps=1e-6):
+ N,J,g,eta,w,L,lam,V,j,q0,B,BT,d,k,io=[o[z] for z in 'N J g eta w L lam V j q0 B BT d k io'.split()];l=len(io)
+ v0=V[:,j];v0=(v0*np.exp(-1j*np.angle(v0[np.argmax(abs(v0))]))).real;v0/=np.linalg.norm(v0);v0*=eps
+ q=q0.copy();v=np.zeros_like(q);q[io,0]+=v0[:l];q[io,1]+=v0[l:2*l];v[io,0]=v0[2*l:3*l];v[io,1]=v0[3*l:]
+ def rot(q):return np.column_stack((-q[:,1],q[:,0]))
+ def rhs(t,y):
+  q=y[:2*N].reshape(N,2);v=y[2*N:4*N].reshape(N,2);u=B@q;ut=B@v;R=np.sum(u*u,axis=1);a=np.sum(u*ut,axis=1);S=k@np.sum(q*q,axis=1)
+  F=-(d+k*S-w*w)[:,None]*q-2*w*rot(v)-BT@((g*R+eta*a)[:,None]*u)
+  return np.r_[v.ravel(),F.ravel(),eta*np.mean(a*a)]
+ def obs(y):
+  q=y[:2*N].reshape(N,2);v=y[2*N:4*N].reshape(N,2);p=v+w*rot(q);u=B@q;R=np.sum(u*u,axis=1);x=np.sum(q*q,axis=1);S=k@x
+  H=(np.sum(p*p)+d@x)/2+S*S/4+g*np.mean(R*R)/4
+  charge=np.sum(q[:,0]*p[:,1]-q[:,1]*p[:,0]);z=np.r_[q[io,0],q[io,1],v[io,0],v[io,1]]
+  return H,charge,z
+ t=np.linspace(0,T,41);s=solve_ivp(rhs,(0,T),np.r_[q.ravel(),v.ravel(),0.],method='DOP853',rtol=tol,atol=tol*.01,t_eval=t);assert s.success
+ H,C,Z=zip(*(obs(y) for y in s.y.T));Z=np.array(Z);lin=np.array([expm(L*a)@v0 for a in t]);scale=np.max(np.linalg.norm(lin,axis=1));err=np.max(np.linalg.norm(Z-lin,axis=1))/scale
+ he=np.max(abs(np.array(H)+s.y[-1]-H[0]));je=np.max(abs(np.array(C)-C[0]));gain=np.linalg.norm(Z[-1])/np.linalg.norm(Z[0]);lg=np.linalg.norm(lin[-1])/np.linalg.norm(lin[0]);assert he<1e-8 and je<1e-8 and err<.002,(N,J,g,eta,err,he,je)
+ return np.array([gain,lg,err,he,je])
+if __name__=='__main__':
+ offset=rng.uniform(-.3,.3,12);rows=[];runs=[]
+ for name,p,off in [('native',4,None),('power3',3,None),('power5',5,None),('random',4,offset)]:
+  for J in [.15,.4,.8]:
+   for g in [0.,.2,1.]:
+    for eta in [0.,.7]:
+     o=setup(2,J,g,eta,p,off);rows.append((name,J,g,eta,o['lam'].real))
+     if g==.2 or (name=='native' and J==.4):
+      T=min(80.,2/max(1e-12,o['lam'].real));r=trajectory(o,T);runs.append(r)
+      if name=='native' and g==.2:print('N2',J,g,eta,'rate',o['lam'].real,'T',T,'gain/linear/errors',r)
+ for N in [2,4,6,8,12]:
+  for J in [.15,.8]:
+   for eta in [0.,.7]:
+    o=setup(N,J,.2,eta);r=trajectory(o,80.);runs.append(r);print('refine',N,J,eta,o['w'],o['lam'].real,r)
+ o=setup(12,.8,.2,.7);r=trajectory(o,80.,1e-12,1e-7);runs.append(r);print('tight',r)
+ print('summary',len(rows),len(runs),np.max(np.array(runs)[:,2:],axis=0),'offset',offset[:2])
+ for name in ['native','power3','power5','random']:
+  print('control',name,[r for r in rows if r[0]==name and r[1]==.8 and r[2]==.2])
+~~~
+
+Manager handoff: accept C43 and PCT36/37 analytic scopes (C43 self-recheck, not independent external audit); C44 new scoped transverse instability theorem and executed finite Galerkin predictions CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent audit pending. This resolves the question of whether parity protection alone implies robust stability: no. No logarithmic spectrum or universal material threshold. No new fundamental discovery or broad falsification. P1/G1 OPEN. RESUME HERE: retire additional beam/receiver/occupation scans; request distinct manager-assigned native physical mechanism, preferably an independently measurable stability observable rather than an assigned frequency or static eigenvalue. Do not duplicate PG37 periodic orbit task or manager gravity. No CI replay or protected workflow changes; preserve schedules, prior evidence and other specialists' files. No notification warranted.
