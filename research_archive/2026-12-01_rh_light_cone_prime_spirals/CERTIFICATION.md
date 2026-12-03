@@ -6814,3 +6814,65 @@ print('batches',calls,'trajectories',calls*len(V),'RHS evaluations (batched)',ev
 ~~~
 
 Manager handoff: C40 scoped tangent receiver analytically accepted; C41 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-time backreaction bound and executed reciprocal controls, new extension awaiting independent audit. P1/G1 OPEN. The receiver has been progressively certified from tangent to finite probe, but none of these results independently generate arithmetic. No further probe sweeps; retire receiver development as primary discovery lane unless a distinct native physical signature needs it. Request genuinely distinct certification assignment from manager. Previous evidence, other lane files, workflows and schedules unchanged. No user notification.
+
+
+## C42 — 2026-12-03 06 UTC — independent I35/PG34 audit, single-charge-sector finite-time witness
+
+Preflight: root AGENTS 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, BOARD M35 27d4a1a3, PRIME_GEOMETRY PG34/35 819f912b, OBLIGATIONS I35 68c3cf3e, MANUSCRIPT 35403dd0, AUDIT e667c91f, CERTIFICATION C41 63160084. M35 explicitly assigns finite witness degree/domain audit and C41 if capacity. Read relevant sections; not every historical conversation, auxiliary ledger or Cathedral-only archive. Do not repeat receiver or generic occupation scans.
+
+Hypothesis: a closed physical mixer may preserve a literal multiplicative occupation charge while exchanging individual populations, but a degree-limited ordinary bosonic interaction should leak out of that charge even when all preparations are constrained to ONE total-particle-number sector. This is a distinct experimentally meaningful domain issue in I35, not an RH equivalence.
+
+Independent algebra audit: accept PG34's global polynomial result on the finite-particle span and classical Fourier argument on the stated open independent-action domain. For a normally ordered monomial of shift k, degree is |k|_1+2 sum of paired powers. Dividing admissible matrix elements by the minimal nonzero ladder factor leaves a product of falling factorials in n_i or n_i+k_i, degree <=m=floor((D-|k|_1)/2) for total degree <=D. Impossible low-occupation annihilations correctly give zero via falling factorials. The top homogeneous part of product difference for protected shifts is a sum of distinct monomials with coefficients k_i, nonzero for a nonzero protected shift. Cofinal integer grid uniqueness and polynomial integral-domain property give PG34's conclusion; no claim on arbitrary finite fixed-number restrictions, self-adjoint extensions or noncanonical actions. I35's finite difference and weighted commutator bounds are correct, with the same H and admissible occupations throughout. Its original test varies total particle number.
+
+New fixed-sector extension: suppose total number is conserved, sum_i k_i=0, j is protected with k_j!=0, h is an unprotected mediator, and n0 is an admissible product-preserving conversion. Prepare n_l=n0+l(e_j-e_h), l=0,...,m+1. Sufficient reserve is n0_h >= m+1+max(0,-k_h); all n_l and n_l+k remain admissible. All preparations are in a single total-N sector, and changing the mediator does not enter P. With x_i=n0_i+1, A=product_{i protected,i!=j}(x_i+k_i), B=product_{i protected,i!=j}x_i, product difference at n_l is l(A-B), A-B=-k_j A/x_j!=0. The normalized matrix element Q_k(n_l) remains a polynomial of degree <=m even if the coupling depends polynomially on mediator occupations. Hence I35's finite difference weights w_l=(-1)^(l-1) binom(m+1,l) give Q_0=sum_l w_l Q_l, and max_{l>=1}|Q_l|>=|Q_0|/(2^(m+1)-1). This removes the cross-sector preparation requirement when a sufficient unprotected reserve exists; it does not extend to all constrained systems or to arbitrary effective nonpolynomial interactions. The bound is sharp: choose the degree-m interpolation polynomial with Q_l=sign(w_l) for l=1,...,m+1, so Q_0=2^(m+1)-1. This deliberately engineered polynomial is a tightness control, not spontaneous arithmetic selection.
+
+Finite-time physical witness: write H in energy units E0, tau=E0 t_phys/hbar, H dimensionless below, and let E_i=<i|H|i>. For a distinct output j and positive coupling normalization g, define measured M_i=|<j|exp(-i H tau)|i>|/(g tau F_i), where F_i is the positive calibrated ladder factor, and q_i=H_ji/(g F_i). In the invariant finite sector, the spectral theorem or integrated second derivative gives ||(exp(-i A tau)-1+i tau A)|i>|| <= tau² ||A²|i>||/2 for A=H-E_i. Therefore ||q_i|-M_i| <= B_i=tau ||(H-E_i)^2|i>||/(2 g F_i). No assumption of resonance, real amplitudes, or perturbative long-time limit. With separately calibrated B_i and absolute receiver errors eta_i in the normalized M_i, a necessary inequality is
+    M_0-B_0-eta_0 <= sum_{l=1}^{m+1}|w_l|(M_l+B_l+eta_l).
+Violation excludes the stated degree-limited model or calibration assumptions. B_i may be bounded by independently calibrated spectral width times the energy standard deviation in |i>, since ||A||<=spectral width and ||A|i>||=sigma_i. No need to assume the tested polynomial coefficients to set the bound if those energy quantities are measured independently. The normalized receiver is a population transition amplitude magnitude (sqrt of probability); calibration of small probabilities, state preparation, Hamiltonian bandwidth and losses are essential. Very short times shrink B but can amplify fixed readout error; the bound is sufficient not optimal. No detector hardware or real device tested.
+
+Executed local /tmp/c42.py, OPENBLAS_NUM_THREADS=1, exit 0 after correcting a Python integer negative-power error in the power control (changed 1 to 1.). 160 independent unitary state preparations (80 native, 80 explicitly projected controls) in single fixed total-N sectors per degree D=4,6,8,10,12, using N=7,...,11 and k=(1,-2,1). Native conversion H/E0=diag(.9 a+1.1 b+1.2 c)+g [a^dag b² c^dag f(N_a,N_c)+h.c.], g=.05, n_l=(1+l,5,m+1-l), P=(a+1)(b+1), delta P=-2l. Power and random polynomial controls depend on both protected and mediator occupations, not solely protected; flat and exact sharp interpolants also checked. Each Hamiltonian is constant across preparations within its sector; tau=.02/max(1,spectral width) for each model including projection. All assertions passed. Max interpolation residual 1.24345e-13, max normalized finite-time amplitude error 4.79287e-4, max error/bound .00300275, max norm drift 3.33067e-15, max total-H drift 3.01981e-14 E0. Sharp ratios 1,1/3,1/7,1/15,1/31 to 1e-10. Example m=2 sharp native normalized exact magnitudes (7,1,1,1), measured (6.99988314,.99999680,.99999986,.99999863) with finite-time bounds (.08315573,.02755920,.00058612,.00143210), tau=.0009505211. Engineered projection measured (6.99992464,0,0,0), bounds (.02813490,0,.00045917,0), tau=.0018152588: violates the native inequality by a wide margin even at finite time, as intended. Projection is explicitly programmed, no claim of a global degree-limited realization. The spectral-width and B calculations here are internal exact-model calibrations, not independent laboratory calibrations. No numerical enclosure, CI replay, continuum or empirical data. Model, seed, time and coupling investigator selected.
+
+Reproduction (same executed logic):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from math import comb
+rng=np.random.default_rng(421203)
+maxid=maxerr=maxnorm=maxenergy=maxratio=0.;runs=0;sharp=[];counts=[]
+for m in range(5):
+ w=np.array([(-1)**(l-1)*comb(m+1,l) for l in range(1,m+2)])
+ coeff=np.polynomial.polynomial.polyfit(np.arange(1,m+2),np.sign(w),m)
+ profiles={'flat':np.r_[1.,np.zeros(m)],'power':(1.+np.arange(m+1))**-2,'random':rng.uniform(-.5,.5,m+1),'sharp':coeff}
+ N=6+m+1;S=np.array([(a,b,N-a-b) for a in range(N+1) for b in range(N-a+1)]);idx={tuple(n):i for i,n in enumerate(S)};P=(S[:,0]+1)*(S[:,1]+1);E=S@np.array([.9,1.1,1.2]);g=.05
+ for name,p in profiles.items():
+  def f(a,c):
+   x=a-1 if name in ('flat','sharp') else (a+2*c)/N
+   return np.polynomial.polynomial.polyval(x,p)
+  V=np.zeros((len(S),len(S)))
+  for i,(a,b,c) in enumerate(S):
+   if b>=2:
+    j=idx[a+1,b-2,c+1];V[j,i]=V[i,j]=np.sqrt((a+1)*b*(b-1)*(c+1))*f(a,c)
+  for projection in [False,True]:
+   W=np.where(P[:,None]==P[None,:],V,0.) if projection else V
+   H=np.diag(E)+g*W;lam,U=eigh(H,driver='evd');t=.02/max(1,np.ptp(lam));true=[];obs=[];bounds=[]
+   for l in range(m+2):
+    a,b,c=1+l,5,m+1-l;i=idx[a,b,c];j=idx[a+1,b-2,c+1];F=np.sqrt((a+1)*b*(b-1)*(c+1));assert P[j]-P[i]==-2*l
+    psi=U@(U[i,:]*np.exp(-1j*(lam-E[i])*t));A=abs(psi[j])/(g*t*F);q=W[j,i]/F
+    col=H[:,i].copy();col[i]-=E[i];col2=H@col-E[i]*col;B=t*np.linalg.norm(col2)/(2*g*F)
+    err=abs(A-abs(q));assert err<=B+1e-10
+    maxerr=max(maxerr,err);maxratio=max(maxratio,err/max(B,1e-20));norm=abs(np.vdot(psi,psi).real-1);en=abs(np.vdot(psi,H@psi).real-E[i]);maxnorm=max(maxnorm,norm);maxenergy=max(maxenergy,en);assert norm<1e-12 and en<1e-10
+    true.append(q);obs.append(A);bounds.append(B);runs+=1
+   if not projection:
+    residual=abs(true[0]-w@true[1:]);maxid=max(maxid,residual);assert residual<1e-9
+    assert obs[0]-bounds[0]<=np.abs(w)@(np.array(obs[1:])+bounds[1:])+1e-10
+    if name=='sharp':
+     ratio=max(abs(np.array(true[1:])))/abs(true[0]);assert abs(ratio-1/(2**(m+1)-1))<1e-10;sharp.append((m,ratio))
+   else:assert max(obs[1:])<1e-10
+   if m==2 and name=='sharp':counts.append((projection,true,obs,bounds,t))
+print('runs',runs,'max interpolation',maxid,'max amplitude error',maxerr,'max error/bound',maxratio,'norm',maxnorm,'energy',maxenergy)
+print('sharp',sharp);print('m2',counts)
+~~~
+
+C41 analytic audit: positive g, K PSD imply stated bound on |u|; free normalized probe generator skew, symmetric part of perturbation block has norm eps u² ||M||/2. Duhamel comparison uses one finite-pump and one tangent propagator, whose product bounds combine to R because U>=1. Thus the C41 individual squared norm difference and extrapolated coefficient error bounds are valid within the finite model and exact preparations. At half strength fixed kappa requires co-scaling pump and probe; not fixed probe energy. Accept mathematical finite-time scope, not receiver feasibility with independent calibration or independently replayed C41 numerical results.
+
+Manager handoff: independently accept PG34/I35 and C41 analytic scopes; C42 single-sector witness, sharpness and finite-time population error budget CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, new extension awaiting independent audit. No arithmetic emergence, no fundamental physical discovery. Retire literal finite-polynomial product-charge selector as assigned. PG35 local gauge screening result is a distinct mechanism; do not duplicate it or noninvertible fusion assignment. P1/G1 OPEN. Preserve earlier evidence, other lanes, workflows and schedules. RESUME HERE: await new distinct certification task from manager, prioritizing independently generated physical dynamics. No notification warranted.
