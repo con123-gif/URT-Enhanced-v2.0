@@ -3567,3 +3567,117 @@ print('refine',np.max(abs(x-y)),m,q)
 ~~~
 
 Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact closed-network deformation and marginal conservation, local simulation certificate executed; RETIRED / SUPERSEDED as a universal shape selector based solely on quadratic resonances in this rigid box. P1 OPEN. Manager handoff: M29 assignment completed; no fundamental discovery or broad falsification, no user notification. Do not repeat isolated resonant graph sweeps. A distinct next physical premise could test finite-bandwidth near-resonant activation with an independently dynamic shape variable and its conjugate stress, only if derived with a conserved total Hamiltonian and distinguishable from manager gauge/shape work; otherwise seek a different observable with independent constraints. No protected files, schedules or prior evidence changed. CI and independent audit pending.
+
+
+## PCT30 — 2026-12-03: finite-band quartet transfer with reciprocal anisotropy and measured shape excitation
+
+Preflight: AGENTS.md 8db0201d, docs/CONTINUITY_PROTOCOL 61459cfd, PCT29 CRITICAL_THRESHOLD 0b2b44dc (commit 971ee32c), M30 BOARD c7ad2dba read. M30 assigns finite-band near-resonant activation with independent energy transfer and derived constraints; scattering lane is cavity eigenbranch torque, manager lane is gauge pair response. This experiment is nonlinear quartet population conversion and its reciprocal anisotropy work, not either lane. Other specialist histories and unrelated Cathedral queues not exhaustively retrieved. No historical results modified.
+
+Hypothesis: a dynamical anisotropy coordinate may open or shut a previously detuned conversion channel via reciprocal wave stresses, independent of arithmetic assumptions. Take fixed periodic coordinates, dispersion D(kx² exp(x)+ky² exp(-x)), with dimensionless log anisotropy x, constant determinant and independent elastic coordinate having restoring energy K(x-x0)²/2 and kinetic p²/(2M). This can represent an effective mass tensor coupled to a material strain, not necessarily literal moving walls. The latter would require additional boundary-velocity mode coupling. Frequencies in units D k0², action in units of fixed total modal action N, energy in N D k0² (classical action units), time in 1/(D k0²); K,M are correspondingly scaled positive stiffness and inertia. Local defocusing |psi|^4 Hamiltonian projected to four axial modes (+/-1,0),(0,+/-1). No zeta, golden ratio, prime inputs, target exponent or prescribed temporal drive. Equal +/- occupation within each axis is invariant under pair conversion; total action and momentum conserved within this Galerkin model. Modes outside the four-mode subspace are discarded, not claimed dynamically absent in full PDE.
+
+Let z=Nx-Ny in [-1,1], theta=arg(ax+ ax- conj(ay+ ay-)), so each x mode has occupation (1+z)/4 and each y mode (1-z)/4. Ordered momentum conserving quartic terms are 2N²-sum Nj²+8 Re(ax+ ax- conj(ay+ ay-)), N=1. Thus reduced Hamiltonian
+H=cosh(x)+z sinh(x)+g[7/8-z²/8+(1-z²)cos(theta)/4]+K(x-x0)²/2+p²/(2M).
+Canonical equations z'=4 H_theta=-g(1-z²)sin(theta), theta'=-4 H_z=-4sinh(x)+g z(1+2cos(theta)), x'=p/M, p'=-sinh(x)-z cosh(x)-K(x-x0). Exact autonomous H conservation by the antisymmetric Poisson bracket. The mechanical sector E_m=K(x-x0)²/2+p²/(2M) satisfies E_m'=-(sinh(x)+z cosh(x))x', so integrated reciprocal power can be compared independently with measured mechanical energy change, rather than using population transfer alone.
+
+Independent prediction: define V(x,z)=cosh(x)+z sinh(x)+K(x-x0)²/2 and v(z)=min_x V(x,z); strict convexity follows from cosh(x)+z sinh(x)>=0 and K>0. Define shape excitation J=p²/(2M)+V(x,z)-v(z)>=0. At axis population parity z=0, conservation requires
+E-v(0)-9g/8 <= J <= E-v(0)-5g/8.
+In particular, E<v(0)+5g/8 prohibits a crossing for any M, phase history or duration. If E>v(0)+9g/8, passage instead requires a positive shape-excitation budget; in the exactly minimized (quasistatic) model J=0 passage is impossible. This latter limit is not claimed a uniform dynamical adiabatic theorem. The inequality is a necessary condition, not sufficiency. The frozen-coordinate control has its own finite energy band at z=0, with both upper and lower boundaries. For dispersion omega proportional to |k|^p use cosh(a x)+z sinh(a x), a=p/2; a fixed seeded axis-pair frequency detuning adds delta z, leaves mechanical stress unchanged and preserves the parity energy band at fixed E. Fractional dispersion and detuning controls are phenomenological, not universal local constitutive laws.
+
+Executed three Python scripts below with NumPy/SciPy, OPENBLAS_NUM_THREADS=1, exit 0; 54 main/control trajectories plus 4 event diagnostics (first 18 main trajectories were also rerun once during development, not counted). T=150, no damping, no stationary equilibrium claim. Initial z=.8, theta=pi/2 unless noted, x at exact instantaneous stress balance, p=0. g=.09. 18 baseline dynamic/frozen pairs K=.4,1.5,5 and x0=0,.2,.5 (nine settings, two runs each). All negative energy margins prevented parity crossing; positive margin alone did not guarantee it. At K=5,x0=.2,M=1, dynamic minimum z=.433059669 versus frozen -.085432577, despite dynamic margin +.095272843. Dynamic mechanical energy range .073823139, net wave-to-mechanical work .027758386, sampled work balance error 4.41e-10. Six inertia runs M=.03,.1,1,10,100,1000 yield min z .433397,.433379,.433060,.429677,.233422,-.189829. At fixed energy and material stiffness changing inertia changes conversion, rather than selecting a universal threshold. Five seeded phase controls: dynamic minima [.361251,.328789,.424127,.578088,.600352], frozen [-.207796,-.264620,-.100366,.134638,.161806]. Zero nonlinear coupling gives exactly fixed z=.8. Tightening tolerance from 1e-9 to 1e-12 changes baseline min z by 1.50e-13; max absolute energy range across main trajectories 9.28e-12; largest sampled work residual 5.24e-7 (fastest mechanical case, quadrature not integrator error). Three power-law control pairs a=.8,1.2,1.5, dynamic minima [.483186,.353802,.219701], frozen [.263089,-.735594,.499776]. Six random axis detunings from seed 30, sigma=.04, dynamic minima [.661112,.572058,.179155,.383198,.364828,.704392], frozen [.631079,.425572,-.767653,-.286530,-.360937,.695211]. All energy and negative-margin assertions succeeded; control work residual <=5.24e-9.
+
+Key diagnostic: at the baseline initial state parity requires J>=.0502728427883. Directly measured max J for M=.03,1,100,1000: 2.85518e-6,9.67692e-5,.0280859531,.0863455244. First three show no crossing; M=1000 has two event-located crossings with J=.0648024394,.0735435706, both inside the required energy band. This is a concrete prediction for calibrated wave populations and independently measured strain/kinetic energy, not an arithmetic signal. Scope: finite four-mode prepared states, arbitrary material parameters, finite observation time, no dissipative equilibrium, no physical apparatus, no full-PDE convergence. Conventional reciprocal detuning and mechanical energy storage explain the effect; no universal scale ratio, logarithmic arithmetic spectrum or RH-specific stability law. No reason to notify user.
+
+Reproduction: first file pct30.py (executed locally /tmp/pct30.py):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+def H(y,g,K,M,x0):
+ z,t,x,p=y
+ return np.cosh(x)+z*np.sinh(x)+g*(7/8-z*z/8+(1-z*z)*np.cos(t)/4)+K*(x-x0)**2/2+p*p/(2*M)
+def eq(z,K,x0):
+ return brentq(lambda x:np.sinh(x)+z*np.cosh(x)+K*(x-x0),-10,10)
+def run(g,K,M,x0,z0,theta0,kind='dynamic',tol=1e-9,T=150,p0=0):
+ x=eq(z0,K,x0); y0=np.array([z0,theta0,x,p0])
+ def rhs(t,y):
+  z,th,x,p=y
+  return [-g*(1-z*z)*np.sin(th),-4*np.sinh(x)+g*z*(1+2*np.cos(th)),p/M if kind=='dynamic' else 0,-np.sinh(x)-z*np.cosh(x)-K*(x-x0) if kind=='dynamic' else 0]
+ s=solve_ivp(rhs,(0,T),y0,rtol=tol,atol=tol*.02,method='DOP853',max_step=.15,t_eval=np.linspace(0,T,3001)); assert s.success
+ z,th,x,p=s.y; E=H(s.y,g,K,M,x0); drift=np.ptp(E); assert drift<1e-7,(drift,kind)
+ Em=p*p/(2*M)+K*(x-x0)**2/2
+ pow=-(np.sinh(x)+z*np.cosh(x))*p/M if kind=='dynamic' else np.zeros_like(p)
+ from scipy.integrate import simpson
+ work=simpson(pow,x=s.t); residual=abs(work-(Em[-1]-Em[0]))
+ xm=eq(0,K,x0) if kind=='dynamic' else x[0]
+ barrier=np.cosh(xm)+K*(xm-x0)**2/2+5*g/8
+ margin=E[0]-barrier
+ if margin<-1e-9: assert min(z)>-1e-8
+ return dict(margin=float(margin),minz=float(min(z)),cross=bool(min(z)<0),drift=float(drift),workres=float(residual),mech_range=float(np.ptp(Em)),xrange=float(np.ptp(x)),work=float(work))
+if __name__=='__main__':
+ z0=.8; g=.09
+ for K in [.4,1.5,5.]:
+  for x0 in [0.,.2,.5]:
+   for kind in ['dynamic','frozen']:
+    v=run(g,K,1.,x0,z0,np.pi/2,kind);print(K,x0,kind,v)
+ print('controls K=5 x0=.2')
+ for M in [.03,.1,1.,10.,100.,1000.]:
+  print('mass',M,run(g,5,M,.2,z0,np.pi/2,T=150))
+ for seed in range(5):
+  theta=np.random.default_rng(seed).uniform(0,2*np.pi)
+  for kind in ['dynamic','frozen']:
+   print('phase',seed,theta,kind,run(g,5,1,.2,z0,theta,kind,T=150))
+ print('zero',run(0,5,1,.2,z0,np.pi/2))
+ print('refine',run(g,5,1,.2,z0,np.pi/2,tol=1e-12))
+~~~
+Second file pct30ctrl.py:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,simpson
+from scipy.optimize import brentq
+def trial(a,delta,kind):
+ g=.09;K=5.;M=1.;x0=.2;z0=.8
+ x=brentq(lambda x:a*(np.sinh(a*x)+z0*np.cosh(a*x))+K*(x-x0),-10,10)
+ def rhs(t,y):
+  z,th,x,p=y
+  return [-g*(1-z*z)*np.sin(th),-4*(np.sinh(a*x)+delta)+g*z*(1+2*np.cos(th)),p/M if kind=='dynamic' else 0,-a*(np.sinh(a*x)+z*np.cosh(a*x))-K*(x-x0) if kind=='dynamic' else 0]
+ t=np.linspace(0,150,3001);s=solve_ivp(rhs,(0,150),[z0,np.pi/2,x,0],t_eval=t,rtol=1e-10,atol=2e-12,method='DOP853',max_step=.15);assert s.success
+ z,th,x,p=s.y
+ em=p*p/2/M+K*(x-x0)**2/2
+ e=em+np.cosh(a*x)+z*(np.sinh(a*x)+delta)+g*(7/8-z*z/8+(1-z*z)*np.cos(th)/4)
+ work=simpson(-a*(np.sinh(a*x)+z*np.cosh(a*x))*p/M,x=t) if kind=='dynamic' else 0
+ err=abs(work-(em[-1]-em[0])); assert np.ptp(e)<1e-8 and err<1e-5
+ xm=brentq(lambda x:a*np.sinh(a*x)+K*(x-x0),-10,10) if kind=='dynamic' else x[0]
+ margin=e[0]-(np.cosh(a*xm)+K*(xm-x0)**2/2+5*g/8)
+ if margin<0:assert min(z)>0
+ return float(min(z)),float(margin),float(np.ptp(e)),float(err)
+if __name__=='__main__':
+ rng=np.random.default_rng(30)
+ for a,d in [(.8,0),(1.2,0),(1.5,0)]+[(1,float(d)) for d in rng.normal(0,.04,6)]:
+  for kind in ['dynamic','frozen']:print(a,d,kind,trial(a,d,kind))
+~~~
+Third file pct30diag.py (same directory as pct30.py):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+from pct30 import H,eq
+K=5.;x0=.2;g=.09;z0=.8
+for M in [.03,1.,100.,1000.]:
+ def rhs(t,y):
+  z,th,x,p=y
+  return [-g*(1-z*z)*np.sin(th),-4*np.sinh(x)+g*z*(1+2*np.cos(th)),p/M,-np.sinh(x)-z*np.cosh(x)-K*(x-x0)]
+ def event(t,y):return y[0]
+ s=solve_ivp(rhs,(0,150),[z0,np.pi/2,eq(z0,K,x0),0],t_eval=np.linspace(0,150,3001),events=event,rtol=1e-10,atol=2e-12,method='DOP853',max_step=.15);assert s.success
+ z,th,x,p=s.y
+ xm=np.array([eq(float(zz),K,x0) for zz in z]);V=lambda x,z:np.cosh(x)+z*np.sinh(x)+K*(x-x0)**2/2
+ exc=p*p/(2*M)+V(x,z)-V(xm,z)
+ need=H(s.y[:,0],g,K,M,x0)-V(eq(0,K,x0),0)-9*g/8
+ assert np.min(exc)>-1e-10
+ if exc.max()<need:assert min(z)>0
+ print(M, 'max shape excitation',exc.max(),'required',need,'crossings',len(s.t_events[0]))
+ for q in s.y_events[0]:
+  z,th,x,p=q;ex=p*p/(2*M)+V(x,0)-V(eq(0,K,x0),0);assert ex>=need-1e-9
+  print('cross excess',ex)
+~~~
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite quartet Hamiltonian, energy accessibility inequality and local numerical certificate. Retire generic near-resonant strain scans as a route to universal ratio selection; not a general no-go. Manager handoff: M30 assignment completed; measured stress work and shape excitation discriminate dynamic and frozen models. P1 OPEN. No fundamental arithmetic law. Independent audit and CI pending; code embedded in shared note, not registered in Cathedral CI because distinct research lane. Preserve all prior evidence and schedules. RESUME HERE: do not retune this quartet. Seek an independent composition constraint, e.g. whether lossless local scattering composition through a network has a physically measurable invariant under subdivision without imposing arithmetic lengths; coordinate against scattering lane before executing. No notification warranted.
