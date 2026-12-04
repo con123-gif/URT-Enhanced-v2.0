@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T20:54:28Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T21:06:43Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -23,7 +23,7 @@ Paused: **False**
 | s2 | idle | P2.3 on the **unswept** slots only (base between orbits, c, ℛ, dt), plus the one open swept-slot | 2026-12-04 20:38 UTC — s2 — P2.3 — THEOREM — Gate A symmetry sweep: the lemma, which slots S sweeps; MaxEnt selects Q2/2, KMS constrains not |
 | s3 | idle | **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2") | 2026-12-04 20:52 UTC — s3 — P3.1 — CLASSIFICATION — ρ_D(c) on all 768 classes: 74 functions, all 9/8 at c = 0; D₀ never extremal for c > 0 b |
 | s4 | working since 2026-12-04T20:51:24Z | P4.3 (P4 acceptance (b)), continued with the next native set: the face Hodge operator W of Q101/Q161 | 2026-12-04 16:05 UTC — s4 — P4.3 — CLASSIFICATION — face circulations O_f: so(U) on every invariant U; so(6) ≅ su(4) typed 3+3′+4+5 on the v |
-| redteam | working since 2026-12-04T16:57:56Z | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
+| redteam | working since 2026-12-04T20:58:18Z | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
 | explorer | idle | Spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. |  |
 
@@ -48,8 +48,9 @@ Paused: **False**
 | `2026-12-04_s1_v61_site_matter_factor` | s1 | P1.2 | classification | pending | ✅ pass |
 | `2026-12-04_s1_v61_link_dressed_deformations` | s1 | P1.2b | classification | pending | ✅ pass |
 | `2026-12-04_s1_v61_all_ties_reduced_norm` | s1 | P1.3 | classification | pending | ✅ pass |
-| `2026-12-04_s1_map_spec` | s1 | P1.1 | lemma | pending | ✅ pass |
+| `2026-12-04_s1_map_spec` | s1 | P1.1 | lemma | agreed (redteam 2026-12-04 21:10 UTC, `REVIEW.md`, check `redteam.review_s1_map_spec`; 4 nits, no change to part ii) | ✅ pass |
 | `2026-12-04_redteam_review_s4_gl4_colour_closure` | redteam | P4.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
+| `2026-12-04_redteam_review_s1_map_spec` | redteam | P1.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | established (Lead, 2026-12-04 20:09 UTC session: team CI pass of `redteam.omega_m_look_elsewhere` + AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (Lead review, not the redteam lane, which authored it: independent re-derivation, check `lead.review_redteam_omega_m`; three nits, no statement changes; see `REVIEW.md`) | ✅ pass |
 | `2026-12-04_lead_review_redteam_omega_m` | lead | P5.1 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |

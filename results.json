@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T20:54:28Z",
- "run_id": "47423143873",
- "sha": "43f337ab2a8195a94bfe60203a2f211af7334a3a",
+ "time": "2026-12-04T21:06:43Z",
+ "run_id": "47425129050",
+ "sha": "00409c9f314de636312d83a5a3eed8488fcc1021",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.04,
-   "tail": "team structure: 8 lanes, 22 checks, 1 jobs, 0 violations",
-   "run_id": "47423143873",
+   "tail": "team structure: 8 lanes, 23 checks, 1 jobs, 0 violations",
+   "run_id": "47425129050",
    "carried": false
   },
   {
@@ -47,6 +47,20 @@
    "carried": true
   },
   {
+   "id": "redteam.review_s1_map_spec",
+   "lane": "redteam",
+   "problem": "P1.1",
+   "claim": "review",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-04_redteam_review_s1_map_spec",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 0.47,
+   "tail": "\n  m_W(p,q) for A5 irreps W = 1, 3, 3', 4, 5 (total over both parities)\n  (p,q)    1    3    3'   4    5\n  (0,0)     1    0    0    0    0\n  (1,0)     0    0    0    2    0\n  (0,1)     0    0    0    2    0\n  (2,0)     3    1    1    3    3\n  (1,1)     4    4    4    4    4\n  (0,2)     3    1    1    3    3\n  (3,0)     4    6    6   10    8\n  (2,1)     6   14   14   22   22\n  (1,2)     6   14   14   22   22\n  (0,3)     4    6    6   10    8\n  (4,0)    11   14   14   25   27\n  (3,1)    20   48   48   68   76\n  (2,2)    29   61   61   89  109\n  (1,3)    20   48   48   68   76\n  (0,4)    11   14   14   25   27\nPASS C1 every m_W(p,q) is a non-negative integer, m_1 = the B table, sum_W m_W dim W = C(7+p,p) C(7+q,q)\nPASS D1 per-element h_n from native traces = h_n from the class characteristic polynomials of 4 (+ inversion)\nPASS D2 the whole (p,q) table, p+q <= 4, follows from H8 = 4_(-) + 4_(+) alone (class-data Molien)\nPASS A16 rotation character on the 12 vertices is (12, 0, 0, 2, 2) = 1 + 3 + 3' + 5\n\n39/39 checks passed in 0.3 s\nREVIEW CERTIFICATE s1.map_spec part (ii): all checks passed (exact; executed where this script runs)",
+   "run_id": "47425129050",
+   "carried": false
+  },
+  {
    "id": "redteam.review_s4_gl4_colour_closure",
    "lane": "redteam",
    "problem": "P4.1",
@@ -69,10 +83,10 @@
    "folder": "claude_team/results/2026-12-04_s1_map_spec",
    "status": "pass",
    "returncode": 0,
-   "wall": 39.83,
-   "tail": "  ok   C1 charge +-2 at degree 1 is EMPTY: no A5-invariant source linear in y or ybar\nPart C2 \u2014 Hopf route (CONDITIONAL on the Q55 eigenvalue-15 targets being the A5 irrep 4; not rebuilt here)\n         Hom_A5(+2 <- b : bidegree (1,0), 4) = 2 [1 even, 1 odd]\n         Hom_A5(-2 <- bbar : bidegree (0,1), 4) = 2 [1 even, 1 odd]\n         Hom_A5(+4 <- b b : bidegree (2,0), 4) = 3 [2 even, 1 odd]\n         Hom_A5(-4 <- bbar bbar : bidegree (0,2), 4) = 3 [2 even, 1 odd]\n  ok   C2 Hom_A5(., 4) dimensions for the Q60 charge typing: 2, 2, 3, 3\nFull multiplicity table m_W(p,q) [total (even, odd)]:\n         (0,0): 1:1(1,0)  3:0(0,0)  3':0(0,0)  4:0(0,0)  5:0(0,0)\n         (1,0): 1:0(0,0)  3:0(0,0)  3':0(0,0)  4:2(1,1)  5:0(0,0)\n         (0,1): 1:0(0,0)  3:0(0,0)  3':0(0,0)  4:2(1,1)  5:0(0,0)\n         (2,0): 1:3(2,1)  3:1(0,1)  3':1(0,1)  4:3(2,1)  5:3(2,1)\n         (1,1): 1:4(2,2)  3:4(2,2)  3':4(2,2)  4:4(2,2)  5:4(2,2)\n         (0,2): 1:3(2,1)  3:1(0,1)  3':1(0,1)  4:3(2,1)  5:3(2,1)\n         (3,0): 1:4(2,2)  3:6(3,3)  3':6(3,3)  4:10(5,5)  5:8(4,4)\n         (2,1): 1:6(3,3)  3:14(7,7)  3':14(7,7)  4:22(11,11)  5:22(11,11)\n         (1,2): 1:6(3,3)  3:14(7,7)  3':14(7,7)  4:22(11,11)  5:22(11,11)\n         (0,3): 1:4(2,2)  3:6(3,3)  3':6(3,3)  4:10(5,5)  5:8(4,4)\n         (4,0): 1:11(7,4)  3:14(6,8)  3':14(6,8)  4:25(13,12)  5:27(15,12)\n         (3,1): 1:20(10,10)  3:48(24,24)  3':48(24,24)  4:68(34,34)  5:76(38,38)\n         (2,2): 1:29(17,12)  3:61(29,32)  3':61(29,32)  4:89(45,44)  5:109(57,52)\n         (1,3): 1:20(10,10)  3:48(24,24)  3':48(24,24)  4:68(34,34)  5:76(38,38)\n         (0,4): 1:11(7,4)  3:14(6,8)  3':14(6,8)  4:25(13,12)  5:27(15,12)\nelapsed 39.7 s\nPASS (executed): Parts A, B1, B2, B3, C1 exact; C2 printed as a conditional representation count",
-   "run_id": "47393852751",
-   "carried": true
+   "wall": 31.18,
+   "tail": "  ok   C1 charge +-2 at degree 1 is EMPTY: no A5-invariant source linear in y or ybar\nPart C2 \u2014 Hopf route (CONDITIONAL on the Q55 eigenvalue-15 targets being the A5 irrep 4; not rebuilt here)\n         Hom_A5(+2 <- b : bidegree (1,0), 4) = 2 [1 even, 1 odd]\n         Hom_A5(-2 <- bbar : bidegree (0,1), 4) = 2 [1 even, 1 odd]\n         Hom_A5(+4 <- b b : bidegree (2,0), 4) = 3 [2 even, 1 odd]\n         Hom_A5(-4 <- bbar bbar : bidegree (0,2), 4) = 3 [2 even, 1 odd]\n  ok   C2 Hom_A5(., 4) dimensions for the Q60 charge typing: 2, 2, 3, 3\nFull multiplicity table m_W(p,q) [total (even, odd)]:\n         (0,0): 1:1(1,0)  3:0(0,0)  3':0(0,0)  4:0(0,0)  5:0(0,0)\n         (1,0): 1:0(0,0)  3:0(0,0)  3':0(0,0)  4:2(1,1)  5:0(0,0)\n         (0,1): 1:0(0,0)  3:0(0,0)  3':0(0,0)  4:2(1,1)  5:0(0,0)\n         (2,0): 1:3(2,1)  3:1(0,1)  3':1(0,1)  4:3(2,1)  5:3(2,1)\n         (1,1): 1:4(2,2)  3:4(2,2)  3':4(2,2)  4:4(2,2)  5:4(2,2)\n         (0,2): 1:3(2,1)  3:1(0,1)  3':1(0,1)  4:3(2,1)  5:3(2,1)\n         (3,0): 1:4(2,2)  3:6(3,3)  3':6(3,3)  4:10(5,5)  5:8(4,4)\n         (2,1): 1:6(3,3)  3:14(7,7)  3':14(7,7)  4:22(11,11)  5:22(11,11)\n         (1,2): 1:6(3,3)  3:14(7,7)  3':14(7,7)  4:22(11,11)  5:22(11,11)\n         (0,3): 1:4(2,2)  3:6(3,3)  3':6(3,3)  4:10(5,5)  5:8(4,4)\n         (4,0): 1:11(7,4)  3:14(6,8)  3':14(6,8)  4:25(13,12)  5:27(15,12)\n         (3,1): 1:20(10,10)  3:48(24,24)  3':48(24,24)  4:68(34,34)  5:76(38,38)\n         (2,2): 1:29(17,12)  3:61(29,32)  3':61(29,32)  4:89(45,44)  5:109(57,52)\n         (1,3): 1:20(10,10)  3:48(24,24)  3':48(24,24)  4:68(34,34)  5:76(38,38)\n         (0,4): 1:11(7,4)  3:14(6,8)  3':14(6,8)  4:25(13,12)  5:27(15,12)\nelapsed 31.0 s\nPASS (executed): Parts A, B1, B2, B3, C1 exact; C2 printed as a conditional representation count",
+   "run_id": "47425129050",
+   "carried": false
   },
   {
    "id": "s1.v61_all_ties_reduced_norm",
@@ -268,7 +282,7 @@
    "wall": 17.08,
    "tail": "  ok exact order on (0, oo): 56 classes (6 functions) above D0 for all c > 0, 680 (64) below for all c > 0, 24 (3) cross it exactly once (4 from above, 20 from below); with D0's own 8: 768\n  ok rho_D(oo) = q/(a(p - m1)): D0 891/800; over all classes from 863/1752 to 2613/2072\n  ok 72 of the 74 functions are strictly monotone on c > 0; 2 have exactly one interior critical point\n  ok for every class and every c >= 0: 863/1752 < rho_D(c) < 2613/2072 (Sturm counts; both bounds are the c -> oo limits of two classes, so they are sharp and not attained)\nPart 5: archive cross-checks (Q82 2c; the 2026-11-10 Kbar poles)\n  ok equal 2+2 P3 split ((4,2,2,0) pattern) on exactly 272 classes, 34 Q24 orbits, 14 pole sets: agrees with Q82 2c\n  ok archived poles at c = 1: 16 + 26/15 = 266/15 and 18 + {29/20, 31/20} = {389/20, 391/20}\n  ok that pole/weight tuple occurs on exactly 32 classes, none selected (Q82: 32 classes)\n  ok rho_arch(1) = 152099/138320 now from the operator; rho_D0(1) = 152091/135200\nPart 6: scope -- the n-step chronologies Abar^(n) = Reynolds[(I - Q^n)^T (I - Q^n)] (Q86), n = 2..6\n  ok d/dc <s, (h + cT)^-1 s> at c = 0 is -<s, T s>/h^2 (generic symmetric T, any Krylov dimension)\n  ok hence rho'(0) = m1/16 - 9a/128 for ANY A5-equivariant Walsh-preserving chronology: first moments suffice\n  ok n = 2: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 3: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 4: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 5: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 6: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok D0 first moments (a, m1) in Abar^(n) units: (11/10, 6/5) at n = 2; (1, 1) at n = 5 and 6\n  ok for n = 2..6 NO class is stationary (rho'^(n)_D(0) != 0 for all 768 classes, D0 included): the characterisation of the selected orbit by stationarity holds for the one-step chronology n = 1 only\nCensus table (census.md): regenerated from the exact data above and compared with the committed file\n  ok census.md (74 rows) equals the table regenerated from this run\nValues:\n  D0 (selected):  rho(c) = 9/8 - 9c^2/(800(c+12)^2) in (891/800, 9/8] for c >= 0; stationary at c = 0\n  all classes:    rho_D(0) = 9/8; rho_D(oo) in [863/1752, 2613/2072]; 74 functions\nPASS: s3.rho_dictionary_census, 49 exact checks, 16.6 s",
    "run_id": "47423143873",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.a5_brackets_jacobi",
