@@ -14354,3 +14354,91 @@ if __name__=='__main__':main()
 ~~~
 
 Physical discriminator: change calibrated periodic reference L, independently measure scale inertia, initial wave energy and V, compare E(z) relative to independently measured low-k initial amplitude. Predict same scaled F for different nonzero-integral preparations with crossover depending on L² in log radius. Different boundary geometry changes reciprocal spectrum and hence F; no prime frequencies or critical-line behavior generated. The experiment is conditional on global Hamiltonian and fixed bandwidth, not autonomously produced geometry or locally causal finite-inertia mechanics. Extremely large R required, and zero-integral initial profiles require a distinct scaling function. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model, independent CI replay outstanding. Manager handoff: accept M65 Riccati, coefficient and half-threshold with equality excluded; explicit uniform Lyapunov estimate and finite-domain crossover supplied. Prioritize manager's local elastic/inertia realizability investigation, not further imposed Fourier profiles. P1/G1 OPEN. No substantial fundamental physical discovery or decisive broad falsification; no notification.
+
+
+## C73 — independent M66/M67 audit and alternating longitudinal failure of tensile stabilization — 2026-12-04
+
+Preflight: AGENTS a45bff80, research state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, unrelated Cathedral CI summary 037588d2 (13:07Z PASS, not C73), board M66/M67 f7429cea, C72 certification 45408739. No Cathedral queue, protected file, gate or schedule changes. Historical/auxiliary records not exhaustive. Separate user-directed RH physics lane.
+
+Hypothesis: autonomous expansion with finite stored tensile energy may suppress M67 transverse buckling. The discriminating independent observable is alternating longitudinal bond displacement, not another vertical-mode sweep. Compare finite-energy softening tension to stress-free and positive convex spring controls, including zero internal wave energy. No prime or zeta inputs.
+
+Audit M66: direct variation of p²/(2J) gives the stated outward edge force, and cyclic regular polygon geometry reduces it to y²/R. The uniform Lyapunov proof is valid: |eps Qy/a|<=eps E/amin<=E/2 and Young B|Qy|<=Q²/2+B² y²/2. With eps<=1/(2+B²), 1-eps-eps B²/2>=1/2>=eps/2; hence F'<=-eps E<=-2eps F/3. This is scoped to the invariant multispecies sector, not arbitrary shapes; N-dependent relative-scale inertia indeed NM R0². M67: delta t_j=(Delta h_j)e_z/L at first order; second order gives cos(2pi/N)(Delta h_j)²-Delta h_j Delta h_(j-1) in angular energy, Hessian kappa lambda(lambda-d²)/L². Full angular bond gradient is -kappa(I-tt^T)(t_prev+t_next)/L; it vanishes at regular directions since neighbor sum parallel to t. Higher angle-deficit term scales Hessian by 1+d² because first-order deficit vanishes. The comoving vertical sign and cooperative comparison with bounded damping and positive coefficient are correct, with growth over fixed log-radius interval rather than fixed physical time. No independent replay of their original full trajectories; analytic audit accepted.
+
+New result: add arbitrary twice differentiable central bond potential U(L) to M66/M67, T=U', L=dR, d=2sin(pi/N), v=Rdot>0. Angular energy stays constant on regular polygon. For internal m=1 (A=c), exact background in z=ln(R/R0):
+Q'=cy/v; y'=-y-cQ/v; Mv'=(y²-LT)/v;
+H/N=Mv²/2+(Q²+y²)/2+U(L)+constant. H conserved. Let f=(y²-LT)/(Mv²). Vertical comoving Fourier perturbation x=h/R obeys x''+(1+f)x'=(lambda/d²-1)(y²-LT-kappa_eff lambda)x/(Mv²). Thus positive LT can restore the vertical sign without an N² bending coefficient. This is not full stability.
+
+For even N define tau_j unit tangent at vertex and mechanical perturbation delta r_j=a(-1)^j tau_j. The perturbed bond lengths are exactly L +/- 2a cos(pi/N) for small a, with unchanged directions. Hence J_j=mu[L²+4a²cos²(pi/N)] for all j. Every angle-dependent energy in M67 is exactly unchanged on this path; in fact its full gradient vanishes even for these alternating lengths, because neighbor direction sum remains parallel. First variation of J_j vanishes, so internal variables do not couple linearly. Put lambda_t=4cos²(pi/N); central bond and inverse inertia force variations are parallel to the alternating tangent pattern (edge force derivative T' and zero first-order w variation). Exact mechanical Hessian eigenvalue per displacement norm is lambda_t[U''(L)-y²/L²], independent of angular stiffness. Thus h=a obeys M hddot=lambda_t[y²/L²-U'']h. In comoving variable b=h/R:
+b''+(1+f)b'=[(lambda_t/d²)(y²-L²U'')-(y²-LT)]b/(Mv²).
+
+If an independently calibrated bounded-above tensile potential has T>0 somewhere along a monotone unbounded expansion, it must have U''<0 on a later open interval (otherwise T could not fall from that positive value and U would diverge). On a compact subinterval with U''<0 and v>0, the exact longitudinal coefficient grows as N² for fixed material, m=1, initial bond spacing and energy per site; background independent of N. Bounded damping and cooperative comparison as in M67 give exponential-in-N amplification for suitable perturbation data at start of that interval. This is an interval evolution-operator obstruction, not proof of instability from every initial perturbation or infinite-time Lyapunov exponent. Convex positive-tension potential instead diverges as L->infty and finite energy bounds expansion. Therefore within this fixed ring family neither finite bounded softening tension nor convex sustained tension gives both indefinitely monotone expansion and uniformly restoring longitudinal dynamics. It does not exclude pre-tension with external work, changing topology, other geometries, extra positive strain-gradient stiffness or couplings, or finite-size finite-time stability. The alternating displacement is an exact eigenmode, not just a negative quadratic direction. Angular bending cannot affect it even at arbitrarily large fixed kappa. No emergent arithmetic.
+
+Executed independent JavaScript fixed-step RK4 in tool runtime: 320 central difference Hessian evaluations on full local Hamiltonian (two angular laws, two bond lengths, two wave momenta, eight material sets, five even sizes), 160 reduced background + linear perturbation integrations (1024 and 2048 steps, zero/nonzero wave). All assertions succeeded. Maximum Hessian absolute discrepancy 1.9455842341642438e-6; max absolute conserved per-site energy discrepancy 6.394884621840902e-14; max endpoint relative/absolute refinement discrepancy 3.8344714623789916e-11. Bounded U=8(1-(1+L)^-1), L0=1, v0=3, y0=1, M=c=kappa=1: total energy per site excluding constant angular energy 9>U_infty=8, hence v²>=2*(9-8-.5)=1 as E<=.5; unbounded symmetric expansion energetically and dynamically allowed. Vertical restoring sign throughout test interval z=0..0.12, LT-y²>=1, and observed |x|<=1 for selected l=N/4 (not global stability proof). Tangential endpoint gains N=16,32,64,128,256 are 1.05985884,1.24905549,2.12657576,8.12354788,134.26309402. Zero-wave same material N=256 gain 53.99656849; instability is not inherently wave-induced in this softening law. Free U=0 with angular bending gives 10.60518489 (zero wave exactly 1); convex U=1.5 L² gives .39595894 at N=256, oscillatory on this interval but energy bounds radius. Bounded alternative p=2 gives 60.71957045 at N=256; four seeded random bounded parameter sets give 46.10165292,68.78572760,25.72719663,52.66988817. These controls vary material rather than fitted arithmetic; fixed fraction of lattice modes, fixed log scale interval means physical duration increases with N. Initial configurations investigator-selected, no nonlinear trajectory/CI/lab validation, no exact interval arithmetic; energy conservation alone is insufficient.
+
+Reproduction (JS; executed algorithm with output condensed, same parameters and assertions):
+~~~javascript
+function run(){
+const pi=Math.PI,sin=Math.sin,cos=Math.cos,exp=Math.exp;
+let seed=731204;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function mat(kind,C,p,L){
+ if(kind==='free')return [0,0,0];
+ if(kind==='convex')return [C*L*L/2,C*L,C];
+ return [C*(1-(1+L)**(-p)),C*p*(1+L)**(-p-1),-C*p*(p+1)*(1+L)**(-p-2)];
+}
+const cases=[['free',0,1,1,3,1,1],['convex',3,1,1,3,1,1],['bounded',8,1,1,3,1,1],['bounded',8,2,1,4,1,1]];
+for(let i=0;i<4;i++)cases.push(['bounded',7+2*rand(),.7+1.3*rand(),.5+2*rand(),4,.8+.4*rand(),.8+.4*rand()]);
+function integrate(cfg,N,steps,zero=false){
+ const [kind,C,p,kap,v0,M,c]=cfg,d=2*sin(pi/N),lam=4*cos(pi/N)**2,lv=4*sin(pi/4)**2,zmax=.12;
+ const E0=M*v0*v0/2+(zero?0:.5)+mat(kind,C,p,1)[0];
+ let a=[0,zero?0:1,v0,1,0,1,0],maxE=0,maxvert=0,minT=Infinity,maxVsign=-Infinity,minTang=Infinity;
+ function rhs(z,a){
+ const [Q,y,v,x,dx,h,dh]=a,L=exp(z),[,T,Tp]=mat(kind,C,p,L),f=(y*y-L*T)/(M*v*v);
+ const gv=(lv/d**2-1)*(y*y-L*T-kap*lv)/(M*v*v);
+ const gt=(lam/d**2*(y*y-L*L*Tp)-(y*y-L*T))/(M*v*v);
+ return [c*y/v,-y-c*Q/v,(y*y-L*T)/(M*v),dx,gv*x-(1+f)*dx,dh,gt*h-(1+f)*dh]
+ }
+ const add=(a,b,h)=>a.map((v,i)=>v+h*b[i]);let dt=zmax/steps;
+ for(let i=0;i<=steps;i++){
+  let z=i*dt,[Q,y,v,x,dx,h,dh]=a,L=exp(z),[U,T,Tp]=mat(kind,C,p,L);
+  maxE=Math.max(maxE,Math.abs(M*v*v/2+(Q*Q+y*y)/2+U-E0));
+  maxvert=Math.max(maxvert,Math.abs(x));minT=Math.min(minT,L*T-y*y);
+  maxVsign=Math.max(maxVsign,y*y-L*T-kap*lv);minTang=Math.min(minTang,y*y-L*L*Tp);
+  if(i===steps)break;
+  let k1=rhs(z,a),k2=rhs(z+dt/2,add(a,k1,dt/2)),k3=rhs(z+dt/2,add(a,k2,dt/2)),k4=rhs(z+dt,add(a,k3,dt));
+  a=a.map((v,j)=>v+dt*(k1[j]+2*k2[j]+2*k3[j]+k4[j])/6);
+ }
+ if(!a.every(Number.isFinite)||a[2]<=0)throw Error('invalid integration');
+ return {v:a[2],vertical:a[3],tangent:a[5],logTang:Math.log(Math.abs(a[5])),maxE,maxvert,minT,maxVsign,minTang}
+}
+let rows=[],maxE=0,maxRef=0,maxH=0,hcount=0;
+for(const cfg of cases)for(const N of [16,32,64,128,256]){
+ const [kind,C,p,kap,v0,M,c]=cfg,d=2*sin(pi/N),R=1/d,lam=4*cos(pi/N)**2;
+ for(const L of [1,1.13])for(const y of [0,1]){
+  function energy(a,power){
+   let r=Array.from({length:N},(_,j)=>{let t=2*pi*j/N,b=a*(j%2?-1:1);return [L*R*cos(t)-b*sin(t),L*R*sin(t)+b*cos(t)]});
+   let dr=r.map((v,j)=>r[(j+1)%N].map((w,k)=>w-v[k]));
+   let lengths=dr.map(v=>Math.hypot(...v)),ts=dr.map((v,j)=>v.map(w=>w/lengths[j]));
+   return lengths.reduce((s,l,j)=>{let prev=(j+N-1)%N,delta=1-ts[j].reduce((a,w,k)=>a+w*ts[prev][k],0);
+   return s+(y*L)**2/(l*l+lengths[prev]**2)+mat(kind,C,p,l)[0]+kap*(delta+(power?delta*delta:0));},0)/N
+  }
+  const pred=lam*(mat(kind,C,p,L)[2]-y*y/L**2);
+  for(const power of [false,true]){
+   let h=.0002,fd=(energy(h,power)+energy(-h,power)-2*energy(0,power))/h**2;
+   maxH=Math.max(maxH,Math.abs(fd-pred));hcount++;
+   if(Math.abs(fd-pred)>3e-5)throw Error('Hessian '+[kind,N,L,y,fd,pred])
+  }
+ }
+ for(const zero of [false,true]){
+  const a=integrate(cfg,N,1024,zero),b=integrate(cfg,N,2048,zero);
+  maxE=Math.max(maxE,a.maxE,b.maxE);let ref=Math.max(Math.abs(a.vertical-b.vertical)/Math.max(1,Math.abs(b.vertical)),Math.abs(a.tangent-b.tangent)/Math.max(1,Math.abs(b.tangent)));maxRef=Math.max(maxRef,ref);
+  if(ref>2e-6||b.maxE>1e-9)throw Error('refinement '+JSON.stringify({cfg,N,a,b}));
+  if(kind==='bounded'&&!zero&&b.minT>0&&b.minTang>0&&!(b.tangent>1))throw Error('missing tangent growth');
+  rows.push({kind,C,p,N,zero,...b});
+ }
+}
+return {hcount,integrations:rows.length*2,maxH,maxE,maxRef,rows}
+}
+console.log(JSON.stringify(run(),null,2));
+~~~
+
+Physical discriminator: measure independently both axial tension T and differential stiffness U'', not just angular bending or total energy, and compare small alternating in-plane bond distortions to vertical displacement at identical instantaneous radius and wave energy. If finite stored tensile potential softens, it can remove vertical growth while creating longitudinal growth even without waves. This is conventional mechanical softening in a specific hypothetical reciprocal Hamiltonian. No physical realization of separation-dependent inertia established. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped formulas. Manager handoff: accept M66/M67 analytic claims as scoped, incorporate exact alternating mode obstruction before further tensile sweeps. Recommend genuinely distinct local static material with endogenous hierarchy or independently derived strain-gradient coupling, not more central-bond parameter sweeps. P1/G1 OPEN. No substantial fundamental discovery or decisive broad falsification; no notification.
