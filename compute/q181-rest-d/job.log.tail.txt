@@ -1,0 +1,11 @@
+[0] Q167 (runs Q166, Q165) executed unmodified; all assertions passed (13 s)
+[1] EXACT: moves are reversible (size_c N[c][k] = size_k N[k][c], level steps of 1), so K' = K T^T; K = L diag(pi) / q is beta-free (rows (1), (1/(2-p), (1-p)/(2-p)), (1), (2/17, 15/17), (2/7, 5/7)); |t|, |t'| <= ||u||_inf
+[1'] direct definitions K = L diag(pi)/q and (LT) diag(pi)/q overlap K and K T^T at 4 rational x (100 entries each); K' rows sum to 1; T pi = pi
+[6] FLOAT CONSISTENCY (not part of the proof): at 2000 random u in the 1/2-cube, beta = -9/10, G(u) <= ||u||^2 max(Q2, F); max(G - bound) = -1.972e-09
+    [-9/10, -1147/1280]: 4 beta-pieces, 162462 boxes, 4 s
+[4] Q180 module loaded unmodified; cube test switched to max r <= 3/2 min r (tilted cube lemma + [3])
+    ... {'boxes': 1000000, 'ival': 99921, 'taylor': 348259, 'outside': 51096, 'cube': 718, 'dneg': 0, 'centred': 246209, 'fallback': 11937} 2827 s, stack 11
+    ... {'boxes': 2000000, 'ival': 130110, 'taylor': 804613, 'outside': 64408, 'cube': 863, 'dneg': 0, 'centred': 741038, 'fallback': 14408} 7142 s, stack 11
+    ... {'boxes': 3000000, 'ival': 405493, 'taylor': 953375, 'outside': 140262, 'cube': 863, 'dneg': 32, 'centred': 751794, 'fallback': 24289} 8492 s, stack 13
+[4] THEOREM (complement slab, enlarged cube): for every real beta in [-9/10, -1147/1280] and every orbit-invariant start w != pi_beta with tilt preimage 9/16 <= s_4 <= 1, Dt(Tw) < Dt(w). Boxes {'boxes': 3359271, 'ival': 529533, 'taylor': 989682, 'outside': 159558, 'cube': 863, 'dneg': 101, 'centred': 752105, 'fallback': 25077} in 8948 s
+ALL CHECKS PASSED: Q181 rest (9108 s)

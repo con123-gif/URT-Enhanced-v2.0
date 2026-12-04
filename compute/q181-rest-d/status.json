@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 9108.69,
+  "tail": "[0] Q167 (runs Q166, Q165) executed unmodified; all assertions passed (13 s)\n[1] EXACT: moves are reversible (size_c N[c][k] = size_k N[k][c], level steps of 1), so K' = K T^T; K = L diag(pi) / q is beta-free (rows (1), (1/(2-p), (1-p)/(2-p)), (1), (2/17, 15/17), (2/7, 5/7)); |t|, |t'| <= ||u||_inf\n[1'] direct definitions K = L diag(pi)/q and (LT) diag(pi)/q overlap K and K T^T at 4 rational x (100 entries each); K' rows sum to 1; T pi = pi\n[6] FLOAT CONSISTENCY (not part of the proof): at 2000 random u in the 1/2-cube, beta = -9/10, G(u) <= ||u||^2 max(Q2, F); max(G - bound) = -1.972e-09\n    [-9/10, -1147/1280]: 4 beta-pieces, 162462 boxes, 4 s\n[4] Q180 module loaded unmodified; cube test switched to max r <= 3/2 min r (tilted cube lemma + [3])\n    ... {'boxes': 1000000, 'ival': 99921, 'taylor': 348259, 'outside': 51096, 'cube': 718, 'dneg': 0, 'centred': 246209, 'fallback': 11937} 2827 s, stack 11\n    ... {'boxes': 2000000, 'ival': 130110, 'taylor': 804613, 'outside': 64408, 'cube': 863, 'dneg': 0, 'centred': 741038, 'fallback': 14408} 7142 s, stack 11\n    ... {'boxes': 3000000, 'ival': 405493, 'taylor': 953375, 'outside': 140262, 'cube': 863, 'dneg': 32, 'centred': 751794, 'fallback': 24289} 8492 s, stack 13\n[4] THEOREM (complement slab, enlarged cube): for every real beta in [-9/10, -1147/1280] and every orbit-invariant start w != pi_beta with tilt preimage 9/16 <= s_4 <= 1, Dt(Tw) < Dt(w). Boxes {'boxes': 3359271, 'ival': 529533, 'taylor': 989682, 'outside': 159558, 'cube': 863, 'dneg': 101, 'centred': 752105, 'fallback': 25077} in 8948 s\nALL CHECKS PASSED: Q181 rest (9108 s)\n",
+  "id": "q181-rest-d",
+  "question": "Q181 (supersedes the unrun q180-rest-d): declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 second-order cube (KL law on 0 < max|w/pi_beta - 1| <= 1/2 for every beta in [-1, 0], re-certified on the slab first), Q180's complement branch-and-bound runs unmodified except for the tilted cube factor 3/2 (was 103/100). Does it certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -9/10 + 1/256] and every start w != pi_beta whose tilt preimage has 9/16 <= s_4 <= 1? Exit 0 = THEOREM on that block; with q180-rest-a and Q179 [2] the four blocks give the P/8 KL law on the whole simplex for every beta in the slab. Timeout = not certified (progress printed).",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q181_second_order_cube/Q181_SECOND_ORDER_CUBE.py --rest -9/10 1/256 9/16 1",
+  "utc": "2026-12-04T14:18:56Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "3b2898f05a80e8f7c158f7400d1c397512b1819a",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47328181767",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
