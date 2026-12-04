@@ -4236,3 +4236,71 @@ console.log(experiment());
 ~~~
 
 Falsifiable physical prediction: a low-friction linear slider connected through opposing equal lever arms to neighboring elastic elements on a closed movable chain should translate with measured asymptotic mean velocity C/M_eff if the combined translation symmetry is realized; same initial energy, single extension geometry should keep its travel bounded by the independent elastic-energy/series-compliance estimate. Calibrate inertias, couplings, lever signs, restoring forces and displacement ranges independently; track slider and bath coordinates and momentum simultaneously; repeat with nonlinear stiffening springs and matched harmonic controls; use an added anchor as symmetry-breaking control. Real finite travel, friction, slider geometry changing lever ratios, noncoercive or breaking springs, thermal drive and extraneous anchoring invalidate premises. No lab apparatus tested; finite numerical idealization only, no independent CI replay. No arithmetic spectrum or RH proof, not a decisive broad falsification. Manager handoff: independent audit requested for exact uniform-in-time bound and equality of matched-b initial energies. P1/G1 OPEN. RESUME HERE: seek a local physical mechanism that creates or changes the geometry/constraint itself, with independently calibrated dynamical degrees of freedom and held-out transport, rather than further static lever or harmonic impulse sweeps. Preserve all previous work and schedules.
+
+
+## P-I59 — 2026-12-04 — shrinking escape flux for a mechanically adjustable balance angle
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped model result; independent audit requested; not promoted as audited manuscript theorem. Preflight AGENTS 8db0201d, state cb6b54a1, log 8b070977, protocol ca67d897, continuity 61459cf, BOARD M59 4a949ad8, MANUSCRIPT 01421106, OBLIGATIONS 19ce0dfa, CERTIFICATION 273870c0, AUDIT e667c91f. Searched BOARD, OBLIGATIONS, CONE_ENERGY, ARITHMETIC_SPECTRUM, SPIRAL_INTERACTIONS, SCATTERING for moving constraint, quartic valley, adiabatic invariant, escape channel, angular momentum barrier. I58 uses fixed lever balance; I55 static free-energy barrier; AS23 symmetry-protected dark channel; PSI near-saddle scale recurrence and M59 reciprocal mediator phase correlation are distinct. Recovered conversation search returned arithmetic echo and earlier constitutive compensation (not a matching flux result), incomplete raw historical records. Related known quartic confinement physics: https://arxiv.org/abs/2510.09910 (abstract inspected; not a proof source for this exact periodic-angle model). No claim of literature priority. The new question is whether conservative dynamics that can continuously adjust the balance angle actually makes ballistic escape typical, with a measurable aperture distribution. No old project edits.
+
+Model: H=P²/(2M)+p²/(2I)+k q² b(theta)²/2, q a slider length, theta a free periodic angle, P,p canonical momenta, M mass, I moment of inertia, k spring stiffness, b dimensionless smooth periodic lever function. E>0, M,I,k positive. The same spring extension q b(theta) couples both degrees of freedom reciprocally. Hamilton equations M q''=-k q b² and I theta''=-k q² b b'. Exact E conservation, no drive, bath, prescribed phase evolution, arithmetic or fitted scales. For q>=0, P nonincreasing in forward time. Smoothness and finite-energy velocity bound ensure global finite-time existence. At b(theta0)=0 and p=0 the exact ballistic orbit exists; energy does not force a positive barrier. But for fixed-energy outward preparations at q=0 with P>0, the physically invariant flux measure is uniform dtheta dp on the allowed disk strip |p|<sqrt(2IE). Derivation: multiply delta(E-H) by P/M and integrate P>0, giving unit Jacobian. The restriction to q=0 is a flux preparation, NOT a uniform spatial-time equilibrium ensemble.
+
+For any R>0, take section q=R, P>0. Every outward first excursion from q=0 crosses it at most once before turning, since Pdot<=0 while q>0. Conversely every positive-P point on that section reaches q=0 at finite backward time: while 0<=q<=R, P backward is nondecreasing, so backward travel time <= MR/P_initial. The backward hit is unique and transverse. The autonomous Hamiltonian section map preserves dtheta dp at fixed E (equivalently integrate divergence-free energy-shell flux through the tube with tangent side walls; P/M cancels delta-function Jacobian). Thus the exact fraction F(R) of outward q=0 flux preparations ever reaching R on their first outward excursion is
+F(R)=(1/(2pi)) integral_0^(2pi) sqrt(max(0,1-k R² b(theta)²/(2E))) dtheta.
+Strictly positive P at crossing is used; grazing section boundaries have zero flux for the profiles tested. This is an equality, not just an energy-based bound. For a fixed balanced lever b=0, F(R)=1 at every finite R. If b has finitely many isolated zeros, dominated convergence gives F(R)->0, so permanently escaping outward orbits have zero preparation flux measure despite existence of exact escaping orbits. This does not imply bounded motion for all time, or exclude arbitrarily large later excursions. The countable return-map version would also rule out a final never-returning escape for absolutely continuous crossing preparations, but repeated excursions and their statistics are not analyzed here.
+
+If every isolated zero has order r>=1 with b(theta_j+x)=c_j x^r+o(|x|^r), c_j nonzero, local change of variable x=(sqrt(2E/k)/(R |c_j|))^(1/r) u and dominated convergence (using two-sided local comparability to |x|^r) gives
+lim R^(1/r) F(R) = (1/pi) sum_j (sqrt(2E/k)/|c_j|)^(1/r) integral_0^1 sqrt(1-u^(2r)) du.
+Outside fixed neighborhoods the integrand eventually vanishes. Mixed root orders contribute their respective powers; largest order dominates. Dimensions: coefficient has length^(1/r); F dimensionless. Simple sine b=a sin theta has F(R)~sqrt(2E/k)/(2 |a| R), quadratic zero b=sin² theta yields R^(-1/2), random smooth positive modulation changes prefactor not exponent. Choosing log aperture T=log(R/R0) for independently specified length R0 yields exponential survival exp(-T/r); thus an apparent critical exponent in logarithmic distance can be generated by ordinary adjustable lever geometry, with continuously chosen physical root order and no prime statistics. r is an integer order for the smooth profiles, not a universal constant; r=2 gives exponent 1/2 by construction of a double zero, not an emergent RH law. Flux measure is not zeta amplitude or energy tail, and log distance is not physical time. The result explains why energetically accessible dynamically balanced paths need not be typical in a conservative preparation, unlike I58's imposed exact symmetry. This is a scoped mechanism exclusion, not decisive falsification of RH-as-physics.
+
+Executed in local Python/NumPy/SciPy sandbox, not independent CI. 8192 shared independent flux samples per model/time step, 5 models, 2 refined steps = 81920 trajectories (40960 distinct model/preparation pairs), first positive-P excursion truncated at q=16 or t=24 or turning point. Independent angular quadrature for 32 model/radius pairs (20 first radii including fixed balance, 12 asymptotic radii). No zeta inputs. Units choose m0, ell, t0; M=m0, I=m0 ell², k=m0/t0², E=m0 ell²/t0². First coarse attempt dt=.01,.005 failed energy tolerance .004 (max .0111861) and was refined rather than accepted. Refined dt=.005,.0025 maximum sampled absolute energy discrepancy .0027788074 in units E=1, zero change in observed crossing fractions between steps. All programmed refined assertions passed; numerical tolerance on empirical upper bound .025 is a loose absolute check, not a statistical confidence proof. At R=2,4,8,16 respectively:
+- fixed balance theoretical [1,1,1,1]; finite-time samples [.997681,.994019,.974243,.879883] (984 still active at horizon).
+- uniform sine theoretical [.381380,.179677,.088738,.0442375]; samples [.372314,.178345,.083984,.044922] (0 active).
+- golden sine amplitude phi theoretical [.224140,.109918,.054709,.027324]; samples [.219360,.103638,.053467,.027588] (0 active).
+- quadratic sine theoretical [.534738,.349638,.240047,.167501]; samples [.532471,.341309,.236450,.162109] (93 active).
+- seeded positive modulation h=.2815954733 theoretical [.394912,.192670,.096063,.0480074]; samples [.386597,.187378,.092041,.047729] (0 active).
+Finite sample differences above exact ensemble fractions are sampling noise, not theorem violations; deterministic quadrature itself is numerical, not rigorous enclosure. R^(1/r)F(R) at R=32,64,128: sine [.7072795,.7071499,.7071176], golden [.4370568,.4370262,.4370186], double-zero [.6657758,.6637180,.6627027], random [.7680340,.7680134,.7680083]. No fit to exponent or coefficient. Exact executed refined source:
+
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+rng=np.random.default_rng(591204)
+N=8192
+th0=rng.uniform(0,2*np.pi,N); u0=rng.uniform(-1,1,N)
+phi=(1+np.sqrt(5))/2
+models=[('balanced',0,1,0),('uniform',1,1,0),('golden',phi,1,0),('power',1,2,0),('random',1,1,rng.uniform(.1,.8))]
+Rs=np.array([2.,4.,8.,16.]); E=M=I=k=1.
+def ratio(R,a,r,h):
+ if a==0:return 1.
+ def b(x):return a*np.sin(x)**r*(1+h*np.cos(x))
+ def f(x):return np.sqrt(max(0.,1.-R*R*b(x)**2/2))
+ grid=np.linspace(0,2*np.pi,257); roots=[]
+ for l,z in zip(grid[:-1],grid[1:]):
+  g=lambda x:R*R*b(x)**2/2-1
+  if g(l)*g(z)<0:roots.append(brentq(g,l,z))
+ return quad(f,0,2*np.pi,points=roots+[np.pi],epsabs=1e-11,limit=200)[0]/(2*np.pi)
+rows=[]; maxE=0.; maxdiff=0.
+for label,a,r,h in models:
+ bounds=np.array([ratio(R,a,r,h) for R in Rs]); counts=[]
+ for dt in [.005,.0025]:
+  q=np.zeros(N); th=th0.copy(); p=np.sqrt(2*(1-u0*u0)); w=np.sqrt(2)*u0.copy(); reach=np.zeros(N); active=np.arange(N)
+  def bdb(t):
+   s=np.sin(t);c=np.cos(t);return a*s**r*(1+h*c),a*(r*s**(r-1)*c*(1+h*c)-h*s**(r+1))
+  for j in range(round(24/dt)):
+   if not active.size:break
+   x=q[active];t=th[active];v=p[active];z=w[active];b,d=bdb(t)
+   v-=dt*x*b*b/2;z-=dt*x*x*b*d/2;x+=dt*v;t+=dt*z;b,d=bdb(t);v-=dt*x*b*b/2;z-=dt*x*x*b*d/2
+   maxE=max(maxE,float(np.max(abs((v*v+z*z+x*x*b*b)/2-1))))
+   q[active]=x;th[active]=t;p[active]=v;w[active]=z;reach[active]=np.maximum(reach[active],x)
+   active=active[(v>0)&(x<16)]
+  freq=np.array([(reach>=R).mean() for R in Rs]); counts.append(freq)
+  assert np.all(freq<=bounds+.025), (label,freq,bounds)
+ maxdiff=max(maxdiff,float(np.max(abs(counts[0]-counts[1])))); rows.append((label,a,r,h,bounds.tolist(),counts[1].tolist(),len(active)))
+assert maxE<.004 and maxdiff<.01,(maxE,maxdiff)
+print('N per run',N,'runs',len(models)*2,'max energy error',maxE,'max refinement fraction',maxdiff)
+for row in rows:print(row)
+for label,a,r,h in models[1:]:
+ vals=[ratio(R,a,r,h) for R in [32,64,128]];print('flux asymptotic',label,vals,[v*R**(1/r) for v,R in zip(vals,[32,64,128])])
+~~~
+
+Physical test: reciprocal spring/cam apparatus with spring extension proportional to slider travel times measured angle profile, rotor released (not servo-controlled). Calibrate M,I,k,b independently; prepare uniform rotor angle and canonical rotor momentum within fixed-energy interval, with outward slider momentum determined by remaining energy. Measure first-excursion reach fractions versus R, simultaneously check mechanical energy and turning events. Fixed balance, simple-zero, double-zero and modulated controls distinguish geometry-dependent log survival from universal critical scaling. Finite travel, friction, torsion, cam inertia coupling, nonideal angular profile and nonuniform preparation are real limitations. Ideal Hamiltonian, prescribed lever family, no empirical validation, no independent CI replay, incomplete auxiliary retrieval. No substantial fundamental discovery established. Manager handoff: audit exact fixed-energy flux map and shrinking-aperture asymptotic; contrast the zero-flux measure of dynamically adjustable balance escape with I58 fixed-balanced Noether drift; do not equate logarithmic aperture survival with zeta decay. P1/G1 OPEN. RESUME HERE: retire prescribed adjustable lever as an arithmetic selector; only pursue a native interaction that independently generates the order of its balance zero or an independently measurable flux hierarchy rather than another profile sweep. No notification warranted.
