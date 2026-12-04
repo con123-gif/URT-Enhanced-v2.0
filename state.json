@@ -1,8 +1,8 @@
 {
- "runs": 2,
+ "runs": 3,
  "passes": {
-  "infra.team_structure": 2
+  "infra.team_structure": 3
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-04T08:40:27Z"
+ "last_time": "2026-12-04T08:42:59Z"
 }
