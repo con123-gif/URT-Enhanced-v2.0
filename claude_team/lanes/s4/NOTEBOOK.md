@@ -56,8 +56,8 @@
   - Exotic types: su(2) ⋉ realified spin-3/2 (Casimir ratio 15/8 exact), and 𝔞 ⋉ ℝ⁶ with six distinct real weights
     (exact Sturm count).
 - Evidence: check `s4.a5_brackets_jacobi`. Exact in ℚ(√5) (sympy AlgebraicField, DomainMatrix, Gröbner over ℚ(√5)).
-  Executed in the sandbox (exit 0, 19.3 s) and through `team_ci.py run --only` (pass, 18.5 s). Team CI: see the commit's
-  run (`lane.py ci`).
+  Executed in the sandbox (exit 0, 19.3 s) and through `team_ci.py run --only` (pass, 18.5 s). Team CI run 47322610174
+  (commit 18dac22): PASS, 23.3 s.
 - Dead ends: none new. Note that the bracket alone cannot select the weak triplet (3 vs 3′): both assignments are orbits
   of the same type. Don't look for that selection inside Hom_A5(Λ²V,V).
 - Next: P4.3. Compress the native face operators to the 3+√5 (3′) level of the icosahedral face Laplacian, then generate
