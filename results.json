@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T15:51:04Z",
- "run_id": "47369190469",
- "sha": "f2b8a1cd95b877c264c3627708f94333a5fb9a72",
+ "time": "2026-12-04T16:03:39Z",
+ "run_id": "47371538258",
+ "sha": "867d54ccd9fbe02645da6273ab48c354e6c4664c",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.04,
-   "tail": "team structure: 8 lanes, 14 checks, 1 jobs, 0 violations",
-   "run_id": "47369190469",
+   "tail": "team structure: 8 lanes, 15 checks, 1 jobs, 0 violations",
+   "run_id": "47371538258",
    "carried": false
   },
   {
@@ -170,7 +170,7 @@
    "wall": 4.59,
    "tail": "      mean       P   P   -   P   P   P   -   -   -\n      var        P   P   -   -   P   P   -   -   -\n      h_eff*     P   P   -   P   P   P   -   P   -\n  PASS B2 bidegrees (source weight, scale dimension): chi (1,-1), m1 (1,1), m2 (1,2), kappa (-1,1), mean (0,1), var (0,2)\n  PASS B3 among the six, exactly two minimal axiom sets select a single observable, and they select DIFFERENT ones: {CL-int} -> normalized mean; {CL-ext, RG-W} -> static compliance. No other single axiom selects exactly one\n  PASS B4 none of the six is scale-invariant (RGi) and none is a function of LSZ pole data (P)\n  PASS B5 none of the six is both static-RG invariant and source-normalisation invariant\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 1+2 (symbolic)\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 2+1 (symbolic)\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 2x2 instance\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 5x5 instance\n  PASS C3 on H=[[2,1],[1,2]], b=e1 ((H^k)_11 = (3^k+1)/2 vs reduced (3/2)^k), among m_k, k=-3..3, exactly m_-1 and m_0 survive static reduction\n  PASS C4 the archived measure reduces (onto the source line) to m0*delta(h_eff), h_eff = m0/chi = 80916668/4356285 (source-weighted harmonic mean of the poles)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (1,1)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (3/7,11/2)\n  PASS C5 (t,s) maps (1,1) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (1,1) to (3/7,11/2)\n  PASS C5 (t,s) maps (3/7,11/2) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (3/7,11/2) to (1,1)\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('266/15', '4') and ('1', '1')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('389/20', '2') and ('5', '7/3')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('1/2', '9') and ('40', '1/5')\n  PASS C7 on Q82 orbit 1, h_eff(c) = 72*(c + 12)*(3*c + 40)*(11*c + 120)/(1691*c**2 + 40800*c + 244800); chi(c) strictly decreasing in c, so h_eff(c) is strictly increasing (h_eff(0) = 288/17): its value is fixed only once the chronology coefficient c is\n  PASS C8 h_eff(c) is non-constant in c\n  PASS C9 the mean-value cluster property also holds for h_eff (p=-1) and the RMS power mean (p=2); on the archived data the three differ (1117/60, 80916668/4356285, sqrt(500201/1440)), so CL-int does not select outside the six",
    "run_id": "47369190469",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.a5_brackets_jacobi",
@@ -185,6 +185,20 @@
    "tail": "      {b2, b4}                     sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 3, Killing (0, 0, 11), dim Der 31\n      {a1, b1, c3}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12\n      {a1, b1, c4}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12\n      {a1, a2, c3}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17\n      {a1, a2, c3}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17\n      {b1, b2, c4}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17\n      {b1, b2, c4}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17\n      {a1, b1, a2, c3}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11\n      {a1, b1, a2, c3}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11\n      {a1, b1, b2, c4}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11\n      {a1, b1, b2, c4}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11\n      {a1, b4, c3, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15\n      {b1, a5, c4, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15\n      {a4, b4, a5, b5}             sign +1: derived  6, LCS [11, 6], DS [11, 6, 0], centre 0, Killing (5, 0, 6), dim Der 12\n  ok    abelian stratum: dim Der = 121\n  ok    ('a1', 'b1', 'a2', 'c3'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(5, 6, 0) / (0, 11, 0)]\n  ok    ('a1', 'b1', 'b2', 'c4'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(0, 11, 0) / (5, 6, 0)]\n  ok    ('a1', 'a2', 'c3'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)\n  ok    ('b1', 'b2', 'c4'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)\n  ok    ('a1', 'b4', 'c3', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)\n  ok    ('b1', 'a5', 'c4', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)\n  ok    axis stratum {a4,b4,a5,b5}: 5 is abelian; ad S on 3 + 3' (S = (1,2,-3,5,7)) has 6 distinct real eigenvalues (norm polynomial over Q squarefree with 12 real roots, Sturm)   [12 real roots]\n  ok    axis stratum: ad S is traceless on 3 + 3' (weights sum to 0) -> W = (traceless diagonal 6x6) x| R^6\ntime 22.1 s\nRESULT (executed, exact over Q(sqrt5)): the A5-equivariant Lie brackets on V = 1+3+3'+5 form a 14-parameter family cut by 38 Jacobi quadrics; [V,V] lies in W = 3+3'+5 and z acts diagonally. On W the variety has exactly 25 nonempty support strata and 29 torus orbits; the semisimple ones are su(3)+su(2) and sl(3,R)+su(2) on (3'+5)+3 and on (3+5)+3'. u(1)+su(2)+su(3) with the registry typing is exactly one orbit (and its mirror).",
    "run_id": "47322897857",
    "carried": true
+  },
+  {
+   "id": "s4.face_circulation_lie_algebras",
+   "lane": "s4",
+   "problem": "P4.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-04_s4_face_circulation_lie_algebras",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 0.8,
+   "tail": "  ok: U = 3+3'+5: compressions of O_f generate so(U), dim 55\n  ok: P0 O_f = O_f P0 = 0: U and U+1 give the same algebra\n  ok: Lie{O_f} on R^12 has dim 55 = so(1-perp) ~ so(11)\n  ok: no A5-invariant element (type 1) in so(3)\n  ok: no A5-invariant element (type 1) in so(3')\n  ok: no A5-invariant element (type 1) in so(5)\n  ok: no A5-invariant element (type 1) in so(3+3')\n  ok: no A5-invariant element (type 1) in so(3+5)\n  ok: no A5-invariant element (type 1) in so(3'+5)\n  ok: no A5-invariant element (type 1) in so(3+3'+5)\n  ok: the compressions Pq O_f Pq span 10 dims\n  ok: chi_5 is rational\n  ok: EXACT (rational): every compression Pq O_f Pq has zero 5 part (Q161: Hom(3',3) is reached only through the 4)\n  ok: the compressions span 3 + 3' + 4 (4-part 4-dim)\n  ok: in the generated so(lo+hi): the 5- and 4-isotypic parts are 5- and 4-dim\n  ok: the 4 and 5 parts are off-diagonal (Hom(3', 3) = 4 + 5)\n  ok: the 5 first appears as [3 + 3', 4]: the bracket of a triplet with the 4 has a nonzero 5 part\n  ok: [5,5] has nonzero components in both so(3-level) (weak-typed 3) and so(3'-level) (3')\n  ok: [5,5] lies in 3 + 3' (block-diagonal)\n  ok: [3', 5] has a nonzero 4 (geometry-typed) component\n  ok: [3, 5] has a nonzero 4 component\n  ok: [3, 3'] = 0 (disjoint diagonal blocks)\n  ok: closure(3' + 5) = so(lo+hi), all 15 dims: the colour-typed 3'+5 does not close\n  ok: Lambda^2(4) = 3 + 3' = the vertex triplet space (characters, exact)\nPASS: 49 checks in 0.7 s",
+   "run_id": "47371538258",
+   "carried": false
   },
   {
    "id": "s4.gl4_colour_closure",
