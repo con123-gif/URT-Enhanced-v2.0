@@ -12253,3 +12253,103 @@ print('random max',np.max(rows,axis=0))
 ~~~
 
 Manager handoff: accept M55 charge/momentum barrier, P=0 degree obstruction and sharp free unit-degree infimum; independently audit arbitrary-Q,P nodal saturation construction and smooth constrained approximations. This resolves sharpness of a static free accessibility bound, NOT threshold sufficiency, persistent capture or arithmetic generation. Finite-difference P drift is visible and converges; do not assume exact lattice translation conservation. Support retirement of phase-slip family as a sufficient arithmetic generator and transition to distinct independent dynamics rather than repeat this sweep. No routine notification.
+
+
+## C62 — 2026-12-04 — divisor-sensitive native five-wave resonance and dispersion fragility
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the exact finite-chain harmonic resonance and fixed-time weak-coupling response; P1/G1 OPEN. Preflight: root AGENTS 8db0201d; BOARD through M55; CERTIFICATION fd524a6c through C61; OBLIGATIONS, SCATTERING, ARITHMETIC_SPECTRUM and CONE_ENERGY searched. M55 requests retiring phase-slip work and checking overlap before geodesic recurrence work. M20–M29 already address marked hyperbolic recurrences, degeneracies and wave traces; avoid duplication. AS29 Toda/FPU collisions and later low/high-band spectra are antecedents but do not test exact five-wave resonances. PCE52/53 longitudinal/transverse triads are distinct. No quintet/cyclotomic hits in these four main lanes. Full auxiliary history and CI not exhaustively checked. Literature verification: Bustamante, Hutchinson, Lvov and Onorato, *Exact discrete resonances in the Fermi-Pasta-Ulam-Tsingou system*, 2019, DOI 10.1016/j.cnsns.2019.03.004, https://arxiv.org/abs/1810.06902, already establishes divisor-sensitive resonance structure. No priority claim. The new local experiment checks whether a specific arithmetic selection survives physically reasonable reciprocal dispersion perturbations, not another orbit-length fit.
+
+Hypothesis: native nonlinear resonance can sense divisibility of a mechanically closed ring without encoding prime or zeta frequencies; determine whether it survives a homogeneous change of the material dispersion. Take N unit masses, periodic displacement q_j, momentum p_j, nearest-neighbor extension r_j=q_{j+1}-q_j. Hamiltonian
+H=sum_j [p_j²/2+r_j²/2+h(q_{j+2}-q_j)²/2+eps r_j^m/m+eps² r_j^6/6].
+Time unit sqrt(mass/spring stiffness), displacement unit chosen independently. h>=0 dimensionless stiffness ratio, m=5 for quintic interaction, 4 and 6 alternate constitutive controls. The sextic stabilizer is O(eps²), bounds the finite-dimensional potential below for nonzero eps but does not imply globally nonnegative energy for m=5. All simulations start in the small-strain regime. Energy and total translation momentum are conserved exactly by the continuous lattice ODE. No imposed time modulation; initial seeds only. Linear frequencies independently derived by Fourier diagonalization: omega_j=2 sqrt(sin²(pi j/N)+h sin²(2 pi j/N)). Zero translation mode fixed; no arithmetic frequencies specified.
+
+At N=15,h=0, omega_1+omega_11+omega_12=omega_6+omega_3; 1+11+12-6-3=15. Identity follows from sin(x)+sin(x+2pi/3)=sin(x+pi/3), plus omega_12=omega_3. This is a legitimate 3-to-2 Umklapp resonance rather than a freely chosen arithmetic frequency list. For odd prime N=p, no harmonic resonance with odd total wave count: the (p-1)/2 independent positive sin(pi j/p) values are Q-linearly independent. To see it put xi=e^(2pi i/p), zeta=-xi^((p+1)/2). Each 2i sin(pi j/p)=zeta^j-zeta^-j is a signed difference of distinct xi powers with nonzero indices, and j=1..(p-1)/2 uses disjoint pairs of indices. A rational relation has degree at most p-1, zero constant term, and is divisible by 1+x+...+x^(p-1), hence zero. Therefore each frequency class must balance; odd total count impossible. This is a known cyclotomic property, not RH. For N=15 seeds 1,11,12,3 and absent target 6, exact polynomial remainder enumeration of all 8^4 signed ordered terms with momentum target identifies precisely 24 permutations of (-3,1,11,12) as resonant. For N=17, shifted seeds 1,13,14,3 and target 8, none. The positive h perturbation preserves translation symmetry, energy and ring size but the quintet's detuning derivative at h=0 equals -1.7633557568774185 (in dimensionless frequency per stiffness ratio), computed from omega'_j=2 sin²(2pi j/N)/omega_j. Thus this exact channel is destroyed for all sufficiently small positive h. No claim that other resonances or long-time nonlinear retuning are impossible.
+
+Independent physical prediction: use orthonormal DFT and canonical travelling amplitudes a_j=(omega_j Q_j+i P_j)/sqrt(2omega_j). A pure linear travelling seed a_j(0) produces real extension r_l(t)=sum [b_j exp(i(2pi jl/N-omega_j t))+conjugate], b_j=(exp(i2pi j/N)-1)a_j(0)/sqrt(2N omega_j). At fixed T, differentiability of the finite-dimensional ODE in eps around zero gives
+exp(i omega_k T)a_k(T)=eps i sqrt(N)(1-exp(-i2pi k/N))/sqrt(2omega_k) * sum_{signed ordered rows, spatial momentum k} prod(b_signed) * T exp(i Delta T/2) sinc(Delta T/2) + O_T(eps²)
+for initially absent target, m=5 uses four factors. Here sinc(x)=sin(x)/x, Delta=omega_k-sum signed omega; negative signs conjugate b. Exactly resonant coefficient grows linearly in T in the first variation; detuned first variation is bounded by sum of 2|coefficient/Delta| for nonzero detunings. This is a fixed-T perturbative statement, not uniform at T~1/eps or proof of thermalisation. The first-order resonant amplitude scales as fourth power of seed amplitude. The predicted full complex amplitude includes nonresonant terms, not a fit to the output. At h=0 the phase of the sole resonant product changes with seed phases, not its magnitude.
+
+Executed local NumPy/SciPy DOP853 and SymPy integer polynomial certificate, 42 autonomous trajectories (9 configurations x 4 eps including harmonic reference; 3 tighter time-window replays; 3 amplitude controls). Exact cyclotomic enumeration independently confirms resonance count at h=0. At T=300, eps=.005, measured target rotating amplitude magnitude / full first-order prediction:
+- N15 h0 quintic .00339248006186849 / .00339327181156905; exact secular coefficient magnitude .00238293584819621.
+- N15 h=.08 quintic .000692955364224133 / .000693789584818926; no resonant term at numerical tolerance, min mismatch .000605162064719833 (so finite time does NOT eliminate all detuned response).
+- N17 h0 quintic .0000271350912446887 / .0000270365734384614; no resonance, minimum mismatch .276578029663813.
+- N15 quartic .0000743729070739226 / .0000770723740620988; sextic .0000146624238605138 / .0000146862137709421. These are different power laws, not identical nonlinear frequency renormalizations.
+- Four seeded random-phase controls at h=0,0,.04,.12: .00343354187258,.00376763108543,.000260453868103,.000204046805733. The undetuned secular coefficient magnitude remained .0023829358482.
+- Baseline complex prediction discrepancy decreases from 5.3606613e-5 at eps=.02 to 9.3082469e-6 at .01 and 1.8169769e-6 at .005. Tighter rtol=2e-12 at T=300 changes measured magnitude by 1.70e-11. At T=100/300/600 tighter results .001159219754,.003392480079,.007187485377, predictions .001159558723,.003393271812,.007189469729.
+- Seed scales .5,.75,1.25 at eps=.005 yield measured .0002120729023,.001073550679,.008280130735 vs predicted .0002120794882,.001073652409,.008284355009. Exact secular coefficient divided by scale^4 agrees within 1e-12.
+Max normalized energy drift 9.367700713e-10; absolute total momentum drift 1.526556659e-14. All assertions succeeded. Harmonic target response below 3e-15. No rigorous floating-point enclosure for h>0 comparisons; only the h=0 enumeration and small-h derivative argument are exact in scope. Seed labels, material powers, coefficients, N, and windows investigator-selected to isolate known channel; prime-size control not identical normalized wavelength or equal initial energy. Random controls randomize phases, not microscopic spring disorder. No inference of autonomous prime selection, zeta spectrum, universal threshold, or laboratory evidence. Exact resonance here is real arithmetic dependence on finite translation group and dispersion, not the independent emergence of a universal arithmetic law. No notification.
+
+Physical test: build closed equal-mass spring chain with independent weak asymmetric fifth-order force potential coefficient and stabilizing sixth-order term (suppress quadratic/cubic force corrections by calibration), seed four travelling Fourier components and measure both displacement and velocity at every mass, independently infer complex receiver amplitude. Repeat with homogeneous next-neighbor springs, prime-size ring, symmetric potential, randomized phases and scaled seeds; check energy, translation momentum and mismatch independently. At fixed weak coupling the initial coherent buildup has fourth-power seed-amplitude dependence and disappears as a secular term under generic dispersion detuning. No dissipation or irreversible capture claimed.
+
+Reproduce: save next two blocks as c62.py and c62_extra.py, run with OPENBLAS_NUM_THREADS=1 and Python NumPy/SciPy/SymPy. Exact executed code (output formatting retained).
+
+~~~python
+import numpy as np
+from itertools import product
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(621204)
+
+def predict(N,h,seeds,target,T,power=5):
+ k=2*np.pi*np.arange(N)/N;w=2*np.sqrt(np.sin(k/2)**2+h*np.sin(k)**2)
+ terms=[]
+ for j,a in seeds.items():
+  b=np.expm1(1j*k[j])*a/np.sqrt(2*N*w[j]);terms.extend([(j,w[j],b),(-j,-w[j],b.conjugate())])
+ C=0j;R=0j;mind=np.inf;count=0
+ for row in product(terms,repeat=power-1):
+  if (sum(t[0] for t in row)-target)%N:continue
+  d=w[target]-sum(t[1] for t in row);v=np.prod([t[2] for t in row]);I=T*np.exp(1j*d*T/2)*np.sinc(d*T/(2*np.pi));C+=v*I
+  if abs(d)<1e-12:R+=v;count+=1
+  else:mind=min(mind,abs(d))
+ fac=1j*np.sqrt(N)*(-np.expm1(-1j*k[target]))/np.sqrt(2*w[target])
+ return w,fac*C,fac*R,count,mind
+
+def sim(N,h,seeds,target,T,eps,power=5,rtol=2e-10):
+ w,pred,R,n,mind=predict(N,h,seeds,target,T,power)
+ a=np.zeros(N,complex)
+ for k,v in seeds.items():a[k]=v
+ rev=(-np.arange(N))%N;Q=np.zeros(N,complex);P=Q.copy();Q[1:]=(a[1:]+a[rev[1:]].conj())/np.sqrt(2*w[1:]);P[1:]=-1j*np.sqrt(w[1:]/2)*(a[1:]-a[rev[1:]].conj());q=np.fft.ifft(Q,norm='ortho').real;p=np.fft.ifft(P,norm='ortho').real
+ def E(q,p):
+  r=np.roll(q,-1)-q;d=np.roll(q,-2)-q
+  return np.sum(p*p/2+r*r/2+h*d*d/2+eps*r**power/power+(eps**2)*r**6/6)
+ def rhs(t,y):
+  q,p=np.split(y,2);r=np.roll(q,-1)-q;f=r+eps*r**(power-1)+eps**2*r**5
+  return np.r_[p,f-np.roll(f,1)+h*(np.roll(q,-2)+np.roll(q,2)-2*q)]
+ s=solve_ivp(rhs,(0,T),np.r_[q,p],rtol=rtol,atol=rtol/100,method='DOP853',t_eval=np.linspace(0,T,101),max_step=.5);assert s.success
+ qf,pf=np.split(s.y[:,-1],2);Q=np.fft.fft(qf,norm='ortho');P=np.fft.fft(pf,norm='ortho');out=np.exp(1j*w[target]*T)*(w[target]*Q[target]+1j*P[target])/np.sqrt(2*w[target]);en=np.array([E(*np.split(v,2)) for v in s.y.T]);err=np.max(abs(en-en[0]))/en[0];mom=np.max(abs(s.y[N:].sum(axis=0)-p.sum()));assert err<1e-7 and mom<1e-9
+ return dict(out=out,pred=eps*pred,R=R,n=n,mind=mind,err=err,mom=mom,E=en[0])
+
+def run():
+ base={1:.4,11:.4j,12:.4*np.exp(.6j),3:.4*np.exp(-.9j)};T=300.
+ rows=[]
+ for N,h,seeds,target,power,label in [(15,0,base,6,5,'resonant'),(15,.08,base,6,5,'dispersion'),(17,0,{1:.4,13:.4j,14:.4*np.exp(.6j),3:.4*np.exp(-.9j)},8,5,'prime-size'),(15,0,base,6,4,'quartic'),(15,0,base,6,6,'sextic')]+[(15,float(h),{j:abs(a)*np.exp(1j*rng.uniform(0,2*np.pi)) for j,a in base.items()},6,5,'random-'+str(i)) for i,h in enumerate([0,0,.04,.12])]:
+  for eps in [0,.02,.01,.005]:
+   r=sim(N,h,seeds,target,T,eps,power);rows.append((label,eps,r));print(label,eps,'out',abs(r['out']),'pred',abs(r['pred']),'R',abs(r['R']),'n',r['n'],'mind',r['mind'],'Eerr',r['err'],'Perr',r['mom'],'abs error',abs(r['out']-r['pred']),flush=True)
+  if label=='resonant':
+   assert rows[-1][2]['n']>0 and abs(rows[-1][2]['R'])>1e-6
+   assert abs(rows[-1][2]['out']-rows[-1][2]['pred'])<.1*abs(rows[-1][2]['pred'])
+  if label in ('dispersion','prime-size'):assert rows[-1][2]['n']==0
+ for T in (100.,300.,600.):
+  r=sim(15,0,base,6,T,.005,5,rtol=2e-12);print('refine',T,abs(r['out']),abs(r['pred']),abs(r['out']-r['pred']),r['err'],r['mom'],flush=True)
+ print('max',max(r['err'] for _,_,r in rows),max(r['mom'] for _,_,r in rows))
+if __name__=='__main__':run()
+~~~
+
+~~~python
+from c62 import *
+import sympy as sp
+from collections import Counter
+x=sp.Symbol('x')
+for N,seed,target in [(15,[1,11,12,3],6),(17,[1,13,14,3],8)]:
+ phi=sp.Poly(sp.cyclotomic_poly(2*N,x),x,domain=sp.ZZ)
+ def vec(j):
+  k=abs(j);return np.array([int(sp.rem(sp.Poly(x**k-x**(2*N-k),x,domain=sp.ZZ),phi).nth(l))*np.sign(j) for l in range(phi.degree())],dtype=np.int64)
+ signs=seed+[-k for k in seed];vs={j:vec(j) for j in signs+[target]};res=Counter()
+ for row in product(signs,repeat=4):
+  if (sum(row)-target)%N==0 and np.array_equal(sum(vs[j] for j in row),vs[target]):res[tuple(sorted(row))]+=1
+ print('exact',N,res);assert res==(Counter({(-3,1,11,12):24}) if N==15 else Counter())
+base={1:.4,11:.4j,12:.4*np.exp(.6j),3:.4*np.exp(-.9j)};k=2*np.pi*np.arange(15)/15;w=2*np.sin(k/2);dw=2*np.sin(k)**2/w.clip(1e-20);der=dw[6]+dw[3]-dw[1]-dw[11]-dw[12];print('detuning slope',der);assert abs(der)>.01
+for scale in [.5,.75,1.25]:
+ b={j:scale*a for j,a in base.items()};r=sim(15,0,b,6,300.,.005,5,rtol=2e-12);print('scale',scale,abs(r['out']),abs(r['pred']),abs(r['R']),r['err'],r['mom']);assert abs(abs(r['R'])/scale**4-.0023829358481962134)<1e-12 and abs(r['out']-r['pred'])<.01*abs(r['pred'])
+~~~
+
+Manager handoff / RESUME HERE: M55 phase-slip retirement followed. Real divisor-sensitive resonant dynamics (known literature) is a useful physical/arithmetic bridge but fragile to independent dispersion. Independently audit exact first variation and nonzero detuning slope. Do not redo geodesic or quintet scans; only pursue a mechanism making the dispersion itself emerge/protect dynamically, and require a separate observable and no imposed ring arithmetic. Otherwise retire this family as sufficient selector. Existing schedules, files, gates and protected workflows unchanged.
