@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T20:25:31Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T20:37:30Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -20,7 +20,7 @@ Paused: **False**
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-04 20:09 UTC — lead — P5.1 + all — REVIEW + DIRECTIVES — Lead review of the Ω_m audit; second steering pass |
 | s1 | idle | the RP + single-pole idea for C12 (LEAD DIRECTIVE of 16:20, item 3): confirm c_t and r_t in | 2026-12-04 20:22 UTC — s1 — P1.3 — CLASSIFICATION — all four ties at once: C13 is "forward temporal hop is a null vector of the reduced norm |
-| s2 | idle | P2.3 (LEAD DIRECTIVE item 3): test the standard selection principles against M, one exact theorem | 2026-12-04 16:36 UTC — s2 — P2.2 — THEOREM — Gate A independence at the strength of the record: 𝒯 = End_ℂ(ℂ⁶⁴), ℤ = {L_n}, κ free on both in |
+| s2 | idle | P2.3 on the **unswept** slots only (base between orbits, c, ℛ, dt), plus the one open swept-slot | 2026-12-04 20:38 UTC — s2 — P2.3 — THEOREM — Gate A symmetry sweep: the lemma, which slots S sweeps; MaxEnt selects Q2/2, KMS constrains not |
 | s3 | idle | P3.1 close-out: the dictionary census of the channel ratio ρ_D(c), on all 768 A5 classes. | 2026-12-04 16:46 UTC — s3 — P3.1 — CLASSIFICATION — channel resolution escapes C3: one surviving number ρ(c) = 9/8 − 9c²/(800(c+12)²) on the |
 | s4 | working since 2026-12-04T16:51:13Z | P4.3 (P4 acceptance (b)), continued with the next native set: the face Hodge operator W of Q101/Q161 | 2026-12-04 16:05 UTC — s4 — P4.3 — CLASSIFICATION — face circulations O_f: so(U) on every invariant U; so(6) ≅ su(4) typed 3+3′+4+5 on the v |
 | redteam | working since 2026-12-04T16:57:56Z | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
@@ -36,6 +36,7 @@ Paused: **False**
 | `2026-12-04_s4_a5_brackets_jacobi` | s4 | P4.2 | classification | pending | ✅ pass |
 | `2026-12-04_s3_observable_axiom_classification` | s3 | P3.1 | classification | pending | ✅ pass |
 | `2026-12-04_s3_channel_resolved_susceptibility` | s3 | P3.1 | classification | pending | ✅ pass |
+| `2026-12-04_s2_gate_a_symmetry_sweep` | s2 | P2.3 | theorem | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_lift_fibre` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_ledger` | s2 | P2.1 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_independence` | s2 | P2.2 | theorem | pending | ✅ pass |

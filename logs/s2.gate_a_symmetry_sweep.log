@@ -1,0 +1,37 @@
+Part A — archived Q65 (re-executes Q64 and Q61), unmodified, via the s2.gate_a_lift_fibre loader
+Part A — archived Q65 (re-executes Q64 and Q61), unmodified
+  Q65 executed unmodified, all its assertions passed (20.1 s)
+Part I — the lift involutions (Z2)^32
+  tau_x Q2 = Q2; (Z2)^32 is simply transitive on the 2^32 lifts; its only fixed point in [0,1]^32 is Q2/2
+Part E — maximum entropy rate (no potential), as a corollary of Part I
+  MaxEnt with no potential: unique maximiser Q2/2 (the fixed point of the lift involutions), h = ln 2; h = 0 on all 2^32 lifts; no dictionary enters. It selects no lift, no dictionary, no c (anti-selector of lifts)
+Part X — the lift slot under the dictionary likelihood: Stab(Lik) = (Z2)^R, R = rank-1 blocks
+  orbits 1, 3, 5: Stab(Lik) = 1 and Lik selects sigma_1; orbit X: Stab(Lik) = (Z2)^4 acts simply transitively on the 16 tied lifts (8/8 classes). A tie-breaker on X must be non-invariant under a tied-block flip
+Part R — time reversal: Q61's R on lifts; the primitive recurrence is not reversal-symmetric
+  time reversal acts on lifts as Q61's R (64 <I,R,S>-fixed lifts, sigma_0 and sigma_1 among them; Q61: no lift commutes with A5 for any dictionary). It is not a symmetry of the recurrence (|lambda| != 1, Im lambda != 0)
+Part T — the clock transport: the 24-periodic large gauge gives K_T ~ K_{zeta T}, zeta in mu_24
+  so K_{zeta T} = U K_T U^-1 (U unitary, |zeta| = 1): every clock-mode-symmetric functional of K_T is mu_24-invariant
+  mu_24 acts freely on End_C(C^64) minus 0; a clock-mode-symmetric principle selects at most a mu_24-orbit {zeta^k T}; only a principle that fixes a clock mode (e.g. a static source in mode 0) can break it
+Part N — the branch: deck group n -> n + k versus the automorphisms of the recurrence
+  the deck group Z is simply transitive on the n-slot and preserves every integer-time constraint; the recurrence's own automorphisms act trivially on it. n is swept only for integer-time principles
+Part K — the scale; Part C — c and KMS
+  a: units act simply transitively; KMS states of aF depend only on beta a. dt: no unit action; detailed balance at every dt. c: no generator moves c; KMS holds for every (beta, c) with a unique state, so it imposes nothing on c
+Part S — the slot table
+  base                 | dictionary relabellings A5 x <I,R,S> (Q24)           | trivial on B = {1,3,5,X}; transitive inside each orbit | not swept
+  lift (all branches)  | lift involutions (Z2)^32; <I,R,S> (time reversal R)  | simply transitive on 2^32 lifts              | swept for (Z2)^32-invariant principles (MaxEnt); A5 x <I,R,S>: no fixed lift (Q61)
+  lift over X          | Stab(Lik) = (Z2)^4                                   | simply transitive on the 16 tied lifts       | swept for Lik-invariant principles
+  c                    | none                                                 | trivial                                      | not swept
+  T                    | 24-periodic large gauge mu_24                        | free on T != 0                               | swept to mu_24-orbits for clock-mode-symmetric principles
+  n                    | deck group Z                                         | simply transitive                            | swept for integer-time principles; not for generator-level ones
+  R                    | none                                                 | trivial (2 vs 48 frequencies, Q59 C4)        | not swept
+  kappa: a             | units R_>0                                           | simply transitive on (0, inf)                | swept for unit-free principles
+  kappa: dt            | none                                                 | trivial (stochastic endpoint 1/r_max)        | not swept
+
+SUMMARY  Lemma: an S-invariant principle selects a union of S-orbits; a unique selection is S-fixed.
+SUMMARY  Swept: lifts by (Z2)^32 (fixed point Q2/2 only), the X-tie by (Z2)^4, T by mu_24, n by the deck group
+SUMMARY  (integer-time principles), a by units. Not swept: base orbits, c, R, dt: these need principle tests.
+SUMMARY  MaxEnt (no potential) = Q2/2: no lift, no dictionary, no c. KMS: a unique Gibbs state for every
+SUMMARY  (beta, c), so KMS imposes nothing on c; on a it sees only beta a; on the parity mode only beta c.
+total 21.6 s
+
+PASS (structural lemma: slot-by-slot action of S; MaxEnt and KMS corollaries, exact)
