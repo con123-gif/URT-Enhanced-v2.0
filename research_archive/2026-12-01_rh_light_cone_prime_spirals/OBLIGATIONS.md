@@ -3945,3 +3945,55 @@ for r in records:print(r)
 ~~~
 
 Physical discriminator: build equal-mass scalar oscillator arrays with the same calibrated spring elements, rearrange articulation geometry only, measure all relative resonances and velocity response to a zero-total-impulse excitation. Check product equality with all modes (including locally dark modes via multiple ports) and inequality of fourth frequency moment, independently measure initial receiver curvature. The zero-mode must be separated and damping/extra vector modes controlled. A quantum heat-capacity comparison requires independently calibrated quantum oscillators and thermal preparation; macroscopic classical spring networks do not directly realize that test. No laboratory measurements or independent CI replay. No new fundamental physical law, no emergent prime or zeta spectrum. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model identities; manager independent I53 audit requested. RESUME HERE: retire bare topology count/determinant as sufficient spectral selector in this model; seek dynamic selection of local connections with a microscopic physical cost, only if distinct from AS binding and manager's phase-slip lane. P1/G1 OPEN. Previous records, protected workflows, gates and schedules unchanged.
+
+
+## P-I54 — 2026-12-04 — identical harmonic spectra, distinct local anharmonic free energies
+
+Preflight: root AGENTS 8db0201d, state d5399d3e, log 84ce8d89, protocol ca67d897, continuity 61459cfd; separate Cathedral CI e8d045d3 PASS run 47233781108 at 00:37:58 UTC (not a certificate of this lane). BOARD f64aab6b M54, MANUSCRIPT fc51a1af and OBLIGATIONS c6ef035f through I53, CERTIFICATION 67b31083 C60, AUDIT_PA54 5085e7a9 read. Searched board/manuscript/ledger for isospectral/cospectral and quartic resistance: M12/M13 already used a nonlocal spectral reassignment control in spin dynamics, not equal-material local spring networks. Recovered Nov30 17:50–18:02 and Dec1 06:14–07:00, 13:12–15:51 and 18:23–18:26 excerpts, plus P-M44/P-M49 and PG30–32 summaries. Prior explicitly prime-loaded scattering was not independent arithmetic emergence. I53 showed equal harmonic determinant but different spectra. This step matches the ENTIRE linear spectrum, degree multiset, number of components, masses, harmonic and nonlinear local constitutive constants. No novelty priority claim, full auxiliary archive and historical transcripts not recovered. Graph resistance standard background (not source of this specific counterexample): https://www.nature.com/articles/s41467-026-75760-9.
+
+Model and physical observable: N=7 equal scalar masses m with displacement x, zero center-of-mass coordinate and total momentum. On each undirected edge e=(i,j) a calibrated passive spring stores k0 (xi-xj)^2/2 + g (xi-xj)^4/4, k0>0, g>=0. Hamiltonian kinetic sum p_i²/(2m) plus these potentials conserves energy and total momentum in isolation; translation mode removed identically from both preparations. Equilibrium is a separately prepared classical Gibbs state at thermodynamic temperature T (not logarithmic time); no claim of autonomous thermalization. Dimensionless y=x sqrt(k0/(k_B T)), alpha=g k_B T/k0². The ratio of the anharmonic to harmonic partition functions Z(alpha)/Z(0)=E_0 exp(-alpha V), V=sum_e (y_i-y_j)^4/4, with Gaussian mean-zero harmonic law and covariance L^+ on nodes; momentum factor cancels. The edge covariance C=D^T L^+ D is an orthogonal projection, rank 6. Here D is oriented incidence and L=DD^T. R_e=C_ee is independently measurable from a static unit edge-force dipole compliance (physical compliance R_e/k0). Wick's theorem gives E_0 V=(3/4) sum R_e². Equal full spectrum fixes trace L^+, harmonic partition function and harmonic heat capacity, but need not fix the distribution of edge compliances. The equilibrium physical free energy difference F(alpha)-F(0)=-k_B T log E_0 exp(-alpha V); its derivative in alpha at zero equals k_B T E_0 V. Alternatively a sudden physical quench of g from zero measures the exact mean injected energy g(k_B T/k0)^2 E_0 V. The ensuing dynamics is autonomous and conservative, but the quench itself supplies measured work; no energy creation is inferred.
+
+Explicit witness (investigator-selected by search of connected NetworkX graph atlas graphs with same rounded Laplacian spectrum and degree multiset, then certified exactly; not spontaneous geometry):
+A edges [(0,1),(0,5),(0,6),(1,6),(2,3),(2,4),(2,6),(3,4),(4,6),(5,6)].
+B edges [(0,3),(0,4),(1,2),(1,3),(1,4),(1,5),(1,6),(2,5),(2,6),(5,6)].
+Both degree multiset (2,2,2,3,3,3,5); exact charpoly lambda(lambda-4)^2(lambda-2)(lambda^3-10lambda²+26lambda-14). Both have tau=64 spanning trees (product of positive eigenvalues /7); harmonic frequencies sqrt(k0 lambda/m) exactly match, all masses and springs identical. R_A multiset 1/2 twice and 5/8 eight times, R_B 1/2 six times and 3/4 four times. Sum R=6 both, sum squares 29/8 and 15/4. Thus mu_A=87/32, mu_B=45/16, difference 3/32; same linear spectrum does not determine even global mean nonlinear quench work. At any positive calibrated g the work difference is exactly (3/32) g(k_B T/k0)^2 in the ideal harmonic initial ensemble. No dimensionless adjustment of the time coordinate can remove this energy observable.
+
+Finite nonzero alpha thermodynamic discriminator, rigorous not extrapolated numerics: for joint centered Gaussian edge variables with variances a,b and covariance c, E[X^4 Y^4]=9 a² b²+72 ab c²+24 c^4 (Wick pairing). Therefore nu=E V² is exactly 20097/1024 (A), 5517/256 (B), by rational matrix calculation. For x>=0, 1-x<=exp(-x)<=1-x+x²/2. Hence Z_A(alpha)/Z_A(0)-Z_B(alpha)/Z_B(0)>=alpha*(3/32)-alpha²*(5517/512)>0 for 0<alpha<16/1839 (~.00870038), with equality of harmonic Z. In particular at alpha=.001 the strict gap lower bound is 8.2974609375e-5; exact inequality not dependent on quadrature. B has greater physical free energy, at least k_B T times the stated positive normalized partition gap since ratios are <=1 and log has derivative >=1 there. No assertion of sign at larger alpha. This falsifies the sufficiency of harmonic spectral data alone for nonlinear material response, not the broader RH-as-physics hypothesis. Standard Gaussian perturbation physics, not a new universal law.
+
+Executed local Python NumPy/SymPy certificate: exact two rational Laplacian charpolys, projections, diagonal resistances, grounded covariance cross-check and fourth/eighth moments; 60 tensor Gauss-Hermite partition evaluations at three orders 5,7,9 (15,625/117,649/531,441 nodes per graph/order) with harmonic, positive alpha, golden-scaled, power-scaled and three seeded random alpha controls. These vary common nonlinear coefficient, not arithmetic spectrum. All assertions passed. At alpha=.001 gaps 9.27969824e-5, 9.27971189e-5, 9.27971174e-5; at .1 gaps .00456071821, .00444794187, .00446367325, visibly not converged to the small-alpha precision; no rigorous numerical claim there. Moment quadrature agreed within stated 1e-11 and 1e-10 absolute checks. The rigorous small-alpha bound uses exact rational moments only. No time-domain integration performed; the quench work is a concrete measurable prediction for the specified preparation, not a laboratory observation. No independent CI replay. Exact executed certificate:
+
+~~~python
+import numpy as np, sympy as s
+from numpy.polynomial.hermite import hermgauss
+from itertools import product
+A=[(0,1),(0,5),(0,6),(1,6),(2,3),(2,4),(2,6),(3,4),(4,6),(5,6)]
+B=[(0,3),(0,4),(1,2),(1,3),(1,4),(1,5),(1,6),(2,5),(2,6),(5,6)]
+mu=[]; nu=[]; matrices=[]; polys=[]
+for edges in [A,B]:
+ D=s.zeros(7,10)
+ for j,(a,b) in enumerate(edges):D[a,j]=1;D[b,j]=-1
+ L=D*D.T; J=s.ones(7)/7; C=D.T*((L+J).inv()-J)*D
+ assert C*C==C and s.trace(C)==6
+ r=[C[i,i] for i in range(10)]; m=3*sum(x*x for x in r)/4
+ v=sum(9*r[i]**2*r[j]**2+72*r[i]*r[j]*C[i,j]**2+24*C[i,j]**4 for i in range(10) for j in range(10))/16
+ mu.append(m);nu.append(v);polys.append(L.charpoly().as_expr());print('poly',s.factor(polys[-1]),'r',sorted(r),'mu',m,'nu',v)
+ G=D[:6,:];assert G.T*(G*G.T).inv()*G==C
+ ev,U=np.linalg.eigh(np.array(C,dtype=float));F=U[:,-6:]*np.sqrt(ev[-6:]); matrices.append(F)
+assert polys[0]==polys[1];assert mu[1]-mu[0]==s.Rational(3,32)
+limit=2*(mu[1]-mu[0])/nu[1]; print('certified alpha limit',limit,float(limit))
+rng=np.random.default_rng(541204);phi=(1+np.sqrt(5))/2
+alphas=np.array([0,1e-4,1e-3,.01,.1,.001/phi,.001/np.sqrt(2),*rng.uniform(.0002,.001,3)])
+prev=None
+for n in [5,7,9]:
+ x,w=hermgauss(n); ix=np.array(list(product(range(n),repeat=6))); X=np.sqrt(2)*x[ix]; W=np.prod(w[ix],axis=1)/np.pi**3
+ vals=[]
+ for j,F in enumerate(matrices):
+  V=np.sum((X@F.T)**4,axis=1)/4
+  assert abs(W@V-float(mu[j]))<1e-11 and abs(W@(V*V)-float(nu[j]))<1e-10
+  vals.append(np.array([W@np.exp(-a*V) for a in alphas]))
+ gap=vals[0]-vals[1]; bound=alphas*float(mu[1]-mu[0])-.5*alphas**2*float(nu[1]);assert np.all(gap>=bound-1e-12)
+ print('order',n,'nodes',len(W),'gap',gap,'delta',None if prev is None else max(abs(gap-prev)));prev=gap
+print('alpha=.001 rigorous gap',float(s.Rational(1,1000)*(mu[1]-mu[0])-s.Rational(1,2000000)*nu[1]))
+~~~
+
+Physical test: construct two calibrated scalar spring networks in guide rails with equal masses, matched k0 and g, zero-mode constraint, and independently measure full weak-amplitude harmonic spectrum. Prepare both at common T in the harmonic regime (or harmonic reference with g switchable), measure static edge compliance and quench work or reversible free energy by thermodynamic integration. Compare ratio of work slopes B/A=30/29 (independent of temperature or dimensional scaling). Unmodeled constraints, geometric extra couplings, quantum fluctuations, unmatched nonlinearities or non-Gibbs preparations require separate calibration. This is not a prediction that a graph selects its own topology. P1/G1 OPEN. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped exact witness, independent manager audit requested. No new fundamental discovery. Retire spectral-only selection for this model; next investigate genuinely autonomous local interactions with geometry readout rather than more prescribed graph comparisons. Preserve all prior evidence, old physical gates, protected workflows and schedules.
