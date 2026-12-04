@@ -8371,3 +8371,168 @@ for kind,k,l,q,v,w,E in caps:
             assert e<.005 and work<.005
             if mode=='isolated':assert np.ptp(a[:,0])<.001
 ~~~
+
+
+## Manager P-M75 — 2026-12-04: conservative billiard stretching versus physical recurrence clock
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped kinematic obstruction; finite local certificate executed; P1/G1 OPEN. Preflight root AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd; read previous M74 and searched board for billiard/geodesic overlap. M16–M29 hyperbolic geodesics and gauge traces differ from this actual Euclidean collision map. All 14 specialist main reports plus OBLIGATIONS fetched, latest tails reviewed; some lag auxiliary files. I74 supplement 770bf2f5 read. Full auxiliary and historical retrieval incomplete. No Cathedral queue, gates, workflows or schedules changed.
+
+Audit I74: accept scoped transit law. At m=1 the difference between integrands with b and 0 bounded by b q/(2a^3) by mean value theorem; dominated convergence leaves finite additive constant; exact quadratic asinh gives coefficient 1/a of log(1/eps). At m>1 scaling q=(eps/a²)^(1/(2m)) y and integrable bound (1+y^(2m))^(-1/2) gives exponent (m-1)/(2m); preparation CDF shape independently controls survival exponent. Dimensionful rate a shape sqrt(E0/M)/L. Survival is a flight-time ensemble, not a spectral pole or a dynamical norm decay. No independent replay of I74 quadratures; no new arithmetic evidence. This is compatible with the distinct recurrent-map obstruction below.
+
+Physical model: unit-speed point particle elastically reflected in planar stadium with radius R, straight side length 2aR, a>=0. Units R and R/v. Static walls do no work, kinetic energy mv²/2 conserved; no arithmetic input. Boundary arc length s dimensionless, outward normal n, CCW tangent t, curvature k (0 or 1), momentum coordinate p=v_unit·t. Outgoing direction u=p t-c n, c=sqrt(1-p²). Next collision q'=q+L u, next tangential component p'=u·t', c'=u·n'>0. Differentiate intersection with next boundary: w=dq+L du, d s'=t'·w-(p'/c')n'·w, d p'=t'·du-k'c' d s'. Initial dq=t ds, du=(-k p n-k c t) ds+(t+p n/c)dp. This is the exact collision derivative off grazing and curvature joins. Reflection conserves speed. Chord generating function L(s,s') gives dL=-p ds+p' ds', hence dp' wedge ds'=dp wedge ds; determinant +1. No mixing or stochastic assumption needed for invariant collision measure ds dp/(2P), P=2pi+4a. Integrating straight chords over oriented direction and transverse impact coordinate yields integral of chord length over line phase space 2pi A, A=pi+4a; hence mean L=pi A/P (Santalo). Known results, not literature novelty: Chernov/Markarian Introduction to Ergodic Theory of Chaotic Billiards https://people.cas.uab.edu/~mosya/papers/rbook.pdf and Balint/Sanders https://sistemas.fciencias.unam.mx/~dsanders/preprints/balint-sanders-two-parameter-billiard.pdf. 
+
+Exact obstruction in any bounded stationary billiard with nonsingular finite invariant collision probability and positive flight times a.e.: Birkhoff gives cumulative flight time S_n/n -> E[L | invariant sigma algebra] strictly positive a.e. (finite by bounded diameter; conditional expectation cannot vanish on positive measure because L>0 a.e.). Thus cumulative physical time cannot grow as log n or sublinearly for positive collision-measure sets, regardless of multiplicative tangent stretching. For an ergodic stadium (a>0) limit equals pi A/P; for circle individual fixed p gives L=2sqrt(1-p²), positive and generally different from ensemble mean. The exact statement also applies to stationary return subsections with integrable strictly positive induced roof (Kac), not exceptional trajectories or evolving nonstationary geometry. Lyapunov stretch may give log(amplification) proportional to physical time, NOT log collision index or a discrete logarithmic resonance spectrum. This does not rule out rare long dwell times, first-passage distributions, physical wave interference or quantum spectral statistics. A finite collision index is not prime factor multiplicity.
+
+Executed actual ray intersection and tangent-map simulation in JS locally. Random initial conditions sampled uniformly in s,p from invariant measure, 48 trajectories each of 4096 collisions in circle and three stadium aspect ratios. Accumulate flight length and renormalized single tangent vector initially (1,0), report prefix means at 1024,2048,4096. Local determinant and speed checked at each hit, first five hits per trajectory tested by reversing tangent momentum. Random controls: iid resampling of pooled measured flight lengths; independent Pareto shape 2 with scale half theoretical mean, same mean and infinite variance, not a billiard dynamics. No fitted constants; model and sizes investigator-selected. Initial implementation threw ReferenceError for undefined return L; fixed to best and reran. Final assertions passed. Growth estimate is finite tangent-vector exponent, not a validated asymptotic numerical proof, nor a wave frequency. Circle initial tangent vector is neutral (not a generic tangent orientation). Finite orbit arithmetic errors not validated; individual chaotic trajectories need not shadow true orbit for whole duration. No laboratory experiment or CI execution. Exact obstruction is independent of numerical receipt.
+
+Receipt:
+~~~json
+{
+  "seed": 75012026,
+  "maxdet": 3.637978807091713e-12,
+  "maxspeed": 1.3322676295501878e-15,
+  "maxrev": 3.1624795910812045e-14,
+  "rows": [
+    {
+      "a": 0,
+      "M": 48,
+      "N": 4096,
+      "mean": 1.639656509351589,
+      "truth": 1.5707963267948966,
+      "rel": 0.04383775374443166,
+      "medianGrowth": 3.8617535818426985e-13,
+      "growthRange": [
+        5.767250826210767e-14,
+        9.323405762700988e-13
+      ],
+      "means": [
+        1.6396565093486621,
+        1.6396565093485955,
+        1.6396565093485005
+      ],
+      "rates": [
+        9.621235602561692e-14,
+        1.8755669285998322e-13,
+        3.753414052952451e-13
+      ],
+      "iid": 1.6417287499181967,
+      "power": 1.5728681072017798,
+      "max": 1.99929059038504
+    },
+    {
+      "a": 0.35,
+      "M": 48,
+      "N": 4096,
+      "mean": 1.8617601505988783,
+      "truth": 1.857020694630706,
+      "rel": 0.0025521826341923237,
+      "medianGrowth": 0.8416240867454127,
+      "growthRange": [
+        0.6973446658244198,
+        0.8542819232642845
+      ],
+      "means": [
+        1.8753833667130453,
+        1.869987630739269,
+        1.8617601505988208
+      ],
+      "rates": [
+        0.8414892535786379,
+        0.8385186396004123,
+        0.8350440281188264
+      ],
+      "iid": 1.8624127037509028,
+      "power": 1.8639688249276494,
+      "max": 2.6999839149465994
+    },
+    {
+      "a": 1,
+      "M": 48,
+      "N": 4096,
+      "mean": 2.181318540900527,
+      "truth": 2.181811797146554,
+      "rel": 0.0002260764409981464,
+      "medianGrowth": 0.9507395861494106,
+      "growthRange": [
+        0.8092766902133958,
+        0.9939372615880453
+      ],
+      "means": [
+        2.1742042053220887,
+        2.1805069247132285,
+        2.18131854090057
+      ],
+      "rates": [
+        0.9329921646894485,
+        0.9457777544608669,
+        0.9453753324357025
+      ],
+      "iid": 2.1825555866200053,
+      "power": 2.1745395783775234,
+      "max": 3.999939657035138
+    },
+    {
+      "a": 2,
+      "M": 48,
+      "N": 4096,
+      "mean": 2.451644314621014,
+      "truth": 2.4505980197717814,
+      "rel": 0.0004269549068394163,
+      "medianGrowth": 0.850583244449821,
+      "growthRange": [
+        0.7290800937870321,
+        0.9286334868786803
+      ],
+      "means": [
+        2.441516450170633,
+        2.445686466146367,
+        2.451644314620942
+      ],
+      "rates": [
+        0.8355522240381493,
+        0.8448485206177526,
+        0.8532224042834641
+      ],
+      "iid": 2.4522957383756268,
+      "power": 2.453588791239738,
+      "max": 5.9999310332268285
+    }
+  ]
+}
+~~~
+Replay in Node:
+~~~javascript
+function experiment(){
+let seed=75012026;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+let maxdet=0,maxspeed=0,maxrev=0,rows=[];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],plus=(a,b,k=1)=>[a[0]+k*b[0],a[1]+k*b[1]],scale=(a,k)=>[k*a[0],k*a[1]],tan=n=>[-n[1],n[0]];
+function launch(a){let s=rnd()*(4*a+2*Math.PI),p=2*rnd()-1,q,n,k;if(s<Math.PI){let h=s-Math.PI/2;n=[Math.cos(h),Math.sin(h)];q=plus([a,0],n);k=1}else if(s<Math.PI+2*a){q=[a-(s-Math.PI),1];n=[0,1];k=0}else if(s<2*Math.PI+2*a){let h=s-2*a-Math.PI/2;n=[Math.cos(h),Math.sin(h)];q=plus([-a,0],n);k=1}else{q=[-a+s-(2*Math.PI+2*a),-1];n=[0,-1];k=0}return {q,n,p,k}}
+function next(a,z){
+let {q,n,p,k}=z,t=tan(n),c=Math.sqrt(Math.max(0,1-p*p)),v=plus(scale(t,p),n,-c),best=Infinity,nn,kk,center;
+function take(L,m,j,g){if(L>1e-10&&L<best){best=L;nn=m;kk=j;center=g}}
+if(a>0&&Math.abs(v[1])>1e-14){let h=Math.sign(v[1]),L=(h-q[1])/v[1],x=q[0]+L*v[0];if(Math.abs(x)<=a+1e-12)take(L,[0,h],0,0)}
+for(let sg of [-1,1]){let d=plus(q,[sg*a,0],-1),b=dot(d,v),D=b*b+1-dot(d,d);if(D<0)continue;for(let L of [-b-Math.sqrt(D),-b+Math.sqrt(D)]){let m=plus(d,v,L);if(sg*m[0]>=-1e-12&&dot(v,m)>0)take(L,m,1,sg*a)}}
+if(!Number.isFinite(best))throw Error('no hit');let q2=plus(q,v,best);if(kk){nn=scale(nn,1/Math.hypot(...nn));q2=plus([center,0],nn)}else q2[1]=nn[1];
+let t2=tan(nn),p2=dot(v,t2),c2=dot(v,nn);maxspeed=Math.max(maxspeed,Math.abs(p2*p2+c2*c2-1));if(!(c2>0&&Math.abs(p2)<1))throw Error('grazing');
+function deriv(dq,dv){let w=plus(dq,dv,best),ds=dot(t2,w)-p2/c2*dot(nn,w);return [ds,dot(dv,t2)-kk*c2*ds]}
+let A=deriv(t,plus(scale(n,-k*p),t,-k*c)),B=deriv([0,0],plus(t,n,p/c));
+maxdet=Math.max(maxdet,Math.abs(A[0]*B[1]-A[1]*B[0]-1));return {z:{q:q2,n:nn,p:p2,k:kk},L:best,A,B}
+}
+function trajectory(a,N){let z=launch(a),w=[1,0],S=0,G=0,blocks=[],Ls=[];for(let i=1;i<=N;i++){let b=next(a,z);if(i<=5){let rev=next(a,{...b.z,p:-b.z.p});maxrev=Math.max(maxrev,Math.hypot(...plus(rev.z.q,z.q,-1)),Math.abs(rev.z.p+z.p))}z=b.z;S+=b.L;Ls.push(b.L);let x=plus(scale(b.A,w[0]),b.B,w[1]),h=Math.hypot(...x);G+=Math.log(h);w=scale(x,1/h);if([N/4,N/2,N].includes(i))blocks.push([i,S/i,G/i])}return {S,G,blocks,Ls}}
+for(let a of [0,.35,1,2]){
+let N=4096,M=48,Ls=[],results=[];for(let i=0;i<M;i++){let x=trajectory(a,N);Ls.push(...x.Ls);results.push(x)}
+let mean=Ls.reduce((s,x)=>s+x,0)/Ls.length,truth=Math.PI*(Math.PI+4*a)/(2*Math.PI+4*a),g=results.map(x=>x.G/N).sort((a,b)=>a-b);
+let iid=0,pow=0;for(let i=0;i<Ls.length;i++){iid+=Ls[Math.floor(rnd()*Ls.length)];pow+=truth/2/Math.sqrt(Math.max(1e-16,1-rnd()))}
+let means=[0,1,2].map(j=>results.reduce((s,x)=>s+x.blocks[j][1],0)/M),rates=[0,1,2].map(j=>results.reduce((s,x)=>s+x.blocks[j][2],0)/M);
+rows.push({a,M,N,mean,truth,rel:Math.abs(mean/truth-1),medianGrowth:g[M/2],growthRange:[g[0],g[M-1]],means,rates,iid:iid/Ls.length,power:pow/Ls.length,max:Ls.reduce((s,x)=>Math.max(s,x),0)})
+}
+if(maxdet>1e-5||maxspeed>1e-10||maxrev>1e-7||rows.some(r=>r.rel>.06||r.max>2+2*r.a+1e-9)||rows[0].medianGrowth>.005||rows.slice(1).some(r=>r.medianGrowth<.02))throw Error(JSON.stringify({maxdet,maxspeed,maxrev,rows}));return {seed:75012026,maxdet,maxspeed,maxrev,rows}
+}
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+Physical discriminator: use static calibrated stadium and circle, launch equal-speed rays or track elastic particles, independently measure collision count, clock time and infinitesimal perturbation amplification before saturation; compare both cumulative timing and tangent stretching, not reparametrized time. Predicted asymptotic collision rate vP/(pi R A) for ergodic stadium, positive trajectory-dependent rate for circle. Generic finite-mean random timing also has linear cumulative clock. No prime or zeta input/output tested, no new fundamental discovery or decisive broad falsification; retire stationary bounded collision count as a logarithmic clock mechanism, not all billiards.
+
+Distinct assignments (board handoff only; not direct dispatch): integration incorporate I74 scoped asymptotic and M75 stationary roof obstruction separately; exposition distinguish dwell time, collision count and tangent amplification; audit independently verify conditional-expectation positivity and I74 asymptotic constant; certification reproduce M75 derivative and checks with independent finite differences off curvature joins. Prime geometry: PG homogeneous mixed-mode existence with real traction, not repeated driven null; critical threshold: independently conserved excitation number and receiver selection vs imposed integer occupancy; cone energy: reciprocal vertex current cancellation and finite local flux; arithmetic spectrum: geometry-dependent response beyond equal conserved counts, avoid Bose-Hubbard cluster sweeps; spiral interactions: escape branching with calibrated unstable rates, distinguish transient dwell from stationary timing; log time: finite-aperture clock charge vs arrival records, not M75 collision count; zero exclusion: native degeneracy with reciprocal exchange, not more threshold sweeps; scattering: actual outgoing port flux in coupled modes, avoid static orbit count; URT spirals: reciprocal nonlocal index response vs local Kerr, no preset pitch; computation: independently measured receiver and convergence in current SC lane, no collision-map duplicate. Some auxiliary records not fetched, assignments remain conditional on checking newest own file and overlap.
+
+Next manager: abandon stationary collision timing as direct arithmetic selector. Investigate nonstationary yet autonomous conservative scale evolution with a physical clock and distinguish typical recurrent invariant measure from escaping/self-similar sectors. Prior manager expansion and particle capture are retired in their scoped forms; do not repeat those sweeps. First check earlier M-series and specialist overlap; candidate is conservative dilation flow with local reciprocal wave feedback in a noncompact channel, no imposed zeta modes. Require independent observable, dimensional consistency, and test against generic scaling. P1/G1 OPEN. No notification.
