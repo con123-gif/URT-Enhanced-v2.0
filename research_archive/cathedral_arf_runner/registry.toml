@@ -3433,6 +3433,17 @@ gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q181_second_order_cube/Q181_SECOND_ORDER_CUBE.py"
 timeout = 600
 
+# Q182 (Claude, 2026-12-04): Q181 radius-1/2 cube inside the Q172/Q173 whole-simplex beta-slab test; KL law on
+# [-1/2, -127/256] (whole simplex) + negative control (slab containing the Q168 D rise point -227/250 must fail).
+# Non-gating: about 10 sandbox min (it executes Q173, Q172 and Q181 unmodified first). Cover jobs q182-cover-*.
+[[check]]
+id = "research.q182_cube_slabs"
+stage = "research_i"
+claim = "native"
+gating = false
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py"
+timeout = 1800
+
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
 id = "research.rh_full_source_scan_selftest"
@@ -5138,6 +5149,38 @@ claim = "native"
 id = "q181-rest-d"
 question = "Q181 (supersedes the unrun q180-rest-d): declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 second-order cube (KL law on 0 < max|w/pi_beta - 1| <= 1/2 for every beta in [-1, 0], re-certified on the slab first), Q180's complement branch-and-bound runs unmodified except for the tilted cube factor 3/2 (was 103/100). Does it certify Dt(Tw) < Dt(w) for every real beta in [-9/10, -9/10 + 1/256] and every start w != pi_beta whose tilt preimage has 9/16 <= s_4 <= 1? Exit 0 = THEOREM on that block; with q180-rest-a and Q179 [2] the four blocks give the P/8 KL law on the whole simplex for every beta in the slab. Timeout = not certified (progress printed)."
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q181_second_order_cube/Q181_SECOND_ORDER_CUBE.py --rest -9/10 1/256 9/16 1"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q182-cover-a"
+question = "Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173 whole-simplex beta-slab test (chi2 rate 39/40), does the adaptive slab cover of [-1/2, -7/16] (start width 1/256, halving on failure down to 1/8192, 2.5M boxes per slab) certify Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-1/2, -7/16] and every invariant start? Exit 0 = THEOREM on [-1/2, -7/16]; the four jobs q182-cover-a..d together with q173-kl-neg-0 give the law for every beta in [-1/2, 8]. Timeout = the printed certified slabs stand."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py --kl -1/2 -7/16 1/256"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q182-cover-b"
+question = "Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173 whole-simplex beta-slab test (chi2 rate 39/40), does the adaptive slab cover of [-7/16, -3/8] (start width 1/256, halving on failure down to 1/8192, 2.5M boxes per slab) certify Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-7/16, -3/8] and every invariant start? Exit 0 = THEOREM on [-7/16, -3/8]; the four jobs q182-cover-a..d together with q173-kl-neg-0 give the law for every beta in [-1/2, 8]. Timeout = the printed certified slabs stand."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py --kl -7/16 -3/8 1/256"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q182-cover-c"
+question = "Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173 whole-simplex beta-slab test (chi2 rate 39/40), does the adaptive slab cover of [-3/8, -5/16] (start width 1/256, halving on failure down to 1/8192, 2.5M boxes per slab) certify Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-3/8, -5/16] and every invariant start? Exit 0 = THEOREM on [-3/8, -5/16]; the four jobs q182-cover-a..d together with q173-kl-neg-0 give the law for every beta in [-1/2, 8]. Timeout = the printed certified slabs stand."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py --kl -3/8 -5/16 1/256"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q182-cover-d"
+question = "Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173 whole-simplex beta-slab test (chi2 rate 39/40), does the adaptive slab cover of [-5/16, -1/4] (start width 1/256, halving on failure down to 1/8192, 2.5M boxes per slab) certify Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-5/16, -1/4] and every invariant start? Exit 0 = THEOREM on [-5/16, -1/4]; the four jobs q182-cover-a..d together with q173-kl-neg-0 give the law for every beta in [-1/2, 8]. Timeout = the printed certified slabs stand."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py --kl -5/16 -1/4 1/256"
 timeout_minutes = 320
 requested_by = "Claude"
 claim = "native"
