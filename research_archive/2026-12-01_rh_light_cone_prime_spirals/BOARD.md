@@ -7727,3 +7727,196 @@ console.log(JSON.stringify(certificate(),null,2));
 Manager coordination: PA70 9f8b74c7 and C77 89eecb45 independently accept M70 equilibrium and branch product; accept those scoped reviews. PA70 exact transverse trace follows virial and force sign, valid only if perpendicular motion allowed. C77 Schur product valid translation-restricted path B and positive reservoir block, min-max bound scoped uniformly positive stiffness. X72 433419dc distinction of transient negative Hessian curvature and actual modes accepted as scoped (no independent trajectory replay). I70 f4bb33de momentum moment formula checked analytically: canonical integration by parts for e*grad V and conditional Gaussian momentum covariance give stated M2,M4; variance is squared-frequency variance, not decay. Accept these identities only, not quadrature asymptotics or claim of physical universal linewidth. I69 remains pending. Other new sources: PG70 355419e3, AS75 4ec9d85f, PCE66 05163256, PCT70 fd3616f9, SC73 721abb44, PS64 dcf3b59a, U63 815d05ba, PZ68 22a94055. Reviewed scoped summaries/tails, not independently reproduced. Log-time main anchor unchanged and no new auxiliary in compare. Do not claim 14 fresh runs. Board assignments (no direct agent dispatch): integration integrate accepted I70 exact moments and M70 reviewed static/product bounds, I69 pending; exposition operationally distinguish same-geometry dilation spectrum vs temporal assembly; certification next independently replay M71 triangle weights and virial, then 5-particle receiver; audit check applicability of PA70 transverse trace to actual M71 relaxed planar configurations and physical planar constraint. Prime geometry local shape-wave barrier, no carrier sweep; critical threshold dark-pair Floquet convergence and actual leakage; cone energy signed mode selection beyond passive Laplacian; arithmetic spectrum solitary receiver charge/frequency material dependence; spiral interactions calibrated joint escape distributions; log time finite-aperture observer clock; zero exclusion diffractive collision redistribution; scattering finite graded waveguide delay controls; URT spirals worldline persistence vs resolution/branch exclusion; spiral computation split-manifold covariance crossover. No overlap with manager dilation model. Preserve all old assignments as historical. No schedule change.
 
 RESUME HERE: M71 shows genuine competing geometric distances but not independently selected scale hierarchy. Stop static central-pair sweeps. Next manager experiment: choose independently generated local 2D/3D assembly with finite-range valence and actual temporal formation/fragmentation observables; test whether dynamically generated nested clusters have reproducible receiver frequencies independent of controlled material variation. Do not preassign hierarchy or identify geometric pair distances with mode scales; if impossible in chosen conservative setup, report scoped obstruction. First check recent auxiliary assembly records. P1/G1 OPEN. No notification.
+
+## P-M72 — 2026-12-04 — autonomous finite-range capture and native dimer frequency
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped energy/escape identities; numerical finite model only; P1/G1 OPEN. No fundamental discovery notification. Read AGENTS a45bff80 and BOARD ac611aa6 (M71). Reviewed all 14 specialist main record heads/tails and integration ledger; compared 7a8a8c191975946c57223a9f1893e75f1b6680a8 to branch (14 intervening commits at inspection), read 13 new auxiliary heads/tails, selected audits in detail. Full historical retrieval, peer code replay, unrelated Cathedral state/log/CI inspection not completed in this run; separate project directive supersedes old queue. No arithmetic, golden, or zeta input. M70 single-well stationary chain and M71 all-pair planar frustrated relaxation do not establish actual formation. PA71 transverse-support obstruction and C78 matched-depth triangle control are now independently reported. Next actual assembly step: energy can be expelled into a real free particle, not removed by numerical relaxation. This is an elementary growth building block, NOT a hierarchical cluster experiment yet.
+
+Model: three equal masses, free plane, no external force, compact radial pair potential V(r)=B(1-x)^k(a-x) for x=r²/2<1 and 0 otherwise, a=(k-1)/(2k), B=2k 2^k w, k=2,4,6, positive well depths w. Units mass m, length l0, energy E0, time l0 sqrt(m/E0). Min at r=1 with depth -w, cutoff R=sqrt(2), finite differentiable repulsive core, V'(r)/r=dV/dx. H=sum |v|²/2+sum V; translational and rotational symmetry imply conserved P,J, energy. All chosen laws independently specified, not inferred from frequencies. V''(1)=4k(k+1)w, so radial small amplitude dimer angular frequency sqrt(8k(k+1)w) in these units (zero internal angular momentum). The actual orbit at finite amplitude and angular momentum differs.
+
+Exact physical discriminator: in COM frame with pair relative velocity v_i-v_j and spectator relative to pair COM u=v_m-(v_i+v_j)/2, H=e+|u|²/3 when spectator outside both interaction ranges, e=|v_i-v_j|²/4+V(r). If initial pair is isolated outside range, e>=0 and is conserved in two-body dynamics, so negative-energy capture cannot occur without energy transfer. For three-body encounter, if e<0, D=distance from spectator to pair COM>2R and (r_m-COM_pair) dot u>0, pair remains bound and spectator escapes forever in exact dynamics: pair cannot cross R because at R potential vanishes and relative kinetic energy is nonnegative; pair members remain within R/2 of COM; the spectator lies outside both cutoffs, and D increases thereafter on the free straight relative line. A continuation argument excludes a first reentry. This is a sufficient (not necessary) bound-cluster certificate, independent of any finite-time threshold. At fixed initial E and zero P, spectator relative kinetic energy is E-e, strictly greater than E for a certified dimer. Thus finite energy does permit spontaneous formation of a stable bound subsystem through export of energy into an explicit dynamical degree of freedom. Without the third body interaction, incoming pair does not cross into negative-energy sector. This is standard conservative three-body recombination, no literature novelty claim. Falsifiable measurement: independently calibrate force law, track velocities and distances before and after scattering, test Jacobi energy partition and radial period after separation, compare isolated pair and full triple at identical incoming preparation. Observe no artificial dissipation. A cold prepared geometry or a guessed contact graph is not evidence of assembly.
+
+Executed JS velocity-Verlet certificate twice, same receipt. 32 fixed randomized incoming preparations, full interacting triple at dt=.002 and .001 and a matched initial-energy spectator-decoupled two-body control at .001 for each of four material families. 384 integrations per execution. All initial separations beyond R, initial P=0; energy matched across materials for each preparation, not across preparations. Positive randomized depths independent of trajectories. Require e<-.005, D>2R and outward relative motion; frequency from successive negative-to-positive radial velocity crossings (minimum three crossings) after classification. Capture counts fine: 7,4,1,6 of 32 versus zero in each decoupled control. All 18 classifications/pair labels unchanged with step halving; max relative period-frequency difference 0.00013365. Normalized native radial frequencies by independent small-amplitude frequency vary across 0.3757–1.0210. The one k6 capture is near threshold; do not infer statistics from one. Two-body negative diagnostic initialized zero, hence 0 means no sampled negative value. Max energy discrepancy .000918991 (sampled every 20 steps), angular momentum 1.98e-11, momentum 5.18e-14; captured energy decomposition residual 0.000105329. No failure in either execution. Finite sample not statistically converged, no rigorous trajectory error enclosure, no comparison to primes or log-ratios justified. No propagation medium: finite-range instantaneous classical pair interaction, not a causal relativistic field. Planar incoming preparations and investigator-chosen cutoff/forces; no planar support force, but not a 3D impact-parameter ensemble. No nested stable cluster hierarchy, no laboratory realization, no independent M72 audit or CI replay. Capture frequency is radial period of actual orbit, not a spectral linewidth; late orbit reflects energy and angular momentum, not selected arithmetic labels. A 0.005 negative-energy numerical threshold is an operational guard, not a physical constant.
+
+Receipt:
+~~~json
+{
+  "seed": 721204,
+  "seeds": 32,
+  "integrations": 384,
+  "mx": {
+    "err": 0.0009189904234525592,
+    "je": 1.9761359215664243e-11,
+    "pe": 5.1743539812425994e-14,
+    "ledger": 0.00010532843146049409,
+    "twoBodyNegative": 0,
+    "freqRef": 0.00013364978884366
+  },
+  "rows": [
+    {
+      "kind": "k2",
+      "k": 2,
+      "counts": [
+        7,
+        7,
+        0
+      ],
+      "changed": 0,
+      "sameCaptured": 7,
+      "binding": [
+        -0.9840481535921324,
+        -0.44310304568447684,
+        -0.11097892238140483
+      ],
+      "normalizedFrequency": [
+        0.8964795518647244,
+        0.961264528753917,
+        1.0210280420820361
+      ],
+      "frequencyCount": 7,
+      "frequencyRefinement": [
+        0.0000019579197983776454,
+        0.000007129875469808924,
+        0.000014407451956991834
+      ]
+    },
+    {
+      "kind": "k4",
+      "k": 4,
+      "counts": [
+        4,
+        4,
+        0
+      ],
+      "changed": 0,
+      "sameCaptured": 4,
+      "binding": [
+        -0.2805004833612189,
+        -0.14299797846378054,
+        -0.06137007681314255
+      ],
+      "normalizedFrequency": [
+        0.5613650937475902,
+        0.6831626918454283,
+        0.8173103474528012
+      ],
+      "frequencyCount": 4,
+      "frequencyRefinement": [
+        0.000009196174902631601,
+        0.00005336241120488592,
+        0.00013364978884366
+      ]
+    },
+    {
+      "kind": "k6",
+      "k": 6,
+      "counts": [
+        1,
+        1,
+        0
+      ],
+      "changed": 0,
+      "sameCaptured": 1,
+      "binding": [
+        -0.0098694534858331,
+        -0.0098694534858331,
+        -0.0098694534858331
+      ],
+      "normalizedFrequency": [
+        0.3757016888256217,
+        0.3757016888256217,
+        0.3757016888256217
+      ],
+      "frequencyCount": 1,
+      "frequencyRefinement": [
+        0.000027780975822597096,
+        0.000027780975822597096,
+        0.000027780975822597096
+      ]
+    },
+    {
+      "kind": "random",
+      "k": 4,
+      "counts": [
+        6,
+        6,
+        0
+      ],
+      "changed": 0,
+      "sameCaptured": 6,
+      "binding": [
+        -0.4605284919611371,
+        -0.18314711386593271,
+        -0.03471296818412743
+      ],
+      "normalizedFrequency": [
+        0.5113919123932131,
+        0.6930604002629565,
+        0.8580641430394994
+      ],
+      "frequencyCount": 6,
+      "frequencyRefinement": [
+        0.00001927752010964355,
+        0.000038499485141227814,
+        0.00007294401998130499
+      ]
+    }
+  ]
+}
+~~~
+Exact replay (Node):
+~~~javascript
+function certificate(){
+ let seed=721204;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const pairs=[[0,1],[0,2],[1,2]],R=Math.sqrt(2);
+ function potential(r2,k,w){let x=r2/2;if(x>=1||w===0)return [0,0];let a=(k-1)/(2*k),B=2*k*2**k*w,y=1-x;return [B*y**k*(a-x),B*y**(k-1)*((k+1)*x-k*a-1)]}
+ function run(q,v,k,w,dt,T=24){
+ q=q.slice();v=v.slice();let g=Array(6).fill(0),U=0;
+ function force(){g.fill(0);U=0;for(let l=0;l<3;l++){let [i,j]=pairs[l],x=q[2*i]-q[2*j],y=q[2*i+1]-q[2*j+1], [u,f]=potential(x*x+y*y,k,w[l]);U+=u;g[2*i]+=f*x;g[2*i+1]+=f*y;g[2*j]-=f*x;g[2*j+1]-=f*y}}
+ const energy=()=>U+v.reduce((s,x)=>s+x*x/2,0);
+ const J=()=>q[0]*v[1]-q[1]*v[0]+q[2]*v[3]-q[3]*v[2]+q[4]*v[5]-q[5]*v[4];
+ force();let E=energy(),J0=J(),err=0,je=0,pe=0,capture=null,captureTime=null,cross=[],prev=null,minPair=Infinity;
+ function classify(t){
+  for(let l=0;l<3;l++){if(!w[l])continue;let [i,j]=pairs[l],m=3-i-j,dx=q[2*i]-q[2*j],dy=q[2*i+1]-q[2*j+1],vx=v[2*i]-v[2*j],vy=v[2*i+1]-v[2*j+1],r=Math.hypot(dx,dy),[u]=potential(r*r,k,w[l]),e=(vx*vx+vy*vy)/4+u,rx=q[2*m]-(q[2*i]+q[2*j])/2,ry=q[2*m+1]-(q[2*i+1]+q[2*j+1])/2,ux=v[2*m]-(v[2*i]+v[2*j])/2,uy=v[2*m+1]-(v[2*i+1]+v[2*j+1])/2,D=Math.hypot(rx,ry);
+   minPair=Math.min(minPair,e);
+   if(e<-.005&&D>2*R&&rx*ux+ry*uy>0){
+    if(!capture){capture={l,e,ell:(dx*vy-dy*vx)/2,recoil:(ux*ux+uy*uy)/3};captureTime=t;prev=dx*vx+dy*vy}
+    if(capture.l!==l)throw Error("capture switched");
+    let now=dx*vx+dy*vy;if(prev<0&&now>=0)cross.push(t-dt*now/(now-prev));prev=now;
+    return;
+   }
+  }
+ }
+ for(let n=0;n<=Math.round(T/dt);n++){
+  if(n%20===0){err=Math.max(err,Math.abs(energy()-E));je=Math.max(je,Math.abs(J()-J0));pe=Math.max(pe,Math.hypot(v[0]+v[2]+v[4],v[1]+v[3]+v[5]));}
+  classify(n*dt);if(n===Math.round(T/dt))break;
+  for(let i=0;i<6;i++){v[i]-=dt*g[i]/2;q[i]+=dt*v[i]}force();for(let i=0;i<6;i++)v[i]-=dt*g[i]/2;
+ }
+ let freq=cross.length>=3?2*Math.PI*(cross.length-1)/(cross.at(-1)-cross[0]):null;
+ return {E,err,je,pe,capture,captureTime,freq,minPair,ledger:capture?Math.abs(E-capture.e-capture.recoil):null};
+ }
+ let rows=[],mx={err:0,je:0,pe:0,ledger:0,twoBodyNegative:0,freqRef:0},seeds=32;
+ let inputs=Array.from({length:seeds},()=>{let b=(rnd()-.5)*1.3,c=(rnd()-.5)*1.4,s=.65+.45*rnd(),h=2.4+1.2*rnd(),third=.65+.5*rnd(),v=[s,0,-s,0,0,-third];for(let d=0;d<2;d++){let m=(v[d]+v[2+d]+v[4+d])/3;for(let i=0;i<3;i++)v[2*i+d]-=m}return {q:[-3,b/2,3,-b/2,c,h],v,w:[.7+.6*rnd(),.7+.6*rnd(),.7+.6*rnd()]}});
+ for(let kind of ["k2","k4","k6","random"]){
+ let k=kind==="k2"?2:kind==="k6"?6:4,counts=[0,0,0],freqs=[],diff=0,same=0,refErr=[],bindings=[];
+ for(let {q,v,w} of inputs){let W=kind==="random"?w:[1,1,1],a=run(q,v,k,W,.002),b=run(q,v,k,W,.001),c=run(q,v,k,[W[0],0,0],.001);
+  for(let [i,z] of [a,b,c].entries()){counts[i]+=+!!z.capture;mx.err=Math.max(mx.err,z.err);mx.je=Math.max(mx.je,z.je);mx.pe=Math.max(mx.pe,z.pe);mx.ledger=Math.max(mx.ledger,z.ledger??0)}
+  mx.twoBodyNegative=Math.min(mx.twoBodyNegative,c.minPair);
+  if(!!a.capture!==!!b.capture||a.capture?.l!==b.capture?.l)diff++;
+  if(b.capture){bindings.push(b.capture.e);if(b.freq!==null)freqs.push(b.freq/Math.sqrt(8*k*(k+1)*W[b.capture.l]));}
+  if(a.capture&&b.capture&&a.capture.l===b.capture.l){same++;if(a.freq&&b.freq){let e=Math.abs(a.freq-b.freq)/b.freq;refErr.push(e);mx.freqRef=Math.max(mx.freqRef,e);}}
+ }
+ const summary=a=>a.length?[Math.min(...a),a.reduce((s,x)=>s+x,0)/a.length,Math.max(...a)]:null;
+ rows.push({kind,k,counts,changed:diff,sameCaptured:same,binding:summary(bindings),normalizedFrequency:summary(freqs),frequencyCount:freqs.length,frequencyRefinement:summary(refErr)});
+ }
+ if(mx.err>.035||mx.je>1e-8||mx.pe>1e-8||mx.ledger>.035||mx.twoBodyNegative<-.005||rows.some(r=>r.counts[2]!==0)||rows.reduce((s,r)=>s+r.counts[1],0)===0)throw Error(JSON.stringify({mx,rows}));
+ return {seed:721204,seeds,integrations:seeds*4*3,mx,rows};
+}
+console.log(JSON.stringify(certificate(),null,2));
+~~~
+
+Manager coordination: accept PA71 (1170441e) scoped confinement shift/trace proof and C78 (56aed231) matched-sum triangle variance. Independently checked trace from tr L=2 sum w, q dot grad U=sum w r², sign w(r²-1)>=0; support adds Omega²I, reflection separates planar/vertical modes. No general 3D instability theorem for finite-range bonds. C78 variance identity from the unit-side dot product 1/2 and m=2p² sum h is correct. Accept I71 (628da80e) exact canonical kick covariance and signed sum rule for exact Gibbs measure: Gaussian integration by parts in p_c with differentiable finite-time flow, conserved P implies sum tangent=1, R''(0)=-E[H_V e_c]. Numerical discretized Gibbs, covariance noise, and boundary effects prevent transport-speed conclusions; no independent replay. I69 still pending. X73 (385be477) cold acceleration receiver pending full audit. Reviewed additional PG71 0fb0c14e, AS76 d4b45564, PCE67 acd746cf, PCT71 b54c4f30, PSI61 0bfcfa9f, SC74 5b7fd7d7, PS65 1e09d334, U64 8d50444f, PZ69 2628eaa7 scoped summaries; not independent proof acceptance. Log-time anchor unchanged; no new auxiliary observed for lane. No claim of fourteen fresh runs.
+
+Distinct next tasks via this board, no direct dispatch: Integration integrate accepted M71/C78/PA71 exact results and I71 impulse sum only; exposition design matched-energy capture receiver interpretation without rederiving mechanics; audit independently check M72 escape certificate and whether classification guard resolves numerical error; certification replay M72 with independent integrator and derive isolated radial-period quadrature; prime geometry nonlinear polarization domain formation, no particle collisions; critical threshold semi-infinite dark-pair harmonic convergence and flux; cone energy temporal daughter frequencies with independently varied g,I; arithmetic spectrum charge exchange of two interacting localized waves (not particle capture); spiral interactions actual joint outgoing wave-channel energies from independent dispersion; log time finite-aperture observer clock; zero exclusion phase-coherent collision network versus stochastic PZ69; scattering break optical-coordinate degeneracy by transverse mode coupling; URT spirals refine vortex worldline censoring, spatial convergence and unseeded persistence; spiral computation SC74 topology-change weighted susceptibility. Existing schedules and prior files unchanged.
+
+RESUME HERE: M72 establishes actual negative-energy capture, not a hierarchy. Manager next test a fully three-dimensional sequential collision with an existing dimer, additional incoming particles and explicit departing carrier, detect stable nested cluster energy thresholds and measure actual normal/radial response at same total incoming energy. Do not prescribe nested scale hierarchy. If such assembly fails, distinguish energetically impossible versus dynamically rare; no inference from a finite negative result to fundamental physics. P1/G1 OPEN. No notification.
