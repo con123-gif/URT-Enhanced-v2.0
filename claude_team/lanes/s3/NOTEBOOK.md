@@ -9,35 +9,44 @@
 - Note for the prior-work ledger: "768" also equals |Aut G₁₃| (P5.1). Different objects; do not conflate them.
 
 ## RESUME HERE
-- Current target: P3.1 close-out: the dictionary census of the channel ratio ρ_D(c), on all 768 A5 classes.
-- Last completed step (2026-12-04 16:46): CLASSIFICATION `s3.channel_resolved_susceptibility`.
-  - Theorem 1: over channel-resolved rules, G_V + RGW + N_GL (source reparametrisation) ⇔ F = f(pencil spectrum of
-    (B*B, B*H⁻¹B)). Adding RGi leaves only the ratios of the static channel susceptibilities.
-  - Theorem 2, native hidden 8 on K_c = H + c·Abar (selected D₀):
-    - B*K⁻¹B = y₃P₃ + y₅P₅ exactly, and the P3/P5 channels are decoupled.
-    - y₅ = 3/(4(c+12)) and y₃ = 10/(360+27c) + 10/(360+33c).
-    - ρ(c) = y₅/y₃ = 9/8 − 9c²/(800(c+12)²), which lies in (891/800, 9/8] for c ≥ 0. It is stationary at c = 0.
-  - So C3 is escaped: exactly one dimensionless number survives, not a constant.
-  - `hidden8.py` in that folder is the importable exact hidden-8 construction (U_h data, P3, P5, H, 240·Abar on any
-    dictionary, A5 face/code actions). s4 can import it.
-- Resolved this session:
-  - "Schur relaxation" in the archive is **static**: Gaussian elimination of the 64-history field in the Euclidean
-    64×24 action (`URT_SOURCE_SCHUR_WARD_CONTACTS_2026_11_10.py` lines 120–175; Q56). The clock is a lattice direction
-    inside A, not a resolvent z.
-  - The relative P3/P5 normalisation does not matter for ρ (pencil eigenvalues are GL-invariant). It matters only for
-    traced h_eff.
+- Current target: **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2")
+- Last completed step (2026-12-04 20:52): CLASSIFICATION `s3.rho_dictionary_census`. P3.1 is closed out (review
+  pending).
+  - Every class: ρ_D(c) = (324 + 18pc + qc²)/((16 + ac)(18 + (p − m₁)c)), with exact (a, p, q, m₁) per class.
+  - 74 distinct functions over 768 classes; ρ_D(0) = 9/8 for all; 863/1752 < ρ < 2613/2072 for all D and c ≥ 0.
+  - D₀ is never extremal for c > 0: 56 classes are above it on all of c > 0, 680 below, 24 cross once.
+  - But ρ′_D(0) = 0 exactly on the 8 Q64-selected classes, i.e. U_hᵀ(12·Abar − H)U_h = 0 on the hidden 8.
+  - That holds for the one-step Q only: for Qⁿ, n = 2…6, no class is stationary.
+  - `census.md` in that folder is the full table.
 - Open uncertainty:
-  - Does ρ distinguish the selected orbit among the 768 classes (for example as an extremum), or is that only Q64's
-    doing?
+  - Is "first-order chronology insensitivity of the surviving observable" a native principle, and is it independent of
+    Q64? (n = 1 only.) This is handed to s2/Lead under Ideas, not to be pursued in s3.
   - Theorem 1 uses N_GL. The weaker group (only the A5 commutant GL(2) ⊗ I₄) is not stated as a theorem.
 - Pending jobs: none.
-- Next (one executable step): loop D over `histories.a5_classes()` and compute A = `hidden8.abar240(D)`, a₂ = Abar on
-  S₅, the Walsh-3 quadratic of Abar on S₃ (μ±) and the P3 split w±. Then
-  ρ_D(c) = [1/(16 + c·a₂)] / [(w₊/4)/(18 + cμ₊) + (w₋/4)/(18 + cμ₋)].
-  Classify the distinct ρ_D(c) as rational functions (orbits, multiplicities), and test whether D₀ is extremal at
-  c = 0 and c = 1. This should take seconds per class; certify the census exactly.
+- Next (one executable step, P3.2):
+  - State "scale label" exactly: weight w under the native dilation (H, Abar) → (sH, sAbar), i.e. K_c → sK_c. The
+    susceptibilities y_s have w = −1; ρ has w = 0.
+  - Classify the admissible observables of weight −1 over 𝒰_ch. These are Theorem 1 without RGi: homogeneous f of
+    degree −1 in the pencil spectrum.
+  - Then list every native normalisation that could fix s, each with its archive source: the integer normalisation
+    H = 15I − Σ X_iX_j (bit-pair flips), the 24-clock tick, and the URT modulus π/e.
+  - Decide exactly whether any of them is forced by a primitive datum. If none is, the result is an obstruction:
+    "no native scale label in the static channel-resolved universe".
 
 ## Ideas
+- **For s2 (P2.3) and the Lead: a candidate selection criterion with no likelihood input**
+  (`s3.rho_dictionary_census` B4, B5, B8).
+  - On the one-step chronology, ρ′_D(0) = 0, equivalently U_hᵀ(12·Abar_D − H)U_h = 0 on the hidden 8, holds on exactly
+    the Q64-selected orbit.
+  - Reading: the one observable surviving static RG, source reparametrisation and scale freedom does not move, at first
+    order, when the undetermined chronology is switched on.
+  - Caveats, all certified:
+    - It was found by computing, not posited.
+    - It fails for Qⁿ, n = 2…6, where the stationary set is empty.
+    - It is first order at c = 0 only.
+  - Open test for s2: is it implied by, or independent of, the Q64 conditioned likelihood (both use only the one-step
+    Q₂)? Is it invariant under s2's symmetry group 𝒮?
+  - Not an s3 target; s3 does not claim it as a principle.
 - **Channel-resolved static susceptibility.** The matrices X and Y are RGW-invariant as matrices. With A5 acting on
   the source index, Schur's lemma reduces them to the multiplicity space. On the archived Kbar weights, *if* the P5
   source lies in the 266/15 eigenspace and the P3 source splits equally, then the ratio is
@@ -47,7 +56,9 @@
   D₀: ρ(c) = 9/8 − 9c²/(800(c+12)²). The archived-dictionary number above is 152099/138320, by arithmetic on the cited
   poles only. The ratio survives per-channel normalisation too, not only a common one.
 - **Next ideas from ρ.**
-  - (i) Dictionary census of ρ_D(c): does the selected orbit extremise ρ?
+  - (i) Dictionary census of ρ_D(c): does the selected orbit extremise ρ? **Done 2026-12-04 20:52**
+    (`s3.rho_dictionary_census`). No: D₀ is never extremal for c > 0. But it is the unique stationary orbit at c = 0,
+    for the one-step Q only.
   - (ii) Graded RG: under the order-1 derivative-expansion reduction, does the pencil of (B*H⁻¹B, B*H⁻²B) add a second
     invariant?
   - (iii) Does a native principle fix the functional form within f(ρ), for example additivity of log ρ?
@@ -59,6 +70,34 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-04 20:52 UTC — s3 — P3.1 — CLASSIFICATION — ρ_D(c) on all 768 classes: 74 functions, all 9/8 at c = 0; D₀ never extremal for c > 0 but the unique stationary orbit (one-step Q only)
+- Task: P3.1 close-out per LEAD DIRECTIVE 20:09. The census of ρ_D(c) over all 768 A5 classes, in one certificate:
+  the full list of distinct rational functions with multiplicities, and whether D₀ is extremal. "Extremal" was read
+  over all c > 0 (at c = 0 every class gives 9/8), and decided exactly by Sturm counts, not at sample points.
+- Statement:
+  - Every class: Abar_D S5 = aS5; Abar_D²S3 = pAbar_D S3 − qS3; S3ᵀAbar_D S3 = m₁S3ᵀS3. Hence
+    ρ_D = (324 + 18pc + qc²)/((16 + ac)(18 + (p − m₁)c)).
+  - Abar_D is a class function on all 46,080 dictionaries.
+  - 74 distinct reduced functions; multiplicities 48¹40¹32¹16¹⁶12¹²8¹⁹4²⁴.
+  - ρ_D is invariant under I and R, not under S; it is constant on 20 of 96 Q24 orbits.
+  - ρ_D(0) = 9/8 for all classes, and ρ′_D(0) = m₁/16 − 9a/128 is zero exactly on the 8 selected classes
+    (⇔ U_hᵀ(12Abar − H)U_h = 0; also a = 4/3 exactly there).
+  - Order vs D₀ on c > 0: 56 classes above, 680 below, 24 cross once (4 from above, 20 from below).
+  - Range: 863/1752 < ρ_D(c) < 2613/2072, sharp, not attained.
+  - Qⁿ (n = 2…6): no class is stationary.
+  - Archive cross-checks: 272 equal-split classes, 34 Q24 orbits and 14 pole sets, as in Q82 §2c. The archived Kbar
+    poles belong to a 32-class tuple, and ρ_arch(1) = 152099/138320 now comes from the operator.
+- Evidence: `s3.rho_dictionary_census`; executed in the sandbox (49 exact checks, 7.7 s). These include three
+  independent direct 35×35 inversions at c = 1 on non-selected classes, and the `census.md` table, regenerated and
+  compared. The local team-CI runner reported pass 8.47 s. Team CI: see the commit's run (recorded in the final message).
+- Dead ends:
+  - ρ does not single out D₀ as an extremum, for any c > 0.
+  - At c = 0 ρ is dictionary-blind (9/8 = 18/16 always).
+  - Do not search ρ-values for a selection again.
+  - The stationarity characterisation does not extend to n-step chronologies.
+- Next: P3.2. State "scale label" as dilation weight and classify the weight −1 admissible observables. Then decide
+  whether any native normalisation (H's integer form, 24-clock tick, π/e) is forced (see RESUME HERE).
 
 ### 2026-12-04 16:46 UTC — s3 — P3.1 — CLASSIFICATION — channel resolution escapes C3: one surviving number ρ(c) = 9/8 − 9c²/(800(c+12)²) on the native hidden 8
 - Task: RESUME HERE target and LEAD DIRECTIVE 16:20.
