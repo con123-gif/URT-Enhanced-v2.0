@@ -1,0 +1,642 @@
+# Gate A ledger (P2.1), lane s2, 2026-12-04.
+# One row per archived Gate A line of work Q58–Q127 (plus three adjacent rows outside that range that test a
+# P2.3 principle on a Gate A datum). Each row cites its registered certificate(s) in
+# research_archive/cathedral_arf_runner/registry.toml. Each cell records one archived verdict:
+#   datum     : which undetermined Gate A datum it concerns (vocabulary in [meta].data)
+#   premises  : the premise(s) assumed jointly in that test (vocabulary in [meta].premises)
+#   verdict   : selects | selects_conditional | narrows | free | excluded | support
+#   value     : for selects / selects_conditional / narrows, what was selected
+# Verdicts are copied at the strength the cited log entry states them; nothing here is a new claim about the
+# operators. certificate.py checks this file against the log and the registry and computes the coverage matrix.
+
+[meta]
+problem = "P2.1"
+log = "research_archive/cathedral_arf_runner/RESEARCH_LOG.md"
+registry = "research_archive/cathedral_arf_runner/registry.toml"
+qrange = [58, 127]
+data = ["dictionary", "lift", "chronology", "transport", "coefficient_c", "source_weights", "clock", "time_generator"]
+# chronology = the law that scores histories (Q3 twirl, bridge); transport = the operator T in the clock term y_{t+1} - e^{2i theta} T y_t (the connection)
+premises = [
+  "symmetry",          # A5 / <I,R,S> / central-inversion covariance, commutant maximisation
+  "inverse_limit",     # natural extension, Koopman, unitary dilation
+  "carrier",           # preservation of the hidden carrier im U_h, H13+H51
+  "likelihood",        # conditioned-chronology likelihood (one-step Bayes, rowwise, single path)
+  "large_deviation",   # n-step admissibility conditioning, Doob limit
+  "bridge",            # uniform-marginal (doubly stochastic, invariant-measure) Sinkhorn bridge
+  "time_reversal",     # R-covariance, reversibility, forward vs reverse chronology
+  "clock_compat",      # compatibility with the 24-clock (joint clock bridge, clock fixed space, clock modes)
+  "holonomy",          # unitary connection, T^24 = I, gauge-invariant clock holonomy
+  "gauge_transport",   # clock-gauge covariance of the one-step transport
+  "energy",            # native action / energy matching (Hbits, Dirichlet and loss forms, parity energy)
+  "symplectic",        # preserved area or symplectic form, Hamiltonian structure
+  "scale",             # normalisation, contact or kinetic scale
+  "pole_data",         # residues, pole positions, spectral measure, branch crossings
+  "golden_arith",      # golden arithmetic of the recurrence (phi^-2 rotation, golden clock phases)
+  "max_entropy_rate",  # P2.3: maximum entropy rate (no reference potential)
+  "kms",               # P2.3: KMS / Gibbs detailed balance
+  "mdl",               # P2.3: minimal description length
+]
+verdicts = ["selects", "selects_conditional", "narrows", "free", "excluded", "support"]
+p23 = ["max_entropy_rate", "kms", "time_reversal", "symmetry", "holonomy", "mdl"]
+
+# Headings in the range that carry a Gate A tag but are deliberately not rows.
+[[excluded]]
+qnum = 117
+reason = "Q117a heading is a REVIEW of a CI repair, cross-track; class CONDITIONAL, CROSS-BRANCH COMPATIBILITY ONLY. No Gate A datum."
+
+[[excluded]]
+qnum = 63
+reason = "Queue item only (checked); no log heading of its own. Its question (C3-forced Q3-overlap preference) is answered inside Q64 (same orbit as the C3-selected sigma1 orbit of Q61)."
+
+
+# Adjacent rows before the range: the A5 classification of the signed dictionaries (RESEARCH_STATE section 3).
+[[row]]
+id = "Q11-Q12"
+qnums = []
+range = "adjacent"
+author = "GPT"
+date = "2026-11-10"
+title = "signed A5 axis covariance; signed dictionary classes"
+log_type = "THEOREM + source-level OBSTRUCTION to uniqueness"
+state_ref = "Signed dictionaries (Q12, 2026-11-10)"
+checks = ["research.signed_a5_covariance", "research.signed_dictionary_classes"]
+conditional_on = []
+cells = [
+  { datum = "dictionary", premises = ["symmetry"], verdict = "narrows", value = "768 free proper-A5 classes (384 after central inversion)", note = "46,080 signed dictionaries; 56 distinct K2 spectra, non-parity collisions remain; only the identity rotation commutes with Q (Q11: passive transport, not active symmetry)" },
+]
+
+# ----------------------------------------------------------------------------------------------------------
+# Adjacent row below the range.
+[[row]]
+id = "Q57"
+qnums = [57]
+range = "adjacent"
+author = "GPT"
+date = "2026-11-12"
+title = "native action energy manifolds and conditional time"
+log_type = "THEOREM + CONDITIONAL CONSTRUCTION"
+checks = ["research.q57_native_clock_geometry"]
+conditional_on = []
+cells = [
+  { datum = "time_generator", premises = ["energy"], verdict = "free", note = "action level sets E>0 are compact S^9119 (quotient CP^4559); E and real-time dynamics not selected" },
+  { datum = "clock", premises = ["energy", "scale"], verdict = "selects_conditional", value = "winding m=9", note = "fixed-norm minimum of the unconstrained action at the golden 24-winding m=9; conditional on unit norm" },
+]
+
+[[row]]
+id = "Q58"
+qnums = [58]
+range = "in"
+author = "GPT"
+date = "2026-11-12"
+title = "native coupling and Hessian curvature"
+log_type = "THEOREM"
+checks = ["research.q58_native_coupling_curvature"]
+conditional_on = []
+cells = [
+  { datum = "dictionary", premises = ["golden_arith"], verdict = "free", note = "F(x)=2x+phi^-2 is affinely conjugate to doubling: phi^-2 drops out of the symbolic law" },
+  { datum = "lift", premises = ["golden_arith"], verdict = "free", note = "same conjugacy: the symbolic two-successor law carries no golden datum" },
+]
+
+[[row]]
+id = "Q59"
+qnums = [59]
+range = "in"
+author = "Claude"
+date = "2026-11-12"
+title = "the primitive data fix no time generator"
+log_type = "OBSTRUCTION (scoped non-uniqueness) + THEOREM"
+checks = ["research.q59_time_generator"]
+conditional_on = []
+cells = [
+  { datum = "time_generator", premises = ["golden_arith"], verdict = "free", note = "real logarithms L_n = ln(pi/e) I + (2pi/phi^2 + 2pi n) J, n in Z" },
+  { datum = "time_generator", premises = ["symplectic"], verdict = "excluded", note = "M^T Omega M = (pi/e)^2 Omega: no area form preserved; every H_n = p.L_n x indefinite" },
+  { datum = "time_generator", premises = ["inverse_limit"], verdict = "free", note = "Q Q^T Q = Q, spec {1,0^63}: no power of Q has a logarithm; unitary dilations form a U(32)-torsor" },
+]
+
+[[row]]
+id = "Q61"
+qnums = [61]
+range = "in"
+author = "Claude"
+date = "2026-11-12"
+title = "the inverse limit selects no history lift"
+log_type = "THEOREM + OBSTRUCTION"
+checks = ["research.q61_inverse_limit_lifts"]
+conditional_on = []
+cells = [
+  { datum = "lift", premises = ["inverse_limit"], verdict = "free", note = "Koopman unitary of the natural extension compresses to Q^n; blind to every lift" },
+  { datum = "lift", premises = ["symmetry"], verdict = "narrows", value = "64 <I,R,S>-fixed lifts; 0 A5-invariant", note = "no lift commutes with rho_D(A5) for any D; C3 commutant: sigma0 on 3, sigma1 on 3 Q24 orbits" },
+  { datum = "time_generator", premises = ["inverse_limit"], verdict = "excluded", note = "no finite-dimensional unitary power dilation of Q; minimal dilation is a bilateral shift of multiplicity 32" },
+]
+
+[[row]]
+id = "Q62"
+qnums = [62]
+range = "in"
+author = "Claude"
+date = "2026-11-12"
+title = "the selected lifts miss the hidden carrier"
+log_type = "OBSTRUCTION + THEOREM (finite census)"
+checks = ["research.q62_lift_carrier"]
+conditional_on = []
+cells = [
+  { datum = "lift", premises = ["carrier"], verdict = "excluded", note = "no lift preserves H13+H51 or im U_h, for any of the 768 classes" },
+  { datum = "dictionary", premises = ["carrier"], verdict = "narrows", value = "48 classes (6 Q24 orbits) keep the P8 support set", note = "support set kept by 2^12 lifts on 48 classes; support does not characterise the exceptional orbits" },
+  { datum = "lift", premises = ["symmetry"], verdict = "narrows", value = "{sigma0, sigma1}", note = "the only signed bit permutations among the lifts; both are digit 6-cycles" },
+]
+
+[[row]]
+id = "Q64"
+qnums = [64]
+range = "in"
+author = "Claude"
+date = "2026-11-12"
+title = "the native chronology selects one reversible history"
+log_type = "THEOREM (exact finite optimisation) under a stated principle"
+checks = ["research.q64_conditioned_selection"]
+conditional_on = ["principle: conditioned-chronology likelihood L(D,sigma) (stated, not derived)"]
+cells = [
+  { datum = "dictionary", premises = ["likelihood"], verdict = "selects_conditional", value = "orbit 1", note = "maximum on exactly one Q24 orbit (8 A5 classes); runner-up 4.5445x lower" },
+  { datum = "lift", premises = ["likelihood"], verdict = "selects_conditional", value = "sigma1", note = "unique lift, no ties, covariant under I, R, S" },
+]
+
+[[row]]
+id = "Q64-A2"
+qnums = [64]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "Q64 A2 recovered native conditioning theorem"
+log_type = "CLOSED INTERNALLY"
+checks = ["research.q64_a2_native_conditioning"]
+conditional_on = []
+cells = [
+  { datum = "lift", premises = ["likelihood"], verdict = "free", note = "2^32 bijective successor lifts; rowwise KL I-projection unique, but KL minimisation and independent-row ML are extra principles" },
+]
+
+[[row]]
+id = "Q64-A2B"
+qnums = [64]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "Q64 A2B native path likelihood"
+log_type = "scoped obstruction"
+checks = ["research.q64_a2b_native_path_likelihood"]
+conditional_on = []
+cells = [
+  { datum = "lift", premises = ["likelihood", "inverse_limit"], verdict = "excluded", note = "a single Q2 trajectory cannot traverse all 64 row edges: the Q64 product is an ensemble likelihood, not the natural extension's single-path likelihood, without an extra sampling premise" },
+]
+
+[[row]]
+id = "Q64-A2C"
+qnums = [64]
+range = "in"
+author = "GPT"
+date = "2026-11-12"
+title = "Q64 A2C native lift partition"
+log_type = "conditional identity"
+checks = ["research.q64_a2c_native_lift_partition"]
+conditional_on = ["Q64"]
+cells = [
+  { datum = "dictionary", premises = ["likelihood"], verdict = "support", note = "lift bits independent Bernoulli; normalising by P_D(permutation) changes the cross-dictionary objective" },
+]
+
+[[row]]
+id = "Q64-A2D"
+qnums = [64]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "Q64 A2D native reversible normalizer"
+log_type = "conditional identity"
+checks = ["research.q64_a2d_reversible_normalizer"]
+conditional_on = ["Q64"]
+cells = [
+  { datum = "dictionary", premises = ["likelihood", "time_reversal"], verdict = "support", note = "rowwise L = bijection-conditioned probability x dictionary-dependent bijection probability" },
+]
+
+[[row]]
+id = "Q65"
+qnums = [65]
+range = "in"
+author = "Claude"
+date = "2026-11-13"
+title = "the Q64 history is the one-step and bridge answer, not the large-deviation one"
+log_type = "THEOREM + OBSTRUCTION"
+checks = ["research.q65_horizon_selection"]
+conditional_on = []
+cells = [
+  { datum = "dictionary", premises = ["large_deviation"], verdict = "selects_conditional", value = "orbit 3", note = "n-step admissibility conditioning, n = 3..11" },
+  { datum = "dictionary", premises = ["large_deviation"], verdict = "selects_conditional", value = "orbit X (non-exceptional)", note = "n = 12..30 and the Doob limit n = infinity (Collatz-Wielandt certified)" },
+  { datum = "lift", premises = ["large_deviation"], verdict = "narrows", value = "16 tied lifts on orbit X", note = "per-class maximising lift is the same for every n, but the Doob orbit has 16 ties" },
+  { datum = "dictionary", premises = ["bridge"], verdict = "selects_conditional", value = "orbit 1", note = "the uniform-marginal bridge reproduces Q64" },
+  { datum = "lift", premises = ["bridge"], verdict = "selects_conditional", value = "sigma1", note = "sigma1 on orbit 1" },
+]
+
+[[row]]
+id = "Q68"
+qnums = [68]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "native bridge polytope"
+log_type = "scoped obstruction"
+checks = ["research.q68_native_bridge_polytope"]
+conditional_on = []
+cells = [
+  { datum = "chronology", premises = ["bridge"], verdict = "free", note = "Q2-supported doubly stochastic kernels = 32 independent blocks [[t,1-t],[1-t,t]], t in [0,1]" },
+  { datum = "lift", premises = ["time_reversal", "bridge"], verdict = "free", note = "2^32 reversible vertices" },
+  { datum = "chronology", premises = ["clock_compat"], verdict = "free", note = "tensoring with I24 preserves the freedom" },
+]
+
+[[row]]
+id = "Q69"
+qnums = [69]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "native Q2 sigma_1 / 24-clock character"
+log_type = "CLOSED INTERNALLY"
+checks = ["research.q69_native_lift_clock_spectrum"]
+conditional_on = []
+cells = [
+  { datum = "lift", premises = ["clock_compat"], verdict = "support", note = "sigma1 cycles 4 + 5x12, sigma1^12 = I; complex commutant dimension 344" },
+]
+
+[[row]]
+id = "Q70"
+qnums = [70]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "native clock fixed-space gap"
+log_type = "CLOSED INTERNALLY"
+checks = ["research.q70_native_clock_fixed_space"]
+conditional_on = []
+cells = [
+  { datum = "chronology", premises = ["clock_compat"], verdict = "free", note = "passive 24-clock alone does not enforce the uniform stationary bridge (||C - J/64||_F^2 = 5)" },
+]
+
+[[row]]
+id = "Q71-Q74"
+qnums = [71, 74]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "native Q2 / Q3 clock mixing (incl. CI orientation repair)"
+log_type = "THEOREM"
+checks = ["research.q71_q2_clock_mixing", "research.q71_native_q3_clock"]
+conditional_on = []
+cells = [
+  { datum = "clock", premises = ["clock_compat"], verdict = "support", note = "rank(Q^k C - J) = (5,3,2,1,0,0); Q3 clock spectrum {1,1/3,1/6,-1/12,2/15,1/15}" },
+]
+
+[[row]]
+id = "Q72"
+qnums = [72]
+range = "in"
+author = "Claude"
+date = "2026-11-13"
+title = "time reversal and the invariant measure single out the bridge"
+log_type = "THEOREM under stated requirements"
+checks = ["research.q72_time_reversal_bridge"]
+conditional_on = []
+cells = [
+  { datum = "chronology", premises = ["time_reversal", "bridge"], verdict = "selects_conditional", value = "bridge B_D", note = "the only uniform-preserving member of the family; R-covariant; n-step chains uniform-preserving on no class" },
+  { datum = "dictionary", premises = ["time_reversal"], verdict = "free", note = "time reversal alone does not exclude the Doob chain (it is R-covariant)" },
+  { datum = "dictionary", premises = ["time_reversal", "bridge"], verdict = "selects_conditional", value = "orbit 1", note = "via the bridge (with Q65)" },
+  { datum = "lift", premises = ["time_reversal", "bridge"], verdict = "selects_conditional", value = "sigma1", note = "via the bridge (with Q65)" },
+]
+
+[[row]]
+id = "Q73"
+qnums = [73]
+range = "in"
+author = "Claude"
+date = "2026-11-13"
+title = "the bridge selection survives the 24-clock and the U_h carrier"
+log_type = "THEOREM under the stated readings (part 3 float64)"
+checks = ["research.q73_joint_clock_bridge"]
+conditional_on = ["Q72"]
+cells = [
+  { datum = "dictionary", premises = ["bridge", "clock_compat"], verdict = "narrows", value = "{D0, I D0, RS D0, SR D0}", refines = "orbit 1", note = "half of orbit 1; the clock keeps <RS>, breaks R and S (float64 ranking)" },
+  { datum = "lift", premises = ["bridge", "clock_compat"], verdict = "selects_conditional", value = "sigma1", note = "joint clock bridge maximiser" },
+]
+
+[[row]]
+id = "Q75-Q81"
+qnums = [75, 76, 78, 79, 80, 81]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "native sigma1 commutator, hidden overlap, eight-dictionary robustness, nonlinear and all-five sources"
+log_type = "THEOREM (supporting computations)"
+checks = ["research.q75_native_q3_sigma_commutator", "research.q76_native_hidden_commutator_overlap", "research.q78_eight_dictionary_hidden", "research.q79_native_nonlinear_pair_source", "research.q80_native_hidden_source_selection", "research.q81_native_all_five_source_radical"]
+conditional_on = ["Q64"]
+cells = [
+  { datum = "lift", premises = ["symmetry"], verdict = "support", note = "rank [S_D, P_sigma] = 32, ||.||_F^2 = 7200 (Q75)" },
+  { datum = "source_weights", premises = ["carrier"], verdict = "support", note = "only the 3-channel can be excited; does not derive (4,2,2,0) (Q80); adjacent-pair source ratio 3:1 (Q79)" },
+]
+
+[[row]]
+id = "Q77"
+qnums = [77]
+range = "in"
+author = "Claude"
+date = "2026-11-13"
+title = "the clock prefers the forward chronology, exactly"
+log_type = "THEOREM (conditional on Q73's joint-clock reading)"
+checks = ["research.q77_exact_clock_split"]
+conditional_on = ["Q73"]
+cells = [
+  { datum = "dictionary", premises = ["time_reversal", "clock_compat"], verdict = "selects_conditional", value = "forward chronology (Q73 half of orbit 1)", refines = "orbit 1", note = "certified on all 768 classes; Krawczyk enclosures" },
+  { datum = "lift", premises = ["bridge", "clock_compat"], verdict = "support", note = "joint lift = [rho < 1]; Q73's 20 lift differences are exact ties" },
+]
+
+[[row]]
+id = "Q82"
+qnums = [82]
+range = "in"
+author = "Claude"
+date = "2026-11-13"
+title = "the selected dictionary carries (4,2,2,0); c drops out"
+log_type = "OBSTRUCTION (Part 1) + THEOREM (Part 2)"
+checks = ["research.q82_oriented_source_weights"]
+conditional_on = ["Q64", "Q72"]
+cells = [
+  { datum = "source_weights", premises = ["pole_data"], verdict = "selects_conditional", value = "(4,2,2,0)", note = "exact on orbit 1 (all 8 classes); holds on 272/768 classes" },
+  { datum = "coefficient_c", premises = ["pole_data"], verdict = "free", note = "weights independent of c > 0; c only shifts the poles" },
+  { datum = "source_weights", premises = ["clock_compat", "time_reversal"], verdict = "excluded", note = "forward-reverse joint-clock-bridge difference has period 6: mod-4 pattern (u,v,u,v), never (4,2,2,0)" },
+]
+
+[[row]]
+id = "Q83"
+qnums = [83]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "native hidden carrier 24-clock congruence"
+log_type = "THEOREM"
+checks = ["research.q83_native_hidden_clock_quotient"]
+conditional_on = ["Q64"]
+cells = [
+  { datum = "source_weights", premises = ["clock_compat"], verdict = "support", note = "P3 source confined to k = 2 mod 4; no (4,2,2,0) derived" },
+]
+
+[[row]]
+id = "Q85"
+qnums = [85]
+range = "in"
+author = "Claude"
+date = "2026-11-13"
+title = "centrally symmetric chronologies leave c free"
+log_type = "OBSTRUCTION (scoped)"
+checks = ["research.q85_chronology_coefficient"]
+conditional_on = ["Q64", "Q72"]
+cells = [
+  { datum = "coefficient_c", premises = ["symmetry"], verdict = "free", note = "every symmetric A' commuting with A5 and C has c-independent eigenprojectors of H + cA' on the quartet isotypic" },
+  { datum = "coefficient_c", premises = ["bridge"], verdict = "free", note = "with B_D0 in place of Q the weights are c-independent" },
+  { datum = "source_weights", premises = ["bridge"], verdict = "excluded", note = "B_D0 gives P5 (3.999943, 5.7e-5), P3 (1.85346, 2.14654): not (4,2,2,0) (float64)" },
+  { datum = "coefficient_c", premises = ["clock_compat"], verdict = "excluded", note = "B^J breaks C and its weights vary with c, but (4,2,2,0) is attained at no scanned c = k/8 <= 64 (float64 grid)" },
+  { datum = "coefficient_c", premises = ["energy"], verdict = "support", note = "c is the parity-history mass: gap(K_c) = c for 0 < c <= 48" },
+]
+
+[[row]]
+id = "Q86"
+qnums = [86]
+range = "in"
+author = "Claude"
+date = "2026-11-14"
+title = "nothing native weighs the parity history against H"
+log_type = "OBSTRUCTION (scoped) + THEOREM"
+checks = ["research.q86_parity_history_energy"]
+conditional_on = ["Q64"]
+cells = [
+  { datum = "coefficient_c", premises = ["energy"], verdict = "free", note = "original action is tau-invariant (w63 energy 0, no source coupling); every twirled n-step Dirichlet form gives w63 energy 1" },
+  { datum = "coefficient_c", premises = ["symmetry"], verdict = "support", note = "the reflection tau (w0 <-> w63) commutes with Hbits and fixes im U_h; Abar breaks tau" },
+]
+
+[[row]]
+id = "Q87"
+qnums = [87]
+range = "in"
+author = "GPT"
+date = "2026-11-13"
+title = "Q87A-G coefficient elimination and native bridge parity invariants"
+log_type = "THEOREM (conditional reductions)"
+checks = ["research.q87_coefficient_elimination", "research.q87b_native_bridge_parity_rayleigh", "research.q87c_native_bridge_singular_spectrum", "research.q87d_native_parity_commutator", "research.q87e_native_parity_energy", "research.q87f_native_bridge_trace", "research.q87g_native_second_moment"]
+conditional_on = ["Q77"]
+cells = [
+  { datum = "coefficient_c", premises = ["pole_data"], verdict = "support", note = "||(I-G5)(H+cA)G5||^2 = c^2 ||(I-G5)AG5||^2: c cannot repair G5 leakage (Q87A)" },
+  { datum = "coefficient_c", premises = ["energy"], verdict = "support", note = "bridge parity Rayleigh, singular spectrum, commutator, trace, second moment (Q87B-G); none fixes c" },
+]
+
+[[row]]
+id = "Q88-Q90"
+qnums = [88, 89, 90]
+range = "in"
+author = "Claude+GPT"
+date = "2026-11-13"
+title = "exact engine; Q88 reconstruction; Q89 source exact zero; Q90 source Fourier energies"
+log_type = "VERIFIED-ARCHIVE + REVIEW + THEOREM"
+checks = ["research.q88_q89_engine_recovery", "research.q89_exact_source_all_dictionaries", "research.q90_exact_native_fourier", "research.q90_source_clock_energies"]
+conditional_on = ["Q64"]
+cells = [
+  { datum = "source_weights", premises = ["clock_compat"], verdict = "support", note = "E6(D) = E18(D) = 1/2 sum (P3 f)^2, all other clock energies zero; not the A5 quartet weights" },
+]
+
+[[row]]
+id = "Q91"
+qnums = [91]
+range = "in"
+author = "Claude"
+date = "2026-11-14"
+title = "no loss form carries c"
+log_type = "OBSTRUCTION (scoped) + THEOREM"
+checks = ["research.q91_bridge_loss_sequence"]
+conditional_on = ["Q72"]
+cells = [
+  { datum = "coefficient_c", premises = ["energy", "bridge"], verdict = "excluded", note = "every bridge loss form d_n^B and Abar^B has a Walsh-2/4 coupling E2 F E4 != 0 that H and Abar_1 never have; likewise Q's own loss sequence" },
+]
+
+[[row]]
+id = "Q92"
+qnums = [92]
+range = "in"
+author = "Claude"
+date = "2026-11-14"
+title = "the clock overlap fixes c only at a forbidden phase"
+log_type = "THEOREM (conditional on the reading) + OBSTRUCTION (scoped)"
+checks = ["research.q92_clock_overlap_reading"]
+conditional_on = ["Q64", "reading: one clock step carries one URT history step"]
+cells = [
+  { datum = "coefficient_c", premises = ["clock_compat", "golden_arith"], verdict = "excluded", note = "K(psi)|_V in span{P_V, H, Abar_1} iff psi = 0 mod 2pi; 48/phi^2 irrational, so no native golden mode has psi_m = 0" },
+  { datum = "source_weights", premises = ["clock_compat"], verdict = "support", note = "(4,2,2,0) exactly at every psi" },
+  { datum = "clock", premises = ["golden_arith"], verdict = "support", note = "psi_m = 2 theta - 2 pi m / 24 with golden theta; psi = 0 forbidden by the golden holonomy" },
+]
+
+[[row]]
+id = "Q93-Q96"
+qnums = [93, 94, 95, 96]
+range = "in"
+author = "GPT"
+date = "2026-11-14"
+title = "primitive clock trace law, hidden-projector and full-five clock responses, actual-action correction"
+log_type = "THEOREM + CONDITIONAL (Gaussian 24-clock action)"
+checks = ["research.q93_primitive_clock_trace", "research.q94_native_hidden_clock", "research.q95_source_carrier_exact", "research.q96_original_action_mismatch"]
+conditional_on = ["declared Gaussian residual clock action"]
+cells = [
+  { datum = "clock", premises = ["energy"], verdict = "support", note = "trace laws under a DECLARED clock action; Q96: Q93-95 cannot be promoted to original physical ARFs" },
+]
+
+[[row]]
+id = "Q97"
+qnums = [97]
+range = "in"
+author = "GPT"
+date = "2026-11-14"
+title = "vertex-local quadratic hidden-source classification"
+log_type = "THEOREM"
+checks = ["research.q97_face_locality_exact"]
+conditional_on = []
+cells = [
+  { datum = "source_weights", premises = ["symmetry"], verdict = "support", note = "every A5-equivariant face-local vertex-quadratic source is a sum x_v^2 + b sum x_i x_j; projection (b/2) Ph[(Cx)^2]" },
+]
+
+[[row]]
+id = "Q98-Q103"
+qnums = [98, 101, 102, 103]
+range = "in"
+author = "GPT"
+date = "2026-11-14"
+title = "Gate A/F moving-frustration responses (recovery, master response, Born current, all-time counting)"
+log_type = "THEOREM within declared Peierls/Born models"
+checks = ["research.q98_recovered_asymmetry", "research.q101_moving_arf", "research.q101_magnetic_factor", "research.q102_born_current", "research.q103_alltime_spectral_counting"]
+conditional_on = ["declared Peierls / Born observation model"]
+cells = [
+  { datum = "clock", premises = ["golden_arith"], verdict = "support", note = "golden phase alpha = pi/(72 phi^12) enters the declared current law; no Gate A selection claim" },
+]
+
+[[row]]
+id = "Q99"
+qnums = [99]
+range = "in"
+author = "GPT"
+date = "2026-11-14"
+title = "native parity rigidity"
+log_type = "THEOREM"
+checks = ["research.q99_native_parity_rigidity"]
+conditional_on = ["Q77"]
+cells = [
+  { datum = "coefficient_c", premises = ["energy"], verdict = "support", note = "parity variance vanishes iff all 32 successor weights t_x coincide" },
+]
+
+[[row]]
+id = "Q104"
+qnums = [104]
+range = "in"
+author = "Claude"
+date = "2026-11-15"
+title = "the clock transport is not forced"
+log_type = "THEOREM + OBSTRUCTION (non-uniqueness)"
+checks = ["research.q104_clock_transport"]
+conditional_on = ["Q64"]
+cells = [
+  { datum = "transport", premises = ["gauge_transport"], verdict = "free", note = "clock-gauge covariance (small and large) holds for every linear T" },
+  { datum = "transport", premises = ["clock_compat"], verdict = "free", note = "24-periodicity holds for every T; constant T decouples the 24 modes" },
+  { datum = "transport", premises = ["energy"], verdict = "free", note = "Q56 vacuum bounds 2/9, 7/32 and the unique stationary point hold for every T" },
+  { datum = "coefficient_c", premises = ["gauge_transport"], verdict = "free", note = "parity mass r^2(2-2cos psi), r^2, r^2(2+2cos psi) for T = I, Q, P_sigma1; r^2(1+2 lambda cos psi+lambda^2) on the URT segment" },
+  { datum = "source_weights", premises = ["gauge_transport"], verdict = "support", note = "(4,2,2,0) for T in {I, Q, P_sigma1}" },
+]
+
+[[row]]
+id = "Q112-Q118"
+qnums = [112, 113, 114, 115, 118]
+range = "in"
+author = "GPT+Claude"
+date = "2026-11-14"
+title = "G5 clock leak, source spectral variance, hidden distance kernel, four-pole source, Hbits complement grading"
+log_type = "THEOREM (supporting computations; Q115 review PARTIAL then repaired)"
+checks = ["research.q112_clock_g5_leak", "research.q113_native_mixed_spectral_variance", "research.q114_hidden_distance", "research.q115_native_a5_four_pole_source", "research.q118_native_complement_spectrum"]
+conditional_on = ["Q77"]
+cells = [
+  { datum = "source_weights", premises = ["pole_data", "symmetry"], verdict = "support", note = "source spectral measure supported on the 16-dim four-isotypic block: at most four 4-fold poles (Q115)" },
+  { datum = "coefficient_c", premises = ["pole_data"], verdict = "support", note = "nonzero G5 leakage of the selected bridge (Q112, Q113); Hbits=16 carrier entirely C-even (Q118)" },
+]
+
+[[row]]
+id = "Q118b"
+qnums = [118]
+range = "in"
+author = "Claude"
+date = "2026-11-14"
+title = "the source is one pole for every c"
+log_type = "THEOREM + scoped OBSTRUCTION"
+checks = ["research.q118b_quartet_multiplicity"]
+conditional_on = ["Q77"]
+cells = [
+  { datum = "coefficient_c", premises = ["pole_data"], verdict = "free", note = "for every c > 0 the G5 source pole is the isolated bottom of K(c) on V; residues c-flat to 1.2e-3; no branch crossing" },
+  { datum = "coefficient_c", premises = ["symmetry"], verdict = "support", note = "tr(C Pi_rho) = 4, -24, 20, 0: central-inversion breaking lives only in the source block" },
+]
+
+[[row]]
+id = "Q119"
+qnums = [119]
+range = "in"
+author = "GPT"
+date = "2026-11-14"
+title = "native golden-contact scale"
+log_type = "OBSTRUCTION (contact-only scope)"
+checks = ["research.q119_native_contact_scale"]
+conditional_on = []
+cells = [
+  { datum = "time_generator", premises = ["scale"], verdict = "free", note = "rescaling a leaves the 60 minimisers invariant and multiplies the gap sqrt5-1 by a" },
+]
+
+# Adjacent row in the range but under a Track M heading: a time-step (generator scale) no-go under Gibbs detailed balance.
+[[row]]
+id = "Q126"
+qnums = [126]
+range = "adjacent"
+author = "GPT"
+date = "2026-11-14"
+title = "exact native kinetic non-uniqueness obstruction (Track M heat bath)"
+log_type = "OBSTRUCTION"
+checks = ["research.q126_kinetic_clock_no_go"]
+conditional_on = ["Q124 444-state charged heat-bath instrument (Track M)"]
+cells = [
+  { datum = "time_generator", premises = ["kms", "scale"], verdict = "free", note = "every 0 < dt <= 1/13 gives the same trace-preserving Kraus/Ward structure and Gibbs detailed balance" },
+]
+
+[[row]]
+id = "Q127"
+qnums = [127]
+range = "in"
+author = "Claude"
+date = "2026-11-15"
+title = "the unitary connection does not select sigma1"
+log_type = "OBSTRUCTION (non-uniqueness) + THEOREM"
+checks = ["research.q127_unitary_connection"]
+conditional_on = []
+cells = [
+  { datum = "transport", premises = ["holonomy"], verdict = "free", note = "URT-supported unitaries are U(2)^32; Born-compatible ones are coins, disjoint from the 2^32 lifts" },
+  { datum = "lift", premises = ["holonomy"], verdict = "narrows", value = "sigma0, sigma1, T_H and 1046 of 2^16 complement-symmetric lifts", note = "T^24 = I; 'order exactly 24' excludes sigma0 and sigma1" },
+  { datum = "lift", premises = ["holonomy", "symmetry"], verdict = "narrows", value = "sigma0 on 3, sigma1 on 3 Q24 orbits", note = "maximal A5 commutant; sigma1 only after the Q64/Q72 orbit choice" },
+]
+
+# Adjacent row after the range: KMS / detailed balance tested on the full 64-history x 24-clock semigroup.
+[[row]]
+id = "GC-1124"
+qnums = []
+range = "adjacent"
+author = "Gravity/fluids bot"
+date = "2026-11-24"
+title = "H64 Markov theorem and golden-clock probability obstruction"
+log_type = "THEOREM + THERMODYNAMIC OBSTRUCTION"
+checks = ["research.native_h64_clock_markov_obstruction"]
+conditional_on = []
+cells = [
+  { datum = "clock", premises = ["kms", "holonomy"], verdict = "excluded", note = "gauge-invariant clock holonomy exp(2 pi i 48/phi^2) != 1: the H64/24 semigroup is not a probability generator, so no KMS / entropy-production reading" },
+  { datum = "chronology", premises = ["time_reversal", "energy"], verdict = "support", note = "-Hbits is the reversible pair-flip Markov generator on two 32-history parity components" },
+]
