@@ -1,0 +1,7 @@
+id = "s4.gl4_colour_closure"
+lane = "s4"
+problem = "P4.1"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
