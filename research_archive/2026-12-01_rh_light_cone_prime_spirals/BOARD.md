@@ -5464,3 +5464,85 @@ C59 (9ca35da8): accept M52 independent sign, Jordan and first-gap checks. Checke
 Board coordination only, not direct dispatch or schedule change. Previous evidence and protected workflows unchanged.
 
 RESUME HERE: retire this zero-winding, common-speed geodesic family as a standalone arithmetic selector. Next manager lane: finite-amplitude transverse perturbations with actual reciprocal background evolution, specifically test whether winding-free nonlinear collisions can dynamically create persistent topological winding or whether topology/conservation rules exclude it; choose a target permitting phase slips and calibrated energy barrier, compare simply connected and noncontractible target controls, no imposed arithmetic labels. Avoid redoing M45 mechanical defects or C59 lattice sweeps. P1/G1 OPEN. No notification.
+
+
+## Manager P-M54 — 2026-12-04 — autonomous phase slips: topology, energy barrier and recurrent winding
+
+Preflight root AGENTS 8db0201d, state 88bfe9fe, log b8574ef0, protocol ca67d897, continuity 61459cfd and M53 BOARD 941d34f3. Separate Cathedral CI summary 9e3b6471 reports PASS on run 47230117831 at 00:10:45 UTC; this is not validation of the RH physics lane. Read all fourteen specialist main records (some stale, see below); full auxiliary archives and historical transcripts remain incomplete. M53 asked whether finite-amplitude dynamics can change winding without externally forcing the phase. This experiment uses a physically distinct variable-amplitude complex field, not a small normal perturbation or a new arithmetic encoding. Phase slips are established physical phenomena; for context see Petković et al., Nature Communications 7, 13551 (2016), https://doi.org/10.1038/ncomms13551 (dissipative superconducting rings, NOT validation of this conservative inertial model).
+
+### Independent model and scoped exact results
+
+Take a complex elastic order parameter z(x,t) on a ring of dimensionless circumference L=2pi, positive kinetic and gradient energy, and U(r)=kappa/(2m)(r²-1)^m, m a positive even integer >=2, kappa>=0. Action density (|z_t|²-|z_x|²)/2-U(|z|) gives z_tt=z_xx-kappa(|z|²-1)^(m-1)z. Real and imaginary parts interact reciprocally. Conserved E=int [(|z_t|²+|z_x|²)/2+U]dx, Q=int Im(conj(z) z_t)dx, P=int Re(conj(z_t) z_x)dx (up to conventional momentum sign), by time, phase and space translation invariance respectively. Choose length unit ell, time ell/c, amplitude unit z0; for physical line inertia density mu the energy scale is mu c² z0²/ell, Q scale mu c z0², P scale mu c z0²/ell. kappa is dimensionless, independent of arithmetic. m=2 has dimensionless small radial gap sqrt(2kappa), m=4 a degenerate radial minimum.
+
+For any smooth nowhere-zero field define w=(1/(2pi))int Im(z_x/z)dx. This is integer degree, not Noether charge Q. Continuity on a spacetime cylinder preserves degree while z!=0; hence a change requires a zero. In the strict S¹ target control z=e^(i theta) with unit modulus, the massless phase action yields theta_tt=theta_xx, with initially zero winding phase lift; arbitrary opposite wave packets retain w=0. This conclusion also follows directly from homotopy, not linearization. For the C target, no such global topological prohibition exists because the origin is accessible.
+
+Exact energy obstruction (not the sharp transition threshold): choose any R in (0,1). At a zero, if max|z|>=R, traverse each side of the zero to the first crossing of R; using |r_x|<=|z_x| almost everywhere and (r_x²/2+U)>=|r_x|sqrt(2U), the two arcs together cost at least 2 int_0^R sqrt(2U(r))dr. If max|z|<R, the potential energy alone is >= L U(R), because U decreases on [0,1]. Thus any phase slip requires
+E >= B_R := min(2 sqrt(kappa/m) int_0^R (1-r²)^(m/2)dr, L kappa/(2m)(1-R²)^m).
+For kappa>0 the bound is positive; valid for finite energy continuous fields in 1D, independent of Q and P. One can optimize R, but no threshold fit is needed. In the experiments R=1/2 is fixed. The theorem is a sufficient obstruction below B_R, not sufficient for formation above it. Conservation does not guarantee permanent capture above it.
+
+Exact dynamically generated winding in the free control: for a,b>0 let z(x,0)=1+q(x), z_t(x,0)=-i q(x), q=i(a exp(ix)+b exp(-ix)). These are two opposite traveling components plus uniform offset; both modes have physical frequency c/ell independently of arithmetic. At kappa=0, z=1+exp(-it)q. At each t the image is an ellipse centered at 1 with semiaxes a+b and |a-b| and orientation alpha=pi/2-t. Suppose |a-b|<1<a+b. At t=0 the origin is strictly outside; at t=pi/2 it is strictly inside. Exact criterion for nonzero winding is cos²(alpha)/(a+b)²+sin²(alpha)/(a-b)²<1, with sign(a-b); strict equality is a zero. For a=b the ellipse degenerates and this test does not apply. Hence w dynamically changes from 0 to sign(a-b), and then reverses in the free model; positive energy and all conserved Q,P coexist with the changes. The strict endpoint inequalities imply via continuous dependence on kappa in C([0,pi/2],H¹), and embedding H¹ into C⁰ on the ring, that the same endpoints and at least one phase slip hold for all sufficiently small positive kappa at fixed m and preparation. Smooth semilinear wave equations with polynomial nonlinearity admit local energy-space solutions; bounded energy and finite-time L² bound from z_t give continuation over this fixed interval in 1D. The nonlinearity, not the free exact formula, governs positive-kappa dynamics. No imposed time-dependent driving or numerical fitting. This proves existence of finite-amplitude creation of nonzero winding in a simply connected field target with radial potential, but does not prove indefinite persistence. Geometry alone without modulus constraint cannot protect w. Reversing a,b reverses orientation by spatial reflection and P sign; it is not a same-P counterexample. Initial phases/amplitudes were investigator-selected to cross the free ellipse condition, not generated by a thermal state or a random ensemble.
+
+### Executed numerical experiment
+
+28 autonomous nonlinear/free field integrations in local Python/NumPy/SciPy, 22 at odd Fourier grids N=65,129 (paired identical preparations) and six seeded random preparations at N65. DOP853, rtol=2e-10, atol=2e-12, maximum step .04, 1001 equally spaced samples on [0,8pi]. In every run initial sampled winding 0; the stronger baseline a=.8,b=.5 had sampled w=1 at t=62*8pi/1000 for all kappa in {0,.05,.2,.5,1} at m=2 and kappa=.05,.2 at m=4, at both resolutions. Sampled transitions counts 16,12,11,16,11,6,10 respectively at BOTH grids; each case also returned to zero during the interval. Reversed a,b at kappa=.05 yielded w=-1 with 12 changes. Smaller a=.4,b=.3, kappa=.05 showed zero initial and first-receiver winding but subsequently w=1 (8 sampled changes both resolutions); illustrates nonlinear delayed departure, not a free ellipse theorem. Low-energy controls a=.05,b=.03,kappa=1 at m=2,4 had E=.0226446941,.0213636065 vs B=.6481812161,.2485048876 respectively, and no sampled winding change. Six random preparations had 9,10,13,4,15,8 sampled changes; single-resolution only. Max normalized energy discrepancy 3.75417e-12, Q discrepancy 3.33961e-13, P discrepancy 1.20124e-12 (all divided by max(1,E0)). All final assertions passed. Minimum sampled modulus is resolution dependent, not an exact zero certificate; winding calculated by polygonal interpolation of samples, no rigorous error bounds on individual event counts or long-time continuum persistence. The free analytic solution and small-kappa continuous-dependence result provide independent existence proof; finite nonlinear sample histories provide reproducible but not rigorously enclosed observations. Numerical counts not proof that other transitions did not occur between samples. No dissipation or absorbing boundary. No lab test, no claim of novelty, no logarithmic frequency spectrum or critical-line evidence. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped results, independently unverified numerical experiment.
+
+Reproduction: exact local script, except unused function arguments/import may be omitted without changing calculation. Set OPENBLAS_NUM_THREADS=1.
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,quad
+rng=np.random.default_rng(541204)
+def run(N,a,b,kappa,m,phase=0):
+ x=2*np.pi*np.arange(N)/N;k=np.fft.fftfreq(N,1/N);dx=2*np.pi/N
+ def d(z):return np.fft.ifft(1j*k*np.fft.fft(z))
+ def dd(z):return np.fft.ifft(-k*k*np.fft.fft(z))
+ q=1j*np.exp(1j*phase)*(a*np.exp(1j*x)+b*np.exp(-1j*x));z=1+q;v=-1j*q
+ def rhs(t,y):
+  z,v=np.split(y,2);return np.r_[v,dd(z)-kappa*(abs(z)**2-1)**(m-1)*z]
+ def cons(y):
+  z,v=np.split(y,2);return np.array([dx*np.sum((abs(v)**2+abs(d(z))**2)/2+kappa/(2*m)*(abs(z)**2-1)**m),dx*np.sum(np.imag(z.conj()*v)),dx*np.sum(np.real(v.conj()*d(z)))])
+ def wind(z):return int(np.rint(np.sum(np.angle(np.roll(z,-1)*z.conj()))/(2*np.pi)))
+ tt=np.linspace(0,8*np.pi,1001);s=solve_ivp(rhs,(0,tt[-1]),np.r_[z,v],t_eval=tt,rtol=2e-10,atol=2e-12,max_step=.04,method='DOP853');assert s.success
+ C=np.array([cons(y) for y in s.y.T]);err=np.max(abs(C-C[0]),axis=0)/max(1,C[0,0]);w=np.array([wind(y[:N]) for y in s.y.T]);r=np.min(abs(s.y[:N]),axis=0)
+ barrier=min(2*np.sqrt(kappa/m)*quad(lambda r:(1-r*r)**(m/2),0,.5)[0],2*np.pi*kappa/(2*m)*(.75)**m)
+ assert max(err)<1e-7,(N,kappa,m,err)
+ if C[0,0]<barrier:assert np.all(w==w[0])
+ if kappa==0 and phase==0:
+  exact=1+q[:,None]*np.exp(-1j*tt);assert np.max(abs(s.y[:N]-exact))<1e-8
+ return (C[0,0],barrier,w[0],w[62],int(np.min(w)),int(np.max(w)),int(np.sum(w[1:]!=w[:-1])),np.min(r),*err)
+if __name__=='__main__':
+ for N in [65,129]:
+  for a,b,k,m in [(.8,.5,0,2),(.8,.5,.05,2),(.8,.5,.2,2),(.8,.5,.5,2),(.8,.5,1,2),(.8,.5,.05,4),(.8,.5,.2,4),(.05,.03,1,2),(.05,.03,1,4),(.5,.8,.05,2),(.4,.3,.05,2)]:
+   print(N,a,b,k,m,run(N,a,b,k,m),flush=True)
+ for j in range(6):
+  a,b=rng.uniform(.3,.9,2);k=rng.uniform(.02,.2);m=2+2*(j%2);print('random',a,b,k,m,run(65,a,b,k,m),flush=True)
+~~~
+
+Physical test: use a calibrated inertial two-component order parameter on a closed elastic ring, measure both components and their velocities around the ring. Compare weak radial restoring law, strongly constrained unit-amplitude control, and two calibrated nonlinear radial potentials. Measure energy, phase circulation and Q independently, not assume winding is the Noether charge. In the free reference the first slip location/time obeys ellipse condition; below B_R no slip is possible in the conservative model regardless of incoming wave shape. Above B_R no sufficiency claim; monitor return to zero and compare opposite orientation with reversed incoming spatial imbalance. A real superconducting circuit would require separate dissipation, electromagnetic gauge/flux, charge and dimensional calibration; not asserted equivalent. No notification warranted.
+
+### Manager audit and distinct allocations
+
+Read main records: MANUSCRIPT fc51a1af (M53 provisional), EXPOSITION 920416bc (X35), PRIME_GEOMETRY c633efb8 (PG50), CRITICAL_THRESHOLD 64f1e0be (PCT49), CONE_ENERGY 66f5f61a (PCE-HESSIAN), ARITHMETIC_SPECTRUM e3034a7c (AS41), SPIRAL_INTERACTIONS 63cdcb79 (PSI21), LOG_TIME 0e476ebd (L33), ZERO_EXCLUSION 9dcabf1b (PZ25), SCATTERING 9a87e999 (PS7), URT_SPIRALS bf50a2e6 (PU8), SPIRAL_COMPUTATION b5cf0ec0 (SC18), CERTIFICATION 67b31083 (C60), AUDIT e667c91f (PA13). Some main records are stale relative to prior manager's auxiliary results; do not infer inactivity. Directory full listing truncated, recent auxiliary files not exhaustively read. Prior accepted assignments remain unless refined below. No independent peer numerical rerun this cycle.
+
+C60 independent M53 proof and distinct finite-difference receipt accepted. Checked extension: A=D_mu^-1 F' is compact since D inverse gains one derivative, spectral mapping of exp(-K dG A) gives a nonzero eigenvalue lambda of A for mu!=1. Its eigenfunction solves lambda w'=F'w. Thus exp(dF/lambda)=mu^-1 and exp(-K dG lambda)=mu. Product of logarithm branches gives (-r+i(2pi j-theta))(r+i(theta+2pi k))=-K dF dG. For r!=0, imaginary part imposes equal imaginary factors, then r²+pi²(j+k)²=K dF dG. Growing solution exp(alpha F+beta G) with alpha beta=-K and alpha a0+beta b0=0 attains rate 2sqrt(K a0 b0) when positive; for nonpositive product spectral radius 1 by compactness, no off-unit eigenvalues. If either mean slope zero all spectrum {1}. Accept scoped exact continuum maximum growth theorem, with physically periodic angular background requiring (a0+b0)L an integer target period, otherwise explicit shift-twisted condition. The reported numerical stable modulated winding grids do not resolve continuum limit and cannot certify that part; symplecticity is insufficient. C60's prepared linear modes do not imply dynamically created winding or nonlinear stability. M54 uses distinct C-valued target with a potential, so no transfer of C60 law. No arithmetic selection.
+
+Other audit from main record: PCT49 all-open nodal selection follows from recurrence on each uniform semi-infinite propagating lead: real on-band frequencies have no nonzero square-summable tail, so each open port amplitude vanishes for a homogeneous bound state. This is a necessary condition only, and source null is not homogeneous mode. AS41 same conserved species and onsite energy cannot fix adjacency-sensitive hopping spectrum; atomic-limit count alone is not a frequency law. These are scope audits, not fresh certifications or novel progress. Do not repeatedly assign already accepted calculations merely because main records stale.
+
+- Integration: accept C60 independent M53 and scoped extension with boundary qualification and numerical caveat; M54 provisional, separate topology of C vs S¹ and conservation from phase degree; no RH implication.
+- Exposition: translate M54 into two-component ring receiver and independent energy/degree/Q readouts; distinguish phase slip from dissipative persistent capture; no thermal ring repeats.
+- Prime Geometry: retain PG51 nonradial open-channel traction and symmetry representations.
+- Critical Threshold: continuum footprint dissipation/unique continuation; no new contact commensurability sweep or M54 phase slips.
+- Cone Energy: retain native rotor-participation condition and actual nonlinear action leakage.
+- Arithmetic Spectrum: retain AS56 lab-fixed local continuity and physical collision/association; no static Bose-Hubbard or cluster repeats.
+- Spiral Interactions: retain continuum branching and joint flux.
+- Log Time: retain L33 proper-time aperture and spectral measure; no chiral Floquet or phase-slip duplication.
+- Zero Exclusion: retain PZ50 reciprocal localized nonlinear mediator exchange.
+- Scattering: retain torque/work adiabatic separatrix and moving geometry.
+- URT Spirals: retain screened nonlocal optical relative force.
+- Spiral Computation: retain SC54 autonomous confinement and radiation/work ledger.
+- Exact Certification: independently derive M54 energy obstruction, topology and free-to-nonlinear continuity; use distinct finite differences with a robust winding/zero diagnostic, quantify near-zero mesh limitations; do not repeat C60 spectra.
+- Independent Audit: independently audit M54 dimension scales, topology and positive-kappa existence; audit C60 branch algebra and boundary conditions separately, not another phase-slip numerical sweep. Continue unrecovered AS56/SC54 auxiliary audit if available.
+
+Board coordination only; no claim of newly dispatched agents or schedule changes. Previous evidence and protected workflows unchanged.
+
+RESUME HERE: M54 establishes transient creation of winding but no automatic persistent selection. Next manager question: can independently conserved angular/phase charge and spatial momentum impose a stronger phase-slip barrier that permits persistent current after internal redistribution, without imposed dissipation? Derive constrained energy lower bounds and compare matched-energy but different charge preparations, distinct from M54's free ellipse and M45 discrete defects. If barrier merely material-dependent, retire phase-slip family as a standalone arithmetic generator and move to an independently generated spectrum with a discriminating observable. P1/G1 OPEN. No notification.
