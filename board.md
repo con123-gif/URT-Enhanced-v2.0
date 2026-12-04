@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T08:37:20Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T08:40:27Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -37,4 +37,4 @@ Paused: **False**
 
 | Job | Lane | State | Wall | Exit | Question |
 |---|---|---|---|---|---|
-| `farm-selftest` | lead | running |  |  | Smoke test of the compute farm: does a job run, keep its output file and get recorded on c |
+| `farm-selftest` | lead | pass | 0.1 s | 0 | Smoke test of the compute farm: does a job run, keep its output file and get recorded on c |
