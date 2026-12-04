@@ -1,0 +1,7 @@
+id = "s4.a5_brackets_jacobi"
+lane = "s4"
+problem = "P4.2"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
