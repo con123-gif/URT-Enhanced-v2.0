@@ -1,0 +1,7 @@
+id = "redteam.review_s4_gl4_colour_closure"
+lane = "redteam"
+problem = "P4.1"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

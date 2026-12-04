@@ -4,7 +4,7 @@
 - Lane: s4
 - Type: CLASSIFICATION (with an OBSTRUCTION as corollary)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: pending
+- Review: agreed (red team, 2026-12-04: independent re-derivation, check `redteam.review_s4_gl4_colour_closure`; four nits, no statement changes; see `REVIEW.md`)
 - Executed: sandbox 2026-12-04 (exit 0, 1.5 s with python-flint; 3.2 s on the stdlib `fractions` fallback, 72 checks); team CI: pending
 - Check: `s4.gl4_colour_closure`
 
