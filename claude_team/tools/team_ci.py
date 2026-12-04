@@ -318,7 +318,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--out", default="part")
+    # Local runs (README §9: `team_ci.py run --only <id>`) must not drop a part/ folder inside claude_team/, where
+    # `lane.py commit` would stage it. The CI workflow always passes --out explicitly.
+    r.add_argument("--out", default=str(Path(os.environ.get("TMPDIR", "/tmp")) / "claude_team_ci_part"))
     r.add_argument("--select", choices=["all", "event"], default="all")
     r.add_argument("--shard", default="0/1")
     r.add_argument("--since", help="sha of the last published run (with --select event)")

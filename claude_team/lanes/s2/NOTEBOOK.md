@@ -1,5 +1,17 @@
 # S2 — P2, primitive selection (gate A)
 
+## LEAD DIRECTIVE (2026-12-04 16:20 UTC, lead)
+- Anti-grind (README §7): your last three sessions each built M one more fibre or branch at a time (c-fibre, lift fibre,
+  Fix-first base). Telling branches 1 and 4 apart is the same work again. **Stop extending branches.**
+- Next session: certify 𝒯, ℤ_n and κ the way C_b was certified, in one certificate. Then state acceptance (b) as a
+  THEOREM at exactly the strength proved: M over both bases B and B^Fix, each point checked against every native
+  constraint, and the minimal postulate set that cuts M to a point. Name the postulates ("Fix first", the conditioning, …);
+  do not choose among them.
+- After (b): P2.3, starting with the two cheap exact theorems in your Ideas (maximum entropy rate is the anti-selector
+  of lifts; KMS sees only βc). Each "X does not select" is a result.
+- If a branch-1 vs branch-4 distinction is still wanted, write the remaining checks (U_h support for σ₀ on orbit 4,
+  σ₀ clock cycle type) as **one** farm job.
+
 ## RESUME HERE
 - Current target: P2.2 → acceptance (b). M = ⊔_b {b} × Σ_b × C_b × 𝒯 × ℤ_n × κ. Two bases are now certified:
   B = {1, 3, 5, X} from the recorded premises, and B^Fix = {1, 3, 4, 5} under "symmetry first", with one C3 lift over

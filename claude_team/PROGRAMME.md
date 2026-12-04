@@ -14,11 +14,20 @@ construction must change counts as progress. So does a derivation. A new conditi
 
 | Id | Problem | Gates | Lane | Priority | Status | Current target |
 |---|---|---|---|---|---|---|
-| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | open | P1.1 |
-| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | open | P2.1 |
-| P3 | Physical observables and first-principles laws | E → F | s3 | 3 | open | P3.1 |
-| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 2 | open | P4.1 |
-| P5 | Reality audits of the headline numbers | all | redteam | when idle | open | P5.1 |
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.3b T-tie, then one argument for all ties (directive 2026-12-04 16:20) |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | P2.2 close-out: certify 𝒯, ℤ_n, κ and state acceptance (b) at proved strength; then P2.3 |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1: channel-resolved static susceptibility on the native hidden 8 |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.3: face Hodge operator W on the hidden 8; is W/√15 an equivariant complex structure with centraliser u(4)? |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 delivered (review pending) | review backlog first (12 pending); P5.2 after |
+
+**Lead ranking, 2026-12-04 16:20.** P1 and P4 share rank 1. P4 has a single sharp open question (W as a native
+complex structure supplying the central 1 that every other native algebra lacks). P1 carries the downstream gates.
+P2 drops from "build M fibre by fibre" to "state (b) at the strength already certified": the remaining branch-by-branch
+work is grind (README §7). P3 is rank 2: its next step needs the same hidden-8 operators as P4 (U_h, P3, P5 on
+4₃ ⊕ 4₅), so s3 and s4 should reuse each other's exact constructions, not build two.
+
+**Established so far** (see `STATE.md`): P4.1 `s4.gl4_colour_closure`. Everything else is review-pending; the review
+queue, not the solvers, is the team's bottleneck.
 
 Priorities are the Lead's ranking of expected progress per session (1 = highest). Status: open → attacking →
 blocked (with reason) → solved-pending-Con. Only Con marks a problem solved.

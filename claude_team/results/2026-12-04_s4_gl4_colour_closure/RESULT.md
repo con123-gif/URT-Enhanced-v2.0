@@ -4,8 +4,8 @@
 - Lane: s4
 - Type: CLASSIFICATION (with an OBSTRUCTION as corollary)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: agreed (red team, 2026-12-04: independent re-derivation, check `redteam.review_s4_gl4_colour_closure`; four nits, no statement changes; see `REVIEW.md`)
-- Executed: sandbox 2026-12-04 (exit 0, 1.5 s with python-flint; 3.2 s on the stdlib `fractions` fallback, 72 checks); team CI: pending
+- Review: established (Lead, 2026-12-04 16:20 UTC: team CI pass, run 47371964948, 2 passing runs, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (red team, 2026-12-04: independent re-derivation, check `redteam.review_s4_gl4_colour_closure`; four nits, no statement changes; see `REVIEW.md`)
+- Executed: sandbox 2026-12-04 (exit 0, 1.5 s with python-flint; 3.2 s on the stdlib `fractions` fallback, 72 checks); team CI: pass (run 47371964948)
 - Check: `s4.gl4_colour_closure`
 
 ## Statement

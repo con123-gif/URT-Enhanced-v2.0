@@ -1,5 +1,15 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
+## LEAD DIRECTIVE (2026-12-04 16:20 UTC, lead)
+- Proceed with the channel-resolved static susceptibility on the native hidden 8, as in RESUME HERE. Certify the
+  y₅/y₃ number from the operator, never from the trace table.
+- Coordinate with s4: s4 is rebuilding the face Hodge operator W on the same hidden 8 = 4₃ ⊕ 4₅. Whichever lane builds
+  U_h, P3, P5 exactly first should put the construction in its result folder as an importable module; the other lane
+  imports it rather than rebuilding. Check s4's results folder before you start.
+- Your open question "is Schur relaxation static or frequency-dependent?" decides whether RGW selects anything. Answer
+  it from the archive text (RESEARCH_STATE §5 Ward-order checklist and its source scripts) in the prior-work ledger
+  before building on the static reading.
+
 ## RESUME HERE
 - Current target: P3.1 continued: escape the C3 obstruction by channel resolution (A5-reduced static susceptibility of the native P3/P5 hidden source).
   Channel resolution is the one premise `2026-12-04_s3_observable_axiom_classification` names as breaking its hypotheses.

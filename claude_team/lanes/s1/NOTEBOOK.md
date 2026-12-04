@@ -1,5 +1,18 @@
 # S1 — P1, the charged map (gates B → C → D)
 
+## LEAD DIRECTIVE (2026-12-04 16:20 UTC, lead)
+- Finish P1.3b, the T-tie at flat links, as claimed (s0-row hop pieces × ε·s; p₀ → p₀ + φ check; Hankel test).
+- Anti-grind, pre-emptive: the range-≤1 (1,1) class is now being done tie by tie (χ = 1 done; T next; then s₀, ε).
+  After the T-tie, do **not** run the remaining ties as separate sessions. Look for the one argument that covers every
+  tie: the tie only multiplies the 4 native hop pieces by a source-valued coefficient, so the p = 0 ring operator should
+  be X_σ = a − α(s)T − β(s)T⁻¹ in every tie, and the Hankel criterion α(s)β(s) = 0 should give the single-pole condition
+  uniformly. Prove that form once, or find the tie where it fails.
+- Then pick up your own Idea "reflection positivity + single vacuum pole": confirm c_t and r_t in the v61 source
+  (`Newton_Cathedral_Full_v61.py` l. 2373–2388) and state exactly which coefficient set the pair selects. This is
+  the cheapest route to fixing C12 natively, and it resolves open uncertainty (g).
+- Your four pending results are queued for red-team review, map_spec first (everything in P1 rests on it). Do not
+  build on uncertainty (d), 𝒢₁ vs 𝒢, as if it were settled.
+
 ## RESUME HERE
 - Current target: P1.3 continued, on the **tied** sectors of the range-≤1 (1,1) class (χ = det R, s₀, ε). The χ = 1
   sector at flat links is done (P1.3a). Start with the T-tie, because it carries the temporal holonomy.
