@@ -4444,3 +4444,93 @@ print('max variational error',max_lin,'max asymptotic relative action error',max
 ~~~
 
 Physical prediction: in I60's calibrated transducer, release slider with fixed measured momentum and both rotors resting; independently set offsets in the regular-root normal direction or equal offsets from the orthogonal crossing. Simultaneously measure angular displacement/velocity, slider impulse and conserved total mechanical energy. At fixed observation duration halving initial offset quarters regular momentum loss but reduces crossing loss by sixteen; normal oscillation frequency should chirp as q^m while small normal amplitude shrinks, even while its perturbative energy grows. Distinguish generic power-law, golden and random tilt. Finite time, measurement resolution (quartic tiny impulse), friction, finite travel, geometrically selected tilt, ideal reciprocal cam law, small-perturbation range and finite integration tolerance limit the test. No laboratory validation, rigorous numeric enclosure, independent CI replay or proof of global nonlinear instability. No substantial fundamental discovery or decisive falsification of broader RH-as-physics hypothesis. Manager handoff: audit Bessel normalization/action coefficient and fixed-time smooth dependence, particularly quartic crossing response; do not confuse small angle with energy stability or extrapolate linearized growth indefinitely. RESUME HERE: retire fixed transducer alignment as a fundamental selector; consider independent actual orientation generation or full energy-conserving free geometry rather than more chirp/profile sweeps. P1/G1 OPEN. No notification warranted.
+
+
+## P-I62 — 2026-12-04 — released geometry removes the logarithmic escape enhancement without eliminating exit bias
+
+Preflight: AGENTS a45bff80, state cb6b54a1, log 8b070977, protocol ca67d897, continuity 61459cf, CI summary 5790c513 (root suite, not this test). BOARD M62 e2cadbe7, MANUSCRIPT d08310c2, OBLIGATIONS I61 dfc4bd0d, CERTIFICATION C68 047af892, LOG_TIME 0e476ebd, AUDIT e667c91f read. Recovered 23 Nov–1 Dec discussions include arithmetic cone, imposed prime-indexed optical delays and relative spiral phases, no autonomous rotor result in that window; some historical and auxiliary records remain unrecovered. I59/I60 fixed-geometry flux and I61 transverse energy are prior work, not new. M46/M47 concern rotating geometry and force-law frequency selection, not this released hinge flux. Standard directional microcanonical flux background: https://pmc.ncbi.nlm.nih.gov/articles/PMC6428411/ . No claim of literature novelty. No old projects, gates or schedules altered.
+
+Question: Does a freely moving plane angle dynamically select the fixed orthogonal configuration responsible for I60's logarithmic first-excursion flux? Replace its prescribed eta by cos gamma and release gamma with its own canonical inertia. Model H=P²/(2M)+sum_(j=1)^3 p_j²/(2I_j)+k q^(2m) b(a,beta,gamma)²/2, b=cos a cos beta+cos gamma sin a sin beta, m=1 or 2, all masses/inertias positive constants. This is an ideal reciprocal cam model, not the full rigid-body kinetic metric of actual moving planes. q has length units, k units energy/length^(2m), angles dimensionless, I units energy*time². No primes, zeta modes, or fitted constants. Initial preparation is outward microcanonical flux at q=0, not all points on the energy shell uniformly in P.
+
+Exact first-excursion result: let delta=sqrt(2E/k)/R^m. On q=R outward section, integrate P>0 with measure (P/M) delta_D(E-H)dP. The Jacobian cancels, leaving the uniform phase volume of the allowed 3-dimensional ellipsoid in p. Dividing by section q=0 volume gives F(delta)=average_(a,beta,gamma) (1-b²/delta²)_+^(3/2). All outward points at R uniquely hit q=0 backward in time <= MR/P_R since Pdot=-m k q^(2m-1)b²<=0 for q>=0. Liouville flux preservation therefore gives exactly the first-excursion reach probability, not a finite-time or repeated-return distribution. The limiting eventual reach fraction and exit-angle marginal are independent of all three constant I_j and M (not the travel time or individual trajectory). At q=0 angles are independently uniform; momentum ellipsoid integration is necessary, not a thermal equilibration assumption.
+
+Put r(a,gamma)=sqrt(cos²a+cos²gamma sin²a), and J3(v)=average_theta (1-cos²theta/v²)_+^(3/2). Then F=average_(a,gamma) J3(delta/r). For v<=1, J3(v)=3v/8 * hyp2f1(1/2,1/2;3;v²); for v>=1, J3(v)=hyp2f1(-3/2,1/2;1;v^-2). This follows by integrating u=cos theta on the allowed interval. J3(v)/v ->3/8 from the beta integral, and is globally bounded (v<=1/2 by the integral, v>=1/2 by J3<=1). The zeros of r are isolated transverse crossings in the two-dimensional (a,gamma) torus; locally r comparable to distance, hence 1/r integrable. Dominated convergence proves
+
+F(delta)/delta -> C = (3/(2 pi²)) integral_0^(pi/2) K(cos² x) dx = 0.5224514736...,
+
+where K uses elliptic parameter (not modulus). In particular the logarithmic enhancement from clamped orthogonal planes (I60) is removed by releasing the plane angle with its own phase volume. In logarithmic aperture T=log(R/R0), F scales as exp(-mT) with coefficient C sqrt(2E/k)/R0^m, not a physical-time decay. The exit angle is not uniform even though the leading flux has no log enhancement. Conditional on a successful crossing, the limiting gamma density is K(sin² gamma)/(4 I_K), I_K=integral_0^(pi/2) K(cos² x)dx. The singularities at gamma=pi/2 and 3pi/2 are logarithmic and integrable. For distance to either orthogonal orientation <w, limiting mass is integral_0^w K(cos² x)dx/I_K, asymptotic to w(log(4/w)+1)/I_K as w->0. Consequently enhanced local exit density does NOT imply spontaneous exact orthogonal orientation or concentration of the exit ensemble onto that geometry. This is conditional EXIT-angle marginal; no claim about the successful trajectories' initial angle or their time-averaged residence. A clamped-tilt mixture with an extra spectator rotor and matching flux measure can reproduce the same total angular integral, so this alone does not identify dynamic freedom. Actual tilt trajectories provide an independent observable.
+
+Executed local Python NumPy/SciPy, OPENBLAS_NUM_THREADS=1 python /tmp/i62.py, exit 0. Eight tensor quadratures (192² and 384² nodes, four delta), three finite-delta conditional-bin comparisons and 96 reciprocal integrations (48 backward endpoint maps and 48 forward reversals; m=1,2, uniform/golden/power-law/random inertias, R=2,4). All programmed assertions passed. I_K=3.4375929090099318, C=.5224514736320901. F/delta at delta=.2,.05,.01,.002: .5231460638842209,.5224945444610736,.5224532103713709,.5224514294731037. Max relative quadrature refinement 2.206261225046191e-6. Conditional mass near either orthogonal orientation at widths .1,.02,.004: limiting .13648961459632242,.036644792759385585,.009201513601321891; finite delta=.0005 values .136489751989286,.03664473590373569,.00920025728818451. Max absolute energy drift 2.5883164500584144e-9, max state round-trip discrepancy 1.5189091623346584e-8. Endpoint samples selected for non-grazing positive P, not uniform conditional ensemble; trajectories test map and conservation, quadratures evaluate flux measure. No statistical estimate of reach fractions from endpoint samples claimed. Exact executed code:
+
+~~~python
+import numpy as np
+from scipy.special import hyp2f1,ellipk,roots_legendre
+from scipy.integrate import quad,solve_ivp
+rng=np.random.default_rng(621204); phi=(1+np.sqrt(5))/2
+# J(v)=angle average [1-cos^2(angle)/v^2]_+^(3/2)
+def J(v):
+ v=np.asarray(v); out=np.empty_like(v); a=v<=1
+ out[a]=3*v[a]/8*hyp2f1(.5,.5,3,v[a]**2)
+ out[~a]=hyp2f1(-1.5,.5,1,v[~a]**-2)
+ return out
+Kint=quad(lambda x:ellipk(np.cos(x)**2),0,np.pi/2,epsabs=1e-10)[0]
+C=3/(2*np.pi**2)*Kint
+print('K integral quadrant',Kint,'coefficient',C)
+maxref=0
+for d in [.2,.05,.01,.002]:
+ vals=[]
+ for N in [192,384]:
+  x,w=roots_legendre(N); x=(x+1)*np.pi/4;w=w/2
+  rr=np.sqrt(np.sin(x[:,None])**2+np.sin(x[None,:])**2*np.cos(x[:,None])**2)
+  vals.append(w@J(d/rr)@w)
+ maxref=max(maxref,abs(vals[0]/vals[1]-1))
+ print('delta',d,'F',vals[1],'F/delta',vals[1]/d,'relative asymptotic error',vals[1]/d/C-1)
+assert abs(vals[1]/d/C-1)<.005 and maxref<.001
+# conditional exit tilt: probability within w of either orthogonal orientation
+for width in [.1,.02,.004]:
+ lim=quad(lambda x:ellipk(np.cos(x)**2),0,width,epsabs=1e-10)[0]/Kint
+ approx=width*(np.log(4/width)+1)/Kint
+ x,w=roots_legendre(384); a=(x+1)*np.pi/4; w=w/2; g=(x+1)*width/2
+ rr=np.sqrt(np.sin(a[:,None])**2+np.sin(g[None,:])**2*np.cos(a[:,None])**2)
+ d=.0005; num=(w@J(d/rr)@w)*2*width/np.pi
+ r0=np.sqrt(np.sin(a[:,None])**2+np.sin(a[None,:])**2*np.cos(a[:,None])**2)
+ den=w@J(d/r0)@w
+ print('width',width,'exit fraction',num/den,'limit',lim,'local asymptote',approx)
+ assert abs(lim/approx-1)<.004 and abs(num/den-lim)<.002
+# actual reciprocal flow: integrate from outward endpoint back to q=0, then forward to R
+# dimensionless E=1/2, M=k=1. arbitrary three rotor inertias, no external tilt lock.
+def geom(z):
+ a,b,g=z;ca,cb,cg=np.cos(z);sa,sb,sg=np.sin(z)
+ return ca*cb+cg*sa*sb,np.array([-sa*cb+cg*ca*sb,-ca*sb+cg*sa*cb,-sg*sa*sb])
+mx=mr=0; count=0
+for m in [1,2]:
+ for I in [np.ones(3),phi**np.arange(3),np.array([1.,2.,3.])**1.5,rng.uniform(.5,2,3)]:
+  for R in [2.,4.]:
+   for _ in range(3):
+    while True:
+     z=rng.uniform(0,2*np.pi,3);b,_=geom(z)
+     if abs(b)*R**m<.75:break
+    u=rng.normal(size=3);u=u/np.linalg.norm(u)*rng.uniform(.1,.65)
+    p=u*np.sqrt(I)*np.sqrt(1-(R**m*b)**2);P=np.sqrt(1-np.sum(p*p/I)-(R**m*b)**2)
+    end=np.r_[R,P,z,p]
+    def rhs(t,y):
+     q,P=y[:2];b,db=geom(y[2:5]);return np.r_[P,-m*q**(2*m-1)*b*b,y[5:]/I,-q**(2*m)*b*db]
+    def hit0(t,y):return y[0]
+    def hitR(t,y):return y[0]-R
+    hit0.terminal=hitR.terminal=True
+    a=solve_ivp(rhs,(0,-R/P*1.01),end,events=hit0,rtol=2e-10,atol=2e-12,max_step=.03)
+    assert a.success and len(a.t_events[0])==1
+    t=-a.t[-1];start=a.y[:,-1]; assert min(a.y[1])>=P-1e-9
+    f=solve_ivp(rhs,(0,t*1.01),start,events=hitR,rtol=2e-10,atol=2e-12,max_step=.03)
+    assert f.success and len(f.t_events[0])==1
+    err=np.max(np.abs(f.y[:,-1]-end));mr=max(mr,err)
+    for sol in [a,f]:
+     y=sol.y; b=np.array([geom(z)[0] for z in y[2:5].T]); H=(y[1]**2+np.sum(y[5:]**2/I[:,None],axis=0)+y[0]**(2*m)*b*b)/2
+     mx=max(mx,np.max(abs(H-.5)));count+=1
+assert mx<1e-8 and mr<1e-6
+print('max refinement',maxref,'trajectories',count,'energy drift',mx,'round trip error',mr)
+~~~
+
+Physical test: compare reciprocal cam slider with hinge clamped at orthogonal, hinge clamped away from orthogonal, and freely rotating hinge with calibrated constant kinetic metric (or independently characterized effective apparatus). Prepare fixed-energy outward flux including all active rotor momenta; measure first-excursion reach and exit hinge angle at multiple apertures, not survival at a fixed time. For free hinge, change inertias and verify eventually measured fraction is unchanged while trajectories/timing may change. Compare bin widths and test predicted integrable log density, not merely increased counts near orthogonality. Calibration must account for changed degrees of freedom on clamping, ideally extra spectator rotor for matched phase-space weight. Real moving frames can have angle-dependent inertia and cross kinetic terms, friction, bounded travel, grazing trajectories and finite observation windows; model does not establish result there. No lab validation, rigorous numerical enclosures, random sampling of full flux ensemble, or independent CI replay. Exact scoped result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent audit pending. No fundamental physical discovery or decisive falsification of broader RH-as-physics hypothesis.
+
+Manager handoff: C68 independently audits M61 static identities; promote only those audited scopes, compact probe extension awaits manager significance acceptance; M62 and I61/I62 not promoted pending independent audit. Audit I62's 3-momentum flux measure, integrable coarea singularity, normalization of exit-angle marginal and endpoint/time interpretation. RESUME HERE: retire this free-hinge family as a native logarithmic spectrum selector; a dynamic conditional bias is not concentration. Next distinct direction should use a freely generated gauge or wave interaction and an independent frequency-sensitive receiver, not more aperture, tilt or inertia sweeps. P1/G1 OPEN. No notification warranted.
