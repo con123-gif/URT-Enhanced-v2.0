@@ -4,8 +4,8 @@
 Checks are discovered from claude_team/results/*/check.toml (no shared registry, so lanes never conflict).
 
   run   --out PART [--select all|event] [--shard i/n] [--only ID ...] [--budget-minutes 40]
-        A push runs only the infra checks and the checks whose folders the push touched (--select event), so a
-        session gets its verdict in minutes. The hourly schedule runs everything, sharded across parallel jobs.
+        A push runs only the infra checks and the checks whose folders changed since the last published run
+        (--select event --since SHA), so a session gets its verdict in minutes. The hourly schedule runs everything, sharded across parallel jobs.
   merge --parts DIR... --out OUT [--state-dir .state]
         Combines the parts; checks not run this time carry their previous status forward (marked ↻), so the
         summary always lists every check. A gating check whose latest status is not pass makes the verdict FAIL.
@@ -66,27 +66,26 @@ def discover() -> tuple[list[dict], list[str]]:
     return checks, problems
 
 
-def touched_files() -> set[str] | None:
-    path = os.environ.get("GITHUB_EVENT_PATH")
-    if os.environ.get("GITHUB_EVENT_NAME") != "push" or not path or not Path(path).exists():
+def touched_files(since: str | None) -> set[str] | None:
+    """Files changed since the last published team-CI run (None = unknown, so run everything).
+
+    Using the last published run as the baseline, rather than this push's own commits, means that a run which
+    GitHub superseded while pending is still covered by the run that replaced it."""
+    if not since:
         return None
-    try:
-        ev = json.loads(Path(path).read_text())
-    except Exception:
+    ok = subprocess.run(["git", "cat-file", "-e", f"{since}^{{commit}}"], cwd=ROOT, capture_output=True)
+    if ok.returncode != 0:
         return None
-    commits = ev.get("commits") or []
-    if not commits or len(commits) >= 20:  # truncated payloads: run everything
+    p = subprocess.run(["git", "diff", "--name-only", since, "HEAD"], cwd=ROOT, text=True, capture_output=True)
+    if p.returncode != 0:
         return None
-    files: set[str] = set()
-    for c in commits:
-        files.update(c.get("added", []) + c.get("modified", []))
-    return files
+    return {line.strip() for line in p.stdout.splitlines() if line.strip()}
 
 
-def select(checks: list[dict], how: str) -> list[dict]:
+def select(checks: list[dict], how: str, since: str | None = None) -> list[dict]:
     if how != "event":
         return checks
-    files = touched_files()
+    files = touched_files(since)
     if files is None or any(f.startswith("claude_team/tools/") or f.startswith(".github/") for f in files):
         return checks
     return [c for c in checks if c["lane"] == "infra" or any(f.startswith(c["folder"] + "/") for f in files)]
@@ -122,7 +121,7 @@ def cmd_run(a) -> int:
     out = Path(a.out)
     (out / "logs").mkdir(parents=True, exist_ok=True)
     checks, problems = discover()
-    chosen = select(checks, a.select)
+    chosen = select(checks, a.select, a.since)
     if a.only:
         chosen = [c for c in chosen if c["id"] in a.only]
     i, n = (int(x) for x in a.shard.split("/"))
@@ -322,6 +321,7 @@ def main() -> int:
     r.add_argument("--out", default="part")
     r.add_argument("--select", choices=["all", "event"], default="all")
     r.add_argument("--shard", default="0/1")
+    r.add_argument("--since", help="sha of the last published run (with --select event)")
     r.add_argument("--only", nargs="*")
     r.add_argument("--budget-minutes", type=float, default=40)
     r.set_defaults(f=cmd_run)
