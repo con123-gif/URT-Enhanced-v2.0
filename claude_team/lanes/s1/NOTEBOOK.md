@@ -1,26 +1,23 @@
 # S1 — P1, the charged map (gates B → C → D)
 
 ## RESUME HERE
-- Current target: P1.2b (v61 route), the next matter class for the neutral (1,1) source factor: link-dressed
-  nearest-neighbour operators. These are gauge-covariant deformations T_l → T_l + δT_l of the hop terms, one complex
-  4×4 matrix per link. Deliver the exact dimension and basis of the deformations that are twisted-invariant under 𝒢₀,
-  for each of the four ties, under Hypothesis L.
-- Last completed step: P1.2a, in `claude_team/results/2026-12-04_s1_v61_site_matter_factor/` (check
-  `s1.v61_site_matter_factor`, sandbox 106 checks pass in 4.6 s). 𝒢₀ has 8 generators, each verified exactly on all
-  1056 link terms. It is site-transitive, and its spinor image is all of B3×ℤ2 (96 elements). The site-diagonal
-  matter factor is one-dimensional for every tie: γ5 (untied, and every R-even source), γ0 (tie to spatial inversion),
-  iγ5γ0 (tie to time reversal), 1 (tie to every antisymmetry). The (1,1) class is ℝ⁴, and its R-even part is exactly
-  a Wilson-mass shift.
-- Open uncertainty: (a) C3′, the charge unit, is still not fixed. (b) Answered: the v61 translations are
-  site-transitive (certified). (c) The Q55 eigenvalue-15 A5 type (Hopf route) is still uncertified. (d) New: does every
-  g ∈ 𝒢 have site-independent (s0, det R)? If so, the P- and T-tie rows extend from 𝒢₀ to the full 𝒢. (e) Hypothesis L
-  and the choice of tie are premises; neither is derived.
+- Current target: P1.3 on the range-≤1 neutral (1,1) class. For χ = 1 it is the five-coefficient Wilson family
+  h(θ; M, κ_s, r_s, κ_t, r_t) with source-dependent coefficients. Impose C11–C13 (pole, residue, normalisation) as
+  statements about how the spectrum of h moves with those coefficients. Keep the tied sectors (P, T, ε) as the only
+  place where new structure lives at this range.
+- Last completed step: P1.2b, in `claude_team/results/2026-12-04_s1_v61_link_dressed_deformations/` (check
+  `s1.v61_link_dressed_deformations`, sandbox exit 0, 100 checks, 33 s). Slice translations S₀(e_k) are verified exact
+  symmetries outside 𝒢₀; 𝒢₁ = ⟨𝒢₀, S₀⟩. Link-dressed deformations (528 × 32 real dims): under 𝒢₀ every tie gives 10;
+  under 𝒢₁ every tie gives 4 (2 spatial + 2 temporal). χ = 1 under 𝒢₁ is exactly span{K_s, W_s, K_t, W_t}, the native
+  hop pieces, and this bounds the full 𝒢. Tied rows: det R {γ5γ0, γ5γ0γ_k | iγ5, γ5γ0}; s0 {iγ0, γ0γ_k | i, iγ0};
+  ε {γ5, iγ5γ_k | γ5, iγ5γ0}. The T-tie contains the uniform temporal-holonomy direction i(γ0 − 1)s_l.
+- Open uncertainty: (a) C3′, the charge unit, is still not fixed. (c) The Q55 eigenvalue-15 A5 type (Hopf route) is
+  still uncertified. (d) Is 𝒢₁ all of 𝒢 modulo gauge? Do the P/T rows extend to 𝒢? (e) Hypothesis L and the tie are
+  premises; neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified.
 - Pending jobs: none.
-- Next: in the P1.2a certificate, `verify()` already computes the exact link map (l, cj) → (l′, cj′, quarter-turn q)
-  for every generator. Reuse it. The unknowns are A_l ∈ M4(ℂ) per link (with e^{iθ_l}A_l at the forward block and its
-  adjoint at the reverse block), and the condition is U A_l U⁻¹ = ε χ u A′_{l′} along each generator edge. Solve it
-  with the same signed-orbit method as Part C2, but on 528 × 16 complex unknowns. Watch the e^{+iθ}/e^{−iθ} pairing
-  and the quarter-turn phases.
+- Next: P1.3, R-even part first. Write h(θ; M_eff, κ_s, r_s, κ_t, r_t) at the flat and Q53 non-flat links, and decide
+  exactly (flint/arb) on which coefficient region the 4×4 site Schur kernel and the C12 pole persist. This is the
+  question MAP_SPEC C11–C13 asks of the (1,1) class.
 
 ## Ideas
 - Hopf route, cheap: rebuild the Q55 charge-n sheets from `research_archive/2026-11-12_q55_hopf_wilson/` and certify
@@ -34,12 +31,36 @@
 - The (2,2) neutral class has 29 invariants, 12 of them inversion-odd. If P1.3 finds the (1,1) class empty after the
   nonlinear constraints, (2,2) is the next class, and its parity-odd part is where a Δ-linear channel could live
   (C14).
-- P1.2b guess, to be tested and not claimed: the 𝒢₀-invariant link deformations may be exactly the variations of the
-  native hop parameters (spatial and temporal kinetic and Wilson coefficients). If so, the neutral (1,1) class up to
-  nearest-neighbour range only renormalises native v61 parameters. That would be an OBSTRUCTION: the §5 map would need
-  a charged class, longer range, or a new premise.
+- P1.2b guess, now tested (2026-12-04, P1.2b result): false for 𝒢₀ alone (10 dims; 6 Hamming-class temporal directions), true
+  for 𝒢₁ ⊃ 𝒢₀ and hence as an upper bound for the full 𝒢 (χ = 1 = exactly the 4 native hop pieces). So the untied
+  (1,1) class at range ≤ 1 only renormalises the archived Wilson coefficients.
+- Cheap: T-tie holonomy channel (P1.2b Cor. 3). The uniform temporal link-phase direction lies only in the χ = s0 space.
+  Check whether the native source action has a time-reversal tie: does the H64 source invert under t → −t of the
+  history clock? If it does, the R-odd source couples to the Polyakov phase e^{6iφ}. That is a neutral but U(1)-holonomy
+  channel, and might be the cleanest bridge to the photon projector (gate C).
+- For an explorer or the Lead: the P1.2a group 𝒢₀ missed slice translations, so other P1 lanes using 𝒢₀ should re-check
+  at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-04 11:23 UTC — s1 — P1.2b — CLASSIFICATION — link-dressed v61 deformations: 10 per tie under 𝒢₀, 4 per tie under 𝒢₁; χ = 1 is exactly the native hop structure
+- Task: P1.2b from RESUME HERE. All Hermitian operators linear in U_l with constant 4×4 dressing
+  (δh = Σ_l e^{iθ_l}γ5Γ_l + h.c., Γ_l ∈ M4(ℂ), 16 896 real dims), twisted-invariant under the lattice symmetries
+  (Hypothesis L) for each of the four ties.
+- Statement: The slice translations S₀(e_k) (shift only slice t = 0) are exact symmetries of the archived family that
+  are not in 𝒢₀; 𝒢₁ = ⟨𝒢₀, S₀⟩. Fixed-space dimension per tie: 10 under 𝒢₀ (2 spatial + 2 per temporal Hamming class),
+  4 under 𝒢₁ (2 spatial + 2 temporal, each Γ_l = s_l F(d_l)). The χ = 1 space under 𝒢₁ is exactly
+  span{γ_k/2, −1/2 | s_lγ0/16, −s_l/16}, the native kinetic and Wilson pieces, which bounds the full 𝒢. With P1.2a, the
+  χ = 1 (1,1) join at range ≤ 1 only shifts the five archived Wilson coefficients. Tied rows are γ5γ0-, iγ0- and
+  γ5-type. The T-tie contains the uniform temporal-holonomy direction; no tie contains a uniform spatial vector potential.
+- Evidence: check `s1.v61_link_dressed_deformations`. Executed in the sandbox (exit 0, 100 reported checks plus 40 473
+  inner assertions, 33 s) and via `team_ci.py run --only` (pass). Independent recount by Frobenius reciprocity
+  (stabiliser Burnside average, 28 cases) agrees; 16 basis vectors rebuilt as 192×192 operators, residual 6·10⁻¹⁶.
+  Team CI: pending at the time of writing.
+- Dead ends: 𝒢₀ alone is not enough at link level (6 spurious temporal directions). Not retried: linear
+  A5-equivariant maps (Q53). No shared-Queue item taken.
+- Next: P1.3 on the five-coefficient Wilson family (R-even part first).
+
 
 ### 2026-12-04 10:21 UTC — s1 — P1.2 — CLASSIFICATION — v61 site-diagonal matter factor of the (1,1) class: one-dimensional per tie; R-even part = Wilson-mass shift
 - Task: P1.2 from RESUME HERE, read as follows. Find the linear solution space of the neutral (1,1) class with
