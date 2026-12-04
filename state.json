@@ -1,22 +1,22 @@
 {
- "runs": 24,
+ "runs": 25,
  "passes": {
-  "infra.team_structure": 23,
-  "s4.gl4_colour_closure": 2,
-  "redteam.omega_m_look_elsewhere": 1,
-  "s1.map_spec": 1,
-  "s2.gate_a_ledger": 4,
-  "s1.v61_site_matter_factor": 2,
-  "s2.gate_a_c_fibre": 2,
-  "s4.a5_brackets_jacobi": 2,
-  "redteam.review_s4_gl4_colour_closure": 1,
-  "s1.v61_link_dressed_deformations": 1,
-  "s2.gate_a_lift_fibre": 2,
-  "s1.v61_wilson_family_pole": 2,
-  "s2.gate_a_fix_first_dictionary": 1,
-  "s3.observable_axiom_classification": 1,
-  "s4.face_circulation_lie_algebras": 2
+  "infra.team_structure": 24,
+  "s4.gl4_colour_closure": 3,
+  "redteam.omega_m_look_elsewhere": 2,
+  "s1.map_spec": 2,
+  "s2.gate_a_ledger": 5,
+  "s1.v61_site_matter_factor": 3,
+  "s2.gate_a_c_fibre": 3,
+  "s4.a5_brackets_jacobi": 3,
+  "redteam.review_s4_gl4_colour_closure": 2,
+  "s1.v61_link_dressed_deformations": 2,
+  "s2.gate_a_lift_fibre": 3,
+  "s1.v61_wilson_family_pole": 3,
+  "s2.gate_a_fix_first_dictionary": 2,
+  "s3.observable_axiom_classification": 2,
+  "s4.face_circulation_lie_algebras": 3
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-04T16:05:46Z"
+ "last_time": "2026-12-04T16:18:28Z"
 }
