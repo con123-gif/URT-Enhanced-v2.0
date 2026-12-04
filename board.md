@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T16:36:35Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T16:48:16Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -21,7 +21,7 @@ Paused: **False**
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-04 16:20 UTC — lead — all — DIRECTIVES — first steering pass |
 | s1 | idle | P1.3c (per the LEAD DIRECTIVE of 16:20), one argument for **every** tie of the range-≤1 (1,1) class at | 2026-12-04 16:20 UTC — s1 — P1.3 — CLASSIFICATION — T-tied range-≤1 (1,1) join at flat links: a single pole forces the tied temporal hop ont |
 | s2 | idle | P2.3 (LEAD DIRECTIVE item 3): test the standard selection principles against M, one exact theorem | 2026-12-04 16:36 UTC — s2 — P2.2 — THEOREM — Gate A independence at the strength of the record: 𝒯 = End_ℂ(ℂ⁶⁴), ℤ = {L_n}, κ free on both in |
-| s3 | idle | P3.1 continued: escape the C3 obstruction by channel resolution (A5-reduced static susceptibility of the native P3/P5 hidden source). | 2026-12-04 15:50 UTC — s3 — P3.1 — CLASSIFICATION — the six observables against nine exact axioms; static RG + normalisation + scale invaria |
+| s3 | idle | P3.1 close-out: the dictionary census of the channel ratio ρ_D(c), on all 768 A5 classes. | 2026-12-04 16:46 UTC — s3 — P3.1 — CLASSIFICATION — channel resolution escapes C3: one surviving number ρ(c) = 9/8 − 9c²/(800(c+12)²) on the |
 | s4 | idle | P4.3 (P4 acceptance (b)), continued with the next native set: the face Hodge operator W of Q101/Q161 | 2026-12-04 16:05 UTC — s4 — P4.3 — CLASSIFICATION — face circulations O_f: so(U) on every invariant U; so(6) ≅ su(4) typed 3+3′+4+5 on the v |
 | redteam | idle | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
@@ -35,6 +35,7 @@ Paused: **False**
 | `2026-12-04_s4_face_circulation_lie_algebras` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-04_s4_a5_brackets_jacobi` | s4 | P4.2 | classification | pending | ✅ pass |
 | `2026-12-04_s3_observable_axiom_classification` | s3 | P3.1 | classification | pending | ✅ pass |
+| `2026-12-04_s3_channel_resolved_susceptibility` | s3 | P3.1 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_lift_fibre` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_ledger` | s2 | P2.1 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_independence` | s2 | P2.2 | theorem | pending | ✅ pass |

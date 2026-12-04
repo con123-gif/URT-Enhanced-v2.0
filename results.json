@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T16:36:35Z",
- "run_id": "47377566768",
- "sha": "c0095f757696a8d3bf7c976f062386b861920882",
+ "time": "2026-12-04T16:48:16Z",
+ "run_id": "47379907015",
+ "sha": "5cdde7ee33f080ac2aa15a38e1a72253450f09f9",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.03,
-   "tail": "team structure: 8 lanes, 17 checks, 1 jobs, 0 violations",
-   "run_id": "47377566768",
+   "tail": "team structure: 8 lanes, 18 checks, 1 jobs, 0 violations",
+   "run_id": "47379907015",
    "carried": false
   },
   {
@@ -156,7 +156,7 @@
    "wall": 30.03,
    "tail": "    Q86        symmetry                     -> C_b: s2.gate_a_c_fibre\n    Q87        pole_data                    -> C_b: s2.gate_a_c_fibre\n    Q87        energy                       -> C_b: s2.gate_a_c_fibre\n    Q91        energy+bridge                -> C_b: s2.gate_a_c_fibre\n    Q92        clock_compat+golden_arith    -> C_b: s2.gate_a_c_fibre\n    Q99        energy                       -> C_b: s2.gate_a_c_fibre\n    Q104       gauge_transport              -> T4\n    Q112-Q118  pole_data                    -> C_b: s2.gate_a_c_fibre\n    Q118b      pole_data                    -> C_b: s2.gate_a_c_fibre\n    Q118b      symmetry                     -> C_b: s2.gate_a_c_fibre\n  transport: 4 cells\n    Q104       gauge_transport              -> T1\n    Q104       clock_compat                 -> T2\n    Q104       energy                       -> T3 (Q104 executed, Part A)\n    Q127       holonomy                     -> T5 (Q127 executed, Part A)\nPart P \u2014 postulate slots: necessity witnesses and candidates\n  slot: base (conditioning premise, optionally 'Fix first')  [s2.gate_a_c_fibre, s2.gate_a_fix_first_dictionary]\n  slot: lift on X (16 tied lifts)                            [s2.gate_a_lift_fibre]\n  slot: c on every branch                                    [s2.gate_a_c_fibre]\n  slot: T (clock transport)                                  [T1-T5 here]\n  slot: n (logarithm branch)                                 [N1-N6 here]\n  slot: R (time reading, >= 2 points)                        [Q59 C4, executed in Part A]\n  slot: kappa (kinetic scale)                                [K1-K2 here]\ntotal 29.7 s\nPASS s2.gate_a_independence: T = End_C(C^64) (classified), Z_n = {L_n} (classified), kappa free on both archived instruments; every ledger cell on these data covered; seven postulate slots each witnessed",
    "run_id": "47377566768",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_ledger",
@@ -185,6 +185,20 @@
    "tail": "  orbit X: Lik=16, Lin=16, C3=0, Fix=64, U=4096, Lik&Lin=16, Lik&C3=0, Lik&Fix=0, Lik&U=0, Lin&C3=0, Lin&Fix=0, Lin&U=0, C3&Fix=0, C3&U=0, Fix&U=0\n  covariance: Lik, Lin on all four branches and U on orbits 1, X map onto themselves under I, R, S\nPart D \u2014 the tie theorem and the 16 tied lifts on orbit X\n  768 classes: Lik ties = rank-1 blocks (ad = bc); rank-1 blocks per class [(0, 88), (2, 136), (4, 240), (6, 160), (8, 80), (10, 48), (12, 16)]; kinds {'cols': 944, 'rows': 2064, 'proportional': 496}; unique Lik lift on 88 classes (sigma_1 on orbits 1, 3, 5 exactly)\n  orbit X: tied bits [(3, 13, 18, 28), (7, 9, 22, 24)]; entries {2,2,5,5}; two identical-row + two identical-column blocks; 16 lifts in 9 cycle types {(1, 1, 2, 3, 20, 37): 4, (1, 1, 2, 3, 3, 20, 34): 2, (1, 1, 2, 3, 6, 20, 31): 2, (1, 1, 2, 20, 40): 2, (1, 1, 2, 3, 17, 20, 20): 2, (1, 1, 2, 3, 3, 6, 20, 28): 1, (1, 1, 2, 6, 20, 34): 1, (1, 1, 2, 3, 3, 17, 17, 20): 1, (1, 1, 2, 20, 20, 20): 1}\n  no cycle-type extremum is unique: fewest cycles (5) 2 lifts, most (8) 2, longest cycle (40) 2, smallest longest cycle (20) 4\nPart E \u2014 constrained composites F|C = argmax over C of F, F in {Lik, Lin}, C in {U, Fix, Fix&U}\n  orbit 1: Lik|U = Lin|U = Lik|Fix = Lin|Fix = Fix&U-constrained = sigma_1; Lik|Fix margin 6561/256\n  orbits 3, 5: Lik|Fix = Lin|Fix = sigma_1 (margins 81/16, 59049/1024); every U-constraint empty\n  orbit X: Lik|U = Lin|U = 16 lifts (the Q73 Part 4 carrier-pinched bridge does not break the tie);\n           Lik|Fix = Lin|Fix = 0x66999966 on all 8 classes, margin 36/25 over a unique runner-up,\n           at likelihood 1/400 of the unconstrained maximum; Lin 296 vs 312\n\nSUMMARY  Sigma_b under {Lik, Lin, C3, Fix, U} and all 31 conjunctions, exact, on all 32 classes of B:\nSUMMARY  orbit 1: every conjunction contains sigma_1; Lik = Lin = C3 = {sigma_1}; Fix&U = {sigma_1, 0x7fdffbfe}\nSUMMARY  orbit 3: Lik = Lin = C3 = {sigma_1}; U is empty (no lift preserves the im U_h support)\nSUMMARY  orbit 5: Lik = C3 = {sigma_1}; Lin = {0xffee77ff | 0xbbffffdd}, disjoint from Lik, C3, Fix; U empty\nSUMMARY  orbit X: Lik = Lin = 16 lifts; every other conjunction is empty; no conjunction gives one lift\nSUMMARY  tie theorem: Lik ties exactly at rank-1 blocks (all 768 classes); on X the 4 tied blocks have\nSUMMARY  identical rows or columns, so every symmetric per-block functional of S_D is tied there\nSUMMARY  symmetry first, then likelihood (argmax of Lik or Lin over the 64 <I,R,S>-fixed lifts) gives one lift\nSUMMARY  on every branch: sigma_1 on orbits 1, 3, 5; 0x66999966 on orbit X (cost 1/400 in likelihood there)\ntotal 27.4 s\n\nPASS (lift fibre Sigma_b over B = {1, 3, 5, X} classified as stated)",
    "run_id": "47373278901",
    "carried": true
+  },
+  {
+   "id": "s3.channel_resolved_susceptibility",
+   "lane": "s3",
+   "problem": "P3.1",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-04_s3_channel_resolved_susceptibility",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 2.11,
+   "tail": "Part 3: independent direct exact inversion of K_c on Walsh 2 (+) 3\n  ok ran U_h|hidden8 lies in V = Walsh 2 (+) 3 (35-dim, K_c-invariant)\n  ok c = 0: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 0: U^T K_c^+ U on hidden 8 = 1/18 P3 + 1/16 P5 exactly; rho = 9/8\n  ok c = 1: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 1: U^T K_c^+ U on hidden 8 = 2600/50697 P3 + 3/52 P5 exactly; rho = 152091/135200\n  ok c = 3: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 3: U^T K_c^+ U on hidden 8 = 1000/22491 P3 + 1/20 P5 exactly; rho = 22491/20000\n  ok c = 7/2: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 7/2: U^T K_c^+ U on hidden 8 = 12400/288153 P3 + 3/62 P5 exactly; rho = 864459/768800\nPart 4: the general channel-resolved classification (checks of the 'if' direction and of scope)\n  ok (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, |s| = 1\n  ok (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, |s| = 2\n  ok 5x5 instance: static Schur reduction preserves X = B*B and Y = B*H^-1 B as matrices\n  ok exact rational Cayley orthogonal U\n  ok pencil spectrum invariant under B -> BT (GL) and (H,B) -> (UHU^T, UB)\n  ok native c = 0: traced (m0, m-1) = (8, 17/36), rho = 9/8\n  ok isotropic (H, B) = ((288/17) I_8, I_8): same (m0, m-1) = (8, 17/36) but rho = 1\n  ok per-channel rescaling (t3, t5) = (2, 1/3) changes traced h_eff at c = 1\n  ok ... but the rescaled pencil (TYT, TXT) still has eigenvalues y3 on im P3 and y5 on im P5: rho unchanged\nValues:\n  selected orbit: rho(0) = 9/8, rho(1) = 152091/135200 ~ 1.124933432 , inf_c rho = 891/800\n  archived unselected-dictionary Kbar (c = 1; poles cited from the 2026-11-10 note): 152099/138320 ~ 1.099616831\n  ok recorded values\nPASS: s3.channel_resolved_susceptibility, 45 exact checks, 1.8 s",
+   "run_id": "47379907015",
+   "carried": false
   },
   {
    "id": "s3.observable_axiom_classification",

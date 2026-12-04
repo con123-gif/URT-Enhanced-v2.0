@@ -1,0 +1,54 @@
+Part 0: provenance and A5 structure
+  ok D0 = (0,2,4,6,10,9) is one of the 8 Q64-selected classes (engine recomputation)
+  ok P3, P5 are orthogonal projectors (d = 30)
+  ok rank P3 = rank P5 = 4
+  ok 60 distinct rotations on faces and on codes
+  ok P3, P5 (faces), M (codes x faces), H and Abar (codes) commute with all 60 rotations
+  ok character of A5 on im P3 and on im P5 is (4,0,1,-1,-1): hidden 8 = 4 (x) R^2, multiplicity space dim 2
+  ok Abar preserves every Walsh weight block
+  ok H = 2k(6-k) on Walsh block k
+  ok K_c kills the constant history for every c (K_c singular; the source avoids it)
+Part 1: the native hidden source on the selected dictionary
+  ok U_h = M Ph/sqrt2 is isometric on the hidden 8: (1/2) P_s M^T M P_s' = delta_ss' P_s
+  ok P5 source in Walsh 2, P3 source in Walsh 3
+  ok H S5 = 16 S5, H S3 = 18 S3
+  ok Abar S5 = (4/3) S5   [240 Abar S5 = 320 S5]
+  ok (Abar - 27/20)(Abar - 33/20) S3 = 0   [A^2 - 720A + 128304 on 240 Abar]
+  ok S3 is not an Abar eigenvector: the P3 source meets both Walsh-3 branches
+  ok P3 source mean of Abar = 3/2 = (27/20 + 33/20)/2: equal 2+2 split
+  ok channels decoupled: S5^T S3 = S5^T Abar S3 = 0
+Part 2: closed forms for every c (Krylov algebra on the checked relations)
+  ok Walsh-3 Abar branches 27/20, 33/20
+  ok y5(c) = 3/(4(c+12))
+  ok y3(c) = 10/(360+27c) + 10/(360+33c)
+  ok rho = 9/8 - 9c^2/(800(c+12)^2)
+  ok rho = 27(3c+40)(11c+120)/(800(c+12)^2)
+  ok rho'(c) = -27c/(100(c+12)^3)
+  ok rho(0) = 9/8, rho(oo) = 891/800
+  ok rho - 891/800 = 27(c+6)/(100(c+12)^2) > 0 for c >= 0
+  ok traced h_eff = m0/m-1 = 2/(y5+y3) reproduces s3.observable_axiom_classification
+Part 3: independent direct exact inversion of K_c on Walsh 2 (+) 3
+  ok ran U_h|hidden8 lies in V = Walsh 2 (+) 3 (35-dim, K_c-invariant)
+  ok c = 0: K_c restricted to V is positive definite (all LDL pivots > 0)
+  ok c = 0: U^T K_c^+ U on hidden 8 = 1/18 P3 + 1/16 P5 exactly; rho = 9/8
+  ok c = 1: K_c restricted to V is positive definite (all LDL pivots > 0)
+  ok c = 1: U^T K_c^+ U on hidden 8 = 2600/50697 P3 + 3/52 P5 exactly; rho = 152091/135200
+  ok c = 3: K_c restricted to V is positive definite (all LDL pivots > 0)
+  ok c = 3: U^T K_c^+ U on hidden 8 = 1000/22491 P3 + 1/20 P5 exactly; rho = 22491/20000
+  ok c = 7/2: K_c restricted to V is positive definite (all LDL pivots > 0)
+  ok c = 7/2: U^T K_c^+ U on hidden 8 = 12400/288153 P3 + 3/62 P5 exactly; rho = 864459/768800
+Part 4: the general channel-resolved classification (checks of the 'if' direction and of scope)
+  ok (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, |s| = 1
+  ok (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, |s| = 2
+  ok 5x5 instance: static Schur reduction preserves X = B*B and Y = B*H^-1 B as matrices
+  ok exact rational Cayley orthogonal U
+  ok pencil spectrum invariant under B -> BT (GL) and (H,B) -> (UHU^T, UB)
+  ok native c = 0: traced (m0, m-1) = (8, 17/36), rho = 9/8
+  ok isotropic (H, B) = ((288/17) I_8, I_8): same (m0, m-1) = (8, 17/36) but rho = 1
+  ok per-channel rescaling (t3, t5) = (2, 1/3) changes traced h_eff at c = 1
+  ok ... but the rescaled pencil (TYT, TXT) still has eigenvalues y3 on im P3 and y5 on im P5: rho unchanged
+Values:
+  selected orbit: rho(0) = 9/8, rho(1) = 152091/135200 ~ 1.124933432 , inf_c rho = 891/800
+  archived unselected-dictionary Kbar (c = 1; poles cited from the 2026-11-10 note): 152099/138320 ~ 1.099616831
+  ok recorded values
+PASS: s3.channel_resolved_susceptibility, 45 exact checks, 1.8 s
