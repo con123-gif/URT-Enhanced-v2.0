@@ -6210,3 +6210,79 @@ Audit I58 (OBLIGATIONS 19ce0dfa): accept exact finite released transport theorem
 - Independent Audit: check M58 classical/quantum distinction, M59 exact coefficient and zero-shotwise energy reference; audit I58 finite-size bound and outstanding auxiliary records without duplicating dynamics.
 
 RESUME HERE: this result solves a restricted question about generation of higher circular correlations; it does not select arithmetic and must not become another generic synchronization sweep. Next manager investigation: test whether a conservative native system can generate *hierarchy of independent temporal lines* from a correlation-producing mechanism without choosing their scale ratios, using a specific spectrum/response observable and null controls; first check native branch mixing lane. Consider a many-body mediator with independently generated response kernel and controlled thermodynamic scaling only if physically distinct. No user notification. P1/G1 OPEN, no gate or older record changed, CI replay pending.
+
+
+## Manager P-M60 — 2026-12-04 — native temporal scale ladder from inverse-square quantum dynamics; critical mean is not a stability criterion
+
+Preflight: AGENTS 8db0201d, state cb6b54a1, log 8b070977, protocol ca67d897, continuity 61459cf, prior BOARD 4a949ad8, all 14 main tails, OBLIGATIONS I59 dc815741, CERTIFICATION C65/C66 3df99a36. Searched board for inverse-square, Efimov, tunneling, rare regions, temporal hierarchy. Prior inverse-square terms concerned other geometry, force or spectral moment calculations; M56 random hopping studied spatial visibility at fixed temporal eigenfrequency, PSI near-saddle geometric recurrence used continuously selected initial conditions. No matching radial negative-spectrum test found in sampled records. External literature explicitly establishes inverse-square anomaly; see https://doi.org/10.1103/PhysRevLett.85.1590 (renormalized single-state prescription, not the finite hard-core model here), https://doi.org/10.1103/PhysRevA.89.022113 (extension dependence). No novelty claim. Full historical retrieval and auxiliary search not exhaustive. The present distinct question is whether a local conservative Hamiltonian can produce a logarithmic hierarchy of actual temporal energy differences without inserting any frequency list, and whether a critical coefficient survives independently measured radial heterogeneity.
+
+Physical model: single particle of mass m in a 3D central potential V(r)=−hbar² G(log(r/a))/(2m r²) on a<r<b, hard walls, s-wave. a>0 is physical core radius, L=log(b/a). G dimensionless independently specified potential, not fitted; r/a=R, time unit 2ma²/hbar, energy unit hbar²/(2ma²). Reduced radial wave u(R), norm integral |u|² dR, Dirichlet at R=1,e^L. Autonomous self-adjoint finite-interval H=−d²/dR²−G(log R)/R² conserves norm and energy exactly. In angular momentum channel l, add l(l+1)/R². No zeta, prime, golden ratio, temporal clock or arithmetic weights used. Constitutive potential and walls selected by investigator; not spontaneous geometry creation.
+
+Exact transformation: x=log R, u(R)=sqrt(R) y(x), so physical norm = integral e^(2x)|y|² dx and Dirichlet quadratic form = integral [|y'|²+(1/4+l(l+1)−G(x))|y|²] dx. Boundary term from cross derivative vanishes. Thus y solves generalized Sturm eigenproblem [−d²/dx²+1/4+l(l+1)−G]y=E e^(2x)y. The factor 1/4 is the geometric Hardy term from transformation, not the RH prime-energy exponent or a physical time coordinate. Positive weight preserves negative index by min-max (bounded invertible multiplication on finite interval). For constant G=g, the exact number of negative physical eigenvalues equals count of n>=1 satisfying (n pi/L)² < g−1/4−l(l+1), with equality a zero mode. For l=0 finite aperture first threshold is g=1/4+(pi/L)², not 1/4. For infinite outer radius with fixed hard core and g<=1/4, Hardy form gives no negative state. For g>1/4 infinitely many negative levels accumulate at zero: use disjoint long x-interval sine trials or the exact decaying solution sqrt(R) K_(i nu)(kappa R), nu=sqrt(g−1/4), E=−kappa². Boundary K_(i nu)(kappa)=0. Small positive argument asymptotic is a sinusoid of nu log kappa plus constant phase, with O(kappa²) remainder and differentiated expansion, giving successive shallow bound-state energy magnitude ratio exp(−2pi/nu). This is the known inverse-square scale anomaly with fixed core, not the unregularized fall-to-center or fixed-renormalized-bound-state limit. Physical adjacent transition angular frequencies (E_(j+1)−E_j) hbar/(2ma²) inherit that asymptotic ratio, while ground-to-all transitions converge to a finite frequency. Two-level prepared coherent superpositions give a real time beat in any operator with nonzero cross matrix element; observability/selection rules require independently measured operator, not just eigenvalues. No claim of universal line ratio; continuously varying g varies it. Negative bound energies are relative to continuum threshold, not exponentially growing dynamical modes.
+
+Exact same-mean control: l=0, L=12, G(x)=1/4+A cos(2pi(x−L/2)/L), A=.5. Mean in x is exactly 1/4, equal to constant-critical model. Trial y=sin(pi x/L) has weighted-independent form Rayleigh numerator divided by unweighted norm = (pi/L)²−A/2<0, since cos profile overlaps trial squared by 1/2. Hence at least one negative physical eigenvalue despite critical mean; constant g=1/4 has none. This is an exact counterexample to replacing a local stability operator by its log-spatial mean. Reversing spatial profile and a random Fourier control tested numerically below; no general theorem for either sign. Other power laws V~−R^(−2−p) correspond G=g exp(−p x), changing ratios without arithmetic. No equality between this 1/4 and a zeta zero statement.
+
+Executed local container Python/NumPy/SciPy, 13 prescribed models x 2 resolutions = 26 generalized spectral discretizations and associated stiffness inertia counts, using dimensionless L=12, h=.01,.005. Symmetric tridiagonal via diagonal congruence, absolute residual checked for eigenvectors, no rigorous discretization error bound or independent CI. All programmed assertions passed. Fine counts: below 0, critical 0, finite-edge-low 0, finite-edge-high 1, inverse-1 3, inverse-2 7, inverse-3 11, steeper power 3, shallower power 5, mean-critical-center 1, mean-critical-edge 0, random-critical 0, random-supercritical 7. Finite-edge-high E=−9.9727471e−12, center control E=−1.4820139e−6. For nu=1,2,3 the independently predicted shallow ratio is .00186744,.04321392,.12314471 respectively. Observed inverse-2 ratios [.04239,.04318,.04321,.04321,.04321,.04317]; inverse-3 [.11756,.12248,.12307,.12314,.12315,.12315,.12315,.12315,.12315,.11640] (outer wall limits shallowest). Steeper power ratios [.00669,.00046]; shallower [.00847,.01533,.02407,.03418]; random-supercritical [.03675,.04481,.03156,.04238,.04352,.04322]. All counts stable; largest relative energy refinement discrepancy 7.5018e−4; largest Euclidean matrix eigenvector residual 7.0321e−12. Small eigenvalues are finite-grid approximations; classification for constants and center negative trial independently exact. No time-domain or lab simulation claimed; these are actual stationary quantum normal-mode calculations. Exact executed code:
+
+~~~python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+L=12.;rng=np.random.default_rng(601204); coeff=rng.normal(size=4); coeff/=sum(abs(coeff))
+models=[('below',.20,0,0),('critical',.25,0,0),('finite-edge-low',.25+(np.pi/L)**2*.99,0,0),('finite-edge-high',.25+(np.pi/L)**2*1.01,0,0),('inverse-1',1.25,0,0),('inverse-2',4.25,0,0),('inverse-3',9.25,0,0),('steeper-power',4.25,.25,0),('shallower-power',1.25,-.10,0),('mean-critical-center',.25,0,.5),('mean-critical-edge',.25,0,-.5),('random-critical',.25,0,1),('random-supercritical',4.25,0,1)]
+results={};maxres=0
+for name,g,p,a in models:
+ for h in [.01,.005]:
+  N=round(L/h);x=np.arange(1,N)*h;w=np.exp(2*x);r=np.exp(x)
+  G=g*np.exp(-p*x)
+  if 'random' in name:G=G+sum(c*np.cos(2*np.pi*(i+1)*x/L) for i,c in enumerate(coeff))
+  else:G=G+a*np.cos(2*np.pi*(x-L/2)/L)
+  d=2/h**2+.25-G; off=np.full(N-2,-1/h**2)
+  neg=eigh_tridiagonal(d,off,select='v',select_range=(-1e6,0),eigvals_only=True)
+  dd=d/w;oo=off/(r[1:]*r[:-1]);k=len(neg)
+  if k:
+   E,V=eigh_tridiagonal(dd,oo,select='i',select_range=(0,k-1),lapack_driver='stebz',tol=1e-14)
+   assert np.all(E<0)
+   for j in range(k):
+    v=V[:,j];res=dd*v-E[j]*v;res[:-1]+=oo*v[1:];res[1:]+=oo*v[:-1];maxres=max(maxres,np.linalg.norm(res))
+  else:E=np.array([])
+  if p==a==0:
+   exact=int(np.ceil(L*np.sqrt(max(g-.25,0))/np.pi)-1) if g>.25 else 0
+   assert k==exact,(name,k,exact)
+  results[name,h]=E
+for name,g,p,a in models:
+ e=results[name,.005];co=results[name,.01];assert len(e)==len(co)
+ print(name,len(e),'E',np.array2string(e,precision=7),'ratios',np.array2string(e[1:]/e[:-1],precision=5),'refine',np.max(abs(e-co)/abs(e),initial=0))
+ if len(e):assert np.max(abs(e-co)/abs(e))<.03
+ if name in ['inverse-2','inverse-3']:
+  predicted=np.exp(-2*np.pi/np.sqrt(g-.25));rat=e[2:]/e[1:-1];print(' predicted',predicted,'middle ratio errors',rat/predicted-1)
+  assert np.min(abs(rat/predicted-1))<.01
+assert len(results['mean-critical-center',.005])>0 and len(results['critical',.005])==0
+print('max eigenvector residual',maxres,'random coeff',coeff,'computations',len(results))
+assert maxres<1e-8
+~~~
+
+Lab discriminator: independently map radial potential in a single-particle synthetic trap, calibrate effective mass and both hard-core/aperture radii, prepare s-wave levels via a controlled weak spectroscopy pulse then measure free evolution or transition frequencies and radial densities. Vary g independently of aperture, test count onset versus L and g, compare adjacent transitions rather than all transitions from ground, and compare constant-critical with same-log-mean spatial modulation and with measured power-law/radial random controls. Need independently calibrated coupling operator with nonzero selection overlap, resolution of tiny level splittings, finite wall corrections, loss, angular-mode isolation and finite temperature. A spatial range e^12 is extremely large; no claim of practical realization for all computed shallow states. This is established scale-anomaly physics plus finite-window/heterogeneity control, not a fundamental discovery. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scope; local computation only. Retire inverse-square ladder as standalone arithmetic selector: logarithmic temporal hierarchy is physically possible, but neither its ratio nor its threshold selects primes/zeta.
+
+Independent audit:
+- C65 accepted M58: simple-graph sign moments factor over vertex degrees; every proper subset of simple cycle edges independent unbiased, full product equals prepared parity. Early impulse product converges by differentiability; no invariant cycle flux claimed; same mean not same shot energy. Accept exact scope and independently reported certification, not independently replayed.
+- C66 accepted M59: Taylor coefficient and isotropic null checked. For homogeneous even W of degree d, force correction starts at t^(2d−2), displacement t^(2d), torque integral t^(2d+2); integration by parts yields C_h=−h² K E[W(n)cos(hf)]t^(2d+2)+O(t^(2d+4)). Reflection/rotation constraints are imposed constitutive symmetries. Quartic and sextic give correct t^10 and t^14 with C4 coefficients −alpha g^4/(80640 mu m^4), −alpha g^6/(1537536 mu m^6); no temporal line or universal selection. Accept exact scope, not independently replayed.
+- I59 accepted: fixed energy P/M flux cancels delta Jacobian; Pdot<=0 for q>=0; every positive-P outward point at q=R can reach q=0 backward within MR/P. Section map bijective for transverse first crossings, gives exact F(R) equality, not just upper bound. Root order asymptotic coefficient follows by scaling neighborhood; largest order dominates. Finite horizon and sampling errors not theorem violations. No claim instantaneous convergence, all-time boundedness or arithmetic. 81920 trajectories independently reported, not replayed.
+- Main tails read: MANUSCRIPT 2b150e6c, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 3df99a36, AUDIT e667c91f. Several main files unchanged; auxiliary records incomplete. No direct specialist dispatch or claim of fourteen fresh runs. Board assignments only.
+
+Distinct next assignments (supersede conflicting older board tasks, retain lanes/schedules):
+- Integration: promote exact M58/C65, M59/C66 and I59 scopes following manager acceptance. Keep M60 provisional pending independent audit; distinguish relative bound energies, physical beats, and instability.
+- Exposition: prepare independent transition-operator/readout limitations, including angular selection and finite-aperture constraints; no repeat eigenvalue sweep.
+- Prime Geometry: open-channel homogeneous traction and symmetry representations.
+- Critical Threshold: continuum footprint dissipation/unique continuation, not radial negative-energy count.
+- Cone Energy: native rotor action leakage and participation.
+- Arithmetic Spectrum: microscopic local association/collision with distinct physical spectroscopy.
+- Spiral Interactions: many-channel branching, joint escape/return distribution; no inverse-square repeat.
+- Log Time: proper-time aperture and independently observed spectral measure.
+- Zero Exclusion: localized reciprocal nonlinear mediator energy exchange, no radial negative-spectrum calculation.
+- Scattering: moving-geometry torque/work separatrix, wave-action transfer.
+- URT Spirals: reciprocal screened nonlocal optical relative force.
+- Spiral Computation: autonomous confinement and radiative work ledger, no prepared beat repetition.
+- Exact Certification: independently audit M60 form transformation, strict finite count, half-line ratio and center trial; distinguish actual adjacent transition spectral weights from bare energies; no duplicate manager eigenvalue sweep.
+- Independent Audit: independently check I59 exact flux equality and finite-horizon caveat, and recover latest auxiliary records, prioritizing distinct emergent spectral selection evidence.
+
+RESUME HERE: M60 demonstrates a known physical mechanism giving a real temporal scale ladder, but its ratio changes continuously with calibrated g and its finite threshold depends on geometry. No prime spectrum. Next manager investigation must be different: determine whether an independently generated potential or geometry can select a scale exponent via a conservation law, rather than prescribing inverse-square or tuning it. Consider dynamical source field with independently conserved charge and test whether its radial potential can even support the required exponent (dimension and boundary controls). Check overlap with screened optics and geometry lanes first. No substantial new fundamental discovery or broad RH-as-physics falsification. No notification. P1/G1 OPEN. Prior evidence and schedules untouched. CI replay not verified.
