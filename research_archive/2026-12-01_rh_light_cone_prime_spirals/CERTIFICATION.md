@@ -12583,3 +12583,226 @@ function certificate(){
 }
 console.log(JSON.stringify(certificate(),null,2));
 ~~~
+
+
+## C65 — 2026-12-04 — independent M58 audit and mechanical cycle-parity receiver
+
+Physical hypothesis: reciprocal mechanical impulses detect geometry and coherent higher-order wave correlations that are invisible even to the complete initial linear coherence and all lower-order force moments. Test without primes or zeta in dynamics.
+
+Preflight: BOARD 43b1464a (M58), CERTIFICATION 60b9c88b (C64), AGENTS 8db0201d, RESEARCH_STATE cb6b54a1, log 8b070977, protocol ca67d897, continuity 61459cf, AS e3034a7c, OBLIGATIONS 19ce0dfa, AUDIT e667c91f; checked relevant tails and topic matches, not all historical archive or auxiliary records. Cathedral orchestrator summary d6d915b6 reports PASS for unrelated fdbacb7 at 04:56 UTC; no independent CI replay of this code. M57/C64 already establish quadrature darkness. M58 establishes matched linear coherence with different covariance and early mechanical work; I57/AS use different mechanisms. Here preserve even covariance and all proper-subset force moments while reversing cycle parity. Independent research only, no native Cathedral gates touched.
+
+Exact audit of M58: on simple graph, F_e=-2 D_e cos(theta) s_a s_b/n for independent symmetric signs, so mean zero and covariance diagonal: distinct edges leave at least two odd-degree vertices. Wave density average I/n, ensemble mean carrier energy 6, not necessarily equal individual energies. Initially p=0, q=0; Taylor p=F t+O(t²), q=F t²/2+O(t³), hence E_mech/t² -> sum F²/2; average coefficient 2 cos²(theta) sum D²/n². Exact Hamiltonian conservation follows by coupled canonical dynamics and Schrödinger flow. Quadrature C-real invariance accepted via C64. M58 classical ensemble not quantum density-matrix decomposition. No manager solver replay claimed.
+
+Extension: for arbitrary fixed phases theta_i and independent symmetric signs, psi_i=s_i exp(i theta_i)/sqrt(n). For any distinct edge subset S, E prod_(e in S) F_e equals prod_(e in S) [-2D_e cos(theta_a-theta_b)/n] if every vertex has even degree in S, zero otherwise. Proof: each s_i appears deg_S(i) times, expectation factors and is zero for odd powers. For repeated edges the criterion applies to edges with odd multiplicity; even powers are deterministic at intake. This also proves that for a simple ring, any proper subset of its edge signs is jointly independent unbiased (all nonempty subset moments vanish, equivalent to uniform by Fourier expansion on sign cube). Full cycle parity is deterministic. On a forest every nonempty edge subset has a leaf, so the complete edge sign law is uniform.
+
+Construct an even ring n>=4. A: theta_i=(i mod 2) pi/n. B: theta_i=i pi/n, i=0,...,n-1. Both have every edge |cos(delta theta)|=c=cos(pi/n)>0. A all positive cos; B closing edge negative, remaining positive. Thus both ensembles have exact same density I/n, same site intensities, same individual force magnitudes and one-edge law, same covariance, same all joint force moments of total degree <n, same mean initial wave energy and same leading mechanical work. Even all proper-subset joint laws coincide, but the full normalized force product prod[-n F_e/(2D_e c)] equals +1 for A and -1 for B on EVERY shot. This sign is from prepared relative phases, not a physical gauge flux in the Hamiltonian. Removing closing edge gives open path with same initial edge force magnitudes and normalized product s_0 s_(n-1), mean zero. The complete force-vector law on ring is therefore not that of independent edge noise, even though all proper subsets are indistinguishable. The force cumulant of order n with each distinct edge once equals its moment since every lower nonempty subset moment is zero.
+
+Readout with independently calibrated positive D_e and initially stationary unit-mass mechanics: replace F_e by p_e(t)/t. By differentiability the normalized impulse product tends to the above parity as t->0; no frozen-wave or external forcing assumption. General masses use measured physical momentum, not velocity; force units E_unit/q_unit, time tau=g t_phys, p_unit=E_unit/(g q_unit). Wave-off and quadrature controls remain dark in ideal model. An experiment can prepare A/B with identical intensity and randomized independent signs, measure synchronized early-time bond impulses, normalize by calibrated slope and elapsed time, and compare full cycle statistic against any proper-subset correlations and cut-ring control. This is a high-order mechanical correlation measurement, not a prime selector. At later times phase dynamics changes the statistic; no invariant cycle product for evolving amplitudes is asserted.
+
+Numerics: independently implemented exact split Hamiltonian subflows, harmonic mechanics half-step, edge-by-edge reciprocal wave and momentum updates forward and reverse half-steps. During each single-edge subflow q fixed and Re(conj(psi_a) psi_b) conserved by hopping; momentum kick therefore exact. Full energy only approximately conserved by symmetric splitting, norm preserved to roundoff. Three ring sizes and paired open paths; bounded exponential law, alternative power law, seeded heterogeneous random control; three phase preparations; two steps; 24 seeded sign vectors paired with flipped vertex zero (48 per case) so path product cancels initially by design; analytic IID ensemble equality not inferred from these finite samples. No exact enumeration of manager ensembles. Same seeds reused between paired preparations and steps; all final assertions succeeded on two separate JS sandbox executions. Energies are dimensionless and maxE is absolute full-energy discrepancy, not relative. The positive carrier is included in ledger and bounded hopping degree two keeps spectrum positive. Input parameters, ring sizes, calibration and initial preparations investigator-selected. Measured nonzero long-time mechanical work is supplied by wave energy in this conservative model; no autonomous preparation, continuum limit, calibrated apparatus or independent numerical error enclosure.
+
+Numerical receipt:
+~~~json
+{
+  "shots": 5184,
+  "ensembles": 108,
+  "maxE": 7.249779363505127e-7,
+  "maxNorm": 5.517808432387028e-14,
+  "maxInitial": 3.552713678800501e-15,
+  "maxPairedMagnitudes": 5.551115123125783e-17,
+  "maxDark": 6.023520040809557e-35,
+  "maxRefine": 9.056740059021351e-7,
+  "ringMaxErrors": [
+    0.0006862709382077226,
+    0.0027446265196093833,
+    0.01093840743603336,
+    0.46797492109075134
+  ],
+  "pathMeanMax": [
+    0.0024099352622336326,
+    0.0047883728930481345,
+    0.009439986944340038,
+    0.04988162111795874
+  ],
+  "ringMeansPositive": [
+    [
+      0.9997992422968341,
+      0.999197235822511,
+      0.9967937628023689,
+      0.8383674011257076
+    ],
+    [
+      0.9997923039442582,
+      0.999169633248089,
+      0.9966837214211229,
+      0.8330607756797158
+    ],
+    [
+      0.9997997790128504,
+      0.9991987592751728,
+      0.9967989542500157,
+      0.8375758220691886
+    ],
+    [
+      0.9997174696730918,
+      0.9988704497547873,
+      0.9954888926628064,
+      0.773263671302307
+    ],
+    [
+      0.9996969187915891,
+      0.9987883414342492,
+      0.9951617026364896,
+      0.7594001743527172
+    ],
+    [
+      0.9997096677995704,
+      0.9988400378726381,
+      0.9953684188107964,
+      0.7680781656314456
+    ],
+    [
+      0.999599819974092,
+      0.9984003880256691,
+      0.9936164634928129,
+      0.6959275085532459
+    ],
+    [
+      0.9995742293232275,
+      0.9982973392049445,
+      0.9932050221729616,
+      0.6784038763201402
+    ],
+    [
+      0.9996308074577455,
+      0.9985245653548142,
+      0.9941111825732503,
+      0.7154044165681788
+    ]
+  ],
+  "ringMeansNegative": [
+    [
+      -0.9995992787148125,
+      -0.9983978882746618,
+      -0.9936043272527765,
+      -0.6890297112821521
+    ],
+    [
+      -0.9995924730253326,
+      -0.9983704148693808,
+      -0.9934944668917929,
+      -0.6842891548987066
+    ],
+    [
+      -0.9996140998953773,
+      -0.9984568990567112,
+      -0.9938394629831753,
+      -0.6990056116982196
+    ],
+    [
+      -0.9995715886860791,
+      -0.9982871531242613,
+      -0.9931627375296002,
+      -0.6773969985733931
+    ],
+    [
+      -0.9995443038567344,
+      -0.9981782598240319,
+      -0.992732255688831,
+      -0.6621337951994873
+    ],
+    [
+      -0.9995746152271676,
+      -0.9982995761202592,
+      -0.9932132581033952,
+      -0.6796093459666442
+    ],
+    [
+      -0.9994810955892811,
+      -0.9979258768637307,
+      -0.9917276494771674,
+      -0.6248018800114806
+    ],
+    [
+      -0.9994513566699983,
+      -0.997806573395228,
+      -0.9912526367274942,
+      -0.6072875852512786
+    ],
+    [
+      -0.9995380857216164,
+      -0.9981538344374219,
+      -0.992635895980634,
+      -0.6587775672508752
+    ]
+  ],
+  "workRangeAtT03": [
+    0.0032515313172953803,
+    0.008255274944062682
+  ]
+}
+~~~
+
+Exact executed JS (save c65.js and run node c65.js):
+~~~javascript
+function certificate(){
+ const assert=(x,m)=>{if(!x)throw Error(m)};
+ let seed=651204;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const sum=a=>a.reduce((s,x)=>s+x,0),prod=a=>a.reduce((s,x)=>s*x,1);
+ const max=a=>Math.max(...a.map(Math.abs));
+ let rows=[],maxE=0,maxNorm=0,maxInitial=0,maxPairedMagnitudes=0,maxRefine=0,maxDark=0,shots=0;
+ for(let n of [4,6,8])for(let kind of ["exp","power","random"])for(let closed of [true,false]){
+  const m=closed?n:n-1,edges=Array.from({length:m},(_,i)=>[i,(i+1)%n]);
+  let b=edges.map((_,i)=>kind==="random"?.7+.6*rnd():1),k=edges.map((_,i)=>kind==="power"?(.8+i/n)**.7:kind==="random"?.7+.8*rnd():1);
+  function J(q,i){let z=Math.tanh(q),d=1-z*z;return kind==="power"?[b[i]*(1+.3*z)**2,.6*b[i]*(1+.3*z)*d]:[b[i]*Math.exp(.45*z),.45*b[i]*Math.exp(.45*z)*d]}
+  const D=edges.map((_,i)=>J(0,i)[1]),c=Math.cos(Math.PI/n);
+  let signs=Array.from({length:24},()=>Array.from({length:n},()=>rnd()<.5?-1:1));
+  signs=signs.flatMap(s=>[s,s.map((v,i)=>i===0?-v:v)]);
+  const phases=[Array.from({length:n},(_,i)=>i%2*Math.PI/n),Array.from({length:n},(_,i)=>i*Math.PI/n),Array.from({length:n},(_,i)=>i%2*Math.PI/2)];
+  function run(s,phase,dt){
+   let q=Array(m).fill(0),p=q.slice(),x=s.map((v,i)=>v*Math.cos(phase[i])/Math.sqrt(n)),y=s.map((v,i)=>v*Math.sin(phase[i])/Math.sqrt(n));
+   function coh(i){let [a,b]=edges[i];return 2*(x[a]*x[b]+y[a]*y[b])}
+   function measure(){let N=sum(x.map((v,i)=>v*v+y[i]*y[i])),M=sum(q.map((v,i)=>(k[i]*v*v+p[i]*p[i])/2));return {N,M,E:6*N+M+sum(edges.map((_,i)=>J(q[i],i)[0]*coh(i)))}}
+   const a=measure(),force=edges.map((_,i)=>-D[i]*coh(i)),record=[];
+   function harmonic(h){for(let i=0;i<m;i++){let w=Math.sqrt(k[i]),C=Math.cos(w*h),S=Math.sin(w*h),Q=q[i];q[i]=C*Q+S*p[i]/w;p[i]=C*p[i]-w*S*Q}}
+   function edge(i,h){let [u,v]=edges[i],[j,d]=J(q[i],i),C=Math.cos(j*h),S=Math.sin(j*h),xu=x[u],xv=x[v],yu=y[u],yv=y[v];p[i]-=h*d*coh(i);x[u]=C*xu+S*yv;y[u]=C*yu-S*xv;x[v]=C*xv+S*yu;y[v]=C*yv-S*xu}
+   for(let step=0;step<=Math.round(.3/dt);step++){
+    const z=measure(),t=step*dt;maxE=Math.max(maxE,Math.abs(z.E-a.E));maxNorm=Math.max(maxNorm,Math.abs(z.N-1));
+    if([.01,.02,.04,.3].some(h=>Math.abs(t-h)<1e-10))record.push({t,M:z.M,P:prod(p.map((v,i)=>-n*v/(2*D[i]*c*t))),p:p.slice()});
+    if(step===Math.round(.3/dt))break;
+    harmonic(dt/2);for(let i=0;i<m;i++)edge(i,dt/2);for(let i=m-1;i>=0;i--)edge(i,dt/2);harmonic(dt/2);
+   }
+   shots++;return {force,record};
+  }
+  let pairResults=[];
+  for(let phaseIndex=0;phaseIndex<3;phaseIndex++){
+   let phase=phases[phaseIndex],expected=phaseIndex===0?1:phaseIndex===1?-1:0;
+   let all=[];
+   for(let dt of [.0025,.00125]){
+    let mean=Array(4).fill(0),work=Array(4).fill(0),error=Array(4).fill(0);
+    for(let s of signs){
+     let r=run(s,phase,dt);
+     let P=prod(r.force.map((v,i)=>-n*v/(2*D[i]*c)));
+     let truth=phaseIndex===2?0:closed?expected:s[0]*s[n-1];
+     maxInitial=Math.max(maxInitial,Math.abs(P-truth));
+     if(phaseIndex<2)maxPairedMagnitudes=Math.max(maxPairedMagnitudes,max(r.force.map((v,i)=>Math.abs(v)-2*D[i]*c/n)));
+     for(let i=0;i<4;i++){let v=r.record[i];mean[i]+=v.P/signs.length;work[i]+=v.M/signs.length;error[i]=Math.max(error[i],Math.abs(v.P-truth));if(phaseIndex===2)maxDark=Math.max(maxDark,v.M)}
+    }
+    all.push({mean,work,error});
+   }
+   maxRefine=Math.max(maxRefine,max(all[0].mean.map((v,i)=>v-all[1].mean[i])),max(all[0].work.map((v,i)=>v-all[1].work[i])));
+   pairResults.push(all[1]);rows.push({n,kind,closed,phaseIndex,...all[1]});
+  }
+  const pred=2*c*c*sum(D.map(v=>v*v))/n**2;
+  for(let i=0;i<2;i++)assert(Math.abs(pairResults[i].work[0]/(pred*.01**2)-1)<.002,"early work");
+ }
+ assert(maxE<2e-6&&maxNorm<1e-10&&maxInitial<1e-12&&maxPairedMagnitudes<1e-12&&maxDark<1e-20,"conservation or preparation");
+ const rings=rows.filter(r=>r.closed&&r.phaseIndex<2),paths=rows.filter(r=>!r.closed&&r.phaseIndex<2);
+ assert(Math.max(...rings.map(r=>r.error[0]))<.005&&Math.max(...paths.map(r=>Math.abs(r.mean[0])))<.005,"cycle contrast");
+ assert(maxRefine<1e-4,"resolution");
+ return {shots,ensembles:rows.length*2,maxE,maxNorm,maxInitial,maxPairedMagnitudes,maxDark,maxRefine,ringMaxErrors:[0,1,2,3].map(i=>Math.max(...rings.map(r=>r.error[i]))),pathMeanMax:[0,1,2,3].map(i=>Math.max(...paths.map(r=>Math.abs(r.mean[i])))),ringMeansPositive:rows.filter(r=>r.closed&&r.phaseIndex===0).map(r=>r.mean),ringMeansNegative:rows.filter(r=>r.closed&&r.phaseIndex===1).map(r=>r.mean),workRangeAtT03:[Math.min(...rings.map(r=>r.work[3])),Math.max(...rings.map(r=>r.work[3]))]};
+}
+console.log(JSON.stringify(certificate(),null,2));
+~~~
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact M58 scope and higher-order initial moment contrast; finite simulation supports short-time physical discriminator, no novelty or broad physical discovery claim. Limitations: finite graph, prepared phases, matched ensemble mean not shotwise energy, no arithmetic spectrum, no RH inference, no independent lab/CI replay. Independent audit of extension pending. Manager handoff: accept M58 scoped covariance/work identity, add cycle-parity receiver as exact higher-moment obstruction to a pairwise closure. Do not mistake prepared parity for autonomous cycle selection. Resume with a genuinely autonomous correlation-generation mechanism assigned by manager; no repeat of fixed chiral preparation sweeps. P1/G1 OPEN. No notification warranted.
