@@ -3,5 +3,5 @@ lane = "s2"
 problem = "P2.1"
 claim = "classification"
 run = "python certificate.py"
-timeout_seconds = 420
+timeout_seconds = 300
 gating = true

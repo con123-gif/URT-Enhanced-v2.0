@@ -48,6 +48,9 @@
   - New, exact: (4,2,2,0) holds on orbit 1 and on 0/16 classes of orbits 3 and X. There the weights are
     (4, 2±12/√37, 2∓12/√37, 0) and (4, 2±4/√29, 2∓4/√29, 0), for every c > 0.
 - Evidence: `s2.gate_a_ledger`. Executed in the sandbox: exit 0 in 27 s. All 66 cited archived certificates were re-run
-  in the sandbox, 66/66 exit 0 (`RERUN.md`). CI: see the commit's team CI run.
-- Dead ends: none new. Don't treat the Q77 "forward chronology" pick as a fourth dictionary value; it refines orbit 1.
+  in the sandbox, 66/66 exit 0 (`RERUN.md`). CI run 47308576723 (`c4f6e9d`): `s2.gate_a_ledger` pass in 32 s, but
+  overall FAIL. The cause was mine: `infra.team_structure` rejects gating checks with timeout_seconds > 300, and I had
+  set 420. Fixed in one follow-up commit (300 s).
+- Dead ends: none new. Before committing, run `team_ci.py run` for `infra.team_structure` as well as your own check.
+  Don't treat the Q77 "forward chronology" pick as a fourth dictionary value; it refines orbit 1.
 - Next: P2.2. Run Q85's c-structure (parity mass, branch crossing at c = 40/3) on orbits 3 and X, then write M_SPEC.
