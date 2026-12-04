@@ -1,0 +1,116 @@
+== Part A: the ten pieces (5 chi = 1, 5 T-tied), exact Gaussian integers scaled by 16 ==
+ok  : archived gammas: Hermitian, {g_mu, g_nu} = 2 delta, g5 anticommutes with every g_mu, g5^2 = 1
+ok  : archived lattice: 48 sites = 6 slices x 2^3, 3 spatial + 8 temporal directions, 528 links
+ok  : directions 0-2 spatial, 3-10 temporal (t -> t+1 with spatial offset)
+ok  : backward rule g5 Gam^dag g5 reproduces the P1.3a (archived) chi = 1 backward blocks exactly
+ok  : T-tie backward blocks: SI -> +8i g0, TA -> -i, TB -> +i g0, SG -> -8 g0 g1 (exact)
+ok  : MASS: float builder at flat links == exact Gaussian-integer piece
+ok  : MASS: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : K_s: float builder at flat links == exact Gaussian-integer piece
+ok  : K_s: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : W_s: float builder at flat links == exact Gaussian-integer piece
+ok  : W_s: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : K_t: float builder at flat links == exact Gaussian-integer piece
+ok  : K_t: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : W_t: float builder at flat links == exact Gaussian-integer piece
+ok  : W_t: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : ON: float builder at flat links == exact Gaussian-integer piece
+ok  : ON: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : SI: float builder at flat links == exact Gaussian-integer piece
+ok  : SI: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : SG: float builder at flat links == exact Gaussian-integer piece
+ok  : SG: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : TA: float builder at flat links == exact Gaussian-integer piece
+ok  : TA: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : TB: float builder at flat links == exact Gaussian-integer piece
+ok  : TB: g5 * piece is Hermitian at the deterministic non-flat links (gauge-covariant, linear in U)
+ok  : archived point c0 reproduces v61 D_W - M at flat links (max diff 0.0e+00)
+ok  : archived point c0 reproduces v61 D_W - M at deterministic non-flat links (max diff 5.6e-17)
+ok  : T: signed permutation with T^6 = -1 (antiperiodic)
+ok  : P8 = sum_s S^s = 8 P0 (P0 = spatially uniform projector)
+ok  : SG(0) = 0 exactly: the spatial g0 g_k T-tie piece cancels at flat links (like K_s; N_s = 2), invisible to every flat-link functional
+ok  : SI(0) = i sum_k S_k (x) g0  (exact)
+ok  : ON = i 1 (x) g0 on every site  (exact; P1.2a on-site T-tie insertion, h-form i g5 g0)
+ok  : TA(0) = (P8/16)(T - T^-1) (x) i = P0 (T - T^-1)/2 (x) i  (exact)
+ok  : TB(0) = (P8/16)(T + T^-1) (x) i g0 = P0 (T + T^-1)/2 (x) i g0  (exact)
+ok  : TA, TB annihilate the 7 spatial momenta p != 0: the T-tie adds no temporal hop to any static sector
+ok  : holonomy identity (exact, block level, any link field): d/dphi K_t(theta_t + phi) = TB and d/dphi W_t(theta_t + phi) = -TA; so the uniform temporal phase acts as kt TB - rt TA, = rt (TB - TA) when kt = rt
+ok  : float cross-check at non-flat links: d/dphi X(c0; theta_t + phi) == TB - TA (max diff 1.1e-11)
+== Part B: closed-form spectrum and exact determinant of the T-tied family at flat links ==
+ok  : G1 generic T-tie, flat: h Hermitian
+ok  : G1 generic T-tie, flat links: spectrum == closed form (max diff 5.3e-15); gapped, sea 96/96
+ok  : G1 generic T-tie, pure gauge: h Hermitian
+ok  : G1 generic T-tie, pure gauge links: spectrum == closed form (max diff 8.9e-15); gapped, sea 96/96
+ok  : G2 archived c0 + C13-compatible T-tie, flat: h Hermitian
+ok  : G2 archived c0 + C13-compatible T-tie, flat links: spectrum == closed form (max diff 1.2e-14); gapped, sea 96/96
+ok  : G2 archived c0 + C13-compatible T-tie, pure gauge: h Hermitian
+ok  : G2 archived c0 + C13-compatible T-tie, pure gauge links: spectrum == closed form (max diff 8.0e-15); gapped, sea 96/96
+ok  : G3 C13-compatible, kt = rt = 3/2, flat: h Hermitian
+ok  : G3 C13-compatible, kt = rt = 3/2, flat links: spectrum == closed form (max diff 1.1e-14); gapped, sea 96/96
+ok  : G3 C13-compatible, kt = rt = 3/2, pure gauge: h Hermitian
+ok  : G3 C13-compatible, kt = rt = 3/2, pure gauge links: spectrum == closed form (max diff 1.0e-14); gapped, sea 96/96
+ok  : G4 r_t = -k_t branch, eta = etb, flat: h Hermitian
+ok  : G4 r_t = -k_t branch, eta = etb, flat links: spectrum == closed form (max diff 7.1e-15); gapped, sea 96/96
+ok  : G4 r_t = -k_t branch, eta = etb, pure gauge: h Hermitian
+ok  : G4 r_t = -k_t branch, eta = etb, pure gauge links: spectrum == closed form (max diff 8.9e-15); gapped, sea 96/96
+ok  : G5 archived c0, pure T-tie temporal TA only, flat: h Hermitian
+ok  : G5 archived c0, pure T-tie temporal TA only, flat links: spectrum == closed form (max diff 8.4e-15); gapped, sea 96/96
+ok  : G5 archived c0, pure T-tie temporal TA only, pure gauge: h Hermitian
+ok  : G5 archived c0, pure T-tie temporal TA only, pure gauge links: spectrum == closed form (max diff 1.1e-14); gapped, sea 96/96
+ok  :   det X_- = conj(det X_+) (exact)
+ok  : exact determinant at G1 generic T-tie: |det X|^2 (flint, 384 x 384) == formula^2 (det X = nonzero, > 0)
+ok  :   det X_- = conj(det X_+) (exact)
+ok  : exact determinant at G2 archived c0 + C13-compatible T-tie: |det X|^2 (flint, 384 x 384) == formula^2 (det X = nonzero, > 0)
+ok  :   det X_- = conj(det X_+) (exact)
+ok  : exact determinant at W1 wall mu_1 = 0 with e_1 = 0 (det = 0): |det X|^2 (flint, 384 x 384) == formula^2 (det X = 0)
+ok  :   det X_- = conj(det X_+) (exact)
+ok  : exact determinant at W2 same wall mu_1 = 0 but e_1 != 0 (T-tie opens it): |det X|^2 (flint, 384 x 384) == formula^2 (det X = nonzero, > 0)
+== Part C: the propagating p = 0 sector is a complex ring operator; Hankel test over C ==
+ok  : G1 generic T-tie, sigma = +1: span{U_t (x) v_sigma} is invariant under the T-tied X (exact)
+ok  : G1 generic T-tie, sigma = +1: X_sigma = a' - alpha' T6 - beta' T6^-1 with a' = a + i sigma (eon + 3 esi), alpha' = (rt - sigma kt - i(eta + sigma etb))/2, beta' = (rt + sigma kt + i(eta - sigma etb))/2
+ok  : G1 generic T-tie, sigma = -1: span{U_t (x) v_sigma} is invariant under the T-tied X (exact)
+ok  : G1 generic T-tie, sigma = -1: X_sigma = a' - alpha' T6 - beta' T6^-1 with a' = a + i sigma (eon + 3 esi), alpha' = (rt - sigma kt - i(eta + sigma etb))/2, beta' = (rt + sigma kt + i(eta - sigma etb))/2
+ok  : G2 archived c0 + C13-compatible T-tie, sigma = +1: span{U_t (x) v_sigma} is invariant under the T-tied X (exact)
+ok  : G2 archived c0 + C13-compatible T-tie, sigma = +1: X_sigma = a' - alpha' T6 - beta' T6^-1 with a' = a + i sigma (eon + 3 esi), alpha' = (rt - sigma kt - i(eta + sigma etb))/2, beta' = (rt + sigma kt + i(eta - sigma etb))/2
+ok  : G2 archived c0 + C13-compatible T-tie, sigma = -1: span{U_t (x) v_sigma} is invariant under the T-tied X (exact)
+ok  : G2 archived c0 + C13-compatible T-tie, sigma = -1: X_sigma = a' - alpha' T6 - beta' T6^-1 with a' = a + i sigma (eon + 3 esi), alpha' = (rt - sigma kt - i(eta + sigma etb))/2, beta' = (rt + sigma kt + i(eta - sigma etb))/2
+ok  : G3 C13-compatible, kt = rt = 3/2, sigma = +1: span{U_t (x) v_sigma} is invariant under the T-tied X (exact)
+ok  : G3 C13-compatible, kt = rt = 3/2, sigma = +1: X_sigma = a' - alpha' T6 - beta' T6^-1 with a' = a + i sigma (eon + 3 esi), alpha' = (rt - sigma kt - i(eta + sigma etb))/2, beta' = (rt + sigma kt + i(eta - sigma etb))/2
+ok  : G3 C13-compatible, kt = rt = 3/2, sigma = -1: span{U_t (x) v_sigma} is invariant under the T-tied X (exact)
+ok  : G3 C13-compatible, kt = rt = 3/2, sigma = -1: X_sigma = a' - alpha' T6 - beta' T6^-1 with a' = a + i sigma (eon + 3 esi), alpha' = (rt - sigma kt - i(eta + sigma etb))/2, beta' = (rt + sigma kt + i(eta - sigma etb))/2
+ok  : det X_sigma = D6(a, alpha, beta) as a polynomial identity (valid over C)
+ok  : Hankel g(1)g(3) - g(2)^2 = -alpha^3 beta^1 / det X_sigma: a rational identity, valid for complex a, alpha, beta
+ok  : Hankel g(2)g(4) - g(3)^2 = -alpha^2 beta^2 / det X_sigma: a rational identity, valid for complex a, alpha, beta
+ok  : Hankel g(3)g(5) - g(4)^2 = -alpha^1 beta^3 / det X_sigma: a rational identity, valid for complex a, alpha, beta
+ok  : alpha = 0: g(t) = a^(5-t) beta^t / (a^6 + beta^6) exactly (t = 0..5): one geometric sequence, ratio beta/a
+ok  : G1 generic T-tie, sigma = +1: single exponential = False; alpha'_+ beta'_+ = -543/784 - 4*I/7
+ok  : G1 generic T-tie, sigma = -1: single exponential = False; alpha'_+ beta'_+ = -543/784 - 4*I/7
+ok  : G2 archived c0 + C13-compatible T-tie, sigma = +1: single exponential = True; alpha'_+ beta'_+ = 0
+ok  : G2 archived c0 + C13-compatible T-tie, sigma = -1: single exponential = True; alpha'_+ beta'_+ = 0
+ok  : G3 C13-compatible, kt = rt = 3/2, sigma = +1: single exponential = True; alpha'_+ beta'_+ = 0
+ok  : G3 C13-compatible, kt = rt = 3/2, sigma = -1: single exponential = True; alpha'_+ beta'_+ = 0
+ok  : G4 r_t = -k_t branch, eta = etb, sigma = +1: single exponential = True; alpha'_+ beta'_+ = 0
+ok  : G4 r_t = -k_t branch, eta = etb, sigma = -1: single exponential = True; alpha'_+ beta'_+ = 0
+ok  : G5 archived c0, pure T-tie temporal TA only, sigma = +1: single exponential = False; alpha'_+ beta'_+ = 1/64 - I/8
+ok  : G5 archived c0, pure T-tie temporal TA only, sigma = -1: single exponential = False; alpha'_+ beta'_+ = 1/64 - I/8
+ok  : alpha'_- beta'_- = conj(alpha'_+ beta'_+): one criterion for both g0 sectors
+== Part D: C13 on an open set of sources (classification of the tied temporal direction) ==
+ok  : at y = 0: alpha'_+ = 0 and beta'_+ = 1, so beta'_+ is a non-zero polynomial in the source invariants
+ok  : 2 alpha'_+ = sum_alpha s_alpha (drt - dkt)_alpha - i sum_beta t_beta (e3 + e4)_beta: affine, no constant term
+ok  : C13 on an open source set  <=>  drt_alpha = dkt_alpha (alpha = 3, 5) and e3_beta = -e4_beta (beta = X, Y)
+ok  : conversely, on that subspace alpha'_+ beta'_+ == 0 identically in y (single pole wherever X is invertible and a' beta' != 0)
+ok  : archived c0 + s * (R-even, dkt = drt) + t * (T-tie compatible) at 3 sources: single pole = [True, True, True]
+ok  : archived c0 + s * (R-even, dkt = drt) + t * (T-tie incompatible (e3 = +e4)) at 3 sources: single pole = [False, False, False]
+== Part E: after C13 the T-tie is an imaginary chemical potential plus a modulus change ==
+ok  : G2 archived c0 + C13-compatible T-tie: alpha'_+ = 0 (C13-compatible)
+ok  : G2 archived c0 + C13-compatible T-tie: p = 0 spectrum = archived form sqrt(A^2 + B^2 - 2AB cos(p0 + theta)), A = |a'| = 0.541946, B = |beta'| = 1.054093, theta = arg a' - arg beta' = 1.496519: p0 -> p0 + theta
+ok  : G2 archived c0 + C13-compatible T-tie: g(t) = a'^(5-t) beta'^t / (a'^6 + beta'^6) exactly; complex ratio beta'/a'
+ok  : G3 C13-compatible, kt = rt = 3/2: alpha'_+ = 0 (C13-compatible)
+ok  : G3 C13-compatible, kt = rt = 3/2: p = 0 spectrum = archived form sqrt(A^2 + B^2 - 2AB cos(p0 + theta)), A = |a'| = 1.261062, B = |beta'| = 1.552417, theta = arg a' - arg beta' = -0.393154: p0 -> p0 + theta
+ok  : G3 C13-compatible, kt = rt = 3/2: g(t) = a'^(5-t) beta'^t / (a'^6 + beta'^6) exactly; complex ratio beta'/a'
+ok  : exact U(1) holonomy phi = 0.37 on every temporal link of c0: p0 -> p0 + phi, moduli unchanged
+ok  : pole energy E = (1/2) ln((rt^2 + w^2)/(a^2 + e0^2)) is EVEN in the tied source (w, e0 odd): first-order shift = 0
+ok  : second order (tied source scaled by lambda, a, rt > 0): E = ln(rt/a) + lambda^2 (w^2/(2 rt^2) - e0^2/(2 a^2)) + O(lambda^4): the linear join is NOT a pure holonomy (it also rescales |a'| and |beta'|)
+ok  : beta'_+ = rt - i w = sqrt(rt^2 + w^2) e^{-i arctan(w/rt)}: holonomy arctan(w/rt) composed with rt -> sqrt(rt^2 + w^2)
+
+P1.3b certificate: 109 checks passed.
