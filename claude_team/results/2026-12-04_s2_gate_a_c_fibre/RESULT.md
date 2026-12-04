@@ -21,7 +21,7 @@ the dictionary branch:
 | Factor | What it is | Status here |
 |---|---|---|
 | B | the dictionary orbits that some recorded premise selects | **certified (Part A)**: B = {1, 3, 5, X}, each one Q24 ⟨I,R,S⟩ orbit of 8 A5 classes |
-| Σ_b | the lift over branch b | cited: σ₁ on orbits 1 and 3 (Q64, Q65); 16 tied lifts on X (Q65); on orbit 5 "admissibility as data" selects no lift, the raw likelihood gives σ₁, the linear Q3 overlap gives two non-C3 lifts (Q64) |
+| Σ_b | the lift over branch b | cited here: σ₁ on orbits 1 and 3 (Q64, Q65); 16 tied lifts on X (Q65); on orbit 5 "admissibility as data" selects no lift, the raw likelihood gives σ₁, the linear Q3 overlap gives two non-C3 lifts (Q64). **Since certified** in `results/2026-12-04_s2_gate_a_lift_fibre/` (`s2.gate_a_lift_fibre`) |
 | C_b | the coefficient c ∈ (0, ∞) of K_c = H + c·Abar_Q(D) over branch b | **certified (Parts C, D)**: exact spectrum as lines in c, gap, walls, weights |
 | 𝒯 | the clock transport T | cited: never selected (P2.1 ledger: gauge covariance, 24-periodicity, Q56 bounds, unitary connection) |
 | ℤ_n | the branch n of the base time generator L_n | cited: free (Q59; Q has no logarithm) |

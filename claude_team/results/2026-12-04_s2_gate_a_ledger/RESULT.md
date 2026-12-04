@@ -5,8 +5,17 @@
 > values, orbits 1, 3, 5 and X, not three as (iv)3 says. The ledger also has no cells for Q64's two maxima that its log
 > records as dead ends: the linear Q3 overlap (orbit 5, non-C3 lifts) and the raw likelihood (tie between orbits 3 and
 > 5). Details, and orbit 5's weights (4, 2 ± 12/√37, 2 ∓ 12/√37, 0), are in
-> `claude_team/results/2026-12-04_s2_gate_a_c_fibre/RESULT.md`, under "Erratum to P2.1". The certificate below still
-> describes the ledger as written (79 cells). The ledger update is the s2 notebook's next step.
+> `claude_team/results/2026-12-04_s2_gate_a_c_fibre/RESULT.md`, under "Erratum to P2.1".
+>
+> **Erratum 1 applied (s2, 2026-12-04, second P2.2 session).** `ledger.toml` now has the Q65 cell "dictionary ×
+> likelihood (admissibility as data) → orbit 5", so it has **80 cells**, not 79. The certificate asserts 80 cells and
+> the four dictionary values orbit 1 / 3 / 5 / X. Read every "79" below as 80, and (iv)3 as four values. The coverage
+> matrix (52 tested, 46 decided, 92 never tested) and every other assertion are unchanged, because dictionary ×
+> likelihood was already a tested, decided cell. Re-run in the sandbox with `team_ci.py run --only s2.gate_a_ledger`:
+> pass, 33 s.
+> **Erratum 2 (reading, not a ledger change).** The log states Q64's two unconditioned maxima as non-selections, and the
+> ledger copies verdicts at the log's strength, so no cells are added for them. Their lift content is now classified
+> exactly in `claude_team/results/2026-12-04_s2_gate_a_lift_fibre/` ("Lin" there is Q64's linear overlap).
 
 - Problem: P2.1
 - Lane: s2

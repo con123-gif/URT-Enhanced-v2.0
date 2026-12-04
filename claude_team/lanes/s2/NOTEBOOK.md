@@ -1,28 +1,26 @@
 # S2 — P2, primitive selection (gate A)
 
 ## RESUME HERE
-- Current target: P2.2, continued: certify the remaining fibres of M, then state acceptance (b). The spec is in
-  `results/2026-12-04_s2_gate_a_c_fibre/RESULT.md` (0): M = ⊔_b {b} × Σ_b × C_b × 𝒯 × ℤ_n × κ over
-  B = {1, 3, 5, X}.
-- Last completed step: base B and every coefficient fibre C_b certified (`s2.gate_a_c_fibre`, sandbox exit 0 in 37 s).
-  - The base has four branches, not three. Orbit 5 is selected by Q65's "admissibility as data" (the P2.1 ledger
-    missed it; an erratum is in both RESULT.md files).
-  - gap(K_c) = c up to 48 (orbits 1, X), up to 120 (orbit 3), and for all c (orbit 5).
-  - Collisions of source-carrying poles: none on orbit 1; 40/(12±√37) on orbit 3; 120/(56±3√37) on orbit 5;
-    120/(4+3√29) on orbit X. The 40/3 crossing on orbit 1 is with the dark branch, which neither source sees.
-  - The P3 sign split is the S-character: S swaps the weights, R keeps them.
-- Open uncertainty:
-  - B counts recorded premises only.
-  - How to ledger Q64's two dead-end maxima (orbit 5 linear overlap, non-C3 lifts; the 3/5 raw-likelihood tie) is
-    a reading.
-  - Σ₅ has three archived answers (no lift, σ₁, two non-C3 lifts).
+- Current target: P2.2 → P2.3. Does "symmetry first, then likelihood" also pick the dictionary? Then certify 𝒯, ℤ_n
+  and κ, and state acceptance (b). M = ⊔_b {b} × Σ_b × C_b × 𝒯 × ℤ_n × κ over B = {1, 3, 5, X}; B, C_b and Σ_b are
+  now certified.
+- Last completed step: Σ_b classified on all four branches (`s2.gate_a_lift_fibre`, sandbox exit 0 in 19 s; a negative
+  control with a wrong λ_X exits 1). P2.1 erratum 1 applied (`ledger.toml` 80 cells, `s2.gate_a_ledger` pass 33 s).
+  - Σ₁ = Σ₃ = {σ₁} under every archived principle that names a finite set. U_h-support is empty on orbit 3 (Q62 C3).
+  - Σ₅ = {σ₁} under Lik, C3 and Fix-then-Lik. Lik includes the posterior completion of the evidence that selects
+    orbit 5. Only Q64's dead-end Lin dissents: λ_D ∈ {0xffee77ff, 0xbbffffdd}, not ⟨I,R,S⟩-fixed.
+  - Σ_X is 16 lifts under Lik, Lin, Lik ∧ Lin and Q73's carrier-pinched bridge, and ∅ under every other conjunction.
+    The tie sits on 4 rank-1 blocks (identical rows or columns), where every symmetric per-block functional is blind.
+  - Fix-then-Lik (= Fix-then-Lin) names one lift on every branch: σ₁ on 1, 3, 5 and 0x66999966 on X, at 1/400 of the
+    maximum likelihood there. It is not in the record, and the order matters (Lik ∧ Fix = ∅ on X).
+- Open uncertainty: "Fix first" is a named composite, not derived. Does Q24 (A5 × ⟨I,R,S⟩ is the exact symmetry
+  group of the action) force the lift to be ⟨I,R,S⟩-fixed, or only covariant? B still counts recorded premises only.
 - Pending jobs: none.
 - Next:
-  1. P2.1 ledger update: add the Q65 orbit-5 cell to `ledger.toml` (row Q65, likelihood, selects_conditional,
-     "orbit 5"), set its certificate's asserted cell count to 80, and add "orbit 5" to the dictionary disagreement
-     list. Run `team_ci.py run --only s2.gate_a_ledger`.
-  2. Classify Σ₅ exactly: per-class maximising lifts on orbit 5 under Q64's cond / raw / lin and the Q65 bridge, using
-     Q64's `optimise` (ties counted).
+  1. Over all 768 classes, compute max_{σ ∈ Fix} L(D, σ) under three normalisations: Q64 cond (rowwise), the Q65
+     bridge (t² / (1−t)² per block, integer-sqrt bounds as in Q65) and the Q65 evidence. Record which Q24 orbit wins
+     under each. Exact; reuse `fscore` from `results/2026-12-04_s2_gate_a_lift_fibre/certificate.py` and Q64's `SH`.
+  2. Then certify 𝒯, ℤ_n and κ the way C_b was certified, and state acceptance (b).
 
 ## Ideas
 - P2.3, maximum entropy rate with no potential. On the Q68 bridge polytope the entropy rate is
@@ -48,6 +46,29 @@
   apart.
 
 ## Log
+
+### 2026-12-04 11:37 UTC — s2 — P2.2 — CLASSIFICATION — Gate A lift fibre Σ_b on B = {1, 3, 5, X}; P2.1 erratum 1 applied
+- Task: P2.2, continued (RESUME HERE steps 1 and 2), read as follows. Apply erratum 1 to the ledger. Then classify Σ_b
+  exactly under every archived lift principle, all their conjunctions and the constrained composites. The scope was
+  widened from Σ₅ to all four branches because the per-block reduction makes it cheap.
+- Statement:
+  - Five archived principles: Lik (Q64 raw/cond, Q65 L_n, Doob, bridge, Bayes mode, and the admissibility-as-data
+    posterior mode), Lin (Q64), C3 and Fix (Q61), U (Q62). All 31 conjunctions are exact on all 32 classes; the
+    table is in RESULT.md (ii). Orbits 1 and 3 give σ₁ (or ∅ with U on orbit 3). Orbit 5 gives σ₁, except Lin, which
+    gives λ_D. Orbit X gives 16 (Lik, Lin, Lik ∧ Lin) or ∅ (everything else).
+  - Theorem, all 768 classes: Lik ties = rank-1 blocks. On X the four tied blocks have identical rows or columns, so
+    every symmetric per-block functional ties there. The unique Lik lift exists on 88 classes, and it is σ₁ exactly on
+    orbits 1, 3 and 5.
+  - Composites: the carrier-pinched bridge (Q73 Part 4, per class) leaves 16 on X. Fix-then-Lik = Fix-then-Lin gives
+    σ₁ on 1, 3, 5 and 0x66999966 on X (margin 36/25, likelihood 1/400 of the maximum).
+- Evidence: `s2.gate_a_lift_fibre`, executed in the sandbox (exit 0, 19 s; `team_ci.py run --only` pass, 16.9 s;
+  negative control exits 1). `s2.gate_a_ledger` re-run after the erratum: pass, 33 s, 80 cells. `infra.team_structure`
+  pass. CI: see the final message for this commit.
+- Dead ends:
+  - On X, don't retry intersections of archived principles (all 16 or ∅), the carrier-pinched bridge (16) or
+    cycle-type extremes (2 or 4 lifts each).
+  - Any symmetric per-block functional of S_D is blind on X's rank-1 blocks. A tie-breaker must couple blocks.
+- Next: run symmetry-first likelihood on the dictionary (RESUME HERE, step 1).
 
 ### 2026-12-04 10:36 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space: base B = {1,3,5,X} and the coefficient fibre on every branch
 - Task: P2.2, read as follows. Write M_SPEC, then certify every factor that can be certified this session. The base

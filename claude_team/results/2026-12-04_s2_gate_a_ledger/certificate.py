@@ -19,8 +19,10 @@ Part D  classification: the datum x premise coverage matrix; the never-tested ce
         of the (D, sigma) selection. Every number stated in RESULT.md is asserted here.
 
 Part E  the first never-tested combination, decided: executes the archived Q65 and Q82 certificates unmodified and
-        intersects their exact class sets, deciding whether (4,2,2,0) holds on the three conditionally selected
-        dictionary orbits (orbit 1; orbit 3, n = 3..11; orbit X, n >= 12 and Doob).
+        intersects their exact class sets, deciding whether (4,2,2,0) holds on the conditionally selected
+        dictionary orbits 1 (Q64/Q65), 3 (n = 3..11) and X (n >= 12 and Doob). Erratum 1 (2026-12-04): the record
+        selects a fourth orbit, 5 (Q65, admissibility as data); its cell is now in ledger.toml (80 cells), and its
+        weights are certified in s2.gate_a_c_fibre, so Part E is not extended here.
 
 Optional:  python certificate.py --rerun   re-executes every cited registry check (sandbox use; not run by CI).
 """
@@ -321,14 +323,14 @@ def main() -> int:
     # Every number RESULT.md states is asserted here.
     D = L["meta"]["data"]
     check(len(L["row"]) == 39, f"row count {len(L['row'])} != 39")
-    check(ncell == 79, f"cell count {ncell} != 79")
+    check(ncell == 80, f"cell count {ncell} != 80")
     check(len(scripts) == 66, f"cited certificate count {len(scripts)} != 66")
     check(len(tagged) == 47, f"Gate A-tagged Q-numbers {len(tagged)} != 47")
     check((R["tested"], R["decided"], len(R["untested"])) == (52, 46, 92),
           f"matrix (tested, decided, untested) = {(R['tested'], R['decided'], len(R['untested']))} != (52, 46, 92)")
     check(R["n_sel"] == 0, "an unconditional selection appeared in the record")
     check(set(R["disagree"]) == {"dictionary"}, f"disagreement set {sorted(R['disagree'])} != ['dictionary']")
-    check(R["disagree"].get("dictionary") == ["orbit 1", "orbit 3", "orbit X (non-exceptional)"],
+    check(R["disagree"].get("dictionary") == ["orbit 1", "orbit 3", "orbit 5", "orbit X (non-exceptional)"],
           f"dictionary values {R['disagree'].get('dictionary')}")
     check(sorted(R["sel"]["lift"]) == ["sigma1"], "lift: every conditional selection should be sigma1")
     never = sorted(d for d, st in R["status"].items() if st.startswith("never selected"))
@@ -352,7 +354,7 @@ def main() -> int:
           f"{len(tagged)}; matrix {len(D)}x{len(L['meta']['premises'])}: tested {R['tested']}, decided {R['decided']}, "
           f"never tested {len(R['untested'])}")
     print(f"SUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary "
-          f"(orbit 1 vs orbit 3 vs orbit X); never selected: {', '.join(never)}")
+          f"(orbit 1 vs orbit 3 vs orbit 5 vs orbit X); never selected: {', '.join(never)}")
     print(f"SUMMARY  P2.3: mdl 0/{len(D)}, max_entropy_rate 0/{len(D)}, kms {len(kms_tested)}/{len(D)} "
           f"({', '.join(kms_tested)})")
 

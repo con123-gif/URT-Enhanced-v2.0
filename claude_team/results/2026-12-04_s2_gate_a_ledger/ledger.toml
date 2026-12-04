@@ -229,6 +229,7 @@ conditional_on = []
 cells = [
   { datum = "dictionary", premises = ["large_deviation"], verdict = "selects_conditional", value = "orbit 3", note = "n-step admissibility conditioning, n = 3..11" },
   { datum = "dictionary", premises = ["large_deviation"], verdict = "selects_conditional", value = "orbit X (non-exceptional)", note = "n = 12..30 and the Doob limit n = infinity (Collatz-Wielandt certified)" },
+  { datum = "dictionary", premises = ["likelihood"], verdict = "selects_conditional", value = "orbit 5", note = "admissibility treated as data: P(admissible | D) and P(admissible and bijective | D) peak on orbit 5 (added 2026-12-04, P2.1 erratum 1)" },
   { datum = "lift", premises = ["large_deviation"], verdict = "narrows", value = "16 tied lifts on orbit X", note = "per-class maximising lift is the same for every n, but the Doob orbit has 16 ties" },
   { datum = "dictionary", premises = ["bridge"], verdict = "selects_conditional", value = "orbit 1", note = "the uniform-marginal bridge reproduces Q64" },
   { datum = "lift", premises = ["bridge"], verdict = "selects_conditional", value = "sigma1", note = "sigma1 on orbit 1" },
