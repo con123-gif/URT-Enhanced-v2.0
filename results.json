@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T15:21:36Z",
- "run_id": "47363745961",
- "sha": "da0284775f2062f5dde4914c82a11f43bd0c6cdb",
+ "time": "2026-12-04T15:23:35Z",
+ "run_id": "47364090430",
+ "sha": "673311b063c72774135adb7c8f3af610a4b4b5f2",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
+   "wall": 0.04,
    "tail": "team structure: 8 lanes, 12 checks, 1 jobs, 0 violations",
-   "run_id": "47363745961",
+   "run_id": "47364090430",
    "carried": false
   },
   {
@@ -97,9 +97,9 @@
    "folder": "claude_team/results/2026-12-04_s1_v61_wilson_family_pole",
    "status": "pass",
    "returncode": 0,
-   "wall": 18.73,
+   "wall": 19.17,
    "tail": "== Part E: the archived chamber and the R-even join (every source) ==\nok  : archived point c0 lies in the chamber C0 = {rt = kt > 0, 0 < a < rt, mu_1, mu_2, mu_3 > 0}\nok  : cone directions d3 = ('1', '-2', '0', '2', '2'), d5 = ('1', '-2', '0', '2', '2'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('1', '-2', '0', '2', '2'), d5 = ('3', '0', '1', '1/2', '1/2'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('1', '-2', '0', '2', '2'), d5 = ('0', '7', '0', '0', '0'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('1', '-2', '0', '2', '2'), d5 = ('1/2', '0', '-1/6', '1', '1'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('3', '0', '1', '1/2', '1/2'), d5 = ('1', '-2', '0', '2', '2'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('3', '0', '1', '1/2', '1/2'), d5 = ('3', '0', '1', '1/2', '1/2'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('3', '0', '1', '1/2', '1/2'), d5 = ('0', '7', '0', '0', '0'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('3', '0', '1', '1/2', '1/2'), d5 = ('1/2', '0', '-1/6', '1', '1'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('0', '7', '0', '0', '0'), d5 = ('1', '-2', '0', '2', '2'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('0', '7', '0', '0', '0'), d5 = ('3', '0', '1', '1/2', '1/2'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('0', '7', '0', '0', '0'), d5 = ('0', '7', '0', '0', '0'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('0', '7', '0', '0', '0'), d5 = ('1/2', '0', '-1/6', '1', '1'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('1', '-2', '0', '2', '2'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('3', '0', '1', '1/2', '1/2'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('0', '7', '0', '0', '0'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : cone directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('1/2', '0', '-1/6', '1', '1'): join stays in C0 on the whole (s3, s5) grid up to 10^6\nok  : non-cone direction ('0', '0', '0', '1', '0'): join leaves C0 at s3 = 1/7 (first grid point)\nok  : non-cone direction ('-1', '0', '0', '0', '0'): join leaves C0 at s3 = 1 (first grid point)\nok  : non-cone direction ('2', '0', '0', '1', '1'): join leaves C0 at s3 = 1 (first grid point)\nok  : non-cone direction ('0', '0', '-1', '0', '0'): join leaves C0 at s3 = 1 (first grid point)\nok  : non-cone direction ('-3/2', '0', '-1', '0', '0'): join leaves C0 at s3 = 1 (first grid point)\n\nP1.3a certificate: 109 checks passed.",
-   "run_id": "47363745961",
+   "run_id": "47364090430",
    "carried": false
   },
   {
