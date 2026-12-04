@@ -1,0 +1,39 @@
+s3.observable_axiom_classification: 30 checks passed (exact)
+  PASS A1 archived quartet data parsed from observable_map_search.py: poles (266/15, 389/20, 391/20, 521/30), source weights (4, 2, 2, 0)
+  PASS A2 archived observable_map_search.py runs (exit 0)
+  PASS A3 the six explicit functionals reproduce all six archived values exactly: chi=8712570/20229167, m1=2234/15, m2=500201/180, kappa=20229167/8712570, mean=1117/60, var=5627/7200
+  PASS A4 m0 = 8 and G(0) = -chi = -8712570/20229167 (matches the 2026-11-10 resolvent note)
+  PASS A5 G is a Nevanlinna (Pick) function: all poles real and > 0, all residues >= 0; no pole at z = 0 (no massless pole); the 521/30 branch has residue 0 (dark)
+  PASS B0 (diag(poles), B = [[2,0],[1,1],[1,-1],[0,0]]) is an exact rational rank-2 source realising the archived measure
+  PASS B0' Cayley transforms give exact rational orthogonal O (4x4), W (2x2)
+  PASS B1 exact axiom table, six archived rows + the survivor h_eff* (every cell decided by an exact counterexample or a symbolic proof):
+      obs        G  RP CLe CLi   N RGc RGi RGW   P
+      chi        P   P   P   -   -   P   -   P   -
+      m1         P   P   P   -   -   P   -   -   -
+      m2         P   P   P   -   -   P   -   -   -
+      kappa      P   P   -   -   -   P   -   P   -
+      mean       P   P   -   P   P   P   -   -   -
+      var        P   P   -   -   P   P   -   -   -
+      h_eff*     P   P   -   P   P   P   -   P   -
+  PASS B2 bidegrees (source weight, scale dimension): chi (1,-1), m1 (1,1), m2 (1,2), kappa (-1,1), mean (0,1), var (0,2)
+  PASS B3 among the six, exactly two minimal axiom sets select a single observable, and they select DIFFERENT ones: {CL-int} -> normalized mean; {CL-ext, RG-W} -> static compliance. No other single axiom selects exactly one
+  PASS B4 none of the six is scale-invariant (RGi) and none is a function of LSZ pole data (P)
+  PASS B5 none of the six is both static-RG invariant and source-normalisation invariant
+  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 1+2 (symbolic)
+  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 2+1 (symbolic)
+  PASS C2 m0 and m_-1 preserved by static reduction of the exact 2x2 instance
+  PASS C2 m0 and m_-1 preserved by static reduction of the exact 5x5 instance
+  PASS C3 on H=[[2,1],[1,2]], b=e1 ((H^k)_11 = (3^k+1)/2 vs reduced (3/2)^k), among m_k, k=-3..3, exactly m_-1 and m_0 survive static reduction
+  PASS C4 the archived measure reduces (onto the source line) to m0*delta(h_eff), h_eff = m0/chi = 80916668/4356285 (source-weighted harmonic mean of the poles)
+  PASS C5 (t,s) maps (8,8712570/20229167) to (1,1)
+  PASS C5 (t,s) maps (8,8712570/20229167) to (3/7,11/2)
+  PASS C5 (t,s) maps (1,1) to (8,8712570/20229167)
+  PASS C5 (t,s) maps (1,1) to (3/7,11/2)
+  PASS C5 (t,s) maps (3/7,11/2) to (8,8712570/20229167)
+  PASS C5 (t,s) maps (3/7,11/2) to (1,1)
+  PASS C6 equal (m0, m_-1) with lowest-pole data ('266/15', '4') and ('1', '1')
+  PASS C6 equal (m0, m_-1) with lowest-pole data ('389/20', '2') and ('5', '7/3')
+  PASS C6 equal (m0, m_-1) with lowest-pole data ('1/2', '9') and ('40', '1/5')
+  PASS C7 on Q82 orbit 1, h_eff(c) = 72*(c + 12)*(3*c + 40)*(11*c + 120)/(1691*c**2 + 40800*c + 244800); chi(c) strictly decreasing in c, so h_eff(c) is strictly increasing (h_eff(0) = 288/17): its value is fixed only once the chronology coefficient c is
+  PASS C8 h_eff(c) is non-constant in c
+  PASS C9 the mean-value cluster property also holds for h_eff (p=-1) and the RMS power mean (p=2); on the archived data the three differ (1117/60, 80916668/4356285, sqrt(500201/1440)), so CL-int does not select outside the six

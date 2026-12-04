@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T15:36:54Z",
- "run_id": "47366562831",
- "sha": "083c22929cc3173d30a457de8be2a33a8fb6bcfd",
+ "time": "2026-12-04T15:51:04Z",
+ "run_id": "47369190469",
+ "sha": "f2b8a1cd95b877c264c3627708f94333a5fb9a72",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
-   "tail": "team structure: 8 lanes, 13 checks, 1 jobs, 0 violations",
-   "run_id": "47366562831",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 14 checks, 1 jobs, 0 violations",
+   "run_id": "47369190469",
    "carried": false
   },
   {
@@ -128,7 +128,7 @@
    "wall": 29.06,
    "tail": "    parity line c; Walsh-block minima: W1 11/6 - 1/3*sqrt(5) (~1.087977), W2 7/5 (~1.400000), W3 13/10 (~1.300000), W4 6/5 (~1.200000), W5 7/6 - 1/15*sqrt(5) (~1.017595)\n    gap(K_c) = c for every c > 0 (the parity history is the lightest mode for all c)\n    quartet poles: P5 16 + (26/15)c; P3+- 18 + (31/20)c, 18 + (29/20)c; dark 16 + (41/30)c\n    wall: P5 = P3- at c = 120/17 ~ 7.058824  (both branches carry source weight: a double pole of the joint source G3 + G5)\n    wall: P5 = P3+ at c = 120/11 ~ 10.909091  (both branches carry source weight: a double pole of the joint source G3 + G5)\n    8 classes: t - 2s = 0; weights P5 4, P3 (2, 2) ~ (2.000000, 2.000000), dark 0\n    (4,2,2,0) on 8/8 classes; sign of the P3 split under <I,R,S>: e fixes (no split), I fixes (no split), R fixes (no split), S fixes (no split), RS fixes (no split), SR fixes (no split), IR fixes (no split), IS fixes (no split)\n  (4,2,2,0) census on the branches (Q82's 272 classes): {'1': 8, '3': 0, '4': 8, '5': 0, 'X': 0}\n\nSUMMARY  Symmetry first, then likelihood (lift restricted to the 64 <I,R,S>-fixed lifts), every archived\nSUMMARY  dictionary functional, exact over all 768 A5 classes:\nSUMMARY    orbit 1, sigma_1: Q64 cond = L_1, L_2, Bayes marginal Z^Fix, uniform-marginal bridge\nSUMMARY    orbit 3, sigma_1: L_3 .. L_12, evidence ev^Fix (admissibility as data)\nSUMMARY    orbit 5, sigma_1: Bayes conditional mode within Fix; P(admissible) (lift-free, unchanged)\nSUMMARY    orbits 3 = 5 tie, sigma_1: raw likelihood; linear overlap (564 each)\nSUMMARY    orbit 4, sigma_0: L_13 .. L_30 and the Doob limit (replaces the non-exceptional orbit X)\nSUMMARY  OBSTRUCTION: Fix-first does not pick the dictionary. Carry-over lemma: where the unconstrained winner's\nSUMMARY  best lift is already <I,R,S>-fixed (cond -> orbit 1, L_3 -> orbit 3) Fix-first keeps it, so the split stays.\nSUMMARY  THEOREM: every Fix-first winner is an exceptional orbit carrying its own C3 lift (sigma_1 or sigma_0);\nSUMMARY  orbit X (no C3 lift, 16 tied lifts) wins nothing once the lift is <I,R,S>-fixed.\nSUMMARY  orbit 4 (the new branch): gap(K_c) = c for all c > 0; source-pole collisions at c = 120/17, 120/11;\nSUMMARY  source weights (4,2,2,0) on all 8 classes. Under Fix-first, (4,2,2,0) holds on branches 1 and 4.\ntotal 28.8 s\n\nPASS (Fix-first dictionary selection classified as stated)",
    "run_id": "47366562831",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_ledger",
@@ -157,6 +157,20 @@
    "tail": "  orbit X: Lik=16, Lin=16, C3=0, Fix=64, U=4096, Lik&Lin=16, Lik&C3=0, Lik&Fix=0, Lik&U=0, Lin&C3=0, Lin&Fix=0, Lin&U=0, C3&Fix=0, C3&U=0, Fix&U=0\n  covariance: Lik, Lin on all four branches and U on orbits 1, X map onto themselves under I, R, S\nPart D \u2014 the tie theorem and the 16 tied lifts on orbit X\n  768 classes: Lik ties = rank-1 blocks (ad = bc); rank-1 blocks per class [(0, 88), (2, 136), (4, 240), (6, 160), (8, 80), (10, 48), (12, 16)]; kinds {'cols': 944, 'rows': 2064, 'proportional': 496}; unique Lik lift on 88 classes (sigma_1 on orbits 1, 3, 5 exactly)\n  orbit X: tied bits [(3, 13, 18, 28), (7, 9, 22, 24)]; entries {2,2,5,5}; two identical-row + two identical-column blocks; 16 lifts in 9 cycle types {(1, 1, 2, 3, 20, 37): 4, (1, 1, 2, 3, 3, 20, 34): 2, (1, 1, 2, 3, 6, 20, 31): 2, (1, 1, 2, 20, 40): 2, (1, 1, 2, 3, 17, 20, 20): 2, (1, 1, 2, 3, 3, 6, 20, 28): 1, (1, 1, 2, 6, 20, 34): 1, (1, 1, 2, 3, 3, 17, 17, 20): 1, (1, 1, 2, 20, 20, 20): 1}\n  no cycle-type extremum is unique: fewest cycles (5) 2 lifts, most (8) 2, longest cycle (40) 2, smallest longest cycle (20) 4\nPart E \u2014 constrained composites F|C = argmax over C of F, F in {Lik, Lin}, C in {U, Fix, Fix&U}\n  orbit 1: Lik|U = Lin|U = Lik|Fix = Lin|Fix = Fix&U-constrained = sigma_1; Lik|Fix margin 6561/256\n  orbits 3, 5: Lik|Fix = Lin|Fix = sigma_1 (margins 81/16, 59049/1024); every U-constraint empty\n  orbit X: Lik|U = Lin|U = 16 lifts (the Q73 Part 4 carrier-pinched bridge does not break the tie);\n           Lik|Fix = Lin|Fix = 0x66999966 on all 8 classes, margin 36/25 over a unique runner-up,\n           at likelihood 1/400 of the unconstrained maximum; Lin 296 vs 312\n\nSUMMARY  Sigma_b under {Lik, Lin, C3, Fix, U} and all 31 conjunctions, exact, on all 32 classes of B:\nSUMMARY  orbit 1: every conjunction contains sigma_1; Lik = Lin = C3 = {sigma_1}; Fix&U = {sigma_1, 0x7fdffbfe}\nSUMMARY  orbit 3: Lik = Lin = C3 = {sigma_1}; U is empty (no lift preserves the im U_h support)\nSUMMARY  orbit 5: Lik = C3 = {sigma_1}; Lin = {0xffee77ff | 0xbbffffdd}, disjoint from Lik, C3, Fix; U empty\nSUMMARY  orbit X: Lik = Lin = 16 lifts; every other conjunction is empty; no conjunction gives one lift\nSUMMARY  tie theorem: Lik ties exactly at rank-1 blocks (all 768 classes); on X the 4 tied blocks have\nSUMMARY  identical rows or columns, so every symmetric per-block functional of S_D is tied there\nSUMMARY  symmetry first, then likelihood (argmax of Lik or Lin over the 64 <I,R,S>-fixed lifts) gives one lift\nSUMMARY  on every branch: sigma_1 on orbits 1, 3, 5; 0x66999966 on orbit X (cost 1/400 in likelihood there)\ntotal 27.6 s\n\nPASS (lift fibre Sigma_b over B = {1, 3, 5, X} classified as stated)",
    "run_id": "47327286694",
    "carried": true
+  },
+  {
+   "id": "s3.observable_axiom_classification",
+   "lane": "s3",
+   "problem": "P3.1",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-04_s3_observable_axiom_classification",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 4.59,
+   "tail": "      mean       P   P   -   P   P   P   -   -   -\n      var        P   P   -   -   P   P   -   -   -\n      h_eff*     P   P   -   P   P   P   -   P   -\n  PASS B2 bidegrees (source weight, scale dimension): chi (1,-1), m1 (1,1), m2 (1,2), kappa (-1,1), mean (0,1), var (0,2)\n  PASS B3 among the six, exactly two minimal axiom sets select a single observable, and they select DIFFERENT ones: {CL-int} -> normalized mean; {CL-ext, RG-W} -> static compliance. No other single axiom selects exactly one\n  PASS B4 none of the six is scale-invariant (RGi) and none is a function of LSZ pole data (P)\n  PASS B5 none of the six is both static-RG invariant and source-normalisation invariant\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 1+2 (symbolic)\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 2+1 (symbolic)\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 2x2 instance\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 5x5 instance\n  PASS C3 on H=[[2,1],[1,2]], b=e1 ((H^k)_11 = (3^k+1)/2 vs reduced (3/2)^k), among m_k, k=-3..3, exactly m_-1 and m_0 survive static reduction\n  PASS C4 the archived measure reduces (onto the source line) to m0*delta(h_eff), h_eff = m0/chi = 80916668/4356285 (source-weighted harmonic mean of the poles)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (1,1)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (3/7,11/2)\n  PASS C5 (t,s) maps (1,1) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (1,1) to (3/7,11/2)\n  PASS C5 (t,s) maps (3/7,11/2) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (3/7,11/2) to (1,1)\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('266/15', '4') and ('1', '1')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('389/20', '2') and ('5', '7/3')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('1/2', '9') and ('40', '1/5')\n  PASS C7 on Q82 orbit 1, h_eff(c) = 72*(c + 12)*(3*c + 40)*(11*c + 120)/(1691*c**2 + 40800*c + 244800); chi(c) strictly decreasing in c, so h_eff(c) is strictly increasing (h_eff(0) = 288/17): its value is fixed only once the chronology coefficient c is\n  PASS C8 h_eff(c) is non-constant in c\n  PASS C9 the mean-value cluster property also holds for h_eff (p=-1) and the RMS power mean (p=2); on the archived data the three differ (1117/60, 80916668/4356285, sqrt(500201/1440)), so CL-int does not select outside the six",
+   "run_id": "47369190469",
+   "carried": false
   },
   {
    "id": "s4.a5_brackets_jacobi",
