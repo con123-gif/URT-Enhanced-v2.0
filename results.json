@@ -1,8 +1,8 @@
 {
- "verdict": "FAIL",
- "time": "2026-12-04T16:23:15Z",
- "run_id": "47375101470",
- "sha": "80a4887f2ca8e7507e470eca8d2002730f73771e",
+ "verdict": "PASS",
+ "time": "2026-12-04T16:26:14Z",
+ "run_id": "47375735703",
+ "sha": "1e138bf069e932561b5d44808ff2c8f32e742f3c",
  "results": [
   {
    "id": "infra.team_structure",
@@ -11,11 +11,11 @@
    "claim": "regression",
    "gating": true,
    "folder": "claude_team/results/2026-12-04_infra_selftest",
-   "status": "fail",
-   "returncode": 1,
-   "wall": 0.03,
-   "tail": "VIOLATION: lanes/s1/NOTEBOOK.md: missing '- Current target:'\nteam structure: 8 lanes, 16 checks, 1 jobs, 1 violations",
-   "run_id": "47375101470",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 16 checks, 1 jobs, 0 violations",
+   "run_id": "47375735703",
    "carried": false
   },
   {
@@ -100,7 +100,7 @@
    "wall": 18.22,
    "tail": "ok  : G4 r_t = -k_t branch, eta = etb, sigma = +1: single exponential = True; alpha'_+ beta'_+ = 0\nok  : G4 r_t = -k_t branch, eta = etb, sigma = -1: single exponential = True; alpha'_+ beta'_+ = 0\nok  : G5 archived c0, pure T-tie temporal TA only, sigma = +1: single exponential = False; alpha'_+ beta'_+ = 1/64 - I/8\nok  : G5 archived c0, pure T-tie temporal TA only, sigma = -1: single exponential = False; alpha'_+ beta'_+ = 1/64 - I/8\nok  : alpha'_- beta'_- = conj(alpha'_+ beta'_+): one criterion for both g0 sectors\n== Part D: C13 on an open set of sources (classification of the tied temporal direction) ==\nok  : at y = 0: alpha'_+ = 0 and beta'_+ = 1, so beta'_+ is a non-zero polynomial in the source invariants\nok  : 2 alpha'_+ = sum_alpha s_alpha (drt - dkt)_alpha - i sum_beta t_beta (e3 + e4)_beta: affine, no constant term\nok  : C13 on an open source set  <=>  drt_alpha = dkt_alpha (alpha = 3, 5) and e3_beta = -e4_beta (beta = X, Y)\nok  : conversely, on that subspace alpha'_+ beta'_+ == 0 identically in y (single pole wherever X is invertible and a' beta' != 0)\nok  : archived c0 + s * (R-even, dkt = drt) + t * (T-tie compatible) at 3 sources: single pole = [True, True, True]\nok  : archived c0 + s * (R-even, dkt = drt) + t * (T-tie incompatible (e3 = +e4)) at 3 sources: single pole = [False, False, False]\n== Part E: after C13 the T-tie is an imaginary chemical potential plus a modulus change ==\nok  : G2 archived c0 + C13-compatible T-tie: alpha'_+ = 0 (C13-compatible)\nok  : G2 archived c0 + C13-compatible T-tie: p = 0 spectrum = archived form sqrt(A^2 + B^2 - 2AB cos(p0 + theta)), A = |a'| = 0.541946, B = |beta'| = 1.054093, theta = arg a' - arg beta' = 1.496519: p0 -> p0 + theta\nok  : G2 archived c0 + C13-compatible T-tie: g(t) = a'^(5-t) beta'^t / (a'^6 + beta'^6) exactly; complex ratio beta'/a'\nok  : G3 C13-compatible, kt = rt = 3/2: alpha'_+ = 0 (C13-compatible)\nok  : G3 C13-compatible, kt = rt = 3/2: p = 0 spectrum = archived form sqrt(A^2 + B^2 - 2AB cos(p0 + theta)), A = |a'| = 1.261062, B = |beta'| = 1.552417, theta = arg a' - arg beta' = -0.393154: p0 -> p0 + theta\nok  : G3 C13-compatible, kt = rt = 3/2: g(t) = a'^(5-t) beta'^t / (a'^6 + beta'^6) exactly; complex ratio beta'/a'\nok  : exact U(1) holonomy phi = 0.37 on every temporal link of c0: p0 -> p0 + phi, moduli unchanged\nok  : pole energy E = (1/2) ln((rt^2 + w^2)/(a^2 + e0^2)) is EVEN in the tied source (w, e0 odd): first-order shift = 0\nok  : second order (tied source scaled by lambda, a, rt > 0): E = ln(rt/a) + lambda^2 (w^2/(2 rt^2) - e0^2/(2 a^2)) + O(lambda^4): the linear join is NOT a pure holonomy (it also rescales |a'| and |beta'|)\nok  : beta'_+ = rt - i w = sqrt(rt^2 + w^2) e^{-i arctan(w/rt)}: holonomy arctan(w/rt) composed with rt -> sqrt(rt^2 + w^2)\n\nP1.3b certificate: 109 checks passed.",
    "run_id": "47375101470",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.v61_wilson_family_pole",
