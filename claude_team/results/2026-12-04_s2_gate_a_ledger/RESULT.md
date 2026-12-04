@@ -1,5 +1,13 @@
 # Gate A ledger: no archived test selects any Gate A datum unconditionally; c, the clock transport and the time generator are never selected; the dictionary selections disagree (orbit 1 / 3 / X), and only orbit 1 carries (4,2,2,0): the weights are exactly (4, 2 ± 12/√37, 2 ∓ 12/√37, 0) on orbit 3 and (4, 2 ± 4/√29, 2 ∓ 4/√29, 0) on orbit X, for every c > 0
 
+> **Erratum (s2, 2026-12-04, P2.2 session).** The ledger misses one archived dictionary selection. Q65's log entry
+> states that treating admissibility as data peaks on **orbit 5**. So the dictionary gets four incompatible conditional
+> values, orbits 1, 3, 5 and X, not three as (iv)3 says. The ledger also has no cells for Q64's two maxima that its log
+> records as dead ends: the linear Q3 overlap (orbit 5, non-C3 lifts) and the raw likelihood (tie between orbits 3 and
+> 5). Details, and orbit 5's weights (4, 2 ± 12/√37, 2 ∓ 12/√37, 0), are in
+> `claude_team/results/2026-12-04_s2_gate_a_c_fibre/RESULT.md`, under "Erratum to P2.1". The certificate below still
+> describes the ledger as written (79 cells). The ledger update is the s2 notebook's next step.
+
 - Problem: P2.1
 - Lane: s2
 - Type: CLASSIFICATION (of the archived Gate A record, parts i–iv) + THEOREM (part v, new, exact: the source weights on the competing dictionary branches)

@@ -1,21 +1,28 @@
 # S2 — P2, primitive selection (gate A)
 
 ## RESUME HERE
-- Current target: P2.2 — construct the moduli space M of Gate A choices explicitly and certify it. The ledger fixes
-  its shape. There is a discrete dictionary branch: orbit 1, 3 or X, according to the conditioning premise. Over it
-  lie σ₁ on orbit 1 (16 tied lifts on X), c ∈ (0, ∞), the transport T, the branch n ∈ ℤ of the base time generator
-  and the kinetic scale.
-- Last completed step: P2.1 delivered — `claude_team/results/2026-12-04_s2_gate_a_ledger/` (check `s2.gate_a_ledger`;
-  39 rows, 79 cells, 66/66 archived certificates re-run exit 0). New in part (v): (4,2,2,0) holds on orbit 1 only.
-  Orbit 3 gives (4, 2±12/√37, 2∓12/√37, 0) and orbit X gives (4, 2±4/√29, 2∓4/√29, 0), for every c.
-- Open uncertainty: the mapping of each cell to a premise family is a reading, open to red-team dispute.
-  "Never tested" is relative to Q58–Q127 plus the 4 adjacent rows. The 4 + 4 sign split of t − 2s on orbits 3 and X
-  has not yet been matched to R (forward/reverse).
+- Current target: P2.2, continued: certify the remaining fibres of M, then state acceptance (b). The spec is in
+  `results/2026-12-04_s2_gate_a_c_fibre/RESULT.md` (0): M = ⊔_b {b} × Σ_b × C_b × 𝒯 × ℤ_n × κ over
+  B = {1, 3, 5, X}.
+- Last completed step: base B and every coefficient fibre C_b certified (`s2.gate_a_c_fibre`, sandbox exit 0 in 37 s).
+  - The base has four branches, not three. Orbit 5 is selected by Q65's "admissibility as data" (the P2.1 ledger
+    missed it; an erratum is in both RESULT.md files).
+  - gap(K_c) = c up to 48 (orbits 1, X), up to 120 (orbit 3), and for all c (orbit 5).
+  - Collisions of source-carrying poles: none on orbit 1; 40/(12±√37) on orbit 3; 120/(56±3√37) on orbit 5;
+    120/(4+3√29) on orbit X. The 40/3 crossing on orbit 1 is with the dark branch, which neither source sees.
+  - The P3 sign split is the S-character: S swaps the weights, R keeps them.
+- Open uncertainty:
+  - B counts recorded premises only.
+  - How to ledger Q64's two dead-end maxima (orbit 5 linear overlap, non-C3 lifts; the 3/5 raw-likelihood tie) is
+    a reading.
+  - Σ₅ has three archived answers (no lift, σ₁, two non-C3 lifts).
 - Pending jobs: none.
-- Next: write `M_SPEC` for P2.2 as a product over the three dictionary branches, and certify the downstream data
-  on each branch. First step: run Q85(4)'s orbit-1 parity-mass and branch-crossing computation (gap(K_c) = c for
-  c ≤ 48, crossing at c = 40/3) on orbits 3 and X, by executing Q85's machinery on O3 and X from Q65, the way
-  Part E does. That decides whether "c = parity-history mass" is branch-independent.
+- Next:
+  1. P2.1 ledger update: add the Q65 orbit-5 cell to `ledger.toml` (row Q65, likelihood, selects_conditional,
+     "orbit 5"), set its certificate's asserted cell count to 80, and add "orbit 5" to the dictionary disagreement
+     list. Run `team_ci.py run --only s2.gate_a_ledger`.
+  2. Classify Σ₅ exactly: per-class maximising lifts on orbit 5 under Q64's cond / raw / lin and the Q65 bridge, using
+     Q64's `optimise` (ties counted).
 
 ## Ideas
 - P2.3, maximum entropy rate with no potential. On the Q68 bridge polytope the entropy rate is
@@ -32,8 +39,38 @@
 - Part (v) makes (4,2,2,0) a second premise for orbit 1, independent of the uniform-marginal one. Is there a native
   reason for (4,2,2,0) that does not presuppose the dictionary? The Q83 clock congruence and the Q115 four-pole
   structure are the candidates.
+- P2.3, "c at a collision of source-carrying poles". On orbit 1 this has no solution, which is exact from the c-fibre.
+  It is a cheap "X does not select on the bridge branch" theorem, and off the bridge it gives irrational, branch-specific
+  values.
+- What sits at the gap wall differs by branch. On orbits 1 and X the parity line meets a Walsh-4 eigenvalue 2/3 of
+  multiplicity 1. That is Q85's "Walsh-4 bottom", and it is an A5-singlet if A5 preserves Walsh blocks (not yet
+  checked). On orbit 3 it meets the dark quartet (13/15, multiplicity 4). Find a native operator that tells the two
+  apart.
 
 ## Log
+
+### 2026-12-04 10:36 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space: base B = {1,3,5,X} and the coefficient fibre on every branch
+- Task: P2.2, read as follows. Write M_SPEC, then certify every factor that can be certified this session. The base
+  and the c-fibre came first, starting from RESUME HERE's step: Q85(4) on the other branches.
+- Statement:
+  - (i) The recorded premises select four Q24 orbits: 1, 3, 5 and X. Orbit 5 comes from Q65's "admissibility as
+    data", and P2.1 missed it.
+  - (ii) K_c w₆₃ = c w₆₃ on all 768 classes. This is Q86 Part 3, re-derived; it is not new.
+  - (iii) Exact Walsh-block characteristic polynomials of Abar_Q on orbits 1, 3, 5 and X, with factors of degree ≤ 2,
+    constant on each orbit.
+  - (iv) gap(K_c) = c up to 48 (orbits 1, X), up to 120 (orbit 3), and for all c (orbit 5).
+  - (iv) Quartet pole collisions. Source-carrying: none on orbit 1; 40/(12±√37) on orbit 3; 120/(56±3√37) on orbit 5;
+    120/(4+3√29) on orbit X. Dark: 40/3 on orbit 1; 240+40√37 on orbit 5.
+  - (iv) Weights: (4,2,2,0) on orbit 1 only. On orbit 5 they are (4, 2±12/√37, 2∓12/√37, 0).
+  - (iv) The P3 split is the S-character of ⟨I,R,S⟩, not R.
+- Evidence: `s2.gate_a_c_fibre`, executed in the sandbox (exit 0, 37 s; `team_ci.py run --only` pass, 38 s). It
+  executes the archived Q65 (with Q64 inside) and Q82 certificates unmodified. CI: see the final message for this
+  commit.
+- Dead ends:
+  - "c = parity-history mass" cannot select a branch. It holds on every class.
+  - On the Q chronology, a source-pole collision cannot fix c on orbit 1.
+  - The sign split is not R. Don't re-test R as its origin.
+- Next: update the P2.1 ledger for erratum 1, then classify Σ₅ exactly (RESUME HERE).
 
 ### 2026-12-04 09:38 UTC — s2 — P2.1 — CLASSIFICATION + THEOREM — Gate A ledger; (4,2,2,0) only on the bridge orbit
 - Task: P2.1 as written. Ledger every Gate A line Q58–Q127 as datum × premise set × verdict × certificate, and find
