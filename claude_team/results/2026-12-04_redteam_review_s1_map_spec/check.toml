@@ -1,0 +1,7 @@
+id = "redteam.review_s1_map_spec"
+lane = "redteam"
+problem = "P1.1"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

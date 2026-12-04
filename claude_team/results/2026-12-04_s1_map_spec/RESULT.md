@@ -4,7 +4,7 @@
 - Lane: s1
 - Type: LEMMA
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (certified finite parts B1–C1); C2 is CONDITIONAL; §4.2 of MAP_SPEC is an argument, not executed
-- Review: pending
+- Review: agreed (redteam 2026-12-04 21:10 UTC, `REVIEW.md`, check `redteam.review_s1_map_spec`; 4 nits, no change to part ii)
 - Executed: sandbox 2026-12-04 (exit 0, 30 s, python-flint 0.9.0); team CI: pending
 - Check: `s1.map_spec`
 
