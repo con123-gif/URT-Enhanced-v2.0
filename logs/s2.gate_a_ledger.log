@@ -1,5 +1,5 @@
 Part A — vocabulary
-  39 rows, 79 cells; vocabularies: 8 data, 18 premises, 6 verdicts
+  39 rows, 80 cells; vocabularies: 8 data, 18 premises, 6 verdicts
 Part B — provenance against research_archive/cathedral_arf_runner/registry.toml
   Q11-Q12   research.signed_a5_covariance                    sha256:1a08ef941f2e  research_archive/2026-11-10_signed_a5_covariance
   Q11-Q12   research.signed_dictionary_classes               sha256:817cca484618  research_archive/2026-11-10_signed_dictionary_classes
@@ -89,12 +89,13 @@ Part D — classification of the archived record
      dictionary      orbit 1                      <- Q64 [likelihood]; Q65 [bridge]; Q72 [time_reversal+bridge]
      dictionary      orbit 3                      <- Q65 [large_deviation]
      dictionary      orbit X (non-exceptional)    <- Q65 [large_deviation]
+     dictionary      orbit 5                      <- Q65 [likelihood]
      dictionary      forward chronology (Q73 half of orbit 1) <- Q77 [time_reversal+clock_compat]
      lift            sigma1                       <- Q64 [likelihood]; Q65 [bridge]; Q72 [time_reversal+bridge]; Q73 [bridge+clock_compat]
      chronology      bridge B_D                   <- Q72 [time_reversal+bridge]
      source_weights  (4,2,2,0)                    <- Q82 [pole_data]
      clock           winding m=9                  <- Q57 [energy+scale]
-     DISAGREEMENT on dictionary: 3 incompatible values selected by different premises: ['orbit 1', 'orbit 3', 'orbit X (non-exceptional)']
+     DISAGREEMENT on dictionary: 4 incompatible values selected by different premises: ['orbit 1', 'orbit 3', 'orbit 5', 'orbit X (non-exceptional)']
   D4 per-datum status
      dictionary      selected only conditionally                                free/excluded cells: 2
      lift            selected only conditionally                                free/excluded cells: 6
@@ -114,8 +115,8 @@ Part D — classification of the archived record
   D6 rows conditional (transitively) on the Q64/Q72 (D, sigma) selection: 17: ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99']
      of which carry a conditional selection: ['Q73', 'Q77', 'Q82']
 Part E — (4,2,2,0) on the three conditionally selected dictionary orbits (archived Q65 x Q82, unmodified)
-  Q65 archived certificate executed unmodified in 19.2 s
-  Q82 archived certificate executed unmodified in 24.8 s
+  Q65 archived certificate executed unmodified in 11.5 s
+  Q82 archived certificate executed unmodified in 14.7 s
   orbit 1 (likelihood / bridge / time reversal + bridge): (4,2,2,0) on 8/8 classes; poles P5 16+(4/3)c, P3 18+(3/2 +- sqrt(9/100)/2)c, dark 16+(3/2)c
       8 classes: P3 weights 2 +- (0)/sqrt(9/100) = (2.000000, 2.000000)
   orbit 3 (n-step conditioning, n = 3..11): (4,2,2,0) on 0/8 classes; poles P5 16+(21/10)c, P3 18+(3/2 +- sqrt(37/100)/2)c, dark 16+(13/15)c
@@ -125,8 +126,8 @@ Part E — (4,2,2,0) on the three conditionally selected dictionary orbits (arch
       4 classes: P3 weights 2 +- (-2/5)/sqrt(29/100) = (1.257219, 2.742781)
       4 classes: P3 weights 2 +- (2/5)/sqrt(29/100) = (2.742781, 1.257219)
 
-SUMMARY  rows 39, cells 79, certificates 66, Gate A Q-numbers covered 47; matrix 8x18: tested 52, decided 46, never tested 92
-SUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary (orbit 1 vs orbit 3 vs orbit X); never selected: coefficient_c, time_generator, transport
+SUMMARY  rows 39, cells 80, certificates 66, Gate A Q-numbers covered 47; matrix 8x18: tested 52, decided 46, never tested 92
+SUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary (orbit 1 vs orbit 3 vs orbit 5 vs orbit X); never selected: coefficient_c, time_generator, transport
 SUMMARY  P2.3: mdl 0/8, max_entropy_rate 0/8, kms 2/8 (clock, time_generator)
 SUMMARY  (4,2,2,0) holds on orbit 1 and on none of the 16 classes of orbits 3 and X: the source weights exclude both large-deviation branches, for every c > 0
 
