@@ -4124,3 +4124,61 @@ print('max MC z impulse,cov',max_mc,max_cov,'energy',max_energy,'release max',np
 ~~~
 
 Physical falsifiable prediction: independently calibrate K(q), mode frequencies, torque sensitivity and rotor inertia; prepare matched thermal oscillator ensembles at q=0; measure reaction torque spectrum while held and impulse variance versus window T, then release at zero angular momentum and compare short finite-time momentum readout with clamped impulse. Use frequency degeneracy control and independent variation of the difference frequency, not a golden fit. Non-Gibbs preparation, damping, extra shape-dependent kinetic terms and uncalibrated lever forces can change the result. This refutes sufficiency of static shape entropy, reference spectrum and equal-time force variance for determining dynamical impulse fluctuations within the specified model. No independently generated arithmetic spectrum, new physical law, or decisive falsification of the broad RH-as-physics hypothesis. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the exact conditional witness; independent audit requested, not promoted as audited manuscript result. RESUME HERE: do not repeat prescribed coupling/thermal sweeps. Test whether an independently generated dynamical transport mechanism fixes the low-frequency projected torque spectral measure (rather than choosing it by hand), only if distinct from PCE/AS/PCT active lanes; otherwise retire this thermal mechanism. P1/G1 OPEN. No notification. Preserve all prior records, gates, protected workflows and schedules.
+
+
+## P-I57 — 2026-12-04 — acoustic stress impulse and a reciprocal mechanical conservation discriminator
+
+Preflight: AGENTS 8db0201d; RESEARCH_STATE d5399d3e, RESEARCH_LOG 65e391bc, protocol ca67d897, continuity 61459cfd; BOARD M57 10d97b0b, CERTIFICATION C63 676e3ae9. Read full M56/M57/C63 relevant passages and manuscript and ledger tails; searched headings and resume entries for acoustic, strain, transport, thermal impulse and force spectra across manuscript, ledger, board, cone and logarithmic time records. I46–I48 concern compliance/inertia and radiation; I56 concerns two finite oscillators' quadratic torque. L10 already establishes density kinematics of the half threshold; C61/C62 concern winding and ring resonances. Here the new scoped question is linear local stress transport from the native acoustic bath and the exact reciprocal momentum charge, not another imposed oscillator-frequency sweep. Full auxiliary records and historical conversations not exhaustively recovered; no priority claim, no broad new law.
+
+Consider N scalar displacements x (length), bath momenta p, positive masses m_j, oriented cycle incidence D (row j has -1 at j and +1 at j-1), spring coefficients k_j (energy/length²), independently free displacement coordinate q and momentum P, mass M>0. Let b be a dimensionless finite-support extension profile, epsilon dimensionless, and set H=sum p_j²/(2m_j)+P²/(2M)+sum_j k_j ((Dx)_j-epsilon q b_j)²/2. This is an autonomous conservative reciprocal Hamiltonian, positive semidefinite; remove common translation for equilibrium. Tension vector tau=diag(k)(Dx-epsilon q b), p_dot=-D^T tau, P_dot=epsilon b^T tau. Total bath momentum and energy conserved. No RH or prime frequencies in H. q is unanchored by design, not claimed spontaneous.
+
+If sum b=0, choose c with Dc=b and sum m_j c_j=0. Then exact charge P+epsilon c^T p is conserved for arbitrary masses, springs and amplitudes, since c^T p_dot=-b^T tau. Symmetry is x->x+epsilon c s, q->q+s. For compactly supported balanced b on an infinite chain, c may be chosen compactly supported by telescoping; no arbitrary low-frequency spectral weights. For finite periodic chain with sum b nonzero no such c exists. Relaxed potential at fixed q follows minimizing over strains r with sum r=0: U_min(q)=epsilon² q² (sum b)²/(2 sum 1/k_j). This is a true geometry-dependent static stiffness, vanishing for balanced extension, and tends to zero for fixed nonzero sum b with uniformly bounded k_j as N grows. Neither the conserved charge nor relaxed stiffness fixes all frequencies.
+
+Clamped q=0 force f=b^T tau is the normalized reaction force (actual force on q is epsilon f). In canonical equilibrium at thermal energy theta=k_B T_bath, constrain total bath momentum to zero and remove translation. For balanced b, I(t)=integral_0^t f(s)ds=-c^T(p(t)-p(0)). The equilibrium variance is bounded by 4 theta sum m_j c_j², via stationarity and Cauchy-Schwarz, for ANY positive springs. For the reciprocal released device the exact combined charge still holds, but the same thermal impulse bound need not hold since the bath marginal is no longer the clamped stationary measure; energy supplies an independent finite-energy bound. This separates clamped transport from released dynamics.
+
+For homogeneous m,k, Fourier wavenumber u=2pi j/N gives omega(u)=2v |sin(u/2)|, v=sqrt(k/m) (inverse seconds; physical sound speed is lattice spacing times v), and unnormalized B(u)=sum b_j exp(i j u). The clamped canonical strain modes have covariance theta/k per nonzero normalized Fourier mode, by equipartition and the zero total strain constraint. Therefore C_f(t)=k theta/N sum_(j=1..N-1)|B(u_j)|² cos(omega_j t), and Var I(t)=k theta/N sum |B|² 2(1-cos(omega_j t))/omega_j². Infinite N first yields a Riemann integral over [-pi,pi]. For nonzero B(0), rescale u=y/(vt) near zero, with omega~v|u| and continuous B; domination by a constant times min(1,y^-2) follows from |sin(u/2)|>=|u|/pi. Integral over y of 2(1-cos y)/y² is 2pi (e.g. Fourier transform of triangular kernel). Hence Var I(t)/t->(k theta/v)|sum b|²=theta sqrt(km)|sum b|². Units momentum²/time. This ordinary diffusive second-moment law does NOT imply independent increments or thermal irreversibility. For b=e0-e1, |B|²=4 sin²(u/2)=omega²/v²; exactly Var I(t)=2m theta[1-J0(2vt)] in infinite chain by angular integral, hence tends to 2m theta. At every finite N the nonzero modes give bounded Var I even for single bond: order of thermodynamic and observation-time limits matters. For b=e0 and homogeneous bath, omission of j=0 subtracts the spurious t²/N term from the full discrete sum. No logarithmic frequency hierarchy or RH line arises from the native dispersion. No inference of diffusive law for disordered infinite chains; the balanced charge is exact there under appropriate finite-support preparation, whereas the nonzero-sum limit was proved only for homogeneous infinite canonical bath.
+
+Executed local Python/NumPy/SciPy certificate below. Uniform N=262144, five windows t=8,32,128,512,2048, theta=m=k=1; Var I/t single bond [1.01043751,.99842306,.99965541,.99803263,.99218705], balanced Var I [2.34979815,1.81481998,2.07330700,1.97077920,1.99630974]. Finite-size deviation at largest t is expected from absent zero mode; no exact thermodynamic limit claimed from the samples. 36 complete finite reciprocal mode evolutions across N=16,32,64; uniform, alternating golden material, power-law and seeded random mass/spring controls; single, first- and second-difference couplings. 14,436 sampled times. Maximum relative energy discrepancy 1.4145e-14, absolute total bath momentum discrepancy 1.6609e-12, balanced combined charge discrepancy 7.1804e-14, static potential discrepancy 4.3369e-19. All programmed assertions passed. Full mode trajectories computed from native mass-weighted symmetric stiffness, not independent time integrator or rigorous rounding enclosure. Numerical zero-eigenvalue truncation at 1e-12 used only on these finite samples. Controls have chosen material coefficients, no fitted arithmetic inputs.
+
+Exact executed script (OPENBLAS_NUM_THREADS=1 python i57.py):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.special import j0
+rng=np.random.default_rng(571204)
+phi=(1+np.sqrt(5))/2
+N=2**18
+j=np.arange(1,N); w=2*np.sin(np.pi*j/N)
+T=np.array([8.,32.,128.,512.,2048.])
+V=lambda b,t: np.sum(b*(t*np.sinc(w*t/(2*np.pi)))**2)/N
+v=np.array([V(1.,t) for t in T]); bal=np.array([V(w*w,t) for t in T])
+assert np.max(abs(bal-2*(1-j0(2*T))))<.017
+assert abs(v[-1]/T[-1]-1)<.012
+print('uniform N,T,V/T,balanced V',N,T,v/T,bal)
+maxmom=maxenergy=maxidentity=maxstatic=0.; count=0; rows=[]
+for n in [16,32,64]:
+ D=np.roll(np.eye(n),-1,axis=1)-np.eye(n)
+ for label in ['uniform','golden','power','random']:
+  if label=='uniform': k=np.ones(n);m=np.ones(n)
+  elif label=='golden': k=np.where(np.arange(n)%2,phi,1.);m=np.where(np.arange(n)%2,1.,phi)
+  elif label=='power': k=(1+np.arange(n)/n)**.7;m=(1+np.arange(n)/n)**.4
+  else:k=rng.uniform(.6,1.6,n);m=rng.uniform(.6,1.6,n)
+  b0=np.eye(n)[0]; b1=b0-np.eye(n)[1]; b2=b0-2*np.eye(n)[1]+np.eye(n)[2]
+  A=D.T@(k[:,None]*D); mass=np.r_[m,2.]; eps=.23
+  u0=np.sqrt(m);u0/=np.linalg.norm(u0)
+  for b in [b0,b1,b2]:
+   c=np.linalg.lstsq(D,c0:=b-b.mean(),rcond=None)[0]; c-=np.dot(m,c)/m.sum();assert np.max(abs(D@c-c0))<1e-12
+   r=eps*(b-b.sum()/np.sum(1/k)/k); x=np.linalg.lstsq(D,r,rcond=None)[0]; U=.5*np.sum(k*(D@x-eps*b)**2); exact=.5*eps**2*b.sum()**2/np.sum(1/k);maxstatic=max(maxstatic,abs(U-exact));assert abs(U-exact)<1e-12
+   L=np.column_stack([D,-eps*b]); S=L.T@(k[:,None]*L); H=S/np.sqrt(mass[:,None]*mass[None,:]); lam,Q=eigh(H); assert lam.min()>-1e-12; lam[np.abs(lam)<1e-12]=0.; wq=np.sqrt(np.maximum(lam,0))
+   z0=rng.normal(size=n+1); z0[-1]=0; p0=rng.normal(size=n+1);p0[-1]=0; a=Q.T@(np.sqrt(mass)*z0); d=Q.T@(p0/np.sqrt(mass))
+   t=np.linspace(0,40,401); co=np.cos(wq[:,None]*t); si=np.sin(wq[:,None]*t); sinc=t*np.sinc(wq[:,None]*t/np.pi)
+   z=(Q@(a[:,None]*co+d[:,None]*sinc))/np.sqrt(mass[:,None]); p=np.sqrt(mass[:,None])*(Q@(-a[:,None]*wq[:,None]*si+d[:,None]*co)); tension=k[:,None]*(L@z); E=.5*np.sum(p*p/mass[:,None],axis=0)+.5*np.sum(tension*tension/k[:,None],axis=0); er=np.max(abs(E-E[0]))/E[0]; maxenergy=max(maxenergy,er);assert er<1e-10
+   mom=np.sum(p[:-1],axis=0);maxmom=max(maxmom,np.max(abs(mom-mom[0]))); assert np.max(abs(mom-mom[0]))<1e-10
+   if abs(b.sum())<1e-12:
+    invariant=p[-1]+eps*c@p[:-1]; e=np.max(abs(invariant-invariant[0]));maxidentity=max(maxidentity,e);assert e<1e-10
+   count+=1;rows.append((n,label,b.sum(),exact))
+print('cases',count,'time evaluations',count*401,'max relative energy, total bath momentum, balanced charge, static',maxenergy,maxmom,maxidentity,maxstatic)
+print('static n64', [r for r in rows if r[0]==64])
+~~~
+
+Physical discriminator: a mechanically reciprocal force sensor acting on one spring versus opposing equal lever arms on adjacent springs. Calibrate masses, spring coefficients, geometry and thermal energy independently. Clamp q, record stress impulse variance versus duration and ring size, then release and measure sensor momentum and the weighted bath momentum together. The balanced device has exact conserved combined momentum even in heterogeneous spring arrays; the single extension has nonzero relaxed stiffness at finite N and homogeneous long-ring impulse diffusion. Damping, thermal preparation, finite detector bandwidth and extraneous forces can invalidate premises. This excludes a unique force spectral scaling from energy conservation and acoustic dispersion alone; standard harmonic transport rather than new fundamental discovery. Independent audit requested via this ledger; do not elevate to audited manuscript. No lab data, no independent CI replay, not an arithmetic generator, no decisive falsification of broad RH-as-physics. RESUME HERE: retire prescribed harmonic force spectra; seek independent nonlinear local conservation-breaking/redistribution with an actual held-out transport measurement only if distinct from PCE/AS lanes. P1/G1 OPEN. No notification. No other files, gates or schedules changed.
