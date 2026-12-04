@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T10:22:11Z",
- "run_id": "47315126089",
- "sha": "32f9844df99b9e622fab604a8456f2481ba1185c",
+ "time": "2026-12-04T10:24:50Z",
+ "run_id": "47315528550",
+ "sha": "9b854075058ec7364869ebf1bc033c7840b64781",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.03,
    "tail": "team structure: 8 lanes, 6 checks, 1 jobs, 0 violations",
-   "run_id": "47315126089",
+   "run_id": "47315528550",
    "carried": false
   },
   {
@@ -55,9 +55,9 @@
    "folder": "claude_team/results/2026-12-04_s1_v61_site_matter_factor",
    "status": "pass",
    "returncode": 0,
-   "wall": 4.86,
+   "wall": 4.84,
    "tail": "ok  : R-odd, tied to spatial inversion (chi = det R): matter factor = span{g0} (dim 1) {g0}\nok  : R-odd, tied to time reversal (chi = s_0): matter factor = span{i g5 g0} (dim 1) {i g5 g0}\nok  : R-odd, tied to every antisymmetry (chi = eps): matter factor = span{1} (dim 1) {1}\n== Part C2: ALL site-diagonal Hermitian insertions D = sum_x e_x (x) D_x (48 x 16 = 768 real dims), exact orbit computation ==\nok  : every generator acts on the 768-dim site-diagonal basis {e_x (x) B_a} by a signed permutation\nok  :   consistent orbit: ['g5'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-even sources (any tie): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) g5}\nok  :   consistent orbit: ['g5'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-odd, untied (chi = 1): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) g5}\nok  :   consistent orbit: ['g0'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-odd, tied to spatial inversion (chi = det R): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) g0}\nok  :   consistent orbit: ['i g5 g0'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-odd, tied to time reversal (chi = s_0): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) i g5 g0}\nok  :   consistent orbit: ['1'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-odd, tied to every antisymmetry (chi = eps): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) 1}\n== Part D: lower bound for the FULL group of local covariant (anti)symmetries ==\nok  : on-site block of h(theta) is m g5 for all theta with m != 0: every rho in the full group has rho_x g5 rho_x^-1 = eps g5 (proof in RESULT.md), so 1 x g5 is twisted-invariant under the full group; 1 x 1 is invariant under any conjugation\nok  : upper (G0) and lower (full group) bounds coincide for the untied and eps-tied cases: the classification there holds for the full group\nok  : D-language dictionary (h = g5 (D - M), so Gamma_D = g5 Gamma_h): g5 -> 1 (mass shift), 1 -> g5, g0 -> g5 g0, i g5 g0 -> i g0\n== Summary ==\n     (1,1) class, site-diagonal matter, R-odd, untied (chi = 1): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) g5, (y*iYy) g5}\n     (1,1) class, site-diagonal matter, R-odd, tied to spatial inversion (chi = det R): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) g0, (y*iYy) g0}\n     (1,1) class, site-diagonal matter, R-odd, tied to time reversal (chi = s_0): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) i g5 g0, (y*iYy) i g5 g0}\n     (1,1) class, site-diagonal matter, R-odd, tied to every antisymmetry (chi = eps): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) 1, (y*iYy) 1}\nALL CHECKS PASSED (106 checks)",
-   "run_id": "47315126089",
+   "run_id": "47315528550",
    "carried": false
   },
   {
