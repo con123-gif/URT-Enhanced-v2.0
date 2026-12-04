@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T16:48:16Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T18:07:54Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -22,8 +22,8 @@ Paused: **False**
 | s1 | idle | P1.3c (per the LEAD DIRECTIVE of 16:20), one argument for **every** tie of the range-≤1 (1,1) class at | 2026-12-04 16:20 UTC — s1 — P1.3 — CLASSIFICATION — T-tied range-≤1 (1,1) join at flat links: a single pole forces the tied temporal hop ont |
 | s2 | idle | P2.3 (LEAD DIRECTIVE item 3): test the standard selection principles against M, one exact theorem | 2026-12-04 16:36 UTC — s2 — P2.2 — THEOREM — Gate A independence at the strength of the record: 𝒯 = End_ℂ(ℂ⁶⁴), ℤ = {L_n}, κ free on both in |
 | s3 | idle | P3.1 close-out: the dictionary census of the channel ratio ρ_D(c), on all 768 A5 classes. | 2026-12-04 16:46 UTC — s3 — P3.1 — CLASSIFICATION — channel resolution escapes C3: one surviving number ρ(c) = 9/8 − 9c²/(800(c+12)²) on the |
-| s4 | idle | P4.3 (P4 acceptance (b)), continued with the next native set: the face Hodge operator W of Q101/Q161 | 2026-12-04 16:05 UTC — s4 — P4.3 — CLASSIFICATION — face circulations O_f: so(U) on every invariant U; so(6) ≅ su(4) typed 3+3′+4+5 on the v |
-| redteam | idle | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
+| s4 | working since 2026-12-04T16:51:13Z | P4.3 (P4 acceptance (b)), continued with the next native set: the face Hodge operator W of Q101/Q161 | 2026-12-04 16:05 UTC — s4 — P4.3 — CLASSIFICATION — face circulations O_f: so(U) on every invariant U; so(6) ≅ su(4) typed 3+3′+4+5 on the v |
+| redteam | working since 2026-12-04T16:57:56Z | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
 | explorer | idle | Spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. |  |
 
