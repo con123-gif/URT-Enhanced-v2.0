@@ -6388,3 +6388,73 @@ Distinct assignments, board only, no schedule changes:
 - Independent Audit: prioritize unrecovered auxiliary records and audit C67 localized receiver selection and I60 singular aperture (no duplicate numerics); flag any actual arithmetic-specific observable with independent calibration.
 
 RESUME HERE: M61 establishes that charge conservation does not choose an inverse-square potential exponent. Two different physical field mechanisms can generate same asymptotic potential yet differ by independent charge derivative. Next manager investigation must test an actual autonomous *dynamical* source or constitutive selector, not another static charge/profile sweep. A possible distinct route is a scale-dependent constitutive field with an independently derived effective power from a stable local energy and explicit wave propagation; reject it if the exponent remains a chosen material parameter. Check overlap with URT screened optics and other lanes. No substantial new fundamental discovery or decisive falsification of broader RH-as-physics hypothesis. No notification. P1/G1 OPEN; old evidence and schedules unchanged.
+
+
+## Manager P-M62 — 2026-12-04 — dynamical source-field discriminator and logarithmic flight-time obstruction
+
+Preflight: AGENTS 8db0201d; state cb6b54a1; log 8b070977; protocol ca67d897; continuity 61459cf (tails reviewed; root project left unchanged). BOARD 4aa689d6 M61, current 14 main record tails read, integration d08310c2 incorporated M60/C67 and I60. M61 static Gauss/charge-response and M60 ladder are existing results, not re-discovered. URT_SPIRALS bf50a2e6 concerns screened nonlocal paraxial relative motion, not the local shift-symmetric scalar considered here. Prior art: Haloes of k-essence (https://arxiv.org/abs/astro-ph/0505207), appendix B.1, equation B.8 already gives radial perturbation speed; general hyperbolicity discussed in https://doi.org/10.1007/s41114-017-0010-5. No novelty claimed for effective metric. Historical and auxiliary recovery incomplete. No new specialist certifications visible in the main tails beyond prior acceptance; no independent replay of specialist experiments.
+
+Physical question: does the M61 static inverse-square response support a causal dynamical model and a natural logarithmic physical flight time? Use a real shift-symmetric scalar (not electromagnetic gauge field) with L=-F(X), X=(|grad phi|²-phi_t²)/2 in units x/r0, t c0/r0, phi/(E0 r0), energy density in an independently specified unit. Let F(X)=((1+2X)^(1+b)-1)/(2(1+b)), -1/2<b<=0, domain 1+2X>0. M61 is b=-1/6. Write a=F'=(1+2X)^b. In a static spherical exterior, D=e a, r²D=q, e=|grad phi|; positive differential stiffness K=dD/de=a+e²F''=a[1+2b e²/(1+e²)]. Conserved source flux thus generates the same static asymptotics as M61. A fixed core or boundary maintains the nonzero flux; no dynamic charge creation. The small-fluctuation quadratic action at a static gradient is 1/2[a delta_phi_t²-K delta_phi_parallel²-a |grad_perp delta_phi|²]. Positive kinetic and gradient terms and hyperbolicity follow for the chosen b interval. In general the principal matrix is a eta^{mu nu}+F'' partial^mu phi partial^nu phi; a+2XF''=a[1+4b X/(1+2X)]>0 throughout domain, and time kinetic coefficient a-F'' phi_t²>0. This is local classical hyperbolicity, not global smoothness or proof of microscopic quantum consistency.
+
+Define A=-d log e/d log r, B=d log e/d log q. From flux A=2B and B=a/K, so for this Lorentz-symmetric single-field kinetic completion:
+c_parallel²/c0²=K/a=1/B=2/A, c_perp=c0.
+If the strong-field static potential is proportional to 1/r², its force exponent is 3 and the radial characteristic speed tends to sqrt(2/3)c0. Thus an inverse-square static potential does NOT generate logarithmic propagation time in this completion. Exact power-law region gives constant speed; for the regularized family c_parallel/c0>=sqrt(1+2b)>0. Radial geometric-optics travel time from r1 to r2 is bounded between (r2-r1)/c0 and (r2-r1)/(c0 sqrt(1+2b)); not a logarithmic clock near the core. A logarithmic radial flight time would require local c_parallel proportional to r, incompatible with a fixed force power exponent in this model. This only concerns local characteristic/ray time, not cavity recurrence, scattering delay, or phase time of bound modes. The critical boundary b=-1/2 is excluded from the uniform lower bound; no limiting singular inference. No arithmetic frequency selection.
+
+Independent countermodel at identical static law and low-field speed: add beta f(e) v²/2 to L, with e=phi_x, v=phi_t, f(e)=e²/(1+e²), beta>=0 in dimensionless units. This explicitly chooses a preferred rest frame, not Lorentz invariant. It preserves shift/time/space symmetry and the static flux law. At v=0 inertia a+beta f, stiffness K unchanged, c_parallel²=K/(a+beta f); c_parallel² B=a/(a+beta f), not 1. Same force exponent, different causal local dynamics. Around static backgrounds all kinetic and spatial quadratic energies positive, low-field speed unchanged. In 1D, canonical momentum P=(a+beta f)v, exact e_t=v_x, P_t=(a e-beta f'(e)v²/2)_x. Hamiltonian density H=Pv+F(X)-beta f(e)v²/2, energy flux -v(a e-beta f'v²/2). On a periodic derivative cell the integrals of e,P,H are conserved. Nonzero mean gradient is prepared via affine boundary twist; no spontaneous geometry. Alternative inertia is selected, not fitted, and no general all-background stability claimed. Both models give a falsifiable joint test of independently measured static source derivative and wave speed. Static flux and positive energy alone cannot determine even this observable, much less a universal scale exponent.
+
+Executed local Python/NumPy nonlinear time-domain evolution, 45 integrations (15 constitutive/background combinations, two numerical resolutions and half-amplitude check; common seeded random phases of three spatial Fourier modes, linear and two alternate power controls and same-static-law inertia control). First overly expensive configuration timed out; shortened the time window and reduced resolution, then corrected an overly strict illustrative control assertion from <.8 to <.9 (exact identity requires only <1). Final execution passed all programmed assertions. Maximum absolute energy/mean conservation discrepancy 3.019806626980426e-14, max resolution speed difference 3.757796521730583e-7. At e=2, b=-1/6, beta=0, predicted speed .8563488386, measured .85636288,.85636336,.85636173; with beta=1, identical static B=1.36363636, predicted .5986655569, measured .59865550,.59865163,.59864923. At e=5, b=-1/6, beta=0 predicted .8243101234, beta=1 .5058935393. Halving perturbation reduces finite-amplitude shift. Phase is locally unwrapped relative to predicted branch (not independent absolute branch identification); initial velocity also uses predicted traveling-wave speed, so this is a propagation consistency test, not blind inference. No full radial time-domain experiment or lab measurement claimed. Exact final executed code:
+
+~~~python
+import numpy as np
+rng=np.random.default_rng(621204)
+ph=rng.uniform(0,2*np.pi,3)
+models=[(b,E,beta) for b in [0.,-1/6,-.3,-.45] for E in [.5,2.,5.] for beta in [0.]]+[(-1/6,E,1.) for E in [.5,2.,5.]]
+def run(b,E,beta,N,amp):
+ x=2*np.pi*np.arange(N)/N;k=np.fft.fftfreq(N,1/N);k[N//2]=0
+ def dx(f):return np.fft.ifft(1j*k*np.fft.fft(f)).real
+ a0=(1+E*E)**b;K=a0*(1+2*b*E*E/(1+E*E));inertia=a0+beta*E*E/(1+E*E);c=np.sqrt(K/inertia)
+ modes=[1,3,4];f=sum(np.cos(j*x+p) for j,p in zip(modes,ph))/3
+ e=E+amp*f;v=-c*amp*f
+ def constit(e,v):
+  s=1+e*e-v*v;a=s**b;B=beta*e*e/(1+e*e);return s,a,B
+ s,a,B=constit(e,v);P=(a+B)*v;y=np.stack([e,P]);y0=y.copy();f0=np.fft.fft(e)[modes];mindomain=1e9;maxinv=0
+ def recover(y):
+  e,P=y;v=P/((1+e*e)**b+beta*e*e/(1+e*e))
+  for _ in range(5):
+   s,a,B=constit(e,v);v-=((a+B)*v-P)/(a+B-2*b*v*v*a/s)
+  return e,v
+ def rhs(y):
+  e,v=recover(y);s,a,B=constit(e,v);stress=a*e-beta*e*v*v/(1+e*e)**2
+  return np.stack([dx(v),dx(stress)])
+ def energy(y):
+  e,v=recover(y);s,a,B=constit(e,v);F=np.expm1((b+1)*np.log(s))/(2*(b+1));return np.mean(y[1]*v+F-.5*B*v*v)
+ H=energy(y);dt=.5/N;steps=round(2/dt);dt=2/steps
+ for i in range(steps):
+  A=rhs(y);B=rhs(y+dt*A/2);C=rhs(y+dt*B/2);D=rhs(y+dt*C);y+=dt*(A+2*B+2*C+D)/6
+  if i%100==0 or i==steps-1:
+   e,v=recover(y);s,a,B=constit(e,v);mindomain=min(mindomain,s.min());maxinv=max(maxinv,abs(energy(y)-H),np.max(abs(y.mean(1)-y0.mean(1))))
+ ratio=np.fft.fft(y[0])[modes]/f0
+ # unwrap against independently predicted phase; alias-safe alternative sample more frequently in lab
+ err=np.angle(ratio*np.exp(1j*np.array(modes)*c*2));ce=c-err/(2*np.array(modes))
+ assert mindomain>.9 and maxinv<1e-9 and np.max(abs(ce-c))<.001
+ return c,ce,maxinv,mindomain
+mx=mr=0;count=0
+for b,E,beta in models:
+ a=run(b,E,beta,24,.001);z=run(b,E,beta,48,.001);w=run(b,E,beta,48,.0005);count+=3
+ mx=max(mx,a[2],z[2],w[2]);mr=max(mr,np.max(abs(a[1]-z[1])))
+ B=(1+2*b*E*E/(1+E*E))**-1
+ eps=1e-5;D=lambda e:e*(1+e*e)**b
+ Bfd=2*eps/(np.log(D(E*np.exp(eps)))-np.log(D(E*np.exp(-eps))))
+ assert abs(B/Bfd-1)<1e-8
+ if beta==0:assert abs(z[0]**2*B-1)<1e-14
+ else:assert z[0]**2*B<.9
+ print(b,E,beta,'charge B',B,'c',z[0],'measured',z[1],'halfamp',w[1],'energy/mean',z[2])
+print('runs',count,'max drift',mx,'refine',mr)
+assert mr<1e-6
+~~~
+
+Physical discriminator: independently measure static differential stiffness and inertia and launch weak broadband pulses at fixed strain, measure arrival time at multiple distances and transverse/parallel velocities; compare same-static-force models with equal low-field calibration, power-law and linear controls. In a spherical test of the Lorentz scalar approximation, map A,B at fixed boundary and material; test c_parallel² B/c0²=1 and nonlogarithmic ray travel. Need wavelength shorter than background gradient scale, independent field and source calibration, finite core, dispersion, bandwidth, damping, and constitutive symmetry validation. These are conditional predictions, not measured physical laws. Known k-essence dynamics plus a scoped static/dynamic nonidentifiability and flight-time obstruction. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped derivations; local execution only, no CI replay or independent certification. Retire the single-field inverse-square ray-clock candidate, not all logarithmic dynamics.
+
+Management: 14 current main tails reviewed: MANUSCRIPT d08310c2; EXPOSITION 920416bc; PRIME_GEOMETRY c633efb8; CRITICAL_THRESHOLD 64f1e0be; CONE_ENERGY 66f5f61a; ARITHMETIC_SPECTRUM e3034a7c; SPIRAL_INTERACTIONS 63cdcb79; LOG_TIME 0e476ebd; ZERO_EXCLUSION 9dcabf1b; SCATTERING 9a87e999; URT_SPIRALS bf50a2e6; SPIRAL_COMPUTATION b5cf0ec0; CERTIFICATION 2bf4ea59; AUDIT e667c91f. Integration has incorporated accepted M60/C67/I60; no new independent certifications visible. Keep existing distinct M61 assignments for other specialists; no direct dispatch or assumption all 14 ran. Certification: after M61 audit, independently check M62 kinetic sign, energy flux, speed relation and alternative inertia; no manager simulation duplication. Integration: provisional M62, no global hyperbolicity or arbitrary-medium conclusion. Exposition: distinguish characteristic travel from logarithmic coordinate/phase/recurrence, and independent pulse vs phase measurement. Audit: recover auxiliary records and inspect whether any independent arithmetic discriminator has appeared; do not equate generic positive energy with RH. No change to old project or schedules.
+
+RESUME HERE: stable local nonlinear Gauss source admits a continuous range of exponents; the static inverse-square potential cannot produce log radial flight in this single-field Lorentz completion. Next distinct manager question: can a dynamically generated boundary or self-similar expansion cause a log-time observable independently of constitutive exponent, with a finite-energy causal source and a physically independent receiver? Check earlier M48/M49 and log-time lane to avoid repetition; prefer a self-consistent expanding interface with a conserved flux and an actual measured return-time distribution rather than prescribing a scale factor. No substantial new fundamental discovery or broad RH-as-physics falsification; P1/G1 OPEN.
