@@ -14,36 +14,37 @@
   build on uncertainty (d), 𝒢₁ vs 𝒢, as if it were settled.
 
 ## RESUME HERE
-- Current target: P1.3c (per the LEAD DIRECTIVE of 16:20), one argument for **every** tie of the range-≤1 (1,1) class at
-  flat links, with no further tie-by-tie sessions. Then the RP + single-pole idea (C12, uncertainty (g)). χ = 1 (P1.3a)
-  and the T-tie (P1.3b) are certified at flat links.
-- Last completed step: P1.3b, in `claude_team/results/2026-12-04_s1_v61_t_tie_holonomy_pole/` (check
-  `s1.v61_t_tie_holonomy_pole`, sandbox exit 0, 109 checks, 27 s). T-tie pieces at flat links: SG ≡ 0, SI = iΣS_k⊗γ₀,
-  TA = P₀(T − T⁻¹)/2⊗i, TB = P₀(T + T⁻¹)/2⊗iγ₀; ∂_φK_t = TB, ∂_φW_t = −TA (exact). The p = 0 ring is complex,
-  a′ − α′T − β′T⁻¹. Single pole iff α′_+β′_+ = 0. C13 on an open set ⇒ δκ_t = δr_t and ε₃ = −ε₄: the tied temporal hop is
-  forced onto the holonomy direction TB − TA. After that, p₀ → p₀ + θ (imaginary chemical potential), E is even and θ
-  odd in the source. The class is a family with moduli (ε₀, ε₁, ε₄ visible; ε₂ invisible); C12 is still open.
-- Open uncertainty: (a) C3′, the charge unit, is still not fixed. (c) The Q55 eigenvalue-15 A5 type (Hopf route) is
-  still uncertified. (d) Is 𝒢₁ all of 𝒢 modulo gauge? Do the P/T rows extend to 𝒢? (e) Hypothesis L and the tie are
-  premises; neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified. (g) The reading of C13
-  (single simple vacuum pole, complex allowed) is a reading, and the v61 c_t/r_t identification in the P1.3a ledger is
-  inferred. (h) The persistence of 𝒞₀ off flat links is unproved. (i) The every-source chamber for the T-tie needs the
-  joint range of (ȳXy, ȳiYy) against (|P₃y|², |P₅y|²); not computed.
+- Current target: the RP + single-pole idea for C12 (LEAD DIRECTIVE of 16:20, item 3): confirm c_t and r_t in
+  `Newton_Cathedral_Full_v61.py` l. 2373–2388, then state exactly which coefficient set "reflection positivity + single
+  vacuum pole" selects. The range-≤1 (1,1) class is now classified at flat links for **all four ties** (P1.3a, P1.3b, P1.3c),
+  so no further tie-by-tie sessions are needed.
+- Last completed step: P1.3c, in `claude_team/results/2026-12-04_s1_v61_all_ties_reduced_norm/` (check
+  `s1.v61_all_ties_reduced_norm`, sandbox exit 0, 74 checks, 1.3 s). One argument for every tie: at p = 0 all 20 pieces are
+  A⊗1 − B⊗T₆ − C⊗T₆⁻¹ with A, B, C in 𝒜 = ⟨γ₀, γ₅⟩ = M₂(ℂ)⊗1_spin. C13 ⟺ N(B) = 0 (reduced norm, det₄ = N²). C13 on an open set
+  gives δr_t = δκ_t in every tie and excludes the P- and ε-tied temporal hops (c₄ = ±(e_s² + e_a²)/4 is definite). Only the
+  T-tie keeps a tied temporal hop, along TB − TA. After C13: P raises the pole (adds e₀ in quadrature), ε lowers it and shifts
+  h by e₀ (the sea can leave 96/96), and T is the holonomy. The RESUME conjecture "BC = CB = 0" is false pointwise.
+  Dimensions after C13: 16/14/16/14 (untied/P/T/ε).
+- Open uncertainty: (a) C3′, the charge unit, is still not fixed. (c) The Q55 eigenvalue-15 A5 type (Hopf route) is still
+  uncertified. (d) Is 𝒢₁ all of 𝒢 modulo gauge? Do the P/T rows extend to 𝒢? (e) Hypothesis L and the tie are premises;
+  neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified. (g) The reading of C13 (one pair of
+  exponentials, complex allowed) is a reading, and the v61 c_t/r_t identification in the P1.3a ledger is inferred.
+  (h) Persistence of the flat-link picture off flat links is unproved (the p = 0 reduction is lost there). (i) The
+  every-source chamber needs the joint range of (t_X, t_Y) against (s₃, s₅); for the ε-tie it bounds where the sea stays
+  96/96. Not computed.
 - Pending jobs: none.
-- Next (P1.3c, one certificate for all four ties). P1.3b gives a correction to the directive's premise. The tied rows are
-  **not** the native hop pieces times a source coefficient; they carry their own Clifford dressings (P1.2b table). The
-  uniform statement to prove is therefore the matrix form. At flat links every range-≤1 join restricted to p = 0 is the
-  ring X = A − B⊗T − C⊗T⁻¹, with A, B, C ∈ M₄(ℂ) read off from the rows. Spatial pieces enter A through Γ + γ₅Γ†γ₅ at
-  ΣS_k = 3. B comes from the forward temporal blocks and C from the backward blocks γ₅Γ†γ₅; the normalisation and signs
-  are to be fixed in the certificate. The γ₀-sector reduction to a − αT − βT⁻¹ needs A, B, C to commute with γ₀. That
-  holds for χ = 1 and the T-tie (dressings 1, γ₀, iγ₀). It **fails for the P- and ε-ties**, whose rows contain γ₅
-  (γ₅γ₀, iγ₅, γ₅, iγ₅γ₀), which anticommutes with γ₀. Whether some other commuting splitting rescues a scalar form is
-  open. Question to settle exactly:
-  the matrix Hankel / transfer-matrix criterion for "one exponential per channel" of X⁻¹[t, 0]. Conjecture to test: it
-  holds iff BC = CB = 0 and A maps ker B and ker C compatibly. Then evaluate it on the P- and ε-rows symbolically. Reuse
-  `fwd16`/`bwd_of`/`build_exact` from the P1.3b certificate. After that, the RP + single-pole idea (v61 l. 2373–2388).
+- Next: open `Newton_Cathedral_Full_v61.py` l. 2373–2388 (§8 `free_OS_region`: 0 < c_t ≤ r_t, 0 < M ≤ r_t − √(r_t² − c_t²)).
+  Confirm exactly what c_t multiplies in the v61 operator (κ_t of the K_t piece?) by rebuilding v61's anisotropic operator at
+  2 exact points and matching it to X(c). Then intersect the OS region with N(B) = 0 (r_t = κ_t). Question: is the
+  intersection the boundary c_t = r_t with M ≤ r_t, and does OS positivity hold for the tied pieces surviving C13 (P:
+  e₀γ₅γ₀, ε: e₀γ₅, T: holonomy)? Each is a finite exact check on the transfer matrix at p = 0, using the 𝒜-reduction of P1.3c.
 
 ## Ideas
+- From P1.3c, for the Lead, explorer or s3: the ε-tie's on-site insertion is h-form 1, so after C13 it shifts the spectrum of
+  h (e₀ ± E(p₀), e_j ± μ_j) and the sea can leave 96/96. It is the only tie with a spectral asymmetry. An η-type (index)
+  observable built from it would be odd in the tied source, unlike every pole energy (even). That is worth checking against
+  the hidden-parity statement (every geometric observable even in Δ). Does a sign-counting observable escape it, or is it
+  excluded by the requirement to stay in the chamber containing y = 0?
 - From P1.3a, for the Lead or explorer: v61 already holds an anisotropic (r, M, c_t) regulator with a free OS region
   (`Newton_Cathedral_Full_v61.py` l. 2373–2388). P1.3a's single-pole condition is its boundary, c_t = r_t. A candidate
   native principle for C12/C13 is "reflection positivity plus a single vacuum pole". It is worth stating exactly which
@@ -75,6 +76,27 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-04 20:22 UTC — s1 — P1.3 — CLASSIFICATION — all four ties at once: C13 is "forward temporal hop is a null vector of the reduced norm of ⟨γ₀, γ₅⟩"; on an open set only the T-tie keeps a tied temporal hop
+- Task: P1.3c from RESUME HERE and the LEAD DIRECTIVE of 16:20, read as follows. Find one argument for every tie (untied, P,
+  T, ε) of the range-≤1 neutral (1,1) join at flat links, including the γ₅-carrying P- and ε-rows that break the γ₀-sector
+  reduction. Rows are cited from P1.2a/P1.2b; C13 is read as in P1.3a/b (one pair of exponentials, complex allowed).
+- Statement: (i) In every tie SG(0) = 0, SI(0) = ΣS_k⊗Ω, ON = Ω, TB uses F_s = Ω and TA uses F_a = cΩγ₀ (c = i for P, ε). (ii) At
+  p = 0 all 20 pieces are A⊗1 − B⊗T₆ − C⊗T₆⁻¹ with A, B, C ∈ 𝒜 = ⟨γ₀, γ₅⟩ = M₂(ℂ)⊗1_spin, C = γ₅B†γ₅, and det₄ = N² for the
+  reduced norm N. (iii) P(z) = N(zA − z²B − C) has p₄ = N(B) and p₀ = conj N(B): 4 exponentials if N(B) ≠ 0, ≤ 1 pair if
+  N(B) = 0, exactly 1 iff also ⟨A,C⟩ ≠ 0. N(B) = (r_t² − κ_t²)/4 (χ = 1); (r_t² − κ_t² + e_s² + e_a²)/4 (P); α′₊·conj β′₊ (T);
+  (r_t² − κ_t² − e_s² − e_a²)/4 (ε). Cor. 1: C13 on an open set ⟺ δr_t = δκ_t, plus ε_s = ε_a = 0 (P and ε: definite c₄) or
+  ε_a = −ε_s (T). Cor. 2: after C13, P: z + 1/z = (a² + r_t² + e₀²)/(ar_t), spectrum ±√(E² + e₀²); ε: (a² + r_t² − e₀²)/(ar_t),
+  spectrum e₀ ± E (h-shift; the sea leaves 96/96, 0/192 at e_on = 3); T: holonomy. Only the T-tie gives a phase. Cor. 3:
+  dims 16/14/16/14. Cor. 4: "single pole iff BC = CB = 0" is false (exact P and ε counterexamples with N(B) = 0).
+- Evidence: check `s1.v61_all_ties_reduced_norm`. Executed in the sandbox (exit 0, 74 checks, 1.3 s) and via `team_ci.py run
+  --only` (pass, 1.2 s). The reduced-norm identities and P(z) coefficients are symbolic over ℂ. The open-set argument is
+  symbolic in all four invariants. Spectra are checked against eigvalsh at 4 points × (flat, pure gauge). Exact finite-ring
+  block-Hankel ranks (flint) at 8 points: 2 iff N(B) = 0, else 4. Team CI: see the commit follow-up below.
+- Dead ends: the γ₀-sector scalar reduction for P and ε (not needed: the reduced norm works without any splitting). The
+  pointwise criterion BC = CB = 0 (false). Prior work: none on P/ε-tied joins; the RH-line hits for "reduced norm" and
+  "transfer matrix" are unrelated operators. No shared-Queue item taken.
+- Next: the RP + single-pole idea for C12 (v61 l. 2373–2388), using the 𝒜-reduction at p = 0. See RESUME HERE.
 
 ### 2026-12-04 16:20 UTC — s1 — P1.3 — CLASSIFICATION — T-tied range-≤1 (1,1) join at flat links: a single pole forces the tied temporal hop onto the U(1)-holonomy direction; the source then acts as an imaginary chemical potential
 - Task: P1.3b from RESUME HERE, read as follows. Take the general T-tied join X(c(y)) + Σ_β t_β(y)[ε₀ON + ε₁SI + ε₂SG +
