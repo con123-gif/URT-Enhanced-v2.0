@@ -6286,3 +6286,105 @@ Distinct next assignments (supersede conflicting older board tasks, retain lanes
 - Independent Audit: independently check I59 exact flux equality and finite-horizon caveat, and recover latest auxiliary records, prioritizing distinct emergent spectral selection evidence.
 
 RESUME HERE: M60 demonstrates a known physical mechanism giving a real temporal scale ladder, but its ratio changes continuously with calibrated g and its finite threshold depends on geometry. No prime spectrum. Next manager investigation must be different: determine whether an independently generated potential or geometry can select a scale exponent via a conservation law, rather than prescribing inverse-square or tuning it. Consider dynamical source field with independently conserved charge and test whether its radial potential can even support the required exponent (dimension and boundary controls). Check overlap with screened optics and geometry lanes first. No substantial new fundamental discovery or broad RH-as-physics falsification. No notification. P1/G1 OPEN. Prior evidence and schedules untouched. CI replay not verified.
+
+
+## Manager P-M61 — 2026-12-04 — conserved source flux can generate an inverse-square potential in two inequivalent ways
+
+Preflight: AGENTS 8db0201d, state cb6b54a1, log 8b070977, protocol ca67d897, continuity 61459cf; BOARD M60 d2a59d12, specialist main records and I60/C67 reviewed. M38/39 already investigated Coulomb spectral tails and M60/C67 inverse-square bound ladders/readout. PCT previously investigated line-charge logarithmic trapping and reciprocal radial shell charge in linear Gauss media; URT_SPIRALS screened nonlinear optical response is a distinct open assignment. Searched board and sampled specialist files for compactification/Gauss/Poisson/extra dimension; no matching charge-derivative discriminator found. Historical conversations not exhaustively recovered; auxiliary search incomplete. Prior art explicitly includes compact-dimensional Gauss-law hydrogen: https://arxiv.org/abs/1409.8530 and https://arxiv.org/abs/1505.08100. These treat mobile particle in four spatial dimensions; here use fixed source field, a three-dimensional constrained probe if discussing M60, and an alternative passive nonlinear three-dimensional medium. No claim of novelty of either constitutive mechanism.
+
+Physical question: does a conserved source generate the inverse-square *potential* needed for M60 rather than prescribing that potential directly? Can independent field measurements identify a mechanism? Exact exclusion for ordinary 3D linear Poisson theory: let positive spherical source measure have cumulative charge M(r), finite nonzero total Q, and Coulomb-normalized positive potential magnitude v(r)=M(r)/r+integral_(r,infty) dM(s)/s (zero at infinity). At regular radii -v'=M/r², hence 0<=-d log v/d log r=M/(r v)<=1 and r v is nondecreasing. Jumps of M are allowed and v continuous away from origin; derivative statements a.e. A pure attractive 1/r² potential over any open radial interval violates this inequality; equivalently Delta(-g/r²)=-2g/r⁴ for g>0, opposite sign to positive source for attractive potential energy. Likewise r² E=M cannot decrease, so inward field magnitude cannot scale as r^-3 on an interval. The angular average of the ordinary 3D Newton kernel obeys the same shell theorem even for nonspherical positive sources, though pointwise nonspherical fields need not. Boundary bias, negative charge, screening, anisotropic medium or changing constitutive law evade the obstruction. This is an exact scoped falsification of positive-source 3D linear spherical generation, not the broader RH hypothesis.
+
+Candidate A: a fixed conserved point source for the ordinary linear Laplacian in R³ x circle of circumference 2pi R. Summing images of the 4D Green kernel 1/(r²+z²) and normalizing by independently calibrated far-field charge q gives v_c(r)=q coth(r/(2R))/r in the z=0 plane. E_c=-v_c'=q/r² [coth y+y csch² y], y=r/(2R). Near r<<R, v_c~2qR/r² and E_c~4qR/r³; far r>>R, v_c~q/r and E_c~q/r². Potential log slope exactly 1+2y/sinh(2y), between 1 and 2. At any radius the fixed-geometry source charge derivative d log E_c/d log q=1. Projected flux r²E_c decreases strictly: derivative of coth y+y csch² y is -2y csch² y coth y; 3D linear positive sources cannot reproduce this radial field, while the 4D source is positive. Not evidence for real extra dimensions. The source and compact dimension are fixed by investigator, not dynamically formed.
+
+Candidate B: no extra dimension; radial quasistatic nonlinear dielectric/scalar field with convex field energy. Choose independently measurable scales E0>0 (field), epsilon>0 (low-field permittivity), r0>0 (length); e=E/E0, r=physical radius/r0, d=D/(epsilon E0), q=Q/(4pi epsilon E0 r0²), v=potential magnitude/(E0 r0). All equations below dimensionless. At fixed total source charge Gauss law gives d=q/r² outside source. Take u(e)=(3/5)[(1+e²)^(5/6)-1], d=u'(e)=e(1+e²)^(-1/6), with strictly positive u''=(1+2e²/3)(1+e²)^(-7/6). Convex dual density u*(d)=e d-u(e) has derivative e and positive second derivative, so fixed-flux electrostatic energy epsilon E0² u* is locally stable and work is consistent. A fixed finite core regularizes divergent point-source self energy. This is a static conservative field model, not a proof of a causal stable dynamical nonlinear electromagnetic action; no magnetic response or time dynamics specified. No claim of physical realization of this chosen dielectric.
+
+Monotonicity gives unique e(d)>0. e~d for d<<1, e~d^(3/2) for d>>1. Therefore v_b=integral_r^infty e(s)ds has near-source leading q^(3/2)/(2r²) and far q/r. In particular both candidates have identical near coefficient for q=4,R=.5 in this dimensionless comparison, and identical far coefficient for every q, but cannot agree for all independently varied charges. Define A=-partial_log r log E and B=partial_log q log E at fixed source geometry. For any local homogeneous radial constitutive law d(e) with positive derivative, flux gives exact identity A=2B. Here B=(1+e²)/(1+2e²/3), ranging 1 to 1.5 and A from 2 to 3. Candidate A has B=1 even in near region A->3. Thus the same 1/r² potential scaling does not determine its physical origin: source amplitude scaling distinguishes mechanisms even if a single calibration or probe spectrum cannot. A change in total source charge by factor 4 multiplies near-field force by 4 in compact linear theory, 8 in this nonlinear local theory. Generic power controls d=e^alpha yield A=2/alpha, B=1/alpha and potential exponent 2/alpha-1 when alpha<2; exponent 2 occurs only at alpha=2/3, not selected by conservation alone. No fitted constants, primes, zeta, golden ratios or frequency lists used. Choice of alpha and regularization is investigator-selected.
+
+Connection to previous M60: for a negligible-backreaction 3D s-wave probe of mass m and coupling to v, the inner inverse-square coefficient determines the dimensionless g after multiplying by 2m/hbar² and restoring units; critical g>1/4 is conditional on a 3D radial kinetic term and fixed hard core. It varies with charge, mass, response scale or compactification length. Both models revert to Coulomb at large radius, not a globally scale-invariant tail; no inference of an infinite geometric ladder in either. A fully mobile 4D probe has a different radial kinetic Hardy coefficient (d-2)²/4=1, and is NOT modeled by the constrained 3D probe. Known Coulomb spectral tails already in M38/39; do not duplicate eigensweep. No physical time/log clock identified.
+
+Executed local Python/NumPy/SciPy /tmp/pm61.py: four q values at two spatial quadrature resolutions, both field models (16 field profiles), four independent power-law controls, 24 seeded positive random shell distributions of 40 shells. Numerical inversion of constitutive flux, potential quadrature, radial log-slope finite difference, charge log derivative finite difference, dual energy/work finite difference; all programmed assertions passed. Max relative nonlinear Gauss residual 3.77476e-15, max absolute radial slope error 4.59961e-5, charge derivative error 5.76373e-10, compact charge derivative error 3.31966e-11, relative dual work error 7.75533e-11, potential refinement error 7.32769e-5 (five readout radii). At r=.01,1,100 nonlinear B for q=.25: [1.5,1.02039961,1]; q=1: [1.5,1.23448677,1]; q=4: [1.5,1.48863538,1.00000005]; q=16: [1.5,1.49981698,1.00000085]. Near v coefficients nonlinear [.0625,.5,4,32], compact [.25,1,4,16]. At q=4 sampled nonlinear v at r=.01,.1,1,10,100: [4.00015621e4,4.01171113e2,5.15504977,.400023416,.0400001000]. Static calculations only; no trajectory, radiation, physical conservation over time, or measured lab data asserted. Exact executed code:
+
+~~~python
+import numpy as np
+from scipy.integrate import cumulative_trapezoid
+rng=np.random.default_rng(611204)
+qvals=np.array([.25,1.,4.,16.]); R=.5
+# dimensionless r, field e=E/E0, flux q=D r^2/(epsilon E0)
+def nonlinear(d):
+    # solve log(e) - log(1+e^2)/6 = log(d)
+    z=np.log(d); w=np.maximum(z,1.5*z)
+    for _ in range(12):
+        f=w-np.logaddexp(0,2*w)/6-z
+        deriv=1-1/(3*(1+np.exp(-2*w)))
+        w-=f/deriv
+    return np.exp(w)
+def compact(q,r):
+    y=r/(2*R); t=np.exp(-2*y); coth=1+2*t/(-np.expm1(-2*y)); cs2=4*t/(-np.expm1(-2*y))**2
+    return q/r**2*(coth+y*cs2), q/r*coth
+maxflux=maxslope=maxcharge=maxcompact=maxwork=maxref=0.;rows={}
+for h in [.01,.005]:
+    x=np.linspace(-12,14,round(26/h)+1);r=np.exp(x)
+    for q in qvals:
+        d=q/r**2;e=nonlinear(d); f=e/(1+e*e)**(1/6)
+        maxflux=max(maxflux,np.max(abs(f/d-1)))
+        # potential by integral outward plus asymptotically exact linear tail
+        v=q/r[-1]-cumulative_trapezoid((e*r)[::-1],x[::-1],initial=0)[::-1]
+        nc=1/(1-e*e/(3*(1+e*e)))
+        nfd=(np.log(nonlinear(d*np.exp(.0001)))-np.log(nonlinear(d*np.exp(-.0001))))/.0002
+        sr=-np.gradient(np.log(e),x,edge_order=2)
+        maxslope=max(maxslope,np.max(abs(sr-2*nc)))
+        maxcharge=max(maxcharge,np.max(abs(nfd-nc)))
+        ec,vc=compact(q,r); cfd=(np.log(compact(q*np.exp(.0001),r)[0])-np.log(compact(q*np.exp(-.0001),r)[0]))/.0002
+        maxcompact=max(maxcompact,np.max(abs(cfd-1)))
+        # passive constitutive energy density u; fixed charge energy derivative dU*/dd=e
+        # compute Legendre work by centered differences in D at moderate fields to avoid cancellation
+        dm=np.geomspace(.001,100,500);eps=1e-5
+        def dual(d):
+            E=nonlinear(d);u=.6*np.expm1((5/6)*np.log1p(E*E));return E*d-u
+        w=(dual(dm*(1+eps))-dual(dm*(1-eps)))/(2*eps*dm)
+        maxwork=max(maxwork,np.max(abs(w/nonlinear(dm)-1)))
+        assert abs(e[0]*r[0]**3/q**1.5-1)<1e-8 and abs(v[0]*r[0]**2/(q**1.5/2)-1)<1e-3
+        assert abs(v[-100]*r[-100]/q-1)<1e-4
+        assert abs(ec[0]*r[0]**3/(4*q*R)-1)<1e-8
+        assert abs(vc[-1]*r[-1]/q-1)<1e-12
+        a=np.array([np.interp(np.log(rr),x,v) for rr in [.01,.1,1,10,100]])
+        if h==.01: rows[q]=a
+        else:
+            maxref=max(maxref,np.max(abs(a/rows[q]-1)))
+            print('q',q,'potential samples',a,'charge exponent at r=.01,1,100',np.interp(np.log([.01,1,100]),x,nc),'inner coefficients',q**1.5/2,2*q*R)
+# pure power controls with same flux, and positive spherical shell controls
+for alpha in [.5,2/3,.8,1.]:
+    r=np.geomspace(.01,100,501);E=(4/r**2)**(1/alpha)
+    slope=-np.diff(np.log(E))/np.diff(np.log(r));assert np.max(abs(slope-2/alpha))<1e-10
+for j in range(24):
+    radii=np.sort(np.exp(rng.uniform(-3,3,40))); masses=rng.uniform(.01,1,40);r=np.geomspace(.01,100,2000)
+    v=(masses/np.maximum(r[:,None],radii)).sum(1);M=(masses*(r[:,None]>=radii)).sum(1);s=M/(r*v)
+    assert np.all((s>=0)&(s<=1+1e-14));assert np.min(np.diff(r*v))>=-1e-12
+print('flux, force slope, charge derivative, compact charge derivative, dual work, refinement',maxflux,maxslope,maxcharge,maxcompact,maxwork,maxref)
+assert maxflux<1e-12 and maxslope<1e-4 and maxcharge<1e-8 and maxcompact<1e-8 and maxwork<1e-7 and maxref<1e-4
+~~~
+
+Physical discriminator: independently map radial field and differential charge response in a fixed spherical test cell or analog Poisson network with independently measured local constitutive curve. Measure A,B over same radii while varying source charge without altering geometry/material/temperature; test A=2B in homogeneous nonlinear medium, and B=1 in any fixed linear response. Independently check d(e), charge flux, source/receiver work and reference boundary potential; compare a linear 3D cell and independently characterized power-law control. In a real material dielectric saturation, breakdown, hysteresis, dissipation, finite wall, finite core, bias, inhomogeneity, charge redistribution and time-dependent polarization may invalidate chosen constitutive model. A spatially varying linear dielectric can also yield a non-Coulomb radial field with B=1; this test does not uniquely identify compactification. No lab validation, dynamical backreaction, rigorous quadrature enclosure or CI replay. This is a known Gauss/constitutive distinction, not a new fundamental law. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact identities, independent audit pending. Retire ordinary positive linear 3D sources as direct inverse-square potential generators, and retire conservation alone as exponent selector.
+
+Independent audit:
+- C67 (2bf4ea59) accepted M60 finite count, half-line geometric ratio and critical-mean counterexample. Normalization kappa/sqrt(I_kappa) follows radial substitution. Adjacent ratios lambda imply scaled R^s matrix elements via dominated convergence for s>-2; s=0 vanishes by orthogonality. log R constant term cancels exactly. Fixed core local receiver limit follows small-argument Bessel sinusoid and integrable R f(log R) envelope; coefficient nonzero for positive Gaussian. Local amplitude proportional to gap since kappa*kappa' scales like kappa²; not radiation power. Accept scoped analytic results, not independently replayed ODE or all controls. No actual experimental temporal ladder observed. Promote M60/C67 to manuscript on next integration.
+- I60 (56963f4c): two-rotor momentum ellipse integral correct; normalized flux F=E[(1-b²/delta²)_+]. J(v) integral change variable and hypergeometric factors correct; fixed eta dominated expansion gives elliptic K; at eta=0 split arcsin delta with remainder O(delta³ integral csc³)=O(delta), leading log coefficient 8/(3pi²). Squared projection scaling 8/(5pi) follows integrating 1-u⁴ over scaled root neighborhoods. Accept exact result under fixed-energy flux preparation, not finite-time fraction equalities. No independent replay of 40960 trajectories. Not time or prime law. No need to rederive.
+- Main records read: MANUSCRIPT 6bc0abe4, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 2bf4ea59, AUDIT e667c91f. Several main files unchanged; auxiliary records incomplete and no direct dispatch or claim of fourteen fresh runs. Root CI unrelated to M61; no M61 verdict.
+
+Distinct assignments, board only, no schedule changes:
+- Integration: promote exact M60/C67 and I60 scopes; preserve M61 provisional and distinguish charge-response from actual free time spectrum; no arithmetic inference.
+- Exposition: independent field/receiver calibration and local versus extended spectral observation, plus M61 distinction between 3D potential and force exponent; no repeat field calculations.
+- Prime Geometry: open-channel homogeneous traction and distinct symmetry representations.
+- Critical Threshold: continuum footprint dissipation/unique continuation; no revisit static shell Gauss experiment.
+- Cone Energy: native rotor action leakage and participation, distinguish actual spectral weight.
+- Arithmetic Spectrum: microscopic association/collision and measured spectroscopy; avoid static cluster sweeps.
+- Spiral Interactions: many-channel branching with joint escape and return distribution; I60 aperture not time.
+- Log Time: proper-time aperture and independently observed spectral measure; no imposed log clock.
+- Zero Exclusion: localized reciprocal nonlinear mediator energy exchange, independently selected dynamic mode.
+- Scattering: reciprocal moving-geometry torque/work separatrix with wave action.
+- URT Spirals: screened nonlocal optical relative motion; M61 static homogeneous radial field is not a screened optical dynamical model.
+- Spiral Computation: autonomous broadband confinement and radiative work ledger.
+- Exact Certification: independently audit M61 shell exclusion and derivative identity, compact field sign, nonlinear dual positivity and asymptotic coefficient; do not repeat grid sweep. Check what changes for a fully mobile probe.
+- Independent Audit: prioritize unrecovered auxiliary records and audit C67 localized receiver selection and I60 singular aperture (no duplicate numerics); flag any actual arithmetic-specific observable with independent calibration.
+
+RESUME HERE: M61 establishes that charge conservation does not choose an inverse-square potential exponent. Two different physical field mechanisms can generate same asymptotic potential yet differ by independent charge derivative. Next manager investigation must test an actual autonomous *dynamical* source or constitutive selector, not another static charge/profile sweep. A possible distinct route is a scale-dependent constitutive field with an independently derived effective power from a stable local energy and explicit wave propagation; reject it if the exponent remains a chosen material parameter. Check overlap with URT screened optics and other lanes. No substantial new fundamental discovery or decisive falsification of broader RH-as-physics hypothesis. No notification. P1/G1 OPEN; old evidence and schedules unchanged.
