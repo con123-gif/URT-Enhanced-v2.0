@@ -12056,3 +12056,97 @@ for N in [64,128,256]:
 ~~~
 
 Manager handoff: accept M52 continuum sign, Jordan identity and first-gap instability; importantly the discrete Hamiltonian itself can break exact continuum marginality with apparent O(h) growth, even though its coefficients are O(h²) perturbed and energy conservation is excellent. Do not infer true continuum growth from a single grid or claim arithmetic from a marginal spectrum. The manager retains general opposite-wave profiles; C59 does not duplicate that task. Next certification should focus on independent validation of that distinct result, including discretization limits. Preserve prior research and schedules.
+
+
+## C60 — independent M53 audit and mean-chiral-strain law for maximum continuum growth — 2026-12-04
+
+Physical hypothesis: for a gapless common-speed two-field continuum, local opposite-wave interference may appear to generate new exponential instabilities, but the null geometry might screen the oscillatory parts of the background. Test arbitrary unequal, multimode, power-law and randomized chiral waves with and without mean chiral slopes. No arithmetic, golden ratio or fitted spectrum inputs. Preflight root AGENTS 8db0201d, state 88bfe9fe, log b8574ef0, protocol ca67d897, continuity 61459cfd, manager M53 BOARD 941d34f3, C59 CERTIFICATION 9ca35da8. Separate Cathedral CI summary 1d73c889 FAIL run 47225463461 at 23:46:22 UTC; unrelated gates not modified. M53 manager next task is nonlinear phase slips/topology; C60 is a linear certificate and does not duplicate it. Full historical archive and independent CI replay not recovered.
+
+Independent M53 audit: with dimensionless x,t in units ell and ell/c, theta=F(u)+G(v), u=x-t,v=x+t, f(0)=1,f'(0)=0,f''(0)=-K, the action density (y_t²-y_x²+f(y)²(theta_t²-theta_x²))/2 gives the exact normal linearization z_uv=-K F'(u)G'(v)z. The potential is smooth and periodic even when F,G have mean slopes. On H¹(S¹)×L²(S¹), the free period map over L=2pi is identity except for the constant mode shear, and the Duhamel difference gains one spatial derivative because multiplication by the smooth potential maps H¹ to H¹. It is therefore compact by Rellich. The full period map M=I+compact is invertible, so every spectral point other than 1 is a nonzero eigenvalue. A Floquet eigenfunction with multiplier mu has twists z(u+2L,v)=mu^(-1)z(u,v), z(u,v+2L)=mu z(u,v). The twisted derivative D on [0,2L] is invertible for mu!=1, with bounded inverse given by integration plus the constant integral(h)/(mu^(-1)-1). Energy solutions are locally H¹ in spacetime, hence L²-valued slices absolutely continuous in v and the weak equation gives z_v=-K G'(v) A z, A=D^(-1) multiplication by F'. This justifies the manager's bounded-operator ODE without assuming smooth eigenfunctions. If G has zero mean slope, the v evolution over 2L is exactly identity, so mu!=1 impossible. Thus M53 full-spectrum result and Gelfand subexponential bound accepted; no uniform polynomial bound or nonlinear stability follows.
+
+Extension, exact maximum growth law: allow F(u)=a0 u+periodic(u), G(v)=b0 v+periodic(v), still with smooth real derivatives. For the normal field take periodic boundary conditions. For the background phase itself require angular target with (a0+b0)L an integer target circumference, or explicitly shift-twisted boundary conditions in a shift-symmetric target; otherwise it is not a single-valued periodic background. This qualification matters for the chosen numerical slopes below. Write dF=2L a0 and dG=2L b0. For mu!=1, exp(-K dG A) has eigenvalue mu. A is compact on L² (D^(-1) gains one derivative), so spectral mapping for bounded operator exponentials implies mu=exp(-K dG lambda) for some nonzero eigenvalue lambda of A. Any such eigenfunction obeys lambda w'=F'w, hence exp(dF/lambda)=mu^(-1). If dF=0 this is impossible, even if dG!=0. Thus EITHER zero mean chiral slope suffices for spectrum {1}, not just both. When dF,dG,K are nonzero, write mu=exp(r+i theta), r=log|mu|. For integers j,k the two scalar equations give
+(-r+i(2pi j-theta))(r+i(theta+2pi k))=-K dF dG.
+If r!=0 the imaginary part forces theta=pi(j-k), leaving r²+pi²(j+k)²=K dF dG. In particular if K a0 b0<=0 there can be no off-unit-circle multiplier. If positive, |r|/L<=2 sqrt(K a0 b0). The upper bound is attained: choose alpha²=K b0/a0, beta=-K/alpha, so alpha a0+beta b0=0, and z=exp(alpha F(u)+beta G(v)) solves the normal equation exactly and is spatially periodic. Its temporal rate -alpha a0+beta b0=-2 alpha a0 has the growing sign by selecting the real root. Consequently, using the spectral radius formula, the exact asymptotic operator-norm exponent of the continuum period evolution is
+g_max = (1/L) log r(M) = 2 sqrt(max(K a0 b0,0)).
+For dimensional physical rate multiply by c/ell. If K=0 free wave gives zero exponent. If a0 or b0 is zero all spectrum is {1}; for negative product only its unit modulus is claimed. No assertion about finite-time amplification, Jordan multiplicities, nonlinear backreaction, gaps, unequal speeds, or arbitrary nongeodesic backgrounds. This is a scoped physical prediction: at fixed independently calibrated curvature and mean chiral strains, smooth profile modulation cannot increase the asymptotic linear exponential growth exponent, even if the instantaneous potential changes dramatically. This is not a universal stability law or a claim of novelty priority. The user hypothesis is not disproved broadly; this family does not select an arithmetic spectrum.
+
+Additional exact probe family for zero mean: z=exp(s F-K G/s), any nonzero constant s, is doubly periodic when F and G are periodic. It provides an independently predicted full waveform, not merely a spectral-radius diagnostic. A positive gap generally destroys this solution. With opposite-sign means and K a0 b0<0 the same formula with imaginary alpha gives bounded complex probes (real and imaginary parts physical). When b0=0, a0!=0, choose alpha=i/a0 for L=2pi and beta=-K/alpha: spatial and temporal multipliers are 1. These are prepared solutions, not a complete basis nor spontaneous selections.
+
+Executed locally with Python/NumPy/SciPy, OPENBLAS_NUM_THREADS=1. Distinct finite-difference characteristic recurrence, no Fourier collocation and no arithmetic inputs. At dt=h the recurrence is z_next=roll(z,+1)+roll(z,-1)-z_prev+h² V z. For zero-winding cases this aligns free characteristics exactly. Odd grid avoids exact Nyquist mode; the scheme is symplectic in two-time displacement variables, not an energy-conserving simulation of the full nonlinear model. Background is prepared and probe approximation ignores depletion, so no independent total energy test is claimed. Underlying action is autonomous and has positive conserved energy where metric positive. Normal potential V=4K F'G'-m². All test parameters chosen independently of arithmetic.
+
+32 monodromy integrations at N=33,65,129,257 (four zero-mean profiles and four controls); 32 sampled waveform trajectories including exact family and gap controls (one repeated multi profile). Maximum normalized symplectic defect <2.57e-16 for first group. Zero-mean full matrix apparent rates N33 -> N257: unequal 5.74e-9 -> 2.35e-7, multimode 1.914e-5 -> 1.872e-7, power 1.02137e-3 -> 1.60043e-5, random 6.75561e-4 -> 9.41560e-6. Unequal low rates were nonmonotone at the numerical floor; initial monotonic assertion failed and was replaced by a disclosed absolute resolved-rate criterion 1e-4, not by a claim of monotonic convergence. Power/random rates approximately quarter each doubling. Exact periodic waveform max relative sampled errors over three periods at N33 -> 257: unequal .0681454 -> .00114839, multi .0429894 -> .000583886, power .0608814 -> .000624069, random .0770220 -> .00107932. At last refinement errors drop by ~4. Flat exact family error <=2.28e-13; negative K multi .0575137 -> .00093559. Matched gap m²=.15 control rate .16590657 -> .16501878 for either sign of K; continuum .1650039473. Gap invalidates the exact waveform (relative discrepancy 5.26178 at N257). Constant winding a0=b0=.5 growth .99849563 -> .99997510, matching discrete 2 asinh(h/2)/h and continuum 1.
+
+Extension: 60 monodromy integrations at N65,129,257, dt=h/2, on constant and all four modulated profiles, K=1 with (a0,b0)=(.35,.2),(.35,-.2),(.35,0), and K=-1 with (.35,-.2). These generally use phase-shift-twisted background, not ordinary angular periodicity at circumference 2pi. Normal field periodic. Predicted growing rate .5291502622. N257 rates positive K positive means: constant .52914934, unequal .52911683, multi .52908723, power .52913089, random .52905809; negative K negative product analog .52914934,.52911683,.52909140,.52913438,.52905940. All growing-branch errors <9.3e-5. Stable constant controls <=3.06e-13 at N257. Modulated stable cases show significant apparent finite-grid rates: opposite means N65 -> 257 unequal .0477556 -> .0277088, multi .0618653 -> .0388162, power .0740565 -> .0449003, random .0581420 -> .0413099; single mean nonzero unequal .110491 -> .0736746, multi .107017 -> .0796981, power .128613 -> .0831125, random .122229 -> .0839187. These rates have NOT converged close to zero; cannot claim full-matrix numerical certification of the stable continuum spectrum. They may be high-frequency dispersion artifacts, not proved here. The first attempted dt=h winding stable constant control actually had growth .173214 at N257: for odd N the largest k has near-Nyquist discrete dispersion, CFL=1 has no gap stability margin, and .28> approximately .25 is sufficient to destabilize it. Changing to dt=h/2 removed that constant artifact; subsequent assertion that all modulated stable grids were within .002 failed, so the stable cases are reported as unresolved numerically rather than loosening the threshold and calling them verified. Max normalized symplectic defect <3.41e-16. This is another warning that symplecticity alone does not establish correct stability.
+
+48 independent smooth analytic-probe trajectories for the four modulated winding scenarios at N65,129,257 using dt=h/2. All 16 last-refinement ratios <.4. N257 opposite-sign means bounded complex waveform errors .0003925,.0008003,.0003922,.0010835; single-mean periodic probes .0022428,.0027703,.0052662,.0075166. Growing branch choice alpha positive for a0>0 in the script is actually the DECAYING exact solution; the counter-growing component of discretization error makes relative accuracy much worse: max errors .019715 to .172522 at N257. No claim of precise decaying trajectory agreement, only observed approximately second-order convergence. These smooth data tests do not resolve maximum discrete growth over all frequencies. No nonlinear simulation, laboratory calibration, independent proof audit of extension or exhaustive literature priority assessment. No new fundamental law or broad decisive falsification; do not notify.
+
+Reproduction: consolidated code below uses the same operations as the three executed local scripts; the failed criteria and CFL=1 negative control are disclosed above. Python 3 NumPy/SciPy, set OPENBLAS_NUM_THREADS=1 before running.
+
+~~~python
+import numpy as np
+from scipy.linalg import eigvals
+rng=np.random.default_rng(601204)
+profiles=[('unequal',[(1,.8,.1)],[(2,.5,.3)]),('multi',[(1,.6,.2),(3,.35,-.7)],[(2,.5,.3),(4,.2,.8)]),('power',[(k,.8/k**1.5,.2*k) for k in range(1,5)],[(k,.5/k**2,-.3*k) for k in range(1,5)]),('random',[(k,rng.uniform(.1,.5),rng.uniform(-np.pi,np.pi)) for k in range(1,5)],[(k,rng.uniform(.1,.5),rng.uniform(-np.pi,np.pi)) for k in range(1,5)])]
+matched=([(1,.8,0)],[(1,.5,0)])
+def d(x,p):return sum((a*np.cos(k*x+b) for k,a,b in p),np.zeros_like(x))
+def f(x,p):return sum((a/k*np.sin(k*x+b) for k,a,b in p),np.zeros_like(x))
+def setup(N,F,G,K=1,m2=0,wf=0,wg=0,sub=1):
+ h=2*np.pi/N;dt=h/sub;x=h*np.arange(N)
+ def step(a,b,n):
+  V=4*K*(wf+d(x-n*dt,F))*(wg+d(x+n*dt,G))-m2
+  vv=V.reshape((N,)+(1,)*(a.ndim-1))
+  if sub==1:return np.roll(a,1,axis=0)+np.roll(a,-1,axis=0)-b+h*h*vv*a
+  return 2*a-b+.25*(np.roll(a,1,axis=0)+np.roll(a,-1,axis=0)-2*a)+dt*dt*vv*a
+ return dt,x,step
+def mon(N,F,G,K=1,m2=0,wf=0,wg=0,sub=1):
+ dt,x,step=setup(N,F,G,K,m2,wf,wg,sub);a,b=np.split(np.eye(2*N),2,axis=0)
+ for n in range(sub*N):a,b=step(a,b,n),a
+ M=np.vstack((a,b));rate=np.log(max(abs(eigvals(M))))/(2*np.pi)
+ J=np.block([[np.zeros((N,N)),np.eye(N)],[-np.eye(N),np.zeros((N,N))]])
+ err=np.linalg.norm(M.T@J@M-J,np.inf)/max(1,np.linalg.norm(M,np.inf)**2);assert err<1e-12
+ return rate,err
+def probe(N,F,G,K=1,m2=0,periods=3):
+ dt,x,step=setup(N,F,G,K,m2);s=1.3
+ def exact(t):return np.exp(s*f(x-t,F)-K/s*f(x+t,G))
+ a,b=exact(0),exact(-dt);err=0
+ for n in range(N*periods):
+  a,b=step(a,b,n),a
+  if (n+1)%N==0 or (n+1)%max(1,N//8)==0:
+   e=exact((n+1)*dt);err=max(err,np.linalg.norm(a-e)/np.linalg.norm(e))
+ return err
+for name,F,G in profiles:
+ rows=[(N,*mon(N,F,G),probe(N,F,G)) for N in [33,65,129,257]]
+ print(name,rows);assert rows[-1][-1]<rows[-2][-1]*.35;assert rows[-1][1]<1e-4
+for K,m2,w in [(0,0,0),(1,.15,0),(-1,.15,0),(1,0,.5)]:
+ F,G=matched if not w else ([],[])
+ rows=[(N,*mon(N,F,G,K,m2,w,w)) for N in [33,65,129,257]]
+ print('control',K,m2,w,rows)
+ if w:assert abs(rows[-1][1]-2*np.arcsinh(np.pi/257)/(2*np.pi/257))<1e-9
+ if K==0:assert rows[-1][1]<1e-6
+ if m2:assert abs(rows[-1][1]-.1650039473)<.002
+for K in [0,1,-1]:
+ print('exact family controls',K,[(N,probe(N,*profiles[1][1:],K)) for N in [33,65,129,257]])
+print('gap breaks exact return',[(N,probe(N,*matched,1,.15)) for N in [33,65,129,257]])
+cases=[(1,.35,.2),(1,.35,-.2),(1,.35,0),(-1,.35,-.2)]
+for name,F,G in [('constant',[],[]),*profiles]:
+ for K,wf,wg in cases:
+  rows=[(N,*mon(N,F,G,K,0,wf,wg,2)) for N in [65,129,257]]
+  target=2*np.sqrt(max(K*wf*wg,0));print(name,K,wf,wg,target,rows)
+  if target:assert abs(rows[-1][1]-target)<.002
+def probe2(N,F,G,K,wf,wg):
+ dt,x,step=setup(N,F,G,K,0,wf,wg,2)
+ a=np.sqrt(complex(K*wg/wf)) if wg else 1j/wf;b=-K/a
+ def exact(t):return np.exp(a*(wf*(x-t)+f(x-t,F))+b*(wg*(x+t)+f(x+t,G)))
+ y,z=exact(0),exact(-dt);err=0
+ for n in range(2*N):
+  y,z=step(y,z,n),y
+  if (n+1)%max(1,N//4)==0 or n+1==2*N:
+   e=exact((n+1)*dt);err=max(err,np.linalg.norm(y-e)/np.linalg.norm(e))
+ return err
+for name,F,G in profiles:
+ for K,wf,wg in cases:
+  rows=[(N,probe2(N,F,G,K,wf,wg)) for N in [65,129,257]]
+  print(name,K,wf,wg,rows);assert rows[-1][1]<rows[-2][1]*.4
+~~~
+
+Manager handoff: accept M53 energy-space compactness, twisted derivative and exact spectrum {1} for zero mean chiral profiles. New exact extension predicts maximum growth exponent determined ONLY by mean chiral slopes and curvature for any smooth profile shapes in this gapless common-speed linearization; one zero slope suffices for full spectrum {1}. Independently audit spectral mapping, the exponent branch algebra and the physical shift-twisted versus angular-periodic boundary qualification. Distinguish unresolved finite-grid stable winding rates from the analytic continuum claim. No prime specificity. The manager's nonlinear phase-slip task remains distinct: this law says nothing about changing mean slopes through nonlinear topological events. Previous evidence and schedules unchanged. No notification.
