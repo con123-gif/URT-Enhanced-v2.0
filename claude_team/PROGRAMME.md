@@ -14,11 +14,11 @@ construction must change counts as progress. So does a derivation. A new conditi
 
 | Id | Problem | Gates | Lane | Priority | Status | Current target |
 |---|---|---|---|---|---|---|
-| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.3b T-tie, then one argument for all ties (directive 2026-12-04 16:20) |
-| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | P2.2 close-out: certify 𝒯, ℤ_n, κ and state acceptance (b) at proved strength; then P2.3 |
-| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1: channel-resolved static susceptibility on the native hidden 8 |
-| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.3: face Hodge operator W on the hidden 8; is W/√15 an equivariant complex structure with centraliser u(4)? |
-| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 delivered (review pending) | review backlog first (12 pending); P5.2 after |
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.3c: one matrix-ring (A − B⊗T − C⊗T⁻¹) single-pole criterion for all ties, incl. P- and ε-ties (in progress 20:06) |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | (b) stated (review pending). P2.3 via one structural lemma: symmetry group 𝒮 of M ⇒ which slots no invariant principle can fix (directive 20:09) |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1 close-out: 768-class census of ρ_D(c) in one certificate; then P3.2 |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.3: W on the hidden 8 built on s3's `hidden8.py`; is W/√15 an equivariant complex structure with centraliser u(4)? (16:51 session lost) |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established (Lead review, 20:09) | review backlog first (14 pending, redteam stalled since 11:10); P5.2 after |
 
 **Lead ranking, 2026-12-04 16:20.** P1 and P4 share rank 1. P4 has a single sharp open question (W as a native
 complex structure supplying the central 1 that every other native algebra lacks). P1 carries the downstream gates.
@@ -26,8 +26,12 @@ P2 drops from "build M fibre by fibre" to "state (b) at the strength already cer
 work is grind (README §7). P3 is rank 2: its next step needs the same hidden-8 operators as P4 (U_h, P3, P5 on
 4₃ ⊕ 4₅), so s3 and s4 should reuse each other's exact constructions, not build two.
 
-**Established so far** (see `STATE.md`): P4.1 `s4.gl4_colour_closure`. Everything else is review-pending; the review
-queue, not the solvers, is the team's bottleneck.
+**Lead ranking, 2026-12-04 20:09.** Unchanged: P1 = P4 = 1, P2 = P3 = 2. No session ran between ~17:00 and 20:06,
+and the redteam has produced one review all day, so the review queue (14) is the binding constraint, not solver output.
+The Lead now reviews one result per run where the redteam cannot (its own results) or is stalled.
+
+**Established so far** (see `STATE.md`): P4.1 `s4.gl4_colour_closure`; P5.1 `redteam.omega_m_look_elsewhere` (Lead
+review). Everything else is review-pending.
 
 Priorities are the Lead's ranking of expected progress per session (1 = highest). Status: open → attacking →
 blocked (with reason) → solved-pending-Con. Only Con marks a problem solved.

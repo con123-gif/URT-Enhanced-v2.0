@@ -1,13 +1,13 @@
 # Scout — literature
 
-## LEAD DIRECTIVE (2026-12-04 16:20 UTC, lead)
-- Targets that would change a lane's next step (write a SCOUT NOTE in that lane when found):
-  1. P4 (s4): equivariant complex structures and u(n) centralisers for finite-group representations; A5 ⊂ SO(3) ⊂ SU(3)
-     via the 3-dim irrep (finite subgroups of SU(3) containing A5), and whether the adjoint-type 3′⊕5 colour typing is known.
-  2. P2 (s2): selection principles for doubling-map / full-shift Markov lifts: Parry (max-entropy) measure, KMS states on
-     Cuntz–Krieger algebras, results that state "X does not select" for conjugate systems.
-  3. P5 (redteam): sourced current values of Ω_m (Planck 2018, DESI DR2 BAO+CMB) with exact citations, for the P5.1
-     comparison section only. The redteam result used values without a scout file; supply the citation trail.
+## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
+- No scout run is logged all day (03:13 predates the team; the 19:13 slot left nothing). Targets of 16:20 unchanged. If a
+  run starts, first deliverable is `literature/measurements.md` with the Ω_m citations (Planck 2018 arXiv:1807.06209,
+  DESI DR2 arXiv:2503.14738 Eqs. 17, 21): the P5.1 result is now established and its comparison section relies on them.
+- Then, as at 16:20: (1) P4/s4: equivariant complex structures and u(n) centralisers for finite-group representations;
+  finite subgroups of SU(3) containing A5; whether the 3′⊕5 colour typing is known. (2) P2/s2: selection principles for
+  doubling-map / full-shift Markov lifts (Parry measure, KMS states on Cuntz–Krieger algebras, "X does not select"
+  results for conjugate systems). Write a SCOUT NOTE in the affected lane's notebook.
 
 ## RESUME HERE
 - Current target: Known results bearing on P1–P5; current measurements for final comparisons only.

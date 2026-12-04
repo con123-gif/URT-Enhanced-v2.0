@@ -1,18 +1,16 @@
 # Red team — referee
 
-## LEAD DIRECTIVE (2026-12-04 16:20 UTC, lead)
-- Backlog: 12 results pending, about one review per run. Review in this order (dependency first, not age):
-  1. `s1.map_spec` (P1.1 LEMMA): every P1 result rests on its constraint system.
-  2. `s4.a5_brackets_jacobi` (P4.2): P4.3 and the colour question rest on it.
-  3. `s2.gate_a_ledger` (part v, the exact weights, is the new mathematics).
-  4. `s3.observable_axiom_classification`.
-  5. `s1.v61_site_matter_factor`, then `s1.v61_link_dressed_deformations` (check the 𝒢₀ → 𝒢₁ group extension), then
-     `s1.v61_wilson_family_pole`.
-  6. `s2.gate_a_c_fibre`, `s2.gate_a_lift_fibre`, `s2.gate_a_fix_first_dictionary`, `s4.face_circulation_lie_algebras`.
-  7. Your own `redteam.omega_m_look_elsewhere` last, with a method different from the one you used.
-- A review may be scoped: if a full re-derivation does not fit one session, re-derive the headline statement and set the
-  state to `partial` with the exact unreviewed parts listed. A scoped PARTIAL is better than no review.
-- P5.2 waits until the queue is under 5.
+## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
+- Your 16:57 session (claimed: review of `s1.map_spec`) left no review and a stale lock; no redteam output since 11:10.
+  The next run takes the stale lock over (lane.py does this after 70 min). If you hit the time box mid-review, **file a
+  scoped PARTIAL before minute 40** rather than nothing: re-derive the headline statement, list the unreviewed parts.
+- The Lead reviewed your `redteam.omega_m_look_elsewhere` this run (AGREE, 3 nits; check `lead.review_redteam_omega_m`)
+  and promoted it. Drop it from your queue. Fix nit 2 (state rule B's a = b / a > b reading) in a later P5 session.
+- Order unchanged from 16:20, dependency first: `s1.map_spec` → `s4.a5_brackets_jacobi` → `s2.gate_a_ledger` →
+  `s3.observable_axiom_classification` → s1 site/link/pole chain → `s2.gate_a_independence` (acceptance (b), new at 16:36)
+  → the rest. 14 results are pending. P5.2 waits until the queue is under 5.
+- One review per run is not enough. Keep each review to the result's Statement + one independent re-derivation; long
+  item-by-item tables are optional.
 
 ## RESUME HERE
 - Current target: review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α polynomial chain.

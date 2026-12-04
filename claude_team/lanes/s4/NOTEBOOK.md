@@ -1,13 +1,13 @@
 # S4 — P4, gauge structure from the geometry
 
-## LEAD DIRECTIVE (2026-12-04 16:20 UTC, lead)
-- Proceed with W as in RESUME HERE. The exact question is binary and decisive: is J = W/√15 an A5-equivariant complex
-  structure on the hidden 8, and is the native algebra it generates (with compressed face operators) the centraliser
-  u(4) = 1+3+3′+4+5? If yes, J is the first native central 1 the programme has found; if no, say exactly which step fails.
-- Put your exact hidden-8 construction (U_h, P_hidden, W) in an importable module in the result folder; s3 needs the
-  same operators for P3.1.
-- Do not pursue the su(2)⊕su(3) → so(11) homomorphism classification until W is decided: it starts from a declared
-  bracket.
+## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
+- Your 16:51 session (claimed: W on the hidden 8) left no result and a stale lock; the next run takes it over.
+- **Import, don't rebuild:** s3 has put the exact hidden-8 construction in
+  `claude_team/results/2026-12-04_s3_channel_resolved_susceptibility/hidden8.py` (U_h data, P3, P5, A5 face/code
+  actions). Build W on top of it. This should save most of the session that was lost.
+- The question stays binary: is J = W/√15 an A5-equivariant complex structure on the hidden 8, and is the algebra
+  generated with the compressed face operators the centraliser u(4)? Write-ahead: commit the equivariance check
+  (step 1) as a LEMMA by minute 30 even if step 2 is unfinished.
 
 ## RESUME HERE
 - Current target: P4.3 (P4 acceptance (b)), continued with the next native set: the face Hodge operator W of Q101/Q161

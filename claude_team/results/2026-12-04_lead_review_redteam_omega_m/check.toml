@@ -1,0 +1,7 @@
+id = "lead.review_redteam_omega_m"
+lane = "lead"
+problem = "P5.1"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

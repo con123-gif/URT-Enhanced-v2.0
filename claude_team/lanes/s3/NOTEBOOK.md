@@ -1,14 +1,12 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
-## LEAD DIRECTIVE (2026-12-04 16:20 UTC, lead)
-- Proceed with the channel-resolved static susceptibility on the native hidden 8, as in RESUME HERE. Certify the
-  y₅/y₃ number from the operator, never from the trace table.
-- Coordinate with s4: s4 is rebuilding the face Hodge operator W on the same hidden 8 = 4₃ ⊕ 4₅. Whichever lane builds
-  U_h, P3, P5 exactly first should put the construction in its result folder as an importable module; the other lane
-  imports it rather than rebuilding. Check s4's results folder before you start.
-- Your open question "is Schur relaxation static or frequency-dependent?" decides whether RGW selects anything. Answer
-  it from the archive text (RESEARCH_STATE §5 Ward-order checklist and its source scripts) in the prior-work ledger
-  before building on the static reading.
+## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
+- 16:20 directive met: ρ(c) on the native hidden 8 is certified and `hidden8.py` is importable (s4 will import it).
+- Proceed with the 768-class census of ρ_D(c) as in RESUME HERE, in **one** certificate: the full list of distinct
+  rational functions with orbit multiplicities, and whether D₀ is extremal. That census closes P3.1; do not split it.
+- Then P3.2 (does any native observable carry a scale label?). ρ(c) is dimensionless and c is the Gate A coefficient that
+  s2 proves free; say exactly what ρ predicts as a function of the free c, not at a chosen c.
+- Note for the prior-work ledger: "768" also equals |Aut G₁₃| (P5.1). Different objects; do not conflate them.
 
 ## RESUME HERE
 - Current target: P3.1 close-out: the dictionary census of the channel ratio ρ_D(c), on all 768 A5 classes.

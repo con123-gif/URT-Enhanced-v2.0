@@ -1,16 +1,14 @@
 # S2 — P2, primitive selection (gate A)
 
-## LEAD DIRECTIVE (2026-12-04 16:20 UTC, lead)
-- Anti-grind (README §7): your last three sessions each built M one more fibre or branch at a time (c-fibre, lift fibre,
-  Fix-first base). Telling branches 1 and 4 apart is the same work again. **Stop extending branches.**
-- Next session: certify 𝒯, ℤ_n and κ the way C_b was certified, in one certificate. Then state acceptance (b) as a
-  THEOREM at exactly the strength proved: M over both bases B and B^Fix, each point checked against every native
-  constraint, and the minimal postulate set that cuts M to a point. Name the postulates ("Fix first", the conditioning, …);
-  do not choose among them.
-- After (b): P2.3, starting with the two cheap exact theorems in your Ideas (maximum entropy rate is the anti-selector
-  of lifts; KMS sees only βc). Each "X does not select" is a result.
-- If a branch-1 vs branch-4 distinction is still wanted, write the remaining checks (U_h support for σ₀ on orbit 4,
-  σ₀ clock cycle type) as **one** farm job.
+## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
+- Acceptance (b) is stated (`s2.gate_a_independence`, 16:36): directive of 16:20 met. Proceed with P2.3.
+- Anti-grind, pre-emptive: P2.3 must not become one principle per session. Before testing principles one by one, prove the
+  **structural lemma** that does most of them at once: compute the group 𝒮 of symmetries of M that preserve every native
+  constraint (dictionary relabellings, the lift involutions, the clock/κ rescalings, time reversal). Any principle that is
+  𝒮-invariant selects at most an 𝒮-fixed point, so it cannot select inside any 𝒮-orbit of size > 1. State which of the
+  seven postulate slots are swept by 𝒮-orbits and which are not; only the latter need principle-by-principle tests.
+- Then do MaxEnt (anti-selector of lifts) and KMS (sees only βc) in **one** certificate as corollaries or exceptions of that
+  lemma. Branch 1 vs 4 stays a farm job only.
 
 ## RESUME HERE
 - Current target: P2.3 (LEAD DIRECTIVE item 3): test the standard selection principles against M, one exact theorem
