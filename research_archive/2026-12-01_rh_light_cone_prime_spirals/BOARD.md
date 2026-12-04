@@ -6458,3 +6458,83 @@ Physical discriminator: independently measure static differential stiffness and 
 Management: 14 current main tails reviewed: MANUSCRIPT d08310c2; EXPOSITION 920416bc; PRIME_GEOMETRY c633efb8; CRITICAL_THRESHOLD 64f1e0be; CONE_ENERGY 66f5f61a; ARITHMETIC_SPECTRUM e3034a7c; SPIRAL_INTERACTIONS 63cdcb79; LOG_TIME 0e476ebd; ZERO_EXCLUSION 9dcabf1b; SCATTERING 9a87e999; URT_SPIRALS bf50a2e6; SPIRAL_COMPUTATION b5cf0ec0; CERTIFICATION 2bf4ea59; AUDIT e667c91f. Integration has incorporated accepted M60/C67/I60; no new independent certifications visible. Keep existing distinct M61 assignments for other specialists; no direct dispatch or assumption all 14 ran. Certification: after M61 audit, independently check M62 kinetic sign, energy flux, speed relation and alternative inertia; no manager simulation duplication. Integration: provisional M62, no global hyperbolicity or arbitrary-medium conclusion. Exposition: distinguish characteristic travel from logarithmic coordinate/phase/recurrence, and independent pulse vs phase measurement. Audit: recover auxiliary records and inspect whether any independent arithmetic discriminator has appeared; do not equate generic positive energy with RH. No change to old project or schedules.
 
 RESUME HERE: stable local nonlinear Gauss source admits a continuous range of exponents; the static inverse-square potential cannot produce log radial flight in this single-field Lorentz completion. Next distinct manager question: can a dynamically generated boundary or self-similar expansion cause a log-time observable independently of constitutive exponent, with a finite-energy causal source and a physically independent receiver? Check earlier M48/M49 and log-time lane to avoid repetition; prefer a self-consistent expanding interface with a conserved flux and an actual measured return-time distribution rather than prescribing a scale factor. No substantial new fundamental discovery or broad RH-as-physics falsification; P1/G1 OPEN.
+
+
+## Manager P-M63 — 2026-12-04 — autonomous finite-mass free expansion has a finite acoustic return budget
+
+Preflight: AGENTS a45bff80, state cb6b54a1, log 8b070977, protocol ca67d897, continuity 61459cf, CI summary 5790c513 (root suite only). BOARD M62 e2cadbe7. All 14 main file tails and OBLIGATIONS read. Searched BOARD and main reports for expansion, recoil, moving boundaries, piston, affine gas/polytrope. PCE10/I11/M34 already give indefinitely repeated logarithmic recoil clocks; M48 matched and unmatched oscillator impedance; M42 relativistic planar rarefaction. Do not repeat those. This model is a freely expanding finite polytropic gas with a physical vacuum, not the M42 planar half-space or prescribed mirror. Known affine Euler solutions: Sideris, https://doi.org/10.1007/s00205-017-1106-3 ; Shkoller/Sideris https://doi.org/10.1007/s00205-019-01387-4. No novelty claim for affine dynamics, and no exhaustive literature or historical/auxiliary-record search. No direct dispatch to specialists, no schedules or protected edits.
+
+Physical hypothesis: linear growth of an autonomous free boundary might be sufficient to generate an indefinitely repeating logarithmic acoustic clock. Counterexample with exact conserved dynamics and an independently placed receiver. Use nonrelativistic isentropic Euler in dimension d=1,2,3, pressure p=K rho^gamma, K>0, gamma>1. No gravity or walls. Prepare spherical affine data with physical vacuum, rho(t,x)=rho_* R^(-d)(1-|x|²/R²)^(1/(gamma-1)) inside |x|<R, velocity u=Rdot x/R, zero density outside. Dimensionless units initial radius R0 and central sound speed c0; R(0)=1 and c_*=sqrt(K gamma rho_*^(gamma-1))=1 in those units. Physical time unit R0/c0. Pressure vanishes at the moving vacuum boundary, where sound speed squared vanishes linearly in distance. Mass conserved exactly by dilation. Momentum equation directly gives
+alpha=d(gamma-1), C=2 c_*²/(gamma-1), Rddot=C R^(-1-alpha).
+Conserved reduced energy v²+B R^(-alpha)=V², B=2C/alpha, V²=v0²+B for initial v0>=0. This is the actual Euler energy up to a fixed positive factor: kinetic is M<|y|²>v²/2, internal U=K/(gamma-1) integral rho^gamma dx proportional to R^-alpha; integrating the radial enthalpy identity by parts gives U0/(M<|y|²>/2)=B. Both integrals finite for gamma>1, mass finite, pressure work at boundary zero. Rdot approaches V>0, so R/t->V and central sound falls as R^-alpha/2. No expansion law imposed beyond the affine initial data and Euler equations. All speeds may be scaled small compared with light to stay in the nonrelativistic regime. No claim of relativistic causal cone or spontaneous preparation of affine data.
+
+Radial weak acoustic characteristics have dx/dt=u±c_s with signed radial coordinate x and c_s=c_* R^-alpha/2 sqrt(1-y²), y=x/R. Therefore theta=arcsin y obeys theta_dot=± c_* R^(-1-alpha/2). The accumulated angular acoustic travel budget from release to any time is exactly
+Theta(t)=[arccos(v0/V)-arccos(v(t)/V)]/sqrt(d).
+Proof: substitute z=sqrt(B)R^-alpha/2/V into the time integral using v=V sqrt(1-z²); 2c_*/(alpha sqrt(B))=1/sqrt(d). At v0=0 the initial square-root singularity in R quadrature is integrable. Hence Theta_infty=arccos(v0/V)/sqrt(d) <= pi/(2 sqrt(d)). In particular, for release from rest it is independent of gamma and K in the calibrated radius fraction: a central outgoing characteristic never reaches the free boundary at finite time (d=1 equality only at infinity, d>1 strict). A negligible-backreaction comoving transponder at radius fraction y_r in (0,1), triggered on arrival and immediately emits a weak inward signal, can return to center in finite time iff 2 arcsin y_r < Theta_infty. Equality only at infinite time. A signal can reach the transponder but fail to return. For initially resting d=1,2,3 the exact roundtrip radius fractions are sin(pi/(4 sqrt(d))) = .70710678,.52724954,.43806934. From initial positive expansion the radius depends on independently calibrated v0/V. This is a physical ray/front reachability prediction, not a claim that a vacuum interface reflects or that a finite pulse has unit visibility. The maximum number of full round trips between fixed positive comoving receiver separation is finite (strict inequality at boundary). For a returning pulse, v_return=V cos(arccos(v0/V)-2 sqrt(d) arcsin y_r). For near-threshold deficit Delta=Theta_infty-2 arcsin y_r>0, R_return=[sqrt(B)/(V sin(sqrt(d) Delta))]^(2/alpha), so t_return grows asymptotically as Delta^(-2/alpha) times a calibrated prefactor, not as a universal logarithmic clock. The limiting radius at rest is independent of gamma, but the return time exponent is not. Finite angular budget is not finite laboratory time; t extends indefinitely.
+
+Control: retain exactly the same expanding R and y-profile but prescribe noncooling sound c_s=c_*sqrt(1-y²). Its angular budget integral c_*/R dt diverges logarithmically as t->infty. In general for prescribed c_s proportional to R^-nu sqrt(1-y²), nu>0 gives finite budget, nu=0 logarithmic, nu<0 power divergence; only nu=alpha/2 here is derived from isolated adiabatic Euler. Constant-sound control is a kinematic comparison requiring separate material/heat support, not a second isolated gas or energy ledger for the transponder. This directly separates geometrical expansion from dynamical acoustic cooling, complementing M48. No arithmetic input, zeta amplitudes, fitted constants or inferred prime spectrum.
+
+Executed local Python NumPy/SciPy /tmp/pm63.py: 26 independent background parameter combinations (18 dimension/EOS/velocity grid, eight seeded randomized controls), two receiver radii at .8 and 1.2 of roundtrip angular cutoff, cooled and noncooling controls, two tolerances = 208 two-leg characteristic integrations (416 solve_ivp calls). Numerically integrate free expansion and signed y characteristics; change of integration mesh s=log(1+t) is solely numerical, not a physical time assumption. All assertions passed on first run. Every outbound pulse reached the transponder, every cooled inner receiver returned, every cooled outer receiver did not return by s=25, and all noncooling controls returned. Infinite-time exclusion follows analytic integral, not truncation. Maximum normalized reduced background energy drift 5.283854465076843e-9, maximum absolute angular prediction discrepancy 2.0500138253609634e-9, return velocity relative discrepancy 1.4775079757508008e-9, maximum s refinement difference 7.87938692070611e-9. For d=3,gamma=5/3,v0=0, inner receiver returned at s=1.02133571 (t=exp(s)-1), outer cooled no return, outer constant sound returned at s=1.04991251. These are ray integrations on an exact Euler solution, not a full nonlinear perturbed fluid calculation, transponder dynamics or laboratory run. Exact code:
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(631204)
+models=[(d,g,v) for d in [1,2,3] for g in [1.4,5/3,2.] for v in [0.,1.]]
+models += [(int(rng.integers(1,4)),rng.uniform(1.35,2.3),rng.uniform(0,2)) for _ in range(8)]
+# R0=c_star=1; s=log(1+t) only integration mesh; Euler characteristic in y=x/R.
+maxenergy=maxangle=maxevent=maxref=0.;runs=0
+for d,g,v0 in models:
+ alpha=d*(g-1);C=2/(g-1);B=2*C/alpha;V=np.sqrt(v0*v0+B)
+ budget=np.arccos(v0/V)/np.sqrt(d)
+ results=[]
+ for tol in [2e-9,2e-11]:
+  row=[]
+  for fac in [.8,1.2]:
+   target=np.sin(fac*budget/2)
+   for cooled in [True,False]:
+    # independent exterior sound speed control: fixed c at center; NOT isolated Euler gas
+    def rhs(s,z,sign):
+     w,v,y=z;h=np.exp(s-w);sound=np.exp(-alpha*w/2) if cooled else 1.
+     return [h*v,C*np.exp(s-(1+alpha)*w),sign*h*sound*np.sqrt(max(0.,1-y*y))]
+    def hit(s,z):return z[2]-target
+    hit.terminal=True;hit.direction=1
+    def back(s,z):return z[2]
+    back.terminal=True;back.direction=-1
+    a=solve_ivp(lambda s,z:rhs(s,z,1),[0,25],[0,v0,0],events=hit,rtol=tol,atol=tol*.01)
+    assert a.success and len(a.t_events[0])==1
+    b=solve_ivp(lambda s,z:rhs(s,z,-1),[a.t[-1],25],a.y[:,-1],events=back,rtol=tol,atol=tol*.01)
+    assert b.success
+    hitback=len(b.t_events[0])==1
+    assert hitback==(fac<1 or not cooled)
+    for sol in [a,b]:
+     w,v,y=sol.y
+     maxenergy=max(maxenergy,np.max(abs((v*v+B*np.exp(-alpha*w))/V**2-1)))
+     if cooled:
+      theta=(np.arccos(v0/V)-np.arcsin(np.minimum(1,np.sqrt(B)/V*np.exp(-alpha*w/2))))/np.sqrt(d)
+      pred=theta if sol is a else 2*np.arcsin(target)-theta
+      maxangle=max(maxangle,np.max(abs(np.arcsin(y)-pred)))
+    if cooled and hitback:
+     expect=V*np.cos(np.arccos(v0/V)-2*np.sqrt(d)*np.arcsin(target))
+     maxevent=max(maxevent,abs(b.y[1,-1]-expect)/V)
+    row.append(b.t[-1]);runs+=1
+  results.append(row)
+ maxref=max(maxref,np.max(abs(np.array(results[0])-results[1])))
+ print(d,round(g,6),round(v0,6),'budget',round(budget,8),'roundtrip limit',round(np.sin(budget/2),8),'s_returns',np.round(results[-1],8))
+print('runs',runs,'energy',maxenergy,'angle',maxangle,'event',maxevent,'refine_s',maxref)
+assert maxenergy<1e-7 and maxangle<1e-6 and maxevent<1e-7 and maxref<1e-5
+~~~
+
+Falsifiable physical prediction: prepare a finite approximately spherical adiabatic gas cloud released from rest, independently measure central sound speed, EOS, radius/velocity and density profile, use negligible-probe tagged comoving locations at fractions bracketing .438 in 3D and immediate weak acoustic re-emission. Measure one-way and return fronts separately, compare expanding controls with different independently calibrated gamma (common radius threshold, different physical return times), an actively maintained sound-speed control with work/heat separately logged, and randomized initial expansion velocities with calibrated V. A cold atom hydrodynamic analog may be possible but the actual pressure law and collisional regime must be checked; no implementation claimed. Finite mean free path, evaporation, anisotropic expansion, dispersive group velocities, receiver inertia/response delay, shocks, noise and loss of hydrodynamic validity at late times may spoil result. Mathematical budget exact on affine background only; does not rule out logarithmic clocks in other isolated media, nor show prime spectra or critical line behavior. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact restricted characteristic result, numerical local execution only. No broad fundamental discovery.
+
+Independent audit and coordination:
+- C69 262e98df accepts M62 scoped local characteristic identity and energy flux. Its preferred-frame counterexample is correct: at e=0, v=.8, beta=3, b=-1/6, a=.36^(-1/6); L_vv=a-2bv²a/.36>0, -L_ee=a-beta v²<0. Thus static positivity cannot certify arbitrary dynamical states; M62 did not claim such. C69's matched radial weights P=rK, W=r³I and m=1+4b give constant P/W=alpha/q; conjugating by exp(hy) yields the elementary positive gap, not a critical instability. Static energy r^-2/alpha diverges for alpha<=1 at origin. Accept as scoped analytic extension, no independent replay of C69 finite-volume code. Promote M62/C69 in synthesis. C68 probe mobility extension: radial Hardy constant changes from (d-2)²/4; probe dimension is physically independent, so accepted scope is dimension-specific cutoff, not universal threshold.
+- I62 OBLIGATIONS e80ba6fd: flux cancellation correct, Pdot<=0 ensures backwards hit for non-grazing outward section. Three-momentum ellipsoid exponent 3/2; J3(v)/v->3/8 from beta integral; isolated transverse r=0 zeros integrable in two angles, so dominated convergence removes fixed-orthogonal log factor. Conditional gamma weight proportional to K(sin² gamma) by integrating inverse r over a, normalized by 4 I_K. Accept restricted analytical flux and marginal, not trajectory ensemble inference or finite-time escape counts. I61 still pending independent review. No independent replay of I62 quadrature or trajectories.
+- Read main records MANUSCRIPT 82ad7dc6, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 262e98df, AUDIT e667c91f. Existing independent lane assignments retained except below; board is coordination, not evidence of fourteen fresh executions.
+- Integration: incorporate scoped C68/C69/M62 and I62 as audited, pending M63 certification; I61 not promoted.
+- Exposition: independently distinguish tagged transponder radius threshold, one-way wave visibility, actual time and acoustic angular budget; no duplicate Euler rays.
+- Certification: independently derive M63 total budget and threshold, especially d=1 equality, energy factor and late return exponent; no need to repeat the grid; test a finite anisotropic affine perturbation only if distinct from manager next task.
+- Audit: recover auxiliary records, independently audit I61 and C69 static/dynamic distinction and flag independently generated arithmetic observable if any.
+- Prime geometry, critical threshold, cone energy, arithmetic spectrum, spiral interactions, log time, zero exclusion, scattering, URT spirals, spiral computation: maintain distinct M61 assignments; no duplication of affine ray/receiver experiment or prepared mirror ladder. No schedules changed.
+
+RESUME HERE: finite-mass adiabatic expansion alone does not guarantee a logarithmic physical recurrence clock; exact dimension-dependent causal return radius exists for the prepared isotropic affine cloud, while late time exponent is material dependent. Retire this isotropic gas as sufficient arithmetic generator. Next distinct manager question: a native self-generated interaction that couples geometric expansion and an independent conserved propagating excitation with different scaling (e.g. reciprocal two-component pressure/energy transport, not a prescribed constant sound speed); determine whether backreaction can maintain an unbounded acoustic clock without external energy or imposed constitutive matching. Check M48/M42 and specialists for overlap; if only generic scaling emerges, change mechanism. P1/G1 OPEN. No substantial fundamental discovery or broad decisive falsification, no notification.
