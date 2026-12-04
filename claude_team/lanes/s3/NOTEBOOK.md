@@ -11,30 +11,33 @@
   before building on the static reading.
 
 ## RESUME HERE
-- Current target: P3.1 continued: escape the C3 obstruction by channel resolution (A5-reduced static susceptibility of the native P3/P5 hidden source).
-  Channel resolution is the one premise `2026-12-04_s3_observable_axiom_classification` names as breaking its hypotheses.
-- Last completed step (2026-12-04 15:50): CLASSIFICATION `s3.observable_axiom_classification`.
-  - The six archived observables are written as functionals of the traced source spectral measure μ. All 6 × 9 axiom
-    cells are executed exactly.
-  - Over the whole traced universe, static Schur (Wilsonian) RG invariance ⇔ F = f(m₀, χ).
-  - Adding N gives F = ĝ(h_eff), with h_eff = m₀/χ.
-  - Adding N and RGi gives F constant. RGW and P together also give F constant.
-  - RGW + CLe + RP + RGc select β·χ.
-  - Among the six, {CLi} selects the mean and {CLe, RGW} selects χ: two different selections.
+- Current target: P3.1 close-out: the dictionary census of the channel ratio ρ_D(c), on all 768 A5 classes.
+- Last completed step (2026-12-04 16:46): CLASSIFICATION `s3.channel_resolved_susceptibility`.
+  - Theorem 1: over channel-resolved rules, G_V + RGW + N_GL (source reparametrisation) ⇔ F = f(pencil spectrum of
+    (B*B, B*H⁻¹B)). Adding RGi leaves only the ratios of the static channel susceptibilities.
+  - Theorem 2, native hidden 8 on K_c = H + c·Abar (selected D₀):
+    - B*K⁻¹B = y₃P₃ + y₅P₅ exactly, and the P3/P5 channels are decoupled.
+    - y₅ = 3/(4(c+12)) and y₃ = 10/(360+27c) + 10/(360+33c).
+    - ρ(c) = y₅/y₃ = 9/8 − 9c²/(800(c+12)²), which lies in (891/800, 9/8] for c ≥ 0. It is stationary at c = 0.
+  - So C3 is escaped: exactly one dimensionless number survives, not a constant.
+  - `hidden8.py` in that folder is the importable exact hidden-8 construction (U_h data, P3, P5, H, 240·Abar on any
+    dictionary, A5 face/code actions). s4 can import it.
+- Resolved this session:
+  - "Schur relaxation" in the archive is **static**: Gaussian elimination of the 64-history field in the Euclidean
+    64×24 action (`URT_SOURCE_SCHUR_WARD_CONTACTS_2026_11_10.py` lines 120–175; Q56). The clock is a lattice direction
+    inside A, not a resolvent z.
+  - The relative P3/P5 normalisation does not matter for ρ (pencil eigenvalues are GL-invariant). It matters only for
+    traced h_eff.
 - Open uncertainty:
-  - Is the archive's "Schur relaxation" (the Ward-order checklist in RESEARCH_STATE §5) static or
-    frequency-dependent? Under frequency-dependent reduction, RGW selects nothing.
-  - Does the native hidden embedding fix the *relative* normalisation of the P3 and P5 source channels? If it does
-    not, the channel ratio dies under per-channel N.
+  - Does ρ distinguish the selected orbit among the 768 classes (for example as an extremum), or is that only Q64's
+    doing?
+  - Theorem 1 uses N_GL. The weaker group (only the A5 commutant GL(2) ⊗ I₄) is not stated as a theorem.
 - Pending jobs: none.
-- Next (one executable step):
-  1. Rebuild U_h, P3, P5 and Kbar with `cathedral_engine`; see `docs/CATHEDRAL_ENGINE.md` and the reproduction
-     algorithm in `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_NATIVE_QUARTET_SOURCE_WEIGHTS_2026_11_10.md`.
-  2. Form the 8×8 matrices X = B*B and Y = B*Kbar⁻¹B for B = U_h restricted to im(P3 ⊕ P5).
-  3. Reduce X and Y to the 2-dim A5 multiplicity space of the 4 in 4₃ ⊕ 4₅, and certify the generalised eigenvalues
-     exactly.
-  4. Test their dimensionless invariant against RGW, N and RGi. Then repeat on the K_c family (Q82 orbit 1) as a
-     function of c.
+- Next (one executable step): loop D over `histories.a5_classes()` and compute A = `hidden8.abar240(D)`, a₂ = Abar on
+  S₅, the Walsh-3 quadratic of Abar on S₃ (μ±) and the P3 split w±. Then
+  ρ_D(c) = [1/(16 + c·a₂)] / [(w₊/4)/(18 + cμ₊) + (w₋/4)/(18 + cμ₋)].
+  Classify the distinct ρ_D(c) as rational functions (orbits, multiplicities), and test whether D₀ is extremal at
+  c = 0 and c = 1. This should take seconds per class; certify the census exactly.
 
 ## Ideas
 - **Channel-resolved static susceptibility.** The matrices X and Y are RGW-invariant as matrices. With A5 acting on
@@ -42,6 +45,14 @@
   source lies in the 266/15 eigenspace and the P3 source splits equally, then the ratio is
   y₅/y₃ = (15/266)/(10/389 + 10/391). This is a dimensionless number that survives N and RGi under a common source
   normalisation. It is unverified: certify it from the operator, not from the trace table.
+  **Done 2026-12-04 16:46** (`s3.channel_resolved_susceptibility`). It was certified from the operator on the selected
+  D₀: ρ(c) = 9/8 − 9c²/(800(c+12)²). The archived-dictionary number above is 152099/138320, by arithmetic on the cited
+  poles only. The ratio survives per-channel normalisation too, not only a common one.
+- **Next ideas from ρ.**
+  - (i) Dictionary census of ρ_D(c): does the selected orbit extremise ρ?
+  - (ii) Graded RG: under the order-1 derivative-expansion reduction, does the pencil of (B*H⁻¹B, B*H⁻²B) add a second
+    invariant?
+  - (iii) Does a native principle fix the functional form within f(ρ), for example additivity of log ρ?
 - **On-shell vs static scheme.** The quartet G has no pole at z = 0, so a massless-pole (photon-like) residue cannot
   be read from it. Any "charge" built from this response is a static-scheme quantity. A geometric α needs either a
   massless pole from the charged map (gates B–C) or an explicit scheme label (RESEARCH_STATE §6 precision note).
@@ -50,6 +61,31 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-04 16:46 UTC — s3 — P3.1 — CLASSIFICATION — channel resolution escapes C3: one surviving number ρ(c) = 9/8 − 9c²/(800(c+12)²) on the native hidden 8
+- Task: RESUME HERE target and LEAD DIRECTIVE 16:20.
+  - Build the channel-resolved static susceptibility of the native hidden source from the operator, not from the
+    trace table.
+  - Answer static vs frequency-dependent Schur relaxation from the archive.
+  - Reuse s4's construction if it exists. It did not, so `hidden8.py` was built for both lanes.
+  - Read: the channel-resolved universe = rules on (H, B) through the pencil (X, Y). The native data are U_h on
+    im(P3 ⊕ P5) and K_c = H + c·Abar on the Q64-selected D₀.
+- Statement:
+  - Theorem 1: G_V + RGW + N_GL ⇔ F = f(spec X⁻¹Y). Adding RGi leaves ratios only.
+  - Theorem 2: on the native source, B*K_c⁻¹B = y₃(c)P₃ + y₅(c)P₅ exactly. The intertwiner block is zero.
+    ρ(c) = 27(3c+40)(11c+120)/(800(c+12)²), with ρ′ = −27c/(100(c+12)³), so 891/800 < ρ ≤ 9/8 for c ≥ 0.
+    ρ(1) = 152091/135200.
+  - Archived unselected Kbar, by arithmetic on the cited poles: ρ_arch = 152099/138320.
+  - The traced (m₀, m₋₁) do not determine ρ. Per-channel normalisation moves h_eff but not ρ.
+  - The previous result's h_eff(c) is reproduced.
+- Evidence: `s3.channel_resolved_susceptibility`; executed in the sandbox (45 exact checks, 1.1 s). This includes an
+  independent exact 35×35 inversion at c = 0, 1, 3 and 7/2. The local team-CI runner reported pass. Team CI: see the
+  commit's run (recorded in the final message).
+- Dead ends:
+  - None new.
+  - The relative P3/P5 normalisation worry is dissolved, not a dead end: pencil eigenvalues are reparametrisation-free.
+  - Do not look for a dimensionless invariant in traced data again (C3 stands there).
+- Next: the 768-class census of ρ_D(c) (see RESUME HERE).
 
 ### 2026-12-04 15:50 UTC — s3 — P3.1 — CLASSIFICATION — the six observables against nine exact axioms; static RG + normalisation + scale invariance ⇒ constant
 - Task: P3.1 (RESUME HERE target). Run `observable_map_search.py`, write the six observables as functionals, and

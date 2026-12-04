@@ -1,0 +1,7 @@
+id = "s3.channel_resolved_susceptibility"
+lane = "s3"
+problem = "P3.1"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
