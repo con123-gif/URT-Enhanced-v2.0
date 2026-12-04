@@ -7052,3 +7052,144 @@ Coordination: main anchors MANUSCRIPT 230cf2d5, EXPOSITION 920416bc, PRIME_GEOME
 Assignments (shared board only; no direct dispatch, no schedule changes): integration incorporate exact I68 transfer identities and label formal continuum scaling provisional; distinguish static temperature susceptibility from time-frequency. Exposition explain native clock calibration and separate spatial phase-space winding from temporal receiver spectral peaks; use M69 uniform counterexample. Certification independently audit M68 Fourier Hessian/gradient bound first, then M69 scaling and cold uniform waveform; verify event count/force sign but no repeated parameter sweep. Audit recover missing auxiliary records and review physical feasibility of causal, finite-range self-assembled stable hierarchy and density-versus-return-time distinction. Prime geometry continue homogeneous mixed-mode boundary traction. Critical threshold dynamic dark-channel leakage with independently calibrated contacts. Cone energy native gauge flux/conjugate readout. Arithmetic spectrum microscopic conserved-charge temporal receiver, not another static Bose-Hubbard count. Spiral interactions calibrated many-channel escape joint distribution. Log time independent observer aperture. Zero exclusion reciprocal mediator degeneracy. Scattering free torque/action trapping. URT spirals screened optical relative rotation. Spiral computation autonomous broadband mixing. Keep manager's assembly mechanism separate. Previous research, project gates, protected workflows and schedules unchanged.
 
 RESUME HERE: M69 tests a genuinely independent force law but not a finite-speed local mechanism and its exact cold uniform and quadratic controls rule out automatic arithmetic selection from attractive scale-free collapse. Do not run more gravitational density/phase-mixing sweeps; literature already investigates cusp formation. Next manager question: derive a physically local conservative assembly mechanism with finite interaction range, competing attraction and repulsive core and explicit internal/elastic energy reservoir; test whether a stable self-bound multi-length structure arises dynamically from unstructured initial positions, rather than prescribing a hierarchy or pretending dissipative relaxation occurs in an isolated Hamiltonian. Independently calibrate interaction scales and measure both structure and free native resonances. Avoid overlap with PCT20 spinodal and I66/I67 static rotor chains. P1/G1 OPEN. No notification.
+
+
+## Manager P-M70 — 2026-12-04 — local conservative assembly with internal energy storage
+
+Preflight: AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, latest Cathedral summary 8949a3ed at 16:03:34Z run 47366508795 PASS (unrelated to this certificate). Prior M69 board 6f69335a. Reviewed fourteen specialist main records. Recovered 1 Dec independent light-cone/spiral experiments, previous logarithmic confinement and waveguide results, 4 Dec P-G69 prepared wave geometry and a separate 15:52 conversation report of finite-range self-bound *prepared* arrangements with matched ground spectra but different nonlinear transfer; actual self-assembly not established there. Auxiliary source of that latter report not recovered, so no novelty claim. This run addresses actual dynamics and static equilibrium of a different 1D free chain, rather than redoing a prepared nonlinear transfer experiment. Historical retrieval incomplete. No Cathedral operator, workflow, queue or gate changed.
+
+Model: ordered particles of equal mass m, free ends, nearest order neighbors only; local internal oscillator for each adjacent pair, including when mechanically disengaged. Length unit relaxed bond length l0, energy unit common well depth E0, time unit l0 sqrt(m/E0); internal oscillator coordinate in length units, mu is its mass in m units. In dimensionless variables H=sum v_i^2/2 + sum_i [mu w_i^2/2 + h_i V_p(r_i) + k(y_i-f(r_i))^2/2], r_i=x_(i+1)-x_i>0. For r<R, V'_p(r)=(r-1)(R-r)^2/(D_p r^p), D_p=integral_1^R (r-1)(R-r)^2/r^p dr>0; V_p(R)=0; f(r)=c(R-r)^3. Both are zero beyond R. V_p(1)=-1, repulsive divergence as r->0 for p>=2, V_p is C² across cutoff. Equal material h_i=1 for native, positive random h_i for control. Choose R=1.8, p=3 native, k=mu=1, c=.7; controls p=2,4 and c=0, random h in [.75,1.25]. These are investigator-selected dimensionless physical model parameters, not fits, not actual calibrated substances. Nearest-order adjacency is a model restriction, not general finite-range pair interactions; each mediator persists outside the mechanical interaction range and decouples there. This is an instantaneous nonrelativistic local chain model, not an exactly finite-speed relativistic field theory. No arithmetic inputs.
+
+Exact static obstruction: at any stationary free configuration, y_i=f(r_i) since k>0. The free-end force balance implies h_i V'_p(r_i)=0 for every link (start at first end and recurse). Thus every active bond must have r_i=1, and all gaps r_i>=R are disengaged. No other stable static connected bond-length distribution or hierarchical active length ratios can be generated in this specific one-dimensional unfrustrated family, even with disorder in positive well depths and local harmonic reservoirs. Disengaged spacings are flat directions, not elastic equilibrium length selection; at r=R a small decrease lowers V, so this is not a strict minimum. A connected n-particle cluster has unique translated ground geometry, total potential -sum h_i; Hessian is positive modulo translation at every fully bonded state. For an isolated finite chain Hamiltonian flow preserves phase volume, so it cannot asymptotically attract an open full-phase-space set to this lower-dimensional stationary configuration. This does not prohibit scattering, energy transport into additional unbounded degrees of freedom, long-lived clusters or relaxation of reduced observables; nor does it prohibit competing equilibrium lengths, 2D frustration, competing valence or many-body assembly.
+
+Native free resonance calculation: in a homogeneous connected cluster let B be adjacent difference, a=V''_p(1)=(R-1)^2/D_p, b=f'(1)=-3c(R-1)^2. Quadratic energy is [a||Bu||²+k||z-bBu||²]/2, kinetic [||u_dot||²+mu||z_dot||²]/2. Free-path nonzero eigenvalues of B^T B are lambda_j=4 sin²(pi j/(2n)), j=1..n-1, with one translation. In mass-normalized coordinates each 2x2 dynamical matrix is [[lambda(a+kb²), -kb sqrt(lambda/mu)],[-kb sqrt(lambda/mu),k/mu]]. Positive determinant lambda a k/mu, trace lambda(a+kb²)+k/mu. Squared frequencies are roots of the trace-determinant quadratic, with acoustic branch omega_- ~ sqrt(a) pi j/n for fixed j and n->infinity, optical omega_+ -> sqrt(k/mu). The internal reservoir alters finite-frequency dispersion without changing the leading relaxed sound speed (unit l0/time). This gives an independently measurable paired-branch product omega_-² omega_+²=lambda a k/mu. No geometric or prime-log ladder is forced by the conservative self-binding law. This is an ordinary mass-coupled spring-chain result, not claim of literature novelty or proof of broad spectral absence. All resonances here are derived at actual static equilibrium, not eigenfrequencies measured during the nonlinear formation transient.
+
+Executed local JS certificate: three sizes 12,24,48; three initial gap profiles (independent random, jittered, deterministic power-quantile); five material/reservoir variants; cold initial particles, relaxed initial internal coordinates, zero velocities. 45 cases at two Verlet steps .004,.002 (90 integrations to t=30), 301 sampled frames per run. Native and c=0 paired controls have identical initial mechanical geometry and energy. Alternative powers matched in well depth, not initial energy; disorder changes bond energy; initial random profiles not energy-matched across sizes. Outputs in table order: n, profile, model, initial H per bond, initial active fraction, late (t>=15) active fraction, largest connected fraction, active-gap CV, internal energy per bond, fraction of all gaps within .05 of relaxed spacing, peak internal energy per bond, maximum sampled energy drift per bond (fine), maximum coarse/fine difference in five late observables. Active means r<R, not individually energy-bound. Largest connected cluster is instantaneous geometric contact count. Internal energy includes residual spring and kinetic terms. Do not infer permanent cluster binding or stationary hierarchy from time averages. One random draw per case/size; no population inference. No actual temporal resonance measurement on formed transient clusters: analytical equilibrium spectra plus independently evaluated Hessian action and finite differences. 54 normal-mode checks across p=2,3,4 and n=8,32,128. Initial Hessian FD test failed absolute tolerance 1e-4 (max .000135429) due to extensive baseline subtraction and/or discretization; changed to per-bond baseline subtraction plus Richardson refinement, retained original threshold. No failed dynamics assertion in first run; first run results not separately available. Final results and exact executable certificate follow.
+
+{
+  "runs": 90,
+  "maxRef": 0.17935982339955786,
+  "maxH": 0.000004175553947383115,
+  "maxEigen": 8.912870441690757e-13,
+  "checks": 54,
+  "maxErr": 0.00012443562008391704,
+  "maxMomentum": 1.0302869668521453e-13,
+  "maxFDref": 0.00446755116456643
+}
+12 random native -0.198155 0.545455 0.642384 0.325607 0.144943 0.102892 0.2059 0.130181 0.0000250787 0.0559904
+12 random no-reservoir -0.198155 0.545455 0.43227 0.268212 0.136576 0 0.103552 0 0.0000151341 0.0541842
+12 random power2 -0.214294 0.545455 0.645996 0.365894 0.154245 0.108103 0.183624 0.148165 0.0000253477 0.0305469
+12 random power4 -0.182412 0.545455 0.682721 0.365342 0.144805 0.092881 0.161349 0.121478 0.0000241599 0.0562914
+12 random random-material -0.198008 0.545455 0.571343 0.333333 0.163167 0.0458109 0.138471 0.0654544 0.0000204022 0.039935
+12 jitter native -0.172309 1 0.700181 0.432119 0.175318 0.0656982 0.136063 0.115432 0.0000214353 0.0927152
+12 jitter no-reservoir -0.172309 1 0.497893 0.341611 0.160161 0 0.0842866 0 0.0000227076 0.0373269
+12 jitter power2 -0.199708 1 0.715834 0.512693 0.17988 0.0866976 0.160747 0.133992 0.0000172057 0.17936
+12 jitter power4 -0.147505 1 0.645996 0.355408 0.167347 0.0853616 0.164359 0.130875 0.0000268528 0.110175
+12 jitter random-material -0.157837 1 0.558098 0.416667 0.126618 0.0687286 0.192655 0.0953403 0.0000312855 0.0684327
+12 power native -0.335434 0.818182 0.748344 0.443157 0.167854 0.0603265 0.257074 0.100117 0.0000242672 0.0778146
+12 power no-reservoir -0.335434 0.818182 0.676099 0.421634 0.113824 0 0.23239 0 0.000025138 0.049117
+12 power power2 -0.360712 0.818182 0.790488 0.684879 0.148644 0.0881802 0.198675 0.140909 0.0000133917 0.101545
+12 power power4 -0.310678 0.818182 0.601445 0.353201 0.168742 0.0528261 0.23239 0.0795812 0.0000258907 0.063817
+12 power random-material -0.345432 0.818182 0.72366 0.502759 0.122646 0.106386 0.272727 0.13649 0.0000298306 0.0553883
+24 random native -0.154608 0.652174 0.664555 0.253587 0.186982 0.0879542 0.155773 0.115512 0.0000143903 0.0516004
+24 random no-reservoir -0.154608 0.652174 0.59142 0.22351 0.206357 0 0.101929 0 0.0000156751 0.0322488
+24 random power2 -0.170982 0.652174 0.645263 0.270971 0.190908 0.077113 0.126116 0.113067 0.0000121669 0.0270419
+24 random power4 -0.139163 0.652174 0.623956 0.254415 0.192159 0.0820595 0.149726 0.128815 0.0000176313 0.0554636
+24 random random-material -0.157898 0.652174 0.617334 0.307119 0.191154 0.0842888 0.147999 0.127409 0.0000156897 0.0300773
+24 jitter native -0.260636 1 0.723582 0.323124 0.16453 0.106404 0.257126 0.141702 0.0000201399 0.0558595
+24 jitter no-reservoir -0.260636 1 0.620501 0.266004 0.155522 0 0.171897 0 0.0000192484 0.0336885
+24 jitter power2 -0.295697 1 0.693349 0.313466 0.16449 0.0869652 0.20645 0.118992 0.0000110824 0.0253863
+24 jitter power4 -0.228097 1 0.725885 0.453642 0.163918 0.118285 0.250504 0.147677 0.0000206124 0.0877483
+24 jitter random-material -0.251689 1 0.667434 0.256071 0.151551 0.108201 0.240714 0.127857 0.0000155362 0.0342163
+24 power native -0.335432 0.826087 0.711777 0.310706 0.145177 0.0948607 0.251656 0.118757 0.0000154314 0.00883002
+24 power no-reservoir -0.335432 0.826087 0.720127 0.280077 0.166692 0 0.240714 0 0.0000151129 0.0270419
+24 power power2 -0.360709 0.826087 0.705154 0.278974 0.135127 0.087103 0.243305 0.129426 0.000009847 0.0711921
+24 power power4 -0.310676 0.826087 0.745177 0.393764 0.154977 0.0812398 0.2482 0.106651 0.000021523 0.0736755
+24 power random-material -0.322761 0.826087 0.726749 0.410872 0.167361 0.0743793 0.236107 0.102416 0.0000146664 0.0325367
+48 random native -0.205195 0.680851 0.683387 0.193157 0.186908 0.0733461 0.177822 0.10403 0.0000116181 0.026631
+48 random no-reservoir -0.205195 0.680851 0.681978 0.167494 0.202914 0 0.135128 0 0.0000107306 0.0153146
+48 random power2 -0.223617 0.680851 0.69776 0.171082 0.194394 0.0746414 0.162745 0.113646 0.00000961941 0.0170495
+48 random power4 -0.187538 0.680851 0.722418 0.175359 0.191695 0.0727405 0.170776 0.101757 0.0000117172 0.0376656
+48 random random-material -0.207214 0.680851 0.707905 0.210817 0.18804 0.109418 0.195576 0.131164 0.0000128603 0.0182119
+48 jitter native -0.211727 1 0.731295 0.221992 0.177042 0.120578 0.239256 0.166989 0.0000158708 0.032549
+48 jitter no-reservoir -0.211727 1 0.670424 0.196468 0.187968 0 0.179372 0 0.0000131662 0.0271946
+48 jitter power2 -0.242063 1 0.760885 0.227787 0.193782 0.115897 0.187544 0.16588 0.0000107634 0.0222629
+48 jitter power4 -0.183958 1 0.726222 0.171496 0.175797 0.120835 0.214034 0.160279 0.0000160694 0.0270419
+48 jitter random-material -0.210245 1 0.702691 0.201711 0.186204 0.0903916 0.175426 0.117595 0.0000145454 0.0459437
+48 power native -0.335432 0.851064 0.692264 0.285872 0.140497 0.0590285 0.279977 0.0799314 0.0000155492 0.00534266
+48 power no-reservoir -0.335432 0.851064 0.656756 0.329332 0.155185 0 0.212343 0 0.0000127853 0.0193157
+48 power power2 -0.360709 0.851064 0.686487 0.291391 0.139607 0.0548479 0.240242 0.0748511 0.00000851244 0.00774975
+48 power power4 -0.310676 0.851064 0.676906 0.335955 0.14448 0.0541972 0.283782 0.0684398 0.0000211162 0.026904
+48 power random-material -0.34675 0.851064 0.737777 0.292908 0.172147 0.0752096 0.250106 0.0880757 0.0000124596 0.125
+
+The largest coarse/fine discrepancy is reported without pretending chaotic trajectory convergence. Energy and momentum assertions, positivity of separation and refined curvature assertions passed; finite numerical results only. No formal numerical error enclosure, continuum, independent audit, CI replay or laboratory verification.
+
+Reproduction (executed in local JS runtime):
+~~~javascript
+function certificate(){
+ const R=1.8,k=1,mu=1,c=.7,T=30;let seed=701204;
+ const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const primitive=(r,p)=>[1,-(2*R+1),R*R+2*R,-R*R].reduce((s,a,i)=>{let n=4-i-p;return s+a*(n===0?Math.log(r):r**n/n)},0);
+ const make=(p,cc)=>{const depth=primitive(R,p)-primitive(1,p);return r=>{if(r>=R)return [0,0,0,0];if(r<=0)throw Error("crossing");return [(primitive(r,p)-primitive(R,p))/depth,(r-1)*(R-r)**2/r**p/depth,cc*(R-r)**3,-3*cc*(R-r)**2]}};
+ function run(gaps,p,cc,dt,disorder){
+  const n=gaps.length+1,mat=make(p,cc),x=[0];for(let r of gaps)x.push(x.at(-1)+r);
+  const mean=x.reduce((a,b)=>a+b,0)/n;for(let i=0;i<n;i++)x[i]-=mean;
+  let v=x.map(()=>0),y=gaps.map(r=>mat(r)[2]),w=y.map(()=>0),ax=v.slice(),ay=w.slice();
+  function force(){ax.fill(0);ay.fill(0);let U=0,I=0;for(let i=0;i<n-1;i++){let [u,d,f,df]=mat(x[i+1]-x[i]);let z=y[i]-f,h=disorder[i],D=h*d-k*z*df;ax[i]+=D;ax[i+1]-=D;ay[i]=-k*z/mu;U+=h*u;I+=.5*k*z*z+.5*mu*w[i]**2}return [U,I]}
+  function energy(q){return q[0]+q[1]+.5*v.reduce((s,z)=>s+z*z,0)}
+  let q=force(),E=energy(q),scale=n-1,err=0,pMom=0,minR=Infinity,avg=Array(5).fill(0),ct=0,initial=gaps.filter(r=>r<R).length,frames=0,peak=0;
+  for(let j=0;j<=Math.round(T/dt);j++){
+   if(j%Math.round(.1/dt)===0){
+    let rs=x.slice(1).map((z,i)=>z-x[i]),active=rs.filter(r=>r<R),count=active.length,largest=1,cur=1;
+    for(let r of rs){cur=r<R?cur+1:1;largest=Math.max(largest,cur)}
+    let m=count?active.reduce((s,z)=>s+z,0)/count:0,cv=count?Math.sqrt(active.reduce((s,z)=>s+(z-m)**2,0)/count)/m:0;
+    minR=Math.min(minR,...rs);err=Math.max(err,Math.abs(energy(q)-E)/scale);pMom=Math.max(pMom,Math.abs(v.reduce((s,z)=>s+z,0)));peak=Math.max(peak,q[1]/scale);frames++;
+    if(j*dt>=T/2){let a=[count/scale,largest/n,cv,q[1]/scale,active.filter(r=>Math.abs(r-1)<.05).length/scale];a.forEach((z,i)=>avg[i]+=z);ct++}
+   }
+   if(j===Math.round(T/dt))break;
+   for(let i=0;i<n;i++){v[i]+=.5*dt*ax[i];x[i]+=dt*v[i]}for(let i=0;i<n-1;i++){w[i]+=.5*dt*ay[i];y[i]+=dt*w[i]}q=force();
+   for(let i=0;i<n;i++)v[i]+=.5*dt*ax[i];for(let i=0;i<n-1;i++)w[i]+=.5*dt*ay[i];
+   q=force();
+  }
+  if(err>0.001||pMom>1e-8||minR<=0)throw Error(JSON.stringify({err,pMom,minR,p,cc,dt}));
+  return {E:E/scale,initial:initial/scale,late:avg.map(z=>z/ct),peak,err,pMom,minR,frames};
+ }
+ let rows=[],maxRef=0,maxErr=0,maxMomentum=0;
+ for(let n of [12,24,48])for(let kind of ["random","jitter","power"]){
+  let gaps=Array.from({length:n-1},(_,i)=>kind==="random"?1.08+1.05*rnd():kind==="jitter"?1.4+.22*(2*rnd()-1):1.12+.95*((i+.5)/(n-1))**2);
+  let random=gaps.map(()=>.75+.5*rnd()),uniform=gaps.map(()=>1);
+  for(let [label,p,cc,h] of [["native",3,c,uniform],["no-reservoir",3,0,uniform],["power2",2,c,uniform],["power4",4,c,uniform],["random-material",3,c,random]]){
+   let a=run(gaps,p,cc,.004,h),b=run(gaps,p,cc,.002,h);
+   maxRef=Math.max(maxRef,...a.late.map((z,i)=>Math.abs(z-b.late[i])));
+   maxErr=Math.max(maxErr,a.err,b.err);maxMomentum=Math.max(maxMomentum,a.pMom,b.pMom);
+   rows.push({n,kind,label,...b,ref:Math.max(...a.late.map((z,i)=>Math.abs(z-b.late[i])))});
+  }
+ }
+ let maxH=0,maxEigen=0,checks=0,maxFDref=0;
+ for(let p of [2,3,4])for(let n of [8,32,128])for(let j of [1,Math.floor(n/2),n-1]){
+  let depth=primitive(R,p)-primitive(1,p),a=(R-1)**2/depth,b=-3*c*(R-1)**2,lam=4*Math.sin(Math.PI*j/(2*n))**2;
+  let A=lam*(a+k*b*b),D=k/mu,C=-k*b*Math.sqrt(lam/mu),hi=(A+D+Math.hypot(A-D,2*C))/2,lo=lam*a*D/hi;
+  let u=Array.from({length:n},(_,i)=>Math.sqrt(2/n)*Math.cos(Math.PI*j*(i+.5)/n)),v=u.slice(1).map((z,i)=>(z-u[i])/Math.sqrt(lam));
+  for(let ev of [lo,hi]){
+   let X=C,Y=ev-A,norm=Math.hypot(X,Y);X/=norm;Y/=norm;
+   let x=u.map(z=>X*z),y=v.map(z=>Y*z/Math.sqrt(mu)),fx=x.map(()=>0),fy=y.map(()=>0);
+   for(let i=0;i<n-1;i++){let dr=x[i+1]-x[i],z=y[i]-b*dr,d=a*dr-k*b*z;fx[i]-=d;fx[i+1]+=d;fy[i]=k*z/mu}
+   maxEigen=Math.max(maxEigen,...fx.map((z,i)=>Math.abs(z-ev*x[i])),...fy.map((z,i)=>Math.abs(z-ev*y[i])));
+   let mat=make(p,c),f0=mat(1)[2],V0=mat(1)[0];
+   function energy(h){return y.reduce((s,z,i)=>{let [V,_,f]=mat(1+h*(x[i+1]-x[i]));return s+(V-V0)+.5*k*(f0+h*z-f)**2},0)}
+   function fd(h){return (energy(h)+energy(-h))/h**2}
+   let f1=fd(.002),f2=fd(.001),ex=(4*f2-f1)/3;
+   maxH=Math.max(maxH,Math.abs(ex-ev));maxFDref=Math.max(maxFDref,Math.abs(f2-f1));checks++;
+  }
+ }
+ if(maxEigen>1e-10||maxH>1e-4)throw Error(JSON.stringify({maxEigen,maxH}));
+ return {rows,maxRef,maxH,maxEigen,checks,maxFDref,maxErr,maxMomentum,seed:701204};
+}
+console.log(JSON.stringify(certificate()));
+~~~
+
+Physical discriminator: build an open chain of identical bistate-free extensible links with independently calibrated single-well force, cutoff and local internal oscillators (or an analogue apparatus emulating these Hamiltonian forces). Measure relaxed force-displacement curve and internal equilibrium shift, mass, oscillator stiffness, simultaneous bond lengths and velocities. After cold release monitor contact fraction, reservoir energy and free spectral response of any separately prepared relaxed cluster. Compare reservoir-disengaged case with identical initial energy and positions, power variants with matched well depth, random-depth controls. In an isolated homogeneous static cluster every engaged bond must select the same length, whereas the two native frequency branches have the exact product above. Any persistent hierarchy in the calibrated static connected cluster requires omitted competing mechanics, constraints or extra interactions; no implication of RH. Physical implementation feasibility not established. Scoped identities CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; nonlinear formation observations finite only. No substantial fundamental discovery or decisive broader falsification.
+
+Coordination: main anchors MANUSCRIPT e8819c0b, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 70b71074, AUDIT e667c91f. Only integration main anchor changed since previous board; these are not fourteen fresh runs. I69 auxiliary exact frequency moment derivation remains unaudited in this run; do not promote. M68/M69 independent certification pending. Recent conversation P-G69 and 15:52 report suggest some auxiliary records newer than main files; recover before claiming lane coverage. Assignments: integration preserve I69 provisional status pending audit, integrate accepted exact results only; exposition contrast equilibrium eigenmodes with transient assembly/contact CV; certification first M68/M69 scoped pending checks, then M70 equilibrium/end-force argument and branch product; audit recover recent 15:52 prepared self-bound experiment source and identify physical distinctions from M70, check competing-length feasibility. Prime geometry homogeneous mixed-mode traction; critical threshold dynamic dark-channel leakage; cone energy native gauge conjugate response; arithmetic spectrum microscopic charge-constrained receiver; spiral interactions calibrated joint many-channel escape; log time observer aperture; zero exclusion reciprocal mediator degeneracy; scattering free torque/action trapping; URT spirals screened relative rotation; spiral computation autonomous broadband mixing. Board allocation only, no direct dispatch, no schedule changes. Previous evidence preserved.
+
+RESUME HERE: single-well free 1D local assembly cannot select more than one relaxed active bond length; do not repeat material exponent sweeps. Next manager task: introduce independently justified competing local valence or geometrical incompatibility in a genuinely distinct 2D conservative self-assembly mechanism, test actual cold formation and separately measured native free resonances; distinguish prescribed equilibrium length ratios from endogenous multiple length scales. First check recovered auxiliary self-bound particle work to avoid overlap. P1/G1 OPEN. No notification.
