@@ -3997,3 +3997,63 @@ print('alpha=.001 rigorous gap',float(s.Rational(1,1000)*(mu[1]-mu[0])-s.Rationa
 ~~~
 
 Physical test: construct two calibrated scalar spring networks in guide rails with equal masses, matched k0 and g, zero-mode constraint, and independently measure full weak-amplitude harmonic spectrum. Prepare both at common T in the harmonic regime (or harmonic reference with g switchable), measure static edge compliance and quench work or reversible free energy by thermodynamic integration. Compare ratio of work slopes B/A=30/29 (independent of temperature or dimensional scaling). Unmodeled constraints, geometric extra couplings, quantum fluctuations, unmatched nonlinearities or non-Gibbs preparations require separate calibration. This is not a prediction that a graph selects its own topology. P1/G1 OPEN. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped exact witness, independent manager audit requested. No new fundamental discovery. Retire spectral-only selection for this model; next investigate genuinely autonomous local interactions with geometry readout rather than more prescribed graph comparisons. Preserve all prior evidence, old physical gates, protected workflows and schedules.
+
+
+## P-I55 — 2026-12-04 — reciprocal shape coordinate: entropic barrier without an energetic crossing threshold
+
+Preflight: AGENTS 8db0201d, state d5399d3e, log 65e391bc, protocol ca67d897, continuity 61459cfd; separate Cathedral CI 220bf6b9 PASS run 47245506005 (02:01:38 UTC), not a certificate for this lane. BOARD f81f1154 M55, MANUSCRIPT 4eea7e5f, OBLIGATIONS 30251965, AUDIT_PA54 5085e7a9 read. Prior I54 commit a90bff07 exact spring witness; I53 tree count; M28 annealed/frozen flux stress; AS26 Peierls bond order and AS33 mass permutation annealing (ARITHMETIC_SPECTRUM e3034a7c). Recovered discussion summaries I53/54, I33, PCE12 fluctuation-induced defect interactions, C15/16 actuator and P-M47 backreaction; no exact previous two-cospectral-endpoint rotor and microcanonical accessibility comparison located. Related standard fluctuation physics, no novelty priority claim. Historical transcripts, auxiliary peer files and M55 independent audit source not fully recovered. Not a repetition of I54 nonlinear work, M28 quantized flux, or AS26 electronic ground-state ordering.
+
+Model (investigator-chosen mechanism, no arithmetic frequencies): seven equal scalar masses on guides, center-of-mass mode removed; use an orthonormal basis Q of sum-zero vectors (d=6). A mechanical shape angle q in R/2piZ, dimensionless and free of any bare potential, modulates positive spring stiffnesses reciprocally, K(q)=(1-t)Ka+t Kb, t=(1-cos q)/2, on the relative coordinates x. Ka=Q^T LA Q and Kb=Q^T LB Q for the two connected I54 graphs, optionally with a common positive backbone added to both. Edge coefficients are nonnegative convex combinations. This is an ideal cam-controlled spring mechanism; the law of varying stiffness and possible geometry endpoints are selected externally as constitutive design, but q is a finite-inertia dynamical degree of freedom, not externally prescribed after preparation. In units m=k0=1, H=P²/(2J)+p^T p/2+x^T K(q)x/2 with J>0; qdot=P/J, Pdot=-x^T K_q x/2, xdot=p, pdot=-Kx. This is autonomous, positive, and conserves H exactly. Restoring spring stiffnesses have units force/length; q dimensionless; J physical rotational inertia, torque energy per radian. For dimensional scaling set displacement unit ell, time sqrt(m/k0), energy k0 ell², J_dimless=J_phys/(m ell²); conditional formulas written below use physical E or k_B temperature consistently.
+
+Exact microcanonical shell measure: at fixed q the change of variables (K^(1/2)x,p,P/sqrt(J))=z in R^(2d+1) gives H=|z|²/2, Jacobian sqrt(J)/sqrt(det K). Thus for any E>0 and fixed J the shell angle density p_E(q) is proportional to (det K(q))^-1/2 and independent of E; density of states at fixed q is a common factor E^(d-1/2) times that shape weight. The canonical angle marginal gives exactly the same shape density after Gaussian integration. Uniform shell sphere has E[z_i z_j]=2E delta_ij/(2d+1), so the conditional mean mechanical torque is -E tr(K^-1 K_q)/(2d+1), or -k_B temperature tr(K^-1 K_q)/2 canonically. These are equilibrium conditional averages, not a closed autonomous equation for q. At fixed E the conditional phase-space distribution is stationary by Hamiltonian Liouville invariance. No ergodic or mixing assumption is needed for the ensemble result, and none is proved for a single trajectory.
+
+Strict concavity: derivative twice of log det(Ka+tD), D=Kb-Ka, is -tr[(K^-1/2 D K^-1/2)^2]<0 whenever D!=0. Therefore the density at every interior t is less than the geometric interpolation of endpoint densities. In the bare witness endpoints have equal complete harmonic spectra, hence equal determinant, and q=0,pi are strict local minima of the canonical potential of mean force F(q)=k_B temperature log det K(q)/2+constant, separated by an interior maximum along each of the two arcs. This is an ENTROPIC barrier, not an intrinsic mechanical potential energy barrier. Matrix tree identity yields det K=7 tau(t) with exact polynomial tau(t)=3t^6-58t^5+280t^4-358t^3-179t²+312t+64. tau(0)=tau(1)=64, tau(1/2)=9359/64. Thus midpoint-to-endpoint probability density ratio =64/sqrt(9359)=0.6615539248387857; the free-energy rise at the midpoint is (k_B temperature/2) log(9359/4096)=0.413163779718956 k_B temperature. Midpoint is not asserted to be the maximizer. Equal density at endpoints does not imply equal well-integrated mass. Common backbone controls preserve strict concavity, though heterogeneous ones need not preserve endpoint equality.
+
+Decisive scoped accessibility distinction: at EVERY E>0, the invariant subspace x=p=0 supports q(t)=q0+sqrt(2E/J)t, P=sqrt(2JE). Consequently even an arbitrarily small positive energy permits passage across both entropy minima and the barrier; no positive energetic transition threshold exists. Continuous dependence on initial conditions over finite crossing time shows an open relative subset of the energy shell crosses any prescribed finite angular interval; the exact crossing solution is not the sole accessible trajectory. At q=0 or pi, K_q=0 and P=0 yields invariant frozen angle for arbitrary oscillatory x,p, showing that marginal equilibrium probabilities cannot be assumed to describe each individual trajectory. This is a zero-measure invariant set, not an assertion of generic trapping. No rate of mixing, recurrence distribution or arithmetic spectrum follows. Distinguish this from M54 phase slips that genuinely require a positive radial energy cost.
+
+Executed local Python NumPy/SymPy/SciPy: exact integer determinant polynomial; five material controls (bare, uniform, golden graded backbone, power graded backbone, seeded random backbone), 45 determinant derivative checks, 135 conditional shell preparations (3,240,000 evaluated phase points, shared directions across three energies at each angle), 45 full Hamiltonian trajectories at E=.01,1,100 and oscillator energy fractions 0,.0001,.01. All assertions passed. Maximum determinant derivative absolute discrepancy 1.22504229e-10, shell relative energy discrepancy 2.44249065e-15, conditional torque error 2.22303093 standard errors, full trajectory relative energy discrepancy 3.78808096e-12. Every sampled near-crossing trajectory passed pi within its specified finite observation interval. Midpoint relative to geometric endpoint density ratios for controls respectively .6615539248,.7944369000,.7620841844,.7248598161,.7948185093. Integrated angle cos moments at Gauss-Legendre order 128 respectively -.00358823875,-.00188331157,-.00317340863,-.00222073587,.00538657532 (illustrative quadrature, no error enclosure). No sampling of long-time occupation or proof of equilibration. Exact analytic result does not depend on numerical accuracy. No laboratory validation or independent CI replay.
+
+Exact local script (OPENBLAS_NUM_THREADS=1):
+~~~python
+import numpy as np, sympy as s
+from scipy.linalg import null_space
+from scipy.integrate import solve_ivp
+from scipy.special import roots_legendre
+from itertools import combinations
+A=[(0,1),(0,5),(0,6),(1,6),(2,3),(2,4),(2,6),(3,4),(4,6),(5,6)]
+B=[(0,3),(0,4),(1,2),(1,3),(1,4),(1,5),(1,6),(2,5),(2,6),(5,6)]
+def lap(edges,weights=None):
+ L=np.zeros((7,7));weights=np.ones(len(edges)) if weights is None else weights
+ for (i,j),w in zip(edges,weights):
+  L[i,i]+=w;L[j,j]+=w;L[i,j]-=w;L[j,i]-=w
+ return L
+LA,LB=map(lap,[A,B]); t=s.symbols('t'); pol=s.factor(((1-t)*s.Matrix(LA.astype(int))+t*s.Matrix(LB.astype(int)))[:6,:6].det());print('tree polynomial',pol,'mid',pol.subs(t,s.Rational(1,2)));assert pol.subs(t,0)==pol.subs(t,1)==64
+Q=null_space(np.ones((1,7))); rng=np.random.default_rng(551204); phi=(1+np.sqrt(5))/2; edges=list(combinations(range(7),2)); d=6; dim=2*d+1; inertia=3.
+controls={'bare':np.zeros(21),'uniform':np.full(21,.1),'golden':.1*phi**(-np.arange(21)/10),'power':.1/(1+np.arange(21)/10)**2,'random':rng.uniform(.02,.18,21)}
+maxerr=np.zeros(4);nmc=0;nflow=0
+for name,w in controls.items():
+ C=lap(edges,w); Ka=Q.T@(LA+C)@Q;Kb=Q.T@(LB+C)@Q;D=Kb-Ka
+ def K(q):return Ka+(1-np.cos(q))/2*D
+ def Kq(q):return np.sin(q)/2*D
+ loga=np.linalg.slogdet(Ka)[1];logb=np.linalg.slogdet(Kb)[1]; logmid=np.linalg.slogdet(K(np.pi/2))[1]; gap=logmid-(loga+logb)/2;assert gap>0
+ u,v=roots_legendre(128); qs=np.pi*(u+1); density=np.array([np.exp(-np.linalg.slogdet(K(q))[1]/2) for q in qs]); moment=(v*density)@np.cos(qs)/(v@density)
+ print(name,'entropy barrier kBT units',gap/2,'mid/geometric-end density',np.exp(-gap/2),'cos mean',moment,'endpoint log density ratio',-(logb-loga)/2,flush=True)
+ for q in np.linspace(.15,2*np.pi-.15,9):
+  k=K(q); dk=Kq(q); ev,U=np.linalg.eigh(k); F=U/np.sqrt(ev); mat=F.T@dk@F; tr=np.trace(np.linalg.solve(k,dk)); h=1e-5;fd=(np.linalg.slogdet(K(q+h))[1]-np.linalg.slogdet(K(q-h))[1])/(2*h);maxerr[0]=max(maxerr[0],abs(fd-tr));assert abs(fd-tr)<1e-8
+  z=rng.normal(size=(24000,dim));z/=np.linalg.norm(z,axis=1)[:,None]
+  for E in [.01,1.,100.]:
+   x=np.sqrt(2*E)*z[:,:d]@F.T; p=np.sqrt(2*E)*z[:,d:2*d]; P=np.sqrt(2*E*inertia)*z[:,-1]
+   H=.5*(np.einsum('bi,ij,bj->b',x,k,x)+np.sum(p*p,axis=1)+P*P/inertia);err=max(abs(H/E-1));maxerr[1]=max(maxerr[1],err);assert err<1e-12
+   tau=-.5*np.einsum('bi,ij,bj->b',x,dk,x);pred=-E/dim*tr;se=tau.std(ddof=1)/np.sqrt(len(tau));zscore=abs(tau.mean()-pred)/se if se>0 else 0;maxerr[2]=max(maxerr[2],zscore);assert zscore<5;nmc+=len(tau)
+ def rhs(_,y):
+  q,P=y[:2]; x=y[2:2+d];p=y[2+d:];return np.r_[P/inertia,-.5*x@Kq(q)@x,p,-K(q)@x]
+ def energy(y):
+  q,P=y[:2];x=y[2:2+d];p=y[2+d:];return .5*(P*P/inertia+p@p+x@K(q)@x)
+ for E in [.01,1.,100.]:
+  for frac in [0.,.0001,.01]:
+   q0=0.; x=rng.normal(size=d);p=rng.normal(size=d);sc=np.sqrt(2*E*frac/(x@K(q0)@x+p@p));x*=sc;p*=sc;P=np.sqrt(2*inertia*E*(1-frac));y0=np.r_[q0,P,x,p]; tf=2*np.pi*np.sqrt(inertia/(2*E))*1.2
+   sol=solve_ivp(rhs,(0,tf),y0,method='DOP853',rtol=2e-10,atol=2e-12,max_step=.12,t_eval=np.linspace(0,tf,201));assert sol.success;err=max(abs(energy(y)/E-1) for y in sol.y.T);maxerr[3]=max(maxerr[3],err);assert err<1e-7;assert sol.y[0,-1]>np.pi;nflow+=1
+print('sample count',nmc,'trajectory count',nflow,'max errors',maxerr)
+~~~
+
+Physical discriminator: instrument the free shape rotor and the calibrated spring array; measure stiffness at each angle with static compliance and weak resonances, then prepare a microcanonical ensemble at each of several independently measured energies. Histogram q and measure torque conditioned on q. Compare stationary ensemble predictions with near-unexcited spring preparations at the same energy: freely traversing q despite the entropy depression, with measured time of flight scaling E^-1/2 for the exactly unexcited preparation. Bare cam stiffness law and rotor inertia must be separately calibrated; friction, rotor-dependent kinetic metric, extra bare potential or unaccounted bath change the prediction. This is conventional statistical mechanics and an exact counterexample to interpreting the fluctuation-induced logarithmic free energy as an absolute dynamical threshold. Does not falsify RH-as-physics in general. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model identities; request independent I55 audit. No substantive fundamental discovery; do not notify. RESUME HERE: avoid further prescribed shape interpolation sweeps. Investigate independently generated local mechanical action transfer or measured trajectory return statistics only if distinct from PCE/AS active lanes. P1/G1 OPEN. Preserve prior records, gates, workflows and schedule.
