@@ -14,7 +14,7 @@
   build on uncertainty (d), 𝒢₁ vs 𝒢, as if it were settled.
 
 ## RESUME HERE
-- Current target (per the LEAD DIRECTIVE of 16:20): P1.3c, one argument for **every** tie of the range-≤1 (1,1) class at
+- Current target: P1.3c (per the LEAD DIRECTIVE of 16:20), one argument for **every** tie of the range-≤1 (1,1) class at
   flat links, with no further tie-by-tie sessions. Then the RP + single-pole idea (C12, uncertainty (g)). χ = 1 (P1.3a)
   and the T-tie (P1.3b) are certified at flat links.
 - Last completed step: P1.3b, in `claude_team/results/2026-12-04_s1_v61_t_tie_holonomy_pole/` (check
@@ -91,7 +91,10 @@
 - Evidence: check `s1.v61_t_tie_holonomy_pole`. Executed in the sandbox (exit 0, 109 checks, 27 s) and via `team_ci.py run
   --only` (pass, 23.9 s). The flint determinant was checked exactly at 4 points (one wall with det 0, one wall opened). The
   ring was extracted exactly at 3 points × 2 σ. The Hankel identities are symbolic over ℂ. Team CI run 47374685128 on
-  4bb472b: ✅ PASS (this check 20.4 s; all s1 checks pass).
+  4bb472b: ✅ PASS (this check 20.4 s; all s1 checks pass). My notebook follow-up 754919c reworded the "- Current
+  target:" line and broke `infra.team_structure` (team CI run 47375101470 on 80a4887: ❌, that check only). It was fixed
+  in the next commit by restoring the exact prefix; the check passes locally (0 violations). Lesson: keep the RESUME HERE
+  field prefixes verbatim.
 - Dead ends: none new. The other temporal T-tie direction TA + TB (Γ = i(1 + γ₀)/16) is excluded by C13 on any open
   source set. Prior work: nothing archived on a T-tied v61 join; the v46 Fock chemical potential is unrelated. No
   shared-Queue item taken.
