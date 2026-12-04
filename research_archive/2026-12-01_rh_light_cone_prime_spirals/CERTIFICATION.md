@@ -13373,3 +13373,80 @@ console.log(JSON.stringify(certify(),null,2));
 ~~~
 
 Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped M59 derivation and nonlinear angular onset; no substantial fundamental discovery. Manager handoff: M58 already certified by C65; accept M59 with exact preparation and symmetry restrictions. Higher angular moments can arise without any quadratic anisotropy but are constitutive-dependent; do not equate moment index with a natural frequency or infer primes. Recommend manager's next distinct investigation of autonomous temporal lines rather than repeating anisotropy sweeps. P1/G1 OPEN, no notification warranted.
+
+
+## C67 — 2026-12-04 — independent M60 audit and physical transition-weight discriminator
+
+Preflight: root AGENTS 8db0201d, state cb6b54a1, log 8b070977, protocol ca67d897, continuity 61459cf; dedicated BOARD blob d2a59d12, latest M60, C66 previous certification blob 3df99a36; directory listing checked. Root CI summary 2026-12-04 06:53:37 UTC PASS at 4bfd4e3 (unrelated; does not certify C67). Existing inverse-square anomaly is known, M60 cites Camblong et al. Prior M59 angular moments do not specify time spectra; M60 already calculated energy gaps, so this run tests actual receiver matrix elements instead. Full historical archive and auxiliary lanes not exhaustively searched. No change to gates, schedules or other lanes.
+
+Hypothesis: autonomous inverse-square radial quantum dynamics can generate temporal scale hierarchy, but a local receiver may be blind to it. Audit M60 independently. In dimensionless R=r/a, H=-d_R^2+(l(l+1)-G(log R))/R^2; R in [1,exp L]. With u=sqrt(R)y(log R), u'=R^(-1/2)(y'+y/2); integration yields exactly q=integral(|y'|²+(1/4+l(l+1)-G)|y|²)dx, cross term zero by Dirichlet conditions. Physical norm integral e^(2x)|y|²dx. Inertia preserved by invertible map on finite aperture; constant potential gives strict count #{n>=1:(n*pi/L)^2<g-1/4-l(l+1)}; equality is a zero mode not a negative state. At g=1/4 and l=0 no negative level. Center modulated G=.25+A cos(2pi(x-L/2)/L), trial sin(pi*x/L) has unweighted numerator/norm (pi/L)^2-A/2; negative for M60 parameters A=.5,L=12, approximately -.18146. Accept these exact claims. Half line with core fixed: for g>.25, nu=sqrt(g-.25), decaying solution u=N sqrt(R) K_(i nu)(kappa R), E=-kappa². Boundary K_(i nu)(kappa)=0; small-argument expansion is a nonzero sinusoid in log kappa plus O(kappa²), yielding kappa_(j+1)/kappa_j -> lambda=exp(-pi/nu), simple roots asymptotically, gaps ratio -> lambda². For g<=.25 no negative levels by Hardy form. Negative energies do not mean dynamic instability under self-adjoint time evolution. This audit is analytical; no novelty claimed.
+
+Extension: normalize half-line states N_kappa=kappa/[integral_kappa^infty z K_(i nu)(z)^2 dz]^(1/2). This integral tends to a finite positive I as kappa->0. For adjacent states kappa and kappa' with ratio tending to lambda, a multiplication operator R^s has matrix element M_s ~ kappa^(-s) times lambda/I * integral_0^infty z^(1+s) K_(i nu)(z) K_(i nu)(lambda z) dz, when s>-2; more precisely kappa^s M_s tends to this constant (possibly zero). Orthogonality makes the s=0 constant zero. For log R, exact orthogonality removes the -log kappa term after change of variables, leaving limit lambda/I * integral z log z K(z)K(lambda z)dz. Thus log-radius transition can have nonvanishing dimensionless matrix element for arbitrarily shallow adjacent levels. For R, the dimensionless energy-weighted line strength (E_(j+1)-E_j)|M_1|² tends to a constant if nonzero; physical units hbar²/(2m) after restoring the squared length factor. Ordinary vector dipole between two s-wave states is exactly zero by angular parity; R here is scalar radial modulation, not the electric dipole. Constant observable gives no beat at all.
+
+For a fixed nonnegative localized scalar receiver f(log R) with integral R f(log R)dR finite, boundedness of K_(i nu) on positive axis and dominated convergence apply. On fixed R, boundary root and small-argument expansion yield K(kappa_j R) -> alternating signs times A sin(nu log R), with A=|Gamma(i nu)|. Hence |M_local|/(kappa_j kappa_(j+1)) -> A²/I * integral_1^infty R f(log R) sin²(nu log R)dR, strictly positive for the Gaussian used below. Adjacent coherent equal-amplitude two-state preparation yields exact expectation diagonal mean + Re(M exp(-i Delta E t)); line amplitude |M|, not automatically population or spontaneous radiation. Therefore local signal amplitude falls in proportion to transition frequency, and its squared amplitude falls as frequency², whereas extended log-radius receiver can retain a finite signal. This is an exact asymptotic prediction for the specified half-line Hamiltonian, not a universal physical law. Probe placement and selection rule can hide a real hierarchy without changing dynamics. A finite aperture cuts off the hierarchy; growing radius of shallow states makes extended readout expensive.
+
+Execution: independent Python radial ODE K''(t)=(exp(2t)-nu²)K(t), t=log(kappa R), integrated backward from decaying Bessel boundary at exp(t)=28, checked roots and physical normalization, 3 couplings x 2 quadrature resolutions, 8 states per coupling each resolution. 8 finite-box eigensystems for matched inverse-square, steeper and shallower generic power, random radial perturbation, each at two grid resolutions; these controls specifically compare readout, not just eigenvalues. All programmed assertions executed in local container and passed. Maximum orthogonality residual 4.78191e-10; max relative quadrature refinement difference among all readout coefficients 6.82818e-8; final adjacent frequency ratio relative error <=1.38633e-6. No zeta/primes/golden coefficients used. Last adjacent-pair measurements (nu, predicted gap ratio, |M_log|, gap*|M_R|², |M_local|/(kappa_j*kappa_next)):
+1, .001867442732, .04657389843, .005628664846, 1.03087320858
+2, .043213918264, .14155506654, .09899332366, .59111613840
+3, .123144711070, .18187096460, .24584965214, .24771780663.
+Last adjacent gaps respectively 1.72972796e-19,1.22615407e-9,3.04000736e-6 in energy units hbar²/(2ma²). All three asymptotic coefficients depend on material coupling. Fine finite-aperture controls: constant g=4.25, seven levels, adjacent gap ratios [.0423573,.0431778,.0432129,.0432144,.0432166], log matrix elements [.132011,.140873,.141515,.141554,.141556,.141898]; steeper exponent .25, 3 levels, ratio .00672705, log elements [.0731561,.0278535]; shallower exponent -.10, 10 levels, ratios .0651131 to .1666023, log elements .149386 to .209132; random Fourier coefficients [-.172099156,.519752132,.147761658,-.160387054], 7 levels, ratios [.0283867,.0519468,.0507696,.0516822,.0302221], log elements [.111175,.151291,.151260,.151833,.124713,.140012]. No robust arithmetic signature.
+
+Reproduction (Python numpy/scipy/mpmath, save as c67.py, run OPENBLAS_NUM_THREADS=1 python c67.py; exact executed code):
+~~~python
+import numpy as np
+import mpmath as mp
+from scipy.integrate import solve_ivp, simpson
+from scipy.optimize import brentq
+from scipy.linalg import eigh_tridiagonal
+
+# Half-line decaying Bessel solutions from independent radial ODE.
+def half(nu, dx):
+    t0=np.log(28.); tmin=-38.
+    z=mp.mpf(28); order=1j*nu
+    a=float(mp.re(mp.besselk(order,z)))
+    b=float(mp.re(-z*(mp.besselk(order-1,z)+mp.besselk(order+1,z))/2))
+    sol=solve_ivp(lambda t,y:[y[1],(np.exp(2*t)-nu*nu)*y[0]],(t0,tmin),[1,b/a],rtol=2e-11,atol=1e-12,dense_output=True,max_step=.035)
+    assert sol.success
+    def K(t):
+        t=np.asarray(t);return np.where(t<=t0,sol.sol(np.minimum(t,t0))[0]*a,0.)
+    scan=np.linspace(tmin,t0,4000);v=K(scan);roots=[]
+    for i in np.flatnonzero(v[:-1]*v[1:]<0):roots.append(brentq(lambda q:float(K(q)),scan[i],scan[i+1],xtol=1e-13))
+    roots=np.array(roots[::-1][:8]); assert len(roots)>=5
+    x=np.linspace(0,t0-roots[-1],int(np.ceil((t0-roots[-1])/dx))+1)
+    W=np.array([np.exp(x)*K(x+r) for r in roots]); W/=np.sqrt(simpson(W*W,x=x,axis=1))[:,None]
+    gram=simpson(W[:,None,:]*W[None,:,:],x=x,axis=2)
+    local=np.exp(-((x-.5)/.3)**2) # finite core-local scalar probe
+    ops=[x,np.exp(x),local]
+    m=np.array([simpson(W[:-1]*W[1:]*op,x=x,axis=1) for op in ops]); gap=np.diff(-np.exp(2*roots));
+    return dict(nu=nu,roots=roots.tolist(),gap=gap.tolist(),log_m=np.abs(m[0]).tolist(),radial_strength=(gap*m[1]**2).tolist(),local_scaled=(np.abs(m[2])/np.exp(roots[:-1]+roots[1:])).tolist(),orth=float(np.max(abs(gram-np.eye(len(roots))))),ratio=float(np.exp(-2*np.pi/nu)))
+
+def finite(name,h,coeff):
+    L=12.;x=np.arange(1,round(L/h))*h; r=np.exp(x);g=4.25
+    if name=='steeper':G=g*np.exp(-.25*x)
+    elif name=='shallower':G=g*np.exp(.10*x)
+    elif name=='random':G=g+sum(c*np.cos(2*np.pi*(j+1)*x/L) for j,c in enumerate(coeff))
+    else:G=g+0*x
+    d=2/h**2+.25-G; off=np.full(len(x)-1,-1/h**2)
+    k=len(eigh_tridiagonal(d,off,select='v',select_range=(-1e6,0),eigvals_only=True))
+    E,V=eigh_tridiagonal(d/r**2,off/(r[:-1]*r[1:]),select='i',select_range=(0,k-1),tol=1e-14,lapack_driver='stebz'); assert np.all(E<0)
+    w=np.abs(np.sum(V[:,:-1]*V[:,1:]*x[:,None],axis=0));return dict(n=k,gap_ratio=(np.diff(E)[1:]/np.diff(E)[:-1]).tolist(),log_m=w.tolist())
+if __name__=='__main__':
+ import json
+ out=[]
+ for nu in [1.,2.,3.]:
+    a,b=half(nu,.02),half(nu,.01);assert b['orth']<1e-7
+    for key in ['log_m','radial_strength','local_scaled']:
+        aa,bb=np.array(a[key]),np.array(b[key]);assert np.max(abs(aa-bb)/np.maximum(abs(bb),1e-15))<.005,(nu,key,aa,bb)
+    for key in ['log_m','radial_strength','local_scaled']:
+        v=np.array(b[key]);assert abs(v[-1]/v[-2]-1)<.015,(nu,key,v)
+    assert abs(b['gap'][-1]/b['gap'][-2]/b['ratio']-1)<.001
+    out.append(b)
+ rng=np.random.default_rng(671204);coeff=rng.normal(size=4);coeff/=sum(abs(coeff));ctrl={}
+ for name in ['inverse','steeper','shallower','random']:
+    a,b=finite(name,.01,coeff),finite(name,.005,coeff);assert a['n']==b['n'];assert np.max(abs(np.array(a['log_m'])-b['log_m']))<.01;ctrl[name]=b
+ print(json.dumps(dict(half=out,controls=ctrl,coeff=coeff.tolist()),indent=2))
+~~~
+
+Limitations and independent controls: radial potential, parameters, core, probe geometry and coherent initial preparations are investigator-selected, not emergent. Half-line numerical ODE uses accurate special-function starting values, truncated at kappa R=28; quadrature spacing varied but ODE tolerance and tail cutoff not independently varied, no rigorous error enclosure. Orthogonality tests eigenstate consistency, not a time integrator conservation measurement. No time-domain simulation claimed: stationary spectral computations and exact unitary two-state evolution prediction. No laboratory, independent CI replay or prior-art novelty audit for extension. Scalar R and log R are mathematical readout operators; finite experimental apparatus needs calibrated spatially extended modulation. All numerical states extremely shallow for nu=1; enormous apparatus and time resolution would be needed. Controls chosen to test robustness, not fitted to arithmetic. No changes to Cathedral or earlier records.
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped M60 certification and receiver asymptotics. Manager handoff: accept M60 exact form/count/ratio and center trial. Even independently generated temporal scale ladder may be invisible at fixed core; use independent receiver normalization before claiming no physical modes. Neither constant line ratio nor matrix elements select arithmetic; no new fundamental discovery or decisive broad falsification. Support manager's next distinct dynamical source-field test of scale exponent rather than further inverse-square sweeps. P1/G1 OPEN; no user notification warranted.
