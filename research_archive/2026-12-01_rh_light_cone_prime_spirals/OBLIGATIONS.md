@@ -4948,3 +4948,533 @@ Physical discriminator: calibrate J1/J2=4 and J2 independently, prepare an open 
 Manager handoff: audit exact transfer normalization, symmetry, response identity, and test-function expansion; decide whether actual compact low-temperature spectral/resolvent convergence is worth proving. Integrate only audited claims. RESUME HERE: avoid more static exponent sweeps; if proceeding, test actual finite-temperature dynamical structure factor against independently measured static susceptibility, distinguishing propagating response from thermal correlation length. P1/G1 OPEN.
 
 Reproduce with I68_certificate.py (executed algorithm; dead overwritten expression removed).
+
+
+## P-I69 — 2026-12-04 — exact thermal real-time frequency moment versus spatial susceptibility
+
+Preflight: AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd; BOARD M69 6f69335ae673f020521cb2600495b01f8293698e, I68 OBLIGATIONS ec392df8d0eeb7fa32a67d36a72296858736b9d4. Latest unrelated Cathedral CI c0f8bdc0, PASS 15:44:34Z run 47364150841; not evidence for this result. Recovered 1 Dec prime light-cone and scattering discussions, 30 Nov delay dispersion, earlier golden-phase negative tests and related reports P-M7, P-M22 and PA10/32; exact full historical transcripts and all auxiliary files remain unchecked. No repeated static exponent sweep as primary task. External continuity: Dmitriev and Krivnov, PRB 82, 054407 (2010), https://doi.org/10.1103/PhysRevB.82.054407, already treats static thermodynamics of the zigzag chain near the Lifshitz point, including spatial correlation and magnetic susceptibility (different observable). Do not claim novelty of Lifshitz physics, transfer-matrix methods or standard spectral moment sum rules.
+
+Native model I68: open chain of compact angular rotors, with dimensionless bond u_j=theta_(j+1)-theta_j and V(u,v)=3-2cos u-2cos v+cos(u+v); H=sum p_i²/2+sum V in units J2, sqrt(I/J2), and sqrt(I J2). Canonical temperature t=k_B T_phys/J2, full unconstrained rotor momenta Gaussian with variance t. No prime, zeta or golden inputs in native model. Define receiver F_w=sum_j w_j sin(u_j), complex weights allowed; extend w=0 outside finite chain. Hamiltonian flow in canonical equilibrium is stationary. The spectral measure mu_w of F_w is nonnegative by autocorrelation positivity; for complex weights use <F_w(s) conjugate F_w(0)> and its spectral measure. Mean zero by angle reversal. Its mass M0=<|F_w|²>, second frequency moment M2=<|dF_w/ds|²> by the unitary classical Koopman group and smooth observable. Exact equipartition gives
+M2=t sum_i <|w_i cos u_i-w_(i-1) cos u_(i-1)|²>.
+This does not require harmonic phonons or any relaxation hypothesis. For a homogeneous infinite Gibbs chain, use fixed k and a long Fourier window then divide by its length; at fixed t positive kernel gap ensures summable spatial covariances. Write A=<cos² u>, B=<cos u cos v>, D=< (cos u-cos v)²>. The exact thermodynamic limit of the per-bond second frequency moment is
+M2(k)=t[D+2(1-cos k)B], M0(k)=C0+2 sum_(l>=1) C_l cos(kl), C_l=<f g,R^l f g>.
+The RMS native angular frequency is sqrt(M2/M0)*sqrt(J2/I) in physical units. Markov inequality gives mu_w(|omega|>=Omega)/M0<=M2/(Omega² M0), and <|F_w(s)-F_w(0)|²><=s² M2 in dimensionless time. These bounds hold in finite volume and carry to the thermodynamic normalized limits where the spectral measure exists; do not infer moment convergence for arbitrary weak limits (second moment can escape to infinity). Thus static chi and a local equal-time cosine statistic determine a strict upper bound on real-frequency spectral mass, not a peak location or a wave speed. A static transfer eigenvalue gap has different units and is not a frequency. For finite open chain with uniform w there are two endpoint terms; they cannot be discarded before the thermodynamic limit. For real bond receiver f=u, c=f'=1, M2(0)=0 per bond in the infinite limit (telescoping derivative), while M2(k)=2t(1-cos k) for all k; not a generic arithmetic stability threshold.
+
+Formal critical scaling only: I68 predicts u~t^(1/3), adjacent increment ~sqrt(t), S(0)~t^(1/3). Expansion cos u-cos v~u(v-u) then predicts D~t^(5/3)<x²>, M2(0)~t^(8/3), hence omega_rms(0)~t^(7/6). At k=t^(1/3)q nonzero fixed q, assuming scaled spatial correlations converge and give S(k)~t^(1/3) times a finite nonzero transform, M2(k)~q²t^(5/3), omega_rms(k)~t^(2/3). Neither joint adjacent-increment moment convergence nor full dynamic scaling has been proved; a bound on spectral mass is not the existence of a propagating branch. In particular the slower uniform mode is an approximately telescoping chirality readout, not a new slow universal physical clock. For golden-detuned compact material delta=phi added as delta(2-cos u-cos v)/2, the zero-wave response is also nearly telescoping, with formal omega_rms(0)~t (quadratic bond fluctuations). Real sextic comparison V=(u-v)²/2+(u^6+v^6)/4, f=u, has exact zero-wave M2=0 in infinite volume. Neither control claims to be native geometry.
+
+Executed JS certificate I69_certificate.js in local runtime: 24 main equilibrium transfer quadratures (three models, four temperatures, two midpoint grids 241/361), even Perron and odd covariance subspace symmetry enforced, eigenfunction residual and independent grid comparisons; 4 preparations (two native temperatures plus golden and real sextic), 48 independent finite open-chain initial samples each, 128 rotors, two velocity-Verlet steps .05/.025, 384 trajectories, times .05,1,4,16,32 in calibrated inertial units. Finite Gibbs bond sampling uses exact conditional messages for the discretized truncated potential (181 grid points), no burn-in; continuous Gaussian momenta sampled independently. Each trajectory evolves the continuous Hamiltonian, not the discrete grid. Tapered Fourier receivers w_j=sin²(pi(j+1)/(B+1)) exp(ikj) with B=127 and k=0,t^(1/3),.5. Conditional initial momentum variance evaluated exactly given bonds and compared with actual initial derivative and increments; shuffled static control randomly permutes each initial bond sample, preserving its empirical marginal, not stationary or an independent dynamical control (also preserves total f). Normalized increment is measured sum |F(s)-F(0)|² divided by measured sum |F(0)|²; no direct peak estimates or Fourier resolution claimed. Short-time moment checked with forward increments. All final programmed assertions passed. First attempt failed the correlation-iteration convergence guard, so no first-attempt numerical receipt retained; second attempt projects exact parity subspaces and uses finer grids to reduce discretization errors. No proof of the initial failure's cause. Finite sampling, discretized/truncated initial Gibbs distribution, no independent cutoff sweep, no thermodynamic convergence of dynamics, no lab or CI replay. No actual propagation velocity or damping rate inferred. Concrete lab discriminator: calibrate inertia and J2, sample local cosine difference and equal-time chiral structure factor, then measure full real-time spectral second moment at zero and nonzero wave number. Measured violation after accounting for endpoints, temperature and receiver weights falsifies this rotor equilibrium model; agreement does not establish RH. No fundamental discovery or broad falsification, no notification.
+
+Executed receipt:
+```json
+{
+  "rows": [
+    {
+      "kind": "critical",
+      "t": 0.01,
+      "S": [
+        0.13017155213028608,
+        0.08118240519240724,
+        0.031076828154084638
+      ],
+      "m2": [
+        0.0000013467676600325368,
+        0.00045541239065202617,
+        0.0024057413227795833
+      ],
+      "omega": [
+        0.0032165351220119053,
+        0.07489821442822804,
+        0.2782313870869485
+      ],
+      "var0": 0.017885253891310616,
+      "refinement": 1.6653345369377348e-14
+    },
+    {
+      "kind": "critical",
+      "t": 0.001,
+      "S": [
+        0.05658315405538779,
+        0.036037310619719876,
+        0.003798306641826489
+      ],
+      "m2": [
+        3.2253687776372843e-9,
+        0.000009957467924513084,
+        0.0002439209968344832
+      ],
+      "omega": [
+        0.0002387515021278123,
+        0.016622573865245564,
+        0.25341340341087404
+      ],
+      "var0": 0.003744196604353695,
+      "refinement": 7.593925488436071e-14
+    },
+    {
+      "kind": "critical",
+      "t": 0.0001,
+      "S": [
+        0.02533739755737886,
+        0.01633603275836987,
+        0.00040142743062182107
+      ],
+      "m2": [
+        7.36944208606186e-12,
+        2.1524131641065033e-7,
+        0.000024464076300218054
+      ],
+      "omega": [
+        0.000017054394398442168,
+        0.003629857048613546,
+        0.24686577733106194
+      ],
+      "var0": 0.0007930973438423151,
+      "refinement": 6.324274437474742e-12
+    },
+    {
+      "kind": "critical",
+      "t": 0.00001,
+      "S": [
+        0.01155108124187381,
+        0.0074942511307619425,
+        0.00004068589914969281
+      ],
+      "m2": [
+        1.6355173194239893e-14,
+        4.640639463878692e-9,
+        0.000002447934061645191
+      ],
+      "omega": [
+        0.0000011899158638861272,
+        0.0007869095091127192,
+        0.24528890164530387
+      ],
+      "var0": 0.0001693855494635703,
+      "refinement": 1.3737666559876516e-10
+    },
+    {
+      "kind": "golden",
+      "t": 0.01,
+      "S": [
+        0.0061301423002208776,
+        0.005961341578871715,
+        0.005330836952838992
+      ],
+      "m2": [
+        9.959553555209252e-8,
+        0.00046093753705243087,
+        0.002440355323494994
+      ],
+      "omega": [
+        0.0040307388160356235,
+        0.2780667333015987,
+        0.6765950763008522
+      ],
+      "var0": 0.0033005273298892467,
+      "refinement": 2.4424906541753444e-14
+    },
+    {
+      "kind": "golden",
+      "t": 0.001,
+      "S": [
+        0.0006175260009588099,
+        0.0006137395350384491,
+        0.0005364301951487594
+      ],
+      "m2": [
+        9.996557424387286e-11,
+        0.000009988456550404537,
+        0.00024475379821384925
+      ],
+      "omega": [
+        0.0004023440733285734,
+        0.12757252234022284,
+        0.6754731835728378
+      ],
+      "var0": 0.00033151213869741164,
+      "refinement": 1.262323578998803e-13
+    },
+    {
+      "kind": "golden",
+      "t": 0.0001,
+      "S": [
+        0.00006179831286465032,
+        0.00006171615927864094,
+        0.00005367687733468559
+      ],
+      "m2": [
+        1.000032586706518e-13,
+        2.1539774766350281e-7,
+        0.000024482675691399808
+      ],
+      "omega": [
+        0.0000402271038471068,
+        0.05907736728796534,
+        0.6753607522071197
+      ],
+      "var0": 0.00003316595652461238,
+      "refinement": 3.044231533522179e-13
+    },
+    {
+      "kind": "golden",
+      "t": 0.00001,
+      "S": [
+        0.000006180289021172831,
+        0.000006178516699936992,
+        0.000005368026711990687
+      ],
+      "m2": [
+        1.0000703406142096e-16,
+        4.641394005786475e-9,
+        0.0000024483406417360584
+      ],
+      "omega": [
+        0.000004022637344178416,
+        0.02740830043098408,
+        0.675349506368602
+      ],
+      "var0": 0.0000033167432303956333,
+      "refinement": 1.27675647831893e-12
+    },
+    {
+      "kind": "sextic",
+      "t": 0.01,
+      "S": [
+        0.38814627137572294,
+        0.13732639693541634,
+        0.03652592513303124
+      ],
+      "m2": [
+        0,
+        0.0004623662965961713,
+        0.002448348762192525
+      ],
+      "omega": [
+        0,
+        0.05802512329527036,
+        0.25890237167592
+      ],
+      "var0": 0.03084660548733573,
+      "refinement": 5.10702591327572e-15
+    },
+    {
+      "kind": "sextic",
+      "t": 0.001,
+      "S": [
+        0.38459716392518156,
+        0.07840502137666291,
+        0.0040279076693793495
+      ],
+      "m2": [
+        0,
+        0.000009991669443948551,
+        0.00024483487621925376
+      ],
+      "omega": [
+        0,
+        0.011288782097035575,
+        0.24654539078522303
+      ],
+      "var0": 0.009739218096332694,
+      "refinement": 8.43769498715119e-15
+    },
+    {
+      "kind": "sextic",
+      "t": 0.0001,
+      "S": [
+        0.38422353568027195,
+        0.0409223984431054,
+        0.00040783397473554317
+      ],
+      "m2": [
+        0,
+        2.154047918739185e-7,
+        0.000024483487621925415
+      ],
+      "omega": [
+        0,
+        0.002294283809570953,
+        0.24501627903503312
+      ],
+      "var0": 0.00307926459103735,
+      "refinement": 4.4853010194856324e-14
+    },
+    {
+      "kind": "sextic",
+      "t": 0.00001,
+      "S": [
+        0.3841859542009204,
+        0.020207585082289013,
+        0.00004083775279984264
+      ],
+      "m2": [
+        0,
+        4.641409300165654e-9,
+        0.000002448348762192544
+      ],
+      "omega": [
+        0,
+        0.00047925618468220535,
+        0.24485316557508174
+      ],
+      "var0": 0.000973731446676286,
+      "refinement": 7.204604265398373e-7
+    }
+  ],
+  "dyn": [
+    {
+      "kind": "critical",
+      "t": 0.001,
+      "ns": 48,
+      "N": 128,
+      "ks": [
+        0,
+        0.10000000000000002,
+        0.5
+      ],
+      "conditionalMoment": [
+        0.000015914486109546385,
+        0.0002700079020462053,
+        0.07296306685841297
+      ],
+      "sampleMoment": [
+        0.000015896785192814347,
+        0.0002606772698201609,
+        0.09651126631944028
+      ],
+      "shuffledStaticRatio": [
+        0.619557155331575,
+        0.07222496093754383,
+        0.9693183197055334
+      ],
+      "normalizedIncrements": [
+        [
+          3.9836402758794305e-8,
+          6.51732652513186e-7,
+          0.00024122964369195507
+        ],
+        [
+          0.000016074942752802787,
+          0.0002604127745519095,
+          0.09520313154001786
+        ],
+        [
+          0.0002561331424255229,
+          0.0041759756368944245,
+          1.278139220238587
+        ],
+        [
+          0.0041184483599427625,
+          0.06679789427331691,
+          3.639146327110371
+        ],
+        [
+          0.016617424761731687,
+          0.26015711243280837,
+          2.507588134381915
+        ]
+      ],
+      "times": [
+        0.05,
+        1,
+        4,
+        16,
+        32
+      ]
+    },
+    {
+      "kind": "critical",
+      "t": 0.0001,
+      "ns": 48,
+      "N": 128,
+      "ks": [
+        0,
+        0.046415888336127795,
+        0.5
+      ],
+      "conditionalMoment": [
+        0.000003531356457185367,
+        0.000015156640831673602,
+        0.045316863923200286
+      ],
+      "sampleMoment": [
+        0.000002019766044445351,
+        0.000015381960684682888,
+        0.04786669486668995
+      ],
+      "shuffledStaticRatio": [
+        0.7146527861684898,
+        0.2692109796007812,
+        1.4672706976251428
+      ],
+      "normalizedIncrements": [
+        [
+          5.05020183785721e-9,
+          3.8453784774642956e-8,
+          0.00011955627223544442
+        ],
+        [
+          0.00000202713993072424,
+          0.00001538539111675949,
+          0.04696674889573119
+        ],
+        [
+          0.000032552504369935644,
+          0.0002469310629957,
+          0.7133946850721682
+        ],
+        [
+          0.0005271141148016548,
+          0.003987869861260859,
+          3.1398368131975145
+        ],
+        [
+          0.0021528367229927264,
+          0.016095077410186447,
+          1.8467706595631779
+        ]
+      ],
+      "times": [
+        0.05,
+        1,
+        4,
+        16,
+        32
+      ]
+    },
+    {
+      "kind": "golden",
+      "t": 0.001,
+      "ns": 48,
+      "N": 128,
+      "ks": [
+        0,
+        0.10000000000000002,
+        0.5
+      ],
+      "conditionalMoment": [
+        0.0013027438716922803,
+        0.019024109995490607,
+        0.33431604610504423
+      ],
+      "sampleMoment": [
+        0.0009015476298813656,
+        0.01793460560710624,
+        0.24422317734284787
+      ],
+      "shuffledStaticRatio": [
+        0.7419958004559757,
+        0.5934725152157744,
+        0.46946058453766537
+      ],
+      "normalizedIncrements": [
+        [
+          0.000002254441713550717,
+          0.000044771960368598986,
+          0.0006079940432685482
+        ],
+        [
+          0.0009094413171388609,
+          0.017433815662449118,
+          0.23724195513578922
+        ],
+        [
+          0.015142719530198188,
+          0.25699370878925215,
+          3.6236604469695233
+        ],
+        [
+          0.2590767449357679,
+          2.9336746506004796,
+          2.1939985408444187
+        ],
+        [
+          0.9187698039230119,
+          3.0053054344944314,
+          2.7819968854933825
+        ]
+      ],
+      "times": [
+        0.05,
+        1,
+        4,
+        16,
+        32
+      ]
+    },
+    {
+      "kind": "sextic",
+      "t": 0.001,
+      "ns": 48,
+      "N": 128,
+      "ks": [
+        0,
+        0.10000000000000002,
+        0.5
+      ],
+      "conditionalMoment": [
+        0.0000025647734608726793,
+        0.0001328835167897853,
+        0.08327054505818342
+      ],
+      "sampleMoment": [
+        0.0000017313910756121846,
+        0.00012702222146242944,
+        0.08547274393613463
+      ],
+      "shuffledStaticRatio": [
+        0.836615062281151,
+        0.08711472598017038,
+        3.0180395484453157
+      ],
+      "normalizedIncrements": [
+        [
+          4.3283803355686336e-9,
+          3.17570863355071e-7,
+          0.00021360074314048666
+        ],
+        [
+          0.0000017305827221538968,
+          0.000127143267199243,
+          0.08407612396485903
+        ],
+        [
+          0.000027650223438302943,
+          0.0020395766169407767,
+          1.1640622280283193
+        ],
+        [
+          0.0004407302908446772,
+          0.03290567478193937,
+          3.6432547059234595
+        ],
+        [
+          0.0017631363341824237,
+          0.1327244592558352,
+          2.612766101155872
+        ]
+      ],
+      "times": [
+        0.05,
+        1,
+        4,
+        16,
+        32
+      ]
+    }
+  ],
+  "ref": 7.204604265398373e-7,
+  "perron": 9.843316594726289e-13,
+  "maxEnergy": 0.0017035034098571433,
+  "maxDerivative": 0.004199273986141505,
+  "maxReplay": 0.000689043507024219,
+  "seed": 69120417,
+  "checks": {
+    "energy": true,
+    "derivative": true,
+    "replay": true
+  }
+}
+```
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact frequency-moment identity and spectral bound; formal low-temperature scaling provisional, finite trajectories executed only. Manager audit requested: check Koopman spectral measure normalization, endpoint contributions, Fourier limit, and distinction of RMS from pole/propagation. Next obligation: if genuinely warranted, use an independently calibrated impulse receiver and full spatial-temporal correlation with finite-size/temperature scaling to distinguish transport from near-conservation; do not repeat equilibrium sweeps. P1/G1 OPEN.
