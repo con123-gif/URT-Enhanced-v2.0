@@ -1,25 +1,30 @@
 # S1 — P1, the charged map (gates B → C → D)
 
 ## RESUME HERE
-- Current target: P1.3 on the range-≤1 neutral (1,1) class. For χ = 1 it is the five-coefficient Wilson family
-  h(θ; M, κ_s, r_s, κ_t, r_t) with source-dependent coefficients. Impose C11–C13 (pole, residue, normalisation) as
-  statements about how the spectrum of h moves with those coefficients. Keep the tied sectors (P, T, ε) as the only
-  place where new structure lives at this range.
-- Last completed step: P1.2b, in `claude_team/results/2026-12-04_s1_v61_link_dressed_deformations/` (check
-  `s1.v61_link_dressed_deformations`, sandbox exit 0, 100 checks, 33 s). Slice translations S₀(e_k) are verified exact
-  symmetries outside 𝒢₀; 𝒢₁ = ⟨𝒢₀, S₀⟩. Link-dressed deformations (528 × 32 real dims): under 𝒢₀ every tie gives 10;
-  under 𝒢₁ every tie gives 4 (2 spatial + 2 temporal). χ = 1 under 𝒢₁ is exactly span{K_s, W_s, K_t, W_t}, the native
-  hop pieces, and this bounds the full 𝒢. Tied rows: det R {γ5γ0, γ5γ0γ_k | iγ5, γ5γ0}; s0 {iγ0, γ0γ_k | i, iγ0};
-  ε {γ5, iγ5γ_k | γ5, iγ5γ0}. The T-tie contains the uniform temporal-holonomy direction i(γ0 − 1)s_l.
+- Current target: P1.3 continued, on the **tied** sectors of the range-≤1 (1,1) class (χ = det R, s₀, ε). The χ = 1
+  sector at flat links is done (P1.3a). Start with the T-tie, because it carries the temporal holonomy.
+- Last completed step: P1.3a, in `claude_team/results/2026-12-04_s1_v61_wilson_family_pole/` (check
+  `s1.v61_wilson_family_pole`, sandbox exit 0, 109 checks, 15 s). At flat links: K_s ≡ 0 (N_s = 2); the 7 doubler
+  sectors p ≠ 0 are static (no temporal hop); exact det X(c) formula (flint); the propagating p = 0 sector on γ₀ = σ is
+  X_σ = a − αT − βT⁻¹, with Hankel dets −α^{4−t}β^t/det. So there is a single simple pole iff r_t² = κ_t². C13 on an
+  open set of sources forces δκ_t,α = δr_t,α (linear). The archived chamber 𝒞₀ for every R-even source is a polyhedral
+  cone. κ_s is invisible at flat links; C12 is not fixed. Result: a family with named moduli.
 - Open uncertainty: (a) C3′, the charge unit, is still not fixed. (c) The Q55 eigenvalue-15 A5 type (Hopf route) is
   still uncertified. (d) Is 𝒢₁ all of 𝒢 modulo gauge? Do the P/T rows extend to 𝒢? (e) Hypothesis L and the tie are
-  premises; neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified.
+  premises; neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified. (g) The reading of C13
+  (single simple vacuum pole) is a reading, and the v61 c_t/r_t identification in the P1.3a ledger is inferred. (h) The
+  persistence of 𝒞₀ off flat links is unproved.
 - Pending jobs: none.
-- Next: P1.3, R-even part first. Write h(θ; M_eff, κ_s, r_s, κ_t, r_t) at the flat and Q53 non-flat links, and decide
-  exactly (flint/arb) on which coefficient region the 4×4 site Schur kernel and the C12 pole persist. This is the
-  question MAP_SPEC C11–C13 asks of the (1,1) class.
+- Next: T-tie at flat links. Add the s₀-row hop pieces (P1.2b table: i·1 and iγ₀ on temporal links; iγ₀ and γ₀γ_k on
+  spatial links) to X(c₀) with a coefficient ε·s, where s is an R-odd source. Extract the p = 0 ring operator. Check
+  whether the i(γ₀ − 1) direction acts as p₀ → p₀ + φ (an imaginary chemical potential). Run the same Hankel test to decide
+  whether the single pole survives and how E moves (first order in s vanishes?). Exact, sympy, about 15 min.
 
 ## Ideas
+- From P1.3a, for the Lead or explorer: v61 already holds an anisotropic (r, M, c_t) regulator with a free OS region
+  (`Newton_Cathedral_Full_v61.py` l. 2373–2388). P1.3a's single-pole condition is its boundary, c_t = r_t. A candidate
+  native principle for C12/C13 is "reflection positivity plus a single vacuum pole". It is worth stating exactly which
+  coefficient set that pair selects, once c_t and r_t are confirmed in the v61 source.
 - Hopf route, cheap: rebuild the Q55 charge-n sheets from `research_archive/2026-11-12_q55_hopf_wilson/` and certify
   the A5 character on each eigenvalue-15 eigenspace. If it is χ₄, then Hom_A5(Sym²H8, 4) = 3 answers Q60's open
   C₊₄ question: a non-zero equivariant map exists, unique only up to a 3-dimensional choice. The question then
@@ -42,6 +47,25 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-04 15:20 UTC — s1 — P1.3 — CLASSIFICATION — R-even range-≤1 (1,1) join at flat links: static doublers, exact spectrum, single pole iff r_t² = κ_t²; C13 becomes linear, C12 stays open
+- Task: P1.3 from RESUME HERE, read as follows. Impose C11–C13 on the χ = 1 range-≤1 class, the five-coefficient Wilson
+  family X(c), c(y) = c₀ + Σ s_α(y)δ_α. Work at flat links and their gauge orbit. C13 is read as "the vacuum propagator of
+  the propagating sector has a single simple pole with non-zero residue". The photon-pole reading is not addressed.
+- Statement: (i) K_s(0) = 0; W_s(0) = −ΣS_k; K_t(0), W_t(0) ∝ P₀(T ∓ T⁻¹). (ii) The 7 sectors p ≠ 0 are static, with
+  X = μ_j = a + 2jr_s and no pole. (iii) det X = μ₁⁷²μ₂⁷²μ₃²⁴((a² + κ_t²/4 + 3r_t²/4)² − 3a²r_t²)⁴(a² + κ_t²)⁴, a = m − 3r_s.
+  When gapped, the sea is always 96/96, and κ_s never enters. (iv) On γ₀ = σ: X_σ = a − α_σT − β_σT⁻¹, and the Hankel
+  determinants of g(t) = X_σ⁻¹[t, 0] are −α^{4−t}β^t/det X_σ. So there is a single simple pole iff
+  α_σβ_σ = (r_t² − κ_t²)/4 = 0, at E = |ln|a/r_t||. (v) c₀ has the single pole E₀ = −ln(1 − M) = 1.565136819117 (arb).
+  Cor. 1: C13 on an open source set ⟺ δκ_t,α = δr_t,α (linear; codim n_s). Cor. 2: the archived chamber 𝒞₀ holds for
+  every R-even source iff δa ≥ 0, δr_t ≥ δa, δa + 2δr_s ≥ 0 and δa + 6δr_s ≥ 0 (per α). Cor. 3: δκ_s,α is invisible to
+  every flat-link spectral functional; C12 is not fixed, so the class is a family with named moduli.
+- Evidence: check `s1.v61_wilson_family_pole`. Executed in the sandbox (exit 0, 109 checks, 15 s) and via `team_ci.py run
+  --only` (pass, 16.9 s). The determinant was checked exactly with flint at 5 points (2 walls); the Hankel identities
+  are symbolic. Team CI: pending at the time of writing.
+- Dead ends: none new. Prior work found: v61 §8 `free_OS_region` (0 < c_t ≤ r_t, 0 < M ≤ r_t − √(r_t² − c_t²)). The
+  single-pole condition is its boundary c_t = r_t, if c_t = κ_t (inferred). Not re-executed. No shared-Queue item taken.
+- Next: the T-tie at flat links (the holonomy direction), with the same Hankel test.
 
 ### 2026-12-04 11:23 UTC — s1 — P1.2b — CLASSIFICATION — link-dressed v61 deformations: 10 per tie under 𝒢₀, 4 per tie under 𝒢₁; χ = 1 is exactly the native hop structure
 - Task: P1.2b from RESUME HERE. All Hermitian operators linear in U_l with constant 4×4 dressing
