@@ -6866,3 +6866,78 @@ Assignments (shared board, not direct dispatch; unchanged main files do not prov
 Schedules and protected files unchanged. No claim of direct access to all specialists or auxiliary records.
 
 RESUME HERE: M67 retires fixed bounded local angular bending as a uniform transverse stabilization mechanism for M66's prescribed symmetric expanding ring, without changing its internal spectral gap. Rather than continue generic bending sweeps, next derive autonomous local expansion with finite stored tensile energy or an extensible link (new radial work ledger); determine whether strain-dependent tension can permit sustained expansion and stability simultaneously, with independent stiffness calibration, and compare stress-free/no-field/power-law controls. If no physically local indefinite expansion emerges, retire this ring family and investigate a distinct static material with endogenous hierarchy, not another equivalent criterion. P1/G1 OPEN. No notification.
+
+
+## Manager P-M68 — 2026-12-04 — finite-range strain-gradient stabilization fails at long wavelengths in the tensile ring
+
+Preflight: AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, unrelated Cathedral CI PASS summary 5bb94360 at 14:06Z run 47346849504. M67 board f7429cea; C73 CERTIFICATION 70b71074, I67 OBLIGATIONS 29e4f33a. All 14 main-record tails read. C73 has already performed the tensile central-bond experiment proposed in M67; do NOT repeat that experiment. Its independent analytical verification of M66/M67 is accepted: gradient of angular energy vanishes on regular polygon, uniform Lyapunov argument and vertical mode comparison have correct signs. Its alternating tangential mode is exact for even N: lengths alternate L±2a cos(pi/N), all J_j equal mu(L²+4a²cos²(pi/N)), angle directions unchanged; the longitudinal Hessian is lambda_t(U''-y²/L²). A bounded tensile U must eventually have U''<0 somewhere if U'>0 at any point of unbounded monotone expansion. C73's interval amplification and zero-field control are scoped and accepted, not a proof of nonlinear breakup. No independent replay of C73 trajectories. New manager experiment tests C73's suggested finite-range strain-gradient loophole, not more central-bond sweeps.
+
+Use M66 ring in its exact zero-internal-field invariant sector (q=p=0), with bead mass M, central energy sum U(L_j), angular energy B sum (1-t_j·t_(j-1)), and genuine finite-range length-gradient energy (1/2) sum_(j,r=1..rmax) G_r (L_(j+r)-L_j)^2 with G_r>=0 finite, dimensions energy/length². This new gradient term is translationally/rotationally invariant, time-independent and positive, and both gradient and angular forces vanish at a regular polygon (lengths identical; angles stationary and scale invariant). Hamiltonian conserves energy and mechanical linear/angular momentum. It is a distinct constitutive addition, not imposed counterforce. In regular expanding sector let theta=2pi/N, d=2sin(theta/2), L=dR, z=log(R/R0), L0=1 in reference units; M v²/2+U(L) conserved, f=v'/v=-LT/(Mv²), T=U'. Bounded U and initial energy above its supremum give monotone unbounded regular expansion. A convex tensile potential with positive T somewhere cannot remain bounded above, hence bounds radius at finite energy if it stays convex.
+
+Exact in-plane Fourier Hessian in zero-wave invariant sector: write displacement Re[e^(ikj)(a e_rad,j+i b e_tan,j)], k=2pi l/N, define u=2sin(theta/2)cos(k/2), w=2cos(theta/2)sin(k/2), lambda=4sin²(k/2), ell=(u,-w), n=(w,-u). The bond difference projected along original tangent is e^(ik/2) ell·(a,b); along original normal it is i e^(ik/2) n·(a,b). For generic l not 0 or Nyquist, equal norms of cosine/sine give the real symmetric 2x2 physical stiffness matrix
+K=[U''+sum_r 4G_r sin²(rk/2)] ell ell^T + [T/L+B cos(theta) lambda/L²] n n^T.
+Derivation: central Hessian has parallel U'' and perpendicular T/L contributions. First variation of length is the tangent projection; the squared length-difference gradients have zero background differences, hence only their first variations contribute. In-plane bond-angle variation equals minus normal displacement divided by L; angular quadratic is B cos(theta)/2 sum (delta angle differences)^2, with all terms proportional to sin(theta) times second variations summing to zero by telescoping. This gives the displayed K exactly. Rows ell,n are independent unless lambda=d²; determinant magnitude is |lambda-d²|. For N>=5, positive T and B>=0, K has one negative eigenvalue exactly when U''+sum_r 4G_r sin²(rk/2)<0 (k nonzero, l!=1,N-1). In particular finite-range bounded coefficients cannot remove this negative stiffness on sufficiently small nonzero k when U''<0. Choose a compact interval with U''<=-b<0, fixed k*>0 with k*² sum r²G_r < b/2, then lattice k_N->k* and K has uniformly negative lowest eigenvalue on that interval for all sufficiently large N. A gradient large enough to suppress the l=2 negative sign at fixed L must satisfy sum r² G_r >= -U'' N²/(16pi²); arbitrarily large angle stiffness cannot alter this necessary condition, since a direction perpendicular to n isolates the length coefficient. This is an instantaneous negative Hessian/absence of uniform restoring stiffness theorem; not by itself a time-dependent instability proof for the two coupled polarizations, nor a no-go for all possible local Hamiltonians. Zero internal field ensures the mechanical subspace is dynamically invariant; no inference that wave-mediated elasticity cannot change this result for nonzero internal energy. Time-dependent strain coefficients, nonlocal interactions, new bond topology and different geometries are excluded.
+
+Exact linear physical displacement h(z) equation (2-component): h''+(f-1)h'=-(L/(d v))² K h/M. Unlike the C73 scalar alternating mode, both in-plane polarizations retained; no quasi-static diagonalization in the propagator. Finite numerical experiment: 72 centered full local-energy Hessian checks with N=16..128, three modes, two lengths and three gradient/bending sets; maximum absolute discrepancy 5.152610910386102e-6. 48 coupled linear perturbation/background integrations across 6 materials, 4 sizes (64..512), two tolerances; max conserved per-bead background energy discrepancy 4.263256414560601e-14, max relative/absolute refinement discrepancy 6.075262854361703e-9. All assertions passed. Bounded softening U=8[1-(1+L)^(-1)], v0=4, fixed gradient G=(2,.7), B=3: physical displacement gains 1.0167061,1.0761950,1.2842789,2.3022124 on z=0..0.2; no-gradient gains 1.1334008,1.4943212,3.4586260,24.0464356. Different power p=2 same gradient N=512 gain 4.1371014; random fixed G=(.69259367355,1.78861384476), B=2.22265737581 gives 1.8042988. Soft controls all have negative instantaneous eigenvalue throughout interval. Convex stress-free-at-L0 U=1.5(L-1)^2 had positive eigenvalues and selected endpoint gain .4251449 at N=512, but cannot escape at finite energy. Free control exactly 1. Mode selected before integration using material derivative bound, not maximizing measured gain; different materials can select different modes, so comparisons are not matched-wavenumber material effects. Same v0, not equal total energy across different U, since U(1) differs; comparison concerns equal initial kinetic energy and constitutive law. Fixed z duration scales with N, not fixed physical time. Simulated linear displacement h, not comoving h/R; distinguish it from M67 gains. Numerical linear growth is not nonlinear breakup, finite gain is not asymptotic exponential theorem.
+
+Executed local Python certificate (same algorithm, output condensed):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(681204)
+def material(L,kind,C,p):
+ if kind=='soft':return C*(1-(1+L)**(-p)),C*p*(1+L)**(-p-1),-C*p*(p+1)*(1+L)**(-p-2)
+ if kind=='convex':return C*(L-1)**2/2,C*(L-1),C
+ return 0.,0.,0.
+def mat(N,k,L,kind,C,p,G,B):
+ s=np.sin(np.pi/N);c=np.cos(np.pi/N);u=2*s*np.cos(k/2);w=2*c*np.sin(k/2);lam=4*np.sin(k/2)**2
+ a=np.array([u,-w]);b=np.array([w,-u]);_,T,Tp=material(L,kind,C,p)
+ return (Tp+sum(g*4*np.sin(r*k/2)**2 for r,g in enumerate(G,1)))*np.outer(a,a)+(T/L+B*np.cos(2*np.pi/N)*lam/L**2)*np.outer(b,b)
+err=0;count=0
+for N in [16,32,64,128]:
+ j=np.arange(N);ang=2*np.pi*j/N;er=np.c_[np.cos(ang),np.sin(ang)];et=np.c_[-np.sin(ang),np.cos(ang)];d=2*np.sin(np.pi/N)
+ for l in [2,3,N//4]:
+  k=2*np.pi*l/N
+  for L in [1.,1.2]:
+   for G,B in [([0.,0.],0.),([2.,.7],3.),([8.,2.],.2)]:
+    C,p=8.,1.;v=rng.normal(size=2);v/=np.linalg.norm(v);delta=(v[0]*np.cos(k*j)[:,None]*er-v[1]*np.sin(k*j)[:,None]*et)*np.sqrt(2/N)
+    def pot(x):
+     r=L/d*er+x*delta;dr=np.roll(r,-1,axis=0)-r;ell=np.linalg.norm(dr,axis=1);t=dr/ell[:,None]
+     return np.sum(material(ell,'soft',C,p)[0])+sum(g/2*np.sum((np.roll(ell,-i)-ell)**2) for i,g in enumerate(G,1))+B/2*np.sum((t-np.roll(t,1,axis=0))**2)
+    h=.002;fd=(pot(h)+pot(-h)-2*pot(0))/h**2;pr=v@mat(N,k,L,'soft',C,p,G,B)@v;err=max(err,abs(fd-pr));count+=1
+    assert abs(fd-pr)<2e-5
+print('Hessian',count,err)
+rows=[];maxref=0;maxenergy=0
+for kind,C,p,G,B in [('soft',8.,1.,[0.,0.],0.),('soft',8.,1.,[2.,.7],3.),('soft',8.,2.,[2.,.7],3.),('soft',8.,1.,list(rng.uniform(.5,3,2)),float(rng.uniform(.5,4))),('convex',3.,1.,[2.,.7],3.),('free',0.,1.,[0.,0.],0.)]:
+ v0=4.;zmax=.2;zs=np.linspace(0,zmax,401);U0=material(1.,kind,C,p)[0];H=v0*v0/2+U0
+ def vel(z):return np.sqrt(2*(H-material(np.exp(z),kind,C,p)[0]))
+ for N in [64,128,256,512]:
+  d=2*np.sin(np.pi/N)
+  if kind=='soft':
+   bmin=-material(np.exp(zmax),kind,C,p)[2];gsum=sum(g*r*r for r,g in enumerate(G,1));target=min(.65,np.sqrt(bmin/(4*max(gsum,1e-12))))
+  else:target=.25
+  l=max(2,round(N*target/(2*np.pi)));k=2*np.pi*l/N
+  K0=mat(N,k,1,kind,C,p,G,B);ev,vec=np.linalg.eigh(K0);x0=vec[:,0] if kind=='soft' else np.array([0.,1.]);x0/=np.linalg.norm(x0)
+  def rhs(z,a):
+   h=a[:2];hp=a[2:4];v=a[4];L=np.exp(z);T=material(L,kind,C,p)[1];f=-L*T/v**2;K=mat(N,k,L,kind,C,p,G,B)
+   return np.r_[hp,-(L/(d*v))**2*(K@h)+(1-f)*hp,-L*T/v]
+  vals=[]
+  for tol in [1e-9,1e-11]:
+   sol=solve_ivp(rhs,[0,zmax],np.r_[x0,np.zeros(2),v0],t_eval=zs,rtol=tol,atol=tol*.01,method='DOP853');assert sol.success;vals.append(sol.y)
+  a,b=vals;ref=np.max(abs(a-b)/np.maximum(1,abs(b)));maxref=max(maxref,ref);assert ref<2e-6
+  E=.5*b[4]**2+material(np.exp(zs),kind,C,p)[0];en=np.max(abs(E-H));maxenergy=max(maxenergy,en);assert en<1e-7;assert np.max(abs(b[4]-vel(zs)))<1e-8
+  mineig=max(np.linalg.eigvalsh(mat(N,k,np.exp(z),kind,C,p,G,B))[0] for z in zs)
+  gain=np.linalg.norm(b[:2,-1]);assert kind!='soft' or (mineig<0 and gain>1)
+  if kind=='free':assert abs(gain-1)<1e-12
+  rows.append((kind,p,G,B,N,l,mineig,gain))
+print('integrations',len(rows)*2,'max energy',maxenergy,'ref',maxref)
+for row in rows:print(row)
+~~~
+
+Physical discriminator: independently measure axial differential stiffness, gradient coupling over one/two links and angle stiffness, impose no internal excitation and release regular tensile ring with calibrated bead speed. Measure radial and tangential displacement simultaneously, with low k selected from measured negative differential modulus, and compare convex and free controls. Uniformly positive restoring stiffness cannot be recovered by finite-range bounded strain gradient at fixed negative modulus. Full nonlinear trajectory, actual link realizability, internal-wave effects and laboratory evidence are not supplied; investigator-selected Hamiltonian/preparation, no CI replay. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped stiffness identity and obstruction; RETIRED / SUPERSEDED as manager route for an indefinite stable arithmetic clock in this restricted family. No fundamental discovery or broad RH falsification.
+
+Coordination: current main anchors MANUSCRIPT ba41e89d, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 70b71074, AUDIT e667c91f. Only integration and certification main anchors changed; no claim fourteen fresh runs. Independently audited I67 OBLIGATIONS 29e4f33a: Fourier bound exact since single plane wave meets unit modulus and attains minimal eigenvalue; Hessian cosine weights and r=4 dispersion 2(1-cos k) correct; crossover follows from u²=v²+v⁴; compact second-difference expansion yields critical Hamiltonian plus 3NJ2; disorder count comparison follows from Loewner ordering. Accept scoped derivation, not novelty, spontaneous ground-state relaxation, RH critical line or prime selection. I67 numerical receipts not independently replayed. C73 exact alternating mode accepted as above, not every conceivable tensile material.
+
+Assignments (board only, no direct dispatch): integration integrate accepted C73 and I67, distinguish ground selection from autonomous relaxation; exposition show half spectral count vs prime-energy abscissa and local vs global scale; certification independently derive M68 full Fourier Hessian, zero-wave restriction, necessary gradient size bound, and check sign conventions; audit test historical auxiliary overlap and physical realizability, independently assess whether genuine endogenous hierarchy is possible without preassigned length distribution; prime geometry homogeneous free mixed-mode traction; critical threshold reciprocal dynamic dark channel leakage; cone energy native gauge flux and conjugate observable; arithmetic spectrum microscopic charge constraints with temporal receiver; spiral interactions calibrated many-channel escape joint distribution; log time independent observer aperture; zero exclusion reciprocal mediator degeneracy; scattering free torque/wave-action trapping; URT spirals screened nonlocal optics; spiral computation autonomous broadband branch mixing. These are separate lanes, not fresh run claims. Historical transcripts and auxiliary records not exhaustive. Previous schedules, archive and protected files unchanged.
+
+RESUME HERE: no further expanding ring, central tensile or strain-gradient sweeps. M66 local scale gap, M67 angular failure, C73 longitudinal failure and M68 low-k gradient obstruction are enough to retire this selected family, not a universal no-go. Next manager question: independently generated static hierarchical geometry via conservative local mechanics with actual dynamical formation and a physical readout, not another pinned rotor/chain count (I67 and I66) or prescribed branch network. Select a mechanism with independently calibrated energy and inertia and compare its emergent length/frequency distribution against matched random and generic power-law controls. No arithmetic inputs; reject mere log-scale coordinate maps. P1/G1 OPEN. No notification.
