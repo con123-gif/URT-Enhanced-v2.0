@@ -1,13 +1,14 @@
 {
- "runs": 11,
+ "runs": 12,
  "passes": {
-  "infra.team_structure": 10,
+  "infra.team_structure": 11,
   "s4.gl4_colour_closure": 1,
   "redteam.omega_m_look_elsewhere": 1,
   "s1.map_spec": 1,
-  "s2.gate_a_ledger": 2,
-  "s1.v61_site_matter_factor": 2
+  "s2.gate_a_ledger": 3,
+  "s1.v61_site_matter_factor": 2,
+  "s2.gate_a_c_fibre": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-04T10:24:50Z"
+ "last_time": "2026-12-04T10:39:25Z"
 }

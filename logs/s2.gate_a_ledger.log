@@ -114,8 +114,8 @@ Part D — classification of the archived record
   D6 rows conditional (transitively) on the Q64/Q72 (D, sigma) selection: 17: ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99']
      of which carry a conditional selection: ['Q73', 'Q77', 'Q82']
 Part E — (4,2,2,0) on the three conditionally selected dictionary orbits (archived Q65 x Q82, unmodified)
-  Q65 archived certificate executed unmodified in 20.5 s
-  Q82 archived certificate executed unmodified in 26.6 s
+  Q65 archived certificate executed unmodified in 19.2 s
+  Q82 archived certificate executed unmodified in 24.8 s
   orbit 1 (likelihood / bridge / time reversal + bridge): (4,2,2,0) on 8/8 classes; poles P5 16+(4/3)c, P3 18+(3/2 +- sqrt(9/100)/2)c, dark 16+(3/2)c
       8 classes: P3 weights 2 +- (0)/sqrt(9/100) = (2.000000, 2.000000)
   orbit 3 (n-step conditioning, n = 3..11): (4,2,2,0) on 0/8 classes; poles P5 16+(21/10)c, P3 18+(3/2 +- sqrt(37/100)/2)c, dark 16+(13/15)c

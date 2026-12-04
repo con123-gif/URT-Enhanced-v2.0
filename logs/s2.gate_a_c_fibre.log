@@ -1,0 +1,89 @@
+Part A — the dictionary base: archived Q65 (re-executes Q64) and Q82, unmodified
+  Q65 archived certificate executed unmodified, its own checks passed (19.5 s)
+  Q82 archived certificate executed unmodified, its own checks passed (24.9 s)
+  orbit 1: selected by Q64 conditioned likelihood; Q65 n = 1, 2; Q65 one-step Bayes marginal and mode; Q65 uniform-marginal bridge
+  orbit 3: selected by Q65 n-step admissibility conditioning, n = 3..11
+  orbit 5: selected by Q65 admissibility as data, P(one step admissible); Q64 unconditioned linear Q3 overlap (non-C3 lifts)
+  orbit X: selected by Q65 n = 12..30 and the Doob limit (16 tied lifts)
+  orbits 3 and 5 also tie under the unconditioned raw likelihood (Q64, sigma_1); recorded there as a non-selection
+Part B — K_c w63 = c w63 on every one of the 768 dictionary classes (re-derives Q86 Part 3, n = 1)
+  Q and Q^T annihilate w63; parity is +-preserved by all 768 classes and all 60 A5 permutations; H w63 = 0
+  direct: 240 Abar_Q(D) w63 = 240 w63 on all 768 classes (1.1 s). Hence K_c w63 = c w63:
+  in every dictionary, c is exactly the energy of the six-bit parity history (H gives it 0)
+Part C — CLASSIFICATION: exact spectrum of Abar_Q(D) on every Walsh block, four orbits (32 classes)
+  orbit 1:
+    Walsh 0 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 0)^1
+    Walsh 1 (dim 6, H = 10): charpoly factors (coefficients high -> low): (180 -660 601)^3
+    Walsh 2 (dim 15, H = 16): charpoly factors (coefficients high -> low): (1 -3)^1, (3 -4)^4, (5 -7)^5, (15 -29)^5
+    Walsh 3 (dim 20, H = 18): charpoly factors (coefficients high -> low): (20 -33)^4, (20 -27)^4, (30 -47)^6, (30 -43)^6
+    Walsh 4 (dim 15, H = 16): charpoly factors (coefficients high -> low): (2 -3)^4, (3 -2)^1, (5 -6)^5, (15 -22)^5
+    Walsh 5 (dim 6, H = 10): charpoly factors (coefficients high -> low): (180 -420 241)^3
+    Walsh 6 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 -1)^1
+  orbit 3:
+    Walsh 0 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 0)^1
+    Walsh 1 (dim 6, H = 10): charpoly factors (coefficients high -> low): (36 -132 101)^3
+    Walsh 2 (dim 15, H = 16): charpoly factors (coefficients high -> low): (5 -9)^5, (10 -21)^4, (15 -29)^1, (15 -17)^5
+    Walsh 3 (dim 20, H = 18): charpoly factors (coefficients high -> low): (400 -1200 863)^4, (900 -2700 1973)^6
+    Walsh 4 (dim 15, H = 16): charpoly factors (coefficients high -> low): (5 -8)^5, (5 -6)^1, (15 -22)^5, (15 -13)^4
+    Walsh 5 (dim 6, H = 10): charpoly factors (coefficients high -> low): (180 -420 241)^3
+    Walsh 6 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 -1)^1
+  orbit 5:
+    Walsh 0 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 0)^1
+    Walsh 1 (dim 6, H = 10): charpoly factors (coefficients high -> low): (36 -132 101)^3
+    Walsh 2 (dim 15, H = 16): charpoly factors (coefficients high -> low): (15 -29)^1, (15 -23)^5, (15 -17)^5, (30 -73)^4
+    Walsh 3 (dim 20, H = 18): charpoly factors (coefficients high -> low): (400 -1200 863)^4, (900 -2700 1973)^6
+    Walsh 4 (dim 15, H = 16): charpoly factors (coefficients high -> low): (5 -8)^5, (5 -6)^10
+    Walsh 5 (dim 6, H = 10): charpoly factors (coefficients high -> low): (180 -420 241)^3
+    Walsh 6 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 -1)^1
+  orbit X:
+    Walsh 0 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 0)^1
+    Walsh 1 (dim 6, H = 10): charpoly factors (coefficients high -> low): (180 -660 601)^3
+    Walsh 2 (dim 15, H = 16): charpoly factors (coefficients high -> low): (3 -5)^5, (5 -9)^5, (5 -7)^1, (30 -47)^4
+    Walsh 3 (dim 20, H = 18): charpoly factors (coefficients high -> low): (30 -47)^6, (30 -43)^6, (400 -1200 871)^4
+    Walsh 4 (dim 15, H = 16): charpoly factors (coefficients high -> low): (1 -1)^4, (3 -2)^1, (5 -8)^5, (15 -22)^5
+    Walsh 5 (dim 6, H = 10): charpoly factors (coefficients high -> low): (180 -420 241)^3
+    Walsh 6 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 -1)^1
+Part D — the coefficient fibre over each orbit (exact)
+  orbit 1:
+    parity line c; Walsh-block minima: W1 11/6 - 1/15*sqrt(5) (~1.684262), W2 4/3 (~1.333333), W3 27/20 (~1.350000), W4 2/3 (~0.666667), W5 7/6 - 1/15*sqrt(5) (~1.017595)
+    gap(K_c) = c for 0 < c <= 48, = 16 + (2/3)c for c >= 48
+    quartet poles: P5 16 + (4/3)c; P3+- 18 + (33/20)c, 18 + (27/20)c; dark 16 + (3/2)c
+    wall: P3- = dark at c = 40/3 ~ 13.333333  (dark branch: no source weight, invisible to G3 and G5)
+    8 classes: t - 2s = 0; weights P5 4, P3 (2, 2) ~ (2.000000, 2.000000), dark 0
+    (4,2,2,0) on 8/8 classes; sign of the P3 split under <I,R,S>: e fixes (no split), I fixes (no split), R fixes (no split), S fixes (no split), RS fixes (no split), SR fixes (no split), IR fixes (no split), IS fixes (no split)
+  orbit 3:
+    parity line c; Walsh-block minima: W1 11/6 - 1/3*sqrt(5) (~1.087977), W2 17/15 (~1.133333), W3 3/2 - 1/20*sqrt(37) (~1.195862), W4 13/15 (~0.866667), W5 7/6 - 1/15*sqrt(5) (~1.017595)
+    gap(K_c) = c for 0 < c <= 120, = 16 + (13/15)c for c >= 120
+    quartet poles: P5 16 + (21/10)c; P3+- 18 + (3/2 + 1/20*sqrt(37))c, 18 + (3/2 - 1/20*sqrt(37))c; dark 16 + (13/15)c
+    wall: P5 = P3- at c = 480/107 - 40/107*sqrt(37) ~ 2.212051  (both branches carry source weight: a double pole of the joint source G3 + G5)
+    wall: P5 = P3+ at c = 480/107 + 40/107*sqrt(37) ~ 6.759911  (both branches carry source weight: a double pole of the joint source G3 + G5)
+    4 classes: t - 2s = -6/5; weights P5 4, P3 (2 - 12/37*sqrt(37), 2 + 12/37*sqrt(37)) ~ (0.027212, 3.972788), dark 0
+    4 classes: t - 2s = 6/5; weights P5 4, P3 (2 + 12/37*sqrt(37), 2 - 12/37*sqrt(37)) ~ (3.972788, 0.027212), dark 0
+    (4,2,2,0) on 0/8 classes; sign of the P3 split under <I,R,S>: e keeps, I keeps, R keeps, S flips, RS flips, SR flips, IR keeps, IS flips
+  orbit 5:
+    parity line c; Walsh-block minima: W1 11/6 - 1/3*sqrt(5) (~1.087977), W2 17/15 (~1.133333), W3 3/2 - 1/20*sqrt(37) (~1.195862), W4 6/5 (~1.200000), W5 7/6 - 1/15*sqrt(5) (~1.017595)
+    gap(K_c) = c for every c > 0 (the parity history is the lightest mode for all c)
+    quartet poles: P5 16 + (73/30)c; P3+- 18 + (3/2 + 1/20*sqrt(37))c, 18 + (3/2 - 1/20*sqrt(37))c; dark 16 + (6/5)c
+    wall: P5 = P3- at c = 6720/2803 - 360/2803*sqrt(37) ~ 1.616199  (both branches carry source weight: a double pole of the joint source G3 + G5)
+    wall: P5 = P3+ at c = 6720/2803 + 360/2803*sqrt(37) ~ 3.178664  (both branches carry source weight: a double pole of the joint source G3 + G5)
+    wall: P3- = dark at c = 240 + 40*sqrt(37) ~ 483.310501  (dark branch: no source weight, invisible to G3 and G5)
+    4 classes: t - 2s = -6/5; weights P5 4, P3 (2 - 12/37*sqrt(37), 2 + 12/37*sqrt(37)) ~ (0.027212, 3.972788), dark 0
+    4 classes: t - 2s = 6/5; weights P5 4, P3 (2 + 12/37*sqrt(37), 2 - 12/37*sqrt(37)) ~ (3.972788, 0.027212), dark 0
+    (4,2,2,0) on 0/8 classes; sign of the P3 split under <I,R,S>: e keeps, I keeps, R keeps, S flips, RS flips, SR flips, IR keeps, IS flips
+  orbit X:
+    parity line c; Walsh-block minima: W1 11/6 - 1/15*sqrt(5) (~1.684262), W2 7/5 (~1.400000), W3 3/2 - 1/20*sqrt(29) (~1.230742), W4 2/3 (~0.666667), W5 7/6 - 1/15*sqrt(5) (~1.017595)
+    gap(K_c) = c for 0 < c <= 48, = 16 + (2/3)c for c >= 48
+    quartet poles: P5 16 + (47/30)c; P3+- 18 + (3/2 + 1/20*sqrt(29))c, 18 + (3/2 - 1/20*sqrt(29))c; dark 16 + (1)c
+    wall: P5 = P3- at c = -96/49 + 72/49*sqrt(29) ~ 5.953712  (both branches carry source weight: a double pole of the joint source G3 + G5)
+    4 classes: t - 2s = -2/5; weights P5 4, P3 (2 - 4/29*sqrt(29), 2 + 4/29*sqrt(29)) ~ (1.257219, 2.742781), dark 0
+    4 classes: t - 2s = 2/5; weights P5 4, P3 (2 + 4/29*sqrt(29), 2 - 4/29*sqrt(29)) ~ (2.742781, 1.257219), dark 0
+    (4,2,2,0) on 0/8 classes; sign of the P3 split under <I,R,S>: e keeps, I keeps, R keeps, S flips, RS flips, SR flips, IR keeps, IS flips
+
+SUMMARY  base: four recorded dictionary branches, orbits 1, 3, 5, X (8 classes each)
+SUMMARY  every class: K_c w63 = c w63 (Q86 Part 3, re-derived); c is the parity-history mass in every dictionary
+SUMMARY  gap(K_c) = c up to 48 (orbits 1, X), up to 120 (orbit 3), for all c (orbit 5)
+SUMMARY  collisions of source-carrying poles: orbit 1 none; orbit 3 40/(12+-sqrt37); orbit 5 120/(56+-3 sqrt37); orbit X 120/(4+3 sqrt29). Dark-branch collisions (no source weight): orbit 1 40/3; orbit 5 240+40 sqrt37
+SUMMARY  weights c-blind: (4,2,2,0) on orbit 1 only; on orbits 3, 5, X the 4 + 4 sign split of the P3 weights is the S-character: S swaps the two P3 weights, I and R (forward/reverse) keep them
+total 45.8 s
+
+PASS (base, parity theorem, block spectra and coefficient fibre as stated)
