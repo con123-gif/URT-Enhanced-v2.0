@@ -1,0 +1,24 @@
+# Claude team control panel. Con edits this file (GitHub web or app) to steer the bots.
+# Every team session reads it first and stops at once when told to, before doing any work.
+#
+#   paused = true                -> every Claude team session stops immediately
+#   enabled = false              -> that lane is parked
+#   min_gap_minutes = N          -> that lane works at most once every N minutes
+#                                   (0 = every scheduled run works; hourly lanes with 120 = every 2 h)
+
+paused = false
+
+[lanes]
+lead     = { enabled = true, min_gap_minutes = 0 }
+s1       = { enabled = true, min_gap_minutes = 0 }
+s2       = { enabled = true, min_gap_minutes = 0 }
+s3       = { enabled = true, min_gap_minutes = 0 }
+s4       = { enabled = true, min_gap_minutes = 0 }
+redteam  = { enabled = true, min_gap_minutes = 0 }
+scout    = { enabled = true, min_gap_minutes = 0 }
+explorer = { enabled = true, min_gap_minutes = 0 }
+
+[limits]
+lock_minutes = 70          # a lane lock older than this is stale and may be taken over
+session_minutes = 45       # time box of one session
+farm_parallel = 8          # farm jobs run at once (the workflow also caps this)

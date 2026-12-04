@@ -1,0 +1,177 @@
+name: Claude team CI
+
+# Verification for the Claude team (claude_team/README.md). Independent of the Cathedral orchestrator.
+#   setup      -> a push runs only the touched checks (one shard); the hourly schedule runs everything in 4 shards
+#   checks (N) -> runs team checks with a read-only token
+#   aggregate  -> merges the shards with earlier results into summary.md / board.md (read-only)
+#   publish    -> the only job with write access; it copies files to claude-team-state and runs no repository code
+
+on:
+  push:
+    branches: [newtons-cathedral]
+    paths:
+      - 'claude_team/**'
+      - '!claude_team/lanes/*/LOCK'
+      - '.github/workflows/claude-team-ci.yml'
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: claude-team-ci
+  cancel-in-progress: false
+
+env:
+  STATE_BRANCH: claude-team-state
+  PYTHON_VERSION: '3.12'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  PYTHONDONTWRITEBYTECODE: '1'
+  MPLBACKEND: Agg
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+      n: ${{ steps.s.outputs.n }}
+      select: ${{ steps.s.outputs.select }}
+    steps:
+      - id: s
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            echo 'shards=[0]' >> "$GITHUB_OUTPUT"; echo 'n=1' >> "$GITHUB_OUTPUT"; echo 'select=event' >> "$GITHUB_OUTPUT"
+          else
+            echo 'shards=[0,1,2,3]' >> "$GITHUB_OUTPUT"; echo 'n=4' >> "$GITHUB_OUTPUT"; echo 'select=all' >> "$GITHUB_OUTPUT"
+          fi
+
+  checks:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.setup.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: claude_team/tools/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r claude_team/tools/requirements.txt
+      - name: Restore split H64 matrix snapshot (sha256-checked)
+        continue-on-error: true
+        run: python research_archive/2026-10-17_recovery_assets/restore_matrices.py
+      - name: Run team checks
+        run: |
+          set +e
+          python -u claude_team/tools/team_ci.py run --out "part-${{ matrix.shard }}" \
+            --select "${{ needs.setup.outputs.select }}" --shard "${{ matrix.shard }}/${{ needs.setup.outputs.n }}" \
+            --budget-minutes 40
+          echo "part exit code $?"
+          exit 0
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: team-ci-part-${{ matrix.shard }}
+          path: part-${{ matrix.shard }}/
+          retention-days: 7
+          if-no-files-found: warn
+
+  aggregate:
+    needs: checks
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      verdict: ${{ steps.merge.outputs.verdict }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: team-ci-part-*
+          path: parts
+      - name: Read state branch (read-only)
+        run: |
+          git clone -q --depth 1 --single-branch --branch "$STATE_BRANCH" \
+            "https://github.com/$GITHUB_REPOSITORY.git" .state || mkdir -p .state
+      - id: merge
+        run: |
+          set +e
+          python claude_team/tools/team_ci.py merge --parts parts --out out --state-dir .state
+          code=$?
+          echo "verdict=$([ $code = 0 ] && echo PASS || echo FAIL)" >> "$GITHUB_OUTPUT"
+          cat out/summary.md >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - uses: actions/upload-artifact@v6
+        with:
+          name: claude-team-ci
+          path: out/
+          retention-days: 14
+          if-no-files-found: error
+
+  publish:
+    needs: aggregate
+    if: ${{ !cancelled() && needs.aggregate.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: claude-team-ci
+          path: out
+      - name: Publish to ${{ env.STATE_BRANCH }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" clone -q --depth 20 --single-branch \
+            --branch "$STATE_BRANCH" "$url" .state || git init -q -b "$STATE_BRANCH" .state
+          cd .state
+          git config user.name "claude-team-ci[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          verdict=$(jq -r .verdict ../out/results.json)
+          for i in 1 2 3 4 5 6; do
+            cp ../out/summary.md ../out/board.md ../out/results.json ../out/state.json .
+            mkdir -p logs
+            cp ../out/logs/*.log logs/ 2>/dev/null || true
+            cat ../out/history_line.json >> history.jsonl
+            git add -A
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Claude team CI: run ${GITHUB_RUN_ID} ${verdict}"
+            git -c "http.extraheader=AUTHORIZATION: basic $auth" push -q "$url" "HEAD:refs/heads/$STATE_BRANCH" && exit 0
+            sleep $((i * 6))
+            git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth 20 "$url" "$STATE_BRANCH"
+            git reset -q --hard FETCH_HEAD
+          done
+          echo "::error::could not publish to $STATE_BRANCH"; exit 1
+
+  verdict:
+    needs: [aggregate, publish]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Team CI verdict
+        run: |
+          echo "verdict: ${{ needs.aggregate.outputs.verdict }}"
+          test "${{ needs.aggregate.outputs.verdict }}" = "PASS"

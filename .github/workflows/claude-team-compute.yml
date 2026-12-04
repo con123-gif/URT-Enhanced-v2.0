@@ -1,0 +1,161 @@
+name: Claude team compute farm
+
+# Parallel compute for the Claude team (claude_team/tools/farm.py). Independent of the Cathedral compute queue.
+#   plan    -> claims up to 8 queued jobs on claude-team-state (write token; runs only the farm planner)
+#   run (N) -> one job per matrix entry, up to 330 min each, read-only token (this is the research code)
+#   record  -> persists compute/<id>/ on claude-team-state and dispatches the next batch (write token)
+# A push that adds a job file starts a batch at once; the schedule is the backstop.
+
+on:
+  push:
+    branches: [newtons-cathedral]
+    paths:
+      - 'claude_team/jobs/**'
+      - '.github/workflows/claude-team-compute.yml'
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  STATE_BRANCH: claude-team-state
+  PYTHON_VERSION: '3.12'
+  FARM_PARALLEL: '8'
+  PYTHONHASHSEED: '0'
+  PYTHONDONTWRITEBYTECODE: '1'
+  MPLBACKEND: Agg
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: claude-team-farm-plan
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" clone -q --depth 20 --single-branch \
+            --branch "$STATE_BRANCH" "$url" .state || git init -q -b "$STATE_BRANCH" .state
+          git -C .state config user.name "claude-team-farm[bot]"
+          git -C .state config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            python claude_team/tools/farm.py plan --state-dir .state --cap "$FARM_PARALLEL" --selection sel.json
+            sel=$(cat sel.json)
+            if [ "$sel" = "[]" ]; then
+              echo 'jobs=[]' >> "$GITHUB_OUTPUT"; echo 'count=0' >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            git -C .state add -A
+            git -C .state commit -q -m "farm: claim $sel (run $GITHUB_RUN_ID)"
+            if git -C .state -c "http.extraheader=AUTHORIZATION: basic $auth" push -q "$url" "HEAD:refs/heads/$STATE_BRANCH"; then
+              echo "jobs=$sel" >> "$GITHUB_OUTPUT"
+              echo "count=$(python -c 'import json,sys; print(len(json.load(open("sel.json"))))')" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep $((i * 6))
+            git -C .state -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth 20 "$url" "$STATE_BRANCH"
+            git -C .state reset -q --hard FETCH_HEAD
+          done
+          echo "::error::could not record claims"; exit 1
+
+  run:
+    needs: plan
+    if: ${{ needs.plan.outputs.count != '' && needs.plan.outputs.count != '0' }}
+    name: run (${{ matrix.job }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: claude_team/tools/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r claude_team/tools/requirements.txt
+      - name: Restore split H64 matrix snapshot (sha256-checked)
+        continue-on-error: true
+        run: python research_archive/2026-10-17_recovery_assets/restore_matrices.py
+      - name: Run job
+        run: python -u claude_team/tools/farm.py run "${{ matrix.job }}" --out results
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: farm-${{ matrix.job }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: warn
+
+  record:
+    needs: [plan, run]
+    if: ${{ !cancelled() && needs.plan.outputs.count != '' && needs.plan.outputs.count != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          pattern: farm-*
+          merge-multiple: true
+          path: results
+      - name: Persist results to ${{ env.STATE_BRANCH }}
+        id: rec
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECTED: ${{ needs.plan.outputs.jobs }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" clone -q --depth 20 --single-branch \
+            --branch "$STATE_BRANCH" "$url" .state
+          git -C .state config user.name "claude-team-farm[bot]"
+          git -C .state config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            python claude_team/tools/farm.py record --results results --state-dir .state --selected "$SELECTED"
+            git -C .state add -A
+            git -C .state diff --cached --quiet && exit 0
+            git -C .state commit -q -m "farm: results $SELECTED (run $GITHUB_RUN_ID)"
+            git -C .state -c "http.extraheader=AUTHORIZATION: basic $auth" push -q "$url" "HEAD:refs/heads/$STATE_BRANCH" && exit 0
+            sleep $((i * 6))
+            git -C .state -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth 20 "$url" "$STATE_BRANCH"
+            git -C .state reset -q --hard FETCH_HEAD
+          done
+          echo "::error::could not persist results"; exit 1
+      - name: Dispatch the next batch
+        if: ${{ steps.rec.outputs.queued != '' && steps.rec.outputs.queued != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run claude-team-compute.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

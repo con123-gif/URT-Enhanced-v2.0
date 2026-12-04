@@ -1,0 +1,8 @@
+id = "farm-selftest"
+lane = "lead"
+question = "Smoke test of the compute farm: does a job run, keep its output file and get recorded on claude-team-state?"
+command = "python claude_team/tools/farm_selftest.py --out claude_team/tools/selftest_out/dodecahedron.json"
+timeout_minutes = 10
+outputs = ["claude_team/tools/selftest_out/*.json"]
+priority = 0
+created = "2026-12-04T08:45:00Z"

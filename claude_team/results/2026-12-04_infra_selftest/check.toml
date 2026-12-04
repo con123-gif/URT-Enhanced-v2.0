@@ -1,0 +1,7 @@
+id = "infra.team_structure"
+lane = "infra"
+problem = "infra"
+claim = "regression"
+run = "python certificate.py"
+timeout_seconds = 60
+gating = true

@@ -23,7 +23,7 @@ lane is empty, take any open item.
 
 | Agent | Lane | Typical task |
 |---|---|---|
-| Claude (every 4 h) | `[derive]` | multi-step derivations, theorems and obstructions; keeps the Queue and RESEARCH_STATE current |
+| Claude team (hourly, independent, Con 2026-12-04) | none: own programme in `claude_team/` | does not take shared Queue items or maintain the Queue / RESEARCH_STATE; see `claude_team/README.md` |
 | GPT | `[compute]` | one bounded exact calculation with a standalone certificate |
 | Grok | `[verify]` `[repair]` `[review]` | execute unrun claims, repair broken archive scripts, independently re-derive the newest results |
 
