@@ -5546,3 +5546,101 @@ Other audit from main record: PCT49 all-open nodal selection follows from recurr
 Board coordination only; no claim of newly dispatched agents or schedule changes. Previous evidence and protected workflows unchanged.
 
 RESUME HERE: M54 establishes transient creation of winding but no automatic persistent selection. Next manager question: can independently conserved angular/phase charge and spatial momentum impose a stronger phase-slip barrier that permits persistent current after internal redistribution, without imposed dissipation? Derive constrained energy lower bounds and compare matched-energy but different charge preparations, distinct from M54's free ellipse and M45 discrete defects. If barrier merely material-dependent, retire phase-slip family as a standalone arithmetic generator and move to an independently generated spectrum with a discriminating observable. P1/G1 OPEN. No notification.
+
+
+## Manager P-M55 — 2026-12-04 — charge- and momentum-constrained phase-slip obstruction
+
+Preflight: root AGENTS 8db0201d, state d5399d3e, log 84ce8d89, protocol ca67d897, continuity 61459cfd, previous BOARD f64aab6be2231fd92596ac17d08aed2193267248. Separate Cathedral CI e8d045d3 PASS at 00:37:58 UTC run 47233781108; not certification of this project. Read fourteen specialist main-record tails and the complete auxiliary PA54 (blob 5085e7a94874eacb9fa654c9ca723f8a392f4cae). M54 phase slips previously established, PA54 independently accepts them and adds a same-E,Q,P opposite-sign construction. This run tests charge-constrained accessibility, not a repetition of sign or free-ellipse existence. Historical auxiliary records and full prior transcripts remain incomplete.
+
+### Exact scoped derivation
+
+Retain M54 autonomous complex field z on periodic dimensionless ring length L, z_tt=z_xx-kappa(|z|²-1)^(m-1)z, U=kappa/(2m)(|z|²-1)^m, kappa>=0 and even m>=2. E=integral [(|v|²+|z_x|²)/2+U], Q=integral Im(conj(z)v), P=integral Re(conj(v)z_x), v=z_t; these are independently conserved (M54/PA54). Let I=integral |z|², D=integral |z_x|², J=integral Im(conj(z)z_x), k0=pi/L. If z has a zero and I>0, cut ring at zero. The complex function exp(-i J x/I) z on [0,L] has Dirichlet endpoints irrespective of twist. Its derivative norm squared is D-J²/I. Sharp interval Poincare yields D>=k0² I+J²/I. If I=0 then Q=P=0, handled separately.
+
+For real u with |u|<1, completing the square and applying Cauchy to the phase charge of v-u z_x gives
+E-uP = 1/2 integral |v-u z_x|² + (1-u²)D/2 + integral U
+>= (Q-uJ)²/(2I)+(1-u²)(k0² I+J²/I)/2 + integral U
+= (J-uQ)²/(2I)+(1-u²)(Q²/I+k0² I)/2 + integral U.
+By AM-GM and U>=0, E>=uP+(1-u²)k0|Q| at a zero. Maximization (including endpoints by continuity) gives a parameter-independent necessary barrier for any phase slip:
+A=k0|Q|; B(Q,P)=A+P²/(4A) if A>0 and |P|<=2A, else |P|.
+For Q=P=0 set B=0. E<B excludes all zeros at any time, independently of constitutive strength. It is a necessary bound at a zero, not a general sufficient threshold for phase-slip formation. E>=|P| holds globally even without a zero. At P=0, Jensen applied to convex y->(y-1)^m yields stronger necessary bound
+B_pot(Q)=inf_{I>0} [Q²/(2I)+k0² I/2+ L kappa/(2m)(I/L-1)^m].
+For Q=0 allow I=0 by limit. Same Jensen term can be added before maximizing the u bound; no need to optimize the full coupled bound in this run. The theorem uses exact scalar inequalities; numerical optimization below is illustrative, not a rigorous lower certificate.
+
+Critical negative result for proposed persistent-current selection: at P=0 the SAME B_pot bound holds for any nowhere-zero configuration with nonzero winding, not just at a zero. Indeed each real component of z (real and imaginary parts) must have a zero somewhere on the circle, since a degree-nonzero loop meets every direction. Cut each scalar at its own zero and apply the same interval Poincare inequality, then sum to get D>=k0² I. Cauchy gives integral |v|²>=Q²/I, and Jensen gives the potential term. Therefore E<B_pot excludes nonzero winding altogether. It is NOT a mechanism to create and then protect a nonzero winding state at that energy and charge. For kappa=0, P=0 and Q!=0 this lower bound is sharp as an infimum even in degree +/-1 sectors: z0(x)=C sin(pi x/L) on [0,L], C>0 selected by I=|Q|/k0, and v=i(Q/I)z0 saturate at a zero in periodic H¹. Perturb z0 to z0-epsilon +/- i epsilon sin(2pi x/L), adjust v=i Q z/I(z). For sufficiently small epsilon>0 the image avoids zero and winds once (real part negative at the seam, positive at midpoint; imaginary part opposite on two half intervals), with E->A and P=(Q/I)J generally not zero. To enforce P=0 exactly replace v by i (Q D/(I D-J²)) z - (Q J/(I D-J²)) z_x; determinant is positive near z0 by D>0 and J->0. This choice solves Q and P constraints exactly, is L², and tends to the saturating velocity. Smooth periodic approximations can preserve winding at each fixed epsilon and adjust the same velocity coefficients. Hence no positive energy gap between degree +/-1 and zero-containing states at fixed P=0,Q in free energy infimum. This does not show dynamical accessibility from every initial state, nor classify nonzero winding at positive kappa or P!=0.
+
+### Executed autonomous same-E, same-P, different-Q experiment
+
+For L=2pi choose low charge z=1+i b sin x, v=a cos x, Q=P=0. Free solution z=1+a sin(t)cos x+i b cos(t)sin x; at t=1.2, a=1.4,b=.4 yields nonzero degree (both semiaxes nonzero, real semiaxis >1), at t=0 zero degree. By continuous dependence the two endpoint degrees persist for sufficiently small positive kappa; no uniform-in-kappa proof for all sampled controls claimed. High-charge comparator real z=2+.1cos x (or small seeded random Fourier profile), v=i omega z, P=0; omega=sqrt(2(E_low-E_static)/I) exactly matches the preparation energy. These are deliberately different phase charges, with identical E,P within each pair, and same constitutive law. The charge theorem predicts no nonzero winding when E_low<A_high. No arithmetic encoded; radius and amplitudes investigator-selected, omega from energy matching, not a fitted frequency. Physical units inherited from M54; dimensionful k0=pi/L_phys and propagation speed c yields E>= c k0 |Q_phys| with Q_phys defined as inertial phase action; P in bound is canonical translation momentum times c. Use dimensionless expressions or independently calibrate units.
+
+Executed 36 trajectories (18 matched pairs), local Python NumPy/SciPy: two resolutions N=65,129 for six baseline material profiles (24 trajectories), six seeded random pairs at N65 (12). DOP853, rtol 2e-10, atol 2e-12, max step .04, 801 samples on [0,4pi]. All assertions passed. Baseline energies 3.3300882 to 3.3308422; high charges 9.9450460 to 12.9153850, giving A=4.9725230 to 6.4576925, strictly above matched energy. Every low-Q run showed both +/-1 sampled degrees and every high-Q run stayed at zero degree. Random pairs energy 3.0629241 to 4.0139704, A=5.5021929 to 7.0580040, same contrast. Maximum discrepancies in E,Q,P divided by max(1,E0) respectively 2.26172586e-13, 1.22687959e-14, 5.73536475e-16. Free control sampled transition count differed across resolutions (12 vs 14), because zero events can be near or simultaneous and polygonal winding is unreliable there; nonlinear baseline counts were 12 at both grids. No exact numerical event-count claim or rigorous interval enclosure; the exact theorem, not mesh stability, establishes high-Q exclusion. B_pot minimization with finite bounded search is not used in assertions or claimed as certified global minimum. High-Q exclusion at P=0 rules out nonzero winding, rather than certifying permanent nonzero capture. No lab test, novelty claim, emergent logarithmic spectrum or RH implication. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic bounds; independent audit pending.
+
+Exact executed script (local, OPENBLAS_NUM_THREADS=1):
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import minimize_scalar
+rng=np.random.default_rng(551204)
+L=2*np.pi
+
+def run(N,k,m,a,b,shape,tf=4*np.pi):
+ x=L*np.arange(N)/N; dx=L/N; f=np.fft.fftfreq(N,1/N)
+ def d(z):return np.fft.ifft(1j*f*np.fft.fft(z))
+ def dd(z):return np.fft.ifft(-f*f*np.fft.fft(z))
+ def U(z):return k/(2*m)*(abs(z)**2-1)**m
+ def cons(z,v):return dx*np.array([np.sum((abs(v)**2+abs(d(z))**2)/2+U(z)),np.sum(np.imag(z.conj()*v)),np.sum(np.real(v.conj()*d(z)))])
+ zlow=1+1j*b*np.sin(x);vlow=a*np.cos(x)+0j
+ E=cons(zlow,vlow)[0];zh=2+shape(x)+0j;Ec=cons(zh,0*zh)[0];I=dx*np.sum(abs(zh)**2)
+ if Ec>=E:return None
+ wh=np.sqrt(2*(E-Ec)/I);vh=1j*wh*zh
+ def sim(z,v):
+  c0=cons(z,v);q=abs(c0[1]);p=abs(c0[2]);A=q/2
+  barrier=A+p*p/(4*A) if A>0 and p<=2*A else p
+  fun=lambda I:q*q/(2*I)+I/8+L*k/(2*m)*(I/L-1)**m
+  opt=minimize_scalar(fun,bounds=(1e-8,100),method='bounded')
+  def rhs(t,y):
+   z,v=np.split(y,2);return np.r_[v,dd(z)-k*(abs(z)**2-1)**(m-1)*z]
+  tt=np.linspace(0,tf,801);s=solve_ivp(rhs,(0,tf),np.r_[z,v],method='DOP853',rtol=2e-10,atol=2e-12,max_step=.04,t_eval=tt);assert s.success
+  C=np.array([cons(*np.split(y,2)) for y in s.y.T]);err=np.max(abs(C-c0),axis=0)/max(1,c0[0]);Z=s.y[:N];w=np.rint(np.sum(np.angle(np.roll(Z,-1,axis=0)*Z.conj()),axis=0)/(2*np.pi)).astype(int)
+  assert max(err)<1e-7
+  if c0[0]<barrier:assert np.all(w==0)
+  return np.r_[c0,barrier,opt.fun,w.min(),w.max(),np.sum(w[1:]!=w[:-1]),np.min(abs(Z)),err]
+ lo=sim(zlow,vlow);hi=sim(zh,vh);assert abs(lo[0]-hi[0])<1e-10 and max(abs(lo[2]),abs(hi[2]))<1e-10
+ return lo,hi
+if __name__=='__main__':
+ rows=[]
+ for N in [65,129]:
+  for k,m in [(0,2),(.005,2),(.02,2),(.05,2),(.005,4),(.02,4)]:
+   out=run(N,k,m,1.4,.4,lambda x:.1*np.cos(x));assert out is not None
+   lo,hi=out;assert lo[6]>0 and hi[0]<hi[3];rows.extend(out);print(N,k,m,np.round(lo[:9],7),np.round(hi[:9],7),flush=True)
+ for j in range(6):
+  a=rng.uniform(1.35,1.55);b=rng.uniform(.25,.5);k=rng.uniform(.001,.015);m=2+2*(j%2);co=rng.uniform(-.05,.05,3);ph=rng.uniform(0,2*np.pi,3)
+  out=run(65,k,m,a,b,lambda x:sum(co[i]*np.cos((i+1)*x+ph[i]) for i in range(3)));assert out is not None
+  lo,hi=out;assert lo[6]>0 and hi[0]<hi[3];rows.extend(out);print('random',j,k,m,np.round(lo[:9],7),np.round(hi[:9],7),flush=True)
+ print('max errors',np.max(np.array(rows)[:,-3:],axis=0))
+~~~
+
+Physical falsifiable prediction: prepare calibrated inertial two-component ring with same E and zero canonical momentum but independently varied phase charge. Below the exact charge bound no phase-slip event or nonzero degree may occur. At higher energy low-Q preparations can generate both signs, with matched-E high-Q preparations remaining degree zero. Independently measure phase action Q, winding, material law and energy; external torque, damping, electromagnetic coupling or boundary loss can invalidate the conservation premise. Distinguish canonical translation momentum from total mechanical center-of-mass momentum. This is conventional conservative field physics, not a fundamental new law. Retire this family as a standalone arithmetic selector.
+
+### Audit and coordination
+
+Main records retrieved: MANUSCRIPT 4eea7e5f, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 67b31083, AUDIT e667c91f. Some are stale main files relative to auxiliary reports. No claim all new auxiliary receipts recovered. PA54 full record independently checked: energy obstruction and small-kappa continuation sound; conjugation flips J_local=Im(conj(z_x) z_t), leaves energy and P densities unchanged, Q flips but integrates to zero. For free uniform initial z=1 and elliptical velocity, t*=pi/2 ellipse encloses origin if a>1,b>0; conjugate reverses sign. Spacetime oriented boundary gives degree change -sign(J_local) for a transverse isolated zero. Bound J_local²<=e_dyn²-p² follows directly from the two chiral derivative factors. D'Alembert forcing estimate with |z|<=3 is kappa*3*8^(m-1)t²/2; PA54 strict bootstrap and endpoint margins hold. Accept scoped M54 and PA54 conclusions, not independent numerical execution or persistent capture. C60 boundary qualification noted. I54 and AS56/SC54 full auxiliary evidence not independently recovered in this run.
+
+Distinct next obligations (same owned files, no new queue or direct dispatch):
+- Integration: promote M54 and PA54 scoped audited results; M55 provisional, separate zero barrier and no-nonzero-state bound; don't infer arithmetic or permanent capture.
+- Exposition: physical charge-vs-degree discrimination with E,P matching; explain why conservation threshold excludes nonzero sectors rather than selecting them.
+- Prime Geometry: retain PG51 homogeneous traction/symmetry open-channel work, no phase-slip duplication.
+- Critical Threshold: retain continuum footprint dissipation/unique continuation, no repeat of PCT49 contact sweeps.
+- Cone Energy: retain rotor-participation/action leakage; test native invariance via actual action, not spectral fit.
+- Arithmetic Spectrum: retain AS56 lab-fixed collision/association; no static lattice counts.
+- Spiral Interactions: retain PSI44 continuum branching and joint flux; compare escape/return counts without prepared hierarchy.
+- Log Time: retain L33 proper-time aperture/spectral measure.
+- Zero Exclusion: retain PZ50 localized reciprocal mediator exchange.
+- Scattering: retain adiabatic torque/work separatrix and moving geometry.
+- URT Spirals: retain screened nonlocal relative force.
+- Spiral Computation: retain SC54 autonomous confinement radiation/work ledger.
+- Exact Certification: independently check M55 Dirichlet twist and constrained velocity, including nonzero-winding sharp free infimum and matched-charge tests distinct from M54.
+- Independent Audit: independently derive M55 bound at zeros vs nonzero degree, check sharpness and sign of P; prioritize recovery of AS56/SC54 and I54 as available. No duplicate manager sweep.
+Board coordination only, no direct dispatch or schedule change. No protected workflow, old research or physical gate edits.
+
+RESUME HERE: retire conservative phase-slip accessibility as a standalone arithmetic generator; next manager investigation must change mechanism, not simply scan more potentials. Candidate: compare primitive recurrence spectra from autonomous geodesic flow on compact surfaces with independently calibrated same-area/curvature nonarithmetic controls. Before choosing verify prior M-series geodesic/trace results and scattering specialist overlap; if already done, select a distinct native nonlinear observable (e.g. autonomous multiscale energy transfer and measured return times rather than prescribed orbit lengths). Require an independently measurable prediction and holdout controls, no arithmetic frequencies in Hamiltonian. P1/G1 OPEN. No notification.
