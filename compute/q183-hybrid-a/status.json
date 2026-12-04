@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 15131.96,
+  "tail": "[0] Q179 (runs Q178, Q177, Q168..Q165), Q173, Q172 (runs Q169) and Q181 executed unmodified; all assertions passed (526 s)\n    slab [-3/4, -191/256] CERTIFIED (delta 1/8): rest 2879983 boxes 592 s (cube 26541); strip 1513561 boxes 3123 s\n    slab [-191/256, -95/128] CERTIFIED (delta 1/8): rest 2856735 boxes 589 s (cube 28478); strip 1495815 boxes 3080 s\n    slab [-95/128, -189/256] CERTIFIED (delta 1/8): rest 2812633 boxes 581 s (cube 28587); strip 1482185 boxes 3066 s\n    slab [-189/256, -47/64] CERTIFIED (delta 1/8): rest 2769049 boxes 571 s (cube 27850); strip 1465481 boxes 3004 s\n[3] HYBRID COVER of [-3/4, -47/64] (delta 1/8): 4 slabs certified, 0 uncovered: \n[3] THEOREM: for every real beta in [-3/4, -47/64] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta\nALL CHECKS PASSED: Q183 cover (15132 s)\n",
+  "id": "q183-hybrid-a",
+  "question": "Q183: declared P/8 level-resolved readout, orbit-invariant starts. Hybrid beta-slab test with delta = 1/8: Q179 tilt-chart strip test (strip lemma at general delta) on 0 <= w_barrier <= 1/8, plus the Q182 cube-augmented whole-simplex test with root cut eta_3 >= 1/8 - hi(pi_4) on w_barrier >= 1/8. Does the adaptive cover of [-3/4, -47/64] (start width 1/256, halving on failure to 1/8192) certify Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-3/4, -47/64] and every invariant start? Exit 0 = THEOREM on [-3/4, -47/64]. Timeout = the printed certified slabs stand.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.py --cover -3/4 -47/64 1/256 1/8",
+  "utc": "2026-12-04T21:56:03Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "4d459f5c4335533ef1b4c48d870172a89779ea79",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47389977198",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
