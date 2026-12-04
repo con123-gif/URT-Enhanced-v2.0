@@ -6774,3 +6774,95 @@ Coordination: main anchors MANUSCRIPT cfa01631, EXPOSITION 920416bc, PRIME_GEOME
 Assignments (board only): Integration incorporate I65 accepted scope and M66 provisional obstruction without promoting M65. Exposition define physical radius vs relative scale, extensive inertia and shape measurement, no simulations. Certification check uniform Lyapunov constants, local force and out-of-plane sign, independent comparison proof. Audit examine actual linkage feasibility and noncommuting time/size limit; recover missing auxiliary records and I61. Prime geometry: retain topological covering vs observable winding. Critical threshold: two internal geometry modes and dark leakage. Cone energy: native action leakage and flux. Arithmetic spectrum: local multiplicative constraint with observable receiver. Spiral interactions: many-channel microscopic escape. Log time: independently moving local observer. Zero exclusion: reciprocal mediator degeneracy. Scattering: free moving torque. URT spirals: screened nonlocal optics. Spiral computation: broadband branch confinement. No overlap with manager's mechanical ring stabilization. No direct worker dispatch or schedule changes.
 
 RESUME HERE: M66 gives exact finite local implementation of a related expansion wave sector but eliminates gapless log-radius decay at bounded energy per site, and demonstrates a growing transverse instability with system size. Next distinct manager question: can physically calibrated, finite local bending elasticity suppress the compressive shape instability while preserving the autonomous expansion and allowing a genuinely independent soft mode, or does the stability requirement impose an additional material scale? Derive from a local positive Hamiltonian rather than adding an arbitrary counterforce; no more prepared Fourier-weight sweeps. P1/G1 OPEN. No notification.
+
+
+## Manager P-M67 — 2026-12-04 — finite local angular bending cannot suppress expansion buckling uniformly
+
+Preflight: AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, M66 board adba6e1f. Cathedral CI PASS at 13:07:36Z run 47336704464, unrelated to this experiment. Fourteen main specialist records read; C72 and I66 full analytical sections reviewed. Prior M66 exact invariant local ring and transverse instability is the direct antecedent; the new question is whether positive, local, independently calibrated bending removes its size-dependent amplification. Historical and auxiliary records not exhaustive.
+
+Add to M66's conservative Hamiltonian the positive energy U_b=κ sum_j(1-t_j·t_(j-1)), t_j=(r_(j+1)-r_j)/|r_(j+1)-r_j|, κ>0 in energy units. Also test U_b=κ sum_j[a_j+a_j²], a_j=1-t_j·t_(j-1), a quadratic-in-angle-deficit control. No time dependence, imposed tension, external work, arithmetic labels, or prescribed motion. Energy, linear and angular mechanical momentum are conserved by the full Hamiltonian; regular polygon is an invariant expanding sector as M66, since angular energy is independent of scale, rotational and cyclic symmetry make its force radial at the regular polygon, and scale invariance then makes that force zero. Its constant energy does not affect M66's Q,y,v evolution. All nonzero internal modes still have A>=c, so the earlier uniform energy decay bound in that sector is unchanged. The internal spectrum is not the mechanical shape spectrum.
+
+Let d=2 sin(π/N), L=dR, λ_l=4 sin²(π l/N). For infinitesimal vertical h_j, t_j=t_j^0[1-(Δh_j)²/(2L²)]+e_z Δh_j/L+O(h³) for the second-order calculation. Thus the bending quadratic form is κ/L² sum_j[cos(2π/N)(Δh_j)²-Δh_j Δh_(j-1)]. On mode l the Hessian eigenvalue is κ λ_l(λ_l-d²)/L². For the nonlinear angle-deficit control replace κ by κ_eff=κ(1+d²), since first-order angular deficit perturbations vanish. Combine with M66's negative inertial curvature -y² λ_l/L²: vertical physical acceleration is λ_l[y²-κ_eff(λ_l-d²)]h/(M L²). This follows from the actual local energy Hessian at fixed canonical momentum, not a prescribed stabilizing force. With x=h/R, z=ln(R/R0), f=y²/(M v²), the exact transverse linear equation is
+
+x''+(1+f)x' = (λ_l/d²-1)(y²-κ_eff λ_l)/(M v²) x.
+
+For l=1 the tilt sector has constant comoving solution; l=2..N-2 are shape modes (N>=4). Nonpositive coefficient on the RHS for all shape modes at a given z is equivalent to κ_eff λ_2>=y², so if initial wave momentum is fixed nonzero, the required κ_eff scales as N², specifically asymptotically y² N²/(16π²). Sufficient to prevent positive coefficient throughout expansion is κ_eff>=2E0/λ_2, since y²<=2E0. This is a restoring-sign criterion only; it does NOT prove full time-dependent stability, no parametric excitation, or nonlinear stability. Nor is it a necessary condition for finite total gain at a fixed N. The physical unnormalized height stiffness has a different criterion; do not confuse the two.
+
+Stronger fixed-material obstruction: for any finite κ_eff bounded uniformly in N and background with y(0)≠0, choose a fixed short interval 0<=z<=Z with y²>=b>0, v<=V, f<=fmax. Take λ* in (0,min(4,b/(2κ_max))) and Fourier l_N nearest N arcsin(sqrt(λ*)/2)/π, so λ_l→λ* and eventually λ_l-d²>0 and y²-κ_eff λ_l>=b/3 (choose strict interior). Thus RHS coefficient >=g_N proportional to N², damping <=B=1+fmax. Positive x(0)=1,x'(0)=0 stays in positive cooperative cone, and x(Z) >= (-r_- exp(r_+ Z)+r_+ exp(r_- Z))/(r_+-r_-), r_±=(-B±sqrt(B²+4g_N))/2. Log gain >=const*N-O(1). Consequently ANY fixed finite stiffness in this local angular family, even the positive higher-power control, leaves an exponentially growing-in-N finite-scale transverse amplification. Mechanism is conventional compressive k² versus curvature k⁴. It is not a universal impossibility for elastic media; axial tensile energy, nonlocal supports, evolving topology or other constitutive physics may alter the expansion. Physical observation interval at fixed z grows with N for fixed initial bond spacing; no claim of instantaneous nonlocal causality or exponential gain in N at fixed physical time.
+
+Local executed Python certificate: 48 central-difference Hessian checks on actual local energies with N=12..96 and four Fourier modes, three stiffnesses, max absolute discrepancy 1.4073513682433259e-5 (step .001). Four background integrations on z∈[0,.12], max twice-energy error 5.262457136723242e-13. 160 transverse linear integrations (4 backgrounds × 5 sizes × 4 material controls × 2 tolerances); max refinement discrepancy 1.0851264331535049e-8. All final assertions passed. Uniform baseline fixed-angle log gain N=32,64,128,256,512: .0869411,.3486655,1.1638659,2.9216579,6.5431478; at N=512 positive quartic-angle-deficit control 6.5427487, no bending 8.8385910. The independently selected alternative parameter set and seeded random material/phase case at N=512 give fixed-angle gains 2.4882460 and 4.6612577 (log amplitude). Zero-wave controls had no amplitude growth above initial x. Size-scaled restoring-sign control on l=2 had log gain -.0045242 at N=512 baseline and max amplitude 1 on tested interval; this control intentionally changes material and tested mode, not a matched-mode proof of global stability. Fixed material mode l_N chosen before integration from background minimum, not optimized for maximal measured gain. Initial attempt at including inverse-length rod stiffness failed a numerical refinement assertion, then identified an independent physical error: that stiffness introduces a radial force and cannot reuse the same background. Removed this control, rather than interpreting it as a physical result; future rod comparison requires deriving the modified reciprocal dynamics. Large gain is linearized only; no claim about nonlinear saturation.
+
+Reproduction (local executed final algorithm, print formatting condensed):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(671204)
+def background(v0,E,phase,c=1.,M=1.):
+ def rhs(z,a):
+  Q,y,v=a;return [c*y/v,-y-c*Q/v,y*y/(M*v)]
+ s=solve_ivp(rhs,[0,.12],[np.sqrt(2*E)*np.cos(phase),np.sqrt(2*E)*np.sin(phase),v0],dense_output=True,rtol=2e-12,atol=2e-14,method='DOP853');assert s.success
+ Q,y,v=s.sol(np.linspace(0,.12,501));err=max(abs(M*v*v+Q*Q+y*y-(M*v0*v0+2*E)));assert err<1e-9
+ return s.sol,err
+maxfd=0.; count=0
+for N in [12,24,48,96]:
+ d=2*np.sin(np.pi/N);j=np.arange(N);r=np.c_[np.cos(2*np.pi*j/N)/d,np.sin(2*np.pi*j/N)/d,np.zeros(N)]
+ for l in [1,2,N//4,N//2]:
+  u=np.cos(2*np.pi*l*j/N);u/=np.linalg.norm(u);lam=4*np.sin(np.pi*l/N)**2
+  for kap in [0.,.3,3.]:
+   y=.8;p2=y*y
+   def potential(a):
+    r1=r.copy();r1[:,2]=a*u;dr=np.roll(r1,-1,axis=0)-r1;L=np.linalg.norm(dr,axis=1);t=dr/L[:,None];J=(L*L+np.roll(L*L,1))/2
+    return .5*p2*np.sum(1/J)+.5*kap*np.sum((t-np.roll(t,1,axis=0))**2)
+   h=.001;fd=(potential(h)+potential(-h)-2*potential(0))/h**2;pred=lam*(kap*(lam-d*d)-y*y);err=abs(fd-pred);maxfd=max(maxfd,err);count+=1;assert err<2e-5
+print('curvature checks',count,'max absolute discrepancy',maxfd)
+rows=[];maxE=0;maxref=0
+for kind,v0,E,phase,c,M,kap0 in [('flat',.5,.5,np.pi/2,1,1,1),('power',.8,.5,1.3,1,1,2),('random',.7,.5,1.4,*rng.uniform(.8,1.2,2),float(rng.uniform(.7,1.5))),('zero',.5,0,np.pi/2,1,1,1)]:
+ bg,err=background(v0,E,phase,c,M);maxE=max(maxE,err)
+ for N in [32,64,128,256,512]:
+  d=2*np.sin(np.pi/N);zgrid=np.linspace(0,.12,501);Q,Y,V=bg(zgrid);ym2=min(Y*Y);vmax=max(V);fmax=max(Y*Y/(M*V*V))
+  target=min(.5,ym2/(2*kap0)) if E else .25
+  l=max(2,round(N*np.arcsin(np.sqrt(target)/2)/np.pi));lam=4*np.sin(np.pi*l/N)**2
+  for material in ['fixed-angle','quartic-angle','scaled','no-bend']:
+   if material=='scaled': l=2;lam=4*np.sin(np.pi*l/N)**2
+   def kappa(z):return kap0 if material=='fixed-angle' else kap0*(1+d*d) if material=='quartic-angle' else 2*E/(4*np.sin(2*np.pi/N)**2) if material=='scaled' else 0.
+   def coefficients(z):
+    Q,y,v=bg(z);f=y*y/(M*v*v);return 1+f,(lam/d**2-1)*(y*y-kappa(z)*lam)/(M*v*v)
+   def rhs(z,a):
+    b,g=coefficients(z);return [a[1],g*a[0]-b*a[1]]
+   vals=[]
+   for tol in [1e-9,1e-11]:
+    s=solve_ivp(rhs,[0,.12],[1.,0.],rtol=tol,atol=tol*.01,method='DOP853',dense_output=True);assert s.success;vals.append(s.sol(zgrid))
+   a,b=vals;ref=np.max(abs(a-b)/np.maximum(1,abs(b)));maxref=max(maxref,ref);assert ref<2e-7
+   end=b[0,-1];gain=np.max(abs(b[0]))
+   if E and material in ['fixed-angle','quartic-angle','no-bend'] and ym2>kappa(0)*lam:
+    gmin=(lam/d**2-1)*(ym2-kappa(0)*lam)/(M*vmax*vmax);B=1+fmax;r=(-B+np.sqrt(B*B+4*gmin))/2;rm=-B-r;lower=(-rm*np.exp(r*.12)+r*np.exp(rm*.12))/(r-rm);assert end>=lower*(1-1e-7) and end>1
+   if material=='scaled':assert max(coefficients(z)[1] for z in zgrid)<1e-9
+   if E==0:assert gain<=1+1e-7
+   rows.append((kind,N,material,l,np.log(abs(end)),gain));l=max(2,round(N*np.arcsin(np.sqrt(target)/2)/np.pi));lam=4*np.sin(np.pi*l/N)**2
+print('linear integrations',len(rows)*2,'max energy',maxE,'max refinement',maxref)
+for row in rows:
+ if row[0]=='flat' or row[1]==512:print(*row)
+~~~
+
+Physical discriminator: independently calibrate bead mass, bond-dependent internal inertia, stiffness and angular bending energy, start with equal initial spacing, energy per site and radial speed across sizes, seed small transverse mode with fixed fraction of lattice Nyquist, record x=h/R, R, v, internal momentum and total energy. Measure growth against log R as well as physical time and compare zero-wave and higher-order angular potentials. Test restoring-sign scaling separately by measuring stiffness versus N; do not fit κ to make an arithmetic threshold. Realization of separation-dependent inertia, nonzero pre-tension, out-of-plane constraints and nonlinear shape breakup are outstanding. Model and controls investigator-selected, linearized solver not full nonlinear simulation, no laboratory/CI replay. No new fundamental physical discovery or broad RH falsification; CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic result, independent certification pending.
+
+Coordination: main anchors MANUSCRIPT 555472d1, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 45408739, AUDIT e667c91f. Accept C72 independent M65 certification: Riccati barrier valid for small k, bounded-band high-k Lyapunov derivative correct, square-grid crossover factor F(s)=s²/π Σ|n|² exp(-s|n|²) normalized correctly by Gaussian integral π/s². This certifies investigator-selected global-scale model only; M66 local inertia and M67 instability preclude inferring local extensivity from it. Numerical receipt not independently replayed. Independently audited I66 OBLIGATIONS aaced110: Schur elimination strict negative inertia with D>0 is correct; anchored block telescoping bound follows from Cauchy-Schwarz, mass estimate follows from |z|²<=2|r|²+2|q|². Deleting springs gives correct Neumann comparison direction. IID hard-free block probability yields exponential upper bound for fixed positive coupling; disjoint separated sine trials give lower bound with no positive infinite-volume gap, not exact exponent. Accept scoped theorem; finite numerical zeros are not a gap. No extrapolation to evolving angles or prime frequencies.
+
+Assignments (shared board, not direct dispatch; unchanged main files do not prove fresh specialist runs):
+- Integration: integrate accepted C72 and I66 results with explicit global-vs-local distinction; preserve M66/M67 provisional status.
+- Exposition: compare global log-radius crossover with physical-time and local inertia, clarify bending restoring sign versus stability; no numerical duplication.
+- Certification: independent M66 and M67 Hessian, comparison and size-scaling audit; check full angular forces analytically rather than duplicating mode sweep.
+- Audit: investigate mechanical realization of separation-dependent inertia and noncommuting time/size limits; audit unresolved auxiliary records.
+- Prime geometry: homogeneous free mixed modes and boundary traction, not further driven nulls.
+- Critical threshold: two independently evolving internal modes and calibrated dark-channel leakage.
+- Cone energy: native gauge action leakage and flux, use actual conjugate readouts.
+- Arithmetic spectrum: local multiplicative constraint or microscopic conserved-charge mechanism, distinguish geometry-dependent resonance from universal selection.
+- Spiral interactions: many-channel escape network with separately calibrated rates and joint escape distribution.
+- Log time: proper-time aperture using independent moving observer, not global expansion.
+- Zero exclusion: independent reciprocal mediator degeneracy.
+- Scattering: free torque and wave-action trapping, no manager mechanics.
+- URT spirals: screened nonlocal optical relative rotation.
+- Spiral computation: broadband branch confinement without two-mode preparation.
+Schedules and protected files unchanged. No claim of direct access to all specialists or auxiliary records.
+
+RESUME HERE: M67 retires fixed bounded local angular bending as a uniform transverse stabilization mechanism for M66's prescribed symmetric expanding ring, without changing its internal spectral gap. Rather than continue generic bending sweeps, next derive autonomous local expansion with finite stored tensile energy or an extensible link (new radial work ledger); determine whether strain-dependent tension can permit sustained expansion and stability simultaneously, with independent stiffness calibration, and compare stress-free/no-field/power-law controls. If no physically local indefinite expansion emerges, retire this ring family and investigate a distinct static material with endogenous hierarchy, not another equivalent criterion. P1/G1 OPEN. No notification.
