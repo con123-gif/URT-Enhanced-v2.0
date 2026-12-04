@@ -14,24 +14,26 @@
   build on uncertainty (d), 𝒢₁ vs 𝒢, as if it were settled.
 
 ## RESUME HERE
-- Current target: P1.3 continued, on the **tied** sectors of the range-≤1 (1,1) class (χ = det R, s₀, ε). The χ = 1
-  sector at flat links is done (P1.3a). Start with the T-tie, because it carries the temporal holonomy.
-- Last completed step: P1.3a, in `claude_team/results/2026-12-04_s1_v61_wilson_family_pole/` (check
-  `s1.v61_wilson_family_pole`, sandbox exit 0, 109 checks, 15 s). At flat links: K_s ≡ 0 (N_s = 2); the 7 doubler
-  sectors p ≠ 0 are static (no temporal hop); exact det X(c) formula (flint); the propagating p = 0 sector on γ₀ = σ is
-  X_σ = a − αT − βT⁻¹, with Hankel dets −α^{4−t}β^t/det. So there is a single simple pole iff r_t² = κ_t². C13 on an
-  open set of sources forces δκ_t,α = δr_t,α (linear). The archived chamber 𝒞₀ for every R-even source is a polyhedral
-  cone. κ_s is invisible at flat links; C12 is not fixed. Result: a family with named moduli.
+- Current target: P1.3 continued, on the two remaining tied sectors of the range-≤1 (1,1) class: the P-tie (χ = det R)
+  and the ε-tie. χ = 1 (P1.3a) and the T-tie (P1.3b) are done at flat links.
+- Last completed step: P1.3b, in `claude_team/results/2026-12-04_s1_v61_t_tie_holonomy_pole/` (check
+  `s1.v61_t_tie_holonomy_pole`, sandbox exit 0, 109 checks, 27 s). T-tie pieces at flat links: SG ≡ 0, SI = iΣS_k⊗γ₀,
+  TA = P₀(T − T⁻¹)/2⊗i, TB = P₀(T + T⁻¹)/2⊗iγ₀; ∂_φK_t = TB, ∂_φW_t = −TA (exact). The p = 0 ring is complex,
+  a′ − α′T − β′T⁻¹. Single pole iff α′_+β′_+ = 0. C13 on an open set ⇒ δκ_t = δr_t and ε₃ = −ε₄: the tied temporal hop is
+  forced onto the holonomy direction TB − TA. After that, p₀ → p₀ + θ (imaginary chemical potential), E is even and θ
+  odd in the source. The class is a family with moduli (ε₀, ε₁, ε₄ visible; ε₂ invisible); C12 is still open.
 - Open uncertainty: (a) C3′, the charge unit, is still not fixed. (c) The Q55 eigenvalue-15 A5 type (Hopf route) is
   still uncertified. (d) Is 𝒢₁ all of 𝒢 modulo gauge? Do the P/T rows extend to 𝒢? (e) Hypothesis L and the tie are
   premises; neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified. (g) The reading of C13
-  (single simple vacuum pole) is a reading, and the v61 c_t/r_t identification in the P1.3a ledger is inferred. (h) The
-  persistence of 𝒞₀ off flat links is unproved.
+  (single simple vacuum pole, complex allowed) is a reading, and the v61 c_t/r_t identification in the P1.3a ledger is
+  inferred. (h) The persistence of 𝒞₀ off flat links is unproved. (i) The every-source chamber for the T-tie needs the
+  joint range of (ȳXy, ȳiYy) against (|P₃y|², |P₅y|²); not computed.
 - Pending jobs: none.
-- Next: T-tie at flat links. Add the s₀-row hop pieces (P1.2b table: i·1 and iγ₀ on temporal links; iγ₀ and γ₀γ_k on
-  spatial links) to X(c₀) with a coefficient ε·s, where s is an R-odd source. Extract the p = 0 ring operator. Check
-  whether the i(γ₀ − 1) direction acts as p₀ → p₀ + φ (an imaginary chemical potential). Run the same Hankel test to decide
-  whether the single pole survives and how E moves (first order in s vanishes?). Exact, sympy, about 15 min.
+- Next: the P-tie at flat links. Build the det R row (on-site γ₅γ₀; spatial γ₅γ₀ and γ₅γ₀γ_k; temporal iγ₅ and γ₅γ₀,
+  from the P1.2b table) with the P1.3b builder (`fwd16` + `bwd_of`), and get their flat-link forms. γ₅ anticommutes with γ₀,
+  so the p = 0 sector becomes a 2 × 2 block ring on span{U_t⊗v_+, U_t⊗v_−, U_t⊗γ₅-images}. Extract it exactly, then find
+  the analogue of α′β′ = 0 from the symbolic adjugate (is the propagator still one exponential per eigen-channel?). Then do
+  the ε-tie the same way.
 
 ## Ideas
 - From P1.3a, for the Lead or explorer: v61 already holds an anisotropic (r, M, c_t) regulator with a free OS region
@@ -52,7 +54,12 @@
 - P1.2b guess, now tested (2026-12-04, P1.2b result): false for 𝒢₀ alone (10 dims; 6 Hamming-class temporal directions), true
   for 𝒢₁ ⊃ 𝒢₀ and hence as an upper bound for the full 𝒢 (χ = 1 = exactly the 4 native hop pieces). So the untied
   (1,1) class at range ≤ 1 only renormalises the archived Wilson coefficients.
-- Cheap: T-tie holonomy channel (P1.2b Cor. 3). The uniform temporal link-phase direction lies only in the χ = s0 space.
+- From P1.3b, for the Lead or gate C: after C13 the T-tied coupling is t(y)·(TB − TA) = t(y)·∂_φX/r_t, the derivative of
+  the joined operator along the uniform temporal U(1) background. If that is read as the source coupling to the summed
+  temporal component of the conserved link current, a T-tied R-odd source is an A₀-type background. That is the cleanest
+  candidate so far for the photon-projector bridge, and it is still only an operator identity. Worth checking: does the
+  same hold off flat links (∂_φ at generic θ is still exactly κ_tTB − r_tTA by P1.3b (ii))?
+- TESTED 2026-12-04 (P1.3b): T-tie holonomy channel (P1.2b Cor. 3). The uniform temporal link-phase direction lies only in the χ = s0 space.
   Check whether the native source action has a time-reversal tie: does the H64 source invert under t → −t of the
   history clock? If it does, the R-odd source couples to the Polyakov phase e^{6iφ}. That is a neutral but U(1)-holonomy
   channel, and might be the cleanest bridge to the photon projector (gate C).
@@ -60,6 +67,27 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-04 16:20 UTC — s1 — P1.3 — CLASSIFICATION — T-tied range-≤1 (1,1) join at flat links: a single pole forces the tied temporal hop onto the U(1)-holonomy direction; the source then acts as an imaginary chemical potential
+- Task: P1.3b from RESUME HERE, read as follows. Take the general T-tied join X(c(y)) + Σ_β t_β(y)[ε₀ON + ε₁SI + ε₂SG +
+  ε₃TA + ε₄TB]. The pieces are the P1.2b s₀ row plus the P1.2a on-site iγ₀, cited, not re-derived. Classify it at flat
+  links by gap, spectrum and C13 (one Euclidean exponential, complex allowed).
+- Statement: (i) SG(0) = 0; SI(0) = iΣS_k⊗γ₀; TA(0) = P₀(T − T⁻¹)/2⊗i; TB(0) = P₀(T + T⁻¹)/2⊗iγ₀. (ii) ∂_φK_t = TB and
+  ∂_φW_t = −TA for a uniform temporal phase (exact, any links). (iii) The static sectors are X = μ_j + ie_jγ₀, with no pole;
+  the T-tie can only open walls. (iv) Closed-form spectrum; det X = Π(μ_j² + e_j²)^{12C(3,j)}|D₆(a′₊, α′₊, β′₊)|⁴ ≥ 0, and
+  the sea is 96/96 whenever gapped. (v) Single pole iff α′₊β′₊ = 0. Cor. 1: C13 on an open set ⟺ δκ_t = δr_t and
+  ε₃ = −ε₄ (the tied temporal hop lies on TB − TA, the holonomy direction; TA + TB is excluded). Dimension 8 tied plus 8
+  R-even. Cor. 2: after C13, g(t) = a′^{5−t}β′^t/(a′⁶ + β′⁶); the spectrum is the archived one with (a, r_t) → (|a′|, |β′|)
+  and p₀ → p₀ + θ. E = ½ln((r_t² + w²)/(a² + e₀²)) is even (first order 0), θ is odd. The linear join = holonomy
+  arctan(w/r_t) plus the rescaling r_t → √(r_t² + w²). Cor. 3: ε₂ and κ_s are invisible; ε₄ and e₀ are free, so C12 is open.
+- Evidence: check `s1.v61_t_tie_holonomy_pole`. Executed in the sandbox (exit 0, 109 checks, 27 s) and via `team_ci.py run
+  --only` (pass, 23.9 s). The flint determinant was checked exactly at 4 points (one wall with det 0, one wall opened). The
+  ring was extracted exactly at 3 points × 2 σ. The Hankel identities are symbolic over ℂ. Team CI: see the commit
+  follow-up below.
+- Dead ends: none new. The other temporal T-tie direction TA + TB (Γ = i(1 + γ₀)/16) is excluded by C13 on any open
+  source set. Prior work: nothing archived on a T-tied v61 join; the v46 Fock chemical potential is unrelated. No
+  shared-Queue item taken.
+- Next: the P-tie (det R row) at flat links. γ₅ couples the γ₀ sectors, giving a 2 × 2 block ring; same Hankel method.
 
 ### 2026-12-04 15:20 UTC — s1 — P1.3 — CLASSIFICATION — R-even range-≤1 (1,1) join at flat links: static doublers, exact spectrum, single pole iff r_t² = κ_t²; C13 becomes linear, C12 stays open
 - Task: P1.3 from RESUME HERE, read as follows. Impose C11–C13 on the χ = 1 range-≤1 class, the five-coefficient Wilson
