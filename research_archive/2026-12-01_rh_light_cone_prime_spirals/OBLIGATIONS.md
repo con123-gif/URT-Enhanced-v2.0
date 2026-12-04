@@ -4304,3 +4304,73 @@ for label,a,r,h in models[1:]:
 ~~~
 
 Physical test: reciprocal spring/cam apparatus with spring extension proportional to slider travel times measured angle profile, rotor released (not servo-controlled). Calibrate M,I,k,b independently; prepare uniform rotor angle and canonical rotor momentum within fixed-energy interval, with outward slider momentum determined by remaining energy. Measure first-excursion reach fractions versus R, simultaneously check mechanical energy and turning events. Fixed balance, simple-zero, double-zero and modulated controls distinguish geometry-dependent log survival from universal critical scaling. Finite travel, friction, torsion, cam inertia coupling, nonideal angular profile and nonuniform preparation are real limitations. Ideal Hamiltonian, prescribed lever family, no empirical validation, no independent CI replay, incomplete auxiliary retrieval. No substantial fundamental discovery established. Manager handoff: audit exact fixed-energy flux map and shrinking-aperture asymptotic; contrast the zero-flux measure of dynamically adjustable balance escape with I58 fixed-balanced Noether drift; do not equate logarithmic aperture survival with zeta decay. P1/G1 OPEN. RESUME HERE: retire prescribed adjustable lever as an arithmetic selector; only pursue a native interaction that independently generates the order of its balance zero or an independently measurable flux hierarchy rather than another profile sweep. No notification warranted.
+
+
+## P-I60 — 2026-12-04 — crossed orientation geometry generates logarithmic aperture correction, cut off by tilt
+
+Preflight: AGENTS, RESEARCH_STATE cb6b54a1, RESEARCH_LOG 8b070977, RESEARCH_PROTOCOL ca67d897, CONTINUITY 61459cf, BOARD M60 d2a59d12a6f8b7eb9fa1bffc7c110e9cbf9783be, MANUSCRIPT 2b150e6c, OBLIGATIONS I59 dc81574184420474a1dc98dcae94cea4326ff0ed, CERTIFICATION C65/C66 3df99a3679cc16eb942b5a17a4a9b4fcde941d0a read (relevant passages/tails). Searched BOARD, OBLIGATIONS, CRITICAL_THRESHOLD 64f1e0be, SPIRAL_INTERACTIONS 63cdcb79 for gimbal, crossed lever, product/intersecting zeros, coarea, orthogonal planes; no matching mechanism in these records. Full auxiliary history and original transcripts not exhaustively recovered. I59 already establishes single-angle flux and order-dependent power; here two orientation planes generate a crossing of zero sets and logarithmic correction, not another single-profile sweep. C65/C66 and I59 promoted separately per manager audit; M60 not promoted. No old Cathedral records, gates, workflows or schedules changed.
+
+Model: two unit directions confined to planes with common line e1 and plane angle alpha: u=(cos theta,sin theta,0), v=(cos beta,cos alpha sin beta,sin alpha sin beta). Their dot product b=cos theta cos beta+eta sin theta sin beta with eta=cos alpha. A reciprocal ideal spring transducer extends by q b for slider displacement q, with two freely moving orientation angles and inertias I1,I2. H=P²/(2M)+p1²/(2I1)+p2²/(2I2)+kq²b²/2, M,Ij,k>0. Both torque reactions -kq² b partial_j b included; Pdot=-kq b². Autonomous Hamilton equations conserve energy exactly, no imposed time or zeta frequencies. Ideal transducer law, not a claim free rigid bodies automatically realize coupling. Angles and eta dimensionless; q length, k energy/length²; delta=sqrt(2E/k)/R dimensionless.
+
+Exact flux: I59 transverse backward-section argument applies with both rotors: Pdot<=0 on positive q; positive P backward increases; unique finite backward hit. Delta(E-H) P/M integrated over outward P gives 1 on allowed angular momenta; ellipse area in (p1,p2) is 2pi sqrt(I1 I2)(E-kR²b²/2)_+. Normalized q=0 outward flux reaching R on first excursion is F(delta,eta)=average_{theta,beta}(1-b²/delta²)_+. Independent of inertias and M for this energy-shell flux preparation, not for crossing times or other preparations. For each theta, conditional b=A cos(beta-beta0), A=sqrt(cos²theta+eta² sin²theta). Define J(v)=average_beta (1-cos²beta/v²)_+. For v>=1, J=1-1/(2v²); for 0<v<=1, J=(2v/pi) integral_0^1 (1-u²)/sqrt(1-v²u²) du =4v/(3pi) hypergeom(1/2,1/2;5/2;v²). Hence F=(2/pi) integral_0^(pi/2) J(delta/sqrt(sin²x+eta²cos²x)) dx. Exact governing equation.
+
+For fixed 0<eta<=1, uniform expansion J(v)=4v/(3pi)+O(v³) gives F/delta -> (8/(3pi²)) K(1-eta²), K(m)=integral_0^(pi/2)(1-m sin²x)^(-1/2) dx (parameter convention). For orthogonal planes eta=0, split at arcsin delta. First interval contributes O(delta); second uses J(v)=4v/(3pi)+O(v³) uniformly up to v=1 (hypergeometric remainder divided by v² bounded). Integral delta³ csc³ x from arcsin delta to pi/2 is O(delta). Integral csc x is log(1/delta)+O(1). Thus F(delta,0)=(8/(3pi²)) delta log(1/delta)+O(delta). Any fixed nonzero tilt cuts off the growing logarithm; at orthogonality zero set has transverse crossings of two nodal families. Power-law control squared coplanar projection b=cos²(theta-beta), a deliberately different transducer, gives F/sqrt(delta)->8/(5pi) by scaling near zeros and integrating (1-u^4). In log aperture T=log(R/sqrt(2E/k)), orthogonal survival is (8/(3pi²)) T exp(-T)+O(exp(-T)); tilted survival is C(eta)exp(-T)+o(exp(-T)). Neither is physical time, arithmetic energy, zeta amplitude, or RH. No novelty claim relative to established singular-volume asymptotics.
+
+Executed local Python/NumPy/SciPy: 20 small-delta quadratures, 15 finite-aperture quadratures, 4 squared projection quadratures; 4096 common random flux preparations x 5 geometries x 2 steps = 40960 trajectories, t<=20, stopped at q=8 or first turn. M=I1=I2=k=E=1 in consistent units. All programmed assertions passed. Max absolute energy error .0005196946618095666, max refinement difference .00048828125 in fraction. F/delta at delta=1e-2,1e-3,1e-4,1e-5:
+eta=0: 1.9790933071,2.6012210077,3.2233559622,3.8454910197; predicted log slope .2701898230.
+eta=.01: 1.6567514857,1.6191373089,1.6188691664,1.6188664907; predicted limit 1.6188664637.
+eta=phi^-2=.38196601125: .6489711000,.6489501894,.6489499803,.6489499782; limit .6489499782.
+eta=1: .4244174258,.4244132240,.4244131820,.4244131816; limit .4244131816.
+seeded random eta=.7733802891: .4806273910,.4806211363,.4806210738,.4806210732; limit .4806210732.
+Squared projection F/sqrt(delta): .5099042549,.5093564696,.5093018812,.5092964242; limit .5092958179. No fitted exponents.
+R=2,4,8 theoretical vs fine finite-time sample fractions: eta=0 [.59248656,.36031748,.21286499] vs [.60229492,.36669922,.20800781]; .01 [.59244174,.36021068,.21264056] vs [.60375977,.36669922,.20751953]; golden [.52819334,.24144895,.11594363] vs [.53857422,.24340820,.11425781]; coplanar [.31830989,.15200843,.07526321] vs [.31469727,.15185547,.07031250]; random [.36989888,.17288315,.08531646] vs [.36669922,.16772461,.08349609]. Respectively 8,7,2,6,5 trajectories active at horizon. Empirical upper tolerance .04 is loose and not a statistical proof; exact flux separately derived.
+
+Executed source (first block):
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.special import hyp2f1,ellipk
+rng=np.random.default_rng(601204)
+phi=(1+np.sqrt(5))/2
+eta_list=[0.,.01,phi**-2,1.,rng.uniform(.1,.9)]
+def F(d,e):
+ def j(x):
+  a=np.hypot(np.sin(x),e*np.cos(x)); v=d/a if a else np.inf
+  return 1-.5/v**2 if v>=1 else 4*v/(3*np.pi)*hyp2f1(.5,.5,2.5,v*v)
+ points=[np.arcsin(np.sqrt((d*d-e*e)/(1-e*e)))] if e<d<1 else []
+ return 2/np.pi*quad(j,0,np.pi/2,points=points,epsabs=1e-13,epsrel=1e-10,limit=300)[0]
+for e in eta_list:
+ vals=[F(d,e)/d for d in [1e-2,1e-3,1e-4,1e-5]]
+ if e:
+  target=8/(3*np.pi**2)*ellipk(1-e*e);assert abs(vals[-1]/target-1)<1e-6
+ else:
+  target=8/(3*np.pi**2);assert abs((vals[-1]-vals[-2])/np.log(10)/target-1)<1e-5
+ print('flux',e,vals,'target',target)
+N=4096; th0=rng.uniform(0,2*np.pi,(2,N));ang=rng.uniform(0,2*np.pi,N);rad=np.sqrt(2*rng.random(N));w0=rad*np.array([np.cos(ang),np.sin(ang)]);p0=np.sqrt(2-rad*rad);Rs=np.array([2.,4.,8.]);maxE=0.;maxRef=0.
+for e in eta_list:
+ def acc(q,t):
+  c,s=np.cos(t),np.sin(t);b=c[0]*c[1]+e*s[0]*s[1]; db=np.array([-s[0]*c[1]+e*c[0]*s[1],-c[0]*s[1]+e*s[0]*c[1]])
+  return -q*b*b,-q*q*b*db,b
+ counts=[]
+ for dt in [.005,.0025]:
+  q=np.zeros(N);t=th0.copy();p=p0.copy();w=w0.copy();reach=q.copy();ids=np.arange(N)
+  for _ in range(round(20/dt)):
+   if not len(ids):break
+   x=q[ids];a=t[:,ids];v=p[ids];z=w[:,ids];f,g,_=acc(x,a);v+=dt*f/2;z+=dt*g/2;x+=dt*v;a+=dt*z;f,g,b=acc(x,a);v+=dt*f/2;z+=dt*g/2
+   maxE=max(maxE,float(np.max(abs((v*v+np.sum(z*z,axis=0)+x*x*b*b)/2-1))))
+   q[ids]=x;t[:,ids]=a;p[ids]=v;w[:,ids]=z;reach[ids]=np.maximum(reach[ids],x);ids=ids[(v>0)&(x<8)]
+  counts.append(np.array([(reach>=R).mean() for R in Rs]))
+ exact=np.array([F(np.sqrt(2)/R,e) for R in Rs]);assert np.all(counts[-1]<=exact+.04)
+ maxRef=max(maxRef,float(np.max(abs(counts[0]-counts[1]))));print('trajectory',e,exact,counts[-1],len(ids))
+print('maxE',maxE,'maxRef',maxRef,'trajectories',N*2*len(eta_list));assert maxE<.003 and maxRef<.01
+~~~
+Second executed block (no assertion):
+~~~python
+from scipy.integrate import quad
+import numpy as np
+for d in [1e-2,1e-3,1e-4,1e-5]:
+ f=2/np.pi*quad(lambda u: (1-np.sin(u)**4/d**2),0,np.arcsin(np.sqrt(d)),epsabs=1e-13)[0]
+ print(d,f/np.sqrt(d))
+~~~
+
+Physical discriminator: calibrated reciprocal slider and two free orientation transducers, independently map spring extension law and angle eta, uniformly prepare angles and ellipse momenta at fixed E, measure first-excursion reach fractions and shotwise energy. Predict R F grows logarithmically at exact orthogonality, saturates for fixed tilt; compare squared projection, coplanar, random tilt. Finite travel, nonideal transducer, friction, angle error, finite horizon, sampling and nonuniform flux limit applicability. Investigator selected planes and coupling; no spontaneous generation, no arithmetic spectrum, no lab validation or independent CI replay. Scoped exact mathematics pending independent audit. No substantial fundamental discovery or broad RH-as-physics falsification. Manager handoff: audit two-rotor ellipse flux and singular log coefficient, separate geometry from arithmetic and log aperture from time. RESUME HERE: retire prescribed aperture sweeps; only investigate a native dynamical mechanism maintaining singular alignment without imposing it, with independent observable distinct from first-excursion survival. P1/G1 OPEN. No notification warranted.
