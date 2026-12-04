@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T09:40:51Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T09:43:36Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -35,7 +35,7 @@ Paused: **False**
 | `2026-12-04_s2_gate_a_ledger` | s2 | P2.1 | classification | pending | ✅ pass |
 | `2026-12-04_s1_map_spec` | s1 | P1.1 | lemma | pending | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | pending (red-team audit; needs an independent re-derivation by a later session or the Lead) | ✅ pass |
-| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ❌ fail |
+| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |
 
 ## Compute farm
 

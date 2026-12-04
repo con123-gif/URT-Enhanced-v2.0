@@ -1,2 +1,1 @@
-VIOLATION: results/2026-12-04_s2_gate_a_ledger/check.toml: gating checks must have timeout_seconds <= 300
-team structure: 8 lanes, 5 checks, 1 jobs, 1 violations
+team structure: 8 lanes, 5 checks, 1 jobs, 0 violations
