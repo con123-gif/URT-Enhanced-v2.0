@@ -12460,3 +12460,126 @@ for n in (64,256,1024,4096,16384):
  med=np.median(v,axis=0);pred=np.array([np.cosh(a)/3,np.sqrt(.03)/np.cosh(a)**1.5]);print('paired local',n,med,pred)
  if n==16384:assert np.max(abs(med/pred-1))<.005
 ~~~
+
+
+## C64 — 2026-12-04 — independent M57 certification: phase-invariant force cap and reciprocal detuning response
+
+Hypothesis: a prepared coherent chiral wave cannot rearrange the substrate by its own reciprocal bond forces, but a physically measurable symmetry-breaking detuning may restore force. Preflight AGENTS, state d5399d3e, log 65e391bc, protocol ca67d897, continuity 61459cf; M57 board tail and C63 checked. M56/C63 fixed geometry and earlier filled-band Peierls AS26–28 are distinct; this is single coherent amplitude, not a fermion band. No Cathedral gate changes, no CI registration, no schedule changes. No exhaustive historical or literature priority search.
+
+Independent proof: for real bipartite H(q), C=Gamma K, C^2=1, C H C=-H. Antilinearity then gives C(-iH)C=-iH. Both psi and C psi solve the same linear equation along the actual realized q trajectory, so C-real initial states remain C-real for arbitrary q. Since every derivative H_j is C-odd Hermitian, a C-real state's real expectation is its own negative. Hence all reciprocal bond forces vanish identically, even when the state leaves its instantaneous zero eigenspace. Norm and total Hamiltonian are conserved; an independent constant positive carrier shift adds conserved norm times carrier and has no mechanical force. For bounded couplings choose carrier above row-sum bound. This independently accepts M57's exact scope.
+
+Phase-invariant extension: define Q=psi^T Gamma psi for normalized psi. Q is conserved when H is real bipartite, because H^T Gamma+Gamma H=0. For an arbitrary global phase theta write exp(-i theta)psi=u+i v with C-real u,v. Then Q exp(-2i theta)=||u||²-||v||²+2i<u,v>. Choosing theta=arg(Q)/2 maximizes ||u||²-||v||² and makes u,v orthogonal, with epsilon_min²=||v||²=(1-|Q|)/2 (if Q=0 any phase is equally optimal). For a C-odd Hermitian derivative, same-sector expectations vanish; the cross term obeys 2 D_j ||u|| ||v|| by Cauchy-Schwarz, D_j=operator norm of derivative. Consequently exact global-phase-invariant |F_j| <= D_j sqrt(1-|Q|²). For a two-site unit-norm state, |Q|²=1-x² with x=2 Re(psi_1* psi_2); this cap is attained identically for its single bond. No false brightness due to common carrier phase.
+
+Symmetry-breaking extension: split a general Hermitian generator into C-odd and C-even pieces. Subtract any real scalar c(t)I by a common phase. In a C-real basis the odd generator is imaginary skew and the even piece V(t)-cI real symmetric. The real and imaginary components satisfy u_dot=A u+V v, v_dot=A v-V u, A real skew (after scalar removal). Thus |d||v||/dt| <= ||V|| sqrt(1-||v||²) where differentiable; integrate the angle arcsin ||v|| (or use the spherical distance bound at endpoints). Start in the optimizing phase and choose c(t) as the midpoint of extreme eigenvalues of the even part. For alpha0=arcsin sqrt((1-|Q0|)/2) and L(t)=integral_0^t (lambda_max(V)-lambda_min(V))/2 ds, the bond force satisfies |F_j(t)| <= D_j(t) sin(min(pi/2,2 alpha0+2 L(t))) for C-odd derivatives, because while alpha0+L<=pi/4 the optimized angle is no larger than that of the transported phase, and afterward the trivial norm bound applies. Direct q-dependent C-even forces are NOT covered. This is a finite-time upper bound, not an asymptotic stability theorem. For a two-site antisymmetric onsite detuning d,-d, L=|d|t; common detuning does not enter. No zeta or arithmetic input.
+
+Independent physical control: two-site real reciprocal hopping J(q), detuning d,-d, one mechanical oscillator with mass 1, stiffness k>0. Bloch vector r=(x,y,z), |r|=1, H=J(q) sigma_x+d sigma_z, r_dot=2(J,0,d) cross r, q_dot=p, p_dot=-kq-J'(q)x. Hamiltonian E=(p²+kq²)/2+Jx+dz+6 (positive carrier for these bounded couplings). Time dimensionless tau=g t_phys; energy scale E_unit, coordinate scale q_unit, mechanical mass E_unit/(g² q_unit²), detuning frequency g d, force E_unit/q_unit times dimensionless force. At initial r=(0,0,1), x_dot=0 and x_ddot=4d J(q0), so F(t)=-2 d J(q0)J'(q0)t²+O(t³). This coefficient applies even to a moving mechanical coordinate. A sign reversal of detuning reverses leading force. If d=0 and x=0, x is conserved and mechanical response remains exactly free; if x nonzero at d=0, x is constant and force is ordinary potential-gradient feedback. These are known Bloch/symmetry mechanisms, not a priority claim or arithmetic discovery.
+
+Executed independent exact-subflow Strang splitting, not manager RK4: mechanical harmonic flow at half-step; full wave rotation at fixed q with exact integral of x giving simultaneous reciprocal momentum kick; half mechanical flow. Each subflow is the exact Hamiltonian flow of its split Hamiltonian and preserves wave norm. Energy assessed by full physical Hamiltonian (including constant carrier), not presumed exactly conserved by the split numerical map. Three constitutive controls (bounded exponential, alternative bounded power, seeded random multiplier), 4 matched initial mechanical samples per kind, six detuning/phase preparations, two time resolutions; extra early-time physical trajectories. Parameters and initial conditions selected by investigator. All assertions succeeded. Algebraic tests use independent random complex vectors, not a physical ensemble or proof.
+
+Executed numerical receipt:
+~~~json
+{
+  "algebraicSamples": 2000,
+  "phaseErr": 3.3306690738754696e-16,
+  "forceExcess": 0,
+  "trajectories": 144,
+  "shortTrajectories": 108,
+  "maxEnergy": 0.0000036009650680350717,
+  "maxBloch": 1.199040866595169e-14,
+  "maxForceBoundExcess": 2.7755575615628914e-16,
+  "darkForce": 0,
+  "darkMechanicalError": 2.964295475749168e-14,
+  "brightForce": [
+    0.024444473926671324,
+    0.5521078866070314
+  ],
+  "brightMechanicalResponse": [
+    0.026055733100901507,
+    0.701823339714237
+  ],
+  "energyRefinement": [
+    3.9980783581969703,
+    4.000427761944378
+  ],
+  "shortRelativeErrors": [
+    0.0034368367528623267,
+    0.0017347372160199104,
+    0.0008713911384585771
+  ]
+}
+~~~
+
+Limitations: finite two-site model, no self-assembly, no continuum or many-body stability result, no calibrated laboratory measurement, no independent CI or error enclosure. No arithmetic log spectrum emerges; no claim of a fundamental law or broad decisive falsification. The analytic phase-invariant bound is general under stated C-odd force premise, but detuning-control simulation is two-site only. Physical discriminator: calibrate hopping and its displacement derivative, prepare a single-site coherent excitation, reverse the differential onsite detuning and measure initial mechanical acceleration difference after subtracting wave-off control. Predicted leading force proportional to detuning times elapsed time squared; common carrier shift must leave it unchanged in the reduced model. At finite phase noise measure |Q| via demodulated quadratures rather than selecting an arbitrary reference phase. Manager handoff: M57 accepted exactly; use phase-invariant cap and differential-detuning test rather than further chiral parameter sweeps. Preserve other lanes; P1/G1 open. No notification warranted.
+
+Exact executed JS (save c64.js, node c64.js):
+~~~javascript
+function certificate(){
+ let seed=641204;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.sqrt(dot(a,a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const assert=(x,msg)=>{if(!x)throw Error(msg)};
+ // Independent algebraic identity tests in C-real coordinates, C=conjugation.
+ let phaseErr=0,forceExcess=0;
+ for(let i=0;i<2000;i++){
+  let u=Array.from({length:8},()=>2*rnd()-1),v=u.map(()=>2*rnd()-1),s=Math.sqrt(dot(u,u)+dot(v,v));u=u.map(x=>x/s);v=v.map(x=>x/s);
+  let a=dot(u,u)-dot(v,v),b=2*dot(u,v),Q=Math.hypot(a,b),theta=Math.atan2(b,a)/2,c=Math.cos(theta),f=Math.sin(theta);
+  let U=u.map((x,j)=>c*x+f*v[j]),V=v.map((x,j)=>c*x-f*u[j]); // fix sign below: imag=e^-i theta (u+i v)
+  V=v.map((x,j)=>c*x-f*u[j]);
+  phaseErr=Math.max(phaseErr,Math.abs(dot(V,V)-(1-Q)/2),Math.abs(dot(U,V)));
+  // H_j=i times real skew with support on coordinates 0,1, operator norm 1
+  let F=2*(u[0]*v[1]-u[1]*v[0]);
+  forceExcess=Math.max(forceExcess,Math.abs(F)-Math.sqrt(Math.max(0,1-Q*Q)));
+ }
+ assert(phaseErr<1e-13&&forceExcess<1e-13,"phase identity");
+ function bond(q,b,kind){let z=Math.tanh(q),d=1-z*z;return kind==="power"?[b*(1+.3*z)**2,b*.6*(1+.3*z)*d]:[b*Math.exp(.45*z),b*.45*Math.exp(.45*z)*d]}
+ function sim(par,d,x0,dt,T=10){
+  let {q0,p0,k,b,kind}=par,q=q0,p=p0,r=[x0,0,Math.sqrt(1-x0*x0)];
+  let E=()=>.5*(p*p+k*q*q)+bond(q,b,kind)[0]*r[0]+d*r[2]+6;
+  let Ei=E(),energy=0,bloch=0,force=0,mech=0,excess=0,short=null;
+  let w=Math.sqrt(k);
+  function mechStep(h){let c=Math.cos(w*h),s=Math.sin(w*h),Q=q;q=c*q+s*p/w;p=c*p-w*s*Q}
+  let steps=Math.round(T/dt);
+  for(let j=0;j<=steps;j++){
+   let t=j*dt,[J,D]=bond(q,b,kind),F=-D*r[0];
+   energy=Math.max(energy,Math.abs(E()-Ei)/Ei);bloch=Math.max(bloch,Math.abs(dot(r,r)-1));force=Math.max(force,Math.abs(F));
+   let cap=Math.abs(D)*Math.sin(Math.min(Math.PI/2,Math.asin(Math.abs(x0))+2*Math.abs(d)*t));
+   excess=Math.max(excess,Math.abs(F)-cap);
+   mech=Math.max(mech,Math.abs(q-(q0*Math.cos(w*t)+p0*Math.sin(w*t)/w)));
+   if(j===steps)break;
+   mechStep(dt/2);
+   [J,D]=bond(q,b,kind);let omega=2*Math.hypot(J,d),n=[2*J/omega,0,2*d/omega],nr=dot(n,r),nxr=cross(n,r),c=Math.cos(omega*dt),s=Math.sin(omega*dt),oneMinusC=2*Math.sin(omega*dt/2)**2;
+   // exact coupled wave + mechanical momentum subflow, with q fixed
+   let ix=n[0]*nr*dt+(r[0]-n[0]*nr)*s/omega+nxr[0]*oneMinusC/omega;
+   p-=D*ix;
+   r=r.map((a,i)=>a*c+nxr[i]*s+n[i]*nr*oneMinusC);
+   mechStep(dt/2);
+  }
+  assert(bloch<2e-11&&excess<2e-10,"norm or force bound");
+  if(d===0&&x0===0)assert(force<1e-13&&mech<2e-11,"dark");
+  return {energy,bloch,force,mech,excess,final:[q,p,...r]};
+ }
+ let rows=[],refine=[],dark=[],bright=[],short=[];
+ for(let kind of ["exp","power","random"])for(let sample=0;sample<4;sample++){
+  let par={kind,q0:.6*(rnd()-.5),p0:.6*(rnd()-.5),k:.8+1.2*rnd(),b:kind==="random"?.7+.6*rnd():1};
+  for(let [d,x] of [[0,0],[0,.2],[.03,0],[.2,0],[-.5,0],[.5,.2]]){
+   let a=sim(par,d,x,.02),b=sim(par,d,x,.01);
+   rows.push(a,b);if(d===0&&x===0)dark.push(b);else bright.push(b);
+   if(a.energy>1e-10)refine.push(a.energy/b.energy);
+   assert(b.energy<1e-4,"energy drift");
+   // Independent early-time quadratic test from exact Bloch derivative (not frozen q).
+   if(d!==0&&x===0){
+    let [J,D]=bond(par.q0,par.b,kind),pred=-2*D*J*d;
+    for(let h of [.02,.01,.005]){
+     let r=sim(par,d,0,h/10,h),q=r.final[0],actual=-bond(q,par.b,kind)[1]*r.final[2]/(h*h);
+     short.push({h,rel:Math.abs(actual/pred-1)});
+    }
+   }
+  }
+ }
+ const M=(r,k)=>Math.max(...r.map(x=>x[k])),m=(r,k)=>Math.min(...r.map(x=>x[k]));
+ let shortMax=[.02,.01,.005].map(h=>M(short.filter(x=>x.h===h),"rel"));
+ assert(shortMax[2]<.01&&shortMax[2]<shortMax[0],"early coefficient");
+ assert(Math.min(...refine)>3.5&&Math.max(...refine)<4.5,"second-order energy refinement");
+ return {algebraicSamples:2000,phaseErr,forceExcess,trajectories:rows.length,shortTrajectories:short.length,maxEnergy:M(rows,"energy"),maxBloch:M(rows,"bloch"),maxForceBoundExcess:M(rows,"excess"),darkForce:M(dark,"force"),darkMechanicalError:M(dark,"mech"),brightForce:[m(bright,"force"),M(bright,"force")],brightMechanicalResponse:[m(bright,"mech"),M(bright,"mech")],energyRefinement:[Math.min(...refine),Math.max(...refine)],shortRelativeErrors:shortMax};
+}
+console.log(JSON.stringify(certificate(),null,2));
+~~~
