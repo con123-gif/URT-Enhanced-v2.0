@@ -1,0 +1,16 @@
+[0] Q167 (runs Q166, Q165) executed unmodified; all assertions passed (10 s)
+[1] EXACT: moves are reversible (size_c N[c][k] = size_k N[k][c], level steps of 1), so K' = K T^T; K = L diag(pi) / q is beta-free (rows (1), (1/(2-p), (1-p)/(2-p)), (1), (2/17, 15/17), (2/7, 5/7)); |t|, |t'| <= ||u||_inf
+[1'] direct definitions K = L diag(pi)/q and (LT) diag(pi)/q overlap K and K T^T at 4 rational x (100 entries each); K' rows sum to 1; T pi = pi
+[6] FLOAT CONSISTENCY (not part of the proof): at 2000 random u in the 1/2-cube, beta = -9/10, G(u) <= ||u||^2 max(Q2, F); max(G - bound) = -1.972e-09
+    [-9/10, -1147/1280]: 4 beta-pieces, 162462 boxes, 4 s
+[4] Q180 module loaded unmodified; cube test switched to max r <= 3/2 min r (tilted cube lemma + [3])
+    ... {'boxes': 1000000, 'ival': 266440, 'taylor': 158654, 'outside': 74901, 'cube': 0, 'dneg': 4, 'centred': 31421, 'fallback': 19827} 1037 s, stack 9
+    ... {'boxes': 2000000, 'ival': 521337, 'taylor': 339842, 'outside': 138815, 'cube': 0, 'dneg': 6, 'centred': 49423, 'fallback': 40525} 2083 s, stack 11
+    ... {'boxes': 3000000, 'ival': 643656, 'taylor': 670597, 'outside': 185741, 'cube': 0, 'dneg': 6, 'centred': 263755, 'fallback': 59984} 3975 s, stack 11
+    ... {'boxes': 4000000, 'ival': 791809, 'taylor': 966549, 'outside': 241636, 'cube': 0, 'dneg': 6, 'centred': 379156, 'fallback': 81217} 5478 s, stack 11
+    ... {'boxes': 5000000, 'ival': 857441, 'taylor': 1375287, 'outside': 267264, 'cube': 0, 'dneg': 6, 'centred': 665309, 'fallback': 90774} 7729 s, stack 15
+    ... {'boxes': 6000000, 'ival': 1153522, 'taylor': 1524297, 'outside': 322173, 'cube': 0, 'dneg': 6, 'centred': 681924, 'fallback': 104824} 8724 s, stack 15
+    ... {'boxes': 7000000, 'ival': 1198397, 'taylor': 1953383, 'outside': 346722, 'cube': 1488, 'dneg': 6, 'centred': 1032372, 'fallback': 116011} 11228 s, stack 19
+    ... {'boxes': 8000000, 'ival': 1200903, 'taylor': 2430556, 'outside': 347768, 'cube': 20764, 'dneg': 6, 'centred': 1617908, 'fallback': 116383} 14734 s, stack 17
+[4] THEOREM (complement slab, enlarged cube): for every real beta in [-9/10, -1147/1280] and every orbit-invariant start w != pi_beta with tilt preimage 1/8 <= s_4 <= 1/2, Dt(Tw) < Dt(w). Boxes {'boxes': 8786869, 'ival': 1255615, 'taylor': 2747172, 'outside': 366060, 'cube': 24588, 'dneg': 6, 'centred': 1847349, 'fallback': 122465} in 16525 s
+ALL CHECKS PASSED: Q181 rest (16642 s)
