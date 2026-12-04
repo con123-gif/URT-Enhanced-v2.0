@@ -1,0 +1,86 @@
+Part A — hidden carrier H8 rebuilt from cathedral_engine
+  ok   20 icosahedron faces
+  ok   A1 P3 symmetric
+  ok   A1 P3 idempotent
+  ok   A1 rank P3 = 4
+  ok   A1 P5 symmetric
+  ok   A1 P5 idempotent
+  ok   A1 rank P5 = 4
+  ok   A1 Ph symmetric
+  ok   A1 Ph idempotent
+  ok   A1 rank Ph = 8
+  ok   A1 P3 P5 = 0
+  ok   A1 P3 + P5 = Ph
+  ok   A2 120 distinct face permutations of I_h
+  ok   A2 every I_h face permutation commutes with P3 and P5
+  ok   A3 A5 character on im P3 and on im P5 = chi_4 = (4, 0, 1, -1, -1), all 60 rotations
+  ok   A4 central inversion found (matrix -1)
+  ok   A4 C P3 = -P3 (4_3 inversion-odd)
+  ok   A4 C P5 = +P5 (4_5 inversion-even)
+  ok   A5 Ph M^T M Ph = 2 Ph (U_h isometric on H8)
+  ok   A5 64-history carriers H3, H5, P8 have ranks 4, 4, 8
+Part B1 — exact characters of bidegree-(p,q) source functions on H8 (Newton's identities)
+  ok   B1 tr(g | H8) = 2 chi_4(g) for all 60 rotations
+  ok   B1 75 multiplicities m_W(p,q) (p+q <= 4, W in ['1', '3', "3'", '4', '5']) are non-negative integers, even + odd = total
+  ok   B1 sum_W m_W(p,q) dim W = dim Sym^p(8) dim Sym^q(8) for every bidegree
+Part B2 — independent exact nullspace computation (python-flint fmpq_mat)
+  ok   B2 rational basis of H8 (8 columns of Ph)
+  ok   B2 two generators of the 60 rotations found by closure
+  ok   B2 rho(C)^2 = 1
+  ok   B2 (1,0): A5-invariants 0 = 0 inversion-even + 0 inversion-odd; character formula (0, 0, 0) (8-dim space, 0.0 s)
+  ok   B2 (0,1): A5-invariants 0 = 0 inversion-even + 0 inversion-odd; character formula (0, 0, 0) (8-dim space, 0.0 s)
+  ok   B2 (2,0): A5-invariants 3 = 2 inversion-even + 1 inversion-odd; character formula (3, 2, 1) (36-dim space, 0.0 s)
+  ok   B2 (1,1): A5-invariants 4 = 2 inversion-even + 2 inversion-odd; character formula (4, 2, 2) (64-dim space, 0.1 s)
+  ok   B2 (3,0): A5-invariants 4 = 2 inversion-even + 2 inversion-odd; character formula (4, 2, 2) (120-dim space, 0.2 s)
+  ok   B2 (2,1): A5-invariants 6 = 3 inversion-even + 3 inversion-odd; character formula (6, 3, 3) (288-dim space, 1.1 s)
+  ok   B2 (1,2): A5-invariants 6 = 3 inversion-even + 3 inversion-odd; character formula (6, 3, 3) (288-dim space, 1.1 s)
+  ok   B2 (0,3): A5-invariants 4 = 2 inversion-even + 2 inversion-odd; character formula (4, 2, 2) (120-dim space, 0.2 s)
+  ok   B2 (2,2): A5-invariants 29 = 17 inversion-even + 12 inversion-odd; character formula (29, 17, 12) (1296-dim space, 27.6 s)
+Part B3 — regressions against the archive
+  ok   B3 no A5-invariant vector in H8 (Q53 certificate B1)
+  ok   B3 neutral quadratic A5-invariant sources: 4 = 2 even (P3, P5) + 2 odd (K0, K0^T) (Q53 Thm B)
+  ok   B3 Hom_A5(H8, 4) = 2: symmetry alone leaves two intertwiners (RESEARCH_STATE §5)
+Part C1 — v61 route: A5-invariant source factor, by U(1) charge 2(p - q) of the source function
+         charge -8: (0,4): 11 [7 even, 4 odd]
+         charge -6: (0,3): 4 [2 even, 2 odd]
+         charge -4: (0,2): 3 [2 even, 1 odd]; (1,3): 20 [10 even, 10 odd]
+         charge -2: (0,1): 0 [0 even, 0 odd]; (1,2): 6 [3 even, 3 odd]
+         charge +0: (0,0): 1 [1 even, 0 odd]; (1,1): 4 [2 even, 2 odd]; (2,2): 29 [17 even, 12 odd]
+         charge +2: (1,0): 0 [0 even, 0 odd]; (2,1): 6 [3 even, 3 odd]
+         charge +4: (2,0): 3 [2 even, 1 odd]; (3,1): 20 [10 even, 10 odd]
+         charge +6: (3,0): 4 [2 even, 2 odd]
+         charge +8: (4,0): 11 [7 even, 4 odd]
+  ok   C1 charge +0: first non-empty non-constant class (1,1), dimension 4
+  ok   C1 charge +2: first non-empty non-constant class (2,1), dimension 6
+  ok   C1 charge -2: first non-empty non-constant class (1,2), dimension 6
+  ok   C1 charge +4: first non-empty non-constant class (2,0), dimension 3
+  ok   C1 charge -4: first non-empty non-constant class (0,2), dimension 3
+  ok   C1 charge +6: first non-empty non-constant class (3,0), dimension 4
+  ok   C1 charge -6: first non-empty non-constant class (0,3), dimension 4
+  ok   C1 charge +8: first non-empty non-constant class (4,0), dimension 11
+  ok   C1 charge -8: first non-empty non-constant class (0,4), dimension 11
+  ok   C1 charge +-2 at degree 1 is EMPTY: no A5-invariant source linear in y or ybar
+Part C2 — Hopf route (CONDITIONAL on the Q55 eigenvalue-15 targets being the A5 irrep 4; not rebuilt here)
+         Hom_A5(+2 <- b : bidegree (1,0), 4) = 2 [1 even, 1 odd]
+         Hom_A5(-2 <- bbar : bidegree (0,1), 4) = 2 [1 even, 1 odd]
+         Hom_A5(+4 <- b b : bidegree (2,0), 4) = 3 [2 even, 1 odd]
+         Hom_A5(-4 <- bbar bbar : bidegree (0,2), 4) = 3 [2 even, 1 odd]
+  ok   C2 Hom_A5(., 4) dimensions for the Q60 charge typing: 2, 2, 3, 3
+Full multiplicity table m_W(p,q) [total (even, odd)]:
+         (0,0): 1:1(1,0)  3:0(0,0)  3':0(0,0)  4:0(0,0)  5:0(0,0)
+         (1,0): 1:0(0,0)  3:0(0,0)  3':0(0,0)  4:2(1,1)  5:0(0,0)
+         (0,1): 1:0(0,0)  3:0(0,0)  3':0(0,0)  4:2(1,1)  5:0(0,0)
+         (2,0): 1:3(2,1)  3:1(0,1)  3':1(0,1)  4:3(2,1)  5:3(2,1)
+         (1,1): 1:4(2,2)  3:4(2,2)  3':4(2,2)  4:4(2,2)  5:4(2,2)
+         (0,2): 1:3(2,1)  3:1(0,1)  3':1(0,1)  4:3(2,1)  5:3(2,1)
+         (3,0): 1:4(2,2)  3:6(3,3)  3':6(3,3)  4:10(5,5)  5:8(4,4)
+         (2,1): 1:6(3,3)  3:14(7,7)  3':14(7,7)  4:22(11,11)  5:22(11,11)
+         (1,2): 1:6(3,3)  3:14(7,7)  3':14(7,7)  4:22(11,11)  5:22(11,11)
+         (0,3): 1:4(2,2)  3:6(3,3)  3':6(3,3)  4:10(5,5)  5:8(4,4)
+         (4,0): 1:11(7,4)  3:14(6,8)  3':14(6,8)  4:25(13,12)  5:27(15,12)
+         (3,1): 1:20(10,10)  3:48(24,24)  3':48(24,24)  4:68(34,34)  5:76(38,38)
+         (2,2): 1:29(17,12)  3:61(29,32)  3':61(29,32)  4:89(45,44)  5:109(57,52)
+         (1,3): 1:20(10,10)  3:48(24,24)  3':48(24,24)  4:68(34,34)  5:76(38,38)
+         (0,4): 1:11(7,4)  3:14(6,8)  3':14(6,8)  4:25(13,12)  5:27(15,12)
+elapsed 31.0 s
+PASS (executed): Parts A, B1, B2, B3, C1 exact; C2 printed as a conditional representation count

@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T09:10:12Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T09:19:23Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | Steer the programme: promote reviewed results, re-rank PROGRAMME.md, write LEAD DIRECTIVEs, digest to Con. |  |
-| s1 | working since 2026-12-04T09:06:43Z | P1.1 — MAP_SPEC.md: the §5 object as a finite constraint system, every constraint traced to its source file, each marked linear or nonlinear |  |
+| s1 | idle | P1.2 (v61 route): the exact linear solution space (dimension and basis) of the smallest admissible | 2026-12-04 09:17 UTC — s1 — P1.1 — LEMMA — MAP_SPEC: the §5 map as a typed constraint system; A5-invariant source spaces through degree 4 |
 | s2 | idle | P2.1 — one ledger table of every Gate A obstruction (Q58–Q127): undetermined datum × hypotheses × certificate; find the premise combinations |  |
 | s3 | idle | P3.1 — the six admissible observables of conditional.observable_nonuniqueness as explicit functionals, each tested exactly against the axiom |  |
 | s4 | idle | P4.2. Classify the A5-equivariant Lie brackets on V = 1 ⊕ 3 ⊕ 3′ ⊕ 5. Write the 14-dim space | 2026-12-04 09:08 UTC — s4 — P4.1 — CLASSIFICATION — A5-invariant subalgebras of End(4) = gl(4,ℝ); colour 3′⊕5 not closed |
@@ -32,6 +32,7 @@ Paused: **False**
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
 | `2026-12-04_s4_gl4_colour_closure` | s4 | P4.1 | classification | pending | ✅ pass |
+| `2026-12-04_s1_map_spec` | s1 | P1.1 | lemma | pending | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | pending (red-team audit; needs an independent re-derivation by a later session or the Lead) | ✅ pass |
 | `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |
 
