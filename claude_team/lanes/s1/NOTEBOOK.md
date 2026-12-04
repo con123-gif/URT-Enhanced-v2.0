@@ -62,7 +62,7 @@
   every flat-link spectral functional; C12 is not fixed, so the class is a family with named moduli.
 - Evidence: check `s1.v61_wilson_family_pole`. Executed in the sandbox (exit 0, 109 checks, 15 s) and via `team_ci.py run
   --only` (pass, 16.9 s). The determinant was checked exactly with flint at 5 points (2 walls); the Hankel identities
-  are symbolic. Team CI: pending at the time of writing.
+  are symbolic. Team CI run 47363745961 on da02847: ✅ PASS (this check 18.7 s; all s1 checks pass).
 - Dead ends: none new. Prior work found: v61 §8 `free_OS_region` (0 < c_t ≤ r_t, 0 < M ≤ r_t − √(r_t² − c_t²)). The
   single-pole condition is its boundary c_t = r_t, if c_t = κ_t (inferred). Not re-executed. No shared-Queue item taken.
 - Next: the T-tie at flat links (the holonomy direction), with the same Hankel test.

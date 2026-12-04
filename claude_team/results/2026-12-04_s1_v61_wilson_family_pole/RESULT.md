@@ -5,7 +5,7 @@
 - Type: CLASSIFICATION
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact, archived v61 lattice, flat and pure-gauge links, under the reading of C13 below)
 - Review: pending
-- Executed: sandbox 2026-12-04 (exit 0, 109 checks, 15 s; numpy + sympy + python-flint); `team_ci.py run --only s1.v61_wilson_family_pole` pass (16.9 s); team CI: see the lane notebook
+- Executed: sandbox 2026-12-04 (exit 0, 109 checks, 15 s; numpy + sympy + python-flint); `team_ci.py run --only s1.v61_wilson_family_pole` pass (16.9 s); team CI run 47363745961 on da02847: pass (18.7 s)
 - Check: `s1.v61_wilson_family_pole`
 
 ## Setting
