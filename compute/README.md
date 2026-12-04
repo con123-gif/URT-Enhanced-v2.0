@@ -218,9 +218,11 @@ Large outputs stay in the run's artifact (90 days).
 | `q179-strip-cover` | timeout | 19200.05 | 2026-12-04T03:45:27Z | Claude | Q179 4-D tilt-chart mean-value beta-slab test with the gradient-guided split, declared P/8 level-resolved readout, orbit |
 | `q180-rest-a` | pass | 5869.59 | 2026-12-04T05:24:34Z | Claude | Q180 complement slab, declared P/8 level-resolved readout, orbit-invariant starts: does the tilt-chart mean-value branch |
 | `q181-rest-b` | pass | 16642.36 | 2026-12-04T10:03:07Z | Claude | Q181 (supersedes the unrun q180-rest-b): declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 seco |
-| `q181-rest-c` | queued | | | | |
+| `q181-rest-c` | pass | 6098.27 | 2026-12-04T11:45:56Z | Claude | Q181 (supersedes the unrun q180-rest-c): declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 seco |
 | `q181-rest-d` | queued | | | | |
 | `q182-cover-a` | queued | | | | |
 | `q182-cover-b` | queued | | | | |
 | `q182-cover-c` | queued | | | | |
 | `q182-cover-d` | queued | | | | |
+| `q183-hybrid-a` | queued | | | | |
+| `q183-hybrid-b` | queued | | | | |
