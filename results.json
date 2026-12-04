@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T16:03:39Z",
- "run_id": "47371538258",
- "sha": "867d54ccd9fbe02645da6273ab48c354e6c4664c",
+ "time": "2026-12-04T16:05:46Z",
+ "run_id": "47371964948",
+ "sha": "16aaaf8c224db624a846df3075bd2272073b747c",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.04,
    "tail": "team structure: 8 lanes, 15 checks, 1 jobs, 0 violations",
-   "run_id": "47371538258",
+   "run_id": "47371964948",
    "carried": false
   },
   {
@@ -195,9 +195,9 @@
    "folder": "claude_team/results/2026-12-04_s4_face_circulation_lie_algebras",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.8,
+   "wall": 0.73,
    "tail": "  ok: U = 3+3'+5: compressions of O_f generate so(U), dim 55\n  ok: P0 O_f = O_f P0 = 0: U and U+1 give the same algebra\n  ok: Lie{O_f} on R^12 has dim 55 = so(1-perp) ~ so(11)\n  ok: no A5-invariant element (type 1) in so(3)\n  ok: no A5-invariant element (type 1) in so(3')\n  ok: no A5-invariant element (type 1) in so(5)\n  ok: no A5-invariant element (type 1) in so(3+3')\n  ok: no A5-invariant element (type 1) in so(3+5)\n  ok: no A5-invariant element (type 1) in so(3'+5)\n  ok: no A5-invariant element (type 1) in so(3+3'+5)\n  ok: the compressions Pq O_f Pq span 10 dims\n  ok: chi_5 is rational\n  ok: EXACT (rational): every compression Pq O_f Pq has zero 5 part (Q161: Hom(3',3) is reached only through the 4)\n  ok: the compressions span 3 + 3' + 4 (4-part 4-dim)\n  ok: in the generated so(lo+hi): the 5- and 4-isotypic parts are 5- and 4-dim\n  ok: the 4 and 5 parts are off-diagonal (Hom(3', 3) = 4 + 5)\n  ok: the 5 first appears as [3 + 3', 4]: the bracket of a triplet with the 4 has a nonzero 5 part\n  ok: [5,5] has nonzero components in both so(3-level) (weak-typed 3) and so(3'-level) (3')\n  ok: [5,5] lies in 3 + 3' (block-diagonal)\n  ok: [3', 5] has a nonzero 4 (geometry-typed) component\n  ok: [3, 5] has a nonzero 4 component\n  ok: [3, 3'] = 0 (disjoint diagonal blocks)\n  ok: closure(3' + 5) = so(lo+hi), all 15 dims: the colour-typed 3'+5 does not close\n  ok: Lambda^2(4) = 3 + 3' = the vertex triplet space (characters, exact)\nPASS: 49 checks in 0.7 s",
-   "run_id": "47371538258",
+   "run_id": "47371964948",
    "carried": false
   },
   {
