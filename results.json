@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T09:06:03Z",
- "run_id": "47303217950",
- "sha": "87cfdcd55b473e7f74e846372ea73b00d30bc2c1",
+ "time": "2026-12-04T09:10:12Z",
+ "run_id": "47303898839",
+ "sha": "3be2540c6bbe73692ccbe4cb6ab1992e2e444e3f",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,23 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 2 checks, 1 jobs, 0 violations",
-   "run_id": "47303217950",
+   "wall": 0.02,
+   "tail": "team structure: 8 lanes, 3 checks, 1 jobs, 0 violations",
+   "run_id": "47303898839",
+   "carried": false
+  },
+  {
+   "id": "redteam.omega_m_look_elsewhere",
+   "lane": "redteam",
+   "problem": "P5.1",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-04_redteam_omega_m_look_elsewhere",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 0.09,
+   "tail": "         => no automorphism-invariant line in E_5; the archived 4:9 cut is a declared choice, not spectral or symmetric\nB  PASS  archive Omega_m forms: 4/13 = 0.307692, 332/1053 = 0.315290, 6/19 = 0.315789 (pairwise distinct)\nC0 PASS  rules reproduce the archive: 4/13 = 4/(4+9), 6/19 = 6/(6+13), 332/1053 = (4/(4+9))(1+2g)\nC1 S10/F1:   77 distinct values in (0,1),  19 in W=[1/5,2/5]; covering radius on W = 1/72 = 0.01389; P_hit(sigma) = 0.010:0.942, 0.005:0.688, 0.002:0.345, 0.001:0.180\nC1 S10/F2:  384 distinct values in (0,1),  91 in W=[1/5,2/5]; covering radius on W = 43/5832 = 0.00737; P_hit(sigma) = 0.010:1.000, 0.005:0.976, 0.002:0.899, 0.001:0.629\nC1 S7/F1:   49 distinct values in (0,1),  13 in W=[1/5,2/5]; covering radius on W = 1/48 = 0.02083; P_hit(sigma) = 0.010:0.798, 0.005:0.548, 0.002:0.240, 0.001:0.120\nC1 S7/F2:  245 distinct values in (0,1),  60 in W=[1/5,2/5]; covering radius on W = 47/3888 = 0.01209; P_hit(sigma) = 0.010:0.979, 0.005:0.879, 0.002:0.745, 0.001:0.477\nC2 PASS  pinned counts and covering radii reproduced\nC3 PASS  gamma ladder (4/13)(1+k/81), step 4/1053 = 0.00380: k=-4:0.29250, k=-3:0.29630, k=-2:0.30009, k=-1:0.30389, k=0:0.30769, k=1:0.31149, k=2:0.31529, k=3:0.31909, k=4:0.32289\nD  Planck 2018 (1807.06209 abstract): 0.3150 +/- 0.0070\n     z: 4/13 -1.044, 332/1053 +0.041, 6/19 +0.113\n     S10/F1 values within 1 sigma: 2 -> 9/(9+20)=0.3103, 6/(6+13)=0.3158\n     S10/F2 values within 1 sigma: 9; best ladder rung k=2 at z=+0.041\n     P_hit(sigma=0.0070) on W: F1 0.828, F2 0.996\nD  DESI DR2 BAO (2503.14738 eq.17): 0.2975 +/- 0.0086\n     z: 4/13 +1.185, 332/1053 +2.069, 6/19 +2.127\n     S10/F1 values within 1 sigma: 3 -> 5/(5+12)=0.2941, 6/20=0.3000, 13/(13+30)=0.3023\n     S10/F2 values within 1 sigma: 17; best ladder rung k=-3 at z=-0.140\n     P_hit(sigma=0.0086) on W: F1 0.909, F2 1.000\nD  DESI DR2+CMB (2503.14738 eq.21): 0.3027 +/- 0.0036\n     z: 4/13 +1.387, 332/1053 +3.497, 6/19 +3.636\n     S10/F1 values within 1 sigma: 2 -> 6/20=0.3000, 13/(13+30)=0.3023\n     S10/F2 values within 1 sigma: 8; best ladder rung k=-1 at z=+0.332\n     P_hit(sigma=0.0036) on W: F1 0.557, F2 0.962\nPASS redteam.omega_m_look_elsewhere: all exact checks hold",
+   "run_id": "47303898839",
    "carried": false
   },
   {
@@ -30,7 +44,7 @@
    "wall": 2.16,
    "tail": "  ok    trace form on 3' + 5 has signature (5, 3): indefinite, so 3' + 5 cannot sit in a compact subalgebra\n  ok    Killing form of the subalgebra 3 is negative definite (it is su(2))\n  ok    Killing form of the subalgebra 3' is negative definite (it is su(2))\nE7  the outer automorphism swaps 3 and 3'\n  ok    tau = (1 2) normalises A5\n  ok    Ad(tau) maps each isotypic component x onto component swap(x) (3 <-> 3')\n  ok    bracket table symmetric under 3 <-> 3'\nE8  sl(3) irreducible representations of small dimension (Weyl dimension formula)\n  ok    irreps of dimension <= 4: only (0,0) [1], (1,0) [3], (0,1) [3bar]\n  ok    dimension is increasing in m and n, so the search range is exhaustive\n  ok    4-dim representations: 4x1, 3+1, 3bar+1; the only self-conjugate one is 4 x trivial\nE9  P4.2 set-up: equivariant antisymmetric brackets on V = 1 + 3 + 3' + 5\n  ok    Lambda^2 V = 5x3 + 5x3' + 4x4 + 4x5 (no trivial summand)   [1:0, 3:5, 3':5, 4:4, 5:4]\n  ok    dimension count: sum mult x dim = 66 = C(12, 2)\n  ok    dim Hom_A5(Lambda^2 V, V) = 14; no equivariant bracket has a component on 1\nN   the archived registry (charged_gauge_join_operators.npz, float64)\n  ok    archived A5_permutations = the same 60 permutations in the same order\n  ok    N1 archived A5_V4 = T rho T^-1 (the hidden quartet is this representation)   [3.3e-16]\n  ok    N2 archived End(4) projectors [1,3,3',4,5] = exact projectors transported by T   [3.3e-16]\n  ok    N3 registry Y = I/2 is central\n  ok    N3 registry W1..W3 close on their own span (su(2))   [5.3e-16]\n  ok    N3 registry colour C1..C8: max |4_g component of [C_a, C_b]| is far from 0   [max 0.8807, pairs with nonzero 4_g part 30/64]\n  ok    N3 best real multiple of the archived su(3) bracket misses [C_a, C_b] (relative residual > 0.5)   [lambda -0.0833, relative residual 0.9974]\ntime 2.1 s\nRESULT (executed): in End(4) = gl(4,R) of the hidden quartet, the A5-invariant Lie subalgebras are exactly 0, 1, 3, 3', 1+3, 1+3', 3+3', 1+3+3', sl(4), gl(4). The colour-typed 3'+5 is not closed ([3',5] has a nonzero 4_g component); its Lie closure is sl(4,R). The 12 gauge-typed generators generate all of gl(4,R).",
    "run_id": "47303217950",
-   "carried": false
+   "carried": true
   }
  ],
  "registry_problems": []

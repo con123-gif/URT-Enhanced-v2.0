@@ -1,0 +1,33 @@
+A1 PASS  G13 Laplacian spectrum (exact): 0^1 3^2 5^6 7^2 9^1 13^1, trace 72
+A2 PASS  unions of complete eigenspaces realise every fraction k/13, k = 1..12: the spectrum does not prefer 4/13
+         the 7 spectrally canonical 4-blocks are [(3, 7), (0, 3, 9), (0, 3, 13), (0, 7, 9), (0, 7, 13), (3, 9, 13), (7, 9, 13)]; the archived K4 = (0,3,3,5) is none of them:
+         it takes 1 of the 6 dimensions of E_5, so the 4-blocks with spectrum (0,3,3,5) are E_0+E_3+l, l in P(E_5) = RP^5
+A3 PASS  G13 = cone over C6[2K1] (hexagon with doubled vertices); its ring is 4-regular, not the icosahedron
+A4 PASS  |Aut(G13)| = 768 = 2^8*3 = 2^6*|D6|; no element of order 5, so every homomorphism A5 -> Aut(G13) is trivial
+         (A5 is simple of order 60 and 60 does not divide 768): the 'A5 sector' is not a symmetry of G13
+A5 PASS  E_5 = span{e_i - e_(i+6)} (twin-antisymmetric), dim 6, irreducible under Aut(G13): <chi,chi> = 1, fixed space 0
+         => no automorphism-invariant line in E_5; the archived 4:9 cut is a declared choice, not spectral or symmetric
+B  PASS  archive Omega_m forms: 4/13 = 0.307692, 332/1053 = 0.315290, 6/19 = 0.315789 (pairwise distinct)
+C0 PASS  rules reproduce the archive: 4/13 = 4/(4+9), 6/19 = 6/(6+13), 332/1053 = (4/(4+9))(1+2g)
+C1 S10/F1:   77 distinct values in (0,1),  19 in W=[1/5,2/5]; covering radius on W = 1/72 = 0.01389; P_hit(sigma) = 0.010:0.942, 0.005:0.688, 0.002:0.345, 0.001:0.180
+C1 S10/F2:  384 distinct values in (0,1),  91 in W=[1/5,2/5]; covering radius on W = 43/5832 = 0.00737; P_hit(sigma) = 0.010:1.000, 0.005:0.976, 0.002:0.899, 0.001:0.629
+C1 S7/F1:   49 distinct values in (0,1),  13 in W=[1/5,2/5]; covering radius on W = 1/48 = 0.02083; P_hit(sigma) = 0.010:0.798, 0.005:0.548, 0.002:0.240, 0.001:0.120
+C1 S7/F2:  245 distinct values in (0,1),  60 in W=[1/5,2/5]; covering radius on W = 47/3888 = 0.01209; P_hit(sigma) = 0.010:0.979, 0.005:0.879, 0.002:0.745, 0.001:0.477
+C2 PASS  pinned counts and covering radii reproduced
+C3 PASS  gamma ladder (4/13)(1+k/81), step 4/1053 = 0.00380: k=-4:0.29250, k=-3:0.29630, k=-2:0.30009, k=-1:0.30389, k=0:0.30769, k=1:0.31149, k=2:0.31529, k=3:0.31909, k=4:0.32289
+D  Planck 2018 (1807.06209 abstract): 0.3150 +/- 0.0070
+     z: 4/13 -1.044, 332/1053 +0.041, 6/19 +0.113
+     S10/F1 values within 1 sigma: 2 -> 9/(9+20)=0.3103, 6/(6+13)=0.3158
+     S10/F2 values within 1 sigma: 9; best ladder rung k=2 at z=+0.041
+     P_hit(sigma=0.0070) on W: F1 0.828, F2 0.996
+D  DESI DR2 BAO (2503.14738 eq.17): 0.2975 +/- 0.0086
+     z: 4/13 +1.185, 332/1053 +2.069, 6/19 +2.127
+     S10/F1 values within 1 sigma: 3 -> 5/(5+12)=0.2941, 6/20=0.3000, 13/(13+30)=0.3023
+     S10/F2 values within 1 sigma: 17; best ladder rung k=-3 at z=-0.140
+     P_hit(sigma=0.0086) on W: F1 0.909, F2 1.000
+D  DESI DR2+CMB (2503.14738 eq.21): 0.3027 +/- 0.0036
+     z: 4/13 +1.387, 332/1053 +3.497, 6/19 +3.636
+     S10/F1 values within 1 sigma: 2 -> 6/20=0.3000, 13/(13+30)=0.3023
+     S10/F2 values within 1 sigma: 8; best ladder rung k=-1 at z=+0.332
+     P_hit(sigma=0.0036) on W: F1 0.557, F2 0.962
+PASS redteam.omega_m_look_elsewhere: all exact checks hold

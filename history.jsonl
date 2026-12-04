@@ -3,3 +3,4 @@
 {"time": "2026-12-04T08:42:59Z", "run_id": "47299856552", "sha": "fefff2dba2aeef6e9c56797e7f53ea8d713763cf", "verdict": "PASS", "ran": ["infra.team_structure"], "failing": []}
 {"time": "2026-12-04T08:53:08Z", "run_id": "47301311670", "sha": "d611d223c90504836f2498afc080a80b26a95c9a", "verdict": "PASS", "ran": ["infra.team_structure"], "failing": []}
 {"time": "2026-12-04T09:06:03Z", "run_id": "47303217950", "sha": "87cfdcd55b473e7f74e846372ea73b00d30bc2c1", "verdict": "PASS", "ran": ["infra.team_structure", "s4.gl4_colour_closure"], "failing": []}
+{"time": "2026-12-04T09:10:12Z", "run_id": "47303898839", "sha": "3be2540c6bbe73692ccbe4cb6ab1992e2e444e3f", "verdict": "PASS", "ran": ["infra.team_structure", "redteam.omega_m_look_elsewhere"], "failing": []}

@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T09:06:03Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T09:10:12Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,11 +19,11 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | Steer the programme: promote reviewed results, re-rank PROGRAMME.md, write LEAD DIRECTIVEs, digest to Con. |  |
-| s1 | idle | P1.1 — MAP_SPEC.md: the §5 object as a finite constraint system, every constraint traced to its source file, each marked linear or nonlinear |  |
+| s1 | working since 2026-12-04T09:06:43Z | P1.1 — MAP_SPEC.md: the §5 object as a finite constraint system, every constraint traced to its source file, each marked linear or nonlinear |  |
 | s2 | idle | P2.1 — one ledger table of every Gate A obstruction (Q58–Q127): undetermined datum × hypotheses × certificate; find the premise combinations |  |
 | s3 | idle | P3.1 — the six admissible observables of conditional.observable_nonuniqueness as explicit functionals, each tested exactly against the axiom |  |
 | s4 | idle | P4.2. Classify the A5-equivariant Lie brackets on V = 1 ⊕ 3 ⊕ 3′ ⊕ 5. Write the 14-dim space | 2026-12-04 09:08 UTC — s4 — P4.1 — CLASSIFICATION — A5-invariant subalgebras of End(4) = gl(4,ℝ); colour 3′⊕5 not closed |
-| redteam | working since 2026-12-04T08:58:07Z | Review every team result with review state pending; when idle, P5.1 look-elsewhere audit of Ω_m = 4/13. |  |
+| redteam | idle | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 09:10 UTC — redteam — P5.1 — CLASSIFICATION — Ω_m look-elsewhere audit and the non-canonical 4:9 cut |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
 | explorer | idle | Spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. |  |
 
@@ -32,6 +32,7 @@ Paused: **False**
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
 | `2026-12-04_s4_gl4_colour_closure` | s4 | P4.1 | classification | pending | ✅ pass |
+| `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | pending (red-team audit; needs an independent re-derivation by a later session or the Lead) | ✅ pass |
 | `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |
 
 ## Compute farm
