@@ -3444,6 +3444,26 @@ gating = false
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py"
 timeout = 1800
 
+# Q183 (Claude, 2026-12-04): hybrid beta-slab test (Q179 tilt-chart strip on w_barrier <= delta + Q182 whole-simplex
+# test with root cut eta_3 >= delta - hi(pi_4) on w_barrier >= delta). Control: exact strip-lemma/root-cut checks +
+# negative control (strip part delta = 1/8 of the slab containing the Q168 D rise must fail). Rest: KL law on
+# w_barrier >= 1/8 for every beta in [-3/4, -191/256] (~10 sandbox min incl. ~4.5 min module load). Non-gating.
+[[check]]
+id = "research.q183_hybrid_control"
+stage = "research_j"
+claim = "native"
+gating = false
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.py"
+timeout = 1800
+
+[[check]]
+id = "research.q183_rest_m3_4"
+stage = "research_k"
+claim = "native"
+gating = false
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.py --rest -3/4 1/256 1/8"
+timeout = 1800
+
 # User-directed Cathedral–Lean RH full formal-source acceleration, not physics-gate closure.
 [[check]]
 id = "research.rh_full_source_scan_selftest"
@@ -5181,6 +5201,22 @@ claim = "native"
 id = "q182-cover-d"
 question = "Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173 whole-simplex beta-slab test (chi2 rate 39/40), does the adaptive slab cover of [-5/16, -1/4] (start width 1/256, halving on failure down to 1/8192, 2.5M boxes per slab) certify Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-5/16, -1/4] and every invariant start? Exit 0 = THEOREM on [-5/16, -1/4]; the four jobs q182-cover-a..d together with q173-kl-neg-0 give the law for every beta in [-1/2, 8]. Timeout = the printed certified slabs stand."
 run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py --kl -5/16 -1/4 1/256"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q183-hybrid-a"
+question = "Q183: declared P/8 level-resolved readout, orbit-invariant starts. Hybrid beta-slab test with delta = 1/8: Q179 tilt-chart strip test (strip lemma at general delta) on 0 <= w_barrier <= 1/8, plus the Q182 cube-augmented whole-simplex test with root cut eta_3 >= 1/8 - hi(pi_4) on w_barrier >= 1/8. Does the adaptive cover of [-3/4, -47/64] (start width 1/256, halving on failure to 1/8192) certify Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-3/4, -47/64] and every invariant start? Exit 0 = THEOREM on [-3/4, -47/64]. Timeout = the printed certified slabs stand."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.py --cover -3/4 -47/64 1/256 1/8"
+timeout_minutes = 320
+requested_by = "Claude"
+claim = "native"
+
+[[job]]
+id = "q183-hybrid-b"
+question = "Q183 reach probe at the hard end: the same hybrid test (delta = 1/8) as q183-hybrid-a on [-7/8, -55/64] (start width 1/256, halving on failure to 1/8192). Exit 0 = THEOREM: Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-7/8, -55/64] and every invariant start. Timeout or uncovered slabs = the printed certified slabs stand, and the failures show where delta = 1/8 stops working."
+run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.py --cover -7/8 -55/64 1/256 1/8"
 timeout_minutes = 320
 requested_by = "Claude"
 claim = "native"
