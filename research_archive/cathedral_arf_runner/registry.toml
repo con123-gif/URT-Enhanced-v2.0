@@ -3320,7 +3320,7 @@ timeout = 420
 # Runs Q168 (hence Q167..Q165) and Q169 unmodified first. Full [0, 8] cover: jobs q172-kl-cover-*.
 [[check]]
 id = "research.q172_kl_law_phi_slabs"
-stage = "research_e"   # moved from the 30-min-capped "research" shard (Q181 rebalance; run 47225463461 timed out there)
+stage = "research_g"   # split out of research_e (Q181 follow-up: research_e hit the 30-min cap on run 47237151743)
 claim = "native"
 gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py"
@@ -3342,7 +3342,7 @@ timeout = 300
 # control at the Q168 D rise beta = -227/250. Runs Q168 (hence Q167..Q165) unmodified first. ~110 s.
 [[check]]
 id = "research.q174_p8_barrier_face"
-stage = "research_e"   # moved from the 30-min-capped "research" shard (Q181 rebalance; run 47225463461 timed out there)
+stage = "research_g"   # split out of research_e (Q181 follow-up: research_e hit the 30-min cap on run 47237151743)
 claim = "native"
 gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-02_q174_p8_barrier_face/Q174_P8_BARRIER_FACE.py"
@@ -3354,7 +3354,7 @@ timeout = 300
 # ~3 min. The rest of the simplex (w_barrier >= 1/256) is jobs q175-rest-a, q175-rest-b.
 [[check]]
 id = "research.q175_p8_beta_minus_09_strip"
-stage = "research_e"   # moved from the 30-min-capped "research" shard (Q181 rebalance; run 47225463461 timed out there)
+stage = "research_g"   # split out of research_e (Q181 follow-up: research_e hit the 30-min cap on run 47237151743)
 claim = "native"
 gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q175_p8_beta_minus_09_strip/Q175_P8_STRIP.py"
@@ -3365,7 +3365,7 @@ timeout = 420
 # Q168 D start (rise set not downward closed) and on [-9/10, -1/4]. Runs Q168 unmodified first. ~1.5 min.
 [[check]]
 id = "research.q176_beta_shape"
-stage = "research_e"   # moved from the 30-min-capped "research" shard (Q181 rebalance; run 47225463461 timed out there)
+stage = "research_h"   # split out of research_e (Q181 follow-up: research_e hit the 30-min cap on run 47237151743)
 claim = "native"
 gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q176_beta_shape/Q176_BETA_SHAPE.py"
@@ -3376,7 +3376,7 @@ timeout = 300
 # Runs Q168 unmodified first. ~3.5 min in the Claude sandbox.
 [[check]]
 id = "research.q177_tilt_slab"
-stage = "research_e"   # moved from the 30-min-capped "research" shard (Q181 rebalance; run 47225463461 timed out there)
+stage = "research_h"   # split out of research_e (Q181 follow-up: research_e hit the 30-min cap on run 47237151743)
 claim = "native"
 gating = true
 run = "env OPENBLAS_NUM_THREADS=1 python research_archive/2026-12-03_q177_tilt_slab/Q177_TILT_SLAB.py"
