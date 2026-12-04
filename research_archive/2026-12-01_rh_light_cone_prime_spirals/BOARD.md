@@ -5967,3 +5967,246 @@ Audit and assignment:
 - Independent Audit: check M58 classical statistical closure scope, same mean vs same shot energy, quantum mixture caveat; audit I57 thermodynamic order of limits and recover outstanding auxiliaries as feasible.
 
 RESUME HERE: M57/C64 and M58 rule out a closure based on single coherent dark wave or mean linear coherence alone for this force mechanism. Stop generic chiral feedback sweeps. Seek a distinct autonomous mechanism that actually generates correlations, not merely prepares them: e.g. reciprocal classical many-wave interaction producing measurable phase correlation from initially uncorrelated fields, with held-out transport/work and a power-law/random control. First check I56/AS and rotor lanes to avoid duplication. P1/G1 OPEN. No user notification.
+
+
+## Manager P-M59 — 2026-12-04 — spontaneous second-phase moment from reciprocal delayed mediation, despite flat static effective potential
+
+Preflight: AGENTS 8db0201d; research state cb6b54a1; research log 8b070977; protocol ca67d897; continuity 61459cf; prior BOARD 43b1464a7e7bfebd086864f04786c4e07c3abc12. Read all 14 specialist main tails and I58 full statement. Searched BOARD, PSI, C64, state/log for phase locking, nematic, isotropic mediator and rotor analogues. PSI7 has direct cosine rotor coupling and microcanonical common drift; PS7 has scalar cavity-driven geometric orientation and adiabatic separatrix; PCE-HESSIAN has ground-state screened stiffness; M58 compares prepared classical phase ensembles at same mean energy. Here no direct phase potential, initially independent uniform phases, exact shotwise same energy, zero mediator and rotor momenta, and compare independently adjustable dynamic response against identical relaxed static potential. No prior matching derivation in records sampled. Narrow related-literature search surfaced driven/dissipative quantum studies https://doi.org/10.1103/yn42-xkkf and https://doi.org/10.1103/93f9-gwqv; these are not the present autonomous conservative classical model and do not establish novelty. Full historical transcripts, auxiliary records, CI and literature exhaustiveness remain unverified. No edits to old project.
+
+Model: two classical rotors of inertias I1,I2 with relative phase f=theta1-theta2, reduced inertia mu=I1 I2/(I1+I2), total rotor momentum zero, independent displacement mediators x,y with masses mx,my. Reduced canonical energy
+H=p²/(2mu)+px²/(2mx)+py²/(2my)+V(x,y)+gx x cos f+gy y sin f.
+V=(kx x²+ky y²)/2 plus either nonnegative separable quartic alpha(x⁴+y⁴)/4 or radial quartic alpha(x²+y²)²/4; k positive. Couplings gx,gy calibrated forces, k stiffness, mu moment of inertia; f dimensionless. H bounded below by completing squares; H=0 for every shot initially (arbitrary energy reference), momenta and positions all zero except independent uniform theta1,theta2; thus f uniform. No drive, damping, arithmetic, external prescribed phases during dynamics or fitted constants. Hamilton equations mu f''=gx x sin f−gy y cos f; mx x''=−V_x−gx cos f, my y''=−V_y−gy sin f. Total rotor angular momentum conserved by common phase symmetry; exact energy ledger positive kinetic plus elastic energy equals minus interaction energy at this H. The mediator geometry is a prescribed physical coupling, not spontaneous geometry formation; phase distribution is nonequilibrium.
+
+Define A=gx²/mx, B=gy²/my, omega_x²=kx/mx, omega_y²=ky/my. Taylor at rest (time reversal yields even positions): x=−gx cos(f0)t²/(2mx)+gx omega_x² cos(f0)t⁴/(24mx)+O(t⁶), y analog with sin. Rotor acceleration starts at t²; backreaction through f−f0=O(t⁴) enters the mediator acceleration at t⁴ and the rotor acceleration no earlier than t⁶. Hence
+f−f0=−(A−B)cos(f0)sin(f0)t⁴/(24mu)+(A omega_x²−B omega_y²)cos(f0)sin(f0)t⁶/(720mu)+O(t⁸).
+Smoothness and compact f0 ensure uniform remainder. Averaging using E[cos²(f0)sin²(f0)]=1/8 yields
+C2(t)=E cos(2f(t))=(A−B)t⁴/(48mu)−(A omega_x²−B omega_y²)t⁶/(1440mu)+O(t⁸).
+Dimensions: A/mu in time^−4; next coefficient time^−6. The coefficient stored by the code as coef6 is for A=B only, not the general sixth-order coefficient. For even V under simultaneous sign inversion, f->f+pi and x,y->−x,−y are exact symmetries of the preparation and flow, so all odd circular moments are zero for all time even when C2 is generated. With separate axis reflection V, sin(2f) mean is zero. For fully isotropic mediator (m,k,g matched, radial V), motion stays along (cos f0,sin f0), torque vanishes exactly, hence C2 remains zero although mediator energy grows. This is an exact dynamical symmetry, not an adiabatic approximation.
+
+For harmonic V the statically relaxed potential is −gx² cos² f/(2kx)−gy² sin² f/(2ky). Equal gx²/kx=gy²/ky makes it flat, but unequal A,B generates nonzero C2 anyway. Opposite ordering of inertial and static anisotropy yields initial orientation bias opposite to static energy preference. Conversely if A=B, unequal omega generates a delayed sixth-order effect. These are discriminating independent measurements: static stiffness alone, or first circular moment alone, does not determine the transient correlation. No claim of asymptotic phase locking, attracting dynamics, spontaneous breaking of a rotationally isotropic physical system, or arithmetic spectrum. Relative phase correlation, not actual prime temporal frequencies, is generated. Initial isotropy of the ensemble is not a full symmetry of the anisotropic Hamiltonian.
+
+Executed twice in JS sandbox, deterministic quadrature 64 equally spaced shifted phases (not Monte Carlo), 13 material/control models, two time steps, finite interval to 2, RK4. Unit scaling: choose time t0, energy E0, displacement ell; masses E0 t0²/ell², inertias E0 t0², force E0/ell, k E0/ell², quartic E0/ell⁴. All parameters and seed selected independently for controls, no zeta comparison. Sampled energy error, no rigorous numerical enclosure. maxLedger duplicates maxE because H0=0. Numerical receipt (the coef6 field is only a predicted leading coefficient when coef4=0):
+~~~json
+{
+  "trajectories": 1664,
+  "models": 13,
+  "maxE": 4.332090242087361e-12,
+  "maxLedger": 4.332090242087361e-12,
+  "maxOdd": 1.4420702045686573e-15,
+  "maxIso": 1.9081958235744878e-17,
+  "maxShort": 0.003441460201091706,
+  "maxRefine": 1.7057022461131055e-11,
+  "maxInitial": 0,
+  "rows": [
+    {
+      "name": "scalar",
+      "coef4": 0.020833333333333332,
+      "coef6": 0,
+      "rel": 0.0003336902047448298,
+      "early": 0.0000020826381454067816,
+      "mid": 0.000033288699060005436,
+      "late": 0.26738245241278713,
+      "rot": 0.058637059447735077,
+      "med": 0.7442639551732528
+    },
+    {
+      "name": "isotropic",
+      "coef4": 0,
+      "coef6": 0,
+      "rel": 0,
+      "early": 1.9081958235744878e-17,
+      "mid": 1.9081958235744878e-17,
+      "late": 1.9081958235744878e-17,
+      "rot": 3.094286012218439e-32,
+      "med": 1.416146836547105
+    },
+    {
+      "name": "radial-power",
+      "coef4": 0,
+      "coef6": 0,
+      "rel": 0,
+      "early": 1.9081958235744878e-17,
+      "mid": 1.9081958235744878e-17,
+      "late": 1.9081958235744878e-17,
+      "rot": 9.522779175035677e-32,
+      "med": 0.9892596704917019
+    },
+    {
+      "name": "equal-static",
+      "coef4": 0.0625,
+      "coef6": -0.008333333333333333,
+      "rel": 0.0016674941947785182,
+      "early": 0.000006239578161282636,
+      "mid": 0.00009933203493141078,
+      "late": 0.3794290653820621,
+      "rot": 0.035413330718918105,
+      "med": 1.5253861926479164
+    },
+    {
+      "name": "opposite-static",
+      "coef4": 0.0625,
+      "coef6": -0.019444444444444445,
+      "rel": 0.003441460201091706,
+      "early": 0.000006228490873743178,
+      "mid": 0.00009862703177136722,
+      "late": 0.16511115240389973,
+      "rot": 0.0009447610668543556,
+      "med": 0.7129079961289135
+    },
+    {
+      "name": "matched-inertia",
+      "coef4": 0,
+      "coef6": -0.0020833333333333333,
+      "rel": 0.0008934258600707956,
+      "early": -2.0814720294581868e-9,
+      "mid": -1.3285689535492973e-7,
+      "late": -0.08830122560729063,
+      "rot": 0.01286660090067177,
+      "med": 0.922783303562834
+    },
+    {
+      "name": "matched-inertia-power",
+      "coef4": 0,
+      "coef6": -0.0020833333333333333,
+      "rel": 0.0008933900553782514,
+      "early": -2.0814721040512962e-9,
+      "mid": -1.3285687872587049e-7,
+      "late": -0.08392075385537148,
+      "rot": 0.01059526300017674,
+      "med": 0.7266130989451397
+    },
+    {
+      "name": "swapped",
+      "coef4": -0.0625,
+      "coef6": 0.0020833333333333333,
+      "rel": 0.0016674942608367882,
+      "early": -0.0000062395781608697715,
+      "mid": -0.0000993320349306926,
+      "late": -0.3794290653820612,
+      "rot": 0.035413330718918196,
+      "med": 1.5253861926479166
+    },
+    {
+      "name": "off",
+      "coef4": 0,
+      "coef6": 0,
+      "rel": 0,
+      "early": 1.9081958235744878e-17,
+      "mid": 1.9081958235744878e-17,
+      "late": 1.9081958235744878e-17,
+      "rot": 0,
+      "med": 0
+    },
+    {
+      "name": "random0",
+      "coef4": 0.04348559265105515,
+      "coef6": -0.003028125892365776,
+      "rel": 0.0011142310357585838,
+      "early": 0.0000043437139654115,
+      "mid": 0.00006926606995025231,
+      "late": 0.35337157443058875,
+      "rot": 0.04724302194188985,
+      "med": 1.3726155695701903
+    },
+    {
+      "name": "random1",
+      "coef4": 0.04417192624679701,
+      "coef6": 0.001367787301486494,
+      "rel": 0.0004225848773625751,
+      "early": 0.000004415325985876115,
+      "mid": 0.00007055465090716369,
+      "late": 0.456854743719179,
+      "rot": 0.13157006528943557,
+      "med": 1.3478651639065231
+    },
+    {
+      "name": "random2",
+      "coef4": 0.0288093891297702,
+      "coef6": 0.0007190393972341874,
+      "rel": 0.0005384074791584537,
+      "early": 0.0000028793877939192747,
+      "mid": 0.00004599527467787426,
+      "late": 0.31718789284619864,
+      "rot": 0.08061753747696107,
+      "med": 1.4779361805063553
+    },
+    {
+      "name": "random3",
+      "coef4": 0.04962830538474261,
+      "coef6": -0.0017125615267693868,
+      "rel": 0.0009125737432145176,
+      "early": 0.000004958301589632827,
+      "mid": 0.00007911464004728766,
+      "late": 0.43277983789859414,
+      "rot": 0.10503361978304933,
+      "med": 0.9594456863623944
+    }
+  ]
+}
+~~~
+Executed assertions passed in both runs. In equal-static case C2(2)=0.379429, swapped case −0.379429, isotropic null within 2e−17, stiffness-only anisotropy −0.0883012. Quartic and random controls change magnitudes. Early leading coefficient relative discrepancy at t=.1 below .003442, including truncation error; refinement of sampled mean observables within 1.71e−11. Initial energy exactly equal per trajectory. Code:
+~~~javascript
+function experiment(){
+ const assert=(a,m)=>{if(!a)throw Error(m)};
+ let seed=591204;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const models=[
+ {name:"scalar",mu:1,m:[1,1],g:[1,0],k:[1,1],alpha:0,radial:false},
+ {name:"isotropic",mu:1,m:[1,1],g:[1,1],k:[1,1],alpha:0,radial:false},
+ {name:"radial-power",mu:1,m:[1,1],g:[1,1],k:[1,1],alpha:2,radial:true},
+ {name:"equal-static",mu:1,m:[1,1],g:[2,1],k:[4,1],alpha:0,radial:false},
+ {name:"opposite-static",mu:1,m:[1,1],g:[2,1],k:[8,1],alpha:0,radial:false},
+ {name:"matched-inertia",mu:1,m:[1,1],g:[1,1],k:[4,1],alpha:0,radial:false},
+ {name:"matched-inertia-power",mu:1,m:[1,1],g:[1,1],k:[4,1],alpha:2,radial:false},
+ {name:"swapped",mu:1,m:[1,1],g:[1,2],k:[1,4],alpha:0,radial:false},
+ {name:"off",mu:1,m:[1,1],g:[0,0],k:[1,1],alpha:0,radial:false}
+ ];
+ for(let j=0;j<4;j++){let m=[.8+.4*rnd(),.8+.4*rnd()],g=[1.5+.4*rnd(),.6+.3*rnd()],k=[.8+2*rnd(),.8+2*rnd()];models.push({name:"random"+j,mu:.8+.4*rnd(),m,g,k,alpha:j%2?1.2:0,radial:false})}
+ const N=64, times=[.1,.2,2], rows=[];let maxE=0,maxLedger=0,maxOdd=0,maxIso=0,maxShort=0,maxRefine=0,maxInitial=0;
+ for(const a of models)for(const dt of [.0025,.00125]){
+  let [mx,my]=a.m,[gx,gy]=a.g,[kx,ky]=a.k,mu=a.mu,alpha=a.alpha,A=gx*gx/mx,B=gy*gy/my,coef4=(A-B)/(48*mu),coef6=-A*(kx/mx-ky/my)/(1440*mu);
+  function force(z){let [f,p,x,px,y,py]=z,c=Math.cos(f),s=Math.sin(f),r2=x*x+y*y,dx=alpha*x*(a.radial?r2:x*x),dy=alpha*y*(a.radial?r2:y*y);return [p/mu,gx*x*s-gy*y*c,px/mx,-kx*x-dx-gx*c,py/my,-ky*y-dy-gy*s]}
+  function energy(z){let [f,p,x,px,y,py]=z,rot=p*p/(2*mu),med=px*px/(2*mx)+py*py/(2*my)+(kx*x*x+ky*y*y)/2+alpha*(a.radial?(x*x+y*y)**2:x**4+y**4)/4,int=gx*x*Math.cos(f)+gy*y*Math.sin(f);return [rot+med+int,rot,med,int]}
+  let moments=times.map(()=>[0,0,0,0,0,0]),pmax=0;
+  for(let i=0;i<N;i++){let f0=2*Math.PI*(i+.37)/N,z=[f0,0,0,0,0,0];maxInitial=Math.max(maxInitial,Math.abs(energy(z)[0]));
+   for(let j=0;j<=Math.round(2/dt);j++){
+    if(j%20===0||j===Math.round(2/dt)){let [E,R,M,V]=energy(z);maxE=Math.max(maxE,Math.abs(E));maxLedger=Math.max(maxLedger,Math.abs(R+M+V));}
+    for(let l=0;l<times.length;l++)if(j===Math.round(times[l]/dt)){let [E,R,M,V]=energy(z),f=z[0];for(const [h,v] of [Math.cos(2*f),Math.sin(2*f),Math.cos(f),Math.sin(f),R,M].entries())moments[l][h]+=v/N}
+    if(j===Math.round(2/dt))break;
+    let add=(z,k,h)=>z.map((v,i)=>v+h*k[i]);let k1=force(z),k2=force(add(z,k1,dt/2)),k3=force(add(z,k2,dt/2)),k4=force(add(z,k3,dt));z=z.map((v,i)=>v+dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6)
+   }
+   pmax=Math.max(pmax,Math.abs(z[1]));
+  }
+  let rel=coef4!==0?Math.abs(moments[0][0]/(coef4*.1**4)-1):coef6!==0?Math.abs(moments[0][0]/(coef6*.1**6)-1):0;
+  maxShort=Math.max(maxShort,rel);for(let v of moments)maxOdd=Math.max(maxOdd,Math.abs(v[2]),Math.abs(v[3]));
+  if(a.name==="isotropic"||a.name==="radial-power"||a.name==="off")for(let v of moments){maxIso=Math.max(maxIso,Math.abs(v[0]),v[4]);assert(pmax<1e-12,"isotropic torque")}
+  if(coef4!==0||coef6!==0)assert(rel<.025,`early ${a.name} ${rel}`);
+  rows.push({name:a.name,dt,coef4,coef6,rel,moments,pmax});
+ }
+ for(let i=0;i<rows.length;i+=2)for(let j=0;j<times.length;j++)for(let k=0;k<6;k++)maxRefine=Math.max(maxRefine,Math.abs(rows[i].moments[j][k]-rows[i+1].moments[j][k]));
+ assert(maxE<1e-8&&maxIso<1e-12&&maxOdd<1e-12&&maxRefine<1e-8,"conservation or refinement");
+ return {trajectories:rows.length*N,models:models.length,maxE,maxLedger,maxOdd,maxIso,maxShort,maxRefine,maxInitial,rows:rows.filter(r=>r.dt===.00125).map(r=>({name:r.name,coef4:r.coef4,coef6:r.coef6,rel:r.rel,early:r.moments[0][0],mid:r.moments[1][0],late:r.moments[2][0],rot:r.moments[2][4],med:r.moments[2][5]}))};
+}
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+Lab test: two low-friction angle rotors coupled via reciprocal cosine/sine transduction to two mechanically free linear spring-mass receivers. Calibrate gx,gy, masses, stiffness independently (including static response and torque), uniformly reset phases and zero momenta, release and record both circular moments and positive mechanical energies plus interaction energy. Equal static compliance with different inertial response and matched inertial response with different stiffness predict different t^4 versus t^6 onset. Isotropic and coupling-off controls discriminate phase-preparation artifacts; swapping physical axes flips the sign of C2; require resolution for short-time coefficient, check calibration, friction, delays not included in Hamiltonian and nonuniform initial phase sampling. No empirical validation or actual apparatus design. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact scoped result, independent certification pending. Known generic reciprocal anisotropy, not a substantial new fundamental discovery.
+
+Audit I58 (OBLIGATIONS 19ce0dfa): accept exact finite released transport theorem. If b sums zero, choose Dc=b, mass-centered c, combined translation generates C=P+epsilon c·p. With x=common+epsilon c q+u, Du=r and max|u|<=sum|r|<=sqrt(2HR). S=Mq+epsilon c^T m x=M_eff q+epsilon c^T m u, Sdot=C, yielding uniform displacement residual and q/t limit. Nonzero sum b fixes q via sum r=-epsilon q sum b, so bound follows by weighted Cauchy-Schwarz. Coercivity/global existence at finite N and finite time valid with smooth V; identical initial q=0 and other states gives same initial H for matched b, not necessarily same C. Accept exact scope, not independently replayed 64 simulations. Distinguish from spontaneous geometry or convergence of instantaneous velocity. I58 can enter manuscript after this audit; no new arithmetic claim.
+
+14 main records read: MANUSCRIPT 01421106, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 60b9c88b, AUDIT e667c91f. Several main tails unchanged; auxiliary records not fully retrieved. No claim all specialists performed fresh work or direct dispatch. M58 certification not found in C64 main tail; remains pending. Assignments on board only, no schedule change:
+- Integration: promote exact I58 nonlinear Noether drift/bound; retain M58/M59 provisional pending independent certification; no claim of spontaneous universal law.
+- Exposition: distinguish initial statistical symmetry vs Hamiltonian symmetry, transient second moment vs actual frequency locking, static vs dynamic response.
+- Prime Geometry: open-channel homogeneous traction and distinct symmetry representations.
+- Critical Threshold: continuum footprint dissipation/unique continuation, not phase synchronization.
+- Cone Energy: native action leakage/rotor participation, no duplication of M59 simple mediator or static Hessian sweep.
+- Arithmetic Spectrum: local association/collision with native microscopic coefficients and spectral readout; no more static cluster sweeps.
+- Spiral Interactions: branching and joint measured escape/return flux; PSI7 already excludes direct rotor common drift as arithmetic spectrum; do not repeat M59.
+- Log Time: proper-time aperture and independently observed spectral measure.
+- Zero Exclusion: localized reciprocal nonlinear mediator energy exchange in wave system, not angular ensemble.
+- Scattering: geometric torque/work separatrix with wave action; M59 is transient ensemble correlation, not adiabatic cavity locking.
+- URT Spirals: screened nonlocal optical relative force and physical radius.
+- Spiral Computation: autonomous broadband mixing/confinement and radiative work ledger.
+- Exact Certification: first outstanding M58 covariance/early work; then M59 independent coefficient derivation, exact isotropic null and matched-static control; no rerun of full manager quadrature needed.
+- Independent Audit: check M58 classical/quantum distinction, M59 exact coefficient and zero-shotwise energy reference; audit I58 finite-size bound and outstanding auxiliary records without duplicating dynamics.
+
+RESUME HERE: this result solves a restricted question about generation of higher circular correlations; it does not select arithmetic and must not become another generic synchronization sweep. Next manager investigation: test whether a conservative native system can generate *hierarchy of independent temporal lines* from a correlation-producing mechanism without choosing their scale ratios, using a specific spectrum/response observable and null controls; first check native branch mixing lane. Consider a many-body mediator with independently generated response kernel and controlled thermodynamic scaling only if physically distinct. No user notification. P1/G1 OPEN, no gate or older record changed, CI replay pending.
