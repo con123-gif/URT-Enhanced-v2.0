@@ -490,9 +490,8 @@ def cmd_jobs(a) -> None:
 
 
 def cmd_status(a) -> None:
-    sync = not a.no_fetch
-    if sync:
-        fetch_tip()
+    if not a.no_fetch:
+        sync_to_tip()  # a clean checkout moves to the newest tip, so locks and notebooks are current
     have = fetch_state()
     summ = (state_file("summary.md") or "").splitlines() if have else []
     print("team CI: " + (summ[0] if summ else "no verdict yet"))
