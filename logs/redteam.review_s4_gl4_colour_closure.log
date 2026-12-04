@@ -1,0 +1,65 @@
+PASS R1.homomorphism: rho(pq) = rho(p) rho(q) for all 3600 pairs (integer matrices)
+PASS R1.invariant form: rho(g)^T G rho(g) = G, G = A4 Cartan matrix (det 5)
+PASS R1.class sizes 1,15,20,12,12
+PASS R1.character (4,0,1,-1,-1) and <chi,chi> = 1: rho is absolutely irreducible
+PASS R2.charpoly(Z) = (x-12)(x^2-4x-16)^3 (x+3)^4 x^5 exactly (sympy, over QQ)
+PASS R2.eigenspace dimensions 1,3,3,4,5 (multiplicity-free; total 16)   [[1, 3, 3, 4, 5]]
+PASS R2.End(4) = 1 + 3 + 3' + 4 + 5 as a direct sum (the 16 eigenvectors have rank 16)
+PASS R2.each eigenspace is A5-invariant (class representatives)
+PASS R2.characters on the eigenspaces = A5 table; the archive's labels: 3 has chi(5A)=phi, 3' has 1-phi
+PASS R3.3 and 3' are G-antisymmetric: 3 + 3' = so(G) (dims 3+3 = 6)
+PASS R3.1, 4, 5 are G-symmetric: 1 + 4 + 5 = Sym_G (dims 1+4+5 = 10)
+PASS R3.the 1 is R*I
+PASS R4.so(G) is 6-dim; S = G^-1 * star * G maps so(G) to itself with S^2 = 1
+PASS R4.the +1 and -1 eigenspaces of S are 3-dim each
+PASS R4.both are Lie ideals of so(G) (A5 not used)
+PASS R4.the two Hodge ideals are exactly the class-sum eigenspaces 3 and 3' (one each)   [3~-, 3'~+]
+      [1,1] -> ranks on (1,3,3',4,5) = (0, 0, 0, 0, 0)
+      [1,3] -> ranks on (1,3,3',4,5) = (0, 0, 0, 0, 0)
+      [1,3'] -> ranks on (1,3,3',4,5) = (0, 0, 0, 0, 0)
+      [1,4] -> ranks on (1,3,3',4,5) = (0, 0, 0, 0, 0)
+      [1,5] -> ranks on (1,3,3',4,5) = (0, 0, 0, 0, 0)
+      [3,3] -> ranks on (1,3,3',4,5) = (0, 3, 0, 0, 0)
+      [3,3'] -> ranks on (1,3,3',4,5) = (0, 0, 0, 0, 0)
+      [3,4] -> ranks on (1,3,3',4,5) = (0, 0, 0, 4, 5)
+      [3,5] -> ranks on (1,3,3',4,5) = (0, 0, 0, 4, 5)
+      [3',3'] -> ranks on (1,3,3',4,5) = (0, 0, 3, 0, 0)
+      [3',4] -> ranks on (1,3,3',4,5) = (0, 0, 0, 4, 5)
+      [3',5] -> ranks on (1,3,3',4,5) = (0, 0, 0, 4, 5)
+      [4,4] -> ranks on (1,3,3',4,5) = (0, 3, 3, 0, 0)
+      [4,5] -> ranks on (1,3,3',4,5) = (0, 3, 3, 0, 0)
+      [5,5] -> ranks on (1,3,3',4,5) = (0, 3, 3, 0, 0)
+PASS R5.the exact bracket table equals the s4 table entry by entry (15 unordered pairs x 5 targets)
+PASS R6.exactly ten of the 32 sums of isotypic components are Lie subalgebras, the s4 list   [10]
+PASS R6.none has dimension 8
+                 0: dim, centre, derived, Killing signature (+,-,0) = (0, 0, 0, (0, 0, 0))
+                 1: dim, centre, derived, Killing signature (+,-,0) = (1, 1, 0, (0, 0, 1))
+                 3: dim, centre, derived, Killing signature (+,-,0) = (3, 0, 3, (0, 3, 0))
+                3': dim, centre, derived, Killing signature (+,-,0) = (3, 0, 3, (0, 3, 0))
+               1+3: dim, centre, derived, Killing signature (+,-,0) = (4, 1, 3, (0, 3, 1))
+              1+3': dim, centre, derived, Killing signature (+,-,0) = (4, 1, 3, (0, 3, 1))
+              3+3': dim, centre, derived, Killing signature (+,-,0) = (6, 0, 6, (0, 6, 0))
+            1+3+3': dim, centre, derived, Killing signature (+,-,0) = (7, 1, 6, (0, 6, 1))
+          3+3'+4+5: dim, centre, derived, Killing signature (+,-,0) = (15, 0, 15, (9, 6, 0))
+        1+3+3'+4+5: dim, centre, derived, Killing signature (+,-,0) = (16, 1, 15, (9, 6, 1))
+PASS R6.invariants fit the s4 types: R, su(2) x2, R+su(2) x2, so(4) (compact ss, dim 6), R+so(4), sl(4,R) (simple, Killing (9,6)), gl(4,R)
+PASS R6.sl(4,R) = 3+3'+4+5 is exactly the traceless matrices
+PASS R7.Lie closure of 3'+5 has dim 15 and is traceless: = sl(4,R)
+PASS R7.Lie closure of the registry's twelve 1+3+3'+5 is all of gl(4,R) (dim 16)
+PASS R8.tr(XY) negative definite on 3 and 3', positive definite on 1, 4, 5   [{'1': (1, 0, 0), '3': (0, 3, 0), "3'": (0, 3, 0), '4': (4, 0, 0), '5': (5, 0, 0)}]
+PASS R8.distinct types are tr-orthogonal
+PASS R8.signature of tr on 3'+5 is (5,3,0)
+PASS R9.every transposition tau (odd) normalises rho(A5); Ad(tau) swaps 3 <-> 3' and fixes 1, 4, 5
+PASS R9.the bracket table is symmetric under 3 <-> 3' (every entry, targets swapped too)
+PASS R10.Weyl: the sl(3,C) irreps of dim <= 4 are exactly V(0,0), V(1,0), V(0,1) (dims 1, 3, 3)
+PASS R12.Lambda^2 V = 5*3 + 5*3' + 4*4 + 4*5 (no 1), so dim Hom_A5(Lambda^2 V, V) = 0+5+5+4 = 14   [[0, 5, 5, 4, 4]]
+PASS R11.archived A5_permutations = the 60 even permutations
+PASS R11.N1: archived A5_V4 = Tm rho Tm^-1 with Tm = Q4^T F (max entry error)   [2.2e-16]
+PASS R11.the archived End(4) projectors are my eigenspaces, label for label (weak = 3, colour 3' = 1-phi)   [1.3e-15]
+PASS R11.N2: 15 of the 28 colour pairs have a nonzero 4_g component; largest norm 0.8807   [15 pairs, max 0.880684]
+PASS R11.each archived colour matrix lies in 3' (3 of them) or in 5 (5 of them); the 15 nonzero pairs are exactly the 3 x 5 mixed pairs
+PASS R11.N3: best real multiple of the archived su(3) structure constants leaves relative residual 0.9974   [lambda = -0.083333, residual = 0.997446]
+PASS R11.weak triplet closes on its own span; Y = I/2 central   [5.3e-16]
+
+37/37 checks passed in 2.4 s
+REVIEW CERTIFICATE PASS: the s4 Theorem A (items 1-6), the Theorem B input and the native N1-N3 numbers were re-derived independently (sympy QQ<sqrt5>, simple-root basis, class-sum eigenspaces, Hodge-star ideals).

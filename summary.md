@@ -1,16 +1,17 @@
 # Claude team CI — ✅ PASS
 
-2026-12-04T11:12:39Z · [run 47322897857](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47322897857) · `a76de2f` · push · checkpoint #14
+2026-12-04T11:13:42Z · [run 47322981041](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47322981041) · `aafcf1a` · push · checkpoint #15
 
-8 checks · 2 run now · 8 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+9 checks · 3 run now · 9 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 13 | 0.03s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 14 | 0.03s |
 | redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 1 | 0.09s |
+| redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass | 1 | 2.71s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 1 | 31.18s |
 | s1 | `s1.v61_site_matter_factor` | P1.2 | classification | yes | ✅ pass ↻ | 2 | 4.84s |
 | s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 1 | 46.06s |
 | s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 3 | 44.2s |
-| s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass | 2 | 22.44s |
-| s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 1 | 2.16s |
+| s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass ↻ | 2 | 22.44s |
+| s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass | 2 | 1.24s |
