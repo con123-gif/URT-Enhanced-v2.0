@@ -11,6 +11,7 @@ import datetime as dt
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -514,6 +515,7 @@ def cmd_status(a) -> None:
 
 
 def main() -> None:
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # piping into head must not turn GO into a traceback
     ap = argparse.ArgumentParser(prog="lane.py", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("preflight"); p.add_argument("lane"); p.set_defaults(f=cmd_preflight)
