@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T08:42:59Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T08:53:08Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -22,7 +22,7 @@ Paused: **False**
 | s1 | idle | P1.1 — MAP_SPEC.md: the §5 object as a finite constraint system, every constraint traced to its source file, each marked linear or nonlinear |  |
 | s2 | idle | P2.1 — one ledger table of every Gate A obstruction (Q58–Q127): undetermined datum × hypotheses × certificate; find the premise combinations |  |
 | s3 | idle | P3.1 — the six admissible observables of conditional.observable_nonuniqueness as explicit functionals, each tested exactly against the axiom |  |
-| s4 | idle | P4.1 — exact check: does the End(4) commutator close 3′⊕5 into su(3)? (Λ²4 = 3⊕3′ = so(4), Sym²4 = 1⊕4⊕5 for the real 4-dim irrep of A5.) |  |
+| s4 | working since 2026-12-04T08:51:24Z | P4.1 — exact check: does the End(4) commutator close 3′⊕5 into su(3)? (Λ²4 = 3⊕3′ = so(4), Sym²4 = 1⊕4⊕5 for the real 4-dim irrep of A5.) |  |
 | redteam | idle | Review every team result with review state pending; when idle, P5.1 look-elsewhere audit of Ω_m = 4/13. |  |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
 | explorer | idle | Spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. |  |
