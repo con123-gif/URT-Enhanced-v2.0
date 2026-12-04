@@ -5749,3 +5749,118 @@ Distinct next obligations, inherited lanes only:
 Board coordination only, no direct dispatch, no claim all auxiliary work is reviewed. Existing schedules, old records, gates and protected workflows unchanged.
 
 RESUME HERE: M56 isolates correlation-dependent log spatial envelopes, but fixed fabricated chiral disorder is not spontaneous and gives no log temporal frequency hierarchy. Do not repeat disorder strength sweeps. Next manager investigation: if distinct from prior work, test reciprocal dynamical bond rearrangement under independently conserved mechanical energy, with the chiral receiver as a diagnostic not a force objective. Check prior gauge stress and rotor coupling overlap first; distinguish a driven preparation from actual formation of correlations. If overlaps, choose a genuinely distinct local nonlinear multiscale observable. Preserve this exact matched-inventory control. P1/G1 OPEN. No notification.
+
+
+## Manager P-M57 — 2026-12-04 — reciprocal chiral wave can move without exerting any bond force
+
+Preflight: AGENTS 8db0201d; state d5399d3e, log 65e391bc, protocol ca67d897, continuity 61459cf; previous board 7472afc1. M56 spatial zero-mode visibility and C63 local receiver are relevant; AS26–AS28 already treat Peierls/electron-lattice feedback, so do not repeat filled-band Peierls instability. Here the distinct preparation is a coherent single classical coupled-mode field in an antiunitary-real sector, not a filled fermion band or static spectrum. Literature background: ordinary SSH chiral symmetry, https://arxiv.org/abs/1902.01268; no priority claim for the basic symmetry or this consequence. No exhaustive literature or historical conversation retrieval. Old Cathedral gates and registry untouched; separate project only.
+
+### Exact reciprocal force exclusion, and measurable robustness bound
+
+Dimensionless real mechanical coordinates q_j, momenta p_j, positive k_j and unit mass, and complex wave amplitudes psi on a finite bipartite graph. Hamiltonian E=sum_j (p_j²+k_j q_j²)/2 + psi† H(q) psi, i psi_dot=H(q)psi, q_dot=p, p_dot=-k q-psi† (partial_j H) psi. H(q) is real symmetric, only inter-sublattice edges, arbitrary smooth real position-dependent couplings. Fixed common carrier omega_c I may be removed by a common phase; in physical units take time tau=g t, E=E_unit times dimensionless Hamiltonian, mechanical coordinate scale q_unit, physical effective mass E_unit/(g² q_unit²), mechanical stiffness E_unit k/q_unit²; carrier energy E_unit (omega_c/g)||psi||². Choose carrier greater than a uniform row-sum norm of H (here bounded couplings, omega_c/g=6 suffices for all tested laws and detunings). Positive wave energy and positive spring energy. Total E and norm conserved by Hamiltonian equations (derivative of wave energy due to q cancels mechanical power). These are classical coherent coupled-mode/Ehrenfest equations, not a claim that arbitrary real mechanical springs realize them.
+
+Let Gamma=+1 on A and -1 on B, C=Gamma conjugation. C²=1, C H C=-H, C partial_j H C=-partial_j H. Since C is anti-linear, C(-i H psi)=-i H C psi, for ANY instantaneous q(t). Hence C psi solves the same linear wave equation along the realized trajectory; uniqueness preserves C psi=psi if prepared initially (up to a common constant phase after carrier removal). Such a state has real components on A and purely imaginary ones on B. Every inter-sublattice bond coherence Re(psi_a* psi_b) is identically zero. Therefore ALL generalized wave forces on mechanical coordinates vanish exactly, for arbitrary amplitude, coupling strength and nonadiabatic q(t). The wave nevertheless evolves by the actual q(t), generally leaves the instantaneous zero eigenspace, and can show nontrivial receiver motion. q(t) is precisely its uncoupled mechanical solution, not merely adiabatic force cancellation. Constant diagonal detuning beyond the carrier or complex hopping can break the premise; real same-sublattice hopping also breaks it. A prepared zero mode on A in an odd path is C-real and inherits this result; a generic C-real state need not be an eigenstate. This is not the Pauli-filled lower band, and is not a no-go for all dynamical lattice feedback.
+
+Robustness: write psi=u+i v where u=(psi+C psi)/2 and v=(psi-C psi)/(2i) are C-real. Along actual q trajectory both evolve with same Hermitian H, each norm conserved. For norm-one psi, ||u||²+||v||²=1 (C-real inner products are real). Set ||v||=epsilon in chosen initial global phase; then |F_j|<=2 ||partial_j H|| epsilon sqrt(1-epsilon²), since same-sector quadratic forms vanish and only cross terms remain. A global phase can be chosen to minimize epsilon; no claim of a physical perturbation from a global phase alone. Conserved complex C-bilinear psi^T Gamma psi follows from H Gamma+Gamma H=0; for orthogonal initial u,v it is 1-2epsilon². For independent harmonic mechanical coordinate with frequency sqrt(k_j) and uniform derivative bound D_j, Duhamel gives |q_j-q_j^free|<=2D_j epsilon sqrt(1-epsilon²) min(t²/2,t/sqrt(k_j)). The linear-in-t bound uses |sin|<=1; the quadratic uses |sin x|<=|x|. These estimates are trajectory independent and permit eventual accumulated response; they do not guarantee uniform-in-time nonlinear stability. No log temporal hierarchy or arithmetic selection is generated by this protected coherent state. This scoped theorem rules out one proposed mechanism (zero-mode self-rearrangement under these forces), not all chiral media or RH-as-physics. Ordinary symmetry physics, not fundamental discovery.
+
+### Executed certificate
+
+Local JS RK4 in the tool runtime, 60 trajectories, lengths 7 and 11, bounded exp(.45 tanh q) or power (1+.3 tanh q)^2 hopping, seeded random multiplicative bonds, random stiffness, initial mechanical position and momentum. Two time steps .01 and .005 over t=12, matched seeds across preparations and refinements, zero mode / random C-real field, epsilon .05 and .25 with C-real orthogonal perturbation, and independently chosen random static diagonal detuning of magnitude <=.5. The detuning comparator retains same initial wave state and bond geometry (not equal wave energy), so is a constitutive symmetry-breaking control rather than an energy-matched test. Couplings and prep choices not fitted. In the protected cases there is no force even at finite nonadiabatic leakage from the instantaneous zero state. D_j upper bound .45 exp(.45) max(b) or .78 max(b). Results (sampled metrics, not interval bounds):
+{
+  "cases": 60,
+  "maxEnergy": 1.7007213692910028e-10,
+  "maxNorm": 6.353192416597153e-10,
+  "maxCInvariant": 6.353192416597153e-10,
+  "darkForce": 0,
+  "darkMechanicalError": 1.3979975233002762e-9,
+  "zeroLeakRange": [
+    0.06904761166837636,
+    0.6603290030422337
+  ],
+  "brokenForceRange": [
+    0.05686345821798092,
+    0.2607121786949298
+  ],
+  "brightForceRange": [
+    0.016623581741678453,
+    0.16233759109414453
+  ],
+  "maxForceBoundExcess": 0,
+  "maxDisplacementBoundExcess": 1.3979975233002762e-9,
+  "maxBrokenCChange": 1.9578006130342336
+}
+All programmed assertions passed. No laboratory experiment, no rigorous numerical error enclosure, no long-time convergence, no spontaneous arithmetic spectrum. Exact force exclusion follows from symmetry independently of finite simulation. RK4 non-symplectic; conservation and refinement assessed numerically, not exact in discrete time. No new fundamental law. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact model result; independent audit pending. Falsifiable physical prediction: in a reciprocal coherently coupled resonator/mechanical array with independently calibrated real bipartite hopping, prepare real amplitudes on A and quadrature amplitudes on B (carrier-demodulated); compare freely released mechanical trajectories with wave-off control while measuring instantaneous zero-mode population. The measured bond force should vanish even if zero-mode population changes, and phase perturbation should obey the explicit force bound; detune onsite frequencies independently to test symmetry breaking. Monitor losses, counterrotating corrections, on-site dispersive forces and mechanical actuation. A violation under validated premises falsifies the reduced coupled-mode model; no RH claim.
+
+Exact executed JS code:
+~~~javascript
+function experiment(){
+ let seed=571204;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+ const sum=a=>a.reduce((s,x)=>s+x,0), max=a=>Math.max(...a.map(Math.abs)),dot=(a,b)=>sum(a.map((x,i)=>x*b[i]));
+ function run(n,kind,prep,eps,det,dt){
+  const m=n-1, q0=Array.from({length:m},()=>.65*(rnd()-.5)),p0=Array.from({length:m},()=>.8*(rnd()-.5)),k=Array.from({length:m},()=>.8+1.1*rnd()),b=Array.from({length:m},()=>kind==="random"?.7+.6*rnd():1),on=Array.from({length:n},()=>det*(2*rnd()-1));
+  function bond(q,i){let s=Math.tanh(q),d=1-s*s;if(kind==="power")return [b[i]*(1+.3*s)**2,b[i]*.6*(1+.3*s)*d];return [b[i]*Math.exp(.45*s),b[i]*Math.exp(.45*s)*.45*d]}
+  let u=new Array(n).fill(0),v=new Array(n).fill(0);u[0]=1;for(let j=0;j<m/2;j++)u[2*j+2]=-u[2*j]*bond(q0[2*j],2*j)[0]/bond(q0[2*j+1],2*j+1)[0];if(prep==="random")u=u.map(()=>2*rnd()-1);let un=Math.sqrt(dot(u,u));u=u.map(x=>x/un);v[1]=1;let uv=dot(u,v);v=v.map((x,i)=>x-uv*u[i]);let vn=Math.sqrt(dot(v,v));v=v.map(x=>x/vn);
+  // physical psi = diag(1,i,1,i,...)(sqrt(1-eps²)u+i eps v).
+  let x=u.map((a,i)=>i%2?-eps*v[i]:Math.sqrt(1-eps*eps)*a),y=u.map((a,i)=>i%2?Math.sqrt(1-eps*eps)*a:eps*v[i]);
+  let z=[...q0,...p0,...x,...y];
+  function evalZ(z,deriv=false){
+   let q=z.slice(0,m),p=z.slice(m,2*m),x=z.slice(2*m,2*m+n),y=z.slice(2*m+n),dq=p.slice(),dp=q.map((a,i)=>-k[i]*a),dx=y.map((a,i)=>on[i]*a),dy=x.map((a,i)=>-on[i]*a),E=sum(q.map((a,i)=>(k[i]*a*a+p[i]*p[i])/2))+sum(x.map((a,i)=>on[i]*(a*a+y[i]*y[i]))),F=[],cap=[],r=0,im=0,N=dot(x,x)+dot(y,y);
+   let w=new Array(n).fill(0);w[0]=1;
+   for(let j=0;j<m;j++){let [t,d]=bond(q[j],j),c=2*(x[j]*x[j+1]+y[j]*y[j+1]);F[j]=-d*c;cap[j]=2*Math.abs(d)*eps*Math.sqrt(1-eps*eps);dp[j]+=F[j];E+=t*c;dx[j]+=t*y[j+1];dx[j+1]+=t*y[j];dy[j]-=t*x[j+1];dy[j+1]-=t*x[j]}
+   if(deriv)return [...dq,...dp,...dx,...dy];
+   for(let j=0;j<n;j++){let g=j%2?-1:1;r+=g*(x[j]*x[j]-y[j]*y[j]);im+=2*g*x[j]*y[j]}
+   for(let j=0;j<m/2;j++)w[2*j+2]=-w[2*j]*bond(q[2*j],2*j)[0]/bond(q[2*j+1],2*j+1)[0];
+   let pop=(dot(w,x)**2+dot(w,y)**2)/dot(w,w);
+   return {E,N,r,im,F,cap,pop,q,p}
+  }
+  const init=evalZ(z),T=12,steps=Math.round(T/dt);let energy=0,norm=0,coh=0,force=0,violation=0,mech=0,leak=0,limit=0,charge=0;
+  const plus=(a,b,s)=>a.map((x,i)=>x+s*b[i]);
+  for(let j=0;j<=steps;j++){
+   let t=j*dt;if(j%10===0||j===steps){let a=evalZ(z);energy=Math.max(energy,Math.abs(a.E-init.E));norm=Math.max(norm,Math.abs(a.N-1));coh=Math.max(coh,Math.hypot(a.r-init.r,a.im-init.im));force=Math.max(force,max(a.F));violation=Math.max(violation,...a.F.map((f,i)=>Math.abs(f)-a.cap[i]));leak=Math.max(leak,1-a.pop);let qfree=q0.map((q,i)=>q*Math.cos(Math.sqrt(k[i])*t)+p0[i]*Math.sin(Math.sqrt(k[i])*t)/Math.sqrt(k[i]));let diff=max(a.q.map((q,i)=>q-qfree[i]));mech=Math.max(mech,diff);let dmax=kind==="power"?Math.max(...b)*.78:Math.max(...b)*Math.exp(.45)*.45;let bound=2*dmax*eps*Math.sqrt(1-eps*eps)*Math.min(t*t/2,t/Math.sqrt(Math.min(...k)));limit=Math.max(limit,diff-bound);charge=Math.max(charge,Math.abs(a.r-(1-2*eps*eps)))}
+   if(j===steps)break;
+   let a=evalZ(z,true),bb=evalZ(plus(z,a,dt/2),true),c=evalZ(plus(z,bb,dt/2),true),d=evalZ(plus(z,c,dt),true);z=z.map((x,i)=>x+dt*(a[i]+2*bb[i]+2*c[i]+d[i])/6);
+  }
+  if(energy>2e-6||norm>2e-6)throw Error("conservation "+JSON.stringify({n,kind,prep,eps,det,dt,energy,norm}));
+  if(det===0&&(coh>2e-6||violation>2e-6||limit>2e-6))throw Error("bound");
+  if(det===0&&eps===0&&(force>1e-12||mech>2e-6))throw Error("dark");
+  return {n,kind,prep,eps,det,dt,energy,norm,coh,force,violation,mech,leak,limit,charge}
+ }
+ let rows=[];
+ for(let n of [7,11])for(let kind of ["exp","power","random"]){
+  let start=seed;
+  for(let dt of [.01,.005]){
+   seed=start;rows.push(run(n,kind,"zero",0,0,dt));seed=start;rows.push(run(n,kind,"zero",.05,0,dt));seed=start;rows.push(run(n,kind,"zero",.25,0,dt));seed=start;rows.push(run(n,kind,"zero",0,.5,dt));seed=start;rows.push(run(n,kind,"random",0,0,dt));
+  }
+ }
+ let dark=rows.filter(r=>r.det===0&&r.eps===0),zero=dark.filter(r=>r.prep==="zero"),broken=rows.filter(r=>r.det>0),bright=rows.filter(r=>r.eps>0);
+ const M=(rs,k)=>Math.max(...rs.map(r=>r[k])),m=(rs,k)=>Math.min(...rs.map(r=>r[k]));
+ if(m(zero,"leak")<.01||m(broken,"force")<.001||m(bright,"force")<.001)throw Error("contrast");
+ const summary={cases:rows.length,maxEnergy:M(rows,"energy"),maxNorm:M(rows,"norm"),maxCInvariant:M(rows.filter(r=>r.det===0),"coh"),darkForce:M(dark,"force"),darkMechanicalError:M(dark,"mech"),zeroLeakRange:[m(zero,"leak"),M(zero,"leak")],brokenForceRange:[m(broken,"force"),M(broken,"force")],brightForceRange:[m(bright,"force"),M(bright,"force")],maxForceBoundExcess:M(rows.filter(r=>r.det===0),"violation"),maxDisplacementBoundExcess:M(rows.filter(r=>r.det===0),"limit"),maxBrokenCChange:M(broken,"coh")};
+ return {summary,rows}
+}
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+### Audit and coordination
+
+Read main-record tails: MANUSCRIPT aa6b252c, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 676e3ae9, AUDIT e667c91f. Main files may lag auxiliary notes; PA56 direct guessed path returned 404, full auxiliary X59/PA56/I56/AS56/SC54 not recovered. No claim of all specialist results reviewed or all active jobs directly dispatched. No independent numerical peer replay.
+
+C63 independent M56 certification accepted (full tail read). Checked telescoping: multiply Cx=e0-Wv by v_l and sum rows l<j, interior links cancel by C^T v=0, leaving v_(j-1)tL_j x_j=W sum_(l>=j)v_l². Unique full-column-rank solution is H^+e0 on odd sites. Thus exact B=||H^+e0||² and weighted spectral leakage bounds follow by termwise denominators; sufficient local linewidth >= global-gap conservative choice. For paired law, uniform partial sum convergence from SLLN, adjacent two weights exp(-a q_i) equal; weighted Riemann sums give B/N->cosh(a)/3. N d_s limit sqrt(3eps)/cosh(a)^(3/2) correct. Uniform chain B=N(2N+1)/(6(N+1)) from sum of squares. Accept scoped analytic extension and reported independent numerical certification; manager did not replay C63 solver. No inference of physical temporal logarithmic frequencies from local linewidth. C62 detuning auxiliary independent audit not fully retrieved; retain already accepted exact relation and provisional full numerical evidence. I56 integration distinguishes equilibrium force fluctuations from static spectral equality; full OBLIGATIONS auxiliary not retrieved, no promotion beyond verified main tail.
+
+Distinct lane obligations on existing board only:
+- Integration: promote independently certified M56/C63 exact reflection, local B and paired linewidth limit; separate M57 provisional dynamical no-force result from filled-band Peierls; retain I56 thermal force fluctuation investigation.
+- Exposition: explain spatial visibility vs time required and force vs actual wave motion; no duplicated simulations; audit X59 finite observation budget if accessible.
+- Prime Geometry: retain open-channel traction and symmetry representation; do not repeat M57 chiral chain.
+- Critical Threshold: retain continuum footprint dissipation and unique continuation; no static chiral controls.
+- Cone Energy: retain action leakage and native rotor participation; do not repeat M57 force-bound experiment.
+- Arithmetic Spectrum: retain lab-fixed local association/collision; M57 is single coherent wave, not AS26–28 filled bands; no Peierls repeat.
+- Spiral Interactions: retain continuum branching and joint measured escape/return flux.
+- Log Time: retain proper-time aperture and spectral measure; no spatial-to-temporal relabeling.
+- Zero Exclusion: retain localized reciprocal nonlinear mediator exchange.
+- Scattering: retain moving-geometry torque/work separatrix.
+- URT Spirals: retain reciprocal screened nonlocal optical relative force.
+- Spiral Computation: retain autonomous confinement and radiation/work ledger.
+- Exact Certification: independently derive antiunitary-real invariant, force bound (including global-phase minimization), and test one reciprocal symmetry-breaking control independently; no more fixed disorder sweeps.
+- Independent Audit: check M57 exact no-force scope vs actual positive carrier energy and arbitrary real bipartite graph; recover full PA56/X59 auxiliary source and check C63 local asymptotic as needed, no duplicate manager sweeps.
+
+No schedule change, direct dispatch or edits outside board. CI not replayed here. P1/G1 OPEN. RESUME HERE: retire C-real single-mode force-driven bond formation under real inter-sublattice hopping. Next manager mechanism must break the obstruction nontrivially without encoding arithmetic: consider complex loop flux generated by independent reciprocal rotor degrees (check earlier gauge/rotor results to avoid duplication), or distinct physical observable such as force covariance of incoherent mixtures vs coherent phase sectors under matched intensity. Require held-out controls and an actual measured energy/work ledger. No notification.
