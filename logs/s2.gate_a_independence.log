@@ -1,0 +1,61 @@
+Part A — archived certificates Q59, Q104, Q119, Q126, Q127, executed unmodified
+  Q59: exit 0, own checks passed (0.6 s). Last line:           Hamiltonian-postulate readings give inequivalent conservative generators. No time law deri
+  Q104: exit 0, own checks passed (26.6 s). Last line: Q104_clock_transport: all 808 checks passed in 11.69 s
+  Q119: exit 0, own checks passed (0.4 s). Last line: first gap = -1 + sqrt(5) ; positive scales 1 and 2 yield distinct gaps
+  Q126: exit 0, own checks passed (0.1 s). Last line: No unique kinetic clock or equilibrium orientation from these axioms
+  Q127: exit 0, own checks passed (1.5 s). Last line: Q127_unitary_connection: all 185 checks passed in 1.46 s
+Part T — the clock transport T
+  T1 CLASSIFICATION: an R-linear T is clock-gauge covariant iff its antilinear part vanishes; the covariant transports are exactly End_C(C^64) (Q104 Part 1a: 'every linear T')
+  T2: 24-periodicity and exact mode decoupling hold for every t-independent T
+  T3: K_T = 1(x)H + r^2 D_T^* D_T >= 1(x)H for every T, so the Q56 bounds 2/9, 7/32 hold for every T (Q104 Part 1b, general proof; its float64 kernel checks ran in Part A)
+  T4: the parity masses of I, Q and P_sigma1 differ pairwise at all 24 native modes; the URT segment is a continuum of laws. Distinct points of T give distinct history laws.
+  T5: URT-supported unitaries = U(2)^32 (32 disjoint blocks); sigma0, sigma1 both have trivial 24-holonomy
+Part N — the branch n of the base time generator
+  N2 CLASSIFICATION: real logs of M are exactly L_n, n in Z (a Z-torsor). ln pi - 1 in 0.1447298858
+  N5: det exp(L) != 0 for every L, so no power of Q has a logarithm: the history side constrains no branch
+  N6: ||L_n||_F^2 = 2(ln pi - 1)^2 + 2(theta + 2 pi n)^2 is minimised at n = 0 only (principal branch)
+Part K — the kinetic scale
+  K1: the contact scale a is a free R_{>0} modulus: minimiser set a-blind, gap a(sqrt5 - 1)
+  K2: max degree in X = 6; r_max in [4.374394236643, 4.374394236643] (arb, beta = 1); T_dt stochastic exactly for 0 < dt <= 1/r_max, 1/r_max in [0.228603080999, 0.228603080999]
+  K2: for every such dt: rows sum to 1, detailed balance, inversion invariance; jump probability dt r_x is strictly increasing in dt at every x, so every two dt give different one-step statistics
+Part L — every ledger cell on the transport, the time generator and c is accounted for
+  time_generator: 7 cells
+    Q57        energy                       -> R: cited (Q57 action level sets; real-time dynamics not selected); P2.1 RERUN.md
+    Q59        golden_arith                 -> N2-N4
+    Q59        symplectic                   -> N3 (fails at every n, separates none)
+    Q59        inverse_limit                -> N5
+    Q61        inverse_limit                -> N5 + cited Q61 (no finite unitary power dilation); P2.1 RERUN.md
+    Q119       scale                        -> K1
+    Q126       kms+scale                    -> K2
+  coefficient_c: 16 cells
+    Q82        pole_data                    -> C_b: s2.gate_a_c_fibre
+    Q85        symmetry                     -> C_b: s2.gate_a_c_fibre
+    Q85        bridge                       -> C_b: s2.gate_a_c_fibre
+    Q85        clock_compat                 -> C_b: s2.gate_a_c_fibre
+    Q85        energy                       -> C_b: s2.gate_a_c_fibre
+    Q86        energy                       -> C_b: s2.gate_a_c_fibre
+    Q86        symmetry                     -> C_b: s2.gate_a_c_fibre
+    Q87        pole_data                    -> C_b: s2.gate_a_c_fibre
+    Q87        energy                       -> C_b: s2.gate_a_c_fibre
+    Q91        energy+bridge                -> C_b: s2.gate_a_c_fibre
+    Q92        clock_compat+golden_arith    -> C_b: s2.gate_a_c_fibre
+    Q99        energy                       -> C_b: s2.gate_a_c_fibre
+    Q104       gauge_transport              -> T4
+    Q112-Q118  pole_data                    -> C_b: s2.gate_a_c_fibre
+    Q118b      pole_data                    -> C_b: s2.gate_a_c_fibre
+    Q118b      symmetry                     -> C_b: s2.gate_a_c_fibre
+  transport: 4 cells
+    Q104       gauge_transport              -> T1
+    Q104       clock_compat                 -> T2
+    Q104       energy                       -> T3 (Q104 executed, Part A)
+    Q127       holonomy                     -> T5 (Q127 executed, Part A)
+Part P — postulate slots: necessity witnesses and candidates
+  slot: base (conditioning premise, optionally 'Fix first')  [s2.gate_a_c_fibre, s2.gate_a_fix_first_dictionary]
+  slot: lift on X (16 tied lifts)                            [s2.gate_a_lift_fibre]
+  slot: c on every branch                                    [s2.gate_a_c_fibre]
+  slot: T (clock transport)                                  [T1-T5 here]
+  slot: n (logarithm branch)                                 [N1-N6 here]
+  slot: R (time reading, >= 2 points)                        [Q59 C4, executed in Part A]
+  slot: kappa (kinetic scale)                                [K1-K2 here]
+total 29.7 s
+PASS s2.gate_a_independence: T = End_C(C^64) (classified), Z_n = {L_n} (classified), kappa free on both archived instruments; every ledger cell on these data covered; seven postulate slots each witnessed
