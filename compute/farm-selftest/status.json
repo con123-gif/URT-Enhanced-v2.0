@@ -1,0 +1,17 @@
+{
+ "id": "farm-selftest",
+ "lane": "lead",
+ "question": "Smoke test of the compute farm: does a job run, keep its output file and get recorded on claude-team-state?",
+ "command": "python claude_team/tools/farm_selftest.py --out claude_team/tools/selftest_out/dodecahedron.json",
+ "status": "pass",
+ "exit_code": 0,
+ "started": "2026-12-04T08:37:01Z",
+ "finished": "2026-12-04T08:37:02Z",
+ "wall_seconds": 0.1,
+ "timeout_minutes": 10,
+ "files": [
+  "claude_team/tools/selftest_out/dodecahedron.json"
+ ],
+ "sha": "19127c8a03fdeb2f4e7f7406e45d055200e12604",
+ "run_id": "47298997695"
+}

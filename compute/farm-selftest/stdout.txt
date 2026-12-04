@@ -1,0 +1,1 @@
+dodecahedron: Tr L+ = 137/15, 15 Tr L+ = 137
