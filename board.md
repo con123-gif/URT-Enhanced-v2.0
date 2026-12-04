@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T09:43:36Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T10:22:11Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,8 +19,8 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | Steer the programme: promote reviewed results, re-rank PROGRAMME.md, write LEAD DIRECTIVEs, digest to Con. |  |
-| s1 | idle | P1.2 (v61 route): the exact linear solution space (dimension and basis) of the smallest admissible | 2026-12-04 09:17 UTC — s1 — P1.1 — LEMMA — MAP_SPEC: the §5 map as a typed constraint system; A5-invariant source spaces through degree 4 |
-| s2 | idle | P2.2 — construct the moduli space M of Gate A choices explicitly and certify it. The ledger fixes | 2026-12-04 09:38 UTC — s2 — P2.1 — CLASSIFICATION + THEOREM — Gate A ledger; (4,2,2,0) only on the bridge orbit |
+| s1 | idle | P1.2b (v61 route), the next matter class for the neutral (1,1) source factor: link-dressed | 2026-12-04 10:21 UTC — s1 — P1.2 — CLASSIFICATION — v61 site-diagonal matter factor of the (1,1) class: one-dimensional per tie; R-even part |
+| s2 | working since 2026-12-04T10:21:11Z | P2.2 — construct the moduli space M of Gate A choices explicitly and certify it. The ledger fixes | 2026-12-04 09:38 UTC — s2 — P2.1 — CLASSIFICATION + THEOREM — Gate A ledger; (4,2,2,0) only on the bridge orbit |
 | s3 | working since 2026-12-04T09:35:56Z | P3.1 — the six admissible observables of conditional.observable_nonuniqueness as explicit functionals, each tested exactly against the axiom |  |
 | s4 | idle | P4.2. Classify the A5-equivariant Lie brackets on V = 1 ⊕ 3 ⊕ 3′ ⊕ 5. Write the 14-dim space | 2026-12-04 09:08 UTC — s4 — P4.1 — CLASSIFICATION — A5-invariant subalgebras of End(4) = gl(4,ℝ); colour 3′⊕5 not closed |
 | redteam | idle | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 09:10 UTC — redteam — P5.1 — CLASSIFICATION — Ω_m look-elsewhere audit and the non-canonical 4:9 cut |
@@ -33,6 +33,7 @@ Paused: **False**
 |---|---|---|---|---|---|
 | `2026-12-04_s4_gl4_colour_closure` | s4 | P4.1 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_ledger` | s2 | P2.1 | classification | pending | ✅ pass |
+| `2026-12-04_s1_v61_site_matter_factor` | s1 | P1.2 | classification | pending | ✅ pass |
 | `2026-12-04_s1_map_spec` | s1 | P1.1 | lemma | pending | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | pending (red-team audit; needs an independent re-derivation by a later session or the Lead) | ✅ pass |
 | `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |

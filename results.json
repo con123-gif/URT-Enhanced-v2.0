@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T09:43:36Z",
- "run_id": "47308954830",
- "sha": "b8c6b23d380185914883de8e64e3dc844518327d",
+ "time": "2026-12-04T10:22:11Z",
+ "run_id": "47315126089",
+ "sha": "32f9844df99b9e622fab604a8456f2481ba1185c",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 5 checks, 1 jobs, 0 violations",
-   "run_id": "47308954830",
+   "wall": 0.03,
+   "tail": "team structure: 8 lanes, 6 checks, 1 jobs, 0 violations",
+   "run_id": "47315126089",
    "carried": false
   },
   {
@@ -47,6 +47,20 @@
    "carried": true
   },
   {
+   "id": "s1.v61_site_matter_factor",
+   "lane": "s1",
+   "problem": "P1.2",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-04_s1_v61_site_matter_factor",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 4.86,
+   "tail": "ok  : R-odd, tied to spatial inversion (chi = det R): matter factor = span{g0} (dim 1) {g0}\nok  : R-odd, tied to time reversal (chi = s_0): matter factor = span{i g5 g0} (dim 1) {i g5 g0}\nok  : R-odd, tied to every antisymmetry (chi = eps): matter factor = span{1} (dim 1) {1}\n== Part C2: ALL site-diagonal Hermitian insertions D = sum_x e_x (x) D_x (48 x 16 = 768 real dims), exact orbit computation ==\nok  : every generator acts on the 768-dim site-diagonal basis {e_x (x) B_a} by a signed permutation\nok  :   consistent orbit: ['g5'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-even sources (any tie): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) g5}\nok  :   consistent orbit: ['g5'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-odd, untied (chi = 1): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) g5}\nok  :   consistent orbit: ['g0'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-odd, tied to spatial inversion (chi = det R): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) g0}\nok  :   consistent orbit: ['i g5 g0'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-odd, tied to time reversal (chi = s_0): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) i g5 g0}\nok  :   consistent orbit: ['1'] on all 48 sites with equal coefficients (site-uniform)\nok  : R-odd, tied to every antisymmetry (chi = eps): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) 1}\n== Part D: lower bound for the FULL group of local covariant (anti)symmetries ==\nok  : on-site block of h(theta) is m g5 for all theta with m != 0: every rho in the full group has rho_x g5 rho_x^-1 = eps g5 (proof in RESULT.md), so 1 x g5 is twisted-invariant under the full group; 1 x 1 is invariant under any conjugation\nok  : upper (G0) and lower (full group) bounds coincide for the untied and eps-tied cases: the classification there holds for the full group\nok  : D-language dictionary (h = g5 (D - M), so Gamma_D = g5 Gamma_h): g5 -> 1 (mass shift), 1 -> g5, g0 -> g5 g0, i g5 g0 -> i g0\n== Summary ==\n     (1,1) class, site-diagonal matter, R-odd, untied (chi = 1): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) g5, (y*iYy) g5}\n     (1,1) class, site-diagonal matter, R-odd, tied to spatial inversion (chi = det R): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) g0, (y*iYy) g0}\n     (1,1) class, site-diagonal matter, R-odd, tied to time reversal (chi = s_0): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) i g5 g0, (y*iYy) i g5 g0}\n     (1,1) class, site-diagonal matter, R-odd, tied to every antisymmetry (chi = eps): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) 1, (y*iYy) 1}\nALL CHECKS PASSED (106 checks)",
+   "run_id": "47315126089",
+   "carried": false
+  },
+  {
    "id": "s2.gate_a_ledger",
    "lane": "s2",
    "problem": "P2.1",
@@ -58,7 +72,7 @@
    "wall": 47.41,
    "tail": "     kms              tested on 2/8: clock, time_generator;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights\n     time_reversal    tested on 4/8: dictionary, lift, chronology, source_weights;  never on: transport, coefficient_c, clock, time_generator\n     symmetry         tested on 4/8: dictionary, lift, coefficient_c, source_weights;  never on: chronology, transport, clock, time_generator\n     holonomy         tested on 3/8: lift, transport, clock;  never on: dictionary, chronology, coefficient_c, source_weights, time_generator\n     mdl              tested on 0/8: -;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights, clock, time_generator\n  D6 rows conditional (transitively) on the Q64/Q72 (D, sigma) selection: 17: ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99']\n     of which carry a conditional selection: ['Q73', 'Q77', 'Q82']\nPart E \u2014 (4,2,2,0) on the three conditionally selected dictionary orbits (archived Q65 x Q82, unmodified)\n  Q65 archived certificate executed unmodified in 20.5 s\n  Q82 archived certificate executed unmodified in 26.6 s\n  orbit 1 (likelihood / bridge / time reversal + bridge): (4,2,2,0) on 8/8 classes; poles P5 16+(4/3)c, P3 18+(3/2 +- sqrt(9/100)/2)c, dark 16+(3/2)c\n      8 classes: P3 weights 2 +- (0)/sqrt(9/100) = (2.000000, 2.000000)\n  orbit 3 (n-step conditioning, n = 3..11): (4,2,2,0) on 0/8 classes; poles P5 16+(21/10)c, P3 18+(3/2 +- sqrt(37/100)/2)c, dark 16+(13/15)c\n      4 classes: P3 weights 2 +- (-6/5)/sqrt(37/100) = (0.027212, 3.972788)\n      4 classes: P3 weights 2 +- (6/5)/sqrt(37/100) = (3.972788, 0.027212)\n  orbit X (n >= 12 and the Doob limit): (4,2,2,0) on 0/8 classes; poles P5 16+(47/30)c, P3 18+(3/2 +- sqrt(29/100)/2)c, dark 16+(1)c\n      4 classes: P3 weights 2 +- (-2/5)/sqrt(29/100) = (1.257219, 2.742781)\n      4 classes: P3 weights 2 +- (2/5)/sqrt(29/100) = (2.742781, 1.257219)\n\nSUMMARY  rows 39, cells 79, certificates 66, Gate A Q-numbers covered 47; matrix 8x18: tested 52, decided 46, never tested 92\nSUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary (orbit 1 vs orbit 3 vs orbit X); never selected: coefficient_c, time_generator, transport\nSUMMARY  P2.3: mdl 0/8, max_entropy_rate 0/8, kms 2/8 (clock, time_generator)\nSUMMARY  (4,2,2,0) holds on orbit 1 and on none of the 16 classes of orbits 3 and X: the source weights exclude both large-deviation branches, for every c > 0\n\nPASS (ledger consistent with registry and log; classification numbers as stated)",
    "run_id": "47308954830",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.gl4_colour_closure",

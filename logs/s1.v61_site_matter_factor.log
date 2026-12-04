@@ -1,0 +1,133 @@
+== Part A: exact term model of the archived v61 Hermitian kernel h(theta) ==
+ok  : 48 sites = 6 time slices x 2^3, 11 directions (3 spatial + 8 temporal), 528 links
+ok  : Clifford relations {g_mu, g_nu} = 2 delta_mu,nu for the archived gamma matrices (all 16 pairs)
+ok  : gamma_0..3 and gamma_5 are Hermitian
+ok  : gamma_5 = -g0 g1 g2 g3 in the archived convention
+ok  : on-site coefficient m = 3R + 1 - M = 1275583512663433/1000000000000000 (exact rational) is non-zero
+ok  : Wilson parameter R = 355508034923519/1000000000000000 is non-zero
+ok  : no link term is site-diagonal: the on-site block of h(theta) is m*g5 for every theta
+ok  : 1056 = 2 x 528 link terms (each link: one e^{+i theta}, one e^{-i theta})
+ok  : exact term model == archived v61 kernel (1 x g5)(D_W - M) at flat links (max diff 0.0e+00)
+ok  : exact term model == archived v61 kernel (1 x g5)(D_W - M) at deterministic non-flat links (max diff 0.0e+00)
+== Part B: explicit local covariant (anti)symmetries rho h(theta) rho^-1 = eps h(theta') ==
+-- spatial translation e1
+-- spatial translation e2
+-- spatial translation e3
+-- time translation t -> t+1
+-- point generator Rot12
+ok  : U U^dagger = 2 * 1 (U is a scaled unitary)
+ok  :   U g0 U^-1 = +g0
+ok  :   U g1 U^-1 = -g2
+ok  :   U g2 U^-1 = +g1
+ok  :   U g3 U^-1 = +g3
+ok  :   time axis is preserved (pi(0) = 0)
+ok  :   site map is a bijection of the 48 sites
+-- point generator Rot23
+ok  : U U^dagger = 2 * 1 (U is a scaled unitary)
+ok  :   U g0 U^-1 = +g0
+ok  :   U g1 U^-1 = +g1
+ok  :   U g2 U^-1 = -g3
+ok  :   U g3 U^-1 = +g2
+ok  :   time axis is preserved (pi(0) = 0)
+ok  :   site map is a bijection of the 48 sites
+-- point generator Par
+ok  : U U^dagger = 1 * 1 (U is a scaled unitary)
+ok  :   U g0 U^-1 = +g0
+ok  :   U g1 U^-1 = -g1
+ok  :   U g2 U^-1 = -g2
+ok  :   U g3 U^-1 = -g3
+ok  :   time axis is preserved (pi(0) = 0)
+ok  :   site map is a bijection of the 48 sites
+-- point generator TRev
+ok  : U U^dagger = 1 * 1 (U is a scaled unitary)
+ok  :   U g0 U^-1 = -g0
+ok  :   U g1 U^-1 = +g1
+ok  :   U g2 U^-1 = +g2
+ok  :   U g3 U^-1 = +g3
+ok  :   time axis is preserved (pi(0) = 0)
+ok  :   site map is a bijection of the 48 sites
+-- verify T_e1
+ok  :   on-site: U (m g5) U^-1 = +1 m g5, so eps = +1
+ok  :   every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term of the image block, bijectively
+ok  :   the induced link map theta -> theta' is a consistent affine bijection (signed permutation + quarter-turn shifts)
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify T_e2
+ok  :   on-site: U (m g5) U^-1 = +1 m g5, so eps = +1
+ok  :   every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term of the image block, bijectively
+ok  :   the induced link map theta -> theta' is a consistent affine bijection (signed permutation + quarter-turn shifts)
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify T_e3
+ok  :   on-site: U (m g5) U^-1 = +1 m g5, so eps = +1
+ok  :   every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term of the image block, bijectively
+ok  :   the induced link map theta -> theta' is a consistent affine bijection (signed permutation + quarter-turn shifts)
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify T_t
+ok  :   on-site: U (m g5) U^-1 = +1 m g5, so eps = +1
+ok  :   every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term of the image block, bijectively
+ok  :   the induced link map theta -> theta' is a consistent affine bijection (signed permutation + quarter-turn shifts)
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 3.7e-17
+-- verify Rot12
+ok  :   on-site: U (m g5) U^-1 = +1 m g5, so eps = +1
+ok  :   every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term of the image block, bijectively
+ok  :   the induced link map theta -> theta' is a consistent affine bijection (signed permutation + quarter-turn shifts)
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 1.1e-16
+-- verify Rot23
+ok  :   on-site: U (m g5) U^-1 = +1 m g5, so eps = +1
+ok  :   every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term of the image block, bijectively
+ok  :   the induced link map theta -> theta' is a consistent affine bijection (signed permutation + quarter-turn shifts)
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify Par
+ok  :   on-site: U (m g5) U^-1 = -1 m g5, so eps = -1
+ok  :   every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term of the image block, bijectively
+ok  :   the induced link map theta -> theta' is a consistent affine bijection (signed permutation + quarter-turn shifts)
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (-1) h(theta')| = 0.0e+00
+-- verify TRev
+ok  :   on-site: U (m g5) U^-1 = -1 m g5, so eps = -1
+ok  :   every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term of the image block, bijectively
+ok  :   the induced link map theta -> theta' is a consistent affine bijection (signed permutation + quarter-turn shifts)
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (-1) h(theta')| = 1.6e-17
+ok  : T_e1: eps = s_0 det R = +1 (s_0 = +1, det R = +1)
+ok  : T_e2: eps = s_0 det R = +1 (s_0 = +1, det R = +1)
+ok  : T_e3: eps = s_0 det R = +1 (s_0 = +1, det R = +1)
+ok  : T_t: eps = s_0 det R = +1 (s_0 = +1, det R = +1)
+ok  : Rot12: eps = s_0 det R = +1 (s_0 = +1, det R = +1)
+ok  : Rot23: eps = s_0 det R = +1 (s_0 = +1, det R = +1)
+ok  : Par: eps = s_0 det R = -1 (s_0 = +1, det R = -1)
+ok  : TRev: eps = s_0 det R = -1 (s_0 = -1, det R = +1)
+ok  : the spinor factors of the 8 generators induce ALL 96 signed permutations of (g0 | g1, g2, g3) that keep time and space apart (B3 x Z2)
+ok  : the four translations alone are transitive on the 48 sites (spinor factor 1, eps = +1)
+ok  : hence the exhibited group G0 is site-transitive
+ok  : Rot12, Rot23, Par, TRev all fix the origin site (0,0,0,0): they lie in its stabiliser
+ok  : each point generator maps time slices to time slices (t -> s_0 t mod 6)
+ok  : MAP_SPEC 4.2: a site-charge vector k invariant under the v61 translations is constant; sum k = 2 would need k_0 = 1/24, not an integer, so no translation-invariant localisation of a charge-2 source exists
+== Part C: twisted invariant insertions U Gamma U^-1 = eps * chi * Gamma (exact, 16-dim Hermitian Clifford basis) ==
+ok  : 16 Hermitian Clifford basis elements, each squaring to 1
+ok  : trace-orthogonal: tr(B_a B_b) = 4 delta_ab (a basis of Herm(4) over R)
+ok  : reference: the proper cubic rotations alone fix exactly span{1, g5, g0, i g5 g0} (dim 4); vectors and pseudovectors die
+ok  : R-even sources (any tie): matter factor = span{g5} (dim 1) {g5}
+ok  : R-odd, untied (chi = 1): matter factor = span{g5} (dim 1) {g5}
+ok  : R-odd, tied to spatial inversion (chi = det R): matter factor = span{g0} (dim 1) {g0}
+ok  : R-odd, tied to time reversal (chi = s_0): matter factor = span{i g5 g0} (dim 1) {i g5 g0}
+ok  : R-odd, tied to every antisymmetry (chi = eps): matter factor = span{1} (dim 1) {1}
+== Part C2: ALL site-diagonal Hermitian insertions D = sum_x e_x (x) D_x (48 x 16 = 768 real dims), exact orbit computation ==
+ok  : every generator acts on the 768-dim site-diagonal basis {e_x (x) B_a} by a signed permutation
+ok  :   consistent orbit: ['g5'] on all 48 sites with equal coefficients (site-uniform)
+ok  : R-even sources (any tie): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) g5}
+ok  :   consistent orbit: ['g5'] on all 48 sites with equal coefficients (site-uniform)
+ok  : R-odd, untied (chi = 1): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) g5}
+ok  :   consistent orbit: ['g0'] on all 48 sites with equal coefficients (site-uniform)
+ok  : R-odd, tied to spatial inversion (chi = det R): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) g0}
+ok  :   consistent orbit: ['i g5 g0'] on all 48 sites with equal coefficients (site-uniform)
+ok  : R-odd, tied to time reversal (chi = s_0): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) i g5 g0}
+ok  :   consistent orbit: ['1'] on all 48 sites with equal coefficients (site-uniform)
+ok  : R-odd, tied to every antisymmetry (chi = eps): the 768-dim site-diagonal space has fixed space of dim 1 = span{1 (x) 1}
+== Part D: lower bound for the FULL group of local covariant (anti)symmetries ==
+ok  : on-site block of h(theta) is m g5 for all theta with m != 0: every rho in the full group has rho_x g5 rho_x^-1 = eps g5 (proof in RESULT.md), so 1 x g5 is twisted-invariant under the full group; 1 x 1 is invariant under any conjugation
+ok  : upper (G0) and lower (full group) bounds coincide for the untied and eps-tied cases: the classification there holds for the full group
+ok  : D-language dictionary (h = g5 (D - M), so Gamma_D = g5 Gamma_h): g5 -> 1 (mass shift), 1 -> g5, g0 -> g5 g0, i g5 g0 -> i g0
+== Summary ==
+     (1,1) class, site-diagonal matter, R-odd, untied (chi = 1): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) g5, (y*iYy) g5}
+     (1,1) class, site-diagonal matter, R-odd, tied to spatial inversion (chi = det R): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) g0, (y*iYy) g0}
+     (1,1) class, site-diagonal matter, R-odd, tied to time reversal (chi = s_0): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) i g5 g0, (y*iYy) i g5 g0}
+     (1,1) class, site-diagonal matter, R-odd, tied to every antisymmetry (chi = eps): dim = 2*1 + 2*1 = 4; basis = {|P3y|^2 g5, |P5y|^2 g5, (y*Xy) 1, (y*iYy) 1}
+ALL CHECKS PASSED (106 checks)
