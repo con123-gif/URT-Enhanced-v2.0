@@ -4057,3 +4057,70 @@ print('sample count',nmc,'trajectory count',nflow,'max errors',maxerr)
 ~~~
 
 Physical discriminator: instrument the free shape rotor and the calibrated spring array; measure stiffness at each angle with static compliance and weak resonances, then prepare a microcanonical ensemble at each of several independently measured energies. Histogram q and measure torque conditioned on q. Compare stationary ensemble predictions with near-unexcited spring preparations at the same energy: freely traversing q despite the entropy depression, with measured time of flight scaling E^-1/2 for the exactly unexcited preparation. Bare cam stiffness law and rotor inertia must be separately calibrated; friction, rotor-dependent kinetic metric, extra bare potential or unaccounted bath change the prediction. This is conventional statistical mechanics and an exact counterexample to interpreting the fluctuation-induced logarithmic free energy as an absolute dynamical threshold. Does not falsify RH-as-physics in general. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model identities; request independent I55 audit. No substantive fundamental discovery; do not notify. RESUME HERE: avoid further prescribed shape interpolation sweeps. Investigate independently generated local mechanical action transfer or measured trajectory return statistics only if distinct from PCE/AS active lanes. P1/G1 OPEN. Preserve prior records, gates, workflows and schedule.
+
+
+## P-I56 — 2026-12-04 — reciprocal thermal torque: same equilibrium measure, different dynamical impulse scaling
+
+Preflight: root AGENTS 8db0201d, state d5399d3e, log 65e391bc, protocol ca67d897, continuity 61459cfd; BOARD 7472afc10b3bd8886d84a46097fa60a5496598a6 M56, MANUSCRIPT 164eb0500687f4149d1cdcb31562f8e110071c46, OBLIGATIONS 96cb9bc22e3cfe359896e9a4252b4004fcf46781, CERTIFICATION 4b1532c1, AUDIT_PA56 57b92c6e read. Separate Cathedral CI 4942cbc8 PASS run 47250789597 02:39:51 UTC, not a replay of this project. I55 (commit 2b2032f5) static shape entropy versus accessibility, I51 covariance, I54 local anharmonic free energy, M22/M23 native thermal geometry stress, PCT54 b8b88a2d conservative propagating bath, PCE54 a15aa5d3 resonance graph and M56 fixed chiral visibility checked for scope; no same conditional thermal torque impulse discriminator located in main records. This is quadratic oscillator-shape coupling, distinct from bilinear harmonic-bath Langevin kernels (background: https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Fluctuations_Near_Equilibrium/17%3A_Generalized_Langevin_Dynamics_for_an_Arbitrary_Potential-_Thermal_Renormalization_and_Stability). Standard Hamiltonian/Gaussian statistical mechanics; no priority or fundamental-discovery claim. Full historical transcripts and auxiliary records not exhaustively retrieved.
+
+Model: two equal unit-mass scalar mechanical oscillators x with positive calibrated angular frequencies omega_1,omega_2 at shape angle q=0, D=diag(omega_1,omega_2). The free compact shape rotor has finite inertia J>0 and no bare potential. H=L^2/(2J)+p^T p/2+x^T K(q)x/2, K(q)=D exp(epsilon sin(q) B) D, epsilon>0, symmetric B with trace 0. Compare B_D=diag(1,-1) with B_O=[[0,1],[1,0]]. Both have B^2=I. A positive quadratic mechanical coupling of two guided displacement coordinates can be engineered using a calibrated cam/lever linkage, but the constitutive K law is investigator-selected, not spontaneous geometry. Sign-changing off-diagonal entries require a reciprocal signed displacement linkage; not claimed to be a network of ordinary unsigned central springs. Exact autonomous equations qdot=L/J, Ldot=-x^T K_q x/2, xdot=p, pdot=-Kx. Positive H and exact conservation follow. Physical dimensions: unit mass in these coordinates, omega in inverse time, dimensionless q and epsilon and B, J mass*length^2, L action, torque energy; use displacement sqrt(theta/m)/omega_ref and time 1/omega_ref for theta=k_B temperature. Dimensionless energy scale theta, J scale theta/omega_ref^2, momentum scale theta/omega_ref. All simulation quantities dimensionless, theta=1.
+
+Both K laws have exactly constant det K=(omega_1 omega_2)^2 for all q, so canonical q marginal uniform and mean torque zero at each q. The latter follows -theta tr(K^-1 K_q)/2=0. Microcanonical q marginal uniform by the same sphere Jacobian as I55. At q=0 both have identical full harmonic frequency spectra, same Gaussian oscillator equilibrium, same normalized instantaneous torque variance, same shape entropy (even globally). A different mechanical fluctuation spectrum can nevertheless be generated. This is NOT a comparison of full K(q) spectra at all q, which need not match for unequal omega_i.
+
+Exact frozen-receiver experiment: prepare thermal independent p_i and y_i=omega_i x_i of variance theta, at q=0, and hold the rotor fixed while measuring reaction torque. The clamp does no mechanical work during the held measurement. Let f=torque/epsilon= -y^T B y/2, with mean zero. Free oscillator dynamics y_i(t)=y_i(0) cos(omega_i t)+p_i(0) sin(omega_i t). Wick contraction gives C_B(t)=E[f(t)f(0)]=(theta^2/2) sum_ij B_ij^2 cos(omega_i t)cos(omega_j t). In particular C_D=theta^2/2+theta^2/4[cos(2omega_1 t)+cos(2omega_2 t)], C_O=theta^2/2[cos((omega_1-omega_2)t)+cos((omega_1+omega_2)t)]. Both C(0)=theta^2, and both are realized by the same conservative oscillator Hamiltonian at q=0. Equal omega makes the two complete covariance curves identical, as required by rotation symmetry. Unequal omega makes the diagonal component retain a strictly positive zero-frequency spectral atom from independent conserved oscillator energies; the off-diagonal coupling has only beat and sum frequencies and no atom at zero. More generally the zero-frequency weight is theta^2/4 sum_{ij:omega_i=omega_j} B_ij^2 (plus no zero contribution from sums since all frequencies positive). It depends on projection of the physical torque operator onto degenerate frequency blocks, not simply eigenvalue density.
+
+A directly measurable discriminator is the variance of the cumulative normalized torque impulse I(T)=integral_0^T f(t) dt. Stationarity gives V(T)=2 integral_0^T (T-t) C_B(t)dt. Define G_nu(T)=2(1-cos(nu T))/nu^2 for nu!=0 and T^2 for nu=0. Then V_D/theta^2=T^2/2+[G_(2omega_1)+G_(2omega_2)]/4, V_O/theta^2=[G_(omega_1-omega_2)+G_(omega_1+omega_2)]/2. Thus V_D/T^2 -> theta^2/2, but V_O <= 2theta^2[(omega_1-omega_2)^-2+(omega_1+omega_2)^-2] for distinct frequencies, so V_O/T^2 ->0. Near degeneracy |omega_1-omega_2|T<<1 can imitate ballistic impulse variance on a finite observation window; the order of the degeneracy and time limits matters. This bounded-vs-ballistic contrast is exact for the clamped ensemble and uses no fitted constants or arithmetic frequency targets. The covariance's signed oscillations are not independent stochastic increments; do not identify them with white noise, irreversible friction or a universal dissipative threshold. No log frequency or half exponent follows.
+
+Autonomous release check: prepare q=L=0, with the same independent oscillator states as in the clamped reference, remove the clamp at t=0, and integrate the complete reciprocal Hamiltonian. For any fixed initial state and finite T, uniform coercivity of K for |epsilon|<=epsilon_0 and conserved H bound x,p; Ldot=O(epsilon) uniformly, so L,q=O(epsilon) and s=epsilon sin q=O(epsilon^2). Variation of constants on the oscillator equations gives x,p minus the clamped evolution O(epsilon^2). The normalized torque differs by O(epsilon^2), hence L(T)/epsilon=I(T)+O(epsilon^2). Constants depend on T,J, initial energies and frequencies; not a uniform-in-T asymptotic law and no ballistic-infinite-time assertion for released finite-energy rotor (indeed |L|<=sqrt(2JH)). This separates a real force diagnostic from an artificially infinite irreversible bath. In the released device finite energy must remain in rotor plus oscillators; use simultaneous oscillator and rotor readouts.
+
+Executed local Python NumPy/SciPy certificate: 100000 shared canonical oscillator initial draws, five calibrated frequency-ratio controls (equal, near-degenerate 1.025, golden 1.61803398875, power 2^0.7=1.62450479271 and seeded random 2.09050897150). For each of 10 control/coupling combinations, five covariance and five exact impulse variance evaluations: 5,000,000 covariance-product evaluations and 5,000,000 squared-impulse evaluations (shared initial draws, not that many independent preparations). All assertions passed. Largest discrepancy from analytical expectation 1.606 standard errors (covariance), 1.522 (impulse). At T=100, predicted V_D/V_O pairs: equal 5000.1282/5000.1282; near 5000.2663/2882.0414; golden 5000.1596/1.48509; power 5000.1234/.310937; random 5000.1203/1.42472. These are theory values checked against Monte Carlo, not measured lab data. 1280 complete reciprocal trajectories (64 initial states reused for each of 20 control/coupling/epsilon combinations), DOP853 over T=12, epsilon=.01,.003. Maximum relative energy discrepancy 6.47566e-12, maximum relative norm discrepancy of L/epsilon from exact clamped impulse .0415851 then .00392593, reduced in every combination, consistent with fixed-time O(epsilon^2); no asymptotic order inferred from two scales alone. Numerical trajectories have no rigorous enclosure, no independent CI replay.
+
+Exact executed script (OPENBLAS_NUM_THREADS=1):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(561204)
+phi=(1+np.sqrt(5))/2
+controls={'equal':1.,'near':1.025,'golden':phi,'power':2**.7,'random':rng.uniform(1.2,2.5)}
+Bdiag=np.diag([1.,-1.]);Boff=np.array([[0.,1.],[1.,0.]])
+Tvals=[1.,4.,12.,32.,100.];M=100000;J=2.
+Y=rng.normal(size=(M,2));P=rng.normal(size=(M,2));Z=Y-1j*P
+max_mc=0.;max_cov=0.;max_energy=0.;maxerr=[];nflow=0
+
+def F(w,T):return T*np.exp(.5j*w*T)*np.sinc(w*T/(2*np.pi))
+def integ(i,j,w,T,z):return .5*np.real(z[:,i]*z[:,j]*F(w[i]+w[j],T)+z[:,i]*z[:,j].conj()*F(w[i]-w[j],T))
+def exact(w,T,z,kind):
+ if kind=='diag':return -.5*(integ(0,0,w,T,z)-integ(1,1,w,T,z))
+ return -integ(0,1,w,T,z)
+def term(k,T):return T*T if k==0 else 2*(1-np.cos(k*T))/k**2
+def cov(w,t,kind):
+ a,b=np.cos(w*t);return .5*(a*a+b*b) if kind=='diag' else a*b
+def var(w,T,kind):
+ a,b=w
+ return .5*T*T+.25*(term(2*a,T)+term(2*b,T)) if kind=='diag' else .5*(term(a-b,T)+term(a+b,T))
+for name,r in controls.items():
+ w=np.array([1.,r]);print('control',name,'ratio',r)
+ for kind,B in [('diag',Bdiag),('off',Boff)]:
+  for t in [.3,1.,3.,9.,20.]:
+   y=Y*np.cos(w*t)+P*np.sin(w*t);f0=-.5*np.einsum('bi,ij,bj->b',Y,B,Y);ft=-.5*np.einsum('bi,ij,bj->b',y,B,y);v=f0*ft;se=v.std(ddof=1)/np.sqrt(M);err=abs(v.mean()-cov(w,t,kind))/se;max_cov=max(max_cov,err);assert err<5
+  for T in Tvals:
+   I=exact(w,T,Z,kind);v=I*I;se=v.std(ddof=1)/np.sqrt(M);err=abs(v.mean()-var(w,T,kind))/se;max_mc=max(max_mc,err);assert err<5
+  print(kind,'analytic impulse variance at T=12,100',var(w,12,kind),var(w,100,kind))
+  n=64; initial=np.column_stack([np.zeros((n,2)),Y[:n],P[:n]])
+  target=exact(w,12,Z[:n],kind); norms=[]
+  for eps in [.01,.003]:
+   def forces(A):
+    q,L=A[:,0],A[:,1];y=A[:,2:4];p=A[:,4:6];s=eps*np.sin(q);ch=np.cosh(s);sh=np.sinh(s);by=y@B;Ky=ch[:,None]*y+sh[:,None]*by
+    torque=-.5*eps*np.cos(q)*(sh*np.sum(y*y,axis=1)+ch*np.sum(y*by,axis=1))
+    return np.column_stack([L/J,torque,p*w,-Ky*w])
+   def rhs(t,a):return forces(a.reshape(n,6)).ravel()
+   def energy(A):
+    q,L=A[:,0],A[:,1];y=A[:,2:4];p=A[:,4:6];s=eps*np.sin(q);return L*L/(2*J)+.5*(np.sum(p*p,axis=1)+np.cosh(s)*np.sum(y*y,axis=1)+np.sinh(s)*np.sum(y*(y@B),axis=1))
+   sol=solve_ivp(rhs,(0,12),initial.ravel(),rtol=2e-10,atol=2e-12,method='DOP853',max_step=.1,t_eval=np.linspace(0,12,121));assert sol.success
+   a=sol.y.T.reshape(-1,n,6); e0=energy(initial);er=max(np.max(abs(energy(z)-e0)/e0) for z in a);max_energy=max(max_energy,er);assert er<1e-8
+   measured=a[-1,:,1]/eps; rel=np.linalg.norm(measured-target)/np.linalg.norm(target);norms.append(rel);nflow+=n
+  print('release errors',norms);maxerr.append(norms);assert norms[1]<norms[0] and norms[1]<.15
+print('max MC z impulse,cov',max_mc,max_cov,'energy',max_energy,'release max',np.max(maxerr,axis=0),'trajectories',nflow)
+~~~
+
+Physical falsifiable prediction: independently calibrate K(q), mode frequencies, torque sensitivity and rotor inertia; prepare matched thermal oscillator ensembles at q=0; measure reaction torque spectrum while held and impulse variance versus window T, then release at zero angular momentum and compare short finite-time momentum readout with clamped impulse. Use frequency degeneracy control and independent variation of the difference frequency, not a golden fit. Non-Gibbs preparation, damping, extra shape-dependent kinetic terms and uncalibrated lever forces can change the result. This refutes sufficiency of static shape entropy, reference spectrum and equal-time force variance for determining dynamical impulse fluctuations within the specified model. No independently generated arithmetic spectrum, new physical law, or decisive falsification of the broad RH-as-physics hypothesis. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the exact conditional witness; independent audit requested, not promoted as audited manuscript result. RESUME HERE: do not repeat prescribed coupling/thermal sweeps. Test whether an independently generated dynamical transport mechanism fixes the low-frequency projected torque spectral measure (rather than choosing it by hand), only if distinct from PCE/AS/PCT active lanes; otherwise retire this thermal mechanism. P1/G1 OPEN. No notification. Preserve all prior records, gates, protected workflows and schedules.
