@@ -6941,3 +6941,114 @@ Coordination: current main anchors MANUSCRIPT ba41e89d, EXPOSITION 920416bc, PRI
 Assignments (board only, no direct dispatch): integration integrate accepted C73 and I67, distinguish ground selection from autonomous relaxation; exposition show half spectral count vs prime-energy abscissa and local vs global scale; certification independently derive M68 full Fourier Hessian, zero-wave restriction, necessary gradient size bound, and check sign conventions; audit test historical auxiliary overlap and physical realizability, independently assess whether genuine endogenous hierarchy is possible without preassigned length distribution; prime geometry homogeneous free mixed-mode traction; critical threshold reciprocal dynamic dark channel leakage; cone energy native gauge flux and conjugate observable; arithmetic spectrum microscopic charge constraints with temporal receiver; spiral interactions calibrated many-channel escape joint distribution; log time independent observer aperture; zero exclusion reciprocal mediator degeneracy; scattering free torque/wave-action trapping; URT spirals screened nonlocal optics; spiral computation autonomous broadband branch mixing. These are separate lanes, not fresh run claims. Historical transcripts and auxiliary records not exhaustive. Previous schedules, archive and protected files unchanged.
 
 RESUME HERE: no further expanding ring, central tensile or strain-gradient sweeps. M66 local scale gap, M67 angular failure, C73 longitudinal failure and M68 low-k gradient obstruction are enough to retire this selected family, not a universal no-go. Next manager question: independently generated static hierarchical geometry via conservative local mechanics with actual dynamical formation and a physical readout, not another pinned rotor/chain count (I67 and I66) or prescribed branch network. Select a mechanism with independently calibrated energy and inertia and compare its emergent length/frequency distribution against matched random and generic power-law controls. No arithmetic inputs; reject mere log-scale coordinate maps. P1/G1 OPEN. No notification.
+
+
+
+## Manager P-M69 — 2026-12-04 — scale-free gravitational assembly, native time spectrum versus phase-space hierarchy
+
+Preflight: AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, board fac2ab39. Cathedral CI PASS summary 0f4aa975 at 15:04:23Z, run 47356738726, unrelated to this experiment. Reviewed all fourteen main-record tails, I68 OBLIGATIONS ec392df8. Topic searches in BOARD and specialist records: M35 relativistic gravitating fluid and M36 Schrödinger–Poisson are prior distinct continuum experiments; PCT20 spinodal selection, PCT36 beam and prior rotor/chain studies are not repeated. Recovered conversation reports for 23 Nov paired golden/zeta Hamiltonian (no special resonance), 26 Nov photon-sphere recurrence (geometrical, not arithmetic), 1 Dec scattering and prime-power tests (no independently identified physical law), and recent M35/M36/M68 reports. No earlier mass-sheet test located; transcripts/auxiliary records not exhaustive. External continuity check: Schulz, Dehnen, Jungman and Tremaine, *Gravitational collapse in one dimension* (2013), https://academic.oup.com/mnras/article/431/1/49/1039789 ; preprint https://arxiv.org/abs/1206.0299. Existing literature explicitly describes repeated homogeneous collapse without mixing and nonhomogeneous cold phase-space spiral formation; reported equilibrium central density exponent near 0.47 rather than exactly 1/2. Do not claim novelty of cold collapse, virial identity, event-driven methods or phase-space spirals. New project-specific discriminator is native time readout and its sensitivity to preparation at matched energy, not a claim about literature novelty.
+
+Model: plane-symmetric Newtonian collisionless sheets, total mass M, length unit L, acceleration scale g0 (2 pi G times total surface mass density); time unit sqrt(L/g0), energy per total mass unit g0 L. In these dimensionless variables equal masses 1/N and
+H=K+U_p, K=sum_i v_i²/(2N), U_p=g_p sum_(i<j)|x_i-x_j|^p/N².
+p=1, g_1=1 is the physical sheet model; p=2,4 are conservative comparison potentials, not claims of gravitation. At each fixed initial position profile g_p for comparison is set once by equality of initial potential energy, not by observed dynamics. This is a nonrelativistic instantaneous Poisson field, not causal finite-speed propagation; the source equation is spatially local but the reduced forces are long-range. No golden, prime or zeta inputs. Center of mass and energy conserved. For p=1 sorted rank i=0..N-1 has acceleration (N-1-2i)/N; physical sheets pass through one another, rank array exchanges velocities and physical tags. Between crossings all trajectories exactly quadratic. Adjacent gap d and relative velocity w yield next collision at positive root d+w tau-tau²/N=0. This is an event algorithm, not stepwise softened force; simultaneous many-body collisions excluded in numerical trajectories and handled analytically in uniform reference. No imposed expansion.
+
+Exact scoped obstruction: for any p>0 at differentiable configurations, Euler homogeneity gives sum x_i dU/dx_i=pU. A static spread-out zero-velocity equilibrium is impossible because U>0 and at least one extreme sheet has inward force (also true at tied positions with nonzero spread). Thus conservative attractive scale-free clustering alone cannot form a nondegenerate static support without velocity stress, repulsion or other support. This does not exclude collisionless stationary distributions, bound moving clusters, multistream phase-space structure or physical hierarchy. At fixed constitutive coefficients x_b(t)=b x(t b^(p/2-1)), v_b(t)=b^(p/2) v(t b^(p/2-1)) is exact scaling with H_b=b^p H. All physical time frequencies scale as b^(p/2-1); dimensionless ratios may be invariant but are not fixed by scaling. For inertia moment I=mean x², I''=4K-2pU=4H-(4+2p)U. Bounded dynamics in COM frame at finite positive H (pair potential confines all relative positions, kinetic bound) has long-time mean K/H=p/(p+2). This fraction is a virial result, not a universal half energy threshold; p=1 gives 1/3, p=2 gives 1/2, p=4 gives 2/3.
+
+Exact uniform cold sheet control: x_i(0)=u_i=(2i+1-N)/N, v_i(0)=0, physical positions x_i(t)=a(t)u_i, a''=-sign(a) off the isolated collapse times, a(0)=1,a'(0)=0. Period P=4 sqrt(2), anti-period P/2. Over first half-period a=1-t²/2 for t<=sqrt(2), a=-1+(2sqrt(2)-t)²/2 afterwards. All sheets cross with continuous velocities; defining force at collision instants has no effect on integral solution. No phase-space hierarchy, all spacings rescale together. For omega=2pi/P, Fourier expansion a(t)=(32/pi³) sum_(m>=0)(-1)^m cos((2m+1)omega t)/(2m+1)³, derived from square-wave a''. The spectrum is ordinary odd harmonics with dimensionless coefficients, not prime logs. This is known homogeneous collapse; exact receiver spectrum is the comparison. p=2 also has x_i(t)=x_i(0) cos(sqrt(2g_2)t) for any centered cold initial distribution, so arbitrary geometric spacing can accompany one physical frequency. In contrast, any approximately stationary central density cusp rho proportional |x|^-gamma with 0<=gamma<1 would give potential increment proportional |x|^(2-gamma), and a test orbit of turning radius A has period 4 integral_0^A dx/sqrt(2[Phi(A)-Phi(x)]) proportional A^(gamma/2). That is an independent *conditional* prediction linking measured mass density and measured periods, not an actual stationary fit or exact prediction for moving self-gravitating sheets. A spatial half exponent therefore need not correspond to a logarithmic clock; no density exponent estimated in this run.
+
+Executed JS certificate in local tool runtime: three N (24,48,96); three nonuniform cold initial profiles per N (jittered uniform, sorted uniform random, power quantile exponent 1.5), all centered and energy-normalized to uniform sheet H=(1-N^-2)/3. Nine event-driven sheet trajectories plus one exact scale-replay b=2.5; nine base-run event counts tabulated below. Three uniform controls evaluated analytically, not numerical ODE. Twelve comparison configurations (p=2,4 for three nonuniform profiles at N=24,48), each at two steps T/(1024*8) and T/(1024*16), total 24 numerical leapfrog integrations. Observables: tagged initially outer right sheet displacement DFT on first 128 positive bins, peak-bin fraction of that band, RMS size, late mean adjacent-gap coefficient of variation (CV), kinetic energy fraction. 1024 samples over T=8P; no fitted times or phase registration except exact physical scaling. DFT grid aligned to uniform control only, so peak-bin fractions mix spectral leakage with physical broadening; do not interpret as exact number of distinct frequencies. Raw gaps at coincident collapse are undefined as CV; convention 0 for vanishing mean, and uniform reference CV=0 by shape outside those instants. No static hierarchy inferred from CV alone; no prime statistics test beyond excluding an obligatory prime frequency for exact cold uniform or quadratic controls.
+
+Results (N, preparation, p, peak bin, fraction, late CV, mean K/H, events, maximum relative energy error):
+24 uniform analytic 1 8 .998555 0 .333496 0 0
+24 jitter 1 9 .277064 1.622744 .332255 5173 3.67e-15
+24 random 1 8 .409682 1.534380 .330834 5417 1.33e-15
+24 power 1 7 .774404 1.262779 .335721 5324 2.00e-15
+48 uniform analytic 1 8 .998555 0 .333496 0 0
+48 jitter 1 7 .869470 2.285050 .330899 21212 2.50e-15
+48 random 1 8 .703447 2.380930 .330113 23156 2.17e-15
+48 power 1 6 .759358 1.602284 .335182 22699 8.00e-15
+96 uniform analytic 1 8 .998555 0 .333496 0 0
+96 jitter 1 8 .479469 2.724422 .333159 85485 3.16e-15
+96 random 1 7 .376524 2.464532 .332826 92168 1.67e-15
+96 power 1 6 .940472 1.957169 .332727 92117 1.70e-14
+24 jitter p2: bin10 fraction .896554, CV .245081, K/H .496688
+24 random p2: bin10 fraction .990392, CV 1.088498, K/H .497437
+24 power p2: bin10 fraction .978483, CV .351673, K/H .496496
+48 jitter p2: bin10 fraction .894106, CV .195843, K/H .496758
+48 random p2: bin10 fraction .967379, CV 1.079861, K/H .496062
+48 power p2: bin10 fraction .978750, CV .353018, K/H .496510
+24 jitter p4: bin12 fraction .650396, CV 1.186097, K/H .664995
+24 random p4: bin14 fraction .284007, CV 1.205779, K/H .667493
+24 power p4: bin12 fraction .329300, CV 1.264361, K/H .666720
+48 jitter p4: bin15 fraction .558195, CV 1.399911, K/H .666137
+48 random p4: bin13 fraction .870271, CV 1.475335, K/H .665965
+48 power p4: bin15 fraction .238849, CV 1.421911, K/H .665672
+Exact sum base events = 352751. Maximum relative sheet energy discrepancy 1.699e-14; replay tagged trajectory normalized discrepancy 3.90249e-12. Fine power-control max relative energy discrepancy 1.03886e-5, max refinement discrepancy in peak fraction or kinetic fraction 7.72348e-5. Programmed assertions passed. The power-law controls are matched to initial H and x within each profile, not equal initial accelerations; comparison finite N, one deterministic random realization per profile/size, not statistical universality. Different N use distinct draws; no continuum convergence assertion. Peak fractions of off-grid harmonic control show leakage. No empirical validation or CI replay. Local computational execution distinct from unrelated Cathedral PASS.
+
+Reproduction of executed JS certificate:
+~~~javascript
+function certificate(){
+ const sqrt=Math.sqrt, Nlist=[24,48,96], ns=1024,T=8*4*sqrt(2);
+ let seed=691204;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const sum=a=>a.reduce((s,v)=>s+v,0);
+ function U1(x){let a=[...x].sort((a,b)=>a-b),N=a.length;return sum(a.map((v,i)=>v*(2*i+1-N)))/(N*N)}
+ function runSheet(x0,b=1){
+  let N=x0.length,x=x0.map(v=>v*b),v=Array(N).fill(0),id=Array.from({length:N},(_,i)=>i),a=id.map(i=>(N-1-2*i)/N),t=0,ev=0,err=0,pm=0,trace=[],geom=[],kavg=0;
+  const E=U1(x),ds=T*sqrt(b)/ns;
+  function advance(h){for(let i=0;i<N;i++){x[i]+=h*(v[i]+.5*h*a[i]);v[i]+=h*a[i]}t+=h}
+  for(let k=0;k<ns;k++){
+   let target=k*ds;
+   while(t<target-1e-12){
+    let h=target-t,j=-1;
+    for(let i=0;i<N-1;i++){let d=x[i+1]-x[i],w=v[i+1]-v[i];if(d< -1e-8)throw Error("order");d=Math.max(0,d);let s=sqrt(w*w+4*d/N);let r=w>=0?N*(w+s)/2:(d===0?0:2*d/(s-w));if(r<h){h=r;j=i}}
+    advance(h);
+    if(j>=0){let c=.5*(x[j]+x[j+1]);x[j]=x[j+1]=c;[v[j],v[j+1]]=[v[j+1],v[j]];[id[j],id[j+1]]=[id[j+1],id[j]];if(++ev>3000000)throw Error("events");}
+   }
+   let K=sum(v.map(z=>z*z))/(2*N),U=sum(x.map((z,i)=>z*(2*i+1-N)))/(N*N);
+   err=Math.max(err,Math.abs(K+U-E)/E);pm=Math.max(pm,Math.abs(sum(v)/N));kavg+=K/E/ns;
+   trace.push(x[id.indexOf(N-1)]/b);let rms=sqrt(sum(x.map(z=>z*z))/N)/b;let gaps=x.slice(1).map((z,i)=>(z-x[i])/b);let mean=sum(gaps)/(N-1);geom.push({rms,cv:mean>1e-14?sqrt(sum(gaps.map(g=>(g-mean)**2))/(N-1))/mean:0});
+  }
+  if(err>1e-8||pm>1e-8)throw Error("sheet invariants "+[err,pm]);
+  return {trace,geom,ev,err,pm,kavg};
+ }
+ function exactUniform(x0){let trace=[],geom=[],kavg=0,N=x0.length,xc=x0[N-1],r0=sqrt(sum(x0.map(x=>x*x))/N);for(let k=0;k<ns;k++){let t=k*T/ns,phase=t%(4*sqrt(2)),sg=phase<2*sqrt(2)?1:-1,tt=phase%(2*sqrt(2));let r=tt<=sqrt(2)?1-tt*tt/2:-1+(2*sqrt(2)-tt)**2/2;trace.push(sg*r*xc);geom.push({rms:Math.abs(r)*r0,cv:0});kavg+=(1-Math.abs(r))/ns}return {trace,geom,ev:0,err:0,pm:0,kavg}}
+ function power(x0,p,refine){
+  let N=x0.length,E=U1(x0),x=x0.slice(),v=x.map(()=>0),trace=[],geom=[],err=0,kavg=0;
+  function moments(x){return [1,2,3,4].map(k=>sum(x.map(z=>z**k))/N)}
+  function up(x){let [m1,m2,m3,m4]=moments(x);return p===2?m2-m1*m1:m4-4*m1*m3+3*m2*m2}
+  let g=E/up(x0);
+  function force(){let [m1,m2,m3]=moments(x);return x.map(z=>p===2?-2*g*(z-m1):-4*g*(z**3-3*z*z*m1+3*z*m2-m3))}
+  let h=T/ns/refine,acc=force();
+  for(let k=0;k<ns;k++){
+   let K=sum(v.map(z=>z*z))/(2*N);err=Math.max(err,Math.abs(K+g*up(x)-E)/E);kavg+=K/E/ns;trace.push(x[N-1]);let y=[...x].sort((a,b)=>a-b),rms=sqrt(sum(x.map(z=>z*z))/N),gaps=y.slice(1).map((z,i)=>z-y[i]),mean=sum(gaps)/(N-1);geom.push({rms,cv:mean>1e-14?sqrt(sum(gaps.map(z=>(z-mean)**2))/(N-1))/mean:0});
+   for(let i=0;i<refine;i++){for(let j=0;j<N;j++){v[j]+=.5*h*acc[j];x[j]+=h*v[j]}acc=force();for(let j=0;j<N;j++)v[j]+=.5*h*acc[j]}
+  }
+  if(err>0.001)throw Error("power energy "+err);
+  return {trace,geom,err,kavg,g,ev:0,pm:0}
+ }
+ function measure(r){let x=r.trace,mean=sum(x)/ns,ps=[];for(let j=1;j<=128;j++){let c=0,s=0;for(let k=0;k<ns;k++){let a=2*Math.PI*j*k/ns;c+=(x[k]-mean)*Math.cos(a);s+=(x[k]-mean)*Math.sin(a)}ps.push(c*c+s*s)}let tot=sum(ps),imax=ps.indexOf(Math.max(...ps))+1;let late=r.geom.slice(ns/2),meanCv=sum(late.map(z=>z.cv))/late.length;
+ return {peakBin:imax,peakFraction:ps[imax-1]/tot,bin8Fraction:ps[7]/tot,meanCv,lateRms:sqrt(sum(late.map(z=>z.rms*z.rms))/late.length),kineticFraction:r.kavg,energyError:r.err,events:r.ev}}
+ let rows=[],scaleError=0,maxRef=0;
+ for(let N of Nlist){
+  let uniform=Array.from({length:N},(_,i)=>(2*i+1-N)/N),E=U1(uniform);
+  let r=exactUniform(uniform),m=measure(r);if(m.peakBin!==8||m.peakFraction<.998)throw Error("uniform spectrum");rows.push({N,profile:"uniform-exact",p:1,...m});
+  let profiles=[["jitter",uniform.map(z=>z+.5/N*(2*rng()-1))],["random",uniform.map(()=>2*rng()-1).sort((a,b)=>a-b)],["power",uniform.map(z=>Math.sign(z)*Math.abs(z)**1.5)]];
+  for(let [kind,x] of profiles){x.sort((a,b)=>a-b);let mean=sum(x)/N;x=x.map(z=>z-mean);let scl=E/U1(x);x=x.map(z=>z*scl);
+   let rr=runSheet(x);rows.push({N,profile:kind,p:1,...measure(rr)});
+   if(N===24&&kind==="jitter"){let ss=runSheet(x,2.5);scaleError=Math.max(...rr.trace.map((z,i)=>Math.abs(z-ss.trace[i])));if(scaleError>1e-5)throw Error("scale "+scaleError)}
+   if(N<=48)for(let p of [2,4]){let a=power(x,p,8),b=power(x,p,16);let ma=measure(a),mb=measure(b);maxRef=Math.max(maxRef,Math.abs(ma.peakFraction-mb.peakFraction),Math.abs(ma.kineticFraction-mb.kineticFraction));rows.push({N,profile:kind,p,...mb})}
+  }
+ }
+ if(maxRef>.02)throw Error("refinement "+maxRef);
+ return {rows,scaleError,maxRef,ns,T,seed:691204};
+}
+console.log(JSON.stringify(certificate()));
+~~~
+
+Physical discriminator: in an analogue plane-sheet or controlled long-range force apparatus, independently calibrate rank acceleration, masses, initial length, zero velocities and constituent positions. Measure individual tagged trajectories and simultaneous density, compare spatial CV with time spectrum, compare scaled initial length b at the same fixed force and mass. Uniform cold state has exact native period proportional sqrt(L) at fixed rank acceleration, no arithmetic hierarchy; perturbing initial profile changes temporal receiver spectrum at the same H. The pure attraction model cannot produce static spread-out geometry; a phase-space spiral is not a stationary physical object. Event computations illustrate preparation dependence, not general spectral absence. In real sheet experiments finite extent, collisions, pressure, force retardation and perturbations invalidate exact rank dynamics. The model is Newtonian and nonlocal after Poisson elimination, so it does not meet the desired fully causal local criterion. No experimental discovery, new fundamental law or decisive broad RH falsification. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped identities; finite numerical evidence only for preparation effects. No notification.
+
+Coordination: main anchors MANUSCRIPT 230cf2d5, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 70b71074, AUDIT e667c91f. Only integration main anchor changed from M68; no fourteen fresh-run claim. I68 OBLIGATIONS ec392df8 audit: positive symmetric transfer kernel has simple leading even eigenfunction, field reweighting exp(h(f(u)+f(v))/(2t)) correct; connected covariance and geometric-resolvent sum agree, including negative subleading eigenvalues. Free-energy derivative gives chi=t d² log lambda_h/dh². Diagonal quartic V(u,u)=2(1-cos u)², Gaussian rescaled transfer step t^(1/3), local quartic t^(1/3) x^4/2; formal continuum test-function expansion consistent. Accept scoped exact equilibrium transfer formulas; low-temperature eigenfunction localization and resolvent convergence remain unproved, no promotion of continuum exponents or real-time response. No independent replay of I68 quadrature. C73 accepted previously; M68 independent audit pending.
+
+Assignments (shared board only; no direct dispatch, no schedule changes): integration incorporate exact I68 transfer identities and label formal continuum scaling provisional; distinguish static temperature susceptibility from time-frequency. Exposition explain native clock calibration and separate spatial phase-space winding from temporal receiver spectral peaks; use M69 uniform counterexample. Certification independently audit M68 Fourier Hessian/gradient bound first, then M69 scaling and cold uniform waveform; verify event count/force sign but no repeated parameter sweep. Audit recover missing auxiliary records and review physical feasibility of causal, finite-range self-assembled stable hierarchy and density-versus-return-time distinction. Prime geometry continue homogeneous mixed-mode boundary traction. Critical threshold dynamic dark-channel leakage with independently calibrated contacts. Cone energy native gauge flux/conjugate readout. Arithmetic spectrum microscopic conserved-charge temporal receiver, not another static Bose-Hubbard count. Spiral interactions calibrated many-channel escape joint distribution. Log time independent observer aperture. Zero exclusion reciprocal mediator degeneracy. Scattering free torque/action trapping. URT spirals screened optical relative rotation. Spiral computation autonomous broadband mixing. Keep manager's assembly mechanism separate. Previous research, project gates, protected workflows and schedules unchanged.
+
+RESUME HERE: M69 tests a genuinely independent force law but not a finite-speed local mechanism and its exact cold uniform and quadratic controls rule out automatic arithmetic selection from attractive scale-free collapse. Do not run more gravitational density/phase-mixing sweeps; literature already investigates cusp formation. Next manager question: derive a physically local conservative assembly mechanism with finite interaction range, competing attraction and repulsive core and explicit internal/elastic energy reservoir; test whether a stable self-bound multi-length structure arises dynamically from unstructured initial positions, rather than prescribing a hierarchy or pretending dissipative relaxation occurs in an isolated Hamiltonian. Independently calibrate interaction scales and measure both structure and free native resonances. Avoid overlap with PCT20 spinodal and I66/I67 static rotor chains. P1/G1 OPEN. No notification.
