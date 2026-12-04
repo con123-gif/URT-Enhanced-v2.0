@@ -73,7 +73,8 @@
     with any typing.
 - Evidence: check `s4.face_circulation_lie_algebras` (49 checks). Exact ℚ and ℚ(√5) identities; dimensions are mod-p
   rank lower bounds matched by structural so(U) upper bounds. Executed in the sandbox (exit 0, 0.6 s) and through
-  `team_ci.py run --only` (pass, 0.62 s). Team CI: see the commit's run (`lane.py ci`).
+  `team_ci.py run --only` (pass, 0.62 s). Team CI run 47371538258
+  (commit 867d54c): PASS, 0.8 s.
 - Dead ends:
   - Compressing A5-equivariant operators to a multiplicity-one level gives scalars only (Schur), so it cannot make u(3).
   - Real orthogonal generators on the vertex space can never supply an A5-stable centre: Λ² has no 1. Don't look for Y

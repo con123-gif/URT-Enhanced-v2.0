@@ -5,7 +5,7 @@
 - Type: CLASSIFICATION (with an OBSTRUCTION corollary)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-04 (exit 0, 0.6 s; also through `team_ci.py run --only`, pass 0.62 s); team CI: pending
+- Executed: sandbox 2026-12-04 (exit 0, 0.6 s; also through `team_ci.py run --only`, pass 0.62 s); team CI: pass, run [47371538258](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47371538258) on commit 867d54c (0.8 s)
 - Check: `s4.face_circulation_lie_algebras`
 
 ## Statement
