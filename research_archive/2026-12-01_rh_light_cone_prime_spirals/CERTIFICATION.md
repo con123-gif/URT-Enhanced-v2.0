@@ -14219,3 +14219,79 @@ if __name__=='__main__': main()
 Reproduce with OPENBLAS_NUM_THREADS=1 python c70.py; final stdout summary: runs 48 drift 5.59808266409334e-09 virial 9.563122294053983e-09 refine 2.497637652254525e-10 clock_slope_error 1.0137481309957508e-07 isotropic_truncation 1.8778421208009988e-06. Script prints all 24 rows including seeded controls. For the fixed non-spherical families the initial semiaxes are already unit-volume; randomized raw semiaxes are normalized inside run. Numerical late-slope window is two log-time units (s grid 0..20, 401 points); log-time is a solver mesh, not a physical input. Actual late time is exp(20)-1 in calibrated units.
 
 Physical discriminator: same mass/initial central sound/EOS and volume, prepare axis ratios 1:1:1 and 1:4:16 from rest, tag axial locations at 45% of initial semiaxis and re-emit upon arrival. Predict short-axis return and long-axis nonreturn in latter, neither in sphere. Measure independent expansion speeds and central sound, acoustic front versus signal visibility; compare external constant-sound control with supplied heat/work measured separately. No lab validation, nonlinear localized wave or receiver backreaction, collisions/mean-free-path effects, rigorous ODE interval enclosure, CI replay, or independent audit of C70 yet. The affine initial profile and material parameters are chosen, not spontaneously selected. Result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact restricted causal geometry; no arithmetic spectrum measured, no claim of universal physical law or RH proof. Manager handoff: accept M63 exact isotropic result; directional thresholds depend on EOS and initial shape but finite budget remains robust within all expanding diagonal affine polytropes. Proceed to distinct reciprocal two-component model, do not repeat more prescribed affine shapes. P1/G1 OPEN. No substantial fundamental discovery or broad decisive falsification, no notification warranted.
+
+
+## C71 — M64 independent certification; sharp soft-reservoir recurrence criterion — 2026-12-04
+
+Continuity: AGENTS, root RESEARCH_STATE 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, BOARD M64 808150cf and CERTIFICATION C70 e99f3c1e retrieved. M64 assigns energy, sum rule, threshold and composition-characteristic audit. M63 was audited in C70. M64 already proves finite budget for finite gapped mixtures and a continuum counterexample; do not claim those again as novel. Distinct extension below is an exact necessary-and-sufficient criterion for arbitrary positive pressure measures, including purely atomic accumulation, not a search over more exponent distributions. No root Cathedral queue, workflow or schedule modifications. Exhaustive historical and literature retrieval incomplete.
+
+Physical hypothesis: if finite isolated expansion permits indefinite acoustic recurrence through soft internal pressure, the criterion should not depend on an assumed smooth continuum density or on how its exponents are parametrized. Test whether discrete accumulation of positive pressure components suffices and whether a common leading power exponent is enough to decide reachability. No arithmetic or golden ratio encoded.
+
+M64 audit AGREE with scoped result. For R0=1, rho=rho0 R^-d f^m, u=Rdot y, f=1-|y|² and dp_alpha=rho0 alpha R^(-d-alpha) f^(m+1)dB/[4(m+1)], the advected K_alpha(y) is proportional to f^(m+1-m gamma_alpha), gamma_alpha=1+alpha/d. Continuity and D_t dp_alpha=-gamma_alpha dp_alpha div u hold. At interior f>0, direct pressure gradient/rho yields Rddot=(1/(2R)) M1(U), U=ln R and M_k=int alpha^k exp(-alpha U)dB. Kinetic energy is I v²/2 with I=int rho0 |y|² f^m dy. Integrate div(y f^(m+1)) over unit ball to get int f^(m+1)dy=2(m+1)/d int |y|² f^m dy; internal energy int dp_alpha/(gamma_alpha-1) gives I M0/2. Thus E=I(v²+M0)/2 exactly, v²=v0²+int(1-exp(-alpha U))dB. B is a positive finite nonzero measure on (0,1], with dimensions of velocity squared before scaling; m>=0. Pressure balance and finite energy hold on this prepared affine solution, not arbitrary flows.
+
+Composition characteristic check: for N discrete components, linearized principal equations in a local direction in the fluid frame are dt delta rho=-rho dx delta u; dt delta u=-(1/rho) dx sum delta p_j; dt delta p_j=-gamma_j p_j dx delta u. For nonzero characteristic speed lambda, lambda²=sum gamma_j p_j/rho. The remaining N eigenvectors in this longitudinal system have lambda=0, delta u=0 and sum delta p_j=0 (delta rho free); transverse velocities also advect. The acoustic pair is not removed by independent advected composition/entropy gradients, which enter lower-order terms in a smooth interior background. In a continuum label version the same rank-two principal coupling is bounded on absolutely integrable pressure perturbations if int gamma dp is finite, and its nonzero eigenvalues are identical. This is a principal-symbol result, not well-posedness of an infinite-component free-boundary PDE, nor a proof of nonvanishing received signal. Central c²=(M1+M2/d)/[4(m+1)], local sound c sqrt(f). Comoving radial angle theta obeys dtheta/dU=c/v along outgoing rays. Tonelli gives int_0^infty c²dU=int(1+alpha/d)dB/[4(m+1)]. For v0>0, theta' belongs to L²; for release from rest v0=0, v²~M1(0)U, so theta'~c(0)/sqrt(M1(0)U), integrable but not L² near zero. On U>=1 both cases have v>=v(1)>0, so theta=o(sqrt(U)) and M64 late asymptotic proof remains valid. For density s alpha^(s-1), M_k~s Gamma(s+k) U^(-s-k); threshold s=1 and coefficient as in M64. V=sqrt(v0²+B((0,1])) positive, R/t tends to V; U~log t. None of these are temporal spectral lines.
+
+New exact scope: let A_j=B((2^(-j-1),2^(-j)]) for j>=0, S=sum sqrt(2^j A_j). Then total angle budget is infinite iff S diverges, for every v0>=0. Proof: on U in [2^j,2^(j+1)], alpha in bin j has alpha U<=2 and alpha>2^(-j-1); hence c(U)>=exp(-1) sqrt(2^(-j) A_j/[8(m+1)]). Divide by v<=V and integrate over the disjoint intervals. Lower bound for int_1^infty c/v is exp(-1) S/(V sqrt(8(m+1))). Conversely each bin contributes c²<=((1+1/d)/(4(m+1))) 2^(-j) A_j exp(-2^(-j-1)U). Subadditivity sqrt(sum b_j)<=sum sqrt(b_j) followed by Tonelli, and v>=v(1) on U>=1, gives upper bound 4 sqrt((1+1/d)/(4(m+1))) S/v(1). Initial U interval has finite angle even at rest. Both constants have inverse velocity dimension to cancel the velocity dimension of S. This characterizes all positive bounded-exponent frozen-pressure measures, not just densities. Infinite number of species alone is insufficient, and an exponent gap is sufficient but not necessary for finite budget.
+
+Example: purely atomic alpha_j=2^-j, weights proportional to 2^-j/(j+1)^p, p>=0. Total initial pressure reservoir energy is finite, and S is proportional to sum (j+1)^(-p/2). Infinite angular budget iff p<=2. All these models have the same leading power exponent 1 for B((0,a]) as a->0 (log B((0,a])/log a ->1). Thus a leading soft spectral exponent alone cannot determine recurrence at the marginal point. The dyadic partition is a proof device, not a selected physical ratio; any fixed geometric bin ratio >1 yields the same finiteness classification with altered constants. A finite cutoff always yields finite reach budget; the infinite-system prediction is conditional on an actual accumulation of pressure responses. A bounded positive random multiplier preserves the convergence/divergence classification. This is a model-specific analytic refinement, not a claim of new fundamental physics. No material is identified that realizes the infinite atom spectrum.
+
+Independent local execution in JavaScript: 24 distinct finite mixtures/initial states, each at two midpoint grid resolutions, 48 integrations of angle and independent energy/sound sum-rule quadratures. At fixed v0=1 and N=24,48,96,192, angle budgets for p=1 were 1.82641979,2.53182276,3.53791152,4.96675794; p=3 gave .80560666,.82837857,.84491460,.85676284. At v0=0, N=192 they were 7.44156131 and 1.59509370. Seeded bounded-random p=1 controls at N=192 gave 4.47034657 (v0=1) and 6.73066295 (v0=0); independent random samples at each N, not nested. All bounds and assertions succeeded. Maximum two-grid absolute angle discrepancy 1.1407266646834557e-6; sum-rule discrepancy 1.573272189192565e-7; integrated reduced-energy release discrepancy 1.0485025494499922e-6. These are quadratures on the exact energy-reduced physical characteristic; no independent full PDE solution or physical-time trajectory simulation. Log-radius mesh is computational; extreme formal radii not experimentally accessible. Upper and lower bounds are analytic; floating-point values not rigorous intervals.
+
+Exact executable JS (save as c71.js, run node c71.js):
+~~~javascript
+function test(){
+const ln2=Math.log(2),d=3,m=1;
+let seed=711204;
+function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+function model(N,p,random=false){
+ let a=[],w=[];
+ for(let j=0;j<N;j++){a.push(2**(-j));w.push(2**(-j)/(j+1)**p*(random?(.5+rand()):1))}
+ let z=w.reduce((x,y)=>x+y,0);return [a,w.map(x=>x/z)]
+}
+function run(a,w,v0,n){
+ const V=Math.sqrt(v0*v0+1), X=(a.length+12)*ln2;
+ function moments(U){
+  let C2=0,D=0,M1=0;
+  for(let j=0;j<a.length;j++){
+   let t=a[j]*U, e=Math.exp(-t),b=w[j]*a[j]*e;
+   D-=w[j]*Math.expm1(-t); M1+=b; C2+=b*(1+a[j]/d)/(4*(m+1));
+  }
+  return [C2,D,M1]
+ }
+ function sample(U,jac){
+  const [c2,D,m1]=moments(U),v=Math.sqrt(v0*v0+D);
+  return [jac*Math.sqrt(c2)/v,jac*c2,jac*m1]
+ }
+ let out=[0,0,0], tail=0;
+ for(let i=0;i<n;i++){let z=(i+.5)/n,b=sample(z*z,2*z);for(let k=0;k<3;k++)out[k]+=b[k]/n}
+ const steps=Math.ceil(n*X/10),h=X/steps;
+ for(let i=0;i<steps;i++){let U=Math.exp((i+.5)*h),b=sample(U,U);tail+=h*b[0];for(let k=0;k<3;k++)out[k]+=h*b[k]}
+ const S=w.reduce((s,b,j)=>s+Math.sqrt(b/a[j]),0);
+ const lo=Math.exp(-1)/Math.sqrt(8*(m+1))/V*S;
+ const hi=4*Math.sqrt((1+1/d)/(4*(m+1)))/Math.sqrt(v0*v0+moments(1)[1])*S;
+ const rule=w.reduce((s,b,j)=>s+b*(1+a[j]/d)/(4*(m+1)),0);
+ if(!(tail>=lo&&tail<=hi))throw Error('bounds');
+ return {theta:out[0],tail,S,lo,hi,sumError:Math.abs(out[1]-rule),energyError:Math.abs(out[2]-1)}
+}
+let rows=[],maxRef=0,maxSum=0,maxE=0;
+for(const [p,random] of [[1,false],[3,false],[1,true]]){
+ for(const N of [24,48,96,192]){
+  const [a,w]=model(N,p,random);
+  for(const v0 of [0,1]){
+   const c=run(a,w,v0,500),f=run(a,w,v0,1000);
+   maxRef=Math.max(maxRef,Math.abs(c.theta-f.theta));
+   maxSum=Math.max(maxSum,c.sumError,f.sumError);
+   maxE=Math.max(maxE,c.energyError,f.energyError);
+   rows.push({p,random,N,v0,...f})
+  }
+ }
+}
+if(!(maxRef<.0001&&maxSum<.00001&&maxE<.00001))throw Error(JSON.stringify({maxRef,maxSum,maxE}));
+return {runs:rows.length*2,maxRef,maxSum,maxE,rows};
+}
+console.log(JSON.stringify(test(),null,2));
+~~~
+
+Physical discriminator: independently calibrate the pressure/work distribution B by adiabatic decompression (not by fitting recurrence); compare matched energy soft spectra with same leading exponent but different binned weights, measure tagged return fronts, and calculate predicted budget bounds using the bins. A finite observable range cannot certify an infinite tail. Actual mixtures can equilibrate or cease to share a velocity; independent species dynamics, pulse backreaction, nonlinear/free-boundary stability, microscopic causality and laboratory feasibility remain unestablished. Investigators chose the atomic exponents and weights; no independently generated spectral density, primes, zeta modes or critical-line behavior measured. No independent CI replay of this embedded JS. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytical criterion; P1/G1 OPEN.
+
+Manager handoff: accept M64 energy, positive sum rule and characteristic speed; include release-from-rest qualification and arbitrary-measure criterion. M64 continuum is sufficient but not necessary; a single leading exponent is not sufficient at marginality. The next question must be autonomous generation of the soft reservoir by genuine propagating degrees of freedom, as specified in M64, not another prescribed pressure sweep. No substantial fundamental discovery or broad decisive falsification; no notification warranted. Prior evidence preserved.
