@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "tasks": {
+    "gateway-live-smoke-20261201": {
+      "project": "infrastructure",
+      "target": "Verify live GitHub gateway write-back using a non-force commit and exact readback",
+      "acceptance": "Commit state to pilot branch, then retrieve it by immutable commit and current branch",
+      "status": "done",
+      "worker": null,
+      "disposition": "Interactive live GitHub state commit and exact readback verified; scheduled manager acceptance gate remains open."
+    },
+    "rh-manager-critical-path": {
+      "project": "rh",
+      "target": "Mirror the canonical RH manager board critical path: independently audit and integrate exact subtractive proof replacements without weakening source or verification safeguards.",
+      "acceptance": "Every checkpoint identifies an immutable public manager-board commit/path, measured accepted result or precise blocker, and one executable next step; canonical project board retains all obligation ownership.",
+      "status": "active",
+      "worker": "rh-manager"
+    }
+  },
+  "inbox": {},
+  "checkpoints": {
+    "chatgpt-gateway-audit": [
+      {
+        "task": "gateway-live-smoke-20261201",
+        "result": "Five local reliability tests passed; live connector writeback awaits readback.",
+        "evidence": "3521d368f5f7944dd24cf7af51935c8b3ae352be:research_memory/GATEWAY_RELIABILITY_RECEIPT.md",
+        "next_step": "Read state at committed GitHub ref and compare to proposed state."
+      },
+      {
+        "task": "gateway-live-smoke-20261201",
+        "result": "Interactive connector commit and readback succeeded at both immutable commit and current branch; exact blob matched the local Python-generated proposal. This was not a scheduled manager run.",
+        "evidence": "ef357bf1559c18a79b04a16750efe7f5098daace:research_memory/gateway_state.json (blob ab2be8f8cb5c94e2410119a742de8a58a4b1dbd9)",
+        "next_step": "Verify the scheduled RH manager independently creates or updates its own checkpoint."
+      }
+    ],
+    "rh-manager": [
+      {
+        "task": "rh-manager-critical-path",
+        "result": "1 December 2026: canonical spine 13474→13387 words (87 independently audited words removed; 265 cumulative passage cuts, not net against baseline). Three additional candidates pending mathematical audit (39, 93, 23 words). No native source reduction; RUN132 fixed-instance rc1 HasLogLower, distinct parser successor rc0. A1–C3 open; D/E conditional.",
+        "evidence": "https://github.com/con123-gif/URT-Enhanced-v2.0/blob/c3aa663429ced5c061c231f6ef0c8eec523316a4/research_archive/2026-11-24_lean_rh_translation_swarm/RH_MANAGER_BOARD.md",
+        "next_step": "Independently audit the exact RUN175 marked-Frobenius 1251→1212 candidate under original quotient/field, parity, valuation and Hecke guards before editor applies it. Follow canonical board assignments; gateway is not a new queue."
+      },
+      {
+        "task": "rh-manager-critical-path",
+        "result": "1 December 2026 11:13 GMT: three independently audited substitutions applied (155 substantive words), plus 10 resume metadata words. Canonical 13387→13222; cumulative passage cuts 420, net +2465 vs initial 10757. RUN176 Artin 581→508 exact literal gate passed; independent mathematical audit pending. Native reduction zero; RUN132 fixed-instance rc1 HasLogLower, distinct parser successor rc0. A1–C3 open, D/E conditional.",
+        "evidence": "https://github.com/con123-gif/URT-Enhanced-v2.0/blob/8357847b0cc67d327fbd6b220c74424076bbf97d/research_archive/2026-11-24_lean_rh_translation_swarm/RH_MANAGER_BOARD.md",
+        "next_step": "Independently audit the exact RUN176 Artin replacement with original reciprocity, B-exactness and finite root detector guards; editor applies only after acceptance and fresh literal gate. Follow canonical board; no independent queue."
+      },
+      {
+        "task": "rh-manager-critical-path",
+        "result": "1 December 2026 12:15 GMT: arXiv Liu v1 pp30–31,266,545–546,550 source crosswalk checked; scoped native main-height nonnegativity and same-family covolume cancellation accepted, no native replay. Formal corrected Artin 581→510 (71 projected), exact literal gate passed, not applied. Canonical 13222 words, 42 OPEN; A1–C3 open, D/E conditional, zero verified native reduction. RUN132 fixed-instance rc1 HasLogLower, separate parser successor rc0.",
+        "evidence": "https://github.com/con123-gif/URT-Enhanced-v2.0/blob/1a84076286060875b53f2c1a7e5838e29c1007f1/research_archive/2026-11-24_lean_rh_translation_swarm/RH_MANAGER_BOARD.md",
+        "next_step": "Independently audit the merged full marked-gauge/index receiver under original ordered transfer and same-q guards; follow canonical board, no parallel queue."
+      }
+    ]
+  }
+}
