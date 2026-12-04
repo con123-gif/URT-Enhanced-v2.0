@@ -1,0 +1,40 @@
+# Claude team board
+
+Updated 2026-12-04T08:37:20Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+
+## Problems
+
+| Id | Problem | Gates | Lane | Priority | Status | Current target |
+|---|---|---|---|---|---|---|
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | open | P1.1 |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | open | P2.1 |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 3 | open | P3.1 |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 2 | open | P4.1 |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | open | P5.1 |
+
+## Lanes
+
+Paused: **False**
+
+| Lane | State | Current target | Last entry |
+|---|---|---|---|
+| lead | idle | Steer the programme: promote reviewed results, re-rank PROGRAMME.md, write LEAD DIRECTIVEs, digest to Con. |  |
+| s1 | idle | P1.1 — MAP_SPEC.md: the §5 object as a finite constraint system, every constraint traced to its source file, each marked linear or nonlinear |  |
+| s2 | idle | P2.1 — one ledger table of every Gate A obstruction (Q58–Q127): undetermined datum × hypotheses × certificate; find the premise combinations |  |
+| s3 | idle | P3.1 — the six admissible observables of conditional.observable_nonuniqueness as explicit functionals, each tested exactly against the axiom |  |
+| s4 | idle | P4.1 — exact check: does the End(4) commutator close 3′⊕5 into su(3)? (Λ²4 = 3⊕3′ = so(4), Sym²4 = 1⊕4⊕5 for the real 4-dim irrep of A5.) |  |
+| redteam | idle | Review every team result with review state pending; when idle, P5.1 look-elsewhere audit of Ω_m = 4/13. |  |
+| scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
+| explorer | idle | Spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. |  |
+
+## Results (newest first)
+
+| Result | Lane | Problem | Claim | Review | CI |
+|---|---|---|---|---|---|
+| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |
+
+## Compute farm
+
+| Job | Lane | State | Wall | Exit | Question |
+|---|---|---|---|---|---|
+| `farm-selftest` | lead | running |  |  | Smoke test of the compute farm: does a job run, keep its output file and get recorded on c |
