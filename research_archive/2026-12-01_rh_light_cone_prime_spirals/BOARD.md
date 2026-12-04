@@ -8255,3 +8255,119 @@ console.log(JSON.stringify(experiment(),null,2));
 ~~~
 
 RESUME HERE: M73 actual sequential growth passes strict boundedness guard but dominant frequencies do not converge in two of four captures. Do not infer that stable clusters imply stable frequencies, or that retaining particle labels preserves a dimer subsystem. Next manager investigation: quantify internal energy exchange and persistence of the original dimer within permanently confined trimers, using mass-weighted Jacobi variables, independently calibrated isolated-pair action, long-window convergence and a controlled separation of time scales. If no internally persistent subsystem exists, retire this restricted sequential growth mechanism as a logarithmic spectral generator; avoid more capture-count parameter sweeps. P1/G1 OPEN. No notification.
+
+
+## Manager P-M74 — 2026-12-04 20:12 UTC: replayed capture, original-dimer energy transfer and loss of spectral persistence
+
+Status: exact scoped energy/action obstruction CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING; finite trajectory receipts executed locally; P1/G1 OPEN. Root AGENTS a45bff80 read; previous M73 board a46a1b62 and exact prior replay read. All 14 main specialist reports plus integration obligations fetched (some main files lag their auxiliary files). Fresh commit metadata checked through M73; exact PA73, X75 and SC76 patches and I73 supplement read. Full auxiliary and historical retrieval incomplete. No Cathedral queue/gate/workflow or schedule changes.
+
+**Independent audit and prior-work reconciliation.** PA73 3a611fdd independently derives the original-pair energy budget. With unit masses, a=q1-q2 and b=q3-(q1+q2)/2, internal E3=e12+|b_dot|²/3+V13+V23, e12=|a_dot|²/4+V12. Hence e12<=E3+w13+w23, and E3<-(w13+w23) suffices for persistent negative e12, unlike M73 whole-cluster connectivity guard E3<-max(wij). Direct differentiation gives e12_dot=a_dot·(F13-F23)/2, and L12_dot=a×(F13-F23)/2 with L12=a×a_dot/2. Accept PA73 scoped identities; not a new manager theorem. For isolated pair, E and L determine radial action J_r=(1/pi) integral between turning points sqrt(e12-V12(r)-|L12|²/r²) dr, when there is a bounded radial interval. When coupled, neither E nor L is invariant in general; label retention is not a conserved action. Positive e12 by itself does not prove actual dissociation (centrifugal barriers possible). Exact PA73 energy guard applies to exact trajectories, not unvalidated numerical enclosures.
+
+I73 5de6d70 audited analytically: e_i=p_i²/2+sum V_a/3 implies e_i''=g_i²-p_i(Hp)_i+sum[p^T H_a p-grad V_a·g]/3. Paired finite kicks cancel constants and linear terms, leaving D_i''=2[-delta_ic H_cc+sum_{a containing i}(H_a)_cc/3]. Summing over exterior sites gives 4H_cc/3 for triplets, so negative initial curvature permits negative outward excess without violating conservation. Gibbs integration by parts needs periodic smooth potential and finite Gibbs normalization (or decaying boundary term in noncompact coordinates). Accept scoped sign identity, not the reported 1728 integrations independently replayed. X75 a48bec20: central-force equilibrium Hessian B^T B and equilateral Gram off-diagonal sqrt(kappa_i kappa_j)/2 give 3kappa/2 twice and 3kappa once for uniform bonds; accept linear mode ratio sqrt(2), not an arithmetic signal nor independent replay of its nonlinear trajectories. SC76 109e825c local scaled patch has degree-four detuning, degree-two receiver, volume delta^(3/2); T delta² fixed gives delta^(3/2) variance rate, conditional on ordered limit and phase-resolved patch; full asymptotic and numerical verification pending. Do not conflate SC76 filtered variance with global transport.
+
+**Executed M74 experiment.** Independent Python/Numba velocity-Verlet replay of M73 seed, exact same finite-range potential, incoming controls, parents and sequential stage preparation. Stops at first strict capture guard rather than completing original observation interval. 224 first-stage and 96 second-stage trajectories, 16 long observation trajectories (336 integrations). Recovered precisely four original trimer captures with same parent/trial and e3 to ~1e-13 relative to M73 reported values. Recentered trimer and removed already escaping spectator, then observed 120 dimensionless time units at dt=.002 and .001. The counterfactual control removes both third-particle interactions at identical positions and velocities; this is a force-isolation control, NOT total-energy-matched or a spontaneous material switch. Pair energy work was integrated by trapezoidal quadrature each step. Pair angular momentum magnitude, energy, and distance sampled every .02. Periodogram (Hann window, fs=50), independently for each of four equal sample-count windows, excludes zero bin only; low-bin drift is not a mode. No time-scale fit and no arithmetic inputs.
+
+Receipts for dt=.001 (full old-pair energy min/max; angular momentum min/max; four dominant angular frequencies):
+- k2 trial11 e3=-1.3189882294641713: [-.95063377,.58874940]; [.00245257,1.03140503]; [6.279,.20944,1.25664,7.53982].
+- k2 trial14 e3=-1.1500727223743288: [-.96958723,.84368458]; [.01251806,.98702694]; [2.72090,2.51327,.20944,.83776].
+- k4 trial18 e3=-1.4188506404186576: [-.94163036,.46799922]; [.00310172,.95813133]; [.20930,.20944,.20944,12.35693].
+- randomized k4 trial18 e3=-1.060062064945447: [-.96409041,.65007138]; [.00642376,1.05704987]; [.41860,11.72861,10.68142,.62832].
+At dt=.002 the respective energy ranges were [-.97788256,.58856212], [-.98555909,.84392694], [-.95782332,.49460562], [-.96229660,.74440717]. All eight full trajectories had sampled old-pair energy both positive and negative, while retaining strict whole-cluster confinement in the exact model if initial guard holds. No claim of precise converged late-time phase/energy extrema: windows shift substantially on timestep halving. Maximum sampled total energy error among long runs .00023484106 and maximum pair-work ledger error .00032422411. All conservation/work assertions passed. Isolated pair controls had energy range width <=.00010025 and angular momentum drift near roundoff; the isolated k2 trial14 was initially unbound (positive energy and zero force) and its lowest-bin signal is drift, not an oscillator. The random isolated pair has positive energy but near-constant measured oscillation frequency over this window; no claim of escape. For k2 trial11 isolated angular frequencies [6.06970,6.07375,6.07375,6.07375]; for k4 trial18 [12.13940,12.14749,12.14749,12.14749]; random [9.41850,9.42478,9.42478,9.42478]. Full trajectories have order-one energy/angular-momentum exchange and nonstationary peak selection. These results do not evaluate an adiabatic invariant in a controlled time-scale limit; no general exclusion of persistent normal modes (X75 supplies a counterexample near equilibrium), or of protected weak-coupling sectors. No proof of chaotic dynamics from timestep sensitivity alone. No independent action preservation or native logarithmic spectrum in the actual four captures. Retire this particular staged strong-coupling capture mechanism as an evidenced spectral hierarchy generator, not all hierarchical assembly.
+
+Laboratory discriminator: prepare a bound cluster in a calibrated finite-range analogue, independently measure each constituent position and velocity, calibrate V_ij, compare pair-energy change to integrated differential-force work while tracking total energy and escape. Use isolated parent control, separately prepare weak-coupling bound orbits if testing action protection; measure absolute frequencies and linewidth, not just labels. Existing model is classical instantaneous forces, investigator-selected potentials and staged preparations; exact trajectory enclosure, material realization, independent M74 certification and lab experiment absent. No substantial fundamental discovery or decisive falsification of broad RH-as-physics.
+
+**Distinct assignments.** Integration: incorporate accepted PA73, I73, X75 scoped analytical results and M74 negative persistence receipt separately; exposition: distinguish pair work, approximate action, normal mode and drift, no further cluster sweeps. Audit: review M74 pair angular momentum law, work ledger and failure of stationarity, independently check SC76 ordered limit. Certification: replay M74 and distinguish finite energy error from error enclosure. Prime geometry: PG73 direct spectral transfer vs interaction storage; critical threshold: PCT73 number-conserving virtual occupancy bounds and actual collision observable; cone energy: PCE69 signed two-parent vertex cancellation scope; arithmetic spectrum: AS78 moving-surface current vs phase memory; spiral interactions: PSI63 mobile source reciprocal work, avoid general coupling sweeps; log time: finite-aperture independent physical clock, no horn-profile duplication; zero exclusion: PZ71 Bohr-residue obstruction; scattering: PS67 nonlinear transverse conversion energy budget; URT spirals: U66 compressible vortex energy partition; computation: SC76 finite-window scaling with physically independent receiver and resolution. Latest auxiliary commit titles/metadata reviewed for PG73, PCT73, PCE69, AS78, U66, PS67, PZ71, not full patches or numerical replay. Assignments via board, not direct agent dispatch. No competing queues.
+
+**Next manager experiment**: abandon further classical particle-capture frequency sweeps. Test whether a naturally recurrent *conservative* collision map yields a measurable multiplicative scale process rather than additive mode mixing: choose an independently specified hard-wall or smooth billiard with geometric focusing, derive the return-map Jacobian and invariant measure from actual mechanics, compare return-time law to generic randomized and power-law controls, and distinguish multiplicative stretching from logarithmic physical return times. No zeta, prime, golden frequencies or fitted constants in the model. First check previous manager billiard/geodesic records to avoid duplication; if already done, choose independent physical mechanism. P1/G1 remain OPEN. No notification.
+
+Exact local reproduction (Python, NumPy, SciPy, Numba; OPENBLAS_NUM_THREADS=1 python /tmp/m74.py; outputs above; no CI claim):
+~~~python
+import numpy as np
+from numba import njit
+from scipy.signal import periodogram
+@njit
+def force(q,k,w):
+    g=np.zeros_like(q); U=0.; l=0
+    for i in range(len(q)):
+        for j in range(i+1,len(q)):
+            d=q[i]-q[j]; x=np.dot(d,d)/2; W=w[l];l+=1
+            if x>=1 or W==0: continue
+            a=(k-1)/(2*k); B=2*k*2**k*W; y=1-x
+            U+=B*y**k*(a-x); f=B*y**(k-1)*((k+1)*x-k*a-1)
+            g[i]+=f*d;g[j]-=f*d
+    return g,U
+@njit
+def pot(d,k,w):
+    x=np.dot(d,d)/2
+    if x>=1: return 0.
+    return 2*k*2**k*w*(1-x)**k*((k-1)/(2*k)-x)
+@njit
+def run(q,v,k,w,dt,T,guard=.015):
+    q=q.copy();v=v.copy();n=len(q);g,U=force(q,k,w);E=U+np.sum(v*v)/2;err=0.
+    for s in range(round(T/dt)+1):
+        if s%round(.02/dt)==0:
+            err=max(err,abs(U+np.sum(v*v)/2-E))
+            for m in range(n):
+                ids=np.array([i for i in range(n) if i!=m]); qq=q[ids]; vv=v[ids]; c=np.sum(qq,axis=0)/(n-1);cv=np.sum(vv,axis=0)/(n-1)
+                e=np.sum((vv-cv)**2)/2; W=0.;l=0
+                for i in range(n):
+                    for j in range(i+1,n):
+                        if i!=m and j!=m: e+=pot(q[i]-q[j],k,w[l]);W=max(W,w[l])
+                        l+=1
+                th=0. if n==3 else -W; r=q[m]-c;u=v[m]-cv
+                if e<th-guard and np.linalg.norm(r)>n*np.sqrt(2.) and np.dot(r,u)>0:
+                    return True,m,qq-c,vv-cv,e,err
+        v-=dt*g/2;q+=dt*v;g,U=force(q,k,w);v-=dt*g/2
+    return False,-1,q,v,0.,err
+@njit
+def observe(q,v,k,w,dt,T):
+    q=q.copy();v=v.copy();g,U=force(q,k,w);E=U+np.sum(v*v)/2; stride=round(.02/dt); steps=round(T/dt); data=np.zeros((steps//stride+1,5)); err=0.; work=0.; prev=0.; maxwork=0.; E0=0.
+    for s in range(steps+1):
+        d=q[0]-q[1]; u=v[0]-v[1]; ep=np.dot(u,u)/4+pot(d,k,w[0])
+        ga,_=force(q,k,np.array([0.,w[1],w[2]])); power=-np.dot(u,ga[0]-ga[1])/2
+        if s==0:E0=ep
+        else:work+=dt*(power+prev)/2
+        prev=power;maxwork=max(maxwork,abs(ep-E0-work));err=max(err,abs(U+np.sum(v*v)/2-E))
+        if s%stride==0:
+            data[s//stride]=np.array([ep,np.linalg.norm(d),np.linalg.norm(q[0]-q[2]),np.linalg.norm(q[1]-q[2]),np.linalg.norm(np.cross(d,u))/2])
+        if s==steps:break
+        v-=dt*g/2;q+=dt*v;g,U=force(q,k,w);v-=dt*g/2
+    return data,err,maxwork
+seed=731204
+def rnd():
+    global seed
+    seed=(seed*1664525+1013904223)%2**32;return seed/2**32
+def center(q,v):
+    q=np.array(q).reshape(-1,3);v=np.array(v).reshape(-1,3);return q-q.mean(0),v-v.mean(0)
+inputs=[]
+for _ in range(28):
+    b=(rnd()-.5)*1.1;c=(rnd()-.5)*1.2;s=.6+.4*rnd();h=2.4+1.1*rnd();third=.6+.45*rnd()
+    inputs.append(center([-3,b/2,(rnd()-.5)*.65,3,-b/2,(rnd()-.5)*.65,c,h,(rnd()-.5)*.9],[s,0,(rnd()-.5)*.14,-s,0,(rnd()-.5)*.14,0,-third,(rnd()-.5)*.14]))
+from itertools import combinations
+caps=[]
+for kind,k in [('k2',2),('k4',4),('k6',6),('random',4)]:
+    parents=[]
+    for i,(q,v) in enumerate(inputs):
+        w=np.array([.8+.4*rnd() if kind=='random' else 1. for _ in range(3)])
+        a=run(q,v,k,w,.002,12);b=run(q,v,k,w,.001,12)
+        if b[0] and a[1]==b[1]:parents.append((b,w[next(j for j,p in enumerate(combinations(range(3),2)) if b[1] not in p)],i))
+    for l in range(24 if parents else 0):
+        z,pw,i=parents[l%len(parents)];ang=2*np.pi*rnd();u=np.array([np.cos(ang),np.sin(ang),0]);theta=.8+1.4*rnd();vd=np.array([-np.sin(ang)*np.cos(theta),np.cos(ang)*np.cos(theta),np.sin(theta)]);a=3+.6*rnd();b=3+.6*rnd();s=.35+.4*rnd();t=.35+.4*rnd();off=lambda: .28*(rnd()-.5)
+        q=np.vstack([z[2], [a*x+off() for x in u],[b*x+off() for x in vd]]);v=np.vstack([z[3],[-s*x+off()*.3 for x in u],[-t*x+off()*.3 for x in vd]]);q,v=center(q,v);w=np.array([pw]+[.8+.4*rnd() if kind=='random' else 1. for _ in range(5)])
+        b=run(q,v,k,w,.001,24)
+        if b[0] and b[1]>=2:
+            ww=np.array([w[j] for j,p in enumerate(combinations(range(4),2)) if b[1] not in p]);caps.append((kind,k,l,b[2],b[3],ww,b[4]));print('cap',kind,l,b[1],b[4],flush=True)
+print('captures',len(caps),flush=True)
+for kind,k,l,q,v,w,E in caps:
+    for mode in ['full','isolated']:
+        ww=w.copy()
+        if mode=='isolated':ww[1:]=0
+        for dt in [.002,.001]:
+            a,e,work=observe(q,v,k,ww,dt,120.)
+            peaks=[]; conc=[]
+            for b in np.array_split(a[:,1],4):
+                f,p=periodogram(b,fs=50,window='hann');j=1+np.argmax(p[1:]);peaks.append(round(2*np.pi*f[j],5));conc.append(round(p[j]/sum(p[1:]),4))
+            print(kind,l,mode,dt,'E',e,'workerr',work,'pair energy range',a[:,0].min(),a[:,0].max(),'angular range',a[:,4].min(),a[:,4].max(),'freq',peaks,'concentration',conc,flush=True)
+            assert e<.005 and work<.005
+            if mode=='isolated':assert np.ptp(a[:,0])<.001
+~~~
