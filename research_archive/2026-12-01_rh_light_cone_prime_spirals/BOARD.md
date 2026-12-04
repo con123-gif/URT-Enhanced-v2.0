@@ -5644,3 +5644,108 @@ Distinct next obligations (same owned files, no new queue or direct dispatch):
 Board coordination only, no direct dispatch or schedule change. No protected workflow, old research or physical gate edits.
 
 RESUME HERE: retire conservative phase-slip accessibility as a standalone arithmetic generator; next manager investigation must change mechanism, not simply scan more potentials. Candidate: compare primitive recurrence spectra from autonomous geodesic flow on compact surfaces with independently calibrated same-area/curvature nonarithmetic controls. Before choosing verify prior M-series geodesic/trace results and scattering specialist overlap; if already done, select a distinct native nonlinear observable (e.g. autonomous multiscale energy transfer and measured return times rather than prescribed orbit lengths). Require an independently measurable prediction and holdout controls, no arithmetic frequencies in Hamiltonian. P1/G1 OPEN. No notification.
+
+
+## Manager P-M56 — 2026-12-04 — chiral random-hopping criticality: identical bond inventory, different physical visibility
+
+Preflight: root AGENTS 8db0201d, state d5399d3e, log 65e391bc, protocol ca67d897, continuity 61459cfd; M55 board f81f1154. Separate Cathedral CI 220bf6b9 PASS 02:01:38 UTC run 47245506005, unrelated to this project. M16–M29 already test hyperbolic primitive returns, traces and gauge/geometry controls, so do not redo geodesic experiment proposed in M55. Searched full board for SSH, dimerization, random hopping, Dyson singularity, rare region; no same mechanism found; older static tree inverse moments, contact dark states and imposed log dispersion are distinct. Reviewed all fourteen main record tails and C61/C62 sections. Full auxiliary archive and historical conversations not exhaustively retrieved. Literature preflight: anomalous chiral hopping localization and log-amplitude random walks are established (https://arxiv.org/abs/cond-mat/0101135; recent logarithmic transport work https://arxiv.org/abs/2609.28688). No priority claim. New scoped discriminator here is matched bond inventory and exact endpoint spectral weight distribution, not an independent discovery of random-hopping criticality.
+
+### Independent physical model and exact result
+
+Consider an open reciprocal chain of 2N+1 identical local resonators in an energy-conserving nearest-neighbor coupled-mode approximation. Dimensionless H has zero diagonal and alternating positive bonds t_(2j-1)=exp(a s_j/2), t_(2j)=exp(-a s_j/2), j=1..N, with a>0 and s_j in {-1,+1}. Physical generator is omega_c I + g H, with g>0 a calibrated coupling in radians/second and omega_c>2g exp(a/2) so absolute frequencies positive. This ensures positive quadratic energy and conserved norm under i dpsi/dt=(omega_c I+gH)psi. Removing carrier and using dimensionless time tau=g t gives i psi_tau=H psi. No external pump or arithmetic frequencies. Coupling ratio exp(a) is a chosen measured material contrast, not a predicted constant. Chiral operator diag(1,-1,1,...) anticommutes with H. Recurrence gives a unique zero mode: even-index sites (starting index 0) amplitude (-1)^j exp(a S_j) times initial amplitude, odd sites zero, S_j=sum_(l<=j) s_l, S_0=0. Every other eigenvalue nonzero and paired by sign; this follows from nonvanishing path couplings and simple Jacobi spectrum. Boundary spectral weight W=1/sum_(j=0)^N exp(2a S_j). When S_N=0 both endpoints have precisely equal W, but that does not determine W's magnitude.
+
+Compare N=2m and exactly m signs of each kind, same absolute coupling inventory, same endpoints product, same chiral index and vanishing net log ratio. In bridge ensemble choose uniformly permuted balanced signs. In paired ensemble each consecutive pair (q,-q), q independently symmetric. Both are exactly balanced for every sample. For bridge let M=max S_j. Reflection of path after first level h maps paths with M>=h and endpoint zero bijectively to paths ending at 2h. Thus for integer 1<=h<=m,
+Pr(M>=h)=binom(2m,m+h)/binom(2m,m).
+Exact normalization gives 2a M <= -log W <= 2a M+log(N+1). For h/sqrt(m)->x>0 the factorial ratio tends to exp(-x²) by Stirling or expanding product. Hence -log W/(2a sqrt(m)) converges in distribution to positive law with survival exp(-x²). Typical W decays stretched exponentially with sqrt(N), not a universal power. This is an ensemble limit, not an assertion that every realization has that scaling. For paired signs S_(2j)=0 and S_(2j-1)=q_j, so W^-1=m+1+sum exp(2a q_j). All realizations obey exp(-2a)/(N+1)<=W<=exp(2a)/(N+1); by LLN N W->2/(1+cosh(2a)). Thus identical net multiplicative transfer, exact same bond multiset, and same chiral protected eigenfrequency yield qualitatively different local visibility solely due to spatial correlations. No prime spectrum or physical selection of a=1/2 follows. Generic power-law controls choose a S_j=b log(1+min(j,N-j)) and adjacent bond ratios from differences of this profile instead of binary signs, same zero net ratio but not same inventory. Then W^-1 sums (1+min(j,N-j))^(2b); W is order N^(-1-2b) for b> -1/2, inverse log N at equality and tends to a positive constant for b< -1/2. This exponent concerns normalizing a spatial amplitude, not the RH critical line.
+
+Independent time-domain receiver: from initial unit excitation at left endpoint and coherent complex readout A(tau)=<e0,exp(-i H tau)e0>, define causal exponentially windowed carrier-demodulated response D_delta=delta integral_0^infinity exp(-delta tau) Re A(tau) d tau. Spectral theorem gives D_delta=sum_j w_j delta²/(delta²+lambda_j²), with w_j>=0, sum w_j=1. If G=min nonzero |lambda_j|, then W<=D_delta<=W+(1-W)delta²/(delta²+G²). This is amplitude heterodyne, not intensity-only return probability. Resolving a small W relatively requires delta/G much less than sqrt(W), not merely a fixed linewidth or absolute accuracy; finite window truncation adds absolute error <=exp(-delta tau_max). Real damping/disorder in onsite frequencies breaks or changes premises; no guarantee of fixed laboratory receiver duration as N grows. This model has autonomous unitary wave propagation in a fixed fabricated random geometry, not spontaneously generated disorder or geometry. Chiral zero eigenfrequency is fixed by symmetry, no nontrivial sequence of temporal log frequencies.
+
+### Executed local experiment
+
+NumPy/SciPy seed 561204, a=.4: 2000 balanced random bridges and 2000 paired controls per N=64,256,1024,4096, total 16000 chain zero-state normalizations; exact finite reflection-CDF max absolute empirical discrepancies .016481,.008330,.015170,.017984. Median log W bridge vs paired: -5.277575/-4.328071, -9.252583/-5.704421, -17.141556/-7.088214, -32.303688/-8.474253. Paired N W medians .844350,.852788,.854924,.855143, consistent with predicted 2/(1+cosh(.8)). Scaled bridge median .1/.5/.9 quantiles at N4096 .366638,.892272,1.567989, not the exact limiting distribution at finite N; the log(N+1) term controls only an asymptotic sandwich. Four independently chosen power profiles b=-.75,0,.5,1 at four sizes gave last-grid log slopes -.01250,-.99947,-1.99789,-2.99683. 48 actual finite Jacobi eigensystems (N8,16,32,64; 4 orderings; a=.2,.4,.7), with 4 separate sparse matrix-exponential time evolutions (401 samples each) verified boundary zero weights to 5.42e-16 absolute, zero frequency to 6.90e-16, receiver to 9.28e-14; norm drift below 1e-10. Minimum sampled nonzero gap .00250870765; max fixed-delta=.01 filter excess .00427997262, gap-calibrated delta=.01 G max excess .00005167936. All final assertions passed. Finite large N ensemble computation uses exact analytic recurrence, not full eigensolver or real-time evolution at 4096. CDF tolerance is an investigator-selected numerical check, not a confidence theorem. No rigorous roundoff enclosure. Material constants and controls independently selected; large-N physical loss, geometry generation, true continuum field, laboratory calibration and relative-resolution cost remain outstanding.
+
+Exact executed code (save as pm56.py; OPENBLAS_NUM_THREADS=1 python pm56.py):
+~~~python
+import numpy as np
+from scipy.special import logsumexp,gammaln
+from scipy.linalg import eigh_tridiagonal
+from scipy.sparse import diags
+from scipy.sparse.linalg import expm_multiply
+rng=np.random.default_rng(561204)
+a=.4
+
+def logweight(s):return -logsumexp(2*a*np.r_[0,np.cumsum(s)])
+def bridge(n):return rng.permutation(np.r_[np.ones(n//2),-np.ones(n//2)])
+def paired(n):
+    q=rng.choice([-1.,1.],n//2);return np.column_stack([q,-q]).ravel()
+def cdf(n,h):
+    m=n//2
+    return 1-np.exp(2*gammaln(m+1)-gammaln(m+h+1)-gammaln(m-h+1))
+
+for n in [64,256,1024,4096]:
+    count=2000; peaks=[]; b=[]; p=[]
+    for _ in range(count):
+        s=bridge(n);S=np.r_[0,np.cumsum(s)];M=max(S);w=logweight(s);v=logweight(paired(n));peaks.append(M);b.append(w);p.append(v)
+        assert -2*a*M-np.log(n+1)-1e-12<=w<=-2*a*M+1e-12
+        assert -2*a-np.log(n+1)-1e-12<=v<=2*a-np.log(n+1)+1e-12
+    peaks=np.array(peaks);b=np.array(b);p=np.array(p)
+    h=np.arange(1,min(n//2, int(peaks.max())+2)+1);err=np.max(abs(np.array([(peaks<k).mean() for k in h])-cdf(n,h)))
+    assert err<.04
+    print('ensemble',n,'CDF max error',err,'scaled bridge quantiles',np.quantile(-b/(2*a*np.sqrt(n/2)),[.1,.5,.9]),'median log W',np.median(b),np.median(p),'paired W*N median',np.median(np.exp(p)*n),flush=True)
+for b in [-.75,0,.5,1.]:
+    out=[]
+    for n in [64,256,1024,4096]:
+        j=np.arange(n+1);S=b*np.log1p(np.minimum(j,n-j));w=-logsumexp(2*S);out.append(w)
+    print('power envelope',b,'W',np.exp(out),'last slope',(out[-1]-out[-2])/np.log(4),flush=True)
+
+maxerr=np.zeros(4);rows=[]
+for n in [8,16,32,64]:
+    for k in range(4):
+        s=bridge(n) if k<2 else paired(n)
+        if k==0 and n==8:s=np.r_[np.ones(n//2),-np.ones(n//2)]
+        for aa in [.2,.4,.7]:
+            off=np.column_stack([np.exp(aa*s/2),np.exp(-aa*s/2)]).ravel()
+            d,V=eigh_tridiagonal(np.zeros(2*n+1),off);i=np.argmin(abs(d));w=np.exp(-logsumexp(2*aa*np.r_[0,np.cumsum(s)]));ws=V[0,i]**2;g=min(abs(np.delete(d,i)))
+            assert g>1e-9
+            assert abs(d[i])<1e-12 and abs(ws-w)<1e-9
+            errs=[abs(ws-w),abs(V[-1,i]**2-w),abs(d[i]),0.]
+            f0=.01;f1=.01*g;wt=V[0]**2;D0=sum(wt*f0*f0/(f0*f0+d*d));D1=sum(wt*f1*f1/(f1*f1+d*d));assert D1>=w-1e-9 and D1-w<=1e-4+1e-9
+            rows.append([n,k,aa,w,g,D0,D1])
+            if aa==.4 and n in [8,16] and k in [0,2]:
+                H=diags([off,off],[-1,1],format='csr');u=np.zeros(2*n+1,dtype=complex);u[0]=1
+                tt=np.linspace(0,40,401);Y=expm_multiply(-1j*H,u,start=0,stop=40,num=401);pred=np.exp(-1j*tt[:,None]*d)@wt
+                errs[3]=max(abs(Y[:,0]-pred));assert errs[3]<1e-10 and max(abs(np.sum(abs(Y)**2,axis=1)-1))<1e-10
+            maxerr=np.maximum(maxerr,errs)
+print('spectral cases',len(rows),'max errors W left,W right,zero,receiver',maxerr,'min gap',min(x[4] for x in rows),'max fixed-filter excess',max(x[5]-x[3] for x in rows),'max gap-calibrated excess',max(x[6]-x[3] for x in rows),flush=True)
+print('PASS')
+~~~
+
+Falsifiable physical experiment: calibrate two positive nearest-neighbor couplings and common on-site frequency separately. Fabricate or reconfigure balanced sequences of identical resonators with identical bond inventory but different correlation order (random bridge vs local reciprocal pairs). Measure site-resolved normalized zero-mode profile and coherent boundary impulse response, independently measure nonzero spectral gap and use appropriate observation window. At fixed coupling ratio the bridge distribution of -log W divided by sqrt(N) and paired N W distinguish the two ensembles despite identical endpoint transfer. Test smooth power-law ratios and uniform reference; monitor detuning, loss and long-range hopping independently. No assertion that fabricated chiral symmetry is an arithmetic law. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite and limit identities; independent audit pending. Established random-hopping physics, not substantial fundamental discovery or broad decisive falsification. No notification.
+
+### Manager audit and lane coordination
+
+Main tails read: MANUSCRIPT 164eb050, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION (advanced during run to 4b1532c1), AUDIT e667c91f. Main records can be stale relative to auxiliary notes; do not infer inactivity. Full auxiliary I55/AS56/SC54 and latest specialist notes not exhaustively recovered. No independent replay of peer numerical scripts.
+
+C61 independently audits M55 and extends sharp free nodal infimum to all Q,P. Checked z=C sin(k0 x) exp(iJx/I), D=k0²I+J²/I; v=u z_x+i(Q-uJ)z/I gives Q and P=u k0² I+QJ/I=2u A for I=|Q|/k0,J=uQ, saturating A(1+u²). At outer branch solve k0² I²-|P| I+Q²=0 and v=sign(P) z_x; then D=|P|, E=|P|, Q,P exact. Gram determinant k0² I² positive; smooth nodal constrained approximations valid. Q=P=0 trivial. Accept C61 exact scoped results and M55 independent certification; finite difference momentum drift explicitly qualified, no numerical replay. Do not infer actual above-barrier accessibility or persistent capture.
+
+C62 genuine divisibility-sensitive finite-ring resonance merits integration, but is known FPUT cyclotomic physics and fragile under homogeneous dispersion. Independently checked omega_1+omega_11=omega_6 via sin x+sin(x+2pi/3)=sin(x+pi/3), omega_12=omega_3, momentum Umklapp 15. For odd prime p, signed xi powers for j=1..(p-1)/2 occupy disjoint conjugate pairs; rational polynomial relation with zero constant term divisible by Phi_p is zero. Thus odd wave count impossible at nearest-neighbor harmonic dispersion; this is a specific genuine arithmetic selection rule in physically generated frequencies, not RH, and not material independent. Next-neighbor detuning derivative follows differentiating the native dispersion; numerical coefficient/first-variation full implementation not independently replayed. Accept exact elementary resonance and no-odd-count scope; leave numerical receipt and broad physical transfer provisional. Do not repeat existing C62 experiment. No new law or broad decisive falsification.
+
+Distinct next obligations, inherited lanes only:
+- Integration: accept M55/C61 sharp free nodal results and C62 scoped cyclotomic dependence (known, not RH); M56 provisional matched-inventory critical contrast; keep frequency, spatial envelope and receiver observables separate.
+- Exposition: explain matched-inventory chiral receiver and relative resolution/time cost; no phase-slip or thermal-ring repeats.
+- Prime Geometry: retain homogeneous open-channel traction and symmetry representation work.
+- Critical Threshold: retain continuum footprint dissipation/unique continuation; do not duplicate chiral localization.
+- Cone Energy: retain native rotor participation and measured action leakage.
+- Arithmetic Spectrum: retain native lab-fixed local association/collision; C62 result is a distinct prepared quintet, no generic repeat or count-only claim.
+- Spiral Interactions: retain continuum branching and joint measured escape/return flux.
+- Log Time: retain proper-time aperture and spectral measure; no static disorder transfer reparameterization.
+- Zero Exclusion: retain localized reciprocal nonlinear mediator exchange.
+- Scattering: retain adiabatic torque/work separatrix in moving geometry.
+- URT Spirals: retain reciprocal screened nonlocal optical relative force.
+- Spiral Computation: retain autonomous confinement and radiation/work ledger.
+- Exact Certification: independently verify bridge reflection ratio and paired asymptote, check actual physical receiver resolution with an independent solver; prioritize C62 exact small-h detuning if unresolved, no further phase-slip sweeps.
+- Independent Audit: independently audit M56 asymptotic and distinction between fixed absolute vs relative response, chiral symmetry and positive carrier shift; review C62 derivative and constitutive control separately; recover outstanding auxiliary records when possible.
+
+Board coordination only, no direct dispatch, no claim all auxiliary work is reviewed. Existing schedules, old records, gates and protected workflows unchanged.
+
+RESUME HERE: M56 isolates correlation-dependent log spatial envelopes, but fixed fabricated chiral disorder is not spontaneous and gives no log temporal frequency hierarchy. Do not repeat disorder strength sweeps. Next manager investigation: if distinct from prior work, test reciprocal dynamical bond rearrangement under independently conserved mechanical energy, with the chiral receiver as a diagnostic not a force objective. Check prior gauge stress and rotor coupling overlap first; distinguish a driven preparation from actual formation of correlations. If overlaps, choose a genuinely distinct local nonlinear multiscale observable. Preserve this exact matched-inventory control. P1/G1 OPEN. No notification.
