@@ -1,0 +1,59 @@
+Part A — archived Q65 (re-executes Q64 and Q61), unmodified
+  Q65 executed unmodified, all its assertions passed (11.4 s)
+Part B — exact per-class values of raw, cond, lin on the 64 Fix lifts (768 classes)
+  768 classes x 64 Fix lifts: raw, cond = raw/den, lin computed exactly; unconstrained maxima match Q64/Q65
+Part C — carry-over lemma: an unconstrained winner whose best lift is in Fix stays the Fix-first winner
+  cond: unconstrained winners ['1']; best unconstrained lift in Fix on 8 of them
+  raw: unconstrained winners ['3', '5']; best unconstrained lift in Fix on 16 of them
+  lin: unconstrained winners ['5']; best unconstrained lift in Fix on 0 of them
+Part D — CLASSIFICATION: Fix-first winner of every archived dictionary functional
+  cond = L_1: orbit ['1'], margin 4.544516, lift [['0xffffffff']]
+  raw: orbit ['3', '5'], margin 31345665.638400, lift [['0xffffffff']]
+  lin: orbit ['3', '5'], margin 1.484211, lift [['0xffffffff']]
+  Fix-mode: orbit ['5'], margin 1.013787, lift [['0xffffffff']]
+  Z^Fix: orbit ['1'], margin 3.947000, lift [['0xffffffff']]
+  ev^Fix: orbit ['3'], margin 1.179441, lift [['0xffffffff']]
+  adm (lift-free): orbit ['5'], margin 26.561657
+  L_n^Fix winners (n: orbit (margin)): 1:1(4.5445), 2:1(1.4641), 3:3(2.1573), 4:3(3.4899), 5:3(7.8735), 6:3(3.6347), 7:3(4.6823), 8:3(2.8689), 9:3(2.7232), 10:3(1.8545), 11:3(1.6820), 12:3(1.1211), 13:4(1.1062), 14:4(1.4760), 15:4(1.8831), 16:4(2.4974), 17:4(2.7757), 18:4(2.7702), 19:4(2.7738), 20:4(2.7815), 21:4(2.7825), 22:4(2.7848), 23:4(2.7793), 24:4(2.7792), 25:4(2.7804), 26:4(2.7820), 27:4(2.7818), 28:4(2.7818), 29:4(2.7809), 30:4(2.7811)
+  Doob^Fix: orbit ['4'], log-margin 1.022978, lift [['0x0']]
+  bridge^Fix: orbit ['1'], margin > 3.1244, lift [['0xffffffff']]
+Part E — assertions: the Fix-first table, the carry-over sets, and the exceptional-pair theorem
+  scope: Fix-max raw lift = C3 lift on 40/48 exceptional classes (not on Q64 orbit 2); non-exceptional census {'other/2': 144, 'other/1': 512, 's0': 32, 'other/4': 16, 's1': 16}
+Part F — the new branch: orbit 4's coefficient fibre (c-fibre machinery, archived Q82 run unmodified)
+  Q82 executed unmodified, its own checks passed (15.2 s)
+Part C — CLASSIFICATION: exact spectrum of Abar_Q(D) on every Walsh block, four orbits (32 classes)
+  orbit 4:
+    Walsh 0 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 0)^1
+    Walsh 1 (dim 6, H = 10): charpoly factors (coefficients high -> low): (36 -132 101)^3
+    Walsh 2 (dim 15, H = 16): charpoly factors (coefficients high -> low): (5 -7)^6, (15 -29)^5, (15 -26)^4
+    Walsh 3 (dim 20, H = 18): charpoly factors (coefficients high -> low): (10 -17)^6, (10 -13)^6, (20 -31)^4, (20 -29)^4
+    Walsh 4 (dim 15, H = 16): charpoly factors (coefficients high -> low): (5 -6)^6, (15 -22)^5, (30 -41)^4
+    Walsh 5 (dim 6, H = 10): charpoly factors (coefficients high -> low): (180 -420 241)^3
+    Walsh 6 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 -1)^1
+Part D — the coefficient fibre over each orbit (exact)
+  orbit 4:
+    parity line c; Walsh-block minima: W1 11/6 - 1/3*sqrt(5) (~1.087977), W2 7/5 (~1.400000), W3 13/10 (~1.300000), W4 6/5 (~1.200000), W5 7/6 - 1/15*sqrt(5) (~1.017595)
+    gap(K_c) = c for every c > 0 (the parity history is the lightest mode for all c)
+    quartet poles: P5 16 + (26/15)c; P3+- 18 + (31/20)c, 18 + (29/20)c; dark 16 + (41/30)c
+    wall: P5 = P3- at c = 120/17 ~ 7.058824  (both branches carry source weight: a double pole of the joint source G3 + G5)
+    wall: P5 = P3+ at c = 120/11 ~ 10.909091  (both branches carry source weight: a double pole of the joint source G3 + G5)
+    8 classes: t - 2s = 0; weights P5 4, P3 (2, 2) ~ (2.000000, 2.000000), dark 0
+    (4,2,2,0) on 8/8 classes; sign of the P3 split under <I,R,S>: e fixes (no split), I fixes (no split), R fixes (no split), S fixes (no split), RS fixes (no split), SR fixes (no split), IR fixes (no split), IS fixes (no split)
+  (4,2,2,0) census on the branches (Q82's 272 classes): {'1': 8, '3': 0, '4': 8, '5': 0, 'X': 0}
+
+SUMMARY  Symmetry first, then likelihood (lift restricted to the 64 <I,R,S>-fixed lifts), every archived
+SUMMARY  dictionary functional, exact over all 768 A5 classes:
+SUMMARY    orbit 1, sigma_1: Q64 cond = L_1, L_2, Bayes marginal Z^Fix, uniform-marginal bridge
+SUMMARY    orbit 3, sigma_1: L_3 .. L_12, evidence ev^Fix (admissibility as data)
+SUMMARY    orbit 5, sigma_1: Bayes conditional mode within Fix; P(admissible) (lift-free, unchanged)
+SUMMARY    orbits 3 = 5 tie, sigma_1: raw likelihood; linear overlap (564 each)
+SUMMARY    orbit 4, sigma_0: L_13 .. L_30 and the Doob limit (replaces the non-exceptional orbit X)
+SUMMARY  OBSTRUCTION: Fix-first does not pick the dictionary. Carry-over lemma: where the unconstrained winner's
+SUMMARY  best lift is already <I,R,S>-fixed (cond -> orbit 1, L_3 -> orbit 3) Fix-first keeps it, so the split stays.
+SUMMARY  THEOREM: every Fix-first winner is an exceptional orbit carrying its own C3 lift (sigma_1 or sigma_0);
+SUMMARY  orbit X (no C3 lift, 16 tied lifts) wins nothing once the lift is <I,R,S>-fixed.
+SUMMARY  orbit 4 (the new branch): gap(K_c) = c for all c > 0; source-pole collisions at c = 120/17, 120/11;
+SUMMARY  source weights (4,2,2,0) on all 8 classes. Under Fix-first, (4,2,2,0) holds on branches 1 and 4.
+total 28.8 s
+
+PASS (Fix-first dictionary selection classified as stated)
