@@ -4606,3 +4606,187 @@ assert max(maxH,maxnorm,maxtan,maxmap)<1e-7
 ~~~
 
 Physical discriminator: prepare uniform orientations and uniform six-dimensional tangent momentum ball at fixed energy with outward section flux (P determined by energy). Measure first-excursion reach probability at several calibrated apertures; compare F/delta vs log(1/delta) with independently adjustable direct coupling eta, randomized inertias and j=2. Predictions above give both slope and intercept without fitting. No assumed equilibrating trajectories; finite time censoring, friction, constraints in a real joint, alternative inertia metric, fabrication errors and tiny escape fractions limit testing. No laboratory experiment, exhaustive literature search, independent CI replay or significance audit. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped derivation; independent audit requested. Retire release of angular variables alone as a universal criterion, not arithmetic hypothesis. P1/G1 OPEN. Next distinct test: determine whether a reciprocal microscopic mediator can protect exact factorization under elimination of its own degrees of freedom, rather than choosing it by hand; avoid duplicating manager's expansion work. No changes to other lanes, gates, workflows or schedules.
+
+
+## P-I64 — 2026-12-04 — local series mediation preserves output factorization but not dynamic input softness
+
+Preflight: AGENTS a45bff80, root state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd reviewed relevant sections; dedicated BOARD 808150cff7771ac65d92638e234cabb284874c61, OBLIGATIONS 9343a754de28c72dd5cca301012f6e15332b18fd, MANUSCRIPT 8de43c3b42bb59cf5005eb63ec16916052226a38. M64 expressly assigns integration of I63; M63/M64 remain provisional. Topic search in BOARD, OBLIGATIONS, MANUSCRIPT, SPIRAL_INTERACTIONS and ZERO_EXCLUSION found earlier gapless scalar mediation I16, logarithmic susceptibility I42, M59 rotor correlation and PSI16 band-edge carrier residue; none of the searched sections had this series-slider two-port distinction. Full historical/auxiliary retrieval incomplete. No novelty claim for linear network theory. No old project/gates/workflows/schedules changed.
+
+Question: can a factorized response emerge from local reciprocal interactions rather than writing a product of two geometric projections into a single potential? Consider two translating coordinates q,z (length), masses M,m>0, two fixed independently oriented projection factors x,y in [-1,1], and ordinary quadratic springs k,b>0. H=Pq²/(2M)+Pz²/(2m)+k(z-xq)²/2+b(yz)²/2. Each spring contains only one projection. The geometry is externally prepared and held fixed; no free angle dynamics claim. No direct x*y interaction, arithmetic labels or zeta amplitudes. This is a series projected-slider idealization with static constraints supplying no work during free motion. H>=0 and conserved. The static elimination z=k xq/(k+b y²) produces exact effective stiffness K0=k b x² y²/(k+b y²). Thus a static double zero emerges from the series topology, conditional on two independently prepared projections and no bypass. Static physical output spring extension yz is k x y q/(k+b y²).
+
+At prescribed sinusoidal q, angular frequency omega (units inverse time), let W=m omega², a=k-W. For 0<=W<min(k,b), the forced mediator is off its fixed-q resonance for all orientations. The particular steady harmonic solution (transients excluded by initialization or frequency selection, not relaxation) z/q=kx/(a+b y²). The independently observable output spring extension amplitude per input displacement is B=|kx y|/(a+b y²), whereas the input spring force per displacement is K=k x²(b y²-W)/(a+b y²). The externally prescribed q requires work/force; the separate free two-mass model conserves energy exactly and its eigenfrequencies solve (k x²-M lambda)(k+b y²-m lambda)-k² x²=0, lambda=omega_mode². At y=0, output is identically zero but K=-k x² W/(k-W) at nonzero frequency: the first spring must accelerate the mediator. At y=sqrt(W/b), K=0 but output is generally nonzero. This input antiresonance is not an undamped resonance pole or an unstable mode. Signs refer to the applied spring reaction per input displacement, not the total external drive including M acceleration.
+
+For independently uniformly prepared directions in 3D, absolute projections X=|x|,Y=|y| are independent uniform [0,1]. At small dimensionless output aperture d with d<k/(a+b), B<d iff X<min(1,d(a+b Y²)/(k Y)). The unique small crossing y0=2da/(k+sqrt(k²-4d²ba)) lies in (0,1); exact probability y0+(d/k)[a log(1/y0)+b(1-y0²)/2]. Consequently P(B<d)=(a/k)d log(1/d)+O(d). No assumed probability of dynamic escape. For normalized absolute input stiffness |K|/k, define h(y)=|by²-W|/(a+by²). Then P(|K|/k<e)=integral_0^1 min(1,sqrt(e/h(y)))dy. At W=0, h~(b/k)y² and P=sqrt(k/b)*sqrt(e) log(1/sqrt(e))+O(sqrt(e)); split at sqrt(e k/(b(1-e))) and integrate the remainder. At fixed 0<W<min(k,b), h has a simple zero at r=sqrt(W/b) and h^(-1/2) integrable, hence P/sqrt(e) -> C=int h^(-1/2)dy by dominated convergence. The logarithmic factor is absent in this input observable for every fixed nonzero omega in the band. Limits omega->0 and e->0 are not uniform. Static factorization alone therefore fails to determine dynamic loading, even though the transmitted output retains a log enhancement. This distinguishes response channel, not a universal exponent, and does not generate temporal prime frequencies. A small direct bypass could change these properties; exact topology here is selected, not spontaneously generated.
+
+Executed local JavaScript numerical certificate in tool isolate, 10 independently specified spring/mass sets (uniform, golden-ratio, two power-law-inspired coefficient contrasts, six seeded random); 70 probability integrations including 60 exact output formula comparisons and 10 finite-frequency small-aperture limit checks, 50 free reciprocal trajectories with 100000 RK4 steps, independent generalized eigenvalue residuals. Static input probabilities also evaluated (10 additional quadratures). All programmed assertions passed. Results (floating-point, not interval enclosures):
+{
+  "sets": 10,
+  "probCount": 70,
+  "runs": 50,
+  "maxProb": 4.2716785664254076e-10,
+  "maxAsym": 0.00017822846018022975,
+  "maxEnergy": 2.2398416454905146e-11,
+  "maxFreq": 1.238297326768836e-15,
+  "rows": [
+    {
+      "k": 1,
+      "b": 1,
+      "m": 1,
+      "M": 1,
+      "omega": 0.5916079783099616,
+      "staticScaled": 10.436327525394764,
+      "dynamicScaled": 2.634668747525881,
+      "dynamicLimit": 2.6348377783540817
+    },
+    {
+      "k": 1,
+      "b": 1.618033988749895,
+      "m": 0.6180339887498948,
+      "M": 1.618033988749895,
+      "omega": 0.7525369732195643,
+      "staticScaled": 8.490202022687873,
+      "dynamicScaled": 2.3804416034536864,
+      "dynamicLimit": 2.380574487266879
+    },
+    {
+      "k": 1,
+      "b": 4,
+      "m": 2,
+      "M": 0.5,
+      "omega": 0.4183300132670378,
+      "staticScaled": 5.829171851247041,
+      "dynamicScaled": 1.9535499128356766,
+      "dynamicLimit": 1.953634428236987
+    },
+    {
+      "k": 2,
+      "b": 0.25,
+      "m": 0.5,
+      "M": 4,
+      "omega": 0.4183300132670378,
+      "staticScaled": 26.025490894989186,
+      "dynamicScaled": 7.585801855741092,
+      "dynamicLimit": 7.587154102533937
+    },
+    {
+      "k": 1.604351685498841,
+      "b": 1.8434069177601486,
+      "m": 1.2538866706890985,
+      "M": 1.564630731008947,
+      "omega": 0.6691980499789916,
+      "staticScaled": 9.829413536391874,
+      "dynamicScaled": 2.5615413426065494,
+      "dynamicLimit": 2.5616990329489733
+    },
+    {
+      "k": 0.8216346265980974,
+      "b": 1.7309401573147625,
+      "m": 0.5194563142722473,
+      "M": 1.3756159716285765,
+      "omega": 0.7440444373663603,
+      "staticScaled": 7.594114811066559,
+      "dynamicScaled": 2.2458684035478913,
+      "dynamicLimit": 2.2459848601818115
+    },
+    {
+      "k": 1.5292770155938342,
+      "b": 1.6784832861740142,
+      "m": 1.246020760270767,
+      "M": 0.560091657564044,
+      "omega": 0.6554121132381088,
+      "staticScaled": 10.025255704644493,
+      "dynamicScaled": 2.5857949858672886,
+      "dynamicLimit": 2.585956329001509
+    },
+    {
+      "k": 1.9204087496036664,
+      "b": 0.7280360020231456,
+      "m": 1.9803695356240496,
+      "M": 1.4553865804336965,
+      "omega": 0.35870491857535836,
+      "staticScaled": 15.94267019366609,
+      "dynamicScaled": 4.338551960650205,
+      "dynamicLimit": 4.338997829136403
+    },
+    {
+      "k": 1.701898357947357,
+      "b": 1.718364283675328,
+      "m": 1.6633866344345734,
+      "M": 1.9917841674759984,
+      "omega": 0.5984174208731728,
+      "staticScaled": 10.392988896406889,
+      "dynamicScaled": 2.62965005487605,
+      "dynamicLimit": 2.6298182739006237
+    },
+    {
+      "k": 0.8954699455061927,
+      "b": 1.4651456547435373,
+      "m": 0.9250639457022771,
+      "M": 1.4183220420964062,
+      "omega": 0.582067903467544,
+      "staticScaled": 8.45006706260696,
+      "dynamicScaled": 2.374631458863061,
+      "dynamicLimit": 2.3747636039461937
+    }
+  ]
+}
+
+Exact executed code:
+~~~javascript
+function experiment(){
+ const phi=(1+Math.sqrt(5))/2;let seed=641204;
+ const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const assert=(b,m)=>{if(!b)throw Error(m)};
+ function quad(f,l,r,tol=1e-12){
+  if(r<=l)return 0;const S=(a,b,fa,fb,fc)=>(b-a)*(fa+4*fc+fb)/6;
+  function rec(a,b,fa,fb,fc,s,t,d){let c=(a+b)/2,x=(a+c)/2,y=(c+b)/2,fx=f(x),fy=f(y),u=S(a,c,fa,fc,fx),v=S(c,b,fc,fb,fy);if(d===0||Math.abs(u+v-s)<15*t)return u+v+(u+v-s)/15;return rec(a,c,fa,fc,fx,u,t/2,d-1)+rec(c,b,fc,fb,fy,v,t/2,d-1)}
+  let fa=f(l),fb=f(r),fc=f((l+r)/2);return rec(l,r,fa,fb,fc,S(l,r,fa,fb,fc),tol,35);
+ }
+ let sets=[[1,1,1,1],[1,phi,1/phi,phi],[1,4,2,0.5],[2,0.25,0.5,4],...Array.from({length:6},()=>Array.from({length:4},()=>0.5+1.5*rand()))];
+ let maxProb=0,maxAsym=0,maxEnergy=0,maxFreq=0,probCount=0,runs=0,rows=[];
+ for(const [k,b,m,M] of sets){
+  let W=.35*Math.min(k,b),w=Math.sqrt(W/m),a=k-W,r=Math.sqrt(W/b);
+  for(const e of [0,W]){
+   let A=k-e;
+   for(const d of [1e-2,1e-4,1e-6]){
+    const y0=2*d*A/(k+Math.sqrt(k*k-4*d*d*b*A));
+    assert(d<k/(A+b),"small aperture");
+    let pred=y0+d/k*(A*Math.log(1/y0)+b*(1-y0*y0)/2);
+    let v=y0+quad(y=>Math.min(1,d*(A+b*y*y)/(k*y)),y0,1);
+    maxProb=Math.max(maxProb,Math.abs(v/pred-1));probCount++;
+   }
+  }
+  const eps=1e-8;
+  const lo=Math.sqrt(Math.max(0,(W-eps*a)/(b*(1+eps))));
+  const hi=Math.sqrt(Math.min(1,(W+eps*a)/(b*(1-eps))));
+  const h=y=>Math.abs(b*y*y-W)/(a+b*y*y);
+  let p=quad(y=>Math.min(1,Math.sqrt(eps/h(y))),0,lo)+hi-lo+quad(y=>Math.min(1,Math.sqrt(eps/h(y))),hi,1);
+  // Limit integral of h^-1/2 with square-root endpoint substitution.
+  const left=u=>2*Math.sqrt((a+b*(r-u*u)**2)/(b*(2*r-u*u)));
+  const right=u=>2*Math.sqrt((a+b*(r+u*u)**2)/(b*(2*r+u*u)));
+  let C=quad(left,0,Math.sqrt(r))+quad(right,0,Math.sqrt(1-r));
+  maxAsym=Math.max(maxAsym,Math.abs(p/(Math.sqrt(eps)*C)-1));probCount++;
+  let y0=Math.sqrt(eps*k/(b*(1-eps)));
+  let ps=y0+quad(y=>Math.sqrt(eps*(k+b*y*y)/b)/y,y0,1);
+  rows.push({k,b,m,M,omega:w,staticScaled:ps/Math.sqrt(eps),dynamicScaled:p/Math.sqrt(eps),dynamicLimit:C});
+  for(const [x,y] of [[.6,0],[.6,r],[.6,.8],[0,.8],[rand(),rand()]]){
+   // Solve free reciprocal oscillator and compare actual initial accelerations and normal-mode frequency equation.
+   const K=k*x*x,B=-k*x,L=k+b*y*y, aa=K/M,cc=L/m,bb=B/Math.sqrt(M*m);
+   let discr=Math.hypot(aa-cc,2*bb),lam1=(aa+cc+discr)/2,lam2=(aa*cc-bb*bb)/lam1;
+   for(const lam of [lam1,lam2]){let er=Math.abs((K-M*lam)*(L-m*lam)-B*B)/(1+K*L+B*B);maxFreq=Math.max(maxFreq,er)}
+   let z=[.4,-.2,.3,.15],H=s=>.5*(M*s[2]**2+m*s[3]**2+k*(s[1]-x*s[0])**2+b*y*y*s[1]**2),E=H(z);
+   let f=s=>[s[2],s[3],k*x*(s[1]-x*s[0])/M,(-k*(s[1]-x*s[0])-b*y*y*s[1])/m];
+   let dt=.01/Math.sqrt(lam1),step=(s,k,c)=>s.map((v,i)=>v+c*k[i]);
+   for(let i=0;i<2000;i++){let t=f(z),u=f(step(z,t,dt/2)),v=f(step(z,u,dt/2)),w=f(step(z,v,dt));z=z.map((q,j)=>q+dt*(t[j]+2*u[j]+2*v[j]+w[j])/6);maxEnergy=Math.max(maxEnergy,Math.abs(H(z)/E-1))}
+   runs++;
+  }
+ }
+ assert(maxProb<1e-6&&maxAsym<.002&&maxEnergy<1e-7&&maxFreq<1e-12,"validation");
+ return {sets:sets.length,probCount,runs,maxProb,maxAsym,maxEnergy,maxFreq,rows};
+}
+console.log(experiment());
+~~~
+
+Physical discriminator: lock independently uniformly distributed orientations, calibrate individual springs, masses and drive frequency; measure both the second spring extension and force at the driven port, subtract bare input inertia, and compare paired aperture curves at static, low nonzero and independently varied frequencies. Do not infer stiffness from the output extension. Use free undriven two-mass trajectories separately for energy and eigenfrequency checks. Finite damping, joint play, bypass couplings, geometry-dependent inertia, preparation errors and transients can alter the predicted distributions. No laboratory validation or independent CI replay. No proof of protection under released geometry or generic perturbations. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic identities; independent audit requested. This is conventional mechanical network response, not a substantial fundamental physical discovery or decisive falsification of the RH-as-physics hypothesis. P1/G1 OPEN.
+
+Manager handoff: I63 audit incorporated only in its accepted scope. Audit I64 static Schur complement, simple-root versus double-root probability asymptotics, force convention and distinction between prescribed-input and autonomous spectra. RESUME HERE: do not sweep more static series springs. Next distinct step only if manager approves: test a physical symmetry that forbids bypass and preserves the output factorization under genuinely moving angles, with an independent dynamic observable, or retire this geometry family. No notification.
