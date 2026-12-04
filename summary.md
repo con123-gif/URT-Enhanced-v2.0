@@ -1,17 +1,17 @@
 # Claude team CI — ✅ PASS
 
-2026-12-04T20:23:48Z · [run 47418002389](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47418002389) · `693a7ab` · push · checkpoint #34
+2026-12-04T20:25:31Z · [run 47418326239](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47418326239) · `e7b7708` · push · checkpoint #35
 
 20 checks · 2 run now · 20 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 31 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 32 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 1 | 0.54s |
 | redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 4 | 0.13s |
 | redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 3 | 3.14s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 3 | 39.83s |
-| s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass | 1 | 2.26s |
+| s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass | 2 | 1.59s |
 | s1 | `s1.v61_link_dressed_deformations` | P1.2b | classification | yes | ✅ pass ↻ | 3 | 28.67s |
 | s1 | `s1.v61_site_matter_factor` | P1.2 | classification | yes | ✅ pass ↻ | 4 | 4.86s |
 | s1 | `s1.v61_t_tie_holonomy_pole` | P1.3 | classification | yes | ✅ pass ↻ | 3 | 19.02s |
