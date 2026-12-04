@@ -75,8 +75,10 @@ Hypothesis L, the linear solution space of the (1,1) class on site-diagonal matt
 
   h + (a₃|P₃y|² + a₅|P₅y|²)γ₅ = γ₅(D_W − M_eff(y)),  with M_eff = M − a₃|P₃y|² − a₅|P₅y|².
 
-It carries no charge and no new operator structure. The charged content of the §5 map cannot come from this class.
-It must come from link-dressed (off-diagonal) matter operators, from charged classes, or from the R-odd sector.
+It adds no new operator structure: on site-diagonal matter, the R-even (1,1) join only shifts the Wilson mass. The
+whole (1,1) class is U(1)-neutral, so charged content (p ≠ q) needs a charged class. Inside the (1,1) class, any
+structure other than a mass shift must come from the R-odd sector through a tie (γ₀, iγ₅γ₀ or 1), or from link-dressed
+(off-diagonal) matter operators.
 
 **Corollary 2 (Q53's dichotomy, sharpened by the rest of 𝒢₀).** Q53 used spatial inversion alone. It allowed
 Γ ∈ {1, γ₀, iγ₅γ_k, iγ_jγ_k} in case 1 and Γ ∈ {γ₅, iγ₅γ₀, γ_k, iγ₀γ_k} in case 2. With the cubic rotations and time

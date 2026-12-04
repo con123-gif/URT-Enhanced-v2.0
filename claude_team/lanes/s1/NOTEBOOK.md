@@ -55,7 +55,8 @@
   Q53 case 1 (tie to spatial inversion) reduces to γ0 only, and case 2 (untied) to γ5 only. The transitivity step of
   MAP_SPEC §4.2 is now certified.
 - Evidence: check `s1.v61_site_matter_factor`. Executed in the sandbox (exit 0, 106 checks, 4.6 s) and via
-  `team_ci.py run --only` (pass, 4.3 s). Team CI: pending at the time of writing.
+  `team_ci.py run --only` (pass, 4.3 s). Team CI run 47315126089 on 32f9844: ✅ PASS (this check 4.86 s;
+  `s1.map_spec` also passed). A follow-up commit corrected the wording of RESULT.md Corollary 1 (same mathematics).
 - Dead ends: none new. Not retried: linear A5-equivariant maps (Q53). Q54 was not taken (shared Queue).
 - Next: P1.2b. Classify the link-dressed deformations δT_l under 𝒢₀ with the same signed-orbit method.
 
