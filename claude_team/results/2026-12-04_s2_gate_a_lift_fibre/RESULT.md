@@ -10,7 +10,8 @@
 - Review: pending
 - Executed: sandbox 2026-12-04, `certificate.py` exit 0 in 19 s. Part A executes the archived Q65 certificate
   unmodified, and Q65 re-executes Q64, which re-executes Q61. `team_ci.py run --only s2.gate_a_lift_fibre`: pass,
-  18.6 s. Team CI: pending.
+  18.6 s. Team CI: run 47326860525 (`39ae716`), `s2.gate_a_lift_fibre` pass in 15.5 s, overall PASS
+  (https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47326860525).
 - Check: `s2.gate_a_lift_fibre`
 
 ## Statement

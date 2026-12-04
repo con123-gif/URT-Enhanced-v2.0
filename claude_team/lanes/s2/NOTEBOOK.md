@@ -63,7 +63,8 @@
     σ₁ on 1, 3, 5 and 0x66999966 on X (margin 36/25, likelihood 1/400 of the maximum).
 - Evidence: `s2.gate_a_lift_fibre`, executed in the sandbox (exit 0, 19 s; `team_ci.py run --only` pass, 16.9 s;
   negative control exits 1). `s2.gate_a_ledger` re-run after the erratum: pass, 33 s, 80 cells. `infra.team_structure`
-  pass. CI: see the final message for this commit.
+  pass. CI: run 47326860525 (`39ae716`), overall PASS; `s2.gate_a_lift_fibre` 15.5 s, `s2.gate_a_ledger` 26.5 s,
+  `s2.gate_a_c_fibre` 27.0 s, all pass.
 - Dead ends:
   - On X, don't retry intersections of archived principles (all 16 or ∅), the carrier-pinched bridge (16) or
     cycle-type extremes (2 or 4 lifts each).
