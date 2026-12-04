@@ -6686,3 +6686,91 @@ Assignments (board coordination only; no direct dispatch or fourteen fresh-run c
 No schedules or other project files changed.
 
 RESUME HERE: M65 establishes soft continuum energy tails and a half-threshold from reciprocal expansion without prescribing an adiabatic exponent distribution. It is ordinary massless field dynamics on an investigator-chosen global scale; no arithmetic selection or locally finite-inertia material realization. Next manager task: determine if a finite spatially local elastic expansion can actually reproduce the global effective scale and its soft tail, or whether finite causal volume and kinetic inertia necessarily cut it off. Avoid another Fourier profile sweep or prepared mirror recurrence. P1/G1 OPEN. No notification.
+
+
+
+## Manager P-M66 — 2026-12-04 — local expanding ring closes soft-mode gap and develops transverse buckling
+
+Preflight: AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd; unrelated Cathedral CI PASS 2026-12-04 12:08:11Z run 47328496421 (not this experiment). M65 and all fourteen specialist main tails reviewed, OBLIGATIONS I65 read in full. M65 uses global finite scale inertia on infinite plane; present model tests a distinct finite local realization with actual scale inertia. No claim of literature novelty or exhaustive historical retrieval. No arithmetic inputs.
+
+Local autonomous model: N>=3 mechanical particles of mass M at r_j in R^3, conjugate P_j, each carrying a two-real-component internal harmonic coordinate q_j and conjugate p_j. Periodic nearest-neighbor Hamiltonian
+H=sum_j [|P_j|²/(2M)+|p_j|²/(2J_j)+K|q_(j+1)-q_j|²/2],
+J_j=mu (|r_(j+1)-r_j|²+|r_j-r_(j-1)|²)/2.
+M,mu,K>0; q dimensionless, J has inertia units, K energy units, c=sqrt(K/mu) speed units. This is an assumed ideal local inertia coupling, not a constructed material; instantaneous Newtonian interactions do not establish relativistic causality. No external scale actuator, force, or drive. Translation/rotation invariant in mechanical coordinates; energy and total mechanical momentum conserved; noncollision domain J_j>0. The internal coordinates are harmonic rather than compact rigid rotors, so no amplitude range of real hardware assumed.
+
+Exact invariant sector: r_j=R e_j, e_j=(cos(2pi j/N),sin(2pi j/N),0), P_j=M v e_j; q_j=q e_mj and p_j=p e_mj, where e_mj=(cos(2pi mj/N),sin(2pi mj/N)) in internal coordinates, 1<=m<N. This is a specially prepared sector, not spontaneous geometry. Let d=2sin(pi/N), lambda_m=4sin²(pi m/N), J=mu d² R². Neighbor edge coefficient w_j=mu/2 (|p_j|²/J_j²+|p_(j+1)|²/J_(j+1)²) gives local force w_(j-1)(r_j-r_(j-1))-w_j(r_(j+1)-r_j); on sector this is y² e_j/R with y=p/(sqrt(mu)dR). Internal force is -K lambda_m q e_mj. Define Q=sqrt(K lambda_m)q, A=c sqrt(lambda_m)/d, z=log(R/R0). Then
+Q'=A y/v, y'=-y-AQ/v, M v'=y²/v,
+E=(Q²+y²)/2, E'=-y², Mv²/2+E=constant.
+Several independent internal species (one Fourier mode per species, same positive M,K,mu) add their energies and y² in the mechanical equation; exact sector still invariant. Not equivalent to arbitrary superposition in a single species. Effective expansion inertia in radius R is NM, and in relative scale R/R0 is NM R0²; with fixed initial bond spacing l0=dR0 it grows as N³. A>=c for every nonzero mode regardless of N. For fixed energy per particle E0 and initial radial speed v0>0, v<=V=sqrt(v0²+2E0/M) independent of N; all a_m=A_m/v>=amin=c/V. Thus physically enlarging the ring at fixed bond length and bounded radial speed/energy per site does NOT close the dimensionless logarithmic-clock gap. The vanishing lattice wavenumber and vanishing fractional expansion rate cancel. This differs from holding an infinite global scale inertia finite in M65. A zero-mode momentum simply has y'= -y; its displacement is free and contributes no harmonic stiffness.
+
+Uniform theorem (symmetric sector, fixed bounded energy per particle): F=sum_m [(Q_m²+y_m²)/2+eps Q_m y_m/a_m], a_m=A_m/v. Put B=(1+2E0/(Mv0²))/amin and eps=min(amin/2,1/(2+B²),1/2)>0. Then E/2<=F<=3E/2. Since (Qy/a)'=y²-Q²+(v'/v-1)Qy/a and |v'/v-1|/a<=B, Young's inequality gives F'<=-eps sum Q²/2 -(1-eps-eps B²/2)sum y²<=-eps E<=-2eps F/3. Therefore E(z)<=3 E0 exp(-2eps z/3), uniformly in ring size and number of independent species with fixed total E0. In particular no M65 inverse-log energy tail emerges in this extensive symmetric sector, even with power-law or random modal weights. This is a bound in log radius, equivalent to a power upper bound in physical time for each ring, not a statement about all infinite systems or order of physical-time and N limits. No prime frequencies. v tends exactly V and asymptotic mode discriminant 1/4-(A_m/V)² follows as M65. It is a generic oscillator discriminant.
+
+More important obstruction: the local invariant sector is not robust to unconstrained shape perturbations. For an infinitesimal out-of-plane displacement h_j, first-order edge lengths/J do not change, so internal dynamics and in-plane motion decouple at linear order. Linearized vertical acceleration is +y²/(M d² R²) times the positive ring Laplacian acting on h, a compressive/buckling sign. For mode l and normalized height x=h/R, exactly
+x''+(1+f)x'-(lambda_l/d²-1)f x=0, f=v'/v=y²/(M v²).
+For l>1 (and l<N-1), x(0)>0,x'(0)=0 imply x'>=0 by integrating factor, strictly after any nonzero interval of f. For fixed m=1, fixed positive initial y and v, the background equations are independent of N; choose fixed short z interval where f>=fmin>0 and 1+f<=bmax. Taking l=floor(N/2), lambda_l/d² is order N². Compare the cooperative first-order system (x,x') on positive cone with x''+bmax x'-(lambda_l/d²-1)fmin x=0. Its positive root grows linearly in N, giving exponential-in-N lower bound on linear comoving amplitude amplification over that fixed scale interval (constant prefactor tending to 1/2). This is transient size-dependent amplification, not a claim of a positive infinite-time Lyapunov exponent at fixed N, nonlinear breakup, or a universal instability theorem. It shows a local realization of the imposed scale has a serious independent mechanical stability obstruction. No arithmetic input. Adding calibrated bending tension or a different geometry might remove it and changes the Hamiltonian.
+
+Executed local Python NumPy/SciPy certificate: first full-model run failed because floating-point z(0) slightly negative, set exact z(0)=0. Second run on long physical interval 12R0/v0 failed shape symmetry assertion for N=64,m=1,v0=.5, tolerance 1e-8: symmetry deviation .0010518234873 despite energy discrepancy 5.0457e-9. Did not hide or declare convergence of that trajectory. Shortened full local comparison interval to 2R0/v0 to isolate the symmetric-sector identity; separately derived and tested transverse instability above. Final 44 full local ODE integrations (22 cases, two tolerances; N=8,16,32,64, two modes/speeds and six seeded material/phase cases). Maximum full-vs-reduced discrepancy 8.37287391e-8, absolute shape deviation 9.74095613e-8, per-site energy discrepancy 4.61979729e-8. Max attained z 1.59060503. 30 reduced multispecies integrations to z=40, N=16..256, flat/power/random energy weights and two speeds, maximum twice-energy discrepancy 3.4608156340709684e-9; all Lyapunov envelope checks passed (max ratio 1 including initial point). 20 separate transverse linear integrations to z=.3 with N=16..256, two speeds, wave-energy present/zero controls. At v0=.5 log comoving gain =1.2303033,3.1316843,6.9424066,14.5445332,29.7379381; v0=2 gives .1878100,.6584788,1.8715420,4.4249726,9.5405794; no-field controls exactly zero. All final assertions passed. Linear calculation does not verify full 3D nonlinear response. Floating-point error is not an imposed physical perturbation and the long-run failure alone was not treated as proof.
+
+Reproduction (Python; final executed local/reduced and transverse tests, combined below; print-only diagnostics shortened):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(6604)
+def local(N,m,K,mu,M,v0,E0,phase,tol):
+ d=2*np.sin(np.pi/N); R0=1/d; lam=4*np.sin(np.pi*m/N)**2
+ j=np.arange(N); er=np.stack([np.cos(2*np.pi*j/N),np.sin(2*np.pi*j/N)],1)
+ ew=np.stack([np.cos(2*np.pi*m*j/N),np.sin(2*np.pi*m*j/N)],1)
+ q0=np.sqrt(2*E0/(K*lam))*np.cos(phase); y0=np.sqrt(2*E0)*np.sin(phase)
+ x0=np.stack([R0*er,M*v0*er,q0*ew,np.sqrt(mu)*y0*ew])
+ def rhs(t,a):
+  r,P,q,p=a.reshape(4,N,2); dr=np.roll(r,-1,axis=0)-r
+  l2=np.sum(dr*dr,axis=1); J=mu/2*(l2+np.roll(l2,1)); p2=np.sum(p*p,axis=1); w=mu/2*(p2/J**2+np.roll(p2/J**2,-1))
+  f=np.roll(w[:,None]*dr,1,axis=0)-w[:,None]*dr
+  dq=np.roll(q,-1,axis=0)-q; fp=K*(dq-np.roll(dq,1,axis=0))
+  return np.stack([P/M,f,p/J[:,None],fp]).ravel()
+ ts=np.linspace(0,2*R0/v0,201); sol=solve_ivp(rhs,[0,ts[-1]],x0.ravel(),t_eval=ts,rtol=tol,atol=tol*.01,method='DOP853');assert sol.success
+ a=sol.y.T.reshape(-1,4,N,2); r,P,q,p=a.transpose(1,0,2,3); R=np.mean(np.sum(r*er,axis=2),axis=1); v=np.mean(np.sum(P*er,axis=2),axis=1)/M
+ l2=np.sum((np.roll(r,-1,axis=1)-r)**2,axis=2); J=mu/2*(l2+np.roll(l2,1,axis=1)); EE=np.mean(.5*np.sum(P*P,axis=2)/M+.5*np.sum(p*p,axis=2)/J+.5*K*np.sum((np.roll(q,-1,axis=1)-q)**2,axis=2),axis=1)
+ z=np.log(R/R0); z[0]=0.; Q=np.sqrt(K*lam)*np.mean(np.sum(q*ew,axis=2),axis=1); y=np.mean(np.sum(p*ew,axis=2),axis=1)/(np.sqrt(mu)*d*R)
+ A=np.sqrt(K*lam/mu)/d
+ def red(z,a):
+  Q,y,v=a;return [A*y/v,-y-A*Q/v,y*y/(M*v)]
+ sr=solve_ivp(red,[0,z[-1]],[np.sqrt(K*lam)*q0,y0,v0],t_eval=z,rtol=1e-11,atol=1e-13,method='DOP853');assert sr.success
+ err=np.max(abs(np.stack([Q,y,v])-sr.y)); sym=np.max(abs(r-R[:,None,None]*er)); en=np.max(abs(EE-(M*v0*v0/2+E0)));assert max(err,sym,en)<2e-6
+ return err,sym,en,z[-1]
+cases=[(N,m,1.,1.,1.,v,.5,.3) for N in [8,16,32,64] for m in [1,2] for v in [.5,2.]]
+for i in range(6):
+ N=int(rng.integers(8,30));cases.append((N,int(rng.integers(1,N//2)),*rng.uniform(.5,2,3),float(rng.uniform(.5,2)),.5,float(rng.uniform(0,6))))
+errs=[local(*case,tol) for case in cases for tol in [1e-8,1e-10]]
+print('local',len(errs),np.max(errs,axis=0))
+maxE=0; maxratio=0
+for N in [16,32,64,128,256]:
+ for kind in ['flat','power','random']:
+  for v0 in [.5,2.]:
+   m=np.arange(1,N//2+1); A=np.sin(np.pi*m/N)/np.sin(np.pi/N); w=np.ones(len(m)) if kind=='flat' else m.astype(float)**-2 if kind=='power' else rng.uniform(.1,1,len(m)); w/=sum(w); ph=rng.uniform(0,2*np.pi,len(m)); Q=np.sqrt(w)*np.cos(ph); y=np.sqrt(w)*np.sin(ph); v_inf=np.sqrt(v0*v0+1); amin=1/v_inf; B=(1+1/v0**2)/amin; eps=min(amin/2,1/(2+B*B),.5)
+   def rhs(z,a):
+    Q,y=a[:-1].reshape(2,-1);v=a[-1];return np.r_[A*y/v,-y-A*Q/v,np.dot(y,y)/v]
+   zs=np.linspace(0,40,201); s=solve_ivp(rhs,[0,40],np.r_[Q,y,v0],t_eval=zs,rtol=2e-9,atol=2e-11,method='DOP853');assert s.success
+   Q,Y=s.y[:-1].reshape(2,-1,len(zs)); V=s.y[-1]; E=.5*np.sum(Q*Q+Y*Y,axis=0); F=E+eps*np.sum(Q*Y*V/A[:,None],axis=0); ratio=np.max(F/(F[0]*np.exp(-2*eps*zs/3))); maxratio=max(maxratio,ratio); maxE=max(maxE,np.max(abs(V*V+2*E-v_inf*v_inf)));assert ratio<1+1e-8
+print('reduced',30,maxE,maxratio);assert maxE<1e-6
+for N in [16,32,64,128,256]:
+ d=2*np.sin(np.pi/N); l=N//2; ratio=4*np.sin(np.pi*l/N)**2/d**2
+ for v0 in [.5,2.]:
+  for E0 in [0.,.5]:
+   def rhs(z,a):
+    Q,y,v,g,L=a; f=y*y/v**2
+    return [y/v,-y-Q/v,y*y/v,(ratio-1)*f-(1+f)*g-g*g,g]
+   s=solve_ivp(rhs,[0,.3],[0,np.sqrt(2*E0),v0,0,0],rtol=1e-10,atol=1e-12,method='DOP853');assert s.success
+   Q,y,v,g,L=s.y[:,-1];assert abs(v*v+Q*Q+y*y-(v0*v0+2*E0))<1e-8
+   if E0: assert L>0
+   else: assert L==0
+   print(N,v0,E0,L)
+~~~
+
+Physical discriminator: independently calibrate bead mass, internal harmonic stiffness, local separation-dependent inertia and wave energy; measure R, Rdot, bond spacing, modal amplitude and vertical deformation separately. At fixed initial bond length and per-particle energy compare increasing ring sizes, m=1 initial internal momentum, no-field control and faster expansion. Predict size-independent symmetric-sector decay bound and strong high-l out-of-plane transient amplification, not a universal spectrum. Actual mechanisms have bending elasticity, finite linkage response, joint masses and motion constraints; none included. No laboratory or CI replay, no arbitrary-shape stability, no emergent topology. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic results; independent certification pending. No substantial fundamental discovery or broad decisive falsification.
+
+Coordination: main anchors MANUSCRIPT cfa01631, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 8fd1470e, AUDIT e667c91f. Several main files unchanged from M65; do not infer fourteen new runs. I65 OBLIGATIONS 6e610f4e independently audited analytically: determinant inequality follows because upper eigenvalue >=k/m; threshold x0 clipping and split integral correct. Difference sqrt(r+u²)-u bounded by sqrt(r); limit integral c-1-log((c+1)/2) correct. Port weight limit integrates r x/sqrt(1+r x²), giving c-1. Accept scoped ensemble count and receiver distinction, not single-system spectrum; no numerical replay. C71 already incorporated by integration; M65 certification remains pending. Some newer auxiliary specialist records and historical transcripts not recovered in this run.
+
+Assignments (board only): Integration incorporate I65 accepted scope and M66 provisional obstruction without promoting M65. Exposition define physical radius vs relative scale, extensive inertia and shape measurement, no simulations. Certification check uniform Lyapunov constants, local force and out-of-plane sign, independent comparison proof. Audit examine actual linkage feasibility and noncommuting time/size limit; recover missing auxiliary records and I61. Prime geometry: retain topological covering vs observable winding. Critical threshold: two internal geometry modes and dark leakage. Cone energy: native action leakage and flux. Arithmetic spectrum: local multiplicative constraint with observable receiver. Spiral interactions: many-channel microscopic escape. Log time: independently moving local observer. Zero exclusion: reciprocal mediator degeneracy. Scattering: free moving torque. URT spirals: screened nonlocal optics. Spiral computation: broadband branch confinement. No overlap with manager's mechanical ring stabilization. No direct worker dispatch or schedule changes.
+
+RESUME HERE: M66 gives exact finite local implementation of a related expansion wave sector but eliminates gapless log-radius decay at bounded energy per site, and demonstrates a growing transverse instability with system size. Next distinct manager question: can physically calibrated, finite local bending elasticity suppress the compressive shape instability while preserving the autonomous expansion and allowing a genuinely independent soft mode, or does the stability requirement impose an additional material scale? Derive from a local positive Hamiltonian rather than adding an arbitrary counterforce; no more prepared Fourier-weight sweeps. P1/G1 OPEN. No notification.
