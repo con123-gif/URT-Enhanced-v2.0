@@ -12150,3 +12150,106 @@ for name,F,G in profiles:
 ~~~
 
 Manager handoff: accept M53 energy-space compactness, twisted derivative and exact spectrum {1} for zero mean chiral profiles. New exact extension predicts maximum growth exponent determined ONLY by mean chiral slopes and curvature for any smooth profile shapes in this gapless common-speed linearization; one zero slope suffices for full spectrum {1}. Independently audit spectral mapping, the exponent branch algebra and the physical shift-twisted versus angular-periodic boundary qualification. Distinguish unresolved finite-grid stable winding rates from the analytic continuum claim. No prime specificity. The manager's nonlinear phase-slip task remains distinct: this law says nothing about changing mean slopes through nonlinear topological events. Previous evidence and schedules unchanged. No notification.
+
+
+## C61 — 2026-12-04 — sharp free-field zero barrier at arbitrary charge and momentum; finite-difference independent M55 audit
+
+Prior-work ledger: M54 transient degree changes and M55 charge/momentum bound in BOARD blob f81f1154b444f363da371117297fe83232039c13; C60 prior gapless normal-probe certification in 67b310838b7df151d4e06a13bbf8fd65385b1910 is a distinct linear model. M55 gives lower bound and P=0 nonzero-degree infimum; this run independently derives it and extends sharpness at zeros to arbitrary Q,P in the free model. Scope CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, not a claim of physical priority. Root AGENTS 8db0201d, state d5399d3e, log 65e391bc, protocol ca67d897, continuity 61459cfd retrieved; Cathedral CI 50417d19 reports PASS at 01:09:52 UTC, not a replay of this certificate. Historical auxiliary archive not exhaustively recovered. No changes to Cathedral gates, registry, workflows or schedules.
+
+Hypothesis: independently conserved phase action and translation momentum might impose a universal energetic threshold for changing phase circulation in an inertial two-component ring, without arithmetic encoded. Distinguish access to a zero from persistence or selection of a nonzero winding.
+
+Exact audit: use dimensionless L, k0=pi/L, z_tt=z_xx-kappa(|z|²-1)^(m-1)z with nonnegative U=kappa/(2m)(|z|²-1)^m, kappa>=0 and even m. E=||v||²/2+D/2+integral U, Q=Re inner(i z,v), P=Re inner(z_x,v), I=||z||², D=||z_x||², J=Re inner(i z,z_x). At a zero cut the ring there; multiplying z by exp(-iJx/I) gives a Dirichlet function with squared gradient D-J²/I. Hence D>=k0² I+J²/I. For |u|<1, complete the velocity square and bound its component along i z: E-uP >= (Q-uJ)²/(2I)+(1-u²)D/2+integral U >= (J-uQ)²/(2I)+(1-u²)(Q²/I+k0² I)/2+integral U. AM-GM gives E>=uP+(1-u²)A, A=k0|Q|. Maximize over [-1,1]: B=A+P²/(4A) when A>0 and |P|<=2A, else |P|. I=0 implies Q=P=0. Signs and endpoints agree with M55. At P=0 every nonzero degree loop has zeros of its two scalar components (at possibly different locations); applying Dirichlet Poincare to each gives D>=k0²I. Convexity of U as function of |z|² gives Jensen term, so B_pot=inf_I [Q²/(2I)+k0²I/2+L kappa/(2m)(I/L-1)^m] bounds BOTH zero configurations and nonzero degree states at P=0. Below B_pot excludes creation AND existence of nonzero degree; not a mechanism to preserve a nonzero sector. This conclusion is not extended to P!=0.
+
+New exact extension: B is the sharp energy minimum over free (kappa=0) zero-containing finite-energy states for EVERY Q,P, not just P=0. For A>0 and |P|<=2A choose u=P/(2A), I=|Q|/k0, J=uQ. On [0,L] choose z=sqrt(2I/L) sin(k0 x) exp(i J x/I), v=u z_x+i(Q-uJ)z/I. This periodic H¹ profile has a node at the seam, D=k0²I+J²/I, and the definitions give Q exactly and P=u D+(Q-uJ)J/I=2u A. It saturates the bound, E=A(1+u²). For |P|>=2A and P!=0, let J=sign(P)Q, choose the positive larger root I=(|P|+sqrt(P²-4k0²Q²))/(2k0²), same z, and v=sign(P)z_x. Then D=|P|, Q=sign(P)J, P=sign(P)D and E=|P|. Q=P=0 is attained by z=v=0. These are H¹ x L² admissible initial data, not generally C¹ periodic across the seam. Smooth node-preserving approximations can be made by periodic mollification then subtracting the value at the seam; uniform and H¹ convergence follows. To restore fixed Q,P exactly project the approximate v onto the constraint affine plane using the Gram matrix [[I,J],[J,D]]; its determinant tends to k0² I²>0 in every nontrivial construction. Thus B is also the infimum over smooth nodal configurations, not necessarily attained smoothly. No claim that every above-threshold trajectory can reach a node or that a nodal state necessarily slips. Positive potentials add energy and generally destroy saturation.
+
+Independent check of M55's P=0 degree ±1 sequence: perturb the real sine nodal profile to z_e=z0-e+i s e sin(2pi x/L) with s=±1, e>0 small. Imaginary part vanishes only at the seam and midpoint, where real values have opposite signs. On the two open half intervals the loop lies strictly in opposite imaginary half-planes, so it is nonzero and winds once with opposite orientation for opposite s. Set v=c i z_e+d z_e,x, solve [[I,J],[J,D]] [c,d]=[Q,0], i.e. c=QD/(ID-J²), d=-QJ/(ID-J²). Then Q,P are exactly constrained and E->A by H¹ convergence. Same density/smoothing argument preserves nonzero degree for fixed e and permits smooth periodic approximations. The free P=0 gap between nodal and unit-degree energy infima is exactly zero. No conclusion about transitions under actual nonlinear flow at fixed Q,P above B or about |w|>1 sharpness.
+
+Executed independent nearest-neighbor finite differences (manager used Fourier spatial derivatives), DOP853 time integration. 48 nodal sharpness calculations (8 Q,P choices x 6 grids N=64..2048); at N2048 the energies for (2,0), (2,.6), (2,-1.6), (-2,1.6), (2,2), (2,3), (0,1), (0,-1) were .999999902,1.090034934,1.640031201,1.640031201,2.000002353,3.000873527,1.000489053,1.000489053 vs exact 1,1.09,1.64,1.64,2,3,1,1. The nonzero negative sign at first is a finite-difference quadrature error; discrete energy uses forward gradient but P uses centered gradient and continuum inequality is not an exact lattice constraint. Each final absolute error <.005 and smaller than preceding grid. Ten degree-sequence evaluations (two orientations, five offsets); E=1.160215938,1.037673931,1.011696545,1.003421926,1.000565208 at eps=.1,.03,.01,.003,.0005, Q=2, P~0. Last polygon distance to origin 4.43113e-7; no rigorous floating-point topology enclosure, analytic proof above is independent of mesh. First attempted .001 absolute error at eps=.003 failed (actual .003422); extended to eps=.0005 and N65536, same tolerance then met. This is O(eps) approach, not numerical evidence of exact equality at nonzero offset.
+
+50 autonomous trajectories: 30 fixed-Q=4 varying-P protected preparations across five material/shape controls and N64/128, 12 Q=P=0 low/high-amplitude controls, 8 seeded random power-law profile controls at both grids. All final assertions succeeded. For protected cases P=0,.15,.35; E below exact B=2,2.0028125,2.0153125 respectively, all reliably sampled degree zero. Q=P=0 high-amplitude controls show both ±1, low-amplitude controls zero; this contrasts with charge protection but is not a matched-energy replication of M55. Random controls remain zero. Energy and Q normalized max discrepancies 7.09e-14 and 2.97e-13. P discrepancy up to 3.68e-4 on coarse grids, worst N128 9.17e-5 (approximately quarter): discrete translation momentum is not exactly conserved for nonlinear nearest-neighbor dynamics. This was explicitly measured, not treated as a conserved discrete quantity. No exact discrete momentum theorem claimed. Degree uses piecewise linear polygon minimum distance; discard times r<=.001, never infer exact event counts from sampling. All material parameters, charge preparations, grid and sample times investigator-selected. No laboratory calibration, rigorous trajectory enclosure, independently replayed CI, or exhaustive historical comparison. No arithmetic spectrum, universal threshold of nature or RH implication; no notification.
+
+Reproduction: two executed local scripts below. Save first as c61.py, second as c61_extra.py and run each with OPENBLAS_NUM_THREADS=1 Python 3 NumPy/SciPy.
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+L=2*np.pi; k0=np.pi/L
+rng=np.random.default_rng(611204)
+def ops(N):
+ h=L/N; x=h*np.arange(N)
+ def d(z):return (np.roll(z,-1)-np.roll(z,1))/(2*h)
+ def df(z):return (np.roll(z,-1)-z)/h
+ def dd(z):return (np.roll(z,-1)+np.roll(z,1)-2*z)/h**2
+ def dot(a,b):return h*np.real(np.vdot(a,b))
+ return h,x,d,df,dd,dot
+
+def bound(Q,P):
+ A=k0*abs(Q)
+ return A+P**2/(4*A) if A and abs(P)<=2*A else abs(P)
+
+def prepare(N,Q,P):
+ h,x,d,df,dd,dot=ops(N); A=k0*abs(Q)
+ if A and abs(P)<=2*A:
+  I=abs(Q)/k0; J=P/(2*A)*Q
+ else:
+  I=(abs(P)+np.sqrt(max(0,P*P-4*k0*k0*Q*Q)))/(2*k0*k0);J=np.sign(P)*Q
+ z=np.sqrt(2*I/L)*np.sin(k0*x)*np.exp(1j*J*x/I)
+ basis=[1j*z,d(z)];G=np.array([[dot(a,b) for b in basis] for a in basis]);v=sum(c*b for c,b in zip(np.linalg.solve(G,[Q,P]),basis))
+ E=(dot(v,v)+dot(df(z),df(z)))/2
+ assert abs(dot(1j*z,v)-Q)<1e-10 and abs(dot(d(z),v)-P)<1e-10 and z[0]==0
+ return E,z,v
+
+def cons(z,v,N,k,m):
+ h,x,d,df,dd,dot=ops(N)
+ return np.array([(dot(v,v)+dot(df(z),df(z)))/2+h*np.sum(k/(2*m)*(abs(z)**2-1)**m),dot(1j*z,v),dot(d(z),v)])
+
+def sim(N,k,m,z,v,tf=2*np.pi):
+ h,x,d,df,dd,dot=ops(N)
+ def rhs(t,y):
+  z,v=np.split(y,2);return np.r_[v,dd(z)-k*(abs(z)**2-1)**(m-1)*z]
+ t=np.linspace(0,tf,401);s=solve_ivp(rhs,(0,tf),np.r_[z,v],t_eval=t,rtol=1e-10,atol=1e-12,max_step=.025,method='DOP853');assert s.success
+ C=np.array([cons(*np.split(y,2),N,k,m) for y in s.y.T]);err=np.max(abs(C-C[0]),axis=0)/max(1,C[0,0]);Z=s.y[:N].T
+ D=np.roll(Z,-1,axis=1)-Z;u=np.clip(-np.real(Z.conj()*D)/np.maximum(abs(D)**2,1e-300),0,1);r=np.min(abs(Z+u*D),axis=1)
+ w=np.rint(np.sum(np.angle(np.roll(Z,-1,axis=1)*Z.conj()),axis=1)/(2*np.pi)).astype(int)
+ reliable=r>1e-3
+ return C[0],err,(w[reliable].min(),w[reliable].max()),float(r.min()),int(sum(~reliable))
+
+if __name__=='__main__':
+ cases=[(2.,0.),(2.,.6),(2.,-1.6),(-2.,1.6),(2.,2.),(2.,3.),(0.,1.),(0.,-1.)]
+ for Q,P in cases:
+  rows=[prepare(N,Q,P)[0] for N in (64,128,256,512,1024,2048)]
+  print('sharp',Q,P,bound(Q,P),rows,flush=True);assert abs(rows[-1]-bound(Q,P))<.005;assert abs(rows[-1]-bound(Q,P))<abs(rows[-2]-bound(Q,P))
+ results=[]
+ for N in (64,128):
+  h,x,d,df,dd,dot=ops(N)
+  for k,m,co in [(0,2,[.15,0,0]),(.005,2,[.15,0,0]),(.005,4,[.15,0,0]),(.005,2,[.13,.02,.01]),(.005,4,[.13,-.03,.01])]:
+   z=2+sum(a*np.cos((j+1)*x+.1*j) for j,a in enumerate(co))+0j;Q=4.;I=dot(z,z);D=dot(d(z),d(z))
+   for P in [0,.15,.35]:
+    v=1j*Q*z/I+P*d(z)/D;c,e,w,r,sk=sim(N,k,m,z,v);B=bound(c[1],c[2]);assert c[0]<B and w==(0,0);assert max(e[:2])<1e-8
+    results.append(e);print('protected',N,k,m,P,c,B,w,r,sk,e,flush=True)
+ for N in (64,128):
+  h,x,d,df,dd,dot=ops(N)
+  for k,m in [(0,2),(.02,2),(.02,4)]:
+   for a in [.35,1.4]:
+    z=1+.4j*np.sin(x);v=a*np.cos(x)+0j;c,e,w,r,sk=sim(N,k,m,z,v);assert abs(c[1])<1e-10 and abs(c[2])<1e-10;assert max(e[:2])<1e-8;assert (w[1]>0)==(a>1)
+    results.append(e);print('control',N,k,m,a,c,w,r,sk,e,flush=True)
+ print('max normalized E,Q,P errors',np.max(results,axis=0))
+~~~
+
+~~~python
+from c61 import *
+for sign in [-1,1]:
+ for eps,N in [(0.1,256),(.03,1024),(.01,4096),(.003,16384),(.0005,65536)]:
+  h,x,d,df,dd,dot=ops(N);z=np.sqrt(2*(2/k0)/L)*np.sin(k0*x)-eps+1j*sign*eps*np.sin(x)
+  basis=[1j*z,d(z)];G=np.array([[dot(a,b) for b in basis] for a in basis]);v=sum(c*b for c,b in zip(np.linalg.solve(G,[2,0]),basis));E,Q,P=cons(z,v,N,0,2)
+  D=np.roll(z,-1)-z;u=np.clip(-np.real(z.conj()*D)/np.maximum(abs(D)**2,1e-300),0,1);r=np.min(abs(z+u*D));w=round(np.sum(np.angle(np.roll(z,-1)*z.conj()))/(2*np.pi));print('degree',sign,eps,N,E,Q,P,r,w);assert abs(w)==1 and r>0 and abs(Q-2)<1e-9 and abs(P)<1e-9
+  if eps==.0005:assert abs(E-1)<.001
+rows=[]
+for j in range(4):
+ a=rng.uniform(.015,.08,4)/np.arange(1,5)**1.5;ph=rng.uniform(0,2*np.pi,4)
+ for N in [64,128]:
+  h,x,d,df,dd,dot=ops(N);z=2+sum(a[i]*np.cos((i+1)*x+ph[i]) for i in range(4))+0j;Q=4;P=.03;v=1j*Q*z/dot(z,z)+P*d(z)/dot(d(z),d(z));c,e,w,r,sk=sim(N,.005,2+2*(j%2),z,v);assert c[0]<bound(c[1],c[2]) and w==(0,0) and max(e[:2])<1e-8;rows.append(e);print('random',j,N,c,w,r,e)
+print('random max',np.max(rows,axis=0))
+~~~
+
+Manager handoff: accept M55 charge/momentum barrier, P=0 degree obstruction and sharp free unit-degree infimum; independently audit arbitrary-Q,P nodal saturation construction and smooth constrained approximations. This resolves sharpness of a static free accessibility bound, NOT threshold sufficiency, persistent capture or arithmetic generation. Finite-difference P drift is visible and converges; do not assume exact lattice translation conservation. Support retirement of phase-slip family as a sufficient arithmetic generator and transition to distinct independent dynamics rather than repeat this sweep. No routine notification.
