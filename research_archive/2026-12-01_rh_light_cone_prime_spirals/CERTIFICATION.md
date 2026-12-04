@@ -12353,3 +12353,110 @@ for scale in [.5,.75,1.25]:
 ~~~
 
 Manager handoff / RESUME HERE: M55 phase-slip retirement followed. Real divisor-sensitive resonant dynamics (known literature) is a useful physical/arithmetic bridge but fragile to independent dispersion. Independently audit exact first variation and nonzero detuning slope. Do not redo geodesic or quintet scans; only pursue a mechanism making the dispersion itself emerge/protect dynamically, and require a separate observable and no imposed ring arithmetic. Otherwise retire this family as sufficient selector. Existing schedules, files, gates and protected workflows unchanged.
+
+
+## C63 — 2026-12-04 — independent M56 receiver audit and local linewidth law
+
+REVIEW AGREE (M56 scoped model); extension CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING. Physics hypothesis: the local spectral weight of nonzero modes, rather than the smallest global gap alone, governs the actual observation time needed to discriminate a chiral zero mode. Test without prime or zeta input. Preflight: root AGENTS, CONTINUITY_PROTOCOL, RESEARCH_PROTOCOL, BOARD M56 blob 7472afc10b3bd8886d84a46097fa60a5496598a6, CERTIFICATION C62 tail, latest integration I56 commit e3ee4fdfdc22d902c49e8feecb66d032cb1c87b7 and its OBLIGATIONS tail. C62 already audited by PA56 and manager; do not duplicate. M56 matched inventory, X59 two-window receiver and relative observation budget (commit dd6ba05f11f77b00a16ccd31433157e912fab067 title checked), PA56 detuning and chiral audit (commit 35bc287f64fc5bd3274e0c99a7d8c17b11aa18e0 title checked) are relevant prior work. Full X59 and PA56 contents and exhaustive archive not retrieved; no claim of priority. Scope independent RH project, not Cathedral gates. No protected changes, no new automation.
+
+Independent M56 reflection proof: reflect signs after first hitting integer h>0. Inverse reflection at first h exists for every path ending 2h, so the count among 2m steps ending zero that hit h equals choose(2m,m+h). Exact enumeration below confirms. For h/sqrt(m)->x, product over j=1..h of (m-j+1)/(m+j) has log -h²/m+o(1), giving exp(-x²). W=1/sum exp(2a S_j) with a>0 and maximum M yields 2aM <= -log W <= 2aM+log(N+1). Thus limiting distribution under the stated uniform bridge measure is correct. Paired q_i iid symmetric, S_(2i)=0, S_(2i-1)=q_i, W^-1=m+1+sum exp(2a q_i). SLLN yields N W->sech²(a). Power envelope follows ordinary sum estimates, not temporal spectrum. All statements conditional on fixed engineered chiral geometry, positive carrier omega_c>2g exp(a/2) in binary case. For other bond controls require carrier greater than independent row-sum bound. Time dimensionless tau=g t, g inverse seconds. Norm and physical quadratic energy conserved for fixed Hermitian H.
+
+New receiver law: reorder even sites and odd sites, H=[[0,C],[C^T,0]], with C_(j-1,j)=tL_j=exp(a s_j/2), C_(j,j)=tR_j=exp(-a s_j/2), j=1..N, even index 0..N. v_j=(-1)^j exp(a S_j), v_0=1, u=sqrt(W)v. Full column rank C, C^T v=0. The unique odd vector x solving C x=e0-W v is H^+ e0 on odd sites (Moore-Penrose inverse). Multiplying successive rows by v_l and telescoping gives v_(j-1)tL_j x_j=1-W sum_(l<j) v_l² = W sum_(l>=j) v_l². Therefore
+B=||H^+ e0||²=sum_(j=1)^N [W sum_(l=j)^N exp(2a S_l)]² exp(-a(S_(j-1)+S_j)).
+Equivalently B=sum_nonzero w_k/lambda_k², with w_k=|<e0,mode_k>|². For exponentially windowed coherent receiver D_d=d integral_0^infty e^(-d tau) Re A(tau) d tau (same M56 observable), spectral theorem gives
+d² B/(1+d²/G²) <= D_d-W <= d² B,
+where G is global nonzero absolute gap. At desired relative leakage eps>0, d_s=sqrt(eps W/B) is sufficient, and d_s >= d_g=G sqrt(eps W/(1-W)). The local bound is not a necessary receiver limit. D_d strictly increases from W to 1 for a nontrivial chain. For eps W<1-W, unique exact cutoff d_c exists; if d_s<G the lower bound yields d_c<=d_s/sqrt(1-d_s²/G²). Finite record at duration tau_max adds absolute error <=exp(-d tau_max); choose tau_max >= log(1/(eps_tail W))/d for separate relative truncation budget. Absolute detector noise, loss and onsite disorder are separate. No claim that this bound predicts detector noise or optimal windows. Physical linewidth g d and physical duration tau_max/g. The local coefficient can be independently inferred via calibrated static pseudoinverse response after subtracting zero-mode projection; all input is native bond inventory/order, not zeta data.
+
+Additional exact paired-ensemble prediction: define R_j=W sum_(l>=j) v_l². For iid symmetric paired signs, SLLN implies uniformly over j<=N that R_j=1-j/N+o(1) a.s. (uniform partial-sum error divided by N tends to zero; bounded even/odd endpoint correction). For both bonds in a pair q_i, exp(-a(S_(j-1)+S_j))=exp(-a q_i). Weighted Riemann sum, via partial summation and SLLN, gives B/N -> cosh(a)/3 a.s. Therefore N d_s -> sqrt(3 eps)/cosh(a)^(3/2). This is a spatial receiver linewidth scaling at fixed contrast and fixed relative leakage bound, not the emergence of a temporal logarithmic spectrum. Uniform control a*s=0 has exactly W=1/(N+1), B=N(2N+1)/(6(N+1)); d_s scales N^-1 while global-gap sufficient bound scales N^-3/2 (G=2 sin(pi/(2N+2))). Distinguish global spectral gap from local readout cost; finite duration may add logarithmic cost.
+
+Executed local NumPy/SciPy independent tridiagonal resolvent, direct DOP853 time-domain and integer enumeration. 13,870 balanced paths enumerated (6+70+924+12870), exact reflection all thresholds. 50 physical eigensystems (five sizes N=8..128, paired/random bridge, ordered signs, uniform and two power profiles, multiple contrasts), 12 direct time evolutions (six configurations at N=8, two tolerances), 50,000 paired binomial samples, 1,000 additional explicit paired configurations for local asymptote. All final assertions succeeded. Max residual Cx-e0+Wv 6.45e-14; max relative spectral B discrepancy 1.21e-14; max resolvent vs spectral receiver absolute discrepancy 9.99e-16; max norm drift 1.775e-9 (tightest resolutions ~1e-11); finite-record receiver discrepancy <=3.020e-8 (bound exp(-15)=3.059e-7). d_s/d_g range 1.1823..13.8301. N=128 paired a=.4 W=.0066402898, G=.0212430195, d_s=.00125723713, exact d_c=.00125866293, d_g=.000173682673. Same size random bridge W=.000251785198, d_s=.000166751601, d_c=.000166752032. Ordered W=2.20723101e-23, d_s=4.25822797e-13, so measurement cost remains extreme despite G=.40539058. Power +.5 control at N128 d_s/d_g=13.8301. Paired at N16384 median N W=.8555941035 vs limit .8556387861; median B/N=.3606350 vs .36035746; median N d_s=.15405418 vs .15409143 at eps=.01. Initial root solver used absolute tolerance 1e-16, failed inequality for tiny linewidth; solved in normalized variable d/d_s rather than relaxing assertion. No certified roundoff enclosure, no full time integration at giant N or tiny linewidth; finite-time checks at d=.25 only. Energy conservation follows analytically from fixed Hermitian generator; numerical checks measured norm, not separately integrated physical energy. All chosen material parameters, random sequence distributions, leakage budgets and initial preparations investigator-selected. No autonomous bond formation, calibrated laboratory data, CI replay, or manager audit of extension. Not a substantial new fundamental physical discovery or broad decisive falsification.
+
+Physical discriminator: construct matched bond inventory resonator chains; measure static zero-mode profile, calibrate all couplings, remove carrier, compare exponential coherent receiver versus independently computed B and global gap, using matched relative leakage and explicit finite record/detector budgets. Compare paired, random bridge, ordered, uniform and power-law controls. A high-gap sample can still require extreme observation times due to tiny boundary visibility. No reason to claim RH or prime emergence. Manager handoff: accept scoped M56 reflection/paired limit and independent time-domain solver; audit new local B formula and paired B/N limit; further fixed-disorder sweeps not recommended. Investigate autonomous rearrangement only if distinct from existing lanes. P1/G1 remain OPEN.
+
+Exact executed script (save c63.py, OPENBLAS_NUM_THREADS=1 python c63.py):
+~~~python
+import math,itertools
+import numpy as np
+from scipy.linalg import solve_banded,eigh_tridiagonal
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+rng=np.random.default_rng(631204)
+# exact reflection: independently enumerate all balanced sequences
+for n in (4,8,12,16):
+ m=n//2; hist=np.zeros(m+1,dtype=int)
+ for plus in itertools.combinations(range(n),m):
+  s=-np.ones(n,dtype=int);s[list(plus)]=1;hist[max(0,np.cumsum(s).max())]+=1
+ assert hist.sum()==math.comb(n,m)
+ for h in range(1,m+1):assert hist[h:].sum()==math.comb(n,m+h)
+ print('reflection',n,hist.tolist())
+
+def model(s,a):
+ S=np.r_[0,np.cumsum(s)];v=(-1.)**np.arange(len(S))*np.exp(a*S);W=1/(v@v)
+ t=np.column_stack([np.exp(a*s/2),np.exp(-a*s/2)]).ravel()
+ tail=W*np.cumsum((v*v)[::-1])[::-1][1:];x=tail/(v[:-1]*t[::2]);B=x@x
+ # C x = e0 - W v
+ y=np.zeros_like(v);y[:-1]+=t[::2]*x;y[1:]+=t[1::2]*x;e=np.zeros_like(v);e[0]=1
+ err=np.max(abs(y-e+W*v));assert err<1e-10
+ return t,W,B,err
+
+def filt(t,d):
+ # delta*(delta+iH)^-1, independently solve tridiagonal
+ ab=np.zeros((3,len(t)+1),complex);ab[1]=d;ab[0,1:]=1j*t;ab[2,:-1]=1j*t
+ e=np.zeros(len(t)+1);e[0]=d
+ return solve_banded((1,1),ab,e)[0].real
+
+def samples(n):
+ yield 'paired',np.column_stack([q:=rng.choice([-1.,1.],n//2),-q]).ravel()
+ yield 'bridge',rng.permutation(np.r_[np.ones(n//2),-np.ones(n//2)])
+ yield 'ordered',np.r_[np.ones(n//2),-np.ones(n//2)]
+ yield 'uniform',np.zeros(n)
+ for b in (-.5,.5):
+  j=np.arange(n+1);yield 'power'+str(b),np.diff(b*np.log1p(np.minimum(j,n-j)))/.4
+
+rows=[];maxerr=np.zeros(4);flow=0
+for n in (8,16,32,64,128):
+ for label,s in samples(n):
+  for a in (.2,.4,.7) if label in ('paired','bridge') else (.4,):
+   t,W,B,err=model(s,a);ev,U=eigh_tridiagonal(np.zeros(len(t)+1),t);i=np.argmin(abs(ev));g=min(abs(np.delete(ev,i)));w=U[0]**2
+   Bspec=np.sum(np.delete(w,i)/np.delete(ev,i)**2);assert abs(Bspec/B-1)<1e-5
+   assert abs(w[i]-W)<1e-10
+   # relative leakage target 1%; local low-frequency sufficient cutoff
+   ds=np.sqrt(.01*W/B);dg=g*np.sqrt(.01*W/(1-W));D=filt(t,ds);rel=(D-W)/W
+   assert -1e-9<=rel<=.01000001
+   assert rel>=.01/(1+(ds/g)**2)-1e-8
+   # exact critical linewidth by direct linear solve; all positive weights -> monotonic
+   dc=ds*brentq(lambda z:filt(t,z*ds)/W-1.01,.5,max(10.,1./ds),xtol=1e-12,rtol=1e-12)
+   assert dc>=ds*(1-1e-7)
+   for d in (ds, .1, 1.):
+    exact=np.sum(w*d*d/(d*d+ev*ev));# tiny eigenvalue roundoff for ordered long cases
+    # zero eigenvalue exactly zero; remove computed near-zero shift
+    exact+=w[i]*(1-d*d/(d*d+ev[i]**2))
+    er=abs(filt(t,d)-exact);assert er<1e-8;maxerr[2]=max(maxerr[2],er)
+   maxerr[:2]=np.maximum(maxerr[:2],[err,abs(Bspec/B-1)])
+   rows.append((n,label,a,W,g,ds,dg,dc,rel))
+   if n==8 and a==.4:
+    # independent physical-time propagation, Laplace receiver state; window error <= exp(-d*T)
+    d=.25;T=60.;z=np.zeros(len(t)+2,complex);z[0]=1
+    def rhs(time,z):
+     u=z[:-1];du=np.zeros_like(u);du[:-1]-=1j*t*u[1:];du[1:]-=1j*t*u[:-1];return np.r_[du,d*np.exp(-d*time)*u[0]]
+    for tol in (1e-9,1e-11):
+     sol=solve_ivp(rhs,(0,T),z,method='DOP853',rtol=tol,atol=tol/100,t_eval=np.linspace(0,T,121));assert sol.success
+     drift=max(abs(np.sum(abs(sol.y[:-1])**2,axis=0)-1));er=abs(sol.y[-1,-1].real-filt(t,d));assert drift<1e-7 and er<np.exp(-d*T)+1e-8
+     maxerr[3]=max(maxerr[3],drift);flow+=1
+     print('time',label,tol,'drift',drift,'window error',er)
+# exact paired law Monte Carlo via binomial count, no eigensolver claims
+for n in (64,256,1024,4096,16384):
+ m=n//2;a=.4;k=rng.binomial(m,.5,size=10000);nw=n/(m+1+k*np.exp(2*a)+(m-k)*np.exp(-2*a));lim=2/(1+np.cosh(2*a));print('paired',n,'median',np.median(nw),'limit',lim)
+ if n==16384:assert abs(np.median(nw)-lim)<.003
+for row in rows:
+ if row[0] in (32,128) and row[2]==.4:print('row',row,'local/global',row[5]/row[6],'exact/local',row[7]/row[5])
+print('cases',len(rows),'time evolutions',flow,'max errors',maxerr,'local/global range',min(r[5]/r[6] for r in rows),max(r[5]/r[6] for r in rows))
+for n in (8,32,128):
+ t,W,B,_=model(np.zeros(n),.4);assert abs(B-n*(2*n+1)/(6*(n+1)))<1e-10
+for n in (64,256,1024,4096,16384):
+ a=.4;v=[]
+ for _ in range(200):
+  q=rng.choice([-1.,1.],n//2);s=np.column_stack([q,-q]).ravel();t,W,B,_=model(s,a);v.append([B/n,n*np.sqrt(.01*W/B)])
+ med=np.median(v,axis=0);pred=np.array([np.cosh(a)/3,np.sqrt(.03)/np.cosh(a)**1.5]);print('paired local',n,med,pred)
+ if n==16384:assert np.max(abs(med/pred-1))<.005
+~~~
