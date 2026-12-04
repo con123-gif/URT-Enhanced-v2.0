@@ -1,0 +1,49 @@
+ok   adjacency equals newtons_cathedral.graph.adjacency()
+ok   A1 charpoly(L) = x (x-3)^2 (x-5)^6 (x-7)^2 (x-9) (x-13)  [python-flint]
+ok   A2 unions of eigenspaces realise every dimension 1..13 (so every k/13)
+ok   A2 exactly the seven dim-4 unions [{3, 7}, {0, 9, 3}, {0, 3, 13}, {0, 9, 7}, {0, 13, 7}, {9, 3, 13}, {9, 13, 7}]
+ok   A2 no complete-eigenspace union has spectrum (0,3,3,5) (E5 has dim 6)
+ok   A4 centre unique of degree 12; ring 4-regular (+centre)
+ok   A4 twin classes are exactly the six pairs {i, i+6}
+ok   A4 classes joined completely or not at all; quotient 2-regular
+ok   A4 quotient connected, hence C6; so |Aut G13| <= |D6| * 2^6 = 768
+ok   A4 768 distinct candidate permutations
+ok   A4 all 768 are automorphisms: |Aut G13| = 768 = 2^8 * 3
+ok   A4 5 does not divide 768 -> every homomorphism A5 -> Aut G13 is trivial
+ok   A5 each e_i - e_{i+6} is an L-eigenvector with eigenvalue 5 (6 of them, = mult 5)
+ok   A5 <chi_E5, chi_E5> = 1 over the 768 automorphisms: E5 absolutely irreducible
+ok   A5 Aut-fixed subspace of E5 is 0: no invariant line l, no symmetry selects the K4 block
+ok   C S10/F1: 77 values in (0,1), 19 in W (claimed 77, 19)
+ok   C S10/F1: covering radius 1/72 (claimed 1/72)
+ok   C S10/F1: radius sharp
+ok   C S10/F1: P_hit = [0.9421, 0.6877, 0.3449, 0.18] (claimed [0.942, 0.688, 0.345, 0.18])
+ok   C S10/F2: 384 values in (0,1), 91 in W (claimed 384, 91)
+ok   C S10/F2: covering radius 43/5832 (claimed 43/5832)
+ok   C S10/F2: radius sharp
+ok   C S10/F2: P_hit = [1.0, 0.9763, 0.8994, 0.6295] (claimed [1.0, 0.976, 0.899, 0.629])
+ok   C S7/F1: 49 values in (0,1), 13 in W (claimed 49, 13)
+ok   C S7/F1: covering radius 1/48 (claimed 1/48)
+ok   C S7/F1: radius sharp
+ok   C S7/F1: P_hit = [0.7977, 0.5477, 0.24, 0.12] (claimed [0.798, 0.548, 0.24, 0.12])
+ok   C S7/F2: 245 values in (0,1), 60 in W (claimed 245, 60)
+ok   C S7/F2: covering radius 47/3888 (claimed 47/3888)
+ok   C S7/F2: radius sharp
+ok   C S7/F2: P_hit = [0.9791, 0.8788, 0.7449, 0.4767] (claimed [0.979, 0.879, 0.745, 0.477])
+ok   C the rules reproduce 4/13, 6/19 and 332/1053
+ok   B exact differences 8/1053 and 10/20007
+ok   C ladder (4/13)(1+k/81) has step 4/1053
+ok   D z = (value - mu)/sigma for Planck: [-1.044, 0.041, 0.113]
+ok   D P_hit(sigma_Planck) F1/F2 = [0.8277, 0.9963] (claimed [0.828, 0.996])
+ok   D members within 1 sigma of Planck: F1 2, F2 9 (claimed (2, 9))
+ok   D z = (value - mu)/sigma for DESI_BAO: [1.185, 2.069, 2.127]
+ok   D P_hit(sigma_DESI_BAO) F1/F2 = [0.9091, 1.0] (claimed [0.909, 1.0])
+ok   D members within 1 sigma of DESI_BAO: F1 3, F2 17 (claimed (3, 17))
+ok   D z = (value - mu)/sigma for DESI_CMB: [1.387, 3.497, 3.636]
+ok   D P_hit(sigma_DESI_CMB) F1/F2 = [0.5573, 0.9623] (claimed [0.557, 0.962])
+ok   D members within 1 sigma of DESI_CMB: F1 2, F2 8 (claimed (2, 8))
+
+where: sandbox; checks failed: 0
+
+[stderr]
+/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/claude_team/results/2026-12-04_lead_review_redteam_omega_m/../../../newtons_cathedral/geometry.py:19: SyntaxWarning: invalid escape sequence '\S'
+  where  |∂S|  is the number of edges crossing the cut  (S, V\S).
