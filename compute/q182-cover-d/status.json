@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "detail": "",
+  "returncode": 0,
+  "wall_s": 2771.14,
+  "tail": "[0] Q173 (chi2 rate 39/40 on [-1, 0]), Q172 (runs Q168..Q165, Q169) and Q181 (KL law on 0 < max|w/pi_beta - 1| <= 1/2, every beta in [-1, 0]) executed unmodified; all assertions passed (349 s)\n    slab [-5/16, -79/256] CERTIFIED: {'boxes': 806563, 'neg': 389129, 'def': 0, 'chi2': 0, 'outside': 6768, 'cube': 7385}, 168 s\n    slab [-79/256, -39/128] CERTIFIED: {'boxes': 795515, 'neg': 383723, 'def': 0, 'chi2': 0, 'outside': 6708, 'cube': 7327}, 166 s\n    slab [-39/128, -77/256] CERTIFIED: {'boxes': 780105, 'neg': 376721, 'def': 0, 'chi2': 0, 'outside': 6613, 'cube': 6719}, 163 s\n    slab [-77/256, -19/64] CERTIFIED: {'boxes': 770049, 'neg': 372165, 'def': 0, 'chi2': 0, 'outside': 6523, 'cube': 6337}, 161 s\n    slab [-19/64, -75/256] CERTIFIED: {'boxes': 759165, 'neg': 366841, 'def': 0, 'chi2': 0, 'outside': 6449, 'cube': 6293}, 158 s\n    slab [-75/256, -37/128] CERTIFIED: {'boxes': 748903, 'neg': 361849, 'def': 0, 'chi2': 0, 'outside': 6357, 'cube': 6246}, 157 s\n    slab [-37/128, -73/256] CERTIFIED: {'boxes': 746881, 'neg': 360771, 'def': 0, 'chi2': 0, 'outside': 6275, 'cube': 6395}, 156 s\n    slab [-73/256, -9/32] CERTIFIED: {'boxes': 727887, 'neg': 351666, 'def': 0, 'chi2': 0, 'outside': 6194, 'cube': 6084}, 152 s\n    slab [-9/32, -71/256] CERTIFIED: {'boxes': 717823, 'neg': 346740, 'def': 0, 'chi2': 0, 'outside': 6109, 'cube': 6063}, 150 s\n    slab [-71/256, -35/128] CERTIFIED: {'boxes': 708931, 'neg': 342670, 'def': 0, 'chi2': 0, 'outside': 6020, 'cube': 5776}, 148 s\n    slab [-35/128, -69/256] CERTIFIED: {'boxes': 698981, 'neg': 337822, 'def': 0, 'chi2': 0, 'outside': 5940, 'cube': 5729}, 146 s\n    slab [-69/256, -17/64] CERTIFIED: {'boxes': 686143, 'neg': 331852, 'def': 0, 'chi2': 0, 'outside': 5857, 'cube': 5363}, 143 s\n    slab [-17/64, -67/256] CERTIFIED: {'boxes': 680439, 'neg': 329537, 'def': 0, 'chi2': 0, 'outside': 5757, 'cube': 4926}, 141 s\n    slab [-67/256, -33/128] CERTIFIED: {'boxes': 670611, 'neg': 324744, 'def': 0, 'chi2': 0, 'outside': 5669, 'cube': 4893}, 140 s\n    slab [-33/128, -65/256] CERTIFIED: {'boxes': 661503, 'neg': 320320, 'def': 0, 'chi2': 0, 'outside': 5586, 'cube': 4846}, 139 s\n    slab [-65/256, -1/4] CERTIFIED: {'boxes': 652749, 'neg': 316325, 'def': 0, 'chi2': 0, 'outside': 5515, 'cube': 4535}, 136 s\n[3] KL COVER of [-5/16, -1/4]: 16 slabs certified, 0 uncovered: \n[3] THEOREM: for every real beta in [-5/16, -1/4] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta\nALL CHECKS PASSED: Q182 cover (2771 s)\n",
+  "id": "q182-cover-d",
+  "question": "Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173 whole-simplex beta-slab test (chi2 rate 39/40), does the adaptive slab cover of [-5/16, -1/4] (start width 1/256, halving on failure down to 1/8192, 2.5M boxes per slab) certify Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-5/16, -1/4] and every invariant start? Exit 0 = THEOREM on [-5/16, -1/4]; the four jobs q182-cover-a..d together with q173-kl-neg-0 give the law for every beta in [-1/2, 8]. Timeout = the printed certified slabs stand.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py --kl -5/16 -1/4 1/256",
+  "utc": "2026-12-04T17:42:37Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "7dd16ec515cb2c9308aa2d93b122f7acaebfe8c5",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47381355127",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}

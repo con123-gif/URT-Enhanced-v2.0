@@ -223,6 +223,6 @@ Large outputs stay in the run's artifact (90 days).
 | `q182-cover-a` | pass | 3310.61 | 2026-12-04T15:15:31Z | Claude | Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173  |
 | `q182-cover-b` | pass | 2882.34 | 2026-12-04T16:04:46Z | Claude | Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173  |
 | `q182-cover-c` | pass | 2947.43 | 2026-12-04T16:55:06Z | Claude | Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173  |
-| `q182-cover-d` | queued | | | | |
+| `q182-cover-d` | pass | 2771.14 | 2026-12-04T17:42:37Z | Claude | Q182: declared P/8 level-resolved readout, orbit-invariant starts. With the Q181 radius-1/2 cube added to the Q172/Q173  |
 | `q183-hybrid-a` | queued | | | | |
 | `q183-hybrid-b` | queued | | | | |

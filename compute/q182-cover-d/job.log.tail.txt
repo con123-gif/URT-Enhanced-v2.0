@@ -1,0 +1,20 @@
+[0] Q173 (chi2 rate 39/40 on [-1, 0]), Q172 (runs Q168..Q165, Q169) and Q181 (KL law on 0 < max|w/pi_beta - 1| <= 1/2, every beta in [-1, 0]) executed unmodified; all assertions passed (349 s)
+    slab [-5/16, -79/256] CERTIFIED: {'boxes': 806563, 'neg': 389129, 'def': 0, 'chi2': 0, 'outside': 6768, 'cube': 7385}, 168 s
+    slab [-79/256, -39/128] CERTIFIED: {'boxes': 795515, 'neg': 383723, 'def': 0, 'chi2': 0, 'outside': 6708, 'cube': 7327}, 166 s
+    slab [-39/128, -77/256] CERTIFIED: {'boxes': 780105, 'neg': 376721, 'def': 0, 'chi2': 0, 'outside': 6613, 'cube': 6719}, 163 s
+    slab [-77/256, -19/64] CERTIFIED: {'boxes': 770049, 'neg': 372165, 'def': 0, 'chi2': 0, 'outside': 6523, 'cube': 6337}, 161 s
+    slab [-19/64, -75/256] CERTIFIED: {'boxes': 759165, 'neg': 366841, 'def': 0, 'chi2': 0, 'outside': 6449, 'cube': 6293}, 158 s
+    slab [-75/256, -37/128] CERTIFIED: {'boxes': 748903, 'neg': 361849, 'def': 0, 'chi2': 0, 'outside': 6357, 'cube': 6246}, 157 s
+    slab [-37/128, -73/256] CERTIFIED: {'boxes': 746881, 'neg': 360771, 'def': 0, 'chi2': 0, 'outside': 6275, 'cube': 6395}, 156 s
+    slab [-73/256, -9/32] CERTIFIED: {'boxes': 727887, 'neg': 351666, 'def': 0, 'chi2': 0, 'outside': 6194, 'cube': 6084}, 152 s
+    slab [-9/32, -71/256] CERTIFIED: {'boxes': 717823, 'neg': 346740, 'def': 0, 'chi2': 0, 'outside': 6109, 'cube': 6063}, 150 s
+    slab [-71/256, -35/128] CERTIFIED: {'boxes': 708931, 'neg': 342670, 'def': 0, 'chi2': 0, 'outside': 6020, 'cube': 5776}, 148 s
+    slab [-35/128, -69/256] CERTIFIED: {'boxes': 698981, 'neg': 337822, 'def': 0, 'chi2': 0, 'outside': 5940, 'cube': 5729}, 146 s
+    slab [-69/256, -17/64] CERTIFIED: {'boxes': 686143, 'neg': 331852, 'def': 0, 'chi2': 0, 'outside': 5857, 'cube': 5363}, 143 s
+    slab [-17/64, -67/256] CERTIFIED: {'boxes': 680439, 'neg': 329537, 'def': 0, 'chi2': 0, 'outside': 5757, 'cube': 4926}, 141 s
+    slab [-67/256, -33/128] CERTIFIED: {'boxes': 670611, 'neg': 324744, 'def': 0, 'chi2': 0, 'outside': 5669, 'cube': 4893}, 140 s
+    slab [-33/128, -65/256] CERTIFIED: {'boxes': 661503, 'neg': 320320, 'def': 0, 'chi2': 0, 'outside': 5586, 'cube': 4846}, 139 s
+    slab [-65/256, -1/4] CERTIFIED: {'boxes': 652749, 'neg': 316325, 'def': 0, 'chi2': 0, 'outside': 5515, 'cube': 4535}, 136 s
+[3] KL COVER of [-5/16, -1/4]: 16 slabs certified, 0 uncovered: 
+[3] THEOREM: for every real beta in [-5/16, -1/4] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta
+ALL CHECKS PASSED: Q182 cover (2771 s)
