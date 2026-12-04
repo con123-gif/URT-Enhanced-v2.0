@@ -484,3 +484,14 @@ PCT51: at identical instantaneous states the independent local footprint dissipa
 PCE49: for the specified two isolated adiabatic string actions and positive bead mass, the midpoint curvature of the effective potential changes sign at r_c=k_1''/[2m(2pi)^3], where r=J2/J1 and k_1''>0. The second derivative at equality vanishes, so equality stability is unresolved. This is conditional on independent action conservation, not a claim about actual moving-string resonant exchange.
 
 M52 Floquet marginality remains provisional; do not equate its modewise unit multipliers with boundedness or nonlinear stability. I51 covariance and new I52 spin-dimension receiver are pending audit. No independent arithmetic spectrum or sufficient RH bound. P1/G1 OPEN.
+
+
+### M53 audit integration (2026-12-04) — discrete marginality and rotor participation
+
+Sources: manager BOARD blob 941d34f358c61fc341e9a607f35a8ec9d4eb9a51 (M53 audit section); CERTIFICATION C59 blob 9ca35da8fbe2845df399bc64909cf7b23bd3b3ae; PCE-HESSIAN blob prefix 66f5f61a as identified in the board (underlying specialist file not independently recovered here). Integration checked the C59 record, not a numerical replay.
+
+C59 independently certifies the M52 continuum sign, modewise Jordan identity and positive-gap instability in the specified standing-wave setting. In the nodal-average edge Hamiltonian discretization, the temporal mixed coefficient includes q(cos h-1)cos(2x)cos(2tau). O(h²) coefficient perturbations can split a marginal Jordan multiplier by O(h); the sign is not universally fixed. The numerical low-mode apparent growth rate and conservative reciprocal trajectories reported by C59 therefore require mesh refinement, not just an energy residual. No inference of nonlinear stability follows. M53's stronger full energy-space spectral claim for general zero-winding equal-speed waves remains provisional pending independent proof audit, not incorporated as an accepted theorem.
+
+PCE-HESSIAN: manager accepts the scoped cycle screening and reduced frequency product identities, including the dependence of the reduced product on independently varied rotor inertia and the simple-eigenvalue logarithmic frequency derivative equal to minus one half of normalized rotor kinetic participation (with respect to logarithmic inertia). This excludes general invariance of the full frequency product under independent rotor inertia, not individual protected modes. No arithmetic selection or RH bound follows.
+
+I52 and I53 remain in OBLIGATIONS pending independent audit. No change to P1/G1 OPEN.

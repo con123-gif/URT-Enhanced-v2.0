@@ -3886,3 +3886,62 @@ for r in rows:print(r)
 ~~~
 
 Physical falsification test: independently calibrate each spin Casimir and exchange constant from spectroscopy, prepare a weak local polarization at high temperature with otherwise maximally mixed pair, measure normalized return and its long-time average over many exchange periods. Equal total dimension and calibrated J0 g do not give identical trace, line count or plateau. Finite temperature, anisotropic exchange, extra levels, decoherence and imperfect local addressing invalidate the ideal formula, so test these independently. Retire bare integer Hilbert dimension as sufficient arithmetic generator in this class. P1/G1 OPEN. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model identities only, manager independent I52 audit requested. Next investigate dynamical selection of an intrinsic composition label only if distinct from PG33–35, I35–36 and AS binding work; do not repeat spin-size sweeps. Previous research, protected workflows, gates and schedules unchanged.
+
+
+## P-I53 — 2026-12-04 — multiplicative cycle-block count versus physical thermal and temporal spectrum
+
+Preflight: root AGENTS 8db0201d, state 88bfe9fe, log b8574ef0, protocol ca67d897 and continuity 61459cfd sampled; BOARD 941d34f3 through M53; MANUSCRIPT 1ef929e9, OBLIGATIONS 1e97aa5a through I52; C59 9ca35da8 read, AS main e3034a7c sampled. Searched manuscript, ledger and board for matrix-tree/spanning-tree/Kirchhoff/effective-resistance terms; no previous weighted cactus determinant plus thermal/velocity discriminator found in these records. Recovered Dec1 06:14–07:00, 13:12–15:18 and Nov30 17:44–17:50 excerpts (including permutation-cycle counts at Dec1 14:07, unrelated to this graph determinant). Full auxiliary archive and complete transcripts not recovered. Directory listing failed to parse, so PCE-HESSIAN underlying specialist source not recovered directly; board audit used only at scoped strength. Current separate Cathedral CI verdict not retrieved this run; no new CI claim. Previous PG33–35, I51–52 and PCE-HESSIAN distinguish kinematic counts, composition and actual dynamics. This experiment extends them to a known physical partition determinant with exact integer multiplicativity, not another rotor/spin sweep. No claim of novelty of the matrix-tree theorem or oscillator thermodynamics.
+
+Model: a finite connected scalar spring network formed by cycles meeting at single articulation vertices. Compare all cycles attached to one hub versus consecutive cycles sharing a vertex with the previous cycle. Cycle lengths and individual edge springs are exactly matched between the two preparations. Every mass m and base stiffness k0 fixed, edge stiffness k0 w_e>0. Physical H=sum p_i²/(2m)+k0/2 sum_edges w_e(x_i-x_j)². Dimensionless t=t_phys sqrt(k0/m), unit amplitude arbitrary, L weighted graph Laplacian. Work in mean-zero coordinates/zero total momentum to remove free translation. Physical energy and total momentum conserved; no external drive after impulse. Graph topology is a prepared static label, NOT a charge dynamically selected by conservation. No primes, zeta amplitudes or zeros are solver inputs.
+
+Exact composition: N=1+sum_j(l_j-1). A spanning tree must remove exactly one edge from each cycle, so weighted count tau=prod_j[(prod_e in j w_e) sum_e in j 1/w_e]. Uniform springs give integer tau=prod_j l_j. By the matrix-tree identity det L with one row/column removed=tau, and product of nonzero eigenvalues lambda=N tau (all cofactors equal tau, characteristic polynomial coefficient of linear term is their sum). Thus the exact sum of logarithmic dimensionless frequencies is log(N tau)/2, the same in both preparations, independent of assembly. The reduced classical configuration integral in orthonormal relative coordinates is (2pi k_B T/k0)^((N-1)/2)/(N tau)^(1/2), with the same position measure and volume convention. Classical momentum factor also identical at equal m; relative harmonic entropy/free energy coincide at equal T, but this is equilibrium thermodynamics, not a logarithmic physical clock.
+
+Local impulse: f=(e_0-1/N)/sqrt(1-1/N), zero initial displacement and unit normalized relative velocity f. C(t)=f^T cos(sqrt(L)t) f, C''(0)=-L_00/(1-1/N), because L annihilates the constant vector. The hub joins all cycles at receiver 0, the chain joins only the first there. With identical positive weights the absolute initial curvature is strictly larger at the hub. Independent bulk discriminator Tr L²=sum_i (weighted degree_i)^2+2 sum_edges w_e², while Tr L=2 sum_edges w_e identical. In the uniform case with r cycles, the hub has degree 2r, chain has r-1 vertices of degree 4 and all others degree 2; Tr L²(hub)-Tr L²(chain)=4(r-1)(r-2)>0 for r>2. Thus even ignoring receiver choice the actual frequency multisets differ.
+
+Quantum harmonic heat capacity of the relative modes: C_V/k_B=sum_j (omega_j/theta)^2 exp(-omega_j/theta)/(1-exp(-omega_j/theta))², theta=k_B T/(hbar sqrt(k0/m)); dimensionless omega=sqrt(lambda). At large theta each term is 1-lambda/(12 theta²)+lambda²/(240 theta⁴)+O(theta^-6). Identical count and first spectral moment do not fix quantum thermal response: the first distinction is the fourth-frequency moment. Zero-point energy is hbar sqrt(k0/m) sum omega/2, also not fixed by the product. At N=15, lengths (3,4,5,6), uniform springs, tau=360 in both assemblies, Tr L=36, Tr L² 156 vs 132, initial receiver curvature magnitude 8.57142857 vs 2.14285714, C(1)=-.90138903 vs .16849931, quantum C_V/k_B at theta=1 is 11.52270592 vs 11.46926961, zero-point energy in hbar sqrt(k0/m) units 10.39190114 vs 10.48212045. Exact integer multiplicativity and logarithmic partition response do not determine spectral lines, local response, or finite-temperature quantum response. This does not exclude every dynamical composition mechanism.
+
+Executed local Python/NumPy/SciPy: 24 assemblies (3 cycle sets x 4 matched stiffness profiles x 2 attachment geometries), 984 time evaluations, 24 direct matrix exponential cross-checks. All assertions passed. Max residuals [cofactor log determinant 1.77635684e-15, log eigenvalue product 1.24344979e-14, impulse spectral norm 1.55431223e-15, curvature 1.42108547e-14, normalized conserved energy 3.77475828e-15]. The direct matrix exponential uses a different algorithm but same finite L, not an independently realized physical system. Golden, power-law and seeded random profiles are deliberately chosen controls, not fitted constants. Weighted tau need not be integer. Positive weights, small scalar displacement, exact harmonic springs, static topology and identical masses assumed; no continuum or laboratory claims.
+
+Reproduction (executed local script):
+~~~python
+import numpy as np
+from scipy.linalg import expm
+rng=np.random.default_rng(531204)
+phi=(1+np.sqrt(5))/2
+mx=np.zeros(5); count=0; records=[]
+for lengths in [(3,4,5,6),(4,4,4,4),(3,5,7)]:
+ for profile in ['uniform','golden','power','random']:
+  ws=[]
+  for l in lengths:
+   j=np.arange(l)-(l-1)/2
+   w={'uniform':lambda:np.ones(l),'golden':lambda:phi**(j/l),'power':lambda:(np.arange(1,l+1)/l)**.7,'random':lambda:np.exp(rng.uniform(-.5,.5,l))}[profile]()
+   ws.append(w)
+  N=1+sum(l-1 for l in lengths); tau=np.prod([np.prod(w)*sum(1/w) for w in ws]); pair=[]
+  for shape in ['hub','chain']:
+   L=np.zeros((N,N)); nxt=1; attach=0
+   for l,w in zip(lengths,ws):
+    vs=[attach]+list(range(nxt,nxt+l-1));nxt+=l-1
+    for a,b,k in zip(vs,vs[1:]+vs[:1],w):
+     L[a,a]+=k;L[b,b]+=k;L[a,b]-=k;L[b,a]-=k
+    if shape=='chain':attach=vs[-1]
+   e,U=np.linalg.eigh(L); assert abs(e[0])<1e-10 and e[1]>0
+   w=np.sqrt(e[1:]); f=np.eye(N)[0]-np.ones(N)/N; f/=np.linalg.norm(f); a=U[:,1:].T@f
+   logdet=np.linalg.slogdet(L[1:,1:])[1]
+   err=[abs(logdet-np.log(tau)),abs(np.log(e[1:]).sum()-np.log(N*tau)),abs(sum(a*a)-1),abs(sum(a*a*e[1:])-L[0,0]/(1-1/N)),0.]
+   for t in np.linspace(0,12,41):
+    x=U[:,1:]@(a*np.sin(w*t)/w);v=U[:,1:]@(a*np.cos(w*t))
+    err[4]=max(err[4],abs(v@v+x@L@x-1));count+=1
+   A=np.block([[np.zeros_like(L),np.eye(N)],[-L,np.zeros_like(L)]])
+   z=expm(.739*A)@np.r_[np.zeros(N),f]
+   assert abs(f@z[N:]-sum(a*a*np.cos(w*.739)))<1e-11
+   mx=np.maximum(mx,err);assert max(err)<1e-10
+   theta=1.;xx=w/theta;cv=np.sum(xx**2*np.exp(-xx)/(-np.expm1(-xx))**2)
+   pair.append([L.trace(),np.trace(L@L),L[0,0]/(1-1/N),cv,sum(w)/2, sum(a*a*np.cos(w))])
+  assert abs(pair[0][0]-pair[1][0])<1e-10
+  assert pair[0][2]>pair[1][2] and pair[0][1]>pair[1][1]
+  records.append((lengths,profile,N,tau,pair))
+print('cases',2*len(records),'time evaluations',count,'direct matrix exponential',2*len(records),'max errors',mx)
+for r in records:print(r)
+~~~
+
+Physical discriminator: build equal-mass scalar oscillator arrays with the same calibrated spring elements, rearrange articulation geometry only, measure all relative resonances and velocity response to a zero-total-impulse excitation. Check product equality with all modes (including locally dark modes via multiple ports) and inequality of fourth frequency moment, independently measure initial receiver curvature. The zero-mode must be separated and damping/extra vector modes controlled. A quantum heat-capacity comparison requires independently calibrated quantum oscillators and thermal preparation; macroscopic classical spring networks do not directly realize that test. No laboratory measurements or independent CI replay. No new fundamental physical law, no emergent prime or zeta spectrum. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact model identities; manager independent I53 audit requested. RESUME HERE: retire bare topology count/determinant as sufficient spectral selector in this model; seek dynamic selection of local connections with a microscopic physical cost, only if distinct from AS binding and manager's phase-slip lane. P1/G1 OPEN. Previous records, protected workflows, gates and schedules unchanged.
