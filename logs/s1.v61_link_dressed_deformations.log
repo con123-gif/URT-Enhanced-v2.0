@@ -1,0 +1,181 @@
+== Part A: exact term model of the archived v61 Hermitian kernel h(theta) ==
+ok  : 48 sites = 6 time slices x 2^3, 11 directions (3 spatial + 8 temporal), 528 links
+ok  : the 8 temporal directions are t -> t+1 with every spatial offset s in (Z/2)^3: each site hops to ALL 8 sites of the next slice
+ok  : Clifford relations {g_mu, g_nu} = 2 delta for the archived gamma matrices
+ok  : gamma_5 = -g0 g1 g2 g3, Hermitian
+ok  : on-site coefficient m = 3R + 1 - M = 1275583512663433/1000000000000000 != 0 and R = 355508034923519/1000000000000000 != 0 (exact)
+ok  : 1056 = 2 x 528 link terms, none site-diagonal; link l = (x, d) has e^{+i theta_l} at block (x, x+d) and e^{-i theta_l} at (x+d, x)
+ok  : link bookkeeping: forward term of l at (x_l, y_l), backward term at (y_l, x_l), for all 528 links
+ok  : Hermiticity term by term: backward term of every link = adjoint of its forward term (antiperiodic signs included)
+ok  : exact term model == archived v61 kernel (1 x g5)(D_W - M) at flat links (max diff 0.0e+00)
+ok  : exact term model == archived v61 kernel (1 x g5)(D_W - M) at deterministic non-flat links (max diff 0.0e+00)
+== Part B: generators, each verified exactly on all 1056 link terms ==
+ok  :   U U^dagger = 2 * 1 (scaled unitary)
+ok  :   U U^dagger = 2 * 1 (scaled unitary)
+ok  :   U U^dagger = 1 * 1 (scaled unitary)
+ok  :   U U^dagger = 1 * 1 (scaled unitary)
+ok  : all 11 site maps are bijections of the 48 sites
+-- verify T_e1
+ok  : T_e1: eps = +1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify T_e2
+ok  : T_e2: eps = +1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify T_e3
+ok  : T_e3: eps = +1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify T_t
+ok  : T_t: eps = +1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 3.7e-17
+-- verify Rot12
+ok  : Rot12: eps = +1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 1.1e-16
+-- verify Rot23
+ok  : Rot23: eps = +1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify Par
+ok  : Par: eps = -1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (-1) h(theta')| = 0.0e+00
+-- verify TRev
+ok  : TRev: eps = -1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (-1) h(theta')| = 1.6e-17
+-- verify S0_e1
+ok  : S0_e1: eps = +1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify S0_e2
+ok  : S0_e2: eps = +1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+-- verify S0_e3
+ok  : S0_e3: eps = +1; every one of the 1056 link terms maps EXACTLY to eps * (unit phase) * a link term, bijectively
+ok  :   float check on the archived operator at non-flat links: |rho h(theta) rho^-1 - (+1) h(theta')| = 0.0e+00
+ok  : slice translations: eps = +1 and no phases (q = 0 on every term): genuine local covariant symmetries of the archived family, NOT in G0
+ok  : eps = s_0 * det R on all 11 generators
+ok  : G0 has 5 link orbits: spatial (144) and temporal by Hamming weight w of the offset: w=0 (48), w=1 (144), w=2 (144), w=3 (48)
+ok  : G1 has 2 link orbits: the 144 spatial links and ALL 384 temporal links (the slice translations merge the Hamming classes)
+== Part C: the link-dressed deformation space (528 x 32 = 16896 real dims) and its twisted-fixed spaces ==
+ok  : 16 Hermitian Clifford elements B_a, B_a^2 = 1, tr(B_a B_b) = 4 delta: {B_a, i B_a} is a real basis of M4(C) (32 dims)
+ok  : g5 B_a g5 = +-B_a for every a
+ok  : every generator acts on the Clifford basis by a signed permutation (exact)
+ok  : for every generator and every tie, Phi_g is a signed permutation of the 16896 real basis vectors
+-- G0, chi = 1 (R-even sources, any tie; R-odd untied): dim = 10
+     spatial       (2): +1 | +g1
+     temporal w=0  (2): +1 | +g0
+     temporal w=1  (2): +1 | +g0
+     temporal w=2  (2): +1 | +g0
+     temporal w=3  (2): +1 | +g0
+-- G0, chi = det R (R-odd, tied to spatial inversion): dim = 10
+     spatial       (2): +i i g5 g0 | +i i g2 g3
+     temporal w=0  (2): +i g5 | +i i g5 g0
+     temporal w=1  (2): +i g5 | +i i g5 g0
+     temporal w=2  (2): +i g5 | +i i g5 g0
+     temporal w=3  (2): +i g5 | +i i g5 g0
+-- G0, chi = s_0 (R-odd, tied to time reversal): dim = 10
+     spatial       (2): +i g0 | +i i g0 g1
+     temporal w=0  (2): +i 1 | +i g0
+     temporal w=1  (2): +i 1 | +i g0
+     temporal w=2  (2): +i 1 | +i g0
+     temporal w=3  (2): +i 1 | +i g0
+-- G0, chi = eps (R-odd, tied to every antisymmetry): dim = 10
+     spatial       (2): +g5 | +i g5 g1
+     temporal w=0  (2): +g5 | +i g5 g0
+     temporal w=1  (2): +g5 | +i g5 g0
+     temporal w=2  (2): +g5 | +i g5 g0
+     temporal w=3  (2): +g5 | +i g5 g0
+-- G1, chi = 1 (R-even sources, any tie; R-odd untied): dim = 4
+     spatial       (2): +1 | +g1
+     temporal w=0  (2): +1 | +g0
+-- G1, chi = det R (R-odd, tied to spatial inversion): dim = 4
+     spatial       (2): +i i g5 g0 | +i i g2 g3
+     temporal w=0  (2): +i g5 | +i i g5 g0
+-- G1, chi = s_0 (R-odd, tied to time reversal): dim = 4
+     spatial       (2): +i g0 | +i i g0 g1
+     temporal w=0  (2): +i 1 | +i g0
+-- G1, chi = eps (R-odd, tied to every antisymmetry): dim = 4
+     spatial       (2): +g5 | +i g5 g1
+     temporal w=0  (2): +g5 | +i g5 g0
+   dims under G0: {'1': 10, 'detR': 10, 's0': 10, 'eps': 10}  under G1: {'1': 4, 'detR': 4, 's0': 4, 'eps': 4}
+== Part D1: independent dimension count by Frobenius reciprocity (stabiliser of a base link, Burnside average) ==
+ok  : G0, 1   , spatial      orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, 1   , temporal w=0 orbit (48 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G0, 1   , temporal w=1 orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, 1   , temporal w=2 orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, 1   , temporal w=3 orbit (48 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G0, detR, spatial      orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, detR, temporal w=0 orbit (48 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G0, detR, temporal w=1 orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, detR, temporal w=2 orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, detR, temporal w=3 orbit (48 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G0, s0  , spatial      orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, s0  , temporal w=0 orbit (48 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G0, s0  , temporal w=1 orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, s0  , temporal w=2 orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, s0  , temporal w=3 orbit (48 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G0, eps , spatial      orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, eps , temporal w=0 orbit (48 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G0, eps , temporal w=1 orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, eps , temporal w=2 orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G0, eps , temporal w=3 orbit (48 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G1, 1   , spatial      orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G1, 1   , temporal w=0 orbit (384 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G1, detR, spatial      orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G1, detR, temporal w=0 orbit (384 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G1, s0  , spatial      orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G1, s0  , temporal w=0 orbit (384 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+ok  : G1, eps , spatial      orbit (144 links): stabiliser image of order 32, Burnside dim = 2 = signed-orbit dim
+ok  : G1, eps , temporal w=0 orbit (384 links): stabiliser image of order 96, Burnside dim = 2 = signed-orbit dim
+== Part D2: every basis vector rebuilt as a 192x192 operator; rho dh(theta) rho^-1 = eps chi dh(theta') (float) ==
+ok  : all 16 G1 basis vectors (all ties) satisfy rho dh(theta) rho^-1 = eps chi dh(theta') for all 11 generators at non-flat links (max residual 6.0e-16)
+ok  : negative control: a single-link deformation is NOT translation covariant (the check can fail)
+== Part D3: the four native hop pieces of v61 inside the chi = 1 space ==
+ok  : native piece spatial kinetic  (Gam_l = g_k / 2) is fixed by all 11 generators with chi = 1 (exact)
+ok  : native piece spatial Wilson   (Gam_l = -1 / 2) is fixed by all 11 generators with chi = 1 (exact)
+ok  : native piece temporal kinetic (Gam_l = s_l g0 / 16) is fixed by all 11 generators with chi = 1 (exact)
+ok  : native piece temporal Wilson  (Gam_l = -s_l / 16) is fixed by all 11 generators with chi = 1 (exact)
+ok  : kinetic_s + R * Wilson_s + kinetic_t + Wilson_t reproduces every archived forward hop term (g5 T = Gam, exact)
+ok  : G0: the 4 native pieces lie in the chi = 1 fixed space (exact decomposition)
+ok  : G1: the 4 native pieces lie in the chi = 1 fixed space (exact decomposition)
+== Classification (asserted) ==
+   G0 1   : total 10  per class {'spatial': 2, 'temporal w=0': 2, 'temporal w=1': 2, 'temporal w=2': 2, 'temporal w=3': 2}
+   G0 detR: total 10  per class {'spatial': 2, 'temporal w=0': 2, 'temporal w=1': 2, 'temporal w=2': 2, 'temporal w=3': 2}
+   G0 s0  : total 10  per class {'spatial': 2, 'temporal w=0': 2, 'temporal w=1': 2, 'temporal w=2': 2, 'temporal w=3': 2}
+   G0 eps : total 10  per class {'spatial': 2, 'temporal w=0': 2, 'temporal w=1': 2, 'temporal w=2': 2, 'temporal w=3': 2}
+   G1 1   : total  4  per class {'spatial': 2, 'temporal w=0': 2, 'temporal w=1': 0, 'temporal w=2': 0, 'temporal w=3': 0}
+   G1 detR: total  4  per class {'spatial': 2, 'temporal w=0': 2, 'temporal w=1': 0, 'temporal w=2': 0, 'temporal w=3': 0}
+   G1 s0  : total  4  per class {'spatial': 2, 'temporal w=0': 2, 'temporal w=1': 0, 'temporal w=2': 0, 'temporal w=3': 0}
+   G1 eps : total  4  per class {'spatial': 2, 'temporal w=0': 2, 'temporal w=1': 0, 'temporal w=2': 0, 'temporal w=3': 0}
+ok  : G0: every tie gives dim 10 = 2 (spatial) + 2 x 4 (one pair per temporal Hamming class w = 0, 1, 2, 3)
+ok  : G1: every tie gives dim 4 = 2 (spatial) + 2 (temporal); the slice translations remove the 6 Hamming-class-dependent directions
+-- G1 basis, exact per-direction form Gam_l = s_l F(d_l) on every link of the orbit (s_l = archived antiperiodic sign):
+     1     spatial: d=e1: +1, d=e2: +1, d=e3: +1
+     1     spatial: d=e1: +g1, d=e2: +g2, d=e3: +g3
+     1     temporal (all 8 offsets): +1
+     1     temporal (all 8 offsets): +g0
+     detR  spatial: d=e1: +i i g5 g0, d=e2: +i i g5 g0, d=e3: +i i g5 g0
+     detR  spatial: d=e1: +i i g2 g3, d=e2: -i i g1 g3, d=e3: +i i g1 g2
+     detR  temporal (all 8 offsets): +i g5
+     detR  temporal (all 8 offsets): +i i g5 g0
+     s0    spatial: d=e1: +i g0, d=e2: +i g0, d=e3: +i g0
+     s0    spatial: d=e1: +i i g0 g1, d=e2: +i i g0 g2, d=e3: +i i g0 g3
+     s0    temporal (all 8 offsets): +i 1
+     s0    temporal (all 8 offsets): +i g0
+     eps   spatial: d=e1: +g5, d=e2: +g5, d=e3: +g5
+     eps   spatial: d=e1: +i g5 g1, d=e2: +i g5 g2, d=e3: +i g5 g3
+     eps   temporal (all 8 offsets): +g5
+     eps   temporal (all 8 offsets): +i g5 g0
+ok  : every G1 basis vector (all ties) is Gam_l = s_l F(d_l): site-uniform up to the archived antiperiodic sign, and the temporal form does not depend on the spatial offset
+ok  : G1 classification table (all four ties, every basis vector, exact) matches RESULT.md
+ok  : the 4 native pieces are non-zero with pairwise disjoint supports, hence linearly independent
+ok  : THEOREM (chi = 1, G1): the twisted-fixed link-dressed space is EXACTLY span{kinetic_s, Wilson_s, kinetic_t, Wilson_t} (4 = 4)
+ok  : the temporal Wilson piece restricted to Hamming class w=0 is G0-fixed (chi = 1) but NOT fixed by the slice translations
+ok  : the temporal Wilson piece restricted to Hamming class w=1 is G0-fixed (chi = 1) but NOT fixed by the slice translations
+ok  : the temporal Wilson piece restricted to Hamming class w=2 is G0-fixed (chi = 1) but NOT fixed by the slice translations
+ok  : the temporal Wilson piece restricted to Hamming class w=3 is G0-fixed (chi = 1) but NOT fixed by the slice translations
+ok  : so under G0 alone the chi = 1 space has 6 directions beyond the native pieces (class-dependent temporal kinetic and Wilson coefficients: 2 x 4 - 2), and exactly these are removed by the verified slice translations
+ok  : slice translations have spinor factor 1, eps = +1, (s_0, det R) = (+1, +1): they fix every site-uniform insertion 1 (x) Gamma, so the P1.2a on-site factor is unchanged under G1
+ok  : d/dphi [e^{i(theta_l + phi)} T_l] at phi = 0 is i e^{i theta_l} T_l: on temporal links Gam_l = i s_l (g0 - 1)/16 (exact)
+ok  : the uniform temporal link-phase direction (a constant temporal U(1) background: Polyakov-loop phase) lies in the time-reversal-tied space chi = s_0 and in no other tie's space
+ok  : the uniform spatial link-phase direction along e1 (a constant spatial vector potential) lies in no tie's space
+ok  : the uniform spatial link-phase direction along e2 (a constant spatial vector potential) lies in no tie's space
+ok  : the uniform spatial link-phase direction along e3 (a constant spatial vector potential) lies in no tie's space
+ok  : exact: g2g3 = g5g0g1, g1g3 = -g5g0g2, g1g2 = g5g0g3, so the P-tied spatial pair is {g5g0, g5g0g_k} with Gam(e_k) = -g5g0g_k
+ALL CHECKS PASSED (100 reported checks, 40473 further inner assertions)
