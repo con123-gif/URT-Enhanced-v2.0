@@ -13800,3 +13800,343 @@ console.log(JSON.stringify(certify(),null,2));
 ~~~
 
 Limitations: finite trial quadrature and exact variational criterion, not a full eigenvalue solver or time simulation; angular averaging not channel separation; very narrow inner shell due chosen L=24; compact dimension and source geometry prescribed; bounded perturbation control is deterministic cosine, no stochastic dynamics. The plane kernel uses a short small-r Taylor expansion, and refinement does not bound that approximation rigorously. No direct laboratory data, independent CI replay, finite-thickness crossover, or relativistic/backreacting collapse model. No primes, zeta or critical-line amplitudes were encoded. Exact scoped result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING. Manager handoff: accept M61 static audit; retain independent charge-response discriminator, but treat threshold as probe-dependent even at same source coefficient. Do not count negative states as instability. Recommend testing dynamic constitutive-field selection and causal propagation separately, not another compact Green function calculation. No substantial new fundamental discovery or decisive broad falsification; P1/G1 OPEN. No notification warranted.
+
+
+## C69 — independent M62 audit; conditional logarithmic ray clock with independently variable energy threshold — 2026-12-04
+
+Continuity and scope: root AGENTS, state/log, research protocol and continuity protocol reviewed (root queue not touched under superseding independent physics directive). Current BOARD tail M62, CERTIFICATION C68 (blob 047af892f6b786b1fa92ba85b015c5336b54ba7e), LOG_TIME latest tail and SCATTERING_PS33_LOG_DELAY_Weyl reviewed; unrelated Cathedral CI PASS 47298331741 at 08:53 UTC, not a certification of this experiment. M61/C68 static flux and probe-dependent Hardy threshold established internally, M62 manager-reported local nonlinear dynamics awaiting this independent review. PS33 already studies geometric log delay and spectral thresholds on a warped end; M48 already studies expansion and impedance, not this radial conserved-source/inertia relation. No novelty claim for Sturm-Liouville reduction or inverse-square physics. Full archive, auxiliary reports and historical conversations not exhaustively reviewed. No schedule, root native registry, workflow or other lane edit.
+
+Physical hypothesis: a conserved source with inverse-square potential might yield both a logarithmic propagation clock and a critical energy through its dynamical constitutive law. Compare independently variable inertias at identical static source, without arithmetic inputs.
+
+M62 audit AGREE, with explicitly scoped nonlinear stability. Write L=-F(X)+beta f(e)v^2/2, X=(e^2-v^2)/2, f=e^2/(1+e^2), F'=(1+2X)^b=a, F''=2ba/(1+2X). Euler-Lagrange P_t=(a e-beta f'v^2/2)_x, e_t=v_x, P=L_v=(a+beta f)v. Energy H=Pv-L satisfies H_t=(v (a e-beta f'v^2/2))_x exactly by chain rule; periodic or no-flux boundaries conserve integrated H. At v=0, stiffness K=a+e^2F''>0 and inertia a+beta f>0 for b>-1/2, beta>=0; independent static source derivative B=a/K. For beta=0, K/a=1/B and local speed positive bounded away from zero. For Lorentz model all backgrounds in domain have a+2XF''=a[(1+(2+4b)X)/(1+2X)]>0 and time kinetic a-F''v²>0. This certifies the claimed local hyperbolicity, not global regularity. No manager trajectory replay.
+
+New explicit dynamic counterexample beyond static backgrounds for M62's alternative preferred-frame inertia: choose uniform e=0, v=.8, b=-1/6, beta=3. This is a uniform affine-in-time solution and satisfies 1+2X=.36>0. Cross derivative L_ev=0 there; inertia L_vv=a-2bv²a/.36=1.88822731, stiffness -L_ee=a-beta*v²=-.73436890. Thus perturbation squared characteristic speed is -.38891975, giving exponential growth rate sqrt(.38891975)*|k| on this ideal homogeneous background and an ill-posed high-frequency continuum limit absent additional physics. M62 did not claim all-background stability of beta model; do not mislabel it as an error. This demonstrates why static positivity and energy conservation cannot be used as global stability certificates.
+
+Distinct radial power-law test. All quantities dimensionless: r in units r0, t in r0/c0; independently fixed field, energy-density units. In spherical annulus e>0 with alpha=1+2b>0, take exact pure-power strain energy U(e)=e^(alpha+1)/(alpha+1); the static law r²U'=q>0 gives e=(q/r²)^(1/alpha), K=U''=alpha e^(2b). Use independent kinetic inertia I=e^m, from local preferred-frame L=I(|grad phi|) phi_t²/2-U(|grad phi|) for nonzero background gradients. Positive quadratic energy on every finite annulus, fixed flux source and reflecting Dirichlet perturbation boundaries. This is a separate constitutive model (not M62 exact regularized L), intentionally models its strong-field static power law. No Lorentz invariance, no low-field regularization; no claim of nonlinear stability or autonomous selection. Linear radial perturbation u solves r²I u_tt=(r²K u_r)_r. With y=-log r on r in [exp(-L),1], 0<=y<=L, the same equation becomes W u_tt=(P u_y)_y, P=rK=alpha q^(2b/alpha) exp((4b/alpha-1)y), W=r³I=q^(m/alpha) exp((2m/alpha-3)y). Conserved positive perturbation energy is 1/2 integral(W u_t²+P u_y²)dy. Independent dimensionless local radial ray speed is sqrt(K/I). Travel time across annulus is integral sqrt(W/P)dy; exact tau=(q^((m-2b)/(2alpha))/sqrt(alpha)) (exp(sL)-1)/s, with s=(m-1-4b)/alpha, and tau=L q^((m-2b)/(2alpha))/sqrt(alpha) if s=0. Thus exactly logarithmic flight is possible iff m=1+4b in this pure-power family, not forced by source conservation. At b=-1/6 (inverse-square potential, e proportional to r^-3), requires I proportional to e^(1/3). The alternative saturating inertia in M62 has strong-field m=0, giving finite inward ray time, not log.
+
+At this matched inertia, P/W=c_*²=alpha/q and both weights proportional to exp(-2h y), h=(1-2b)/(2alpha). Substitute u=exp(h y)z to get z_tt=c_*²(z_yy-h² z) with Dirichlet ends. Exact frequencies squared omega_n²=c_*²[h²+(n pi/L)²], n=1,2,..., dimensionless; physical omega=(c0/r0)omega_n. Infinite log-length threshold omega_gap²=alpha h²/q. This gap is a positive wave cutoff, not an instability or an arithmetic zero line. At identical matched logarithmic clock form, q=1 and b=-.3,-1/6,0 yield gaps squared 1.6, 2/3, 1/4 respectively. The 1/4 in the linear static law case is just its selected inertia and normalization. Even fixing b, q changes the gap in independent units; the product omega_gap*tau/L=h depends on constitutive exponent. Therefore there is no universal frequency threshold or unique arithmetic spectrum from a log flight coordinate alone. The eigenvalues are elementary cavity modes, not zeta modes. Random smooth positive inertia perturbations alter spectrum at identical static geometry: for W multiplied by exp(g(y)), |g|<=rho, minmax bounds exp(-rho)<=omega_n,new²/omega_n,old²<=exp(rho), and the analogous travel-time factors exp(±rho/2).
+
+Finite energy limitation: static shell energy integral r² U(e)dr has near-core power r^(-2/alpha)dr and diverges as inner radius tends to zero for chosen b<=0. Infinite log interval and gap limit are therefore ideal limits of externally supported finite-energy annuli, not a finite-energy self-generated source. Background source/core and boundary dynamics would have to be solved independently.
+
+Executed independent finite-volume radial generalized eigenvalue experiment in JS, 105 eigensystem/quadrature evaluations each of first four positive modes, using flux differences and lumped mass, symmetric normalized tridiagonal Sturm bisection, 600/1200 cells. Three b, three source q, three logarithmic depths; five alternative inertia powers at fixed b,q; 12 reproducibly seeded smooth random inertias, matched base plus refined mesh. All final assertions passed twice in local JS execution. Max relative matched eigenvalue error 3.2763e-5; max matched refinement discrepancy 9.8290e-5; max relative analytic travel error 4.1667e-6; random-mode refinement discrepancy 2.2358e-5. At b=-1/6,q=1,L=12, m=-1/3,0,1/3,2/3,1 give ray times 1.22473,2.44342,14.69694,985.74418,199331.04. Matched gap approximation first omega²=.712364809 vs exact .712359280. Random first omega² at L=6 range .78563751–.91087385 vs matched .84943840; random controls obey bound. Very small nonmatched eigenvalues are illustrative positive numerical values only, not independently mesh-certified; no claim of precise extreme control eigenvalues.
+
+Exact executed JS code (Node or equivalent):
+~~~javascript
+function experiment(){
+ const assert=(v,msg)=>{if(!v)throw Error(msg)};
+ let cases=0,maxMode=0,maxRef=0,maxTime=0,maxBound=0,rows=[],controls=[],random=[];
+ let seed=691204;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ function run(b,q,m,L,N,coeff=[]){
+  const h=L/N, alpha=1+2*b, p=y=>alpha*q**(2*b/alpha)*Math.exp((4*b/alpha-1)*y),
+    w=y=>q**(m/alpha)*Math.exp((2*m/alpha-3)*y+coeff.reduce((s,c,j)=>s+c*Math.cos((j+1)*y),0));
+  let d=[],off=[],t=0;
+  for(let j=0;j<N;j++){let y=(j+.5)*h;t+=h*Math.sqrt(w(y)/p(y))}
+  for(let j=1;j<N;j++){let y=j*h;d.push((p(y-h/2)+p(y+h/2))/(h*h*w(y)));if(j<N-1)off.push(-p(y+h/2)/(h*h*Math.sqrt(w(y)*w(y+h))))}
+  function count(x){let v=d[0]-x,n=v<0?1:0;for(let i=1;i<d.length;i++){if(Math.abs(v)<1e-25)v=-1e-25;v=d[i]-x-off[i-1]**2/v;if(v<0)n++}return n}
+  let upper=Math.max(...d)*2,ev=[];
+  for(let j=1;j<=4;j++){let lo=0,hi=upper;assert(count(hi)>=j,"bracket");for(let k=0;k<72;k++){let mid=(lo+hi)/2;if(count(mid)>=j)hi=mid;else lo=mid}ev.push((lo+hi)/2)}
+  assert(ev.every((v,j)=>v>0&&(!j||v>ev[j-1])),"positive ordered eigenvalues");cases++;return {ev,t};
+ }
+ for(let b of [-.3,-1/6,0])for(let q of [.5,1,2])for(let L of [3,6,12]){
+  let m=1+4*b,a=1+2*b,c2=a/q,s=(1-2*b)/(2*a);
+  let coarse=run(b,q,m,L,600),fine=run(b,q,m,L,1200);
+  let exact=Array.from({length:4},(_,j)=>c2*(s*s+((j+1)*Math.PI/L)**2));
+  for(let j=0;j<4;j++){maxMode=Math.max(maxMode,Math.abs(fine.ev[j]/exact[j]-1));maxRef=Math.max(maxRef,Math.abs(coarse.ev[j]/fine.ev[j]-1))}
+  maxTime=Math.max(maxTime,Math.abs(fine.t/(L/Math.sqrt(c2))-1));
+  if(q===1&&L===12)rows.push({b,q,m,L,gap:c2*s*s,first:fine.ev[0],analytic:exact[0],time:fine.t});
+ }
+ for(let m of [-1/3,0,1/3,2/3,1]){let b=-1/6,q=1,a=1+2*b,s=(m-1-4*b)/a,c=Math.sqrt(a);let data=[];
+  for(let L of [3,6,12]){let v=run(b,q,m,L,1200),tex=Math.abs(s)<1e-13?L/c:Math.expm1(s*L)/(s*c);maxTime=Math.max(maxTime,Math.abs(v.t/tex-1));data.push({L,time:v.t,first:v.ev[0]})}
+  controls.push({m,data});
+ }
+ for(let i=0;i<12;i++){
+  let b=-1/6,q=1,L=6,m=1/3,coeff=Array.from({length:4},()=>.15*(2*rng()-1)),rho=coeff.reduce((s,x)=>s+Math.abs(x),0);
+  let base=run(b,q,m,L,1200),coarse=run(b,q,m,L,600,coeff),v=run(b,q,m,L,1200,coeff);
+  for(let j=0;j<4;j++){let r=v.ev[j]/base.ev[j];assert(r>=Math.exp(-rho)-1e-9&&r<=Math.exp(rho)+1e-9,"minmax bound");maxBound=Math.max(maxBound,Math.abs(coarse.ev[j]/v.ev[j]-1))}
+  assert(v.t/base.t>=Math.exp(-rho/2)&&v.t/base.t<=Math.exp(rho/2),"travel bound");
+  random.push({coeff,first:v.ev[0],time:v.t});
+ }
+ assert(maxMode<.0001&&maxRef<.0004&&maxTime<.0001&&maxBound<.0004,JSON.stringify({maxMode,maxRef,maxTime,maxBound}));
+ let b=-1/6,v=.8,beta=3,a=(1-v*v)**b,M=a-2*b*v*v*a/(1-v*v),K=a-beta*v*v;
+ assert(M>0&&K<0,"nonstatic instability");
+ return {cases,maxMode,maxRef,maxTime,maxBound,rows,controls,random,nonstatic:{b,v,beta,M,K,c2:K/M}};
+}
+console.log(JSON.stringify(experiment(),null,2));
+~~~
+
+Complete execution receipt:
+~~~json
+{
+  "cases": 105,
+  "maxMode": 0.00003276261577345174,
+  "maxRef": 0.0000982898579455771,
+  "maxTime": 0.00000416665451485887,
+  "maxBound": 0.000022357995888677706,
+  "rows": [
+    {
+      "b": -0.3,
+      "q": 1,
+      "m": -0.19999999999999996,
+      "L": 12,
+      "gap": 1.6,
+      "first": 1.627468886171755,
+      "analytic": 1.627415567780804,
+      "time": 18.973665961010244
+    },
+    {
+      "b": -0.16666666666666666,
+      "q": 1,
+      "m": 0.33333333333333337,
+      "L": 12,
+      "gap": 0.6666666666666665,
+      "first": 0.7123648091155701,
+      "analytic": 0.7123592796346728,
+      "time": 14.696938456699261
+    },
+    {
+      "b": 0,
+      "q": 1,
+      "m": 1,
+      "L": 12,
+      "gap": 0.25,
+      "first": 0.3185394011434255,
+      "analytic": 0.3185389194520094,
+      "time": 11.999999999999789
+    }
+  ],
+  "controls": [
+    {
+      "m": -0.3333333333333333,
+      "data": [
+        {
+          "L": 3,
+          "time": 1.1637681116817893,
+          "first": 9.933500358951289
+        },
+        {
+          "L": 6,
+          "time": 1.2217077597631203,
+          "first": 9.788292070983406
+        },
+        {
+          "L": 12,
+          "time": 1.2247322432416272,
+          "first": 9.787744444593162
+        }
+      ]
+    },
+    {
+      "m": 0,
+      "data": [
+        {
+          "L": 3,
+          "time": 1.9029345803050584,
+          "first": 4.613415079948028
+        },
+        {
+          "L": 6,
+          "time": 2.327536223363579,
+          "first": 4.396518074350749
+        },
+        {
+          "L": 12,
+          "time": 2.4434155195262406,
+          "first": 4.395743846012527
+        }
+      ]
+    },
+    {
+      "m": 0.3333333333333333,
+      "data": [
+        {
+          "L": 3,
+          "time": 3.6742346141748152,
+          "first": 1.3977484038477996
+        },
+        {
+          "L": 6,
+          "time": 7.3484692283496305,
+          "first": 0.8494384030454967
+        },
+        {
+          "L": 12,
+          "time": 14.696938456699261,
+          "first": 0.7123648091155701
+        }
+      ]
+    },
+    {
+      "m": 0.6666666666666666,
+      "data": [
+        {
+          "L": 3,
+          "time": 8.52836111012153,
+          "first": 0.2296884119969036
+        },
+        {
+          "L": 6,
+          "time": 46.74981475442591,
+          "first": 0.01089787874683168
+        },
+        {
+          "L": 12,
+          "time": 985.744175043894,
+          "first": 0.000027008383641211904
+        }
+      ]
+    },
+    {
+      "m": 1,
+      "data": [
+        {
+          "L": 3,
+          "time": 23.374907377212956,
+          "first": 0.024622685637041255
+        },
+        {
+          "L": 6,
+          "time": 492.87208752194687,
+          "first": 0.000060141345061661284
+        },
+        {
+          "L": 12,
+          "time": 199331.04079291955,
+          "first": 3.695005216335946e-10
+        }
+      ]
+    }
+  ],
+  "random": [
+    {
+      "coeff": [
+        -0.11584325598087161,
+        -0.12484116847626864,
+        0.1248624307801947,
+        0.00841479543596506
+      ],
+      "first": 0.7898986705804418,
+      "time": 7.38964286761245
+    },
+    {
+      "coeff": [
+        0.008193441596813499,
+        -0.040805672155693175,
+        0.10937543667387217,
+        -0.08045003106817603
+      ],
+      "first": 0.8439753243401356,
+      "time": 7.3578201575576525
+    },
+    {
+      "coeff": [
+        -0.017143363854847847,
+        -0.08690009876154363,
+        0.08392933344002813,
+        0.04456465467810631
+      ],
+      "first": 0.8364306924231641,
+      "time": 7.354794972101121
+    },
+    {
+      "coeff": [
+        -0.14735153324436395,
+        -0.14005318307317793,
+        -0.053734489646740255,
+        -0.030558848474174737
+      ],
+      "first": 0.787050856892165,
+      "time": 7.425124525458749
+    },
+    {
+      "coeff": [
+        0.003563916147686541,
+        0.09834611979313194,
+        0.14586905480828136,
+        -0.14072485361248255
+      ],
+      "first": 0.8342113009384775,
+      "time": 7.3525540464712735
+    },
+    {
+      "coeff": [
+        0.03386107434052974,
+        -0.12441293788142502,
+        0.12539331286679953,
+        -0.12507999865338207
+      ],
+      "first": 0.8423840591603948,
+      "time": 7.3836135237243266
+    },
+    {
+      "coeff": [
+        0.08606187107507139,
+        0.10677162506617606,
+        -0.08996633144561202,
+        -0.1370291154831648
+      ],
+      "first": 0.8799673039648042,
+      "time": 7.370914928044618
+    },
+    {
+      "coeff": [
+        -0.11762922301422804,
+        0.08838263391517102,
+        -0.02546195809263736,
+        -0.09497375534847378
+      ],
+      "first": 0.7856375069277419,
+      "time": 7.3855329031966415
+    },
+    {
+      "coeff": [
+        0.08069897352252155,
+        -0.07027703295461833,
+        -0.007458394230343401,
+        -0.012835870496928692
+      ],
+      "first": 0.8812912064568081,
+      "time": 7.354692547201093
+    },
+    {
+      "coeff": [
+        0.14348149162251503,
+        0.10066335867159068,
+        0.14791322133969514,
+        0.1255708479322493
+      ],
+      "first": 0.9108738483082561,
+      "time": 7.291455331161167
+    },
+    {
+      "coeff": [
+        -0.11352518086787312,
+        0.06913629532791674,
+        0.0628010924672708,
+        -0.04074052423238754
+      ],
+      "first": 0.7911490609731118,
+      "time": 7.363764724306008
+    },
+    {
+      "coeff": [
+        -0.05027752302121371,
+        -0.12318649389781057,
+        0.07206513870041817,
+        -0.10418429458513856
+      ],
+      "first": 0.8170588070024678,
+      "time": 7.395458580683664
+    }
+  ],
+  "nonstatic": {
+    "b": -0.16666666666666666,
+    "v": 0.8,
+    "beta": 3,
+    "M": 1.8882273097910214,
+    "K": -0.7343688985033128,
+    "c2": -0.3889197527730857
+  }
+}
+~~~
+
+Falsifiable physical experiment: prepare finite spherical analog elastic/constitutive shells with fixed source q and independently calibrated K(r), I(r); pulse arrival over multiple radial ratios tests c proportional to r, mode-resolved low-frequency spectroscopy tests omega_n² against calibrated h and c_*. Compare equal static field but varied inertia, control boundary reflections and independent units, and verify pulse front versus group delay. Neither source profiles nor inertia exponents are dynamically selected in this experiment, and finite annulus boundary conditions prescribe the cavity. No actual time-domain pulse integration, laboratory measurements, independent CI replay, rigorous floating-point enclosures, or broad novelty audit. Numerics are linear normal modes of a physical wave operator and quadrature of ray time, not full nonlinear trajectories. The nonstatic hyperbolicity counterexample is analytic and its coefficients numerically evaluated, not an instability trajectory. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic results; P1/G1 OPEN. Manager handoff: accept M62 scoped result; a modified inertia can realize true log flight and a cutoff at the same source, but only via an extra constitutive exponent, and the ideal limit has divergent static energy. Retire imposed exponent matching as sufficient generator; pursue finite-energy autonomous expanding interface with independent receiver as M62 proposes. No substantial new fundamental discovery or decisive broad falsification; no notification warranted. Prior records preserved.
