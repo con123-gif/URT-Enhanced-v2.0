@@ -13450,3 +13450,353 @@ if __name__=='__main__':
 Limitations and independent controls: radial potential, parameters, core, probe geometry and coherent initial preparations are investigator-selected, not emergent. Half-line numerical ODE uses accurate special-function starting values, truncated at kappa R=28; quadrature spacing varied but ODE tolerance and tail cutoff not independently varied, no rigorous error enclosure. Orthogonality tests eigenstate consistency, not a time integrator conservation measurement. No time-domain simulation claimed: stationary spectral computations and exact unitary two-state evolution prediction. No laboratory, independent CI replay or prior-art novelty audit for extension. Scalar R and log R are mathematical readout operators; finite experimental apparatus needs calibrated spatially extended modulation. All numerical states extremely shallow for nu=1; enormous apparatus and time resolution would be needed. Controls chosen to test robustness, not fitted to arithmetic. No changes to Cathedral or earlier records.
 
 Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped M60 certification and receiver asymptotics. Manager handoff: accept M60 exact form/count/ratio and center trial. Even independently generated temporal scale ladder may be invisible at fixed core; use independent receiver normalization before claiming no physical modes. Neither constant line ratio nor matrix elements select arithmetic; no new fundamental discovery or decisive broad falsification. Support manager's next distinct dynamical source-field test of scale exponent rather than further inverse-square sweeps. P1/G1 OPEN; no user notification warranted.
+
+
+## C68 — 2026-12-04 — M61 independent audit; compactification does not preserve the probe's collapse threshold
+
+Preflight: AGENTS 8db0201d, state cb6b54a1, log 8b070977, protocol ca67d897, continuity 61459cf; BOARD 4aa689d6 M61, CERTIFICATION 2bf4ea59 C67, CRITICAL_THRESHOLD 64f1e0be, LOG_TIME 0e476ebd checked. Root orchestrator PASS 08:10:06 UTC ad3426f (unrelated to C68). M60/C67 already treat prescribed 3D inverse-square spectrum and readout; M61 already evaluates two static sources and notes mobile 4D Hardy coefficient. This extension tests the same compact Green function with mobile and constrained probes, not another bare inverse-square spectral sweep. Other historical records not exhaustively searched; no literature novelty asserted. No change to schedules, gates, old projects or peer files.
+
+Hypothesis: a physical source can produce identical near-field scaling while the receiver's mobility changes the threshold. Independent M61 audit: for ordinary positive spherical charge, v=M/r+integral_r^infty dM/s, hence -rv'/v=M/(rv)<=1, including shell sources a.e. r v nondecreasing; accepted. For compact kernel sum over images, coth formula follows from standard partial fraction sum; derivative of coth y+y csch² y is -2y csch² y coth y, strictly negative. Near potential coefficient 2qR, far q; fixed-geometry B=1. For chosen dielectric d=e(1+e²)^(-1/6), logarithmic derivative is 1-e²/[3(1+e²)] in (2/3,1], derivative positive. Gauss flux d=q/r² gives A=2B exactly, B=(1+e²)/(1+2e²/3). Integrating e~q^(3/2) r^-3 gives coefficient q^(3/2)/2; low field linear. Legendre dual Hessian is 1/u''>0. This is static convexity, not dynamical causality. Agree with M61 scoped claims. Independent finite-difference checks below.
+
+Mobile compact probe extension. Work in units of compact radius R and kinetic energy hbar²/(2mR²), with dimensionless strength g multiplying the near-source kernel. For r=ordinary radial distance and z periodic coordinate, S(r,z)=sum_(k in Z) 1/[r²+(z+2pi k)²] = sinh r/[2r(cosh r-cos z)]. Thus H=-Delta-g S, either on R³ with z=0 imposed, or genuinely mobile on R³ x S¹. A fixed finite core is optional for the variational test; collapse here specifically means unbounded below quadratic form as the core is removed, not negative energy or exponential temporal growth. For local geodesic radius rho=(r²+z²)^1/2<2pi (in injective local ball use rho<pi), S=1/rho²+W where W is smooth bounded on every closed ball of radius <pi. Every noncentral image is harmonic in four dimensions. The mean-value theorem gives the exact spherical average W=2 sum_(k>=1)(2pi k)^(-2)=1/12, independent of rho; uniform convergence on compact balls justifies sum. Angular quadrature also works in a covering-space ball up to rho<2pi, though only rho<pi is used as a localized physical wavefunction. In constrained plane W(r,0)>0 and <=1/12. For a radial trial or an average over the full degree-l spherical harmonic multiplet (addition theorem), the 4D potential form equals that of -g/rho² minus g/12 times its norm. For l>0 this is a multiplet mean, NOT an eigenchannel or exact angular separation in the compact geometry; at least one trial in the multiplet has energy no greater than the mean. The full collapse criterion is governed by l=0.
+
+For spatial dimension d, take radial amplitude rho^(-(d-2)/2)y(log rho) times normalized angular harmonic. The norm is integral rho² y² dx and the kinetic numerator is integral (|y'|² + [(d-2)/2+l]² |y|²) dx. Dirichlet trial on a shell of outer radius s and inner s exp(-L): y=sin(pi(x-log s+L)/L). The singular part of energy numerator is [((d-2)/2+l)²+(pi/L)²-g] L/2. Under dilation s->s/4 it scales after normalization by 16, while the 4D multiplet mean image contribution is exactly -g/12, and the constrained plane image is bounded. If g exceeds c_d=(d-2)²/4, choose L>pi/sqrt(g-c_d), then shrink s: energy tends to -infinity. If g<=c_d, Hardy's inequality in a local Euclidean ball and bounded image contribution give a uniform lower bound near the source; use smooth IMS partition into source neighborhood and complement, bounded localization gradient and bounded S away from source to obtain global semiboundedness. Thus exact fall-to-center threshold of constrained 3D probe is g=1/4, versus g=1 for the mobile compact probe. At equality the form remains bounded below. A finite physical core makes both bounded below, and the prediction concerns shrinking-core behavior, not actual unlimited collapse. Far-field potential ~1/(2r) supports ordinary negative bound levels, so the count of negative levels is not this threshold. No claim of self-adjoint extension uniqueness. For 1/4<g<=1 the same source is singularly supercritical only under the imposed confinement; changing mobility is a discriminating observable. At fixed g, compare regulated ground-state energies versus core radius, while maintaining the same calibrated mass, source and compact radius. In a real trap transverse confinement length and core cutoff compete; we have not derived that crossover or fabricated compact space.
+
+Power-law controls: for potential -g rho^-p with matched amplitude at rho=1, normalized kinetic scales s^-2 and potential s^-p. For p<2 shrinking a fixed shape is kinetic dominated (and globally form bounded by epsilon Hardy plus a bounded remainder); p>2 any g>0 admits collapsing shrinking trials. Only p=2 is marginal, with dimension-dependent coefficient. Bounded perturbations cannot change the criterion. Neither geometry, inverse-square scaling, conserved charge nor a numerical threshold identifies a zeta spectrum. No arithmetic inputs used. The coefficient is known Hardy physics; no claim of fundamental novelty.
+
+Executed two independent identical JavaScript quadrature runs in tool sandbox, second includes matched g=.5 pair. 184 designated trial evaluations per run (48 coarse, 48 refined, 48 bounded-perturbation, 40 power-law), plus supplementary scale checks and 8 matched-dimension trials; 8 angular image checks, 5 dielectric finite differences. All assertions passed. Maximum angular mean correction error 1.119243586700236e-13; rescaled energy refinement discrepancy (relative or absolute for small values) 4.827477546456678e-9; corrected 4D dilation discrepancy 5.684341886080802e-14; dielectric logarithmic derivative error 2.1274759731682025e-11; energy derivative error 1.3221423955656064e-11. For g=.5, L=24 the matched trial rescaled energies s²E at s=1,1/4,1/16,1/64 are [{"dim":3,"scaled":[-663.5511334558377,-663.5121579136905,-663.5097168493706,-663.5095642628162]},{"dim":4,"scaled":[1473.4448425673722,1473.4839050673722,1473.4863464736222,1473.4864990615129]}]. Positive 4D trial alone is not a proof of semiboundedness; Hardy/IMS argument supplies it. Full numerical receipt:
+~~~json
+{
+  "fields": 8,
+  "angular": 1.119243586700236e-13,
+  "plane": 0.02736362583497036,
+  "cases": 184,
+  "maxRef": 4.827477546456678e-9,
+  "maxScaling": 5.684341886080802e-14,
+  "constit": 2.1274759731682025e-11,
+  "duality": 1.3221423955656064e-11,
+  "rows": [
+    {
+      "dim": 3,
+      "l": 0,
+      "g": 0.15,
+      "scaled": [
+        333.74280165139777,
+        333.7544943140419,
+        333.75522663333794,
+        333.7552724093042
+      ]
+    },
+    {
+      "dim": 3,
+      "l": 0,
+      "g": 0.25,
+      "scaled": [
+        48.80167733504479,
+        48.821165106118336,
+        48.8223856382783,
+        48.8224619315555
+      ]
+    },
+    {
+      "dim": 3,
+      "l": 0,
+      "g": 0.35,
+      "scaled": [
+        -236.139446981308,
+        -236.11216410180506,
+        -236.1104553567811,
+        -236.11034854619302
+      ]
+    },
+    {
+      "dim": 3,
+      "l": 1,
+      "g": 2.15,
+      "scaled": [
+        333.57648418922986,
+        333.7440790204623,
+        333.754575597038,
+        333.75523171922197
+      ]
+    },
+    {
+      "dim": 3,
+      "l": 1,
+      "g": 2.25,
+      "scaled": [
+        48.635359872876236,
+        48.81074981253808,
+        48.82173460197779,
+        48.82242124147262
+      ]
+    },
+    {
+      "dim": 3,
+      "l": 1,
+      "g": 2.35,
+      "scaled": [
+        -236.30576444347741,
+        -236.12257939538614,
+        -236.11110639308245,
+        -236.11038923627675
+      ]
+    },
+    {
+      "dim": 4,
+      "l": 0,
+      "g": 0.9,
+      "scaled": [
+        333.6802754610606,
+        333.7505879610606,
+        333.7549824923106,
+        333.75525715051367
+      ]
+    },
+    {
+      "dim": 4,
+      "l": 0,
+      "g": 1,
+      "scaled": [
+        48.73913368448289,
+        48.81725868448289,
+        48.82214149698289,
+        48.82244667276414
+      ]
+    },
+    {
+      "dim": 4,
+      "l": 0,
+      "g": 1.1,
+      "scaled": [
+        -236.2020080920952,
+        -236.1160705920952,
+        -236.1106994983452,
+        -236.11036380498584
+      ]
+    },
+    {
+      "dim": 4,
+      "l": 1,
+      "g": 3.9,
+      "scaled": [
+        333.4302754610614,
+        333.73496296106146,
+        333.75400592981146,
+        333.7551961153583
+      ]
+    },
+    {
+      "dim": 4,
+      "l": 1,
+      "g": 4,
+      "scaled": [
+        48.48913368448289,
+        48.80163368448289,
+        48.82116493448289,
+        48.82238563760789
+      ]
+    },
+    {
+      "dim": 4,
+      "l": 1,
+      "g": 4.1,
+      "scaled": [
+        -236.45200809209396,
+        -236.13169559209396,
+        -236.11167606084396,
+        -236.1104248401408
+      ]
+    }
+  ],
+  "power": [
+    {
+      "p": 1,
+      "g": 0.5,
+      "scaled": [
+        135.36580690826275,
+        137.50668325510605,
+        138.0419023418169,
+        138.1757071134946
+      ]
+    },
+    {
+      "p": 1,
+      "g": 1.5,
+      "scaled": [
+        129.6568033166806,
+        136.07943235721052,
+        137.685089617343,
+        138.08650393237613
+      ]
+    },
+    {
+      "p": 1.5,
+      "g": 0.5,
+      "scaled": [
+        127.76339277980702,
+        132.99185074193042,
+        135.60607972299212,
+        136.91319421352298
+      ]
+    },
+    {
+      "p": 1.5,
+      "g": 1.5,
+      "scaled": [
+        106.84956093131336,
+        122.5349348176836,
+        130.37762176086872,
+        134.29896523246128
+      ]
+    },
+    {
+      "p": 2,
+      "g": 0.5,
+      "scaled": [
+        78.30218927457129,
+        78.34125177457129,
+        78.34369318082129,
+        78.34384576871192
+      ]
+    },
+    {
+      "p": 2,
+      "g": 1.5,
+      "scaled": [
+        -41.534049584393784,
+        -41.416862084393784,
+        -41.409537865643784,
+        -41.40908010197191
+      ]
+    },
+    {
+      "p": 2.5,
+      "g": 0.5,
+      "scaled": [
+        -432.7079558119497,
+        -1003.6362203279532,
+        -2145.4927493599603,
+        -4429.205807423974
+      ]
+    },
+    {
+      "p": 2.5,
+      "g": 1.5,
+      "scaled": [
+        -1574.564484843957,
+        -3287.3492783919673,
+        -6712.918865487988,
+        -13564.05803968003
+      ]
+    },
+    {
+      "p": 3,
+      "g": 0.5,
+      "scaled": [
+        -8370.929618484284,
+        -33898.37940004929,
+        -136008.17852630935,
+        -544447.3750313495
+      ]
+    },
+    {
+      "p": 3,
+      "g": 1.5,
+      "scaled": [
+        -25389.22947286096,
+        -101971.578817556,
+        -408300.97619633615,
+        -1633618.5657114568
+      ]
+    }
+  ],
+  "matched": [
+    {
+      "dim": 3,
+      "scaled": [
+        -663.5511334558377,
+        -663.5121579136905,
+        -663.5097168493706,
+        -663.5095642628162
+      ]
+    },
+    {
+      "dim": 4,
+      "scaled": [
+        1473.4448425673722,
+        1473.4839050673722,
+        1473.4863464736222,
+        1473.4864990615129
+      ]
+    }
+  ]
+}
+~~~
+
+Reproduce (node or JS sandbox; no dependencies; exact second executed code):
+~~~javascript
+function certify(){
+ const pi=Math.PI;
+ function assert(p,s){if(!p)throw Error(s)}
+ function simpson(f,a,b,N){let h=(b-a)/N,s=f(a)+f(b);for(let j=1;j<N;j++)s+=(j%2?4:2)*f(a+j*h);return s*h/3}
+ function kernel(r,z){if(Math.abs(r)<1e-13)return 1/(4*Math.sin(z/2)**2);return Math.sinh(r)/(4*r*(Math.sinh(r/2)**2+Math.sin(z/2)**2))}
+ let angular=0,plane=0,fields=0;
+ for(let rho of [.03,.1,.3,1,2,3,5,6]){
+  let a=simpson(t=>Math.sin(t)**2*(kernel(rho*Math.sin(t),rho*Math.cos(t))-1/rho**2),0,pi,2048)*2/pi;
+  angular=Math.max(angular,Math.abs(a-1/12));
+  let p=kernel(rho,0)-1/rho**2;
+  assert(p>0&&p<1/12,"plane bound");plane=Math.max(plane,Math.abs(p-1/12));fields++;
+ }
+ function trial(dim,l,g,L,s,p=2,pert=0,N=4096){
+  let c=((dim-2)/2+l)**2;
+  let integrand=(fn)=>simpson(t=>Math.sin(pi*t/L)**2*fn(s*Math.exp(t-L)),0,L,N);
+  let norm=integrand(r=>r*r);
+  let kinetic=(c+(pi/L)**2)*L/2;
+  let potential=g*(p===2?L/2:integrand(r=>r**(2-p)));
+  let image=0;
+  if(p===2)image=g*integrand(r=>r*r*(dim===4?1/12:(r<.01?1/12-r*r/720+r**4/30240:kernel(r,0)-1/r**2)));
+  let bounded=pert*integrand(r=>r*r*Math.cos(71*r+.43));
+  return {E:(kinetic-potential-image+bounded)/norm,scaled:(kinetic-potential-image+bounded)*s*s/norm,kinetic,norm};
+ }
+ let rows=[],maxRef=0,maxScaling=0,cases=0;
+ for(let dim of [3,4])for(let l of [0,1])for(let offset of [-.1,0,.1]){
+  let c=((dim-2)/2+l)**2,g=c+offset,L=24;
+  for(let s of [1,.25,.0625,.015625]){
+   let a=trial(dim,l,g,L,s,2,0,2048),b=trial(dim,l,g,L,s,2,0,4096);
+   maxRef=Math.max(maxRef,Math.abs(a.scaled-b.scaled)/Math.max(1,Math.abs(b.scaled)));
+   assert(Math.sign(b.scaled)===Math.sign(-offset+(pi/L)**2),"trial sign");
+   let k=trial(dim,l,g,L,s,2,.3,4096);
+   assert(Math.abs(k.E-b.E)<=.3000001,"bounded perturbation");
+   if(s===1)rows.push({dim,l,g,scaled:[b.scaled]});else rows[rows.length-1].scaled.push(b.scaled);
+   cases+=3;
+  }
+  let z=rows[rows.length-1].scaled;
+  if(dim===4){let a=trial(dim,l,g,L,1),b=trial(dim,l,g,L,.25);maxScaling=Math.max(maxScaling,Math.abs((a.E+g/12)-(b.E+g/12)/16));}
+ }
+ let power=[];
+ for(let p of [1,1.5,2,2.5,3])for(let g of [.5,1.5]){
+  let a=[1,.25,.0625,.015625].map(s=>trial(4,0,g,8,s,p).scaled);power.push({p,g,scaled:a});cases+=4;
+  if(p<2)assert(a[3]>a[0],"subcritical power trend");
+  if(p>2)assert(a[3]<a[0],"supercritical power trend");
+ }
+ assert(angular<1e-7&&maxRef<1e-6&&maxScaling<1e-7,JSON.stringify({angular,maxRef,maxScaling}));
+ let constit=0,duality=0;
+ for(let e of [.01,.1,1,10,100]){
+   let D=x=>x*(1+x*x)**(-1/6),eps=1e-5;
+   let exact=(1+e*e)/(1+2*e*e/3);
+   let approx=2*eps/(Math.log(D(e*Math.exp(eps)))-Math.log(D(e*Math.exp(-eps))));
+   constit=Math.max(constit,Math.abs(exact-approx));
+   let u=x=>.6*Math.expm1(5/6*Math.log1p(x*x));
+   let der=(u(e*(1+eps))-u(e*(1-eps)))/(2*eps*e);
+   duality=Math.max(duality,Math.abs(der/D(e)-1));
+ }
+ assert(constit<1e-8&&duality<1e-8,"constitutive derivative");
+ let matched=[3,4].map(dim=>({dim,scaled:[1,.25,.0625,.015625].map(s=>trial(dim,0,.5,24,s).scaled)}));
+ assert(matched[0].scaled.every(x=>x<0)&&matched[1].scaled.every(x=>x>0),"same source different probe dimension");
+ return {fields,angular,plane,cases,maxRef,maxScaling,constit,duality,rows,power,matched};
+}
+console.log(JSON.stringify(certify(),null,2));
+~~~
+
+Limitations: finite trial quadrature and exact variational criterion, not a full eigenvalue solver or time simulation; angular averaging not channel separation; very narrow inner shell due chosen L=24; compact dimension and source geometry prescribed; bounded perturbation control is deterministic cosine, no stochastic dynamics. The plane kernel uses a short small-r Taylor expansion, and refinement does not bound that approximation rigorously. No direct laboratory data, independent CI replay, finite-thickness crossover, or relativistic/backreacting collapse model. No primes, zeta or critical-line amplitudes were encoded. Exact scoped result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING. Manager handoff: accept M61 static audit; retain independent charge-response discriminator, but treat threshold as probe-dependent even at same source coefficient. Do not count negative states as instability. Recommend testing dynamic constitutive-field selection and causal propagation separately, not another compact Green function calculation. No substantial new fundamental discovery or decisive broad falsification; P1/G1 OPEN. No notification warranted.
