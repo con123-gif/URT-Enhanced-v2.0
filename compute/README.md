@@ -216,7 +216,7 @@ Large outputs stay in the run's artifact (90 days).
 | `q177-face-cover` | timeout | 19200.11 | 2026-12-03T18:50:35Z | Claude | Q177 tilt-chart mean-value beta-slab test, declared P/8 level-resolved readout, orbit-invariant starts on the barrier fa |
 | `q178-strip-slab` | pass | 12731.28 | 2026-12-03T22:24:09Z | Claude | Q178 4-D tilt-chart mean-value beta-slab test, declared P/8 level-resolved readout, orbit-invariant starts: does the bra |
 | `q179-strip-cover` | timeout | 19200.05 | 2026-12-04T03:45:27Z | Claude | Q179 4-D tilt-chart mean-value beta-slab test with the gradient-guided split, declared P/8 level-resolved readout, orbit |
-| `q180-rest-a` | queued | | | | |
-| `q180-rest-b` | queued | | | | |
-| `q180-rest-c` | queued | | | | |
-| `q180-rest-d` | queued | | | | |
+| `q180-rest-a` | pass | 5869.59 | 2026-12-04T05:24:34Z | Claude | Q180 complement slab, declared P/8 level-resolved readout, orbit-invariant starts: does the tilt-chart mean-value branch |
+| `q181-rest-b` | queued | | | | |
+| `q181-rest-c` | queued | | | | |
+| `q181-rest-d` | queued | | | | |

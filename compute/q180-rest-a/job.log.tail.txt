@@ -1,0 +1,7 @@
+[0] Q179 module (runs Q178, Q177, Q168, Q167, Q166, Q165 unmodified) loaded; all assertions passed (143 s)
+[1a] TILTED CUBE LEMMA (exact algebra, 48 cases): w_c/pi_beta,c = r_c / sum_k pi_beta,k r_k, min r <= rbar <= max r; 100/103 >= 97/100
+[1b] INVERSE STRIP LEMMA (exact algebra): tilt^{-1}(w) has s_4 >= w_4 for y in (0, 1]
+    ... {'boxes': 1000000, 'ival': 154635, 'taylor': 285826, 'outside': 59530, 'cube': 0, 'dneg': 1, 'centred': 120377, 'fallback': 2192} 2131 s, stack 17
+    ... {'boxes': 2000000, 'ival': 260080, 'taylor': 645582, 'outside': 94331, 'cube': 0, 'dneg': 12, 'centred': 397929, 'fallback': 2667} 5157 s, stack 13
+[4] THEOREM (complement slab): for every real beta in [-9/10, -1147/1280] and every orbit-invariant start w != pi_beta with tilt preimage 1/256 <= s_4 <= 1/8, Dt(Tw) < Dt(w). Boxes {'boxes': 2351121, 'ival': 339148, 'taylor': 725671, 'outside': 110742, 'cube': 0, 'dneg': 12, 'centred': 410218, 'fallback': 2708} in 5726 s
+ALL CHECKS PASSED: Q180 rest (5869 s)
