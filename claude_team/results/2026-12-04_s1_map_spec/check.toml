@@ -1,0 +1,7 @@
+id = "s1.map_spec"
+lane = "s1"
+problem = "P1.1"
+claim = "lemma"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
