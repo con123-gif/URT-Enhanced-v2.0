@@ -14295,3 +14295,62 @@ console.log(JSON.stringify(test(),null,2));
 Physical discriminator: independently calibrate the pressure/work distribution B by adiabatic decompression (not by fitting recurrence); compare matched energy soft spectra with same leading exponent but different binned weights, measure tagged return fronts, and calculate predicted budget bounds using the bins. A finite observable range cannot certify an infinite tail. Actual mixtures can equilibrate or cease to share a velocity; independent species dynamics, pulse backreaction, nonlinear/free-boundary stability, microscopic causality and laboratory feasibility remain unestablished. Investigators chose the atomic exponents and weights; no independently generated spectral density, primes, zeta modes or critical-line behavior measured. No independent CI replay of this embedded JS. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytical criterion; P1/G1 OPEN.
 
 Manager handoff: accept M64 energy, positive sum rule and characteristic speed; include release-from-rest qualification and arbitrary-measure criterion. M64 continuum is sufficient but not necessary; a single leading exponent is not sufficient at marginality. The next question must be autonomous generation of the soft reservoir by genuine propagating degrees of freedom, as specified in M64, not another prescribed pressure sweep. No substantial fundamental discovery or broad decisive falsification; no notification warranted. Prior evidence preserved.
+
+
+## C72 — independent M65 audit and finite-domain crossover — 2026-12-04
+
+Continuity: AGENTS a45bff80, root state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, BOARD M65 db127a7e and CERTIFICATION C71 8fd1470e retrieved. C71 already characterized prescribed positive pressure reservoirs; M65 instead uses propagating field modes. Accept M65 scoped global scale model subject to physical realization limitation. No Cathedral queue/gate/workflow or schedule changes. Exhaustive archive and literature review incomplete.
+
+Physical hypothesis: if the soft tail derives from autonomous wave backreaction rather than imposed adiabatic pressure exponents, a finite periodic medium should display a predictable crossover from continuum power decay to finite spectral gap decay as its reference size changes, independently of smooth initial spectral preparation. Test this without arithmetic frequencies or zeta data.
+
+M65 audit: H=I v²/2 + integral (|y|²+c² k²|q|²)/2; z=ln R; q'=y/v, y'=-y-c²k²q/v and Iv'=int |y|²/v. Per-mode e'=-|y|², so v is positive monotone bounded and total H conserved. For y0=0 and nonzero q0, f=q/q0 obeys f''+(1+v'/v)f'+c²k²f/v²=0. r=-f'/f obeys r'=r²-(1+v'/v)r+c²k²/v². At r=0 the derivative is positive; at r=Ck² the derivative is at most k²(C²k²-C+c²/v0²)<0 for sufficiently small k and C>c²/v0². Thus 0<=r<=Ck² prevents f crossing zero; y=-vrq. u=r/k² satisfies u'=-(1+v'/v)u+c²/v²+k²u². The initial transient decays, and u has a positive lower bound after fixed time since v'/v bounded by 2E0/(Iv0²). This gives |f|<=const exp(-b k² z) uniformly. For k separated from zero, use U=ckq, a=ck/v, F=(U²+y²)/2+eps Uy (real quadratures; sum for complex). F'=-y²+eps[a(y²-U²)-Uy]. If a_min<=a<=a_max, choose eps<min(1/2,1/[4(a_max+1/(2a_min))]); |Uy|<=a_min U²/2+y²/(2a_min). Then F'<=-3y²/4-eps a_min U²/2. Uniform exponential control independent of changes in v. Thus E->0 except possible zero mode kinetic energy which also decays as exp(-2z); v->V=sqrt(v0²+2E0/I). v' and v''->0 follow from bounded k and integrated mode energy. The normal form and half-threshold in M65 are valid for nontrivial real quadrature away from equality; not a zeta critical line. Rescaling k=K/sqrt(z), u's variation-of-constants equation gives integral r -> c²K²/V², with uniform Gaussian domination. Radial Parseval measure k dk and q0~A k^m give E~c² A² Gamma(m+2)/4*(V²/(2c²))^(m+2)*z^(-m-2), confirming M65 coefficient. No identification of wave energy with M64 advected pressure.
+
+New finite-domain result: periodic square side L in reference coordinates, h=2pi/L, k=h|n|, n in Z². Choose Fourier measure h²/(2pi) per n, matching plane radial measure k dk. Finite UV bandwidth K, y0=0, smooth radial q0(k) with nonzero value A at zero; normalize initial field energy independently of L, so A_h->A. Fix s=2c²h² z/V²>0 and let h->0. Then
+E_h(z)/(c² A_h² V⁴/(16 c⁴ z²)) -> F(s)=(s²/pi) sum_{n in Z²} |n|² exp(-s |n|²).
+Proof of uniform limit: split at fixed small kappa. Initial low-mode energy bounded O(kappa⁴) uniformly as h->0 (square-lattice counting); high-mode energy decays uniformly by F Lyapunov inequality above. Hence v_h approaches V uniformly for sufficiently small h as z->infty and v_h'/v_h->0 uniformly. For each fixed n != 0, k=h|n|, integrating u's variation of constants over z=sV²/(2c²h²) gives integral r -> s|n|²/2; y/U=O(k), so kinetic contribution vanishes relative to gradient. Gaussian domination for small k permits summation under limit using |n|² exp(-b'|n|²); high-mode normalized contribution vanishes exponentially in h^-2. Zero mode y0=0 carries zero energy. This proves crossover, not merely a fit. F(s)->1 as s->0 by Gaussian Riemann sum; F(s)~4s² exp(-s)/pi as s->infty from four shortest reciprocal vectors. At fixed L all nonzero modes decay exponentially in z by the explicit uniform Lyapunov bound (and zero mode kinetic energy decays separately). For small h and long time, crossover occurs at ln R of order V² L²/(8pi²c²); actual time grows exponentially with L² in reference units, not quadratically. This is a noncommuting long-time / large-volume limit and a specific square-domain prediction, not a new universal law or prime generator. No pressure spectrum or arithmetic weights assumed; geometry and global inertia are chosen. A locally expanding physical sheet generally has size-dependent inertia, and actuator coupling to global stress is not locally causal; matching V while changing L is a conditional analogue experiment, not a claim that a material can realize the limit.
+
+Executed local Python/NumPy/SciPy, OPENBLAS_NUM_THREADS=1 python c72.py: 48 integrations across 3 preparations (Gaussian, generic power, seeded smooth random modulation), 2 initial speeds, 4 h values and two solver tolerances. Mode multiplicities exact on square Fourier grid, radial grouping does not replace physics with random matrices. Initial run at h>=.1 failed preselected .35 crossover discrepancy for power v0=.5 (.37497); added h=.05 without weakening criterion. Final assertions all succeeded. Max twice-energy discrepancy 9.186940097549723e-11, max tolerance-refinement discrepancy in normalized crossover ratio 7.125062762014522e-10. The predicted F(s) at s=.25,.5,1,2,4 is [1,0.999999799469,0.998164742669,0.884970185207,0.386800698688]. Finest h=.05 Gaussian v0=1.5 ratios [.97197135,.98577480,.99102317,.88108272,.38496631]; power v0=.5 [.87370683,.93296963,.96354159,.86578988,.37871595]; random v0=.5 [.92125626,.95924001,.97747038,.87362716,.38157966]. Finest maximum relative crossover errors for Gaussian v0=.5/1.5, power .5/1.5 and random .5/1.5 respectively .063293,.028029,.126293,.086867,.078744,.041314. These are finite-size asymptotic errors, not numerical tolerance errors. No rigorous interval bounds, full physical-time spatial PDE run, or laboratory validation.
+
+Exact executed code (save as c72.py):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from math import pi
+
+def run(h,kind,v0,tol):
+    # Periodic square side 2*pi/h. Radial grouping exact for radial data.
+    n=np.arange(-int(4/h),int(4/h)+1); n2=(n[:,None]**2+n[None,:]**2).ravel()
+    j,mult=np.unique(n2[(n2>0)&(n2*h*h<=16+1e-12)],return_counts=True)
+    k=h*np.sqrt(j); w=mult*h*h/(2*pi); rng=np.random.default_rng(721204)
+    q=np.exp(-k*k/2)
+    if kind=='power': q=(1+k*k)**-2
+    if kind=='random':
+        a,b=rng.uniform(.3,2,2); q=q*(1+.2*np.cos(a*k)+.1*np.cos(b*k))/1.3
+    norm=np.sqrt(w@(k*q)**2); u=k*q/norm; N=len(k)
+    V=np.sqrt(v0*v0+1); ss=np.array([.25,.5,1.,2.,4.]); zs=ss*V*V/(2*h*h)
+    def rhs(z,x):
+        U,Y,v=x[:N],x[N:2*N],x[-1]; a=k/v
+        return np.r_[a*Y,-Y-a*U,w@(Y*Y)/v]
+    sol=solve_ivp(rhs,(0,zs[-1]),np.r_[u,np.zeros(N),v0],t_eval=zs,rtol=tol,atol=tol*.001,method='DOP853'); assert sol.success
+    U,Y,v=sol.y[:N],sol.y[N:2*N],sol.y[-1]; E=.5*(w@(U*U+Y*Y)); error=np.max(abs(v*v+2*E-V*V))
+    ns=np.arange(-30,31); J=ns[:,None]**2+ns[None,:]**2
+    S=np.array([s*s/pi*np.sum(J*np.exp(-s*J)) for s in ss]); continuum=V**4/(16*norm**2*zs**2)
+    rel=E/continuum; deviation=max(abs(rel/S-1)); assert error<2e-7
+    return rel,deviation,error,S
+
+def main():
+    maxE=maxref=0.; count=0
+    for kind in ['gaussian','power','random']:
+        for v0 in [.5,1.5]:
+            ds=[]
+            for h in [.4,.2,.1,.05]:
+                a=run(h,kind,v0,2e-8); b=run(h,kind,v0,2e-10); count+=2
+                ref=max(abs(a[0]-b[0])); maxref=max(maxref,ref); maxE=max(maxE,a[2],b[2]); ds.append(b[1]);
+                print(kind,v0,h,'ratio',b[0].tolist(),'maxdev',b[1], 'ref',ref,flush=True)
+            assert ds[-1]<ds[0] and ds[-1]<.35,(kind,v0,ds)
+    print('scaling function',b[3].tolist(),'runs',count,'max energy',maxE,'max refinement',maxref)
+    assert maxref<2e-4
+if __name__=='__main__':main()
+~~~
+
+Physical discriminator: change calibrated periodic reference L, independently measure scale inertia, initial wave energy and V, compare E(z) relative to independently measured low-k initial amplitude. Predict same scaled F for different nonzero-integral preparations with crossover depending on L² in log radius. Different boundary geometry changes reciprocal spectrum and hence F; no prime frequencies or critical-line behavior generated. The experiment is conditional on global Hamiltonian and fixed bandwidth, not autonomously produced geometry or locally causal finite-inertia mechanics. Extremely large R required, and zero-integral initial profiles require a distinct scaling function. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped model, independent CI replay outstanding. Manager handoff: accept M65 Riccati, coefficient and half-threshold with equality excluded; explicit uniform Lyapunov estimate and finite-domain crossover supplied. Prioritize manager's local elastic/inertia realizability investigation, not further imposed Fourier profiles. P1/G1 OPEN. No substantial fundamental physical discovery or decisive broad falsification; no notification.
