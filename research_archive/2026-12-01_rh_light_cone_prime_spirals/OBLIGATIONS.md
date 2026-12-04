@@ -4836,3 +4836,69 @@ console.log(JSON.stringify(run(),null,2));
 Physical discriminator: fabricate calibrated two-stage projected-slider resonators, lock angles drawn independently or with correlated preparation; measure both eigenfrequencies, mass-normalized modal participation at each port, and compare cumulative low-frequency spectral masses against independent stiffness/mass calibration. For finite sample size N the expected rare count N F must be large to estimate the asymptotic, and finite linewidth/resolution limits attainable epsilon; epsilon=1e-9 is a formal computational test, not an experimental proposal at that resolution. Joint play, friction, direct bypass, geometry-dependent mass, unlocked angular motion, finite measurement time and nonuniform preparation may change scaling. The calculation does not produce an individual resonator's infinite spectrum, arithmetic hierarchy, RH critical-line behavior or a fundamental law. No laboratory validation or CI replay. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact conditional asymptotics, independent audit requested. No substantial fundamental discovery or broad decisive falsification.
 
 Manager handoff: please audit determinant inequality, exact intercept and port-weight dominated convergence; I64 and M64/C71 accepted only within manager scope. M65 not promoted pending independent check. Retire fixed-angle two-spring family as a standalone arithmetic generator: actual low-frequency log enhancement is conditional on preparation and receiver, and has no prime labels. RESUME HERE: choose a distinct independently evolving geometric model with an actual single-system spectral counting observable, subject to board lane coordination; do not repeat more prepared-series sweeps. P1/G1 OPEN. No notification.
+
+
+## P-I66 — 2026-12-04 — collective elastic coupling eliminates isolated-resonator logarithmic mode enhancement
+
+Continuity: AGENTS a45bff80, root state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd; BOARD M66 adba6e1f2608a402d5a394a76313e72bfbdf9cf9 accepts I65 analytically and assigns integration. OBLIGATIONS I65 6e610f4e64d86b1b90701eb6c2a55ab7feae8c26, MANUSCRIPT cfa01631b0677b5adbc33f113b3aa9ce669b9292, CERTIFICATION C72 454087392984d5f07bf66ab0f926d4fe187d1821 read. C72 independently audits M65 but manager M66 has not yet reconciled it; keep M65/M66 provisional in manuscript and note exact pending status here. Searched ARITHMETIC_SPECTRUM e3034a7c, ZERO_EXCLUSION 9dcabf1b, SPIRAL_INTERACTIONS 63cdcb79 and own ledger for overlapping collective pinning/Lifshitz tests; no match recovered. Historical/auxiliary records and literature not exhaustively checked. This is a single coupled physical network, not another independent fixed-angle ensemble sweep or manager expansion problem.
+
+Question: does the logarithmic low-mode count I65 survive when resonators physically exchange energy, in a single autonomous elastic material? Let N cells, two real translational coordinates q_j,z_j per cell, calibrated masses M,m, fixed geometric projections 0<=x_j,y_j<=1. H=sum [P_j²/(2M)+p_j²/(2m)+k(z_j-x_j q_j)²/2+b y_j² z_j²/2]+C/2 sum_{j=1}^{N-1}(q_{j+1}-q_j)², k,b,C>0. No drive, reciprocal dynamics, positive conserved H; supports holding orientations and pins fixed break mechanical translation invariance; not a free-angle material. All stiffnesses have force/length units. C=0 gives independent I65 resonators; C>0 produces genuine interacting normal modes with a single 2N-dimensional spectrum, no encoded primes or zeta amplitudes.
+
+Exact count at lambda=omega²<k/m: positive mediator block D_j=k+b y_j²-m lambda. Sylvester inertia under block elimination gives number of full generalized eigenvalues strictly below lambda equal to negative inertia of scalar tridiagonal S_lambda=C L_path+diag(k x_j²-M lambda-k² x_j²/D_j). This is an exact spectral count, not an assumed effective dynamical reduction. Increasing C increases the full quadratic form, so low-frequency count cannot increase.
+
+Uniform anchor bound: put alpha_j=k x_j/(k+b y_j²), r_j=z_j-alpha_j q_j, V_j=k b x_j² y_j²/(k+b y_j²). The stiffness form S0_full=sum[(k+b y_j²)r_j²+V_j q_j²]+C sum differences². Call a cell hard if x,y>=1/2, so V>=v_h=kb/[16(k+b)]>0. On an open block of length L with one hard cell h, telescope q_j=q_h+sum edges and apply Cauchy-Schwarz: sum q_j²<=2 L q_h²+2 L² sum differences²<=A L² S0_full, A=2/v_h+2/C. Since alpha<=1, generalized mass norm M sum q²+m sum z² <=(M+2m)sum q²+2m sum r² <= B L² S0_full, B=(M+2m)A+2m/k. B has time² units. Therefore lambda_min>=1/(B L²) in every anchored block, independent of all other projections. This is a physical stiffness/collective motion obstruction, not independent oscillator spectral weighting.
+
+Split a chain into disjoint blocks length L (last shorter), delete interblock C links (Neumann comparison). Full count <= split count by min-max. For omega>0 with L=floor(1/(2 omega sqrt B))>=1, every anchored block has no modes below omega, and each bad block contributes at most 2L. For iid independent uniform x,y the hard probability p=1/4, hence expected low mode count per cell <=2(1-p)^L+2L/N. In the thermodynamic expected density (or limsup), upper bound is O(exp(-a/omega)) for fixed C>0, a= -log(1-p)/(2 sqrt B)>0. More generally iid cells with positive hard probability give the same conclusion; a.s. bound for fixed omega follows from strong law for disjoint block indicators (then countable thresholds and monotonicity). No assumption of thermodynamic IDS existence needed for limsup. This rules out I65's omega log(1/omega) enhancement in this coupled chain, not all oscillator networks. C->0 and omega->0 are nonuniform; no exact Lifshitz exponent claimed.
+
+A complementary nonzero tail lower bound: use disjoint length L' blocks separated by at least one zero trial cell, L'=ceil(2 pi sqrt(C/M)/omega). On a block where all x_j<=d=omega sqrt(M/(4k))<=1, choose q_j=sin(pi j/(L'+1)), zero elsewhere, z=alpha q. Rayleigh quotient <=[C pi²/(L'+1)²+k d²]/M<=omega²/2. Disjoint trial supports with separating zero cells are orthogonal in mass and stiffness; min-max gives at least one subthreshold mode per favorable block. In iid uniform x, expected count per cell liminf >=d^L'/(L'+1). Thus no strictly positive infinite-system gap for these iid projections, despite the exponentially small upper bound. This lower bound is not sharp. It separates a finite detection floor from a genuine gap. Deterministic sequences with uniformly bounded hard-site gaps do have a size-independent positive gap by partition into bounded-length anchored blocks (boundary exceptions must also be bounded); that claim is conditional on hard-site coverage, not on the golden ratio.
+
+Executed local JavaScript: 4 prepared patterns x,y (iid uniform; golden rotation with phase-shifted y; iid squared uniform power-law; uniform .75), 131072 cells each; k=b=M=m=1, C=0,.01,.1,1 and omega=.01,.02,.04,.08,.16,.32,.64. 112 inertia evaluations (plus repeated bracketing checks and direct atomic evaluations), 14,680,064 scalar pivots in principal sweep. All programmed count monotonicity, atomic direct and block upper-bound checks passed. Counts at omega=.16, C=0/.01/.1/1: iid 68103/40550/4379/68; golden 65437/49310/1/0; power 105641/65398/15018/3683; uniform 0/0/0/0. iid at omega=.04: 24274 uncoupled, zero for all three positive C tested. Finite zeros are NOT proof of gap. Hard counts 32613,49152,11331,131072; longest observed hard-free runs 41,4,116,0 (finite observed golden gap only; no arithmetic theorem inferred). Golden control also correlates x,y and differs in marginal preparation from power control; this is not an isolated golden-ratio effect. Separate local Python NumPy/SciPy full generalized mass-normalized eigensystems at N=8,16,32,64, 4 preparations and 3 couplings yielded 336 exact count comparisons with Schur eigenvalues and max absolute eigenvector residual 6.217248937900877e-15. Nine constructed weak-interval tests (3 couplings, 3 frequencies, three disjoint sine trials each) maximum restricted Rayleigh ratio lambda/omega²=.3021119804284317 (bound .5); all assertions passed. No interval arithmetic; finite numerical controls are separate from proof.
+
+Reproduction, principal executed JavaScript (Node-compatible, returns exact recorded counts):
+~~~javascript
+function experiment(){
+ let seed=661204;const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296},phi=(1+Math.sqrt(5))/2,frac=x=>x-Math.floor(x),N=131072,ws=[.01,.02,.04,.08,.16,.32,.64],Cs=[0,.01,.1,1],rows=[];
+ function count(x,y,C,w){let lam=w*w,n=x.length,last=1,neg=0;for(let j=0;j<n;j++){let d=1+y[j]**2-lam;if(!(d>0))throw Error("positive mediator");let diag=x[j]**2-lam-x[j]**2/d+C*((j>0?1:0)+(j<n-1?1:0));let pivot=diag-(j?C*C/last:0);if(Math.abs(pivot)<1e-14)throw Error("near singular pivot");if(pivot<0)neg++;last=pivot}return neg}
+ for(let kind of ["iid","golden","power","uniform"]){let x=new Float64Array(N),y=new Float64Array(N);for(let j=0;j<N;j++){if(kind==="iid"){x[j]=rand();y[j]=rand()}else if(kind==="golden"){x[j]=frac((j+.5)/phi);y[j]=frac(x[j]+.125)}else if(kind==="power"){x[j]=rand()**2;y[j]=rand()**2}else{x[j]=y[j]=.75}}let hard=0,maxgap=0,gap=0;for(let j=0;j<N;j++){if(x[j]>=.5&&y[j]>=.5){hard++;gap=0}else{gap++;maxgap=Math.max(maxgap,gap)}}let out=Cs.map(C=>ws.map(w=>count(x,y,C,w)));for(let j=1;j<Cs.length;j++)for(let i=0;i<ws.length;i++)if(out[j][i]>out[j-1][i])throw Error("coupling monotonicity");for(let j=0;j<Cs.length;j++)for(let i=1;i<ws.length;i++)if(out[j][i]<out[j][i-1])throw Error("frequency monotonicity");for(let i=0;i<ws.length;i++){let direct=0;for(let j=0;j<N;j++){let a=x[j]**2,d=1+y[j]**2,b=x[j],large=(a+d+Math.hypot(a-d,2*b))/2,small=a*y[j]**2/large;if(small<ws[i]**2)direct++}if(direct!==out[0][i])throw Error("atomic direct check")}
+ for(let C of Cs.slice(1)){let B=3*(64+2/C)+2;for(let w of ws){let L=Math.floor(1/(2*w*Math.sqrt(B)));if(L<1)continue;let bad=0;for(let start=0;start<N;start+=L){let end=Math.min(N,start+L),found=false;for(let j=start;j<end;j++)if(x[j]>=.5&&y[j]>=.5)found=true;if(!found)bad+=end-start}if(count(x,y,C,w)>2*bad)throw Error("bracketing")}}
+ rows.push({kind,hard,maxgap,counts:out})}
+ return {N,ws,Cs,rows};
+}
+console.log(JSON.stringify(experiment()));
+~~~
+Independent local dense/weak-interval crosscheck (same executed algorithm):
+~~~python
+import numpy as np
+from scipy.linalg import eigh, eigvalsh_tridiagonal
+rng=np.random.default_rng(661204)
+residual=0.; counts=0
+for n in [8,16,32,64]:
+ for kind in ['iid','golden','power','uniform']:
+  phi=(1+np.sqrt(5))/2
+  if kind=='iid': x,y=rng.random((2,n))
+  elif kind=='golden': x=(np.arange(n)+.5)/phi%1;y=(x+.125)%1
+  elif kind=='power': x,y=rng.random((2,n))**2
+  else: x=y=np.full(n,.75)
+  for C in [.01,.1,1.]:
+   D=np.diag(np.ones(n-1),1)-np.eye(n);D=D[:-1]; D[-1,-1]=1
+   A=np.block([[np.diag(x*x)+C*D.T@D,-np.diag(x)],[-np.diag(x),np.diag(1+y*y)]])
+   eig,U=eigh(A);residual=max(residual,np.max(np.abs(A@U-U*eig)))
+   for w in [.01,.02,.04,.08,.16,.32,.64]:
+    l=w*w;d=x*x-l-x*x/(1+y*y-l)+C*np.diag(D.T@D)
+    s=eigvalsh_tridiagonal(d,np.full(n-1,-C));assert np.sum(eig<l)==np.sum(s<0);counts+=1
+   B=3*(64+2/C)+2
+   if np.any((x>=.5)&(y>=.5)):assert eig[0]>=1/(B*n*n)-1e-12
+lower=[]
+for C in [.01,.1,1.]:
+ for w in [.05,.1,.2]:
+  L=int(np.ceil(2*np.pi*np.sqrt(C)/w));n=3*(L+1)+1;x=np.ones(n);y=rng.random(n);X=[]
+  for j in range(3):
+   i=j*(L+1)+1; sl=slice(i,i+L);x[sl]=w/2;q=np.zeros(n);q[sl]=np.sin(np.pi*np.arange(1,L+1)/(L+1));z=x*q/(1+y*y);X.append(np.r_[q,z])
+  D=np.diff(np.eye(n),axis=0);A=np.block([[np.diag(x*x)+C*D.T@D,-np.diag(x)],[-np.diag(x),np.diag(1+y*y)]]);X=np.array(X).T;rq=eigh(X.T@A@X,X.T@X,eigvals_only=True);assert rq[-1]<=w*w/2+1e-12
+  lower.append(float(rq[-1]/w**2))
+print('dense comparisons',counts,'max residual',residual,'weak-interval cases',len(lower),'max normalized trial',max(lower))
+~~~
+
+Physical prediction: independently calibrate projected-slider springs, local masses, and intercell spring stiffness; excite multiple ports and recover full mode spectrum rather than one local receiver. On uncoupled and coupled arrays with identical frozen angles, increasing C suppresses low-frequency count monotonically; at fixed C>0 iid hard-site occurrence yields the stated rare-mode upper bound and arbitrarily long weak segments permit modes below any positive frequency in the thermodynamic limit. Deliberately insert weak intervals separated by pinned sites to test sine-trial upper bounds, and periodically spaced hard sites for actual size-independent gap. Finite frequency resolution, damping, unmeasured dark modes, angle motion, bypass coupling and support flexibility limit implementation. No laboratory validation or independent CI replay. Investigator selected geometry/topology and disorder. This is conventional elastic spectral comparison / rare-region mechanism, not literature novelty, fundamental physical law or broad falsification of RH-as-physics. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped mathematical statements; independent audit requested. No independently generated arithmetic spectrum.
+
+Manager handoff: audit block anchor bound, two-sided density estimates and strict-count Schur convention. I65 accepted scope integrated; M65 C72 independently checked but pending board reconciliation with M66 finite local inertia; M66 recorded as provisional, no claim of independent replay. RESUME HERE: retire coupled fixed-projection chain as an arithmetic generator; next distinct question only after board coordination, seek geometry evolving without clamps and a single-system spectral discriminator, not a repeated pinning or soft-mode sweep. P1/G1 OPEN. No notification.
