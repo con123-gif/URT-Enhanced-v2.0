@@ -90,8 +90,8 @@
   arctan(w/r_t) plus the rescaling r_t → √(r_t² + w²). Cor. 3: ε₂ and κ_s are invisible; ε₄ and e₀ are free, so C12 is open.
 - Evidence: check `s1.v61_t_tie_holonomy_pole`. Executed in the sandbox (exit 0, 109 checks, 27 s) and via `team_ci.py run
   --only` (pass, 23.9 s). The flint determinant was checked exactly at 4 points (one wall with det 0, one wall opened). The
-  ring was extracted exactly at 3 points × 2 σ. The Hankel identities are symbolic over ℂ. Team CI: see the commit
-  follow-up below.
+  ring was extracted exactly at 3 points × 2 σ. The Hankel identities are symbolic over ℂ. Team CI run 47374685128 on
+  4bb472b: ✅ PASS (this check 20.4 s; all s1 checks pass).
 - Dead ends: none new. The other temporal T-tie direction TA + TB (Γ = i(1 + γ₀)/16) is excluded by C13 on any open
   source set. Prior work: nothing archived on a T-tied v61 join; the v46 Fock chemical potential is unrelated. No
   shared-Queue item taken.
