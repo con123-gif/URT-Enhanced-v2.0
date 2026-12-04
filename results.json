@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T20:37:30Z",
- "run_id": "47420244010",
- "sha": "4127b6a028a853ea49a5c6cc3549371d131cf6e3",
+ "time": "2026-12-04T20:54:28Z",
+ "run_id": "47423143873",
+ "sha": "43f337ab2a8195a94bfe60203a2f211af7334a3a",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.04,
-   "tail": "team structure: 8 lanes, 21 checks, 1 jobs, 0 violations",
-   "run_id": "47420244010",
+   "tail": "team structure: 8 lanes, 22 checks, 1 jobs, 0 violations",
+   "run_id": "47423143873",
    "carried": false
   },
   {
@@ -226,7 +226,7 @@
    "wall": 22.19,
    "tail": "  so K_{zeta T} = U K_T U^-1 (U unitary, |zeta| = 1): every clock-mode-symmetric functional of K_T is mu_24-invariant\n  mu_24 acts freely on End_C(C^64) minus 0; a clock-mode-symmetric principle selects at most a mu_24-orbit {zeta^k T}; only a principle that fixes a clock mode (e.g. a static source in mode 0) can break it\nPart N \u2014 the branch: deck group n -> n + k versus the automorphisms of the recurrence\n  the deck group Z is simply transitive on the n-slot and preserves every integer-time constraint; the recurrence's own automorphisms act trivially on it. n is swept only for integer-time principles\nPart K \u2014 the scale; Part C \u2014 c and KMS\n  a: units act simply transitively; KMS states of aF depend only on beta a. dt: no unit action; detailed balance at every dt. c: no generator moves c; KMS holds for every (beta, c) with a unique state, so it imposes nothing on c\nPart S \u2014 the slot table\n  base                 | dictionary relabellings A5 x <I,R,S> (Q24)           | trivial on B = {1,3,5,X}; transitive inside each orbit | not swept\n  lift (all branches)  | lift involutions (Z2)^32; <I,R,S> (time reversal R)  | simply transitive on 2^32 lifts              | swept for (Z2)^32-invariant principles (MaxEnt); A5 x <I,R,S>: no fixed lift (Q61)\n  lift over X          | Stab(Lik) = (Z2)^4                                   | simply transitive on the 16 tied lifts       | swept for Lik-invariant principles\n  c                    | none                                                 | trivial                                      | not swept\n  T                    | 24-periodic large gauge mu_24                        | free on T != 0                               | swept to mu_24-orbits for clock-mode-symmetric principles\n  n                    | deck group Z                                         | simply transitive                            | swept for integer-time principles; not for generator-level ones\n  R                    | none                                                 | trivial (2 vs 48 frequencies, Q59 C4)        | not swept\n  kappa: a             | units R_>0                                           | simply transitive on (0, inf)                | swept for unit-free principles\n  kappa: dt            | none                                                 | trivial (stochastic endpoint 1/r_max)        | not swept\n\nSUMMARY  Lemma: an S-invariant principle selects a union of S-orbits; a unique selection is S-fixed.\nSUMMARY  Swept: lifts by (Z2)^32 (fixed point Q2/2 only), the X-tie by (Z2)^4, T by mu_24, n by the deck group\nSUMMARY  (integer-time principles), a by units. Not swept: base orbits, c, R, dt: these need principle tests.\nSUMMARY  MaxEnt (no potential) = Q2/2: no lift, no dictionary, no c. KMS: a unique Gibbs state for every\nSUMMARY  (beta, c), so KMS imposes nothing on c; on a it sees only beta a; on the parity mode only beta c.\ntotal 21.6 s\n\nPASS (structural lemma: slot-by-slot action of S; MaxEnt and KMS corollaries, exact)",
    "run_id": "47420244010",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.channel_resolved_susceptibility",
@@ -255,6 +255,20 @@
    "tail": "      mean       P   P   -   P   P   P   -   -   -\n      var        P   P   -   -   P   P   -   -   -\n      h_eff*     P   P   -   P   P   P   -   P   -\n  PASS B2 bidegrees (source weight, scale dimension): chi (1,-1), m1 (1,1), m2 (1,2), kappa (-1,1), mean (0,1), var (0,2)\n  PASS B3 among the six, exactly two minimal axiom sets select a single observable, and they select DIFFERENT ones: {CL-int} -> normalized mean; {CL-ext, RG-W} -> static compliance. No other single axiom selects exactly one\n  PASS B4 none of the six is scale-invariant (RGi) and none is a function of LSZ pole data (P)\n  PASS B5 none of the six is both static-RG invariant and source-normalisation invariant\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 1+2 (symbolic)\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 2+1 (symbolic)\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 2x2 instance\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 5x5 instance\n  PASS C3 on H=[[2,1],[1,2]], b=e1 ((H^k)_11 = (3^k+1)/2 vs reduced (3/2)^k), among m_k, k=-3..3, exactly m_-1 and m_0 survive static reduction\n  PASS C4 the archived measure reduces (onto the source line) to m0*delta(h_eff), h_eff = m0/chi = 80916668/4356285 (source-weighted harmonic mean of the poles)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (1,1)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (3/7,11/2)\n  PASS C5 (t,s) maps (1,1) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (1,1) to (3/7,11/2)\n  PASS C5 (t,s) maps (3/7,11/2) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (3/7,11/2) to (1,1)\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('266/15', '4') and ('1', '1')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('389/20', '2') and ('5', '7/3')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('1/2', '9') and ('40', '1/5')\n  PASS C7 on Q82 orbit 1, h_eff(c) = 72*(c + 12)*(3*c + 40)*(11*c + 120)/(1691*c**2 + 40800*c + 244800); chi(c) strictly decreasing in c, so h_eff(c) is strictly increasing (h_eff(0) = 288/17): its value is fixed only once the chronology coefficient c is\n  PASS C8 h_eff(c) is non-constant in c\n  PASS C9 the mean-value cluster property also holds for h_eff (p=-1) and the RMS power mean (p=2); on the archived data the three differ (1117/60, 80916668/4356285, sqrt(500201/1440)), so CL-int does not select outside the six",
    "run_id": "47393852751",
    "carried": true
+  },
+  {
+   "id": "s3.rho_dictionary_census",
+   "lane": "s3",
+   "problem": "P3.1",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-04_s3_rho_dictionary_census",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 17.08,
+   "tail": "  ok exact order on (0, oo): 56 classes (6 functions) above D0 for all c > 0, 680 (64) below for all c > 0, 24 (3) cross it exactly once (4 from above, 20 from below); with D0's own 8: 768\n  ok rho_D(oo) = q/(a(p - m1)): D0 891/800; over all classes from 863/1752 to 2613/2072\n  ok 72 of the 74 functions are strictly monotone on c > 0; 2 have exactly one interior critical point\n  ok for every class and every c >= 0: 863/1752 < rho_D(c) < 2613/2072 (Sturm counts; both bounds are the c -> oo limits of two classes, so they are sharp and not attained)\nPart 5: archive cross-checks (Q82 2c; the 2026-11-10 Kbar poles)\n  ok equal 2+2 P3 split ((4,2,2,0) pattern) on exactly 272 classes, 34 Q24 orbits, 14 pole sets: agrees with Q82 2c\n  ok archived poles at c = 1: 16 + 26/15 = 266/15 and 18 + {29/20, 31/20} = {389/20, 391/20}\n  ok that pole/weight tuple occurs on exactly 32 classes, none selected (Q82: 32 classes)\n  ok rho_arch(1) = 152099/138320 now from the operator; rho_D0(1) = 152091/135200\nPart 6: scope -- the n-step chronologies Abar^(n) = Reynolds[(I - Q^n)^T (I - Q^n)] (Q86), n = 2..6\n  ok d/dc <s, (h + cT)^-1 s> at c = 0 is -<s, T s>/h^2 (generic symmetric T, any Krylov dimension)\n  ok hence rho'(0) = m1/16 - 9a/128 for ANY A5-equivariant Walsh-preserving chronology: first moments suffice\n  ok n = 2: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 3: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 4: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 5: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 6: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok D0 first moments (a, m1) in Abar^(n) units: (11/10, 6/5) at n = 2; (1, 1) at n = 5 and 6\n  ok for n = 2..6 NO class is stationary (rho'^(n)_D(0) != 0 for all 768 classes, D0 included): the characterisation of the selected orbit by stationarity holds for the one-step chronology n = 1 only\nCensus table (census.md): regenerated from the exact data above and compared with the committed file\n  ok census.md (74 rows) equals the table regenerated from this run\nValues:\n  D0 (selected):  rho(c) = 9/8 - 9c^2/(800(c+12)^2) in (891/800, 9/8] for c >= 0; stationary at c = 0\n  all classes:    rho_D(0) = 9/8; rho_D(oo) in [863/1752, 2613/2072]; 74 functions\nPASS: s3.rho_dictionary_census, 49 exact checks, 16.6 s",
+   "run_id": "47423143873",
+   "carried": false
   },
   {
    "id": "s4.a5_brackets_jacobi",

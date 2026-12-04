@@ -1,0 +1,63 @@
+Part 0: provenance and well-definedness
+  ok 768 proper-A5 classes; D0 = (0,2,4,6,10,9) in the 8 Q64-selected classes, which form one Q24 orbit
+  ok int64 twirl of this certificate equals hidden8.abar240 (object-exact) on D0
+  ok ... and on the first class representative
+  ok the 60 code rotations form a group
+  ok for all 46,080 signed dictionaries D' = g.D: idx_{D'} = (code rotation g) o idx_D, so A_{D'} is a rotation conjugate of A_D and Abar_{D'} = Abar_D: rho is a class function
+  ok the hidden source is D-independent: P5 source S5 in Walsh 2, P3 source S3 in Walsh 3
+  ok H = 16 on Walsh 2, 18 on Walsh 3
+  ok U_h isometric on the hidden 8: S_s^T S_s' = 2 d^2 delta_ss' P_s (d = 30)
+Part 1: exact per-class Krylov data on all 768 classes
+  ok every Abar_D is symmetric and commutes with the Walsh-2 and Walsh-3 projectors (K_c-invariant blocks)
+  ok every class: Abar_D S5 = a_D S5 exactly (P5 channel: one pole 16 + a_D c)
+  ok every class: Abar_D^2 S3 = p_D Abar_D S3 - q_D S3 exactly on all 20 columns
+  ok every class: S3^T Abar_D S3 = m1_D S3^T S3 as 20x20 matrices (Schur form of the first moment)
+  ok no class is degenerate: the P3 source is never an Abar eigenvector (two distinct P3 poles always)
+  ok every class: a > 0, p > 0, q > 0, p^2 > 4q: poles 16 + a c, 18 + mu+- c real, distinct, K_c > 0 on the source for c >= 0
+  ok D0: (a, p, q, m1) = (4/3, 3, 891/400, 3/2) as certified before
+Part 2: closed form for every class and every c >= 0 (Krylov algebra, symbolic once)
+  ok (h + c t)^-1 = alpha + beta t modulo t^2 - p t + q, alpha = (h + p c)/Delta, beta = -c/Delta, Delta = h^2 + h p c + q c^2
+  ok with S^T A S = m1 S^T S: S^T (h + c Abar)^-1 S = [(h + (p - m1) c)/Delta] S^T S, so y3 = (18 + (p - m1)c)/(324 + 18pc + qc^2)
+  ok class (0, 2, 10, 6, 8, 5): direct exact inversion of K_1 on Walsh 2+3 gives 7760/152071 P3 + 30/517 P5 (rho = 456213/401192) = closed form
+  ok class (0, 3, 5, 11, 7, 9): direct exact inversion of K_1 on Walsh 2+3 gives 7920/152063 P3 + 30/553 P5 (rho = 152063/145992) = closed form
+  ok class (0, 2, 4, 8, 7, 10): direct exact inversion of K_1 on Walsh 2+3 gives 7840/155231 P3 + 30/527 P5 (rho = 465693/413168) = closed form
+Part 3: the classification
+  ok no cancellation: every rho_D is a reduced (2,2) rational function
+  ok exactly 74 distinct rational functions rho_D(c) over the 768 classes
+    multiplicity spectrum (classes per function: number of functions): {48: 1, 40: 1, 32: 1, 16: 16, 12: 12, 8: 19, 4: 24}
+  ok multiplicities: 48^1 40^1 32^1 16^16 12^12 8^19 4^24 (74 functions, 768 classes)
+  ok rho_D is invariant under I (complement) and R (reversal), not under S; constant on 20 of 96 Q24 orbits
+  ok rho_D(0) = 9/8 for every class: at c = 0 the dictionary drops out
+  ok rho'_D(0) = m1/16 - 9a/128 = (9/8)(m1/18 - a/16)
+  ok rho'_D(0) = 0 exactly on the 8 Q64-selected classes (and on no other class)
+  ok a_D = 4/3 (P5 pole 16 + 4c/3) exactly on the 8 selected classes
+  ok rho'_D(0) > 0 on 60 classes (7 functions), < 0 on 700 classes (66 functions)
+  ok equivalently: U^T (12 Abar_D - H) U = 0 on the hidden 8 iff D is selected; for no other class is U^T Abar U proportional to U^T H U (= 16 P5 + 18 P3)
+Part 4: order of every rho_D relative to rho_D0 on (0, oo), exact
+    always above D0: 6 functions / 56 classes; always below: 64 / 680; crossing once: 3 / 24 (above-then-below 4, below-then-above 20)
+  ok D0 is never extremal for any c > 0: some class lies strictly above rho_D0 and some strictly below on all of (0, oo)
+  ok exact order on (0, oo): 56 classes (6 functions) above D0 for all c > 0, 680 (64) below for all c > 0, 24 (3) cross it exactly once (4 from above, 20 from below); with D0's own 8: 768
+  ok rho_D(oo) = q/(a(p - m1)): D0 891/800; over all classes from 863/1752 to 2613/2072
+  ok 72 of the 74 functions are strictly monotone on c > 0; 2 have exactly one interior critical point
+  ok for every class and every c >= 0: 863/1752 < rho_D(c) < 2613/2072 (Sturm counts; both bounds are the c -> oo limits of two classes, so they are sharp and not attained)
+Part 5: archive cross-checks (Q82 2c; the 2026-11-10 Kbar poles)
+  ok equal 2+2 P3 split ((4,2,2,0) pattern) on exactly 272 classes, 34 Q24 orbits, 14 pole sets: agrees with Q82 2c
+  ok archived poles at c = 1: 16 + 26/15 = 266/15 and 18 + {29/20, 31/20} = {389/20, 391/20}
+  ok that pole/weight tuple occurs on exactly 32 classes, none selected (Q82: 32 classes)
+  ok rho_arch(1) = 152099/138320 now from the operator; rho_D0(1) = 152091/135200
+Part 6: scope -- the n-step chronologies Abar^(n) = Reynolds[(I - Q^n)^T (I - Q^n)] (Q86), n = 2..6
+  ok d/dc <s, (h + cT)^-1 s> at c = 0 is -<s, T s>/h^2 (generic symmetric T, any Krylov dimension)
+  ok hence rho'(0) = m1/16 - 9a/128 for ANY A5-equivariant Walsh-preserving chronology: first moments suffice
+  ok n = 2: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes
+  ok n = 3: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes
+  ok n = 4: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes
+  ok n = 5: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes
+  ok n = 6: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes
+  ok D0 first moments (a, m1) in Abar^(n) units: (11/10, 6/5) at n = 2; (1, 1) at n = 5 and 6
+  ok for n = 2..6 NO class is stationary (rho'^(n)_D(0) != 0 for all 768 classes, D0 included): the characterisation of the selected orbit by stationarity holds for the one-step chronology n = 1 only
+Census table (census.md): regenerated from the exact data above and compared with the committed file
+  ok census.md (74 rows) equals the table regenerated from this run
+Values:
+  D0 (selected):  rho(c) = 9/8 - 9c^2/(800(c+12)^2) in (891/800, 9/8] for c >= 0; stationary at c = 0
+  all classes:    rho_D(0) = 9/8; rho_D(oo) in [863/1752, 2613/2072]; 74 functions
+PASS: s3.rho_dictionary_census, 49 exact checks, 16.6 s

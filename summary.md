@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-04T20:37:30Z · [run 47420244010](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47420244010) · `4127b6a` · push · checkpoint #36
+2026-12-04T20:54:28Z · [run 47423143873](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47423143873) · `43f337a` · push · checkpoint #37
 
-21 checks · 2 run now · 21 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+22 checks · 2 run now · 22 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 33 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 34 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 1 | 0.54s |
 | redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 4 | 0.13s |
 | redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 3 | 3.14s |
@@ -21,9 +21,10 @@
 | s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass ↻ | 2 | 35.94s |
 | s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 6 | 47.24s |
 | s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 4 | 23.88s |
-| s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass | 1 | 22.19s |
+| s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass ↻ | 1 | 22.19s |
 | s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass ↻ | 2 | 2.37s |
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 3 | 3.13s |
+| s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass | 1 | 17.08s |
 | s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass ↻ | 4 | 30.16s |
 | s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 4 | 0.8s |
 | s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 4 | 1.44s |
