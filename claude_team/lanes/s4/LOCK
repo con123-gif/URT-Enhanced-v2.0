@@ -1,6 +1,6 @@
 {
  "lane": "s4",
- "since": "2026-12-04T16:51:13Z",
- "session": "94e3967e-1ffa-5e16-8190-c263db9761bb",
- "target": "P4.3: face Hodge operator W on the hidden 8 \u2014 is W/\u221a15 an A5-equivariant complex structure, and is the native algebra it generates u(4)?"
+ "since": "2026-12-04T20:51:24Z",
+ "session": "8a6bd887-2f46-592b-bf5d-51276bf9a033",
+ "target": "P4.3: face Hodge W on the hidden 8 \u2014 is J=W/sqrt15 an A5-equivariant complex structure; Lie algebra with hidden-compressed face operators vs centraliser u(4)"
 }
