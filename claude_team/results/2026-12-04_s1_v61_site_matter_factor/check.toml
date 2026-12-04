@@ -1,0 +1,7 @@
+id = "s1.v61_site_matter_factor"
+lane = "s1"
+problem = "P1.2"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
