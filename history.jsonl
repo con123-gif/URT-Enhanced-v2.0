@@ -16,3 +16,4 @@
 {"time": "2026-12-04T11:23:21Z", "run_id": "47324621607", "sha": "05a2f31a8e1feb642d65b391921970bfdfadf361", "verdict": "PASS", "ran": ["infra.team_structure", "s1.v61_link_dressed_deformations"], "failing": []}
 {"time": "2026-12-04T11:39:09Z", "run_id": "47326860525", "sha": "39ae716aa5671c95bd41e7fcc300acf158eebd55", "verdict": "PASS", "ran": ["infra.team_structure", "s2.gate_a_c_fibre", "s2.gate_a_ledger", "s2.gate_a_lift_fibre"], "failing": []}
 {"time": "2026-12-04T11:41:36Z", "run_id": "47327286694", "sha": "3b2898f05a80e8f7c158f7400d1c397512b1819a", "verdict": "PASS", "ran": ["infra.team_structure", "s2.gate_a_lift_fibre"], "failing": []}
+{"time": "2026-12-04T15:21:36Z", "run_id": "47363745961", "sha": "da0284775f2062f5dde4914c82a11f43bd0c6cdb", "verdict": "PASS", "ran": ["infra.team_structure", "s1.v61_wilson_family_pole"], "failing": []}

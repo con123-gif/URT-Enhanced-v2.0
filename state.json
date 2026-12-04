@@ -1,7 +1,7 @@
 {
- "runs": 18,
+ "runs": 19,
  "passes": {
-  "infra.team_structure": 17,
+  "infra.team_structure": 18,
   "s4.gl4_colour_closure": 2,
   "redteam.omega_m_look_elsewhere": 1,
   "s1.map_spec": 1,
@@ -11,8 +11,9 @@
   "s4.a5_brackets_jacobi": 2,
   "redteam.review_s4_gl4_colour_closure": 1,
   "s1.v61_link_dressed_deformations": 1,
-  "s2.gate_a_lift_fibre": 2
+  "s2.gate_a_lift_fibre": 2,
+  "s1.v61_wilson_family_pole": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-04T11:41:36Z"
+ "last_time": "2026-12-04T15:21:36Z"
 }
