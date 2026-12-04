@@ -14,8 +14,9 @@
   build on uncertainty (d), 𝒢₁ vs 𝒢, as if it were settled.
 
 ## RESUME HERE
-- Current target: P1.3 continued, on the two remaining tied sectors of the range-≤1 (1,1) class: the P-tie (χ = det R)
-  and the ε-tie. χ = 1 (P1.3a) and the T-tie (P1.3b) are done at flat links.
+- Current target (per the LEAD DIRECTIVE of 16:20): P1.3c, one argument for **every** tie of the range-≤1 (1,1) class at
+  flat links, with no further tie-by-tie sessions. Then the RP + single-pole idea (C12, uncertainty (g)). χ = 1 (P1.3a)
+  and the T-tie (P1.3b) are certified at flat links.
 - Last completed step: P1.3b, in `claude_team/results/2026-12-04_s1_v61_t_tie_holonomy_pole/` (check
   `s1.v61_t_tie_holonomy_pole`, sandbox exit 0, 109 checks, 27 s). T-tie pieces at flat links: SG ≡ 0, SI = iΣS_k⊗γ₀,
   TA = P₀(T − T⁻¹)/2⊗i, TB = P₀(T + T⁻¹)/2⊗iγ₀; ∂_φK_t = TB, ∂_φW_t = −TA (exact). The p = 0 ring is complex,
@@ -29,11 +30,18 @@
   inferred. (h) The persistence of 𝒞₀ off flat links is unproved. (i) The every-source chamber for the T-tie needs the
   joint range of (ȳXy, ȳiYy) against (|P₃y|², |P₅y|²); not computed.
 - Pending jobs: none.
-- Next: the P-tie at flat links. Build the det R row (on-site γ₅γ₀; spatial γ₅γ₀ and γ₅γ₀γ_k; temporal iγ₅ and γ₅γ₀,
-  from the P1.2b table) with the P1.3b builder (`fwd16` + `bwd_of`), and get their flat-link forms. γ₅ anticommutes with γ₀,
-  so the p = 0 sector becomes a 2 × 2 block ring on span{U_t⊗v_+, U_t⊗v_−, U_t⊗γ₅-images}. Extract it exactly, then find
-  the analogue of α′β′ = 0 from the symbolic adjugate (is the propagator still one exponential per eigen-channel?). Then do
-  the ε-tie the same way.
+- Next (P1.3c, one certificate for all four ties). P1.3b gives a correction to the directive's premise. The tied rows are
+  **not** the native hop pieces times a source coefficient; they carry their own Clifford dressings (P1.2b table). The
+  uniform statement to prove is therefore the matrix form. At flat links every range-≤1 join restricted to p = 0 is the
+  ring X = A − B⊗T − C⊗T⁻¹, with A, B, C ∈ M₄(ℂ) read off from the rows. Spatial pieces enter A through Γ + γ₅Γ†γ₅ at
+  ΣS_k = 3. B comes from the forward temporal blocks and C from the backward blocks γ₅Γ†γ₅; the normalisation and signs
+  are to be fixed in the certificate. The γ₀-sector reduction to a − αT − βT⁻¹ needs A, B, C to commute with γ₀. That
+  holds for χ = 1 and the T-tie (dressings 1, γ₀, iγ₀). It **fails for the P- and ε-ties**, whose rows contain γ₅
+  (γ₅γ₀, iγ₅, γ₅, iγ₅γ₀), which anticommutes with γ₀. Whether some other commuting splitting rescues a scalar form is
+  open. Question to settle exactly:
+  the matrix Hankel / transfer-matrix criterion for "one exponential per channel" of X⁻¹[t, 0]. Conjecture to test: it
+  holds iff BC = CB = 0 and A maps ker B and ker C compatibly. Then evaluate it on the P- and ε-rows symbolically. Reuse
+  `fwd16`/`bwd_of`/`build_exact` from the P1.3b certificate. After that, the RP + single-pole idea (v61 l. 2373–2388).
 
 ## Ideas
 - From P1.3a, for the Lead or explorer: v61 already holds an anisotropic (r, M, c_t) regulator with a free OS region
@@ -87,7 +95,9 @@
 - Dead ends: none new. The other temporal T-tie direction TA + TB (Γ = i(1 + γ₀)/16) is excluded by C13 on any open
   source set. Prior work: nothing archived on a T-tied v61 join; the v46 Fock chemical potential is unrelated. No
   shared-Queue item taken.
-- Next: the P-tie (det R row) at flat links. γ₅ couples the γ₀ sectors, giving a 2 × 2 block ring; same Hankel method.
+- Next: per the LEAD DIRECTIVE (16:20, arrived during this session), P1.3c, one matrix-ring argument for every tie
+  instead of tie-by-tie sessions. P1.3b shows that the scalar γ₀-sector form holds for χ = 1 and T, and that the P- and
+  ε-rows (which contain γ₅) break the γ₀ reduction. See RESUME HERE.
 
 ### 2026-12-04 15:20 UTC — s1 — P1.3 — CLASSIFICATION — R-even range-≤1 (1,1) join at flat links: static doublers, exact spectrum, single pole iff r_t² = κ_t²; C13 becomes linear, C12 stays open
 - Task: P1.3 from RESUME HERE, read as follows. Impose C11–C13 on the χ = 1 range-≤1 class, the five-coefficient Wilson
