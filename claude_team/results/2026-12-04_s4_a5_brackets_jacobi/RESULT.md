@@ -5,7 +5,7 @@
 - Type: CLASSIFICATION
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-04 (exit 0, 19.3 s; also through `team_ci.py run --only`, pass 18.5 s); team CI: pending (see commit run)
+- Executed: sandbox 2026-12-04 (exit 0, 19.3 s; also through `team_ci.py run --only`, pass 18.5 s); team CI: pass, run [47322610174](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47322610174) on commit 18dac22 (23.3 s)
 - Check: `s4.a5_brackets_jacobi`
 
 ## Statement
