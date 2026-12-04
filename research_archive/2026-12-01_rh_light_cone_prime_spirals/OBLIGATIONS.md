@@ -4374,3 +4374,73 @@ for d in [1e-2,1e-3,1e-4,1e-5]:
 ~~~
 
 Physical discriminator: calibrated reciprocal slider and two free orientation transducers, independently map spring extension law and angle eta, uniformly prepare angles and ellipse momenta at fixed E, measure first-excursion reach fractions and shotwise energy. Predict R F grows logarithmically at exact orthogonality, saturates for fixed tilt; compare squared projection, coplanar, random tilt. Finite travel, nonideal transducer, friction, angle error, finite horizon, sampling and nonuniform flux limit applicability. Investigator selected planes and coupling; no spontaneous generation, no arithmetic spectrum, no lab validation or independent CI replay. Scoped exact mathematics pending independent audit. No substantial fundamental discovery or broad RH-as-physics falsification. Manager handoff: audit two-rotor ellipse flux and singular log coefficient, separate geometry from arithmetic and log aperture from time. RESUME HERE: retire prescribed aperture sweeps; only investigate a native dynamical mechanism maintaining singular alignment without imposing it, with independent observable distinct from first-excursion survival. P1/G1 OPEN. No notification warranted.
+
+
+## P-I61 — 2026-12-04 — shrinking alignment error does not mean vanishing transverse energy
+
+Status: exact variational and fixed-time perturbation results, CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING in stated model; independent audit requested, not promoted to manuscript. Preflight: AGENTS, RESEARCH_STATE, RESEARCH_LOG, RESEARCH_PROTOCOL, CONTINUITY, BOARD M61 4aa689d6af3c7d50d115e170ca18e0aca9ce739d, CERTIFICATION C67 2bf4ea59fb9b96fc8b473265a09c15a7c7f58026, MANUSCRIPT 6bc0abe48739b798582899d4c52ed0feffee634b and OBLIGATIONS 56963f4c08389386db5a68ea60bdafb03976ca06 relevant passages read. Root CI summary 2026-12-04 07:51:09Z, 127e8d2 PASS, unrelated to I61. Searched BOARD, OBLIGATIONS, SPIRAL_INTERACTIONS for adiabatic invariant, parabolic cylinder, transverse stability, ballistic action, quartic channel: prior I59/I60 exact flux, M58/C44 compact-mode transverse Floquet analyses and moving-mirror invariants are distinct. No exhaustive auxiliary retrieval or original historical transcript recovered; user supplied recovered arithmetic framework. Integrates M60/C67 and I60 exact manager-audited scopes only. M61 static constitutive comparison provisional. No old records, protected workflows, gates or schedules modified.
+
+Physical model: same I60 two-rotor reciprocal spring transducer, generalized to extension L(q/L)^m b with reference length L, m=1 native linear extension, m=2 power-law control. H=P²/(2M)+p1²/(2I1)+p2²/(2I2)+(k L²/2)(q/L)^(2m)b². k has energy/length² units; b dimensionless. All calculations below in consistent units M=I1=I2=k=L=v=1, initial q=0, P=1. Exact balanced solution q=vt, theta=theta0,beta=beta0 with b=0 and angular momenta zero. The rotor angles are released, not servo-driven. Linearized normal coordinate u along mass-normalized gradient of b at that root satisfies u''+g² t^(2m)u=0, g=norm grad b in normalized units. More generally g²=k L²(v/L)^(2m) grad(b)^T diag(1/I1,1/I2) grad(b), units time^(-2m-2); tangential variation is free to first order, slider perturbation decouples at first order. No imposed frequency list or primes.
+
+For g>0, initial normal displacement 1 and zero velocity, set nu=1/[2(m+1)], z=g t^(m+1)/(m+1), c=Gamma(1-nu)[g/(2(m+1))]^nu. Exact regular solution u=c sqrt(t) J_(-nu)(z), u'=-c g t^(m+1/2) J_(1-nu)(z). The general solution includes sqrt(t) J_(+nu)(z) for nonzero initial velocity. Bessel large-z asymptotics give u=O(t^(-m/2)), u'=O(t^(m/2)), and normal variational energy E_n=(u'^2+omega²u²)/2, omega=g t^m, satisfies E_n/omega -> c²(m+1)/pi>0 for the stated preparation. Thus declining angular amplitude is compatible with growing transverse energy, not an attracting balanced state. The linearized model draws energy from the reference trajectory only at second order; taking t->infinity at fixed nonzero physical perturbation is invalid. No nonlinear infinite-time escape or turning estimate inferred from this linearized asymptotic.
+
+At ordinary root theta=pi/2,beta=0, grad b=(-1,eta), g=sqrt(1+eta²). For small prepared normal angular offset epsilon, zero angular momenta, fixed observation T, smooth ODE dependence gives b(t)=epsilon*g*u(t)+O_T(epsilon²), q=t+O_T(epsilon²), and exact slider equation Pdot=-m q^(2m-1)b². Hence limit (1-P(T))/epsilon² = integral_0^T m t^(2m-1)g² u(t)² dt>0. At orthogonal nodal crossing eta=0, theta=beta=pi/2, grad b=0, the linear angular stiffness vanishes. Equal angular offsets epsilon/sqrt(2) and zero angular momenta give b=epsilon²/2+O_T(epsilon^4), angular acceleration O_T(epsilon³), q=t+O_T(epsilon^4). Thus limit (1-P(T))/epsilon^4=T^(2m)/8. Exact local asymptotic at fixed T, no uniformity as T grows. The regular roots have chirped normal motion and quadratic momentum loss; the singular intersection is linearly neutral and has quartic loss under this preparation. This is a distinct time-domain receiver prediction rather than a new aperture survival calculation; no evidence of spontaneous maintenance of singular alignment, and no physical-time logarithmic spectrum.
+
+Executed local Python NumPy/SciPy (OPENBLAS_NUM_THREADS=1 python /tmp/i61.py): six variational integrations against Bessel exact solution (three gradients, two power controls), 40 full reciprocal Hamiltonian trajectories (five configurations x four offsets x two tolerances). No fitting. All assertions passed. Max variational absolute/normalized velocity error 6.74898491661265e-10, finite-terminal-time relative action-asymptote error .0016367330790367784, absolute energy error 2.2746121652872375e-10 (E=.5), scaled refinement discrepancy 2.842170943040401e-7. Normal g=1,m=1 J at T=16 .4773587253 versus predicted limit .4779887975. At T=5, predicted scaled momentum loss and computed at epsilon=.005: regular orthogonal 2.3515433551 vs 2.3515156014; golden tilt phi^-2 2.6832055012 vs 2.6831690598; random eta .8153750763694244 3.5047899274 vs 3.5047085999; coplanar m=2 26.4936496997 vs 26.4944672969; singular orthogonal crossing 3.125 vs 3.1222647578 (scaled by epsilon^4). At cross eps=.04,.02,.01,.005 measured [2.958853621,3.081771812,3.114082370,3.122264758]. Golden and random controls alter coefficients, not the regular quadratic order. Exact executed source:
+
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp, simpson
+from scipy.special import jv, gamma
+rng=np.random.default_rng(611204)
+phi=(1+np.sqrt(5))/2
+# M=I1=I2=k=L=v=1; initial q=0, qdot=1; normalized time.
+# Normal variational equation u''+g^2 t^(2m)u=0.
+def linear(t,g,m):
+    t=np.asarray(t); z=g*t**(m+1)/(m+1); nu=1/(2*(m+1)); c=gamma(1-nu)*(g/(2*(m+1)))**nu
+    u=c*np.sqrt(t)*jv(-nu,z)
+    du=-c*g*t**(m+.5)*jv(1-nu,z)
+    return u,du
+# generic power-law transducer controls; compare exact action asymptote and numerical variational solver
+max_lin=max_act=0
+for g in [1,np.sqrt(1+phi**-4),np.sqrt(1+rng.uniform(0,1)**2)]:
+ for m in [1,2]:
+    T=16 if m==1 else 8
+    ts=np.linspace(.01,T,1001)
+    a=solve_ivp(lambda t,x:[x[1],-g*g*t**(2*m)*x[0]],(0,T),[1,0],rtol=2e-11,atol=2e-12,dense_output=True,max_step=.03)
+    assert a.success
+    u,du=linear(ts,g,m); x=a.sol(ts)
+    max_lin=max(max_lin,np.max(abs(x[0]-u)),np.max(abs(x[1]-du))/max(1,np.max(abs(du))))
+    # leading asymptotic action, normal energy/frequency
+    tt=np.array([T]); u,du=linear(tt,g,m); w=g*tt**m; J=(du*du+w*w*u*u)/(2*w)
+    nu=1/(2*(m+1));c=gamma(1-nu)*(g/(2*(m+1)))**nu; target=c*c*(m+1)/np.pi
+    max_act=max(max_act,float(abs(J[0]/target-1)))
+    print('normal',g,m,'action',J[0], 'asymptote',target)
+assert max_lin<2e-8 and max_act<.01
+# Fully reciprocal slider + two rotor dynamics. For regular root n=gvec/|gvec|, b≈g*eps*u.
+# At crossing eta=0, b≈eps^2/2 for equal angle offsets eps/sqrt(2).
+# Momentum decrement at fixed time scales eps² or eps⁴, exact leading coefficient integral.
+T=5.; epss=[.04,.02,.01,.005]; max_energy=0.; max_ref=0.
+for tag,eta in [('uniform',0.),('golden',phi**-2),('random',rng.uniform(.1,.9)),('coplanar',1.),('cross',0.)]:
+ cross=tag=='cross'; m=1 if tag!='coplanar' else 2
+ base=np.array([np.pi/2,np.pi/2 if cross else 0.]); gvec=np.array([-1.,eta]);g=np.linalg.norm(gvec);n=np.array([1.,1.])/np.sqrt(2) if cross else gvec/g
+ tt=np.linspace(.00001,T,10001);u,_=linear(tt,g,m)
+ leading=T**(2*m)/8 if cross else simpson(m*tt**(2*m-1)*g*g*u*u,x=tt)
+ vals=[]
+ for e in epss:
+    def f(t,z):
+      q,P,a,b,pa,pb=z; c1,c2=np.cos([a,b]);s1,s2=np.sin([a,b]);w=c1*c2+eta*s1*s2;d1=-s1*c2+eta*c1*s2;d2=-c1*s2+eta*c1*c2
+      return [P,-m*q**(2*m-1)*w*w,pa,pb,-q**(2*m)*w*d1,-q**(2*m)*w*d2]
+    initial=[0.,1.,*(base+e*n),0.,0.]; out=[]
+    for tol in [2e-10,2e-12]:
+      a=solve_ivp(f,(0,T),initial,rtol=tol,atol=tol*.01,max_step=.025,dense_output=False); assert a.success
+      q,P,x,y,px,py=a.y; w=np.cos(x)*np.cos(y)+eta*np.sin(x)*np.sin(y); E=(P*P+px*px+py*py+q**(2*m)*w*w)/2
+      max_energy=max(max_energy,float(np.max(abs(E-.5))));out.append((1-P[-1])/e**(4 if cross else 2))
+    max_ref=max(max_ref,abs(out[0]-out[1])/leading); vals.append(out[-1]);
+ print(tag,'eta',eta,'m',m,'predicted',leading,'measured',vals)
+ assert abs(vals[-1]/leading-1)<.02,(tag,vals,leading)
+assert max_energy<1e-8 and max_ref<1e-4
+print('max variational error',max_lin,'max asymptotic relative action error',max_act,'max energy absolute error',max_energy,'max scaled refinement',max_ref,'full trajectories',5*4*2)
+~~~
+
+Physical prediction: in I60's calibrated transducer, release slider with fixed measured momentum and both rotors resting; independently set offsets in the regular-root normal direction or equal offsets from the orthogonal crossing. Simultaneously measure angular displacement/velocity, slider impulse and conserved total mechanical energy. At fixed observation duration halving initial offset quarters regular momentum loss but reduces crossing loss by sixteen; normal oscillation frequency should chirp as q^m while small normal amplitude shrinks, even while its perturbative energy grows. Distinguish generic power-law, golden and random tilt. Finite time, measurement resolution (quartic tiny impulse), friction, finite travel, geometrically selected tilt, ideal reciprocal cam law, small-perturbation range and finite integration tolerance limit the test. No laboratory validation, rigorous numeric enclosure, independent CI replay or proof of global nonlinear instability. No substantial fundamental discovery or decisive falsification of broader RH-as-physics hypothesis. Manager handoff: audit Bessel normalization/action coefficient and fixed-time smooth dependence, particularly quartic crossing response; do not confuse small angle with energy stability or extrapolate linearized growth indefinitely. RESUME HERE: retire fixed transducer alignment as a fundamental selector; consider independent actual orientation generation or full energy-conserving free geometry rather than more chirp/profile sweeps. P1/G1 OPEN. No notification warranted.
