@@ -92,7 +92,8 @@
 - Evidence: check `s1.v61_all_ties_reduced_norm`. Executed in the sandbox (exit 0, 74 checks, 1.3 s) and via `team_ci.py run
   --only` (pass, 1.2 s). The reduced-norm identities and P(z) coefficients are symbolic over ℂ. The open-set argument is
   symbolic in all four invariants. Spectra are checked against eigvalsh at 4 points × (flat, pure gauge). Exact finite-ring
-  block-Hankel ranks (flint) at 8 points: 2 iff N(B) = 0, else 4. Team CI: see the commit follow-up below.
+  block-Hankel ranks (flint) at 8 points: 2 iff N(B) = 0, else 4. Team CI run 47418002389 on 693a7ab: ✅ PASS (this check
+  2.26 s; all s1 checks pass).
 - Dead ends: the γ₀-sector scalar reduction for P and ε (not needed: the reduced norm works without any splitting). The
   pointwise criterion BC = CB = 0 (false). Prior work: none on P/ε-tied joins; the RH-line hits for "reduced norm" and
   "transfer matrix" are unrelated operators. No shared-Queue item taken.
