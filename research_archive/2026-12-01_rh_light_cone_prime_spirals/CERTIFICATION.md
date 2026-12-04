@@ -14140,3 +14140,82 @@ Complete execution receipt:
 ~~~
 
 Falsifiable physical experiment: prepare finite spherical analog elastic/constitutive shells with fixed source q and independently calibrated K(r), I(r); pulse arrival over multiple radial ratios tests c proportional to r, mode-resolved low-frequency spectroscopy tests omega_n² against calibrated h and c_*. Compare equal static field but varied inertia, control boundary reflections and independent units, and verify pulse front versus group delay. Neither source profiles nor inertia exponents are dynamically selected in this experiment, and finite annulus boundary conditions prescribe the cavity. No actual time-domain pulse integration, laboratory measurements, independent CI replay, rigorous floating-point enclosures, or broad novelty audit. Numerics are linear normal modes of a physical wave operator and quadrature of ray time, not full nonlinear trajectories. The nonstatic hyperbolicity counterexample is analytic and its coefficients numerically evaluated, not an instability trajectory. Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic results; P1/G1 OPEN. Manager handoff: accept M62 scoped result; a modified inertia can realize true log flight and a cutoff at the same source, but only via an extra constitutive exponent, and the ideal limit has divergent static energy. Retire imposed exponent matching as sufficient generator; pursue finite-energy autonomous expanding interface with independent receiver as M62 proposes. No substantial new fundamental discovery or decisive broad falsification; no notification warranted. Prior records preserved.
+
+
+## C70 — independent M63 audit; directional acoustic reach in finite-energy anisotropic affine expansion — 2026-12-04
+
+Continuity: root AGENTS, RESEARCH_STATE (91e1c96f), log (4fccb595), protocol (ca67d897), continuity (61459cfd), root CI summary PASS run 47306996522 at 09:51:29 UTC (not this certificate), BOARD M63 (8b45ce7b), OBLIGATIONS (9343a754), CERTIFICATION C69 (262e98df), LOG_TIME (0e476ebd), and EXPOSITION_X66 (75c03fa4) reviewed. M48/62/63 and C69 concern prescribed constitutive match or isotropic expansion; X66 concerns linear acoustic mode energy and visibility, not anisotropic ray reach. The manager explicitly authorizes a distinct anisotropic affine perturbation. No duplicate of next two-component manager task, no exhaustive archival/literature audit, no root queue, registry, workflow or schedule change.
+
+Physical hypothesis: if a dimension-only acoustic reach threshold is fundamental, it ought to survive an independently specified shape perturbation of a finite-energy cloud. Test equal-volume ellipsoidal free expansion with reciprocal Euler pressure dynamics, not an imposed scale factor. No prime or zeta input.
+
+M63 review AGREE. Let h=gamma-1>0, J=product_i R_i, y_i=x_i/R_i, initial J=1, central sound initially 1 in radius/time units R0,c0. Exact Euler ansatz rho=rho_* J^-1 (1-|y|²)^(1/h), u_i=R_i' y_i, physical vacuum outside ellipsoid; pressure K rho^gamma. Enthalpy gradient yields R_i''=C J^-h/R_i, C=2/h. Since the density moment m=mean(y_i²)=1/(d+2+2/h), internal energy U=M c0²(1-dm)J^-h/(gamma h)=2 M c0² m J^-h/h². The actual physical total energy in units M c0² m/2 is E0=sum R_i'^2+(2C/h)J^-h. This is conserved by the reduced ODE, whose kinetic term is actual Euler kinetic energy; physical mass is finite and constant. In the sphere R_i=R, divide E0 by d to recover v²+B R^-alpha, alpha=dh, B=2C/alpha. The signed radial characteristic satisfies d(arcsin y)/dt=±R^(-1-alpha/2). Set z=sqrt(B)R^-alpha/2/V, with V²=v0²+B; integration gives Theta(t)=(acos(v0/V)-asin(z))/sqrt(d). Thus Theta_infty=acos(v0/V)/sqrt(d); equivalently asin(z)=acos(v/V) for nonnegative v. At d=1, v0=0, reaching the boundary requires exactly pi/2, available only as t tends to infinity, not at a finite time. At d>1 or v0>0 the boundary is outside the one-way reach. The roundtrip condition for an instantaneous negligible-backreaction tagged transponder is exactly 2 asin(y_r)<Theta_infty. Deficit Delta>0 gives R_return=(sqrt(B)/(V sin(sqrt(d) Delta)))^(2/alpha). Since R/t tends to V, return time asymptotic is V^-1 (sqrt(B)/(V sqrt(d) Delta))^(2/alpha). This certifies energy coefficient, equality, and late return exponent without relying on the manager's ray integrator.
+
+New anisotropic extension: a causal path in the ellipsoid has physical relative velocity norm at most c=J^-h/2 sqrt(1-|y|²) in dimensionless units. Thus |d asin(y_i)/dt| <= J^-h/2/R_i, since |y|²>=y_i². A ray on axis i attains equality (transverse components vanish by reflection symmetry), so the fastest causal roundtrip to a fixed comoving axial transponder at y_i=r is possible iff 2 asin(r)<A_i(infty), where A_i(t)=integral_0^t J^-h/2/R_i ds. Detours cannot improve this coordinate bound. Exact condition for characteristic reach, not detector visibility. For every finite positive initial R_i and nonnegative R_i', acceleration is positive; after any T>0 all velocities are strictly positive and bounded by sqrt(E0) and monotone. Hence R_i/t tends to V_i>0, J/t^d tends to product V_i. All directional budgets finite. For a computable analytic tail bound choose k=min_i R_i'(T)/R_i(T)>0. Then R_i(T+t)>=R_i(T)(1+kt) and J(T+t)>=J(T)(1+kt)^d; A_i(infty)-A_i(T)<=J(T)^(-h/2)/(R_i(T) k d h/2). Exact late tail asymptotic A_i(infty)-A_i(t) ~ (product V_j)^(-h/2) t^(-dh/2)/(V_i dh/2); return times diverge as deficit^(-2/(dh)) with direction-dependent prefactor. Conversely, a noncooling imposed-sound control has A_i^control=integral 1/R_i dt ~ log(t)/V_i; it is a kinematic control, not an isolated gas.
+
+An independent exact virial diagnostic: I=sum R_i², I''=2 sum R_i'^2+2Cd J^-h. If dh=2, I''=2E0 and I(t)=I(0)+2 sum R_i(0)R_i'(0)t+E0 t² for arbitrary aspect ratios. This tests physical-time expansion separately from the ray integral.
+
+Executed local Python NumPy/SciPy, /tmp/c70.py, 24 backgrounds (12 fixed shapes/EOS at rest and 12 seeded randomized aspect ratios, EOS and initial velocities), each at two tolerances, 48 integrations. All final assertions succeeded. Max relative reduced-energy discrepancy 5.59808266409334e-9; max matched virial discrepancy 9.563122294053983e-9; max angular budget refinement 2.497637652254525e-10; noncooling late log-clock normalized slope error 1.0137481309957508e-7. Isotropic truncation error at s=20 max 1.8778421208009988e-6, consistent with analytic tail bound. For gamma=5/3, at rest, same volume, a=(.25,1,4): axial angular budgets 1.2609707571, .8798244706, .5218348987, upper remaining tails 6.61e-10,1.34e-9,3.79e-9 respectively. Roundtrip limiting fractions approximately .589536888,.425860058,.257967057, versus isotropic .438069339. At a=(2,2,.25) they are .349148410,.349148410,.599544374. For gamma=1.4 and a=(.25,1,4), fractions .548625743,.444423962,.341565334; gamma=2 gives .618774615,.394789181,.184794828. Thus EOS independence of the spherical threshold does not extend to fixed anisotropy. For a fixed fraction .45, all 24 backgrounds were tested, including three spherical controls, nine non-spherical rest models and 12 randomized controls; all axial decisions were numerically resolved away from the threshold; specifically (.25,1,4) returns on short axis but not long for each of the three EOS. The initial trial used a rounded spherical threshold .43806934 as receiver fraction, producing an inappropriate near-equality numerical decision; final receiver .45 avoids this issue. Analytic inequality is exact on exact ODE solution; floating-point ODE and tail values are not interval-enclosed, so the code comment about interval certification refers only to comparing the finite estimate plus analytic tail, not rigorous numerics.
+
+Exact final executed code:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(701204)
+# dimensionless radius geometric mean initially 1; central initial sound 1.
+# fixed mass via J; R_i''=C J**(-h)/R_i.
+def run(a,g,v0,tol,S=20):
+ a=np.array(a,float); v0=np.array(v0,float); d=len(a); h=g-1; C=2/h
+ a=a/np.prod(a)**(1/d); E0=np.dot(v0,v0)+2*C/h
+ def rhs(s,z):
+  w,v=z[:d],z[d:2*d]; logJ=sum(w); t=np.exp(s)
+  return np.r_[np.exp(s-w)*v, C*np.exp(s-h*logJ-w),np.exp(s-h*logJ/2-w),np.exp(s-w)]
+ ts=np.linspace(0,S,401)
+ sol=solve_ivp(rhs,[0,S],np.r_[np.log(a),v0,np.zeros(2*d)],rtol=tol,atol=tol*.01,t_eval=ts)
+ assert sol.success
+ w,v,A,Q=sol.y.reshape(4,d,-1); J=np.exp(w.sum(0)); R=np.exp(w)
+ energy=np.sum(v*v,axis=0)+2*C/h*J**(-h)
+ drift=np.max(abs(energy/E0-1))
+ # positive acceleration, monotone v, bound remaining acoustic angular budget
+ assert min(v[:,-1])>0
+ # for t>=T, Ri>=Ri(T)+vi(T)*(t-T)>=Ri(T)*(1+k*(t-T)) with k=min vi/Ri
+ k=min(v[:,-1]/R[:,-1]); upper=J[-1]**(-h/2)/R[:,-1]/k/(d*h/2)
+ # independent exact virial at d*h=2: I''=2 E0 (E defined as twice reduced energy)
+ vir=0
+ if abs(d*h-2)<1e-12:
+  t=np.expm1(ts); exact=np.dot(a,a)+2*np.dot(a,v0)*t+E0*t*t
+  vir=np.max(abs(np.sum(R*R,axis=0)/exact-1))
+ # noncooling clock Q grows logarithmically, no bound; exact slope tends to 1/v_inf
+ # independently estimate late slope across last 2 units s
+ slope=(Q[:,-1]-Q[:,-41])/(ts[-1]-ts[-41]); clock=np.max(abs(slope*v[:,-1]-1))
+ return A[:,-1],upper,v[:,-1],drift,vir,clock,Q[:,-1]
+
+def main():
+ models=[]
+ for g in [1.4,5/3,2.]:
+  for a in [[1,1,1],[.5,1,2],[.25,1,4],[2,2,.25]]:
+   models.append((a,g,[0,0,0]))
+ for i in range(12):
+  models.append((np.exp(rng.uniform(-1.2,1.2,3)),rng.uniform(1.35,2.2),rng.uniform(0,1,3)))
+ maxdrift=maxvir=maxref=maxclock=maxiso=0.; out=[]
+ for a,g,v0 in models:
+  coarse=run(a,g,v0,1e-9); fine=run(a,g,v0,1e-11)
+  A,U,v,drift,vir,clock,Q=fine
+  maxdrift=max(maxdrift,drift,coarse[3]);maxvir=max(maxvir,vir,coarse[4]);maxref=max(maxref,np.max(abs(A-coarse[0])));maxclock=max(maxclock,clock)
+  if np.allclose(a,[1,1,1]):
+   exact=np.pi/(2*np.sqrt(3));maxiso=max(maxiso,max(abs(A-exact)));assert np.all(A<=exact+1e-8) and np.all(A+U>=exact-1e-8)
+  assert np.all(U>0) and drift<1e-8
+  # test fixed angular receivers with interval-certified positive/negative return margin; no ray integration needed
+  receiver=.45; cost=2*np.arcsin(receiver)
+  decisions=np.where(A>cost,1,np.where(A+U<cost,-1,0))
+  assert np.all(decisions!=0)
+  if isinstance(a,list) and a==[.25,1.,4.]: assert decisions[0]==1 and decisions[2]==-1
+  out.append((np.array(a).tolist(),g,np.array(v0).tolist(),A.tolist(),U.tolist(),np.sin(np.minimum(A/2,np.pi/2)).tolist(),decisions.tolist(),clock))
+ assert maxref<1e-7 and maxvir<1e-8 and maxclock<1e-4 and maxiso<.0001
+ print('runs',len(models)*2,'drift',maxdrift,'virial',maxvir,'refine',maxref,'clock_slope_error',maxclock,'isotropic_truncation',maxiso)
+ for row in out: print(row)
+if __name__=='__main__': main()
+~~~
+
+Reproduce with OPENBLAS_NUM_THREADS=1 python c70.py; final stdout summary: runs 48 drift 5.59808266409334e-09 virial 9.563122294053983e-09 refine 2.497637652254525e-10 clock_slope_error 1.0137481309957508e-07 isotropic_truncation 1.8778421208009988e-06. Script prints all 24 rows including seeded controls. For the fixed non-spherical families the initial semiaxes are already unit-volume; randomized raw semiaxes are normalized inside run. Numerical late-slope window is two log-time units (s grid 0..20, 401 points); log-time is a solver mesh, not a physical input. Actual late time is exp(20)-1 in calibrated units.
+
+Physical discriminator: same mass/initial central sound/EOS and volume, prepare axis ratios 1:1:1 and 1:4:16 from rest, tag axial locations at 45% of initial semiaxis and re-emit upon arrival. Predict short-axis return and long-axis nonreturn in latter, neither in sphere. Measure independent expansion speeds and central sound, acoustic front versus signal visibility; compare external constant-sound control with supplied heat/work measured separately. No lab validation, nonlinear localized wave or receiver backreaction, collisions/mean-free-path effects, rigorous ODE interval enclosure, CI replay, or independent audit of C70 yet. The affine initial profile and material parameters are chosen, not spontaneously selected. Result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact restricted causal geometry; no arithmetic spectrum measured, no claim of universal physical law or RH proof. Manager handoff: accept M63 exact isotropic result; directional thresholds depend on EOS and initial shape but finite budget remains robust within all expanding diagonal affine polytropes. Proceed to distinct reciprocal two-component model, do not repeat more prescribed affine shapes. P1/G1 OPEN. No substantial fundamental discovery or broad decisive falsification, no notification warranted.
