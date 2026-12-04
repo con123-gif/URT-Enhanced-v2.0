@@ -1,0 +1,100 @@
+== Part A: the 20 pieces (chi = 1 family + P, T, eps rows), exact Gaussian integers x16 ==
+ok  : archived lattice: 48 sites, 3 spatial + 8 temporal directions, 528 links
+ok  : tie P: temporal TB is backward-symmetric (g5 F^dag g5 = +F), TA backward-antisymmetric (= -F)
+ok  : tie P: F_s = Om (= the P1.2a on-site insertion), F_a = c Om g0 with c = 1j, spatial SI dressing = Om
+ok  : tie P: g5 Om is Hermitian (on-site insertion admissible)
+ok  : tie T: temporal TB is backward-symmetric (g5 F^dag g5 = +F), TA backward-antisymmetric (= -F)
+ok  : tie T: F_s = Om (= the P1.2a on-site insertion), F_a = c Om g0 with c = (1+0j), spatial SI dressing = Om
+ok  : tie T: g5 Om is Hermitian (on-site insertion admissible)
+ok  : tie E: temporal TB is backward-symmetric (g5 F^dag g5 = +F), TA backward-antisymmetric (= -F)
+ok  : tie E: F_s = Om (= the P1.2a on-site insertion), F_a = c Om g0 with c = 1j, spatial SI dressing = Om
+ok  : tie E: g5 Om is Hermitian (on-site insertion admissible)
+ok  : Om_P = g5 g0 and Om_eps = g5 anticommute with g0; Om_T = i g0 commutes: the P- and eps-rows break the g0 sectors
+ok  : all 20 pieces: float builder == exact piece at flat links, and g5*piece Hermitian at the deterministic non-flat links (max 0.0e+00)
+ok  : archived point c0 reproduces v61 D_W - M at non-flat links
+ok  : tie P: SG(0) = 0 exactly (the g_k-carrying spatial piece cancels at flat links, N_s = 2)
+ok  : tie P: SI(0) = sum_k S_k (x) Om and ON = 1 (x) Om (exact)
+ok  : tie P: TA(0) = P0 (T - T^-1)/2 (x) F_a, TB(0) = P0 (T + T^-1)/2 (x) F_s (exact); both annihilate p != 0
+ok  : tie T: SG(0) = 0 exactly (the g_k-carrying spatial piece cancels at flat links, N_s = 2)
+ok  : tie T: SI(0) = sum_k S_k (x) Om and ON = 1 (x) Om (exact)
+ok  : tie T: TA(0) = P0 (T - T^-1)/2 (x) F_a, TB(0) = P0 (T + T^-1)/2 (x) F_s (exact); both annihilate p != 0
+ok  : tie E: SG(0) = 0 exactly (the g_k-carrying spatial piece cancels at flat links, N_s = 2)
+ok  : tie E: SI(0) = sum_k S_k (x) Om and ON = 1 (x) Om (exact)
+ok  : tie E: TA(0) = P0 (T - T^-1)/2 (x) F_a, TB(0) = P0 (T + T^-1)/2 (x) F_s (exact); both annihilate p != 0
+== Part B: the p = 0 sector of every piece is a ring operator with coefficients in Alg = <g0, g5> ==
+ok  : Pauli basis of Alg: tau1 = g5, tau2 = i g5 g0, tau3 = g0 square to 1, anticommute, tau1 tau2 = i tau3; in the v61 basis tau = (sigma3, -sigma2, sigma1) (x) 1_2, so Alg = M2(C) (x) 1_spin
+ok  : MASS: p = 0 sector invariant and exactly A (x) 1 - B (x) T6 - C (x) T6^-1
+ok  : TA_P: p = 0 sector invariant and exactly A (x) 1 - B (x) T6 - C (x) T6^-1
+ok  : TA_E: p = 0 sector invariant and exactly A (x) 1 - B (x) T6 - C (x) T6^-1
+ok  : all 20 pieces: p = 0 sector invariant, exact ring form A (x) 1 - B (x) T6 - C (x) T6^-1, A, B, C in Alg, C = g5 B^dag g5 and g5 A^dag g5 = A (exact)
+   Pauli coordinates (1, g5, i g5 g0, g0) of (A, B, C) per piece:
+     MASS   A=[1, 0, 0, 0]  B=[0, 0, 0, 0]  C=[0, 0, 0, 0]
+     W_s    A=[-3, 0, 0, 0]  B=[0, 0, 0, 0]  C=[0, 0, 0, 0]
+     K_t    A=[0, 0, 0, 0]  B=[0, 0, 0, -1/2]  C=[0, 0, 0, 1/2]
+     W_t    A=[0, 0, 0, 0]  B=[1/2, 0, 0, 0]  C=[1/2, 0, 0, 0]
+     ON_P   A=[0, 0, -I, 0]  B=[0, 0, 0, 0]  C=[0, 0, 0, 0]
+     SI_P   A=[0, 0, -3*I, 0]  B=[0, 0, 0, 0]  C=[0, 0, 0, 0]
+     TA_P   A=[0, 0, 0, 0]  B=[0, -I/2, 0, 0]  C=[0, I/2, 0, 0]
+     TB_P   A=[0, 0, 0, 0]  B=[0, 0, I/2, 0]  C=[0, 0, I/2, 0]
+     ON_T   A=[0, 0, 0, I]  B=[0, 0, 0, 0]  C=[0, 0, 0, 0]
+     SI_T   A=[0, 0, 0, 3*I]  B=[0, 0, 0, 0]  C=[0, 0, 0, 0]
+     TA_T   A=[0, 0, 0, 0]  B=[-I/2, 0, 0, 0]  C=[I/2, 0, 0, 0]
+     TB_T   A=[0, 0, 0, 0]  B=[0, 0, 0, -I/2]  C=[0, 0, 0, -I/2]
+     ON_E   A=[0, 1, 0, 0]  B=[0, 0, 0, 0]  C=[0, 0, 0, 0]
+     SI_E   A=[0, 3, 0, 0]  B=[0, 0, 0, 0]  C=[0, 0, 0, 0]
+     TA_E   A=[0, 0, 0, 0]  B=[0, 0, -1/2, 0]  C=[0, 0, 1/2, 0]
+     TB_E   A=[0, 0, 0, 0]  B=[0, -1/2, 0, 0]  C=[0, -1/2, 0, 0]
+== Part C: reduced norm, the ring lemma and N(B) for every tie ==
+ok  : for x = x0 + x.tau in Alg (complex x): x x~ = N(x) 1 and det4 x = N(x)^2, N(x) = x0^2 - x1^2 - x2^2 - x3^2
+ok  : C = g5 B^dag g5 has coordinates (conj b0, conj b1, -conj b2, -conj b3), so N(C) = conj N(B)
+ok  : ring lemma: P(z) = N(zA - z^2 B - C) has degree <= 4, p4 = N(B), p0 = N(C); det4(zA - z^2B - C) = P(z)^2
+   N(B): {'P': '(e_a**2 + e_s**2 - kappa_t**2 + r_t**2)/4', 'T': '-(e_a - e_s + I*kappa_t + I*r_t)*(e_a + e_s - I*kappa_t + I*r_t)/4', 'E': '-(e_a**2 + e_s**2 + kappa_t**2 - r_t**2)/4', '1': '-(kappa_t - r_t)*(kappa_t + r_t)/4'}
+ok  : chi = 1: N(B) = (r_t^2 - kappa_t^2)/4  (P1.3a's alpha_sigma beta_sigma)
+ok  : P-tie: N(B) = (r_t^2 - kappa_t^2 + e_s^2 + e_a^2)/4
+ok  : eps-tie: N(B) = (r_t^2 - kappa_t^2 - e_s^2 - e_a^2)/4
+ok  : T-tie: N(B) = alpha'_+ conj(beta'_+) (P1.3b notation, e_ta = e_a, e_tb = e_s): |N(B)| = |alpha'_+ beta'_+|, the P1.3b criterion
+ok  : N(A) = a^2 + e0^2 (P, T), a^2 - e0^2 (eps), with e0 = e_on + 3 e_si at p = 0
+== Part D: C13 on an open source set, every tie ==
+ok  : archived forward hop 2B0 = 1 - g0 = (1, 0, 0, -1): a null vector of N (single pole at c0)
+ok  : R-even direction (dr_t, dk_t): <B0, u> = 0  <=>  dr_t = dk_t; then u = dr_t B0 is null and orthogonal to every u' with <B0,u'> = 0
+ok  : tie P: tied temporal direction u: <B0, u> = 0 identically and N(u) = +(eps_s^2 + eps_a^2)/4, a definite form on real coefficients
+ok  : tie T: <B0, u> = 0  <=>  eps_a = -eps_s (the holonomy direction TB - TA); then u is null
+ok  : tie E: tied temporal direction u: <B0, u> = 0 identically and N(u) = -(eps_s^2 + eps_a^2)/4, a definite form on real coefficients
+ok  : tie P: N(B(lambda y)) = lambda^2 c2(y) + lambda^4 c4(y) (no constant: N(B0) = 0); on an open set both c2 and c4 vanish
+ok  : tie P: c2 = sum_alpha s_alpha (dr_t - dk_t)_alpha / 2: linear independence of s3, s5 (s1.map_spec) forces dr_t = dk_t per alpha
+ok  : tie P: then c4 = +(e_s(y)^2 + e_a(y)^2)/4 with e(y) = sum_beta t_beta eps_beta real: c4 = 0 on an open set forces e_s(y) = e_a(y) = 0 there, so eps_s,beta = eps_a,beta = 0 (tX, tY independent): the P-tied temporal hop is excluded
+ok  : tie E: N(B(lambda y)) = lambda^2 c2(y) + lambda^4 c4(y) (no constant: N(B0) = 0); on an open set both c2 and c4 vanish
+ok  : tie E: c2 = sum_alpha s_alpha (dr_t - dk_t)_alpha / 2: linear independence of s3, s5 (s1.map_spec) forces dr_t = dk_t per alpha
+ok  : tie E: then c4 = -(e_s(y)^2 + e_a(y)^2)/4 with e(y) = sum_beta t_beta eps_beta real: c4 = 0 on an open set forces e_s(y) = e_a(y) = 0 there, so eps_s,beta = eps_a,beta = 0 (tX, tY independent): the E-tied temporal hop is excluded
+ok  : tie T: N(B(lambda y)) = lambda^2 c2(y) + lambda^4 c4(y) (no constant: N(B0) = 0); on an open set both c2 and c4 vanish
+ok  : tie T: c2 = sum_alpha s_alpha (dr_t - dk_t)_alpha/2 - i sum_beta t_beta (eps_a + eps_s)_beta/2: real and imaginary parts and the independence of s3, s5, tX, tY force dr_t = dk_t and eps_a = -eps_s per invariant
+ok  : tie T: and then c4 == 0 identically: C13 on an open set  <=>  dr_t = dk_t and eps_a = -eps_s (P1.3b Cor. 1 recovered)
+ok  : P(z) = N(B) z^4 - 2<A,B> z^3 + (N(A) + 2<B,C>) z^2 - 2<A,C> z + N(C): when N(B) = 0 there is exactly one root pair in C* iff <A,C> != 0 (then <A,B> = conj<A,C> by g5-Hermiticity), and none (a static ring) iff <A,C> = 0
+ok  : <g5 A^dag g5, g5 B^dag g5> = conj<A, B>: so for g5-Hermitian A (A = g5 A^dag g5) and C = g5 B^dag g5, <A,C> = conj<A,B>, p1 = conj p3, and the roots pair as z <-> 1/conj(z)
+== Part E: after C13 (every tie), the propagating pole and the spectra ==
+ok  : after C13, B = b P-, C = conj(b) P+: P(z) = -z [b(a0+a3) z^2 - (N(A) + |b|^2) z + conj(b)(a0-a3)]: one root pair in C*
+ok  : tie P after C13: z + 1/z = (a^2 + r_t^2 + e0^2)/(a r_t): one real pole pair; E is even in the tied source and rises with e0^2; no phase (contrast T: p0 -> p0 + theta)
+ok  : tie E after C13: z + 1/z = (a^2 + r_t^2 - e0^2)/(a r_t): one real pole pair; E is even in the tied source and falls with e0^2; no phase (contrast T: p0 -> p0 + theta)
+ok  : P: archived c0 + C13-compatible tie (TA = TB = 0), flat links: spectrum == closed form (max diff 8.9e-15); sea 96/96
+ok  : P: archived c0 + C13-compatible tie (TA = TB = 0), pure gauge links: spectrum == closed form (max diff 6.7e-15); sea 96/96
+ok  : P: generic tie (TA, TB != 0), flat links: spectrum == static closed form + p=0 ring blocks (max diff 8.9e-15); sea 96/96
+ok  : P: generic tie (TA, TB != 0), pure gauge links: spectrum == static closed form + p=0 ring blocks (max diff 5.3e-15); sea 96/96
+ok  : E: archived c0 + C13-compatible tie (TA = TB = 0), flat links: spectrum == closed form (max diff 7.1e-15); sea 96/96
+ok  : E: archived c0 + C13-compatible tie (TA = TB = 0), pure gauge links: spectrum == closed form (max diff 8.0e-15); sea 96/96
+ok  : E: generic tie (TA, TB != 0), flat links: spectrum == static closed form + p=0 ring blocks (max diff 6.7e-15); sea 96/96
+ok  : E: generic tie (TA, TB != 0), pure gauge links: spectrum == static closed form + p=0 ring blocks (max diff 1.0e-14); sea 96/96
+ok  : eps-tie, e_on = 3 > every |mu_j| and the p = 0 gap: sea 0/192 != 96/96 (the eps on-site insertion is h-form 1: it shifts levels; the P- and T-ties keep the spectrum symmetric)
+== Part F: exact finite-ring cross-check of the criterion, and the BC = CB = 0 conjecture ==
+ok  : P: archived c0 + C13-compatible tie: N(B) = 0; exact block-Hankel ranks of G(t), t = 1..5 (2x2 reduced): [2, 2, 2] (one exponential pair)
+ok  : P: generic tie: N(B) = -535/784; exact block-Hankel ranks of G(t), t = 1..5 (2x2 reduced): [4, 4, 4] (two exponential pairs)
+ok  : eps: archived c0 + C13-compatible tie: N(B) = 0; exact block-Hankel ranks of G(t), t = 1..5 (2x2 reduced): [2, 2, 2] (one exponential pair)
+ok  : eps: generic tie: N(B) = -641/784; exact block-Hankel ranks of G(t), t = 1..5 (2x2 reduced): [4, 4, 4] (two exponential pairs)
+ok  : P: N(B) = 0 off the open-set family (r_t = 1, kappa_t = 3, e_a = e_s = 2): N(B) = 0; exact block-Hankel ranks of G(t), t = 1..5 (2x2 reduced): [2, 2, 2] (one exponential pair)
+ok  : eps: N(B) = 0 off the open-set family (r_t = 5, e_s = 4, kappa_t = 3): N(B) = 0; exact block-Hankel ranks of G(t), t = 1..5 (2x2 reduced): [2, 2, 2] (one exponential pair)
+ok  : T: P1.3b point G2 (C13-compatible): N(B) = 0; exact block-Hankel ranks of G(t), t = 1..5 (2x2 reduced): [2, 2, 2] (one exponential pair)
+ok  : T: P1.3b point G1 (generic): N(B) = -633/784 - 11*I/28; exact block-Hankel ranks of G(t), t = 1..5 (2x2 reduced): [4, 4, 4] (two exponential pairs)
+ok  : the RESUME conjecture 'single pole iff BC = CB = 0' is FALSE as stated: at 'P: N(B) = 0 off the open-set family (r_t = 1, kappa_t = 3, e_a = e_s = 2)', BC != 0 and CB != 0, yet the propagator has one exponential pair (ranks 2). The criterion is N(B) = 0; BC = CB = 0 holds after C13 on an open set
+ok  : the RESUME conjecture 'single pole iff BC = CB = 0' is FALSE as stated: at 'eps: N(B) = 0 off the open-set family (r_t = 5, e_s = 4, kappa_t = 3)', BC != 0 and CB != 0, yet the propagator has one exponential pair (ranks 2). The criterion is N(B) = 0; BC = CB = 0 holds after C13 on an open set
+ok  : g5 B^dag g5 in Pauli coordinates = (conj b0, conj b1, -conj b2, -conj b3) (matrix identity): when C = B~ (e.g. e_s = 0 in the P-tie) BC = N(B), so BC = 0 is automatic there; the counterexamples above have both tied temporal coefficients non-zero
+
+P1.3c certificate: 74 checks passed.

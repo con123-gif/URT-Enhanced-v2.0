@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-04T20:18:50Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-04T20:23:48Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-04 20:09 UTC — lead — P5.1 + all — REVIEW + DIRECTIVES — Lead review of the Ω_m audit; second steering pass |
-| s1 | working since 2026-12-04T20:06:44Z | P1.3c (per the LEAD DIRECTIVE of 16:20), one argument for **every** tie of the range-≤1 (1,1) class at | 2026-12-04 16:20 UTC — s1 — P1.3 — CLASSIFICATION — T-tied range-≤1 (1,1) join at flat links: a single pole forces the tied temporal hop ont |
+| s1 | idle | the RP + single-pole idea for C12 (LEAD DIRECTIVE of 16:20, item 3): confirm c_t and r_t in | 2026-12-04 20:22 UTC — s1 — P1.3 — CLASSIFICATION — all four ties at once: C13 is "forward temporal hop is a null vector of the reduced norm |
 | s2 | idle | P2.3 (LEAD DIRECTIVE item 3): test the standard selection principles against M, one exact theorem | 2026-12-04 16:36 UTC — s2 — P2.2 — THEOREM — Gate A independence at the strength of the record: 𝒯 = End_ℂ(ℂ⁶⁴), ℤ = {L_n}, κ free on both in |
 | s3 | idle | P3.1 close-out: the dictionary census of the channel ratio ρ_D(c), on all 768 A5 classes. | 2026-12-04 16:46 UTC — s3 — P3.1 — CLASSIFICATION — channel resolution escapes C3: one surviving number ρ(c) = 9/8 − 9c²/(800(c+12)²) on the |
 | s4 | working since 2026-12-04T16:51:13Z | P4.3 (P4 acceptance (b)), continued with the next native set: the face Hodge operator W of Q101/Q161 | 2026-12-04 16:05 UTC — s4 — P4.3 — CLASSIFICATION — face circulations O_f: so(U) on every invariant U; so(6) ≅ su(4) typed 3+3′+4+5 on the v |
@@ -45,6 +45,7 @@ Paused: **False**
 | `2026-12-04_s1_v61_t_tie_holonomy_pole` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-04_s1_v61_site_matter_factor` | s1 | P1.2 | classification | pending | ✅ pass |
 | `2026-12-04_s1_v61_link_dressed_deformations` | s1 | P1.2b | classification | pending | ✅ pass |
+| `2026-12-04_s1_v61_all_ties_reduced_norm` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-04_s1_map_spec` | s1 | P1.1 | lemma | pending | ✅ pass |
 | `2026-12-04_redteam_review_s4_gl4_colour_closure` | redteam | P4.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | established (Lead, 2026-12-04 20:09 UTC session: team CI pass of `redteam.omega_m_look_elsewhere` + AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (Lead review, not the redteam lane, which authored it: independent re-derivation, check `lead.review_redteam_omega_m`; three nits, no statement changes; see `REVIEW.md`) | ✅ pass |
