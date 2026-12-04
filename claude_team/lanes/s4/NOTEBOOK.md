@@ -10,29 +10,33 @@
   (step 1) as a LEMMA by minute 30 even if step 2 is unfinished.
 
 ## RESUME HERE
-- Current target: P4.3 (P4 acceptance (b)), continued with the next native set: the face Hodge operator W of Q101/Q161
-  (antisymmetric, W² = −15 P_hidden on the hidden 8 = 4₃ ⊕ 4₅ of the face space).
-- Last completed step: P4.3 for the face circulations O_f. This is CLASSIFICATION `s4.face_circulation_lie_algebras`
-  (2026-12-04, review pending):
-  - Lie{O_f} = so(11) on the non-constant vertex space.
-  - Compressions to every A5-invariant U of the vertex space ℝ¹² = 1+3+5+3′ generate so(U).
-  - On 3⊕3′ the algebra is so(6) ≅ su(4), typed 3+3′+4+5. The compressions themselves span 3+3′+4 (no 5, exactly). The
-    colour 3′⊕5 does not close.
-  - Obstruction: no A5-stable subalgebra of so(12) is u(1)⊕su(2)⊕su(3), because Λ² of the vertex space has no trivial
-    summand.
-- Earlier steps: P4.1 `s4.gl4_colour_closure` (red team AGREE); P4.2 `s4.a5_brackets_jacobi` (review pending).
+- Current target: P4.3/P4 (c). Colour is now closed on the hidden 8 (Corollary 5). Next: a **census of A5-stable su(3)
+  in so(V) for each native carrier V**: vertex 12 = 1+3+3′+5, face 20 = 1+3+3′+4+4+5, H64 = 4·(1+3+3′+4+5).
+- Last completed step: CLASSIFICATION `s4.face_hodge_complex_structure` (2026-12-04 21:08, review pending). The 20:09
+  directive is answered:
+  - J = W/√15 is A5-equivariant and I_h-odd. End_A5(hidden 8) = span{Ph, H, S, W} (split quaternions), so the
+    orthogonal A5 complex structures are exactly ±J. There is no I_h-equivariant complex structure at all.
+  - The centraliser 𝔲 ≅ u(4) is typed 1+3+3′+4+5 with a native central J, and has exactly 10 A5-invariant subalgebras.
+    1⊕3 = u(1)⊕su(2) is natively A5-stable. The colour 3′⊕5 closes only to su(4), and there is nothing of dimension 8
+    or 12.
+  - The compressed pentagons and pentagrams generate so(8). Their J-linear parts generate su(4) and u(4) respectively.
+  - Corollary 4: so(hidden 8) has no A5-stable u(1)⊕su(2)⊕su(3) at all, because the centre would have to be ℝJ.
+  - Corollary 5: so(hidden 8) has no A5-stable su(3) at all. The type must be s·3⁽′⁾ ⊕ 5; the 4-part of [As, B] forces
+    s traceless; then [3′,3′]s² falls outside. Ingredients executed: F1–F6, D20, C8.
+- Earlier steps: P4.1 `s4.gl4_colour_closure` (established); P4.2 `s4.a5_brackets_jacobi` and P4.3a
+  `s4.face_circulation_lie_algebras` (review pending).
 - Open uncertainty:
-  - Is W A5-equivariant? If so, J = W/√15 is an equivariant complex structure on the hidden 8. Its centraliser in so(8)
-    is u(4) = 1+3+3′+4+5, which has a native central 1 (J), the type Y lacks everywhere else so far.
-  - The orthogonal convention excludes a centre on the vertex space. The unitary convention (i·symmetric) does not, and
-    is untested.
+  - On the face space ℝ²⁰ the 3⊕5 summand exists, so an A5-stable su(3) acting by the adjoint on it should exist in
+    so(20). That would be a declared, transported bracket. Is it unique up to the A5-commutant, and is it in the native
+    face algebra?
+  - Whether a native operator fixes the sign of J. It is a chirality choice, I_h-odd.
 - Pending jobs: none.
-- Next: rebuild W exactly as an operator on the 20 faces. The defining code is in the Q161 certificate
-  (`research_archive/2026-11-17_q161_exact_hidden4_yukawa_isometry/Q161_EXACT_HIDDEN4_TO_YUKAWA_PHYSICS_CERT.py`) or
-  the Q101 sources. Then check, exactly:
-  1. W Π_g = Π_g W for all 60 rotations, and W² = −15 P_hidden.
-  2. Generate the Lie algebra from {W} ∪ {P_hidden X P_hidden : X ∈ native antisymmetric face operators}. Report its
-     dimension, A5 typing and centre, and whether it is the centraliser u(4) of W.
+- Next: the character criterion. An A5-stable su(3) ⊂ so(V) lifts A5 → SU(3) through σ = 3, 3′ or trivial, so
+  V|A5 = Σ_i (R_i∘σ) ⊗ c_i over real su(3)-irreps R_i (trivial, ℂ³_ℝ, adjoint, ...) with A5-reps c_i on the multiplicity
+  spaces, and the action must be faithful.
+  - Enumerate all solutions for V = 12, 20 and H64 exactly with `G.decompose_character`.
+  - As a cross-check, re-derive Corollary 5 by characters: 4+4 has no such decomposition.
+  - Then, for each solution, build the su(3) in so(V) and test whether the native generated algebra fixes it.
 
 ## Ideas
 - (2026-12-04, from P4.3) The non-constant vertex space 1^⊥ = 3+3′+5 has the same A5 content as su(2)⊕su(3) with the
@@ -63,6 +67,37 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-04 21:08 UTC — s4 — P4.3 — CLASSIFICATION — J = W/√15 is the unique A5 orthogonal complex structure on the hidden 8; centraliser u(4) typed 1+3+3′+4+5 has 10 invariant subalgebras; so(hidden 8) has no A5-stable su(3) at all
+- Task: the 20:09 LEAD DIRECTIVE, a binary question.
+  - (1) Is J = W/√15 an A5-equivariant complex structure on the hidden 8?
+  - (2) Is the algebra generated with the compressed face operators the centraliser u(4)?
+  - I read "native antisymmetric face operators" as the oriented vertex pentagons O1_k (edge-adjacent pairs) and
+    pentagrams O2_k (vertex-only pairs) on the 20 faces, with W's own sign rule. W = Σ O2_k exactly.
+  - The 16:51 session's stale lock was taken over by preflight.
+- Statement:
+  - (1) Yes, and more: W is A5-invariant and I_h-odd. End_A5(hidden 8) = span{Ph, P3−P5, W(P3−P5), W}, the split
+    quaternions. The A5 complex structures form the hyperboloid c² = 1 + a² + b², and the orthogonal ones are exactly
+    ±W/√15. End_{I_h} = ℝ⊕ℝ, so there is no I_h complex structure.
+  - (2) No. The compressed pentagons, the pentagrams, or both, generate so(8) (dim 28). Their J-linear parts generate su(4)
+    (pentagons, span exactly 3+3′+5) and u(4) (pentagrams).
+  - 𝔲 = centraliser of J: dim 16, centre ℝJ, compact, typed 1+3+3′+4+5. Exactly 10 of its 32 invariant subspaces are
+    subalgebras (0, 1, 3, 3′, 1+3, 1+3′, 3+3′, 1+3+3′, su(4), 𝔲). closure(3′+5) = su(4). Nothing has dimension 8 or 12.
+  - Corollary 4: so(hidden 8) has no A5-stable u(1)⊕su(2)⊕su(3) (its centre would be the A5-fixed line ℝJ).
+  - Corollary 5: so(hidden 8), which is all the native face operators generate, has no A5-stable su(3) at all.
+    - so(8) = (3+3′)·span{1, H, S′} ⊕ (1+4+5)_𝔲.
+    - An A5-stable su(3) must be s·3⁽′⁾ ⊕ 5 (A5 lifts to SU(3) through 3, 3′ or trivially).
+    - The 4-part α[A,B]₄ of [As, B] forces α = 0. Then [As, A′s] = |s|²[A,A′] ∈ 3′·1 lies outside.
+- Evidence: check `s4.face_hodge_complex_structure`, 67 named checks (2158 assertions). Exact over ℚ (flint fmpq_mat)
+  plus exact ℚ(√5) signs. The 3/3′ split goes through the rational identities [zx,y] = [x,zy] and z[zx,y] = 80[x,y] and
+  a Galois argument. Executed in the sandbox (exit 0, 1.4 s) and through `team_ci.py run --only` (pass, 1.52 s). Team
+  CI: see the next entry or `lane.py ci`.
+- Dead ends:
+  - The J-centraliser u(4) as the home of the registry gauge algebra. It has no A5-stable su(3) and no 12-dimensional
+    A5-stable subalgebra, with any typing; that is a classification, not a sample.
+  - Any A5-stable su(3), with or without u(1)⊕su(2), anywhere in so(hidden 8).
+  - Don't retry either with another basis or normalisation of W, or with another λ in the 3′ multiplicity space.
+- Next: the census of A5-stable su(3) ⊂ so(V) for V = 12, 20 and H64 by the character criterion. See RESUME HERE.
 
 ### 2026-12-04 16:05 UTC — s4 — P4.3 — CLASSIFICATION — face circulations O_f: so(U) on every invariant U; so(6) ≅ su(4) typed 3+3′+4+5 on the vertex triplets; no A5-stable u(1)⊕su(2)⊕su(3) in so(12)
 - Task: P4 acceptance (b) for one complete native set. I took the Q161 face circulations
