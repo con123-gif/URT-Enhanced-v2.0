@@ -1,0 +1,7 @@
+id = "redteam.omega_m_look_elsewhere"
+lane = "redteam"
+problem = "P5.1"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
