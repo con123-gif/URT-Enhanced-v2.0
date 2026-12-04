@@ -1,0 +1,125 @@
+s4.a5_brackets_jacobi — P4.2: all A5-equivariant Lie brackets on V = 1 + 3 + 3' + 5
+E1  the icosahedral group on 3 (exact, Q(sqrt5)); 3' = Galois conjugate; 5 = Sym^2_0(3)
+  ok    the two generators give a group of order 60
+  ok    every element is orthogonal with determinant 1
+  ok    the group permutes the 12 icosahedron vertices (0, +-1, +-phi) and cyclic
+  ok    element orders: 1 x1, 2 x15, 3 x20, 5 x24 (A5)
+  ok    character of 3: (3, -1, 0, phi or psi); sum chi^2 = 60 (irreducible)
+  ok    3' (Galois conjugate) is irreducible and not isomorphic to 3: <chi3, chi3'> = 0
+  ok    5 = Sym^2_0(3) is irreducible with character (5, 1, -1, 0, 0)
+E2  Hom_A5(Lambda^2 V, V): exact solution of the intertwining equations, summand by summand
+  ok    exactly 14 nonzero components, each of dimension 1, at the predicted (l, m -> n)   [[1,3]->3, [1,3']->3', [1,5]->5, [3,3]->3, [3,3']->5, [3,5]->3, [3,5]->3', [3,5]->5, [3',3']->3', [3',5]->3, [3',5]->3', [3',5]->5, [5,5]->3, [5,5]->3']
+  ok    no equivariant bracket has a component on the trivial summand 1
+  ok    every normalised basis map commutes with the group (checked on 9 elements incl. both generators' words)
+E3  the Jacobi system
+  ok    the Jacobi equations span a space of dimension exactly 38
+  ok    38 = 11 equations containing a3, b3, c1 + 27 equations on the W-coordinates only
+  ok    the 11 z-equations span exactly {(e_l + e_m - e_n) x : x a W-coordinate} (ad z = diag(a3,b3,c1) is a derivation)
+      the 27 W-equations (basis maps normalised: first nonzero entry = 1):
+        a1*a2 - a2*c3/2 - a4**2 + a5*b4*(14 - 6*sqrt(5)) = 0
+        a1*a4 = 0
+        a1*b4 + b4*c3 = 0
+        a1*c3 + b4*c2*(-6 + 2*sqrt(5)) - c3**2/2 = 0
+        a1*a5 = 0
+        a1*c2 + c2*c3 = 0
+        a5*b4*(19 - 9*sqrt(5)) + b1*b2 + sqrt(5)*b2*c4/5 + b5**2*(9 + 5*sqrt(5)) = 0
+        b1*b4 = 0
+        a5*b1 - 2*sqrt(5)*a5*c4/5 = 0
+        b1*b5 = 0
+        a5*c2*(5 - 3*sqrt(5)) + b1*c4 + sqrt(5)*c4**2/5 = 0
+        b1*c2 - 2*sqrt(5)*c2*c4/5 = 0
+        a2*a4 + a5*b2*(27/22 - 15*sqrt(5)/22) = 0
+        a2*b4 + b2*b5*(-52/33 - 20*sqrt(5)/33) = 0
+        a2*c4 + a4*a5*(5/3 - sqrt(5)) + a5*b5*(-10/3 + 2*sqrt(5)/3) = 0
+        a2*c2 = 0
+        a4*b4*(2 - 4*sqrt(5)/3) + b2*c3 + b4*b5*(-14/3 + 2*sqrt(5)/3) = 0
+        b2*c2 = 0
+        a4*c3 = 0
+        a4*c4 = 0
+        a4*c2 = 0
+        b4*c4 = 0
+        a5*c3 = 0
+        b5*c3 = 0
+        c3*c4 = 0
+        b5*c4 = 0
+        b5*c2 = 0
+E4  exhaustive stratification by support (all 2048 zero patterns of the 11 W-coordinates)
+  ok    2018 supports empty (a Jacobi equation restricts to one monomial), 5 empty by Groebner basis {1}, 25 nonempty   [2018, 5, 25]
+  ok    the 25 nonempty supports are exactly the expected list
+  ok    the list is invariant under the outer automorphism 3 <-> 3'
+      {}                           relations: none
+      {a1}                         relations: none
+      {b1}                         relations: none
+      {a2}                         relations: none
+      {b2}                         relations: none
+      {b4}                         relations: none
+      {a5}                         relations: none
+      {c2}                         relations: none
+      {a1, b1}                     relations: none
+      {a1, b2}                     relations: none
+      {a1, c3}                     relations: a1 - c3/2 = 0
+      {b1, a2}                     relations: none
+      {b1, c4}                     relations: b1 + sqrt(5)*c4/5 = 0
+      {a2, b2}                     relations: none
+      {a2, a5}                     relations: none
+      {b2, b4}                     relations: none
+      {a1, b1, c3}                 relations: a1 - c3/2 = 0
+      {a1, b1, c4}                 relations: b1 + sqrt(5)*c4/5 = 0
+      {a1, a2, c3}                 relations: a1 - c3/2 = 0
+      {b1, b2, c4}                 relations: b1 + sqrt(5)*c4/5 = 0
+      {a1, b1, a2, c3}             relations: a1 - c3/2 = 0
+      {a1, b1, b2, c4}             relations: b1 + sqrt(5)*c4/5 = 0
+      {a1, b4, c3, c2}             relations: a1 + c3 = 0, b4*c2 + c3**2*(3*sqrt(5)/16 + 9/16) = 0
+      {b1, a5, c4, c2}             relations: b1 - 2*sqrt(5)*c4/5 = 0, a5*c2 + c4**2*(-9/20 - 3*sqrt(5)/20) = 0
+      {a4, b4, a5, b5}             relations: a4 + b5*(1 + sqrt(5)) = 0, a5*b4 + b5**2*(-9 - 4*sqrt(5)) = 0
+  ok    every nonempty support has an exact real witness (both signs of a2/b2 where present) solving all 38 equations
+E5  orbits of the A5-commutant torus (R*)^4 on each stratum
+  ok    each stratum's relations solve its dependent coordinates uniquely from the free ones (a graph over (R*)^free)
+  ok    every stratum is a graph over free coordinates with Q-independent weights: finitely many orbits, no moduli
+  ok    two orbits exactly on the 6 strata containing a2 with c3 or b2 with c4 (sign of a1*a2 resp. b1*b2); one elsewhere
+  ok    total: 29 torus orbits of A5-equivariant Lie brackets on W (29 equivariant isomorphism classes)   [29]
+E6  the u(1) generator z: admissible ad z = diag(a3, b3, c1) on (3, 3', 5) for each stratum
+      dim of admissible ad z per stratum: {}:3; {a1}:2; {b1}:2; {a2}:2; {b2}:2; {b4}:2; {a5}:2; {c2}:2; {a1,b1}:1; {a1,b2}:1; {a1,c3}:2; {b1,a2}:1; {b1,c4}:2; {a2,b2}:1; {a2,a5}:1; {b2,b4}:1; {a1,b1,c3}:1; {a1,b1,c4}:1; {a1,a2,c3}:1; {b1,b2,c4}:1; {a1,b1,a2,c3}:0; {a1,b1,b2,c4}:0; {a1,b4,c3,c2}:1; {b1,a5,c4,c2}:1; {a4,b4,a5,b5}:1
+  ok    dims of admissible ad z: 3 on {}, 0 on the two semisimple strata, 1 on the spin-3/2 and axis strata
+  ok    ad z = 0 is forced exactly when W is semisimple (strata {a1,b1,a2,c3} and {a1,b1,b2,c4}); then V = R + W, a direct sum
+E7  Lie-algebra invariants at each witness (W, with ad z = 0)
+      {}                           sign +1: derived  0, LCS [11, 0], DS [11, 0], centre 11, Killing (0, 0, 11), dim Der 121
+      {a1}                         sign +1: derived  3, LCS [11, 3], DS [11, 3], centre 8, Killing (0, 3, 8), dim Der 67
+      {b1}                         sign +1: derived  3, LCS [11, 3], DS [11, 3], centre 8, Killing (0, 3, 8), dim Der 67
+      {a2}                         sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 6, Killing (0, 0, 11), dim Der 52
+      {b2}                         sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 6, Killing (0, 0, 11), dim Der 52
+      {b4}                         sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 3, Killing (0, 0, 11), dim Der 32
+      {a5}                         sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 3, Killing (0, 0, 11), dim Der 32
+      {c2}                         sign +1: derived  5, LCS [11, 5, 0], DS [11, 5, 0], centre 5, Killing (0, 0, 11), dim Der 32
+      {a1, b1}                     sign +1: derived  6, LCS [11, 6], DS [11, 6], centre 5, Killing (0, 6, 5), dim Der 31
+      {a1, b2}                     sign +1: derived  6, LCS [11, 6, 3], DS [11, 6, 3], centre 3, Killing (0, 3, 8), dim Der 22
+      {a1, c3}                     sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 3, 8), dim Der 18
+      {b1, a2}                     sign +1: derived  6, LCS [11, 6, 3], DS [11, 6, 3], centre 3, Killing (0, 3, 8), dim Der 22
+      {b1, c4}                     sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 3, 8), dim Der 18
+      {a2, b2}                     sign +1: derived  6, LCS [11, 6, 0], DS [11, 6, 0], centre 6, Killing (0, 0, 11), dim Der 31
+      {a2, a5}                     sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 3, Killing (0, 0, 11), dim Der 31
+      {b2, b4}                     sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 3, Killing (0, 0, 11), dim Der 31
+      {a1, b1, c3}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12
+      {a1, b1, c4}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12
+      {a1, a2, c3}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17
+      {a1, a2, c3}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17
+      {b1, b2, c4}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17
+      {b1, b2, c4}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17
+      {a1, b1, a2, c3}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11
+      {a1, b1, a2, c3}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11
+      {a1, b1, b2, c4}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11
+      {a1, b1, b2, c4}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11
+      {a1, b4, c3, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15
+      {b1, a5, c4, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15
+      {a4, b4, a5, b5}             sign +1: derived  6, LCS [11, 6], DS [11, 6, 0], centre 0, Killing (5, 0, 6), dim Der 12
+  ok    abelian stratum: dim Der = 121
+  ok    ('a1', 'b1', 'a2', 'c3'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(5, 6, 0) / (0, 11, 0)]
+  ok    ('a1', 'b1', 'b2', 'c4'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(0, 11, 0) / (5, 6, 0)]
+  ok    ('a1', 'a2', 'c3'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)
+  ok    ('b1', 'b2', 'c4'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)
+  ok    ('a1', 'b4', 'c3', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)
+  ok    ('b1', 'a5', 'c4', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)
+  ok    axis stratum {a4,b4,a5,b5}: 5 is abelian; ad S on 3 + 3' (S = (1,2,-3,5,7)) has 6 distinct real eigenvalues (norm polynomial over Q squarefree with 12 real roots, Sturm)   [12 real roots]
+  ok    axis stratum: ad S is traceless on 3 + 3' (weights sum to 0) -> W = (traceless diagonal 6x6) x| R^6
+time 22.8 s
+RESULT (executed, exact over Q(sqrt5)): the A5-equivariant Lie brackets on V = 1+3+3'+5 form a 14-parameter family cut by 38 Jacobi quadrics; [V,V] lies in W = 3+3'+5 and z acts diagonally. On W the variety has exactly 25 nonempty support strata and 29 torus orbits; the semisimple ones are su(3)+su(2) and sl(3,R)+su(2) on (3'+5)+3 and on (3+5)+3'. u(1)+su(2)+su(3) with the registry typing is exactly one orbit (and its mirror).
