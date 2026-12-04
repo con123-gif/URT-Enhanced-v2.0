@@ -1,0 +1,7 @@
+[0] Q178 module (runs Q177, Q168, Q167, Q166, Q165 unmodified) loaded; all assertions passed (76 s)
+  slab [-9/10, -1147/1280] certified (s4 <= 0.00396728515625): {'boxes': 162719, 'ival': 12506, 'taylor': 59461, 'outside': 9393, 'dneg': 595, 'centred': 51274, 'fallback': 8136} (267 s)
+  slab [-1147/1280, -1137/1280] certified (s4 <= 0.0040283203125): {'boxes': 283769, 'ival': 13813, 'taylor': 118440, 'outside': 9632, 'dneg': 10, 'centred': 174467, 'fallback': 8388} (782 s)
+  slab [-1137/1280, -1117/1280] not certified (strip slab branch-and-bound did not finish); halving
+  slab [-1137/1280, -1127/1280] certified (s4 <= 0.0040283203125): {'boxes': 200927, 'ival': 13587, 'taylor': 77511, 'outside': 9366, 'dneg': 6, 'centred': 99723, 'fallback': 8245} (465 s)
+  slab [-1127/1280, -1107/1280] not certified (strip slab branch-and-bound did not finish); halving
+  slab [-1127/1280, -1117/1280] certified (s4 <= 0.0040283203125): {'boxes': 168635, 'ival': 13399, 'taylor': 61815, 'outside': 9104, 'dneg': 16, 'centred': 73024, 'fallback': 8079} (347 s)
