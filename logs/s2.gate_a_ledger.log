@@ -1,0 +1,133 @@
+Part A — vocabulary
+  39 rows, 79 cells; vocabularies: 8 data, 18 premises, 6 verdicts
+Part B — provenance against research_archive/cathedral_arf_runner/registry.toml
+  Q11-Q12   research.signed_a5_covariance                    sha256:1a08ef941f2e  research_archive/2026-11-10_signed_a5_covariance
+  Q11-Q12   research.signed_dictionary_classes               sha256:817cca484618  research_archive/2026-11-10_signed_dictionary_classes
+  Q57       research.q57_native_clock_geometry               sha256:432c2eb77263  research_archive/2026-11-12_q57_geometric_clock
+  Q58       research.q58_native_coupling_curvature           sha256:41c6375f90b1  research_archive/2026-11-12_q58_native_geometric_coupling
+  Q59       research.q59_time_generator                      sha256:b05af06ba48e  research_archive/2026-11-12_q59_time_generator
+  Q61       research.q61_inverse_limit_lifts                 sha256:c033ae0130a4  research_archive/2026-11-12_q61_inverse_limit_lifts
+  Q62       research.q62_lift_carrier                        sha256:60652f30a147  research_archive/2026-11-12_q62_lift_carrier
+  Q64       research.q64_conditioned_selection               sha256:225228a6d87d  research_archive/2026-11-12_q64_conditioned_selection
+  Q64-A2    research.q64_a2_native_conditioning              sha256:7d2209d00453  research_archive/2026-11-12_q64_a2_native_conditioning
+  Q64-A2B   research.q64_a2b_native_path_likelihood          sha256:8b7c5c51f7ac  research_archive/2026-11-12_q64_a2b_native_path
+  Q64-A2C   research.q64_a2c_native_lift_partition           sha256:2b100a8fc684  research_archive/2026-11-12_q64_a2c_native_lift_partition
+  Q64-A2D   research.q64_a2d_reversible_normalizer           sha256:632f1e7ff283  research_archive/2026-11-13_q64_a2d
+  Q65       research.q65_horizon_selection                   sha256:408ba59c6e3a  research_archive/2026-11-13_q65_horizon_conditioned_selection
+  Q68       research.q68_native_bridge_polytope              sha256:8cdfc8072b39  research_archive/2026-11-13_q68_native_bridge
+  Q69       research.q69_native_lift_clock_spectrum          sha256:4a5da5b0ebab  research_archive/2026-11-13_q69_native_lift_clock_spectrum
+  Q70       research.q70_native_clock_fixed_space            sha256:b0cb02d001f8  research_archive/2026-11-13_q70_native_clock_fixed_space
+  Q71-Q74   research.q71_q2_clock_mixing                     sha256:39e1f68cd215  research_archive/2026-11-13_q71_q2_clock_mixing
+  Q71-Q74   research.q71_native_q3_clock                     sha256:3551a2ed46e7  research_archive/2026-11-13_q71_native_q3_clock
+  Q72       research.q72_time_reversal_bridge                sha256:8cff7b8949e8  research_archive/2026-11-13_q72_time_reversal_bridge
+  Q73       research.q73_joint_clock_bridge                  sha256:204ec48bc2ec  research_archive/2026-11-13_q73_joint_clock_bridge
+  Q75-Q81   research.q75_native_q3_sigma_commutator          sha256:b30af3f43140  research_archive/2026-11-13_q75_native_q3_sigma
+  Q75-Q81   research.q76_native_hidden_commutator_overlap    sha256:8d93c90ba2bd  research_archive/2026-11-13_q76_hidden_commutator
+  Q75-Q81   research.q78_eight_dictionary_hidden             sha256:d31347ebae9f  research_archive/2026-11-13_q78_eight_dictionary_hidden
+  Q75-Q81   research.q79_native_nonlinear_pair_source        sha256:b07e71ab0f98  research_archive/2026-11-13_q79_native_pair_source
+  Q75-Q81   research.q80_native_hidden_source_selection      sha256:9304de6c64ea  research_archive/2026-11-13_q80_native_hidden_source
+  Q75-Q81   research.q81_native_all_five_source_radical      sha256:6ddc0bfac24a  research_archive/2026-11-13_q81_native_source
+  Q77       research.q77_exact_clock_split                   sha256:0f9fad922c17  research_archive/2026-11-13_q77_exact_clock_split
+  Q82       research.q82_oriented_source_weights             sha256:8023047b28e6  research_archive/2026-11-13_q82_oriented_source_weights
+  Q83       research.q83_native_hidden_clock_quotient        sha256:b532b9b0714b  research_archive/2026-11-13_q83_native_clock
+  Q85       research.q85_chronology_coefficient              sha256:5dd76545fd51  research_archive/2026-11-13_q85_chronology_coefficient
+  Q86       research.q86_parity_history_energy               sha256:fde38a8776ce  research_archive/2026-11-14_q86_parity_history_energy
+  Q87       research.q87_coefficient_elimination             sha256:e941521e1495  research_archive/2026-11-13_q87_coefficient_elimination
+  Q87       research.q87b_native_bridge_parity_rayleigh      sha256:9d086fdd206d  research_archive/2026-11-14_q87b_bridge_parity
+  Q87       research.q87c_native_bridge_singular_spectrum    sha256:2ed938ed3aca  research_archive/2026-11-14_q87c_bridge_singular
+  Q87       research.q87d_native_parity_commutator           sha256:9837fbcfe301  research_archive/2026-11-14_q87d_native_parity_commutator
+  Q87       research.q87e_native_parity_energy               sha256:e142f16c89a5  research_archive/2026-11-14_q87e_parity_energy
+  Q87       research.q87f_native_bridge_trace                sha256:8dd9e96d91fb  research_archive/2026-11-14_q87f_native_trace
+  Q87       research.q87g_native_second_moment               sha256:98a9ccf3c14d  research_archive/2026-11-14_q87g_second_moment
+  Q88-Q90   research.q88_q89_engine_recovery                 sha256:726bbf95ffeb  research_archive/2026-11-13_q88_q89_engine_recovery
+  Q88-Q90   research.q89_exact_source_all_dictionaries       sha256:eae470764ac8  research_archive/2026-11-13_q89_exact_source
+  Q88-Q90   research.q90_exact_native_fourier                sha256:878ebbb471f5  research_archive/2026-11-13_q90_exact_fourier
+  Q88-Q90   research.q90_source_clock_energies               sha256:d5c39460cbd4  research_archive/2026-11-13_q90_source_clock_energies
+  Q91       research.q91_bridge_loss_sequence                sha256:aa11ebf87a49  research_archive/2026-11-14_q91_bridge_loss_sequence
+  Q92       research.q92_clock_overlap_reading               sha256:6be2df17fd53  research_archive/2026-11-14_q92_clock_overlap_reading
+  Q93-Q96   research.q93_primitive_clock_trace               sha256:71ab0056c46b  research_archive/2026-11-14_q93_primitive_clock_response
+  Q93-Q96   research.q94_native_hidden_clock                 sha256:80c63df12cba  research_archive/2026-11-14_q94_hidden_clock
+  Q93-Q96   research.q95_source_carrier_exact                sha256:a5445bf32c77  research_archive/2026-11-14_q95_full_five_source
+  Q93-Q96   research.q96_original_action_mismatch            sha256:0d60cf7dae40  research_archive/2026-11-14_q96_original_arf_action
+  Q97       research.q97_face_locality_exact                 sha256:bbf0480f6c88  research_archive/2026-11-14_q97_source_locality
+  Q98-Q103  research.q98_recovered_asymmetry                 sha256:a19ab8cc548a  research_archive/2026-11-14_symmetry_breaking_recovery
+  Q98-Q103  research.q101_moving_arf                         sha256:cd8b0fc2e70f  research_archive/2026-11-14_q101_moving_arf
+  Q98-Q103  research.q101_magnetic_factor                    sha256:e40d6f0ba38f  research_archive/2026-11-14_q101_moving_arf
+  Q98-Q103  research.q102_born_current                       sha256:a8851fb20bd8  research_archive/2026-11-14_q102_born_chiral_arf
+  Q98-Q103  research.q103_alltime_spectral_counting          sha256:13c86b687c75  research_archive/2026-11-14_q103_exact_alltime_arf
+  Q99       research.q99_native_parity_rigidity              sha256:ab2b8a8a78eb  research_archive/2026-11-14_q99_parity_rigidity
+  Q104      research.q104_clock_transport                    sha256:9314fe7cfa41  research_archive/2026-11-15_q104_clock_transport
+  Q112-Q118 research.q112_clock_g5_leak                      sha256:639058879762  research_archive/2026-11-14_q112_native_hidden_clock_leak
+  Q112-Q118 research.q113_native_mixed_spectral_variance     sha256:23ff81c96708  research_archive/2026-11-14_q113_mixed_hidden_spectral
+  Q112-Q118 research.q114_hidden_distance                    sha256:f7a65dbf9223  research_archive/2026-11-14_q114_hidden_distance
+  Q112-Q118 research.q115_native_a5_four_pole_source         sha256:594aa5355e03  research_archive/2026-11-14_q115_a5_four_pole_source
+  Q112-Q118 research.q118_native_complement_spectrum         sha256:69c641a986d3  research_archive/2026-11-14_q118_complement_spectrum
+  Q118b     research.q118b_quartet_multiplicity              sha256:fab85c465389  research_archive/2026-11-14_q118b_quartet_multiplicity
+  Q119      research.q119_native_contact_scale               sha256:25bbfb076658  research_archive/2026-11-14_q119_native_scale
+  Q126      research.q126_kinetic_clock_no_go                sha256:7e49d9be7eaf  research_archive/2026-11-14_q126_no_unique_kinetic_clock
+  Q127      research.q127_unitary_connection                 sha256:9ee371eff6c4  research_archive/2026-11-15_q127_unitary_connection
+  GC-1124   research.native_h64_clock_markov_obstruction     sha256:55dcea9fc0bd  research_archive/2026-11-24_h64_clock_markov_obstruction
+  66 registered certificates cited, all present
+Part C — completeness against RESEARCH_LOG.md headings
+  excluded Q63: Queue item only (checked); no log heading of its own. Its question (C3-forced Q3-overlap preference) is answer
+  excluded Q117: Q117a heading is a REVIEW of a CI repair, cross-track; class CONDITIONAL, CROSS-BRANCH COMPATIBILITY ONLY. No 
+  47 Gate A-tagged Q-numbers in [58,127] found in 366 headings; all covered
+Part D — classification of the archived record
+  D1 coverage matrix (S selects, s selects conditionally, n narrows, f free, x excluded, . support only, blank never tested)
+      symmetry inverse_l   carrier likelihoo large_dev    bridge time_reve clock_com  holonomy gauge_tra    energy symplecti     scale pole_data golden_ar max_entro       kms       mdl
+      dictionary         n                   n        s.         s        sn       sf.        sn                                                                     f                              
+            lift        n.        fx         x       sfx         n       sf.        sf        s.         n                                                           f                              
+      chronology                                                          sf        s.         f                             .                                                                      
+       transport                                                                               f         f         f         f                                                                      
+   coefficient_c        f.                                                fx                   x                   f       fx.                            f.         x                              
+  source_weights         .                   .                             x         x        x.                   .                                      s.                                        
+           clock                                                                               .         x                  s.                   s                   .                   x          
+  time_generator                  fx                                                                                         f         x         f                   f                   f          
+  cells: 8x18 = 144; tested 52, of which decided (a non-support verdict) 46; never tested 92
+  D2 unconditional selections in the whole record: 0
+  D3 conditional selections (value <- premise sets)
+     dictionary      orbit 1                      <- Q64 [likelihood]; Q65 [bridge]; Q72 [time_reversal+bridge]
+     dictionary      orbit 3                      <- Q65 [large_deviation]
+     dictionary      orbit X (non-exceptional)    <- Q65 [large_deviation]
+     dictionary      forward chronology (Q73 half of orbit 1) <- Q77 [time_reversal+clock_compat]
+     lift            sigma1                       <- Q64 [likelihood]; Q65 [bridge]; Q72 [time_reversal+bridge]; Q73 [bridge+clock_compat]
+     chronology      bridge B_D                   <- Q72 [time_reversal+bridge]
+     source_weights  (4,2,2,0)                    <- Q82 [pole_data]
+     clock           winding m=9                  <- Q57 [energy+scale]
+     DISAGREEMENT on dictionary: 3 incompatible values selected by different premises: ['orbit 1', 'orbit 3', 'orbit X (non-exceptional)']
+  D4 per-datum status
+     dictionary      selected only conditionally                                free/excluded cells: 2
+     lift            selected only conditionally                                free/excluded cells: 6
+     chronology      selected only conditionally                                free/excluded cells: 3
+     transport       never selected (free / excluded under every premise tried) free/excluded cells: 4
+     coefficient_c   never selected (free / excluded under every premise tried) free/excluded cells: 9
+     source_weights  selected only conditionally                                free/excluded cells: 2
+     clock           selected only conditionally                                free/excluded cells: 1
+     time_generator  never selected (free / excluded under every premise tried) free/excluded cells: 7
+  D5 P2.3 principles x data (premise appears in a tested conjunction?)
+     max_entropy_rate tested on 0/8: -;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights, clock, time_generator
+     kms              tested on 2/8: clock, time_generator;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights
+     time_reversal    tested on 4/8: dictionary, lift, chronology, source_weights;  never on: transport, coefficient_c, clock, time_generator
+     symmetry         tested on 4/8: dictionary, lift, coefficient_c, source_weights;  never on: chronology, transport, clock, time_generator
+     holonomy         tested on 3/8: lift, transport, clock;  never on: dictionary, chronology, coefficient_c, source_weights, time_generator
+     mdl              tested on 0/8: -;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights, clock, time_generator
+  D6 rows conditional (transitively) on the Q64/Q72 (D, sigma) selection: 17: ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99']
+     of which carry a conditional selection: ['Q73', 'Q77', 'Q82']
+Part E — (4,2,2,0) on the three conditionally selected dictionary orbits (archived Q65 x Q82, unmodified)
+  Q65 archived certificate executed unmodified in 14.1 s
+  Q82 archived certificate executed unmodified in 17.8 s
+  orbit 1 (likelihood / bridge / time reversal + bridge): (4,2,2,0) on 8/8 classes; poles P5 16+(4/3)c, P3 18+(3/2 +- sqrt(9/100)/2)c, dark 16+(3/2)c
+      8 classes: P3 weights 2 +- (0)/sqrt(9/100) = (2.000000, 2.000000)
+  orbit 3 (n-step conditioning, n = 3..11): (4,2,2,0) on 0/8 classes; poles P5 16+(21/10)c, P3 18+(3/2 +- sqrt(37/100)/2)c, dark 16+(13/15)c
+      4 classes: P3 weights 2 +- (-6/5)/sqrt(37/100) = (0.027212, 3.972788)
+      4 classes: P3 weights 2 +- (6/5)/sqrt(37/100) = (3.972788, 0.027212)
+  orbit X (n >= 12 and the Doob limit): (4,2,2,0) on 0/8 classes; poles P5 16+(47/30)c, P3 18+(3/2 +- sqrt(29/100)/2)c, dark 16+(1)c
+      4 classes: P3 weights 2 +- (-2/5)/sqrt(29/100) = (1.257219, 2.742781)
+      4 classes: P3 weights 2 +- (2/5)/sqrt(29/100) = (2.742781, 1.257219)
+
+SUMMARY  rows 39, cells 79, certificates 66, Gate A Q-numbers covered 47; matrix 8x18: tested 52, decided 46, never tested 92
+SUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary (orbit 1 vs orbit 3 vs orbit X); never selected: coefficient_c, time_generator, transport
+SUMMARY  P2.3: mdl 0/8, max_entropy_rate 0/8, kms 2/8 (clock, time_generator)
+SUMMARY  (4,2,2,0) holds on orbit 1 and on none of the 16 classes of orbits 3 and X: the source weights exclude both large-deviation branches, for every c > 0
+
+PASS (ledger consistent with registry and log; classification numbers as stated)

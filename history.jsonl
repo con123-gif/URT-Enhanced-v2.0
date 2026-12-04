@@ -5,3 +5,4 @@
 {"time": "2026-12-04T09:06:03Z", "run_id": "47303217950", "sha": "87cfdcd55b473e7f74e846372ea73b00d30bc2c1", "verdict": "PASS", "ran": ["infra.team_structure", "s4.gl4_colour_closure"], "failing": []}
 {"time": "2026-12-04T09:10:12Z", "run_id": "47303898839", "sha": "3be2540c6bbe73692ccbe4cb6ab1992e2e444e3f", "verdict": "PASS", "ran": ["infra.team_structure", "redteam.omega_m_look_elsewhere"], "failing": []}
 {"time": "2026-12-04T09:19:23Z", "run_id": "47305239771", "sha": "452b9295c03ee9a2b6d0e2b12ac94a8fa4673b30", "verdict": "PASS", "ran": ["infra.team_structure", "s1.map_spec"], "failing": []}
+{"time": "2026-12-04T09:40:51Z", "run_id": "47308576723", "sha": "c4f6e9d2d06db857dcab1ba70f7103d80863fb9e", "verdict": "FAIL", "ran": ["infra.team_structure", "s2.gate_a_ledger"], "failing": ["infra.team_structure"]}
