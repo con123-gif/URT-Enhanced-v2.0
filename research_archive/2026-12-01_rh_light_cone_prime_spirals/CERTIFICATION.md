@@ -12806,3 +12806,570 @@ console.log(JSON.stringify(certificate(),null,2));
 ~~~
 
 Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact M58 scope and higher-order initial moment contrast; finite simulation supports short-time physical discriminator, no novelty or broad physical discovery claim. Limitations: finite graph, prepared phases, matched ensemble mean not shotwise energy, no arithmetic spectrum, no RH inference, no independent lab/CI replay. Independent audit of extension pending. Manager handoff: accept M58 scoped covariance/work identity, add cycle-parity receiver as exact higher-moment obstruction to a pairwise closure. Do not mistake prepared parity for autonomous cycle selection. Resume with a genuinely autonomous correlation-generation mechanism assigned by manager; no repeat of fixed chiral preparation sweeps. P1/G1 OPEN. No notification warranted.
+
+
+## C66 — 2026-12-04 — independent M59 audit; nonlinear angular symmetry delays phase correlation
+
+Physical hypothesis: a reciprocal material can generate higher circular phase correlations without linear anisotropy or imposed initial phase pattern. Test whether the hierarchy is universal or instead tracks constitutive symmetry and nonlinearity. This is not a temporal-frequency hierarchy or RH proof.
+
+Preflight: AGENTS 8db0201d; RESEARCH_STATE cb6b54a1; RESEARCH_LOG 8b070977; RESEARCH_PROTOCOL ca67d897; CONTINUITY 61459cf; BOARD M59 blob 4a949ad8e04236e3f0f7c3f2950eb3060d8b303a; CERTIFICATION C65 blob 273870c0c2e143277e07adf019162073f25d3447; MANUSCRIPT M59 integration read. C65 already independently audits M58, no redundant replay. Prior state/log search for rotor, angular harmonic, quartic mediator, nematic and phase locking; old Cathedral rotor pump is a distinct native construction, not invoked here. M59's radial control is isotropic at all orders, whereas its nonlinear separable controls already have linear anisotropy; this extension removes linear anisotropy altogether. Historical auxiliary files and full transcript/literature not exhaustively searched; no priority claim. Unrelated Cathedral orchestrator summary 14323dea8 reports PASS at 05:56:14Z, run 47274182250, head bf1d4d2; not CI replay of C66. No protected workflow, gate, registry, schedule or old Cathedral record modified.
+
+Audit M59: canonical Hamiltonian and forces as stated, bounded below for positive k and nonnegative even nonlinear material. Shotwise H0=0; global rotor phase conserved and removed exactly. Put A=gx²/mx, B=gy²/my, wx²=kx/mx, wy²=ky/my. At rest x=-gx cos(f0)t²/(2mx)+gx wx² cos(f0)t⁴/(24mx)+O(t⁶), similarly y. Substitution in mu f''=gx x sin f-gy y cos f gives f-f0=-(A-B)cos(f0)sin(f0)t⁴/(24mu)+(A wx²-B wy²)cos(f0)sin(f0)t⁶/(720mu)+O(t⁸). Expand cos 2f and average: C2=(A-B)t⁴/(48mu)-(A wx²-B wy²)t⁶/(1440mu)+O(t⁸). This checks the general sixth-order coefficient (manager code only uses its A=B specialization as a leading prediction). Flat relaxed harmonic potential requires gx²/kx=gy²/ky, not A=B. Odd harmonics vanish exactly for centrally symmetric material and uniform phase preparation. Equal g,m,k and radial V imply motion parallel to (cos f0,sin f0) with zero torque by uniqueness. Accept M59 exact scope; not asymptotic synchronization or spontaneous breaking of isotropic Hamiltonian symmetry.
+
+Extension: equal masses m, couplings g, stiffness k, and V(r)=k|r|²/2+W(r), where W is a nonnegative homogeneous polynomial of even degree d>=4. n(f)=(cos f,sin f), n'=(-sin f,cos f). For W=0 exact solution f=f0 and r=-(g/k)(1-cos(sqrt(k/m)t))n. Thus r=-g n t²/(2m)+O(t⁴); first nonlinear force correction is +(g/(2m))^(d-1) grad W(n)t^(2d-2). Integrate twice: first nonlinear displacement +(g/(2m))^(d-1)grad W(n)t^(2d)/(m(2d-1)(2d)). Corrections from stiffness to this displacement have two extra powers; f deviation starts at 2d+2, so reciprocal change in rotor forcing affects r at 2d+4 or higher. Since mu f''=-g r·n'(f), and grad W(n)·n'=d W(n(f))/df, integrate twice:
+
+f-f0=-K (d/df0)W(n(f0)) t^(2d+2)+O(t^(2d+4)),
+K=g^d/[2^(d-1) mu m^d (2d-1)(2d)(2d+1)(2d+2)].
+
+Smoothness and compact initial angles give uniform Taylor remainders; time reversal makes positions even. For h positive integer and uniform initial angle, C_h=E cos(hf)=-h² K E[W(n)cos(hf0)]t^(2d+2)+O(t^(2d+4)), by integration by parts. Physical units: W(n) represents polynomial coefficient evaluated on dimensionless unit direction (energy/length^d); g force, m mass, mu inertia; K W(n) has units time^(-2d-2). Radial W gives exact zero torque at all times. If W has rotational symmetry order j, joint rotation of r and f by 2pi/j leaves Hamiltonian and preparation invariant, hence moments h not divisible by j vanish exactly. This is specified constitutive symmetry, not arithmetic selection.
+
+Explicit controls W=alpha(x^d+y^d)/d, d=4 or 6: both have cos(4f) Fourier coefficient alpha/16; D4 symmetry forces C2 and all odd moments zero at every time, but C4=-alpha K/2 * t^(2d+2)+O(t^(2d+4)). Quartic C4=-alpha g^4/(80640 mu m^4)t^10+O(t^12), sextic C4=-alpha g^6/(1537536 mu m^6)t^14+O(t^16). Both have identical linearized isotropic frequencies; nonlinear order and symmetry set onset. Lab discriminator: matched linear spring-mass pairs with independently calibrated separable quartic versus sextic restoring force, resting with uniform reset rotor phases; compare early C4/t^10 and C4/t^14 against radial controls, measure full mechanical energy including interaction. No direct rotor potential or zeta amplitudes. Does not exclude other arithmetic-generating systems.
+
+Executed independent velocity-Verlet (manager used RK4), 12 models, 32 shifted evenly spaced phases, 2 timesteps, 768 trajectories per execution in JS sandbox. All assertions succeeded; code below re-executed before write. Stable trig difference for cos(hf)-cos(hf0) avoids cancellation against known zero initial quadrature. Full physical energy sampled (absolute, not relative, because H0=0). Controls: matched static, matched inertia, axis swap, radial quartic/sextic, coupling off, seeded randomized parameters with powers 4/6. Maximum energy discrepancy 2.55836e-6, mean refinement difference 2.91392e-8, null zero, odd moment <8.683e-15. M59 two-term prediction at t=.1 differs at most .001018 relative. Quartic/sextic leading predictions at t=.4 differ 1.8353% and 3.6885%, including finite-time Taylor remainder. C4(t=.4) respectively -4.08465048e-8 and -2.15229848e-10. At t=1.2 they are -0.00198030246 and -0.000737856609. The t=.1 sextic value is below angle resolution and NOT evidence. Fine/coarse absolute agreement is not a relative certificate of tiny signals. Finite quadrature is not the continuous distribution except exact symmetry cancellations of chosen grid. No lab test, rigorous integration-error enclosure, autonomous material symmetry, spectral generation or arithmetic link. Parameters and initial release chosen for discriminator, not fitted. Independent review of extension pending. First GitHub update rejected invalid arguments; retried without extraneous ref argument.
+
+Numerical receipt (obs rows C1,C2,C3,C4 in time order):
+~~~json
+{
+  "N": 32,
+  "trajectories": 768,
+  "times": [
+    0.1,
+    0.2,
+    0.4,
+    0.6,
+    1.2
+  ],
+  "maxE": 0.0000025583598317613365,
+  "maxRefine": 2.9139136062394932e-8,
+  "maxNull": 0,
+  "maxOdd": 8.682108038147313e-15,
+  "maxAnalytic": 0.036885449023292494,
+  "rows": [
+    {
+      "name": "equal-static",
+      "c4": 0.0625,
+      "c6": -0.010416666666666666,
+      "coeff": 0,
+      "rel": 0.00002566251643609796,
+      "obs": [
+        [
+          -4.715820323712947e-16,
+          0.000006239423209923488,
+          1.1249097024278193e-15,
+          6.896556421405022e-11
+        ],
+        [
+          -3.0418790138606283e-16,
+          0.00009933143070434566,
+          1.3498300106785585e-15,
+          1.7479456072195854e-8
+        ],
+        [
+          -5.54785828144359e-16,
+          0.0015570238859920276,
+          3.5208787925108953e-16,
+          0.000004295434201901073
+        ],
+        [
+          -4.4112290046877806e-16,
+          0.00760706643707718,
+          1.909252920692661e-15,
+          0.00010253573279915781
+        ],
+        [
+          5.195361285278977e-16,
+          0.09763813837402706,
+          3.226585665316861e-15,
+          0.016803577413568506
+        ]
+      ]
+    },
+    {
+      "name": "matched-inertia",
+      "c4": 0,
+      "c6": -0.0020833333333333333,
+      "coeff": 0,
+      "rel": 0.001017622732727208,
+      "obs": [
+        [
+          -1.635928031553989e-17,
+          -2.081213285973486e-9,
+          1.9612120305580558e-15,
+          -6.411835679749097e-16
+        ],
+        [
+          1.6830516770446668e-17,
+          -1.3285277217581302e-7,
+          3.4959597798955447e-15,
+          3.097302655876446e-14
+        ],
+        [
+          2.948919282025449e-16,
+          -0.000008411138426117038,
+          3.5160756789486e-15,
+          1.2535197935078183e-10
+        ],
+        [
+          -1.4974642534949572e-16,
+          -0.00009406471560443645,
+          4.7212753565139686e-15,
+          1.56791359770069e-8
+        ],
+        [
+          -2.378790388410032e-16,
+          -0.0054211842722093565,
+          8.682108038147313e-15,
+          0.00005206501685842409
+        ]
+      ]
+    },
+    {
+      "name": "axis-swap",
+      "c4": -0.0625,
+      "c6": 0.010416666666666666,
+      "coeff": 0,
+      "rel": 0.000025662432556972092,
+      "obs": [
+        [
+          -1.2403205024423941e-16,
+          -0.000006239423210446859,
+          -4.2747075429717826e-16,
+          6.896328500088156e-11
+        ],
+        [
+          -2.415697466806474e-16,
+          -0.00009933143070433476,
+          -7.581444627364868e-16,
+          1.7479452529334228e-8
+        ],
+        [
+          -3.0200430338760045e-16,
+          -0.0015570238859924862,
+          -1.7828078423265392e-15,
+          0.000004295434199416268
+        ],
+        [
+          1.5118860482131458e-16,
+          -0.0076070664370768044,
+          1.0391264671644196e-15,
+          0.00010253573279718633
+        ],
+        [
+          -1.624595640306592e-15,
+          -0.09763813837402827,
+          4.10478942503012e-16,
+          0.016803577413572364
+        ]
+      ]
+    },
+    {
+      "name": "quartic",
+      "c4": 0,
+      "c6": 0,
+      "coeff": -0.0003968253968253968,
+      "rel": 0.018352583720754323,
+      "obs": [
+        [
+          8.11371612699614e-17,
+          -3.719867035527905e-16,
+          2.157274869197468e-17,
+          -3.1821120307365355e-14
+        ],
+        [
+          -1.1525059038010665e-18,
+          8.895054046218956e-17,
+          1.2256595289362767e-16,
+          -4.04387156806274e-11
+        ],
+        [
+          -1.495793134818487e-16,
+          4.166998735429722e-16,
+          5.383176388936353e-16,
+          -4.084650480842964e-8
+        ],
+        [
+          6.855922555812459e-16,
+          6.991659159611945e-16,
+          1.5482943962572224e-15,
+          -0.000002298866786022764
+        ],
+        [
+          -1.7212217707975735e-16,
+          -7.141673591479908e-16,
+          1.1306500711811412e-15,
+          -0.001980302464460845
+        ]
+      ]
+    },
+    {
+      "name": "sextic",
+      "c4": 0,
+      "c6": 0,
+      "coeff": -0.00008325008325008325,
+      "rel": 0.036885449023292494,
+      "obs": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -2.4049422330927235e-17,
+          -9.914784022714646e-17,
+          -1.0964321323816225e-15,
+          -3.174170379261625e-15
+        ],
+        [
+          3.246522895486949e-16,
+          -1.0663540651892459e-15,
+          1.6442809448840798e-15,
+          -2.1522984821151174e-10
+        ],
+        [
+          9.925126687244635e-16,
+          -1.0666334510177386e-15,
+          3.08591273299897e-15,
+          -5.993538795866666e-8
+        ],
+        [
+          9.990972782639575e-16,
+          -2.76542704751373e-16,
+          5.140464232934478e-15,
+          -0.0007378566086419671
+        ]
+      ]
+    },
+    {
+      "name": "quartic-radial",
+      "c4": 0,
+      "c6": 0,
+      "coeff": 0,
+      "rel": 0,
+      "obs": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "sextic-radial",
+      "c4": 0,
+      "c6": 0,
+      "coeff": 0,
+      "rel": 0,
+      "obs": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "off",
+      "c4": 0,
+      "c6": 0,
+      "coeff": 0,
+      "rel": 0,
+      "obs": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "random0",
+      "c4": 0.04655611146071863,
+      "c6": -0.0034525442114513396,
+      "coeff": 0,
+      "rel": 0.00002581728409978279,
+      "obs": [
+        [
+          3.509927839371173e-16,
+          0.0000046520384957601105,
+          -4.162539932850571e-16,
+          3.832874030043198e-11
+        ],
+        [
+          -1.7393984361011608e-16,
+          0.0000742672954740136,
+          -2.087756538117914e-15,
+          9.76350148157735e-9
+        ],
+        [
+          -1.2647565625551783e-15,
+          0.0011774215970932393,
+          -7.087344898243017e-16,
+          0.0000024486430851734555
+        ],
+        [
+          -2.0805992155927336e-15,
+          0.005865614057996362,
+          -7.800902393668985e-16,
+          0.00006054805628177155
+        ],
+        [
+          -1.7677509846561468e-15,
+          0.08437114839861119,
+          -2.3141211169530607e-15,
+          0.012263930201803575
+        ]
+      ]
+    },
+    {
+      "name": "random1",
+      "c4": 0.0310225912462456,
+      "c6": -0.0004304571704430057,
+      "coeff": 0,
+      "rel": 0.000026027141423190514,
+      "obs": [
+        [
+          -6.102643876323016e-17,
+          0.0000031017479357207194,
+          8.877494239821205e-16,
+          1.704387539809863e-11
+        ],
+        [
+          4.342693583691965e-17,
+          0.000049607461726372917,
+          1.8024908763174794e-15,
+          4.359342522249509e-9
+        ],
+        [
+          3.196661050081551e-16,
+          0.0007922036296751822,
+          2.4682048803880904e-15,
+          0.0000011117022393291647
+        ],
+        [
+          2.347263822113227e-16,
+          0.00399508312833788,
+          1.2999516285465418e-15,
+          0.00002826724885210676
+        ],
+        [
+          -3.7391422423593834e-17,
+          0.06164701649637189,
+          2.0477326431733722e-15,
+          0.006682967867503878
+        ]
+      ]
+    },
+    {
+      "name": "random2",
+      "c4": 0.027635620809229183,
+      "c6": -0.0012233623009654513,
+      "coeff": 0,
+      "rel": 0.00002568456620910542,
+      "obs": [
+        [
+          -4.402437468575674e-16,
+          0.000002762267769150243,
+          -2.24143784178899e-16,
+          1.35137058397444e-11
+        ],
+        [
+          -5.120258645789531e-16,
+          0.000044137908629375585,
+          -9.324947070444374e-16,
+          3.4482057871931347e-9
+        ],
+        [
+          -7.242619801760123e-16,
+          0.0007023277441594345,
+          -8.818282136945597e-16,
+          8.709281904229527e-7
+        ],
+        [
+          -1.0692249359121539e-15,
+          0.0035210958956343346,
+          -8.213238032392378e-16,
+          0.00002180136020432223
+        ],
+        [
+          -2.8466947766050965e-15,
+          0.052752201336160584,
+          1.892474892073448e-15,
+          0.004785168315292662
+        ]
+      ]
+    },
+    {
+      "name": "random3",
+      "c4": 0.04236307180094882,
+      "c6": -0.0014503455903689883,
+      "coeff": 0,
+      "rel": 0.000026244701944011517,
+      "obs": [
+        [
+          6.473744271997427e-17,
+          0.000004234745691949117,
+          -3.9566857142027054e-16,
+          3.1765880987008486e-11
+        ],
+        [
+          -3.56300650553818e-16,
+          0.00006768628959749119,
+          3.7699530658157586e-17,
+          8.115806979298759e-9
+        ],
+        [
+          -4.507225366182479e-16,
+          0.0010782024926799378,
+          -7.863244018586901e-16,
+          0.000002059330410876131
+        ],
+        [
+          -2.2007779442150682e-16,
+          0.005413754881953683,
+          7.309962097440392e-16,
+          0.00005190853514992343
+        ],
+        [
+          5.62145273906578e-16,
+          0.08128900510724406,
+          1.932481952238163e-15,
+          0.011611294998775919
+        ]
+      ]
+    }
+  ]
+}
+~~~
+
+Executed reproducible code (save as c66.js, node c66.js):
+~~~javascript
+function certify(){
+ const assert=(x,s)=>{if(!x)throw Error(s)};
+ let seed=661204;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const models=[
+ {name:"equal-static",m:[1,1],k:[4,1],g:[2,1],mu:1,d:4,a:0},
+ {name:"matched-inertia",m:[1,1],k:[4,1],g:[1,1],mu:1,d:4,a:0},
+ {name:"axis-swap",m:[1,1],k:[1,4],g:[1,2],mu:1,d:4,a:0},
+ {name:"quartic",m:[1,1],k:[1,1],g:[2,2],mu:1,d:4,a:2},
+ {name:"sextic",m:[1,1],k:[1,1],g:[2,2],mu:1,d:6,a:2},
+ {name:"quartic-radial",m:[1,1],k:[1,1],g:[2,2],mu:1,d:4,a:2,radial:true},
+ {name:"sextic-radial",m:[1,1],k:[1,1],g:[2,2],mu:1,d:6,a:2,radial:true},
+ {name:"off",m:[1,1],k:[1,1],g:[0,0],mu:1,d:4,a:2}];
+ for(let j=0;j<4;j++)models.push({name:"random"+j,m:[.8+.4*rnd(),.8+.4*rnd()],k:[.7+2*rnd(),.7+2*rnd()],g:[1.5+.3*rnd(),.6+.3*rnd()],mu:.8+.4*rnd(),d:j%2?6:4,a:1+rnd()});
+ const N=32,times=[.1,.2,.4,.6,1.2],rows=[];let maxE=0,maxRefine=0,maxNull=0,maxOdd=0,maxAnalytic=0;
+ for(const a of models){
+  let [mx,my]=a.m,[kx,ky]=a.k,[gx,gy]=a.g,mu=a.mu,d=a.d,alpha=a.a,A=gx*gx/mx,B=gy*gy/my;
+  let c4=(A-B)/(48*mu),c6=-(A*kx/mx-B*ky/my)/(1440*mu);
+  const coeff=(a.name==="quartic"||a.name==="sextic")?-alpha*gx**d/(2**d*mu*mx**d*(2*d-1)*(2*d)*(2*d+1)*(2*d+2)):0;
+  function acc(q){let [f,x,y]=q,R=(x*x+y*y)**((d-2)/2);return [(gx*x*Math.sin(f)-gy*y*Math.cos(f))/mu,(-kx*x-alpha*(a.radial?x*R:x**(d-1))-gx*Math.cos(f))/mx,(-ky*y-alpha*(a.radial?y*R:y**(d-1))-gy*Math.sin(f))/my]}
+  function E(q,v){let [f,x,y]=q;return (mu*v[0]**2+mx*v[1]**2+my*v[2]**2+kx*x*x+ky*y*y)/2+alpha*(a.radial?(x*x+y*y)**(d/2):x**d+y**d)/d+gx*x*Math.cos(f)+gy*y*Math.sin(f)}
+  let runs=[];
+  for(let dt of [.001,.0005]){
+   let obs=times.map(()=>[0,0,0,0]),err=0;
+   for(let j=0;j<N;j++){
+    let f0=2*Math.PI*(j+.31)/N,q=[f0,0,0],v=[0,0,0],z=acc(q),idx=0;
+    for(let n=0;n<=Math.round(1.2/dt);n++){
+     if(n%20===0)err=Math.max(err,Math.abs(E(q,v)));
+     if(idx<times.length&&n===Math.round(times[idx]/dt)){
+      for(let h=1;h<=4;h++)obs[idx][h-1]+=-2*Math.sin(h*(q[0]+f0)/2)*Math.sin(h*(q[0]-f0)/2)/N;
+      idx++;
+     }
+     if(n===Math.round(1.2/dt))break;
+     for(let k=0;k<3;k++){v[k]+=dt*z[k]/2;q[k]+=dt*v[k]}
+     z=acc(q);for(let k=0;k<3;k++)v[k]+=dt*z[k]/2;
+    }
+   }
+   maxE=Math.max(maxE,err);runs.push(obs);
+  }
+  for(let j=0;j<times.length;j++)for(let h=0;h<4;h++)maxRefine=Math.max(maxRefine,Math.abs(runs[0][j][h]-runs[1][j][h]));
+  let obs=runs[1];for(let v of obs)maxOdd=Math.max(maxOdd,Math.abs(v[0]),Math.abs(v[2]));
+  if(a.radial||a.name==="off")for(let v of obs)maxNull=Math.max(maxNull,...v.map(Math.abs));
+  let rel=0;
+  if(c4||c6){let t=.1,p=c4*t**4+c6*t**6;rel=Math.abs(obs[0][1]/p-1);assert(rel<.004,"M59 "+a.name+" "+rel)}
+  if(coeff){let t=.4,p=coeff*t**(2*d+2);rel=Math.abs(obs[2][3]/p-1);assert(rel<.16,"nonlinear "+a.name+" "+rel);assert(Math.max(...obs.map(v=>Math.abs(v[1])))<1e-12,"D4 null")}
+  maxAnalytic=Math.max(maxAnalytic,rel);
+  rows.push({name:a.name,c4,c6,coeff,rel,obs});
+ }
+ assert(maxE<1e-5&&maxRefine<1e-5&&maxNull<1e-12&&maxOdd<1e-12,JSON.stringify({maxE,maxRefine,maxNull,maxOdd}));
+ return {N,trajectories:N*2*models.length,times,maxE,maxRefine,maxNull,maxOdd,maxAnalytic,rows};
+}
+console.log(JSON.stringify(certify(),null,2));
+~~~
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped M59 derivation and nonlinear angular onset; no substantial fundamental discovery. Manager handoff: M58 already certified by C65; accept M59 with exact preparation and symmetry restrictions. Higher angular moments can arise without any quadratic anisotropy but are constitutive-dependent; do not equate moment index with a natural frequency or infer primes. Recommend manager's next distinct investigation of autonomous temporal lines rather than repeating anisotropy sweeps. P1/G1 OPEN, no notification warranted.
