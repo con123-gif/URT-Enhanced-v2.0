@@ -13,29 +13,26 @@
   σ₀ clock cycle type) as **one** farm job.
 
 ## RESUME HERE
-- Current target: P2.2 → acceptance (b). M = ⊔_b {b} × Σ_b × C_b × 𝒯 × ℤ_n × κ. Two bases are now certified:
-  B = {1, 3, 5, X} from the recorded premises, and B^Fix = {1, 3, 4, 5} under "symmetry first", with one C3 lift over
-  each point (σ₁ on 1, 3, 5; σ₀ on 4). Σ_b and C_b are certified on all five orbits {1, 3, 4, 5, X}. 𝒯, ℤ_n and κ are
-  still cited, not certified.
-- Last completed step: `s2.gate_a_fix_first_dictionary` (sandbox exit 0 in 35 s; team_ci local pass 35.8 s; a negative
-  control exits 1).
-  - Fix-first does not pick the dictionary. Carry-over lemma: cond → orbit 1 and L₃ → orbit 3 survive unchanged,
-    because σ₁ ∈ Fix.
-  - Full table, 11 functionals over 768 classes. Orbit 1: cond, L₂, Z^Fix and the bridge. Orbit 3: L₃–L₁₂ and
-    ev^Fix. Orbit 5: the Fix-mode and adm. A 3 = 5 tie: raw and Lin. The new orbit 4 (σ₀): L₁₃–L₃₀ and Doob.
-  - Every Fix-first winner is exceptional and carries its own C3 lift, and X wins nothing. This is a fact about the
-    winners only: on Q64 orbit 2 the Fix-max lift is not the C3 lift.
-  - Orbit 4's c-fibre: no gap wall; rational source collisions at 120/17 and 120/11; **(4,2,2,0) on all 8 classes**.
-    Under Fix-first, (4,2,2,0) holds on branches 1 and 4, so it no longer singles out the bridge.
-- Open uncertainty: which conditioning is native is now the whole (D, σ) question under Fix-first. Is "Fix first"
-  native at all? Q24 covariance versus fixedness is still unresolved.
+- Current target: P2.3 (LEAD DIRECTIVE item 3): test the standard selection principles against M, one exact theorem
+  per principle. Each "X does not select" is a result. Start with maximum entropy rate (no potential), then KMS.
+- Last completed step: `s2.gate_a_independence`, acceptance (b) stated as a THEOREM at the strength of the record
+  (directive items 1–2 done; sandbox exit 0 in 50 s; `team_ci.py run --only` pass, 58.2 s; negative control exits 1).
+  - M = ⊔_b {b} × Σ_b × C_b × 𝒯 × ℤ × ℛ × K over B = {1, 3, 5, X} and B^Fix = {1, 3, 4, 5}. ℛ (the time reading,
+    Q59 C4, ≥ 2 points) was missing from M_SPEC and is added.
+  - 𝒯 = End_ℂ(ℂ⁶⁴) exactly (T1: an R-linear T is clock-gauge covariant iff its antilinear part is 0). ℤ = {L_n}
+    exactly (N2). K: a ∈ (0, ∞) (Q119) and dt ∈ (0, 1/r_max], 1/r_max ≈ 0.228603081 (Q126; archived 1/13 is inside).
+  - All 27 ledger cells on T, the time generator and c hold along their factors. Seven postulate slots (base, lift over
+    X, c, T, n, ℛ, κ), each with an exact witness pair. Candidates are named, not chosen.
+- Open uncertainty: ℛ is only a lower bound (≥ 2). C_b and 𝒯 belong to two different constructions (K_c vs the clock
+  term); a postulate identifying them would merge two slots. No map relates the two K-fibres (a vs dt). Is "Fix first"
+  native? Q24 covariance versus fixedness is still unresolved.
 - Pending jobs: none.
 - Next:
-  1. Tell branches 1 and 4 apart natively. Both have (4,2,2,0). They differ in the gap wall (48 vs none), the dark
-     collision (40/3 vs none) and the source collisions (none vs 120/17, 120/11). For orbit 4 with σ₀, compute the
-     im U_h support test (Q62 C3 per-block U, as in the lift-fibre Part B) and the σ₀ clock (cycle type, Q83
-     congruence). Check whether σ₀ on orbit 4 preserves the U_h support; σ₁ on orbit 1 does (Q64).
-  2. Then certify 𝒯, ℤ_n and κ the way C_b was certified, and state acceptance (b).
+  1. P2.3, maximum entropy rate with no potential, on the Q68 bridge polytope: h = (1/32) Σ_x H₂(t_x) is strictly concave,
+     maximised only at t ≡ 1/2 (Q itself, dictionary-blind), zero exactly on the 2³² lift vertices. State and certify
+     "MaxEnt selects no dictionary and is the anti-selector of lifts" exactly (Ideas, first item).
+  2. Then KMS on the history chain (Ideas): expect the scale obstruction "Gibbs states see only βc".
+  3. Branch 1 vs 4 (U_h support under σ₀, σ₀ clock) only as one farm job, if still wanted.
 
 ## Ideas
 - P2.3, maximum entropy rate with no potential. On the Q68 bridge polytope the entropy rate is
@@ -61,6 +58,35 @@
   apart.
 
 ## Log
+
+### 2026-12-04 16:36 UTC — s2 — P2.2 — THEOREM — Gate A independence at the strength of the record: 𝒯 = End_ℂ(ℂ⁶⁴), ℤ = {L_n}, κ free on both instruments; seven postulate slots
+- Task: LEAD DIRECTIVE items 1–2, read as follows. Certify 𝒯, ℤ_n and κ in one certificate, the way C_b was
+  certified (archived certificates run unmodified, plus exact re-derivation). Then state acceptance (b) over B and
+  B^Fix with named postulate slots, choosing none. "Every native constraint" is read as every P2.1 ledger cell on those
+  data, plus the three earlier s2 certificates for the base, the lift and c.
+- Statement:
+  - T1 CLASSIFICATION: an R-linear T y = Ay + B ȳ is clock-gauge covariant (small and large) iff B = 0. So 𝒯 = End_ℂ(ℂ⁶⁴)
+    exactly. T4: the parity masses of I, Q and P_σ₁ are r²(2 − 2cos ψ), r², r²(2 + 2cos ψ); they differ pairwise at
+    all 24 native modes, because ψ_m/π = 2(3 − √5) − m/12 is irrational.
+  - N2 CLASSIFICATION: the real logarithms of (π/e)R(θ) are exactly L_n = (ln π − 1)I + (θ + 2πn)J. Every recorded
+    constraint holds at every n. e^{tL_n} = e^{tL_m} iff t(n − m) ∈ ℤ. Minimal norm picks n = 0 only. Q2 has rank 32
+    and Q2⁶ = J, so no power of Q has a logarithm.
+  - K1: the contact scale a > 0 is free, with gap a(√5 − 1); unit gap ⇔ a = φ/2. K2 (exact refinement of Q126):
+    T_dt is stochastic exactly for 0 < dt ≤ 1/r_max, with r_max ≈ 4.374394236643 (arb) and maximum degree 6. The
+    archived 0 < dt ≤ 1/13 is a strict sub-interval.
+  - Theorem: all 27 ledger cells on T, the time generator and c hold along their factors. ℛ (the time reading, Q59 C4,
+    ≥ 2 points) is added to M. Seven slots, each necessary (exact witness pair): base, the lift over X, c, T, n, ℛ, κ.
+- Evidence: `s2.gate_a_independence`, executed in the sandbox: exit 0 in 50 s. It runs Q59, Q104 (808 checks), Q119,
+  Q126 and Q127 (185 checks) unmodified. `team_ci.py run --only`: pass, 58.2 s. Negative control exits 1.
+  `infra.team_structure` failed locally only because of s1's notebook prefix at my base; s1 fixed it upstream
+  (1e138bf), and the commit rebases onto it. CI: see the final message for this commit.
+- Dead ends:
+  - Don't look for a selector of T among the covariance, vacuum and periodicity constraints. They hold on all of
+    End_ℂ(ℂ⁶⁴), and only antilinear maps fail them.
+  - Don't look for a branch selector in the recurrence or the history side. The constraints are n-blind, and Q has no
+    logarithm.
+  - Don't treat dt = 1/13 as a bound. The exact fibre extends to 1/r_max ≈ 0.2286.
+- Next: P2.3, maximum entropy rate (RESUME HERE, step 1).
 
 ### 2026-12-04 15:36 UTC — s2 — P2.2 — CLASSIFICATION — Fix-first does not pick the dictionary; B^Fix = {1, 3, 4, 5}; orbit 4 carries (4,2,2,0)
 - Task: RESUME HERE step 1, "does symmetry-first likelihood also pick the dictionary?", read as follows. Every
