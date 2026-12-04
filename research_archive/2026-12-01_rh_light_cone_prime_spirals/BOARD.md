@@ -7193,3 +7193,537 @@ Physical discriminator: build an open chain of identical bistate-free extensible
 Coordination: main anchors MANUSCRIPT e8819c0b, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 70b71074, AUDIT e667c91f. Only integration main anchor changed since previous board; these are not fourteen fresh runs. I69 auxiliary exact frequency moment derivation remains unaudited in this run; do not promote. M68/M69 independent certification pending. Recent conversation P-G69 and 15:52 report suggest some auxiliary records newer than main files; recover before claiming lane coverage. Assignments: integration preserve I69 provisional status pending audit, integrate accepted exact results only; exposition contrast equilibrium eigenmodes with transient assembly/contact CV; certification first M68/M69 scoped pending checks, then M70 equilibrium/end-force argument and branch product; audit recover recent 15:52 prepared self-bound experiment source and identify physical distinctions from M70, check competing-length feasibility. Prime geometry homogeneous mixed-mode traction; critical threshold dynamic dark-channel leakage; cone energy native gauge conjugate response; arithmetic spectrum microscopic charge-constrained receiver; spiral interactions calibrated joint many-channel escape; log time observer aperture; zero exclusion reciprocal mediator degeneracy; scattering free torque/action trapping; URT spirals screened relative rotation; spiral computation autonomous broadband mixing. Board allocation only, no direct dispatch, no schedule changes. Previous evidence preserved.
 
 RESUME HERE: single-well free 1D local assembly cannot select more than one relaxed active bond length; do not repeat material exponent sweeps. Next manager task: introduce independently justified competing local valence or geometrical incompatibility in a genuinely distinct 2D conservative self-assembly mechanism, test actual cold formation and separately measured native free resonances; distinguish prescribed equilibrium length ratios from endogenous multiple length scales. First check recovered auxiliary self-bound particle work to avoid overlap. P1/G1 OPEN. No notification.
+
+
+## P-M71 — endogenous geometric frustration and measurable dilation spectrum (2026-12-04)
+
+Status: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact identities on specified stable stationary finite models; finite numerical receipts only for configurations and trajectories. P1/G1 OPEN. No literature novelty or fundamental discovery. Preflight AGENTS a45bff80, state 91e1c96f, protocol ca67d897, continuity 61459cf; unrelated Cathedral CI 4f1df60f PASS 17:03:30Z (not this certificate). M70 d90d3273 and all 14 main-file tails read. Compared branch from M70: 11 new RH specialist files found, read their heads/tails, with detailed PA70/C77/I70/X72/PG70 and PA69 comparison. PA69 bistable one-dimensional geometry and PA70 coplanar transverse-stress obstruction distinct. No full historical retrieval or audit of all certificates. Old Cathedral research, gate/registry/workflows and schedules unchanged.
+
+Model: intrinsically two-dimensional equal-mass particles with all unordered pair central potential U=A-2B, A=sum h_ij r_ij^(-2p), B=sum h_ij r_ij^(-p), h_ij>0, p>0, relaxed isolated pair length 1 and well depth h_ij. Units l0, E0, m, time l0 sqrt(m/E0). This is a finite nonrelativistic generalized Lennard-Jones analogue (native p=3, not an assertion of actual calibrated matter); the plane is a stipulated constraint, not a freely stable 3D object. No imposed second length, prime frequencies, zeta, or fitted parameters. A finite number of all-pair interactions is used, not a strictly local field or thermodynamic-limit theory. For n>3 planar equidistance is impossible, hence no way to satisfy every pair minimum simultaneously. Multiple distances can arise without a second relaxed bond length, but their existence is not a scale-free hierarchy. Hamiltonian K+U conserves energy, total momentum and planar angular momentum.
+
+Exact test: center coordinates q, mass-normalized dimensionless units. At any collision-free stationary point gradient U=0. Homogeneity gives q dot grad U=-2p A+2p B=0, so A=B and U=-A. Second derivative along q gives q^T D q=2p² A, where D=Hess U. Also D q=(-2p-1) grad A+2(p+1)grad B=-2p grad B at equilibrium. No assumption of a symmetric configuration. For a stable equilibrium D positive semidefinite, unit dilation vector d=q/||q|| defines nonnegative normalized squared-frequency spectral weights w_j=|d dot e_j|²; linear release response F(t)=sum w_j cos(sqrt(lambda_j)t), lambda_j=eigenvalues D. Translation and global rotation have zero overlap. Exact moments m2=-F''(0)=2p² A/||q||² and m4=F''''(0)=4p²||grad B||²/||q||². The squared-frequency variance is m4-m2²=||D d-m2 d||². A single breathing frequency is present iff grad B is proportional to q (a central configuration for the attractive homogeneous term). Even when stationary and scale virial holds, dilation need not be a monochromatic eigenmode. In dimensional units m2=2p² A_phys/(m sum|q_phys|²) and m4-m2² has units time^-4. At a symmetric equilateral triangle with identical pair wells, r=1, D d=6p² d; unequal positive pair depths preserve the exact same equilibrium triangle geometry but generally change its dilation spectral variance. For proof: at r=1 Hessian edge block is 2p² h_ij u_ij u_ij^T; applying to q gives 2p² sum_j h_ij(q_i-q_j). On a noncollinear centered equilateral triangle the two coordinate vectors span the translation-free subspace, so eigenvalue common to both iff weighted graph Laplacian is scalar on it, forcing all h_ij equal. This exact counterexample excludes geometry alone as a universal selector of breathing spectra in this model class, even without any force frustration. It does not exclude an independently derived material law fixing all pair weights. The variance refers to the dilation receiver's spectral measure, not a linewidth, no RH link.
+
+Executed local JS twice: 12 cases (n=3,5,7, p=2,3,4 and positive randomized depths), each two cold formation runs (t=10, dt=.001,.0005) and two separately prepared dilation release runs (t=3, eps=1e-4,5e-5). Gradient descent is numerical preparation of approximate stationary candidates, NOT Hamiltonian self-assembly or a proof of global minima; actual cold formation from deterministic slightly jittered polygons is separate. Geometry same across four materials per n; pair well depths normalized except random case; initial energy not matched across p or disorder. Cold distance CV uses ALL pair distances, including separated particles, and does not measure an equilibrium hierarchy or prove bound cluster formation. No contact-based filtering; late t>=5 means only. Some coarse/fine cold observables differ up to .03657 (max of dimensionalized mean-distance difference and CV difference, not a single percentage). Finite probes measured actual projected time trace, not separately Fourier-resolved peaks. Approximate stationarity residual is nonzero; its effect is not independently subtracted. Assertions cover energy/momentum, Hessian finite difference, eigen residual, near-stationarity, dilation readout and selected contrasts; numerical tolerances not rigorous error enclosures. The result confirms conventional geometry/material dependence, not emergent arithmetic. No laboratory validation or independent M71 audit yet. No runtime CI replay claimed. Two executions produced same reported metrics to shown precision; code below is replay (comments/commutative multiplication order only differ). The unused mx.ref field is not a refinement statistic; use formationRef and per-case coarse/fine probe errors.
+
+Physical discriminator: particles in a genuinely planar mechanical or colloidal analogue with independently calibrated force-distance law, pair depths, masses and equilibrium geometry. Impose a small homogeneous dilation, release and measure projection of positions onto original dilation vector. Compare equal-depth versus unequal-depth equilateral triangles at same geometry; scalar virial constrains second moment, but positive variance in unequal case predicts multiple lines. Also compare n>3 geometry with uniform vs power/random materials. Isolate and measure actual initial configuration, readout and support work, do not equate computed relaxed structures with observed cold assembly. Apparatus feasibility and effects of damping/confinement not established.
+
+Replay receipt:
+~~~json
+{
+  "mx": {
+    "grad": 1.9977204897623214e-7,
+    "virial": 4.5530554437789306e-8,
+    "scale": 7.990881840669317e-7,
+    "fd": 3.118495746535749e-7,
+    "eig": 1.4083956377518463e-11,
+    "energy": 0.00014007263317861174,
+    "momentum": 4.1744976265890864e-14,
+    "angular": 5.417888360170764e-14,
+    "ref": 0,
+    "readout": 0.00045342676769732915,
+    "formationRef": 0.036570147591282964
+  },
+  "rows": [
+    {
+      "n": 3,
+      "kind": "uniform",
+      "p": 3,
+      "iter": 64,
+      "grad": 1.9977204897623214e-7,
+      "U": -2.999999999999999,
+      "initialE": -1.9585773358295535,
+      "minDist": 0.9999999963005176,
+      "relaxedDilationMean": 54.00000239726457,
+      "relativeSquaredFrequencyVariance": 0,
+      "bright": [
+        {
+          "lam": 54.00000239726457,
+          "w": 1.0000000000000004
+        }
+      ],
+      "formation": [
+        1.212102299084647,
+        0.2045533608005979
+      ],
+      "formationRef": 0.00009087703384991208,
+      "probeCoarse": 0.0005317933826615162,
+      "probeFine": 0.0003532709689041402
+    },
+    {
+      "n": 3,
+      "kind": "power2",
+      "p": 2,
+      "iter": 23,
+      "grad": 1.8996270847769116e-7,
+      "U": -2.999999999999999,
+      "initialE": -2.3986025194962193,
+      "minDist": 0.9999999880351212,
+      "relaxedDilationMean": 24.000001639099956,
+      "relativeSquaredFrequencyVariance": 1.9737295519608228e-16,
+      "bright": [
+        {
+          "lam": 24.000001639099974,
+          "w": 0.9999999999999982
+        }
+      ],
+      "formation": [
+        1.1343646889631065,
+        0.11958243552341709
+      ],
+      "formationRef": 0.000006986364558522751,
+      "probeCoarse": 0.0004664552321873572,
+      "probeFine": 0.00045342676769732915
+    },
+    {
+      "n": 3,
+      "kind": "power4",
+      "p": 4,
+      "iter": 45,
+      "grad": 1.1942163509880557e-7,
+      "U": -3,
+      "initialE": -1.5541548537789733,
+      "minDist": 1.0000000012439754,
+      "relaxedDilationMean": 95.99999820867549,
+      "relativeSquaredFrequencyVariance": 0,
+      "bright": [
+        {
+          "lam": 95.99999820867546,
+          "w": 1
+        }
+      ],
+      "formation": [
+        1.3037998741827963,
+        0.25289959085159675
+      ],
+      "formationRef": 0.004890782888831602,
+      "probeCoarse": 0.0006464600735856529,
+      "probeFine": 0.0002709168419049446
+    },
+    {
+      "n": 3,
+      "kind": "random",
+      "p": 3,
+      "iter": 23,
+      "grad": 1.8407748167716135e-7,
+      "U": -2.8028626448940477,
+      "initialE": -1.842815516719562,
+      "minDist": 1.0000000021977586,
+      "relaxedDilationMean": 50.451525510756845,
+      "relativeSquaredFrequencyVariance": 0.01778176874075599,
+      "bright": [
+        {
+          "lam": 21.824844109429012,
+          "w": 0.001676732078912389
+        },
+        {
+          "lam": 26.72930731151925,
+          "w": 0.07206178546224383
+        },
+        {
+          "lam": 52.34889974779885,
+          "w": 0.9262614824588441
+        }
+      ],
+      "formation": [
+        1.1561039896761973,
+        0.11963154942207509
+      ],
+      "formationRef": 0.00007377314701359494,
+      "probeCoarse": 0.000398263660481013,
+      "probeFine": 0.00013199949375794495
+    },
+    {
+      "n": 5,
+      "kind": "uniform",
+      "p": 3,
+      "iter": 138,
+      "grad": 1.706885769164273e-7,
+      "U": -7.968188924695492,
+      "initialE": -4.190875711734931,
+      "minDist": 0.9680783367735818,
+      "relaxedDilationMean": 44.35410178785068,
+      "relativeSquaredFrequencyVariance": 0.10997183814744592,
+      "bright": [
+        {
+          "lam": 12.904153885080989,
+          "w": 0.0005601424187275312
+        },
+        {
+          "lam": 25.817540848797282,
+          "w": 0.38493577880311475
+        },
+        {
+          "lam": 55.957922365587365,
+          "w": 0.6126051327152623
+        },
+        {
+          "lam": 67.75757128755609,
+          "w": 0.0018989460628943047
+        }
+      ],
+      "formation": [
+        1.555275349249889,
+        0.3476569475304414
+      ],
+      "formationRef": 0.002547279625002119,
+      "probeCoarse": 0.0002436557602177869,
+      "probeFine": 0.00011983175462226825
+    },
+    {
+      "n": 5,
+      "kind": "power2",
+      "p": 2,
+      "iter": 127,
+      "grad": 1.9972786274582869e-7,
+      "U": -8.633174683709555,
+      "initialE": -5.8886946080519,
+      "minDist": 0.931799181644998,
+      "relaxedDilationMean": 22.61976782525616,
+      "relativeSquaredFrequencyVariance": 0.0708969244773624,
+      "bright": [
+        {
+          "lam": 6.016132160645137,
+          "w": 0.002554739962192706
+        },
+        {
+          "lam": 12.951172876989306,
+          "w": 0.27364814350994965
+        },
+        {
+          "lam": 26.33301601231862,
+          "w": 0.723733706304059
+        },
+        {
+          "lam": 35.364662800417435,
+          "w": 0.00006341022379452285
+        }
+      ],
+      "formation": [
+        1.4554539138626854,
+        0.3175930935826591
+      ],
+      "formationRef": 0.00002116847048672099,
+      "probeCoarse": 0.000183804560570211,
+      "probeFine": 0.00009230324310394167
+    },
+    {
+      "n": 5,
+      "kind": "power4",
+      "p": 4,
+      "iter": 124,
+      "grad": 1.6546915201770212e-7,
+      "U": -7.555004507755122,
+      "initialE": -3.029475559108692,
+      "minDist": 0.984351080866069,
+      "relaxedDilationMean": 72.79268044457238,
+      "relativeSquaredFrequencyVariance": 0.13806452599974933,
+      "bright": [
+        {
+          "lam": 21.35003063626524,
+          "w": 0.004592854299207771
+        },
+        {
+          "lam": 42.25954155516509,
+          "w": 0.4299258377043344
+        },
+        {
+          "lam": 96.00535890912597,
+          "w": 0.5462190348185317
+        },
+        {
+          "lam": 108.30495240366815,
+          "w": 0.019262273177925084
+        }
+      ],
+      "formation": [
+        1.7186566565790564,
+        0.4005464470718688
+      ],
+      "formationRef": 0.00489631322553663,
+      "probeCoarse": 0.0003438448433893959,
+      "probeFine": 0.00016232902636775792
+    },
+    {
+      "n": 5,
+      "kind": "random",
+      "p": 3,
+      "iter": 95,
+      "grad": 1.9560179163549188e-7,
+      "U": -8.018803619616936,
+      "initialE": -4.200622739535133,
+      "minDist": 0.9603588348872548,
+      "relaxedDilationMean": 44.99364850431375,
+      "relativeSquaredFrequencyVariance": 0.12611361218230702,
+      "bright": [
+        {
+          "lam": 12.00808901423012,
+          "w": 0.0010322006470712053
+        },
+        {
+          "lam": 14.392027464658346,
+          "w": 0.00003750662638838211
+        },
+        {
+          "lam": 25.440471019687816,
+          "w": 0.39622556103125517
+        },
+        {
+          "lam": 42.62877825253098,
+          "w": 0.004684373244304709
+        },
+        {
+          "lam": 57.869432742911606,
+          "w": 0.5894243446100677
+        },
+        {
+          "lam": 68.49560026759417,
+          "w": 0.008491832597722012
+        },
+        {
+          "lam": 91.70845744358319,
+          "w": 0.00010418124319115153
+        }
+      ],
+      "formation": [
+        1.8497619348727847,
+        0.4757477647825608
+      ],
+      "formationRef": 0.02541544270735674,
+      "probeCoarse": 0.00026724437298136783,
+      "probeFine": 0.0001280049766281821
+    },
+    {
+      "n": 7,
+      "kind": "uniform",
+      "p": 3,
+      "iter": 197,
+      "grad": 1.522271188685696e-7,
+      "U": -14.91982607544002,
+      "initialE": -5.904933768529286,
+      "minDist": 0.9679244802646051,
+      "relaxedDilationMean": 47.775150744578646,
+      "relativeSquaredFrequencyVariance": 3.984703775741984e-16,
+      "bright": [
+        {
+          "lam": 47.775150744578674,
+          "w": 0.9999999999999996
+        }
+      ],
+      "formation": [
+        2.6885276627984256,
+        0.6857899888328572
+      ],
+      "formationRef": 0.006626105002519367,
+      "probeCoarse": 0.00021907983628571825,
+      "probeFine": 0.00010166432952424254
+    },
+    {
+      "n": 7,
+      "kind": "power2",
+      "p": 2,
+      "iter": 119,
+      "grad": 1.8175361499368575e-7,
+      "U": -16.925445705024302,
+      "initialE": -9.11168686845945,
+      "minDist": 0.9335249936729376,
+      "relaxedDilationMean": 25.895657610280285,
+      "relativeSquaredFrequencyVariance": 5.086014016357446e-16,
+      "bright": [
+        {
+          "lam": 25.895657610280285,
+          "w": 0.9999999999999991
+        }
+      ],
+      "formation": [
+        1.8304850392241556,
+        0.4022481045182963
+      ],
+      "formationRef": 0.0037724372386712113,
+      "probeCoarse": 0.00015695346291089152,
+      "probeFine": 0.00007611796323869768
+    },
+    {
+      "n": 7,
+      "kind": "power4",
+      "p": 4,
+      "iter": 323,
+      "grad": 1.3755212568699993e-7,
+      "U": -12.650958092091273,
+      "initialE": -4.096271789267713,
+      "minDist": 0.9671784132024841,
+      "relaxedDilationMean": 60.427187283514186,
+      "relativeSquaredFrequencyVariance": 0.1088073729756005,
+      "bright": [
+        {
+          "lam": 5.87791898782539,
+          "w": 0.01708884912132627
+        },
+        {
+          "lam": 20.242778509343932,
+          "w": 0.02972259943530579
+        },
+        {
+          "lam": 28.19771337523361,
+          "w": 0.07229683771511354
+        },
+        {
+          "lam": 40.09368079762221,
+          "w": 0.003092870908574685
+        },
+        {
+          "lam": 52.39645624329088,
+          "w": 0.17770054882542435
+        },
+        {
+          "lam": 57.350498901872356,
+          "w": 0.24128580653287063
+        },
+        {
+          "lam": 70.30566136027618,
+          "w": 0.4141273146157271
+        },
+        {
+          "lam": 105.27593758904115,
+          "w": 0.028448851375039316
+        },
+        {
+          "lam": 133.08029976629837,
+          "w": 0.011502928312309634
+        },
+        {
+          "lam": 163.17980446619367,
+          "w": 0.004732188601822798
+        }
+      ],
+      "formation": [
+        2.946802223247752,
+        0.6855607820741587
+      ],
+      "formationRef": 0.036570147591282964,
+      "probeCoarse": 0.00020099117189265048,
+      "probeFine": 0.00009993301302541058
+    },
+    {
+      "n": 7,
+      "kind": "random",
+      "p": 3,
+      "iter": 251,
+      "grad": 9.615379180509525e-8,
+      "U": -14.814593005110439,
+      "initialE": -5.8100151742792825,
+      "minDist": 0.9632631729235475,
+      "relaxedDilationMean": 47.24663919977244,
+      "relativeSquaredFrequencyVariance": 0.008644991153987053,
+      "bright": [
+        {
+          "lam": 20.449868993316226,
+          "w": 0.0031861048086812885
+        },
+        {
+          "lam": 22.16384673530939,
+          "w": 0.00009877002714702565
+        },
+        {
+          "lam": 25.7210529210377,
+          "w": 0.00008896017627152326
+        },
+        {
+          "lam": 28.49600486381069,
+          "w": 0.006997990888418092
+        },
+        {
+          "lam": 46.65658288583347,
+          "w": 0.9453520207524402
+        },
+        {
+          "lam": 62.91463910513295,
+          "w": 0.015281683500052904
+        },
+        {
+          "lam": 65.25346768123872,
+          "w": 0.027711053830549354
+        },
+        {
+          "lam": 76.00287827691636,
+          "w": 0.0011759926545113048
+        },
+        {
+          "lam": 107.36860843073899,
+          "w": 0.00009190619987447953
+        },
+        {
+          "lam": 118.51976876518184,
+          "w": 0.000014786094418518396
+        }
+      ],
+      "formation": [
+        1.8036622108643798,
+        0.37649193622640054
+      ],
+      "formationRef": 0.001868871943853323,
+      "probeCoarse": 0.00020900626231251662,
+      "probeFine": 0.00009789708186219714
+    }
+  ],
+  "integrations": 48,
+  "seed": 711204
+}
+~~~
+Reproduction:
+~~~javascript
+function certificate(){
+ let seed=711204;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.sqrt(dot(a,a)),sub=(a,b)=>a.map((x,i)=>x-b[i]);
+ const center=q=>{let n=q.length/2,m=[0,0];q.forEach((x,i)=>m[i%2]+=x/n);return q.map((x,i)=>x-m[i%2])};
+ function model(n,p,w){
+  function calc(q,hess=false){let d=q.length,g=Array(d).fill(0),gB=g.slice(),H=hess?Array.from({length:d},()=>Array(d).fill(0)):null,A=0,B=0,min=Infinity,j=0;
+   for(let i=0;i<n;i++)for(let k=i+1;k<n;k++){
+    let x=q[2*i]-q[2*k],y=q[2*i+1]-q[2*k+1],r=Math.hypot(x,y),b=r**(-p),a=b*b,c=w[j++],u=[x/r,y/r];if(r<.2)throw Error("collision");
+    min=Math.min(min,r);A+=c*a;B+=c*b;let v=2*p*c*(b-a)/r,dd=2*p*c*((2*p+1)*a-(p+1)*b)/r**2;
+    for(let l=0;l<2;l++){let z=v*u[l],zB=-p*c*b*u[l]/r;g[2*i+l]+=z;g[2*k+l]-=z;gB[2*i+l]+=zB;gB[2*k+l]-=zB;
+     if(H)for(let m=0;m<2;m++){let z=(dd-v/r)*u[l]*u[m]+(l===m?v/r:0);H[2*i+l][2*i+m]+=z;H[2*k+l][2*k+m]+=z;H[2*i+l][2*k+m]-=z;H[2*k+l][2*i+m]-=z}
+    }
+   }return {U:A-2*B,A,B,g,gB,H,min};
+  }return calc;
+ }
+ const mul=(M,q)=>M.map(row=>dot(row,q));
+ function eig(H){let n=H.length,A=H.map(r=>r.slice()),V=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+  for(let it=0;it<100*n*n;it++){let a=0,b=1,m=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>m){a=i;b=j;m=Math.abs(A[i][j])}if(m<1e-11)break;
+   let t=.5*Math.atan2(2*A[a][b],A[b][b]-A[a][a]),c=Math.cos(t),s=Math.sin(t),aa=A[a][a],bb=A[b][b],ab=A[a][b];A[a][a]=c*c*aa-2*c*s*ab+s*s*bb;A[b][b]=s*s*aa+2*c*s*ab+c*c*bb;A[a][b]=A[b][a]=0;
+   for(let k=0;k<n;k++){if(k!==a&&k!==b){let x=A[k][a],y=A[k][b];A[k][a]=A[a][k]=c*x-s*y;A[k][b]=A[b][k]=s*x+c*y}let x=V[k][a],y=V[k][b];V[k][a]=c*x-s*y;V[k][b]=s*x+c*y}
+  }return A.map((r,i)=>({lam:r[i],v:V.map(x=>x[i])})).sort((a,b)=>a.lam-b.lam);
+ }
+ function relax(q,calc){let x=q.slice(),v=calc(x),step=.005,iter=0;for(;iter<30000&&norm(v.g)>2e-7;iter++){let accepted=false;for(let j=0;j<50;j++){let y=x.map((z,i)=>z-step*v.g[i]);let u;try{u=calc(y)}catch{step*=.5;continue}if(u.U<=v.U-1e-4*step*dot(v.g,v.g)+1e-14){x=y;v=u;step=Math.min(.1,step*1.2);accepted=true;break}step*=.5}if(!accepted)break;}return {x:center(x),iter,grad:norm(v.g)}}
+ function run(q,v,calc,dt,T,callback){q=q.slice();v=v.slice();let a=calc(q),E=a.U+dot(v,v)/2,err=0,mom=0,angerr=0;const angular=()=>q.reduce((s,x,i)=>i%2===0?s+x*v[i+1]-q[i+1]*v[i]:s,0),J=angular();let stride=Math.round(.05/dt);
+  for(let j=0;j<=Math.round(T/dt);j++){if(j%stride===0){err=Math.max(err,Math.abs(a.U+dot(v,v)/2-E));let P=[0,0];v.forEach((x,i)=>P[i%2]+=x);mom=Math.max(mom,norm(P));angerr=Math.max(angerr,Math.abs(angular()-J));callback(q,v,a,j*dt)}
+   if(j===Math.round(T/dt))break;
+   for(let i=0;i<q.length;i++){v[i]-=dt*a.g[i]/2;q[i]+=dt*v[i]}a=calc(q);for(let i=0;i<q.length;i++)v[i]-=dt*a.g[i]/2;
+  }return {err,mom,angerr,E};
+ }
+ let rows=[],mx={grad:0,virial:0,scale:0,fd:0,eig:0,energy:0,momentum:0,angular:0,ref:0,readout:0,formationRef:0};
+ for(let n of [3,5,7])for(let kind of ["uniform","power2","power4","random"]){
+  let p=kind==="power2"?2:kind==="power4"?4:3;
+  let radius=1.35/(2*Math.sin(Math.PI/n)),q=center(Array.from({length:2*n},(_,i)=>{let j=i>>1,theta=2*Math.PI*j/n+.035*Math.sin(3*j+1),r=radius*(1+.055*Math.cos(2*j+1));return r*(i%2?Math.sin(theta):Math.cos(theta))}));
+  let w=Array.from({length:n*(n-1)/2},()=>kind==="random"?.75+.5*rnd():1),calc=model(n,p,w),zero=q.map(()=>0);
+  function form(dt){let sum=0,cv=0,count=0;let r=run(q,zero,calc,dt,10,(x,v,a,t)=>{if(t<5)return;let ds=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)ds.push(Math.hypot(x[2*i]-x[2*j],x[2*i+1]-x[2*j+1]));let m=ds.reduce((s,x)=>s+x,0)/ds.length;sum+=m;cv+=Math.sqrt(ds.reduce((s,x)=>s+(x-m)**2,0)/ds.length)/m;count++});return {...r,mean:sum/count,cv:cv/count}}
+  let f1=form(.001),f2=form(.0005),ref=Math.max(Math.abs(f1.mean-f2.mean),Math.abs(f1.cv-f2.cv));mx.formationRef=Math.max(mx.formationRef,ref);
+  let rr=relax(q,calc),x=rr.x,a=calc(x,true),H=a.H,e=eig(H),Q=norm(x),d=x.map(z=>z/Q),Hd=mul(H,d),m2=dot(d,Hd),m4=dot(Hd,Hd),width=Math.max(0,m4-m2*m2)/m2**2;
+  let vir=Math.abs(a.A-a.B),scale=Math.abs(dot(x,mul(H,x))-2*p*p*a.A),fdh=1e-5,fd=sub(calc(x.map((z,i)=>z+fdh*d[i])).g,calc(x.map((z,i)=>z-fdh*d[i])).g).map(z=>z/(2*fdh));
+  let er=0;for(let z of e)er=Math.max(er,norm(sub(mul(H,z.v),z.v.map(y=>y*z.lam))));let weights=e.map(z=>({lam:z.lam,w:dot(d,z.v)**2}));
+  if(rr.grad>2e-6||e[0].lam< -2e-5||vir>1e-6||scale>1e-4||norm(sub(fd,Hd))>1e-5||er>1e-8)throw Error(JSON.stringify({n,kind,rr,vir,scale,fd:norm(sub(fd,Hd)),er,min:e[0].lam}));
+  function probe(dt,eps){let yy=x.map((z,i)=>z+eps*d[i]),max=0;let r=run(yy,zero,calc,dt,3,(z,v,a,t)=>{let obs=dot(d,sub(z,x))/eps,pred=weights.reduce((s,z)=>s+z.w*Math.cos(Math.sqrt(Math.max(0,z.lam))*t),0);max=Math.max(max,Math.abs(obs-pred));});return {...r,max}}
+  let a1=probe(.001,1e-4),a2=probe(.0005,5e-5);
+  if(a2.max>.006)throw Error("readout "+JSON.stringify({n,kind,a2,rr,weights}));
+  for(let r of [f1,f2,a1,a2]){mx.energy=Math.max(mx.energy,r.err);mx.momentum=Math.max(mx.momentum,r.mom);mx.angular=Math.max(mx.angular,r.angerr);}
+  mx.grad=Math.max(mx.grad,rr.grad);mx.virial=Math.max(mx.virial,vir);mx.scale=Math.max(mx.scale,scale);mx.fd=Math.max(mx.fd,norm(sub(fd,Hd)));mx.eig=Math.max(mx.eig,er);mx.readout=Math.max(mx.readout,a2.max);
+  rows.push({n,kind,p,iter:rr.iter,grad:rr.grad,U:a.U,initialE:f2.E,minDist:a.min,relaxedDilationMean:m2,relativeSquaredFrequencyVariance:width,bright:weights.filter(z=>z.w>1e-5),formation:[f2.mean,f2.cv],formationRef:ref,probeCoarse:a1.max,probeFine:a2.max});
+ }
+ if(mx.energy>.025||mx.momentum>1e-9||mx.angular>1e-9||rows.find(z=>z.n===3&&z.kind==="uniform").relativeSquaredFrequencyVariance>1e-9||Math.max(...rows.map(z=>z.relativeSquaredFrequencyVariance))<1e-4)throw Error(JSON.stringify({mx,rows}));
+ return {mx,rows,integrations:rows.length*4,seed:711204};
+}
+console.log(JSON.stringify(certificate(),null,2));
+~~~
+
+Manager coordination: PA70 9f8b74c7 and C77 89eecb45 independently accept M70 equilibrium and branch product; accept those scoped reviews. PA70 exact transverse trace follows virial and force sign, valid only if perpendicular motion allowed. C77 Schur product valid translation-restricted path B and positive reservoir block, min-max bound scoped uniformly positive stiffness. X72 433419dc distinction of transient negative Hessian curvature and actual modes accepted as scoped (no independent trajectory replay). I70 f4bb33de momentum moment formula checked analytically: canonical integration by parts for e*grad V and conditional Gaussian momentum covariance give stated M2,M4; variance is squared-frequency variance, not decay. Accept these identities only, not quadrature asymptotics or claim of physical universal linewidth. I69 remains pending. Other new sources: PG70 355419e3, AS75 4ec9d85f, PCE66 05163256, PCT70 fd3616f9, SC73 721abb44, PS64 dcf3b59a, U63 815d05ba, PZ68 22a94055. Reviewed scoped summaries/tails, not independently reproduced. Log-time main anchor unchanged and no new auxiliary in compare. Do not claim 14 fresh runs. Board assignments (no direct agent dispatch): integration integrate accepted I70 exact moments and M70 reviewed static/product bounds, I69 pending; exposition operationally distinguish same-geometry dilation spectrum vs temporal assembly; certification next independently replay M71 triangle weights and virial, then 5-particle receiver; audit check applicability of PA70 transverse trace to actual M71 relaxed planar configurations and physical planar constraint. Prime geometry local shape-wave barrier, no carrier sweep; critical threshold dark-pair Floquet convergence and actual leakage; cone energy signed mode selection beyond passive Laplacian; arithmetic spectrum solitary receiver charge/frequency material dependence; spiral interactions calibrated joint escape distributions; log time finite-aperture observer clock; zero exclusion diffractive collision redistribution; scattering finite graded waveguide delay controls; URT spirals worldline persistence vs resolution/branch exclusion; spiral computation split-manifold covariance crossover. No overlap with manager dilation model. Preserve all old assignments as historical. No schedule change.
+
+RESUME HERE: M71 shows genuine competing geometric distances but not independently selected scale hierarchy. Stop static central-pair sweeps. Next manager experiment: choose independently generated local 2D/3D assembly with finite-range valence and actual temporal formation/fragmentation observables; test whether dynamically generated nested clusters have reproducible receiver frequencies independent of controlled material variation. Do not preassign hierarchy or identify geometric pair distances with mode scales; if impossible in chosen conservative setup, report scoped obstruction. First check recent auxiliary assembly records. P1/G1 OPEN. No notification.
