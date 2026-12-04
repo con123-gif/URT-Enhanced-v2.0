@@ -1,0 +1,101 @@
+s4.gl4_colour_closure — P4.1: the native gl(4) commutator on End(4) of the hidden quartet, by A5 type
+E1  the real 4-dim irrep of A5 (exact integer matrices)
+  ok    A5 has 60 elements
+  ok    class sizes 1, 15, 20, 12, 12
+  ok    rho is a homomorphism (all 3600 products)
+  ok    character of rho is (4, 0, 1, -1, -1)
+  ok    rho is irreducible: sum |chi|^2 = 60
+  ok    G = I + J is rho-invariant
+E2  character table and End(4)
+  ok    character table is orthonormal (exact in Q(sqrt5))
+  ok    chi_rho = chi_4
+  ok    End(4) = 1 + 3 + 3' + 4 + 5, each once (multiplicity-free)
+  ok    Lambda^2 4 has character (6,-2,0,1,1) = 3 + 3'
+  ok    Sym^2 4 has character (10,2,1,0,0) = 1 + 4 + 5
+E3  isotypic projectors of End(4) over Q(sqrt5)
+  ok    P_1 idempotent
+  ok    P_3 idempotent
+  ok    P_3' idempotent
+  ok    P_4 idempotent
+  ok    P_5 idempotent
+  ok    P_x P_y = 0 for all x != y
+  ok    sum of projectors = identity
+  ok    (1 2 3 4 5) and (1 2 3) generate A5
+  ok    each projector commutes with Ad(A5) (on the two generators)
+  ok    rank P_1 = 1
+  ok    rank P_3 = 3
+  ok    rank P_3' = 3
+  ok    rank P_4 = 4
+  ok    rank P_5 = 5
+  ok    component 1 = span(identity)
+  ok    3 + 3' = so(4, G) (G-antisymmetric; dim 6 = dim so(4))
+  ok    1 + 4 + 5 = G-symmetric matrices (dim 10)
+E4  bracket table of gl(4) by A5 type: rank of [x, y] -> nu   (0 = that component vanishes identically)
+      [ 1, 1] -> 1:0  3:0  3':0  4:0  5:0
+      [ 1, 3] -> 1:0  3:0  3':0  4:0  5:0
+      [ 1,3'] -> 1:0  3:0  3':0  4:0  5:0
+      [ 1, 4] -> 1:0  3:0  3':0  4:0  5:0
+      [ 1, 5] -> 1:0  3:0  3':0  4:0  5:0
+      [ 3, 3] -> 1:0  3:3  3':0  4:0  5:0
+      [ 3,3'] -> 1:0  3:0  3':0  4:0  5:0
+      [ 3, 4] -> 1:0  3:0  3':0  4:4  5:5
+      [ 3, 5] -> 1:0  3:0  3':0  4:4  5:5
+      [3',3'] -> 1:0  3:0  3':3  4:0  5:0
+      [3', 4] -> 1:0  3:0  3':0  4:4  5:5
+      [3', 5] -> 1:0  3:0  3':0  4:4  5:5
+      [ 4, 4] -> 1:0  3:3  3':3  4:0  5:0
+      [ 4, 5] -> 1:0  3:3  3':3  4:0  5:0
+      [ 5, 5] -> 1:0  3:3  3':3  4:0  5:0
+  ok    [1,1] = 0 (1 is central)
+  ok    [1,3] = 0 (1 is central)
+  ok    [1,3'] = 0 (1 is central)
+  ok    [1,4] = 0 (1 is central)
+  ok    [1,5] = 0 (1 is central)
+  ok    [3,3] has nonzero components exactly ['3']
+  ok    [3',3'] has nonzero components exactly ["3'"]
+  ok    [3,3'] has nonzero components exactly none
+  ok    [3',5] has nonzero components exactly ['4', '5']
+  ok    [3,5] has nonzero components exactly ['4', '5']
+  ok    [3,4] has nonzero components exactly ['4', '5']
+  ok    [3',4] has nonzero components exactly ['4', '5']
+  ok    [4,4] has nonzero components exactly ['3', "3'"]
+  ok    [4,5] has nonzero components exactly ['3', "3'"]
+  ok    [5,5] has nonzero components exactly ['3', "3'"]
+  ok    COLOUR: [3', 5] has a nonzero component on the geometry-typed 4 (rank 4)
+  ok    COLOUR: [5, 5] has a nonzero component on the weak-typed 3
+E5  direct Lie closure of all 32 A5-invariant subspaces (sums of isotypic components)
+      A5-invariant Lie subalgebras: 0, 1, 3, 3', 1+3, 1+3', 3+3', 1+3+3', 3+3'+4+5, 1+3+3'+4+5
+  ok    exactly 10 A5-invariant subalgebras: 0, 1, 3, 3', 1+3, 1+3', 3+3', 1+3+3', sl(4), gl(4)
+  ok    no A5-invariant subalgebra of dimension 8 (so none of type su(3), su(2,1) or sl(3,R))
+  ok    3' + 5 (registry colour) is not a subalgebra; its Lie closure is 3+3'+4+5 = sl(4) (dim 15)
+  ok    3 + 5 is not a subalgebra either; Lie closure sl(4)
+  ok    1 + 3 + 3' + 5 (the registry's 12 gauge-typed generators): Lie closure is all of gl(4) (dim 16)
+  ok    1 + 3 (registry Y + W) is a subalgebra
+E6  trace form and Killing forms
+  ok    distinct isotypic blocks are tr-orthogonal
+  ok    tr(XY) negative definite on 3 and on 3', positive definite on 1, 4 and 5   [{'1': (1, 0), '3': (0, 3), "3'": (0, 3), '4': (4, 0), '5': (5, 0)}]
+  ok    trace form on 3' + 5 has signature (5, 3): indefinite, so 3' + 5 cannot sit in a compact subalgebra
+  ok    Killing form of the subalgebra 3 is negative definite (it is su(2))
+  ok    Killing form of the subalgebra 3' is negative definite (it is su(2))
+E7  the outer automorphism swaps 3 and 3'
+  ok    tau = (1 2) normalises A5
+  ok    Ad(tau) maps each isotypic component x onto component swap(x) (3 <-> 3')
+  ok    bracket table symmetric under 3 <-> 3'
+E8  sl(3) irreducible representations of small dimension (Weyl dimension formula)
+  ok    irreps of dimension <= 4: only (0,0) [1], (1,0) [3], (0,1) [3bar]
+  ok    dimension is increasing in m and n, so the search range is exhaustive
+  ok    4-dim representations: 4x1, 3+1, 3bar+1; the only self-conjugate one is 4 x trivial
+E9  P4.2 set-up: equivariant antisymmetric brackets on V = 1 + 3 + 3' + 5
+  ok    Lambda^2 V = 5x3 + 5x3' + 4x4 + 4x5 (no trivial summand)   [1:0, 3:5, 3':5, 4:4, 5:4]
+  ok    dimension count: sum mult x dim = 66 = C(12, 2)
+  ok    dim Hom_A5(Lambda^2 V, V) = 14; no equivariant bracket has a component on 1
+N   the archived registry (charged_gauge_join_operators.npz, float64)
+  ok    archived A5_permutations = the same 60 permutations in the same order
+  ok    N1 archived A5_V4 = T rho T^-1 (the hidden quartet is this representation)   [3.3e-16]
+  ok    N2 archived End(4) projectors [1,3,3',4,5] = exact projectors transported by T   [3.3e-16]
+  ok    N3 registry Y = I/2 is central
+  ok    N3 registry W1..W3 close on their own span (su(2))   [5.3e-16]
+  ok    N3 registry colour C1..C8: max |4_g component of [C_a, C_b]| is far from 0   [max 0.8807, pairs with nonzero 4_g part 30/64]
+  ok    N3 best real multiple of the archived su(3) bracket misses [C_a, C_b] (relative residual > 0.5)   [lambda -0.0833, relative residual 0.9974]
+time 2.1 s
+RESULT (executed): in End(4) = gl(4,R) of the hidden quartet, the A5-invariant Lie subalgebras are exactly 0, 1, 3, 3', 1+3, 1+3', 3+3', 1+3+3', sl(4), gl(4). The colour-typed 3'+5 is not closed ([3',5] has a nonzero 4_g component); its Lie closure is sl(4,R). The 12 gauge-typed generators generate all of gl(4,R).

@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-04T08:53:08Z",
- "run_id": "47301311670",
- "sha": "d611d223c90504836f2498afc080a80b26a95c9a",
+ "time": "2026-12-04T09:06:03Z",
+ "run_id": "47303217950",
+ "sha": "87cfdcd55b473e7f74e846372ea73b00d30bc2c1",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,22 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.04,
-   "tail": "team structure: 8 lanes, 1 checks, 1 jobs, 0 violations",
-   "run_id": "47301311670",
+   "tail": "team structure: 8 lanes, 2 checks, 1 jobs, 0 violations",
+   "run_id": "47303217950",
+   "carried": false
+  },
+  {
+   "id": "s4.gl4_colour_closure",
+   "lane": "s4",
+   "problem": "P4.1",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-04_s4_gl4_colour_closure",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 2.16,
+   "tail": "  ok    trace form on 3' + 5 has signature (5, 3): indefinite, so 3' + 5 cannot sit in a compact subalgebra\n  ok    Killing form of the subalgebra 3 is negative definite (it is su(2))\n  ok    Killing form of the subalgebra 3' is negative definite (it is su(2))\nE7  the outer automorphism swaps 3 and 3'\n  ok    tau = (1 2) normalises A5\n  ok    Ad(tau) maps each isotypic component x onto component swap(x) (3 <-> 3')\n  ok    bracket table symmetric under 3 <-> 3'\nE8  sl(3) irreducible representations of small dimension (Weyl dimension formula)\n  ok    irreps of dimension <= 4: only (0,0) [1], (1,0) [3], (0,1) [3bar]\n  ok    dimension is increasing in m and n, so the search range is exhaustive\n  ok    4-dim representations: 4x1, 3+1, 3bar+1; the only self-conjugate one is 4 x trivial\nE9  P4.2 set-up: equivariant antisymmetric brackets on V = 1 + 3 + 3' + 5\n  ok    Lambda^2 V = 5x3 + 5x3' + 4x4 + 4x5 (no trivial summand)   [1:0, 3:5, 3':5, 4:4, 5:4]\n  ok    dimension count: sum mult x dim = 66 = C(12, 2)\n  ok    dim Hom_A5(Lambda^2 V, V) = 14; no equivariant bracket has a component on 1\nN   the archived registry (charged_gauge_join_operators.npz, float64)\n  ok    archived A5_permutations = the same 60 permutations in the same order\n  ok    N1 archived A5_V4 = T rho T^-1 (the hidden quartet is this representation)   [3.3e-16]\n  ok    N2 archived End(4) projectors [1,3,3',4,5] = exact projectors transported by T   [3.3e-16]\n  ok    N3 registry Y = I/2 is central\n  ok    N3 registry W1..W3 close on their own span (su(2))   [5.3e-16]\n  ok    N3 registry colour C1..C8: max |4_g component of [C_a, C_b]| is far from 0   [max 0.8807, pairs with nonzero 4_g part 30/64]\n  ok    N3 best real multiple of the archived su(3) bracket misses [C_a, C_b] (relative residual > 0.5)   [lambda -0.0833, relative residual 0.9974]\ntime 2.1 s\nRESULT (executed): in End(4) = gl(4,R) of the hidden quartet, the A5-invariant Lie subalgebras are exactly 0, 1, 3, 3', 1+3, 1+3', 3+3', 1+3+3', sl(4), gl(4). The colour-typed 3'+5 is not closed ([3',5] has a nonzero 4_g component); its Lie closure is sl(4,R). The 12 gauge-typed generators generate all of gl(4,R).",
+   "run_id": "47303217950",
    "carried": false
   }
  ],

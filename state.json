@@ -1,8 +1,9 @@
 {
- "runs": 4,
+ "runs": 5,
  "passes": {
-  "infra.team_structure": 4
+  "infra.team_structure": 5,
+  "s4.gl4_colour_closure": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-04T08:53:08Z"
+ "last_time": "2026-12-04T09:06:03Z"
 }
