@@ -1,25 +1,28 @@
 # S2 — P2, primitive selection (gate A)
 
 ## RESUME HERE
-- Current target: P2.2 → P2.3. Does "symmetry first, then likelihood" also pick the dictionary? Then certify 𝒯, ℤ_n
-  and κ, and state acceptance (b). M = ⊔_b {b} × Σ_b × C_b × 𝒯 × ℤ_n × κ over B = {1, 3, 5, X}; B, C_b and Σ_b are
-  now certified.
-- Last completed step: Σ_b classified on all four branches (`s2.gate_a_lift_fibre`, sandbox exit 0 in 19 s; a negative
-  control with a wrong λ_X exits 1). P2.1 erratum 1 applied (`ledger.toml` 80 cells, `s2.gate_a_ledger` pass 33 s).
-  - Σ₁ = Σ₃ = {σ₁} under every archived principle that names a finite set. U_h-support is empty on orbit 3 (Q62 C3).
-  - Σ₅ = {σ₁} under Lik, C3 and Fix-then-Lik. Lik includes the posterior completion of the evidence that selects
-    orbit 5. Only Q64's dead-end Lin dissents: λ_D ∈ {0xffee77ff, 0xbbffffdd}, not ⟨I,R,S⟩-fixed.
-  - Σ_X is 16 lifts under Lik, Lin, Lik ∧ Lin and Q73's carrier-pinched bridge, and ∅ under every other conjunction.
-    The tie sits on 4 rank-1 blocks (identical rows or columns), where every symmetric per-block functional is blind.
-  - Fix-then-Lik (= Fix-then-Lin) names one lift on every branch: σ₁ on 1, 3, 5 and 0x66999966 on X, at 1/400 of the
-    maximum likelihood there. It is not in the record, and the order matters (Lik ∧ Fix = ∅ on X).
-- Open uncertainty: "Fix first" is a named composite, not derived. Does Q24 (A5 × ⟨I,R,S⟩ is the exact symmetry
-  group of the action) force the lift to be ⟨I,R,S⟩-fixed, or only covariant? B still counts recorded premises only.
+- Current target: P2.2 → acceptance (b). M = ⊔_b {b} × Σ_b × C_b × 𝒯 × ℤ_n × κ. Two bases are now certified:
+  B = {1, 3, 5, X} from the recorded premises, and B^Fix = {1, 3, 4, 5} under "symmetry first", with one C3 lift over
+  each point (σ₁ on 1, 3, 5; σ₀ on 4). Σ_b and C_b are certified on all five orbits {1, 3, 4, 5, X}. 𝒯, ℤ_n and κ are
+  still cited, not certified.
+- Last completed step: `s2.gate_a_fix_first_dictionary` (sandbox exit 0 in 35 s; team_ci local pass 35.8 s; a negative
+  control exits 1).
+  - Fix-first does not pick the dictionary. Carry-over lemma: cond → orbit 1 and L₃ → orbit 3 survive unchanged,
+    because σ₁ ∈ Fix.
+  - Full table, 11 functionals over 768 classes. Orbit 1: cond, L₂, Z^Fix and the bridge. Orbit 3: L₃–L₁₂ and
+    ev^Fix. Orbit 5: the Fix-mode and adm. A 3 = 5 tie: raw and Lin. The new orbit 4 (σ₀): L₁₃–L₃₀ and Doob.
+  - Every Fix-first winner is exceptional and carries its own C3 lift, and X wins nothing. This is a fact about the
+    winners only: on Q64 orbit 2 the Fix-max lift is not the C3 lift.
+  - Orbit 4's c-fibre: no gap wall; rational source collisions at 120/17 and 120/11; **(4,2,2,0) on all 8 classes**.
+    Under Fix-first, (4,2,2,0) holds on branches 1 and 4, so it no longer singles out the bridge.
+- Open uncertainty: which conditioning is native is now the whole (D, σ) question under Fix-first. Is "Fix first"
+  native at all? Q24 covariance versus fixedness is still unresolved.
 - Pending jobs: none.
 - Next:
-  1. Over all 768 classes, compute max_{σ ∈ Fix} L(D, σ) under three normalisations: Q64 cond (rowwise), the Q65
-     bridge (t² / (1−t)² per block, integer-sqrt bounds as in Q65) and the Q65 evidence. Record which Q24 orbit wins
-     under each. Exact; reuse `fscore` from `results/2026-12-04_s2_gate_a_lift_fibre/certificate.py` and Q64's `SH`.
+  1. Tell branches 1 and 4 apart natively. Both have (4,2,2,0). They differ in the gap wall (48 vs none), the dark
+     collision (40/3 vs none) and the source collisions (none vs 120/17, 120/11). For orbit 4 with σ₀, compute the
+     im U_h support test (Q62 C3 per-block U, as in the lift-fibre Part B) and the σ₀ clock (cycle type, Q83
+     congruence). Check whether σ₀ on orbit 4 preserves the U_h support; σ₁ on orbit 1 does (Q64).
   2. Then certify 𝒯, ℤ_n and κ the way C_b was certified, and state acceptance (b).
 
 ## Ideas
@@ -46,6 +49,34 @@
   apart.
 
 ## Log
+
+### 2026-12-04 15:36 UTC — s2 — P2.2 — CLASSIFICATION — Fix-first does not pick the dictionary; B^Fix = {1, 3, 4, 5}; orbit 4 carries (4,2,2,0)
+- Task: RESUME HERE step 1, "does symmetry-first likelihood also pick the dictionary?", read as follows. Every
+  dictionary functional in Q64/Q65 gets its Fix-first version: max over Fix for max-type functionals, the sum over Fix
+  for the marginal and the evidence. That is 11 functionals rather than the 3 named, at the same cost. The new winning
+  orbit then gets its c-fibre.
+- Statement:
+  - Carry-over lemma: if an unconstrained winner's best lift lies in a D-independent lift set C, the C-first winners
+    are exactly those winners, with the same score. σ₁ ∈ Fix, so cond (orbit 1) and L₃ (orbit 3) both survive, and
+    Fix-first cannot unify the dictionary (OBSTRUCTION).
+  - CLASSIFICATION of the Fix-first winners. Orbit 1, σ₁: cond = L₁ (4.5445), L₂, Z^Fix (3.947) and the bridge
+    (> 3.12). Orbit 3, σ₁: L₃–L₁₂ and ev^Fix (1.1794). Orbit 5, σ₁: the Fix-mode (1.0138) and adm (lift-free). A tie
+    3 = 5, σ₁: raw, and Lin (564 vs 380). Orbit 4, σ₀: L₁₃–L₃₀ and Doob (certified by Collatz–Wielandt bounds). Six
+    rows change from the record: Lin, L₁₂, L₁₃₋₃₀, Doob, the conditional mode and the evidence.
+  - THEOREM (finite): every Fix-first winner is an exceptional orbit with its own C3 lift, and X wins nothing (factor
+    1/400). Scope: on 8/48 exceptional classes (Q64 orbit 2) the Fix-max lift is not the C3 lift.
+  - Orbit 4's c-fibre: the Walsh-4 minimum is 6/5, so there is no gap wall. Poles P5 16 + 26c/15, P3± 18 + 31c/20 and
+    18 + 29c/20, dark 16 + 41c/30. Collisions P5 = P3∓ at c = 120/17 and 120/11. Weights (4,2,2,0) on 8/8 classes.
+    Q82's 272-class (4,2,2,0) set meets {1, 3, 4, 5, X} in orbits 1 and 4 only.
+- Evidence: `s2.gate_a_fix_first_dictionary`, executed in the sandbox: exit 0, 35 s. It executes the archived Q65
+  certificate (which re-executes Q64 and Q61) and the Q82 certificate, both unmodified, and reuses the c-fibre
+  functions on orbit 4. `team_ci.py run --only`: pass, 35.8 s. `infra.team_structure`: pass. Negative control exits 1.
+  CI: see the final message for this commit.
+- Dead ends:
+  - Fix-first as the dictionary selector: it cannot work across normalisations (carry-over lemma).
+  - "(4,2,2,0) only on the bridge orbit" as a branch selector under Fix-first: orbit 4 has it too.
+- Next: tell branches 1 and 4 apart with a native object: the U_h support under σ₀ on orbit 4, and the σ₀ clock
+  (RESUME HERE, step 1).
 
 ### 2026-12-04 11:37 UTC — s2 — P2.2 — CLASSIFICATION — Gate A lift fibre Σ_b on B = {1, 3, 5, X}; P2.1 erratum 1 applied
 - Task: P2.2, continued (RESUME HERE steps 1 and 2), read as follows. Apply erratum 1 to the ledger. Then classify Σ_b
