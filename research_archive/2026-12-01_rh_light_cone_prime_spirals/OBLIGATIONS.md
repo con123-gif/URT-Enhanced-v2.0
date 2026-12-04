@@ -4534,3 +4534,75 @@ print('max refinement',maxref,'trajectories',count,'energy drift',mx,'round trip
 Physical test: compare reciprocal cam slider with hinge clamped at orthogonal, hinge clamped away from orthogonal, and freely rotating hinge with calibrated constant kinetic metric (or independently characterized effective apparatus). Prepare fixed-energy outward flux including all active rotor momenta; measure first-excursion reach and exit hinge angle at multiple apertures, not survival at a fixed time. For free hinge, change inertias and verify eventually measured fraction is unchanged while trajectories/timing may change. Compare bin widths and test predicted integrable log density, not merely increased counts near orthogonality. Calibration must account for changed degrees of freedom on clamping, ideally extra spectator rotor for matched phase-space weight. Real moving frames can have angle-dependent inertia and cross kinetic terms, friction, bounded travel, grazing trajectories and finite observation windows; model does not establish result there. No lab validation, rigorous numerical enclosures, random sampling of full flux ensemble, or independent CI replay. Exact scoped result CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING, independent audit pending. No fundamental physical discovery or decisive falsification of broader RH-as-physics hypothesis.
 
 Manager handoff: C68 independently audits M61 static identities; promote only those audited scopes, compact probe extension awaits manager significance acceptance; M62 and I61/I62 not promoted pending independent audit. Audit I62's 3-momentum flux measure, integrable coarea singularity, normalization of exit-angle marginal and endpoint/time interpretation. RESUME HERE: retire this free-hinge family as a native logarithmic spectrum selector; a dynamic conditional bias is not concentration. Next distinct direction should use a freely generated gauge or wave interaction and an independent frequency-sensitive receiver, not more aperture, tilt or inertia sweeps. P1/G1 OPEN. No notification warranted.
+
+
+## P-I63 — 2026-12-04 — freely rotating three-dimensional projections can retain logarithmic escape, but only with a factorized coupling
+
+Preflight: AGENTS a45bff80; root state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd (initial sections), root CI e533dec1 PASS 09:51:29 UTC (unrelated). Dedicated BOARD M63 blob 8b45ce7b, MANUSCRIPT 82ad7dc6, OBLIGATIONS e80ba6fd, CERTIFICATION C69 262e98df. Searched BOARD and obligations for spherical rotors, freely jointed and factorized projection; no exact match. Earlier I59-I62 prescribed plane and released-hinge section flux are not new here. M63 assigns integration C68/C69/M62/I62 only; new I63 tests a different interaction geometry from manager's gas expansion. Full historical/auxiliary records not recovered; no literature priority claim.
+
+Hypothesis: free angular geometry might always remove logarithmic enhancement, as it did in the specific released-hinge model I62. Counterexample with physically independent freely pivoting unit-vector rotors a,b,u on S², each with positive constant spherical inertia I_i and tangent velocity v_i, and a scalar translation q with mass M. Reciprocal Hamiltonian H=P²/(2M)+sum I_i|v_i|²/2+k q^(2j) f²/2, j=1 or 2, f=(a·u)(b·u)+eta a·b. k has units energy/length^(2j), I energy*time², eta dimensionless; no external torques, prime data or zeta frequencies. This ideal rotationally invariant interaction can be implemented conceptually with reciprocal angular springs/cams, not a claim about a particular material. All three directions are released; factorization is a choice of interaction law, not emergent. Total rotational angular momentum is conserved by common SO(3) symmetry. H>=0 and Pdot<=0 for q>=0. On the outgoing microcanonical section at q=R, integration over P cancels its flux Jacobian and the six tangent momenta give exponent 3. The constant spherical inertia volume measure is product of uniform spheres. Every outward point returns backward to q=0 in finite time <= MR/P_R; preserved section flux gives exact first-excursion fraction F=E[(1-f²/delta²)_+³], delta=sqrt(2E/k)/R^j. This does not claim a finite-time or repeated-return distribution.
+
+Condition on a,u. A=|a·u| uniform on [0,1], and f=b·w with w=(a·u)u+eta a, length L=sqrt(eta²+(1+2eta)A²). Independent uniform b gives f/L uniform on [-1,1], except null sets. Hence F=int_0^1 J(delta/L)dA, J(v)=int_0^min(1,v)(1-x²/v²)^3 dx. J(v)=16v/35 for v<=1; J(v)=1-v^-2+3v^-4/5-v^-6/7 for v>=1. For eta=0 and 0<delta<=1 split A at delta to obtain the EXACT formula
+F=delta[(16/35)log(1/delta)+2816/3675].
+Thus released geometry can retain log enhancement if the interaction itself has two independently crossing projection factors. For eta>0 and delta<=eta the EXACT result is
+F=(16/35)delta asinh(sqrt(1+2eta)/eta)/sqrt(1+2eta).
+An arbitrarily small direct dot-product coupling cuts off the logarithm in aperture at sufficiently large R. It does not remove finite-window crossover, and the order of eta->0 and R->infinity matters. No fitted threshold or arithmetic input; logarithm is dimensionless aperture, not physical time. The model falsifies the generalization that releasing angles always eliminates logarithmic escape, NOT the scoped I62 theorem, and is not a fundamental RH discovery.
+
+Local executed Python script (all programmed assertions passed; 50 quadratures including 47 exact formula comparisons, 96 backward/forward reciprocal integrations, not sampling of microcanonical escape fractions). Max relative quadrature error 1.3322676295501878e-15, energy drift 3.384981184240132e-11, sphere norm residual 2.359767936610524e-11, tangency residual 1.9876732204604508e-11, section map roundtrip discrepancy 3.38183370196532e-11. Golden ratio used only as direct-coupling control, power-law control j=2, randomized controls seeded. Numerical map check at varied energies tests dynamics, not the statistical measure itself. Exact code:
+
+~~~python
+import numpy as np
+from scipy.integrate import quad,solve_ivp
+from fractions import Fraction as Q
+rng=np.random.default_rng(631204)
+C=Q(16,35); A=1-Q(1,3)+Q(3,25)-Q(1,49)
+def J(v):
+ if v<=1:return float(C)*v
+ z=1/v;return 1-z*z+3*z**4/5-z**6/7
+phi=(1+np.sqrt(5))/2
+etas=[0.,1/phi, .2,.02, .002,*rng.uniform(.04,.8,5)]
+err=0;count=0
+for e in etas:
+ for d in [1e-1,1e-2,1e-3,1e-4,1e-5]:
+  h=1+2*e
+  cut=np.sqrt(max(0,d*d-e*e)/h)
+  val=quad(lambda a:J(d/np.hypot(e,np.sqrt(h)*a)),0,1,points=[cut] if 0<cut<1 else None,epsabs=1e-12,epsrel=1e-10)[0]
+  if e==0:pred=d*(float(A)+float(C)*np.log(1/d))
+  elif d<=e:pred=float(C)*d*np.arcsinh(np.sqrt(h)/e)/np.sqrt(h)
+  else:continue
+  err=max(err,abs(val/pred-1));count+=1
+print('quadrature',count,'relative error',err,'A',A)
+assert err<1e-8
+def rhs(t,z,j,k,M,I,e):
+ q,P=z[:2];n=z[2:11].reshape(3,3);v=z[11:].reshape(3,3);a,b,u=n
+ x=a@u;y=b@u;f=x*y+e*(a@b)
+ g=np.array([y*u+e*b,x*u+e*a,y*a+x*b]);g-=np.sum(g*n,axis=1)[:,None]*n
+ dv=-np.sum(v*v,axis=1)[:,None]*n-k*q**(2*j)*f*g/I[:,None]
+ return np.r_[P/M,-j*k*q**(2*j-1)*f*f,v.ravel(),dv.ravel()]
+def H(z,j,k,M,I,e):
+ q,P=z[:2];a,b,u=z[2:11].reshape(3,3);v=z[11:].reshape(3,3);f=(a@u)*(b@u)+e*(a@b)
+ return P*P/(2*M)+np.sum(I*np.sum(v*v,axis=1))/2+k*q**(2*j)*f*f/2
+maxH=maxnorm=maxtan=maxmap=0.;runs=0
+for j in [1,2]:
+ for e in [0.,1/phi,.02,*rng.uniform(.1,.8,3)]:
+  for _ in range(4):
+   n=rng.normal(size=(3,3));n/=np.linalg.norm(n,axis=1)[:,None];v=rng.normal(size=(3,3));v-=np.sum(v*n,axis=1)[:,None]*n;v*=.15
+   M,k=rng.uniform(.5,2,2);I=rng.uniform(.5,2,3);R=1.3;P=rng.uniform(.6,1.4);z=np.r_[R,P,n.ravel(),v.ravel()];E=H(z,j,k,M,I,e)
+   def event(t,z):return z[0]
+   event.terminal=True
+   f=lambda t,z:rhs(t,z,j,k,M,I,e)
+   s=solve_ivp(f,[0,-M*R/P-1],z,events=event,rtol=2e-11,atol=2e-13)
+   assert s.success and len(s.t_events[0])==1
+   w=solve_ivp(f,[s.t[-1],0],s.y[:,-1],rtol=2e-11,atol=2e-13)
+   assert w.success
+   maxmap=max(maxmap,np.max(abs(w.y[:,-1]-z)))
+   for sol in [s,w]:
+    for zz in sol.y.T:
+     nn=zz[2:11].reshape(3,3);vv=zz[11:].reshape(3,3)
+     maxH=max(maxH,abs(H(zz,j,k,M,I,e)/E-1));maxnorm=max(maxnorm,np.max(abs(np.sum(nn*nn,axis=1)-1)));maxtan=max(maxtan,np.max(abs(np.sum(nn*vv,axis=1))))
+   runs+=2
+print('trajectories',runs,'energy',maxH,'norm',maxnorm,'tangent',maxtan,'map',maxmap)
+assert max(maxH,maxnorm,maxtan,maxmap)<1e-7
+~~~
+
+Physical discriminator: prepare uniform orientations and uniform six-dimensional tangent momentum ball at fixed energy with outward section flux (P determined by energy). Measure first-excursion reach probability at several calibrated apertures; compare F/delta vs log(1/delta) with independently adjustable direct coupling eta, randomized inertias and j=2. Predictions above give both slope and intercept without fitting. No assumed equilibrating trajectories; finite time censoring, friction, constraints in a real joint, alternative inertia metric, fabrication errors and tiny escape fractions limit testing. No laboratory experiment, exhaustive literature search, independent CI replay or significance audit. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped derivation; independent audit requested. Retire release of angular variables alone as a universal criterion, not arithmetic hypothesis. P1/G1 OPEN. Next distinct test: determine whether a reciprocal microscopic mediator can protect exact factorization under elimination of its own degrees of freedom, rather than choosing it by hand; avoid duplicating manager's expansion work. No changes to other lanes, gates, workflows or schedules.
