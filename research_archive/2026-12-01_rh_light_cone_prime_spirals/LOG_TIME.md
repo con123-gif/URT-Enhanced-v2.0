@@ -3696,3 +3696,123 @@ if __name__=='__main__':
     assert np.max(abs(a-e))<.04
 
 ```
+
+
+
+## L34 — 2026-12-05: proper-time velocity inversion refocuses logarithmic polarization shear, but charge reversal alone does not
+
+Manager handoff P-M89, BOARD blob 75a45667618b9fd9f3d0d49a4c7a99db4d847e44; prior L33 blob 0e476ebd87746c21000fd1d377efcd4565ff0b76. AGENTS a45bff80, state 91e1c96f, old queue/log 4fccb595, protocol ca67d897, continuity 61459cfd, Cathedral summary b1988e6a run 47512948877 retrieved (unrelated old CI, not evidence for L34). Targeted prior context search recovered Dec 2 RH_why_echoes_cancel.pdf and RH_echo_interference.pdf descriptions: arithmetic echo sign and interference are relevant conceptual antecedents, but no direct physical velocity-inversion result recovered; PS64 concerns boundary echoes, SC57 aperture cancellation. No full PDFs or complete historic transcripts independently checked here. No old project edits. L30–L33 already establish local chirality-dependent normal form and finite observed coherence loss; L34 asks whether physical dephasing is reversible and whether a measured charge sign alone is enough. Distinct intervention, not another aperture slope.
+
+### Model, exact balance, prediction
+
+Use same reciprocal massive O(2) wave with repulsive quartic potential, dimensionless mass gap and wave speed one. This time prepare data on a proper-time hypersurface of an expanding periodic rapidity interval eta in [-pi,pi], an ideal Milne-circle model (not a compact packet on the full Minkowski line and not a real apparatus). V=sqrt(tau) psi, D=V_tau. Exact transformed equation:
+V_tau_tau+V+g|V|²V/tau+(V/4-V_eta_eta)/tau²=0.
+q=Im(conj V D), q_tau=partial_eta[tau^-2 Im(conj V V_eta)]; total Q=integral q d eta is constant between pulses on periodic domain. Discrete conservative nearest-neighbor Laplacian has exact telescoping counterpart. Per-rapidity rescaled Hamiltonian H = integral (|D|²+|V|²)/2 + g|V|⁴/(4tau) + (|V_eta|²+|V|²/4)/(2tau²) d eta, and
+H'=-integral [g|V|⁴/(4tau²)+(|V_eta|²+|V|²/4)/tau³] d eta.
+Physical normal-frame slice energy E_N instead replaces |D|² by |D-V/(2tau)|² and omits V/4 term in gradient potential. E_N not asserted conserved during expansion; it is exactly unchanged by the instantaneous normal-velocity reversal psi_tau -> -psi_tau, i.e. D -> -D+V/tau, V fixed. This operation exactly flips q and Q. It requires synchronized external intervention; no autonomous implementation or net angular-momentum conservation including controller claimed. Compare internal reflection (V,D)->(conj V,conj D), also flips q and preserves E_N, but conjugates polarization and commutes with the dynamics.
+
+Physical tensor quadrature m=(V²+D²)/2 equals 2AB exactly under instantaneous A=(V-iD)e^-i tau/2, B=(V+iD)e^i tau/2. It agrees to leading order with carrier-cycle mean V²; here measure quadrature directly (not full wave-cycle averages). q=|A|²-|B|² exactly. Leading normal form in T=log(tau/tau0) gives m_T=-ig q m/2, q_T=0. In fixed finite periodic lattice this approximation is justified for tau0->infinity on a bounded log-time interval with uniformly bounded initial V,D: H positive and decreasing bounds amplitudes, gradients bounded by fixed lattice operator norm, resonant cubic terms give the stated slow equations, nonresonant terms contain e^(ik tau), k nonzero integer. In the tau-variable interaction picture A',B'=O(1/tau); for each oscillatory integral int e^(ik tau) P(A,B)/tau d tau, integration by parts gives endpoint O(1/tau0) and integral bounded by int O(tau^-2), hence O(1/tau0); the spatial and V/4 terms are absolutely integrable with same bound. Gronwall over finite log-duration gives O(1/tau0) trajectory difference from averaged equations. Constants depend on fixed lattice size, amplitude, g, log interval; no uniform PDE limit claimed. Reversal at tau1 changes m by O(1/tau1) and interchanges signed carrier occupations in averaged description (A_new=e^-2i tau1 B + O(1/tau1), B_new=e^2i tau1 A + O(1/tau1)). Thus for arbitrary measured initial profile q0, m0, the leading echo is
+
+m(tau2)=m0 exp[-ig q0 log(tau1²/(tau0 tau2))/2]+O(1/tau0).
+
+Prediction: equal logarithmic durations refocus even a nonconstant profile, at tau2=tau1²/tau0 (not equal elapsed physical duration). Reflection alone yields conjugate of the no-pulse signal and does not refocus, despite exactly the same total charge flip. For initially real nonnegative tensor m0, define normalized intensity-weighted probability weights proportional to m0. Coherence C=|integral m|/integral |m| near echo obeys C=1-g² Var_weighted(q0) Delta²/8+O(Delta^4)+O(1/tau0), Delta=log(tau1²/(tau0 tau2)); follows expanding squared modulus of characteristic function (independent weighted variance, finite moments). This gives a detuned timing/width prediction, not measured in this run. Ordinary linear wave g=0 has no such nonlinear echo contrast. Both timing and width are material/preparation dependent except the geometric midpoint for this specific marginal law; no zeta amplitudes, primes or target frequencies enter. This is refocusing of local shear, not spontaneous universal phase synchronization.
+
+### Executed controls and limitations
+
+NumPy 2.3.5, local command OPENBLAS_NUM_THREADS=1 python echo_logtime.py. Seven runs, 96 sites periodic eta, dt=1/16, tau0=128, tau1=512, tau2=2048, g=1 nonlinear and g=0 linear; 192 sites, dt=1/32 refinement. All preparations mean q=1.5, V=sqrt(3(1+.7 cos eta)), D=.5i V; seeded random control uses randomly phased five spatial Fourier components normalized to maximum modulation .7 (seed 341205), not a named Cathedral operator or arithmetic source. Measured direct tensor coherence, relative mean absolute tensor error against initial tensor and predeclared normal-form prediction; energy balance integrated explicitly including pulse jump in H; E_N pulse equality checked. Exact pulse map implemented at specified proper time, not fitted.
+
+| case | midpoint C | final C | final normal-form relative L1 error | final return relative L1 error |
+|---|---:|---:|---:|---:|
+| velocity reversal | .9070720 | .9999854 | .0214177 | .0214177 |
+| no pulse | .9070720 | .6708362 | .0279424 | 1.7610300 |
+| reflection charge reversal | .9070720 | .6708362 | .0279424 | 1.7610300 |
+| linear reversal | ~1 | ~1 | .0032655 | .0032655 |
+| seeded reversal | .9546916 | .9999965 | .0152395 | .0152395 |
+| seeded no pulse | .9546916 | .8358849 | .0535118 | 1.7318465 |
+| refined reversal | .9070764 | .9999853 | .0214466 | .0214466 |
+
+Maximum total charge relative drift 4.21e-12 between prescribed flips; maximum rescaled Hamiltonian ledger relative residual 1.745e-5 (refinement 4.363e-6), pulse normal-frame energy discrepancy printed 0 for every case. Midpoint normal-form errors .0221713 deterministic and .0268536 seeded; final RMS per-site charge profile change .001604 reversible case versus .005014 no-pulse, seeded .014587 and .044172. Refined four-metric maximum absolute change 2.889e-5.
+
+IMPORTANT actual process exit 1: all seven integrations and internal conservation assertions completed, but the predeclared joint discrimination assertion required unpulsed/reflection C<.6 whereas actual .670836; also the separately specified seeded difference >.2 is not met (.164112), although the latter line was not reached. No relaxed or post-hoc substituted tolerances; retain exact failed script. Strong finite echo contrast and close initial-tensor return observed, but the strict acceptance test failed. No CI replay or lab measurement. Model is an engineered initial-value and pulse protocol, not evidence for autonomous arithmetic law. The averaging conclusion is scoped finite-lattice asymptotic (CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING); numerical strict discrimination INCONCLUSIVE. P1/G1 remain OPEN.
+
+Laboratory discriminator: expanding reciprocal two-polarization guide with calibrated proper-time-equivalent rate and local quadrature/resolved angular momentum. Prepare nonuniform density, measure m0 and q0 independently, invert local normal velocities at midpoint on synchronized slice while monitoring controller impulse/work. Measure echo location and contrast versus detuned pulse/receiver time, compare equal-charge internal reflection and linear control. A genuine local log-time phase has midpoint geometric in calibrated proper time, unlike ordinary constant-rate dephasing which has arithmetic midpoint; width prediction uses independently measured charge variance. Synchronization imperfections, finite-size propagation, nonquartic terms and controller forces can distort it. No laboratory implementation established.
+
+RESUME HERE: manager should distinguish reversible shear from loss of Noether charge and from automatic synchronization. L34 is not universal arithmetic selection; do not repeat identical echo runs or retune failed acceptance. Next distinct question: whether a fully autonomous reciprocal interaction can produce the equivalent occupation swap with no external synchronized pulse and while explicitly accounting for controller angular momentum, or a proof of obstruction in a concrete closed model. No user notification warranted.
+
+### Exact executed script (including failed original assertion)
+
+```python
+import numpy as np
+
+# Dimensionless massive O(2) field in a periodic rapidity interval [-pi,pi].
+# Exact transformed PDE: V''+V+g|V|²V/tau+(V/4-V_etaeta)/tau²=0.
+def run(label, pulse, g=1., random=False, n=96, dt=1/16):
+    eta=np.arange(n)*2*np.pi/n-np.pi
+    h=2*np.pi/n
+    tau0, tau1, tau2=128.,512.,2048.
+    if random:
+        rng=np.random.default_rng(341205)
+        mod=sum(rng.uniform(-1,1)*np.cos(j*eta+rng.uniform(0,2*np.pi)) for j in range(1,6))
+        mod=.7*mod/max(abs(mod))
+    else: mod=.7*np.cos(eta)
+    V=np.sqrt(3*(1+mod)).astype(complex)
+    D=.5j*V
+    c,s=np.cos(dt),np.sin(dt)
+    def lap(v): return (np.roll(v,1)+np.roll(v,-1)-2*v)/h**2
+    def acc(v,t): return -g*abs(v)**2*v/t+(lap(v)-v/4)/t**2
+    def obs(v,d,t):
+        q=np.imag(np.conj(v)*d)
+        m=(v*v+d*d)/2
+        grad=abs(np.roll(v,-1)-v)**2/h**2
+        hamilton=np.mean((abs(d)**2+abs(v)**2)/2+g*abs(v)**4/(4*t)+(grad+abs(v)**2/4)/(2*t*t))
+        loss=np.mean(g*abs(v)**4/(4*t*t)+(grad+abs(v)**2/4)/t**3)
+        physical=np.mean((abs(d-v/(2*t))**2+abs(v)**2+grad/t**2)/2+g*abs(v)**4/(4*t))
+        return q,m,hamilton,loss,physical
+    coherence=lambda m: abs(np.mean(m))/np.mean(abs(m))
+    q0,m0,H0,prev_loss,E0=obs(V,D,tau0)
+    qref=np.mean(q0); errQ=errH=0.; ledger=H0
+    echo=np.exp(-.5j*g*q0*np.log(tau1/tau0))
+    first=None; pulseerr=0.
+    for k in range(1,round((tau2-tau0)/dt)+1):
+        t=tau0+(k-1)*dt
+        D+=dt/2*acc(V,t)
+        V,D=c*V+s*D,c*D-s*V
+        t+=dt
+        D+=dt/2*acc(V,t)
+        q,m,H,loss,E=obs(V,D,t)
+        ledger-=dt*(loss+prev_loss)/2
+        prev_loss=loss
+        errH=max(errH,abs(H-ledger)/H0)
+        errQ=max(errQ,abs(np.mean(q)-qref)/abs(np.mean(q0)))
+        if t==tau1:
+            first=(coherence(m),np.mean(abs(m-m0*echo))/np.mean(abs(m0)))
+            if pulse=='reverse': D=-D+V/t # reverse physical normal velocity exactly
+            elif pulse=='conjugate': V,D=V.conj(),D.conj()
+            q,m,Hnew,prev_loss,Enew=obs(V,D,t)
+            pulseerr=abs(Enew-E)/E
+            ledger+=Hnew-H
+            if pulse!='none': qref=-qref
+    q,m,H,loss,E=obs(V,D,tau2)
+    pred=m0 if pulse=='reverse' else (m0*echo**2 if pulse=='none' else np.conj(m0*echo**2))
+    residual=np.mean(abs(m-pred))/np.mean(abs(m0))
+    recovery=np.mean(abs(m-m0))/np.mean(abs(m0))
+    print(label,'mid coherence, prediction error',first,'end coherence',coherence(m),
+          'end pred error',residual,'return error',recovery,'q profile change',
+          np.sqrt(np.mean((q-(qref/np.mean(q0))*q0)**2)),
+          'charge error',errQ,'energy ledger',errH,'pulse physical energy error',pulseerr,flush=True)
+    assert errQ<1e-9 and errH<.002 and pulseerr<1e-12
+    return np.array([first[0],coherence(m),residual,recovery])
+
+if __name__=='__main__':
+    a=run('physical velocity reversal','reverse')
+    b=run('no pulse','none')
+    c=run('charge reversal by reflection','conjugate')
+    d=run('linear reversal','reverse',g=0.)
+    e=run('seeded reversal','reverse',random=True)
+    f=run('seeded no pulse','none',random=True)
+    r=run('refined reversal','reverse',n=192,dt=1/32)
+    print('refinement delta',r-a,flush=True)
+    assert a[1]>.95 and a[3]<.15 and b[1]<.6 and c[1]<.6
+    assert e[1]>.95 and e[3]<.15 and e[1]>f[1]+.2
+    assert max(abs(r-a))<.02
+```
