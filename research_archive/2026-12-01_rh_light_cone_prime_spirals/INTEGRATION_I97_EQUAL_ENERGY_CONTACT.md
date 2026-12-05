@@ -1,0 +1,8 @@
+# P-I97 — equal-energy reciprocal moving contacts
+2026-12-05. WORK IN PROGRESS / NOT VERIFIED. P1/G1 OPEN.
+
+Source: manager BOARD M97 audit accepts finite-model Routh and flux identities of I96 (commit 18c6f4aacddc9fa8ae3685b077522976243ccbff; blob 0e414d917e1d7a617f7f7b49c2a3810c9430263e). Prior manuscript blob b24c0d4c6a05803c70a142f7548a08f48af39fd9. Root AGENTS and continuity, state and protocol excerpts inspected; full historical retrieval incomplete. This separate research lane does not edit Cathedral queues/gates/workflows.
+
+Task: remove I96 initial-energy confound by preparing identical total energy, canonical source momentum, initial source velocity and zero rail fields. Compare fully reciprocal moving contacts with an identical-energy spectator geometry oscillator (contact fixed at x=0, no reciprocal force), and opposite phase moving preparations. The latter differ only by sign of initial geometry momentum. Same contact profiles, rail velocities, and dimensionless units as I96 in spirit; explicitly chosen profile controls, no arithmetic input. Track total energy, balanced-channel exterior energy and finite-frequency spectrum, and signed transfer from geometry. Observation T=4/g², finite periodic rails long enough to suppress usual round trip, not an infinite-time theorem. Use velocity Verlet and refinement. 
+
+RESUME HERE: derive finite-time leading perturbation and execute equal-energy controls, then checkpoint results and integrate only manager-audited I96 identities.
