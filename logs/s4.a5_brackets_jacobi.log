@@ -121,5 +121,5 @@ E7  Lie-algebra invariants at each witness (W, with ad z = 0)
   ok    ('b1', 'a5', 'c4', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)
   ok    axis stratum {a4,b4,a5,b5}: 5 is abelian; ad S on 3 + 3' (S = (1,2,-3,5,7)) has 6 distinct real eigenvalues (norm polynomial over Q squarefree with 12 real roots, Sturm)   [12 real roots]
   ok    axis stratum: ad S is traceless on 3 + 3' (weights sum to 0) -> W = (traceless diagonal 6x6) x| R^6
-time 29.7 s
+time 30.1 s
 RESULT (executed, exact over Q(sqrt5)): the A5-equivariant Lie brackets on V = 1+3+3'+5 form a 14-parameter family cut by 38 Jacobi quadrics; [V,V] lies in W = 3+3'+5 and z acts diagonally. On W the variety has exactly 25 nonempty support strata and 29 torus orbits; the semisimple ones are su(3)+su(2) and sl(3,R)+su(2) on (3'+5)+3 and on (3+5)+3'. u(1)+su(2)+su(3) with the registry typing is exactly one orbit (and its mirror).
