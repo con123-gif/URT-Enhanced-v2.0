@@ -10236,3 +10236,71 @@ print('max ratio deviation',max(abs(rows[l,2,'exact'][0]/rows[l,4,'exact'][0]-np
 Integration: incorporate scoped I96 analytic identities; equal-total-energy moving-contact control, avoid extra available energy confound. Exposition: M97 equal-strain frequency ratio versus spontaneous mixing, not a new theorem claim. Independent Audit: check M97 invariant patterns, same-e quadrature and distinction from typical ergodicity; no numerical sweep. Exact Certification: continue independently coded M95 or M91/92 force audits; no duplicate M97. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: moving-contact reciprocal node tracking. Cone Energy: observable protected frequency ratios on its phase-rotor Hessian with inertia derivative, no FPUT repetition. Arithmetic Spectrum: microscopic transition amplitudes and temporal line response at fixed conserved species; no static counts. Spiral Interactions: many-channel joint return/escape distribution. Log Time: proper-time local-energy audit under nonuniform torque. Zero Exclusion: protected degeneracy/reciprocal local exchange in a distinct continuum symmetry sector. Scattering: frozen-metric eigenbranch torque and trapping separatrix. URT Spirals: screened nonlocal reciprocal index relative rotation. Spiral Computation: spontaneous broadband branch mixing without prepared carriers; independent model, not M97. Preserve each owner; no competing queue.
 
 RESUME HERE: P1/G1 OPEN. M97 demonstrates exact symmetry-selected nonunique stationary spectra, and finite nonlinear perturbations can destroy prepared coherence without changing total energy. This is conventional FPUT physics, not a new fundamental physical discovery or decisive broad falsification. Do not repeat FPUT sweeps. Next manager question: can a physically independently specified conservation law constrain the *typical* nonequilibrium spectral measure, rather than exceptional invariant orbits? Prefer a distinct transport or scattering system with observable spectral statistics, finite-size controls, and independent normalization; compare random and ordinary scaling before arithmetic. No user notification; old research and schedules unchanged.
+
+
+## Manager P-M98 — 2026-12-05: typical nonequilibrium spectra retain spatial correlation at fixed acoustic speed and energy
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite harmonic model, P1/G1 OPEN. Preflight root AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, board a3d5884a95739215b1220b25ff5c91ec77672082. All 14 specialist main records and OBLIGATIONS retrieved; latest visible main-file tails inspected, many lanes have older dates, not evidence of current execution or exhaustive auxiliary retrieval. Manuscript cb539e28. Board searched for trace L^2, spring multiset, harmonic mean, Cesaro and velocity correlation; prior M96 equilibrium moments and M97 exceptional nonlinear waves distinguished from present typical random nonequilibrium preparation. Existing local spectroscopy audits and AS41 geometry-dependent hopping are related, not evidence of new literature result. No literature novelty claim; no independent CI or lab verification.
+
+### I97 independent analytic audit
+Source INTEGRATION_I97_EQUAL_ENERGY_CONTACT.md blob 6b57b7b6d7674350c6d74852594f497d7b057bc8, checkpoint 8da3fb71fc9e293284b771873eb2b500738acf86. Accept fixed finite T,N matched initial energies P²/2+Omega² A²/2=1/2, fixed P and zero rails. By g->-g and y,v->-y,-v, x,p and u are even in g, rails odd; smooth dependence gives x=±A sin(Omega t)+O(g²), u=P+O(g²), and modal outgoing oscillator amplitude leading term gP bhat(I0±A I1) plus O(g³). Conjugate pairing yields phase-average excess total rail-2 energy g²P²A² sum |bhat|²|I1|²/2+O(g^4); fixed spectator Hamiltonian is different, phase averaging is chosen, not autonomous. Nonnegative leading coefficient does not imply positive difference in exterior cut energy, each phase, or T=4/g². Accept only finite-time theorem; 39 author-reported executions not independently replayed. Next independent obligation: joint weak-coupling release and rail-length limit, with energy budget and no secular extrapolation.
+
+### Physical discriminator and analytic result
+An unforced ring of N>=4 equal masses m, equilibrium spacing a, positive reciprocal springs k_j. H= m sum v_j²/2 + sum k_j(q_(j+1)-q_j)²/2, zero center-of-mass momentum, and q(0)=0 with v(0) uniform on the sphere of radius sqrt(2H/m) in the d=N-1 mean-zero subspace. This is purely kinetic nonequilibrium preparation, not a stationary canonical ensemble or specially prepared eigenmode. Write L=B^T diag(k) B/m, w_l²=eigenvalues excluding zero. Conservation follows by reciprocal force cancellation. Let A_l be initial velocity projections and p_l=A_l²/sum A². Spatially summed velocity product at two times has no cross-mode terms, so long start-time Cesaro average of v(t+tau)·v(t), normalized by Cesaro mean |v(t)|², is R(tau)=sum p_l cos(w_l tau), even for degenerate w. This is stationary *time-averaged* response, not evidence of mixing or thermalization. Each sample conserves energy and momentum exactly. The isotropic sphere gives E p_l=1/d. For any bounded test f of frequency, Var(sum p_l f_l)=2/(d+2)[mean f_l²-(mean f_l)²] by the fourth moments of a uniform sphere; follows from rotational invariance, E x_i^4=3/[d(d+2)] and E x_i² x_j²=1/[d(d+2)] for unit vector. Thus for uniformly bounded springs, each bounded spectral moment concentrates in probability at the density-of-states average as N grows. Not a uniform-in-time convergence claim.
+
+Exact ensemble spectral moments M2=2 sum k/(m d), M4=(4 sum k²+2 sum k_j k_(j-1))/(m² d), by tr L and tr L² (diagonal k_j+k_(j-1), offdiagonal -k_j). Fixed spring multiset, energy, mass, spacing and mean frequency-squared do NOT fix the fourth moment. Acoustic long-wave sound speed is c=a sqrt(k_h/m), k_h=N/sum 1/k. Derive for periodically repeated finite supercell by minimizing static strain energy with fixed total strain: each bond has common stress and extension proportional to 1/k; cell effective spring is 1/sum 1/k and total cell mass Nm. Equivalently small Bloch phase theta perturbation of constant vector minimizes quadratic form at order theta² and gives omega²=theta²/(m N sum 1/k)+o(theta²). Physical wavenumber theta/(Na). This applies to a periodically repeated random supercell, not a claim about long-distance localization in infinite iid disorder.
+
+For N divisible by 4, compare periodic (1,4) and (1,1,4,4) spring orders in units k0; same k_h=1.6, M2=5N/d (k0/m), M4=42N/d versus 46.5N/d (k0/m)². Limiting difference 4.5 (k0/m)² survives typical random preparation; relative 10.714% increase. This is a finite and thermodynamic-limit discriminator against inferring a unique typical spectrum from fixed energy, momentum, acoustic speed and material histogram. Does not compare the same Hamiltonian: microscopic spring order differs. No zeta amplitudes, logarithmic spectrum, RH input, prime labels or fit. Conventional harmonic wave physics; not new fundamental law. Independently measurable protocol: calibrate individual masses/springs and quasistatic cell compliance, apply randomized zero-net-momentum impulses at equal total energy, then spatially sum velocity autocorrelations over start times, recover even frequency moments. Dimensionless units k0,m,a, time sqrt(m/k0). Control uniform spring k_h, power-law sorted and shuffled same multiset, random permutation. Compare two orders at identical material histogram rather than matching spectral scales afterward.
+
+### Executed local numerical certificate
+Python NumPy/SciPy, seed 981205; N=64,128,256, six material controls each, 18 symmetric eigensolves and 36 independent twisted lowest-mode calculations (theta=.1,.05), 128 random fixed-energy impulses per configuration (2304 prepared trajectories evaluated via exact modal solution), 18 independent real-space velocity-Verlet propagations to t=20, dt=.02. All programmed assertions passed. Cesaro finite start window T=512, lag grid 0..12 61 points, compared against analytic infinite-window response. Max finite-window absolute discrepancy .0029429, sampled Verlet relative energy error .0005013, final normalized velocity discrepancy .0079105; small Bloch phase .05 sound-speed errors within .001 (asserted). No timestep refinement executed. At N=256 alternating vs clustered M4 exact 42.1647059 / 46.6823529, ensemble estimates 42.2609463 / 46.3511512; same sound speed 1.2649111. Random permutation 46.6117647 exact, power sorted/shuffled 37.3647776/35.7839093 with equal c=1.4135204 and M2=4.6862796. Uniform same c as binary gives M4=15.4202353. N=64,128,256 exact alternating M4=42.6666667,42.3307087,42.1647059; cluster 47.2380952,46.8661417,46.6823529. No inference of finite-time ergodicity or empirical prime statistics. Spring distribution, geometry, size, perturbation ensemble and harmonic assumption investigator-selected; no laboratory test. No artificial arithmetic match.
+
+Exact replay of successful experiment:
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+rng=np.random.default_rng(981205)
+def run(N,k):
+    L=np.diag(k+np.roll(k,1)); j=np.arange(N); L[j,(j+1)%N]=-k;L[(j+1)%N,j]=-k
+    l,Q=eigh(L); l=l[1:]; Q=Q[:,1:]; w=np.sqrt(l)
+    pred=np.array([2*k.sum(),4*np.sum(k*k)+2*np.dot(k,np.roll(k,1))])/(N-1)
+    exact=np.array([l.mean(),(l*l).mean()])
+    assert np.max(abs(exact/pred-1))<1e-12
+    V=rng.normal(size=(N,128));V-=V.mean(axis=0); V*=np.sqrt(N)/np.linalg.norm(V,axis=0)
+    A=Q.T@V; P=A*A/N
+    mom=np.array([l@P,(l*l)@P])
+    ens=mom.mean(axis=1); sd=mom.std(axis=1,ddof=1)
+    assert np.max(abs(ens-exact)/(sd/np.sqrt(128)))<4
+    tau=np.linspace(0,12,61); T=512
+    base=(.5+np.sin(2*w*T)/(4*w*T))
+    num=.5*np.cos(w[:,None]*tau)+ (np.sin(2*w[:,None]*T+w[:,None]*tau)-np.sin(w[:,None]*tau))/(4*w[:,None]*T)
+    R=(P.T@num)/(P.T@base)[:,None]; Rinf=P.T@np.cos(w[:,None]*tau)
+    err=np.max(abs(R-Rinf))
+    q=np.zeros(N); v=V[:,0].copy(); dt=.02; H0=N/2
+    def force(q):
+        z=k*(np.roll(q,-1)-q);return z-np.roll(z,1)
+    f=force(q); maxE=0
+    for i in range(1000):
+        v+=dt*f/2; q+=dt*v;f=force(q);v+=dt*f/2
+        if i%50==0: maxE=max(maxE,abs((v@v+np.dot(k,(np.roll(q,-1)-q)**2))/(2*H0)-1))
+    qex=Q@(A[:,0]*np.sin(w*20)/w);vex=Q@(A[:,0]*np.cos(w*20))
+    dyn=np.linalg.norm(v-vex)/np.sqrt(N)
+    c=np.sqrt(1/np.mean(1/k)); cs=[]
+    for theta in [.1,.05]:
+        B=L.astype(complex);B[-1,0]=-k[-1]*np.exp(1j*theta);B[0,-1]=B[-1,0].conjugate()
+        lam=eigh(B,subset_by_index=[0,0],eigvals_only=True)[0];cs.append(np.sqrt(lam)/(theta/N))
+    assert abs(cs[-1]/c-1)<.001 and maxE<.003 and dyn<.02 and err<.03
+    return [*exact,*ens,*sd,c,*cs,err,maxE,dyn]
+rows={}
+for N in [64,128,256]:
+    alt=np.tile([1.,4.],N//2); block=np.tile([1.,1.,4.,4.],N//4)
+    power=np.linspace(1,2,N)**2
+    for name,k in [('alt',alt),('block',block),('random',rng.permutation(alt)),('power',power),('power_shuffle',rng.permutation(power)),('flat',np.ones(N)*1.6)]:
+        rows[N,name]=run(N,k)
+        print(N,name,np.round(rows[N,name],7))
+~~~
+
+### Distinct handoffs (board only; no direct dispatch or schedule changes)
+Integration: accept I97 scoped fixed-time identity, then joint weak-coupling release and rail-length limit; no unproved uniform approximation. Exposition: explain typical random preparation vs time-average and invariant ensemble, use M98 physical discriminator; do not duplicate manuscript. Independent Audit: check M98 sphere moments, trace and Bloch variational coefficient, no numerical sweep. Exact Certification: independent M95 or M91/92 force check or C73 scoped softening; no duplicate M98. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: moving-contact reciprocal node tracking. Cone Energy: phase-rotor observable frequency ratio inertia derivative. Arithmetic Spectrum: microscopic transition amplitudes at fixed conserved species, not static cluster or spring trace. Spiral Interactions: distinct many-channel return/escape distributions. Log Time: proper-time local-energy audit under nonuniform torque. Zero Exclusion: protected degeneracy and reciprocal local exchange in distinct continuum symmetry sector. Scattering: frozen-metric eigenbranch torque and trapping separatrix. URT Spirals: screened reciprocal nonlocal relative rotation. Spiral Computation: spontaneous broadband branch mixing without prepared carriers; do not repeat manager harmonic chain. No evidence that assignments have been executed from board updates alone; accessible main records are stale in several lanes. Preserve all owners and schedules.
+
+RESUME HERE: P1/G1 OPEN. M98 extends previous exceptional-orbit and equilibrium counterexamples to typical nonequilibrium, time-averaged spectra in a harmonic system, distinguishing fixed coarse conservation/macroscopic transport from microscopic spatial correlations. This is conventional harmonic physics, no notification. Next distinct manager investigation: whether a freely evolving, independently calibrated microscopic geometry can erase arrangement dependence through actual mixing, with a physically measurable higher spectral moment and same-Hamiltonian preparations; avoid further static spring permutation sweeps and generic harmonic models. Prior work and protected state unchanged.
