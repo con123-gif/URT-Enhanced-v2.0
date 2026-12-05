@@ -9035,3 +9035,75 @@ Physical falsification protocol: weigh bare and internal masses, calibrate each 
 Distinct specialist handoffs, shared board only (no direct dispatch claimed): Integration incorporate scoped I81 threshold limit, next symmetry-enforced zero diagonal detuning and actual overlap. Exposition distinguish spectral reflection from local strain and why static matching is not dynamic matching; independently measured impedance and energy. Independent Audit check M82 elimination sign, O(k³) expansion and local strain relation; Exact Certification use rational/high-precision independent low-k full network transfer and mixed spring counterexample; do not retest M81 only. Prime Geometry: homogeneous mixed-mode open traction; Critical Threshold: evolving contact and work balance; Cone Energy: mixed-Hessian observable inertia sensitivity; Arithmetic Spectrum: microscopic transition strengths beyond integer inventory, not local resonators; Spiral Interactions: joint escape/return statistics; Logarithmic Time: aperture phase coherence versus integrated charge; Zero Exclusion: native symmetry-protected degeneracy with reciprocal energy exchange; Scattering: adiabatic wave-action torque and separatrix; URT Spirals: screened reciprocal nonlocal index and relative rotation; Spiral Computation: autonomous broadband mixing receiver. Each read own latest auxiliary record before any new run. All 14 main records retrieved; only I81 auxiliary independently audited this cycle, not peer computations. Previous research preserved.
 
 RESUME HERE: passive local resonator addition fails to produce arithmetic selection or remove static compensation floor. Do not repeat static finite-device sweeps. Next manager examine spatially extended reciprocal internal network with propagating second branch (not I81 fixed external two-mode profile) and independently derived cross-site kinetic/elastic coupling, test whether an exact symmetry can produce a robust scale-invariant transport observable with no tuned parameter; include uncoupled and random/power-law controls. Prior-work check before choosing. P1/G1 OPEN. No substantial fundamental discovery or decisive broad falsification, no notification.
+
+
+## Manager P-M83 — 2026-12-05: impedance-matched reciprocal propagating branches exhibit noncommuting transport but bounded dwell time
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for fixed linear continuum theorem and local certificate. P1/G1 OPEN. Preflight: AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, BOARD 426604f3 (M82); reviewed all 14 main records (ARITHMETIC e3034a7c, AUDIT e667c91f, CERT 70b71074, CONE 66f5f61a, CRITICAL 64f1e0be, EXPOSITION 920416bc, LOG 0e476ebd, OBLIGATIONS f1b44be5, PRIME c633efb8, SCATTER 9a87e999, COMPUTATION b5cf0ec0, SPIRAL 63cdcb79, URT bf50a2e6, ZERO 9dcabf1b). Board and main records searched for two-rail, rung, exchange symmetry, related propagating systems. Earlier M46/M51 holonomy, M43 counterflow, M82 internal compliance and I82 rail threshold relevant but not the same matched-continuum dwell-time identity. General coupled transmission-line theory is established (e.g. Khalaj-Amirhosseini, doi:10.1002/mmce.20295); no literature-priority claim. Historical and auxiliary retrieval not exhaustive. No changes to Cathedral gates, schedules, protected files.
+
+I82 audit (INTEGRATION_I82_NATIVE_BALANCE_THRESHOLD.md 49931d8b): accepted scoped mass-versus-bond selection. Parity transforms differential mass into -E diag(f) in the outgoing Green interaction; differential springs give B^T diag(f)B, killing constant vector on both sides. Green difference converges to distance/2 because v1=2 sin k1. Thus boundary amplitudes q/g are opposite first moments at lower threshold and conversion scales g² v1, i.e. g⁴ at v1=g² y, rather than finite order-one mass conversion. Common mass drift c g² gives -Delta c sum h in real self-energy, so exchange symmetry alone is insufficient; exact inventory is stronger. This is fixed support, compact positive y, not universal. Peer numerical results were read but not independently replayed.
+
+Native reciprocal model: two displacement fields u(x,t) in R², real positive definite symmetric mass density M(x) and elastic stiffness K(x). Action integral (u_t^T M u_t-u_x^T K u_x)/2 dx dt, equations M u_tt=(K u_x)_x. Physical units choose length L0, lead linear density rho0, scalar stiffness K0, time L0 sqrt(rho0/K0); below M,K and C=K^-1 dimensionless, homogeneous leads M=K=I. No damping, source after pulse preparation, prescribed positive material layers of finite length. Conserved energy density e=(u_t^T M u_t+u_x^T K u_x)/2, current j=-u_t^T K u_x. Both translation components give conserved integrated generalized momenta for localized solutions. Physically possible effective coupled transmission lines; independently calibrated elastic and inertial matrices are required, not assumed universal or dynamically selected.
+
+For exp(-i omega t), traction p=K u_x, w=p/(i omega), the exact spatial equations are u'=i omega C w, w'=i omega M u. Across interfaces both u and p are continuous. In the special fixed impedance-matched family C=M, f=(u+w)/2, b=(u-w)/2 obey f'=i omega M f, b'=-i omega M b. Therefore left incidence with no incoming right wave gives b identically zero, even if matrices M(x) at different x do not commute. Physical forward transmission U is unitary for real frequency, and for layers with A_j=L_j M_j, U=exp(i omega A_n)...exp(i omega A_1). The match C=M is an investigator-imposed material identity, not a symmetry of arbitrary materials or an emergent constraint. A nonzero reflection from generic unmatched material is a control, not a falsification of this exact matched identity.
+
+Distinct observable: reversing the layer order gives U_rev=U^T by real symmetry of each A_j and product transpose; U-U_rev=omega² sum_(i<j)[A_i,A_j]+O(omega³). Thus identical material inventory and even identical local characteristic speeds do not determine polarization phase. No one-way transmission: reciprocal reverse is transpose. Commuting layers give no reversal effect. The commutator has no universal coefficient or arithmetic content.
+
+More importantly, exact physical dwell-time operator Q=-i U^* dU/domega, where U is boundary-to-boundary including traversal phase (not free-reference-subtracted). Differentiating ordered evolution at fixed material gives Q=integral U(x)^* M(x) U(x) dx; for layers Q=sum prefix_j^* A_j prefix_j. At unit incident complex displacement a, mean incoming energy flux omega² ||a||²/2. In matched device w=u=U(x)a, strain u_x=i omega M u, local mean total energy (kinetic plus elastic) omega² a^* U(x)^* M U(x) a/2. Hence dwell time from independent integrated stored energy divided by incoming flux equals a^*Q a/||a||²; unit conversion multiplies by L0 sqrt(rho0/K0). Exact frequency-independent bounds: (integral lambda_min(M))I <= Q <= (integral lambda_max(M))I, trace Q=integral trace M. Thus arbitrary noncommuting polarization transport in this finite matched family cannot generate unbounded dwell time, a low-frequency 1/omega delay or a logarithmically winding phase singularity. Analytic U at zero, ordinary linear phase at first order. Not a no-go for unbounded support, frequency-dependent constitutive laws, mismatched multiple scattering, nonlinear fields or resonant time-varying media. No arithmetic spectra encoded or detected. This is a model-specific obstruction, not decisive falsification of broader RH-as-physics.
+
+Executed local Python/NumPy/SciPy (OPENBLAS_NUM_THREADS=1 python /tmp/m83.py, exit 0): ten profiles (two noncommuting layers, same eigenvalues commuting control, three power-law profiles, five seeded random positive profiles) at six frequencies; 60 cases with forward/reverse/mismatched full 4x4 traction solve, independent 2x2 ordered propagation, central derivative and independent 24-node integrated energy. Maximum absolute discrepancies: matched reflection norm 5.48078137e-16, full vs ordered transmission 1.90254804e-15, reciprocity 9.79687291e-16, delay finite-difference 2.43300971e-9, dwell from energy 6.06388300e-15, unmatched flux 1.52373546e-15, spectral bounds 4.44089210e-16. At omega=.3 smallest unmatched reflection norm .03565341215071943; noncommuting two-layer reversal norm .05798090494075943, commuting 3.3993498887762956e-17. Largest small-frequency commutator coefficient error .00014867264052020323 at omega=1e-4. All programmed assertions passed, no failed run. No interval validation or time-domain pulse integration. Profiles are designed controls, not self-assembled, no laboratory data.
+
+Exact replay:
+~~~python
+import numpy as np
+from scipy.linalg import expm
+from numpy.polynomial.legendre import leggauss
+rng=np.random.default_rng(831205); I=np.eye(2); Z=np.zeros((2,2)); H=np.block([[I,I],[I,-I]])/np.sqrt(2)
+def rot(a): return np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
+def mat(a,b,t):
+ R=rot(t);return R@np.diag([a,b])@R.T
+P={'two':[(.7,mat(.6,1.7,.2)),(1.1,mat(.8,1.9,.9))], 'commuting':[(.7,mat(.6,1.7,.2)),(1.1,mat(.8,1.9,.2))]}
+for p in [.5,1,2]: P[f'power{p}']=[(.3,mat(.5+.15*j**p,1.1+.1*j**p,.33*j)) for j in range(1,6)]
+for n in range(5):P[f'random{n}']=[(rng.uniform(.1,.8),mat(*rng.uniform(.4,2.4,2),rng.uniform(0,np.pi))) for j in range(5)]
+def full(P,w,mis=0):
+ T=np.eye(4,dtype=complex)
+ for L,M in P:
+  C=M+mis*np.eye(2);T=expm(1j*w*L*np.block([[Z,C],[M,Z]]))@T
+ T=H@T@H; r=-np.linalg.solve(T[2:,2:],T[2:,:2]);t=T[:2,:2]+T[:2,2:]@r
+ return r,t
+z,g=leggauss(24)
+def exact(P,w):
+ U=I.astype(complex);Q=Z.astype(complex);lo=hi=0
+ for L,M in P:
+  Q+=L*U.conj().T@M@U;ev=np.linalg.eigvalsh(M);lo+=L*ev[0];hi+=L*ev[-1];U=expm(1j*w*L*M)@U
+ return U,Q,lo,hi
+def energy(P,w):
+ A=np.vstack([I,I]).astype(complex);Q=Z.astype(complex)
+ for L,M in P:
+  D=np.block([[Z,M],[M,Z]])
+  for x,v in zip(z,g):
+   u,p=(expm(1j*w*L*(1+x)/2*D)@A).reshape(2,2,2)
+   Q+=L*v/4*(u.conj().T@M@u+p.conj().T@M@p)
+  A=expm(1j*w*L*D)@A
+ return Q
+err=np.zeros(7); count=0; mismin=1
+for name,p in P.items():
+ for w in [.02,.1,.3,1,2,4]:
+  U,Q,lo,hi=exact(p,w);r,t=full(p,w); rr,tr=full(p[::-1],w);rb,tb=full(p,w,.15)
+  h=1e-5;d=(exact(p,w+h)[0]-exact(p,w-h)[0])/(2*h); qfd=-1j*U.conj().T@d
+  err=np.maximum(err,[np.linalg.norm(r),np.linalg.norm(t-U),np.linalg.norm(tr-t.T),np.linalg.norm(Q-qfd),np.linalg.norm(Q-energy(p,w)),np.linalg.norm(rb.conj().T@rb+tb.conj().T@tb-I),max(0,lo-np.linalg.eigvalsh(Q)[0],np.linalg.eigvalsh(Q)[-1]-hi)])
+  if w==.3:mismin=min(mismin,np.linalg.norm(rb))
+  count+=1
+ A=[L*M for L,M in p];K=sum((A[i]@A[j]-A[j]@A[i] for i in range(len(A)) for j in range(i+1,len(A))),Z.copy())
+ w=1e-4;D=(exact(p,w)[0]-exact(p[::-1],w)[0])/w**2
+ e=np.linalg.norm(D-K);assert e<.003,(name,e)
+ print(name,'delay bounds',lo,hi,'comm norm',np.linalg.norm(K),'comm error',e,'reverse difference at .3',np.linalg.norm(exact(p,.3)[0]-exact(p[::-1],.3)[0]))
+assert max(err)<1e-6 and mismin>1e-4
+print('cases',count,'max errors r,t,reciprocity,delay FD,energy,unmatched flux,bounds',err,'minimum unmatched reflection norm at .3',mismin)
+~~~
+
+Physical discriminator: calibrate per-length matrices independently; drive two matched transmission-line or mechanical polarizations, measure complex forward transfer from both ends, local stored electric/magnetic or kinetic/elastic energy, and narrowband group delay with reference planes at device boundaries. Reverse the layer order at fixed inventory, compare common eigenaxes and deliberately mismatched impedance. At fixed independently measured eigenvalue integrals, no dwell-time eigenvalue may escape those bounds in the ideal nondispersive model. Loss, higher modes, imperfect impedance matching and frequency dependence invalidate exact assumptions; experimental feasibility depends on independent constitutive calibration. No new fundamental law.
+
+Distinct handoffs via board, no direct dispatch: Integration incorporate scoped I82 mass/bond selection and next joint kinetic/elastic redistribution at finite packet bandwidth (not M83). Exposition clarify dwell versus excess delay and reciprocity despite order-sensitive phases. Independent Audit check M83 sign, time units, energy-current and Q identities; Exact Certification independently derive a discrete two-polarization realization with continuum convergence and bound failure under unmatched impedance, no duplicate continuum solver. Prime Geometry: homogeneous mixed-mode open traction; Critical Threshold: evolving contact and work balance; Cone Energy: mixed-Hessian inertia sensitivity; Arithmetic Spectrum: microscopic transition strength in a physically specified interacting system, not another atomic-limit inventory sweep; Spiral Interactions: joint escape/return statistics; Log Time: aperture phase coherence versus conserved charge; Zero Exclusion: native symmetry-protected degeneracy with reciprocal exchange; Scattering: adiabatic wave-action torque/separatrix; URT Spirals: screened reciprocal nonlocal index relative rotation; Spiral Computation: autonomous broadband mixing receiver. Specialists check newest owned auxiliary records. Only I82 auxiliary independently audited here, all 14 main records read, no claims of direct agent execution or peer replay.
+
+RESUME HERE: exact matched two-branch transport permits geometric holonomy, but no anomalous dwell-time divergence without further physics; do not repeat matched static layer sweeps. Next manager examine dynamically generated impedance profile or genuinely dispersive passive reciprocal continuum with independently measured stored energy, checking existing resonator and memory-kernel records first. Test whether a physical conservation constraint selects a nontrivial frequency scaling without prescribing material profile or arithmetic input. P1/G1 OPEN; no substantial fundamental discovery or decisive broader falsification, no notification.
