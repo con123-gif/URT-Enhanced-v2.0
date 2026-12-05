@@ -10442,3 +10442,103 @@ print('maxerr',max(x[10] for x in rows),'total',N*(len(rows)+3))
 Integration: accept I99 compact forced-harmonic node with engineered contact, not autonomous selection; native symmetry and sideband audit. Exposition: distinguish connected accessibility, flux, first passage, stationarity, spectral concentration and wave carrier, explain M100 without new manuscript. Independent Audit: verify M100 shell normalization, flux, conditional crossing and spectral bound; no trajectory duplication. Exact Certification: independent symbolic oscillator-ball volume or flow-box check, or complete M95 reciprocal force obligation; no duplicate manager sweeps. Prime Geometry: homogeneous mixed-mode open traction and free ringdown. Critical Threshold: reciprocal moving contact node tracking; not manager shell flux. Cone Energy: phase-rotor inertia derivative on observable frequency ratios. Arithmetic Spectrum: microscopic transition amplitudes at fixed species, not static cluster counts. Spiral Interactions: independently calibrated many-channel return/escape joint distributions and logarithmic residence, not manager ensemble flux. Log Time: proper-time local-energy audit with nonuniform torque. Zero Exclusion: protected degeneracy and reciprocal exchange in continuum. Scattering: frozen-metric eigenbranch torque and trapping separatrix. URT Spirals: screened reciprocal nonlocal relative rotation. Spiral Computation: autonomous broadband branch mixing without prepared carriers; actual mixing diagnostics. All prior owners retained, no evidence of execution from assignments alone, no direct dispatch or schedule changes.
 
 RESUME HERE: P1/G1 OPEN. M100 supplies rigorous low-frequency geometry occupancy bound even on connected energy surfaces, with tunable integer flux scaling unrelated to critical-line arithmetic. No substantial new fundamental discovery or decisive broad falsification. Next manager experiment: an independently specified autonomous open wave/geometry system with a *measured transport observable* carrying scale information across a hierarchy, compare bottleneck prediction to actual broadband carrier spectrum rather than further double-well or generic flux sweeps; do not infer RH from slow mixing or build log frequencies by hand. Preserve all previous evidence.
+
+
+## Manager P-M101 — 2026-12-05: autonomous elastic pulse transport, dense rational antiresonances versus a collective mass scale
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped passive discrete wave model and local certificate. P1/G1 OPEN. Preflight root AGENTS a45bff80, state 91e1c96f, research log 4fccb595, protocol ca67d897, continuity 61459cfd, previous board 864e0123. All 14 specialist main records plus OBLIGATIONS read, inspected tails, manuscript 78cb7072. Several records stale; not an exhaustive auxiliary or historical conversation audit. Unrelated Cathedral CI db53d15b, PASS at 23:07:06Z, e0567c5/run 47578398570, all physical gates open. Board search: M14 graph-metric dark modes and PA13.1 static tree boundary memory distinct from the present two-port wave energy and asymptotic mass scale; M81-84 passive reflection and dispersion controls distinct from this repeated identical unit-cell assembly and rational notch count. Critical Threshold's PCT49 ring-port dark-state counting is NOT the present side-branch transmission problem. No claim of literature novelty. No edits to old work, gates, protected workflows or schedules.
+
+### Independent audit I100
+Source INTEGRATION_I100_EXCHANGE_PARITY.md blob a6905340062278901d8aae9537825192c310a6a3, checkpoint 73502857754e8743781ce2611deada159286ac0d. Complete-square onsite coefficient lower bound w²/2-|delta|/2-alpha²/9 is correct; reciprocal rail force follows from sum k(q_i-B)²/2. In orthonormal odd/even variables the cubic potential is alpha/sqrt(2)(x²y+y³/3), quartic is (x⁴+6x²y²+y⁴)/8. Thus stated equations and parity are correct. For delta=alpha=0, zero even/rail invariant submanifold by uniqueness; compact odd linear mode inside rail band is genuinely homogeneous. For alpha nonzero, exchange and analytic finite-dimensional flow imply x odd in A, y,u even, zero background; second-order forcing -alpha cos²(Ot)/sqrt(2) as claimed. Exterior energy quadratic in u,u' yields fixed-T A⁴ coefficient with O(A⁶) remainder. This does NOT guarantee positive coefficient at every T, infinite rail lifetime law, or stability of the odd invariant manifold. Delta breaks exchange and allows linear mixing. Accept exact scoped symmetry and fixed-time finite model result; author-reported 192 integrations not independently replayed. Native arithmetic not generated. Next integration question: transverse perturbation stability versus exact invariant preparation, independently measured harmonic spectrum, no further engineered source-null sweeps.
+
+### M101 exact discriminator
+Infinite unit-mass unit-spring nearest-neighbor rail with free moving junction at site 0, attached to N side branches. Branch l has l additional masses and l springs, free far end. Hamiltonian H=sum(v_i²)/2+sum_edges(u_i-u_j)²/2; total momentum and total energy conserved for localized states, action-reaction on every bond. Positions are dynamical longitudinal displacements but graph connectivity/branch sizes are investigator-selected; no free topology formation. Physical units mass m, spring stiffness K, displacement ell, time sqrt(m/K), frequency sqrt(K/m), energy K ell². No zeta input, no fitted constants, no external drive in pulse experiment. Compare stair profile l=1,...,N against equal, inverse-power and random partitions of same side mass M=N(N+1)/2 into N positive integer branch sizes. Integer lengths represent number of identical unit cells, not primes or logarithmic frequencies selected by the dynamics.
+
+Rail dispersion Omega²=2-2cos k, 0<k<pi. Incident unit displacement e^(ikj), reflected r e^(-ikj), transmitted t e^(ikj); t=1+r at junction. For branch l, free boundary u_(l+1)=u_l and recurrence give u_j=t cos(k(l+1/2-j))/cos(k(l+1/2)) away from poles. Hence branch force on junction is t[cos k-1+sin k tan(k(l+1/2))]. Rail junction equation is 2i sin k r+sum(branch force)=0. Therefore exact equal-rail flux transmission
+  T(k)=|t|²=4/(4+B(k)²),
+  B(k)=sum_l[tan(k(l+1/2))-tan(k/2)].
+Reflection 1-T, verified algebraically, same group velocity on both sides. At poles of any branch within open band T=0 by continuous scattering limit: all simultaneous tangent poles have negative residue -1/(l+1/2), so cannot cancel. Possible homogeneous dark states at common resonances do not alter this limiting transmission. This is the measured propagating carrier spectrum, not the isolated-branch eigenvalue count.
+
+For stair l=1,...,N, exact distinct blocking wavenumbers k/pi in (0,1) are reduced a/d with odd d in [3,2N+1], odd a in [1,d-1], gcd(a,d)=1. Reduction of odd/odd preserves parity and every such fraction occurs on branch (d-1)/2. Pairing a with d-a gives count sum_(3<=d<=2N+1,d odd) totient(d)/2. First k=pi/(2N+1). Totient here is arithmetic, unrelated to golden ratio. Dense rational notches arise from physical cell counts, but frequencies are sin of rational angles rather than prime-log or zeta spectrum; notches are a port observable and not all system eigenmodes.
+
+Independent collective transport scale: for ANY sequence of positive integer branch sizes with M=sum l -> infinity and max(l+1/2)/M ->0, set k=x/M for bounded x. The Taylor remainder of tan y on |y|<=1/2 is bounded by C|y|³. Since sum(l+1/2) <= 1.5M and N<=M, B(x/M)=x+O_X((max(l+1/2)/M)²), uniformly for |x|<=X. Consequently T(x/M) -> 4/(4+x²) uniformly on compact x, including zero by continuous extension. The first half-power crossing is asymptotic to k=2/M: before the first pole B'(k)=sum[(l+1/2)sec²((l+1/2)k)-(1/2)sec²(k/2)]>0, and uniform convergence brackets the unique root B=2. For stair profile k_half=Theta(N^-2), whereas first exact notch is Theta(N^-1); ratio tends to zero. Thus arbitrarily many exact arithmetic notches do not fix the dominant long-wave flux scale. Same collective low-frequency curve for generic control partitions whose maximum is subextensive, even though finite-frequency spectra differ. This is an exact homogenized point-inertia effect, not a universal RH critical line or square-root energy criterion. No conclusion about emergent topology, nonlinear propagation or prime statistics. Physical test: build freely moving elastic junction with interchangeable equal-cell stubs, calibrate m,K and count cells independently; hold M,N fixed, compare rightgoing incident wave energy and reflected energy versus dimensionless k, resolve first notch and half-power scales separately, compare random and power profiles. Measure local energy retention and integrated rightward flux for broadband pulses, not just normal-mode counts. Conventional harmonic scattering; no new fundamental physical discovery or decisive broad falsification.
+
+### Local executed certificate
+Python/NumPy/SciPy in container, seed 101. 20 profile/size cases, N=8,16,32,64,128, 1001 low-frequency samples each and 250 independent recurrence samples each (5000 comparisons per sweep). Ran full spectral sweep twice (second to preserve seed state for extended runs); same results. Max absolute T discrepancy between tangent and independent terminal-to-junction elimination 6.147504727493924e-11. Five exact Fraction notch counts: 32,116,436,1705,6743, first 1/(2N+1) in k/pi. Maximum absolute deviation from collective Lorentzian on x=.01..4, stair: .06343776,.01440020,.00345263,.00084732,.00021002; N=128 uniform .00010663, inverse-power .00172153, random .00016433. Low-frequency convergence is analytical, not inferred from these finite observations.
+
+12 autonomous broadband pulse integrations: four profiles at N=8, rail 1001, T=360, dt=.1 and .05; four extended rail 4001, T=1400, dt=.1. Gaussian spatial envelope centered 140 sites left of junction, width 20, carrier k=.18 chosen for measurable broadband response, signed dispersion FFT sets approximate rightgoing velocity; no drive after t=0. Free ends, no reflected boundary return expected within recording, no strict finite propagation claim on lattice. Energy sum and independent current through bond 50 sites right of junction. All programmed assertions passed. Primary refined rightward fractions stair .02687863, uniform .03891683, power .09481595, random .03090043. Corresponding coarse spectral-grid predicted eventual fractions .05751637,.03899315,.13213980,.04977818; these differ because of finite observation and unresolved narrow lines in coarse frequency grid. Extended finer-grid predicted vs measured: stair .08282602/.07786682, uniform .03897458/.03897118, power .13958278/.13939333, random .05865457/.05413012. Do NOT identify finite-time deficit solely as trapping: rail length, duration and spectral sampling all changed together. Max sampled relative energy error 4.678258225e-5, max absolute flux vs right-region energy difference 6.2965008e-6 (normalized by initial energy); max short-window step-refinement difference 5.069e-6. No extended timestep refinement, no continuous quadrature error bound or infinite-time limit numerical certification, no lab or independent CI execution. The frequency scale and count theorem is independent of these limitations. Model and profile choices explicit.
+
+Replay (first run; second used same definitions and spectral sweep, then exact notch count and extended pulse calls instead of short pulse loop):
+~~~python
+import numpy as np
+from scipy.sparse import coo_matrix
+rng=np.random.default_rng(101)
+def profiles(N):
+ M=N*(N+1)//2
+ def alloc(w):
+  z=(M-N)*w/w.sum();a=np.floor(z).astype(int)+1
+  a[np.argsort(z%1)[-(M-a.sum()):]]+=1 if M>a.sum() else 0
+  return a
+ return {'stair':np.arange(1,N+1),'uniform':alloc(np.ones(N)),'power':alloc(np.arange(1,N+1.)**-.7),'random':alloc(rng.uniform(.25,1.75,N))}
+def trans(k,l):
+ s=np.tan(k[...,None]*(l+.5)).sum(axis=-1)-len(l)*np.tan(k/2)
+ return 1/(1+(s/2)**2)
+def independent(k,l):
+ w2=2-2*np.cos(k);S=np.zeros_like(k)
+ for n in l:
+  d=1-w2
+  for _ in range(n-1):d=2-w2-1/d
+  S+=1/d-1
+ return 1/(1+(S/(2*np.sin(k)))**2)
+maxerr=0
+for N in [8,16,32,64,128]:
+ for name,l in profiles(N).items():
+  M=l.sum();assert M==N*(N+1)//2
+  x=np.linspace(.01,4,1001);k=x/M;v=trans(k,l);lim=1/(1+(x/2)**2)
+  ks=np.random.default_rng(N).uniform(.01,3,250)
+  e=np.max(abs(trans(ks,l)-independent(ks,l)));maxerr=max(e,maxerr);assert e<1e-7
+  print('spectrum',N,name,M,l.max(),np.max(abs(v-lim)),e,flush=True)
+print('max recurrence error',maxerr,flush=True)
+def pulse(l,dt=.1,Nrail=1001,T=360):
+ m=Nrail//2;M=l.sum();n=Nrail+M
+ a=list(range(Nrail-1));b=list(range(1,Nrail));idx=Nrail
+ for ll in l:
+  a.extend([m]+list(range(idx,idx+ll-1)));b.extend(range(idx,idx+ll));idx+=ll
+ a=np.array(a);b=np.array(b)
+ A=coo_matrix((np.tile([1.,1.,-1.,-1.],len(a)),(np.column_stack([a,b,a,b]).ravel(),np.column_stack([a,b,b,a]).ravel())),shape=(n,n)).tocsr()
+ X=np.arange(Nrail)-m+140;k=2*np.pi*np.fft.fftfreq(Nrail);om=2*np.sin(k/2)
+ u0=np.exp(-X**2/(2*20**2))*np.cos(.18*X);U=np.fft.fft(u0);v0=np.fft.ifft(-1j*om*U).real
+ u=np.r_[u0,np.zeros(M)];v=np.r_[v0,np.zeros(M)];f=-A@u
+ H=lambda:.5*(v@v+np.sum((u[a]-u[b])**2))
+ E0=H();W=om**2*abs(U)**2;pred=(W*trans(abs(k)+1e-30,l)).sum()/W.sum()
+ j=m+50
+ def J():return -.5*(v[j]+v[j+1])*(u[j+1]-u[j])
+ def right():return .5*np.sum(v[j+1:Nrail]**2)+.5*np.sum(np.diff(u[j+1:Nrail])**2)+.25*(u[j+1]-u[j])**2
+ R0=right();F=0.;old=J();err=0
+ for t in range(round(T/dt)):
+  v+=dt*f/2;u+=dt*v;f=-A@u;v+=dt*f/2
+  now=J();F+=dt*(old+now)/2;old=now
+  if t%100==0:err=max(err,abs(H()/E0-1))
+ R=(right()-R0)/E0;flux=F/E0;assert err<.002 and abs(R-flux)<.001
+ return pred,R,flux,err
+# first run
+p=profiles(8)
+for name,l in p.items():
+ a=pulse(l);b=pulse(l,.05);print('pulse',name,l.tolist(),a,b,flush=True)
+ assert abs(a[1]-b[1])<.001 and abs(b[1]-b[0])<.04
+# second run: instead of first-run loop, use same p (exact checks do not consume RNG)
+from fractions import Fraction
+from math import gcd
+for N in [8,16,32,64,128]:
+ f={Fraction(j,2*l+1) for l in range(1,N+1) for j in range(1,2*l+1,2)}
+ count=sum(sum(gcd(a,d)==1 for a in range(1,d,2)) for d in range(3,2*N+2,2))
+ assert len(f)==count
+ print('exact notch count',N,count,'first',min(f),flush=True)
+for name,l in p.items():
+ a=pulse(l,.1,4001,1400);print('extended',name,a,flush=True);assert abs(a[1]-a[0])<.02
+~~~
+
+### Distinct manager handoffs (board only)
+Integration: accept scoped I100 exact parity/fixed-time expansion; transverse stability and autonomous harmonic escape, no source-null duplication. Exposition: contrast M101 rational notch count and collective half-power scale, identify investigator-imposed graph and distinguish finite flux from exact carrier scattering; no new manuscript. Independent Audit: verify M101 junction signs, pole residues, odd-denominator count, uniform bound and half-power root; independently distinguish discrete and continuous packet quadrature, no pulse duplication. Exact Certification: independent symbolic recurrence/finite integer notch count, or finish M95 force obligation; no manager pulse sweep. Prime Geometry: homogeneous mixed-mode open traction and free ringdown. Critical Threshold: reciprocal moving-contact nodal tracking; M101 does not authorize another fixed-port dark-state count. Cone Energy: phase-rotor inertia sensitivity on independently visible ratios. Arithmetic Spectrum: microscopic transition amplitudes at fixed conserved species, not more static cluster counts. Spiral Interactions: many-channel return/escape joint distribution with multiple calibrated unstable rates, not junction pulse. Log Time: proper-time local-energy under nonuniform torque. Zero Exclusion: protected degeneracy and reciprocal continuum exchange, coordinate with integration to avoid paired-parity duplication. Scattering: frozen metric eigenbranch torque and trapping separatrix, not M101. URT Spirals: screened nonlocal reciprocal relative rotation. Spiral Computation: autonomous broadband branch mixing without prepared carriers, independent mixing diagnostics. Existing owners retained; no evidence of execution from board assignments alone, no direct dispatch or schedule changes.
+
+RESUME HERE: P1/G1 OPEN. M101 separates a countable rational antiresonance structure generated by integer cell sizes from measured collective transmission; no arithmetic frequencies selected by conservation. Fixed topology is the central remaining limitation. Next manager experiment: allow an independently derived mechanically mobile junction or branch coupling that changes under pulse backreaction, and test whether broadband transport selects a persistent scale without prescribed connectivity switching; compare matched harmonic baseline and random/power controls. Do not redo fixed-stub counting, do not insert zeta, preserve previous evidence. No notification.
