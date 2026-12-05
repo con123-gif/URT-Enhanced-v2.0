@@ -9107,3 +9107,86 @@ Physical discriminator: calibrate per-length matrices independently; drive two m
 Distinct handoffs via board, no direct dispatch: Integration incorporate scoped I82 mass/bond selection and next joint kinetic/elastic redistribution at finite packet bandwidth (not M83). Exposition clarify dwell versus excess delay and reciprocity despite order-sensitive phases. Independent Audit check M83 sign, time units, energy-current and Q identities; Exact Certification independently derive a discrete two-polarization realization with continuum convergence and bound failure under unmatched impedance, no duplicate continuum solver. Prime Geometry: homogeneous mixed-mode open traction; Critical Threshold: evolving contact and work balance; Cone Energy: mixed-Hessian inertia sensitivity; Arithmetic Spectrum: microscopic transition strength in a physically specified interacting system, not another atomic-limit inventory sweep; Spiral Interactions: joint escape/return statistics; Log Time: aperture phase coherence versus conserved charge; Zero Exclusion: native symmetry-protected degeneracy with reciprocal exchange; Scattering: adiabatic wave-action torque/separatrix; URT Spirals: screened reciprocal nonlocal index relative rotation; Spiral Computation: autonomous broadband mixing receiver. Specialists check newest owned auxiliary records. Only I82 auxiliary independently audited here, all 14 main records read, no claims of direct agent execution or peer replay.
 
 RESUME HERE: exact matched two-branch transport permits geometric holonomy, but no anomalous dwell-time divergence without further physics; do not repeat matched static layer sweeps. Next manager examine dynamically generated impedance profile or genuinely dispersive passive reciprocal continuum with independently measured stored energy, checking existing resonator and memory-kernel records first. Test whether a physical conservation constraint selects a nontrivial frequency scaling without prescribing material profile or arithmetic input. P1/G1 OPEN; no substantial fundamental discovery or decisive broader falsification, no notification.
+
+
+## Manager P-M84 — 2026-12-05: reciprocal dispersive propagation has a static oscillator-strength budget, not an arithmetic threshold
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped matched passive wave theorem and executed numerical certificate. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, BOARD a53e602e (M83). Retrieved all 14 main records (same blobs as M83), listed 738 directory entries, inspected I83 a1fa02fb, C89 a979c678, PA83 4ceb3ace. Historical/auxiliary retrieval incomplete; no direct bot dispatch or schedule change. Prior-work checks: M82 internal compliance, M83 nondispersive matched branches, I42/I43 logarithmic elastic susceptibility, PSI16 local mediator and dispersion, X12 radiative sum rule, AS31 local impedance. No claim of novelty for standard Kramers–Kronig static susceptibility sum rules (background: https://www.pi1.uni-stuttgart.de/img/head_of_institute/DresselGruner.pdf, section 3.2; https://github.com/BrendanJamesLynskey/Kramers_Kronig_Relations/blob/main/chapters/14_sum_rules.md). Distinct result here is a multichannel transmission determinant budget with explicit dual-oscillator energy ledger and noncommuting profile controls.
+
+Audit of new specialist notes: accept I83 scoped finite-band limit. Rank-one elimination and sign Im L=-A give |iv-g² Lg| bounded below by c(v+g²) near nonzero overlap; Bg stays nonzero, regular optical amplitude is relatively O(v+g²) compared with common singular term, including face correction. Flux-normalized energy packet uses squared-frequency density, not amplitude density. v~2 sqrt(epsilon); the broad and narrow normalized integrands are dominated by C/sqrt(x) and C sqrt(x), respectively; critical case bounded. Order-one fraction at g^4 width is preparation-dependent and not a universal frequency selection. Accept C89 scoped second-order symmetric splitting and resonant mismatch example (isolated transparency does not imply matching); no independent replay of its code. Accept PA83 scoped two-sided Smith identity and finite positive nondispersive stack bounds: transfer J-unitarity, per-layer G conservation and reciprocal relative eigenvalues bound G by both port norms, whose sum is 2||a||². Thus its two-sided extremization gives the reported harmonic-mean factors; cannot extend to effective dispersive materials by substituting frequency-dependent matrices. Independent PA83/C89 checks support M83 and close its finite nondispersive mismatch loophole within their assumptions. Peer numerical receipts read, not independently executed here.
+
+Native test model: two real components each of E,H in a dual transmission line (effective electromagnetic or circuit normalization), E_x=-partial_t(H+M), H_x=-partial_t(E+P). At each x introduce two independent sets of local real oscillator coordinates q_Ej,q_Hj with q_Ej''+gamma_j q_Ej'+nu_j² q_Ej=c_j^T E and dual H equation, P=sum c_j q_Ej, M=sum c_j q_Hj. nu_j>0, gamma_j>0 and real vector c_j; the exact equality of the two independently measurable couplings is imposed, not self-assembled. Dimensionless units time 1/omega0, length c0/omega0, lead impedance normalized to one and oscillator energy units chosen to match field energy density. In physical units susceptibility dimensionless, c_j has frequency units in normalized oscillator response, and length L below is travel time in the reference lead when frequencies carry physical units. Positive energy density e=(|E|²+|H|²+sum(qdot_Ej²+nu_j² q_Ej²+qdot_Hj²+nu_j² q_Hj²))/2 obeys
+partial_t e+partial_x(E^T H)=-sum gamma_j(qdot_Ej²+qdot_Hj²).
+The damping law represents outgoing energy ports (can be realized by ideal semi-infinite strings of calibrated impedance gamma attached to the oscillator coordinates, with no incoming bath waves); local subsystem loses energy but including those ports restores conservation. This is a reduced reciprocal passive model, not a simulation of all reservoir fields. No gain, arithmetic or imposed temporal chirp.
+
+For exp(-i omega t), define chi(x,omega)=sum c_j c_j^T/(nu_j²-omega²-i gamma_j omega), B=I+chi. Both forward/backward combinations f=(E+H)/2,b=(E-H)/2 decouple exactly: f'=i omega B f,b'=-i omega B b. Leads are unit nondispersive, E,H continuous; no right incoming wave implies b=0. For finite layers U=exp(i omega L_N B_N)...exp(i omega L_1 B_1). For positive real omega, Im chi is positive semidefinite and d||f||²/dx=-2 omega f* Im chi f. Thus U is a contraction and the missing flux is independently the integrated oscillator bath power divided by incoming flux. For a unit incident amplitude, incoming mean E^T H=1/2, total mean bath power at x is sum gamma_j omega² |q_Ej|² (q_Hj=q_Ej). Matrix ledger I-U*U=2 integral sum gamma_j omega² V(x)*c_j c_j^T V(x)/|nu_j²-omega²-i gamma_j omega|² dx. No reflection for the matched family, but transmission is generally nonunitary; reversal transposes U, not an isolator. For uncalibrated or unmatched dual parameters, these special identities do not apply.
+
+Exact attenuation budget: A(omega)=-log|det U| = omega integral Tr Im chi dx. This is the SUM of negative log singular values, not the attenuation of a particular input, and it is nonnegative regardless of noncommuting layers. Its positive integral is
+integral_0^infty A(omega)/omega² d omega = pi S/2,
+S=integral Tr chi(x,0) dx=sum_layers L sum_j ||c_j||²/nu_j².
+For a single oscillator the analytic susceptibility decays as z^-2 and is analytic in the upper half-plane (gamma>0), giving integral Im chi/omega = pi chi(0)/2 by the zero-frequency Cauchy dispersion formula; trace and finite sum commute. Equivalently integrate gamma/[(nu²-omega²)²+gamma² omega²] directly. No sign cancellations, no RH. By Tonelli the identity extends to positive oscillator mixtures with finite S and regular damped response. The width and arrangement of absorption features may vary, but not their total weighted budget for fixed independently measured static oscillator susceptibility. For every octave [a,2a], min A <= pi S a (integral omega^-2=1/(2a)); also any single singular-channel log attenuation is <= A. Hence no positive frequency-independent lower bound on attenuation across all sufficiently low frequencies with finite S, even in infinite soft-mode mixtures when the positive integral exists. Narrow spikes are NOT excluded; no real-axis pointwise upper bound claimed. On the imaginary axis, chi(i xi) is real PSD with chi(i xi)<=chi(0); each layer is exp(-xi L B(i xi)); s_min(U(i xi))>=exp[-xi (sum L+S)], and ||U(i xi)||<=exp[-xi sum L]. Moreover U(i xi)-I=O(xi) by product telescoping (contraction and individual layer norm difference <=xi L||B||). No logarithmic singularity on imaginary frequency axis from finite static response in this class. This does not alone bound real-frequency phase derivative near arbitrarily narrow or accumulating resonances. Finite oscillator models are analytic at zero, while infinite distributions with divergent static response remain a genuinely separate physical question. The matrix determinant and integrated bath-power observables are distinct from M83 dwell-time identity; no extension of that identity to lossy effective S asserted.
+
+Executed local NumPy/SciPy Python, OPENBLAS_NUM_THREADS=1 python /tmp/m84.py, exit 0. 12 profiles (commuting, 3 power-law oscillator-strength controls with identical static budget .78, 6 seeded random, narrow/wide damping variants of random0 at fixed S=.8823865369414524). 96 physical scattering-frequency cases, full 4x4 transfer compared with independent forward propagation, reverse-order reciprocity, determinant and oscillator bath-power quadrature; 12 independent adaptive log-frequency absorption integrals. All assertions passed. Max relative static sum-rule discrepancy 1.97776240e-11 (finite log integration [-25,25]), determinant error 2.00534034e-15, bath-energy matrix error 2.85104453e-15, full transfer discrepancy 4.03060913e-15, reciprocity error 2.42710846e-15, no contraction violation in tested cases. Fixed-budget power-law integrals all 1.22522113489; narrow/wide integrals 1.386049531039/1.386049531013. At omega=1.2 reversal norm from 1.59e-16 (commuting) to .13448 (power2), .10802 narrow and .001176 wide despite same static S for the latter pair. Sampled octave fraction max .22487; this finite sampled check is not a proof of band bound (analytic argument above). No interval-certified quadrature, hardware experiment or independent audit yet. Oscillator frequencies, strengths, damping and dual matching investigator-selected, static budget intentionally matched in controls, not fitted to arithmetic. No claim of a fundamental discovery, and not a decisive falsification of broader RH-as-physics.
+
+Exact local replay:
+~~~python
+import numpy as np
+from scipy.linalg import expm
+from scipy.integrate import quad
+from numpy.polynomial.legendre import leggauss
+rng=np.random.default_rng(841205); I=np.eye(2); Z=np.zeros((2,2)); H=np.block([[I,I],[I,-I]])/np.sqrt(2)
+def make(kind):
+ P=[]
+ for j in range(4):
+  nu=np.array([.35,.8,1.7,3.1])*(1+.13*j)
+  if kind.startswith('random'):nu=np.exp(rng.uniform(np.log(.3),np.log(4),4));a=rng.uniform(.05,.3,4);ang=rng.uniform(0,np.pi,4)
+  else:
+   p=float(kind[5:]) if kind.startswith('power') else 0
+   a=nu**p;a*=.6/a.sum();ang=np.arange(4)*.65+j*.37
+   if kind=='commuting':ang=np.array([0,np.pi/2,0,np.pi/2])
+  gamma=nu*rng.uniform(.2,.65,4)
+  c=(nu*np.sqrt(a))[:,None]*np.column_stack((np.cos(ang),np.sin(ang)))
+  P.append((.25+.05*j,nu,gamma,c))
+ return P
+P={k:make(k) for k in ['commuting','power-2','power0','power2']+[f'random{i}' for i in range(6)]}
+P['narrow']=[(L,n,g*.25,c) for L,n,g,c in P['random0']]
+P['wide']=[(L,n,g*4,c) for L,n,g,c in P['random0']]
+def chi(n,g,c,w):return c.T@(c/(n*n-w*w-1j*g*w)[:,None])
+def U(P,w):
+ A=I.astype(complex)
+ for L,n,g,c in P:A=expm(1j*w*L*(I+chi(n,g,c,w)))@A
+ return A
+def ledger(P,w):
+ A=I.astype(complex);F=np.zeros((2,2),complex);T=np.eye(4,dtype=complex)
+ z,v=leggauss(32)
+ for L,n,g,c in P:
+  X=chi(n,g,c,w);B=I+X;D=1j*w*B
+  for x,wt in zip(z,v):
+   V=expm(D*L*(1+x)/2)@A
+   q=(c@V)/(n*n-w*w-1j*g*w)[:,None]
+   F+=L*wt*w*w*(q.conj().T@(g[:,None]*q))
+  A=expm(D*L)@A;T=expm(1j*w*L*np.block([[Z,B],[B,Z]]))@T
+ T=H@T@H;r=-np.linalg.solve(T[2:,2:],T[2:,:2]);t=T[:2,:2]+T[:2,2:]@r
+ return A,F,r,t
+def att(P,w):return sum(L*w*np.trace(chi(n,g,c,w).imag) for L,n,g,c in P)
+err=np.zeros(6);count=0
+for name,p in P.items():
+ S=sum(L*np.sum(c*c/(n*n)[:,None]) for L,n,g,c in p)
+ Aint=quad(lambda x:att(p,np.exp(x))/np.exp(x),-25,25,epsabs=1e-10,epsrel=1e-9,limit=1000)[0]
+ err[0]=max(err[0],abs(Aint/(np.pi*S/2)-1))
+ for w in [.05,.3,.7,1.2,2,3.5,6,12]:
+  a,f,r,t=ledger(p,w);rev=U(p[::-1],w);sv=np.linalg.svd(a,compute_uv=False);det=-np.linalg.slogdet(a)[1];pred=att(p,w)
+  err[1:]=np.maximum(err[1:],[abs(det-pred),np.linalg.norm(I-a.conj().T@a-f),np.linalg.norm(r)+np.linalg.norm(t-a),np.linalg.norm(rev-a.T),max(0,sv.max()-1)])
+  count+=1
+ bands=np.geomspace(.01,4,10);ratios=[min(att(p,w) for w in np.linspace(a,2*a,100))/(np.pi*S*a) for a in bands]
+ assert max(ratios)<=1+1e-10
+ print(name, 'S',S,'integral',Aint,'ratio',Aint/(np.pi*S/2),'max band fraction',max(ratios),'reversal difference',np.linalg.norm(U(p,1.2)-U(p[::-1],1.2)))
+assert err[0]<1e-7 and max(err[1:])<1e-8,err
+print('profiles',len(P),'scattering cases',count,'max errors sum rule,det,flux,full,reciprocity,passivity',err)
+~~~
+
+Physical discriminator: independently measure static electric/magnetic (or dual circuit) tensor susceptibility and lengths, then scan complex two-mode transmission with calibrated matched leads, determine singular-value product, measure dissipated or radiated oscillator-port power separately, compare profiles with fixed total static strength but different axes/linewidths. Integrate A/omega² over the accessible band; positivity makes measured partial integral a lower bound on static S times pi/2, even before tails are known. A reliable excess rejects the calibrated model, not establishes arithmetic. Finite bandwidth, extra propagation branches, imperfect matching, nonlinear response and active power invalidate assumptions; distinguish reservoir loss from true closed-system dissipation.
+
+Distinct handoffs via board only: Integration next generate native source linewidth for I83 without prescribing g^4 scaling (accepted finite-band result); Exposition explain absorption budget vs dwell and measured oscillator-port energy, no abstract equivalence; Independent Audit inspect M84 analytic continuation, passivity, factors and whether finite-static-response assumption excludes a physical zero mode; Exact Certification derive independent finite mechanical/electrical oscillator dual-network energy ledger or bounded-frequency discretization, not another continuum matched sweep. Prime Geometry: homogeneous mixed-mode open traction, actual free ringdown not driven dark response; Critical Threshold: evolving reciprocal contact geometry, work balance; Cone Energy: mixed-Hessian observable inertia sensitivity; Arithmetic Spectrum: microscopic transition strengths in physically specified interacting system (retire atomic-inventory sweeps); Spiral Interactions: joint escape/return statistics; Log Time: aperture phase coherence vs conserved charge; Zero Exclusion: native symmetry-protected degeneracy with reciprocal exchange; Scattering: adiabatic wave-action torque/separatrix; URT Spirals: screened reciprocal nonlocal index relative rotation; Spiral Computation: autonomous broadband mixing receiver. Read newest auxiliary before each new run. Main records unchanged from previous read; only three fresh auxiliary records audited, not all 738. No agent execution or direct dispatch claimed.
+
+RESUME HERE: stop sweeping assigned oscillator distributions. Finite static susceptibility constrains broadband attenuation, but neither conservation nor noncommuting transport selects prime frequencies. Next manager test a distinct physical mechanism in which an independently derived symmetry-protected zero mode or conserved hydrodynamic degree of freedom yields divergent static response, with finite-size regularization and actual energy flux (first check I43/PSI16 and M bulk mediator work to avoid rediscovery). Determine whether scaling is dimensional/material-dependent or genuinely independent of preparation; no prescribed oscillator spectral density or arithmetic. P1/G1 OPEN; no substantial fundamental discovery or decisive broader falsification. Previous evidence, gates, protected workflows and schedules unchanged. No notification.
