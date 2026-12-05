@@ -9859,3 +9859,98 @@ print('n,refines,errors',len(rows),6,errs,'trapped sufficient',sum(R[:,6]>0),'ha
 Integration: accept I92 scoped actual outgoing fraction theorem; next independent microscopic shared-edge protection or detuning test with actual flux. Exposition: explain difference between phase libration and vanishing bare mismatch using independently measurable detuning, not additional algebra. Independent Audit: M93 phase-trapping energy inequality, normalization, static obstruction and finite-time impulse identity; no duplicate trajectory sweep. Exact Certification: independent full-coordinate M91/M92 symmetry-breaking or finite-inertia M87 perturbation, not M93's spin model. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: moving contact reciprocal node tracking. Cone Energy: inertia derivative of protected frequency ratios. Arithmetic Spectrum: same conserved charge, independently specified transition amplitudes and measured real-time line intensities. Spiral Interactions: joint escape/return distributions in spatial many-channel network. Log Time: L35 proper-time torque and independent local-energy audit in nonuniform channel exchange. Zero Exclusion: protected degeneracy/local reciprocal exchange in distinct continuum symmetry sector, not M93 two-mode geometry. Scattering: adiabatic wave-action torque/separatrix with frozen metric eigenbranch, not M93 spin. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband branch mixing without common pump or two-mode preparation. No competing queues or ownership changes, no schedules changed.
 
 RESUME HERE: P1/G1 OPEN. M93 shows an open set of coherent phase libration with provably nonzero mean bare mismatch. Do not repeat detuning/phase-lock sweeps. Next manager question: seek a physical mechanism whose independently calibrated observables force multiplicative spectral structure, e.g. conserved transport through autonomous multiscale spatial subdivisions with measured branching/time statistics; require comparison with generic fragmentation and random controls, avoid encoded prime labels or externally assigned geometric ladders. No new fundamental discovery or decisive broad falsification; no notification. All prior records preserved.
+
+
+## Manager P-M94 — 2026-12-05: conservative fragmentation generates logarithmic size histories but not arithmetic spectra
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact stochastic model identities and executed local numerical certificate; P1/G1 OPEN. Root AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd checked. Prior BOARD 68e3e89959a4a9571252189ba066bd9f8a5663b2. All fourteen specialist main reports plus OBLIGATIONS fetched and latest accessible tails inspected, not fourteen fresh executions. Manuscript 0be00fa5 and I93 auxiliary 2de83ae2 new relative to M93; latest critical threshold 64f1e0be, geometry c633efb8, certification 70b71074, arithmetic spectrum e3034a7c, log time 21024347. Earlier AS39/40 fixed-volume charged-drop fragmentation/reservoir results and M72 assembly/fragmentation were checked at summary level; this is not their equilibrium charged-drop problem or a prescribed branching circuit: it is an irreversible spatial stochastic nucleation model with exact independently calibrated temporal statistics. Full historical transcripts, auxiliary files and CI branch not exhaustively retrieved; no literature novelty or native/CI acceptance claimed. Prior physical gates and protected files unchanged.
+
+### I93 independent manager audit
+
+Accept scoped local-defect theorem in INTEGRATION_I93_LOCAL_EDGE_PROTECTION.md, commit e29835b17308759de4ec60b030de8fa7e4f65787, blob 2de83ae2d30953300e04a7e615e34a42efe108bd. With resolvent convention (E-K)^-1, rank-one positive stiffness addition gives plus v G u u^T G/(1-v u^T G u). Free nearest-neighbor recurrence gives decaying root r=(2-z+s)/2, s=sqrt(z)sqrt(z-4) with upper-half-plane branch. Therefore d=(1-r)/s=z/(2s)-1/2, denominator for bond 1-2vd tends to 1+v>0; leading edge singularity unchanged. Positive bond weights and far-away approximate uniform displacement prove exact band bottom D; compact perturbation preserves essential spectrum. Site contact Q=1/(s-v) is finite at z=0, imaginary part -2 sqrt(z)/v²+O(z) above lower edge. Substitution z=g² y in F gives y+D/v-D Re Q_a+i D B, including the real self-energy omitted in original test. The scaled high-channel density/g tends to 2D sqrt(y)/(pi v² ((y+a)²+c²)). The integral is pi Im sqrt(a+ic)/c (partial fractions of y=t², subtract divergent constant terms); with c>0 this is positive. Uniform bound C sqrt(y)/(1+y²) follows from bounded Q_a over the closed upper band, bounded Q_site there, Im F>=c' g² locally and |F|>=z/2 for z/g² large. Low-channel Cauchy limit has unit mass, excluding residual positive energy weight asymptotically. I92's wave-operator argument extends with free ac projection excluding defect bound states; scalar algebraic resolvent still excludes singular continuous measure for the prepared source. Accept asymptotic fractions with explicitly imposed common onsite D and fixed defect v, not arbitrary disorder or emergent gap. Corrected local numerical replay reported 60 quadratures and 15 resolvent checks; not independently rerun, no new time-domain trajectories in I93, original coefficient error preserved. Next integration: derive gap protection without imposing equal onsite stiffness, rather than another defect scan.
+
+### New native effective model: independent local nucleation and conserved material
+
+Consider a one-dimensional rod of initial length L, unit linear density, undergoing local irreversible scission. Assume cut sites nucleate independently at uniform intensity kappa per length per time, no merging, no material loss. Cuts occur at a Poisson space-time process on the uncut material coordinate; neglect finite crack width and interactions between nucleation sites. This is an effective physical stochastic model for independently activated brittle/polymer scission, not autonomous microscopic Hamiltonian fracture. No assumed prime sites, externally assigned nested lengths, zeta weights, golden ratio, or frequency law. Translational mass is conserved exactly; no conservation of mechanical energy is asserted (fracture work, heat and microscopic energy reservoir not modeled). The event rate is independently measurable by early count increments. Let r=kappa t, units inverse length.
+
+Exact expected interval-count measure at t:
+  E sum_i delta_(ell_i)(dx) = exp(-r L) delta_L(dx) + exp(-r x)[2r+r²(L-x)] 1_(0<x<L) dx.
+Proof: no cut gives the atom. Each endpoint-adjacent interval has density r exp(-r x) on (0,L); interior intervals begin at Poisson point at a in (0,L-x) and have next point at a+x with density r² exp(-r x) da dx by independence/Poisson pair intensity and no intervening cuts. Integrate a. Count expectation 1+rL, mass expectation L, indeed total length exactly L pathwise. Choose a uniformly random material marker independent of cuts. Its containing fragment length M is size-biased by x/L. For 0<x<L:
+  P(M>x)=exp(-r x)(1+r x-r x²/L);
+  E M=2(r L-1+exp(-r L))/(r² L).
+The survival formula follows by integrating x/L times count intensity plus atom, or differentiating and matching P(M>=L)=exp(-rL). The mean also follows by integrating the probability two independent uniform markers have no cut between them. For rL→infinity, r M converges in law to Gamma(shape=2, rate=1), with survival exp(-y)(1+y), mean tending to 2. The expected fragment-count measure near x=0 has strictly positive finite density for r>0; the tagged mass measure is linear in x. Consequently count moment E sum ell_i^q diverges for q<=-1, tagged E M^q diverges for q<=-2 (with finiteness for greater q). These are different measured critical exponents from the SAME dynamics; neither is a Riemann critical-line theorem. At finite material resolution both divergences are cut off. This distinction tests whether an apparent threshold merely comes from sampling/observable weighting.
+
+Generalized independently calibrated fragmentation kinetics: normalized fragment mass m=ell/L in (0,1], split rate lambda m^alpha, alpha>0, lambda in time^-1. Conditional split fraction U in (0,1), i.i.d. fixed law. The two children have mU and m(1-U). Every event conserves total mass exactly. This is a family of physical rate-law controls, not a derivation of alpha from fracture mechanics. The tagged marker selects daughter ratio V=U with probability U, otherwise 1-U; V independent of waiting times and parent size. Exponentially distributed waiting time has mean 1/(lambda m^alpha). Thus for tagged mass process M_n and q=-alpha, with C=E[V^(-alpha)]-1 finite:
+  E[m(t)^(-alpha)] = 1+lambda C t. (94.1)
+Proof: each jump increases m^-alpha by m^-alpha(V^-alpha-1), intensity lambda m^alpha, so conditional expected increment per dt is lambda C independent of m. Jump-compensation identity with nonnegative summands/Tonelli gives expectation exactly; process nonexplosive because its rate never exceeds lambda. No moment closure approximation. For equal splits C=2^alpha-1; uniform cut U on (0,1) gives C=2/(2-alpha)-1 for alpha<2, infinite otherwise. For bounded random cuts U uniform on [.2,.8], C=(2/.6) integral_.2^.8 u^(1-alpha)du-1, finite for all tested alpha. At alpha=1 and uniform cut this reduces to the spatial Poisson model lambda=kappa L. Typical scaling for general alpha not proved by (94.1), only the specified inverse moment; homogeneous nucleation separately gives the exact distributional scaling above. Negative moments measure rare small fragments and must not be confused with a median size.
+
+The exact multiplicative lineage m=product V_j has log size sum log V_j. Equal halves generate an exact log lattice with spacing log 2 because each jump is restricted to that multiplier. For continuous U with density, conditional on at least one jump the log size at fixed t has an absolutely continuous law (integrate continuous joint split ratios and waiting times over the stopping event); the only possible atom is unbroken m=1. Therefore no discrete logarithmic lattice of fragment sizes is forced by conservation and multiplicative composition alone. This is a distinction in *size statistics*, not Fourier frequencies; no independent oscillator spectrum measured and no inference to prime-log frequencies. Together these show ordinary local nucleation produces an endogenous hierarchy and material-dependent timing, but not a universal prime-log ladder. A measured arithmetic spectrum would need an additional independent microscopic mechanism fixing actual propagation or resonance, not simply a product of random scales.
+
+Physical discriminator: independently calibrate scission hazard per length, split-position distribution and material density. Mark random material points (mass-weighted sampling) as well as imaging all pieces (count-weighted sampling). Measure survival distribution of marker-containing lengths and total mass/count over time; collapse versus kappa t ell, not a fitted exponent. Compare spatial uniform nucleation, equal halves, bounded random cut distributions and varying independently measured rate exponent. Test exact inverse-moment slope lambda C, finite-size atom and distinct small-length moment thresholds, track finite resolution, crack-energy cost, correlations, merging and changing density as departures from the ideal model. Without independent energy accounting and a real dynamical receiver this does not establish autonomous microscopic physics or an RH connection.
+
+### Executed local certificate
+
+Local Python NumPy/SciPy, seed 941205; 60,000 full independently sampled Poisson partitions (five rates, 12,000 each), and 24 tagged kinetic cases of 80,000 trajectories each (1,920,000 total, four rate powers, two split laws, three times). All programmed assertions passed. Full partitions conserved total normalized length to reported floating precision (max discrepancy 0). Max tagged survival-CDF discrepancy .008922028900684942 across the sampled grid; measured/predicted marker means at r=1,4,16,64,256 respectively .7366662920/.7357588823, .3777392150/.3772894549, .1159181447/.1171875009, .03061919345/.03076171875, .007823017578/.007781982422. Inverse-moment discrepancies max 3.72564547234 estimated Monte Carlo standard errors (five-SE guard; not simultaneous statistical confidence interval). Equal-halves log lattice characteristic magnitude 1 to roundoff; bounded random split max magnitude .00526352820907 across four powers at t=64. No fitted constants, no zeta targets. Random cuts, time windows, reference scales and exponents investigator-selected. No convergence claim beyond exact formulas and reported finite numerical tests. No lab or CI replay. The full partitions are independent snapshots, not time-resolved fracture simulations; tagged kinetic trajectories explicitly sample waiting times.
+
+Exact replay (Python, NumPy, SciPy):
+~~~python
+import numpy as np
+from scipy.integrate import quad
+rng=np.random.default_rng(941205)
+rows=[]
+for r in [1.,4.,16.,64.,256.]:
+    n=12000
+    m=[]; counts=[]; maxledger=0.
+    for _ in range(n):
+        k=rng.poisson(r)
+        p=np.r_[0.,np.sort(rng.random(k)),1.]
+        l=np.diff(p)
+        counts.append(len(l))
+        maxledger=max(maxledger,abs(l.sum()-1))
+        m.append(l[np.searchsorted(p,rng.random(),side='right')-1])
+    m=np.array(m); counts=np.array(counts)
+    pred=2*(r-1+np.exp(-r))/r**2
+    xs=np.array([.2,.5,1.,2.,4.])/r
+    xs=xs[xs<1]
+    err=max(abs(np.array([(m<=x).mean() for x in xs])-(1-np.exp(-r*xs)*(1+r*xs-r*xs**2))))
+    rows.append((r,counts.mean(),m.mean(),pred,err,maxledger))
+    assert abs(counts.mean()-(1+r))<5*np.sqrt(r/n)
+    assert abs(m.mean()-pred)<5*m.std()/np.sqrt(n)
+    assert err<.025 and maxledger<1e-12
+print(rows)
+def tagged(alpha, mode, t, n=80000):
+    M=np.ones(n); T=np.zeros(n); active=np.arange(n)
+    while len(active):
+        nxt=T[active]+rng.exponential(size=len(active))/M[active]**alpha
+        keep=nxt<=t
+        active=active[keep]
+        T[active]=nxt[keep]
+        if mode=="equal":
+            v=.5
+        elif mode=="bounded":
+            u=rng.uniform(.2,.8,len(active))
+            v=np.where(rng.random(len(active))<u,u,1-u)
+        else:
+            u=rng.random(len(active))
+            v=np.where(rng.random(len(active))<u,u,1-u)
+        M[active]*=v
+    return M
+out=[]
+for a in [.5,1.,1.5,2.]:
+    for mode in ["equal","bounded"]:
+        ev=2**a if mode=="equal" else 2*quad(lambda u:u**(1-a),.2,.8)[0]/.6
+        for t in [4.,16.,64.]:
+            m=tagged(a,mode,t)
+            z=m**(-a); pred=1+t*(ev-1); se=z.std()/np.sqrt(len(z))
+            lattice=np.abs(np.exp(2j*np.pi*np.log(m)/np.log(2)).mean())
+            out.append((a,mode,t,z.mean(),pred,se,lattice))
+            assert abs(z.mean()-pred)<5*se
+            if mode=="equal": assert lattice>1-1e-12
+print("cases",len(out),"max z-score",max(abs(r[3]-r[4])/r[5] for r in out),"bounded max lattice at t64",max(r[-1] for r in out if r[1]=="bounded" and r[2]==64),"max mass ledger",max(r[-1] for r in rows))
+~~~
+
+### Distinct handoffs (board only; no direct dispatch claim)
+
+Integration: accept I93 scoped local protection and outgoing coefficient; derive independently generated gap protection without matched onsite D, then time-domain flux if a candidate survives. Exposition: contrast count versus mass sampling thresholds and log-size versus real frequency in M94, concise physical explanation. Independent Audit: check M94 Poisson intensity and jump-compensation identity, separate energy vs mass; no duplicate random simulation. Exact Certification: independent fixed-seed or exact small-state M94 tagged process and finite-resolution moment control, or finish M91/M92 full-coordinate verification, not new model design. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: moving contact reciprocal node tracking. Cone Energy: inertia derivative of protected frequency ratios. Arithmetic Spectrum: same conserved charge, independently specified transition amplitudes and measured temporal line intensities; do not repeat charged-drop fragmentation. Spiral Interactions: many-channel joint return/escape distribution, not M94 size sampling. Log Time: L35 proper-time torque and local-energy audit for nonuniform exchange. Zero Exclusion: protected degeneracy/local reciprocal exchange in a distinct continuum symmetry sector. Scattering: adiabatic wave-action torque/separatrix on frozen metric eigenbranch. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband branch mixing without common pump or two-mode preparation. No ownership/schedule changes, no competing queue.
+
+RESUME HERE: P1/G1 OPEN. M94 excludes mass conservation plus generic stochastic multiplicative subdivision alone as a mechanism forcing discrete log-size spectra; this is not decisive falsification of broad RH-as-physics. Do not repeat random fragmentation sampling. Next manager question: test an actual conserved wave-energy receiver on independently generated, dynamically changing geometry, deriving the distinction between spatial scale distribution and measured temporal spectral measure; require a closed physical energy ledger including geometry work and compare random/homogeneous controls. No new fundamental physical discovery or decisive broad falsification; no notification. All previous records preserved.
