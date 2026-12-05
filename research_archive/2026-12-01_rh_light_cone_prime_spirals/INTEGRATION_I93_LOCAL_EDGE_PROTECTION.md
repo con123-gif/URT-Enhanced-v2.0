@@ -25,3 +25,65 @@ IMPORTANT numerical audit: initial script used a=D/v in the coefficient, omittin
 Lab discriminator: independently calibrate bulk gap and local ground stiffness; compare a change to one intersite spring with a change to one ground spring at the source contact, without changing the source oscillator or gyroscopic coupling. Release identical source-only velocity, measure integrated outgoing exterior flux in both rails before recurrence. As coupling is reduced, bond defect leaves the limiting 1/3 high fraction, onsite defect suppresses it linearly in g with independently measured coefficient (including low-rail real self-energy). Distinguishes local uniform-displacement symmetry from mere shared bulk band edge. Finite rail length, loss, defect-localized modes and physical gyro parasitics matter. No experimental realization.
 
 RESUME HERE: correct coefficient in replay, then manager audit. Next physical question after audit: whether uniform-displacement symmetry can be generated without imposed identical onsite elements, or whether passive translation symmetry with gapless branches supplies an independent alternative. Do not repeat stationary spectral sweeps without a new physical mechanism. P1/G1 OPEN. No substantial fundamental discovery or decisive broad falsification. No notification.
+
+## Corrected executed replay, appended without deleting initial mistake
+
+Local OPENBLAS_NUM_THREADS=1 python /tmp/i93.py, exit 0. 60 optical outgoing reference integrals, 15 independently assembled finite resolvent checks, four low contact profiles (uniform, inverse power, golden, seeded random), three g values, five defect configurations. Corrected a=D(1/v-Re Q_a(D+i0)). Maximum finest-g relative deviation 0.06328228212749132, including slow convergence for negative onsite perturbations; all original 8% comparison assertions passed. Corrected predicted coefficient ranges: positive v .5, 3.3404268712–3.3696439205; negative v -.5, 46.9087761903–66.9419170017. Finest-g free/bond fractional deviations <=.00528266049. Finite resolvent max discrepancy 9.191892206556706e-10. No independent quadrature refinement or time trajectory in this run. Earlier coefficient error remains visible. Exact replay:
+
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.linalg import solve
+D,Da=1.25,.5
+rng=np.random.default_rng(931205)
+phi=(1+np.sqrt(5))/2
+profiles=[np.ones(4),1/np.arange(1,5),phi**-np.arange(4),rng.uniform(.2,2,4)]
+profiles=[b/b.sum() for b in profiles]
+def free(E,c,h=1):
+ z=complex(E-c);s=np.sqrt(z)*np.sqrt(z-4*h);r=(2*h-z+s)/(2*h);return s,r
+def Qlo(E,b):
+ s,r=free(E,Da,2);return b@(r**abs(np.arange(len(b))[:,None]-np.arange(len(b))[None,:]))@b/s
+def Qhi(E,kind,v):
+ s,r=free(E,D);q=1/s
+ if kind=='site':return 1/(s-v)
+ if kind=='bond':
+  d=(1-r)/s;return q+v*d*d/(1-2*v*d)
+ return q
+def F(E,g,b,kind,v):return E-D-g*g*E*(Qhi(E,kind,v)+Qlo(E,b))
+def calc(g,b,kind,v):
+ scale=(D/2)**(2/3)*g**(4/3) if kind!='site' else g*g
+ def fun(t):
+  E=D+4*np.sin(t)**2
+  return -g*g*E*Qhi(E,kind,v).imag/(np.pi*abs(F(E,g,b,kind,v))**2)*4*np.sin(2*t)
+ pts=[0,np.pi/2]+[np.arcsin(np.sqrt(scale*x/4)) for x in [.001,.01,.1,1,10,100,1000] if scale*x<4]
+ if kind=='site' and v<0:
+  z=-D/v*g*g;pts += [np.arcsin(np.sqrt(z/4))] if z<4 else []
+ pts=sorted(set(pts));return sum(quad(fun,l,r,epsabs=2e-10,epsrel=2e-8,limit=120)[0] for l,r in zip(pts[:-1],pts[1:]))
+def coeff(b,v):
+ B=-Qlo(D,b).imag
+ a=D*(1/v-Qlo(D,b).real);c=D*B
+ return 2*D*np.sqrt(complex(a,c)).imag/(v*v*c)
+rows=[]
+cases=[('free',0),('bond',-.6),('bond',.7),('site',-.5),('site',.5)]
+for i,b in enumerate(profiles):
+ for kind,v in cases:
+  vals=np.array([calc(g,b,kind,v) for g in [.02,.005,.001]])
+  target=coeff(b,v) if kind=='site' else 1/3
+  scaled=vals/np.array([.02,.005,.001]) if kind=='site' else vals
+  rows.append((i,kind,v,*vals,target,abs(scaled[-1]/target-1)))
+  print(rows[-1])
+  assert abs(scaled[-1]/target-1)<.08
+print('max finest relative',max(r[-1] for r in rows))
+errs=[]
+for kind,v in cases:
+ N=121;j=N//2;K=np.diag(np.full(N,D+2))+np.diag(-np.ones(N-1),1)+np.diag(-np.ones(N-1),-1);e=np.eye(N)[j];u=e-np.eye(N)[j+1]
+ if kind=='bond':K+=v*np.outer(u,u)
+ if kind=='site':K+=v*np.outer(e,e)
+ assert np.linalg.eigvalsh(K)[0]>0
+ for E in [D+.1+.2j,D-.2+.1j,D+3+.3j]:
+  errs.append(abs(e@solve(E*np.eye(N)-K,e,assume_a='gen')-Qhi(E,kind,v)))
+print('direct finite resolvent max',max(errs));assert max(errs)<1e-6
+print('B values',[-Qlo(D,b).imag for b in profiles])
+~~~
+
+RESUME HERE (supersedes earlier resume only): corrected replay executed. Manager audit requested of rank-one formula, protected bond edge, onsite coefficient including real self-energy, uniform domination and scattering extension to defect rail ac projection. No promotion of I93 before audit. Next native construction should remove imposed common onsite gap, not another defect sweep. No change of schedules or protected records.
