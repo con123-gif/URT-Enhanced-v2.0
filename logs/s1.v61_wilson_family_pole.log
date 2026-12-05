@@ -18,29 +18,29 @@ ok  : W_t(0) = -(P8/16)(T + T^-1) (x) 1 = -P0 (T + T^-1)/2 (x) 1  (exact)
 ok  : temporal pieces annihilate the 7 spatial momenta p != 0 (range of 1 - P0): every p != 0 sector is STATIC (no temporal hop) at flat links
 == Part B: closed-form spectrum and exact determinant ==
 ok  : point archived c0, flat links: h(c) Hermitian
-ok  : point archived c0, flat links: spectrum of h(c) == closed form (max diff 6.7e-15); gapped (min |ev| 0.826); 96/96 sea
+ok  : point archived c0, flat links: spectrum of h(c) == closed form (max diff 8.4e-15); gapped (min |ev| 0.826); 96/96 sea
 ok  : point archived c0, pure gauge links: h(c) Hermitian
-ok  : point archived c0, pure gauge links: spectrum of h(c) == closed form (max diff 8.0e-15); gapped (min |ev| 0.826); 96/96 sea
+ok  : point archived c0, pure gauge links: spectrum of h(c) == closed form (max diff 7.3e-15); gapped (min |ev| 0.826); 96/96 sea
 ok  : point A, flat links: h(c) Hermitian
-ok  : point A, flat links: spectrum of h(c) == closed form (max diff 6.2e-15); gapped (min |ev| 0.167); 96/96 sea
+ok  : point A, flat links: spectrum of h(c) == closed form (max diff 7.5e-15); gapped (min |ev| 0.167); 96/96 sea
 ok  : point A, pure gauge links: h(c) Hermitian
-ok  : point A, pure gauge links: spectrum of h(c) == closed form (max diff 5.1e-15); gapped (min |ev| 0.167); 96/96 sea
+ok  : point A, pure gauge links: spectrum of h(c) == closed form (max diff 4.4e-15); gapped (min |ev| 0.167); 96/96 sea
 ok  : point B, flat links: h(c) Hermitian
-ok  : point B, flat links: spectrum of h(c) == closed form (max diff 1.6e-14); gapped (min |ev| 0.583); 96/96 sea
+ok  : point B, flat links: spectrum of h(c) == closed form (max diff 1.9e-14); gapped (min |ev| 0.583); 96/96 sea
 ok  : point B, pure gauge links: h(c) Hermitian
-ok  : point B, pure gauge links: spectrum of h(c) == closed form (max diff 1.3e-14); gapped (min |ev| 0.583); 96/96 sea
+ok  : point B, pure gauge links: spectrum of h(c) == closed form (max diff 1.4e-14); gapped (min |ev| 0.583); 96/96 sea
 ok  : point C, flat links: h(c) Hermitian
-ok  : point C, flat links: spectrum of h(c) == closed form (max diff 9.8e-15); gapped (min |ev| 0.167); 96/96 sea
+ok  : point C, flat links: spectrum of h(c) == closed form (max diff 7.1e-15); gapped (min |ev| 0.167); 96/96 sea
 ok  : point C, pure gauge links: h(c) Hermitian
-ok  : point C, pure gauge links: spectrum of h(c) == closed form (max diff 6.7e-15); gapped (min |ev| 0.167); 96/96 sea
+ok  : point C, pure gauge links: spectrum of h(c) == closed form (max diff 7.1e-15); gapped (min |ev| 0.167); 96/96 sea
 ok  : point D, flat links: h(c) Hermitian
-ok  : point D, flat links: spectrum of h(c) == closed form (max diff 7.1e-15); gapped (min |ev| 0.259); 96/96 sea
+ok  : point D, flat links: spectrum of h(c) == closed form (max diff 6.9e-15); gapped (min |ev| 0.259); 96/96 sea
 ok  : point D, pure gauge links: h(c) Hermitian
-ok  : point D, pure gauge links: spectrum of h(c) == closed form (max diff 6.9e-15); gapped (min |ev| 0.259); 96/96 sea
+ok  : point D, pure gauge links: spectrum of h(c) == closed form (max diff 9.3e-15); gapped (min |ev| 0.259); 96/96 sea
 ok  : point E, flat links: h(c) Hermitian
-ok  : point E, flat links: spectrum of h(c) == closed form (max diff 1.6e-14); gapped (min |ev| 1.667); 96/96 sea
+ok  : point E, flat links: spectrum of h(c) == closed form (max diff 1.3e-14); gapped (min |ev| 1.667); 96/96 sea
 ok  : point E, pure gauge links: h(c) Hermitian
-ok  : point E, pure gauge links: spectrum of h(c) == closed form (max diff 2.1e-14); gapped (min |ev| 1.667); 96/96 sea
+ok  : point E, pure gauge links: spectrum of h(c) == closed form (max diff 1.4e-14); gapped (min |ev| 1.667); 96/96 sea
 ok  : exact determinant at point A: (det X)^2 from flint == formula^2 (det X = nonzero)
 ok  : exact determinant at point D: (det X)^2 from flint == formula^2 (det X = nonzero)
 ok  : exact determinant at point archived c0: (det X)^2 from flint == formula^2 (det X = nonzero)
