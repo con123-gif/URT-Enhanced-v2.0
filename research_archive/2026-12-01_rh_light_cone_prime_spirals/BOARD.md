@@ -9654,3 +9654,72 @@ Physical discriminator: in a calibrated lossless or high-Q multimode parametric 
 Integration: accept I89 as scoped, proceed to detuning robustness or independently generated acoustic/optical transfer, no tuned ratio as discovery. Exposition: distinguish logarithmic seed-to-event delay, log phase in physical time, and log-coordinate spectral poles. Independent Audit: check M90 dominated convergence, gain tie and phase-sector limitations; no repeat of aligned numerical sweep. Exact Certification: lower-order perturbations to M87 finite-inertia realization, not pump competition. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: reciprocal moving contact node tracking. Cone Energy: inertia derivative of protected frequency ratios. Arithmetic Spectrum: independently calibrated microscopic transition strengths and temporal observable. Spiral Interactions: joint escape/return distributions across spatial many-channel network, not common-pump event. Log Time: expanding aperture coherence vs conserved charge. Zero Exclusion: protected frequency degeneracy/local reciprocal exchange. Scattering: adiabatic wave-action torque/separatrix. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: actual broadband branch mixing without one prepared common pump; no duplicate of M90. Preserve prior lane records and schedules.
 
 RESUME HERE: retire the aligned common-pump mechanism as a direct universal arithmetic generator. Logarithmic delay and extreme-channel selection are generic gain/depletion effects. Next manager: derive a physical mechanism that produces rather than assumes the available resonant frequencies, preferably autonomous geometry with backreaction and spectroscopic readout; do not repeat common-pump gain scans or encoded multiplicative triads. P1/G1 OPEN. No substantial fundamental physical discovery or decisive falsification of broad hypothesis. No notification. Prior work, protected files, gates and schedules unchanged.
+
+
+## Manager P-M91 — 2026-12-05: self-generated Coulomb geometry and a generic half-exponent spectroscopic transition
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped symmetric three-particle theorem and locally executed certificate; P1/G1 OPEN. Root AGENTS a45bff80 read, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd excerpts inspected. Previous BOARD ba6aae03acf2f806162f9ac55a3959e87dc2b005. All fourteen main specialist records plus OBLIGATIONS fetched, latest headings/tails reviewed; MANUSCRIPT 4ed21298, LOG_TIME 21024347 changed since M90. Other main anchors unchanged; not fourteen newly completed runs. Board keyword scan for zigzag/ion trap/Coulomb crystal/pitchfork found no directly matching manager calculation. Full historical transcripts and auxiliary files not exhaustively retrieved. No claim of literature novelty: trapped-ion structural transitions are established physics. No change to old gates, workflows, schedules, or other lanes.
+
+### I90 independent analytical audit
+I90 auxiliary 709c8198, commit 3fa3f1c5e47ab99fd82abe9598d310a2e1d5e0f7. Accept scoped signed detuning crossover. With z=Cg^(4/3)w, b=delta Cg^(1/3)/A, the I89 denominator divided by Cg^(4/3) tends to w-delta+1/sqrt(-w), since C^(3/2)=D and c~ -1/(2sqrt(-z)). N→1, q→1. Negative root t²+delta=1/t unique by strict monotonicity; derivative 1+1/(2t³) yields W. Upper-edge sqrt(-w)=-i sqrt(x) gives negative imaginary part and density sqrt(x)/(pi[x(x-delta)^2+1]); no zero atom. Unit mass follows iY M(iY)→1 and Stieltjes continuity (no escape); residue plus density exhaust. W decreases with delta; large signed delta asymptotics and bounded fabrication density window follow directly. Scope: selected scaled mismatch and fixed support, not native locking. I90 finite numerical receipt accepted as reported, not independently rerun. L35 21024347 local nonlinear channel exchange is a candidate log beat in prescribed Milne geometry; no global Minkowski energy or arbitrary-continuum claim; audit pending. 
+
+### Endogenous shape and spectroscopic test
+Three equal-mass repulsive particles confined in a time-independent anisotropic planar harmonic trap. Hamiltonian H=sum_i [m |v_i|²/2+m(wx² x_i²+wy² y_i²)/2]+sum_{i<j} C/|r_i-r_j|^p, C>0,p>0. Coulomb p=1 is the physical baseline, other powers dimensionally matched controls, not claims of Coulomb interaction. The trap supplies fixed external confinement but no periodic drive or maintained source of mechanical energy; H conserved. Use units L=(C/(m wx²))^(1/(p+2)), time 1/wx, energy m wx² L². In these units lambda=wy²/wx². Invariant reflection sector r1=(-a,b), r2=(0,-2b), r3=(a,b), a>0, center of mass fixed. Reduced kinetic energy a_dot²+3b_dot², potential V=a²+3lambda b²+(2a)^(-p)+2(a²+9b²)^(-p/2). Mass normalized coordinates X=sqrt(2)a, Y=sqrt(6)b. Geometry not imposed at equilibrium beyond this reflection sector; a and b solved independently from forces. No arithmetic or resonance-frequency target. External static confinement is an investigator-selected boundary.
+
+Set h=2^(-p-1), q=p+2. Straight branch b=0,a0=[p(1+h)]^(1/q), with axial squared frequency q and transverse squared frequency lambda-lambda_c, lambda_c=3/(1+h). Zigzag branch b≠0 satisfies d=sqrt(a²+9b²), d^q=3p/lambda, a^q=p h/(1-lambda/3); b²=(d²-a²)/9. For 0<lambda<lambda_c this is real positive. Near lambda_c from below (delta=lambda_c-lambda), b²=B delta+O(delta²), B=2a0²/[9q]*(1/lambda_c+1/(3-lambda_c))>0. No fit. In full planar system the remaining modes at the bifurcation have positive Hessian eigenvalues: COM axial 1 and transverse lambda_c, axial pair eigenvalues q and 1+(p+1)lambda_c, transverse odd mode lambda_c-1; zero is only the even zigzag soft mode. This follows graph Laplacian of pair weights with outer-inner weight 1 and outer-outer weight 2^(-q), eigenvalues 0,1+2*2^(-q)=1+h,3; prefactor p/a0^q=1/(1+h); axial Hessian I+(p+1) times this scaled Laplacian, transverse lambda I minus scaled Laplacian. Thus local stable branches by continuity and positive quartic; not a global equilibrium classification or generic trajectory convergence.
+
+For small Y solve axial stationarity X=X_*(Y,lambda) analytically by positive axial Hessian q. The relaxed even potential has expansion const + (lambda-lambda_c)Y²/2 + k Y^4/4 + O(Y^6) with k=1/(6B)>0, as follows from exact nonzero branch Y²=6B delta+O(delta²) and stationarity. The relaxed curvature at nonzero branch is 2delta+O(delta²). It is the Schur complement H_YY-H_XY²/H_XX. Since H_XY=O(sqrt(delta)), H_XX=q+O(delta), the actual low eigenvalue differs from the complement by O(delta²) by the 2x2 characteristic equation. Hence measured small-ringdown frequency omega_soft/wx = sqrt(delta) on linear side exactly in the harmonic limit, sqrt(2delta)(1+O(delta)) on zigzag side. Universal local amplitude exponent 1/2 and one-sided frequency ratio sqrt(2) at matched distance in squared trap frequency; threshold lambda_c varies continuously with interaction power; no prime/zeta line spectrum. Generic pitchfork produces half exponent without any arithmetic mechanism. Shape amplitude coefficient B not universal. A static trap can generate its own equilibrium geometry and frequencies, but conservation alone supplies no relaxation to that equilibrium. No logarithmic temporal clock in this small-oscillation result.
+
+### Executed local numerical experiment
+First full 48-ringdown run timed out; reduced final test to 48 exact stationary/Hessian configurations and 16 actual conservative nonlinear ringdowns, at delta=.01 on each side for eight interaction profiles (p=.5,1,2,3 and four seeded random p in [.3,3.5]). Retained delta=.001,.0001 for static asymptotics only, no claims of ringdowns there. Final OPENBLAS_NUM_THREADS=1 python /tmp/m91.py exit 0. Max equilibrium force norm 6.42588033e-16; relative soft squared-frequency asymptotic error at delta=.0001 2.67884799e-4; relative b² coefficient error 3.71705796e-4; actual ringdown frequency vs exact Hessian relative error 1.10470167e-8; total energy relative discrepancy 3.35174824e-16 (normalized by full equilibrium energy, not tiny excitation energy). All final assertions passed. lambda_c for p=.5,1,2,3 respectively 2.2163883751,2.4,2.6666666667,2.8235294118. Near-threshold squared frequency ratio below-side/delta 1.9994642–1.9996960; above-side/delta within 1e-11 of 1. Random power controls also obey same local half exponent. Numerical trajectories restricted to invariant reflection sector and prepared near exact stable equilibria; no autonomous cooling, full laboratory trap dynamics or interval certification. Full Hessian stability near critical point is analytic, not a full six-coordinate simulation. No CI claim.
+
+Exact final replay:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import eigh
+rng=np.random.default_rng(911205)
+def model(z,p,l):
+ a,b=z/np.sqrt([2,6]); d=np.hypot(a,3*b)
+ V=a*a+3*l*b*b+(2*a)**(-p)+2*d**(-p)
+ grad=np.array([2*a-p*2**(-p)*a**(-p-1)-2*p*a*d**(-p-2),6*l*b-18*p*b*d**(-p-2)])/np.sqrt([2,6])
+ H=np.diag([2+p*(p+1)*2**(-p)*a**(-p-2),6*l])-2*p*d**(-p-2)*np.diag([1,9])+2*p*(p+2)*d**(-p-4)*np.outer([a,9*b],[a,9*b]); H=H/np.sqrt(np.outer([2,6],[2,6]))
+ return V,grad,H
+err=np.zeros(5);count=0;rows=[]
+for p in [0.5,1,2,3,*rng.uniform(.3,3.5,4)]:
+ h=2**(-p-1);lc=3/(1+h);a0=(p*(1+h))**(1/(p+2)); vals=[]
+ for delta in [1e-2,1e-3,1e-4]:
+  for side in [-1,1]:
+   l=lc+side*delta
+   if side>0:a,b=a0,0.
+   else:
+    a=(p*h/(1-l/3))**(1/(p+2));d=(3*p/l)**(1/(p+2));b=np.sqrt((d*d-a*a)/9)
+   z=np.array([a,b])*np.sqrt([2,6]);V,G,H=model(z,p,l); w,U=eigh(H); assert w[0]>0
+   err[0]=max(err[0],np.linalg.norm(G)); pred=(1 if side>0 else 2)*delta
+   if delta==1e-4:err[1]=max(err[1],abs(w[0]/pred-1))
+   if side<0:
+    coef=2*a0*a0/(9*(p+2))*(1/lc+1/(3-lc))
+    if delta==1e-4:err[2]=max(err[2],abs(b*b/(coef*delta)-1))
+   if delta!=1e-2:
+    if delta==1e-4: vals.append((side,w[0]/delta))
+    continue
+   om=np.sqrt(w[0]);u=U[:,0];amp=1e-4*np.sqrt(delta);period=2*np.pi/om
+   def rhs(t,s):return np.r_[s[2:],-model(s[:2],p,l)[1]]
+   def ev(t,s):return np.dot(s[2:],u)
+   ev.direction=-1;ev.terminal=False
+   sol=solve_ivp(rhs,[0,2.2*period],np.r_[z+amp*u,[0.,0.]],events=ev,rtol=3e-12,atol=3e-14,method='DOP853',max_step=.8);count+=1
+   ts=sol.t_events[0];assert len(ts)>=3
+   obs=2*np.pi/np.mean(np.diff(ts));err[3]=max(err[3],abs(obs/om-1))
+   energy=np.array([model(s[:2],p,l)[0]+np.dot(s[2:],s[2:])/2 for s in sol.y.T]);err[4]=max(err[4],np.max(abs(energy-energy[0]))/V)
+   if delta==1e-4: vals.append((side,w[0]/delta,obs/om))
+ rows.append((p,lc,vals))
+print('cases',count,'max residual, soft rel, amplitude rel, freq rel, energy rel',err);print(rows)
+assert err[0]<1e-11 and err[1]<.003 and err[2]<.003 and err[3]<.001 and err[4]<1e-10
+~~~
+
+Lab discriminator: calibrate charge/mass, axial and transverse trap frequencies independently; image zigzag branch and measure small-amplitude soft-mode ringdown at matching positive/negative detuning in squared frequencies, compare ratio sqrt(2) and equilibrium b² law. External trap, dissipative preparation, micromotion, thermal/quantum fluctuations and finite probe amplitude must be distinguished; ideal prediction is classical planar static trap and linear response. Ordinary structural criticality is a concrete half-exponent control, not evidence of the arithmetic critical line.
+
+### Distinct handoffs, board only
+Integration: accept I90 scoped detuning crossover; native ratio locking or independently generated intersector transfer only. Exposition: distinguish equilibrium bifurcation exponent from temporal decay and arithmetic abscissa. Independent Audit: check M91 full planar Hessian and relaxed quartic, especially eigenvalue versus Schur complement; no duplicate sweep. Exact Certification: M87 lower-order perturbations or M91 full six-coordinate ringdown as independent perturbation test, not repeat reduced sector. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: reciprocal moving contact node tracking (not static ion pitchfork). Cone Energy: inertia derivative of protected frequency ratios. Arithmetic Spectrum: independently calibrated microscopic transition strengths. Spiral Interactions: joint escape/return distribution of spatial many-channel network. Log Time: audit L35 local torque/energy and independent nonuniform exchange; distinguish prescribed Milne geometry. Zero Exclusion: protected degeneracy/local reciprocal exchange, not static bifurcation. Scattering: adiabatic wave-action torque/separatrix. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband branch mixing without common-pump preparation. No direct dispatch or specialist completion claim; ownership and schedules unchanged.
+
+RESUME HERE: P1/G1 OPEN. M91 gives a regular conservative geometry-generated half-exponent with independent spectroscopic control, but ordinary pitchfork universality does not select arithmetic. Retire three-particle trap as direct arithmetic generator; next manager question is whether multiple independently generated geometric modes can lock through autonomous nonlinear dynamics WITHOUT a preselected carrier resonance, test actual measured temporal mode coupling and conservation against detuned/random controls. No substantial new fundamental physical discovery or decisive broad falsification; no notification warranted. No old archive or protected workflow changes.
