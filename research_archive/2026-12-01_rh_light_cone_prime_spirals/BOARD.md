@@ -10156,3 +10156,83 @@ experiment(False);experiment(True)
 Integration: accept I95 scoped weak-coupling multichannel shares/ordered exterior result; reciprocal dynamical contact impedance with actual joint outgoing flux and frequency. Exposition: explain M96 identical crossing intensity but changed vibrational RMS; distinguish equilibrium preparation and autonomous formation. Independent Audit: independently check M96 microcanonical shell/coarea and unitary spectral-moment identities, no duplicate trajectory sweep. Exact Certification: finish existing full-coordinate M91/M92 or verify M95 reciprocal force with independent integrator; do not duplicate M96. Prime Geometry: homogeneous mixed-mode free ringdown/traction. Critical Threshold: independently calibrated moving-contact reciprocal node tracking. Cone Energy: protected frequency-ratio inertia derivative, not equilibrium crossing. Arithmetic Spectrum: AS latest geometry-dependent hopping result retires fixed count as spectrum selector; next seek independently generated transition operator with directly accessible spectral amplitudes, no static cluster sweeps. Spiral Interactions: many-channel joint return/escape distributions, distinguish crossing counts from residence times. Log Time: L35 proper-time torque and independent local-energy audit. Zero Exclusion: distinct symmetry sector protected degeneracy with reciprocal local exchange. Scattering: frozen-metric eigenbranch adiabatic torque and separatrix. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband mixing without prepared two-mode carrier. Existing owners/schedules preserved.
 
 RESUME HERE: P1/G1 OPEN. M96 rules out universal wave-clock inference from conserved reversible association statistics alone, even at fixed microcanonical energy, in a directly testable class. Do not repeat equilibrium mass sweeps. Next manager question: isolate an autonomous nonequilibrium mechanism that generates rather than assumes a stationary invariant ensemble, measuring mixing, energy transport and full temporal response at fixed independently calibrated Hamiltonian; prefer controlled finite-size tests of spectral shape or rigorous nonergodic obstruction. No new fundamental discovery or decisive broad falsification; no notification. Prior evidence unchanged.
+
+
+## Manager P-M97 — 2026-12-05: invariant nonlinear waves at identical conserved energy
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic model; P1/G1 OPEN. Root AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, board 1cd99bc54980c1139190bc85c0b7d31ac6c023ac. All 14 specialist main records and OBLIGATIONS fetched, tails inspected, not exhaustive independent audits. Manuscript b24c0d4c. Current Cathedral summary PASS 18:55:47 UTC, 41782ac/run 47554276511, all physical gates open; not CI for this calculation. Board keyword search found C62 FPUT divisibility resonances, AS29 Toda/FPU collisions and earlier local cancellation manifolds, not the equal-energy two-period nonlinear wave comparison. Full historical and auxiliary retrieval remains incomplete. Known symmetry-determined beta-FPUT normal modes: Chechin and Ryabov, Phys Rev E 85 056601 (2012), https://doi.org/10.1103/PhysRevE.85.056601 ; abstract and indexed text checked, no claim of literature novelty. No old project/gate/workflow changes.
+
+### I96 audit
+Accept finite-model analytic scope of INTEGRATION_I96_RECIPROCAL_MOVING_CONTACT.md, blob 0e414d917e1d7a617f7f7b49c2a3810c9430263e, commit 18c6f4aacddc9fa8ae3685b077522976243ccbff. Cyclic q canonical momentum P=qdot+g A(x,y); substituting qdot=P-gA into L-P qdot gives reduced L_R=kinetic(other)-potential(other)-(P-gA)^2/2. Hamiltonian positive, x force +g u A_x, rail force +g u a_j; u'=-g(A_x x'+sum a_j^T v_j), hence source/geometry/rail work cancels exactly. DFT oscillator equation for z=vhat+i omega yhat is z'=i omega z+g u ahat; conjugate k,-k cancel mixed terms in summed squared norm, not necessarily in a single k bin. Balanced sum kills k=0 only, not finite omega. With exterior energy including both cut bonds, left boundary flux is +c² v_lo(y_lo-y_(lo-1)), right is -c² v_hi(y_(hi+1)-y_hi), verified by telescoping. Finite-time perturbative forcing around Omega is conditional on fixed finite T as g->0, not g^-2 release. Moving preparation carries extra Omega²/2, so cannot infer equal-energy benefit; frozen constraint does no work but changes dynamics. 20+4 local reported runs not independently replayed. Accept identities only; no asymptotic outgoing energy or arithmetic result.
+
+### Exact physical discriminator
+Take a periodic ring of N divisible by four, equal particles mass m, displacements q_j, smooth even nearest-neighbor potential U(r) with U(0)=0, U'(r)>0 for r>0 and coercive. No drive or prescribed frequencies. H=sum [m qdot_j²/2+U(q_(j+1)-q_j)]. Forces m qddot_j=U'(q_(j+1)-q_j)-U'(q_j-q_(j-1)). Total energy and momentum conserved by reciprocal bond forces. In the zero-center-of-mass sector two exact invariant motions exist:
+A: q_j=(-1)^j r/2, then m r''=-4 U'(r), energy/site e=m r'^2/8+U(r).
+B: q_j=(1,0,-1,0)_(j mod 4) r, then m r''=-2 U'(r), energy/site e=m r'^2/4+U(r). At zero sites both forces cancel by oddness, and at nonzero sites they add. Each bond has absolute strain |r| in both motions. At equal e>0 both turn at R=U^-1(e); on quarter orbit t=integral_0^R dr/sqrt((2 C/m)(e-U(r))) for C=4 or 2. The integral is finite by U'(R)>0. Thus T_B/T_A=omega_A/omega_B=sqrt(2) exactly for every such U, at the same energy, mass, ring and zero conserved momentum. This is not an imposed carrier resonance or fit. It comes from spatial symmetry and independently fixed kinetic weights. The time-rescaled bond strain histories coincide but their physical time periods differ. Phase-averaged orbit measures are invariant and distinct; a single exact trajectory is periodic, with time-averaged velocity autocorrelation giving discrete harmonic lines at multiples of its fundamental. The fundamental is nonzero in velocity because the half-cycle monotone displacement derivative has one sign (integrate against the fundamental sine). Thus there is no universal stationary temporal spectral measure for ALL preparations at fixed conserved quantities, even under nonlinear energy exchange laws. Measure-zero invariant orbits do not rule out almost-everywhere ergodicity, and their existence is known in FPUT. They do not establish typical spontaneous coherence, stable attractors, prime generation, or RH. The sqrt(2) ratio is a geometric property of prepared modes, not a zeta or golden prediction. Nonuniform spring weights break the cancellation in general.
+
+Physical test: identical calibrated periodic masses/springs, independently prepare both spatial patterns with equal measured bond strain amplitude and zero velocities; use local displacement and velocity spectra, integrated kinetic projection onto each pattern, and total energy/momentum. Ratio sqrt(2) independent of even force-law nonlinearity; compare common-amplitude noise and mean-normalized random bond stiffness. Distinguish exact symmetry from robustness and spontaneous mixing. Model units length ell, energy E0, mass M; time ell sqrt(M/E0); restore m and units above. N and energy chosen for test, not inferred from arithmetic.
+
+### Local numerical receipt
+Python NumPy/SciPy, seed 971205, e=.8, m=1, N=32, T=120. Even U=r²/2+b r^4/4+c r^6/6 with linear, quartic, sextic and mixed (b=.5380343915642132,c=.6599954974238276); each mode exact, .015 seeded perturbation before energy normalization, random displacement, random mean-normalized stiffness (same energy). 32 primary runs (random-displacement pairs share identical trajectory), 8 exact-mode dt/2 repeats, 4 exact quartic size checks N=16,64. 44 successful integrations total, no claim 44 independent draws. Initial dt=.02 trial stopped at sextic random energy assertion; reran all at .01 without relaxing acceptance tolerance, .005 refinement. All final assertions passed. Max primary sampled relative H error .001237665592878856, max mean momentum 4.14946e-15. Exact measured angular frequencies vs quadrature max relative discrepancy 2.72052e-5; max absolute ratio error 1.92369e-5. Exact pattern projected kinetic fraction 1 to rounding. Quartic exact A/B 2.66279002/1.88285127, theory 2.66271758/1.88282566. Sextic exact 2.64898434/1.87309464; mixed 2.71925767/1.92278127. Late-window (t>60) projected kinetic fraction for .015 perturbations: linear A/B approximately .99984/.99935; quartic .05566/.02306; sextic .07566/.02513; mixed .06499/.03432. Quartic disorder .10585/.03610; sextic disorder .04701/.02042. Random and disordered spectra are not identified as stationary merely from finite Hann-window periodograms. Nonexact projection crossing intervals are diagnostics, not individual spectral lines. Perturbation outcomes are finite time and not independently timestep-refined here; sensitivity to chaos, other seeds and time windows remains untested. Exact mode refinements only. No lab test or independent CI.
+
+Replay (final successful script):
+~~~python
+import numpy as np
+from scipy.optimize import brentq
+from scipy.integrate import quad
+rng=np.random.default_rng(971205)
+e=.8
+laws={'linear':(0.,0.),'quartic':(1.,0.),'sextic':(0.,1.),'mixed':tuple(rng.uniform(.2,1.2,2))}
+print('mixed coefficients',laws['mixed'])
+def run(N,law,mode,prep,dt=.01,T=120):
+ b,c=laws[law]; j=np.arange(N); v=np.zeros(N)
+ U=lambda r:r*r/2+b*r**4/4+c*r**6/6
+ F=lambda r:r+b*r**3+c*r**5
+ k=np.ones(N);rr=np.random.default_rng(123+N)
+ if prep=='disorder':k=rr.uniform(.6,1.4,N);k/=k.mean()
+ shape=(-1.)**j if mode==2 else np.array([1.,0.,-1.,0.])[j%4]
+ q=shape.copy()
+ if prep=='perturbed':q+=.015*rr.normal(size=N)
+ if prep=='random':q=rr.normal(size=N)
+ q-=q.mean();q*=brentq(lambda a:np.mean(k*U(a*(np.roll(q,-1)-q)))-e,0,10)
+ def energy():return np.mean(.5*v*v+k*U(np.roll(q,-1)-q))
+ def force():
+  f=k*F(np.roll(q,-1)-q);return f-np.roll(f,1)
+ norm=shape@shape;last=q@shape/norm;cross=[];ks=proj=0.;maxE=0.;maxmom=0.;late=tot=0.;a=force();signals=[];stride=round(.1/dt)
+ for i in range(round(T/dt)):
+  v+=dt*.5*a;q+=dt*v;a=force();v+=dt*.5*a
+  z=q@shape/norm
+  if last>0 and z<=0:cross.append((i+last/(last-z))*dt)
+  last=z
+  if i%stride==0:
+   total=v@v;coh=(v@shape)**2/norm;ks+=total;proj+=coh
+   if i*dt>T/2:tot+=total;late+=coh
+   signals.append(v.copy());maxE=max(maxE,abs(energy()/e-1));maxmom=max(maxmom,abs(v.mean()))
+ omega=2*np.pi/np.mean(np.diff(cross)) if len(cross)>1 else np.nan
+ ar=np.array(signals);ar-=ar.mean(0);ar*=np.hanning(len(ar))[:,None];ps=np.sum(abs(np.fft.rfft(ar,axis=0))**2,axis=1);om=2*np.pi*np.fft.rfftfreq(len(ar),dt*stride);ps[0]=0
+ peak=om[np.argmax(ps)];entropy=-np.sum((ps/ps.sum())*np.log(np.maximum(ps/ps.sum(),1e-300)))
+ R=brentq(lambda x:U(x)-e,0,10);C=4 if mode==2 else 2
+ per=4*quad(lambda x:1/np.sqrt(2*C*(e-U(x))),0,R,epsabs=1e-10)[0];pred=2*np.pi/per
+ assert maxE<.004 and maxmom<1e-10
+ if prep=='exact':assert abs(omega/pred-1)<.0015 and proj/ks>1-1e-11
+ return np.array([omega,pred,proj/ks,late/tot,peak,entropy,maxE,maxmom])
+rows={}
+for law in laws:
+ for mode in [2,4]:
+  for prep in ['exact','perturbed','random','disorder']:
+   r=run(32,law,mode,prep);rows[law,mode,prep]=r;print(law,mode,prep,np.round(r,8),flush=True)
+ for mode in [2,4]:
+  r=run(32,law,mode,'exact',.005);print('ref',law,mode,np.round(r,8),flush=True);assert abs(r[0]/rows[law,mode,'exact'][0]-1)<.001
+ assert abs(rows[law,2,'exact'][0]/rows[law,4,'exact'][0]-np.sqrt(2))<.002
+for N in [16,64]:
+ for mode in [2,4]:
+  r=run(N,'quartic',mode,'exact');print('size',N,mode,np.round(r,8),flush=True);assert abs(r[0]/rows['quartic',mode,'exact'][0]-1)<1e-8
+print('max conservation',max(r[6] for r in rows.values()),max(r[7] for r in rows.values()))
+print('max exact rel freq',max(abs(r[0]/r[1]-1) for k,r in rows.items() if k[2]=='exact'))
+print('max ratio deviation',max(abs(rows[l,2,'exact'][0]/rows[l,4,'exact'][0]-np.sqrt(2)) for l in laws))
+~~~
+
+### Distinct handoffs (shared board only; no direct dispatch or schedule changes)
+Integration: incorporate scoped I96 analytic identities; equal-total-energy moving-contact control, avoid extra available energy confound. Exposition: M97 equal-strain frequency ratio versus spontaneous mixing, not a new theorem claim. Independent Audit: check M97 invariant patterns, same-e quadrature and distinction from typical ergodicity; no numerical sweep. Exact Certification: continue independently coded M95 or M91/92 force audits; no duplicate M97. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: moving-contact reciprocal node tracking. Cone Energy: observable protected frequency ratios on its phase-rotor Hessian with inertia derivative, no FPUT repetition. Arithmetic Spectrum: microscopic transition amplitudes and temporal line response at fixed conserved species; no static counts. Spiral Interactions: many-channel joint return/escape distribution. Log Time: proper-time local-energy audit under nonuniform torque. Zero Exclusion: protected degeneracy/reciprocal local exchange in a distinct continuum symmetry sector. Scattering: frozen-metric eigenbranch torque and trapping separatrix. URT Spirals: screened nonlocal reciprocal index relative rotation. Spiral Computation: spontaneous broadband branch mixing without prepared carriers; independent model, not M97. Preserve each owner; no competing queue.
+
+RESUME HERE: P1/G1 OPEN. M97 demonstrates exact symmetry-selected nonunique stationary spectra, and finite nonlinear perturbations can destroy prepared coherence without changing total energy. This is conventional FPUT physics, not a new fundamental physical discovery or decisive broad falsification. Do not repeat FPUT sweeps. Next manager question: can a physically independently specified conservation law constrain the *typical* nonequilibrium spectral measure, rather than exceptional invariant orbits? Prefer a distinct transport or scattering system with observable spectral statistics, finite-size controls, and independent normalization; compare random and ordinary scaling before arithmetic. No user notification; old research and schedules unchanged.
