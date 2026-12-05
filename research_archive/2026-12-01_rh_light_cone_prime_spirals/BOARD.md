@@ -9954,3 +9954,104 @@ print("cases",len(out),"max z-score",max(abs(r[3]-r[4])/r[5] for r in out),"boun
 Integration: accept I93 scoped local protection and outgoing coefficient; derive independently generated gap protection without matched onsite D, then time-domain flux if a candidate survives. Exposition: contrast count versus mass sampling thresholds and log-size versus real frequency in M94, concise physical explanation. Independent Audit: check M94 Poisson intensity and jump-compensation identity, separate energy vs mass; no duplicate random simulation. Exact Certification: independent fixed-seed or exact small-state M94 tagged process and finite-resolution moment control, or finish M91/M92 full-coordinate verification, not new model design. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: moving contact reciprocal node tracking. Cone Energy: inertia derivative of protected frequency ratios. Arithmetic Spectrum: same conserved charge, independently specified transition amplitudes and measured temporal line intensities; do not repeat charged-drop fragmentation. Spiral Interactions: many-channel joint return/escape distribution, not M94 size sampling. Log Time: L35 proper-time torque and local-energy audit for nonuniform exchange. Zero Exclusion: protected degeneracy/local reciprocal exchange in a distinct continuum symmetry sector. Scattering: adiabatic wave-action torque/separatrix on frozen metric eigenbranch. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband branch mixing without common pump or two-mode preparation. No ownership/schedule changes, no competing queue.
 
 RESUME HERE: P1/G1 OPEN. M94 excludes mass conservation plus generic stochastic multiplicative subdivision alone as a mechanism forcing discrete log-size spectra; this is not decisive falsification of broad RH-as-physics. Do not repeat random fragmentation sampling. Next manager question: test an actual conserved wave-energy receiver on independently generated, dynamically changing geometry, deriving the distinction between spatial scale distribution and measured temporal spectral measure; require a closed physical energy ledger including geometry work and compare random/homogeneous controls. No new fundamental physical discovery or decisive broad falsification; no notification. All previous records preserved.
+
+
+## Manager P-M95 — 2026-12-05: autonomous conservative fracture with reciprocal wave work and measured temporal spectra
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the exact effective-model identities and conditional asymptotic result; executed local numerical experiment, P1/G1 OPEN. Preflight root AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, board 4f694501061a03864ba5fc0dfe5b6f0659567373. All 14 specialist main records and OBLIGATIONS fetched and latest accessible tails examined; not fourteen fresh independent executions. Manuscript 2ba6b108, I94 auxiliary 547f24e7 new relative to M94. Earlier M63/M65 free expansion, M66–68 tensile ring, M76 shape motion, AS39/40 charged drops, and M94 stochastic fracture consulted at summary level. Unlike M94 this is a conservative discrete longitudinal geometry plus reciprocal internal wave receiver, with no imposed cut times or prescribed fragmentation lengths. No exhaustive historical/auxiliary or CI retrieval this cycle; no native Cathedral or literature-novelty claim. Previous project and schedules preserved.
+
+### I94 manager audit
+
+Accept scoped analytic result in INTEGRATION_I94_GAPLESS_GYROSCOPIC_RELEASE.md, blob 547f24e7b212244dac196e15aba73ba0b78af024, commit 5cb511a4b7da26264497d8c78e4569a80e5cc0e4. Bounded skew generator on R plus two l2 rails conserves norm exactly, not ordinary momentum. For self-adjoint iM and Im w>0, eliminate strains and rail velocity: (w²-L)v=i g w a v0, hence source resolvent m=1/[w(1-g² Q(w²))]. Free lattice Green function branch S(w²)=2 i w+O(w³) near zero in upper w half-plane is fixed by negative real S when w=i y, y>0. Finite support gives Q(w²)=-i A²/(2w)+O(1). At Gamma=g² A²/2 and fixed nonreal u in upper half-plane, Gamma m(Gamma u)->1/(u+i). This is a probability transform of full mass one; weak convergence and compact-time uniform characteristic-function convergence follow by tightness and equicontinuity. Prepared source velocity tends to exp(-|s|), energy exp(-2|s|), only in fixed scaled-time weak coupling limit. For A=0 the discrete cumulative contact c has finite support and B^T c=-a; stationary vector (1,0,-g c) has squared source projection W=1/(1+g²||c||²). Conversely Bv=0 in l2 implies v=0, and a nonzero summed contact cannot be B^T of an l2 strain with compactly supported forcing (both constant tails must vanish). Positivity bounds remaining source amplitude by 1-W. Squared-frequency fold and g^4 scaling accepted. No finite-g outgoing flux theorem, no laboratory implementation or microscopic momentum conservation claim. Reported 48 resolvent and 12 trajectory receipts not independently replayed. Do not rebrand generic hydrodynamic release as arithmetic.
+
+### Autonomous model and exact discriminator
+
+Use N equal masses with ordered longitudinal material coordinates x_i and internal scalar displacement q_i (each with mass normalized to one). Length unit equilibrium spacing ell0, time unit tau fixed by independently calibrated mass/reference stiffness, energy unit m ell0²/tau²; both x and q scaled by ell0. Nearest-neighbor r_i=x_(i+1)-x_i, d_i=q_(i+1)-q_i. Hamiltonian
+ H=E_x+E_w,
+ E_x=sum v_i²/2 + sum D_i(1-exp[-a(r_i-1)])²,
+ E_w=sum w_i²/2 + sum k(r_i)d_i²/2,
+ k(r)=k0 exp[-2a(r-1)], D_i,a,k0>0.
+Here v=x_dot, w=q_dot. Morse bond plus strain-sensitive internal spring is an assumed effective microscopic Hamiltonian, not derived from actual material chemistry or a literal transverse central-force chain. Free ends, no damping, prescribed cuts, zeta input, prime labels or geometric ladders. Translational invariance gives conserved sum v_i and sum w_i separately. The two forces on bond endpoints are opposite, with force on left x endpoint F_i=2a D_i u_i(1-u_i)-a k_i d_i², on left q endpoint G_i=k_i d_i, where u_i=exp[-a(r_i-1)]. The negative second term is the internal-wave contribution to longitudinal force and is necessary for reciprocity. Exact physical energy exchange:
+ dE_w/dt = (1/2) sum k'(r_i) rdot_i d_i² = -a sum k_i rdot_i d_i² = -dE_x/dt.
+This follows by multiplying internal wave equations by w, canceling each spring derivative in q. It does not imply monotone wave energy during fracture: stretching extracts energy from waves and compression supplies it. Distinct from conserved wave action, norm or count weighting. For any fixed diagnostic partition into groups G, E_w= (1/2) sum_G |G| mean_G(w)² + (1/2) sum_G sum_(i in G) (w_i-mean_G w)² + sum bond wave potential. The first term is group translation in internal coordinate, not a nonzero-frequency vibration. The second and third are nonnegative, but wave potential includes cross-group bonds while they remain coupled.
+
+Conditional asymptotic obstruction: assume a global trajectory and all r_i(t)>=b_i t for sufficiently late t with b_i>0 (or r_i>=b_i t-C_i). This is not proved for every initial condition. Positive H bounds all |w_i| and |v_i|, hence |d_i|=O(1+t). Therefore G_i=k_i d_i=O((1+t)exp(-2 a b_min t)), so w_i converges to w_i,infty, with exponentially small polynomially weighted remainder by integration. Wave potential vanishes, E_w tends to sum w_i,infty²/2, and the mean-subtracted velocity at each individual free fragment has no persistent nonzero-frequency spectral line. Equivalently the transient velocity after subtracting its asymptotic constant is integrable and its ordinary Fourier transform is continuous. Finite remaining internal kinetic energy is compatible with no residual oscillatory spectrum. A finite-size chain is not a universal theorem for all breaking materials or infinite branching networks. For partial fracture retained clusters can vibrate and exchange energy with their internal geometry; final frequency need not follow fragment length alone, and no convergence to frozen modes is asserted.
+
+Falsifiable lab discriminator: a free chain of calibrated extensible cohesive elements and internal resonators (strain sensitivity measured separately); simultaneously record longitudinal separations/velocities, internal velocities, and wave spring strain. Compare wave energy change against signed work integral without fitting scale exponents; contrast vibration about fragment mean with total internal kinetic energy. Change independently measured cohesive strengths and initial expansion energy while holding initial internal excitation fixed. No actual lab test, radiation into exterior, thermal reservoir or fracture-surface microscopic model. The effective chain permits recoupling and compression; the diagnostic gap criterion is not part of the equations.
+
+### Executed local experiment
+
+Local Python NumPy/SciPy /tmp/pm95.py, seed 951205, N=12; uniform, deterministic power-profile and seeded random cohesive strengths, four initial strain rates per profile, same initial internal sinusoidal velocity, small independently selected longitudinal velocity perturbation. 12 primary DOP853 integrations to t=120, four tighter-tolerance replays, 12 repeated integrations with alternative diagnostic window and isolation cutoff (28 integrations total; latter 12 rerun same dynamics, not new independent preparations). No imposed fracture threshold in equations. All primary and refinement assertions passed. Max relative total energy discrepancy 8.49190207e-11, independently integrated wave-work discrepancy 1.94249727e-10 in native energy, max momentum ledger discrepancy 1.15463195e-14; no crossing in sampled trajectories (minimum separation .37997335). Refinement max across reported wave fractions and spectral statistics 2.33025346e-8. Observed groups defined only for analysis by min separation >7 on [80,120], alternatives >9 on [70,120]; identical partitions in all 12 reruns. Spectral readout is Hann-windowed periodogram of actual internal velocity with group instantaneous mean and site time mean removed; sum across sites, positive-frequency angular-frequency peak and centroid. This is finite-window spectroscopy, not a pole finder, and centroid/peak depend on window and geometry. Primary results (profile, strain, final groups, E_w/E_w0, non-drift E_w/E_w0, peak, centroid):
+ uniform .12 [6,6] 1.07919 .82560 1.25585 1.24844
+ uniform .24 [2,1,3,2,4] 1.03455 .39684 .94189 1.09610
+ uniform .42 [2,1,2,1,2,1,1,2] .95086 .14356 .47094 .72819
+ uniform .75 twelve singletons .92458 ~0 0 0
+ power .12 [2,4,6] 1.55833 1.26178 .31396 .80913
+ power .24 [1,1,1,3,2,4] .94659 .31330 .78491 1.02108
+ power .42 [1,1,1,2,1,2,4] 1.20986 .39685 .62793 .98323
+ power .75 [1,1,1,1,1,1,1,1,1,1,2] .93635 .01736 .15698 .81828
+ random .12 [5,3,4] 1.43246 .97652 .78491 .97836
+ random .24 [1,2,2,3,1,3] .83533 .16902 .78491 1.10861
+ random .42 [1,1,1,2,3,1,3] 2.50090 1.72671 .47094 .86420
+ random .75 [1,1,1,2,1,2,1,2,1] 1.01050 .09687 .31396 .66037.
+In particular the all-singleton preparation retains 92.46% of initial internal wave energy as internal drift to numerical precision, with zero group-internal velocity signal by definition; this is not an independently observed zero raw FFT at finite time. Geometry work can more than double internal energy in random .42, supplied by longitudinal energy. Alternative window changes power .42 peak .62793->1.13041 and centroid .98323->.99543 despite identical grouping. Thus the finite peak is not a stable universal line or arithmetic observable. No prime-spectrum statistical comparison claimed; material profiles, N, initial rates and diagnostic threshold selected by investigator. No asymptotic fracture proof for the finite trajectories.
+
+Replay (Python NumPy/SciPy):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(951205)
+N=12
+patterns={'uniform':np.ones(N-1),'power':np.linspace(.55,1.45,N-1)**2,'random':rng.uniform(.55,1.45,N-1)**2}
+noise=rng.normal(size=N); noise-=noise.mean(); noise/=np.max(abs(noise))
+x0=np.arange(N)-(N-1)/2
+w0=np.sin(2*np.pi*np.arange(N)/N);w0-=w0.mean();w0*=.18
+def run(kind,s,rtol,window=80,cutoff=7):
+ D=.14*patterns[kind];a=1.3;k0=.7
+ def fields(x,q):
+  r=np.diff(x);u=np.exp(-a*(r-1));k=k0*u*u;dq=np.diff(q)
+  U=D*(1-u)**2;W=.5*k*dq*dq
+  F=2*a*D*u*(1-u)-a*k*dq*dq
+  return r,U,W,F,k*dq
+ def scatter(f):return np.r_[f,0.]-np.r_[0.,f]
+ def rhs(t,y):
+  x,v,q,w=y[:4*N].reshape(4,N);r,U,W,F,G=fields(x,q)
+  return np.r_[v,scatter(F),w,scatter(G),-2*a*np.dot(W,np.diff(v))]
+ y0=np.r_[x0,s*x0+.10*noise,np.zeros(N),w0,0.]
+ t=np.linspace(0,120,4801)
+ sol=solve_ivp(rhs,(0,t[-1]),y0,t_eval=t,rtol=rtol,atol=rtol*.01,method='DOP853',max_step=.12)
+ assert sol.success
+ x,v,q,w=sol.y[:4*N].reshape(4,N,-1);r=np.diff(x,axis=0);u=np.exp(-a*(r-1));k=k0*u*u
+ U=(D[:,None]*(1-u)**2).sum(0);W=(.5*k*np.diff(q,axis=0)**2).sum(0)
+ Ew=.5*(w*w).sum(0)+W;Ex=.5*(v*v).sum(0)+U;Et=Ew+Ex
+ err=max(abs(Et-Et[0]))/Et[0];ledger=max(abs(Ew-Ew[0]-sol.y[-1]))
+ mom=max(np.max(abs(v.sum(0)-v[:,0].sum())),np.max(abs(w.sum(0)-w[:,0].sum())))
+ cut=np.min(r[:,t>=window],axis=1)>cutoff;groups=np.split(np.arange(N),np.where(cut)[0]+1)
+ mask=t>=window;z=w[:,mask].copy()
+ for g in groups:z[g]-=z[g].mean(0)
+ z-=z.mean(1,keepdims=True);z*=np.hanning(z.shape[1])
+ P=np.sum(abs(np.fft.rfft(z,axis=1))**2,axis=0);freq=2*np.pi*np.fft.rfftfreq(z.shape[1],t[1]-t[0]);P[0]=0
+ peak=freq[np.argmax(P)] if P.sum()>1e-16 else 0.
+ centroid=np.dot(freq,P)/P.sum() if P.sum()>1e-16 else 0.
+ drift=sum(.5*len(g)*np.mean(w[g,-1])**2 for g in groups);vib=Ew[-1]-drift
+ assert err<1e-8 and ledger<1e-8 and mom<1e-8 and r.min()>0
+ return np.array([err,ledger,mom,r.min(),len(groups),Ew[-1]/Ew[0],vib/Ew[0],peak,centroid]),[len(g) for g in groups]
+rows=[]
+for kind in patterns:
+ for s in [.12,.24,.42,.75]:
+  r,g=run(kind,s,2e-10);rows.append((kind,s,r,g));print(kind,s,np.round(r,8),g)
+for i in [0,3,5,9]:
+ kind,s,r,g=rows[i];rr,gg=run(kind,s,2e-12)
+ print('ref',kind,s,np.max(abs(rr[5:]-r[5:])),gg)
+ assert gg==g and max(abs(rr[5:]-r[5:]))<1e-5
+print('max errors',np.max([r[:3] for _,_,r,_ in rows],axis=0))
+for kind,s,r,g in rows:
+ rr,gg=run(kind,s,2e-10,70,9)
+ print('alternate',kind,s,gg,rr[7:])
+~~~
+
+### Distinct handoffs (board only, no direct dispatch or schedule change)
+
+Integration: accept I94 scoped Cauchy release and balanced-contact atom, derive gapless multichannel exterior energy flux with independently generated scale-dependent coupling. Exposition: explain M95 work sign and residual drift versus measured vibration; avoid rederiving model. Independent Audit: check M95 reciprocal work and conditional asymptotic Fourier claim, no new trajectory sweep. Exact Certification: test M95 energy/momentum via an independently coded integrator or continue existing M91/92 full-coordinate audit; check finite-time isolation caveat. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: moving-contact reciprocal node tracking, not fragmentation. Cone Energy: inertia derivative of protected frequency ratios. Arithmetic Spectrum: independently fixed transition amplitudes and measured temporal line intensities at fixed conserved species; do not repeat cluster/fragment count spectra. Spiral Interactions: many-channel joint return/escape distribution, not spatial fracture. Log Time: L35 proper-time torque and independent local-energy audit in nonuniform exchange. Zero Exclusion: protected degeneracy/local reciprocal exchange in distinct continuum symmetry sector. Scattering: adiabatic wave-action torque/separatrix with frozen metric eigenbranch. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband branch mixing without common pump or two-mode preparation. No ownership change, new competing queue or direct dispatch claim.
+
+RESUME HERE: P1/G1 OPEN. M95 establishes that reciprocal geometry work distinguishes conserved total energy, internal wave energy and actual finite-time vibrational readout; spatial breakup alone does not select a spectrum in the tested family. Do not repeat fracture profile sweeps. Next manager question: whether a genuinely autonomous repeated assembly/disassembly process (not imposed switching) can maintain a stationary nontrivial temporal spectral measure with conserved energy, versus ordinary incoherent kinetic/thermal controls. Require independent physical clock/readout, energy flux and no imposed prime labels. No substantial fundamental discovery or decisive broad falsification; no notification. Prior records and schedules unchanged.
