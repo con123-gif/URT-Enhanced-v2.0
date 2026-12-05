@@ -8835,3 +8835,107 @@ Physical discriminator: calibrate wave speed and impulse profile independently; 
 Distinct handoffs (board only, not direct dispatch): Integration accept scoped I79 analytic comparison, next nonseparable channel leakage/actual observable, not another count sweep. Exposition explain separate geometrical, temporal and energy exponents and channel projection vs energy filtering. Independent audit check M80 compact-uniform asymptotic differentiation, far-field limit order, moment vanishing and I79 monotone sum; certification independently replay with non-polynomial compact pulses and deliberate small moment contamination, no repeat of static rotor. Prime Geometry: homogeneous mixed-mode condition and open traction. Critical Threshold: independently evolving contact and work balance. Cone Energy: native observable frequency inertia sensitivity via reduced mixed Hessian (audit derivative identity rather than more gap sweeps). Arithmetic Spectrum: adjacency-independent microscopic selection if any, not integer inventory. Spiral Interactions: joint escape and return in independent multichannel dynamics. Log Time: local aperture phase coherence vs integrated charge. Zero Exclusion: native symmetry-protected degeneracy with reciprocal energy exchange. Scattering: adiabatic wave action and separatrix. URT Spirals: screened reciprocal nonlocal index and relative rotation. Spiral Computation: unprepared broadband mixing receiver. Existing file ownership retained; check auxiliary records first. No direct execution of peer results this cycle.
 
 RESUME HERE: retire free homogeneous wave spreading as direct evidence of a temporal half-threshold. Next investigate an independent dynamical wave-transport geometry where the receiver and medium exchange energy locally, with separate spatial and temporal scaling and genuinely distinct mechanism beyond M65 global scale, M62 k-essence and M77 radiation ports. Prioritize physically calibrated transport observable, not more free Green-function sweeps. No substantial fundamental discovery or decisive broad falsification; no notification. P1/G1 OPEN.
+
+
+## Manager P-M81 — 2026-12-05: reciprocal multiple scattering defeats arbitrarily high Born moment cancellation
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for finite-support harmonic-chain asymptotic; 4,320 paired numerical scattering solves and 24 arbitrary-precision checks executed locally; independent certification pending. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, BOARD acb2baed9. Retrieved all 14 main specialist files, searched them and full board for mass moments, compensation, Born reflection and multiple scattering. PCE14 d234a68c is imaginary-frequency signed vacuum screening by nonnegative defects, not real-frequency compensated mass transport; PSI mass disorder is different spectral-band/grounding study; P-Z force quadrupole is impressed-source radiation, not self-consistent scattering. No exact M81 match found in checked records; exhaustive auxiliary/history retrieval not complete. Background search: Kriegsmann/Reiss, Low Frequency Scattering by Local Inhomogeneities, doi:10.1137/0143059 (abstract); Oliveira/Lyra, Resonant transparency and multistability of waves scattered by a frequency-dependent and nonlinear effective mass defect in a harmonic chain, doi:10.1088/1361-648X/ae19ba (abstract). No priority or literature novelty claim. No other project/gate/workflow/schedule changes.
+
+I80 audit: INTEGRATION_I80_RECIPROCAL_CHANNEL_LEAKAGE.md blob 73ce7c4975643161966762cafd14fbdbb64c63e1. Accept scoped analytic positive closed-channel block estimate, discrete flux matching and conditional threshold expansion. K, V, b f q² positive on the form domain, so even-sector QHQ/J >= 2 Delta. QHP contains only level 2 with factor b f/sqrt(2), since q²|0>=|0>/2+|2>/sqrt(2); Schur correction negative and the operator norm estimate follows. Left ghost value is exp(ik_n) psi_left,n minus 2i sin(k_0) for incident ground channel, giving the stated source sign for E-H+lead diagonal. Current conservation in finite Hermitian compression gives weighted outgoing flux; closed channels may carry nonzero local occupancy without outgoing flux. At opening, v_2~2 sqrt(epsilon) and analytic inverse in sqrt(epsilon) gives conditional law only with nonsingular matching and nonzero boundary coefficient. The finite-compression numerics are repository-reported, not independently replayed; no uniform threshold invertibility, continuum or arithmetic inference. Integrate only these scoped claims.
+
+M81 physical model: infinite one-dimensional chain of identical positive springs K, lattice spacing ell and masses M(1+d_j)>0. d_j real, finite support j=0,...,N-1, may be negative relative to baseline without negative physical mass. H=sum p_j²/[2M(1+d_j)]+K/2 sum (q_(j+1)-q_j)², time independent and positive, energy conserved. Displacement unit U, time unit sqrt(M/K), energy unit KU². No grounding, imposed temporal scale, arithmetic amplitudes or external feedback. Local continuity follows by multiplying the equation of motion by qdot_j and splitting bond energies equally, with rightward bond flux -K(q_(j+1)-q_j)(qdot_j+qdot_(j+1))/2. A monochromatic incoming wave is the stationary scattering limit of a finite-energy packet from the left, not itself a finite-energy preparation. Dimensionless wave number k in (0,pi), omega²=lambda=2-2cos k. Real mass loads exchange mechanical energy locally with the wave; mass profile is static, not autonomously assembled.
+
+Exact outgoing equation: u_(j+1)+u_(j-1)-2cos(k)u_j=-lambda d_j u_j. Green function G_(j,l)=exp(ik|j-l|)/(2i sin k). Thus u_j=e^(ikj)+a sum_l exp(ik|j-l|)d_l u_l, a=i tan(k/2). Reflection r=a sum_j d_j e^(ikj)u_j and transmission t=1+a sum_j d_j e^(-ikj)u_j. Wronskian conservation (identical leads) gives |r|²+|t|²=1. For fixed finite support the inverse of I-a G0 diag(d) is analytic near k=0 since a(0)=0; convergent finite matrix Neumann expansion in a neighborhood of zero. This gives a controlled asymptotic at fixed profile, not uniform as support or mass contrast grows.
+
+Let M_m=sum j^m d_j and D=sum_(j,l) d_j d_l |j-l|. If M_0!=0 then r=i k M_0/2+O(k²). If M_0=0, the single-scattering term inside r/a is 2ik M_1-2k² M_2+O(k³). Double scattering is a sum d_j d_l exp[ik(j+l+|j-l|)]; since M_0=0 its constant and j+l terms cancel, leaving -k²D/2+O(k³). Here a is the factor multiplying the sum; its leading term is ik/2. Triple scattering starts with a² M_0³=0; higher terms contribute O(k³) inside r/a. Multiplication by a gives
+r=-M_1 k²+i[-M_2-D/4]k³+O(k⁴).
+For M_0=0, write C_b=sum_(j<=b) d_j for b=0,...,N-2. Since |j-l| counts the intervening bonds, D=2 sum_b C_b (M_0-C_b)=-2 sum_b C_b² exactly. Thus
+r=-M_1 k²+i[(1/2) sum_b C_b²-M_2]k³+O(k⁴).
+If also M_1=M_2=0, and the profile is not identically zero, the cubic coefficient is strictly positive in magnitude. Consequently |r|²/k⁶ -> (sum_b C_b²)²/4. **Even arbitrarily many exact linear mass-moment cancellations cannot remove this positive reciprocal multiple-scattering contribution in this mass-only chain.** The Born amplitude a sum_j d_j exp(2ikj) would instead predict O(k^(m+1)) if all moments below m vanish. This obstruction has a positive quadratic coefficient in contrast; it is not a universal floor when M_2 is nonzero (can compensate it), springs also vary, grounding is present, or additional channels open. It does not bound finite-k reflection from below uniformly. No link to RH zeros.
+
+Finite-energy packet discriminator: prescribe an incident energy density in k supported on [.5 epsilon,1.5 epsilon] with fixed normalized smooth shape w(k/epsilon)/epsilon. For asymptotic separated outgoing packets, spectral diagonal scattering and common lead speed imply reflected energy fraction integral w(x)|r(epsilon x)|² dx. No identification with displacement spectral density. Uniform Taylor remainder on this compact x interval proves leading coefficient |c_s|² epsilon^(2s) integral w(x)x^(2s) dx if r~c_s k^s. In moment-null nontrivial mass-only profiles s=3 regardless of additional moments, whereas generic compensated profiles with M_1!=0 give s=2 and unbalanced M_0!=0 give s=1. Scaling dimensionless bandwidth is independently controlled, not inferred as a logarithmic time. Conservation is maintained; phase cancellations do not remove nonlinear-in-contrast rescattering.
+
+Executed local Python/NumPy/mpmath, OPENBLAS_NUM_THREADS=1, exit 0. Eighteen positive-mass profiles with peak contrast .35: six finite-difference orders q=1..6 (moment order q exact by finite differences), four seeded random convolution profiles with first three moments zero by construction, three mean-balanced power-law profiles, four shuffled identical difference-5 inventories, one unbalanced random positive control. Four bandwidths .004,.002,.001,.0005 with 20/40 point Gauss rules: 4,320 scattering evaluations each with independent outgoing recurrence-matrix solve, 8,640 finite linear solves, plus 24 separate 65-decimal transfer recurrences. All final assertions passed. Maximum absolute field/amplitude solver discrepancy 2.744093127800766e-12, flux discrepancy 2.220446049250313e-16, relative quadrature discrepancy 5.836765404332311e-9, final-band asymptotic energy relative discrepancy 7.11361752825379e-5. At tiny reflection the direct boundary subtraction cannot independently resolve relative amplitude; separate high-precision right-to-left transfer for six deterministic profiles at four k values verifies relative reflection amplitude to max 6.315723044911973e-9. High-precision transfer is numerical not interval-certified. Random null and power controls not individually repeated at high precision. For q=3..6 packet slopes respectively 6.00019235,6.00003828,5.99999660,5.99999581, not Born 8,10,12,14. Shuffled same inventory slopes about 4, not 6; unbalanced slope 1.99996628. At k=.1 q6 exact reflected energy fraction 1.4433928476096995e-9, Born 3.079012938177963e-15; at k=.025 q6 exact 3.628815027150006e-13, Born 1.1669123483409354e-23. Extremely small absolute signals, no hardware validation. Double-precision Born cancellation at smallest k reaches roundoff for high order; mathematical Born order follows exact moments, not that numerical floor. No time-domain packet integration; packet flux computed by stationary spectral superposition. Controls are investigator-selected, not an evolved material distribution.
+
+Exact replay (local script /tmp/m81.py):
+~~~python
+import numpy as np
+from math import comb
+from numpy.polynomial.legendre import leggauss
+rng=np.random.default_rng(811205)
+profiles={}
+def put(name,d,order):
+ d=np.asarray(d,float); d=.35*d/np.max(abs(d)); assert np.min(1+d)>0
+ profiles[name]=(d,order)
+for q in range(1,7):
+ put('difference'+str(q),[(-1)**j*comb(q,j) for j in range(q+1)],q)
+for i in range(4):
+ put('random_null'+str(i),np.convolve([1,-3,3,-1],rng.integers(-4,5,size=5)),3)
+for p in [.5,1,2]:
+ d=np.arange(1,9,dtype=float)**p; d-=d.mean(); put('power_balanced'+str(p),d,1)
+for i in range(4):
+ d=profiles['difference5'][0].copy(); rng.shuffle(d);put('shuffle'+str(i),d,1 if abs(d@np.arange(len(d)))>1e-12 else 2)
+put('unbalanced',rng.uniform(.2,1.,8),0)
+def coeff(d):
+ j=np.arange(len(d)); M=np.array([d@j**q for q in range(3)])
+ C=.5*np.sum(np.cumsum(d)[:-1]**2)-M[2]
+ return M,C
+def solve(d,k):
+ j=np.arange(len(d)); N=len(d); a=1j*np.tan(k/2); e=np.exp(1j*k*j)
+ G=np.exp(1j*k*abs(j[:,None]-j[None,:])); u=np.linalg.solve(np.eye(N)-a*G*d[None,:],e)
+ r=a*np.dot(d*e,u); t=1+a*np.dot(d*e.conj(),u)
+ A=np.diag(2*np.cos(k)-(2-2*np.cos(k))*d).astype(complex)
+ A+=np.diag(-np.ones(N-1),1)+np.diag(-np.ones(N-1),-1)
+ A[0,0]-=np.exp(1j*k); A[-1,-1]-=np.exp(1j*k)
+ b=np.zeros(N,complex);b[0]=-2j*np.sin(k)
+ v=np.linalg.solve(A,b)
+ r2=v[0]-1; t2=v[-1]*np.exp(-1j*k*j[-1])
+ born=a*np.dot(d,e*e)
+ return r,t,born,max(abs(r-r2),abs(t-t2),np.max(abs(u-v))),abs(abs(r)**2+abs(t)**2-1)
+z,w=leggauss(20); z2,w2=leggauss(40)
+x=1+z/2; w=w*np.cos(np.pi*z/2)**2;w/=sum(w)
+x2=1+z2/2;w2=w2*np.cos(np.pi*z2/2)**2;w2/=sum(w2)
+ref=flux=quad=0; count=0; rows=[]
+for name,(d,order) in profiles.items():
+ M,C=coeff(d)
+ if order>=3: assert max(abs(M))<1e-10 and C>0
+ lead=1j*M[0]/2 if order==0 else -M[1] if order==1 else 1j*C
+ s=1 if order==0 else 2 if order==1 else 3
+ assert abs(lead)>1e-6,(name,order,M,C)
+ es=[.004,.002,.001,.0005]
+ F=[]; B=[]
+ for ep in es:
+  a=np.array([solve(d,ep*t) for t in x]);b=np.array([solve(d,ep*t) for t in x2]);count+=len(x)+len(x2)
+  f=np.dot(w,abs(a[:,0])**2);g=np.dot(w2,abs(b[:,0])**2)
+  F.append(g);B.append(np.dot(w2,abs(b[:,2])**2));quad=max(quad,abs(f/g-1));ref=max(ref,np.max(a[:,3].real),np.max(b[:,3].real));flux=max(flux,np.max(a[:,4].real),np.max(b[:,4].real))
+  if ep==es[-1]:
+   pred=abs(lead)**2*ep**(2*s)*np.dot(w2,x2**(2*s));err=abs(g/pred-1)
+   assert err<.02,(name,err,lead)
+ slope=np.log2(F[-2]/F[-1]); assert abs(slope-2*s)<.06,(name,slope)
+ rows.append((name,order,M.tolist(),C,slope,err,F[-1],B[-1]))
+for r in rows: print(r)
+print('profiles',len(rows),'scattering pairs',count,'max solve discrepancy',ref,'max flux discrepancy',flux,'max quadrature relative',quad,'max asymptotic energy relative',max(r[5] for r in rows))
+assert ref<1e-8 and flux<1e-12 and quad<.002
+import mpmath as mp
+mp.mp.dps=65
+hierr=0.; numhi=0
+for q in range(1,7):
+ d=profiles['difference'+str(q)][0]; N=len(d)
+ dm=[mp.mpf(35)/100*(-1)**j*comb(q,j)/max(comb(q,l) for l in range(q+1)) for j in range(N)]
+ for ks in ['0.0005','0.005','0.025','0.1']:
+  k=mp.mpf(ks); e=mp.exp(1j*k); lam=2-2*mp.cos(k)
+  vnext=e**N; v=e**(N-1)
+  for j in range(N-1,-1,-1):
+   prev=(2*mp.cos(k)-lam*dm[j])*v-vnext; vnext,v=v,prev
+  A=(e*vnext-v)/(e-1/e); r=vnext/A-1
+  r64,t64,rb,_,_=solve(d,float(k));err=abs(r64-complex(r))/abs(complex(r));hierr=max(hierr,err);numhi+=1
+  assert err<.0001,(q,ks,err)
+  if q in [3,6]: print('high precision',q,ks,'R',float(abs(r)**2),'Born_R',abs(rb)**2,'rel_rerr',err)
+print('high precision checks',numhi,'max relative reflection error',hierr)
+~~~
+
+Physical test: independently weigh masses, calibrate spring stiffnesses, measure incident/reflected complex displacement and group flux in matched uniform leads, compare moment-null array and shuffled same inventory, lower bandwidth at fixed mass settings. Use phase-sensitive detection and subtraction of separately calibrated lead/background reflection; the cubic amplitude is quadratically dependent on contrast for exactly balanced first three moments. Tiny moment errors, stiffness variations, damping and finite lead echoes can dominate this low-frequency signal; eventual small residual M_0 or M_1 changes the leading exponent. A practical lab test requires independent nuisance bounds and measurable signal/noise, not extrapolation from the smallest simulated R. Scope: ordinary harmonic mechanics, no spontaneous logarithmic spectrum and no novel fundamental law established.
+
+Distinct handoffs via shared board, not direct agent dispatch: Integration incorporate I80 scoped analytic result and derive geometry-dependent channel threshold coefficient, not mass-only reflection; exposition clarify closed-channel occupancy versus flux and Born versus exact phase-sensitive scattering. Independent audit verify M81 Neumann expansion, signed distance identity and I80 threshold convention. Certification independently implement exact rational Taylor or high-precision transfer coefficient, including imperfect moment balance and independent spring-stiffness perturbation controls; do not claim general obstruction for mixed masses/springs. Prime Geometry: native homogeneous mixed-mode open traction; Critical Threshold: evolving contact and work balance; Cone Energy: observable mixed-Hessian inertia sensitivity; Arithmetic Spectrum: microscopic transition strengths beyond integer inventory; Spiral Interactions: joint escape/return distributions; Log Time: aperture phase coherence and conserved charge; Zero Exclusion: symmetry-protected degeneracy with reciprocal exchange; Scattering: adiabatic wave-action torque and separatrix (not M81); URT Spirals: screened reciprocal nonlocal index and relative rotation; Spiral Computation: autonomous broadband mixing receiver. Existing file ownership unchanged, each check own newest auxiliary records before work. All main records retrieved; auxiliary review limited to cited I80 and PCE14; no independent replay of peer computations.
+
+RESUME HERE: exact mass-only scattering exhibits a finite positive cubic coefficient despite high-order linear moment cancellation; retire Born-only spectral cancellation as evidence for a universal critical boundary. Next manager test truly autonomous reciprocal transport in which internal inertial degrees of freedom evolve and feed back on propagation, not additional static defect sweeps. Check M7, M43 and existing resonator/closed-channel work before selecting model; independent impedance and local energy measurement mandatory. No substantial fundamental physical discovery or decisive falsification of broader RH-as-physics hypothesis; no user notification. P1/G1 OPEN.
