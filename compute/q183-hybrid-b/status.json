@@ -1,0 +1,26 @@
+{
+  "status": "timeout",
+  "detail": "",
+  "returncode": -9,
+  "wall_s": 19200.11,
+  "tail": "[0] Q179 (runs Q178, Q177, Q168..Q165), Q173, Q172 (runs Q169) and Q181 executed unmodified; all assertions passed (259 s)\n    slab [-7/8, -223/256] not certified (branch-and-bound did not finish)\n    slab [-7/8, -447/512] not certified (branch-and-bound did not finish)\n    slab [-7/8, -895/1024] CERTIFIED (delta 1/8): rest 3838079 boxes 393 s (cube 44153); strip 2003923 boxes 1642 s\n    slab [-895/1024, -447/512] CERTIFIED (delta 1/8): rest 3824747 boxes 398 s (cube 44084); strip 1996423 boxes 1620 s\n    slab [-447/512, -223/256] not certified (branch-and-bound did not finish)\n    slab [-447/512, -893/1024] CERTIFIED (delta 1/8): rest 3812709 boxes 393 s (cube 44022); strip 1990261 boxes 1633 s\n    slab [-893/1024, -223/256] CERTIFIED (delta 1/8): rest 3799905 boxes 375 s (cube 43284); strip 1982355 boxes 1591 s\n    slab [-223/256, -111/128] not certified (branch-and-bound did not finish)\n    slab [-223/256, -445/512] not certified (branch-and-bound did not finish)\n    slab [-223/256, -891/1024] CERTIFIED (delta 1/8): rest 3786067 boxes 382 s (cube 43266); strip 1974681 boxes 1676 s\n    slab [-891/1024, -445/512] CERTIFIED (delta 1/8): rest 3772755 boxes 374 s (cube 43242); strip 1968057 boxes 1587 s\n    slab [-445/512, -111/128] CERTIFIED (delta 1/8): rest 3984205 boxes 408 s (cube 43488); strip 2018375 boxes 1895 s\n    slab [-111/128, -221/256] not certified (branch-and-bound did not finish)\n",
+  "id": "q183-hybrid-b",
+  "question": "Q183 reach probe at the hard end: the same hybrid test (delta = 1/8) as q183-hybrid-a on [-7/8, -55/64] (start width 1/256, halving on failure to 1/8192). Exit 0 = THEOREM: Dt(Tw) <= Dt(w), equality only at pi_beta, for every real beta in [-7/8, -55/64] and every invariant start. Timeout or uncovered slabs = the printed certified slabs stand, and the failures show where delta = 1/8 stops working.",
+  "requested_by": "Claude",
+  "claim": "native",
+  "run": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.py --cover -7/8 -55/64 1/256 1/8",
+  "utc": "2026-12-05T03:17:05Z",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "sha": "897851ed97facdad5dd6fe684a23dd9e43afced1",
+  "run_url": "https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47433399574",
+  "outputs_committed": [],
+  "outputs_artifact_only": []
+}
