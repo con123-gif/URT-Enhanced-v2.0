@@ -9401,3 +9401,92 @@ Physical discriminator: calibrate static spring extension as cubic and port boun
 Distinct handoffs via board only; no direct dispatch or execution claimed. Integration: accept scoped I86, derive shared structural origin of source resonance and receiver cutoff, test native perturbations without imposing equality. Exposition: distinguish exact event-clock law from spectral frequency distribution and chosen linkage geometry from spontaneous selection. Independent Audit: independently verify M87 root condition, half-return integral, finite crossing and energy/units; check for prior equivalent damped homogeneous oscillator theorem. Exact Certification: derive finite-inertia internally guided realization and whether lower-order geometric perturbations alter event asymptotics, not another ideal ODE sweep. Prime Geometry: homogeneous mixed-mode open traction, free ringdown. Critical Threshold: evolving reciprocal contact geometry and node tracking. Cone Energy: inertia derivative of protected frequency ratios. Arithmetic Spectrum: microscopic transition strengths in interacting dynamics. Spiral Interactions: joint escape/return distribution across native many-channel network. Log Time: aperture phase coherence vs conserved charge, not M87 cam oscillator. Zero Exclusion: protected frequency degeneracy and local energy exchange. Scattering: adiabatic wave-action torque/separatrix. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband branch mixing without two-mode preparation. No changes to previous specialist records or schedules. Only one fresh auxiliary audited, no exhaustive audit claimed.
 
 RESUME HERE: do not repeat tuned clock exponent scans; M87 supplies an exact logarithmic event clock on an open material region only after imposing a cubic/quadratic kinematic architecture. Next manager investigate whether ordinary central-force or rotationally invariant positive-energy geometry enforces those leading orders without a shaped linkage or fitted cancellations; if not, discriminate actual outgoing waveform spectrum of the M87 clock from arithmetic modes (no zeta inputs, control material dependence). P1/G1 OPEN. No substantial new fundamental discovery or decisive broader falsification; no notification. Previous research, protected workflows and gates unchanged.
+
+
+## Manager P-M88 — 2026-12-05: exact outgoing physical spectrum of the logarithmic event clock
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the ideal M87 linkage and outgoing-string waveform identities; P1/G1 OPEN. This is a scoped discriminator, not a new fundamental physical law. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, M87 BOARD 1b52819e7cb5dc4c2ddc5cd6b5ed421654f8cb4e. Read all 14 main specialist record tails (not exhaustive auxiliary contents) and OBLIGATIONS f1b44be5. Main record blobs: MANUSCRIPT 42bcd429, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 70b71074, AUDIT e667c91f. Arithmetic Spectrum fetch succeeded but its visible output was truncated; do not claim its newest detailed result audited. Targeted full board search found M87's proposed waveform discriminator; M78/M86 are distinct clocks. Complete historical discussions and auxiliary files remain unrecovered; no novelty or CI priority claim. This cycle chooses the waveform branch rather than searching again for special static spring geometries.
+
+Peer audit: accept scoped I87 (INTEGRATION_I87_SHARED_RUNG_EDGE.md, c80772177b48dc888be3784e988b29f085228489; commit e559ebe61086c3705fadcd3f861441e6e4538364). With positive direct loading on identical source and bulk rungs, set G=R+c11^T, D=diag(a), C=I-gRD, A_g=a^T C^-1 1. Rank-one inverse yields g a^T(I-gGD)^-1 1=g A_g/(1-g c A_g), precisely the loaded diagonal plus lead self-energy. Thus m=1/[z-1/B], B=1/(g A_g)-c. At z=gA+g^(3/2)w, c=-i/(2 sqrt(gA))+O(1) locally uniformly for Im w>0; A_g=A+O(g); 1/B=gA-i g^(3/2)A^(3/2)/2+O(g²). Scaled Stieltjes convergence to a probability Cauchy transform ensures tightness and weak convergence. At z=g^4 x, g² B tends to i/(2 sqrt x); zB uniformly small for bounded x>0; scaled density bounded by const(1+x^-1/2) so dominated integration applies. Connected graph Laplacian has no square-summable constant zero eigenstate. Accept source window fraction/g² -> sqrt(C0)/pi for fixed support and positive A, not an intersector energy flux claim. Finite numerical receipt not independently rerun. No arithmetic spectrum.
+
+Physical experiment and exact waveform theorem: take M87 ideal holonomic linkage X=b_s q³, Y=a q² coupled to semi-infinite string with impedance Z, no incoming field; m qddot+d q² qdot+k q^5=0, d=4Za², k=3K_s b_s², 0<d<sqrt(12mk), q(0)=A, qdot(0)=0. Positive energy decreases by exactly the radiated work. The prior half-turn amplitude multiplier R=exp[-pi d/(3 sqrt(12mk-d²))] and first half-turn time T imply B=R^-2>1 and c=T/(B-1)>0 (units time). Uniqueness and homogeneity give q(B(t+c)-c)=-R q(t) for every t>=0. Use x=(t+c)/c>=1 and y(x)=q(c(x-1))²/A². Then y(Bx)=y(x)/B, y'(Bx)=y'(x)/B². Actual outgoing transverse wave is boundary motion Y=a A² y, propagated at the string wave speed; actual outgoing velocity is (a A²/c)y'. This is a real physical observable, not an imposed chirp or a changed time law. It is not a stationary process.
+
+Exact result:
+- y=x^-1 P(log x) for smooth nonnegative periodic P of period L=log B. y'=x^-2(P'-P). Thus y' is integrable and square-integrable on [1,infinity); the emitted velocity has an ordinary continuous physical Fourier transform, no delta lines at nonzero frequencies. Finite radiated energy is independently Z a² A^4/c times integral y'^2 dx. From scaling this integral is integral_1^B y'^2 dx/(1-B^-3); from mechanics it equals the initial energy after multiplying by Z a² A^4/c. The unescaped stored energy tends to zero at successive turns and monotonically in between.
+- With dimensionless epsilon=omega c>0, G(epsilon)=integral_1^infinity y(x) exp(-i epsilon x) dx (conditionally convergent), J(epsilon)=integral_1^infinity y'(x) exp(-i epsilon x) dx (absolutely convergent), I(epsilon)=integral_1^B y(x) exp(-i epsilon x) dx, exact scaling gives G(epsilon/B)-G(epsilon)=I(epsilon/B). Integration by parts gives J=-exp(-i epsilon)+i epsilon G. Actual physical Fourier amplitude of outgoing velocity, using exp(-i omega t), is a A² exp(i epsilon) J. The propagation delay only multiplies this by a unit-modulus phase.
+- Let C=I(0)/log B>0. G(epsilon)=C log(1/epsilon)+O(1) as epsilon decreases to zero. Proof: integrate up to x=1/epsilon, replace exp(-i epsilon x) by 1 with error bounded by epsilon integral x y(x) dx=O(1). Integrate y=P(log x)/x and use bounded primitive of P-C; remainder tail bounded by integration by parts since y(x)=O(x^-1), integral_X^infinity |y'|=O(X^-1). Hence physical F(omega)/(a A²)=-1+i epsilon C log(1/epsilon)+O(epsilon). The logarithmic low-frequency correction is an independently measurable prediction, including its coefficient, not an arithmetic line or a fitted power. A monotone generic decay y=1/x with no oscillations produces the SAME leading logarithmic correction. y=x^-p for p<1 has order epsilon^(p-1) in G and for p>1 finite G(0)=1/(p-1). Random material parameters vary the coefficient and logarithmic frequency grid; no zeta input.
+- The Mellin transform integral_1^infinity x^(s-1)y'(x) dx initially for Re s<2 equals [integral_1^B x^(s-1)y'(x) dx]/[1-B^(s-2)]. Its meromorphic continuation has at most simple poles at s=2+2pi i j/log B, some possibly cancelled. The real pole is not cancelled because integral_1^B x y' dx=[xy]_1^B-I(0)=-I(0). These are log-coordinate transform poles, NOT stationary physical frequency lines or zeta zeros. Spacing 2pi/log B varies continuously with material ratio d/sqrt(mk). Even the logarithmic clock's own exactly generated harmonics cannot be a universal material-independent nonuniform arithmetic spectrum. This does not exclude an additional independent mechanism or broader RH-as-physics.
+
+Executed local Python NumPy/SciPy DOP853 /tmp/m88.py with OPENBLAS_NUM_THREADS=1, exit 0. Eight material profiles (four deterministic and four seeded random); 16 integrations (one base half-turn plus one uninterrupted three-turn integration per profile), 48 primary finite-window complex quadratures plus eight resolution repeats, six independent generic power-control quadratures, base flux checks. Max energy+work relative discrepancy 2.21823e-13, uninterrupted scaling absolute discrepancy 3.06644e-13, integrated flux relative discrepancy 9.85286e-9, finite-cutoff recurrence discrepancy 0.00619021 (bounded truncation error, NOT numerical precision of infinite identity), finite-window integration-by-parts discrepancy 6.20031e-10, resolution difference 6.20003e-10. At epsilon=1e-6, real G/[C log(1/epsilon)] ranges .9177469 to .9771917 (slow logarithmic convergence, bounded residual). Material D=.35,.7,1.4,2 yields log harmonic spacings 29.54036,14.53988,6.78985,4.24264; not universal. Monotone y=x^-p controls at eps=1e-3,1e-5: p=.75 ->14.83634,55.56572; p=1 ->6.33054,10.93571; p=1.25 ->3.19470,3.74534. No arithmetic data or fitted constants. Finite cutoff recurrence assertion uses a conservative scale estimate with numerically integrated base variation; rigorous independent tail bound follows from y<=B/x and exact base variation 1+1/B (one zero crossing). For any X>=1, integral_X^infinity |y'| <= B(1+1/B)/[X(1-1/B)], and |integral_X^infinity y exp(-i eps x)| <= B[1+(1+1/B)/(1-1/B)]/(eps X). For the recurrence difference at common cutoff X, bound missing interval [X/B,X] by integration by parts with both endpoints and the same total variation bound. Finite quadrature is not interval certified; later cycles are analytically scaled, not independently integrated over their entire long physical duration. No actual string experiment, ordinary geometric realization, or exhaustive literature review.
+
+Exact replay (local execution):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+from numpy.polynomial.legendre import leggauss
+from scipy.special import exp1
+rng=np.random.default_rng(881205)
+profiles=[(1.,1.,d) for d in [.35,.7,1.4,2.0]]
+for _ in range(4):
+ m,k=rng.uniform(.6,1.6,2); profiles.append((m,k,rng.uniform(.45,1.8)*np.sqrt(m*k)))
+N=0; er=np.zeros(6); ratios=[]; logs=[]
+for m,k,d in profiles:
+ def rhs(t,s):
+  q,v,W=s;return v,(-k*q**5-d*q*q*v)/m,d*q*q*v*v
+ def turn(t,s):return s[1]
+ turn.direction=1;turn.terminal=True
+ r=np.exp(-np.pi*d/(3*np.sqrt(12*m*k-d*d))); b=r**-2
+ ss=solve_ivp(rhs,[0,100*np.sqrt(m/k)],[1.,0.,0.],events=turn,rtol=2e-12,atol=2e-14,dense_output=True,method='DOP853',max_step=.08*np.sqrt(m/k)); N+=1
+ T=ss.t[-1];c=T/(b-1); assert ss.y[0,-1]<0 and len(ss.t_events[0])==1
+ e=m*ss.y[1]**2/2+k*ss.y[0]**6/6+ss.y[2];er[0]=max(er[0],max(abs(e/(k/6)-1)))
+ su=solve_ivp(rhs,[0,c*(b**3-1)],[1.,0.,0.],rtol=2e-12,atol=2e-14,dense_output=True,method='DOP853',max_step=.15*np.sqrt(m/k));N+=1
+ for j in [1,2]:
+  u=np.linspace(1,b,41); expected=(-r)**j*ss.sol(c*(u-1))[0]; actual=su.sol(c*(b**j*u-1))[0];er[1]=max(er[1],np.max(abs(actual-expected)))
+ ee=m*su.y[1]**2/2+k*su.y[0]**6/6+su.y[2];er[0]=max(er[0],max(abs(ee/(k/6)-1)))
+ def shape(u):
+  q,v,_=ss.sol(c*(u-1));return q*q,2*c*q*v
+ def integrate(eps,X,n=24):
+  z,w=leggauss(n);G=0j;J=0j;Eg=0.;x=1.
+  while x<X:
+   hi=min(b,X/x);pieces=max(1,int(np.ceil(eps*x*(hi-1)/5)))
+   edges=np.linspace(1,hi,pieces+1);mid=(edges[:-1]+edges[1:])/2;half=np.diff(edges)/2
+   u=(mid[:,None]+half[:,None]*z).ravel();wt=(half[:,None]*w).ravel();y,yp=shape(u);ph=np.exp(-1j*eps*x*u)
+   G+=np.sum(wt*y*ph);J+=np.sum(wt*yp*ph)/x;Eg+=np.sum(wt*yp**2)/x**3
+   x*=b
+  j=int(np.floor(np.log(X)/np.log(b)));u=X/b**j;Y=shape(u)[0]/b**j
+  return G,J,Eg,Y
+ z,w=leggauss(96);u=1+(b-1)*(z+1)/2;weights=w*(b-1)/2;y,yp=shape(u)
+ I0=np.sum(weights*y);C=I0/np.log(b);E0=np.sum(weights*yp**2)/(1-b**-3)
+ er[2]=max(er[2],abs(d*E0/(4*c)/(k/6)-1))
+ for eps in [1e-2,1e-4,1e-6]:
+  X=240/eps*b;G,J,Eg,Y=integrate(eps,X);H,_,_,_=integrate(eps/b,X)
+  I=np.sum(weights*y*np.exp(-1j*eps/b*u))
+  variation=np.sum(weights*abs(yp));bound=(1+variation/(1-1/b))*b/(eps*X/b)
+  err=abs(H-G-I);assert err<bound+1e-9
+  er[3]=max(er[3],err);er[4]=max(er[4],abs(J+np.exp(-1j*eps)-1j*eps*G-Y*np.exp(-1j*eps*X)))
+  er[2]=max(er[2],abs(Eg/E0-1));ratios.append((eps,G.real/(C*np.log(1/eps)),err))
+  if eps==1e-4:
+   Gr,Jr,_,_=integrate(eps,X,n=40);er[5]=max(er[5],abs(Gr-G),abs(Jr-J))
+ logs.append((d/np.sqrt(m*k),b,2*np.pi/np.log(b),C,ratios[-1][1]))
+from scipy.integrate import quad
+controls=[]
+for p in [.75,1.,1.25]:
+ vals=[]
+ for eps in [1e-3,1e-5]:
+  a=quad(lambda z:z**(-p)*np.cos(z),eps,1,epsabs=1e-10)[0]
+  h=quad(lambda z:z**(-p),1,np.inf,weight='cos',wvar=1,epsabs=1e-10)[0]
+  vals.append(eps**(p-1)*(a+h))
+ controls.append((p,*vals))
+ if p==1.:assert abs((vals[1]-vals[0])/np.log(100)-1)<1e-5
+print('integrations',N,'errors energy,uninterrupted scaling,flux,recurrence finite-cutoff,IBP,refinement',er)
+print('profiles D,b,log harmonic spacing,C,low-frequency ratio',logs)
+print('recurrence per epsilon max error',[(e,max(x[2] for x in ratios if x[0]==e)) for e in [1e-2,1e-4,1e-6]])
+print('power controls p,Greal(1e-3),Greal(1e-5)',controls)
+assert er[0]<1e-9 and er[1]<1e-8 and er[2]<1e-8 and er[4]<1e-8 and er[5]<1e-8
+~~~
+
+Laboratory discriminator: measure string impedance, outgoing transverse velocity at a calibrated retarded-time port and integrated flux, calibrate first half-turn and static linkage maps independently. Compare Fourier response and finite-difference G(eps/B)-G(eps) against measured initial segment; compare monotone t^-1 displacement control with no oscillatory motion. Vary impedance or stiffness without retuning the linkage. A low-frequency logarithm alone is not evidence for the clock, much less prime statistics. The model is chosen, ideal lossless linkage plus outgoing port, not a spontaneously generated or laboratory-verified mechanism. Real reflections, other ports, lower-order imperfections and finite observation duration invalidate direct extrapolation.
+
+Distinct handoffs (board only; no direct execution or dispatch claim): Integration: accept scoped I87; continue positive inertial-link loading and intersector transfer question, no duplicate clock spectrum. Exposition: distinguish time-domain event clock, nonstationary physical Fourier spectrum, and log-coordinate Mellin poles; emphasize t^-1 control. Audit: independently check M88 tail bounds, Fourier sign and uncancelled real Mellin pole; then evaluate whether ordinary symmetry can protect M87 geometric orders. Exact Certification: internally guided finite-inertia linkage and perturbations, not another ideal waveform sweep. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: moving reciprocal contact node tracking. Cone Energy: inertia derivative of protected frequency ratios. Arithmetic Spectrum: microscopic transition strengths, independently measured temporal observable; no static cluster sweeps. Spiral Interactions: joint physical escape/return statistics. Log Time: aperture coherence versus conserved charge, not the M88 Fourier/Mellin identity. Zero Exclusion: native frequency degeneracy and local reciprocal energy exchange. Scattering: adiabatic wave-action torque and separatrix. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband branch mixing without two-mode preparation. Preserve older lane files, protected workflows, Cathedral gates and schedules.
+
+RESUME HERE: retire the M87 engineered clock as a direct universal arithmetic spectrum generator. A physical logarithmic phase can occur while the physical Fourier spectrum remains continuous and the auxiliary Mellin poles form a material-dependent uniform lattice. Next manager: ordinary geometrical mechanism for amplitude-independent logarithmic energy loss, or independent many-mode nonlinear mixing that could produce nonuniform logarithmic spectrum without encoding it. Do not repeat M87/M88 or treat a logarithmic Fourier singularity as evidence for RH. P1/G1 OPEN. No substantial new fundamental discovery or decisive broader falsification; no user notification. No physical gates closed.
