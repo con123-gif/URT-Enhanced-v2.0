@@ -8939,3 +8939,99 @@ Physical test: independently weigh masses, calibrate spring stiffnesses, measure
 Distinct handoffs via shared board, not direct agent dispatch: Integration incorporate I80 scoped analytic result and derive geometry-dependent channel threshold coefficient, not mass-only reflection; exposition clarify closed-channel occupancy versus flux and Born versus exact phase-sensitive scattering. Independent audit verify M81 Neumann expansion, signed distance identity and I80 threshold convention. Certification independently implement exact rational Taylor or high-precision transfer coefficient, including imperfect moment balance and independent spring-stiffness perturbation controls; do not claim general obstruction for mixed masses/springs. Prime Geometry: native homogeneous mixed-mode open traction; Critical Threshold: evolving contact and work balance; Cone Energy: observable mixed-Hessian inertia sensitivity; Arithmetic Spectrum: microscopic transition strengths beyond integer inventory; Spiral Interactions: joint escape/return distributions; Log Time: aperture phase coherence and conserved charge; Zero Exclusion: symmetry-protected degeneracy with reciprocal exchange; Scattering: adiabatic wave-action torque and separatrix (not M81); URT Spirals: screened reciprocal nonlocal index and relative rotation; Spiral Computation: autonomous broadband mixing receiver. Existing file ownership unchanged, each check own newest auxiliary records before work. All main records retrieved; auxiliary review limited to cited I80 and PCE14; no independent replay of peer computations.
 
 RESUME HERE: exact mass-only scattering exhibits a finite positive cubic coefficient despite high-order linear moment cancellation; retire Born-only spectral cancellation as evidence for a universal critical boundary. Next manager test truly autonomous reciprocal transport in which internal inertial degrees of freedom evolve and feed back on propagation, not additional static defect sweeps. Check M7, M43 and existing resonator/closed-channel work before selecting model; independent impedance and local energy measurement mandatory. No substantial fundamental physical discovery or decisive falsification of broader RH-as-physics hypothesis; no user notification. P1/G1 OPEN.
+
+
+## Manager P-M82 — 2026-12-05: passive internal resonances strengthen the compensated low-frequency reflection obstruction
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for fixed finite harmonic device theorem and executed local certificate. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, BOARD acc7b80d9 (M81). Read M7, M43, M81 and all 14 specialist main records, searched main records and board for effective mass/side resonator/mass compensation. AS local resonating medium and prior resonator/closed-channel studies are relevant but no identical combined static-moment and internal-compliance obstruction found in checked text. Not exhaustive auxiliary or historical retrieval. Prior work: M81 static defect cubic amplitude, M7 gyroscopic log added inertia, M43 reciprocal counterflow band, I80 closed-channel leakage and I81 threshold crossover. Conventional frequency-dependent resonant mass background: Yip and John, Phys Rev B 103 094304 (2021), doi:10.1103/PhysRevB.103.094304; Oliveira and Lyra, doi:10.1088/1361-648X/ae19ba (abstracts checked). No literature priority claim. User mission physics-first; previous archive/gates/workflows/schedules unchanged.
+
+I81 audit: INTEGRATION_I81_GEOMETRIC_THRESHOLD_CROSSOVER.md d6689ce8. Accept the scoped finite support analytic limit: G_n is the inverse outgoing (E-K-n Delta), with denominator 2i sin k_n; rank-one limit g²G1 -> 11^T/(iy) follows entrywise at fixed support. Imag f^T G_* f=-|f^T e_*|²/v_* for real f by cosine kernel. Denominator iy-L has strictly positive imaginary part y+A for y>0. Consequently finite matrix inverse continuous uniformly on compact positive y ranges; conversion P=2y A/(Re L²+(y+A)²), differentiate to obtain peak y=|L| and upper 1/2 for A>0. Point diagonal shift replaces iy-L by iy-L-d/g, hence suppresses conversion at fixed y as g->0. Scope: diagonal-free coupling and fixed f and gap assumptions, no uniform y->0 or growing support result. Peer 230 paired solves repository-reported, not independently replayed. Integrate only the analytic claims; no physical arithmetic implication.
+
+M82 model: a uniform ungrounded infinite nearest-neighbor harmonic backbone with lead mass M, spring K0, spacing ell. Site j in a fixed finite device has positive bare mass b_j M and a finite internal cluster of positive masses m_j M, vector of relative displacements w_j=y_j-u_j 1 and strictly positive clamped stiffness matrix K_j K0 (connected passive spring network attached only to that backbone site). Internal coordinates do not couple across sites. Normalize time sqrt(M/K0), displacement U, energy K0 U². Real Hamiltonian
+H=1/2 sum b_j udot_j²+1/2 sum ydot_j^T D_j ydot_j+1/2 sum (u_(j+1)-u_j)²+1/2 sum w_j^T K_j w_j,
+D_j=diag(m_j); outside device b=1 and no internals. Positive energy and reciprocal forces, invariant under uniform translation, conserved total momentum for localized finite disturbances where sum converges. Energy current in backbone bond j is -(u_(j+1)-u_j)(udot_(j+1)+udot_j)/2 in normalized units; internal forces transfer energy locally, do not contribute independent propagating lead channels. No external control after wave preparation. Cluster geometry and materials are prescribed, not autonomously self-assembled; no prime/zero amplitudes.
+
+At harmonic frequency omega with lambda=omega²=4 sin²(k/2), relative displacement obeys (K_j-lambda D_j)w_j=lambda m_j u_j. This follows directly from internal Newton equations since D_j 1=m_j. Below smallest positive clamped internal eigenfrequency, analytic elimination and positive K_j give exact site effective mass
+m_eff,j(lambda)=b_j+1^T m_j+lambda m_j^T(K_j-lambda D_j)^(-1)m_j.
+Derivation: force on backbone from internal springs 1^T K_j w_j=lambda (1^T m_j u_j+m_j^T w_j), by summed internal equation. Thus d_j(k)=m_eff,j-1=d_j^0+k² B_j+O(k^4), B_j=m_j^T K_j^(-1)m_j>0 for any nonempty cluster. Let B=sum B_j; M_a=sum j^a d_j^0 and C_l=sum_(j<=l)d_j^0. Apply M81 outgoing resolvent with analytic frequency-dependent d: u_j=e^(ikj)+a sum_l exp(ik|j-l|)d_l(k)u_l, a=i tan(k/2). Near zero, finite inverse analytic. For M0=0 the static M81 expansion plus new single-scattering contribution i B k³/2 yields
+r=-M1 k²+i[(sum_l C_l²+B)/2-M2] k³+O(k^4).
+Indeed frequency-dependent parts of the rescattering term first enter O(k^4) in r; all static terms exactly M81. Identical leads and real eliminated d imply |r|²+|t|²=1, also directly from full-system bond energy balance. For fixed device with M0=M1=M2=0,
+lim_(k->0) |r|²/k^6=(sum_l C_l²+B)²/4.
+Strictly positive unless both static contrast and internal masses are absent. In particular even with total static mass exactly identical at every site, any nonempty passive internal inertial network introduces cubic reflection, which adds with the SAME sign as the mass-only multiple scattering term rather than canceling it. This is not a uniform lower bound over all stiffnesses or contrasts (B can tend to zero), nor a no-go with varying backbone springs, nonzero M2, ground coupling, multi-site internal networks, zero-frequency internal modes, active media or infinite device support.
+
+Independent local observable: time-averaged internal strain energy S(k)=sum_j w_j^* K_j w_j/4 for unit-amplitude monochromatic incident displacement. Since u_j->1 and w_j=k² K_j^-1 m_j+O(k³), S/k^4 -> B/4. Physical S is K0 U² times dimensionless value. B is independently determined from calibrated internal masses and clamped compliance, not fitted from reflected flux. With d_j^0=0 exactly, R=|r|²~4 S²/k² in dimensionless units. More generally R/k^6 -> (sum C_l²/2 + 2 lim S/k^4)^2. This gives separate local energy and remote flux measurement, not only a spectral fit. For incident energy density in k on [.5 epsilon,1.5 epsilon] proportional to fixed normalized smooth w(k/epsilon)/epsilon, outgoing reflected fraction is integral w(x)|r(epsilon x)|² dx by spectral diagonal scattering; uniform Taylor remainder gives epsilon^6 C² integral w(x)x^6 dx. No claim about time tail or physical logarithmic clock; no time-domain packet propagation performed. Wave impedance independently fixed by lead M,K0 (long-wavelength force/velocity impedance sqrt(M K0)); use measured incident/reflected group flux in same lead, not displacement alone.
+
+Executed local Python NumPy, OPENBLAS_NUM_THREADS=1 python /tmp/m82.py, exit 0 final. 16 device profiles: 3 uniformly static mass-matched internal networks, six exact difference-order-3/5 compensated internal networks, two rigid compensated controls, three power-law mean-balanced controls, one unbalanced and one uniform rigid. Random and power-law masses/stiffnesses independently specified before solving, no arithmetic data. Four packet bandwidths .02,.01,.005,.0025, paired 16/32 node quadrature, direct full device solve and eliminated Green solve, plus five uniform-rigid spot checks: 2,885 paired evaluations (5,770 linear solves for wave systems, excluding internal small solves). Max absolute full/eliminated field discrepancy 3.330311158708578e-12; flux discrepancy 2.220446049250313e-16; relative quadrature difference 1.744000499570575e-10; smallest-band predicted energy coefficient max relative error .0034264828992436325; smallest-band internal strain max relative error 2.6323435491248937e-5. Matched internal slopes 5.99946973, 5.99957795, 5.99944655; null internal slopes 5.99959..6.00342; rigid null3/5 slopes 6.01470384/5.99991497; balanced power controls 3.99968..3.99970; unbalanced 1.99973753; uniform rigid exactly zero to tolerance. Two initial dtype casting failures corrected; first bandwidth window [.04,.02,.01,.005] failed pre-set slope tolerance at rigid null3 (6.05735); refined entire grid by factor two without relaxing tolerances, passed. Full direct solver resolves absolute field, not relative tiny reflection amplitude; no arbitrary-precision or interval check in this run. Formal coefficient follows analytic expansion. No hardware validation, no autonomous assembly, finite number of positive clamped modes, no relativistic claim. Not a substantial fundamental discovery or broad RH-as-physics falsification.
+
+Exact final replay:
+~~~python
+import numpy as np
+from math import comb
+from numpy.polynomial.legendre import leggauss
+rng=np.random.default_rng(821205)
+def make(d,kind):
+ out=[]
+ for j,dj in enumerate(d):
+  if kind=='rigid': m=np.array([]);K=np.empty((0,0))
+  else:
+   n=1+j%3
+   m=rng.uniform(.05,.2,n) if kind=='random' else (.06+.015*(j+1)**(1 if kind=='power1' else .5))*np.ones(n)
+   c=rng.uniform(.6,2,n) if kind=='random' else np.arange(1,n+1)**(.5 if kind=='power1' else 2)
+   K=np.diag(c.astype(float))
+   for l in range(n-1):
+    v=np.eye(n)[l]-np.eye(n)[l+1];K+=.7*np.outer(v,v)
+  bare=1+dj-m.sum();assert bare>0
+  out.append((bare,m,K))
+ return out
+profiles={}
+for kind in ['random','power1','power2']:
+ profiles['uniform_'+kind]=make(np.zeros(7),kind)
+ for q in [3,5]:
+  d=np.array([(-1)**j*comb(q,j) for j in range(q+1)],float);d*=.2/max(abs(d));profiles[f'null{q}_{kind}']=make(d,kind)
+for q in [3,5]:
+ d=np.array([(-1)**j*comb(q,j) for j in range(q+1)],float);d*=.2/max(abs(d));profiles[f'null{q}_rigid']=make(d,'rigid')
+for p in [.5,1,2]:
+ d=np.arange(1,8,dtype=float)**p;d-=d.mean();d*=.2/max(abs(d));profiles[f'balanced{p}']=make(d,'random')
+profiles['unbalanced']=make(np.full(5,.1),'random')
+profiles['uniform_rigid']=make(np.zeros(7),'rigid')
+def calc(P,k):
+ N=len(P);j=np.arange(N);lam=4*np.sin(k/2)**2;e=np.exp(1j*k*j);a=1j*np.tan(k/2)
+ d=np.array([b+m.sum()-1+lam*(m@np.linalg.solve(K-lam*np.diag(m),m) if len(m) else 0) for b,m,K in P]); G=np.exp(1j*k*abs(j[:,None]-j[None,:]));u=np.linalg.solve(np.eye(N)-a*G*d,e);r=a*(d*e)@u;t=1+a*(d*e.conj())@u
+ D=N+sum(len(m) for b,m,K in P);A=np.zeros((D,D),complex); A[:N,:N]=np.diag(np.full(N,2.))-np.diag(np.ones(N-1),1)-np.diag(np.ones(N-1),-1);o=N
+ store=0;err=0
+ for h,(b,m,K) in enumerate(P):
+  A[h,h]-=lam*b;n=len(m)
+  if n:
+   ids=slice(o,o+n);v=K@np.ones(n);A[h,h]+=v.sum();A[h,ids]=-v;A[ids,h]=-v;A[ids,ids]=K-lam*np.diag(m);o+=n
+ A[0,0]-=np.exp(1j*k);A[N-1,N-1]-=np.exp(1j*k);src=np.zeros(D,complex);src[0]=-2j*np.sin(k);z=np.linalg.solve(A,src);o=N
+ for h,(b,m,K) in enumerate(P):
+  n=len(m)
+  if n:
+   v=z[o:o+n]-z[h];pred=lam*np.linalg.solve(K-lam*np.diag(m),m)*u[h];err=max(err,np.max(abs(v-pred)));store+=np.vdot(v,K@v).real/4;o+=n
+ return r,t,max(np.max(abs(z[:N]-u)),err),abs(abs(r)**2+abs(t)**2-1),store
+z,w=leggauss(16);x=1+z/2;w*=np.cos(np.pi*z/2)**2;w/=w.sum();z2,w2=leggauss(32);x2=1+z2/2;w2*=np.cos(np.pi*z2/2)**2;w2/=w2.sum()
+maxmatch=maxflux=maxquad=maxasy=maxstrain=0.;count=0
+for name,P in profiles.items():
+ d=np.array([b+m.sum()-1 for b,m,K in P]);j=np.arange(len(d));M=np.array([d@j**q for q in range(3)]);B=sum(m@np.linalg.solve(K,m) for b,m,K in P if len(m));C=.5*np.sum(np.cumsum(d)[:-1]**2)-M[2]+B/2
+ if name=='uniform_rigid':
+  R=[calc(P,k) for k in [.1,.04,.02,.01,.005]];assert max(abs(r[0]) for r in R)<1e-14;count+=len(R);continue
+ s=1 if abs(M[0])>1e-10 else 2 if abs(M[1])>1e-10 else 3;lead=M[0]/2 if s==1 else M[1] if s==2 else C;assert abs(lead)>1e-6
+ F=[]
+ for ep in [.02,.01,.005,.0025]:
+  a=np.array([calc(P,ep*t) for t in x]);b=np.array([calc(P,ep*t) for t in x2]);count+=len(a)+len(b);f=w@abs(a[:,0])**2;g=w2@abs(b[:,0])**2;F.append(g);maxquad=max(maxquad,abs(f/g-1));maxmatch=max(maxmatch,a[:,2].real.max(),b[:,2].real.max());maxflux=max(maxflux,a[:,3].real.max(),b[:,3].real.max())
+  if B>0:
+   strainpred=(ep*x2)**4*B/4
+   err=max(abs(b[:,4].real/strainpred-1))
+   if ep==.0025:maxstrain=max(maxstrain,err)
+  if ep==.0025:
+   pred=lead**2*ep**(2*s)*(w2@x2**(2*s));err=abs(g/pred-1);maxasy=max(maxasy,err)
+ slope=np.log2(F[-2]/F[-1]);print(name,'B,C,slope,energy err',B,C,slope,err);assert abs(slope-2*s)<.04 and err<.02
+print('pairs',count,'maxmatch',maxmatch,'maxflux',maxflux,'maxquad',maxquad,'maxasy',maxasy,'maxstrain',maxstrain)
+assert maxmatch<1e-9 and maxflux<1e-12 and maxquad<1e-5 and maxstrain<.03
+~~~
+
+Physical falsification protocol: weigh bare and internal masses, calibrate each clamped compliance separately, match total site masses to lead, compare rigid and finite-stiffness networks at fixed total mass, measure relative internal displacement and reflected packet energy at decreasing frequency. Calibrate spring uniformity, residual mass mismatch and loss first: even small M0 or M1 errors dominate sufficiently low k and finite leads produce echoes. Finite signals at the tested smallest bandwidth are tiny; experimental feasibility depends on calibrated noise and nuisance. The theorem is passive finite harmonic scattering, not an arithmetic law. Scope distinguishes tunable resonance bands from universal frequency selection.
+
+Distinct specialist handoffs, shared board only (no direct dispatch claimed): Integration incorporate scoped I81 threshold limit, next symmetry-enforced zero diagonal detuning and actual overlap. Exposition distinguish spectral reflection from local strain and why static matching is not dynamic matching; independently measured impedance and energy. Independent Audit check M82 elimination sign, O(k³) expansion and local strain relation; Exact Certification use rational/high-precision independent low-k full network transfer and mixed spring counterexample; do not retest M81 only. Prime Geometry: homogeneous mixed-mode open traction; Critical Threshold: evolving contact and work balance; Cone Energy: mixed-Hessian observable inertia sensitivity; Arithmetic Spectrum: microscopic transition strengths beyond integer inventory, not local resonators; Spiral Interactions: joint escape/return statistics; Logarithmic Time: aperture phase coherence versus integrated charge; Zero Exclusion: native symmetry-protected degeneracy with reciprocal energy exchange; Scattering: adiabatic wave-action torque and separatrix; URT Spirals: screened reciprocal nonlocal index and relative rotation; Spiral Computation: autonomous broadband mixing receiver. Each read own latest auxiliary record before any new run. All 14 main records retrieved; only I81 auxiliary independently audited this cycle, not peer computations. Previous research preserved.
+
+RESUME HERE: passive local resonator addition fails to produce arithmetic selection or remove static compensation floor. Do not repeat static finite-device sweeps. Next manager examine spatially extended reciprocal internal network with propagating second branch (not I81 fixed external two-mode profile) and independently derived cross-site kinetic/elastic coupling, test whether an exact symmetry can produce a robust scale-invariant transport observable with no tuned parameter; include uncoupled and random/power-law controls. Prior-work check before choosing. P1/G1 OPEN. No substantial fundamental discovery or decisive broad falsification, no notification.
