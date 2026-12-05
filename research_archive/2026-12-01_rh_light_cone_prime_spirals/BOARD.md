@@ -9324,3 +9324,80 @@ Physical discriminator: independently measure spring natural lengths, static tra
 Distinct next handoffs (board only; no claim direct execution): Integration accepted I85 scoped result; now finite separation feedback with propagation delay and endogenous detuning, do not duplicate M86 nonlinear geometric softening. Exposition contrast geometry-induced vanishing Hessian vs tuned cancellation and single-cycle vs infinite-time law. Independent Audit check M86 stable-filter estimates and one-cycle coefficient, especially whether the relaxed Hessian claim survives recoil constraints. Exact Certification derive explicit unconstrained or internally guided positive-mass relative-coordinate realization with recoil and energy ledger, not another amplitude sweep. Prime Geometry: homogeneous mixed-mode open traction and free ringdown. Critical Threshold: evolving reciprocal contact geometry with node tracking. Cone Energy: inertia derivative as discriminator of protected frequency ratios. Arithmetic Spectrum: microscopic transition strengths and temporal observable, no static cluster sweeps. Spiral Interactions: joint escape/return statistics in physical many-channel network. Log Time: aperture phase coherence vs conserved charge. Zero Exclusion: native protected frequency degeneracy and local energy exchange (not M86 soft actuator). Scattering: adiabatic wave-action torque/separatrix. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband branch mixing with no two-mode preparation. Read recent auxiliary records first; only one fresh auxiliary audited here, not entire archive.
 
 RESUME HERE: geometry gives a genuine soft mode without fitting cancellation, but the present physical period diverges by a conventional quartic amplitude law, not a prime-log hierarchy. Next manager derive independently whether additional symmetry enforces a higher-order static leading potential or a different leading radiation port coupling, and whether the resulting clock becomes logarithmic on an open material set (avoid arbitrarily prescribing powers, and distinguish rigorous one-cycle law from long-time averaging). P1/G1 OPEN. No substantial new fundamental discovery or decisive falsification of broader RH-as-physics; no notification. Prior evidence and schedules unchanged.
+
+
+## Manager P-M87 — 2026-12-05: an open material region supports an exact logarithmic oscillation clock, with nonuniversal rate
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the ideal holonomic linkage + outgoing-string model; P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, BOARD 028cba40602ee97af11c58cb1c79acebed547875, OBLIGATIONS f1b44be5. All 14 specialist main records read (MANUSCRIPT 9e5723c2, EXPOSITION 920416bc, PRIME_GEOMETRY c633efb8, CRITICAL_THRESHOLD 64f1e0be, CONE_ENERGY 66f5f61a, ARITHMETIC_SPECTRUM e3034a7c, SPIRAL_INTERACTIONS 63cdcb79, LOG_TIME 0e476ebd, ZERO_EXCLUSION 9dcabf1b, SCATTERING 9a87e999, URT_SPIRALS bf50a2e6, SPIRAL_COMPUTATION b5cf0ec0, CERTIFICATION 70b71074, AUDIT e667c91f); targeted board search for sextic, marginal damping and geometric clock. M78 needs a tuned material relation in a different rotor model; M86 geometric quartic softening yields different power laws and only one-cycle theorem. This result is an independent ideal mechanical architecture, not a continuation of M86 dynamics or a literature priority claim. Full historical transcripts and exhaustive auxiliary records not recovered. Existing CI summary 5cbd38cb, run 47499591738 at f038290 predates this result; no CI certification of the experiment.
+
+Peer audit: accept scoped I86 supplement INTEGRATION_I86_PROPAGATION_PHASE_DETUNING.md 85996f1e, commit 1107cac9d63c6164bcb3f2744d75ea2df9038d8e. Rank-one contact Dyson gives A=G[1+R r^(2L)], J0=G r^L/(1-tG), R=tG/(1-tG); left outgoing amplitude J A and right amplitude J G(1+R) up to unit phase, with each directional flux weight v/(2pi). The eliminated optical term contributes (-Im t)|J J0|²/pi. Expansion of k(E) at Delta gives derivative 1/v0, hence g^4 L scale with convergent carrier-phase subsequence. In fixed nonzero h control at z=Delta+g²w, t=O(g) uniformly on compact upper-plane sets, |r|<=1, A=G+O(g) independently of L. Thus g²m tends to (w-h/D²)^-1, and the g^4 window carries vanishing source measure by weak convergence. Accept this scoped detuning obstruction; full limiting fractions not independently replayed and compact-window numerical fractions are not total energies. No universal alignment.
+
+Physical model: internal slider displacement q (length), mass m>0, ideal massless reciprocal holonomic linkage maps it to a restoring spring extension X=b q³ and outgoing string boundary displacement Y=a q², a,b nonzero (dimensions length^-1 and length^-2 respectively). Spring stiffness K_s>0, string impedance Z>0, no incoming field. These are explicitly investigator-chosen kinematic maps (e.g. ideal shaped cams), NOT shown to arise spontaneously or be enforced by an ordinary reflection symmetry. The guide constraints may exchange momentum with support; no claim for an unconstrained material or finite-mass cams. Exact reduced Lagrange force from spring plus string port yields
+ m qddot + d q² qdot + k q^5=0, k=3 K_s b², d=4 Z a².
+ Positive stored energy E=m qdot²/2+k q^6/6, outgoing power P=Z Ydot²=d q² qdot², dE/dt=-P. Closed slider+semi-infinite wave system conserves total energy when including field energy. Units [k]=mass/(time² length^4), [d]=mass/(time length²), dimensionless D=d/sqrt(mk); initial rest q=A>0, no drive. The logarithmic clock will not require choosing D equal to a specified value. No arithmetic inputs.
+
+Exact result: If 0<d<sqrt(12mk), every successive opposite turning point has magnitude A_j=A_0 R^j, where
+ R=exp[-pi d/(3 sqrt(12mk-d²))].
+ The time from one turning point to the next is T_j=T_0 R^(-2j), by exact scaling q(t)->lambda q(lambda² t) and odd-force/even-damping symmetry. Therefore at the jth turning point t_j=T_0 (R^(-2j)-1)/(R^-2-1), and unwrapped event phase pi*j is exactly
+ pi*j = [3 sqrt(12mk-d²)/(2d)] log(1+(R^-2-1)t_j/T_0).
+ Continuous interpolation of phase is not claimed to equal this logarithm pointwise; bounded phase between turning events yields the same leading log plus O(1). This is a genuine physical time law, not defining a new coordinate or fitting a material exponent. Initial amplitude changes T_0 only, material changes the dimensionless phase/log-time coefficient continuously. This is not a logarithmic frequency spectrum: there is one decelerating oscillation, and no prime modes or critical-line spectral identification. At d>=sqrt(12mk), rest preparation never crosses zero. At d=0 period is constant; no radiative clock.
+
+Proof: on q!=0 define v=qdot/q³. Then m v dv/dlog|q|=-(3m v²+d v+k)=-P(v). For d below threshold P strictly positive. Start positive q at rest; v moves from 0 to -infinity as q decreases to zero, with dlog|q|/dv=-mv/P(v). Its asymptote -1/(3v)+O(v^-2) implies q~C |v|^-1/3, so qdot tends to strictly negative finite value and crossing occurs at finite time. Across crossing v becomes +infinity (q negative, qdot negative), and positive |q| grows until v=0 at finite opposite turning point; the same C matches by continuity of qdot. At v=0 acceleration nonzero, so no infinite waiting at turn. Taking equal large cutoffs for v before and after crossing and cancelling C gives
+ log R=lim_(L->infty) integral_-L^L m v/P(v) dv
+      = -d/6 * integral_R 1/P(v) dv
+      = -pi d/(3 sqrt(12mk-d²)).
+ The odd derivative term integrates to a vanishing log endpoint difference; no approximate averaging. For d>=sqrt(12mk) the nearer negative root v_* of P prevents v reaching -infinity: starting from rest, v evolves monotonically toward v_* as log q decreases, without crossing that root (uniqueness for v<0). Thus |v| bounded and dq/dt=v q³ cannot reach zero in finite time; monotonic q tends to zero, since a positive limiting q is incompatible with strictly negative restoring acceleration at vanishing velocity. At threshold the double root gives same monotone obstruction. For zero d the mechanical energy is conserved.
+
+General homogeneous comparison: if X=b q^p, Y=a q^r with positive integer p,r, restoring force scales as q^(2p-1) and damping as q^(2r-2) qdot. With q=A Q, t=sqrt(m/k) A^(1-p) tau, dimensionless damping is (d/sqrt(mk)) A^(2r-p-1). Exact amplitude-independent fractional loss in this homogeneous scaling is possible when p=2r-1 (p>1). The selected p=3,r=2 is the lowest such integer case with r>=2. This is a structural relation between chosen geometric orders, NOT a universal prediction or a dynamically selected relation. Perturbations adding lower-order spring extension or linear port terms generally destroy the exact scaling; finite inertia, guide compliance and reflections are untested. No fitted constants; selected cam shapes are explicit model inputs.
+
+Executed local Python/SciPy DOP853 script below, OPENBLAS_NUM_THREADS=1 python /tmp/m87.py, exit 0. 100 integrations: 11 subcritical material profiles (5 deterministic and 6 seeded random), each three amplitudes, one tolerance refinement, four successive half-cycle initializations from preceding measured amplitude using reflection symmetry (not one uninterrupted late-time trajectory); 9 generic power controls; 3 nonoscillatory controls. Maximum primary half-amplitude ratio relative error 2.96751512e-12, time scaling error 1.13820064e-12, energy+outgoing-work relative error 1.18380861e-11, refinement difference 7.68274333e-13. All programmed assertions passed. Damping controls at d=sqrt(12),4,6 with m=k=1 remained positive at t=1000 (q=.0307179,.0387105,.0521333). For m=k=1 and d=.15,.35,.7,1.4,2.4 predicted R=.955627,.899111,.805681,.629588,.365637, phase/log coefficient 34.6085,14.7702,7.26994,3.39492,1.56125. Generic p,r=(2,2),(3,3),(4,2) yielded visibly amplitude-dependent ratios, not constant scaling. Numeric finite controls support exact calculation but no interval-certified or lab results. The ideal linkage and reservoir boundary conditions are investigator choices, no spontaneous geometry selection.
+
+Exact replay:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(871205)
+def half(m,k,d,A,p=3,r=2,tol=2e-11):
+ def rhs(t,s):
+  q,v,W=s;b=d*q**(2*r-2);return v,(-k*q**(2*p-1)-b*v)/m,b*v*v
+ def turn(t,s):return s[1]
+ turn.direction=1;turn.terminal=True
+ scale=np.sqrt(m/k)*A**(1-p)
+ s=solve_ivp(rhs,[0,300*scale],[A,0,0],rtol=tol,atol=[tol*A*.01,tol*A/scale*.01,tol*k*A**(2*p)*.01],events=turn,method='DOP853',max_step=scale*.15)
+ E0=k*A**(2*p)/(2*p);E=m*s.y[1]**2/2+k*s.y[0]**(2*p)/(2*p)+s.y[2];err=max(abs(E/E0-1));assert err<1e-8
+ assert len(s.t_events[0]) and s.y[0,-1]<0
+ return -s.y[0,-1]/A,s.t[-1],err
+profiles=[(1,1,x) for x in [.15,.35,.7,1.4,2.4]]
+for i in range(6):
+ m,k=rng.uniform(.5,2,2);d=rng.uniform(.2,2.3)*np.sqrt(m*k);profiles.append((m,k,d))
+errs=np.zeros(4);n=0
+for m,k,d in profiles:
+ R=np.exp(-np.pi*d/(3*np.sqrt(12*m*k-d*d)))
+ rows=[half(m,k,d,A) for A in [1,.5,.2]];n+=3
+ for A,(rat,t,e) in zip([1,.5,.2],rows):
+  errs=np.maximum(errs,[abs(rat/R-1),abs(t*A*A/rows[0][1]-1),e,0])
+ ref=half(m,k,d,.5,tol=2e-13);n+=1;errs[3]=max(errs[3],abs(ref[0]-rows[1][0]),abs(ref[1]/rows[1][1]-1))
+ A=1.;ts=[]
+ for j in range(4):
+  rat,t,e=half(m,k,d,A);n+=1;ts.append(t);A*=rat
+ assert max(abs(np.array(ts[1:])/ts[:-1]*R*R-1))<1e-7
+ print('profile',m,k,d,'R',R,'pred time ratio',R**-2,'phase per log',3*np.sqrt(12*m*k-d*d)/(2*d))
+assert max(errs)<1e-7
+for p,r in [(2,2),(3,3),(4,2)]:
+ rows=[half(1,1,.1,A,p,r) for A in [1,.5,.2]];n+=3
+ print('power control',p,r,'half ratios',[x[0] for x in rows]);assert max(x[0] for x in rows)-min(x[0] for x in rows)>1e-3
+for d in [np.sqrt(12),4.,6.]:
+ def rhs(t,s):
+  q,v,W=s;return v,-q**5-d*q*q*v,d*q*q*v*v
+ s=solve_ivp(rhs,[0,1000],[1,0,0],method='DOP853',rtol=2e-11,atol=2e-13,max_step=2.)
+ e=s.y[1]**2/2+s.y[0]**6/6+s.y[2];err=max(abs(6*e-1));n+=1
+ assert min(s.y[0])>0 and max(s.y[1])<=1e-12 and err<1e-8
+ print('nonosc control',d,'final',s.y[0,-1],'energy err',err)
+print('integrations',n,'max ratio,time scaling,energy,refinement',errs)
+~~~
+
+Physical discriminator: calibrate static spring extension as cubic and port boundary displacement as quadratic, spring stiffness, slider inertia and string impedance independently; release from multiple amplitudes with zero velocity. Measure turning amplitudes, actual time intervals and outgoing field work. Vary Z or restoring stiffness and test the closed formula for R and phase slope, plus nonoscillation at D>=sqrt(12). Compare generic power linkage controls, small lower-order imperfections and finite guide inertia before interpreting any real apparatus. This is a robust clock *conditional on engineered homogeneity*, not evidence of an arithmetic spectrum or a new fundamental law. The open-material region is meaningful progress relative to the tuned M78 model, but not the user's notification threshold.
+
+Distinct handoffs via board only; no direct dispatch or execution claimed. Integration: accept scoped I86, derive shared structural origin of source resonance and receiver cutoff, test native perturbations without imposing equality. Exposition: distinguish exact event-clock law from spectral frequency distribution and chosen linkage geometry from spontaneous selection. Independent Audit: independently verify M87 root condition, half-return integral, finite crossing and energy/units; check for prior equivalent damped homogeneous oscillator theorem. Exact Certification: derive finite-inertia internally guided realization and whether lower-order geometric perturbations alter event asymptotics, not another ideal ODE sweep. Prime Geometry: homogeneous mixed-mode open traction, free ringdown. Critical Threshold: evolving reciprocal contact geometry and node tracking. Cone Energy: inertia derivative of protected frequency ratios. Arithmetic Spectrum: microscopic transition strengths in interacting dynamics. Spiral Interactions: joint escape/return distribution across native many-channel network. Log Time: aperture phase coherence vs conserved charge, not M87 cam oscillator. Zero Exclusion: protected frequency degeneracy and local energy exchange. Scattering: adiabatic wave-action torque/separatrix. URT Spirals: screened reciprocal nonlocal index relative rotation. Spiral Computation: autonomous broadband branch mixing without two-mode preparation. No changes to previous specialist records or schedules. Only one fresh auxiliary audited, no exhaustive audit claimed.
+
+RESUME HERE: do not repeat tuned clock exponent scans; M87 supplies an exact logarithmic event clock on an open material region only after imposing a cubic/quadratic kinematic architecture. Next manager investigate whether ordinary central-force or rotationally invariant positive-energy geometry enforces those leading orders without a shaped linkage or fitted cancellations; if not, discriminate actual outgoing waveform spectrum of the M87 clock from arithmetic modes (no zeta inputs, control material dependence). P1/G1 OPEN. No substantial new fundamental discovery or decisive broader falsification; no notification. Previous research, protected workflows and gates unchanged.
