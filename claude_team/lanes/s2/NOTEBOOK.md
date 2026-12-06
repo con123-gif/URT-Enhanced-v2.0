@@ -10,45 +10,48 @@
   by one lemma. s3's ρ′_D(0) = 0 criterion (s3 Ideas) is the one candidate to test against 𝒮-invariance.
 
 ## RESUME HERE
-- Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). The T-slot is now answered to the
-  end for the static source (`s2.gate_a_static_mode_orbits` + `s2.gate_a_source_direction_range`): no
-  source-independent selector under minimal static energy. Next is c, by the structural lemma (LEAD DIRECTIVE item 2).
-- Last completed step: `s2.gate_a_source_direction_range`, 2026-12-06. Sandbox exit 0, 158 checks in 1.9 s;
-  `team_ci.py run --only` pass; negative control exits 1.
-  - Parity split (exact): h₃(x) = 2B(x₃, x₅) (dipole × quadrupole) and h₅(x) = S(x₅) (quadrupole²). The reason:
-    inversion is −1 on 4₃ and dipoles, +1 on 4₅ and quadrupoles, and Sym²3 has no 4.
-  - Range: ‖h₅‖/‖h₃‖ takes every value in [0, +∞], both ends attained.
-    - +∞ on every pure-quadrupole source with S ≠ 0 (e.g. xy).
-    - 0 on dipole + Z₅. S = 0 on exactly the six 5-fold zonals among the 31 axis zonals.
-    - Every ratio in between, by scaling x₃.
-  - Hence for Q and P_σ₁ all 12 path elements are realised by real static cochain sources: x_w picks the record's T,
-    xy picks iT. The T-slot equals the dipole/quadrupole balance of the vertex source, and Q56 does not fix it.
-  - Spin chart x = Pl s (exact census of 2048 classes): h = 0 on 63, ratio 0 on 180, ratio in (0, 2.148] on 1780 (the
-    record's T), ratio +∞ on 25 (exactly the inversion-even spins with h ≠ 0; iT).
-- Earlier, still standing: `s2.gate_a_static_mode_orbits` (the orbit order and thresholds 16.68/33.19);
-  `s2.gate_a_symmetry_sweep` (swept: lifts, X-tie, T to μ₂₄-orbits, n, a; not swept: base, c, ℛ, dt; MaxEnt gives
-  Q2/2; KMS constrains nothing).
+- Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt).
+  - The T-slot is answered for the static source (`s2.gate_a_static_mode_orbits` + `s2.gate_a_source_direction_range`).
+  - The c-slot is now answered on the observed pencil (`s2.gate_a_c_structure`, LEAD DIRECTIVE item 2 met).
+  - What remains for c: whether a **native** operator names one of the 14 dark lines on the bridge orbit.
+- Last completed step: `s2.gate_a_c_structure`, 2026-12-06. Sandbox exit 0, 58 checks in 4.2 s; `team_ci.py run
+  --only` pass; negative control exits 1.
+  - Lemma 1: on w₆₃, S5 and S3, every f(K_c) factors through four lines (c, 16 + ac, 18 + μ±c) with c-blind weights
+    (1, 1, w±), i.e. through (a, p, q, m₁). All cross terms vanish.
+  - Lemma 2: a > 1, μ₊ > μ₋ > 1, 0 < w± < 1 on all 768 classes.
+  - Theorem 3: no interior c from (a) monotone, (b) single-ratio, (c) observed-collision or (d) ρ-stationary
+    principles on the bridge orbit. (a) covers the whole spectrum there. Observed collisions over all classes:
+    408 / 280 / 80; ρ has interior critical points on 20 classes, none on the bridge orbit.
+  - Classification: on the bridge orbit, 18 lines and 38 crossings. 14 crossings are observed-dark (table in
+    RESULT.md); 40/3 and 48 are two of them. The parity line meets only (16, 2/3), at 48.
+  - Part E: S moves the P3 lines on 42 of 96 Q24 orbits. s3's criterion and its Q24-orbit average both select exactly
+    the bridge orbit, so it is a base selector, not a c-selector. On it, U_hᵀK_cU_h = (1 + c/12)U_hᵀHU_h exactly
+    (c acts as κ on the first moment).
+- Earlier, still standing:
+  - `s2.gate_a_source_direction_range`: ‖h₅‖/‖h₃‖ spans [0, ∞].
+  - `s2.gate_a_static_mode_orbits`: the orbit order and the thresholds 16.68 / 33.19.
+  - `s2.gate_a_symmetry_sweep`: swept are lifts, the X-tie, T to μ₂₄-orbits, n and a; not swept are base, c, ℛ and
+    dt. MaxEnt gives Q2/2; KMS constrains nothing.
 - Open uncertainty:
   - S is not proved to be the full automorphism group.
-  - Only fixed-mode principles monotone in the static channel responses are classified.
-  - The bridge B_{D₀} and the URT segment are not covered by the orbit classification.
+  - Part E tests only the Q24 part of 𝒮. Lift covariance of s3's criterion is untested (evaluate it at P_σ).
+  - Classification 4 covers the bridge orbit only. Walls on orbits 3, 5 and X over the full spectrum are not computed.
+  - Multiplicities of the dark lines are computed, but their A5 irrep types are not certified.
   - Is "Fix first" native? (Q24 covariance versus fixedness, still open.)
-  - Six earlier s2 results and the two newest await red-team review.
+  - Nine s2 results await red-team review.
 - Pending jobs: none.
 - Next:
-  1. c, the structural lemma first (LEAD DIRECTIVE item 2; no principle-by-principle tests).
-     - K_c = H + c·Abar_Q(D) (`s2.gate_a_c_fibre`), so c enters through two things: the parity eigenvalue c on w₆₃
-       (H w₆₃ = 0, Abar w₆₃ = w₆₃), and c·Abar on the other Walsh blocks.
-     - Prove which compressed quantities every native c-functional factors through. The candidates are the parity
-       mass, the source responses tr(G_s K_c⁻¹), and s3's per-class ρ_D(c), which needs the four numbers (a, p, q, m₁).
-     - Then decide every principle that sees only those in one lemma, and test s3's ρ′_D(0) = 0
-       (⇔ U_hᵀ(12·Abar_D − H)U_h = 0 on the hidden 8) against 𝒮-invariance.
-     - Start command: read `results/2026-12-04_s2_gate_a_c_fibre/certificate.py` (it builds Abar_Q(D) on all 768
-       classes) and s3's `results/2026-12-04_s3_rho_dictionary_census/`.
-  2. T: only if wanted, a native law for the dipole/quadrupole balance of the static source, for example the Hodge–Dirac
-     stiffness of the l = 1 versus l = 2 vertex modes. A normalisation constraint added for the purpose is not allowed
-     (Q56).
-  3. Branch 1 vs 4 only as one farm job, if still wanted.
+  1. c: does any native operator see one of the 14 dark lines on the bridge orbit?
+     - Candidates: the Walsh-2 singlet (16, 3) and the Walsh-4 bottom (16, 2/3).
+     - First decide their A5 types exactly: the character of the A5 code action on each eigenspace of Abar_{D₀}.
+     - Then test the native sources and readouts already in the engine (U_h, P13, the face/vertex cochain maps) for
+       non-zero overlap.
+     - Start command: in `results/2026-12-06_s2_gate_a_c_structure/certificate.py` Part 6, take the eigenspaces and
+       apply `histories.a5_on_codes()`.
+  2. Base: s3's criterion under the lift involutions (Abar built from P_σ for σ ∈ {σ₀, σ₁} and Q2/2). Does the
+     stationary set move?
+  3. T: only if wanted, a native law for the dipole/quadrupole balance of the static source (Hodge–Dirac stiffness of
+     l = 1 versus l = 2 vertex modes), with no normalisation constraint added for the purpose (Q56).
 
 ## Ideas
 - (DONE in `s2.gate_a_symmetry_sweep`, Corollary 1.) P2.3, maximum entropy rate with no potential: maximiser Q2/2,
@@ -83,6 +86,41 @@
   apart.
 
 ## Log
+
+### 2026-12-06 12:33 UTC — s2 — P2.3 — OBSTRUCTION — c enters the observed data only through four lines; on the bridge orbit no extremal, single-ratio, observed-collision or ρ-stationarity principle selects c > 0; 14 observed-dark walls; s3's criterion survives Q24-symmetrisation as a base selector
+- Task: LEAD DIRECTIVE 08:20 item 2 (= RESUME HERE step 1), read as follows. First prove through which native
+  quantities c enters K_c = H + c·Abar_Q(D). "Native quantities" means functional calculus of K_c paired with the
+  observed carriers w₆₃, S5 and S3. Then decide in one lemma every principle that sees only those. Then test s3's
+  ρ′_D(0) = 0 against the Q24 part of 𝒮, which is the only part acting on dictionary classes.
+- Statement:
+  - Lemma 1 (all 768 classes): [H, Abar_D] = 0. On the observed carriers, f(K_c) = f(c) on w₆₃, f(16 + ac)G5 on S5,
+    and [w₊f(18 + μ₊c) + w₋f(18 + μ₋c)]G3 on S3, for every f, with no cross terms.
+  - Lemma 2: a > 1, μ₊ > μ₋ > 1, 0 < w± < 1, p − m₁ > 0 everywhere.
+  - Theorem 3:
+    - (a) Every observed pole is strictly increasing in c. Monotone principles select no interior c. On the bridge
+      orbit this holds for all 64 modes, the gap included.
+    - (b) No two observed lines are proportional on any class, so single-ratio principles select nothing.
+    - (c) The parity line never meets an observed line. P5 meets both P3 lines on 408 classes, only P3₋ on 280, and
+      neither on 80; the bridge orbit is among the 80 collision-free classes.
+    - (d) ρ has interior critical points on 2 of 74 functions (20 classes), none on the bridge orbit. There
+      ρ′ = −27c/(100(c + 12)³) < 0 and ρ > 891/800.
+  - Classification 4 (bridge orbit): 18 lines, 38 crossings (0 observed-observed, 14 observed-dark, 24 dark-dark). The
+    14 observed-dark walls are listed exactly; 40/3 and 48 are two of them.
+  - Part E: I and R fix (a, p, q, m₁). S fixes a, fixes the P3 lines on 54 of 96 orbits (swapping the weights there),
+    and moves them on 42. The Q24-orbit average of ρ′(0), and 4p = 9a, both vanish on exactly the bridge orbit. On it,
+    U_hᵀK_cU_h = (1 + c/12)U_hᵀHU_h.
+- Evidence: `s2.gate_a_c_structure`, executed in the sandbox: exit 0, 58 checks in 4.2 s, all exact (int64 with an
+  overflow guard, fractions, sympy over ℚ(√5), flint charpoly). `team_ci.py run --only`: pass, 4.8 s.
+  `infra.team_structure`: pass. Negative control exits 1. CI: see the final message for this commit.
+- Dead ends:
+  - My first conjecture, that (a, p, q) is Q24-invariant, is false: S moves the P3 lines on 336 classes. Don't assume
+    Q24-invariance of pole data off the 54 S-fixed orbits.
+  - My guess that 40/3 and 48 are the only walls involving an observed line is false: there are 14. Don't quote the
+    quartet walls as the complete wall set.
+  - Don't test monotone, single-ratio, observed-collision or ρ-stationarity principles for c on the bridge orbit: all
+    are decided by Theorem 3.
+- Next: decide the A5 types of the 14 dark lines on the bridge orbit and test native operators for overlap with them
+  (RESUME HERE, step 1).
 
 ### 2026-12-06 08:20 UTC — s2 — P2.3 — OBSTRUCTION — The source direction ‖h₅‖/‖h₃‖ of Q56's source map spans [0, +∞] (parity split: h₃ = dipole × quadrupole, h₅ = quadrupole²), so minimal static energy selects no T source-independently
 - Task: LEAD DIRECTIVE 08:20 item 1 (= RESUME HERE step 1), read as follows. Give the exact range of ρ = ‖h₅‖/‖h₃‖
