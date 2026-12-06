@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T07:47:51Z",
- "run_id": "47624321257",
- "sha": "d9d806ad6f8b2bfa0627a261e35a33eacb290e1b",
+ "time": "2026-12-06T07:59:20Z",
+ "run_id": "47625467133",
+ "sha": "8aa4d755e04adf4efb1317aaab010bd43bd5b464",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
+   "wall": 0.03,
    "tail": "team structure: 8 lanes, 26 checks, 1 jobs, 0 violations",
-   "run_id": "47624321257",
+   "run_id": "47625467133",
    "carried": false
   },
   {
@@ -254,7 +254,7 @@
    "wall": 43.18,
    "tail": "  Q: closed forms vs direct inverses, max rel. error 4.8e-15 over the 24 orbit elements\n  P_sigma1: closed forms vs direct inverses, max rel. error 5.1e-15 over the 24 orbit elements\nPart C - reality lemma and phase lemma (exact)\n  I: R_5 = -2/(rho*(c - 1) - 8),  R_3 = 2/(-c*rho + rho + 9)\n  Q: R_5 = -12/(rho*(c - 5) - 48),  R_3 = 2400*(-rho - 12)/(rho**2*(9*c**2 + 25*s**2) - 900*(rho + 12)**2)\n  P_sigma1: R_5 = -8/(rho*(c - 4) - 32),  R_3 = 32*(-rho - 9)/(rho**2*s**2 - 16*(rho + 9)**2)\n  phase lemma: the 24 values cos(psi_-k) are pairwise distinct; sin^2(psi_-k) = sin^2(psi_-k') iff k = k' mod 12\n  extremes (exact): x_6 = 9/4 - sqrt5 + 1 in (1, 1 + 1/48): cos max at k = 6, min at k = 18; |x_0 - 3/4| = |x_12 - 1/4| = 9/4 - sqrt5 < 1/48: |cos| min (sin^2 max) exactly at k in {0, 12}\nPart D - rigorous (arb, 200 bits) order of the 24 static responses, r = pi/e, theta = 2 pi/phi^2\n  cos order (desc) k = [6, 5, 7, 4, 8, 3, 9, 2, 10, 1, 11, 0, 12, 23, 13, 22, 14, 21, 15, 20, 16, 19, 17, 18]\n  sin^2 order (desc) pairs = [(0, 12), (11, 23), (1, 13), (10, 22), (2, 14), (9, 21), (3, 15), (8, 20), (4, 16), (7, 19), (5, 17), (6, 18)]\n  I: P5 argmax k = 6, argmin k = 18, real T is rank 12/24; P3 argmax [6], argmin [18]; R5(0) = 0.216944900890, R5(6) = 0.249840278279, R3(0) = 0.195715194188, R3(6) = 0.222096013385\n  Q: P5 argmax k = 6, argmin k = 18, real T is rank 12/24; P3 argmax [0, 12], argmin [6, 18]; R5(0) = 0.219934280538, R5(6) = 0.224938406842, R3(0) = 0.200019887203, R3(6) = 0.199984755900\n  P_sigma1: P5 argmax k = 6, argmin k = 18, real T is rank 12/24; P3 argmax [0, 12], argmin [6, 18]; R5(0) = 0.214903286145, R5(6) = 0.222146744881, R3(0) = 0.193704606920, R3(6) = 0.193505505384\nPart E - total static response R_3 + lam R_5, lam = Delta^2 |h5|^2/|h3|^2 >= 0 (rigorous argmax path in lam)\n  I: argmax path (k, from lam) = [(6, '0+')]\n  Q: argmax path (k, from lam) = [(0, '0+'), (11, 0.001724837), (1, 0.003388928), (10, 0.004994489), (2, 0.006469388), (9, 0.007856206), (3, 0.009055193), (8, 0.01014405), (4, 0.011002239), (7, 0.011735442), (5, 0.012209755), (6, 0.01255065)]\n  P_sigma1: argmax path (k, from lam) = [(0, '0+'), (11, 0.006824518), (1, 0.013368222), (10, 0.019642551), (2, 0.025369849), (9, 0.030722681), (3, 0.035323187), (8, 0.039479187), (4, 0.042738873), (7, 0.045512947), (5, 0.047301775), (6, 0.048584747)]\n  Q: with the archived Delta, the switches sit at |h5|/|h3| = [16.6846, 23.3869, 28.3914, 32.3127, 35.6081, 38.2288, 40.462, 42.1388, 43.5203, 44.3911, 45.0065]\n  P_sigma1: with the archived Delta, the switches sit at |h5|/|h3| = [33.1878, 46.4493, 56.3042, 63.9884, 70.416, 75.5043, 79.8226, 83.0527, 85.7057, 87.3737, 88.5507]\nPart F - parity line (c's carrier): mode-0 parity mass of zeta^k T\n  I: parity mass min at k = 6, max at k = 18\n  P_sigma1: parity mass min at k = 18, max at k = 6\nVERDICT: the static source separates every mu_24-orbit (P5 channel, all three T, every r > 0). Minimal static energy: P5 alone prefers iT (Q104 orientation) for all three; P3 prefers the real pair for Q and P_sigma1, iI for I. Total with the archived Delta: I -> iI for every source; Q, P_sigma1 -> the record's T iff |h5|/|h3| < 16.6846 (Q), 33.1878 (P_sigma1); never source-independently.\ns2.gate_a_static_mode_orbits: all 888 checks passed in 42.7 s",
    "run_id": "47624321257",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_symmetry_sweep",

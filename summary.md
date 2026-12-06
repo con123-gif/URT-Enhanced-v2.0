@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-06T07:47:51Z · [run 47624321257](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47624321257) · `d9d806a` · push · checkpoint #47
+2026-12-06T07:59:20Z · [run 47625467133](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47625467133) · `8aa4d75` · push · checkpoint #48
 
-26 checks · 2 run now · 26 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+26 checks · 1 run now · 26 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 44 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 45 | 0.03s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 6 | 0.73s |
 | redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 9 | 0.12s |
 | redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass ↻ | 6 | 0.65s |
@@ -23,7 +23,7 @@
 | s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass ↻ | 7 | 45.11s |
 | s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 11 | 47.25s |
 | s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 9 | 27.76s |
-| s2 | `s2.gate_a_static_mode_orbits` | P2.3 | classification | yes | ✅ pass | 1 | 43.18s |
+| s2 | `s2.gate_a_static_mode_orbits` | P2.3 | classification | yes | ✅ pass ↻ | 1 | 43.18s |
 | s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass ↻ | 6 | 14.27s |
 | s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass ↻ | 7 | 1.79s |
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 8 | 4.95s |
