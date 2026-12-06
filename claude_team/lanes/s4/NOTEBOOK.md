@@ -17,7 +17,7 @@
   - The named principle (VC), "the su(2) rotates the 𝔷-projected native families as vectors", leaves only the
     diagonal f₁ + f₃/μ.
   - The open point is why one should project onto 𝔷 first: on the full native families (VC) has no solution in 𝔷.
-- Last completed step: CLASSIFICATION `s4.ih_selection_face_su2` (2026-12-06 ~13:05, review pending; 683 checks, 2.1 s).
+- Last completed step: CLASSIFICATION `s4.ih_selection_face_su2` (2026-12-06 ~13:05, review pending; 1052 checks, 2.4 s).
   - Th 1: the inversion P acts on ℝW ⊕ 𝔤₃′ by (−1, the outer AI involution with fixed algebra so(3)). That is the
     class of complex conjugation of u(3).
   - Th 2: P f₁ P = f₁, P f₂ P = −f₂, P f₃ P = f₃, and √κ = 10(3+√5). All 7 su(2)'s are built explicitly. Stable iff
@@ -118,11 +118,15 @@
   - Projections onto 𝔷: pentagons give −2f₁ + f₃ and pentagrams give (1−√5)f₁ + (23/4 + 11/4√5)f₃. Neither is a
     subalgebra direction.
   - Under (VC), the projections are vector operators for exactly the diagonal f₁ + f₃/μ; the full families for none.
-- Evidence: check `s4.ih_selection_face_su2`, 683 named checks.
+- Evidence: check `s4.ih_selection_face_su2`, 1052 named checks.
   - Exact over ℚ(√5) (flint fmpq_mat pairs).
   - dim 171 is a mod-p (p = 1000003) lower bound matched by the structural so(1^⊥) upper bound.
-  - Executed in the sandbox (exit 0, 2.1 s) and through `team_ci.py run --only` (pass, 2.29 s). Team CI: see the
-    final message (`lane.py ci`).
+  - Executed in the sandbox (exit 0, 2.4 s) and through `team_ci.py run --only` (pass, 2.45 s).
+  - Team CI run 47652983911 (commit 258debd, 683 checks): PASS, 2.48 s.
+  - A self-review then found two steps that RESULT.md called executed but that were proof-only: the A5-equivariance
+    of the full N_P, N_Q (load-bearing for Th 5), and the f₄ bracket on all pairs (Th 3).
+  - One follow-up commit adds V1b (all 60 rotations, both families) and IV5b (all 9 pairs). Its CI run is in the
+    final message.
 - Dead ends:
   - I_h alone cannot select among f₁, f₃ and f₁ + f₃/μ: P acts trivially on all three.
   - Containment in Lie{O1} or Lie{O2} cannot either: so(1^⊥) contains all three.

@@ -435,6 +435,9 @@ for (_, Rg), p in zip(ROTS, FPERM):
         ok((f4(Re) - permute(f4(e), p)).zero(), "IV4: f4(conj(R_g) x) = P_g f4(x) P_g^T for all 60 g (typed 3')")
 nu = coeff(br(F4[0], F4[1]), f4(cross(E[0], E[1])))
 ok(nu == mu.conj() and not nu.is_zero(), "IV5: [f4 x, f4 y] = nu f4(x cross y), nu = conj(mu) = 2 + (2/3) sqrt5 != 0")
+for i in range(3):
+    for j in range(3):
+        ok((br(F4[i], F4[j]) - f4(cross(E[i], E[j])) * nu).zero(), "IV5b: [f4 e_i, f4 e_j] = nu f4(e_i x e_j) for all i, j")
 ok(all(br(X, Y).zero() for X in F4 for L in F.values() for Y in L), "IV6: f4 commutes with f1, f2, f3")
 ok(all((Pc(X) - X).zero() for X in F4), "IV7: P f4 P = f4: the 3'-typed su(2) f4/nu is I_h-stable (typed 3'_g)")
 ok(all((X * W - W * X).zero() for X in G3) and all(br(X, Y).zero() for X in F4 for Y in G3),
@@ -461,6 +464,11 @@ NATIVE = {}
 for nm, Om in (("pentagons O1", O1m), ("pentagrams O2", O2m)):
     Nx = [family(Om, e, V) for e in E]
     ok(all((Pc(X) - X).zero() for X in Nx), f"V1[{nm}]: the family N(x) = sum_k (x.v_k) O_k is I_h-even")
+    for (_, Rg), p in zip(ROTS, FPERM):
+        for e, Ne in zip(E, Nx):
+            Re = tuple(sum((Q5.coerce(Rg[r][c]) * e[c] for c in range(3)), Q5(0)) for r in range(3))
+            ok((family(Om, Re, V) - permute(Ne, p)).zero(),
+               f"V1b[{nm}]: N(R_g x) = P_g N(x) P_g^T for all 60 rotations (A5-equivariant, typed 3)")
     a, b, c = proj_coeffs(Nx[0])
     ok(b.is_zero(), f"V2[{nm}]: its z-projection has no f2 component (parity)")
     resid = [Nx[i] - F["f1"][i] * a - F["f3"][i] * c for i in range(3)]

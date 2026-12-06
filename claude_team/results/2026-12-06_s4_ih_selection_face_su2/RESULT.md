@@ -5,8 +5,9 @@
 - Type: CLASSIFICATION
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-06 (exit 0, 2.1 s, 683 named checks) and `team_ci.py run --only` (pass, 2.29 s); team
-  CI: see the s4 notebook entry of 2026-12-06 13:05
+- Executed: sandbox 2026-12-06 (exit 0, 2.4 s, 1052 named checks) and `team_ci.py run --only` (pass, 2.45 s).
+  - Team CI run 47652983911 on commit 258debd (the first, 683-check version): PASS, 2.48 s.
+  - The follow-up commit adds V1b and IV5b (see Proof); its CI run is in the s4 notebook.
 - Check: `s4.ih_selection_face_su2`
 
 ## Setting
@@ -128,7 +129,8 @@ A5-equivariance.
 - 𝔨 is then the image of an A5-equivariant Lie homomorphism (ℝ³, ×) → 𝔷. An O(3) intertwiner between equivalent
   3-dimensional representations can be taken in SO(3) by changing its sign.
 - The A5-character of 𝔷 = so(1⊕3) ⊕ u(4) is 1 + 3·3 + 3′ + 4 + 5 (IV1; the identification is census Theorem 5,
-  corroborated there by dim 𝔷 = 22). So Hom_A5(3, 𝔷) = ⟨f₁, f₂, f₃⟩ and Hom_A5(3′, 𝔷) = ⟨f₄⟩ (IV2–IV6).
+  corroborated there by dim 𝔷 = 22). So Hom_A5(3, 𝔷) = ⟨f₁, f₂, f₃⟩ and Hom_A5(3′, 𝔷) = ⟨f₄⟩ (IV2–IV6; IV5b executes
+  the f₄ bracket on all 9 basis pairs).
 - The hom equations give 7 + 1 su(2)'s for 𝔤₃′, and Galois conjugation gives 7 + 1 for 𝔤₃.
 
 *Theorem 4.*
@@ -141,8 +143,10 @@ A5-equivariance.
   only part of 𝔷 that moves the constant vector.
 
 *Theorem 5.*
-- V0–V9 are exact. The orthogonal projection Π onto the A5-stable 𝔷 is A5-equivariant, so Π∘N lies in
-  Hom_A5(3, 𝔷) = ⟨f₁, f₂, f₃⟩. The coefficients come from the Gram system on f_i(e₁).
+- V0–V9 are exact. V1b executes the load-bearing A5-equivariance N(R_g x) = P_g N(x) P_gᵀ of both families for all
+  60 rotations; it was proof-only in commit 258debd.
+- The orthogonal projection Π onto the A5-stable 𝔷 is A5-equivariant, so Π∘N lies in Hom_A5(3, 𝔷) = ⟨f₁, f₂, f₃⟩. The
+  coefficients come from the Gram system on f_i(e₁).
 - The residual is checked orthogonal to every f_i(e_j) and f₄(e_j). By Schur it is then orthogonal to all of 𝔷.
 - The subalgebra condition: f₁ and f₃ commute, [f₁x, f₁y] = f₁(x×y) and [f₃x, f₃y] = μf₃(x×y). So the image of
   af₁ + cf₃ is closed iff (a², μc²) ∥ (a, c), that is, iff ac(a − μc) = 0.
