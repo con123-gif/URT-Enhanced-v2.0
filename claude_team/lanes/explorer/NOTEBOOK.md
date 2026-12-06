@@ -43,7 +43,9 @@
   product is (1/√5, 2−√5, 1/3) with the unnormalised lift. So the two are different lines, and the face product does
   not factor through ψ₂ = T₂y. (4) ℤ₁₀ umklapp: 4+4 → −2 and 2+4 → −4.
 - Evidence: `proposals/2026-12-06_hopf_section_product_test.py`; executed in the sandbox only (exit 0, 49 checks).
-  No CI check (a proposal is not a result).
+  No CI check (a proposal is not a result). Commit 8aa4d755e: team CI
+  https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47625467133 PASS. That covers the registered team
+  checks only, not this test.
 - Dead ends: none new. Negative findings: A5 × U(1) do not fix C₊₄ (3-dimensional space); the two native doublings
   disagree; the section product leaks out of the 15 sector; the ℤ₁₀ fibre caps the polynomial construction at |charge| ≤ 4.
 - Next: Lead decision on adoption (suggested owner s1: lift the test into `results/` and certify the joined ψ₂-composite
