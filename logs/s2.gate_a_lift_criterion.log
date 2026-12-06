@@ -1,0 +1,58 @@
+Part 0: provenance
+  ok 768 proper-A5 classes; the bridge orbit (Q64 selection, orbit 1) is 8 classes, one Q24 orbit, containing D0
+  ok this certificate's Q-twirl equals s3's hidden8.abar240 on D0 (object-exact)
+  ok the native sources: S5 in Walsh 2 (H = 16), S3 in Walsh 3 (H = 18)
+Part 1: Lemma 1, the lift algebra (exact)
+  ok sigma0, sigma1 are permutations with sigma(h) in succ(h) (lifts of the two-successor rule)
+  ok P_sigma0 + P_sigma1 = Q2 and P_sigma0 - P_sigma1 = sum_x E_x, E_x = (e_x - e_{x+32})(e_{2x} - e_{2x+1})ᵀ
+  ok locality: flipping lift bit y changes exactly rows y, y+32 (sigma0 -> sigma1 there), for all 32 bits; so every one of the 2^32 lifts is P_sigma = Q2/2 + (1/2) sum_x s_x E_x with s_x = (-1)^beta_x
+  ok QᵀQ = (I + X0)/2 exactly, X0 = flip of history bit 0 (Q2ᵀQ2 = 2(I + X0))
+  ok the A5 twirl of any single code-axis flip X_j is (1/6) sum_i X_i (sum over the 60 rotations = 10 sum_i X_i)
+  ok (6I - sum_j X_j)/2 = K is the Walsh weight operator (k on Walsh block k)
+  ok every class: Abar^Q_D = E_sigma[Abar^sigma_D] - K/6 exactly (240·Abar^Q = 240·Abar^avg - 40K), with E_sigma the uniform average over the 2^32 lifts (= the form 2I - Q - Qᵀ)
+Part 2: Lemma 2, first-order reduction at every lift (exact)
+  ok ker H = span{w0, w63}; H = 2k(6-k) on Walsh k, so H+ = 1/16 on S5 and 1/18 on S3
+  ok w63 (parity) is A5-invariant (Lemma 0 of s2.gate_a_dark_line_types)
+  ok the A5 average kills both native sources (sum_g P_g S = 0): no invariant vector in their 4-dim carriers
+  ok S5S5ᵀ and S3S3ᵀ commute with every code rotation, so tr(Sᵀ R(M) S) = tr(Sᵀ M S): first moments are twirl-blind
+  ok E_x 1 = E_xᵀ 1 = 0 for all x, so Abar^sigma w0 = 0 for every lift (every lift is stochastic)
+  ok every class, at sigma0, sigma1, the lift average and Q: Abar w0 = 0 and S5ᵀ Abar w63 = S3ᵀ Abar w63 = 0 (the parity zero mode of H does not couple to the hidden source at first order)
+  ok every class, at sigma0 and sigma1: the twirled first moments equal the untwirled ones (exact)
+     classes by (S3ᵀ Abar S5 != 0 at sigma0, at sigma1): {(False, False): 768} (off-diagonal; enters rho only at O(c^2))
+  ok float cross-check on D0 (sigma0, sigma1, avg, Q): the Richardson difference quotient of the pseudo-inverse ratio at c = 0+ matches (9/8)F within 3.4e-10 (not part of the proof)
+Part 3: Theorem 3, the native lifts and the lift average select nothing
+  ok every class: F^Q = F^avg - 1/144 (the branching term -K/6 contributes -(3/6)/18 + (2/6)/16 = -1/144)
+  ok Z^Q = {F^avg = 1/144} is exactly the bridge orbit (= s3 B4, re-derived through the lift identity)
+  ok Z(sigma0) = Z(sigma1) = Z(lift average) = empty: at both native lifts and at the lift average, s3's criterion holds on no class
+  ok bridge orbit: F^avg = 1/144, F^sigma0 = -1/288, F^sigma1 = 5/288 (none zero)
+  ok D0: (a, m1) = (4/3, 3/2) at Q, (5/3, 2) at the lift average, (3/2, 2) at sigma1 (= Q82 2d: P5 16 + 3c/2, P3 18 + 2c)
+     classes with F > 0: sigma0 184 | sigma1 200 | lift average 128 | Q 60 (of 768)
+  ok every class: the affine form F^sigma = F^avg + sum_x s_x gamma_x reproduces the twirled values at sigma0 and sigma1
+  ok all gamma_x and F^avg are integers in units of 1/11520
+  ok bridge orbit: the Q64 lift is unique (sigma1) and not stationary
+     classes with a stationary Q64-maximising lift: 12; on them (stationary, size of Lik cube): {(8, 64): 4, (8, 1024): 4, (16, 256): 4}
+  ok Z(Lik) does not meet the bridge orbit: Q64's own lift moves s3's stationary set off it
+     Z(Lik) as Q24 orbits (classes in Z(Lik) / orbit): [((0, 2, 4, 8, 10, 6), 4), ((0, 2, 4, 10, 9, 6), 4), ((0, 2, 5, 6, 9, 11), 4)]
+Part 4: Classification over all 2^32 lifts (exact subset-sum DP per class)
+     total stationary (class, lift) pairs: 9661237568; classes with >= 1 stationary lift: 620; max DP states 445
+  ok exactly 9,661,237,568 stationary (class, lift) pairs; 620 classes have at least one stationary lift, 148 have none
+  ok bridge orbit: N = 32,007,640 stationary lifts on 4 classes and 24,689,184 on the other 4 (of 2^32)
+  ok on dictionaries, I, R, S act as the history maps h^63, bit reversal, h^0b101010 (pull-back through D)
+  ok I conjugates lifts to lifts, R conjugates lifts to inverses of lifts (same form 2I - P - Pᵀ), S does not conjugate a lift to a lift
+  ok I and R preserve N(D) on every class
+  ok S does not preserve N (696 classes moved, the whole bridge orbit among them): the lift-level criterion is not Q24-covariant
+  ok max N = 61,171,504 on 4 classes [(0, 2, 5, 8, 6, 10), (0, 2, 6, 11, 5, 9), (0, 3, 8, 5, 7, 10), (0, 3, 11, 6, 4, 9)], none on the bridge orbit
+  ok the 8 bridge classes carry 4 distinct gamma vectors, one target
+  ok exactly 177,622 of the 2^32 lifts make all 8 bridge classes stationary simultaneously
+  ok for every class with a stationary lift some lift involution tau_y has gamma_y != 0, so tau_y moves that lift off the stationary set: Z^sigma is not (Z_2)^32-invariant
+  ok the (Z_2)^32-average of the lift-level criterion is F^avg, non-zero on every class: symmetrising over the lift involutions selects no class, and s3's Z^Q is the level set F^avg = 1/144, not F^avg = 0
+Part 5: Q61's symmetric lifts Fix<I,R,S> (64 lifts), every class
+  ok induced I and S act on beta as the bit permutations x -> x^31 and x -> x^21 (so |Fix I| = |Fix S| = 2^16, |Fix<I,S>| = 2^8: beta constant on the 8 orbits of x -> x^{0,31,21,10})
+  ok |Fix<I,R,S>| = 64, containing sigma0 (1^2·2·3^2·6^9) and sigma1 (4·12^5), with 62 distinct cycle types, two occurring twice (= Q61 S1, reconstructed)
+  ok on the 64 symmetric lifts: 192 classes have a stationary symmetric lift (284 stationary pairs)
+  ok sigma0 and sigma1 make no class stationary; the best symmetric lift makes 20 classes stationary
+  ok bridge orbit: no symmetric lift makes it stationary as a whole; exactly one, beta* = 0x08024010, makes the four S-partners of D0's half stationary, and D0's half (D0 included) has no stationary symmetric lift
+  ok beta* has cycle type 1^2·2·6^4·9^2·18
+     beta* makes 8 classes stationary in all; symmetric lifts by number of stationary classes: {0: 30, 4: 14, 8: 9, 12: 7, 16: 2, 20: 2}
+
+ALL 44 CHECKS PASSED in 17.9 s (sandbox or CI; exact integer/rational arithmetic, one labelled float cross-check)

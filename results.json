@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T18:23:23Z",
- "run_id": "47684834293",
- "sha": "3dccc619f83f3e8e4ac2931fd62e57eeda3b0014",
+ "time": "2026-12-06T18:37:06Z",
+ "run_id": "47686269678",
+ "sha": "12d0f11c51eac3678f085ebd4605ca7fa903bbb4",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 41 checks, 2 jobs, 0 violations",
-   "run_id": "47684834293",
+   "wall": 0.05,
+   "tail": "team structure: 8 lanes, 42 checks, 2 jobs, 0 violations",
+   "run_id": "47686269678",
    "carried": false
   },
   {
@@ -128,7 +128,7 @@
    "wall": 27.75,
    "tail": "E  map1_raw = E15[(P_2F'y)(P_2F'y')], map2_raw = P_4F'P_h(y.y'): exact Hilbert-Schmidt norms (counting measures)\n  ok    Gram of b_1..b_8 (face counting metric) is diag(G3, 15 G3) and is inverted exactly\n  ok    all 128 outputs lie in sheet 4 and in L = 15 (V_4^15, the A5 irrep 4)\n  ok    HS^2(map1_raw) = 16/45 + -8/75 z^2 + 8/75 z^3 and HS^2(map2_raw) = 416/225 + -8/225 z^2 + 8/225 z^3 are real and non-zero (exact, in Q(sqrt5))\n  ok    cross-check: HS^2(map1_raw)/HS^2(map2_raw) = |q1|^2/(22500 |q2|^2) with P1.4b's exact (A, B, D) coordinates\n  ok    closed forms: HS^2(map1_raw) = 4(23 - 3 sqrt5)/225, HS^2(map2_raw) = 4(105 - sqrt5)/225, K = 20(3 + sqrt5)\n        K = HS^2 of kappa (map2_P1.4b on 4_3 x 4_3) = 80 + 40 z^2 + -40 z^3 (~ 104.721360)\n        HS^2(map1_raw) ~ 0.28963193,  HS^2(map2_raw) ~ 1.82691435\nF  scales under C11-Q60: site-diagonal invariant metric c.counting on 2I, d = 1 on faces (H64 via U_h, cited)\n  ok    lattice sites orthonormal (Q55/Q60 frame), c = 1: |lambda|^2 = 1/6 satisfies the frame identity; HS^2(map1) = 4/405 + -2/675 z^2 + 2/675 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    lift = algebra homomorphism F' (lambda = 1), c = 1/6: |lambda|^2 = 1 satisfies the frame identity; HS^2(map1) = 8/135 + -4/225 z^2 + 4/225 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    Haar state, |1| = 1, c = 1/120: |lambda|^2 = 20 satisfies the frame identity; HS^2(map1) = 32/27 + -16/45 z^2 + 16/45 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    map2 (one C11-normalised lift of the face product): HS^2 = HS^2(map2_raw)/6 in EVERY reading (c drops out)\n  ok    map1 (product of two C11-normalised lifts on 2I): HS^2 = HS^2(map1_raw)/(36 c) is in ratio 1 : 6 : 120 across the three readings: C11-Q60 does NOT fix its scale\n  ok    closed forms under C11-Q60: HS^2(map1; c) = (23 - 3 sqrt5)/(2025 c),  HS^2(map2) = 2(105 - sqrt5)/675\n  ok    recomputed from scratch with Haar metrics on both sides (c = 1/120, d = 1/20, lambda = 1): HS^2(map1) = HS^2(map1_raw)/(36 c) and HS^2(map2) = HS^2(map2_raw)/(6 d), as the homogeneity formulas say\n  ok    F' is the pullback: F'(u v) = F'(u) F'(v) and F'(1) = 1 (a unital algebra map; lambda F' is one iff lambda = 1)\n  ok    at the segment endpoint t = 1/phi: w_2 = 2, w_4 = phi, so HS^2(map1) x 4 and HS^2(map2) x phi relative to t = 0\n\nOBSTRUCTION CERTIFIED (50 checks, 27.6 s), exact over Q(zeta_10) on the archived 2I/Q55 data:\n(1) the Q55/Q60 frame identity holds for the pullback lifts: P_h(sum_{+-2,+-4} F'^T P_n F')P_h = 6 P_h;\n(2) among per-sheet lifts its solutions are the segment w = (1 + t phi, 1 - t phi, 1 + t, 1 - t), |t| <= 1/phi;\n    charge conjugation picks t = 0;\n(3) at t = 0: HS^2(map2) = 4(105 - sqrt5)/(1350 d) is fixed by the face metric alone, while\n    HS^2(map1) = (23 - 3 sqrt5)/(2025 c) depends on the 2I metric c, which C11-Q60 leaves free.",
    "run_id": "47684834293",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.hopf_c4_native_lines_j_weights",
@@ -367,6 +367,20 @@
    "tail": "     kms              tested on 2/8: clock, time_generator;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights\n     time_reversal    tested on 4/8: dictionary, lift, chronology, source_weights;  never on: transport, coefficient_c, clock, time_generator\n     symmetry         tested on 4/8: dictionary, lift, coefficient_c, source_weights;  never on: chronology, transport, clock, time_generator\n     holonomy         tested on 3/8: lift, transport, clock;  never on: dictionary, chronology, coefficient_c, source_weights, time_generator\n     mdl              tested on 0/8: -;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights, clock, time_generator\n  D6 rows conditional (transitively) on the Q64/Q72 (D, sigma) selection: 17: ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99']\n     of which carry a conditional selection: ['Q73', 'Q77', 'Q82']\nPart E \u2014 (4,2,2,0) on the three conditionally selected dictionary orbits (archived Q65 x Q82, unmodified)\n  Q65 archived certificate executed unmodified in 15.7 s\n  Q82 archived certificate executed unmodified in 21.0 s\n  orbit 1 (likelihood / bridge / time reversal + bridge): (4,2,2,0) on 8/8 classes; poles P5 16+(4/3)c, P3 18+(3/2 +- sqrt(9/100)/2)c, dark 16+(3/2)c\n      8 classes: P3 weights 2 +- (0)/sqrt(9/100) = (2.000000, 2.000000)\n  orbit 3 (n-step conditioning, n = 3..11): (4,2,2,0) on 0/8 classes; poles P5 16+(21/10)c, P3 18+(3/2 +- sqrt(37/100)/2)c, dark 16+(13/15)c\n      4 classes: P3 weights 2 +- (-6/5)/sqrt(37/100) = (0.027212, 3.972788)\n      4 classes: P3 weights 2 +- (6/5)/sqrt(37/100) = (3.972788, 0.027212)\n  orbit X (n >= 12 and the Doob limit): (4,2,2,0) on 0/8 classes; poles P5 16+(47/30)c, P3 18+(3/2 +- sqrt(29/100)/2)c, dark 16+(1)c\n      4 classes: P3 weights 2 +- (-2/5)/sqrt(29/100) = (1.257219, 2.742781)\n      4 classes: P3 weights 2 +- (2/5)/sqrt(29/100) = (2.742781, 1.257219)\n\nSUMMARY  rows 39, cells 80, certificates 66, Gate A Q-numbers covered 47; matrix 8x18: tested 52, decided 46, never tested 92\nSUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary (orbit 1 vs orbit 3 vs orbit 5 vs orbit X); never selected: coefficient_c, time_generator, transport\nSUMMARY  P2.3: mdl 0/8, max_entropy_rate 0/8, kms 2/8 (clock, time_generator)\nSUMMARY  (4,2,2,0) holds on orbit 1 and on none of the 16 classes of orbits 3 and X: the source weights exclude both large-deviation branches, for every c > 0\n\nPASS (ledger consistent with registry and log; classification numbers as stated)",
    "run_id": "47677897590",
    "carried": true
+  },
+  {
+   "id": "s2.gate_a_lift_criterion",
+   "lane": "s2",
+   "problem": "P2.3",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s2_gate_a_lift_criterion",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 18.12,
+   "tail": "  ok Z(Lik) does not meet the bridge orbit: Q64's own lift moves s3's stationary set off it\n     Z(Lik) as Q24 orbits (classes in Z(Lik) / orbit): [((0, 2, 4, 8, 10, 6), 4), ((0, 2, 4, 10, 9, 6), 4), ((0, 2, 5, 6, 9, 11), 4)]\nPart 4: Classification over all 2^32 lifts (exact subset-sum DP per class)\n     total stationary (class, lift) pairs: 9661237568; classes with >= 1 stationary lift: 620; max DP states 445\n  ok exactly 9,661,237,568 stationary (class, lift) pairs; 620 classes have at least one stationary lift, 148 have none\n  ok bridge orbit: N = 32,007,640 stationary lifts on 4 classes and 24,689,184 on the other 4 (of 2^32)\n  ok on dictionaries, I, R, S act as the history maps h^63, bit reversal, h^0b101010 (pull-back through D)\n  ok I conjugates lifts to lifts, R conjugates lifts to inverses of lifts (same form 2I - P - P\u1d40), S does not conjugate a lift to a lift\n  ok I and R preserve N(D) on every class\n  ok S does not preserve N (696 classes moved, the whole bridge orbit among them): the lift-level criterion is not Q24-covariant\n  ok max N = 61,171,504 on 4 classes [(0, 2, 5, 8, 6, 10), (0, 2, 6, 11, 5, 9), (0, 3, 8, 5, 7, 10), (0, 3, 11, 6, 4, 9)], none on the bridge orbit\n  ok the 8 bridge classes carry 4 distinct gamma vectors, one target\n  ok exactly 177,622 of the 2^32 lifts make all 8 bridge classes stationary simultaneously\n  ok for every class with a stationary lift some lift involution tau_y has gamma_y != 0, so tau_y moves that lift off the stationary set: Z^sigma is not (Z_2)^32-invariant\n  ok the (Z_2)^32-average of the lift-level criterion is F^avg, non-zero on every class: symmetrising over the lift involutions selects no class, and s3's Z^Q is the level set F^avg = 1/144, not F^avg = 0\nPart 5: Q61's symmetric lifts Fix<I,R,S> (64 lifts), every class\n  ok induced I and S act on beta as the bit permutations x -> x^31 and x -> x^21 (so |Fix I| = |Fix S| = 2^16, |Fix<I,S>| = 2^8: beta constant on the 8 orbits of x -> x^{0,31,21,10})\n  ok |Fix<I,R,S>| = 64, containing sigma0 (1^2\u00b72\u00b73^2\u00b76^9) and sigma1 (4\u00b712^5), with 62 distinct cycle types, two occurring twice (= Q61 S1, reconstructed)\n  ok on the 64 symmetric lifts: 192 classes have a stationary symmetric lift (284 stationary pairs)\n  ok sigma0 and sigma1 make no class stationary; the best symmetric lift makes 20 classes stationary\n  ok bridge orbit: no symmetric lift makes it stationary as a whole; exactly one, beta* = 0x08024010, makes the four S-partners of D0's half stationary, and D0's half (D0 included) has no stationary symmetric lift\n  ok beta* has cycle type 1^2\u00b72\u00b76^4\u00b79^2\u00b718\n     beta* makes 8 classes stationary in all; symmetric lifts by number of stationary classes: {0: 30, 4: 14, 8: 9, 12: 7, 16: 2, 20: 2}\n\nALL 44 CHECKS PASSED in 17.9 s (sandbox or CI; exact integer/rational arithmetic, one labelled float cross-check)",
+   "run_id": "47686269678",
+   "carried": false
   },
   {
    "id": "s2.gate_a_lift_fibre",
