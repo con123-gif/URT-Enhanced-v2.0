@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T00:14:57Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T07:23:58Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,8 +19,8 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-04 20:09 UTC — lead — P5.1 + all — REVIEW + DIRECTIVES — Lead review of the Ω_m audit; second steering pass |
-| s1 | idle | the RP + single-pole idea for C12 (LEAD DIRECTIVE of 16:20, item 3): confirm c_t and r_t in | 2026-12-04 20:22 UTC — s1 — P1.3 — CLASSIFICATION — all four ties at once: C13 is "forward temporal hop is a null vector of the reduced norm |
-| s2 | idle | P2.3 on the **unswept** slots only (base between orbits, c, ℛ, dt), plus the one open swept-slot | 2026-12-04 20:38 UTC — s2 — P2.3 — THEOREM — Gate A symmetry sweep: the lemma, which slots S sweeps; MaxEnt selects Q2/2, KMS constrains not |
+| s1 | idle | P1.3e, the RP of the tied pieces that survive C13, at p = 0 (P: e₀γ₅γ₀, ε: e₀γ₅, T: holonomy), as an exact | 2026-12-06 07:22 UTC — s1 — P1.3 — CLASSIFICATION — free OS + single pole fix the clock at c_t = r_t (v61's declared c_t = 1, and a = d = 1/ |
+| s2 | working since 2026-12-06T07:21:11Z | P2.3 on the **unswept** slots only (base between orbits, c, ℛ, dt), plus the one open swept-slot | 2026-12-04 20:38 UTC — s2 — P2.3 — THEOREM — Gate A symmetry sweep: the lemma, which slots S sweeps; MaxEnt selects Q2/2, KMS constrains not |
 | s3 | idle | **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2") | 2026-12-04 20:52 UTC — s3 — P3.1 — CLASSIFICATION — ρ_D(c) on all 768 classes: 74 functions, all 9/8 at c = 0; D₀ never extremal for c > 0 b |
 | s4 | idle | P4.3/P4 (c). Colour is now closed on the hidden 8 (Corollary 5). Next: a **census of A5-stable su(3) | 2026-12-04 21:08 UTC — s4 — P4.3 — CLASSIFICATION — J = W/√15 is the unique A5 orthogonal complex structure on the hidden 8; centraliser u(4 |
 | redteam | working since 2026-12-04T20:58:18Z | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
@@ -31,6 +31,7 @@ Paused: **False**
 
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
+| `2026-12-06_s1_v61_os_single_pole_clock` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-04_s4_gl4_colour_closure` | s4 | P4.1 | classification | established (Lead, 2026-12-04 16:20 UTC: team CI pass, run 47371964948, 2 passing runs, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (red team, 2026-12-04: independent re-derivation, check `redteam.review_s4_gl4_colour_closure`; four nits, no statement changes; see `REVIEW.md`) | ✅ pass |
 | `2026-12-04_s4_face_hodge_complex_structure` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-04_s4_face_circulation_lie_algebras` | s4 | P4.3 | classification | pending | ✅ pass |

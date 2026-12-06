@@ -1,0 +1,88 @@
+== Part A: what v61's c_t, r_t and M multiply ==
+ok  : v61 regulator_frontier()['free_OS_region']: 0<c_t<=r_t, 0<M<=r_t-sqrt(r_t^2-c_t^2), R_p >= 0 (status E)
+ok  : archived OS-region kernel (p = 0, g0 = s): X_s(w) = (r_t - M) - r_t cos w + i s c_t sin w
+ok  : archived general radicand Q_p(x) = S^2 + (A - r_t C x)^2 + c_t^2 C^2 (1 - x^2), A = r_s B + r_t - M; discriminant sign R_p
+ok  : archived temporal_branch_roots(temporal_kinetic, temporal_wilson, overlap_height): c_t is NAMED the temporal kinetic coefficient
+ok  : archived results JSON: 'time_aspect_selected_by_OS_alone' = false; no observational targets
+ok  : archived lattice: 48 sites (6 x 2^3), 3 spatial + 8 temporal half-cube directions
+ok  : c0 = (3R+1-M, 1, R, 1, 1) reproduces v61 wilson_operator_from_links - M at flat links: the archived v61 operator is kt = rt = 1
+ok  : g0 eigenvectors v_+ = (1,0,1,0), v_- = (1,0,-1,0)
+ok  : point A, g0 = +1: p = 0 sector of X(c) is exactly a - alpha T6 - beta T6^-1, a = m - 3rs, alpha = (rt - s kt)/2, beta = (rt + s kt)/2 (exact)
+ok  : point A, g0 = -1: p = 0 sector of X(c) is exactly a - alpha T6 - beta T6^-1, a = m - 3rs, alpha = (rt - s kt)/2, beta = (rt + s kt)/2 (exact)
+ok  : point B, g0 = +1: p = 0 sector of X(c) is exactly a - alpha T6 - beta T6^-1, a = m - 3rs, alpha = (rt - s kt)/2, beta = (rt + s kt)/2 (exact)
+ok  : point B, g0 = -1: p = 0 sector of X(c) is exactly a - alpha T6 - beta T6^-1, a = m - 3rs, alpha = (rt - s kt)/2, beta = (rt + s kt)/2 (exact)
+ok  : point D, g0 = +1: p = 0 sector of X(c) is exactly a - alpha T6 - beta T6^-1, a = m - 3rs, alpha = (rt - s kt)/2, beta = (rt + s kt)/2 (exact)
+ok  : point D, g0 = -1: p = 0 sector of X(c) is exactly a - alpha T6 - beta T6^-1, a = m - 3rs, alpha = (rt - s kt)/2, beta = (rt + s kt)/2 (exact)
+ok  : point c0 (v61), g0 = +1: p = 0 sector of X(c) is exactly a - alpha T6 - beta T6^-1, a = m - 3rs, alpha = (rt - s kt)/2, beta = (rt + s kt)/2 (exact)
+ok  : point c0 (v61), g0 = -1: p = 0 sector of X(c) is exactly a - alpha T6 - beta T6^-1, a = m - 3rs, alpha = (rt - s kt)/2, beta = (rt + s kt)/2 (exact)
+ok  : T6 (zeta^t)_t = zeta (zeta^t)_t modulo zeta^6 + 1 (exact): T6 <-> e^(iw) on the 6 antiperiodic Matsubara momenta w = (2n+1)pi/6
+ok  : g0 = +1: symbol a - alpha e^(iw) - beta e^(-iw) == archived X_s(w) with c_t = kt, r_t = rt, M = rt - a (symbolic)
+ok  : g0 = -1: symbol a - alpha e^(iw) - beta e^(-iw) == archived X_s(w) with c_t = kt, r_t = rt, M = rt - a (symbolic)
+ok  : point A (kt = 0.6667, rt = 1): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 9.8e-15)
+ok  : point B (kt = 0.5, rt = 1.5): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 3.9e-14)
+ok  : point D (kt = 0.75, rt = 1): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 9.2e-14)
+ok  : point c0 (v61) (kt = 1, rt = 1): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 1.1e-14)
+== Part B: O (free OS region) cap S (single pole) ==
+ok  : on c_t = r_t the archived height bound r_t - sqrt(r_t^2 - c_t^2) is r_t
+ok  : on c_t = r_t the archived spatial discriminant is R_p = c_t^2 A^2 >= 0 identically (every p)
+ok  : g0 = +1: Q_0((z + 1/z)/2) z^2 = (a z - alpha z^2 - beta)(a z - alpha - beta z^2): radicand zeros = Wilson poles (symbolic)
+ok  : g0 = +1: x^2-coefficient of Q_0 = r_t^2 - c_t^2 = 4 alpha beta = 4 N(B) (P1.3c's reduced norm, chi = 1)
+ok  : g0 = -1: Q_0((z + 1/z)/2) z^2 = (a z - alpha z^2 - beta)(a z - alpha - beta z^2): radicand zeros = Wilson poles (symbolic)
+ok  : g0 = -1: x^2-coefficient of Q_0 = r_t^2 - c_t^2 = 4 alpha beta = 4 N(B) (P1.3c's reduced norm, chi = 1)
+ok  : discriminant of Q_0 = 4 c_t^2 (a^2 + c_t^2 - r_t^2): real branch points <=> (r_t - M)^2 + c_t^2 - r_t^2 >= 0 (the archived condition)
+ok  : on c_t = r_t: Q_0(x) = a^2 + r_t^2 - 2 a r_t x is LINEAR (one branch point; the cut is semi-infinite)
+ok  : forward temporal hop (r_t -/+ c_t g0)/2 has eigenvalues (r_t - c_t)/2, (r_t + c_t)/2 (x2) and det = N(B)^2: it is >= 0 iff |c_t| <= r_t (the archived Wilson RP cone), and S cap {r_t > 0} = {|c_t| = r_t > 0} is exactly that cone's boundary (rank-2 hop)
+ok  : backward temporal hop (r_t -/+ c_t g0)/2 has eigenvalues (r_t - c_t)/2, (r_t + c_t)/2 (x2) and det = N(B)^2: it is >= 0 iff |c_t| <= r_t (the archived Wilson RP cone), and S cap {r_t > 0} = {|c_t| = r_t > 0} is exactly that cone's boundary (rank-2 hop)
+ok  : its branch point cosh E* = (a^2 + r_t^2)/(2 a r_t) has E* = ln(r_t/a): the Wilson kernel's single-pole energy (P1.3a (iv))
+ok  : exact grid census (126 points): [O and finite single pole] <=> [c_t = r_t > 0 and 0 < M < r_t] (7 points; O alone also admits 4 two-pole points, a finite single pole alone 19 non-OS points)
+ok  : neither condition alone selects: O has c_t < r_t points, S has c_t = -r_t or M > r_t points
+ok  : endpoint M = r_t (a = 0) is in O but the pole is at infinite energy (g(t) is a contact term): degenerate
+ok  : v61 clock_interval = [sqrt(2M - M^2), 1] = [[0.977902942000 +/- 3.97e-13], 1] (arb): non-degenerate, so OS alone does not select c_t
+ok  : v61's C_MIN_RATIONAL_LOWER^2 < 2M - M^2 < 1 (exact)
+ok  : at (r_t, M) = (1, M_EXACT): c_t in O <=> c_t^2 >= 2M - M^2 on an exact grid across the lower end
+ok  : at (r_t, M) = (1, M_EXACT): S meets the OS clock interval only at c_t = 1 (exact): the pair SELECTS c_t = 1
+ok  : v61 finite_transfer_regulator_certificate(): c_t = 1 is recorded as a declared selection premise ('new_input': True)
+ok  : archived cone relation d = c_t^2/2, a = 1 - c_t^2/2 at c_t = 1 gives a = d = 1/2: v61's face-democracy point follows too
+ok  : archived temporal_branch_roots(1, 1, M_EXACT) has ONE root = cosh E0, E0 = -ln(1 - M) = [1.565136819117 +/- 5.54e-14] (arb)
+ok  : inherited metric c_t = 2/sqrt5, M = 1/2: OS-repaired (archived) but two branch points 3/2, 7/2 (exact) and N(B) = 1/20 != 0: fails C13
+== Part C: C12, the coupling normalisation ==
+ok  : archived point c0 is admissible (c_t = r_t = 1, 0 < M_EXACT < 1)
+ok  : K-directions d3 = ('1', '-2', '0', '2', '2'), d5 = ('1', '-2', '0', '2', '2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('1', '-2', '0', '2', '2'), d5 = ('3', '0', '1', '1/2', '1/2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('1', '-2', '0', '2', '2'), d5 = ('0', '7', '0', '0', '0'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('1', '-2', '0', '2', '2'), d5 = ('1/2', '0', '-1/6', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('1', '-2', '0', '2', '2'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('3', '0', '1', '1/2', '1/2'), d5 = ('1', '-2', '0', '2', '2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('3', '0', '1', '1/2', '1/2'), d5 = ('3', '0', '1', '1/2', '1/2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('3', '0', '1', '1/2', '1/2'), d5 = ('0', '7', '0', '0', '0'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('3', '0', '1', '1/2', '1/2'), d5 = ('1/2', '0', '-1/6', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('3', '0', '1', '1/2', '1/2'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('0', '7', '0', '0', '0'), d5 = ('1', '-2', '0', '2', '2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('0', '7', '0', '0', '0'), d5 = ('3', '0', '1', '1/2', '1/2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('0', '7', '0', '0', '0'), d5 = ('0', '7', '0', '0', '0'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('0', '7', '0', '0', '0'), d5 = ('1/2', '0', '-1/6', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('0', '7', '0', '0', '0'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('1', '-2', '0', '2', '2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('3', '0', '1', '1/2', '1/2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('0', '7', '0', '0', '0'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('1/2', '0', '-1/6', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('1', '-2', '0', '2', '2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('3', '0', '1', '1/2', '1/2'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('0', '7', '0', '0', '0'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('1/2', '0', '-1/6', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6
+ok  : non-K direction ('0', '0', '0', '1', '0'): the join leaves O cap S at s3 = 1/7
+ok  : non-K direction ('-1', '0', '0', '0', '0'): the join leaves O cap S at s3 = 1
+ok  : non-K direction ('2', '0', '0', '1', '1'): the join leaves O cap S at s3 = 1
+ok  : non-K direction ('0', '0', '-1', '0', '0'): the join leaves O cap S at s3 = 1
+ok  : P1.3a's chamber cone = K cap {da + 2drs >= 0, da + 6drs >= 0} (mu_j > 0 is a gap/species condition, not RP): (-3,0,-1,1,1) is in K only
+ok  : K is a cone: d in K => lambda d in K for every sampled lambda > 0 (exact)
+ok  : s(sqrt(lambda) y) = lambda s(y) for a (1,1)-homogeneous source form (symbolic): lambda d at y is d at sqrt(lambda) y
+ok  : c0 is relatively interior in the C13 subspace: margins a0 = 1 - M = 0.209059 > 0 and M = 0.790941 > 0 (exact)
+ok  : bounded source domain [0,1]^2: sign-indefinite C13 directions (not in K) are admissible once scaled below the margins (corners suffice: affine in s): a relatively open neighbourhood of 0, no isolated normalisation
+
+P1.3d certificate: 80 checks passed.
+Proved: c_t = kt (temporal kinetic) and r_t = temporal Wilson in v61's free OS region; O cap S = {c_t = r_t > 0, 0 < M < r_t};
+at v61's (r_t, M) = (1, M_EXACT) the pair selects c_t = 1 (v61's declared clock) and a = d = 1/2; the admissible R-even couplings
+form the cone K (scale = source scale), so the pair does NOT fix C12.
