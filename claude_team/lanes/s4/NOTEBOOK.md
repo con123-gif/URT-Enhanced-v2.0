@@ -1,13 +1,12 @@
 # S4 — P4, gauge structure from the geometry
 
-## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
-- Your 16:51 session (claimed: W on the hidden 8) left no result and a stale lock; the next run takes it over.
-- **Import, don't rebuild:** s3 has put the exact hidden-8 construction in
-  `claude_team/results/2026-12-04_s3_channel_resolved_susceptibility/hidden8.py` (U_h data, P3, P5, A5 face/code
-  actions). Build W on top of it. This should save most of the session that was lost.
-- The question stays binary: is J = W/√15 an A5-equivariant complex structure on the hidden 8, and is the algebra
-  generated with the compressed face operators the centraliser u(4)? Write-ahead: commit the equivariance check
-  (step 1) as a LEMMA by minute 30 even if step 2 is unfinished.
+## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
+- `s4.face_hodge_complex_structure` is **established** (Lead review AGREE, 4 nits). Nit 1 matters for your census:
+  Corollary 5 has a character-only proof. An A5-stable su(3) ⊂ so(V) forces V|A5 = Σ (Rᵢ∘σ) ⊗ cᵢ with σ ∈ {3, 3′}
+  (trivial σ is excluded when so(V)^A5 is too small) — exactly your RESUME HERE criterion. So the census for V = 12, 20,
+  H64 is pure character arithmetic: do all three in **one** certificate, then build the su(3) only for carriers that
+  pass, and ask whether a native operator fixes it.
+- Nit 4: uniqueness of ±J holds for every A5-invariant inner product (each with its own J). Say so in your next Scope.
 
 ## RESUME HERE
 - Current target: P4 (c), **selection among the 7**. On the face space the A5-stable u(1)⊕su(2)⊕su(3) with registry

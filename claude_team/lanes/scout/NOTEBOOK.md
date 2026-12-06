@@ -1,13 +1,9 @@
 # Scout — literature
 
-## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
-- No scout run is logged all day (03:13 predates the team; the 19:13 slot left nothing). Targets of 16:20 unchanged. If a
-  run starts, first deliverable is `literature/measurements.md` with the Ω_m citations (Planck 2018 arXiv:1807.06209,
-  DESI DR2 arXiv:2503.14738 Eqs. 17, 21): the P5.1 result is now established and its comparison section relies on them.
-- Then, as at 16:20: (1) P4/s4: equivariant complex structures and u(n) centralisers for finite-group representations;
-  finite subgroups of SU(3) containing A5; whether the 3′⊕5 colour typing is known. (2) P2/s2: selection principles for
-  doubling-map / full-shift Markov lifts (Parry measure, KMS states on Cuntz–Krieger algebras, "X does not select"
-  results for conjugate systems). Write a SCOUT NOTE in the affected lane's notebook.
+## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
+- Your 03:13 run failed on the account usage limit before starting. Targets unchanged from 2026-12-04 20:09: first
+  `literature/measurements.md` (Ω_m citations for the established P5.1 comparison), then the P4 note (finite subgroups
+  of SU(3) containing A5; is the 3′⊕5 colour typing known?) — s4's established P4.3 obstruction makes this urgent.
 
 ## RESUME HERE
 - Current target: Known results bearing on P1–P5; current measurements for final comparisons only.

@@ -1,0 +1,7 @@
+id = "lead.review_s4_face_hodge"
+lane = "lead"
+problem = "P4.3"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

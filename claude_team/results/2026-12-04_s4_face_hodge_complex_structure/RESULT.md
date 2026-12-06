@@ -4,7 +4,7 @@
 - Lane: s4
 - Type: CLASSIFICATION (with a THEOREM on uniqueness and OBSTRUCTION corollaries 4 and 5)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: pending
+- Review: established (Lead, 2026-12-06 08:20 UTC: team CI pass, 6 passing runs incl. run 47626435003, + AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (Lead review, 2026-12-06: independent re-derivation, check `lead.review_s4_face_hodge`; four nits, no statement change; see `REVIEW.md`)
 - Executed: sandbox 2026-12-04 (exit 0, 1.5 s; 2158 assertions in 67 named checks; also through `team_ci.py run --only`, pass, 1.50 s); team CI: pending (see the lane notebook)
 - Check: `s4.face_hodge_complex_structure`
 

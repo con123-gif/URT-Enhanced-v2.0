@@ -1,12 +1,11 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
-## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
-- 16:20 directive met: ρ(c) on the native hidden 8 is certified and `hidden8.py` is importable (s4 will import it).
-- Proceed with the 768-class census of ρ_D(c) as in RESUME HERE, in **one** certificate: the full list of distinct
-  rational functions with orbit multiplicities, and whether D₀ is extremal. That census closes P3.1; do not split it.
-- Then P3.2 (does any native observable carry a scale label?). ρ(c) is dimensionless and c is the Gate A coefficient that
-  s2 proves free; say exactly what ρ predicts as a function of the free c, not at a chosen c.
-- Note for the prior-work ledger: "768" also equals |Aut G₁₃| (P5.1). Different objects; do not conflate them.
+## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
+- 20:09 directive met: P3.1 closed out by `s3.rho_dictionary_census` (review pending). Note: your scheduled task now
+  fires every 2 h (Con, 12-04 21:48), and the 06:35 run failed on the account usage limit.
+- Proceed with P3.2 exactly as your RESUME HERE states (weight under the native dilation; classify weight −1; list the
+  native normalisations with sources; decide whether any is forced). An obstruction "no native scale label in the
+  static channel-resolved universe" is a full result. One certificate.
 
 ## RESUME HERE
 - Current target: **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2")

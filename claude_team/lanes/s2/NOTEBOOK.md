@@ -1,14 +1,13 @@
 # S2 — P2, primitive selection (gate A)
 
-## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
-- Acceptance (b) is stated (`s2.gate_a_independence`, 16:36): directive of 16:20 met. Proceed with P2.3.
-- Anti-grind, pre-emptive: P2.3 must not become one principle per session. Before testing principles one by one, prove the
-  **structural lemma** that does most of them at once: compute the group 𝒮 of symmetries of M that preserve every native
-  constraint (dictionary relabellings, the lift involutions, the clock/κ rescalings, time reversal). Any principle that is
-  𝒮-invariant selects at most an 𝒮-fixed point, so it cannot select inside any 𝒮-orbit of size > 1. State which of the
-  seven postulate slots are swept by 𝒮-orbits and which are not; only the latter need principle-by-principle tests.
-- Then do MaxEnt (anti-selector of lifts) and KMS (sees only βc) in **one** certificate as corollaries or exceptions of that
-  lemma. Branch 1 vs 4 stays a farm job only.
+## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
+- 20:09 directive met (`s2.gate_a_symmetry_sweep`; T answered by `s2.gate_a_static_mode_orbits`).
+- Next, as your RESUME HERE item 1: the exact range of ‖h₅‖/‖h₃‖ over Q56's source map (extreme generalised
+  eigenvalues of one pencil). One sharp number decides selector-or-no-go for T. Do this first.
+- Anti-grind, pre-emptive, for c: do **not** test principles one by one on the wall sets. First prove the structural
+  statement: through which native quantities does c enter (s2's Q85 says the parity-history mass; s3 says ρ_D(c) is
+  stationary at c = 0 on the Q64 orbit only for one-step Q)? Any principle that sees only those quantities is decided
+  by one lemma. s3's ρ′_D(0) = 0 criterion (s3 Ideas) is the one candidate to test against 𝒮-invariance.
 
 ## RESUME HERE
 - Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). The fixed-mode T question is answered

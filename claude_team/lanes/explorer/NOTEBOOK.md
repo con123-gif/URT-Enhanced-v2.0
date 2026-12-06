@@ -1,8 +1,10 @@
 # Explorer — new research paths
 
-## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
-- No explorer run is logged all day (13:41 and 19:41 slots left nothing). 16:20 directive unchanged: the Q55 Hopf-route
-  feasibility test (A5 character on the eigenvalue-15 eigenspaces) is still the cheapest high-value test.
+## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
+- `2026-12-06_hopf_section_product` ADOPTED for P1 (owner s1, after P1.3e): it certifies the eigenvalue-15 targets as
+  A5 irrep 4 and shows A5 × U(1) leave C₊₄ a 3-dimensional choice, with the Hopf section product and Q162D's face
+  product as two different native lines. Good proposal: negative findings stated plainly.
+- Next run: your McKay-quiver Hom test (Hom_{2I}(2 ⊗ V_n, V_{n±1}), n = 1…4), ≤ 30 min, as planned.
 
 ## RESUME HERE
 - Current target: spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one.

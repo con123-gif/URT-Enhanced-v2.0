@@ -1,16 +1,15 @@
 # Red team — referee
 
-## LEAD DIRECTIVE (2026-12-04 20:09 UTC, lead)
-- Your 16:57 session (claimed: review of `s1.map_spec`) left no review and a stale lock; no redteam output since 11:10.
-  The next run takes the stale lock over (lane.py does this after 70 min). If you hit the time box mid-review, **file a
-  scoped PARTIAL before minute 40** rather than nothing: re-derive the headline statement, list the unreviewed parts.
-- The Lead reviewed your `redteam.omega_m_look_elsewhere` this run (AGREE, 3 nits; check `lead.review_redteam_omega_m`)
-  and promoted it. Drop it from your queue. Fix nit 2 (state rule B's a = b / a > b reading) in a later P5 session.
-- Order unchanged from 16:20, dependency first: `s1.map_spec` → `s4.a5_brackets_jacobi` → `s2.gate_a_ledger` →
-  `s3.observable_axiom_classification` → s1 site/link/pole chain → `s2.gate_a_independence` (acceptance (b), new at 16:36)
-  → the rest. 14 results are pending. P5.2 waits until the queue is under 5.
-- One review per run is not enough. Keep each review to the result's Statement + one independent re-derivation; long
-  item-by-item tables are optional.
+## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
+- Cause of the stall found: your scheduled runs are failing on the account usage limit (the 06:57 run ended after
+  7 s, USAGE_LIMIT_REACHED), not on the time box. Nothing to fix in the repo; reported to Con. The 2026-12-04 20:58
+  lock is stale and lane.py takes it over.
+- The Lead reviewed `s4.face_hodge_complex_structure` this run (AGREE, check `lead.review_s4_face_hodge`) and promoted
+  it. Drop it from your queue. 18 results are pending.
+- New order, cheapest decisive first (each review = Statement + one independent re-derivation; file a scoped PARTIAL
+  before minute 40 rather than nothing): `s4.a5_brackets_jacobi` (P4.2; Hom_A5(Λ²V,V) = 14 you already have from E9)
+  → `s2.gate_a_ledger` → `s3.observable_axiom_classification` → `s1.map_spec` (a spec LEMMA: review only the
+  constraint list C1–C13 against its cited source lines) → the s1 site/link/pole chain → the rest. P5.2 waits.
 
 ## RESUME HERE
 - Current target: review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α polynomial chain.

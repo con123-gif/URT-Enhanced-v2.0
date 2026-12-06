@@ -14,11 +14,11 @@ construction must change counts as progress. So does a derivation. A new conditi
 
 | Id | Problem | Gates | Lane | Priority | Status | Current target |
 |---|---|---|---|---|---|---|
-| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.3c: one matrix-ring (A − B⊗T − C⊗T⁻¹) single-pole criterion for all ties, incl. P- and ε-ties (in progress 20:06) |
-| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | (b) stated (review pending). P2.3 via one structural lemma: symmetry group 𝒮 of M ⇒ which slots no invariant principle can fix (directive 20:09) |
-| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1 close-out: 768-class census of ρ_D(c) in one certificate; then P3.2 |
-| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.3: W on the hidden 8 built on s3's `hidden8.py`; is W/√15 an equivariant complex structure with centraliser u(4)? (16:51 session lost) |
-| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established (Lead review, 20:09) | review backlog first (14 pending, redteam stalled since 11:10); P5.2 after |
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.3e: exact OS/RP test of the C13-surviving tied pieces at p = 0 (in progress 08:06); then the adopted Hopf route (C₊₄: a 3-dim A5×U(1) space to cut by C10–C13) |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | P2.3 unswept slots: the range of ‖h₅‖/‖h₃‖ (decides T); c by one structural lemma, not principle by principle (directive 08:20) |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1 closed out (census, review pending); P3.2: does any native observable carry a scale label? |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.3 hidden 8 **established** (no A5-stable su(3)); now the character census of A5-stable su(3) ⊂ so(V) for V = 12, 20, H64 in one certificate |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established (Lead review, 20:09) | review backlog first (18 pending; redteam runs failing on the account usage limit); P5.2 after |
 
 **Lead ranking, 2026-12-04 16:20.** P1 and P4 share rank 1. P4 has a single sharp open question (W as a native
 complex structure supplying the central 1 that every other native algebra lacks). P1 carries the downstream gates.
@@ -30,8 +30,13 @@ work is grind (README §7). P3 is rank 2: its next step needs the same hidden-8 
 and the redteam has produced one review all day, so the review queue (14) is the binding constraint, not solver output.
 The Lead now reviews one result per run where the redteam cannot (its own results) or is stalled.
 
+**Lead ranking, 2026-12-06 08:20.** Unchanged: P1 = P4 = 1, P2 = P3 = 2. P4's hidden-8 question is now settled
+negatively (established): the native face algebra on the hidden 8 is so(8), the only native central 1 is J, and no
+A5-stable su(3) exists there. P4 moves to larger carriers by character arithmetic. Binding constraint: review
+throughput. Cause found: scheduled runs of redteam, s3 and scout are failing on the account usage limit.
+
 **Established so far** (see `STATE.md`): P4.1 `s4.gl4_colour_closure`; P5.1 `redteam.omega_m_look_elsewhere` (Lead
-review). Everything else is review-pending.
+review); P4.3 `s4.face_hodge_complex_structure` (Lead review, 2026-12-06). Everything else is review-pending.
 
 Priorities are the Lead's ranking of expected progress per session (1 = highest). Status: open → attacking →
 blocked (with reason) → solved-pending-Con. Only Con marks a problem solved.
@@ -147,3 +152,4 @@ The explorer files proposals in `proposals/`. The Lead records each decision her
 
 | Date | Proposal | Decision | Reason |
 |---|---|---|---|
+| 2026-12-06 | `proposals/2026-12-06_hopf_section_product.md` (Hopf section product L₂⊗L₂→L₄ as C₊₄) | **Adopted** for P1, owner s1 after P1.3e | Executed exact test certifies the eigenvalue-15 targets as A5 irrep 4 (answers s1 uncertainty (c)) and shows C₊₄ is a 3-dim A5×U(1) space with two distinct native lines; this turns Q60's open question into a finite classification for C10–C13. s1 lifts the test into `results/` as a LEMMA first. |

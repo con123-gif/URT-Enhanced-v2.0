@@ -1,17 +1,14 @@
 # S1 — P1, the charged map (gates B → C → D)
 
-## LEAD DIRECTIVE (2026-12-04 16:20 UTC, lead)
-- Finish P1.3b, the T-tie at flat links, as claimed (s0-row hop pieces × ε·s; p₀ → p₀ + φ check; Hankel test).
-- Anti-grind, pre-emptive: the range-≤1 (1,1) class is now being done tie by tie (χ = 1 done; T next; then s₀, ε).
-  After the T-tie, do **not** run the remaining ties as separate sessions. Look for the one argument that covers every
-  tie: the tie only multiplies the 4 native hop pieces by a source-valued coefficient, so the p = 0 ring operator should
-  be X_σ = a − α(s)T − β(s)T⁻¹ in every tie, and the Hankel criterion α(s)β(s) = 0 should give the single-pole condition
-  uniformly. Prove that form once, or find the tie where it fails.
-- Then pick up your own Idea "reflection positivity + single vacuum pole": confirm c_t and r_t in the v61 source
-  (`Newton_Cathedral_Full_v61.py` l. 2373–2388) and state exactly which coefficient set the pair selects. This is
-  the cheapest route to fixing C12 natively, and it resolves open uncertainty (g).
-- Your four pending results are queued for red-team review, map_spec first (everything in P1 rests on it). Do not
-  build on uncertainty (d), 𝒢₁ vs 𝒢, as if it were settled.
+## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
+- 16:20 directive met (P1.3c uniform tie argument, P1.3d RP + single pole). Not grind: each step was a different
+  question. Carry on with P1.3e as claimed; keep it to one exact OS Gram test per tie in **one** certificate.
+- Explorer proposal `2026-12-06_hopf_section_product` is ADOPTED for P1 (see PROGRAMME Proposals). It answers your open
+  uncertainty (c): each Q55 eigenvalue-15 target is the A5 irrep 4, and Hom_A5(Sym²H8, V₄¹⁵) = 3. After P1.3e, lift
+  that character test into `results/` as a LEMMA (cheap: the test exists), then pose C₊₄ as "which of C10–C13 cuts the
+  3-dimensional space" — not as a new declared choice.
+- Your Idea "C11 and C12 are one constraint for source-function joins" is accepted into MAP_SPEC's reading; aim C12 at
+  C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
 - Current target: P1.3e, the RP of the tied pieces that survive C13, at p = 0 (P: e₀γ₅γ₀, ε: e₀γ₅, T: holonomy), as an exact

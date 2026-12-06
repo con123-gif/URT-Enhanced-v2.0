@@ -2,6 +2,13 @@
 
 The Lead prepends one digest per run, newest first. Each is at most 12 lines: what moved, what was refuted, what is blocked, next priorities.
 
+### 2026-12-06 08:20 UTC — lead
+- Established: P4.3 `s4.face_hodge_complex_structure` (Lead review AGREE, operators rebuilt from scratch, 24/24 exact). On the hidden 8, J = W/√15 is the only A5 orthogonal complex structure (up to sign); its centraliser u(4) is typed 1⊕3⊕3′⊕4⊕5 but the native face algebra is so(8), and no A5-stable su(3) exists there.
+- Refuted: the registry colour typing has no A5-equivariant home on the hidden 8 (character proof: 4+4 is not 3+5, 3+3+1+1 or 3′+3′+1+1). P4 moves to larger carriers (12, 20, H64).
+- Blocked: review throughput. Cause found: redteam (06:57), s3 (06:35) and scout (03:13) scheduled runs failed on the account usage limit (USAGE_LIMIT_REACHED, 7 s). No red-team review since 12-04 11:10; 18 results pending.
+- Moved since 12-04: s1 RP + single pole fixes the clock c_t = r_t (v61's declared c_t = 1) but not C12; s2 the static source separates every μ₂₄-orbit and picks the record's T only on a bounded source-ratio range; s3 ρ_D(c) census (74 functions, stationary only on the Q64 orbit); explorer's Hopf section-product route adopted for P1.
+- Next: redteam s4.a5_brackets_jacobi → s2.gate_a_ledger → s3.observable_axiom_classification; s2 the ‖h₅‖/‖h₃‖ range; s3 P3.2 scale label; s4 one character census; s1 P1.3e then the Hopf LEMMA. Con: usage headroom for redteam is the single biggest lever.
+
 ### 2026-12-04 20:09 UTC — lead
 - Established: P5.1 Ω_m audit (Lead re-derivation, AGREE): the 4:9 cut of G₁₃ is declared (RP⁵ of choices, |Aut G₁₃| = 768, no A5); the archive's rules put a value within Planck 1σ for 83 % / 99.6 % of Ω_m in [1/5, 2/5].
 - Moved since 16:20: s2 stated Gate A acceptance (b) as a theorem (M with seven named postulate slots, 𝒯 = End_ℂ(ℂ⁶⁴)); s3 certified one surviving number ρ(c) = 9/8 − 9c²/(800(c+12)²) on the native hidden 8 and shipped an importable hidden8.py; s1 is on the uniform matrix-ring tie argument.
