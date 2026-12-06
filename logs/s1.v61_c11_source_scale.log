@@ -1,0 +1,54 @@
+== Part A: native source data ==
+PASS: P3, P5 are orthogonal rank-4 projectors with P3 + P5 = Ph on the 20 faces (exact, cathedral_engine)
+PASS: A5 = the 60 proper rotations act faithfully on the 20 faces
+PASS: P3 and P5 commute with all 60 rotations (exact)
+PASS: 8 A5 orbitals on face pairs; their cross parts P5 A P3 span exactly one dimension: Hom_A5(4_3, 4_5) = 1
+PASS: primitive integer K0: K0^T K0 = 60 P3, K0 K0^T = 60 P5 (exact; Q53 Theorem B's c = 60 re-derived)
+PASS: K0 commutes with all 60 rotations (A5-equivariant 4_3 -> 4_5)
+PASS: with K = K0/sqrt60: K^T K = P3, K K^T = P5 (partial isometry), K^2 = 0 and X^2 = (K + K^T)^2 = Ph: X has eigenvalues +-1 on H8
+PASS: U_h = M Ph / sqrt2 is an isometry on H8: Ph M^T M Ph = 2 Ph (exact), so a normalised history h gives ||U_h^dag h|| = ||P8 h|| <= 1
+PASS: P8 = M Ph M^T / 2 is a rank-8 projector on C^64 (the target of Q60's frame identity)
+PASS: sum over A5 of tr(Ph Pi_g) = 0: H8 has no A5-invariant vector, so every A5-equivariant LINEAR source map into A5-trivial matter is 0 (Q53 Thm A)
+== Part B: dilation, image and commutant rescaling ==
+PASS: the four forms are real at a test source (exact): ('1/5', '1/5', '0', '0')
+PASS: the four forms are real at a test source (exact): ('1', '1', '0', '0')
+PASS: the four forms are real at a test source (exact): ('8/5', '2', '12', '0')
+PASS: the four forms are real at a test source (exact): ('1/5', '2/5', '2', '-2')
+PASS: s(lambda y) = |lambda|^2 s(y) for all four forms, 4 test sources x 4 complex lambda (exact Gaussian rationals)
+PASS: R-even image: s3(alpha u + beta v) = alpha^2 s3(u), s5 = beta^2 s5(v) with no cross term (u in 4_3, v in 4_5): (s3, s5) runs over the whole closed quadrant
+PASS: A = P3/2 + P5/3 lies in the A5 commutant (exact, all 60 rotations)
+PASS: y -> A y rescales (s3, s5, sX, sY) -> (s3/4, s5/9, sX/6, sY/6) (exact): the quadrant is mapped onto itself, so an image-set constraint cannot tell d3 from 4 d3 or d5 from 9 d5
+PASS: Gram cone bound sX^2 + sY^2 <= 4 s3 s5 (normalised K = K0/sqrt60) at 7 sources (exact): the (1,1) image is the PSD cone of 2x2 Gram matrices, a cone (closed under t > 0)
+== Part C: the readings of C11 for a source-function join ==
+PASS: R1-Q60: J(eps y) = eps^2 J(y), so the linear part of every source-function join is 0 (symbolic, generic quadratic forms)
+PASS: hence Q60's frame identity sum_n M_n^dag M_n = P8 reads 0 = P8 (rank 8): C11-Q60 is UNSATISFIABLE by every source-function join
+PASS: R1 pointwise: N(J(t y)) = t^2 N(J(y)) and ||t y|| = t ||y||; equality at t = 1 and t = 2 forces ||y|| = 0: a pointwise isometry fails at every y != 0 for every d, including d = 0
+PASS: R1-Q53: with K = K0/sqrt60 every basis form obeys |s_alpha(y)| <= ||Ph y||^2 (exact, 7 sources): the normalisation fixes the units of the source BASIS
+NOTE (text, not a check): R1-Q53 is a statement about the forms s_alpha; it contains no equation on the couplings d.
+PASS: graded isometry ||J(y)|| = kappa ||y||^2 for all y <=> ||D3||^2 = ||D5||^2 = <D3,D5> = kappa^2 <=> D3 = D5 with ||D3|| = kappa (||D3 - D5||^2 = 0): the scale is the declared kappa in a declared norm
+PASS: moment-map isometry (s3, s5) -> J is an isometry onto its image <=> ||D3||^2 = ||D5||^2 = nu and <D3, D5> = 0
+PASS: the two isometry readings are incompatible: no joint solution with nu > 0, and with nu free the only one is kappa = nu = 0, D3 = D5 = 0 (D3 = D5 versus D3 orthogonal to D5)
+== Part D: the C11-normalised source domain on the archived v61 operator ==
+PASS: archived lattice: 48 sites (6 x 2^3), 3 spatial + 8 temporal half-cube directions
+PASS: c0 = (3R+1-M, 1, R, 1, 1) reproduces the archived v61 Wilson operator - M at flat links (float anchor)
+PASS: K_s = 0 identically at flat links on the archived N_s = 2 lattice (exact: forward and backward spatial hops reach the same site with opposite signs): delta kappa_s is not merely spectrally invisible (P1.3a Cor. 3), the operator vanishes
+PASS: HS Gram matrix of the post-C13 operator directions (1, W_s, K_t + W_t) at flat links is real, symmetric and positive definite (exact): [[192, 0, 0], [0, 576, 0], [0, 0, 24]]
+PASS: ||1||_HS^2 = 192 = 192: a graded isometry with kappa = 1 gives a pure mass shift delta a = 1/sqrt(192) in the HS norm, but delta a = 1 in the operator norm or the normalised trace: the fixed value is the declared norm's, not native
+PASS: c0 is admissible with margins a0 = 1 - M = 0.209059, M = 0.790941, r_s = R = 0.355508 (exact)
+PASS: every corner of the box |z| <= rho = 52264851973219/2000000000000000 (rho = min(a0/4, M0/5)/2, exact) in the 8-dim C13 subspace is admissible on the whole normalised domain (affine in s: triangle vertices suffice; 256 corners x 3 vertices): an open set around 0
+PASS: the ray d3 = d5 = t (1, 0, 0, 1, 1) (delta a = delta r_t = delta kappa_t = t) is admissible for t up to 10^12: the admissible set is unbounded (a = a0 + t s, M = M0 unchanged, mu_j grows)
+PASS: and at the interior source point (1/3, 1/3) (exact)
+PASS: leaving the C13 subspace (delta kappa_t != delta r_t, even by 10^-9) is not admissible: C13 is the only equation, so the admissible set is open in an 8-dim subspace and has no isolated point; C12 is NOT fixed on the normalised domain
+PASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (1, 0), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)
+PASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (1, 0), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)
+PASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (0, 1), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)
+PASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (0, 1), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)
+PASS: native p = 0 ring of the joined operator at ray t = 5, (s3, s5) = (1/2, 1/2), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)
+PASS: native p = 0 ring of the joined operator at ray t = 5, (s3, s5) = (1/2, 1/2), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)
+
+P1.3f certificate: 42 checks passed.
+Proved (exact, within scope): for source-function joins on the v61 route, C11 in reading R1 does not fix C12.
+  Q60 frame reading: unsatisfiable (zero linear part).  Pointwise isometry: fails at every y != 0.
+  Q53 normalisation: fixes the source basis only.  With the native normalised source domain ||y|| <= 1 the post-C13
+  R-even (1,1) admissible set is open in the 8-dim C13 subspace, contains 0 and is unbounded: no isolated coupling.
+  Graded and moment-map isometries set a scale only through a declared norm and constant, and contradict each other.
