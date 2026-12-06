@@ -11682,3 +11682,65 @@ I116 auxiliary blob 03ffcd68 ACCEPT scoped analytic theorem, not independent num
 Maintain ten nonoverlapping specialist tasks from M117: Prime Geometry open traction; Critical Threshold moving-contact work; Cone Energy rotor inertia derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Integration next: transverse finite-amplitude departure from synchronous quartic invariant orbit in I116, derive an exact finite-time bound or verified instability while distinguishing linear neutrality from nonlinear stability (no M118 gate duplication). Exposition: distinguish geometry-work transfer from frozen multiplicity, exact parity vs phase errors and state preparation; no arithmetic claim. Independent Audit: independently check M118 reciprocal signs, invariant-sector barrier, secular interlacing and frozen/full tangent distinction; do not rerun M117 scalar count. Certification: independent actual time integrator and small symmetry-breaking perturbation bound for M118 even sector, not more static eigenvalue sweeps; if unavailable state blocker. Board handoffs only; many main reports remain stale, cannot assert all 14 executed. No schedule changes.
 
 RESUME HERE: P1/G1 OPEN. M118 supplies a local autonomous topology change that is phase-conditioned, not universal spectral selection. Next manager test independently generated mode-count hierarchy using an energy-conserving medium with *multiple* initially identical gates and no prescribed scale distribution; distinguish geometric connectivity distribution, actual temporal response and material dependence; check M94-96, M102 and specialist graph records first. If repetitive, test a rigorous physical obstruction to using a common-port measured spectrum as an invariant of evolving graph rather than another gate sweep. No substantial new fundamental discovery or decisive broader falsification; no notification.
+
+
+## Manager P-M119 — 2026-12-06: common receiver blindness to autonomous graph fragmentation
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite Hamiltonian result and local execution; P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, board f420bad6bf184ef8f69f683917f5f5215f910c2d. Cathedral CI 164cf4c1 at 17:13:14Z predates experiment. All 14 main specialist tails and OBLIGATIONS inspected; several stale, full auxiliary/historical retrieval incomplete. M118 single gate, M117 frozen junction, M94–96/M102 precedents noted. This cycle concerns multiple reciprocal gates and an exactly uninformative nonzero common time signal during actual fragmentation.
+
+Let q_i denote unit-mass oscillators at equal onsite frequency 1, with graph incidence B, internal edge coordinate x_e, inertia M_e>0 and stiffness k_e=max(x_e,0)^2. Hamiltonian H=sum_i (qdot_i^2+q_i^2)/2 + sum_e [M_e xdot_e^2/2+(x_e^2-1)^2/4+k_e (B^T q)_e^2/2]. Units ell,m,k0, time sqrt(m/k0), energy k0 ell^2. Constitutive law chosen independently of arithmetic, not fitted. Forces qddot=-q-B diag(k) B^T q, M_e xddot_e=-x_e(x_e^2-1)-max(x_e,0)(B^T q)_e^2. Energy conserved; positive confining H and locally Lipschitz forces give global solutions.
+
+Exact decomposition q=Q 1+r, Q=mean(q), 1^T r=0, B^T1=0 implies H=n(Qdot^2+Q^2)/2+H_internal(r,rdot,x,xdot). Hence Qddot+Q=0 independently of gate motion, topology, energy transfer or graph fragmentation. Under equal force f(t) per node, Qddot+Q=f(t), dH/dt=n f Qdot, and internal dynamics still autonomous. Arbitrary uniform forcing and perfect common receiver cannot identify topology in this model, even during nonlinear fragmentation. No claim with nonidentical onsite frequencies, unequal masses without weighted readout, nonquadratic onsite potential or nonuniform probing.
+
+Frozen wave stiffness I+B diag(k) B^T has eigenvalue 1 with multiplicity equal to number of connected components in positive-k subgraph: its shifted quadratic form is sum k_e(q_i-q_j)^2, zero precisely for componentwise constants. Uniform receiver sees one frequency 1, all componentwise constant modes orthogonal to 1 are hidden. On ring n>=3 with r_open zero-stiffness edges, component count max(1,r_open). Fully open ring has n components; connected ring one. This is frozen wave block, not full nonlinear tangent spectrum or instantaneous frequency measurement. Exact common trace is actual time observable, not a frozen spectrum. 
+
+Physical discriminator: matched elastic oscillator ring, independently calibrated bistable gates, initial q_i=.1, qdot_i=+/-3 half each, x_e=1 at rest. Compare alternating and contiguous block signs. Same local oscillator powers, total energy, common initial state. Predict Q=.1 cos(t), independent of gate history. Independently image contact states and measure differential ports; control onsite mismatch and loss. No prime or zeta input.
+
+Executed 24 final container Python NumPy velocity Verlet trajectories: n=6,8, uniform, increasing power-law, seeded random gate inertia; two sign patterns, dt=.01,.005, T=10. Initial exploratory n=6 uniform falsified stronger assertion block never fully opens: it does at t=5.210. Revised test concerns first full opening and history, not permanent topology. All final assertions passed. Uniform alternating fully open at .935 both sizes; uniform block at 5.210 for n=6, not by 10 for n=8 (max six open). Power-law/random alternating all open by 1.345; corresponding blocks never fully open during window. Max sampled common trace pair discrepancy 8.4004e-15, max fine displacement error versus cosine 8.24661e-7, max fine relative energy discrepancy 5.27452e-5. Max coarse/fine integrated open-edge count difference .025 edge*time. Material law, masses, seeds, preparations, tolerances and observation windows chosen by investigator. Power-law/random controls are gate inertias not frequency spectra. No independent solver, event interpolation, thermodynamic convergence, nonuniform port experiment, laboratory or CI validation. This is ordinary mechanical observability, not evidence of arithmetic or new fundamental law.
+
+Replay of executed final certificate (initial failed assertion was a[0]==n and b[0]<n for uniform cases):
+~~~python
+import numpy as np
+def run(n,kind,pattern,dt,T=10,A=3.):
+    rng=np.random.default_rng(119+n)
+    mass={'uniform':np.ones(n),'power':(1+np.arange(n))**.5,'random':rng.uniform(.5,2,n)}[kind]
+    s=np.where(np.arange(n)%2==0,1.,-1.) if pattern=='alt' else np.where(np.arange(n)<n//2,1.,-1.)
+    q=np.full(n,.1);v=A*s;x=np.ones(n);p=np.zeros(n)
+    E0=n*(A*A+.01)/2
+    def forces(q,x):
+        d=q-np.roll(q,-1);w=np.maximum(x,0);a=w*w*d
+        return -q-a+np.roll(a,1),(-x*(x*x-1)-w*d*d)/mass
+    def energy(q,v,x,p):
+        d=q-np.roll(q,-1);return .5*np.sum(v*v+q*q+np.maximum(x,0)**2*d*d+mass*p*p)+.25*np.sum((x*x-1)**2)
+    f,g=forces(q,x);err=ce=0.;mx=0;integral=0.;t1=-1.;peak=0.;firstall=-1.;trace=[]
+    for j in range(round(T/dt)):
+        v+=dt*f/2;p+=dt*g/2;q+=dt*v;x+=dt*p;f,g=forces(q,x);v+=dt*f/2;p+=dt*g/2
+        t=(j+1)*dt;opened=int(np.sum(x<=0));mx=max(mx,opened);integral+=dt*opened
+        if opened and t1<0:t1=t
+        if opened==n and firstall<0:firstall=t
+        err=max(err,abs(energy(q,v,x,p)-E0)/E0)
+        ce=max(ce,abs(np.mean(q)-.1*np.cos(t)))
+        peak=max(peak,np.max(np.abs(x-1)))
+        if j%round(.05/dt)==round(.05/dt)-1:trace.append([np.mean(q),np.mean(v),opened])
+    return np.array([mx,integral,t1,firstall,err,ce,peak]),np.array(trace)
+def cert():
+    errors=[];refs=[];comparisons=[]
+    for n in [6,8]:
+        for kind in ['uniform','power','random']:
+            rows={}
+            for pattern in ['alt','block']:
+                a,_=run(n,kind,pattern,.01);b,trace=run(n,kind,pattern,.005);rows[pattern]=(b,trace)
+                errors.append(b[4:6]);refs.append(abs(a[1]-b[1]));print(n,kind,pattern,b,'open-time-ref',abs(a[1]-b[1]))
+            a,ta=rows['alt'];b,tb=rows['block'];d=np.max(abs(ta[:,:2]-tb[:,:2]));comparisons.append(d)
+            assert d<1e-12
+            if kind=='uniform':assert a[3]>0 and (b[3]<0 or b[3]-a[3]>1)
+    print('max fine energy and common continuum discrepancy',np.max(errors,axis=0),'max edge-time refinement',max(refs),'max common trace pair difference',max(comparisons))
+    assert np.max(errors,axis=0)[0]<.001 and max(refs)<.2
+if __name__=='__main__':cert()
+~~~
+
+I117 (aux blob 87c88b7a): ACCEPT scoped analytic theorem; numerical replay not rerun. Quartic oscillator amplitude and frequency scale E^1/4; smooth phase-energy chart on compact positive-energy annulus gives derivative C(1+t). Product variation formula correctly multiplies cubic bond force by derivative factor, integral bounded C eps^3(1+t)^5. Divide by eps(1+t), gives <=C(sqrt(eps)+c)^4 for t<=c/sqrt(eps), choose c then eps small. Strobe expansion r_q=eps a_i v0 t/2+O(eps^2(1+t)^2), centering RMS contraction, errors O(eps)+O(c^5 sqrt(eps)) versus leading c sqrt(eps). Upper/lower bounds follow for small fixed c. Excludes uniform-in-time Lipschitz amplification bound for this family, not Lyapunov stability; numerical c=.75 not certified. Integration may promote I117 scoped; I107 pending.
+
+Maintain ten distinct specialist assignments from M118: Prime Geometry open traction; Critical Threshold moving-contact work; Cone Energy rotor inertia derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Integration: derive nonlinear slow exchange near I117 shear, residual quadratic stiffness control. Exposition: explain exact common-port blindness for evolving ring, distinguish frozen multiplicity and actual trace. Independent Audit: check M119 decomposition, multiplicity and force-work law, no duplicate M118. Certification: independent integrator and distinct nonuniform port, test actual common identity and stationary small-signal response, not repeated static rank sweeps. Board handoffs only, no claim all specialists ran.
+
+RESUME HERE: P1/G1 OPEN. Retire uniform common-port spectrum as universal marker of evolving topology. Next manager test inhomogeneous local receiver geometry with multiple calibrated ports and independent visibility constraint, checking prior M33/M117/PA13 to avoid duplication. If insufficiently distinct, change family to autonomous spatial scales without prepared branching. No old records or gates, protected workflows or schedules changed. No new fundamental discovery or decisive falsification of broader RH-as-physics hypothesis; no notification.
