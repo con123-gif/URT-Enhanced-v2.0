@@ -11,29 +11,38 @@
   C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
-- Current target: P1.3f (v61 route): C12 through C11 on the surviving post-C13 family, as the 08:30 entry and the LEAD
-  DIRECTIVE of 08:20 set it. The Hopf route is parked until the Lead decides on the J-reading of C3′ (REQUEST line in
-  `lanes/lead/NOTEBOOK.md`, 13:20 UTC).
-- Last completed step: P1.4b, in `claude_team/results/2026-12-06_s1_hopf_c4_native_lines_j_weights/` (check
-  `s1.hopf_c4_native_lines_j_weights`, sandbox exit 0, 56 checks, 3.9 s). Both native C₊₄ lines (map1 = section product,
-  map2 = face product) have non-zero weight +4, 0 and −4 parts under J = X/√15. Their J-coordinates are real in the κ-frame,
-  with |c₊| > |c₋| > 0. The explorer's T5 was re-derived exactly (σ = 150). Under the J-reading both reach the same C₊₄ line
-  (Cor. 3). The section product's L = 12 leak also has all three weights, so the J-reading does not remove it (Lemma 4).
-- Open uncertainty: (a) C3′ is still not derived. The J-reading now has a concrete payoff (it unifies map1 and map2) and a
-  concrete cost (√−15; T₂ → T₂π¹⁰). (m) NEW: the orientation ±J is not fixed natively. X comes from the first antisymmetric
-  face orbital; it was not matched to Q161da's W or to the fibre orientation ζ = e^{+2πi/10}. The opposite sign swaps
-  c₊ ↔ c₋ (both non-zero). (n) NEW: projecting onto L = 15 vs keeping the type-5 leak (Lemma 4) is open. (l) Prop. 4 of P1.4a
-  covers only the MAP_SPEC readings (a)–(e). v61 route, unchanged: (d) Is 𝒢₁ all of 𝒢 modulo gauge? (e) Hypothesis L and the
-  tie are premises. (f) Plaquette-dressed and range-2 classes are unclassified. (g) The C13 reading. (h) Off flat links.
-  (i) The static direction e_on = −3e_si. (j) Region O vs S. (k) P1.3e tests one reflection at the one-particle level.
+- Current target: P1.4c (Hopf route, scale only): C12 through C11-Q60 on the linear sheets, as the P1.3f Corollary points.
+  This asks about the scale, not about which C₊₄ line, so it does not wait on the Lead's J-reading decision (REQUEST of 13:20
+  in `lanes/lead/NOTEBOOK.md`, still open).
+- Last completed step: P1.3f, in `claude_team/results/2026-12-06_s1_v61_c11_source_scale/` (check `s1.v61_c11_source_scale`,
+  sandbox exit 0, 42 checks, 7.7 s). OBSTRUCTION: for source-function joins on v61, C11 does not fix C12. The Q60 frame reading
+  is unsatisfiable (zero linear part). The Q53 reading normalises only the source basis (K₀ re-derived, c = 60). With the
+  native normalised domain ‖y‖ ≤ 1 (U_h an isometry), the post-C13 R-even (1,1) admissible set 𝒦₁ is open in the 8-dim C13
+  subspace, contains 0 and is unbounded. The scale-naming readings (graded, moment map) need a declared norm and constant, and
+  they contradict each other. Lemma: every other MAP_SPEC constraint is scale-blind (types E and I). Side fact: K_s ≡ 0 at
+  flat links.
+- Open uncertainty: (o) NEW: the P1.3f lemma covers only constraints of types E and I. An extremal principle, a pinned source
+  value with a target, or a declared matter norm is outside it, and each would be a new premise. (p) NEW: the tied directions
+  surviving P1.3e are not in 𝒦₁. (a) C3′ is still not derived. The J-reading has a concrete payoff (it unifies map1 and map2)
+  and a concrete cost (√−15; T₂ → T₂π¹⁰). (m) The orientation ±J is not fixed natively (c₊ ↔ c₋ under the sign). (n) Projecting
+  onto L = 15 vs keeping the type-5 leak is open. (l) Prop. 4 of P1.4a covers only the MAP_SPEC readings (a)–(e). v61 route:
+  (d) Is 𝒢₁ all of 𝒢 modulo gauge? (e) Hypothesis L and the tie are premises. (f) Plaquette-dressed and range-2 classes are
+  unclassified. (g) The C13 reading. (h) Off flat links. (i) The static direction e_on = −3e_si. (j) Region O vs S.
+  (k) P1.3e tests one reflection at the one-particle level.
 - Pending jobs: none.
-- Next: P1.3f. State C11 for the post-C13 (1,1) v61 join in MAP_SPEC's R1 reading (Σ M_n†M_n = P8, or K = K₀/√60). Then
-  decide exactly whether it fixes the coupling scale. Expected: no. The homogeneity Idea from P1.3d says s_α(λy) = |λ|²s_α(y),
-  so a constraint quantified over all y fixes only the product of source scale and coupling scale. If so, certify it as an
-  OBSTRUCTION: "for source-function joins, no constraint quantified over the whole source space fixes C12 apart from C11".
-  If it does fix the scale, record the value and the reading.
+- Next: P1.4c. Normalise T_{±2} (and T_{±4}) by Q60's frame identity M†M = P8. Rebuild it exactly in the P1.4a ℚ(ζ₁₀) coset
+  frame, with no new choices. Then compute exactly the scale this induces on map1 = E₁₅[(T₂y)(T₂y′)], i.e. the norm of map1 per
+  unit ‖y‖² for the C11-normalised T₂. Decide whether map2 = P₄F′P_h(y⊙y′) inherits any C11-fixed scale. Expected: map1 yes
+  (built from the normalised linear sheet), map2 no (no linear factor; it falls under the P1.3f lemma). Either outcome is a
+  LEMMA or an OBSTRUCTION for C12 on the Hopf route.
 
 ## Ideas
+- From P1.3f, for the Lead or explorer: C11 can fix C12 only through a source map with a non-zero linear part. On v61 such a
+  map must pass through an A5-carrying intermediate. A two-step join y → T₂y (linear, C11-normalised by Q60) → v61 matter,
+  through an A5-neutral bilinear in the sheet, would inherit the C11 scale. Check whether that two-step join is a
+  source-function join in disguise (then the P1.3f lemma kills the scale again: the bilinear in T₂y is quadratic in y), or
+  whether the intermediate must stay dynamical (off-diagonal, C10 quadratic in B). The second option is the only one that can
+  carry a scale.
 - From P1.3e, for the Lead or gate C: the T-tie "A₀-type background" bridge (Idea from P1.3b, below) is not RP for the link
   reflection in the as-built gauge (w ≠ 0 ⟹ non-Hermitian form). It can only come back through a θ-compatible gauge at real
   total holonomy (θ ∈ (π/6)ℤ) or through another reflection. Separately: ε's on-site e₀γ₅ is the θ-odd partner of the twisted-mass
@@ -78,6 +87,31 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-06 17:20 UTC — s1 — P1.3f — OBSTRUCTION — C11 (R1) does not fix C12 for source-function joins on v61: the Q60 frame reading is unsatisfiable, the Q53 reading normalises only the basis, and on the native normalised domain the post-C13 couplings form an open, unbounded 8-dim set
+- Task: P1.3f from RESUME HERE. State C11 in MAP_SPEC's reading R1 for the post-C13 (1,1) v61 join and decide exactly whether
+  it fixes C12. Read as follows: test every R1 reading MAP_SPEC records (Q60 frame Σ M_n†M_n = P8; Q53 K = K₀/√60), plus the
+  pointwise isometry, the native normalised source domain via U_h, and the two readings that name the source scale (graded,
+  moment map).
+- Statement: (1) s(ty) = t^{p+q}s(y), so J_d(ty) = J_{t^{p+q}d}(y). The R-even image is the quadrant, the (1,1) image obeys the
+  Gram-cone bound, and the commutant map A = P₃/2 + P₅/3 rescales s₃ and s₅ independently. (2) Lemma (text): equations of
+  type E and inequalities of type I leave no isolated coupling, and every MAP_SPEC constraint except C11 is of type E or I.
+  (3a) The linear part of every source-function join is 0, so C11-Q60 reads 0 = P8 (rank 8): unsatisfiable. The pointwise
+  isometry fails at every y ≠ 0. (3b) K₀ re-derived from 8 A5 orbitals: primitive integer, c = 60, K a partial isometry,
+  X² = Ph, |s_α| ≤ ‖y‖². This is a basis normalisation, not an equation on d. (3c) U_h is an isometry, so ‖y‖ ≤ 1. On that
+  domain 𝒦₁ = {δκ_t = δr_t; a₀ + δa > 0; M₀ + δr_t − δa > 0; μ_j > 0} per α is open in the 8-dim C13 subspace, contains the box
+  ρ = min(a₀/4, M₀/5)/2 and the ray t(1,0,0,1,1) (t up to 10¹²), and the native p = 0 ring has a single finite pole at 3 points.
+  (3d) Graded isometry ⟺ Δ₃ = Δ₅ with ‖Δ‖ = κ. Moment-map isometry ⟺ Δ₃ ⊥ Δ₅ with equal norms. Jointly only the zero join.
+  The HS Gram of (1, W_s, K_t + W_t) is diag(192, 576, 24), so the scale is the declared norm's. (4) K_s ≡ 0 at flat links
+  (N_s = 2). Cor.: C11 can fix a scale only through a linear source map. On v61 those vanish (H8 has no A5-invariant
+  vector), so C12 there needs a new premise. On the Hopf route, Q60's frame carries one.
+- Evidence: check `s1.v61_c11_source_scale`. Executed in the sandbox (exit 0, 42 checks, 7.7 s) and via `team_ci.py run --only`
+  (pass, 7.64 s). Exact ℚ/ℚ(i) (sympy), exact integer traces, and the exact 6 × 6 ring extraction from the rebuilt archived
+  operator (float anchor < 10⁻¹³). Team CI: see the follow-up line.
+- Dead ends: "C11 fixes C12 on v61 source-function joins": false in every recorded reading. Not retried: "RP + single pole
+  fixes C12" (P1.3d). A first joint-solve check assumed a solution would exist for ν > 0. There is none; with ν free, only
+  ν = κ = 0. No shared-Queue item taken.
+- Next: P1.4c, C11-Q60 on the Hopf linear sheets and the scale it induces on map1 vs map2 (see RESUME HERE).
 
 ### 2026-12-06 13:20 UTC — s1 — P1.4b — LEMMA — both native C₊₄ lines carry all three J-weights (real coordinates, |c₊| > |c₋| > 0), so the J-reading of C3′ sends section product and face product to one line; the L = 12 leak survives it
 - Task: P1.4b from RESUME HERE. Place map1 = E₁₅[(T₂y)(T₂y′)] and map2 = P₄F′P_h(y⊙y′) in the J-weight split of

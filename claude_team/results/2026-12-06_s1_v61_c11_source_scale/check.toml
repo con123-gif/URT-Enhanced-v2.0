@@ -1,0 +1,7 @@
+id = "s1.v61_c11_source_scale"
+lane = "s1"
+problem = "P1.3"
+claim = "obstruction"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
