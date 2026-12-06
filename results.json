@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T13:09:48Z",
- "run_id": "47653279695",
- "sha": "11c4daf78e4c4a712cc29e3b6c7a4c61e3af59c3",
+ "time": "2026-12-06T13:12:25Z",
+ "run_id": "47653465299",
+ "sha": "031e57fd7678582bd902a003b418d35c3e45e22b",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
-   "tail": "team structure: 8 lanes, 35 checks, 1 jobs, 0 violations",
-   "run_id": "47653279695",
+   "wall": 0.12,
+   "tail": "team structure: 8 lanes, 36 checks, 2 jobs, 0 violations",
+   "run_id": "47653465299",
    "carried": false
   },
   {
@@ -87,6 +87,20 @@
    "tail": "\n  m_W(p,q) for A5 irreps W = 1, 3, 3', 4, 5 (total over both parities)\n  (p,q)    1    3    3'   4    5\n  (0,0)     1    0    0    0    0\n  (1,0)     0    0    0    2    0\n  (0,1)     0    0    0    2    0\n  (2,0)     3    1    1    3    3\n  (1,1)     4    4    4    4    4\n  (0,2)     3    1    1    3    3\n  (3,0)     4    6    6   10    8\n  (2,1)     6   14   14   22   22\n  (1,2)     6   14   14   22   22\n  (0,3)     4    6    6   10    8\n  (4,0)    11   14   14   25   27\n  (3,1)    20   48   48   68   76\n  (2,2)    29   61   61   89  109\n  (1,3)    20   48   48   68   76\n  (0,4)    11   14   14   25   27\nPASS C1 every m_W(p,q) is a non-negative integer, m_1 = the B table, sum_W m_W dim W = C(7+p,p) C(7+q,q)\nPASS D1 per-element h_n from native traces = h_n from the class characteristic polynomials of 4 (+ inversion)\nPASS D2 the whole (p,q) table, p+q <= 4, follows from H8 = 4_(-) + 4_(+) alone (class-data Molien)\nPASS A16 rotation character on the 12 vertices is (12, 0, 0, 2, 2) = 1 + 3 + 3' + 5\n\n39/39 checks passed in 0.4 s\nREVIEW CERTIFICATE s1.map_spec part (ii): all checks passed (exact; executed where this script runs)",
    "run_id": "47624253194",
    "carried": true
+  },
+  {
+   "id": "redteam.review_s2_gate_a_ledger",
+   "lane": "redteam",
+   "problem": "P2.1",
+   "claim": "review",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_redteam_review_s2_gate_a_ledger",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 8.96,
+   "tail": "     orbit 3 [('P5', 'P3+', '40*sqrt(37)/107 + 480/107', 6.7599112262797085), ('P5', 'P3-', '480/107 - 40*sqrt(37)/107', 2.2120513905427215)]\n     orbit X [('P5', 'P3-', '-96/49 + 72*sqrt(29)/49', 5.953711553340495)]\n     orbit 5 [('P5', 'P3+', '360*sqrt(37)/2803 + 6720/2803', 3.1786637570129717), ('P5', 'P3-', '6720/2803 - 360*sqrt(37)/2803', 1.6161988901507816), ('dark', 'P3-', '240 + 40*sqrt(37)', 483.3105012119288)]\n  ok   orbit 1: exactly one positive collision, c = 40/3 (dark pole = lower P3 pole = 36)\n  ok   orbit 3: two positive collisions, P5 with each P3 pole, c = 40/(12 -+ sqrt 37)\n  ok   orbit X: one positive collision, P5 with the lower P3 pole\n  ok   orbit 5: P5 with each P3 pole, and dark = lower P3 pole at c = 240 + 40 sqrt 37 (as s2.gate_a_c_fibre states)\n  ok   orbit 3 collisions are the roots 40/(12 -+ sqrt 37) (product 1600/107); orbit X at c = 120/(4 + 3 sqrt 29)\n  ok   executed at c = 40/3 on orbit 1: K has 3 distinct eigenvalues on im P_4 (branches merge)\n  ok   the merged 36-branch (rank 8) carries P3 weight 2 + 0 and P5 weight 0\nD. part (iv): recount from ledger.toml with an independent parser\n  ok   ledger: 39 rows (35 + 4 adjacent), 80 cells (erratum 1); found 39, 80\n  ok   4 adjacent rows outside Q58-Q127\n  ok   66 distinct cited checks\n  ok   (iv)1: 0 unconditional \"selects\" cells\n     data never selected: ['coefficient_c', 'time_generator', 'transport']\n  ok   (iv)2: exactly c, T and the time generator are never selected\n  ok   (iv)2: free-or-excluded cells c 9, T 4, time 7; found {'coefficient_c': 9, 'time_generator': 7, 'transport': 4}\n     dictionary conditional values: orbit 1 | orbit 3 | orbit X (non-exceptional) | orbit 5 | orbit 1 | orbit 1 | forward chronology (Q73 half of orbit 1)\n  ok   (iv)3: every conditional lift selection names sigma_1: ['sigma1']\n  ok   (iv)5 coverage: 144 pairs, 52 tested, 46 decisive, 92 never; found 144, 52, 46, 92\n     rows downstream of Q64/Q72: 17 ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99'] ; with a conditional selection: ['Q73', 'Q77', 'Q82']\n  ok   (iv)4: 17 rows conditional (transitively) on the Q64/Q72 selection; found 17\n  ok   (ii): 366 log headings; 47 Gate-A-tagged Q-numbers in [58,127]; every one is a row or a recorded exclusion\nreview certificate: 76 checks passed, 0 failed, 8.6 s",
+   "run_id": "47653465299",
+   "carried": false
   },
   {
    "id": "redteam.review_s4_gl4_colour_closure",
@@ -293,10 +307,10 @@
    "folder": "claude_team/results/2026-12-04_s2_gate_a_ledger",
    "status": "pass",
    "returncode": 0,
-   "wall": 47.25,
-   "tail": "     kms              tested on 2/8: clock, time_generator;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights\n     time_reversal    tested on 4/8: dictionary, lift, chronology, source_weights;  never on: transport, coefficient_c, clock, time_generator\n     symmetry         tested on 4/8: dictionary, lift, coefficient_c, source_weights;  never on: chronology, transport, clock, time_generator\n     holonomy         tested on 3/8: lift, transport, clock;  never on: dictionary, chronology, coefficient_c, source_weights, time_generator\n     mdl              tested on 0/8: -;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights, clock, time_generator\n  D6 rows conditional (transitively) on the Q64/Q72 (D, sigma) selection: 17: ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99']\n     of which carry a conditional selection: ['Q73', 'Q77', 'Q82']\nPart E \u2014 (4,2,2,0) on the three conditionally selected dictionary orbits (archived Q65 x Q82, unmodified)\n  Q65 archived certificate executed unmodified in 20.2 s\n  Q82 archived certificate executed unmodified in 26.8 s\n  orbit 1 (likelihood / bridge / time reversal + bridge): (4,2,2,0) on 8/8 classes; poles P5 16+(4/3)c, P3 18+(3/2 +- sqrt(9/100)/2)c, dark 16+(3/2)c\n      8 classes: P3 weights 2 +- (0)/sqrt(9/100) = (2.000000, 2.000000)\n  orbit 3 (n-step conditioning, n = 3..11): (4,2,2,0) on 0/8 classes; poles P5 16+(21/10)c, P3 18+(3/2 +- sqrt(37/100)/2)c, dark 16+(13/15)c\n      4 classes: P3 weights 2 +- (-6/5)/sqrt(37/100) = (0.027212, 3.972788)\n      4 classes: P3 weights 2 +- (6/5)/sqrt(37/100) = (3.972788, 0.027212)\n  orbit X (n >= 12 and the Doob limit): (4,2,2,0) on 0/8 classes; poles P5 16+(47/30)c, P3 18+(3/2 +- sqrt(29/100)/2)c, dark 16+(1)c\n      4 classes: P3 weights 2 +- (-2/5)/sqrt(29/100) = (1.257219, 2.742781)\n      4 classes: P3 weights 2 +- (2/5)/sqrt(29/100) = (2.742781, 1.257219)\n\nSUMMARY  rows 39, cells 80, certificates 66, Gate A Q-numbers covered 47; matrix 8x18: tested 52, decided 46, never tested 92\nSUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary (orbit 1 vs orbit 3 vs orbit 5 vs orbit X); never selected: coefficient_c, time_generator, transport\nSUMMARY  P2.3: mdl 0/8, max_entropy_rate 0/8, kms 2/8 (clock, time_generator)\nSUMMARY  (4,2,2,0) holds on orbit 1 and on none of the 16 classes of orbits 3 and X: the source weights exclude both large-deviation branches, for every c > 0\n\nPASS (ledger consistent with registry and log; classification numbers as stated)",
-   "run_id": "47624253194",
-   "carried": true
+   "wall": 36.64,
+   "tail": "     kms              tested on 2/8: clock, time_generator;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights\n     time_reversal    tested on 4/8: dictionary, lift, chronology, source_weights;  never on: transport, coefficient_c, clock, time_generator\n     symmetry         tested on 4/8: dictionary, lift, coefficient_c, source_weights;  never on: chronology, transport, clock, time_generator\n     holonomy         tested on 3/8: lift, transport, clock;  never on: dictionary, chronology, coefficient_c, source_weights, time_generator\n     mdl              tested on 0/8: -;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights, clock, time_generator\n  D6 rows conditional (transitively) on the Q64/Q72 (D, sigma) selection: 17: ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99']\n     of which carry a conditional selection: ['Q73', 'Q77', 'Q82']\nPart E \u2014 (4,2,2,0) on the three conditionally selected dictionary orbits (archived Q65 x Q82, unmodified)\n  Q65 archived certificate executed unmodified in 15.5 s\n  Q82 archived certificate executed unmodified in 20.9 s\n  orbit 1 (likelihood / bridge / time reversal + bridge): (4,2,2,0) on 8/8 classes; poles P5 16+(4/3)c, P3 18+(3/2 +- sqrt(9/100)/2)c, dark 16+(3/2)c\n      8 classes: P3 weights 2 +- (0)/sqrt(9/100) = (2.000000, 2.000000)\n  orbit 3 (n-step conditioning, n = 3..11): (4,2,2,0) on 0/8 classes; poles P5 16+(21/10)c, P3 18+(3/2 +- sqrt(37/100)/2)c, dark 16+(13/15)c\n      4 classes: P3 weights 2 +- (-6/5)/sqrt(37/100) = (0.027212, 3.972788)\n      4 classes: P3 weights 2 +- (6/5)/sqrt(37/100) = (3.972788, 0.027212)\n  orbit X (n >= 12 and the Doob limit): (4,2,2,0) on 0/8 classes; poles P5 16+(47/30)c, P3 18+(3/2 +- sqrt(29/100)/2)c, dark 16+(1)c\n      4 classes: P3 weights 2 +- (-2/5)/sqrt(29/100) = (1.257219, 2.742781)\n      4 classes: P3 weights 2 +- (2/5)/sqrt(29/100) = (2.742781, 1.257219)\n\nSUMMARY  rows 39, cells 80, certificates 66, Gate A Q-numbers covered 47; matrix 8x18: tested 52, decided 46, never tested 92\nSUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary (orbit 1 vs orbit 3 vs orbit 5 vs orbit X); never selected: coefficient_c, time_generator, transport\nSUMMARY  P2.3: mdl 0/8, max_entropy_rate 0/8, kms 2/8 (clock, time_generator)\nSUMMARY  (4,2,2,0) holds on orbit 1 and on none of the 16 classes of orbits 3 and X: the source weights exclude both large-deviation branches, for every c > 0\n\nPASS (ledger consistent with registry and log; classification numbers as stated)",
+   "run_id": "47653465299",
+   "carried": false
   },
   {
    "id": "s2.gate_a_lift_fibre",
@@ -492,7 +506,7 @@
    "wall": 2.89,
    "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 1052 checks in 2.8 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "47653279695",
-   "carried": false
+   "carried": true
   }
  ],
  "registry_problems": []

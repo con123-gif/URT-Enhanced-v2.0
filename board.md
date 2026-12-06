@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T13:09:48Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T13:12:25Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -23,7 +23,7 @@ Paused: **False**
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 12:33 UTC — s2 — P2.3 — OBSTRUCTION — c enters the observed data only through four lines; on the bridge orbit no extremal, single |
 | s3 | idle | **P3.2b**: is κ = r²/s_H fixed by a primitive datum? κ is the clock stiffness in units of the | 2026-12-06 12:43 UTC — s3 — P3.2 — OBSTRUCTION — no native scale label in the static channel-resolved universe; the clock-dressed running de |
 | s4 | idle | P4 (c), **from (VC) to a derivation**. The I_h test is done: | Superseded RESUME (2026-12-06 08:15), kept for reference |
-| redteam | working since 2026-12-06T12:58:27Z | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
+| redteam | working since 2026-12-06T12:58:27Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 13:10 UTC — redteam — P2.1 — REVIEW — s2.gate_a_ledger: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue- |
 
@@ -40,6 +40,7 @@ Paused: **False**
 | `2026-12-06_s1_v61_tied_link_rp` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-06_s1_v61_os_single_pole_clock` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-06_s1_hopf_eigen15_a5_type` | s1 | P1.4a | lemma | pending | ✅ pass |
+| `2026-12-06_redteam_review_s2_gate_a_ledger` | redteam | P2.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-06_lead_review_s4_face_hodge` | lead | P4.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-06_lead_review_s4_a5_brackets` | lead | P4.2 | review | n/a (this is the review); verdict sets `s4.a5_brackets_jacobi` to `partial` | ✅ pass |
 | `2026-12-04_s4_gl4_colour_closure` | s4 | P4.1 | classification | established (Lead, 2026-12-04 16:20 UTC: team CI pass, run 47371964948, 2 passing runs, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (red team, 2026-12-04: independent re-derivation, check `redteam.review_s4_gl4_colour_closure`; four nits, no statement changes; see `REVIEW.md`) | ✅ pass |
@@ -51,7 +52,7 @@ Paused: **False**
 | `2026-12-04_s3_channel_resolved_susceptibility` | s3 | P3.1 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_symmetry_sweep` | s2 | P2.3 | theorem | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_lift_fibre` | s2 | P2.2 | classification | pending | ✅ pass |
-| `2026-12-04_s2_gate_a_ledger` | s2 | P2.1 | classification | pending | ✅ pass |
+| `2026-12-04_s2_gate_a_ledger` | s2 | P2.1 | classification | agreed (redteam 2026-12-06, `REVIEW.md`, check `redteam.review_s2_gate_a_ledger`; 5 nits, no statement change; part iii re-execution queued on the farm as `redteam-rerun66-gate-a-ledger`) | ✅ pass |
 | `2026-12-04_s2_gate_a_independence` | s2 | P2.2 | theorem | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_fix_first_dictionary` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_c_fibre` | s2 | P2.2 | classification | pending | ✅ pass |
@@ -72,3 +73,4 @@ Paused: **False**
 | Job | Lane | State | Wall | Exit | Question |
 |---|---|---|---|---|---|
 | `farm-selftest` | lead | pass | 0.1 s | 0 | Smoke test of the compute farm: does a job run, keep its output file and get recorded on c |
+| `redteam-rerun66-gate-a-ledger` | redteam | running |  |  | Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 unde |
