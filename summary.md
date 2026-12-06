@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-06T22:19:39Z · [run 47709290507](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47709290507) · `a97772b` · push · checkpoint #74
+2026-12-06T22:22:03Z · [run 47709549660](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47709549660) · `81400c3` · push · checkpoint #75
 
 44 checks · 2 run now · 44 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 71 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 72 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 7 | 0.53s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 2 | 2.31s |
 | lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 2 | 7.55s |
@@ -16,7 +16,7 @@
 | redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 9 | 4.63s |
 | s1 | `s1.hopf_c11_frame_section_scale` | P1.4c | obstruction | yes | ✅ pass ↻ | 2 | 27.75s |
 | s1 | `s1.hopf_c4_native_lines_j_weights` | P1.4b | lemma | yes | ✅ pass ↻ | 2 | 6.56s |
-| s1 | `s1.hopf_c_product_compatibility` | P1.4d | obstruction | yes | ✅ pass | 1 | 19.08s |
+| s1 | `s1.hopf_c_product_compatibility` | P1.4d | obstruction | yes | ✅ pass | 2 | 18.73s |
 | s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass ↻ | 2 | 1.57s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 10 | 31.57s |
 | s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 8 | 2.12s |
