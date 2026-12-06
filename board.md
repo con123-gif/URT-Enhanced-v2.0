@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-05T18:08:38Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T00:14:57Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 

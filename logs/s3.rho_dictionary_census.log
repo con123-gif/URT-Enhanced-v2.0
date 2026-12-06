@@ -60,4 +60,4 @@ Census table (census.md): regenerated from the exact data above and compared wit
 Values:
   D0 (selected):  rho(c) = 9/8 - 9c^2/(800(c+12)^2) in (891/800, 9/8] for c >= 0; stationary at c = 0
   all classes:    rho_D(0) = 9/8; rho_D(oo) in [863/1752, 2613/2072]; 74 functions
-PASS: s3.rho_dictionary_census, 49 exact checks, 13.0 s
+PASS: s3.rho_dictionary_census, 49 exact checks, 16.7 s

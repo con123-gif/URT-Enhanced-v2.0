@@ -61,4 +61,4 @@ s4.face_circulation_lie_algebras — native face circulations O_f (Q161) on the 
   ok: [3, 3'] = 0 (disjoint diagonal blocks)
   ok: closure(3' + 5) = so(lo+hi), all 15 dims: the colour-typed 3'+5 does not close
   ok: Lambda^2(4) = 3 + 3' = the vertex triplet space (characters, exact)
-PASS: 49 checks in 0.5 s
+PASS: 49 checks in 0.9 s

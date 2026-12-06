@@ -61,5 +61,5 @@ PASS R11.each archived colour matrix lies in 3' (3 of them) or in 5 (5 of them);
 PASS R11.N3: best real multiple of the archived su(3) structure constants leaves relative residual 0.9974   [lambda = -0.083333, residual = 0.997446]
 PASS R11.weak triplet closes on its own span; Y = I/2 central   [5.3e-16]
 
-37/37 checks passed in 4.1 s
+37/37 checks passed in 2.4 s
 REVIEW CERTIFICATE PASS: the s4 Theorem A (items 1-6), the Theorem B input and the native N1-N3 numbers were re-derived independently (sympy QQ<sqrt5>, simple-root basis, class-sum eigenspaces, Hodge-star ideals).

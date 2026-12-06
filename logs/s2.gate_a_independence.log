@@ -1,9 +1,9 @@
 Part A — archived certificates Q59, Q104, Q119, Q126, Q127, executed unmodified
-  Q59: exit 0, own checks passed (0.4 s). Last line:           Hamiltonian-postulate readings give inequivalent conservative generators. No time law deri
-  Q104: exit 0, own checks passed (31.7 s). Last line: Q104_clock_transport: all 808 checks passed in 14.11 s
-  Q119: exit 0, own checks passed (0.4 s). Last line: first gap = -1 + sqrt(5) ; positive scales 1 and 2 yield distinct gaps
+  Q59: exit 0, own checks passed (0.7 s). Last line:           Hamiltonian-postulate readings give inequivalent conservative generators. No time law deri
+  Q104: exit 0, own checks passed (49.3 s). Last line: Q104_clock_transport: all 808 checks passed in 21.80 s
+  Q119: exit 0, own checks passed (0.6 s). Last line: first gap = -1 + sqrt(5) ; positive scales 1 and 2 yield distinct gaps
   Q126: exit 0, own checks passed (0.1 s). Last line: No unique kinetic clock or equilibrium orientation from these axioms
-  Q127: exit 0, own checks passed (1.7 s). Last line: Q127_unitary_connection: all 185 checks passed in 1.66 s
+  Q127: exit 0, own checks passed (2.6 s). Last line: Q127_unitary_connection: all 185 checks passed in 2.61 s
 Part T — the clock transport T
   T1 CLASSIFICATION: an R-linear T is clock-gauge covariant iff its antilinear part vanishes; the covariant transports are exactly End_C(C^64) (Q104 Part 1a: 'every linear T')
   T2: 24-periodicity and exact mode decoupling hold for every t-independent T
@@ -57,5 +57,5 @@ Part P — postulate slots: necessity witnesses and candidates
   slot: n (logarithm branch)                                 [N1-N6 here]
   slot: R (time reading, >= 2 points)                        [Q59 C4, executed in Part A]
   slot: kappa (kinetic scale)                                [K1-K2 here]
-total 35.0 s
+total 54.5 s
 PASS s2.gate_a_independence: T = End_C(C^64) (classified), Z_n = {L_n} (classified), kappa free on both archived instruments; every ledger cell on these data covered; seven postulate slots each witnessed
