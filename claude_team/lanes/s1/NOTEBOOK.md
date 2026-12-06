@@ -14,32 +14,36 @@
   build on uncertainty (d), 𝒢₁ vs 𝒢, as if it were settled.
 
 ## RESUME HERE
-- Current target: the RP + single-pole idea for C12 (LEAD DIRECTIVE of 16:20, item 3): confirm c_t and r_t in
-  `Newton_Cathedral_Full_v61.py` l. 2373–2388, then state exactly which coefficient set "reflection positivity + single
-  vacuum pole" selects. The range-≤1 (1,1) class is now classified at flat links for **all four ties** (P1.3a, P1.3b, P1.3c),
-  so no further tie-by-tie sessions are needed.
-- Last completed step: P1.3c, in `claude_team/results/2026-12-04_s1_v61_all_ties_reduced_norm/` (check
-  `s1.v61_all_ties_reduced_norm`, sandbox exit 0, 74 checks, 1.3 s). One argument for every tie: at p = 0 all 20 pieces are
-  A⊗1 − B⊗T₆ − C⊗T₆⁻¹ with A, B, C in 𝒜 = ⟨γ₀, γ₅⟩ = M₂(ℂ)⊗1_spin. C13 ⟺ N(B) = 0 (reduced norm, det₄ = N²). C13 on an open set
-  gives δr_t = δκ_t in every tie and excludes the P- and ε-tied temporal hops (c₄ = ±(e_s² + e_a²)/4 is definite). Only the
-  T-tie keeps a tied temporal hop, along TB − TA. After C13: P raises the pole (adds e₀ in quadrature), ε lowers it and shifts
-  h by e₀ (the sea can leave 96/96), and T is the holonomy. The RESUME conjecture "BC = CB = 0" is false pointwise.
-  Dimensions after C13: 16/14/16/14 (untied/P/T/ε).
+- Current target: P1.3e, the RP of the tied pieces that survive C13, at p = 0 (P: e₀γ₅γ₀, ε: e₀γ₅, T: holonomy), as an exact
+  transfer-matrix test using P1.3c's 𝒜-reduction. Then C12 through a source-scale principle (C11). P1.3d showed that RP plus a
+  single pole fixes the clock but not C12.
+- Last completed step: P1.3d, in `claude_team/results/2026-12-06_s1_v61_os_single_pole_clock/` (check
+  `s1.v61_os_single_pole_clock`, sandbox exit 0, 80 checks, 7.5 s). v61's c_t is κ_t (temporal kinetic), r_t is the
+  temporal Wilson coefficient, and M = r_t − a. This is now executed, which settles the second half of (g). The overlap
+  radicand is the product of the two Wilson symbols (x² coefficient 4N(B)). S ∩ {r_t > 0} = {|c_t| = r_t > 0} is the boundary of the
+  Wilson RP cone |c_t| ≤ r_t. O ∩ S with a finite pole is {c_t = r_t > 0, 0 < M < r_t}. At v61's (r_t, M) = (1, M_EXACT) the pair
+  selects c_t = 1, which v61 declared ("new_input": True), and with it the face-democracy weights a = d = 1/2. C12 is NOT
+  fixed: the admissible R-even couplings form the cone K = {δκ_t = δr_t, δa ≥ 0, δr_t ≥ δa}, and the coupling scale is the
+  source scale.
 - Open uncertainty: (a) C3′, the charge unit, is still not fixed. (c) The Q55 eigenvalue-15 A5 type (Hopf route) is still
   uncertified. (d) Is 𝒢₁ all of 𝒢 modulo gauge? Do the P/T rows extend to 𝒢? (e) Hypothesis L and the tie are premises;
-  neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified. (g) The reading of C13 (one pair of
-  exponentials, complex allowed) is a reading, and the v61 c_t/r_t identification in the P1.3a ledger is inferred.
-  (h) Persistence of the flat-link picture off flat links is unproved (the p = 0 reduction is lost there). (i) The
-  every-source chamber needs the joint range of (t_X, t_Y) against (s₃, s₅); for the ε-tie it bounds where the sea stays
-  96/96. Not computed.
+  neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified. (g) Only the first half remains: the
+  reading of C13 (one pair of exponentials, complex allowed) is a reading. (h) Persistence of the flat-link picture off flat
+  links is unproved (the p = 0 reduction is lost there), and that includes the c_t = 1 selection. (i) The every-source
+  chamber needs the joint range of (t_X, t_Y) against (s₃, s₅); for the ε-tie it bounds where the sea stays 96/96. Not
+  computed. (j) P1.3d uses the archived free-overlap region O as stated (v61 label E; v46 marks its finite-volume transfer
+  as C), and O concerns the overlap while S concerns the Wilson kernel. The pair joins two objects by design (the Idea's reading).
 - Pending jobs: none.
-- Next: open `Newton_Cathedral_Full_v61.py` l. 2373–2388 (§8 `free_OS_region`: 0 < c_t ≤ r_t, 0 < M ≤ r_t − √(r_t² − c_t²)).
-  Confirm exactly what c_t multiplies in the v61 operator (κ_t of the K_t piece?) by rebuilding v61's anisotropic operator at
-  2 exact points and matching it to X(c). Then intersect the OS region with N(B) = 0 (r_t = κ_t). Question: is the
-  intersection the boundary c_t = r_t with M ≤ r_t, and does OS positivity hold for the tied pieces surviving C13 (P:
-  e₀γ₅γ₀, ε: e₀γ₅, T: holonomy)? Each is a finite exact check on the transfer matrix at p = 0, using the 𝒜-reduction of P1.3c.
+- Next: for each tie after C13 (P1.3c Cor. 2), write the p = 0 chain as A − B T₆ − C T₆⁻¹ in 𝒜, take the exact ring propagator
+  g(t) = X⁻¹[t, 0] on the 6 slices, and decide exactly (sympy/flint) for which (e₀, a, r_t) the γ₀-twisted OS Gram matrix
+  of the link reflection is PSD. Untested expectation from the P1.3c spectra: P passes for every e₀, ε needs |e₀| ≤ M, and
+  T needs zero holonomy. State the reflection (site or link) and the γ₀ twist explicitly before computing.
 
 ## Ideas
+- From P1.3d, for the Lead (MAP_SPEC): for a source-function join c₀ + Σ s_α(y)δ_α with s_α homogeneous of degree (p, q),
+  s_α(λy) = |λ|^{p+q} s_α(y). So the overall coupling normalisation (C12) is the same datum as the source normalisation
+  (C11 reading R1), and no constraint quantified over the whole source space can fix it. For source-function joins, C11 and
+  C12 are one constraint, not two. Worth recording in MAP_SPEC, and it points C12 at C11 (Σ M_n†M_n = P8, or K = K₀/√60).
 - From P1.3c, for the Lead, explorer or s3: the ε-tie's on-site insertion is h-form 1, so after C13 it shifts the spectrum of
   h (e₀ ± E(p₀), e_j ± μ_j) and the sea can leave 96/96. It is the only tie with a spectral asymmetry. An η-type (index)
   observable built from it would be odd in the tied source, unlike every pole energy (even). That is worth checking against
@@ -76,6 +80,28 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-06 07:22 UTC — s1 — P1.3 — CLASSIFICATION — free OS + single pole fix the clock at c_t = r_t (v61's declared c_t = 1, and a = d = 1/2) but not C12: the admissible couplings form a cone whose scale is the source scale
+- Task: P1.3d, from RESUME HERE and the LEAD DIRECTIVE of 16:20 (item 3), read as follows. Confirm what v61's c_t and r_t
+  multiply. Intersect the archived free OS region O (v61 `free_OS_region`) with the single-pole locus S = {N(B) = 0} on the
+  reflected family. Decide whether the pair fixes C12 for the R-even (1,1) join.
+- Statement: (i) c_t = κ_t, r_t = the temporal Wilson coefficient, M = r_t − a. This is exact on the p = 0 sector and its
+  symbol, and the X†X spectrum equals the archived Q_p at 3 anisotropic points and at c₀. (ii) Q₀((z + 1/z)/2)z² is the
+  product of the two Wilson symbols. Its x² coefficient is 4N(B), and its discriminant is 4c_t²(a² + c_t² − r_t²). The
+  temporal hops have eigenvalues (r_t ∓ c_t)/2, so S ∩ {r_t > 0} is the boundary of the Wilson RP cone |c_t| ≤ r_t. On S there is one
+  branch point, at E* = ln(r_t/a). (iii) O ∩ S_finite = {c_t = r_t > 0, 0 < M < r_t}. R_p is automatic on S, and neither
+  condition selects alone. (iv) At (r_t, M) = (1, M_EXACT), O's section is [√(2M − M²), 1], which is v61's clock interval.
+  S meets it only at c_t = 1, v61's declared clock ("new_input": True), and the cone relation then gives a = d = 1/2. The
+  inherited c_t = 2/√5 has N(B) = 1/20 and fails C13. (v) The admissible R-even couplings form the cone
+  K = {δκ_t = δr_t, δa ≥ 0, δr_t ≥ δa} per α. The coupling scale is the source scale, and on bounded domains c₀ is
+  relatively interior. So C12 is NOT fixed by the pair.
+- Evidence: check `s1.v61_os_single_pole_clock`. Executed in the sandbox (exit 0, 80 checks, 7.5 s) and via `team_ci.py run
+  --only` (pass, 7.50 s). Team CI: pending at the time of writing.
+- Dead ends: "RP + single pole fixes C12" is false: one homogeneous linear equation plus inequalities cannot isolate a scale.
+  Prior work: `urt_lorentz_cone_matching.py` (Wilson RP cone |c_t| ≤ r_t; the original free-overlap proof used
+  c_t = r_t = 1) and `urt_anisotropic_overlap_os_region.py` (O; OS alone does not select the clock). Neither derives c_t = 1
+  from a pole condition. No shared-Queue item taken.
+- Next: P1.3e, the RP of the tied pieces after C13 at p = 0 (see RESUME HERE).
 
 ### 2026-12-04 20:22 UTC — s1 — P1.3 — CLASSIFICATION — all four ties at once: C13 is "forward temporal hop is a null vector of the reduced norm of ⟨γ₀, γ₅⟩"; on an open set only the T-tie keeps a tied temporal hop
 - Task: P1.3c from RESUME HERE and the LEAD DIRECTIVE of 16:20, read as follows. Find one argument for every tie (untied, P,

@@ -1,0 +1,7 @@
+id = "s1.v61_os_single_pole_clock"
+lane = "s1"
+problem = "P1.3"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
