@@ -1,6 +1,6 @@
 {
  "lane": "redteam",
- "since": "2026-12-06T12:58:27Z",
- "session": "eb57adf9-9388-541f-b877-8e5b4f5063ba",
- "target": "P2.1 REVIEW: s2.gate_a_ledger (LEAD DIRECTIVE order), then s3.observable_axiom_classification"
+ "since": "2026-12-06T18:58:21Z",
+ "session": "c73da3bc-75f8-5a9f-b3f4-c4b183c9c693",
+ "target": "P3.1 REVIEW: s3.observable_axiom_classification (LEAD DIRECTIVE order)"
 }
