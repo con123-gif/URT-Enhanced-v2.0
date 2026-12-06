@@ -59,7 +59,7 @@ PASS R11.the archived End(4) projectors are my eigenspaces, label for label (wea
 PASS R11.N2: 15 of the 28 colour pairs have a nonzero 4_g component; largest norm 0.8807   [15 pairs, max 0.880684]
 PASS R11.each archived colour matrix lies in 3' (3 of them) or in 5 (5 of them); the 15 nonzero pairs are exactly the 3 x 5 mixed pairs
 PASS R11.N3: best real multiple of the archived su(3) structure constants leaves relative residual 0.9974   [lambda = -0.083333, residual = 0.997446]
-PASS R11.weak triplet closes on its own span; Y = I/2 central   [5.3e-16]
+PASS R11.weak triplet closes on its own span; Y = I/2 central   [4.9e-16]
 
-37/37 checks passed in 2.4 s
+37/37 checks passed in 4.4 s
 REVIEW CERTIFICATE PASS: the s4 Theorem A (items 1-6), the Theorem B input and the native N1-N3 numbers were re-derived independently (sympy QQ<sqrt5>, simple-root basis, class-sum eigenspaces, Hodge-star ideals).

@@ -1,6 +1,6 @@
 Part A — archived Q65 (re-executes Q64 and Q61), unmodified, via the s2.gate_a_lift_fibre loader
 Part A — archived Q65 (re-executes Q64 and Q61), unmodified
-  Q65 executed unmodified, all its assertions passed (11.0 s)
+  Q65 executed unmodified, all its assertions passed (12.9 s)
 Part I — the lift involutions (Z2)^32
   tau_x Q2 = Q2; (Z2)^32 is simply transitive on the 2^32 lifts; its only fixed point in [0,1]^32 is Q2/2
 Part E — maximum entropy rate (no potential), as a corollary of Part I
@@ -32,6 +32,6 @@ SUMMARY  Swept: lifts by (Z2)^32 (fixed point Q2/2 only), the X-tie by (Z2)^4, T
 SUMMARY  (integer-time principles), a by units. Not swept: base orbits, c, R, dt: these need principle tests.
 SUMMARY  MaxEnt (no potential) = Q2/2: no lift, no dictionary, no c. KMS: a unique Gibbs state for every
 SUMMARY  (beta, c), so KMS imposes nothing on c; on a it sees only beta a; on the parity mode only beta c.
-total 11.8 s
+total 13.9 s
 
 PASS (structural lemma: slot-by-slot action of S; MaxEnt and KMS corollaries, exact)

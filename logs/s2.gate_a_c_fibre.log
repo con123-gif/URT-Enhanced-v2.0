@@ -1,5 +1,5 @@
 Part A — the dictionary base: archived Q65 (re-executes Q64) and Q82, unmodified
-  Q65 archived certificate executed unmodified, its own checks passed (20.1 s)
+  Q65 archived certificate executed unmodified, its own checks passed (20.0 s)
   Q82 archived certificate executed unmodified, its own checks passed (26.5 s)
   orbit 1: selected by Q64 conditioned likelihood; Q65 n = 1, 2; Q65 one-step Bayes marginal and mode; Q65 uniform-marginal bridge
   orbit 3: selected by Q65 n-step admissibility conditioning, n = 3..11
