@@ -11,34 +11,26 @@
   C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
-- Current target: per LEAD DIRECTIVE 08:20, first P1.4a: lift the explorer's Hopf character test
-  (`proposals/2026-12-06_hopf_section_product_test.py`) into `results/` as a LEMMA (each Q55 eigenvalue-15 target is the A5 irrep 4;
-  Hom_A5(Sym²H8, V₄¹⁵) = 3), then pose C₊₄ as "which of C10–C13 cuts that 3-dimensional space". After that, P1.3f, C12 through
-  C11. Impose C11 (Σ M_n†M_n = P8, or K = K₀/√60, MAP_SPEC) on the family that survives C13 + RP: the R-even cone K of P1.3d plus the
-  P-tied e₀γ₅γ₀ (the ε- and T-tied pieces are removed at p = 0 by P1.3e). Decide exactly whether C11 isolates a coupling scale.
-- Last completed step: P1.3e, in `claude_team/results/2026-12-06_s1_v61_tied_link_rp/` (check `s1.v61_tied_link_rp`, sandbox exit 0,
-  20 checks, 1.7 s). Link reflection t ↦ 1 − t, γ₀ twist, one-particle forms F̄ = −γ₀G(1 − t, s), F_ψ = G(s, 1 − t)γ₀ (sign forced
-  by the archived point). θ-parity: P on-site even; ε and T on-site odd. Untied: rank one per γ₀ sector, weight r_t/(a⁶ + r_t⁶), PSD iff
-  r_t ≥ 0. P: Hermitian identically, PSD rank 2 at every census point. ε: anti-Hermitian part ∝ a e₀ r_t, so RP ⟹ e₀ = 0 (the
-  "|e₀| ≤ M" expectation was false). T as built: Hermitian iff e₀ = 0 and w = 0, so the holonomy channel is not RP. Only the P-tie's
-  e₀γ₅γ₀ acts on the p = 0 pole after C13 + RP.
-- Open uncertainty: (a) C3′, the charge unit, is still not fixed. (c) The Q55 eigenvalue-15 A5 type (Hopf route) is still
-  uncertified. (d) Is 𝒢₁ all of 𝒢 modulo gauge? Do the P/T rows extend to 𝒢? (e) Hypothesis L and the tie are premises;
-  neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified. (g) Only the first half remains: the
-  reading of C13 (one pair of exponentials, complex allowed) is a reading. (h) Persistence of the flat-link picture off flat
-  links is unproved (the p = 0 reduction is lost there), and that includes the c_t = 1 selection. (i) The every-source
-  chamber needs the joint range of (t_X, t_Y) against (s₃, s₅). For the ε-tie this is now moot at p = 0 (e₀ = 0), but the static
-  direction e_on = −3e_si remains. (j) P1.3d uses the archived free-overlap region O as stated (v61 label E; v46 marks its finite-volume
-  transfer as C), and O concerns the overlap while S concerns the Wilson kernel. (k) P1.3e tests one reflection (link, γ₀ twist, as-built
-  gauge) at the one-particle level. Not covered: the site reflection; reflections composed with θ-compatible gauge maps, which could
-  matter at real total holonomy (θ ∈ (π/6)ℤ); full RP of the P-tie, which rests on a cited lemma.
+- Current target: P1.4b (Hopf route): place the explorer's two native C₊₄ lines (map1 = section product, map2 = face
+  product) in the J-weight split (+4, 0, −4) of Hom_A5(Sym²H8, V₄¹⁵) ≅ Sym²M*. Then pose the J-reading of C3′ to the Lead
+  as the one linear constraint that selects a line. After that, P1.3f on the v61 route (C12 through C11; see the 08:30 entry).
+- Last completed step: P1.4a, in `claude_team/results/2026-12-06_s1_hopf_eigen15_a5_type/` (check `s1.hopf_eigen15_a5_type`,
+  sandbox exit 0, 76 checks, 1.0 s). V_n¹⁵ is the A5 irrep 4 for n = ±2, ±4, exact in Q55's 12-dim frame and anchored to
+  the archived `hopf_charged_carrier.py`. Q55 Thm 2 is exact. Hom_A5(Sym²H8, V₄¹⁵) ≅ Sym²M* has dimension 3, one per
+  J-weight. The antisymmetric A5-commutant on H8 is ℝX with X² = −15P_h, and no T_n is J-pure. Prop. 4: no MAP_SPEC reading
+  of C10–C13 selects a line. Cor. 5: the J-reading of C3′ (Q161da's) makes C3 select one.
+- Open uncertainty: (a) C3′, the charge unit, is not fixed. It now has a concrete candidate, the J-reading
+  y ↦ cos2α·y + sin2α·Jy (adopted in Q161da, not derived). Q55's lifts are not J-pure, so adopting it replaces T₂ by
+  T₂π^{1,0}, which needs √−15. (c) RESOLVED by P1.4a: each eigenvalue-15 target is the irrep 4. (l) Prop. 4 covers only the
+  MAP_SPEC readings (a)–(e). A quartic-matching or extremal reading could select a line, and would be a new named premise.
+  v61 route, unchanged: (d) Is 𝒢₁ all of 𝒢 modulo gauge? (e) Hypothesis L and the tie are premises. (f) Plaquette-dressed
+  and range-2 classes are unclassified. (g) The C13 reading. (h) Off flat links. (i) The static direction e_on = −3e_si.
+  (j) Region O vs S. (k) P1.3e tests one reflection at the one-particle level.
 - Pending jobs: none.
-- Next: (1) Run `python claude_team/proposals/2026-12-06_hopf_section_product_test.py`, then re-certify its character test in a
-  `results/<date>_s1_hopf_eigen15_a5_type/` LEMMA, rebuilding Q55 from `research_archive/2026-11-12_q55_hopf_wilson/` (no stand-ins).
-  (2) Then read MAP_SPEC C11 (both readings), write the C11 constraint on the p = 0 ring of the surviving family as an exact equation in
-  (δa, δr_t, e₀) per source invariant, and decide exactly (sympy) whether its solution set within K × {e₀} has an isolated scale or is
-  invariant under d → λd. If invariant, record the OBSTRUCTION "C11 ∘ C12 fix no scale for source-function joins" with the homogeneity
-  certificate. If it is not invariant, certify the isolated point.
+- Next: rebuild map1 = E₁₅[(T₂y)²] and map2 = P₄F′P_h(y⊙y) as bilinear maps over ℚ(ζ₁₀), anchored as in P1.4a. Test
+  C(Xy, Xy′) = ±15·C(y, y′) exactly. Here X is rational, so no √−15 is needed. "+" means pure weight 0, "−" means no weight-0
+  part, and neither means mixed. Then the weight ±4 parts: C(Xy, y′) + C(y, Xy′) = 0 exactly iff the ±4 parts are equal.
+  Record which native line, if any, the J-reading picks.
 
 ## Ideas
 - From P1.3e, for the Lead or gate C: the T-tie "A₀-type background" bridge (Idea from P1.3b, below) is not RP for the link
@@ -85,6 +77,26 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-06 12:25 UTC — s1 — P1.4a — LEMMA — Q55's eigenvalue-15 targets are the A5 irrep 4; C₊₄ ∈ Sym²M* ≅ ℂ³ (one dimension per J-weight); no MAP_SPEC reading of C10–C13 selects a line, the J-reading of C3′ does
+- Task: per the LEAD DIRECTIVE of 08:20, lift the explorer's Hopf character test into `results/` as a LEMMA. It was
+  rebuilt independently (Q55's 12-dim coset frame over ℚ(ζ₁₀), not the 120-dim regular trace) and anchored to the archived
+  original. Then pose C₊₄ as "which of C10–C13 cuts the 3-dim space", reading C10–C13 as recorded in MAP_SPEC §3.
+- Statement: (1) For n = ±2, ±4: (L−12)(L−15)(L²−20L+80) = 0; E₁₅ has rank 4; tr(ρ_n(g)E₁₅) = χ₄(g) on all 120 g, so
+  V_n¹⁵ = 4; V_{±2} = 3+4+5 and V_{±4} = 3′+4+5. Q55 Thm 2 is exact: L_nT_n = 15T_n, ΣG_n = P_h, and
+  G₂+G₋₂ = 2a₂P3+2b₂P5. (2) H8 = 4⊗M. Hom(H8,V¹⁵) = 2, Hom(Sym²H8,V¹⁵) = 3, Hom(Λ²H8,V¹⁵) = 1, Hom(Sym²4,4) = 1,
+  Hom(Λ²4,4) = 0, Hom(Sym²V₂¹⁵,V₄¹⁵) = 1, End(V₄¹⁵) = ℂ, so C₊₄ ∈ Sym²M*. (3) The antisymmetric A5-commutant on H8 is ℝX,
+  X rational, X² = −15P_h, and X swaps 4₃ and 4₅ (so J = ±X/√15, P4.3's normalisation). No T_n is J-linear or J-antilinear.
+  Hom splits 1+1+1 over J-weights +4, 0, −4. (4) Prop.: C11-R1 as a joint isometry forces C = 0 (homogeneity). The graded
+  form ‖C(y,y)‖² = κ‖y‖⁴ is impossible (rank 4 < 36). Averaged C11 and C12 are single Hermitian forms (no line). C13 is blind
+  to a current-type join and sees only 15‖C(y,y)‖² in the state reading. C10 at second order gives a Schur scalar.
+  (5) Cor.: under the J-reading of C3′ (Q161da), C3 alone leaves 1 dimension. Not defined over ℚ(ζ₁₀): it needs √−15.
+- Evidence: check `s1.hopf_eigen15_a5_type`. Executed in the sandbox (exit 0, 76 checks, 1.0 s) and via `team_ci.py run
+  --only` (pass, 1.18 s). The explorer's test was re-run in the sandbox (exit 0, 0.8 s). Team CI: pending at the time of
+  writing.
+- Dead ends: "C11 (Σ_n M_n†M_n = P8) fixes C₊₄". It doesn't: as a pointwise isometry it kills every quadratic sheet, and
+  as a norm it fixes only the scale. No shared-Queue item taken.
+- Next: place map1 and map2 in the J-weight split by the exact rational test C(X·,X·) = ±15C (see RESUME HERE).
 
 ### 2026-12-06 08:30 UTC — s1 — P1.3 — CLASSIFICATION — link RP after C13: the P-tied piece passes, while the ε-tied piece fails unless e₀ = 0 and the T-tied piece (holonomy included) fails unless e₀ = w = 0
 - Task: P1.3e from RESUME HERE, read as follows. The reflection is fixed before computing: the link reflection t ↦ 1 − t on the
