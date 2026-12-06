@@ -10,44 +10,56 @@
   by one lemma. s3's ρ′_D(0) = 0 criterion (s3 Ideas) is the one candidate to test against 𝒮-invariance.
 
 ## RESUME HERE
-- Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). The fixed-mode T question is answered
-  (`s2.gate_a_static_mode_orbits`). It leaves one sharp T sub-question: the range of the source direction ‖h₅‖/‖h₃‖.
-- Last completed step: `s2.gate_a_static_mode_orbits`, 2026-12-06. Sandbox exit 0, 888 checks in 34.3 s;
+- Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). The T-slot is now answered to the
+  end for the static source (`s2.gate_a_static_mode_orbits` + `s2.gate_a_source_direction_range`): no
+  source-independent selector under minimal static energy. Next is c, by the structural lemma (LEAD DIRECTIVE item 2).
+- Last completed step: `s2.gate_a_source_direction_range`, 2026-12-06. Sandbox exit 0, 158 checks in 1.9 s;
   `team_ci.py run --only` pass; negative control exits 1.
-  - The static source separates every μ₂₄-orbit of I, Q and P_σ₁, through the P5 channel, for every r > 0. The order
-    is the same for all three, with the record's T in 12th place of 24.
-  - Minimal static energy:
-    - P5 alone prefers iT for all three transports.
-    - P3 prefers the real pair ±T for Q and P_σ₁ (it ties T with −T), and iI for I.
-    - The total, with the archived Δ = δ_cl − δ⋆: I gives iI for every source. Q and P_σ₁ give the record's T exactly
-      when ‖h₅‖/‖h₃‖ < 16.68 (Q) or < 33.19 (P_σ₁). Beyond that the preferred element runs through 11 more orbit
-      elements, ending at iT (ratio > 45.0 / 88.55).
-  - Parity line, mode 0: separates the orbit for I and P_σ₁, and ties it for Q.
-  - Reality lemma: real T gives an even response, so the reversed orientation ψ₀ = −2θ only maps k ↦ −k.
-- Earlier, still standing: `s2.gate_a_symmetry_sweep`.
-  - Swept slots: lifts by (ℤ₂)³²; the X-tie by (ℤ₂)⁴; T to μ₂₄-orbits; n by the deck group; a by units.
-  - Not swept: base (between orbits), c, ℛ, dt.
-  - MaxEnt selects Q2/2. KMS constrains nothing.
+  - Parity split (exact): h₃(x) = 2B(x₃, x₅) (dipole × quadrupole) and h₅(x) = S(x₅) (quadrupole²). The reason:
+    inversion is −1 on 4₃ and dipoles, +1 on 4₅ and quadrupoles, and Sym²3 has no 4.
+  - Range: ‖h₅‖/‖h₃‖ takes every value in [0, +∞], both ends attained.
+    - +∞ on every pure-quadrupole source with S ≠ 0 (e.g. xy).
+    - 0 on dipole + Z₅. S = 0 on exactly the six 5-fold zonals among the 31 axis zonals.
+    - Every ratio in between, by scaling x₃.
+  - Hence for Q and P_σ₁ all 12 path elements are realised by real static cochain sources: x_w picks the record's T,
+    xy picks iT. The T-slot equals the dipole/quadrupole balance of the vertex source, and Q56 does not fix it.
+  - Spin chart x = Pl s (exact census of 2048 classes): h = 0 on 63, ratio 0 on 180, ratio in (0, 2.148] on 1780 (the
+    record's T), ratio +∞ on 25 (exactly the inversion-even spins with h ≠ 0; iT).
+- Earlier, still standing: `s2.gate_a_static_mode_orbits` (the orbit order and thresholds 16.68/33.19);
+  `s2.gate_a_symmetry_sweep` (swept: lifts, X-tie, T to μ₂₄-orbits, n, a; not swept: base, c, ℛ, dt; MaxEnt gives
+  Q2/2; KMS constrains nothing).
 - Open uncertainty:
   - S is not proved to be the full automorphism group.
-  - Only one family of fixed-mode principles is classified: those monotone in the static channel responses.
+  - Only fixed-mode principles monotone in the static channel responses are classified.
   - The bridge B_{D₀} and the URT segment are not covered by the orbit classification.
   - Is "Fix first" native? (Q24 covariance versus fixedness, still open.)
+  - Six earlier s2 results and the two newest await red-team review.
 - Pending jobs: none.
 - Next:
-  1. T, the last piece: the exact range of ‖h₅‖/‖h₃‖ over Q56's cochain source map h_s(z) = P_s[C ⋯]. Compute the
-     extreme generalised eigenvalues of the pair of quadratic forms ‖h₅(z)‖², ‖h₃(z)‖². If the supremum is below 16.68,
-     minimal static energy selects the record's T for Q, and below 33.19 for P_σ₁. Otherwise it is a no-go.
-  2. c, principle by principle, on the wall sets only (W₁ = {40/3, 48}, ...). Candidates not yet tested: reflection
-     positivity of the clock term at the wall; MDL once a description language is posed.
+  1. c, the structural lemma first (LEAD DIRECTIVE item 2; no principle-by-principle tests).
+     - K_c = H + c·Abar_Q(D) (`s2.gate_a_c_fibre`), so c enters through two things: the parity eigenvalue c on w₆₃
+       (H w₆₃ = 0, Abar w₆₃ = w₆₃), and c·Abar on the other Walsh blocks.
+     - Prove which compressed quantities every native c-functional factors through. The candidates are the parity
+       mass, the source responses tr(G_s K_c⁻¹), and s3's per-class ρ_D(c), which needs the four numbers (a, p, q, m₁).
+     - Then decide every principle that sees only those in one lemma, and test s3's ρ′_D(0) = 0
+       (⇔ U_hᵀ(12·Abar_D − H)U_h = 0 on the hidden 8) against 𝒮-invariance.
+     - Start command: read `results/2026-12-04_s2_gate_a_c_fibre/certificate.py` (it builds Abar_Q(D) on all 768
+       classes) and s3's `results/2026-12-04_s3_rho_dictionary_census/`.
+  2. T: only if wanted, a native law for the dipole/quadrupole balance of the static source, for example the Hodge–Dirac
+     stiffness of the l = 1 versus l = 2 vertex modes. A normalisation constraint added for the purpose is not allowed
+     (Q56).
   3. Branch 1 vs 4 only as one farm job, if still wanted.
 
 ## Ideas
 - (DONE in `s2.gate_a_symmetry_sweep`, Corollary 1.) P2.3, maximum entropy rate with no potential: maximiser Q2/2,
   h = 0 on every lift, dictionary-blind.
 - (Partly DONE: Corollary 2 covers K_c, a and dt; the −Hbits history chain is still open.) KMS, below.
-- (Partly DONE in `s2.gate_a_static_mode_orbits`. The static source does fix one, and minimal static energy picks the
-  record's T for Q and P_σ₁ only on the P3-dominated source directions; for I it picks iI.)
+- (DONE for the static source in `s2.gate_a_static_mode_orbits` + `s2.gate_a_source_direction_range`. Minimal static
+  energy picks the record's T for Q and P_σ₁ only on dipole-dominated sources, iT on pure quadrupoles, iI for I. The
+  source map realises every direction, so there is no source-independent selector.)
+- New: the T-slot has become "what fixes the dipole/quadrupole balance of the static vertex source?". One native
+  candidate is the Gaussian stiffness of l = 1 versus l = 2 vertex modes in Q56's Q₂ (D² + C_bridge + r²L). Pose it
+  without a normalisation constraint. Explorer or Lead may pick it up.
   New from the sweep: an Explorer-type route. Every T-selector must fix a clock mode, because the μ₂₄ sweep is exact.
   The record's static source is the only native object that fixes one. So "which clock mode is physical" is the real
   content of the T-slot. Worth a proposal: a native reason for mode 0 (e.g. the source being t-independent) is a
@@ -71,6 +83,39 @@
   apart.
 
 ## Log
+
+### 2026-12-06 08:20 UTC — s2 — P2.3 — OBSTRUCTION — The source direction ‖h₅‖/‖h₃‖ of Q56's source map spans [0, +∞] (parity split: h₃ = dipole × quadrupole, h₅ = quadrupole²), so minimal static energy selects no T source-independently
+- Task: LEAD DIRECTIVE 08:20 item 1 (= RESUME HERE step 1), read as follows. Give the exact range of ρ = ‖h₅‖/‖h₃‖
+  over the actual image of Q56's static source map x ↦ (P₃(Cx)², P₅(Cx)²), x ∈ im Plinear = V8. Use the image, not the
+  relaxed pencil on its linear span: that relaxation is Q52's linear-span statement, and it disclaims
+  single-configuration reachability. Then combine with the thresholds of `s2.gate_a_static_mode_orbits`.
+- Statement:
+  - Theorem 1 (exact): h₃(x) = 2B(x₃, x₅) and h₅(x) = S(x₅), for real and complex x. The proof is the I_h parity (4₃
+    odd, 4₅ even, dipoles odd, quadrupoles even) plus "Sym²3 has no 4".
+  - Theorem 2 (exact): ρ takes every value in [0, +∞], both ends attained.
+    - ∞ at every pure-quadrupole source with S ≠ 0. For x = xy, ‖h₅‖² = 112/15 + 16√5/5.
+    - 0 at dipole + Z₅. S vanishes on the six 5-fold zonals and on none of the ten 3-fold or fifteen 2-fold zonals.
+    - Every interior value along t·x₃ + x₅, since ρ ∝ 1/|t|.
+    - So sup = +∞ and inf = 0.
+  - Corollary 3 (rigorous, arb): for Q and P_σ₁, each of the 12 path elements is the strict minimal-static-energy
+    element on a non-empty open set of real static sources. Explicitly, x_w = (x+y+z) + (x²−y²) + xy gives the record's
+    T, and xy gives iT. The T-slot is the dipole/quadrupole balance of the source.
+  - Classification 4 (exact, spin chart x = Pl s, 2048 classes): h = 0 on 63; ρ = 0 on 180 (tie ±T); ρ in
+    (0, √(245/87 + 70√5/87)] on 1780 (the record's T, strict); ρ = ∞ on 25, which are exactly the inversion-even spins
+    with h ≠ 0 (iT).
+- Evidence: `s2.gate_a_source_direction_range`, executed in the sandbox: exit 0, 158 checks in 1.9 s.
+  - The geometry and projectors are exact over ℚ (fmpq_mat), and the source map exact over ℚ(√5) (`cathedral_engine`
+    Q5).
+  - Part D executes the archived 7 November construction verbatim up to its first test block: native C identical,
+    P₃ and P₅ to 1e-12, native `hidden_source` equal to the split.
+  - `team_ci.py run --only`: pass in 2.1 s. `infra.team_structure`: pass. Negative control exits 1.
+  - CI: see the final message for this commit.
+- Dead ends:
+  - Don't look for a bound on the source direction from the source map itself. Inversion makes h₃ vanish identically
+    on the quadrupole subspace, so sup = ∞.
+  - Don't use the linear-span pencil (Q52-type): the image is what matters, and its extremes are already 0 and ∞.
+  - The spin chart doesn't bound ρ either: the inversion-even spins give ∞.
+- Next: the c structural lemma (RESUME HERE, step 1).
 
 ### 2026-12-06 07:43 UTC — s2 — P2.3 — CLASSIFICATION — Fixed-mode T question: the static source separates every μ₂₄-orbit; minimal static energy gives iI for I, and the record's T for Q and P_σ₁ only when ‖h₅‖/‖h₃‖ < 16.68 / 33.19
 - Task: RESUME HERE step 1, read as follows. The static source fixes clock mode 0. Since M̄_{ζᵏT}(ψ₀) = M̄_T(ψ₋ₖ), the
