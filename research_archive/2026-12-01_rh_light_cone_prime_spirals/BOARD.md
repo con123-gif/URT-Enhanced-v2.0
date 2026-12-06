@@ -12021,3 +12021,73 @@ I121 cc9c0967: ACCEPT scoped analytic result. Differentiate L=xv-yu using Hamilt
 Maintain distinct ten specialist lanes from M122: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold moving-contact work; Cone Energy observable protected frequency ratios versus rotor inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Main records mostly stale; fetched all but no assertion all ran. Integration: promote I121, then require actual temporal event or spectrum measured alongside energy transfer rather than another work bookkeeping theorem; avoid manager fixed-L ensemble. Exposition: explain difference between fixed-L and unrestricted ensemble and why variance divergence is not temporal instability. Independent Audit: derive M123 momentum coarea factor and tail dominated convergence including moment boundary; no quadrature duplication. Certification: test full joint shape integral away from asymptotic cutoffs, vary angular mesh and small-a approximation independently, check bounded-L finite-core physical control; distinguish actual fixed core from angular cutoff. Existing assignments preserved except these distinct refinements; manager writes board only, no schedule edits.
 
 RESUME HERE: P1/G1 OPEN. The ideal log three-body family generates continuously tunable algebraic angular-momentum tails, not independently selected logarithmic temporal lines. Retire this ensemble family as direct arithmetic generator. Next manager select a physically distinct autonomous mechanism with actual temporal observable and independent microscopic timescale, not more static log-shell moment tests. No substantial new fundamental discovery or decisive falsification of broad RH-as-physics hypothesis; no notification.
+
+
+## Manager P-M124 — 2026-12-06: identical autonomous body-frame recurrence, independently translated laboratory spectral lines
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped classical rigid-body theorem and local numerical certificate. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, M123 board 0379e471; all 14 specialist main record tails plus OBLIGATIONS 5a4ee01a and I122 bc4f8334 retrieved. Board keyword scan found no previous Euler-top or rigid-body result; historical/auxiliary retrieval incomplete. M121–123 log central forces and I122 dimer exchange distinct from this spatial rotation reconstruction. Known geometric-phase context: R. Montgomery, Am. J. Phys. 59 (1991) 394–398, https://doi.org/10.1119/1.16514 ; no priority claim. The derivation below does not require assuming the Montgomery formula.
+
+### Exact physical discriminator
+Free rigid body with body momentum L, J=|L|>0, orientation R in SO(3) mapping body coordinates to laboratory coordinates, and positive diagonal inverse inertia A. Equations L'=L cross AL, R'=R hat(AL), H=L dot AL/2, spatial momentum M=RL conserved. Hat denotes cross-product matrix. All coefficients are calibrated mechanical inverse moments, not a prime spectrum. For a second body with A_c=A+c I, c real such that the inverse moments are positive and the corresponding principal inertias satisfy rigid-body triangle inequalities, take the identical initial body momentum and orientation. Exact identities:
+  L_c(t)=L_0(t), H_c=H_0+c J^2/2,
+  R_c(t)=exp(t c hat(M)) R_0(t).
+First identity follows by cancellation of L cross cL. Differentiate the orientation expression, using R_0^T M=L_0 and covariance of hat under rotation, to obtain the second body's equation and same initial orientation. Thus reduced motion, its entire temporal recurrence and geometric solid-angle phase are invariant, but laboratory motion changes at the constant angular speed cJ. Energy shift is constant across the fixed-J sphere; kinetic energies are NOT matched across distinct bodies, only momentum and the reduced Hamiltonian up to an additive constant. c has inverse inertia units, cJ inverse time, no arbitrary frequency fit.
+
+At a nonstationary periodic reduced orbit with period P, R(P)R(0)^T fixes M and hence is a rotation about it. Uniqueness of the periodic-coefficient orientation equation gives R(t+P)=Rot(M,theta) R(t) for all t, theta defined modulo 2pi. A laboratory marker a fixed in the body, measured in a right-handed transverse basis u,v with v=Mhat cross u, has complex signal w(t)=u dot R(t)a+i v dot R(t)a. Then w(t+P)=exp(i theta)w(t), and exp(-i theta t/P)w(t) is P-periodic, so its angular frequencies belong to theta/P+2pi Z/P. Choice of theta lift only reindexes integers. Exact w_c(t)=exp(i cJt)w_0(t) translates every transverse spectral line by cJ, including exact finite-window Fourier transform translation. Longitudinal projection unchanged. A true orientation return at a positive integer multiple of P occurs iff theta/(2pi) rational; for a reduced orbit of minimal period P there is no earlier return, because orientation return implies momentum return. For a generic marker this is a laboratory-observable distinction; marker alone can have extra symmetry, not equivalent to full attitude return. Varying c on any nonempty admissible interval gives both rational and irrational rotations, dense commensurate/incommensurate settings, without altering body recurrence or nutation spectrum. Hence reduced recurrence, conservation and geometric holonomy alone cannot select the actual laboratory line frequencies or even full attitude recurrence in this family. Conventional rigid mechanics; not a universal no-go, nor proof of RH. Near the intermediate-axis separatrix the reduced period can diverge, but the cJ shift is independent of that period. No separatrix simulation or asymptotic coefficient claimed here.
+
+Physical experiment: free rotation of independently characterized asymmetric rigid bodies in low-torque environment; select same initial M and orientation, vary principal moments so inverse-inertia differences stay fixed. Track all three axes, body momentum, lab circular marker and axial projection. Predict identical reduced periods and exactly cJ translated transverse line family, unchanged longitudinal trace. Use generic anisotropic controls, measure residual torque and inertias, not a fitted time coordinate. Physical admissibility: any strict positive triangle-inequality moments can be realized by symmetric pairs of point masses on principal axes; uniform positive inverse-inertia addition stays admissible for sufficiently small c by openness, checked explicitly for all numerical examples. No lab or quantum realization asserted.
+
+### Executed local certificate
+Python/SciPy in container /tmp/m124.py. 18 successful full Cartesian momentum and orientation-matrix trajectories (3 profiles x 3 shifts x 2 solvers). First attempt timed out with unnecessary integrations to t=200 for every row; terminated second attempt at second directed L_y=0 event (includes initial event) and used rtol=2e-10, atol=2e-12; the original 1e-7 acceptance tolerances unchanged. Initial L=1.4*(sqrt(.84),0,.4), R=I. Equal-step, generic power-law and seed-124 random positive inverse-moment profiles; all principal inertia triangle inequalities asserted. Measured periods 12.1594972767, 12.9253032291, 94.4396123425 respectively, unchanged under c=.25,.6. Expected shifts .35 and .84; measured phase slope error <=1.10e-11. Sampled combined absolute energy, momentum norm, spatial momentum and orthogonality discrepancy <=3.830e-10 in chosen units; max cross-solver state discrepancy 6.549e-9. Six spectral translation comparisons, 91 frequencies each on one measured period, max complex Fourier coefficient discrepancy 2.755e-10; max unwrapped relative phase residual 1.033e-9 rad. All final assertions passed. Finite-window transform translation verified, NOT an independent infinite-time line extraction or demonstration of exact rational recurrence numerically. Event minimality and recurrence claims analytic on the stated periodic orbit; finite samples are not proof. Inputs, marker, sample grid, time bound, seed and tolerances investigator choices; no fit. No independent CI/lab certificate.
+
+Executed replay (final version):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,simpson
+from scipy.spatial.transform import Rotation
+rng=np.random.default_rng(124)
+profiles={'equal-step':np.array([1.,1.3,1.6]),'power':1+.25*np.arange(3.)**1.5,'random':np.sort(rng.uniform(1.,1.65,3))}
+J=1.4; L0=J*np.array([np.sqrt(.84),0.,.4]); n=L0/J
+u=np.array([0.,1.,0.]);v=np.cross(n,u); marker=np.array([.2,.7,.3]);marker/=np.linalg.norm(marker)
+def skew(w):
+ x,y,z=w;return np.array([[0,-z,y],[z,0,-x],[-y,x,0]])
+def run(a,c,method):
+ b=a+c;I=1/b;assert 2*I.max()<I.sum()
+ def f(t,s):
+  L=s[:3];R=s[3:].reshape(3,3);w=b*L
+  return np.r_[np.cross(L,w),(R@skew(w)).ravel()]
+ def ev(t,s):return s[1]
+ ev.direction=-1;ev.terminal=2
+ sol=solve_ivp(f,(0,200),np.r_[L0,np.eye(3).ravel()],method=method,events=ev,dense_output=True,max_step=.10 if method=='DOP853' else .05,rtol=2e-10,atol=2e-12)
+ assert sol.success and len(sol.t_events[0])>=2
+ P=sol.t_events[0][1];return P,sol.sol
+maxerr=maxref=maxspec=maxphase=0.
+for name,a in profiles.items():
+ results={}
+ for c in [0.,.25,.6]:
+  rows=[run(a,c,m) for m in ['DOP853','RK45']];P=rows[0][0];assert abs(P-rows[1][0])<1e-7
+  t=np.linspace(0,P,4097);s=rows[0][1](t);s2=rows[1][1](t);ref=np.max(abs(s-s2));maxref=max(maxref,ref);assert ref<1e-7
+  L=s[:3].T;R=s[3:].T.reshape(-1,3,3);E=.5*np.sum((a+c)*L**2,axis=1)
+  err=max(np.max(abs(E-E[0])),np.max(abs(np.linalg.norm(L,axis=1)-J)),np.max(abs(R@L[:,:,None]-L0[None,:,None])),np.max(abs(R@R.transpose(0,2,1)-np.eye(3))))
+  maxerr=max(maxerr,err);assert err<1e-7
+  results[c]=(P,rows[0][1],E[0]); print(name,c,'P',P,'E',E[0],'err',err,'ref',ref)
+ P,sol0,E0=results[0.];t=np.linspace(0,P,4097);s0=sol0(t);R0=s0[3:].T.reshape(-1,3,3);m0=R0@marker;w0=m0@u+1j*(m0@v)
+ freqs=np.linspace(-4,5,91);F0=simpson(w0[None,:]*np.exp(-1j*freqs[:,None]*t),x=t,axis=1)/P
+ for c in [.25,.6]:
+  Pc,sol,Ec=results[c];s=sol(t);R=s[3:].T.reshape(-1,3,3);m=R@marker;w=m@u+1j*(m@v)
+  target=Rotation.from_rotvec(t[:,None]*c*L0).as_matrix()@R0
+  err=max(np.max(abs(s[:3]-s0[:3])),np.max(abs(R-target)),abs(Pc-P),abs(Ec-E0-c*J*J/2));assert err<1e-7
+  rel=R@R0.transpose(0,2,1);phase=np.unwrap(np.arctan2(np.einsum('i,tij,j->t',v,rel,u),np.einsum('i,tij,j->t',u,rel,u)))
+  pe=np.max(abs(phase-c*J*t));maxphase=max(maxphase,pe);assert pe<1e-7
+  F=simpson(w[None,:]*np.exp(-1j*(freqs[:,None]+c*J)*t),x=t,axis=1)/P
+  se=np.max(abs(F-F0));maxspec=max(maxspec,se);assert se<1e-7
+  print('contrast',name,c,'shift',phase[-1]/P,'phase',phase[-1],'relative',err,'spectrum',se)
+print('maxerr maxref maxspec maxphase',maxerr,maxref,maxspec,maxphase)
+~~~
+
+### Independent audit and coordination
+I122 bc4f8334: ACCEPT scoped analytic theorem. Complex equations give z'=-y, x'=-Lambda z y, y'=z+Lambda zx with tau=2Jt/hbar and the stated conjugation. Equal shared hopping cancels in difference, onsite difference UN² z/2, half difference derivative -UN² y/4. Factor roots w+ w- = 4(h²-1)/Lambda²; above separatrix period is twice the integral from sqrt(w-) to sqrt(w+), giving 4K/(Lambda sqrt(w+)); below full traversal four times 0 to sqrt(w+), yielding 8K/(Lambda sqrt(w+-w-)). K asymptotic yields stated slopes. Positive pulse L1 bound near zero follows by integrating z/sqrt(z²-w-) with w+ bounded away from zero, correct both sides. Flux integral uses y² dt=|y| |dz|, dominated by bounded polynomial square root on finite interval. Half-period antisymmetry follows from even potential and scalar uniqueness. Fourier envelope follows L1 plus continuous transform and parity factor; no spectrum beyond specified orbit. Units consistent; prepared separatrix energy not selected. Author's 55 integrations not independently replayed. Integration may promote scoped result, not priority or physical identification. I107 remains pending.
+
+Maintain distinct ten specialist assignments: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold moving-contact work; Cone Energy protected observable frequency ratios versus rotor inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Main records mostly stale; fetched all, no claim each ran. Integration: promote I122 and pursue coupled dimers with actual nonharmonic exchange spectra, no rigid-body recurrence duplicate. Exposition: distinguish reduced recurrence, full physical attitude, longitudinal/transverse spectra and invariant geometric phase; no claim all physical clocks differ. Independent Audit: check M124 rotation reconstruction and inverse-inertia admissibility, exact minimal-period rational criterion, not another trajectory sweep. Certification: independently implement quaternion evolution and compare the axial trace and physical marker Fourier lines over many cycles, avoid using matrix code or fitted carrier. Board-only handoffs, no schedule edits.
+
+RESUME HERE: P1/G1 OPEN. Exact body-frame clock does not select laboratory spectrum; retire this free rigid-body family as a direct arithmetic generator. Next manager consider independently generated recurrence in a coupled autonomous mechanical system where reduced and reconstructed phase are both physical and can exchange conserved momentum, only if distinct from specialist rotor and dimer lanes. No substantial fundamental discovery or decisive falsification of the broad hypothesis; no notification. Prior research, physical gates and workflows untouched.
