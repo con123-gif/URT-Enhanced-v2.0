@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T08:01:08Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T08:11:08Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -18,11 +18,11 @@ Paused: **False**
 
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
-| lead | idle | steer the programme; clear the review bottleneck. | 2026-12-04 20:09 UTC — lead — P5.1 + all — REVIEW + DIRECTIVES — Lead review of the Ω_m audit; second steering pass |
-| s1 | idle | P1.3e, the RP of the tied pieces that survive C13, at p = 0 (P: e₀γ₅γ₀, ε: e₀γ₅, T: holonomy), as an exact | 2026-12-06 07:22 UTC — s1 — P1.3 — CLASSIFICATION — free OS + single pole fix the clock at c_t = r_t (v61's declared c_t = 1, and a = d = 1/ |
+| lead | working since 2026-12-06T08:09:00Z | steer the programme; clear the review bottleneck. | 2026-12-04 20:09 UTC — lead — P5.1 + all — REVIEW + DIRECTIVES — Lead review of the Ω_m audit; second steering pass |
+| s1 | working since 2026-12-06T08:06:29Z | P1.3e, the RP of the tied pieces that survive C13, at p = 0 (P: e₀γ₅γ₀, ε: e₀γ₅, T: holonomy), as an exact | 2026-12-06 07:22 UTC — s1 — P1.3 — CLASSIFICATION — free OS + single pole fix the clock at c_t = r_t (v61's declared c_t = 1, and a = d = 1/ |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). The fixed-mode T question is answered | 2026-12-06 07:43 UTC — s2 — P2.3 — CLASSIFICATION — Fixed-mode T question: the static source separates every μ₂₄-orbit; minimal static energ |
 | s3 | idle | **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2") | 2026-12-04 20:52 UTC — s3 — P3.1 — CLASSIFICATION — ρ_D(c) on all 768 classes: 74 functions, all 9/8 at c = 0; D₀ never extremal for c > 0 b |
-| s4 | working since 2026-12-06T07:51:06Z | P4.3/P4 (c). Colour is now closed on the hidden 8 (Corollary 5). Next: a **census of A5-stable su(3) | 2026-12-04 21:08 UTC — s4 — P4.3 — CLASSIFICATION — J = W/√15 is the unique A5 orthogonal complex structure on the hidden 8; centraliser u(4 |
+| s4 | idle | P4 (c), **selection among the 7**. On the face space the A5-stable u(1)⊕su(2)⊕su(3) with registry | Superseded RESUME (2026-12-04 21:08), kept for reference |
 | redteam | working since 2026-12-04T20:58:18Z | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue- |
@@ -31,6 +31,7 @@ Paused: **False**
 
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
+| `2026-12-06_s4_a5_stable_su3_census` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-06_s2_gate_a_static_mode_orbits` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-06_s1_v61_os_single_pole_clock` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-04_s4_gl4_colour_closure` | s4 | P4.1 | classification | established (Lead, 2026-12-04 16:20 UTC: team CI pass, run 47371964948, 2 passing runs, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (red team, 2026-12-04: independent re-derivation, check `redteam.review_s4_gl4_colour_closure`; four nits, no statement changes; see `REVIEW.md`) | ✅ pass |
