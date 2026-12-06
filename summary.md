@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-06T22:37:33Z · [run 47711096831](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47711096831) · `e5ed24e` · push · checkpoint #76
+2026-12-06T22:51:13Z · [run 47712523473](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47712523473) · `ca58ee8` · push · checkpoint #77
 
-45 checks · 2 run now · 45 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+46 checks · 2 run now · 46 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 73 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 74 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 7 | 0.53s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 2 | 2.31s |
 | lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 2 | 7.55s |
@@ -35,11 +35,12 @@
 | s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 13 | 36.86s |
 | s2 | `s2.gate_a_lift_criterion` | P2.3 | obstruction | yes | ✅ pass ↻ | 1 | 18.12s |
 | s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 10 | 27.57s |
-| s2 | `s2.gate_a_sigma_principles` | P2.3 | obstruction | yes | ✅ pass | 1 | 29.98s |
+| s2 | `s2.gate_a_sigma_principles` | P2.3 | obstruction | yes | ✅ pass ↻ | 1 | 29.98s |
 | s2 | `s2.gate_a_source_direction_range` | P2.3 | obstruction | yes | ✅ pass ↻ | 2 | 2.86s |
 | s2 | `s2.gate_a_static_mode_orbits` | P2.3 | classification | yes | ✅ pass ↻ | 2 | 43.06s |
 | s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass ↻ | 7 | 16.96s |
 | s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass ↻ | 8 | 2.36s |
+| s3 | `s3.joint_clock_history_defect` | P3.2c | obstruction | yes | ✅ pass | 1 | 2.68s |
 | s3 | `s3.no_native_scale_label` | P3.2 | obstruction | yes | ✅ pass ↻ | 2 | 0.99s |
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 9 | 3.7s |
 | s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 7 | 12.93s |

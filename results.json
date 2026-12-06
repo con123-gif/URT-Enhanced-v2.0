@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T22:37:33Z",
- "run_id": "47711096831",
- "sha": "e5ed24e5fba600f918602349492035edba69d938",
+ "time": "2026-12-06T22:51:13Z",
+ "run_id": "47712523473",
+ "sha": "ca58ee85a0b526b35afa60bd6166d9d95bbbc046",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.05,
-   "tail": "team structure: 8 lanes, 45 checks, 2 jobs, 0 violations",
-   "run_id": "47711096831",
+   "tail": "team structure: 8 lanes, 46 checks, 2 jobs, 0 violations",
+   "run_id": "47712523473",
    "carried": false
   },
   {
@@ -422,7 +422,7 @@
    "wall": 29.98,
    "tail": "       Sigma = first gap kink (c = 120): 80 classes\n       Sigma = first gap kink (c = 48): 48 classes\n       no Sigma, gap = c for all c (c = None): 632 classes\n       no Sigma, gap kink from a non-sector line (c = None): 8 classes\n  ok bridge orbit: at c = 48 every Walsh block of K_48 - 48 is PSD on 1-perp and the eigenvalue 48 has multiplicity exactly 2 (parity and the U_h-support singlet): gap(c) = c up to 48 and the first kink of the gap is c = 48\n     archived Q65 certificate executed unmodified (15.4 s)\n  ok Q65's orbit 1 is the bridge orbit; four orbits of 8 classes\n  ok orbit 1: one category on all 8 classes\n       orbit 1: Sigma = first gap kink (c = 48); l2, l4 = [('3', '2/3')]\n  ok orbit 3: one category on all 8 classes\n       orbit 3: no Sigma, gap kink from a non-sector line (c = None); l2, l4 = [('29/15', '6/5')]\n  ok orbit 5: one category on all 8 classes\n       orbit 5: no Sigma, gap = c for all c (c = None); l2, l4 = [('29/15', '6/5')]\n  ok orbit X: one category on all 8 classes\n       orbit X: Sigma = first gap kink (c = 48); l2, l4 = [('7/5', '2/3')]\n  ok class-wide: wherever (Sigma) has a solution it is the first kink of the gap (48 classes at 48, 80 at 120); 632 classes have neither; on exactly 8 classes the gap has a kink but (Sigma) has no solution\n  ok orbit labels: (Sigma) = the first gap kink at c = 48 on orbits 1 and X; orbit 5 has neither (gap = c for all c); orbit 3 has a gap kink but no (Sigma) solution\n  ok the 8 classes where (Sigma) and the gap kink disagree are exactly Q65's orbit 3\n  ok the 80 classes where (Sigma) gives c = 120 meet none of the four base orbits 1, 3, 5, X\n  ok orbit 3: the same kink data on all 8 classes\n     orbit 3 at c = 120: K_120 - 120 PSD on 1-perp: True; zero modes by Walsh block: ((4, 4), (6, 1))\n  ok orbit 3: at c = 120 K_c - c is PSD on 1-perp with zero modes = parity (Walsh 6, 1) + a 4-dim Walsh-4 line; the sector levels there are 16 + (29/15)c = 248 and 16 + (6/5)c = 160, so the partner is not A5-invariant: gap(c) = c up to 120 and the kink is a non-sector (quartet) crossing\n     classes where (Sigma) and the first gap kink disagree: 8 of 768 (orbit 3)\n\nALL 44 CHECKS PASSED (29.3 s)",
    "run_id": "47711096831",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_source_direction_range",
@@ -479,6 +479,20 @@
    "tail": "Part 3: independent direct exact inversion of K_c on Walsh 2 (+) 3\n  ok ran U_h|hidden8 lies in V = Walsh 2 (+) 3 (35-dim, K_c-invariant)\n  ok c = 0: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 0: U^T K_c^+ U on hidden 8 = 1/18 P3 + 1/16 P5 exactly; rho = 9/8\n  ok c = 1: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 1: U^T K_c^+ U on hidden 8 = 2600/50697 P3 + 3/52 P5 exactly; rho = 152091/135200\n  ok c = 3: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 3: U^T K_c^+ U on hidden 8 = 1000/22491 P3 + 1/20 P5 exactly; rho = 22491/20000\n  ok c = 7/2: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 7/2: U^T K_c^+ U on hidden 8 = 12400/288153 P3 + 3/62 P5 exactly; rho = 864459/768800\nPart 4: the general channel-resolved classification (checks of the 'if' direction and of scope)\n  ok (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, |s| = 1\n  ok (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, |s| = 2\n  ok 5x5 instance: static Schur reduction preserves X = B*B and Y = B*H^-1 B as matrices\n  ok exact rational Cayley orthogonal U\n  ok pencil spectrum invariant under B -> BT (GL) and (H,B) -> (UHU^T, UB)\n  ok native c = 0: traced (m0, m-1) = (8, 17/36), rho = 9/8\n  ok isotropic (H, B) = ((288/17) I_8, I_8): same (m0, m-1) = (8, 17/36) but rho = 1\n  ok per-channel rescaling (t3, t5) = (2, 1/3) changes traced h_eff at c = 1\n  ok ... but the rescaled pencil (TYT, TXT) still has eigenvalues y3 on im P3 and y5 on im P5: rho unchanged\nValues:\n  selected orbit: rho(0) = 9/8, rho(1) = 152091/135200 ~ 1.124933432 , inf_c rho = 891/800\n  archived unselected-dictionary Kbar (c = 1; poles cited from the 2026-11-10 note): 152099/138320 ~ 1.099616831\n  ok recorded values\nPASS: s3.channel_resolved_susceptibility, 45 exact checks, 1.9 s",
    "run_id": "47677897590",
    "carried": true
+  },
+  {
+   "id": "s3.joint_clock_history_defect",
+   "lane": "s3",
+   "problem": "P3.2c",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s3_joint_clock_history_defect",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 2.68,
+   "tail": "  ok E3(x + iy) = (100|z|^4 + 391 x^2 + 375 y^2 + 400)/(200(|z|^2 + 2))\n  ok E3(1) = 297/200 = 1/(10/27 + 10/33): the archived Abar 2+2 split 27/20, 33/20\n  ok E5(1) = 4/3 = Abar on S5\n  ok E3(1)/E5(1) = 891/800 = lim rho(c), c -> oo (s3.channel_resolved_susceptibility)\n  ok |z| = 1: block eigenvalues 3/2 -+ sqrt(9 + 16 sin^2 psi)/20 (Q92 P3 pair, independently re-derived)\n  ok |z| = 1: E5 = (5 - cos psi)/3 (Q92 P5 pole)\n  ok cross-check inputs are exact Fractions\n    z = 1/2 + 1/3 i:  E3 = 44749/38250,  E5 = 29/27  (full 64-dim solve agrees: True)\n    z = 3/2 + -2/5 i:  E3 = 24007/11025,  E5 = 158/75  (full 64-dim solve agrees: True)\n    z = -7/4 + 5/2 i:  E3 = 807261/144800,  E5 = 187/24  (full 64-dim solve agrees: True)\n  ok independent exact solve of the full Gbar(z) (128x128 real form, flint) reproduces E3, E5; response real\nPart E  the obstruction: no H term with a fixed coefficient, and a free weight\n  ok E3(-z) = E3(z): the hidden 4_3 sees only the second clock harmonic (modes m and m+12 alias)\n  ok E5(z) - E5(-z) = -2 Re(z)/3: the hidden 4_5 sees the first harmonic\n  ok (E3 - E5)(m) - (E3 - E5)(m+12) = (2/3) Re(a omega^-m): never constant over the 24 modes for a != 0\n  ok with s_H H added: hidden values homogeneous of degree 1 in (s_H, w), ratios depend only on kappa_J = w/s_H\n  ok with s_H H added: (E3 - E5)(m) - (E3 - E5)(m+12) = (2/3) w Re(a omega^-m) (no constant H coefficient either)\n  ok one-step defects alpha S_f(x)I + I(x)B vanishing on every solution y_t = (aT)^t y0 are alpha D (B = -alpha a T)\nPart F  the backward transfer Q2^T/2\n  ok T' = Q2^T/2: 120 Tbar' = (120 Tbar)^T and Pbar' = Pbar, so Gbar'(z) = Gbar(z)^T\nALL 41 CHECKS PASSED in 2.2 s\nPROVED (P3.2c, T = Q2/2 or Q2^T/2, D0, A5-averaged Gram): on the hidden 8 the joint clock-history defect gives\n  E5(z) = 1 + 2|z|^2/3 - Re z/3 and E3(z) = (100|z|^4 + 391x^2 + 375y^2 + 400)/(200(|z|^2 + 2)), z = a omega^-m;\n  E3 is even in z, E5 is not, so E3 - E5 is mode-dependent for every a != 0: no H term with a fixed coefficient;\n  with s_H H added only kappa_J = w/s_H enters, and the recurrence fixes the defect only up to a scalar.",
+   "run_id": "47712523473",
+   "carried": false
   },
   {
    "id": "s3.no_native_scale_label",
