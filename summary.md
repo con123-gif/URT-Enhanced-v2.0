@@ -1,33 +1,34 @@
 # Claude team CI — ✅ PASS
 
-2026-12-06T07:46:07Z · [run 47624253194](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47624253194) · `18e9474` · schedule · checkpoint #46
+2026-12-06T07:47:51Z · [run 47624321257](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47624321257) · `d9d806a` · push · checkpoint #47
 
-25 checks · 25 run now · 25 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+26 checks · 2 run now · 26 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 43 | 0.04s |
-| lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass | 6 | 0.73s |
-| redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass | 9 | 0.12s |
-| redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass | 6 | 0.65s |
-| redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass | 8 | 4.8s |
-| s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass | 9 | 28.39s |
-| s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass | 7 | 1.59s |
-| s1 | `s1.v61_link_dressed_deformations` | P1.2b | classification | yes | ✅ pass | 8 | 34.37s |
-| s1 | `s1.v61_os_single_pole_clock` | P1.3 | classification | yes | ✅ pass | 3 | 15.3s |
-| s1 | `s1.v61_site_matter_factor` | P1.2 | classification | yes | ✅ pass | 9 | 4.84s |
-| s1 | `s1.v61_t_tie_holonomy_pole` | P1.3 | classification | yes | ✅ pass | 8 | 21.4s |
-| s1 | `s1.v61_wilson_family_pole` | P1.3 | classification | yes | ✅ pass | 9 | 23.37s |
-| s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass | 9 | 48.24s |
-| s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass | 8 | 33.17s |
-| s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass | 7 | 45.11s |
-| s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass | 11 | 47.25s |
-| s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass | 9 | 27.76s |
-| s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass | 6 | 14.27s |
-| s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass | 7 | 1.79s |
-| s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass | 8 | 4.95s |
-| s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass | 6 | 17.2s |
-| s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass | 9 | 18.76s |
-| s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass | 9 | 0.71s |
-| s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass | 6 | 2.37s |
-| s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass | 9 | 2.06s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 44 | 0.04s |
+| lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 6 | 0.73s |
+| redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 9 | 0.12s |
+| redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass ↻ | 6 | 0.65s |
+| redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 8 | 4.8s |
+| s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 9 | 28.39s |
+| s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 7 | 1.59s |
+| s1 | `s1.v61_link_dressed_deformations` | P1.2b | classification | yes | ✅ pass ↻ | 8 | 34.37s |
+| s1 | `s1.v61_os_single_pole_clock` | P1.3 | classification | yes | ✅ pass ↻ | 3 | 15.3s |
+| s1 | `s1.v61_site_matter_factor` | P1.2 | classification | yes | ✅ pass ↻ | 9 | 4.84s |
+| s1 | `s1.v61_t_tie_holonomy_pole` | P1.3 | classification | yes | ✅ pass ↻ | 8 | 21.4s |
+| s1 | `s1.v61_wilson_family_pole` | P1.3 | classification | yes | ✅ pass ↻ | 9 | 23.37s |
+| s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 9 | 48.24s |
+| s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 8 | 33.17s |
+| s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass ↻ | 7 | 45.11s |
+| s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 11 | 47.25s |
+| s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 9 | 27.76s |
+| s2 | `s2.gate_a_static_mode_orbits` | P2.3 | classification | yes | ✅ pass | 1 | 43.18s |
+| s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass ↻ | 6 | 14.27s |
+| s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass ↻ | 7 | 1.79s |
+| s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 8 | 4.95s |
+| s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 6 | 17.2s |
+| s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass ↻ | 9 | 18.76s |
+| s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 9 | 0.71s |
+| s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass ↻ | 6 | 2.37s |
+| s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 9 | 2.06s |
