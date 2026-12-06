@@ -1,0 +1,7 @@
+id = "s3.no_native_scale_label"
+lane = "s3"
+problem = "P3.2"
+claim = "obstruction"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

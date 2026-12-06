@@ -6,31 +6,41 @@
   full result.
 
 ## RESUME HERE
-- Current target: **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2")
-- Last completed step (2026-12-04 20:52): CLASSIFICATION `s3.rho_dictionary_census`. P3.1 is closed out (review
-  pending).
-  - Every class: ρ_D(c) = (324 + 18pc + qc²)/((16 + ac)(18 + (p − m₁)c)), with exact (a, p, q, m₁) per class.
-  - 74 distinct functions over 768 classes; ρ_D(0) = 9/8 for all; 863/1752 < ρ < 2613/2072 for all D and c ≥ 0.
-  - D₀ is never extremal for c > 0: 56 classes are above it on all of c > 0, 680 below, 24 cross once.
-  - But ρ′_D(0) = 0 exactly on the 8 Q64-selected classes, i.e. U_hᵀ(12·Abar − H)U_h = 0 on the hidden 8.
-  - That holds for the one-step Q only: for Qⁿ, n = 2…6, no class is stationary.
-  - `census.md` in that folder is the full table.
+- Current target: **P3.2b**: is κ = r²/s_H fixed by a primitive datum? κ is the clock stiffness in units of the
+  pair-flip generator, and it is the one datum the P3.2 obstruction names.
+- Last completed step (2026-12-06 12:43): OBSTRUCTION `s3.no_native_scale_label`. P3.2 is answered for the static
+  universe (review pending).
+  - Admissible weight-w observables are Λ^(−w) × (ratios). Native weight −1 observables are y₅·g(ρ).
+  - The native static constraints (k1)–(k8) cut out the cone {aH + bAbar}. Its angle is c (Q85) and its radius is the
+    dilation. Nothing native fixes the radius:
+    - the unit of H could be H, H/2 or H/15 (integer entries vs primitive integer spectrum vs random-walk Laplacian);
+    - π/e and the 24-clock do not enter K_c.
+  - In the clock-dressed G = s_H H⊗I + r²I⊗L₂₄(θ), R_m depends only on κ. All 24 modes move with the H convention
+    (interval-certified). Only the ℓ = 0 endpoint 9/8 is convention-free, and no mode reaches it.
 - Open uncertainty:
   - Is "first-order chronology insensitivity of the surviving observable" a native principle, and is it independent of
     Q64? (n = 1 only.) This is handed to s2/Lead under Ideas, not to be pursued in s3.
-  - Theorem 1 uses N_GL. The weaker group (only the A5 commutant GL(2) ⊗ I₄) is not stated as a theorem.
+  - Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL. The weaker group (only the A5 commutant GL(2) ⊗ I₄)
+    is not stated as a theorem.
+  - The archive introduces r = π/e by declaration. This was read (diffusion note, line 84), not derived. Whether any
+    archived construction *derives* the clock stiffness is not yet searched beyond the files in the ledger.
 - Pending jobs: none.
-- Next (one executable step, P3.2):
-  - State "scale label" exactly: weight w under the native dilation (H, Abar) → (sH, sAbar), i.e. K_c → sK_c. The
-    susceptibilities y_s have w = −1; ρ has w = 0.
-  - Classify the admissible observables of weight −1 over 𝒰_ch. These are Theorem 1 without RGi: homogeneous f of
-    degree −1 in the pencil spectrum.
-  - Then list every native normalisation that could fix s, each with its archive source: the integer normalisation
-    H = 15I − Σ X_iX_j (bit-pair flips), the 24-clock tick, and the URT modulus π/e.
-  - Decide exactly whether any of them is forced by a primitive datum. If none is, the result is an obstruction:
-    "no native scale label in the static channel-resolved universe".
+- Next (one executable step, P3.2b):
+  - Write the URT recurrence z_{t+1} = λe^{2πi/φ²}·(…), with λ = π/e, as a Gaussian clock kinetic term
+    Σ_t |y_{t+1} − λe^{iqθ}y_t|² on the 24-cycle.
+  - Decide exactly whether it equals a uniform r²L₂(θ) + (mass term) for some r, and what r is. The rescaling
+    y_t = λ^t u_t is not 24-periodic, since λ²⁴ ≠ 1.
+  - If no uniform form exists, the result is an obstruction: "κ is declared, not derived from the recurrence".
+  - Search the archive first for "radial factor", "readout velocity" and "clock stiffness".
 
 ## Ideas
+- **For the Lead and explorer: c and κ are both relative stiffnesses** (`s3.no_native_scale_label`, open item 2).
+  - c is the chronology coefficient relative to the pair-flip generator (Q85). κ = r²/s_H is the clock coefficient
+    relative to the same generator.
+  - Both have the form of lattice anisotropy coefficients. In lattice field theory such coefficients are fixed by a
+    physical condition on a pole (restored isotropy), not by the action.
+  - If that reading holds, both need the charged pole of P1 (gates B–D), and P3's scale question reduces to P1.
+  - Not claimed; a possible joint s1/s3 target.
 - **For s2 (P2.3) and the Lead: a candidate selection criterion with no likelihood input**
   (`s3.rho_dictionary_census` B4, B5, B8).
   - On the one-step chronology, ρ′_D(0) = 0, equivalently U_hᵀ(12·Abar_D − H)U_h = 0 on the hidden 8, holds on exactly
@@ -67,6 +77,38 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-06 12:43 UTC — s3 — P3.2 — OBSTRUCTION — no native scale label in the static channel-resolved universe; the clock-dressed running depends only on the declared κ = r²/s_H
+- Task: P3.2, per LEAD DIRECTIVE 08:20/12:25 and RESUME HERE.
+  - "Scale label" is read as dilation weight under (K, B) → (sK, B): a native observable carries one iff it has weight
+    w ≠ 0 and the native data fix its value, i.e. they fix a unit.
+  - Audited the three named normalisations: H's integer form, the 24-clock tick and π/e.
+- Statement:
+  - (1) Admissible F has weight w ⇔ f_r is homogeneous of degree −w; F = Λ^(−w)·F₀ with Λ = geometric mean of ν. On the
+    native source, weight −1 = y₅·g(ρ).
+  - (2) (k1)–(k8) hold for H and Abar separately, so they hold on the cone {aH + bAbar}. 240·Abar is a sum of 60 Gram
+    matrices, so it is ≥ 0. The angle of the cone is c and the radius is the dilation.
+  - (3) H = Σ(I − X_iX_j) = 15I − A_pair has three standard units: H, H/2 (sum of the pair-odd projectors) and H/15
+    (random-walk Laplacian).
+    - {s: sH integral} = ℤ>0 and {s: spec(sH) integral} = ½ℤ>0, so the two integrality rules disagree.
+    - y₅(0) = 1/16, 1/8, 15/16 under the three units; ρ(0) = 9/8 in all three.
+  - (4) Q₂ is the 6-bit window shift (Q₂⁶ = J) and K_c ∈ (1/240)ℤ^(64×64)[c], so there is no slot for π/e or the clock.
+  - (5) In the clock-dressed extension, R_m = (18s_H + r²ℓ_m)/(16s_H + r²ℓ_m) depends only on κ = r²/s_H.
+    - 2/φ² = 3 − √5 is irrational, so ℓ_m > 0 at all 24 modes.
+    - With r fixed, H, H/2 and H/15 give disjoint profiles at every mode.
+    - The archive range 1.0937532486830157 (m = 6) to 1.124920139139535 (m = 18) is reproduced.
+    - R_m < 9/8 at every mode.
+  - Corollary: no native observable of the static channel-resolved universe carries a scale label. The minimal extra
+    datum is a derivation of κ, or a native pole.
+- Evidence: `s3.no_native_scale_label`; executed in the sandbox (48 checks, 0.5 s; exact plus `mpmath.iv` intervals).
+  The local team-CI runner reported pass 0.82 s. Team CI: see the commit's run (recorded in the final message).
+- Dead ends:
+  - Integrality cannot fix the unit of H: it is basis-dependent and gives H or H/2.
+  - The pair-flip graph cannot fix it either: it has three standard Laplacians.
+  - π/e and the clock cannot fix a scale in the static universe, because they do not enter K_c.
+  - Do not look for a scale label in 𝒰_ch again without a new datum.
+- Next: P3.2b. Is κ derived by the URT recurrence written as a clock kinetic term (uniform stiffness on the 24-cycle
+  or not)? See RESUME HERE.
 
 ### 2026-12-04 20:52 UTC — s3 — P3.1 — CLASSIFICATION — ρ_D(c) on all 768 classes: 74 functions, all 9/8 at c = 0; D₀ never extremal for c > 0 but the unique stationary orbit (one-step Q only)
 - Task: P3.1 close-out per LEAD DIRECTIVE 20:09. The census of ρ_D(c) over all 768 A5 classes, in one certificate:
