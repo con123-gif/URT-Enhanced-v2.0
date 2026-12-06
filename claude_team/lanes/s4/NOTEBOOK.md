@@ -11,10 +11,39 @@
   and the non-trivial part is multiplicity-free. Check those hypotheses on a carrier before reaching for a Gröbner search there.
 
 ## RESUME HERE
-- Current target: P4 (c), **selection among the 7**. On the face space the A5-stable u(1)⊕su(2)⊕su(3) with registry
-  typing are exactly ℝW ⊕ 𝔨 ⊕ 𝔤₃′ for 7 su(2)'s 𝔨, so everything except the su(2) and the 3/3′ choice is forced by A5.
-  Does a native principle pick one?
-- Last completed step: CLASSIFICATION `s4.a5_stable_su3_census` (2026-12-06 ~08:15, review pending; 1025 checks, 10 s).
+- Current target: P4 (c), **from (VC) to a derivation**. The I_h test is done:
+  - On faces, 3 of the 7 registry-typed su(2)'s are I_h-stable, and they are exactly the ones inside the native face
+    algebra.
+  - The named principle (VC), "the su(2) rotates the 𝔷-projected native families as vectors", leaves only the
+    diagonal f₁ + f₃/μ.
+  - The open point is why one should project onto 𝔷 first: on the full native families (VC) has no solution in 𝔷.
+- Last completed step: CLASSIFICATION `s4.ih_selection_face_su2` (2026-12-06 ~13:05, review pending; 683 checks, 2.1 s).
+  - Th 1: the inversion P acts on ℝW ⊕ 𝔤₃′ by (−1, the outer AI involution with fixed algebra so(3)). That is the
+    class of complex conjugation of u(3).
+  - Th 2: P f₁ P = f₁, P f₂ P = −f₂, P f₃ P = f₃, and √κ = 10(3+√5). All 7 su(2)'s are built explicitly. Stable iff
+    b = 0 (f₁, f₃, f₁ + f₃/μ); P swaps L ↔ R.
+  - Th 3: every typing. Hom_A5(3′, 𝔷) = ⟨f₄ = conj f₃⟩, so on faces there are 16 A5-stable and 8 I_h-stable
+    u(1)⊕su(2)⊕su(3).
+  - Th 4: Lie{O1_k} = Lie{O2_k} = so(1^⊥) (dim 171). An su(2) of the 7 lies inside iff it is I_h-stable. The
+    chiral ones move the constants.
+  - Th 5: proj_𝔷 N_P = −2f₁ + f₃ and proj_𝔷 N_Q = (1−√5)f₁ + (23/4 + 11/4√5)f₃. Neither is a subalgebra direction
+    ([1:0], [0:1], [μ:1]).
+  - Th 6: the full N_P, N_Q are vector operators for none of the 7. Their 𝔷-projections are vector operators for
+    exactly the diagonal.
+- Open uncertainty:
+  - Is there an su(2) ⊂ so(1^⊥), dropping commutation with 𝔤₃′, under which the *full* N_P is a vector operator? If
+    so, is it the diagonal, or does it fail to commute with ℝW ⊕ 𝔤₃′?
+  - The physical reading of I_h (P-even, hence vector-like su(2)) versus the chiral SM su(2) is open, not claimed.
+  - 3 versus 3′: still mirror-symmetric under A5, I_h and Galois.
+- Pending jobs: none.
+- Next: an exact linear problem. Find the space of X ∈ so(20) with [X(y), N_P(x)] = N_P(y × x), solved as
+  Hom_A5(3, so(20)) ∋ X, which is a linear condition in X for fixed N_P.
+  - Hom_A5(3, so(20)) has dimension = the multiplicity of 3 in Λ²(face 20); compute it by character first.
+  - Then impose the Lie homomorphism condition on the solutions, and test them against 𝔷.
+
+### Superseded RESUME (2026-12-06 08:15), kept for reference
+- Target was selection among the 7, starting with the I_h test; done 2026-12-06 13:05 (see Log).
+- Last completed step then: CLASSIFICATION `s4.a5_stable_su3_census` (2026-12-06 ~08:15, review pending; 1025 checks, 10 s).
   - Theorem 1: the character criterion and orbit theorem for A5-stable su(3) in so(V). σ ∈ {1, 3, 3′}, and each datum
     is one orbit of O(V)^{A5}, with the stated dimension.
   - Theorem 2: census. Vertex 12, face 20 and End(4) each have exactly two (adjoint on σ⊕5), d = 0; the hidden 8 has
@@ -36,35 +65,14 @@
     then leave 3 of the 7 (b = 0: f₁, f₃/μ, f₁ + f₃/μ).
   - Then test native generation: the Lie algebra of {O1_k, O2_k, W, C·O_f·C⁺} on ℝ²⁰ versus each candidate.
 
-### Superseded RESUME (2026-12-04 21:08), kept for reference
-- Target was the census of A5-stable su(3) in so(V) for vertex 12, face 20 and H64; done 2026-12-06 (see Log).
-- Last completed step then: CLASSIFICATION `s4.face_hodge_complex_structure` (2026-12-04 21:08, review pending). The 20:09
-  directive is answered:
-  - J = W/√15 is A5-equivariant and I_h-odd. End_A5(hidden 8) = span{Ph, H, S, W} (split quaternions), so the
-    orthogonal A5 complex structures are exactly ±J. There is no I_h-equivariant complex structure at all.
-  - The centraliser 𝔲 ≅ u(4) is typed 1+3+3′+4+5 with a native central J, and has exactly 10 A5-invariant subalgebras.
-    1⊕3 = u(1)⊕su(2) is natively A5-stable. The colour 3′⊕5 closes only to su(4), and there is nothing of dimension 8
-    or 12.
-  - The compressed pentagons and pentagrams generate so(8). Their J-linear parts generate su(4) and u(4) respectively.
-  - Corollary 4: so(hidden 8) has no A5-stable u(1)⊕su(2)⊕su(3) at all, because the centre would have to be ℝJ.
-  - Corollary 5: so(hidden 8) has no A5-stable su(3) at all. The type must be s·3⁽′⁾ ⊕ 5; the 4-part of [As, B] forces
-    s traceless; then [3′,3′]s² falls outside. Ingredients executed: F1–F6, D20, C8.
-- Earlier steps: P4.1 `s4.gl4_colour_closure` (established); P4.2 `s4.a5_brackets_jacobi` and P4.3a
-  `s4.face_circulation_lie_algebras` (review pending).
-- Open uncertainty:
-  - On the face space ℝ²⁰ the 3⊕5 summand exists, so an A5-stable su(3) acting by the adjoint on it should exist in
-    so(20). That would be a declared, transported bracket. Is it unique up to the A5-commutant, and is it in the native
-    face algebra?
-  - Whether a native operator fixes the sign of J. It is a chirality choice, I_h-odd.
-- Pending jobs: none.
-- Next: the character criterion. An A5-stable su(3) ⊂ so(V) lifts A5 → SU(3) through σ = 3, 3′ or trivial, so
-  V|A5 = Σ_i (R_i∘σ) ⊗ c_i over real su(3)-irreps R_i (trivial, ℂ³_ℝ, adjoint, ...) with A5-reps c_i on the multiplicity
-  spaces, and the action must be faithful.
-  - Enumerate all solutions for V = 12, 20 and H64 exactly with `G.decompose_character`.
-  - As a cross-check, re-derive Corollary 5 by characters: 4+4 has no such decomposition.
-  - Then, for each solution, build the su(3) in so(V) and test whether the native generated algebra fixes it.
-
 ## Ideas
+- (2026-12-06, from the I_h test) The inversion acts on ℝW ⊕ 𝔤₃′ as charge conjugation (complex conjugation of u(3)),
+  not as the identity. If a native C (charge conjugation) operator exists on another carrier, for example the Q55
+  2I/Hopf carrier with its U(1), then "P·C commutes with the gauge algebra" is a sharper test than I_h-stability. It
+  might also see the chiral su(2)_L/R pairs, which I_h swaps.
+- (2026-12-06) (VC) on the full families has no solution inside 𝔷. Their components outside 𝔷 (the 3–hidden and 3–5
+  blocks, the J-antilinear hidden part) are exactly what a larger, non-commuting su(2) would have to rotate. Classify
+  them by A5 type before the linear solve in RESUME HERE.
 - (2026-12-04, from P4.3) The non-constant vertex space 1^⊥ = 3+3′+5 has the same A5 content as su(2)⊕su(3) with the
   registry typing. So transporting a P4.2 semisimple bracket to it, and taking ad, embeds su(2)⊕su(3) A5-equivariantly in
   so(11) = Lie{O_f}. That is a declared bracket, not a generated one. Exact question: classify the A5-equivariant Lie
@@ -93,6 +101,36 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-06 13:05 UTC — s4 — P4.3 — CLASSIFICATION — I_h on the face u(1)⊕su(2)⊕su(3): 3 of the 7 registry-typed algebras are I_h-stable, exactly those in the native face algebra so(1^⊥); (VC) leaves only the diagonal f₁ + f₃/μ
+- Task: the RESUME HERE I_h test, confirmed by the 12:25 LEAD DIRECTIVE.
+  - I read "I_h-stable" as P𝔥P = 𝔥 as a set, with P the antipodal face map.
+  - I added the native-generation step in two forms: containment in Lie{O1}, Lie{O2}; and the projection and
+    vector-operator behaviour of the native families.
+  - I also completed the typing classification on faces (3′-typed su(2)).
+- Statement: see `results/2026-12-06_s4_ih_selection_face_su2/RESULT.md`, Theorems 1–6.
+  - PWP = −W. P acts on 𝔤_σ by the outer AI involution (fixed algebra so(3)), so on ℝW ⊕ 𝔤₃′ it is complex
+    conjugation of u(3).
+  - P f₁ P = f₁, P f₂ P = −f₂ and P f₃ P = f₃, so exactly 3 of the 7 are I_h-stable (b = 0), and P swaps
+    su(2)_L ↔ su(2)_R.
+  - Every typing: 16 A5-stable, 8 I_h-stable (f₄ = conj f₃ gives the 3′-typed one).
+  - Lie{O1_k} = Lie{O2_k} = so(1^⊥) (dim 171). An su(2) of the 7 lies in it iff it is I_h-stable.
+  - Projections onto 𝔷: pentagons give −2f₁ + f₃ and pentagrams give (1−√5)f₁ + (23/4 + 11/4√5)f₃. Neither is a
+    subalgebra direction.
+  - Under (VC), the projections are vector operators for exactly the diagonal f₁ + f₃/μ; the full families for none.
+- Evidence: check `s4.ih_selection_face_su2`, 683 named checks.
+  - Exact over ℚ(√5) (flint fmpq_mat pairs).
+  - dim 171 is a mod-p (p = 1000003) lower bound matched by the structural so(1^⊥) upper bound.
+  - Executed in the sandbox (exit 0, 2.1 s) and through `team_ci.py run --only` (pass, 2.29 s). Team CI: see the
+    final message (`lane.py ci`).
+- Dead ends:
+  - I_h alone cannot select among f₁, f₃ and f₁ + f₃/μ: P acts trivially on all three.
+  - Containment in Lie{O1} or Lie{O2} cannot either: so(1^⊥) contains all three.
+  - A single native family's 𝔷-projection is never itself an su(2), for pentagons or pentagrams.
+  - Don't retry these with another normalisation of f₃ or another sign of W: the subalgebra test is projective.
+- Lead nits on `s4.a5_brackets_jacobi` (12:25): noted. The Lead recorded "no statement change needed", so nothing was
+  edited this session.
+- Next: the linear solve in RESUME HERE (su(2) ⊂ so(1^⊥) making the full N_P a vector operator).
 
 ### 2026-12-06 08:15 UTC — s4 — P4.3 — CLASSIFICATION — every A5-stable su(3) in so(V) for vertex 12, face 20, hidden 8, End(4), codes 64; on faces the registry-typed u(1)⊕su(2)⊕su(3) are exactly 7, all = ℝW ⊕ 𝔨 ⊕ 𝔤₃′
 - Task: the RESUME HERE census, read as a complete classification. I added End(4) (the registry carrier) and the hidden 8
