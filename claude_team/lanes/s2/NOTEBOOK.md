@@ -11,57 +11,43 @@
 
 ## RESUME HERE
 - Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt).
-  - The T-slot is answered for the static source (`s2.gate_a_static_mode_orbits` + `s2.gate_a_source_direction_range`).
-  - The c-slot on the bridge orbit is now classified:
-    - `s2.gate_a_c_structure` covers the observed pencil.
-    - `s2.gate_a_dark_line_types` covers the dark lines: their types, native names and named collisions.
-    - What remains for c is to derive or refute the postulate (Σ) (below), and to name the 4 soft walls.
-- Last completed step: `s2.gate_a_dark_line_types`, 2026-12-06. Sandbox exit 0, 44 checks in 12.1 s; `team_ci.py run
+  - The base slot is now tested at the lifts: s3's criterion is a property of Q's branching term only
+    (`s2.gate_a_lift_criterion`).
+  - The c-slot on the bridge orbit is classified (`s2.gate_a_c_structure`, `s2.gate_a_dark_line_types`). What remains
+    for c is to derive or refute the postulate (Σ) and to name the 4 soft walls.
+- Last completed step: `s2.gate_a_lift_criterion`, 2026-12-06. Sandbox exit 0, 44 checks in 8.4 s; `team_ci.py run
   --only` pass; negative control exits 1.
-  - Lemma 0: A5 has 4 orbits on the codes, separated by the face count n_F ∈ {0, 5, 1, 4}. w₆₃ = (−1)^{n_F}, and the
-    U_h support is the two 20-orbits.
-  - Classification 1 (D-independent):
-    - W0 = 1, W1 = 3+3′, W2 = 1+4+2·5, W3 = 2·3+2·3′+2·4, W4 = 1+4+2·5, W5 = 3+3′, W6 = 1.
-    - There are 10 rigid components (multiplicity 1) and 5 soft ones.
-  - Theorem 2 (all 768 classes): every Abar_D is a scalar on each rigid component. So the rigid components are
-    D-independent eigenspaces.
-  - Classification 3: the exact A5 type of each of the 18 lines; 10 are rigid. P5 is rigid, while P3± are soft.
-    - (16, 2/3) is the singlet, and the dark quartet (16, 3/2) is a 4.
-    - Each of the W3 lines (47/30, 43/30) is 3+3′.
-  - Theorem 4, the native names:
-    - n_F − 5/2 spans (16, 3), and 1_supp − 5/8 = parity twist spans (16, 2/3);
-    - w₆₃·S5 spans (16, 3/2), and the vertex dipole spans the W1 3-line;
-    - P13's V5 (25/8 : 15/8) and the face 5 through M (30 : 10) are not eigenvectors, so neither names a soft 5-line.
-  - Theorem 5: the 14 walls are 10 rigid and 4 soft (24/7, 120/17, 40, 120/7).
-    - Corollary: named collisions leave 10 values. With face-count names they leave 3: 40/33, 40/27 and 48.
-  - Theorem 6 (conditional): (Σ) "a crossing inside the A5-invariant sector" gives c = 48 uniquely on the bridge orbit.
-    Class-wide it gives 48 on 48 classes, 120 on 80, and no solution on 640.
+  - Lemma 1: Abar^Q_D = E_σ[Abar^σ_D] − K/6 on every class. Here K is the Walsh weight, and K/6 is Q86's first-step
+    loss Reynolds(I − QᵀQ). For a permutation, (I − P)ᵀ(I − P) = 2I − P − Pᵀ is linear in P.
+  - Lemma 2: at every lift, ρ′(0⁺) = (9/8)F with F = m₁/18 − a/16 (first moments). The parity zero mode decouples
+    because A5 kills the sources. F^σ = F^avg + Σ s_xγ_x is affine in the 32 signs, in units of 1/11520.
+  - Theorem 3: F^Q = F^avg − 1/144. **Z(σ₀) = Z(σ₁) = Z(lift average) = ∅.** On the bridge orbit F^σ₁ = 5/288 (Q82
+    2d). Q64's own lift is stationary on 12 classes only, none of them on the bridge orbit.
+  - Classification 4: N(D) is exact for all 2³² lifts. 620 classes have N > 0. The bridge orbit has 32,007,640 on 4
+    classes and 24,689,184 on 4, and 177,622 lifts make all 8 stationary. I and R preserve N; S does not.
+  - Theorem 5: on Q61's Fix⟨I,R,S⟩ (64, reconstructed), 192 classes have a stationary lift. Only β* = 0x08024010
+    touches the bridge orbit, and only its S-half. D₀ has none.
 - Earlier, still standing:
-  - `s2.gate_a_c_structure`: c enters the observed data only through four lines; monotone, single-ratio,
-    observed-collision and ρ-stationary principles do not select c on the bridge orbit; s3's criterion is a base
-    selector.
-  - `s2.gate_a_source_direction_range`: ‖h₅‖/‖h₃‖ spans [0, ∞].
-  - `s2.gate_a_static_mode_orbits`: the orbit order and the thresholds 16.68 / 33.19.
-  - `s2.gate_a_symmetry_sweep`: swept are lifts, the X-tie, T to μ₂₄-orbits, n and a; not swept are base, c, ℛ and
-    dt. MaxEnt gives Q2/2; KMS constrains nothing.
+  - `s2.gate_a_dark_line_types`: 10 rigid and 4 soft walls; (Σ) gives c = 48 on the bridge orbit (conditional).
+  - `s2.gate_a_c_structure`: c is seen only through four observed lines.
+  - `s2.gate_a_source_direction_range` and `s2.gate_a_static_mode_orbits` answer the T-slot.
+  - `s2.gate_a_symmetry_sweep`: lifts, the X-tie, T, n and a are swept.
 - Open uncertainty:
-  - (Σ) is a postulate. Nothing derives it yet.
-  - The soft walls are unnamed. The edge incidence's three 5's and the Hodge–Dirac cochains carried to codes are not
-    tested.
-  - The 48/80/640 census is not matched to the orbit labels 3, 5 and X; that needs Q65's orbit list.
-  - The equal W3·3 and W3·3′ eigenvalues on D₀: symmetry or coincidence?
-  - S is not proved to be the full automorphism group. Lift covariance of s3's criterion is untested. Is "Fix first"
-    native?
+  - (Σ) is a postulate, and the soft walls are unnamed.
+  - Base: no native principle prefers the branching Q to its lifts. H was held fixed at the lifts; its Q86 form
+    Reynolds[Qᵀ(I − QᵀQ)Q] vanishes on every lift.
+  - The 48/80/640 census against orbit labels. The equal W3·3 and W3·3′ eigenvalues. S completeness. Whether "Fix
+    first" is native.
   - Ten s2 results await red-team review.
 - Pending jobs: none.
 - Next:
-  1. Base: s3's criterion under the lift involutions (Abar built from P_σ for σ ∈ {σ₀, σ₁} and Q2/2). Does the
-     stationary set move?
-     - Start: in `results/2026-12-06_s2_gate_a_c_structure/certificate.py` Part 5, replace Q2 by the lift matrix
-       `histories.sigma_lift(beta)` in A240, and recompute Z.
-  2. c: test (Σ) against a standard principle restricted to the A5-invariant subalgebra (functions of n_F, 4-dim). Two
-     candidates: KMS/Gibbs on that subalgebra, and the no-crossing rule, which a commuting pencil does not impose.
-  3. c, soft walls: is any canonical 5-copy (edge incidence, Hodge–Dirac) an Abar_{D₀}-eigenvector in W2 or W4?
+  1. c: test (Σ) against a standard principle restricted to the A5-invariant subalgebra (functions of n_F, 4-dim).
+     Two candidates: KMS/Gibbs on that subalgebra, and the no-crossing rule, which a commuting pencil does not
+     impose.
+  2. c, soft walls: is any canonical 5-copy (edge incidence, Hodge–Dirac) an Abar_{D₀}-eigenvector in W2 or W4?
+  3. Base, structural: does any reversible-history (permutation) chronology reproduce **both** H and Abar^Q on the
+     hidden 8? Lemma 1 says the K/6 must come from somewhere. The U and C3 lift sets go through the affine form
+     cheaply.
 
 ## Ideas
 - (DONE in `s2.gate_a_symmetry_sweep`, Corollary 1.) P2.3, maximum entropy rate with no potential: maximiser Q2/2,
@@ -96,6 +82,37 @@
   apart.
 
 ## Log
+
+### 2026-12-06 18:36 UTC — s2 — P2.3 — OBSTRUCTION — s3's base criterion is not a lift-level principle: at σ₀, σ₁, the lift average, every Q64 lift and every symmetric lift, ρ′_D(0) = 0 fails at D₀; Q selects the bridge orbit only through its branching term (a 1/144 shift); over all 2³² lifts the stationary set moves
+- Task: RESUME HERE step 1, read as follows. Build Abar from each lift P_σ in place of Q₂/2, evaluate s3's ρ′_D(0) = 0
+  exactly, and decide whether the stationary set moves.
+  - Scope widened: from {σ₀, σ₁, Q₂/2} to all 2³² lifts. Lemma 2 makes the criterion affine in the lift signs, so the
+    whole space is an exact subset-sum count.
+  - Q64's lift and Q61's 64 symmetric lifts are evaluated explicitly.
+- Statement:
+  - Lemma 1: Abar^Q = E_σ[Abar^σ] − K/6, exact on all 768 classes. K/6 is Q86's first-step loss.
+  - Lemma 2: at every lift ρ′(0⁺) = (9/8)(m₁/18 − a/16), and F^σ is affine in s ∈ {±1}³².
+  - Theorem 3: F^Q = F^avg − 1/144, so Z^Q is the bridge orbit. Z(σ₀) = Z(σ₁) = Z(avg) = ∅. Q64's lifts are stationary
+    on 12 classes, none of them bridge.
+  - Classification 4:
+    - Σ N = 9,661,237,568 pairs, and 620 classes have N > 0.
+    - Bridge orbit: 32,007,640 on 4 classes and 24,689,184 on 4; 177,622 joint lifts.
+    - max N = 61,171,504 (not bridge). I and R preserve N; S moves it on 696 classes.
+  - Theorem 5: Fix⟨I,R,S⟩ reproduces Q61 S1. 192 classes have a stationary symmetric lift. β* = 0x08024010 is the only
+    one on the bridge orbit, on its S-half.
+  - Corollary (OBSTRUCTION): no lift-level version selects the bridge orbit. s3's criterion lives in Q's branching
+    sector.
+- Evidence: `s2.gate_a_lift_criterion`, executed in the sandbox: exit 0, 44 checks in 8.4 s.
+  - Exact throughout: int64, fractions, integer DP. One labelled float cross-check: Richardson, 3.4e−10.
+  - `team_ci.py run --only` pass; negative control exits 1.
+  - CI: see the final message for this commit.
+- Dead ends:
+  - Don't evaluate s3's criterion at σ₀, σ₁, the lift average or the Q64 lift as a base selector: none of them selects
+    the bridge orbit.
+  - Don't symmetrise the lift-level criterion over (ℤ₂)³²: the average is F^avg ≠ 0 on every class.
+  - The float finite difference with a one-sided step of 1e−6 is noise-dominated (pinv conditioning). Use Richardson at
+    1e−3.
+- Next: test (Σ) against a principle on the A5-invariant subalgebra (RESUME HERE, step 1).
 
 ### 2026-12-06 17:35 UTC — s2 — P2.3 — CLASSIFICATION — A5 types of all 18 lines of K_c on the bridge orbit; 10 lines are rigid (D-independent) and natively named; named collisions leave 10 values of c; the A5-invariant (face-count) sector crosses once, at c = 48
 - Task: RESUME HERE step 1, read as follows.
