@@ -68,4 +68,4 @@ Part 5: the 14 observed-dark walls of s2.gate_a_c_structure, typed by their dark
      class-wide singlet-sector crossings (Walsh block of the singlet, c*): classes {(2, Fraction(120, 1)): 80, (4, Fraction(48, 1)): 48}
   ok class-wide: the A5-invariant sector has exactly one crossing at c > 0 on 128 classes (none on 640); c* = 48 occurs on the bridge orbit
 
-ALL 44 CHECKS PASSED in 21.5 s (sandbox or CI; exact integer/rational/Q(sqrt5) arithmetic)
+ALL 44 CHECKS PASSED in 23.7 s (sandbox or CI; exact integer/rational/Q(sqrt5) arithmetic)

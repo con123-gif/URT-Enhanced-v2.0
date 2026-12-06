@@ -53,4 +53,4 @@ Part E - census of the source direction over all 4096 vertex spins s in {+-1}^12
     ratio^2 = 5/3  (= 1.666667):  30 classes
     ratio^2 = (245/87 + 70/87*sqrt5)  (= 4.615227):  60 classes
   minimal static energy on spin sources (Q and P_sigma1): record's T strictly on 1780 classes, tie {T, -T} on 180 (pure 4_3), iT on 25 (inversion-even spins), no source on 63
-PASS: 158 checks in 2.7 s. ||h5||/||h3|| ranges over all of [0, +inf] on Q56's source map (exact); the fixed-mode T question has no source-independent answer under minimal static energy.
+PASS: 158 checks in 2.0 s. ||h5||/||h3|| ranges over all of [0, +inf] on Q56's source map (exact); the fixed-mode T question has no source-independent answer under minimal static energy.

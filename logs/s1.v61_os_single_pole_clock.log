@@ -18,10 +18,10 @@ ok  : point c0 (v61), g0 = -1: p = 0 sector of X(c) is exactly a - alpha T6 - be
 ok  : T6 (zeta^t)_t = zeta (zeta^t)_t modulo zeta^6 + 1 (exact): T6 <-> e^(iw) on the 6 antiperiodic Matsubara momenta w = (2n+1)pi/6
 ok  : g0 = +1: symbol a - alpha e^(iw) - beta e^(-iw) == archived X_s(w) with c_t = kt, r_t = rt, M = rt - a (symbolic)
 ok  : g0 = -1: symbol a - alpha e^(iw) - beta e^(-iw) == archived X_s(w) with c_t = kt, r_t = rt, M = rt - a (symbolic)
-ok  : point A (kt = 0.6667, rt = 1): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 1.2e-14)
-ok  : point B (kt = 0.5, rt = 1.5): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 3.0e-14)
-ok  : point D (kt = 0.75, rt = 1): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 9.9e-14)
-ok  : point c0 (v61) (kt = 1, rt = 1): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 9.8e-15)
+ok  : point A (kt = 0.6667, rt = 1): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 9.8e-15)
+ok  : point B (kt = 0.5, rt = 1.5): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 3.9e-14)
+ok  : point D (kt = 0.75, rt = 1): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 9.2e-14)
+ok  : point c0 (v61) (kt = 1, rt = 1): spectrum of X(c)^dag X(c) (192) == archived Q_p(cos w) with c_t = kt, M = rt - a, over 8 spatial x 6 Matsubara momenta x 4 spins (max diff 1.1e-14)
 == Part B: O (free OS region) cap S (single pole) ==
 ok  : on c_t = r_t the archived height bound r_t - sqrt(r_t^2 - c_t^2) is r_t
 ok  : on c_t = r_t the archived spatial discriminant is R_p = c_t^2 A^2 >= 0 identically (every p)

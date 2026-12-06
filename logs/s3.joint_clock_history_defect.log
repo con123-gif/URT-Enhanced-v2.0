@@ -49,7 +49,7 @@ Part E  the obstruction: no H term with a fixed coefficient, and a free weight
   ok one-step defects alpha S_f(x)I + I(x)B vanishing on every solution y_t = (aT)^t y0 are alpha D (B = -alpha a T)
 Part F  the backward transfer Q2^T/2
   ok T' = Q2^T/2: 120 Tbar' = (120 Tbar)^T and Pbar' = Pbar, so Gbar'(z) = Gbar(z)^T
-ALL 41 CHECKS PASSED in 2.2 s
+ALL 41 CHECKS PASSED in 1.1 s
 PROVED (P3.2c, T = Q2/2 or Q2^T/2, D0, A5-averaged Gram): on the hidden 8 the joint clock-history defect gives
   E5(z) = 1 + 2|z|^2/3 - Re z/3 and E3(z) = (100|z|^4 + 391x^2 + 375y^2 + 400)/(200(|z|^2 + 2)), z = a omega^-m;
   E3 is even in z, E5 is not, so E3 - E5 is mode-dependent for every a != 0: no H term with a fixed coefficient;

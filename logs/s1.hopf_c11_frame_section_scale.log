@@ -60,7 +60,7 @@ F  scales under C11-Q60: site-diagonal invariant metric c.counting on 2I, d = 1 
   ok    F' is the pullback: F'(u v) = F'(u) F'(v) and F'(1) = 1 (a unital algebra map; lambda F' is one iff lambda = 1)
   ok    at the segment endpoint t = 1/phi: w_2 = 2, w_4 = phi, so HS^2(map1) x 4 and HS^2(map2) x phi relative to t = 0
 
-OBSTRUCTION CERTIFIED (50 checks, 27.6 s), exact over Q(zeta_10) on the archived 2I/Q55 data:
+OBSTRUCTION CERTIFIED (50 checks, 37.7 s), exact over Q(zeta_10) on the archived 2I/Q55 data:
 (1) the Q55/Q60 frame identity holds for the pullback lifts: P_h(sum_{+-2,+-4} F'^T P_n F')P_h = 6 P_h;
 (2) among per-sheet lifts its solutions are the segment w = (1 + t phi, 1 - t phi, 1 + t, 1 - t), |t| <= 1/phi;
     charge conjugation picks t = 0;
