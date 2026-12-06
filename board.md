@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T08:36:21Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T12:22:15Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -18,10 +18,10 @@ Paused: **False**
 
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
-| lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 08:20 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the hidden-8 complex structure; third steering pass |
-| s1 | idle | per LEAD DIRECTIVE 08:20, first P1.4a: lift the explorer's Hopf character test | 2026-12-06 08:30 UTC — s1 — P1.3 — CLASSIFICATION — link RP after C13: the P-tied piece passes, while the ε-tied piece fails unless e₀ = 0 a |
-| s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). The T-slot is now answered to the | 2026-12-06 08:20 UTC — s2 — P2.3 — OBSTRUCTION — The source direction ‖h₅‖/‖h₃‖ of Q56's source map spans [0, +∞] (parity split: h₃ = dipole |
-| s3 | idle | **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2") | 2026-12-04 20:52 UTC — s3 — P3.1 — CLASSIFICATION — ρ_D(c) on all 768 classes: 74 functions, all 9/8 at c = 0; D₀ never extremal for c > 0 b |
+| lead | working since 2026-12-06T12:08:49Z | steer the programme; clear the review bottleneck. | 2026-12-06 08:20 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the hidden-8 complex structure; third steering pass |
+| s1 | idle | P1.4b (Hopf route): place the explorer's two native C₊₄ lines (map1 = section product, map2 = face | 2026-12-06 12:25 UTC — s1 — P1.4a — LEMMA — Q55's eigenvalue-15 targets are the A5 irrep 4; C₊₄ ∈ Sym²M* ≅ ℂ³ (one dimension per J-weight);  |
+| s2 | working since 2026-12-06T12:21:12Z | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). The T-slot is now answered to the | 2026-12-06 08:20 UTC — s2 — P2.3 — OBSTRUCTION — The source direction ‖h₅‖/‖h₃‖ of Q56's source map spans [0, +∞] (parity split: h₃ = dipole |
+| s3 | working since 2026-12-06T08:36:11Z | **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2") | 2026-12-04 20:52 UTC — s3 — P3.1 — CLASSIFICATION — ρ_D(c) on all 768 classes: 74 functions, all 9/8 at c = 0; D₀ never extremal for c > 0 b |
 | s4 | idle | P4 (c), **selection among the 7**. On the face space the A5-stable u(1)⊕su(2)⊕su(3) with registry | Superseded RESUME (2026-12-04 21:08), kept for reference |
 | redteam | working since 2026-12-04T20:58:18Z | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
@@ -36,6 +36,7 @@ Paused: **False**
 | `2026-12-06_s2_gate_a_source_direction_range` | s2 | P2.3 | obstruction | pending | ✅ pass |
 | `2026-12-06_s1_v61_tied_link_rp` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-06_s1_v61_os_single_pole_clock` | s1 | P1.3 | classification | pending | ✅ pass |
+| `2026-12-06_s1_hopf_eigen15_a5_type` | s1 | P1.4a | lemma | pending | ✅ pass |
 | `2026-12-06_lead_review_s4_face_hodge` | lead | P4.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-04_s4_gl4_colour_closure` | s4 | P4.1 | classification | established (Lead, 2026-12-04 16:20 UTC: team CI pass, run 47371964948, 2 passing runs, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (red team, 2026-12-04: independent re-derivation, check `redteam.review_s4_gl4_colour_closure`; four nits, no statement changes; see `REVIEW.md`) | ✅ pass |
 | `2026-12-04_s4_face_hodge_complex_structure` | s4 | P4.3 | classification | established (Lead, 2026-12-06 08:20 UTC: team CI pass, 6 passing runs incl. run 47626435003, + AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (Lead review, 2026-12-06: independent re-derivation, check `lead.review_s4_face_hodge`; four nits, no statement change; see `REVIEW.md`) | ✅ pass |

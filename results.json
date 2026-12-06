@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T08:36:21Z",
- "run_id": "47628678808",
- "sha": "d11da2b6048116cfab97f9c455f5e2e88cba420e",
+ "time": "2026-12-06T12:22:15Z",
+ "run_id": "47648804727",
+ "sha": "b452ff5ce083ae1b35fe5cae9e7c2e4ec649629c",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.04,
-   "tail": "team structure: 8 lanes, 30 checks, 1 jobs, 0 violations",
-   "run_id": "47628678808",
+   "tail": "team structure: 8 lanes, 31 checks, 1 jobs, 0 violations",
+   "run_id": "47648804727",
    "carried": false
   },
   {
@@ -87,6 +87,20 @@
    "tail": "              3+3': dim, centre, derived, Killing signature (+,-,0) = (6, 0, 6, (0, 6, 0))\n            1+3+3': dim, centre, derived, Killing signature (+,-,0) = (7, 1, 6, (0, 6, 1))\n          3+3'+4+5: dim, centre, derived, Killing signature (+,-,0) = (15, 0, 15, (9, 6, 0))\n        1+3+3'+4+5: dim, centre, derived, Killing signature (+,-,0) = (16, 1, 15, (9, 6, 1))\nPASS R6.invariants fit the s4 types: R, su(2) x2, R+su(2) x2, so(4) (compact ss, dim 6), R+so(4), sl(4,R) (simple, Killing (9,6)), gl(4,R)\nPASS R6.sl(4,R) = 3+3'+4+5 is exactly the traceless matrices\nPASS R7.Lie closure of 3'+5 has dim 15 and is traceless: = sl(4,R)\nPASS R7.Lie closure of the registry's twelve 1+3+3'+5 is all of gl(4,R) (dim 16)\nPASS R8.tr(XY) negative definite on 3 and 3', positive definite on 1, 4, 5   [{'1': (1, 0, 0), '3': (0, 3, 0), \"3'\": (0, 3, 0), '4': (4, 0, 0), '5': (5, 0, 0)}]\nPASS R8.distinct types are tr-orthogonal\nPASS R8.signature of tr on 3'+5 is (5,3,0)\nPASS R9.every transposition tau (odd) normalises rho(A5); Ad(tau) swaps 3 <-> 3' and fixes 1, 4, 5\nPASS R9.the bracket table is symmetric under 3 <-> 3' (every entry, targets swapped too)\nPASS R10.Weyl: the sl(3,C) irreps of dim <= 4 are exactly V(0,0), V(1,0), V(0,1) (dims 1, 3, 3)\nPASS R12.Lambda^2 V = 5*3 + 5*3' + 4*4 + 4*5 (no 1), so dim Hom_A5(Lambda^2 V, V) = 0+5+5+4 = 14   [[0, 5, 5, 4, 4]]\nPASS R11.archived A5_permutations = the 60 even permutations\nPASS R11.N1: archived A5_V4 = Tm rho Tm^-1 with Tm = Q4^T F (max entry error)   [2.2e-16]\nPASS R11.the archived End(4) projectors are my eigenspaces, label for label (weak = 3, colour 3' = 1-phi)   [1.3e-15]\nPASS R11.N2: 15 of the 28 colour pairs have a nonzero 4_g component; largest norm 0.8807   [15 pairs, max 0.880684]\nPASS R11.each archived colour matrix lies in 3' (3 of them) or in 5 (5 of them); the 15 nonzero pairs are exactly the 3 x 5 mixed pairs\nPASS R11.N3: best real multiple of the archived su(3) structure constants leaves relative residual 0.9974   [lambda = -0.083333, residual = 0.997446]\nPASS R11.weak triplet closes on its own span; Y = I/2 central   [4.9e-16]\n\n37/37 checks passed in 4.4 s\nREVIEW CERTIFICATE PASS: the s4 Theorem A (items 1-6), the Theorem B input and the native N1-N3 numbers were re-derived independently (sympy QQ<sqrt5>, simple-root basis, class-sum eigenspaces, Hodge-star ideals).",
    "run_id": "47624253194",
    "carried": true
+  },
+  {
+   "id": "s1.hopf_eigen15_a5_type",
+   "lane": "s1",
+   "problem": "P1.4a",
+   "claim": "lemma",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s1_hopf_eigen15_a5_type",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 1.53,
+   "tail": "  ok    Hom(Sym2 H8, V^15) = 3\n  ok    Hom(Alt2 H8, V^15) = 1\n  ok    Hom(Sym2 4, 4) = 1\n  ok    Hom(Alt2 4, 4) = 0\n  ok    Hom(Sym2 V2^15, V4^15) = 1\n  ok    End(V4^15) = 1\n  ok    Hom(Sym2 H8, 1) = 3\n  ok    Sym^2(4 (x) M) = Sym^2 4 (x) Sym^2 M + Alt^2 4 (x) Alt^2 M: Hom(Sym^2 H8, 4) = Sym^2 M* (dim 3)\n  ok    J-weight split of Hom(Sym^2 H8, 4) = 3: weight +4: 1, weight 0 (4 (x) 4 -> 4): 1, weight -4: 1\nE' antisymmetric A5-commutant on H8 (J up to scale) from the face orbitals, exact\n  ok    A5 has 8 orbitals on the 20 faces = 1+1+1+2^2+1 (commutant of 1+3+3'+4+4+5)\n  ok    antisymmetric A5-commutant on H8 is 1-dim, spanned by a rational X with X^2 = -(15) P_h: J = +-X/sqrt(15)\n  ok    X maps 4_3 isomorphically onto 4_5 and back (J rotates the multiplicity space M by 90 degrees)\n  ok    n = +2: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear\n  ok    n = -2: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear\n  ok    n = +4: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear\n  ok    n = -4: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear\nF  facts used to pose C_{+4} against C10-C13\n  ok    the squares y (x) y (y in {e_a, e_a + e_b}) span Sym^2 C^8 (rank 36)\n  ok    dim V_4^15 = 4 < 36 = dim Sym^2 C^8, so rank(C^+ C) <= 4 < rank(kappa Id) for kappa != 0\n  ok    L_{+-4} = 15 on V_{+-4}^15: <psi, L psi> = 15 |psi|^2 for every psi in the target\n\nLEMMA CERTIFIED (76 checks, 1.4 s): on the archived 2I/Q55 data, every eigenvalue-15 target V_n^15\n(n = +-2, +-4) is the A5 irrep 4; Hom_A5(Sym^2 H8, V_4^15) = Sym^2 M* is 3-dimensional (one dimension per J-weight\n+4, 0, -4); Q55 Thm 2 holds exactly; J = +-X/sqrt15 on H8 and no T_n is J-linear or J-antilinear.",
+   "run_id": "47648804727",
+   "carried": false
   },
   {
    "id": "s1.map_spec",
@@ -282,7 +296,7 @@
    "wall": 4.21,
    "tail": "    ratio^2 = (3535/1563 + -1540/1563*sqrt5)  (= 0.058513):  60 classes\n    ratio^2 = (55/123 + -20/123*sqrt5)  (= 0.083566):  60 classes\n    ratio^2 = (15 + -20/3*sqrt5)  (= 0.092880):  30 classes\n    ratio^2 = (1025/183 + -150/61*sqrt5)  (= 0.102565):  60 classes\n    ratio^2 = (665/369 + -280/369*sqrt5)  (= 0.105423):  120 classes\n    ratio^2 = (15/61 + -10/183*sqrt5)  (= 0.123712):  60 classes\n    ratio^2 = (5/3 + -2/3*sqrt5)  (= 0.175955):  180 classes\n    ratio^2 = (615/61 + -270/61*sqrt5)  (= 0.184617):  60 classes\n    ratio^2 = (385/369 + -140/369*sqrt5)  (= 0.194988):  120 classes\n    ratio^2 = (475/123 + -200/123*sqrt5)  (= 0.225906):  60 classes\n    ratio^2 = (1015/1563 + -280/1563*sqrt5)  (= 0.248817):  60 classes\n    ratio^2 = (435/121 + -180/121*sqrt5)  (= 0.268659):  30 classes\n    ratio^2 = 1/3  (= 0.333333):  60 classes\n    ratio^2 = (10/3 + -4/3*sqrt5)  (= 0.351909):  60 classes\n    ratio^2 = (315/121 + -120/121*sqrt5)  (= 0.385718):  30 classes\n    ratio^2 = (275/123 + -100/123*sqrt5)  (= 0.417831):  60 classes\n    ratio^2 = 5/9  (= 0.555556):  20 classes\n    ratio^2 = (245/18 + -35/6*sqrt5)  (= 0.567381):  60 classes\n    ratio^2 = (75/61 + -50/183*sqrt5)  (= 0.618561):  60 classes\n    ratio^2 = (135/61 + -30/61*sqrt5)  (= 1.113409):  60 classes\n    ratio^2 = (35/6 + -35/18*sqrt5)  (= 1.485423):  60 classes\n    ratio^2 = 5/3  (= 1.666667):  30 classes\n    ratio^2 = (245/87 + 70/87*sqrt5)  (= 4.615227):  60 classes\n  minimal static energy on spin sources (Q and P_sigma1): record's T strictly on 1780 classes, tie {T, -T} on 180 (pure 4_3), iT on 25 (inversion-even spins), no source on 63\nPASS: 158 checks in 4.1 s. ||h5||/||h3|| ranges over all of [0, +inf] on Q56's source map (exact); the fixed-mode T question has no source-independent answer under minimal static energy.",
    "run_id": "47628678808",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_static_mode_orbits",

@@ -1,0 +1,86 @@
+A  archived original hopf_charged_carrier.py -> exact data
+  ok    the 120 archived icosians are distinct exact unit quaternions in Z[sqrt5]/4
+  ok    the archived multiplication table is the exact quaternion product (all 14400 entries): G = 2I
+  ok    archived zi = <z>, z^k in order, Re z = phi/2, order 10, z^5 = -1
+  ok    A5 classes of 2I by Re q (C5a: rotation angle 2pi/5, C5b: 4pi/5): 2, 30, 40, 24, 24
+  ok    archived w: Re w = 1/2, order 6
+  ok    archived face labels fof = the 20 right cosets q<w>
+  ok    archived adjF is an exact 0/1 symmetric 3-regular graph with 30 edges
+  ok    adjF is invariant under the left 2I action on faces
+  ok    face graph minimal polynomial (x-3)(x^2-5)(x-1)x(x+2) = 0 (dodecahedral)
+  ok    exact P3, P5 (face-Laplacian 3 and 5 eigenprojectors): orthogonal idempotents of rank 4
+  ok    exact P3, P5 equal the archived float P3, P5 (max deviation < 1e-12)
+  ok    archived lift Fm = F'/sqrt6 with F'(q, fof(q)) = 1
+B  Q55 coset frame over Q(zeta_10) (zeta = e^{2 pi i/10}), exact
+  ok    companion matrix of Phi_10: zeta^10 = 1, zeta^5 = -1
+  ok    sqrt5 = 1 + 2 zeta^2 - 2 zeta^3 in Q(zeta_10)
+  ok    12 coset representatives of G/<z>
+  ok    C_phi = the 12 icosians with Re = phi/2 (600-cell neighbours)
+  ok    n = +2: (L-12)(L-15)(L^2-20L+80) = 0 on the 12-dim sheet (10 L scaling)
+  ok    n = +2: E15 = p(L)/15000 is idempotent of Q(zeta)-rank 4
+  ok    n = +2: the L = 12 eigenspace has Q(zeta)-rank 5
+  ok    n = +2: rho_n(g) rho_n(h) = rho_n(gh) for all 14400 pairs (monomial level)
+  ok    n = +2: rho_n(g) L_n = L_n rho_n(g) for all 120 g (L_n is A5-equivariant)
+  ok    n = +2: tr(rho_n(g) E15) = chi_4(g) for all 120 g in 2I:  V_n^15 is the A5 irrep 4
+  ok    n = -2: (L-12)(L-15)(L^2-20L+80) = 0 on the 12-dim sheet (10 L scaling)
+  ok    n = -2: E15 = p(L)/15000 is idempotent of Q(zeta)-rank 4
+  ok    n = -2: the L = 12 eigenspace has Q(zeta)-rank 5
+  ok    n = -2: rho_n(g) rho_n(h) = rho_n(gh) for all 14400 pairs (monomial level)
+  ok    n = -2: rho_n(g) L_n = L_n rho_n(g) for all 120 g (L_n is A5-equivariant)
+  ok    n = -2: tr(rho_n(g) E15) = chi_4(g) for all 120 g in 2I:  V_n^15 is the A5 irrep 4
+  ok    n = +4: (L-12)(L-15)(L^2-20L+80) = 0 on the 12-dim sheet (10 L scaling)
+  ok    n = +4: E15 = p(L)/15000 is idempotent of Q(zeta)-rank 4
+  ok    n = +4: the L = 12 eigenspace has Q(zeta)-rank 5
+  ok    n = +4: rho_n(g) rho_n(h) = rho_n(gh) for all 14400 pairs (monomial level)
+  ok    n = +4: rho_n(g) L_n = L_n rho_n(g) for all 120 g (L_n is A5-equivariant)
+  ok    n = +4: tr(rho_n(g) E15) = chi_4(g) for all 120 g in 2I:  V_n^15 is the A5 irrep 4
+  ok    n = -4: (L-12)(L-15)(L^2-20L+80) = 0 on the 12-dim sheet (10 L scaling)
+  ok    n = -4: E15 = p(L)/15000 is idempotent of Q(zeta)-rank 4
+  ok    n = -4: the L = 12 eigenspace has Q(zeta)-rank 5
+  ok    n = -4: rho_n(g) rho_n(h) = rho_n(gh) for all 14400 pairs (monomial level)
+  ok    n = -4: rho_n(g) L_n = L_n rho_n(g) for all 120 g (L_n is A5-equivariant)
+  ok    n = -4: tr(rho_n(g) E15) = chi_4(g) for all 120 g in 2I:  V_n^15 is the A5 irrep 4
+  ok    n = +2: V_n = 3 + 4 + 5  (3 = rotation rep: chi(2pi/5) = phi)
+  ok    n = -2: V_n = 3 + 4 + 5  (3 = rotation rep: chi(2pi/5) = phi)
+  ok    n = +4: V_n = 3' + 4 + 5  (3 = rotation rep: chi(2pi/5) = phi)
+  ok    n = -4: V_n = 3' + 4 + 5  (3 = rotation rep: chi(2pi/5) = phi)
+D  Q55 hidden images T_n = B_n^+ F P_h, exact
+  ok    n = +2: L_n T_n = 15 T_n exactly (every hidden image lies in V_n^15)
+  ok    n = +2: T_n has rank 4 on 4_3, on 4_5 and on H8 (injective on each quartet, onto V_n^15)
+  ok    n = -2: L_n T_n = 15 T_n exactly (every hidden image lies in V_n^15)
+  ok    n = -2: T_n has rank 4 on 4_3, on 4_5 and on H8 (injective on each quartet, onto V_n^15)
+  ok    n = +4: L_n T_n = 15 T_n exactly (every hidden image lies in V_n^15)
+  ok    n = +4: T_n has rank 4 on 4_3, on 4_5 and on H8 (injective on each quartet, onto V_n^15)
+  ok    n = -4: L_n T_n = 15 T_n exactly (every hidden image lies in V_n^15)
+  ok    n = -4: T_n has rank 4 on 4_3, on 4_5 and on H8 (injective on each quartet, onto V_n^15)
+  ok    G_2 + G_-2 = 2a2 P3 + 2b2 P5, a2 = (5+sqrt5)/20, b2 = (3-sqrt5)/12 (exact)
+  ok    G_4 + G_-4 = 2a4 P3 + 2b4 P5, a4 = (5-sqrt5)/20, b4 = (3+sqrt5)/12 (exact)
+  ok    sum_n G_n = P_h: T = (T_2, T_-2, T_4, T_-4) is an exact isometry on H8
+E  Hom counts from the certified characters (exact)
+  ok    chi(4_3) = chi(4_5) = chi_4 on all 120 g: H8 = 4 (x) M, M = C^2 the multiplicity space
+  ok    Hom(H8, V^15) = 2
+  ok    Hom(Sym2 H8, V^15) = 3
+  ok    Hom(Alt2 H8, V^15) = 1
+  ok    Hom(Sym2 4, 4) = 1
+  ok    Hom(Alt2 4, 4) = 0
+  ok    Hom(Sym2 V2^15, V4^15) = 1
+  ok    End(V4^15) = 1
+  ok    Hom(Sym2 H8, 1) = 3
+  ok    Sym^2(4 (x) M) = Sym^2 4 (x) Sym^2 M + Alt^2 4 (x) Alt^2 M: Hom(Sym^2 H8, 4) = Sym^2 M* (dim 3)
+  ok    J-weight split of Hom(Sym^2 H8, 4) = 3: weight +4: 1, weight 0 (4 (x) 4 -> 4): 1, weight -4: 1
+E' antisymmetric A5-commutant on H8 (J up to scale) from the face orbitals, exact
+  ok    A5 has 8 orbitals on the 20 faces = 1+1+1+2^2+1 (commutant of 1+3+3'+4+4+5)
+  ok    antisymmetric A5-commutant on H8 is 1-dim, spanned by a rational X with X^2 = -(15) P_h: J = +-X/sqrt(15)
+  ok    X maps 4_3 isomorphically onto 4_5 and back (J rotates the multiplicity space M by 90 degrees)
+  ok    n = +2: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear
+  ok    n = -2: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear
+  ok    n = +4: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear
+  ok    n = -4: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear
+F  facts used to pose C_{+4} against C10-C13
+  ok    the squares y (x) y (y in {e_a, e_a + e_b}) span Sym^2 C^8 (rank 36)
+  ok    dim V_4^15 = 4 < 36 = dim Sym^2 C^8, so rank(C^+ C) <= 4 < rank(kappa Id) for kappa != 0
+  ok    L_{+-4} = 15 on V_{+-4}^15: <psi, L psi> = 15 |psi|^2 for every psi in the target
+
+LEMMA CERTIFIED (76 checks, 1.4 s): on the archived 2I/Q55 data, every eigenvalue-15 target V_n^15
+(n = +-2, +-4) is the A5 irrep 4; Hom_A5(Sym^2 H8, V_4^15) = Sym^2 M* is 3-dimensional (one dimension per J-weight
++4, 0, -4); Q55 Thm 2 holds exactly; J = +-X/sqrt15 on H8 and no T_n is J-linear or J-antilinear.
