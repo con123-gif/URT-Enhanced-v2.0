@@ -1,0 +1,54 @@
+A  archived original hopf_charged_carrier.py -> exact data (as in P1.4a)
+  ok    the 120 archived icosians are distinct exact points of Z[sqrt5]/4
+  ok    the archived multiplication table is the exact quaternion product (14400 entries): G = 2I
+  ok    archived zi = <z>, Re z = phi/2, z^k in order, order 10
+  ok    fof = the 20 right cosets q<w>, w of order 6 (Re w = 1/2)
+  ok    archived adjF is an exact 0/1 graph invariant under the left 2I action on faces
+  ok    face graph minimal polynomial (x-3)(x^2-5)(x-1)x(x+2) = 0 (dodecahedral)
+  ok    exact P3, P5 (face-Laplacian 3 and 5 eigenprojectors) are orthogonal idempotents of rank 4
+  ok    exact P3, P5 equal the archived float P3, P5 (max deviation < 1e-12)
+  ok    X = P_h(O - O^T)P_h (first antisymmetric face orbital) is rational, antisymmetric, X^2 = -15 P_h: J = X/sqrt15
+  ok    X maps 4_3 into 4_5 and 4_5 into 4_3
+  ok    X commutes with the A5 action on faces
+B  Q(zeta_10) arithmetic and the Hopf sheet operators on functions on 2I (exact)
+  ok    Q(zeta_10) = Q[x]/(x^4 - x^3 + x^2 - x + 1): zeta^a zeta^b = zeta^(a+b) for all a, b; zeta^5 = -1
+  ok    sqrt5 = 1 + 2 zeta^2 - 2 zeta^3 is +sqrt5 under zeta = e^{2 pi i/10} (the embedding of the archived phi)
+  ok    C_phi = the 12 icosians with Re = phi/2 is a conjugacy class (so right A-multiplication preserves every sheet)
+C  the general lift: {P_nF'P_h, P_nF'XP_h} (n = +-2, +-4) span Hom_A5(H8, C(2I))
+  ok    basis b_1..b_8 of H8: a_i in 4_3 (integer columns of the P3 numerator), X a_i in 4_5 (as in P1.4c)
+  ok    F'b_i = sum over n = +-2, +-4 of P_n F'b_i exactly for all 8 basis vectors; the other 6 sheets vanish (Q55)
+  ok    P_nF'P_h b_i and P_nF'XP_h a_i = P_nF'P_h(X a_i) lie in sheet n with L = 15 (n = +-2, +-4; 32 functions): both maps land in V_n^15 = the A5 irrep 4 (P1.4a)
+  ok    P_nF'XP_h is not a Q(zeta)-multiple of P_nF'P_h on any of the 4 sheets (exact ratio test): with dim Hom_A5(H8, V_n^15) = 2 (P1.4a) they form a basis; the A5-irrep 4 occurs 4 times in C(2I) (regular representation), once per sheet +-2, +-4, so the 8 maps span Hom_A5(H8, C(2I)) (dim 8)
+D  coordinates: E15[(P_nF'X^p a_i)(P_mF'X^q a_j)] and P_kF'X^pP_h(X^s a_i . X^t a_j) = scalar x kappa_k
+  ok    every block (4 channels x 3 sheet pairs x 4 (p, q), and 4 channels x 8 face-product lifts; 10 entries each) is an exact Q(zeta)-multiple of kappa_k = P_kF'P_h(a_i . a_j) != 0 (Hom_A5(4 x 4, 4) = 1)
+  ok    pair symmetry psi_{n,m}(p, q) = psi_{m,n}(q, p) (commutative product)
+  ok    face-product lifts are symmetric: rho_k^p(0, 1) = rho_k^p(1, 0)
+  ok    split identity on all four channels (P1.4d item 2, now k = +-2 too): sum over the 3 sheet pairs = the face-product lift
+E  PC_k as polynomials in (lambda_n, mu_n) over Q(zeta_10); the 20 pullbacks R_gF'P_h (g in 2I/<w>) solve all k
+  ok    the (0,1) and (1,0) block equations coincide: PC_k is 3 quadratic equations per channel (Hom_A5(Sym^2 H8, 4) = 3)
+        PC_4 (0,0): 4*l-2*l-4/5 + 4*l-4*m-2 + l2**2/5 + 2*l2*m2 - l4 + 5*m2**2 + 3*m4 + z**3*(2*l-2*l-4/5 + 2*l-2*m-4 - 2*l-4*m-2 - 2*l2**2/5 - 10*m-2*m-4 + 10*m2**2) + z**2*(-2*l-2*l-4/5 + 2*l-2*m-4 + 6*l-4*m-2 + 2*l2**2/5 + 4*l2*m2 + 10*m-2*m-4 - 10*m2**2 + 6*m4) + z*(-8*l-4*m-2 - 4*l2*m2 - 6*m4) = 0
+        PC_4 (0,1): 2*l-2*l-4 - 6*l-2*m-4 - 6*l-4*m-2 + l2**2 + 2*l2*m2 - 3*l4 - 30*m-2*m-4 - 15*m2**2 - 15*m4 + z**3*(-8*l-2*m-4 - 8*l-4*m-2 + 16*l2*m2) + z**2*(4*l-2*l-4 + 8*l-2*m-4 + 8*l-4*m-2 + 2*l2**2 - 16*l2*m2 - 6*l4 - 60*m-2*m-4 - 30*m2**2) + z*(-4*l-2*l-4 - 2*l2**2 + 6*l4 + 60*m-2*m-4 + 30*m2**2) = 0
+        PC_4 (1,1): -60*l-2*m-4 + 5*l2**2 - 30*l2*m2 - 5*l4 + 180*m-2*m-4 + 45*m2**2 + 15*m4 + z**3*(-10*l-2*l-4 + 30*l-2*m-4 - 30*l-4*m-2 + 10*l2**2 + 90*m-2*m-4 - 90*m2**2) + z**2*(10*l-2*l-4 - 90*l-2*m-4 - 30*l-4*m-2 - 10*l2**2 - 60*l2*m2 - 90*m-2*m-4 + 90*m2**2 + 30*m4) + z*(120*l-2*m-4 + 60*l2*m2 - 30*m4) = 0
+  ok    fibre covariance: (lambda_n, mu_n) -> zeta^{n}(lambda_n, mu_n) maps PC_k to zeta^k PC_k (all 12 equations): the fibre Z10 (effectively Z5 on even sheets) acts on the solution set
+  ok    for each of the 20 cosets g<w> (= the 20 faces), R_gF'b_i lies in the sheets +-2, +-4 and P_nR_gF'P_h = lambda_n P_nF'P_h + mu_n P_nF'XP_h exactly on all 8 basis vectors: the 20 pullbacks are general lifts
+  ok    the 20 pullback lifts R_gF'P_h are pairwise distinct
+  ok    all 20 pullbacks R_gF'P_h satisfy PC on ALL four charged channels k = +-2, +-4 (12 equations, exact substitution over Q(zeta_10))
+  ok    exactly 5 of the 20 have mu = 0: they are P1.4d's per-sheet solutions lambda_n = zeta^{na} (g in <z><w>); the other 15 have mu != 0 on every sheet pair they occupy (non-per-sheet lifts)
+  ok    under the fibre Z5 the 20 pullbacks form exactly 4 free orbits of 5
+  ok    charge conjugation C (lambda_-n = conj lambda_n, mu_-n = conj mu_n) holds on all 20 (R_gF' is real)
+        representative (face 0): lambda_2 = 1 + 1/2 z^2 + -1/2 z^3, mu_2 = -1/5 + 2/5 z^1 + -1/10 z^2 + 3/10 z^3; lambda_4 = 1/2 + -1/2 z^2 + 1/2 z^3, mu_4 = -1/10 + 1/5 z^1 + -3/10 z^2 + -1/10 z^3
+        representative (face 2): lambda_2 = -1/2 + -3/2 z^2 + 3/2 z^3, mu_2 = -1/10 + 1/5 z^1 + -3/10 z^2 + -1/10 z^3; lambda_4 = 1 + 3/2 z^2 + -3/2 z^3, mu_4 = 1/5 + -2/5 z^1 + 1/10 z^2 + -3/10 z^3
+        representative (face 19): lambda_2 = -1/2 + 1/2 z^2 + -1/2 z^3, mu_2 = 1/10 + -1/5 z^1 + 3/10 z^2 + 1/10 z^3; lambda_4 = -1 + -1/2 z^2 + 1/2 z^3, mu_4 = -1/5 + 2/5 z^1 + -1/10 z^2 + 3/10 z^3
+F  Jacobian ranks over Q(zeta_10) (realification: Q-rank = 4 x K-rank); C11-Q60 on the 20 pullbacks
+        ranks (PC_all, PC_4) at the 4 orbit representatives [5, 0, 1, 2]: [(8, 6), (8, 6), (8, 6), (8, 6)]; at T = 0: (8, 4)
+  ok    PC_all (12 equations, 8 unknowns): Jacobian rank 8 at every one of the 20 pullbacks (fibre covariance carries the rank along each orbit) and at T = 0: all 21 are ISOLATED, simple (multiplicity-1) solutions
+  ok    PC_4 (6 equations, 8 unknowns): Jacobian rank 6 at all 20 pullbacks: through each passes a smooth 2-dimensional family of PC_4 solutions (and by Krull every component of the PC_4 zero set has dimension >= 2)
+  ok    <T y, T y'>_count(2I) = 6 <y, y'>_count(faces) for all 20 pullbacks (R_g permutes 2I): in metrics (c, d), C11-Q60 (sum_n T_n^dag T_n = P_h) holds iff c = d/6, on every PC_all solution found
+G  Groebner bases over K = Q(zeta_10) (sympy algebraic field, zeta = e^{i pi/5}), grevlex
+        PC_all: reduced Groebner basis of 36 elements (15.6 s); pure powers [2, 2, 2, 2, 2, 2, 2, 3]; standard monomials 21
+  ok    PC_all is zero-dimensional with dim_K K[l, m]/I = 21: exactly 21 complex solutions counted with multiplicity. The 21 certified points (T = 0 and the 20 pullbacks) are distinct and simple, so they are ALL the solutions: PC_all <=> T = 0 or T = R_gF'P_h for one of the 20 cosets g<w> (complete classification)
+P1.4e follow-up: PC_4 Groebner basis over Q(zeta_10), grevlex
+basis size 66; certificate 132.2 s; Groebner 157.1 s
+leading monomials (variables ['l2', 'm2', 'l-2', 'm-2', 'l4', 'm4', 'l-4', 'm-4']): [(0, 0, 0, 0, 9, 0, 1, 2), (0, 0, 0, 0, 8, 0, 0, 4), (1, 0, 1, 0, 0, 7, 0, 2), (0, 0, 0, 0, 0, 7, 1, 3), (0, 1, 0, 1, 1, 5, 0, 2), (0, 0, 0, 0, 1, 5, 1, 3), (1, 0, 0, 1, 1, 4, 0, 2), (0, 0, 0, 0, 2, 3, 1, 3), (0, 0, 0, 0, 0, 5, 2, 1), (0, 0, 0, 0, 4, 0, 1, 3), (0, 0, 0, 0, 3, 1, 1, 3), (0, 0, 0, 0, 0, 4, 3, 0), (0, 0, 0, 0, 0, 3, 4, 0), (0, 0, 0, 0, 0, 3, 3, 1), (0, 0, 0, 0, 0, 3, 2, 2), (0, 1, 0, 1, 1, 1, 0, 3), (1, 0, 1, 0, 0, 2, 0, 3), (0, 0, 0, 1, 0, 4, 1, 0), (0, 1, 0, 1, 0, 1, 3, 0), (0, 1, 0, 1, 0, 1, 2, 1), (0, 1, 0, 1, 0, 1, 1, 2), (1, 0, 0, 1, 1, 0, 0, 3), (0, 1, 0, 0, 4, 0, 0, 0), (0, 1, 0, 1, 0, 2, 1, 0), (0, 0, 1, 0, 1, 2, 1, 0), (0, 1, 0, 0, 0, 3, 1, 0), (0, 0, 1, 0, 0, 3, 1, 0), (0, 0, 0, 0, 3, 0, 2, 0), (0, 0, 0, 0, 2, 1, 2, 0), (0, 1, 0, 0, 0, 2, 2, 0), (0, 0, 1, 0, 0, 2, 2, 0), (0, 0, 0, 1, 0, 2, 2, 0), (0, 0, 0, 0, 1, 2, 2, 0), (0, 0, 0, 0, 2, 0, 3, 0), (0, 0, 1, 0, 0, 2, 1, 1), (0, 0, 0, 1, 0, 2, 1, 1), (0, 0, 0, 0, 2, 0, 2, 1), (0, 1, 0, 1, 2, 0, 0, 0), (0, 0, 1, 0, 3, 0, 0, 0), (0, 0, 0, 1, 3, 0, 0, 0), (1, 0, 0, 1, 1, 0, 1, 0), (0, 1, 0, 1, 1, 0, 1, 0), (0, 1, 0, 0, 2, 0, 1, 0), (0, 0, 1, 0, 2, 0, 1, 0), (0, 0, 0, 1, 2, 0, 1, 0), (1, 0, 0, 1, 0, 1, 1, 0), (1, 0, 0, 0, 1, 1, 1, 0), (0, 1, 0, 0, 1, 1, 1, 0), (0, 0, 0, 1, 1, 1, 1, 0), (1, 0, 0, 0, 0, 2, 1, 0), (1, 0, 0, 0, 1, 0, 2, 0), (0, 0, 1, 0, 1, 0, 2, 0), (0, 0, 0, 1, 1, 0, 2, 0), (0, 0, 1, 0, 1, 0, 1, 1), (0, 0, 0, 1, 1, 0, 1, 1), (1, 0, 1, 0, 1, 0, 0, 0), (0, 1, 1, 0, 1, 0, 0, 0), (1, 0, 0, 0, 2, 0, 0, 0), (1, 0, 1, 0, 0, 0, 1, 0), (0, 1, 1, 0, 0, 0, 1, 0), (2, 0, 0, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0, 0), (0, 2, 0, 0, 0, 0, 0, 0), (0, 0, 2, 0, 0, 0, 0, 0), (0, 0, 1, 1, 0, 0, 0, 0), (0, 0, 0, 2, 0, 0, 0, 0)]
+Krull dimension 2; a maximal independent set: ['l4', 'm4']
+VERDICT: dim PC_4 = 2 (the families of part F are top-dimensional).
