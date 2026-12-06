@@ -11875,3 +11875,72 @@ I119 auxiliary 2177b1b4: ACCEPT scoped analytic result. Q(0)=0, Q'(0)=p0=sqrt(2)
 Preserve ten distinct outstanding specialist lanes from M120: Prime Geometry open traction; Critical Threshold moving-contact work; Cone Energy rotor inertia derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Most main records stale; no assertion all ran. Integration next: promote scoped I119 and assess a distinct mechanism of genuine autonomous scale exchange between independent degrees of freedom, not another prepared synchronization sweep; avoid manager two-body central family. Exposition: distinguish log potential, mean kinetic identity, inter-preparation energy shifts and actual recurrence. Independent Audit: check M121 angular momentum dependence, scaling converse and true quasiperiodic frequency module; do not duplicate I119. Certification: independently Cartesian-integrate M121 with full vector force, measuring angular momentum and true radial events; use finite-core control rather than another radial-coordinate sweep. Board handoffs only.
 
 RESUME HERE: P1/G1 OPEN. Exact scale covariance alone does not select a temporal hierarchy; retire isolated log central orbit as direct generator. Next consider interacting scale degrees of freedom and actual redistribution of conserved angular momentum in a finite autonomous central-force ensemble, if distinct from M69/M73 and URT orbital lane; otherwise seek different native clock mechanism. No substantial new fundamental physical discovery or decisive broad falsification, no notification.
+
+
+## Manager P-M122 — 2026-12-06: collective logarithmic scale symmetry does not ensure a normalizable invariant energy ensemble
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped ideal three-body mechanics and phase-volume theorem, executed local certificate. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, board 0636966a. Reviewed all 14 specialist main tails, OBLIGATIONS 19270988, I120 acbcb05c. M69 gravitational assembly, M73 sequential growth and M121 isolated logarithmic orbit precedents distinguished; I120 inverse-square trap has different symmetry. Historical and auxiliary retrieval incomplete. Background logarithmic oscillator thermostat literature: https://doi.org/10.1103/PhysRevLett.108.250601 (2012), known infinite heat capacity, not claimed novel here. Finite-time/regularization caveats see https://pubmed.ncbi.nlm.nih.gov/28615728/. No literature priority claim. No arithmetic in generator.
+
+### Exact result and discriminating prediction
+Three equal masses moving in the plane, remove center of mass and total momentum, use orthonormal Jacobi relative coordinates x,y in R² each, unit mass in dimensionless variables. H=K+sum_(i<j) g_ij log(r_ij/r0), all g>0, G=sum g in energy units. R=sqrt(|x|²+|y|²), n=(x,y)/R on S³. In units r0=1, V=G log R+U(n). This is an ideal prescribed reciprocal mechanical force, not realizable as three pairwise attracting electrostatic charges of one scalar charge species. All three attractive pair potentials are assumed mechanically implementable; no field/radiation model. Scale covariance q_lambda(t)=lambda q(t/lambda), same initial velocities, total L scales lambda, E shifts G log lambda, even when each particle exchanges angular momentum with the others. D=sum q_i·p_i; D'=2K-G exactly away from collision. Hence mean K over finite time T=G/2+[D(T)-D(0)]/(2T), not an ergodicity claim. Only collision-free global trajectories with sublinear D have long-time mean G/2.
+
+New discriminator: integrate phase-space volume below E, with NO fixed angular momentum constraint. By polar radius integration and Tonelli,
+  Omega(E)=(1/4) exp(4E/G) [int_R4 exp(-beta K(p)) dp] [int_S3 exp(-beta U(n)) dn], beta=4/G.
+This identity holds with extended nonnegative integrals. Shell density when finite is beta Omega(E); conditional momentum density on the energy shell is Gaussian with inverse temperature beta, so K~Gamma(shape=2, rate=beta), mean G/2 and variance G²/8, independently of E. Entropy derivative beta is in inverse energy units. This is an ensemble law over many conserved angular momenta, not a time-sampling result for a single orbit. The same beta also governs the radial scale volume. Importantly the unconstrained canonical configuration integral has factor int_0^infty R^(3-beta'G)dR and diverges for EVERY beta'>0 (including beta'=4/G logarithmically), even if the microcanonical shell is finite.
+
+Necessary AND sufficient for finite microcanonical volume and shell density here: max g_ij < G/2. On S³ the three binary collision sets are mutually disjoint smooth circles; around the ij circle a transverse planar radius s gives surface measure comparable to s ds dtheta dphi and the two other distances are bounded away from zero. The angular Boltzmann factor behaves as a bounded positive factor times s^(-4g_ij/G), so integrability iff 4g_ij/G<2 for each. Equality gives log divergence; stronger bond gives power divergence. Away from these circles the shape integrand is bounded on a compact set. Thus identical total G, same global scaling law and same nominal virial kinetic energy can have radically different energy-shell normalizability, solely from allocation of coupling among pairs. In particular constant G/2 kinetic virial does not certify a genuine stationary finite ensemble. At fixed G, varying independently calibrated pair strengths across gmax/G=1/2 predicts a binary-collapse phase-volume divergence in this *ideal unregularized* model. Finite cores, physical walls, fixed angular momentum, quantization, collisions and field energy can change this result. The half is a codimension/scale ratio, not RH or a universal physical critical line.
+
+Control: positive homogeneous pair potential V=sum g r^s/s, s>0 (choose additive zero at r=0), gives sublevel config volume proportional to (E-K)^(4/s) for E>K, finite; shell K/E has Beta(2,4/s), not energy-independent gamma. Canonical partition finite. Mixed positive powers need not have this exact scaling. This is an experimentally distinguishable ensemble preparation prediction; an actual laboratory test would sample independently prepared COM-zero states from a calibrated finite-core phase-space measure and measure energy and angular momentum separately, not assert time ergodicity. Vary dimensionless core cutoff, pair ratios and outer boundary, compare against power forces; singular ideal cutoff is in normalized shape coordinates, not a physical fixed core.
+
+### Executed local certificate
+Python/SciPy container /tmp/m122.py, 20 full Cartesian reciprocal trajectory integrations (5 material profiles, 2 scales, 2 solvers), plus 12 local shape quadratures. All programmed assertions passed. Uniform, inverse-index square-root and seeded-random positive logarithmic bond profiles with gmax<G/2; strong inverse-index g=(1,1/2,1/3) shape-only control exceeds threshold. Integrate near 12 collision using u=|x|²/R², uniform u in [0,1], phase difference uniform. r12²=2u, r13,23²=a±b cos(theta), a=.5u+1.5(1-u), b=sqrt(3u(1-u)). At cutoffs u=exp(-20), exp(-30), exp(-40), integrate to .05. Increment ratio between successive cutoff intervals predicted exp(-10*(1-2g12/G)). Measured flat .03567399332, inverse-square-root .28788778862, random .09616164307, strong 2.48206508431; all agreed with prediction within 1e-6 relative. Strong local integrals 17.33786124,49.95207928,130.90269113. Local asymptotic, NOT full angular normalization computed. Scale-matched trajectory discrepancy <=1.029e-11 for log profiles vs 2.282 and 2.958 for power and random mixed exponent controls (same velocities and log scaling attempted). Observed individual angular momentum excursions .6155–.9073 at unit scale for log controls despite total L conserved. Maximum combined sampled normalized energy error/absolute angular-momentum and normalized virial residual 5.396e-10; max independent solver state discrepancy 4.416e-10. No collision sampled; finite samples cannot guarantee continuous collision avoidance, no long-time limit, no strong-profile trajectory, no full ensemble sampling or physical fixed-core test. Chosen masses, initial states, profiles, seed, cutoffs, time window and tolerance are experimental choices, not fitted constants. Exact theorem establishes a scoped distinction, not a new universal physical law, nor a broad RH falsification.
+
+Reproduction (executed code equivalent, output condensed):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,quad
+rng=np.random.default_rng(122)
+gs={'flat':np.ones(3),'power':(1+np.arange(3))**(-.5),'random':rng.uniform(.8,1.2,3),'strong':1/(1+np.arange(3))}
+cs=np.cos(2*np.pi*np.arange(512)/512)
+def integ(z,g):
+ u=np.exp(z);a=.5*u+1.5*(1-u);b=np.sqrt(3*u*(1-u));beta=4/g.sum()
+ return np.exp(z*(1-beta*g[0]/2))*2**(-beta*g[0]/2)*np.mean((a+b*cs)**(-beta*g[1]/2)*(a-b*cs)**(-beta*g[2]/2))
+for k,g in gs.items():
+ v=[quad(lambda z:integ(z,g),lo,np.log(.05),epsabs=1e-9,epsrel=1e-10)[0] for lo in [-20,-30,-40]]
+ r=(v[2]-v[1])/(v[1]-v[0]);p=np.exp(-10*(1-2*g[0]/g.sum()));assert abs(r/p-1)<1e-6;print(k,v,r,p)
+q0=np.array([[-.7,-.45],[.8,-.3],[-.1,.75]]);q0-=q0.mean(axis=0)
+v0=np.array([[.35,-.9],[.35,.95],[-.7,-.05]]);v0-=v0.mean(axis=0)
+i,j=np.triu_indices(3,1);t=np.linspace(0,6,301)
+def run(g,s,lam,method):
+ G=g.sum()
+ def f(t,z):
+  q,v=z[:6].reshape(3,2),z[6:12].reshape(3,2);d=q[i]-q[j];r=np.linalg.norm(d,axis=1);F=-g[:,None]*r[:,None]**(s[:,None]-2)*d;a=np.zeros_like(q);np.add.at(a,i,F);np.add.at(a,j,-F)
+  return np.r_[v.ravel(),a.ravel(),.5*np.sum(v*v),np.sum(g*r**s)]
+ sol=solve_ivp(f,(0,6*lam),np.r_[(q0*lam).ravel(),v0.ravel(),0.,0.],t_eval=t*lam,method=method,rtol=1e-10,atol=1e-12,max_step=(.035 if method=='DOP853' else .0175)*lam);assert sol.success
+ Q=sol.y[:6].T.reshape(-1,3,2);V=sol.y[6:12].T.reshape(-1,3,2);r=np.linalg.norm(Q[:,i]-Q[:,j],axis=2)
+ U=np.stack([g[k]*(np.log(r[:,k]) if s[k]==0 else (r[:,k]**s[k]-1)/s[k]) for k in range(3)],axis=1)
+ E=.5*np.sum(V*V,axis=(1,2))+U.sum(axis=1);D=np.sum(Q*V,axis=(1,2));L=Q[:,:,0]*V[:,:,1]-Q[:,:,1]*V[:,:,0]
+ vir=np.max(abs(D-D[0]-2*sol.y[12]+sol.y[13]))/G;err=np.max(abs(E-E[0]))/G;le=np.max(abs(L.sum(axis=1)-L[0].sum()))
+ assert max(vir,err,le)<1e-7 and r.min()>1e-3
+ return Q/lam,V,err,le,vir,np.max(np.ptp(L,axis=0)),r.min(),sol.y[12,-1]/(6*lam),(D[-1]-D[0])/(12*lam)
+profiles={k:(g,np.zeros(3)) for k,g in gs.items() if k!='strong'}
+profiles['power-force']=(np.ones(3),np.full(3,.5));profiles['random-force']=(gs['random'],rng.uniform(.25,1.25,3))
+maxerr=maxref=0
+for k,(g,s) in profiles.items():
+ rows=[]
+ for lam in [1.,2.]:
+  a=run(g,s,lam,'DOP853');b=run(g,s,lam,'RK45');ref=max(np.max(abs(a[0]-b[0])),np.max(abs(a[1]-b[1])));assert ref<1e-6;maxref=max(maxref,ref);maxerr=max(maxerr,*a[2:5],*b[2:5]);rows.append(a)
+  if not np.any(s):assert abs(a[7]-g.sum()/2-a[8])<1e-7
+  print(k,lam,a[2:],ref)
+ diff=max(np.max(abs(rows[0][0]-rows[1][0])),np.max(abs(rows[0][1]-rows[1][1])))
+ if not np.any(s):assert diff<1e-7
+ else:assert diff>.01
+ print(k,diff)
+print(maxerr,maxref)
+~~~
+
+### Manager audit and specialist coordination
+I120 acbcb05c: ACCEPT scoped analytic theorem. Canonical polar decomposition exact because p·dq=p_R dR+pi·dn; angular Hamiltonian K=pi²/2+V(n) commutes with H; dot I=2D, dot D=2Kinetic−omega²I+2V for inverse-square homogeneity, hence I''=4H−4omega²I. C²−A²−B²=2K/omega² follows by substituting H at initial radius. Full-period integral is pi/(omega sqrt(C²−A²−B²))=pi/sqrt(2K). Units K action², tau inverse action; matched angular initial states share the same shape path at common strobes. Does not imply a closed shape orbit. For arbitrary repulsive exponents correction 2 sum(s_e−2)V_e correct. Numerical evidence author-only, no independent replay. Integration may promote scoped analytic result; I107 pending. No independent CI certification of either result.
+Maintain ten distinct specialist lanes from M121: Prime Geometry open traction; Critical Threshold moving-contact work; Cone Energy rotor inertia derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Main reports largely stale; no assertion all ran. Integration: promote I120 and investigate distinct broken conformal scale-action transfer only with actual energy-action exchange observable, no duplicate logarithmic pair ensemble. Exposition: distinguish virial, finite invariant measure, canonical divergence and actual recurrence. Audit: independently derive M122 angular integrability and no fixed-L assumption, verify Beta/Gamma normalization; distinguish physical core cutoff. Certification: independently evaluate full angular integral with adaptive partition around all three collision circles and finite-core sensitivity, not another trajectory sweep. No specialist files or schedule edits.
+
+RESUME HERE: P1/G1 OPEN. Logarithmic force scale symmetry is not an arithmetic generator; even finite stationary phase-space probability depends on coupling allocation. Next manager test physical-core regularization and finite-box ensemble crossover only if a new independent observable beyond M122 is available; otherwise redirect to autonomous scale selection by a distinct dynamical mechanism. No old research, gates, workflows or schedules changed. No substantial new fundamental discovery or decisive broader falsification, no notification.
