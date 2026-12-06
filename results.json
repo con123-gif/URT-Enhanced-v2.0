@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T07:23:58Z",
- "run_id": "47622581293",
- "sha": "2e045c0c26fd930a76d2f948b0e86e101b9d69c8",
+ "time": "2026-12-06T07:26:02Z",
+ "run_id": "47622747803",
+ "sha": "07d775ed343545d96d40a2be13b448e7472e9675",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.04,
    "tail": "team structure: 8 lanes, 25 checks, 1 jobs, 0 violations",
-   "run_id": "47622581293",
+   "run_id": "47622747803",
    "carried": false
   },
   {
@@ -125,9 +125,9 @@
    "folder": "claude_team/results/2026-12-06_s1_v61_os_single_pole_clock",
    "status": "pass",
    "returncode": 0,
-   "wall": 15.38,
+   "wall": 15.79,
    "tail": "ok  : K-directions d3 = ('0', '7', '0', '0', '0'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('1', '-2', '0', '2', '2'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('3', '0', '1', '1/2', '1/2'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('0', '7', '0', '0', '0'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('1/2', '0', '-1/6', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('1', '-2', '0', '2', '2'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('3', '0', '1', '1/2', '1/2'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('0', '7', '0', '0', '0'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('1/2', '0', '-1/6', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : non-K direction ('0', '0', '0', '1', '0'): the join leaves O cap S at s3 = 1/7\nok  : non-K direction ('-1', '0', '0', '0', '0'): the join leaves O cap S at s3 = 1\nok  : non-K direction ('2', '0', '0', '1', '1'): the join leaves O cap S at s3 = 1\nok  : non-K direction ('0', '0', '-1', '0', '0'): the join leaves O cap S at s3 = 1\nok  : P1.3a's chamber cone = K cap {da + 2drs >= 0, da + 6drs >= 0} (mu_j > 0 is a gap/species condition, not RP): (-3,0,-1,1,1) is in K only\nok  : K is a cone: d in K => lambda d in K for every sampled lambda > 0 (exact)\nok  : s(sqrt(lambda) y) = lambda s(y) for a (1,1)-homogeneous source form (symbolic): lambda d at y is d at sqrt(lambda) y\nok  : c0 is relatively interior in the C13 subspace: margins a0 = 1 - M = 0.209059 > 0 and M = 0.790941 > 0 (exact)\nok  : bounded source domain [0,1]^2: sign-indefinite C13 directions (not in K) are admissible once scaled below the margins (corners suffice: affine in s): a relatively open neighbourhood of 0, no isolated normalisation\n\nP1.3d certificate: 80 checks passed.\nProved: c_t = kt (temporal kinetic) and r_t = temporal Wilson in v61's free OS region; O cap S = {c_t = r_t > 0, 0 < M < r_t};\nat v61's (r_t, M) = (1, M_EXACT) the pair selects c_t = 1 (v61's declared clock) and a = d = 1/2; the admissible R-even couplings\nform the cone K (scale = source scale), so the pair does NOT fix C12.",
-   "run_id": "47622581293",
+   "run_id": "47622747803",
    "carried": false
   },
   {
