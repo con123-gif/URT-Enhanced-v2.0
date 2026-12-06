@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T08:15:01Z",
- "run_id": "47626796398",
- "sha": "b338222ffea6f92507e22bb1796d29ac11468822",
+ "time": "2026-12-06T08:29:26Z",
+ "run_id": "47628061353",
+ "sha": "b827b398c8735e59d49e08ac923f0ecb08733131",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 28 checks, 1 jobs, 0 violations",
-   "run_id": "47626796398",
+   "wall": 0.05,
+   "tail": "team structure: 8 lanes, 29 checks, 1 jobs, 0 violations",
+   "run_id": "47628061353",
    "carried": false
   },
   {
@@ -44,7 +44,7 @@
    "wall": 7.63,
    "tail": "PASS R0: 12 vertices\nPASS R1: each vertex has 5 neighbours at squared distance 4\nPASS R2: 20 triangular faces\nPASS R3: |Aut(icosahedron graph)| = 120\nPASS R4: sampled automorphisms preserve every inner product v_i.v_j (they are isometries)\nPASS R5: 60 proper rotations (A5)\nPASS R6: hidden projector Ph = 1 - C(C^T C)^-1 C^T has rank 8\nPASS R7: character of A5 on the hidden 8 is 2*chi_4 on all 60 rotations (hidden 8 = 4 + 4)\nPASS R8: <chi_h, chi_h> = 4, so dim End_A5(hidden 8) = 4 (real 4 is absolutely irreducible)\nPASS R9: W antisymmetric\nPASS R10: W^2 = -15 Ph\nPASS R11: W = sum of the 12 vertex pentagrams; sum of the pentagons = 0\nPASS R12: Pi_g W Pi_g^T = det(g) W for all 120 g in I_h\nPASS R13: P3, P5 rank-4 projectors, P3+P5 = Ph\nPASS R14: H^2 = Ph, S^2 = 15 Ph, HW = -WH\nPASS R15: Ph, H, S, W linearly independent\nPASS R16: Ph, H, S commute with all 60 rotations, so End_A5(hidden 8) = span{Ph, H, S, W}\nPASS R17: Ph, H, S symmetric; the antisymmetric commutant is the line RW\nPASS R18: P3 and P5 commute with all 120 elements of I_h\nPASS R19: compressed pentagons span 11, pentagrams span 12\nPASS R20: each family generates a 28-dim algebra = so(hidden 8)\nPASS R21: J-linear parts of the pentagons generate a 15-dim algebra (su(4))\nPASS R22: J-linear parts of the pentagrams generate a 16-dim algebra (u(4))\nPASS R23: the J-linear parts commute with W\n24/24 checks passed",
    "run_id": "47626796398",
-   "carried": false
+   "carried": true
   },
   {
    "id": "redteam.omega_m_look_elsewhere",
@@ -171,6 +171,20 @@
    "tail": "ok  : G4 r_t = -k_t branch, eta = etb, sigma = +1: single exponential = True; alpha'_+ beta'_+ = 0\nok  : G4 r_t = -k_t branch, eta = etb, sigma = -1: single exponential = True; alpha'_+ beta'_+ = 0\nok  : G5 archived c0, pure T-tie temporal TA only, sigma = +1: single exponential = False; alpha'_+ beta'_+ = 1/64 - I/8\nok  : G5 archived c0, pure T-tie temporal TA only, sigma = -1: single exponential = False; alpha'_+ beta'_+ = 1/64 - I/8\nok  : alpha'_- beta'_- = conj(alpha'_+ beta'_+): one criterion for both g0 sectors\n== Part D: C13 on an open set of sources (classification of the tied temporal direction) ==\nok  : at y = 0: alpha'_+ = 0 and beta'_+ = 1, so beta'_+ is a non-zero polynomial in the source invariants\nok  : 2 alpha'_+ = sum_alpha s_alpha (drt - dkt)_alpha - i sum_beta t_beta (e3 + e4)_beta: affine, no constant term\nok  : C13 on an open source set  <=>  drt_alpha = dkt_alpha (alpha = 3, 5) and e3_beta = -e4_beta (beta = X, Y)\nok  : conversely, on that subspace alpha'_+ beta'_+ == 0 identically in y (single pole wherever X is invertible and a' beta' != 0)\nok  : archived c0 + s * (R-even, dkt = drt) + t * (T-tie compatible) at 3 sources: single pole = [True, True, True]\nok  : archived c0 + s * (R-even, dkt = drt) + t * (T-tie incompatible (e3 = +e4)) at 3 sources: single pole = [False, False, False]\n== Part E: after C13 the T-tie is an imaginary chemical potential plus a modulus change ==\nok  : G2 archived c0 + C13-compatible T-tie: alpha'_+ = 0 (C13-compatible)\nok  : G2 archived c0 + C13-compatible T-tie: p = 0 spectrum = archived form sqrt(A^2 + B^2 - 2AB cos(p0 + theta)), A = |a'| = 0.541946, B = |beta'| = 1.054093, theta = arg a' - arg beta' = 1.496519: p0 -> p0 + theta\nok  : G2 archived c0 + C13-compatible T-tie: g(t) = a'^(5-t) beta'^t / (a'^6 + beta'^6) exactly; complex ratio beta'/a'\nok  : G3 C13-compatible, kt = rt = 3/2: alpha'_+ = 0 (C13-compatible)\nok  : G3 C13-compatible, kt = rt = 3/2: p = 0 spectrum = archived form sqrt(A^2 + B^2 - 2AB cos(p0 + theta)), A = |a'| = 1.261062, B = |beta'| = 1.552417, theta = arg a' - arg beta' = -0.393154: p0 -> p0 + theta\nok  : G3 C13-compatible, kt = rt = 3/2: g(t) = a'^(5-t) beta'^t / (a'^6 + beta'^6) exactly; complex ratio beta'/a'\nok  : exact U(1) holonomy phi = 0.37 on every temporal link of c0: p0 -> p0 + phi, moduli unchanged\nok  : pole energy E = (1/2) ln((rt^2 + w^2)/(a^2 + e0^2)) is EVEN in the tied source (w, e0 odd): first-order shift = 0\nok  : second order (tied source scaled by lambda, a, rt > 0): E = ln(rt/a) + lambda^2 (w^2/(2 rt^2) - e0^2/(2 a^2)) + O(lambda^4): the linear join is NOT a pure holonomy (it also rescales |a'| and |beta'|)\nok  : beta'_+ = rt - i w = sqrt(rt^2 + w^2) e^{-i arctan(w/rt)}: holonomy arctan(w/rt) composed with rt -> sqrt(rt^2 + w^2)\n\nP1.3b certificate: 109 checks passed.",
    "run_id": "47624253194",
    "carried": true
+  },
+  {
+   "id": "s1.v61_tied_link_rp",
+   "lane": "s1",
+   "problem": "P1.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s1_v61_tied_link_rp",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 3.21,
+   "tail": "   eps-tie, entry (0,1) of Fbar - Fbar^dag: -2*a*e*r/(a**4 - 2*a**2*e**2 - a**2*r**2 + e**4 - 2*e**2*r**2 + r**4)\nok  : eps-tie: entry (0,1) of Fbar - Fbar^dag is a constant times a e0 r_t / polynomial, non-zero wherever a e0 r_t != 0 and X is invertible\n== Part E: exact census (flint, Gaussian rationals) ==\n   P a=522648519732 r_t=1    e0=1/3      w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)\n   P a=522648519732 r_t=1    e0=3        w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)\n   P a=2            r_t=1    e0=-1/7     w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)\n   P a=-1/2         r_t=3/2  e0=1/2      w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)\n   E a=522648519732 r_t=1    e0=1/3      w=0     : Hermitian False/False; PSD,rank (False, None)/(False, None)\n   E a=522648519732 r_t=1    e0=1/100    w=0     : Hermitian False/False; PSD,rank (False, None)/(False, None)\n   E a=2            r_t=1    e0=-1/7     w=0     : Hermitian False/False; PSD,rank (False, None)/(False, None)\n   T a=522648519732 r_t=1    e0=1/3      w=0     : Hermitian False/False; PSD,rank (False, None)/(False, None)\n   T a=522648519732 r_t=1    e0=0        w=1/4   : Hermitian False/False; PSD,rank (False, None)/(False, None)\n   T a=522648519732 r_t=1    e0=1/3      w=1/4   : Hermitian False/False; PSD,rank (False, None)/(False, None)\n   T a=2            r_t=1    e0=0        w=-1/100: Hermitian False/False; PSD,rank (False, None)/(False, None)\n   T a=522648519732 r_t=1    e0=-52264851973219/1000000000000000 w=1/4   : Hermitian False/False; PSD,rank (False, None)/(False, None)\n   U a=522648519732 r_t=3/2  e0=0        w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)\n   U a=-1/2         r_t=1    e0=0        w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)\n   U a=522648519732 r_t=-1   e0=0        w=0     : Hermitian True/True; PSD,rank (False, 2)/(False, 2)\nok  : P-tie: Hermitian PSD of rank 2 at every census point (e0 != 0; a = 1 - M, 2, -1/2; r_t = 1, 3/2)\nok  : eps-tie: both forms non-Hermitian at every census point with e0 != 0\nok  : T-tie: both forms non-Hermitian when e0 != 0 or w != 0, incl. e0 = -a w / r_t (alpha/beta real, beta complex)\nok  : untied: PSD rank 2 for r_t > 0 (a = 1 - M and a = -1/2), not PSD for r_t = -1\n\nALL 20 CHECKS PASSED. P1.3e: after C13, one-particle link RP (gamma0 twist) at p = 0 keeps the P-tied piece for every e0,\nremoves the eps-tied piece unless e0 = 0, and removes the T-tied piece (as built, uniform phase) unless e0 = w = 0.",
+   "run_id": "47628061353",
+   "carried": false
   },
   {
    "id": "s1.v61_wilson_family_pole",
@@ -380,7 +394,7 @@
    "wall": 2.4,
    "tail": "s4.face_hodge_complex_structure: 2158 assertions (67 named checks) passed in 2.3 s\nTHEOREM 1 (exact): W is A5-invariant and Ih-odd, W^2 = -15 Ph, W swaps 4_3 <-> 4_5, W = sum of the 12 vertex pentagrams; the antisymmetric A5-commutant on the hidden 8 is R W, so J = +-W/sqrt15 are the ONLY A5-equivariant orthogonal complex structures there; no Ih-equivariant one exists.\nCLASSIFICATION 2 (exact): u = centraliser of J in so(8) is 16-dim, centre R J, [u,u] 15-dim, compact, typed 1+3+3'+4+5; exactly 10 A5-invariant subalgebras (0,1,3,3',1+3,1+3',3+3',1+3+3',su(4),u); none of dimension 8 or 12; closure(3'+5) = su(4).\nNATIVE GENERATION (exact): compressed pentagons / pentagrams each generate so(8); their J-linear parts generate su(4) and u(4) respectively.\nCOROLLARY 5 (proof from F1-F6, D10, D20): so(hidden 8) = 3'.span{1,H,S'} + ... contains NO A5-stable su(3) (an A5-stable su(3) must be s.3(') + 5; the 4-part of [A s, B] forces s traceless, then [3',3'] s^2 leaves it); hence no A5-stable u(1)+su(2)+su(3) either.",
    "run_id": "47626796398",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.gl4_colour_closure",

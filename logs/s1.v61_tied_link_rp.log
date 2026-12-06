@@ -1,0 +1,44 @@
+== Part A: native anchor (v61 gammas, v61 D_W - M on p = 0) and the sign calibration ==
+ok  : v61 basis: g0 = sigma1 (x) 1_2 and g5 = sigma3 (x) 1_2 exactly, so Alg = <g0, g5> = M2 (x) 1_spin and the 2x2 factor suffices
+ok  : archived lattice: 48 sites, 11 directions, 6 antiperiodic time slices
+ok  : v61 D_W - M at flat links leaves p = 0 invariant and equals a0 - P- T6 - P+ T6^-1 there (a0 = 1 - M, r_t = 1)
+ok  : archived v61 point (a0 = 1 - M, r_t = 1): both one-particle link forms are Hermitian PSD of rank 2 (exact)
+ok  : calibration: with the opposite factor order both forms fail at the archived point, so the sign is forced
+== Part B: theta-parity of the on-site insertions, theta(psibar A psi) = psibar' g0 A^dag g0 psi' ==
+ok  : P-tie: g0 A^dag g0 = A, the on-site e0 g5 g0 is theta-even (identically in a, e0)
+ok  : eps-tie: g0 A^dag g0 = A - 2 e0 g5, the on-site e0 g5 is theta-odd
+ok  : T-tie: g0 A^dag g0 = A - 2 i e0 g0, the on-site i e0 g0 is theta-odd
+== Part C: g0-commuting ties (untied, T): closed Hankel forms per g0 sector ==
+ok  : Fbar on g0 = +1: h_k = beta^(7-k) alpha^(k-2)/(alpha^6+beta^6); on g0 = -1: beta^(k-1) alpha^(6-k)/(alpha^6+beta^6), k = t + s (Hankel in t + s; symbolic, complex alpha, beta)
+ok  : Fpsi carries the same two Hankel types with the sectors swapped (g0 = +1: beta^(k-1) alpha^(6-k)/D; g0 = -1: beta^(7-k) alpha^(k-2)/D), symbolic
+ok  : ratio identity: h_(k+1) / h_k = alpha / beta (g0 = +1) and beta / alpha (g0 = -1)
+ok  : h_2 = 1 / (beta (1 + (alpha/beta)^6)): if alpha/beta is real, h_2 is real iff beta is real
+ok  : untied after C13: each sector's form is (r_t/(a^6 + r_t^6)) v v^T with v real, so both forms are PSD iff r_t >= 0, rank 1 per sector
+== Part D: P and eps (mix the g0 sectors), symbolic in real a, r_t, e0 ==
+ok  : P-tie: both one-particle link forms are Hermitian identically in (a, r_t, e0)
+ok  : eps-tie: anti-Hermitian part of each form = a e0 r_t x (a matrix that is not identically 0)
+   eps-tie, entry (0,1) of Fbar - Fbar^dag: -2*a*e*r/(a**4 - 2*a**2*e**2 - a**2*r**2 + e**4 - 2*e**2*r**2 + r**4)
+ok  : eps-tie: entry (0,1) of Fbar - Fbar^dag is a constant times a e0 r_t / polynomial, non-zero wherever a e0 r_t != 0 and X is invertible
+== Part E: exact census (flint, Gaussian rationals) ==
+   P a=522648519732 r_t=1    e0=1/3      w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)
+   P a=522648519732 r_t=1    e0=3        w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)
+   P a=2            r_t=1    e0=-1/7     w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)
+   P a=-1/2         r_t=3/2  e0=1/2      w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)
+   E a=522648519732 r_t=1    e0=1/3      w=0     : Hermitian False/False; PSD,rank (False, None)/(False, None)
+   E a=522648519732 r_t=1    e0=1/100    w=0     : Hermitian False/False; PSD,rank (False, None)/(False, None)
+   E a=2            r_t=1    e0=-1/7     w=0     : Hermitian False/False; PSD,rank (False, None)/(False, None)
+   T a=522648519732 r_t=1    e0=1/3      w=0     : Hermitian False/False; PSD,rank (False, None)/(False, None)
+   T a=522648519732 r_t=1    e0=0        w=1/4   : Hermitian False/False; PSD,rank (False, None)/(False, None)
+   T a=522648519732 r_t=1    e0=1/3      w=1/4   : Hermitian False/False; PSD,rank (False, None)/(False, None)
+   T a=2            r_t=1    e0=0        w=-1/100: Hermitian False/False; PSD,rank (False, None)/(False, None)
+   T a=522648519732 r_t=1    e0=-52264851973219/1000000000000000 w=1/4   : Hermitian False/False; PSD,rank (False, None)/(False, None)
+   U a=522648519732 r_t=3/2  e0=0        w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)
+   U a=-1/2         r_t=1    e0=0        w=0     : Hermitian True/True; PSD,rank (True, 2)/(True, 2)
+   U a=522648519732 r_t=-1   e0=0        w=0     : Hermitian True/True; PSD,rank (False, 2)/(False, 2)
+ok  : P-tie: Hermitian PSD of rank 2 at every census point (e0 != 0; a = 1 - M, 2, -1/2; r_t = 1, 3/2)
+ok  : eps-tie: both forms non-Hermitian at every census point with e0 != 0
+ok  : T-tie: both forms non-Hermitian when e0 != 0 or w != 0, incl. e0 = -a w / r_t (alpha/beta real, beta complex)
+ok  : untied: PSD rank 2 for r_t > 0 (a = 1 - M and a = -1/2), not PSD for r_t = -1
+
+ALL 20 CHECKS PASSED. P1.3e: after C13, one-particle link RP (gamma0 twist) at p = 0 keeps the P-tied piece for every e0,
+removes the eps-tied piece unless e0 = 0, and removes the T-tied piece (as built, uniform phase) unless e0 = w = 0.
