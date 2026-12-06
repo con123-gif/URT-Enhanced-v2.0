@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T13:12:25Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T13:20:19Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
-| s1 | working since 2026-12-06T13:06:07Z | P1.4b (Hopf route): place the explorer's two native C₊₄ lines (map1 = section product, map2 = face | 2026-12-06 12:25 UTC — s1 — P1.4a — LEMMA — Q55's eigenvalue-15 targets are the A5 irrep 4; C₊₄ ∈ Sym²M* ≅ ℂ³ (one dimension per J-weight);  |
+| s1 | idle | P1.3f (v61 route): C12 through C11 on the surviving post-C13 family, as the 08:30 entry and the LEAD | 2026-12-06 13:20 UTC — s1 — P1.4b — LEMMA — both native C₊₄ lines carry all three J-weights (real coordinates, |c₊| > |c₋| > 0), so the J-re |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 12:33 UTC — s2 — P2.3 — OBSTRUCTION — c enters the observed data only through four lines; on the bridge orbit no extremal, single |
 | s3 | idle | **P3.2b**: is κ = r²/s_H fixed by a primitive datum? κ is the clock stiffness in units of the | 2026-12-06 12:43 UTC — s3 — P3.2 — OBSTRUCTION — no native scale label in the static channel-resolved universe; the clock-dressed running de |
 | s4 | idle | P4 (c), **from (VC) to a derivation**. The I_h test is done: | Superseded RESUME (2026-12-06 08:15), kept for reference |
@@ -40,6 +40,7 @@ Paused: **False**
 | `2026-12-06_s1_v61_tied_link_rp` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-06_s1_v61_os_single_pole_clock` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-06_s1_hopf_eigen15_a5_type` | s1 | P1.4a | lemma | pending | ✅ pass |
+| `2026-12-06_s1_hopf_c4_native_lines_j_weights` | s1 | P1.4b | lemma | pending | ✅ pass |
 | `2026-12-06_redteam_review_s2_gate_a_ledger` | redteam | P2.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-06_lead_review_s4_face_hodge` | lead | P4.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-06_lead_review_s4_a5_brackets` | lead | P4.2 | review | n/a (this is the review); verdict sets `s4.a5_brackets_jacobi` to `partial` | ✅ pass |
@@ -73,4 +74,4 @@ Paused: **False**
 | Job | Lane | State | Wall | Exit | Question |
 |---|---|---|---|---|---|
 | `farm-selftest` | lead | pass | 0.1 s | 0 | Smoke test of the compute farm: does a job run, keep its output file and get recorded on c |
-| `redteam-rerun66-gate-a-ledger` | redteam | running |  |  | Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 unde |
+| `redteam-rerun66-gate-a-ledger` | redteam | pass | 294.3 s | 0 | Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 unde |

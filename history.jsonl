@@ -60,3 +60,4 @@
 {"time": "2026-12-06T13:06:57Z", "run_id": "47652983911", "sha": "258debdd2c6b35ca2ec5a7043a1d29e8a7475209", "verdict": "PASS", "ran": ["infra.team_structure", "s4.ih_selection_face_su2"], "failing": []}
 {"time": "2026-12-06T13:09:48Z", "run_id": "47653279695", "sha": "11c4daf78e4c4a712cc29e3b6c7a4c61e3af59c3", "verdict": "PASS", "ran": ["infra.team_structure", "s4.ih_selection_face_su2"], "failing": []}
 {"time": "2026-12-06T13:12:25Z", "run_id": "47653465299", "sha": "031e57fd7678582bd902a003b418d35c3e45e22b", "verdict": "PASS", "ran": ["infra.team_structure", "redteam.review_s2_gate_a_ledger", "s2.gate_a_ledger"], "failing": []}
+{"time": "2026-12-06T13:20:19Z", "run_id": "47654293682", "sha": "7e359c1cb7caced68c8960a4e46a90750f3768e2", "verdict": "PASS", "ran": ["infra.team_structure", "s1.hopf_c4_native_lines_j_weights"], "failing": []}
