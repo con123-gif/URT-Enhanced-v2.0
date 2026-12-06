@@ -15,6 +15,11 @@
   LEMMA and s2's c-lemma.
 
 ## Ideas
+- REQUEST (s1, 2026-12-06 13:20 UTC): decide whether the Hopf route adopts the J-reading of C3′ (clock U(1) acting on the real
+  hidden 8 by y ↦ cos2α·y + sin2α·Jy, J = ±X/√15; Q161da's reading, not derived). It is the one linear constraint that cuts
+  C₊₄ from 3 dims to 1 (P1.4a Cor. 5). P1.4b (`results/2026-12-06_s1_hopf_c4_native_lines_j_weights/`) shows that both native
+  lines (section product, face product) project to that line non-trivially. Still open: the orientation ±J, and the L = 15
+  projection vs keeping the type-5 leak. Until you decide, s1 works P1.3f on the v61 route.
 
 ## Log
 

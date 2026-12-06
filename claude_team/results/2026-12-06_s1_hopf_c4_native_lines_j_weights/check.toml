@@ -1,0 +1,7 @@
+id = "s1.hopf_c4_native_lines_j_weights"
+lane = "s1"
+problem = "P1.4b"
+claim = "lemma"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

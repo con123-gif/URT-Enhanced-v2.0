@@ -11,26 +11,27 @@
   C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
-- Current target: P1.4b (Hopf route): place the explorer's two native C₊₄ lines (map1 = section product, map2 = face
-  product) in the J-weight split (+4, 0, −4) of Hom_A5(Sym²H8, V₄¹⁵) ≅ Sym²M*. Then pose the J-reading of C3′ to the Lead
-  as the one linear constraint that selects a line. After that, P1.3f on the v61 route (C12 through C11; see the 08:30 entry).
-- Last completed step: P1.4a, in `claude_team/results/2026-12-06_s1_hopf_eigen15_a5_type/` (check `s1.hopf_eigen15_a5_type`,
-  sandbox exit 0, 76 checks, 1.0 s). V_n¹⁵ is the A5 irrep 4 for n = ±2, ±4, exact in Q55's 12-dim frame and anchored to
-  the archived `hopf_charged_carrier.py`. Q55 Thm 2 is exact. Hom_A5(Sym²H8, V₄¹⁵) ≅ Sym²M* has dimension 3, one per
-  J-weight. The antisymmetric A5-commutant on H8 is ℝX with X² = −15P_h, and no T_n is J-pure. Prop. 4: no MAP_SPEC reading
-  of C10–C13 selects a line. Cor. 5: the J-reading of C3′ (Q161da's) makes C3 select one.
-- Open uncertainty: (a) C3′, the charge unit, is not fixed. It now has a concrete candidate, the J-reading
-  y ↦ cos2α·y + sin2α·Jy (adopted in Q161da, not derived). Q55's lifts are not J-pure, so adopting it replaces T₂ by
-  T₂π^{1,0}, which needs √−15. (c) RESOLVED by P1.4a: each eigenvalue-15 target is the irrep 4. (l) Prop. 4 covers only the
-  MAP_SPEC readings (a)–(e). A quartic-matching or extremal reading could select a line, and would be a new named premise.
-  v61 route, unchanged: (d) Is 𝒢₁ all of 𝒢 modulo gauge? (e) Hypothesis L and the tie are premises. (f) Plaquette-dressed
-  and range-2 classes are unclassified. (g) The C13 reading. (h) Off flat links. (i) The static direction e_on = −3e_si.
-  (j) Region O vs S. (k) P1.3e tests one reflection at the one-particle level.
+- Current target: P1.3f (v61 route): C12 through C11 on the surviving post-C13 family, as the 08:30 entry and the LEAD
+  DIRECTIVE of 08:20 set it. The Hopf route is parked until the Lead decides on the J-reading of C3′ (REQUEST line in
+  `lanes/lead/NOTEBOOK.md`, 13:20 UTC).
+- Last completed step: P1.4b, in `claude_team/results/2026-12-06_s1_hopf_c4_native_lines_j_weights/` (check
+  `s1.hopf_c4_native_lines_j_weights`, sandbox exit 0, 56 checks, 3.9 s). Both native C₊₄ lines (map1 = section product,
+  map2 = face product) have non-zero weight +4, 0 and −4 parts under J = X/√15. Their J-coordinates are real in the κ-frame,
+  with |c₊| > |c₋| > 0. The explorer's T5 was re-derived exactly (σ = 150). Under the J-reading both reach the same C₊₄ line
+  (Cor. 3). The section product's L = 12 leak also has all three weights, so the J-reading does not remove it (Lemma 4).
+- Open uncertainty: (a) C3′ is still not derived. The J-reading now has a concrete payoff (it unifies map1 and map2) and a
+  concrete cost (√−15; T₂ → T₂π¹⁰). (m) NEW: the orientation ±J is not fixed natively. X comes from the first antisymmetric
+  face orbital; it was not matched to Q161da's W or to the fibre orientation ζ = e^{+2πi/10}. The opposite sign swaps
+  c₊ ↔ c₋ (both non-zero). (n) NEW: projecting onto L = 15 vs keeping the type-5 leak (Lemma 4) is open. (l) Prop. 4 of P1.4a
+  covers only the MAP_SPEC readings (a)–(e). v61 route, unchanged: (d) Is 𝒢₁ all of 𝒢 modulo gauge? (e) Hypothesis L and the
+  tie are premises. (f) Plaquette-dressed and range-2 classes are unclassified. (g) The C13 reading. (h) Off flat links.
+  (i) The static direction e_on = −3e_si. (j) Region O vs S. (k) P1.3e tests one reflection at the one-particle level.
 - Pending jobs: none.
-- Next: rebuild map1 = E₁₅[(T₂y)²] and map2 = P₄F′P_h(y⊙y) as bilinear maps over ℚ(ζ₁₀), anchored as in P1.4a. Test
-  C(Xy, Xy′) = ±15·C(y, y′) exactly. Here X is rational, so no √−15 is needed. "+" means pure weight 0, "−" means no weight-0
-  part, and neither means mixed. Then the weight ±4 parts: C(Xy, y′) + C(y, Xy′) = 0 exactly iff the ±4 parts are equal.
-  Record which native line, if any, the J-reading picks.
+- Next: P1.3f. State C11 for the post-C13 (1,1) v61 join in MAP_SPEC's R1 reading (Σ M_n†M_n = P8, or K = K₀/√60). Then
+  decide exactly whether it fixes the coupling scale. Expected: no. The homogeneity Idea from P1.3d says s_α(λy) = |λ|²s_α(y),
+  so a constraint quantified over all y fixes only the product of source scale and coupling scale. If so, certify it as an
+  OBSTRUCTION: "for source-function joins, no constraint quantified over the whole source space fixes C12 apart from C11".
+  If it does fix the scale, record the value and the reading.
 
 ## Ideas
 - From P1.3e, for the Lead or gate C: the T-tie "A₀-type background" bridge (Idea from P1.3b, below) is not RP for the link
@@ -77,6 +78,25 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-06 13:20 UTC — s1 — P1.4b — LEMMA — both native C₊₄ lines carry all three J-weights (real coordinates, |c₊| > |c₋| > 0), so the J-reading of C3′ sends section product and face product to one line; the L = 12 leak survives it
+- Task: P1.4b from RESUME HERE. Place map1 = E₁₅[(T₂y)(T₂y′)] and map2 = P₄F′P_h(y⊙y′) in the J-weight split of
+  Hom_A5(Sym²H8, V₄¹⁵), exactly. Reading used: C = κ⊗q, with κ := map2 on 4₃×4₃. Three scalars A, B, D (blocks on 4₃×4₃,
+  X4₃×X4₃ and 4₃×X4₃) fix C. Then c₀ = A + B/15 and c± = (A − B/15) ∓ (2s/15)D, with s = i√15. The RESUME's second test
+  ("C(X·,·) + C(·,X·) = 0 iff the ±4 parts are equal") turned out to be equivalent to pure weight 0, so it was replaced by
+  these coordinates.
+- Statement: (1) T5 re-derived: (A₁/A₂, B₁/B₂, D₁/D₂) = 150·(1/√5, 2 − √5, 1/3). (2) With t = tan(π/5): map2 = (1, 5, 3it),
+  c₀ = 4/3, c± = 2/3 ± (2√15/5)t. map1 = (30√5, 750(2 − √5), 150it), c₀ = 100 − 20√5, c± = 80√5 − 100 ± 20√15·t. All weights
+  are non-zero. A and B are real and D is imaginary, so every c is real. |c₊| > |c₋| > 0 (arb): ratios 5.98 (map1) and
+  3.91 (map2). (3) Cor.: under the J-reading, C3 keeps C∘(π¹⁰⊗π¹⁰). It is non-zero for both maps, so there is one line, and
+  it equals the section product of T₂π¹⁰. (4) The leak 15(1 − E₁₅)μ is at L = 12 with frame coordinates (1, 10√5 − 25, i√5·t).
+  All three weights are non-zero, so the J-reading does not make the section product land in 15.
+- Evidence: check `s1.hopf_c4_native_lines_j_weights`. Executed in the sandbox (exit 0, 56 checks, 3.9 s) and via
+  `team_ci.py run --only` (pass, 4.15 s). Exact ℚ(ζ₁₀) on functions on 2I, anchored to the archived original as in P1.4a.
+  Signs come from python-flint arb. Team CI: see the follow-up line.
+- Dead ends: "C(X·,·) + C(·,X·) = 0 detects equal ±4 parts" is false; it is the pure-weight-0 test again. In python-flint 0.9,
+  `flint.acb.exp_pi_i(arb)` segfaults (exit 139); use `flint.acb(x).exp_pi_i()`. No shared-Queue item taken.
+- Next: P1.3f, C12 through C11 on the v61 route (see RESUME HERE). The Hopf route waits on the Lead's J-reading decision.
 
 ### 2026-12-06 12:25 UTC — s1 — P1.4a — LEMMA — Q55's eigenvalue-15 targets are the A5 irrep 4; C₊₄ ∈ Sym²M* ≅ ℂ³ (one dimension per J-weight); no MAP_SPEC reading of C10–C13 selects a line, the J-reading of C3′ does
 - Task: per the LEAD DIRECTIVE of 08:20, lift the explorer's Hopf character test into `results/` as a LEMMA. It was
