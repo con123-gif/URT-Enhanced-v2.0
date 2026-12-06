@@ -1,0 +1,464 @@
+[
+ {
+  "row": "Q11-Q12",
+  "id": "research.signed_a5_covariance",
+  "exit": 0,
+  "seconds": 5.5,
+  "tail": "1,\n      8,\n      1,\n      10,\n      7,\n      4,\n      9\n    ]\n  },\n  \"physical_ARFs\": \"not derived\",\n  \"result\": \"THEOREM (joint signed A5 covariance); OBSTRUCTION (fixed-Q active A5)\",\n  \"rotations\": 60,\n  \"scope\": \"native icosahedral output of archived five-solid pullback; signed six-axis and A4 vacuum transported together; Q fixed only for the active test\",\n  \"source_face_equalities\": 76800\n}\n"
+ },
+ {
+  "row": "Q11-Q12",
+  "id": "research.signed_dictionary_classes",
+  "exit": 0,
+  "seconds": 8.2,
+  "tail": "parity_collision\": [\n    [\n      0,\n      2,\n      4,\n      6,\n      8,\n      10\n    ],\n    [\n      0,\n      2,\n      5,\n      6,\n      9,\n      11\n    ]\n  ],\n  \"physical_ARFs\": \"not derived\",\n  \"proper_A5_orbits\": 768,\n  \"signed_dictionaries\": 46080,\n  \"source\": \"archived native icosahedral hidden-5 A4 source, original fixed Q\",\n  \"status\": \"OBSTRUCTION / exact native source K2 classification\"\n}\n"
+ },
+ {
+  "row": "Q57",
+  "id": "research.q57_native_clock_geometry",
+  "exit": 0,
+  "seconds": 0.8,
+  "tail": "Q57_PASS Hodge_bridge_nullity 2 lowest_windings 9 10 Emin_R2=1 np.float64(0.0012792031876405494) Jtotal_R2=1 np.float64(0.05844349096035257) beat np.float64(0.06068638394884564) period np.float64(103.53533854440677)\nSTATUS: Q56 strict radial monotonicity implies smooth compact star-shaped action levels; real-time Hamiltonian postulate NOT derived.\n"
+ },
+ {
+  "row": "Q58",
+  "id": "research.q58_native_coupling_curvature",
+  "exit": 0,
+  "seconds": 0.9,
+  "tail": "2293569605815963\nNATIVE_MODE 9 CURVATURE_BASE 0.0016662017246930267 CURVATURE_DOUBLE 0.005678812573926529 NATIVE_ERROR 7.105427357601002e-15\nNATIVE_MODE 12 CURVATURE_BASE 0.000973025157985634 CURVATURE_DOUBLE 0.0032490605152763895 NATIVE_ERROR 7.105427357601002e-15\nURT_AFFINE_SHIFT_KS 0.6931471805599453\nQ58_PASS native action, analytic third derivatives, Hessian curvature and golden-shift entropy\n"
+ },
+ {
+  "row": "Q59",
+  "id": "research.q59_time_generator",
+  "exit": 0,
+  "seconds": 1.0,
+  "tail": "ormally symplectic, generator ambiguous by 2 pi Z, symplectic lift indefinite;\n          history transfer Q: partial isometry of rank 32, no logarithm, 2^32 permutation lifts (U(32) dilations);\n          native clock: holonomy is the only gauge-invariant antisymmetric datum; Euclidean-time and\n          Hamiltonian-postulate readings give inequivalent conservative generators. No time law derived.\n"
+ },
+ {
+  "row": "Q61",
+  "id": "research.q61_inverse_limit_lifts",
+  "exit": 0,
+  "seconds": 15.9,
+  "tail": "-commuting lift (beta): {'0x0': 24, '0xffffffff': 24}\nS2 exceptional Q24 orbits (of 96) and their selected beta: {'0x0': 3, '0xffffffff': 3}\nS2 cycle types of the two C3-selected lifts: {'0x0': (1, 1, 2, 3, 3, 6, 6, 6, 6, 6, 6, 6, 6, 6), '0xffffffff': (4, 12, 12, 12, 12, 12)}\ncross-check: A5 rotations and axis pairs identical to original Q11 module\nQ61 certificate: all assertions passed in 15.6 s\n"
+ },
+ {
+  "row": "Q62",
+  "id": "research.q62_lift_carrier",
+  "exit": 0,
+  "seconds": 64.7,
+  "tail": "xceptional classes: (ties, unique Q3-argmax beta, C3-selected beta) : #: {(0, '0x0', '0x0'): 16, (0, '0xffffffff', '0xffffffff'): 16, (4, None, '0x0'): 8, (0, '0xffee77ff', '0xffffffff'): 4, (0, '0xbbffffdd', '0xffffffff'): 4}\nC6 non-exceptional classes: #tied bits of the Q3 argmax : #classes: {0: 40, 2: 104, 4: 208, 6: 144, 8: 168, 10: 40, 12: 16}\nQ62 certificate: all assertions passed in 64.1 s\n"
+ },
+ {
+  "row": "Q64",
+  "id": "research.q64_conditioned_selection",
+  "exit": 0,
+  "seconds": 18.0,
+  "tail": ", 11), (0, 3, 9, 11, 4, 7), (0, 3, 10, 8, 7, 4)]\ncorroboration: the maximising orbit is the unique exceptional orbit where sigma_1 keeps the im U_h support\nlinear overlap (unconditioned): max 568 on orbit 5, lifts 0xffee77ff / 0xbbffffdd (not C3)\nraw likelihood (unconditioned): tie: orbits 3 and 5, sigma_1 (identical weights on every sigma_1 cycle)\nQ64 certificate: all assertions passed in 17.6 s\n"
+ },
+ {
+  "row": "Q64-A2",
+  "id": "research.q64_a2_native_conditioning",
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": "CERTIFIED: native Q2 has 2^32 bijective successor lifts; each has Q2 probability 2^-64\nCERTIFIED: conditional Q3 likelihood is the unique rowwise KL I-projection onto native Q2 support\nLIMIT: neither the Q3 twirl nor the independent-row sampling/maximum-likelihood principle follows from Q2 alone\n"
+ },
+ {
+  "row": "Q64-A2B",
+  "id": "research.q64_a2b_native_path_likelihood",
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": "PASS native Q2 + sigma1: cycles [4, 12, 12, 12, 12, 12]\nPASS stationary Q2 uniform; 64 independent one-step row choices probability 1/18446744073709551616\nPASS a single sigma1 trajectory cannot traverse all 64 rows; max orbit length 12\nCONCLUSION: A1 full-row product requires a 64-start ensemble or extra path sampling rule; natural extension alone does not derive it\n"
+ },
+ {
+  "row": "Q64-A2C",
+  "id": "research.q64_a2c_native_lift_partition",
+  "exit": 0,
+  "seconds": 0.5,
+  "tail": "CERTIFIED: native Q2 reversible lifts = 2^32; conditional row-sampling permutation probability = product_x [a_x(1-b_x)+(1-a_x)b_x].\nCERTIFIED: conditioned-on-bijection posterior factorises into 32 Bernoulli bits; MAP equals Q64 A1 row-product maximiser for each fixed dictionary.\nLIMIT: independent row sampling and dictionary prior are additional premises; Q2/Q3 alone do not force them.\n"
+ },
+ {
+  "row": "Q64-A2D",
+  "id": "research.q64_a2d_reversible_normalizer",
+  "exit": 0,
+  "seconds": 0.5,
+  "tail": "PASS: Q2 32-pair bijective partition; universal Q3 twirl normalization identity\nP_Q2(bijection)=2^-32; P_Q2(sigma | bijection)=2^-32\nP_D(sigma | bijection)=product(ad or bc)/product(ad+bc)\nQ64 rowwise L_D differs by factor P_D(bijection), potentially dictionary-dependent\n"
+ },
+ {
+  "row": "Q65",
+  "id": "research.q65_horizon_selection",
+  "exit": 0,
+  "seconds": 23.7,
+  "tail": " 9, 11), (0, 3, 7, 5, 10, 8), (0, 3, 9, 10, 7, 4), (0, 3, 10, 9, 4, 7)]\nDoob limit: unique maximiser orbit X, lambda_X ~ 7.527745470; Q64 orbit lambda ~ 8.874625167\none-step Bayes: joint L, marginal Z_D, conditional mode: orbit 1; admissibility as evidence: orbit 5\nuniform-marginal bridge: unique maximiser = Q64 orbit 1 with sigma_1; margin > 3.124\nQ65 certificate: all assertions passed in 23.2 s\n"
+ },
+ {
+  "row": "Q68",
+  "id": "research.q68_native_bridge_polytope",
+  "exit": 0,
+  "seconds": 0.4,
+  "tail": "EXACT: Q2-supported doubly stochastic polytope = [0,1]^32; vertices = 2^32 reversible lifts\nEXACT: Q2/2 and deterministic Q2 lifts preserve uniform 64-history and 24-track marginals\nSCOPE: uniform marginals and passive 24-clock alone do not force a Q3-weighted KL bridge\n"
+ },
+ {
+  "row": "Q69",
+  "id": "research.q69_native_lift_clock_spectrum",
+  "exit": 0,
+  "seconds": 0.0,
+  "tail": "NATIVE_Q2_SIGMA1_CYCLES [4, 12, 12, 12, 12, 12]\n24_CLOCK_MULTIPLICITIES {0: 6, 1: 0, 2: 5, 3: 0, 4: 5, 5: 0, 6: 6, 7: 0, 8: 5, 9: 0, 10: 5, 11: 0, 12: 6, 13: 0, 14: 5, 15: 0, 16: 5, 17: 0, 18: 6, 19: 0, 20: 5, 21: 0, 22: 5, 23: 0}\nCOMMUTANT_DIMENSION_OVER_COMPLEX 344\nQ69_NATIVE_LIFT_CLOCK_SPECTRUM_PASS\n"
+ },
+ {
+  "row": "Q70",
+  "id": "research.q70_native_clock_fixed_space",
+  "exit": 0,
+  "seconds": 0.5,
+  "tail": "native_Q2_Q6_uniform=True\nsigma1_cycles= [4, 12, 12, 12, 12, 12]\n24_clock_fixed_rank=6; Q2_fixed_rank=1\nsquared_Hilbert_Schmidt_distance=5\nQ70_EXACT_NATIVE_CERTIFICATE_PASS\n"
+ },
+ {
+  "row": "Q71-Q74",
+  "id": "research.q71_q2_clock_mixing",
+  "exit": 0,
+  "seconds": 2.1,
+  "tail": "rank(Q^k C-J), k=1..6: [5, 3, 2, 1, 0, 0]\nrank([Q^k,C]), k=1..6: [10, 6, 4, 2, 0, 0]\nQ^5 C=C Q^5=J/64; Q^4 C != J/64\nQ71_Q2_CLOCK_MIXING_CERTIFIED\n"
+ },
+ {
+  "row": "Q71-Q74",
+  "id": "research.q71_native_q3_clock",
+  "exit": 0,
+  "seconds": 1.1,
+  "tail": " 1/3, 2/15, 7/60, 1/20], [13/60, 7/60, 2/15, 1/5, 13/60, 7/60], [19/120, 2/15, 7/60, 13/60, 13/40, 1/20], [3/20, 1/10, 3/20, 7/20, 3/20, 1/10]])\nQ3_CYCLE_COMPRESSED_RANK 6 CENTERED_RANK 5\nQ3_CLOCK_LEAKAGE_RANK 0 Q3_CLOCK_COMMUTATOR_RANK 0\nQ3_COMPRESSED_CHARPOLY (lambda - 1)*(3*lambda - 1)*(6*lambda - 1)*(12*lambda + 1)*(15*lambda - 2)*(15*lambda - 1)/48600\nQ71_NATIVE_Q3_FIXED_SPACE_CERTIFICATE_OK\n"
+ },
+ {
+  "row": "Q72",
+  "id": "research.q72_time_reversal_bridge",
+  "exit": 0,
+  "seconds": 30.0,
+  "tail": "eservation (block cross ratio); R-covariant on all 768 classes\nPart 3b: the n-step admissibility chains (n = 1..30) preserve the uniform measure on no class (exact)\nPart 4: Doob chain: min over classes of max_h |64 pi_h - 1| = 0.7024 (float64; uniform would be 0)\nPart 5: L_row*L_col: unique maximiser = Q64 orbit, lift sigma_1 unique, margin 20.6526\nQ72 certificate: all assertions passed in 29.6 s\n"
+ },
+ {
+  "row": "Q73",
+  "id": "research.q73_joint_clock_bridge",
+  "exit": 0,
+  "seconds": 18.9,
+  "tail": "nt lift differs from the plain bridge lift: 20\nPart 3 orbit 1 vs best other class: x1.5837 (next: orbit 3)\nPart 4 feasible classes (some lift keeps Sigma_D): 48 of 768; free blocks per class [12]; classes with a tied block 8\nPart 4 carrier-pinched bridge: maximiser = Q64 orbit 1 (8 classes), lift sigma_1, margin > 11.0501; feasible orbits [1, None]\nQ73 certificate: all assertions passed in 18.5 s\n"
+ },
+ {
+  "row": "Q75-Q81",
+  "id": "research.q75_native_q3_sigma_commutator",
+  "exit": 0,
+  "seconds": 1.1,
+  "tail": "Q75_NATIVE_Q3_SIGMA_COMMUTATOR_RANK 32\nQ75_NATIVE_Q3_SIGMA_COMMUTATOR_FROBENIUS_SQUARED 7200\nQ75_CLOCK_FIXED_LEFT_RIGHT_ANNIHILATION True\nQ75_NATIVE_Q3_SIGMA_COMMUTATOR_PASS\n"
+ },
+ {
+  "row": "Q75-Q81",
+  "id": "research.q76_native_hidden_commutator_overlap",
+  "exit": 0,
+  "seconds": 1.4,
+  "tail": "Q75_NATIVE_Q3_SIGMA_COMMUTATOR_RANK 32\nQ75_NATIVE_Q3_SIGMA_COMMUTATOR_FROBENIUS_SQUARED 7200\nQ75_CLOCK_FIXED_LEFT_RIGHT_ANNIHILATION True\nQ75_NATIVE_Q3_SIGMA_COMMUTATOR_PASS\nQ76_NATIVE_HIDDEN_OVERLAP_RANK 4\nQ76_NATIVE_HIDDEN_OVERLAP_ENERGY 1296\nQ76_NATIVE_HIDDEN_OVERLAP_PASS\n"
+ },
+ {
+  "row": "Q75-Q81",
+  "id": "research.q78_eight_dictionary_hidden",
+  "exit": 0,
+  "seconds": 3.2,
+  "tail": "96 LEFT_RIGHT_RANKS (4, 4)\nDICT (0, 2, 10, 9, 7, 5) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nDICT (0, 3, 4, 7, 10, 8) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nDICT (0, 3, 7, 4, 9, 11) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nDICT (0, 3, 9, 11, 4, 7) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nDICT (0, 3, 10, 8, 7, 4) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nQ78_EIGHT_DICTIONARY_HIDDEN_PASS\n"
+ },
+ {
+  "row": "Q75-Q81",
+  "id": "research.q79_native_nonlinear_pair_source",
+  "exit": 0,
+  "seconds": 1.2,
+  "tail": "Q79_EXACT_NATIVE_SOURCE_ORBITS {'other': 30, 'edge': 30, 'antipodal': 6}\nQ79_EDGE_HIDDEN_WEIGHTS (8/5, 8/15)\nQ79_NATIVE_NONLINEAR_SOURCE_PASS\n"
+ },
+ {
+  "row": "Q75-Q81",
+  "id": "research.q80_native_hidden_source_selection",
+  "exit": 0,
+  "seconds": 3.7,
+  "tail": "ANKS (4, 4)\nDICT (0, 2, 10, 9, 7, 5) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nDICT (0, 3, 4, 7, 10, 8) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nDICT (0, 3, 7, 4, 9, 11) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nDICT (0, 3, 9, 11, 4, 7) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nDICT (0, 3, 10, 8, 7, 4) HIDDEN_ENERGY 1296 LEFT_RIGHT_RANKS (4, 4)\nQ80_EXACT_P5_SOURCE_ANNIHILATION_ALL_EIGHT_PASS\n"
+ },
+ {
+  "row": "Q75-Q81",
+  "id": "research.q81_native_all_five_source_radical",
+  "exit": 0,
+  "seconds": 12.4,
+  "tail": "Q81_ORIGINAL_ALL_FIVE_SOURCE_NORM3 0.032194544822365221694503455948311627\nQ81_ORIGINAL_ALL_FIVE_SOURCE_NORM5 0.0018261794348137894279051028989514859\nQ81_GRAM_BLOCKS [[0, 7], [1, 6], [2, 5], [3], [4]]\nQ81_SOURCE_RADICAL_FORMULA: x=I H^(-1/2) G^(-1/2) E.T (e0+e3); norm3^2=[(Cx)^2].T P3 [(Cx)^2]\nQ81_NATIVE_SOURCE_PASS_NUMERICAL_RADICAL_EVALUATION\n"
+ },
+ {
+  "row": "Q77",
+  "id": "research.q77_exact_clock_split",
+  "exit": 0,
+  "seconds": 84.2,
+  "tail": " 768 classes, Q62 orbits [(0, 8), (1, 8), (2, 8), (3, 8), (4, 8), (5, 8), (None, 80)]\nE certified L^J(RS D) != L^J(D) on: 640 classes (so no clock symmetry realises RS)\nE certified L^J(R D) != L^J(D) on: 768 of 768 classes\nE blocks where rho differs between D0 and R D0: 16 of 32; their shapes {(2, 3, 6): 8, (4, 2, 6): 2, (2, 2, 4): 2, (4, 3, 8): 4}\nQ77 certificate: all assertions passed in 83.7 s\n"
+ },
+ {
+  "row": "Q82",
+  "id": "research.q82_oriented_source_weights",
+  "exit": 0,
+  "seconds": 30.7,
+  "tail": "1: 52/3, 387/20, 393/20, 35/2\n2c census: (4,2,2,0) exactly on 272/768 classes (34 Q24 orbits, 14 pole sets); archived poles 266/15, 389/20, 391/20 | 521/30 on 32 classes (4 Q24 orbits), not orbit 1\n2d Q -> P_sigma1 (D0): poles 16+3/2c (P5 4), 16+5/2c (dark), 18+2c (P3 4, 8-fold): P3 split undefined, the four-pole structure needs the two-successor Q\nQ82 certificate: all assertions passed in 30.3 s\n"
+ },
+ {
+  "row": "Q83",
+  "id": "research.q83_native_hidden_clock_quotient",
+  "exit": 0,
+  "seconds": 1.2,
+  "tail": "\nDICT (0, 2, 9, 10, 4, 6) NATIVE_P3_Z4_CLOCK_WEIGHTS 0 0 4 0\nDICT (0, 2, 10, 9, 7, 5) NATIVE_P3_Z4_CLOCK_WEIGHTS 0 0 4 0\nDICT (0, 3, 4, 7, 10, 8) NATIVE_P3_Z4_CLOCK_WEIGHTS 0 0 4 0\nDICT (0, 3, 7, 4, 9, 11) NATIVE_P3_Z4_CLOCK_WEIGHTS 0 0 4 0\nDICT (0, 3, 9, 11, 4, 7) NATIVE_P3_Z4_CLOCK_WEIGHTS 0 0 4 0\nDICT (0, 3, 10, 8, 7, 4) NATIVE_P3_Z4_CLOCK_WEIGHTS 0 0 4 0\nQ83_EXACT_NATIVE_CARRIER_Z4_CLOCK_PASS\n"
+ },
+ {
+  "row": "Q85",
+  "id": "research.q85_chronology_coefficient",
+  "exit": 0,
+  "seconds": 31.1,
+  "tail": "/8 <= 64 (float64): min P5 leak 1.50e-03, min |w1-2|+|w2-2| over the two largest P3 branches 0.299, P3 top weight varies over [2.1166, 2.1671]\n4 orbit 1 (exact): Abar > I on Walsh 1,2,3,5; min 2/3 on Walsh 4; parity Abar = 1, H = 0 => gap(K_c) = c for 0 < c <= 48, 16 + 2c/3 beyond; quartet branches cross for c > 0 only at c = 40/3 (dark = lower P3)\nQ85 certificate: all assertions passed in 30.7 s\n"
+ },
+ {
+  "row": "Q86",
+  "id": "research.q86_parity_history_energy",
+  "exit": 0,
+  "seconds": 38.8,
+  "tail": "lit^2 0, in span: True', 6: 'P5 1, dark 1, W3 split^2 0, in span: True'}\nverdict: no listed original operator fixes c: the original action gives w63 energy 0 (tau), every chronology gives it energy 1 in its own unit, the clock inherits the mass; c = relative weight of Reynolds[(I-Q)^T(I-Q)] against Reynolds[Q^T(I-Q^TQ)Q] = H/60, times 60\nQ86_parity_history_energy: all 227 checks passed in 37.89 s\n"
+ },
+ {
+  "row": "Q87",
+  "id": "research.q87_coefficient_elimination",
+  "exit": 0,
+  "seconds": 0.7,
+  "tail": "Q87_COEFFICIENT_ELIMINATION_PASS\nH6 Walsh k=2 eigenvalue 16, multiplicity 15; native G5 is rank 4 therein (Q85 premise)\nFor c>0, ||(I-G5)K_c G5||_F^2 = c^2 ||(I-G5)Abar_BJ G5||_F^2\nA single certified nonzero bridge coupling excludes (4,2,2,0) for ALL positive c\nNative bridge coupling not evaluated in this certificate; Q87 remains open\n"
+ },
+ {
+  "row": "Q87",
+  "id": "research.q87b_native_bridge_parity_rayleigh",
+  "exit": 0,
+  "seconds": 0.8,
+  "tail": "Q87B_NATIVE_PARITY_RAYLEIGH_PASS\nexact Rayleigh = (1/8)*sum_{x=0}^{31}(1-t_x)^2\nQ2 t_x=1/2: Rayleigh=1; Q77 0<t_x<1/2: 1<Rayleigh<4\n"
+ },
+ {
+  "row": "Q87",
+  "id": "research.q87c_native_bridge_singular_spectrum",
+  "exit": 0,
+  "seconds": 1.9,
+  "tail": "Q87C_NATIVE_Q77_SINGULAR_SPECTRUM_PASS blocks=32 rank=64 unit_singular_multiplicity=32\n"
+ },
+ {
+  "row": "Q87",
+  "id": "research.q87d_native_parity_commutator",
+  "exit": 0,
+  "seconds": 0.7,
+  "tail": "Q87D_NATIVE_PARITY_COMMUTATOR_PASS: (u-v)*(3-2u-2v)\n"
+ },
+ {
+  "row": "Q87",
+  "id": "research.q87e_native_parity_energy",
+  "exit": 0,
+  "seconds": 1.8,
+  "tail": "Q87E_EXACT_PARITY_ENERGY_PASS\nnative mirror witnesses: 16\nsingle-pair squared commutator: 4*(u - v)**2*(8*u**2 + 16*u*v - 24*u + 8*v**2 - 24*v + 21)\nsingle-pair lower bound: >=12*(u-v)^2\n"
+ },
+ {
+  "row": "Q87",
+  "id": "research.q87f_native_bridge_trace",
+  "exit": 0,
+  "seconds": 0.7,
+  "tail": "Q87F_EXACT_NATIVE_TRACE_AND_GRAM_PASS\ntrace A = 64 - 2(t0+t31) + 2 sum_x[t_x^2+(1-t_x)^2]\ndet(B^T B) = product_x (2t_x-1)^2\ntrace bounds for 0<t_x<1/2: 94 < tr A < 128\n"
+ },
+ {
+  "row": "Q87",
+  "id": "research.q87g_native_second_moment",
+  "exit": 0,
+  "seconds": 1.2,
+  "tail": "Q87G_EXACT_NATIVE_SECOND_MOMENT_PASS\ntr(A^2) = 384 + 4*t10*t21 + 2*sum_x(8*t_x^4-16*t_x^3+20*t_x^2-12*t_x)\n          -16*(t0^3+t31^3)+26*(t0^2+t31^2)-16*(t0+t31)\n"
+ },
+ {
+  "row": "Q88-Q90",
+  "id": "research.q88_q89_engine_recovery",
+  "exit": 0,
+  "seconds": 3.9,
+  "tail": "680351274\nb (coefficient of raw XY): 0.1057142521601803760506312\nQ89 direct: r_j . f = 0 exactly for the archived source, j = 0,1,2 (radical tower, no SymPy)\ntower: ['sqrt5^2 = 5', 'sqrt2^2 = 2', 'sqrt3^2 = 3', 'rho^2 = 5/2 + (1/2)*sqrt5', 'sqrt193^2 = 193', 'tau^2 = 118/5 + (8/9)*sqrt3*sqrt193', 'sqrt47^2 = 47']\nQ88_Q89_ENGINE_RECOVERY: all 71 checks passed in 3.76 s\nQ88_Q89_ENGINE_RECOVERY_PASS\n"
+ },
+ {
+  "row": "Q88-Q90",
+  "id": "research.q89_exact_source_all_dictionaries",
+  "exit": 0,
+  "seconds": 17.8,
+  "tail": "constraint 0: EXACT ZERO\nconstraint 1: EXACT ZERO\nconstraint 2: EXACT ZERO\nQ89_EXACT_SOURCE_ALL_THREE_PASS\n"
+ },
+ {
+  "row": "Q88-Q90",
+  "id": "research.q90_exact_native_fourier",
+  "exit": 0,
+  "seconds": 28.9,
+  "tail": "constraint 0: EXACT ZERO\nconstraint 1: EXACT ZERO\nconstraint 2: EXACT ZERO\nQ89_EXACT_SOURCE_ALL_THREE_PASS\njoint rank=3; alpha=2; exact E6=E18=1/2*sum_i(P3*f)_i^2\nE6=E18 numerical diagnostic 0.01609727241118261\nQ90_EXACT_NATIVE_FOURIER_PASS\n"
+ },
+ {
+  "row": "Q88-Q90",
+  "id": "research.q90_source_clock_energies",
+  "exit": 0,
+  "seconds": 3.5,
+  "tail": "ts()): [1, 2, 5, 6, 57, 58, 61, 62]\npure orbits by minimal class representative: [(0, 2, 4, 6, 8, 11), (0, 2, 4, 6, 9, 10), (0, 2, 4, 6, 10, 9), (0, 2, 4, 6, 11, 8), (0, 2, 5, 7, 8, 11), (0, 2, 5, 7, 9, 10), (0, 2, 5, 7, 10, 9), (0, 2, 5, 7, 11, 8)]\nselected orbit minimal representative: (0, 2, 4, 6, 10, 9)\nQ90_SOURCE_CLOCK_ENERGIES: all 1000 checks passed in 3.33 s\nQ90_SOURCE_CLOCK_ENERGIES_PASS\n"
+ },
+ {
+  "row": "Q91",
+  "id": "research.q91_bridge_loss_sequence",
+  "exit": 0,
+  "seconds": 38.6,
+  "tail": "n sum lambda_n d_n inside span{P_V, H, Abar_1} on V has Abar-coefficient 0, i.e. c = 0; the c-direction is carried by O = Reynolds[Q + Q^T]\nverdict: no bridge form (d_0..3^B, Abar^B) lies in the K_c family on V (Walsh-2/4 coupling and a pinched Walsh-3 residual, both exactly nonzero); no weighting of Q's variance-loss sequence gives c != 0\nQ91_bridge_loss_sequence: all 710 checks passed in 6.40 s\n"
+ },
+ {
+  "row": "Q92",
+  "id": "research.q92_clock_overlap_reading",
+  "exit": 0,
+  "seconds": 34.2,
+  "tail": ", 19.67286, 20.334257, 17.742343), (23, 5.061726, 18.073783, 19.682394, 20.324723, 17.857137)]\nverdict: under the reading the clock term fixes the overlap weight: K(0) = H + (pi/e)^2 Abar_1, but the native golden holonomy excludes psi = 0; at every native mode the law is the psi-family above with weights (4,2,2,0) and parity mass (pi/e)^2\nQ92_clock_overlap_reading: all 247 checks passed in 1.82 s\n"
+ },
+ {
+  "row": "Q93-Q96",
+  "id": "research.q93_primitive_clock_trace",
+  "exit": 0,
+  "seconds": 0.1,
+  "tail": "3, 31, 15, 7, 3, 1]; total=247\nNative 64-history Frobenius orthogonality: EXACT PASS\nOne-mode trace: 120 + (2 - 2 cos omega)^(-1)\n24-clock trace: 2880 + 144 csc^2(12 theta) before r^(-2)\ngolden phase charge 1: r-scaled trace 2584.978530841250\ngolden phase charge 2: r-scaled trace 2299.371043868031\ngolden phase charge 4: r-scaled trace 2300.999683886431\nQ93 EXACT CORE + NUMERICAL PHASE CHECK: PASS\n"
+ },
+ {
+  "row": "Q93-Q96",
+  "id": "research.q94_native_hidden_clock",
+  "exit": 0,
+  "seconds": 2.9,
+  "tail": "NATIVE P3/P5 PROJECTORS AND EXACT GRAM: PASS\nP3 coefficients: ['34/5', '2/5', '0', '0', '0', '0']\nP5 coefficients: ['28/3', '1/3', '1/15', '0', '-4/15', '0']\nP8 coefficients: ['242/15', '11/15', '1/15', '0', '-4/15', '0']\n24 MODE P3=816/5, P5=224, P8=1936/5: EXACT PASS\nFOUR DIRECT DENSE RESOLVENT TESTS x THREE PROJECTORS: PASS\nWith r=pi/e, 24-mode projected trace: 289.88421473004126\n"
+ },
+ {
+  "row": "Q93-Q96",
+  "id": "research.q95_source_carrier_exact",
+  "exit": 0,
+  "seconds": 10.8,
+  "tail": "Q89 source span: h3=ab P3 fB, h5=b^2 P5 fC; EXACT\nR3 coeff / n3 [3/2, 0, 0, 0, 0, 0]\nR5 coeff / n5 [17/6, 1/2, 17/30, 1/12, -4/15, 0]\nQ95 EXACT SYMBOLIC SOURCE-SHAPE AND ZERO CROSS-RESPONSE: PASS\n"
+ },
+ {
+  "row": "Q93-Q96",
+  "id": "research.q96_original_action_mismatch",
+  "exit": 0,
+  "seconds": 0.1,
+  "tail": "Native Hbits spectrum: {0: 2, 10: 12, 16: 30, 18: 20}\nNative parity minimum/maximum 24-clock energies: 0.01022872513785791 5.332594103081132\nMarkov residual parity energy: exactly 1 for every phase\nUntwisted kernel dimensions: original 2, Markov residual 1\nQ96 ORIGINAL-ACTION INEQUIVALENCE: PASS\n"
+ },
+ {
+  "row": "Q97",
+  "id": "research.q97_face_locality_exact",
+  "exit": 0,
+  "seconds": 1.4,
+  "tail": "Q97 original 20 faces, 30 edges, C3 quadratic invariant dimension 2\nPh C = 0, so only one source map survives: PhF=(b/2)Ph(Cx)^2\nProjector image ranks: hidden 8, quartet3 4, quartet5 4\nQ97 NATIVE FACE-LOCAL QUADRATIC UNIQUENESS: EXACT PASS\n"
+ },
+ {
+  "row": "Q98-Q103",
+  "id": "research.q98_recovered_asymmetry",
+  "exit": 0,
+  "seconds": 10.8,
+  "tail": "RON: 72 frustrated minima; phi-weighted centre: 60 (not unique)\ngolden winding residual: 0.0032521976748037\nconditional orientation-odd expectation: -0.0032521401773899\nexact formula checked to: 4.336808689942018e-19\nWARNING: spectra are identical at +/- eps; no unique branch is selected\nWARNING: physical ARFs and baryogenesis are NOT DERIVED\nRECOVERY / CONDITIONAL NATIVE CHIRAL CERTIFICATE: PASS\n"
+ },
+ {
+  "row": "Q98-Q103",
+  "id": "research.q101_moving_arf",
+  "exit": 0,
+  "seconds": 37.3,
+  "tail": " per-track delta 0.000135508236450153976\nCONDITIONAL 24-step signed current: 0.00325219765489755466\nCONDITIONAL 24-step entropy production: 8.81399137604988185e-07\nExact resolvent of iB: 12/z + 8z/(z\u00b2-5) + 10z/(z\u00b2-8)\nUnitary 24-return trace: 12 + 8cos(\u221a5 \u03b5) + 10cos(2\u221a2 \u03b5)\nPHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification\nMOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS\n"
+ },
+ {
+  "row": "Q98-Q103",
+  "id": "research.q101_magnetic_factor",
+  "exit": 0,
+  "seconds": 38.0,
+  "tail": " exact integer interpolation (matrix annihilator, degree <=16): PASS\nExact H(c,s) characteristic factors at c=-3/5, s=4/5: PASS\nMASTER MAGNETIC ARF: det(zI-H)= (z-4c)(z\u00b2-2cz-4c\u00b2)^3(z\u00b2-5+4c\u00b2)^4\n                    *[z\u00b3+2cz\u00b2+(4c\u00b2-8)z+8c(1-2c\u00b2)]^5\nScope: a derived finite Hermitian Peierls graph under a DECLARED kinetic coupling; NOT physical alpha or mass\nMAGNETIC ARF FACTORIZATION CERTIFICATE: PASS\n"
+ },
+ {
+  "row": "Q98-Q103",
+  "id": "research.q102_born_current",
+  "exit": 0,
+  "seconds": 37.3,
+  "tail": "rent -4.382350942836247e-08 fifth series -4.3823443766129535e-08\nRESULT: J(tau,a)=-4 sin(3a)tau^3+[23 sin(3a)+sin(5a)]tau^5/3+O(tau^7)\n24-clock: 24J=-96 sin(epsilon/8)tau^3\n  +8[23 sin(epsilon/8)+sin(5epsilon/24)]tau^5+O(tau^7)\nGolden exact J third derivative = -24 sin(epsilon/8)\nPeierls/Born are declared physics premises. Physical mass/alpha ARFs OPEN.\nQ102 BORN CHIRAL RESPONSE CERTIFICATE: PASS\n"
+ },
+ {
+  "row": "Q98-Q103",
+  "id": "research.q103_alltime_spectral_counting",
+  "exit": 0,
+  "seconds": 37.4,
+  "tail": "5953720224 C_24 -0.003609100518518737 entropy24 3.2185478062739213e-06\n25 direct vs all-time spectral traces + 75 independent 24-step MGFs: PASS\nAll-time exact: J=Im(Z_tau conjugate(Z_alpha))/(1800 tau)\n24 step exact MGF=[1+p+(e^chi-1)+p-(e^-chi-1)]^24\nkappa1=24(p+-p-), kappa2=24[p++p--(p+-p-)^2]\ncoarse FT: Prob(C24=k)/Prob(C24=-k)=(p+/p-)^k\nQ103 ALLTIME CHIRAL SPECTRAL/COUNTING CERTIFICATE: PASS\n"
+ },
+ {
+  "row": "Q99",
+  "id": "research.q99_native_parity_rigidity",
+  "exit": 0,
+  "seconds": 2.2,
+  "tail": "Q99 PASS: V=0 iff t_0=...=t_31; 99 dense 64x64 regressions\n"
+ },
+ {
+  "row": "Q104",
+  "id": "research.q104_clock_transport",
+  "exit": 0,
+  "seconds": 50.0,
+  "tail": "parity/r^2 at m=0': np.float64(1.204494698)}\nverdict: OBSTRUCTION: gauge covariance (incl. large gauge), the Q56 vacuum and 24-periodicity hold for every linear transport T; T = I (the original action), Q, P_sigma1, B_D0 give four different history laws, and the URT segment (1-l)Q + l P_sigma1 a continuous family. The transport is not forced.\nQ104_clock_transport: all 808 checks passed in 18.48 s\n"
+ },
+ {
+  "row": "Q112-Q118",
+  "id": "research.q112_clock_g5_leak",
+  "exit": 0,
+  "seconds": 90.4,
+  "tail": "ry (0, 2, 4, 6, 10, 9)\nCERTIFIED A5 offblock entry row/col 3 3\nexact rational surrogate witness 2586255896707002055613416792146863/9969209968386869046778552952102584320\ndecimal witness 0.000259424358089379 worst error 7.130194646042506e-16\nrigorous |offblock| lower bound 0.000259424358088666\nHence (I-G5)(H_bits+c*Abar)G5 nonzero for EVERY c>0\nQ112 ORIGINAL 24-CLOCK A5 QUARTET SOURCE LEAKAGE: PASS\n"
+ },
+ {
+  "row": "Q112-Q118",
+  "id": "research.q113_native_mixed_spectral_variance",
+  "exit": 0,
+  "seconds": 90.8,
+  "tail": "np.float64(0.24998334352442358), np.float64(0.24998334352442333)]\nexact offblock rational witness lower 0.000259424358088666\nA5 source trace mean 1.323012826497321 within 6.661338147750939e-16 mix 3.7885101077616946e-05\nTHEOREM: Var(nu_c)=c^2[Var_4(PAP)+||N A P||_F^2/4] > 0 for every c>0\nQ113 NATIVE MIXED SOURCE SPECTRAL VARIANCE: PASS\nc is not selected, source-to-physical observable not derived.\n"
+ },
+ {
+  "row": "Q112-Q118",
+  "id": "research.q114_hidden_distance",
+  "exit": 0,
+  "seconds": 0.8,
+  "tail": "rank 4 classes {'0': ['1/5'], '1': ['-2/15'], '2': ['1/30'], '3': ['1/30'], '4': ['-2/15'], '5': ['1/5']}\n"
+ },
+ {
+  "row": "Q112-Q118",
+  "id": "research.q115_native_a5_four_pole_source",
+  "exit": 0,
+  "seconds": 82.8,
+  "tail": "135252e-07\n 2.420847987211e-07] variance 9.471275269407327e-06\nc= 2.0 FOUR native poles: [18.645979195667 19.29602129328  20.861988573484 21.344227058922] nonfitted weights: [9.999333740977e-01 6.483805810642e-05 1.066248525440e-06\n 7.215956742476e-07] variance 3.788510107762441e-05\nQ115 ORIGINAL A5 FOUR-POLE SOURCE RESOLVENT: PASS\nPhysical action c and gauge/mass observable selection still OPEN.\n"
+ },
+ {
+  "row": "Q112-Q118",
+  "id": "research.q118_native_complement_spectrum",
+  "exit": 0,
+  "seconds": 1.1,
+  "tail": "EXACT: complement +: 0(2),16(30); complement -: 10(12),18(20).\nQ118 original Hbits complement grading: PASS\n"
+ },
+ {
+  "row": "Q118b",
+  "id": "research.q118b_quartet_multiplicity",
+  "exit": 0,
+  "seconds": 69.2,
+  "tail": "1-w1 = 8.7962e-05  (bound 1.186e-03)\nc=13.3333  lowest pole 33.639774  1-w1 = 9.6521e-05  (bound 1.186e-03)\nc=48       lowest pole 79.502933  1-w1 = 1.4894e-04  (bound 1.186e-03)\nc=100      lowest pole 148.297577  1-w1 = 1.7676e-04  (bound 1.186e-03)\nc=10000    lowest pole 13245.732884  1-w1 = 2.1752e-04  (bound 1.186e-03)\nQ118b QUARTET MULTIPLICITY / COMPLEMENT / CONCENTRATION: PASS (106 checks)\n"
+ },
+ {
+  "row": "Q119",
+  "id": "research.q119_native_contact_scale",
+  "exit": 0,
+  "seconds": 1.1,
+  "tail": "PASS: original 30-edge icosahedron, 4096 spins, 60 golden-contact minima\nfirst gap = -1 + sqrt(5) ; positive scales 1 and 2 yield distinct gaps\n"
+ },
+ {
+  "row": "Q126",
+  "id": "research.q126_kinetic_clock_no_go",
+  "exit": 0,
+  "seconds": 0.6,
+  "tail": "Q126: original 444 states, 1032 native edges, two distinct valid dt: PASS\nSame Gibbs, inversion, positive charge-preserving Ward maps; jump rates x2\nNo unique kinetic clock or equilibrium orientation from these axioms\n"
+ },
+ {
+  "row": "Q127",
+  "id": "research.q127_unitary_connection",
+  "exit": 0,
+  "seconds": 2.9,
+  "tail": "+2cos psi) | T_H: 2 + sqrt2 cos psi\nverdict: OBSTRUCTION: unitary URT transports are U(2)^32; trivial 24-holonomy keeps sigma_0, sigma_1, T_H and many more lifts; A5 compatibility gives sigma_0 on 3 and sigma_1 on 3 Q24 orbits. sigma_1 is singled out only after the dictionary orbit is selected (Q64/Q72). The Q104 P_sigma1 law is not forced.\nQ127_unitary_connection: all 185 checks passed in 2.44 s\n"
+ },
+ {
+  "row": "GC-1124",
+  "id": "research.native_h64_clock_markov_obstruction",
+  "exit": 0,
+  "seconds": 0.7,
+  "tail": ": 0.1453588213772218,\n    \"delta_column_minimum_real_part\": -0.006764946647180483,\n    \"delta_column_sum\": [\n      0.7836552139234408,\n      0.0\n    ],\n    \"delta_evolution_time\": 0.1,\n    \"full_H64_clock_column_sum\": [\n      0.7836552139234413,\n      0.0\n    ],\n    \"link_phase\": [\n      0.08742572471695988,\n      -0.9961710408648278\n    ],\n    \"theta\": 2.399963229728653\n  },\n  \"status\": \"PASS\"\n}\n"
+ }
+]
