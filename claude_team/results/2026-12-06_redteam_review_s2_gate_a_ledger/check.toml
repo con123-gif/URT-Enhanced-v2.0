@@ -1,0 +1,7 @@
+id = "redteam.review_s2_gate_a_ledger"
+lane = "redteam"
+problem = "P2.1"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

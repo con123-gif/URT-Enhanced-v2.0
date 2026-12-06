@@ -1,0 +1,8 @@
+id = "redteam-rerun66-gate-a-ledger"
+lane = "redteam"
+question = "Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 under their registry commands and timeouts? 66/66: part iii confirmed by the red team on the farm. Any failure or timeout: part iii is disputed at that check, and the ledger row citing it is re-read."
+command = "python claude_team/results/2026-12-06_redteam_review_s2_gate_a_ledger/rerun66.py --jobs 4"
+timeout_minutes = 90
+outputs = ["claude_team/results/2026-12-06_redteam_review_s2_gate_a_ledger/out/*"]
+priority = 1
+created = "2026-12-06T13:08:33Z"
