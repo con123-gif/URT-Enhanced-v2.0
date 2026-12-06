@@ -120,7 +120,8 @@
   holds only at s = 1. Q55/Q60's own point (c = d, λ = 1/√6) is not PC.
 - Evidence: check `s1.hopf_c_product_compatibility`. Executed in the sandbox (exit 0, 38 checks, 11.3 s) and via
   `team_ci.py run --only` (pass, 11.49 s). Exact ℚ(ζ₁₀) on functions on 2I. The anchor (archived `hopf_charged_carrier.py`) was
-  re-executed as in P1.4c, and P1.4b's (A, B, D) were reproduced by a different extraction. Team CI: see the follow-up line.
+  re-executed as in P1.4c, and P1.4b's (A, B, D) were reproduced by a different extraction. Team CI run 47709290507 on
+  a97772b: ✅ PASS (this check 19.08 s; all s1 checks pass).
 - Dead ends: "C3, C4 or C forces the multiplicative lift" is false (homogeneity: the family above). "The charge-2 section
   product alone can be product-compatible" is false (map1_raw and map2_raw are independent; the umklapp channel is needed).
   No shared-Queue item taken.

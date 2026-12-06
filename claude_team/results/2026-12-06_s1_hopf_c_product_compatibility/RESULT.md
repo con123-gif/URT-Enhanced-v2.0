@@ -6,7 +6,8 @@
   and a LEMMA (the split identity with its umklapp term)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-06 (exit 0, 38 checks, 11.3 s); `team_ci.py run --only` and team CI: see the notebook entry
+- Executed: sandbox 2026-12-06 (exit 0, 38 checks, 11.3 s); `team_ci.py run --only` pass (11.49 s); team CI run
+  47709290507 on a97772b: ✅ PASS (19.08 s)
 - Check: `s1.hopf_c_product_compatibility`
 
 ## Setting and the readings used
@@ -84,7 +85,9 @@ P1.4c needed C for. With d = 1 (Q60's U_h, cited), c = 1/6, and P1.4c's formulas
 (c, λ_n) = (d/(6s²), s), s > 0, of per-sheet lifts. Every member satisfies C11-Q60 (w_n = 1), C, and every MAP_SPEC
 constraint C1–C10, C14 and C18 that applies on the Hopf route. Proof: those constraints are (i) gradings or equivariance
 conditions (C1, C2, C3/C9 under any reading, C14, C18), (ii) linear and homogeneous in the join (C4, hence C7, C8 by MAP_SPEC
-§4.1; C5, C6, C10 for source-function joins), or (iii) C. A uniform scalar metric c on 2I changes no adjoint of an operator
+§4.1; C5, C6), or covariance conditions on an operator that scales by a positive factor (C10: it equals C4 for
+source-function joins, and for off-diagonal joins it is a covariance condition on BG_sB†, which along the family is only multiplied
+by a positive scalar), or (iii) C. A uniform scalar metric c on 2I changes no adjoint of an operator
 on C(2I) and no unitarity of a diagonal gauge transformation, so none of them involves c. None involves the absolute scale of
 λ either. C12 is the open normalisation datum itself. C13 sees the joined operator only through g·λ², with the coupling g
 free (P1.3f; P1.4c Corollary 6). Along the family, HS²(map1) = s²·HS²(map1_raw)/(6d) moves with s, while HS²(map2) does
