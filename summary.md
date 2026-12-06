@@ -1,18 +1,19 @@
 # Claude team CI — ✅ PASS
 
-2026-12-06T12:22:15Z · [run 47648804727](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47648804727) · `b452ff5` · push · checkpoint #56
+2026-12-06T12:25:06Z · [run 47649023004](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47649023004) · `f0692b7` · push · checkpoint #57
 
-31 checks · 2 run now · 31 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+32 checks · 3 run now · 32 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 53 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 54 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 6 | 0.73s |
+| lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass | 1 | 2.76s |
 | lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 1 | 7.63s |
 | redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 9 | 0.12s |
 | redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass ↻ | 6 | 0.65s |
 | redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 8 | 4.8s |
-| s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass | 1 | 1.53s |
+| s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass ↻ | 1 | 1.53s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 9 | 28.39s |
 | s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 7 | 1.59s |
 | s1 | `s1.v61_link_dressed_deformations` | P1.2b | classification | yes | ✅ pass ↻ | 8 | 34.37s |
@@ -32,7 +33,7 @@
 | s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass ↻ | 7 | 1.79s |
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 8 | 4.95s |
 | s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 6 | 17.2s |
-| s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass ↻ | 9 | 18.76s |
+| s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass | 10 | 30.72s |
 | s4 | `s4.a5_stable_su3_census` | P4.3 | classification | yes | ✅ pass ↻ | 1 | 9.65s |
 | s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 9 | 0.71s |
 | s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass ↻ | 7 | 2.4s |

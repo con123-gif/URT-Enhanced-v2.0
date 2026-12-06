@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T12:22:15Z",
- "run_id": "47648804727",
- "sha": "b452ff5ce083ae1b35fe5cae9e7c2e4ec649629c",
+ "time": "2026-12-06T12:25:06Z",
+ "run_id": "47649023004",
+ "sha": "f0692b784bb2093d2514a6360750db46c871db42",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 31 checks, 1 jobs, 0 violations",
-   "run_id": "47648804727",
+   "wall": 0.05,
+   "tail": "team structure: 8 lanes, 32 checks, 1 jobs, 0 violations",
+   "run_id": "47649023004",
    "carried": false
   },
   {
@@ -31,6 +31,20 @@
    "tail": "ok   C S7/F1: covering radius 1/48 (claimed 1/48)\nok   C S7/F1: radius sharp\nok   C S7/F1: P_hit = [0.7977, 0.5477, 0.24, 0.12] (claimed [0.798, 0.548, 0.24, 0.12])\nok   C S7/F2: 245 values in (0,1), 60 in W (claimed 245, 60)\nok   C S7/F2: covering radius 47/3888 (claimed 47/3888)\nok   C S7/F2: radius sharp\nok   C S7/F2: P_hit = [0.9791, 0.8788, 0.7449, 0.4767] (claimed [0.979, 0.879, 0.745, 0.477])\nok   C the rules reproduce 4/13, 6/19 and 332/1053\nok   B exact differences 8/1053 and 10/20007\nok   C ladder (4/13)(1+k/81) has step 4/1053\nok   D z = (value - mu)/sigma for Planck: [-1.044, 0.041, 0.113]\nok   D P_hit(sigma_Planck) F1/F2 = [0.8277, 0.9963] (claimed [0.828, 0.996])\nok   D members within 1 sigma of Planck: F1 2, F2 9 (claimed (2, 9))\nok   D z = (value - mu)/sigma for DESI_BAO: [1.185, 2.069, 2.127]\nok   D P_hit(sigma_DESI_BAO) F1/F2 = [0.9091, 1.0] (claimed [0.909, 1.0])\nok   D members within 1 sigma of DESI_BAO: F1 3, F2 17 (claimed (3, 17))\nok   D z = (value - mu)/sigma for DESI_CMB: [1.387, 3.497, 3.636]\nok   D P_hit(sigma_DESI_CMB) F1/F2 = [0.5573, 0.9623] (claimed [0.557, 0.962])\nok   D members within 1 sigma of DESI_CMB: F1 2, F2 8 (claimed (2, 8))\n\nwhere: sandbox; checks failed: 0\n\n[stderr]\n/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/claude_team/results/2026-12-04_lead_review_redteam_omega_m/../../../newtons_cathedral/geometry.py:19: SyntaxWarning: invalid escape sequence '\\S'\n  where  |\u2202S|  is the number of edges crossing the cut  (S, V\\S).",
    "run_id": "47624253194",
    "carried": true
+  },
+  {
+   "id": "lead.review_s4_a5_brackets",
+   "lane": "lead",
+   "problem": "P4.2",
+   "claim": "review",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_lead_review_s4_a5_brackets",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 2.76,
+   "tail": "ok   R1 12 distinct vertices\nok   R1 every element permutes the 12 vertices exactly\nok   R1 <chi_1, chi_1> = 1 (absolutely irreducible)\nok   R1 <chi_3, chi_3> = 1 (absolutely irreducible)\nok   R1 <chi_3', chi_3'> = 1 (absolutely irreducible)\nok   R1 <chi_5, chi_5> = 1 (absolutely irreducible)\nok   R1 <chi3, chi3'> = 0 (3 and 3' inequivalent)\nok   R1 permutation module Q^12 = 1+3+3'+5\nok   R2 character formula: dim Hom_A5(L^2 V, V) = 14\nok   R2 orbit count: 14 antisymmetric invariant tensors\nok   R2 basis tensors antisymmetric and invariant (all 60 elements)\nok   R3 Hom_A5(L^2 V, 1) = 0\nok   R3 Hom_A5(L^2 W, 1) = 0 too (W = V - 1)\n     Jacobi rows 2640, quadratic monomials 105, rank 38 (python-flint fmpq_mat)\nok   R4 Jacobi quadrics span dimension 38\nok   R5 Lambda^2 3 = 3\nok   R5 Sym^2 3 = 1 + 5\nok   R5 3 (x) 3 - 1 = 3 + 5, trivial multiplicity 0\nok   R5 Lambda^2 3' = 3'\nok   R5 Sym^2 3' = 1 + 5\nok   R5 3' (x) 3' - 1 = 3' + 5, trivial multiplicity 0\nok   R5 W^A5 = 0\nok   R5 3 (x) 3' contains no 3 (= 4 + 5)\n25/25 checks passed\nLEAD REVIEW (partial scope): items 1, 2 (span 38), R3 and the Corollary's inputs re-derive; see RESULT.md",
+   "run_id": "47649023004",
+   "carried": false
   },
   {
    "id": "lead.review_s4_face_hodge",
@@ -100,7 +114,7 @@
    "wall": 1.53,
    "tail": "  ok    Hom(Sym2 H8, V^15) = 3\n  ok    Hom(Alt2 H8, V^15) = 1\n  ok    Hom(Sym2 4, 4) = 1\n  ok    Hom(Alt2 4, 4) = 0\n  ok    Hom(Sym2 V2^15, V4^15) = 1\n  ok    End(V4^15) = 1\n  ok    Hom(Sym2 H8, 1) = 3\n  ok    Sym^2(4 (x) M) = Sym^2 4 (x) Sym^2 M + Alt^2 4 (x) Alt^2 M: Hom(Sym^2 H8, 4) = Sym^2 M* (dim 3)\n  ok    J-weight split of Hom(Sym^2 H8, 4) = 3: weight +4: 1, weight 0 (4 (x) 4 -> 4): 1, weight -4: 1\nE' antisymmetric A5-commutant on H8 (J up to scale) from the face orbitals, exact\n  ok    A5 has 8 orbitals on the 20 faces = 1+1+1+2^2+1 (commutant of 1+3+3'+4+4+5)\n  ok    antisymmetric A5-commutant on H8 is 1-dim, spanned by a rational X with X^2 = -(15) P_h: J = +-X/sqrt(15)\n  ok    X maps 4_3 isomorphically onto 4_5 and back (J rotates the multiplicity space M by 90 degrees)\n  ok    n = +2: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear\n  ok    n = -2: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear\n  ok    n = +4: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear\n  ok    n = -4: ker T_n is not J-invariant (rank[T_n; T_n X] = 8 over Q(zeta)): T_n is neither J-linear nor J-antilinear\nF  facts used to pose C_{+4} against C10-C13\n  ok    the squares y (x) y (y in {e_a, e_a + e_b}) span Sym^2 C^8 (rank 36)\n  ok    dim V_4^15 = 4 < 36 = dim Sym^2 C^8, so rank(C^+ C) <= 4 < rank(kappa Id) for kappa != 0\n  ok    L_{+-4} = 15 on V_{+-4}^15: <psi, L psi> = 15 |psi|^2 for every psi in the target\n\nLEMMA CERTIFIED (76 checks, 1.4 s): on the archived 2I/Q55 data, every eigenvalue-15 target V_n^15\n(n = +-2, +-4) is the A5 irrep 4; Hom_A5(Sym^2 H8, V_4^15) = Sym^2 M* is 3-dimensional (one dimension per J-weight\n+4, 0, -4); Q55 Thm 2 holds exactly; J = +-X/sqrt15 on H8 and no T_n is J-linear or J-antilinear.",
    "run_id": "47648804727",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.map_spec",
@@ -377,10 +391,10 @@
    "folder": "claude_team/results/2026-12-04_s4_a5_brackets_jacobi",
    "status": "pass",
    "returncode": 0,
-   "wall": 18.76,
-   "tail": "      {b2, b4}                     sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 3, Killing (0, 0, 11), dim Der 31\n      {a1, b1, c3}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12\n      {a1, b1, c4}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12\n      {a1, a2, c3}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17\n      {a1, a2, c3}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17\n      {b1, b2, c4}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17\n      {b1, b2, c4}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17\n      {a1, b1, a2, c3}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11\n      {a1, b1, a2, c3}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11\n      {a1, b1, b2, c4}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11\n      {a1, b1, b2, c4}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11\n      {a1, b4, c3, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15\n      {b1, a5, c4, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15\n      {a4, b4, a5, b5}             sign +1: derived  6, LCS [11, 6], DS [11, 6, 0], centre 0, Killing (5, 0, 6), dim Der 12\n  ok    abelian stratum: dim Der = 121\n  ok    ('a1', 'b1', 'a2', 'c3'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(5, 6, 0) / (0, 11, 0)]\n  ok    ('a1', 'b1', 'b2', 'c4'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(0, 11, 0) / (5, 6, 0)]\n  ok    ('a1', 'a2', 'c3'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)\n  ok    ('b1', 'b2', 'c4'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)\n  ok    ('a1', 'b4', 'c3', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)\n  ok    ('b1', 'a5', 'c4', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)\n  ok    axis stratum {a4,b4,a5,b5}: 5 is abelian; ad S on 3 + 3' (S = (1,2,-3,5,7)) has 6 distinct real eigenvalues (norm polynomial over Q squarefree with 12 real roots, Sturm)   [12 real roots]\n  ok    axis stratum: ad S is traceless on 3 + 3' (weights sum to 0) -> W = (traceless diagonal 6x6) x| R^6\ntime 18.4 s\nRESULT (executed, exact over Q(sqrt5)): the A5-equivariant Lie brackets on V = 1+3+3'+5 form a 14-parameter family cut by 38 Jacobi quadrics; [V,V] lies in W = 3+3'+5 and z acts diagonally. On W the variety has exactly 25 nonempty support strata and 29 torus orbits; the semisimple ones are su(3)+su(2) and sl(3,R)+su(2) on (3'+5)+3 and on (3+5)+3'. u(1)+su(2)+su(3) with the registry typing is exactly one orbit (and its mirror).",
-   "run_id": "47624253194",
-   "carried": true
+   "wall": 30.72,
+   "tail": "      {b2, b4}                     sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 3, Killing (0, 0, 11), dim Der 31\n      {a1, b1, c3}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12\n      {a1, b1, c4}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12\n      {a1, a2, c3}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17\n      {a1, a2, c3}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17\n      {b1, b2, c4}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17\n      {b1, b2, c4}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17\n      {a1, b1, a2, c3}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11\n      {a1, b1, a2, c3}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11\n      {a1, b1, b2, c4}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11\n      {a1, b1, b2, c4}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11\n      {a1, b4, c3, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15\n      {b1, a5, c4, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15\n      {a4, b4, a5, b5}             sign +1: derived  6, LCS [11, 6], DS [11, 6, 0], centre 0, Killing (5, 0, 6), dim Der 12\n  ok    abelian stratum: dim Der = 121\n  ok    ('a1', 'b1', 'a2', 'c3'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(5, 6, 0) / (0, 11, 0)]\n  ok    ('a1', 'b1', 'b2', 'c4'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(0, 11, 0) / (5, 6, 0)]\n  ok    ('a1', 'a2', 'c3'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)\n  ok    ('b1', 'b2', 'c4'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)\n  ok    ('a1', 'b4', 'c3', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)\n  ok    ('b1', 'a5', 'c4', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)\n  ok    axis stratum {a4,b4,a5,b5}: 5 is abelian; ad S on 3 + 3' (S = (1,2,-3,5,7)) has 6 distinct real eigenvalues (norm polynomial over Q squarefree with 12 real roots, Sturm)   [12 real roots]\n  ok    axis stratum: ad S is traceless on 3 + 3' (weights sum to 0) -> W = (traceless diagonal 6x6) x| R^6\ntime 30.3 s\nRESULT (executed, exact over Q(sqrt5)): the A5-equivariant Lie brackets on V = 1+3+3'+5 form a 14-parameter family cut by 38 Jacobi quadrics; [V,V] lies in W = 3+3'+5 and z acts diagonally. On W the variety has exactly 25 nonempty support strata and 29 torus orbits; the semisimple ones are su(3)+su(2) and sl(3,R)+su(2) on (3'+5)+3 and on (3+5)+3'. u(1)+su(2)+su(3) with the registry typing is exactly one orbit (and its mirror).",
+   "run_id": "47649023004",
+   "carried": false
   },
   {
    "id": "s4.a5_stable_su3_census",
