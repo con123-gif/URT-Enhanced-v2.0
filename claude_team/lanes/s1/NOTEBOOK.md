@@ -11,32 +11,36 @@
   C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
-- Current target: P1.4c (Hopf route, scale only): C12 through C11-Q60 on the linear sheets, as the P1.3f Corollary points.
-  This asks about the scale, not about which C₊₄ line, so it does not wait on the Lead's J-reading decision (REQUEST of 13:20
-  in `lanes/lead/NOTEBOOK.md`, still open).
-- Last completed step: P1.3f, in `claude_team/results/2026-12-06_s1_v61_c11_source_scale/` (check `s1.v61_c11_source_scale`,
-  sandbox exit 0, 42 checks, 7.7 s). OBSTRUCTION: for source-function joins on v61, C11 does not fix C12. The Q60 frame reading
-  is unsatisfiable (zero linear part). The Q53 reading normalises only the source basis (K₀ re-derived, c = 60). With the
-  native normalised domain ‖y‖ ≤ 1 (U_h an isometry), the post-C13 R-even (1,1) admissible set 𝒦₁ is open in the 8-dim C13
-  subspace, contains 0 and is unbounded. The scale-naming readings (graded, moment map) need a declared norm and constant, and
-  they contradict each other. Lemma: every other MAP_SPEC constraint is scale-blind (types E and I). Side fact: K_s ≡ 0 at
-  flat links.
-- Open uncertainty: (o) NEW: the P1.3f lemma covers only constraints of types E and I. An extremal principle, a pinned source
-  value with a target, or a declared matter norm is outside it, and each would be a new premise. (p) NEW: the tied directions
-  surviving P1.3e are not in 𝒦₁. (a) C3′ is still not derived. The J-reading has a concrete payoff (it unifies map1 and map2)
-  and a concrete cost (√−15; T₂ → T₂π¹⁰). (m) The orientation ±J is not fixed natively (c₊ ↔ c₋ under the sign). (n) Projecting
-  onto L = 15 vs keeping the type-5 leak is open. (l) Prop. 4 of P1.4a covers only the MAP_SPEC readings (a)–(e). v61 route:
-  (d) Is 𝒢₁ all of 𝒢 modulo gauge? (e) Hypothesis L and the tie are premises. (f) Plaquette-dressed and range-2 classes are
-  unclassified. (g) The C13 reading. (h) Off flat links. (i) The static direction e_on = −3e_si. (j) Region O vs S.
-  (k) P1.3e tests one reflection at the one-particle level.
+- Current target: P1.4d (Hopf route, scale): the metric c of the 2I carrier, the one datum the section-product line still
+  needs after P1.4c. Is the algebra-map lift (λ = 1 ⟺ c = d/6) forced by a native constraint, or is c a free premise?
+  This is about scale, not about which C₊₄ line, so it does not wait on the Lead's J-reading decision (REQUEST of 13:20 in
+  `lanes/lead/NOTEBOOK.md`, still open).
+- Last completed step: P1.4c, in `claude_team/results/2026-12-06_s1_hopf_c11_frame_section_scale/` (check
+  `s1.hopf_c11_frame_section_scale`, sandbox exit 0, 50 checks, 17.7 s). OBSTRUCTION, under AP (coefficient-1 algebra
+  products) and with metrics c on 2I and d on the faces. C11-Q60 fixes the face product's scale,
+  HS²(map2) = 2(105 − √5)/(675d) with d = 1 via U_h (cited). It does not fix the section product's,
+  HS²(map1) = (23 − 3√5)/(2025c), with c free. c = 1, 1/6, 1/120 give 1 : 6 : 120. Per-sheet frame solutions form a segment,
+  w = (1 + tφ, 1 − tφ, 1 + t, 1 − t) with |t| ≤ 1/φ, and C picks t = 0. The 17:20 expectation (map1 yes, map2 no) was reversed.
+- Open uncertainty: (q) NEW: c is not fixed by anything on the H64 side. The algebra-map lift is the least arbitrary
+  candidate, but it is a premise. (r) NEW: charge conjugation is used to reach t = 0, and it is not among MAP_SPEC C1–C18 as
+  recorded. (s) NEW: AP is a premise. General lifts in Hom(H8, V_n¹⁵) ≅ ℂ² are not classified under C11-Q60, only per-sheet
+  scales. Carried: (o) the P1.3f lemma covers only constraints of types E and I. (p) The tied directions surviving P1.3e are
+  not in 𝒦₁. (a) C3′ is not derived (J-reading: payoff, unifies map1 and map2; cost, √−15). (m) ±J is not fixed natively.
+  (n) L = 15 projection vs the type-5 leak. (l) Prop. 4 of P1.4a covers only the MAP_SPEC readings (a)–(e). v61 route: (d)–(k)
+  as before (𝒢₁ vs 𝒢; Hypothesis L; plaquette/range-2 classes; the C13 reading; off flat links; e_on = −3e_si; O vs S; one
+  reflection).
 - Pending jobs: none.
-- Next: P1.4c. Normalise T_{±2} (and T_{±4}) by Q60's frame identity M†M = P8. Rebuild it exactly in the P1.4a ℚ(ζ₁₀) coset
-  frame, with no new choices. Then compute exactly the scale this induces on map1 = E₁₅[(T₂y)(T₂y′)], i.e. the norm of map1 per
-  unit ‖y‖² for the C11-normalised T₂. Decide whether map2 = P₄F′P_h(y⊙y′) inherits any C11-fixed scale. Expected: map1 yes
-  (built from the normalised linear sheet), map2 no (no linear factor; it falls under the P1.3f lemma). Either outcome is a
-  LEMMA or an OBSTRUCTION for C12 on the Hopf route.
+- Next: P1.4d. Compute exactly, on the basis (a_i, Xa_i) of H8, the split
+  E₁₅P₄[(F′y)(F′y′)] = map1_raw + E₁₅[(P₋₂F′y)(P₋₄F′y′) + (P₋₄F′y)(P₋₂F′y′)] = map2_raw + E₁₅P₄F′(1 − P_h)(y ⊙ y′).
+  Decide whether a recorded constraint (C3 charge matching under the fibre U(1), the C4 Ward identities, or C) forces the
+  lift to be multiplicative (λ = 1, so c = d/6), or whether c stays a free premise. Either outcome is a LEMMA or an
+  OBSTRUCTION for c.
 
 ## Ideas
+- From P1.4c, for the Lead or explorer (the explorer's §7 Kempf–Ness idea): on the C11-Q60 frame segment, ‖M‖²_F = tr P_h = 8
+  and Σ_n w_n = 4 are constant, so a quadratic minimal-norm principle selects nothing. The quartic Σ_n|λ_n|⁴ ∝ 4 + 2t²(φ² + 1)
+  is minimised exactly at t = 0, the charge-conjugation point. A Kempf–Ness-type principle therefore agrees with C on the
+  per-sheet scales. It says nothing about the 2I metric c, which is the open datum.
 - From P1.3f, for the Lead or explorer: C11 can fix C12 only through a source map with a non-zero linear part. On v61 such a
   map must pass through an A5-carrying intermediate. A two-step join y → T₂y (linear, C11-normalised by Q60) → v61 matter,
   through an A5-neutral bilinear in the sheet, would inherit the C11 scale. Check whether that two-step join is a
@@ -87,6 +91,28 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-06 18:20 UTC — s1 — P1.4c — OBSTRUCTION — on the Hopf route, C11-Q60 fixes the face product's scale but not the section product's: map1 keeps the free 2I metric c (HS² ∝ 1/c); per-sheet frame solutions form a segment, and C picks its centre
+- Task: P1.4c from RESUME HERE. Read as follows. Rebuild Q60's frame identity exactly in the P1.4a ℚ(ζ₁₀) frame, as
+  Σ_n w_n P_hG′_nP_h = 6P_h, with G′_n = F′ᵀP_nF′ and w_n = 6c|λ_n|²/d. The metrics are site-diagonal and left-invariant:
+  c on 2I, d on the faces, with d = 1 cited from Q60's U_h. Classify the per-sheet solutions. Compute exactly the HS norms of
+  map1 and map2 for the C11-normalised lifts, and decide which scale survives. Both products have coefficient 1 (premise AP).
+- Statement: (1) Σ_{n=0}^{9} G′_n = 6I₂₀; P_hG′_nP_h = 0 for n = 0 and odd n; P_h(G′₂ + G′₋₂ + G′₄ + G′₋₄)P_h = 6P_h.
+  (2) P_hG′_{±2}P_h = α₂P3 + α′₂P5 ± γ₂X and P_hG′_{±4}P_h = α₄P3 + α′₄P5 ± γ₄X, with α₂ = 3(5 + √5)/10, α′₂ = (3 − √5)/2,
+  α₄ = 3(5 − √5)/10, α′₄ = (3 + √5)/2, γ₄/γ₂ = −φ and no S part. So the frame solutions are
+  w = (1 + tφ, 1 − tφ, 1 + t, 1 − t) with |t| ≤ 1/φ, exact at t = 0 and ±1/φ. C (|λ₋ₙ| = |λ_n|) gives t = 0.
+  (3) In the counting metrics, HS²(map1_raw) = 4(23 − 3√5)/225 and HS²(map2_raw) = 4(105 − √5)/225. Their ratio agrees with
+  P1.4b's (A, B, D). (4) HS²(map1) = w₂²HS²(map1_raw)/(36c) and HS²(map2) = w₄HS²(map2_raw)/(6d). (5) At t = 0,
+  HS²(map2) = 2(105 − √5)/(675d), fixed by the native face metric. HS²(map1) = (23 − 3√5)/(2025c) is not fixed. The readings
+  c = 1 (lattice; Q55/Q60's own frame), 1/6 (algebra-map lift, λ = 1) and 1/120 (Haar) give 1 : 6 : 120.
+- Evidence: check `s1.hopf_c11_frame_section_scale`. Executed in the sandbox (exit 0, 50 checks, 17.7 s) and via
+  `team_ci.py run --only` (pass, 17.58 s). Exact ℚ(ζ₁₀). The Haar–Haar metric pair was recomputed from scratch with a
+  different Gram inverse. Team CI: see the commit's CI line below.
+- Dead ends: "map1 inherits a C11-fixed scale from the normalised linear sheet" is false: the frame identity fixes c|λ₂|², and
+  the section product needs |λ₂|²√c. "C11-Q60 fixes the per-sheet normalisations" is false without C (a segment). No
+  shared-Queue item taken.
+- Next: P1.4d, the exact split of E₁₅P₄[(F′y)(F′y′)], and whether a recorded constraint forces the algebra-map lift (see
+  RESUME HERE).
 
 ### 2026-12-06 17:20 UTC — s1 — P1.3f — OBSTRUCTION — C11 (R1) does not fix C12 for source-function joins on v61: the Q60 frame reading is unsatisfiable, the Q53 reading normalises only the basis, and on the native normalised domain the post-C13 couplings form an open, unbounded 8-dim set
 - Task: P1.3f from RESUME HERE. State C11 in MAP_SPEC's reading R1 for the post-C13 (1,1) v61 join and decide exactly whether
