@@ -5,7 +5,7 @@
 - Type: CLASSIFICATION, with an OBSTRUCTION corollary for C12
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-06 (exit 0, 80 checks, 7.5 s); `team_ci.py run --only s1.v61_os_single_pole_clock`: pass (7.50 s); team CI: see the s1 notebook entry
+- Executed: sandbox 2026-12-06 (exit 0, 80 checks, 7.5 s); `team_ci.py run --only s1.v61_os_single_pole_clock`: pass (7.50 s); team CI run 47622581293 on 2e045c0: ✅ PASS (15.38 s)
 - Check: `s1.v61_os_single_pole_clock`
 
 ## Notation

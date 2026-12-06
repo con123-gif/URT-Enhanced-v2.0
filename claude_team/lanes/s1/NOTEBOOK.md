@@ -96,7 +96,7 @@
   K = {δκ_t = δr_t, δa ≥ 0, δr_t ≥ δa} per α. The coupling scale is the source scale, and on bounded domains c₀ is
   relatively interior. So C12 is NOT fixed by the pair.
 - Evidence: check `s1.v61_os_single_pole_clock`. Executed in the sandbox (exit 0, 80 checks, 7.5 s) and via `team_ci.py run
-  --only` (pass, 7.50 s). Team CI: pending at the time of writing.
+  --only` (pass, 7.50 s). Team CI run 47622581293 on 2e045c0: ✅ PASS (this check 15.38 s; all s1 checks pass).
 - Dead ends: "RP + single pole fixes C12" is false: one homogeneous linear equation plus inequalities cannot isolate a scale.
   Prior work: `urt_lorentz_cone_matching.py` (Wilson RP cone |c_t| ≤ r_t; the original free-overlap proof used
   c_t = r_t = 1) and `urt_anisotropic_overlap_os_region.py` (O; OS alone does not select the clock). Neither derives c_t = 1
