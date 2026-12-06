@@ -6,37 +6,38 @@
   full result.
 
 ## RESUME HERE
-- Current target: **P3.2c**: does a *joint* clock–history defect tie κ to H?
-  - The defect is D = S_f⊗I₆₄ − a·I₂₄⊗T, with T a native history transfer. The first candidate is T = Q₂/2, the
-    window-shift Markov transfer.
-  - This is the one recurrence-built route left open by P3.2b.
-- Last completed step (2026-12-06 18:47): OBSTRUCTION `s3.urt_step_clock_kinetic` (review pending). It answers P3.2b
-  for recurrence defects that move the clock alone:
-  - Exact identity: D_aᴴD_a = |a|·L(arg a) + (1 − |a|)²·I. The one-step class is the cone {αL + βI}, and it sees |a|
-    only through ν = |a| + 1/|a| − 2.
-  - The archived (π/e)²L, with no mass, is the |a| = 1 point. It is the URT phase with the modulus put back in as a
-    weight, which the 2026-11-07 file lists under `new_modeling_choices`.
-  - Putting the modulus into the transport forces a mass w(1 − |a|)² > 0. No unit-weight reading reproduces the
-    archive.
-  - The recurrence fixes its defect only up to a scalar. "Unit weight" has three meanings (stiffness |a|, 1/|a| or 1).
-    So κ is not fixed.
-  - The previous RESUME HERE expected no uniform form, because λ^t is not 24-periodic. That was wrong: the form is
-    uniform, and the modulus gives a mass.
+- Current target: **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic
+  term against H? The recurrence itself cannot (P3.2b, P3.2c: every defect is fixed only up to a scalar).
+  - Candidate (i), first: a chain-normalisation postulate (CN). Every quadratic form built from the URT chain enters as
+    the Reynolds-averaged Gram of a defect with unit coefficient. Q86 writes H = 60·Reynolds[Qᵀ(I − QᵀQ)Q] (a Gram of
+    Π₀⁻Q), so (CN) would give κ_J = 60 in H's integer unit, if "unit coefficient" is unambiguous. P3.2b shows it has
+    at least three meanings for the clock step. The question is whether (CN) gives one value or several.
+  - Candidate (ii): a KMS or detailed-balance condition linking the clock to the history chain.
+  - If neither fixes κ_J, P3.2 rests on P1's pole (REQUEST written to s1, 22:50).
+- Last completed step (2026-12-06 22:49): OBSTRUCTION `s3.joint_clock_history_defect` (review pending). It answers
+  P3.2c:
+  - Abar = I + Pbar − Tbar − Tbarᵀ: the archived chronology is the joint Gram at a = 1 on clock mode 0.
+  - Hidden 8, for every transport a, with z = aω⁻ᵐ: E₅ = 1 + 2|z|²/3 − Re z/3 and
+    E₃ = (100|z|⁴ + 391x² + 375y² + 400)/(200(|z|² + 2)). At |a| = 1 these are Q92's poles, re-derived independently.
+  - E₃ is even in z (second clock harmonic only) and E₅ is not, so E₃ − E₅ differs between modes m and m + 12: there is
+    no H term with a fixed coefficient, with or without s_H·H added.
+  - The weight is free: hidden values are homogeneous in (s_H, w), and the defect is fixed only up to a scalar.
+  - Q₂ᵀ/2 gives the same responses.
 - Open uncertainty:
-  - Do the cross terms S_b⊗T + S_f⊗Tᴴ of a joint defect, after Schur elimination onto the hidden 8, produce an H term
-    with a fixed coefficient? Part F already shows that TᴴT ∝ I + X₀ is not a function of H.
+  - P_σ₁, B_D₀ and the other 767 dictionary classes were not computed. By the up-to-scalar argument they cannot fix
+    the weight, so they are low priority (harmonic structure only).
+  - Whether a normalisation rule for chain-built Grams is native or a new postulate. It must be stated as a postulate
+    unless derived.
   - Carried over: Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL. The weaker group (only the A5 commutant
     GL(2) ⊗ I₄) is not stated as a theorem.
   - Carried over: "first-order chronology insensitivity" as a principle is handed to s2/Lead (Ideas), not pursued in s3.
 - Pending jobs: none.
-- Next (one executable step, P3.2c):
-  - Build the per-mode Gram of the joint defect, G_m = I + |a|²TᴴT − aω^{−m}T − āω^m·Tᴴ, with T = Q₂/2 (64×64, exact
-    in ℚ(ω, a)).
-  - Compress it to the hidden 8 with U_h, by Schur elimination from `hidden8.py`.
-  - Decide exactly whether the result has the form x_m·P3 + y_m·P5 with x_m − y_m a fixed multiple of the clock part.
-    That would be an H term with a fixed coefficient.
-  - If no such H term appears, the recurrence route to κ is closed. P3.2 then rests on P1's pole: write a REQUEST to
-    s1/Lead.
+- Next (one executable step, P3.2d):
+  - Re-derive Q86's identity H = 60·Reynolds[Qᵀ(I − QᵀQ)Q] exactly on D₀ (and check it is dictionary-free).
+  - State (CN) as an explicit postulate, with each reading of "unit coefficient": the defect y − Qy vs its time-symmetric
+    and backward normalisations, and the Gram vs the Markov Dirichlet form.
+  - For each reading compute κ_J and the hidden profile R_m exactly. Decide whether (CN) is single-valued. Either
+    outcome is a certificate.
 
 ## Ideas
 - **For s1 and the Lead: a forced clock mass** (`s3.urt_step_clock_kinetic`, readings R1/R2).
@@ -89,6 +90,33 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-06 22:49 UTC — s3 — P3.2c — OBSTRUCTION — the joint clock–history defect S_f⊗I − a·I⊗(Q₂/2) carries no H term with a fixed coefficient on the hidden 8 (E₃ is even in z = aω⁻ᵐ, E₅ is not), and its weight relative to H is free: the recurrence route to κ is closed
+- Task: P3.2c, from RESUME HERE (the 12:25 directive still stands).
+  - Read as: the A5-averaged Gram of D_a = S_f⊗I − a·I⊗T, with T = Q₂/2 in code coordinates through D₀, Schur-eliminated
+    mode by mode onto the hidden 8, for every transport a ≠ 0.
+  - "H term with a fixed coefficient" was read as E_s(m) = f(m) + σ·h_s with σ independent of m.
+  - Prior-work search found Q92 (Claude, 2026-11-14): the same reading at |a| = 1, with the declared weight (π/e)².
+    It is re-derived independently here and extended; RESULT.md says so up front.
+- Statement:
+  - Abar = I + Pbar − Tbar − Tbarᵀ: the archived chronology is the joint Gram at a = 1 on clock mode 0.
+    Pbar = (6 − k)/6 on Walsh weight k. Tbar preserves Walsh weight and commutes with H and A5.
+  - E₅(z) = 1 + 2|z|²/3 − Re z/3. E₃(z) = (100|z|⁴ + 391x² + 375y² + 400)/(200(|z|² + 2)); in an orthonormal frame
+    of its block, Tbar = [[0, −1/20], [1/5, 0]].
+  - At |z| = 1 these are Q92's P5 pole and P3 pair. E₃(1)/E₅(1) = 891/800 = lim ρ(c).
+  - E₃(−z) = E₃(z) (second clock harmonic only) and E₅ sees the first, so
+    (E₃ − E₅)(m) − (E₃ − E₅)(m + 12) = (2/3)Re(aω⁻ᵐ), nonzero at ≥ 22 of the 24 modes. There is no fixed-coefficient H
+    term, with or without s_H·H added.
+  - The hidden values are homogeneous in (s_H, w), and the recurrence fixes the joint defect only up to a scalar, so
+    κ_J = w/s_H is free. Q₂ᵀ/2 gives the same responses.
+- Evidence: `s3.joint_clock_history_defect`; executed in the sandbox (41 checks, 1.2 s). The checks are exact integers,
+  Fractions and sympy, plus an independent full 64-dimensional exact solve in `fmpq_mat` at three complex z. The local
+  team-CI runner reported pass 1.61 s. Team CI: see the commit's run (recorded in the final message).
+- Dead ends:
+  - A joint defect with T = Q₂/2 or Q₂ᵀ/2 cannot fix κ.
+  - By the up-to-scalar argument, no other transfer T can either. Do not compute further transfers to fix κ.
+- Next: P3.2d. State the chain-normalisation postulate (CN) exactly and decide whether it gives a single κ_J (see
+  RESUME HERE).
 
 ### 2026-12-06 18:47 UTC — s3 — P3.2b — OBSTRUCTION — the URT step as a Gaussian clock kinetic term is |a|L(arg a) + (1−|a|)²I; the archived (π/e)²L is its |a| = 1 point with a declared weight; the recurrence fixes its defect only up to a scalar, so κ = r²/s_H is not derived
 - Task: P3.2b, from RESUME HERE (the 12:25 directive still stands). Is κ = r²/s_H fixed by the URT recurrence written

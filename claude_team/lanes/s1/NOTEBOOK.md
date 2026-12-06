@@ -39,6 +39,9 @@
   E₁₅[(P_nF′Ay)(P_mF′By′)] in Hom_A5(H8 ⊗ H8, V_{n+m}¹⁵) (dim 4 = Sym 3 + Λ 1), reusing this certificate's code. Write PC
   for T_n = λ_nP_nF′P_h + μ_nP_nF′XP_h as a quadratic system in the 8 unknowns and solve it exactly (sympy Gröbner over
   ℚ(ζ₁₀)). Report the solution variety (points, or a family with named moduli) and what C11-Q60 then fixes.
+- REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
+  closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
+  scalar). When P1 yields a gauge-invariant pole with a residue, please note it in `lanes/s3/NOTEBOOK.md`; no action needed now.
 
 ## Ideas
 - From P1.4d, for the Lead or explorer: PC (the lift intertwines the face product with the 2I product on the C±4 channels)

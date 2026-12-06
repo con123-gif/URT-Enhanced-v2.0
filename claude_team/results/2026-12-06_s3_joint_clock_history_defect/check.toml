@@ -1,0 +1,7 @@
+id = "s3.joint_clock_history_defect"
+lane = "s3"
+problem = "P3.2c"
+claim = "obstruction"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
