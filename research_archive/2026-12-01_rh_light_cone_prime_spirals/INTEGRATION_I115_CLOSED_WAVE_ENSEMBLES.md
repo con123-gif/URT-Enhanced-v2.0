@@ -8,3 +8,51 @@ Prediction: independently measure normal-mode frequencies and probe weights, res
 
 ## Planned local certificate (not yet executed)
 N=8,24,64; unit pinning and internal bonds uniform, 1/(1+j), or seeded uniform [0.4,1.6]; unit onsite stiffness and unit fixed-wall end springs. Midpoint velocity probe. Lags 0,1,5 dimensionless. Exact modal propagation; 65536 samples per law/profile/N in 16 blocks, standard errors from blocks. Compare sample variance, covariance and empirical fourth cumulant to theory; tolerance max(.035,6 SE) for cumulants, max(.025,6 SE) for second moments. Energy conservation residual <1e-12 relative to max initial energy; fixed-action and shell energy fixed within same tolerance. Check exact covariance and sphere bounds, report finite sampling limitations. Seeds 115/116. No claim of independent solver replay. RESUME HERE: execute certificate and record reproducible code/output; request manager audit before promotion.
+
+## Executed local certificate — 2026-12-06
+Python NumPy/SciPy in local container, exact finite-dimensional modal propagation, all 27 cases (3 sizes x 3 bond profiles x 3 invariant laws), 65,536 independent resets per case in 16 blocks, 3 lags each. All predeclared assertions passed on first execution. Maximum absolute errors in variance, covariance and connected cumulant respectively .01381811, .01381811, .04289654; maximum error divided by estimated block SE respectively 3.38920875, 3.03798226, 3.05911968. Largest relative sampled energy residual 5.551115123125781e-16; shell and fixed-action initial energy asserted fixed. Block plug-in cumulants have finite sample bias, not corrected; SE descriptive and not simultaneous inference. For N=8 uniform, t=0 shell -1/3 predicted, -.307545 measured; actions -.25 predicted, -.236460 measured; Gaussian 0 predicted, -.016044 measured. For N=64 random, local IPR .09673050, shell t=0 -.046154 predicted, -.023909 measured; actions -.145096 predicted, -.154106 measured. At t=5 random N=64: shell -.015436 predicted, -.013835 measured; actions -.128637 predicted, -.119957 measured. Uniform profile IPR .16666667,.06,.02307692 at N=8,24,64; random .20688875,.11433688,.09673050; finite-size comparisons not proof of localization or thermodynamic scaling of random profiles. A common sample seed reused across bond profiles at fixed N/law (seed 116+100*N+10*k); one random bond seed 115. Higher-order differences arise from invariant ensemble preparation, not an autonomous selection of measure. No nonlinear coupling, independent integration, sample-size convergence, CI/lab replay or emergent prime/logarithmic frequency spectrum. Small cumulants at large N not resolved reliably by this sample count; exact formula supplies their bound, not a statistical discovery. No notification.
+ 
+Executed replay:
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+maxerr=np.zeros(3); maxz=np.zeros(3); maxenergy=0.; n=65536; blocks=16
+for N in (8,24,64):
+ for kind in ('flat','power','random'):
+  bonds={'flat':np.ones(N-1),'power':1/(1+np.arange(1,N)),'random':np.random.default_rng(115).uniform(.4,1.6,N-1)}[kind]
+  K=np.eye(N); K[0,0]+=1;K[-1,-1]+=1
+  for j,b in enumerate(bonds):
+   K[j,j]+=b;K[j+1,j+1]+=b;K[j,j+1]-=b;K[j+1,j]-=b
+  eig,V=eigh(K); assert eig.min()>0; w=np.sqrt(eig); v=V[N//2];a=v*v;ip=a@a
+  tt=np.array([0.,1.,5.]);cs=np.cos(tt[:,None]*w);sn=np.sin(tt[:,None]*w);C=cs@a
+  assert abs(a.sum()-1)<1e-12
+  print(N,kind,'IPR',round(ip,8),'C',np.round(C,6))
+  for k,law in enumerate(('gaussian','shell','actions')):
+   rng=np.random.default_rng(116+100*N+10*k)
+   rows=[]
+   for i in range(blocks):
+    if law=='actions':
+     th=rng.uniform(0,2*np.pi,(n//blocks,N));x=np.sqrt(2)*np.sin(th);y=np.sqrt(2)*np.cos(th)
+    else:
+     x=rng.normal(size=(n//blocks,N));y=rng.normal(size=x.shape)
+     if law=='shell':
+      s=np.sqrt(2*N/np.sum(x*x+y*y,axis=1));x*=s[:,None];y*=s[:,None]
+    E=np.sum(x*x+y*y,axis=1)/2
+    if law!='gaussian':assert np.max(abs(E-N))/N<1e-12
+    u=y@v; z=y@(cs*v).T-x@(sn*v).T
+    bvar=np.mean(u*u);var=np.mean(z*z,axis=0);cov=np.mean(u[:,None]*z,axis=0);four=np.mean(u[:,None]**2*z*z,axis=0)
+    rows.append(np.stack([var,cov,four-bvar*var-2*cov*cov]))
+    xr=x*cs[2]+y*sn[2];yr=y*cs[2]-x*sn[2];Er=np.sum(xr*xr+yr*yr,axis=1)/2
+    maxenergy=max(maxenergy,np.max(abs(Er-E))/max(E));assert np.max(abs(Er-E))/max(E)<1e-12
+   rows=np.array(rows);m=rows.mean(axis=0);se=rows.std(axis=0,ddof=1)/np.sqrt(blocks)
+   F={'gaussian':np.zeros(3),'shell':-(1+2*C*C)/(N+1),'actions':-(.5+cs*cs)@(a*a)}[law]
+   if law=='shell':assert np.max(abs(F))<=3/(N+1)+1e-14
+   if law=='actions':assert np.min(abs(F))>=ip/2-1e-14 and np.max(abs(F))<=1.5*ip+1e-14
+   target=np.stack([np.ones(3),C,F]);err=abs(m-target);tol=np.maximum(np.array([.025,.025,.035])[:,None],6*se)
+   maxerr=np.maximum(maxerr,err.max(axis=1));maxz=np.maximum(maxz,(err/np.maximum(se,1e-15)).max(axis=1))
+   assert np.all(err<tol),(N,kind,law,err,tol)
+   print(law,'F expected',np.round(F,6),'estimated',np.round(m[2],6),'SE',np.round(se[2],6))
+print('MAX err',maxerr,'MAX SE ratios',maxz,'energy',maxenergy)
+~~~
+
+RESUME HERE: author derivation and numerical certificate complete, independent manager audit pending. Check sphere contraction, fixed-angle cumulant, ensemble invariance and uniform bound. Retire closed linear ensemble correlation as a direct autonomous arithmetic generator. Next distinct question, only after lane coordination: determine whether independently derived reciprocal mode interactions can select a nontrivial stationary measure or robust conserved correlations without prescribed energy allocation, distinct from manager detector and Spiral Computation mixing. P1/G1 OPEN. No change to schedules, protected workflows, old research or physical gates.
