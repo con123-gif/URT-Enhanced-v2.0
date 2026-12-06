@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T17:21:57Z",
- "run_id": "47678562842",
- "sha": "2b6fc64600fd6d099cdca69be445a6a2d552ae26",
+ "time": "2026-12-06T17:36:58Z",
+ "run_id": "47680069108",
+ "sha": "4c9633c8003ead5ea4d5fe7ef9dcd7323147dc40",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
-   "tail": "team structure: 8 lanes, 38 checks, 2 jobs, 0 violations",
-   "run_id": "47678562842",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 39 checks, 2 jobs, 0 violations",
+   "run_id": "47680069108",
    "carried": false
   },
   {
@@ -184,7 +184,7 @@
    "wall": 15.81,
    "tail": "PASS: the two isometry readings are incompatible: no joint solution with nu > 0, and with nu free the only one is kappa = nu = 0, D3 = D5 = 0 (D3 = D5 versus D3 orthogonal to D5)\n== Part D: the C11-normalised source domain on the archived v61 operator ==\nPASS: archived lattice: 48 sites (6 x 2^3), 3 spatial + 8 temporal half-cube directions\nPASS: c0 = (3R+1-M, 1, R, 1, 1) reproduces the archived v61 Wilson operator - M at flat links (float anchor)\nPASS: K_s = 0 identically at flat links on the archived N_s = 2 lattice (exact: forward and backward spatial hops reach the same site with opposite signs): delta kappa_s is not merely spectrally invisible (P1.3a Cor. 3), the operator vanishes\nPASS: HS Gram matrix of the post-C13 operator directions (1, W_s, K_t + W_t) at flat links is real, symmetric and positive definite (exact): [[192, 0, 0], [0, 576, 0], [0, 0, 24]]\nPASS: ||1||_HS^2 = 192 = 192: a graded isometry with kappa = 1 gives a pure mass shift delta a = 1/sqrt(192) in the HS norm, but delta a = 1 in the operator norm or the normalised trace: the fixed value is the declared norm's, not native\nPASS: c0 is admissible with margins a0 = 1 - M = 0.209059, M = 0.790941, r_s = R = 0.355508 (exact)\nPASS: every corner of the box |z| <= rho = 52264851973219/2000000000000000 (rho = min(a0/4, M0/5)/2, exact) in the 8-dim C13 subspace is admissible on the whole normalised domain (affine in s: triangle vertices suffice; 256 corners x 3 vertices): an open set around 0\nPASS: the ray d3 = d5 = t (1, 0, 0, 1, 1) (delta a = delta r_t = delta kappa_t = t) is admissible for t up to 10^12: the admissible set is unbounded (a = a0 + t s, M = M0 unchanged, mu_j grows)\nPASS: and at the interior source point (1/3, 1/3) (exact)\nPASS: leaving the C13 subspace (delta kappa_t != delta r_t, even by 10^-9) is not admissible: C13 is the only equation, so the admissible set is open in an 8-dim subspace and has no isolated point; C12 is NOT fixed on the normalised domain\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (1, 0), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (1, 0), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (0, 1), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (0, 1), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at ray t = 5, (s3, s5) = (1/2, 1/2), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at ray t = 5, (s3, s5) = (1/2, 1/2), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\n\nP1.3f certificate: 42 checks passed.\nProved (exact, within scope): for source-function joins on the v61 route, C11 in reading R1 does not fix C12.\n  Q60 frame reading: unsatisfiable (zero linear part).  Pointwise isometry: fails at every y != 0.\n  Q53 normalisation: fixes the source basis only.  With the native normalised source domain ||y|| <= 1 the post-C13\n  R-even (1,1) admissible set is open in the 8-dim C13 subspace, contains 0 and is unbounded: no isolated coupling.\n  Graded and moment-map isometries set a scale only through a declared norm and constant, and contradict each other.",
    "run_id": "47678562842",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.v61_link_dressed_deformations",
@@ -297,6 +297,20 @@
    "tail": "  ok Walsh 6: Abar spectrum found exactly (1 roots, all in Q or Q(sqrt5))\n  ok bridge orbit: 18 distinct lines h + c lambda; the observed ones are parity (0,1), P5 (16,4/3)^4, P3- (18,27/20)^4, P3+ (18,33/20)^4 (= s2 c-fibre table, orbit 1)\n     38 crossings at c > 0: observed-observed 0, observed-dark 14, dark-dark 24\n       observed-dark wall c = 40/33 (~1.2121): (16, 3) meets P3-\n       observed-dark wall c = 40/27 (~1.4815): (16, 3) meets P3+\n       observed-dark wall c = 24/7 (~3.4286): (16, 29/15) meets P3-\n       observed-dark wall c = 120/17 (~7.0588): (16, 29/15) meets P3+\n       observed-dark wall c = 6/(sqrt(5)/15 + 1/2) (~9.2440): (10, sqrt(5)/15 + 11/6) meets P5\n       observed-dark wall c = 8/(sqrt(5)/15 + 29/60) (~12.6501): (10, sqrt(5)/15 + 11/6) meets P3-\n       observed-dark wall c = 40/3 (~13.3333): (16, 3/2) meets P3-\n       observed-dark wall c = 6/(1/2 - sqrt(5)/15) (~17.0975): (10, 11/6 - sqrt(5)/15) meets P5\n       observed-dark wall c = 120/7 (~17.1429): (16, 22/15) meets P3-\n       observed-dark wall c = 8/(29/60 - sqrt(5)/15) (~23.9333): (10, 11/6 - sqrt(5)/15) meets P3-\n       observed-dark wall c = 8/(sqrt(5)/15 + 11/60) (~24.0671): (10, sqrt(5)/15 + 11/6) meets P3+\n       observed-dark wall c = 40 (~40.0000): (16, 7/5) meets P3-\n       observed-dark wall c = 48 (~48.0000): parity meets (16, 2/3)\n       observed-dark wall c = 8/(11/60 - sqrt(5)/15) (~233.4939): (10, 11/6 - sqrt(5)/15) meets P3+\n  ok bridge orbit: no two observed lines cross at any c > 0 (= Part 4 (c), now inside the full spectrum)\n  ok bridge orbit: 18 distinct lines, 38 crossings at c > 0 (0 observed-observed, 14 observed-dark, 24 dark-dark)\n  ok bridge orbit: the dark lines met by observed lines have multiplicities (16,3)x1, (16,29/15)x5, (16,7/5)x5, (16,3/2)x4, (16,22/15)x5, (16,2/3)x1, (10, 11/6 +- sqrt5/15)x3 each\n  ok bridge orbit: the observed-dark walls are exactly 14 distinct values (8 rational, 6 in Q(sqrt5)), listed in RESULT.md; Q85's 40/3 and 48 are two of them\n  ok bridge orbit: every one of the 64 modes except the constant history (line (0, 0), multiplicity 1) has slope > 0, so every eigenvalue of K_c except 0 is strictly increasing in c (Theorem 3(a) extends to the full spectrum)\n  ok bridge orbit: the parity line meets exactly one line at c > 0, the Walsh-4 bottom (16, 2/3), at c = 48 (the gap wall)\n\nALL 58 CHECKS PASSED in 8.6 s (sandbox or CI; exact integer/rational/symbolic arithmetic)",
    "run_id": "47677897590",
    "carried": true
+  },
+  {
+   "id": "s2.gate_a_dark_line_types",
+   "lane": "s2",
+   "problem": "P2.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s2_gate_a_dark_line_types",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 21.94,
+   "tail": "       c = 120/17 (~7.0588): P3+ meets W2 line 29/15 type {'5': 1} soft\n       c = (540/41 + -72/41*sqrt5) (~9.2440): P5 meets W1 line (11/6 + 1/15*sqrt5) type {'3': 1} RIGID\n       c = (13920/761 + -1920/761*sqrt5) (~12.6501): P3- meets W1 line (11/6 + 1/15*sqrt5) type {'3': 1} RIGID\n       c = 40/3 (~13.3333): P3- meets W4 line 3/2 type {'4': 1} RIGID\n       c = (540/41 + 72/41*sqrt5) (~17.0975): P5 meets W1 line (11/6 + -1/15*sqrt5) type {\"3'\": 1} RIGID\n       c = 120/7 (~17.1429): P3- meets W4 line 22/15 type {'5': 1} soft\n       c = (13920/761 + 1920/761*sqrt5) (~23.9333): P3- meets W1 line (11/6 + -1/15*sqrt5) type {\"3'\": 1} RIGID\n       c = (5280/41 + -1920/41*sqrt5) (~24.0671): P3+ meets W1 line (11/6 + 1/15*sqrt5) type {'3': 1} RIGID\n       c = 40 (~40.0000): P3- meets W2 line 7/5 type {'5': 1} soft\n       c = 48 (~48.0000): parity meets W4 line 2/3 type {'1': 1} RIGID\n       c = (5280/41 + 1920/41*sqrt5) (~233.4939): P3+ meets W1 line (11/6 + -1/15*sqrt5) type {\"3'\": 1} RIGID\n  ok 10 of the 14 walls have a rigid (canonically named, D-independent) dark partner; 4 have a soft partner (W2\u00b75: 24/7, 120/17, 40; W4\u00b75: 120/7)\n  ok the soft walls are 24/7, 120/17 and 40 (W2\u00b75) and 120/7 (W4\u00b75)\n  ok with A5-invariant (face-count) names only: 3 walls, 40/33 and 40/27 (P3-+ meet n_F - 5/2) and 48 (parity meets the U_h-support singlet)\n  ok the parity line meets exactly one dark line, the U_h-support singlet (16, 2/3), at c = 48\n     census over 768 classes, (W2 singlet slope < 1, W4 singlet slope < 1): {(False, False): 640, (False, True): 48, (True, False): 80}\n  ok Part 2's class-wide singlet slopes reproduce D0's lines (16, 3) and (16, 2/3)\n  ok the singlet slopes are constant on the bridge orbit\n     classes on which the parity line meets a face-count singlet at some c > 0: 128 of 768\n  ok class-wide census of the singlet slopes: W4 singlet below 1 on 48 classes, W2 singlet below 1 on 80, never both, neither on 640\n  ok bridge orbit: the A5-invariant sector of K_c (the four face-count lines (0,0), (0,1), (16,3), (16,2/3)) has exactly one level crossing at c > 0, at c = 48 (parity meets the U_h-support singlet)\n     class-wide singlet-sector crossings (Walsh block of the singlet, c*): classes {(2, Fraction(120, 1)): 80, (4, Fraction(48, 1)): 48}\n  ok class-wide: the A5-invariant sector has exactly one crossing at c > 0 on 128 classes (none on 640); c* = 48 occurs on the bridge orbit\n\nALL 44 CHECKS PASSED in 21.5 s (sandbox or CI; exact integer/rational/Q(sqrt5) arithmetic)",
+   "run_id": "47680069108",
+   "carried": false
   },
   {
    "id": "s2.gate_a_fix_first_dictionary",

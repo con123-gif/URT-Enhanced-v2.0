@@ -1,0 +1,71 @@
+Part 0: provenance, the A5 orbits on the 64 codes, and the face count
+  ok D0 = (0,2,4,6,10,9) is in the Q64 selection (the bridge orbit, 8 classes); this twirl equals s3's hidden8.abar240
+  ok all 60 code rotations commute with 240·Abar_D0 and with H: every eigenspace of (H, Abar_D0) is an A5-module
+  ok the 60 code rotations carry the engine's class labels (from the exact rotation traces), in a5_on_codes order
+  ok A5 has exactly 4 orbits on the 64 hemisphere codes; the face count n_F = M·1 is constant on each and separates them: n_F = 0, 5 on the two 12-orbits and 1, 4 on the two 20-orbits
+  ok the parity character is a function of the face count: w63(s) = (-1)^{n_F(s)}
+  ok the U_h support (40 words carrying 1 or 4 faces, histories.uh_support) is the union of the two 20-orbits
+Part 1: the Walsh x A5 multiplicity table of the code space (D-independent)
+  ok Walsh 0 = 1; Walsh 1 = 3+3'; Walsh 2 = 1+4+2·5; Walsh 3 = 2·3+2·3'+2·4; Walsh 4 = 1+4+2·5; Walsh 5 = 3+3'; Walsh 6 = 1 (exact characters of the signed code action on each block)
+  ok ten rigid components (multiplicity 1) and five soft components (multiplicity 2: W2·5, W3·3, W3·3', W3·4, W4·5); dimensions add to 64
+  ok the trivial multiplicity of the code space (4 singlets: W0, W2, W4, W6) equals the number of A5 orbits (Burnside)
+Part 2: on all 768 classes, every Abar_D is a scalar on each rigid component (D-independent eigenspaces)
+  ok the six rational rigid projectors (W0·1, W2·1, W2·4, W4·1, W4·4, W6·1) are exact idempotents (up to 64·60/dim)
+  ok every class D (768): Abar_D acts as a scalar on each of the six rational rigid components
+  ok every class D (768): the Walsh-1 and Walsh-5 compressions of Abar_D lie in span{I, Z}, the commutant of A5 on 3+3', so Abar_D is a scalar on each of the four rigid components W1·3, W1·3', W5·3, W5·3'
+     => the 10 rigid components are D-independent eigenspaces of every K_c; only the soft ones can move with D
+Part 3: the 18 lines of K_c on the bridge orbit, with exact A5 types
+  ok Walsh 0: the squarefree part of the characteristic polynomial annihilates the compression (diagonalisable)
+  ok Walsh 1: the squarefree part of the characteristic polynomial annihilates the compression (diagonalisable)
+  ok Walsh 2: the squarefree part of the characteristic polynomial annihilates the compression (diagonalisable)
+  ok Walsh 3: the squarefree part of the characteristic polynomial annihilates the compression (diagonalisable)
+  ok Walsh 4: the squarefree part of the characteristic polynomial annihilates the compression (diagonalisable)
+  ok Walsh 5: the squarefree part of the characteristic polynomial annihilates the compression (diagonalisable)
+  ok Walsh 6: the squarefree part of the characteristic polynomial annihilates the compression (diagonalisable)
+  ok bridge orbit: the 18 lines (Walsh k, lambda) and their exact A5 types (table in RESULT.md); every eigenspace is an isotypic piece, and the two 6-dim Walsh-3 lines (47/30, 43/30) are each 3+3'
+  ok no two Walsh blocks share a line (h, lambda): these are the 18 distinct lines of s2.gate_a_c_structure
+  ok bridge orbit: exactly 10 of the 18 lines are rigid components (D-independent subspaces by Part 2); the other 8 lines are eigenvectors of Abar_D0 inside the soft components (W2·5, W3·4 = P3+-, W3·(3+3'), W4·5)
+Part 4: which native objects name which lines (exact weights)
+  ok observed carriers: S5 lies on the rigid line (16, 4/3) (W2·4); S3 spreads over the two soft W3·4 lines P3+-; w63 is the rigid line (0, 1)
+  ok the face count n_F = M·1 has weight only on (0, 0) and on the Walsh-2 singlet (16, 3): n_F - 5/2 spans the dark line (16, 3) (weights 400 and 240 = |n_F - 5/2|^2)
+  ok direct check: Abar_D0 (n_F - 5/2) = 3 (n_F - 5/2)
+  ok the U_h-support indicator has weight only on (0, 0) and on the Walsh-4 singlet (16, 2/3): 1_supp - 5/8 spans the dark line (16, 2/3), the gap-wall partner of the parity line (Abar_D0 (8·1_supp - 5) = (2/3)(8·1_supp - 5))
+  ok and 8·1_supp - 5 = (-1)^{n_F}(2 n_F - 5): the Walsh-4 singlet is the parity twist of the Walsh-2 singlet
+  ok the parity twist w63·S5 of the P5 source lies exactly on the rigid Walsh-4 line (16, 3/2), the 'dark quartet' of Q85's wall c = 40/3 (Abar_D0 w63·S5 = (3/2) w63·S5)
+  ok the vertex dipole (code s -> sum of the chosen position vectors, exact over Q(sqrt5)) lies exactly on the rigid Walsh-1 line (10, 11/6 + sqrt5/15) of type 3
+  ok its Galois conjugate (the great-icosahedron embedding) lies exactly on the 3' line (10, 11/6 - sqrt5/15)
+  ok P13's Walsh-2 part V5 (the native quadrupole, rank 5) is not an eigenspace: Tr(E P13) = 25/8 on (16, 7/5) and 15/8 on (16, 29/15); it names neither soft 5-line
+  ok the face 5 carried by M (M·e_5) lies in W2·5 but spreads over both soft lines, weights 30 and 10: it names neither
+  ok the two native 5-sources in Walsh 2 split differently (30 : 10 versus 25/8 : 15/8): they are different copies of 5, and neither is an eigenvector of Abar_D0
+     face incidence M (64 x 20) sees: [(0, '0'), (10, '(11/6 + -1/15*sqrt5)'), (10, '(11/6 + 1/15*sqrt5)'), (16, '29/15'), (16, '3'), (16, '4/3'), (16, '7/5'), (18, '27/20'), (18, '33/20'), (18, '43/30'), (18, '47/30')]
+  ok M reaches only Walsh <= 3 (no Walsh-4 line, no Walsh-5 line, no parity): it sees (16, 3) and both W1 lines
+Part 5: the 14 observed-dark walls of s2.gate_a_c_structure, typed by their dark partner
+  ok exactly 14 crossings of an observed line with a dark line at c > 0 (= s2.gate_a_c_structure), 14 distinct values
+       c = 40/33 (~1.2121): P3- meets W2 line 3 type {'1': 1} RIGID
+       c = 40/27 (~1.4815): P3+ meets W2 line 3 type {'1': 1} RIGID
+       c = 24/7 (~3.4286): P3- meets W2 line 29/15 type {'5': 1} soft
+       c = 120/17 (~7.0588): P3+ meets W2 line 29/15 type {'5': 1} soft
+       c = (540/41 + -72/41*sqrt5) (~9.2440): P5 meets W1 line (11/6 + 1/15*sqrt5) type {'3': 1} RIGID
+       c = (13920/761 + -1920/761*sqrt5) (~12.6501): P3- meets W1 line (11/6 + 1/15*sqrt5) type {'3': 1} RIGID
+       c = 40/3 (~13.3333): P3- meets W4 line 3/2 type {'4': 1} RIGID
+       c = (540/41 + 72/41*sqrt5) (~17.0975): P5 meets W1 line (11/6 + -1/15*sqrt5) type {"3'": 1} RIGID
+       c = 120/7 (~17.1429): P3- meets W4 line 22/15 type {'5': 1} soft
+       c = (13920/761 + 1920/761*sqrt5) (~23.9333): P3- meets W1 line (11/6 + -1/15*sqrt5) type {"3'": 1} RIGID
+       c = (5280/41 + -1920/41*sqrt5) (~24.0671): P3+ meets W1 line (11/6 + 1/15*sqrt5) type {'3': 1} RIGID
+       c = 40 (~40.0000): P3- meets W2 line 7/5 type {'5': 1} soft
+       c = 48 (~48.0000): parity meets W4 line 2/3 type {'1': 1} RIGID
+       c = (5280/41 + 1920/41*sqrt5) (~233.4939): P3+ meets W1 line (11/6 + -1/15*sqrt5) type {"3'": 1} RIGID
+  ok 10 of the 14 walls have a rigid (canonically named, D-independent) dark partner; 4 have a soft partner (W2·5: 24/7, 120/17, 40; W4·5: 120/7)
+  ok the soft walls are 24/7, 120/17 and 40 (W2·5) and 120/7 (W4·5)
+  ok with A5-invariant (face-count) names only: 3 walls, 40/33 and 40/27 (P3-+ meet n_F - 5/2) and 48 (parity meets the U_h-support singlet)
+  ok the parity line meets exactly one dark line, the U_h-support singlet (16, 2/3), at c = 48
+     census over 768 classes, (W2 singlet slope < 1, W4 singlet slope < 1): {(False, False): 640, (False, True): 48, (True, False): 80}
+  ok Part 2's class-wide singlet slopes reproduce D0's lines (16, 3) and (16, 2/3)
+  ok the singlet slopes are constant on the bridge orbit
+     classes on which the parity line meets a face-count singlet at some c > 0: 128 of 768
+  ok class-wide census of the singlet slopes: W4 singlet below 1 on 48 classes, W2 singlet below 1 on 80, never both, neither on 640
+  ok bridge orbit: the A5-invariant sector of K_c (the four face-count lines (0,0), (0,1), (16,3), (16,2/3)) has exactly one level crossing at c > 0, at c = 48 (parity meets the U_h-support singlet)
+     class-wide singlet-sector crossings (Walsh block of the singlet, c*): classes {(2, Fraction(120, 1)): 80, (4, Fraction(48, 1)): 48}
+  ok class-wide: the A5-invariant sector has exactly one crossing at c > 0 on 128 classes (none on 640); c* = 48 occurs on the bridge orbit
+
+ALL 44 CHECKS PASSED in 21.5 s (sandbox or CI; exact integer/rational/Q(sqrt5) arithmetic)
