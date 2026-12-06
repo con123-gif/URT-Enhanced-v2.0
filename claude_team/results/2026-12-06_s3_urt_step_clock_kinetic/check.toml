@@ -1,0 +1,7 @@
+id = "s3.urt_step_clock_kinetic"
+lane = "s3"
+problem = "P3.2b"
+claim = "obstruction"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

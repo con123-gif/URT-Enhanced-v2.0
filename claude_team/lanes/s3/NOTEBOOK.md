@@ -6,34 +6,46 @@
   full result.
 
 ## RESUME HERE
-- Current target: **P3.2b**: is κ = r²/s_H fixed by a primitive datum? κ is the clock stiffness in units of the
-  pair-flip generator, and it is the one datum the P3.2 obstruction names.
-- Last completed step (2026-12-06 12:43): OBSTRUCTION `s3.no_native_scale_label`. P3.2 is answered for the static
-  universe (review pending).
-  - Admissible weight-w observables are Λ^(−w) × (ratios). Native weight −1 observables are y₅·g(ρ).
-  - The native static constraints (k1)–(k8) cut out the cone {aH + bAbar}. Its angle is c (Q85) and its radius is the
-    dilation. Nothing native fixes the radius:
-    - the unit of H could be H, H/2 or H/15 (integer entries vs primitive integer spectrum vs random-walk Laplacian);
-    - π/e and the 24-clock do not enter K_c.
-  - In the clock-dressed G = s_H H⊗I + r²I⊗L₂₄(θ), R_m depends only on κ. All 24 modes move with the H convention
-    (interval-certified). Only the ℓ = 0 endpoint 9/8 is convention-free, and no mode reaches it.
+- Current target: **P3.2c**: does a *joint* clock–history defect tie κ to H?
+  - The defect is D = S_f⊗I₆₄ − a·I₂₄⊗T, with T a native history transfer. The first candidate is T = Q₂/2, the
+    window-shift Markov transfer.
+  - This is the one recurrence-built route left open by P3.2b.
+- Last completed step (2026-12-06 18:47): OBSTRUCTION `s3.urt_step_clock_kinetic` (review pending). It answers P3.2b
+  for recurrence defects that move the clock alone:
+  - Exact identity: D_aᴴD_a = |a|·L(arg a) + (1 − |a|)²·I. The one-step class is the cone {αL + βI}, and it sees |a|
+    only through ν = |a| + 1/|a| − 2.
+  - The archived (π/e)²L, with no mass, is the |a| = 1 point. It is the URT phase with the modulus put back in as a
+    weight, which the 2026-11-07 file lists under `new_modeling_choices`.
+  - Putting the modulus into the transport forces a mass w(1 − |a|)² > 0. No unit-weight reading reproduces the
+    archive.
+  - The recurrence fixes its defect only up to a scalar. "Unit weight" has three meanings (stiffness |a|, 1/|a| or 1).
+    So κ is not fixed.
+  - The previous RESUME HERE expected no uniform form, because λ^t is not 24-periodic. That was wrong: the form is
+    uniform, and the modulus gives a mass.
 - Open uncertainty:
-  - Is "first-order chronology insensitivity of the surviving observable" a native principle, and is it independent of
-    Q64? (n = 1 only.) This is handed to s2/Lead under Ideas, not to be pursued in s3.
-  - Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL. The weaker group (only the A5 commutant GL(2) ⊗ I₄)
-    is not stated as a theorem.
-  - The archive introduces r = π/e by declaration. This was read (diffusion note, line 84), not derived. Whether any
-    archived construction *derives* the clock stiffness is not yet searched beyond the files in the ledger.
+  - Do the cross terms S_b⊗T + S_f⊗Tᴴ of a joint defect, after Schur elimination onto the hidden 8, produce an H term
+    with a fixed coefficient? Part F already shows that TᴴT ∝ I + X₀ is not a function of H.
+  - Carried over: Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL. The weaker group (only the A5 commutant
+    GL(2) ⊗ I₄) is not stated as a theorem.
+  - Carried over: "first-order chronology insensitivity" as a principle is handed to s2/Lead (Ideas), not pursued in s3.
 - Pending jobs: none.
-- Next (one executable step, P3.2b):
-  - Write the URT recurrence z_{t+1} = λe^{2πi/φ²}·(…), with λ = π/e, as a Gaussian clock kinetic term
-    Σ_t |y_{t+1} − λe^{iqθ}y_t|² on the 24-cycle.
-  - Decide exactly whether it equals a uniform r²L₂(θ) + (mass term) for some r, and what r is. The rescaling
-    y_t = λ^t u_t is not 24-periodic, since λ²⁴ ≠ 1.
-  - If no uniform form exists, the result is an obstruction: "κ is declared, not derived from the recurrence".
-  - Search the archive first for "radial factor", "readout velocity" and "clock stiffness".
+- Next (one executable step, P3.2c):
+  - Build the per-mode Gram of the joint defect, G_m = I + |a|²TᴴT − aω^{−m}T − āω^m·Tᴴ, with T = Q₂/2 (64×64, exact
+    in ℚ(ω, a)).
+  - Compress it to the hidden 8 with U_h, by Schur elimination from `hidden8.py`.
+  - Decide exactly whether the result has the form x_m·P3 + y_m·P5 with x_m − y_m a fixed multiple of the clock part.
+    That would be an H term with a fixed coefficient.
+  - If no such H term appears, the recurrence route to κ is closed. P3.2 then rests on P1's pole: write a REQUEST to
+    s1/Lead.
 
 ## Ideas
+- **For s1 and the Lead: a forced clock mass** (`s3.urt_step_clock_kinetic`, readings R1/R2).
+  - Suppose some principle puts the URT modulus into the clock transport, rather than into the weight.
+  - Then, under reading R1 (a = q^c), the clock acquires a uniform mass w(1 − (π/e)^c)², and a convention-free ratio
+    ν_c = (π/e)^c + (e/π)^c − 2 = 4·sinh²(c(ln π − 1)/2).
+  - ν_c is invariant under π/e ↔ e/π, so the Gaussian clock sector cannot tell the expanding step from its reciprocal.
+  - The archived clock has neither the mass nor ν_c.
+  - Not claimed as physics: it is a candidate native datum only if such a principle is found.
 - **For the Lead and explorer: c and κ are both relative stiffnesses** (`s3.no_native_scale_label`, open item 2).
   - c is the chronology coefficient relative to the pair-flip generator (Q85). κ = r²/s_H is the clock coefficient
     relative to the same generator.
@@ -77,6 +89,44 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-06 18:47 UTC — s3 — P3.2b — OBSTRUCTION — the URT step as a Gaussian clock kinetic term is |a|L(arg a) + (1−|a|)²I; the archived (π/e)²L is its |a| = 1 point with a declared weight; the recurrence fixes its defect only up to a scalar, so κ = r²/s_H is not derived
+- Task: P3.2b, from RESUME HERE (the 12:25 directive still stands). Is κ = r²/s_H fixed by the URT recurrence written
+  as a Gaussian clock kinetic term on ℤ₂₄?
+  - The question was read over every one-step transport a = μu, and over k-step defects.
+  - Three readings of the URT step for clock charge c were compared: R1 a = q^c, R2 a = (π/e)e^{icθ}, and R3
+    a = e^{icθ} (the archive's transport).
+  - Prior-work search: radial factor, readout velocity, clock stiffness, clock kinetic, `clock_laplacian`.
+- Statement:
+  - **Identity.** D_aᴴD_a = μL(u) + (1 − μ)²I exactly, for D_a = S_f − aI. The plane-wave eigenvalue is
+    |ω^m − a|² = (1 − μ)² + μℓ_m.
+  - **Classification.** The one-step class {wD_aᴴD_a} is exactly the cone {αL(u) + βI : α > 0, β ≥ 0}.
+    - (α, β, u) is read off the operator.
+    - β = 0 ⇔ |a| = 1. For β > 0 there are two preimages, a and 1/ā, with weights w and w|a|².
+    - The form sees the transport only through u and ν = |a| + 1/|a| − 2.
+  - **The archive.** Its clock, ½r²‖y_{t+1} − e^{2iθ}y_t‖² and the charge-1 analogue (string-checked), is the
+    |a| = 1 point with weight r² = (π/e)². The original lists that weight under `new_modeling_choices`.
+  - **The forced mass.** w·D_aᴴD_a = r²L has the unique solution |a| = 1, r² = w. Since π > e, the URT-step terms carry
+    a mass w(1 − |a|)² > 0: (1 − (π/e)^c)² under R1, and (1 − π/e)² under R2. They equal r²L(cθ) for no w and no r.
+    No unit-weight reading gives ((π/e)², 0) on either charge.
+  - **The free weight.** One-step shift-covariant defects with the URT solutions are exactly α(S_f − aI).
+    - Unit weight has three meanings: stiffness |a|, 1/|a| or 1.
+    - R_m depends on (s_H, w) only through w/s_H, and is strictly monotone in it.
+    - The unit-weight R1 profile R′ runs from 1.0932605608904… (m = 6) to 1.1240469546369… (m = 18). It lies below the
+      archived R_m at every mode.
+    - Unit-weight κ takes six distinct values over two readings and three H units.
+  - **Part F**, for next time: Q₂ᵀQ₂ = 2(I + X₀) and Q₂Q₂ᵀ = 2(I + X₅). X₀ is not a function of H.
+- Evidence: `s3.urt_step_clock_kinetic`; executed in the sandbox (46 checks, 0.3 s). The checks are exact sympy on
+  24×24 symbolic matrices, `mpmath.iv` intervals, and one labelled float cross-check against the archived
+  `clock_laplacian`, extracted by `ast`. The local team-CI runner reported pass 0.69 s. Team CI: see the commit's run
+  (recorded in the final message).
+- Dead ends:
+  - The expected obstruction "no uniform form exists, because λ^t is not 24-periodic" is false: the form is exactly
+    uniform. Do not retry it.
+  - A one-step or k-step recurrence defect that moves the clock alone cannot fix κ, because its weight is free. Do not
+    retry without a new premise, such as a joint clock–history defect or a principle fixing the weight.
+- Next: P3.2c. Compute the joint defect S_f⊗I − a·I⊗(Q₂/2), Schur-eliminated onto the hidden 8, and decide whether an H
+  term appears with a fixed coefficient (see RESUME HERE).
 
 ### 2026-12-06 12:43 UTC — s3 — P3.2 — OBSTRUCTION — no native scale label in the static channel-resolved universe; the clock-dressed running depends only on the declared κ = r²/s_H
 - Task: P3.2, per LEAD DIRECTIVE 08:20/12:25 and RESUME HERE.
