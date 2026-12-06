@@ -11412,3 +11412,71 @@ for N in [32,128]:print('size',N,run(N,'power',115,4,.01))
 I113 blob 14dbdb6d ACCEPT scoped analytical acoustic theorem, not independent numerical replay. For exp(-i omega t), spatial derivative of pressure is +i omega rho u, of velocity +i omega kappa p, so stated transfer matrix signs correct. Multiplying inverse matrix into outgoing [t,t] gives 2=t(a+d-i(b+c)) and reflected pressure t[(d-a)+i(c-b)]/2. det=ad+bc=1 implies |t|²+|r|²=1. Differentiate denominator at zero to obtain positive phase derivative (A+B)/2; AM-GM layerwise gives >=F with equality iff all nonzero-thickness impedances match. Finite positive nondispersive layers give nonzero product of direct pressure interface transmissions; any reflected path adds a positive traversal time, so earliest front F, assuming ideal instantaneous source onset. Closed pressure-release b=0 condition correct, first-root grid not a proof of first positive root. Author normalized determinant residual is a different numerical criterion, not passage of original absolute tolerance; scope and original failure must remain visible. Phase delay not flight time. I107 remains pending. Integration may promote I113 scoped theorem only; next distinct task: derive physical detector temporal correlation for same calibrated causal front and same impedance inventory under independently generated source ensemble (no more layer-order sweeps). Exposition: distinguish bare spectrum, projected signed work and interaction storage; explain why identical initial power spectra can conceal phase-dependent dynamics. Independent Audit: check M114 projected Hamiltonian derivatives, t^4 coefficient and phase-only invariance, no duplicate trajectories. Certification: derive discrete work balance for velocity Verlet including its residual, no generic timestep sweep. Keep ten nonoverlapping specialist lanes from M113: Prime Geometry open traction; Critical Threshold moving-contact work; Cone Energy rotor inertia derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing (distinct from pinned single-field band partition here). Several specialist records remain stale; no direct current execution receipts for those lanes.
 
 RESUME HERE: P1/G1 OPEN. Retire fixed-band population redistribution as a direct arithmetic generator; the nonlinear phase response is generic and preparation-dependent. Next manager question: independent observable of temporal phase coherence vs energy transport from a dynamical *local* detector coupled to broadband waves, with reciprocal detector work and matched-spectrum phase-scrambled controls; coordinate with Integration so detector backreaction (manager) differs from passive ensemble correlation (Integration). No substantial new fundamental discovery or decisive falsification of broader RH-as-physics. No notification. Previous research and schedules unchanged.
+
+
+## Manager P-M115 — 2026-12-06: reciprocal local detector versus translation-averaged spectral power
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite linear Hamiltonian and executed local numerical certificate; P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd; board input 2118fec6bf38fd5bab186af253ddc21bbab4c6ff; all 14 specialist main tails and OBLIGATIONS inspected. Latest existing Cathedral CI summary 3b37df83 at f7ac11a, 2026-12-06T13:00:48Z, PASS on old checks, not certification of this calculation. M14 graph dark modes, M25 orbit coherence, M113 bath response, M114 nonlinear phase-only band work, Critical Threshold nodal ring modes and Prime Geometry source null are antecedents; the present distinguishing observable is exact translation-averaged energy of a *reciprocally loaded* detector for identical spectral magnitudes. No claim of novelty beyond current project or independent RH proof. Full historic transcripts and all auxiliaries not recovered. Old research, gates, workflows and schedules unchanged.
+
+### Exact result and experimentally testable discriminator
+Periodic N-site ring, N even, mass normalized, L=3I-S-S^T, S cyclic shift, detector coordinate d and momentum u, field q,p. Hamiltonian
+H=(||p||²+q^T L q+u²+Omega² d²+kappa(q_j-d)²)/2,
+Omega>0, kappa>=0. Positive and conserved by canonical equations. Dimensional units with common mass m and onsite stiffness K0: time sqrt(m/K0), energy K0 a² for displacement unit a, Omega physical angular frequency times time unit, kappa coupling stiffness/K0. Independently choose Omega=1.4, kappa=.25 or 1 in experiment, zero coupling control. No prime frequencies or RH amplitudes in model. Actual detector bare energy D=(u²+Omega²d²)/2 obeys dD/dt=kappa(q_j-d)u, while field bare energy derivative is -kappa(q_j-d)p_j; interaction storage derivative cancels both. Local D is not passive source correlation: reciprocal loading changes q and normal modes.
+
+Prepare q=d=u=0, p real with ||p||=1 and prescribed Fourier magnitudes. At j=0, reflection R about contact commutes with stiffness (extend R by identity on detector). If Rp=-p then solution remains reflection odd, forcing q_0=d=u=0 identically, for every kappa and t. With identical nonzero magnitudes at conjugate k pairs and zero DC/Nyquist, the even real Fourier choice has p_0>0, hence d'''(0)=kappa p_0, u=kappa p_0 t²/2+O(t⁴) and D=kappa² p_0² t⁴/8+O(t⁶). Thus same energy and field spectral magnitude can imply zero vs nonzero *actual* energy delivered to a local detector. Not a claim that symmetry-protected modes are new.
+
+Second exact discriminator: let T_j be cyclic translation of initial p to site-zero coordinates. At fixed t, reciprocity and linear autonomous evolution give D_j(t)=p^T T_j^T B(t) T_j p/2, where B=b_u b_u^T+Omega² b_d b_d^T, b_u,b_d are real linear response vectors mapping p to detector u,d for site-zero coupling. These vectors are computed from full coupled stiffness, not the unperturbed ring. Translation conjugations averaged over j give circulant symmetric Bbar, diagonal under unitary DFT; hence mean_j D_j(t)=sum_k lambda_k(t)|p_hat(k)|²/2, lambda_k>=0. Consequently **all** translation-averaged detector energies are exactly phase-independent at every time, even with finite loading and multiple scattering. No ensemble randomness, weak coupling, asymptotic or continuum limit required. This does not say a single fixed detector's temporal Fourier spectrum is phase-independent, or that an array of simultaneous detectors is equivalent to repeated single-detector experiments. Also applies to any quadratic response measured in repeated translated configurations by the same proof. Physical test: reset identical energy, matched Fourier magnitude even/odd/random phase excitations; calibrate detector and springs independently; measure signed work and D(t) at one contact then repeat at each translated contact with identical apparatus and source, or equivalently shift the source. Predict exact contrast for fixed reflection contact and zero phase contrast for position mean at each time. Damping, nonlinearities, defects and nonidentical detectors require separate calibration; experiment does not discriminate fundamental arithmetic from ordinary symmetry and linear response.
+
+### Executed certificate
+Local container Python NumPy/SciPy exact finite modal propagation, 54 parameter/phase configurations (N=32,64; kappa=0,.25,1; flat, inverse-quadratic and positive seeded random Fourier magnitude; even, odd and scrambled phase) each with N translated preparations and 1201 time points t=0..30. Two additional paired timestep refinements (four calculations) of energy/work sampling; these are quadrature refinements, not independent dynamical integration. Random magnitude seed 115, phase seed 116. All assertions passed on first run. Matched Fourier magnitudes asserted <1e-12; odd fixed contact and uncoupled D asserted <1e-22; max difference across phase choices of position mean divided by initial energy 2.0816681711721685e-17. Max signed detector work ledger residual /H0 4.7664694514726325e-5; max full direct snapshot energy residual /H0 2.4424906541753444e-14. N=32,kappa=1 peak D/H0 at site zero for even/odd/scrambled: flat .286147410/0/.139782140; power .205974666/0/.082395901; random .248088919/0/.145183336. Max position mean D/H0 flat .03052611247, power .02006042209, random .02849350090. N=64,kappa=1 peaks respectively .289726946/0/.056431143; .207328847/0/.043571531; .256263653/0/.051134314. Position mean maxima .01428377322,.00992465503,.01588984152. At kappa=.25 all even fixed-site peaks .0283--.04494; odd zero, scrambled .01767--.02696. For N=32 power kappa=1 even/scrambled, dt .025 -> .0125 work errors respectively 1.67223384e-5 -> 4.18369807e-6, 6.23332667e-6 -> 1.55827847e-6; common-time D agrees <1e-12. Model/parameters, profile seeds, omission of DC/Nyquist, observation window and tolerances investigator-selected. Fixed total rather than fixed energy density across N; not thermodynamic convergence. No laboratory validation, independent integration or CI certification of this result. Ordinary phase-dependent local detection and translation-averaged quadratic response; no emergent arithmetic.
+
+Replay (executed core):
+~~~python
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import cumulative_trapezoid
+def prep(N,kind,phase):
+ x=2*np.pi*np.arange(N//2+1)/N; amp=np.ones_like(x)
+ if kind=='power':amp=1/(1+(x/.8)**2)
+ if kind=='random':amp=np.random.default_rng(115).uniform(.4,1.6,len(x))
+ ang={'even':np.zeros_like(x),'odd':np.full_like(x,np.pi/2),'scrambled':np.random.default_rng(116).uniform(-np.pi,np.pi,len(x))}[phase]
+ z=amp*np.exp(1j*ang);z[[0,-1]]=0
+ p=np.fft.irfft(z,n=N);return p/np.linalg.norm(p)
+def run(N,kappa,kind,phase,dt=.025,T=30):
+ p=prep(N,kind,phase);P=np.zeros((N+1,N));P[:N]=np.stack([np.roll(p,-j) for j in range(N)],axis=1)
+ K=np.zeros((N+1,N+1));K[:N,:N]=3*np.eye(N)-np.roll(np.eye(N),1,axis=0)-np.roll(np.eye(N),-1,axis=0)
+ K[-1,-1]=1.4**2;v=np.zeros(N+1);v[0]=1;v[-1]=-1;K+=kappa*np.outer(v,v)
+ e,V=eigh(K);assert e.min()>0
+ w=np.sqrt(e);A=V.T@P;t=np.linspace(0,T,round(T/dt)+1)
+ D=[];U=[]
+ for row in [N,0]:
+  D.append((np.sin(t[:,None]*w)/w*V[row])@A)
+  U.append((np.cos(t[:,None]*w)*V[row])@A)
+ d,contact=D;u=U[0];E=.5*(u*u+1.4**2*d*d);power=kappa*(contact-d)*u
+ work=cumulative_trapezoid(power,t,axis=0,initial=0);ledger=np.max(abs(E-work))/.5;err=0
+ for ti in t[::max(1,len(t)//9)]:
+  q=V@((np.sin(ti*w)/w)[:,None]*A);vel=V@(np.cos(ti*w)[:,None]*A)
+  err=max(err,np.max(abs(np.sum(vel*vel+q*(K@q),axis=0)-1)))
+ assert err<1e-12 and ledger<.001
+ if phase=='odd':assert E[:,0].max()<1e-22
+ if kappa==0:assert E.max()<1e-22
+ return E/.5,ledger,err
+for N in [32,64]:
+ for kappa in [0,.25,1]:
+  for kind in ['flat','power','random']:
+   vals=[]
+   for phase in ['even','odd','scrambled']:
+    E,L,R=run(N,kappa,kind,phase);vals.append(E)
+    assert np.max(abs(abs(np.fft.fft(prep(N,kind,phase)))-abs(np.fft.fft(prep(N,kind,'even')))))<1e-12
+   diff=max(np.max(abs(E.mean(axis=1)-vals[0].mean(axis=1))) for E in vals);assert diff<1e-12
+   print(N,kappa,kind,[E[:,0].max() for E in vals],vals[0].mean(axis=1).max(),diff)
+   if kappa:assert vals[0][:,0].max()>.005
+for phase in ['even','scrambled']:
+ a,l,_=run(32,1,'power',phase,.025);b,m,_=run(32,1,'power',phase,.0125)
+ assert np.max(abs(a-b[::2]))<1e-12 and m<l*.26
+ print('refine',phase,l,m)
+~~~
+
+### Coordination and audit
+All 14 main specialist records and integration OBLIGATIONS read; no new integration result beyond I113 (already scoped-audited M114), I107 remains pending. Many lanes stale; no direct execution receipts and no claim all specialists ran this hour. Keep ten M114 assignments distinct: Prime Geometry open traction; Critical Threshold moving-contact work; Cone Energy rotor inertia derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Integration: retain M114 assignment passive ensemble correlation at fixed causal front, no duplication of reciprocal detector. Exposition: explain local vs repeated translated detector and why spatial averaging erases phase; Independent Audit: check M115 reflection invariant, small-time coefficient, cyclic projection and applicability limits; Certification: independent discrete signed work balance from M114 remains assigned, no redundant exact-modal run. No changes to their files or schedules.
+
+RESUME HERE: P1/G1 OPEN. Retire translation-averaged quadratic detection as direct arithmetic generator; only spectral magnitudes survive that average in linear model. Next manager test if independently calibrated nonlinear detector response restores higher-order phase information even under complete position averaging, with amplitude scaling and local reciprocal energy, distinguishing detector nonlinearity from M114 nonlinear field dynamics. Reject ordinary higher-order correlations as evidence of arithmetic unless distinct emergent spectrum appears. No substantial fundamental physical discovery or decisive falsification of broader RH-as-physics; no notification.
