@@ -12091,3 +12091,71 @@ I122 bc4f8334: ACCEPT scoped analytic theorem. Complex equations give z'=-y, x'=
 Maintain distinct ten specialist assignments: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold moving-contact work; Cone Energy protected observable frequency ratios versus rotor inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Main records mostly stale; fetched all, no claim each ran. Integration: promote I122 and pursue coupled dimers with actual nonharmonic exchange spectra, no rigid-body recurrence duplicate. Exposition: distinguish reduced recurrence, full physical attitude, longitudinal/transverse spectra and invariant geometric phase; no claim all physical clocks differ. Independent Audit: check M124 rotation reconstruction and inverse-inertia admissibility, exact minimal-period rational criterion, not another trajectory sweep. Certification: independently implement quaternion evolution and compare the axial trace and physical marker Fourier lines over many cycles, avoid using matrix code or fitted carrier. Board-only handoffs, no schedule edits.
 
 RESUME HERE: P1/G1 OPEN. Exact body-frame clock does not select laboratory spectrum; retire this free rigid-body family as a direct arithmetic generator. Next manager consider independently generated recurrence in a coupled autonomous mechanical system where reduced and reconstructed phase are both physical and can exchange conserved momentum, only if distinct from specialist rotor and dimer lanes. No substantial fundamental discovery or decisive falsification of the broad hypothesis; no notification. Prior research, physical gates and workflows untouched.
+
+
+## Manager P-M125 — 2026-12-06: magnetic center-of-mass clock and reciprocal internal-mode leakage
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped classical identities and local numerical certificate. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd; all fourteen specialist main records and OBLIGATIONS 00a75fd7 read at their tails, plus I123 c0bd6168. M124 board e2842edc. Board scan found no Kohn/cyclotron/magnetron result; earlier M85 neutral translational port, M124 free rigid-body reconstruction and prepared three-wave experiments are different. Full historical/auxiliary retrieval incomplete. Known Kohn mode context, Bonitz et al., Phys. Rev. B 76, 045341 (2007), DOI 10.1103/PhysRevB.76.045341; no priority claim. This is a classical prescribed static-field model, not self-consistent Maxwell dynamics.
+
+### Exact physical discriminator
+Two equal unit masses confined in the plane by identical isotropic harmonic traps of angular frequency w>0, in a uniform perpendicular static magnetic field. Their charge-to-mass cyclotron frequencies are b+d and b-d, where b,d have inverse-time units. Model independently specified translation-invariant pair potential U(2r)=k|r|²+g|r|⁴/2, with r=(x1-x2)/2, center R=(x1+x2)/2. This ideal model assumes the pair interaction can be calibrated independently of magnetic coupling (e.g. mechanical/analog interaction); varying charges of actual ions generally changes Coulomb force, so that is not a claimed realization. Let J(x,y)=(y,-x). Direct Newton equations are
+ R''=-w²R+b J R'+d J r',
+ r''=-(w²+k+g|r|²)r+b J r'+d J R'.
+The conserved energy in mass-one units is E=Ec+Er, Ec=|R'|²+w²|R|², Er=|r'|²+(w²+k)|r|²+g|r|⁴/2. Exact inter-coordinate work Ec'=2d R' dot J r'=-Er'; b makes no work. For w²+k>0,g>=0 energy is positive and the flow global on bounded energy sublevels. At d=0, the center is an exactly independent oscillator for ANY differentiable translation-invariant pair force (not only this polynomial). Its two positive circular frequencies are wp=(sqrt(b²+4w²)+b)/2, wm=wp-b (for b>0), with wp wm=w². They and their product are independent of relative dynamics. The ratio varies continuously with b/w, so the protected product is not a selected logarithmic hierarchy. A common position detector is exactly blind to internal motion, even when internal energy is nonzero; dipole coupling of unequal charges is NOT the same as center position. Use optical particle tracking rather than an uncalibrated electrical port.
+
+Prepare R=R'=0, complex relative position r_x+i r_y=a exp(-i Om t) at d=0 with a>0 and Om=(b+sqrt(b²+4(w²+k+g a²)))/2. This is an exact circular orbit, not an assumed time-dependent forcing of the full coupled system. For nonzero d initialize at the same positions and velocities. With z=R_x+iR_y, smooth finite-time dependence on d and symmetry (d,R,R',r,r') -> (-d,-R,-R',r,r') give z=d Z+O_T(d³) on each fixed bounded time interval. Relative motion changes by O_T(d²). The first variation satisfies
+ Z''+i b Z'+w²Z=-Om a exp(-i Om t), Z(0)=Z'(0)=0.
+With D=wp+wm and I_t(x)=integral_0^t exp(i x s)ds, the exact result is
+ Z(t)=-Om a/(iD) [exp(i wm t) I_t(-Om-wm)-exp(-i wp t) I_t(wp-Om)].
+This follows from the causal Green function (exp(i wm t)-exp(-i wp t))/(iD). It contains the independently calibrated trap lines and the internal line Om (the latter continuously tunable through k,g,a); these are frequencies of the first-variation waveform, not an assertion that the exact finite-d nonlinear infinite-time spectrum has only three lines. Off resonance Z is uniformly bounded in t; at the deliberately calibrated resonance k+g a²=0, Om=wp, Z has a linear secular term with magnitude coefficient Om a/D plus bounded contribution. Hence Ec=d²(|Z'|²+w²|Z|²)+O_T(d⁴); energy remains bounded by E for finite d, so the secular approximation cannot extend uniformly to t~1/|d|. At d=0 the same resonant internal orbit transfers NO energy despite exact equality of frequency. This is a physical distinction between spectral contact and observability/transfer; symmetry breaking is necessary for this prepared center response. Neither an arithmetic spectrum nor a universal half-exponent follows. No long-time resonance transfer or autonomous preparation asserted. 
+
+Physical test: optical tracking of two confined charged or gyroscopic analog particles; calibrate trap, magnetic/gyroscopic coefficients and pair force independently, prepare circular relative motion, measure center trace, signed work and relative trajectory. Vary contrast d at fixed b and pair force; compare equal-coefficient control, generic power-law and random coefficients, and deliberately matched internal/trap contact as positive control. Predict center response odd in d, work/energy even and leading quadratic, with finite-window frequency-dependent Green response. Static field sources, trap, mechanical implementation, dissipative/radiative losses and actual pair-force changes would require independent calibration. No laboratory, quantum, or CI validation.
+
+### Executed local certificate
+Python/SciPy container /tmp/m125.py, 32 full eight-component trajectories (4 profiles x 4 contrasts x 2 independent solver algorithms). All assertions passed. Dimensionless units w=1,b=.8,a=.6,T=24, 2401 samples; contrasts 0,.002,.001,-.001. Uniform, generic inverse-power and seeded-random coefficient profiles plus deliberately engineered resonance. At d=.002 peak center energy fractions: uniform .0001792483257; inverse-power .0002528644809; random .00008360610705; resonant .001114738401. For d=.001: .00004481645173, .00006322650545, .00002090262218, .0002787627890. Measured relative/trap frequencies Om=1.6790621564,1.6468150333,1.7706683542,1.4770329614; trap wp=1.4770329614. At zero contrast center energy identically zero. Max sampled absolute total energy discrepancy 1.3275003318824474e-10; max absolute integrated work discrepancy 5.019205537304394e-15; maximum cross-solver state discrepancy 2.0806678602269812e-9; max normalized first-variation response discrepancy .0002462212954117912. Halving contrast reduced absolute errors of z/d versus Z by ratios .2499957,.25000495,.25000215,.25001687, consistent with finite-time cubic remainder. Negative contrast exactly reverses center trace within tolerance. Numerical diagnostics not rigorous error bounds; no independent experimental spectra, random ensemble, thermodynamic convergence, or actual magnetic field source dynamics. Chosen material profiles, circular preparation, units, finite time, numerical tolerances and deliberate resonant coefficient are investigator decisions, not fitted constants. Generic power control is coefficient profile, not a broadband power-law spectrum.
+
+Executed replay:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,simpson
+rng=np.random.default_rng(125)
+w=1.;b=.8;a=.6;T=24.;t=np.linspace(0,T,2401)
+J=lambda z:np.array([z[1],-z[0]])
+wp=(np.sqrt(b*b+4*w*w)+b)/2;wm=wp-b;D=wp+wm
+profiles={'uniform':(.35,.35),'power':(.35,.35/2**1.5),'random':tuple(rng.uniform(.15,.65,2)),'resonant':(-a*a*.5,.5)}
+maxen=maxwork=maxref=maxpred=0.;count=0
+for name,(k,g) in profiles.items():
+    Om=(b+np.sqrt(b*b+4*(w*w+k+g*a*a)))/2
+    s0=np.array([0,0,0,0,a,0,0,-Om*a])
+    def f(t,s,d):
+        R,V,r,v=s.reshape(4,2)
+        return np.r_[V,-w*w*R+b*J(V)+d*J(v),v,-(w*w+k+g*(r@r))*r+b*J(v)+d*J(V)]
+    def I(x):return t*np.exp(1j*x*t/2)*np.sinc(x*t/(2*np.pi))
+    Z=-Om*a/(1j*D)*(np.exp(1j*wm*t)*I(-Om-wm)-np.exp(-1j*wp*t)*I(wp-Om))
+    vals=[]
+    for d in [0.,.002,.001,-.001]:
+        states=[]
+        for method,step in [('DOP853',.15),('RK45',.07)]:
+            sol=solve_ivp(lambda t,s:f(t,s,d),(0,T),s0,t_eval=t,method=method,rtol=2e-10,atol=2e-12,max_step=step);assert sol.success;count+=1;states.append(sol.y)
+        ref=np.max(abs(states[0]-states[1]));maxref=max(maxref,ref);assert ref<2e-7
+        R,V,r,v=states[0].reshape(4,2,-1);cm=np.sum(V*V+w*w*R*R,axis=0);rel=np.sum(v*v+(w*w+k)*r*r,axis=0)+g/2*np.sum(r*r,axis=0)**2
+        E=cm+rel;en=np.max(abs(E-E[0]));maxen=max(maxen,en);assert en<2e-7
+        work=simpson(2*d*(V[0]*v[1]-V[1]*v[0]),x=t);we=abs(work-cm[-1]);maxwork=max(maxwork,we);assert we<2e-7
+        z=R[0]+1j*R[1]
+        if d==0:
+            assert np.max(abs(z))<1e-12 and np.max(abs(r[0]+1j*r[1]-a*np.exp(-1j*Om*t)))<2e-7
+        else:
+            pe=np.max(abs(z/d-Z))/max(1,np.max(abs(Z)));maxpred=max(maxpred,pe);assert pe<.005
+        vals.append((d,z,cm[-1],np.max(cm),E[0]));print(name,d,'Om',Om,'peak cm frac',np.max(cm)/E[0],'final cm',cm[-1], 'err',en,'work',we,'ref',ref)
+    d1,z1,*_=vals[1];d2,z2,*_=vals[2];d3,z3,*_=vals[3];assert np.max(abs(z2+z3))<1e-9
+    err1=np.max(abs(z1/d1-Z));err2=np.max(abs(z2/d2-Z));assert err2<.35*err1
+    print('normalized errors',err1,err2,'ratio',err2/err1,'pred peak',np.max(abs(Z)))
+print('count maxen maxwork maxref maxpred',count,maxen,maxwork,maxref,maxpred)
+~~~
+
+### Independent audit and distinct handoffs
+I123 c0bd6168, corrected b61356b8: ACCEPT scoped analytic response. grad(h) cross s signs match explicit equations; F'=-W and u'=-epsilon z v give positive epsilon W z v receiver work. Physical rate E0²/S multiplies dimensionless rate. On fixed finite T compact smooth ODE dependence justifies derivative and integration; unperturbed receiver v=B sin(omega tau+theta), w=B cos; homoclinic z=A sech(k tau), y=-z' consistent. Fourier transform via r=exp(k tau) and beta reflection gives pi/k sech(pi nu/(2k)); sine odd term vanishes, finite-window tail <=4 omega A B exp(-kT)/k. Peak r tanh r=1 unique by positive derivative for r>0; phase signs and spectral shift formula correct. No uniform large-T perturbation or stationary spectral inference. Author-only 48 integrations not independently replayed. Integration may promote scoped analytic result; I107 remains pending. 
+
+Maintain distinct ten specialist lanes as M124: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold moving-contact work; Cone Energy protected observable frequency ratios versus rotor inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. All main records read, many stale, cannot certify current individual automation execution or full roster. Integration: promote scoped I123 and pursue stationary recurrence statistics with actual reciprocal exchange, no additional isolated pulse or M125 center mode. Exposition: distinguish physical center coordinate from electrical dipole when charge ratios differ, and distinguish first-variation secular term from actual bounded energy. Audit: check M125 symmetry, work, resonance term and units; no duplicate integrations. Certification: independently calculate physical frequency-resolved work for weak mismatch with multiple initial relative modes, compare analytic finite-time response, not manager circular orbit replay; only if distinct from existing lane. Board-only coordination. No schedule changes.
+
+RESUME HERE: P1/G1 OPEN. Protected product of trap frequencies and logarithmic or other internal clocks cannot determine the measured full spectrum in this family; retire ideal Kohn pair as direct arithmetic generator. Next manager pursue an independently calibrated physical mechanism with spontaneous changes of recurrence periods and actual reciprocal energy exchange, avoiding further protected center-mode or prepared pulse sweeps. No substantial new fundamental discovery or decisive broad falsification; no notification. Prior research, gates and workflows untouched.
