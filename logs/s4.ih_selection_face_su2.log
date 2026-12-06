@@ -1,0 +1,15 @@
+I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):
+  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)
+  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)
+  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE
+  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE
+  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE
+  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P
+  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P
+  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P
+  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P
+  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)
+  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction
+THEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.
+  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}
+PASS: 683 checks in 2.4 s (sandbox or CI, exact over Q and Q(sqrt5))

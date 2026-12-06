@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T12:47:41Z",
- "run_id": "47651150750",
- "sha": "4a401f418dbcab06f4c6037370baf2ed8f457a25",
+ "time": "2026-12-06T13:06:57Z",
+ "run_id": "47652983911",
+ "sha": "258debdd2c6b35ca2ec5a7043a1d29e8a7475209",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
-   "tail": "team structure: 8 lanes, 34 checks, 1 jobs, 0 violations",
-   "run_id": "47651150750",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 35 checks, 1 jobs, 0 violations",
+   "run_id": "47652983911",
    "carried": false
   },
   {
@@ -380,7 +380,7 @@
    "wall": 1.31,
    "tail": "  ok A_pair = 15I - H is the 0/1 adjacency of a 15-regular graph: H = D - A (combinatorial Laplacian), H/15 = I - A_pair/15 (random-walk Laplacian, A_pair/15 row-stochastic)\n  ok Walsh basis: W H W = 64 diag(2k(6-k)); spec H = {0^2, 10^12, 16^30, 18^20}\n  ok gcd of spec H = 2 (so spec(H/2) = {0,5,8,9}, primitive)\n  ok entries of H are {15, -1, 0}, gcd 1 (so H/2 has the entry 15/2)\n  ok {s: spec(sH) integral} = (1/2)Z>0 (primitive s = 1/2), {s: sH integral} = Z>0 (primitive s = 1): rules disagree\n  ok c = 0: y5 = 1/16, 1/8, 15/16 under the three conventions; rho = 9/8 in all three\nPart D: no modulus and no clock in the static configuration\n  ok Q2[h, h'] = 1 iff h' = 2h + b mod 64, b in {0,1}: the 6-bit window shift (symbolic doubling map)\n  ok Q2^6 = J (so Q^6 = J/64): no real parameter enters Q\n  ok H and 240*Abar are 64x64 integer matrices: K_c is in (1/240)Z^(64x64)[c]; no slot for pi/e or a clock factor\nPart E: the clock-dressed extension runs only through kappa = r^2/s_H\n  ok R(t s_H, t r^2) = R(s_H, r^2): R depends on (s_H, r^2) only through kappa = r^2/s_H\n  ok dR/ds_H = 2 r^2 l/(16 s_H + r^2 l)^2 > 0 for l > 0\n  ok 2/phi^2 = 3 - sqrt5 is irrational, so 2 theta - 2 pi m/24 is never in 2 pi Z: l_m > 0 for every m\n  ok interval lower bound: min_m l_m > 7.657918e-03 > 0 (all 24 modes)\n  ok all 24 modes: R_m(H/15) < R_m(H/2) < R_m(H) with disjoint intervals (r = pi/e held fixed)\n  ok archive convention s_H = 1: min at m = 6, max at m = 18\n  ok archive range reproduced: R_6 = [1.09375324868301572, 1.09375324868301572], R_18 = [1.12492013913953492, 1.12492013913953492]\n  ok R_m < 9/8 = R(l = 0) = rho(0) at every clock mode, in every convention: the convention-free endpoint is not a mode\n  (kappa values, archive r = pi/e: s_H = 1 -> kappa = r^2 = [1.33570570705, 1.33570570705] ; s_H = 1/2 -> 2 r^2; s_H = 1/15 -> 15 r^2)\nPASS s3.no_native_scale_label: 48 checks, 0.8 s\nProved (sandbox): admissible weight-w observables are Lambda^(-w) x (ratios); the native static constraint set is a\ncone, H's unit is not fixed by integrality (H vs H/2) or by the graph (H, H/2, H/15); pi/e and the 24-clock do not\nenter the static configuration; the clock-dressed running depends only on kappa = r^2/s_H and moves at all 24 modes\nwith the H convention. => No native observable of the static channel-resolved universe carries a scale label.",
    "run_id": "47651150750",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.observable_axiom_classification",
@@ -479,6 +479,20 @@
    "tail": "  ok    trace form on 3' + 5 has signature (5, 3): indefinite, so 3' + 5 cannot sit in a compact subalgebra\n  ok    Killing form of the subalgebra 3 is negative definite (it is su(2))\n  ok    Killing form of the subalgebra 3' is negative definite (it is su(2))\nE7  the outer automorphism swaps 3 and 3'\n  ok    tau = (1 2) normalises A5\n  ok    Ad(tau) maps each isotypic component x onto component swap(x) (3 <-> 3')\n  ok    bracket table symmetric under 3 <-> 3'\nE8  sl(3) irreducible representations of small dimension (Weyl dimension formula)\n  ok    irreps of dimension <= 4: only (0,0) [1], (1,0) [3], (0,1) [3bar]\n  ok    dimension is increasing in m and n, so the search range is exhaustive\n  ok    4-dim representations: 4x1, 3+1, 3bar+1; the only self-conjugate one is 4 x trivial\nE9  P4.2 set-up: equivariant antisymmetric brackets on V = 1 + 3 + 3' + 5\n  ok    Lambda^2 V = 5x3 + 5x3' + 4x4 + 4x5 (no trivial summand)   [1:0, 3:5, 3':5, 4:4, 5:4]\n  ok    dimension count: sum mult x dim = 66 = C(12, 2)\n  ok    dim Hom_A5(Lambda^2 V, V) = 14; no equivariant bracket has a component on 1\nN   the archived registry (charged_gauge_join_operators.npz, float64)\n  ok    archived A5_permutations = the same 60 permutations in the same order\n  ok    N1 archived A5_V4 = T rho T^-1 (the hidden quartet is this representation)   [3.3e-16]\n  ok    N2 archived End(4) projectors [1,3,3',4,5] = exact projectors transported by T   [3.3e-16]\n  ok    N3 registry Y = I/2 is central\n  ok    N3 registry W1..W3 close on their own span (su(2))   [5.3e-16]\n  ok    N3 registry colour C1..C8: max |4_g component of [C_a, C_b]| is far from 0   [max 0.8807, pairs with nonzero 4_g part 30/64]\n  ok    N3 best real multiple of the archived su(3) bracket misses [C_a, C_b] (relative residual > 0.5)   [lambda -0.0833, relative residual 0.9974]\ntime 2.0 s\nRESULT (executed): in End(4) = gl(4,R) of the hidden quartet, the A5-invariant Lie subalgebras are exactly 0, 1, 3, 3', 1+3, 1+3', 3+3', 1+3+3', sl(4), gl(4). The colour-typed 3'+5 is not closed ([3',5] has a nonzero 4_g component); its Lie closure is sl(4,R). The 12 gauge-typed generators generate all of gl(4,R).",
    "run_id": "47624253194",
    "carried": true
+  },
+  {
+   "id": "s4.ih_selection_face_su2",
+   "lane": "s4",
+   "problem": "P4.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s4_ih_selection_face_su2",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 2.48,
+   "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 683 checks in 2.4 s (sandbox or CI, exact over Q and Q(sqrt5))",
+   "run_id": "47652983911",
+   "carried": false
   }
  ],
  "registry_problems": []
