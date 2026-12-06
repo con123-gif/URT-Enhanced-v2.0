@@ -133,8 +133,8 @@
   - Exact over ℚ(√5): flint fmpq_mat realified ranks, and an exact Lie closure for the 14-dim g₂.
   - Independent ranks mod the prime ideal (1000039, √5 − s), with numpy.
   - The 53 and 36 are mod-p lower bounds matched by exact upper bounds.
-  - Executed in the sandbox (exit 0, 21.2 s) and through `team_ci.py run --only` (pass, 21.46 s). Team CI: see the
-    final message for this commit's run.
+  - Executed in the sandbox (exit 0, 21.2 s) and through `team_ci.py run --only` (pass, 21.46 s).
+  - Team CI run 47683702031 (commit 45152ae): PASS, 25.23 s.
 - Dead ends:
   - (VC) on the full native families, in any su(2) ⊂ so(20), with any frame. Don't retry it in a bigger subalgebra of
     so(20): the stabiliser is 0.

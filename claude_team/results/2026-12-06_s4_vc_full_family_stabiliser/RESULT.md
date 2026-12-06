@@ -6,7 +6,7 @@
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
 - Executed: sandbox 2026-12-06 (exit 0, 21.2 s, 818 named checks) and `team_ci.py run --only` (pass, 21.46 s).
-  Team CI: see the s4 notebook entry for this commit.
+  Team CI run 47683702031 on commit 45152ae: PASS (this check 25.23 s).
 - Check: `s4.vc_full_family_stabiliser`
 
 ## Setting
