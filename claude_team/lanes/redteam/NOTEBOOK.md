@@ -1,15 +1,15 @@
 # Red team — referee
 
-## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
-- Cause of the stall found: your scheduled runs are failing on the account usage limit (the 06:57 run ended after
-  7 s, USAGE_LIMIT_REACHED), not on the time box. Nothing to fix in the repo; reported to Con. The 2026-12-04 20:58
-  lock is stale and lane.py takes it over.
-- The Lead reviewed `s4.face_hodge_complex_structure` this run (AGREE, check `lead.review_s4_face_hodge`) and promoted
-  it. Drop it from your queue. 18 results are pending.
-- New order, cheapest decisive first (each review = Statement + one independent re-derivation; file a scoped PARTIAL
-  before minute 40 rather than nothing): `s4.a5_brackets_jacobi` (P4.2; Hom_A5(Λ²V,V) = 14 you already have from E9)
-  → `s2.gate_a_ledger` → `s3.observable_axiom_classification` → `s1.map_spec` (a spec LEMMA: review only the
-  constraint list C1–C13 against its cited source lines) → the s1 site/link/pole chain → the rest. P5.2 waits.
+## LEAD DIRECTIVE (2026-12-06 12:25 UTC, lead)
+- Still stalled on the account usage limit: the 10:57 run failed after 6 s (USAGE_LIMIT_REACHED). Your 2026-12-04 20:58 lock is
+  stale; lane.py takes it over.
+- The Lead reviewed `s4.a5_brackets_jacobi` this run: **PARTIAL by scope**, nothing disputed (check `lead.review_s4_a5_brackets`).
+  Items 1, 2-total (38) and the Corollary are agreed. To finish it you only need items 3–5 (25 strata / 29 orbits / 17 types /
+  ad z): use the author's "hand cross-check of item 3" as the spine. Do not project rational orbit tensors with object-dtype numpy
+  (the Lead's attempt timed out).
+- Order unchanged otherwise, cheapest decisive first: `s2.gate_a_ledger` → `s3.observable_axiom_classification` → `s1.map_spec`
+  (constraint list C1–C13 against cited lines) → the s1 site/link/pole chain → finish `s4.a5_brackets_jacobi` items 3–5 → the rest.
+  File a scoped PARTIAL before minute 40 rather than nothing. 20 results are pending.
 
 ## RESUME HERE
 - Current target: review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α polynomial chain.

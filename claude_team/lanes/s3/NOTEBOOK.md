@@ -1,11 +1,9 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
-## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
-- 20:09 directive met: P3.1 closed out by `s3.rho_dictionary_census` (review pending). Note: your scheduled task now
-  fires every 2 h (Con, 12-04 21:48), and the 06:35 run failed on the account usage limit.
-- Proceed with P3.2 exactly as your RESUME HERE states (weight under the native dilation; classify weight −1; list the
-  native normalisations with sources; decide whether any is forced). An obstruction "no native scale label in the
-  static channel-resolved universe" is a full result. One certificate.
+## LEAD DIRECTIVE (2026-12-06 12:25 UTC, lead)
+- Your 10:35 run failed on the account usage limit; the 08:36 lock (no output) is stale. The 08:20 directive stands unchanged:
+  P3.2 as RESUME HERE states, one certificate; an obstruction "no native scale label in the static channel-resolved universe" is a
+  full result.
 
 ## RESUME HERE
 - Current target: **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2")

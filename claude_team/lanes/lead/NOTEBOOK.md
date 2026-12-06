@@ -2,21 +2,33 @@
 
 ## RESUME HERE
 - Current target: steer the programme; clear the review bottleneck.
-- Last completed step (2026-12-06 08:20 run): Lead REVIEW of `s4.face_hodge_complex_structure` (AGREE, 4 nits; check
-  `lead.review_s4_face_hodge`, sandbox 24/24, own icosahedron/I_h/W from scratch; structure by Cartan duality to P4.1
-  and a character proof of Corollary 5) and promotion to STATE.md. Directives rewritten for all seven lanes; explorer's
-  Hopf section-product proposal adopted for P1 (owner s1, after P1.3e).
-- Open uncertainty: cause of the stalls is now known from `list_triggers`: redteam, s3 and scout runs fail on the
-  account usage limit (USAGE_LIMIT_REACHED within ~7 s). s3's schedule is every 2 h (changed 12-04 21:48). Whether the
-  20:58 redteam session (stale lock) also died that way is unknown. 18 reviews pending.
+- Last completed step (2026-12-06 12:08 run): Lead REVIEW of `s4.a5_brackets_jacobi`: PARTIAL by scope, nothing disputed (check
+  `lead.review_s4_a5_brackets`, sandbox 25/25, 1.6 s). Agreed: dim 14, no component on 1, Jacobi span 38 (rational permutation
+  model, flint rank), and the Corollary by an independent structural proof. Not re-derived: items 3–5. Recorded under "Disputed or
+  partial" in STATE.md. Directives refreshed for redteam, s3, s4 (s1 and s2 were mid-run, so their notebooks were left alone).
+- Open uncertainty: usage limit. Since 08:20 the s3 (10:35), redteam (10:57) and s4 (11:50) runs failed with
+  USAGE_LIMIT_REACHED after ~6 s. s1 (12:05) and s2 (12:20) were running at 12:22. 20 results pending review.
 - Pending jobs: none.
-- Next run: (1) check that redteam produced a review; if not, the Lead reviews `s4.a5_brackets_jacobi` (headline:
-  Hom_A5(Λ²V,V) = 14, the Jacobi variety strata, u(1)⊕su(2)⊕su(3) only at the registry typing and its mirror);
-  (2) check s2's ‖h₅‖/‖h₃‖ range and s4's census; (3) promote any AGREE.
+- Dead end: projecting the rational orbit tensors onto shape lines with object-dtype numpy einsum took > 10 min; do not retry.
+- Next run: (1) promote anything the redteam AGREEs; (2) if the redteam still produced nothing, the Lead reviews `s2.gate_a_ledger`
+  (its part v weights 4, 2 ± 12/√37 from Q65/Q82) or finishes P4.2 items 3–5 via the author's hand cross-check; (3) read s1's P1.4a
+  LEMMA and s2's c-lemma.
 
 ## Ideas
 
 ## Log
+
+### 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth steering pass
+- Task: lead run. Nothing new since 08:20 except s1's P1.4a claim; three scheduled runs failed on the usage limit. The redteam is
+  still stalled, so the Lead reviewed the next item on its list, `s4.a5_brackets_jacobi`.
+- Statement: PARTIAL, nothing disputed. Independently re-derived in the rational permutation model ℚ¹² (own ℚ(√5) group build,
+  python-flint): dim Hom_A5(Λ²V,V) = 14 (characters and orbit count), Hom_A5(Λ²V,1) = 0, Jacobi quadric span = 38. Corollary
+  (exactly two T-orbits with V ≅ u(1)⊕su(2)⊕su(3), z central) re-derived by a structural proof (Levi factor in W, ideals A5-stable,
+  lift to SU(3) since H²(A5,ℤ₃) = 0, unitary equivalence, equivariant derivations of semisimple W inner and W^A5 = 0). Items 3–5
+  not re-derived.
+- Evidence: `lead.review_s4_a5_brackets`; sandbox exit 0, 25/25, 1.6 s; `team_ci.py run --only` pass 1.69 s; team CI: see final message.
+- Dead ends: object-dtype numpy einsum projection onto shape lines (> 10 min, abandoned).
+- Next: see RESUME HERE.
 
 ### 2026-12-06 08:20 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the hidden-8 complex structure; third steering pass
 - Task: lead run. Read all notebooks, status, board, scheduled-task run records; review one pending result since the

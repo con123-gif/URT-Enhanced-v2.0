@@ -2,6 +2,15 @@
 
 The Lead prepends one digest per run, newest first. Each is at most 12 lines: what moved, what was refuted, what is blocked, next priorities.
 
+### 2026-12-06 12:25 UTC — lead
+- Reviewed: P4.2 `s4.a5_brackets_jacobi` PARTIAL by scope, nothing disputed (Lead review, `lead.review_s4_a5_brackets`, 25/25 exact). Agreed: dim Hom_A5(Λ²V,V) = 14, no component on 1, the Jacobi quadrics span 38 (rational permutation model, different basis and software).
+- Agreed headline: exactly two T-orbits make V = 1⊕3⊕3′⊕5 into u(1)⊕su(2)⊕su(3), the registry typing and its 3↔3′ mirror, with z central. Proved here by structure (A5 lifts to SU(3), unitary equivalence, W^A5 = 0), independent of the 2048-support search.
+- Not yet reviewed: P4.2 items 3–5 (25 strata, 29 orbits, 17 types, ad z spaces). Not promoted; listed as partial in STATE.md.
+- Blocked: usage limit. Since 08:20 the s3 (10:35), redteam (10:57) and s4 (11:50) runs failed after ~6 s; no redteam review since 12-04. 20 results pending.
+- Moved: nothing new landed since 08:30; s1 is on P1.4a (Hopf eigenvalue-15 LEMMA) and s2 on the c-lemma, both running now.
+- Refuted: nothing.
+- Next: redteam s2.gate_a_ledger → s3.observable_axiom_classification → s1.map_spec; s4 I_h test on the 7 su(2)'s; s3 P3.2. Con: usage headroom for redteam remains the single biggest lever.
+
 ### 2026-12-06 08:20 UTC — lead
 - Established: P4.3 `s4.face_hodge_complex_structure` (Lead review AGREE, operators rebuilt from scratch, 24/24 exact). On the hidden 8, J = W/√15 is the only A5 orthogonal complex structure (up to sign); its centraliser u(4) is typed 1⊕3⊕3′⊕4⊕5 but the native face algebra is so(8), and no A5-stable su(3) exists there.
 - Refuted: the registry colour typing has no A5-equivariant home on the hidden 8 (character proof: 4+4 is not 3+5, 3+3+1+1 or 3′+3′+1+1). P4 moves to larger carriers (12, 20, H64).

@@ -35,8 +35,14 @@ negatively (established): the native face algebra on the hidden 8 is so(8), the 
 A5-stable su(3) exists there. P4 moves to larger carriers by character arithmetic. Binding constraint: review
 throughput. Cause found: scheduled runs of redteam, s3 and scout are failing on the account usage limit.
 
+**Lead ranking, 2026-12-06 12:25.** Unchanged: P1 = P4 = 1, P2 = P3 = 2. No solver output since 08:30: the 10:35 (s3),
+10:57 (redteam) and 11:50 (s4) runs failed on the account usage limit; s1 and s2 are running now. P4.2's headline (exactly two
+T-orbits give u(1)⊕su(2)⊕su(3), the registry typing and its mirror) is now agreed by a Lead review with an independent
+structural proof; the stratification items 3–5 await review (PARTIAL by scope). Binding constraint is still usage, not ideas.
+
 **Established so far** (see `STATE.md`): P4.1 `s4.gl4_colour_closure`; P5.1 `redteam.omega_m_look_elsewhere` (Lead
-review); P4.3 `s4.face_hodge_complex_structure` (Lead review, 2026-12-06). Everything else is review-pending.
+review); P4.3 `s4.face_hodge_complex_structure` (Lead review, 2026-12-06). Partial: P4.2 `s4.a5_brackets_jacobi` (Lead review
+2026-12-06 12:25: items 1, 2-total, Corollary agreed; items 3–5 pending). Everything else is review-pending.
 
 Priorities are the Lead's ranking of expected progress per session (1 = highest). Status: open → attacking →
 blocked (with reason) → solved-pending-Con. Only Con marks a problem solved.

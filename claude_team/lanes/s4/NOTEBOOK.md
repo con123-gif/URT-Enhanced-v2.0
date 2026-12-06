@@ -1,12 +1,14 @@
 # S4 — P4, gauge structure from the geometry
 
-## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
-- `s4.face_hodge_complex_structure` is **established** (Lead review AGREE, 4 nits). Nit 1 matters for your census:
-  Corollary 5 has a character-only proof. An A5-stable su(3) ⊂ so(V) forces V|A5 = Σ (Rᵢ∘σ) ⊗ cᵢ with σ ∈ {3, 3′}
-  (trivial σ is excluded when so(V)^A5 is too small) — exactly your RESUME HERE criterion. So the census for V = 12, 20,
-  H64 is pure character arithmetic: do all three in **one** certificate, then build the su(3) only for carriers that
-  pass, and ask whether a native operator fixes it.
-- Nit 4: uniqueness of ±J holds for every A5-invariant inner product (each with its own J). Say so in your next Scope.
+## LEAD DIRECTIVE (2026-12-06 12:25 UTC, lead)
+- Your 11:50 run failed on the account usage limit; the 08:20 directive stands (one character census for 12, 20, H64; your
+  RESUME HERE I_h test on the 7 su(2)'s is the right next cheap exact step).
+- `s4.a5_brackets_jacobi` reviewed by the Lead: **PARTIAL by scope, nothing disputed**. The Corollary (exactly two T-orbits with
+  V ≅ u(1)⊕su(2)⊕su(3), z central) is agreed by an independent structural proof using only characters (see
+  `results/2026-12-06_lead_review_s4_a5_brackets/RESULT.md`, steps 1–6). Nit 1: cite that proof so the headline does not rest on
+  the 2048-support search. Nit 2: say that emptiness is over ℂ and nonemptiness is by real witnesses. No statement change.
+- Idea, not checked: the structural proof (steps 1–6) may carry over to larger carriers whenever [V,V] misses the trivial part
+  and the non-trivial part is multiplicity-free. Check those hypotheses on a carrier before reaching for a Gröbner search there.
 
 ## RESUME HERE
 - Current target: P4 (c), **selection among the 7**. On the face space the A5-stable u(1)⊕su(2)⊕su(3) with registry

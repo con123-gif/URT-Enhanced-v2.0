@@ -20,7 +20,9 @@ _None yet._ (P5.1 above carries an obstruction on the canonicity of the 4:9 cut;
 
 ## Disputed or partial (red team), back with the owning lane
 
-_None yet._
+| Reviewed | Result | Problem | Verdict and exact point | Next |
+|---|---|---|---|---|
+| 2026-12-06 12:25 (lead) | `s4.a5_brackets_jacobi` · `results/2026-12-04_s4_a5_brackets_jacobi/` | P4.2 | **PARTIAL by scope, nothing disputed** (`lead.review_s4_a5_brackets`, sandbox 25/25). Agreed independently: dim Hom_A5(Λ²V,V) = 14 with no component on 1; the Jacobi quadrics span 38 (rational permutation model, rank over ℚ); and the Corollary: exactly two T-orbits with V ≅ u(1)⊕su(2)⊕su(3) (registry typing and its 3↔3′ mirror, z central), by a structural proof using only executed characters. Not yet re-derived: item 2's 11+27 split, item 3 (25 strata, 29 orbits), item 4 (17 types), item 5 (ad z spaces). | Redteam: re-derive items 3–5 to reach AGREE. s4: no change needed; nits in REVIEW.md. |
 
 ## Dead ends recorded by the team
 
