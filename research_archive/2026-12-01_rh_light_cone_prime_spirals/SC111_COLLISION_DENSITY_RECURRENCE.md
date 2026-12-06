@@ -1,0 +1,823 @@
+# SC111 — collision complexity versus true density recurrence in a conservative gas
+2026-12-06. Spiral Computation lane. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped equal-mass analytic identity; finite numerical evidence for mass-alternating control. P1/G1 remain OPEN. No notification: established Jepsen-gas mechanism, not a novel fundamental result. Manager handoff via owned note only.
+
+Preflight: read root AGENTS, opening RESEARCH_STATE and RESEARCH_LOG, RESEARCH_PROTOCOL, CONTINUITY_PROTOCOL, BOARD latest M109 and search for collision/hard-point/billiard overlap; recovered SC110 exact commit 6c5d77989e4f740587f55d3170393acb198ef021. M75 studied fixed-wall billiard event clock, PCT39 moving hard points, M109 prepared NLS modes. Here distinct observable is actual time-resolved unlabeled density in a many-particle conservative gas. Historical full conversations and other auxiliary notes not fully recovered. No change to old project, workflows, physical gates, manager board or schedules. Prior model retired per SC110. Source for established equal-mass exchange mapping: https://doi.org/10.1088/1742-5468/ab5d0c (2019 article, search excerpt inspected, not a novelty claim).
+
+## Physical prediction and exact derivation
+A ring of circumference L contains N elastic point particles with ordered labels, fixed positive masses, no force between contacts. Energy E=sum m_i v_i²/2 and momentum P=sum m_i v_i conserved at each contact; the collision law is the unique nontrivial 1D elastic solution (relative velocity reversed). For equal masses the velocities exchange, so ignoring labels turns each collision into crossing of two freely moving trajectories. Induct on isolated binary contacts; assume generic nonsimultaneous collisions, or take continuous unlabeled free solution. For Fourier wavevector q=2pi k/L, the actual physical number-density mode D_k(t)=N^-1 sum exp(i q x_j(t)) is consequently exactly N^-1 sum exp(i q x_j(0)) exp(i q v_j(0)t). Thus at fixed nonzero k the infinite-time temporal frequency support is contained in the initial q v_j(0), at most N lines, even when labeled collision words are complicated and repeated. Equal velocities may merge or cancel coefficients. Golden, non-golden, random positions change only coefficients at fixed velocities, not frequencies. If initial v_j/v0 are integers (or all quarter integers, as in this experiment), the complete unlabeled density returns at L/v0 (or 4L/v0 respectively). This is actual laboratory-time recurrence, not a log-index transform. Under a uniform velocity rescaling a>0, the entire collision solution and density satisfy D'_k(t)=D_k(at), including unequal masses, since the collision map is linear and event times inverse-scale. Therefore any calibrated frequency scale moves proportionally with speed; no parameter-free frequency identification. Generic velocities can have quasiperiodic spectra with no exact common recurrence. Lab test: track equal-mass beads on a narrow periodic guide (point-contact limit), measure actual Fourier density using position tracking and independently measured velocities; compare alternating masses at equal total energy/momentum. No prime or zeta numbers fed into the model. This rules out collision-word complexity alone as sufficient for emergent prime-log spectrum in this particular integrable gas, not general Hamiltonian interactions. Unequal masses remove the permutation invariant but do not by themselves establish a logarithmic spectrum.
+
+## Execution and corrections
+V8 numerical sandbox, event-driven binary elastic contacts, N=12, L=1, mean mass 1, speed scale 1 or 2, total kinetic energy N*clock²/2, total momentum zero. Four position-phase controls (quadratic golden, quadratic non-golden, two pseudorandom), integer, alternating-sign inverse-power and uniform pseudorandom velocity preparations. Velocity distribution held fixed across phase controls within each mass family; mass-weighted centering and scaling change individual velocities across mass families. Two observation sampling steps, not integration timestep refinement (events analytically solved up to floating-point arithmetic). Detector D_1..D_4. Residual is aggregate L² sampled difference from independently evaluated free model divided by free norm; not a statistical uncertainty. DFT near fraction counts bins within 1.5/T of any initial k=1 velocity in cycles per unit time; finite window, overlapping bands and leakage mean it is descriptive, not an estimate of exact line count. Recurrence comparison uses 4/scale for both mass families; verify free reference returns even with alternating masses. Initial executed 50-run exploratory version used phase-dependent random velocity seeds and 2/scale for recurrence; both were design flaws (alternating weighted mean is a quarter integer), corrected before final execution by separating RNG and using 4/scale, plus direct free-reference check. Preliminary maximum equal-mass residual 3.26e-13, energy drift 2.11e-15; no use of preliminary unequal recurrence result. Final receipt below includes all runs. Clock-rescaled comparison is a direct exact symmetry test at matched scaled times, not independent physical sampling. Finite number of particles, one random velocity realization, two random position seeds; no confidence intervals, no thermodynamic or laboratory claim. No arithmetic data, no inferred RH or logarithmic spectrum. Prior literature makes this a scoped falsification of a mechanism, not a fundamental discovery. Independent audit: verify collision ordering/generic binary assumption and Fourier line support, compare physical number density vs mass density for unequal masses. RESUME HERE: test an independent interacting (not velocity-permutation) conservative collision geometry with endogenous velocity redistribution and actual frequency/time-scaling diagnostics, avoid claiming a broad spectrum is arithmetic evidence; check board for overlap before selecting.
+
+## Executed replay (Node.js)
+~~~javascript
+function certificate(){
+const N=12,L=1,pi=Math.PI,phi=(1+Math.sqrt(5))/2;
+function rng(seed){return ()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296;};}
+function run(kind,phase,unequal,dt,clock){
+ const rnd=rng(0x78ac319b+phase*17171), rv=rng(0x4b35a9d1), vraw=Array.from({length:N},(_,i)=>kind==="integer"?i-(N-1)/2:kind==="power"?Math.pow(i+1,-.75)*(i%2?1:-1):2*rv()-1);
+ const m=Array.from({length:N},(_,i)=>unequal?(i%2?1.5:.5):1);
+ const x=Array.from({length:N},(_,i)=>(i+.25+.17*Math.cos(phase===0?2*pi*(i+1)**2/phi**2:phase===1?2*pi*(i+1)**2/Math.sqrt(2):2*pi*rnd()))/N);
+ const mean=vraw.reduce((s,w,i)=>s+m[i]*w,0)/N;
+ const scale=clock/Math.sqrt(vraw.reduce((s,w,i)=>s+m[i]*(w-mean)**2,0)/N);
+ const v=vraw.map(w=>(w-mean)*scale),x0=x.slice(),v0=v.slice(),T=16/clock,ns=Math.round(T/dt*clock);
+ dt=T/ns;
+ let t=0,collisions=0,maxE=0,maxP=0,maxGap=0,err=0,ref=0,series=[],ret=null,freeRet=null;
+ function density(y){let a=[];for(let k=1;k<=4;k++){let re=0,im=0;for(let j=0;j<N;j++){let z=2*pi*k*y[j];re+=Math.cos(z)/N;im+=Math.sin(z)/N;}a.push(re,im);}return a;}
+ function advance(target){while(t<target-1e-13){let tau=target-t,j=-1;for(let i=0;i<N;i++){let l=(i+1)%N, gap=x[l]-x[i]+(l===0?L:0),rel=v[i]-v[l];maxGap=Math.max(maxGap,-gap);if(rel>1e-13){let d=Math.max(0,gap)/rel;if(d<tau){tau=d;j=i;}}}
+ for(let i=0;i<N;i++)x[i]+=tau*v[i];t+=tau;if(j<0){t=target;break;}
+ let l=(j+1)%N,u=v[j],w=v[l],M=m[j]+m[l];v[j]=((m[j]-m[l])*u+2*m[l]*w)/M;v[l]=(2*m[j]*u+(m[l]-m[j])*w)/M;collisions++;if(collisions>1e6)throw Error("collision loop");
+ let E=v.reduce((s,w,i)=>s+m[i]*w*w,0)/2,P=v.reduce((s,w,i)=>s+m[i]*w,0);maxE=Math.max(maxE,Math.abs(E/(N*clock*clock/2)-1));maxP=Math.max(maxP,Math.abs(P)/(N*clock));
+ }}
+ const initial=density(x0);
+ for(let j=0;j<=ns;j++){advance(j*dt);let a=density(x),b=density(x0.map((w,i)=>w+t*v0[i]));err+=a.reduce((s,w,i)=>s+(w-b[i])**2,0);ref+=b.reduce((s,w)=>s+w*w,0);series.push(a);}
+ if(kind==="integer"){let period=4/scale;
+ freeRet=Math.hypot(...density(x0.map((w,i)=>w+period*v0[i])).map((w,i)=>w-initial[i]));
+ x.splice(0,N,...x0);v.splice(0,N,...v0);t=0;advance(period);
+ ret=Math.hypot(...density(x).map((w,i)=>w-initial[i]));
+ }
+ const M=ns, y=series.slice(0,M);let total=0,near=0;
+ for(let k=-Math.floor(M/2);k<Math.ceil(M/2);k++){let a=0,b=0;for(let j=0;j<M;j++){let q=2*pi*k*j/M,c=Math.cos(q),s=Math.sin(q);a+=y[j][0]*c+y[j][1]*s;b+=y[j][1]*c-y[j][0]*s;}let p=(a*a+b*b)/(M*M);total+=p;if(v0.some(w=>Math.abs(k/T-w)<=1.5/T))near+=p;}
+ return {kind,phase,unequal,dt:dt*clock,clock,collisions,maxE,maxP,maxGap,residual:Math.sqrt(err/ref),near:near/total,ret,freeRet,series};
+}
+let rows=[];for(let kind of ["integer","power","random"])for(let phase=0;phase<4;phase++)for(let unequal of [false,true])for(let dt of [.05,.025])rows.push(run(kind,phase,unequal,dt,1));
+for(let unequal of [false,true])rows.push(run("random",0,unequal,.05,2));
+let maxRef=0,maxClock=0;
+for(let r of rows.filter(x=>x.clock===1&&x.dt>.04)){let b=rows.find(x=>x.kind===r.kind&&x.phase===r.phase&&x.unequal===r.unequal&&x.clock===1&&x.dt<.04);for(let j=0;j<r.series.length;j++)maxRef=Math.max(maxRef,Math.hypot(...r.series[j].map((w,i)=>w-b.series[2*j][i])));}
+for(let r of rows.filter(x=>x.clock===2)){let b=rows.find(x=>x.kind===r.kind&&x.phase===r.phase&&x.unequal===r.unequal&&x.clock===1&&x.dt>.04);for(let j=0;j<r.series.length;j++)maxClock=Math.max(maxClock,Math.hypot(...r.series[j].map((w,i)=>w-b.series[j][i])));}
+const clean=rows.map(({series,...r})=>r),max=k=>Math.max(...clean.map(x=>x[k]));
+let summary={runs:rows.length,maxE:max("maxE"),maxP:max("maxP"),maxGap:max("maxGap"),maxRef,maxClock,equalResidual:Math.max(...clean.filter(r=>!r.unequal).map(r=>r.residual)),unequalResidualMin:Math.min(...clean.filter(r=>r.unequal).map(r=>r.residual)),equalReturn:Math.max(...clean.filter(r=>!r.unequal&&r.ret!==null).map(r=>r.ret)),unequalReturnMin:Math.min(...clean.filter(r=>r.unequal&&r.ret!==null).map(r=>r.ret)),maxFreeReturn:Math.max(...clean.filter(r=>r.freeRet!==null).map(r=>r.freeRet)),rows:clean};
+if(summary.maxE>1e-9||summary.maxP>1e-9||summary.maxGap>1e-8||summary.equalResidual>1e-8||summary.equalReturn>1e-8||summary.maxFreeReturn>1e-8||maxRef>1e-5||maxClock>1e-5)throw Error(JSON.stringify(summary));
+return summary;
+}
+console.log(JSON.stringify(certificate(),null,2));
+~~~
+
+## Final executed receipt
+~~~json
+{
+  "runs": 50,
+  "maxE": 2.55351295663786e-15,
+  "maxP": 4.718447854656915e-16,
+  "maxGap": 2.220446049250313e-16,
+  "maxRef": 8.611071703008299e-13,
+  "maxClock": 0,
+  "equalResidual": 3.256946955897347e-13,
+  "unequalResidualMin": 1.3430391328989064,
+  "equalReturn": 1.4674305925973729e-13,
+  "unequalReturnMin": 0.358570779166646,
+  "maxFreeReturn": 1.4110942495132255e-14,
+  "rows": [
+    {
+      "kind": "integer",
+      "phase": 0,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 2461,
+      "maxE": 2.220446049250313e-16,
+      "maxP": 7.401486830834377e-17,
+      "maxGap": 1.1102230246251565e-16,
+      "residual": 1.588940032065748e-13,
+      "near": 0.9290905148820721,
+      "ret": 1.4674305925973729e-13,
+      "freeRet": 8.911512059203371e-15
+    },
+    {
+      "kind": "integer",
+      "phase": 0,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 2461,
+      "maxE": 2.220446049250313e-16,
+      "maxP": 7.401486830834377e-17,
+      "maxGap": 1.1102230246251565e-16,
+      "residual": 6.266904094180827e-14,
+      "near": 0.9289702121151684,
+      "ret": 1.4674305925973729e-13,
+      "freeRet": 8.911512059203371e-15
+    },
+    {
+      "kind": "integer",
+      "phase": 0,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 2687,
+      "maxE": 1.1102230246251565e-15,
+      "maxP": 2.4054832200211723e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.4248122170180444,
+      "near": 0.5542090384097754,
+      "ret": 0.380144774582745,
+      "freeRet": 1.2288474021603602e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 0,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 2687,
+      "maxE": 1.1102230246251565e-15,
+      "maxP": 2.4054832200211723e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.4225203619898952,
+      "near": 0.5564917504124541,
+      "ret": 0.380144774582745,
+      "freeRet": 1.2288474021603602e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 1,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 2461,
+      "maxE": 2.220446049250313e-16,
+      "maxP": 9.251858538542972e-17,
+      "maxGap": 1.6653345369377348e-16,
+      "residual": 1.575045549186242e-13,
+      "near": 0.928715197305092,
+      "ret": 1.293210292878868e-13,
+      "freeRet": 1.2137400501809352e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 1,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 2461,
+      "maxE": 2.220446049250313e-16,
+      "maxP": 9.251858538542972e-17,
+      "maxGap": 1.6653345369377348e-16,
+      "residual": 9.713036290961839e-14,
+      "near": 0.9285937243126624,
+      "ret": 1.293210292878868e-13,
+      "freeRet": 1.2137400501809352e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 1,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 2732,
+      "maxE": 8.881784197001252e-16,
+      "maxP": 4.625929269271486e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.453424816754122,
+      "near": 0.7051267777323711,
+      "ret": 0.358570779166646,
+      "freeRet": 1.107724067113188e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 1,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 2732,
+      "maxE": 8.881784197001252e-16,
+      "maxP": 4.625929269271486e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.4544321888061087,
+      "near": 0.7031440898506714,
+      "ret": 0.358570779166646,
+      "freeRet": 1.107724067113188e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 2,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 2461,
+      "maxE": 2.220446049250313e-16,
+      "maxP": 5.551115123125783e-17,
+      "maxGap": 1.1102230246251565e-16,
+      "residual": 1.905706170182519e-13,
+      "near": 0.9294638388545174,
+      "ret": 1.4460864209758142e-13,
+      "freeRet": 1.18124560524221e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 2,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 2461,
+      "maxE": 2.220446049250313e-16,
+      "maxP": 5.551115123125783e-17,
+      "maxGap": 1.1102230246251565e-16,
+      "residual": 6.724342527012874e-14,
+      "near": 0.9293818215699017,
+      "ret": 1.4460864209758142e-13,
+      "freeRet": 1.18124560524221e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 2,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 2678,
+      "maxE": 1.1102230246251565e-15,
+      "maxP": 4.440892098500626e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.3766706567206377,
+      "near": 0.49395132541324416,
+      "ret": 0.5248913016059592,
+      "freeRet": 1.3676912369532294e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 2,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 2678,
+      "maxE": 1.1102230246251565e-15,
+      "maxP": 4.440892098500626e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.3775690149094435,
+      "near": 0.4938250162678411,
+      "ret": 0.5248913016059592,
+      "freeRet": 1.3676912369532294e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 3,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 2461,
+      "maxE": 2.220446049250313e-16,
+      "maxP": 5.551115123125783e-17,
+      "maxGap": 1.1102230246251565e-16,
+      "residual": 2.951814227704658e-13,
+      "near": 0.9295744995476011,
+      "ret": 3.232582627251059e-14,
+      "freeRet": 1.4110942495132255e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 3,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 2461,
+      "maxE": 2.220446049250313e-16,
+      "maxP": 5.551115123125783e-17,
+      "maxGap": 1.1102230246251565e-16,
+      "residual": 3.256946955897347e-13,
+      "near": 0.9295162585678634,
+      "ret": 3.232582627251059e-14,
+      "freeRet": 1.4110942495132255e-14
+    },
+    {
+      "kind": "integer",
+      "phase": 3,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 2712,
+      "maxE": 1.3322676295501878e-15,
+      "maxP": 3.3306690738754696e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.4370799702492898,
+      "near": 0.5827788646901125,
+      "ret": 0.7156206725268435,
+      "freeRet": 6.96905612224197e-15
+    },
+    {
+      "kind": "integer",
+      "phase": 3,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 2712,
+      "maxE": 1.3322676295501878e-15,
+      "maxP": 3.3306690738754696e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.4359593964787756,
+      "near": 0.5833893350856648,
+      "ret": 0.7156206725268435,
+      "freeRet": 6.96905612224197e-15
+    },
+    {
+      "kind": "power",
+      "phase": 0,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1258,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 1.1102230246251565e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 7.524732803059629e-14,
+      "near": 0.9735850391019424,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 0,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1258,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 1.1102230246251565e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.9984463831006605e-13,
+      "near": 0.9736914534088774,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 0,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1465,
+      "maxE": 1.9984014443252818e-15,
+      "maxP": 2.6830389761774615e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.4310921274874653,
+      "near": 0.4393775856225283,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 0,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1465,
+      "maxE": 1.9984014443252818e-15,
+      "maxP": 2.6830389761774615e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.4311764169324341,
+      "near": 0.4392843562177735,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 1,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1257,
+      "maxE": 4.440892098500626e-16,
+      "maxP": 1.1102230246251565e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 8.58636268366664e-14,
+      "near": 0.9729349856942879,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 1,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1257,
+      "maxE": 4.440892098500626e-16,
+      "maxP": 1.1102230246251565e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 8.424535245262449e-14,
+      "near": 0.973077574687302,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 1,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1463,
+      "maxE": 1.9984014443252818e-15,
+      "maxP": 1.4802973661668753e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.370804906468313,
+      "near": 0.3855428965174462,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 1,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1463,
+      "maxE": 1.9984014443252818e-15,
+      "maxP": 1.4802973661668753e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.3727225360172859,
+      "near": 0.3846700092742203,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 2,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1256,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 1.4802973661668753e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 8.553697043278662e-14,
+      "near": 0.9749366998804289,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 2,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1256,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 1.4802973661668753e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 2.478163455520984e-13,
+      "near": 0.9750894310147631,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 2,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1487,
+      "maxE": 1.1102230246251565e-15,
+      "maxP": 4.718447854656915e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.421255465023523,
+      "near": 0.5062233442926408,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 2,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1487,
+      "maxE": 1.1102230246251565e-15,
+      "maxP": 4.718447854656915e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.420928623861939,
+      "near": 0.5054919209041528,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 3,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1257,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 1.1102230246251565e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.582004531787129e-13,
+      "near": 0.9737186433261701,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 3,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1257,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 1.1102230246251565e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 8.246008776072774e-14,
+      "near": 0.9738787856024933,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 3,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1446,
+      "maxE": 1.5543122344752192e-15,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.41770543714937,
+      "near": 0.29576036835943686,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "power",
+      "phase": 3,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1446,
+      "maxE": 1.5543122344752192e-15,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 1.1102230246251565e-16,
+      "residual": 1.4174108390556412,
+      "near": 0.29553530805708556,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 0,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1281,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.2043034394692346e-13,
+      "near": 0.9878859941194142,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 0,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1281,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 1.1102230246251565e-16,
+      "residual": 1.0984379998604111e-13,
+      "near": 0.9879527347732233,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 0,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1447,
+      "maxE": 1.1102230246251565e-15,
+      "maxP": 3.4231876592608995e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.3713355668875085,
+      "near": 0.2094257820584874,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 0,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1447,
+      "maxE": 1.1102230246251565e-15,
+      "maxP": 3.4231876592608995e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.372572095866265,
+      "near": 0.20994148356669187,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 1,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1281,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.6085840573331266e-13,
+      "near": 0.9874145963741585,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 1,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1281,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.7278334089310005e-13,
+      "near": 0.987465458084283,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 1,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1464,
+      "maxE": 1.7763568394002505e-15,
+      "maxP": 2.9605947323337506e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.4006423542491846,
+      "near": 0.3953216790429992,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 1,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1464,
+      "maxE": 1.7763568394002505e-15,
+      "maxP": 2.9605947323337506e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.3992475549528203,
+      "near": 0.39540196939455946,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 2,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1281,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.8803697340012076e-13,
+      "near": 0.9873912137686208,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 2,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1281,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 9.133121882251029e-14,
+      "near": 0.987436912112107,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 2,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1451,
+      "maxE": 6.661338147750939e-16,
+      "maxP": 3.515706244646329e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.364264953645407,
+      "near": 0.3185153610399129,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 2,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1451,
+      "maxE": 6.661338147750939e-16,
+      "maxP": 3.515706244646329e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.365551919060987,
+      "near": 0.31766950877204775,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 3,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1281,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 2.2898304490866687e-13,
+      "near": 0.9873036432189839,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 3,
+      "unequal": false,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1281,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 7.448903177601259e-14,
+      "near": 0.9873353553757407,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 3,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 1,
+      "collisions": 1448,
+      "maxE": 2.55351295663786e-15,
+      "maxP": 2.2320108724234916e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.3430391328989064,
+      "near": 0.3456257379770531,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 3,
+      "unequal": true,
+      "dt": 0.025,
+      "clock": 1,
+      "collisions": 1448,
+      "maxE": 2.55351295663786e-15,
+      "maxP": 2.2320108724234916e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.34603946277169,
+      "near": 0.34410250493505234,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 0,
+      "unequal": false,
+      "dt": 0.05,
+      "clock": 2,
+      "collisions": 1281,
+      "maxE": 3.3306690738754696e-16,
+      "maxP": 2.0354088784794536e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.2043034394692346e-13,
+      "near": 0.9878859941194142,
+      "ret": null,
+      "freeRet": null
+    },
+    {
+      "kind": "random",
+      "phase": 0,
+      "unequal": true,
+      "dt": 0.05,
+      "clock": 2,
+      "collisions": 1447,
+      "maxE": 1.1102230246251565e-15,
+      "maxP": 3.4231876592608995e-16,
+      "maxGap": 2.220446049250313e-16,
+      "residual": 1.3713355668875085,
+      "near": 0.2094257820584874,
+      "ret": null,
+      "freeRet": null
+    }
+  ]
+}
+~~~
