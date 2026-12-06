@@ -102,7 +102,7 @@
   - Exact over ℚ(√5) and ℚ (flint fmpq_mat ranks, solve, charpoly; fmpq_poly gcd and factor).
   - Part D is a float64 cross-check, labelled NUMERICAL; Theorem E does not use it.
   - Executed in the sandbox (exit 0, 31.9 s) and through `team_ci.py run --only` (pass, 31.52 s).
-  - Team CI: see the final message (`lane.py ci`).
+  - Team CI run 47715171418 (commit 4e90e39): PASS, this check 50.84 s.
 - Dead ends:
   - A numpy Lie closure via repeated lstsq on so(20) is far too slow (it timed out at 10 min). Use the mod-p closure
     (H8 of 18:10).

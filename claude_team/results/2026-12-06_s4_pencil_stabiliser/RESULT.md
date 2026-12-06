@@ -7,7 +7,7 @@
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
 - Executed: sandbox 2026-12-06 (exit 0, 31.9 s, 373 named checks, 49 distinct) and `team_ci.py run --only`
-  (pass, 31.52 s). Team CI: see the commit's run (`lane.py ci`), recorded in the s4 notebook.
+  (pass, 31.52 s). Team CI run 47715171418 on commit 4e90e39: PASS (this check 50.84 s).
 - Check: `s4.pencil_stabiliser`
 
 ## Setting
