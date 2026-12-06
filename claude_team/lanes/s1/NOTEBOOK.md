@@ -11,32 +11,36 @@
   C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
-- Current target: P1.3e, the RP of the tied pieces that survive C13, at p = 0 (P: e₀γ₅γ₀, ε: e₀γ₅, T: holonomy), as an exact
-  transfer-matrix test using P1.3c's 𝒜-reduction. Then C12 through a source-scale principle (C11). P1.3d showed that RP plus a
-  single pole fixes the clock but not C12.
-- Last completed step: P1.3d, in `claude_team/results/2026-12-06_s1_v61_os_single_pole_clock/` (check
-  `s1.v61_os_single_pole_clock`, sandbox exit 0, 80 checks, 7.5 s). v61's c_t is κ_t (temporal kinetic), r_t is the
-  temporal Wilson coefficient, and M = r_t − a. This is now executed, which settles the second half of (g). The overlap
-  radicand is the product of the two Wilson symbols (x² coefficient 4N(B)). S ∩ {r_t > 0} = {|c_t| = r_t > 0} is the boundary of the
-  Wilson RP cone |c_t| ≤ r_t. O ∩ S with a finite pole is {c_t = r_t > 0, 0 < M < r_t}. At v61's (r_t, M) = (1, M_EXACT) the pair
-  selects c_t = 1, which v61 declared ("new_input": True), and with it the face-democracy weights a = d = 1/2. C12 is NOT
-  fixed: the admissible R-even couplings form the cone K = {δκ_t = δr_t, δa ≥ 0, δr_t ≥ δa}, and the coupling scale is the
-  source scale.
+- Current target: P1.3f, C12 through a source-scale principle. Impose C11 (Σ M_n†M_n = P8, or K = K₀/√60, MAP_SPEC) on the family
+  that survives C13 + RP: the R-even cone K of P1.3d plus the P-tied e₀γ₅γ₀ (ε- and T-tied pieces removed at p = 0 by P1.3e). Decide
+  exactly whether C11 isolates a coupling scale, or prove it cannot (P1.3d Idea: for source-function joins C11 and C12 are one constraint).
+- Last completed step: P1.3e, in `claude_team/results/2026-12-06_s1_v61_tied_link_rp/` (check `s1.v61_tied_link_rp`, sandbox exit 0,
+  20 checks, 1.7 s). Link reflection t ↦ 1 − t, γ₀ twist, one-particle forms F̄ = −γ₀G(1 − t, s), F_ψ = G(s, 1 − t)γ₀ (sign forced
+  by the archived point). θ-parity: P on-site even; ε and T on-site odd. Untied: rank one per γ₀ sector, weight r_t/(a⁶ + r_t⁶), PSD iff
+  r_t ≥ 0. P: Hermitian identically, PSD rank 2 at every census point. ε: anti-Hermitian part ∝ a e₀ r_t, so RP ⟹ e₀ = 0 (the
+  "|e₀| ≤ M" expectation was false). T as built: Hermitian iff e₀ = 0 and w = 0, so the holonomy channel is not RP. Only the P-tie's
+  e₀γ₅γ₀ acts on the p = 0 pole after C13 + RP.
 - Open uncertainty: (a) C3′, the charge unit, is still not fixed. (c) The Q55 eigenvalue-15 A5 type (Hopf route) is still
   uncertified. (d) Is 𝒢₁ all of 𝒢 modulo gauge? Do the P/T rows extend to 𝒢? (e) Hypothesis L and the tie are premises;
   neither is derived. (f) Plaquette-dressed and range-2 classes are not yet classified. (g) Only the first half remains: the
   reading of C13 (one pair of exponentials, complex allowed) is a reading. (h) Persistence of the flat-link picture off flat
   links is unproved (the p = 0 reduction is lost there), and that includes the c_t = 1 selection. (i) The every-source
-  chamber needs the joint range of (t_X, t_Y) against (s₃, s₅); for the ε-tie it bounds where the sea stays 96/96. Not
-  computed. (j) P1.3d uses the archived free-overlap region O as stated (v61 label E; v46 marks its finite-volume transfer
-  as C), and O concerns the overlap while S concerns the Wilson kernel. The pair joins two objects by design (the Idea's reading).
+  chamber needs the joint range of (t_X, t_Y) against (s₃, s₅). For the ε-tie this is now moot at p = 0 (e₀ = 0), but the static
+  direction e_on = −3e_si remains. (j) P1.3d uses the archived free-overlap region O as stated (v61 label E; v46 marks its finite-volume
+  transfer as C), and O concerns the overlap while S concerns the Wilson kernel. (k) P1.3e tests one reflection (link, γ₀ twist, as-built
+  gauge) at the one-particle level. Not covered: the site reflection; reflections composed with θ-compatible gauge maps, which could
+  matter at real total holonomy (θ ∈ (π/6)ℤ); full RP of the P-tie, which rests on a cited lemma.
 - Pending jobs: none.
-- Next: for each tie after C13 (P1.3c Cor. 2), write the p = 0 chain as A − B T₆ − C T₆⁻¹ in 𝒜, take the exact ring propagator
-  g(t) = X⁻¹[t, 0] on the 6 slices, and decide exactly (sympy/flint) for which (e₀, a, r_t) the γ₀-twisted OS Gram matrix
-  of the link reflection is PSD. Untested expectation from the P1.3c spectra: P passes for every e₀, ε needs |e₀| ≤ M, and
-  T needs zero holonomy. State the reflection (site or link) and the γ₀ twist explicitly before computing.
+- Next: read MAP_SPEC C11 (both readings), write the C11 constraint on the p = 0 ring of the surviving family as an exact equation in
+  (δa, δr_t, e₀) per source invariant, and decide exactly (sympy) whether its solution set within K × {e₀} has an isolated scale or is
+  invariant under d → λd. If invariant, record the OBSTRUCTION "C11 ∘ C12 fix no scale for source-function joins" with the homogeneity
+  certificate. If it is not invariant, certify the isolated point.
 
 ## Ideas
+- From P1.3e, for the Lead or gate C: the T-tie "A₀-type background" bridge (Idea from P1.3b, below) is not RP for the link
+  reflection in the as-built gauge (w ≠ 0 ⟹ non-Hermitian form). It can only come back through a θ-compatible gauge at real
+  total holonomy (θ ∈ (π/6)ℤ) or through another reflection. Separately: ε's on-site e₀γ₅ is the θ-odd partner of the twisted-mass
+  term ie₀γ₅. An i-rotated ε-row would be θ-even, but it is not one of the four 𝒢₁ tie rows (P1.2b), so that would need a new premise.
 - From P1.3d, for the Lead (MAP_SPEC): for a source-function join c₀ + Σ s_α(y)δ_α with s_α homogeneous of degree (p, q),
   s_α(λy) = |λ|^{p+q} s_α(y). So the overall coupling normalisation (C12) is the same datum as the source normalisation
   (C11 reading R1), and no constraint quantified over the whole source space can fix it. For source-function joins, C11 and
@@ -77,6 +81,26 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-06 08:30 UTC — s1 — P1.3 — CLASSIFICATION — link RP after C13: the P-tied piece passes, while the ε-tied piece fails unless e₀ = 0 and the T-tied piece (holonomy included) fails unless e₀ = w = 0
+- Task: P1.3e from RESUME HERE, read as follows. The reflection is fixed before computing: the link reflection t ↦ 1 − t on the
+  antiperiodic cover (planes 0|1 and 3|4), with θψ = ψ̄′γ₀, θψ̄ = γ₀ψ′, antilinear. Test the two one-particle forms (a necessary
+  condition for RP) of the post-C13 ring X = a + e₀Ω − bP₋T₆ − b̄P₊T₆⁻¹ (P1.3c Cor. 2), exactly, for every tie. The sign is forced
+  by the archived v61 point.
+- Statement: (i) γ₀A†γ₀ = A for P; A − 2e₀γ₅ for ε; A − 2ie₀γ₀ for T. (ii) Untied: F̄ = (r_t/(a⁶ + r_t⁶))[v₊v₊ᵀ⊗P₊ + v₋v₋ᵀ⊗P₋],
+  PSD iff r_t ≥ 0, for every a. (iii) T as built: Hankel h_k = β^{7−k}α^{k−2}/(α⁶ + β⁶) with α = a + ie₀ and β = r_t − iw. Hermitian
+  iff e₀ = 0 and w = 0. (iv) P: Hermitian identically; PSD rank 2 at every census point; full RP via the cited lemma, not executed.
+  (v) ε: anti-Hermitian part = a e₀ r_t × (a non-zero matrix), so RP ⟹ e₀ = 0. Cor. 1: on an open source set, ε: ε_on + 3ε_si = 0; T:
+  ε_on + 3ε_si = 0 and ε_s = 0 (the holonomy hop is removed). Only the P-tie's e₀γ₅γ₀ still acts on the p = 0 pole. Cor. 2: of the
+  three expectations, P was right, ε was wrong (it needs e₀ = 0, not |e₀| ≤ M), and T was right and sharpened (it also needs e₀ = 0).
+- Evidence: check `s1.v61_tied_link_rp`. Executed in the sandbox (exit 0, 20 checks, 1.7 s) and via `team_ci.py run --only` (pass,
+  1.61 s). The parity, Hankel closed forms, untied factorisation, P Hermiticity and ε anti-Hermitian part are symbolic. The census is
+  exact over ℚ(i) (flint): 4 P, 3 ε, 5 T and 3 untied points. The native anchor is v61 D_W − M on p = 0 (float < 10⁻¹²).
+  Team CI: pending at the time of writing.
+- Dead ends: "ε passes for |e₀| ≤ M" (false at every e₀ ≠ 0, including e₀ = 1/100). A first symbolic attempt to invert the T-tie
+  12 × 12 ring with complex b timed out (10 min). Use the γ₀-sector scalar rings with generic complex α, β instead (instant). Prior
+  work: `urt_reflection_positive_wilson_kernel.py` (untied only). No shared-Queue item taken.
+- Next: P1.3f, C11 on the surviving family, to see whether it fixes C12 (see RESUME HERE).
 
 ### 2026-12-06 07:22 UTC — s1 — P1.3 — CLASSIFICATION — free OS + single pole fix the clock at c_t = r_t (v61's declared c_t = 1, and a = d = 1/2) but not C12: the admissible couplings form a cone whose scale is the source scale
 - Task: P1.3d, from RESUME HERE and the LEAD DIRECTIVE of 16:20 (item 3), read as follows. Confirm what v61's c_t and r_t
