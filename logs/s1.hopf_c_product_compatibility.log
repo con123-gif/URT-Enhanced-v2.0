@@ -1,0 +1,55 @@
+A  archived original hopf_charged_carrier.py -> exact data (as in P1.4a)
+  ok    the 120 archived icosians are distinct exact points of Z[sqrt5]/4
+  ok    the archived multiplication table is the exact quaternion product (14400 entries): G = 2I
+  ok    archived zi = <z>, Re z = phi/2, z^k in order, order 10
+  ok    fof = the 20 right cosets q<w>, w of order 6 (Re w = 1/2)
+  ok    archived adjF is an exact 0/1 graph invariant under the left 2I action on faces
+  ok    face graph minimal polynomial (x-3)(x^2-5)(x-1)x(x+2) = 0 (dodecahedral)
+  ok    exact P3, P5 (face-Laplacian 3 and 5 eigenprojectors) are orthogonal idempotents of rank 4
+  ok    exact P3, P5 equal the archived float P3, P5 (max deviation < 1e-12)
+  ok    X = P_h(O - O^T)P_h (first antisymmetric face orbital) is rational, antisymmetric, X^2 = -15 P_h: J = X/sqrt15
+  ok    X maps 4_3 into 4_5 and 4_5 into 4_3
+  ok    X commutes with the A5 action on faces
+B  Q(zeta_10) arithmetic and the Hopf sheet operators on functions on 2I (exact)
+  ok    Q(zeta_10) = Q[x]/(x^4 - x^3 + x^2 - x + 1): zeta^a zeta^b = zeta^(a+b) for all a, b; zeta^5 = -1
+  ok    sqrt5 = 1 + 2 zeta^2 - 2 zeta^3 is +sqrt5 under zeta = e^{2 pi i/10} (the embedding of the archived phi)
+  ok    C_phi = the 12 icosians with Re = phi/2 is a conjugacy class (so right A-multiplication preserves every sheet)
+C  F'H8 lies in the sheets n = +-2, +-4 only; E15 P_n F' = P_n F' P_h on all 20 faces (n = +-2, +-4)
+  ok    basis b_1..b_8 of H8: a_i in 4_3 (integer columns of the P3 numerator), X a_i in 4_5 (as in P1.4c)
+  ok    F'b_i = sum over n = +-2, +-4 of P_n F'b_i exactly for all 8 basis vectors; the other 6 sheets vanish (Q55)
+  ok    operator identity E15 P_n F' = P_n F' P_h (C(faces) -> C(2I)), n = +-2, +-4, on all 20 face deltas: E15 P_n F'(1 - P_h) = 0, the non-hidden face part 1+3+3'+5 never reaches the L = 15 irrep 4 (Schur)
+D  E15 P_4[(F'y)(F'y')] = map1_raw + U = map2_raw on all 36 basis pairs; U = umklapp (-2) + (-4) = 4 (mod 10)
+  ok    charges add mod 10: P_{+-4}[(F'b_i)(F'b_j)] = sum over n + m = +-4 (mod 10) of (P_nF'b_i)(P_mF'b_j) (36 pairs); for k = 4 the pairs are (2, 2) and the umklapp pairs (-2, -4), (-4, -2)
+  ok    map1_raw, U, map2_raw land in V_4^15 and their charge -4 partners in V_-4^15 (216 outputs)
+  ok    SPLIT (exact, 36 pairs): E15 P_4[(F'y)(F'y')] = map1_raw + U = map2_raw, U(y, y') = E15[(P_-2F'y)(P_-4F'y') + (P_-4F'y)(P_-2F'y')]: the section product of the full pullback IS the face-product lift
+  ok    SPLIT on the charge -4 channel: E15 P_-4[(F'y)(F'y')] = E15[(P_-2F'y)(P_-2F'y')] + U^c = P_-4 F'P_h(y . y')
+  ok    charge conjugation: the charge -4 channel is the complex conjugate of the charge 4 channel
+E  coordinates (A, B, D) on 4_3 x 4_3, X4_3 x X4_3, 4_3 x X4_3, relative to kappa := map2_raw on 4_3 x 4_3
+  ok    i t := i tan(pi/5) = (zeta - zeta^9)/(zeta + zeta^9) lies in Q(zeta_10) and is purely imaginary
+  ok    map1_raw: every block is a scalar multiple of kappa (Hom_A5(Sym^2 4, 4) = 1, Hom_A5(Lambda^2 4, 4) = 0): A = 1/5 + 2/5 z^2 + -2/5 z^3, B = 5 + -10 z^2 + 10 z^3, D = 1 + -2 z^1 + 2 z^2
+  ok    U: every block is a scalar multiple of kappa (Hom_A5(Sym^2 4, 4) = 1, Hom_A5(Lambda^2 4, 4) = 0): A = 4/5 + -2/5 z^2 + 2/5 z^3, B = 10 z^2 + -10 z^3, D = 2 + -4 z^1 + 4 z^2
+  ok    map2_raw: every block is a scalar multiple of kappa (Hom_A5(Sym^2 4, 4) = 1, Hom_A5(Lambda^2 4, 4) = 0): A = 1, B = 5, D = 3 + -6 z^1 + 6 z^2
+  ok    map2_raw: (A, B, D) = (1, 5, 3it)  [= P1.4b's map2 (1, 5, 3it)]
+  ok    map1_raw: (A, B, D) = (sqrt5/5, 10 - 5 sqrt5, it)  [= P1.4b's map1 (30 sqrt5, 750(2 - sqrt5), 150 it) x 10/1500]
+  ok    U: (A, B, D) = (1 - sqrt5/5, 5 sqrt5 - 5, 2it)  [new: the umklapp line]
+  ok    det_(A,B)(map1_raw, U) = 6 sqrt5 - 10 != 0: map1_raw and U are linearly independent (and so are map1_raw, map2_raw)
+        J-weight-0 coordinate c0 = A + B/15: map1_raw 8/15 + -4/15 z^2 + 4/15 z^3, U 4/5 + 4/15 z^2 + -4/15 z^3, map2_raw 4/3
+F  PC: E15 P_k[(Ty)(Ty')] = T_k(y . y') for k = +-4, T = sum_n lambda_n P_n F' P_h: the solutions, exactly
+  ok    lambda_n = zeta^{n a} solves E1-E4 exactly for every a; a and a + 5 coincide on the even sheets, so there are exactly 5 distinct solutions (a in Z/5)
+  ok    the 5 solutions are T_a = sum_n zeta^{na} P_n F' P_h = R_{-a} F' P_h, the pullback along q -> fof(q z^-a) (exact on all 8 basis vectors, a = 0..4); R_5 F' = F' (z^5 = -1 = w^3 fixes every face)
+  ok    direct check at a = 1 (36 pairs): E15 P_4[(T_1y)(T_1y')] = zeta^4 map2_raw = T_{1,4}(y . y') and, on the pure-umklapp channel k = 2 ((4,-2), (-2,4), (-4,-4)), E15 P_2[(T_1y)(T_1y')] = T_{1,2}(y . y')
+  ok    every PC solution has |lambda_n| = 1 and lambda_-n = conj(lambda_n): charge conjugation C holds automatically
+  ok    umklapp-free PC (charge 2 x charge 2 -> charge 4 only) forces lam2 = lam4 = 0: map1_raw, map2_raw independent (det = 6 sqrt5 - 10): it is unsatisfiable with C11-Q60, so PC needs the umklapp channel
+G  PC + C11-Q60 => c = d/6 and t = 0; without PC the family (c, lambda) = (d/(6 s^2), s) satisfies every recorded one
+  ok    <T_a y, T_a y'>_count(2I) = 6 <y, y'>_count(faces) exactly (a = 0, 1, 3): in metrics (c, d), <T_a y, T_a y'>_c = (6c/d) <y, y'>_d, so C11-Q60 (sum_n T_n^dag T_n = P_h) holds iff c = d/6
+  ok    phi^2 = phi + 1 and phi - 1 != 0: uniform w on the P1.4c segment (1 + t phi = 1 + t) forces t = 0; then w_n = 1 gives c = d/6
+        s^2 = 1/6: Q55/Q60's own point (c = d, lambda = 1/sqrt6): w_n = 1, PC fails, HS^2(map1) = 1/6 x HS^2(map1_raw)/(6d)
+        s^2 = 1: PC point (c = d/6, lambda = 1): w_n = 1, PC holds, HS^2(map1) = 1 x HS^2(map1_raw)/(6d)
+        s^2 = 20: c = d/120 (Haar on 2I, d = 1): w_n = 1, PC fails, HS^2(map1) = 20 x HS^2(map1_raw)/(6d)
+  ok    the family (c, lambda_n) = (d/(6 s^2), s): C11-Q60 holds (w_n = 1) for every s, PC only at s = 1; HS^2(map1) = s^2 HS^2(map1_raw)/(6d) moves with s (P1.4c's formula), HS^2(map2) does not
+
+OBSTRUCTION + CLASSIFICATION CERTIFIED (38 checks, 18.9 s), exact over Q(zeta_10) on the archived 2I/Q55 data:
+(1) E15 P_n F' = P_n F' P_h (n = +-2, +-4); E15 P_4[(F'y)(F'y')] = map1_raw + U = map2_raw, U the umklapp term;
+(2) (A, B, D): map1_raw (sqrt5/5, 10 - 5 sqrt5, it), U (1 - sqrt5/5, 5 sqrt5 - 5, 2it), map2_raw (1, 5, 3it);
+(3) PC on the charge +-4 channels <=> lambda_n = zeta^{na}, a in Z/5 (T_a = R_-a F'P_h); umklapp-free PC is empty;
+(4) PC + C11-Q60 <=> c = d/6 (and t = 0); the recorded constraints leave the family (d/(6 s^2), s), s > 0.

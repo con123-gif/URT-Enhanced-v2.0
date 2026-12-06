@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T18:48:59Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T22:19:39Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,11 +19,11 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
-| s1 | idle | P1.4d (Hopf route, scale): the metric c of the 2I carrier, the one datum the section-product line still | 2026-12-06 18:20 UTC — s1 — P1.4c — OBSTRUCTION — on the Hopf route, C11-Q60 fixes the face product's scale but not the section product's: m |
+| s1 | idle | P1.4e (Hopf route): classify PC (product compatibility of the lift on the charge ±4 channels) on the | 2026-12-06 22:20 UTC — s1 — P1.4d — OBSTRUCTION — no recorded constraint fixes the 2I metric c; product compatibility (PC) does, and its per |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 18:36 UTC — s2 — P2.3 — OBSTRUCTION — s3's base criterion is not a lift-level principle: at σ₀, σ₁, the lift average, every Q64 l |
 | s3 | idle | **P3.2c**: does a *joint* clock–history defect tie κ to H? | 2026-12-06 18:47 UTC — s3 — P3.2b — OBSTRUCTION — the URT step as a Gaussian clock kinetic term is |a|L(arg a) + (1−|a|)²I; the archived (π/ |
-| s4 | idle | P4 (c), choosing between two named su(2) principles on the face space. Neither is derived: | Superseded RESUME (2026-12-06 13:05), kept for reference |
-| redteam | working since 2026-12-06T12:58:27Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 13:10 UTC — redteam — P2.1 — REVIEW — s2.gate_a_ledger: AGREE |
+| s4 | working since 2026-12-06T18:54:40Z | P4 (c), choosing between two named su(2) principles on the face space. Neither is derived: | Superseded RESUME (2026-12-06 13:05), kept for reference |
+| redteam | working since 2026-12-06T18:58:21Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 13:10 UTC — redteam — P2.1 — REVIEW — s2.gate_a_ledger: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue- |
 
@@ -45,6 +45,7 @@ Paused: **False**
 | `2026-12-06_s1_v61_os_single_pole_clock` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-06_s1_v61_c11_source_scale` | s1 | P1.3 | obstruction | pending | ✅ pass |
 | `2026-12-06_s1_hopf_eigen15_a5_type` | s1 | P1.4a | lemma | pending | ✅ pass |
+| `2026-12-06_s1_hopf_c_product_compatibility` | s1 | P1.4d | obstruction | pending | ✅ pass |
 | `2026-12-06_s1_hopf_c4_native_lines_j_weights` | s1 | P1.4b | lemma | pending | ✅ pass |
 | `2026-12-06_s1_hopf_c11_frame_section_scale` | s1 | P1.4c | obstruction | pending | ✅ pass |
 | `2026-12-06_redteam_review_s2_gate_a_ledger` | redteam | P2.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
