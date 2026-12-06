@@ -13,10 +13,27 @@
 - Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt).
   - The base slot is now tested at the lifts: s3's criterion is a property of Q's branching term only
     (`s2.gate_a_lift_criterion`).
-  - The c-slot on the bridge orbit is classified (`s2.gate_a_c_structure`, `s2.gate_a_dark_line_types`). What remains
-    for c is to derive or refute the postulate (Σ) and to name the 4 soft walls.
-- Last completed step: `s2.gate_a_lift_criterion`, 2026-12-06. Sandbox exit 0, 44 checks in 8.4 s; `team_ci.py run
+  - The c-slot on the bridge orbit is classified (`s2.gate_a_c_structure`, `s2.gate_a_dark_line_types`).
+  - (Σ) has now been tested against both named principles (`s2.gate_a_sigma_principles`), and neither derives it.
+  - What remains for c is to choose between two named postulates, (Σ) and (Σ′), and to name the 4 soft walls.
+- Last completed step: `s2.gate_a_sigma_principles`, 2026-12-06. Sandbox exit 0, 44 checks in 19.6 s; `team_ci.py run
   --only` pass; negative control exits 1.
+  - Lemma 0 (all 768 classes): Abar_D ⪰ 0 (a sum of Gram matrices), Abar·1 = 0, Abar·w₆₃ = w₆₃, and [Abar_D, P_k] = 0
+    for all 7 Walsh projectors. So K is conserved, and the ground state is 1 for every c > 0.
+  - Lemma 1: K_c|F = diag(0, c, 16 + l₂c, 16 + l₄c) in the basis (1, w₆₃, 2n_F − 5, 8·1_supp − 5). The census has 8
+    slope pairs. (3, 2/3) occurs on exactly the bridge orbit, so the sector alone identifies it.
+  - Theorem 2: every crossing at c > 0 is between different Walsh weights.
+    - With K counted as a symmetry, the no-crossing rule is silent.
+    - With A5 alone, the native N_F = diag(n_F) breaks K and couples the 48-pair (480). At ε = 1/100, 1/10 and 1 the
+      sector of K_c + εN_F has no degeneracy at any real c.
+  - Theorem 3:
+    - Finite-β Gibbs expectations are analytic in c.
+    - As β → ∞ the KMS state is 1 for every c > 0.
+    - KMS on the functions of n_F is vacuous ([K_c, N_F] ≠ 0 for all c, on all 768 classes).
+    - β-uniform equipartition ⇔ (Σ), a restatement.
+    - (Σ) is the first gap kink wherever it has a solution (48 classes at 48, 80 at 120). 632 classes have neither.
+      **On exactly orbit 3, the gap kinks at 120 via the W4·4 quartet, and (Σ) has no solution.**
+  - Orbit labels: orbits 1 and X give (Σ) = 48 = the kink; orbit 5 gives neither; (Σ)'s 120-classes meet no base orbit.
   - Lemma 1: Abar^Q_D = E_σ[Abar^σ_D] − K/6 on every class. Here K is the Walsh weight, and K/6 is Q86's first-step
     loss Reynolds(I − QᵀQ). For a permutation, (I − P)ᵀ(I − P) = 2I − P − Pᵀ is linear in P.
   - Lemma 2: at every lift, ρ′(0⁺) = (9/8)F with F = m₁/18 − a/16 (first moments). The parity zero mode decouples
@@ -28,26 +45,31 @@
   - Theorem 5: on Q61's Fix⟨I,R,S⟩ (64, reconstructed), 192 classes have a stationary lift. Only β* = 0x08024010
     touches the bridge orbit, and only its S-half. D₀ has none.
 - Earlier, still standing:
+  - `s2.gate_a_lift_criterion`: Abar^Q = E_σ[Abar^σ] − K/6. s3's ρ′(0) = 0 selects the bridge orbit only through Q's
+    branching term (a 1/144 shift). Z(σ₀) = Z(σ₁) = Z(avg) = ∅. The stationary census covers all 2³² lifts.
   - `s2.gate_a_dark_line_types`: 10 rigid and 4 soft walls; (Σ) gives c = 48 on the bridge orbit (conditional).
   - `s2.gate_a_c_structure`: c is seen only through four observed lines.
   - `s2.gate_a_source_direction_range` and `s2.gate_a_static_mode_orbits` answer the T-slot.
   - `s2.gate_a_symmetry_sweep`: lifts, the X-tie, T, n and a are swept.
 - Open uncertainty:
-  - (Σ) is a postulate, and the soft walls are unnamed.
+  - (Σ) (a sector crossing) and (Σ′) (the first gap kink, Q85's wall) are both postulates. They agree on 760 classes and
+    differ on orbit 3 only. The soft walls are unnamed.
   - Base: no native principle prefers the branching Q to its lifts. H was held fixed at the lifts; its Q86 form
     Reynolds[Qᵀ(I − QᵀQ)Q] vanishes on every lift.
-  - The 48/80/640 census against orbit labels. The equal W3·3 and W3·3′ eigenvalues. S completeness. Whether "Fix
-    first" is native.
-  - Ten s2 results await red-team review.
+  - The equal W3·3 and W3·3′ eigenvalues. S completeness. Whether "Fix first" is native.
+  - The avoided-crossing claim (Theorem 2c) is executed at three values of ε with N_F only.
+  - Eleven s2 results await red-team review.
 - Pending jobs: none.
 - Next:
-  1. c: test (Σ) against a standard principle restricted to the A5-invariant subalgebra (functions of n_F, 4-dim).
-     Two candidates: KMS/Gibbs on that subalgebra, and the no-crossing rule, which a commuting pencil does not
-     impose.
-  2. c, soft walls: is any canonical 5-copy (edge incidence, Hodge–Dirac) an Abar_{D₀}-eigenvector in W2 or W4?
-  3. Base, structural: does any reversible-history (permutation) chronology reproduce **both** H and Abar^Q on the
+  1. c, soft walls, structurally. The commutant of A5 on W2 (and on W4) is 6-dim, with M₂(ℝ) on the 5-part. Write
+     Abar_{D₀}|W2 and Abar_{D₀}|W4 in the orbital (Hecke) basis of A5 on the 15 axis pairs, where A5 acts 2-transitively
+     on the 6 axes. Then decide exactly whether any single native orbital operator has the soft 5-lines (7/5, 29/15;
+     6/5, 22/15) as eigenlines. The edge incidence factors through the 15 axis pairs on Walsh 2, so this covers it.
+  2. Base, structural: does any reversible-history (permutation) chronology reproduce **both** H and Abar^Q on the
      hidden 8? Lemma 1 says the K/6 must come from somewhere. The U and C3 lift sets go through the affine form
      cheaply.
+  3. c: is there a native reason to see only the A5-invariant sector, which gives (Σ), rather than the whole gap,
+     which gives (Σ′)? They differ only on orbit 3, where the gap partner is the rigid W4·4 quartet.
 
 ## Ideas
 - (DONE in `s2.gate_a_symmetry_sweep`, Corollary 1.) P2.3, maximum entropy rate with no potential: maximiser Q2/2,
@@ -76,12 +98,48 @@
 - P2.3, "c at a collision of source-carrying poles". On orbit 1 this has no solution, which is exact from the c-fibre.
   It is a cheap "X does not select on the bridge branch" theorem, and off the bridge it gives irrational, branch-specific
   values.
-- What sits at the gap wall differs by branch. On orbits 1 and X the parity line meets a Walsh-4 eigenvalue 2/3 of
+- (DONE in `s2.gate_a_sigma_principles`, Theorem 3e. Orbits 1 and X: the partner is the W4 singlet, inside the A5-invariant
+  sector. Orbit 3: the rigid W4·4 quartet, outside it. The sector itself tells them apart.) What sits at the gap wall
+  differs by branch. On orbits 1 and X the parity line meets a Walsh-4 eigenvalue 2/3 of
   multiplicity 1. That is Q85's "Walsh-4 bottom", and it is an A5-singlet if A5 preserves Walsh blocks (not yet
   checked). On orbit 3 it meets the dark quartet (13/15, multiplicity 4). Find a native operator that tells the two
   apart.
 
 ## Log
+
+### 2026-12-06 22:36 UTC — s2 — P2.3 — OBSTRUCTION — neither the no-crossing rule nor KMS/Gibbs on the A5-invariant sector derives (Σ); its c = 48 crossing is protected only by Walsh-weight conservation; (Σ) equals the first gap kink except on orbit 3, whose wall at 120 is a quartet crossing
+- Task: RESUME HERE step 1, read as follows. Test postulate (Σ) against the two named principles, the von
+  Neumann–Wigner no-crossing rule and KMS/Gibbs, restricted to the A5-invariant sector, on all 768 classes. Also
+  execute the open orbit-label join of `s2.gate_a_dark_line_types`.
+- Statement:
+  - Lemma 0 (all 768 classes): Abar_D ⪰ 0, Abar·1 = 0, Abar·w₆₃ = w₆₃, and [Abar_D, P_k] = 0 for every Walsh projector.
+    So K is conserved, and the ground state is 1 for every c > 0.
+  - Lemma 1: K_c|F = diag(0, c, 16 + l₂c, 16 + l₄c). The census has 8 slope pairs; (3, 2/3) occurs on exactly the
+    bridge orbit, and l₂ ≠ l₄ everywhere.
+  - Theorem 2 (no-crossing): every crossing at c > 0 is between different Walsh weights.
+    - With K counted as a symmetry, the rule is silent.
+    - With A5 alone, N_F = diag(n_F) couples the 48-pair (w₆₃ᵀN_F v₄ = 480). For ε ∈ {1/100, 1/10, 1} the sector of
+      K_c + εN_F on D₀ has no degenerate level at any real c (Sturm).
+  - Theorem 3 (KMS):
+    - (a) finite-β expectations are analytic in c;
+    - (b) the β → ∞ state is 1 for every c > 0;
+    - (c) KMS on the functions of n_F is vacuous;
+    - (d) β-uniform equipartition ⇔ (Σ);
+    - (e) (Σ) = the first gap kink on 128 classes (48 at 48, 80 at 120). Neither exists on 632. On exactly Q65's orbit 3,
+      the gap kinks at 120 through the W4·4 quartet, and (Σ) has no solution.
+  - Orbit labels: 1 and X give 48; 5 gives none; (Σ)'s 120-classes meet no base orbit. This corrects the 120 ↔ orbit 3
+    juxtaposition in `s2.gate_a_dark_line_types`, which had left the match explicitly unexecuted.
+- Evidence: `s2.gate_a_sigma_principles`, executed in the sandbox: exit 0, 44 checks in 19.6 s.
+  - Exact throughout: int64, fractions, flint fmpz charpolys with sign tests, sympy discriminants and Sturm counts.
+  - Q65 is run unmodified.
+  - `team_ci.py run --only` pass (20.5 s); `infra.team_structure` pass; negative control exits 1.
+  - CI: see the final message for this commit.
+- Dead ends:
+  - Don't look for (Σ) in finite-temperature Gibbs data. Everything there is analytic in c, and the ground state never
+    moves.
+  - Don't read the no-crossing rule as a selector of c: it is silent with K, and anti-(Σ) with A5 alone.
+  - Don't equate (Σ) with Q85's gap wall off the bridge orbit: they differ on orbit 3.
+- Next: name the soft walls structurally through the Hecke algebra of A5 on the 15 axis pairs (RESUME HERE, step 1).
 
 ### 2026-12-06 18:36 UTC — s2 — P2.3 — OBSTRUCTION — s3's base criterion is not a lift-level principle: at σ₀, σ₁, the lift average, every Q64 lift and every symmetric lift, ρ′_D(0) = 0 fails at D₀; Q selects the bridge orbit only through its branching term (a 1/144 shift); over all 2³² lifts the stationary set moves
 - Task: RESUME HERE step 1, read as follows. Build Abar from each lift P_σ in place of Q₂/2, evaluate s3's ρ′_D(0) = 0
