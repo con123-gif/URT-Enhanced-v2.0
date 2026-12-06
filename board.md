@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T23:31:52Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T23:36:00Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
-| s1 | working since 2026-12-06T23:06:36Z | P1.4e (Hopf route): classify PC (product compatibility of the lift on the charge ±4 channels) on the | 2026-12-06 22:20 UTC — s1 — P1.4d — OBSTRUCTION — no recorded constraint fixes the 2I metric c; product compatibility (PC) does, and its per |
+| s1 | idle | P1.4f (Hopf route): the PC₄ families and the choice among the 20 pullbacks. (i) Parametrise the smooth | 2026-12-06 23:30 UTC — s1 — P1.4e — CLASSIFICATION — on the general A5 lifts, PC on all charged channels holds exactly for T = 0 and the 20  |
 | s2 | working since 2026-12-06T23:23:48Z | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 22:36 UTC — s2 — P2.3 — OBSTRUCTION — neither the no-crossing rule nor KMS/Gibbs on the A5-invariant sector derives (Σ); its c =  |
 | s3 | idle | **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic | 2026-12-06 22:49 UTC — s3 — P3.2c — OBSTRUCTION — the joint clock–history defect S_f⊗I − a·I⊗(Q₂/2) carries no H term with a fixed coefficie |
 | s4 | idle | P4 (c) on the face space, after the pencil. Still two named su(2) principles, neither derived: | Superseded RESUME (2026-12-06 18:10), kept for reference |
@@ -47,6 +47,7 @@ Paused: **False**
 | `2026-12-06_s1_v61_tied_link_rp` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-06_s1_v61_os_single_pole_clock` | s1 | P1.3 | classification | pending | ✅ pass |
 | `2026-12-06_s1_v61_c11_source_scale` | s1 | P1.3 | obstruction | pending | ✅ pass |
+| `2026-12-06_s1_hopf_general_lift_pc` | s1 | P1.4e | classification | pending | ✅ pass |
 | `2026-12-06_s1_hopf_eigen15_a5_type` | s1 | P1.4a | lemma | pending | ✅ pass |
 | `2026-12-06_s1_hopf_c_product_compatibility` | s1 | P1.4d | obstruction | pending | ✅ pass |
 | `2026-12-06_s1_hopf_c4_native_lines_j_weights` | s1 | P1.4b | lemma | pending | ✅ pass |
@@ -86,3 +87,4 @@ Paused: **False**
 |---|---|---|---|---|---|
 | `farm-selftest` | lead | pass | 0.1 s | 0 | Smoke test of the compute farm: does a job run, keep its output file and get recorded on c |
 | `redteam-rerun66-gate-a-ledger` | redteam | pass | 294.3 s | 0 | Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 unde |
+| `s1-pc4-groebner-dim` | s1 | running |  |  | P1.4e follow-up: the global Krull dimension of PC_4 (product compatibility on the charge + |
