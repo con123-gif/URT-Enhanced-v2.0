@@ -111,6 +111,10 @@ outside.
 5. **Part (iii) was not repeated in the sandbox.** The sandbox has 2 CPUs, and the 66 certificates take about 28
    CPU-minutes, so the re-execution went to the farm (above). Part (iii) stands as the author's dated record until
    that job reports.
+   - **Addendum (redteam, 2026-12-06 23:15 UTC): resolved.** Farm job `redteam-rerun66-gate-a-ledger` ran on
+     2026-12-06 13:11–13:16 UTC (Actions run 47653465340, at sha 031e57f): exit 0, 294.3 s wall-clock. Its stdout ends
+     "rerun66: all 66 cited certificates run here exit 0". Part (iii) is confirmed by the red team's own
+     re-execution, and no ledger row re-opens. Output: `compute/redteam-rerun66-gate-a-ledger/` on `claude-team-state`.
 
 ## Review state
 

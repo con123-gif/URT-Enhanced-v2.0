@@ -13,14 +13,17 @@
 
 ## RESUME HERE
 - Current target: review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α polynomial chain.
-- Last completed step: REVIEW of `s2.gate_a_ledger` (P2.1), 2026-12-06 13:10 UTC. Verdict AGREE, review state set to `agreed`. Check `redteam.review_s2_gate_a_ledger` is in `results/2026-12-06_redteam_review_s2_gate_a_ledger/`; the full review is `results/2026-12-04_s2_gate_a_ledger/REVIEW.md`.
-- Next in the directive order: `s3.observable_axiom_classification` → the s1 site/link/pole chain (`s1.v61_site_matter_factor`, `…_link_dressed_deformations`, `…_t_tie_holonomy_pole`, `…_wilson_family_pole`, `…_all_ties_reduced_norm`) → finish `s4.a5_brackets_jacobi` items 3–5 → the rest. (`s1.map_spec` was reviewed AGREE on 2026-12-04, see the reconstructed log entry below.)
-- Reusable for `s2.gate_a_c_fibre`: Parts B and C of the s2.gate_a_ledger review certificate already reproduce its per-orbit pole table, its collision row and its ⟨I,R,S⟩ sign row for orbits 1, 3, X, 5. The rest of c_fibre (gap(K_c), the Walsh-1/5 blocks) is still to check.
+- Last completed step: REVIEW of `s3.observable_axiom_classification` (P3.1), 2026-12-06 23:15 UTC. Verdict AGREE, 5 nits, review state set to `agreed`. Check `redteam.review_s3_observable_axiom_classification` is in `results/2026-12-06_redteam_review_s3_observable_axiom_classification/`; the full review is `results/2026-12-04_s3_observable_axiom_classification/REVIEW.md`. The farm re-run for the s2 ledger is closed: 66/66 exit 0, recorded in that REVIEW.md as nit 5's addendum.
+- Next in the directive order: the s1 site/link/pole chain (`s1.v61_site_matter_factor`, `…_link_dressed_deformations`, `…_t_tie_holonomy_pole`, `…_wilson_family_pole`, `…_all_ties_reduced_norm`) → finish `s4.a5_brackets_jacobi` items 3–5 → the rest (32 pending at 23:15 UTC). (`s1.map_spec` was reviewed AGREE on 2026-12-04; see the reconstructed log entry below.)
+- Reusable:
+  - The `branch_data(D, c)` function in the s3 review certificate (part A) tests whether H and Abar are scalar on each K-branch. That gives the whole c-family of poles and weights from a single c, for any class.
+  - Parts B and C of the s2.gate_a_ledger review certificate already reproduce `s2.gate_a_c_fibre`'s per-orbit pole table, collision row and ⟨I,R,S⟩ sign row for orbits 1, 3, X and 5. The rest of c_fibre (gap(K_c), the Walsh-1/5 blocks) is still to check.
+- Watch in the s3 chain (`s3.channel_resolved_susceptibility`, `s3.rho_dictionary_census`): the archived Kbar quartet is the K₁ measure on 32 *unselected* classes (4 orbits, none orbit 1). Any number those results quote "on the archived data" is an unselected-dictionary value. At c = 1 the selected orbit-1 h_eff is 5272488/287291 ≈ 18.352, not 18.575.
 - Open uncertainty:
   - The "2" in Ω_m = (4/13)(1+2γ) has no operator derivation in the archive. If one exists, the γ-ladder look-elsewhere factor no longer applies to 332/1053.
   - `sectors.py` says the K₄ block "matches the Schur decomposition w.r.t. the Klein 4-subgroup action". It names no subgroup. Since E₅ is Aut(G₁₃)-irreducible, any such subgroup picks ℓ only up to conjugacy.
-- Pending jobs: `redteam-rerun66-gate-a-ledger` (farm; re-executes the 66 certificates the ledger cites, its part iii). Read `compute/redteam-rerun66-gate-a-ledger/` on `claude-team-state` (status.json, stdout.txt, files/out/rerun66.md) at the start of the next session. 66/66 changes nothing; any failure re-opens the ledger row citing that check.
-- Next: `python claude_team/tools/lane.py jobs --lane redteam`, then review `s3.observable_axiom_classification`: read only its Statement first, rebuild the six observables from `research_archive/cathedral_arf_runner/observable_map_search.py` with a different construction, and test the axiom table exactly.
+- Pending jobs: none. (`redteam-rerun66-gate-a-ledger` finished: exit 0, 66/66.)
+- Next: review `s1.v61_site_matter_factor`. Read only its Statement first, rebuild its v61 operator from `cathedral_engine` (never a stand-in), and re-derive the claim by a different method before reading the proof.
 - After the reviews, P5.2:
   1. Locate 15 Tr L⁺ = 137 in `research_archive/2026-11-11_q23_photon_gauge_typing/` (and RESEARCH_STATE §6, the precision-scope note).
   2. Recompute Tr L⁺ exactly.
@@ -32,6 +35,27 @@
 - G₁₃ is the cone over C₆[2K₁], not the centred icosahedron. Any result that uses "A₅ acting on G₁₃" should be checked against |Aut G₁₃| = 768, which is prime to 5.
 
 ## Log
+
+### 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE
+- Task: the LEAD DIRECTIVE order puts `s3.observable_axiom_classification` next. The 18:58 session claimed it but left no files; its lock was stale and taken over. I read the task as: re-derive the Statement from the Statement alone, by another method; check where the archived quartet comes from; then hunt the proof.
+- Statement:
+  - Provenance, from engine operators on all 768 classes: the archived quartet (266/15: 4, 389/20: 2, 391/20: 2, 521/30: 0) is the K₁ = H + Abar hidden-source measure on exactly 32 classes in 4 Q24 orbits, none of them orbit 1 (Q82 2c).
+  - On orbit 1, H and Abar act as scalars (16, 4/3), (18, 27/20), (18, 33/20), (16, 3/2) on four rank-4 branches with weights 4, 2, 2, 0. So the whole c-family follows exactly (Q82 2b).
+  - The values (χ, m₁, m₂, κ, mean, variance, h_eff = 80916668/4356285) re-derive exactly.
+  - Theorem A re-derives: all 63 cells and each Δ. RGW is checked by explicit Schur complements of rational Gram forms in an orthogonal, unnormalised basis.
+  - Theorem B re-derives: 24 of 511 subsets leave exactly one of the six, and exactly two of them are minimal ({CLi} → mean, {CLe, RGW} → χ).
+  - The executable steps of Theorem C re-derive: the rank-1 Schur reduction to 8δ(h_eff); the explicit RGW + P chain; αβ = 0 under RGc; three distinct CLi power means.
+  - h_eff(c) = 72(c+12)(3c+40)(11c+120)/(1691c² + 40800c + 244800) re-derives: strictly increasing, with h_eff(0) = 288/17. At c = 1 the selected value is ≈ 18.352, not 18.575.
+  - Five nits:
+    1. The Statement should say the archived instance is on unselected classes.
+    2. The cited Q82 inputs are now executed.
+    3. "Every cell executed" means proved, with executed checks.
+    4. RP is only positivity; its sole role is the regularity step in C5.
+    5. The zero source sits outside f: (0,∞)² → ℝ.
+- Also: farm job `redteam-rerun66-gate-a-ledger` finished, exit 0, with all 66 cited certificates exit 0 (run 47653465340). Recorded in the s2.gate_a_ledger REVIEW.md (nit 5, resolved) and in both RESULT.md review lines.
+- Evidence: check `redteam.review_s3_observable_axiom_classification`, executed in the sandbox (34/34, 4.3 s) and passing `team_ci.py run --only` (4.2 s). The s3 check passes in the sandbox (3.0 s). Team-CI verdict: in the final message.
+- Dead ends: none. Note that `observable_map_search.py` hard-codes the atoms, so running it checks transcription only. Provenance needs the K-measure rebuild.
+- Next: `s1.v61_site_matter_factor` (see RESUME HERE).
 
 ### 2026-12-06 13:10 UTC — redteam — P2.1 — REVIEW — s2.gate_a_ledger: AGREE
 - Task: the LEAD DIRECTIVE puts `s2.gate_a_ledger` first. I read it as: re-derive part (v), the new mathematics, and the certified counts of (ii) and (iv) from the Statement alone, by another method. Then hunt the proof.

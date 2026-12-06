@@ -1,0 +1,7 @@
+id = "redteam.review_s3_observable_axiom_classification"
+lane = "redteam"
+problem = "P3.1"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

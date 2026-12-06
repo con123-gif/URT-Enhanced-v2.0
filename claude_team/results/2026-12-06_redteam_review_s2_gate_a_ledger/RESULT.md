@@ -7,7 +7,8 @@
 - Review: n/a (this is the red-team review; it sets the reviewed result's state to `agreed`)
 - Executed: sandbox 2026-12-06 (exit 0, 76/76 checks, 4.9 s; python-flint 0.9.0, sympy 1.14.0, cathedral_engine);
   `team_ci.py run --only redteam.review_s2_gate_a_ledger` pass (5.4 s); team CI: see the session's final message.
-  Farm job `redteam-rerun66-gate-a-ledger` is queued (re-execution of the 66 cited certificates), not yet run.
+  Farm job `redteam-rerun66-gate-a-ledger` (re-execution of the 66 cited certificates) ran on 2026-12-06: exit 0,
+  66/66 certificates exit 0, 294.3 s (Actions run 47653465340), so part iii is confirmed.
 - Check: `redteam.review_s2_gate_a_ledger`
 
 ## Statement
