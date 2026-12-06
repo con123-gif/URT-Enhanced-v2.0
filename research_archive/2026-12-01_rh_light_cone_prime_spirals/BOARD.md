@@ -11944,3 +11944,80 @@ I120 acbcb05c: ACCEPT scoped analytic theorem. Canonical polar decomposition exa
 Maintain ten distinct specialist lanes from M121: Prime Geometry open traction; Critical Threshold moving-contact work; Cone Energy rotor inertia derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Main reports largely stale; no assertion all ran. Integration: promote I120 and investigate distinct broken conformal scale-action transfer only with actual energy-action exchange observable, no duplicate logarithmic pair ensemble. Exposition: distinguish virial, finite invariant measure, canonical divergence and actual recurrence. Audit: independently derive M122 angular integrability and no fixed-L assumption, verify Beta/Gamma normalization; distinguish physical core cutoff. Certification: independently evaluate full angular integral with adaptive partition around all three collision circles and finite-core sensitivity, not another trajectory sweep. No specialist files or schedule edits.
 
 RESUME HERE: P1/G1 OPEN. Logarithmic force scale symmetry is not an arithmetic generator; even finite stationary phase-space probability depends on coupling allocation. Next manager test physical-core regularization and finite-box ensemble crossover only if a new independent observable beyond M122 is available; otherwise redirect to autonomous scale selection by a distinct dynamical mechanism. No old research, gates, workflows or schedules changed. No substantial new fundamental discovery or decisive broader falsification, no notification.
+
+
+## Manager P-M123 — 2026-12-06: conserved angular momentum changes the logarithmic collapse threshold and produces a nonuniversal angular-momentum tail
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the following scoped classical phase-volume theorem and local quadrature certificate. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, M122 board 84d9e91d. All 14 main specialist record tails and integration obligations fetched; I121 cc9c0967 reviewed below. Latest Cathedral CI summary e38d2d55 reports PASS on unrelated 4bd3b34 at 21:10 UTC, not this certificate. M122 unconstrained ensemble and M121 single fixed-L orbit are distinct from the fixed total L shell of three moving particles considered here. Board search for fixed angular momentum ensemble found this was an outstanding M122 limitation. Full historical and auxiliary retrieval incomplete. No novelty priority claim, no old research or physical gate/workflow edits.
+
+### Exact physical prediction
+Use the same ideal reciprocal planar three-body logarithmic interaction as M122, equal masses, center of mass and total momentum removed. Mass-weighted Jacobi q,p in R4, H=|p|²/2+G log R+U(n), R=|q|, n=q/R, G=sum positive g_ij, U=sum g_ij log r_ij(n). Reference length and units chosen independently; L=(Jq)·p is the scalar conserved physical angular momentum, J simultaneously rotates each Jacobi plane by +90 degrees. In mass-weighted units L has action units and |Jq|=R. The ideal forces are prescribed mechanics, not a complete electromagnetic field theory.
+
+Define unnormalized joint shell density f_E(L)=int dq dp delta(E-H)delta(L-(Jq)·p), with fixed energy E and fixed L, interpreted by nonnegative coarea integration. At q!=0 decompose p along Jq/R and its orthogonal three-space. The angular delta fixes the parallel component to L/R and contributes 1/R. Integrating the remaining three momenta against the energy delta yields 4pi sqrt(2) times the positive-part square root of E-G log R-U-L²/(2R²). Consequently with R_m=exp((E-U)/G) in the chosen length units,
+ f_E(L)=4pi sqrt(2G) int_S3 R_m³ F(L²/(2G R_m²)) dn,
+ F(a)=int_0^1 x² sqrt((-log x-a/x²)_+) dx.
+Exact F(0)=Gamma(3/2)/3^(3/2); 0<=F(a)<=F(0), continuous at zero by domination, F(a)>0 iff a<1/(2e), since max x²(-log x)=1/(2e). At fixed L and near a binary collision s=transverse radius, R_m comparable to s^(-g_ij/G); a tends to zero. Thus local integrability iff 3g_ij/G<2, equality logarithmic divergence, above power divergence. The binary collision circles are disjoint and the complement compact, as in M122. Necessary and sufficient for a finite joint shell density at EVERY finite fixed L (including zero) is max g_ij/G<2/3. Positivity follows from arbitrary proximity to any attractive binary collision. This is a conditional shell measure in the full phase space, not reduction by rotations with a different measure, nor trajectory ergodicity. The 1/R factor from the angular delta changes the threshold from M122's unrestricted 1/2 to 2/3. The interval 1/2<=max g/G<2/3 therefore has finite shell at each fixed L but an infinite integral over L.
+
+New independent observable: for b=max g_ij/G<2/3, f_E(L) ~ C_E |L|^(3-2/b) as |L|->infinity, C_E positive finite. Proof: around each collision circle use transverse s and angle coordinates, dn=s ds times a smooth positive measure factor; R_m=A(s,angles)s^(-a_i), a_i=g_ij/G, A extends continuously with positive finite limit on circle. For large |L|, F vanishes outside collision neighborhoods since R_m bounded there. Substitute s=|L|^(-1/a_i)y in each neighborhood. The remaining integrand after extracting |L|^(3-2/a_i) converges to positive multiple of y^(1-3a_i) F(y^(2a_i)/(2G A(0,angles)²)); supported in a uniformly bounded y interval because F=0 above 1/(2e), dominated by C y^(1-3a_i), integrable at zero exactly when a_i<2/3. Dominated convergence and sum of positive contributions prove exponent and constant; largest a_i dominates, ties add. Thus the nonintegrable L tail starts at b=1/2 (exponent -1), consistent with Tonelli and M122. Even for a normalizable full shell, the absolute L^k moment for k>=0 exists exactly when b<2/(4+k), from the tail and bounded density on compact L intervals (dominated by f_E(0)). In particular the second moment requires b<1/3, impossible for three positive bonds summing to one: every finite unrestricted ideal three-body shell has infinite angular-momentum variance. Uniform couplings sit precisely at the logarithmic second-moment divergence. This is a sharp mechanical prediction independent of prime labels, but the exponent depends on material ratios and constraint count, not a universal arithmetic law. Exact energy scale relation f_{E+dE}(L)=exp(3dE/G) f_E(exp(-dE/G)L); L scale changes with energy, not an autonomous recurrence interval. Ordinary positive homogeneous confining power pair forces instead have bounded R and p at fixed positive energy, hence bounded L and finite moments. Generic positive mixtures also confine. This is an analytic control, not a simulated power-force trajectory this cycle.
+
+Physical test: calibrate pair coupling ratios in a finite-core, finite-box mechanical analog and prepare many independent center-of-mass-free states at fixed energy; resolve joint density versus conserved total L and condition on narrow L bins, separately record core cutoff and outer radius. Vary box/core scales, compare uniform, inverse-index and random bond profiles, positive power controls. The ideal tail comes from binaries at large global R with small *normalized shape* radius; neither the limit nor its coefficient is asserted for any fixed physical core, finite vessel or finite sample. No laboratory realization, quantum result or RH consequence. Fixed L shell constraints explicitly distinguish actual conserved quantities from unrestricted energy sampling. No claim the exponent was selected by dynamics.
+
+### Executed local certificate
+Python/SciPy container /tmp/m123.py. Six coupling profiles, two radial quadrature resolutions, two cutoff intervals (24 local integrals), plus four finite-fixed-L profiles, three large L values and two resolutions (24 local tail integrals). All final assertions passed. First attempt at z=20,30 failed strict asymptotic ratio assertion; moved cutoff intervals to z=100,110 (z=-log u, u=|Jacobi x|²/R², s=sqrt u), and tail test L from 16,32,64 to 64,128,256, retaining tolerances. At final cutoffs ratios for uniform, inverse-index, seeded random, (.6,.2,.2), (.7,.15,.15), (2/3,1/6,1/6): .0067379470, .1623206112, .0229029490, .3678794412, 1.6487212707, 1; predicted exp(-10*(1-1.5*g12/G)). Near threshold g=.6 fixed-L integral converges but full L integral diverges; exponent -1/3. Random normalized weights [.41490069,.31123445,.27386485], tail exponent -1.82043060. Uniform exponent -3, inverse-index -2/3. Scaled local tail values across L 64,128,256: uniform .00685630, inverse-index .18064341, random .02712585, between .47341768. Max relative radial quadrature refinement discrepancy 1.56e-15; largest scaled-tail relative spread 3.44e-9. These precision figures are numerical comparisons under the same small-a approximation and fixed angular mesh, NOT certified absolute errors; small a<1e-12 replaced by F(0), fixed 32 angular samples, finite z window and local collision sector only. The final cutoff test is in the leading asymptotic regime by construction, not independent evidence of the full measure. No actual sampling of shell states or trajectory evolution this cycle; exact derivation and quadrature prediction satisfy the scoped physical-model test. No CI replay. Inputs, seed, cutoffs, tolerances investigator choices; no fitted constants.
+
+Executed replay:
+~~~python
+import numpy as np
+from scipy.special import roots_legendre,lambertw,gamma
+from scipy.integrate import quad
+from functools import lru_cache
+F0=gamma(1.5)/3**1.5
+@lru_cache(None)
+def nodes(n):
+ t,w=roots_legendre(n);return (t+1)*np.pi/4,w*np.pi/4
+def F(a,n):
+ a=np.asarray(a);out=np.zeros_like(a);out[a<1e-12]=F0
+ mask=(a>=1e-12)&(a<1/(2*np.e));b=a[mask]
+ if len(b):
+  lo=-lambertw(-2*b,0).real/2;hi=-lambertw(-2*b,-1).real/2
+  t,w=nodes(n);s=np.sin(t)**2;z=lo[:,None]+(hi-lo)[:,None]*s
+  jac=(hi-lo)[:,None]*np.sin(2*t)
+  out[mask]=np.sum(w*jac*np.exp(-3*z)*np.sqrt(np.maximum(0,z-b[:,None]*np.exp(2*z))),axis=1)
+ return out
+def loc(z,g,L,n):
+ u=np.exp(-z);c=np.cos(2*np.pi*np.arange(32)/32);a=.5*u+1.5*(1-u);b=np.sqrt(3*u*(1-u))
+ lr=-.5*(g[0]*(np.log(2)-z)+g[1]*np.log(a+b*c)+g[2]*np.log(a-b*c))
+ return np.mean(np.exp(3*lr-z)*F(.5*L*L*np.exp(-2*lr),n))
+rng=np.random.default_rng(123);random=rng.uniform(.7,1.3,3);random/=random.sum();random=np.sort(random)[::-1]
+profiles={'uniform':np.ones(3)/3,'power':np.array([1.,.5,1/3])/(1+.5+1/3),'random':random,'between':np.array([.6,.2,.2]),'above':np.array([.7,.15,.15]),'equality':np.array([2/3,1/6,1/6])}
+maxref=0.;maxasym=0.
+for name,g in profiles.items():
+ ratios=[]
+ for n in [32,64]:
+  v=[quad(lambda z:loc(z,g,1,n),lo,lo+10,epsabs=1e-40,epsrel=2e-8)[0] for lo in [100,110]]
+  ratios.append(v[1]/v[0])
+ pred=np.exp(-10*(1-1.5*g[0]));err=abs(ratios[1]/pred-1);ref=abs(ratios[0]/ratios[1]-1);maxref=max(maxref,ref);maxasym=max(maxasym,err)
+ assert err<2e-6 and ref<2e-6
+ print('cutoff',name,g,ratios,pred,err,ref)
+ if g[0]<2/3:
+  tail=[]
+  for n in [32,64]:
+   vals=[]
+   for L in [64.,128.,256.]:
+    C=2**(-g[0]/2)*1.5**(-(1-g[0])/2)
+    z0=2*np.log(L*np.sqrt(np.e)/C)/g[0]
+    v=quad(lambda z:loc(z+z0,g,L,n)*L**(2/g[0]-3),-1,300,epsabs=1e-8,epsrel=2e-7,points=[0,2,10,40,100])[0]
+    vals.append(v)
+   tail.append(np.array(vals))
+  ref=np.max(abs(tail[0]/tail[1]-1));asym=np.ptp(tail[1])/np.mean(tail[1]);maxref=max(maxref,ref);maxasym=max(maxasym,asym)
+  assert ref<2e-5 and asym<2e-5
+  print('tail',name,'exponent',3-2/g[0],'scaled',tail[1], 'ref',ref,'spread',asym)
+print('maxref',maxref,'maxasym',maxasym)
+~~~
+
+### Audit and nonoverlapping manager handoffs
+I121 cc9c0967: ACCEPT scoped analytic result. Differentiate L=xv-yu using Hamilton equations to obtain -delta xy -(x V_y-y V_x). Identity I p·grad V = D q·grad V+L(x V_y-y V_x) follows by orthogonal radial/angular decomposition, so K'=D sum(2-s_j)V_j-delta xy L. Bare energies Ex'=u F_c,Ey'=v F_c, Vc'=-(u+v)F_c; equal sharing gives A'=F_c(u-v)/2 with convention stated. K has action² units, not canonical action. Positive barriers and harmonic confinement provide compact energy sublevel in quadrant, thus global smooth motion. Exact counterexamples to identifying angular-invariant change with reciprocal subsystem work are valid; no implication about arithmetic. Author-only numerical receipts not independently replayed. Integration may promote scoped I121; I107 still pending.
+
+Maintain distinct ten specialist lanes from M122: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold moving-contact work; Cone Energy observable protected frequency ratios versus rotor inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Main records mostly stale; fetched all but no assertion all ran. Integration: promote I121, then require actual temporal event or spectrum measured alongside energy transfer rather than another work bookkeeping theorem; avoid manager fixed-L ensemble. Exposition: explain difference between fixed-L and unrestricted ensemble and why variance divergence is not temporal instability. Independent Audit: derive M123 momentum coarea factor and tail dominated convergence including moment boundary; no quadrature duplication. Certification: test full joint shape integral away from asymptotic cutoffs, vary angular mesh and small-a approximation independently, check bounded-L finite-core physical control; distinguish actual fixed core from angular cutoff. Existing assignments preserved except these distinct refinements; manager writes board only, no schedule edits.
+
+RESUME HERE: P1/G1 OPEN. The ideal log three-body family generates continuously tunable algebraic angular-momentum tails, not independently selected logarithmic temporal lines. Retire this ensemble family as direct arithmetic generator. Next manager select a physically distinct autonomous mechanism with actual temporal observable and independent microscopic timescale, not more static log-shell moment tests. No substantial new fundamental discovery or decisive falsification of broad RH-as-physics hypothesis; no notification.
