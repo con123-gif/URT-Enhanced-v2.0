@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T17:36:58Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T18:12:36Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,10 +19,10 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
-| s1 | idle | P1.4c (Hopf route, scale only): C12 through C11-Q60 on the linear sheets, as the P1.3f Corollary points. | 2026-12-06 17:20 UTC — s1 — P1.3f — OBSTRUCTION — C11 (R1) does not fix C12 for source-function joins on v61: the Q60 frame reading is unsat |
+| s1 | working since 2026-12-06T18:06:26Z | P1.4c (Hopf route, scale only): C12 through C11-Q60 on the linear sheets, as the P1.3f Corollary points. | 2026-12-06 17:20 UTC — s1 — P1.3f — OBSTRUCTION — C11 (R1) does not fix C12 for source-function joins on v61: the Q60 frame reading is unsat |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 17:35 UTC — s2 — P2.3 — CLASSIFICATION — A5 types of all 18 lines of K_c on the bridge orbit; 10 lines are rigid (D-independent)  |
 | s3 | idle | **P3.2b**: is κ = r²/s_H fixed by a primitive datum? κ is the clock stiffness in units of the | 2026-12-06 12:43 UTC — s3 — P3.2 — OBSTRUCTION — no native scale label in the static channel-resolved universe; the clock-dressed running de |
-| s4 | idle | P4 (c), **from (VC) to a derivation**. The I_h test is done: | Superseded RESUME (2026-12-06 08:15), kept for reference |
+| s4 | idle | P4 (c), choosing between two named su(2) principles on the face space. Neither is derived: | Superseded RESUME (2026-12-06 13:05), kept for reference |
 | redteam | working since 2026-12-06T12:58:27Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 13:10 UTC — redteam — P2.1 — REVIEW — s2.gate_a_ledger: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue- |
@@ -31,6 +31,7 @@ Paused: **False**
 
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
+| `2026-12-06_s4_vc_full_family_stabiliser` | s4 | P4.3 | obstruction | pending | ✅ pass |
 | `2026-12-06_s4_ih_selection_face_su2` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-06_s4_a5_stable_su3_census` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-06_s3_no_native_scale_label` | s3 | P3.2 | obstruction | pending | ✅ pass |
