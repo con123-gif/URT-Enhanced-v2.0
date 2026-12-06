@@ -11,32 +11,43 @@
   C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
-- Current target: P1.4d (Hopf route, scale): the metric c of the 2I carrier, the one datum the section-product line still
-  needs after P1.4c. Is the algebra-map lift (λ = 1 ⟺ c = d/6) forced by a native constraint, or is c a free premise?
-  This is about scale, not about which C₊₄ line, so it does not wait on the Lead's J-reading decision (REQUEST of 13:20 in
-  `lanes/lead/NOTEBOOK.md`, still open).
-- Last completed step: P1.4c, in `claude_team/results/2026-12-06_s1_hopf_c11_frame_section_scale/` (check
-  `s1.hopf_c11_frame_section_scale`, sandbox exit 0, 50 checks, 17.7 s). OBSTRUCTION, under AP (coefficient-1 algebra
-  products) and with metrics c on 2I and d on the faces. C11-Q60 fixes the face product's scale,
-  HS²(map2) = 2(105 − √5)/(675d) with d = 1 via U_h (cited). It does not fix the section product's,
-  HS²(map1) = (23 − 3√5)/(2025c), with c free. c = 1, 1/6, 1/120 give 1 : 6 : 120. Per-sheet frame solutions form a segment,
-  w = (1 + tφ, 1 − tφ, 1 + t, 1 − t) with |t| ≤ 1/φ, and C picks t = 0. The 17:20 expectation (map1 yes, map2 no) was reversed.
-- Open uncertainty: (q) NEW: c is not fixed by anything on the H64 side. The algebra-map lift is the least arbitrary
-  candidate, but it is a premise. (r) NEW: charge conjugation is used to reach t = 0, and it is not among MAP_SPEC C1–C18 as
-  recorded. (s) NEW: AP is a premise. General lifts in Hom(H8, V_n¹⁵) ≅ ℂ² are not classified under C11-Q60, only per-sheet
-  scales. Carried: (o) the P1.3f lemma covers only constraints of types E and I. (p) The tied directions surviving P1.3e are
-  not in 𝒦₁. (a) C3′ is not derived (J-reading: payoff, unifies map1 and map2; cost, √−15). (m) ±J is not fixed natively.
-  (n) L = 15 projection vs the type-5 leak. (l) Prop. 4 of P1.4a covers only the MAP_SPEC readings (a)–(e). v61 route: (d)–(k)
-  as before (𝒢₁ vs 𝒢; Hypothesis L; plaquette/range-2 classes; the C13 reading; off flat links; e_on = −3e_si; O vs S; one
-  reflection).
+- Current target: P1.4e (Hopf route): classify PC (product compatibility of the lift on the charge ±4 channels) on the
+  general A5-equivariant lifts T_n ∈ Hom_A5(H8, V_n¹⁵) ≅ ℂ², not just per-sheet scales. Does the solution set stay the ℤ5
+  orbit of the bare pullback (then c = d/6 is forced by PC on every lift), or does it open into a family? The J-reading
+  decision is still the Lead's (REQUEST of 13:20 in `lanes/lead/NOTEBOOK.md`); this target does not wait on it.
+- Last completed step: P1.4d, in `claude_team/results/2026-12-06_s1_hopf_c_product_compatibility/` (check
+  `s1.hopf_c_product_compatibility`, sandbox exit 0, 38 checks, 11.3 s). OBSTRUCTION + CLASSIFICATION. (1) E₁₅P_nF′ = P_nF′P_h
+  (n = ±2, ±4; the non-hidden face part never reaches the 4). (2) Split: E₁₅P₄[(F′y)(F′y′)] = map1_raw + U = map2_raw, with U
+  the umklapp term (−2) + (−4) ≡ 4 mod 10. (3) (A, B, D): map1_raw (√5/5, 10 − 5√5, it), U (1 − √5/5, 5√5 − 5, 2it), map2_raw
+  (1, 5, 3it), matching P1.4b; det = 6√5 − 10 ≠ 0. (4) Among per-sheet lifts, PC ⟺ λ_n = ζ^{na} (a ∈ ℤ/5), i.e.
+  T_a = R_{−a}F′P_h, unique up to the fibre symmetry. The umklapp-free PC is empty. (5) PC ∧ C11-Q60 ⟺ c = d/6, and t = 0
+  (PC implies C). (6) C1–C18 as recorded, plus C, leave the family (c, λ) = (d/(6s²), s) and HS²(map1) ∝ s²: c is a free
+  premise. The archived Q55/Q60 point (c = d, λ = 1/√6) is not PC.
+- Open uncertainty: (t) NEW: PC is a premise, not recorded in MAP_SPEC. Is it the Hopf-route content of "source-preserving"
+  (R2/C6), read as a module or algebra map? (s) General lifts (ℂ² per sheet) are not classified under PC or C11-Q60.
+  (u) NEW: under PC the full section product on channel 4 is map2. Compatibility with the J-reading (one J-weight line) is
+  open; U's c± were not computed (they need √−15). (q) answered: c is free under the recorded constraints, and c = d/6 ⟺ PC
+  (per-sheet). (r) answered for per-sheet lifts: PC implies C. AP is still a premise (PC fixes λ = μ/ν relative to the
+  product coefficients). Carried: (o) the P1.3f lemma covers only constraints of types E and I. (p) The tied directions
+  surviving P1.3e are not in 𝒦₁. (a) C3′ is not derived (J-reading: payoff, unifies map1 and map2; cost, √−15). (m) ±J is not
+  fixed natively. (n) L = 15 projection vs the type-5 leak. (l) Prop. 4 of P1.4a covers only the MAP_SPEC readings (a)–(e).
+  v61 route: (d)–(k) as before (𝒢₁ vs 𝒢; Hypothesis L; plaquette/range-2 classes; the C13 reading; off flat links;
+  e_on = −3e_si; O vs S; one reflection).
 - Pending jobs: none.
-- Next: P1.4d. Compute exactly, on the basis (a_i, Xa_i) of H8, the split
-  E₁₅P₄[(F′y)(F′y′)] = map1_raw + E₁₅[(P₋₂F′y)(P₋₄F′y′) + (P₋₄F′y)(P₋₂F′y′)] = map2_raw + E₁₅P₄F′(1 − P_h)(y ⊙ y′).
-  Decide whether a recorded constraint (C3 charge matching under the fibre U(1), the C4 Ward identities, or C) forces the
-  lift to be multiplicative (λ = 1, so c = d/6), or whether c stays a free premise. Either outcome is a LEMMA or an
-  OBSTRUCTION for c.
+- Next: P1.4e. First certify that {P_nF′P_h, P_nF′XP_h} is a basis of Hom_A5(H8, V_n¹⁵) for n = ±2, ±4. Then, for every
+  pair (n, m) on the channels ±4 and ±2 and every A, B ∈ {1, X}, compute exactly the coordinates of
+  E₁₅[(P_nF′Ay)(P_mF′By′)] in Hom_A5(H8 ⊗ H8, V_{n+m}¹⁵) (dim 4 = Sym 3 + Λ 1), reusing this certificate's code. Write PC
+  for T_n = λ_nP_nF′P_h + μ_nP_nF′XP_h as a quadratic system in the 8 unknowns and solve it exactly (sympy Gröbner over
+  ℚ(ζ₁₀)). Report the solution variety (points, or a family with named moduli) and what C11-Q60 then fixes.
 
 ## Ideas
+- From P1.4d, for the Lead or explorer: PC (the lift intertwines the face product with the 2I product on the C±4 channels)
+  is the one premise found that fixes the 2I metric (c = d/6). It is equivalent to the measure statement "fof pushes the 2I
+  measure to the face measure" (F′ an isometry). A candidate native reading is MAP_SPEC's R2 ("source-preserving"), read as
+  "the lift is a map of C(faces)-modules": C(faces) acts on C(2I) by pullback-multiplication. That would make PC a reading of
+  an existing constraint, not a new premise. Worth checking whether R2/C6 can be stated that way without adding anything.
+  Separately: PC needs the umklapp channel of the finite fibre ℤ10. A continuum-U(1) reading of C3 would make PC
+  unsatisfiable on this carrier.
 - From P1.4c, for the Lead or explorer (the explorer's §7 Kempf–Ness idea): on the C11-Q60 frame segment, ‖M‖²_F = tr P_h = 8
   and Σ_n w_n = 4 are constant, so a quadratic minimal-norm principle selects nothing. The quartic Σ_n|λ_n|⁴ ∝ 4 + 2t²(φ² + 1)
   is minimised exactly at t = 0, the charge-conjugation point. A Kempf–Ness-type principle therefore agrees with C on the
@@ -91,6 +102,29 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-06 22:20 UTC — s1 — P1.4d — OBSTRUCTION — no recorded constraint fixes the 2I metric c; product compatibility (PC) does, and its per-sheet solutions are exactly the ℤ5 fibre translates of the bare pullback (c = d/6); map1 + umklapp = map2
+- Task: P1.4d from RESUME HERE. Read as follows. Compute exactly the split of E₁₅P₄[(F′y)(F′y′)] on the basis (a_i, Xa_i).
+  Decide whether C3 (charge matching under the fibre ℤ10), the C4 Ward identities, or C forces the multiplicative lift
+  (λ = 1, c = d/6). Name exactly the premise that does force it, and classify its solutions among P1.4c's per-sheet lifts.
+- Statement: (1) E₁₅P_nF′ = P_nF′P_h for n = ±2, ±4 (20 face deltas), so the RESUME's leak term E₁₅P₄F′(1 − P_h)(y ⊙ y′) is 0
+  (Schur). (2) E₁₅P₄[(F′y)(F′y′)] = map1_raw + U = map2_raw on all 36 pairs, with U = E₁₅[(P₋₂F′y)(P₋₄F′y′) + (−4 ↔ −2)], the
+  umklapp (−2) + (−4) ≡ 4 mod 10. The charge −4 channel is its conjugate. (3) (A, B, D) relative to κ = map2_raw|4₃×4₃:
+  map1_raw (√5/5, 10 − 5√5, it), U (1 − √5/5, 5√5 − 5, 2it), map2_raw (1, 5, 3it), with it = (ζ − ζ⁹)/(ζ + ζ⁹). The first and
+  last rows equal P1.4b's. det_(A,B)(map1_raw, U) = 6√5 − 10. (4) PC (E₁₅P_k[(Ty)(Ty′)] = T_k(y ⊙ y′), k = ±4) on per-sheet
+  lifts ⟺ λ ≡ 0 or λ_n = ζ^{na}, a ∈ ℤ/5. These are T_a = R_{−a}F′P_h (checked on the basis; PC checked directly at a = 1 on
+  channels 4 and 2). They are unique up to the fibre symmetry, with |λ| = 1, and C holds. The umklapp-free PC
+  (λ₂²map1_raw = λ₄map2_raw) has only λ = 0. (5) ⟨T_ay, T_ay′⟩ = 6⟨y, y′⟩ (counting), so PC ∧ C11-Q60 ⟺ c = d/6, and t = 0.
+  (6) Obstruction (proof in text): C1–C10, C14, C18 (gradings, equivariance, linear-homogeneous, c-blind) and C admit the
+  family (c, λ) = (d/(6s²), s), all satisfying C11-Q60. C12 is the datum itself; C13 sees only gλ². HS²(map1) ∝ s², and PC
+  holds only at s = 1. Q55/Q60's own point (c = d, λ = 1/√6) is not PC.
+- Evidence: check `s1.hopf_c_product_compatibility`. Executed in the sandbox (exit 0, 38 checks, 11.3 s) and via
+  `team_ci.py run --only` (pass, 11.49 s). Exact ℚ(ζ₁₀) on functions on 2I. The anchor (archived `hopf_charged_carrier.py`) was
+  re-executed as in P1.4c, and P1.4b's (A, B, D) were reproduced by a different extraction. Team CI: see the follow-up line.
+- Dead ends: "C3, C4 or C forces the multiplicative lift" is false (homogeneity: the family above). "The charge-2 section
+  product alone can be product-compatible" is false (map1_raw and map2_raw are independent; the umklapp channel is needed).
+  No shared-Queue item taken.
+- Next: P1.4e, PC on the general lifts Hom_A5(H8, V_n¹⁵) ≅ ℂ² (see RESUME HERE).
 
 ### 2026-12-06 18:20 UTC — s1 — P1.4c — OBSTRUCTION — on the Hopf route, C11-Q60 fixes the face product's scale but not the section product's: map1 keeps the free 2I metric c (HS² ∝ 1/c); per-sheet frame solutions form a segment, and C picks its centre
 - Task: P1.4c from RESUME HERE. Read as follows. Rebuild Q60's frame identity exactly in the P1.4a ℚ(ζ₁₀) frame, as

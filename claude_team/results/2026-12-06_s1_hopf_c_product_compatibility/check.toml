@@ -1,0 +1,7 @@
+id = "s1.hopf_c_product_compatibility"
+lane = "s1"
+problem = "P1.4d"
+claim = "obstruction"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
