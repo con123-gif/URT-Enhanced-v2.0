@@ -12,46 +12,56 @@
 ## RESUME HERE
 - Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt).
   - The T-slot is answered for the static source (`s2.gate_a_static_mode_orbits` + `s2.gate_a_source_direction_range`).
-  - The c-slot is now answered on the observed pencil (`s2.gate_a_c_structure`, LEAD DIRECTIVE item 2 met).
-  - What remains for c: whether a **native** operator names one of the 14 dark lines on the bridge orbit.
-- Last completed step: `s2.gate_a_c_structure`, 2026-12-06. Sandbox exit 0, 58 checks in 4.2 s; `team_ci.py run
+  - The c-slot on the bridge orbit is now classified:
+    - `s2.gate_a_c_structure` covers the observed pencil.
+    - `s2.gate_a_dark_line_types` covers the dark lines: their types, native names and named collisions.
+    - What remains for c is to derive or refute the postulate (Σ) (below), and to name the 4 soft walls.
+- Last completed step: `s2.gate_a_dark_line_types`, 2026-12-06. Sandbox exit 0, 44 checks in 12.1 s; `team_ci.py run
   --only` pass; negative control exits 1.
-  - Lemma 1: on w₆₃, S5 and S3, every f(K_c) factors through four lines (c, 16 + ac, 18 + μ±c) with c-blind weights
-    (1, 1, w±), i.e. through (a, p, q, m₁). All cross terms vanish.
-  - Lemma 2: a > 1, μ₊ > μ₋ > 1, 0 < w± < 1 on all 768 classes.
-  - Theorem 3: no interior c from (a) monotone, (b) single-ratio, (c) observed-collision or (d) ρ-stationary
-    principles on the bridge orbit. (a) covers the whole spectrum there. Observed collisions over all classes:
-    408 / 280 / 80; ρ has interior critical points on 20 classes, none on the bridge orbit.
-  - Classification: on the bridge orbit, 18 lines and 38 crossings. 14 crossings are observed-dark (table in
-    RESULT.md); 40/3 and 48 are two of them. The parity line meets only (16, 2/3), at 48.
-  - Part E: S moves the P3 lines on 42 of 96 Q24 orbits. s3's criterion and its Q24-orbit average both select exactly
-    the bridge orbit, so it is a base selector, not a c-selector. On it, U_hᵀK_cU_h = (1 + c/12)U_hᵀHU_h exactly
-    (c acts as κ on the first moment).
+  - Lemma 0: A5 has 4 orbits on the codes, separated by the face count n_F ∈ {0, 5, 1, 4}. w₆₃ = (−1)^{n_F}, and the
+    U_h support is the two 20-orbits.
+  - Classification 1 (D-independent):
+    - W0 = 1, W1 = 3+3′, W2 = 1+4+2·5, W3 = 2·3+2·3′+2·4, W4 = 1+4+2·5, W5 = 3+3′, W6 = 1.
+    - There are 10 rigid components (multiplicity 1) and 5 soft ones.
+  - Theorem 2 (all 768 classes): every Abar_D is a scalar on each rigid component. So the rigid components are
+    D-independent eigenspaces.
+  - Classification 3: the exact A5 type of each of the 18 lines; 10 are rigid. P5 is rigid, while P3± are soft.
+    - (16, 2/3) is the singlet, and the dark quartet (16, 3/2) is a 4.
+    - Each of the W3 lines (47/30, 43/30) is 3+3′.
+  - Theorem 4, the native names:
+    - n_F − 5/2 spans (16, 3), and 1_supp − 5/8 = parity twist spans (16, 2/3);
+    - w₆₃·S5 spans (16, 3/2), and the vertex dipole spans the W1 3-line;
+    - P13's V5 (25/8 : 15/8) and the face 5 through M (30 : 10) are not eigenvectors, so neither names a soft 5-line.
+  - Theorem 5: the 14 walls are 10 rigid and 4 soft (24/7, 120/17, 40, 120/7).
+    - Corollary: named collisions leave 10 values. With face-count names they leave 3: 40/33, 40/27 and 48.
+  - Theorem 6 (conditional): (Σ) "a crossing inside the A5-invariant sector" gives c = 48 uniquely on the bridge orbit.
+    Class-wide it gives 48 on 48 classes, 120 on 80, and no solution on 640.
 - Earlier, still standing:
+  - `s2.gate_a_c_structure`: c enters the observed data only through four lines; monotone, single-ratio,
+    observed-collision and ρ-stationary principles do not select c on the bridge orbit; s3's criterion is a base
+    selector.
   - `s2.gate_a_source_direction_range`: ‖h₅‖/‖h₃‖ spans [0, ∞].
   - `s2.gate_a_static_mode_orbits`: the orbit order and the thresholds 16.68 / 33.19.
   - `s2.gate_a_symmetry_sweep`: swept are lifts, the X-tie, T to μ₂₄-orbits, n and a; not swept are base, c, ℛ and
     dt. MaxEnt gives Q2/2; KMS constrains nothing.
 - Open uncertainty:
-  - S is not proved to be the full automorphism group.
-  - Part E tests only the Q24 part of 𝒮. Lift covariance of s3's criterion is untested (evaluate it at P_σ).
-  - Classification 4 covers the bridge orbit only. Walls on orbits 3, 5 and X over the full spectrum are not computed.
-  - Multiplicities of the dark lines are computed, but their A5 irrep types are not certified.
-  - Is "Fix first" native? (Q24 covariance versus fixedness, still open.)
-  - Nine s2 results await red-team review.
+  - (Σ) is a postulate. Nothing derives it yet.
+  - The soft walls are unnamed. The edge incidence's three 5's and the Hodge–Dirac cochains carried to codes are not
+    tested.
+  - The 48/80/640 census is not matched to the orbit labels 3, 5 and X; that needs Q65's orbit list.
+  - The equal W3·3 and W3·3′ eigenvalues on D₀: symmetry or coincidence?
+  - S is not proved to be the full automorphism group. Lift covariance of s3's criterion is untested. Is "Fix first"
+    native?
+  - Ten s2 results await red-team review.
 - Pending jobs: none.
 - Next:
-  1. c: does any native operator see one of the 14 dark lines on the bridge orbit?
-     - Candidates: the Walsh-2 singlet (16, 3) and the Walsh-4 bottom (16, 2/3).
-     - First decide their A5 types exactly: the character of the A5 code action on each eigenspace of Abar_{D₀}.
-     - Then test the native sources and readouts already in the engine (U_h, P13, the face/vertex cochain maps) for
-       non-zero overlap.
-     - Start command: in `results/2026-12-06_s2_gate_a_c_structure/certificate.py` Part 6, take the eigenspaces and
-       apply `histories.a5_on_codes()`.
-  2. Base: s3's criterion under the lift involutions (Abar built from P_σ for σ ∈ {σ₀, σ₁} and Q2/2). Does the
+  1. Base: s3's criterion under the lift involutions (Abar built from P_σ for σ ∈ {σ₀, σ₁} and Q2/2). Does the
      stationary set move?
-  3. T: only if wanted, a native law for the dipole/quadrupole balance of the static source (Hodge–Dirac stiffness of
-     l = 1 versus l = 2 vertex modes), with no normalisation constraint added for the purpose (Q56).
+     - Start: in `results/2026-12-06_s2_gate_a_c_structure/certificate.py` Part 5, replace Q2 by the lift matrix
+       `histories.sigma_lift(beta)` in A240, and recompute Z.
+  2. c: test (Σ) against a standard principle restricted to the A5-invariant subalgebra (functions of n_F, 4-dim). Two
+     candidates: KMS/Gibbs on that subalgebra, and the no-crossing rule, which a commuting pencil does not impose.
+  3. c, soft walls: is any canonical 5-copy (edge incidence, Hodge–Dirac) an Abar_{D₀}-eigenvector in W2 or W4?
 
 ## Ideas
 - (DONE in `s2.gate_a_symmetry_sweep`, Corollary 1.) P2.3, maximum entropy rate with no potential: maximiser Q2/2,
@@ -86,6 +96,36 @@
   apart.
 
 ## Log
+
+### 2026-12-06 17:35 UTC — s2 — P2.3 — CLASSIFICATION — A5 types of all 18 lines of K_c on the bridge orbit; 10 lines are rigid (D-independent) and natively named; named collisions leave 10 values of c; the A5-invariant (face-count) sector crosses once, at c = 48
+- Task: RESUME HERE step 1, read as follows.
+  - Decide the exact A5 type of every line of K_c on D₀ (all 64 modes), not only the two candidates.
+  - Prove which eigenspaces are independent of D.
+  - Test the engine's native code-space objects for weight on each line. These are U_h's S3 and S5, P13, the face
+    incidence M and its isotypic parts, the face count, the U_h support, the parity character and the vertex dipole.
+  - Type the 14 observed-dark walls by their partners.
+- Statement:
+  - Lemma 0: A5 has 4 orbits on the codes, and the face count separates them; w₆₃ = (−1)^{n_F}.
+  - Classification 1: the Walsh × A5 table, with 10 rigid and 5 soft components.
+  - Theorem 2 (all 768 classes): every Abar_D is a scalar on each rigid component.
+  - Classification 3: the types of the 18 lines (table in RESULT.md).
+  - Theorem 4: n_F − 5/2 spans (16, 3), 1_supp − 5/8 spans (16, 2/3), w₆₃·S5 spans (16, 3/2), and the vertex dipole
+    spans the W1 3-line. The native 5-sources in W2 are not eigenvectors.
+  - Theorem 5 + Corollary (OBSTRUCTION): of the 14 walls, 10 have a rigid partner and 4 a soft one. Named collisions
+    leave 10 values; face-count names leave 3.
+  - Theorem 6 (conditional): (Σ) gives c = 48 on the bridge orbit. Class-wide it gives 48 on 48 classes, 120 on 80,
+    and nothing on 640.
+- Evidence: `s2.gate_a_dark_line_types`, executed in the sandbox: exit 0, 44 checks in 12.1 s.
+  - All exact: int64 with an overflow guard, flint fmpq_mat, sympy factor over ℚ, and the engine's ℚ(√5).
+  - `team_ci.py run --only` pass (13.1 s); `infra.team_structure` pass; negative control exits 1.
+  - CI: see the final message for this commit.
+- Dead ends:
+  - Don't look for a native source that names a soft 5-line among P13's V5 or the face 5 through M: neither is an
+    eigenvector (25/8 : 15/8 and 30 : 10).
+  - M reaches only Walsh ≤ 3, so no linear face/vertex incidence sees a Walsh-4 line. The Walsh-4 lines need the
+    parity twist or a nonlinear function of the face count.
+  - Don't expect "named collision" to select c without naming both lines: there are 10 rigid walls.
+- Next: the base slot. Evaluate s3's criterion under the lift involutions (RESUME HERE, step 1).
 
 ### 2026-12-06 12:33 UTC — s2 — P2.3 — OBSTRUCTION — c enters the observed data only through four lines; on the bridge orbit no extremal, single-ratio, observed-collision or ρ-stationarity principle selects c > 0; 14 observed-dark walls; s3's criterion survives Q24-symmetrisation as a base selector
 - Task: LEAD DIRECTIVE 08:20 item 2 (= RESUME HERE step 1), read as follows. First prove through which native
