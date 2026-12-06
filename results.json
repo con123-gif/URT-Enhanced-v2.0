@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T18:12:36Z",
- "run_id": "47683702031",
- "sha": "45152aee72547895696bf934118bd1ee4c3f5193",
+ "time": "2026-12-06T18:14:42Z",
+ "run_id": "47683899405",
+ "sha": "39b3035360172c9d634641b5f64b04da704bfd8b",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.03,
    "tail": "team structure: 8 lanes, 40 checks, 2 jobs, 0 violations",
-   "run_id": "47683702031",
+   "run_id": "47683899405",
    "carried": false
   },
   {
@@ -559,9 +559,9 @@
    "folder": "claude_team/results/2026-12-06_s4_vc_full_family_stabiliser",
    "status": "pass",
    "returncode": 0,
-   "wall": 25.23,
-   "tail": "STABILISER OF THE FULL NATIVE FACE FAMILIES IN so(20) (exact over Q(sqrt5); second check mod (1000039, sqrt5 - s)):\n  pentagons N_P: Gram scalar g = 80; centraliser c(N) = 0; stabiliser st(N) = 0; (VC) unsolvable for e1, e2, e3\n  pentagrams N_Q: Gram scalar g = (100 + 20*sqrt5); centraliser c(N) = 0; stabiliser st(N) = 0; (VC) unsolvable for e1, e2, e3\n  so(20) = 1 + 12*3 + 12*3' + 13*4 + 13*5 under A5 (Hom_A5(3, so(20)) = 12, contained in the full solve)\n  control f1 (rotations of the face 3): dim c = 136, dim st = 139 (= dim c + 3), (VC) solvable\n  control proj_z N_P = -2 f1 + f3: dim c = 46, dim st = 49 (= dim c + 3), (VC) solvable\n  control proj_z N_Q: dim c = 46, dim st = 49 (= dim c + 3), (VC) solvable\n  control diagonal f1 + f3/mu: dim c = 46, dim st = 49 (= dim c + 3), (VC) solvable\n  Galois-conjugate (3'-typed) families x.conj(v_k): centraliser 0, stabiliser 0 (executed)\n  pentagons N_P: Lie{N(e_1), N(e_2), N(e_3)} = so(9) on E9 + f1(R^3) on iota3 (lambda = -2) + g7 = g2 on O7; dim 53\n  pentagrams N_Q: Lie{N(e_1), N(e_2), N(e_3)} = so(9) on E9 + f1(R^3) on iota3 (lambda = (1 + -1*sqrt5)) + g7 = g2 on O7; dim 53\nOBSTRUCTION (exact): for N = N_P (pentagons) and N = N_Q (pentagrams), no nonzero Y in so(20) maps span N(R^3) into itself under ad. Hence no linear X: R^3 -> so(20) satisfies [X(y), N(x)] = N(y x x): the full native families are vector operators for no su(2) in so(20) (A5-stable or not, any identification of the span with the adjoint), and no nonzero Lie subalgebra of so(20) normalises them. Their z-projections have a 49-dim stabiliser. THEOREM (exact): Lie{N(e_1), N(e_2), N(e_3)} = so(9) + f1(R^3) + g7 (dim 53, g7 = g2 on O7) for both families; its only su(2) ideal is f1(R^3).\nPASS: 818 checks in 24.9 s (sandbox or CI, exact over Q and Q(sqrt5))",
-   "run_id": "47683702031",
+   "wall": 27.21,
+   "tail": "STABILISER OF THE FULL NATIVE FACE FAMILIES IN so(20) (exact over Q(sqrt5); second check mod (1000039, sqrt5 - s)):\n  pentagons N_P: Gram scalar g = 80; centraliser c(N) = 0; stabiliser st(N) = 0; (VC) unsolvable for e1, e2, e3\n  pentagrams N_Q: Gram scalar g = (100 + 20*sqrt5); centraliser c(N) = 0; stabiliser st(N) = 0; (VC) unsolvable for e1, e2, e3\n  so(20) = 1 + 12*3 + 12*3' + 13*4 + 13*5 under A5 (Hom_A5(3, so(20)) = 12, contained in the full solve)\n  control f1 (rotations of the face 3): dim c = 136, dim st = 139 (= dim c + 3), (VC) solvable\n  control proj_z N_P = -2 f1 + f3: dim c = 46, dim st = 49 (= dim c + 3), (VC) solvable\n  control proj_z N_Q: dim c = 46, dim st = 49 (= dim c + 3), (VC) solvable\n  control diagonal f1 + f3/mu: dim c = 46, dim st = 49 (= dim c + 3), (VC) solvable\n  Galois-conjugate (3'-typed) families x.conj(v_k): centraliser 0, stabiliser 0 (executed)\n  pentagons N_P: Lie{N(e_1), N(e_2), N(e_3)} = so(9) on E9 + f1(R^3) on iota3 (lambda = -2) + g7 = g2 on O7; dim 53\n  pentagrams N_Q: Lie{N(e_1), N(e_2), N(e_3)} = so(9) on E9 + f1(R^3) on iota3 (lambda = (1 + -1*sqrt5)) + g7 = g2 on O7; dim 53\nOBSTRUCTION (exact): for N = N_P (pentagons) and N = N_Q (pentagrams), no nonzero Y in so(20) maps span N(R^3) into itself under ad. Hence no linear X: R^3 -> so(20) satisfies [X(y), N(x)] = N(y x x): the full native families are vector operators for no su(2) in so(20) (A5-stable or not, any identification of the span with the adjoint), and no nonzero Lie subalgebra of so(20) normalises them. Their z-projections have a 49-dim stabiliser. THEOREM (exact): Lie{N(e_1), N(e_2), N(e_3)} = so(9) + f1(R^3) + g7 (dim 53, g7 = g2 on O7) for both families; its only su(2) ideal is f1(R^3).\nPASS: 818 checks in 26.8 s (sandbox or CI, exact over Q and Q(sqrt5))",
+   "run_id": "47683899405",
    "carried": false
   }
  ],

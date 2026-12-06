@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-06T18:12:36Z · [run 47683702031](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47683702031) · `45152ae` · push · checkpoint #68
+2026-12-06T18:14:42Z · [run 47683899405](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47683899405) · `39b3035` · push · checkpoint #69
 
 40 checks · 2 run now · 40 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 65 | 0.03s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 66 | 0.03s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 7 | 0.53s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 2 | 2.31s |
 | lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 2 | 7.55s |
@@ -45,4 +45,4 @@
 | s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass ↻ | 8 | 1.94s |
 | s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 10 | 2.05s |
 | s4 | `s4.ih_selection_face_su2` | P4.3 | classification | yes | ✅ pass ↻ | 3 | 3.48s |
-| s4 | `s4.vc_full_family_stabiliser` | P4.3 | obstruction | yes | ✅ pass | 1 | 25.23s |
+| s4 | `s4.vc_full_family_stabiliser` | P4.3 | obstruction | yes | ✅ pass | 2 | 27.21s |
