@@ -3,7 +3,7 @@
 CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic response and local numerical certificate; manager audit pending. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, board M124 e2842edc, manuscript 99326474, obligations 5a4ee01a, I122 bc4f8334. M124 accepts I122 analytically, not independent numerical replay. PSI66 cfb17f6e and PSI67 345185b1 concern transverse saddle return/bifurcation, not signed energy kick into a periodic receiver. Board keyword search for Melnikov and separatrix splitting returned no hits; coupled dimer match was M124 assignment. Recovered conversation summaries include previous localization in coupled oscillators and prime-encoded scattering, but no specific separatrix reciprocal work formula; full historical and auxiliary retrieval incomplete. No priority claim; conventional perturbative Hamiltonian response. No native Cathedral operators, old gates, workflows or schedules touched.
 
 ## Model and prediction
-Two normalized classical spin/dimer Bloch spheres s1=(x,y,z), s2=(u,v,w), each with bracket convention s'=s cross grad(h) (so h=-x gives z'=-y). Equal action scales S, common physical energy E0, dimensionless tau=E0*t/S. Hamiltonian h=Lambda*z^2/2-x+F(u)+epsilon*z*w, F(u)=-omega0*u+beta*u^2/2. Lambda>1, beta>=0, omega0 positive; epsilon reciprocal interaction in energy units E0. W(u)=-F'(u)=omega0-beta*u. Exact equations:
+Two normalized classical spin/dimer Bloch spheres s1=(x,y,z), s2=(u,v,w), each with bracket convention s'=grad(h) cross s (so h=-x gives z'=-y). Equal action scales S, common physical energy E0, dimensionless tau=E0*t/S. Hamiltonian h=Lambda*z^2/2-x+F(u)+epsilon*z*w, F(u)=-omega0*u+beta*u^2/2. Lambda>1, beta>=0, omega0 positive; epsilon reciprocal interaction in energy units E0. W(u)=-F'(u)=omega0-beta*u. Exact equations:
 x'=-(Lambda*z+epsilon*w)*y;
 y'=z+(Lambda*z+epsilon*w)*x; z'=-y;
 u'=-epsilon*z*v; v'=W(u)*w+epsilon*z*u; w'=-W(u)*v.
@@ -66,5 +66,7 @@ for name,(omega,beta) in profiles.items():
 root=brentq(lambda x:x*np.tanh(x)-1,.1,3);print('peak omega/k',2*root/np.pi)
 print('count,energy,norm,slope,ref,tail,spec',count,max_energy,max_norm,max_slope,max_ref,max_tail,max_spec)
 ~~~
+
+Checkpoint correction: initial committed bracket text reversed the cross-product order; corrected to grad(h) cross s, matching all explicitly stated equations and the executed code. No numerical rerun needed because equations and code were unchanged.
 
 RESUME HERE: manager audit requested for bracket sign, work units, fixed-window derivative, Fourier transform, peak and limit ordering. Do not promote before audit. Next distinct question: physical stationary recurrence statistics in coupled autonomous systems, not another isolated pulse or perturbative kick. No substantial new fundamental discovery or decisive broad falsification; no notification.
