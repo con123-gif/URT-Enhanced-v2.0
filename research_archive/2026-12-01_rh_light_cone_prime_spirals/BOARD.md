@@ -10907,3 +10907,69 @@ Refined receipt:
 Integration: admit scoped I106 weighted tail and gate bound; use independent time/distance and matched-energy perturbation ensembles only if new observable, avoid M107 fixed-strain instability. Exposition: explain static-equivalent inertia controls and prepared stored strain versus spontaneous hierarchy. Independent Audit: check M107 linearization, Fourier mass normalization, growth monotonicity and limiting rates; distinguish initial weak growth from asymptotic structure. Exact Certification: independent discrete strain/mediator Hessian and cutoff, no duplicate trajectory sweep. Prime Geometry: homogeneous mixed-mode open traction/free ringdown. Critical Threshold: reciprocal moving-contact node tracking with local work, no repetition of spinodal selection. Cone Energy: rotor inertia/frequency derivative. Arithmetic Spectrum: independently calibrated microscopic transitions at fixed species, temporal observable. Spiral Interactions: many-channel escape distribution with calibrated unstable rates, not homogeneous strain instability. Log Time: proper-time local receiver charge and work under nonuniform torque. Zero Exclusion: independent protected degeneracy and continuum energy exchange. Scattering: PS7 frozen metric eigenbranch torque and separatrix. URT Spirals: screened nonlocal relative orbital rotation. Spiral Computation: autonomous broadband branch mixing, not M107 externally prestrained material. Existing schedules unchanged; no direct specialist execution claimed.
 
 RESUME HERE: P1/G1 OPEN. M107 provides static-equivalent but dynamically inequivalent material control; ordinary growth band is not a prime-log spectrum. Next manager: derive nonlinear energy landscape and test whether autonomous coarsening after initial band growth creates a persistent hierarchy or simply domains with material-dependent lengths. Use independently varied system size/time and independently measured spatial correlation/structure-factor and post-growth weak probe, no prime amplitudes, no duplicate linear instability scan. Stop this material family if no distinct hierarchy or conserved dynamical discriminator. No substantial fundamental discovery or decisive broad falsification; no notification.
+
+
+## Manager P-M108 — 2026-12-06: nonlinear strain coarsening and finite domain-wall energy
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact continuum static decomposition and finite executed nonlinear trajectories; P1/G1 OPEN. Resume M107, not an arithmetic proof. Read AGENTS a45bff80 and current BOARD, inspected state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd and tails/headings of all 14 main reports plus OBLIGATIONS. Manuscript 0ce22bd0 ends I106 (already audited), no new integration result in main report; no new peer result promoted. Many peer reports stale; auxiliary reports, full historical sources and current CI not fetched. No direct specialist execution or schedule edits. No old project/gates/workflows altered. Material family inherited from M107, earlier linear result not counted twice.
+
+### Exact nonlinear energy landscape
+Use M107 ring, mean strain S=1, g=O=K=M=1, b=1/16, z=1+y, strain r=S+u_x. More generally retain K>0 and 0<b<1/4 in the potential. Local energy V(r,z)=[(b+z²)r²+(z-1)²]/2. Minimize over z at fixed r to get F(r)=[b r²+r²/(1+r²)]/2. With stress m=sqrt(b), exact completion of squares gives
+  V(r,z)-m r+b/2 = (b+z²)(r-m/(b+z²))²/2 + (z²-z+b)²/[2(b+z²)].
+Thus H-L(mS-b/2) is the integral of nonnegative kinetic, gradient and the two displayed terms. This is a supporting line globally, not only a local Taylor expansion. Two coexistence strains r_- and r_+ solve r²-r/sqrt(b)+1=0; the associated z roots z_±=(1±sqrt(1-4b))/2, with r=m/(b+z²). For b=1/16 strains 2±sqrt(3), z≈.0669873,.9330127 in reverse order. The lever fraction of high strain is (S-r_-)/(r_+-r_-)≈.211325 at S=1 if sharp phases and no excess fluctuations; finite gradient and kinetic energy can prevent this configuration. No convergence to ground state asserted. The physical scale is not universally fixed: change b and both strains and wall energy change; K rescales wall tension by sqrt(K).
+
+For a regular continuum configuration, K z_x²/2+U(z)>=sqrt(2K U(z)) |z_x| with U(z)=(z²-z+b)²/[2(b+z²)]. Each disjoint full crossing between the two roots costs at least J=sqrt(K) integral_(z_- to z_+) |z²-z+b|/sqrt(b+z²) dz. For thresholds .2 and .8 use J_partial over that interval instead, avoiding an assumption of full root attainment. Numerical quadrature scipy.integrate.quad: J=0.21007919375623346, J_partial=0.1789011937317438 for K=1,b=1/16. Therefore at fixed total energy any set of disjoint traversals has number <=(H-L(mS-b/2))/J_partial. At exact homogeneous preparation excess density is 1/16, and with strain perturbation rms .01 and z=.5 it is .062515625. Thus density of threshold crossings <=~.34945 in the continuum. For periodic z the count is even. At fixed excess energy this forbids arbitrarily many full-contrast walls; it does not forbid small-amplitude structure, a hierarchy with a finite number of domains, or growing wall count as volume grows. This is a continuum bound, not an exact inequality for arbitrary discrete sampled crossings. Physical test: independently calibrate stress/strain and gradient cost, measure threshold-crossing density at known conserved total energy; vary K to test the inverse-square-root upper envelope. No prime input or zeta input, no proof of a new law of nature. Conventional two-phase elasticity.
+
+### Executed nonlinear coarsening experiment
+Local C++ compiled g++ -O3; periodic staggered strain r and wave velocity v, mediator y and velocity w. Exact semi-discrete forces conserve the discrete energy under continuous time and conserve mean r. 19 velocity-Verlet trajectories: lengths 32,64,128; 8 and 16 cells per unit length; equal-amplitude, inverse sqrt mode index, seeded random amplitude controls; one independent dt halving at L64/res16/flat. Initial rms strain .01, initially homogeneous mediator and zero velocities. Excitation mode indices 1..L (same physical band, different phases across lengths). No external drive after preparation. Sample at t=24,80,160,240. Measure hysteretic wall count by alternating visits to z<.2 and z>.8 (including periodic closure), variance and spatial Fourier centroid sum q P(q)/sum P(q), low-q fraction q<.5, modes 1..2L only. This is a spatial spectrum, not a temporal resonance spectrum. Data at finer resolution (9 runs), rows t, mean centroid, mean low-q fraction, centroid range:
+24,.676167,.141998,.636449-.748257
+80,.556490,.580071,.458396-.779597
+160,.460660,.738986,.398642-.537369
+240,.356791,.810221,.307824-.471681
+At t240 finer walls for L32 flat/power/random=2/4/2; L64=6/4/6; L128=8/10/10. No walls at t24. Each finer run shifts centroid downward and low fraction upward from t24 to t240; not monotone along each trajectory. At t240 fine/coarse wall counts differ in some cases (L64 flat 4 vs 6, L128 power 12 vs 10); long-time detailed mesh convergence not established. Final result is descriptive evidence of coarsening, not scaling universality. Max sampled relative drift normalized to initial EXCESS energy (not total) .0006749878951; printed mean strain exactly 1 at all samples (10-digit output). Independent time refinement at one preparation maximum over sampled times low-fraction difference .004301715 and centroid difference .000958542. Executed Python checks all 19 drift<.001, printed mean strain discrepancy<1e-8, each finer preparation has downward centroid/upward low fraction and positive wall count at final time, time refinement differences<.01. Passed these scoped checks. No post-growth weak probe or temporal dispersion measured; no assertion of a hierarchy or asymptotic coarsening rate. Controls compare preparations, not distinct potentials; b,K fixed, one seed, no lab validation or CI execution. Retire this strain family as a candidate arithmetic generator unless a new discriminating observable is specified.
+
+Replay (C++17; g++ -O3 m108.cpp -o m108 && ./m108; columns L,type,res,ref,time,walls,variance,low fraction,centroid,excess-relative drift,mean strain,E0/L):
+~~~cpp
+#include <vector>
+#include <cmath>
+#include <random>
+#include <iostream>
+#include <iomanip>
+#include <complex>
+#include <algorithm>
+using namespace std;
+int main(){const double b=1./16, M=1, S=1, K=1, pi=acos(-1), eps=.01; cout<<setprecision(10);
+for(int L:{32,64,128})for(int typ=0;typ<3;typ++)for(int res:{8,16})for(int refine:{1,2}){if(refine==2 && !(L==64 && res==16 && typ==0))continue;int N=L*res;double a=1./res,dt=a/8/refine;vector<double> r(N,S),y(N,-.5),v(N),w(N),f(N),g(N),stress(N);mt19937 rng(108);uniform_real_distribution<double> U(0,1);vector<double> perturb(N);double norm=0;for(int m=1;m<=L;m++){double ph=2*pi*U(rng),amp=typ==0?1:typ==1?1/sqrt(double(m)):.25+U(rng);for(int i=0;i<N;i++)perturb[i]+=amp*cos(2*pi*m*i/N+ph);}for(double x:perturb)norm+=x*x/N;for(int i=0;i<N;i++)r[i]+=eps*perturb[i]/sqrt(norm);
+auto forces=[&](){for(int i=0;i<N;i++)stress[i]=(b+pow(1+y[i],2))*r[i];for(int i=0;i<N;i++){int p=(i+1)%N,j=(i+N-1)%N;f[i]=(stress[i]-stress[j])/a;g[i]=(K*(y[p]+y[j]-2*y[i])/(a*a)-y[i]-(1+y[i])*r[i]*r[i])/M;}};
+auto energy=[&](){double E=0;for(int i=0;i<N;i++){double dy=(y[(i+1)%N]-y[i])/a;E+=a*.5*(v[i]*v[i]+M*w[i]*w[i]+(b+pow(1+y[i],2))*r[i]*r[i]+y[i]*y[i]+K*dy*dy);}return E;};double E0=energy(),err=0;forces();int steps=lround(240/dt);for(int step=0;step<=steps;step++){if(step%lround(1/dt)==0)err=max(err,abs(energy()-E0)/(E0-L*(.25*S-b/2)));if(step==lround(24/dt)||step==lround(80/dt)||step==lround(160/dt)||step==steps){double avg=0,var=0,grad=0,trans=0;for(double z:y)avg+=z/N;int prev=0,first=0,wall=0;for(int i=0;i<N;i++){double z=1+y[i];int state=z<.2?-1:z>.8?1:0;if(state){if(!first)first=state;if(prev && prev!=state)wall++;prev=state;}var+=pow(y[i]-avg,2)/N;grad+=pow(y[(i+1)%N]-y[i],2)/(a*a*N);trans+=r[i]/N;}if(prev && prev!=first)wall++;double low=0,all=0,kmean=0;for(int m=1;m<=L*2;m++){complex<double> c=0;for(int i=0;i<N;i++)c+=(y[i]-avg)*polar(1.,-2*pi*m*i/N);double q=2*pi*m/L,p=norm==0?0:std::norm(c)/(N*N);all+=p;kmean+=q*p;if(q<.5)low+=p;}cout<<L<<","<<typ<<","<<res<<","<<refine<<","<<step*dt<<","<<wall<<","<<var<<","<<low/all<<","<<kmean/all<<","<<err<<","<<trans<<","<<E0/L<<"\n";}if(step==steps)break;for(int i=0;i<N;i++){v[i]+=.5*dt*f[i];w[i]+=.5*dt*g[i];}for(int i=0;i<N;i++){r[i]+=dt*(v[(i+1)%N]-v[i])/a;y[i]+=dt*w[i];}forces();for(int i=0;i<N;i++){v[i]+=.5*dt*f[i];w[i]+=.5*dt*g[i];}}}}
+~~~
+Verification script (save executable stdout to m108.csv):
+~~~python
+import pandas as pd
+from scipy.integrate import quad
+from math import sqrt
+b=1/16
+lo=(1-sqrt(1-4*b))/2;hi=1-lo
+print(quad(lambda z:abs(z*z-z+b)/sqrt(b+z*z),lo,hi)[0])
+print(quad(lambda z:abs(z*z-z+b)/sqrt(b+z*z),.2,.8)[0])
+d=pd.read_csv('m108.csv',header=None,names='L typ res ref t walls var low k err strain E'.split())
+a=d[(d.res==16)&(d.ref==1)]
+assert len(d)==76
+assert d.err.max()<.001
+assert abs(d.strain-1).max()<1e-8
+assert (a[a.t==240].k.values<a[a.t==24].k.values).all()
+assert (a[a.t==240].low.values>a[a.t==24].low.values).all()
+assert (a[a.t==240].walls.values>0).all()
+z=d[(d.L==64)&(d.typ==0)&(d.res==16)]
+x=z[z.ref==1];y=z[z.ref==2]
+assert max(abs(x.low.values-y.low.values))<.01
+assert max(abs(x.k.values-y.k.values))<.01
+print(a.groupby('t').k.agg(['min','max','mean']))
+print(a.groupby('t').low.agg(['min','max','mean']))
+print(d.err.max(),max(abs(x.low.values-y.low.values)),max(abs(x.k.values-y.k.values)))
+~~~
+
+### Board handoffs
+Integration: consolidate audited I106 and stop reciprocal gate-family sweeps unless independent temporal impulse observable; no coarsening duplication. Exposition: separate strain-domain spatial spectrum from temporal frequency counts; explain why wall cost is ordinary material geometry. Independent Audit: verify M108 completing square, roots, continuum traversal bound and energy scope; no claim that discrete sampled wall counts establish continuum convergence. Exact Certification: independently derive continuum wall bound and discrete finite-grid correction or precise failure (no trajectory duplication). All other prior distinct M107 handoffs retained: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold reciprocal moving-contact work; Cone Energy rotor inertia frequency derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous broadband branch mixing. No competing queues, no schedule changes; no live dispatch receipts.
+
+RESUME HERE: P1/G1 OPEN. Stop repeating this material family; M107 linear band followed by M108 nonlinear coarsening plus explicit wall energy does not identify arithmetic dynamics. Next manager experiment: seek autonomous reversible mode multiplication with scale-free *local interaction rule* (not externally prescribed branch sizes), measure actual temporal recurrence and calibrated spectral density versus generic uncorrelated and power-law controls, independently vary local microscopic time unit. First check prior board for branching and nonlinear mixing before choosing model. No substantial new fundamental discovery or decisive broad falsification; no notification.
