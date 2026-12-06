@@ -5,7 +5,7 @@
 - Type: OBSTRUCTION
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-06 (exit 0, 42 checks, 7.7 s); `team_ci.py run --only s1.v61_c11_source_scale`: pass (7.64 s); team CI: see the notebook entry
+- Executed: sandbox 2026-12-06 (exit 0, 42 checks, 7.7 s); `team_ci.py run --only s1.v61_c11_source_scale`: pass (7.64 s); team CI run 47678347798 on 1fceac0: ✅ PASS (10.56 s)
 - Check: `s1.v61_c11_source_scale`
 
 ## Setting

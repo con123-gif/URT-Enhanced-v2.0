@@ -107,7 +107,7 @@
   vector), so C12 there needs a new premise. On the Hopf route, Q60's frame carries one.
 - Evidence: check `s1.v61_c11_source_scale`. Executed in the sandbox (exit 0, 42 checks, 7.7 s) and via `team_ci.py run --only`
   (pass, 7.64 s). Exact ℚ/ℚ(i) (sympy), exact integer traces, and the exact 6 × 6 ring extraction from the rebuilt archived
-  operator (float anchor < 10⁻¹³). Team CI: see the follow-up line.
+  operator (float anchor < 10⁻¹³). Team CI run 47678347798 on 1fceac0: ✅ PASS (this check 10.56 s; all s1 checks pass).
 - Dead ends: "C11 fixes C12 on v61 source-function joins": false in every recorded reading. Not retried: "RP + single pole
   fixes C12" (P1.3d). A first joint-solve check assumed a solution would exist for ν > 0. There is none; with ν free, only
   ν = κ = 0. No shared-Queue item taken.
