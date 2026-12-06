@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T17:19:49Z",
- "run_id": "47678347798",
- "sha": "1fceac019ddb070427031ca816401e03ff230767",
+ "time": "2026-12-06T17:21:57Z",
+ "run_id": "47678562842",
+ "sha": "2b6fc64600fd6d099cdca69be445a6a2d552ae26",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
+   "wall": 0.05,
    "tail": "team structure: 8 lanes, 38 checks, 2 jobs, 0 violations",
-   "run_id": "47678347798",
+   "run_id": "47678562842",
    "carried": false
   },
   {
@@ -181,9 +181,9 @@
    "folder": "claude_team/results/2026-12-06_s1_v61_c11_source_scale",
    "status": "pass",
    "returncode": 0,
-   "wall": 10.56,
+   "wall": 15.81,
    "tail": "PASS: the two isometry readings are incompatible: no joint solution with nu > 0, and with nu free the only one is kappa = nu = 0, D3 = D5 = 0 (D3 = D5 versus D3 orthogonal to D5)\n== Part D: the C11-normalised source domain on the archived v61 operator ==\nPASS: archived lattice: 48 sites (6 x 2^3), 3 spatial + 8 temporal half-cube directions\nPASS: c0 = (3R+1-M, 1, R, 1, 1) reproduces the archived v61 Wilson operator - M at flat links (float anchor)\nPASS: K_s = 0 identically at flat links on the archived N_s = 2 lattice (exact: forward and backward spatial hops reach the same site with opposite signs): delta kappa_s is not merely spectrally invisible (P1.3a Cor. 3), the operator vanishes\nPASS: HS Gram matrix of the post-C13 operator directions (1, W_s, K_t + W_t) at flat links is real, symmetric and positive definite (exact): [[192, 0, 0], [0, 576, 0], [0, 0, 24]]\nPASS: ||1||_HS^2 = 192 = 192: a graded isometry with kappa = 1 gives a pure mass shift delta a = 1/sqrt(192) in the HS norm, but delta a = 1 in the operator norm or the normalised trace: the fixed value is the declared norm's, not native\nPASS: c0 is admissible with margins a0 = 1 - M = 0.209059, M = 0.790941, r_s = R = 0.355508 (exact)\nPASS: every corner of the box |z| <= rho = 52264851973219/2000000000000000 (rho = min(a0/4, M0/5)/2, exact) in the 8-dim C13 subspace is admissible on the whole normalised domain (affine in s: triangle vertices suffice; 256 corners x 3 vertices): an open set around 0\nPASS: the ray d3 = d5 = t (1, 0, 0, 1, 1) (delta a = delta r_t = delta kappa_t = t) is admissible for t up to 10^12: the admissible set is unbounded (a = a0 + t s, M = M0 unchanged, mu_j grows)\nPASS: and at the interior source point (1/3, 1/3) (exact)\nPASS: leaving the C13 subspace (delta kappa_t != delta r_t, even by 10^-9) is not admissible: C13 is the only equation, so the admissible set is open in an 8-dim subspace and has no isolated point; C12 is NOT fixed on the normalised domain\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (1, 0), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (1, 0), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (0, 1), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (0, 1), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at ray t = 5, (s3, s5) = (1/2, 1/2), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at ray t = 5, (s3, s5) = (1/2, 1/2), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\n\nP1.3f certificate: 42 checks passed.\nProved (exact, within scope): for source-function joins on the v61 route, C11 in reading R1 does not fix C12.\n  Q60 frame reading: unsatisfiable (zero linear part).  Pointwise isometry: fails at every y != 0.\n  Q53 normalisation: fixes the source basis only.  With the native normalised source domain ||y|| <= 1 the post-C13\n  R-even (1,1) admissible set is open in the 8-dim C13 subspace, contains 0 and is unbounded: no isolated coupling.\n  Graded and moment-map isometries set a scale only through a declared norm and constant, and contradict each other.",
-   "run_id": "47678347798",
+   "run_id": "47678562842",
    "carried": false
   },
   {
