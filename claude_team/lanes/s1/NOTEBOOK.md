@@ -11,9 +11,11 @@
   C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
-- Current target: P1.3f, C12 through a source-scale principle. Impose C11 (Σ M_n†M_n = P8, or K = K₀/√60, MAP_SPEC) on the family
-  that survives C13 + RP: the R-even cone K of P1.3d plus the P-tied e₀γ₅γ₀ (ε- and T-tied pieces removed at p = 0 by P1.3e). Decide
-  exactly whether C11 isolates a coupling scale, or prove it cannot (P1.3d Idea: for source-function joins C11 and C12 are one constraint).
+- Current target: per LEAD DIRECTIVE 08:20, first P1.4a: lift the explorer's Hopf character test
+  (`proposals/2026-12-06_hopf_section_product_test.py`) into `results/` as a LEMMA (each Q55 eigenvalue-15 target is the A5 irrep 4;
+  Hom_A5(Sym²H8, V₄¹⁵) = 3), then pose C₊₄ as "which of C10–C13 cuts that 3-dimensional space". After that, P1.3f, C12 through
+  C11. Impose C11 (Σ M_n†M_n = P8, or K = K₀/√60, MAP_SPEC) on the family that survives C13 + RP: the R-even cone K of P1.3d plus the
+  P-tied e₀γ₅γ₀ (the ε- and T-tied pieces are removed at p = 0 by P1.3e). Decide exactly whether C11 isolates a coupling scale.
 - Last completed step: P1.3e, in `claude_team/results/2026-12-06_s1_v61_tied_link_rp/` (check `s1.v61_tied_link_rp`, sandbox exit 0,
   20 checks, 1.7 s). Link reflection t ↦ 1 − t, γ₀ twist, one-particle forms F̄ = −γ₀G(1 − t, s), F_ψ = G(s, 1 − t)γ₀ (sign forced
   by the archived point). θ-parity: P on-site even; ε and T on-site odd. Untied: rank one per γ₀ sector, weight r_t/(a⁶ + r_t⁶), PSD iff
@@ -31,7 +33,9 @@
   gauge) at the one-particle level. Not covered: the site reflection; reflections composed with θ-compatible gauge maps, which could
   matter at real total holonomy (θ ∈ (π/6)ℤ); full RP of the P-tie, which rests on a cited lemma.
 - Pending jobs: none.
-- Next: read MAP_SPEC C11 (both readings), write the C11 constraint on the p = 0 ring of the surviving family as an exact equation in
+- Next: (1) Run `python claude_team/proposals/2026-12-06_hopf_section_product_test.py`, then re-certify its character test in a
+  `results/<date>_s1_hopf_eigen15_a5_type/` LEMMA, rebuilding Q55 from `research_archive/2026-11-12_q55_hopf_wilson/` (no stand-ins).
+  (2) Then read MAP_SPEC C11 (both readings), write the C11 constraint on the p = 0 ring of the surviving family as an exact equation in
   (δa, δr_t, e₀) per source invariant, and decide exactly (sympy) whether its solution set within K × {e₀} has an isolated scale or is
   invariant under d → λd. If invariant, record the OBSTRUCTION "C11 ∘ C12 fix no scale for source-function joins" with the homogeneity
   certificate. If it is not invariant, certify the isolated point.
