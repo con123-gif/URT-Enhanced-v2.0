@@ -1,0 +1,84 @@
+Part 0: structure of every K_c (all 768 classes)
+  ok 768 dictionary classes; D0 = (0,2,4,6,10,9) is in the Q64 selection (the bridge orbit, 8 classes)
+  ok H = sum_k 2k(6-k)·P_k (Walsh projectors): H >= 0, H = 0 exactly on Walsh 0 + Walsh 6 = span{1, w63}
+  ok 1 spans Walsh 0, w63 spans Walsh 6
+  ok every class: 240·Abar_D is symmetric (integer)
+  ok 240·Abar_D = sum_g (Y2 P_g)ᵀ(Y2 P_g) with Y2 = 2I - X_D (the construction, checked on D0): a sum of Gram matrices, so Abar_D >= 0 on every class
+  ok every class: Abar_D · 1 = 0 (the constant history is in the kernel)
+  ok every class: Abar_D · w63 = w63 (Q86 Part 3: the parity line has slope 1)
+  ok every class: Abar_D commutes with all seven Walsh projectors, so the Walsh weight K is conserved by K_c for every c, and [H, Abar_D] = 0 (H is a function of K)
+     => K_c = H + c·Abar_D >= 0 for c >= 0, and ker K_c = ker H ∩ ker Abar_D = span{1} for every c > 0:
+        on ker H = span{1, w63}, Abar_D = diag(0, 1). The ground state is the constant history, for every c > 0.
+Part 1: the A5-invariant sector F (all 768 classes)
+  ok 8·1_supp - 5 = w63 ∘ (2 n_F - 5) (the parity twist), as in s2.gate_a_dark_line_types
+  ok A5 has 4 orbits on the codes (dim F = 4); 1, w63, v2, v4 are A5-invariant (functions of n_F)
+  ok 1, w63, v2, v4 are pairwise orthogonal (norms² 64, 64, 960, 960): an orthogonal basis of F
+  ok v2 lies in Walsh 2 and v4 in Walsh 4: the four basis vectors carry the four distinct Walsh weights 0, 6, 2, 4
+  ok every class: v2 and v4 are exact eigenvectors of Abar_D (rigidity), so K_c|F = diag(0, c, 16 + l2(D)·c, 16 + l4(D)·c) in the basis (1, w63, v2, v4)
+  ok every class: l2, l4 >= 0 (Abar_D >= 0)
+     census of (l2, l4) over the 768 classes:
+       l2 = 13/15, l4 = 6/5: 80 classes
+       l2 = 7/5, l4 = 2/3: 40 classes
+       l2 = 7/5, l4 = 6/5: 80 classes
+       l2 = 7/5, l4 = 26/15: 160 classes
+       l2 = 29/15, l4 = 6/5: 320 classes
+       l2 = 29/15, l4 = 26/15: 40 classes
+       l2 = 37/15, l4 = 26/15: 40 classes
+       l2 = 3, l4 = 2/3: 8 classes
+  ok every class: l2 != l4, so the sector has no permanent degeneracy
+  ok bridge orbit: l2 = 3, l4 = 2/3 (s2.gate_a_dark_line_types)
+  ok the eight sector-slope pairs (l2, l4) and their class counts; (3, 2/3) occurs on exactly the 8 bridge-orbit classes, so the A5-invariant sector alone identifies the bridge orbit
+  ok (Sigma) census: c = 48 on 48 classes, c = 120 on 80 classes, no crossing at c > 0 on 640 classes (s2.gate_a_dark_line_types Theorem 6, re-derived)
+  ok (Sigma) gives c = 48 on all 8 classes of the bridge orbit
+Part 2: the no-crossing rule
+     inside one Walsh block every line is h_k + c·l with the same h_k, so two distinct lines of one block meet only
+     at c = 0: every crossing of K_c at c > 0 (any class) is between different eigenvalues of the conserved K
+  ok the A5-trivial type occurs once in Walsh 0, 2, 4, 6 and nowhere else: each sector level is alone in its (A5 type, Walsh weight) symmetry class, so under A5 x U(1)_K the rule forbids no sector crossing and imposes no condition on c
+  ok the face-count operator N_F = diag(n_F) commutes with A5 (native, A5-invariant)
+  ok N_F does not commute with the Walsh projectors or with H: it breaks K-conservation
+  ok N_F couples the two levels that cross at c = 48: w63ᵀ N_F v4 = 480 != 0
+  ok in the basis (1, w63, v2, v4) H and Abar_D0 are diagonal and N_F is not
+  ok eps = 0: the only degeneracy of the sector at c > 0 is c = 48 (parity meets 16 + 2c/3)
+  ok eps = 1/100: the sector of K_c + eps·N_F on D0 has no degenerate level at any real c (discriminant, degree 12 in c, has no real root: Sturm count)
+  ok eps = 1/10: the sector of K_c + eps·N_F on D0 has no degenerate level at any real c (discriminant, degree 12 in c, has no real root: Sturm count)
+  ok eps = 1: the sector of K_c + eps·N_F on D0 has no degenerate level at any real c (discriminant, degree 12 in c, has no real root: Sturm count)
+     => the c = 48 crossing is protected only by K-conservation; with A5 alone the rule makes it non-generic.
+Part 3: KMS / Gibbs on the A5-invariant sector
+     (a) [H, Abar_D] = 0 (Part 0), so the spectral projectors of K_c are c-independent and every finite-beta Gibbs
+         expectation Tr(e^{-beta K_c} X)/Tr(e^{-beta K_c}) is a ratio of exponential polynomials in c with a
+         positive denominator: real-analytic for all real c. No finite-temperature quantity is singular at c = 48.
+     (b) by Part 0 the beta -> infinity KMS state is the projector on 1 for every c > 0: no zero-temperature
+         transition at any c > 0 on any class.
+  ok [N_F, H] != 0 and [N_F, Abar_D0] != 0
+  ok bridge orbit: [K_c, N_F] != 0 for every c, so the functions of n_F are not carried into themselves by the K_c dynamics: KMS on that commutative algebra only makes sense for the trivial dynamics, for which every state is KMS (vacuous)
+  ok every class (768): [K_c, N_F] != 0 for every real c (the same vacuity holds class-wide)
+  ok bridge orbit at c = 48: sector levels (0, 48, 160, 48); exactly one pair (parity, U_h-support singlet) is degenerate, so exactly one sector population ratio is beta-independent (= 1)
+     (d) for two sector levels, p_i/p_j = exp(-beta(e_i(c) - e_j(c))) is beta-independent iff e_i(c) = e_j(c):
+         (Sigma) is equivalent to 'two A5-invariant modes are in beta-uniform equipartition' (a restatement).
+     (e) the gap census (exact charpoly sign tests on every Walsh block of every class)
+     census over the 768 classes:
+       Sigma = first gap kink (c = 120): 80 classes
+       Sigma = first gap kink (c = 48): 48 classes
+       no Sigma, gap = c for all c (c = None): 632 classes
+       no Sigma, gap kink from a non-sector line (c = None): 8 classes
+  ok bridge orbit: at c = 48 every Walsh block of K_48 - 48 is PSD on 1-perp and the eigenvalue 48 has multiplicity exactly 2 (parity and the U_h-support singlet): gap(c) = c up to 48 and the first kink of the gap is c = 48
+     archived Q65 certificate executed unmodified (15.4 s)
+  ok Q65's orbit 1 is the bridge orbit; four orbits of 8 classes
+  ok orbit 1: one category on all 8 classes
+       orbit 1: Sigma = first gap kink (c = 48); l2, l4 = [('3', '2/3')]
+  ok orbit 3: one category on all 8 classes
+       orbit 3: no Sigma, gap kink from a non-sector line (c = None); l2, l4 = [('29/15', '6/5')]
+  ok orbit 5: one category on all 8 classes
+       orbit 5: no Sigma, gap = c for all c (c = None); l2, l4 = [('29/15', '6/5')]
+  ok orbit X: one category on all 8 classes
+       orbit X: Sigma = first gap kink (c = 48); l2, l4 = [('7/5', '2/3')]
+  ok class-wide: wherever (Sigma) has a solution it is the first kink of the gap (48 classes at 48, 80 at 120); 632 classes have neither; on exactly 8 classes the gap has a kink but (Sigma) has no solution
+  ok orbit labels: (Sigma) = the first gap kink at c = 48 on orbits 1 and X; orbit 5 has neither (gap = c for all c); orbit 3 has a gap kink but no (Sigma) solution
+  ok the 8 classes where (Sigma) and the gap kink disagree are exactly Q65's orbit 3
+  ok the 80 classes where (Sigma) gives c = 120 meet none of the four base orbits 1, 3, 5, X
+  ok orbit 3: the same kink data on all 8 classes
+     orbit 3 at c = 120: K_120 - 120 PSD on 1-perp: True; zero modes by Walsh block: ((4, 4), (6, 1))
+  ok orbit 3: at c = 120 K_c - c is PSD on 1-perp with zero modes = parity (Walsh 6, 1) + a 4-dim Walsh-4 line; the sector levels there are 16 + (29/15)c = 248 and 16 + (6/5)c = 160, so the partner is not A5-invariant: gap(c) = c up to 120 and the kink is a non-sector (quartet) crossing
+     classes where (Sigma) and the first gap kink disagree: 8 of 768 (orbit 3)
+
+ALL 44 CHECKS PASSED (29.3 s)

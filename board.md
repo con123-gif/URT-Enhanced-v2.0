@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T22:22:03Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T22:37:33Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -20,8 +20,8 @@ Paused: **False**
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
 | s1 | idle | P1.4e (Hopf route): classify PC (product compatibility of the lift on the charge ±4 channels) on the | 2026-12-06 22:20 UTC — s1 — P1.4d — OBSTRUCTION — no recorded constraint fixes the 2I metric c; product compatibility (PC) does, and its per |
-| s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 18:36 UTC — s2 — P2.3 — OBSTRUCTION — s3's base criterion is not a lift-level principle: at σ₀, σ₁, the lift average, every Q64 l |
-| s3 | idle | **P3.2c**: does a *joint* clock–history defect tie κ to H? | 2026-12-06 18:47 UTC — s3 — P3.2b — OBSTRUCTION — the URT step as a Gaussian clock kinetic term is |a|L(arg a) + (1−|a|)²I; the archived (π/ |
+| s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 22:36 UTC — s2 — P2.3 — OBSTRUCTION — neither the no-crossing rule nor KMS/Gibbs on the A5-invariant sector derives (Σ); its c =  |
+| s3 | working since 2026-12-06T22:35:57Z | **P3.2c**: does a *joint* clock–history defect tie κ to H? | 2026-12-06 18:47 UTC — s3 — P3.2b — OBSTRUCTION — the URT step as a Gaussian clock kinetic term is |a|L(arg a) + (1−|a|)²I; the archived (π/ |
 | s4 | working since 2026-12-06T18:54:40Z | P4 (c), choosing between two named su(2) principles on the face space. Neither is derived: | Superseded RESUME (2026-12-06 13:05), kept for reference |
 | redteam | working since 2026-12-06T18:58:21Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 13:10 UTC — redteam — P2.1 — REVIEW — s2.gate_a_ledger: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
@@ -38,6 +38,7 @@ Paused: **False**
 | `2026-12-06_s3_no_native_scale_label` | s3 | P3.2 | obstruction | pending | ✅ pass |
 | `2026-12-06_s2_gate_a_static_mode_orbits` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-06_s2_gate_a_source_direction_range` | s2 | P2.3 | obstruction | pending | ✅ pass |
+| `2026-12-06_s2_gate_a_sigma_principles` | s2 | P2.3 | obstruction | pending | ✅ pass |
 | `2026-12-06_s2_gate_a_lift_criterion` | s2 | P2.3 | obstruction | pending | ✅ pass |
 | `2026-12-06_s2_gate_a_dark_line_types` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-06_s2_gate_a_c_structure` | s2 | P2.3 | obstruction | pending | ✅ pass |
