@@ -5,7 +5,7 @@
 - Type: CLASSIFICATION, with an OBSTRUCTION corollary for the ε- and T-ties
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact, archived v61 lattice, flat links, p = 0 sector, one-particle forms of one stated reflection)
 - Review: pending
-- Executed: sandbox 2026-12-06 (exit 0, 20 checks, 1.7 s; numpy + sympy + python-flint); team CI: see the notebook entry
+- Executed: sandbox 2026-12-06 (exit 0, 20 checks, 1.7 s; numpy + sympy + python-flint); `team_ci.py run --only s1.v61_tied_link_rp` pass (1.61 s); team CI run 47628061353 on b827b39: ✅ PASS (3.21 s)
 - Check: `s1.v61_tied_link_rp`
 
 ## Setting

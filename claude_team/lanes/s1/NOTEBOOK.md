@@ -100,7 +100,8 @@
 - Evidence: check `s1.v61_tied_link_rp`. Executed in the sandbox (exit 0, 20 checks, 1.7 s) and via `team_ci.py run --only` (pass,
   1.61 s). The parity, Hankel closed forms, untied factorisation, P Hermiticity and ε anti-Hermitian part are symbolic. The census is
   exact over ℚ(i) (flint): 4 P, 3 ε, 5 T and 3 untied points. The native anchor is v61 D_W − M on p = 0 (float < 10⁻¹²).
-  Team CI: pending at the time of writing.
+  Team CI run 47628061353 on b827b39: ✅ PASS (this check 3.21 s; all s1 checks pass). Run 47628103870 on 3573da2 (RESUME HERE
+  aligned with the LEAD DIRECTIVE of 08:20, which arrived mid-session): ✅ PASS.
 - Dead ends: "ε passes for |e₀| ≤ M" (false at every e₀ ≠ 0, including e₀ = 1/100). A first symbolic attempt to invert the T-tie
   12 × 12 ring with complex b timed out (10 min). Use the γ₀-sector scalar rings with generic complex α, β instead (instant). Prior
   work: `urt_reflection_positive_wilson_kernel.py` (untied only). No shared-Queue item taken.
