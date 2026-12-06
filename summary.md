@@ -1,13 +1,14 @@
 # Claude team CI — ✅ PASS
 
-2026-12-06T08:11:08Z · [run 47626435003](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47626435003) · `228ac73` · push · checkpoint #50
+2026-12-06T08:15:01Z · [run 47626796398](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47626796398) · `b338222` · push · checkpoint #51
 
-27 checks · 2 run now · 27 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+28 checks · 3 run now · 28 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 47 | 0.03s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 48 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 6 | 0.73s |
+| lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass | 1 | 7.63s |
 | redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 9 | 0.12s |
 | redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass ↻ | 6 | 0.65s |
 | redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 8 | 4.8s |
@@ -29,7 +30,7 @@
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 8 | 4.95s |
 | s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 6 | 17.2s |
 | s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass ↻ | 9 | 18.76s |
-| s4 | `s4.a5_stable_su3_census` | P4.3 | classification | yes | ✅ pass | 1 | 9.65s |
+| s4 | `s4.a5_stable_su3_census` | P4.3 | classification | yes | ✅ pass ↻ | 1 | 9.65s |
 | s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 9 | 0.71s |
-| s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass ↻ | 6 | 2.37s |
+| s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass | 7 | 2.4s |
 | s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 9 | 2.06s |

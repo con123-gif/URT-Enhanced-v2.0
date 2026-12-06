@@ -1,0 +1,25 @@
+PASS R0: 12 vertices
+PASS R1: each vertex has 5 neighbours at squared distance 4
+PASS R2: 20 triangular faces
+PASS R3: |Aut(icosahedron graph)| = 120
+PASS R4: sampled automorphisms preserve every inner product v_i.v_j (they are isometries)
+PASS R5: 60 proper rotations (A5)
+PASS R6: hidden projector Ph = 1 - C(C^T C)^-1 C^T has rank 8
+PASS R7: character of A5 on the hidden 8 is 2*chi_4 on all 60 rotations (hidden 8 = 4 + 4)
+PASS R8: <chi_h, chi_h> = 4, so dim End_A5(hidden 8) = 4 (real 4 is absolutely irreducible)
+PASS R9: W antisymmetric
+PASS R10: W^2 = -15 Ph
+PASS R11: W = sum of the 12 vertex pentagrams; sum of the pentagons = 0
+PASS R12: Pi_g W Pi_g^T = det(g) W for all 120 g in I_h
+PASS R13: P3, P5 rank-4 projectors, P3+P5 = Ph
+PASS R14: H^2 = Ph, S^2 = 15 Ph, HW = -WH
+PASS R15: Ph, H, S, W linearly independent
+PASS R16: Ph, H, S commute with all 60 rotations, so End_A5(hidden 8) = span{Ph, H, S, W}
+PASS R17: Ph, H, S symmetric; the antisymmetric commutant is the line RW
+PASS R18: P3 and P5 commute with all 120 elements of I_h
+PASS R19: compressed pentagons span 11, pentagrams span 12
+PASS R20: each family generates a 28-dim algebra = so(hidden 8)
+PASS R21: J-linear parts of the pentagons generate a 15-dim algebra (su(4))
+PASS R22: J-linear parts of the pentagrams generate a 16-dim algebra (u(4))
+PASS R23: the J-linear parts commute with W
+24/24 checks passed

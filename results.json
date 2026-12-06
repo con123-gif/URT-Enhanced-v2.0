@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T08:11:08Z",
- "run_id": "47626435003",
- "sha": "228ac73a553b88962d08c512ec5cbee8e1135fec",
+ "time": "2026-12-06T08:15:01Z",
+ "run_id": "47626796398",
+ "sha": "b338222ffea6f92507e22bb1796d29ac11468822",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
-   "tail": "team structure: 8 lanes, 27 checks, 1 jobs, 0 violations",
-   "run_id": "47626435003",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 28 checks, 1 jobs, 0 violations",
+   "run_id": "47626796398",
    "carried": false
   },
   {
@@ -31,6 +31,20 @@
    "tail": "ok   C S7/F1: covering radius 1/48 (claimed 1/48)\nok   C S7/F1: radius sharp\nok   C S7/F1: P_hit = [0.7977, 0.5477, 0.24, 0.12] (claimed [0.798, 0.548, 0.24, 0.12])\nok   C S7/F2: 245 values in (0,1), 60 in W (claimed 245, 60)\nok   C S7/F2: covering radius 47/3888 (claimed 47/3888)\nok   C S7/F2: radius sharp\nok   C S7/F2: P_hit = [0.9791, 0.8788, 0.7449, 0.4767] (claimed [0.979, 0.879, 0.745, 0.477])\nok   C the rules reproduce 4/13, 6/19 and 332/1053\nok   B exact differences 8/1053 and 10/20007\nok   C ladder (4/13)(1+k/81) has step 4/1053\nok   D z = (value - mu)/sigma for Planck: [-1.044, 0.041, 0.113]\nok   D P_hit(sigma_Planck) F1/F2 = [0.8277, 0.9963] (claimed [0.828, 0.996])\nok   D members within 1 sigma of Planck: F1 2, F2 9 (claimed (2, 9))\nok   D z = (value - mu)/sigma for DESI_BAO: [1.185, 2.069, 2.127]\nok   D P_hit(sigma_DESI_BAO) F1/F2 = [0.9091, 1.0] (claimed [0.909, 1.0])\nok   D members within 1 sigma of DESI_BAO: F1 3, F2 17 (claimed (3, 17))\nok   D z = (value - mu)/sigma for DESI_CMB: [1.387, 3.497, 3.636]\nok   D P_hit(sigma_DESI_CMB) F1/F2 = [0.5573, 0.9623] (claimed [0.557, 0.962])\nok   D members within 1 sigma of DESI_CMB: F1 2, F2 8 (claimed (2, 8))\n\nwhere: sandbox; checks failed: 0\n\n[stderr]\n/home/runner/work/URT-Enhanced-v2.0/URT-Enhanced-v2.0/claude_team/results/2026-12-04_lead_review_redteam_omega_m/../../../newtons_cathedral/geometry.py:19: SyntaxWarning: invalid escape sequence '\\S'\n  where  |\u2202S|  is the number of edges crossing the cut  (S, V\\S).",
    "run_id": "47624253194",
    "carried": true
+  },
+  {
+   "id": "lead.review_s4_face_hodge",
+   "lane": "lead",
+   "problem": "P4.3",
+   "claim": "review",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_lead_review_s4_face_hodge",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 7.63,
+   "tail": "PASS R0: 12 vertices\nPASS R1: each vertex has 5 neighbours at squared distance 4\nPASS R2: 20 triangular faces\nPASS R3: |Aut(icosahedron graph)| = 120\nPASS R4: sampled automorphisms preserve every inner product v_i.v_j (they are isometries)\nPASS R5: 60 proper rotations (A5)\nPASS R6: hidden projector Ph = 1 - C(C^T C)^-1 C^T has rank 8\nPASS R7: character of A5 on the hidden 8 is 2*chi_4 on all 60 rotations (hidden 8 = 4 + 4)\nPASS R8: <chi_h, chi_h> = 4, so dim End_A5(hidden 8) = 4 (real 4 is absolutely irreducible)\nPASS R9: W antisymmetric\nPASS R10: W^2 = -15 Ph\nPASS R11: W = sum of the 12 vertex pentagrams; sum of the pentagons = 0\nPASS R12: Pi_g W Pi_g^T = det(g) W for all 120 g in I_h\nPASS R13: P3, P5 rank-4 projectors, P3+P5 = Ph\nPASS R14: H^2 = Ph, S^2 = 15 Ph, HW = -WH\nPASS R15: Ph, H, S, W linearly independent\nPASS R16: Ph, H, S commute with all 60 rotations, so End_A5(hidden 8) = span{Ph, H, S, W}\nPASS R17: Ph, H, S symmetric; the antisymmetric commutant is the line RW\nPASS R18: P3 and P5 commute with all 120 elements of I_h\nPASS R19: compressed pentagons span 11, pentagrams span 12\nPASS R20: each family generates a 28-dim algebra = so(hidden 8)\nPASS R21: J-linear parts of the pentagons generate a 15-dim algebra (su(4))\nPASS R22: J-linear parts of the pentagrams generate a 16-dim algebra (u(4))\nPASS R23: the J-linear parts commute with W\n24/24 checks passed",
+   "run_id": "47626796398",
+   "carried": false
   },
   {
    "id": "redteam.omega_m_look_elsewhere",
@@ -338,7 +352,7 @@
    "wall": 9.65,
    "tail": "A5-STABLE su(3) CENSUS (exact):\n  vertex12  = 1+3+3'+5               data: sigma=3: V(1,1)x[1] + 1x[1+3'] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3] (d=0)\n  face20    = 1+3+3'+2*4+5           data: sigma=3: V(1,1)x[1] + 1x[1+3'+2*4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+2*4] (d=0)\n  hidden8   = 2*4                    data: none\n  End4      = 1+3+3'+4+5             data: sigma=3: V(1,1)x[1] + 1x[1+3'+4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+4] (d=0)\n  codes64   = 4*1+4*3+4*3'+4*4+4*5: 388 data (194 with sigma=3, 194 with sigma=3'); su(3) irreps used: V(1,0)_R, V(1,1), V(2,0)_R, V(2,1)_R, V(2,2), V(3,0)_R, V(3,1)_R, V(4,0)_R, V(5,0)_R; orbit dims d: {2: 2, 4: 2, 6: 4, 8: 6, 9: 10, 10: 4, 11: 4, 12: 4, 13: 8, 14: 26, 15: 14, 16: 10, 17: 8, 18: 12, 19: 44, 20: 36, 21: 56, 22: 30, 23: 22, 24: 22, 25: 38, 26: 22, 27: 2, 28: 2}; sha256[:16] a7b4d0f731c69ceb\n  explicit g_3, g_3' on vertex12: t = lambda^2 = (5/8 + -1/8*sqrt5)\n  explicit g_3, g_3' on face20: t = lambda^2 = (35/24 + -5/8*sqrt5)\n  su(2) factor on face20: dim z(RW + g_3') = 22; kappa = (1400 + 600*sqrt5); mu = (2 + -2/3*sqrt5); A5-stable su(2) typed 3: 7\nTHEOREM (exact): vertex 12, face 20 and End(4) each carry exactly two A5-stable su(3) (the adjoint on sigma+5, sigma = 3, 3'), each unique; the hidden 8 carries none; so(face 20)^A5 = R W and the A5-stable u(1)+su(3) in so(face 20) are exactly R W + g_3 and R W + g_3'; with typing 1;3;3'+5 there are exactly 7 A5-stable u(1)+su(2)+su(3) in so(face 20), all containing R W + g_3'.\nPASS: 1025 checks in 9.2 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "47626435003",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.face_circulation_lie_algebras",
@@ -363,10 +377,10 @@
    "folder": "claude_team/results/2026-12-04_s4_face_hodge_complex_structure",
    "status": "pass",
    "returncode": 0,
-   "wall": 2.37,
+   "wall": 2.4,
    "tail": "s4.face_hodge_complex_structure: 2158 assertions (67 named checks) passed in 2.3 s\nTHEOREM 1 (exact): W is A5-invariant and Ih-odd, W^2 = -15 Ph, W swaps 4_3 <-> 4_5, W = sum of the 12 vertex pentagrams; the antisymmetric A5-commutant on the hidden 8 is R W, so J = +-W/sqrt15 are the ONLY A5-equivariant orthogonal complex structures there; no Ih-equivariant one exists.\nCLASSIFICATION 2 (exact): u = centraliser of J in so(8) is 16-dim, centre R J, [u,u] 15-dim, compact, typed 1+3+3'+4+5; exactly 10 A5-invariant subalgebras (0,1,3,3',1+3,1+3',3+3',1+3+3',su(4),u); none of dimension 8 or 12; closure(3'+5) = su(4).\nNATIVE GENERATION (exact): compressed pentagons / pentagrams each generate so(8); their J-linear parts generate su(4) and u(4) respectively.\nCOROLLARY 5 (proof from F1-F6, D10, D20): so(hidden 8) = 3'.span{1,H,S'} + ... contains NO A5-stable su(3) (an A5-stable su(3) must be s.3(') + 5; the 4-part of [A s, B] forces s traceless, then [3',3'] s^2 leaves it); hence no A5-stable u(1)+su(2)+su(3) either.",
-   "run_id": "47624253194",
-   "carried": true
+   "run_id": "47626796398",
+   "carried": false
   },
   {
    "id": "s4.gl4_colour_closure",
