@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T12:25:06Z",
- "run_id": "47649023004",
- "sha": "f0692b784bb2093d2514a6360750db46c871db42",
+ "time": "2026-12-06T12:35:27Z",
+ "run_id": "47650038889",
+ "sha": "42e3e671fb5786a89a41209cc3de5b4f80808e02",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
-   "tail": "team structure: 8 lanes, 32 checks, 1 jobs, 0 violations",
-   "run_id": "47649023004",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 33 checks, 1 jobs, 0 violations",
+   "run_id": "47650038889",
    "carried": false
   },
   {
@@ -44,7 +44,7 @@
    "wall": 2.76,
    "tail": "ok   R1 12 distinct vertices\nok   R1 every element permutes the 12 vertices exactly\nok   R1 <chi_1, chi_1> = 1 (absolutely irreducible)\nok   R1 <chi_3, chi_3> = 1 (absolutely irreducible)\nok   R1 <chi_3', chi_3'> = 1 (absolutely irreducible)\nok   R1 <chi_5, chi_5> = 1 (absolutely irreducible)\nok   R1 <chi3, chi3'> = 0 (3 and 3' inequivalent)\nok   R1 permutation module Q^12 = 1+3+3'+5\nok   R2 character formula: dim Hom_A5(L^2 V, V) = 14\nok   R2 orbit count: 14 antisymmetric invariant tensors\nok   R2 basis tensors antisymmetric and invariant (all 60 elements)\nok   R3 Hom_A5(L^2 V, 1) = 0\nok   R3 Hom_A5(L^2 W, 1) = 0 too (W = V - 1)\n     Jacobi rows 2640, quadratic monomials 105, rank 38 (python-flint fmpq_mat)\nok   R4 Jacobi quadrics span dimension 38\nok   R5 Lambda^2 3 = 3\nok   R5 Sym^2 3 = 1 + 5\nok   R5 3 (x) 3 - 1 = 3 + 5, trivial multiplicity 0\nok   R5 Lambda^2 3' = 3'\nok   R5 Sym^2 3' = 1 + 5\nok   R5 3' (x) 3' - 1 = 3' + 5, trivial multiplicity 0\nok   R5 W^A5 = 0\nok   R5 3 (x) 3' contains no 3 (= 4 + 5)\n25/25 checks passed\nLEAD REVIEW (partial scope): items 1, 2 (span 38), R3 and the Corollary's inputs re-derive; see RESULT.md",
    "run_id": "47649023004",
-   "carried": false
+   "carried": true
   },
   {
    "id": "lead.review_s4_face_hodge",
@@ -243,6 +243,20 @@
    "carried": true
   },
   {
+   "id": "s2.gate_a_c_structure",
+   "lane": "s2",
+   "problem": "P2.3",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s2_gate_a_c_structure",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 8.4,
+   "tail": "  ok Walsh 6: Abar spectrum found exactly (1 roots, all in Q or Q(sqrt5))\n  ok bridge orbit: 18 distinct lines h + c lambda; the observed ones are parity (0,1), P5 (16,4/3)^4, P3- (18,27/20)^4, P3+ (18,33/20)^4 (= s2 c-fibre table, orbit 1)\n     38 crossings at c > 0: observed-observed 0, observed-dark 14, dark-dark 24\n       observed-dark wall c = 40/33 (~1.2121): (16, 3) meets P3-\n       observed-dark wall c = 40/27 (~1.4815): (16, 3) meets P3+\n       observed-dark wall c = 24/7 (~3.4286): (16, 29/15) meets P3-\n       observed-dark wall c = 120/17 (~7.0588): (16, 29/15) meets P3+\n       observed-dark wall c = 6/(sqrt(5)/15 + 1/2) (~9.2440): (10, sqrt(5)/15 + 11/6) meets P5\n       observed-dark wall c = 8/(sqrt(5)/15 + 29/60) (~12.6501): (10, sqrt(5)/15 + 11/6) meets P3-\n       observed-dark wall c = 40/3 (~13.3333): (16, 3/2) meets P3-\n       observed-dark wall c = 6/(1/2 - sqrt(5)/15) (~17.0975): (10, 11/6 - sqrt(5)/15) meets P5\n       observed-dark wall c = 120/7 (~17.1429): (16, 22/15) meets P3-\n       observed-dark wall c = 8/(29/60 - sqrt(5)/15) (~23.9333): (10, 11/6 - sqrt(5)/15) meets P3-\n       observed-dark wall c = 8/(sqrt(5)/15 + 11/60) (~24.0671): (10, sqrt(5)/15 + 11/6) meets P3+\n       observed-dark wall c = 40 (~40.0000): (16, 7/5) meets P3-\n       observed-dark wall c = 48 (~48.0000): parity meets (16, 2/3)\n       observed-dark wall c = 8/(11/60 - sqrt(5)/15) (~233.4939): (10, 11/6 - sqrt(5)/15) meets P3+\n  ok bridge orbit: no two observed lines cross at any c > 0 (= Part 4 (c), now inside the full spectrum)\n  ok bridge orbit: 18 distinct lines, 38 crossings at c > 0 (0 observed-observed, 14 observed-dark, 24 dark-dark)\n  ok bridge orbit: the dark lines met by observed lines have multiplicities (16,3)x1, (16,29/15)x5, (16,7/5)x5, (16,3/2)x4, (16,22/15)x5, (16,2/3)x1, (10, 11/6 +- sqrt5/15)x3 each\n  ok bridge orbit: the observed-dark walls are exactly 14 distinct values (8 rational, 6 in Q(sqrt5)), listed in RESULT.md; Q85's 40/3 and 48 are two of them\n  ok bridge orbit: every one of the 64 modes except the constant history (line (0, 0), multiplicity 1) has slope > 0, so every eigenvalue of K_c except 0 is strictly increasing in c (Theorem 3(a) extends to the full spectrum)\n  ok bridge orbit: the parity line meets exactly one line at c > 0, the Walsh-4 bottom (16, 2/3), at c = 48 (the gap wall)\n\nALL 58 CHECKS PASSED in 7.9 s (sandbox or CI; exact integer/rational/symbolic arithmetic)",
+   "run_id": "47650038889",
+   "carried": false
+  },
+  {
    "id": "s2.gate_a_fix_first_dictionary",
    "lane": "s2",
    "problem": "P2.2",
@@ -394,7 +408,7 @@
    "wall": 30.72,
    "tail": "      {b2, b4}                     sign +1: derived  3, LCS [11, 3, 0], DS [11, 3, 0], centre 3, Killing (0, 0, 11), dim Der 31\n      {a1, b1, c3}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12\n      {a1, b1, c4}                 sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 6, 5), dim Der 12\n      {a1, a2, c3}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17\n      {a1, a2, c3}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17\n      {b1, b2, c4}                 sign +1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (0, 8, 3), dim Der 17\n      {b1, b2, c4}                 sign -1: derived  8, LCS [11, 8], DS [11, 8], centre 3, Killing (5, 3, 3), dim Der 17\n      {a1, b1, a2, c3}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11\n      {a1, b1, a2, c3}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11\n      {a1, b1, b2, c4}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 11, 0), dim Der 11\n      {a1, b1, b2, c4}             sign -1: derived 11, LCS [11], DS [11], centre 0, Killing (5, 6, 0), dim Der 11\n      {a1, b4, c3, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15\n      {b1, a5, c4, c2}             sign +1: derived 11, LCS [11], DS [11], centre 0, Killing (0, 3, 8), dim Der 15\n      {a4, b4, a5, b5}             sign +1: derived  6, LCS [11, 6], DS [11, 6, 0], centre 0, Killing (5, 0, 6), dim Der 12\n  ok    abelian stratum: dim Der = 121\n  ok    ('a1', 'b1', 'a2', 'c3'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(5, 6, 0) / (0, 11, 0)]\n  ok    ('a1', 'b1', 'b2', 'c4'): semisimple at both signs; Killing signatures (0,11,0) [su(3)+su(2)] and (5,6,0) [sl(3,R)+su(2)]   [(0, 11, 0) / (5, 6, 0)]\n  ok    ('a1', 'a2', 'c3'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)\n  ok    ('b1', 'b2', 'c4'): su(3) + R^3 and sl(3,R) + R^3 (Killing (0,8,3) and (5,3,3); centre 3)\n  ok    ('a1', 'b4', 'c3', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)\n  ok    ('b1', 'a5', 'c4', 'c2'): su(2) x| R^8 with R^8 an irreducible su(2)-module: Casimir on R = (15/8) x Casimir on the adjoint (j(j+1) = 15/4, spin 3/2)\n  ok    axis stratum {a4,b4,a5,b5}: 5 is abelian; ad S on 3 + 3' (S = (1,2,-3,5,7)) has 6 distinct real eigenvalues (norm polynomial over Q squarefree with 12 real roots, Sturm)   [12 real roots]\n  ok    axis stratum: ad S is traceless on 3 + 3' (weights sum to 0) -> W = (traceless diagonal 6x6) x| R^6\ntime 30.3 s\nRESULT (executed, exact over Q(sqrt5)): the A5-equivariant Lie brackets on V = 1+3+3'+5 form a 14-parameter family cut by 38 Jacobi quadrics; [V,V] lies in W = 3+3'+5 and z acts diagonally. On W the variety has exactly 25 nonempty support strata and 29 torus orbits; the semisimple ones are su(3)+su(2) and sl(3,R)+su(2) on (3'+5)+3 and on (3+5)+3'. u(1)+su(2)+su(3) with the registry typing is exactly one orbit (and its mirror).",
    "run_id": "47649023004",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.a5_stable_su3_census",

@@ -1,0 +1,86 @@
+Part 0: provenance and the observed data
+  ok 768 proper-A5 classes; the Q64 selection (bridge orbit, orbit 1) is 8 classes, one Q24 orbit, containing D0
+  ok this certificate's twirl equals s3's hidden8.abar240 on D0 (object-exact)
+  ok w63 = W[:, 63] is the parity character (-1)^|h|
+  ok H w63 = 0 (the parity line has intercept 0)
+  ok the native sources are D-independent: S5 lies in Walsh 2, S3 in Walsh 3
+  ok H = 2k(6-k) on Walsh block k: 16 on Walsh 2, 18 on Walsh 3, 0 on Walsh 6
+  ok the three observed carriers (w63, S5, S3) lie in three different Walsh blocks (pairwise orthogonal)
+Part 1: Lemma 1 ingredients, exact, on all 768 classes
+  ok every Abar_D is symmetric and commutes with H: K_c = H + c Abar_D is a commuting pencil, so f(K_c) = sum_j f(h_j + c lambda_j) E_j with joint projectors E_j independent of c
+  ok every Abar_D commutes with all seven Walsh projectors (f(K_c) preserves every Walsh block: no cross terms)
+  ok every class: Abar_D w63 = w63, so K_c w63 = c w63 (parity line: intercept 0, slope 1)
+  ok every class: Abar_D S5 = a S5 (P5 line 16 + a c)
+  ok every class: Abar_D^2 S3 = p Abar_D S3 - q S3 on all 20 columns (P3 lines 18 + mu+- c, mu^2 - p mu + q = 0)
+  ok every class: S3ᵀ Abar_D S3 = m1 S3ᵀ S3 as 20x20 matrices
+  ok D0: (a, p, q, m1) = (4/3, 3, 891/400, 3/2) (= s3 census)
+Part 2: Lemma 1, the factorisation, symbolic (any function f)
+  ok S3ᵀ f(K_c) S3 = (alpha_f + beta_f m1) G3 = [w+ f(18 + mu+ c) + w- f(18 + mu- c)] G3, w+- = +-(m1 - mu-+)/(mu+ - mu-), for every function f (Lagrange interpolation at the two P3 nodes)
+  ok with f = 1/x this is s3's closed form y3 = (18 + (p - m1)c)/(324 + 18pc + qc^2) (p = mu+ + mu-, q = mu+ mu-)
+Part 3: Lemma 2, slopes and weights, exact on all 768 classes
+  ok every class: a > 0 and mu+ > mu- > 0 (p > 0, q > 0, p^2 > 4q): every observed slope is positive
+  ok every class: m1^2 - p m1 + q < 0, i.e. mu- < m1 < mu+, i.e. 0 < w+- < 1 (both P3 lines carry weight)
+  ok the tuples (a, p, q, m1) take exactly 74 values (= s3's 74 functions rho_D)
+Part 4: Theorem 3, the decision on the observed pencil
+  ok y3'(c) has numerator -324 m1 - 36 q c - q (p - m1) c^2 (denominator a square)
+  ok (a) every class: m1 > 0, q > 0, p - m1 > 0, so y3' < 0 and y5' = -a/(16 + a c)^2 < 0 on [0, oo): every observed response is strictly decreasing and every observed pole strictly increasing in c
+  ok (b) every class: no P5 line is proportional to a P3 line ((9a/8)^2 - p(9a/8) + q != 0); parity (0, 1) is proportional to no line with h > 0; mu+ != mu-: no two observed lines are proportional
+     census of slope orderings (classes): {('a vs mu', 'above'): 408, ('9a/8 vs mu', 'above'): 632, ('a vs mu', 'between'): 280, ('9a/8 vs mu', 'between'): 120, ('a vs mu', 'below'): 80, ('9a/8 vs mu', 'below'): 16}
+     observed-line collision patterns (classes): {('P5=P3-', 'P5=P3+'): 408, ('P5=P3-',): 280, (): 80}
+  ok (c) every class: a > 1 and mu- > 1, so the parity line c meets no observed line at any c > 0, on any class
+  ok (c) census: P5 meets both P3 lines on 408 classes (a > mu+), only P3- on 280 (mu- < a < mu+), none on 80 (a < mu-)
+  ok (b) census of the P5/P3 ratio monotonicity signs sign(18a - 16 mu+-): 9a/8 above both mu on 632 classes, between on 120, below both on 16
+  ok (c) bridge orbit: no collision of observed lines at any c > 0 (a = 4/3 < mu- = 27/20, and a, mu+- > 1)
+     classes with no observed collision at any c > 0: 80 of 768
+  ok (c) the collision-free classes contain the bridge orbit
+  ok (d) for all 74 functions the numerator of rho' has degree <= 2 (the c^3 terms cancel)
+  ok (d) rho has an interior critical point on c > 0 for exactly 2 of the 74 functions (one each) = s3 B7
+     classes carrying them (20): [(0, 2, 5, 6, 8, 10), (0, 2, 5, 11, 7, 9), (0, 2, 6, 5, 11, 9), (0, 2, 6, 8, 4, 10), (0, 2, 8, 4, 10, 6), (0, 2, 8, 10, 6, 5), (0, 2, 11, 7, 9, 5), (0, 2, 11, 9, 5, 6), (0, 3, 4, 11, 6, 8), (0, 3, 5, 6, 9, 10), (0, 3, 5, 11, 6, 9), (0, 3, 6, 5, 10, 9), (0, 3, 6, 8, 5, 10), (0, 3, 7, 8, 5, 11), (0, 3, 8, 4, 11, 6), (0, 3, 8, 10, 7, 5), (0, 3, 9, 4, 11, 7), (0, 3, 10, 7, 8, 4), (0, 3, 11, 7, 8, 5), (0, 3, 11, 9, 4, 6)]
+  ok (d) none of them is on the bridge orbit
+  ok bridge orbit: rho(c) = 9/8 - 9c^2/(800 (c + 12)^2)
+  ok bridge orbit: rho'(c) = -27c/(100 (c + 12)^3) < 0 on (0, oo): no interior extremum, no stationary c > 0
+  ok bridge orbit: rho > 891/800 > 1 for every c >= 0, so channel balance rho = 1 has no solution
+Part 5 (E): s3's criterion rho'_D(0) = 0 against the Q24 part of S
+  ok I and R fix the whole observed tuple (a, p, q, m1) on every class
+  ok S fixes a (the P5 line) on every class
+  ok S fixes the P3 lines (p, q) on exactly 432 classes = 54 whole Q24 orbits, and moves them on the other 336 (42 orbits): the observed pencil is not Q24-invariant in general
+  ok where S fixes the P3 lines it maps m1 to p - m1, i.e. swaps the two P3 weights w+ <-> w-
+  ok the bridge orbit lies in the S-fixed part (its observed pencil is Q24-invariant)
+  ok Z = {rho'_D(0) = 0} = {m1/18 = a/16} is exactly the bridge orbit (= s3 B4)
+  ok the equal-weight set {m1 = p/2} has 272 classes (= Q82's (4,2,2,0) count)
+  ok Z lies in the equal-weight set (S fixes m1 on Z)
+  ok the Q24-orbit average of rho'_D(0) = (9/8)(m1/18 - a/16) vanishes on exactly one orbit, the bridge orbit: s3's criterion and its Q24-symmetrisation select the same 8 classes
+  ok the unweighted P3 form 4p = 9a (a/16 = (mu+ + mu-)/36) also holds on exactly the bridge orbit
+  ok on Z: a = 16/12, m1 = 18/12, so U_hᵀ K_c U_h = (1 + c/12) U_hᵀ H U_h exactly for every c: on the first moment of the hidden source, switching on c is a kinetic rescaling kappa = 1 + c/12
+Part 6: every level crossing of K_c on the bridge orbit (all 64 modes, observed or not), exact
+  ok Walsh 0: Abar spectrum found exactly (1 roots, all in Q or Q(sqrt5))
+  ok Walsh 1: Abar spectrum found exactly (6 roots, all in Q or Q(sqrt5))
+  ok Walsh 2: Abar spectrum found exactly (15 roots, all in Q or Q(sqrt5))
+  ok Walsh 3: Abar spectrum found exactly (20 roots, all in Q or Q(sqrt5))
+  ok Walsh 4: Abar spectrum found exactly (15 roots, all in Q or Q(sqrt5))
+  ok Walsh 5: Abar spectrum found exactly (6 roots, all in Q or Q(sqrt5))
+  ok Walsh 6: Abar spectrum found exactly (1 roots, all in Q or Q(sqrt5))
+  ok bridge orbit: 18 distinct lines h + c lambda; the observed ones are parity (0,1), P5 (16,4/3)^4, P3- (18,27/20)^4, P3+ (18,33/20)^4 (= s2 c-fibre table, orbit 1)
+     38 crossings at c > 0: observed-observed 0, observed-dark 14, dark-dark 24
+       observed-dark wall c = 40/33 (~1.2121): (16, 3) meets P3-
+       observed-dark wall c = 40/27 (~1.4815): (16, 3) meets P3+
+       observed-dark wall c = 24/7 (~3.4286): (16, 29/15) meets P3-
+       observed-dark wall c = 120/17 (~7.0588): (16, 29/15) meets P3+
+       observed-dark wall c = 6/(sqrt(5)/15 + 1/2) (~9.2440): (10, sqrt(5)/15 + 11/6) meets P5
+       observed-dark wall c = 8/(sqrt(5)/15 + 29/60) (~12.6501): (10, sqrt(5)/15 + 11/6) meets P3-
+       observed-dark wall c = 40/3 (~13.3333): (16, 3/2) meets P3-
+       observed-dark wall c = 6/(1/2 - sqrt(5)/15) (~17.0975): (10, 11/6 - sqrt(5)/15) meets P5
+       observed-dark wall c = 120/7 (~17.1429): (16, 22/15) meets P3-
+       observed-dark wall c = 8/(29/60 - sqrt(5)/15) (~23.9333): (10, 11/6 - sqrt(5)/15) meets P3-
+       observed-dark wall c = 8/(sqrt(5)/15 + 11/60) (~24.0671): (10, sqrt(5)/15 + 11/6) meets P3+
+       observed-dark wall c = 40 (~40.0000): (16, 7/5) meets P3-
+       observed-dark wall c = 48 (~48.0000): parity meets (16, 2/3)
+       observed-dark wall c = 8/(11/60 - sqrt(5)/15) (~233.4939): (10, 11/6 - sqrt(5)/15) meets P3+
+  ok bridge orbit: no two observed lines cross at any c > 0 (= Part 4 (c), now inside the full spectrum)
+  ok bridge orbit: 18 distinct lines, 38 crossings at c > 0 (0 observed-observed, 14 observed-dark, 24 dark-dark)
+  ok bridge orbit: the dark lines met by observed lines have multiplicities (16,3)x1, (16,29/15)x5, (16,7/5)x5, (16,3/2)x4, (16,22/15)x5, (16,2/3)x1, (10, 11/6 +- sqrt5/15)x3 each
+  ok bridge orbit: the observed-dark walls are exactly 14 distinct values (8 rational, 6 in Q(sqrt5)), listed in RESULT.md; Q85's 40/3 and 48 are two of them
+  ok bridge orbit: every one of the 64 modes except the constant history (line (0, 0), multiplicity 1) has slope > 0, so every eigenvalue of K_c except 0 is strictly increasing in c (Theorem 3(a) extends to the full spectrum)
+  ok bridge orbit: the parity line meets exactly one line at c > 0, the Walsh-4 bottom (16, 2/3), at c = 48 (the gap wall)
+
+ALL 58 CHECKS PASSED in 7.9 s (sandbox or CI; exact integer/rational/symbolic arithmetic)
