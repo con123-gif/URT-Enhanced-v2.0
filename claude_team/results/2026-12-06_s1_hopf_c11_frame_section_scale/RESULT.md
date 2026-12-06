@@ -5,7 +5,8 @@
 - Type: OBSTRUCTION (headline). It includes an exact CLASSIFICATION of the per-sheet frame solutions and a LEMMA on map2.
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-06 (exit 0, 50 checks, 17.7 s); `team_ci.py run --only` pass (17.58 s); team CI: see notebook
+- Executed: sandbox 2026-12-06 (exit 0, 50 checks, 17.7 s); `team_ci.py run --only` pass (17.58 s); team CI run
+  47684572597 on 8ebef07: ✅ PASS (27.67 s)
 - Check: `s1.hopf_c11_frame_section_scale`
 
 ## Setting and the readings used

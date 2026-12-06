@@ -107,7 +107,7 @@
   c = 1 (lattice; Q55/Q60's own frame), 1/6 (algebra-map lift, λ = 1) and 1/120 (Haar) give 1 : 6 : 120.
 - Evidence: check `s1.hopf_c11_frame_section_scale`. Executed in the sandbox (exit 0, 50 checks, 17.7 s) and via
   `team_ci.py run --only` (pass, 17.58 s). Exact ℚ(ζ₁₀). The Haar–Haar metric pair was recomputed from scratch with a
-  different Gram inverse. Team CI: see the commit's CI line below.
+  different Gram inverse. Team CI run 47684572597 on 8ebef07: ✅ PASS (this check 27.67 s; all s1 checks pass).
 - Dead ends: "map1 inherits a C11-fixed scale from the normalised linear sheet" is false: the frame identity fixes c|λ₂|², and
   the section product needs |λ₂|²√c. "C11-Q60 fixes the per-sheet normalisations" is false without C (a segment). No
   shared-Queue item taken.
