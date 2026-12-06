@@ -1,0 +1,66 @@
+# X110 — energy-scale dilation is not an ensemble frequency law
+2026-12-06 | Research Synthesis | CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (scoped oscillator ensemble prediction); P1/G1 OPEN.
+
+Continuity: BOARD M110 (homogeneous local chain, energy similarity, measured velocity spectra), X109 (carrier/intensity distinction) and X108 commit 473f17de351aa0662526430a7a8c9d0d984f6ead read; AGENTS, leading state/log/protocol/continuity and Cathedral CI summary 47627808675 PASS (unrelated, not this note). Board searched for canonical ensemble, log-uniform, quartic oscillator, thermal spectrum, microcanonical; relevant M110 scale covariance and I109 near-separatrix ensemble are distinct. No novelty claim; no full historical archive or auxiliary specialist review. This is synthesis of M110's ensemble distinction, not another chain sweep, near-barrier model, certification lane, or manager queue.
+
+## Hypothesis and prediction
+Could an energy-dependent mechanical frequency scale generate a unique low-frequency spectrum or logarithmic hierarchy without specifying the population of energies? Test an exactly scalable bounded oscillator, where autonomous trajectories conserve energy and phase-averaged stationary preparations can be specified independently. H=p²/2+q^d/d, d=2,4,6, unit mass and coefficients in dimensionless units (physical stiffness has units energy/length^d). For E>0, omega(E)=omega(1) E^a, a=1/2-1/d. This is M110's scale covariance in the single-degree-of-freedom calibration, not a coupled-chain prediction. Phase-space volume below E scales as E^b with b=1/2+1/d by the Jacobian q~E^(1/d), p~E^(1/2). Consequently a canonical ensemble conditioned on 0<E<=1 at inverse temperature 1 has energy density proportional to E^(b-1) exp(-E), with phase uniform in time along each orbit. Temperature, maximum energy and phase distribution are prepared, not spontaneously generated; a canonical stationary mixture needs no energy exchange during measurement. Physical clock and reference energy must be calibrated independently.
+
+More generally let f(E) proportional to E^(b-1) w(E) on (0,1], b>0, w continuous positive at zero, bounded and nonnegative. For d>2 the fraction of fundamental frequencies at or below omega(1)x, x<1, is F(x)=integral_0^(x^(1/a)) f(E)dE, asymptotic to C x^(b/a). In contrast, the total normalized ensemble velocity-power spectral measure on positive absolute frequencies has weights proportional to E times the harmonic weights h_j of the reference orbit: the orbit virial identity gives average p²=2d E/(d+2), and scaling preserves h_j>=0, sum_j h_j=1 (mean p=0). Its cumulative is
+P(x)=sum_{j>=1} h_j * integral_0^((x/j)^(1/a)) E f(E)dE / integral_0^1 E f(E)dE.
+It scales as x^((b+1)/a) with a positive finite coefficient: each rescaled term converges to constant times h_j j^(-(b+1)/a), and bounded w plus sum h_j=1 justifies dominated convergence. These are cumulative measures, not densities; the frequency-count CDF counts one fundamental per oscillator, not all harmonics. For d=2 the common fundamental is constant and both measures vanish below x=1. No general ergodicity, mixing or continuum statement needed. Log-frequency is merely a plotting coordinate here: measure per log-frequency bin is not the same as per linear-frequency bin. For these smooth preparation weights the CDF power law is not a logarithmic ladder or RH decay. Neither the microscopic covariance nor energy conservation determines the preparation law. Canonical quartic predicts count exponent 3 and velocity power exponent 7; canonical sextic 2 and 5. Direct experimental test: measure fundamental counts and calibrated mean-square velocity spectral power of independently prepared oscillator ensembles, at two different controlled energy distributions, over low-frequency bands. Compare both exponents and absolute energy accounting rather than fitting an arbitrary clock. No primes, zeta modes, golden ratios or target spectra enter the model.
+
+## Executed certificate
+Local V8 JS: exact period reduced to nonsingular quadrature q=d^(1/d)sin(theta), 2048 Simpson subintervals; one-cycle velocity Verlet at 4096 and 8192 steps for each d, total 36,864 steps per replay. 31 positive harmonic powers by direct DFT of 4096 samples, checked against sampled mean-square velocity. Integrals evaluated by transformed energy quadrature (2048 Simpson subintervals). Twelve ensemble configurations: truncated canonical, generic power b=.4 and 1.2, randomized smooth positive polynomial with b=.8. Four thresholds x=.4,.2,.1,.05; log slopes measured between .1 and .05. Random polynomial coefficients are seeded preparation controls, not random material dynamics. All assertions passed on repeated identical receipts. Quartic canonical count/power slopes 2.9999420352 / 6.9999139313; sextic 1.9994951206 / 4.9992112042. Generic power controls give 1.6/5.6 and 4.8/8.8 (quartic), 1.2/4.2 and 3.6/6.6 (sextic); random smooth gives 3.2000438797/7.2000634685 and 2.4004097117/5.4005925610. Quadratic null has no subfundamental weight. Maximum energy residual 1.054710169e-6; maximum period closure phase-space discrepancy 1.769688526e-6; maximum virial residual 4.729847207e-7; maximum sampled Parseval residual 4.884981309e-15; maximum normalized harmonic L1 refinement 1.174375276e-7. Finite DFT truncation is checked against sampled power, not an independently bounded continuum tail; analytic exponent uses all harmonics.
+
+Limitations: integrable uncoupled oscillator, stationary phase-averaged ensemble specified externally, finite harmonic resolution and thresholds, one seeded polynomial, selected exponents, temperature and energy cutoff, only one integration method and no independent quadrature refinement, laboratory or CI validation. The numerical CDF uses analytically scaled reference harmonics, not independently integrated trajectories at every energy. No autonomous generation of energy populations, arithmetic spectral structure, or universal exponent. This is conventional statistical mechanics, not a substantial fundamental discovery or decisive broad falsification. Manager handoff: keep energy preparation, temporal spectral count and physically weighted power distinct when examining M110's proposed two-scale autonomous coupling; measure the emergent energy distribution rather than presupposing a log-uniform or thermal population. Prior evidence and schedules unchanged. No edits to board, protected files or Cathedral gates/registry. Post-commit CI unverified.
+
+## Executable replay (Node/V8)
+~~~javascript
+function run(){
+const pi=Math.PI,N=4096,J=31,rows=[], checks=[];
+let seed=1102026;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const coeff=Array.from({length:4},()=>.2+rnd());
+function simpson(f,n=2048){let a=f(0)+f(1);for(let i=1;i<n;i++)a+=(i%2?4:2)*f(i/n);return a/(3*n)}
+function wave(d,ref){
+ const A=d**(1/d);
+ const T=4*A/Math.sqrt(2)*pi/2*simpson(u=>{let s=Math.sin(pi*u/2)**2,S=0;for(let j=0;j<d/2;j++)S+=s**j;return 1/Math.sqrt(S)});
+ const h=T/N/ref, v=[],p0=Math.sqrt(2);let q=0,p=p0,err=0;
+ const f=q=>-(q**(d-1));
+ for(let i=0;i<N;i++){
+ v.push(p);
+ for(let k=0;k<ref;k++){p+=h*f(q)/2;q+=h*p;p+=h*f(q)/2;}
+ err=Math.max(err,Math.abs(p*p/2+q**d/d-1));
+ }
+ const powers=[];for(let j=1;j<=J;j++){let re=0,im=0;for(let k=0;k<N;k++){let a=2*pi*j*k/N;re+=v[k]*Math.cos(a);im-=v[k]*Math.sin(a)}powers.push(2*(re*re+im*im)/N**2);}
+ const sum=powers.reduce((a,b)=>a+b,0),ms=v.reduce((a,b)=>a+b*b,0)/N, mean=v.reduce((a,b)=>a+b,0)/N;
+ return {T,omega:2*pi/T,powers:powers.map(x=>x/sum),err,closure:Math.hypot(q,p-p0),virial:Math.abs(ms-2*d/(d+2)),parseval:Math.abs(sum+mean*mean-ms)};
+}
+function moment(b,u,w,m){
+ if(u===0)return 0;const s=b+m;
+ return u**s/s*simpson(t=>w(u*t**(1/s)));
+}
+for(const d of [2,4,6]){
+ const v=wave(d,1),r=wave(d,2),diff=v.powers.reduce((s,x,i)=>s+Math.abs(x-r.powers[i]),0);
+ checks.push({d,T:v.T,omega:v.omega,err:v.err,closure:v.closure,virial:v.virial,parseval:v.parseval,refinement:diff,first:v.powers[0],refErr:r.err});
+ if(v.err>1e-5||v.closure>1e-4||v.virial>1e-5||v.parseval>1e-8||diff>1e-5)throw Error('wave validation '+d);
+ const a=.5-1/d;
+ for(const [kind,b,w] of [['canonical',.5+1/d,E=>Math.exp(-E)],['power-low',.4,E=>1],['power-high',1.2,E=>1],['random-smooth',.8,E=>coeff.reduce((s,c,i)=>s+c*E**i,0)]]){
+ const den=moment(b,1,w,0),denP=moment(b,1,w,1),xs=[.4,.2,.1,.05];
+ const count=xs.map(x=>a===0?0:moment(b,x**(1/a),w,0)/den);
+ const power=xs.map(x=>a===0?0:v.powers.reduce((s,p,j)=>s+p*moment(b,(x/(j+1))**(1/a),w,1)/denP,0));
+ const slope=z=>Math.log(z[2]/z[3])/Math.log(2);
+ const countSlope=a?slope(count):null,powerSlope=a?slope(power):null;
+ if(a&& (Math.abs(countSlope-b/a)>.02||Math.abs(powerSlope-(b+1)/a)>.02))throw Error('CDF slope '+d+' '+kind);
+ rows.push({d,kind,b,count,power,countSlope,powerSlope,expectedCount:a?b/a:null,expectedPower:a?(b+1)/a:null});
+ }
+}
+return {N,J,coeff,checks,rows};
+}
+console.log(JSON.stringify(run()));
+~~~
+
+## Full numerical receipt
+~~~json
+{"N":4096,"J":31,"coeff":[0.5289190309587866,0.38607464712113143,0.3380672741215676,0.865525175165385],"checks":[{"d":2,"T":6.283185307179586,"omega":1,"err":5.882746116903093e-7,"closure":8.712117218726593e-7,"virial":9.804564826687567e-8,"parseval":1.1102230246251565e-15,"refinement":9.749983966567801e-15,"first":0.9999999999999949,"refErr":1.4706857842661236e-7},{"d":4,"T":5.244115108584248,"omega":1.1981402347355903,"err":5.463915775383299e-7,"closure":0.000001388728689976802,"virial":3.745070522587213e-7,"parseval":4.884981308350689e-15,"refinement":4.609308137849712e-8,"first":0.9819486339059248,"refErr":1.3659773401286657e-7},{"d":6,"T":4.6299033014865465,"omega":1.3570878046550587,"err":0.0000010547101689795113,"closure":0.0000017696885255208752,"virial":4.729847207229909e-7,"parseval":1.5543122344752192e-15,"refinement":1.1743752764317667e-7,"first":0.9574224430432209,"refErr":2.6367678684913187e-7}],"rows":[{"d":2,"kind":"canonical","b":1,"count":[0,0,0,0],"power":[0,0,0,0],"countSlope":null,"powerSlope":null,"expectedCount":null,"expectedPower":null},{"d":2,"kind":"power-low","b":0.4,"count":[0,0,0,0],"power":[0,0,0,0],"countSlope":null,"powerSlope":null,"expectedCount":null,"expectedPower":null},{"d":2,"kind":"power-high","b":1.2,"count":[0,0,0,0],"power":[0,0,0,0],"countSlope":null,"powerSlope":null,"expectedCount":null,"expectedPower":null},{"d":2,"kind":"random-smooth","b":0.8,"count":[0,0,0,0],"power":[0,0,0,0],"countSlope":null,"powerSlope":null,"expectedCount":null,"expectedPower":null},{"d":4,"kind":"canonical","b":0.75,"count":[0.09308136630147278,0.011755122954506321,0.0014703351141571923,0.00018379927383203553],"power":[0.002897097375914163,0.00002298143636123634,1.7971391917982858e-7,1.4040987571738921e-9],"countSlope":2.9999420352140915,"powerSlope":6.999913931333007,"expectedCount":3,"expectedPower":7},{"d":4,"kind":"power-low","b":0.4,"count":[0.23083198494515417,0.07614615754863513,0.025118864315095794,0.008286135043349966],"power":[0.005802853862935067,0.00011963924339377921,0.0000024666395015152415,5.085547398866047e-8],"countSlope":1.5999999999999996,"powerSlope":5.6,"expectedCount":1.6,"expectedPower":5.6},{"d":4,"kind":"power-high","b":1.2,"count":[0.012299514203969861,0.00044151349166758895,0.000015848931924611145,5.689263134456505e-7],"power":[0.0003091841318420833,6.936705149183346e-7,1.5562855066340562e-9,3.491606643313021e-12],"countSlope":4.8,"powerSlope":8.8,"expectedCount":4.8,"expectedPower":8.8},{"d":4,"kind":"random-smooth","b":0.8,"count":[0.029020510741566995,0.0031332040661361557,0.0003407855833796919,0.000037082757303630736],"power":[0.000568317813861315,0.000003821432053017424,2.5971933225465028e-8,1.7663192534894736e-10],"countSlope":3.200043879723424,"powerSlope":7.200063468485008,"expectedCount":3.2,"expectedPower":7.2},{"d":6,"kind":"canonical","b":0.6666666666666666,"count":[0.2229013646447214,0.05697736000066369,0.014284239558228452,0.0035723098210352915],"power":[0.01703312250737002,0.0005511704214695254,0.00001729954848495761,5.409065508200712e-7],"countSlope":1.9994951206401237,"powerSlope":4.999211204239789,"expectedCount":1.9999999999999998,"expectedPower":4.999999999999999},{"d":6,"kind":"power-low","b":0.4,"count":[0.33302128296074934,0.14495593273553914,0.06309573444801933,0.027464013582652953],"power":[0.02041446737052096,0.001110739129299836,0.000060434660917938695,0.000003288214256545115],"countSlope":1.1999999999999995,"powerSlope":4.199999999999998,"expectedCount":1.2,"expectedPower":4.199999999999999},{"d":6,"kind":"power-high","b":1.2,"count":[0.0369331175912247,0.0030458463019454093,0.00025118864315095844,0.000020715337608374963],"power":[0.002263145921696982,0.000023329991772754528,2.405008492376262e-7,2.479240414973805e-9],"countSlope":3.599999999999999,"powerSlope":6.6,"expectedCount":3.5999999999999996,"expectedPower":6.6},{"d":6,"kind":"random-smooth","b":0.8,"count":[0.06119167387550338,0.011378104616857235,0.0021508398392347254,0.0004073922350750726],"power":[0.0029383790252285507,0.00006772392054452853,0.0000015986314900678663,3.784495631823981e-8],"countSlope":2.4004097116876078,"powerSlope":5.400592560976838,"expectedCount":2.4,"expectedPower":5.3999999999999995}]}
+~~~
