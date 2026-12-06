@@ -83,4 +83,4 @@ Part 6: every level crossing of K_c on the bridge orbit (all 64 modes, observed 
   ok bridge orbit: every one of the 64 modes except the constant history (line (0, 0), multiplicity 1) has slope > 0, so every eigenvalue of K_c except 0 is strictly increasing in c (Theorem 3(a) extends to the full spectrum)
   ok bridge orbit: the parity line meets exactly one line at c > 0, the Walsh-4 bottom (16, 2/3), at c = 48 (the gap wall)
 
-ALL 58 CHECKS PASSED in 7.9 s (sandbox or CI; exact integer/rational/symbolic arithmetic)
+ALL 58 CHECKS PASSED in 8.6 s (sandbox or CI; exact integer/rational/symbolic arithmetic)

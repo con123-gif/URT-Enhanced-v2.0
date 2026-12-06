@@ -75,14 +75,14 @@ ok  : <g5 A^dag g5, g5 B^dag g5> = conj<A, B>: so for g5-Hermitian A (A = g5 A^d
 ok  : after C13, B = b P-, C = conj(b) P+: P(z) = -z [b(a0+a3) z^2 - (N(A) + |b|^2) z + conj(b)(a0-a3)]: one root pair in C*
 ok  : tie P after C13: z + 1/z = (a^2 + r_t^2 + e0^2)/(a r_t): one real pole pair; E is even in the tied source and rises with e0^2; no phase (contrast T: p0 -> p0 + theta)
 ok  : tie E after C13: z + 1/z = (a^2 + r_t^2 - e0^2)/(a r_t): one real pole pair; E is even in the tied source and falls with e0^2; no phase (contrast T: p0 -> p0 + theta)
-ok  : P: archived c0 + C13-compatible tie (TA = TB = 0), flat links: spectrum == closed form (max diff 6.7e-15); sea 96/96
-ok  : P: archived c0 + C13-compatible tie (TA = TB = 0), pure gauge links: spectrum == closed form (max diff 5.8e-15); sea 96/96
-ok  : P: generic tie (TA, TB != 0), flat links: spectrum == static closed form + p=0 ring blocks (max diff 8.4e-15); sea 96/96
-ok  : P: generic tie (TA, TB != 0), pure gauge links: spectrum == static closed form + p=0 ring blocks (max diff 7.5e-15); sea 96/96
-ok  : E: archived c0 + C13-compatible tie (TA = TB = 0), flat links: spectrum == closed form (max diff 7.9e-15); sea 96/96
-ok  : E: archived c0 + C13-compatible tie (TA = TB = 0), pure gauge links: spectrum == closed form (max diff 1.2e-14); sea 96/96
-ok  : E: generic tie (TA, TB != 0), flat links: spectrum == static closed form + p=0 ring blocks (max diff 7.1e-15); sea 96/96
-ok  : E: generic tie (TA, TB != 0), pure gauge links: spectrum == static closed form + p=0 ring blocks (max diff 6.2e-15); sea 96/96
+ok  : P: archived c0 + C13-compatible tie (TA = TB = 0), flat links: spectrum == closed form (max diff 8.9e-15); sea 96/96
+ok  : P: archived c0 + C13-compatible tie (TA = TB = 0), pure gauge links: spectrum == closed form (max diff 6.7e-15); sea 96/96
+ok  : P: generic tie (TA, TB != 0), flat links: spectrum == static closed form + p=0 ring blocks (max diff 8.9e-15); sea 96/96
+ok  : P: generic tie (TA, TB != 0), pure gauge links: spectrum == static closed form + p=0 ring blocks (max diff 5.3e-15); sea 96/96
+ok  : E: archived c0 + C13-compatible tie (TA = TB = 0), flat links: spectrum == closed form (max diff 7.1e-15); sea 96/96
+ok  : E: archived c0 + C13-compatible tie (TA = TB = 0), pure gauge links: spectrum == closed form (max diff 8.0e-15); sea 96/96
+ok  : E: generic tie (TA, TB != 0), flat links: spectrum == static closed form + p=0 ring blocks (max diff 6.7e-15); sea 96/96
+ok  : E: generic tie (TA, TB != 0), pure gauge links: spectrum == static closed form + p=0 ring blocks (max diff 1.0e-14); sea 96/96
 ok  : eps-tie, e_on = 3 > every |mu_j| and the p = 0 gap: sea 0/192 != 96/96 (the eps on-site insertion is h-form 1: it shifts levels; the P- and T-ties keep the spectrum symmetric)
 == Part F: exact finite-ring cross-check of the criterion, and the BC = CB = 0 conjecture ==
 ok  : P: archived c0 + C13-compatible tie: N(B) = 0; exact block-Hankel ranks of G(t), t = 1..5 (2x2 reduced): [2, 2, 2] (one exponential pair)

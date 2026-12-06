@@ -81,6 +81,6 @@ F  facts used to pose C_{+4} against C10-C13
   ok    dim V_4^15 = 4 < 36 = dim Sym^2 C^8, so rank(C^+ C) <= 4 < rank(kappa Id) for kappa != 0
   ok    L_{+-4} = 15 on V_{+-4}^15: <psi, L psi> = 15 |psi|^2 for every psi in the target
 
-LEMMA CERTIFIED (76 checks, 1.4 s): on the archived 2I/Q55 data, every eigenvalue-15 target V_n^15
+LEMMA CERTIFIED (76 checks, 1.5 s): on the archived 2I/Q55 data, every eigenvalue-15 target V_n^15
 (n = +-2, +-4) is the A5 irrep 4; Hom_A5(Sym^2 H8, V_4^15) = Sym^2 M* is 3-dimensional (one dimension per J-weight
 +4, 0, -4); Q55 Thm 2 holds exactly; J = +-X/sqrt15 on H8 and no T_n is J-linear or J-antilinear.

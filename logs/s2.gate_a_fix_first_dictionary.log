@@ -1,5 +1,5 @@
 Part A — archived Q65 (re-executes Q64 and Q61), unmodified
-  Q65 executed unmodified, all its assertions passed (13.3 s)
+  Q65 executed unmodified, all its assertions passed (15.5 s)
 Part B — exact per-class values of raw, cond, lin on the 64 Fix lifts (768 classes)
   768 classes x 64 Fix lifts: raw, cond = raw/den, lin computed exactly; unconstrained maxima match Q64/Q65
 Part C — carry-over lemma: an unconstrained winner whose best lift is in Fix stays the Fix-first winner
@@ -20,7 +20,7 @@ Part D — CLASSIFICATION: Fix-first winner of every archived dictionary functio
 Part E — assertions: the Fix-first table, the carry-over sets, and the exceptional-pair theorem
   scope: Fix-max raw lift = C3 lift on 40/48 exceptional classes (not on Q64 orbit 2); non-exceptional census {'other/2': 144, 'other/1': 512, 's0': 32, 'other/4': 16, 's1': 16}
 Part F — the new branch: orbit 4's coefficient fibre (c-fibre machinery, archived Q82 run unmodified)
-  Q82 executed unmodified, its own checks passed (17.0 s)
+  Q82 executed unmodified, its own checks passed (20.9 s)
 Part C — CLASSIFICATION: exact spectrum of Abar_Q(D) on every Walsh block, four orbits (32 classes)
   orbit 4:
     Walsh 0 (dim 1, H = 0): charpoly factors (coefficients high -> low): (1 0)^1
@@ -54,6 +54,6 @@ SUMMARY  THEOREM: every Fix-first winner is an exceptional orbit carrying its ow
 SUMMARY  orbit X (no C3 lift, 16 tied lifts) wins nothing once the lift is <I,R,S>-fixed.
 SUMMARY  orbit 4 (the new branch): gap(K_c) = c for all c > 0; source-pole collisions at c = 120/17, 120/11;
 SUMMARY  source weights (4,2,2,0) on all 8 classes. Under Fix-first, (4,2,2,0) holds on branches 1 and 4.
-total 33.0 s
+total 39.5 s
 
 PASS (Fix-first dictionary selection classified as stated)

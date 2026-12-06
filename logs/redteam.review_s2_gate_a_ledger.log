@@ -54,7 +54,7 @@ B. quartet branches of K = H + c Abar from its minimal polynomial on the chi_4-i
   ok   orbit 3: unequal split on all 8 classes, larger P3 weight on the upper pole for exactly 4
   ok   orbit X: unequal split on all 8 classes, larger P3 weight on the upper pole for exactly 4
   ok   orbit 5: unequal split on all 8 classes, larger P3 weight on the upper pole for exactly 4
-  ok   Q82 census re-derived: (4,2,2,0) on 272/768 classes, 34 Q24 orbits, 14 pole sets; no degenerate class (5.7 s)
+  ok   Q82 census re-derived: (4,2,2,0) on 272/768 classes, 34 Q24 orbits, 14 pole sets; no degenerate class (5.9 s)
   ok   orbit 1 inside the census; orbits 3, X, 5 outside it
   ok   orbit 3: the P3-split sign is swapped exactly by S, RS, SR, IS (kept by e, I, R, IR: the 4+4 split is not the forward/reverse R split); found ['IS', 'RS', 'S', 'SR']
   ok   orbit X: the P3-split sign is swapped exactly by S, RS, SR, IS (kept by e, I, R, IR: the 4+4 split is not the forward/reverse R split); found ['IS', 'RS', 'S', 'SR']
@@ -85,4 +85,4 @@ D. part (iv): recount from ledger.toml with an independent parser
      rows downstream of Q64/Q72: 17 ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99'] ; with a conditional selection: ['Q73', 'Q77', 'Q82']
   ok   (iv)4: 17 rows conditional (transitively) on the Q64/Q72 selection; found 17
   ok   (ii): 366 log headings; 47 Gate-A-tagged Q-numbers in [58,127]; every one is a row or a recorded exclusion
-review certificate: 76 checks passed, 0 failed, 8.6 s
+review certificate: 76 checks passed, 0 failed, 8.8 s
