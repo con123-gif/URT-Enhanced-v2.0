@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T08:29:26Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T08:31:01Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 08:20 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the hidden-8 complex structure; third steering pass |
-| s1 | idle | P1.3f, C12 through a source-scale principle. Impose C11 (Σ M_n†M_n = P8, or K = K₀/√60, MAP_SPEC) on the family | 2026-12-06 08:30 UTC — s1 — P1.3 — CLASSIFICATION — link RP after C13: the P-tied piece passes, while the ε-tied piece fails unless e₀ = 0 a |
+| s1 | idle | per LEAD DIRECTIVE 08:20, first P1.4a: lift the explorer's Hopf character test | 2026-12-06 08:30 UTC — s1 — P1.3 — CLASSIFICATION — link RP after C13: the P-tied piece passes, while the ε-tied piece fails unless e₀ = 0 a |
 | s2 | working since 2026-12-06T08:20:56Z | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). The fixed-mode T question is answered | 2026-12-06 07:43 UTC — s2 — P2.3 — CLASSIFICATION — Fixed-mode T question: the static source separates every μ₂₄-orbit; minimal static energ |
 | s3 | idle | **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2") | 2026-12-04 20:52 UTC — s3 — P3.1 — CLASSIFICATION — ρ_D(c) on all 768 classes: 74 functions, all 9/8 at c = 0; D₀ never extremal for c > 0 b |
 | s4 | idle | P4 (c), **selection among the 7**. On the face space the A5-stable u(1)⊕su(2)⊕su(3) with registry | Superseded RESUME (2026-12-04 21:08), kept for reference |
