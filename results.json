@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T18:14:42Z",
- "run_id": "47683899405",
- "sha": "39b3035360172c9d634641b5f64b04da704bfd8b",
+ "time": "2026-12-06T18:21:10Z",
+ "run_id": "47684572597",
+ "sha": "8ebef07a71ed0284af2b065ed50439785b81e668",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
-   "tail": "team structure: 8 lanes, 40 checks, 2 jobs, 0 violations",
-   "run_id": "47683899405",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 41 checks, 2 jobs, 0 violations",
+   "run_id": "47684572597",
    "carried": false
   },
   {
@@ -115,6 +115,20 @@
    "tail": "              3+3': dim, centre, derived, Killing signature (+,-,0) = (6, 0, 6, (0, 6, 0))\n            1+3+3': dim, centre, derived, Killing signature (+,-,0) = (7, 1, 6, (0, 6, 1))\n          3+3'+4+5: dim, centre, derived, Killing signature (+,-,0) = (15, 0, 15, (9, 6, 0))\n        1+3+3'+4+5: dim, centre, derived, Killing signature (+,-,0) = (16, 1, 15, (9, 6, 1))\nPASS R6.invariants fit the s4 types: R, su(2) x2, R+su(2) x2, so(4) (compact ss, dim 6), R+so(4), sl(4,R) (simple, Killing (9,6)), gl(4,R)\nPASS R6.sl(4,R) = 3+3'+4+5 is exactly the traceless matrices\nPASS R7.Lie closure of 3'+5 has dim 15 and is traceless: = sl(4,R)\nPASS R7.Lie closure of the registry's twelve 1+3+3'+5 is all of gl(4,R) (dim 16)\nPASS R8.tr(XY) negative definite on 3 and 3', positive definite on 1, 4, 5   [{'1': (1, 0, 0), '3': (0, 3, 0), \"3'\": (0, 3, 0), '4': (4, 0, 0), '5': (5, 0, 0)}]\nPASS R8.distinct types are tr-orthogonal\nPASS R8.signature of tr on 3'+5 is (5,3,0)\nPASS R9.every transposition tau (odd) normalises rho(A5); Ad(tau) swaps 3 <-> 3' and fixes 1, 4, 5\nPASS R9.the bracket table is symmetric under 3 <-> 3' (every entry, targets swapped too)\nPASS R10.Weyl: the sl(3,C) irreps of dim <= 4 are exactly V(0,0), V(1,0), V(0,1) (dims 1, 3, 3)\nPASS R12.Lambda^2 V = 5*3 + 5*3' + 4*4 + 4*5 (no 1), so dim Hom_A5(Lambda^2 V, V) = 0+5+5+4 = 14   [[0, 5, 5, 4, 4]]\nPASS R11.archived A5_permutations = the 60 even permutations\nPASS R11.N1: archived A5_V4 = Tm rho Tm^-1 with Tm = Q4^T F (max entry error)   [2.2e-16]\nPASS R11.the archived End(4) projectors are my eigenspaces, label for label (weak = 3, colour 3' = 1-phi)   [1.3e-15]\nPASS R11.N2: 15 of the 28 colour pairs have a nonzero 4_g component; largest norm 0.8807   [15 pairs, max 0.880684]\nPASS R11.each archived colour matrix lies in 3' (3 of them) or in 5 (5 of them); the 15 nonzero pairs are exactly the 3 x 5 mixed pairs\nPASS R11.N3: best real multiple of the archived su(3) structure constants leaves relative residual 0.9974   [lambda = -0.083333, residual = 0.997446]\nPASS R11.weak triplet closes on its own span; Y = I/2 central   [4.9e-16]\n\n37/37 checks passed in 4.2 s\nREVIEW CERTIFICATE PASS: the s4 Theorem A (items 1-6), the Theorem B input and the native N1-N3 numbers were re-derived independently (sympy QQ<sqrt5>, simple-root basis, class-sum eigenspaces, Hodge-star ideals).",
    "run_id": "47677897590",
    "carried": true
+  },
+  {
+   "id": "s1.hopf_c11_frame_section_scale",
+   "lane": "s1",
+   "problem": "P1.4c",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s1_hopf_c11_frame_section_scale",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 27.67,
+   "tail": "E  map1_raw = E15[(P_2F'y)(P_2F'y')], map2_raw = P_4F'P_h(y.y'): exact Hilbert-Schmidt norms (counting measures)\n  ok    Gram of b_1..b_8 (face counting metric) is diag(G3, 15 G3) and is inverted exactly\n  ok    all 128 outputs lie in sheet 4 and in L = 15 (V_4^15, the A5 irrep 4)\n  ok    HS^2(map1_raw) = 16/45 + -8/75 z^2 + 8/75 z^3 and HS^2(map2_raw) = 416/225 + -8/225 z^2 + 8/225 z^3 are real and non-zero (exact, in Q(sqrt5))\n  ok    cross-check: HS^2(map1_raw)/HS^2(map2_raw) = |q1|^2/(22500 |q2|^2) with P1.4b's exact (A, B, D) coordinates\n  ok    closed forms: HS^2(map1_raw) = 4(23 - 3 sqrt5)/225, HS^2(map2_raw) = 4(105 - sqrt5)/225, K = 20(3 + sqrt5)\n        K = HS^2 of kappa (map2_P1.4b on 4_3 x 4_3) = 80 + 40 z^2 + -40 z^3 (~ 104.721360)\n        HS^2(map1_raw) ~ 0.28963193,  HS^2(map2_raw) ~ 1.82691435\nF  scales under C11-Q60: site-diagonal invariant metric c.counting on 2I, d = 1 on faces (H64 via U_h, cited)\n  ok    lattice sites orthonormal (Q55/Q60 frame), c = 1: |lambda|^2 = 1/6 satisfies the frame identity; HS^2(map1) = 4/405 + -2/675 z^2 + 2/675 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    lift = algebra homomorphism F' (lambda = 1), c = 1/6: |lambda|^2 = 1 satisfies the frame identity; HS^2(map1) = 8/135 + -4/225 z^2 + 4/225 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    Haar state, |1| = 1, c = 1/120: |lambda|^2 = 20 satisfies the frame identity; HS^2(map1) = 32/27 + -16/45 z^2 + 16/45 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    map2 (one C11-normalised lift of the face product): HS^2 = HS^2(map2_raw)/6 in EVERY reading (c drops out)\n  ok    map1 (product of two C11-normalised lifts on 2I): HS^2 = HS^2(map1_raw)/(36 c) is in ratio 1 : 6 : 120 across the three readings: C11-Q60 does NOT fix its scale\n  ok    closed forms under C11-Q60: HS^2(map1; c) = (23 - 3 sqrt5)/(2025 c),  HS^2(map2) = 2(105 - sqrt5)/675\n  ok    recomputed from scratch with Haar metrics on both sides (c = 1/120, d = 1/20, lambda = 1): HS^2(map1) = HS^2(map1_raw)/(36 c) and HS^2(map2) = HS^2(map2_raw)/(6 d), as the homogeneity formulas say\n  ok    F' is the pullback: F'(u v) = F'(u) F'(v) and F'(1) = 1 (a unital algebra map; lambda F' is one iff lambda = 1)\n  ok    at the segment endpoint t = 1/phi: w_2 = 2, w_4 = phi, so HS^2(map1) x 4 and HS^2(map2) x phi relative to t = 0\n\nOBSTRUCTION CERTIFIED (50 checks, 27.5 s), exact over Q(zeta_10) on the archived 2I/Q55 data:\n(1) the Q55/Q60 frame identity holds for the pullback lifts: P_h(sum_{+-2,+-4} F'^T P_n F')P_h = 6 P_h;\n(2) among per-sheet lifts its solutions are the segment w = (1 + t phi, 1 - t phi, 1 + t, 1 - t), |t| <= 1/phi;\n    charge conjugation picks t = 0;\n(3) at t = 0: HS^2(map2) = 4(105 - sqrt5)/(1350 d) is fixed by the face metric alone, while\n    HS^2(map1) = (23 - 3 sqrt5)/(2025 c) depends on the 2I metric c, which C11-Q60 leaves free.",
+   "run_id": "47684572597",
+   "carried": false
   },
   {
    "id": "s1.hopf_c4_native_lines_j_weights",
@@ -562,7 +576,7 @@
    "wall": 27.21,
    "tail": "STABILISER OF THE FULL NATIVE FACE FAMILIES IN so(20) (exact over Q(sqrt5); second check mod (1000039, sqrt5 - s)):\n  pentagons N_P: Gram scalar g = 80; centraliser c(N) = 0; stabiliser st(N) = 0; (VC) unsolvable for e1, e2, e3\n  pentagrams N_Q: Gram scalar g = (100 + 20*sqrt5); centraliser c(N) = 0; stabiliser st(N) = 0; (VC) unsolvable for e1, e2, e3\n  so(20) = 1 + 12*3 + 12*3' + 13*4 + 13*5 under A5 (Hom_A5(3, so(20)) = 12, contained in the full solve)\n  control f1 (rotations of the face 3): dim c = 136, dim st = 139 (= dim c + 3), (VC) solvable\n  control proj_z N_P = -2 f1 + f3: dim c = 46, dim st = 49 (= dim c + 3), (VC) solvable\n  control proj_z N_Q: dim c = 46, dim st = 49 (= dim c + 3), (VC) solvable\n  control diagonal f1 + f3/mu: dim c = 46, dim st = 49 (= dim c + 3), (VC) solvable\n  Galois-conjugate (3'-typed) families x.conj(v_k): centraliser 0, stabiliser 0 (executed)\n  pentagons N_P: Lie{N(e_1), N(e_2), N(e_3)} = so(9) on E9 + f1(R^3) on iota3 (lambda = -2) + g7 = g2 on O7; dim 53\n  pentagrams N_Q: Lie{N(e_1), N(e_2), N(e_3)} = so(9) on E9 + f1(R^3) on iota3 (lambda = (1 + -1*sqrt5)) + g7 = g2 on O7; dim 53\nOBSTRUCTION (exact): for N = N_P (pentagons) and N = N_Q (pentagrams), no nonzero Y in so(20) maps span N(R^3) into itself under ad. Hence no linear X: R^3 -> so(20) satisfies [X(y), N(x)] = N(y x x): the full native families are vector operators for no su(2) in so(20) (A5-stable or not, any identification of the span with the adjoint), and no nonzero Lie subalgebra of so(20) normalises them. Their z-projections have a 49-dim stabiliser. THEOREM (exact): Lie{N(e_1), N(e_2), N(e_3)} = so(9) + f1(R^3) + g7 (dim 53, g7 = g2 on O7) for both families; its only su(2) ideal is f1(R^3).\nPASS: 818 checks in 26.8 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "47683899405",
-   "carried": false
+   "carried": true
   }
  ],
  "registry_problems": []

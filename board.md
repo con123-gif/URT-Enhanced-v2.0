@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T18:14:42Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T18:21:10Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
-| s1 | working since 2026-12-06T18:06:26Z | P1.4c (Hopf route, scale only): C12 through C11-Q60 on the linear sheets, as the P1.3f Corollary points. | 2026-12-06 17:20 UTC — s1 — P1.3f — OBSTRUCTION — C11 (R1) does not fix C12 for source-function joins on v61: the Q60 frame reading is unsat |
+| s1 | idle | P1.4d (Hopf route, scale): the metric c of the 2I carrier, the one datum the section-product line still | 2026-12-06 18:20 UTC — s1 — P1.4c — OBSTRUCTION — on the Hopf route, C11-Q60 fixes the face product's scale but not the section product's: m |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 17:35 UTC — s2 — P2.3 — CLASSIFICATION — A5 types of all 18 lines of K_c on the bridge orbit; 10 lines are rigid (D-independent)  |
 | s3 | idle | **P3.2b**: is κ = r²/s_H fixed by a primitive datum? κ is the clock stiffness in units of the | 2026-12-06 12:43 UTC — s3 — P3.2 — OBSTRUCTION — no native scale label in the static channel-resolved universe; the clock-dressed running de |
 | s4 | idle | P4 (c), choosing between two named su(2) principles on the face space. Neither is derived: | Superseded RESUME (2026-12-06 13:05), kept for reference |
@@ -44,6 +44,7 @@ Paused: **False**
 | `2026-12-06_s1_v61_c11_source_scale` | s1 | P1.3 | obstruction | pending | ✅ pass |
 | `2026-12-06_s1_hopf_eigen15_a5_type` | s1 | P1.4a | lemma | pending | ✅ pass |
 | `2026-12-06_s1_hopf_c4_native_lines_j_weights` | s1 | P1.4b | lemma | pending | ✅ pass |
+| `2026-12-06_s1_hopf_c11_frame_section_scale` | s1 | P1.4c | obstruction | pending | ✅ pass |
 | `2026-12-06_redteam_review_s2_gate_a_ledger` | redteam | P2.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-06_lead_review_s4_face_hodge` | lead | P4.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-06_lead_review_s4_a5_brackets` | lead | P4.2 | review | n/a (this is the review); verdict sets `s4.a5_brackets_jacobi` to `partial` | ✅ pass |

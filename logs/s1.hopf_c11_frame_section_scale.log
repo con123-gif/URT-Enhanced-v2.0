@@ -1,0 +1,68 @@
+A  archived original hopf_charged_carrier.py -> exact data (as in P1.4a)
+  ok    the 120 archived icosians are distinct exact points of Z[sqrt5]/4
+  ok    the archived multiplication table is the exact quaternion product (14400 entries): G = 2I
+  ok    archived zi = <z>, Re z = phi/2, z^k in order, order 10
+  ok    fof = the 20 right cosets q<w>, w of order 6 (Re w = 1/2)
+  ok    archived adjF is an exact 0/1 graph invariant under the left 2I action on faces
+  ok    face graph minimal polynomial (x-3)(x^2-5)(x-1)x(x+2) = 0 (dodecahedral)
+  ok    exact P3, P5 (face-Laplacian 3 and 5 eigenprojectors) are orthogonal idempotents of rank 4
+  ok    exact P3, P5 equal the archived float P3, P5 (max deviation < 1e-12)
+  ok    X = P_h(O - O^T)P_h (first antisymmetric face orbital) is rational, antisymmetric, X^2 = -15 P_h: J = X/sqrt15
+  ok    X maps 4_3 into 4_5 and 4_5 into 4_3
+  ok    X commutes with the A5 action on faces
+B  Q(zeta_10) arithmetic and the Hopf sheet operators on functions on 2I (exact)
+  ok    Q(zeta_10) = Q[x]/(x^4 - x^3 + x^2 - x + 1): zeta^a zeta^b = zeta^(a+b) for all a, b; zeta^5 = -1
+  ok    sqrt5 = 1 + 2 zeta^2 - 2 zeta^3 is +sqrt5 under zeta = e^{2 pi i/10} (the embedding of the archived phi)
+  ok    C_phi = the 12 icosians with Re = phi/2 is a conjugacy class (so right A-multiplication preserves every sheet)
+C  Q55/Q60 frame identity rebuilt exactly: G'_n = F'^T P_n F' on the 20 faces (counting measures), all 10 sheets
+  ok    sum over all 10 sheets of G'_n = F'^T F' = 6 I_20 (each face has 6 preimages; sheets resolve the identity)
+  ok    every G'_n is Hermitian (P_n is an orthogonal projector for the counting measure on 2I)
+  ok    G'_{-n} = conj(G'_n): complex conjugation of functions maps sheet n to sheet -n (charge conjugation C)
+  ok    P_h G'_n P_h = 0 for n = 0 and every odd n: F'H8 lies in the four sheets n = +-2, +-4 (Q55)
+  ok    P_h (G'_2 + G'_-2 + G'_4 + G'_-4) P_h = 6 P_h exactly: with T_n = P_n F' P_h / sqrt6 (Q55's F = F'/sqrt6, counting measures) sum_n T_n^dag T_n = P_h, i.e. Q60's M^dag M = P8 after U_h, J (cited)
+  ok    basis b_1..b_8 of H8: a_i in 4_3 (integer columns of the P3 numerator), X a_i in 4_5
+  ok    all 32 lifts 10 P_n F' b_i (n = +-2, +-4) lie in their sheet and in the L = 15 eigenspace (Q55 Thm 2, exact)
+D  per-sheet lifts T_n = lambda_n P_n F' P_h: which weights w_n = 6c|lambda_n|^2/d satisfy the frame identity?
+  ok    S := X(P3 - P5) is symmetric, A5-equivariant, non-zero: End_A5(H8) = span{P3, P5, X, S} (P4.3)
+  ok    P_h G'_2 P_h = alpha P3 + alpha' P5 + gamma X + sigma S exactly (alpha = 9/5 + 3/5 z^2 + -3/5 z^3, alpha' = 1 + -1 z^2 + 1 z^3, gamma = 1/5 + -2/5 z^1 + 1/5 z^2 + -1/5 z^3, sigma = 0)
+  ok    P_h G'_-2 P_h = alpha P3 + alpha' P5 + gamma X + sigma S exactly (alpha = 9/5 + 3/5 z^2 + -3/5 z^3, alpha' = 1 + -1 z^2 + 1 z^3, gamma = -1/5 + 2/5 z^1 + -1/5 z^2 + 1/5 z^3, sigma = 0)
+  ok    P_h G'_4 P_h = alpha P3 + alpha' P5 + gamma X + sigma S exactly (alpha = 6/5 + -3/5 z^2 + 3/5 z^3, alpha' = 2 + 1 z^2 + -1 z^3, gamma = 1/5 z^2 + 1/5 z^3, sigma = 0)
+  ok    P_h G'_-4 P_h = alpha P3 + alpha' P5 + gamma X + sigma S exactly (alpha = 6/5 + -3/5 z^2 + 3/5 z^3, alpha' = 2 + 1 z^2 + -1 z^3, gamma = -1/5 z^2 + -1/5 z^3, sigma = 0)
+  ok    sigma_n = 0 for all four sheets: no S component
+  ok    alpha_n, alpha'_n are real and gamma_n is purely imaginary (G'_n Hermitian, X real antisymmetric)
+  ok    alpha_{-n} = alpha_n, alpha'_{-n} = alpha'_n, gamma_{-n} = -gamma_n (charge conjugation)
+  ok    even system 2(w_+2 . alpha_2 + w_+4 . alpha_4) = 6 etc. is non-degenerate: alpha_2 alpha'_4 - alpha_4 alpha'_2 = 12/5 + 24/5 z^2 + -24/5 z^3 != 0; gamma_2 = 1/5 + -2/5 z^1 + 1/5 z^2 + -1/5 z^3, gamma_4 = 1/5 z^2 + 1/5 z^3 are both non-zero
+  ok    the uniform weights w_n = 1 satisfy the even equations (2 alpha_2 + 2 alpha_4 = 6 = 2 alpha'_2 + 2 alpha'_4)
+  ok    gamma_4/gamma_2 = -1 + -1 z^2 + 1 z^3 is real: the odd kernel is a real line q gamma_2 + s gamma_4 = 0, i.e. (q, s) = t (gamma_4/gamma_2, -1)
+  ok    gamma_4/gamma_2 = -phi exactly, so the odd kernel is (q, s) = t (phi, 1)
+  ok    1/phi = phi - 1
+        t = 0 (uniform, C-symmetric): w = (1, 1, 1, 1)
+        t = +1/phi: w = (2, 0, 1 + 1 z^2 + -1 z^3, 1 + -1 z^2 + 1 z^3)
+        t = -1/phi: w = (0, 2, 1 + -1 z^2 + 1 z^3, 1 + 1 z^2 + -1 z^3)
+  ok    the frame identity sum_n w_n P_h G'_n P_h = 6 P_h holds exactly at t = 0 and at both endpoints t = +-1/phi (where w_-2 = 0, resp. w_2 = 0): the per-sheet C11-Q60 solution set is a segment, not a point
+  ok    control: (q, s) = (phi, 0) violates the frame identity
+E  map1_raw = E15[(P_2F'y)(P_2F'y')], map2_raw = P_4F'P_h(y.y'): exact Hilbert-Schmidt norms (counting measures)
+  ok    Gram of b_1..b_8 (face counting metric) is diag(G3, 15 G3) and is inverted exactly
+  ok    all 128 outputs lie in sheet 4 and in L = 15 (V_4^15, the A5 irrep 4)
+  ok    HS^2(map1_raw) = 16/45 + -8/75 z^2 + 8/75 z^3 and HS^2(map2_raw) = 416/225 + -8/225 z^2 + 8/225 z^3 are real and non-zero (exact, in Q(sqrt5))
+  ok    cross-check: HS^2(map1_raw)/HS^2(map2_raw) = |q1|^2/(22500 |q2|^2) with P1.4b's exact (A, B, D) coordinates
+  ok    closed forms: HS^2(map1_raw) = 4(23 - 3 sqrt5)/225, HS^2(map2_raw) = 4(105 - sqrt5)/225, K = 20(3 + sqrt5)
+        K = HS^2 of kappa (map2_P1.4b on 4_3 x 4_3) = 80 + 40 z^2 + -40 z^3 (~ 104.721360)
+        HS^2(map1_raw) ~ 0.28963193,  HS^2(map2_raw) ~ 1.82691435
+F  scales under C11-Q60: site-diagonal invariant metric c.counting on 2I, d = 1 on faces (H64 via U_h, cited)
+  ok    lattice sites orthonormal (Q55/Q60 frame), c = 1: |lambda|^2 = 1/6 satisfies the frame identity; HS^2(map1) = 4/405 + -2/675 z^2 + 2/675 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3
+  ok    lift = algebra homomorphism F' (lambda = 1), c = 1/6: |lambda|^2 = 1 satisfies the frame identity; HS^2(map1) = 8/135 + -4/225 z^2 + 4/225 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3
+  ok    Haar state, |1| = 1, c = 1/120: |lambda|^2 = 20 satisfies the frame identity; HS^2(map1) = 32/27 + -16/45 z^2 + 16/45 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3
+  ok    map2 (one C11-normalised lift of the face product): HS^2 = HS^2(map2_raw)/6 in EVERY reading (c drops out)
+  ok    map1 (product of two C11-normalised lifts on 2I): HS^2 = HS^2(map1_raw)/(36 c) is in ratio 1 : 6 : 120 across the three readings: C11-Q60 does NOT fix its scale
+  ok    closed forms under C11-Q60: HS^2(map1; c) = (23 - 3 sqrt5)/(2025 c),  HS^2(map2) = 2(105 - sqrt5)/675
+  ok    recomputed from scratch with Haar metrics on both sides (c = 1/120, d = 1/20, lambda = 1): HS^2(map1) = HS^2(map1_raw)/(36 c) and HS^2(map2) = HS^2(map2_raw)/(6 d), as the homogeneity formulas say
+  ok    F' is the pullback: F'(u v) = F'(u) F'(v) and F'(1) = 1 (a unital algebra map; lambda F' is one iff lambda = 1)
+  ok    at the segment endpoint t = 1/phi: w_2 = 2, w_4 = phi, so HS^2(map1) x 4 and HS^2(map2) x phi relative to t = 0
+
+OBSTRUCTION CERTIFIED (50 checks, 27.5 s), exact over Q(zeta_10) on the archived 2I/Q55 data:
+(1) the Q55/Q60 frame identity holds for the pullback lifts: P_h(sum_{+-2,+-4} F'^T P_n F')P_h = 6 P_h;
+(2) among per-sheet lifts its solutions are the segment w = (1 + t phi, 1 - t phi, 1 + t, 1 - t), |t| <= 1/phi;
+    charge conjugation picks t = 0;
+(3) at t = 0: HS^2(map2) = 4(105 - sqrt5)/(1350 d) is fixed by the face metric alone, while
+    HS^2(map1) = (23 - 3 sqrt5)/(2025 c) depends on the 2I metric c, which C11-Q60 leaves free.
