@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T23:17:48Z",
- "run_id": "47715171418",
- "sha": "4e90e39311f2f3f0442fd47930ba7f7dcdf22e46",
+ "time": "2026-12-06T23:20:14Z",
+ "run_id": "47715404597",
+ "sha": "11926041e3105e74c3bff7d002d8e355c4f59b15",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.06,
+   "wall": 0.05,
    "tail": "team structure: 8 lanes, 48 checks, 2 jobs, 0 violations",
-   "run_id": "47715171418",
+   "run_id": "47715404597",
    "carried": false
   },
   {
@@ -657,9 +657,9 @@
    "folder": "claude_team/results/2026-12-06_s4_pencil_stabiliser",
    "status": "pass",
    "returncode": 0,
-   "wall": 50.84,
-   "tail": "tau = -phi: dim c = 6, dim st = 6\n    tau = -1/phi: dim c = 3, dim st = 3\n    tau = 1/phi: dim c = 9, dim st = 9\n    tau = -1/phi: common kernel 1, in-block kernels E9 0, O7 0; dim c(E9-block family) = 58, dim c(O7-block family) = 78 (in so(20))\n    tau = 1/phi: common kernel 4, in-block kernels E9 0, O7 3; dim c(E9-block family) = 55, dim c(O7-block family) = 123 (in so(20))\n    numerical: candidates near (-phi, -1/phi, 1/phi): (6, 3, 9); worst residual there 1.6e-12; smallest residual elsewhere 2.3e-03\n    exact: deg q1 = 146, deg q2 = 146, gcd = [('x^2 + (-1)*x + (-1)', 1), ('x^2 + x + (-1)', 5)]\nPASS s4.pencil_stabiliser: 373 named checks (49 distinct), 50.6 s\n  exact: N_P + tau N_Q block diagonal on 1+E9+iota3+O7; iota3 block (phi+tau) Pi3 N_Q Pi3;\n  exact: dim c = dim st = 6, 3, 9 at tau = -phi, -1/phi, 1/phi (so(1+iota3); 3 in so(E9); so(1+K3) + 3), 0 at phi, 1, -1;\n  exact (Part E): no other complex tau has st != 0, so (VC) fails on the whole pencil; Part D is a float64 cross-check.",
-   "run_id": "47715171418",
+   "wall": 50.91,
+   "tail": "tau = -phi: dim c = 6, dim st = 6\n    tau = -1/phi: dim c = 3, dim st = 3\n    tau = 1/phi: dim c = 9, dim st = 9\n    tau = -1/phi: common kernel 1, in-block kernels E9 0, O7 0; dim c(E9-block family) = 58, dim c(O7-block family) = 78 (in so(20))\n    tau = 1/phi: common kernel 4, in-block kernels E9 0, O7 3; dim c(E9-block family) = 55, dim c(O7-block family) = 123 (in so(20))\n    numerical: candidates near (-phi, -1/phi, 1/phi): (6, 3, 9); worst residual there 1.6e-12; smallest residual elsewhere 2.3e-03\n    exact: deg q1 = 146, deg q2 = 146, gcd = [('x^2 + (-1)*x + (-1)', 1), ('x^2 + x + (-1)', 5)]\nPASS s4.pencil_stabiliser: 373 named checks (49 distinct), 50.7 s\n  exact: N_P + tau N_Q block diagonal on 1+E9+iota3+O7; iota3 block (phi+tau) Pi3 N_Q Pi3;\n  exact: dim c = dim st = 6, 3, 9 at tau = -phi, -1/phi, 1/phi (so(1+iota3); 3 in so(E9); so(1+K3) + 3), 0 at phi, 1, -1;\n  exact (Part E): no other complex tau has st != 0, so (VC) fails on the whole pencil; Part D is a float64 cross-check.",
+   "run_id": "47715404597",
    "carried": false
   },
   {
