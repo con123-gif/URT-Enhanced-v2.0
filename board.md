@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T12:35:27Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T12:47:41Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -21,7 +21,7 @@ Paused: **False**
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
 | s1 | idle | P1.4b (Hopf route): place the explorer's two native C₊₄ lines (map1 = section product, map2 = face | 2026-12-06 12:25 UTC — s1 — P1.4a — LEMMA — Q55's eigenvalue-15 targets are the A5 irrep 4; C₊₄ ∈ Sym²M* ≅ ℂ³ (one dimension per J-weight);  |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 12:33 UTC — s2 — P2.3 — OBSTRUCTION — c enters the observed data only through four lines; on the bridge orbit no extremal, single |
-| s3 | working since 2026-12-06T08:36:11Z | **P3.2**: does any native observable carry a scale label at all? (LEAD DIRECTIVE 20:09, "then P3.2") | 2026-12-04 20:52 UTC — s3 — P3.1 — CLASSIFICATION — ρ_D(c) on all 768 classes: 74 functions, all 9/8 at c = 0; D₀ never extremal for c > 0 b |
+| s3 | idle | **P3.2b**: is κ = r²/s_H fixed by a primitive datum? κ is the clock stiffness in units of the | 2026-12-06 12:43 UTC — s3 — P3.2 — OBSTRUCTION — no native scale label in the static channel-resolved universe; the clock-dressed running de |
 | s4 | idle | P4 (c), **selection among the 7**. On the face space the A5-stable u(1)⊕su(2)⊕su(3) with registry | Superseded RESUME (2026-12-04 21:08), kept for reference |
 | redteam | working since 2026-12-04T20:58:18Z | review every pending team result (oldest first, THEOREM/OBSTRUCTION/CLASSIFICATION first). When none is pending, work P5.2: the exactness au | 2026-12-04 11:10 UTC — redteam — P4.1 — REVIEW — s4.gl4_colour_closure: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
@@ -32,6 +32,7 @@ Paused: **False**
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
 | `2026-12-06_s4_a5_stable_su3_census` | s4 | P4.3 | classification | pending | ✅ pass |
+| `2026-12-06_s3_no_native_scale_label` | s3 | P3.2 | obstruction | pending | ✅ pass |
 | `2026-12-06_s2_gate_a_static_mode_orbits` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-06_s2_gate_a_source_direction_range` | s2 | P2.3 | obstruction | pending | ✅ pass |
 | `2026-12-06_s2_gate_a_c_structure` | s2 | P2.3 | obstruction | pending | ✅ pass |

@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T12:35:27Z",
- "run_id": "47650038889",
- "sha": "42e3e671fb5786a89a41209cc3de5b4f80808e02",
+ "time": "2026-12-06T12:47:41Z",
+ "run_id": "47651150750",
+ "sha": "4a401f418dbcab06f4c6037370baf2ed8f457a25",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 33 checks, 1 jobs, 0 violations",
-   "run_id": "47650038889",
+   "wall": 0.05,
+   "tail": "team structure: 8 lanes, 34 checks, 1 jobs, 0 violations",
+   "run_id": "47651150750",
    "carried": false
   },
   {
@@ -254,7 +254,7 @@
    "wall": 8.4,
    "tail": "  ok Walsh 6: Abar spectrum found exactly (1 roots, all in Q or Q(sqrt5))\n  ok bridge orbit: 18 distinct lines h + c lambda; the observed ones are parity (0,1), P5 (16,4/3)^4, P3- (18,27/20)^4, P3+ (18,33/20)^4 (= s2 c-fibre table, orbit 1)\n     38 crossings at c > 0: observed-observed 0, observed-dark 14, dark-dark 24\n       observed-dark wall c = 40/33 (~1.2121): (16, 3) meets P3-\n       observed-dark wall c = 40/27 (~1.4815): (16, 3) meets P3+\n       observed-dark wall c = 24/7 (~3.4286): (16, 29/15) meets P3-\n       observed-dark wall c = 120/17 (~7.0588): (16, 29/15) meets P3+\n       observed-dark wall c = 6/(sqrt(5)/15 + 1/2) (~9.2440): (10, sqrt(5)/15 + 11/6) meets P5\n       observed-dark wall c = 8/(sqrt(5)/15 + 29/60) (~12.6501): (10, sqrt(5)/15 + 11/6) meets P3-\n       observed-dark wall c = 40/3 (~13.3333): (16, 3/2) meets P3-\n       observed-dark wall c = 6/(1/2 - sqrt(5)/15) (~17.0975): (10, 11/6 - sqrt(5)/15) meets P5\n       observed-dark wall c = 120/7 (~17.1429): (16, 22/15) meets P3-\n       observed-dark wall c = 8/(29/60 - sqrt(5)/15) (~23.9333): (10, 11/6 - sqrt(5)/15) meets P3-\n       observed-dark wall c = 8/(sqrt(5)/15 + 11/60) (~24.0671): (10, sqrt(5)/15 + 11/6) meets P3+\n       observed-dark wall c = 40 (~40.0000): (16, 7/5) meets P3-\n       observed-dark wall c = 48 (~48.0000): parity meets (16, 2/3)\n       observed-dark wall c = 8/(11/60 - sqrt(5)/15) (~233.4939): (10, 11/6 - sqrt(5)/15) meets P3+\n  ok bridge orbit: no two observed lines cross at any c > 0 (= Part 4 (c), now inside the full spectrum)\n  ok bridge orbit: 18 distinct lines, 38 crossings at c > 0 (0 observed-observed, 14 observed-dark, 24 dark-dark)\n  ok bridge orbit: the dark lines met by observed lines have multiplicities (16,3)x1, (16,29/15)x5, (16,7/5)x5, (16,3/2)x4, (16,22/15)x5, (16,2/3)x1, (10, 11/6 +- sqrt5/15)x3 each\n  ok bridge orbit: the observed-dark walls are exactly 14 distinct values (8 rational, 6 in Q(sqrt5)), listed in RESULT.md; Q85's 40/3 and 48 are two of them\n  ok bridge orbit: every one of the 64 modes except the constant history (line (0, 0), multiplicity 1) has slope > 0, so every eigenvalue of K_c except 0 is strictly increasing in c (Theorem 3(a) extends to the full spectrum)\n  ok bridge orbit: the parity line meets exactly one line at c > 0, the Walsh-4 bottom (16, 2/3), at c = 48 (the gap wall)\n\nALL 58 CHECKS PASSED in 7.9 s (sandbox or CI; exact integer/rational/symbolic arithmetic)",
    "run_id": "47650038889",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_fix_first_dictionary",
@@ -367,6 +367,20 @@
    "tail": "Part 3: independent direct exact inversion of K_c on Walsh 2 (+) 3\n  ok ran U_h|hidden8 lies in V = Walsh 2 (+) 3 (35-dim, K_c-invariant)\n  ok c = 0: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 0: U^T K_c^+ U on hidden 8 = 1/18 P3 + 1/16 P5 exactly; rho = 9/8\n  ok c = 1: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 1: U^T K_c^+ U on hidden 8 = 2600/50697 P3 + 3/52 P5 exactly; rho = 152091/135200\n  ok c = 3: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 3: U^T K_c^+ U on hidden 8 = 1000/22491 P3 + 1/20 P5 exactly; rho = 22491/20000\n  ok c = 7/2: K_c restricted to V is positive definite (all LDL pivots > 0)\n  ok c = 7/2: U^T K_c^+ U on hidden 8 = 12400/288153 P3 + 3/62 P5 exactly; rho = 864459/768800\nPart 4: the general channel-resolved classification (checks of the 'if' direction and of scope)\n  ok (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, |s| = 1\n  ok (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, |s| = 2\n  ok 5x5 instance: static Schur reduction preserves X = B*B and Y = B*H^-1 B as matrices\n  ok exact rational Cayley orthogonal U\n  ok pencil spectrum invariant under B -> BT (GL) and (H,B) -> (UHU^T, UB)\n  ok native c = 0: traced (m0, m-1) = (8, 17/36), rho = 9/8\n  ok isotropic (H, B) = ((288/17) I_8, I_8): same (m0, m-1) = (8, 17/36) but rho = 1\n  ok per-channel rescaling (t3, t5) = (2, 1/3) changes traced h_eff at c = 1\n  ok ... but the rescaled pencil (TYT, TXT) still has eigenvalues y3 on im P3 and y5 on im P5: rho unchanged\nValues:\n  selected orbit: rho(0) = 9/8, rho(1) = 152091/135200 ~ 1.124933432 , inf_c rho = 891/800\n  archived unselected-dictionary Kbar (c = 1; poles cited from the 2026-11-10 note): 152099/138320 ~ 1.099616831\n  ok recorded values\nPASS: s3.channel_resolved_susceptibility, 45 exact checks, 1.4 s",
    "run_id": "47624253194",
    "carried": true
+  },
+  {
+   "id": "s3.no_native_scale_label",
+   "lane": "s3",
+   "problem": "P3.2",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s3_no_native_scale_label",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 1.31,
+   "tail": "  ok A_pair = 15I - H is the 0/1 adjacency of a 15-regular graph: H = D - A (combinatorial Laplacian), H/15 = I - A_pair/15 (random-walk Laplacian, A_pair/15 row-stochastic)\n  ok Walsh basis: W H W = 64 diag(2k(6-k)); spec H = {0^2, 10^12, 16^30, 18^20}\n  ok gcd of spec H = 2 (so spec(H/2) = {0,5,8,9}, primitive)\n  ok entries of H are {15, -1, 0}, gcd 1 (so H/2 has the entry 15/2)\n  ok {s: spec(sH) integral} = (1/2)Z>0 (primitive s = 1/2), {s: sH integral} = Z>0 (primitive s = 1): rules disagree\n  ok c = 0: y5 = 1/16, 1/8, 15/16 under the three conventions; rho = 9/8 in all three\nPart D: no modulus and no clock in the static configuration\n  ok Q2[h, h'] = 1 iff h' = 2h + b mod 64, b in {0,1}: the 6-bit window shift (symbolic doubling map)\n  ok Q2^6 = J (so Q^6 = J/64): no real parameter enters Q\n  ok H and 240*Abar are 64x64 integer matrices: K_c is in (1/240)Z^(64x64)[c]; no slot for pi/e or a clock factor\nPart E: the clock-dressed extension runs only through kappa = r^2/s_H\n  ok R(t s_H, t r^2) = R(s_H, r^2): R depends on (s_H, r^2) only through kappa = r^2/s_H\n  ok dR/ds_H = 2 r^2 l/(16 s_H + r^2 l)^2 > 0 for l > 0\n  ok 2/phi^2 = 3 - sqrt5 is irrational, so 2 theta - 2 pi m/24 is never in 2 pi Z: l_m > 0 for every m\n  ok interval lower bound: min_m l_m > 7.657918e-03 > 0 (all 24 modes)\n  ok all 24 modes: R_m(H/15) < R_m(H/2) < R_m(H) with disjoint intervals (r = pi/e held fixed)\n  ok archive convention s_H = 1: min at m = 6, max at m = 18\n  ok archive range reproduced: R_6 = [1.09375324868301572, 1.09375324868301572], R_18 = [1.12492013913953492, 1.12492013913953492]\n  ok R_m < 9/8 = R(l = 0) = rho(0) at every clock mode, in every convention: the convention-free endpoint is not a mode\n  (kappa values, archive r = pi/e: s_H = 1 -> kappa = r^2 = [1.33570570705, 1.33570570705] ; s_H = 1/2 -> 2 r^2; s_H = 1/15 -> 15 r^2)\nPASS s3.no_native_scale_label: 48 checks, 0.8 s\nProved (sandbox): admissible weight-w observables are Lambda^(-w) x (ratios); the native static constraint set is a\ncone, H's unit is not fixed by integrality (H vs H/2) or by the graph (H, H/2, H/15); pi/e and the 24-clock do not\nenter the static configuration; the clock-dressed running depends only on kappa = r^2/s_H and moves at all 24 modes\nwith the H convention. => No native observable of the static channel-resolved universe carries a scale label.",
+   "run_id": "47651150750",
+   "carried": false
   },
   {
    "id": "s3.observable_axiom_classification",

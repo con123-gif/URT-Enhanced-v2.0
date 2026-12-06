@@ -1,0 +1,59 @@
+Part A: dilation weights over U_ch
+  ok generic instance H is positive definite (minors)
+  ok X^-1 Y(sK) = X^-1 Y(K)/s exactly, so nu(sK,B) = nu(K,B)/s
+  ok Lambda = geometric mean of nu has weight -1; any weight-w F = Lambda^(-w) * F*Lambda^w with the 2nd factor weight 0
+  ok native weight -1 rule 'arithmetic mean' = y5 * g(rho), g = (rho + 1)/(2*rho)
+  ok native weight -1 rule 'harmonic mean' = y5 * g(rho), g = 2/(rho + 1)
+  ok native weight -1 rule 'geometric mean' = y5 * g(rho), g = 1/sqrt(rho)
+  ok native weight -1 rule 'max (rho > 1)' = y5 * g(rho), g = 1
+  ok native weight -1 rule 'min (rho > 1)' = y5 * g(rho), g = 1/rho
+  ok native weight -1 rule 'power mean p=2' = y5 * g(rho), g = sqrt(2*rho**2 + 2)/(2*rho)
+Part B: the native static constraint set is a cone (holds for H and Abar separately)
+  ok (k1) H symmetric
+  ok (k2) H commutes with all 60 code rotations
+  ok (k3) H preserves Walsh 2 and Walsh 3 (V)
+  ok (k4) H annihilates the constant history
+  ok (k8) S5^T H S3 = 0 (zero intertwiner block)
+  ok (k1) 240 Abar symmetric
+  ok (k2) 240 Abar commutes with all 60 code rotations
+  ok (k3) 240 Abar preserves Walsh 2 and Walsh 3 (V)
+  ok (k4) 240 Abar annihilates the constant history
+  ok (k8) S5^T 240 Abar S3 = 0 (zero intertwiner block)
+  ok (k6,k7) H S5 = 16 S5, H S3 = 18 S3
+  ok (k6) Abar S5 = (4/3) S5
+  ok (k7) (Abar - 27/20)(Abar - 33/20) S3 = 0: span{S3, Abar S3} invariant
+  ok (k7) S3^T Abar S3 = (3/2) S3^T S3 (equal 2+2 split)
+  ok W W = 64 I (Walsh basis orthogonal up to scale)
+  ok (k5) H = W diag(2k(6-k)) W/64 >= 0 and H|V >= 16 > 0 (exact)
+  ok (k5) 240 Abar = sum_g G_g^T G_g (60 Gram terms, exact): Abar >= 0, so aH + bAbar >= 16a > 0 on V for a > 0, b >= 0
+  ok on the cone K = aH + bAbar: y5, y3 reduce to the certified y5(c), y3(c) at (a, b) = (1, c)
+  ok dilation (a, b) -> (sa, sb): y5 -> y5/s (weight -1), rho = y5/y3 unchanged (weight 0)
+Part C: the unit of the pair-flip generator is not fixed
+  ok each pair flip X_iX_j is a symmetric involution
+  ok H = sum_{i<j} (I - X_i X_j) exactly (15 terms)
+  ok Pi_ij = (I - X_iX_j)/2 are orthogonal projectors, so H/2 = sum of the 15 pair-odd projectors
+  ok A_pair = 15I - H is the 0/1 adjacency of a 15-regular graph: H = D - A (combinatorial Laplacian), H/15 = I - A_pair/15 (random-walk Laplacian, A_pair/15 row-stochastic)
+  ok Walsh basis: W H W = 64 diag(2k(6-k)); spec H = {0^2, 10^12, 16^30, 18^20}
+  ok gcd of spec H = 2 (so spec(H/2) = {0,5,8,9}, primitive)
+  ok entries of H are {15, -1, 0}, gcd 1 (so H/2 has the entry 15/2)
+  ok {s: spec(sH) integral} = (1/2)Z>0 (primitive s = 1/2), {s: sH integral} = Z>0 (primitive s = 1): rules disagree
+  ok c = 0: y5 = 1/16, 1/8, 15/16 under the three conventions; rho = 9/8 in all three
+Part D: no modulus and no clock in the static configuration
+  ok Q2[h, h'] = 1 iff h' = 2h + b mod 64, b in {0,1}: the 6-bit window shift (symbolic doubling map)
+  ok Q2^6 = J (so Q^6 = J/64): no real parameter enters Q
+  ok H and 240*Abar are 64x64 integer matrices: K_c is in (1/240)Z^(64x64)[c]; no slot for pi/e or a clock factor
+Part E: the clock-dressed extension runs only through kappa = r^2/s_H
+  ok R(t s_H, t r^2) = R(s_H, r^2): R depends on (s_H, r^2) only through kappa = r^2/s_H
+  ok dR/ds_H = 2 r^2 l/(16 s_H + r^2 l)^2 > 0 for l > 0
+  ok 2/phi^2 = 3 - sqrt5 is irrational, so 2 theta - 2 pi m/24 is never in 2 pi Z: l_m > 0 for every m
+  ok interval lower bound: min_m l_m > 7.657918e-03 > 0 (all 24 modes)
+  ok all 24 modes: R_m(H/15) < R_m(H/2) < R_m(H) with disjoint intervals (r = pi/e held fixed)
+  ok archive convention s_H = 1: min at m = 6, max at m = 18
+  ok archive range reproduced: R_6 = [1.09375324868301572, 1.09375324868301572], R_18 = [1.12492013913953492, 1.12492013913953492]
+  ok R_m < 9/8 = R(l = 0) = rho(0) at every clock mode, in every convention: the convention-free endpoint is not a mode
+  (kappa values, archive r = pi/e: s_H = 1 -> kappa = r^2 = [1.33570570705, 1.33570570705] ; s_H = 1/2 -> 2 r^2; s_H = 1/15 -> 15 r^2)
+PASS s3.no_native_scale_label: 48 checks, 0.8 s
+Proved (sandbox): admissible weight-w observables are Lambda^(-w) x (ratios); the native static constraint set is a
+cone, H's unit is not fixed by integrality (H vs H/2) or by the graph (H, H/2, H/15); pi/e and the 24-clock do not
+enter the static configuration; the clock-dressed running depends only on kappa = r^2/s_H and moves at all 24 modes
+with the H convention. => No native observable of the static channel-resolved universe carries a scale label.
