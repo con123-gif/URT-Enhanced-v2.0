@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T13:06:57Z",
- "run_id": "47652983911",
- "sha": "258debdd2c6b35ca2ec5a7043a1d29e8a7475209",
+ "time": "2026-12-06T13:09:48Z",
+ "run_id": "47653279695",
+ "sha": "11c4daf78e4c4a712cc29e3b6c7a4c61e3af59c3",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
+   "wall": 0.03,
    "tail": "team structure: 8 lanes, 35 checks, 1 jobs, 0 violations",
-   "run_id": "47652983911",
+   "run_id": "47653279695",
    "carried": false
   },
   {
@@ -489,9 +489,9 @@
    "folder": "claude_team/results/2026-12-06_s4_ih_selection_face_su2",
    "status": "pass",
    "returncode": 0,
-   "wall": 2.48,
-   "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 683 checks in 2.4 s (sandbox or CI, exact over Q and Q(sqrt5))",
-   "run_id": "47652983911",
+   "wall": 2.89,
+   "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 1052 checks in 2.8 s (sandbox or CI, exact over Q and Q(sqrt5))",
+   "run_id": "47653279695",
    "carried": false
   }
  ],

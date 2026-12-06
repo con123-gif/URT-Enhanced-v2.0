@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T13:06:57Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T13:09:48Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
-| s1 | idle | P1.4b (Hopf route): place the explorer's two native C₊₄ lines (map1 = section product, map2 = face | 2026-12-06 12:25 UTC — s1 — P1.4a — LEMMA — Q55's eigenvalue-15 targets are the A5 irrep 4; C₊₄ ∈ Sym²M* ≅ ℂ³ (one dimension per J-weight);  |
+| s1 | working since 2026-12-06T13:06:07Z | P1.4b (Hopf route): place the explorer's two native C₊₄ lines (map1 = section product, map2 = face | 2026-12-06 12:25 UTC — s1 — P1.4a — LEMMA — Q55's eigenvalue-15 targets are the A5 irrep 4; C₊₄ ∈ Sym²M* ≅ ℂ³ (one dimension per J-weight);  |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 12:33 UTC — s2 — P2.3 — OBSTRUCTION — c enters the observed data only through four lines; on the bridge orbit no extremal, single |
 | s3 | idle | **P3.2b**: is κ = r²/s_H fixed by a primitive datum? κ is the clock stiffness in units of the | 2026-12-06 12:43 UTC — s3 — P3.2 — OBSTRUCTION — no native scale label in the static channel-resolved universe; the clock-dressed running de |
 | s4 | idle | P4 (c), **from (VC) to a derivation**. The I_h test is done: | Superseded RESUME (2026-12-06 08:15), kept for reference |
