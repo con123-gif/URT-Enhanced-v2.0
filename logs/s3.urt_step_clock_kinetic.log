@@ -1,0 +1,70 @@
+Part A: the URT-step clock kinetic term is exactly a uniform stiffness plus a uniform mass
+  ok S_f is the cyclic shift of Z_24 (orthogonal, S_f^24 = I)
+  ok D_a^H D_a = mu L(u) + (1 - mu)^2 I for a = mu u (symbolic mu, u; all 576 entries)
+  ok |a| = 1: D_u^H D_u = L(u), the archived charge-q Wilson clock Laplacian (u = e^{iq theta})
+  ok L(u) has the archived entries: L[t+1,t] = -u, L[t,t+1] = -conj(u), L[t,t] = 2 (clock_laplacian rule)
+  ok plane waves v_t = z^t: S_f v = z v and S_b v = v/z up to the wrap entry, which vanishes iff z^24 = 1
+  ok plane-wave eigenvalue = |omega^m - a|^2 = (1 - mu)^2 + mu l_m, l_m = 2 - 2cos(psi - 2 pi m/24)
+  ok D_a^H D_a commutes with the clock shift (uniform on the 24-cycle)
+  ok [float cross-check] archived clock_laplacian(theta, 1) = D_u^H D_u, u = e^(i1theta) (|diff| < 1e-12)
+  ok [float cross-check] archived clock_laplacian(theta, 2) = D_u^H D_u, u = e^(i2theta) (|diff| < 1e-12)
+Part B: classification of one-step Gaussian clock kinetic terms
+  ok alpha L(u) + beta I: entries [t+1,t] = -alpha u, [t,t] = 2alpha + beta, zero off the 3 bands: (alpha, beta, u) is read off the operator (injective for N = 24)
+  ok w D_a^H D_a = alpha L(u) + beta I with alpha = w|a| > 0, beta = w(1 - |a|)^2 >= 0: the class lies in the cone
+  ok preimages: |a| + 1/|a| - 2 = beta/alpha, i.e. |a|^2 - (2 + t)|a| + 1 = 0, disc t(t+4) >= 0, roots mu, 1/mu: every alpha > 0, beta >= 0 is attained; beta = 0 <=> |a| = 1 (double root)
+  ok reciprocal fibre: D_{1/conj a}^H D_{1/conj a} = D_a^H D_a / |a|^2 (1/conj(a) = u/mu; weights w and w|a|^2)
+  ok the form sees |a| only through nu = beta/alpha = |a| + 1/|a| - 2, invariant under |a| <-> 1/|a|
+Part C: the archived clock is the |a| = 1 point; the URT step itself forces a mass
+  ok archived Nov 7 source contains: r=pi/e
+  ok archived Nov 7 source contains: 'Gaussian norm-squared clock transport is assigned weight (pi/e)^2'
+  ok archived Nov 7 source contains: 'new_modeling_choices'
+  ok archived Nov 7 source contains: cov=y[[(j+1)%24 for j in range(24)]]-np.exp(2j*thetas)[:,None]*y
+  ok archived Nov 7 source contains: +.5*r*r*np.vdot(cov,cov).real
+  ok archived Nov 7 source contains: cov=z[[(j+1)%24 for j in range(24)]]-np.exp(1j*thetas)[:,None]*z
+  ok archived Nov 7 source contains: 'these dynamical choices are uniquely selected by original URT'
+  (read: the archived transports are the unit phases e^{i theta}, e^{2i theta}; the modulus enters only as the declared weight r^2 = (pi/e)^2, listed under new_modeling_choices; 'uniquely selected by original URT' is under 'unproved')
+  ok pi > e (intervals), so lam = pi/e > 1: lam in [1.155727349790922, 1.155727349790922]
+  ok mass of the URT-step term at unit weight: (1 - lam)^2 in [0.02425100747, 0.02425100747], (1 - lam^2)^2 in [0.1126983217, 0.1126983217], both > 0
+  ok w D_a^H D_a = r^2 L(u) (w, r > 0) has the unique solution |a| = 1, r^2 = w; since lam^c > 1 (c = 1, 2), the URT-step term w D_{q^c}^H D_{q^c} equals r^2 L(c theta) for no w > 0 and no r > 0
+  R1: a = q^c (c-th power of the URT step): charge 1 (alpha, beta) = ([1.15572735, 1.15572735], [0.02425100747, 0.02425100747]); charge 2 = ([1.335705707, 1.335705707], [0.1126983217, 0.1126983217])
+  R2: a = lam e^{ic theta} (modulus once): charge 1 (alpha, beta) = ([1.15572735, 1.15572735], [0.02425100747, 0.02425100747]); charge 2 = ([1.15572735, 1.15572735], [0.02425100747, 0.02425100747])
+  R3: a = e^{ic theta} (archive transport): charge 1 (alpha, beta) = ([1.0, 1.0], [0.0, 0.0]); charge 2 = ([1.0, 1.0], [0.0, 0.0])
+  ok no unit-weight reading reproduces the archived (alpha, beta) = ((pi/e)^2, 0) on either charge
+  ok R1 charge 1 stiffness lam != archived lam^2 (lam^2 - lam > 0); R1 charge 2 stiffness = lam^2 exactly but with beta = (1 - lam^2)^2 > 0
+Part D: the weight is what stays free
+  ok R_m(s_H, w) = R_m(t s_H, t w): depends only on omega = w/s_H
+  ok dR/d omega = -2k/(16 + omega k)^2 < 0 for k > 0: distinct omega give distinct values at every mode
+  ok 1/phi^2 = (3 - sqrt5)/2 is irrational: (e^{ic theta})^24 = 1 would need 24c/phi^2 in Z, impossible
+  ok |q^c|^24 = lam^(24c) > 1 and |lam e^{ic theta}|^24 = lam^24 > 1: in every reading a^24 != 1, so D_a y = 0 has no nonzero solution on Z_24; on Z its solutions y_t = a^t y_0 are those of any c D_a (c != 0): the recurrence fixes D_a only up to a scalar, hence not the weight w = |c|^2
+  ok one-step shift-covariant defects al S_f + be I annihilating every y_t = a^t y0 on Z are exactly al (S_f - a I), al != 0: the recurrence fixes its defect up to the scalar al, and the Gaussian weight is |al|^2
+  ok unit weight is not canonical: |y_{t+1} - a y_t|^2 (forward) has stiffness |a|; |y_t - a^-1 y_{t+1}|^2 = (forward)/|a|^2 (backward) has stiffness 1/|a|; |a|^-1 |y_{t+1} - a y_t|^2 (time-symmetric) has stiffness 1 and mass nu
+  ok mode 0: |omega^m - q^2|^2 encloses (1-lam^2)^2 + lam^2 l_m
+  ok mode 6: |omega^m - q^2|^2 encloses (1-lam^2)^2 + lam^2 l_m
+  ok mode 18: |omega^m - q^2|^2 encloses (1-lam^2)^2 + lam^2 l_m
+  ok archive profile reproduced (R_6, R_18 against the archived decimals)
+  ok all 24 modes: R'_m (unit-weight URT step q^2) < R_m (archive) < 9/8, disjoint intervals
+  ok R' range: min at m = 6, [1.093260560890479, 1.093260560890479]; max at m = 18, [1.124046954636947, 1.124046954636947]
+  ok unit-weight kappa = |a|/s_H over {R1 c=2, R2 = R1 c=1} x {H, H/2, H/15}: 6 pairwise distinct values (R2 and R1 at c = 1 share |a| = lam)
+    kappa[R1 c=2 (a = q^2), unit H] in [1.33570570705, 1.33570570705]
+    kappa[R1 c=2 (a = q^2), unit H/2] in [2.67141141411, 2.67141141411]
+    kappa[R1 c=2 (a = q^2), unit H/15] in [20.0355856058, 20.0355856058]
+    kappa[R2 (a = lam e^{2i theta}), unit H] in [1.15572734979, 1.15572734979]
+    kappa[R2 (a = lam e^{2i theta}), unit H/2] in [2.31145469958, 2.31145469958]
+    kappa[R2 (a = lam e^{2i theta}), unit H/15] in [17.3359102469, 17.3359102469]
+    kappa[R1 c=1 (a = q), unit H] in [1.15572734979, 1.15572734979]
+    kappa[R1 c=1 (a = q), unit H/2] in [2.31145469958, 2.31145469958]
+    kappa[R1 c=1 (a = q), unit H/15] in [17.3359102469, 17.3359102469]
+Part E: multi-step recurrence defects are also uniform; their weights are free
+  ok k = 2: (S_f^k - a^k)^H (S_f^k - a^k) = (1 + |a|^2k) I - a^k S_b^k - conj(a)^k S_f^k, commutes with S_f
+  ok k = 2: plane-wave eigenvalue |omega^(mk) - a^k|^2; sum_k w_k (...) scales with t under w_k -> t w_k
+  ok k = 3: (S_f^k - a^k)^H (S_f^k - a^k) = (1 + |a|^2k) I - a^k S_b^k - conj(a)^k S_f^k, commutes with S_f
+  ok k = 3: plane-wave eigenvalue |omega^(mk) - a^k|^2; sum_k w_k (...) scales with t under w_k -> t w_k
+Part F (for the next attempt): the native history transfer Q2 does not square to a function of H
+  ok Q2[h, h'] = 1 iff h' = 2h + b mod 64 (b in {0,1}), from cathedral_engine.histories
+  ok Q2^T Q2 = 2(I + X_0) and Q2 Q2^T = 2(I + X_5): single bit flips, no pair flips
+  ok Walsh basis: H and X_0 are diagonal; Walsh characters 1 and 2 share H-eigenvalue 10 but have X_0 = -1, +1: X_0 (hence Q2^T Q2) is not a function of H
+PASS s3.urt_step_clock_kinetic: 46 checks, 0.6 s
+Proved (sandbox): the URT step as a Gaussian clock kinetic term is exactly |a| L(arg a) + (1-|a|)^2 I; the one-step
+class is the cone {alpha L + beta I}, seeing |a| only through |a| + 1/|a| - 2; the archived (pi/e)^2 L with no mass is
+the |a| = 1 point (URT phase, modulus re-entered as a declared weight); with the modulus in the transport a mass
+(1 - (pi/e)^c)^2 > 0 is forced; the weight w, hence kappa = w|a|/s_H, is fixed by neither the recurrence nor H.

@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T18:37:06Z",
- "run_id": "47686269678",
- "sha": "12d0f11c51eac3678f085ebd4605ca7fa903bbb4",
+ "time": "2026-12-06T18:48:59Z",
+ "run_id": "47687471502",
+ "sha": "27f730868dc3fc80bf8f0b767fe003c5d3879dcc",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.05,
-   "tail": "team structure: 8 lanes, 42 checks, 2 jobs, 0 violations",
-   "run_id": "47686269678",
+   "tail": "team structure: 8 lanes, 43 checks, 2 jobs, 0 violations",
+   "run_id": "47687471502",
    "carried": false
   },
   {
@@ -380,7 +380,7 @@
    "wall": 18.12,
    "tail": "  ok Z(Lik) does not meet the bridge orbit: Q64's own lift moves s3's stationary set off it\n     Z(Lik) as Q24 orbits (classes in Z(Lik) / orbit): [((0, 2, 4, 8, 10, 6), 4), ((0, 2, 4, 10, 9, 6), 4), ((0, 2, 5, 6, 9, 11), 4)]\nPart 4: Classification over all 2^32 lifts (exact subset-sum DP per class)\n     total stationary (class, lift) pairs: 9661237568; classes with >= 1 stationary lift: 620; max DP states 445\n  ok exactly 9,661,237,568 stationary (class, lift) pairs; 620 classes have at least one stationary lift, 148 have none\n  ok bridge orbit: N = 32,007,640 stationary lifts on 4 classes and 24,689,184 on the other 4 (of 2^32)\n  ok on dictionaries, I, R, S act as the history maps h^63, bit reversal, h^0b101010 (pull-back through D)\n  ok I conjugates lifts to lifts, R conjugates lifts to inverses of lifts (same form 2I - P - P\u1d40), S does not conjugate a lift to a lift\n  ok I and R preserve N(D) on every class\n  ok S does not preserve N (696 classes moved, the whole bridge orbit among them): the lift-level criterion is not Q24-covariant\n  ok max N = 61,171,504 on 4 classes [(0, 2, 5, 8, 6, 10), (0, 2, 6, 11, 5, 9), (0, 3, 8, 5, 7, 10), (0, 3, 11, 6, 4, 9)], none on the bridge orbit\n  ok the 8 bridge classes carry 4 distinct gamma vectors, one target\n  ok exactly 177,622 of the 2^32 lifts make all 8 bridge classes stationary simultaneously\n  ok for every class with a stationary lift some lift involution tau_y has gamma_y != 0, so tau_y moves that lift off the stationary set: Z^sigma is not (Z_2)^32-invariant\n  ok the (Z_2)^32-average of the lift-level criterion is F^avg, non-zero on every class: symmetrising over the lift involutions selects no class, and s3's Z^Q is the level set F^avg = 1/144, not F^avg = 0\nPart 5: Q61's symmetric lifts Fix<I,R,S> (64 lifts), every class\n  ok induced I and S act on beta as the bit permutations x -> x^31 and x -> x^21 (so |Fix I| = |Fix S| = 2^16, |Fix<I,S>| = 2^8: beta constant on the 8 orbits of x -> x^{0,31,21,10})\n  ok |Fix<I,R,S>| = 64, containing sigma0 (1^2\u00b72\u00b73^2\u00b76^9) and sigma1 (4\u00b712^5), with 62 distinct cycle types, two occurring twice (= Q61 S1, reconstructed)\n  ok on the 64 symmetric lifts: 192 classes have a stationary symmetric lift (284 stationary pairs)\n  ok sigma0 and sigma1 make no class stationary; the best symmetric lift makes 20 classes stationary\n  ok bridge orbit: no symmetric lift makes it stationary as a whole; exactly one, beta* = 0x08024010, makes the four S-partners of D0's half stationary, and D0's half (D0 included) has no stationary symmetric lift\n  ok beta* has cycle type 1^2\u00b72\u00b76^4\u00b79^2\u00b718\n     beta* makes 8 classes stationary in all; symmetric lifts by number of stationary classes: {0: 30, 4: 14, 8: 9, 12: 7, 16: 2, 20: 2}\n\nALL 44 CHECKS PASSED in 17.9 s (sandbox or CI; exact integer/rational arithmetic, one labelled float cross-check)",
    "run_id": "47686269678",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_lift_fibre",
@@ -493,6 +493,20 @@
    "tail": "  ok exact order on (0, oo): 56 classes (6 functions) above D0 for all c > 0, 680 (64) below for all c > 0, 24 (3) cross it exactly once (4 from above, 20 from below); with D0's own 8: 768\n  ok rho_D(oo) = q/(a(p - m1)): D0 891/800; over all classes from 863/1752 to 2613/2072\n  ok 72 of the 74 functions are strictly monotone on c > 0; 2 have exactly one interior critical point\n  ok for every class and every c >= 0: 863/1752 < rho_D(c) < 2613/2072 (Sturm counts; both bounds are the c -> oo limits of two classes, so they are sharp and not attained)\nPart 5: archive cross-checks (Q82 2c; the 2026-11-10 Kbar poles)\n  ok equal 2+2 P3 split ((4,2,2,0) pattern) on exactly 272 classes, 34 Q24 orbits, 14 pole sets: agrees with Q82 2c\n  ok archived poles at c = 1: 16 + 26/15 = 266/15 and 18 + {29/20, 31/20} = {389/20, 391/20}\n  ok that pole/weight tuple occurs on exactly 32 classes, none selected (Q82: 32 classes)\n  ok rho_arch(1) = 152099/138320 now from the operator; rho_D0(1) = 152091/135200\nPart 6: scope -- the n-step chronologies Abar^(n) = Reynolds[(I - Q^n)^T (I - Q^n)] (Q86), n = 2..6\n  ok d/dc <s, (h + cT)^-1 s> at c = 0 is -<s, T s>/h^2 (generic symmetric T, any Krylov dimension)\n  ok hence rho'(0) = m1/16 - 9a/128 for ANY A5-equivariant Walsh-preserving chronology: first moments suffice\n  ok n = 2: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 3: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 4: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 5: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok n = 6: Walsh blocks invariant, S5 an eigenvector, first-moment Schur form, on all 768 classes\n  ok D0 first moments (a, m1) in Abar^(n) units: (11/10, 6/5) at n = 2; (1, 1) at n = 5 and 6\n  ok for n = 2..6 NO class is stationary (rho'^(n)_D(0) != 0 for all 768 classes, D0 included): the characterisation of the selected orbit by stationarity holds for the one-step chronology n = 1 only\nCensus table (census.md): regenerated from the exact data above and compared with the committed file\n  ok census.md (74 rows) equals the table regenerated from this run\nValues:\n  D0 (selected):  rho(c) = 9/8 - 9c^2/(800(c+12)^2) in (891/800, 9/8] for c >= 0; stationary at c = 0\n  all classes:    rho_D(0) = 9/8; rho_D(oo) in [863/1752, 2613/2072]; 74 functions\nPASS: s3.rho_dictionary_census, 49 exact checks, 12.5 s",
    "run_id": "47677897590",
    "carried": true
+  },
+  {
+   "id": "s3.urt_step_clock_kinetic",
+   "lane": "s3",
+   "problem": "P3.2b",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s3_urt_step_clock_kinetic",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 1.1,
+   "tail": "  ok R' range: min at m = 6, [1.093260560890479, 1.093260560890479]; max at m = 18, [1.124046954636947, 1.124046954636947]\n  ok unit-weight kappa = |a|/s_H over {R1 c=2, R2 = R1 c=1} x {H, H/2, H/15}: 6 pairwise distinct values (R2 and R1 at c = 1 share |a| = lam)\n    kappa[R1 c=2 (a = q^2), unit H] in [1.33570570705, 1.33570570705]\n    kappa[R1 c=2 (a = q^2), unit H/2] in [2.67141141411, 2.67141141411]\n    kappa[R1 c=2 (a = q^2), unit H/15] in [20.0355856058, 20.0355856058]\n    kappa[R2 (a = lam e^{2i theta}), unit H] in [1.15572734979, 1.15572734979]\n    kappa[R2 (a = lam e^{2i theta}), unit H/2] in [2.31145469958, 2.31145469958]\n    kappa[R2 (a = lam e^{2i theta}), unit H/15] in [17.3359102469, 17.3359102469]\n    kappa[R1 c=1 (a = q), unit H] in [1.15572734979, 1.15572734979]\n    kappa[R1 c=1 (a = q), unit H/2] in [2.31145469958, 2.31145469958]\n    kappa[R1 c=1 (a = q), unit H/15] in [17.3359102469, 17.3359102469]\nPart E: multi-step recurrence defects are also uniform; their weights are free\n  ok k = 2: (S_f^k - a^k)^H (S_f^k - a^k) = (1 + |a|^2k) I - a^k S_b^k - conj(a)^k S_f^k, commutes with S_f\n  ok k = 2: plane-wave eigenvalue |omega^(mk) - a^k|^2; sum_k w_k (...) scales with t under w_k -> t w_k\n  ok k = 3: (S_f^k - a^k)^H (S_f^k - a^k) = (1 + |a|^2k) I - a^k S_b^k - conj(a)^k S_f^k, commutes with S_f\n  ok k = 3: plane-wave eigenvalue |omega^(mk) - a^k|^2; sum_k w_k (...) scales with t under w_k -> t w_k\nPart F (for the next attempt): the native history transfer Q2 does not square to a function of H\n  ok Q2[h, h'] = 1 iff h' = 2h + b mod 64 (b in {0,1}), from cathedral_engine.histories\n  ok Q2^T Q2 = 2(I + X_0) and Q2 Q2^T = 2(I + X_5): single bit flips, no pair flips\n  ok Walsh basis: H and X_0 are diagonal; Walsh characters 1 and 2 share H-eigenvalue 10 but have X_0 = -1, +1: X_0 (hence Q2^T Q2) is not a function of H\nPASS s3.urt_step_clock_kinetic: 46 checks, 0.6 s\nProved (sandbox): the URT step as a Gaussian clock kinetic term is exactly |a| L(arg a) + (1-|a|)^2 I; the one-step\nclass is the cone {alpha L + beta I}, seeing |a| only through |a| + 1/|a| - 2; the archived (pi/e)^2 L with no mass is\nthe |a| = 1 point (URT phase, modulus re-entered as a declared weight); with the modulus in the transport a mass\n(1 - (pi/e)^c)^2 > 0 is forced; the weight w, hence kappa = w|a|/s_H, is fixed by neither the recurrence nor H.",
+   "run_id": "47687471502",
+   "carried": false
   },
   {
    "id": "s4.a5_brackets_jacobi",
