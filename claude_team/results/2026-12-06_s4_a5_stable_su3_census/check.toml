@@ -1,0 +1,7 @@
+id = "s4.a5_stable_su3_census"
+lane = "s4"
+problem = "P4.3"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
