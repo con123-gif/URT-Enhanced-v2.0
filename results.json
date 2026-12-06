@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T18:21:10Z",
- "run_id": "47684572597",
- "sha": "8ebef07a71ed0284af2b065ed50439785b81e668",
+ "time": "2026-12-06T18:23:23Z",
+ "run_id": "47684834293",
+ "sha": "3dccc619f83f3e8e4ac2931fd62e57eeda3b0014",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.04,
    "tail": "team structure: 8 lanes, 41 checks, 2 jobs, 0 violations",
-   "run_id": "47684572597",
+   "run_id": "47684834293",
    "carried": false
   },
   {
@@ -125,9 +125,9 @@
    "folder": "claude_team/results/2026-12-06_s1_hopf_c11_frame_section_scale",
    "status": "pass",
    "returncode": 0,
-   "wall": 27.67,
-   "tail": "E  map1_raw = E15[(P_2F'y)(P_2F'y')], map2_raw = P_4F'P_h(y.y'): exact Hilbert-Schmidt norms (counting measures)\n  ok    Gram of b_1..b_8 (face counting metric) is diag(G3, 15 G3) and is inverted exactly\n  ok    all 128 outputs lie in sheet 4 and in L = 15 (V_4^15, the A5 irrep 4)\n  ok    HS^2(map1_raw) = 16/45 + -8/75 z^2 + 8/75 z^3 and HS^2(map2_raw) = 416/225 + -8/225 z^2 + 8/225 z^3 are real and non-zero (exact, in Q(sqrt5))\n  ok    cross-check: HS^2(map1_raw)/HS^2(map2_raw) = |q1|^2/(22500 |q2|^2) with P1.4b's exact (A, B, D) coordinates\n  ok    closed forms: HS^2(map1_raw) = 4(23 - 3 sqrt5)/225, HS^2(map2_raw) = 4(105 - sqrt5)/225, K = 20(3 + sqrt5)\n        K = HS^2 of kappa (map2_P1.4b on 4_3 x 4_3) = 80 + 40 z^2 + -40 z^3 (~ 104.721360)\n        HS^2(map1_raw) ~ 0.28963193,  HS^2(map2_raw) ~ 1.82691435\nF  scales under C11-Q60: site-diagonal invariant metric c.counting on 2I, d = 1 on faces (H64 via U_h, cited)\n  ok    lattice sites orthonormal (Q55/Q60 frame), c = 1: |lambda|^2 = 1/6 satisfies the frame identity; HS^2(map1) = 4/405 + -2/675 z^2 + 2/675 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    lift = algebra homomorphism F' (lambda = 1), c = 1/6: |lambda|^2 = 1 satisfies the frame identity; HS^2(map1) = 8/135 + -4/225 z^2 + 4/225 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    Haar state, |1| = 1, c = 1/120: |lambda|^2 = 20 satisfies the frame identity; HS^2(map1) = 32/27 + -16/45 z^2 + 16/45 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    map2 (one C11-normalised lift of the face product): HS^2 = HS^2(map2_raw)/6 in EVERY reading (c drops out)\n  ok    map1 (product of two C11-normalised lifts on 2I): HS^2 = HS^2(map1_raw)/(36 c) is in ratio 1 : 6 : 120 across the three readings: C11-Q60 does NOT fix its scale\n  ok    closed forms under C11-Q60: HS^2(map1; c) = (23 - 3 sqrt5)/(2025 c),  HS^2(map2) = 2(105 - sqrt5)/675\n  ok    recomputed from scratch with Haar metrics on both sides (c = 1/120, d = 1/20, lambda = 1): HS^2(map1) = HS^2(map1_raw)/(36 c) and HS^2(map2) = HS^2(map2_raw)/(6 d), as the homogeneity formulas say\n  ok    F' is the pullback: F'(u v) = F'(u) F'(v) and F'(1) = 1 (a unital algebra map; lambda F' is one iff lambda = 1)\n  ok    at the segment endpoint t = 1/phi: w_2 = 2, w_4 = phi, so HS^2(map1) x 4 and HS^2(map2) x phi relative to t = 0\n\nOBSTRUCTION CERTIFIED (50 checks, 27.5 s), exact over Q(zeta_10) on the archived 2I/Q55 data:\n(1) the Q55/Q60 frame identity holds for the pullback lifts: P_h(sum_{+-2,+-4} F'^T P_n F')P_h = 6 P_h;\n(2) among per-sheet lifts its solutions are the segment w = (1 + t phi, 1 - t phi, 1 + t, 1 - t), |t| <= 1/phi;\n    charge conjugation picks t = 0;\n(3) at t = 0: HS^2(map2) = 4(105 - sqrt5)/(1350 d) is fixed by the face metric alone, while\n    HS^2(map1) = (23 - 3 sqrt5)/(2025 c) depends on the 2I metric c, which C11-Q60 leaves free.",
-   "run_id": "47684572597",
+   "wall": 27.75,
+   "tail": "E  map1_raw = E15[(P_2F'y)(P_2F'y')], map2_raw = P_4F'P_h(y.y'): exact Hilbert-Schmidt norms (counting measures)\n  ok    Gram of b_1..b_8 (face counting metric) is diag(G3, 15 G3) and is inverted exactly\n  ok    all 128 outputs lie in sheet 4 and in L = 15 (V_4^15, the A5 irrep 4)\n  ok    HS^2(map1_raw) = 16/45 + -8/75 z^2 + 8/75 z^3 and HS^2(map2_raw) = 416/225 + -8/225 z^2 + 8/225 z^3 are real and non-zero (exact, in Q(sqrt5))\n  ok    cross-check: HS^2(map1_raw)/HS^2(map2_raw) = |q1|^2/(22500 |q2|^2) with P1.4b's exact (A, B, D) coordinates\n  ok    closed forms: HS^2(map1_raw) = 4(23 - 3 sqrt5)/225, HS^2(map2_raw) = 4(105 - sqrt5)/225, K = 20(3 + sqrt5)\n        K = HS^2 of kappa (map2_P1.4b on 4_3 x 4_3) = 80 + 40 z^2 + -40 z^3 (~ 104.721360)\n        HS^2(map1_raw) ~ 0.28963193,  HS^2(map2_raw) ~ 1.82691435\nF  scales under C11-Q60: site-diagonal invariant metric c.counting on 2I, d = 1 on faces (H64 via U_h, cited)\n  ok    lattice sites orthonormal (Q55/Q60 frame), c = 1: |lambda|^2 = 1/6 satisfies the frame identity; HS^2(map1) = 4/405 + -2/675 z^2 + 2/675 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    lift = algebra homomorphism F' (lambda = 1), c = 1/6: |lambda|^2 = 1 satisfies the frame identity; HS^2(map1) = 8/135 + -4/225 z^2 + 4/225 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    Haar state, |1| = 1, c = 1/120: |lambda|^2 = 20 satisfies the frame identity; HS^2(map1) = 32/27 + -16/45 z^2 + 16/45 z^3, HS^2(map2) = 208/675 + -4/675 z^2 + 4/675 z^3\n  ok    map2 (one C11-normalised lift of the face product): HS^2 = HS^2(map2_raw)/6 in EVERY reading (c drops out)\n  ok    map1 (product of two C11-normalised lifts on 2I): HS^2 = HS^2(map1_raw)/(36 c) is in ratio 1 : 6 : 120 across the three readings: C11-Q60 does NOT fix its scale\n  ok    closed forms under C11-Q60: HS^2(map1; c) = (23 - 3 sqrt5)/(2025 c),  HS^2(map2) = 2(105 - sqrt5)/675\n  ok    recomputed from scratch with Haar metrics on both sides (c = 1/120, d = 1/20, lambda = 1): HS^2(map1) = HS^2(map1_raw)/(36 c) and HS^2(map2) = HS^2(map2_raw)/(6 d), as the homogeneity formulas say\n  ok    F' is the pullback: F'(u v) = F'(u) F'(v) and F'(1) = 1 (a unital algebra map; lambda F' is one iff lambda = 1)\n  ok    at the segment endpoint t = 1/phi: w_2 = 2, w_4 = phi, so HS^2(map1) x 4 and HS^2(map2) x phi relative to t = 0\n\nOBSTRUCTION CERTIFIED (50 checks, 27.6 s), exact over Q(zeta_10) on the archived 2I/Q55 data:\n(1) the Q55/Q60 frame identity holds for the pullback lifts: P_h(sum_{+-2,+-4} F'^T P_n F')P_h = 6 P_h;\n(2) among per-sheet lifts its solutions are the segment w = (1 + t phi, 1 - t phi, 1 + t, 1 - t), |t| <= 1/phi;\n    charge conjugation picks t = 0;\n(3) at t = 0: HS^2(map2) = 4(105 - sqrt5)/(1350 d) is fixed by the face metric alone, while\n    HS^2(map1) = (23 - 3 sqrt5)/(2025 c) depends on the 2I metric c, which C11-Q60 leaves free.",
+   "run_id": "47684834293",
    "carried": false
   },
   {
