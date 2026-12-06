@@ -1,0 +1,8 @@
+id = "s1-pc4-groebner-dim"
+lane = "s1"
+question = "P1.4e follow-up: the global Krull dimension of PC_4 (product compatibility on the charge +-4 channels only; 6 quadrics in the 8 general-lift coordinates over Q(zeta_10)). The sandbox certificate proves smooth 2-dim families through the 20 pullbacks (Jacobian rank 6) and dim >= 2 (Krull). Groebner basis over Q(zeta_10), grevlex: dim = 2 => those families are top-dimensional (exit 0); dim > 2 => a larger component exists elsewhere (exit 3). The leading monomials are recorded for the parametrisation step (P1.4f)."
+command = "python claude_team/results/2026-12-06_s1_hopf_general_lift_pc/groebner_pc4.py"
+timeout_minutes = 330
+outputs = ["claude_team/results/2026-12-06_s1_hopf_general_lift_pc/out/*"]
+priority = 3
+created = "2026-12-06T23:29:52Z"

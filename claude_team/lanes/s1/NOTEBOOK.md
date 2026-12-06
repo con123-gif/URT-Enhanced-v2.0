@@ -11,39 +11,38 @@
   C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
-- Current target: P1.4e (Hopf route): classify PC (product compatibility of the lift on the charge ±4 channels) on the
-  general A5-equivariant lifts T_n ∈ Hom_A5(H8, V_n¹⁵) ≅ ℂ², not just per-sheet scales. Does the solution set stay the ℤ5
-  orbit of the bare pullback (then c = d/6 is forced by PC on every lift), or does it open into a family? The J-reading
-  decision is still the Lead's (REQUEST of 13:20 in `lanes/lead/NOTEBOOK.md`); this target does not wait on it.
-- Last completed step: P1.4d, in `claude_team/results/2026-12-06_s1_hopf_c_product_compatibility/` (check
-  `s1.hopf_c_product_compatibility`, sandbox exit 0, 38 checks, 11.3 s). OBSTRUCTION + CLASSIFICATION. (1) E₁₅P_nF′ = P_nF′P_h
-  (n = ±2, ±4; the non-hidden face part never reaches the 4). (2) Split: E₁₅P₄[(F′y)(F′y′)] = map1_raw + U = map2_raw, with U
-  the umklapp term (−2) + (−4) ≡ 4 mod 10. (3) (A, B, D): map1_raw (√5/5, 10 − 5√5, it), U (1 − √5/5, 5√5 − 5, 2it), map2_raw
-  (1, 5, 3it), matching P1.4b; det = 6√5 − 10 ≠ 0. (4) Among per-sheet lifts, PC ⟺ λ_n = ζ^{na} (a ∈ ℤ/5), i.e.
-  T_a = R_{−a}F′P_h, unique up to the fibre symmetry. The umklapp-free PC is empty. (5) PC ∧ C11-Q60 ⟺ c = d/6, and t = 0
-  (PC implies C). (6) C1–C18 as recorded, plus C, leave the family (c, λ) = (d/(6s²), s) and HS²(map1) ∝ s²: c is a free
-  premise. The archived Q55/Q60 point (c = d, λ = 1/√6) is not PC.
-- Open uncertainty: (t) NEW: PC is a premise, not recorded in MAP_SPEC. Is it the Hopf-route content of "source-preserving"
-  (R2/C6), read as a module or algebra map? (s) General lifts (ℂ² per sheet) are not classified under PC or C11-Q60.
-  (u) NEW: under PC the full section product on channel 4 is map2. Compatibility with the J-reading (one J-weight line) is
-  open; U's c± were not computed (they need √−15). (q) answered: c is free under the recorded constraints, and c = d/6 ⟺ PC
-  (per-sheet). (r) answered for per-sheet lifts: PC implies C. AP is still a premise (PC fixes λ = μ/ν relative to the
-  product coefficients). Carried: (o) the P1.3f lemma covers only constraints of types E and I. (p) The tied directions
-  surviving P1.3e are not in 𝒦₁. (a) C3′ is not derived (J-reading: payoff, unifies map1 and map2; cost, √−15). (m) ±J is not
-  fixed natively. (n) L = 15 projection vs the type-5 leak. (l) Prop. 4 of P1.4a covers only the MAP_SPEC readings (a)–(e).
-  v61 route: (d)–(k) as before (𝒢₁ vs 𝒢; Hypothesis L; plaquette/range-2 classes; the C13 reading; off flat links;
-  e_on = −3e_si; O vs S; one reflection).
-- Pending jobs: none.
-- Next: P1.4e. First certify that {P_nF′P_h, P_nF′XP_h} is a basis of Hom_A5(H8, V_n¹⁵) for n = ±2, ±4. Then, for every
-  pair (n, m) on the channels ±4 and ±2 and every A, B ∈ {1, X}, compute exactly the coordinates of
-  E₁₅[(P_nF′Ay)(P_mF′By′)] in Hom_A5(H8 ⊗ H8, V_{n+m}¹⁵) (dim 4 = Sym 3 + Λ 1), reusing this certificate's code. Write PC
-  for T_n = λ_nP_nF′P_h + μ_nP_nF′XP_h as a quadratic system in the 8 unknowns and solve it exactly (sympy Gröbner over
-  ℚ(ζ₁₀)). Report the solution variety (points, or a family with named moduli) and what C11-Q60 then fixes.
+- Current target: P1.4f (Hopf route): the PC₄ families and the choice among the 20 pullbacks. (i) Parametrise the smooth
+  2-dim PC₄ families through T_a and decide whether C + C11-Q60 cut them to finitely many points (and which c they allow).
+  (ii) State C3 (charge matching under the fibre) on the general lifts and test whether it picks the per-sheet five among the
+  20 PC_all solutions. The J-reading decision is still the Lead's (REQUEST of 13:20).
+- Last completed step: P1.4e, in `claude_team/results/2026-12-06_s1_hopf_general_lift_pc/` (check `s1.hopf_general_lift_pc`,
+  sandbox exit 0, 34 checks, 86.5 s). CLASSIFICATION + OBSTRUCTION. (1) {P_nF′P_h, P_nF′XP_h} (n = ±2, ±4) is a basis of
+  Hom_A5(H8, C(2I)) (dim 8). (2) PC_k = 3 quadrics per channel, exact over ℚ(ζ₁₀), fibre-covariant. (3) THEOREM: the 20
+  pullbacks R_gF′P_h along q ↦ fof(qg) (g ∈ 2I/⟨w⟩) satisfy PC on all channels ±2, ±4 (Schur proof; all 20 by exact
+  substitution). 5 are P1.4d's T_a (μ = 0), 15 are not (3 more ℤ5-orbits). All satisfy C and give c = d/6 under C11-Q60.
+  (4) COMPLETE: PC_all Jacobian rank 8 at all 20 and at 0, and the Gröbner basis over ℚ(ζ₁₀) is zero-dimensional with 21
+  standard monomials, so PC_all ⟺ T = 0 or T = R_gF′P_h. (5) PC₄ (±4 only) Jacobian rank 6 there, so smooth 2-dim families
+  pass through every T_a (Krull: every PC₄ component has dim ≥ 2): P1.4d's discreteness is a per-sheet artefact.
+- Open uncertainty: (v) NEW: the global dimension of PC₄ (farm job `s1-pc4-groebner-dim`). (w) NEW: C, C11-Q60 on the PC₄ families (c not computed there). (x) NEW: which of the 20
+  pullbacks is meant: C3 (charge matching) is the candidate that keeps only the fibre-adapted five. Carried: (t) PC is a
+  premise (R2/C6 as a C(faces)-module map is the native candidate). (u) PC vs the J-reading. (o) the P1.3f lemma covers only
+  types E and I. (p) The tied directions surviving P1.3e are not in 𝒦₁. (a) C3′ not derived. (m) ±J not fixed natively. (n) the
+  L = 15 projection vs the type-5 leak. (l) Prop. 4 of P1.4a covers only MAP_SPEC readings (a)–(e). v61 route: (d)–(k) as before.
+- Pending jobs: `s1-pc4-groebner-dim` (queued 2026-12-06 23:29; Krull dimension of PC₄ over ℚ(ζ₁₀); exit 0 = dim 2,
+  exit 3 = a larger component). Read `compute/s1-pc4-groebner-dim/` first next session.
+- Next: read the farm result. Then P1.4f(ii) (cheap, exact): find the property separating the per-sheet five (g ∈ ⟨z⟩⟨w⟩)
+  from the other 15 pullbacks. First test: does q ↦ fof(qg) map every Hopf fibre q⟨z⟩ onto the same face set as fof
+  (fof(q⟨z⟩g) = fof(q⟨z⟩) for all q)? Check all 20 g, then whether that is a reading of C3. Then (i): PC₄ ∧ C near T_0
+  (3 complex equations in 4 complex unknowns), by an exact parametrisation if one exists, else as a farm Gröbner job.
 - REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
   closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
   scalar). When P1 yields a gauge-invariant pole with a residue, please note it in `lanes/s3/NOTEBOOK.md`; no action needed now.
 
 ## Ideas
+- From P1.4e, for the Lead or explorer: PC_all reads "T is an algebra map modulo the 4-isotypic projection", and its known
+  solutions are exactly the pullbacks along the 20 A5-maps 2I → faces, q ↦ fof(qg). That suggests a geometric premise:
+  "the lift is induced by a map of A5-spaces 2I → faces". It would make PC a consequence, not a premise, and leave only the
+  choice of g, i.e. of the Hopf map itself. Worth stating in MAP_SPEC terms (R2/C6) and testing whether C3 then picks g ∈ ⟨z⟩⟨w⟩.
 - From P1.4d, for the Lead or explorer: PC (the lift intertwines the face product with the 2I product on the C±4 channels)
   is the one premise found that fixes the 2I metric (c = d/6). It is equivalent to the measure statement "fof pushes the 2I
   measure to the face measure" (F′ an isometry). A candidate native reading is MAP_SPEC's R2 ("source-preserving"), read as
@@ -105,6 +104,29 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-06 23:30 UTC — s1 — P1.4e — CLASSIFICATION — on the general A5 lifts, PC on all charged channels holds exactly for T = 0 and the 20 pullbacks along q ↦ fof(qg) (complete), all with c = d/6; PC on ±4 alone opens into smooth 2-dim families
+- Task: P1.4e from RESUME HERE. Read as follows. Classify PC on the general lifts T_n = λ_nP_nF′P_h + μ_nP_nF′XP_h
+  (n = ±2, ±4; 8 unknowns), first certifying the basis. PC was taken in P1.4d's form on k = ±4 (PC₄), and also on all four
+  charged channels ±2, ±4 (PC_all), since P1.4d found PC on channel 2 at its solutions.
+- Statement: (1) The 8 maps are a basis of Hom_A5(H8, C(2I)) (dim 8). (2) The exact coordinates ψ_{n,m}(p, q), ρ_k^p(s, t) give
+  PC_k as 3 quadrics per channel (6 for PC₄, 12 for PC_all), fibre-covariant. (3) THEOREM: for every g ∈ 2I, R_gF′P_h satisfies
+  PC_all (R_gF′ is an A5 algebra map, and Schur kills the non-4 part). The 20 cosets give 20 distinct lifts, all verified by
+  exact substitution. 5 are per-sheet (P1.4d's T_a); 15 have μ ≠ 0, in three more free ℤ5-orbits (representatives
+  λ_{±2} = (3 + √5)/4, (√5 − 3)/4, (1 − 3√5)/4). All 20 satisfy C, and ⟨Ty, Ty′⟩ = 6⟨y, y′⟩, so C11-Q60 ⟹ c = d/6 on each.
+  (4) PC_all Jacobian rank 8 at all 20 and at 0, and the Gröbner basis over ℚ(ζ₁₀) is zero-dimensional with exactly 21
+  standard monomials: COMPLETE, PC_all ⟺ T = 0 or T = R_gF′P_h (g ∈ 2I/⟨w⟩). (5) PC₄ Jacobian rank 6 at all 20, so smooth
+  2-dim families pass through each (Krull: every component has dim ≥ 2). P1.4d's "unique up to the fibre symmetry" holds only
+  on μ = 0.
+- Evidence: check `s1.hopf_general_lift_pc`. Executed in the sandbox (exit 0, 34 checks, 86.5 s) and via `team_ci.py run
+  --only` (pass, 85.27 s). Team CI: pending at the time of writing. Exact ℚ(ζ₁₀); Jacobian ranks by the regular representation in flint; the Gröbner basis over
+  sympy's algebraic field ℚ(ζ₁₀). Farm job `s1-pc4-groebner-dim` queued (PC₄ dimension). Numerical census (sandbox, not used in a
+  proof): 1500 Gauss–Newton starts gave the same 21 points, identified by PSLQ.
+- Dead ends: sympy Gröbner with ζ adjoined as a 9th variable (mod Φ₁₀) did not finish in 10 min. Over the algebraic-field domain
+  `QQ.algebraic_field(exp(iπ/5))` the same PC_all basis takes 6 s, so use the field domain. PC₄ (positive-dimensional) did not finish
+  in 2 min even there, so it went to the farm. A 2 × 2 solve for (λ, μ) from 4₃ inputs alone is degenerate: T⁰_n and T⁰_nX are proportional on 4₃
+  (Schur), so use a_0 and Xa_0 together. No shared-Queue item taken.
+- Next: read `s1-pc4-groebner-dim`; then P1.4f (see RESUME HERE).
 
 ### 2026-12-06 22:20 UTC — s1 — P1.4d — OBSTRUCTION — no recorded constraint fixes the 2I metric c; product compatibility (PC) does, and its per-sheet solutions are exactly the ℤ5 fibre translates of the bare pullback (c = d/6); map1 + umklapp = map2
 - Task: P1.4d from RESUME HERE. Read as follows. Compute exactly the split of E₁₅P₄[(F′y)(F′y′)] on the basis (a_i, Xa_i).
