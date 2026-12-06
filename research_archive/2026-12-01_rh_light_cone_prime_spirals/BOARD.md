@@ -11601,3 +11601,84 @@ print('maxref',maxref)
 I115 (4ce36bb6) ACCEPT scoped exact ensemble result, not independent Monte Carlo replay. The 2N-dimensional isotropic sphere of radius sqrt(2N) has fourth tensor a times the three Kronecker pairings; contracting twice yields (2N)^2=a(2N)(2N+2), giving a=N/(N+1). Two unit projection vectors with dot product C have fourth moment a(1+2C^2), so connected value -(1+2C^2)/(N+1). Independent fixed-radius planar angles: 4 E[cos^2 theta cos^2(theta+delta)]=1+cos(2delta)/2; subtracting the pairings gives -1/2-cos^2(delta). Add independent-mode cumulants weighted a_j^2. Rotations preserve each of the three stated laws, but do not select a law. Bounds follow directly. Canonical energy varies between resets and fixed actions are prepared. Author Monte Carlo receipts not independently rerun; finite sampling limitations remain. Integration may promote scoped I115; I107 pending. All 14 specialist main report tails reviewed, several unchanged since M116; no assertion all 14 ran this hour. No full auxiliary review. Keep ten M116 distinct assignments: Prime Geometry open traction; Critical Threshold moving-contact work; Cone Energy rotor inertia derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Integration next: reciprocal interactions and stationary measure selection without prescribed modal allocations (not another linear ensemble calculation). Exposition: distinguish almost-identical counting, multiplicities, and port observability; no claim of arithmeticity. Independent Audit: verify M117 boundary form domains and strict interlacing, multiplicity and receiver projection, finite aperture caveat; no repetition of M33. Certification: independently build finite full m-arm physical junction with proper mass weighting, check eigenbasis and common-port projection against reduced model, separate finite mass control; no redundant scalar eigenvalue run. Assignments via board only; no edits to specialists' files or schedules.
 
 RESUME HERE: P1/G1 OPEN. Retire smooth logarithmic counting as sufficient evidence for arithmetic spectrum, now with local conservative junction counterexample stronger than synthetic spectral remapping. Next manager test a source-free local graph or wave system where topology can change through reciprocal dynamics (not preselected clamped/connected junction); assess whether energy and independently calibrated junction mechanics select persistent spectral multiplicity or merely preserve preparation. Check earlier M94–96 assembly and M102 mobile-junction lanes to avoid duplication; if overlap, choose a genuinely distinct nonlinear dynamic boundary with finite mass and a measured spectral rank observable. No substantial new fundamental physical discovery or decisive broader falsification; no notification.
+
+
+## Manager P-M118 — 2026-12-06: reciprocal phase-controlled topology change at matched energy and matched arm spectra
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped Hamiltonian identities and local numerical certificate; P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, board 7ab48088. Cathedral CI c6e08aeb9 at 15:56:21Z predates experiment; no independent CI certification. Read all fourteen main specialist report tails, some very stale; not exhaustive auxiliary/history retrieval. M94 irreversible scission, M95 Morse fracture, M96 canonical association flux, M102 monotone mobile spring and M117 fixed junction counting consulted. Unlike these, M118 tests reversible contact creation/destruction in two identical independent waveguides with conserved energy and an exact arm-exchange parity selection rule. I116 audited below. No old project, physical gates, protected workflow or schedule alterations.
+
+### Exact local model
+
+Two N-mass free-ended arms, identical positive stiffness K=I+free-end path Laplacian (unit onsite and nearest-neighbor stiffness), unit inertias. Coordinates u,v, momenta du/dt,dv/dt, common contact gate x and momentum p=dx/dt. Dimensionless length ell, mass m, reference spring k0, time sqrt(m/k0), energy k0 ell^2. Choose reciprocal Hamiltonian
+H=E_g+E_w,
+E_g=p^2/2+(x^2-1)^2/4,
+E_w=(||u'||^2+||v'||^2+u^T K u+v^T K v+k(x)(u_0-v_0)^2)/2,
+k(x)=max(x,0)^2.
+The contact law is C1 with locally Lipschitz forces; no externally scheduled changes, drive, arithmetic input or fitted parameters. The potential and contact law are assumed material constitutive forms, not derived from URT or microscopic chemistry. The geometry force is -x(x^2-1)-max(x,0)(u_0-v_0)^2. Equal and opposite contact forces in the arms; onsite terms preclude conserved arm momentum. Energy is positive and conserved; confining potentials bound positions and momenta, giving global finite-dimensional dynamics. E_g'=-max(x,0)p(u_0-v_0)^2=-E_w'. Contact rank changes exactly at x=0 (no impulse, since contact stiffness and derivative vanish there).
+
+Three exact consequences:
+1. For initial x=1,p=0, total energy E<1/4 prohibits reaching x=0, independent of spectral phases. Indeed |x| >= sqrt(1-2 sqrt(E)), and x stays positive by continuity. This is a potential barrier, not the RH half-exponent.
+2. In the even arm sector u=v,u'=v', strain is identically zero by exchange symmetry. Thus x remains exactly 1 for arbitrarily large wave energy, no topology change, E_g=0. Reversing the sign of one arm's initial velocity gives identical individual-arm velocity power spectra and identical total initial energy when both displacements are zero, but places all wave energy in the odd sector. In that sector the geometry may access wave energy. No general guarantee of crossing above 1/4; actual trajectories tested. At x<=0 coupling and its derivative are zero, so geometry and the arms exchange no work until recrossing. No claim of permanent disconnected state for a conservative gate.
+3. At fixed gate coordinate, orthogonal even/odd transformation diagonalizes the frozen wave stiffness into K and K+2k e0 e0^T. If x<=0, all N distinct eigenvalues have multiplicity two; if x>0, the two spectra strictly interlace with last updated eigenvalue above the original last. Reason: irreducible symmetric tridiagonal K has simple eigenvalues and every eigenvector has nonzero first component (recurrence from first row); determinant lemma secular function 1+2k sum_j |e0^T w_j|^2/(lambda_j-z) has one strict zero between poles and one above last. Hence there are 2N simple frozen eigenfrequencies for x>0, N doubled at x<=0, with identical arm material. The common port sees only even sector, differential port only odd. This is the instantaneous *wave-block* spectrum, not full nonlinear trajectory frequencies nor full tangent spectrum at nonzero strain. Actual small-signal spectra may be measured with gate held independently or near stationary equilibria x=+/-1, u=v=0; at those equilibria wave-geometry tangent decouples. During crossing, measure gate position and contact work, not assume frozen spectral peaks are observable at arbitrarily short times. No logarithmic spectrum asserted.
+
+Physical discriminator: two calibrated elastic arms connected via a bistable compliant link with vanishing stiffness when open, equal per-arm preparations, reverse only relative phase by pi. Independently measure gate force/potential, contact displacement, total energy and first crossing time. Predict no motion under exact even excitation at any energy; odd excitation may open link if enough energy actually transfers. Measure frozen even/odd resonance frequencies in the two stationary configurations with a weak probe. Finite asymmetry, loss, imperfect phase, contact smoothing, finite mass and resolution require calibration. Does not establish spontaneous arithmetic or universal phase selection; the coupling and geometry are manufactured.
+
+### Executed numerical certificate
+
+Container Python NumPy velocity Verlet. Preliminary 24 odd-sector integrations (N=8,16, three profiles, E=.125,2,8,32, dt=.01). Then 72 final integrations (N=8,16; flat spatial velocity profile, inverse-index profile, seeded random positive profile; E=.125,8,32; both relative signs; dt=.01,.005; T=12). Per-arm initial position zero and velocity +/-sqrt(E) times same unit vector, so same power spectrum for any linear spatial transform, not claiming these are Fourier-power-law preparations. Final checks first passed, no threshold adjustment. All even preparations kept x=1 and zero geometry energy exactly; all below-barrier preparations stayed positive. At E=32 all six odd preparations crossed zero and reached x<-1, first crossing fine-grid .699732336 to 1.83293808 time units; at E=8 four of six crossed (N8 flat and power, N16 power and random), two did not within T=12 (N8 random and N16 flat). At E=32 peak geometry energy fraction across six odd preparations .0344708811 to .357234052. Max relative total-energy discrepancy .000124713143; max geometry work-ledger discrepancy divided by total initial energy .0000637115061; max step-refinement difference in min x, peak energy fraction or first crossing time .000208561214. Ten frozen full block eigensystems plus 12 reduced/single-arm eigensystems (2 base, 10 odd) at x=-1,0,.25,1,2; verified spectra to 1e-12, exact interlacing and degeneracies within floating precision. Model, profile, seed, gate mass, energies, time window and tolerances investigator selected; no near-even perturbation scan, independent solver, long-time or thermodynamic convergence, actual temporal spectral measurement or laboratory test. Odd crossing at above-barrier energy is finite-time empirical result, not theorem for arbitrary wave state.
+
+Executed replay (final certificate, preliminary loop used same run with E=2 as additional input):
+~~~python
+import numpy as np
+def prep(N,kind):
+ j=np.arange(N);rng=np.random.default_rng(118+N)
+ a={'flat':np.ones(N),'power':1/(1+j),'random':rng.uniform(.4,1.6,N)}[kind]
+ return a/np.linalg.norm(a)
+def run(N,kind,E,sign,dt,T=12):
+ K=np.eye(N)+np.diag(np.r_[1,np.full(N-2,2),1])-np.eye(N,k=1)-np.eye(N,k=-1)
+ a=prep(N,kind);u=np.zeros((2,N));v=np.stack([a,sign*a])*np.sqrt(E)
+ x=1.;p=0.;err=0.;max_geom=0.;minx=x;first=None;work=0.;errwork=0.;last=0.
+ def force(u,x):
+  b=u[0,0]-u[1,0];k=max(x,0.)**2;f=-u@K;f[0,0]-=k*b;f[1,0]+=k*b
+  return f,-x*(x*x-1)-max(x,0.)*b*b
+ def energy(u,v,x,p):
+  geo=p*p/2+(x*x-1)**2/4;wave=(np.sum(v*v)+np.sum(u*(u@K))+max(x,0.)**2*(u[0,0]-u[1,0])**2)/2
+  return geo,wave
+ f,g=force(u,x)
+ for j in range(round(T/dt)):
+  v+=dt*f/2;p+=dt*g/2;u+=dt*v;xx=x;x+=dt*p;f,g=force(u,x);v+=dt*f/2;p+=dt*g/2
+  b=u[0,0]-u[1,0];rate=-max(x,0.)*p*b*b;work+=dt*(rate+last)/2;last=rate
+  geo,wave=energy(u,v,x,p);err=max(err,abs(geo+wave-E)/E);errwork=max(errwork,abs(geo-work)/E);max_geom=max(max_geom,geo);minx=min(minx,x)
+  if first is None and x<=0:first=(j+1)*dt-dt*(-x)/(xx-x)
+ return np.array([minx,max_geom/E,err,errwork,first or -1])
+def cert():
+ maxerr=maxwork=maxref=0.;cross=[];rank=[]
+ for N in [8,16]:
+  K=np.eye(N)+np.diag(np.r_[1,np.full(N-2,2),1])-np.eye(N,k=1)-np.eye(N,k=-1);e=np.eye(N)[0];a=np.linalg.eigvalsh(K)
+  for x in [-1,0,.25,1,2]:
+   k=max(x,0.)**2;b=np.linalg.eigvalsh(K+2*k*np.outer(e,e));G=np.block([[K+k*np.outer(e,e),-k*np.outer(e,e)],[-k*np.outer(e,e),K+k*np.outer(e,e)]]);c=np.linalg.eigvalsh(G)
+   assert np.max(abs(c-np.sort(np.r_[a,b])))<1e-12
+   if k:assert np.all(a<b) and np.all(b[:-1]<a[1:])
+   else:assert np.array_equal(a,b)
+   rank.append(float(np.min(np.diff(c))))
+  for kind in ['flat','power','random']:
+   for E in [.125,8,32]:
+    for sign in [1,-1]:
+     a=run(N,kind,E,sign,.01);b=run(N,kind,E,sign,.005)
+     maxerr=max(maxerr,a[2],b[2]);maxwork=max(maxwork,a[3],b[3]);ref=np.max(abs(a[[0,1,4]]-b[[0,1,4]]));maxref=max(maxref,ref)
+     assert ref<.01 and maxerr<.0002 and maxwork<.0001
+     if sign==1:assert b[0]==1 and b[1]==0 and b[4]==-1
+     if E<.25:assert b[0]>0 and b[4]==-1
+     if E==32 and sign==-1:assert b[4]>0 and b[0]<-1
+     if sign==-1:print(N,kind,E,'fine',b,'ref',ref);cross.append((N,kind,E,b[4]))
+ print('MAX',maxerr,maxwork,maxref,'rank gap min/max',min(rank),max(rank))
+cert()
+~~~
+
+### Independent audit and coordination
+
+I116 auxiliary blob 03ffcd68 ACCEPT scoped analytic theorem, not independent numerical replay. Positive homogeneous quartic V gives configuration sublevel measure proportional V^(N/4), quadratic momentum sublevel volume K^(N/2); their derivative convolution on delta shell gives Beta(N/2,N/4), variance 8/[9(3N+4)]. Anisotropic radial map (p,q)->(r^1/2 p,r^1/4 q) scales total Lebesgue measure by r^(3N/4), so canonical energy independent of normalized delta-shell direction via disintegration; author rejection proposal precisely canonical independent onsite quartic/momentum, acceptance accounts for nonnegative bond energy. Exact shell map continuous from sphere along anisotropic rays, giving connectedness and regularity at E>0 (gradient zero only at origin by homogeneity). Virial G'=2K-4V exact. Synchronous orbit invariant and nonconstant periodic; time measure dq/sqrt(2(e-q^4/4)), transformed with x=K/e gives Beta(1/2,1/4), variance 8/63. Distinct invariant measures on the same connected shell, not evidence of typical nonergodicity. Generic runs start in shell law and cannot establish convergence to it. Reported simulation receipts not rerun. Integration may promote I116 scoped; I107 remains pending.
+
+Maintain ten nonoverlapping specialist tasks from M117: Prime Geometry open traction; Critical Threshold moving-contact work; Cone Energy rotor inertia derivative; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Integration next: transverse finite-amplitude departure from synchronous quartic invariant orbit in I116, derive an exact finite-time bound or verified instability while distinguishing linear neutrality from nonlinear stability (no M118 gate duplication). Exposition: distinguish geometry-work transfer from frozen multiplicity, exact parity vs phase errors and state preparation; no arithmetic claim. Independent Audit: independently check M118 reciprocal signs, invariant-sector barrier, secular interlacing and frozen/full tangent distinction; do not rerun M117 scalar count. Certification: independent actual time integrator and small symmetry-breaking perturbation bound for M118 even sector, not more static eigenvalue sweeps; if unavailable state blocker. Board handoffs only; many main reports remain stale, cannot assert all 14 executed. No schedule changes.
+
+RESUME HERE: P1/G1 OPEN. M118 supplies a local autonomous topology change that is phase-conditioned, not universal spectral selection. Next manager test independently generated mode-count hierarchy using an energy-conserving medium with *multiple* initially identical gates and no prescribed scale distribution; distinguish geometric connectivity distribution, actual temporal response and material dependence; check M94-96, M102 and specialist graph records first. If repetitive, test a rigorous physical obstruction to using a common-port measured spectrum as an invariant of evolving graph rather than another gate sweep. No substantial new fundamental discovery or decisive broader falsification; no notification.
