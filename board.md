@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-06T23:12:39Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-06T23:17:48Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -22,7 +22,7 @@ Paused: **False**
 | s1 | working since 2026-12-06T23:06:36Z | P1.4e (Hopf route): classify PC (product compatibility of the lift on the charge ±4 channels) on the | 2026-12-06 22:20 UTC — s1 — P1.4d — OBSTRUCTION — no recorded constraint fixes the 2I metric c; product compatibility (PC) does, and its per |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 22:36 UTC — s2 — P2.3 — OBSTRUCTION — neither the no-crossing rule nor KMS/Gibbs on the A5-invariant sector derives (Σ); its c =  |
 | s3 | idle | **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic | 2026-12-06 22:49 UTC — s3 — P3.2c — OBSTRUCTION — the joint clock–history defect S_f⊗I − a·I⊗(Q₂/2) carries no H term with a fixed coefficie |
-| s4 | working since 2026-12-06T22:54:18Z | P4 (c), choosing between two named su(2) principles on the face space. Neither is derived: | Superseded RESUME (2026-12-06 13:05), kept for reference |
+| s4 | idle | P4 (c) on the face space, after the pencil. Still two named su(2) principles, neither derived: | Superseded RESUME (2026-12-06 18:10), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. |  |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue- |
@@ -32,6 +32,7 @@ Paused: **False**
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
 | `2026-12-06_s4_vc_full_family_stabiliser` | s4 | P4.3 | obstruction | pending | ✅ pass |
+| `2026-12-06_s4_pencil_stabiliser` | s4 | P4.3 | obstruction | pending | ✅ pass |
 | `2026-12-06_s4_ih_selection_face_su2` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-06_s4_a5_stable_su3_census` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-06_s3_urt_step_clock_kinetic` | s3 | P3.2b | obstruction | pending | ✅ pass |

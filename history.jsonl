@@ -76,3 +76,4 @@
 {"time": "2026-12-06T22:37:33Z", "run_id": "47711096831", "sha": "e5ed24e5fba600f918602349492035edba69d938", "verdict": "PASS", "ran": ["infra.team_structure", "s2.gate_a_sigma_principles"], "failing": []}
 {"time": "2026-12-06T22:51:13Z", "run_id": "47712523473", "sha": "ca58ee85a0b526b35afa60bd6166d9d95bbbc046", "verdict": "PASS", "ran": ["infra.team_structure", "s3.joint_clock_history_defect"], "failing": []}
 {"time": "2026-12-06T23:12:39Z", "run_id": "47714632957", "sha": "4cc8a071e594b9b338cbb2bd19efa833400aa692", "verdict": "PASS", "ran": ["infra.team_structure", "redteam.review_s2_gate_a_ledger", "redteam.review_s3_observable_axiom_classification", "s2.gate_a_ledger", "s3.observable_axiom_classification"], "failing": []}
+{"time": "2026-12-06T23:17:48Z", "run_id": "47715171418", "sha": "4e90e39311f2f3f0442fd47930ba7f7dcdf22e46", "verdict": "PASS", "ran": ["infra.team_structure", "s4.pencil_stabiliser"], "failing": []}

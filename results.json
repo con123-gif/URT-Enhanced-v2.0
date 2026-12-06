@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-06T23:12:39Z",
- "run_id": "47714632957",
- "sha": "4cc8a071e594b9b338cbb2bd19efa833400aa692",
+ "time": "2026-12-06T23:17:48Z",
+ "run_id": "47715171418",
+ "sha": "4e90e39311f2f3f0442fd47930ba7f7dcdf22e46",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 47 checks, 2 jobs, 0 violations",
-   "run_id": "47714632957",
+   "wall": 0.06,
+   "tail": "team structure: 8 lanes, 48 checks, 2 jobs, 0 violations",
+   "run_id": "47715171418",
    "carried": false
   },
   {
@@ -100,7 +100,7 @@
    "wall": 9.13,
    "tail": "     orbit 3 [('P5', 'P3+', '40*sqrt(37)/107 + 480/107', 6.7599112262797085), ('P5', 'P3-', '480/107 - 40*sqrt(37)/107', 2.2120513905427215)]\n     orbit X [('P5', 'P3-', '-96/49 + 72*sqrt(29)/49', 5.953711553340495)]\n     orbit 5 [('P5', 'P3+', '360*sqrt(37)/2803 + 6720/2803', 3.1786637570129717), ('P5', 'P3-', '6720/2803 - 360*sqrt(37)/2803', 1.6161988901507816), ('dark', 'P3-', '240 + 40*sqrt(37)', 483.3105012119288)]\n  ok   orbit 1: exactly one positive collision, c = 40/3 (dark pole = lower P3 pole = 36)\n  ok   orbit 3: two positive collisions, P5 with each P3 pole, c = 40/(12 -+ sqrt 37)\n  ok   orbit X: one positive collision, P5 with the lower P3 pole\n  ok   orbit 5: P5 with each P3 pole, and dark = lower P3 pole at c = 240 + 40 sqrt 37 (as s2.gate_a_c_fibre states)\n  ok   orbit 3 collisions are the roots 40/(12 -+ sqrt 37) (product 1600/107); orbit X at c = 120/(4 + 3 sqrt 29)\n  ok   executed at c = 40/3 on orbit 1: K has 3 distinct eigenvalues on im P_4 (branches merge)\n  ok   the merged 36-branch (rank 8) carries P3 weight 2 + 0 and P5 weight 0\nD. part (iv): recount from ledger.toml with an independent parser\n  ok   ledger: 39 rows (35 + 4 adjacent), 80 cells (erratum 1); found 39, 80\n  ok   4 adjacent rows outside Q58-Q127\n  ok   66 distinct cited checks\n  ok   (iv)1: 0 unconditional \"selects\" cells\n     data never selected: ['coefficient_c', 'time_generator', 'transport']\n  ok   (iv)2: exactly c, T and the time generator are never selected\n  ok   (iv)2: free-or-excluded cells c 9, T 4, time 7; found {'coefficient_c': 9, 'time_generator': 7, 'transport': 4}\n     dictionary conditional values: orbit 1 | orbit 3 | orbit X (non-exceptional) | orbit 5 | orbit 1 | orbit 1 | forward chronology (Q73 half of orbit 1)\n  ok   (iv)3: every conditional lift selection names sigma_1: ['sigma1']\n  ok   (iv)5 coverage: 144 pairs, 52 tested, 46 decisive, 92 never; found 144, 52, 46, 92\n     rows downstream of Q64/Q72: 17 ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99'] ; with a conditional selection: ['Q73', 'Q77', 'Q82']\n  ok   (iv)4: 17 rows conditional (transitively) on the Q64/Q72 selection; found 17\n  ok   (ii): 366 log headings; 47 Gate-A-tagged Q-numbers in [58,127]; every one is a row or a recorded exclusion\nreview certificate: 76 checks passed, 0 failed, 8.7 s",
    "run_id": "47714632957",
-   "carried": false
+   "carried": true
   },
   {
    "id": "redteam.review_s3_observable_axiom_classification",
@@ -114,7 +114,7 @@
    "wall": 6.18,
    "tail": "  ok   RGW: m0 and m_-1 are unchanged by the explicit Schur complement on all three instances (1-dim, 3-of-5-dim, 1-of-2-dim)\n  ok   RGW counterexample: H = [[2,1],[1,2]], B = e1: (m1, m2) = (2, 5) -> (3/2, 9/4), m_-1 = 2/3 kept\n  ok   RGW, all instances of that shape: (H^-1)_ss = (H/H_hh)^-1 symbolically for a generic symmetric 3x3 with dim V_s = 2\n  ok   Theorem A row chi  : PPP--P-P- (RGc with Delta = -1)\n  ok   Theorem A row m1   : PPP--P--- (RGc with Delta = 1)\n  ok   Theorem A row m2   : PPP--P--- (RGc with Delta = 2)\n  ok   Theorem A row kappa: PP---P-P- (RGc with Delta = 1)\n  ok   Theorem A row mean : PP-PPP--- (RGc with Delta = 1)\n  ok   Theorem A row var  : PP--PP--- (RGc with Delta = 2)\n  ok   Theorem A row heff : PP-PPP-P- (RGc with Delta = 1)\nD. Theorem B: all 511 non-empty subsets of the nine axioms\n  ok   exactly two minimal subsets leave exactly one of the six: {CLi} -> mean, {CLe, RGW} -> chi (24 subsets leave exactly one)\n  ok   no other single axiom leaves exactly one; none of the six satisfies RGi, or P, or both RGW and N\nE. Theorem C: executable steps\n  ok   C1: the archived measure, realised with r = 1, Schur-reduces onto span(b) to 8*delta_{h_eff}, h_eff = 80916668/4356285 (the static Schur stiffness of the source line)\n  ok   C4: d_1 + 9 d_{27/7} and 3 d_2 + 7 d_{42/11} share their lowest atom and weight with d_1 and 3 d_2 (P) and both have (m0, m_-1) = (10, 10/3) = that of 10 d_3 (RGW): so F(d_1) = F(10 d_3) = F(3 d_2); in general kappa = (M-w)/(M/lp - w/lambda) gives m0 = M, m_-1 = M/lp (symbolic)\n  ok   C5: alpha m0 + beta chi is RGW, CLe, RP; with RGc it is alpha m0 (Delta = 0, H-independent) or beta chi (Delta = -1)\n  ok   C6: power means p = -1, 1, 2 (h_eff < mean < RMS, RMS^2 = 500201/1440) are three different CLi values on the archived data\nF. h_eff(c) on the selected orbit 1\n  ok   h_eff(c) = 72(c+12)(3c+40)(11c+120)/(1691c^2 + 40800c + 244800) on orbit 1, for every c >= 0\n  ok   strictly increasing on c >= 0 (dh/dc numerator 4017816*c**4 + 193881600*c**3 + 3505075200*c**2 + 28134604800*c + 84602880000 has positive coefficients); h_eff(0) = 288/17\n  ok   at c = 1 (the 2026-11-10 Kbar) the selected-orbit value is 5272488/287291 ~ 18.352, not the archived 18.575\n\n34 checks passed, 0 failed (5.8 s)\nREVIEW CERTIFICATE PASSED: s3.observable_axiom_classification statement re-derived (see REVIEW.md for the nits)",
    "run_id": "47714632957",
-   "carried": false
+   "carried": true
   },
   {
    "id": "redteam.review_s4_gl4_colour_closure",
@@ -394,7 +394,7 @@
    "wall": 36.82,
    "tail": "     kms              tested on 2/8: clock, time_generator;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights\n     time_reversal    tested on 4/8: dictionary, lift, chronology, source_weights;  never on: transport, coefficient_c, clock, time_generator\n     symmetry         tested on 4/8: dictionary, lift, coefficient_c, source_weights;  never on: chronology, transport, clock, time_generator\n     holonomy         tested on 3/8: lift, transport, clock;  never on: dictionary, chronology, coefficient_c, source_weights, time_generator\n     mdl              tested on 0/8: -;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights, clock, time_generator\n  D6 rows conditional (transitively) on the Q64/Q72 (D, sigma) selection: 17: ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99']\n     of which carry a conditional selection: ['Q73', 'Q77', 'Q82']\nPart E \u2014 (4,2,2,0) on the three conditionally selected dictionary orbits (archived Q65 x Q82, unmodified)\n  Q65 archived certificate executed unmodified in 15.6 s\n  Q82 archived certificate executed unmodified in 20.9 s\n  orbit 1 (likelihood / bridge / time reversal + bridge): (4,2,2,0) on 8/8 classes; poles P5 16+(4/3)c, P3 18+(3/2 +- sqrt(9/100)/2)c, dark 16+(3/2)c\n      8 classes: P3 weights 2 +- (0)/sqrt(9/100) = (2.000000, 2.000000)\n  orbit 3 (n-step conditioning, n = 3..11): (4,2,2,0) on 0/8 classes; poles P5 16+(21/10)c, P3 18+(3/2 +- sqrt(37/100)/2)c, dark 16+(13/15)c\n      4 classes: P3 weights 2 +- (-6/5)/sqrt(37/100) = (0.027212, 3.972788)\n      4 classes: P3 weights 2 +- (6/5)/sqrt(37/100) = (3.972788, 0.027212)\n  orbit X (n >= 12 and the Doob limit): (4,2,2,0) on 0/8 classes; poles P5 16+(47/30)c, P3 18+(3/2 +- sqrt(29/100)/2)c, dark 16+(1)c\n      4 classes: P3 weights 2 +- (-2/5)/sqrt(29/100) = (1.257219, 2.742781)\n      4 classes: P3 weights 2 +- (2/5)/sqrt(29/100) = (2.742781, 1.257219)\n\nSUMMARY  rows 39, cells 80, certificates 66, Gate A Q-numbers covered 47; matrix 8x18: tested 52, decided 46, never tested 92\nSUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary (orbit 1 vs orbit 3 vs orbit 5 vs orbit X); never selected: coefficient_c, time_generator, transport\nSUMMARY  P2.3: mdl 0/8, max_entropy_rate 0/8, kms 2/8 (clock, time_generator)\nSUMMARY  (4,2,2,0) holds on orbit 1 and on none of the 16 classes of orbits 3 and X: the source weights exclude both large-deviation branches, for every c > 0\n\nPASS (ledger consistent with registry and log; classification numbers as stated)",
    "run_id": "47714632957",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_lift_criterion",
@@ -534,7 +534,7 @@
    "wall": 3.59,
    "tail": "      mean       P   P   -   P   P   P   -   -   -\n      var        P   P   -   -   P   P   -   -   -\n      h_eff*     P   P   -   P   P   P   -   P   -\n  PASS B2 bidegrees (source weight, scale dimension): chi (1,-1), m1 (1,1), m2 (1,2), kappa (-1,1), mean (0,1), var (0,2)\n  PASS B3 among the six, exactly two minimal axiom sets select a single observable, and they select DIFFERENT ones: {CL-int} -> normalized mean; {CL-ext, RG-W} -> static compliance. No other single axiom selects exactly one\n  PASS B4 none of the six is scale-invariant (RGi) and none is a function of LSZ pole data (P)\n  PASS B5 none of the six is both static-RG invariant and source-normalisation invariant\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 1+2 (symbolic)\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 2+1 (symbolic)\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 2x2 instance\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 5x5 instance\n  PASS C3 on H=[[2,1],[1,2]], b=e1 ((H^k)_11 = (3^k+1)/2 vs reduced (3/2)^k), among m_k, k=-3..3, exactly m_-1 and m_0 survive static reduction\n  PASS C4 the archived measure reduces (onto the source line) to m0*delta(h_eff), h_eff = m0/chi = 80916668/4356285 (source-weighted harmonic mean of the poles)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (1,1)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (3/7,11/2)\n  PASS C5 (t,s) maps (1,1) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (1,1) to (3/7,11/2)\n  PASS C5 (t,s) maps (3/7,11/2) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (3/7,11/2) to (1,1)\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('266/15', '4') and ('1', '1')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('389/20', '2') and ('5', '7/3')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('1/2', '9') and ('40', '1/5')\n  PASS C7 on Q82 orbit 1, h_eff(c) = 72*(c + 12)*(3*c + 40)*(11*c + 120)/(1691*c**2 + 40800*c + 244800); chi(c) strictly decreasing in c, so h_eff(c) is strictly increasing (h_eff(0) = 288/17): its value is fixed only once the chronology coefficient c is\n  PASS C8 h_eff(c) is non-constant in c\n  PASS C9 the mean-value cluster property also holds for h_eff (p=-1) and the RMS power mean (p=2); on the archived data the three differ (1117/60, 80916668/4356285, sqrt(500201/1440)), so CL-int does not select outside the six",
    "run_id": "47714632957",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.rho_dictionary_census",
@@ -647,6 +647,20 @@
    "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 1052 checks in 3.4 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "47677897590",
    "carried": true
+  },
+  {
+   "id": "s4.pencil_stabiliser",
+   "lane": "s4",
+   "problem": "P4.3",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-06_s4_pencil_stabiliser",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 50.84,
+   "tail": "tau = -phi: dim c = 6, dim st = 6\n    tau = -1/phi: dim c = 3, dim st = 3\n    tau = 1/phi: dim c = 9, dim st = 9\n    tau = -1/phi: common kernel 1, in-block kernels E9 0, O7 0; dim c(E9-block family) = 58, dim c(O7-block family) = 78 (in so(20))\n    tau = 1/phi: common kernel 4, in-block kernels E9 0, O7 3; dim c(E9-block family) = 55, dim c(O7-block family) = 123 (in so(20))\n    numerical: candidates near (-phi, -1/phi, 1/phi): (6, 3, 9); worst residual there 1.6e-12; smallest residual elsewhere 2.3e-03\n    exact: deg q1 = 146, deg q2 = 146, gcd = [('x^2 + (-1)*x + (-1)', 1), ('x^2 + x + (-1)', 5)]\nPASS s4.pencil_stabiliser: 373 named checks (49 distinct), 50.6 s\n  exact: N_P + tau N_Q block diagonal on 1+E9+iota3+O7; iota3 block (phi+tau) Pi3 N_Q Pi3;\n  exact: dim c = dim st = 6, 3, 9 at tau = -phi, -1/phi, 1/phi (so(1+iota3); 3 in so(E9); so(1+K3) + 3), 0 at phi, 1, -1;\n  exact (Part E): no other complex tau has st != 0, so (VC) fails on the whole pencil; Part D is a float64 cross-check.",
+   "run_id": "47715171418",
+   "carried": false
   },
   {
    "id": "s4.vc_full_family_stabiliser",
