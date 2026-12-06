@@ -1,0 +1,43 @@
+A. hidden P3+P5 source measure of K = H + c*Abar on the chi_4-isotypic 16-space (cathedral_engine operators)
+  ok   768 proper-A5 classes; the engine-selected dictionary orbit (Q64 orbit 1) is one Q24 orbit of 8 classes
+  ok   15 P_4 is the chi_4 isotypic idempotent, rank 16
+  ok   the hidden source G = U_h(P3+P5)U_h^T lies in the chi_4 space, so only K on im P_4 is seen
+  ok   im P_4 is H-invariant
+  ok   archived quartet (266/15:4, 389/20:2, 391/20:2, 521/30:0) = the K_1 = H + Abar source measure on exactly 32 of 768 classes, in 4 Q24 orbits, none of them the selected orbit 1 (Q82 2c re-derived, 4.7 s)
+  ok   orbit 1, all 8 classes: four rank-4 branches on which (H, Abar) = (16, 4/3), (18, 27/20), (18, 33/20), (16, 3/2) with source weights 4, 2, 2, 0; so mu_c = 4d(16+4c/3) + 2d(18+27c/20) + 2d(18+33c/20) for every c
+  ok   orbit 1: direct recomputation of K_c at c = 2 and c = 1/3 agrees with h + c*a and the same weights
+B. the six archived values and h_eff, from the rebuilt measure
+  ok   m0 = 8; chi = 8712570/20229167, m1 = 2234/15, m2 = 500201/180, kappa = 1/chi, mean = 1117/60, variance = 5627/7200, h_eff = m0/chi = 80916668/4356285, all exactly as stated
+  ok   h_eff lies strictly between the lowest and highest visible poles
+C. Theorem A: every cell, by symbolic identity (holds) or exact counterexample (fails)
+  ok   G: moments m_-1, m0, m1, m2 unchanged under a rational orthogonal U on V and W on the source space
+  ok   RP: variance = sum_{i<j} w_i w_j (a_i - a_j)^2 / m0^2 >= 0 (symbolic, 3 atoms); the other six are sums or ratios of positive moments
+  ok   RP: all seven are >= 0 on 300 deterministic positive rational measures
+  ok   CLe, N, RGc decided symbolically on generic two-atom measures; failing CLe/N and all RGi cells refuted exactly on the archived measure (F(2mu) vs 2F(mu), F(2mu) vs F(mu), F(D_2 mu) vs F(mu))
+  ok   CLi: holds for the mean and h_eff (additive (m0, m1) and (m0, m_-1)); refuted exactly for chi, m1, m2, kappa (F(mu + mu) != F(mu)) and the variance (var 1 and 1 -> var 5)
+  ok   rank-1 rational realisation (H diagonal, b = (2,1,1,1,1,0)) has exactly the archived moments
+  ok   RGW: m0 and m_-1 are unchanged by the explicit Schur complement on all three instances (1-dim, 3-of-5-dim, 1-of-2-dim)
+  ok   RGW counterexample: H = [[2,1],[1,2]], B = e1: (m1, m2) = (2, 5) -> (3/2, 9/4), m_-1 = 2/3 kept
+  ok   RGW, all instances of that shape: (H^-1)_ss = (H/H_hh)^-1 symbolically for a generic symmetric 3x3 with dim V_s = 2
+  ok   Theorem A row chi  : PPP--P-P- (RGc with Delta = -1)
+  ok   Theorem A row m1   : PPP--P--- (RGc with Delta = 1)
+  ok   Theorem A row m2   : PPP--P--- (RGc with Delta = 2)
+  ok   Theorem A row kappa: PP---P-P- (RGc with Delta = 1)
+  ok   Theorem A row mean : PP-PPP--- (RGc with Delta = 1)
+  ok   Theorem A row var  : PP--PP--- (RGc with Delta = 2)
+  ok   Theorem A row heff : PP-PPP-P- (RGc with Delta = 1)
+D. Theorem B: all 511 non-empty subsets of the nine axioms
+  ok   exactly two minimal subsets leave exactly one of the six: {CLi} -> mean, {CLe, RGW} -> chi (24 subsets leave exactly one)
+  ok   no other single axiom leaves exactly one; none of the six satisfies RGi, or P, or both RGW and N
+E. Theorem C: executable steps
+  ok   C1: the archived measure, realised with r = 1, Schur-reduces onto span(b) to 8*delta_{h_eff}, h_eff = 80916668/4356285 (the static Schur stiffness of the source line)
+  ok   C4: d_1 + 9 d_{27/7} and 3 d_2 + 7 d_{42/11} share their lowest atom and weight with d_1 and 3 d_2 (P) and both have (m0, m_-1) = (10, 10/3) = that of 10 d_3 (RGW): so F(d_1) = F(10 d_3) = F(3 d_2); in general kappa = (M-w)/(M/lp - w/lambda) gives m0 = M, m_-1 = M/lp (symbolic)
+  ok   C5: alpha m0 + beta chi is RGW, CLe, RP; with RGc it is alpha m0 (Delta = 0, H-independent) or beta chi (Delta = -1)
+  ok   C6: power means p = -1, 1, 2 (h_eff < mean < RMS, RMS^2 = 500201/1440) are three different CLi values on the archived data
+F. h_eff(c) on the selected orbit 1
+  ok   h_eff(c) = 72(c+12)(3c+40)(11c+120)/(1691c^2 + 40800c + 244800) on orbit 1, for every c >= 0
+  ok   strictly increasing on c >= 0 (dh/dc numerator 4017816*c**4 + 193881600*c**3 + 3505075200*c**2 + 28134604800*c + 84602880000 has positive coefficients); h_eff(0) = 288/17
+  ok   at c = 1 (the 2026-11-10 Kbar) the selected-orbit value is 5272488/287291 ~ 18.352, not the archived 18.575
+
+34 checks passed, 0 failed (5.8 s)
+REVIEW CERTIFICATE PASSED: s3.observable_axiom_classification statement re-derived (see REVIEW.md for the nits)

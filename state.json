@@ -1,11 +1,11 @@
 {
- "runs": 77,
+ "runs": 78,
  "passes": {
-  "infra.team_structure": 74,
+  "infra.team_structure": 75,
   "s4.gl4_colour_closure": 10,
   "redteam.omega_m_look_elsewhere": 10,
   "s1.map_spec": 10,
-  "s2.gate_a_ledger": 13,
+  "s2.gate_a_ledger": 14,
   "s1.v61_site_matter_factor": 10,
   "s2.gate_a_c_fibre": 10,
   "s4.a5_brackets_jacobi": 11,
@@ -14,7 +14,7 @@
   "s2.gate_a_lift_fibre": 10,
   "s1.v61_wilson_family_pole": 10,
   "s2.gate_a_fix_first_dictionary": 9,
-  "s3.observable_axiom_classification": 9,
+  "s3.observable_axiom_classification": 10,
   "s4.face_circulation_lie_algebras": 10,
   "s1.v61_t_tie_holonomy_pole": 9,
   "s2.gate_a_independence": 8,
@@ -36,7 +36,7 @@
   "s2.gate_a_c_structure": 2,
   "s3.no_native_scale_label": 2,
   "s4.ih_selection_face_su2": 3,
-  "redteam.review_s2_gate_a_ledger": 2,
+  "redteam.review_s2_gate_a_ledger": 3,
   "s1.hopf_c4_native_lines_j_weights": 2,
   "s1.v61_c11_source_scale": 2,
   "s2.gate_a_dark_line_types": 1,
@@ -46,8 +46,9 @@
   "s3.urt_step_clock_kinetic": 1,
   "s1.hopf_c_product_compatibility": 2,
   "s2.gate_a_sigma_principles": 1,
-  "s3.joint_clock_history_defect": 1
+  "s3.joint_clock_history_defect": 1,
+  "redteam.review_s3_observable_axiom_classification": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-06T22:51:13Z"
+ "last_time": "2026-12-06T23:12:39Z"
 }
