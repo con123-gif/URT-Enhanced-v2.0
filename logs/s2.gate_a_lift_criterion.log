@@ -19,7 +19,7 @@ Part 2: Lemma 2, first-order reduction at every lift (exact)
   ok every class, at sigma0, sigma1, the lift average and Q: Abar w0 = 0 and S5ᵀ Abar w63 = S3ᵀ Abar w63 = 0 (the parity zero mode of H does not couple to the hidden source at first order)
   ok every class, at sigma0 and sigma1: the twirled first moments equal the untwirled ones (exact)
      classes by (S3ᵀ Abar S5 != 0 at sigma0, at sigma1): {(False, False): 768} (off-diagonal; enters rho only at O(c^2))
-  ok float cross-check on D0 (sigma0, sigma1, avg, Q): the Richardson difference quotient of the pseudo-inverse ratio at c = 0+ matches (9/8)F within 3.3e-10 (not part of the proof)
+  ok float cross-check on D0 (sigma0, sigma1, avg, Q): the Richardson difference quotient of the pseudo-inverse ratio at c = 0+ matches (9/8)F within 3.4e-10 (not part of the proof)
 Part 3: Theorem 3, the native lifts and the lift average select nothing
   ok every class: F^Q = F^avg - 1/144 (the branching term -K/6 contributes -(3/6)/18 + (2/6)/16 = -1/144)
   ok Z^Q = {F^avg = 1/144} is exactly the bridge orbit (= s3 B4, re-derived through the lift identity)
@@ -55,4 +55,4 @@ Part 5: Q61's symmetric lifts Fix<I,R,S> (64 lifts), every class
   ok beta* has cycle type 1^2·2·6^4·9^2·18
      beta* makes 8 classes stationary in all; symmetric lifts by number of stationary classes: {0: 30, 4: 14, 8: 9, 12: 7, 16: 2, 20: 2}
 
-ALL 44 CHECKS PASSED in 15.4 s (sandbox or CI; exact integer/rational arithmetic, one labelled float cross-check)
+ALL 44 CHECKS PASSED in 17.4 s (sandbox or CI; exact integer/rational arithmetic, one labelled float cross-check)

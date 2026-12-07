@@ -37,7 +37,7 @@ J  C11-Q60 on the general lifts: the Gram as an A5-invariant form (exact; conj(l
         s = -4*l-2*m2/5 + 4*l-4*m4/5 - 4*l2*m-2/5 + 4*l4*m-4/5 + z**3*(8*l-2*m2/5 - 8*l-4*m4/5 + 8*l2*m-2/5 - 8*l4*m-4/5) + z**2*(-8*l-2*m2/5 + 8*l-4*m4/5 - 8*l2*m-2/5 + 8*l4*m-4/5)
   ok    at all 20 pullbacks (where C holds) a = b = 6, s = 0: the decomposition reproduces P1.4e's c = d/6
 
-CLASSIFICATION + OBSTRUCTION CERTIFIED (18 checks, 146.7 s), exact on the archived 2I/Q55 data:
+CLASSIFICATION + OBSTRUCTION CERTIFIED (18 checks, 192.4 s), exact on the archived 2I/Q55 data:
 (1) of the 20 PC_all pullbacks q -> fof(qg): 5 keep every Hopf fibre on its own vertex star (g in <z><w>) and
     these are exactly the per-sheet lifts; 5 more send fibres to the antipodal star (g in (N(<z>) \ <z>)<w>);
     10 send fibres to non-star bands. The four Z5-orbits of pullbacks are the four <z>-orbits of faces;

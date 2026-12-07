@@ -47,10 +47,10 @@ Part C  the hidden profile R_m under each reading
   ok D0: Abar = I + Pbar - Tbar - Tbar^T, the joint Gram at a = 1 on clock mode 0 (P3.2c Part A, re-checked)
   ok mode 0, a = 1 under (CN), Markov Q: 60(R[(Pi0- Q)^T(Pi0- Q)] + Abar) = H + 60 Abar, i.e. c = 60 (exact, D0)
 Part D  consolidation: the earlier P3.2 certificates re-executed
-  ok 2026-12-06_s3_no_native_scale_label: exit 0 (PASS s3.no_native_scale_label: 48 checks, 0.6 s)
-  ok 2026-12-06_s3_urt_step_clock_kinetic: exit 0 (PASS s3.urt_step_clock_kinetic: 46 checks, 0.4 s)
-  ok 2026-12-06_s3_joint_clock_history_defect: exit 0 (ALL 41 CHECKS PASSED in 1.5 s)
-ALL 44 CHECKS PASSED in 7.4 s
+  ok 2026-12-06_s3_no_native_scale_label: exit 0 (PASS s3.no_native_scale_label: 48 checks, 0.9 s)
+  ok 2026-12-06_s3_urt_step_clock_kinetic: exit 0 (PASS s3.urt_step_clock_kinetic: 46 checks, 0.5 s)
+  ok 2026-12-06_s3_joint_clock_history_defect: exit 0 (ALL 41 CHECKS PASSED in 2.1 s)
+ALL 44 CHECKS PASSED in 10.0 s
 PROVED (P3.2d, D0 and all 768 classes for Part A): (CN) is not single-valued for kappa_J.
   The Markov normalisation Q = Q2/2 is the only one making H a chain form (H/60 = R[(Pi0- Q)^T(Pi0- Q)]).
   The joint defect's unit coefficient has three readings, kappa_J = 60, 60/|a|, 60/|a|^2: equal iff |a| = 1.

@@ -1,5 +1,5 @@
 Part A - archived Q104 certificate executed unmodified
-  Q104: Q104_clock_transport: all 808 checks passed in 20.23 s (45.9 s)
+  Q104: Q104_clock_transport: all 808 checks passed in 12.84 s (30.3 s)
 Part B - exact block structure of Kbar_T on the source carriers (all 8 orbit-1 classes)
   Lemma 1 exact on 8 classes x 3 transports: E_2 scalars (g2, o2) = I (1, 2), Q (2/3, 1/3), P (1, 1/2); E_3: I+G = 2, 3/2, 2; O^2 = 4, 9/400, 0; W^2 = 0, -1/16, -1/4; {O,W} = 0; tr(G3 O) = 8, 0, 0
   I: closed forms vs direct inverses, max rel. error 3.9e-15 over the 24 orbit elements
@@ -27,4 +27,4 @@ Part F - parity line (c's carrier): mode-0 parity mass of zeta^k T
   I: parity mass min at k = 6, max at k = 18
   P_sigma1: parity mass min at k = 18, max at k = 6
 VERDICT: the static source separates every mu_24-orbit (P5 channel, all three T, every r > 0). Minimal static energy: P5 alone prefers iT (Q104 orientation) for all three; P3 prefers the real pair for Q and P_sigma1, iI for I. Total with the archived Delta: I -> iI for every source; Q, P_sigma1 -> the record's T iff |h5|/|h3| < 16.6846 (Q), 33.1878 (P_sigma1); never source-independently.
-s2.gate_a_static_mode_orbits: all 888 checks passed in 47.6 s
+s2.gate_a_static_mode_orbits: all 888 checks passed in 31.7 s

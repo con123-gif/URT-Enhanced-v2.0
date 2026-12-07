@@ -14,4 +14,4 @@
 [C7] Cor. 1 algebra: c2 and c4 per tie exact; P- and ε-tie c4 = ±(e_s² + e_a²)/4 definite, T-tie c4 ≡ 0 on e_a = −e_s (38288 checks)
 [C7b] P1.3c Cor. 2: after C13 the quartic is z·(quadratic); P: z+1/z = (a²+rt²+e0²)/(a rt), ε: (a²+rt²−e0²)/(a rt), T: z0 = β′/a′ (38296 checks)
 [C8] P1.3a (v): archived point in 𝒞0, E0 = −ln(1 − M) = [1.56513681911695 +/- 5.34e-15] (38299 checks)
-ALL PASS: 38299 checks, 9.0 s
+ALL PASS: 38299 checks, 8.7 s

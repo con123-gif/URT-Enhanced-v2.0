@@ -58,4 +58,4 @@ ok    it is a = 1/al, c = 1/mu: the diagonal f1/al + f3/mu (N_Q)
 ok  Lie{pentagons} has dimension >= 171 mod 999983; all kill 1 and are antisymmetric, so = so(1^perp) = so(19)
 ok  Lie{pentagrams} has dimension >= 171 mod 999983; all kill 1 and are antisymmetric, so = so(1^perp) = so(19)
 ok  Lie{both} has dimension >= 171 mod 999983; all kill 1 and are antisymmetric, so = so(1^perp) = so(19)
-PASS 59 checks, 217.8 s
+PASS 59 checks, 423.9 s

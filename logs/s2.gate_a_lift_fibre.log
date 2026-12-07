@@ -1,5 +1,5 @@
 Part A — archived Q65 (re-executes Q64 and Q61), unmodified
-  Q65 executed unmodified, all its assertions passed (20.5 s)
+  Q65 executed unmodified, all its assertions passed (13.1 s)
 Part B — per-block reduction of every archived lift principle
   B: Lik (raw, cond, L_n, Doob, bridge, Bayes mode, admissibility-as-data posterior mode) = per-block ad vs bc; Lin = a+d vs b+c; U = per-block support condition; all cross-checked against Q64's optimiser
 Part C — CLASSIFICATION: Sigma_b under every conjunction of {Lik, Lin, C3, Fix, U}
@@ -28,6 +28,6 @@ SUMMARY  tie theorem: Lik ties exactly at rank-1 blocks (all 768 classes); on X 
 SUMMARY  identical rows or columns, so every symmetric per-block functional of S_D is tied there
 SUMMARY  symmetry first, then likelihood (argmax of Lik or Lin over the 64 <I,R,S>-fixed lifts) gives one lift
 SUMMARY  on every branch: sigma_1 on orbits 1, 3, 5; 0x66999966 on orbit X (cost 1/400 in likelihood there)
-total 27.9 s
+total 17.5 s
 
 PASS (lift fibre Sigma_b over B = {1, 3, 5, X} classified as stated)

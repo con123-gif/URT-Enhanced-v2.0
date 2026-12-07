@@ -43,7 +43,7 @@ C  C13 / C12: the charge-resolved residue weight omega_|2| = tr T^dag P_|2| T on
   ok    the certified boxes P1 (and P3) carry omega_|2| = 4 - 4 sqrt5/15 and P2 (and P4) carry 4 + 4 sqrt5/15, matching the exact pullback values: even PC_all (the 20 pullbacks) leaves the charge-resolved residue two-valued
   ok    0 < omega_|2| < 8 at every certified orbit (omega_|4| = 8 - omega_|2| > 0): the charge-resolved residues on both channels are non-zero, so C13 (a non-zero residue) holds on every channel and cuts nothing
 
-OBSTRUCTION + CLASSIFICATION CERTIFIED (20 checks, 7.6 s), exact over Q and Q(zeta_10) + arb:
+OBSTRUCTION + CLASSIFICATION CERTIFIED (20 checks, 6.7 s), exact over Q and Q(zeta_10) + arb:
 (1) every A5 lift lands in ker(L - 15) = im E4 (16-dim, 4 per charged sheet); with C11-Q60 (T^dag T = P_h) the
     dressed source propagator [E - K_s - g^2 P_h/(E - 15)]^-1 and the whole joined spectrum are T-independent
     (proof in RESULT.md): C13 cannot cut PC_4 & C & C11-Q60, and C12 leaves g free;

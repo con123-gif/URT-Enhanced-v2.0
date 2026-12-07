@@ -10,4 +10,4 @@ STABILISER OF THE FULL NATIVE FACE FAMILIES IN so(20) (exact over Q(sqrt5); seco
   pentagons N_P: Lie{N(e_1), N(e_2), N(e_3)} = so(9) on E9 + f1(R^3) on iota3 (lambda = -2) + g7 = g2 on O7; dim 53
   pentagrams N_Q: Lie{N(e_1), N(e_2), N(e_3)} = so(9) on E9 + f1(R^3) on iota3 (lambda = (1 + -1*sqrt5)) + g7 = g2 on O7; dim 53
 OBSTRUCTION (exact): for N = N_P (pentagons) and N = N_Q (pentagrams), no nonzero Y in so(20) maps span N(R^3) into itself under ad. Hence no linear X: R^3 -> so(20) satisfies [X(y), N(x)] = N(y x x): the full native families are vector operators for no su(2) in so(20) (A5-stable or not, any identification of the span with the adjoint), and no nonzero Lie subalgebra of so(20) normalises them. Their z-projections have a 49-dim stabiliser. THEOREM (exact): Lie{N(e_1), N(e_2), N(e_3)} = so(9) + f1(R^3) + g7 (dim 53, g7 = g2 on O7) for both families; its only su(2) ideal is f1(R^3).
-PASS: 818 checks in 22.3 s (sandbox or CI, exact over Q and Q(sqrt5))
+PASS: 818 checks in 39.2 s (sandbox or CI, exact over Q and Q(sqrt5))
