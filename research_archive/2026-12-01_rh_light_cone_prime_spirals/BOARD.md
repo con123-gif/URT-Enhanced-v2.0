@@ -13497,3 +13497,64 @@ Independent analytic audit I143 (c9cf3e06739f54c54a812bce0e409b3aa4b9fb2f; oblig
 Coordination: main blobs manuscript 5d2ef71e, obligations 689b5387, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log-time 59aeeff7, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f. Only integration changed. Preserve distinct M136 lane assignments and M144 log-time action task. Editor: distinguish eigenspace support invariance from temporal sidebands and measured cross-phase response. Audit: M145 exact symmetry and work discretization; separately assess I143 linear theorem, no numerical duplication. Certification: retain independently assigned smooth-field event replay; afterwards independently verify M145 full trajectories via alternative solver only if no competing specialist work. Remaining 12/13 stale main records are not evidence of live execution (13 of 14 unchanged this review). No direct dispatch or schedule edits. M127/M128/I107 remain unpaid.
 
 RESUME HERE: P1/G1 OPEN. Uniform breathing cannot populate missing spatial eigenmodes or distinguish orientations within degenerate eigenspaces. Local coupling produced only weak transfer in pure-mode test; not a claim of generic suppression. Next manager: derive independently generated temporal sidebands of the single-mode reciprocal breathing system from a small-energy normal form, test frequency ratios versus independently varied inertia and stiffness, including resonance and detuned controls; reject any logarithmic spacing inferred solely from finite FFT peaks. Distinct from integration local-geometry cross-coupling. No substantial fundamental discovery or decisive broad falsification; no notification.
+
+
+## Manager P-M146 — 2026-12-07: reciprocal breathing temporal sidebands, material-dependent resonance
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped fixed-time perturbation theorem and executed local certificate. P1/G1 OPEN. Read AGENTS a45bff80, continuity 61459cfd, BOARD 680db8c8 M145, all 14 main records and obligations, I144 d5a1220c. Prior M145 exact spatial support invariance not a temporal spectral statement. Old Cathedral state/log/CI, auxiliary specialist records and full historical conversations not exhaustively retrieved; no novelty claim. No protected edits or schedule changes.
+
+Take the uniform reciprocal breathing Hamiltonian from M145 restricted to occupied real orthonormal spatial normal coordinates a_j: H=1/2 sum_j [p_j²+w_j²(1+Q+Q²)a_j²]+M(V²+O²Q²)/2. M,O,w_j positive, Q'=V, M V'=-M O² Q-(1+2Q)sum_j w_j² a_j²/2. Exact energy ledger dE_mech/dt=F V=-dE_wave/dt, F=-(1+2Q)sum w_j² a_j²/2. No external drive. Time unit sqrt(reference mass/stiffness); O,w in inverse time, Q dimensionless, M scaled generalized inertia. Initial a_j=eps A_j cos(phi_j), p_j=-eps w_j A_j sin(phi_j), Q=V=0. Smooth parameter dependence on e=eps² after scaling y=a/eps, u=Q/eps² proves uniform fixed-compact-time expansions a_j=eps b_j+eps³ r_j+O_T(eps⁵), Q=eps² U+O_T(eps⁴), with b_j=A_j cos(w_j t+phi_j), U''+O²U=-sum_j w_j² b_j²/(2M), r_j''+w_j² r_j=-w_j² U b_j, both correction initial position/velocity zero. These are expansions at fixed material parameters and finite T, not uniform on secular times.
+
+For single mode w, A, phase zero, f=w² A²/(4M), exact U=-f[(1-cos Ot)/O²+(cos 2wt-cos Ot)/(O²-4w²)]. At O=2w the second quotient becomes t sin(Ot)/(2O). Thus secular resonant enhancement arises when bare mechanical frequency equals twice the independently calibrated wave frequency, not a universal arithmetic ratio; detuned U bounded at all times at leading order, resonant leading U grows linearly in envelope but exact finite-energy motion cannot grow indefinitely. For O≠2w write U=c0+c2 cos2wt+cO cos Ot, c0=-f/O²,c2=-f/(O²-4w²), cO=-c0-c2. The cubic wave correction has forced frequencies w,3w,O+w,O-w (signed frequency allowed), with forces -w² A(c0+c2/2), -w² A c2/2, -w² A cO/2, -w² A cO/2. Each contribution is F_nu (cos nu t-cos wt)/(w²-nu²), replaced at |nu|=w by F_nu t sin wt/(2w). Coincident lines sum, not independent modes. These are perturbative time signals with secular phase correction, not exact infinite-time spectral lines. For several modes geometry forcing is only sums of DC and doubled bare frequencies at leading order; multiplication generates sum/difference frequencies, not log-prime spacing. No prime or zeta input; not a no-go for other dynamics or infinite-time nonlinear resonance.
+
+Executed local container Python NumPy/SciPy /tmp/m146.py exit 0; 21 nonlinear trajectories and 21 linear perturbation-reference integrations (seven profiles x three eps=.04,.02,.01); all assertions passed. Time 0..20, 4001 samples, DOP853 rtol 2e-12, atol 2e-14, max step .08. Bare single w=1, A=1; O=1.3,2,2.7 with M=2 and O=1.3 M=4; uncoupled control O=2. Multimode w=[1,1.4,1.8], inverse-square modal amplitudes normalized to sum w²A²=1, zero phase and seed-146 random phase with identical initial H. All coupled runs at each eps have same initial H=eps²/2. Fine eps=.01 max |Q|/eps²: detuned 1.3/.1460410161135, resonant 2/.6465490637061, detuned 2.7/.1073174532835, doubled M/.0730211391149, power/.5602993548110, random/.5174802686083, free zero. Corresponding leading maxima .1460435402519,.6466229791364,.1073177389409,.0730217701260,.5603541654345,.5175264267221,0. The normalized errors max|u-U| and max|(y-b)/eps²-r| decrease by factors 3.9933..3.99984 on halving amplitude, as predicted. Pure closed-form geometry and nonresonant wave corrections compared with independent leading ODE, assertions <1e-9 and <1e-8 respectively. Max sampled relative H discrepancy 3.4306e-14; work discrepancy 5.7689e-15 (work integrated as auxiliary variable, not independent solver). No arbitrary fitted constants; model coefficients selected, resonance deliberately set, not autonomously tuned. One random realization, finite observation window, same integrator for leading and full nonlinear runs, no step/size or independent lab/CI refinement; no direct experimental spectrum. Physical test: calibrate bare mechanical stiffness, inertia and carrier frequency separately, inject equal small strain energy with geometry initially at rest, measure Q/eps² and cubic residual after subtracting bare carrier, vary inertia at fixed bare O (adjust stiffness accordingly) and scan O across 2w. Expect predicted sidebands to shift with O, resonant initial growth and leading inverse-inertia response; reject if calibrated model fails. This is ordinary nonlinear resonance with a quantitative control, not a new fundamental discovery.
+
+Executed replay:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(146)
+t=np.linspace(0,20,4001)
+def run(w,A,ph,O,M,eps,coupled=True):
+ w=np.asarray(w); A=np.asarray(A); ph=np.asarray(ph); n=len(w); e=eps**2
+ y0=A*np.cos(ph); p0=-w*A*np.sin(ph); initial=np.r_[y0,p0,0.,0.,0.]
+ def rhs(t,z):
+  y,p=z[:n],z[n:2*n];u,v=z[-3:-1];f=-np.dot(w*w,y*y)*(1+2*e*u)/2 if coupled else 0.
+  return np.r_[p,-w*w*y*(1+e*u+e*e*u*u) if coupled else -w*w*y,v,-O*O*u+f/M,f*v]
+ def leading(t,z):
+  b=A*np.cos(w*t+ph);u,v=z[-2:];return np.r_[z[n:2*n],-w*w*z[:n]-w*w*u*b if coupled else -w*w*z[:n],v,-O*O*u-np.dot(w*w,b*b)/(2*M) if coupled else -O*O*u]
+ s=solve_ivp(rhs,[0,t[-1]],initial,t_eval=t,method='DOP853',rtol=2e-12,atol=2e-14,max_step=.08);assert s.success
+ l=solve_ivp(leading,[0,t[-1]],np.zeros(2*n+2),t_eval=t,method='DOP853',rtol=2e-12,atol=2e-14,max_step=.08);assert l.success
+ y,p=s.y[:n],s.y[n:2*n];u,v,W=s.y[-3:];b=A[:,None]*np.cos(w[:,None]*t+ph[:,None]); Q=e*u
+ em=M*e*(v*v+O*O*u*u)/2; ew=np.sum(p*p+w[:,None]**2*y*y*(1+Q+Q*Q if coupled else 1),axis=0)/2; H=em+ew
+ he=np.max(abs(H-H[0]))/H[0];we=np.max(abs(em-e*W))/H[0];assert max(he,we)<1e-9
+ du=np.max(abs(u-l.y[-2])); db=np.max(abs((y-b)/e-l.y[:n]))
+ if n==1 and ph[0]==0 and coupled:
+  ww=w[0];f=ww*ww*A[0]**2/(4*M)
+  exact=-f*((1-np.cos(O*t))/O**2+((t*np.sin(O*t)/(2*O)) if O==2*ww else (np.cos(2*ww*t)-np.cos(O*t))/(O*O-4*ww*ww)))
+  assert np.max(abs(exact-l.y[-2]))<1e-9
+  if O not in [2*ww,4*ww]:
+   c0=-f/O**2;c2=-f/(O**2-4*ww**2);co=-c0-c2
+   terms=[(ww,-ww*ww*A[0]*(c0+c2/2)),(3*ww,-ww*ww*A[0]*c2/2),(O+ww,-ww*ww*A[0]*co/2),(O-ww,-ww*ww*A[0]*co/2)]
+   rr=sum(F*(t*np.sin(ww*t)/(2*ww) if abs(abs(nu)-ww)<1e-12 else (np.cos(nu*t)-np.cos(ww*t))/(ww**2-nu**2)) for nu,F in terms)
+   assert np.max(abs(rr-l.y[0]))<1e-8
+ return np.array([du,db,np.max(abs(u)),np.max(abs(l.y[-2])),he,we])
+profiles=[]
+for O,M in [(1.3,2.),(2.,2.),(2.7,2.),(1.3,4.)]:profiles.append((f'O{O}M{M}',[1.],[1.],[0.],O,M,True))
+profiles.append(('free',[1.],[1.],[0.],2.,2.,False))
+w=np.array([1.,1.4,1.8]);A=np.arange(1,4,dtype=float)**-2;A/=np.linalg.norm(w*A)
+profiles.extend([('power',w,A,np.zeros(3),2.,2.,True),('random',w,A,rng.uniform(0,2*np.pi,3),2.,2.,True)])
+for name,w,A,ph,O,M,c in profiles:
+ rows=[]
+ for eps in [.04,.02,.01]:
+  r=run(w,A,ph,O,M,eps,c);rows.append(r);print(name,eps,*r)
+ if c:
+  rows=np.array(rows);rat=rows[:-1,:2]/rows[1:,:2];assert np.all((rat>3.5)&(rat<4.5));print('ratios',name,rat.ravel())
+ else:assert max(rows[-1][:3])<1e-6
+~~~
+
+Independent analytic audit I144 d5a1220c (manuscript 0a6bf5f0, obligations 476c4f62): ACCEPT exact scoped Fourier subgroup invariance and cubic onset. With unitary FFT each product of two fields has 1/sqrt N factor; two products give 1/N. Wave density differences in D, wave sum stays in k0+D, real mechanical support closed under sign; uniqueness proves support invariant. At mechanical rest x''=-g|a|²/M; first and second missing mode derivatives zero, third i/M Fourier[g²|a|²a]; factors and sign checked. Seeds 1,5 each 1/sqrt2 generate 9=5-1+5 and 13=1-5+1 mod16 each coefficient i g²/(12 sqrt2 MN); twice squared gives g⁴/(144M²N²). Global bounds on fixed action via completing mechanical square and bounded hopping are sound; work ledger sign correct. Selected initial H matched within profiles, not across all preparations. Reported 30 integrations author-only; no independent numerical replay, no temporal spectral law, coset structure ordinary translation symmetry not prime selection. Integration may promote analytic result with scoped limitations. Next integration: distinct resonant three-wave exchange for distributed mechanical dispersions and local recoil, on-shell vs detuned and independently calibrated materials; no manager uniform breathing duplication. I107 pending.
+
+Coordination: main blobs manuscript 0a6bf5f0, obligations 476c4f62, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log-time 59aeeff7, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f. Only integration changed; 13 of 14 main records unchanged. Preserve distinct M136 lanes and M144 log-time reciprocal action task. Editor distinguish perturbative temporal forced frequencies and exact spectral lines; audit M146 secular range, coefficients and I144 FFT factors. Certification retain smooth-field independent event replay M142/143, then independent solver for M145/M146 if no competing work; not another DOP853 tolerance sweep. Other lanes unchanged; no live dispatch or verification, no schedule edits. M127/M128/I107 outstanding.
+
+RESUME HERE: P1/G1 OPEN. Uniform reciprocal breathing leading temporal spectrum is ordinary sums/differences of bare frequencies with explicitly material-dependent resonance; no arithmetic emergence. Next manager: test the resonant long-time energy exchange beyond the secular perturbation regime, use exact conservation and averaged resonant Hamiltonian with independently detuned controls, measure recurrence and action transfer versus energy; do not infer permanent locking from small finite-window peaks. Distinct from integration local recoil spatial triads. No substantial new fundamental discovery or decisive broad falsification; no notification.
