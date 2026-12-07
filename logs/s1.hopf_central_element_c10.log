@@ -1,0 +1,48 @@
+A  exact: the archived 2I, its Hopf fibre <z> and the 12 base points q<z>; 2I acts on them through A5
+  ok    the 120 archived icosians are distinct exact points of Z[sqrt5]/4 and the archived table is their quaternion product (14400 entries): G = 2I, exactly
+  ok    archived zi = <z>: Re z = phi/2, order 10, z^5 = -1 (the Hopf fibre of Q55; -1 lies in the fibre)
+  ok    the left cosets q<z> partition 2I into exactly 12 fibres of 10: the 12 Hopf base points (sites of U(1)^12)
+  ok    left multiplication g: q<z> -> gq<z> is well defined on the 12 base points (independent of the representative)
+  ok    the action has kernel exactly {+1, -1} and image a group of 60 permutations of the 12 base points (A5 = 2I/{+-1})
+  ok    A5 is transitive on the 12 base points, with point stabilisers of order 5 (the icosahedron's vertex action)
+  ok    chi_4 (read off Re g) is constant on {+-g} and sum over A5 of chi_4^2 = 60: the source type chi_4 is absolutely irreducible, so the A5-invariant subspaces of H8 (x) C = 2 chi_4 (P1.1, established) have dimension 0, 4 or 8
+B  the source-weight lemma: an A5-covariant torus representation on 2 chi_4 has only constant weights
+  ok    the subgroup lattice of this A5, by iterated closure: 59 subgroups, orders with multiplicity {1: 1, 2: 15, 3: 10, 4: 5, 5: 6, 6: 10, 10: 6, 12: 5, 60: 1}
+  ok    subgroup indices [1, 5, 6, 10, 12, 15, 20, 30, 60]: no subgroup of index 2, 3, 4, 7 or 8
+  ok    orbit-dimension count: a weight w in Z^12 has orbit size m = [A5 : Stab w] and the sum of its orbit's weight spaces is A5-invariant of dimension m*d (d >= 1), which must be 4 or 8; the only index with m*d in {4, 8} is m = 1
+  ok    an A5-fixed weight is constant: the A5-invariant vectors of {0,1}^12 are exactly 0 and 1 (transitivity)
+  ok    consistency scan over all 4096 weights in {0,1}^12: orbit sizes <= 8 are exactly [1, 6] (6 = the antipodal pairs, stabiliser D5), and 6*d is never 4 or 8: such a weight orbit cannot sit inside 2 chi_4
+        Lemma: every weight of an A5-covariant continuous unitary representation of the compact torus U(1)^12 on the
+        source H8 (x) C is k(1, ..., 1), k in Z; its charge on the diagonal circle is 12k, a multiple of 12.
+C  the central element eps = (2 pi/12)(1,...,1) of U(1)^12: trivial on links and source, exp(2 pi i n/12) on sheet n
+  ok    on the source: eps acts by exp(2 pi i * 12k/12) = 1 for every constant weight k(1,...,1) (Lemma B), so rho_s(eps) = 1
+  ok    on sheet n with any integral A5-covariant shift c_n: eps acts by exp(2 pi i (n + 12 c_n)/12) = exp(2 pi i n/12), independent of c_n and != 1 for n = +-2, +-4 (phases 1/6, 5/6, 1/3, 2/3 of a turn)
+  ok    the four eps-phases are pairwise distinct and non-trivial: eps separates the source (phase 0) and the four charged sheets from each other
+        Corollary (text, from the executed phases): eps is constant, so d(eps) = 0 and every link configuration a is
+        eps-fixed. Covariance of a coupling psi_n^dag F_n(a, y, ybar) (any function, any degree, link-dependent or not)
+        at g = eps reads F_n = exp(2 pi i n/12) F_n, so F_n = 0 on n = +-2, +-4; a matter block psi_m^dag M psi_n needs
+        exp(2 pi i (n - m)/12) = 1, so M = 0 for m != n among the charged sheets.
+  ok    P1.4i class (T2 y on +2, C4(y, y) on +4, conjugates on -2, -4): for every integral source weight k and every integral c_n the constant-direction charges never match (12k(p - q) != n mod 12): C10 kills it for all 2 + 3 complex coefficients, with no use of PC, C11 or the finite set
+D  the R^12 (Lie-algebra) reading: n + 12 c_n = 12 w m_n at the constant direction, classified on [-12, 12]^2
+  ok    integral matter shifts (c_n in Z on all four sheets) occur for 48 of 625 patterns (m_2, m_4), and for none of them with an integral source weight w: matter and source are never both integral
+  ok    an integral source weight w forces c_n = w m_n - n/12, never integral (n/12 not in Z): fractional matter, P1.4h's escape
+  ok    the minimal-degree patterns admitting integral matter are exactly [(-1, -2), (1, 2)] (|m_2| + |m_4| = 3): Q60's charge-graded (1,1,2,2) class and its y <-> ybar mirror, with source weight w = 1/6 resp. -1/6 per site (diagonal charge +-2)
+  ok    the linear four-sheet pattern (1, 1) admits no integral matter shift for any w (it needs w = 1/6 and w = 1/3 mod 1): in the R^12 reading the linear lifts need fractional matter charges whatever the source charge
+  ok    with Q55's unshifted matter charges (c_n = 0) the constant-direction solutions in the box are exactly m_4 = 2 m_2, w = 1/(6 m_2): the charge-proportional transports m_n = t n/2, source charge 2/t
+E  P1.4h's hypothesis (ee), executed: the only matter gauge actions compatible with Q55's L_n(a) differ from D by
+   sheet-wise characters; A5-covariance makes them constant, i.e. the integral shifts c_n used in C
+  ok    Q55's coset frame: q_i c = q_j z^t for the 12 nearest neighbours c (Re c = phi/2); c in {z, z^-1} stays on the base point (t = 1, 9), the other 10 reach 5 neighbouring base points, 2 each: the base graph is 5-regular with 30 symmetric edges (the icosahedron)
+  ok    the base graph is connected
+  ok    every off-diagonal entry L_n(0)_ij = -(zeta^{n t1} + zeta^{n t2}) on an edge is non-zero for n = +-2, +-4 (it vanishes only if n (t1 - t2) = 5 mod 10, impossible for even n): the hopping support is the whole icosahedron
+  ok    Q55's gauged entries carry exp(i n a_e) (n = 2, -2, 4, -4; diagonal and other edges frequency 0), distinct mod 9: a finite Fourier transform over a_e in (2 pi/9)Z puts in the span of {W(a)}, for each oriented edge (i, j) and each f, A_ij^(f) = L_f(0)_ij E_ij^(f) + conj(L_-f(0)_ij) E_ji^(-f) (sheet f's (i,j) entry and sheet -f's (j,i) entry share frequency f, so the span alone does not separate f from -f)
+  ok    products along 2-paths separate the sheets: A_ij^(f) A_jk^(f) = L_f(0)_ij L_f(0)_jk E_ik^(f) for every 2-path i -> j -> k with k != i (the sheet -f parts multiply to E_ji E_kj = 0), every base point starts such a path; so the algebra generated by {W(a)} contains E_ik^(f), hence E_ii^(f) = E_ik E_ki (up to non-zero scalars) and E_ii^(f) A_ij^(f) = L_f(0)_ij E_ij^(f): every edge unit on each sheet separately
+  ok    exact: the commutant of the 60 edge units E_ij in M_12 has dimension 144 - 143 = 1 (scalars): on one sheet the matter gauge algebra is all of M_12(C)
+  ok    exact: a cross-sheet block X_nm (n != m) commuting with every separated edge unit vanishes (rank 144 of 144): the commutant of {W(a)} on the four charged sheets is span{P_2, P_-2, P_4, P_-4}
+        Hence (text): if D' also makes W covariant, S = D^-1 D' commutes with every W(a), so S(alpha) = sum_n s_n(alpha) P_n
+        with s_n a character exp(i v_n . alpha), v_n in Z^12 (compact torus); A5-covariance makes v_n A5-fixed, hence
+        constant (A, transitivity): v_n = c_n (1, ..., 1), c_n in Z. These are exactly the shifts c_n of P1.4h and Part C.
+F  the escapes as a group datum: on which cover of the torus are the fractional charges characters?
+  ok    both escapes are characters exactly of the 6-fold cover R^12/Lambda_6, Lambda_6 = {2 pi k : k in Z^12, sum k = 0 mod 6} (index 6 in 2 pi Z^12), and of no cover in between: a total winding sum(k) = 1..5 already breaks them
+
+29 checks, 0 failures, 1.8 s
+PASS (executed): under C10 with the compact torus U(1)^12, A5-covariant integral charges on matter (sheet-wise shifts) and source (any representation), the central element eps forbids every coupling of the global H8 source into the charged sheets +-2, +-4, at every degree: the P1.4i class is empty, independently of PC, C11 and the finite set.  In the R^12 reading the escapes are classified: integral matter needs fractional source weight; the minimal such pattern is Q60's (1,1,2,2) with source charge +-2.

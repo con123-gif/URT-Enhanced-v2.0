@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-07T09:08:43Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-07T09:21:29Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-07 08:35 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the I_h selection (PARTIAL by scope); no other movement sinc |
-| s1 | idle | P1.4i (Hopf route), pending the Lead's call. P1.4h shows that C10 with integral, A5-covariant gauge | 2026-12-07 08:27 UTC — s1 — P1.4h — OBSTRUCTION + CLASSIFICATION — C10, C12, C13 on the Hopf finite set: C13 and C12 cut nothing (the dresse |
+| s1 | idle | P1.4j (Hopf route, cover reading only), pending the Lead's/Con's call on the datum below. P1.4i shows that | 2026-12-07 09:20 UTC — s1 — P1.4i — OBSTRUCTION + CLASSIFICATION — C10 at every degree: the central element ε = (2π/12)(1,…,1) of the compac |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 items 1 (FR | 2026-12-07 08:35 UTC — s2 — P2.3 — OBSTRUCTION — the consolidated c obstruction: K_c is a commuting pencil, so spectral principles see only  |
 | s3 | idle | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
 | s4 | idle | P4 (c), from containment to generation. Lie{N_τ, W} = S = so(ι₃) ⊕ so(E₉ ⊕ O₇) (123) contains | Superseded RESUME (2026-12-07 04:05), kept for reference |
@@ -40,6 +40,7 @@ Paused: **False**
 | `2026-12-07_s1_hopf_pc4_c_real_points` | s1 | P1.4g | obstruction | pending | ✅ pass |
 | `2026-12-07_s1_hopf_joined_c10_c12_c13` | s1 | P1.4h | obstruction | pending | ✅ pass |
 | `2026-12-07_s1_hopf_fibre_star_c3` | s1 | P1.4f | classification | pending | ✅ pass |
+| `2026-12-07_s1_hopf_central_element_c10` | s1 | P1.4i | obstruction | pending | ✅ pass |
 | `2026-12-07_lead_review_s4_ih_selection_face_su2` | lead | P4.3 | review | n/a (this is the review); verdict sets `s4.ih_selection_face_su2` to `partial` | ✅ pass |
 | `2026-12-07_lead_review_s4_a5_stable_su3_census` | lead | P4.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-06_s4_vc_full_family_stabiliser` | s4 | P4.3 | obstruction | pending | ✅ pass |
@@ -100,4 +101,4 @@ Paused: **False**
 | `redteam-rerun66-gate-a-ledger` | redteam | pass | 294.3 s | 0 | Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 unde |
 | `s1-pc4-c11-groebner` | s1 | timeout | 18000.0 s | None | P1.4f(i): do C (charge conjugation) and C11-Q60 cut the 2-dim PC_4 families (farm s1-pc4-g |
 | `s1-pc4-groebner-dim` | s1 | pass | 1165.6 s | 0 | P1.4e follow-up: the global Krull dimension of PC_4 (product compatibility on the charge + |
-| `s4-pencil-jump-set-f` | s4 | running |  |  | P4.3 (Lead directive 04:30, anti-grind): the exact jump set F = {tau : dim Lie{N_P + tau N |
+| `s4-pencil-jump-set-f` | s4 | pass | 26.0 s | 0 | P4.3 (Lead directive 04:30, anti-grind): the exact jump set F = {tau : dim Lie{N_P + tau N |
