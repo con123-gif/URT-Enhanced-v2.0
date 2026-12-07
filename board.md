@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-07T08:28:15Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-07T08:29:39Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-07 08:35 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the I_h selection (PARTIAL by scope); no other movement sinc |
-| s1 | working since 2026-12-07T08:07:29Z | P1.4h (Hopf route). Finish the classification of PC₄ ∧ C ∧ C11-Q60, then find the premise that supplies PC on | 2026-12-07 04:28 UTC — s1 — P1.4g — OBSTRUCTION + LEMMA — PC₄ ∧ C ∧ C11-Q60 does not fix the 2I metric: 14 Krawczyk-certified C-real orbits  |
+| s1 | idle | P1.4i (Hopf route), pending the Lead's call. P1.4h shows that C10 with integral, A5-covariant gauge | 2026-12-07 08:27 UTC — s1 — P1.4h — OBSTRUCTION + CLASSIFICATION — C10, C12, C13 on the Hopf finite set: C13 and C12 cut nothing (the dresse |
 | s2 | working since 2026-12-07T08:22:27Z | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 item 1 (FR | 2026-12-07 04:35 UTC — s2 — P2.3 — CLASSIFICATION — the frame rule is the signed count of in-frame time shifts; its sign-free part is "the t |
 | s3 | working since 2026-12-07T04:36:12Z | **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic | 2026-12-06 22:49 UTC — s3 — P3.2c — OBSTRUCTION — the joint clock–history defect S_f⊗I − a·I⊗(Q₂/2) carries no H term with a fixed coefficie |
 | s4 | idle | P4 (c) on the face space. Of the two named su(2) principles, (GI) is now shown to depend on the | Superseded RESUME (2026-12-06 23:16), kept for reference |
@@ -35,6 +35,7 @@ Paused: **False**
 | `2026-12-07_s2_gate_a_soft_lines_hecke` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-07_s2_gate_a_frame_rule` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-07_s1_hopf_pc4_c_real_points` | s1 | P1.4g | obstruction | pending | ✅ pass |
+| `2026-12-07_s1_hopf_joined_c10_c12_c13` | s1 | P1.4h | obstruction | pending | ✅ pass |
 | `2026-12-07_s1_hopf_fibre_star_c3` | s1 | P1.4f | classification | pending | ✅ pass |
 | `2026-12-07_lead_review_s4_ih_selection_face_su2` | lead | P4.3 | review | n/a (this is the review); verdict sets `s4.ih_selection_face_su2` to `partial` | ✅ pass |
 | `2026-12-07_lead_review_s4_a5_stable_su3_census` | lead | P4.3 | review | n/a (this is the review) | ✅ pass |

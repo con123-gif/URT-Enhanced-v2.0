@@ -1,0 +1,52 @@
+0  re-execute P1.4g (s1.hopf_pc4_c_real_points) and build on its namespace
+  ok    P1.4g certificate re-executed in this run: 12 checks, 0 failures (14 Krawczyk boxes, 9 embedded polynomials PC4_0..5, a, b, s; 4 exact pullback representatives)
+A  exact over Q: the chi_4-isotypic part of C(2I) is the L = 15 eigenspace, 4 per charged sheet
+  ok    the 120 archived icosians are distinct exact points of Z[sqrt5]/4 and the archived table is their quaternion product (14400 entries): G = 2I, exactly
+  ok    archived zi = <z>: Re z = phi/2, the powers z^k in order, order 10 (the Hopf fibre generator of Q55)
+  ok    chi_4(g) := 4, 0, 1, -1 for |Re g| = 1, 0, 1/2, {phi/2, 1/(2phi)} (A5 classes 1, 2, 3, 5+5; class sizes 2, 30, 40, 48 in 2I): sum chi_4^2 = 120 and sum chi_4 = 0, so chi_4 is an irreducible character of 2I (the A5 irrep 4, -1 trivial)
+  ok    E4 = N4/30 with N4[q, r] = chi_4(q r^-1) is idempotent (N4^2 = 30 N4) of trace 16: the chi_4-isotypic projector of the left regular representation (rank 16 = 4 x 4)
+  ok    A = sum_{c in C_phi} R(c) (12 icosians with Re = phi/2) is symmetric and A E4 = -3 E4, i.e. L_600 E4 = 15 E4 exactly (the central character 12 chi_4(c)/4 = -3 of Q55)
+  ok    rank(L_600 - 15) = 104 over Q: ker(L - 15) = im E4 exactly (dimension 16)
+  ok    tr(E4 R(z^k)) = 4 chi_4(z^k) = 16, -4, -4, -4, -4, 16, -4, -4, -4, -4; inverting over the charges (arb), im E4 has dimension 4 on each sheet n = 2, 4, 6 = -4, 8 = -2 (f(qz) = zeta^-n f(q)) and 0 on the other six sheets
+  ok    C_phi meets the fibre <z> in exactly {z, z^-1}: on the single-coset section delta_{n,i} (delta(q_i z^t) = zeta^{-nt}, the joint eigenvector of Q55's local U(1)^12 on sheet n) one has (L delta)(q_i) = 12 - zeta^n - zeta^-n
+  ok    (L delta_{n,i})(q_i) = 12 - 2cos(pi n/5) in {11.38.., 13.61..} != 15 for n = +-2, +-4 (|zeta^n + zeta^-n| <= 2 < 3): no delta_{n,i} lies in ker(L - 15) = im E4, for any of the 48 (sheet, vertex) pairs
+B  C10: gauge covariance of the joined operator (Schur relaxation, both Ward orders) on the finite set
+  ok    B1: the sheet charges 2, -2, 4, -4 are pairwise distinct mod 12 (2, 10, 4, 8), so the effective charges e_n = n + 12 c_n (A5-covariant integral matter shifts, c_n in Z) are pairwise distinct; the inert-source repair c_n = -n/12 is not integral (n/12 not in Z): it is not a character of the compact torus U(1)^12
+  ok    the embedded z is a root of Phi_10 = x^4 - x^3 + x^2 - x + 1; substituting z = exp(i pi/5)
+        sheets +2, -2: Groebner basis of 6 elements; least powers in the ideal {'l2': 2, 'm2': 2, 'ln2': 2, 'mn2': 2}
+        sheets +2, +4: Groebner basis of 10 elements; least powers in the ideal {'l2': 3, 'm2': 3, 'l4': 2, 'm4': 2}
+        sheets +2, -4: Groebner basis of 5 elements; least powers in the ideal {'l2': 2, 'm2': 2, 'ln4': 1, 'mn4': 1}
+        sheets -2, +4: Groebner basis of 5 elements; least powers in the ideal {'ln2': 2, 'mn2': 2, 'l4': 1, 'm4': 1}
+        sheets -2, -4: Groebner basis of 10 elements; least powers in the ideal {'ln2': 3, 'mn2': 3, 'ln4': 2, 'mn4': 2}
+        sheets +4, -4: Groebner basis of 4 elements; least powers in the ideal {'l4': 1, 'm4': 1, 'ln4': 1, 'mn4': 1}
+  ok    B2: for each of the 6 pairs of charged sheets, PC_4 restricted to lifts supported on that pair has a power of every coordinate in its ideal: the only solution is T = 0 (re-verifies P1.4f item 2 from P1.4g's embedded PC_4)
+  ok    the Gram coefficients split with no cross terms: a = a2 + a4, b = b2 + b4, s = s2 + s4, a2, b2, s2 in the sheet +-2 coordinates only and a4, b4, s4 in the +-4 ones (sheets are orthogonal): Gram_count(P_|2| T)|_H8 = a2 P3 + b2 P5 + s2 S
+  ok    on every certified box the six channel coefficients a2, b2, s2, a4, b4, s4 enclose real values (C slice)
+  ok    B3: at all 14 certified orbits, T^dag P_|2| T = (a2 P3 + b2 P5 + s2 S)/a (native, c = d/a) has eigenvalues nu_+- = [(a2 + b2)/2 +- sqrt(((a2 - b2)/2)^2 + 15 s2^2)]/a with 0 < nu_- < nu_+ < 1 (arb): not a projector, so im T is not even graded by |n|; C10 fails at each orbit for every charge assignment whose effective charges separate the |2| sheets from the |4| sheets, in particular for every integral A5-covariant one (B1)
+        A1: a = 3.7726744975  nu_+ = 0.8044030506  nu_- = 0.4649685368  omega_|2| = 5.077486349548
+        A2: a = 3.7726744975  nu_+ = 0.8044030506  nu_- = 0.4649685368  omega_|2| = 5.077486349548
+        P1: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000
+        P2: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000
+        N1: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387
+        N2: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387
+        P3: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000
+        N3: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387
+        P4: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000
+        N4: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387
+        B1: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939
+        B2: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939
+        D1: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065
+        D2: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065
+C  C13 / C12: the charge-resolved residue weight omega_|2| = tr T^dag P_|2| T on the certified orbits
+  ok    exact, at the 4 pullback representatives (P1.4e, c = d/6): (a2, b2, s2) = (3 + 3 sqrt5/5, 3 - sqrt5, 0) on two orbits and the Galois conjugate (3 - 3 sqrt5/5, 3 + sqrt5, 0) on the other two; so omega_|2| = 4(a2 + b2)/6 = 4 - 4 sqrt5/15 resp. 4 + 4 sqrt5/15, and T^dag P_|2| T has eigenvalues {(5 + sqrt5)/10, (3 - sqrt5)/6} resp. {(5 - sqrt5)/10, (3 + sqrt5)/6}
+  ok    omega_|2| takes exactly 6 distinct values on the 14 certified orbits (classes {A1,A2}, {P1,P3}, {P2,P4}, {N1..N4}, {B1,B2}, {D1,D2}; equal to 1e-30 within a class, separated by > 1e-3 between classes)
+  ok    the certified boxes P1 (and P3) carry omega_|2| = 4 - 4 sqrt5/15 and P2 (and P4) carry 4 + 4 sqrt5/15, matching the exact pullback values: even PC_all (the 20 pullbacks) leaves the charge-resolved residue two-valued
+  ok    0 < omega_|2| < 8 at every certified orbit (omega_|4| = 8 - omega_|2| > 0): the charge-resolved residues on both channels are non-zero, so C13 (a non-zero residue) holds on every channel and cuts nothing
+
+OBSTRUCTION + CLASSIFICATION CERTIFIED (20 checks, 9.7 s), exact over Q and Q(zeta_10) + arb:
+(1) every A5 lift lands in ker(L - 15) = im E4 (16-dim, 4 per charged sheet); with C11-Q60 (T^dag T = P_h) the
+    dressed source propagator [E - K_s - g^2 P_h/(E - 15)]^-1 and the whole joined spectrum are T-independent
+    (proof in RESULT.md): C13 cannot cut PC_4 & C & C11-Q60, and C12 leaves g free;
+(2) C10 with integral, A5-covariant gauge charges empties the set (B1 + B2, and directly at all 14 orbits by B3);
+    it survives only with the fractional inert-source charge n/12 per site (not a torus character);
+(3) the charge-resolved residue weight omega_|2| takes 6 distinct values on the 14 orbits, 2 on the 20 pullbacks.

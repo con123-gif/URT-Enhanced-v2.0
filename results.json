@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T08:28:15Z",
- "run_id": "47779968515",
- "sha": "6142ca4b252fed3f5f2c1a3d9017b9c0b8d0c1e9",
+ "time": "2026-12-07T08:29:39Z",
+ "run_id": "47780314037",
+ "sha": "0c4d4133dd365096696075ba97514b129742b83e",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
-   "tail": "team structure: 8 lanes, 56 checks, 4 jobs, 0 violations",
-   "run_id": "47779968515",
+   "wall": 0.05,
+   "tail": "team structure: 8 lanes, 57 checks, 4 jobs, 0 violations",
+   "run_id": "47780314037",
    "carried": false
   },
   {
@@ -227,6 +227,20 @@
    "tail": "  ok    the 20 pullback lifts R_gF'P_h are pairwise distinct\n  ok    all 20 pullbacks R_gF'P_h satisfy PC on ALL four charged channels k = +-2, +-4 (12 equations, exact substitution over Q(zeta_10))\n  ok    exactly 5 of the 20 have mu = 0: they are P1.4d's per-sheet solutions lambda_n = zeta^{na} (g in <z><w>); the other 15 have mu != 0 on every sheet pair they occupy (non-per-sheet lifts)\n  ok    under the fibre Z5 the 20 pullbacks form exactly 4 free orbits of 5\n  ok    charge conjugation C (lambda_-n = conj lambda_n, mu_-n = conj mu_n) holds on all 20 (R_gF' is real)\n        representative (face 0): lambda_2 = 1 + 1/2 z^2 + -1/2 z^3, mu_2 = -1/5 + 2/5 z^1 + -1/10 z^2 + 3/10 z^3; lambda_4 = 1/2 + -1/2 z^2 + 1/2 z^3, mu_4 = -1/10 + 1/5 z^1 + -3/10 z^2 + -1/10 z^3\n        representative (face 2): lambda_2 = -1/2 + -3/2 z^2 + 3/2 z^3, mu_2 = -1/10 + 1/5 z^1 + -3/10 z^2 + -1/10 z^3; lambda_4 = 1 + 3/2 z^2 + -3/2 z^3, mu_4 = 1/5 + -2/5 z^1 + 1/10 z^2 + -3/10 z^3\n        representative (face 19): lambda_2 = -1/2 + 1/2 z^2 + -1/2 z^3, mu_2 = 1/10 + -1/5 z^1 + 3/10 z^2 + 1/10 z^3; lambda_4 = -1 + -1/2 z^2 + 1/2 z^3, mu_4 = -1/5 + 2/5 z^1 + -1/10 z^2 + 3/10 z^3\nF  Jacobian ranks over Q(zeta_10) (realification: Q-rank = 4 x K-rank); C11-Q60 on the 20 pullbacks\n        ranks (PC_all, PC_4) at the 4 orbit representatives [5, 0, 1, 2]: [(8, 6), (8, 6), (8, 6), (8, 6)]; at T = 0: (8, 4)\n  ok    PC_all (12 equations, 8 unknowns): Jacobian rank 8 at every one of the 20 pullbacks (fibre covariance carries the rank along each orbit) and at T = 0: all 21 are ISOLATED, simple (multiplicity-1) solutions\n  ok    PC_4 (6 equations, 8 unknowns): Jacobian rank 6 at all 20 pullbacks: through each passes a smooth 2-dimensional family of PC_4 solutions (and by Krull every component of the PC_4 zero set has dimension >= 2)\n  ok    <T y, T y'>_count(2I) = 6 <y, y'>_count(faces) for all 20 pullbacks (R_g permutes 2I): in metrics (c, d), C11-Q60 (sum_n T_n^dag T_n = P_h) holds iff c = d/6, on every PC_all solution found\nG  Groebner bases over K = Q(zeta_10) (sympy algebraic field, zeta = e^{i pi/5}), grevlex\n        PC_all: reduced Groebner basis of 36 elements (14.7 s); pure powers [2, 2, 2, 2, 2, 2, 2, 3]; standard monomials 21\n  ok    PC_all is zero-dimensional with dim_K K[l, m]/I = 21: exactly 21 complex solutions counted with multiplicity. The 21 certified points (T = 0 and the 20 pullbacks) are distinct and simple, so they are ALL the solutions: PC_all <=> T = 0 or T = R_gF'P_h for one of the 20 cosets g<w> (complete classification)\n\nCLASSIFICATION CERTIFIED (34 checks, 124.9 s), exact over Q(zeta_10) on the archived 2I/Q55 data:\n(1) Hom_A5(H8, C(2I)) has the basis {P_nF'P_h, P_nF'XP_h}, n = +-2, +-4 (dim 8): the general lift;\n(2) PC_k on it is 3 quadratic equations per channel; all coordinates exact (4 channels x 3 sheet pairs);\n(3) the 20 pullbacks R_gF'P_h along q -> fof(qg) (g in 2I/<w>) solve PC on all channels +-2, +-4; 5 are\n    P1.4d's per-sheet T_a, 15 are not (mu != 0); 4 free Z5-orbits; all satisfy C and give c = d/6 under C11-Q60;\n(4) PC_all: these 20 and T = 0 are isolated simple solutions (Jacobian rank 8), and they are ALL of them\n    (Groebner basis over Q(zeta_10): zero-dimensional, 21 standard monomials);\n(5) PC_4 (channels +-4 only, P1.4d's premise): smooth 2-dim families through all 20 (rank 6; Krull dim >= 2).",
    "run_id": "47716895696",
    "carried": true
+  },
+  {
+   "id": "s1.hopf_joined_c10_c12_c13",
+   "lane": "s1",
+   "problem": "P1.4h",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-07_s1_hopf_joined_c10_c12_c13",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 10.24,
+   "tail": "        P1: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000\n        P2: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000\n        N1: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        N2: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        P3: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000\n        N3: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        P4: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000\n        N4: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        B1: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939\n        B2: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939\n        D1: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065\n        D2: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065\nC  C13 / C12: the charge-resolved residue weight omega_|2| = tr T^dag P_|2| T on the certified orbits\n  ok    exact, at the 4 pullback representatives (P1.4e, c = d/6): (a2, b2, s2) = (3 + 3 sqrt5/5, 3 - sqrt5, 0) on two orbits and the Galois conjugate (3 - 3 sqrt5/5, 3 + sqrt5, 0) on the other two; so omega_|2| = 4(a2 + b2)/6 = 4 - 4 sqrt5/15 resp. 4 + 4 sqrt5/15, and T^dag P_|2| T has eigenvalues {(5 + sqrt5)/10, (3 - sqrt5)/6} resp. {(5 - sqrt5)/10, (3 + sqrt5)/6}\n  ok    omega_|2| takes exactly 6 distinct values on the 14 certified orbits (classes {A1,A2}, {P1,P3}, {P2,P4}, {N1..N4}, {B1,B2}, {D1,D2}; equal to 1e-30 within a class, separated by > 1e-3 between classes)\n  ok    the certified boxes P1 (and P3) carry omega_|2| = 4 - 4 sqrt5/15 and P2 (and P4) carry 4 + 4 sqrt5/15, matching the exact pullback values: even PC_all (the 20 pullbacks) leaves the charge-resolved residue two-valued\n  ok    0 < omega_|2| < 8 at every certified orbit (omega_|4| = 8 - omega_|2| > 0): the charge-resolved residues on both channels are non-zero, so C13 (a non-zero residue) holds on every channel and cuts nothing\n\nOBSTRUCTION + CLASSIFICATION CERTIFIED (20 checks, 9.7 s), exact over Q and Q(zeta_10) + arb:\n(1) every A5 lift lands in ker(L - 15) = im E4 (16-dim, 4 per charged sheet); with C11-Q60 (T^dag T = P_h) the\n    dressed source propagator [E - K_s - g^2 P_h/(E - 15)]^-1 and the whole joined spectrum are T-independent\n    (proof in RESULT.md): C13 cannot cut PC_4 & C & C11-Q60, and C12 leaves g free;\n(2) C10 with integral, A5-covariant gauge charges empties the set (B1 + B2, and directly at all 14 orbits by B3);\n    it survives only with the fractional inert-source charge n/12 per site (not a torus character);\n(3) the charge-resolved residue weight omega_|2| takes 6 distinct values on the 14 orbits, 2 on the 20 pullbacks.",
+   "run_id": "47780314037",
+   "carried": false
   },
   {
    "id": "s1.hopf_pc4_c_real_points",
@@ -730,7 +744,7 @@
    "wall": 2.7,
    "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 1052 checks in 2.6 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "47779968515",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.pencil_jump_algebras",
@@ -786,7 +800,7 @@
    "wall": 218.13,
    "tail": "ok  Lie hom check on all 9 pairs for (a,b,c) = (1/2, sqrt(7/3200 - 3*sqrt(5)/3200), -9/8 - 3*sqrt(5)/8)\nok  Lie hom check on all 9 pairs for (a,b,c) = (1, 0, 0)\nok  Lie hom check on all 9 pairs for (a,b,c) = (1, 0, -9/8 - 3*sqrt(5)/8)\nok  exactly 3 of the 7 are I_h-stable (b = 0, since P f2 P = -f2 and images are distinct)\nok  the other 4 form 2 P-swapped pairs b <-> -b\nok  an su(2) of the 7 kills constants iff b = 0 (iff I_h-stable)\nok  proj_z fixes f1, f2, f3\nok  proj_z N_P(e1) lies in <f1,f2,f3>(e1)\nok  proj_z N_P = (2) f1 + (0) f2 + (1) f3 on all of R^3\nok  proj_z N_P has no f2 part and both f1, f3 parts non-zero\nok  proj_z N_P is not a subalgebra direction\nok  proj_z N_Q(e1) lies in <f1,f2,f3>(e1)\nok  proj_z N_Q = (-1 + sqrt(5)) f1 + (0) f2 + (23/4 + 11*sqrt(5)/4) f3 on all of R^3\nok  proj_z N_Q has no f2 part and both f1, f3 parts non-zero\nok  proj_z N_Q is not a subalgebra direction\nok  (VC) on the full N_P: no su(2) of the 7\nok  (VC) on proj_z N_P: exactly one su(2), the diagonal (a,b,c) = (1, 0, -9/8 - 3*sqrt(5)/8)\nok    it is a = 1/al, c = 1/mu: the diagonal f1/al + f3/mu (N_P)\nok  (VC) on the full N_Q: no su(2) of the 7\nok  (VC) on proj_z N_Q: exactly one su(2), the diagonal (a,b,c) = (1, 0, -9/8 - 3*sqrt(5)/8)\nok    it is a = 1/al, c = 1/mu: the diagonal f1/al + f3/mu (N_Q)\nok  Lie{pentagons} has dimension >= 171 mod 999983; all kill 1 and are antisymmetric, so = so(1^perp) = so(19)\nok  Lie{pentagrams} has dimension >= 171 mod 999983; all kill 1 and are antisymmetric, so = so(1^perp) = so(19)\nok  Lie{both} has dimension >= 171 mod 999983; all kill 1 and are antisymmetric, so = so(1^perp) = so(19)\nPASS 59 checks, 217.8 s",
    "run_id": "47779968515",
-   "carried": false
+   "carried": true
   }
  ],
  "registry_problems": []
