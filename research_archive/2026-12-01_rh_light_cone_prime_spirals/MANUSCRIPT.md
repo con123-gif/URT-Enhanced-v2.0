@@ -1305,3 +1305,14 @@ For uniform half-line hopping J and real nonconstant contact g with finite Fouri
 Author-only ten finite DOP853 prescribed-contact runs, max action error 2.84930326e-8, work ledger 2.01074640e-7, flux ledger 2.77055906e-8. Fine final local action static .972363673, fundamental 1.28086296e-6, third .000187777570, power 1.47744124e-6, random 1.63381873e-6. One seed, selected parameters, prepared state, size/step jointly varied, finite windows, no independent CI/lab, autonomous corollary analytic only.
 
 I107 pending. [I140](INTEGRATION_I140_INFINITE_HARMONIC_TAILS.md) finite-window perturbation bounds and fully reciprocal mechanical tests, pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I140 manager audit integration — finite-window infinite-tail bounds (2026-12-07)
+
+Source: [BOARD M142](BOARD.md), blob e7e2607e94f9bea373814dbd0c9244e7a9faa49b, ACCEPT scoped analytical results; [I140](INTEGRATION_I140_INFINITE_HARMONIC_TAILS.md), blob 9aa41f4440b83c482fa30f46b859c6db605490d9, commit 25529f249be28781c2356e963625fda3ad1d1ea0. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+For unit initial action and two contacts differing uniformly by epsilon, Duhamel gives state difference <=t epsilon and mean local action <=min(1,||A_T||+T epsilon). Qualifying I139 finite-bandwidth truncation has ||A_(N period)||->0 by compact trace-class observation and Wiener Hilbert-Schmidt Cesaro estimate. No rate or spectral robustness at fixed epsilon. Conditional actual periodic autonomous displacement satisfies off-resonant coefficient bound kappa min(1,||A_T||+T epsilon)/(M |O_m²-n² O²|). Free sinusoidal displacement A sin(Ot) under tanh contact gives positive odd sine coefficients and geometric tail <=kappa A r0^(L+1), r0=A²/(sqrt((pi/2)²+A²)+pi/2)². No proof of autonomous periodicity or point-spectrum absence for full infinite harmonics.
+
+Author-only 16 DOP853 runs, maximum action/H-work/flux errors 3.15260740e-9 / 2.22478747e-8 / 3.06548091e-9. Fine final local action autonomous M1 .000120334252, M4 .000193598883, free .02378010, static .972363673. Different initial mechanical energies across masses, size/step co-varied, finite windows, one seed, no independent replay/CI/lab. No arithmetic law.
+
+I107 pending. [I141](INTEGRATION_I141_WEAK_FLOQUET_BRANCH.md) derives a no-continuation condition for a localized static eigenbranch even with infinite Fourier support, and tests a dark radiation channel; manager audit pending, NOT promoted. P1/G1 OPEN.
