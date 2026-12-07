@@ -1,0 +1,8 @@
+id = "s1-pc4-c11-groebner"
+lane = "s1"
+question = "P1.4f(i): do C (charge conjugation) and C11-Q60 cut the 2-dim PC_4 families (farm s1-pc4-groebner-dim: dim exactly 2) to finitely many points, and which c do they allow? System over Q(zeta_10), conj lambda_n -> lambda_{-n}: PC_4 (6 quadrics) + C11-Q60 shape {a - b, s} (certified Part J of s1.hopf_fibre_star_c3) + t*a - 1 (a != 0, t = c/d). Exit 0 = zero-dimensional: finitely many points, and the norm of the characteristic polynomial of t lists every possible c/d (1/6 at the 20 pullbacks; any other root = a PC_4 lift with a different 2I metric). Exit 3 = positive-dimensional: C + C11-Q60 leave a family, so c is not fixed by PC_4."
+command = "python claude_team/results/2026-12-07_s1_hopf_fibre_star_c3/groebner_pc4_c11.py"
+timeout_minutes = 300
+outputs = ["claude_team/results/2026-12-07_s1_hopf_fibre_star_c3/out/*"]
+priority = 5
+created = "2026-12-07T03:22:58Z"

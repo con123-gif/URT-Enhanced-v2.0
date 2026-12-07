@@ -1,0 +1,7 @@
+id = "s1.hopf_fibre_star_c3"
+lane = "s1"
+problem = "P1.4f"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

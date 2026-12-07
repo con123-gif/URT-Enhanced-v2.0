@@ -11,29 +11,27 @@
   C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
 
 ## RESUME HERE
-- Current target: P1.4f (Hopf route): the PC₄ families and the choice among the 20 pullbacks. (i) Parametrise the smooth
-  2-dim PC₄ families through T_a and decide whether C + C11-Q60 cut them to finitely many points (and which c they allow).
-  (ii) State C3 (charge matching under the fibre) on the general lifts and test whether it picks the per-sheet five among the
-  20 PC_all solutions. The J-reading decision is still the Lead's (REQUEST of 13:20).
-- Last completed step: P1.4e, in `claude_team/results/2026-12-06_s1_hopf_general_lift_pc/` (check `s1.hopf_general_lift_pc`,
-  sandbox exit 0, 34 checks, 86.5 s). CLASSIFICATION + OBSTRUCTION. (1) {P_nF′P_h, P_nF′XP_h} (n = ±2, ±4) is a basis of
-  Hom_A5(H8, C(2I)) (dim 8). (2) PC_k = 3 quadrics per channel, exact over ℚ(ζ₁₀), fibre-covariant. (3) THEOREM: the 20
-  pullbacks R_gF′P_h along q ↦ fof(qg) (g ∈ 2I/⟨w⟩) satisfy PC on all channels ±2, ±4 (Schur proof; all 20 by exact
-  substitution). 5 are P1.4d's T_a (μ = 0), 15 are not (3 more ℤ5-orbits). All satisfy C and give c = d/6 under C11-Q60.
-  (4) COMPLETE: PC_all Jacobian rank 8 at all 20 and at 0, and the Gröbner basis over ℚ(ζ₁₀) is zero-dimensional with 21
-  standard monomials, so PC_all ⟺ T = 0 or T = R_gF′P_h. (5) PC₄ (±4 only) Jacobian rank 6 there, so smooth 2-dim families
-  pass through every T_a (Krull: every PC₄ component has dim ≥ 2): P1.4d's discreteness is a per-sheet artefact.
-- Open uncertainty: (v) NEW: the global dimension of PC₄ (farm job `s1-pc4-groebner-dim`). (w) NEW: C, C11-Q60 on the PC₄ families (c not computed there). (x) NEW: which of the 20
-  pullbacks is meant: C3 (charge matching) is the candidate that keeps only the fibre-adapted five. Carried: (t) PC is a
-  premise (R2/C6 as a C(faces)-module map is the native candidate). (u) PC vs the J-reading. (o) the P1.3f lemma covers only
-  types E and I. (p) The tied directions surviving P1.3e are not in 𝒦₁. (a) C3′ not derived. (m) ±J not fixed natively. (n) the
-  L = 15 projection vs the type-5 leak. (l) Prop. 4 of P1.4a covers only MAP_SPEC readings (a)–(e). v61 route: (d)–(k) as before.
-- Pending jobs: `s1-pc4-groebner-dim` (queued 2026-12-06 23:29; Krull dimension of PC₄ over ℚ(ζ₁₀); exit 0 = dim 2,
-  exit 3 = a larger component). Read `compute/s1-pc4-groebner-dim/` first next session.
-- Next: read the farm result. Then P1.4f(ii) (cheap, exact): find the property separating the per-sheet five (g ∈ ⟨z⟩⟨w⟩)
-  from the other 15 pullbacks. First test: does q ↦ fof(qg) map every Hopf fibre q⟨z⟩ onto the same face set as fof
-  (fof(q⟨z⟩g) = fof(q⟨z⟩) for all q)? Check all 20 g, then whether that is a reading of C3. Then (i): PC₄ ∧ C near T_0
-  (3 complex equations in 4 complex unknowns), by an exact parametrisation if one exists, else as a farm Gröbner job.
+- Current target: P1.4g (Hopf route): the finite set PC₄ ∧ C ∧ C11-Q60 and the premise that picks the per-sheet five.
+  (i) Read farm job `s1-pc4-c11-groebner`: the norm of the characteristic polynomial of t = c/d on PC₄ + {a − b, s} + ta − 1.
+  Decide which roots carry real (C) points, i.e. whether any PC₄ lift with C + C11-Q60 has c ≠ d/6. (ii) Test whether "the lift is
+  induced by a Hopf-compatible A5-map 2I → faces with identity base map" (= g ∈ ⟨z⟩⟨w⟩) is a reading of MAP_SPEC R2/C6.
+- Last completed step: P1.4f, in `claude_team/results/2026-12-07_s1_hopf_fibre_star_c3/` (check `s1.hopf_fibre_star_c3`, sandbox
+  exit 0, 18 checks, 94.2 s, re-executing P1.4e in full). CLASSIFICATION + OBSTRUCTION + LEMMA. (1) φ_g: q ↦ fof(qg) keeps every
+  Hopf fibre on its own vertex star iff g ∈ ⟨z⟩⟨w⟩ (5 = exactly the per-sheet T_a). It sends fibres to some star iff
+  g ∈ N(⟨z⟩)⟨w⟩ (10; the extra 5 have the antipodal base map). The other 10 go to non-star bands. The 4 ℤ5-orbits are the 4
+  ⟨z⟩-orbits of faces. (2) C3 read as T σ(t) = R_{z^{kt}}T for an A5-commuting ℤ10 on H8 (k ≢ 0, 5) confines T to ≤ 2 charged
+  sheets. All 20 occupy all 4, and on every 2-sheet subspace PC₄ has only T = 0, so C3 ∧ PC₄ ⟹ T = 0. (3) The Gram on general
+  lifts is aP3 + bP5 + sS (no X part), so C11-Q60 ⟺ a = b = d/c, s = 0. (4) Sandbox only: PC₄ + {a − b, s} (complexified) is
+  zero-dimensional with 130 standard monomials, so PC₄ ∧ C ∧ C11-Q60 is finite.
+- Open uncertainty: (y) NEW: the real points of the finite set in (4) other than the 20, and their c (farm). (z) NEW: is the
+  identity-base-map property native (R2/C6)? (aa) NEW: C3 as recorded is incompatible with PC (linear ℤ10 readings). Antilinear or
+  nonlinear C3 readings are not covered. Lead/Con decision. Carried: (t) PC is a premise. (u) PC vs the J-reading (now subsumed:
+  the J-reading is one of the ℤ10 readings killed by item 2). (o), (p), (a), (m), (n), (l) and v61 route (d)–(k) as before.
+- Pending jobs: `s1-pc4-c11-groebner` (queued 2026-12-07 03:23; exit 0 = zero-dimensional and the c/d polynomial printed,
+  exit 3 = positive-dimensional). Read `compute/s1-pc4-c11-groebner/` first next session. `s1-pc4-groebner-dim` finished: exit 0,
+  dim PC₄ = 2, {λ₄, μ₄} a maximal independent set.
+- Next: read the farm result and factor the t-polynomial over ℚ(ζ₁₀). For each root, find the points by a lex basis or by
+  eliminating to (t, λ₄, μ₄), and test C exactly. Then (ii).
 - REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
   closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
   scalar). When P1 yields a gauge-invariant pole with a residue, please note it in `lanes/s3/NOTEBOOK.md`; no action needed now.
@@ -104,6 +102,28 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-07 03:30 UTC — s1 — P1.4f — CLASSIFICATION + OBSTRUCTION — of the 20 PC pullbacks exactly the per-sheet five keep every Hopf fibre on its own vertex star; every linear ℤ10 reading of C3 confines a lift to ≤ 2 sheets, where PC₄ has only T = 0; C + C11-Q60 cut PC₄ to finitely many points
+- Task: P1.4f from RESUME HERE, after reading farm job `s1-pc4-groebner-dim` (exit 0: dim PC₄ = 2, {λ₄, μ₄} independent).
+  Read as follows. (ii) First test the fibre-star property on all 20 g. Then state C3 on the real source H8 as an A5-commuting
+  ℤ10 action intertwined with the fibre, and test it against PC. (i) Cut the PC₄ families with C + C11-Q60 through the exact Gram
+  decomposition, complexified (conj λ_n → λ₋ₙ), rather than by a local parametrisation.
+- Statement: (1) φ_g keeps every fibre on its own star iff g ∈ ⟨z⟩⟨w⟩ (5, = μ = 0). It maps fibres onto some star iff
+  g ∈ N(⟨z⟩)⟨w⟩ (10; for g ∈ N ∖ ⟨z⟩ the base map is the antipodal involution, and the A5-self-maps of A5/C5 are ℤ2). The other 10
+  go to bands. The ℤ5-orbits of pullbacks are the ⟨z⟩-orbits of faces. (2) Lemma: End_A5(H8 ⊗ ℂ) = M₂(ℂ) (⟨χ,χ⟩ = 4), so
+  σ(1) = 1 ⊗ s has ≤ 2 eigenvalues. The R_{z^k} eigenvalues on sheets ±2, ±4 are distinct iff k ≢ 0, 5, so T lies in ≤ 2 sheets.
+  All 20 occupy 4 sheets, and PC₄ on each 2-sheet subspace has only T = 0 (powers of every coordinate in the ideal). So C3 ∧ PC₄
+  ⟹ T = 0. (3) Gram_count(T)|_H8 = aP3 + bP5 + sS, with the X part identically 0, so C11-Q60 ⟺ a = b = d/c, s = 0. At the 20,
+  a = b = 6. (4) Sandbox: PC₄ + {a − b, s} has a zero-dimensional Gröbner basis (112 elements, 130 standard monomials), so
+  PC₄ ∧ C ∧ C11-Q60 is finite. Its c values are on the farm.
+- Evidence: check `s1.hopf_fibre_star_c3`. Executed in the sandbox (exit 0, 18 checks, 94.2 s, including P1.4e's 34 checks
+  re-executed) and via `team_ci.py run --only` (pass, 140.45 s under CPU contention). Item 4: scratch sandbox run (330 s), not in
+  the gated check. Farm job `s1-pc4-c11-groebner` queued (saturated by a ≠ 0, t = c/d, the char-poly norm via flint). Team CI:
+  see the follow-up line.
+- Dead ends: "C3 picks the per-sheet five" is false in every linear ℤ10 reading: it excludes all 20, and also the PC₄ families.
+  "Hopf-fibre compatibility alone picks the five" is false: the antipodal orbit also maps fibres to stars, so the identity base
+  map is needed. Pickling sympy expressions with str() breaks the symbols named `l-2`; use srepr. No shared-Queue item taken.
+- Next: read `s1-pc4-c11-groebner`; then test the identity-base-map premise against R2/C6 (see RESUME HERE).
 
 ### 2026-12-06 23:30 UTC — s1 — P1.4e — CLASSIFICATION — on the general A5 lifts, PC on all charged channels holds exactly for T = 0 and the 20 pullbacks along q ↦ fof(qg) (complete), all with c = d/6; PC on ±4 alone opens into smooth 2-dim families
 - Task: P1.4e from RESUME HERE. Read as follows. Classify PC on the general lifts T_n = λ_nP_nF′P_h + μ_nP_nF′XP_h
