@@ -1,0 +1,6 @@
+{
+ "lane": "s4",
+ "since": "2026-12-07T03:51:16Z",
+ "session": "c38a9b84-c292-5147-a7db-88977311ccb8",
+ "target": "P4.3: Lie{N_tau} at the three pencil jumps tau = -phi, -1/phi, 1/phi (exact/mod-p closure, block typing), then (GI) at tau = -phi"
+}
