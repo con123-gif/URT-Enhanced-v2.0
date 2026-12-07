@@ -12818,3 +12818,61 @@ Independent audit I133: ACCEPT scoped analytic receiver prediction. R restricted
 Maintain nonoverlapping assignments from M134. Integration: promote I133 scope then model loaded reciprocal receiver back-action (distinct from Zero Exclusion native degeneracy). Critical Threshold: accept prior nodal-mode scope only; distinguish geometry evolution/compliant contact work from URT transverse nonlocal orbit. Prime Geometry homogeneous mixed-mode open traction; Cone Energy protected frequency ratios vs inertia; Arithmetic Spectrum independent microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion degeneracy/stability; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous broadband branch mixing; Exposition receiver/current/recurrence distinction; Audit M135 local current and translation-grid scope; Certification outstanding M128 impulse/window and M127 susceptibility. All 14 main records fetched, several stale; board-only coordination, no direct dispatch/live execution confirmation, no schedules changed.
 
 RESUME HERE: P1/G1 OPEN. Linear commensurate revival is destroyed at its first nominal period in the tested nonlinear preparations; weak high-mode transfer, no robust arithmetic hierarchy. Next manager move beyond weak KdV preparation: test an independently calibrated dispersive nonlinear medium with stronger endogenous scale formation and use actual energy current plus full field recurrence, not repeating prepared wave sweeps; distinguish finite-volume integer-mode revivals from physical scale invariance. No substantial fundamental discovery or decisive broad falsification; no notification. Previous research and protected workflows untouched.
+
+
+## Manager P-M136 — 2026-12-07: causal nonlinear field, early harmonic selection and signed energy transport
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic identities and finite local experiments; P1/G1 OPEN. Read AGENTS a45bff80, continuity 61459cfd, state 91e1c96f, log 4fccb595, protocol ca67d897 (latest portions), board b3962cfd2494c627edd85ea47eb79db6b0cb362d, all 14 main specialist records (latest portions) and I134 2904d0e7. Earlier M97 FPUT and M110 homogeneous scaling, M8/M9 sine-Gordon and M133–135 KdV are adjacent but not this massive real scalar field with independently calibrated onsite nonlinearities and local positive-energy flux. Historical/auxiliary retrieval incomplete; no native CI check or literature-priority claim.
+
+Exact model: real scalar field u on periodic length 2pi, u_tt-u_xx+u+b u^3+c u^5=0, b,c>=0. Dimensionless x=x_phys/ell, t=c_wave t_phys/ell; u=physical field/reference field amplitude. Energy density in common positive reference units e=(u_t²+u_x²+u²)/2+b u^4/4+c u^6/6, flux J=-u_t u_x, with physical flux unit c_wave times energy-density unit. Direct differentiation e_t+J_x=0 and |J|<=e by AM-GM; no prime labels, zeta inputs or URT assumption. Smooth data u(0,x)=0, u_t(0,x)=A cos x. Both material laws and linear comparator have identical initial physical energy (mean A²/4) and zero momentum. Taylor expand u=At cos x+O(t³). In the pure cubic-force model (b=1,c=0), the first generated third harmonic of the real field has coefficient -A³ t^5/80+O(t^7), since cos³ x=(3cos x+cos 3x)/4 and two integrations of t³ give t^5/20. In pure quintic-force model (b=0,c=1), the fifth coefficient is -A^5 t^7/672+O(t^9), since cos^5 x has fifth coefficient 1/16 and two integrations of t^5 give t^7/42. The linear spatial operator cannot generate a mode absent from initial data. Time oddness follows from uniqueness and u->-u; smooth local Taylor expansion sufficient. These are spatial harmonic onset laws, NOT temporal eigenfrequencies or prime selection. Reflection-even initial velocities keep the exact signed current at x=0 zero at all times, even while energy is transported elsewhere. A phase-randomized velocity with identical initial mode magnitudes, energy and zero momentum need not have this property; u initially zero so total momentum initially zero for every preparation. This provides a physical detector control, not a proof of generic chaos.
+
+Bench prediction: independently calibrate linear mass term, restoring nonlinearities and propagation speed; excite a velocity impulse at zero field with either a single spatial harmonic or matched power-law/random phases. Measure spatial harmonic onset, full field recurrence, local signed energy flux at the reflection center and spatial RMS flux. Change measured restoring law, not fit to spectrum. Finite sensor width, damping, higher-order constitutive terms, finite boundary, spatial resolution and initial-condition error are limiting factors. A phase-random control of matched energy is essential because the center-port null may be purely geometric. No laboratory data; nonlinear positive energy does not imply logarithmic or arithmetic spectrum.
+
+Executed container Python NumPy/SciPy /tmp/m136.py exit 0. Ten Fourier-Galerkin velocity-Verlet trajectories (M=24,48; grid 8M+2, timestep .008/.004, T=12, samples .04 apart). A=3; initial velocities single cosine, five-harmonic inverse-square amplitudes and same magnitudes seeded random phases. All initial mean energies 2.25. Linear, pure quartic and pure sextic potentials; power/random controls use quartic. Fine-resolution results rows (max relative sampled energy drift, maximum fraction of total energy in quadratic modal sector n>=6, maximum spatial rms J divided by initial mean energy, minimum sampled late-half quadratic return distance, center-port J standard deviation):
+linear 7.999865e-6,3.105922e-28,.499999520,.008137446,3.584108e-13
+quartic 1.290974e-5,9.107689e-5,.460056698,.134165985,3.376460e-13
+sextic 2.172979e-5,.000339875,.492630276,.297633650,2.915087e-13
+power 1.385069e-5,.002349404,.659324261,.370912342,2.964558e-13
+random 1.386317e-5,.001089124,.558320554,.346460126,.971840237.
+Max coarse relative energy drift 8.694725e-5. Pointwise flux bound checked at every sample; for truncated field the continuum local conservation identity is not pointwise exact because of projection, but the global Galerkin Hamiltonian is conserved in continuous time. Two independent short-time DOP853 integrations (same projected model, M=12), t=.02,.04,.08, measured third coefficient/t^5 [-.33740356,-.33711407,-.33595373] versus -.3375; fifth coefficient/t^7 [-.36141854,-.36083645,-.35853275] versus -.361607142857. Earliest relative errors <.000522; all programmed assertions passed. No strong scale cascade observed even with chosen stronger nonlinear amplitudes. No actual temporal spectral lines extracted, no logarithmic spectrum inference. Return distance is quadratic proxy and sampled minimum only; not a rigorous lower bound or full Hamiltonian distance. Changes in dt and cutoff confounded, no separate convergence rates, one random realization, selected material laws and amplitude, same physical model in both solvers, no independent CI/lab calibration.
+
+Executed replay:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(136);phase=rng.uniform(-np.pi,np.pi,5); A=3.; T=12.
+for M in [24,48]:
+ G=8*M+2;x=2*np.pi*np.arange(G)/G;k=np.fft.rfftfreq(G,1/G); filt=k<=M; target=A*A/4
+ def project(a):return np.fft.irfft(np.fft.rfft(a)*filt,n=G)
+ def dx(a):return np.fft.irfft(1j*k*np.fft.rfft(a),n=G)
+ def accel(u,b,c):return np.fft.irfft(-k*k*np.fft.rfft(u),n=G)-u-project(b*u**3+c*u**5)
+ for name,b,c in [('linear',0,0),('quartic',1,0),('sextic',0,1),('power',1,0),('random',1,0)]:
+  v=A*np.cos(x)
+  if name in ['power','random']:
+   v=sum(j**-2*np.cos(j*x+(phase[j-1] if name=='random' else 0)) for j in range(1,6));v*=np.sqrt(2*target/np.mean(v*v))
+  u=np.zeros(G);v0=v.copy();dt=.008 if M==24 else .004;steps=round(T/dt); a=accel(u,b,c);err=high=flux=0.;ret=10.;curr=[]
+  for i in range(steps):
+   v+=dt*a/2;u+=dt*v;a=accel(u,b,c);v+=dt*a/2
+   if (i+1)%round(.04/dt)==0:
+    ux=dx(u);e=.5*(v*v+ux*ux+u*u)+b*u**4/4+c*u**6/6;J=-v*ux
+    err=max(err,abs(e.mean()-target)/target);assert np.max(abs(J)-e)<1e-10
+    us=np.fft.rfft(u)/G;vs=np.fft.rfft(v)/G;high=max(high,np.sum(abs(vs[6:M+1])**2+(1+k[6:M+1]**2)*abs(us[6:M+1])**2)/target)
+    flux=max(flux,np.sqrt(np.mean(J*J))/target);curr.append(J[0])
+    if (i+1)*dt>=T/2:ret=min(ret,np.sqrt(np.mean((v-v0)**2+ux**2+u*u)/(2*target)))
+  assert err<.003
+  print(M,name,'energy drift',err,'high fraction',high,'rms flux/E',flux,'late sampled return',ret,'port std',np.std(curr),flush=True)
+G=128;k=np.fft.rfftfreq(G,1/G);x=2*np.pi*np.arange(G)/G;filt=k<=12
+for b,c,n,p,coef in [(1,0,3,5,-A**3/80),(0,1,5,7,-A**5/672)]:
+ def rhs(t,y):
+  u,v=y.reshape(2,G);return np.r_[v,accel(u,b,c)]
+ s=solve_ivp(rhs,(0,.08),np.r_[np.zeros(G),A*np.cos(x)],t_eval=[.02,.04,.08],rtol=1e-12,atol=1e-14,method='DOP853',max_step=.002)
+ assert s.success
+ vals=2*np.mean(s.y[:G,:]*np.cos(n*x)[:,None],axis=0)/s.t**p
+ print('early',n,coef,vals,flush=True);assert abs(vals[0]/coef-1)<.005
+~~~
+
+Independent audit I134: ACCEPT scoped analytical result. Direct C v, C²v, C³v give middle amplitude i g(l²-r²)a tau³/6; bipartite parity excludes even powers, ||a||²=1/2 gives coefficient /72. Right load -r a in C v gives i r a tau and quadratic onset. Reflection odd sector for matched links decouples into two-site load exchange with exact sine² action and stated power. Four-site determinant recurrence D_j=xD_(j-1)-link² D_(j-2) yields polynomial; positive roots satisfy product gr, sum of squares 2g²+r², so q+1/q>=2sqrt(2) by AM-GM, q>=1+sqrt(2). Equal links q=(3+sqrt(5))/2; variable links disprove universal ratio in this model only. H positivity follows norm bound and e=w+J, work units E0²/S. No independent numerical replay; I107 still pending.
+
+Maintain distinct assignments from M135: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold smooth reciprocal compliant contact; Cone Energy protected frequency ratios versus inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work (its latest main record 21024347 concerns charged complex-field exchange, distinct from real scalar local energy flux); Zero Exclusion native degeneracy/stability; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous broadband branch mixing. Integration: promote I134 scoped result and derive distributed reciprocal load spectral density, coordinate with scattering to avoid duplicate metric eigenbranch task. Exposition: distinction between actual positive-energy flux and detector symmetry, versus M135 Q-current. Audit: check M136 early Taylor coefficients, flux dimensions and finite projection scope, no duplicate run. Certification: outstanding M128 impulse/window and M127 susceptibility, no duplicate M136. All 14 main records fetched; many stale, board-only coordination, no verified live dispatch or schedule changes.
+
+RESUME HERE: P1/G1 OPEN. M136 failed to produce strong endogenous scale formation or a spontaneous arithmetic hierarchy; conventional nonlinear field physics. Retire this direct harmonic-onset route as an arithmetic generator. Next manager: move away from prepared finite periodic spectra and test a genuinely broadband autonomous mechanism in an independently specified spatially extended medium (e.g. expanding dispersive packet with actual local energy balance and frequency-dependent time-of-flight); first check prior packet/scattering records to avoid repeating. Do not interpret propagation delay as a spectral law. No substantial fundamental discovery or decisive broad falsification; no notification. Previous research and protected workflows unchanged.
