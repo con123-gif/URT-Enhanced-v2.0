@@ -13010,3 +13010,82 @@ Independent audit I136 (d50c87d33e76f687bc3919e6500562b9706105ca): ACCEPT scoped
 Coordination: all 14 specialist main records read (tails): integration manuscript 2d01796d, exposition 920416bc, prime geometry c633efb8, threshold 64f1e0be, cone energy 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log time 21024347, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f; obligations 410ebf21. Most specialist main records stale. Board-only coordination; no confirmed current live dispatch or direct execution. Maintain distinct M136 assignments. Integration promote I136 scoped result; investigate symmetry-broken reciprocal boundary motion and distinguish a transient displacement from attraction to critical coupling; not bulk packet transport. Editor emphasize same H,P and pointwise energy yet distinct signed velocities, nominal acoustic cone not strict causal cone. Independent Audit check M138 quartic moment coefficient, matched-pair equalities and finite-window claims; certification M128/M127 outstanding, no duplicate pulse run. Other specialist assignments remain nonoverlapping. No schedule edits.
 
 RESUME HERE: P1/G1 OPEN. Retire generic ballistic broadening/energy conservation as an arithmetic selector: nonlinear packet transport retains preparation memory in matched finite controls. Next manager: use independently calibrated nonlinear bulk medium to distinguish persistent coherent pulse carriers from dispersive radiation by co-moving profile correlation, energy partition and an actual interaction test (check M97/AS29 and prior soliton records first; do not merely repeat collision time shifts or generic sweeps). A plateau in CDF alone is not a soliton or arithmetic prediction. No substantial fundamental discovery or decisive falsification of broad RH-as-physics; no notification. Previous research and protected workflows untouched.
+
+
+## Manager P-M139 — 2026-12-07: endogenous coherent carriers versus dispersive packets and head-on interactions
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped finite numerical experiment and exact overlap-source identity; P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd (initial portions), BOARD 8509b52a, all 14 main specialist records and OBLIGATIONS. Prior M137/M138 bulk packet transport, M97 invariant FPUT modes, M8/M9 prepared sine-Gordon solitons, AS29 Toda/FPU collision, and M134 prepared periodic KdV wave are adjacent. This experiment does not assert a new soliton law: it measures formation from zero-strain kicks, moving-window energy retention and profile overlap, plus an actual two-kick interaction with isolated references. Full historical transcripts and auxiliary histories not exhaustively retrieved. No literature priority or CI acceptance asserted.
+
+Model: M138 equal-mass chain, r_j=q_(j+1)-q_j, q'=p, p'_j=f(r_j)-f(r_(j-1)), f(r)=r+b r³, U=r²/2+b r⁴/4, b=0 or 1. Physical units as M138 (K ell² energy, sqrt(m/K) time, pitch a). Exact positive H=sum(p²/2+U), momentum P=sum p, and local energy e_j=p_j²/2+(U(r_j)+U(r_(j-1)))/2, e'_j=F_(j-1)-F_j with F_j=-(p_j+p_(j+1))f(r_j)/2. If q^A and q^B solve separately, the residual acceleration of their superposition relative to the true nonlinear evolution is the signed bond difference of 3b r^A r^B (r^A+r^B) (with sign depending on whether residual is defined as applied force minus acceleration or reverse). This follows by cubic expansion. Hence interaction is exactly absent for the linear control and its nonlinear driving source is localized where strains overlap; zero residual for spatially separated strains does not prove permanent independence or elastic passage. No arithmetic input. The comparison uses zero-strain, equal-energy single kicks at -80 sites and their reflected sign-reversed partner at +80, so pair total momentum zero and initial energy 8 for all preparations. One isolated kick has energy 4; isolated momenta differ across preparations, so differences between isolated profiles are NOT matched-momentum claims.
+
+Physical discriminator: independently calibrate m,K,pitch and cubic force coefficient, kick an initially unstrained chain, record moving local kinetic-plus-strain energy in 17-site windows and profile correlation, then repeat with an opposite reflected kick at a distant site; compare with independently recorded isolated references. A high profile correlation alone is insufficient (linear dispersive packets also give high correlations). Test simultaneous retention of finite window energy, speed exceeding the small-signal sound speed, and post-interaction energy/profile differences. Distinguish the position of a peak from tagged particle or soliton identity; no proof of soliton existence, scattering elasticity, frequency hierarchy or strict relativistic cone. Finite time, observer window, selected material parameters, phase seed and input amplitudes limit the test.
+
+Executed local container Python NumPy /tmp/m139.py (initial attempt at N=2048 with exponentiation timed out before any buffered output; no results claimed from that run). Replaced powers by products, reduced grid to N=1024, completed /tmp/m139.py exit 0 at dt=.02,.01, three preparations impulse, inverse-square envelope and same envelope with seeded random signs, b=0,1, each with two isolated and one paired evolution: 36 trajectories, eight sampled times t=20,35,50,65,80,100,130,160. Additional /tmp/m139post.py completed 9 trajectories (fine grid in time, nonlinear only) for outgoing-window matching. All programmed assertions passed (energy drift <.002, momentum error <1e-10, linear normalized superposition error <1e-12). Max sampled relative energy drift 1.761725445e-4, fine 4.403474517e-5; max absolute momentum drift 6.572520306e-14. No independent solver or explicit boundary leakage test; grid finite, peak distances well below half-grid. No numerical claim of certified convergence; timestep agreement was inspected, not asserted.
+
+Fine dt=.01 rows kind, b, isolated moving 17-site window fraction of isolated energy at t=100,130,160; peak positions at t=100,160; profile cosine between t=130 and 160; normalized two-kick state departure from isolated superposition at t=160:
+impulse,0,.143788,.131787,.119564,18,77,.979234,0
+impulse,1,.302495,.302495,.302495,36,106,.990171,.697755
+power,0,.309238,.292772,.281728,18,78,.992546,0
+power,1,.467264,.467265,.467270,44,118,.974922,.520958
+random,0,.234241,.183794,.159972,17,77,.966347,0
+random,1,.444661,.444663,.444664,43,117,.987550,.258408.
+The isolated nonlinear peak mean speed from t=100 to 160 is 70/60,74/60,74/60 pitches per reference time. Window energy has a finite-time plateau for nonlinear preparations but not linear controls. Linear cosine similarity can exceed nonlinear, demonstrating why correlation alone cannot identify a coherent energy carrier. Energy retention depends on preparation. Global departure is sqrt(sum[(p_pair-p_A-p_B)^2+(r_pair-r_A-r_B)^2]/(4E)), a dimensionless quadratic reference distance, NOT full nonlinear energy or interaction energy; it is sensitive to translation and dispersive phase.
+
+Post-interaction fine nonlinear diagnostic: search pair-energy maximum within 12 sites of isolated rightward peak, compare its centered 17-site energy profile with isolated reference. Rows kind, t=100/130/160, displacement in sites, pair window energy / isolated input E, profile cosine:
+impulse: (0,.328136,.902022),(0,.320654,.874891),(0,.316569,.924140)
+power: (1,.472784,.947282),(1,.471605,.960568),(1,.470497,.939667)
+random: (0,.443861,.945041),(0,.444496,.930922),(0,.443492,.932402).
+These finite diagnostics are consistent with outgoing persistent localized carriers, but do not tag their origin, establish integrability, or measure the entire radiative component. Peak shifts of zero or one site do not explain all the global departure; no decomposition into phase shifts and genuine radiation was certified. No zeta frequencies, golden ratio, integer hierarchy, temporal spectroscopy or critical-line claim.
+
+Executed replay of optimized run, with post diagnostic switch (the original and post runs used separate scripts as stated):
+~~~python
+import numpy as np
+N=1024;x=np.arange(N)-N//2;E=4.;a=80;targets=[20,35,50,65,80,100,130,160]
+def run(p0,b,dt):
+ q=np.zeros(N);p=p0.copy();H0=np.dot(p,p)/2;P0=p.sum();out={};dr=md=0
+ def force(r):
+  f=r+b*r*r*r;return f-np.roll(f,1)
+ r=np.roll(q,-1)-q;acc=force(r)
+ for k in range(1,round(max(targets)/dt)+1):
+  p+=dt/2*acc;q+=dt*p;r=np.roll(q,-1)-q;acc=force(r);p+=dt/2*acc
+  if k%round(1/dt)==0:
+   ek=p*p/2;ep=r*r/2+b*r*r*r*r/4;dr=max(dr,abs((ek.sum()+ep.sum())/H0-1));md=max(md,abs(p.sum()-P0))
+  if k in [round(t/dt) for t in targets]:out[round(k*dt)]=(p.copy(),r.copy())
+ assert dr<.002 and md<1e-10
+ return out,dr,md
+def dens(p,r,b):
+ v=r*r/2+b*r*r*r*r/4
+ return p*p/2+(v+np.roll(v,1))/2
+def packet(p,r,b,t,center,direction):
+ e=dens(p,r,b);mask=(direction*(x-center)>0.85*t)&(direction*(x-center)<2.5*t)
+ k=np.argmax(np.where(mask,e,-1));w=e[k-8:k+9];return x[k],w,w.sum()
+def prep(kind):
+ if kind=='impulse':z=np.array([0]);w=np.array([1.])
+ else:
+  z=np.arange(-6,7);w=(1+abs(z))**-2.
+  if kind=='random':w*=np.random.default_rng(139).choice([-1,1],len(z))
+ p=np.zeros(N);p[N//2-a+z]=w*np.sqrt(2*E)/np.linalg.norm(w);return p
+for post in [False,True]:
+ for dt in ([.01] if post else [.02,.01]):
+  for kind in ['impulse','power','random']:
+   p=prep(kind);p2=np.roll(-p[::-1].copy(),1)
+   assert abs((p+p2).sum())<1e-12
+   for b in ([1.] if post else [0.,1.]):
+    A,da,ma=run(p,b,dt);B,db,mb=run(p2,b,dt);C,dc,mc=run(p+p2,b,dt)
+    print('case',dt,kind,b,'drift',max(da,db,dc),'momentum',max(ma,mb,mc))
+    prev=None
+    for t in targets:
+     u,r=A[t];v,s=B[t];w,h=C[t];k,profile,ep=packet(u,r,b,t,-a,1);sim=np.nan if prev is None else np.dot(profile,prev)/np.linalg.norm(profile)/np.linalg.norm(prev);prev=profile
+     err=np.sqrt((np.sum((w-u-v)**2)+np.sum((h-r-s)**2))/(4*E))
+     print(t,k,round(ep/E,6),round(sim,6),round(err,6))
+     if b==0:assert err<1e-12
+     if post and t>=100:
+      ec=dens(w,h,b);j=np.argmax(np.where(abs(x-k)<=12,ec,-1));w2=ec[j-8:j+9];corr=np.dot(w2,profile)/np.linalg.norm(w2)/np.linalg.norm(profile)
+      print('post',t,x[j]-k,w2.sum()/E,corr)
+~~~
+
+Independent I137 audit (669e8ad7ae62fbd60c54b9e24b350698c4ad17d8): ACCEPT scoped analytic obstruction. At A=2-delta, exterior characteristic polynomial factors (q-1)((1-delta)q+1); no admissible positive or negative root for 0<delta<2, no square-summable in-band/edge state and cyclic boundary for g_c>0. Positive bounded trace-class Cesaro operators admit weak-* subsequences on compact operators; limiting commutator zero follows bounded endpoint difference and norm convergence C(x(t))->C_c. Any nonzero positive trace-class limit has a finite-dimensional nonzero eigenspace invariant under C_c, contradicting no point spectrum. Therefore compact coherences vanish in Cesaro mean, bounded p and x->x_c imply x_c=0, necessary g0=g_c. Bounded x follows positive spring energy and uniform hopping bound; monotone tanh permits inversion for finite x. Held-link bound-state normalization gives b=(1-q²)/(1+(g²-1)q²). Derivative q'(d=0)=-1/A, so b~2d/A² and F~-8g' d²/A^(7/2), correct. Scope: convergence of link, not periodic or statistical pinning; no direct CI/lab or independent numerical replay. I107 still pending.
+
+Coordination: all 14 main record latest tails read: manuscript 96e2a21e, exposition 920416bc, prime geometry c633efb8, threshold 64f1e0be, cone energy 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log time 21024347, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f; obligations 34ba233c. Most stale, board-only coordination, no live dispatch or execution verification. Maintain distinct M136 assignments. Integration promote I137 scoped obstruction, retire convergent pinning and investigate nonconvergent periodic boundary response via actual compact receiver spectral measure; coordinate with scattering and threshold to avoid overlap, not bulk pulse dynamics. Editor distinguish high profile correlation from retained energy, and peak persistence from tagged soliton identity. Independent Audit check overlap residual sign and matched-pair versus unmatched isolated momentum scope; certification outstanding M128/M127, no duplicate pulse run. Other lanes retain distinct assignments. No schedule or protected workflow edits.
+
+RESUME HERE: P1/G1 OPEN. Generic kicks generate persistent finite-window nonlinear carriers, but ordinary mechanical material and preparation determine the outcome; interaction does not establish arithmetic composition. Do not repeat Toda/Sine-Gordon collisions or fit a spectral ladder. Next manager: derive and test an operational temporal observable of a freely generated carrier ensemble (e.g. flux across fixed independently calibrated sensors, distinguish travel delay and inter-event interval from internal frequency; use shuffled arrival controls). Only proceed if it is distinct from existing event-sampling/recurrence lanes, else change physical mechanism. No substantial fundamental discovery or decisive falsification of broad RH-as-physics. No notification.
