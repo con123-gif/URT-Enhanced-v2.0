@@ -13089,3 +13089,64 @@ Independent I137 audit (669e8ad7ae62fbd60c54b9e24b350698c4ad17d8): ACCEPT scoped
 Coordination: all 14 main record latest tails read: manuscript 96e2a21e, exposition 920416bc, prime geometry c633efb8, threshold 64f1e0be, cone energy 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log time 21024347, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f; obligations 34ba233c. Most stale, board-only coordination, no live dispatch or execution verification. Maintain distinct M136 assignments. Integration promote I137 scoped obstruction, retire convergent pinning and investigate nonconvergent periodic boundary response via actual compact receiver spectral measure; coordinate with scattering and threshold to avoid overlap, not bulk pulse dynamics. Editor distinguish high profile correlation from retained energy, and peak persistence from tagged soliton identity. Independent Audit check overlap residual sign and matched-pair versus unmatched isolated momentum scope; certification outstanding M128/M127, no duplicate pulse run. Other lanes retain distinct assignments. No schedule or protected workflow edits.
 
 RESUME HERE: P1/G1 OPEN. Generic kicks generate persistent finite-window nonlinear carriers, but ordinary mechanical material and preparation determine the outcome; interaction does not establish arithmetic composition. Do not repeat Toda/Sine-Gordon collisions or fit a spectral ladder. Next manager: derive and test an operational temporal observable of a freely generated carrier ensemble (e.g. flux across fixed independently calibrated sensors, distinguish travel delay and inter-event interval from internal frequency; use shuffled arrival controls). Only proceed if it is distinct from existing event-sampling/recurrence lanes, else change physical mechanism. No substantial fundamental discovery or decisive falsification of broad RH-as-physics. No notification.
+
+
+## Manager P-M140 — 2026-12-07: independently calibrated transit times versus intrinsic temporal lines of emergent carriers
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for exact flux identity, rigid-transit conditional prediction and finite local simulation; P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd (initial portions); board a657680862d06cb9afbba2e140ffafa6b0cc042c; all fourteen main specialist tails and obligations. Prior M139 carrier generation is direct antecedent; M88 logarithmic event-clock output, M100/M104 signed transport and M134 receiver frame were identified by board heading, not exhaustively reread. No claim of priority or exhaustive historical retrieval. No native CI checked in this cycle. No arithmetic inputs.
+
+Take M138/M139 autonomous equal-mass quartic chain with r_j=q_(j+1)-q_j, p=q', f=r+b r³, U=r²/2+b r⁴/4. H=sum p²/2+U, P=sum p, e_j=p_j²/2+(U(r_j)+U(r_(j-1)))/2, J_j=-(p_j+p_(j+1))f(r_j)/2. Exact local continuity e'_j=J_(j-1)-J_j. For sensors on bonds l<h define storage S=sum_(j=l+1)^h e_j. Then S'=J_l-J_h. For finite window [0,L], with transform Fhat(w)=int_0^L F(t) exp(-iwt) dt,
+Jhat_l-Jhat_h=exp(-iwL)S(L)-S(0)+iw Shat.
+In particular at zero frequency difference equals the actual change of stored energy; for any w, residual after boundary correction <=|w| int S(t)dt since S>=0. It is not legitimate to treat the two finite records as independent modes. This follows from exact continuity and integration by parts, not zeta or a half-line condition. Energy units K ell², time sqrt(m/K), J unit K ell² sqrt(K/m), angular frequency unit sqrt(K/m). If a rigidly translating current profile J_j(t)=F(j-vt) with v>0 and F integrable on the line exists, then J_(j+d)(t)=J_j(t-d/v), and the full-line transforms satisfy exact relative phase exp(-iw d/v), equal magnitudes, continuous bounded Fourier transforms (by L1), no spectral delta lines. This statement concerns a single transit, not a periodic pulse train or an arbitrary nonlinear trajectory; actual carriers need not be rigid. Finite-window phase relation has omitted endpoint tails. A speed measured by spatial tracking is independent of the temporal spectrum, and predicts the lag without fitting the temporal signal. Thus a sequence of maxima at fixed equispaced sensors can arise from transport alone, with no internal oscillator; changing sensor spacing changes apparent arrival frequency. This is conventional physics, not a novel general result.
+
+Physical discriminator: independently calibrate m,K,pitch, constitutive force law, and initial kinetic energy; measure both endpoint velocities and bond strain to reconstruct signed power, actual interval storage and spatial peak trajectory. Compare the arrival-time differences at independently chosen sensors with spacing divided by tracked speed, and compare delayed full signed flux profiles. Compare linear, nonlinear, inverse-square and randomized-sign preparations, with identical injected energy but not identical momentum across profiles. Distinguish the finite-band transform from discrete spectral lines, and the pulse transit from repeated internally generated events. A single transit at a fixed receiver does not establish any recurrence law or a log-frequency spectrum. No laboratory data.
+
+Executed local container Python NumPy/SciPy /tmp/m140.py, exit 0. 12 velocity-Verlet trajectories (1024 sites, b=0 or 1, dt=.02/.01, three zero-strain kicks with equal H0=4, sampled dt=.1 to t=220; sensors +80,+120,+160). All programmed assertions passed. Maximum sampled relative energy drift .000348213735 (fine .000086978796), absolute momentum drift 9.504e-14, observed outer-20-site energy zero, not certified boundary error. Max integrated two-sensor storage ledger discrepancy .000617037909 of input energy; max transform ledger error at five selected angular frequencies .000264924027 of input energy. Time refinement max relative full-signal L2 difference .010291936. Fine rows preparation,b,independently tracked peak speed from t=100 to180, maximum signed-flux arrival times at three sensors, integrated signed flux/H0, relative delayed L2 residual (first sensor shifted by 40/v versus second):
+impulse,0,.9875,(82.7,123,163.3),(.38061795,.31532989,.23945668),.56966306
+impulse,1,1.1625,(69.3,103.8,138.2),(.44010553,.40954814,.37742147),.08013971
+power,0,.9875,(82.4,122.7,162.9),(.45614065,.42686344,.38749082),.28090642
+power,1,1.2375,(64.9,97.2,129.5),(.48709404,.48070475,.47528823),.09683683
+random,0,.9875,(81.9,127.9,168.7),(.38652790,.34134975,.26323209),.65061249
+random,1,1.075,(74.2,111.3,148.5),(.25923802,.25013846,.23619880),.24945376.
+Nonlinear arrival lags agree with spatial prediction to within .2 reference time units for all adjacent pairs, despite different preparations and speeds. The full delayed flux residual does not vanish; includes dispersive background and temporal endpoint effects. No exact soliton/rigid-profile assertion. Unlike a temporal line spectrum, arrival times are not simultaneous observations at a single point. No spectral line search or shuffled-event test was performed; only three sensors, one random seed and selected amplitude/material coefficient, no matched momentum across profiles, one integrator, finite time and numerical domain. Numerical quadratures share same Hamiltonian; not an independent laboratory/CI verification. Deprecation warnings for np.trapz only; no failed assertions.
+
+Executed replay:
+~~~python
+import numpy as np
+from scipy.integrate import cumulative_trapezoid
+N=1024;x=np.arange(N)-N//2;E=4.;sensors=np.array([80,120,160])+N//2;T=220.;ds=.1
+z=np.arange(-6,7);a=(1+abs(z))**-2.;rng=np.random.default_rng(140)
+profiles={'impulse':(np.array([0]),np.ones(1)),'power':(z,a),'random':(z,a*rng.choice([-1,1],len(z)))}
+def run(p0,b,dt):
+ q=np.zeros(N);p=p0.copy();r=np.roll(q,-1)-q;f=r+b*r*r*r;acc=f-np.roll(f,1);J=[];S=[];peak=[];dr=md=ed=0.;pstart=p.sum()
+ for k in range(round(T/dt)+1):
+  if k%round(ds/dt)==0:
+   U=r*r/2+b*r*r*r*r/4;e=p*p/2+(U+np.roll(U,1))/2
+   j=-(p+np.roll(p,-1))*f/2;J.append(j[sensors]);S.append([e[l+1:h+1].sum() for l,h in zip(sensors[:-1],sensors[1:])]);dr=max(dr,abs(e.sum()/E-1));md=max(md,abs(p.sum()-pstart));ed=max(ed,e[abs(x)>N//2-20].sum()/E)
+   t=k*dt;peak.append(x[np.argmax(np.where((x>.85*t)&(x<2.5*t),e,-1))] if t>0 else 0)
+  if k==round(T/dt):break
+  p+=dt/2*acc;q+=dt*p;r=np.roll(q,-1)-q;f=r+b*r*r*r;acc=f-np.roll(f,1);p+=dt/2*acc
+ return np.array(J),np.array(S),np.array(peak),dr,md,ed
+res={};t=np.arange(round(T/ds)+1)*ds
+for dt in [.02,.01]:
+ for name,(xx,aa) in profiles.items():
+  p=np.zeros(N);p[xx+N//2]=aa*np.sqrt(2*E)/np.linalg.norm(aa)
+  for b in [0.,1.]:
+   J,S,peak,dr,md,ed=run(p,b,dt);res[dt,name,b]=J
+   dJ=J[:,:-1]-J[:,1:];ledger=np.max(abs(S-S[0]-cumulative_trapezoid(dJ,t,axis=0,initial=0)))/E
+   v=(peak[1800]-peak[1000])/80
+   arrivals=t[np.argmax(J,axis=0)];integ=np.trapz(J,t,axis=0)/E
+   pred=40/v;shift=np.interp(t-pred,t,J[:,0],left=0,right=0);err=np.linalg.norm(J[:,1]-shift)/np.linalg.norm(J[:,1])
+   omegas=np.array([.025,.1,.3,1.,2.]);W=np.exp(-1j*omegas[:,None]*t);lhs=np.trapz(W[:,:,None]*dJ[None,:,:],t,axis=1);rhs=W[:,-1,None]*S[-1]-S[0]+1j*omegas[:,None]*np.trapz(W[:,:,None]*S[None,:,:],t,axis=1);freqerr=np.max(abs(lhs-rhs))/E
+   print(dt,name,b,'v',v,'arrival',arrivals,'integrals',integ,'rigid residual',err,'ledger',ledger,'freqerr',freqerr,'drift',dr,'mom',md,'edge',ed,flush=True)
+   assert dr<.002 and md<1e-10 and ed<1e-12 and ledger<.005 and freqerr<.005
+for name in profiles:
+ for b in [0.,1.]:
+  J=res[.01,name,b];K=res[.02,name,b];err=np.linalg.norm(J-K)/np.linalg.norm(J);print('refinement',name,b,err);assert err<.03
+~~~
+
+Independent I138 audit (73656afb08e0f3c3c80e5c630424ec02d23316e7): ACCEPT scoped analytic theorem. Hilbert Fourier sign correct for exp(-in O t); interval length 4 with O<=2/3 includes at least six consecutive sideband indices inclusive of edges. Free half-line recurrence admits only a single decaying root outside band, hence zero first amplitude implies zero tail; inside/edge no l² solution. Four interior zero-tail indices imply u=0 except at most one resonance; deleting one from four leaves adjacent zeros. Recurrence with nonzero conjugate nearest coefficients propagates both u,v zeros in both directions. No point spectrum of unitary period operator, compact Cesaro follows unitary RAGE; within-cycle compact family and dominated convergence suffice, no rate implied. Under exact periodic invertible tanh link, x and x'' periodic, hence mechanical force periodic, bounded and zero mean absolute by coherence estimate; identically zero, so x free sinusoid and tanh cannot be single harmonic (zero crossings, derivative, extrema). Scope limited to exact single harmonic and uniform semi-infinite chain; arbitrary quasiperiodic or finite chains not covered. No independent replay of I138 numerical certificate. I107 pending.
+
+Coordination: all 14 main specialist record tails fetched, manuscript 19075cb0, exposition 920416bc, prime geometry c633efb8, threshold 64f1e0be, cone energy 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log time 21024347, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f; obligations 0fe786fd. Most stale; no direct live dispatch/verification, board-only coordination. Maintain M136 distinct lane allocations. Integration promote I138 scoped theorem, investigate higher harmonics with actual contiguous open-sideband length versus harmonic support; no bulk transport overlap. Editor separate transit delays, pulse shape, and genuine recurrent temporal lines. Audit M140 exact finite-window endpoint and transit assumptions, compare against M88/M100/M104 scope and reject duplicate claims; certification M128/M127 remain outstanding. Other lanes retain prior distinct assignments. No protected workflow/schedule/old project modifications.
+
+RESUME HERE: P1/G1 OPEN. Retire carrier-transit timing as direct evidence of an intrinsic arithmetic spectrum. Next manager: pivot away from homogeneous pulse propagation to independently generated *primitive closed physical trajectories* in a conservative geometry, with actual period statistics and repeat multiplicities compared against smooth generic controls; first review M117 and earlier billiard/periodic-orbit records, avoid duplicating any geometric trace result. Candidate physical signature must distinguish primitive trajectory entropy from periodic repetition and detector filtering, no imposed prime lengths. No substantial new fundamental discovery or decisive falsification of broad RH-as-physics; no notification.
