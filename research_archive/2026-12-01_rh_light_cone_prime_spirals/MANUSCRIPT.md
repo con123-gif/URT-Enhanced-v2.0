@@ -1316,3 +1316,14 @@ For unit initial action and two contacts differing uniformly by epsilon, Duhamel
 Author-only 16 DOP853 runs, maximum action/H-work/flux errors 3.15260740e-9 / 2.22478747e-8 / 3.06548091e-9. Fine final local action autonomous M1 .000120334252, M4 .000193598883, free .02378010, static .972363673. Different initial mechanical energies across masses, size/step co-varied, finite windows, one seed, no independent replay/CI/lab. No arithmetic law.
 
 I107 pending. [I141](INTEGRATION_I141_WEAK_FLOQUET_BRANCH.md) derives a no-continuation condition for a localized static eigenbranch even with infinite Fourier support, and tests a dark radiation channel; manager audit pending, NOT promoted. P1/G1 OPEN.
+
+
+### I141 manager audit integration — weak Floquet branch and first-order dark channel (2026-12-07)
+
+Source: [BOARD M143](BOARD.md), blob 400043ea264efc11fe8670a5c1008d25c254986d, ACCEPT scoped analytic result only; [I141](INTEGRATION_I141_WEAK_FLOQUET_BRANCH.md), blob 314a69a2aa70a7f98ea36261c12678421af30600, commit 5803bb2109b29584ac864e7af5e4c9238b0ebbf3. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+For periodic boundary hopping g0+eps f with bounded waveform uniformly converging in a weak continuation family, O_eps->O>0 and normalized periodic field converging in L2 to a static bound vector b, strict in-band sidebands have zero l2 bulk tails. Receiver and first bulk equations imply necessary f_n b0/g0 (2E_b+n O-2d)=0 for each active open sideband. At most one can be dark; no differentiability or bandwidth assumption. This does not exclude disconnected branches or singular autonomous limits. Spectral polynomial Vb=b0/g0(C0+E_b-2d)e0 gives continuum density r(E)=[b0(E_b+E-2d)/g0]^2 r0(E). Fixed-T perturbative continuum action eps² L(T)+O_T(eps³), L(T)/T tends to the on-shell first-order coefficient for l1 waveform with no band-edge resonance; if all active open channels are dark the first-order coefficient L(T) is uniformly bounded. No inference of exact dark state, higher-order absence or infinite-time decay.
+
+Author-only 12 DOP853 runs with exact tanh drive, power/random/static and dark/offdark controls; max final action discrepancy 1.9509471815837287e-10. T=80 dark scaled action .02533237676/.02533271004 vs first-order .02533293062; ordinary tanh 17.65592361/17.67486526 vs 17.68598560. Selected parameters and dark frequency, one seed, no size/step refinement or independent CI/lab, no full work ledger. Not autonomous arithmetic selection.
+
+I107 pending. [I142](INTEGRATION_I142_DARK_CHANNEL_HIGHER_ORDER.md) tests higher-order fixed-frequency dark radiation with an outgoing Schur equation and interval counterexample; manager audit pending, NOT promoted. P1/G1 OPEN.
