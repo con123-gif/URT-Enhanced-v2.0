@@ -1327,3 +1327,12 @@ For periodic boundary hopping g0+eps f with bounded waveform uniformly convergin
 Author-only 12 DOP853 runs with exact tanh drive, power/random/static and dark/offdark controls; max final action discrepancy 1.9509471815837287e-10. T=80 dark scaled action .02533237676/.02533271004 vs first-order .02533293062; ordinary tanh 17.65592361/17.67486526 vs 17.68598560. Selected parameters and dark frequency, one seed, no size/step refinement or independent CI/lab, no full work ledger. Not autonomous arithmetic selection.
 
 I107 pending. [I142](INTEGRATION_I142_DARK_CHANNEL_HIGHER_ORDER.md) tests higher-order fixed-frequency dark radiation with an outgoing Schur equation and interval counterexample; manager audit pending, NOT promoted. P1/G1 OPEN.
+
+
+### I142 manager audit integration — cubic injection / sixth-order linewidth (2026-12-07)
+
+Source: [BOARD M144](BOARD.md), blob 5ac9045e787c0e3032b5fe27f79417c0e20346d7, ACCEPT scoped analytic mechanism conditional on nonzero j3, interval/numerical certificate not independently replayed. [I142](INTEGRATION_I142_DARK_CHANNEL_HIGHER_ORDER.md), blob 5c2ad1c3d8d2be7827aa9c2157beae1a5daf7dd0, checkpoint 5670637c1683b3b9192f41bd3b21e5c3947987e4. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+Eliminate semi-infinite bulk using outgoing surface m in one open channel, decaying roots in exterior. Normalize u0=1, invert R block and form Schur S. S_lambda=b0^-2 at static pole; Im S=-Im m_-1 |(Gu)_-1|² on real axis exactly. Odd-only modulation gives even pole, odd injection. At fixed static dark frequency j1=0; j3 from cubic recurrence including l2(a' u1+B'e0). Gamma=-2 Im lambda=[-2 Im m_-1 b0² |j3|²] eps^6+O(eps^8). Nonzero j3 excludes a nearby real Floquet branch at sufficiently small nonzero eps; no time-domain exponential-decay claim or all-waveform no-go. Author-only interval certificate for rational single cosine example; conditional on library correct rounding. 24 real-axis solves max relative proxy error .008030848; direct double-precision complex pole attempt failed and was replaced by exact flux identity. Selected material, prescribed waveform, one seed, finite cutoffs, no independent CI/lab. Not autonomous selection.
+
+I107 pending. [I143](INTEGRATION_I143_AUTONOMOUS_DARK_TRACKING.md) tests reciprocal mechanical linear dark-mode calibration and finite-amplitude autonomous tracking against frozen-waveform cancellation frequencies. Pending manager audit, NOT promoted. P1/G1 OPEN.
