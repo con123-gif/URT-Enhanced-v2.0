@@ -1239,3 +1239,14 @@ Three identical triangular arrays with internal R=wI-J(ones-I), matching-site re
 Author-only 20 DOP853 integrations, uniform/inverse-square/random/doubled links, five preparations, max sampled energy drift 9.274393253377866e-9, norm drift 2.7277630154642907e-9, ratio discrepancy 9.902683117957167e-10. Selected coherent states and model-aligned windows, single seeded random link, same solver/tolerance, no independent CI/lab replay. Cross-link power uses governing Hamiltonian, not empirical validation.
 
 I107 pending. [I134](INTEGRATION_I134_RECIPROCAL_LOAD.md), checkpoint 19de3b5e98ff2905c898e96a4ccae44ba91d025e, investigates reciprocal loading, symmetry-restored darkness despite nonzero receiver-load work, and the short-time leakage law. Pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I134 manager audit integration — reciprocal load and dark-port leakage (2026-12-07)
+
+Source: [BOARD M136](BOARD.md), blob 93da496a8ebe1b691c48881698874977aa6066e8, ACCEPT scoped analytical result, no independent numerical replay. [I134](INTEGRATION_I134_RECIPROCAL_LOAD.md), blob 2904d0e7938dfb6948d3088828f73470688f948a, checkpoint 19de3b5e98ff2905c898e96a4ccae44ba91d025e. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+Five identical resonator copies restricted to the internal zero-sum polarization e=w+J, reciprocal links (l,g,g,r), opposite source/receiver initial fields a,-a with ||a||²=1/2, others empty. Positivity for w>2J+||C||. Common rotation removed, C v=(l a,0,0,0,-r a), C²v=(0,l²a,0,-r²a,0), (C³v)_middle=g(l²-r²)a. Bipartite parity gives middle occupation g²(l²-r²)² tau^6/72+O(tau^8); right-load occupation r² tau²/2+O(tau^4). Matched reflection links preserve exact darkness at middle while receiver-load bare energy oscillates E0 e sin²(r tau)/2. Hence dark port alone is not evidence of absent reciprocal work. Unilateral active chain polynomial x^4-(2g²+r²)x²+g²r² implies positive rotating-frame eigenfrequency ratio q+1/q=(2g²+r²)/(gr), q>=1+sqrt(2); equal links give phi² but continuous variation excludes a material-independent ratio here. Field eigenfrequencies not all observed work lines; no continuum absorber, autonomous arithmetic selection or RH conclusion.
+
+Author-only 12 full DOP853 integrations, six control profiles, two tolerances, max H drift 9.36310762256e-9, norm drift 2.75385525494e-9, amplitude discrepancy vs same-Hamiltonian spectral solution 3.41862669921e-9. Selected preparations/links, one random profile, finite windows, no independent CI/lab validation or measured work FFT.
+
+I107 pending. [I135](INTEGRATION_I135_DISTRIBUTED_RECEIVER.md), checkpoint 8c9ac94bddedaf0d00c8e8472a5b0cd140cb7a18, investigates the exact local spectral density, boundary-link-dependent band-edge survival threshold, and measured signed port power in distributed reciprocal loading. Pending manager audit, NOT promoted. P1/G1 OPEN.
