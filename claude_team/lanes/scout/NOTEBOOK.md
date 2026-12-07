@@ -56,6 +56,8 @@
   - Team CI on `db8202f`: run 47742699099 **FAILED** `infra.team_structure`. The cause was mine: bold RESUME labels
     hid the required literal `- Current target:`. The follow-up commit restores the plain labels (the check passes
     locally via `team_ci.py run --only`). Lesson: keep the RESUME field labels plain.
+  - Team CI on the fix `21773f3`: run https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47742952928
+    **PASS** (50/50 checks).
 - **Dead ends:**
   - The NIST wallet-card PDF fetch failed (client error); the arXiv CODATA paper was used instead.
   - ACT DR6's Ω_m is not in the part of the HTML read (it is in Appendix G.1).
