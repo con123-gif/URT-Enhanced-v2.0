@@ -1,0 +1,53 @@
+    tau = -phi: mu(E9:4) = (-20/3 + -10/3*sqrt5), mu(E9:5) = (2/3 + -2/3*sqrt5), mu(iota3) = None, mu(O7:4) = (0 + -2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False
+    tau = -1/phi: mu(E9:4) = (-5 + -1*sqrt5), mu(E9:5) = (1 + -1*sqrt5), mu(iota3) = (1 + -1*sqrt5), mu(O7:4) = (3 + -1*sqrt5); E9 off-diag zero: True; O7 off-diag zero: False
+    tau = 1/phi: mu(E9:4) = (5 + -5/3*sqrt5), mu(E9:5) = (-1 + -1/3*sqrt5), mu(iota3) = (-5 + 1*sqrt5), mu(O7:4) = (5 + 1*sqrt5); E9 off-diag zero: False; O7 off-diag zero: True
+    tau = 0: mu(E9:4) = (0 + -4/3*sqrt5), mu(E9:5) = (0 + -2/3*sqrt5), mu(iota3) = -2, mu(O7:4) = 4; E9 off-diag zero: False; O7 off-diag zero: False
+    tau = inf: mu(E9:4) = (5/3 + 7/3*sqrt5), mu(E9:5) = (1/3 + -1/3*sqrt5), mu(iota3) = (1 + -1*sqrt5), mu(O7:4) = (3 + 1*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False
+    tau = phi: mu(E9:4) = (20/3 + 2/3*sqrt5), mu(E9:5) = (-2/3 + -2/3*sqrt5), mu(iota3) = -4, mu(O7:4) = (8 + 2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False
+    tau = 1: mu(E9:4) = (5/3 + 1*sqrt5), mu(E9:5) = (1/3 + -1*sqrt5), mu(iota3) = (-1 + -1*sqrt5), mu(O7:4) = (7 + 1*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False
+    tau = -1: mu(E9:4) = (-5/3 + -11/3*sqrt5), mu(E9:5) = (-1/3 + -1/3*sqrt5), mu(iota3) = (-3 + 1*sqrt5), mu(O7:4) = (1 + -1*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False
+    tau = 2: mu(E9:4) = (10/3 + 10/3*sqrt5), mu(E9:5) = (2/3 + -4/3*sqrt5), mu(iota3) = (0 + -2*sqrt5), mu(O7:4) = (10 + 2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False
+    tau = sqrt5-3: mu(E9:4) = (20/3 + -20/3*sqrt5), mu(E9:5) = (-8/3 + 2/3*sqrt5), mu(iota3) = (-10 + 4*sqrt5), mu(O7:4) = None; E9 off-diag zero: False; O7 off-diag zero: False
+    tau = (7-sqrt5)/11: mu(E9:4) = None, mu(E9:5) = (4/11 + -10/11*sqrt5), mu(iota3) = (-10/11 + -8/11*sqrt5), mu(O7:4) = (60/11 + 4/11*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False
+    tau = -(5+sqrt5)/2: mu(E9:4) = (-10 + -8*sqrt5), mu(E9:5) = None, mu(iota3) = (-2 + 2*sqrt5), mu(O7:4) = (-6 + -4*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False
+    tau = -3/(2phi): mu(E9:4) = (-15/2 + -5/6*sqrt5), mu(E9:5) = (3/2 + -7/6*sqrt5), mu(iota3) = (5/2 + -3/2*sqrt5), mu(O7:4) = (5/2 + -3/2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False
+    tau = -phi: Lie of blocks E9 36, iota3 0, O7 14; Lie{N_tau} 50 (mod-p lower bounds)
+    tau = -1/phi: Lie of blocks E9 6, iota3 3, O7 14; Lie{N_tau} 20 (mod-p lower bounds)
+    tau = 1/phi: Lie of blocks E9 36, iota3 3, O7 3; Lie{N_tau} 42 (mod-p lower bounds)
+    tau = 0: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+    tau = inf: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+    tau = phi: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+    tau = 1: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+    tau = -1: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+    tau = 2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+    tau = sqrt5-3: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+    tau = (7-sqrt5)/11: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+    tau = -(5+sqrt5)/2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+    tau = -3/(2phi): Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
+PASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 5.7 s
+  exact: generic members (controls incl. 0, oo, phi, +-1, 2 and four special tau): Lie{N_tau} = so(9) + f1 + g2 (53);
+         only su(2) ideal f1, so (GI) selects f1 there;
+  exact: tau = -phi: Lie = so(9) + g2 (50), no su(2) ideal: (GI) selects nothing;
+  exact: tau = -1/phi: Lie = su(2)_A (spin 1/2 on E9:4) + d (spin 1 on iota3 + spin 2 on E9:5, one mu) + g2 (20);
+         f1 is not in it; two su(2) ideals, neither f1;
+  exact: tau = 1/phi: Lie = so(9) + f1 + su(2)_O (spin 1/2 on O7:4) (42); two su(2) ideals, f1 and su(2)_O.
+[5.7s] pencil objects rebuilt (certificate re-executed)
+[9.5s] E9: 36 words, lengths [1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+[16.2s] E9: compression 0: norm polynomial degree 262
+[22.9s] E9: compression 1: norm polynomial degree 262
+    E9: factor 71*x^4 + (-291)*x^3 + 463*x^2 + (-312)*x + 64 ^1: [{'prime': 1000039, 'roots_mod_p': [929530, 820834, 274037, 201042], 'dims_mod_p_by_sqrt5': {'457607': [36, 36, 36, 36], '542432': [36, 36, 36, 36]}}] decided-not-in-F: True
+    E9: factor 671*x^4 + (-2151)*x^3 + 3863*x^2 + (-3552)*x + 1024 ^1: [{'prime': 1000039, 'roots_mod_p': [999338, 411551], 'dims_mod_p_by_sqrt5': {'457607': [36, 36], '542432': [36, 36]}}] decided-not-in-F: True
+    E9: factor 6709*x^12 + 343*x^11 + (-1028362)*x^10 + 3815885*x^9 + (-1920890)*x^8 + (-13030347)*x^7 + 25642901*x^6 + (-9319054)*x^5 + (-18973500)*x^4 + 22238680*x^3 + (-8084712)*x^2 + 421296*x + 236176 ^1: [{'prime': 1000039, 'roots_mod_p': [743585], 'dims_mod_p_by_sqrt5': {'457607': [36], '542432': [36]}}] decided-not-in-F: True
+    E9: factor 30701*x^12 + (-190603)*x^11 + 33362*x^10 + 1948545*x^9 + (-4519430)*x^8 + 2492697*x^7 + 5072909*x^6 + (-11938116)*x^5 + 10745840*x^4 + (-2557440)*x^3 + (-2869728)*x^2 + 2303424*x + (-553536) ^2: [{'prime': 1000039, 'roots_mod_p': [765777, 96737], 'dims_mod_p_by_sqrt5': {'457607': [36, 36], '542432': [36, 36]}}] decided-not-in-F: True
+    E9: factor 16*x^4 + (-96)*x^3 + 123*x^2 + (-42)*x + 4 ^3: [{'prime': 1000039, 'roots_mod_p': [393834, 344525, 248693, 12993], 'dims_mod_p_by_sqrt5': {'457607': [36, 36, 36, 36], '542432': [36, 36, 36, 36]}}] decided-not-in-F: True
+    E9: factor x^4 + 9*x^3 + 13*x^2 + (-12)*x + (-16) ^4: [{'prime': 1000039, 'roots_mod_p': [878513, 807932, 226614, 87010], 'dims_mod_p_by_sqrt5': {'457607': [36, 36, 36, 36], '542432': [36, 36, 36, 36]}}] decided-not-in-F: True
+    E9: factor 229*x^10 + 433*x^9 + (-2969)*x^8 + 829*x^7 + 7648*x^6 + (-8642)*x^5 + 485*x^4 + 3600*x^3 + (-2014)*x^2 + 432*x + (-36) ^11: [{'prime': 1000039, 'roots_mod_p': [938185, 489361], 'dims_mod_p_by_sqrt5': {'457607': [36, 36], '542432': [36, 36]}}] decided-not-in-F: True
+    E9: factor x^2 + (-1)*x + (-1) ^40: [{'prime': 1000039, 'roots_mod_p': [771236, 228804], 'dims_mod_p_by_sqrt5': {'457607': [6, 36], '542432': [36, 6]}}] decided-not-in-F: False
+[24.5s] O7: 14 words, lengths [1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4]
+[25.1s] O7: compression 0: norm polynomial degree 72
+[25.7s] O7: compression 1: norm polynomial degree 72
+    O7: factor x^4 + (-4)*x^3 + (-46)*x^2 + (-80)*x + (-20) ^11: [{'prime': 1000081, 'roots_mod_p': [815986, 574141, 550827, 59212], 'dims_mod_p_by_sqrt5': {'183365': [14, 3, 14, 3], '816716': [3, 14, 3, 14]}}] decided-not-in-F: False
+    O7: factor x^2 + x + (-1) ^14: [{'prime': 1000039, 'roots_mod_p': [771235, 228803], 'dims_mod_p_by_sqrt5': {'457607': [14, 3], '542432': [3, 14]}}] decided-not-in-F: False
+DONE in 25.9s; undecided factors (candidates for F, to certify exactly): 0
+Note: a factor whose roots are all full mod a split prime is certified NOT in F_X; a factor with a smaller
+dimension mod p is a candidate. Known: tau^2+tau-1 (-phi, 1/phi) and tau^2-tau-1 (phi, -1/phi) by the certificate.
