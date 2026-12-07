@@ -1,8 +1,8 @@
 {
- "verdict": "PASS",
- "time": "2026-12-06T23:36:00Z",
- "run_id": "47716895696",
- "sha": "78a29e9be88ba252629e8f4323979e3bcef215af",
+ "verdict": "FAIL",
+ "time": "2026-12-07T03:29:58Z",
+ "run_id": "47742699099",
+ "sha": "db8202f00348ff40096a051aa4c95c9ef6adaa31",
  "results": [
   {
    "id": "infra.team_structure",
@@ -11,11 +11,11 @@
    "claim": "regression",
    "gating": true,
    "folder": "claude_team/results/2026-12-04_infra_selftest",
-   "status": "pass",
-   "returncode": 0,
+   "status": "fail",
+   "returncode": 1,
    "wall": 0.04,
-   "tail": "team structure: 8 lanes, 49 checks, 3 jobs, 0 violations",
-   "run_id": "47716895696",
+   "tail": "VIOLATION: lanes/scout/NOTEBOOK.md: missing '- Current target:'\nteam structure: 8 lanes, 49 checks, 3 jobs, 1 violations",
+   "run_id": "47742699099",
    "carried": false
   },
   {
@@ -198,7 +198,7 @@
    "wall": 125.15,
    "tail": "  ok    the 20 pullback lifts R_gF'P_h are pairwise distinct\n  ok    all 20 pullbacks R_gF'P_h satisfy PC on ALL four charged channels k = +-2, +-4 (12 equations, exact substitution over Q(zeta_10))\n  ok    exactly 5 of the 20 have mu = 0: they are P1.4d's per-sheet solutions lambda_n = zeta^{na} (g in <z><w>); the other 15 have mu != 0 on every sheet pair they occupy (non-per-sheet lifts)\n  ok    under the fibre Z5 the 20 pullbacks form exactly 4 free orbits of 5\n  ok    charge conjugation C (lambda_-n = conj lambda_n, mu_-n = conj mu_n) holds on all 20 (R_gF' is real)\n        representative (face 0): lambda_2 = 1 + 1/2 z^2 + -1/2 z^3, mu_2 = -1/5 + 2/5 z^1 + -1/10 z^2 + 3/10 z^3; lambda_4 = 1/2 + -1/2 z^2 + 1/2 z^3, mu_4 = -1/10 + 1/5 z^1 + -3/10 z^2 + -1/10 z^3\n        representative (face 2): lambda_2 = -1/2 + -3/2 z^2 + 3/2 z^3, mu_2 = -1/10 + 1/5 z^1 + -3/10 z^2 + -1/10 z^3; lambda_4 = 1 + 3/2 z^2 + -3/2 z^3, mu_4 = 1/5 + -2/5 z^1 + 1/10 z^2 + -3/10 z^3\n        representative (face 19): lambda_2 = -1/2 + 1/2 z^2 + -1/2 z^3, mu_2 = 1/10 + -1/5 z^1 + 3/10 z^2 + 1/10 z^3; lambda_4 = -1 + -1/2 z^2 + 1/2 z^3, mu_4 = -1/5 + 2/5 z^1 + -1/10 z^2 + 3/10 z^3\nF  Jacobian ranks over Q(zeta_10) (realification: Q-rank = 4 x K-rank); C11-Q60 on the 20 pullbacks\n        ranks (PC_all, PC_4) at the 4 orbit representatives [5, 0, 1, 2]: [(8, 6), (8, 6), (8, 6), (8, 6)]; at T = 0: (8, 4)\n  ok    PC_all (12 equations, 8 unknowns): Jacobian rank 8 at every one of the 20 pullbacks (fibre covariance carries the rank along each orbit) and at T = 0: all 21 are ISOLATED, simple (multiplicity-1) solutions\n  ok    PC_4 (6 equations, 8 unknowns): Jacobian rank 6 at all 20 pullbacks: through each passes a smooth 2-dimensional family of PC_4 solutions (and by Krull every component of the PC_4 zero set has dimension >= 2)\n  ok    <T y, T y'>_count(2I) = 6 <y, y'>_count(faces) for all 20 pullbacks (R_g permutes 2I): in metrics (c, d), C11-Q60 (sum_n T_n^dag T_n = P_h) holds iff c = d/6, on every PC_all solution found\nG  Groebner bases over K = Q(zeta_10) (sympy algebraic field, zeta = e^{i pi/5}), grevlex\n        PC_all: reduced Groebner basis of 36 elements (14.7 s); pure powers [2, 2, 2, 2, 2, 2, 2, 3]; standard monomials 21\n  ok    PC_all is zero-dimensional with dim_K K[l, m]/I = 21: exactly 21 complex solutions counted with multiplicity. The 21 certified points (T = 0 and the 20 pullbacks) are distinct and simple, so they are ALL the solutions: PC_all <=> T = 0 or T = R_gF'P_h for one of the 20 cosets g<w> (complete classification)\n\nCLASSIFICATION CERTIFIED (34 checks, 124.9 s), exact over Q(zeta_10) on the archived 2I/Q55 data:\n(1) Hom_A5(H8, C(2I)) has the basis {P_nF'P_h, P_nF'XP_h}, n = +-2, +-4 (dim 8): the general lift;\n(2) PC_k on it is 3 quadratic equations per channel; all coordinates exact (4 channels x 3 sheet pairs);\n(3) the 20 pullbacks R_gF'P_h along q -> fof(qg) (g in 2I/<w>) solve PC on all channels +-2, +-4; 5 are\n    P1.4d's per-sheet T_a, 15 are not (mu != 0); 4 free Z5-orbits; all satisfy C and give c = d/6 under C11-Q60;\n(4) PC_all: these 20 and T = 0 are isolated simple solutions (Jacobian rank 8), and they are ALL of them\n    (Groebner basis over Q(zeta_10): zero-dimensional, 21 standard monomials);\n(5) PC_4 (channels +-4 only, P1.4d's premise): smooth 2-dim families through all 20 (rank 6; Krull dim >= 2).",
    "run_id": "47716895696",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.map_spec",
