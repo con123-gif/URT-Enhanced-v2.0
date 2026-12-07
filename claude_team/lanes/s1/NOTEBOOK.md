@@ -139,7 +139,7 @@
   (5) Both escapes are characters of exactly ℝ¹²/Λ₆, Λ₆ = {2πk : Σk ≡ 0 mod 6}.
 - Evidence: check `s1.hopf_central_element_c10`. Executed in the sandbox (exit 0, 29 checks, 1.2 s) and via `team_ci.py run
   --only` (pass, 1.33 s). Methods: exact icosian table, permutation-group closure (59 subgroups), flint integer ranks, Fraction
-  enumeration. Team CI: see the commit's run (recorded in the final message).
+  enumeration. Team CI run 47788963851 on 37c0689: ✅ PASS (this check 1.88 s; all s1 checks pass).
 - Dead ends: "the (1,1,2,2) class with integral source charge 2 is C10-covariant": false under the compact torus, because
   no A5-covariant torus representation on 2χ₄ has diagonal charge 2. "P1.4h's emptiness needs PC₄": false, since ε alone
   suffices. "Fourier in a_e separates the sheets in the span of {W(a)}": false (sheet f's (i,j) and sheet −f's (j,i) entries

@@ -6,7 +6,7 @@
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
 - Executed: sandbox 2026-12-07 09:18 UTC (exit 0, 29 checks, 1.2 s); `team_ci.py run --only` pass (1.33 s, final
-  version, 09:19 UTC); team CI: see the lane notebook entry for the run on this commit
+  version, 09:19 UTC); team CI run 47788963851 on 37c0689: ✅ PASS (this check 1.88 s)
 - Check: `s1.hopf_central_element_c10`
 
 ## Setting
