@@ -1,0 +1,68 @@
+Part 0: provenance
+  ok D0 = (0,2,4,6,10,9) is in the Q64 selection (the bridge orbit, 8 classes); this twirl equals s3's hidden8.abar240
+  ok 60 code rotations (histories.a5_on_codes) and 60 signed axis actions
+Part 1: Seidel conjugation; Walsh 2 and Walsh 4 as the permutation module on the 15 axis pairs
+  ok the six axes are equiangular: for every axis pair exactly two of the four vertex pairings are edges (30 = 15·2), and they carry the same sign s_P (the Seidel sign)
+  ok the compressed code rotations are integral (Walsh columns have norm² 64)
+  ok after S = diag(s_P) every signed Walsh-2 rotation is a 0/1 permutation matrix: Walsh 2 ≅ R[15 axis pairs]
+  ok that permutation is the inverse of the rotation's action on unordered axis pairs (histories.a5_axis_actions; the code matrices act on functions by pull-back), so the 60 matrices are the permutation group of A5 on pairs
+  ok Walsh 4 carries the identical 60 signed matrices (chi_{63^m} = w63·chi_m, and w63 is A5-invariant)
+  ok the Walsh-2 part of each of the 30 edge indicators is s_P chi_P / 4 on its own axis pair: the edge incidence factors through the 15 pairs, and in the basis e_P = s_P chi_P the code action is the plain one
+Part 2: the orbital (Hecke) algebra of A5 on the 15 axis pairs
+  ok A5 has exactly 6 orbitals on the 15 axis pairs (rank 6)
+  ok each orbital has one angle between its two-fold axes: cos² = 1 (I), 0 (two orbitals, 90°), 1/4 (60°), (3+√5)/8 (36°), (3-√5)/8 (72°) — exact in Q(√5)
+  ok valencies: I 1, F+ 1, F- 1, A60 4, A36 4, A72 4
+  ok F- = F+ᵀ ≠ F+ (the two 90° orbitals are paired: the cyclic order of the three pairs in a frame); A60, A36, A72 are symmetric
+  ok A36 + A72 = 'share exactly one axis' (the triangular graph T(6), S6-invariant); A60 + F+ + F- = 'disjoint'
+  ok every orbital matrix commutes with the 60 permutation matrices
+  ok (1/60) Σ_g tr(π_g)² = 6 = dim End_A5(R^15): the six orbital matrices (disjoint supports) are a basis of the commutant of A5 on Walsh 2 and on Walsh 4
+  ok the characters of 1, 4, 5 are rational
+  ok rational isotypic idempotents e1, e4, e5 on R^15, of ranks 1, 4, 10: R^15 = 1 + 4 + 2·5
+Part 3: the axis-stabiliser frame: the orbital algebra acts on the multiplicity space of 5 as S3
+  ok K = Stab(axis 0) has order 10 (D5)
+  ok K has 3 orbits of 5 on the pairs: O0 = pairs through axis 0, and two 5-cycles O1, O2 on the other 5 axes
+  ok on the K-fixed space (basis: the three K-orbit sums) F+ and F- are the two 3-cycles
+  ok A36 = 2(τ01 + τ12), A72 = 2(τ02 + τ12), A60 = 2(τ01 + τ02): the orbital algebra acts on the K-fixed space as the permutation representation of S3
+  ok on the 5-isotypic part (15×15, basis-free): A36 + A72 + A60 = 0 and F+ + F- = -1; with the S3 picture, A36 = -2τ02, A72 = -2τ01, A60 = -2τ12 on the multiplicity space
+  ok on the 5-part A36² = A72² = A60² = 4 (reflections times 2: eigenvalues ±2, each on one copy of 5) and F+² + F+ + 1 = 0 (a rotation by 120°: no real eigenline)
+  ok no two of A36, A72, A60 commute on the 5-part: they have three distinct pairs of eigenlines (the three mirror pairs of S3); these are the only orbital-named lines in the projective multiplicity line
+     Lemma: x36 A36 + x72 A72 + x60 A60 = -2(x36 τ02 + x72 τ01 + x60 τ12) on the 5-part; a sum of reflections has the mirror pair of τ12 iff x36 = x72 (cyclically), and is scalar iff all three are equal
+Part 4: the bridge orbit in the orbital basis
+  ok Abar_D0|W2 = (5/3) I + (1/15)(A36 + A72) + (1/5) A60 in the Seidel basis (no 90° component)
+  ok Abar_D0|W4 = (4/3) I - (1/30)(A36 + A72) - (1/10) A60 in the Seidel basis (no 90° component)
+  ok Abar_D0 commutes on all of W2 and on all of W4 with the native orbital A60, and with none of A36, A72, F+
+  ok W2: the 5-isotypic part splits as ker(A60+2) ⊕ ker(A60-2), 5 + 5 (orthogonal)
+  ok W2: Abar_D0 = 7/5 on ker(A60 + 2) ∩ 5-part
+  ok W2: Abar_D0 = 29/15 on ker(A60 - 2) ∩ 5-part
+  ok W4: the 5-isotypic part splits as ker(A60+2) ⊕ ker(A60-2), 5 + 5 (orthogonal)
+  ok W4: Abar_D0 = 22/15 on ker(A60 + 2) ∩ 5-part
+  ok W4: Abar_D0 = 6/5 on ker(A60 - 2) ∩ 5-part
+  ok on all of W2 (edge basis) the T(6)-eigenvalue-2 eigenspace (share-one-axis adjacency) is 5-dim, inside W2·5, and Abar_D0 = 7/5 on it: the line (16, 7/5) is exactly ker(T(6) - 2)
+     => soft lines on the bridge orbit: (16, 7/5) = W2·5 ∩ ker(A60+2), (16, 29/15) = W2·5 ∩ ker(A60-2), (16, 22/15) = W4·5 ∩ ker(A60+2), (16, 6/5) = W4·5 ∩ ker(A60-2)
+Part 5: a native source on the 7/5 line: the vertex quadrupole carried to the codes through the edges
+  ok a vertex quadrupole (x² - y², xy) is even under the antipode and sums to 0 over the axes
+  ok a vertex quadrupole (x² - y², xy) is even under the antipode and sums to 0 over the axes
+  ok the Walsh-2 part of the edge push Σ_{edges uv ⊂ word} (f(u) + f(v)) equals v_f / 2, for the 5 basis axis functions and both quadrupoles
+  ok Abar_D0 v_f = (7/5) v_f exactly: the vertex quadrupole through the edge incidence spans the soft line (16, 7/5)
+  ok Abar_D0 (w63·v_f) = (22/15)(w63·v_f): its parity twist spans the soft line (16, 22/15)
+  ok the five v_f are independent: they span the whole 5-dim line (16, 7/5)
+Part 6: class-wide census (768 classes): which single orbital names the soft lines
+  ok every Abar_D (768 classes) restricted to W2 and to W4 is a combination of the six orbitals with equal F+ and F- coefficients (it lies in the symmetric part of the commutant)
+  ok the Lemma's criterion agrees with direct 15×15 commutators on all 768 × 2 blocks
+  ok W2 census: soft lines named by A60 on 264 classes, by A36 on 120, by A72 on 120, by no single orbital on 240; 5-part scalar (no soft split) on 24
+  ok W4 census: A60 272, A36 96, A72 96, none 192, scalar 112
+  ok the bridge orbit (8 classes) is A60-named on both W2 and W4
+  ok all 8 classes of the bridge orbit have exactly D0's orbital coefficients on W2 and on W4 (Parts 4-5 hold on the orbit)
+Part 7: the four soft walls, typed
+  ok the soft walls are exactly 40 (P3- × 7/5), 24/7 (P3- × 29/15), 120/17 (P3+ × 29/15), 120/7 (P3- × 22/15); the line (16, 6/5) has no wall at c > 0; every soft partner is an eigenline of the native orbital A60
+Part 8: base orbits (Q65 labels, archived certificate executed unmodified) and the frame selection rule
+  ok the joint (W2, W4) naming tag is constant on each of the 96 A5 x <I,R,S> orbits
+  ok the soft lines are A60-named on both blocks on 200 classes (25 Q24 orbits)
+     archived Q65 certificate executed unmodified (19.9 s)
+  ok Q65's orbit 1 is the bridge orbit; four base orbits of 8 classes
+  ok all four base orbits 1, 3, 5, X are A60-named on both W2 and W4 (the naming does not discriminate the base)
+  ok same-frame (90°) coefficient (W2, W4) on the base orbits: 1: (0, 0); 3: (1/5, -1/5); 5: (1/3, -1/15); X: (-1/15, -1/5)
+  ok frame rule (FR: <chi_P, Abar_D chi_Q> = 0 for the two other pairs Q of P's octahedral frame; sign-independent): holds on W2 for 192 classes (24 whole Q24 orbits), on W4 for 256, on both for the same 192
+  ok within the recorded base B = {1, 3, 5, X}, FR holds exactly on orbit 1 (the bridge orbit), on W2 alone and on W4 alone
+  ok FR and A60-naming on both blocks hold together on 40 classes (5 Q24 orbits), the bridge orbit among them
+PASS-local: 55 checks in 25.1 s (sandbox). The soft 5-lines on the bridge orbit are the eigenlines of the single native orbital A60; class-wide census recorded.

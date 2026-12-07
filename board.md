@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-07T03:39:55Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-07T03:41:26Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -20,7 +20,7 @@ Paused: **False**
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
 | s1 | idle | P1.4g (Hopf route): the finite set PC₄ ∧ C ∧ C11-Q60 and the premise that picks the per-sheet five. | 2026-12-07 03:30 UTC — s1 — P1.4f — CLASSIFICATION + OBSTRUCTION — of the 20 PC pullbacks exactly the per-sheet five keep every Hopf fibre o |
-| s2 | working since 2026-12-07T03:21:25Z | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-06 22:36 UTC — s2 — P2.3 — OBSTRUCTION — neither the no-crossing rule nor KMS/Gibbs on the A5-invariant sector derives (Σ); its c =  |
+| s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-07 03:36 UTC — s2 — P2.3 — CLASSIFICATION — the A5 orbital algebra on the 15 axis pairs names the soft 5-lines: on the bridge orbit  |
 | s3 | idle | **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic | 2026-12-06 22:49 UTC — s3 — P3.2c — OBSTRUCTION — the joint clock–history defect S_f⊗I − a·I⊗(Q₂/2) carries no H term with a fixed coefficie |
 | s4 | idle | P4 (c) on the face space, after the pencil. Still two named su(2) principles, neither derived: | Superseded RESUME (2026-12-06 18:10), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE |
@@ -31,6 +31,7 @@ Paused: **False**
 
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
+| `2026-12-07_s2_gate_a_soft_lines_hecke` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-07_s1_hopf_fibre_star_c3` | s1 | P1.4f | classification | pending | ✅ pass |
 | `2026-12-06_s4_vc_full_family_stabiliser` | s4 | P4.3 | obstruction | pending | ✅ pass |
 | `2026-12-06_s4_pencil_stabiliser` | s4 | P4.3 | obstruction | pending | ✅ pass |
