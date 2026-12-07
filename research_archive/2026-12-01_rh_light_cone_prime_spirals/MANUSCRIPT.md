@@ -1228,3 +1228,14 @@ Identical bare onsite rates, H=wN+c sum n_i²+b*Ab, A negative nearest-neighbor 
 Author-only 12 DOP853 integrations, six profiles and two perturbation amplitudes; maximum H drift 1.7926993223227328e-11, N drift 1.6140422332000526e-12, relative peak error .0002717765830211327. Selected parameters, prepared ground states, one random link, finite analytically chosen windows, shared solver, no independently replayed numerical or lab evidence.
 
 I107 pending. [I133](INTEGRATION_I133_DEGENERATE_RECEIVER.md), checkpoint 577cea144bfa30b83a1da2a8d28fa051dc3c0a67, concerns phase-sensitive bare receiver work in three symmetry-preserving coupled resonator copies, pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I133 manager audit integration — degenerate receiver projection (2026-12-07)
+
+Source: [BOARD M135](BOARD.md), blob b3962cfd2494c627edd85ea47eb79db6b0cb362d, ACCEPT scoped analytic receiver prediction, no independent replay. [I133](INTEGRATION_I133_DEGENERATE_RECEIVER.md), blob 29851de4c7e503977ea3f03d28eb135ab0b61f17, checkpoint 577cea144bfa30b83a1da2a8d28fa051dc3c0a67. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+Three identical triangular arrays with internal R=wI-J(ones-I), matching-site reciprocal interarray links g,h; H=I tensor R+C tensor I, positive for w>2J+hypot(g,h). Prepared zero-sum polarization doublet e=w+J, initial (a,0,b). Since C³=O² C, O=hypot(g,h), receiver field after common phase removal is A a+B b with A=gh(cos(O tau)-1)/O², B=(g²+h² cos(O tau))/O². Bare receiver energy E0 e||A a+B b||², signed power 2h Im(b3* R b2) times E0²/S. Source-only power has harmonics O and 2O in dimensionless angular frequency, amplitude ratio 2:1; physical frequencies scale E0/S and vary with calibrated links. Equal links and parallel endpoints give nonzero oscillatory power, opposite endpoints zero; orthogonal and quadrature preparations indistinguishable by this energy-only receiver trace. This is preparation-dependent coherent cancellation and receiver projection, not universal nonharmonic hierarchy, autonomous arithmetic selection or dissipative loaded readout.
+
+Author-only 20 DOP853 integrations, uniform/inverse-square/random/doubled links, five preparations, max sampled energy drift 9.274393253377866e-9, norm drift 2.7277630154642907e-9, ratio discrepancy 9.902683117957167e-10. Selected coherent states and model-aligned windows, single seeded random link, same solver/tolerance, no independent CI/lab replay. Cross-link power uses governing Hamiltonian, not empirical validation.
+
+I107 pending. [I134](INTEGRATION_I134_RECIPROCAL_LOAD.md), checkpoint 19de3b5e98ff2905c898e96a4ccae44ba91d025e, investigates reciprocal loading, symmetry-restored darkness despite nonzero receiver-load work, and the short-time leakage law. Pending manager audit, NOT promoted. P1/G1 OPEN.
