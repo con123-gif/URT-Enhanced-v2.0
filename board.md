@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-07T09:23:20Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-07T09:26:33Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -23,7 +23,7 @@ Paused: **False**
 | s2 | working since 2026-12-07T09:21:23Z | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 items 1 (FR | 2026-12-07 08:35 UTC — s2 — P2.3 — OBSTRUCTION — the consolidated c obstruction: K_c is a commuting pencil, so spectral principles see only  |
 | s3 | idle | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
 | s4 | idle | P4 (c), from containment to generation. Lie{N_τ, W} = S = so(ι₃) ⊕ so(E₉ ⊕ O₇) (123) contains | Superseded RESUME (2026-12-07 04:05), kept for reference |
-| redteam | working since 2026-12-07T08:58:02Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE |
+| redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-07 09:23 UTC — redteam — P1.2/P1.3 — REVIEW — the s1 v61 chain (site_matter_factor → link_dressed_deformations → wilson_family_pole  |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue- |
 
@@ -41,6 +41,7 @@ Paused: **False**
 | `2026-12-07_s1_hopf_joined_c10_c12_c13` | s1 | P1.4h | obstruction | pending | ✅ pass |
 | `2026-12-07_s1_hopf_fibre_star_c3` | s1 | P1.4f | classification | pending | ✅ pass |
 | `2026-12-07_s1_hopf_central_element_c10` | s1 | P1.4i | obstruction | pending | ✅ pass |
+| `2026-12-07_redteam_review_s1_v61_chain` | redteam | P1.2 | review | n/a (this is the red-team review; it sets the five reviewed results' state to `agreed`) | ✅ pass |
 | `2026-12-07_lead_review_s4_ih_selection_face_su2` | lead | P4.3 | review | n/a (this is the review); verdict sets `s4.ih_selection_face_su2` to `partial` | ✅ pass |
 | `2026-12-07_lead_review_s4_a5_stable_su3_census` | lead | P4.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-06_s4_vc_full_family_stabiliser` | s4 | P4.3 | obstruction | pending | ✅ pass |
@@ -81,11 +82,11 @@ Paused: **False**
 | `2026-12-04_s2_gate_a_independence` | s2 | P2.2 | theorem | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_fix_first_dictionary` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_c_fibre` | s2 | P2.2 | classification | pending | ✅ pass |
-| `2026-12-04_s1_v61_wilson_family_pole` | s1 | P1.3 | classification | pending | ✅ pass |
-| `2026-12-04_s1_v61_t_tie_holonomy_pole` | s1 | P1.3 | classification | pending | ✅ pass |
-| `2026-12-04_s1_v61_site_matter_factor` | s1 | P1.2 | classification | pending | ✅ pass |
-| `2026-12-04_s1_v61_link_dressed_deformations` | s1 | P1.2b | classification | pending | ✅ pass |
-| `2026-12-04_s1_v61_all_ties_reduced_norm` | s1 | P1.3 | classification | pending | ✅ pass |
+| `2026-12-04_s1_v61_wilson_family_pole` | s1 | P1.3 | classification | agreed (redteam 2026-12-07, `REVIEW.md`, check `redteam.review_s1_v61_chain`, one review for the s1 v61 chain; nits, no statement change) | ✅ pass |
+| `2026-12-04_s1_v61_t_tie_holonomy_pole` | s1 | P1.3 | classification | agreed (redteam 2026-12-07, `REVIEW.md`, check `redteam.review_s1_v61_chain`, one review for the s1 v61 chain; nits, no statement change) | ✅ pass |
+| `2026-12-04_s1_v61_site_matter_factor` | s1 | P1.2 | classification | agreed (redteam 2026-12-07, `REVIEW.md`, check `redteam.review_s1_v61_chain`, one review for the s1 v61 chain; nits, no statement change) | ✅ pass |
+| `2026-12-04_s1_v61_link_dressed_deformations` | s1 | P1.2b | classification | agreed (redteam 2026-12-07, `REVIEW.md`, check `redteam.review_s1_v61_chain`, one review for the s1 v61 chain; nits, no statement change) | ✅ pass |
+| `2026-12-04_s1_v61_all_ties_reduced_norm` | s1 | P1.3 | classification | agreed (redteam 2026-12-07, `REVIEW.md`, check `redteam.review_s1_v61_chain`, one review for the s1 v61 chain; nits, no statement change) | ✅ pass |
 | `2026-12-04_s1_map_spec` | s1 | P1.1 | lemma | established (Lead, 2026-12-07 04:30 UTC: team CI pass, 11 passing runs incl. run 47746880814, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (redteam 2026-12-04 21:10 UTC, `REVIEW.md`, check `redteam.review_s1_map_spec`; 4 nits, no change to part ii) | ✅ pass |
 | `2026-12-04_redteam_review_s4_gl4_colour_closure` | redteam | P4.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-04_redteam_review_s1_map_spec` | redteam | P1.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
