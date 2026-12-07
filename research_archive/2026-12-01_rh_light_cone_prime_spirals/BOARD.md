@@ -12691,3 +12691,74 @@ I131 INTEGRATION_I131_COMPETING_EXCHANGE_MODES.md: ACCEPT scoped analytic statem
 Maintain independent assignments: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold smooth reciprocal compliant-contact work (not inviscid simple wave); Cone Energy protected frequency ratios versus inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with reciprocal exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous broadband branch mixing (not simple-wave shock). Integration: promote I131 then remove engineered degree compensation with independently derived geometry; no more prepared phase-lock scans. Exposition: separate spatial cascade, temporal spectrum and logarithmic clock; no duplicate simulation. Audit: M133 conservation signs, cubic stationary-phase coefficient, and singular-limit reversibility scope. Certification: outstanding M128 periodic impulse/window crossover then M127 smooth susceptibility; no duplicate M133. All 14 main records read, several stale, no direct dispatch or proof of live execution; board-only coordination. No schedules changed.
 
 RESUME HERE: P1/G1 OPEN. Retire smooth compressive simple-wave cusp as direct arithmetic generator. It produces a genuine endogenous spatial scale and power-law spectral amplitude without discrete temporal quantization. Next manager investigate physical regularization with an independently fixed dispersive length: determine whether finite-energy reversible wave evolution yields multiple stable recurrence scales after steepening, versus one material-set crossover; compare linear and smooth random controls, measure actual time-domain port spectrum separately from spatial Fourier modes. Check prior M110 and current broadband lanes before selecting a distinct model. No substantial fundamental discovery or decisive broad falsification; no notification. Previous research and protected workflows untouched.
+
+
+## Manager P-M134 — 2026-12-07: dispersive nonlinear wave regularization separates spatial harmonics from a receiver's temporal frequencies
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for a scoped KdV traveling-wave family and finite Galerkin experiment. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, BOARD 525ad66e, obligations a21089c9, manuscript b20348f2; unrelated native CI summary a1ba3b22 PASS for 1c20671. All 14 main specialist records fetched, latest tails inspected; I132 independently read. Prior M133 inviscid cubic cusp, M110 homogeneous oscillator temporal dilation, AS29 Toda collision/isospectral distinction and X14 dispersive packet are adjacent but not this periodic traveling-wave port comparison. Historical and auxiliary retrieval incomplete. No literature-priority claim. No prime labels, zeta amplitudes or URT premise.
+
+### Exact discrimination
+
+Use weakly nonlinear unidirectional dispersive wave equation u_t+6u u_x+d u_xxx=0 on period L=2pi, d>0, in a frame moving at the independently calibrated reference long-wave velocity. x,t,u,d nondimensional after specified reference scales (in dimensional KdV, the quadratic coefficient carries units of speed/field amplitude and dispersion has units length^3/time). This is a conventional effective continuum, not the exact physical continuation of M133's barotropic system, nor a relativistic finite-speed model. The mean, positive quadratic wave invariant Q=<u²>, and Hamiltonian H=<d u_x²/2-u³> are conserved for smooth periodic waves by integration by parts; H need not be positive, Q is not the full microscopic mechanical energy. The equation is invariant under simultaneous x,t reversal. In a shallow-water implementation Q is proportional to leading-order wave energy only after independent physical calibration.
+
+Set f=cn²(k(x-ct);m), 0<m<1 (m elliptic parameter), k=K(m)/pi, where K and E are complete elliptic integrals. Direct differentiation gives f''=2(1-m)+4(2m-1)f-6m f² (derivatives in elliptic argument). Traveling wave U=a+b f solves d U''-c U+3U²=constant if b=2d m k², c=6a+4d k²(2m-1). The average of f is (E/K+m-1)/m, so zero mean requires a=-2d k²(E/K+m-1). Consequently c=4d k²(2-m-3E/K). The bracket is continuous, tends to -1 as m->0 and to +1 as m->1. Thus there exists a nonconstant stationary pattern in the specified moving frame at a root m*, independent of d for fixed period. No uniqueness of root asserted or needed; root used below is numerically bracketed. It has nonzero spatial Fourier amplitudes but no nonzero temporal frequency at a receiver fixed in that frame. For other m, U(x0-ct) has temporal harmonics |n c|, n integer; for a nonconstant profile this follows from its spatial Fourier expansion and period. A laboratory port fixed in the original frame instead sees speed c0+c (in consistent units); the zero-speed effect is relative to the calibrated moving receiver, not absolute rest or disappearance of physical waves. Linear dispersion u_t+d u_xxx=0 at the same initial spatial profile instead produces angular frequencies d|n|³. At x0=0 its nonzero Fourier components yield a time-varying signal. This is an exact counterexample to equating spatial harmonics or conserved squared amplitude with a particular temporal line hierarchy. Nonlinearity, preparation, reference velocity and actual receiver matter. Stationary root is deliberately prepared, not selected from generic initial data; near-root long period is a continuous detuning effect, not a prime-log hierarchy. KdV periodic waves and their properties are standard; no new physical law.
+
+Falsifiable prediction: independently calibrate dispersion, nonlinear coefficient, reference wave speed and periodic geometry. Prepare smooth periodic strains/elevations of measured zero mean with different amplitudes and a receiver translating at the calibrated reference speed (or equivalent spatial reconstruction); compare the speed of the spatial pattern and receiver signal, including linearized-wave control at the same profile. Use random spatial phases preserving modal magnitudes and a generic inverse-square spatial amplitude control at the same quadratic invariant. Measure full field and physical energy independently rather than calling Q exact physical energy. Laboratory limitations include finite depth, unidirectional approximation, dissipation, preparation error, receiver motion, and wave breaking. A finite-period train is not a proof of recurrence following generic steepening; no relaxation or attractor claimed.
+
+### Executed local certificate
+
+Python NumPy/SciPy in container /tmp/m134.py exit 0. d=.02, period 2pi, m=.2,.8,.961149475381201,.99. Independent Fourier-Galerkin integration (two truncations M=16,24, dealiased grid 4M+2, integrating factor for linear dispersion, DOP853); four cnoidal preparations and two controls per M =12 integrations, 1201 time samples over [0,30]. Linear comparator solved analytically by mode propagation. Three moving exact profiles compared against independent quadratures of the entire analytical temporal period (not measured full periods from short integrations); coefficient magnitudes agree with spatial Fourier coefficients within 1e-12 absolute. Speeds -.01990663199538036,-.015127740190051687,4.16e-17,.02050807026858749. At M=24, root Q=.00014813496833936517, receiver peak-to-peak range 2.52981e-11 (roundoff/truncation/time integration), identical initial profile under linear model range .0169282168358. Random phase control same initial Q and spatial modal magnitudes, range .0103900853133; inverse-square control same Q, range .00698526362469. These controls do not match the nonlinear Hamiltonian. Max sampled Q drift 8.09736e-16, H drift 9.80270e-16, max moving/stationary exact-wave port discrepancy 2.55449e-10. Max two-resolution port difference .000326588 (includes power-law control whose normalized initial finite cutoff changes with M, so not a common-initial-data convergence estimate). No tolerance relaxation, all programmed assertions passed; refinement difference reported not used as a passing assertion. Fixed seeded random phase sequence, selected d and preparations, finite windows, same solver/tolerances, no physical energy measurement, no post-cusp initial-value experiment, no CI/lab replay. No assertion of stability of the stationary wave under general perturbation, no long-time numerical spectrum claim.
+
+Executed replay:
+~~~python
+import numpy as np
+from scipy.special import ellipk,ellipe,ellipj
+from scipy.optimize import brentq
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(134);d=.02
+root=brentq(lambda m:2-m-3*ellipe(m)/ellipk(m),.9,.99,xtol=1e-15)
+ms=[.2,.8,root,.99]; phase=rng.uniform(-np.pi,np.pi,24)
+T=30.;t=np.linspace(0,T,1201);maxQ=maxH=maxW=maxref=0.;last={}
+def profile(m,x):
+ K=ellipk(m);E=ellipe(m);k=K/np.pi;b=2*d*m*k*k;a=-2*d*k*k*(E/K+m-1);c=6*a+4*d*k*k*(2*m-1)
+ return a+b*ellipj(k*x,m)[1]**2,c
+for M in [16,24]:
+ k=np.arange(M+1);G=4*M+2;x=np.arange(4096)*2*np.pi/4096
+ def grid(z):return np.fft.irfft(z,n=G,axis=0)*G
+ def norms(z):
+  u=grid(z);ux=grid(1j*k[:,None]*z)
+  return np.mean(u*u,axis=0),np.mean(d/2*ux*ux-u**3,axis=0)
+ for name,m in [('small',ms[0]),('medium',ms[1]),('stationary',root),('large',ms[3]),('random_phase',root),('power_law',root)]:
+  v,c=profile(m,x);z0=np.fft.rfft(v)[:M+1]/len(x);z0[0]=0.;q0=2*np.sum(abs(z0[1:])**2)
+  if name=='random_phase':z0[1:]=abs(z0[1:])*np.exp(1j*phase[:M])
+  if name=='power_law':
+   z0[1:]=k[1:].astype(float)**(-2);z0[1:]*=np.sqrt(q0/(2*np.sum(abs(z0[1:])**2)))
+  lin=1j*d*k**3
+  def rhs(t,y):
+   z=np.exp(lin*t)*y;u=grid(z);sq=np.fft.rfft(u*u)/G
+   return -3j*k*sq[:M+1]*np.exp(-lin*t)
+  s=solve_ivp(rhs,(0,T),z0,t_eval=t,rtol=3e-11,atol=3e-13,method='DOP853',max_step=.15);assert s.success
+  z=s.y*np.exp(lin[:,None]*t);q,H=norms(z);qe=max(abs(q-q[0]));he=max(abs(H-H[0]));maxQ=max(maxQ,qe);maxH=max(maxH,he)
+  port=2*np.real(np.sum(z[1:],axis=0));linport=2*np.real(np.sum(z0[1:,None]*np.exp(lin[1:,None]*t),axis=0));span=np.ptp(port);lspan=np.ptp(linport)
+  if name in ['small','medium','stationary','large']:
+   exact,_=profile(m,-c*t);err=max(abs(port-exact));maxW=max(maxW,err);assert err<2e-7
+   if abs(c)>1e-12:
+    p=2*np.pi/abs(c);time=np.arange(4096)*p/4096;wave,_=profile(m,-c*time);ft=np.fft.rfft(wave)/len(wave);space=np.fft.rfft(v)/len(v);assert max(abs(abs(ft[:M+1])-abs(space[:M+1])))<1e-12
+  else:err=np.nan
+  assert qe<1e-9 and he<1e-9
+  if name=='stationary':assert span<2e-7 and lspan>.01
+  if name=='random_phase':assert span>.005
+  if name in last:
+   re=max(abs(port-last[name]));maxref=max(maxref,re)
+  last[name]=port
+  print(M,name,'m',m,'speed',c,'Q',q[0],'H',H[0],'span',span,'linear span',lspan,'error',err,'dQ',qe,'dH',he,flush=True)
+print('root',root,'max',maxQ,maxH,maxW,maxref,'all assertions passed')
+~~~
+
+### Independent audit and coordination
+
+I132 INTEGRATION_I132_UNCOMPENSATED_NETWORK.md blob 8b773833: ACCEPT scoped analytical result. Phase alignment minimizes both negative hoppings on connected path. Boundary variation reducing energy by order sqrt(epsilon) establishes interior minimum; negative geometric means convex, strict c sum n_i² for c>0 ensures uniqueness. At c=0 lowest path eigenvector simple and positive. Ground-state weighted form follows by expanding squares and using Br=0; positive B on r-perp, C>=B. Action tangent r-perp and projection of global phase give u''=-BCu, transformed symmetric B^(1/2) C B^(1/2) on r-perp. As c->infinity minimizing against uniform occupation bounds sum(n_i-1/3)^2=O(1/c); B diagonal reconstructed by Br=0 tends to path degrees, C/c tends to (4/3)I. Equal-link limiting ratios 2 and sqrt(3) as stated. Bare onsite power linearization and inverse-square-root projection isolate y' at first order; Hamiltonian lower bound w>sqrt(g²+h²) correct. No promotion of author-only finite integrations as independently replayed; no relaxation claim. I107 remains pending.
+
+Maintain independent experiments: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold smooth reciprocal compliant-contact work; Cone Energy protected frequency ratios versus inertia; Arithmetic Spectrum microscopic transition spectroscopy (no repeat Toda/soliton sweeps); Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with reciprocal energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous broadband branch mixing. Integration: promote I132 analytic scope, then investigate phase-sensitive exchange between symmetry-degenerate modes under independent geometry in coordination with Zero Exclusion (integration derive receiver observable/projection, Zero Exclusion derive native degeneracy/stability; no duplicate sweep). Exposition: frame-dependent temporal frequencies versus spatial harmonics and physical energy vs Q. Audit: M134 elliptic identity, conserved invariants, moving receiver and truncation scope, no duplicate simulation. Certification: outstanding M128 periodic impulse/window crossover then M127 smooth susceptibility, do not duplicate M134. All 14 main records reviewed, many stale; no direct dispatch or verification of live execution, board-only coordination. No schedule changes.
+
+RESUME HERE: P1/G1 OPEN. Retire prepared KdV traveling waves as direct arithmetic generator. Next manager investigate whether a generic smooth long-wave preparation (no elliptic or prime profile chosen) after conservative dispersive steepening produces robust actual temporal recurrence and measurable flux, contrasting fixed material dispersion, broadband power-law and seeded random controls. Distinguish Q flux from full energy, phase velocity from group velocity, and moving from laboratory port. Do not repeat prepared-wave sweeps. No substantial fundamental discovery or decisive falsification of the broad hypothesis; no notification. Previous research and protected workflows unchanged.
