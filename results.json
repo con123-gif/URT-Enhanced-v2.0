@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T08:38:02Z",
- "run_id": "47781866232",
- "sha": "cbede48e0d37839cd81d2cc1824099c5b117951a",
+ "time": "2026-12-07T08:50:01Z",
+ "run_id": "47783877802",
+ "sha": "3cee50eae0e694068f36588ec09404c371e9df3d",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.04,
-   "tail": "team structure: 8 lanes, 58 checks, 4 jobs, 0 violations",
-   "run_id": "47781866232",
+   "tail": "team structure: 8 lanes, 59 checks, 4 jobs, 0 violations",
+   "run_id": "47783877802",
    "carried": false
   },
   {
@@ -408,7 +408,7 @@
    "wall": 79.02,
    "tail": "        c = (405 + 225*sqrt(5))/22 ~ 41.278: (16, 73/30) ['P5'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]\n        c = (-124800 + 211680*sqrt(37) + 1253760*sqrt(5) + 230400*sqrt(185))/106391 ~ 66.7356: (18, 3/2-1/20*sqrt(37)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]\n        c = 240 + 40*sqrt(37) ~ 483.311: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 6/5) x10 W[4]\n     orbit X: observed-line crossings (c, observed line, partner):\n        c = (240 - 40*sqrt(29))/7 ~ 3.51334: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]\n        c = (-1200 + 360*sqrt(29))/161 ~ 4.58795: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 5/3) x5 W[2]\n        c = (-16 + 8*sqrt(29))/5 ~ 5.41626: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 8/5) x5 W[4]\n        c = (-96 + 72*sqrt(29))/49 ~ 5.95371: (16, 47/30) ['P5'] with (18, 3/2-1/20*sqrt(29)) x4 W[3] (observed)\n        c = (240 + 360*sqrt(29))/257 ~ 8.47727: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 22/15) x5 W[4]\n        c = (-230400*sqrt(145) - 566400 + 315360*sqrt(29) + 1115520*sqrt(5))/80039 ~ 10.6431: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = (16 + 8*sqrt(29))/5 ~ 11.8163: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 7/5) x1 W[2]\n        c = (360 - 90*sqrt(5))/11 ~ 14.4322: (16, 47/30) ['P5'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = 15 ~ 15: (16, 47/30) ['P5'] with (18, 43/30) x6 W[3]\n        c = (-1115520*sqrt(5) - 566400 + 315360*sqrt(29) + 230400*sqrt(145))/80039 ~ 17.6398: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]\n        c = (-315360*sqrt(29) - 566400 + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 37.5329: (18, 3/2+1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = 48 ~ 48: (0, 1) ['parity'] with (16, 2/3) x1 W[4]\n        c = (90*sqrt(5) + 360)/11 ~ 51.0224: (16, 47/30) ['P5'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]\n        c = (40*sqrt(29) + 240)/7 ~ 65.0581: (18, 3/2+1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]\n        c = (566400 + 315360*sqrt(29) + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 94.122: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]\nPart D: the four constituent certificates, executed unmodified\n  ok s2.gate_a_c_structure: exit 0, 58 checks passed (recorded 58), 5.3 s\n  ok s2.gate_a_dark_line_types: exit 0, 44 checks passed (recorded 44), 15.5 s\n  ok s2.gate_a_sigma_principles: exit 0, 44 checks passed (recorded 44), 24.3 s\n  ok s2.gate_a_soft_lines_hecke: exit 0, 55 checks passed (recorded 55), 16.2 s\nALL 37 CHECKS PASSED in 78.5 s: the consolidated c obstruction (Parts B-D) holds exactly.",
    "run_id": "47781866232",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_c_structure",
@@ -591,6 +591,20 @@
    "tail": "  so K_{zeta T} = U K_T U^-1 (U unitary, |zeta| = 1): every clock-mode-symmetric functional of K_T is mu_24-invariant\n  mu_24 acts freely on End_C(C^64) minus 0; a clock-mode-symmetric principle selects at most a mu_24-orbit {zeta^k T}; only a principle that fixes a clock mode (e.g. a static source in mode 0) can break it\nPart N \u2014 the branch: deck group n -> n + k versus the automorphisms of the recurrence\n  the deck group Z is simply transitive on the n-slot and preserves every integer-time constraint; the recurrence's own automorphisms act trivially on it. n is swept only for integer-time principles\nPart K \u2014 the scale; Part C \u2014 c and KMS\n  a: units act simply transitively; KMS states of aF depend only on beta a. dt: no unit action; detailed balance at every dt. c: no generator moves c; KMS holds for every (beta, c) with a unique state, so it imposes nothing on c\nPart S \u2014 the slot table\n  base                 | dictionary relabellings A5 x <I,R,S> (Q24)           | trivial on B = {1,3,5,X}; transitive inside each orbit | not swept\n  lift (all branches)  | lift involutions (Z2)^32; <I,R,S> (time reversal R)  | simply transitive on 2^32 lifts              | swept for (Z2)^32-invariant principles (MaxEnt); A5 x <I,R,S>: no fixed lift (Q61)\n  lift over X          | Stab(Lik) = (Z2)^4                                   | simply transitive on the 16 tied lifts       | swept for Lik-invariant principles\n  c                    | none                                                 | trivial                                      | not swept\n  T                    | 24-periodic large gauge mu_24                        | free on T != 0                               | swept to mu_24-orbits for clock-mode-symmetric principles\n  n                    | deck group Z                                         | simply transitive                            | swept for integer-time principles; not for generator-level ones\n  R                    | none                                                 | trivial (2 vs 48 frequencies, Q59 C4)        | not swept\n  kappa: a             | units R_>0                                           | simply transitive on (0, inf)                | swept for unit-free principles\n  kappa: dt            | none                                                 | trivial (stochastic endpoint 1/r_max)        | not swept\n\nSUMMARY  Lemma: an S-invariant principle selects a union of S-orbits; a unique selection is S-fixed.\nSUMMARY  Swept: lifts by (Z2)^32 (fixed point Q2/2 only), the X-tie by (Z2)^4, T by mu_24, n by the deck group\nSUMMARY  (integer-time principles), a by units. Not swept: base orbits, c, R, dt: these need principle tests.\nSUMMARY  MaxEnt (no potential) = Q2/2: no lift, no dictionary, no c. KMS: a unique Gibbs state for every\nSUMMARY  (beta, c), so KMS imposes nothing on c; on a it sees only beta a; on the parity mode only beta c.\ntotal 21.5 s\n\nPASS (structural lemma: slot-by-slot action of S; MaxEnt and KMS corollaries, exact)",
    "run_id": "47716285765",
    "carried": true
+  },
+  {
+   "id": "s3.chain_normalisation_postulate",
+   "lane": "s3",
+   "problem": "P3.2d",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-07_s3_chain_normalisation_postulate",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 7.85,
+   "tail": "  ok E3^K = 18 + kappa g - kappa^2 b/(18 + kappa g), g = 1 + |z|^2/2, b = 9x^2/400 + y^2/16 (real)\n  ok E5^K = 16 + kappa (1 + 2|z|^2/3 - x/3)\n  ok kappa -> oo: E3^K/kappa -> E3(z) of P3.2c (cross-check)\n  ok interval evaluator encloses the exact closed form at kappa = 7, z = 1/3 - 2i/5 (R = 1634739573/1481017264)\n  ok R1 c=1 (a = q): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7681040648, 1.1017145921), 'S': (0.7739782931, 1.1024436449), 'B': (0.7805287469, 1.1032349761)} (labelled float print only)\n  ok R1 c=2 (a = q^2): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.749582915, 1.079973763), 'S': (0.761099074, 1.0822791868), 'B': (0.7754126926, 1.0850212249)} (labelled float print only)\n  ok R2 c=2 (a = lam e^{2i theta}): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7683772293, 1.1009396942), 'S': (0.7742509777, 1.1016880208), 'B': (0.7808007183, 1.1025004783)} (labelled float print only)\n  ok R3 (|a| = 1, archive transport): the readings coincide, kappa_J = 60; Schur pivot and E5^K > 0 at all 24 modes (charges 1, 2), and R_m is mode-dependent\n  ok R3, kappa_J = 60: R_m < 1 at exactly 16 of the 24 modes and R_m > 1 at the other 8, for each charge (intervals decide every mode)\n      R3 profile: R_m in [0.7886952500, 1.1169380580] over charges 1, 2 (labelled float print of interval ends)\n  ok D0: Abar = I + Pbar - Tbar - Tbar^T, the joint Gram at a = 1 on clock mode 0 (P3.2c Part A, re-checked)\n  ok mode 0, a = 1 under (CN), Markov Q: 60(R[(Pi0- Q)^T(Pi0- Q)] + Abar) = H + 60 Abar, i.e. c = 60 (exact, D0)\nPart D  consolidation: the earlier P3.2 certificates re-executed\n  ok 2026-12-06_s3_no_native_scale_label: exit 0 (PASS s3.no_native_scale_label: 48 checks, 0.6 s)\n  ok 2026-12-06_s3_urt_step_clock_kinetic: exit 0 (PASS s3.urt_step_clock_kinetic: 46 checks, 0.4 s)\n  ok 2026-12-06_s3_joint_clock_history_defect: exit 0 (ALL 41 CHECKS PASSED in 1.5 s)\nALL 44 CHECKS PASSED in 7.4 s\nPROVED (P3.2d, D0 and all 768 classes for Part A): (CN) is not single-valued for kappa_J.\n  The Markov normalisation Q = Q2/2 is the only one making H a chain form (H/60 = R[(Pi0- Q)^T(Pi0- Q)]).\n  The joint defect's unit coefficient has three readings, kappa_J = 60, 60/|a|, 60/|a|^2: equal iff |a| = 1.\n  Under the URT step (|a| = pi/e or (pi/e)^2) they are distinct and give distinct hidden profiles at all 24 modes.\n  Only with the unimodular archive transport (R3) is kappa_J single-valued: 60 (and c = 60 at mode 0, a = 1).",
+   "run_id": "47783877802",
+   "carried": false
   },
   {
    "id": "s3.channel_resolved_susceptibility",

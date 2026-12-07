@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-07T08:38:02Z · [run 47781866232](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47781866232) · `cbede48` · push · checkpoint #99
+2026-12-07T08:50:01Z · [run 47783877802](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47783877802) · `3cee50e` · push · checkpoint #100
 
-58 checks · 2 run now · 58 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+59 checks · 2 run now · 59 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 94 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 95 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 8 | 0.73s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 3 | 1.95s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 1 | 7.45s |
@@ -34,7 +34,7 @@
 | s1 | `s1.v61_tied_link_rp` | P1.3 | classification | yes | ✅ pass ↻ | 4 | 2.59s |
 | s1 | `s1.v61_wilson_family_pole` | P1.3 | classification | yes | ✅ pass ↻ | 11 | 23.42s |
 | s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 11 | 34.05s |
-| s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass | 1 | 79.02s |
+| s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass ↻ | 1 | 79.02s |
 | s2 | `s2.gate_a_c_structure` | P2.3 | obstruction | yes | ✅ pass ↻ | 3 | 4.49s |
 | s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass ↻ | 2 | 24.07s |
 | s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 10 | 50.82s |
@@ -48,6 +48,7 @@
 | s2 | `s2.gate_a_source_direction_range` | P2.3 | obstruction | yes | ✅ pass ↻ | 3 | 2.1s |
 | s2 | `s2.gate_a_static_mode_orbits` | P2.3 | classification | yes | ✅ pass ↻ | 3 | 48.04s |
 | s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass ↻ | 8 | 22.01s |
+| s3 | `s3.chain_normalisation_postulate` | P3.2d | obstruction | yes | ✅ pass | 1 | 7.85s |
 | s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass ↻ | 9 | 1.74s |
 | s3 | `s3.joint_clock_history_defect` | P3.2c | obstruction | yes | ✅ pass ↻ | 2 | 1.36s |
 | s3 | `s3.no_native_scale_label` | P3.2 | obstruction | yes | ✅ pass ↻ | 3 | 1.16s |
